@@ -46,6 +46,11 @@ and freezes are removed.
 Week 2 holds Thanksgiving and weeks 6–7 hold the holidays. The plan front-loads canvas build into
 weeks 1–5 for that reason.
 
+**Sell track head start:** the 2026-11-10 GTM kit already exists at
+`/Users/zero-suminc./Inbox/misc/zs-business/2026-11/gtm-week/` (182 SoCal prospects, outreach sequences, 49 audit PDFs, sales kit,
+demo script), plus the live booking page in zs-business and `/for/*` pages on the agency site.
+Week 1 reuses it. ZAB-1 still picks the niche from evidence.
+
 ## 3. Canvas prototype — the build
 
 **Where it lives:** a private app in this repo, `canvas/app/`. It calls Mish over HTTP and the `od` CLI

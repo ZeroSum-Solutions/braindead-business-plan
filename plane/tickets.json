@@ -399,7 +399,7 @@
    ],
    "priority": "high",
    "cycle": "W1",
-   "desc": "Agents draft; humans send. Use the Offer Brief (ZAB-7).",
+   "desc": "Agents draft; humans send. Use the Offer Brief (ZAB-7). Reuse the 2026-11-10 GTM kit first: /Users/zero-suminc./Inbox/misc/zs-business/2026-11/gtm-week/ (182 SoCal prospects, outreach sequences, 49 audit PDFs, sales kit, demo script). It is input, not a fixed niche: ZAB-1 picks the niche.",
    "done_when": "meeting/warm-list.md and meeting/first-message.md exist; Devin approves both before anyone sends."
   },
   {
@@ -421,7 +421,7 @@
    ],
    "priority": "high",
    "cycle": "W2",
-   "desc": "From ZAB-7. Count paid pilots and cash, not asset counts.",
+   "desc": "From ZAB-7. Count paid pilots and cash, not asset counts. Start from the kit's sales-kit/ and the live /for/* pages on the agency site.",
    "done_when": "meeting/offer-page.md, pricing and a pilot agreement draft exist; the team approves in a comment."
   },
   {
