@@ -1,8 +1,8 @@
 {
   "title": "Launch brief grill",
-  "updated": "2026-11-17T22:30:00-08:00",
+  "updated": "2026-11-17T20:31:00-08:00",
   "round": 3,
-  "status": "All three rounds are answered (Round 3 from the 7:47 PM recording) and logged on the board. Still open for the Nov 23 review: launch numbers (ZAB-53), AI avatars (ZAB-54), who approves and sends warm messages (ZAB-55), media-provider terms (ZAB-56).",
+  "status": "All three rounds are answered and logged; the recording audit corrected 11 entries. For the Mon Nov 23 review: canvas scope (ZAB-22), launch numbers (ZAB-53), AI avatars (ZAB-54), who approves and sends warm messages (ZAB-55), media-provider terms (ZAB-56), the name (ZAB-51).",
   "ideas": [
     "Recorded: the full grill meeting, Fluid Voice 6:20–6:54 PM → meeting/2026-11-17-grill-transcript.md",
     "Recorded: grill round 2, Fluid Voice 6:59–7:36 PM → meeting/2026-11-17-grill-round2-transcript.md",
@@ -90,7 +90,7 @@
           "title": "What “launched” means",
           "ticket": "ZAB-44",
           "status": "changed",
-          "answer": "Yes to the four items. Jan 14 opens the public online portal where people build their own business. Until then the agency sells and delivers to earn money, test, and show backers people want it. The booking portal goes live earlier for the agency, so it is not a launch-day measure."
+          "answer": "Yes to the four items. Jan 14 opens the public online portal where people build their own business. Until then the agency sells and delivers to earn money, test, and show backers people want it. The booking portal goes live earlier for the agency, so it is not a launch-day measure. Corrected after the recording audit (2026-11-17): Jan 14 is now build complete plus the friends-and-family soft launch; Jan 27 is the public go-live (Q8). The Jan 13 go/no-go checks soft-launch readiness."
         },
         {
           "id": "Q2",
@@ -104,7 +104,7 @@
           "title": "Who we serve and the offer",
           "ticket": "ZAB-1",
           "status": "changed",
-          "answer": "A one-stop shop for starting a business and running it on AI, canvas attached. Serve solo operators who sell online: products, or themselves as a service. Not narrowed to one niche. Websites + AEO + back-end systems. First prospect: Mark."
+          "answer": "A one-stop shop for starting a business and running it on AI, canvas attached. Serve solo operators who sell online: products, or themselves as a service. Not narrowed to one niche. Websites + AEO + back-end systems. First prospect: Mark. Corrected after the recording audit (2026-11-17): Mark is an example, not a confirmed first prospect; he could be a free first client."
         },
         {
           "id": "Q4",
@@ -118,7 +118,7 @@
           "title": "Canvas cut line",
           "ticket": "ZAB-22",
           "status": "changed",
-          "answer": "C1 to C6 all must pass by Dec 28. Nothing is cut."
+          "answer": "C1 to C6 all must pass by Dec 28. Nothing is cut. Corrected after the recording audit (2026-11-17): Devin said \"they all have to pass\". The recording does not name C1–C6 or reject a C2 slip; the C-items due Dec 28 are to confirm on Nov 23."
         },
         {
           "id": "Q6",
@@ -132,7 +132,7 @@
           "title": "Niche method",
           "ticket": "ZAB-50",
           "status": "changed",
-          "answer": "Build a data set of businesses ChatGPT and Claude recommend, reverse-engineer the top ones, sell to similar businesses not featured yet."
+          "answer": "Build a data set of businesses ChatGPT and Claude recommend, reverse-engineer the top ones, sell to similar businesses not featured yet. Corrected after the recording audit (2026-11-17): Logged as its own DECISION on ZAB-50."
         }
       ]
     },
@@ -182,7 +182,7 @@
             "Monthly care plan",
             "Self-serve monthly price"
           ],
-          "answer": "Launch Kit $1,500, founding $750 for the first 3, Care $99/mo: yes. Self-serve in tiers: Solo $49, Pro $99, Enterprise $499 a month, with usage limits. Meagan dissents: $37 or less."
+          "answer": "Launch Kit $1,500, founding $750 for the first 3, Care $99/mo: yes. Self-serve in tiers: Solo $49, Pro $99, Enterprise $499 a month, with usage limits. Meagan dissents: $37 or less. Corrected after the recording audit (2026-11-17): The room said \"500\" for Enterprise; $499 is confirmed before it is published."
         },
         {
           "id": "Q11",
@@ -191,7 +191,7 @@
           "status": "changed",
           "body": "The brief still says 3 clients / 1 delivered / $10k. With the agency selling until Jan 14 and a backer in mind, what do we hold ourselves to?",
           "rec": "By Jan 14: 5 paid agency clients, 3 delivered with case studies, $5,000 cash in. Self-serve sign-up target is set at the Jan 27 review. Backer talks start after the first delivered case study and use the launch numbers. Devin owns the backer track.",
-          "answer": "No money targets yet. Sell services, not the platform: sell each branch (AEO, websites, tools like Laura's) once it is tested and works. Earlier work does not count. Backer not discussed."
+          "answer": "No money targets yet. Sell services, not the platform: sell each branch (AEO, websites, tools like Laura's) once it is tested and works. Earlier work does not count. Backer not discussed. Corrected after the recording audit (2026-11-17): Devin did raise the backer: sales make backing easier. No target, owner or timing was agreed."
         },
         {
           "id": "Q12",
@@ -214,7 +214,7 @@
             "Ads after the first delivered client",
             "No ads before launch"
           ],
-          "answer": "Devin says yes, but ads are tabled until the product is further along. Check every Monday; likely mid-December."
+          "answer": "Devin says yes, but ads are tabled until the product is further along. Check every Monday; likely mid-December. Corrected after the recording audit (2026-11-17): The $20-a-day idea was Alex's, not Devin's. Start date and cap are open."
         },
         {
           "id": "Q14",
@@ -230,7 +230,7 @@
             "AEO content",
             "Paid ads"
           ],
-          "answer": "1) Build-in-public vertical videos every day for 58 days, b-roll of the build, a team video weekly; no revenue promise in the hook; Meagan on camera first and last only. 2) Warm email. AEO alongside."
+          "answer": "1) Build-in-public vertical videos every day for 58 days, b-roll of the build, a team video weekly; no revenue promise in the hook; Meagan on camera first and last only. 2) Warm email. AEO alongside. Corrected after the recording audit (2026-11-17): Meagan may appear in the first or the last video."
         },
         {
           "id": "Q15",
@@ -238,7 +238,7 @@
           "ticket": "ZAB-51",
           "status": "changed",
           "body": "The agency sells as ZeroSum now. The self-serve portal needs a name people remember.",
-          "rec": "Launch the agency under ZeroSum. The Market owners (Meagan and Alex) shortlist 5 product names for the portal by Nov 24; we pick one at the Nov 24 Monday review.",
+          "rec": "Launch the agency under ZeroSum. The Market owners (Meagan and Alex) shortlist 5 product names for the portal by Nov 23; we pick one at the Monday Nov 23 review.",
           "answer": "Not settled. Mishmash is out (different company). Everyone brings 5 names to the Monday Nov 23 review; we pick one of the 15 (ZAB-51)."
         }
       ]
@@ -266,14 +266,14 @@
           "id": "Q17",
           "title": "What the canvas does on Jan 14",
           "ticket": "ZAB-22",
-          "status": "changed",
+          "status": "parked",
           "body": "The canvas is now in the product. 'Everything' (sites, video, 3D) next to the portal and agency work is a lot for 58 days.",
           "rec": "On Jan 14 a customer can make a website, a short vertical video and an image ad from a template in the canvas. 3D and long video come after Jan 27. C1–C6 still pass by Dec 28 on our own launch assets.",
           "options": [
             "Sites + short video + image ads on Jan 14; 3D and long video later",
             "All of it on Jan 14"
           ],
-          "answer": "Full scope kept on Jan 14: sites, video and 3D. Nothing moved past Jan 27 (“we got this”). C1–C6 still pass by Dec 28. Devin to confirm this reading."
+          "answer": "Full scope kept on Jan 14: sites, video and 3D. Nothing moved past Jan 27 (“we got this”). C1–C6 still pass by Dec 28. Devin to confirm this reading. Corrected after the recording audit (2026-11-17): Nothing was cut (\"we're gonna work hard, we got this\"), but no Jan 14 feature list was stated. Devin confirms the canvas scope at the Nov 23 review."
         },
         {
           "id": "Q18",
@@ -287,7 +287,7 @@
             "AI avatar as the face",
             "Rotate"
           ],
-          "answer": "No director. The team builds pillars, scripts and a content calendar together, then batch-films a week of 60-second videos at each weekly meeting. Each person posts their own “problem I hit today” updates. Meagan does not want to be a public face. AI avatars: open (ZAB-54)."
+          "answer": "No director. The team builds pillars, scripts and a content calendar together, then batch-films a week of 60-second videos at each weekly meeting. Each person posts their own “problem I hit today” updates. Meagan does not want to be a public face. AI avatars: open (ZAB-54). Corrected after the recording audit (2026-11-17): \"Alex directs\" was a joke: there is no director. The three film together at each weekly meeting from Nov 23. Per-person \"problem I hit today\" videos are a content idea, not a duty."
         },
         {
           "id": "Q19",
@@ -319,7 +319,7 @@
           "status": "changed",
           "body": "Warm email is channel 2. Mark is the first prospect.",
           "rec": "Alex and Meagan each list 20 warm contacts on ZAB-32 by Nov 21. Meagan sends Mark the free-pilot offer this week, after a person approves the exact text.",
-          "answer": "Warm candidates named: Zoe’s mother (greeting cards; Devin may charge a small fee), Meagan’s ceramic-artist contacts, and a founder story worth filming. Goal: about 20 free testers. Approver and sender open (ZAB-55)."
+          "answer": "Warm candidates named: Zoe’s mother (greeting cards; Devin may charge a small fee), Meagan’s ceramic-artist contacts, and a founder story worth filming. Goal: about 20 free testers. Approver and sender open (ZAB-55). Corrected after the recording audit (2026-11-17): The recording does not show whose ceramic-artist contacts they are. About 20 is the tester group, not a list target."
         },
         {
           "id": "Q22",
@@ -328,7 +328,7 @@
           "status": "changed",
           "body": "Cold email is third in line. It needs new sending domains and warm-up time.",
           "rec": "Later. No new domains before Jan 27. Revisit at the Jan 27 review.",
-          "answer": "After the name: 5 names each on Monday Nov 23, pick one and register the domain that day, then set up and warm the mailboxes, then cold email. Devin has 3 addresses to practise with."
+          "answer": "After the name: 5 names each on Monday Nov 23, pick one and register the domain that day, then set up and warm the mailboxes, then cold email. Devin has 3 addresses to practise with. Corrected after the recording audit (2026-11-17): The room set the order only; send date, tool and spend cap are open. Devin's 3 existing addresses are optional practice."
         }
       ]
     }
@@ -340,7 +340,7 @@
       "when": "2026-11-17"
     },
     {
-      "text": "The canvas is a private prototype, never sold.",
+      "text": "REVERSED in round 2 (ZAB-8): the canvas is part of the product. (Was: the canvas is a private prototype, never sold.)",
       "ticket": "ZAB-8",
       "when": "2026-11-17"
     },
@@ -375,7 +375,7 @@
       "when": "2026-11-17"
     },
     {
-      "text": "Canvas C1–C6 all must pass by Dec 28.",
+      "text": "Canvas: all items under discussion must pass (Devin). Which C-items are due Dec 28 is to confirm (audit correction).",
       "ticket": "ZAB-22",
       "when": "2026-11-17"
     },
@@ -472,6 +472,16 @@
     {
       "text": "Cold email after the name and domain (Nov 23).",
       "ticket": "ZAB-40",
+      "when": "2026-11-17"
+    },
+    {
+      "text": "Recording audit: 11 corrections logged (ZAB-22, 17, 3, 1, 47, 48, 32, 40, 7, 44) and the niche method on ZAB-50.",
+      "ticket": "—",
+      "when": "2026-11-17"
+    },
+    {
+      "text": "Canvas Jan 14 scope and the C-items due Dec 28 go to Devin at the Nov 23 review.",
+      "ticket": "ZAB-22",
       "when": "2026-11-17"
     }
   ]
