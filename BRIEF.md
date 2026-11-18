@@ -71,7 +71,8 @@ and sell to similar businesses that are not featured yet (ZAB-50). Research:
 | C. Canvas | Ships in the product on Jan 14; makes our launch assets (⚠ C-items due Dec 28 to confirm) | Alex, Devin | ZAB-8, 10–12, 22–31 |
 | Platform | Domain MCPs and agent roles (SEO/AEO, content, sales first) | Devin | ZAB-5, 14–16, 18, 21 |
 
-Weekly cycles W1 (Nov 17–23) to W8 (Jan 5–14) on the ZAB board. Soft-launch go/no-go: ZAB-44 on Jan 13. Backer: Devin raised it; no target, owner or timing yet (ZAB-48).
+Weekly cycles W1 (Nov 17–23) to W10 (Jan 22–27) on the ZAB board. The board is set up (2026-11-17): 96 tickets, each
+with an owner, a module and a cycle; receipt `plane/setup-2026-11-17.receipt.json`. Soft-launch go/no-go: ZAB-44 on Jan 13. Backer: Devin raised it; no target, owner or timing yet (ZAB-48).
 Rhythm: Monday cycle review; a daily written check-in on the board (done, next, stuck); decisions
 logged the same day. Sell runs by email and text; no phone calls needed.
 Hours a week until Jan 27 (ZAB-46): Devin 40, Alex 15, Meagan 15 (minimum). About 70 plus AI.
@@ -118,7 +119,8 @@ Paid pilots, accepted work, cash collected, booked calls, and AI-answer citation
 prompts. Not asset counts.
 
 ## 9. Where things are
-- Board: ZS LazyGurl → project ZAB. CLI: `zs-plane list --project ZAB`.
+- Board: ZS LazyGurl → project ZAB (96 tickets, cycles W1–W10; set up 2026-11-17, receipt
+  `plane/setup-2026-11-17.receipt.json`). CLI: `zs-plane list --project ZAB`.
 - Plan: `plans/v3-launch-plan-jan14.md` (v1 and v2 kept for reference).
 - Decisions: `meeting/decisions.md` (also posted on the tickets).
 - Research: `research/02-meeting-questions/answers.md`, `research/01-mcp-discovery/`.
