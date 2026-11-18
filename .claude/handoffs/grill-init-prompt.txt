@@ -1,0 +1,13 @@
+Resume session: grill-launch-brief
+
+Before anything else, read /Users/zero-suminc./projects/zs-agent-business/.claude/handoffs/grill-launch-brief.md for the active task, decisions, design tree, logging steps and the next action. Then read /Users/zero-suminc./projects/zs-agent-business/BRIEF.md.
+
+Do not re-explore the codebase or re-ask decisions already under ## Decisions.
+
+Working directory: /Users/zero-suminc./projects/zs-agent-business
+Git branch: main
+
+Next action: Load the grilling skill, start the niche research subagent, then ask Round 1 (questions 1-6) in one message with a recommended answer for each.
+Suggested skills: grilling, 100m-offers, 100m-leads
+
+Devin and the team (Alex, Meagan) answer together. Log each settled answer after every round with plane/decide.sh, update BRIEF.md and commit.
