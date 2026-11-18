@@ -1,5 +1,5 @@
 # Handoff: grill session to settle the launch brief
-status: in-progress
+status: rounds 1-3 answered and logged (2026-11-17); awaiting Devin's confirmation
 date: 2026-11-17
 branch: main   last-commit: see `git log -1`
 
@@ -79,3 +79,14 @@ message with a recommended answer for each.
 
 ## Suggested Skills
 grilling, 100m-offers, 100m-leads
+
+## Update 2026-11-17 22:30
+- Round 1 (6:20 PM), round 2 (6:59 PM) and round 3 (7:47 PM) were answered in Fluid Voice meetings
+  (sessions B7C6FD27, 31D8C069, 8B9C9B20 in ~/Library/Application Support/FluidVoice/Meetings/).
+- All answers are DECISION comments on their ZAB tickets and lines in meeting/decisions.md; BRIEF.md and
+  docs/grill/state.json carry them. Round 2 was logged by another session (c3bebc4); duplicates removed.
+- New open tickets for the Monday 2026-11-23 review: ZAB-53 launch numbers, ZAB-54 AI avatars,
+  ZAB-55 warm-message approver and sender, ZAB-56 media-provider terms for the canvas. ZAB-51 names.
+- To confirm with Devin: the round 3 reading of Q17 (canvas keeps full scope on Jan 14).
+- Next: Devin confirms shared understanding; plan v3 needs a rewrite for soft launch Jan 14 / public Jan 27
+  and the canvas in the product.

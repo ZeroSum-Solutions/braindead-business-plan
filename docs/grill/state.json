@@ -1,8 +1,8 @@
 {
   "title": "Launch brief grill",
-  "updated": "2026-11-17T21:45:00-08:00",
+  "updated": "2026-11-17T22:30:00-08:00",
   "round": 3,
-  "status": "Round 2 is applied from the meeting recording (6:59–7:36 PM) and logged on the board. Round 3 is open: answer here with Yes or Change.",
+  "status": "All three rounds are answered (Round 3 from the 7:47 PM recording) and logged on the board. Still open for the Nov 23 review: launch numbers (ZAB-53), AI avatars (ZAB-54), who approves and sends warm messages (ZAB-55), media-provider terms (ZAB-56).",
   "ideas": [
     "Recorded: the full grill meeting, Fluid Voice 6:20–6:54 PM → meeting/2026-11-17-grill-transcript.md",
     "Recorded: grill round 2, Fluid Voice 6:59–7:36 PM → meeting/2026-11-17-grill-round2-transcript.md",
@@ -239,7 +239,7 @@
           "status": "changed",
           "body": "The agency sells as ZeroSum now. The self-serve portal needs a name people remember.",
           "rec": "Launch the agency under ZeroSum. The Market owners (Meagan and Alex) shortlist 5 product names for the portal by Nov 24; we pick one at the Nov 24 Monday review.",
-          "answer": "Not settled. Mishmash is out (different company). Everyone brings 5 names to the Nov 24 meeting; we pick one of the 15 (ZAB-51)."
+          "answer": "Not settled. Mishmash is out (different company). Everyone brings 5 names to the Monday Nov 23 review; we pick one of the 15 (ZAB-51)."
         }
       ]
     },
@@ -252,76 +252,83 @@
           "id": "Q16",
           "title": "Free first clients, or founding price?",
           "ticket": "ZAB-48",
-          "status": "open",
+          "status": "changed",
           "body": "Alex wants free first clients so bugs cost nobody money. Round 2 kept the $750 founding price. Mark is the first prospect.",
           "rec": "The first 2 clients are free in exchange for a case study and weekly feedback; Mark is offered one of them. The next 3 pay the $750 founding price, then $1,500. Targets for the Monday review: 2 free delivered and 3 founding signed by Jan 14.",
           "options": [
             "First 2 free, then $750 founding, then $1,500",
             "All founding clients pay $750",
             "Free until the product works"
-          ]
+          ],
+          "answer": "First clients for the build may be free; Mark is an example, not a confirmed prospect, and could be one. Built and vetted tools are always sold; the whole platform only when ready. Aim: about 20 free testers at once. Numbers still open (ZAB-53)."
         },
         {
           "id": "Q17",
           "title": "What the canvas does on Jan 14",
           "ticket": "ZAB-22",
-          "status": "open",
+          "status": "changed",
           "body": "The canvas is now in the product. 'Everything' (sites, video, 3D) next to the portal and agency work is a lot for 58 days.",
           "rec": "On Jan 14 a customer can make a website, a short vertical video and an image ad from a template in the canvas. 3D and long video come after Jan 27. C1–C6 still pass by Dec 28 on our own launch assets.",
           "options": [
             "Sites + short video + image ads on Jan 14; 3D and long video later",
             "All of it on Jan 14"
-          ]
+          ],
+          "answer": "Full scope kept on Jan 14: sites, video and 3D. Nothing moved past Jan 27 (“we got this”). C1–C6 still pass by Dec 28. Devin to confirm this reading."
         },
         {
           "id": "Q18",
           "title": "Who is on camera, and who directs",
           "ticket": "ZAB-17",
-          "status": "open",
+          "status": "changed",
           "body": "The daily videos need a face and a director. Meagan is on camera only first and last. Alex makes the clips (ZAB-17). An AI avatar came up.",
           "rec": "Devin is the face of the daily video. Alex directs, films and edits. Meagan appears in the first and last. No AI avatar that claims to be a real person. Video 1 goes up this week.",
           "options": [
             "Devin on camera, Alex directs and edits",
             "AI avatar as the face",
             "Rotate"
-          ]
+          ],
+          "answer": "No director. The team builds pillars, scripts and a content calendar together, then batch-films a week of 60-second videos at each weekly meeting. Each person posts their own “problem I hit today” updates. Meagan does not want to be a public face. AI avatars: open (ZAB-54)."
         },
         {
           "id": "Q19",
           "title": "Self-serve trial and first month",
           "ticket": "ZAB-7",
-          "status": "open",
+          "status": "settled",
           "body": "Ideas in the room: a cheaper first month, or a higher first month (the build) and lower after. A free trial costs us real compute.",
           "rec": "No free trial. A 14-day money-back promise instead. The first month is the tier price. Devin drafts the tier limits (usage, seats, departments) by Dec 1.",
           "options": [
             "No free trial; 14-day money-back",
             "Higher first month, lower after",
             "Free trial with limits"
-          ]
+          ],
+          "answer": "No free trial. 14-day money-back, no questions asked; data deleted on refund. First month is the tier price. Devin drafts tier limits by Dec 1."
         },
         {
           "id": "Q20",
           "title": "Higgsfield Black Friday deal",
           "ticket": "ZAB-49",
-          "status": "open",
+          "status": "settled",
           "body": "The deal is about 64% off. The canvas now ships video to customers, so we use more credits. New spend needs Devin's yes.",
-          "rec": "Yes: buy the yearly Higgsfield plan at the Black Friday price before it ends. Devin confirms the exact amount first."
+          "rec": "Yes: buy the yearly Higgsfield plan at the Black Friday price before it ends. Devin confirms the exact amount first.",
+          "answer": "Yes: buy the Higgsfield Ultra plan at the Black Friday price (about 64% off). Devin confirms the exact amount first."
         },
         {
           "id": "Q21",
           "title": "Warm list, and the first message to Mark",
           "ticket": "ZAB-32",
-          "status": "open",
+          "status": "changed",
           "body": "Warm email is channel 2. Mark is the first prospect.",
-          "rec": "Alex and Meagan each list 20 warm contacts on ZAB-32 by Nov 21. Meagan sends Mark the free-pilot offer this week, after a person approves the exact text."
+          "rec": "Alex and Meagan each list 20 warm contacts on ZAB-32 by Nov 21. Meagan sends Mark the free-pilot offer this week, after a person approves the exact text.",
+          "answer": "Warm candidates named: Zoe’s mother (greeting cards; Devin may charge a small fee), Meagan’s ceramic-artist contacts, and a founder story worth filming. Goal: about 20 free testers. Approver and sender open (ZAB-55)."
         },
         {
           "id": "Q22",
           "title": "Cold email: now or later",
           "ticket": "ZAB-40",
-          "status": "open",
+          "status": "changed",
           "body": "Cold email is third in line. It needs new sending domains and warm-up time.",
-          "rec": "Later. No new domains before Jan 27. Revisit at the Jan 27 review."
+          "rec": "Later. No new domains before Jan 27. Revisit at the Jan 27 review.",
+          "answer": "After the name: 5 names each on Monday Nov 23, pick one and register the domain that day, then set up and warm the mailboxes, then cold email. Devin has 3 addresses to practise with."
         }
       ]
     }
@@ -428,8 +435,43 @@
       "when": "2026-11-17"
     },
     {
-      "text": "Name: 5 ideas each on Nov 24.",
+      "text": "Name: 5 ideas each; pick one at the Monday Nov 23 review.",
       "ticket": "ZAB-51",
+      "when": "2026-11-17"
+    },
+    {
+      "text": "First clients for the build may be free; built tools are always sold. ~20 free testers.",
+      "ticket": "ZAB-48",
+      "when": "2026-11-17"
+    },
+    {
+      "text": "Canvas keeps full scope on Jan 14: sites, video, 3D.",
+      "ticket": "ZAB-22",
+      "when": "2026-11-17"
+    },
+    {
+      "text": "Videos: no director; batch-film weekly from a shared calendar.",
+      "ticket": "ZAB-17",
+      "when": "2026-11-17"
+    },
+    {
+      "text": "No free trial; 14-day money-back; tier limits by Dec 1.",
+      "ticket": "ZAB-7",
+      "when": "2026-11-17"
+    },
+    {
+      "text": "Buy Higgsfield Ultra at the Black Friday price; Devin confirms amount.",
+      "ticket": "ZAB-49",
+      "when": "2026-11-17"
+    },
+    {
+      "text": "Warm list: ~20 free testers; candidates on the ticket.",
+      "ticket": "ZAB-32",
+      "when": "2026-11-17"
+    },
+    {
+      "text": "Cold email after the name and domain (Nov 23).",
+      "ticket": "ZAB-40",
       "when": "2026-11-17"
     }
   ]

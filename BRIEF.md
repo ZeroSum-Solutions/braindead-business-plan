@@ -6,7 +6,7 @@ this page, this page wins until the team changes it. Change it only through a lo
 
 Page view: `docs/brief.html` (regenerate it when this file changes).
 
-Last changed: 2026-11-17 (grill round 2). Status: **draft — items marked ⚠ are settled in the grill session.**
+Last changed: 2026-11-17 (grill round 3). Status: **grill done; the one ⚠ left is open on ZAB-53 for the Nov 23 review.**
 
 ## 1. Why we exist
 Small businesses can run on agents: they get found, booked and followed up without hiring.
@@ -27,9 +27,10 @@ themselves. Until then the agency sells and delivers by hand, to earn money, tes
 projects and show backers that people want it. The booking portal goes live earlier, for the agency
 (ZAB-44).
 
-⚠ Launch targets: **not set.** We sell services, not the platform: each branch (AEO, websites, tools
-like the one built for Laura, smaller) is sold as a tool once it is tested and works. Earlier work does
-not count (ZAB-48). Free first clients vs paid, and the numbers, are in grill round 3.
+⚠ Launch targets: **numbers not set (ZAB-53, Nov 23 review).** We sell services, not the platform: each
+branch (AEO, websites, tools like the one built for Laura, smaller) is sold as a tool once it is tested
+and works. Earlier work does not count. First clients for the build may be free; built and vetted tools
+are always sold. Aim: about 20 free testers on the portal at once to see what breaks (ZAB-48).
 
 ## 3. What we sell
 **A one-stop shop for starting a business and running it on AI**, with the canvas behind it for
@@ -44,14 +45,17 @@ zs-business.
 AEO setup, social profiles); founding price **$750** for the first 3 clients in exchange for case-study
 rights; Care plan **$99/month**. Self-serve in three tiers: **Solo $49, Pro $99, Enterprise $499 a
 month**, set by business size, features, seats and departments, with usage limits on image generation
-and agents. Meagan dissents: self-serve at $37 or less. ⚠ Trial or first-month pricing: round 3.
+and agents. Meagan dissents: self-serve at $37 or less. No free trial: a 14-day money-back promise, no questions
+asked, and the account data is deleted on refund. The first month is the tier price. Devin drafts the
+tier limits (usage, seats, departments) by Dec 1.
 
 Price ladder for established businesses (sales kit of 2026-11-10, kept):
 $1,000 read-only check → website audit from $1,500 → assessment from $2,500 → first workflow from
 $5,000 → Care $750/month; Hub Studio $99/month, Pro $199/month. Floor: $200 per founder hour.
 
 **Who we serve: solo operators who sell online — products, or themselves as a service** (a physical
-service or what they know). Not narrowed to one niche. First prospect: Mark (interior design). Target
+service or what they know). Not narrowed to one niche. Mark (interior design) is an example and a possible free first client, not a
+confirmed prospect. Warm candidates named in the room are on ZAB-32. Target
 picks come from a data set of businesses ChatGPT and Claude recommend (ZAB-50). Research:
 `research/04-solo-starters/segment-scores.md` (portfolio service solos score highest).
 
@@ -74,6 +78,8 @@ Hours a week until Jan 27 (ZAB-46): Devin 40, Alex 15, Meagan 15 (minimum). Abou
 itself: websites, video, 3D, not only site code. We also use it to market ourselves. Board view (Excalidraw) plus flow view
 (`@xyflow/react`), on Mish's media runtime (Higgsfield, HyperFrames, Kie) and `premium-video-engine`.
 Savee and Rebrand Gallery are live panels, links only. Paper is not used in this track.
+Scope on Jan 14 is kept in full: sites, video and 3D; nothing moved past Jan 27 (ZAB-22, round 3).
+Before it is sold, check that the media providers' terms allow customer-facing use (ZAB-56).
 
 ## 6. Rules that do not bend
 - A person approves every send to a real person, every public post and every new spend.
@@ -81,19 +87,24 @@ Savee and Rebrand Gallery are live panels, links only. Paper is not used in this
 - Client records and brand kits live in zs-business only.
 - Every shipped asset has a rights line: inputs, source, licence. A person checks every ad claim.
 - Higgsfield: log job IDs on the ticket. (The credit cap was removed in the grill, 2026-11-17.)
+- Spend approved in the grill: the Higgsfield Ultra plan at the Black Friday price (about 64% off);
+  Devin confirms the exact amount before buying (ZAB-49).
 - Every ticket says what "done" looks like. One review round, then escalate.
 
 ## 7. What we do not do before launch
-MCP marketplaces, generic AI wrapper SaaS, faceless channels, paid ads (tabled until the product is
+MCP marketplaces, generic AI wrapper SaaS, faceless channels (AI avatars: open, ZAB-54), paid ads (tabled until the product is
 further along, checked every Monday; Devin said yes in principle, ZAB-47), copying third-party
 catalogues (Savee, Rebrand Gallery, Refero, 60fps).
 
 ## 7a. Marketing (ZAB-3)
-Channel 1: a build-in-public short vertical video on Instagram and TikTok every day for 58 days
+Channel 1: a build-in-public short vertical video on Instagram and TikTok every day
 ("Day 1 of 58: building a company that lets anyone build a business from nothing"), with b-roll of
-the build and a team video once a week. No revenue promise in the hook. Meagan is on camera only in
-the first and last video. Channel 2: warm email. AEO content runs alongside. Name: not settled; each
-person brings 5 ideas on Nov 24 (ZAB-51).
+the build. No revenue promise in the hook. No director: over the next few days the team builds the
+content pillars, scripts and calendar together, then batch-films a week of 60-second videos at each
+weekly meeting; each person posts their own "problem I hit today" updates (ZAB-17). Meagan does not
+want to be a public face. Channel 2: warm email (approver and sender open, ZAB-55). AEO content runs
+alongside. Cold email after the name: each person brings 5 names to the Monday Nov 23 review, we
+pick one and register the domain that day, then set up and warm the mailboxes (ZAB-51, ZAB-40).
 
 ## 8. How we measure
 Paid pilots, accepted work, cash collected, booked calls, and AI-answer citations for our 20 target
