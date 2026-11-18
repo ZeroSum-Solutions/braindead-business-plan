@@ -1,7 +1,8 @@
 # Product name — candidates for Alex's five (ZAB-51)
 
-**Status: longlist drafted 2026-11-18 for Alex. Alex picks his five; the team picks one on Mon Nov
-23.** Mishmash is excluded. Nothing was registered or bought.
+**Status: starter list drafted by Claude on 2026-11-18. These are Claude's ideas, not Alex's picks;
+Alex has not suggested names yet.** Alex brings his own five, from this list or not; the team picks
+one on Mon Nov 23. Mishmash is excluded. Nothing was registered or bought.
 
 What the name has to carry: a one-stop shop for starting a business and running it on AI, for solo
 operators. It should sound like a helper, not a tech product, and work as a handle and in a video.
