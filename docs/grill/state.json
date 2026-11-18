@@ -1,8 +1,8 @@
 {
   "title": "Launch brief grill",
-  "updated": "2026-11-17T19:20:00-08:00",
+  "updated": "2026-11-17T19:35:00-08:00",
   "round": 1,
-  "status": "New frame from the room: solo operators who are just starting. Round 1 is rebuilt around it. Paste more ideas any time.",
+  "status": "Round 1 is open: who and what. The solo starter research is in (below). Paste more ideas any time.",
   "ideas": [
     "Serve people who run a business basically by themselves: they sell products online, or sell themselves as a service (a physical service or what they know).",
     "Many of them do not know where to begin: how to build a website, a social media presence, a portfolio.",
@@ -13,64 +13,231 @@
     "Ideas come straight from the room: copy, paste, and they go in."
   ],
   "research": [
-    {"label": "Solo starter segments", "path": "research/04-solo-starters/segment-scores.md",
-     "flag": "Running now",
-     "rows": [],
-     "note": "Scores 4–6 kinds of solo starters (portfolio services like interior design, coaches, makers selling online, solo trades) on ability to pay, “where do I begin” pain, reach in 58 days, fit with agency + self-serve, and speed to a case study. Also real prices of the tools they use and of done-for-you starter packages. Feeds round 2."},
-    {"label": "Niche scores", "path": "research/03-niche/niche-scores.md",
-     "flag": "Old frame: one local niche",
-     "rows": [["Custom / bridal jewelry", "19"], ["Boutique fitness", "18"], ["Med spas", "16"], ["PT / chiro clinics", "14"], ["Dental", "14"], ["Ceramics / crafts", "13"]],
-     "note": "Scored for an established local business buying AEO + site + booking. Kept for reference; the new frame is solo operators starting out."}
+    {
+      "label": "Solo starter segments",
+      "path": "research/04-solo-starters/segment-scores.md",
+      "flag": "Done · new frame",
+      "rows": [
+        [
+          "Portfolio service solos (interior design, photo, stylists)",
+          "23"
+        ],
+        [
+          "Knowledge sellers (coaches, courses)",
+          "18"
+        ],
+        [
+          "Beauty and wellness solos",
+          "17"
+        ],
+        [
+          "Local solo trades",
+          "15"
+        ],
+        [
+          "Product makers online",
+          "13"
+        ]
+      ],
+      "note": "Lead with portfolio service solos, interior designers first; knowledge sellers are the runner-up and fit self-serve. Their tools cost $30–60 a month in total. Done-for-you starters sell at $699–2,400 (template styling) to $2,500–6,600 (custom). Few sellers bundle site + portfolio + social + booking for someone starting from zero. The file suggests a $1,000–2,500 starter and a $19–49 a month self-serve plan."
+    },
+    {
+      "label": "Niche scores",
+      "path": "research/03-niche/niche-scores.md",
+      "flag": "Old frame: one local niche",
+      "rows": [
+        [
+          "Custom / bridal jewelry",
+          "19"
+        ],
+        [
+          "Boutique fitness",
+          "18"
+        ],
+        [
+          "Med spas",
+          "16"
+        ],
+        [
+          "PT / chiro clinics",
+          "14"
+        ],
+        [
+          "Dental",
+          "14"
+        ],
+        [
+          "Ceramics / crafts",
+          "13"
+        ]
+      ],
+      "note": "Scored for an established local business buying AEO + site + booking. Kept for reference; the new frame is solo operators starting out."
+    }
   ],
   "rounds": [
-    {"n": 1, "name": "Who and what", "questions": [
-      {"id": "Q1", "title": "Who we serve", "ticket": "ZAB-1",
-       "body": "Solo operators who are starting out: one person who sells products online, or sells themselves as a service (a physical service like interior design, or their knowledge like coaching). They have the skill, not the setup. This replaces “one local niche”.",
-       "heard": "People trying to run businesses basically by themselves … sell themselves as a service … the physical service or the knowledge they’re giving.",
-       "rec": "Yes. Lead with people who sell themselves as a service and need a portfolio (Mark’s kind). Product sellers come second, because Shopify and Etsy already guide them. The research picks the exact first segment in round 2.",
-       "status": "open", "answer": ""},
-      {"id": "Q2", "title": "Two versions, in this order", "ticket": "ZAB-1",
-       "body": "Agency: we set them up for them, starting now. Self-serve: they work it out themselves with our guided tools and agents.",
-       "heard": "One version where individuals can go and just work it all out themselves, and then there’s the agency at the beginning as well until the launch point.",
-       "rec": "Yes. The agency sells and delivers from now to Jan 14 and teaches us the steps. On Jan 14 the public side opens: agency booking plus a free self-serve “start here” path. The paid self-serve product follows after launch, built from what the agency did by hand.",
-       "status": "open", "answer": ""},
-      {"id": "Q3", "title": "What “getting started” includes", "ticket": "ZAB-7",
-       "body": "The setup a solo starter gets: a website, a portfolio, a social media presence, and booking so people can hire them. Help being found in AI answers and search (AEO/SEO) was our old core.",
-       "heard": "How to begin, how to build your website, how to build a social media presence and a portfolio.",
-       "rec": "Yes. The starter package is site + portfolio + social profiles set up with a first month of posts + booking. AEO/SEO becomes an add-on after setup, not the core.",
-       "status": "open", "answer": ""},
-      {"id": "Q4", "title": "What “launched” means now", "ticket": "ZAB-44",
-       "body": "Launch is the public side going live on Jan 14.",
-       "heard": "What’s live at the launch is the public side … a key metric for launch is the booking portal, because that’s going to need to be live for us to do the agency side.",
-       "rec": "Yes, launched means: (1) the offer page and our booking portal are live and take real bookings; (2) the launch video and campaign go out; (3) at least one agency client is set up and shown as the case study; (4) the free self-serve start path is open. ZAB-44 checks these on Jan 13.",
-       "status": "open", "answer": ""},
-      {"id": "Q5", "title": "Mark as the first client", "ticket": "ZAB-32",
-       "body": "Mark fits the person exactly: talented, passionate, stuck at the start. A first client gives us the case study the launch needs.",
-       "heard": "Mark is so good at interior design … he seems scared and doesn’t know where to start … perfect, maybe your first customer.",
-       "rec": "Yes. Devin asks Mark this week. He gets the starter package at a founding-client price in exchange for a case study and video. The exact price comes with Q8 in round 2.",
-       "status": "open", "answer": ""}
-    ]},
-    {"n": 2, "name": "Offer and targets", "after": "Round 1", "questions": [
-      {"id": "Q6", "title": "First segment to lead with", "ticket": "ZAB-1", "status": "queued"},
-      {"id": "Q7", "title": "Self-serve: what it is and when", "ticket": "ZAB-1", "status": "queued"},
-      {"id": "Q8", "title": "Prices: starter package, founding price, self-serve", "ticket": "ZAB-7", "status": "queued"},
-      {"id": "Q9", "title": "Launch targets", "ticket": "ZAB-44", "status": "queued"},
-      {"id": "Q10", "title": "Top two channels to reach solo starters", "ticket": "ZAB-3", "status": "queued"},
-      {"id": "Q11", "title": "Brand and name at launch", "ticket": "—", "status": "queued"}
-    ]},
-    {"n": 3, "name": "Team, build, spend", "after": "Round 2", "questions": [
-      {"id": "P1", "title": "Track owners and hours", "ticket": "ZAB-1, 3, 8, 5", "status": "parked"},
-      {"id": "P2", "title": "First agent roles", "ticket": "ZAB-5", "status": "parked"},
-      {"id": "P3", "title": "Canvas cut line", "ticket": "ZAB-22–31", "status": "parked"},
-      {"id": "P4", "title": "Meeting rhythm", "ticket": "—", "status": "parked"},
-      {"id": "Q12", "title": "Spend caps", "ticket": "ZAB-40, 6", "status": "queued"},
-      {"id": "Q13", "title": "Warm list and first message", "ticket": "ZAB-32", "status": "queued"}
-    ]}
+    {
+      "n": 1,
+      "name": "Who and what",
+      "questions": [
+        {
+          "id": "Q1",
+          "title": "Who we serve",
+          "ticket": "ZAB-1",
+          "body": "Solo operators who are starting out: one person who sells products online, or sells themselves as a service (a physical service like interior design, or their knowledge like coaching). They have the skill, not the setup. This replaces “one local niche”.",
+          "heard": "People trying to run businesses basically by themselves … sell themselves as a service … the physical service or the knowledge they’re giving.",
+          "rec": "Yes. Lead with people who sell themselves as a service and need a portfolio (Mark’s kind). Product sellers come second, because Shopify and Etsy already guide them. The research picks the exact first segment in round 2.",
+          "status": "open",
+          "answer": ""
+        },
+        {
+          "id": "Q2",
+          "title": "Two versions, in this order",
+          "ticket": "ZAB-1",
+          "body": "Agency: we set them up for them, starting now. Self-serve: they work it out themselves with our guided tools and agents.",
+          "heard": "One version where individuals can go and just work it all out themselves, and then there’s the agency at the beginning as well until the launch point.",
+          "rec": "Yes. The agency sells and delivers from now to Jan 14 and teaches us the steps. On Jan 14 the public side opens: agency booking plus a free self-serve “start here” path. The paid self-serve product follows after launch, built from what the agency did by hand.",
+          "status": "open",
+          "answer": ""
+        },
+        {
+          "id": "Q3",
+          "title": "What “getting started” includes",
+          "ticket": "ZAB-7",
+          "body": "The setup a solo starter gets: a website, a portfolio, a social media presence, and booking so people can hire them. Help being found in AI answers and search (AEO/SEO) was our old core.",
+          "heard": "How to begin, how to build your website, how to build a social media presence and a portfolio.",
+          "rec": "Yes. The starter package is site + portfolio + social profiles set up with a first month of posts + booking. AEO/SEO becomes an add-on after setup, not the core.",
+          "status": "open",
+          "answer": ""
+        },
+        {
+          "id": "Q4",
+          "title": "What “launched” means now",
+          "ticket": "ZAB-44",
+          "body": "Launch is the public side going live on Jan 14.",
+          "heard": "What’s live at the launch is the public side … a key metric for launch is the booking portal, because that’s going to need to be live for us to do the agency side.",
+          "rec": "Yes, launched means: (1) the offer page and our booking portal are live and take real bookings; (2) the launch video and campaign go out; (3) at least one agency client is set up and shown as the case study; (4) the free self-serve start path is open. ZAB-44 checks these on Jan 13.",
+          "status": "open",
+          "answer": ""
+        },
+        {
+          "id": "Q5",
+          "title": "Mark as the first client",
+          "ticket": "ZAB-32",
+          "body": "Mark fits the person exactly: talented, passionate, stuck at the start. A first client gives us the case study the launch needs.",
+          "heard": "Mark is so good at interior design … he seems scared and doesn’t know where to start … perfect, maybe your first customer.",
+          "rec": "Yes. Devin asks Mark this week. He gets the starter package at a founding-client price in exchange for a case study and video. The exact price comes with Q8 in round 2.",
+          "status": "open",
+          "answer": ""
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "name": "Offer and targets",
+      "after": "Round 1",
+      "questions": [
+        {
+          "id": "Q6",
+          "title": "First segment to lead with",
+          "ticket": "ZAB-1",
+          "status": "queued"
+        },
+        {
+          "id": "Q7",
+          "title": "Self-serve: what it is and when",
+          "ticket": "ZAB-1",
+          "status": "queued"
+        },
+        {
+          "id": "Q8",
+          "title": "Prices: starter package, founding price, self-serve",
+          "ticket": "ZAB-7",
+          "status": "queued"
+        },
+        {
+          "id": "Q9",
+          "title": "Launch targets",
+          "ticket": "ZAB-44",
+          "status": "queued"
+        },
+        {
+          "id": "Q10",
+          "title": "Top two channels to reach solo starters",
+          "ticket": "ZAB-3",
+          "status": "queued"
+        },
+        {
+          "id": "Q11",
+          "title": "Brand and name at launch",
+          "ticket": "—",
+          "status": "queued"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "name": "Team, build, spend",
+      "after": "Round 2",
+      "questions": [
+        {
+          "id": "P1",
+          "title": "Track owners and hours",
+          "ticket": "ZAB-1, 3, 8, 5",
+          "status": "parked"
+        },
+        {
+          "id": "P2",
+          "title": "First agent roles",
+          "ticket": "ZAB-5",
+          "status": "parked"
+        },
+        {
+          "id": "P3",
+          "title": "Canvas cut line",
+          "ticket": "ZAB-22–31",
+          "status": "parked"
+        },
+        {
+          "id": "P4",
+          "title": "Meeting rhythm",
+          "ticket": "—",
+          "status": "parked"
+        },
+        {
+          "id": "Q12",
+          "title": "Spend caps",
+          "ticket": "ZAB-40, 6",
+          "status": "queued"
+        },
+        {
+          "id": "Q13",
+          "title": "Warm list and first message",
+          "ticket": "ZAB-32",
+          "status": "queued"
+        }
+      ]
+    }
   ],
   "decisions": [
-    {"text": "Launch is 2027-01-14. Sell, market and build in parallel. No gates.", "ticket": "—", "when": "2026-11-17"},
-    {"text": "The canvas is a private prototype, never sold.", "ticket": "ZAB-8", "when": "2026-11-17"},
-    {"text": "Paper is not used in the canvas track.", "ticket": "ZAB-8", "when": "2026-11-17"},
-    {"text": "Alex and Meagan are ZAB members.", "ticket": "ZAB-19", "when": "2026-11-17"}
+    {
+      "text": "Launch is 2027-01-14. Sell, market and build in parallel. No gates.",
+      "ticket": "—",
+      "when": "2026-11-17"
+    },
+    {
+      "text": "The canvas is a private prototype, never sold.",
+      "ticket": "ZAB-8",
+      "when": "2026-11-17"
+    },
+    {
+      "text": "Paper is not used in the canvas track.",
+      "ticket": "ZAB-8",
+      "when": "2026-11-17"
+    },
+    {
+      "text": "Alex and Meagan are ZAB members.",
+      "ticket": "ZAB-19",
+      "when": "2026-11-17"
+    }
   ]
 }
