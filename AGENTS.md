@@ -7,13 +7,15 @@ add to `~/AGENTS.md` and win where they differ.
 ## Start here
 1. Read `BRIEF.md`. It is the anchor: when a ticket, plan or idea disagrees with it, BRIEF.md wins.
 2. Detail: `plans/v3-launch-plan-jan14.md`. Decisions: `meeting/decisions.md`.
-3. Confirm you are in the right place: `git config --get remote.origin.url` must end in
-   `ZeroSum-Solutions/zs-agent-business`. If your task belongs to another project, stop and go to
-   that repo; do not do it from here.
+3. Confirm you are in the right place: `git config --get remote.origin.url` must name
+   `ZeroSum-Solutions/zs-agent-business` on github.com (with or without `.git`); `zs-plane next`
+   prints `project ZAB` here. If your task belongs to another project, stop and go to that repo;
+   do not do it from here.
 
 ## Tracker: Plane project ZAB only
 - This repo's tickets are `ZAB-n`. Inside this repo, `zs-plane list|next|new` default to ZAB.
-- `zs-plane claim ZAB-n` works only from this repo or a worktree of it. Never claim or move ENG or
+- Queue writes (`claim`, `release`, `handoff`, `block`, `review`, `finish`) take a full key
+  (`ZAB-12`, not `12`) and work only from this repo or a worktree of it. Never claim or move ENG or
   ZSB tickets for work done here.
 - Log a decision with `plane/decide.sh ZAB-n "text"` (posts on the ticket and appends to
   `meeting/decisions.md`). Only a person makes a decision; agents record what was said.
@@ -28,6 +30,11 @@ add to `~/AGENTS.md` and win where they differ.
 
 A change another repo needs is made in that repo, under its own AGENTS.md, on its own branch and
 ticket. Do not edit files outside this repo from a session started here.
+
+Exception, tooling tickets: ZAB-21 (agent queue) and similar tickets change shared tools in
+`~/bin` (repo `wiggdevin/zs-bin`). Do that work in `~/bin` under `~/AGENTS.md`, with its own
+branch, and name the ZAB ticket in the commit. The ZAB ticket records the result and tracks
+acceptance; claim it with `zs-plane claim ZAB-21 --as <name> --anywhere` from `~/bin`.
 
 ## Hard rules (from BRIEF.md §6)
 - A person approves every send to a real person, every public post and every new spend.
