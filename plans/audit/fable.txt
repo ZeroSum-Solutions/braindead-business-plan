@@ -1,0 +1,25 @@
+The refined plan is written to `/Users/zero-suminc./projects/zs-agent-business/plans/v2-fable-refined-plan.md`. It is the only file I created; `plans/v1-original-plan.md` is unchanged and nothing is committed.
+
+**Main change:** v1 built three products in 30 days. v2 sells one offer in 30 days, delivers it with tools that work today, and builds platform parts only after a customer pays.
+
+**Adopted (30 changes, each mapped to its finding by audit line):**
+- **Scope:** one paid offer; the canvas build and write-capable MCP work are frozen behind three evidence gates (first cash, repeatable, canvas).
+- **Default offer:** AEO/SEO plus site plus booking for one local niche, with a free audit as the lead magnet. The team confirms it on ZAB-1.
+- **Writes:** v1's claim "every write is proposal + approval" is false today, so §2 now has three write tiers and role agents get read-only tools.
+- **Tenant data:** client records and brand kits stay in zs-business; Mish stays an internal workbench.
+- **Source terms:** I checked the live terms pages today. No Savee import into zs-design, no Rebrand industry packs, and no Paper benchmark or side-by-side.
+- **Higgsfield:** we sell outputs, not generation access. The plan sets a credit cap of 100 a day and 750 per cycle (my number, change it if you want), and no automatic Kie.ai or FAL fallback.
+- **Team and board:** one human operator and one reviewer own the pilot. §5 names the real loader (`plane/setup_zab.py`) and the seven real modules.
+
+**Rejected (12, each with the reason in the file).** The main ones:
+- Carbon said `zs-plane` rejects `ZAB` and that blocked tickets are labelled "Agent ready". Both are false on the live board.
+- Carbon's target of 3–5 paid closes in weeks 2–3 has no evidence behind it. The gate is one paid pilot by Dec 17, with three as the stretch.
+- Sol's inquiry-to-booking pilot as the first offer depends on the follow-up agent, SMS and calendar, which are off in production. It becomes the month-2 upsell.
+- Building leases, a reaper and an unattended ZAB loop now is platform work that both audits say to cut. Runs stay attended until the second gate.
+
+**Open for you (§7):**
+- Confirm the teammate emails for the ZS LazyGurl invites.
+- Approve the warm outreach list and first message before anyone sends.
+- Approve spend only if the team picks it: a Paper Pro seat, an AEO tracker, a cold-email stack, or a dollar cap for Kie.ai or FAL fallback.
+
+Week 1 needs no new money. The board fixes in §5 (ZAB-8 to ZAB-17) are listed as actions; I did not touch the board.

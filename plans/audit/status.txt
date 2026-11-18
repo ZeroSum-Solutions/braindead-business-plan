@@ -1,3 +1,4 @@
 sol exit 0
 carbon exit 0
 fable exit 1
+fable exit 0

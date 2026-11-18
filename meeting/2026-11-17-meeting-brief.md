@@ -2,7 +2,7 @@
 
 Board: ZS LazyGurl → project **ZAB (ZS Agent Business)**. CLI: `zs-plane list --project ZAB`.
 Full answers with sources: `research/02-meeting-questions/answers.md`. Plan: `plans/v1-original-plan.md`
-(the audited, refined v2 lands at `plans/v2-fable-refined-plan.md`).
+→ **use v2: `plans/v2-fable-refined-plan.md`** (Fable 5.2 refine of the Sol + Carbon audits: 30 changes, 12 rejected findings, each with evidence).
 
 ## Audit headline (GPT-6.1 Sol + Gemini 4 Carbon, read before the questions)
 Both auditors, independently, say the same four things. Full text: `plans/audit/sol.txt`, `plans/audit/carbon.txt`.
