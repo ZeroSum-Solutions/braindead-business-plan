@@ -147,7 +147,7 @@ def cell(text):
 
 def lic(r):
     if r["use"] == "base-core":
-        return f"{r['core_license']} core (avoid {r['avoid']})"
+        return f"{r['core_license']} core; not this part: {r['avoid']}"
     return r.get("core_license") or r["license"]
 
 
