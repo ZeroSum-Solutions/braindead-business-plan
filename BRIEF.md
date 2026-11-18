@@ -4,6 +4,8 @@ The anchor for the team and the agents. Read this first. When a ticket, plan or 
 this page, this page wins until the team changes it. Change it only through a logged decision
 (`plane/decide.sh`). Detail lives in `plans/v3-launch-plan-jan14.md`.
 
+Page view: `docs/brief.html` (regenerate it when this file changes).
+
 Last changed: 2026-11-17. Status: **draft — items marked ⚠ are settled in the grill session.**
 
 ## 1. Why we exist
