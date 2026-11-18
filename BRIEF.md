@@ -6,7 +6,7 @@ this page, this page wins until the team changes it. Change it only through a lo
 
 Page view: `docs/brief.html` (regenerate it when this file changes).
 
-Last changed: 2026-11-17 (grill round 1). Status: **draft — items marked ⚠ are settled in the grill session.**
+Last changed: 2026-11-17 (grill round 2). Status: **draft — items marked ⚠ are settled in the grill session.**
 
 ## 1. Why we exist
 Small businesses can run on agents: they get found, booked and followed up without hiring.
@@ -21,21 +21,32 @@ On launch day, these are true:
 3. Paying pilot clients exist, and at least one has accepted delivered work.
 4. Our canvas, MCP tools and agent team made the launch assets.
 
-Jan 14 opens the **public side: the online portal where people build their own business themselves**.
-Until then the agency sells and delivers by hand, to earn money, test every step on real projects and
-show backers that people want it. The booking portal goes live earlier, for the agency (ZAB-44).
+**Jan 14: everything is built and soft-launched to friends and family. Jan 15–27: find and fix bugs.
+Jan 27: the public goes live** (ZAB-45). The portal is where people build their own business
+themselves. Until then the agency sells and delivers by hand, to earn money, test every step on real
+projects and show backers that people want it. The booking portal goes live earlier, for the agency
+(ZAB-44).
 
-⚠ Launch targets (proposed): **3 paid pilots signed, 1 delivered and accepted with a case study,
-$10,000 cash collected by 2027-01-14.**
+⚠ Launch targets: **not set.** We sell services, not the platform: each branch (AEO, websites, tools
+like the one built for Laura, smaller) is sold as a tool once it is tested and works. Earlier work does
+not count (ZAB-48). Free first clients vs paid, and the numbers, are in grill round 3.
 
 ## 3. What we sell
 **A one-stop shop for starting a business and running it on AI**, with the canvas behind it for
 marketing, video and websites (ZAB-1). Two versions: the agency (we do it, from now) and self-serve
-(the Jan 14 portal). The agency delivers the websites we already build, plus AEO, plus the back-end
+(the portal). Jan 14 v1 has everything live: the guided start-your-business flow (sign up, answer
+questions, agents draft a website, AEO starter pages and a booking page; the person edits and
+publishes), the agency, an enterprise option and the canvas. The agency delivers the websites we already build, plus AEO, plus the back-end
 systems (booking, CRM, follow-up). Fulfilled with tools we own: Mish (`od agency build`), zs-design,
 zs-business.
 
-Existing price ladder (sales kit of 2026-11-10, a starting point, not settled):
+**Prices for solo operators (ZAB-7):** agency Launch Kit **$1,500** one-off (site, portfolio, booking,
+AEO setup, social profiles); founding price **$750** for the first 3 clients in exchange for case-study
+rights; Care plan **$99/month**. Self-serve in three tiers: **Solo $49, Pro $99, Enterprise $499 a
+month**, set by business size, features, seats and departments, with usage limits on image generation
+and agents. Meagan dissents: self-serve at $37 or less. ⚠ Trial or first-month pricing: round 3.
+
+Price ladder for established businesses (sales kit of 2026-11-10, kept):
 $1,000 read-only check → website audit from $1,500 → assessment from $2,500 → first workflow from
 $5,000 → Care $750/month; Hub Studio $99/month, Pro $199/month. Floor: $200 per founder hour.
 
@@ -48,17 +59,19 @@ picks come from a data set of businesses ChatGPT and Claude recommend (ZAB-50). 
 
 | Track | Outcome by launch | Owner | Tickets |
 |---|---|---|---|
-| A. Sell | Pilots signed, delivered, paid; offer page live | Alex, Meagan | ZAB-1, 7, 32–38 |
+| A. Sell | Clients signed, delivered, paid; offer page live | Alex, Meagan | ZAB-1, 7, 32–38 |
 | B. Market | Launch campaign live; AEO pages ranking in AI answers | Meagan, Alex | ZAB-3, 4, 6, 17, 39–43 |
-| C. Canvas | Our prototype makes the launch assets (C1–C6 pass by Dec 28) | Alex, Devin | ZAB-8, 10–12, 22–31 |
+| C. Canvas | Ships in the product on Jan 14; makes our launch assets (C1–C6 pass by Dec 28) | Alex, Devin | ZAB-8, 10–12, 22–31 |
 | Platform | Domain MCPs and agent roles (SEO/AEO, content, sales first) | Devin | ZAB-5, 14–16, 18, 21 |
 
 Weekly cycles W1 (Nov 17–23) to W8 (Jan 5–14) on the ZAB board. Go/no-go: ZAB-44 on Jan 13.
 Rhythm: Monday cycle review; a daily written check-in on the board (done, next, stuck); decisions
 logged the same day. Sell runs by email and text; no phone calls needed.
+Hours a week until Jan 27 (ZAB-46): Devin 40, Alex 15, Meagan 15 (minimum). About 70 plus AI.
 
-## 5. The canvas (decided, ZAB-8)
-A private prototype for our own use and study. **Never sold.** Board view (Excalidraw) plus flow view
+## 5. The canvas (ZAB-8, changed in round 2)
+**Part of the product.** It must become lightweight and do everything a business needs to market
+itself: websites, video, 3D, not only site code. We also use it to market ourselves. Board view (Excalidraw) plus flow view
 (`@xyflow/react`), on Mish's media runtime (Higgsfield, HyperFrames, Kie) and `premium-video-engine`.
 Savee and Rebrand Gallery are live panels, links only. Paper is not used in this track.
 
@@ -71,8 +84,16 @@ Savee and Rebrand Gallery are live panels, links only. Paper is not used in this
 - Every ticket says what "done" looks like. One review round, then escalate.
 
 ## 7. What we do not do before launch
-MCP marketplaces, generic AI wrapper SaaS, faceless channels, selling the canvas, copying third-party
+MCP marketplaces, generic AI wrapper SaaS, faceless channels, paid ads (tabled until the product is
+further along, checked every Monday; Devin said yes in principle, ZAB-47), copying third-party
 catalogues (Savee, Rebrand Gallery, Refero, 60fps).
+
+## 7a. Marketing (ZAB-3)
+Channel 1: a build-in-public short vertical video on Instagram and TikTok every day for 58 days
+("Day 1 of 58: building a company that lets anyone build a business from nothing"), with b-roll of
+the build and a team video once a week. No revenue promise in the hook. Meagan is on camera only in
+the first and last video. Channel 2: warm email. AEO content runs alongside. Name: not settled; each
+person brings 5 ideas on Nov 24 (ZAB-51).
 
 ## 8. How we measure
 Paid pilots, accepted work, cash collected, booked calls, and AI-answer citations for our 20 target

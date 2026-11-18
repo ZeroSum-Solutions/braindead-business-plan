@@ -1,17 +1,22 @@
 {
   "title": "Launch brief grill",
-  "updated": "2026-11-17T21:00:00-08:00",
-  "round": 2,
-  "status": "Round 2 is open. Pick who you are, then press Yes to accept a recommendation or write your own answer and press Change.",
+  "updated": "2026-11-17T21:45:00-08:00",
+  "round": 3,
+  "status": "Round 2 is applied from the meeting recording (6:59–7:36 PM) and logged on the board. Round 3 is open: answer here with Yes or Change.",
   "ideas": [
     "Recorded: the full grill meeting, Fluid Voice 6:20–6:54 PM → meeting/2026-11-17-grill-transcript.md",
+    "Recorded: grill round 2, Fluid Voice 6:59–7:36 PM → meeting/2026-11-17-grill-round2-transcript.md",
     "Serve people who run a business basically by themselves: they sell products online, or sell themselves as a service (a physical service or what they know).",
     "Many of them do not know where to begin: how to build a website, a social media presence, a portfolio.",
     "Example: Mark. Great at interior design, it is his passion, but he is scared and does not know where to start. He could be our first customer.",
     "Two versions: a self-serve one where people work it all out themselves, and the agency (we do it for them), which runs from the start up to launch.",
     "Launch is the public side going live.",
     "A key launch measure: the booking portal is live, because the agency side needs it to take clients.",
-    "Ideas come straight from the room: copy, paste, and they go in."
+    "Ideas come straight from the room: copy, paste, and they go in.",
+    "A product idea: record a meeting, and AI turns it into a brief and checks the work against it.",
+    "An AI that teaches people AI is okay.",
+    "Hook: “58 days to build a company that lets anyone build a business from nothing.”",
+    "Ask Seb (e-com, GLP-1 company) about paid ads when we get there."
   ],
   "research": [
     {
@@ -140,33 +145,35 @@
           "id": "Q8",
           "title": "Jan 14 finish, or Jan 27?",
           "ticket": "ZAB-45",
-          "status": "open",
+          "status": "changed",
           "body": "Round 1 set Jan 14 as the day the public self-serve portal opens. The v3 plan also had Jan 27 as the 'done' review. Which date is the real finish line?",
           "rec": "Jan 14 is the public launch: portal open and the launch campaign out. Jan 15–27 is the test-and-fix window with the first self-serve sign-ups. Jan 27 is the done review, where we score the launch targets.",
           "options": [
             "Jan 14 is launch day and also the finish",
             "Jan 14 is launch; Jan 15–27 is test and fix; Jan 27 is the done review",
             "Move launch to Jan 27"
-          ]
+          ],
+          "answer": "Jan 14: everything built, soft launch to friends and family. Jan 15–27: fix bugs. Jan 27: public go-live."
         },
         {
           "id": "Q9",
           "title": "What the Jan 14 self-serve portal is",
           "ticket": "ZAB-1",
-          "status": "open",
+          "status": "changed",
           "body": "The Jan 14 portal is where people build their own business. What does version 1 actually do on day one? It has to be small enough to ship in 8 weeks next to agency work.",
           "rec": "A guided “start your business” flow. Sign up, answer questions about the business, and agents draft a website, AEO starter pages and a booking page from our templates. The person edits and publishes. The social kit comes after launch. The canvas is never part of it.",
           "options": [
             "Guided start flow: questions in, agents draft the site, AEO pages and booking page",
             "Full self-serve builder with social kit and content",
             "Waitlist page only; product later"
-          ]
+          ],
+          "answer": "Everything live on Jan 14: the start-your-business flow as recommended, plus the agency, an enterprise option and the canvas. The canvas is part of the product: lightweight, and it does everything to market a business (sites, video, 3D)."
         },
         {
           "id": "Q10",
           "title": "Prices: agency starter and self-serve",
           "ticket": "ZAB-7",
-          "status": "open",
+          "status": "changed",
           "body": "We now sell to solo operators starting out, not established local businesses. Research: done-for-you starters sell at $699–2,400 (template) to $2,500–6,600 (custom); a solo's tools cost $30–60 a month.",
           "rec": "Agency “Launch Kit” at $1,500 one-off: site, portfolio, booking, AEO setup and social profiles. Founding price $750 for the first 3 clients in exchange for case-study rights. Optional Care plan at $99 a month. Self-serve portal at $29 a month. The old price ladder stays for established businesses.",
           "options": [
@@ -174,42 +181,46 @@
             "Founding price for the first clients",
             "Monthly care plan",
             "Self-serve monthly price"
-          ]
+          ],
+          "answer": "Launch Kit $1,500, founding $750 for the first 3, Care $99/mo: yes. Self-serve in tiers: Solo $49, Pro $99, Enterprise $499 a month, with usage limits. Meagan dissents: $37 or less."
         },
         {
           "id": "Q11",
           "title": "Launch targets and a backer",
           "ticket": "ZAB-48",
-          "status": "open",
+          "status": "changed",
           "body": "The brief still says 3 clients / 1 delivered / $10k. With the agency selling until Jan 14 and a backer in mind, what do we hold ourselves to?",
-          "rec": "By Jan 14: 5 paid agency clients, 3 delivered with case studies, $5,000 cash in. Self-serve sign-up target is set at the Jan 27 review. Backer talks start after the first delivered case study and use the launch numbers. Devin owns the backer track."
+          "rec": "By Jan 14: 5 paid agency clients, 3 delivered with case studies, $5,000 cash in. Self-serve sign-up target is set at the Jan 27 review. Backer talks start after the first delivered case study and use the launch numbers. Devin owns the backer track.",
+          "answer": "No money targets yet. Sell services, not the platform: sell each branch (AEO, websites, tools like Laura's) once it is tested and works. Earlier work does not count. Backer not discussed."
         },
         {
           "id": "Q12",
           "title": "Hours per week per owner",
           "ticket": "ZAB-46",
-          "status": "open",
+          "status": "settled",
           "body": "Owners are set. Hours are not. Plans fail when nobody says how much time they have.",
-          "rec": "Each person commits at least 15 hours a week until Jan 27 and writes their own number here with Change. We plan the work to the smallest number."
+          "rec": "Each person commits at least 15 hours a week until Jan 27 and writes their own number here with Change. We plan the work to the smallest number.",
+          "answer": "Devin 40, Alex 15, Meagan 15 hours a week (minimum). About 70 plus AI."
         },
         {
           "id": "Q13",
           "title": "Paid ads before pilot money?",
           "ticket": "ZAB-47",
-          "status": "open",
+          "status": "changed",
           "body": "Alex raised $20 a day on ads. Paid ads are new money, so Devin says yes or no.",
           "rec": "No paid ads until the first client is delivered (about Dec 15). Then a $20 a day Instagram/Meta test for 14 days, capped at $300 before a review. Devin gives the final yes. Until then: organic videos and warm outreach.",
           "options": [
             "Ads now",
             "Ads after the first delivered client",
             "No ads before launch"
-          ]
+          ],
+          "answer": "Devin says yes, but ads are tabled until the product is further along. Check every Monday; likely mid-December."
         },
         {
           "id": "Q14",
           "title": "Top two channels",
           "ticket": "ZAB-3",
-          "status": "open",
+          "status": "changed",
           "body": "We can't do every channel well with three people. Which two get our time first?",
           "rec": "1) Build-in-public short videos on Instagram and TikTok (Alex). 2) Warm outreach by email and text (Alex and Meagan). Cold email is third. AEO is the long game and runs in the background.",
           "options": [
@@ -218,40 +229,99 @@
             "Cold email",
             "AEO content",
             "Paid ads"
-          ]
+          ],
+          "answer": "1) Build-in-public vertical videos every day for 58 days, b-roll of the build, a team video weekly; no revenue promise in the hook; Meagan on camera first and last only. 2) Warm email. AEO alongside."
         },
         {
           "id": "Q15",
           "title": "Brand and name at launch",
-          "ticket": "—",
-          "status": "open",
+          "ticket": "ZAB-51",
+          "status": "changed",
           "body": "The agency sells as ZeroSum now. The self-serve portal needs a name people remember.",
-          "rec": "Launch the agency under ZeroSum. The Market owners (Meagan and Alex) shortlist 5 product names for the portal by Nov 24; we pick one at the Nov 24 Monday review."
+          "rec": "Launch the agency under ZeroSum. The Market owners (Meagan and Alex) shortlist 5 product names for the portal by Nov 24; we pick one at the Nov 24 Monday review.",
+          "answer": "Not settled. Mishmash is out (different company). Everyone brings 5 names to the Nov 24 meeting; we pick one of the 15 (ZAB-51)."
         }
       ]
     },
     {
       "n": 3,
-      "name": "Spend and outreach",
+      "name": "Clients, canvas, camera",
       "after": "Round 2",
       "questions": [
         {
           "id": "Q16",
-          "title": "Higgsfield Black Friday deal",
-          "ticket": "ZAB-49",
-          "status": "queued"
+          "title": "Free first clients, or founding price?",
+          "ticket": "ZAB-48",
+          "status": "open",
+          "body": "Alex wants free first clients so bugs cost nobody money. Round 2 kept the $750 founding price. Mark is the first prospect.",
+          "rec": "The first 2 clients are free in exchange for a case study and weekly feedback; Mark is offered one of them. The next 3 pay the $750 founding price, then $1,500. Targets for the Monday review: 2 free delivered and 3 founding signed by Jan 14.",
+          "options": [
+            "First 2 free, then $750 founding, then $1,500",
+            "All founding clients pay $750",
+            "Free until the product works"
+          ]
         },
         {
           "id": "Q17",
-          "title": "Cold-email domains and sender",
-          "ticket": "ZAB-40",
-          "status": "queued"
+          "title": "What the canvas does on Jan 14",
+          "ticket": "ZAB-22",
+          "status": "open",
+          "body": "The canvas is now in the product. 'Everything' (sites, video, 3D) next to the portal and agency work is a lot for 58 days.",
+          "rec": "On Jan 14 a customer can make a website, a short vertical video and an image ad from a template in the canvas. 3D and long video come after Jan 27. C1–C6 still pass by Dec 28 on our own launch assets.",
+          "options": [
+            "Sites + short video + image ads on Jan 14; 3D and long video later",
+            "All of it on Jan 14"
+          ]
         },
         {
           "id": "Q18",
+          "title": "Who is on camera, and who directs",
+          "ticket": "ZAB-17",
+          "status": "open",
+          "body": "The daily videos need a face and a director. Meagan is on camera only first and last. Alex makes the clips (ZAB-17). An AI avatar came up.",
+          "rec": "Devin is the face of the daily video. Alex directs, films and edits. Meagan appears in the first and last. No AI avatar that claims to be a real person. Video 1 goes up this week.",
+          "options": [
+            "Devin on camera, Alex directs and edits",
+            "AI avatar as the face",
+            "Rotate"
+          ]
+        },
+        {
+          "id": "Q19",
+          "title": "Self-serve trial and first month",
+          "ticket": "ZAB-7",
+          "status": "open",
+          "body": "Ideas in the room: a cheaper first month, or a higher first month (the build) and lower after. A free trial costs us real compute.",
+          "rec": "No free trial. A 14-day money-back promise instead. The first month is the tier price. Devin drafts the tier limits (usage, seats, departments) by Dec 1.",
+          "options": [
+            "No free trial; 14-day money-back",
+            "Higher first month, lower after",
+            "Free trial with limits"
+          ]
+        },
+        {
+          "id": "Q20",
+          "title": "Higgsfield Black Friday deal",
+          "ticket": "ZAB-49",
+          "status": "open",
+          "body": "The deal is about 64% off. The canvas now ships video to customers, so we use more credits. New spend needs Devin's yes.",
+          "rec": "Yes: buy the yearly Higgsfield plan at the Black Friday price before it ends. Devin confirms the exact amount first."
+        },
+        {
+          "id": "Q21",
           "title": "Warm list, and the first message to Mark",
           "ticket": "ZAB-32",
-          "status": "queued"
+          "status": "open",
+          "body": "Warm email is channel 2. Mark is the first prospect.",
+          "rec": "Alex and Meagan each list 20 warm contacts on ZAB-32 by Nov 21. Meagan sends Mark the free-pilot offer this week, after a person approves the exact text."
+        },
+        {
+          "id": "Q22",
+          "title": "Cold email: now or later",
+          "ticket": "ZAB-40",
+          "status": "open",
+          "body": "Cold email is third in line. It needs new sending domains and warm-up time.",
+          "rec": "Later. No new domains before Jan 27. Revisit at the Jan 27 review."
         }
       ]
     }
@@ -315,6 +385,51 @@
     {
       "text": "Build-log clips = build-in-public videos. Alex makes them.",
       "ticket": "ZAB-17",
+      "when": "2026-11-17"
+    },
+    {
+      "text": "Jan 14 soft launch to friends and family; Jan 27 public go-live.",
+      "ticket": "ZAB-45",
+      "when": "2026-11-17"
+    },
+    {
+      "text": "Jan 14 v1: start-your-business flow, agency, enterprise option and the canvas.",
+      "ticket": "ZAB-1",
+      "when": "2026-11-17"
+    },
+    {
+      "text": "Reversed: the canvas is part of the product, not a private prototype.",
+      "ticket": "ZAB-8",
+      "when": "2026-11-17"
+    },
+    {
+      "text": "Launch Kit $1,500 · founding $750 × 3 · Care $99/mo · self-serve Solo $49 / Pro $99 / Enterprise $499.",
+      "ticket": "ZAB-7",
+      "when": "2026-11-17"
+    },
+    {
+      "text": "Sell each branch as a tool once it works. No money targets yet.",
+      "ticket": "ZAB-48",
+      "when": "2026-11-17"
+    },
+    {
+      "text": "Hours: Devin 40, Alex 15, Meagan 15 a week.",
+      "ticket": "ZAB-46",
+      "when": "2026-11-17"
+    },
+    {
+      "text": "Paid ads: yes in principle, tabled; check every Monday.",
+      "ticket": "ZAB-47",
+      "when": "2026-11-17"
+    },
+    {
+      "text": "Daily build-in-public video for 58 days; warm email second.",
+      "ticket": "ZAB-3",
+      "when": "2026-11-17"
+    },
+    {
+      "text": "Name: 5 ideas each on Nov 24.",
+      "ticket": "ZAB-51",
       "when": "2026-11-17"
     }
   ]
