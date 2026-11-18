@@ -1,0 +1,86 @@
+[
+ {
+  "repo": "neuregex/freefield",
+  "url": "https://github.com/neuregex/freefield",
+  "area": "canvas",
+  "subarea": "AI media canvas",
+  "what": "Open-source Higgsfield on ComfyUI: about 120 image, video, VFX and audio apps on open-weight models, with a web UI and server.",
+  "license": "MIT",
+  "license_note": "Code MIT; each model's weights carry their own licence. Runs ComfyUI (GPL-3.0) as a separate backend.",
+  "use": "base",
+  "fit": 5,
+  "language": "Python"
+ },
+ {
+  "repo": "D3voz/openjutsu",
+  "url": "https://github.com/D3voz/openjutsu",
+  "area": "canvas",
+  "subarea": "AI media canvas",
+  "what": "One-click character swap for videos, a local Higgsfield Genjutsu alternative on ComfyUI (Next.js app).",
+  "license": "MIT",
+  "license_note": "ComfyUI backend is GPL-3.0; face models may be non-commercial.",
+  "use": "base",
+  "fit": 3,
+  "language": "TypeScript"
+ },
+ {
+  "repo": "wide-trace/open-higgsfield",
+  "url": "https://github.com/wide-trace/open-higgsfield",
+  "area": "canvas",
+  "subarea": "AI media canvas",
+  "what": "Next.js studio for image and video generation: one prompt bar, per-model settings, run history.",
+  "license": "none",
+  "license_note": "No LICENSE file: all rights reserved. Study only.",
+  "use": "test-only",
+  "fit": 4,
+  "language": "TypeScript"
+ },
+ {
+  "repo": "SegFault42/HeliosGen",
+  "url": "https://github.com/SegFault42/HeliosGen",
+  "area": "canvas",
+  "subarea": "AI media canvas",
+  "what": "Self-hosted generative AI desktop app, a Higgsfield/OpenArt/Freepik alternative (Next.js + desktop build).",
+  "license": "none",
+  "license_note": "No LICENSE file: all rights reserved. Ships a prebuilt .dmg; run from source only, in a sandbox.",
+  "use": "test-only",
+  "fit": 3,
+  "language": "TypeScript"
+ },
+ {
+  "repo": "xeronsh/KomaSlate",
+  "url": "https://github.com/xeronsh/KomaSlate",
+  "area": "canvas",
+  "subarea": "Storyboard",
+  "what": "Local-first, non-destructive AI storyboard workspace with shot retakes and versions.",
+  "license": "none",
+  "license_note": "No LICENSE file (NOTICE only): all rights reserved. Study only.",
+  "use": "test-only",
+  "fit": 4,
+  "language": "TypeScript"
+ },
+ {
+  "repo": "whystrohm/shotkit",
+  "url": "https://github.com/whystrohm/shotkit",
+  "area": "canvas",
+  "subarea": "Storyboard",
+  "what": "Claude Code storyboard skill: a one-line brief or a footage folder becomes a shot board.",
+  "license": "Apache-2.0",
+  "license_note": "",
+  "use": "base",
+  "fit": 3,
+  "language": "Python"
+ },
+ {
+  "repo": "higgsfield-ai/cli",
+  "url": "https://github.com/higgsfield-ai/cli",
+  "area": "canvas",
+  "subarea": "Media provider",
+  "what": "Official Higgsfield CLI for jobs and models; the API we already pay for.",
+  "license": "MIT",
+  "license_note": "CLI is MIT; Higgsfield service terms govern use of outputs (ZAB-56).",
+  "use": "base",
+  "fit": 4,
+  "language": "Shell"
+ }
+]
