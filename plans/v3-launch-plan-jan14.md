@@ -35,7 +35,7 @@ and freezes are removed.
 |---|---|---|---|
 | 1 · Nov 17–23 | Confirm niche + offer (ZAB-1); Offer + Leads Briefs (ZAB-7); warm list drafted | AEO baseline of our site (ZAB-6); watchlist (ZAB-4); channel pick (ZAB-3) | C1 app skeleton + board view; C2 reference panels (zs-design, Savee live) |
 | 2 · Nov 24–30 (Thanksgiving) | Warm outreach starts (human sends); discovery calls booked through zs-business | ZeroSum demo site via `od agency build`; cold domains bought and warming (Devin approves spend) | C3 flow view + image nodes (Higgsfield) |
-| 3 · Dec 1–7 | First sales calls; `business.operating_brief` read-only MCP (ZAB-14) | Founder build-log clips start; 2 AEO articles | C4 video + storyboard nodes (Higgsfield i2v, HyperFrames, premium-video-engine) |
+| 3 · Dec 1–7 | First sales calls; `business.operating_brief` read-only MCP (ZAB-14) | Founder build-in-public short videos start (screen recordings of our agents working, cut into 30–60 s clips); 2 AEO articles | C4 video + storyboard nodes (Higgsfield i2v, HyperFrames, premium-video-engine) |
 | 4 · Dec 8–14 | Target: first paid pilot signed | `marketing.campaign_readiness` (ZAB-15); first UGC ad | C5 artboard formats + brand kit + export |
 | 5 · Dec 15–21 | Deliver pilot 1 (site + AEO + booking) using the canvas for assets | Cold email live on warmed domains | C6 canvas MCP tools; agents run flows; `design.research_brief` (ZAB-16) |
 | 6 · Dec 22–28 | Pilot 1 acceptance; case study draft | Launch content calendar built in the canvas | C7 hardening: acceptance tests, sandboxed previews |
