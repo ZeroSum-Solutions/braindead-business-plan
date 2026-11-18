@@ -1,8 +1,12 @@
 # Team meeting — 2026-11-17
 
 Board: ZS LazyGurl → project **ZAB (ZS Agent Business)**. CLI: `zs-plane list --project ZAB`.
-Full answers with sources: `research/02-meeting-questions/answers.md`. Plan: `plans/v1-original-plan.md`
-→ **use v2: `plans/v2-fable-refined-plan.md`** (Fable 5.2 refine of the Sol + Carbon audits: 30 changes, 12 rejected findings, each with evidence).
+Full answers with sources: `research/02-meeting-questions/answers.md`.
+
+**Current plan: `plans/v3-launch-plan-jan14.md`** (Devin, 2026-11-17): launch **2027-01-14**; sell, market
+and build the canvas in parallel; no gates. Board: 8 weekly cycles (W1 Nov 17–23 … W8 Jan 5–14).
+v1 (`plans/v1-original-plan.md`) and v2 (`plans/v2-fable-refined-plan.md`, Fable 5.2 refine of the Sol +
+Carbon audits) stay for reference. The audit headline below is v2 context; v3 overrides points 1 and 2.
 
 ## Audit headline (GPT-6.1 Sol + Gemini 4 Carbon, read before the questions)
 Both auditors, independently, say the same four things. Full text: `plans/audit/sol.txt`, `plans/audit/carbon.txt`.
@@ -37,15 +41,13 @@ For each question: read the recommendation (1 min), grill it (5 min), decide, lo
 | 6 | SEO + AEO? | Checklist: allow AI crawlers → 40–60-word direct answers under question headings → schema + consistent entity data → Reddit/YouTube/review mentions → original data → Core Web Vitals → weekly citation tracking (Otterly from $29/mo, or Peec) → llms.txt last. First job: audit our own site. | Tracker choice | ZAB-6 |
 | 7 | Hormozi skills? | Run `100m-offers` then `100m-leads` on the Q1 pick. Money model: free AEO audit (attraction) → done-for-you setup (upsell) → self-serve tracker tier (downsell) → monthly retainer (continuity). Rule of 100 on one channel. | Accept offer draft | ZAB-7 |
 
-## Creative canvas (and Paper)
-- **My take:** use **Paper** now through its MCP (zero build). Build **our** canvas inside **Mish**, not
-  as a new app: a board view (Savee-style saves, Rebrand Gallery packs, live HTML artboards for sites,
-  ads, social) and a flow view (brief → references → copy → Higgsfield frames → video → HyperFrames →
-  export). Our edge over Paper: video/storyboard, reference library, client brand kits tied to
-  zs-business, and we can sell it.
-- Decide after three spikes: Paper on 3 real assets (ZAB-9), Savee → zs-design (ZAB-10), storyboard
-  clip (ZAB-12). Decision ticket: ZAB-8.
-- Rights: Savee / Rebrand Gallery / Refero / 60fps references are inspiration only, never shipped assets.
+## Creative canvas — decided (ZAB-8, v3 section 3)
+- Build **our canvas prototype now**, for our own use and study. Never sold.
+- Private app `canvas/app/` in this repo. Board view = Excalidraw; flow view = `@xyflow/react`.
+  Generation reuses Mish's media runtime (Higgsfield, HyperFrames, Kie) and `premium-video-engine`.
+- Savee and Rebrand Gallery = live panels, links only. Paper is not used in the canvas track
+  (ToS 4(iv): no use for a competing service). ZAB-9 cancelled.
+- Build tickets: ZAB-22 … ZAB-31 (C1–C10). Prototype acceptance by Dec 28; C10 makes the launch assets.
 
 ## MCP architecture (from the Codex discovery, already done)
 Own the domain MCPs (design, business, marketing); connectors behind them; Executor/Code Mode optional
@@ -53,5 +55,6 @@ Own the domain MCPs (design, business, marketing); connectors behind them; Execu
 proposal + approval. Evidence: `research/01-mcp-discovery/design-mcp-research/START-HERE.md`.
 
 ## Needs Devin / the team
-- Teammate names + emails for ZS LazyGurl invites (ZAB-19).
+- Teammate names + emails for ZS LazyGurl invites (ZAB-19), and one owner each for Sell, Market, Canvas.
+- Spend approvals: cold-email domains + sending tool (ZAB-40), AEO tracker, clip tool.
 - Path to the local Higgsfield clone (ZAB-13): not found under `~/projects`, home folder or zs-memory.

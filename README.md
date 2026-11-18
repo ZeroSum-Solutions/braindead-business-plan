@@ -8,7 +8,7 @@ Tracker: ZS LazyGurl project **ZAB**. `zs-plane list --project ZAB`, agents: `zs
 | Folder | What |
 |---|---|
 | `meeting/` | Meeting briefs, `decisions.md` (log via `plane/decide.sh`) |
-| `plans/` | `v1-original-plan.md` (kept unchanged), `v2-fable-refined-plan.md`, `audit/` (Sol 6.1 + Carbon audits) |
+| `plans/` | **`v3-launch-plan-jan14.md` (current: launch 2027-01-14)**, `v1-original-plan.md` (kept unchanged), `v2-fable-refined-plan.md`, `audit/` (Sol 6.1 + Carbon audits, Fable refine) |
 | `research/01-mcp-discovery/` | Copy of the Codex MCP discovery of 2026-11-16/17 (original stays in `~/Documents/Codex/2026-11-16/can-x20-2/outputs/`). Start at `design-mcp-research/START-HERE.md` |
 | `research/02-meeting-questions/` | Sourced answers to the team's 7 questions |
 | `plane/` | `tickets.json` + `setup_zab.py` (idempotent board loader), `decide.sh`, `open-q.sh` |

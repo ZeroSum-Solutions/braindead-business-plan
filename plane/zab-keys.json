@@ -4,102 +4,260 @@
   {
    "key": "ZAB-1",
    "title": "Q1 Decide: which AI business makes the most money for the least work (dogfood fit)",
-   "module": "Meeting Q&A"
+   "module": "Meeting Q&A",
+   "cycle": "W1"
   },
   {
    "key": "ZAB-2",
    "title": "Q2 Keep a proven-vs-trending list current",
-   "module": "Meeting Q&A"
+   "module": "Meeting Q&A",
+   "cycle": "W1"
   },
   {
    "key": "ZAB-3",
    "title": "Q3 Decide top 2 marketing channels and the automation stack for each",
-   "module": "Meeting Q&A"
+   "module": "Meeting Q&A",
+   "cycle": "W1"
   },
   {
    "key": "ZAB-4",
    "title": "Q4 Build the marketer and video-creator watchlist per channel",
-   "module": "Meeting Q&A"
+   "module": "Meeting Q&A",
+   "cycle": "W1"
   },
   {
    "key": "ZAB-5",
    "title": "Q5 Decide the agent-team method and the first 3 role agents",
-   "module": "Meeting Q&A"
+   "module": "Meeting Q&A",
+   "cycle": "W1"
   },
   {
    "key": "ZAB-6",
    "title": "Q6 SEO/AEO baseline audit of zerosumsolutions.com",
-   "module": "Meeting Q&A"
+   "module": "Meeting Q&A",
+   "cycle": "W1"
   },
   {
    "key": "ZAB-7",
    "title": "Q7 Hormozi: write the Offer Brief and Leads Brief for the chosen model",
-   "module": "Meeting Q&A"
+   "module": "Meeting Q&A",
+   "cycle": "W1"
   },
   {
    "key": "ZAB-8",
-   "title": "Decide canvas path: Paper now, our canvas in Mish later (or not)",
-   "module": "Creative canvas"
+   "title": "Canvas decision: build our study prototype now (never sold); Paper stays out of the canvas track",
+   "module": "Creative canvas",
+   "cycle": null
   },
   {
    "key": "ZAB-9",
-   "title": "Reconnect Paper MCP and test it on 3 real ZeroSum assets",
-   "module": "Creative canvas"
+   "title": "Paper test on ZeroSum assets (cancelled: Paper ToS 4(iv), competing service)",
+   "module": "Creative canvas",
+   "cycle": null
   },
   {
    "key": "ZAB-10",
-   "title": "Spike: Savee boards into zs-design references",
-   "module": "Creative canvas"
+   "title": "Savee live panel: read our saves and boards through the Savee MCP (links only)",
+   "module": "Creative canvas",
+   "cycle": "W1"
   },
   {
    "key": "ZAB-11",
-   "title": "Authenticate Rebrand Gallery MCP and build one industry reference pack",
-   "module": "Creative canvas"
+   "title": "Authenticate Rebrand Gallery MCP for the canvas live panel (links only)",
+   "module": "Creative canvas",
+   "cycle": "W2"
   },
   {
    "key": "ZAB-12",
    "title": "Spike: storyboard flow brief -> frames -> clip (Higgsfield + HyperFrames)",
-   "module": "Creative canvas"
+   "module": "Creative canvas",
+   "cycle": "W2"
   },
   {
    "key": "ZAB-13",
    "title": "Locate the local Higgsfield clone",
-   "module": "Creative canvas"
+   "module": "Creative canvas",
+   "cycle": null
   },
   {
    "key": "ZAB-14",
    "title": "business.operating_brief read-only MCP tool in zs-business",
-   "module": "Domain MCPs"
+   "module": "Domain MCPs",
+   "cycle": "W3"
   },
   {
    "key": "ZAB-15",
    "title": "marketing.campaign_readiness read-only MCP tool",
-   "module": "Domain MCPs"
+   "module": "Domain MCPs",
+   "cycle": "W4"
   },
   {
    "key": "ZAB-16",
    "title": "design.research_brief MCP tool in zs-design",
-   "module": "Domain MCPs"
+   "module": "Domain MCPs",
+   "cycle": "W5"
   },
   {
    "key": "ZAB-17",
-   "title": "Dogfood week 1: 1 UGC ad, 5 short clips, 3 AEO articles for ZeroSum",
-   "module": "Marketing engine"
+   "title": "Dogfood: weekly founder build-log clips and AEO articles for ZeroSum to launch",
+   "module": "Marketing engine",
+   "cycle": "W3"
   },
   {
    "key": "ZAB-18",
    "title": "Write the 3 role-agent profiles (tools, model lane, done-check, gate)",
-   "module": "Agent team"
+   "module": "Agent team",
+   "cycle": "W1"
   },
   {
    "key": "ZAB-19",
    "title": "Invite the team to ZS LazyGurl",
-   "module": "Project ops"
+   "module": "Project ops",
+   "cycle": "W1"
   },
   {
    "key": "ZAB-20",
-   "title": "Review plan v2 (Sol + Carbon audit, Fable refine) against v1",
-   "module": "Project ops"
+   "title": "Review plan v3 (launch 2027-01-14) with the team",
+   "module": "Project ops",
+   "cycle": "W1"
+  },
+  {
+   "key": "ZAB-22",
+   "title": "Canvas C1: canvas/app skeleton + board view (Excalidraw) with artboards",
+   "module": "Creative canvas",
+   "cycle": "W1"
+  },
+  {
+   "key": "ZAB-23",
+   "title": "Canvas C2: reference panels (zs-design, Savee live, Rebrand live)",
+   "module": "Creative canvas",
+   "cycle": "W1"
+  },
+  {
+   "key": "ZAB-24",
+   "title": "Canvas C3: flow view (@xyflow/react) + image nodes on Mish's Higgsfield runtime",
+   "module": "Creative canvas",
+   "cycle": "W2"
+  },
+  {
+   "key": "ZAB-25",
+   "title": "Canvas C4: storyboard + video nodes (Higgsfield i2v, HyperFrames, premium-video-engine)",
+   "module": "Creative canvas",
+   "cycle": "W3"
+  },
+  {
+   "key": "ZAB-26",
+   "title": "Canvas C5: artboard formats, brand kit, export PNG/MP4/HTML",
+   "module": "Creative canvas",
+   "cycle": "W4"
+  },
+  {
+   "key": "ZAB-27",
+   "title": "Canvas C6: canvas MCP tools (create_project, add_artboard, run_flow, get_asset, export)",
+   "module": "Creative canvas",
+   "cycle": "W5"
+  },
+  {
+   "key": "ZAB-28",
+   "title": "Canvas C7: hardening (acceptance tests, sandboxed previews, versioned assets)",
+   "module": "Creative canvas",
+   "cycle": "W6"
+  },
+  {
+   "key": "ZAB-29",
+   "title": "Canvas C8: agent team runs 3 real ZAB tickets end to end through the canvas",
+   "module": "Creative canvas",
+   "cycle": "W7"
+  },
+  {
+   "key": "ZAB-30",
+   "title": "Canvas C9: bug bash",
+   "module": "Creative canvas",
+   "cycle": "W8"
+  },
+  {
+   "key": "ZAB-31",
+   "title": "Canvas C10: produce the launch asset set in the canvas",
+   "module": "Creative canvas",
+   "cycle": "W8"
+  },
+  {
+   "key": "ZAB-32",
+   "title": "Sell: warm-outreach list (50 names) and first message draft",
+   "module": "Business model + offer",
+   "cycle": "W1"
+  },
+  {
+   "key": "ZAB-33",
+   "title": "Sell: discovery-call booking flow in zs-business",
+   "module": "Business model + offer",
+   "cycle": "W2"
+  },
+  {
+   "key": "ZAB-34",
+   "title": "Sell: one-page offer, pricing and pilot agreement",
+   "module": "Business model + offer",
+   "cycle": "W2"
+  },
+  {
+   "key": "ZAB-35",
+   "title": "Sell: first paid pilot signed",
+   "module": "Business model + offer",
+   "cycle": "W4"
+  },
+  {
+   "key": "ZAB-36",
+   "title": "Deliver pilot 1: site (od agency build) + AEO + booking",
+   "module": "Business model + offer",
+   "cycle": "W5"
+  },
+  {
+   "key": "ZAB-37",
+   "title": "Case study from pilot 1",
+   "module": "Business model + offer",
+   "cycle": "W6"
+  },
+  {
+   "key": "ZAB-38",
+   "title": "Launch offer page + booking live on zerosumsolutions.com",
+   "module": "Business model + offer",
+   "cycle": "W8"
+  },
+  {
+   "key": "ZAB-39",
+   "title": "Market: ZeroSum demo site via od agency build",
+   "module": "Marketing engine",
+   "cycle": "W2"
+  },
+  {
+   "key": "ZAB-40",
+   "title": "Market: cold-email domains and sending tool (Devin approves spend)",
+   "module": "Marketing engine",
+   "cycle": "W2"
+  },
+  {
+   "key": "ZAB-41",
+   "title": "Market: cold email live on warmed domains",
+   "module": "Marketing engine",
+   "cycle": "W5"
+  },
+  {
+   "key": "ZAB-42",
+   "title": "Market: launch content calendar built in the canvas",
+   "module": "Marketing engine",
+   "cycle": "W6"
+  },
+  {
+   "key": "ZAB-43",
+   "title": "Market: schedule the launch campaign and AEO tracking",
+   "module": "Marketing engine",
+   "cycle": "W8"
+  },
+  {
+   "key": "ZAB-44",
+   "title": "LAUNCH 2027-01-14: go/no-go checklist",
+   "module": "Project ops",
+   "cycle": "W8"
   }
  ]
 }

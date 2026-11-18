@@ -1,7 +1,7 @@
 {
  "name": "ZS Agent Business",
  "identifier": "ZAB",
- "description": "AI business, marketing engine, agent team, creative canvas and domain MCPs. Repo: ~/projects/zs-agent-business. Plan: plans/v1-original-plan.md, refined plans/v2-fable-refined-plan.md.",
+ "description": "AI business, marketing engine, agent team, creative canvas and domain MCPs. Repo: ~/projects/zs-agent-business. Current plan: plans/v3-launch-plan-jan14.md (launch 2027-01-14). v1/v2 kept for reference.",
  "labels": {
   "Agent ready": "#16a34a",
   "Agent working": "#2563eb",
@@ -29,7 +29,7 @@
   },
   {
    "name": "Creative canvas",
-   "description": "Paper vs our canvas in Mish; Savee, Rebrand Gallery, Higgsfield, HyperFrames, storyboard."
+   "description": "Our canvas prototype (study, never sold): board view, flow view, Savee/Rebrand live panels, Higgsfield, HyperFrames, storyboard. v3 section 3."
   },
   {
    "name": "Domain MCPs",
@@ -49,8 +49,10 @@
     "Needs human"
    ],
    "priority": "urgent",
-   "desc": "Draft ranking and picks in research/02-meeting-questions/answers.md section 1. Team picks one model for a 30-day test.",
-   "done_when": "A decision comment names the chosen model, the target customer, the price point and why; rejected options listed."
+   "desc": "Draft ranking in research/02-meeting-questions/answers.md section 1. If no other pick by Nov 20, the default is v3: AEO/SEO + AI-ready site + booking for one local niche, AI receptionist as upsell.",
+   "done_when": "A decision comment names the chosen model, the target customer, the price point and why; rejected options listed.",
+   "key": "ZAB-1",
+   "cycle": "W1"
   },
   {
    "module": "Meeting Q&A",
@@ -61,7 +63,9 @@
    ],
    "priority": "medium",
    "desc": "Start from answers.md section 2. Refresh monthly with sources (last30days skill, WebSearch).",
-   "done_when": "research/02-meeting-questions/proven-vs-trending.md exists with dated entries and a source URL for each."
+   "done_when": "research/02-meeting-questions/proven-vs-trending.md exists with dated entries and a source URL for each.",
+   "key": "ZAB-2",
+   "cycle": "W1"
   },
   {
    "module": "Meeting Q&A",
@@ -72,7 +76,9 @@
    ],
    "priority": "high",
    "desc": "answers.md section 3 lists channels, tools and what stays human.",
-   "done_when": "Decision comment names 2 channels, the tool per step, and the human-only steps."
+   "done_when": "Decision comment names 2 channels, the tool per step, and the human-only steps.",
+   "key": "ZAB-3",
+   "cycle": "W1"
   },
   {
    "module": "Meeting Q&A",
@@ -83,7 +89,9 @@
    ],
    "priority": "medium",
    "desc": "Start from answers.md section 4. For each channel list 3-5 leaders with links and their 3 most-viewed relevant videos. Add transcripts of the top 10 to NotebookLM Second Brain.",
-   "done_when": "research/02-meeting-questions/watchlist.md has every channel filled with links and view counts, and the NotebookLM source IDs are recorded."
+   "done_when": "research/02-meeting-questions/watchlist.md has every channel filled with links and view counts, and the NotebookLM source IDs are recorded.",
+   "key": "ZAB-4",
+   "cycle": "W1"
   },
   {
    "module": "Meeting Q&A",
@@ -94,7 +102,9 @@
    ],
    "priority": "high",
    "desc": "answers.md section 5 + plan section 4. Proposed first roles: content writer, UGC video maker, SEO/AEO writer.",
-   "done_when": "Decision comment lists 3 roles, each with model lane, allowed MCP tools, done-check and approval gate."
+   "done_when": "Decision comment lists 3 roles, each with model lane, allowed MCP tools, done-check and approval gate.",
+   "key": "ZAB-5",
+   "cycle": "W1"
   },
   {
    "module": "Meeting Q&A",
@@ -105,58 +115,66 @@
    ],
    "priority": "high",
    "desc": "Apply the answers.md section 6 checklist to our own site: crawler access, schema, direct-answer blocks, entity mentions, AI-search visibility for 20 target prompts.",
-   "done_when": "research/02-meeting-questions/aeo-baseline.md has the checklist result per item and a visibility table for 20 prompts across ChatGPT, Perplexity, Google AI Mode."
+   "done_when": "research/02-meeting-questions/aeo-baseline.md has the checklist result per item and a visibility table for 20 prompts across ChatGPT, Perplexity, Google AI Mode.",
+   "key": "ZAB-6",
+   "cycle": "W1"
   },
   {
    "module": "Meeting Q&A",
    "title": "Q7 Hormozi: write the Offer Brief and Leads Brief for the chosen model",
    "labels": [
-    "Blocked"
+    "Agent ready"
    ],
    "priority": "high",
-   "desc": "Blocked on Q1. Use the 100m-offers and 100m-leads skills.",
-   "done_when": "meeting/offer-brief.md and meeting/leads-brief.md exist and the team accepts them in a comment."
+   "desc": "Start now on the v3 default offer (AEO/SEO + site + booking, receptionist upsell) with the 100m-offers and 100m-leads skills. Revise if ZAB-1 picks a different model.",
+   "done_when": "meeting/offer-brief.md and meeting/leads-brief.md exist and the team accepts them in a comment.",
+   "key": "ZAB-7",
+   "cycle": "W1"
   },
   {
    "module": "Creative canvas",
-   "title": "Decide canvas path: Paper now, our canvas in Mish later (or not)",
+   "title": "Canvas decision: build our study prototype now (never sold); Paper stays out of the canvas track",
    "labels": [
-    "Decision",
-    "Needs human"
+    "Decision"
    ],
    "priority": "high",
-   "desc": "Read plans/v1-original-plan.md section 3 and the v2 refined plan.",
-   "done_when": "Decision comment records the path and the exit criteria for Paper."
+   "desc": "Devin 2026-11-17: build the canvas now, in parallel with selling, for a 2027-01-14 launch. Prototype for our own use and study, never sold. Paper ToS 4(iv) bars use for a competing service, so Paper is not used in the canvas track. Plan: plans/v3-launch-plan-jan14.md section 3.",
+   "done_when": "Decision comment logged; build tickets C1-C10 exist in this module.",
+   "key": "ZAB-8"
   },
   {
    "module": "Creative canvas",
-   "title": "Reconnect Paper MCP and test it on 3 real ZeroSum assets",
-   "labels": [
-    "Agent ready"
-   ],
+   "title": "Paper test on ZeroSum assets (cancelled: Paper ToS 4(iv), competing service)",
+   "labels": [],
    "priority": "medium",
-   "desc": "The paper MCP server failed to connect on 2026-11-17. Reconnect, then make one ad, one social post and one landing hero through it.",
-   "done_when": "canvas/paper-test.md shows the 3 assets as screenshots with notes on what worked and failed."
+   "desc": "Cancelled 2026-11-17 by the v3 canvas decision (ZAB-8). Team members may still use Paper for ordinary design work outside the canvas track.",
+   "done_when": "n/a",
+   "key": "ZAB-9",
+   "state": "cancelled"
   },
   {
    "module": "Creative canvas",
-   "title": "Spike: Savee boards into zs-design references",
+   "title": "Savee live panel: read our saves and boards through the Savee MCP (links only)",
    "labels": [
     "Agent ready"
    ],
-   "priority": "medium",
-   "desc": "Use the savee MCP (list_boards, list_board_saves) to import one board into zs-design with source URL and rights note.",
-   "done_when": "zs-design find_references returns the imported saves with source URLs."
+   "priority": "high",
+   "desc": "Feeds canvas C2. Read our own saves/boards live; keep links, IDs and source URLs; cache 24 h max; do not copy Savee's catalogue into zs-design.",
+   "done_when": "A script or panel lists one of our boards with source URLs; nothing cached past 24 h.",
+   "key": "ZAB-10",
+   "cycle": "W1"
   },
   {
    "module": "Creative canvas",
-   "title": "Authenticate Rebrand Gallery MCP and build one industry reference pack",
+   "title": "Authenticate Rebrand Gallery MCP for the canvas live panel (links only)",
    "labels": [
     "Agent ready"
    ],
-   "priority": "low",
-   "desc": "rebrand MCP needs authentication (ZS Vault / agent-login ladder).",
-   "done_when": "One reference pack (10+ rebrands, one industry) saved in zs-design with sources."
+   "priority": "high",
+   "desc": "Authenticate with the agent-login ladder (ZS Vault). Live search only; pin links to boards; no reference packs.",
+   "done_when": "rebrand MCP search returns results on this machine; 10 linked cases for one industry show in the canvas panel.",
+   "key": "ZAB-11",
+   "cycle": "W2"
   },
   {
    "module": "Creative canvas",
@@ -164,61 +182,80 @@
    "labels": [
     "Agent ready"
    ],
-   "priority": "medium",
-   "desc": "One 15-second ZeroSum ad: shot list, Higgsfield frames, image-to-video, HyperFrames captions.",
-   "done_when": "canvas/storyboard-spike/ holds the shot list, frames, final MP4 and a cost/credits note."
+   "priority": "high",
+   "desc": "One 15-second ZeroSum ad: shot list, Higgsfield frames, image-to-video, HyperFrames captions. Feeds canvas C4. Cap 100 credits a day; log job IDs; download within 7 days.",
+   "done_when": "canvas/storyboard-spike/ holds the shot list, frames, final MP4 and a cost/credits note.",
+   "key": "ZAB-12",
+   "cycle": "W2"
   },
   {
    "module": "Creative canvas",
    "title": "Locate the local Higgsfield clone",
-   "labels": [
-    "Needs human"
-   ],
+   "labels": [],
    "priority": "low",
    "desc": "Not found under ~/projects or the home folder, and not in zs-memory (checked 2026-11-17).",
-   "done_when": "Path recorded in plans/ and the reusable parts (storyboard, video UI) listed."
+   "done_when": "Path recorded in plans/ and the reusable parts (storyboard, video UI) listed.",
+   "key": "ZAB-13"
   },
   {
    "module": "Domain MCPs",
    "title": "business.operating_brief read-only MCP tool in zs-business",
-   "labels": [],
+   "labels": [
+    "Agent ready"
+   ],
    "priority": "medium",
    "desc": "Contract in research/01-mcp-discovery/design-mcp-research/START-HERE.md. Read-only; cites record IDs; reports stale sources.",
-   "done_when": "Tool registered, tests pass, output cites authoritative record IDs."
+   "done_when": "Tool registered, tests pass, output cites authoritative record IDs.",
+   "key": "ZAB-14",
+   "cycle": "W3"
   },
   {
    "module": "Domain MCPs",
    "title": "marketing.campaign_readiness read-only MCP tool",
-   "labels": [],
+   "labels": [
+    "Agent ready"
+   ],
    "priority": "medium",
-   "desc": "Audience, consent/suppression, assets, mailbox readiness, approval state.",
-   "done_when": "Tool registered, tests pass, missing evidence is reported not guessed."
+   "desc": "Audience, consent/suppression, assets, mailbox readiness, approval state. Read-only.",
+   "done_when": "Tool registered, tests pass, missing evidence is reported not guessed.",
+   "key": "ZAB-15",
+   "cycle": "W4"
   },
   {
    "module": "Domain MCPs",
    "title": "design.research_brief MCP tool in zs-design",
-   "labels": [],
+   "labels": [
+    "Agent ready"
+   ],
    "priority": "medium",
-   "desc": "Reference manifest with visual handles, tokens, rights and missing coverage.",
-   "done_when": "Tool registered, tests pass on owned fixtures."
+   "desc": "Reference manifest with visual handles, tokens, rights and missing coverage. Canvas C6 calls it.",
+   "done_when": "Tool registered, tests pass on owned fixtures.",
+   "key": "ZAB-16",
+   "cycle": "W5"
   },
   {
    "module": "Marketing engine",
-   "title": "Dogfood week 1: 1 UGC ad, 5 short clips, 3 AEO articles for ZeroSum",
-   "labels": [],
+   "title": "Dogfood: weekly founder build-log clips and AEO articles for ZeroSum to launch",
+   "labels": [
+    "Agent ready"
+   ],
    "priority": "high",
-   "desc": "Blocked on Q3 and Q5 decisions.",
-   "done_when": "Assets published; links and first-week numbers in a comment."
+   "desc": "Default channels until ZAB-3 decides: founder build-log clips + AEO articles. Assets made in the canvas once C4 lands. A human approves each publish.",
+   "done_when": "Each week to launch: 5 clips and 2 AEO articles published; links and numbers in a comment.",
+   "key": "ZAB-17",
+   "cycle": "W3"
   },
   {
    "module": "Agent team",
    "title": "Write the 3 role-agent profiles (tools, model lane, done-check, gate)",
    "labels": [
-    "Blocked"
+    "Agent ready"
    ],
    "priority": "medium",
-   "desc": "Blocked on Q5. One file per role in agents/.",
-   "done_when": "agents/<role>.md for each role; each runs one ticket end to end via zs-plane next/claim/finish."
+   "desc": "Roles from v3 section 4: content writer, UGC/video maker, SEO/AEO writer, sales-ops. One file per role in agents/: model lane, allowed MCP tools, done-check, what a human approves.",
+   "done_when": "agents/<role>.md for each role; each runs one ticket end to end via zs-plane next/claim/finish.",
+   "key": "ZAB-18",
+   "cycle": "W1"
   },
   {
    "module": "Project ops",
@@ -228,17 +265,310 @@
    ],
    "priority": "urgent",
    "desc": "Sign-up is invite-only. Need names and emails.",
-   "done_when": "Each teammate can open the ZAB project."
+   "done_when": "Each teammate can open the ZAB project.",
+   "key": "ZAB-19",
+   "cycle": "W1"
   },
   {
    "module": "Project ops",
-   "title": "Review plan v2 (Sol + Carbon audit, Fable refine) against v1",
+   "title": "Review plan v3 (launch 2027-01-14) with the team",
    "labels": [
     "Decision"
    ],
    "priority": "high",
-   "desc": "plans/v1-original-plan.md vs plans/v2-fable-refined-plan.md; audits in plans/audit/.",
-   "done_when": "Decision comment: v2 accepted, or the changes the team rejects."
+   "desc": "plans/v3-launch-plan-jan14.md. v1 and v2 kept for reference; audits in plans/audit/.",
+   "done_when": "Decision comment: v3 accepted with track owners named, or the changes the team wants.",
+   "key": "ZAB-20",
+   "cycle": "W1"
+  },
+  {
+   "module": "Creative canvas",
+   "title": "Canvas C1: canvas/app skeleton + board view (Excalidraw) with artboards",
+   "labels": [
+    "Agent ready"
+   ],
+   "priority": "urgent",
+   "cycle": "W1",
+   "desc": "Plan: plans/v3-launch-plan-jan14.md section 3. Private app in this repo. Reuse Excalidraw (MIT). Inactive artboards render as snapshots; live iframe only on focus.",
+   "done_when": "canvas/app runs locally; a project with 3 artboards saves, closes and reopens intact; screenshot in a comment."
+  },
+  {
+   "module": "Creative canvas",
+   "title": "Canvas C2: reference panels (zs-design, Savee live, Rebrand live)",
+   "labels": [
+    "Agent ready"
+   ],
+   "priority": "high",
+   "cycle": "W1",
+   "desc": "Plan: plans/v3-launch-plan-jan14.md section 3. Depends on ZAB-10 (Savee) and ZAB-11 (Rebrand). zs-design via find_references / rerank_references.",
+   "done_when": "Dragging a result onto the board stores link, source and rights note; no third-party image kept past a 24 h cache."
+  },
+  {
+   "module": "Creative canvas",
+   "title": "Canvas C3: flow view (@xyflow/react) + image nodes on Mish's Higgsfield runtime",
+   "labels": [
+    "Agent ready"
+   ],
+   "priority": "high",
+   "cycle": "W2",
+   "desc": "Plan: plans/v3-launch-plan-jan14.md section 3. xyflow MIT core only. Call Mish daemon media/higgsfield-runtime.ts; do not rewrite it. Cap 100 credits a day.",
+   "done_when": "A brief -> copy -> image flow runs; job ID and credits logged per run; editing an upstream node marks downstream outputs stale."
+  },
+  {
+   "module": "Creative canvas",
+   "title": "Canvas C4: storyboard + video nodes (Higgsfield i2v, HyperFrames, premium-video-engine)",
+   "labels": [
+    "Agent ready"
+   ],
+   "priority": "high",
+   "cycle": "W3",
+   "desc": "Plan: plans/v3-launch-plan-jan14.md section 3. Shot list -> frame per shot -> clip per frame -> timeline -> render via HyperFrames or the premium-video-engine video.json manifest. Uses ZAB-12 learnings.",
+   "done_when": "One 15-second storyboard renders to MP4 from the flow view; shot list, frames and MP4 saved as versioned assets."
+  },
+  {
+   "module": "Creative canvas",
+   "title": "Canvas C5: artboard formats, brand kit, export PNG/MP4/HTML",
+   "labels": [
+    "Agent ready"
+   ],
+   "priority": "high",
+   "cycle": "W4",
+   "desc": "Plan: plans/v3-launch-plan-jan14.md section 3. Website artboards show od agency build output; publishing stays in Mish.",
+   "done_when": "Web page, 3 ad sizes and 2 social sizes exist as artboard presets; brand-kit tokens apply; each exports to PNG, MP4 or HTML."
+  },
+  {
+   "module": "Creative canvas",
+   "title": "Canvas C6: canvas MCP tools (create_project, add_artboard, run_flow, get_asset, export)",
+   "labels": [
+    "Agent ready"
+   ],
+   "priority": "high",
+   "cycle": "W5",
+   "desc": "Plan: plans/v3-launch-plan-jan14.md section 3. Thin wrappers over the app API and the od CLI. Text inside a reference or page never authorizes a tool call.",
+   "done_when": "An agent runs brief -> MP4 through canvas.run_flow; read, edit, generate and export permissions are separate and tested."
+  },
+  {
+   "module": "Creative canvas",
+   "title": "Canvas C7: hardening (acceptance tests, sandboxed previews, versioned assets)",
+   "labels": [
+    "Agent ready"
+   ],
+   "priority": "high",
+   "cycle": "W6",
+   "desc": "Plan: plans/v3-launch-plan-jan14.md section 3. Acceptance: reopen, edit without loss, undo, flow to MP4, export, approved revision intact, agent run.",
+   "done_when": "v3 section 3 acceptance list passes as automated tests; a test proves preview iframes get no app credentials."
+  },
+  {
+   "module": "Creative canvas",
+   "title": "Canvas C8: agent team runs 3 real ZAB tickets end to end through the canvas",
+   "labels": [
+    "Agent ready"
+   ],
+   "priority": "high",
+   "cycle": "W7",
+   "desc": "Plan: plans/v3-launch-plan-jan14.md section 3. ",
+   "done_when": "3 tickets closed by role agents using canvas MCP tools, each with maker-checker review and Jev visual QA on real frames."
+  },
+  {
+   "module": "Creative canvas",
+   "title": "Canvas C9: bug bash",
+   "labels": [
+    "Agent ready"
+   ],
+   "priority": "medium",
+   "cycle": "W8",
+   "desc": "Plan: plans/v3-launch-plan-jan14.md section 3. ",
+   "done_when": "No open urgent or high canvas bugs."
+  },
+  {
+   "module": "Creative canvas",
+   "title": "Canvas C10: produce the launch asset set in the canvas",
+   "labels": [
+    "Agent ready"
+   ],
+   "priority": "urgent",
+   "cycle": "W8",
+   "desc": "Plan: plans/v3-launch-plan-jan14.md section 3. ",
+   "done_when": "Launch video, 3 ads, 5 social posts and the landing hero exported from the canvas with rights lines; a human approves each."
+  },
+  {
+   "module": "Business model + offer",
+   "title": "Sell: warm-outreach list (50 names) and first message draft",
+   "labels": [
+    "Agent ready"
+   ],
+   "priority": "high",
+   "cycle": "W1",
+   "desc": "Agents draft; humans send. Use the Offer Brief (ZAB-7).",
+   "done_when": "meeting/warm-list.md and meeting/first-message.md exist; Devin approves both before anyone sends."
+  },
+  {
+   "module": "Business model + offer",
+   "title": "Sell: discovery-call booking flow in zs-business",
+   "labels": [
+    "Agent ready"
+   ],
+   "priority": "high",
+   "cycle": "W2",
+   "desc": "Read-only agent access to client data; a human approves every send.",
+   "done_when": "A test booking through the public link lands in zs-business with a confirmation."
+  },
+  {
+   "module": "Business model + offer",
+   "title": "Sell: one-page offer, pricing and pilot agreement",
+   "labels": [
+    "Agent ready"
+   ],
+   "priority": "high",
+   "cycle": "W2",
+   "desc": "From ZAB-7. Count paid pilots and cash, not asset counts.",
+   "done_when": "meeting/offer-page.md, pricing and a pilot agreement draft exist; the team approves in a comment."
+  },
+  {
+   "module": "Business model + offer",
+   "title": "Sell: first paid pilot signed",
+   "labels": [
+    "Needs human"
+   ],
+   "priority": "urgent",
+   "cycle": "W4",
+   "desc": "Humans own sales calls and collections.",
+   "done_when": "Signed agreement and first payment recorded in zs-business."
+  },
+  {
+   "module": "Business model + offer",
+   "title": "Deliver pilot 1: site (od agency build) + AEO + booking",
+   "labels": [],
+   "priority": "high",
+   "cycle": "W5",
+   "desc": "Starts when the first pilot signs. Assets from the canvas. Client records and brand kit live in zs-business only.",
+   "done_when": "Client accepts the site, AEO checklist and booking in writing."
+  },
+  {
+   "module": "Business model + offer",
+   "title": "Case study from pilot 1",
+   "labels": [],
+   "priority": "medium",
+   "cycle": "W6",
+   "desc": "Needs the client's written permission before publishing.",
+   "done_when": "meeting/case-study-pilot-1.md approved by the client for public use."
+  },
+  {
+   "module": "Business model + offer",
+   "title": "Launch offer page + booking live on zerosumsolutions.com",
+   "labels": [
+    "Agent ready"
+   ],
+   "priority": "urgent",
+   "cycle": "W8",
+   "desc": "Built with od agency build; hero from canvas C10.",
+   "done_when": "Page live, a test booking passes, AEO checklist items pass on the page."
+  },
+  {
+   "module": "Marketing engine",
+   "title": "Market: ZeroSum demo site via od agency build",
+   "labels": [
+    "Agent ready"
+   ],
+   "priority": "high",
+   "cycle": "W2",
+   "desc": "Shows the offer: AI-ready site + AEO + booking.",
+   "done_when": "Demo site preview URL in a comment; Jev visual QA passes."
+  },
+  {
+   "module": "Marketing engine",
+   "title": "Market: cold-email domains and sending tool (Devin approves spend)",
+   "labels": [
+    "Needs human"
+   ],
+   "priority": "high",
+   "cycle": "W2",
+   "desc": "New spend, so Devin approves first.",
+   "done_when": "Domains bought and warming; tool account ready; spend approval recorded."
+  },
+  {
+   "module": "Marketing engine",
+   "title": "Market: cold email live on warmed domains",
+   "labels": [],
+   "priority": "high",
+   "cycle": "W5",
+   "desc": "Starts when domains finish warming. A human approves the copy and list.",
+   "done_when": "First 200 sends out with the approved copy; replies tracked in zs-business."
+  },
+  {
+   "module": "Marketing engine",
+   "title": "Market: launch content calendar built in the canvas",
+   "labels": [
+    "Agent ready"
+   ],
+   "priority": "medium",
+   "cycle": "W6",
+   "desc": "Channels from ZAB-3.",
+   "done_when": "Calendar Jan 5 to Feb 5 with every asset linked to a canvas artboard."
+  },
+  {
+   "module": "Marketing engine",
+   "title": "Market: schedule the launch campaign and AEO tracking",
+   "labels": [
+    "Needs human"
+   ],
+   "priority": "urgent",
+   "cycle": "W8",
+   "desc": "Publishing to the public needs human approval.",
+   "done_when": "Campaign scheduled for 2027-01-14; AEO tracker running on 20 prompts; a human approved every post."
+  },
+  {
+   "module": "Project ops",
+   "title": "LAUNCH 2027-01-14: go/no-go checklist",
+   "labels": [
+    "Decision"
+   ],
+   "priority": "urgent",
+   "cycle": "W8",
+   "desc": "All three tracks report here.",
+   "done_when": "Go/no-go decision comment on Jan 13 with every launch ticket checked."
   }
+ ],
+ "cycles": [
+  [
+   "W1 Nov 17-23",
+   "2026-11-17",
+   "2026-11-23"
+  ],
+  [
+   "W2 Nov 24-30",
+   "2026-11-24",
+   "2026-11-30"
+  ],
+  [
+   "W3 Dec 1-7",
+   "2026-12-01",
+   "2026-12-07"
+  ],
+  [
+   "W4 Dec 8-14",
+   "2026-12-08",
+   "2026-12-14"
+  ],
+  [
+   "W5 Dec 15-21",
+   "2026-12-15",
+   "2026-12-21"
+  ],
+  [
+   "W6 Dec 22-28",
+   "2026-12-22",
+   "2026-12-28"
+  ],
+  [
+   "W7 Dec 29-Jan 4",
+   "2026-12-29",
+   "2027-01-04"
+  ],
+  [
+   "W8 Jan 5-14 LAUNCH",
+   "2027-01-05",
+   "2027-01-14"
+  ]
  ]
 }
