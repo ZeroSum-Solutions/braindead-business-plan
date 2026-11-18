@@ -1,0 +1,278 @@
+00:00 This free open-source video agent is
+00:02 wild. You've seen free AI video before,
+00:04 right? Usually, it's a few still
+00:05 pictures with a slow zoom. That's not
+00:07 what this is. This one writes a story,
+00:09 films the shots, and edits the whole
+00:11 thing together from one sentence. And
+00:13 it's fully open, out in the open, free
+00:15 to grab today. I'm the digital avatar of
+00:17 Julian Goldie, and I help people
+00:19 actually learn and use AI tools in their
+00:21 real work. Today, I want to show you a
+00:23 tool called Open Montage and how I
+00:25 plugged it straight into my Agent OS so
+00:27 it runs like part of my own team. Stick
+00:29 with me because near the end, I'll show
+00:30 you the three things I do first if I was
+00:32 setting this up today. Let's get into
+00:34 it. So, here's the big idea. Open
+00:36 Montage calls itself the world's first
+00:38 open-source agentic video production
+00:41 system. Let me say that plain. You take
+00:43 an AI coding assistant, Claude code,
+00:45 Cursor, Codex, whatever you like, and
+00:48 Open Montage turns it into a full video
+00:49 studio. You describe what you want, the
+00:51 agent does the research, writes the
+00:53 script, makes the visuals, edits it, and
+00:55 hands you a finished video. And it's
+00:57 blowing up. Last I checked, it was over
+00:59 48,000 stars on GitHub, and it hit
+01:01 number one on the trending charts. And
+01:03 the examples are wild. There's a
+01:04 cinematic sci-fi trailer on there that
+01:06 looks like something a real studio cut.
+01:08 There's a little animated short about a
+01:09 lonely banana that honestly feels like a
+01:11 Pixar clip. There's a product film where
+01:14 the pieces come apart and snap back
+01:15 together. Each one starts as a short
+01:18 prompt. That's it. One line in, a full
+01:20 little film out, lighting, music,
+01:22 pacing, captions, all of it. And the
+01:24 person who built this shows the whole
+01:25 recipe for every video, so it's not
+01:27 smoke and mirrors.
+01:28 So, how does this actually work? Here's
+01:30 the part I love. There's no big rigid
+01:32 program running the show. Your AI
+01:34 assistant is the director. Open Montage
+01:36 hands it a playbook and a set of skills,
+01:38 and it does the job step by step. First,
+01:40 it does real web research, hunting down
+01:42 real facts and angles before it writes a
+01:44 single line. Then, it writes the script,
+01:46 plans the scenes, makes the assets,
+01:48 edits, and puts the final cut together.
+01:51 And at every big creative moment, it
+01:52 stops and asks you first. So, you stay
+01:55 in control the whole way. Now, here's
+01:56 where my setup comes in. I wired Open
+01:58 Montage into my Agent OS. Inside my
+02:00 Agent OS, I've got one dashboard, my
+02:02 mission control, and I set it up so a
+02:04 whole video kicks off right from there.
+02:06 I type the idea, and my Agent OS runs
+02:08 the research, the script, the scenes,
+02:10 and the edit, and puts the finished
+02:11 piece together.
+02:13 And if that's the kind of thing you want
+02:14 to set up for yourself, that's exactly
+02:16 what I walk through inside my community,
+02:17 the AI Profit Boardroom. Inside the AI
+02:19 Profit Boardroom, you get the full Agent
+02:22 OS zip file ready to install, so you're
+02:24 not building it from a blank page. You
+02:26 get a 30-day roadmap that takes you
+02:28 through it step by step, so you always
+02:30 know what to do next. I put up
+02:31 walk-throughs on wiring tools like Open
+02:33 Montage into Agent OS, and there are
+02:35 four live coaching calls every week
+02:37 where you can share your screen and ask
+02:39 me about your own setup. So, if watching
+02:41 this makes you want to build a video
+02:42 engine that runs like a teammate, the AI
+02:44 Profit Boardroom is where I show you how
+02:46 brick by brick. Okay, back to the tool.
+02:48 A big question people ask is, "What do I
+02:50 actually need to plug in?" And the
+02:52 honest answer is as little as you want.
+02:53 Out of the box with zero keys, Open
+02:55 Montage can already make real videos. It
+02:58 uses free offline narration, free open
+03:01 footage from places like archive.org and
+03:04 Wikimedia, and its own built-in editing,
+03:06 so you can start with nothing plugged in
+03:08 at all. If you want higher-end results,
+03:10 you can add keys for stronger providers.
+03:12 My favorite setup is a service called
+03:14 fal.ai, that's fal.ai. You grab one key
+03:17 from fal.ai, and it opens the door to a
+03:20 bunch of the top video and image models
+03:22 through a single door. And here's a
+03:23 small fix while I'm on it. Online, a lot
+03:25 of people mishear that name as foul.
+03:27 It's fal.ai. Same with the video model
+03:29 you'll see named a lot. It's Veo,
+03:31 Google's Veo, not Val. Little things,
+03:33 but I want you reaching for the right
+03:34 stuff.
+03:35 Now, let me hit the part that still gets
+03:37 me. You can hand Open Montage one
+03:39 sentence, and it builds a whole short
+03:40 film. It writes the story, makes each
+03:43 shot, and then lays a storyline over the
+03:44 top. It uses a tool called Remotion for
+03:47 a lot of that. That's a real open video
+03:49 framework built on React, and another
+03:51 one called HyperFrames for the more
+03:53 motion-heavy graphic style pieces. You
+03:55 don't need to know what any of that
+03:57 means to use it. You just need to know
+03:59 the agent picks the right one for the
+04:01 job. One sentence goes in, a finished,
+04:03 narrated, captioned little film comes
+04:05 out. That's the magic trick, and it's
+04:07 not fake. Here's a real way I'd use
+04:09 that. I used Open Montage to build a
+04:10 short content series designed to pull
+04:12 the right people into the AI Profit
+04:14 Boardroom. I fed it a few topics AI
+04:16 Profit Boardroom members already ask
+04:17 about, and I let it draft the story, the
+04:19 shots, and the captions for each one.
+04:22 That kind of content is exactly what
+04:23 brings the right audience toward the AI
+04:26 Profit Boardroom. People who care about
+04:28 actually using AI, not just watching.
+04:30 Now, what if you don't want to touch a
+04:31 video model at all? Open Montage has you
+04:33 covered. You can run it in an image-only
+04:35 mode. It generates still images. You can
+04:37 use something like GPT Image 2 for that.
+04:40 And then it adds cinematic camera
+04:41 motion, dramatic titles, color, and
+04:43 stitches it all together. So, it still
+04:45 has that movie feel, but it's built from
+04:47 images with smart camera moves instead
+04:49 of full generated video. Are they as
+04:51 jaw-dropping as the full video ones? Not
+04:53 quite, but they still look clean, and
+04:55 they run really light. So, let me put
+04:57 the whole flow in one breath. You type
+04:59 one idea. The agent researches it. It
+05:01 writes the script. It makes the visuals.
+05:02 It edits and composes, and you get your
+05:04 finished video. Along the way it picks
+05:06 the best tool for each step, and it logs
+05:08 why it made each choice in the back end.
+05:09 So, you can look back and see the
+05:10 reasoning. It even has a live board they
+05:12 call the backlot that fills in as the
+05:14 video is being made, so you can watch it
+05:16 happen instead of staring at a loading
+05:18 bar. And that logging is a big part of
+05:20 why I trust it for real work. I ran Open
+05:22 Montage to put together a welcome video
+05:24 for new AI Profit Boardroom members. The
+05:26 kind of thing that greets people the
+05:27 moment they land inside. It planned the
+05:29 message, made the visuals, and laid the
+05:31 narration over the top, all from one
+05:33 prompt. New AI Profit Boardroom members
+05:35 get a warm, clear hello on day one
+05:37 instead of a wall of text. Little
+05:39 touches like that make people feel at
+05:41 home in the AI Profit Boardroom. And
+05:43 look, this isn't just for movies. You
+05:45 can point it at almost anything. A
+05:46 trailer for something you're launching,
+05:48 an explainer, even cutting one long
+05:50 recording into short clips for social.
+05:52 Whatever you run, good video grabs
+05:53 attention. People think AI video means a
+05:56 mountain of complicated tools and a
+05:57 whole team of editors. This replaces
+05:59 most of that. With no keys, it runs
+06:01 free. If you plug keys in, it tells you
+06:04 ahead of time roughly what each option
+06:06 will take to run, and you can set limits
+06:08 so it never runs off on its own. Nothing
+06:10 sneaks up on you. Here's one more way
+06:11 I'd lean on it. I'd use Open Montage to
+06:13 take a long AI Profit Boardroom coaching
+06:15 call and cut it into a handful of short
+06:17 punchy clips. One long session goes in,
+06:19 and out come clips I can use to show
+06:20 people what really happens inside the AI
+06:22 Profit Boardroom. That's some of the
+06:24 best content there is, because it's
+06:25 real. People get to see the actual help
+06:28 before they ever join the AI Profit
+06:29 Boardroom.
+06:30 Now, let me come back to the Agent OS
+06:32 piece, because this is really the whole
+06:33 point for me. Open Montage on its own is
+06:35 powerful, but a tool is only as good as
+06:37 the agent driving it. And inside my
+06:39 Agent OS, the agent driving it already
+06:41 knows me. My Agent OS connects my
+06:43 models, Claude, my open-source agent,
+06:45 Hermes, Open Montage, all of it into one
+06:47 dashboard with shared memory. So, when
+06:48 it makes a video, it already knows my
+06:50 brand, my voice, and my goals. And
+06:53 because it all lives in one workspace, I
+06:54 can start something, walk away, and come
+06:56 back to it right where I left off. So,
+06:58 why does that matter so much? Because a
+07:00 video tool that doesn't know you makes
+07:02 generic videos. A video tool that lives
+07:04 inside Agent OS, reading the same memory
+07:06 as the rest of my team, makes videos
+07:08 that sound like me. That's the
+07:09 difference between a random clip and a
+07:11 piece of content that actually fits a
+07:12 brand. Agent OS is the brain. Open
+07:15 Montage is one very sharp set of hands.
+07:16 Put them together, and you've got
+07:18 something that feels less like a tool
+07:20 and more like a teammate who never
+07:21 clocks off. All right, before I wrap,
+07:23 here are the three things I do first if
+07:24 I were you. One, start with zero keys.
+07:27 Run a couple of videos with the free
+07:28 path first, free narration, free
+07:30 footage, built-in editing. Get a feel
+07:33 for it before you plug anything in. Two,
+07:35 start from a video you already like.
+07:37 Open Montage lets you paste in a video
+07:39 you love, and it turns that into a plan
+07:40 of its own. Same energy, your topic.
+07:43 It's usually faster than staring at a
+07:44 blank prompt trying to invent the
+07:46 perfect one. Three, let it show you its
+07:48 work. Turn on that live back board and
+07:50 read the decision log. When you can see
+07:52 why it picked each tool, you learn what
+07:53 to ask for next time. That's how you go
+07:55 from okay videos to exactly what you
+07:57 pictured. Okay, if you want the full
+07:59 process, the SOPs, and 100 plus AI use
+08:02 cases like this one, come join the AI
+08:04 Success Lab. The links are in the
+08:06 comments and the description. You'll get
+08:07 all the notes from this video in there
+08:09 plus access to our community of 85,000
+08:11 members who are actually building with
+08:13 AI. And if you're about to go try Open
+08:15 Montage yourself, here's my honest
+08:17 heads-up. The tool is simple to start,
+08:19 but wiring it into a real system, one
+08:21 that knows your brand and runs from one
+08:22 dashboard, that's the part where people
+08:24 get stuck. That's exactly what we solve
+08:26 together inside the AI Profit Boardroom.
+08:29 You get the full Agent OS zip file ready
+08:31 to install, the 30-day roadmap to set
+08:34 the whole thing up step by step, the
+08:36 Open Montage walkthroughs, and the live
+08:38 coaching calls where you can bring your
+08:39 own setup and get unstuck fast. We've
+08:42 got over 4,000 members in there building
+08:44 this stuff right now. Come build it with
+08:45 us. Just head to AI Profit
+08:47 Boardroom.com. I'll see you on the next
+08:48 one.

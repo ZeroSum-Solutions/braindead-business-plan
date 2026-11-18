@@ -1,0 +1,244 @@
+{
+ "name": "ZS Agent Business",
+ "identifier": "ZAB",
+ "description": "AI business, marketing engine, agent team, creative canvas and domain MCPs. Repo: ~/projects/zs-agent-business. Plan: plans/v1-original-plan.md, refined plans/v2-fable-refined-plan.md.",
+ "labels": {
+  "Agent ready": "#16a34a",
+  "Agent working": "#2563eb",
+  "Needs human": "#f59e0b",
+  "Blocked": "#dc2626",
+  "Decision": "#7c3aed",
+  "Research": "#0891b2"
+ },
+ "modules": [
+  {
+   "name": "Meeting Q&A",
+   "description": "The seven team questions from the 2026-11-17 meeting. Answers draft: research/02-meeting-questions/answers.md"
+  },
+  {
+   "name": "Business model + offer",
+   "description": "Pick the model, build the Hormozi offer and leads plan."
+  },
+  {
+   "name": "Marketing engine",
+   "description": "Content, UGC video, outbound, SEO/AEO. Dogfood on ZeroSum first."
+  },
+  {
+   "name": "Agent team",
+   "description": "Role agents, supervisor, queue, maker-checker, human gates."
+  },
+  {
+   "name": "Creative canvas",
+   "description": "Paper vs our canvas in Mish; Savee, Rebrand Gallery, Higgsfield, HyperFrames, storyboard."
+  },
+  {
+   "name": "Domain MCPs",
+   "description": "design.*, business.*, marketing.* read-first MCP contracts over zs-design and zs-business."
+  },
+  {
+   "name": "Project ops",
+   "description": "Team access, plan reviews, housekeeping."
+  }
+ ],
+ "tickets": [
+  {
+   "module": "Meeting Q&A",
+   "title": "Q1 Decide: which AI business makes the most money for the least work (dogfood fit)",
+   "labels": [
+    "Decision",
+    "Needs human"
+   ],
+   "priority": "urgent",
+   "desc": "Draft ranking and picks in research/02-meeting-questions/answers.md section 1. Team picks one model for a 30-day test.",
+   "done_when": "A decision comment names the chosen model, the target customer, the price point and why; rejected options listed."
+  },
+  {
+   "module": "Meeting Q&A",
+   "title": "Q2 Keep a proven-vs-trending list current",
+   "labels": [
+    "Research",
+    "Agent ready"
+   ],
+   "priority": "medium",
+   "desc": "Start from answers.md section 2. Refresh monthly with sources (last30days skill, WebSearch).",
+   "done_when": "research/02-meeting-questions/proven-vs-trending.md exists with dated entries and a source URL for each."
+  },
+  {
+   "module": "Meeting Q&A",
+   "title": "Q3 Decide top 2 marketing channels and the automation stack for each",
+   "labels": [
+    "Decision",
+    "Needs human"
+   ],
+   "priority": "high",
+   "desc": "answers.md section 3 lists channels, tools and what stays human.",
+   "done_when": "Decision comment names 2 channels, the tool per step, and the human-only steps."
+  },
+  {
+   "module": "Meeting Q&A",
+   "title": "Q4 Build the marketer and video-creator watchlist per channel",
+   "labels": [
+    "Research",
+    "Agent ready"
+   ],
+   "priority": "medium",
+   "desc": "Start from answers.md section 4. For each channel list 3-5 leaders with links and their 3 most-viewed relevant videos. Add transcripts of the top 10 to NotebookLM Second Brain.",
+   "done_when": "research/02-meeting-questions/watchlist.md has every channel filled with links and view counts, and the NotebookLM source IDs are recorded."
+  },
+  {
+   "module": "Meeting Q&A",
+   "title": "Q5 Decide the agent-team method and the first 3 role agents",
+   "labels": [
+    "Decision",
+    "Needs human"
+   ],
+   "priority": "high",
+   "desc": "answers.md section 5 + plan section 4. Proposed first roles: content writer, UGC video maker, SEO/AEO writer.",
+   "done_when": "Decision comment lists 3 roles, each with model lane, allowed MCP tools, done-check and approval gate."
+  },
+  {
+   "module": "Meeting Q&A",
+   "title": "Q6 SEO/AEO baseline audit of zerosumsolutions.com",
+   "labels": [
+    "Research",
+    "Agent ready"
+   ],
+   "priority": "high",
+   "desc": "Apply the answers.md section 6 checklist to our own site: crawler access, schema, direct-answer blocks, entity mentions, AI-search visibility for 20 target prompts.",
+   "done_when": "research/02-meeting-questions/aeo-baseline.md has the checklist result per item and a visibility table for 20 prompts across ChatGPT, Perplexity, Google AI Mode."
+  },
+  {
+   "module": "Meeting Q&A",
+   "title": "Q7 Hormozi: write the Offer Brief and Leads Brief for the chosen model",
+   "labels": [
+    "Blocked"
+   ],
+   "priority": "high",
+   "desc": "Blocked on Q1. Use the 100m-offers and 100m-leads skills.",
+   "done_when": "meeting/offer-brief.md and meeting/leads-brief.md exist and the team accepts them in a comment."
+  },
+  {
+   "module": "Creative canvas",
+   "title": "Decide canvas path: Paper now, our canvas in Mish later (or not)",
+   "labels": [
+    "Decision",
+    "Needs human"
+   ],
+   "priority": "high",
+   "desc": "Read plans/v1-original-plan.md section 3 and the v2 refined plan.",
+   "done_when": "Decision comment records the path and the exit criteria for Paper."
+  },
+  {
+   "module": "Creative canvas",
+   "title": "Reconnect Paper MCP and test it on 3 real ZeroSum assets",
+   "labels": [
+    "Agent ready"
+   ],
+   "priority": "medium",
+   "desc": "The paper MCP server failed to connect on 2026-11-17. Reconnect, then make one ad, one social post and one landing hero through it.",
+   "done_when": "canvas/paper-test.md shows the 3 assets as screenshots with notes on what worked and failed."
+  },
+  {
+   "module": "Creative canvas",
+   "title": "Spike: Savee boards into zs-design references",
+   "labels": [
+    "Agent ready"
+   ],
+   "priority": "medium",
+   "desc": "Use the savee MCP (list_boards, list_board_saves) to import one board into zs-design with source URL and rights note.",
+   "done_when": "zs-design find_references returns the imported saves with source URLs."
+  },
+  {
+   "module": "Creative canvas",
+   "title": "Authenticate Rebrand Gallery MCP and build one industry reference pack",
+   "labels": [
+    "Agent ready"
+   ],
+   "priority": "low",
+   "desc": "rebrand MCP needs authentication (ZS Vault / agent-login ladder).",
+   "done_when": "One reference pack (10+ rebrands, one industry) saved in zs-design with sources."
+  },
+  {
+   "module": "Creative canvas",
+   "title": "Spike: storyboard flow brief -> frames -> clip (Higgsfield + HyperFrames)",
+   "labels": [
+    "Agent ready"
+   ],
+   "priority": "medium",
+   "desc": "One 15-second ZeroSum ad: shot list, Higgsfield frames, image-to-video, HyperFrames captions.",
+   "done_when": "canvas/storyboard-spike/ holds the shot list, frames, final MP4 and a cost/credits note."
+  },
+  {
+   "module": "Creative canvas",
+   "title": "Locate the local Higgsfield clone",
+   "labels": [
+    "Needs human"
+   ],
+   "priority": "low",
+   "desc": "Not found under ~/projects or the home folder, and not in zs-memory (checked 2026-11-17).",
+   "done_when": "Path recorded in plans/ and the reusable parts (storyboard, video UI) listed."
+  },
+  {
+   "module": "Domain MCPs",
+   "title": "business.operating_brief read-only MCP tool in zs-business",
+   "labels": [],
+   "priority": "medium",
+   "desc": "Contract in research/01-mcp-discovery/design-mcp-research/START-HERE.md. Read-only; cites record IDs; reports stale sources.",
+   "done_when": "Tool registered, tests pass, output cites authoritative record IDs."
+  },
+  {
+   "module": "Domain MCPs",
+   "title": "marketing.campaign_readiness read-only MCP tool",
+   "labels": [],
+   "priority": "medium",
+   "desc": "Audience, consent/suppression, assets, mailbox readiness, approval state.",
+   "done_when": "Tool registered, tests pass, missing evidence is reported not guessed."
+  },
+  {
+   "module": "Domain MCPs",
+   "title": "design.research_brief MCP tool in zs-design",
+   "labels": [],
+   "priority": "medium",
+   "desc": "Reference manifest with visual handles, tokens, rights and missing coverage.",
+   "done_when": "Tool registered, tests pass on owned fixtures."
+  },
+  {
+   "module": "Marketing engine",
+   "title": "Dogfood week 1: 1 UGC ad, 5 short clips, 3 AEO articles for ZeroSum",
+   "labels": [],
+   "priority": "high",
+   "desc": "Blocked on Q3 and Q5 decisions.",
+   "done_when": "Assets published; links and first-week numbers in a comment."
+  },
+  {
+   "module": "Agent team",
+   "title": "Write the 3 role-agent profiles (tools, model lane, done-check, gate)",
+   "labels": [
+    "Blocked"
+   ],
+   "priority": "medium",
+   "desc": "Blocked on Q5. One file per role in agents/.",
+   "done_when": "agents/<role>.md for each role; each runs one ticket end to end via zs-plane next/claim/finish."
+  },
+  {
+   "module": "Project ops",
+   "title": "Invite the team to ZS LazyGurl",
+   "labels": [
+    "Needs human"
+   ],
+   "priority": "urgent",
+   "desc": "Sign-up is invite-only. Need names and emails.",
+   "done_when": "Each teammate can open the ZAB project."
+  },
+  {
+   "module": "Project ops",
+   "title": "Review plan v2 (Sol + Carbon audit, Fable refine) against v1",
+   "labels": [
+    "Decision"
+   ],
+   "priority": "high",
+   "desc": "plans/v1-original-plan.md vs plans/v2-fable-refined-plan.md; audits in plans/audit/.",
+   "done_when": "Decision comment: v2 accepted, or the changes the team rejects."
+  }
+ ]
+}

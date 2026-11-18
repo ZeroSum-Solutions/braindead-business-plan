@@ -1,0 +1,6 @@
+.............................Executor OAuth: canonical Vault save failed; tokens kept in recovery entry executor_local_pilot_oauth_recovery, promoted on next use
+....................................
+----------------------------------------------------------------------
+Ran 65 tests in 29.593s
+
+OK

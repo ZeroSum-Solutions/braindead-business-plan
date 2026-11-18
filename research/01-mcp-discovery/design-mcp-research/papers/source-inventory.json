@@ -1,0 +1,110 @@
+{
+  "checked_at": "2026-11-16 America/Los_Angeles",
+  "sources": [
+    {
+      "id": "alexzhang13.github.io-1906754334",
+      "url": "https://alexzhang13.github.io/blog/2026/mgh/",
+      "title": "The Mismanaged Geniuses Hypothesis | Alex L. Zhang",
+      "fetched_via": "crawl4ai-local",
+      "http_status": "200",
+      "harvest_path": "/Users/zero-suminc./Documents/Codex/2026-11-16/can-x20-2/work/papers-design-mcp/harvest/alexzhang13.github.io-1906754334.md",
+      "sha256": "04090c8224191fb6b5d28ff7cccdab442af11bacdc4465cffba7c56509a03207",
+      "bytes": 11540,
+      "read_scope": "full essay or README/project page",
+      "archived_file": "sources/04090c822419-alexzhang13.github.io-1906754334.md"
+    },
+    {
+      "id": "arxiv.org-1668372566",
+      "url": "https://arxiv.org/html/2403.03163v2",
+      "title": "Design2Code: Benchmarking Multimodal Code Generation for Automated Front-End Engineering",
+      "fetched_via": "crawl4ai-local",
+      "http_status": "200",
+      "harvest_path": "/Users/zero-suminc./Documents/Codex/2026-11-16/can-x20-2/work/papers-design-mcp/harvest/arxiv.org-1668372566.md",
+      "sha256": "2c9702e41fb78dd94c5780791f82e23f4bb4d09da0f98049b9b5c5fede5db4c1",
+      "bytes": 91526,
+      "read_scope": "main methods/results/limits and relevant appendices",
+      "archived_file": "sources/2c9702e41fb7-arxiv.org-1668372566.md"
+    },
+    {
+      "id": "arxiv.org-2136619382",
+      "url": "https://arxiv.org/html/2512.24601v1",
+      "title": "Recursive Language Models",
+      "fetched_via": "crawl4ai-local",
+      "http_status": "200",
+      "harvest_path": "/Users/zero-suminc./Documents/Codex/2026-11-16/can-x20-2/work/papers-design-mcp/harvest/arxiv.org-2136619382.md",
+      "sha256": "6a1da05aa017e559729c4c514549580962e85d9e9389b728c3704fd5aa15912f",
+      "bytes": 148581,
+      "read_scope": "main methods/results/limits and relevant appendices",
+      "archived_file": "sources/6a1da05aa017-arxiv.org-2136619382.md"
+    },
+    {
+      "id": "arxiv.org-2638210623",
+      "url": "https://arxiv.org/html/2609.37725",
+      "title": "Context Language Models",
+      "fetched_via": "crawl4ai-local",
+      "http_status": "200",
+      "harvest_path": "/Users/zero-suminc./Documents/Codex/2026-11-16/can-x20-2/work/papers-design-mcp/harvest/arxiv.org-2638210623.md",
+      "sha256": "804dc95984e01af9aac4ea26ae27862e4846751d15892bca33db4ef03ffae548",
+      "bytes": 131984,
+      "read_scope": "main methods/results/limits and relevant appendices",
+      "archived_file": "sources/804dc95984e0-arxiv.org-2638210623.md"
+    },
+    {
+      "id": "arxiv.org-3752372089",
+      "url": "https://arxiv.org/html/2512.24601v3",
+      "title": "Recursive Language Models",
+      "fetched_via": "crawl4ai-local",
+      "http_status": "200",
+      "harvest_path": "/Users/zero-suminc./Documents/Codex/2026-11-16/can-x20-2/work/papers-design-mcp/harvest/arxiv.org-3752372089.md",
+      "sha256": "fd1ca200fb1172b8a222a03b3625221292a9ba0cb572af71b0753301f9e9ae0b",
+      "bytes": 217590,
+      "read_scope": "main methods/results/limits and relevant appendices",
+      "archived_file": "sources/fd1ca200fb11-arxiv.org-3752372089.md"
+    },
+    {
+      "id": "github.com-3736067176",
+      "url": "https://github.com/facebookresearch/context-language-models",
+      "title": "GitHub - facebookresearch/context-language-models: Official repository for \"Context Language Models\" \u00b7 GitHub",
+      "fetched_via": "crawl4ai-local",
+      "http_status": "200",
+      "harvest_path": "/Users/zero-suminc./Documents/Codex/2026-11-16/can-x20-2/work/papers-design-mcp/harvest/github.com-3736067176.md",
+      "sha256": "b72aaff2024550a2924a1f5db0fc9a5e11dfd833e04b8ebb0d7b5848581fc4cc",
+      "bytes": 20284,
+      "read_scope": "full essay or README/project page",
+      "archived_file": "sources/b72aaff20245-github.com-3736067176.md"
+    },
+    {
+      "id": "github.com-656564732",
+      "url": "https://github.com/alexzhang13/rlm",
+      "title": "GitHub - alexzhang13/rlm: General plug-and-play inference library for Recursive Language Models (RLMs), supporting various sandboxes. \u00b7 GitHub",
+      "fetched_via": "crawl4ai-local",
+      "http_status": "200",
+      "harvest_path": "/Users/zero-suminc./Documents/Codex/2026-11-16/can-x20-2/work/papers-design-mcp/harvest/github.com-656564732.md",
+      "sha256": "e89ce67dd45c89d5a435dcde81b828d509f8e7f006d1451a3c08d0c36e3c56b0",
+      "bytes": 31441,
+      "read_scope": "full essay or README/project page",
+      "archived_file": "sources/e89ce67dd45c-github.com-656564732.md"
+    },
+    {
+      "id": "salt-nlp.github.io-928998606",
+      "url": "https://salt-nlp.github.io/Design2Code/",
+      "title": "Design2Code: How Far Are We From Automating Front-End Engineering",
+      "fetched_via": "crawl4ai-local",
+      "http_status": "200",
+      "harvest_path": "/Users/zero-suminc./Documents/Codex/2026-11-16/can-x20-2/work/papers-design-mcp/harvest/salt-nlp.github.io-928998606.md",
+      "sha256": "d7a7ee0dccd923c72a7204eea4792a921b936ebb4b11ba5ee59f291a4041086b",
+      "bytes": 6606,
+      "read_scope": "full essay or README/project page",
+      "archived_file": "sources/d7a7ee0dccd9-salt-nlp.github.io-928998606.md"
+    }
+  ],
+  "paid_calls": 0,
+  "source_count": 8,
+  "video_evidence": {
+    "description": "/Users/zero-suminc./Documents/Codex/2026-11-16/can-x20-2/work/video/source.info.json",
+    "captions": "/Users/zero-suminc./Documents/Codex/2026-11-16/can-x20-2/work/video/transcript.txt",
+    "video_id": "DRNbxPk9Ab8",
+    "title": "Code Mode Is Claude Code's BIGGEST Harness Change Yet",
+    "channel": "Ray Amjad"
+  }
+}

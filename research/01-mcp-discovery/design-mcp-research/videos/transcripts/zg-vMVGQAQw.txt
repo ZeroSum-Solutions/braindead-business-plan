@@ -1,0 +1,331 @@
+00:00 In today's video, we are going to be
+00:01 designing [music]
+00:01 and building the cinematic landing page.
+00:04 We're going to build this with Cloud
+00:05 Code and we're going to use Seedens 2.5
+00:07 on Higgs Field to generate the cinematic
+00:09 assets for this. Higgs Field are also
+00:11 the sponsor of today's video. So, let's
+00:13 get to it.
+00:19 Okay, so here we are in Figma. Now,
+00:21 we've got two assets from the client,
+00:23 which isn't a lot, but let's work with
+00:25 it. So, first up, we have this product
+00:27 imagery. Now, this is the drone that
+00:30 this entire product landing page is
+00:32 going to be about. Here we have their
+00:33 little logo icon there as well. So,
+00:35 we're going to click on frame and we're
+00:36 going to go MacBook Pro 14 and we'll
+00:38 just go pure black for the background
+00:40 there. Let's make this white. Then,
+00:42 we'll just add in navigation. So, we'll
+00:44 go like products, duplicate this out
+00:47 until we have something look like this.
+00:48 Now, this is like a super minimal Apple
+00:50 style sort of header. Dragging our image
+00:52 here into the hero. So, I want to have
+00:54 like a cinematic scene where this is
+00:56 sitting on like a volcanic rock. Now,
+00:58 let's jump over into Higgs Field to
+00:59 generate some assets here. So, if you're
+01:01 not familiar with Higgs Field, they give
+01:02 you access to a ton of different AI
+01:04 models for images and also videos, too.
+01:07 But, to begin with, let's create an
+01:09 image. So, ignore all these generations
+01:11 on the screen. These are from a previous
+01:12 video. going to paste in this prompt
+01:14 here. Now, you can pause the video to
+01:15 get this exact prompt. And we're going
+01:17 to add in our product as a reference
+01:19 image. So, basically, we're saying we
+01:21 want a cinematic scene, but we want it
+01:23 to reference our actual product, so it
+01:25 doesn't drift and just create its own
+01:27 thing. We need it to be consistent
+01:29 throughout this entire design. And you
+01:30 know what? We'll just generate this a
+01:32 bunch of times. Okay, so here is what
+01:33 it's generated us and these are looking
+01:36 really cool, actually. It's exactly the
+01:38 sort of thing and you can see that the
+01:39 drone remains the same throughout all of
+01:42 these, apart from this one. This one has
+01:43 like a weird bit text there. But, for
+01:45 the most part, it's very consistent
+01:47 product throughout all of these scenes
+01:49 and it's just looking really good. So, I
+01:51 quite like this one. Let's download this
+01:53 and we'll just get this dragged into the
+01:54 Figma just like this. For our H1 and
+01:57 main sort of CTA, I want to have
+01:59 something like this. So, the model of
+02:02 this drone is Pilot X, and I think
+02:04 having something like this, so like it's
+02:06 ready for pre-order. This is our sort of
+02:07 main call to action. And then we have a
+02:09 secondary button there for exploring
+02:11 features. And then what we could do as
+02:13 well is let's just make a little run-off
+02:15 at the bottom, and then let's get this
+02:17 position behind our text just like that.
+02:19 Play with this behind our text just to
+02:21 give it a little bit more contrast. Then
+02:22 I want to add in this other little box
+02:24 maybe somewhere just down here. Kind of
+02:26 like a a secondary CTA, but I like
+02:29 having that on the the hero to sort of
+02:31 like immediately give the user a chance
+02:34 to get more information visually, expand
+02:36 down the page. And because we have that
+02:38 gradient at the bottom as well, you can
+02:39 see it just like runs off into that real
+02:42 smooth. So, let's get this dragged all
+02:44 the way down. For this next section, I
+02:46 have this idea of this big sort of text
+02:48 kind of telling you like the initial
+02:49 about of the product. And then I want to
+02:51 have the product itself kind of isolated
+02:53 here sitting in front of the text. So,
+02:56 let's generate an image for that. We'll
+02:57 click on reference of this image here,
+02:59 and then we'll say "Generate me an
+03:00 isolated black studio setting for this
+03:02 drone, solid black background, the drone
+03:04 is center frame folded up on a dark
+03:06 volcanic rock." And this is what it's
+03:08 given us, which is so impressive because
+03:09 like as you can see like our drone
+03:11 product there, which is very similar to
+03:13 like a DJI drone, but it knows like how
+03:16 that would kind of fold down and it's
+03:17 kept like all the right sort of details
+03:19 and stuff. So, let's go with this one
+03:20 here, and we're going to use Figma to
+03:22 try remove the background of this. But
+03:24 if it doesn't work, we can just jump
+03:25 into Photoshop. And then now in this
+03:27 section, we can have this like kind of
+03:28 reveal like this,
+03:30 and then our text like coming up from
+03:33 behind it. So, like as you scroll, it's
+03:34 like
+03:35 I think this will make sense once we go
+03:36 into the build. I think it'll work. I'm
+03:38 going to spend the next short while in
+03:40 Figma designing the sections, generating
+03:42 the assets, using the exact same
+03:43 workflow, and I'll show you the final
+03:45 result in 3 2 1. This is our design
+03:48 here.
+03:49 We scroll down, you can see the new
+03:51 sections I've added. And then as we get
+03:52 down into this section, we've got this
+03:55 kind of cool cinematic area. Now this is
+03:57 the area we want to bring to life with
+03:58 Seed ends. Then we get to here. Now this
+04:01 is more assets that I just [music]
+04:02 generated using Higgs Field. Now
+04:04 obviously if this was for a real
+04:05 product, you would want to use real
+04:07 product imagery. Then we scroll down and
+04:09 then we've just got this like comparison
+04:10 [music]
+04:11 section. And then we get down here and
+04:13 there's FAQs and then a footer. Now
+04:15 obviously I skipped ahead here with a
+04:16 lot of the design decisions, but how you
+04:19 structure the page how you want the user
+04:20 journey and the flow to be, that is
+04:22 actually the most important part rather
+04:23 than a website that just looks good. You
+04:25 need it to send users on a journey that
+04:27 gives them the right information that
+04:29 encourages them to buy the product or
+04:31 whatever the website's supposed to do.
+04:33 But anyways, let's get Claude code to
+04:34 build this out for us. So we'll click on
+04:36 our frame, we'll go down to dev mode,
+04:37 and then we'll go up here and then we'll
+04:39 click copy example prompt. And then in
+04:41 Claude code here, we will paste this in
+04:43 and then we'll say, "Build me out this
+04:44 landing page using Astro. Hero should be
+04:47 100 viewport height." After just a few
+04:49 minutes, Claude has now done its thing
+04:51 and this is how our website is looking.
+04:53 It's looking really close to the Figma.
+04:55 It's done a really good job of like an
+04:57 initial sort of prompt. This is just one
+04:59 prompt and this is why I like working
+05:01 with that Figma to Claude. This is fully
+05:03 bespoke, but we're working with AI to
+05:04 speed up that workflow and build these
+05:06 websites in a really small amount of
+05:09 time. Let's head back over to Higgs
+05:10 Field, but this time let's make a video
+05:12 and we're going to be using Seed ends
+05:13 2.5 1080p, which has early access, which
+05:17 is only on Higgs Field right now. This
+05:19 is one of the most powerful video models
+05:21 and the fact that we can get 1080p and
+05:23 we can get video clips up to 30 seconds.
+05:26 Let's add in this image that we have for
+05:28 the hero. Then let's also add in this
+05:30 lava image that I generated earlier as
+05:32 well. And we're going to add both of
+05:33 those as a reference for the video. The
+05:35 video should start with the drone sat on
+05:36 the rock and the blade starts spinning
+05:39 and it takes off into the sky after 3
+05:41 seconds. It then transitions to the POV
+05:43 of the drone flying over this lava
+05:45 landscape. And uh keep sound off for
+05:47 this cuz it's going to be for the
+05:48 website. We'll keep it 16 by 9 and we're
+05:51 going to use 1080p here cuz it's going
+05:53 to be good enough quality. 10 seconds,
+05:55 high bit rate.
+05:57 Let's run it. Now, I know what you're
+05:58 thinking, why would we use AI video to
+06:00 demonstrate a new camera from a drone?
+06:02 Well, in this case, this is just a
+06:04 concept. So, imagine we're getting a
+06:05 concept ready to go out and shoot it.
+06:08 And with concepting and art direction,
+06:10 AI can be incredibly useful for that.
+06:12 And this is the video that it gives us.
+06:14 So, we could see our drone. That's like
+06:15 our sort of starting frame. It takes off
+06:18 like that and then we have this cool
+06:19 like lava landscape, which is really
+06:22 cool cuz it really ties them into the
+06:23 theme of the website. So, let's download
+06:25 this. Then we'll just say replace our
+06:27 hero image with this video. And it is
+06:29 now added it into our website just like
+06:31 that. And that is looking really cool
+06:33 cuz once we scroll down, it just ties in
+06:36 with the whole theme that we've
+06:37 designed. Right, we want to work on this
+06:38 section here. So, once we scroll down
+06:40 here, we're going to save this for the
+06:42 about section. We want that when you
+06:43 scroll down here, this becomes sticky
+06:45 and then this text like scrolls up
+06:47 behind it. Let's see if that does it.
+06:49 Okay, let's have a look now. So, once we
+06:51 scroll down to this section, this now
+06:53 becomes sticky and then we scroll and
+06:55 then that comes up from behind it, which
+06:57 is looking really cool. But then once we
+06:58 come down to this section, I want to
+07:00 turn this into a video. So, let's head
+07:02 back in Textfield and we're going to add
+07:04 that image as a reference image. And
+07:06 we're going to give it this prompt here.
+07:07 Let's have this video fade in from
+07:09 black, static camera front on shot, so
+07:11 pretty much this for the first 3 seconds
+07:13 with the air displacing all the smoke.
+07:16 And then we want the camera to kind of
+07:17 like rotate and zoom in on the drone
+07:20 camera slowly over 3 seconds. And then
+07:23 we want the camera to kind of like pan
+07:25 to show like a top-down view of the
+07:27 drone for 3 seconds. And then the drone
+07:30 flies out the bottom of the frame after.
+07:32 We'll set that to like 10 seconds for
+07:33 that. Leave it at 16 by 9, 1080p. And
+07:36 here is what we've got. So, it starts
+07:37 fading in from black
+07:39 and then it kind of zooms in on the
+07:41 drone and then we could see the camera
+07:43 there.
+07:44 And then it's like this top-down view,
+07:46 and then it flies out of the shot like
+07:48 that. Pretty perfect, I think. So, let's
+07:50 download this. Okay, so I'm really not
+07:51 sure how this is going to work, but
+07:52 we're going to drop in the video, and
+07:53 we're going to say, "Let's change our
+07:55 flight image to this video." And then we
+07:57 want it to be controlled on scroll, and
+07:59 we want the section to be 100 viewport
+08:01 height. We want the video to be sticky
+08:03 in the center, and then as we scroll
+08:05 down, we want it to progress through the
+08:06 video, and then we want to have our
+08:08 camera feature box scroll up through the
+08:10 frame, and then over the next 3 seconds,
+08:12 the other feature box, and then in the
+08:14 final seconds, the section becomes
+08:16 unsticky to progress down the page. And
+08:19 then we scroll down, we get to this
+08:20 section here, and then as we scroll
+08:22 through, here are our features. And this
+08:25 is such a big difference. This is
+08:26 exactly what we wanted, and I'm pretty
+08:28 amazed at how well it's just done this.
+08:30 Like it's even known to like fade off
+08:32 like the title like just at the right
+08:34 sort of time. And then there's our
+08:36 feature, there's our feature, and then
+08:38 it scrolls off just like that. So, I
+08:39 actually just realized that we actually
+08:42 have a DJI logo that appears here on top
+08:45 of the drone, which is not what we want.
+08:47 So, what we could do is we can go up
+08:49 here to edit video, then we can choose
+08:50 the eraser tool, and then once we scroll
+08:53 to that part of the video, we can just
+08:55 draw like that on it. And we could do
+08:57 this for like a few frames.
+08:59 And then all we need to say is remove
+09:02 this DJI logo. Cuz it's not a DJI drone.
+09:05 This is something that we generated with
+09:07 AI. Anyway, so let's just remove this.
+09:10 And then this is the video that it gives
+09:11 us, which is the exact same as what we
+09:13 had before, but now we don't have that
+09:16 DJI logo. Perfect. I'm going to make a
+09:18 few little tweaks to the design and the
+09:20 animations, and I'll show you guys it in
+09:22 3, 2, 1. This is the final design here,
+09:26 which I'm so happy with how this is
+09:27 looking. I think this is looking really
+09:29 cool.
+09:29 >> [music]
+09:29 >> We scroll down here into this about
+09:31 section, we get that text kind of coming
+09:33 on the screen like that. And then here
+09:35 where we have our cinematic sort of
+09:37 video with other features popping up as
+09:40 we scroll through the screen and we had
+09:42 so much control whilst designing that.
+09:44 Then we've got a comparison section
+09:45 where you could see all the different
+09:46 stats between this model and the older
+09:48 model and then we get down into an FAQ
+09:51 and then we have our footer. And in case
+09:53 you're wondering, it also looks really
+09:54 good on mobile and works just as you
+09:57 would expect it to.
+09:59 Now this website isn't necessarily ready
+10:01 to ship yet. We would still want to work
+10:02 on SEO, AEO, add in the back-end to CMS
+10:06 functionality. If you're interested in
+10:08 that full workflow, you could check out
+10:09 my online course if you guys want to. I
+10:11 cover all these things in detail in the
+10:13 future designer if you were interested
+10:15 in checking it out. All new users to
+10:17 Hashnode that sign up with the link in
+10:18 the description get five free
+10:20 generations of Seed and 2.5. So you
+10:22 should check it out if you haven't
+10:24 already. Subscribe to the channel if you
+10:26 want to see more videos like this one
+10:27 and I'll catch you guys soon with
+10:29 another video. Bye.

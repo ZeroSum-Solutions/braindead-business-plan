@@ -1,0 +1,343 @@
+{
+  "scope": "Five additional saved clips; exact useful links reconciled against supplemental-source-ledger.json. Distinguish design contracts, runtime personalization and sandbox infrastructure.",
+  "videos": [
+    {
+      "video_id": "QrMcNe2jjt8",
+      "title": "The End of the Static Screen: Architecting Intent-Driven UX — Gus Iwanaga, commercetools",
+      "channel": "AI Engineer",
+      "url": "https://www.youtube.com/watch?v=QrMcNe2jjt8",
+      "collections": [
+        "Liked videos"
+      ],
+      "duration": 1398,
+      "transcript_file": "transcripts/QrMcNe2jjt8.txt",
+      "review_status": "full saved English captions and description reviewed; no visual playback, repository audit or local reproduction",
+      "caption_sha256": "c2961b11359be77c6f58735603d95458b84dfc0b3f4e4eb0ea8478fc803762ae",
+      "caption_words": 4504,
+      "description_links_exact": [
+        "https://x.com/guhgoi",
+        "https://www.linkedin.com/in/gus-iwanaga/",
+        "https://ai.engineer/talks/QrMcNe2jjt8-youtube-d397c38d2128f5f8c0d7",
+        "https://ai.engineer"
+      ],
+      "lane": "agentic UI runtime and design-system contract; distinct from reference retrieval",
+      "mechanisms": [
+        {
+          "at": "06:09",
+          "seconds": 369,
+          "mechanism": "The same sales-report intent produces inconsistent layouts, component choices and even date-range copy. The speaker explicitly rejects those early results as unshippable."
+        },
+        {
+          "at": "14:19",
+          "seconds": 859,
+          "mechanism": "Chooses a declarative middle between fixed opinionated widgets and arbitrary generated HTML: classify intent, fetch data, map eligible components, emit a schema-validated UI description and render native components."
+        },
+        {
+          "at": "18:28",
+          "seconds": 1108,
+          "mechanism": "Use curated layout → slot → subslot → component hierarchy to constrain information architecture, with component eligibility and property schemas treated as the agent/UI contract."
+        }
+      ],
+      "named_tools": [
+        "commercetools",
+        "MCP",
+        "React",
+        "Zod",
+        "json-render",
+        "OpenUI",
+        "Google UI protocol (caption name ambiguous)"
+      ],
+      "exact_useful_description_links": [
+        "https://ai.engineer/talks/QrMcNe2jjt8-youtube-d397c38d2128f5f8c0d7"
+      ],
+      "contract_evals": [
+        "Separate content/data invariants from permissible visual arrangement. Repeating the same request must preserve date ranges, business facts and intended action.",
+        "A design MCP can return a versioned component catalog, schema and layout/slot eligibility; an agentic renderer is a separate client/runtime capability.",
+        "Evaluate invalid component props, out-of-slot placement, inconsistent copy, unsupported data and repeated-intent stability rather than trusting valid JSON alone."
+      ],
+      "limits": [
+        "This is a narrated team experience and pre-production demo, not an independently reproduced product benchmark.",
+        "Automatic captions confuse at least one Google protocol name; verify names and current protocol implementations from primary sources.",
+        "Schema validity and design-token consistency do not guarantee usable information architecture; the speaker explicitly describes that as an ongoing challenge."
+      ],
+      "demonstration_vs_claim": "Full captions describe failed early report generation, a later guided campaign experience and architectural mitigations. No visual playback, deployment or code audit was performed here. The speaker disowns the sweeping session title at the start."
+    },
+    {
+      "video_id": "jebp4V0vh30",
+      "title": "Agentic Sites: Building Hyper Personalized Websites — Carlos Sanchez, Adobe",
+      "channel": "AI Engineer",
+      "url": "https://www.youtube.com/watch?v=jebp4V0vh30",
+      "collections": [
+        "AI EDUCATION"
+      ],
+      "duration": 1242,
+      "transcript_file": "transcripts/jebp4V0vh30.txt",
+      "review_status": "full saved English captions and description reviewed; no visual playback, repository audit or local reproduction",
+      "caption_sha256": "2a58e7903f5dadd5f2e8cfee411c57856aa732affeab7fc3735ce84ca1c29627",
+      "caption_words": 3356,
+      "description_links_exact": [
+        "https://x.com/csanchez",
+        "https://www.linkedin.com/in/carlossg/",
+        "https://csanchez.org/",
+        "https://ai.engineer/talks/jebp4V0vh30-youtube-76887db4d455a40ac4c7",
+        "https://ai.engineer"
+      ],
+      "lane": "runtime website personalization; optional future lane",
+      "mechanisms": [
+        {
+          "at": "02:33",
+          "seconds": 153,
+          "mechanism": "Ground generation in the existing site corpus and restrict mutation to selected page blocks, leaving brand guidelines and much of the site fixed."
+        },
+        {
+          "at": "04:37",
+          "seconds": 277,
+          "mechanism": "Evaluate prompts across models/providers per site, measuring both accuracy and latency with Promptfoo; the speaker says the best choice depends on the site and task."
+        },
+        {
+          "at": "13:50",
+          "seconds": 830,
+          "mechanism": "The narrated coffee-site demo uses browsing/query signals to generate a “for you” page and a camping-oriented product page; recommendations may be prefetched, with extra generation cost explicitly noted."
+        }
+      ],
+      "named_tools": [
+        "Adobe Experience Manager / Edge Delivery Services",
+        "Cerebras",
+        "Amazon Bedrock",
+        "Promptfoo",
+        "Cloudflare",
+        "Google Cloud",
+        "retrieval-augmented generation",
+        "Gemma (version is a narrated claim)",
+        "OfOneLabs (caption spelling)"
+      ],
+      "exact_useful_description_links": [
+        "https://csanchez.org/",
+        "https://ai.engineer/talks/jebp4V0vh30-youtube-76887db4d455a40ac4c7"
+      ],
+      "contract_evals": [
+        "If personalization is later added, declare which components/copy may vary and which brand/business facts are immutable.",
+        "Keep reference/design research separate from live visitor-personalization data. The latter needs its own data policy, consent/retention design and tenant boundaries.",
+        "Test factual grounding, invalid recommendations, latency distribution, model failures, stale prefetched content and incremental inference cost; do not optimize only a fast average."
+      ],
+      "limits": [
+        "The talk’s latency/model-throughput figures are not this pilot’s measurements; an automatic caption appears to lose a decimal in one page-generation time.",
+        "Improved engagement/conversion is a stated goal, not a controlled uplift established by this demo.",
+        "“Any URL in under an hour,” future TV/voice personalization and constantly improving price/speed are claims or forecasts, not a build contract."
+      ],
+      "demonstration_vs_claim": "Full captions describe a generated coffee-site example, debugging controls and a conference comparison. This is a runtime composition/personalization demonstration, not evidence that a design-reference MCP needs to own a personalization engine."
+    },
+    {
+      "video_id": "RVeCbPg0liw",
+      "title": "The #1 Claude Code Design Skill Just Got a HUGE Upgrade",
+      "channel": "Chase AI",
+      "url": "https://www.youtube.com/watch?v=RVeCbPg0liw",
+      "collections": [
+        "Liked videos"
+      ],
+      "duration": 926,
+      "transcript_file": "transcripts/RVeCbPg0liw.txt",
+      "review_status": "full saved English captions and description reviewed; no visual playback, repository audit or local reproduction",
+      "caption_sha256": "3185647a11652a51e01a0f73812f544c40e29e575f3dfc50c32dd9a29c3fc8e0",
+      "caption_words": 4007,
+      "description_links_exact": [
+        "https://higgsfield.ai/s/chase-h-ai-tgvvbT",
+        "https://www.skool.com/chase-ai",
+        "https://www.skool.com/chase-ai-community",
+        "https://chaseai.io",
+        "https://www.chaseai.io",
+        "https://impeccable.style/"
+      ],
+      "lane": "visual direction selection and scoped iteration",
+      "mechanisms": [
+        {
+          "at": "05:05",
+          "seconds": 305,
+          "mechanism": "Initialize a project through brief/stack/evidence questions, generate contrasting visual directions, choose one visually, then refine variants within that selected direction."
+        },
+        {
+          "at": "09:37",
+          "seconds": 577,
+          "mechanism": "Live mode selects a specific element, requests scoped variants, supports tunable micro-adjustments and accepts one choice back into the coding session."
+        },
+        {
+          "at": "12:38",
+          "seconds": 758,
+          "mechanism": "Treat a large layout/style pivot separately from local edits: supply a new reference, create another variation, retain an explicit design document and run a fresh finish-review pass."
+        }
+      ],
+      "named_tools": [
+        "Impeccable",
+        "Claude Code",
+        "Higgsfield MCP",
+        "DESIGN.md",
+        "Google Stitch (comparison only)",
+        "Claude Design (comparison only)"
+      ],
+      "exact_useful_description_links": [
+        "https://impeccable.style/",
+        "https://higgsfield.ai/s/chase-h-ai-tgvvbT"
+      ],
+      "contract_evals": [
+        "A direction/variant object should record parent reference, selected concept, changed scope, approval and resulting token/component changes.",
+        "Element-scoped operations should preserve unaffected layout/content; broad restyling should create an explicit new direction/version.",
+        "Use rendered options and independent finish checks, and label fabricated demo data as fixtures so it cannot become production facts."
+      ],
+      "limits": [
+        "Version, command/world counts, adoption, GitHub stars and anti-pattern claims need current repository verification.",
+        "The creator calls the tool the best and quality-checks the result informally; no controlled comparison proves a universal winner.",
+        "The narrated example explicitly invents business information and omits a real CTA; it is a prototype, not a production page or conversion benchmark."
+      ],
+      "demonstration_vs_claim": "Full captions describe an Impeccable prototype, visual choices, live variants and a reference-driven style pivot. No visual playback or current Impeccable implementation audit was done; the description provides a site URL, not an exact source repository."
+    },
+    {
+      "video_id": "SrI1XTC7CNc",
+      "title": "I Built My Entire Design System in Minutes With Claude Fable 5. Full Tutorial (Claude Code)",
+      "channel": "Build Great Products",
+      "url": "https://www.youtube.com/watch?v=SrI1XTC7CNc",
+      "collections": [
+        "Liked videos"
+      ],
+      "duration": 909,
+      "transcript_file": "transcripts/SrI1XTC7CNc.txt",
+      "review_status": "full saved English captions and description reviewed; no visual playback, repository audit or local reproduction",
+      "caption_sha256": "06d3608cb2243532f353bbdd8480def948089e5f3d1dd1948b6cf3fa22491ae0",
+      "caption_words": 3532,
+      "description_links_exact": [
+        "https://skool.com/claudebuilders/about",
+        "https://skool.com/aiapps/about",
+        "https://www.buildgreatproducts.com/product-studio",
+        "https://youtu.be/_0E-dzhjCoY?si=P8wW_byqWR1ykTP-",
+        "https://www.linkedin.com/in/ashbychris/",
+        "https://x.com/chris_bgp",
+        "https://www.instagram.com/build.greatproducts/"
+      ],
+      "lane": "portable canonical design system and drift control",
+      "mechanisms": [
+        {
+          "at": "01:33",
+          "seconds": 93,
+          "mechanism": "Extract a design language from an image, URL or Figma reference into paired design.md and design.html files: a machine-readable narrative contract plus a visible component/style reference."
+        },
+        {
+          "at": "06:08",
+          "seconds": 368,
+          "mechanism": "Resolve real decisions before the app build: light/dark scope, semantic color/emphasis, typography and explicit anti-patterns. The narrated example selects fonts and inspects them instead of accepting a generic pairing."
+        },
+        {
+          "at": "12:15",
+          "seconds": 735,
+          "mechanism": "Declare design.md canonical and design.html its mirror. Read the contract before UI changes, reuse tokens/components, update both in the same commit and verify that they still agree."
+        }
+      ],
+      "named_tools": [
+        "BuilderOS",
+        "design-system skill",
+        "Claude Code",
+        "Fable",
+        "Codex",
+        "Figma",
+        "Fontshare",
+        "Archivo",
+        "JetBrains Mono",
+        "Panchang",
+        "iDropper (narrated MCP product concept)",
+        "CLAUDE.md"
+      ],
+      "exact_useful_description_links": [
+        "https://www.buildgreatproducts.com/product-studio",
+        "https://youtu.be/_0E-dzhjCoY?si=P8wW_byqWR1ykTP-"
+      ],
+      "transcript_only_source_leads": [
+        {
+          "literal": "builder-os.dev",
+          "status": "Spoken in captions; not a direct technical/source link in the saved description."
+        },
+        {
+          "literal": "iDropper",
+          "status": "Narrated dashboard/MCP concept for sharing design systems with coding agents; no exact product/repository URL supplied."
+        }
+      ],
+      "contract_evals": [
+        "Expose canonical design-system versions through MCP with source references, tokens, components, allowed patterns and explicit constraints.",
+        "Generate the visual reference from the canonical representation where possible; tests should detect disagreement and undocumented hard-coded values.",
+        "Design updates need a change proposal/version and synchronized artifacts, rather than silently changing approved brand decisions."
+      ],
+      "limits": [
+        "The claimed Google design.md format, BuilderOS implementation/license and design-system skill behavior need primary-source inspection.",
+        "Prompt rules alone do not prove drift prevention; semantic comparison, token checks and rendered review are still needed.",
+        "Time-to-build, model effort advice, revenue promises and claims of bug reduction are creator statements, not measurements from this review."
+      ],
+      "demonstration_vs_claim": "Full captions describe an image-led design-system build and paired-file rules. This is directly relevant to a design MCP; the narrated iDropper concept should be checked as a reuse/competitor lead, not assumed available software."
+    },
+    {
+      "video_id": "OqM67QG_Ikk",
+      "title": "From fork() to Fleet: Designing an Agent Sandbox Cloud — Abhishek Bhardwaj, OpenAI",
+      "channel": "AI Engineer",
+      "url": "https://www.youtube.com/watch?v=OqM67QG_Ikk",
+      "collections": [
+        "AI EDUCATION"
+      ],
+      "duration": 2673,
+      "transcript_file": "transcripts/OqM67QG_Ikk.txt",
+      "review_status": "full saved English captions and description reviewed; no visual playback, repository audit or local reproduction",
+      "caption_sha256": "d9097f54af4e1220f345e1dac4e9efce54987a4d1ea4739409d4b9a935ff9b9d",
+      "caption_words": 8925,
+      "description_links_exact": [
+        "https://ai.engineer/talks/OqM67QG_Ikk-from-fork-to-fleet-designing-an-agent-sandbox-cloud-abhishek-bhardwaj-openai",
+        "https://ai.engineer"
+      ],
+      "lane": "sandbox infrastructure; not a visual design workflow",
+      "mechanisms": [
+        {
+          "at": "12:13",
+          "seconds": 733,
+          "mechanism": "Compares fork/exec, container namespace/cgroup isolation, gVisor and hardware-backed microVMs through security, compatibility and performance tradeoffs; later acknowledges that microVM escapes remain possible."
+        },
+        {
+          "at": "30:18",
+          "seconds": 1818,
+          "mechanism": "Separates durable disk/artifact state from memory persistence. Incremental snapshots support failure recovery and branching without repeatedly copying an entire environment."
+        },
+        {
+          "at": "41:42",
+          "seconds": 2502,
+          "mechanism": "Discusses fleet scheduling, warm pools versus memory-snapshot startup, and placing work near cached snapshot layers to reduce restoration latency."
+        }
+      ],
+      "named_tools": [
+        "Linux namespaces",
+        "cgroups",
+        "seccomp",
+        "gVisor",
+        "KVM",
+        "QEMU",
+        "crosvm",
+        "Firecracker",
+        "Cloud Hypervisor",
+        "virtio",
+        "vsock",
+        "XFS copy-on-write",
+        "FIEMAP",
+        "NBD",
+        "S3",
+        "GCS"
+      ],
+      "exact_useful_description_links": [
+        "https://ai.engineer/talks/OqM67QG_Ikk-from-fork-to-fleet-designing-an-agent-sandbox-cloud-abhishek-bhardwaj-openai"
+      ],
+      "contract_evals": [
+        "For any future untrusted renderer/code-execution service, explicitly define capabilities, isolation boundary, CPU/memory/deadline/network constraints and tenant separation.",
+        "Persist source artifacts and job metadata independently of an execution process; distinguish resumable disk state from a live REPL or restored memory snapshot.",
+        "Test crash/restart recovery, snapshot consistency, cancellation and permitted exports before considering fleet-scale orchestration."
+      ],
+      "limits": [
+        "This is a first-principles infrastructure talk, not a security audit of Executor, a container escape test or a recommendation to rebuild cloud infrastructure for this local pilot.",
+        "The speaker’s preference to start with microVMs is contextual advice for a broad Linux sandbox cloud; a bounded local capability broker is a different deployment/problem.",
+        "Historical timelines, performance statements and broad filesystem/GPU claims need current primary documentation before implementation.",
+        "Descriptions of research breakthroughs enabled by long-running agents are aspirations, not demonstrated scientific outcomes in this talk."
+      ],
+      "demonstration_vs_claim": "Full captions explain architecture and conceptual API/diagram flows. No sandbox was provisioned or tested here, and the talk does not establish pixel quality, design judgment or MCP data-model requirements."
+    }
+  ]
+}

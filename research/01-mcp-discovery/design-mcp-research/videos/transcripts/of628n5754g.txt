@@ -1,0 +1,374 @@
+00:00 Benji Taylor, the head of design at X,
+00:02 has given out his own way of working as
+00:04 a skill called Stage Show. His team is
+00:06 behind the new X web app, and Stage Show
+00:08 is the process he uses to make the
+00:10 product demos you see on landing pages.
+00:13 It goes after the biggest problem AI
+00:15 agents have when they design, which is
+00:16 that they don't have taste. But Stage
+00:18 Show isn't just a list of rules like
+00:20 most skills. It gives your agent his
+00:22 whole design process to follow
+00:24 step-by-step. And one of those steps
+00:26 works in a way that no other design
+00:28 skill does. If this is your first time,
+00:30 we're a software company, and this is
+00:32 our channel, AI Labs. And in this video,
+00:35 we're going to show you how Benji's
+00:36 design process works, how to set up
+00:38 Stage Show, and how to use it on your
+00:40 own app. Before we get into the skill
+00:42 itself, we need to take a closer look at
+00:44 the problem it solves so that you can
+00:46 understand why it's needed in the first
+00:48 place. If you want to go straight to the
+00:50 skill, you can skip ahead to the next
+00:52 section using the timestamps in the
+00:53 description below. The most important
+00:55 page for your app is your landing page.
+00:57 This is because it gives an inside look
+00:59 at what your app actually does. And
+01:01 looking at it is what makes people
+01:03 decide if they want to sign up or not.
+01:05 And to give people a teaser of what to
+01:07 expect inside the app, a lot of people
+01:09 take a screenshot of the app and drop it
+01:11 into the landing page. But a screenshot
+01:13 on a landing page looks too simple and
+01:15 doesn't hook the people you want to show
+01:17 it to. And the reason is that it looks
+01:19 too cluttered. A screenshot gives
+01:20 someone a lot of information to look at,
+01:22 so they just skip over it instead of
+01:24 looking at it the way you meant them to.
+01:26 The other way of doing that is asking
+01:28 Claude code to make an animated demo of
+01:30 your app instead. But Benji says the
+01:32 demos you get back often come out clunky
+01:34 and overdone. The animations aren't
+01:36 smooth, and sometimes what's happening
+01:38 on screen doesn't even make sense.
+01:40 That's because when you ask for a demo,
+01:42 Claude usually just draws a picture of
+01:44 your app in code and animates it. But
+01:45 the picture is a generic version of your
+01:48 app, and most of the time it isn't even
+01:49 close to how your real app looks. Claude
+01:51 makes it look like something that fits
+01:53 on a landing page, not something that
+01:55 actually looks good there. Now, Benji
+01:56 says the best models can already make
+01:58 these demos, and sometimes what they
+02:00 make is pretty close, but there's
+02:01 usually some small detail that gives it
+02:03 away and makes the whole thing look
+02:05 sloppy. And he's named the five ways
+02:07 these demos go wrong. The first one he
+02:09 calls bland, and it's the one we run
+02:11 into the most. So basically, you ask for
+02:13 a certain style, but when the demo comes
+02:15 back, that style just isn't there. The
+02:17 second one is too much. This is when the
+02:19 agent cramps text and numbers into every
+02:21 part of the screen. So just like with
+02:23 the screenshot, people don't know where
+02:25 to look. The third one is the opposite
+02:26 of that, which is the wireframe. Here
+02:28 the agent strips everything down to a
+02:30 few gray boxes, so it doesn't even look
+02:33 like your app anymore. Then there's
+02:34 boxed, which is when your whole app gets
+02:36 shrunk down and stuck inside a card. And
+02:39 the last one is flat, where everything
+02:40 on the screen looks the same, so nothing
+02:42 really stands out. But before we move on
+02:44 to the solution, it would be great if
+02:46 you subscribe to the channel and hit the
+02:48 hype button. This small gesture of
+02:50 support goes a long way for us. The
+02:52 reason Claude gets these demos wrong is
+02:54 that it doesn't know how a good demo is
+02:56 made, but Benji does because he's made a
+02:58 lot of these demos himself. He says no
+03:00 single part of a demo is hard to make,
+03:02 but every demo has a hundred small
+03:04 decisions in it, and every one of those
+03:06 decisions shows up on screen. Claude
+03:08 knows roughly what an app looks like, so
+03:10 it draws something that fits, but you
+03:12 have to keep giving it those decisions
+03:14 over and over to get that level of
+03:16 output. So Benji wrote down all the
+03:18 decisions he makes when he's working on
+03:20 one of these demos, and he put them in a
+03:21 skill and named it stage show. That way
+03:23 your agent can make the same decisions,
+03:25 too. He says taste sounds mysterious,
+03:28 but most of taste is just small
+03:29 decisions you make over and over until
+03:31 you know which ones work. That's why he
+03:33 wrote his taste down, which means this
+03:35 skill is basically his design process.
+03:37 So he doesn't have to explain his taste
+03:39 to the agent again and again. The agent
+03:40 can just work things out from the rules
+03:42 in the skill. But this skill doesn't
+03:44 take your real app and put it on your
+03:46 landing page. Instead, the skill builds
+03:48 a stripped-down working copy of one of
+03:50 your app screens made only for the demo.
+03:52 Only a few words in that copy are real.
+03:54 The demo then plays a short planned-out
+03:56 story on that copy, where a drawn-in
+03:58 cursor clicks a button and a new item
+04:00 slides onto the screen. What you end up
+04:02 with is a new section on your landing
+04:04 page that shows what your app does. The
+04:06 skill doesn't build the rest of the
+04:08 design on the site for you because it
+04:09 only knows how to build the animated
+04:11 demo. It builds on top of the style that
+04:14 you already have on your site. Now,
+04:16 before we install this skill, let's
+04:17 first understand how this skill works.
+04:19 Every feature in it is basically one
+04:21 step of Benji's design process and there
+04:24 are seven of these steps. Most of these
+04:25 steps are about planning. So, the agent
+04:28 works out the whole demo first and only
+04:30 then starts building it. The process
+04:32 starts with where the demo goes on your
+04:34 page. The agent works out whether the
+04:36 demo should be a still picture or an
+04:38 animation and how big it should be. The
+04:40 agent also makes a separate version of
+04:42 the demo for phones. It treats the phone
+04:44 and the desktop as two different screens
+04:46 while most agents just shrink the same
+04:48 design down to fit. And because the
+04:50 phone version is designed for the phone,
+04:52 it looks like it was made for that
+04:53 screen on purpose. Once the agent knows
+04:55 where the demo goes, it decides how the
+04:57 demo looks. This is where the agent
+04:59 reads your app's colors and fonts and
+05:01 even how round your corners are. That's
+05:03 what makes the demo look like your
+05:05 product and not like a template. Next,
+05:07 the agent plans the story. Every demo
+05:09 shows one action split into three to
+05:11 five small moments that play out in 10
+05:14 to 16 seconds. When it comes down to
+05:16 adding more to the story or keeping the
+05:18 screen simple, Benji always chooses to
+05:20 keep it simple. But a plan is still just
+05:22 words. So, the next step is to start
+05:24 from a real example. Stage Show comes
+05:26 with about 40 of Benji's own demos and
+05:28 the agent copies closest to what you
+05:31 asked for. That's because Benji found
+05:33 that rules on their own only got him so
+05:35 far. And the agent did a lot better when
+05:37 it had a real example to copy. Once it
+05:39 has a demo to start from, the agent
+05:41 fills in the screen. It uses only three
+05:43 to seven real words on the whole screen
+05:46 and everything else becomes bars that
+05:47 stand in for text. That's how the agent
+05:49 avoids the too much problem from earlier
+05:52 where every row is full of text. After
+05:54 that comes the motion and here every
+05:56 movement on screen needs a reason. The
+05:58 cursor moves in a curve like a real hand
+06:00 would and each part slides into place
+06:02 instead of popping in. The demo also
+06:04 plays on repeat, but its last moment
+06:06 matches its first, so you never see it
+06:08 restart. The last step is for the agent
+06:11 to check its own work, and no other
+06:13 design skill does this quite like this
+06:15 one. Normally, when an agent checks what
+06:17 it built, it either reads its code back
+06:19 or takes a screenshot once everything
+06:21 has stopped moving. But neither of those
+06:23 shows the motion in between, and Benji
+06:25 says that's where the problems usually
+06:27 are. Benji's examples are a button that
+06:29 jumps slightly as it slides in, or one
+06:31 split second where everything fades out
+06:34 together. So, Stage Show records the
+06:35 demo as it plays and lines up every
+06:38 moment of it side by side on one sheet.
+06:40 A small program then checks that sheet
+06:42 for text that doesn't fit its box, or
+06:44 anything that jumps from one moment to
+06:46 the next. The agent fixes the biggest
+06:48 problem first and records the demo
+06:50 again, and the agent can't hand the demo
+06:52 over to you until that check passes. But
+06:54 the check has a limit, and Benji says so
+06:56 himself. The check catches mistakes, but
+06:58 it can't tell you if the idea behind the
+07:00 demo is boring, so you still have to
+07:02 watch the demo yourself. we install it,
+07:04 let's have a word by our sponsor,
+07:06 OpenArt. You finish building something,
+07:08 and then you need a video to show it
+07:10 off, so you go and find another tool,
+07:12 learn its interface, and start dragging
+07:14 files between browser tabs. OpenArt puts
+07:17 the whole catalog of image and video
+07:19 models inside your coding agent. It's
+07:21 one URL and a sign-in with no API keys
+07:24 to manage. So, we stayed in Claude code
+07:26 and asked for a short promo for the app
+07:28 we had just built. It looked at which
+07:30 models were available, picked one, and
+07:32 used smart shot to lay the video out
+07:34 shot by shot. We read that plan before a
+07:36 single frame was made, changed the shot
+07:38 we did not like, and told it to carry
+07:40 on. It generated each one and handed
+07:42 back a video we could play without
+07:44 leaving the editor. Everything lands in
+07:46 your OpenArt library, and new models
+07:48 show up on their own, so you're never
+07:50 editing a config to get the latest one.
+07:52 Go and check out OpenArt, the link's in
+07:54 the pinned comment. Now, [snorts] to use
+07:56 this skill and see how it looks when
+07:58 it's built into an actual app, you need
+07:59 to install it first. To install this
+08:01 skill, you can go to their GitHub or
+08:03 their website, where you can copy the
+08:05 install command. Once you've copied it,
+08:07 you can run it in the terminal that's
+08:09 open in your project. When you run this
+08:11 command, it asks you which agent you
+08:13 want to install it for. By default, it
+08:15 installs for most of them because it
+08:17 puts everything in the .agents folder,
+08:19 which a lot of agents like Codex already
+08:21 use. But, if you want to install it for
+08:23 a specific agent, you can just scroll
+08:25 through the list and select that one as
+08:27 well. Then, you have to decide whether
+08:28 you want to install it only in the
+08:30 project you're working on or for every
+08:32 project on your computer. We install it
+08:34 only in the project we're working on
+08:36 because that way the instructions stay
+08:38 in the folder where we need them. Then,
+08:39 you just go through the rest of the
+08:41 steps and the skill gets installed. When
+08:43 you open your project, you'll see the
+08:44 skill in your folder. Inside that
+08:46 folder, you'll find the skill.md file,
+08:49 which explains what the skill does and
+08:51 how to use all the resources that come
+08:53 with it. It includes a set of icons that
+08:55 are commonly used in apps along with
+08:57 some reference files that explain how to
+08:59 use each part of the skill. For example,
+09:01 there's a reference for Bento grids,
+09:03 which are those grids of different sized
+09:04 boxes you see on landing pages. It has
+09:07 rules that make a Bento grid look good
+09:09 and intentional, and it also has
+09:11 examples of the styles that get used
+09:13 most. And it has a playground that lets
+09:15 you view all the examples this skill
+09:17 contains, so you can see how they're
+09:19 actually built. Once you've installed
+09:21 the skill, you can just ask Claude to
+09:23 open the Stage Show playground. It loads
+09:25 all the instructions, runs the
+09:26 playground server, and opens it for you
+09:28 to view. You can look through the list
+09:30 of scenes in the playground and see the
+09:31 motion each one uses. You can also see
+09:34 how each one looks on both phone and
+09:36 desktop. On a phone, the scenes are
+09:38 properly rearranged for the smaller
+09:40 screen rather than just being made
+09:41 smaller to fit it. The playground also
+09:44 has demos of well-known products like
+09:46 Notion, Excel, and Google's apps along
+09:48 with some ready-made parts you can build
+09:50 your own demos with. You can also check
+09:52 the reduced motion version, which is the
+09:54 still version people see when they've
+09:55 turned off animations on their device.
+09:57 That way, you can make sure the demo
+09:59 still shows people what your app does
+10:01 even when nothing in it is moving. So,
+10:03 in order [snorts] to test this out, we
+10:05 built a demo music studio app that
+10:07 basically lets you create music beats.
+10:09 We gave Claude a prompt to build the app
+10:11 and it built the whole thing properly.
+10:12 But as we talked about earlier, the
+10:14 usual way Claude builds animations is by
+10:16 drawing pictures in code and adding them
+10:19 to the design. These drawings do look
+10:20 animated, but they're not very good.
+10:22 They just have some made-up animations
+10:24 that look forced rather than showing how
+10:26 the real app would look. So what you
+10:28 need to do is open whichever agent
+10:30 you're using and use this skill to fix
+10:32 the design. You need to call the skill
+10:33 with its {slash} command and its name.
+10:35 Then you prompt it to add animations
+10:37 across the site wherever they're needed.
+10:39 The agent starts by loading the skill
+10:41 and its reference files along with
+10:43 everything it needs to understand how
+10:45 your app is built. Then it starts
+10:46 building new sections based on how
+10:48 things are built and how they look in
+10:50 your app. Once it has built a section on
+10:52 its own, it adds that section to your
+10:54 landing page. Once the section is added,
+10:56 the agent checks the animation by
+10:58 recording it. Then it goes through that
+10:59 recording frame by frame to see if it
+11:01 works exactly as intended. When it's
+11:03 done, it also writes a file called
+11:05 rehearsal.md
+11:07 next to the demo, which is basically its
+11:09 handover note to you. It lists which of
+11:11 Benji's demos it started from, what it
+11:13 changed, and what it checked. The agent
+11:15 also added small pieces from inside the
+11:18 app to the features grid on the landing
+11:20 page. The mixer and the beat arrangement
+11:22 both went in there and it added
+11:23 animations to all of them as well. This
+11:26 made the design look much better
+11:28 compared to the first version, which it
+11:29 made without any visual direction. But
+11:32 the demo won't always be perfect on the
+11:34 first try and Benji says even his own
+11:36 demos usually take a few rounds of
+11:38 feedback. So when something looks off,
+11:40 you tell the agent what's wrong in plain
+11:42 words and the agent fixes the problem.
+11:44 Then you can ask the agent to add what
+11:46 you told it to the skill, so the next
+11:48 demo doesn't have the same problem. Now
+11:50 all the skills and workflows that we
+11:51 build and show you in all our videos are
+11:53 available in AI Labs Pro, which is our
+11:56 community. So if you found value in what
+11:58 we do and want to support the channel,
+12:00 this is the best way to do it. The
+12:01 link's in the description. That brings
+12:03 us to the end of this video. If you'd
+12:05 like to support the channel and help us
+12:07 making keep making videos like this, you
+12:08 can do so by using the Super Thanks
+12:10 button below. As always, thank you for
+12:12 watching and I'll see you in the next
+12:14 one.

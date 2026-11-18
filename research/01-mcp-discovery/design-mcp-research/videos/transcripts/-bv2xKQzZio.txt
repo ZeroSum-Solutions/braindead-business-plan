@@ -1,0 +1,468 @@
+00:00 Leon Lin has been the top trending
+00:01 author on GitHub for a while now, and
+00:03 that's mostly because of Taste Skill.
+00:05 It's a design skill he made, and it's
+00:07 been the top trending design skill on
+00:09 GitHub for a while. He also posts the
+00:11 things he builds on X, and the designs
+00:13 he gets out of AI look nothing like what
+00:15 most people get. And now he's written an
+00:17 article that reveals all the techniques
+00:19 he uses to get insane designs. The main
+00:22 idea behind them is that the thing you'd
+00:24 think matters most is exactly what he
+00:26 says doesn't matter. What actually makes
+00:28 the design good is a structured process
+00:30 that you follow. If this is your first
+00:32 time, we're a software company, and this
+00:34 is our channel, AI Labs. And in this
+00:36 video, we're going to go over each step
+00:38 of his workflow in detail. Then we'll
+00:40 show you the skill he made out of all
+00:42 those steps so you can repeat the whole
+00:43 workflow without doing each step
+00:45 yourself. We're doing everything in
+00:47 Claude Code, but none of these tips are
+00:49 specific to it, so they work the same
+00:51 way in any coding agent you use. The
+00:53 first tip Leon gives for getting good
+00:55 designs is to keep your prompt short and
+00:57 give the agent strong references. Leon
+01:00 says the words you use to describe your
+01:01 design barely matter. That's because
+01:03 words don't make it clear what you
+01:05 actually want. Even if you describe the
+01:07 design really well, the model might read
+01:09 it as something totally different. And
+01:11 since the model can't see the picture in
+01:13 your head, it can't really build the
+01:14 design you want. That's why the
+01:16 references matter the most. A reference
+01:18 shows the things that are really hard to
+01:20 describe, like how the sections are laid
+01:22 out, how much space there is between
+01:24 things, and what the text looks like.
+01:26 Words alone can't explain those as well
+01:28 as a picture can. That why Leon says he
+01:30 gives the agent around 9 to 12 reference
+01:32 pictures with a short prompt instead of
+01:34 a long prompt that explains the design.
+01:36 Now there are a lot of ways to get
+01:38 design references for your agent. One of
+01:40 them is Dribbble, which is a site where
+01:42 designers post their work. You can open
+01:44 it and search for the kind of app you
+01:46 want to build. Then you can look through
+01:47 what other people have made that matches
+01:49 what you want and browse through their
+01:51 designs. Once you find a style you like,
+01:53 you can take a screenshot of the part
+01:55 you want on your site and paste it into
+01:57 your agent. When you do that, your agent
+01:59 will build that part based the
+02:00 screenshot. And if you don't want to do
+02:02 that by hand, there are tools that give
+02:04 your agent good design references, and
+02:05 we've covered a lot of them. One of them
+02:07 is Inspo. It's basically an MCP that you
+02:10 connect to your agent, and it gives your
+02:12 agent a library of more than 800
+02:14 websites to use as references while it
+02:16 works. You can connect it with the
+02:18 install command from its site, and then
+02:20 it's ready to use. So whenever you give
+02:22 your agent an app idea, it will take
+02:24 ideas from Inspo's library and build the
+02:26 site based on them. There's also a
+02:28 similar tool called the Awards MCP. It
+02:30 gives your agent references from Awards,
+02:32 which is a site that picks the best
+02:34 designed websites. You can connect it to
+02:36 your agent too, so it can use those
+02:38 references. And if there's an app out
+02:39 there that's similar to what you're
+02:41 building, you can point your agent to
+02:42 it. You just need to name that app in
+02:44 your prompt, and the agent will use its
+02:46 web tools to look at it. But if you want
+02:48 the agent to go through that site the
+02:50 way a visitor would, you can use Agent
+02:52 Browser. It's a tool from Vercel that
+02:54 lets the agent open any website and use
+02:56 it on its own. It can take a screenshot
+02:58 of the whole page at once, and it can
+03:00 also record a video of a site so the
+03:02 agent can see how the animations move.
+03:04 To set it up, you just need to run the
+03:06 install command from its repo. Once it's
+03:08 installed, you can give your agent a
+03:10 site and tell it to use Agent Browser to
+03:12 study its design and build something
+03:14 similar. When you do that, it starts by
+03:16 opening the browser and loading the link
+03:18 you gave it. Then it scrolls through the
+03:19 page, taking screenshots, and works out
+03:22 the design patterns, and it uses them to
+03:24 build its own version. And if you don't
+03:25 want to use Agent Browser, any other
+03:27 tool that can open a site and take
+03:29 screenshots works too. But before we
+03:31 move to the next tip, it would be great
+03:33 if you subscribe to the channel and hit
+03:35 the hype button. This small gesture of
+03:37 support goes a long way for us. But once
+03:39 you have your references, the second tip
+03:41 Leon gives is to make your target first.
+03:44 This means the agent needs a goal to
+03:46 reach before it builds your app. So you
+03:48 decide exactly what the result should
+03:50 look like, and then the agent's only job
+03:52 is to match that target as closely as it
+03:54 can. References help a lot with how good
+03:57 the app will look. But before you build,
+03:59 you also need to know how the app will
+04:01 feel when you use it. A target puts all
+04:03 of that together quickly so you can
+04:05 check the whole page before the real
+04:06 build. For a page, that target is a
+04:08 mockup, which is basically a quick
+04:10 version of your app that your agent
+04:12 builds as a simple web page from your
+04:14 references. Having your agent make
+04:16 mockups helps a lot because you can try
+04:18 lots of design changes quickly without
+04:20 using too many tokens. That's because a
+04:22 mockup is much easier to change than
+04:24 your app once it's fully built. And
+04:26 instead of copying your references
+04:28 exactly, you can ask for the same
+04:29 quality and feel in your own style so
+04:32 the page looks like your product. So to
+04:34 make your mockups, you just need to ask
+04:36 your agent to build three different
+04:37 designs for your app and show them all
+04:39 placed together on one page. Once it's
+04:41 done, you can look at each design and
+04:43 pick the one that works best for you.
+04:45 And you can also check how they look on
+04:47 small screens so you know each design
+04:49 works on any device. Then whichever
+04:51 style you like, you can just ask your
+04:52 agent to build it for you. And if you
+04:54 want any changes to the style, you can
+04:56 ask for those too and it will make them.
+04:58 Once your [snorts] agent has a target,
+05:00 the third thing Leon does is set the bar
+05:02 it has to reach with a number. Leon says
+05:05 that if you just tell the agent to make
+05:06 the page look really good, it doesn't
+05:08 know how close to the target it has to
+05:10 get. A number fixes that because it
+05:12 gives the agent something to aim for. So
+05:14 Leon's prompts tell the agent to match
+05:16 the style of the references as closely
+05:18 as it can and to aim for 99.9%.
+05:22 Leon admits that a number this high
+05:24 probably isn't possible, but the number
+05:25 tells the agent that the job isn't done
+05:28 the moment the page first works, so it
+05:30 keeps going after that. But a number
+05:32 only works if the agent scores itself
+05:34 fairly. And when you ask the agent how
+05:35 close it is, it gives itself a much
+05:37 higher score than it should. So Leon
+05:39 tells the agent what score it really
+05:41 deserves. For example, if the agent says
+05:43 it's at 90% and Leon thinks it's closer
+05:46 to 60 or 70, Leon tells it exactly that.
+05:49 That way the agent knows how high the
+05:50 bar really is. So to put a number on
+05:53 your own build, you first need a
+05:54 reference for the agent to aim at. The
+05:56 reference we picked had a complex
+05:58 design. So we copied the site's link and
+06:00 asked our agent to copy that site's
+06:02 style for our website. Along with that,
+06:04 you need to tell it how close you want
+06:06 it to get as a percentage, and we set
+06:08 ours to 99% Once the agent has that
+06:11 prompt, it starts working and builds the
+06:13 whole design. But even though we asked
+06:14 for 99% we'd say the result was only
+06:17 about 66% close to what we wanted.
+06:20 That's because the reference had a 3D
+06:22 figure at the top whose head turns to
+06:24 follow your mouse, and the one our agent
+06:26 built wasn't close at all. That's what
+06:28 Leon meant about a number that high not
+06:30 being possible. Still, the number gets
+06:32 you a lot further, and from here you can
+06:34 keep working with your agent to get much
+06:36 closer to 99% Before moving to the next
+06:39 tip, let's have a word by our sponsor,
+06:41 Metal Bear. Your agent writes code in
+06:43 minutes, but it writes it from static
+06:45 files and docs, so it has never seen
+06:47 your real APIs, your real schemas, or
+06:49 the messages sitting in your queues. The
+06:51 only way to find out if the change works
+06:53 is to push it to staging and wait, and
+06:55 if it's wrong, you have just broken
+06:57 staging for everyone else. Metal Bear
+06:59 built Mirror D to fix that loop. It
+07:01 connects the code in your agent's
+07:02 workspace to your live staging cluster
+07:05 so the change runs against real
+07:06 environment variables, real network, and
+07:09 real traffic before it deploys. Only the
+07:11 requests from your agent's session reach
+07:13 that workspace, so everyone else keeps
+07:15 hitting the version already running, and
+07:17 nobody notices it is there. So we
+07:19 connected Claude Code to our cluster and
+07:21 asked it to fix a bug. Their skills
+07:23 helped it write the config, then it ran
+07:25 the fix against real traffic and kept
+07:27 iterating until it worked. Go and check
+07:29 out Metal Bear, the links in the pinned
+07:31 comment. But even [snorts] with a number
+07:33 to hit, the agent still decides on its
+07:35 own when to stop. That's why Leon's
+07:37 fourth tip is to give it time. Leon says
+07:39 that if you leave the agent alone, it
+07:41 stops as soon as the page works, which
+07:43 is before the page looks as good as it
+07:45 can. And when the agent gets 20 hours
+07:47 instead of 20 minutes, Leon says the
+07:49 result is completely different. So Leon
+07:51 tells the agent to keep working until
+07:53 the work matches the references. So in
+07:55 your prompt, you just need to mention
+07:56 that you want a landing page for the app
+07:58 you're working on, and you say that you
+08:00 want the page to feel like an
+08:01 experience, not just a landing page.
+08:03 Then you need to add a line telling the
+08:05 agent that it can take as long as it
+08:07 needs, but that you need the highest
+08:08 quality. When you do that, the agent
+08:10 starts working, but it doesn't rush.
+08:12 Instead, it takes a really long time and
+08:14 uses a lot of tokens. And with this kind
+08:16 of prompt, the site it builds looks very
+08:18 different and the quality is much
+08:20 better. But when the agent takes longer,
+08:22 it also uses more of your plan. This
+08:24 means you need to be careful with how
+08:25 long you let it run. So Leon also tells
+08:28 the agent to spread its workout evenly
+08:30 over the usage limit so it never runs
+08:32 out early and has to wait. And since a
+08:34 long run is meant to keep going without
+08:36 you, Leon adds one more line that tells
+08:38 the agent to ask any questions right
+08:40 away and otherwise start building. But a
+08:42 long [snorts] run on its own won't stop
+08:44 the agent from using the same AI-looking
+08:46 patterns. So the fifth thing Leon does
+08:48 is ban the slop. Every one of Leon's
+08:50 prompts has a list of things the agent
+08:52 isn't allowed to use. He bans a lot of
+08:54 the agent's usual patterns like beige
+08:56 backgrounds and random fancy fonts.
+08:58 These are the details that make a page
+09:00 look AI-made right away. So when you
+09:02 name them in the prompt, the agent stops
+09:04 using them. But a ban list only stops
+09:06 what you name. When you tell a model to
+09:08 stop using one pattern, it doesn't come
+09:10 up with something new. Instead, it just
+09:12 switches to the next usual look. So
+09:14 you'd have to keep adding every new
+09:15 pattern it switches to in every prompt.
+09:18 And doing that over and over gets really
+09:20 tiring. So we've made an AI slop
+09:22 detector skill that basically has a list
+09:24 of all the banned patterns in one file.
+09:26 You might have seen it before because
+09:27 we've shown it in our earlier videos
+09:29 too. It covers everything from colors
+09:31 and fonts to the kinds of cards and
+09:33 layouts that aren't allowed. And instead
+09:35 of giving the agent a list of banned
+09:37 patterns every time, we use this skill
+09:39 whenever we're building an app. We just
+09:41 run it and it tells us which slop
+09:42 patterns are on the page so then we can
+09:44 ask the agent to fix them. But the skill
+09:46 doesn't call one pattern slop on its own
+09:49 because a single color fade can be a
+09:51 design choice made on purpose. Instead,
+09:53 it looks for a lot of slop patterns
+09:55 showing up on the same page. It also
+09:57 knows all the looks that AI pages
+09:58 usually end up with so your agent can
+10:00 use it as a list of what to look out
+10:02 for. The skill is in the AI Labs design
+10:04 system in our community so you can get
+10:06 it from there and run it on your own app
+10:07 too. So if you've found value in what we
+10:10 do and want to support the channel, this
+10:12 is the best way to do it. The links in
+10:13 the description. And [snorts] once your
+10:15 page is free of slop, Leon's sixth tip
+10:17 is to build the whole design step by
+10:19 step. He says that instead of having the
+10:21 agent build the whole site with all the
+10:23 animations from the start, it's better
+10:25 to go one step at a time. That's because
+10:27 when you ask for the whole animated page
+10:29 in one go, the agent has to focus on
+10:32 both the design and the animations at
+10:34 the same time. So what you get isn't
+10:36 going to be perfect. So whenever you're
+10:37 building a site, you first need to ask
+10:39 your agent to build it with no
+10:41 animations so it can focus on getting
+10:43 the design right. Once it's built, you
+10:45 need to check that everything looks good
+10:46 and balanced just the way you want it.
+10:48 Only once that part is done, you then
+10:50 ask it to add the animations and keep
+10:52 fixing those until they're right. And
+10:54 when it's time for the animations, Leon
+10:56 also gives the agent reference videos to
+10:58 show how the animations should move. The
+11:00 agent goes through each video frame by
+11:02 frame and writes down every small
+11:04 movement and how long it takes. Then it
+11:06 takes ideas from all of the videos, but
+11:08 it never copies any one part exactly.
+11:11 And [snorts] while you're fixing the
+11:12 design and the animations, Leon's
+11:14 seventh tip is about how you give
+11:15 feedback. It's to always give the agent
+11:18 something specific to change because if
+11:19 you just tell it to make the page
+11:21 better, it has no idea what to fix. So
+11:23 instead of saying the colors feel off,
+11:25 you tell it exactly which color should
+11:27 change and how. Or you can take a
+11:28 screenshot, draw on the parts you don't
+11:30 like and send it back so the agent can
+11:32 see exactly where the problem is. And
+11:34 sometimes you can tell something's
+11:36 wrong, but you can't put it into words.
+11:38 For those times, Leon asks the agent to
+11:40 describe what it built. Once it tells
+11:42 you how it laid out a section and which
+11:44 fonts and colors it used, you'll have
+11:46 the words for what you want to change.
+11:48 Then you can ask your agent to fix that
+11:50 exact part. Leon's last tip is to let
+11:53 another model judge the design you're
+11:54 building. Leon thinks the agent that
+11:56 built a design is the worst judge of it
+11:58 because it made every choice in the
+12:00 build itself, so it can't judge it
+12:02 fairly. So Leon uses other agents that
+12:04 didn't build the app to judge the work.
+12:06 And those judges start with no idea of
+12:08 how the app was built. Then Leon sets a
+12:11 score the work has to reach, like 9.2
+12:13 out of 10 and the agent keeps fixing the
+12:15 work until the judges give it that
+12:17 score. The judge can also be a different
+12:19 model from the one that built the page.
+12:21 So Leon sometimes asks GPT 6.1 Saul to
+12:24 judge the work that Opus 5.5 did. So if
+12:27 you have a second coding agent installed
+12:29 like Codex alongside Claude code, you
+12:31 can ask your main agent to have the
+12:33 other one judge the design. And if you'd
+12:34 rather stick to one tool, you can ask
+12:37 your agent to start a separate session
+12:39 with a different model from the terminal
+12:41 and have that session review the design.
+12:43 We also use separate review agents for
+12:45 most of our work because they're much
+12:46 better judges of it and we've covered
+12:48 them on our channel before. But Leon's
+12:50 version adds a score the work has to
+12:52 reach and a judge from a different
+12:54 model. Now [snorts] Leon turned all the
+12:56 steps you saw earlier into a skill so
+12:58 you don't have to do every step by hand.
+13:00 The skill is called cook and it runs all
+13:02 these methods as a loop from design to
+13:04 review. And to install it, you can just
+13:06 copy the install command and run it in
+13:08 your terminal. When you do that, it asks
+13:10 which agent you want to install it for.
+13:12 Once you pick one, you'll need to choose
+13:14 whether to install it just for the
+13:16 current project or for all your
+13:18 projects. We installed it for the
+13:19 current project because that's where we
+13:21 want the skill to work. Once you answer
+13:23 the rest of the questions, the skill is
+13:25 installed. The skill has all the
+13:27 instructions it needs to run the loop.
+13:29 It also has a script that puts its work
+13:31 next to your references so they can be
+13:33 compared and a template for the design
+13:35 brief. To use it, you just need to open
+13:37 whichever agent you're using, run the
+13:39 cook command and tell it what app you
+13:41 want to build. When you do that, it asks
+13:43 you a few questions like whether you
+13:45 have any references and how good you
+13:47 want the result to be. But when it asks
+13:49 how much time you want it to spend, you
+13:51 need to give it a time limit. If you
+13:52 don't set one, it'll keep running for
+13:54 hours and on a design build, it won't
+13:56 stop before 8 hours by default. It also
+13:59 asks what your usage limits are so you
+14:01 need to answer that too. This means it
+14:03 paces itself so it doesn't spend hours
+14:05 using up your whole limit on just one
+14:07 design. After you answer all the
+14:08 questions and give it the go ahead, it
+14:10 starts working on the site. Its first
+14:12 step is to get design references to
+14:14 build against. And since we'd connected
+14:16 the Inspo MCP, it uses that to find
+14:18 them. Then it studies all the
+14:20 references, and once it's done, it
+14:21 writes a brief in the cook folder. This
+14:23 folder is inside your app folder, and
+14:25 it's where cook keeps all its work. That
+14:27 includes the screenshots from every
+14:29 round and the side-by-side comparisons
+14:31 with your references. It also has a
+14:33 harness folder, which is basically the
+14:35 set of scripts it uses to take
+14:36 screenshots and grade the results along
+14:39 with the instructions it gives the
+14:40 judges, and it keeps the original
+14:42 references in the references folder. As
+14:44 for the brief, it's a file that tells
+14:46 the agent what its goal is, and the
+14:48 agent writes down all its work in a
+14:49 rounds file along with the scores. Once
+14:52 those files are written, it starts
+14:53 building the site for round one. And
+14:55 when it 's done, it sends in the judges
+14:57 for that round. Each judge works in its
+14:59 own separate context window and reviews
+15:01 the app. When the reviews come back, the
+15:03 next round starts, and the agent keeps
+15:05 working until the work reaches the
+15:06 quality bar you set. That brings us to
+15:08 the end of this video. If you'd like to
+15:10 support the channel and help us keep
+15:12 making videos like this, you can do so
+15:14 by using the super thanks button below.
+15:16 As always, thank you for watching, and
+15:18 I'll see you in the next one.

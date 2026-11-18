@@ -1,0 +1,586 @@
+00:00 If you have ever felt that every Claude
+00:02 AI design looks exactly the same, you
+00:05 are not crazy. Most design looks like AI
+00:08 slop because they're not using the
+00:10 correct system. And in this video, I'm
+00:12 going to show you the new Claude design
+00:14 system that makes beautiful designs,
+00:17 graphics, [music] websites, anything you
+00:19 want that don't look like AI slop in
+00:22 five [music]
+00:22 simple steps that you can do even if
+00:25 you're a complete beginner. So, if you
+00:27 haven't already, grab that beautiful
+00:29 coffee. Unless I've straight up
+00:31 beautiful. So, we're going to be
+00:32 building in Claude design, and I'm going
+00:33 to show you levels that you haven't seen
+00:35 before and incredible capabilities. Now,
+00:37 this is all about destroying that
+00:40 terrible AI slop feel. Everything looks
+00:42 identical. We're not going to do that.
+00:44 So, the issue is that essentially every
+00:46 page that Claude is designing is from
+00:48 the same system, the same prompts. How
+00:50 do we actually stop that? Well, we can
+00:52 do this first of all by building a very
+00:54 simple design system. That means that
+00:56 you're going to get replicable designs
+00:58 that look beautiful every single time,
+01:01 no matter what it is. So, the first
+01:03 thing that we're going to do is to shoot
+01:05 over to Claude. On the bottom left-hand
+01:07 side, you're going to click on design.
+01:08 And then, once you do that, you're going
+01:09 to open up Claude design. Now, the first
+01:12 thing that we need to do is build a
+01:14 design system. A design system is just a
+01:17 series of rules that our AI is going to
+01:19 follow. Now, with Claude design, we can
+01:21 build all these things, mobile app
+01:23 design, slides, document, wireframe. It
+01:25 doesn't really matter. Just to show you
+01:27 an example of something that you can do.
+01:28 You see this whole system here. I
+01:31 uploaded it to Claude design, and as a
+01:32 result of that, I got this thing here.
+01:35 And it basically took my exact style and
+01:37 created graphics for it in one prompt.
+01:40 It can do so many things. So, to build a
+01:42 design system, you're going to come down
+01:43 here and click design systems. Then,
+01:45 simply click on create design system,
+01:47 and we're going to go ahead and click
+01:48 create here. Now, once you click on
+01:50 create design, this system is going to
+01:52 unlock incredible things for you because
+01:54 we can use this whatever we're building
+01:56 in the future. It's very cool. We need
+01:58 to add a little bit of information. We
+02:00 can link in a GitHub repo and upload
+02:02 files. But let's say you and I are
+02:03 working with a client. Let's say we work
+02:06 with a burger restaurant and we don't
+02:08 want to have to produce all the assets
+02:09 manually. There is a very cool hack. So
+02:11 the first thing you're going to do is
+02:13 head over to this skill here and I'm
+02:15 going to put a link down below so you
+02:16 can literally just grab this and go. And
+02:18 effectively what we're going to do is
+02:20 connect Claude over to Higgsfield.
+02:23 Higgsfield lets us design video and
+02:25 images and you know seed ants 2.5 is
+02:27 coming out soon. It is incredible. And
+02:29 what we're basically going to do is
+02:30 paste this into Claude like so. So
+02:32 basically copy all of it like this and
+02:34 then head over to Claude. And this is
+02:35 the step that most people miss cuz they
+02:37 just give the command to design and
+02:38 wonder why it looks so generic. And all
+02:40 you're going to do is come down here,
+02:41 paste this in and hit enter. And what
+02:43 we're going to do is connect to
+02:45 Higgsfield via the CLI. This whole skill
+02:47 here will just manage all of that stuff
+02:50 for you once you've got your account.
+02:51 Now, we have Claude interviewing us to
+02:54 make sure that we can get the very best
+02:56 design system. So what's the product of
+02:58 business? Let's just go ahead and use
+02:59 Glido here. Hey, so the product is a
+03:01 burger restaurant. Uh we don't have a
+03:03 brand name. Let's call it Smash Burger
+03:05 or something similar. The vibe is fun,
+03:07 energetic. It is premium, high-level
+03:10 burgers. And we don't have any hero
+03:13 products yet. We can just kind of make
+03:14 five burgers up for the purpose of this.
+03:16 Anything to avoid? Yeah, just avoid all
+03:17 of the cliches. Now, once you've gone
+03:19 back and forth, you're going to end up
+03:21 with a final system prompt. And to show
+03:23 you one that I did earlier, we have this
+03:25 one here which is the Smash and Grab
+03:26 Burger Co. And effectively what it will
+03:29 ask Claude to do is to research the
+03:30 pallet. It's going to look at parameters
+03:32 and cost. It's going to generate once it
+03:34 comes back and confirms. And effectively
+03:36 what this will do is design an
+03:38 incredible design pack that we can then
+03:40 give so it has rich logos and images and
+03:43 everything that you need for the brand.
+03:45 Now, if you don't have any graphics or
+03:46 logos, you don't need to add it, but
+03:48 that really helps you get the best out
+03:50 of this design system. So the benefit
+03:52 here is that we decide once and we can
+03:54 reuse that system again and again
+03:56 without having to think about anything
+03:58 at all. Now we've done that, effectively
+04:00 we need to go ahead in level two to go
+04:02 ahead and build inside it, which is
+04:05 awesome. So, we want to go ahead and
+04:06 create a website from that system. And
+04:08 as you can see, Claude has actually
+04:10 created all of these images and all of
+04:12 these files for me. So, I can come and
+04:13 have a look at this. I've got a series
+04:15 of logos to choose from. I've got
+04:17 actually like the cheese pull so with
+04:18 big beautiful burger. I mean, look at
+04:20 how incredible this looks, which is why
+04:22 it's so cool to do the very best models.
+04:24 And again, all of that is in the prompt,
+04:26 so you can just use it. Which is why in
+04:27 level two, what you want to do is come
+04:29 down and just add those files. So, let's
+04:31 go down and just add them by clicking
+04:32 browse. And then effectively just
+04:33 literally grab all of the files that was
+04:35 created for you in step one. Or if
+04:37 you've got a brand that you're working
+04:39 with, you can just scrape those using
+04:41 fire crawl or just upload them and
+04:43 you'll be ready to rock and roll. And
+04:44 you're just going to simply click into
+04:45 all of these folders and again, it's
+04:46 going to be completely dependent on the
+04:48 brand, but I've got ingredients. It's
+04:50 even got texture packs for there, as you
+04:51 can see. Black smoke charred steel, the
+04:53 skull manages all of this stuff. And
+04:55 then finally, you're going to copy here
+04:56 the brand. The skull will give you this
+04:57 as well, which is an explainer of what
+04:59 you're trying to do. We're going to come
+05:00 back over, paste it in there for the
+05:02 blurb. And once you've done that, you
+05:03 add any other notes, you're ready to
+05:05 continue and you just click on continue
+05:07 to generation. Now, this will take about
+05:09 5 minutes and I recommend that you use
+05:11 Claude Fable to do this. It is the most
+05:14 powerful and capable model and we love
+05:17 our powerful and capable models 100%.
+05:19 Now, once that's done, when you scroll
+05:21 down, you will see projects, design
+05:23 systems templates. I want to click on
+05:25 the design systems and I'll show you the
+05:26 one that I built earlier. And again, we
+05:28 can edit this if we want to to give
+05:29 different access. Click on this one
+05:30 here. And now we can play around with
+05:32 this. So, the Smash Grab Burger Co
+05:34 system, it explains everything, all the
+05:36 brand images that we uploaded. And
+05:38 effectively, this is now a universal
+05:40 asset that we can share with everybody.
+05:42 And look at this, guys. How freaking
+05:44 cool is this? It's got everything that
+05:46 we want. It is wonderful, and whenever
+05:48 you give it any feedback, it will go
+05:50 ahead and implement that. So, what we
+05:52 want to do initially is go ahead and
+05:53 give it a prompt to build a website. I
+05:56 said, "Hey, go ahead and build me a
+05:57 beautiful website utilizing the assets
+05:59 for the burger business, add scroll
+06:01 animations, do whatever it takes, and
+06:03 just make it look great." And then look
+06:04 what Cloud Design has done with all of
+06:06 these assets. And again, we have
+06:08 enriched this using the images that we
+06:10 got from Hicksfield and this beautiful
+06:12 design thing. The entire color palette
+06:14 was built. We've got all our different
+06:16 burgers here. And again, this is just
+06:17 the first iteration. We can do a million
+06:20 things from this. We've got you know,
+06:21 the pan, we've got the burger, we've got
+06:23 the cheese, we've got everything we want
+06:25 all in one website. When I come down,
+06:26 I'm getting very hungry looking at this,
+06:28 but you get the idea. But this is only
+06:31 version one, and we can take this
+06:33 significantly further. Now, level three
+06:35 is taking what we've built inside Cloud
+06:37 Design and enabling us to level it up by
+06:40 bringing it over to Cloud Code. And that
+06:43 may sound a little complicated, but it's
+06:45 actually just two button clicks, and it
+06:46 unlocks a lot of really cool
+06:48 capabilities. And I'll show you why in a
+06:50 second. So, we call this the handover.
+06:52 So, we're taking it from Cloud Design
+06:55 over to Cloud Code. And always remember
+06:57 that Cloud Code can do everything that
+07:00 Cloud Design can do. Cloud Design is
+07:02 using Cloud Code. It's just got some
+07:04 extra systems around it. And when we
+07:06 take your design system into Cloud Code,
+07:09 we can do a lot more with it. So, say
+07:11 for example, we have our beautiful
+07:12 website here, and I want to take it to a
+07:14 new level. I want to add in more
+07:16 animations. What I can really do here is
+07:18 export it. So, if I come down and click
+07:20 on share, what I'd like you to do is
+07:21 come down here and do a project HTML for
+07:24 me. You can also publish this as an
+07:25 artifact if you want to share it with
+07:27 other people or copy the link. But let's
+07:29 click on this one here, and you're going
+07:30 to come down and do project archive and
+07:32 click on export. And then just save that
+07:34 in your downloads. Then, come over to
+07:36 Cloud Code, and I want you to open up a
+07:37 new tab and just basically say, "Hey."
+07:40 And basically the a like, "Hey, I want
+07:42 you to familiarize yourself with this
+07:44 and open it up for me in a local host."
+07:47 Local host just being fancy speak for
+07:49 place where we can view a file on our
+07:51 computer. And then, just select that
+07:52 zip, click open, and then send it on its
+07:54 merry way. And then, we actually have
+07:57 our website. Now, the cool thing that we
+07:59 can do here is we can actually create a
+08:01 beautiful 3D interactive website using
+08:04 the exact thing that we just built. And
+08:06 you can also export your design system
+08:08 to share with the team. For example, I
+08:09 have a design system for my videos now,
+08:11 and I can share this really simply by
+08:13 creating one, coming down here, clicking
+08:15 on these three buttons, click on open in
+08:17 a new tab. Then, once that opens up, you
+08:19 can literally click share. And just like
+08:21 before, you can export it like so, um
+08:23 project HTML zip or standalone. And
+08:25 again, um you can do project archive,
+08:27 which is absolutely fine, and click on
+08:29 export. And as you can see, the Smash
+08:30 and Grab design system. And then, you
+08:32 can also come up to Claude and say, "Hey
+08:34 there, I just downloaded the Smash and
+08:36 Grab design system. It is the last thing
+08:38 I downloaded. Please look at that when
+08:40 you are creating designs for me on this
+08:41 website." And by the way, if this all
+08:43 sounds like Spanish, I'll put a link
+08:44 down below for the full Claude Code
+08:46 Masterclass. It takes you from zero to
+08:48 hero. It has stuff that I've never
+08:49 shared on YouTube. I get messages about
+08:51 this literally every single day. It will
+08:54 show you apps, websites, building,
+08:55 everything, monetization. I'll put a
+08:57 link down below. It's one of the best
+08:58 courses I have ever made, and it has
+09:00 stuff I don't share on YouTube. So, I'll
+09:02 put a link down below there for you as
+09:03 well. And it's really going to help you
+09:05 elevate and take your designs in Claude
+09:07 to a brand new level. And as you can
+09:09 see, Claude is now got the website on
+09:10 the page, which is called. But, the
+09:12 thing about that no one really tells you
+09:13 about design here is that one shot is
+09:16 not enough. It's all about iteration and
+09:19 adding the right elements. And we want
+09:20 to have a showstopping feature to this
+09:23 website to take it to a completely new
+09:25 level. And I'm going to show you other
+09:26 design system parts that you're
+09:28 definitely going to need to make sure
+09:29 you know. I'm going to cover that
+09:30 shortly, but I have to show you how we
+09:32 can level it up. And we call this one
+09:34 moving piece. Think of it like the
+09:35 ornament. Think of it as something
+09:37 show-stopping that just makes the
+09:39 website or the asset stand out and look
+09:41 fantastic. For example, I did the exact
+09:43 same thing on this website, which is all
+09:46 built using the exact same system. This
+09:48 beautiful show-stopping scroll animation
+09:50 that comes down, looks fantastic. And
+09:52 that was one shot, and it's such a
+09:54 gorgeous website. And this has all been
+09:55 generated using fantastic assets, and it
+09:58 looks great. But the thing is, you can
+09:59 spend I honestly I did this I spent so
+10:01 many dollars and so much time. I had no
+10:03 mustache when I started. Then my
+10:05 mustache was there. That's how much time
+10:06 I spent learning this stuff. So, we can
+10:08 save a lot of time by using a skill. And
+10:11 I'll pop this link for you down below,
+10:12 so you can literally just grab this and
+10:14 use this. But effectively, it's a more
+10:16 it's a 3D website skill. So, literally
+10:18 come down, download this. The link will
+10:20 be down below in the description for you
+10:21 to grab. And then all we're literally
+10:23 going to do, guys, is just upload this
+10:24 skill, and you're going to give it a
+10:25 prompt like this. It says, "Hey Thiza,
+10:27 use the below skill. Ask me questions to
+10:30 create for me a beautiful 3D animated
+10:33 video to embed in this web- site, and
+10:35 I'd like it to use the graphics and
+10:37 imagery and this brand style." And what
+10:39 is really cool is that the the AI will
+10:42 actually ask you questions about what
+10:44 you want it to look like, how do you
+10:46 want to edit it, all this really cool
+10:47 stuff, so it can build out something
+10:49 beautiful. And by the way, I don't know
+10:50 if I'm looking tanned or not. I just got
+10:51 back from Montenegro, huge AI
+10:53 conference, lots of boats, lots of green
+10:55 hills, lots of no laptops really. So,
+10:57 it's been cool to
+10:59 get away for a couple of days, but it's
+11:01 good to be back talking about design. I
+11:02 have so much really freaking cool
+11:04 content I'm super stoked to share with
+11:06 you. So, let me know down below if
+11:07 you've ever been to Montenegro. I found
+11:08 it a really beautiful city. We had a
+11:09 good coffee. And that is most important
+11:11 thing on the JR YouTube channel. And as
+11:13 you can see, it comes and asks us
+11:14 questions. Do you want the design arc,
+11:16 the high style or whatever it is? And
+11:17 again, if you don't know, just ask what
+11:20 you want to do. So, we're going to be
+11:21 using Higgs full on this one. I've
+11:22 honestly found that that there's many
+11:24 ways you can do it, but it just seems to
+11:26 get better results for me. I have tried
+11:27 multiple on that. Scroll script hero,
+11:29 also play hero background, its own
+11:30 section. Let's go with Should we do its
+11:33 own section? I think that could be nice.
+11:34 This one's a scroll script here. Again,
+11:36 you can do any as you like. The top one
+11:38 of course would be something on loop.
+11:39 So, you can do one as you scroll and it
+11:41 like expands. But, the other option is
+11:43 it just sits there and basically doesn't
+11:45 do anything. It kind of sits on a loop
+11:47 so that the first frame and the end
+11:49 frame are like identical basically. So,
+11:50 I'm going to actually pick its own
+11:51 section and then it's got a recommended
+11:53 clip length. Again, this is from believe
+11:55 me guys a lot of like trial and error so
+11:57 you don't have to make the same mistakes
+11:59 that I did down here. So, I recommend
+12:01 around 25 seconds. And then a little
+12:02 hack, we can actually do something
+12:03 called UI sniping which is find
+12:05 beautiful UI animations that look
+12:08 amazing. Like I give you three little
+12:10 insiders right now. 21st.dev is cool.
+12:12 You can basically search buttons. Uh
+12:14 they're not a sponsor video or anything
+12:15 like that, but I think these are
+12:16 freaking gorgeous. You basically find
+12:18 the one that you like and what you can
+12:19 do is literally let's say we find a
+12:21 beautiful one for example. Say we came
+12:23 off this and we were on cuz if you come
+12:26 over here on the left hand side to most
+12:28 downloaded, you can see what is trending
+12:30 and what is popular. So, classic button
+12:31 for example and this looks gorgeous.
+12:33 Check this out. This carousel over here
+12:35 carousel, right? Look at this. This is
+12:37 really nice. And you could do this with
+12:38 the burgers, right? So, I could
+12:39 literally come down here, copy the code,
+12:41 go back over to code code and just say,
+12:43 "Hey, go and install this, but replace
+12:45 the images with burgers." And then other
+12:46 ones that are great is shaders. This is
+12:48 a really cool one. It's basically UI.dot
+12:50 aceternity. I can't even pronounce it. I
+12:52 don't know how many copies I need. But,
+12:53 if you look at this for example, you've
+12:55 probably seen this distortion shader
+12:56 everywhere which is really cool. You
+12:58 know, that's just code. And the cool
+12:59 thing is we can grab this code and just
+13:01 add it into our website or design system
+13:03 to look amazing. Then there's also
+13:05 reactbits.dev.
+13:06 It's a little bit of a new one. It's
+13:07 kind of a bit more edgy, more sleek,
+13:09 more more more more kind of premium. But
+13:11 again, it's all about browsing, finding
+13:13 what you like, and then just literally
+13:15 yapping it cool. And if you can't for
+13:16 some reason get it, what you can also do
+13:18 is just screenshot and just say, "Hey, I
+13:20 love this design. Can you go and grab
+13:21 it? And even grab the website and say,
+13:23 'I love this kind of design and vibe.
+13:25 Could we create something a bit
+13:26 similar?'" But obviously, you've already
+13:27 got your design system, so this is just
+13:29 for inspiration. Beautiful. Now,
+13:30 Claude's done a fantastic amount of
+13:32 work. Let's come down. And if this is
+13:33 good, I think you should name your
+13:35 firstborn Claude after this. Look at
+13:37 this, guys. Look at that. Look at the
+13:39 quality of that burger. Do you want
+13:41 that? I want to eat that right now. I'm
+13:43 going to cut this. It's a bit difficult,
+13:44 but this is outrageous how it comes down
+13:47 here. And by the way, you could have the
+13:48 whole thing coming down from the top to
+13:49 bottom. I've done I'll link this video
+13:51 here on screen. Go ahead. You have to
+13:53 check this video out. If you haven't
+13:54 seen websites to build you want to build
+13:56 stuff like this, it is crazy. The skills
+13:57 down below so you can do it. That is
+13:59 amazing. And as you can see at the
+14:01 bottom, look at this. Now we've got
+14:02 this. Imagine having this for your
+14:04 client like, "Oh, what burger do I want?
+14:05 The Getaway, the Double Cross." Uh and
+14:07 obviously, these are just like generic
+14:08 burgers we created, but you can see the
+14:10 difference. Look how incredible this is.
+14:12 And then that leads us nicely onto step
+14:13 five with our design system. So, for
+14:15 example, if we come back over now to
+14:17 Claude, you can see whenever we want to
+14:19 create something, we can either just
+14:21 very, very simply pick our design
+14:23 system. And if you want more design
+14:24 system some content down on Claude
+14:26 Design, lemonade down below. I have a
+14:28 thousand idea This is just scratching
+14:30 the surface. Obviously, I've got like
+14:31 all the courses and stuff in the
+14:32 community, but I've got a lot of really
+14:34 cool stuff I want to show you on
+14:35 YouTube. So, if you like this kind of
+14:36 content, uh feel free to subscribe and
+14:38 like. It lets me know that you like it,
+14:39 and it really helps out the channel. So,
+14:41 thank you so much for that. Now, if I
+14:42 want to go ahead and build something,
+14:43 let's say that I want to go ahead and
+14:44 do, I don't know, uh why don't we do
+14:46 something like an animation? Cuz
+14:48 animation is goated. Now, I could do an
+14:50 animation with the burger system, but
+14:51 maybe I want to do something else. I can
+14:53 come down here on design system. I just
+14:54 hit clear selection. Now, what's cool is
+14:56 I can just upload the PDF that I used to
+14:59 check the site. Come down to plus, come
+15:00 down and click on the attach file, and
+15:01 I've got the PDF here, which is exactly
+15:03 one that I've actually been using here.
+15:05 It's a P- It's a HTML tag. I've all the
+15:07 design systems are cool. But let's say I
+15:08 like this, and I want some of this to go
+15:11 inside this video. So, what I could do
+15:12 is come back over here, and I could say
+15:14 something like, "Hey there. Um
+15:16 basically, animate this sentence. Claude
+15:18 Design is exceptional. It will enable
+15:21 you to build beautiful websites with 3D
+15:26 animated videos and dynamic UI
+15:29 components. And let's have those as
+15:32 three different sections. All right,
+15:33 cool. And what I'm going to do is
+15:34 actually just going to change this a
+15:35 little bit. Hey, could you just improve
+15:37 this prompt such that the output would
+15:39 be better? And what I'm thinking here,
+15:41 generally speaking, this is much better.
+15:42 Yeah, let's use that. Cool. Come down,
+15:44 get fable five on it, and hit enter.
+15:46 Now, what's cool about this? Okay, so
+15:48 the file can't be attached. We need to
+15:49 come back ahead and just reattach this.
+15:51 Okay, I just reuploaded it. Basically,
+15:52 if it's greater than 50 megabytes, it
+15:54 won't do it. Hey, go ahead and build it
+15:56 with this, please. Come down and send
+15:58 this off. Now, the cool thing is this is
+15:59 something that I'm using now. I've
+16:01 literally built up this design system
+16:02 and a style that I really like, gave it
+16:05 to my Adam, and basically, he'll add in
+16:07 little bits of the transcript from the
+16:08 video, and then just inscribe that on
+16:10 that, which I think is so cool because
+16:12 it's beautiful. But it's like with most
+16:14 things, you want to get the design
+16:15 correct. And, you know, the more time
+16:18 you can spend up front making sure the
+16:20 design looks beautiful, the more
+16:22 advantageous that it actually is because
+16:24 if we can just get the initial design
+16:26 system correct, you can do anything you
+16:28 want to. Like with Glydo, our
+16:29 text-to-speech startup, for example, we
+16:31 spent a lot of time getting the files
+16:33 correct so that when we build
+16:34 presentations or we do anything in the
+16:36 app, um basically, it's all pulling from
+16:39 the exact same design system for your
+16:41 brand. Now, it's come ahead, it's
+16:42 animated it. This is looking really
+16:44 cool. It's piecing together, so let's
+16:45 see exactly what it comes up with. And
+16:47 as you can see, guys, now it's created
+16:49 something. So, let's go ahead and
+16:50 actually check out what it's done. I'm
+16:51 going to come down and hit play. Now,
+16:52 let's have a look at this. Websites that
+16:54 look designed. And look at this. I think
+16:55 this is great. This is not so bad. Okay,
+16:57 what we would do is emphasize the text a
+16:59 little bit, which is cool. Now, this is
+17:01 really gorgeous.
+17:02 Yeah, I'm impressed with this. So, I
+17:04 like the minimalistic styles. I think
+17:06 that looks really nice. So, what I'll
+17:08 probably do is actually just re-engineer
+17:10 this to say, "Hey, I only want to see
+17:12 nice HTML components. I don't need loads
+17:14 of text." And I think little explanatory
+17:16 text would really add the value, but it
+17:18 shouldn't be something that the user has
+17:19 to squint at. Don't make the user think.
+17:22 Don't make them exert too much cognitive
+17:24 energy in understanding what this looks
+17:26 like. Cut out the other bits and let's
+17:28 just simplify this down a little bit. I
+17:30 will be speaking over this and these
+17:31 will just be nice graphics that support
+17:33 what what it is that I'm saying. So
+17:35 again, the idea here is that we are
+17:37 steering it. We are giving it feedback,
+17:39 but this looks beautiful and it can
+17:41 literally design so much cool stuff.
+17:43 Now, once you've clicked the link down
+17:44 below, the next thing that we need to do
+17:46 is go ahead and learn how to build
+17:47 beautiful websites just like this. Come
+17:49 and join me. Learn how to take it to a
+17:50 completely new level. Grab that coffee
+17:53 and I'll catch you on the inside.

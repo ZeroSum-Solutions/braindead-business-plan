@@ -1,0 +1,326 @@
+00:00 Normal websites are boring. They just
+00:02 sit there, do nothing, and look pretty.
+00:05 They only bring in a one-time charge per
+00:08 month. So, you need to keep selling them
+00:10 in order to keep making money. And
+00:12 everybody is selling them. AI has made
+00:14 website building literally so easy that
+00:17 everyone can just pick up their
+00:18 computer, create a website, and try and
+00:20 sell it. So, you need to stand apart. In
+00:22 this video, I'm going to show you
+00:24 exactly how to create AI talking
+00:27 websites. Unlike normal websites, they
+00:30 actively try to sell visitors 247. They
+00:34 incur monthly recurring revenue, so you
+00:37 can sit on your butt after you get 20
+00:39 clients and watch thousands of dollars
+00:41 come in per month, and nobody else is
+00:44 selling them. This is a brand new
+00:45 market. The best part is they're really
+00:48 rather simple to build. It takes about
+00:50 30 minutes or just the length of this
+00:52 video, one prompt, and clawed code.
+00:55 Let's take a look at one live. So, here
+00:58 is the website we are going to be
+01:00 building in this video. As we can see,
+01:02 it's more visually appealing than your
+01:05 average website, but more than that, it
+01:07 has an agent in the bottom right hand
+01:10 corner. And the agent is programmed,
+01:12 it's trained to interrupt after a few
+01:15 seconds and urge the visitor to talk to
+01:19 it. So, I'm going to whip it open and
+01:21 we're going to see what this voice agent
+01:23 can actually do.
+01:25 Hi, thanks for visiting Hair Salon in
+01:27 Plain View. I'm Mina. I can answer
+01:29 questions about our services and prices
+01:31 or help you book an appointment. What
+01:33 can I do for you?
+01:34 >> Hi. Yeah, I was wondering how much a uh
+01:36 a blowout is.
+01:38 >> A blowout at Hair Salon usually starts
+01:40 around $24 to $35 depending on your hair
+01:43 length. The stylist will confirm the
+01:45 exact price before starting. Would you
+01:47 like to book a blowout or do you have
+01:49 another question?
+01:50 >> Yeah, I'll book a blowout for tomorrow,
+01:51 please. Do you have a preferred time or
+01:53 stylist or should I check what's
+01:55 available throughout the day?
+01:56 >> Um, no preferred stylist. Can we do 3
+01:59 p.m. tomorrow?
+02:00 >> Let me check if we have a blowout
+02:01 appointment open at 3:00 p.m. tomorrow.
+02:03 We do have an opening for a blowout at 3
+02:05 p.m. tomorrow. Can I have your full
+02:07 name, phone number, and email address to
+02:09 book the appointment? Booking your
+02:10 blowout for 3 p.m. tomorrow. Now, your
+02:12 blowout is booked for 3 p.m. tomorrow.
+02:14 You'll get an email confirmation.
+02:15 >> Now, what goes into actually building a
+02:17 AI talking website like that is really
+02:20 quite simple. It's one prompt made up of
+02:22 a bunch of pieces. The prompt is what is
+02:24 doing all of the work. All we need to do
+02:26 is create it and give it to Claude Code.
+02:30 Now, I already have my prompt built. And
+02:32 this is the formula that you need in
+02:35 order to build one. So, you need API
+02:37 keys, four of them. I'll show you
+02:39 exactly where to get them. One of them
+02:40 is going to be a Google Gemini key,
+02:42 which is going to allow Cloud Code to
+02:44 create really nice images. Third, we're
+02:47 going to tell Claude code to scrape the
+02:50 business for all their information so
+02:51 that it's filling in the website with
+02:53 the business's actual info and not just
+02:55 random stuff. Fourth, we have an AI
+02:58 voice platform that's going to actually
+03:00 build the agent completely for us.
+03:02 Fifth, we have cal.com for actually
+03:04 handling the appointments. And then
+03:06 lastly, how to actually deliver the
+03:08 agent onto the website so that it's
+03:10 live. Again, this is going to be all
+03:12 completely one shot. The way it's going
+03:15 to work is we're going to feed that
+03:17 prompt to Claude code and it's going to
+03:19 spit out the talking website and that is
+03:21 it. Then you just have to sell it. In
+03:23 this video, I'm going to take you
+03:24 through filling out that prompt and also
+03:27 finding a client to build for. If you
+03:30 don't know me, my name is Anthony and I
+03:32 run three of my own AI businesses. One
+03:35 of which is teaching beginners how to
+03:37 start their own AI business using AI
+03:40 voice agents. It's the largest AI voice
+03:42 community on school.com. I'll leave the
+03:44 link for it down in the description if
+03:45 you want to check it out. Now, to create
+03:47 our prompt, we can do it by hand. Make
+03:50 sure you have all six sections in, but
+03:52 what I'm going to do is I'm going to
+03:53 head to my school group, and I'm going
+03:55 to head into the resources, and I'm just
+03:57 going to grab the prompt that I I
+03:59 already have posted here. I'm going to
+04:01 copy that, bring it over to a Google
+04:03 doc, and here we have the prompt. This
+04:05 is what allows us to create these
+04:07 websites in one shot, just by filling in
+04:09 some simple information. We have this
+04:10 fill-in section which is really all we
+04:12 need to worry about. The rest is just
+04:15 automatic instructions made to tell
+04:17 Cloud Code to build the website
+04:20 properly. And it's made up of these six
+04:22 pieces that we mentioned. Now, the first
+04:24 thing we want to do is figure out if
+04:26 we're going to use a business's existing
+04:28 URL or if we're going to just fill in
+04:31 the information by hand. You can just
+04:33 pick one. So, if you have a business
+04:34 URL, then just paste it in here. If you
+04:37 want to fill in the information by hand,
+04:38 you can go ahead and do that. I'm going
+04:40 to go ahead and find a client and I'm
+04:42 just going to paste in their URL. So,
+04:43 I'm going to go to Google and I'm just
+04:45 going to search salons near me because I
+04:48 think salons is a great uh niche for
+04:50 this product. And let's hit more
+04:53 businesses and let's look for a salon
+04:55 that doesn't have a website. So, I'm
+04:57 just going to look for one that doesn't
+04:58 have a website button here. And here we
+05:01 go. We have Iel hair salon. So, I'm
+05:04 gonna go ahead click on them. And then
+05:05 all I have to do is copy the Google Maps
+05:08 URL and I can bring it into the prompt
+05:11 and just paste it. [snorts] And now
+05:13 that's good to go. Now Claude will be
+05:15 able to scrape this entire business's
+05:19 portfolio or profile on Google and pull
+05:22 all their information. It'll pull
+05:23 pictures, reviews, everything. Next, we
+05:25 need some API keys. So Retail AI is the
+05:28 top two API keys. They're the platform
+05:30 that's going to have our agent built for
+05:32 us. We have Google Gemini for images and
+05:35 then we have cal.com for the calendar.
+05:37 I'm going to quickly click on these
+05:39 URLs, go to the website, and then I'll
+05:40 show you exactly where to grab the keys.
+05:42 And if I didn't already mention, all
+05:44 four of these platforms are completely
+05:46 free. So, here I am on retaili.com.
+05:49 Make sure you make an account,
+05:50 obviously, if you don't have one. And
+05:51 then the the API keys we need are going
+05:53 to be right under settings and API keys.
+05:56 So, just go ahead, hit add key, API key.
+06:00 And I'm just going to name this IL site.
+06:04 And we can go ahead and copy that key.
+06:07 Bring it over. And I'll paste that in.
+06:10 Now, I also need a public key from
+06:12 retail. So, I'm going to come back. I'm
+06:14 going to hit public key. Add key. Public
+06:17 key.
+06:18 IL salon key. And for local for allowed
+06:24 domains, I'm just going to type in local
+06:25 host. And we can type in. And that's
+06:28 that. We can now copy that and we can
+06:32 paste in the public key. Now we need a
+06:34 Gemini key. So I'm going to go to this
+06:36 URL. It'll bring you right to the API
+06:38 key section already. I'm going to create
+06:40 API key and I'm going to name it il
+06:43 Salon key and we can go ahead create
+06:45 that key as well. Paste that in. And
+06:48 then lastly the cal.com key. Once you're
+06:51 in Cal.com, same thing as retail
+06:53 settings, API keys, new and just give it
+06:58 a name.
+06:59 set to never expires and we are good. We
+07:02 can copy that and throw it into the
+07:05 prompt. And that's it. That took all of
+07:10 5 minutes and our prompt is completely
+07:14 ready to go. All we need to do is paste
+07:15 this into Claude Code. So, I'm going to
+07:18 copy this to my clipboard so I have it
+07:20 and I'm going to exit out. We need to
+07:22 open Claude Code. So, I'm going to be
+07:23 using the desktop Claude Code app. If
+07:26 you need the link to download it, I'll
+07:27 leave it in the description below.
+07:29 You're gonna need at least a $20 plan
+07:32 with Claude to access Cloud Code. So,
+07:35 once you're inside of Cloud Code, as you
+07:37 can see, this is the question section
+07:39 and this is the code section. Make sure
+07:40 you're in the code section. And the
+07:42 first thing you're going to want to do
+07:43 is go ahead and open a new chat and then
+07:46 select the folders down here. And I'm
+07:47 going to hit open folder. And I'm just
+07:49 going to create a new folder. I'm going
+07:50 to name it after the salon.
+07:53 And I can go ahead and hit open. And now
+07:55 we're in a brand new project, Fable 5.1,
+07:59 which just came out, which is great.
+08:00 We'll use that. And we just need to
+08:02 paste in the prompt. And that is it.
+08:04 Make sure you have make sure all the
+08:05 information pasted in properly. And we
+08:07 can just go ahead and hit send and
+08:09 literally do nothing else. And it's
+08:11 going to go it's going to go ahead
+08:13 scrape that business for all their
+08:15 information. It's going to use Let's
+08:18 allow that. It's going to use Google
+08:20 Gemini to create some images. It's going
+08:22 to use retail AI to create the voice
+08:24 agent and it's going to use cal.com to
+08:26 set up appointment booking. It's going
+08:28 to compile everything and make one
+08:30 beautiful website out of it. This might
+08:32 take like 5 to 10 minutes. So, I will
+08:35 check in with you guys when this is
+08:36 finished.
+08:38 Okay, so Claude cooked up for
+08:41 a while. I think it was like 15 minutes,
+08:44 but we have the website open right here.
+08:48 So, I can copy this link. And I'm going
+08:50 to go ahead and just paste it in here.
+08:52 And this actually looks fairly nice. We
+08:55 have talk to our assistant. We have the
+08:57 phone number for the business right
+08:58 here. It pulled its actual Google
+09:00 reviews, its hours, everything. We have
+09:02 some services and some more information.
+09:04 And then we have the AI voice agent in
+09:06 the bottom right.
+09:07 >> Hi, thanks for visiting Hair Salon in
+09:09 Plain View.
+09:10 >> And it works off RIP. Now, the one thing
+09:12 I'm going to do to kind of take this
+09:15 website up to the next level is give
+09:17 Cloud Code a template of an existing
+09:21 website that already looks fantastic and
+09:23 telling it to kind of copy that design.
+09:25 That's because when you just tell Claude
+09:27 Code to kind of make something look
+09:30 nice, it doesn't know what nice looks
+09:32 like. You have to show you have to give
+09:34 it an example. So, we're going to give
+09:35 it an example template right here. I'm
+09:38 going to grab one from my school group.
+09:40 Again, I have this Vzero website
+09:43 template that I use to build websites
+09:45 and it really creates very nice visually
+09:49 appealing websites. So, I just got to
+09:51 drag that in and hit send. And it
+09:54 already knows to take that template and
+09:57 revamp the website using the template.
+09:59 And here we go. This is the revamped
+10:02 website. I'll go ahead and I'll copy the
+10:05 local host URL and throw it up in a
+10:08 browser. This is much better. The
+10:12 visuals are much clearer and everything
+10:14 just looks a lot better. There's
+10:16 animations.
+10:18 A lot more things are organized. We have
+10:20 some info about the store itself. We
+10:23 have actual Google reviews, which we
+10:25 didn't have before. And we even have a
+10:27 map layout with their hours. This
+10:30 website is nicer than 99% of the
+10:32 websites already on the internet. And it
+10:35 has that built-in voice agent. What's
+10:37 making these AI talking websites so much
+10:39 better than normal websites is that the
+10:41 AI voice agent is trained to pretty much
+10:45 bring in more money for the business.
+10:47 People visit websites all the time and
+10:49 most of the time they don't actually end
+10:51 up doing anything. With this agent, it
+10:54 prompts you to talk to it. Then when you
+10:56 start talking to it, it'll answer any
+10:58 questions you have, but it's going to
+11:00 try to get you to come into the store.
+11:03 Like we saw before, it booked me
+11:04 straight into an appointment. So that is
+11:07 money that this business is getting that
+11:09 they might not have if I had just looked
+11:11 at their website and maybe gone to
+11:13 another salon's website. The benefits
+11:15 are going to speak for themselves once
+11:17 you actually start implementing these
+11:19 for businesses. This is a wide openen
+11:21 market. I really hope you take advantage
+11:22 of it today.
+11:25 If you need any help and you want my
+11:27 resources that I mentioned, you can
+11:29 check out my school group. I will leave
+11:30 the link for it down in the description.
+11:32 If you did make it to the end of the
+11:34 video, thank you for watching. And if
+11:36 you want to learn more about AI voice
+11:38 agents and how you can actually start a
+11:40 business building and selling them, I'll
+11:42 leave a full course to starting your own
+11:45 AI receptionist business right up here.
+11:47 You can go ahead and check that out.
+11:49 That will help you get off the ground
+11:51 with your own AI business selling a
+11:54 proven product. That's going to be it
+11:56 for this video. And remember, a 9to-5 is
+11:59 never going to grant you financial
+12:01 freedom. Take advantage of the AI gold
+12:03 rush.

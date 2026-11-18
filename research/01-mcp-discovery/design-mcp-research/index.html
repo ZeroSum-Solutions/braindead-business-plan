@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your domain MCPs: design, business and marketing</title>
+<meta name="description" content="Local research overview: three curated domain MCPs over existing owners, with Executor, Zapier or Composio as optional, overlapping backends.">
+<meta name="design-source" content="Refero Styles, style c4475712-be5d-45e8-bd66-f6064cf2ed54, fetched 2026-11-16. Visual system only (tokens, type, layout); no brand name, logo, imagery or copy reused.">
+<meta name="color-scheme" content="dark light">
+<style>
+  :root{
+    --blue:#0071e3; --dark-link:#2997ff; --light-link:#0066cc;
+    --white:#ffffff; --index:#fafafc; --headline:#f5f5f7; --rule:#d2d2d7;
+    --secondary:#86868b; --muted:#6e6e73; --edge:#333336;
+    --charcoal:#1d1d1f; --panel:#161617; --canvas:#000000;
+    --display:"SF Pro Display",-apple-system,BlinkMacSystemFont,"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
+    --text:"SF Pro Text",-apple-system,BlinkMacSystemFont,"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
+    --mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace;
+    --pad:90px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--canvas);color:var(--headline);font:400 17px/1.47 var(--text);letter-spacing:-.022em;-webkit-font-smoothing:antialiased}
+  a{color:var(--dark-link);text-decoration:none}
+  a:hover{text-decoration:underline}
+  a:focus-visible,[tabindex]:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+  code{font-family:var(--mono);font-size:.88em;letter-spacing:0}
+  .skip{position:absolute;left:-9999px;top:12px;background:var(--blue);color:#fff;padding:8px 16px;border-radius:980px;z-index:2}
+  .skip:focus{left:12px}
+
+  .wrap{max-width:1260px;margin:0 auto;padding:0 var(--pad)}
+  .copy{max-width:840px}
+  section{padding:144px 0}
+  .eyebrow{font:600 21px/1 var(--display);letter-spacing:.011em;color:var(--secondary);margin:0 0 20px}
+  .lead{font:600 21px/1.381 var(--display);letter-spacing:.011em;color:var(--secondary);margin:24px 0 0}
+  .lead strong,.prose strong{color:var(--headline);font-weight:600}
+  h2{font:600 56px/60px var(--display);letter-spacing:-.005em;margin:0}
+  h3{font:600 28px/1.143 var(--display);letter-spacing:.007em;margin:0 0 12px}
+  .prose p{margin:0 0 16px;color:var(--secondary)}
+
+  /* hero */
+  .hero{padding:120px 0 96px}
+  h1{font:600 96px/100px var(--display);letter-spacing:-.015em;margin:0}
+  .promise{font:600 48px/52px var(--display);letter-spacing:-.003em;color:var(--secondary);margin:12px 0 0}
+
+  /* figures */
+  figure{margin:64px 0 0}
+  .stage{background:var(--panel);border:1px solid var(--edge);border-radius:28px;overflow:hidden}
+  .scroll{overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+  .scroll svg{display:block;width:100%;min-width:920px;height:auto}
+  .hint{display:none;font-size:14px;color:var(--secondary);margin:12px 16px 0}
+  figcaption{padding:28px 16px 0;font-size:17px;line-height:1.235;color:var(--secondary)}
+  figcaption b{color:var(--headline);font-weight:600}
+  details{margin:16px 16px 0;color:var(--secondary)}
+  summary{cursor:pointer;color:var(--dark-link);width:max-content;max-width:100%}
+  details ol{margin:12px 0 0;padding-left:22px;max-width:840px}
+  details li{margin:6px 0}
+
+  /* charcoal chapter */
+  .charcoal{background:var(--charcoal)}
+  .domains{margin:64px 0 0;border-top:1px solid var(--edge)}
+  .domain{display:grid;grid-template-columns:260px 1fr;gap:32px;padding:32px 0;border-bottom:1px solid var(--edge)}
+  .domain dt{font:600 28px/1.143 var(--display);letter-spacing:.007em}
+  .domain dt span{display:block;font:600 14px/1.3 var(--text);letter-spacing:-.016em;color:var(--secondary);margin-top:8px}
+  .domain dd{margin:0;color:var(--secondary);max-width:760px}
+  .domain dd p{margin:0 0 12px}
+  .domain dd p:last-child{margin:0}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin:80px 0 0}
+  .table-wrap{margin:24px 0 0;overflow-x:auto;border:1px solid var(--edge);border-radius:28px;background:var(--panel)}
+  table{border-collapse:collapse;width:100%;min-width:720px;font-size:15px;line-height:1.4;letter-spacing:-.016em}
+  caption{text-align:left;padding:24px 28px 8px;color:var(--secondary);font-size:14px}
+  th,td{text-align:left;vertical-align:top;padding:16px 28px;border-top:1px solid var(--edge)}
+  thead th{color:var(--secondary);font-weight:600;font-size:14px}
+  tbody th{color:var(--headline);font-weight:600;white-space:nowrap}
+  td{color:var(--secondary)}
+  .note{font-size:14px;color:var(--secondary);margin:16px 0 0}
+
+  /* limits panel */
+  .limits{margin:80px 0 0;background:var(--panel);border-radius:28px;padding:56px}
+  .limits h3{font-size:32px;margin:0 0 24px}
+  .limits ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:28px 56px}
+  .limits li{color:var(--secondary)}
+  .limits b{color:var(--headline);font-weight:600}
+
+  /* light resource chapter */
+  .resources{background:var(--index);color:var(--charcoal);padding:144px 0 120px}
+  .resources a{color:var(--light-link)}
+  .resources h2{font-size:48px;line-height:52px;letter-spacing:-.003em}
+  .resources .lead{color:var(--muted);font-size:19px}
+  .dir{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:40px;margin:48px 0 0}
+  .dir h3{font:600 14px/1.3 var(--text);letter-spacing:-.016em;color:var(--muted);margin:0 0 16px}
+  .dir ul{list-style:none;margin:0;padding:0}
+  .dir li{margin:0 0 14px}
+  .dir small{display:block;color:var(--muted);font-size:14px;line-height:1.35;margin-top:2px}
+  .dir .big a{font:600 28px/1.143 var(--display);letter-spacing:.007em;color:var(--edge)}
+  .dir .big a:hover{color:var(--light-link)}
+  .dir li a{font-size:17px}
+  .dir .big li a{font-size:28px}
+  .scope{margin:56px 0 0;padding:24px 0 0;border-top:1px solid var(--rule);color:var(--muted);font-size:15px;max-width:840px}
+  .scope p{margin:0 0 8px}
+
+  footer{background:var(--headline);color:var(--muted);font-size:12px;line-height:1.333;letter-spacing:-.01em}
+  footer .inner{max-width:980px;margin:0 auto;padding:20px 22px 28px}
+  footer p{margin:0;padding:10px 0}
+  footer p + p{border-top:1px solid var(--rule)}
+
+  @media (max-width:1068px){
+    :root{--pad:48px}
+    h1{font-size:80px;line-height:1.05}
+    .domain{grid-template-columns:200px 1fr}
+    .dir{grid-template-columns:1fr 1fr}
+    .split{grid-template-columns:1fr;gap:48px}
+  }
+  @media (max-width:980px){ .hint{display:block} }
+  @media (max-width:734px){
+    :root{--pad:22px}
+    section{padding:88px 0}
+    .hero{padding:72px 0 64px}
+    h1{font-size:48px;line-height:1.08}
+    .promise{font-size:28px;line-height:1.14}
+    h2,.resources h2{font-size:36px;line-height:1.11}
+    .lead{font-size:19px}
+    .stage,.table-wrap,.limits{border-radius:20px}
+    .domain{grid-template-columns:1fr;gap:12px}
+    .limits{padding:32px 22px}
+    .limits ul{grid-template-columns:1fr}
+    .dir{grid-template-columns:1fr}
+    .dir .big a,.dir .big li a{font-size:24px}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#resources">Skip to resources</a>
+
+<main>
+  <!-- Opening: promise + central object -->
+  <section class="hero" aria-labelledby="top-h">
+    <div class="wrap">
+      <div class="copy">
+        <p class="eyebrow">Research overview · November 17, 2026</p>
+        <h1 id="top-h">Your domain MCPs.</h1>
+        <p class="promise">Design. Business. Marketing.</p>
+        <p class="lead">Three curated interfaces over the systems you already own. <strong>Each returns your domain’s evidence, constraints and approval state</strong>, not a large pile of provider tools.</p>
+        <p class="lead">Much of the foundation exists. <code>zs-design</code> is already a multi-source design evidence MCP, and <code>zs-business</code> already has member-session and scoped remote MCP surfaces. <strong>The new composite tools shown here are proposed.</strong> This research has not built or deployed them.</p>
+      </div>
+
+      <figure aria-labelledby="fig1-cap">
+        <div class="stage">
+          <p class="hint" id="fig1-hint">Scroll sideways to see the whole diagram.</p>
+          <div class="scroll" role="region" aria-label="Figure 1, domain MCP map (scrollable)" aria-describedby="fig1-hint" tabindex="0">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1056 760" width="1056" height="760" role="img" aria-labelledby="d1-title d1-desc">
+  <title id="d1-title">Fig. 1. Domain MCP map: existing owners, proposed domain contracts and optional backends</title>
+  <desc id="d1-desc">An agent client or harness connects separately to three domain MCPs. The Design MCP extends the existing zs-design server. The Business MCP extends the existing scoped zs-business remote MCP. The Marketing MCP is proposed over existing outreach models and needs a new read scope. Proposed composite tools are design.research_brief, design.inspect_reference, business.operating_brief, business.agent_exception_queue and marketing.campaign_readiness. Design and Business connect to the existing evidence and records core (zs-design and zs-business) with solid lines; Marketing connects with a dashed proposed line. A proposed shared-contract band in that core covers identity, scope, evidence, provenance, freshness and receipts. An optional selected backend, direct MCP or API by default, or Executor, Zapier or Composio, can sit above the domain tier for unusual joins or behind it, with dashed connectors. The core and the backend both reach services and authorized sources. Proposed tool names are not registered tools and nothing new is deployed.</desc>
+  <defs>
+    <style>
+      .d1-sans{font-family:"SF Pro Text",-apple-system,BlinkMacSystemFont,"Inter","Helvetica Neue",Helvetica,Arial,sans-serif}
+      .d1-mono{font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace}
+      .d1-node{fill:#1d1d1f;stroke:#86868b;stroke-width:1}
+      .d1-sub{fill:#161617;stroke:#333336;stroke-width:1}
+      .d1-group{fill:none;stroke:#333336;stroke-width:1}
+      .d1-dash{stroke-dasharray:6 5}
+      .d1-line{fill:none;stroke:#86868b;stroke-width:1.25}
+      .d1-tag{font-size:11px;fill:#86868b;font-weight:600;letter-spacing:.01em}
+      .d1-h{font-size:16px;fill:#f5f5f7;font-weight:600}
+      .d1-h2{font-size:14px;fill:#f5f5f7;font-weight:600}
+      .d1-name{font-size:12.5px;fill:#f5f5f7;font-weight:600}
+      .d1-p{font-size:12px;fill:#86868b}
+      .d1-s{font-size:11px;fill:#86868b}
+      .d1-code{font-size:11px;fill:#f5f5f7}
+      .d1-code13{font-size:13px;fill:#f5f5f7;font-weight:600}
+    </style>
+    <marker id="d1-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L9 5 L0 9 z" fill="#86868b"/>
+    </marker>
+  </defs>
+  <rect width="1056" height="760" fill="#161617"/>
+  <text class="d1-sans d1-tag" x="32" y="28">Fig. 1 · Domain MCP map</text>
+  <text class="d1-sans d1-s" x="1024" y="28" text-anchor="end">Build map, not a shipped system</text>
+  <path class="d1-line" d="M388 128 V152 H158 V207" marker-end="url(#d1-arrow)"/>
+  <path class="d1-line" d="M388 152 V207" marker-end="url(#d1-arrow)"/>
+  <path class="d1-line d1-dash" d="M388 152 H618 V207" marker-end="url(#d1-arrow)"/>
+  <path class="d1-line d1-dash" d="M548 88 H900 V207" marker-end="url(#d1-arrow)"/>
+  <rect x="598" y="64" width="150" height="16" fill="#161617"/>
+  <text class="d1-sans d1-s" x="604" y="76">optional · unusual joins</text>
+  <path class="d1-line d1-dash" d="M744 276 H775" marker-end="url(#d1-arrow)"/>
+  <path class="d1-line" d="M158 344 V403" marker-end="url(#d1-arrow)"/>
+  <path class="d1-line" d="M388 344 V403" marker-end="url(#d1-arrow)"/>
+  <path class="d1-line d1-dash" d="M618 344 V403" marker-end="url(#d1-arrow)"/>
+  <path class="d1-line" d="M388 584 V631" marker-end="url(#d1-arrow)"/>
+  <path class="d1-line d1-dash" d="M900 444 V631" marker-end="url(#d1-arrow)"/>
+  <rect class="d1-node" x="228" y="48" width="320" height="80" rx="14"/>
+  <text class="d1-sans d1-tag" x="248" y="70">Existing agent clients</text>
+  <text class="d1-sans d1-h" x="248" y="94">Agent client / harness</text>
+  <text class="d1-sans d1-p" x="248" y="114">Plans, picks tools, reviews, stops</text>
+  <rect class="d1-group" x="32" y="172" width="712" height="192" rx="22"/>
+  <text class="d1-sans d1-tag" x="52" y="194">Domain tier</text>
+  <rect class="d1-node" x="52" y="208" width="212" height="136" rx="14"/>
+  <text class="d1-sans d1-tag" x="68" y="230">Existing · extend</text>
+  <text class="d1-sans d1-h" x="68" y="254">Design MCP</text>
+  <text class="d1-sans d1-p" x="68" y="274">zs-design evidence search</text>
+  <text class="d1-sans d1-s" x="68" y="298">Proposed · design.*</text>
+  <text class="d1-mono d1-code" x="68" y="318">research_brief</text>
+  <text class="d1-mono d1-code" x="68" y="334">inspect_reference</text>
+  <rect class="d1-node" x="282" y="208" width="212" height="136" rx="14"/>
+  <text class="d1-sans d1-tag" x="298" y="230">Existing scoped MCP · extend</text>
+  <text class="d1-sans d1-h" x="298" y="254">Business MCP</text>
+  <text class="d1-sans d1-p" x="298" y="274">records + agent-ops reads</text>
+  <text class="d1-sans d1-s" x="298" y="298">Proposed · business.*</text>
+  <text class="d1-mono d1-code" x="298" y="318">operating_brief</text>
+  <text class="d1-mono d1-code" x="298" y="334">agent_exception_queue</text>
+  <rect class="d1-node d1-dash" x="512" y="208" width="212" height="136" rx="14"/>
+  <text class="d1-sans d1-tag" x="528" y="230">Proposed · new read scope</text>
+  <text class="d1-sans d1-h" x="528" y="254">Marketing MCP</text>
+  <text class="d1-sans d1-p" x="528" y="274">over outreach models</text>
+  <text class="d1-sans d1-s" x="528" y="298">Proposed · marketing.*</text>
+  <text class="d1-mono d1-code" x="528" y="318">campaign_readiness</text>
+  <rect class="d1-node d1-dash" x="776" y="208" width="248" height="236" rx="14"/>
+  <text class="d1-sans d1-tag" x="792" y="230">Optional · above or behind</text>
+  <text class="d1-sans d1-h" x="792" y="254">Selected backend</text>
+  <text class="d1-sans d1-p" x="792" y="274">Overlapping; pick one per need</text>
+  <line x1="792" y1="286" x2="1008" y2="286" stroke="#333336" stroke-width="1"/>
+  <text class="d1-sans d1-name" x="792" y="306">Direct MCP / API</text>
+  <text class="d1-sans d1-s" x="792" y="322">Default: existing integrations</text>
+  <text class="d1-sans d1-name" x="792" y="342">Executor</text>
+  <text class="d1-sans d1-s" x="792" y="358">apps, accounts, code composition</text>
+  <text class="d1-sans d1-name" x="792" y="378">Zapier</text>
+  <text class="d1-sans d1-s" x="792" y="394">actions, workflows, code actions</text>
+  <text class="d1-sans d1-name" x="792" y="414">Composio</text>
+  <text class="d1-sans d1-s" x="792" y="430">sessions, auth, sandbox workbench</text>
+  <rect class="d1-node" x="52" y="404" width="672" height="180" rx="14"/>
+  <rect x="68" y="420" width="640" height="40" rx="10" fill="#161617" stroke="#86868b" stroke-width="1" stroke-dasharray="6 5"/>
+  <text class="d1-sans d1-name" x="84" y="445">Shared contracts · proposed</text>
+  <text class="d1-sans d1-s" x="290" y="445">identity · scope · evidence · provenance · freshness · receipts</text>
+  <text class="d1-sans d1-h2" x="68" y="486">Existing evidence &amp; records core</text>
+  <text class="d1-sans d1-s" x="708" y="486" text-anchor="end">Existing owners · source-inspected</text>
+  <rect class="d1-sub" x="68" y="498" width="312" height="72" rx="10"/>
+  <text class="d1-mono d1-code13" x="84" y="520">zs-design</text>
+  <text class="d1-sans d1-s" x="84" y="540">references · runs · receipts · provenance</text>
+  <text class="d1-sans d1-s" x="84" y="557">fonts · components · board export</text>
+  <rect class="d1-sub" x="396" y="498" width="312" height="72" rx="10"/>
+  <text class="d1-mono d1-code13" x="412" y="520">zs-business</text>
+  <text class="d1-sans d1-s" x="412" y="540">CRM · bookings · outreach · sources</text>
+  <text class="d1-sans d1-s" x="412" y="557">bounded workers · approvals · dispatcher</text>
+  <rect class="d1-node" x="52" y="632" width="972" height="56" rx="14"/>
+  <text class="d1-sans d1-h2" x="72" y="656">Services &amp; authorized sources</text>
+  <text class="d1-sans d1-s" x="72" y="676">CRM and booking data · mailboxes · permitted design references · public docs · connected apps</text>
+  <path class="d1-line" d="M32 726 H64"/>
+  <text class="d1-sans d1-s" x="74" y="730">Exists in inspected source</text>
+  <path class="d1-line d1-dash" d="M244 726 H276"/>
+  <text class="d1-sans d1-s" x="286" y="730">Proposed or optional</text>
+  <text class="d1-sans d1-s" x="450" y="730">Tool names are proposed contracts, not registered tools. Nothing new is deployed.</text>
+</svg>
+          </div>
+        </div>
+        <figcaption id="fig1-cap"><b>Fig. 1 Domain MCP map.</b> Solid outlines and lines are present in inspected source; dashed ones are proposed or optional. Executor, Zapier and Composio are alternatives for a specific need, not a required stack. <a href="architecture/domain-mcp-map.svg">Open the SVG</a></figcaption>
+        <details>
+          <summary>Read Fig. 1 as text</summary>
+          <ol>
+            <li>An agent client or harness (existing) plans, chooses tools, reviews and stops. It is separate from the MCPs it calls.</li>
+            <li>It connects separately to three domain MCPs. Design extends the existing <code>zs-design</code> server. Business extends the existing scoped <code>zs-business</code> remote MCP. Marketing is a proposed new read scope over existing outreach models.</li>
+            <li>Proposed composite tools: <code>design.research_brief</code>, <code>design.inspect_reference</code>, <code>business.operating_brief</code>, <code>business.agent_exception_queue</code>, <code>marketing.campaign_readiness</code>.</li>
+            <li>All three read the existing evidence and records core (<code>zs-design</code> and <code>zs-business</code>) through a proposed shared contract for identity, scope, evidence, provenance, freshness and receipts.</li>
+            <li>An optional selected backend can sit above the domain tier for unusual joins, or behind a domain MCP. Direct MCP or API is the default. Executor, Zapier and Composio overlap, so pick one per need.</li>
+            <li>The core and any selected backend reach services and authorized sources.</li>
+          </ol>
+        </details>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Scope chapter -->
+  <section class="charcoal" aria-labelledby="scope-h">
+    <div class="wrap">
+      <div class="copy">
+        <p class="eyebrow">Scope</p>
+        <h2 id="scope-h">Three domains. Separate permissions.</h2>
+        <p class="lead">Shared infrastructure owns identity, tenant and project scope, evidence handles, provenance, source freshness and receipts. <strong>Each domain gets its own scoped connection.</strong> Separate processes are an operational choice; distinct permissions don’t require them.</p>
+      </div>
+
+      <dl class="domains">
+        <div class="domain">
+          <dt>Design<span>Existing <code>zs-design</code> · new tools proposed</span></dt>
+          <dd>
+            <p>Extend the existing server rather than starting a second aggregator. It already has find, similar and rerank search, cached images, runs, provenance, fonts and components.</p>
+            <p>A proposed <code>design.research_brief</code> returns a short reference manifest, actual visual handles, token and component evidence, constraints, source and rights, and missing coverage. A bounded <code>design.inspect_reference</code> reads one reference in detail. Board export comes later, as a write surface.</p>
+          </dd>
+        </div>
+        <div class="domain">
+          <dt>Business<span>Existing scoped MCP · new composite tools proposed</span></dt>
+          <dd>
+            <p>The scoped remote MCP already filters contact, deal and booking reads by the token’s granted tools. Proposed <code>business.operating_brief</code> and <code>business.agent_exception_queue</code> add exact reporting bounds, authoritative record IDs, currency-separated metrics, stale or missing sources, and stopped, failed or awaiting-owner work.</p>
+            <p>Richer agent-run and approval reads need a new scoped projection; start with the inquiry follow-up worker. The member-session MCP includes mutations, so it isn’t a read-only surface unless filtered.</p>
+          </dd>
+        </div>
+        <div class="domain">
+          <dt>Marketing<span>Proposed over existing models</span></dt>
+          <dd>
+            <p>Campaign, prospect and mailbox models and an approved sending path already exist. A read-only <code>marketing.campaign_readiness</code> would report audience and consent/suppression status, content and assets, mailbox readiness, limits, missing evidence and approval state. It needs a new read scope.</p>
+            <p>Readiness is an as-of evidence report, not permission to send. Outreach today is email. Ads, lifecycle integrations, attribution and social scheduling would be new work.</p>
+          </dd>
+        </div>
+      </dl>
+
+      <div class="split">
+        <div class="prose">
+          <h3>The agent isn’t the MCP.</h3>
+          <p>The harness plans, calls models, chooses tools, delegates, reviews and stops. <strong>The domain MCP supplies task-specific inputs, evidence, constrained outputs, permissions and meaningful failure states.</strong> The existing business workers are bounded application agents, not a general agent team.</p>
+        </div>
+        <div class="prose">
+          <h3>Read first. Act on approval.</h3>
+          <p>Keep the first contracts read-only; a pending proposal is still a write. Later actions create exact, reviewable proposals and run through the existing dispatcher and approval workers. <strong>Generated code never gets direct SQL or sending access.</strong> The domain layer pins the intended provider account before dispatch.</p>
+        </div>
+      </div>
+
+      <div class="copy" style="margin-top:80px">
+        <h3>Overlap, not categories.</h3>
+        <p class="prose" style="margin:0"><span style="color:var(--secondary)">These products share responsibilities. It would be wrong to say only Executor can batch calls, or that Zapier and Composio are interchangeable.</span></p>
+      </div>
+      <div class="table-wrap" role="region" aria-label="Backend overlap table (scrollable)" tabindex="0">
+        <table>
+          <caption>From current first-party documentation, checked November 17, 2026. Not a vendor benchmark or entitlement check.</caption>
+          <thead><tr><th scope="col">Option</th><th scope="col">What is documented</th><th scope="col">What to keep in mind</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Direct MCP / API</th><td>Existing working integrations behind your domain tools.</td><td>The default starting point. A new managed platform should earn its place with a measured reduction in connection or operations work.</td></tr>
+            <tr><th scope="row">Executor</th><td>Authenticated apps and MCP tools, JavaScript composition through a trusted broker, scoped connections, approval policies, plus optional authored app storage, UI and background workflows.</td><td>Ad hoc execute sessions can’t resume after a server restart. A call can’t select an account through its input.</td></tr>
+            <tr><th scope="row">Zapier</th><td>Agentic MCP mode with discovery meta-tools; managed mode with fixed enabled actions; Zap workflows with AI steps, history, approvals and replay; account-dependent per-app code actions.</td><td>Code actions are a narrower contract than a general cross-app program surface.</td></tr>
+            <tr><th scope="row">Composio</th><td>User-scoped sessions, tool discovery and execution, connected-account authentication with account pinning, triggers, and a persistent sandbox workbench.</td><td>The workbench is the closest overlap with programmatic execution. Don’t put Executor in front of it just to get another sandbox.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">No comparison here shows custom domain MCPs are faster, cheaper or higher quality than Zapier or Composio. You own them for the domain contract, evidence and action rules. <a href="research/04-zapier-composio-executor.md">Read the provider comparison</a></p>
+    </div>
+  </section>
+
+  <!-- Design loop chapter -->
+  <section aria-labelledby="loop-h">
+    <div class="wrap">
+      <div class="copy">
+        <p class="eyebrow">Design loop</p>
+        <h2 id="loop-h">Evidence first. Then approval.</h2>
+        <p class="lead">Choose real references, write the direction down as a versioned contract, build, render, then check against that contract. <strong>Constrain layout and content as well as component props.</strong> An eligible component can still show the wrong business fact in the wrong place.</p>
+      </div>
+
+      <figure aria-labelledby="fig2-cap">
+        <div class="stage">
+          <p class="hint" id="fig2-hint">Scroll sideways to see the whole diagram.</p>
+          <div class="scroll" role="region" aria-label="Figure 2, design evidence loop (scrollable)" aria-describedby="fig2-hint" tabindex="0">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1056 460" width="1056" height="460" role="img" aria-labelledby="d2-title d2-desc">
+  <title id="d2-title">Fig. 2. Design evidence loop: a proposed build map, not a shipped system</title>
+  <desc id="d2-desc">Five steps in a row. Step 1, brief and references, exists today through zs-design find, similar and rerank tools with stored runs, rights and source dates. Step 2, a versioned contract of tokens, components, layout and content rules, is proposed. Step 3, build and render, uses existing skills, code and browser or media renderers. Step 4, independent checks, is a proposed composite: actual visual inspection, invariants, mobile states, accessibility and reduced motion. Step 5, an approved version with a render receipt, failures, unseen states and accept or discard history, is proposed. A dashed return path carries a scoped change from step 5 back to step 2 as the next contract version. A proposed fixture set of owned or explicitly permitted material feeds steps 3 and 4.</desc>
+  <defs>
+    <style>
+      .d2-sans{font-family:"SF Pro Text",-apple-system,BlinkMacSystemFont,"Inter","Helvetica Neue",Helvetica,Arial,sans-serif}
+      .d2-node{fill:#1d1d1f;stroke:#86868b;stroke-width:1}
+      .d2-dash{stroke-dasharray:6 5}
+      .d2-focus{stroke:#f5f5f7;stroke-width:1.5}
+      .d2-line{fill:none;stroke:#86868b;stroke-width:1.25}
+      .d2-tag{font-size:11px;fill:#86868b;font-weight:600;letter-spacing:.01em}
+      .d2-h{font-size:14px;fill:#f5f5f7;font-weight:600}
+      .d2-s{font-size:11px;fill:#86868b}
+    </style>
+    <marker id="d2-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L9 5 L0 9 z" fill="#86868b"/>
+    </marker>
+  </defs>
+  <rect width="1056" height="460" fill="#161617"/>
+  <text class="d2-sans d2-tag" x="32" y="28">Fig. 2 · Design evidence loop</text>
+  <text class="d2-sans d2-s" x="1024" y="28" text-anchor="end">Build map, not a shipped system</text>
+  <path class="d2-line d2-dash" d="M204 220 H236" marker-end="url(#d2-arrow)"/>
+  <path class="d2-line d2-dash" d="M409 220 H441" marker-end="url(#d2-arrow)"/>
+  <path class="d2-line d2-dash" d="M614 220 H646" marker-end="url(#d2-arrow)"/>
+  <path class="d2-line d2-dash" d="M819 220 H851" marker-end="url(#d2-arrow)"/>
+  <path class="d2-line d2-dash" d="M938 150 V96 H323 V149" marker-end="url(#d2-arrow)"/>
+  <rect x="520" y="70" width="218" height="17" fill="#161617"/>
+  <text class="d2-sans d2-s" x="629" y="83" text-anchor="middle">scoped change → next contract version</text>
+  <path class="d2-line d2-dash" d="M528 340 V291" marker-end="url(#d2-arrow)"/>
+  <path class="d2-line d2-dash" d="M733 340 V291" marker-end="url(#d2-arrow)"/>
+  <rect class="d2-node" x="32" y="150" width="172" height="140" rx="14"/>
+  <text class="d2-sans d2-tag" x="46" y="174">1 · Existing</text>
+  <text class="d2-sans d2-h" x="46" y="198">Brief &amp; references</text>
+  <text class="d2-sans d2-s" x="46" y="224">find · similar · rerank</text>
+  <text class="d2-sans d2-s" x="46" y="242">zs-design runs, picks</text>
+  <text class="d2-sans d2-s" x="46" y="260">rights + source dates</text>
+  <rect class="d2-node d2-dash" x="237" y="150" width="172" height="140" rx="14"/>
+  <text class="d2-sans d2-tag" x="251" y="174">2 · Proposed</text>
+  <text class="d2-sans d2-h" x="251" y="198">Versioned contract</text>
+  <text class="d2-sans d2-s" x="251" y="224">tokens, components</text>
+  <text class="d2-sans d2-s" x="251" y="242">layout + content rules</text>
+  <text class="d2-sans d2-s" x="251" y="260">element-scoped edits</text>
+  <rect class="d2-node" x="442" y="150" width="172" height="140" rx="14"/>
+  <text class="d2-sans d2-tag" x="456" y="174">3 · Existing tools</text>
+  <text class="d2-sans d2-h" x="456" y="198">Build &amp; render</text>
+  <text class="d2-sans d2-s" x="456" y="224">skills + code</text>
+  <text class="d2-sans d2-s" x="456" y="242">browser, media renderers</text>
+  <text class="d2-sans d2-s" x="456" y="260">matched viewports</text>
+  <rect class="d2-node d2-dash d2-focus" x="647" y="150" width="172" height="140" rx="14"/>
+  <text class="d2-sans d2-tag" x="661" y="174">4 · Proposed composite</text>
+  <text class="d2-sans d2-h" x="661" y="198">Independent checks</text>
+  <text class="d2-sans d2-s" x="661" y="224">actual visual inspection</text>
+  <text class="d2-sans d2-s" x="661" y="242">invariants, mobile states</text>
+  <text class="d2-sans d2-s" x="661" y="260">a11y, reduced motion</text>
+  <rect class="d2-node d2-dash" x="852" y="150" width="172" height="140" rx="14"/>
+  <text class="d2-sans d2-tag" x="866" y="174">5 · Proposed</text>
+  <text class="d2-sans d2-h" x="866" y="198">Approved version</text>
+  <text class="d2-sans d2-s" x="866" y="224">render receipt</text>
+  <text class="d2-sans d2-s" x="866" y="242">failures + unseen states</text>
+  <text class="d2-sans d2-s" x="866" y="260">accept / discard history</text>
+  <rect class="d2-node d2-dash" x="440" y="340" width="381" height="56" rx="14"/>
+  <text class="d2-sans d2-h" x="630" y="364" text-anchor="middle">Owned or explicitly permitted fixtures</text>
+  <text class="d2-sans d2-s" x="630" y="383" text-anchor="middle">Proposed fixture set · no third-party screenshots without rights</text>
+  <path class="d2-line" d="M32 432 H64"/>
+  <text class="d2-sans d2-s" x="74" y="436">Exists today</text>
+  <path class="d2-line d2-dash" d="M176 432 H208"/>
+  <text class="d2-sans d2-s" x="218" y="436">Proposed</text>
+  <text class="d2-sans d2-s" x="320" y="436">Screenshot similarity does not prove interaction quality; check interaction and accessibility separately.</text>
+</svg>
+          </div>
+        </div>
+        <figcaption id="fig2-cap"><b>Fig. 2 Design evidence loop.</b> Search, runs and renderers exist today. The versioned contract, the independent-check composite and the approval record are proposed. The white outline marks the missing piece. <a href="architecture/evidence-loop.svg">Open the SVG</a></figcaption>
+        <details>
+          <summary>Read Fig. 2 as text</summary>
+          <ol>
+            <li>Brief and references (existing): <code>zs-design</code> find, similar and rerank, with stored runs, picks, rights and source dates.</li>
+            <li>Versioned contract (proposed): tokens, components, layout and content rules, and element-scoped edits.</li>
+            <li>Build and render (existing tools): skills and code with browser and media renderers at matched viewports.</li>
+            <li>Independent checks (proposed composite): actual visual inspection, layout and content invariants, mobile states, accessibility and reduced motion.</li>
+            <li>Approved version (proposed): a render receipt recording failures and unseen states, plus accept/discard history.</li>
+            <li>A scoped change returns to step 2 as the next contract version. Steps 3 and 4 use a proposed set of owned or explicitly permitted fixtures.</li>
+          </ol>
+        </details>
+      </figure>
+
+      <div class="limits" aria-labelledby="limits-h">
+        <h3 id="limits-h">What this doesn’t prove yet.</h3>
+        <ul>
+          <li><b>No speed win.</b> The first owned-data pilot showed correct routing and substantial output reduction, but direct MCP was faster only in its simple searches. Broader runs exposed connection failures, large-result handling and harness issues. Preliminary data is not an accepted crossover, and no reliable general crossover has been established.</li>
+          <li><b>Visual quality is untested.</b> Correct IDs, tool calls or a tidy brief don’t prove visual fidelity. An actual rendered visual-quality eval on owned or permitted fixtures is still required, with interaction and accessibility checked separately.</li>
+          <li><b>Videos: captions, not playback.</b> Full English captions and descriptions were reviewed for 37 candidate videos. They were not visually watched end to end.</li>
+          <li><b>Nothing new is deployed.</b> The tool names are proposed contracts, not registrations. These are engineering proposals, not a delivery estimate or an approved implementation.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Light resource chapter -->
+<section class="resources" id="resources" aria-labelledby="res-h">
+  <div class="wrap">
+    <h2 id="res-h">Read the evidence.</h2>
+    <p class="lead">Every link opens a local file in this folder.</p>
+    <div class="dir">
+      <nav aria-label="Start here" class="big">
+        <h3>Start</h3>
+        <ul>
+          <li><a href="START-HERE.md">The build decision</a><small>START-HERE.md · the canonical synthesis</small></li>
+          <li><a href="benchmarks/README.md">Experiment status</a><small>benchmarks/README.md</small></li>
+          <li><a href="tests/README.md">Test guide</a><small>tests/README.md</small></li>
+        </ul>
+      </nav>
+      <nav aria-label="Research">
+        <h3>Research</h3>
+        <ul>
+          <li><a href="research/03-design-mcp-ecosystem.md">Design MCP ecosystem</a><small>research/03</small></li>
+          <li><a href="research/04-zapier-composio-executor.md">Zapier, Composio and Executor</a><small>research/04</small></li>
+          <li><a href="papers/README.md">Paper notes</a><small>papers/README.md</small></li>
+          <li><a href="repository/inspo-review.md">Pinned Inspo review</a><small>repository/inspo-review.md</small></li>
+        </ul>
+      </nav>
+      <nav aria-label="Video reviews">
+        <h3>Video reviews</h3>
+        <ul>
+          <li><a href="videos/README.md">Overview</a><small>videos/README.md</small></li>
+          <li><a href="videos/cohort-1-review.md">Cohort 1</a></li>
+          <li><a href="videos/cohort-2-review.md">Cohort 2</a></li>
+          <li><a href="videos/cohort-3-review.md">Cohort 3</a></li>
+          <li><a href="videos/supplemental-review.md">Supplemental</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Architecture">
+        <h3>Architecture</h3>
+        <ul>
+          <li><a href="architecture/existing-system-audit.md">Design system audit</a><small>existing-system-audit.md</small></li>
+          <li><a href="architecture/business-marketing-reuse-audit.md">Business &amp; marketing audit</a><small>business-marketing-reuse-audit.md</small></li>
+          <li><a href="architecture/domain-mcp-map.svg">Fig. 1 SVG</a></li>
+          <li><a href="architecture/evidence-loop.svg">Fig. 2 SVG</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="scope">
+      <p>Video evidence covers full captions and descriptions for 37 candidates across six saved collections, not end-to-end visual watching. A rendered visual-quality eval is still required.</p>
+      <p>No repository watch was requested. Inspo was reviewed at a pinned version.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="inner">
+    <p>Local research overview for Devin · Updated November 17, 2026 · Self-contained page; no external assets, fonts or scripts.</p>
+    <p>Design source: visual tokens, type scale and layout adapted from Refero Styles style c4475712-be5d-45e8-bd66-f6064cf2ed54, fetched November 16, 2026. No brand name, logo, imagery or copy is reused.</p>
+  </div>
+</footer>
+</body>
+</html>

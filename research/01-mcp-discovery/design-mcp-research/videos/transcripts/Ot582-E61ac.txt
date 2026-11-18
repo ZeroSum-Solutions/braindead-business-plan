@@ -1,0 +1,443 @@
+00:00 Here's something that people get wrong.
+00:01 Models have gotten way better at design,
+00:03 and we've seen them keep improving every
+00:05 day. But at some point, all those great
+00:07 designs start to look the same. So, the
+00:09 real question is, what makes your design
+00:11 actually stand out? A lot of that comes
+00:13 down to the right prompts and
+00:14 instructions. And this is where skills
+00:16 come in, because now the ones that
+00:17 actually work can be packaged into a
+00:19 reusable workflow you can share with
+00:21 anyone. So, a lot of people have been
+00:23 building skills for design, and some of
+00:24 the best ones come straight from the
+00:26 teams behind the tools. But not every
+00:28 skill out there is worth using, and a
+00:30 lot of them don't really help with your
+00:32 design. Now, for some context, we're a
+00:33 software company, and this is our
+00:35 channel AI Labs. And on this channel, we
+00:37 show you how to optimize processes with
+00:39 AI, just like how we've optimized our
+00:41 own. Before we dive into some of the
+00:43 more creative skills, let's start with
+00:45 one that forms the basis of many other
+00:47 design skills. Anthropic's front-end
+00:49 design skill is the one that shapes the
+00:51 design direction of your site, and we've
+00:53 used it in our previous video, too.
+00:55 After you've generated enough landing
+00:57 pages with AI, you start noticing a
+00:59 pattern where the sites are all
+01:01 different, but somehow feel the same.
+01:03 That's because the model learned from a
+01:04 huge amount of data full of the same
+01:06 patterns. So, whenever it has to make a
+01:08 design call, it reaches for the most
+01:10 common one. So, the design keeps
+01:12 drifting toward the same safe, generic
+01:14 choices, no matter what the project
+01:16 actually is. And that's the exact
+01:18 problem this skill solves. It escapes
+01:20 those safe choices by forcing the model
+01:22 to commit to a real design direction
+01:24 before it writes anything. Instead of
+01:26 defaulting to the safe, common look, it
+01:28 has to pick a direction and stay
+01:30 consistent with it. It even out the
+01:32 usual AI slop directly in its skill.md
+01:35 file, which is basically the skills
+01:36 instruction sheet, so the model stops
+01:38 reaching for the same overused fonts and
+01:40 the purple gradients on white
+01:42 backgrounds. And that matters more than
+01:44 it sounds, because when most models
+01:45 build a landing page, they're optimizing
+01:47 to be correct. But this skill pushes
+01:49 them to commit to a design direction
+01:51 instead. So, we mainly reach for it on
+01:53 landing pages or portfolios where the
+01:55 design itself is part of the product,
+01:57 since it gives the model a stronger
+01:59 point of view before it starts. To test
+02:01 it, we had it build a landing page and
+02:02 gave it our requirements and it
+02:04 generated a site with none of the usual
+02:06 AI slop because it stuck to the design
+02:08 direction it committed to instead of
+02:10 drifting into the usual defaults. In AI
+02:12 Lab's design system, we've got two
+02:14 skills each made for a separate job.
+02:16 There's the functional skill which
+02:17 builds the UI people actually have to
+02:19 use like dashboards and then there's one
+02:21 for marketing UI. Inside the marketing
+02:23 one, the skill.md uses a prompt called
+02:26 break the default and that's basically
+02:28 Anthropic's front-end design skill just
+02:30 modified a bit. We modified it because
+02:32 the original's gotten a little outdated
+02:34 for the newer models. Opus 4.8 and Fable
+02:36 5 both shipped with prompting guides
+02:38 that show how Claude's changed and how
+02:40 the instructions you give it need to
+02:42 change too. So, we folded a version of
+02:43 that into our own design system. As
+02:46 we've already [snorts] stated, the
+02:47 Anthropic design skill does not work
+02:49 well with functional UI. Once you're
+02:50 building actual products, the problem
+02:52 changes completely. You're not just
+02:54 trying to make something look good
+02:55 anymore. You're trying to build
+02:56 something that works as a product with a
+02:58 lot of components that all have to
+03:00 behave properly. This is where things
+03:02 shift from landing pages into real
+03:04 applications. For example, in AI Lab's
+03:06 Pro, you can see that the landing page
+03:08 has a much more artistic design language
+03:10 as opposed to the actual functional
+03:12 layer of the community which looks
+03:14 really boring and plain just like any
+03:16 other web interface you have ever
+03:17 interacted with and that's where shadcn
+03:19 comes in. Now, models can absolutely
+03:21 build dashboards on their own, but every
+03:23 one of the components commonly used in
+03:25 dashboards already exists built to a
+03:27 professional standard by actual people.
+03:29 So, the model doesn't have to generate
+03:31 components from scratch and configure
+03:33 animations on its own. It can just pull
+03:35 the component that's already pre-built
+03:37 in the registry which is basically a big
+03:39 library of ready-made components. That's
+03:42 the whole point of shadcn. Instead of
+03:44 the model hand-building each component,
+03:46 it just pulls from that library of parts
+03:48 that are already professional grade and
+03:50 uses them in your app and that's why the
+03:52 result feels like a real product,
+03:53 because you're not starting from a rough
+03:55 first draft and slowly fixing it up.
+03:57 You're starting from parts that were
+03:58 already built to ship. The Shadcn setup
+04:01 has two parts that work together. The
+04:02 first one is the skill. Think of it as a
+04:04 rulebook. Shadcn has a specific correct
+04:07 way of building things and the skill
+04:08 holds all of those rules. On top of
+04:10 that, it looks at how your own project
+04:12 is set up. So, when you ask the model to
+04:14 build something, the skill makes sure
+04:16 the result follows Shadcn's rules and
+04:18 fits the way your project already works.
+04:20 The benefit is simple. You get clean
+04:22 output the first time instead of having
+04:24 to go back and fix the same mistakes
+04:26 over and over. The second is the Shadcn
+04:28 MCP. It's basically a live connection to
+04:30 Shadcn's registry that lets the model
+04:33 browse and pull real components straight
+04:35 into your project. Now, you might think,
+04:37 "Why use the skill if the MCP already
+04:39 exists and gives you the components you
+04:41 need?" The answer is that the skill only
+04:43 loads when it's actually needed instead
+04:45 of being in the context window all the
+04:46 time like MCP does. The Shadcn skill
+04:49 gives the coding agent the rules,
+04:50 patterns, and the context about your
+04:52 project. Together, those give it the
+04:54 judgment to use components correctly.
+04:56 With a normal app, you build it up one
+04:58 component at a time, and that approach
+05:00 works well. So, you might expect it to
+05:01 carry straight over to a dashboard. And
+05:03 it partly does, but dashboards have a
+05:05 different core problem than normal apps.
+05:07 It's less about keeping components
+05:09 consistent and more about how all the
+05:11 information is arranged on the screen.
+05:12 That means working out how to group the
+05:14 data and how much can live on one screen
+05:16 before it gets too cluttered. So,
+05:18 there's a separate skill named dashboard
+05:20 made just for that. Not by Shadcn, but
+05:22 by another developer. And it focuses the
+05:24 model on exactly that arrangement. And
+05:26 because it reasons through that
+05:28 arrangement first, the result actually
+05:30 feels like a real analytics tool instead
+05:32 of being cluttered. UI UX Pro Max works
+05:35 differently from everything so far. Most
+05:37 skills hand the model some design
+05:39 principles and trust it to apply them,
+05:40 but this one runs an actual engine
+05:43 first. The problem it's built around is
+05:44 that even with good direction and a
+05:46 solid set of components, the model still
+05:48 has to decide what kind of design
+05:50 choices fit your product. Most skills
+05:52 treat design as one general idea of
+05:54 good, so everything drifts toward the
+05:56 same look no matter what you're
+05:58 building. And that's the gap this skill
+05:59 closes. When you ask it to build
+06:01 something, it doesn't jump straight to
+06:03 code. It runs an engine first. Behind
+06:05 the scenes, this engine fires off five
+06:07 searches at once across its own
+06:09 open-source database on GitHub. It pulls
+06:11 the styles that fit your product from
+06:13 161 industry categories. And out of
+06:16 those choices, it picks a color palette,
+06:18 a font pairing, and a page layout that
+06:20 actually suits the industry you're
+06:21 building for. Then it filters out
+06:23 anything that would look wrong for that
+06:25 kind of product and hands the model a
+06:27 tailored design system, which is
+06:28 basically the complete rulebook the
+06:30 model follows to build the website. So
+06:32 you get a genuinely strong website where
+06:34 it matches every design attribute to
+06:36 your website idea. Instead of the model
+06:38 inventing a design and hoping it works,
+06:40 it's building from one that was actually
+06:42 reasoned out for your exact use case.
+06:44 This skill is really different from the
+06:46 others. The others give the model better
+06:48 taste, while this one gives it a
+06:49 decision before it starts tuned to the
+06:51 kind of product you're actually making.
+06:53 But before we move forward, let's have a
+06:54 word by our sponsor, SciSpace. If you do
+06:57 any kind of research, you've probably
+06:58 used ChatGPT for it. The problem is it
+07:01 confidently makes up citations and
+07:03 papers that don't even exist, and you
+07:04 usually don't catch it until that fake
+07:06 citation is already sitting in your
+07:08 paper. SciSpace fixes that, and now it
+07:10 lives right inside ChatGPT. To test it,
+07:12 I opened SciSpace, navigated to my
+07:14 profile, and selected ChatGPT app from
+07:16 there to connect SciSpace. I asked for a
+07:18 literature review, and ChatGPT pulled
+07:21 relevant studies from SciSpace's library
+07:23 of over 280 million real papers. It also
+07:26 summarized them and gave me real
+07:28 clickable citations instead of
+07:29 hallucinating. And every citation links
+07:32 straight back to the source, so you can
+07:33 open the paper and check the exact line
+07:35 yourself in one click. In head-to-head
+07:38 tests, it even surfaced more relevant
+07:40 papers than tools like Elicit and
+07:42 Consensus. So, if you're a student or
+07:44 researcher, connect the SciSpace app
+07:46 inside ChatGPT using the first link in
+07:48 the description and start getting
+07:50 research you can finally trust. So far,
+07:52 everything we've added makes the site
+07:54 look right while it's sitting still, but
+07:56 a static page only gets you so far.
+07:59 Animations are actually important
+08:00 because they improve the user experience
+08:03 and they bump up how long people stay on
+08:05 the website. But, the problem is
+08:06 animation is where AI-generated code
+08:09 falls apart. The actual problem is that
+08:11 when you ask a model to add animation,
+08:13 it almost always does the exact same
+08:15 thing, where things slide into view as
+08:17 you scroll down the page. That one
+08:18 scroll reveal is basically the only move
+08:21 it knows. But, it's also the same
+08:22 animation on half the AI-built sites out
+08:25 there and it's nowhere near what real
+08:27 motion can do. This is where the GSAP
+08:29 skill comes in. GSAP is the animation
+08:31 library a lot of professional sites
+08:33 already run on and this skill comes
+08:35 straight from the team that builds it.
+08:36 So, instead of the model guessing how it
+08:38 works, it works from the correct
+08:40 patterns and it covers everything from
+08:42 basic movement to the bigger animations
+08:44 that play as you scroll down a page. It
+08:46 also handles the performance side, which
+08:48 is the part most people underestimate. A
+08:50 big reason AI animations feel janky is
+08:52 that the model moves things by changing
+08:54 their size or position and those changes
+08:56 force the browser to rebuild the whole
+08:58 page on every single frame. So, the
+09:00 skill steers the model toward the kind
+09:02 of movement the browser can handle
+09:03 easily and that one habit alone is what
+09:06 keeps the animation smooth. GSAP is at
+09:08 its best on landing pages and
+09:10 scroll-driven storytelling, where
+09:11 everything gets revealed like a story.
+09:13 So, the important details land with the
+09:15 viewer and that's what takes your
+09:16 website from a static page to a dynamic
+09:19 one. This is why in the AI Labs design
+09:21 system, we have explicitly mentioned in
+09:23 the marketing UI skill that whenever
+09:25 animations are required, it should use
+09:27 the GSAP skill to implement those
+09:29 animations on the landing pages. This
+09:31 next [snorts] group of skills isn't for
+09:33 full systems. They're taste presets you
+09:35 drop in to push the model toward one
+09:37 specific look of your choice. First,
+09:39 there's the minimalist UI one. It's the
+09:41 type of design where instead of cramming
+09:43 too much onto the page, you keep things
+09:44 simple and open. It's the one you reach
+09:47 for on newspapers or blog sites where
+09:49 you want the content to breathe instead
+09:51 of everything fighting for attention. On
+09:53 the complete opposite side, there's the
+09:54 industrial brutalist UI skill, which
+09:56 goes raw and heavy with that
+09:58 anti-corporate style. Then there's
+09:59 front-end UI/UX, a general all-rounder
+10:02 for solid defaults when you don't want
+10:04 anything extreme. It's the safe pick for
+10:06 a product or a business landing page
+10:08 that just needs to look clean and
+10:09 professional. And then there's the
+10:11 premium front-end UI skill, which makes
+10:13 sites look like those luxury fashion
+10:15 brand landing pages. So, you don't stack
+10:17 all of these at once. Instead, you pick
+10:19 the one that matches the vibe you're
+10:20 after and let it steer the design. So,
+10:22 if you've already got a direction in
+10:24 your head, these are the fastest way to
+10:26 hand it straight to the model. By this
+10:28 point, you can build a site that's
+10:29 structured well, moves nicely, and has a
+10:31 real style. But professional-grade
+10:33 websites need more than just animations.
+10:35 For professional apps, you need real
+10:37 image and video visuals. Models on their
+10:40 own mostly just grab stock images off
+10:42 the internet. And most of the time, they
+10:44 don't actually match what you need.
+10:45 Higgs Field is what we use to skip that.
+10:47 It plugs image and video generation
+10:49 straight into your agent, so you can ask
+10:52 for a hero image or a background clip
+10:54 right where you're working without ever
+10:55 leaving the terminal. And Higgs Field
+10:57 isn't tied to one model. It's got most
+10:59 of the good image and video models, so
+11:01 you're not stuck with the strengths of
+11:03 just one, and you can use whichever one
+11:05 suits you. If you're doing video, See
+11:07 Dance is the one worth using, since it's
+11:09 one of the best video generation models
+11:11 right now. So, you get real visuals
+11:13 instead of static text or gray
+11:14 placeholder boxes on your website.
+11:17 >> [snorts]
+11:17 >> The previous skills were all for web.
+11:19 Now, we're going to cover mobile skills,
+11:21 where a lot of AI-generated UI quietly
+11:23 falls apart for a simple reason. Models
+11:25 tend to treat a phone like a small
+11:27 website, taking the same web habits and
+11:29 shrinking them down. But mobile isn't a
+11:31 smaller web. It's its own thing with its
+11:34 own rules. The way people hold a phone,
+11:36 where their thumb can actually reach,
+11:38 how navigation should work, it's all
+11:40 different. And every platform has its
+11:41 own design language that the model
+11:43 usually doesn't follow properly. There
+11:45 are multiple skills to optimize mobile
+11:47 development, too. The first is mobile
+11:49 app UI design, the principles layer. On
+11:51 its own, the model treats the rules of
+11:53 good mobile design pretty loosely, but
+11:55 this skill bakes them in directly. That
+11:57 covers things like the thumb zone, which
+11:59 keeps main buttons where your thumb can
+12:01 actually reach, along with consistent
+12:03 spacing and a clean limited set of font
+12:05 sizes instead of 10 different ones. And
+12:07 these are basically the same rules
+12:08 behind popular apps like Airbnb,
+12:10 Duolingo, and Spotify. So, the model
+12:12 ends up designing with that sense
+12:14 instead of guessing at it. The second is
+12:16 Material 3, which is basically the
+12:17 mobile version of what Shazam CN did for
+12:20 the web. It gives the model Google's
+12:22 actual design system, the one behind
+12:24 most Android and Pixel apps. Google's
+12:26 design language has a real personality.
+12:28 It's bold and colorful with big rounded
+12:30 shapes and springy motion that sit at
+12:32 the more expressive end of mobile
+12:34 design. The skill brings the whole
+12:35 system of components and colors. So, you
+12:38 hand it one color and it builds a full
+12:40 matching theme. It even checks how
+12:41 closely your app follows Google's
+12:43 guidelines, so the app you're building
+12:45 matches the design system exactly. But,
+12:47 if you're building fully native on the
+12:48 iPhone, you can use the Swift UI skills.
+12:51 Apple's design sits at the opposite end
+12:53 from Google. Where Material is bold and
+12:55 colorful, Apple is more restrained and
+12:57 it leans on that translucent glassy look
+12:59 it now calls liquid glass. The skill
+13:01 pulls Apple's own documentation straight
+13:04 out of Xcode on your Mac and hands it to
+13:06 the model as the rules. So, the model
+13:07 isn't guessing at what an Apple app
+13:09 should feel like, it's working from
+13:11 Apple's actual guidance. And instead of
+13:13 something that only looks roughly like
+13:14 an iPhone app, you actually get one that
+13:16 feels native. And if you're building for
+13:18 iPhone and Android at the same time,
+13:20 there's the official Expo skill. Expo is
+13:22 a framework for making one app that runs
+13:24 on both Android and iOS. So, you're not
+13:27 building the same app twice. It covers
+13:29 everything you need for a real app that
+13:31 runs on both, from the navigation and
+13:33 styling to the platform features, all in
+13:35 one place. So, whether you're building
+13:36 for one platform or both at once,
+13:38 there's a skill that actually knows the
+13:40 territory. Now, all the skills and
+13:41 workflows and everything else we build
+13:43 and show you in these videos can be
+13:45 found in AI Labs Pro, which is our
+13:47 community. That's where you'll get the
+13:48 resources, the starter packs, and more,
+13:50 along with a place to interact with a
+13:52 bunch of like-minded nerds, including
+13:54 our team. So, if you found value in what
+13:56 we do and want to support the channel,
+13:58 this is the best way to do it. The
+13:59 link's in the description. That brings
+14:01 us to the end of this video. If you'd
+14:03 like to support the channel and help us
+14:04 keep making videos like this, you can do
+14:07 so by using the Super Thanks button
+14:08 below. As always, thank you for
+14:10 watching, and I'll see you in the next
+14:12 one.

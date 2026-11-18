@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1056 760" width="1056" height="760" role="img" aria-labelledby="d1-title d1-desc">
+  <title id="d1-title">Fig. 1. Domain MCP map: existing owners, proposed domain contracts and optional backends</title>
+  <desc id="d1-desc">An agent client or harness connects separately to three domain MCPs. The Design MCP extends the existing zs-design server. The Business MCP extends the existing scoped zs-business remote MCP. The Marketing MCP is proposed over existing outreach models and needs a new read scope. Proposed composite tools are design.research_brief, design.inspect_reference, business.operating_brief, business.agent_exception_queue and marketing.campaign_readiness. Design and Business connect to the existing evidence and records core (zs-design and zs-business) with solid lines; Marketing connects with a dashed proposed line. A proposed shared-contract band in that core covers identity, scope, evidence, provenance, freshness and receipts. An optional selected backend, direct MCP or API by default, or Executor, Zapier or Composio, can sit above the domain tier for unusual joins or behind it, with dashed connectors. The core and the backend both reach services and authorized sources. Proposed tool names are not registered tools and nothing new is deployed.</desc>
+  <defs>
+    <style>
+      .d1-sans{font-family:"SF Pro Text",-apple-system,BlinkMacSystemFont,"Inter","Helvetica Neue",Helvetica,Arial,sans-serif}
+      .d1-mono{font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace}
+      .d1-node{fill:#1d1d1f;stroke:#86868b;stroke-width:1}
+      .d1-sub{fill:#161617;stroke:#333336;stroke-width:1}
+      .d1-group{fill:none;stroke:#333336;stroke-width:1}
+      .d1-dash{stroke-dasharray:6 5}
+      .d1-line{fill:none;stroke:#86868b;stroke-width:1.25}
+      .d1-tag{font-size:11px;fill:#86868b;font-weight:600;letter-spacing:.01em}
+      .d1-h{font-size:16px;fill:#f5f5f7;font-weight:600}
+      .d1-h2{font-size:14px;fill:#f5f5f7;font-weight:600}
+      .d1-name{font-size:12.5px;fill:#f5f5f7;font-weight:600}
+      .d1-p{font-size:12px;fill:#86868b}
+      .d1-s{font-size:11px;fill:#86868b}
+      .d1-code{font-size:11px;fill:#f5f5f7}
+      .d1-code13{font-size:13px;fill:#f5f5f7;font-weight:600}
+    </style>
+    <marker id="d1-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L9 5 L0 9 z" fill="#86868b"/>
+    </marker>
+  </defs>
+
+  <rect width="1056" height="760" fill="#161617"/>
+
+  <!-- header -->
+  <text class="d1-sans d1-tag" x="32" y="28">Fig. 1 · Domain MCP map</text>
+  <text class="d1-sans d1-s" x="1024" y="28" text-anchor="end">Build map, not a shipped system</text>
+
+  <!-- connectors (drawn first so nodes sit above them) -->
+  <!-- harness to domain MCPs -->
+  <path class="d1-line" d="M388 128 V152 H158 V207" marker-end="url(#d1-arrow)"/>
+  <path class="d1-line" d="M388 152 V207" marker-end="url(#d1-arrow)"/>
+  <path class="d1-line d1-dash" d="M388 152 H618 V207" marker-end="url(#d1-arrow)"/>
+  <!-- harness to optional backend (above the domain tier) -->
+  <path class="d1-line d1-dash" d="M548 88 H900 V207" marker-end="url(#d1-arrow)"/>
+  <rect x="598" y="64" width="150" height="16" fill="#161617"/>
+  <text class="d1-sans d1-s" x="604" y="76">optional · unusual joins</text>
+  <!-- domain tier to backend (behind a domain MCP) -->
+  <path class="d1-line d1-dash" d="M744 276 H775" marker-end="url(#d1-arrow)"/>
+  <!-- domain MCPs to core -->
+  <path class="d1-line" d="M158 344 V403" marker-end="url(#d1-arrow)"/>
+  <path class="d1-line" d="M388 344 V403" marker-end="url(#d1-arrow)"/>
+  <path class="d1-line d1-dash" d="M618 344 V403" marker-end="url(#d1-arrow)"/>
+  <!-- core and backend to services -->
+  <path class="d1-line" d="M388 584 V631" marker-end="url(#d1-arrow)"/>
+  <path class="d1-line d1-dash" d="M900 444 V631" marker-end="url(#d1-arrow)"/>
+
+  <!-- 1 harness (existing) -->
+  <rect class="d1-node" x="228" y="48" width="320" height="80" rx="14"/>
+  <text class="d1-sans d1-tag" x="248" y="70">Existing agent clients</text>
+  <text class="d1-sans d1-h" x="248" y="94">Agent client / harness</text>
+  <text class="d1-sans d1-p" x="248" y="114">Plans, picks tools, reviews, stops</text>
+
+  <!-- domain tier group -->
+  <rect class="d1-group" x="32" y="172" width="712" height="192" rx="22"/>
+  <text class="d1-sans d1-tag" x="52" y="194">Domain tier</text>
+
+  <!-- 2 design MCP (existing, extend) -->
+  <rect class="d1-node" x="52" y="208" width="212" height="136" rx="14"/>
+  <text class="d1-sans d1-tag" x="68" y="230">Existing · extend</text>
+  <text class="d1-sans d1-h" x="68" y="254">Design MCP</text>
+  <text class="d1-sans d1-p" x="68" y="274">zs-design evidence search</text>
+  <text class="d1-sans d1-s" x="68" y="298">Proposed · design.*</text>
+  <text class="d1-mono d1-code" x="68" y="318">research_brief</text>
+  <text class="d1-mono d1-code" x="68" y="334">inspect_reference</text>
+
+  <!-- 3 business MCP (existing scoped remote MCP, extend) -->
+  <rect class="d1-node" x="282" y="208" width="212" height="136" rx="14"/>
+  <text class="d1-sans d1-tag" x="298" y="230">Existing scoped MCP · extend</text>
+  <text class="d1-sans d1-h" x="298" y="254">Business MCP</text>
+  <text class="d1-sans d1-p" x="298" y="274">records + agent-ops reads</text>
+  <text class="d1-sans d1-s" x="298" y="298">Proposed · business.*</text>
+  <text class="d1-mono d1-code" x="298" y="318">operating_brief</text>
+  <text class="d1-mono d1-code" x="298" y="334">agent_exception_queue</text>
+
+  <!-- 4 marketing MCP (proposed) -->
+  <rect class="d1-node d1-dash" x="512" y="208" width="212" height="136" rx="14"/>
+  <text class="d1-sans d1-tag" x="528" y="230">Proposed · new read scope</text>
+  <text class="d1-sans d1-h" x="528" y="254">Marketing MCP</text>
+  <text class="d1-sans d1-p" x="528" y="274">over outreach models</text>
+  <text class="d1-sans d1-s" x="528" y="298">Proposed · marketing.*</text>
+  <text class="d1-mono d1-code" x="528" y="318">campaign_readiness</text>
+
+  <!-- 5 optional selected backend -->
+  <rect class="d1-node d1-dash" x="776" y="208" width="248" height="236" rx="14"/>
+  <text class="d1-sans d1-tag" x="792" y="230">Optional · above or behind</text>
+  <text class="d1-sans d1-h" x="792" y="254">Selected backend</text>
+  <text class="d1-sans d1-p" x="792" y="274">Overlapping; pick one per need</text>
+  <line x1="792" y1="286" x2="1008" y2="286" stroke="#333336" stroke-width="1"/>
+  <text class="d1-sans d1-name" x="792" y="306">Direct MCP / API</text>
+  <text class="d1-sans d1-s" x="792" y="322">Default: existing integrations</text>
+  <text class="d1-sans d1-name" x="792" y="342">Executor</text>
+  <text class="d1-sans d1-s" x="792" y="358">apps, accounts, code composition</text>
+  <text class="d1-sans d1-name" x="792" y="378">Zapier</text>
+  <text class="d1-sans d1-s" x="792" y="394">actions, workflows, code actions</text>
+  <text class="d1-sans d1-name" x="792" y="414">Composio</text>
+  <text class="d1-sans d1-s" x="792" y="430">sessions, auth, sandbox workbench</text>
+
+  <!-- 6 existing evidence and records core, with proposed shared-contract band -->
+  <rect class="d1-node" x="52" y="404" width="672" height="180" rx="14"/>
+  <rect x="68" y="420" width="640" height="40" rx="10" fill="#161617" stroke="#86868b" stroke-width="1" stroke-dasharray="6 5"/>
+  <text class="d1-sans d1-name" x="84" y="445">Shared contracts · proposed</text>
+  <text class="d1-sans d1-s" x="290" y="445">identity · scope · evidence · provenance · freshness · receipts</text>
+  <text class="d1-sans d1-h2" x="68" y="486">Existing evidence &amp; records core</text>
+  <text class="d1-sans d1-s" x="708" y="486" text-anchor="end">Existing owners · source-inspected</text>
+  <rect class="d1-sub" x="68" y="498" width="312" height="72" rx="10"/>
+  <text class="d1-mono d1-code13" x="84" y="520">zs-design</text>
+  <text class="d1-sans d1-s" x="84" y="540">references · runs · receipts · provenance</text>
+  <text class="d1-sans d1-s" x="84" y="557">fonts · components · board export</text>
+  <rect class="d1-sub" x="396" y="498" width="312" height="72" rx="10"/>
+  <text class="d1-mono d1-code13" x="412" y="520">zs-business</text>
+  <text class="d1-sans d1-s" x="412" y="540">CRM · bookings · outreach · sources</text>
+  <text class="d1-sans d1-s" x="412" y="557">bounded workers · approvals · dispatcher</text>
+
+  <!-- 7 services and authorized sources -->
+  <rect class="d1-node" x="52" y="632" width="972" height="56" rx="14"/>
+  <text class="d1-sans d1-h2" x="72" y="656">Services &amp; authorized sources</text>
+  <text class="d1-sans d1-s" x="72" y="676">CRM and booking data · mailboxes · permitted design references · public docs · connected apps</text>
+
+  <!-- legend -->
+  <path class="d1-line" d="M32 726 H64"/>
+  <text class="d1-sans d1-s" x="74" y="730">Exists in inspected source</text>
+  <path class="d1-line d1-dash" d="M244 726 H276"/>
+  <text class="d1-sans d1-s" x="286" y="730">Proposed or optional</text>
+  <text class="d1-sans d1-s" x="450" y="730">Tool names are proposed contracts, not registered tools. Nothing new is deployed.</text>
+</svg>

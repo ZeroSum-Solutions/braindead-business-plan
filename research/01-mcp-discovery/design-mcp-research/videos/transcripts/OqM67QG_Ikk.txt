@@ -1,0 +1,1180 @@
+00:01 [music]
+00:12 >> Welcome everyone. Can you guys hear me
+00:13 okay?
+00:15 I've been standing here for 15 minutes
+00:16 without saying anything, so we can start
+00:19 now. My name is Abhishek. I'm on the RL
+00:21 and agent infrastructure team at OpenAI.
+00:25 Um what that means is we work on the
+00:26 infra for reinforcement learning
+00:28 specifically.
+00:30 And on the product side, we also develop
+00:32 infra that helps run untrusted code as
+00:35 part of ChatGPT, Codex web securely and
+00:38 reliably at scale.
+00:40 This talk is called from fork to fleet,
+00:43 designing an agent sandbox cloud. Um
+00:46 I'll be very clear that there are a lot
+00:47 of words in the title that have OS and
+00:49 infra concepts, but this is a first
+00:52 principles talk. Uh so we'll cover what
+00:54 sandboxes are and why they are needed
+00:56 from first principles.
+00:58 We will also try to cover design
+01:00 intuitions around designing an agent
+01:02 sandbox uh cloud to run sandboxes
+01:05 securely and reliably at scale. So if if
+01:07 some of these words don't mean anything,
+01:09 don't be worried. We'll explain from
+01:11 first principles and and go from there.
+01:15 Uh
+01:16 last year I gave a talk talk called uh
+01:18 how to build an AI sandbox from scratch.
+01:21 Uh if if you're interested, you can uh
+01:23 look at that talk as well. Think of this
+01:25 as a spiritual sequel
+01:27 to that talk.
+01:31 Okay. So now let's forget about
+01:32 sandboxes or clouds for a second. Let's
+01:34 just go back in time.
+01:36 ChatGPT came out. It's a very large
+01:38 pre-trained model.
+01:39 Uh people ask all sorts of questions and
+01:41 it responds really really well, really
+01:43 really human-like answers.
+01:45 But when people ask questions like what
+01:47 is 3 + 3 or what how many hours in
+01:50 strawberry, sometimes it works and
+01:52 sometimes it doesn't.
+01:54 It answers questions like what is 3 + 3
+01:57 quite well because it's trained on the
+01:59 entire internet and apparently people
+02:02 have written 3 + 3 equal to 6 many many
+02:04 times on the internet. So, it gets it
+02:06 right but people haven't asked how many
+02:09 hours in strawberry enough on the
+02:11 internet and so it gets it wrong.
+02:14 And so it's obvious that for anything
+02:15 code or math related
+02:18 or any problem which has a verifiable
+02:20 reward which means that it can be tested
+02:22 that it's true or false.
+02:24 The model needs something more and the
+02:27 key unlock was that given the model tool
+02:31 calling capability or a way to execute
+02:33 code the model gets these verifiable
+02:35 reward questions around code and math
+02:37 correctly.
+02:39 And that's from first principles came
+02:41 that if you give the models the ability
+02:43 to execute code
+02:45 it can hill climb and be very very good
+02:47 at math code and other domains that have
+02:50 verifiable rewards like cut to 2026 and
+02:53 we are seeing the
+02:55 the consequences of doing that at scale.
+02:58 So, now how can it answer what is 3 + 3
+03:01 and how can it answer how many hours in
+03:03 strawberry? Well, it can write code to
+03:05 do this. So, if you see the diagram like
+03:08 we have a training loop
+03:10 and the training loop gives it tasks or
+03:12 questions and then
+03:14 the training and the harness then parses
+03:15 the response of the model and the
+03:17 response might say hey execute code on
+03:20 my behalf. The harness is responsible
+03:23 for executing the code and then a grader
+03:26 judges whether the answer is correct or
+03:27 not and then the training loop back
+03:29 drops and changes the weights and that's
+03:32 how we train it to do two things. We
+03:34 train it to call code execution or tools
+03:37 on certain classes of problems and
+03:39 secondly we ensure that the code it
+03:41 executes actually solves the problem.
+03:44 So, this is why like tool calling is
+03:46 important
+03:47 on the training side.
+03:51 Now, let's talk about the product
+03:53 In the previous slide, we showed how the
+03:55 models are trained to emit
+03:58 code in order to solve certain tasks.
+04:01 The agent executes the code and we
+04:03 verify the reward. Well, all of this is
+04:05 useless if we don't support this model
+04:07 on the product side. So, it's basically
+04:10 the same slide as before, but we don't
+04:12 have a training loop and now the
+04:13 hardness is parsing the response and
+04:15 calling the tools and executing the code
+04:18 somewhere, right?
+04:21 So, where is this code or tool being
+04:24 executed, right? This could be your
+04:26 laptop, like with Codex or any agent you
+04:28 want, or it could be a node on the cloud
+04:30 with Codex Web or ChatGPT.
+04:33 While we can expect the model to
+04:35 generate non-malicious code, but good
+04:38 security practices and hygiene mean that
+04:40 we want to protect our environment,
+04:42 whether it's a laptop or the cloud node.
+04:44 Attacks can be like intentional or
+04:47 unintentional and we want to protect
+04:49 against those. And it could be like
+04:51 trying to get root on your system or
+04:53 trying to exploit a kernel variability.
+04:55 The models are getting really, really
+04:56 big and they might try to help you in an
+04:59 overzealous fashion and try to get root
+05:01 to do so. So, we want to try and avoid
+05:03 and make sure like it doesn't attack the
+05:05 node or where it's running.
+05:07 Thus, this is where the sandbox come
+05:09 comes in. We need the sandbox to run
+05:11 this untrusted code and ensure that it
+05:13 can do its work, but it shouldn't be
+05:15 able to exploit any vulnerabilities and
+05:17 get root on your system. In the cloud,
+05:20 other sandboxes with other users' data
+05:22 must might be running as well and we
+05:24 don't want it attacking and getting data
+05:26 of other users out. So, a sandbox is a
+05:28 play an environment in which you can run
+05:31 these tool calls and execute code on
+05:33 behalf of the model securely and it
+05:35 could be on your laptop or it could be
+05:37 on the cloud.
+05:40 Uh I I think that like
+05:43 everyone's probably used open cloud or
+05:44 any agent like that. Um
+05:47 I think it's a very very very big peek
+05:49 into what's to come. A lot of these
+05:52 agents are running locally on your
+05:54 laptops.
+05:55 And I think it's
+05:56 it's kind of a slap on the face for 20
+05:58 years of cloud computing that everyone's
+06:01 running this locally on on their
+06:03 laptops. And if you see the the image,
+06:06 I don't know if this is an actual
+06:07 product, but it's very funny because the
+06:08 lid of the laptop is open. It's because
+06:11 you don't want your agents to sleep.
+06:12 Well, we have a whole cloud. There are
+06:14 like industries built on this thing. So,
+06:16 I think like the future is like us
+06:19 running your agents in the cloud. Like
+06:21 they're persistent, long-running. And I
+06:23 really really hope that moving forward
+06:25 this is not something you see
+06:27 anywhere. But people rented like VPSs.
+06:30 They ran open claws on Hetzner or Mac
+06:33 minis in the cloud. So, I think like
+06:35 open claw was a very very good like peek
+06:38 into like what might be for like sandbox
+06:41 clouds in the future.
+06:44 We've discussed why sandboxes
+06:47 are important in both research and
+06:49 product. Uh but they have slightly
+06:51 different needs. Uh
+06:54 on research, we want to optimize for
+06:56 throughput. We want to run many many
+06:58 training loops at scale
+07:00 and have many many rollouts. Um
+07:02 a rollout is one version of a task. So,
+07:04 what is 3 + 3? And you might have five
+07:07 or five answers to it. And one answer is
+07:09 a rollout. Um
+07:11 we want to take many many shots on goal
+07:13 in parallel. Um and so, throughput is
+07:15 very very important in research.
+07:18 In product, latency is very important. I
+07:20 think any any successful product in the
+07:22 last 20 years has been super fast. So,
+07:25 if if you don't start a sandbox in time
+07:27 and you don't execute code fast enough,
+07:30 people will churn uh from your product.
+07:32 Um
+07:33 reliability is important on both both
+07:35 sides. Like, if you fail constantly,
+07:37 you've wasted like GPU tokens on both
+07:40 sides. And GPU is like gold right now.
+07:43 So, we want to just make sure what the
+07:45 tokens you're getting uh are useful.
+07:48 Uh
+07:49 And similarly on like if if you're not
+07:51 if your agents aren't reliable on the
+07:52 product side, like it's game over,
+07:54 right? Like people will churn from your
+07:56 product. Uh security is also important
+07:58 um
+07:59 On the research side, like uh we are
+08:01 training on OpenAI infrastructure. So,
+08:04 if a model gets root and it's not
+08:06 aligned, it can try to attack OpenAI
+08:08 infrastructure. It can exfiltrate and
+08:10 release our model weights or whatever.
+08:12 And then on the product side, it can
+08:14 exfiltrate other users' data, attack the
+08:17 infrastructure as well. So, security is
+08:18 important for like both both
+08:21 uh research and product.
+08:24 So, today we'll focus on these three
+08:26 pillars. There are many many parts of a
+08:28 sandbox cloud, but we'll specifically
+08:29 focus on runtime. So, how can we run uh
+08:32 sandbox on one node securely?
+08:35 Secondly, we'll focus on persistence. Uh
+08:38 I think compute was the first unlock.
+08:40 People realized you give sandboxes a a
+08:43 Linux computer and they do crazy things
+08:45 because they're pre-trained on so much
+08:47 Linux data, but I think now if you help
+08:49 them if you give them a computer with an
+08:51 actual disk that can be saved, then they
+08:53 become a true knowledge worker. And the
+08:55 last part is orchestration and how to
+08:58 run these at scale for many many users
+09:00 at ChatGPT uh and Codex scale. Yeah.
+09:05 So, before we start, this is a first
+09:07 principles talk. So, let's discuss like
+09:10 how Linux executes code on your machine,
+09:13 right? So, on Linux, a thread is the
+09:15 smallest unit of execution.
+09:18 Uh the kernel is the thing that provides
+09:20 privileged access to a thread via
+09:22 something called system calls or ioctls.
+09:25 So, whenever
+09:28 whenever the user space program wants to
+09:31 access some hardware or some privileged
+09:33 resource, it needs to talk to the kernel
+09:35 and call this like operation that
+09:37 switches the hardware context uh to a
+09:40 more privileged context.
+09:42 And so, let's look at what that looks
+09:43 like.
+09:45 So, if you see here, your processor has
+09:48 like different rings of execution. So,
+09:50 based on which ring you're executing in,
+09:52 you get different privileges. So, the
+09:54 kernel mode is executing in ring zero.
+09:56 It has the highest privilege. And
+09:58 anything in user mode is uh running in
+10:01 ring three. Whenever we want to access
+10:03 privileged resources, we call system
+10:05 call instructions that change the
+10:07 context of the CPU. And so, there are
+10:10 two attack vectors in a Linux system,
+10:12 right?
+10:14 First is getting root. In getting root,
+10:16 you're still in ring three, but you're
+10:18 the highest privileged user on the
+10:20 system. So, you can actually pretty much
+10:22 do anything on the system. You can read
+10:24 your SSH keys, encryption data, etc. And
+10:27 then the second version is actually
+10:29 running a a kernel mode exploit. So,
+10:32 running code in ring zero. Uh this is
+10:34 terrible. You can actually dump
+10:35 processes memories and like like I don't
+10:38 even want to say what all can happen.
+10:40 So, you can get root and you can have
+10:41 kernel exploits. And if you get kernel
+10:43 exploit, it's like it's a it's a New
+10:45 York Times article waiting to happen.
+10:47 So, so these are the two attack vectors
+10:49 on a Linux uh system.
+10:53 So, with that background, let's design
+10:55 the simplest way to execute tools on a
+10:57 Linux system. Uh for example, we can
+11:00 literally have an API server that your
+11:02 harness is calling. And it for every
+11:04 tool call, it can fork a process, exact
+11:08 the tool that the model needs, and just
+11:11 have a fork and exact model, right?
+11:15 So, now there are a couple of problems
+11:17 uh with this uh model, right? A, as we
+11:19 discussed the execution model, the fork
+11:22 process can now directly talk to the
+11:24 kernel. And so, the model can try to
+11:26 attack the kernel, get root, or try to
+11:30 get a kernel exploit, right? The second
+11:33 thing is imagine you have a while loop
+11:36 and just forking processes in one tool
+11:38 call, right? So now you've kind of
+11:40 become a bad neighbor or a noisy
+11:42 neighbor and you've kind of brought down
+11:43 the node and no other tool calls can
+11:45 run, right? So fork exec is the simplest
+11:48 thing you can do. It has one thing going
+11:50 for it. It's the most performance
+11:52 solution
+11:53 because there's
+11:54 it's as fast as just forking something.
+11:56 It's native performance, but everything
+11:58 else is very bad about this solution.
+12:02 Uh so like we saw that forking and
+12:05 execing was bad. There was a noisy
+12:07 neighbor issue and there's a security
+12:09 issue. We now turn to something called
+12:11 containers on Linux.
+12:13 You must have heard of Docker and other
+12:15 things associated with the containers,
+12:17 but remember this is the first
+12:18 principles talk. So let's go what deep
+12:20 into what containers are in their very
+12:23 raw form.
+12:24 Containers rely on two concepts on
+12:26 Linux, namely name spaces and Cgroups.
+12:30 Uh name spaces are for resource
+12:32 isolation and Cgroups are for
+12:34 controlling the amount of resources a
+12:36 set of processes
+12:38 can consume, right? So let's see in
+12:40 depth how they can help our problems.
+12:44 Uh
+12:44 so in this diagram you can see that
+12:47 there are different type of name spaces
+12:49 a set of processes can have. So on the
+12:51 left you can see
+12:53 this container has a PID name space. So
+12:56 inside inside that process name space it
+12:59 looks like we have a process hierarchy
+13:02 of PIDs 1, 2, and 3, but if you look at
+13:05 the PIDs from outside the container,
+13:08 they're just regular processes with
+13:09 other PIDs, right? So you've abstracted
+13:11 one resource which is the process inside
+13:14 this container.
+13:15 Another example is a mount name space.
+13:17 So if you see the bottom half of the
+13:19 diagram, you can mount any file system
+13:22 on top of any mount inside the
+13:24 container, but from outside the original
+13:26 mount is still visible, right? So, this
+13:28 is a nice way of like isolating
+13:30 different resources in a container, and
+13:33 there are many namespaces like PID,
+13:34 network, mount, etc. Uh
+13:39 So, moving on to the second principle of
+13:41 containers, right? Like cgroups. So, now
+13:43 we have a way to isolate resources
+13:46 within containers via namespaces, but
+13:49 remember I gave the example of
+13:51 uh someone doing a while with fork,
+13:53 right? Like how can we control that?
+13:55 Well, we can have cgroups and control
+13:57 how much CPU and memory a container can
+14:00 uh uh consume, and that way like we can
+14:02 like uh make sure that one container
+14:04 doesn't bring down the entire node. So,
+14:07 namespaces and cgroups provide some
+14:09 amount of isolation uh and uh control on
+14:12 the uh system resources to not bring it
+14:14 down in case it's malicious or bad.
+14:19 Um if you've seen the previous diagrams,
+14:21 uh there's the the fundamental problem
+14:24 with containers is that they're still
+14:26 native processes uh running on the host.
+14:29 So, even if we abstract resources and
+14:31 two containers can't attack each other
+14:33 because their resources are isolated,
+14:35 but a process in a container can still
+14:37 exploit the kernel boundary and try to
+14:39 get root or a kernel exploit, right? And
+14:42 once they can get root, they can attack
+14:44 other people's data from other
+14:45 sandboxes, exfiltrate data, and try to
+14:48 get control of the node like we
+14:49 discussed before.
+14:53 So, security is a spectrum. Like you can
+14:56 still get a decent amount of protection
+14:59 from containers. Uh one example to do
+15:01 this is something called seccomp. So,
+15:04 you can actually have a filter on the
+15:06 amount of system calls uh your container
+15:09 can call, and you can also control the
+15:10 arguments
+15:12 each system call can take. So, you can
+15:13 say that you're reducing the attack
+15:15 surface of the kernel uh for for this
+15:18 like container, and like kind of have
+15:20 some amount of sanity on how it can
+15:21 attack the kernel. The problem with this
+15:24 is that
+15:25 many times you don't know beforehand
+15:27 what system calls some container might
+15:29 call, right? So, now you're blocking
+15:31 requests for users and later on like you
+15:34 have to like change the set comp filter
+15:36 to allow something or not allow
+15:37 something. So, the feedback loop is like
+15:39 pretty bad for a product like open claw
+15:42 or any agent that wants to do like crazy
+15:43 things, right? Like you want to make
+15:45 magical experiences happen in the
+15:46 sandbox and you don't want to restrict
+15:48 them, right?
+15:51 So, yeah. The this is the fight like to
+15:53 sum it up like containers interact with
+15:54 the same host kernel, so they do they do
+15:57 have some protections, but at the end
+15:59 it's the same host kernel they're trying
+16:00 to attack, right? And they can get root
+16:02 and kernel exploits etc.
+16:06 So, we went from like forking to
+16:08 containers like raw fork was obviously
+16:10 very very bad for all the reasons.
+16:12 Uh containers are better than fork
+16:14 because they still have some protection
+16:16 and you can still have set comp for
+16:18 reducing the attack surface.
+16:20 Uh can we do better? Can we reduce the
+16:21 host kernel exposure uh a little bit
+16:24 more?
+16:26 Yeah, so the second thing we can discuss
+16:28 is uh to solve the attack surface
+16:31 problem is something called Gvisor.
+16:33 The crux of the security boundary is the
+16:35 kernel API from before. So, Gvisor uses
+16:38 this point as its key security story. Uh
+16:41 so, Gvisor implements a lot of sys calls
+16:43 in user space. You can think of it as an
+16:46 application kernel.
+16:48 Its sentry is a user space kernel
+16:50 written in Go and the file system is
+16:53 accessed by another daemon called the
+16:55 gopher. So, the sentry uh implements the
+16:58 Linux API itself including process
+17:01 management, workload management. And
+17:03 whenever you call a system call, it's
+17:05 intercepted and it's like serviced by
+17:07 this user space uh program. So, then you
+17:10 can argue that you're not implementing
+17:13 an attacking code that's running in ring
+17:15 zero or kernel mode. You're actually
+17:16 running in user space and ring three and
+17:19 any exploit you have is still in user
+17:21 space. So, it's
+17:22 better than you exploiting the kernel
+17:24 directly.
+17:26 But, the fundamental problem is that the
+17:29 sentry and the gofer, like just going
+17:31 back, the sentry and the gofer are still
+17:33 on top of the host kernel. So, if there
+17:36 is an exploit on them, you can still
+17:39 have a chained two-step exploit. So, you
+17:41 first exploit a problem in the sentry or
+17:44 the gofer, and then you exploit from the
+17:46 gofer to the kernel, right? You can
+17:47 still get to the host kernel eventually.
+17:50 And with with these models uh of like
+17:53 5.6 and other types like you can have
+17:56 like like them like figuring out bug
+17:58 reports and these things and like trying
+17:59 to chain exploits, right? So, you can
+18:01 still get to the host kernel, right?
+18:05 So, yeah, the chain is harder here
+18:06 because it's a two-step chain compared
+18:08 to the others, but it's still reachable.
+18:11 Like, can we do better than this?
+18:18 >> Yeah, that's the same slide. It's saying
+18:19 that in all of these
+18:21 uh solutions, you can eventually get to
+18:23 the host kernel, whether it's fork,
+18:25 gVisor, or containers. Yeah.
+18:29 >> So, the key question is can we have a
+18:31 way in which untrusted or malicious code
+18:34 can have exploits, but they can never or
+18:37 find it very very hard to exploit the
+18:39 host, right? So, even if I can get root,
+18:42 even I if I can exploit the kernel, I
+18:44 still want my host to be protected,
+18:47 right? Like, that's the final goal we
+18:48 have.
+18:49 So, do we have something that we can use
+18:51 for this?
+18:52 So, if you've used if you've like known
+18:54 some of my background, you'll know where
+18:56 I'm going with this. Uh
+18:57 so, turns out Linux provides a very very
+19:00 nice thing called virtualization,
+19:02 uh which is hardware powered at the CPU
+19:05 level.
+19:07 And it provides an abstraction at the
+19:09 hardware level. So, it which means that
+19:11 even if you can get uh root or execute
+19:15 in like ring zero in the guest, your
+19:17 host is still protected. And this
+19:20 happens because the guest kernel runs in
+19:23 ring zero, but in a separate processor
+19:25 context called VMX non-root. While the
+19:28 host kernel and the hypervisor run in
+19:30 ring zero in something called VMX root
+19:32 mode. So, ring zero gives the guest
+19:35 kernel full control inside the guest,
+19:37 but no control on the host. So, you can
+19:39 exploit the guest all you want, but the
+19:41 host is still protected. Uh
+19:44 the processor has to switch between the
+19:46 guest and the host whenever the guest
+19:48 wants to access some privileged
+19:50 resource. We'll see how that works, but
+19:52 that is a key trade-off here. There's a
+19:54 performance penalty you pay every time
+19:56 the CPU is switching back and forth
+19:58 between these two modes. Let's see with
+20:00 a diagram what I mean. Um
+20:03 So, you can see in in the in the old
+20:05 diagram we showed ring zero and ring
+20:07 three for executing users user space and
+20:10 kernel code, but here the guest kernel
+20:13 and the guest user space uh are running
+20:15 in separate like CPU context. So, this
+20:17 is guaranteed at a hardware level. And
+20:20 so, if you can even if you can get to
+20:22 ring zero in the guest, like your host
+20:24 is uh like protected uh from it.
+20:31 Yeah. Now, let's talk about what what
+20:34 does paravirtualized and hardware-based
+20:36 virtualization mean? This is the key of
+20:38 all the VM sandboxes you might have seen
+20:41 on Hacker News or Reddit. So, we'll
+20:43 we'll go from step by step, right? So,
+20:45 on the right-hand side, you see
+20:46 something called the VMM.
+20:49 Can Can every- Can everyone see that on
+20:50 the right-hand side? It The VMM stands
+20:52 for virtual machine monitor.
+20:56 Um
+20:57 This software is called a virtual
+20:58 machine monitor, and you might have
+21:00 heard of QEMU when you search search for
+21:02 Linux virtualization.
+21:04 QEMU and other VMMs, their sole job is
+21:07 to talk to dev KVM. So, you see that
+21:09 arrow going down like the dev KVM is the
+21:12 hypervisor API of the Linux kernel.
+21:16 All QEMU and other VMMs do is set up the
+21:18 kernel root FS, set up some allocate
+21:21 some memory for this guest virtual
+21:23 machine, and call like into the dev KVM
+21:26 API.
+21:29 As discussed inside, when the when the
+21:31 guest runs on the left-hand side, it's
+21:33 running as a completely different Linux
+21:36 system. It doesn't know what's happening
+21:38 on the host side, but it has these
+21:40 devices like a block device or a net
+21:42 device coming up as regular Linux
+21:45 devices. But, when it actually tries to
+21:47 access the devices, they exit out to the
+21:50 host context. And, if you see the block
+21:52 back end and the network back end,
+21:54 they're act There's actually code
+21:55 running emulating the devices in the
+21:58 host. Uh So, whenever the guest exits
+22:00 out, it's being serviced by the VMM
+22:02 process and these device processes.
+22:06 So, what do we mean by
+22:07 paravirtualization? Uh
+22:09 So,
+22:10 paravirtualization means that we want
+22:12 good performance while we want to access
+22:14 hardware in the guest. So, the guest
+22:16 drivers, when you when the user space
+22:18 talks to them, the guest drivers are
+22:20 aware that they're running in a virtual
+22:22 machine. And so, they talk via something
+22:25 called virtio, uh which is a more
+22:27 efficient way of the guest and the host
+22:29 talking to each other. Uh and so, inside
+22:32 they're just PCI devices like any other
+22:34 hardware. And, when you talk to the PCI
+22:36 devices, you magically exit out onto the
+22:38 host. Uh so, 15-20 years ago, a bunch of
+22:41 Linux wizards made this thing happen and
+22:43 made this performant. And, it it it
+22:45 truly is magical like how it works
+22:47 reliably and performantly across
+22:49 different uh hardware processors. And
+22:51 so,
+22:53 from the host's point of view, when this
+22:55 is running, you just see a block thread.
+22:57 Like, if you do a PS, you'll see a block
+23:00 thread, but that's running on the guest
+23:01 context. And when the thread exits out,
+23:04 the thread finally wakes up, it wakes up
+23:06 in this VMM process, and the process
+23:08 runs, and it's running inside. Yeah.
+23:13 Yeah, so
+23:15 we had this seismic shift in 2023 where
+23:18 a bunch of new VMMs came. For a long
+23:20 time, it was just QEMU that was used for
+23:23 running virtual machines, but QEMU has a
+23:26 lot of craft. It supports many, many
+23:28 architectures. It has many devices, and
+23:31 it's written in C. And historically,
+23:33 many, many escape attacks were attacking
+23:35 the devices written in C. So, the first
+23:38 the first Rust-based VMM was something
+23:41 called CrosVM, which our team at Google
+23:43 wrote when I was there to support Linux
+23:46 virtual machines on top of Chromebooks.
+23:48 And the key point here was that we don't
+23:50 need all the craft of QEMU, and we can
+23:53 use Rust to be a memory-safe
+23:55 implementation of this tricky system
+23:56 software.
+23:58 And secondly, like
+24:00 we have these emulated devices that we
+24:02 can jail. So, if you attack the block
+24:04 device, we've only given it permission
+24:06 to access block resources. So, you can't
+24:09 access network resources. Similarly, if
+24:11 you attack the net device, we we've
+24:13 jailed it, and we don't give it access
+24:15 to block resources. So, then you can
+24:16 still have a second gate of security.
+24:18 So, both Rust-based safety, like being
+24:21 memory-safe, and this jailing at a more
+24:23 granular level at the device, like
+24:25 provides better safety than just QEMU.
+24:30 So, you must have heard this word micro
+24:32 VMs like everywhere, and like no one
+24:35 really answers like
+24:37 why the word micro comes.
+24:39 So, turns out it has nothing to do with
+24:41 what's running inside the guest. It's
+24:43 It's everything to do with the VMM
+24:45 itself. So, all these new-age Rust-based
+24:47 VMMs,
+24:49 they have a much smaller memory
+24:51 footprint because they don't support as
+24:53 many devices, and they also boot much
+24:55 faster because they don't have as much
+24:57 craft. So, a mixture of like just less
+25:00 blue less bloat and just booting a
+25:02 faster is why the industry has called
+25:04 them micro VMs.
+25:08 Uh one second.
+25:11 Yeah, sorry.
+25:12 And then you must have seen Firecracker
+25:14 and Cloud Hypervisor. I There's a lot of
+25:16 confusion around what who came before.
+25:18 Cross VM was the first like Rust based
+25:20 VMM that came before and then
+25:22 Firecracker forked Cross VM and it's
+25:25 used on Amazon for their Lambda and
+25:27 serverless load. And Cloud Hypervisor is
+25:29 a more general like VMM that many many
+25:31 companies like contribute to and when
+25:34 you historically see micro VMs on the
+25:36 internet like it's powered by one of
+25:38 these VMMs basically.
+25:43 So, it may seem complicated but at the
+25:45 end everything is APIs. Micro VMs are no
+25:48 different.
+25:49 So, here's a small view of how you can
+25:51 actually start a micro VM. So, your
+25:54 harness actually forks a Cloud
+25:56 Hypervisor binary process. When the
+25:58 process starts, it exposes an API over a
+26:01 Unix domain socket. And if you can see
+26:03 in step two, we call the create API,
+26:06 give it like the root FS, kernel, CPU,
+26:08 and memory. And then we finally call
+26:10 start. And when we call start, you can
+26:12 see from previous diagrams that the VMM
+26:15 literally calls into dev KVM just like
+26:17 before and it starts these like guest
+26:21 micro VM.
+26:24 And then once the guest is running the
+26:26 like in this case the agent sandbox is
+26:28 running, it might be that I want to talk
+26:30 to something inside the sandbox
+26:32 to say that hey, save your state or I'm
+26:34 attaching some devices or I'm doing some
+26:36 XYZ operation. So, generally in in agent
+26:39 sandboxes, you have a PID one that
+26:41 exposes an API server and your harness
+26:44 or something on the outside is talking
+26:46 to this
+26:48 API
+26:49 server.
+26:50 And then this is the way how you can use
+26:52 like micro VMs to be agent sandboxes
+26:56 that that can run like more securely
+26:58 than the other primitives that we
+27:00 showed.
+27:03 Uh, in this case we are using Vsock,
+27:05 which is
+27:06 a socket that can help you communicate
+27:08 between the guest and the host. Or you
+27:09 can use the IP stack on the node itself.
+27:14 And so there are no free lunches in
+27:16 systems. And so there are some
+27:18 trade-offs. So obviously you get really
+27:20 really good isolation using micro VMs at
+27:23 a hardware level.
+27:25 You can still attack the host, but it's
+27:26 much harder. You have to attack the KVM
+27:29 stack and then you have to attack the
+27:30 device. The chain is much much harder to
+27:33 do, but it has been seen and I'm sure it
+27:35 will be seen more with these models.
+27:37 Um, you can jail the devices generally.
+27:40 So you can use seccomp and other
+27:42 security hardening things for the
+27:44 devices. So even if you get compromised
+27:46 on one device, your whole system cannot
+27:48 be brought down.
+27:50 Um, and like I said, there is a
+27:51 performance overhead. Like like when you
+27:54 were exiting and
+27:56 and entering the host and the guest
+27:57 context, it's a very very heavy
+28:00 operation and you pay in like
+28:02 performance.
+28:03 Memory sharing is not as easy. There's
+28:06 something called a balloon driver and so
+28:08 you have to actually ask the guest to
+28:10 give back memory and reclaim it. So it's
+28:12 always a like reactive thing. You can't
+28:14 immediately like reclaim and claim
+28:16 memory. Um, and then a lot of sandboxes
+28:19 these days have GPU access,
+28:21 presumably for auto research or some
+28:24 sort of like ML research type of agents.
+28:26 This is not as easy with micro VMs.
+28:29 There's something called vert IO GPU,
+28:30 but that provides high-level graphic
+28:33 library type access.
+28:36 For metal access, direct metal access
+28:38 there's something called VFIO, but it
+28:40 can only be shared by one sandbox at a
+28:42 time. It cannot have multi-tenant
+28:43 things. But given all of this, my view
+28:46 is
+28:48 that security like system tricks can
+28:50 cover performance issues, but they
+28:52 cannot hide security breaches. And as a
+28:55 company, you can lose trust once and
+28:57 it's like very hard to regain. So, I
+28:59 always prefer the more secure solution
+29:01 and try to make make make make up with
+29:03 system tricks for performance issues.
+29:06 And in my history of like working on
+29:08 sandboxes, I've seen there are like
+29:10 I would call it like the seven stages of
+29:12 grief, the seven stages of sandboxing.
+29:14 Like in the end, everyone always wants a
+29:16 VM because they tried everything. They
+29:19 tried containers, G visor, V8s. And then
+29:21 they realize, "Oh, I want a whole Linux
+29:23 box because I don't want to like end up
+29:25 without XYZ functionality." And if I
+29:28 want a whole Linux box, I want to
+29:30 obviously be secure. So, if you're a
+29:32 startup or a founder like in this space,
+29:35 like let me save you the story and two
+29:37 years of grief. Just please use micro
+29:39 VMs from the start. And then if it
+29:41 doesn't work, tell me and then we can
+29:43 talk about other things. So, now we've
+29:45 discussed how to run untrusted code on
+29:47 one node.
+29:49 And I think
+29:50 now like people have woken up to the
+29:52 fact that these models are very very
+29:54 good drivers of Linux boxes. Like so, if
+29:57 you give them a computer, they can just
+29:59 pretty much do magical things as we've
+30:00 seen with open claw. They just
+30:02 pre-trained on a lot of Linux, right?
+30:04 However, like imagine if I gave you a
+30:06 computer without a disk. Every time you
+30:09 close the laptop, like your data and
+30:11 your work goes away, right? Like that's
+30:13 not a fun world to live in. And And
+30:16 somehow the agents are some in the cloud
+30:18 at least are in this sort of world right
+30:20 now, right? So, we want to give them
+30:22 durable storage. And so, this this part
+30:24 of the presentation is specifically
+30:26 working on disk storage, not memory
+30:28 persistence, but disk persistence. So,
+30:30 let's see why it's important and how we
+30:32 can do it.
+30:36 So, as shown in previous diagrams, your
+30:38 micro VMs have disks attached to them.
+30:40 Uh they might be just files or other
+30:42 disk devices on the node that you pass
+30:44 through to the VM.
+30:46 Um And so, from a product perspective,
+30:48 the task the task that the users are
+30:50 doing in these sandboxes
+30:53 are becoming much more complicated and
+30:54 much more longer horizon. So, people are
+30:57 making like presentations and entire
+30:59 GitHub repos are being created inside
+31:01 the sandbox. Now, now imagine if like
+31:04 the node dies on the cloud or the model
+31:06 has a flake, and you created this like
+31:09 presentation and like you just lost it,
+31:11 right? It's It's A bad for us because we
+31:13 wasted a bunch of GPU tokens. It's
+31:15 obviously bad for the user because you
+31:18 did a lot of this work and and you lost
+31:20 it. So, not just from a product
+31:22 perspective, but just from like a good
+31:25 experience and like utilization
+31:27 perspective, we need to have some way to
+31:29 save the disk state of the sandbox. And
+31:33 let's go into like three big use cases
+31:35 on what persistence can unlock, right?
+31:40 So, counterintuitively, persistence
+31:42 actually helps reliability and scale.
+31:45 They might seem like orthogonal
+31:46 concepts, but
+31:48 but they're very much related. So, for
+31:49 instance, you have a long-running task
+31:51 in a sandbox that has many packages
+31:53 installed and and you've created like
+31:55 GitHub repos and presentations and
+31:57 things, right?
+31:58 If you keep checkpointing it
+31:59 periodically and if the node fails or
+32:01 the cluster fails, you can now restore
+32:04 the sandbox in the exact checkpoint
+32:06 state on another node.
+32:08 You can also do it intentionally if you
+32:09 want to upgrade a cluster or do some AB
+32:11 testing on nodes.
+32:13 The persistence has now let you reliably
+32:15 run sandboxes across your fleet, right?
+32:17 So, it's a very good way to scale and be
+32:19 reliable.
+32:23 Like I said, like how many of you have
+32:25 used gold mode in Codex or know what it
+32:28 is? Yeah, amazing, right? So, if you if
+32:30 you run gold mode, now it's like like my
+32:33 I think 3 days is my record for running
+32:36 something, but like now people are doing
+32:39 longer and longer tasks and I think this
+32:41 trend will continue in the cloud as
+32:43 well. So, to support this we obviously
+32:46 like need to have checkpointing so that
+32:48 the model can save state, restore it on
+32:50 another node and like you can keep going
+32:52 forward and forward, right? Like and so
+32:54 you're resilient to any failures across
+32:56 in the in the infrastructure.
+33:00 This is the most interesting part
+33:01 actually, right? Like so, if your
+33:03 harness wants to explore multiple like
+33:06 solutions or sample spaces,
+33:08 it can actually checkpoint the sandbox
+33:10 state and it can like do a Monte Carlo
+33:13 like tree search and like go ahead and
+33:15 like backtrack, checkpoint again. So,
+33:17 this way it can actually do rollouts
+33:19 over many, many days and come back with
+33:22 the actual like solution, right? And I
+33:24 think my sincere hope is that if if we
+33:26 make this infrastructure correct, we can
+33:29 help like solve diseases, like find new
+33:31 drugs because the model can just keep
+33:33 going on for longer and longer, right?
+33:35 But it doesn't happen till we have
+33:36 really, really rock solid primitives to
+33:38 do this.
+33:41 And so, given the needs and the the the
+33:45 pillars we want to support, here are
+33:47 some of the things that this
+33:48 snapshotting solution should support,
+33:50 right?
+33:51 First at ChatGPT or Codex scale, we want
+33:54 to do incremental snapshotting and what
+33:56 that means is like if you call snapshot
+33:58 twice, I'm just snapshotting the diff
+34:01 between the two snapshots. Otherwise, if
+34:03 I have to save gigabytes of data at
+34:05 every turn, like like I'm going to
+34:07 bankrupt the company and
+34:09 like it's just a slow experience
+34:11 regardless, right?
+34:13 The snapshotting
+34:14 API itself should be very, very cheap
+34:16 and fast so the model and the harness
+34:18 can keep snapshotting and exploring like
+34:21 very fast. And similarly, like just like
+34:24 creation should be fast for products,
+34:26 like restoring is just nothing but just
+34:29 creation from a snapshot and so
+34:32 restoring should also be very very fast
+34:34 for a good product experience.
+34:36 And then we have two paradigms we'll
+34:37 discuss. One is always saving in which
+34:41 the harness doesn't have to explicitly
+34:43 call a save API versus explicit explicit
+34:47 saving where the harness is calling save
+34:49 save save. We'll see how we can
+34:51 implement both so I'll give a reference
+34:53 solution.
+34:57 And then there are some more design
+34:59 choices with disk snapshotting, right?
+35:01 So first like I said on the left hand
+35:02 side, do you want incremental or full
+35:05 snapshots? I argue I think at our scale
+35:07 we want incremental snapshotting.
+35:09 Secondly, like do you want to
+35:12 snapshot the entire root FS or do you
+35:14 want to have certain folders like
+35:15 workspace or mount something something
+35:17 that you want to you want to keep that
+35:20 like configurable.
+35:22 And lastly like you we can see how you
+35:24 can snapshot at a file system level or
+35:27 at a block. So I in Linux disks are
+35:29 nothing but block devices and each file
+35:31 maps to different blocks. We'll see
+35:33 after this. And so you can do very very
+35:35 efficient like snapshotting by just
+35:38 zipping up the blocks that have changed
+35:40 for a file or you can do entire files
+35:42 that have changed, right? For more right
+35:43 amplification. And the high level flow
+35:46 of snapshotting is basically you figure
+35:49 out what's changed, you zip it up, put
+35:52 it in the cloud and then when you
+35:53 restore you pull it down and and you
+35:55 restore the micro VM, right?
+35:59 And so
+36:00 this is a first principles talk and so I
+36:02 just wanted to go over how Linux storage
+36:04 works from first principles. So Linux
+36:07 represents disks as block devices. So
+36:09 you see on the right like it thinks of a
+36:12 block device as having logical blocks
+36:14 from zero to end. A file system maps
+36:17 directories and files into something
+36:19 called an inode data structure and the
+36:21 inode says okay, offset zero in file F
+36:25 maps to this block logical block in disk
+36:28 D and then on the disk itself there's
+36:30 firmware running which says oh logical
+36:33 block one is like sector 100 or sector
+36:35 500 or page XYZ. So the hierarchy is on
+36:38 these logical blocks up to the file
+36:40 system
+36:41 and we leverage that for block based
+36:43 snapshotting.
+36:45 And then within a micro VM there are two
+36:47 ways of accessing storage. On the left
+36:50 hand side you can think of this as
+36:51 sharing a folder like Google Drive but
+36:54 it's very very inefficient cuz you're
+36:56 the VM is doing file system operations
+36:59 exiting at every file system operation
+37:01 which is very inefficient.
+37:03 On the right hand side you actually give
+37:05 a disk like abstraction at a block so
+37:07 you give a block device to the
+37:10 micro VM and it is way more efficient
+37:12 because you can use the caches inside
+37:14 the guest and you don't have to exit out
+37:16 as much. You only exit out when you
+37:19 truly need to access the block device
+37:20 and the host has to service you.
+37:25 This is the high level
+37:27 diagram of how you will have always on
+37:30 persistence in disk snapshotting. So if
+37:33 you have two micro VMs
+37:36 they have a block device which they will
+37:38 see this dot image as a block device
+37:40 inside and as they are writing to the
+37:43 block device we are writing through to
+37:44 the cloud. So there's some sort of like
+37:46 distributed file system that we mount
+37:48 inside that's giving this always on
+37:50 persistence.
+37:53 And like I mentioned for explicit
+37:54 persistence we have an actual
+37:58 API called the save API.
+38:01 Calling the save API from the harness
+38:04 figures out what figures out what's
+38:06 changed between the last snapshot.
+38:09 It bundles up this div into an artifact
+38:12 and returns a snapshot ID. Later on you
+38:15 can give us this snapshot ID we figure
+38:17 out the lineage of snapshots that make
+38:19 this snapshot ID and then we download
+38:21 them one by one and apply it on the
+38:23 node, and you get a micro VM restored
+38:25 with this thing.
+38:27 Uh so, let's see like how how we can
+38:28 implement this, right?
+38:32 Give me 1 second. I want to see how we
+38:33 are doing on time.
+38:41 I think we have 5 minutes left, so we
+38:42 can go fast.
+38:43 Yeah, so
+38:45 uh we can do explicit persistence uh
+38:47 using something called copy-on-write.
+38:49 So, Linux has these XFS file systems uh
+38:52 XFS-like file system. So, you can do
+38:55 pretty pretty much have zero latency
+38:57 copies because you don't change any
+38:59 blocks when you copy, but when you
+39:01 actually change the blocks on a file,
+39:04 that's when you pay the penalty. And so,
+39:05 in this in this design, we have a
+39:08 base.image, which might be the Code X
+39:11 base image or whatever like the chat GPT
+39:13 base image. We create a zero copy on top
+39:15 of it, which is a writable layer. And
+39:17 then when you write to it, now you're
+39:20 changing the blocks in this layer. And
+39:21 then when you want to snapshot, I use
+39:23 something called FIE map, which tells me
+39:25 what blocks have changed and what
+39:27 ranges. I zip that up and store it to
+39:30 the cloud.
+39:32 And I can do something very nifty here.
+39:34 I can actually lie to you while I'm
+39:36 uploading to the cloud. So, the snapshot
+39:38 can happen return very fast as I'm
+39:41 uploading in the background. I don't
+39:42 have to wait till I'm back till I'm
+39:44 uploading.
+39:45 And then on the other side like I have
+39:48 this diff, I download this like
+39:50 artifact, I figure out what extents have
+39:52 changed, then I apply it back on top of
+39:55 the base image, and I start the micro VM
+39:57 again. So, now we have a restored
+39:59 sandbox with the exact same state at a
+40:01 block level, right?
+40:03 Now, how can we do always-on
+40:04 persistence, right? Like uh So, this is
+40:07 one way of doing this. I know there's
+40:09 NFS also and other like distributed file
+40:11 systems, but NFS, for instance, isn't as
+40:14 performant and is not POSIX-compliant.
+40:16 And I think our models are just very
+40:18 good at anything POSIX compliant and
+40:20 standard. So, you can write a you can
+40:22 write a file system actually on top of
+40:25 a GCS or S3 or durable block storage.
+40:29 And you can use something called NBD.
+40:30 So, within the sandbox, you'll actually
+40:32 see a block device. But inside, it will
+40:35 have literally a tiered cache of blocks
+40:37 that are persisted first to an
+40:39 in-cluster cache, and then the
+40:41 in-cluster cache is like writing back to
+40:43 the
+40:44 block storage the object storage. So,
+40:46 you have this like nice global tiered
+40:48 architecture where you're actually like
+40:50 caching things at the block level and
+40:52 finally inside the micro-VM and get a
+40:54 very performant
+40:55 like file system inside.
+40:59 Yeah, so that's the persistence part of
+41:02 the presentation.
+41:03 And so, the one takeaway I want you guys
+41:06 to think about is I think storage is the
+41:07 next unlock here. As you're working on
+41:09 sandboxes, think of what what all you
+41:11 can snapshot and restore fast to give
+41:14 like this new paradigm to harnesses so
+41:16 they can recover from failures and
+41:18 explore do Monte Carlo like searches.
+41:21 So, we've discussed running things on
+41:23 one node. And of course, if our one node
+41:25 dies, we are done. So, we want to be
+41:27 able to run across many many nodes
+41:29 across the world. So, I'm not going to
+41:30 mention about Kubernetes or other like
+41:32 acquisition things. This is a first
+41:34 principles talk. So, we'll lightly hint
+41:35 about the challenges here.
+41:39 So,
+41:40 ideally, we want multiple machines to
+41:42 support the runtime we discussed. So, we
+41:44 can group nodes into clusters and spread
+41:46 the clusters across the regions.
+41:49 Our top-level control plane chooses a
+41:51 cluster using region load and other
+41:53 factors. And it's not very different
+41:54 from the orchestrators you're familiar
+41:56 with.
+41:57 Um these like it ideally chooses a
+42:00 cluster close to your chat GPT cluster
+42:02 so you can like have fast like access to
+42:05 the harness.
+42:06 Inside the cluster, there's a scheduler
+42:08 also. And the scheduler tells you which
+42:09 node to pick based on the load and other
+42:11 factors, right? So, if nodes are dying
+42:14 or failing, it won't choose that. It
+42:15 will intelligently like route the
+42:17 sandbox to the thing. And again, low
+42:19 latency and reliability remain very,
+42:21 very key North Stars for this
+42:23 architecture.
+42:26 And so, here like we can use some micro
+42:27 VM features to support low latency
+42:29 creation ideas. So, a lot of systems
+42:32 cheat for low latency. They pre They
+42:34 pre-warm like sandboxes and they pick
+42:37 one, which is great. Another way to do
+42:39 this is you can actually take a memory
+42:41 snapshot of a micro VM and just-in-time
+42:44 start it start it in milliseconds as the
+42:45 request comes. And so, you can leverage
+42:47 this like nice micro VM property that
+42:50 you can save the guest memory and start
+42:52 from that. And the third one is a hybrid
+42:54 solution. So, you can have a warm pool,
+42:57 but as it's growing, you can like grow
+42:58 it from the memory snapshot. So, you can
+43:01 get best of both worlds. Like, the
+43:03 trade-off for a warm pool is that you're
+43:05 you're consuming CPU and memory uh in
+43:08 idle state. Ideally, you don't want to
+43:09 do that, right? So, there's a trade-off
+43:11 between uh one and three and two,
+43:13 basically.
+43:15 And so, here is a way where we can use
+43:18 snapshot rich restore for better
+43:20 orchestration. So, remember we discussed
+43:22 that a snapshot can have a lineage of
+43:24 many, many layers. So, once you want to
+43:26 restore from a snapshot and you find out
+43:28 you have like, let's say, four layers
+43:30 that you want to pull down and that
+43:32 makes the lineage. You can actually like
+43:34 smartly route you to a node which has to
+43:37 download the least amount of stuff. So,
+43:39 in this diagram, you can see node A has
+43:41 some layers, node C has some layers, but
+43:43 node B has all the layers that you need.
+43:46 So, the scheduler then routes you and it
+43:47 it gives it the highest score and routes
+43:50 it because it has all the snapshot
+43:51 layers. So, you can use like snapshot
+43:53 with orchestration to just have faster
+43:56 like uh uh
+43:57 creates and even just more reliable uh
+44:00 uh
+44:00 like orchestration.
+44:03 Yeah, this is the talk and I hopefully
+44:05 it gives you some design intuition
+44:06 around like sandboxes, why they're
+44:08 important, what's the next unlock, and I
+44:11 want to see more of you guys using it in
+44:13 a secure way. Thank you.

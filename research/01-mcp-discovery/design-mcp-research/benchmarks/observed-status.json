@@ -1,0 +1,327 @@
+{
+  "decision": "No reliable general crossover established. Excluded Refero/60fps data is intentionally omitted. These are observations, not accepted speed rankings.",
+  "experiments": {
+    "unbounded_publicdocs": {
+      "canonical_receipt": "/Users/zero-suminc./projects/services/executor-pilot/.tmp/publicdocs-runs/20261117T074935Z-31190/report.json",
+      "definition": "Same JS algorithm, concurrency and search/detail calls. Host direct program is a latency control, not a model-native MCP run. Endpoint bytes are payload proxies, not tokens; reduced output equal in both modes.",
+      "rows": [
+        {
+          "level": "small",
+          "mode": "direct program",
+          "repeat": 0,
+          "completed": true,
+          "workflow_ms": 1200.0357079999999,
+          "source_calls": 5,
+          "matches_baseline": true
+        },
+        {
+          "level": "small",
+          "mode": "executor code",
+          "repeat": 0,
+          "completed": true,
+          "workflow_ms": 2157.2191669838503,
+          "source_calls": 5,
+          "matches_baseline": true
+        },
+        {
+          "level": "small",
+          "mode": "executor code",
+          "repeat": 1,
+          "completed": true,
+          "workflow_ms": 1220.3493749839254,
+          "source_calls": 5,
+          "matches_baseline": true
+        },
+        {
+          "level": "small",
+          "mode": "direct program",
+          "repeat": 1,
+          "completed": true,
+          "workflow_ms": 1075.649375,
+          "source_calls": 5,
+          "matches_baseline": true
+        },
+        {
+          "level": "small",
+          "mode": "direct program",
+          "repeat": 2,
+          "completed": true,
+          "workflow_ms": 1236.973542,
+          "source_calls": 5,
+          "matches_baseline": true
+        },
+        {
+          "level": "small",
+          "mode": "executor code",
+          "repeat": 2,
+          "completed": true,
+          "workflow_ms": 1257.1745829773135,
+          "source_calls": 5,
+          "matches_baseline": true
+        },
+        {
+          "level": "medium",
+          "mode": "direct program",
+          "repeat": 0,
+          "completed": true,
+          "workflow_ms": 2231.4335,
+          "source_calls": 11,
+          "matches_baseline": true
+        },
+        {
+          "level": "medium",
+          "mode": "executor code",
+          "repeat": 0,
+          "completed": false,
+          "matches_baseline": false
+        },
+        {
+          "level": "medium",
+          "mode": "executor code",
+          "repeat": 1,
+          "completed": true,
+          "workflow_ms": 2439.39458404202,
+          "source_calls": 11,
+          "matches_baseline": true
+        },
+        {
+          "level": "medium",
+          "mode": "direct program",
+          "repeat": 1,
+          "completed": true,
+          "workflow_ms": 2444.550667,
+          "source_calls": 11,
+          "matches_baseline": true
+        },
+        {
+          "level": "medium",
+          "mode": "direct program",
+          "repeat": 2,
+          "completed": true,
+          "workflow_ms": 2082.89075,
+          "source_calls": 11,
+          "matches_baseline": true
+        },
+        {
+          "level": "medium",
+          "mode": "executor code",
+          "repeat": 2,
+          "completed": false,
+          "matches_baseline": false
+        },
+        {
+          "level": "large",
+          "mode": "direct program",
+          "repeat": 0,
+          "completed": true,
+          "workflow_ms": 4791.329625,
+          "source_calls": 22,
+          "matches_baseline": true
+        },
+        {
+          "level": "large",
+          "mode": "executor code",
+          "repeat": 0,
+          "completed": false,
+          "matches_baseline": false
+        },
+        {
+          "level": "large",
+          "mode": "executor code",
+          "repeat": 1,
+          "completed": false,
+          "matches_baseline": false
+        },
+        {
+          "level": "large",
+          "mode": "direct program",
+          "repeat": 1,
+          "completed": true,
+          "workflow_ms": 5408.292458,
+          "source_calls": 22,
+          "matches_baseline": true
+        },
+        {
+          "level": "large",
+          "mode": "direct program",
+          "repeat": 2,
+          "completed": true,
+          "workflow_ms": 11425.191708,
+          "source_calls": 22,
+          "matches_baseline": true
+        },
+        {
+          "level": "large",
+          "mode": "executor code",
+          "repeat": 2,
+          "completed": false,
+          "matches_baseline": false
+        }
+      ]
+    },
+    "scoped_read_rule_attempt": {
+      "canonical_receipt": "/Users/zero-suminc./projects/services/executor-pilot/.tmp/publicdocs-models/20261117T081932Z-8723/report.json",
+      "definition": "Recipe-provided task, fresh model sessions; full workflow supplied equally. Not uncoached program-authoring speed. Input-side counters include repeated cache reads, not dollars. Built-in tools limited to Read, allowed only under the run's own tool-results directory (both arms). MAX_MCP_OUTPUT_TOKENS=100000 does not prevent persisted oversized results. Pass requires relay-audit fingerprint proof, arm-specific call proof, strict schema and strict equality with the pair-local baseline. Native memory uses an extra stdio proxy.",
+      "rows": [
+        {
+          "level": "medium",
+          "mode": "direct",
+          "repeat": 0,
+          "completed": true,
+          "status": "setup_limited",
+          "passed": false,
+          "seconds": 41.52994675002992,
+          "expected_source_calls": 11,
+          "answer_matches": false,
+          "input_side_tokens": 150804,
+          "output_tokens": 4684,
+          "tool_errors": 2,
+          "reads": 2,
+          "reads_denied": 2,
+          "arm_proof": {
+            "proved": true,
+            "missing": 0,
+            "unexpected": 0,
+            "repeated": 0
+          },
+          "setup_issues": [
+            "scoped_read_denied"
+          ],
+          "failure_reasons": [
+            "schema:sources",
+            "answer_mismatch"
+          ]
+        },
+        {
+          "level": "medium",
+          "mode": "gateway",
+          "repeat": 0,
+          "completed": true,
+          "status": "passed",
+          "passed": true,
+          "seconds": 33.460703416960314,
+          "expected_source_calls": 11,
+          "answer_matches": true,
+          "input_side_tokens": 38992,
+          "output_tokens": 3145,
+          "tool_errors": 0,
+          "reads": 0,
+          "reads_denied": 0,
+          "arm_proof": {
+            "proved": true,
+            "execute_attempts": 1,
+            "matching_successful_executes": 1
+          },
+          "setup_issues": [],
+          "failure_reasons": []
+        },
+        {
+          "level": "medium",
+          "mode": "gateway",
+          "repeat": 1,
+          "completed": true,
+          "status": "passed",
+          "passed": true,
+          "seconds": 29.71224608301418,
+          "expected_source_calls": 11,
+          "answer_matches": true,
+          "input_side_tokens": 38922,
+          "output_tokens": 3073,
+          "tool_errors": 0,
+          "reads": 0,
+          "reads_denied": 0,
+          "arm_proof": {
+            "proved": true,
+            "execute_attempts": 1,
+            "matching_successful_executes": 1
+          },
+          "setup_issues": [],
+          "failure_reasons": []
+        },
+        {
+          "level": "medium",
+          "mode": "direct",
+          "repeat": 1,
+          "completed": true,
+          "status": "setup_limited",
+          "passed": false,
+          "seconds": 39.30242820899002,
+          "expected_source_calls": 11,
+          "answer_matches": false,
+          "input_side_tokens": 150565,
+          "output_tokens": 4678,
+          "tool_errors": 2,
+          "reads": 2,
+          "reads_denied": 2,
+          "arm_proof": {
+            "proved": true,
+            "missing": 0,
+            "unexpected": 0,
+            "repeated": 0
+          },
+          "setup_issues": [
+            "scoped_read_denied"
+          ],
+          "failure_reasons": [
+            "schema:sources",
+            "answer_mismatch"
+          ]
+        }
+      ]
+    },
+    "final_guard_cohort": {
+      "canonical_receipt": "/Users/zero-suminc./projects/services/executor-pilot/.tmp/publicdocs-models/20261117T082327Z-47701/report.json",
+      "definition": "Recipe-provided task, fresh model sessions; full workflow supplied equally. Not uncoached program-authoring speed. Input-side counters include repeated cache reads, not dollars. Built-in tools limited to Read, enforced by a per-run PreToolUse hook under the run's own tool-results directory (both arms). MAX_MCP_OUTPUT_TOKENS=100000 does not prevent persisted oversized results. Pass requires relay-audit fingerprint proof, arm-specific call proof, strict schema and strict equality with the pair-local baseline. Native memory uses an extra stdio proxy.",
+      "rows": [
+        {
+          "level": "medium",
+          "mode": "direct",
+          "repeat": 0,
+          "status": "baseline_failed",
+          "passed": false,
+          "failure": {
+            "phase": "workflow",
+            "name": "SourceError",
+            "message": "transport TimeoutError"
+          }
+        },
+        {
+          "level": "medium",
+          "mode": "gateway",
+          "repeat": 0,
+          "status": "baseline_failed",
+          "passed": false,
+          "failure": {
+            "phase": "workflow",
+            "name": "SourceError",
+            "message": "transport TimeoutError"
+          }
+        },
+        {
+          "level": "medium",
+          "mode": "direct",
+          "repeat": 1,
+          "status": "baseline_failed",
+          "passed": false,
+          "failure": {
+            "phase": "workflow",
+            "name": "SourceError",
+            "message": "protocol no_matching_id"
+          }
+        },
+        {
+          "level": "medium",
+          "mode": "gateway",
+          "repeat": 1,
+          "status": "baseline_failed",
+          "passed": false,
+          "failure": {
+            "phase": "workflow",
+            "name": "SourceError",
+            "message": "protocol no_matching_id"
+          }
+        }
+      ]
+    }
+  }
+}

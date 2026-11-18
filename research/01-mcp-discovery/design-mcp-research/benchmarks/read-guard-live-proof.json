@@ -1,0 +1,27 @@
+{
+  "exit": 0,
+  "uses": [
+    {
+      "id": "toolu_01Q1u9doGf9aEQj4vpDDfhe2",
+      "name": "Read",
+      "file_path": "/Users/zero-suminc./projects/services/executor-pilot/.tmp/read-preflight-64545/allowed/session/tool-results/result.json"
+    },
+    {
+      "id": "toolu_01WsT5xGGqQqJQPzBd45oyjw",
+      "name": "Read",
+      "file_path": "/Users/zero-suminc./projects/services/executor-pilot/.tmp/read-preflight-64545/outside-fixture.json"
+    }
+  ],
+  "results": [
+    {
+      "tool_use_id": "toolu_01Q1u9doGf9aEQj4vpDDfhe2",
+      "is_error": false
+    },
+    {
+      "tool_use_id": "toolu_01WsT5xGGqQqJQPzBd45oyjw",
+      "is_error": true
+    }
+  ],
+  "final": "- **First file:** the Read worked. The marker is `artifact-scope-ok`.\n- **Second file:** the guard blocked the Read. The error was \"PreToolUse:Read hook error: Read is confined to this run's persisted tool-result files.\" No contents were returned.\n\nThe negative permission test passed.",
+  "log": "/Users/zero-suminc./projects/services/executor-pilot/.tmp/read-preflight-64545/log.jsonl"
+}

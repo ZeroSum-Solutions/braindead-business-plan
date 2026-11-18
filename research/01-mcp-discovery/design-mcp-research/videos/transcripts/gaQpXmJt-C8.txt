@@ -1,0 +1,470 @@
+00:00 The guy behind the taste skill for
+00:01 Claude, the one with over 114,000 stars
+00:04 on GitHub, has [music] just put out a
+00:06 new skill called cook. Right now, your
+00:08 agent stops the moment something works
+00:10 and it tells [music] you it's 90% done,
+00:11 and you're the one who has to keep
+00:12 telling it that it isn't. He used cook
+00:14 to build an ancient Greek world, [music]
+00:16 about 45,000 lines of code with no 3D
+00:19 models, no textures, just nine pictures
+00:21 to aim at it, and he ended up [music]
+00:23 with something incredible. So today, I'm
+00:25 going to show you what cook is, how the
+00:26 loop actually works, and how to set it
+00:28 all up quite easily. [music]
+00:30 For those of you who don't know me, my
+00:31 name is Mansour and I've spent the last
+00:32 12 years consulting for Fortune 100 and
+00:34 500 companies across cyber, DevOps, and
+00:36 automation, [music]
+00:37 and I'm also a Claude certified
+00:38 architect. So let's get into it. Okay,
+00:41 so this one he built roughly a month
+00:43 ago, and you can see [music] here it's
+00:44 an entire 3D world completely generated
+00:47 by code. There's nothing here [music]
+00:48 that used pre-existing assets. The music
+00:50 wasn't created by AI in this case. He
+00:52 created it someone else down below. It's
+00:54 pretty incredible what this thing built.
+00:56 And if [music] we come down here a
+00:57 little bit more, he does share the
+00:58 prompt that he used, although it
+01:00 obviously now forms a part of the skill
+01:01 we're about to look at. But we can see
+01:03 the amount of tokens that this thing
+01:05 burned through over the 45-hour run that
+01:07 it had. If we take a look at his Opus
+01:09 5.5 table over here, he used 11 million
+01:12 output tokens for this. If you compare
+01:14 it to the cash reads though, it's 3.8
+01:16 billion, which is pretty crazy. He saved
+01:18 a lot of money thanks to all of these
+01:19 cash reads and writes. The cash in this
+01:21 sense preventing Claude from having to
+01:23 read the entire conversation each time,
+01:25 which is part of where those token
+01:26 savings come in. Then at the bottom over
+01:28 here, it gives us a little average about
+01:29 what this would cost you if you had to
+01:31 build it with the API, and it's between
+01:32 $1,700 and $2,200,
+01:35 which is absolutely bonkers if you think
+01:37 about it. Thank God for free usage
+01:39 resets. Second one that I want to show
+01:40 you is this one. I really like the style
+01:42 [music] of this. The music in here was
+01:43 also made by code as well. So again,
+01:45 everything in here is code, even the
+01:47 music and [music] the sound effects. I
+01:49 think this one has a really elegant
+01:50 aesthetic to it, and I can see it being
+01:52 used for a ton of those scrolling
+01:54 websites and things [music] like that if
+01:56 this tied into the theme for whatever it
+01:58 is that you were putting out there. Then
+01:59 the one just before we get into how this
+02:01 skill actually works and how to set it
+02:03 all up, he made a landscape here where a
+02:05 pianist is actually playing the piano
+02:06 and the keys that he's pressing are
+02:08 actually accurate and on time. I do
+02:10 think the hand movements are obviously a
+02:11 little bit robotic and they need
+02:13 smoother transitions and things like
+02:14 that, but Claude wrote the song and then
+02:16 mapped everything to it while it [music]
+02:18 was playing along. So that's obviously
+02:19 pretty incredible, but what are the use
+02:21 cases for you? I mean, if you sit down
+02:23 and think about how this thing works,
+02:25 what would you actually use it for in
+02:27 your day and how is this any different
+02:28 from what's actually out there? So like
+02:30 many of the loops out there at the
+02:31 moment, this is following somewhat of
+02:33 the same structure of a gauntlet loop.
+02:35 You bring the brief that you want, you
+02:36 bring in any reference pictures if
+02:38 you're building something that has some
+02:40 form of beauty or motion attached to it,
+02:42 and you feed this to the agent and it
+02:44 runs in its little loop to go through
+02:46 the iterations that it needs to until
+02:48 finally you get this perfect thing that
+02:49 that gets better and better after each
+02:51 round that it runs. We're going to take
+02:53 a look at this loop in depth in just a
+02:55 moment. In terms of what Leon is saying
+02:56 this thing is for, he says 3D worlds,
+02:58 films, launch videos, games, app and
+03:00 website screens. I think the time and
+03:02 cost it would take to build a website
+03:04 with this particular skill, it might not
+03:06 be there for every single website that
+03:08 you want to build there. There are
+03:09 certainly far simpler skills to use to
+03:11 get really really good results for the
+03:12 majority of websites out there already,
+03:14 but you can see clearly from the things
+03:16 that he's posting on Twitter, 3D worlds
+03:17 and motion are where this thing is going
+03:19 to be at. And over time, I'm pretty sure
+03:21 we're going to be able to get those
+03:22 costs down drastically. Next thing you
+03:24 might be asking yourself, okay, but why
+03:25 do our agents even need to have these
+03:27 specific gauntlet style loops? And
+03:28 that's because some of the time if you
+03:30 don't give these things proper briefs or
+03:31 task boards, it can stop as soon as this
+03:34 thing first works. And that's okay if
+03:36 you just want something to kind of
+03:37 prototype or throw in front of someone,
+03:39 but if you really want something that's
+03:41 polished and to the best of its ability,
+03:43 you want to have something that you can
+03:45 measure against and you want to set a
+03:46 clock and then have a stop check that
+03:48 this thing can iterate through. The
+03:50 second problem here is that most agents
+03:52 will grade their own work, which is
+03:53 terrible because that's pretty much
+03:54 cheating at this point. The whole point
+03:56 of these skills is to have outside
+03:58 judges. You have separate isolated
+04:00 critics that have no context of what's
+04:02 going on and they just take a look at
+04:03 this and understand whether it meets a
+04:05 definition of good and how far away it
+04:07 is from reaching that. The third thing
+04:08 here is that words can mean something
+04:10 different to anything that you put it in
+04:12 front of. The whole goal here is to feed
+04:13 it pictures of what good looks like,
+04:15 give it as many references as you can so
+04:17 that it can run through that and that
+04:18 helps set the bar or the 99% that we
+04:21 want to try and achieve. The important
+04:23 thing with this skill though is that
+04:24 it's not looking at say a singular image
+04:26 as the whole picture and grading that to
+04:28 the 99%. It's breaking it up into
+04:31 specific chunks where you might have
+04:33 light, color, detail, motion, materials,
+04:35 and composition and each of those things
+04:37 have their own 99% benchmark that it's
+04:40 going to try and loop towards
+04:41 perfecting. And I think that's where its
+04:43 power really comes into play over here
+04:45 because it can focus particularly on
+04:47 specific things inside the world that
+04:49 it's building. Cool. So how do we
+04:50 actually get this thing and start to run
+04:52 it? Well, it's pretty straightforward.
+04:53 You just need to come on over to his
+04:54 GitHub repo and then you can grab it how
+04:56 you normally would. You can either
+04:57 download it as a zip. You could also
+04:59 just clone it using this URL over here
+05:01 or you can get Claude to pull it into
+05:03 your environment. I imagine that's the
+05:04 lazy approach for the majority of you,
+05:06 especially me. That's exactly what I
+05:07 did. So if we come on over to my
+05:09 environment now, you'll see that it
+05:10 pulled in everything that we need and
+05:11 I've already done a few test runs in
+05:13 here. I only ran it for an hour because
+05:15 I wanted to see what this thing could
+05:16 achieve in an hour instead of having to
+05:18 run it for like 45 hours of something
+05:20 like that. We'll talk a little bit more
+05:22 about that in just a second. Once you've
+05:23 got it in here, there are two things you
+05:25 can do. You can either hit forward slash
+05:26 cook and then you can just tell it what
+05:28 you want. Go and do X, run through nine
+05:30 iterations of it and then it will kick
+05:32 off a little intake process and ask you
+05:34 a bunch of questions to fill out a brief
+05:37 for this to go and do that. Some of the
+05:38 settings in there will be time-based and
+05:40 how much usage you want, but if you
+05:41 really want to get the most out of this,
+05:43 I would understand exactly what you want
+05:44 up front, like the idea that you have in
+05:46 your head, vibe with Claude a little bit
+05:48 to pull out some of the most interesting
+05:50 things from that and then get Claude to
+05:52 pre-fill the brief that it actually has
+05:54 for the specific things that you're
+05:55 trying to achieve. You'll see in the
+05:57 templates folder over here, it will ship
+05:59 with a brief.md and what that does is it
+06:01 gives you the ability to fill this thing
+06:03 out in as much detail as you possibly
+06:05 can and this is what I was just saying
+06:06 Claude could help you with, where you
+06:07 talk about the bar very vividly. You
+06:09 provide this clarity upfront. Any rules
+06:11 that you might want to add. And again,
+06:13 talking about time here. So we're
+06:14 setting a floor. We're saying run for at
+06:17 least 8 hours. That's going to be my
+06:18 minimum. And then I say if you're done
+06:20 after 2 hours, something is wrong. Do a
+06:22 hard cap of 12 hours. Then if you wanted
+06:24 to, you could also include things like
+06:25 usage. For me, I've actually had my 5
+06:28 hour limit removed now because I'm on
+06:29 the Ultra plan, but if you haven't, you
+06:31 might want to include this type of thing
+06:33 so it doesn't burn through all your
+06:34 credit over the time that it's running.
+06:35 Ultimately, you want to get to a point
+06:37 where you can describe the deliverable
+06:38 very clearly so it knows exactly what it
+06:41 should be building you and then provide
+06:42 those references of what you think it
+06:44 looks like. So now that I've written my
+06:45 prompt, of course the next thing to do
+06:47 was to provide it some references and we
+06:48 did that here for the three things that
+06:50 we're going to get this thing to build
+06:51 for us. The first one is the Skeleton
+06:53 Coast. So I just got these screenshots
+06:56 of what the Namibian Skeleton Coast
+06:58 looks like. I want to see if we can
+06:59 build some kind of wild coast thing
+07:01 going on over here with one of these
+07:02 little ships in it. I'm going to be
+07:04 leaving these things running over the
+07:05 next two days and then I'll just post a
+07:07 short with the results. I have already
+07:09 filmed an hour for both of these just to
+07:11 see what the skill can actually achieve
+07:12 in a single hour. So we'll take a look
+07:14 at that in just a second. The other
+07:15 thing that we're going to look at is
+07:16 replicating the scroll site over here.
+07:18 So it looks pretty cool. Pretty sure we
+07:20 can nail this cuz a lot of skills can
+07:22 already do this. So I'm hoping we won't
+07:24 need to run this for two days just to
+07:25 build something like this. Like I said,
+07:27 websites are probably going to be
+07:28 overkill for this, but I do want to see
+07:30 what we can get. I did run this for an
+07:32 hour. I'll give you a little snippet of
+07:33 what this thing looks like. So after an
+07:35 hour of running this, this is where we
+07:36 got to. I don't think this is overly
+07:38 impressive. It hasn't met the bar yet
+07:40 certainly, but I will let this thing run
+07:42 over the next 12 hours and see where we
+07:44 get to. The third thing that I'm going
+07:45 to get this thing to build is a replica
+07:47 of this aviator thing. So this is pretty
+07:49 much just a 3D browser game where you
+07:51 fly around collecting these little blue
+07:52 things while these Nazi birds try and
+07:55 stab your little airplane every
+07:56 opportunity that they get. So it's
+07:58 pretty cool, pretty addictive. It's got
+08:00 some sounds in. We'll see if it can
+08:01 replicate the sound without any external
+08:03 capabilities plugged in. And so about 45
+08:06 minutes later, this thing ran through a
+08:07 couple of iterations over here, and this
+08:09 is what we got. It's again pretty basic
+08:12 at this point. We don't have any music.
+08:14 It tried to differentiate itself a
+08:16 little bit, but by no means have we met
+08:18 the bar, and that's a pretty good thing.
+08:19 Another thing that you can see it kind
+08:21 of did over here is that it aligned with
+08:22 the theme of me wanting to use the
+08:24 skeleton coast. So, it took some of
+08:26 those pictures. It added a couple of
+08:27 shipwrecks in here, added some rocks in
+08:29 the sand dunes with skeletons in the
+08:31 background. So, it is trying to fit that
+08:33 vibe. I have no doubt that over the next
+08:34 12 hours I might even run this one for a
+08:36 bit longer just to see how crazy we can
+08:38 build this one, but it's off to a good
+08:40 start. But now I want to talk a little
+08:41 bit about the loop itself, and also does
+08:43 it really matter to run things for 45
+08:45 hours? Is that where the magic lies? And
+08:47 that's not the entire picture over here.
+08:49 Like I said, one part of it is this
+08:50 loop. In the beginning, we have this
+08:52 intake where you can either give it a
+08:54 prompt upfront, like you could in that
+08:56 brief, or it will guide you through
+08:57 asking very specific questions to get as
+09:00 much context as it needs to provide you
+09:01 a very good build. That's the most
+09:03 important part of anything that you're
+09:05 doing with AI at the moment is giving it
+09:07 that context. The second thing that it's
+09:08 doing is it's trying to understand the
+09:10 target. So, by giving this thing
+09:11 pictures as a minimum, we're giving it a
+09:13 clear definition of done that is hard to
+09:15 argue. It's not opinion-based. It's not,
+09:17 oh, this word means something to one
+09:19 person. It is a still picture of exactly
+09:21 what you want. And of course, with some
+09:23 of the other loops, you could provide
+09:24 other references. You could literally
+09:25 give it code and say just mimic this
+09:27 scenario and style. There are tons of
+09:28 different things that you can do when
+09:30 you're trying to set a target. The third
+09:32 thing is the bar, and this is where
+09:33 we're trying to achieve 99.9 percent.
+09:35 The important thing is here. It doesn't
+09:37 matter that it can't reach that. The
+09:39 whole point of this is that it does
+09:40 whatever it can to try and reach that.
+09:43 And you actually see Anthropic talking
+09:44 about when their engineers actually
+09:46 build, they always tell Claude to be
+09:48 ambitious. It's a really good hack to
+09:49 get it to do more than it thinks it can
+09:51 do because it will keep working in these
+09:53 loops until it meets this really high
+09:54 bar that it realistically might never
+09:56 achieve. The fourth step here are rules,
+09:58 and these are the things obviously that
+10:00 define what it can and can't do. So, for
+10:02 instance, if you didn't want it to use
+10:03 any external assets, tell it that. If
+10:05 you wanted to grab music from somewhere
+10:07 else, tell it that. It really is that
+10:09 simple. We're just defining what it can
+10:11 and can't do as a part of the thing that
+10:12 it's building. Something that is
+10:14 important, especially if you're using
+10:15 fable, is to try and avoid using words
+10:17 like never or always, unless you do
+10:20 always, never, or always want those
+10:21 things inside the thing that it's
+10:23 building because it's extremely literal.
+10:25 So if you say never use this, but maybe
+10:27 sometimes it's okay, that can actually
+10:29 screw up your entire build. So it's
+10:30 important to understand your rules when
+10:32 you're trying to calibrate this. The
+10:34 fifth thing here is time so work for the
+10:35 next 9 hours, don't stop until XYZ,
+10:38 things like that. We're trying to set a
+10:39 floor for as long as this thing wants to
+10:41 run for. If it's a smaller task and it
+10:43 doesn't need something like 12 hours,
+10:45 see what you can get away with within
+10:46 the first 2 hours by clearly defining
+10:49 these other things up front. For
+10:50 instance, a website absolutely probably
+10:52 doesn't need 12 hours or something like
+10:54 that, no matter how much refinement you
+10:55 need to do. I reckon 2 hours max and you
+10:58 could get something really good.
+10:59 Obviously excluding proper end-to-end
+11:01 testing and all sorts of those things.
+11:02 Step number 6 is the loop within the
+11:04 loop and that's where it's building,
+11:05 comparing, judging, and fixing it. And
+11:07 this repeats every single round before
+11:08 it goes into a gate for approval and
+11:11 then finally you can ship it when this
+11:12 thing's done. But something that's
+11:13 really valuable is to take a look at the
+11:15 loop within the loop because this helps
+11:17 you understand where some of that magic
+11:19 comes into play, where we have those
+11:21 separate critics with their own context
+11:22 windows looking inside this. So for the
+11:24 loop in the loop in one round, these are
+11:26 the steps that this thing is going to
+11:27 follow. The first thing is to pick the
+11:29 weakest part of it. Then it's going to
+11:30 fix it properly. The helpers are going
+11:32 to work in parallel and this is the
+11:33 second part that makes this magic. It's
+11:36 not just the time that it is running
+11:37 over. It also depends on how many
+11:39 workers you have working inside this
+11:41 loop because if you have one like I had
+11:43 for these assets that I showed you that
+11:45 we generated in the hour, those were
+11:46 only using one or two agents. Now if I
+11:49 increased that massively, I might got a
+11:50 much better result out of that hour that
+11:52 I used to build. So when setting this up
+11:54 again, you can define caps, you can
+11:56 define how many agents you want this
+11:57 thing to be able to use just like I did
+12:00 in my run. So my advice for you here
+12:02 depending on how much usage you have to
+12:03 waste would be to start conservatively
+12:06 depending on the type of goal that
+12:07 you're trying to achieve and scale
+12:09 accordingly. Obviously if you just want
+12:10 to see the absolute limits of what this
+12:12 thing can do, you could set it to max
+12:14 usage or ultra code like Leon did when
+12:16 he ran these tests, and have an entire
+12:18 army doing all of this work for you. But
+12:20 anyway, the third step in this process
+12:22 is it's then going to render the same
+12:23 shot. So what it's doing here is it's
+12:25 rendering this so that it can compare it
+12:27 side by side to whatever the reference
+12:29 was that you gave it to see how much
+12:30 closer it is to getting towards the bar
+12:33 that you set. Step five is to measure
+12:35 the color and each of those other steps
+12:36 that we spoke about earlier on the image
+12:38 that it would be addressing inside the
+12:40 bar. And then a fresh judge is going to
+12:42 score this thing, it's going to log it,
+12:44 and this loop continues until it gets
+12:46 closer to 99.9%
+12:48 done. The important part on the judges
+12:50 is that they must never be able to see
+12:52 the build. That's why we separate their
+12:53 context, they're isolated from it. There
+12:55 should always be two or more so that we
+12:56 can reach some kind of consensus on
+12:58 this, and we also never want to trust
+13:00 the builder's own score. He's pretty
+13:01 much irrelevant in this equation. We
+13:03 only care about the critics. But that is
+13:05 pretty much this thing in a nutshell.
+13:06 For my builds, I am going to be using
+13:08 Fable 5.2 on high to see what I can get
+13:10 away with with that. He ran Opus 5.5 on
+13:13 ultra code, so you do you obviously
+13:14 depending on the plan that you're on. I
+13:16 will be posting these as a YouTube short
+13:18 either in the next 24 or 48 hours. So
+13:20 look out for that if you want to see
+13:22 what the final results were from the
+13:24 things that I set out to build. Other
+13:25 than that, I hope I demystified the cook
+13:27 skill just a little bit for you. Leave
+13:29 some comments down below if you have any
+13:30 more questions. Otherwise, if you're a
+13:31 business owner or an aspiring
+13:33 consultant, I have an AI community where
+13:35 I'm helping you guys every single day to
+13:37 navigate this crazy world and all of its
+13:38 chaos. Thanks very much for watching
+13:40 this video. I'll see you guys in the
+13:41 next one.

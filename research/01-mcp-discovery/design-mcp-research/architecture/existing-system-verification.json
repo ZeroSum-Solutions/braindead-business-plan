@@ -1,0 +1,30 @@
+{
+  "inspection_date_local": "2026-11-16",
+  "repos": [
+    {
+      "path": "/Users/zero-suminc./projects/tools/zs-design",
+      "head": "f0b14f6ad2446dd44ae1747737b71b1978fa449d",
+      "working_tree_before": "clean",
+      "working_tree_after": "clean"
+    },
+    {
+      "path": "/Users/zero-suminc./projects/tools/zs-mcp-gateway",
+      "head": "1b17a49b5bbba2ca66e16e36759b2f1817d96312",
+      "working_tree": "clean"
+    }
+  ],
+  "test_observation": {
+    "command": "mise exec -- node --test test/mcp.test.ts test/surfaces.test.ts test/adapters.test.ts test/ranking.test.ts",
+    "cwd": "/Users/zero-suminc./projects/tools/zs-design",
+    "exit_code": 0,
+    "tests": 91,
+    "passed": 91,
+    "failed": 0,
+    "skipped": 0,
+    "duration_ms": 1364.194375,
+    "scope": "offline fakes and recorded payloads; not live provider or image-quality validation"
+  },
+  "live_calls": 0,
+  "credential_reads": 0,
+  "existing_repo_edits": 0
+}

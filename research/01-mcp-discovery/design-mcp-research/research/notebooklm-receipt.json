@@ -1,0 +1,119 @@
+{
+  "notebook_id": "70906bc2-cea8-4e7c-bff7-5f3a99c60061",
+  "profile": "devszerosum",
+  "source_id": "7c8e696b-b622-4e4f-94b3-28d25188a118",
+  "wait": {
+    "source_id": "7c8e696b-b622-4e4f-94b3-28d25188a118",
+    "title": "Domain MCPs: design, business and marketing \u2014 authoritative synthesis",
+    "status": "ready",
+    "status_code": 2
+  },
+  "smoke": {
+    "answer": "### What the Three Domain MCPs Should Own\n\nRather than exposing a raw collection of provider tools, domain MCPs should own **domain contracts, task-specific inputs, bounded evidence, permissions, and failure states** [1, 2]:\n\n* **Design MCP:** Owns design evidence and constraints [1]. Specifically, it manages provenance-linked reference handles, actual visual tokens and component mappings, asset versions, and rendered verification/evaluation receipts [3, 4].\n* **Business MCP:** Owns authoritative records, exceptions, and approvals [1]. It manages tenant and account bindings, exact reporting bounds, currency-separated metrics, source timestamps, reconciliation status, and action ledgers [3, 4].\n* **Marketing MCP:** Owns briefs, audiences, campaign readiness, and results [1]. It manages versioned campaign briefs, audience consent and suppression states, content/assets, budget boundaries, and approval state tied to exact drafts [3, 4].\n\n---\n\n### Is Universal Superiority Over Zapier or Composio Established?\n\n**No.** The source explicitly notes that **no comparison or benchmark establishes universal speed, price, or quality superiority over Zapier or Composio** [5, 6]. Instead, connection platforms like Zapier and Composio operate at a different layer (handling account authorization, credential management, and app integrations) [2, 7]. The primary justification for building custom domain MCPs is to govern the **domain contracts, source-of-truth rules, evidence packets, and action policies** rather than performance gains [5, 6, 8].\n\n***\n\nWould you like to examine the proposed tool contracts (such as `research_brief` or `operating_brief`) in more detail?",
+    "conversation_id": "96360048-8b39-4068-a538-e4438e1fa612",
+    "turn_number": 1,
+    "is_follow_up": true,
+    "references": [
+      {
+        "source_id": "7c8e696b-b622-4e4f-94b3-28d25188a118",
+        "citation_number": 1,
+        "cited_text": "Build curated domain interfaces over the systems you already own. Use Executor, Zapier or Composio selectively behind or above those interfaces. Your design MCP should understand design evidence and constraints. Your business MCP should understand authoritative records, exceptions and approvals. Your marketing MCP should understand briefs, audiences, campaign readiness and results. A single endpoint containing a large pile of provider tools does not supply those contracts.",
+        "start_char": 574,
+        "end_char": 1051,
+        "chunk_id": "9ff7e305-feea-424b-9c2d-298d382a6380",
+        "passage_id": null,
+        "answer_start_char": 574,
+        "answer_end_char": 1406,
+        "score": 1.0
+      },
+      {
+        "source_id": "7c8e696b-b622-4e4f-94b3-28d25188a118",
+        "citation_number": 2,
+        "cited_text": "Different layers, with real overlap",
+        "start_char": 1406,
+        "end_char": 1441,
+        "chunk_id": "420445ab-f517-45dd-99fc-b33d0b0e28fc",
+        "passage_id": null,
+        "answer_start_char": 1406,
+        "answer_end_char": 2606,
+        "score": 0.7966101694915254
+      },
+      {
+        "source_id": "7c8e696b-b622-4e4f-94b3-28d25188a118",
+        "citation_number": 3,
+        "cited_text": "The three domain interfaces",
+        "start_char": 3789,
+        "end_char": 3816,
+        "chunk_id": "156df15b-3e42-439d-9b41-2d5d081c3d40",
+        "passage_id": null,
+        "answer_start_char": 3789,
+        "answer_end_char": 4932,
+        "score": 0.9322033898305084
+      },
+      {
+        "source_id": "7c8e696b-b622-4e4f-94b3-28d25188a118",
+        "citation_number": 4,
+        "cited_text": "How the domain MCPs can fit",
+        "start_char": 19692,
+        "end_char": 19719,
+        "chunk_id": "7d38fd8d-a552-447c-bd9e-8091f6449e9d",
+        "passage_id": null,
+        "answer_start_char": 19692,
+        "answer_end_char": 20582,
+        "score": 0.8983050847457628
+      },
+      {
+        "source_id": "7c8e696b-b622-4e4f-94b3-28d25188a118",
+        "citation_number": 5,
+        "cited_text": "My recommendation: keep the domain contracts portable. Use one suitable connection/execution backend per need, and avoid chaining every platform merely because each can connect to the others. Existing working direct integrations are the default starting point. A new managed platform is justified by a measured reduction in connection/operations work. No comparison here establishes that custom domain MCPs are faster, cheaper or higher quality than Zapier or Composio; the reason to own them is the domain contract, evidence and action rules.",
+        "start_char": 3246,
+        "end_char": 3789,
+        "chunk_id": "c0626040-e28c-4401-a2bf-90814c83c4a1",
+        "passage_id": null,
+        "answer_start_char": 3246,
+        "answer_end_char": 3789,
+        "score": 0.9491525423728814
+      },
+      {
+        "source_id": "7c8e696b-b622-4e4f-94b3-28d25188a118",
+        "citation_number": 6,
+        "cited_text": "Practical recommendation",
+        "start_char": 21840,
+        "end_char": 21864,
+        "chunk_id": "8b7634fa-6f8e-4879-af3f-2f92f8e433dd",
+        "passage_id": null,
+        "answer_start_char": 21840,
+        "answer_end_char": 22763,
+        "score": 0.9152542372881356
+      },
+      {
+        "source_id": "7c8e696b-b622-4e4f-94b3-28d25188a118",
+        "citation_number": 7,
+        "cited_text": "They solve different layers, with growing overlap. A design MCP, business-agent MCP and marketing MCP would provide your domain objects, rules, evidence and useful outputs. Zapier and Composio can supply connections, authentication and app actions underneath them. Executor can supply a shared app/runtime layer and programmatic tool composition. None automatically gives you the right domain contracts. It is also no longer accurate to say that only Executor has discovery, code execution or approvals.",
+        "start_char": 13746,
+        "end_char": 14249,
+        "chunk_id": "7a04e248-013f-4185-a730-b408c4492c1b",
+        "passage_id": null,
+        "answer_start_char": 13746,
+        "answer_end_char": 14249,
+        "score": 0.9661016949152542
+      },
+      {
+        "source_id": "7c8e696b-b622-4e4f-94b3-28d25188a118",
+        "citation_number": 8,
+        "cited_text": "What the products actually provide",
+        "start_char": 14249,
+        "end_char": 14283,
+        "chunk_id": "8072ca8f-818c-473f-b7c4-589173f12f99",
+        "passage_id": null,
+        "answer_start_char": 14249,
+        "answer_end_char": 15695,
+        "score": 0.7288135593220338
+      }
+    ]
+  },
+  "second_brain_capsule_id": "4cd34379-0bdc-4041-878d-5cf489753531",
+  "second_brain_capsule_status": "ready",
+  "second_brain_chat_limit": "Prior all-source ask failed at 50 MiB response limit; conversation was not reset or deleted. Dedicated notebook source-scoped ask passed and cites the authoritative source.",
+  "snapshot_note": "The ingested research source is research/05-domain-mcp-research-pack.md. Final local verification receipts and the last runtime-compatibility note may postdate that snapshot."
+}

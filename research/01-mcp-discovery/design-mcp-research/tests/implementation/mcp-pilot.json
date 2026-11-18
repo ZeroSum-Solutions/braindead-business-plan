@@ -1,0 +1,1 @@
+{"mcpServers":{"executor_pilot":{"command":"/usr/bin/python3","args":["/Users/zero-suminc./projects/services/executor-pilot/execution/serve_mcp.py"]}}}

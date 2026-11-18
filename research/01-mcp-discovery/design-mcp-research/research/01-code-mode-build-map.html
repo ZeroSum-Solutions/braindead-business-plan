@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP Code Mode: companies, architecture, and build map</title>
+<meta name="description" content="Research report: MCP Code Mode companies, architecture layers and a practical build map.">
+<meta name="design-source" content="ClickUp style via Refero Styles (styles.refero.design/style/efcb73cb-b84a-4ae7-9a2b-e1116f79f130), approved reference adapted to a research report; diagrams follow diagram-design architecture conventions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --white:#ffffff; --onyx:#090c1d; --ink:#202020; --muted:#3f4458; --soft:#5b6074;
+    --plaster:#e9ebf0; --bone:#dfe2ea; --violet:#6647f0; --violet-ink:#4a2ee0; --violet-tint:#efeaff;
+    --grad:linear-gradient(83deg,#40ddff -5%,#7612fa 51%,#fa18e3 125%);
+    --conic:conic-gradient(from var(--a,90deg), rgb(125,91,231) 19%, rgb(188,63,218) 28%, rgb(250,36,206) 37%, rgb(251,73,165) 45%, rgb(252,109,123) 52%, rgb(253,154,70) 58%, rgb(163,160,224) 80%, rgb(79,185,250) 95%, rgb(0,145,255) 100%);
+    --f:'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --mono:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --r-pill:9999px; --r-card:12px; --maxw:1120px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+  body{margin:0;background:var(--white);color:var(--ink);font-family:var(--f);font-size:17px;line-height:1.65;
+    font-feature-settings:"ss01";-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+  a{color:var(--violet-ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  a:hover{color:var(--onyx);text-decoration-thickness:2px}
+  a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius:6px}
+  .skip{position:absolute;left:-9999px;top:8px;background:var(--onyx);color:#fff;padding:8px 16px;border-radius:var(--r-pill);z-index:20}
+  .skip:focus{left:16px}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px}
+
+  /* nav */
+  .nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.9);backdrop-filter:saturate(180%) blur(12px);
+    -webkit-backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--bone)}
+  .nav-in{display:flex;align-items:center;gap:16px;height:64px;max-width:var(--maxw);margin:0 auto;padding:0 32px}
+  .brand{display:flex;align-items:center;gap:10px;flex:0 0 auto;color:var(--onyx);text-decoration:none;font-weight:700;font-size:15px;letter-spacing:-.02em}
+  .brandmark{display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:var(--r-pill);background:var(--violet);color:#fff;font-weight:800;font-size:13px;letter-spacing:-.01em}
+  .navlinks{display:flex;gap:2px;margin-left:auto;overflow-x:auto;min-width:0;scrollbar-width:none}
+  .navlinks::-webkit-scrollbar{display:none}
+  .navlinks a{flex:0 0 auto;font-size:13.5px;font-weight:600;color:#2a2a2a;padding:6px 12px;border-radius:var(--r-pill);text-decoration:none;white-space:nowrap}
+  .navlinks a:hover{background:rgba(9,12,29,.05);color:var(--onyx)}
+
+  /* hero */
+  .hero{padding:72px 0 56px;background:var(--white)}
+  .kicker{display:inline-flex;align-items:center;gap:8px;background:var(--violet-tint);border:1px solid rgba(102,71,240,.22);
+    color:var(--violet-ink);padding:6px 14px;border-radius:var(--r-pill);font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .kicker .dot{width:6px;height:6px;border-radius:var(--r-pill);background:var(--violet)}
+  h1{margin:20px 0 0;font-family:var(--f);font-weight:800;color:var(--onyx);font-size:clamp(38px,6vw,72px);line-height:1.02;letter-spacing:-.04em;max-width:18ch}
+  .hero-rule{height:6px;width:min(320px,60%);border-radius:var(--r-pill);background:var(--grad);margin:28px 0 24px}
+  .hero .prose > p:first-child{font-size:15px;color:var(--soft);font-weight:600}
+  .toc{margin-top:32px;display:flex;flex-wrap:wrap;gap:8px}
+  .toc a{display:inline-flex;align-items:center;padding:8px 16px;border-radius:var(--r-pill);border:1px solid var(--bone);background:#fff;
+    color:var(--onyx);font-size:14px;font-weight:600;text-decoration:none;letter-spacing:-.01em}
+  .toc a:hover{border-color:var(--violet);color:var(--violet-ink)}
+
+  /* sections */
+  section{padding:72px 0}
+  section.band{background:var(--plaster)}
+  section.plain{background:var(--white)}
+  .prose{max-width:var(--maxw)}
+  .prose > p,.prose > ul,.prose > ol{max-width:76ch}
+  h2{margin:0 0 24px;font-weight:800;color:var(--onyx);font-size:clamp(28px,3.6vw,44px);line-height:1.08;letter-spacing:-.035em;max-width:24ch}
+  h3{margin:48px 0 14px;font-weight:700;color:var(--onyx);font-size:22px;line-height:1.25;letter-spacing:-.02em}
+  p{margin:0 0 16px}
+  strong{color:var(--onyx);font-weight:700}
+  ul{padding-left:22px;margin:0 0 20px}
+  li{margin:0 0 10px}
+  li::marker{color:var(--violet)}
+  code{font-family:var(--mono);font-size:.86em;background:rgba(102,71,240,.08);color:#2b1aa8;padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+  pre{margin:0 0 24px;background:var(--onyx);color:#e9ebf0;border-radius:var(--r-card);padding:20px 24px;overflow-x:auto;
+    font-size:13.5px;line-height:1.6;max-width:100%}
+  pre code{background:none;color:inherit;padding:0;font-size:inherit;overflow-wrap:normal;white-space:pre}
+
+  /* callouts */
+  .callout{position:relative;background:#fff;border-radius:var(--r-card);padding:20px 24px;border:1px solid var(--bone);max-width:76ch}
+  .callout-rec{border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box, var(--conic) border-box;animation:spin 8s linear infinite}
+  @property --a{syntax:'<angle>';inherits:false;initial-value:90deg}
+  @keyframes spin{to{--a:450deg}}
+  @media (prefers-reduced-motion: reduce){.callout-rec{animation:none}}
+  .callout-caveat{border-left:4px solid var(--violet);background:var(--violet-tint);border-color:rgba(102,71,240,.25) rgba(102,71,240,.25) rgba(102,71,240,.25) var(--violet)}
+  .footnote{font-size:14.5px;color:var(--soft)}
+
+  /* tables */
+  .table-scroll{overflow-x:auto;margin:8px 0 24px;border-radius:var(--r-card);border:1px solid var(--bone);background:#fff;max-width:100%}
+  table{border-collapse:collapse;width:100%;min-width:760px;font-size:14.5px;line-height:1.55}
+  th{text-align:left;background:var(--onyx);color:#fff;font-weight:700;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;padding:12px 16px;white-space:nowrap}
+  td{padding:14px 16px;border-top:1px solid var(--bone);vertical-align:top}
+  tbody tr:nth-child(even) td{background:#f8f9fb}
+  td:first-child{font-weight:600;color:var(--onyx);min-width:150px}
+
+  /* diagrams */
+  .diagram{margin:16px 0 32px;background:#fff;border:1px solid var(--bone);border-radius:16px;padding:20px}
+  .diagram-scroll{overflow-x:auto;max-width:100%}
+  .diagram svg{display:block;width:100%;height:auto}
+  figcaption{margin-top:12px;font-size:14px;font-weight:600;color:var(--soft)}
+
+  /* footer */
+  footer{border-top:1px solid var(--bone);padding:48px 0 64px;background:#fff;font-size:14.5px;color:var(--muted)}
+  .foot-k{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin-bottom:8px}
+  .pill{display:inline-flex;margin-top:16px;padding:8px 16px;border-radius:var(--r-pill);background:var(--onyx);color:#fff;font-weight:700;font-size:13px}
+
+  @media (max-width:720px){
+    body{font-size:16px}
+    .wrap,.nav-in{padding:0 20px}
+    .brand .brandname{display:none}
+    section{padding:52px 0}
+    .hero{padding:48px 0 40px}
+    .diagram{padding:12px}
+    pre{padding:16px}
+  }
+  @media print{
+    .nav,.skip{display:none}
+    section{padding:24px 0;break-inside:auto}
+    .callout-rec{animation:none}
+    .diagram,.table-scroll,pre{break-inside:avoid}
+    .diagram-scroll,.table-scroll,pre{overflow:visible}
+    .diagram svg{min-width:0 !important;width:100%}
+    table{min-width:0}
+    pre code{white-space:pre-wrap}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top"><span class="brandmark">MCP</span><span class="brandname">Code Mode build map</span></a>
+    <nav class="navlinks" aria-label="Sections">
+        <a href="#what-the-video-is-showing">What the video is showing</a>
+        <a href="#companies-and-projects-in-the-video">Companies and projects in the video</a>
+        <a href="#what-the-video-simplifies">What the video simplifies</a>
+        <a href="#additional-implementations-worth-studying">Additional implementations worth studying</a>
+        <a href="#architecture-map-choose-the-layer">Architecture map: choose the layer</a>
+        <a href="#build-map-the-practical-path">Build map: the practical path</a>
+        <a href="#evaluation-and-release-gates">Evaluation and release gates</a>
+        <a href="#reuse-limits-and-remaining-gaps">Reuse, limits, and remaining gaps</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="hero" id="top" aria-labelledby="title">
+  <div class="wrap prose">
+    <span class="kicker"><span class="dot"></span>Research report</span>
+    <h1 id="title">MCP Code Mode: companies, architecture, and build map</h1>
+    <div class="hero-rule" aria-hidden="true"></div>
+    <div class="prose">
+<p>Prepared November 16, 2026. Research and proposed implementation; no services installed or settings changed.</p>
+    </div>
+    <nav class="toc" aria-label="Contents">
+        <a href="#what-the-video-is-showing">What the video is showing</a>
+        <a href="#companies-and-projects-in-the-video">Companies and projects in the video</a>
+        <a href="#what-the-video-simplifies">What the video simplifies</a>
+        <a href="#additional-implementations-worth-studying">Additional implementations worth studying</a>
+        <a href="#architecture-map-choose-the-layer">Architecture map: choose the layer</a>
+        <a href="#build-map-the-practical-path">Build map: the practical path</a>
+        <a href="#evaluation-and-release-gates">Evaluation and release gates</a>
+        <a href="#reuse-limits-and-remaining-gaps">Reuse, limits, and remaining gaps</a>
+    </nav>
+  </div>
+</section>
+<section class="band" aria-labelledby="what-the-video-is-showing"><div class="wrap prose">
+<h2 id="what-the-video-is-showing">What the video is showing</h2>
+<p>Ray Amjad’s <a href="https://www.youtube.com/watch?v=DRNbxPk9Ab8">video</a> covers a design pattern called <strong>Code Mode</strong>. The model writes a short program that discovers and calls tools, combines their results, and returns a compact answer. Large intermediate results stay in the execution environment instead of passing through the model after every operation. I reviewed the full captions and sampled the on-screen demonstrations, including your linked <a href="https://www.youtube.com/watch?v=DRNbxPk9Ab8&amp;t=622s">10:22 section</a>.</p>
+<p><strong>My recommendation:</strong> use an existing gateway to prove the workflow first. Executor is the closest match to his cross-service demonstration. If that proves useful and you need your own product, build a narrow gateway from existing MCP clients and an execution runtime. Cloudflare provides a documented TypeScript route; Pydantic provides a Python route. Add persistent sessions and agent orchestration after the gateway passes an end-to-end evaluation.</p>
+<p>These are separate layers: <strong>tool discovery</strong>, <strong>programmatic tool execution</strong>, <strong>persistent state</strong>, and <strong>recursive delegation</strong>. A product can implement one without implementing the others. Code Mode is an architecture around MCP, not a new MCP wire protocol. Anthropic describes on-demand tool loading and filtering in its <a href="https://www.anthropic.com/research/code-execution-with-mcp">engineering article</a>.</p>
+</div></section>
+<section class="plain" aria-labelledby="companies-and-projects-in-the-video"><div class="wrap prose">
+<h2 id="companies-and-projects-in-the-video">Companies and projects in the video</h2>
+<p>The timestamps refer to the video. Capabilities below come from current primary documentation, checked separately.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Companies and projects in the video table 1"><table>
+<thead>
+<tr>
+<th>Company / project</th>
+<th>Video reference</th>
+<th>What it implements</th>
+<th>Practical relevance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cloudflare</strong></td>
+<td><a href="https://www.youtube.com/watch?v=DRNbxPk9Ab8&amp;t=133s">02:13</a></td>
+<td>Its API MCP uses <code>search</code> and <code>execute</code>; generated JavaScript composes API operations in an isolated Worker.</td>
+<td>Best documented TypeScript building blocks. <a href="https://blog.cloudflare.com/code-mode-mcp/">Explanation</a>, <a href="https://developers.cloudflare.com/agents/model-context-protocol/guides/build-codemode-mcp-server/">build guide</a>.</td>
+</tr>
+<tr>
+<td><strong>Datadog</strong></td>
+<td><a href="https://www.youtube.com/watch?v=DRNbxPk9Ab8&amp;t=218s">03:38</a></td>
+<td><code>search_datadog_sdk</code> and <code>execute_code</code> support JavaScript correlation across Datadog products in a managed sandbox.</td>
+<td>A single-provider implementation. Current code execution is <strong>read-only</strong>; conventional tools can coexist. <a href="https://docs.datadoghq.com/mcp_server/code_execution/">Docs</a>.</td>
+</tr>
+<tr>
+<td><strong>Useful Software Company / Executor</strong></td>
+<td><a href="https://www.youtube.com/watch?v=DRNbxPk9Ab8&amp;t=266s">04:26</a></td>
+<td>One MCP endpoint reaches configured apps and executes JavaScript across them. Supports scoped connections and self-hosting.</td>
+<td>Closest ready-made cross-service gateway. <a href="https://executor.sh/docs/mcp">MCP docs</a>, <a href="https://executor.sh/docs/run/self-host">self-host</a>, <a href="https://github.com/UsefulSoftwareCo/executor">source</a>.</td>
+</tr>
+<tr>
+<td><strong>Anthropic / Claude Code</strong></td>
+<td><a href="https://www.youtube.com/watch?v=DRNbxPk9Ab8&amp;t=325s">05:25</a></td>
+<td>Experimental persistent JavaScript REPL with tool calls as functions and polling for long runs.</td>
+<td>Wraps built-in tools and MCP at the harness level. Public docs restrict it to supported native interactive terminal sessions. <a href="https://code.claude.com/docs/en/code-mode">Docs</a>.</td>
+</tr>
+<tr>
+<td><strong>OpenAI / Codex</strong></td>
+<td><a href="https://www.youtube.com/watch?v=DRNbxPk9Ab8&amp;t=26s">00:26</a></td>
+<td>Official source contains Code Mode execution-host components and feature flags.</td>
+<td>Source confirms implementation work; flags have different maturity levels. Do not assume identical availability across Codex surfaces. <a href="https://github.com/openai/codex/blob/main/codex-rs/features/src/lib.rs">Current source</a>.</td>
+</tr>
+<tr>
+<td><strong>Anomaly / OpenCode</strong></td>
+<td>Opening harness list*</td>
+<td>JavaScript <code>execute</code> combines built-in and MCP tools, preserving nested permission checks.</td>
+<td>A harness implementation to study or adopt. Its execution environment exposes <code>fetch</code>. <a href="https://opencode.ai/docs/tools/">Docs</a>.</td>
+</tr>
+<tr>
+<td><strong>Earendil / Pi</strong></td>
+<td>Opening harness list*</td>
+<td>QuickJS Code Mode with tool discovery, tool invocation, and small JSON state through <code>store/load</code>.</td>
+<td>A compact reference for implementing a tool broker. Scripts lack ambient Node, network, filesystem, and timers. <a href="https://docs.pi.dev/latest/codemode">Docs</a>.</td>
+</tr>
+<tr>
+<td><strong>Prime Intellect / Prime Agent</strong></td>
+<td><a href="https://www.youtube.com/watch?v=DRNbxPk9Ab8&amp;t=26s">00:26</a>, <a href="https://www.youtube.com/watch?v=DRNbxPk9Ab8&amp;t=555s">09:15</a></td>
+<td>Persistent Python REPL coordinates tools, shell work, subagents, and context operations.</td>
+<td>Closest named reference for the broader REPL-plus-agents direction. <a href="https://github.com/PrimeIntellect-ai/prime-agent">Repository</a>.</td>
+</tr>
+<tr>
+<td><strong>Browser Use</strong></td>
+<td><a href="https://www.youtube.com/watch?v=DRNbxPk9Ab8&amp;t=538s">08:58</a></td>
+<td>Persistent Python REPL with browser helpers and raw Chrome DevTools Protocol access.</td>
+<td>Demonstrates the browser variant. Its REPL is explicitly <strong>not a sandbox</strong>. <a href="https://github.com/browser-use/browser-use">Repository</a>, <a href="https://github.com/browser-use/browser-use/blob/main/MIGRATING.md">trust model</a>.</td>
+</tr>
+</tbody>
+</table></div>
+<p class="footnote">*The automatic caption merges the names into “OpenCodePy.” “OpenCode, Pi” is the likely reading; both have independently documented implementations. Treat the exact spoken attribution as uncertain.</p>
+<p>Stripe, PostHog, and Supabase appear as <strong>example connected services</strong>. Their appearance does not establish that each ships its own Code Mode runtime. Meta appears later as a research reference about context management.</p>
+</div></section>
+<section class="band" aria-labelledby="what-the-video-simplifies"><div class="wrap prose">
+<h2 id="what-the-video-simplifies">What the video simplifies</h2>
+<ul>
+<li><strong>Executor’s tool count has changed.</strong> Current docs list <code>skills</code>, <code>search</code>, <code>describe</code>, <code>call</code>, <code>execute</code>, and <code>resume</code>, with <code>resume</code> absent in native elicitation mode. Reproduce the behavior rather than hard-coding the video’s two-tool surface. <a href="https://executor.sh/docs/mcp">Executor MCP</a>.</li>
+<li><strong>Server-side execution can retain state.</strong> Location and persistence are independent choices. An ephemeral server execution loses local variables; a session service can retain state. That does not imply arbitrary JavaScript variables survive across Executor or Datadog calls.</li>
+<li><strong>Datadog’s Code Mode does not currently permit writes.</strong> Its specific execution documentation takes precedence over broader tool-index descriptions. <a href="https://docs.datadoghq.com/mcp_server/code_execution/">Datadog execution docs</a>.</li>
+<li><strong>The context functions near 10:22 are not a public integration contract.</strong> The video labels <code>spawnContext</code>, <code>listContexts</code>, and <code>releaseContext</code> unreleased. This research found no public confirmation that those exact Claude Code APIs are available. Build your own documented agent interface if needed.</li>
+<li><strong>Reported savings need a local benchmark.</strong> The creator’s cost comparison and Cloudflare’s catalog-token measurements use different baselines. Neither establishes your total task cost or success rate. Cloudflare’s reduction concerns initial tool-definition context, not all tokens or execution charges. <a href="https://blog.cloudflare.com/code-mode-mcp/">Cloudflare measurement</a>.</li>
+</ul>
+</div></section>
+<section class="plain" aria-labelledby="additional-implementations-worth-studying"><div class="wrap prose">
+<h2 id="additional-implementations-worth-studying">Additional implementations worth studying</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Additional implementations worth studying table 1"><table>
+<thead>
+<tr>
+<th>Company / project</th>
+<th>What research added</th>
+<th>Use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pydantic AI Harness + Monty</strong></td>
+<td><code>CodeMode()</code> exposes eligible tools through Python <code>run_code</code>; Monty runs restricted Python, with host tools dispatched outside it.</td>
+<td>A Python implementation with an existing agent framework. <a href="https://pydantic.dev/docs/ai/harness/code-mode/">Code Mode</a>, <a href="https://pydantic.dev/docs/monty/quickstart/python/">Monty</a>.</td>
+</tr>
+<tr>
+<td><strong>UTCP Code Mode</strong></td>
+<td>TypeScript library with discovery, generated types, tool-chain execution, and an MCP bridge.</td>
+<td>Adapter and orchestration reference. Its README’s Node VM description is insufficient evidence of hardened hostile-code isolation. <a href="https://github.com/universal-tool-calling-protocol/code-mode">Source</a>.</td>
+</tr>
+<tr>
+<td><strong>Docker Agent</strong></td>
+<td><code>code_mode_tools: true</code> wraps tools in JavaScript execution through goja.</td>
+<td>An existing agent implementation. Its docs say approval covers the script, without another permission check for each inner call. <a href="https://docs.docker.com/ai/docker-agent/features/code-mode/">Docs</a>.</td>
+</tr>
+<tr>
+<td><strong>Speakeasy</strong></td>
+<td>Gateway Code Mode executes Python with search, schema lookup, and calls across connected servers.</td>
+<td>A managed gateway comparison. <a href="https://www.speakeasy.com/changelog/post/2026-10-28-mcp-gateways-open-up-to-every-organization">Official changelog</a>.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Klavis Strata is an adjacent reference for progressive tool discovery, but its inspected documentation does not establish a code-execution sandbox. Discovery alone should not be counted as full Code Mode. <a href="https://github.com/Klavis-AI/klavis/blob/main/open-strata/README.md">Source</a>.</p>
+</div></section>
+<section class="band" aria-labelledby="architecture-map-choose-the-layer"><div class="wrap prose">
+<h2 id="architecture-map-choose-the-layer">Architecture map: choose the layer</h2>
+<figure class="diagram" id="fig-layers">
+<div class="diagram-scroll" tabindex="0" role="region" aria-label="Figure 1. The three layers, by scope. Scrolls sideways on small screens.">
+<svg viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="layers-title layers-desc" style="min-width:960px" xmlns="http://www.w3.org/2000/svg">
+  <title id="layers-title">Three layers of Code Mode</title>
+  <desc id="layers-desc">Provider, gateway and harness Code Mode compared by scope: one provider&#x27;s API, several providers behind one MCP endpoint, or an agent&#x27;s own tools inside its execution environment.</desc>
+  <defs>
+    <marker id="layers-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3f4458"/></marker>
+    <marker id="layers-arrow-v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6647f0"/></marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <rect x="16" y="24" width="928" height="148" rx="12" fill="#f5f6f9" stroke="#c9cdd8" stroke-width="1"/>
+  <text x="40" y="58" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#5b6074" text-anchor="start" letter-spacing="0.1em">01 · PROVIDER</text>
+  <text x="40" y="86" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="800" fill="#090c1d" text-anchor="start" letter-spacing="-0.02em">Provider</text>
+  <text x="40" y="110" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="500" fill="#3f4458" text-anchor="start">Provider owns the runtime</text>
+  <text x="40" y="128" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="500" fill="#3f4458" text-anchor="start">around its own API</text>
+  <line x1="432" y1="98" x2="468" y2="98" stroke="#3f4458" stroke-width="1.6" marker-end="url(#layers-arrow)"/>
+  <line x1="668" y1="98" x2="704" y2="98" stroke="#3f4458" stroke-width="1.6" marker-end="url(#layers-arrow)"/>
+  <rect x="232" y="52" width="200" height="92" rx="8" fill="#ffffff"/>
+    <rect x="232" y="52" width="200" height="92" rx="8" fill="#ffffff" stroke="#8a90a3" stroke-width="1.4"/>
+    <text x="332.0" y="94" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700" fill="#090c1d" text-anchor="middle">One provider’s API</text>
+    <text x="332.0" y="116" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="500" fill="#3f4458" text-anchor="middle">single product</text>
+  <rect x="468" y="52" width="200" height="92" rx="8" fill="#ffffff"/>
+    <rect x="468" y="52" width="200" height="92" rx="8" fill="#ffffff" stroke="#8a90a3" stroke-width="1.4"/>
+    <text x="568.0" y="94" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700" fill="#090c1d" text-anchor="middle">Provider code runtime</text>
+    <text x="568.0" y="116" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="500" fill="#3f4458" text-anchor="middle">managed sandbox</text>
+  <rect x="704" y="52" width="200" height="92" rx="8" fill="#ffffff"/>
+    <rect x="704" y="52" width="200" height="92" rx="8" fill="#ffffff" stroke="#8a90a3" stroke-width="1.4"/>
+    <text x="804.0" y="94" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700" fill="#090c1d" text-anchor="middle">Correlated answer</text>
+    <text x="804.0" y="116" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="500" fill="#3f4458" text-anchor="middle">e.g. Datadog logs + traces</text>
+  <rect x="16" y="196" width="928" height="148" rx="12" fill="#efeaff" stroke="#6647f0" stroke-width="1"/>
+  <text x="40" y="230" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#6647f0" text-anchor="start" letter-spacing="0.1em">02 · GATEWAY</text>
+  <text x="40" y="258" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="800" fill="#090c1d" text-anchor="start" letter-spacing="-0.02em">Gateway</text>
+  <text x="40" y="282" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="500" fill="#3f4458" text-anchor="start">Your runtime connects</text>
+  <text x="40" y="300" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="500" fill="#3f4458" text-anchor="start">several providers</text>
+  <rect x="40" y="310" width="128" height="20" rx="10" fill="#6647f0"/>
+  <text x="104" y="324" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="0.06em">INITIAL TARGET</text>
+  <line x1="432" y1="270" x2="468" y2="270" stroke="#6647f0" stroke-width="1.6" marker-end="url(#layers-arrow-v)"/>
+  <line x1="668" y1="270" x2="704" y2="270" stroke="#6647f0" stroke-width="1.6" marker-end="url(#layers-arrow-v)"/>
+  <rect x="232" y="224" width="200" height="92" rx="8" fill="#ffffff"/>
+    <rect x="232" y="224" width="200" height="92" rx="8" fill="#ffffff" stroke="#8a90a3" stroke-width="1.4"/>
+    <text x="332.0" y="266" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700" fill="#090c1d" text-anchor="middle">Several providers</text>
+    <text x="332.0" y="288" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="500" fill="#3f4458" text-anchor="middle">e.g. billing, acquisition</text>
+  <rect x="468" y="224" width="200" height="92" rx="8" fill="#ffffff"/>
+    <rect x="468" y="224" width="200" height="92" rx="8" fill="#efeaff" stroke="#6647f0" stroke-width="1.4"/>
+    <text x="568.0" y="266" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700" fill="#090c1d" text-anchor="middle">One MCP endpoint</text>
+    <text x="568.0" y="288" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="500" fill="#3f4458" text-anchor="middle">your gateway runtime</text>
+  <rect x="704" y="224" width="200" height="92" rx="8" fill="#ffffff"/>
+    <rect x="704" y="224" width="200" height="92" rx="8" fill="#ffffff" stroke="#8a90a3" stroke-width="1.4"/>
+    <text x="804.0" y="266" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700" fill="#090c1d" text-anchor="middle">Joined report</text>
+    <text x="804.0" y="288" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="500" fill="#3f4458" text-anchor="middle">compact result</text>
+  <rect x="16" y="368" width="928" height="148" rx="12" fill="#f5f6f9" stroke="#c9cdd8" stroke-width="1"/>
+  <text x="40" y="402" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#5b6074" text-anchor="start" letter-spacing="0.1em">03 · HARNESS</text>
+  <text x="40" y="430" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="800" fill="#090c1d" text-anchor="start" letter-spacing="-0.02em">Harness</text>
+  <text x="40" y="454" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="500" fill="#3f4458" text-anchor="start">Agent’s own tools become</text>
+  <text x="40" y="472" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="500" fill="#3f4458" text-anchor="start">callable functions</text>
+  <line x1="432" y1="442" x2="468" y2="442" stroke="#3f4458" stroke-width="1.6" marker-end="url(#layers-arrow)"/>
+  <line x1="668" y1="442" x2="704" y2="442" stroke="#3f4458" stroke-width="1.6" marker-end="url(#layers-arrow)"/>
+  <rect x="232" y="396" width="200" height="92" rx="8" fill="#ffffff"/>
+    <rect x="232" y="396" width="200" height="92" rx="8" fill="#ffffff" stroke="#8a90a3" stroke-width="1.4"/>
+    <text x="332.0" y="438" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700" fill="#090c1d" text-anchor="middle">Shell, files, tools</text>
+    <text x="332.0" y="460" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="500" fill="#3f4458" text-anchor="middle">plus subagents</text>
+  <rect x="468" y="396" width="200" height="92" rx="8" fill="#ffffff"/>
+    <rect x="468" y="396" width="200" height="92" rx="8" fill="#ffffff" stroke="#8a90a3" stroke-width="1.4"/>
+    <text x="568.0" y="438" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700" fill="#090c1d" text-anchor="middle">Execution environment</text>
+    <text x="568.0" y="460" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="500" fill="#3f4458" text-anchor="middle">inside the agent</text>
+  <rect x="704" y="396" width="200" height="92" rx="8" fill="#ffffff"/>
+    <rect x="704" y="396" width="200" height="92" rx="8" fill="#ffffff" stroke="#8a90a3" stroke-width="1.4"/>
+    <text x="804.0" y="438" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700" fill="#090c1d" text-anchor="middle">Agent loop control</text>
+    <text x="804.0" y="460" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="500" fill="#3f4458" text-anchor="middle">required to intercept tools</text>
+</svg>
+</div>
+<figcaption>Figure 1. The three layers, by scope.</figcaption>
+</figure>
+
+<p><strong>Provider Code Mode:</strong> the provider owns a code runtime around its API. Example: correlate Datadog logs and traces.</p>
+<p><strong>Gateway Code Mode:</strong> your runtime connects several providers through one MCP endpoint. Example: join billing totals and acquisition data, then return a report. This is the most useful initial target for a reusable ZeroSum integration service.</p>
+<p><strong>Harness Code Mode:</strong> the agent’s own shell, files, tools, and subagents become callable functions inside its execution environment. This requires control over the agent loop. An ordinary MCP gateway cannot automatically intercept every native tool in Claude Code or Codex.</p>
+</div></section>
+<section class="plain" aria-labelledby="build-map-the-practical-path"><div class="wrap prose">
+<h2 id="build-map-the-practical-path">Build map: the practical path</h2>
+<p>The following is an engineering proposal, not a benchmarked implementation or vendor delivery estimate.</p>
+<h3 id="a-prove-the-gateway-with-existing-software">A. Prove the gateway with existing software</h3>
+<p>Start with Executor locally. The inspected self-host guide specifies the following pinned beta image, with one container and embedded PGlite. Review the chosen release before installing; these commands are provided for the build, not executed during this research. <a href="https://executor.sh/docs/run/self-host">Self-host guide</a>.</p>
+<pre><code class="language-bash">docker pull ghcr.io/usefulsoftwareco/executor-selfhost:2.0.0-beta.58
+docker run -d --name executor-v2 --init --restart unless-stopped \
+  -p 127.0.0.1:4400:4400 \
+  -v executor-v2-data:/app/data \
+  ghcr.io/usefulsoftwareco/executor-selfhost:2.0.0-beta.58
+curl --fail http://127.0.0.1:4400/health
+</code></pre>
+<p>Complete first-run setup, add two synthetic or read-only accounts/apps, and create a scoped connection. Point one MCP client at the local <code>/mcp</code> endpoint using the documented client authentication flow. Back up the data volume and generated encryption/session keys before upgrades.</p>
+<p><strong>First proof:</strong> combine invoice totals and acquisition events using a shared synthetic customer ID. Return totals and unmatched-ID counts. Keep currencies separate, use integer minor units for money, account for refunds, and paginate the source data. This proves composition, filtering, and error handling without requiring customer writes.</p>
+<p>For a separate interactive Claude Code trial, the current public command is below. It needs native terminal Claude Code <strong>v2.1.323 or later [PUBLISHED]</strong> and remains experimental. It does not enable Code Mode in <code>claude -p</code>, the Agent SDK, the VS Code panel, the Desktop app, or cloud sessions. Preserve existing hooks when checking compatibility. <a href="https://code.claude.com/docs/en/code-mode">Claude Code docs</a>.</p>
+<pre><code class="language-bash">claude --version
+CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1 claude
+</code></pre>
+<h3 id="b-build-your-own-gateway-when-the-pilot-justifies-it">B. Build your own gateway when the pilot justifies it</h3>
+<figure class="diagram" id="fig-runtime">
+<div class="diagram-scroll" tabindex="0" role="region" aria-label="Figure 2. Proposed gateway runtime: catalog, isolated program, broker and session store. Scrolls sideways on small screens.">
+<svg viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="runtime-title runtime-desc" style="min-width:960px" xmlns="http://www.w3.org/2000/svg">
+  <title id="runtime-title">Gateway runtime: one program, many tool calls</title>
+  <desc id="runtime-desc">The model searches a discovery catalog, sends a short program to an isolated runtime with no ambient network, the program calls upstream MCP tools only through a capability broker that holds the secrets, keeps handles in a session store, and returns a compact output to the model.</desc>
+  <defs>
+    <marker id="runtime-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3f4458"/></marker>
+    <marker id="runtime-arrow-v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6647f0"/></marker>
+  </defs>
+  <rect width="960" height="600" fill="#ffffff"/>
+  <rect x="248" y="32" width="520" height="520" rx="12" fill="#faf9ff" stroke="#6647f0" stroke-width="1" stroke-dasharray="6,4"/>
+  <text x="264" y="58" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#6647f0" text-anchor="start" letter-spacing="0.1em">YOUR GATEWAY</text>
+  <line x1="208" y1="128" x2="280" y2="128" stroke="#3f4458" stroke-width="1.6" marker-end="url(#runtime-arrow)"/>
+  <path d="M152,176 V316 Q152,324 160,324 H280" fill="none" stroke="#3f4458" stroke-width="1.6" marker-end="url(#runtime-arrow)"/>
+  <path d="M280,360 H104 Q96,360 96,352 V176" fill="none" stroke="#6647f0" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#runtime-arrow-v)"/>
+  <line x1="472" y1="324" x2="552" y2="324" stroke="#3f4458" stroke-width="1.6" marker-end="url(#runtime-arrow)"/>
+  <line x1="744" y1="324" x2="808" y2="324" stroke="#3f4458" stroke-width="1.6" marker-end="url(#runtime-arrow)"/>
+  <line x1="376" y1="384" x2="376" y2="448" stroke="#3f4458" stroke-width="1.6" marker-end="url(#runtime-arrow)"/>
+  <rect x="214.0" y="99" width="60" height="18" rx="3" fill="#ffffff"/><text x="244" y="112" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#3f4458" text-anchor="middle" letter-spacing="0.06em">SEARCH</text>
+  <rect x="176.0" y="297" width="80" height="18" rx="3" fill="#ffffff"/><text x="216" y="310" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#3f4458" text-anchor="middle" letter-spacing="0.06em">RUN CODE</text>
+  <rect x="108.0" y="369" width="136" height="18" rx="3" fill="#ffffff"/><text x="176" y="382" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#3f4458" text-anchor="middle" letter-spacing="0.06em">COMPACT OUTPUT</text>
+  <rect x="488.0" y="297" width="48" height="18" rx="3" fill="#ffffff"/><text x="512" y="310" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#3f4458" text-anchor="middle" letter-spacing="0.06em">CALL</text>
+  <rect x="756.0" y="297" width="40" height="18" rx="3" fill="#ffffff"/><text x="776" y="310" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#3f4458" text-anchor="middle" letter-spacing="0.06em">MCP</text>
+  <rect x="388.0" y="409" width="52" height="18" rx="3" fill="#ffffff"/><text x="414" y="422" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#3f4458" text-anchor="middle" letter-spacing="0.06em">STATE</text>
+  <rect x="24" y="80" width="184" height="96" rx="8" fill="#ffffff"/>
+    <rect x="24" y="80" width="184" height="96" rx="8" fill="#ffffff" stroke="#8a90a3" stroke-width="1.4"/>
+    <text x="116.0" y="118" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700" fill="#090c1d" text-anchor="middle">Model</text>
+    <text x="116.0" y="140" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="500" fill="#3f4458" text-anchor="middle">writes a short program</text>
+    <text x="116.0" y="158" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="500" fill="#3f4458" text-anchor="middle">reads compact output</text>
+  <rect x="280" y="80" width="192" height="96" rx="8" fill="#ffffff"/>
+    <rect x="280" y="80" width="192" height="96" rx="8" fill="#ffffff" stroke="#8a90a3" stroke-width="1.4"/>
+    <text x="376.0" y="118" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700" fill="#090c1d" text-anchor="middle">Discovery catalog</text>
+    <text x="376.0" y="140" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="500" fill="#3f4458" text-anchor="middle">search · describe</text>
+    <text x="376.0" y="158" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="500" fill="#3f4458" text-anchor="middle">names + schemas</text>
+  <rect x="280" y="264" width="192" height="120" rx="8" fill="#ffffff"/>
+    <rect x="280" y="264" width="192" height="120" rx="8" fill="#ffffff" stroke="#8a90a3" stroke-width="1.4"/>
+    <text x="376.0" y="300" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700" fill="#090c1d" text-anchor="middle">Isolated program</text>
+    <text x="376.0" y="322" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="500" fill="#3f4458" text-anchor="middle">JS or restricted Python</text>
+  <rect x="288" y="340" width="176" height="24" rx="12" fill="#ffffff" stroke="#090c1d" stroke-width="1"/>
+  <text x="376" y="357" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#090c1d" text-anchor="middle" letter-spacing="0.04em">NO AMBIENT NETWORK</text>
+  <rect x="552" y="264" width="192" height="120" rx="8" fill="#ffffff"/>
+    <rect x="552" y="264" width="192" height="120" rx="8" fill="#efeaff" stroke="#6647f0" stroke-width="1.4"/>
+    <text x="648.0" y="300" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700" fill="#090c1d" text-anchor="middle">Capability broker</text>
+    <text x="648.0" y="322" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="500" fill="#3f4458" text-anchor="middle">validate · scope · auth</text>
+  <rect x="568" y="340" width="160" height="24" rx="12" fill="#6647f0"/>
+  <text x="648" y="357" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="0.04em">SECRETS STAY HERE</text>
+  <rect x="808" y="264" width="136" height="120" rx="8" fill="#ffffff"/>
+    <rect x="808" y="264" width="136" height="120" rx="8" fill="#ffffff" stroke="#8a90a3" stroke-width="1.4"/>
+    <text x="876.0" y="310" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700" fill="#090c1d" text-anchor="middle">Upstream</text>
+    <text x="876.0" y="330" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700" fill="#090c1d" text-anchor="middle">MCP tools</text>
+    <text x="876.0" y="356" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="500" fill="#3f4458" text-anchor="middle">via MCP clients</text>
+  <rect x="280" y="448" width="192" height="88" rx="8" fill="#ffffff"/>
+    <rect x="280" y="448" width="192" height="88" rx="8" fill="#ffffff" stroke="#8a90a3" stroke-width="1.4"/>
+    <text x="376.0" y="486" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700" fill="#090c1d" text-anchor="middle">Session store</text>
+    <text x="376.0" y="508" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="500" fill="#3f4458" text-anchor="middle">handles · jobs · cancel</text>
+  <line x1="248" y1="580" x2="288" y2="580" stroke="#3f4458" stroke-width="1.6" marker-end="url(#runtime-arrow)"/>
+  <text x="300" y="584" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="500" fill="#3f4458" text-anchor="start">call or dispatch</text>
+  <line x1="456" y1="580" x2="496" y2="580" stroke="#6647f0" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#runtime-arrow-v)"/>
+  <text x="508" y="584" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="500" fill="#3f4458" text-anchor="start">bounded result returned to the model</text>
+</svg>
+</div>
+<figcaption>Figure 2. Proposed gateway runtime: catalog, isolated program, broker and session store.</figcaption>
+</figure>
+
+<div class="table-scroll" tabindex="0" role="region" aria-label="Build map: the practical path table 1"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Responsibility</th>
+<th>Observable done check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MCP endpoint</td>
+<td>Accept sessions and expose a small discovery/execution interface.</td>
+<td>A normal MCP client lists and calls it successfully.</td>
+</tr>
+<tr>
+<td>Catalog + schema adapter</td>
+<td>Discover upstream tools, namespace them, preserve descriptions, input schemas, and output schemas where supplied.</td>
+<td>Colliding names remain distinct; catalog refresh removes stale methods.</td>
+</tr>
+<tr>
+<td>Search / describe</td>
+<td>Return relevant names first, exact signatures on request.</td>
+<td>A task finds the right method without loading the whole catalog.</td>
+</tr>
+<tr>
+<td>Execution runtime</td>
+<td>Run generated JavaScript or restricted Python with explicit capabilities.</td>
+<td>Loops and joins work; ambient host access is absent as configured.</td>
+</tr>
+<tr>
+<td>Capability broker</td>
+<td>Validate every inner call, enforce identity/scope, resolve credentials, dispatch to MCP or API.</td>
+<td>Denied and cross-tenant calls cannot reach the upstream service.</td>
+</tr>
+<tr>
+<td>Session / job store</td>
+<td>Keep result handles, cursors, run status, and cancellation state.</td>
+<td>A long run can be polled; cancellation stops new dispatches.</td>
+</tr>
+<tr>
+<td>Output / trace layer</td>
+<td>Return bounded results and artifact references; record inner operations.</td>
+<td>Large raw payloads stay outside model context; failures identify completed calls.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Use the existing <a href="https://modelcontextprotocol.io/specification/2025-11-25/server/tools">MCP tools interface</a> for upstream discovery and calls. Do not invent a proprietary replacement for MCP where an adapter suffices.</p>
+<p><strong>TypeScript route:</strong> Cloudflare’s <code>openApiMcpServer()</code> provides search/execute for an OpenAPI catalog. <code>codeMcpServer()</code> wraps existing MCP tools in one code tool, but includes their signatures in its description, so it does not automatically solve catalog bloat. The publisher wrappers currently return MCP SDK v1 servers; the guide serves them with <code>createLegacyMcpHandler</code>. <a href="https://developers.cloudflare.com/agents/model-context-protocol/guides/build-codemode-mcp-server/">Build guide</a>.</p>
+<p>For several external MCP servers, study <code>McpConnector</code> and <code>createCodemodeRuntime</code>. That runtime is a separate composition path with durable approval support. Keep credentials and authorization in host callbacks. Set execution limits explicitly and pin compatible packages. <a href="https://developers.cloudflare.com/agents/tools/codemode/mcp/">External MCP connectors</a>, <a href="https://github.com/cloudflare/agents/tree/main/packages/codemode">SDK source</a>.</p>
+<p><strong>Python route:</strong> use Pydantic AI Harness <code>CodeMode()</code> and Monty rather than writing a Python interpreter. Attach the selected tools/MCP toolsets and bound host dispatch. <a href="https://pydantic.dev/docs/ai/harness/code-mode/">Current guide</a>.</p>
+<p>Suggested module layout:</p>
+<pre><code class="language-text">gateway/
+  catalog/       # upstream discovery, names, schemas, refresh
+  discovery/     # search and exact method descriptions
+  runtime/       # sandbox adapter, execution lifecycle
+  broker/        # validation, identity, scope, credential resolution
+  adapters/      # MCP clients and selected direct APIs
+  sessions/      # user-scoped handles, jobs, expiry, cancellation
+  traces/        # per-call receipts and bounded output
+  evals/         # fixtures, direct-call baseline, failure cases
+</code></pre>
+<p>This illustrative program describes the desired behavior. Method names are <strong>proposed adapter contracts</strong>, not actual Stripe or PostHog SDK names:</p>
+<pre><code class="language-javascript">// Fixture has one acquisition record per customer.
+// listAll must handle upstream pagination; money uses integer minor units.
+const [invoices, events] = await Promise.all([
+  tools.billing.listAllInvoices({ status: &quot;paid&quot; }),
+  tools.analytics.listAllAcquisitions({})
+]);
+const acquisition = new Map(events.map(e =&gt; [e.customerId, e.channel]));
+const totals = new Map();
+let unmatched = 0;
+for (const invoice of invoices) {
+  const channel = acquisition.get(invoice.customerId);
+  if (!channel) unmatched++;
+  const key = `${channel ?? &quot;unknown&quot;}:${invoice.currency}`;
+  totals.set(key, (totals.get(key) ?? 0) + invoice.netAmountMinor);
+}
+return { totals: Object.fromEntries(totals), unmatched };
+</code></pre>
+<p>The broker must normalize errors, including upstream <code>isError</code> responses that do not throw. It should record partial completion. Execution code is not a distributed transaction; after an interrupted write, replay only operations proven safe to repeat. Use upstream idempotency keys where supported, otherwise reconcile before retrying. Executor documents the same restart/replay issue. <a href="https://executor.sh/docs/mcp">Executor behavior</a>.</p>
+<h3 id="c-add-persistent-sessions-and-agent-orchestration">C. Add persistent sessions and agent orchestration</h3>
+<figure class="diagram" id="fig-roadmap">
+<div class="diagram-scroll" tabindex="0" role="region" aria-label="Figure 3. Build sequence; the RLM stage is a later experiment. Scrolls sideways on small screens.">
+<svg viewBox="0 0 960 330" width="960" height="330" role="img" aria-labelledby="roadmap-title roadmap-desc" style="min-width:960px" xmlns="http://www.w3.org/2000/svg">
+  <title id="roadmap-title">Build roadmap: five stages</title>
+  <desc id="roadmap-desc">Stages run from a baseline pilot on an existing gateway, to your own gateway, then persistent state and agents after an end-to-end evaluation, with an external-context RLM as a later experimental stage.</desc>
+  <defs>
+    <marker id="roadmap-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3f4458"/></marker>
+    <marker id="roadmap-arrow-v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6647f0"/></marker>
+  </defs>
+  <rect width="960" height="330" fill="#ffffff"/>
+  <rect x="16" y="20" width="148" height="26" rx="13" fill="#e9ebf0" stroke="none" stroke-width="1" stroke-dasharray="0"/>
+  <text x="90.0" y="38" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#090c1d" text-anchor="middle" letter-spacing="0.08em">A · PROVE</text>
+  <rect x="200" y="20" width="148" height="26" rx="13" fill="#e9ebf0" stroke="none" stroke-width="1" stroke-dasharray="0"/>
+  <text x="274.0" y="38" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#090c1d" text-anchor="middle" letter-spacing="0.08em">B · BUILD</text>
+  <rect x="384" y="20" width="332" height="26" rx="13" fill="#e9ebf0" stroke="none" stroke-width="1" stroke-dasharray="0"/>
+  <text x="550.0" y="38" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#090c1d" text-anchor="middle" letter-spacing="0.08em">C · EXTEND</text>
+  <rect x="788" y="20" width="164" height="26" rx="13" fill="#ffffff" stroke="#6647f0" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="870.0" y="38" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#6647f0" text-anchor="middle" letter-spacing="0.03em">LATER · EXPERIMENTAL</text>
+  <line x1="164" y1="148" x2="200" y2="148" stroke="#3f4458" stroke-width="1.6" marker-end="url(#roadmap-arrow)"/>
+  <line x1="348" y1="148" x2="384" y2="148" stroke="#3f4458" stroke-width="1.6" marker-end="url(#roadmap-arrow)"/>
+  <line x1="532" y1="148" x2="568" y2="148" stroke="#3f4458" stroke-width="1.6" marker-end="url(#roadmap-arrow)"/>
+  <line x1="716" y1="148" x2="796" y2="148" stroke="#6647f0" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#roadmap-arrow-v)"/>
+  <rect x="724.0" y="119" width="52" height="18" rx="3" fill="#ffffff"/><text x="750" y="132" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#6647f0" text-anchor="middle" letter-spacing="0.06em">LATER</text>
+  <line x1="90" y1="264" x2="642" y2="264" stroke="#c9cdd8" stroke-width="2"/>
+  <line x1="642" y1="264" x2="870" y2="264" stroke="#6647f0" stroke-width="2" stroke-dasharray="4,4"/>
+  <circle cx="90" cy="264" r="6" fill="#090c1d"/>
+  <circle cx="274" cy="264" r="6" fill="#090c1d"/>
+  <circle cx="458" cy="264" r="6" fill="#6647f0"/>
+  <circle cx="642" cy="264" r="6" fill="#6647f0"/>
+  <circle cx="870" cy="264" r="6" fill="#ffffff" stroke="#6647f0" stroke-width="2"/>
+  <rect x="359" y="257" width="14" height="14" transform="rotate(45 366 264)" fill="#ffffff" stroke="#090c1d" stroke-width="1.6"/>
+  <text x="366" y="296" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#090c1d" text-anchor="middle" letter-spacing="0.06em">E2E EVAL GATE</text>
+  <rect x="16" y="80" width="148" height="136" rx="8" fill="#ffffff"/>
+    <rect x="16" y="80" width="148" height="136" rx="8" fill="#ffffff" stroke="#8a90a3" stroke-width="1.4"/>
+    <text x="90.0" y="108" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#6647f0" text-anchor="middle">01</text>
+    <text x="90.0" y="134" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700" fill="#090c1d" text-anchor="middle">Baseline pilot</text>
+    <text x="90.0" y="164" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="500" fill="#3f4458" text-anchor="middle">existing gateway</text>
+    <text x="90.0" y="182" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="500" fill="#3f4458" text-anchor="middle">(Executor)</text>
+  <rect x="200" y="80" width="148" height="136" rx="8" fill="#ffffff"/>
+    <rect x="200" y="80" width="148" height="136" rx="8" fill="#efeaff" stroke="#6647f0" stroke-width="1.4"/>
+    <text x="274.0" y="108" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#6647f0" text-anchor="middle">02</text>
+    <text x="274.0" y="134" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700" fill="#090c1d" text-anchor="middle">Own gateway</text>
+    <text x="274.0" y="164" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="500" fill="#3f4458" text-anchor="middle">catalog, broker,</text>
+    <text x="274.0" y="182" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="500" fill="#3f4458" text-anchor="middle">runtime</text>
+  <rect x="384" y="80" width="148" height="136" rx="8" fill="#ffffff"/>
+    <rect x="384" y="80" width="148" height="136" rx="8" fill="#ffffff" stroke="#8a90a3" stroke-width="1.4"/>
+    <text x="458.0" y="108" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#6647f0" text-anchor="middle">03</text>
+    <text x="458.0" y="134" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700" fill="#090c1d" text-anchor="middle">Persistent state</text>
+    <text x="458.0" y="164" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="500" fill="#3f4458" text-anchor="middle">store · load ·</text>
+    <text x="458.0" y="182" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="500" fill="#3f4458" text-anchor="middle">release</text>
+  <rect x="568" y="80" width="148" height="136" rx="8" fill="#ffffff"/>
+    <rect x="568" y="80" width="148" height="136" rx="8" fill="#ffffff" stroke="#8a90a3" stroke-width="1.4"/>
+    <text x="642.0" y="108" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#6647f0" text-anchor="middle">04</text>
+    <text x="642.0" y="134" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700" fill="#090c1d" text-anchor="middle">Agents</text>
+    <text x="642.0" y="164" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="500" fill="#3f4458" text-anchor="middle">spawn · status ·</text>
+    <text x="642.0" y="182" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="500" fill="#3f4458" text-anchor="middle">message · release</text>
+  <rect x="796" y="80" width="148" height="136" rx="8" fill="#ffffff"/>
+    <rect x="796" y="80" width="148" height="136" rx="8" fill="#faf9ff" stroke="#6647f0" stroke-width="1.4" stroke-dasharray="6,4"/>
+    <text x="870.0" y="108" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#6647f0" text-anchor="middle">05</text>
+    <text x="870.0" y="134" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700" fill="#090c1d" text-anchor="middle">External-context</text>
+    <text x="870.0" y="154" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700" fill="#090c1d" text-anchor="middle">RLM</text>
+    <text x="870.0" y="184" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="500" fill="#3f4458" text-anchor="middle">peek · slice ·</text>
+    <text x="870.0" y="202" font-family="'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="500" fill="#3f4458" text-anchor="middle">search</text>
+</svg>
+</div>
+<figcaption>Figure 3. Build sequence; the RLM stage is a later experiment.</figcaption>
+</figure>
+
+<p>Add a session-scoped state API such as <code>store</code>, <code>load</code>, and <code>release</code>, with owner checks, expiry, size limits, and recovery behavior. Choose explicitly whether state means serialized JSON/artifacts or a live interpreter. A live process retaining variables does not guarantee those variables survive a restart.</p>
+<p>For long jobs, return a run ID and provide <code>poll</code> and <code>cancel</code>. Enforce a total deadline and stop dispatching after cancellation; aborting local execution cannot undo a completed remote action.</p>
+<p>Then add <strong>your own</strong> documented <code>spawn</code>, <code>status</code>, <code>message</code>, and <code>release</code> agent interfaces. Give children scoped capabilities, a shared call budget, bounded concurrency, and explicit recursion limits. Use isolated workspaces if children edit code. Return artifact handles and evidence to the coordinator. These are proposed interfaces, not the unreleased Claude functions shown in the video.</p>
+<p>For the RLM experiment, keep a large document or prompt in external state and give the model its metadata plus <code>peek</code>, <code>slice</code>, and search operations. Permit bounded recursive analysis over selected slices. This follows the <a href="https://arxiv.org/html/2512.24601v1">RLM paper’s design</a>; it does not establish that Claude Code already implements the full approach.</p>
+<p>Context editing is a separate concern. Anthropic’s documented clearing can invalidate prompt-cache prefixes. Meta’s <a href="https://arxiv.org/html/2609.37725">Context Language Models paper</a> studies cache reuse for edited histories; replicating that serving method requires control of the model-serving stack. A gateway alone cannot add it to a hosted model API. <a href="https://platform.claude.com/docs/en/build-with-claude/context-editing">Anthropic context editing</a>.</p>
+</div></section>
+<section class="band" aria-labelledby="evaluation-and-release-gates"><div class="wrap prose">
+<h2 id="evaluation-and-release-gates">Evaluation and release gates</h2>
+<p>Run direct MCP and Code Mode against the same model, fixtures, task wording, and tool permissions. Include successful and failing tasks. Measure correct answers, complete pagination, model input/output/cache tokens where observable, elapsed time, upstream call counts, retries, execution cost, and what data reaches the model. Under subscription access, report observable usage and runtime rather than inventing per-task dollar charges.</p>
+<p>The release check should prove: correct results on the fixture; bounded output; blocked forbidden calls; handled rate limits and expired auth; no cross-session state leakage; cancellation; and safe treatment of partial completion. Start with read-only operations. Add mutations after per-inner-call policy and replay handling work. A single approval of a generated script does not establish authorization for every operation inside it.</p>
+<p>For a planning allowance only, expect a working pilot before a custom production gateway. Tool quality, auth differences, and restart semantics determine the effort. This research does not support a reliable calendar or cost estimate without inspecting the selected connectors and deployment target.</p>
+</div></section>
+<section class="plain" aria-labelledby="reuse-limits-and-remaining-gaps"><div class="wrap prose">
+<h2 id="reuse-limits-and-remaining-gaps">Reuse, limits, and remaining gaps</h2>
+<p>Executor’s inspected repository license is MIT; Cloudflare’s package and open-source Monty are also MIT. UTCP Code Mode uses MPL-2.0. Verify the exact tag and preserve applicable notices before packaging. Hosted service terms and paid enterprise editions are separate from source licenses. <a href="https://github.com/UsefulSoftwareCo/executor/blob/main/LICENSE">Executor license</a>, <a href="https://github.com/cloudflare/agents/blob/main/LICENSE">Cloudflare license</a>, <a href="https://github.com/pydantic/monty">Monty source</a>, <a href="https://github.com/universal-tool-calling-protocol/code-mode">UTCP source</a>.</p>
+<p>Runtime boundaries vary. Executor describes cooperative interpreter limits rather than process isolation; Browser Use explicitly runs with its worker’s user privileges; UTCP’s Node VM claim does not establish hostile-code containment. Choose isolation for the actual deployment and threat model instead of assuming every “REPL” has the same properties.</p>
+<p class="callout callout-caveat"><strong>Confirmed:</strong> the named public products implement related execution patterns, and current docs provide viable replication components. <strong>Unconfirmed:</strong> the video’s future Claude context APIs, portable savings percentages, universal Codex rollout, and production behavior of any proposed build. No deployment or local comparison benchmark ran during this research.</p>
+<p>To verify the remaining practical questions, run the synthetic pilot, check the chosen release’s license and limits, inspect each connector’s auth and pagination behavior, and compare measured task outcomes. No private pricing figures are needed to choose the first prototype.</p>
+<p>Research used parallel primary-source lanes, local crawl4ai harvesting, the video’s full automatic captions and sampled frames, and an independent evidence review. No paid Firecrawl calls were used. The linked primary documents are the source pack; company claims describe documentation, not independently reproduced product performance.</p>
+</div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <span class="foot-k">Design credit</span>
+    <p>Design reference: the approved <b>ClickUp</b> style from Refero Styles, adapted to a research report: white canvas, <code>#e9ebf0</code> bands, Onyx <code>#090c1d</code> headlines, Brand Violet <code>#6647f0</code>, Plus Jakarta Sans, pill navigation and one conic border. Diagrams follow the diagram-design skill's architecture conventions (orthogonal connectors, accessible SVG).</p>
+    <span class="foot-k">Source</span>
+    <p>Converted from <code>outputs/mcp-code-mode-build-map.md</code>. Static HTML, no scripts.</p>
+    <a class="pill" href="https://styles.refero.design/style/efcb73cb-b84a-4ae7-9a2b-e1116f79f130">Design system: ClickUp via Refero Styles</a>
+  </div>
+</footer>
+</body>
+</html>

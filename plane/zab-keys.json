@@ -1,0 +1,105 @@
+{
+ "project_id": "0de778e4-b5fb-4ec6-9cff-93f9d923fda2",
+ "issues": [
+  {
+   "key": "ZAB-1",
+   "title": "Q1 Decide: which AI business makes the most money for the least work (dogfood fit)",
+   "module": "Meeting Q&A"
+  },
+  {
+   "key": "ZAB-2",
+   "title": "Q2 Keep a proven-vs-trending list current",
+   "module": "Meeting Q&A"
+  },
+  {
+   "key": "ZAB-3",
+   "title": "Q3 Decide top 2 marketing channels and the automation stack for each",
+   "module": "Meeting Q&A"
+  },
+  {
+   "key": "ZAB-4",
+   "title": "Q4 Build the marketer and video-creator watchlist per channel",
+   "module": "Meeting Q&A"
+  },
+  {
+   "key": "ZAB-5",
+   "title": "Q5 Decide the agent-team method and the first 3 role agents",
+   "module": "Meeting Q&A"
+  },
+  {
+   "key": "ZAB-6",
+   "title": "Q6 SEO/AEO baseline audit of zerosumsolutions.com",
+   "module": "Meeting Q&A"
+  },
+  {
+   "key": "ZAB-7",
+   "title": "Q7 Hormozi: write the Offer Brief and Leads Brief for the chosen model",
+   "module": "Meeting Q&A"
+  },
+  {
+   "key": "ZAB-8",
+   "title": "Decide canvas path: Paper now, our canvas in Mish later (or not)",
+   "module": "Creative canvas"
+  },
+  {
+   "key": "ZAB-9",
+   "title": "Reconnect Paper MCP and test it on 3 real ZeroSum assets",
+   "module": "Creative canvas"
+  },
+  {
+   "key": "ZAB-10",
+   "title": "Spike: Savee boards into zs-design references",
+   "module": "Creative canvas"
+  },
+  {
+   "key": "ZAB-11",
+   "title": "Authenticate Rebrand Gallery MCP and build one industry reference pack",
+   "module": "Creative canvas"
+  },
+  {
+   "key": "ZAB-12",
+   "title": "Spike: storyboard flow brief -> frames -> clip (Higgsfield + HyperFrames)",
+   "module": "Creative canvas"
+  },
+  {
+   "key": "ZAB-13",
+   "title": "Locate the local Higgsfield clone",
+   "module": "Creative canvas"
+  },
+  {
+   "key": "ZAB-14",
+   "title": "business.operating_brief read-only MCP tool in zs-business",
+   "module": "Domain MCPs"
+  },
+  {
+   "key": "ZAB-15",
+   "title": "marketing.campaign_readiness read-only MCP tool",
+   "module": "Domain MCPs"
+  },
+  {
+   "key": "ZAB-16",
+   "title": "design.research_brief MCP tool in zs-design",
+   "module": "Domain MCPs"
+  },
+  {
+   "key": "ZAB-17",
+   "title": "Dogfood week 1: 1 UGC ad, 5 short clips, 3 AEO articles for ZeroSum",
+   "module": "Marketing engine"
+  },
+  {
+   "key": "ZAB-18",
+   "title": "Write the 3 role-agent profiles (tools, model lane, done-check, gate)",
+   "module": "Agent team"
+  },
+  {
+   "key": "ZAB-19",
+   "title": "Invite the team to ZS LazyGurl",
+   "module": "Project ops"
+  },
+  {
+   "key": "ZAB-20",
+   "title": "Review plan v2 (Sol + Carbon audit, Fable refine) against v1",
+   "module": "Project ops"
+  }
+ ]
+}

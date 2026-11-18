@@ -1,0 +1,464 @@
+00:00 Has Fable 5.2 finally killed the AI ​​junk?  Well
+00:03 , not exactly.
+00:05 Unfortunately, AI junk is not going away.  It
+00:08 will just look different as these
+00:10 models get better and better.  What you
+00:12 see here is the new face of AI junk
+00:15 .  This was created by Fable 5.2, and it's objectively
+00:18 not bad.  This is not the purple
+00:21 gradient mess we saw in
+00:23 2024.  This is pretty good, but
+00:25 extremely generic, and it's immediately
+00:27 clear that it was Claude's code that did it.
+00:30 But the problem is that one request
+00:32 won't change that.  You can call Fable 5.2
+00:34 whatever you want.  You can say, "Hey, I
+00:36 want you to be creative."  "I want
+00:38 you to think outside the box."  "I want
+00:40 you to build a premium-level site," and
+00:42 he'll create interesting things like you see
+00:44 here.  But do they drive conversions?  And
+00:47 most importantly, can you actually
+00:49 add your own flavor?  Do you control the
+00:51 creative process or do you just use
+00:54 Fable 5.2 like a slot machine, saying "
+00:56 be creative" and hoping for a
+00:58 reasonable outcome?  We don't need a
+01:01 slot machine.  Instead, we want
+01:04 Fable 5.2 to be the engine of the car
+01:06 we drive.  To do this, we need a
+01:09 consistent, repeatable workflow that
+01:11 allows us to embody our taste.  And that's exactly what I'm
+01:14 going to show you today.  So, the
+01:16 workflow that I will talk about today
+01:17 consists of four stages.  It's taste,
+01:20 tools, direction, and settings.
+01:22 Regarding taste, I'll show you where to find
+01:24 references and inspiration that you can
+01:26 use in Claude so you don't have to start from
+01:28 scratch.  Regarding tools, I will show you which
+01:31 skills can really improve your
+01:33 results.  Regarding direction, I will show you how to
+01:35 choose an aesthetic style.  This can be
+01:37 really difficult if you don't have any
+01:39 design experience.  For example, where do we
+01:41 even begin with prompts?  We'll
+01:42 look into it there.  And finally, regarding
+01:44 settings, I'll show you how to create
+01:46 elements like an adjustment panel
+01:48 similar to the one in Claude design, which
+01:50 allows us to iterate very quickly
+01:52 to get results that we
+01:54 really like.  But to defeat AI
+01:56 junk, we must first understand
+01:58 it.  Again, we are talking about
+02:00 overall average results.  I would
+02:03 consider this AI junk.
+02:05 It was a very simple prompt.  He didn't
+02:07 use any skills, and you
+02:09 see a lot of the hallmarks of AI.  First
+02:11 of all, we have a serif header.
+02:13 Can you guess what will be number two?  It
+02:15 will be this italic font at the end.  Next,
+02:18 what do we have here?  We have "brow"
+02:20 headlines.  Everything is always signed, either from
+02:22 above or below.  Next we have a cream
+02:25 background, and then these buttons, which are almost everywhere.
+02:27 Kudos to Fable 5.2 for not making
+02:29 them too rounded like we usually
+02:31 see.  But a successful
+02:33 front-end design workflow isn't just about noticing
+02:35 such things and getting rid of them.  For example,
+02:38 if I change the font, remove the italics, and
+02:40 get rid of, you know, those "eyebrows," will
+02:42 that necessarily make the product better?
+02:44 Not necessarily.  What makes a product
+02:46 good, what makes this front-end design
+02:48 quality—it's very subjective.  That's why we
+02:50 keep talking about taste, taste, taste.
+02:52 You've also heard that AI has no taste.  Well,
+02:54 that's why the first step of this
+02:56 workflow, taste, is so important.  You
+02:58 have to develop your own taste.  What do
+03:00 you think actually looks good?  And
+03:02 then, how do you formulate it?  This is a bit
+03:04 complicated.  It's actually very, very difficult
+03:07 to explain why you like certain
+03:09 things.  So instead of expecting
+03:11 ourselves or anyone else to be able to
+03:13 verbally explain to Claude what we want,
+03:15 why don't we just go online,
+03:17 search the internet for sites and designs
+03:19 we like, and just show
+03:21 them to Claude?  Essentially, give him a moodboard
+03:23 he can work with.  Well, that's exactly what
+03:26 you'll do in the first step.  And in the
+03:28 rest of the video, we're going to be demonstrating how
+03:30 to create a web page for this app
+03:32 called 14. It's basically an app
+03:34 that helps people find campsites or
+03:37 places on public lands where they can
+03:39 camp with a tent.  Imagine something
+03:41 like wild camping.  So when it
+03:43 comes to finding inspiration,
+03:45 fortunately, there are plenty of places to
+03:46 turn.  Some of my favorites are
+03:49 Pinterest, Dribbble, Twitter, and even
+03:51 component pages like 21st.dev
+03:54 .  The idea is that you just need to
+03:56 get out there and start looking for things you
+03:58 like.  Ideally, you already have some kind of
+04:01 repository or perhaps a saved folder on your
+04:03 computer with screenshots of web designs
+04:05 that you really like.  But if you have
+04:07 n't created one yet, you just need to
+04:09 start now, and I suggest choosing one
+04:11 of these sites to start your
+04:13 journey.  So, let's take Pinterest for example
+04:16 : we're essentially building SaaS—
+04:18 software as a service.  So
+04:21 I don't have to be too
+04:22 specific when I say, you know, hey, we're
+04:24 doing something camping-related.  I
+04:26 might just do SaaS UI design
+04:29 or SaaS web design just to
+04:31 get things moving and see if
+04:33 anything catches my eye.  The same goes for
+04:36 Dribbble.  If I just type, for example
+04:39 , "landing page SaaS", what do I get?   There
+04:41 will be a bunch of things that I may or
+04:43 may not like.  And the idea is that
+04:46 when I find something interesting, I just
+04:48 take a screenshot and upload it to
+04:51 Claude Code.  And honestly, I think the
+04:53 best place to find really
+04:55 good design is Twitter.  There
+04:57 are a bunch of great web designers in this app.  And
+04:59 if you start following them, you'll
+05:01 constantly see things in your feed
+05:03 that make you stop, say "
+05:05 wow," and just add it to your
+05:06 collection.  Earlier I mentioned the idea of
+05:08 storing all these screenshots for a
+05:10 long time in some folder on your
+05:12 computer.  You can also turn
+05:14 this into a web application.  I called mine "
+05:16 taste repository" and I have a lot of
+05:18 links here that I ask Claude Code to look at
+05:20 when looking for
+05:23 web design inspiration.  So the idea is the same.  I have a
+05:25 bunch of screenshots of different things I
+05:27 found online.  I gave them all to Claude
+05:29 Code and said, "Hey, just turn this
+05:31 into a repository of my taste, so to speak."
+05:33 It breaks everything down into collections, and the idea is
+05:36 that instead of having to open that
+05:38 folder on my computer at any given time,
+05:40 I can just let Claude programmatically
+05:42 browse through it.  So if you're doing
+05:44 front-end design, I highly recommend
+05:47 doing something like this.  Here in my
+05:48 taste vault, I think it
+05:50 looks pretty cool.  I
+05:52 like it.  I will also add something like this
+05:55 as an example.  And I think the overall
+05:57 landing page layout of this example is
+05:59 also close to my heart.  Again, we don't
+06:01 necessarily have to focus on a
+06:03 specific style right now.  We just throw in a
+06:05 bunch of what we like and, again
+06:07 , just point Claude in the
+06:09 right direction.  Now that you are
+06:11 happy with the examples you have found that you
+06:13 want Claude to work with
+06:15 , let's move on to step two—
+06:16 tools.  What skills do you need to
+06:18 have before we can start
+06:20 prompting.  When it comes to
+06:22 interface design, MCP and CLI fall
+06:24 into two categories.  The first is general
+06:27 design skills, and the two most important ones
+06:29 today are taste and impeccable.  They
+06:31 both work roughly the same.  The point is that
+06:34 they detect what they
+06:36 consider to be “AI junk” and get rid of
+06:38 it.  There are some minor practical
+06:40 differences, but the principle of their operation is
+06:42 as follows.  And again, they influence
+06:44 every stage of the design development process.  These are
+06:47 n't micro-skills like creating
+06:49 scroll animations or working with ASCII,
+06:51 anything like that.
+06:53 Should we use these large-scale,
+06:56 all-encompassing skills?
+06:59 I would say yes if you are new to
+07:01 interface design and Claude code.  They
+07:03 serve as an excellent support.  They create a
+07:06 reliable framework and ensure that your
+07:08 result will not be, relatively speaking, "
+07:10 sloppy."  However, as
+07:12 your experience grows, they become less and less
+07:14 necessary.  The second group of skills and MCPs
+07:16 are those that give Claude code capabilities
+07:19 that it does not have at all, namely:
+07:21 image and video generation.
+07:24 For this, I usually rely on the Higgs
+07:26 Field MCP, as it provides access to
+07:28 all modern image and
+07:31 video generators.
+07:32 The ability to add images to a
+07:34 page definitely gives a premium
+07:36 look to what you create.  That's why I
+07:38 find this tool extremely
+07:40 useful.  To use the Higgs Field
+07:43 MCP, simply go to
+07:45 Higgsfield.ai, go to the MCP, and
+07:47 click “add Higgsfield to Claude.”
+07:50 We need to connect it in the
+07:51 desktop application.  Copy the link
+07:54 to MCP.  In the desktop app, go
+07:56 to the "customize" section on the left.  Select "
+07:58 connector" and then "add custom
+08:00 connector".  Insert the link, give
+08:02 it any name and click "
+08:04 continue".  After that, you will need a
+08:06 Higgs Field account and the system will guide
+08:08 you through the authentication process.  After
+08:10 that, Higgsfield skills will be added,
+08:12 meaning Claude now has access
+08:14 to virtually any video
+08:17 or image generator.  Honestly, apart from these
+08:20 skills, Higgsfield MCP, taste and
+08:21 impeccable, everything else depends on
+08:24 specific needs.  My advice, and I think this is something
+08:26 we're seeing all over the place as
+08:29 these models get better, is don't
+08:31 just try to add 10,000
+08:33 front-end design skills to your stack.  You are just
+08:35 one skill away from getting
+08:37 quality results.  It really
+08:39 comes down to the workflow, these
+08:41 references, and everything we're talking about today
+08:42 .  Try not to overload
+08:45 it with unnecessary skills.  Honestly,
+08:46 if you're ever unsure whether to
+08:48 use Impeccable, whether to
+08:50 use Taste, or just
+08:52 rely on pure Claude, you
+08:53 can always ask Claude to provide
+08:55 results with
+08:57 or without these skills so you can literally
+08:59 see what your site would look like with
+09:00 or without all these add-ons.  So
+09:03 , we've completed steps one and two: taste and
+09:05 tools.  Now we move on to
+09:07 direction.  This is where we start to create
+09:09 prompts and decide on a specific
+09:11 design or aesthetic direction.
+09:14 I have now updated some of my references
+09:17 .
+09:18 I dug deeper into Pinterest, searched for
+09:20 SaaS interfaces for hiking and camping, and
+09:22 took some screenshots, which you see
+09:25 here, and they will become the basis for our
+09:27 references.
+09:28 Now the prompt looks like this.  So,
+09:31 basically, I'm just saying that I'm creating a landing page
+09:32 for 14, our fictional app
+09:34 that finds free, legal, and
+09:36 remote camping spots on
+09:38 public lands.  I'm just explaining what this
+09:40 app is and what I'm trying
+09:41 to create.  I say: look at the
+09:43 references I added to get an idea of
+09:45 what kind of aesthetic I like.  It is important
+09:47 that I ask you to consider these references
+09:49 when creating and propose three
+09:51 landing page options for this application.
+09:55 Make them very different.  You can
+09:57 generate images using
+09:59 the Higgsfield if you see fit.  I do
+10:01 n't necessarily know yet what exactly it should
+10:03 look like.  I know I have certain
+10:05 references.  Since I'm a visual person, I ask
+10:07 Claude to create three landing pages for me in
+10:09 three very different styles, and we'll
+10:11 build from that.  Maybe you
+10:13 already know the exact style you want to
+10:15 choose.  If so, great.  But I think a lot of
+10:17 us need to see it first
+10:19 .  As with many other things
+10:20 related to artificial intelligence and
+10:21 Claude, you don't need to know
+10:22 all the answers right away.  Just ask Claude
+10:24 what he thinks is best and let him
+10:25 give you a bunch of different options.
+10:27 So that's exactly what we're going to do now: let's give
+10:29 Claude a job to create
+10:31 some landing pages for us.  So, here are the three options
+10:33 that Fabble 5.2 ultimately gave us.  He
+10:36 shows them all side by side.  On the left we have a "
+10:38 survey".
+10:40 In the middle is "diorama" and on the right is
+10:43 "almanac".
+10:45 I see them all side by side, but each can be
+10:48 expanded.  Here is the "survey" option.  That's
+10:50 pretty cool.
+10:52 I can customize items right on the
+10:55 home screen, which is interesting and a significant
+10:57 difference from the initial result of
+11:00 Fabble 5.2.  Again, we are moving away
+11:03 from patterns.  Let's scroll further, what do we have here
+11:05 ?  Another image that is actually
+11:08 interactive.
+11:10 We have a cool picture and an interactive
+11:12 slider.
+11:13 It looks pretty good.  Next we have a "
+11:16 diorama".  First impression—
+11:19 I like this option the most out of all the ones we've
+11:21 seen.  Probably because he has his own
+11:23 character, you know?  When it
+11:25 comes to design, everything is very
+11:27 subjective.  I can imagine that
+11:29 some people prefer the first option
+11:31 over the second, but I like this
+11:33 design.  It reminds me of those
+11:35 Airbnb commercials, remember, like
+11:37 plasticine animation?  Was that last
+11:40 year or something?  Although there are some minor
+11:42 flaws, such as the image
+11:44 overlapping slightly on the early access panel
+11:46 .  I'm not sure if I like the
+11:48 combination of green with green, but
+11:50 maybe it's not bad.  I don't know.  I
+11:52 just like the nature of this
+11:54 option.  This is cool.  Again, I
+11:57 like the interactive elements here.
+12:00 Turn on, turn off.  This is also
+12:02 regulated.  Pretty reliable.  I think it would be
+12:05 interesting if this part was just a
+12:07 footer element, if you know what
+12:10 I mean.  So, I like the idea of ​​the second
+12:12 option, although, of course, it still needs to be
+12:14 worked on.
+12:16 We have the "almanac" option.
+12:19 I think he's a bit too neat, and
+12:21 that's not exactly what I like.  Too
+12:24 clean for me.  Not a big fan.
+12:26 So, the choice is definitely between the first and the second.  I
+12:28 understand why many people like the
+12:31 first one, but I will say that I choose the second one.
+12:33 Now I have several options to choose from.
+12:36 At this stage of the workflow, step
+12:37 three, we're talking about directions, I
+12:39 can say, "Hey, Claude Code, I
+12:40 like number two."  Now give me
+12:42 three different versions of number two, the
+12:44 diorama versions.  And then I want three versions of this
+12:46 , right?  You can keep asking
+12:48 him to create more and more
+12:49 macro iterations, or you can say, "
+12:51 Hey, you know what?"  I like the
+12:53 diorama style.  Let's focus on number
+12:55 two and then move on to step four,
+12:57 which is the setup phase.  And
+12:59 it's actually about more microscopic
+13:01 adjustments.  This is where we
+13:02 go in and start
+13:04 making the more specific changes that we
+13:06 need, and this is where we add the
+13:08 settings panel, because the problem you're
+13:10 going to run into at this point is that
+13:12 you're going to have to keep asking,
+13:14 "Okay, let me give you a request to
+13:15 fix this, this little thing, and
+13:17 another request to fix the color
+13:19 ."  Let me give you another request to
+13:21 do X, Y, and Z, and you're constantly
+13:22 relying on yourself to
+13:24 come up with requests for fixes.  But what
+13:26 if instead all these things I
+13:27 want to change were just toggles
+13:29 or sliders so I could
+13:31 see a bunch of different options at once very quickly
+13:32 ?  This is what the settings panel will give us.
+13:34 This is what we see in tools
+13:36 like Claude Design, but we can
+13:37 take it to the max by simply giving the
+13:38 appropriate request.  So, this query
+13:40 would sound something like this.  So now I
+13:42 want to move forward with the diorama option,
+13:45 but I want to see even more adjustments
+13:47 .
+13:48 Could we create some kind of
+13:50 settings panel with sliders and toggles
+13:52 so we can change various elements
+13:55 on the web page itself, like fonts,
+13:57 element animations, or shadows?  I want
+13:59 you to be as detailed as possible
+14:01 about the number of elements that
+14:03 will be displayed on this panel.  I want to be
+14:05 able to edit a lot of things
+14:06 through this panel so I can do
+14:08 iteration after iteration.  So even things that
+14:10 you think I wouldn't necessarily
+14:11 change, add them in there, surprise
+14:13 me, and then show me the result when you're
+14:15 done.  And let's see what he
+14:17 says about it.  So here's the
+14:19 settings panel on the right, and it gave us
+14:21 101 controls.  So, he had a good time
+14:23 with it.
+14:25 A few changes were made right away, so you see, it fixed the
+14:27 early access issue we were
+14:29 seeing earlier.  But let's
+14:31 look at some of the controls.  There
+14:33 is a "Surprise Me" button here, and if you click
+14:35 it, it will perform a full setup.
+14:37 I mean, you know, it's like a slot machine
+14:40 .  We actually built it in here, which
+14:43 I think is quite interesting.  Although we
+14:45 can always just reset the settings.  We
+14:47 can change the palette.  Right now we have
+14:49 "sage" selected, but we can change it
+14:51 to "desert," "lake," "wildflowers," "
+14:53 dusk," or whatever.  Again,
+14:55 the idea of ​​this settings panel is to
+14:57 quickly cycle through the options until
+14:59 you find something you like.  We can
+15:01 change the background texture.
+15:03 I can adjust the main element itself
+15:05 , its actual size.  I can raise
+15:08 it or lower it closer to the header.
+15:10 We can tilt it if we want.
+15:12 Even change the season or, in fact,
+15:14 the shade.  You can make it a little
+15:16 autumnal.  We can also apply this
+15:18 color to the entire clay graphic if
+15:20 we want.  Adjust shadows.  You can even
+15:23 customize the style of the mark: whether we want a
+15:26 ring, a dot, or a drop.  You can
+15:28 customize the animation.  We can play
+15:30 it when scrolling back.  You see
+15:33 how it seems to jump when it appears.  All of this
+15:35 can be edited here.
+15:37 As you can see, we could spend another 20
+15:40 minutes going through any changes we
+15:42 want.
+15:45 And this becomes the final step for Fable 5.2 to
+15:47 produce results, not just generic
+15:50 templates.  That concludes today's
+15:53 video.  I hope you understand the main points
+15:55 : the workflow, the idea of ​​adding
+15:56 your own flavor, using the right
+15:58 tools, and choosing an artistic
+16:00 direction before turning those
+16:02 switches to get a result that
+16:04 doesn't look formulaic and matches your
+16:06 intention.  You can apply this to
+16:08 any of your web design ideas.  So, as
+16:11 always, let me know what you think.
+16:13 Be sure to check out Chase AI Plus
+16:14 if you want to access my
+16:16 Cloud Code masterclass, and see you there
+16:18 .

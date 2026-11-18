@@ -1,0 +1,107 @@
+[
+  {
+    "title": "The End of the Static Screen: Architecting Intent-Driven UX \u2014 Gus Iwanaga, commercetools",
+    "url": "https://www.youtube.com/watch?v=QrMcNe2jjt8",
+    "video_id": "QrMcNe2jjt8",
+    "collections": [
+      "Liked videos"
+    ],
+    "channel": "AI Engineer",
+    "description": "Gus Iwanaga opens by disowning his own session title, then shows the demo that did not work. His team asked their system for a sales report for Q1 four times over. It returned four different layouts: different KPI cards, different charts, different amounts of text, and copy that drifted from Q1 in one run to January and March in another. He would not ship it. None of that was a model failure. It was the consequence of handing a model a component catalog and asking it to compose the experience, which is precisely what his team had done. The rest is what they built instead, at a company carrying more than 300 APIs.\n\nHe lays the choices out as a spectrum of control. At one end you ship a fixed component and the agent only decides when to show it, which suits an opinionated flow. At the other the model emits markup that renders inside a sandboxed frame, which he demonstrates working and then declines to ship, on the grounds that a business cannot control what it cannot predict. His team took the middle. An orchestrator classifies intent, calls tools, maps the results onto eligible components, and broadcasts a UI spec that renders as native components against a schema, so the output obeys the design system every time. Two problems stay unsolved and he says so. Something must still arrange whatever the agent selected, which his team addressed by teaching it atomic design and inverting the hierarchy to run from components upward. And the catalog becomes the contract between agent and interface, so every property in it matters.\n\nSpeaker info:\n- https://x.com/guhgoi\n- https://www.linkedin.com/in/gus-iwanaga/\n\nTimestamps:\n0:00 - Changing the title, and what he wanted to talk about instead\n2:26 - Forty years of adapting ourselves to the software\n3:35 - Three interfaces, and what onboarding people to them costs\n5:54 - The question that started it, at an API first company\n7:00 - The failure demo: one query, four different layouts\n9:20 - How the orchestrator works now\n11:35 - Control: shipping an opinionated component\n12:44 - Open ended: handing the whole thing to the model\n14:59 - Declarative, and the protocols that support it\n17:21 - Who arranges the components the agent picked\n18:30 - Borrowing atomic design, and flipping the hierarchy\n21:56 - When your team stops designing pixels\n\n---\n\nWatch along with the corrected transcript, summary, timestamps and resources on this talk's official AIE page:\nhttps://ai.engineer/talks/QrMcNe2jjt8-youtube-d397c38d2128f5f8c0d7\n\nJoin our upcoming AI Engineer conferences (see https://ai.engineer landing page):\n\n- AIEi Shanghai, November 5\u20136 \u2014 the first for meeting top Chinese labs and engineers\n- AIE CODE in SF, November 10\u201312 \u2014 the top AI Coding conference returns\n- AIEi Sydney, December 7\u20138 \u2014 the first AIEi run alongside NeurIPS 2026 in Sydney\n\n---",
+    "duration": 1398,
+    "upload_date": "20260901",
+    "links": [
+      "https://x.com/guhgoi",
+      "https://www.linkedin.com/in/gus-iwanaga/",
+      "https://ai.engineer/talks/QrMcNe2jjt8-youtube-d397c38d2128f5f8c0d7",
+      "https://ai.engineer"
+    ],
+    "caption_status": "retrieved",
+    "transcript_file": "transcripts/QrMcNe2jjt8.txt"
+  },
+  {
+    "title": "Agentic Sites: Building Hyper Personalized Websites \u2014 Carlos Sanchez, Adobe",
+    "url": "https://www.youtube.com/watch?v=jebp4V0vh30",
+    "channel": "AI Engineer",
+    "video_id": "jebp4V0vh30",
+    "collections": [
+      "AI EDUCATION",
+      "Liked videos"
+    ],
+    "description": "Carlos Sanchez types a request for a coffee machine he can use while camping, and the page assembles itself in under two seconds. Not a search result. A page, with camping appropriate machines, rewritten copy and a set of tips, generated for that one query. Adobe calls the goal an audience of one, which is the thing marketers have wanted for decades and could never afford. The site he demonstrates is a fully generated example, and the same tool will build one for any URL you hand it in about an hour. He did it to the AI Engineer site last week, and it produced a side by side comparison of two conferences on the fly.\n\nWhat keeps this from being a hallucination machine is how little it actually generates. Brand guidelines are strict, so the whole site becomes a corpus and retrieval grounds everything produced from it. Only certain blocks change, the hero, the product list, the navigation, the calls to action. Model choice is treated as a per site question rather than a global one, evaluated continuously across providers for accuracy and, unusually, for speed, because a page that takes six seconds has already lost. On their example the fastest configuration averaged 1.1 seconds against 4.6 for the runner up. His point is that this does not need a frontier model, since the work is choosing and arranging blocks.\n\nSpeaker info:\n- https://x.com/csanchez\n- https://www.linkedin.com/in/carlossg/\n- https://csanchez.org/\n\nTimestamps:\n0:00 - What an agentic site is trying to do\n2:20 - Personalizing blocks, not whole pages\n3:26 - Grounding generation in the site itself\n4:37 - The architecture behind the blocks\n5:46 - Evaluating models per site, for speed as well as accuracy\n6:58 - 1.1 seconds against 4.6\n8:07 - Why this does not need a frontier model\n9:16 - Pre generating a page before it is asked for\n10:23 - Letting marketers define the personas\n12:44 - Audience of one\n13:53 - Live demo: signals, buckets and a For You page\n15:09 - Asking for a camping coffee machine\n16:20 - Swapping models on the fly\n17:29 - Turning any URL into an agentic site\n18:42 - Where this goes next\n\n---\n\nWatch along with the corrected transcript, summary, timestamps and resources on this talk's official AIE page:\nhttps://ai.engineer/talks/jebp4V0vh30-youtube-76887db4d455a40ac4c7\n\nJoin our upcoming AI Engineer conferences (see https://ai.engineer landing page):\n\n- AIEi Shanghai, November 5\u20136 \u2014 the first for meeting top Chinese labs and engineers\n- AIE CODE in SF, November 10\u201312 \u2014 the top AI Coding conference returns\n- AIEi Sydney, December 7\u20138 \u2014 the first AIEi run alongside NeurIPS 2026 in Sydney\n\n---",
+    "duration": 1242,
+    "upload_date": "20260829",
+    "links": [
+      "https://x.com/csanchez",
+      "https://www.linkedin.com/in/carlossg/",
+      "https://csanchez.org/",
+      "https://ai.engineer/talks/jebp4V0vh30-youtube-76887db4d455a40ac4c7",
+      "https://ai.engineer"
+    ],
+    "caption_status": "retrieved",
+    "transcript_file": "transcripts/jebp4V0vh30.txt"
+  },
+  {
+    "title": "The #1 Claude Code Design Skill Just Got a HUGE Upgrade",
+    "url": "https://www.youtube.com/watch?v=RVeCbPg0liw",
+    "video_id": "RVeCbPg0liw",
+    "collections": [
+      "Liked videos"
+    ],
+    "channel": "Chase AI",
+    "description": "\ud83d\udfe1Higgsfield: https://higgsfield.ai/s/chase-h-ai-tgvvbT\n\u26a1Master Claude Code: https://www.skool.com/chase-ai\n\ud83d\udd25FREE community: https://www.skool.com/chase-ai-community\n\n\ud83d\udcbb Need custom work? Book a consult \ud83d\udcbb\nhttps://chaseai.io\n\nLets defeat AI slop with the number one design skill in the game, Impeccable.\n\n\n\u23f0TIMESTAMPS:\n0:00 - Intro\n0:33 - Impeccable Breakdown\n5:09 - Demo\n14:39 - Outro\n\nRESOURCES FROM THIS VIDEO:\n\u27a1\ufe0f Master Claude Code: https://www.skool.com/chase-ai\n\u27a1\ufe0f My Website: https://www.chaseai.io\n\u27a1\ufe0f Impeccable: https://impeccable.style/\n\n#claudecode",
+    "duration": 926,
+    "upload_date": "20260804",
+    "links": [
+      "https://higgsfield.ai/s/chase-h-ai-tgvvbT",
+      "https://www.skool.com/chase-ai",
+      "https://www.skool.com/chase-ai-community",
+      "https://chaseai.io",
+      "https://www.chaseai.io",
+      "https://impeccable.style/"
+    ],
+    "caption_status": "retrieved",
+    "transcript_file": "transcripts/RVeCbPg0liw.txt"
+  },
+  {
+    "title": "I Built My Entire Design System in Minutes With Claude Fable 5. Full Tutorial (Claude Code)",
+    "url": "https://www.youtube.com/watch?v=SrI1XTC7CNc",
+    "video_id": "SrI1XTC7CNc",
+    "collections": [
+      "Liked videos"
+    ],
+    "channel": "Build Great Products",
+    "description": "Get my free AI playbooks \u2192 https://skool.com/claudebuilders/about\nGet my full system to design AI products \u2192 https://skool.com/aiapps/about\nWork with me 1-1 \u2192 https://www.buildgreatproducts.com/product-studio\n\n\ud83d\udc49 Watch my 6-hour full course on how to build, launch and get customers with Claude code: https://youtu.be/_0E-dzhjCoY?si=P8wW_byqWR1ykTP-\n\nClaude Fable 5 is officially back, and there is 7 days at subscription pricing to make the most of it before it get's much more expensive.\n\nSo I want to help you get the most out of Fable 5 whilst you have access, and in this video I want to show you how to solve one of the biggest problems with AI coding agents - design.\n\nEveryone can build, but not everyone can build great looking and feeling products with consistent, professional UI.\n\nI walk through how I create design systems using BuilderOS and the design-system skill - to create a design system in just minutes and maintain consistency throughout your entire codebase with agents like Claude Code, Codex or Cursor.\n\nChapters:\n\n00:00 How to create professional design systems with Fable 5.\n01:06 Introducing the Builder OS open-source tool.\n03:32 Explaining the design system skill and its output files.\n05:15 Prompting Claude with an image reference.\n06:28 Answering the AI's clarifying questions about the design.\n08:26 Refining font choices for the design system.\n10:38 Reviewing the AI-generated design system.\n11:40 Using a claude.md file to enforce design rules.\n13:26 Recap of the complete design system creation workflow.\n\nFollow on social:\nhttps://www.linkedin.com/in/ashbychris/\nhttps://x.com/chris_bgp\nhttps://www.instagram.com/build.greatproducts/",
+    "duration": 909,
+    "upload_date": "20260702",
+    "links": [
+      "https://skool.com/claudebuilders/about",
+      "https://skool.com/aiapps/about",
+      "https://www.buildgreatproducts.com/product-studio",
+      "https://youtu.be/_0E-dzhjCoY?si=P8wW_byqWR1ykTP-",
+      "https://www.linkedin.com/in/ashbychris/",
+      "https://x.com/chris_bgp",
+      "https://www.instagram.com/build.greatproducts/"
+    ],
+    "caption_status": "retrieved",
+    "transcript_file": "transcripts/SrI1XTC7CNc.txt"
+  },
+  {
+    "title": "From fork() to Fleet: Designing an Agent Sandbox Cloud \u2014 Abhishek Bhardwaj, OpenAI",
+    "url": "https://www.youtube.com/watch?v=OqM67QG_Ikk",
+    "channel": "AI Engineer",
+    "video_id": "OqM67QG_Ikk",
+    "collections": [
+      "AI EDUCATION"
+    ],
+    "description": "Sandboxes unleash agents by giving them secure, fully functional computers where they can tackle diverse tasks with minimal setup. This talk explores the architectural challenges of building an agent sandbox cloud. We compare runtime isolation technologies and their trade-offs, examine persistence and storage as the next major unlock for agent capabilities, and discuss the key decisions involved in orchestrating and scaling sandboxes.\n\nAbhishek Bhardwaj works on Agent and Reinforcement Learning Infrastructure at OpenAI. He builds systems that enable large-scale model training in RL environments, as well as secure and scalable cloud sandboxes for OpenAI\u2019s agents. Before joining OpenAI, he created Arrakis, an open-source sandbox for AI agents. Previously, he worked at Google on ChromeOS and foundational microVM technologies, and at Replit on core infrastructure and early versions of Replit Agent.\n\nTimestamps\n0:00 Introduction and motivation for AI agent sandboxes\n1:31 Why AI models need tools and execution environments\n3:51 Product-side challenges: Security and the need for sandboxing\n6:44 Comparing research vs. product sandbox requirements\n8:24 Overview of the three pillars: Runtime, Persistence, and Orchestration\n9:05 First principles of Linux execution: System calls and security vectors\n11:15 Evaluating fork() and exec models\n12:06 Understanding containers: Namespaces and cgroups\n16:26 GVisor as an application kernel alternative\n18:29 Hardware-level virtualization (Virtual Machines)\n20:34 How VMMs (Virtual Machine Monitors) work with KVM\n23:16 Evolution of modern VMMs and Rust-based safety\n24:32 What defines a \"microVM\"?\n25:43 Orchestrating microVMs via APIs\n27:16 Trade-offs of microVMs (performance vs. security)\n30:05 The need for persistent storage in agent sandboxes\n31:40 Use cases for persistence: Reliability, long-running tasks, and research\n34:36 Design choices for disk snapshotting\n36:03 First principles of Linux block storage and file systems\n37:25 Implementing always-on vs. explicit persistence\n41:20 Scaling and orchestrating sandboxes at fleet level\n\n---\n\nWatch along with the corrected transcript, summary, timestamps and resources on this talk's official AIE page:\nhttps://ai.engineer/talks/OqM67QG_Ikk-from-fork-to-fleet-designing-an-agent-sandbox-cloud-abhishek-bhardwaj-openai\n\nJoin our upcoming AI Engineer conferences (see https://ai.engineer landing page):\n\n- AIEi Shanghai, November 5\u20136 \u2014 the first for meeting top Chinese labs and engineers\n- AIE CODE in SF, November 10\u201312 \u2014 the top AI Coding conference returns\n- AIEi Sydney, December 7\u20138 \u2014 the first AIEi run alongside NeurIPS 2026 in Sydney\n\n---",
+    "duration": 2673,
+    "upload_date": "20260713",
+    "links": [
+      "https://ai.engineer/talks/OqM67QG_Ikk-from-fork-to-fleet-designing-an-agent-sandbox-cloud-abhishek-bhardwaj-openai",
+      "https://ai.engineer"
+    ],
+    "caption_status": "retrieved",
+    "transcript_file": "transcripts/OqM67QG_Ikk.txt"
+  }
+]

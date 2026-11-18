@@ -1,0 +1,1429 @@
+00:00 This course you will learn how you can
+00:01 create these 3D animated interactive
+00:03 websites. All of that will be used uh
+00:06 with AI. We're not going to be using any
+00:08 3D software. Websites like these are
+00:11 possible in our day and age. The
+00:13 interactive scroll through websites.
+00:15 I'll share with you everything you need
+00:17 to know about websites, about AI
+00:19 websites using AI in this full course.
+00:21 So if you watch, you'll be able to
+00:23 generate images, assets, videos like
+00:25 these. So, make sure that you watch
+00:27 until the end and then you'll have the
+00:29 design skills, the technical skills to
+00:31 build websites with all of these
+00:33 interactions. I've built more than 100
+00:35 websites with AI and today I'll share
+00:37 with you the process of generating the
+00:39 assets, then converting that into actual
+00:42 3D model that will be interactive using
+00:44 AI. Uh, I'm not affiliated or sponsored
+00:47 with any of the tools that I'm
+00:48 mentioning in this video. There is no
+00:50 affiliate links. So, everything that
+00:51 I'll be sharing is just what I use
+00:53 personally. Feel free to use whatever
+00:55 you prefer. So let's start by looking
+00:57 for image that will turn into actual 3D
+01:00 interactive figure. So for example, I
+01:02 like this image. All I have to do is
+01:04 just copy that. Of course, I'd wanted to
+01:06 change it so it doesn't look like
+01:07 exactly like copy. Then I would just
+01:10 crop it in Figma. So I'm going to be
+01:13 using Figma for image generations, but
+01:15 you can use CHIGPT or whatever thing you
+01:17 prefer. And then for the prompt, it is
+01:20 very simple. There is a edit with prompt
+01:22 thing here. So if you use that you can
+01:24 just click that and for the problem I'm
+01:26 going to say turn this robot to look
+01:28 forward like front view and also please
+01:32 make it standing so I can see full
+01:34 height of this robot and stuff and
+01:37 remove the text elements as well as
+01:40 remove like the buttons and like the UI
+01:43 elements from this image
+01:46 and make sure that GPT image too
+01:48 selected and then we can just send it.
+01:50 Of course, I would like to increase the
+01:53 size. And let's wait and see what it
+01:54 comes back with. And this is what we've
+01:57 got. Actually, the right thing would
+01:58 need to be set. Create a front view,
+02:00 left view, and the back view, and the
+02:03 right view. So, you would get this
+02:04 image. Then, you would need to kind of
+02:06 separate it to separate images. And for
+02:09 the 3D thing itself, I found this
+02:11 website, again, not affiliated or
+02:12 sponsored with them. You would just
+02:14 click on here, select multiv- view, and
+02:16 then just upload all of these stuff in
+02:19 these folders.
+02:21 Once uploaded, just click on generate
+02:23 the model. And in the meantime, we need
+02:26 to start generating our UI elements. So
+02:28 for this, I'm going to go to motion
+02:29 sites. This is also not affiliated or
+02:32 sponsored. This is my personal website.
+02:33 So feel free to check that out. And here
+02:36 I want to find a UI that I'll paste my
+02:38 own the 3D form here. Let's start by
+02:41 typing something like robot in the
+02:43 search bar. And yeah, there is exactly
+02:45 this which I really like. So what I need
+02:47 to do is just copy this. And then once I
+02:50 scroll, maybe I can find some other
+02:52 stuff. But I think that's pretty good.
+02:54 So now let's go to actually building our
+02:56 UI elements. So let's go to claude and
+02:59 let's choose design. So I'm going to go
+03:00 to home and click on this design tab
+03:02 here. You can build it with cloud or
+03:05 with like Google studio with loable,
+03:07 whatever you prefer. And let's just
+03:09 paste the prompt. And I'm going to say
+03:10 build this. We don't really need Fable 5
+03:13 for this since this is just like a
+03:15 prompt. So Sonet 5 will do pretty good
+03:17 here. And then we just send this and see
+03:20 what it comes back with. And this is the
+03:23 result that we've got. Now we need to
+03:25 replace it with an actual 3D figure. So
+03:27 let's go back to our 3D model. And it's
+03:30 actually not interactive right now. So
+03:32 what we need to do is click on animate.
+03:35 Make sure to select good for humanoid.
+03:37 and then add an auto rink. Let's wait a
+03:39 couple of seconds for that. Once that
+03:42 finished, just click on export and let's
+03:45 choose uh GB,
+03:49 right? And then
+03:51 and then just click on export. And let's
+03:53 wait a couple of seconds more. Once
+03:55 there, you can see that it's downloaded
+03:57 to your computer. It is really
+03:58 lightweight. Now, we can just upload it
+04:01 to our cloud. So, just drag it into
+04:04 here. Okay, it says couldn't upload the
+04:07 file.
+04:09 Let's try to actually put that same
+04:11 prompt into cloud and not prompt uh the
+04:14 thing the 3D thing into cloud and seeing
+04:17 if it's going to accept it. So, I'm just
+04:19 going to drag it here. And as you can
+04:21 see, cloud does accept it. So, let's
+04:23 rebuild the whole thing with cloud.
+04:25 Let's create a new folder. Copy the
+04:28 prompt again. Paste into cloud. And then
+04:31 let's choose office 5 and build it
+04:33 quickly.
+04:35 Let's wait a couple of seconds until it
+04:38 finishes the job.
+04:41 Now, let's just drag our prompt, not a
+04:44 prompt, our 3D thing and say replace the
+04:49 background image with this model and
+04:52 make so the cursor so the model follows
+04:55 the cursor.
+04:57 And let's just send that and see what it
+04:59 comes back with.
+05:01 And there we have it. Just very simple
+05:04 quick that the illustration 3D thing
+05:07 that we built in less than 5 minutes.
+05:09 Let's now get into the second project.
+05:11 So you can take a break for a few
+05:12 minutes or get straight into building
+05:14 the next project.
+05:17 The second project would be to creating
+05:18 this scrolling website with this
+05:20 transition. So it is very easy to create
+05:23 and I'll share with you the whole
+05:24 process again. So let's go to Pinterest
+05:25 and here we will need to find basically
+05:27 just reference image that we want to
+05:29 use. So, let's say I like this image.
+05:32 And then I would scroll a little bit
+05:34 more down to find something else. Let's
+05:36 say I like this image as well. So, let's
+05:38 work with this one. And maybe just a
+05:40 little bit different. Let's work with
+05:41 this. Actually, this one has zero likes.
+05:44 So, probably the best option is this
+05:47 one. And the way that I want to turn
+05:49 this image into
+05:53 this video is by using AI again. So,
+05:56 let's find our project and let's copy
+05:59 image here. And then all I have to do is
+06:02 just add it with prompt and copy this.
+06:05 Paste it into here. And I'm going to say
+06:07 create the same image as this, the same
+06:09 position of the element, the the hand,
+06:13 but use this reference image for that,
+06:16 the styles and stuff like that.
+06:21 Keep it to be an Asian girl.
+06:27 And then we just click on edit this
+06:29 image and wait a couple of seconds. And
+06:31 here we have the result. So now we can
+06:34 just start like replace that. And for
+06:38 that we're going to be using C student
+06:40 2.0. So I'm going to use HFY and I'm not
+06:43 affiliated. No reference links for
+06:45 anything in this video. And then what we
+06:48 have to do is just upload this video
+06:51 that we had original as a reference. I'm
+06:54 going to go to motion sites and I'm
+06:56 going to find that design. So just click
+06:58 on recent. It is here on top. So all you
+07:01 have to do is just click on this and
+07:03 then we can just build it out. So let's
+07:06 go to new chat. Let's create a new
+07:08 folder and low cuz like this is
+07:11 literally a prompt
+07:15 and let's just send that and see what it
+07:18 comes back with it. our video that we
+07:20 can now upload as a reference to
+07:23 students 2. So the way that we're going
+07:24 to do that is we're going to upload one
+07:27 video as a reference and then say
+07:29 animate the video similar to how the
+07:31 image is animated. So here is an example
+07:34 there is this video and then I uploaded
+07:38 this image as a reference.
+07:41 Uh yeah I uploaded this image as a
+07:44 reference and I said animate this image.
+07:48 animate this image similar to how this
+07:50 video is animated and he created this
+07:53 video. So that's what we're going to do.
+07:55 We're going to just download this video
+07:58 from the prompt and then I'm going to
+08:01 just upload it to studentance.
+08:04 Make sure the student is to selected.
+08:05 Let's see how many seconds this video
+08:07 is. 7 seconds. So we can choose 7
+08:09 seconds here. and we're going to just
+08:11 copy this image from Figma.
+08:17 We're going to paste it straight into
+08:19 here.
+08:22 And let's wait a couple seconds. Again,
+08:24 just select the first image and then
+08:28 select the video. And for the prompt,
+08:30 create a video exactly as the video one.
+08:33 Do not change anything. 7 seconds, bit
+08:35 rate standard. And let's just click on
+08:37 generate. And in the meantime, let's get
+08:40 into our cloth. So, we can see that it
+08:41 generated our website exactly as as the
+08:44 prompt from a single prompt. Again, this
+08:47 is what you get from every single prompt
+08:49 at motion sites. That is why I built it
+08:52 cuz you don't want to spend a lot of
+08:53 credits on wasting something. But here,
+08:55 you can just find any design that you
+08:57 like. Um, we have 400 prompts, website
+09:01 prompts already. And I'm adding every
+09:04 single day at least five prompts. So,
+09:06 there's going to be a thousand prompts
+09:08 very soon.
+09:10 And just like that, we have the video in
+09:12 the styles, but with the image that
+09:14 might be our own product or even our own
+09:16 face or something that we can have in a
+09:18 matter of minutes. Now, let's just go
+09:20 back to Claude and ask, please replace
+09:23 the video in the first section to be
+09:24 this one. And then you either upload it
+09:27 or just send a link. And then let's just
+09:29 wait a couple of seconds to see the
+09:31 updated version. And there we have it.
+09:33 Let's just try to play uh make all of
+09:36 the content in the first section to be
+09:39 white except the halo s1 make it pure
+09:43 black
+09:46 and also the reserve button with the
+09:48 stroke pure black. So these two elements
+09:51 I want to try making them pure black and
+09:53 seeing how it's going to look like. Uh
+09:55 this section I think is pretty good in
+09:57 this color just for the diversity but
+09:59 let's wait and see what it updates with.
+10:01 And as you can see it working in real
+10:03 time. I can see that it's updated
+10:05 already our headline and then it updated
+10:09 the button which is great. Yeah, I think
+10:11 it's perfect. Let's move on to the third
+10:13 project. We will build this website with
+10:15 all of these interactions. You'll see me
+10:17 live building it, generating the images,
+10:19 the videos. Let's get into it. Go to
+10:21 cursor.com/d
+10:23 download and it'll take you a few
+10:25 minutes to install. To start, again,
+10:27 just click on this plus button and then
+10:29 you'll be able to start chatting with
+10:31 AI. I'm going to click new folder. Let's
+10:33 name it uh new website. And here I'm
+10:37 going to choose Crock 4.5.
+10:40 Hi, fast. And let's start from a simple
+10:42 prompt. We're going to say build as us a
+10:45 website for a AIdriven car company,
+10:49 fictional, let's say. And we're going to
+10:52 have around four to five sections. Keep
+10:54 the background pure black. I'll generate
+10:56 some images later. You don't need to
+10:58 worry about that.
+11:01 And let's just send that and see what
+11:02 would be the first result.
+11:07 And this is what we've got as the first
+11:09 draft. Uh we can improve on some things.
+11:11 First the fonts and second one I think
+11:13 the structure can be improved as well.
+11:15 Let's go to the website called motion
+11:17 sites. And here I showed you this in the
+11:20 beginning. I can copy the prompt. I can
+11:22 paste into my notes app. And now just
+11:25 basically copy this to get all of the
+11:28 styles. I can uh paste it here. Let's
+11:32 see. And I can say something like I will
+11:34 send you a prompt that is for unrelated
+11:37 websites. Please do not implement it.
+11:41 Take the design from that website and
+11:43 implement it into our new our current
+11:46 website. So the structure which is Ira
+11:50 uh the website name the content the
+11:53 sections all of the copy that you
+11:55 already created the reserve join the
+11:58 first drive in the footer etc etc keep
+12:00 everything the same just apply the new
+12:02 design do not take anything from the
+12:07 previous uh from the prompt that I will
+12:09 send you below
+12:12 and now let's just send this prompt and
+12:14 see what it comes back
+12:18 And this is what we've got. As you can
+12:19 see, it looks very cool. We have now
+12:22 super cool fonts and the website looks
+12:24 much more engaging now, which is pretty
+12:26 cool. But again, we need to add some
+12:28 assets to make it look much more cooler.
+12:30 So, what I would do is just go to
+12:32 emotions.ai and find a background that
+12:34 you like. Since this is just a concept,
+12:37 I can just copy the link. And this is
+12:39 how the video will look like. we can
+12:41 apply that to the hero section of our
+12:44 website and later you can I also show
+12:47 you how you can generate custom assets
+12:50 for your website. So but for hero
+12:51 section I want to just paste this. So
+12:54 let's open it here and I'm going to say
+12:56 add this video as the background of the
+12:59 hero section and also apply to it
+13:01 blending mode of exclusion.
+13:05 And let's just send that and see what it
+13:06 comes back with. The reason that we need
+13:08 a blending mode it is exclusion. Let's
+13:10 take a screenshot of this background and
+13:13 let's paste it here. I'm going to
+13:14 increase this and let's now take a
+13:17 screenshot of the video. Basically, copy
+13:20 the image of here. And if I apply, you
+13:23 can see that the background of the video
+13:25 is different. But if I give it a
+13:29 blending mode of exclusion, it will now
+13:32 blend in naturally. So this is a CSS
+13:35 property that basically cursor as you
+13:38 can see apply to our video. And now we
+13:40 have animated video. Let's ask it to
+13:43 kind of move it a little bit up. Uh
+13:46 let's actually remove the words that
+13:49 says an AIdriven vehicle that reads the
+13:52 roads before you do.
+13:57 Let's remove that. And I think we don't
+13:59 need to change the position of the video
+14:00 because this is not really readable. We
+14:02 already have the description here. So as
+14:04 you can see it like very quick in terms
+14:06 of how it applies the edits for this
+14:09 section. We can generate something
+14:10 customly. Let's go to a website called
+14:13 landbook for inspiration. So there is
+14:15 another a lot of these websites that you
+14:17 can just look inspiration and I think
+14:20 actually XAI is a great place to look
+14:22 for some inspirations. Um so I can just
+14:25 see what kind of assets they have. This
+14:28 background looks pretty cool. I can just
+14:30 literally copy that and I can say add
+14:34 this image as the background of the
+14:37 product area one profile section.
+14:43 Again, this is just a concept. This is
+14:44 not a production website. So, I'm not
+14:47 sending it to the clients or anything
+14:49 like that. That's why I'm just copying
+14:51 these images just to show you how you
+14:54 can build very cool websites very
+14:55 quickly. add this image as the
+14:57 background of the product area and let's
+15:00 just put like this so it knows where to
+15:02 put it
+15:06 and then we can also like say you have
+15:08 to build something like that uh for this
+15:11 section. So, I'm just going to take a
+15:12 screenshot of this.
+15:17 And I'm also going to say,
+15:20 but actually that wouldn't make sense on
+15:22 the car website if we just add like an
+15:24 asset like this.
+15:26 Remove the stroke around this section
+15:28 and align the text in this section
+15:32 horizontally centered.
+15:37 remove this stroke
+15:40 uh around this image
+15:47 and let's copy this
+15:50 center this. Let's just send that and
+15:54 see what it comes back with.
+15:56 Basically, what it did, it's just
+15:58 centered the t text above it, which is
+16:01 not bad, but I think we can do something
+16:04 even more better. I'm going to say move
+16:07 this text inside of the image and center
+16:09 align it there. And also make it take
+16:13 the full width of the page so there is
+16:17 no paddings on the left side and the
+16:19 right side. And from the bottom and from
+16:21 the top add a kind of um gradient that
+16:27 will make the seamless transition from
+16:29 the color of our background to
+16:31 transparent if you know what I mean.
+16:34 And let's just send it and see what it
+16:36 comes back with. And this is what we've
+16:38 got. As you can see, this is exactly
+16:40 what I have mentioned. Even better would
+16:42 be if we can get this animated. So for
+16:45 animation, just feel free to use cling
+16:47 AI or Sydney 2.0. I'm going to check if
+16:50 I have something at motion size that
+16:52 will fit our style in terms of
+16:54 animations. I think this would look
+16:57 pretty cool. But of course, we can
+16:59 change the color. But all I have to do
+17:01 is say
+17:03 actually actually in the background in
+17:05 the second section let's place this
+17:07 video but make the saturation to be
+17:09 zero.
+17:13 And let's just send that and see what it
+17:15 comes back with. And this is what we've
+17:17 got. It's not really readable. So what
+17:19 we can do is do the same thing to reduce
+17:21 the opacity to 70% and also make the
+17:23 blending mode of exclusion. So let's see
+17:26 what it comes back and if it's going to
+17:29 look better now. Now if we have two
+17:32 videos ne one next by one it it is look
+17:35 a little bit distracting. So let's swap
+17:37 these sections. I'm going to say move
+17:40 the section which says the car form
+17:42 follows intention down two sections
+17:46 down.
+17:50 And also I'm going to remove this
+17:52 section completely since it's too
+17:53 similar to this one. And then we can
+17:56 just And I like how quick is um this
+18:00 model which is Grog 4.5 high fast.
+18:03 Usually I would if I have to do some
+18:06 edits I would pause the video but now I
+18:08 think I don't really need even to pause
+18:10 this of how quickly it is sometimes
+18:13 provides update. Yeah. As you can see
+18:14 that we already have this section moved
+18:16 down. And let's remove this section. So
+18:19 all I have to do is just copy that and
+18:21 I'm going to say remove this section
+18:22 completely.
+18:25 And I'm going to just paste all of this.
+18:27 And AI is great at figuring stuff out.
+18:30 So now we have
+18:33 remove that section. We need to do
+18:35 something creative here. Let's center
+18:36 align this section horizontally. Let's
+18:39 try to explain this time so you
+18:41 understand it. So I'm going to say
+18:43 center align this section horizontally
+18:46 with the box that is next to it.
+18:51 Hopefully it will not do the same as it
+18:53 did for the previous section.
+18:56 But now we need to figure out on some
+18:58 cool things that we can add. Yeah, as
+19:01 you can see, it did perfectly. Uh, one
+19:04 thing with AI models, they like to add
+19:07 this strokes or borders, and this is not
+19:10 usually great design practice to do
+19:11 that. So, let's say in the footer, there
+19:14 is a divider stroke above the footer.
+19:17 Let's get rid of that.
+19:20 And let's just send that and see if it's
+19:22 going to look better. Let's also preview
+19:24 how it looks on mobile. So, let's just
+19:27 drag it like this. And as you can see,
+19:29 it looks great on mobile. The AI created
+19:32 the mobile adaptation. This everything
+19:34 looks perfect.
+19:38 Let's see if it did. So, yeah, it did
+19:40 remove that. And now we'll need to just
+19:42 find a way to create something creative
+19:44 with this section. So for this section,
+19:47 let's actually place this image that we
+19:49 copied earlier. And we're going to say
+19:52 in the section which is experience for
+19:55 this uh placeholder, let's place this
+19:58 image inside of this. Remove the stroke
+20:01 from this image kind of sections. And
+20:03 also
+20:05 on that,
+20:07 let's add some stat section like two
+20:09 numbers. Numbers would be the same font
+20:12 size as the headline. And then under
+20:14 numbers, let's have a small description
+20:16 similar like four to five words.
+20:22 So it's just what I'm trying to do is
+20:25 add some kind of text in here so it
+20:28 doesn't look so empty. But let's wait
+20:29 and see what it comes back with and if
+20:31 we need to iterate on it. This is what
+20:34 we've got. Make rounded corners of this
+20:37 image around 30 pixels. And I'm also
+20:40 going to copy just like a random logo.
+20:42 Let's paste it in Figma. Make it white.
+20:48 Oops.
+20:51 Copy this as an image.
+20:58 And I'm going to say also place this
+21:01 logo and align it to the top inside of
+21:03 this card.
+21:07 And let's just wait and see what it
+21:08 comes back with. For the numbers, 0.2. 2
+21:12 seconds and 99.9%.
+21:14 Let's decrease the size by around 20%.
+21:20 Because now it's kind of distracting
+21:22 from the main headline and the main
+21:24 thing in web design is hierarchy. So,
+21:27 and yeah, this is the homepage. Let's
+21:29 ask it to create the rest of the pages
+21:31 which is model and experience. So, let's
+21:34 say that in the navbar there are two
+21:36 links which is model and experience.
+21:38 Let's actually build separate pages for
+21:41 them. Use the same font styles, the kind
+21:43 of design direction that we already
+21:44 established in the homepage. Just build
+21:47 those two pages with around each having
+21:49 four to six sections.
+21:52 And let's actually here select not fast
+21:55 but
+21:57 max mode. Let's do max mode.
+22:04 And with max mode enabled, let's send
+22:07 it.
+22:13 And here's the result. As you can see,
+22:15 it used the same kind of styles and
+22:18 design language that we already
+22:19 established to build the rest of the
+22:20 pages. And if you just spend a little
+22:23 bit more time on each of these section
+22:25 using the same techniques that I showed
+22:26 you in the beginning of this video,
+22:28 you'll be able to achieve the very cool
+22:30 result for this website in just a couple
+22:33 of hours or even less than that. Let's
+22:36 move on to the third project which would
+22:38 be building a website interactive
+22:42 website for a fintech company which is
+22:44 kind of these interactive cars that you
+22:47 will learn how you can build using AI
+22:49 and a website that you can build for a
+22:51 company with these cards for our future
+22:54 website. Just scroll through until you
+22:56 find something that you like. Another
+22:58 website for inspiration is Seesaw. Just
+23:00 go here and here there's a lot of
+23:02 different animated websites that you can
+23:03 take inspiration for your future
+23:05 website. You always want to see what
+23:07 looks good. You don't want to create
+23:08 something that AI would create without
+23:10 any inspiration. Once you found
+23:12 something, just take a screenshot and go
+23:14 to bold. Let's go to bold new. And here
+23:19 I'm going to just paste it. I usually
+23:21 like to select max just to give me a
+23:23 better uh version. And here I'm just
+23:26 going to say build a zero section but
+23:28 rewrite all of the text to be about a
+23:30 fintech website. Let's say we are mobile
+23:33 friendly bank and rewrite the whole text
+23:36 on that but keep the same number of
+23:37 characters.
+23:39 So for now we're just going to build
+23:41 this website and also I'm going to uh
+23:44 probably should have asked it to keep
+23:45 the background black and then we're
+23:47 going to add the interactive element in
+23:49 the center. So let's wait and see what
+23:50 it comes back with. And here's our
+23:52 result. And as you notice it doesn't
+23:54 look nothing like AI generated website.
+23:57 For example, the four horsemen of the
+23:59 apocalypses of AI generated websites are
+24:01 these. So we have this letter spacing.
+24:03 We have this kind of gradient plus uh
+24:06 light color background. Then we have
+24:09 this green color, this gradients on the
+24:11 cards. And as you've noticed, we don't
+24:14 have any of that just because we use
+24:16 some examples and some of the
+24:18 screenshots as well as some of the
+24:19 techniques. If you would just ask AI to
+24:22 build me here section for a fintech
+24:24 website. Let's say we're mobile friendly
+24:26 bank and this is what will it would
+24:28 generate. Let me show you in a bit
+24:30 without any prompts without any kind of
+24:32 references. And this is what you've
+24:34 received. This is really really AI
+24:36 generated website without any prompts.
+24:38 So this is not recommended if you would
+24:40 create like this. um still good as an
+24:43 MVP, but if you want to create like a
+24:44 professional website for your company,
+24:46 better to look something like this after
+24:49 we even add some interaction to it. So
+24:51 for interactions, there's a lot of
+24:52 different ways. You can go to
+24:54 twifersdev. There's a lot of different
+24:56 um components, you can go to
+24:58 shaders.com. There's a lot of different
+25:00 stuff that you can also add to your
+25:03 website. I'm going to take something
+25:05 from motion sites. So here I'm just
+25:07 going to click on sections and there is
+25:09 this animated cards component. This is
+25:11 exactly what we need for our project.
+25:13 So, I'm just going to click on copy here
+25:16 and I'm just going to go to our website
+25:19 that we just generated. I'm going to say
+25:21 place these cards on our hero section.
+25:26 Um, or I can just paste this and
+25:30 add this to our hero section. And let's
+25:34 just send and see what it comes back
+25:35 with. This is the result that we've got.
+25:37 We have the videos playing in the
+25:38 background. And we also have this
+25:40 interactive uh element that is moving.
+25:43 And what I want to do is just move it
+25:45 more to the right side so it doesn't
+25:47 overlap with the text. So that's what
+25:48 I'm going to say. Let's move this whole
+25:50 component around uh 100 pixels to the
+25:53 right side. And also let's uh write the
+25:57 headline in this way.
+26:00 And I also want to create a better kind
+26:02 of uh break points for this. So I'm just
+26:05 going to copy that. I'm going to paste
+26:06 it here. And I'm going to say send
+26:07 receive money. Uh, and here we're going
+26:10 to break from the new line instantly
+26:13 from your
+26:15 phone anywhere
+26:19 like this. So it's three lines
+26:22 and let's just send it and see what it
+26:23 comes back with. Let's make this card
+26:26 interactive. So similar to kind of this
+26:29 website where we can hover the mouse and
+26:31 some effect will do. This is very easy
+26:33 to do inside of Bolt. And for that, all
+26:35 that I have to do is just go to my
+26:37 project and I'm going to say uh since we
+26:39 have the connector, I'm going to click
+26:41 here and connector shatters is turned
+26:43 on. And now I'm just going to say add
+26:47 instead of the videos inside of our
+26:49 cards, let's have let's have some
+26:51 shatters. So you can choose randomly
+26:53 some that would fit here. And uh let's
+26:56 add a video inside of our cards. Let's
+26:58 just and see what it comes back with.
+27:00 This is the result that we have. We can
+27:02 hover. We can interact with our mouse
+27:04 and everything works well without any
+27:06 lags. If you've been following and
+27:08 you've been building something together
+27:10 with me, just take a screenshot or
+27:11 record a video, post it on Twitter, make
+27:14 sure that you tag me. I'm reviewing
+27:16 everybody who tags me and if I like your
+27:18 work, I'll contact you and we can work
+27:21 on some other components. But otherwise,
+27:23 this is a great way to grow your
+27:25 account. As you can see, I'm just
+27:26 posting what I do and my posts get
+27:28 consistently a lot of likes because
+27:30 Twitter is very visual space. So, if you
+27:32 tag me or tag a company uh that you
+27:34 build a website with, they probably can
+27:36 repost it as well if it's really really
+27:38 good quality. Let's build another
+27:40 project. So, by the end of this video,
+27:42 you'll have two portfolio ready websites
+27:44 of a good quality that you can share
+27:46 with your clients. So, the first one
+27:48 we're going to do, the second one that
+27:49 we're going to do today is this one. And
+27:51 the best way to find websites that you
+27:53 can build is going to the arts. There's
+27:56 a lot of beautiful 3D animated websites
+27:58 you can take inspiration from. So one
+28:00 that I like is this one. It has this
+28:03 cool mask effect behind the video which
+28:05 is a interesting thing to do. So we'll
+28:08 try to do that using bold today. So
+28:10 first I'm going to go to Pinterest and
+28:12 find a picture of the moon. All that I
+28:14 have to do is just type moon black
+28:16 something like that and just create it.
+28:19 Maybe we can take something like this.
+28:21 And I can just copy this. I'm going to
+28:23 go to Figma. If you're using a paid
+28:25 option of Figma, you'll have the ability
+28:26 to use Chai GPT inside of it. But feel
+28:29 free to go directly to Chad GPT. And I'm
+28:31 going to say increase the quality.
+28:34 And let's look at some other things that
+28:37 this video has. Yeah, nothing uh too
+28:39 much. So the quality, let's say increase
+28:43 the quality. And let's just click edit
+28:45 with GPT because this is uh too low
+28:48 quality. And then we're going to go to
+28:50 cling.ai to make the animation of the
+28:53 video. So just go to cling.ai and there
+28:56 you'll have the ability to animate it.
+28:59 Not affiliated with cling. Don't have
+29:01 any affiliate links with them, but just
+29:03 click on the
+29:05 uh on the explore tab and then you're
+29:07 going to click on video generation.
+29:11 You can just upload the image here and
+29:13 just say animate the image.
+29:16 For the actual prompt, you have can say
+29:18 something simple. Animate this. Make it
+29:19 spin. Make it spinning noticeable. Do
+29:21 not change the position or size. Make it
+29:23 looped. So not change the position or
+29:25 size will allow us to kind of mask it
+29:28 over the text so it's not uh so the text
+29:33 part of the text is not visible. Let's
+29:35 send it and see what it comes back with.
+29:38 In the meantime, let's build the UI of
+29:39 our hero section. So on motion sites,
+29:41 I'm just going to copy the UI. I'm going
+29:43 to go to bold and I don't want to really
+29:45 try to build something without this. So
+29:47 for the prompt, I like to put it into a
+29:49 new Google document here. So I'm just
+29:52 going to remove all of the stuff except
+29:54 the hero section. So once we generated
+29:57 the video, we can take a link from that.
+29:59 Let's just place it in here
+30:06 and copy all of this and send to the AI
+30:09 so we can see the first draft. Let's
+30:11 choose maximum quality.
+30:14 Take this prompt and I want to make few
+30:17 changes. First of all, the color should
+30:19 be black and white. So, no oranges, no
+30:21 off black colors. the black for the
+30:24 background and the white for the
+30:26 headlines, for the text. And for the
+30:30 video, just use this video that I
+30:31 provided and use 100% opacity. So, no
+30:34 overlays for it.
+30:37 And let's just send and see what it
+30:39 comes back with. And this is the result
+30:40 that we've got. To make the effect,
+30:42 we're just going to move the text at the
+30:45 top here. And then let me show you
+30:47 quickly how you can do that. So, you can
+30:48 do that by yourself. Basically, what we
+30:51 need to do is just draw a rectangle in
+30:54 Figma first. Make sure it aligns
+30:56 perfectly with our image. Then let's say
+30:58 we have a headline here.
+31:03 And then you can ask AI to just sub
+31:06 subtract. And now if you ask AI to do
+31:09 that, it will do that. Then you can just
+31:11 export this element from Figma
+31:17 as SVG and ask AI to subtract that. The
+31:20 fifth project is all about Figma. This
+31:22 is the only lesson that you'll need to
+31:24 use Figma for and I'll show you just the
+31:26 basics of how to create animations, how
+31:28 to just think about the design in a way
+31:31 that designer would. Figma is way not
+31:34 necessary like it was before, but I use
+31:36 it like once a month or something. So
+31:38 just having little understanding about
+31:40 it is useful. Let's get into it. Figma
+31:42 has recently just rolled out this update
+31:44 where you can animate websites right
+31:46 inside of it. And you don't have to do
+31:48 it manually. You can just ask AI
+31:50 basically click on this animation icon
+31:52 and then you can ask AI to animate this.
+31:56 So just like this animate this. And
+32:00 let's wait a couple of seconds. And
+32:02 there you have it. Let's preview it
+32:04 again. We have this animation that we
+32:06 now can customize. I can change the
+32:08 duration and this is example of very
+32:10 basic one but you can ask like some
+32:12 parallax stuff like if you have for
+32:14 example an element that you can place
+32:16 above it. We can ask Figma to kind of
+32:21 like put this element and animate the
+32:24 size or I can just replace the video I
+32:28 mean the video instead of picture. And
+32:29 once I click on the preview, we have
+32:32 this beautiful animation of revealing
+32:34 and then video playing in the
+32:36 background. And this is all that I'll be
+32:38 sharing in this video. I'll share all of
+32:40 my knowledge that I know about Figma. So
+32:42 you as a non-designer can create
+32:44 beautiful stuff. And actually now I can
+32:47 export this as a video from Figma. So if
+32:50 I click on export, it will begin the
+32:53 exporting process that I can share on
+32:54 social media that I can send to my
+32:56 clients without any design software or
+33:00 video software. Another reason I'm
+33:02 making this video is that Figma has very
+33:04 large community. So if you want to find
+33:06 something, you can just click on any
+33:08 element. I click on the background now
+33:10 and I click on find similar designs.
+33:13 Click on community. And here I can have
+33:15 access to a lot of different websites
+33:17 for a lot of different community from
+33:20 all community. Like if I like this
+33:21 design for example, I can just click
+33:23 insert. And there you have it. I have a
+33:26 new design that I can now very easy turn
+33:29 into code just by copying it and pasting
+33:32 into Figma make. By the way, the things
+33:35 that I'm sharing in Figma probably a lot
+33:37 of them are paid. I'm on $20 plan, which
+33:40 is not a lot, but this gives me access
+33:42 to all of the features that I'll be
+33:44 copying today. I'm not affiliated or
+33:46 sponsored by Figma, but I just wanted to
+33:48 share all of this. So, let's say you
+33:50 like this image, but you wanted to
+33:52 remove the background. All you have to
+33:54 do is just click on remove the
+33:56 background, and Figma will do it for
+33:58 you. Also, you can do way more stuff
+34:01 that I'll showing as well. So let's say
+34:03 I want to now change this car and make
+34:07 it look like it's a night. So let's say
+34:11 edit with prompt make it a night
+34:16 and I can just select chips image 2
+34:18 since this is the new model the best
+34:20 model and click on generate and see what
+34:22 it comes back with. And in just a few
+34:25 seconds, we have this result that is a
+34:28 night now. And we can just replace it.
+34:31 Of course, we'll need to change the
+34:34 website to a dark mode
+34:36 because it doesn't look great, but there
+34:38 is a plugin called dark mode magic. All
+34:42 you have to do is just click on it. And
+34:44 sometimes it does a great job, sometimes
+34:47 it doesn't do a great job, but we can
+34:49 just make it white. And yeah, but also
+34:54 the same thing can be done with any
+34:56 design. So if I click on this and let's
+34:58 say I say animate this and this is the
+35:01 result that you would receive. So as you
+35:03 can see we have this beautiful revealing
+35:06 animation. Let me preview it again.
+35:10 As you can see it animates everything
+35:12 perfectly.
+35:14 So this is what I like about Figma. But
+35:16 also as I mentioned before it's the
+35:18 biggest community. So in the design here
+35:21 just click on community and let's say I
+35:23 wanted to build a website for a company
+35:25 that has to do something with I don't
+35:28 know planes. So all I have to do is
+35:30 travel website and there is a lot of
+35:35 different websites that can be a
+35:37 starting point for your AI generated
+35:39 websites since you don't have to create
+35:41 all of the styles by yourself. You don't
+35:44 have to select the fonts, the sizes,
+35:46 everything will be already pre-built. So
+35:48 let's say I like something like this and
+35:50 I can combine it. So I can I can also
+35:53 open this one.
+35:55 I don't really like the hero section in
+35:57 this but I do like the second section.
+35:59 So all I have to do is just
+36:03 take it from here
+36:08 and just replace it.
+36:14 A lot of files. So yeah, let's just get
+36:16 rid of all of this stuff.
+36:18 And this will be built. This is not just
+36:20 the design. I'm just showing you like
+36:23 how it's going to look like in the
+36:25 design before I actually go ahead and
+36:27 build this using AI. So now I can just
+36:30 increase the size.
+36:32 Move it all up here a little bit.
+36:38 And let's get rid of this third section.
+36:40 And for now, I'm going to make a
+36:42 duplicate of this. I'm going to just
+36:44 crop it so it's full height.
+36:50 And now we have two screens basically.
+36:52 Now let's go to the AI. So I'm going to
+36:55 open Figma make. Now let's click on
+37:00 recent and then I'm going to click on
+37:02 Figma make
+37:04 and I'm going to say
+37:08 build out this website.
+37:12 I can select model here which is great
+37:15 and but I'll just choose random so
+37:18 default and let's see how it goes.
+37:21 And here's the result. As you can see it
+37:23 brought the design perfectly into code.
+37:25 Now it's a actual website. They can
+37:27 publish on the web. But let's make it
+37:29 interactive and animated. But before
+37:31 that, this video is not affiliated or
+37:33 sponsored with any of the tools that I'm
+37:35 sharing. The only tool that is my tool
+37:37 is Motion Sides. And here you can find
+37:39 all of the prompts mentioned in this
+37:40 video. You can just copy them. A lot of
+37:42 them are free, including this one. So,
+37:44 you can just copy this. You can paste it
+37:46 into Figma and you'll get the absolutely
+37:48 same result as I just did now because
+37:51 this is a very detailed prompt. So, uh
+37:55 it includes all of the like links to the
+37:58 fonts to the colors and stuff like that.
+38:00 So, you'll get the absolutely same
+38:02 result. But now, let's animate this
+38:04 video. And the way that we're going to
+38:05 do that is we're going to see the Figma.
+38:08 So, the Figma is this way animated. And
+38:10 I kind of like how the text appear. So
+38:13 what we can do is just find the layer
+38:16 for the mountain which is this one and
+38:18 it is named image 4. So we can go to our
+38:21 AI and we can say whenever user starts
+38:25 scrolling let's move image 4 up and it
+38:29 will cover the kind of text and then
+38:31 under that let's reveal this section
+38:35 once user scrolls.
+38:40 And let's just put it into like this.
+38:44 And to reveal the section, we can now
+38:47 kind of paste the this section.
+38:50 Totally not sure how it's going to build
+38:52 this cuz this is just layers. This is
+38:54 not auto layout or anything like that.
+38:56 So, the result probably will not be that
+38:58 great. But let's choose a model right
+39:00 now. Let's try using Gemini Flash. And
+39:05 let's just send that and see what it
+39:07 comes back with.
+39:09 And this is the result that we received.
+39:10 As you can see once we start scrolling
+39:12 the text is locked and the mountain
+39:15 covers it. Then we can see the next
+39:18 section that is created. This is very
+39:20 static. Obviously would be good to
+39:22 animate it
+39:24 and make it interactive as well. But
+39:26 this was just a quick demo that you can
+39:28 take an absolutely stunning design from
+39:31 community and within minutes turn it
+39:33 into an interactive website that you can
+39:35 now literally export. You can publish to
+39:39 your own domain. You can get the code
+39:40 and you can export to whatever you
+39:42 prefer. Convert it to a react app or
+39:45 publish it to a any other platform like
+39:48 Lovable. Can just ask the AI to give you
+39:51 the code to rebuild this website into
+39:53 Lovable or whatever you prefer to do
+39:55 with this code. publish it to github
+39:57 versel. Um yeah, no limits for this.
+40:01 Just limit is your only imagination and
+40:03 what you're able to find on community.
+40:07 Let's get back to the original design
+40:09 that I showed you in the beginning. And
+40:11 now let's create a dark mode switcher
+40:13 right inside of Pigma without using any
+40:15 design skills. So, what I can do is just
+40:18 select any element and click on this AI
+40:21 icon here. And I'm going to say turn or
+40:26 design a dark to light mode switcher
+40:30 using something like this component.
+40:35 And let's just click it and see what it
+40:36 comes back with.
+40:39 And this is what Figma created. As you
+40:41 see, used the colors and everything from
+40:43 that. And now I can show you how you can
+40:45 update it. So let's now get rid of this
+40:47 button
+40:49 and replace it with this thing
+40:55 and create another option where it it is
+40:57 actually a dark mode. So what I can do
+40:59 is just duplicate this. Let's make it
+41:03 dark mode first. Let's turn this text to
+41:06 white colors.
+41:10 So everything looks kind of like a light
+41:12 mode. Let's turn it to light colors. And
+41:15 now there's a plugin which is dark mode
+41:18 magic. I can just click on it.
+41:22 Let's do it again. I can just click on
+41:24 the dark mode magic.
+41:26 And now we have it
+41:29 into a dark mode. So now if we put the
+41:33 image of the night.
+41:41 Let's create one more option of the
+41:42 night view. So all I have to do is just
+41:44 ask it nicely and it will do the job to
+41:47 do that. I'll show that before but I'll
+41:49 show it again. Just click on any image
+41:51 you want in a night view and then you'll
+41:54 have that ability it. So let's just copy
+41:56 this new image. Of course we wanted to
+41:59 paste it on the night view. And just
+42:01 like this we have this. We need to
+42:03 change just this color of
+42:06 the circles. And to do that, I'm just
+42:08 going to make them white and make the
+42:10 opacity around 15, which would make it
+42:12 look a little bit better. The same here.
+42:14 Instead of having this blue, I'll make
+42:16 it white and give it 15% opacity. I'm
+42:19 going to remove this one. And now I just
+42:22 need to create a transition between
+42:24 them. So all I have to do is just click
+42:26 on prototype here and just drag it. And
+42:29 on click, we have navigate to an
+42:33 instant. So now if I preview this, we
+42:37 can see that there is a night mode and
+42:39 there is a dark mode and everything was
+42:41 built very easily and it can be done
+42:43 with AI. You don't have to do it all
+42:45 manually. For me it's just much quicker
+42:47 manually.
+42:49 One of the other things that I think a
+42:51 lot of people can benefit from is the
+42:53 new tool in Figma which is shadows. So
+42:55 for this all you have to do is just
+42:56 click on tools here and then click on
+42:59 shatter effects and you'll have cool
+43:02 effects. Like for example, I can select
+43:03 this image and I can choose half tone.
+43:06 Let's say
+43:11 or whatever else. Let's say wrap or you
+43:14 can kind of see the previews of all of
+43:16 them here. So once I click apply, you
+43:19 can see that I can select different
+43:21 ones. I can change stuff here. Let's
+43:24 also we can even apply it to a text. So
+43:26 let's say color adjust or let's say
+43:31 pixel something stretch
+43:34 and it does like this cool things that
+43:37 we can now work with shadows here. There
+43:39 is ton of them. So just go and play
+43:41 around with this. You can also create
+43:43 animation with this. So as you can see
+43:46 it created this kind of stuff. So, let's
+43:48 just remove this thing from the
+43:49 background
+43:55 and let's kind of increase the size. So,
+43:58 as you can see, there is a lot of cool
+44:00 stuff that you can do with shutters and
+44:02 I assume they can you can apply the same
+44:04 thing to the video itself. So, if we
+44:07 have this video and I select the video
+44:09 and I apply this
+44:12 broken blur here, let's see if it works
+44:14 to the videos as well.
+44:18 Yeah, it does. But I don't like it.
+44:20 Let's try something else. The good thing
+44:23 is that we can preview this.
+44:30 Let's click on let's say
+44:33 this one. Filter process gradient bloom.
+44:42 Let's apply on this one.
+44:47 Yeah, you need to play around with this
+44:49 to find something that worked for your
+44:51 case, but I thought that this is very
+44:53 cool. So, this was it for this YouTube
+44:55 video. Hopefully, you've learned a thing
+44:56 or two about Figma, how it works. And in
+44:59 this video, I'll share with you
+45:00 step-by-step process of creating this
+45:02 crawling animated websites. I'll share
+45:04 with you all of the prompts and all of
+45:06 the tips that I'm using to build
+45:08 websites like these using AI. I built
+45:10 more than 100 websites using AI and all
+45:13 of them are animated with animated
+45:15 videos with interactions with
+45:17 animations. As you can see everything is
+45:19 in code, in text I didn't type uh I
+45:22 didn't use Figma to build these animated
+45:24 websites and everything also is mobile
+45:27 responsive. That is precious thing and
+45:29 great thing about AI building. We're
+45:31 going to be using Claw Fable 5 for this
+45:33 version. So you can select it here.
+45:36 There are two ways to actually use this
+45:38 option. First one is using uh cloud app.
+45:42 So you go to cloud AI and just download
+45:44 code and you'll have this on your
+45:46 computer or you can use what I'm using
+45:49 is cursor. I'm not affiliated or
+45:51 sponsored with cursors. I just found
+45:53 that it works way faster than cloud. So
+45:57 let's just um up to you whatever you
+45:59 use. If you use even online options like
+46:01 uh Google studio or anything like that
+46:03 could also work as well. So yeah, let's
+46:06 start by just generating our images and
+46:09 videos and then building the websites.
+46:11 For the prompt, you can follow along.
+46:13 We're going to start with assets. So for
+46:15 the assets, it is abstract 3D forms
+46:18 hanging with white cable. So this is
+46:20 what you can type on Pinterest.
+46:22 Pinterest, it is actually a great way to
+46:24 find inspiration for your designs. So
+46:26 just go here and you'll see a lot of
+46:27 different cool designs that were built
+46:29 by designers. You don't have to copy
+46:31 exactly. You can just take inspiration
+46:32 from that. So once you found that, the
+46:36 next step in our process is to actually
+46:38 create videos. So for the videos, we're
+46:41 going to use MP4. And to generate that
+46:44 to generate that, I'm going to be using
+46:46 Hicksfield. Not affiliated or sponsored
+46:49 with Hicksfield. That's what I'm just
+46:50 using. You can use cheaper options. But
+46:53 after we create our video, we'll have a
+46:55 result like this. For the prompt, you
+46:57 can type something like, let me quickly
+47:00 look at this.
+47:04 Which frame could work? Yeah. So
+47:06 something like use image two first frame
+47:10 and the second frame and the top of the
+47:12 cable stay fixed in the place never
+47:14 moving. The bottom ends the cable extend
+47:16 growing longer and move onward.
+47:19 Basically you can just test and
+47:20 experiment with prompt. If you have some
+47:22 reference video like for example in the
+47:25 prompt that I'll send you you'll have a
+47:27 link to the video. So you can actually
+47:30 use it as a reference and the simplest
+47:32 way to do that is just basically asking
+47:36 AI to create a video exactly like this.
+47:38 So you'll have the exact same video and
+47:41 with any updates or changes that you
+47:43 want. After you have the video, we can
+47:45 start building our front end or our
+47:48 website. So for this, I don't usually
+47:50 like to ask to build a front end. I'll
+47:52 usually go to motion size.ai Yeah. And
+47:54 find font styles that I like. And then I
+47:57 can choose recent here. I can also
+47:59 choose free.
+48:01 And I'll have the ability to just find
+48:04 font styles and designs that I like. So
+48:06 let's say we like this one. All we have
+48:09 to do is just copy this. And then I
+48:12 would just go to code or cursor. You
+48:15 would want to start a new project and
+48:18 you would also want a new folder. So
+48:20 here you can just select new folder.
+48:22 Name it something like scrolling
+48:25 lines 3D or whatever you prefer. And
+48:28 here you can just paste the prompt and
+48:31 say something like create me a hero
+48:34 section. I'll make sure that the voice
+48:36 app selected.
+48:38 I'm using the voice as by the way for
+48:40 the voice text. A lot of you have been
+48:43 asking, not affiliated with them either.
+48:45 But now I can just basically talk to my
+48:48 computer
+48:50 and all that I have to take from this
+48:52 prompt. Since we're going to be building
+48:54 our custom UI, I just want to take the
+48:55 fonts, the UI elements, and everything
+48:58 else. I can just get rid of this. And
+49:00 now that we have the main styles, we can
+49:02 explain what we wanted to build. So for
+49:05 this one, let's go back to our prompt,
+49:08 which is this one. Again, the pro the
+49:12 fonts are here. So we can just use this
+49:14 basically.
+49:18 Build me a simple two section website.
+49:22 The hero section should be on the white
+49:24 back on the black background and the
+49:26 text should be white. Very minimalistic.
+49:28 No other elements should be on the page.
+49:30 Just that. And then under the hero
+49:33 section, there should be another section
+49:34 also. Pretty minimalistic. Black
+49:37 background and some text on that
+49:40 section.
+49:45 build me a and now we can choose fable
+49:48 five
+49:51 and make sure that everything that we
+49:53 need is here. So global structure we
+49:55 could also copy the whole prompt to
+49:57 build this but I wanted to show you the
+49:59 the process that I would do. Let's just
+50:01 send that and see what it comes back
+50:02 with.
+50:04 And this is the result that we received.
+50:06 Let's add our video here and see how it
+50:08 looks like. So for the video again take
+50:11 this part from the prompt which is
+50:13 assets and paste it in here.
+50:18 Just replace the link or the video with
+50:20 the ones that you've generated.
+50:23 Go back to cursor.
+50:26 Paste it in here. And for the next part
+50:28 of the prompt we're going to paste which
+50:31 is scroll scrubbed video background.
+50:33 This is important for the video to play
+50:35 smoothly. Or you can just convert the
+50:38 video to frames uh using website JPEG
+50:43 um MP4 to
+50:47 JPEG sequence
+50:49 and you'll have a sequence of images
+50:51 that will not be lagging on any device
+50:54 etc. For the simplicity of this
+50:56 tutorial, we're going to use the video
+50:58 and let's just send that. Let's see if
+51:01 there is any other details in the prompt
+51:02 that we would need to include here.
+51:06 But actually, let's send that and see
+51:07 what it comes back with. One more
+51:09 detail, do not add any overlay on the
+51:11 video and do not change any colors on
+51:13 the page. Keep the content white as it
+51:16 is and keep the video full opacity.
+51:24 And let's just send it and see what it
+51:26 comes back with. And this is the result
+51:28 that we received. As you can see, we
+51:30 have this nice scrolling animated
+51:32 website. Of course, we can update it. we
+51:34 can add more sections to it. And but the
+51:37 biggest issue that I see right now is we
+51:40 make all of the content um second.
+51:45 Let's make all of the content on the
+51:47 page have full opacity. So we have now
+51:50 some pieces of text that have reduced
+51:53 opacity. Let's increase that to be 100%
+51:55 opacity and move the content in hero
+51:58 section to the bottom as well as add
+52:01 some more links to the navbar. And in
+52:04 the second section, position text,
+52:06 position the content around the center.
+52:09 So some con on the left side, some con
+52:11 on the right side. And the center should
+52:13 be empty.
+52:16 And just send that and see what it comes
+52:18 back. But let's maybe yeah, let's use
+52:20 table five.
+52:23 And this is what we've got. It is
+52:25 looking much better. But I want to try
+52:27 one more option. So for this I'm going
+52:29 to again go to motion sites and there is
+52:32 new prompt that I just uploaded. I I
+52:34 want to take like this kind of
+52:35 futuristic font and add to it and see
+52:37 how it's going to look like. So I'm just
+52:39 going to paste it in here. Oops, not in
+52:42 there. Right. This. And I'm just want to
+52:44 I just want to find the font kind of
+52:46 style. So let's use this fonts. And we
+52:50 can select this and paste it our cursor.
+52:55 And then also we need the sizes of the
+52:57 font. So add line editing
+53:03 or we can see what on seven.
+53:12 Yeah. So we can say something like this.
+53:23 Let's update fonts and the kind of
+53:26 design of our content on our page. Do
+53:30 not add any images if there are any in
+53:32 the prompt. Just update the fonts and
+53:34 the colors. And that's it.
+53:37 And now let's just send it and see what
+53:39 it comes back with. And this is the
+53:42 result that we've got in less than 10
+53:44 minutes. If you just spend it on it a
+53:46 little bit more, maybe like 30 minutes
+53:47 to an hour, you can create something
+53:49 that would be award-winning quality.
+53:51 Now, let me show you how you can
+53:52 actually grow on Twitter and find
+53:54 clients because I think Twitter is the
+53:56 best thing for designers to find
+53:58 clients, even better than Upwork or
+54:00 YouTube. I've been on Twitter for a year
+54:02 and I grew it to 66,000 followers and it
+54:05 actually brings me 90% of my clients, of
+54:09 my customers compared to YouTube that
+54:10 I've been doing for four to five years.
+54:13 This is actually a still and a great
+54:15 platform for designers to grow and I'll
+54:17 share with you the details. I took my
+54:21 account to grow and what kind of posts I
+54:24 posted and how I did that and how I
+54:26 started when I had zero followers
+54:28 because now it's pretty easy to post
+54:30 whatever I post it will kind of get
+54:32 likes. But in the beginning when I
+54:34 started it didn't. So yeah, let me show
+54:36 you how I did that. And the first step
+54:38 is actually to post whatever you did is
+54:41 in a good quality. Just record the
+54:44 screen of it. So let me just go to the
+54:46 cursor and say we have this piece of
+54:49 content. All I have to do is just use
+54:50 any recording tool like cleanshot or
+54:53 screen studio. These are paid and for
+54:56 Mac. So if you're in Windows, you can
+54:58 find something other. So let's just
+55:01 select the area that I wanted to record.
+55:04 And now we can just click video
+55:06 recording. And now it might be lagging
+55:08 because I have two video recordings
+55:11 working at the same time
+55:14 plus a thousand applications open. So
+55:18 yeah, now I can just take this and go to
+55:22 Twitter. And the way that I grew and the
+55:24 way that a lot of people grow, let me
+55:25 show you an example, Victor. So they
+55:27 just tag profiles or companies that are
+55:32 bigger than me. So for example, I once
+55:34 mentioned Gemini and Logan, someone who
+55:38 works on the team with at that time like
+55:42 10x followers than me. I was like a
+55:45 5,000 or something and he with 300,000
+55:48 uh tagged me and give me a lot of the
+55:51 people who saw my post. Same base 44.
+55:54 Like if you just tag companies and they
+55:56 will repost you. And another example is
+56:00 this dude. He also just tagged me and
+56:02 because my websites go viral his post
+56:05 got 200,000 views because he used some
+56:07 of my prompts. So just tag bigger
+56:09 companies and by doing that they might
+56:13 comment they might repost it and you'll
+56:15 get some exposure from that. But again
+56:17 your post has to be a good quality. Just
+56:19 look at this example. It is really
+56:21 really good quality. like he took one of
+56:24 the prompts for motion sites which is
+56:26 this one
+56:28 and he basically customized it to be
+56:31 something great. Like I see a lot of
+56:32 people just taking prom from motion
+56:34 sites and literally changing like font
+56:38 and make it way more worse than
+56:40 originally were and they tagging me
+56:42 thinking that I will repost it. Like I
+56:44 would never do that. The quality of the
+56:46 post should be something similar of this
+56:48 level if you want me to repost it. And
+56:50 it is possible you will get clients if
+56:52 you post something like this. And yeah,
+56:55 this looks really good. This doesn't
+56:56 look exactly like the prompt on the
+56:58 website. And that's what I'm teaching
+57:00 you how to actually customize the stuff,
+57:02 not to make exactly like this. But yeah,
+57:07 so after you do this, you can just copy
+57:10 this basically as an example.
+57:14 Upload this.
+57:18 Don't try to mention Victor Odin then
+57:20 base 44
+57:22 uh whatever Google anti-gravity 55,000
+57:26 companies Google AI studio if you do
+57:29 that none of these will comment because
+57:31 they basically if they reposted or
+57:33 commented they will advertise their
+57:36 competitors
+57:38 and by doing that why would they do
+57:41 that? So basically if you tag a lot of
+57:43 the competitors they don't do not want
+57:45 to give exposition or exposure to other
+57:48 companies. So just tag one person keep
+57:50 very minimalistic. So GPT is very great
+57:54 at design short sentence then say
+57:58 something else like insp.
+58:02 And this is actually not only the post
+58:05 look great but actually the composition
+58:07 of your text the tweet is what matters
+58:09 on Twitter looks great. and then it has
+58:12 higher chance of going viral. So yeah,
+58:15 this is it. Another way to grow your
+58:17 customers is to do digital products.
+58:19 This is the very easiest one. What you
+58:21 have to do is just ask cursor to
+58:24 basically turn this into a website where
+58:28 I'll be selling these kind of vid
+58:31 background videos and then add a like a
+58:35 call to action to buy pack of 20 videos
+58:40 like these which are scroll based and
+58:42 there would be a link to a lemon squeezy
+58:45 or Pinterest for people to buy it for
+58:48 $9.
+58:49 And basically if you can create 20
+58:51 animated videos like these then you can
+58:54 easily sell it for nine. And then if you
+58:56 add some more 20 then you have 40 videos
+58:59 you can easily increase the price to 19.
+59:01 Then if you have a 100 videos you can
+59:03 sell that pack for $49. And if just like
+59:06 10 people buy it a day for 49
+59:10 you'll have $490
+59:13 a day and that equals to 14,000s a
+59:17 month. And trust me, 10 people to buy a
+59:19 day a quality pack of videos like this
+59:22 is very extremely easy, especially if
+59:24 you do and know how to do social media,
+59:28 you can achieve that results. And yeah,
+59:31 this was it for this video. Thank you
+59:33 for watching and I'll see you in the
+59:34 next one. Thank you for watching this
+59:36 course. If you have watched, then I'm
+59:38 pretty sure you'll be able to create
+59:40 websites just like these using AI. And I
+59:43 believe that you can make a lot of money
+59:45 selling these to the clients or building
+59:47 your own website for your own company
+59:49 and making sure that it is good in terms
+59:51 of design, in terms of conversions,
+59:53 stuff like that. So yeah, thank you for
+59:54 watching and I'll see you in the next

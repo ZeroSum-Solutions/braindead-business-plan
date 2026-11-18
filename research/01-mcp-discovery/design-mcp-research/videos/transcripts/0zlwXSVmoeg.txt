@@ -1,0 +1,705 @@
+00:00 So, KimmyK3 can design absolutely
+00:02 gorgeous, beautiful websites just like
+00:04 these for literally just a dollar or
+00:07 two. And in this video, I'm going to
+00:08 show you everything that you need to do
+00:10 in order to create these sorts of
+00:12 cinematic journey experiences and then
+00:15 host them on a website. In addition to
+00:17 showing you guys what to do, I'm also
+00:18 going to give you all of the prompts
+00:20 that are in so you guys have everything
+00:22 that you need to do to just copy and
+00:23 paste this, whether it is to KimmyK3,
+00:26 ChatGPT, Claude, or another frontier
+00:28 model. Let's get into it. So, logically,
+00:31 what exactly is going on in websites
+00:33 like this? Well, one thing that you
+00:34 can't really tell is right now I'm
+00:36 scrolling up and down. And so,
+00:38 essentially, there is some form of
+00:39 progress or forward motion through a
+00:42 video. Well, at its core, what we're
+00:44 doing is we are taking every frame in a
+00:47 video, we're turning them into different
+00:50 scenes, essentially, and then we're
+00:52 binding them to some sort of scroll
+00:53 animation such that when I scroll up, I
+00:55 go forward, and when I scroll down, I go
+00:58 back. We're also providing down here a
+01:00 sort of tour-based experience so that
+01:03 people can also progress through the
+01:04 website in sort of auto play as they
+01:06 will. Um, there are a couple of
+01:08 different things that you need to know
+01:09 in order to make this work for you. Uh,
+01:11 I'm just going to give them to you, and
+01:12 then you guys can just copy and paste
+01:14 them in. But obviously, we need to both
+01:16 generate the creative asset, which is
+01:18 sort of that background video. We also
+01:20 need to perform some processing on the
+01:21 background video to make it really high
+01:23 quality, you know, macro, sort of the
+01:25 zoom-in journey effect. Uh, we also need
+01:27 to interpolate frames, do a couple of
+01:29 other things so that it's not chunky and
+01:31 it's smooth, unlike what a lot of other
+01:32 people do. And then finally, we need
+01:33 KimmyK3 to wrap this in a nice bow and
+01:36 then present it to us. The first thing
+01:37 we need is we need some sort of concept.
+01:39 And so, in this case, what are we doing?
+01:40 We're scrolling through some sort of
+01:42 deep-sea underwater, uh, I don't know,
+01:44 like plant or site or something like
+01:46 that. And so, this concept is one that
+01:48 you can come up with yourself, but in
+01:50 our AI era, I much prefer to just have
+01:52 AI do the concept generation for me. And
+01:54 so, let's start really easily. First
+01:56 thing we're going to do is sign up to
+01:58 Kimmy K3. In case you guys didn't know,
+02:00 this is the new Frontier model
+02:01 intelligence dropped by Moonshot,
+02:03 Kimmy's creators. And essentially, K3 is
+02:06 really solid. It is on par with, you
+02:08 know, Fable, GPT 5.6, Soul, and other
+02:11 great models. So, I'm just going to say,
+02:13 "Hey." Let's wave over and see what K3
+02:15 says back to us. This obviously isn't
+02:17 sufficient for us to make a website
+02:18 with. This is just a chatbot, so we're
+02:20 going to have to head over not to Kimmy
+02:22 chat, but Kimmy code, which is sort of
+02:24 the code version of what we just saw
+02:26 earlier. Now, Kimmy subscriptions are
+02:28 pretty heavily throttled and
+02:29 bottlenecked right now because it's such
+02:30 a cheap way of producing a high-quality
+02:32 experiences like this. So, you guys may
+02:34 not be able to sign up right this
+02:35 second. But when you are, they have a
+02:37 variety of different plans like
+02:39 Moderato, Allegrato, Allegro, and
+02:41 Vivace. And it's just sort of a
+02:42 one-click sign-up situation. You just
+02:44 click subscribe, and it will essentially
+02:46 take you to a Stripe page where you can,
+02:48 you know, do the sign-up. Once you're
+02:49 there, you actually need to get Kimmy
+02:51 code. And the way that you do this in
+02:52 terminal is pretty easy. You just copy
+02:54 this command, and then you open up a
+02:56 terminal. So, that's what I'm going to
+02:57 do over here. Then I'm going to drag
+02:59 this terminal into view, just make it
+03:00 really big, and then zoom in.
+03:02 And then, you know, terminal may look
+03:04 kind of intimidating if you're new to
+03:05 this sort of stuff, but all you really
+03:06 have to do is just paste in whatever
+03:07 that command was. And Kimmy will sort of
+03:09 do the rest for you. So, curl {dash}
+03:11 fssl, whatever the heck is going on.
+03:13 What we're doing right here is we're
+03:14 basically just like updating the the
+03:15 version right now cuz I already have it
+03:16 on my computer. Um this may take, you
+03:19 know, same amount of time, a little bit
+03:20 faster, a little bit longer, just
+03:21 depending on your internet connection.
+03:23 And once it's downloaded, all you have
+03:24 to do in order to make this work is just
+03:26 type Kimmy. It'll then open up Kimmy
+03:28 code. Now, in case you're not already
+03:31 logged in, you do have to type
+03:32 {backslash} login right over here, and
+03:35 then connect to Kimmy code via OAuth. In
+03:37 my case, I am already logged in, but in
+03:39 yours, it may open up like the the Kimmy
+03:40 page.
+03:42 Once we're done with that, all you have
+03:43 to do is type {slash} clear. That'll
+03:45 clear everything else out up top, and
+03:46 now we can actually get to having Kimmy
+03:48 do stuff for us. Now, you don't have to
+03:49 do this in order to get what I'm about
+03:51 to show but I do publish all of my
+03:53 prompts entirely free on Maker Zero,
+03:55 which is my free community um that I
+03:57 link at the bottom of every single one
+03:59 of my YouTube videos. So, I'm just going
+04:00 to go down there and copy this prompt
+04:02 here, which says, "You're the sole
+04:03 creative director and senior front-end
+04:05 author for a premium interactive
+04:07 portfolio.
+04:08 Give me creative ideas videos for 10
+04:11 radically different scroll-driven
+04:13 commercial landing pages." And this is
+04:15 the really important part. They need to
+04:16 be scroll-driven. The video must involve
+04:18 a single continuous
+04:20 8-second extreme macro journey. Let me
+04:23 just make this more visible for you.
+04:24 This journey is what we use as the main
+04:26 captivating feature of our websites. So,
+04:28 make this as interesting as possible.
+04:31 And what we want is we want you to come
+04:33 up with just these concepts for us. You
+04:35 know, we don't necessarily need them to
+04:36 be the best concepts in the whole wide
+04:38 world, but uh we just want some ideas to
+04:40 sort of take advantage of. The cool part
+04:42 about AI is for humans, coming up with
+04:45 ideas is very computationally difficult.
+04:47 For AI, which views ideas as sort of
+04:49 these plots on a big graph of possible
+04:52 concepts and stuff like that, ideation's
+04:54 actually really easy. The cool thing
+04:55 that humans are great at right now is
+04:57 employing our taste to pick things that
+04:59 we think might actually sound good or
+05:01 make sense to our audience. And so,
+05:03 that's what I like doing. I like having
+05:04 AI ideate over a very large space of
+05:06 possible solutions for me, and then all
+05:08 I really do is I pick my favorite.
+05:10 And so, as you can see here, we have a
+05:11 bunch of different ideas. This one up
+05:13 top is the pour luxury whiskey. We start
+05:16 buried inside a single bubble in the
+05:17 whiskey. The sphere's skin glows amber
+05:20 around the lens. Then the camera pushes
+05:22 through the membrane into liquid gold,
+05:23 slides past rising carbonation threads,
+05:25 climbs the meniscus of the glass, and
+05:27 breaks the surface tension.
+05:29 See, that seems pretty interesting, but
+05:31 I don't know. I I kind of want to do
+05:32 something more impressive than just a
+05:33 luxury whiskey website.
+05:35 Here we have the capsule, skin care and
+05:38 pharma. Begin on the surface of a
+05:40 dissolving capsule. The gelatin wall is
+05:42 melting in front of the lens like slow
+05:43 ice. The camera pushes through the
+05:45 membrane into a cloud of white macro
+05:46 powder, drifts through the granules,
+05:48 each one catching light like a snow
+05:49 globe, and condenses onto a single
+05:51 droplet that falls and lands on skin.
+05:53 The pore it touches blooming smooth. I
+05:56 like this. This sounds really solid, and
+05:58 I think that's probably one of the main
+05:59 ideas that I'm going to generate. So,
+06:01 for now, I'm just going to copy this,
+06:02 okay, and then I'm going to head over to
+06:04 just a Google Doc here, and then up here
+06:05 I'll call this concepts. And just to
+06:07 make it really easy for you, rather than
+06:09 just generate one concept, because it's
+06:10 going to take the same amount of time to
+06:12 generate um as, you know, multiple, I'm
+06:14 just going to do multiple simultaneous,
+06:15 and we'll find whichever one we like the
+06:16 best. Okay, once we have the concepts,
+06:18 we're actually already about 50% of the
+06:20 way there to designing a smooth, sort of
+06:23 jaw-dropping experience like this.
+06:25 Because if you pay close attention,
+06:27 you'll notice that, despite the fact
+06:29 that this website in particular seems
+06:30 like it, there's a lot of motion going
+06:32 on, that the website itself is what's
+06:34 moving and rotating around, it's
+06:35 actually just a video in the background.
+06:37 And so, the creative is really the heavy
+06:39 lifter of this site, you know, the
+06:41 interactive experiences and stuff like
+06:43 that. Um that's important as well, but
+06:45 that's something that Kimmi can do far
+06:46 easier. Okay, great. Once we have these
+06:48 concepts, of which I've picked three,
+06:51 all you need to do now is copy over a
+06:53 prompt that looks something like this.
+06:56 What I've done is I've just cleared
+06:57 through all of Kimmi, then I say, "Use
+07:00 the below concept to generate a
+07:01 high-quality macro video prompt for an
+07:03 advanced video model. For example, then
+07:07 there's a single continuous 8-second
+07:08 cinematic engineering shot moving
+07:10 forward from above a stormy cold North
+07:12 Atlantic Ocean." What I'm doing here is
+07:14 I'm giving it an example of the level of
+07:16 detail that I would like. And then what
+07:18 I'll do is I'll go back over to that
+07:20 Google Doc that stores all of the
+07:22 different website concepts, and then I'm
+07:23 just going to save one of them.
+07:26 Actually, just paste that in here.
+07:28 So, what I wanted to do is I wanted to
+07:29 generate a high-quality video prompt in
+07:32 the exact same style that I know
+07:34 performs very well. What we're doing is
+07:35 we're just transforming ideas into
+07:37 prompts now, and uh you know, we can use
+07:39 one of these to generate a big list of
+07:41 different high quality ideas, we can do
+07:43 another one to actually generate the
+07:44 video itself.
+07:46 So now you can see we're generating a
+07:47 single continuous 10-second cinematic
+07:49 macro shot opening on the hexagonal
+07:51 lattice of a single ice crystal at
+07:52 molecular scale. It's approximately the
+07:54 same length as this other one, and now
+07:56 we're actually good to design the
+07:58 creative or the video itself. After
+08:00 experimenting with a few dozen different
+08:02 video models and types of approaches,
+08:04 this is probably the one that I found
+08:05 that works the best. To make a long
+08:07 story short, we start by generating some
+08:09 sort of a macro journey video, and the
+08:12 model that I'm going to be using for
+08:13 this today is Cinematic Studio 3.0. I
+08:16 want you to know that you can use a
+08:17 variety of other ones like
+08:19 well for this sort of thing, but um I
+08:21 just wanted the best of the best as of
+08:23 this point in time, and so I thought I'd
+08:24 use Cinematic Studio 3.0 to to generate
+08:26 them.
+08:27 Now, once you generate them, okay, this
+08:29 is going to be coming out at I believe
+08:31 30 FPS.
+08:33 The issue with 30 FPS on one of these
+08:34 like scroll-heavy, you know, cinematic
+08:36 journey sites is you can actually see
+08:39 every individual frame as you scroll
+08:41 through, and so it's really choppy. It's
+08:42 It's a very bad experience, I would say,
+08:43 for the user. So instead, what we're
+08:45 going to do is we're actually going to
+08:47 um take the the core video and then
+08:49 interpolate it. And that just means, you
+08:51 know, if if this is a frame here, and
+08:53 this is another frame here, and this is
+08:54 another frame here, and there's some
+08:56 sort of element that's sort of like
+08:57 moving across the screen of this, okay?
+09:00 So this is frame 1 2 3. What it does is
+09:04 it takes frame 1 and frame 2, and then
+09:06 it generates an additional frame sort of
+09:08 between the two, okay? And then it'll
+09:11 take
+09:11 frame 2 and frame 3, and it'll generate
+09:13 sort of an additional frame between the
+09:15 two.
+09:15 That way, instead of it being kind of
+09:17 choppy,
+09:18 you'll actually get like a smooth
+09:20 movement of elements throughout the
+09:21 thing, and when we scroll through, it'll
+09:23 be a lot prettier.
+09:24 Now again, lots of different models you
+09:26 could do for this sort of interpolation.
+09:27 I'm going to be using ByteDance AIGC to
+09:29 take us from 30 to 60, and then once
+09:32 we're at double the FPS, um the vast
+09:34 majority of all all scrolling issues
+09:35 tend to disappear.
+09:37 Finally, we're just going to tie it
+09:38 frame by frame to some sort of smooth
+09:40 browser scroll just so we can kind of
+09:41 get that out there and then we can
+09:43 actually start, you know, moving through
+09:44 a video on a screen and then we'll add
+09:46 the rest of the website as well. So, in
+09:47 order to make this work, I'll be using a
+09:49 Cinematic Studios Straight Out of Higgs
+09:51 Field. It's fairly straightforward. This
+09:53 is just like a big video, audio, and
+09:55 prompt library um that contains more or
+09:58 less, you know, everything you need to
+09:59 copy and paste into
+10:01 uh one of these models like Kim e K3 to
+10:03 make it work. Obviously, using it in Kim
+10:05 e K3 is cool because Kim e is a pretty
+10:07 cheap and also very intelligent model.
+10:09 Um so, all you need to do in order to do
+10:11 that is just head over to sign up.
+10:13 They're doing some promo right now. You
+10:14 can sign up and get an additional
+10:15 discount. I already have an account, so
+10:17 I'm just going to skip past this. Inside
+10:18 of Higgs Field, once you're signed in,
+10:20 you're going to want to go to explore up
+10:22 here, video, Cinema Studio 4K. Okay,
+10:26 once you're done, just head over to
+10:27 Cinema Studio at the top or you can go
+10:29 down to video and click on Cinema Studio
+10:31 4K and it'll take you here.
+10:32 Um you can see there a variety of
+10:33 different ones, 3.5, 3.0, 2.5. I'm fine
+10:37 using 3.0. I don't really need all of
+10:39 like the cool scene changes and stuff
+10:40 like that. And then what I'm going to do
+10:42 is I'm just going to paste in that
+10:44 prompt that um you know, Kim e just
+10:46 generated for us. And then uh the
+10:48 resolution that we want, if you think
+10:50 about it, you know, at least for us, if
+10:52 you're doing a desktop experience, needs
+10:54 to be 16 by 9. If you wanted to do a
+10:56 mobile experience, which I'm seeing a
+10:58 lot more people do these days or maybe,
+11:00 you know, generating sort of creative
+11:01 for Instagram, you can do that by
+11:02 clicking 9 by 16. I'm just going to be
+11:04 doing 16 by 9 uh for simplicity. And
+11:07 then you can use a variety of different
+11:08 resolutions. The one that I'm going to
+11:09 use is 1080p just cuz I don't want this
+11:11 to take too long.
+11:12 I also think that the duration slider it
+11:15 makes the most sense just to be 8
+11:16 seconds as opposed to 10 or 16. So, I'm
+11:18 just going to set this to 8 for now. Um
+11:20 also, I don't want to spend too many
+11:21 credits here since obviously every video
+11:23 generation uh you know, consumes some
+11:25 amount of credits. In this case, it
+11:26 looks like it's about 80.
+11:28 Um you have custom multi-shot, smart,
+11:29 and so on and so forth. That's fine. I'm
+11:30 just going to click generate, then it'll
+11:32 actually go through the process of doing
+11:34 scent generation.
+11:35 And so, when you click on this, it'll
+11:37 sort of take the whole prompt in here,
+11:39 okay? And it's kind of ugly right now
+11:40 just cuz I realized it's on multiple
+11:42 lines. Hopefully, that doesn't impact
+11:43 the actual gen. And then, it'll open up
+11:45 this new little modal where it says new
+11:46 project processing. All you have to do
+11:48 now is basically just sit around and
+11:50 wait. There's really nothing else to do.
+11:52 Um because I want to be, I guess,
+11:54 mindful of my own time, I'm just going
+11:55 to generate multiple of these
+11:56 simultaneously. So, I'm just going to go
+11:58 back here and feed in the other two
+12:01 website prompts. So, I'm going to go
+12:02 here, and I'll go back to Kimmi, and I'm
+12:05 just going to do, okay, do these two as
+12:08 well, and then paste those in. So, now
+12:10 we actually have, you know, the capsule.
+12:11 We also have the circuit. Okay, and so
+12:13 we have all of this now. For the
+12:15 capsule, I'm just going to feed this in.
+12:16 Copy, paste. I'm just going to keep to
+12:18 the exact same effects cuz we want it 16
+12:20 by 9. So, click generate. Then the last
+12:23 one I want is the circuit, obviously,
+12:25 and it looks like that one is now done,
+12:27 too. So, I'm going to copy that.
+12:30 After we're done generating, I'm also
+12:32 going to generate this.
+12:34 So, now we have three generating
+12:36 simultaneously. Why am I doing this? I'm
+12:38 just doing this because, if you think
+12:39 about it logically, like it'll take X
+12:41 amount of time to generate one of these,
+12:43 but you can actually just do them
+12:44 simultaneously, right? The model can
+12:45 work on multiple things at the same
+12:47 time. So, rather than me just like
+12:48 waiting for it to finish and then doing
+12:49 another one, why not just batch all
+12:51 three? That way I'll have three times
+12:52 the creative to kind of look through.
+12:54 Obviously, I'm trading off my money here
+12:56 in credits for, you know, time and and
+12:58 efficiency, but I typically do this
+13:00 because I'm never really 100% of the
+13:02 time with the outputs of AI. I'm
+13:04 satisfied maybe 30 to 50% of the time,
+13:05 which means typically I need more than
+13:07 one sample or more than one output in my
+13:09 batch in order to be happy with. And
+13:11 here is what looks to be a capsule
+13:14 dissolving and opening. This is really
+13:15 high quality, very clean, like micellar
+13:18 water type stuff there improves the
+13:19 quality of the skin. So, I mean, like,
+13:21 you know, we can scrub through this just
+13:23 using their little editor, but obviously
+13:24 I want to tie this to my scroll wheel,
+13:25 right? Here is another one. This is the
+13:27 city walk-through, and so we are
+13:29 actually going through this like cool 3D
+13:31 city, and that city is actually a
+13:34 circuit as well on some sexy wafer. All
+13:36 right, just took a break and saw that
+13:37 all three websites were done. So, all we
+13:39 have to do is just click on the little
+13:40 download button here, and it'll
+13:42 automatically download it to your
+13:43 computer. I've already done that a
+13:44 couple of times, so and now we actually
+13:46 have the the videos themselves, which is
+13:48 quite nice. That said, doing this stuff
+13:49 manually is starting to get pretty
+13:50 tiring. So, what I'm going to do is I'm
+13:52 going to take all this from the
+13:53 interface in Higgsfield, and I'm going
+13:55 to add it to Kimmi directly. So, that
+13:57 instead of me saying, "Hey, you know,
+13:59 generate me a prompt that I can copy and
+14:00 paste it put in the Higgsfield."
+14:02 Instead, I just want you to generate the
+14:03 Higgsfield videos directly. Likewise,
+14:05 I'm also going to be able to say, "Hey,
+14:06 I want you to upscale these videos as
+14:08 well." And then create a pipeline so
+14:10 that every time I generate a video, it's
+14:11 automatically upscaled to begin with.
+14:13 How do you actually do this? It's pretty
+14:14 straightforward. Just go to MCP and CLI.
+14:17 MCP is essentially what's going to
+14:18 create a little function for us that'll
+14:21 enable us to connect directly to
+14:23 Higgsfield's back end. Then just click
+14:24 this little copy button. Then once
+14:26 you're done, just head back over to
+14:27 Kimmi and actually paste this in, and
+14:29 just say to Kimmi,
+14:31 "Install this MCP."
+14:33 This is fairly straightforward. It'll
+14:35 actually go through and create like a
+14:37 connector behind the scenes that allows
+14:39 it to query Higgsfield and all of the
+14:40 models therein, which will save us the
+14:42 step I talked about earlier. Okay, and
+14:44 now it's actually written a file called
+14:46 mcp.json on our computer. That's sort of
+14:49 just how, you know, the MCP syntax
+14:51 works. Once we're done with all that,
+14:53 you can just type {slash} clear. By
+14:55 doing so, it'll initiate a new server.
+14:58 So, that's what just happened up here.
+15:00 If it's not already connected for you,
+15:01 because let's say you didn't log in, you
+15:03 know, I've logged in on this computer
+15:04 multiple times, it clearly has some of
+15:06 my authentication credentials. Just type
+15:08 {slash} mcp-config
+15:10 like this, and it'll actually walk you
+15:12 through a brief little sign-up wizard
+15:13 where you can go back to Higgsfield and
+15:15 then just sign in. Okay, now that we're
+15:16 done with this, all we have to do is we
+15:18 have to find the files from earlier,
+15:20 which in my case were going to be three.
+15:22 We had this one, this one, and also this
+15:25 one. I'm then just going to copy, so
+15:26 command C to get all the names, and I'll
+15:28 say interpolate this with ByteDance
+15:32 AIGC.
+15:34 The whole idea here is we're just going
+15:36 to be increasing the number of frames by
+15:38 two. It'll find the right Higgs Field
+15:40 model, and that's what it's doing right
+15:42 over here. Now that it has um you know,
+15:44 AIGC through ByteDance, it'll then
+15:47 actually perform. Now, the unfortunate
+15:49 thing about Kim-E is despite it being
+15:51 quite intelligent, it can also be pretty
+15:52 slow at times. And so, often instead of
+15:54 just running one instance like I'm
+15:56 currently doing on the left-hand side
+15:57 where it's sending out those Higgs Field
+15:59 requests and so on, um I'll go run
+16:01 multiple, and that way, you know, while
+16:02 this is improving the quality of the
+16:04 media, I can also have other steps that
+16:06 are starting to scaffold the website.
+16:07 And so, up here I'm just going to go
+16:09 with Kim-E {dash} {dash} Yolo. Uh this
+16:11 is just sort of like a funny mode that
+16:13 prevents it from ever having to ask me a
+16:15 question. It's on like the you only live
+16:16 once mode, so just let the agent do
+16:18 everything. Okay, so then finally, all
+16:21 I'm going to do is head over here to
+16:22 site prompt, copy all of this in, and
+16:25 you know, it's pretty long, but as
+16:26 mentioned, you guys can get that
+16:28 entirely free if you want to, and then
+16:30 paste this in fully um to Kim-E K3. Now,
+16:34 the one thing that we need to provide,
+16:37 well, I should say two things actually,
+16:39 is we need to provide both the video
+16:41 URL, which is on our computer, and we
+16:43 also need to provide that concept prompt
+16:45 that we used to generate it. And so, you
+16:48 know, the way this prompt works is
+16:49 essentially it will go through um you
+16:51 know, a very in-depth series of steps in
+16:54 order to produce this nice motion
+16:55 graphic design.
+16:57 But, it'll ask for a video file name
+17:00 or a concept. And you can even see it
+17:01 says e.g. capsule.mp4. So, I'll just go
+17:04 back over here, open up finder,
+17:07 and then I'll go to downloads, and this
+17:09 is the capsule one that I want. So, I'll
+17:11 say video is here,
+17:13 and then concept, and then I'll just go
+17:15 back to Higgs Field.
+17:18 And if I click on this, it'll actually
+17:20 allow me to copy in whatever prompt I
+17:22 used and and fed in there.
+17:24 And I'll paste that in.
+17:26 Okay, and you're probably already seeing
+17:27 areas that we can optimize the hell out
+17:29 of this. And um the reason for that is
+17:31 because what we've done here is we've
+17:32 manually sort of made all these steps,
+17:34 right? Well, we can actually just to
+17:35 kind of weave this entire pipeline
+17:37 together to do all of this for us. And
+17:39 so I'll show you how to do that right
+17:40 after this is done with it. So, okay,
+17:41 and here is the finished website. As you
+17:43 guys can see here, we are smooth
+17:45 scrolling through what looks to be a
+17:46 pretty complicated universe. Um I mean,
+17:49 we have obviously circuit boards and so
+17:51 on and so forth and some cool sexy light
+17:53 at the end there. What I also like about
+17:55 this is you can hold to reserve, and you
+17:57 know, presumably this is I don't know,
+17:59 us doing some sort of pre-launch or
+18:01 something like that for a product. Um
+18:03 but this is like a a live and working
+18:05 example now. You can also click from one
+18:08 section to the next by using the watch
+18:09 it dissolve feature, and then obviously
+18:11 you guys can go as fast or as slow as
+18:13 you want to uh with the manual scroll,
+18:15 too. And that's end-to-end. Uh if you
+18:17 wanted now to say publish this on the
+18:18 internet, let's say Netlify or something
+18:20 like that, um like, you know, I did my
+18:22 kimik3designs.netlify.app
+18:25 service, which contains all of these
+18:27 other websites, which you guys could see
+18:28 right here. Um it's actually fairly
+18:30 straightforward. All you have to do is
+18:31 just get some sort of static hosting
+18:34 site service, so maybe Netlify, maybe
+18:35 Vercel, and then just go to the service,
+18:38 log in, you know, go to the user
+18:40 settings. Go to user settings, then over
+18:42 here under applications there'll be
+18:44 OAuth. You can then click new access
+18:46 token. I'll just say example token
+18:48 expiring
+18:49 I don't know, can we just say tomorrow
+18:51 or today? Let's do click generate token.
+18:54 We can just copy that token into Kimmy,
+18:55 and we can actually just give it to it.
+18:56 And then I don't know if you guys can
+18:57 see, but this is currently creating the
+18:59 site um on my Netlify. So, I've just fed
+19:02 it my key, and you can do this with
+19:04 whatever platform you want. You can do
+19:05 this with Vercel, you can do this with
+19:06 whatever. And now it is 100% online. So,
+19:09 we've actually published this to uh
+19:11 netlify.app
+19:13 down in the bottom right-hand corner or
+19:15 left-hand corner, there's sort of this
+19:16 like
+19:17 you know, flow tour button so you can
+19:19 proceed as a whole video if you wanted
+19:21 to. And yeah, you can you guys can
+19:22 actually access this website right now.
+19:24 All right, I told you this is going to
+19:25 be the motherload. This is a single
+19:27 prompt that contains every one of these
+19:29 steps end to end. And so all you need to
+19:31 do in order to essentially produce
+19:33 whatever sort of style of motion journey
+19:37 cinematic website that you want, you
+19:39 just feed this entire thing in and then
+19:42 it'll just ask you, "Hey, do you have
+19:43 any ideas of websites you want to
+19:45 generate or do you just want me to go
+19:46 nuts?" And obviously I kind of just
+19:48 wanted it to go nuts. And so if I just
+19:49 paste in this entire thing into Kimmy,
+19:52 okay, which is now showing me the whole
+19:53 prompt and this is just a slightly
+19:55 different terminal in case you guys are
+19:56 wondering why it looked different. You
+19:57 can see that it is now going to ask me
+19:59 what subjects, products, industries,
+20:00 materials, or ideas are you interested
+20:02 in? And I'm just going to say, "You go
+20:05 nuts." And two, do you have any creative
+20:06 direction references or constraints or
+20:08 should I grab everything? You go nuts,
+20:10 too. And the end result is websites like
+20:13 I showed you guys earlier. I mean this
+20:14 is us going into the sky and eventually
+20:17 the whole horizon. Very sexy experience
+20:20 from the inside, legitimately inside of
+20:23 a hot air balloon. This is us scrolling
+20:25 through some dark, dank cave
+20:28 and then getting to what looks to be
+20:30 like a record player or something where
+20:32 the head is on fire. That one's a little
+20:35 bit more zany. And this one is like a
+20:37 foundry which essentially produces what
+20:40 looks to be some form of I don't know,
+20:42 brass or yeah, it looks like one of
+20:43 those old school printing presses which
+20:45 is also really neat. Um so you can have
+20:47 this generate as many as you want. It
+20:49 really just boils down to how much time
+20:50 you want to spend and how many credits,
+20:51 but hopefully you guys have everything
+20:53 that you need to do the same. As
+20:55 mentioned, if you guys want all of the
+20:57 assets and everything that I used to
+20:58 generate all of these websites, it's
+20:59 entirely free inside of Maker Zero. If
+21:02 you guys want to get to the point you
+21:03 can sell these sorts of interactive
+21:05 visual experiences to other people and
+21:07 get paid for it, definitely check out
+21:08 Maker School. It's the first link in the
+21:10 description. Uh Maker School is my
+21:12 90-day accountability program that shows
+21:14 you guys not only how to, you know,
+21:16 build really cool interactive
+21:17 experiences like this, but also build AI
+21:19 automations and then more importantly
+21:21 sell them to people that are asking
+21:23 uh uh for systems like this.
+21:25 Uh I have a 90-day full money back
+21:28 guarantee where if you do not acquire
+21:29 client number one, I will literally just
+21:30 give you your money back and it's
+21:32 because I'm super confident in the
+21:33 program and what it does, okay? Anyway,
+21:35 I'll stop shilling my own products. Have
+21:37 a lovely rest of the night and thanks so
+21:38 much for watching.

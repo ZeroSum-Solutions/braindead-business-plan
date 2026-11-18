@@ -1,0 +1,401 @@
+00:00 Most of the videos on YouTube that teach
+00:01 you how to create motion graphics with
+00:03 AI use code, the terminal, or
+00:06 complicated storyboards. My system is
+00:09 much simpler. I use Claw Design, which
+00:11 is one of the easiest tools for creating
+00:13 motion graphics. And I've basically come
+00:15 up with three or four different tricks
+00:17 to easily get it to create motion
+00:19 graphics just like these ones that are
+00:21 more than good enough for what I need.
+00:23 So, if you're looking to quickly and
+00:24 easily make greatl looking motion
+00:26 graphics with Claude Design, this is the
+00:28 right video for you. To get started with
+00:30 this, you want to head over to
+00:31 claude.ai/design.
+00:34 Claude Design is included with your
+00:36 Claude subscription. So, if you're
+00:38 already paying for Claude, this isn't
+00:40 going to cost you anything extra. Up
+00:42 here at the top is the prompt box. The
+00:45 first thing you need to do is select the
+00:47 animation template. So down here on the
+00:50 dropdown where it says template, you can
+00:53 select animation. Now one little
+00:55 warning, Anthropic has been changing the
+00:58 way that the Claude design homepage
+01:00 looks a lot recently. This has gone
+01:02 through about three changes in the past
+01:04 few weeks. So this animation button may
+01:07 move. Just find it wherever it is and
+01:09 select animation. That's what we use for
+01:11 motion graphics. Then here in the prompt
+01:14 box, you can tell Claw Design what you
+01:17 want it to animate. What I'll do for you
+01:19 now is share three or four different
+01:21 prompts I use with Claw Design to create
+01:24 motion graphics with zero design skills.
+01:27 This first method is by far the easiest
+01:29 way to get greatl looking motion
+01:31 graphics. I have two different websites
+01:33 here that have examples of some nicel
+01:35 lookinging motion graphics. If you want
+01:38 to create motion graphics that look
+01:40 similar to these ones, these are all
+01:42 free to copy and use. On this site, for
+01:44 instance, you can find a motion graphic
+01:46 you like and click on this copy button.
+01:49 Or on this website, you can click on any
+01:51 of the motion graphics, highlight all
+01:53 the code on the left, and copy it down.
+01:56 Then, returning back to Claw Design, you
+01:58 can paste in the code that you just
+02:00 copied. By the way, in the description
+02:02 of this video, I'll have a link to a
+02:03 Google doc that will contain all the
+02:05 resources and prompts from this video.
+02:07 So, for instance, it will have the
+02:09 websites where you can find those
+02:11 templates and the prompt for you to use.
+02:14 This prompt is pretty simple, but some
+02:16 of the other prompts I'll share with you
+02:17 later in this video will be much longer.
+02:19 So, copy down this prompt. Come back
+02:22 into Claw Design and under the code,
+02:24 paste it in. This prompt, like I said,
+02:26 is simple. It says, "Use this template,
+02:28 but and then you want to describe what
+02:31 changes you want to make to the motion
+02:33 graphic that you're copying and using as
+02:35 a template." So, in this case, this is
+02:37 the motion graphic that I'm copying. I
+02:40 really like the design. I want to use it
+02:41 as chapters in a video, but I don't want
+02:44 to call them chapters, and I don't want
+02:46 it to say at the bottom the beginning.
+02:49 So, I'll tell it to change those. I'll
+02:51 change the word chapter to tricks, and
+02:53 I'll change the word the beginning to
+02:56 whatever it is I'm talking about in that
+02:58 section of the video. So I'll say change
+03:01 chapters to trick and the beginning to
+03:06 use templates. Once you tell it all the
+03:08 changes you want, you can of course
+03:10 submit it along and then claw design
+03:11 will get to work. And then just a couple
+03:13 of minutes later and here's what it
+03:15 created for us. All of that with one
+03:18 single prompt. And the reason this works
+03:20 so well is because we had that template.
+03:22 We didn't need to go back and forth with
+03:24 Claude telling it what we were looking
+03:26 for exactly and clarifying. It already
+03:28 had the template, showing it exactly
+03:31 what we wanted. Now, don't feel limited
+03:34 by these templates. You can build on
+03:36 them or combine them. So, I took the
+03:39 template that we used for this one and
+03:41 also the template for this design, copy
+03:44 down the code for both of them, gave
+03:46 both of them to claw design and told it
+03:49 to put them together into one sequence.
+03:52 And this is what it made for me. We have
+03:54 the title screen and then we have the
+03:57 progress bar. So feel free to combine
+03:59 these or add to these as much as you
+04:01 want. But what if you see a motion
+04:03 graphic you love and there's no template
+04:05 for it? Well, you can still get claw
+04:08 design to mimic that style for your own
+04:10 motion graphic pretty easily using
+04:12 screenshots. Let's say, for instance,
+04:15 you're watching one of my YouTube videos
+04:17 and you see this motion graphic that you
+04:20 love and want to use yourself. All you
+04:23 have to do is take a screenshot of the
+04:25 first frame and the last frame and maybe
+04:28 one or two in the middle if there's
+04:30 significant animations that you want to
+04:31 pinpoint. So, here's the start frame.
+04:34 I'll just grab a screenshot of that and
+04:37 then I will play it until it's done with
+04:39 that animation and take a screenshot of
+04:43 that. So now we have that start and end
+04:46 frame. So coming back to Claw Design,
+04:48 I'll click on this plus icon, click on
+04:51 attach file and attach both of those
+04:53 screenshots. Next, make sure you of
+04:55 course select the animation template
+04:57 wherever that is. And then inside the
+04:59 Google doc down below, I have another
+05:01 very simple prompt for you right here.
+05:03 It tells Claw Design that you're
+05:04 attaching two screenshots of a motion
+05:06 graphic that you want to recreate and
+05:08 it's the start frame and the end frame.
+05:11 So, copy that down. Come over to Claw
+05:13 Design and paste it in. You also need to
+05:15 describe what the animations are and any
+05:18 changes you want to make. So, for this
+05:20 one, for instance, I'll describe how
+05:22 each bullet point gets loaded with this
+05:25 orange circle. And once it's done
+05:27 loading, it gets checked off with a blue
+05:29 check mark as the words get scratched
+05:32 out. And as it goes through each bullet
+05:34 point doing that, the progress bar at
+05:37 the top loads until it's five out of
+05:39 five. So, let me just type all that out.
+05:41 There we go. And then also, you need to
+05:44 describe what changes you want to the
+05:46 visual because right here, this is my
+05:49 motion graphic with the words I use for
+05:51 my video, but you'll want to adapt it
+05:53 for yours. In this case, I'm going to
+05:54 tell it to change at the top where it
+05:56 says Claude Co-work to Claude design.
+05:58 I'll change this button to say help me
+06:01 with motion graphics and these bullet
+06:04 points to kind of run through everything
+06:05 we've talked about in this video about
+06:07 how you create motion graphics. Great.
+06:09 And now with all of that in place, we
+06:11 can send it along and it knows exactly
+06:13 what this design should look like and
+06:15 what changes to make to it. And here we
+06:17 go. Now this is nearly perfect. I'm
+06:22 always glad though when things don't
+06:23 quite go according to plan when I'm
+06:25 recording these videos because it's
+06:26 always a great chance for me to show you
+06:28 how to fix things that don't go well.
+06:31 The mistake that I don't like here is
+06:32 that this progress bar isn't smooth.
+06:35 It's jumping like this, which is not
+06:37 what I wanted, but that's my own fault
+06:39 for not telling it in the prompt when I
+06:41 describe the animation. But we can
+06:43 easily fix that just by telling Claw
+06:45 Design what change we want. So, here
+06:48 I'll tell it I want the progress bar at
+06:51 the top to be smooth. And that's it. And
+06:54 what do you know? I still didn't get it
+06:56 to do what I was looking for. You see,
+06:58 it still has that jerky motion. That's
+07:01 because I didn't describe the right way
+07:02 to do this. I said smooth, which it is
+07:05 smooth, but it's not continuous, which
+07:08 is what I was looking for. So, we'll try
+07:09 something different now. I'll say I want
+07:11 it to steadily increase the entire timed
+07:15 so it reaches full when the motion
+07:17 graphic ends. And now it is perfect.
+07:20 This is exactly what I was looking for.
+07:23 So that's how simple it is. Just taking
+07:25 screenshots of the start frame, the end
+07:27 frame, describing what the animation
+07:29 does and any changes you want and you
+07:31 can have motion graphics like this. A
+07:33 lot of the time when I'm creating motion
+07:35 graphics is for YouTube videos just like
+07:37 this one where I'm talking directly into
+07:39 the camera. So, I put together a prompt
+07:42 that uses the transcript from any video
+07:44 or audio file to create motion graphics
+07:47 like this for my talking head videos.
+07:50 Here's the prompt right here. I'll copy
+07:53 this down. Come over to Claw Design.
+07:56 Paste it in. And of course, make sure we
+07:58 have animation selected. You will also
+08:00 need a transcript of your video,
+08:01 presentation, or audio file with
+08:04 timestamps. There are lots of tools that
+08:06 will do this for you for free. I just
+08:09 use Gemini. So, this is the prompt that
+08:11 I use. It just says transcribe this file
+08:14 SRT style. Then, I upload the video,
+08:18 type in that prompt, and here I have a
+08:20 timestamp transcript. So, I can copy
+08:22 that down, come over to Claw Design, and
+08:25 paste it at the bottom. To make sure
+08:27 that your motion graphic is on brand,
+08:30 you'll also want to upload resources
+08:32 that Claude Design can use for the
+08:34 branding of your animation. So, this
+08:37 video is all about using Claude Design.
+08:40 So, I'll just take a screenshot of the
+08:42 Claw Design homepage
+08:45 and upload it as an attachment. With
+08:48 that now attached, Claude Design can use
+08:51 that styling for my motion graphic. That
+08:55 way it feels on brand for the video that
+08:57 I'm creating. Obviously, the more assets
+09:00 that you upload, the more onbrand the
+09:02 presentation and the animation will be.
+09:05 Let's check out the first version that I
+09:07 made for us. So, that's where I talk
+09:10 about how most people have to use code
+09:12 or terminal or the storyboard. A little
+09:14 bit of a mistake there. We'll fix that.
+09:17 And here's the rest of it where I say my
+09:19 system is much simpler. We use claw
+09:22 design and we start with the animation
+09:24 template. Yeah. So, this is a really
+09:27 solid first attempt here. It's nearly
+09:29 perfect, but I find with these
+09:31 animations, I usually have to do one or
+09:34 two follow-up prompts because we're not
+09:36 working from a template. So, here I
+09:38 think the only real change I want to
+09:40 make is to this part right here. Where
+09:43 is that? That's around the 5second mark.
+09:46 So I can tell it around the 5-second
+09:50 mark. You show the complicated
+09:53 story boards and the story boards
+09:58 overlap the text. You have have to move
+10:02 them. And then the other thing I'll
+10:03 change is right here. I want these
+10:06 tricks to be blurred out. So you don't
+10:08 know what they are until you actually
+10:10 watch the video. So, I'll say around the
+10:14 17 to 18 second mark, I want the names
+10:18 of all three tricks to be blurred out so
+10:22 they can't be read. All right, so just a
+10:26 couple of minutes later and let's check
+10:27 out the V2 of it. This part isn't
+10:30 changed, of course, but here's the story
+10:32 bar. Perfect. That's now out of the way.
+10:34 And let's go over to the next part. All
+10:37 of that's blurred out. Or another way
+10:39 you can achieve the same thing is with
+10:40 the markup tool. So if you click on the
+10:43 top here where it says markup, you can
+10:45 select any element in your motion
+10:47 graphic. Like this one right here, I
+10:49 think it's a little bit too squished.
+10:50 There's not enough spacing. So I'll
+10:52 select that. And then you just describe
+10:54 what change you want to make. So for
+10:57 this one, I'll say there's not enough
+11:00 spacing here. Add more between the dash
+11:02 and the numbers. Send that to Claude.
+11:05 And then we'll reload it by clicking on
+11:06 the top left here on this refresh
+11:08 button. And let's take a look. I'll
+11:11 click markup again to get out of the
+11:13 markup mode. And where was that? There
+11:15 we go. Maybe a little bit too much, but
+11:17 I can change that if I wanted to. So,
+11:20 really easy to make edits to your motion
+11:22 graphic, either just by describing what
+11:24 changes you want or using the markup
+11:26 tool. Another cool thing you can do with
+11:28 Claw Design is animate any UI or
+11:31 website. Here, for instance, I wanted a
+11:34 video of someone using the web version
+11:37 of Claude. So, I came over to Claude
+11:39 Design and this is what it made for me.
+11:41 It zooms into the Claude prompt box.
+11:45 Someone types in here create a website
+11:48 for me and or for my business, sends it
+11:51 to Claude, and then from that Claude
+11:53 creates the website for the user. And
+11:56 all of this, this entire video was made
+11:58 by Claude Design. To get started with
+12:01 this, the first thing you should do is
+12:03 come over to the website or the UI that
+12:05 you want to animate and just take a
+12:07 screenshot of it. Then coming over to
+12:09 Claw Design, you'll obviously upload
+12:11 that screenshot. We've already done that
+12:13 before, but next you want to click on
+12:16 this plus icon and select grab web
+12:19 element. This is a tool that you can use
+12:22 to capture the code of any design
+12:24 element on a website so you can then
+12:27 give it to Claude Design. To use it, you
+12:29 want to hover over this button and
+12:31 actually drag it to your bookmark bar up
+12:35 here. Then, returning to the website
+12:38 that you want to animate, click on that
+12:40 booklet that you just saved. And here,
+12:43 you can select any element on the page.
+12:46 So, I'm going to actually select this
+12:48 entire part of it right here. And when
+12:51 you select it, you'll notice that it
+12:52 puts the code for it right here. So you
+12:56 can copy that down and come back to claw
+12:58 design and paste it in. So now it has
+13:02 the screenshot and right here is the
+13:05 code we just copied. I have a very
+13:08 simple prompt for this inside the
+13:10 document. You can copy this down. Come
+13:12 over to claw design and paste it in. And
+13:15 here you're going to just describe.
+13:17 You're going to fill in all these blanks
+13:18 and just describe what animation you
+13:20 want. So here it says create a video of
+13:23 Claude AI being used. It should feel
+13:26 like a screen recording of a real user
+13:28 using the AI. And then you're going to
+13:31 describe step by step each animation. So
+13:33 I'll say zoom into the prompt box and
+13:37 then type in create a website for my
+13:41 business. And then it zooms out. And
+13:45 then I'll add in animation 4. The users
+13:49 new website appears. Of course, I'll
+13:53 select animation here and send that
+13:55 along. And then you'll have something
+13:57 just like what I showed you before here
+14:00 in this example. Once your motion
+14:02 graphic is complete, you'll want to
+14:03 export it. To do that, click on the top
+14:06 right here where it says share. What
+14:08 you'll notice after you click on export
+14:10 is that there's no option to export as a
+14:13 video file. So, I found a workaround
+14:16 that works for me. I'm sure there's
+14:17 other ways to do this, but this is what
+14:18 I do. I select project archive and click
+14:21 on download. That then downloads a zip
+14:24 file onto my computer. Then I open up
+14:27 the claw desktop app. Inside of here, I
+14:29 make sure on the top left I have co-work
+14:32 toggled and then I select where I want
+14:35 to save the video file. Here, I'll just
+14:38 save it to my desktop. Then I will
+14:40 attach the zip file I just downloaded
+14:43 and then tellclaw to export this as an
+14:45 MP4. It takes a while, but it does work.
+14:49 Then you'll be able to open up the
+14:50 folder where you pointed Claude Co-work
+14:52 and you'll see your new MP4 file. Here
+14:55 it is right here. Like I said, this does
+14:58 take a long time. And honestly, I never
+15:01 use this method. My little secret is
+15:03 that instead of doing this, I just play
+15:06 the video on Claw Design and record my
+15:10 screen using QuickTime and it comes out
+15:12 really nice. No one ever notices that
+15:15 it's actually a screen recording of Claw
+15:18 Design. Now you know the easiest way to
+15:20 get started creating motion graphics
+15:22 with Claw Design. As I mentioned before,
+15:24 the link to all the resources is in the
+15:26 description down below. You don't need
+15:28 to enter in your email for that. It's
+15:30 just yours for free. So, if you
+15:32 appreciate that, I would appreciate you
+15:33 giving this video a thumbs up and maybe
+15:35 letting me know in the comments. Then,
+15:38 if you want to see some of the other
+15:39 great stuff you can do with Claw Design,
+15:42 click on this video right here. It's the
+15:44 old Claw Design UI, but it still works
+15:47 exactly the same, so it's going to be a
+15:48 useful video for you. Make sure to click
+15:50 on it, check out the video, and I'll see
+15:52 you over there in one second. Bye for
+15:54 now.

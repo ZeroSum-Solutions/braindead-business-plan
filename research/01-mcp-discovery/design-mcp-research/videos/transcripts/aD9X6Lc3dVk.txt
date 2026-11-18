@@ -1,0 +1,436 @@
+00:00 Everything you're watching right now was
+00:01 entirely created by Claude. However, not
+00:04 just Claude by itself. To create these
+00:06 stars here like the pixel art, the 3D
+00:09 scenes, [music]
+00:09 videos with real physics, we have to be
+00:11 using different GitHub repos. These
+00:14 repos kind of like contain the magic
+00:16 dust which you can sprinkle into Claude
+00:18 and it massively increases the quality
+00:20 of [music] your motion graphics. It
+00:21 takes your motion graphics from looking
+00:23 like AI slop to looking like really
+00:25 professional videos which people will
+00:27 barely be able to tell is AI. [music]
+00:29 Now I've tried almost 100 of these
+00:31 different GitHub repos for creating
+00:32 motion graphics and these 10 that I'm
+00:34 going to show you here are what I
+00:35 believe are the best ones when it comes
+00:37 to creating [music] really like high
+00:38 quality and good looking and
+00:40 professional motion graphics with AI. So
+00:42 let me take you through each one of
+00:43 these repos one [music] by one. So the
+00:45 first one that we're going to talk about
+00:46 is Lemo Opus Car. Kind of sounds a bit
+00:48 like a Harry Potter spell, but what it
+00:50 actually is is it's 66 different film
+00:52 styles [music] which Claude can use to
+00:54 create a load of motion graphics and a
+00:56 load of different styles. These include
+00:58 things like paper cuts, 80s anime, ink
+01:01 wash, retro terminal style,
+01:04 isometric infographics, and a load more.
+01:07 You can either tell it which specific
+01:08 style you want it to use or you can just
+01:10 say, hey, pick one for me. Let's have a
+01:12 look at some of these examples. So this
+01:13 one here is one of the isometric
+01:15 explainers and I think this one looks
+01:17 really classy here, right? It's showing
+01:20 how essentially your phone gets
+01:21 information and how it sends signals to
+01:23 the cell tower, that goes to service and
+01:24 then it brings it back to your phone.
+01:26 And this really doesn't look like AI
+01:27 slop if you ask me. This can be great
+01:29 for things like tech explainers and
+01:30 actually showing how things work. Let's
+01:33 have a look at another example. This one
+01:34 is a little bit more of an artistic one,
+01:36 so maybe you're using this for like a
+01:37 title sequence or like telling a story
+01:39 [music] within a video and it kind of
+01:41 shows like a paper cut style with like
+01:43 the different layers. But you can see
+01:45 it's got some really nice lighting
+01:46 effects as well. So that one there is
+01:47 the paper cut effect. [music] This one
+01:49 here which is the ink wash, which kind
+01:50 of like reminds me of like a Japanese
+01:52 style. Again, great for things like
+01:54 documentary openers or nice calming
+01:57 intros or telling stories like from
+01:59 history. And here's another example of
+02:01 one of their terminal scenes. You can
+02:03 see it's kind of like techy, sci-fi sort
+02:05 of feel. Feels like you're inside of a
+02:06 terminal. Okay, so that is Lemo Opus
+02:08 Car. I'll put links to all of these down
+02:10 below in the description. You might be
+02:12 asking, Matt, what is a repo? How do I
+02:14 use this? Essentially, a repo is just a
+02:16 collection of code which someone has put
+02:18 online for anyone to access. And if you
+02:20 want [music] to use anyone of these
+02:21 repos here to create videos for
+02:22 yourself, simply copy the URL of the
+02:24 repo that will be linked down below,
+02:26 paste that into Claude or ChatGPT,
+02:28 whichever tool you use, and say to it,
+02:30 use this repo to create a new video
+02:31 about
+02:32 whatever you want to create a video
+02:33 about. Okay, let's move on to the next
+02:35 one, which is 3.js. This one is one of
+02:38 my favorites because it allows you to
+02:39 take your motion graphics from looking
+02:41 2D to actually being 3D. That change
+02:44 there I feel like adds a lot of like
+02:46 premium quality to it, I believe. It
+02:48 makes it more engaging. So what we can
+02:49 see here is a basic infographic talking
+02:52 about revenue by year, but as you can
+02:54 see, each one of the bar charts here is
+02:55 3D and it's made up of a stack of cash
+02:58 in each one. And you can see it's even
+02:59 got a lot of accuracy in terms of like
+03:01 the levels of the bar charts compared
+03:03 with the Y-axis, so it's actually like
+03:04 correct, [music] not just looking good.
+03:07 I think this looks much better than just
+03:08 like a boring static 2D bar chart. Cool,
+03:11 let's move on to the next thing that you
+03:12 can do with 3.js, and that is create
+03:14 actual 3D models. What you're seeing
+03:15 here, um [music] Claude actually created
+03:17 itself. It's not pulling a model from
+03:19 anywhere else. Claude actually created
+03:21 it itself. [music] And you can see it's
+03:23 kind of like this 3D scene. It's even
+03:24 got reflections. So you can build
+03:26 objects of whatever you want. Now you
+03:27 might look at it and say, oh, the
+03:28 quality isn't super high. I can see like
+03:30 some of the edges on the polygons. And
+03:32 there's a tool coming up in a minute
+03:33 which will help you absolutely resolve
+03:35 that. Here's another thing you can do
+03:36 with 3.js is create like particle
+03:38 effects. So here you can see like
+03:40 [music] a spiral galaxy, and then it
+03:42 merges into like 3D if you want to talk
+03:43 about 3D effects, for example. And here
+03:46 is just another example of how you can
+03:48 create [music] a 3D scene and have like
+03:49 that camera fly through the scene as
+03:52 well. That's 3.js. I've actually created
+03:54 a whole video about 3.js and how you can
+03:56 use it in motion graphics. I'll link
+03:57 that down below as well so you can check
+03:59 that out if you want. Okay, the next one
+04:01 is Pixel FX. And as you might able to
+04:03 tell from the name, it helps you create
+04:05 like pixel art, motion graphics. All you
+04:07 have to do is tell it your idea, or
+04:09 maybe you want to upload like a
+04:10 reference image of what you want to turn
+04:11 into pixel art. And it's already got a
+04:13 library of different things such as like
+04:15 explosions and weather and things like
+04:17 that built into it, which helps to
+04:18 create like these really like
+04:19 interesting effects that you can see
+04:21 here. Like this one's got a load of
+04:22 effects like fire and fireworks and kind
+04:24 of like the Northern Lights. This one's
+04:26 got a big explosion in there. This one
+04:28 is using lightning to create like
+04:30 convincing scenes that are kind of like
+04:31 really cinematic, I think, if you like
+04:33 the pixel art style. But you can also
+04:35 use this to create explainer videos,
+04:36 right? It doesn't just have to be an
+04:38 artistic style. You can use it to
+04:40 actually explain how, for example, um
+04:42 how like the weather system works. And
+04:44 in my opinion, this looks so much better
+04:45 than if you were to just ask Claude to,
+04:47 hey, create me a motion graphic about
+04:49 how lightning works. It's actually
+04:50 stylized, kind of makes it look more
+04:52 premium, I believe. Cool. So let's move
+04:54 on to the fourth tool, which is Blender.
+04:56 This is a really big one. So Blender is
+04:57 a tool that's been out there for decades
+04:59 [music] and it's used by professionals
+05:01 to create like CGI and motion graphics
+05:03 which appear in like Marvel films.
+05:06 However, it's also got an MCP, which
+05:07 means Claude can interact with it and
+05:09 literally do anything [music] that a
+05:10 human can. It can create full 3D scenes
+05:13 with 3D objects inside them and move a
+05:15 camera around in that 3D space. It can
+05:17 add like shaders, it can add effects, it
+05:20 can add [music]
+05:20 materials and make something which looks
+05:22 really premium. Now here are just some
+05:24 examples here. I one-shotted all of
+05:25 these, so you can actually improve the
+05:27 quality much beyond what I'm showing you
+05:29 here. But this first one here um is like
+05:31 one of those videos where it compares
+05:32 different things. In this case, [music]
+05:34 it's comparing uh the populations of
+05:36 different countries and showing them as
+05:38 if they were buildings. I'm sure you've
+05:39 seen these videos before where it
+05:41 compares populations or maybe it
+05:42 compares like the sizes of like
+05:44 militaries. All of this was created from
+05:46 one single prompt. Let's have a look at
+05:48 another example. This one is a little
+05:50 bit more premium, I think, and actually
+05:52 it is quite useful, right? It explains
+05:54 how a solar panel makes electricity.
+05:56 Again, this is just one single prompt.
+05:58 It creates a video that a couple of
+05:59 years ago would have cost you like
+06:00 thousands of dollars to make. Instead,
+06:02 it can create it for you in like an hour
+06:04 and from one single prompt. And this is
+06:05 another example of Blender. This time
+06:07 it's showing like a exploded version of
+06:10 some headphones and it's showing all the
+06:11 constituent parts that are inside of
+06:14 these headphones. There's literally no
+06:16 limit to what you can build with Blender
+06:17 and how good you can make it look. So if
+06:19 I was doing this for real, I would spend
+06:20 a little bit more time and make like
+06:22 these headphones look a little bit more
+06:23 realistic because there's definitely
+06:24 some improvements you could make. Now I
+06:26 tried out 87 different skills when
+06:28 putting together this video and each one
+06:29 of them does a different thing very
+06:31 well, but how do you actually know which
+06:32 one you should be using? Well, that's
+06:34 why I put together my skill selector.
+06:36 Essentially you tell Claude what you
+06:37 want to create and it will look at all
+06:39 of those skills, all these different
+06:40 skills here and way more which I'm not
+06:41 showing in this video [music] and pick
+06:43 the best ones to use to build what it is
+06:45 that you want to build. You just
+06:46 describe what you want, it will pick the
+06:48 best skill and create that video for
+06:50 you. And the results you get from this
+06:51 are insane. If you want this skill and a
+06:53 load of other video production skills,
+06:55 software and tools, [music] and over 400
+06:57 K's worth of savings on AI tools, then
+07:00 come and join the Applied AI Mastermind.
+07:02 I'll leave a link down [music] below to
+07:03 where you can check that out. Now let's
+07:04 have a look at the next one and I've
+07:06 paired these together because they're
+07:07 very similar. Essentially what they are
+07:08 is they are prompt packs which allow you
+07:11 to create videos in certain styles. They
+07:13 are two one is called Awesome Opus 5.5
+07:16 videos and the other one is called Opus
+07:17 video prompts. And this is similar to
+07:19 the very first one. It's a collection of
+07:21 different prompts which you can create
+07:22 videos in different styles and it will
+07:24 use things such as HTML, WebGL, and
+07:26 Three.js to create different effects. So
+07:28 this one you can see here
+07:30 is kind of like a mosaic one, right?
+07:31 That you may see I don't know why, but I
+07:32 think of train stations when I see this.
+07:34 And in this case it's a fish swimming
+07:35 out of this mosaic and it's quite a cool
+07:37 effect you might want to use somewhere
+07:38 to you know demonstrate something in a
+07:40 nice visual way. This next one here is
+07:42 more of a flat explainer explaining
+07:45 again weather systems which could be
+07:46 great if you want to explain something
+07:48 to [music] do with science, put in
+07:50 documentaries, maybe something to do
+07:51 with geography. This one here uses a
+07:53 bunch of already made UI elements which
+07:55 people have been using on websites for
+07:56 many many years and enables you to put
+07:58 them inside of your motion graphics so
+08:00 that your motion graphics look kind of
+08:02 like really sleek, really smooth and AI
+08:04 is using like proven graphics [music]
+08:06 and proven motion graphics that been
+08:08 used in the past rather than making it
+08:10 up itself, which can help to, know, make
+08:12 it look really good. Okay, so let's move
+08:13 on to the next one. I really like this
+08:15 next one. You've probably seen a lot of
+08:17 it on Instagram if you use Instagram,
+08:19 and that is kind of like these explainer
+08:20 videos and kind of like this kind of
+08:21 like
+08:22 cute sort of way. It's called the Claude
+08:24 animation base, and it's got this Claude
+08:27 bot [music] thing built into it. As you
+08:29 can see, you can like put this Claude
+08:31 bot in lots of different situations, and
+08:33 you can also like use them in
+08:34 explainers, right? I imagine this is
+08:36 going to be the biggest use for this is
+08:38 putting them in explainers probably for
+08:40 AI related topics. I imagine you've seen
+08:42 probably quite a lot of like AI
+08:43 explainer videos out there, and this one
+08:45 just puts an original take on it. This
+08:47 tool contains a lot of the assets you
+08:48 need such as like this Claude bot here
+08:50 and a lot of built-in emotions which the
+08:52 Claude bot can feel, as well as guides
+08:54 on like how to animate it all and timing
+08:56 and storyboarding and everything like
+08:58 that. Okay, so let's move on to the next
+08:59 one. This next one is React RapiÃ¨re,
+09:01 and essentially what this allows you to
+09:02 do is create motion graphics which have
+09:04 real physics in them. This uses a
+09:06 combination of React and three.js, and
+09:10 again it helps to add that like layer of
+09:11 realism to your videos, which also can
+09:14 be really useful in explainer videos,
+09:17 right? So here you can see like the
+09:18 physics in action of it knocking down
+09:19 this like Jenga tower. Here you can see
+09:21 the dominoes with each domino knocking
+09:23 over the next one and then it reveals a
+09:25 word. [music]
+09:26 But this one here, you can see it being
+09:28 used to explain a principle. So this is
+09:30 binomial distribution which essentially
+09:32 like just describes [music]
+09:33 the random distribution of certain
+09:35 things, and you can see how that
+09:37 binomial distribution is like where it
+09:39 comes from by all of these balls being
+09:40 dropped in. I think this is called a
+09:42 Galton board, and it essentially creates
+09:43 that random binomial distribution curve
+09:46 at the bottom. So if you're trying to
+09:47 create like a science video or a maths
+09:49 video, actually being able to leverage
+09:50 physics from in a video to create an
+09:52 actual, you know, explainer and a
+09:53 visualization of what's happening
+09:55 [music] can be really useful. Okay,
+09:57 let's move on to the next one. This one
+09:59 also uses React, but it's the
+10:00 post-processing repo, and essentially
+10:02 this is really really good
+10:04 for dealing with light within a scene.
+10:06 It allows you to do things such as
+10:07 adding glow, adding focus blur, so it's
+10:10 of like depth of field to a video, uh
+10:12 film grain, lens coloring, like glitch
+10:15 effects, and loads more. How it works is
+10:17 that after each frame is drawn, it runs
+10:20 the image through a stack of filters to
+10:22 add each one of these different effects
+10:23 into your scene. So as you can see in
+10:25 these examples here, uh there's a load
+10:27 of different lighting effects and glow
+10:29 effects. And again, this could be really
+10:30 useful in like explainer videos. Uh as
+10:33 you can see here, this looks like it's
+10:34 describing like the shells of electrons
+10:36 within the sodium atom, and you can use
+10:38 it to like make the electrons glow as
+10:39 you're like talking about the certain
+10:41 electrons. And that, just think, makes
+10:43 it feel way more premium than if it was
+10:45 just like a flat motion graphic of, you
+10:47 know, just the different shells within a
+10:48 sodium atom. Cool. So the next one is
+10:50 Librosa. What this one does is it allows
+10:53 you to kind of like sync the motion
+10:54 graphics with audio. [music] So it's
+10:56 actually affecting the audio side of
+10:58 things. Let's just listen to a little
+10:59 bit here.
+11:01 [music]
+11:05 So as you can see, it finds the beat of
+11:07 the music, and then all of like the
+11:08 changes happen on the beat to make it
+11:11 feel like everything is really in sync.
+11:13 This is used a lot within like uh
+11:15 product launch videos that you may have
+11:16 seen for like software, because every
+11:18 change, everything that appears on the
+11:20 screen happens in time with the music.
+11:22 And it's one of those things that I
+11:23 didn't really think about until I saw
+11:25 this. But when you go, oh yeah,
+11:26 everything does can like move in time
+11:28 with the beat, and that is one of the
+11:29 things that makes a video seem much more
+11:31 premium. So using this repo here, the
+11:33 Librosa repo uh will help you add that
+11:35 to videos if you want to create like
+11:37 product launch videos. And lastly, this
+11:38 one here is the Video ShotCraft repo.
+11:41 This helps turn Claude into kind of like
+11:42 a promo video maker that you might want
+11:44 to use for uh product launches. You
+11:46 might want to combine this with the last
+11:48 one, so you've got the visuals and the
+11:50 audios for product launch videos. The
+11:52 great thing about this is it's got I
+11:53 think 124 different recipes and
+11:56 different formats that it knows um have
+11:59 been used in lots of other product
+12:00 launch videos, which now you can use and
+12:02 leverage for your product launch if
+12:04 you're doing product launch. And
+12:05 essentially what it will do is when you
+12:07 want to create your video, it'll look at
+12:08 all of these templates, see which one is
+12:10 best to use inside of this video that
+12:12 you want to create, and then it will use
+12:13 those templates to create the video for
+12:15 you. [music] Again, this is another
+12:17 example of using pre-created elements
+12:19 and assets to create something that is
+12:22 new, but the quality is higher because
+12:24 at the end of the day, the human has
+12:25 done the creative work, and AI is just
+12:27 selecting which one of those templates
+12:29 to [music] use. There we go. Those are
+12:31 the 10 GitHub repos which I believe are
+12:33 the most useful when creating motion
+12:35 graphics if you want your motion
+12:36 graphics to look [music] good and not
+12:39 look like AI slop. Now, if you want
+12:40 access to all of my AI video creation
+12:43 skills and assets and over $400,000
+12:46 worth of savings on AI tools, then do
+12:48 come and join us within the Applied AI
+12:49 Mastermind. I would love to see you
+12:51 there. I'll leave a link down below to
+12:52 where you can check that out. I hope you
+12:54 has found this video useful. I'll leave
+12:55 all the links down below. If you have
+12:57 found it useful, then go ahead and watch
+12:58 this video next because you might also
+13:00 find that one useful too. That's it for
+13:02 me. Bye-bye.

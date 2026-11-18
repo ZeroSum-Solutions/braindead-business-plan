@@ -1,0 +1,386 @@
+00:00 These are the Claude design tricks that
+00:01 can take you from a complete beginner to
+00:03 creating beautiful websites, user
+00:05 interfaces, and motion graphics like the
+00:08 ones you're seeing in this video. So,
+00:10 today we're going from the easy stuff
+00:12 that anyone can do within minutes all
+00:14 the way to some advanced power user
+00:16 [music] tricks including some bonus ones
+00:18 that I haven't heard anyone else talk
+00:20 about. And if you're new, my name is
+00:21 Jay. I spent over a decade working with
+00:23 brands you may know, have been in AI
+00:25 since my master's in data science. Now,
+00:27 I'm running an AI business in one of the
+00:28 largest AI communities globally. So,
+00:30 let's dive into it starting off with the
+00:32 easy ones. Number one, design systems.
+00:35 So, this is where everything starts when
+00:37 you use Claude or really any AI agent
+00:40 when it comes to design. The simplest
+00:42 way to create one is to open Claude
+00:44 design at claude.ai/design,
+00:46 go to design systems and hit create.
+00:49 Here, you can describe your business,
+00:50 add your fonts, logos, and assets. And
+00:53 you don't even need to start from
+00:55 scratch because you can drop in a deck
+00:57 that you like, a website, or just a
+00:59 screenshot, turn that design system, and
+01:02 Claude pulls out the colors, the fonts,
+01:04 and the components for you. Number two,
+01:06 give Claude 2000+ design styles. So,
+01:09 there's a site called
+01:10 styles.referral.design,
+01:12 and it's a gallery of over 2000 real
+01:15 design systems like the ones from
+01:16 Mercury, Linear, and Apple, and they're
+01:19 written in a way that Claude can
+01:20 actually read with the colors, the type,
+01:22 and spacing all laid out. And so, what
+01:24 you can do is open the one that you
+01:26 like, copy the design system, paste that
+01:29 into Claude, mention any tweaks that you
+01:31 want, and Claude creates a high-quality
+01:33 design system for you in one go. Number
+01:35 three, let Claude shortlist the top
+01:37 three. Now, here's a trick with that
+01:39 referral gallery and really any gallery
+01:41 of design systems that you find on the
+01:43 web. It's that you do not need to browse
+01:45 it yourself because there are thousands
+01:47 of designs in that list, right? Instead,
+01:50 what you can do is to give Claude the
+01:51 link and say to just go through this
+01:53 gallery and find me three design systems
+01:55 that is closest to my business and give
+01:57 me the links to those. It then filters
+01:59 them down to your niche in one go, which
+02:01 is just much easier for you to find.
+02:04 Number four is to build design systems
+02:06 directly in Claude Code. Now, the Claude
+02:08 design web app that you may be used to,
+02:10 the web version at this URL, it is
+02:12 great, but it does have its limits. A
+02:14 big one is that it's web base, so it
+02:16 can't really get to the files on your
+02:18 computer unless you upload them
+02:19 individually. The good news is if you're
+02:22 already using Claude Code or even Claude
+02:24 Co-work, creating a design system is
+02:26 just a matter of making a custom skill
+02:28 that holds that design system. For
+02:30 example, you can send this prompt to
+02:32 make a {slash} Duolingo skill, which
+02:34 creates material in that Duolingo style
+02:37 every time you invoke it. In fact, most
+02:39 of the other tips in this video also
+02:41 work in Claude Code just because of how
+02:42 flexible that tool is. Number five,
+02:45 fonts. So, the fastest way to spot a
+02:47 vibe-coded design is the font because
+02:49 beginners just leave whatever default
+02:51 Claude gives them. A good tip then is to
+02:54 go to sites like FontShare or Fontesk,
+02:56 which are both free. Grab a font that
+02:58 actually fits your brand, and if you
+03:00 need a pairing of fonts, Font Joy will
+03:02 generate heading and body combos for you
+03:05 automatically. Then you can name these
+03:06 fonts in the prompt or upload the font
+03:08 file to your design system, and it
+03:10 instantly would upgrade the look of your
+03:13 designs. And by the way, I've put every
+03:15 one of these tips into a detailed PDF
+03:17 guide including all of the resources
+03:19 that I mentioned in this video. You can
+03:21 just send that to your AI agent and ask
+03:23 it which ones apply to your setup. And
+03:25 the link for that is just in the
+03:26 description below. Number six is about
+03:28 copy. So, if the words in your designs
+03:31 sound like AI wrote them, then you've
+03:33 already lost your audience even when the
+03:35 visuals look perfect. And so, what you
+03:37 should do is send a prompt like this
+03:39 where you ask Claude to study the top
+03:41 five players in your niche, note the
+03:43 patterns in what they all do in their
+03:45 copy, and then bake that into your
+03:47 design system. That way you start from
+03:50 best practice instead of AI speak that
+03:52 your audience can spot straight away.
+03:54 Number seven is to mix design systems.
+03:57 One way to come up with an original
+03:59 professional design of your own is to
+04:01 mix and match design systems. Just open
+04:04 the system that you are working on, add
+04:06 other design systems to that chat, and
+04:08 tell Claude which bits to take from each
+04:10 like the type from design number one and
+04:12 the color and motion from design number
+04:14 two, and it can merge them. So, what you
+04:17 actually end up with is a blend that
+04:19 looks like yours instead of a straight
+04:21 copy of a brand that you like. Okay, so
+04:23 those are the basics, and if you only
+04:25 did those, you'd already be ahead of
+04:27 most people using Claude and AI agents
+04:29 for design. But, the next ones are some
+04:31 intermediate tips to make your front-end
+04:33 designs and marketing materials even
+04:35 more professional. And by the way, if
+04:36 you want to learn how to build and sell
+04:38 AI systems that businesses actually pay
+04:40 for, then that's pretty much all we do
+04:42 over at the Robo Nuggets community,
+04:43 where not only do you get access to the
+04:45 Claude Living Masterclass, which we
+04:46 update every week and takes you from
+04:48 zero to mastery with the latest on AI,
+04:50 but you also get access to our agents as
+04:52 a service course, which walks you
+04:53 through how to actually get paid for all
+04:55 these AI skills that you are learning.
+04:57 You also get to be part of a genuinely
+04:59 great community of AI builders. In fact,
+05:01 you can see just some of the recent wins
+05:03 our members are getting from the program
+05:04 right here. So, if you want to start
+05:06 earning from AI, then check that just in
+05:07 the pinned comment below. Now, back to
+05:09 the video. Number eight are images and
+05:11 the videos. So, Claude design can't make
+05:13 images or videos on its own, but what
+05:16 you can do is to link Claude to a
+05:17 generator. Personally, I use Key AI,
+05:20 which gives you most of the big image
+05:22 and video models in one place, and you
+05:24 also only pay for what you generate. Key
+05:27 AI is also one of the cheapest providers
+05:29 out there. So, the easiest way to
+05:30 connect to it is to send a prompt like
+05:32 this to Claude code and let it set Key
+05:34 AI for you. Number nine is to reference
+05:36 another project. So, in Claude design,
+05:39 when you start something new, a good
+05:40 move is to grab the URL of a project
+05:43 that you already finished in Claude
+05:44 design, paste it into the new session,
+05:47 and just say to use this project's
+05:48 design system and assets for what you're
+05:50 about to build. And by the way, this
+05:52 also works in Cloud Code, so you just
+05:54 give it the name of a previous session,
+05:56 or even ask Claude to find it for you,
+05:58 so that any work you've already done in
+06:00 a previous session can become your
+06:02 starting point. Number 10 is to curate
+06:04 your own reference library. In my view,
+06:06 your taste gets better the more great
+06:08 designs that you see. So, to help with
+06:10 this, one of the best things that you
+06:12 can do is to build yourself a reference
+06:14 library from places like Dribbble, from
+06:16 Awards, and even X or Twitter.
+06:19 Basically, anywhere that you see designs
+06:21 that you like. For me personally, I
+06:22 built a simple Chrome extension called
+06:24 Rubric References, so that one click
+06:27 saves the page I'm on with a screenshot
+06:29 and a note to my own reference library,
+06:31 which I can then open for inspiration,
+06:33 or even have Claude reference for future
+06:35 builds. Number 11 is Impeccable. So,
+06:38 Impeccable is a design skill with a
+06:39 whole set of commands that promise to
+06:41 deslop a website. When you run it, it
+06:43 audits things like hierarchy, spacing,
+06:46 type, and accessibility, even empty
+06:48 states, and then it fixes them. It's
+06:50 really good for polishing, and it turns
+06:52 a good draft into a professional one.
+06:54 Number 12 a tone of voice skill. AI
+06:57 writing is really easy to spot,
+06:59 especially if you don't refine it with
+07:01 your own tone of voice. So, what you
+07:02 should do is to build a tone of voice
+07:04 skill with Claude with your list of
+07:06 banned words, the way you speak, and
+07:08 your own lines. And here's a prompt that
+07:10 you can use to start that process. You
+07:12 can even add ready-made rules like best
+07:15 practice guides that are already out
+07:16 there, like for example, the ASD-STE 100
+07:19 Simplified Technical English Standard,
+07:21 even Google's developer documentation
+07:23 style guide, or even Apple's writing
+07:25 style. Number 13 is 21st.dev. So, this
+07:29 is a library of UI components. A lot of
+07:31 them shared by the open-source
+07:33 community, and the best part is they're
+07:34 made to be handed straight to an agent.
+07:37 So, you just copy one that you like,
+07:39 paste it into Claude, and tell it to use
+07:41 this component, and Claude would drop a
+07:43 proven section into your page instead of
+07:45 designing one from scratch, which also
+07:47 saves you tokens. Number 14 is React
+07:50 Bits. This is the same idea, but more
+07:52 specialized. reactbits.dev is also a
+07:55 component library, but the ones here are
+07:57 a bit edgier. So, animated texts, glass
+08:00 cards, cursor effects, the kind of thing
+08:02 that you would see on high-end sites. A
+08:04 good tip is to find one you like, copy
+08:06 the code, and give it to Claude to add
+08:08 to your front end or save it as part of
+08:10 your design system. Number 15 is Canvas
+08:13 UI. So, canvasui.dev has 35 effects that
+08:16 are really unique. So, if you want to
+08:18 stand out, it's a great free resource.
+08:20 For example, it has liquid, glass,
+08:22 shatter, and particle reveal effects,
+08:24 all for free. Number 16 are icons. So,
+08:28 Claude can't draw good icons most of the
+08:30 time. So, instead, what you can do is to
+08:32 go to Iconify or Flat Icon, download one
+08:35 whole pack as single style, and hand the
+08:37 folder to Claude to use across your
+08:39 design system. And not only do you get
+08:42 made icons when you do this, but you've
+08:44 also given Claude good references for
+08:46 any future icons you wanted to make in
+08:48 that same style. Number 17 is to ask for
+08:51 SVGs. So, when you ask Claude for new
+08:54 icons, illustrations, or diagrams, one
+08:56 of the best things you can do is to ask
+08:58 for them in the SVG format. That stands
+09:01 for scalable vector graphics, so that it
+09:03 scales to any size without going blurry.
+09:06 You can open the file and change the
+09:07 color by hand, and you can even have
+09:09 Claude animate these icons. So, with
+09:11 SVGs, every graphic that you get back
+09:13 from Claude is editable and animatable.
+09:16 Number 18 is Lord Icon. So, lordicon.com
+09:20 is a library of animated icons, and
+09:22 thousands of them are actually free. So,
+09:25 what you can do is find one, download it
+09:27 as a Lottie file, which is basically a
+09:29 small animation written as code, and
+09:31 drop it into Claude to use it. Lottie
+09:33 files are like an upgrade on normal SVG
+09:36 icons because the animation here is
+09:38 already baked in. Number 19 is the
+09:40 Creator's Toolbox. So, if you only
+09:42 bookmark one thing from this video, make
+09:44 it creatorstoolbox.com,
+09:46 specifically their resources section.
+09:48 It's one directory of over 150 free
+09:51 design resources. So, you have animated
+09:53 components, 3js effects, SVG icons, logo
+09:56 galleries, and even mock-up kits. It
+09:58 even lists a couple of the ones I
+10:00 mentioned in this video like
+10:01 referral.styles. So, overall, it's a
+10:03 great resource to bookmark. All right.
+10:05 Now, let's go to some advanced tips. And
+10:07 remember, if any of these get too
+10:09 complex, you can grab that PDF guide in
+10:11 the description and just have Claude
+10:13 explain any of these in more detail.
+10:15 Number 20 is to feed your agent Apple's
+10:17 human interface guidelines. So, Apple
+10:20 publishes its human interface guidelines
+10:22 for free, which is basically their whole
+10:25 rulebook for layout, type sizes, tap
+10:27 targets, and color. So, a good tip would
+10:29 be to turn that into a skill with a
+10:31 prompt like this so that when you design
+10:33 an app screen or a user interface
+10:35 screen, Claude can follow Apple's rules
+10:38 instead of guessing. Number 21 is GSAP.
+10:40 So, if you want the motion and
+10:42 interactivity on a site to feel
+10:44 world-class, what you should do is tell
+10:46 Claude to use GSAP, which stands for
+10:48 GreenSock Animation Platform. It's a
+10:50 fast, reliable JavaScript library for
+10:53 smooth animations on web pages, and it's
+10:55 the animation library that a lot of top
+10:57 agencies use. So, you have scroll-driven
+11:00 sections, text that reveals as you view
+11:02 the page. GSAP handles all of that.
+11:05 Number 22 is /design in Claude Code. So,
+11:08 this one's for Claude Code users
+11:09 specifically because there's now an
+11:11 official /design command for us. If you
+11:14 just [clears throat] type /design, give
+11:15 it an idea or a screenshot, and it opens
+11:18 a canvas with editable artboards a bit
+11:21 like what you would be used to in
+11:22 something like Figma. But, the
+11:23 difference is that here, because it's
+11:25 Claude Code, it would know your whole
+11:26 workspace, your rules, as well as your
+11:28 memory. So, when you iterate on a
+11:30 design, it already knows what you want
+11:33 and what you don't. Number 23 is {slash}
+11:35 tweak. So, Claude design has this built
+11:38 in, which is the tweaks panel, where
+11:40 your design gets controls for things
+11:41 like type, spacing, and color. So, you
+11:44 can adjust it by hand through a slider.
+11:47 But, if you're in Claude code, a good
+11:48 tip is to just build your own tweak
+11:50 skill, which is a skill that drops a
+11:52 slider panel onto any HTML page or front
+11:55 end that you make. That lets you polish
+11:56 your work and also hide the parts that
+11:58 you don't want. Then, it bakes the
+12:00 values back into the design when you're
+12:02 done. Number 24 is transcript to motion
+12:05 graphics. So, this one's a crowd
+12:06 favorite, and it's also how I make the
+12:08 animations in videos like this one. But,
+12:10 if you get the transcript of a video you
+12:12 just recorded with word-level
+12:14 timestamps, which you can do for free
+12:16 with a tool called Whisper, then ask
+12:18 Claude to find the moments where an
+12:20 animation would help. It can then build
+12:22 the graphics for those exact moments. It
+12:24 does this through a tool called
+12:25 Hyperframes, and it comes back with
+12:27 clips timed to what you said. And as a
+12:29 bonus tip, if you already have a strong
+12:32 system, then use it so that the final
+12:34 animations don't look like vibe-coded AI
+12:36 designs. And number 25 is to build your
+12:39 own design operating system. So, this is
+12:41 the last one, and it's where all of it
+12:42 comes together. Because what you can do
+12:44 is to have Claude build you a small
+12:46 micro app where every design that you
+12:48 finish shows up, where every image and
+12:50 video you generate is indexed so that
+12:52 you can easily find visual styles and
+12:54 references that Claude can reach as
+12:56 well. This differs per person, but for
+12:58 our own work, for example, built this
+13:00 element library where we reuse the 3D
+13:03 assets, motion animations, and SVG icons
+13:06 that fit our brand. So, that is all of
+13:08 them. As usual, thanks for watching till
+13:10 the end. And let me know if that was
+13:11 useful and what you think about this
+13:13 type of video. This is the second video
+13:15 where all of these animations that you
+13:16 saw were created by AI. So, I'm also
+13:19 interested to know what you think about
+13:20 them. I'll see you all next time.
+13:21 >> [music]
+13:21 >> Cheers.
+13:31 >> Mhm.

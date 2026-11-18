@@ -1,0 +1,512 @@
+00:00 Thank you,
+00:01 so I keep it low.
+00:03 Keep a secret code.
+00:05 So everybody else don't have to know.
+00:09 >> Claude can now make videos like this for
+00:11 you with any product. [music] So in
+00:14 today's video, I'm going to teach you
+00:15 the entire process so you can do this
+00:18 for your videos. Claude is now a
+00:20 full-blown motion graphics designer,
+00:22 SaaS animator, and full-blown ad maker
+00:25 for your business. So in today's video,
+00:27 we'll break down how you can use Claude
+00:29 for each of those use cases. [music]
+00:31 And what we've done is we've broken it
+00:33 down into three layers of complexity for
+00:35 you. The first one is just prompting
+00:37 with Claude and getting your video
+00:39 straight back from Claude. The second
+00:41 one is actually giving Claude access to
+00:43 different AI tools like [music] AI
+00:46 voices so you can have your own
+00:47 voiceover inside your motion graphic
+00:49 video. And the last phase is actually
+00:51 giving Claude access to 3D tools like
+00:54 Blender. And I have never opened Blender
+00:57 in my life, but I was able to create
+01:00 entire videos that look as [music] good
+01:02 as this. Now, it is mind-blowing how
+01:04 good this is getting now. Claude can
+01:06 build 3D models of any product, put the
+01:08 lighting onto it, put the textures onto
+01:11 it, and make it look and feel like a
+01:12 premium SaaS animation. And this video
+01:15 was made in 30 minutes for $2, and I
+01:17 didn't even need to lift a finger. We've
+01:19 done a ton of research into this for you
+01:21 so you can just learn everything, and
+01:23 we've even created a free Claude skill
+01:25 that's going to help you create
+01:26 higher-quality animations with Claude.
+01:29 And [music] we spent so long putting
+01:31 this together for you, so I think it's
+01:32 going to be an incredible resource. No
+01:34 fluff, no BS, no sponsors in this video.
+01:36 [music] Let's get right into it. So
+01:38 every single one of these videos that
+01:39 you're seeing is made in four simple
+01:42 steps. So the first one is that you give
+01:44 Claude the ingredients. It then gives
+01:46 you a storyboard that you can approve,
+01:48 and Claude goes away and builds that
+01:50 physical storyboard into a sequence for
+01:52 you. Then it adds the sound design, the
+01:55 music, and the voiceover. Now, we're
+01:57 going to show you a few different
+01:59 examples that get more and more advanced
+02:01 as we go. So, this Spotify example is
+02:03 the easiest level of using Claude to
+02:06 create motion graphics. And just look
+02:08 how clean this is.
+02:29 The logo builds itself. It turns into a
+02:31 music player. The player turns into a
+02:33 playlist. And we land on the phone. So,
+02:35 the first thing we need to do to create
+02:37 something of this quality is you need to
+02:39 make a folder. So, this is going to be
+02:41 our Spotify folder. So, in this folder
+02:44 goes the skill. And I'll leave a link in
+02:45 the description to that skill so you can
+02:47 go and download it. And you're just
+02:48 going to want to upload it in here. Now,
+02:50 this skill has all of the knowledge that
+02:52 we have built up over the last 2 weeks
+02:55 of testing this to help us get to the
+02:57 best results. The next thing is a
+02:58 high-resolution image of your logo and
+03:01 any other assets. And then you can also
+03:03 upload any of the screenshots of maybe
+03:04 inside the app and the user interface.
+03:07 Tip number one is use real high-quality
+03:10 asset references. Reason being is
+03:11 quality that you input into the model
+03:14 equals quality of the output that you're
+03:16 going to get. If you don't give quality
+03:18 references to Claude, Claude will then
+03:21 go and create a fake version that just
+03:23 looks like a fake app. And we obviously
+03:25 don't want that look for your brand. And
+03:26 if you don't upload a high-quality logo,
+03:28 it will try to create that logo from
+03:30 scratch by creating shape layers. And a
+03:32 lot of the time it can look pretty
+03:34 close, but it's never actually the exact
+03:36 logo. And it's important that you have a
+03:38 proper high-resolution image of the logo
+03:41 so it can custom animate it. So, now
+03:43 we're going to give Claude access to
+03:44 this file. And you can do that by just
+03:46 clicking here. And then you can select
+03:48 the file. And now Claude is talking to
+03:51 that file. It understands what is inside
+03:53 it. Now, this is a critical part of your
+03:56 motion graphics with Claude. Before you
+03:58 go and animate anything, you need to ask
+04:00 Claude to create a numbered storyboard
+04:02 that basically breaks out the sequence
+04:05 of all of the things that are going to
+04:06 happen in the video. Then, you can go in
+04:09 and approve that before anything
+04:11 happens. Otherwise, you're just going to
+04:13 waste your credits going through and
+04:15 having Claude build animations for you
+04:17 when you're not approving the process.
+04:19 So, you can see here Claude has now
+04:21 built this storyboard for us. Now, we
+04:23 can go back and forth with Claude and
+04:25 ask for specific tweaks and changes so
+04:27 that we can get the exact kind of
+04:28 storyboard that we want. And this is
+04:30 where you start directing it before
+04:31 Claude starts to do any animations. This
+04:33 is my third tip for you, and this is
+04:35 also a critical one. So, once you're
+04:36 happy with your storyboard and you've
+04:37 got that locked in, before you click
+04:39 enter and let Claude go away and do the
+04:40 animation, you want to instruct Claude
+04:43 that every shot should transform into
+04:46 the next one. So, each of the storyboard
+04:48 frames should seamlessly transition into
+04:51 the next frame. That way you get one
+04:53 seamless motion where it's all tied
+04:55 together very creatively. And it doesn't
+04:58 feel like you then just got like
+04:59 individual shots stacked on top of each
+05:02 other. If you don't direct this, Claude
+05:05 will basically create those individual
+05:06 shots, and then to blend them together,
+05:09 it will do something called a
+05:10 cross-dissolve. And I'll show on screen
+05:13 right here what a cross-dissolve
+05:15 actually looks like, and you can see it
+05:16 looks cheap, it doesn't look impressive,
+05:18 but then if you actually instruct it to
+05:21 not use cross-dissolves and have it
+05:23 seamlessly transition, you get way more
+05:25 impressive results like this over here.
+05:27 So, we want to specifically say like
+05:29 there should be no cross-dissolves in
+05:30 here. There should always be some sort
+05:32 of motion, whether that is an object or
+05:34 a shape transforming into one another,
+05:36 because then it keeps the viewer's eye
+05:39 looking at something on the screen. And
+05:41 as a byproduct, keeps your viewer
+05:43 engaged, which then makes higher quality
+05:44 videos. So, when you're looking at your
+05:46 storyboard, you want to ask yourself the
+05:47 question, "How can I turn this shape
+05:49 into this shape?" And then describe how
+05:51 you want that to happen, and maybe
+05:53 describe how you want the transitions to
+05:55 work, and Claude can then direct off of
+05:57 your feedback. Once you're happy with it
+05:59 and approved, you can click enter, and
+06:01 then Claude will go and start making
+06:03 that animation for you. And this one
+06:04 took about 8 to 12 minutes to come
+06:06 through. Just look how like these three
+06:08 lines join up into a circle. The circle
+06:10 then becomes a square, and the square
+06:11 opens up into the music player. Now, pro
+06:14 tip number four, we want to tell Claude
+06:15 to keep whatever is happening in the
+06:17 center of the frame. And when I say
+06:19 center, I mean the dead center. So, your
+06:22 eyes, when you're watching the motion
+06:24 graphic, never has to like look and
+06:26 bounce around the screen to understand
+06:28 what's going on. It allows you to keep
+06:30 your eyes locked in in a certain
+06:33 position, and all the effects happen
+06:35 around it. This is going to improve the
+06:36 quality of your animations a lot. Now,
+06:37 tip number five, with motion graphics,
+06:39 there should always be some sort of
+06:41 motion happening that you can see here,
+06:42 for example. It doesn't need to be crazy
+06:45 or over-the-top action, but there should
+06:47 at least be some camera motion or
+06:49 something moving in the frame.
+06:50 Otherwise, it can feel a bit stale and
+06:52 slow. Now, give this a watch. One of
+06:54 these versions has no sound on the left,
+06:56 and now we have sound on the right.
+07:08 Massive difference, right? So, we can
+07:11 tell Claude where your sound designs are
+07:14 on your computer, if you've downloaded
+07:15 any in the past, and it can use those
+07:18 sound effects that you've downloaded to
+07:20 actually go and create the sound design
+07:21 for your videos. All you need to do is
+07:24 just select all your sound effects that
+07:25 you've got downloaded on your computer,
+07:27 and upload them inside the Spotify
+07:29 folder. Then you can instruct Claude to
+07:31 go inside the folder, look at the sound
+07:34 effects that you've uploaded in there,
+07:35 and ask it to go and place them in in
+07:37 the exact correct moments. And this is
+07:39 the same with music. You can upload a
+07:40 music file in here as well. Now, from
+07:42 all the testing that we've had our
+07:44 researchers at the company working on,
+07:46 we found that using a pre-existing sound
+07:48 effects pack like Oculus Sound, which
+07:50 we're not affiliated with in any way, we
+07:52 just genuinely recommend them so much
+07:54 because they have the highest quality of
+07:56 sound design, I think, of any company
+07:58 publicly available. So, we spent around
+08:00 500 pounds buying all of their sound
+08:03 sound effects and giving Claude access
+08:04 to it, and then it can create the most
+08:06 unbelievable sound design on our
+08:08 projects. Now, you could do this with
+08:09 platforms like Artlist, which are much
+08:11 cheaper and have like a subscription
+08:12 where you can just go and download a
+08:14 bunch of sound effects. You know, you
+08:15 can literally search on the Artlist
+08:17 platform like SAS animation and go and
+08:19 download a bunch of sound effects and
+08:21 just upload that into your Spotify
+08:22 folder and it will then build out the
+08:24 sound design for you with all of those
+08:26 sound effects. So, that leads me to tip
+08:28 number six. Do your visuals first and
+08:30 the sound last because if you change the
+08:33 animation during any point, it can mess
+08:36 up your sound design across the project.
+08:38 So, once you're happy with your visuals
+08:40 first that Claude has produced for you,
+08:42 then go and do your sound design. Now,
+08:43 before we progress onto the exciting
+08:45 second complex tier, I'm going to show
+08:48 you another example that we were able to
+08:49 create directly inside Claude without
+08:51 any influence elsewhere.
+09:06 And this was a Candy Crush advert. It's
+09:08 the same workflow and the same level of
+09:10 effort that we did for the previous
+09:12 Spotify video. But, this is a great
+09:13 example of why you need those
+09:15 high-quality images because in this
+09:17 version, it just cropped out the logo
+09:19 from a screenshot that we'd given it and
+09:21 it looked awful. So, we went and got
+09:23 high-quality references and we also
+09:25 prompted it to have more interesting
+09:27 camera movement. And bear in mind, this
+09:30 is all done inside of Claude. This isn't
+09:32 Blender or anything like that. So, the
+09:34 way we made it look high-quality and
+09:36 cinematic and this is tip number seven
+09:38 for you is prompting for a specific
+09:41 shallow depth of field. And this is
+09:43 something that you can use which will
+09:44 blur the background in your video and it
+09:46 gives that look that it was shot on an
+09:47 actual camera. Now, these are obviously
+09:49 mobile apps. So, at the end of these
+09:51 animations, we're doing our call to
+09:53 action at the end of it. And yes,
+09:54 obviously this is a spec ad.
+09:56 Congratulations, we're now moving on to
+09:58 level two and this is where things get
+09:59 very exciting. And this is where we're
+10:01 adding in an AI voiceover.
+10:03 >> Got AI skills? Brands are looking for
+10:06 you. Show your work. Get matched. Get
+10:09 hired. GenHQ, where AI creatives get
+10:13 hired.
+10:14 >> So this version that you're seeing right
+10:16 here is pretty much the same process
+10:18 that we did for the Spotify and all the
+10:19 other videos that you've seen. We give
+10:21 it the brand assets and the sort of
+10:23 illustration style. But here's what's
+10:24 different in this one. So everything in
+10:26 the previous examples we made inside of
+10:29 Claude from scratch. Whereas this is
+10:31 using images that we've already made for
+10:34 GenHQ that are AI images. So what it's
+10:37 done is it's cut out the characters and
+10:40 then it's used the puppet tool so it can
+10:42 add motion onto them. And then bring
+10:44 them a little bit of life. So if you
+10:46 already have assets for your brand, this
+10:48 is a great way that you can use them.
+10:49 Now when it comes to animating text
+10:51 inside your animations, this is tip
+10:54 number nine. You want to say no
+10:56 bouncing, no letters fading in, each
+10:58 word just slides up in place one after
+11:01 the other. This is a very premium
+11:03 currently like trending style for
+11:05 animation. Now for the voiceover, you
+11:07 could either just go to 11 Labs website,
+11:09 type in something in the website like
+11:11 this and hope for the best. You're kind
+11:13 of guessing how long it's going to be.
+11:14 But if the client asked specifically for
+11:16 a 15 second or a 30 second ad spot, then
+11:19 you're probably going to want to use the
+11:21 method that we're about to teach here.
+11:22 So what we do is we use the 11 Labs
+11:25 connector inside of Claude. Now why is
+11:28 that better? Well, it's because Claude
+11:30 built the video. So it already knows
+11:32 exactly how long the video is. So if you
+11:34 instruct Claude to create the animation
+11:36 for 15 seconds and it's gone away and
+11:38 built it, what we can do instead is say,
+11:41 "Okay Claude, here is our 15 second
+11:43 animation. I now want you to create a
+11:45 voiceover that fits inside this 15
+11:47 second animation." So then Claude writes
+11:49 the precise words that fits your shots
+11:53 and it makes the right voiceover for
+11:54 those moments. And then makes the voice
+11:56 directly in the chat using 11 Labs
+11:59 connector. Honestly, this came in clutch
+12:01 and was hugely helpful. So that is tip
+12:04 number 10 for you. Now for this one, we
+12:06 did make custom music with Suno. So we
+12:08 asked Claude to write us a Suno prompt
+12:10 that was the exact length of the video
+12:12 that we needed it to be, so like a
+12:13 30-second or a 15-second, for example.
+12:16 And then we generated a backing track in
+12:18 Suno, so it fits the exact vibe and the
+12:20 length perfectly. Then, we just gave
+12:23 Claude that audio track and it added it
+12:24 in for us and even adjusted the volume,
+12:26 too. And by the way, if you are looking
+12:28 to turn AI into your full-time career or
+12:30 make money using [music] AI, then we
+12:33 have built Gen HQ, which is the most
+12:34 comprehensive AI program on the market
+12:37 that helps you get from zero all the way
+12:40 to a full-time career in the AI space.
+12:42 We've had students who've gone through
+12:43 the program and now work at Meta as AI
+12:46 >> [music]
+12:46 >> as AI creatives who had zero experience
+12:49 in AI. We've helped generate over a
+12:50 million dollars for our students in
+12:52 documented revenue, and I've also built
+12:54 a hiring platform [music] that helps put
+12:56 humans in the job positions that we need
+12:58 to create because AI is taking a lot of
+13:00 jobs and it is my mission to create
+13:02 100,000 jobs for creatives through
+13:04 upskilling [music] and training them in
+13:05 the new workflows with AI. So, if you're
+13:08 looking to get hired, you can check
+13:09 [music] out Gen HQ in the description.
+13:11 We have the education part of the
+13:12 program where you can go and learn and
+13:13 upskill, where we have [music]
+13:15 everything that you could possibly need
+13:17 to become a creative professional in the
+13:18 age of AI. And then if you want to find
+13:20 the jobs, we've also got a link to
+13:22 genhq.io, which you can [music] find in
+13:24 the description, and find jobs already.
+13:26 There's over half a million dollars'
+13:27 worth of jobs ready to be taken right
+13:30 now [music] on the platform that you can
+13:31 go and apply to. Back to the video. So,
+13:33 that's level two. We've done prompting
+13:35 inside of Claude, added in AI tools
+13:37 including AI images, and Claude has gone
+13:40 and built our own custom animation from
+13:43 that. Now, this is where things truly
+13:45 get mind-blowing. Moving on to level
+13:48 three. Even if you have no skills in 3D
+13:51 experience, I'm going to blow your mind.
+13:54 So, this right here is an example of a
+13:57 Claude animation that we tried to do
+13:59 that had no Blender involved. And you
+14:01 can see the lighting looks flat, it
+14:02 looks fake, it looks not real because
+14:04 it's built all of this based on shapes.
+14:07 It doesn't have any context of what the
+14:08 product actually looks like. And the
+14:10 lighting frankly looks awful. And then
+14:12 this right here is an example of what
+14:16 Claude made with Blender. The dramatic
+14:19 difference is insane. So, we're going to
+14:22 teach you how you can actually use
+14:24 Blender with Claude without ever even
+14:26 needing to open the app or know anything
+14:28 about it, but still create high-quality
+14:31 content like this. So, Blender is a
+14:33 totally free 3D program. So, you can go
+14:36 and download it and I'll leave a link in
+14:37 the description so you can go and
+14:38 download that, too. So, you'll need to
+14:40 go away and install that, but you don't
+14:42 even ever have to even open it, so don't
+14:44 panic. Claude will run it in the
+14:45 background for you. So, the interface
+14:47 for you is the exact same. You're just
+14:49 dealing with Claude in the Claude code
+14:51 chat. Now, if we're building something
+14:53 from scratch here like this AirPods
+14:55 commercial, then what we want to do is
+14:57 still go through the same process that
+14:59 we've done for step one and step two,
+15:01 but what we're going to do is create our
+15:02 storyboard first, go through the process
+15:05 of approving it, and you can see our
+15:06 storyboard for this entire commercial
+15:08 right here. So, what is the difference
+15:10 between these two different styles of
+15:12 videos here? Well, you can see the main
+15:14 reason one looks cinematic in comparison
+15:15 to the other is obviously the lighting
+15:17 that I mentioned earlier.
+15:18 On Blender, it uses a single lighting
+15:21 reference point, whereas this one has
+15:22 lighting everywhere. So, that is tip
+15:25 number 11 for you. So, this is our
+15:26 prompt that we used to actually get the
+15:28 full animation of this video, but we
+15:31 wanted to go an extra step further with
+15:33 this one. We actually transitioned into
+15:36 real footage that I had filmed on my
+15:38 camera. So, it went from animation into
+15:41 real footage. Now, to do this, all I had
+15:43 to do was provide it with a single AI
+15:46 reference image that I had created of
+15:49 myself in this Apple style with the
+15:51 AirPod in, and then I instructed Claude
+15:53 that yes, go away and build all this
+15:55 nice animation over here, but then when
+15:57 you're finished, the end of the
+15:59 animation needs to end with the exact
+16:02 reference frame that I had provided with
+16:04 the outline of me with the AirPod in my
+16:06 ear. That way, Blender can go away and
+16:09 it can go and do all the fancy
+16:10 animations, Claude can put it all
+16:12 together, and then it's going to
+16:13 guarantee that it ends at a certain
+16:15 animation point. And look at that. That
+16:18 is very, very cool. Now, it didn't get
+16:20 it right first time round. The first
+16:22 case that came back didn't look like the
+16:24 AirPods case, and the stems on the
+16:26 actual AirPod were cutting straight
+16:28 through it. And at one point, I actually
+16:30 put the wrong AirPods in my ear. Now, my
+16:32 next tip for you is compare your actual
+16:34 animation to the real physical product.
+16:37 So, have the actual product in front of
+16:39 you, so you can look at it and be like,
+16:41 "Are all of those details there inside
+16:43 the animation?" And if it's not, you can
+16:46 simply instruct Claude to go away and
+16:48 fix that. And honestly, that is a huge
+16:50 skill now moving into the AI space. If
+16:52 you give it a short generic prompt,
+16:54 you're going to get a generic output.
+16:56 So, we want to make sure we're using all
+16:58 the principles that we've learned in
+17:00 this video. Otherwise, [music] you're
+17:01 going to get the equivalent of the
+17:02 generic ChatGPT poster, but for motion
+17:05 graphics. You want to make sure you're
+17:06 giving it all the artistic direction,
+17:08 creating really cool ideas for your
+17:10 storyboards, and then even using things
+17:12 like Blender and cool transitions to
+17:14 allow your Claude to have the best
+17:15 chance to create something unique and
+17:17 compelling. And the free skill in the
+17:18 description is a huge step in the right
+17:20 direction for you. And just know, none
+17:22 of these actually use any AI image or
+17:25 video generation, but you can upload
+17:27 your own AI image and video generation
+17:29 into your folders when you're creating
+17:31 your adverts if you wanted it to. So,
+17:34 this is where you started today, and
+17:36 this is where you've ended up. And if
+17:37 you want to turn AI into your full-time
+17:39 career, then you can check out GenHQ.
+17:40 It's the first link in the description.
+17:42 We'd love to see you over there. We have
+17:43 full-time support staff, four live calls
+17:45 a week, and two new modules a week with
+17:47 all of the relevant information that you
+17:49 need in order to stay up-to-date in the
+17:51 AI industry. I promise you, you'll be in
+17:53 good hands. If you enjoyed this video,
+17:55 please leave a like and subscribe, and
+17:56 I'll see you guys in the next one.
+17:58 [music]

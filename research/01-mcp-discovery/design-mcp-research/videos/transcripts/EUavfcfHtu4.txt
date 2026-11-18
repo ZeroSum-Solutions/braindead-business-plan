@@ -1,0 +1,579 @@
+00:00 You can turn your designs from this to
+00:02 this using a free open source tool and
+00:04 it's about more than just before and
+00:06 after. It's about understanding what
+00:07 your needs are and designing to your
+00:10 taste. It's free. There's a link below
+00:12 and I've got the creator to show you how
+00:13 impeccable will change your designs.
+00:15 Let's get into it.
+00:16 >> Presented by Zapier, the AI automation
+00:18 company.
+00:19 >> If you've seen a lot of AI websites, you
+00:21 have seen this look, right?
+00:23 And so you have um beige uh
+00:26 backgrounds, you have like I call this
+00:27 cloud beige, you have
+00:29 uh italic serif fonts.
+00:31 Um it's it's a serviceable page, but you
+00:34 see a lot of slot patterns, you know,
+00:35 it's card stacks here. You have the
+00:37 emojis, right?
+00:39 So it's it's very typical. It's not
+00:41 necessarily bad, but it is very clearly
+00:44 you see that it was made by AI.
+00:46 Um and so impeccable helps you fix that
+00:49 uh through multiple methods and here I
+00:52 actually asked it, okay, please please
+00:54 redesign the website with impeccable.
+00:57 It then asked me a bunch of questions to
+00:59 just make sure that we're heading in the
+01:00 right direction. I also said keep me a
+01:02 copy before and after.
+01:04 And then it went into world building
+01:06 mode. Um what I mean is it's going to
+01:08 iterate with the image generation skills
+01:10 in your editor a few different
+01:12 directions and then present them to you.
+01:15 >> I see.
+01:16 >> a live picker of these new worlds that
+01:19 have been created for your new design.
+01:23 >> I see. So now I see
+01:24 blue on the left, good ideas deserve a
+01:26 clear path. I see something that looks
+01:28 You know what? Open each one of them
+01:30 just a little bit bigger so we can see
+01:31 them. And then on the bottom, I'm seeing
+01:33 the colors that are being used here, the
+01:35 decisions, and then the button that says
+01:36 build it. Yeah, zoom in on this one.
+01:38 >> That's right. So here we have the rule.
+01:40 So this is the um creative direction
+01:42 that itself picked. And so uh this is
+01:45 what it came up with.
+01:46 Um
+01:47 I think it definitely looks less AI, you
+01:49 know, I don't know if that's exactly the
+01:51 look that I want, but it it could work.
+01:54 Um it's pretty clean, I would say.
+01:56 Um and it also solved some of the
+01:59 positioning, some of the copy changes.
+02:01 So, it does a whole bunch of things. Um,
+02:03 I can also read about the design system
+02:06 that it created. And then you see this
+02:08 the thing here at the bottom it says
+02:10 improved by Impeccable Worlds. Mhm. So,
+02:12 by default, the models actually create
+02:15 something really boring. And so, if you
+02:17 look at the site here, um, this is
+02:19 actually what the model would create
+02:22 if you just let it do the category
+02:24 default.
+02:25 >> Right.
+02:25 >> Uh, and so this is a serviceable page,
+02:28 but you're not going to really attract
+02:29 attention to this, right? You're not
+02:31 going to have people click on this and
+02:32 say like, "Oh, wow, this is very
+02:33 exciting."
+02:34 Um, you can pick this if that's what you
+02:37 really want, but then beyond that, I'm
+02:39 trying to create
+02:41 divergent creativity. So, now here we
+02:44 have a change view show how a loose idea
+02:45 becomes a reviewable plan.
+02:48 Um, so you get a kind of different
+02:50 concept
+02:51 >> Yeah.
+02:53 >> And then you have, um, you have the
+02:54 other one which is like, okay, the
+02:55 journey wallet. And
+02:58 as you can see here, if you hover over
+03:00 this little tap here at the at the
+03:02 bottom, you see the inspiration that it
+03:04 came from. So, Impeccable ships with
+03:07 hundreds of, I call them worlds, visual
+03:09 worlds
+03:10 that, um, that it uses as challenges to
+03:14 inspire the model to do better. So, here
+03:16 it had like this, uh, you know, almost
+03:18 like uh, you know, uh, uh, terminal
+03:21 inspired, airplane terminal inspired,
+03:23 uh, look.
+03:24 And then it took what it thought was the
+03:27 most appropriate best of it, and it
+03:29 created a new look for this particular
+03:32 page.
+03:33 >> Yeah.
+03:34 >> Um, so that's what you kind of get. And
+03:35 then
+03:37 and then, uh, and then for the
+03:39 for the role, for the ones that, uh,
+03:41 that is sort of like the default that
+03:43 you should pick, uh, that it thinks that
+03:44 you should pick,
+03:45 it actually says how it was improved by
+03:47 these challenges. So, it looked at all
+03:49 of the other challenges. So, well, how
+03:51 what are they doing better?
+03:53 And then upgraded the world alongside.
+03:56 Now, I kind of actually I kind of really
+03:58 like this one personally.
+03:59 I think it's pretty clever. I like the
+04:01 little cards designs here. So, if I like
+04:03 this, I just can click build this.
+04:06 All right, okay, the choice was
+04:07 recorded. The agent is resuming. I can
+04:09 now close this tab. And it will simply
+04:12 start working.
+04:13 >> Okay. Now, if you want to give more
+04:15 granular feedback, you've got something
+04:17 called Impeccable Live. Let's see how
+04:19 that works.
+04:21 >> That's right. So, I have it open in
+04:22 another tab here. So,
+04:23 >> Yep.
+04:24 >> we don't have to wait for it.
+04:25 >> Can I see the prompt that you used to
+04:26 bring it up?
+04:28 >> That's right. So, so over here at the
+04:29 top, we have uh the command, so the
+04:31 prompt {dot} impeccable live. So,
+04:33 literally there's no other configuration
+04:35 that you need to do.
+04:36 Um I, for demonstration purposes, have
+04:39 used a pretty weak model. I have used
+04:42 Luna. So, sometimes you have to say
+04:44 like, "Hey, are you listening?"
+04:46 Um so, there are some technical hiccups
+04:48 here and there, but if it works, what
+04:50 you get is you get this picker in your
+04:51 own development server.
+04:53 So, if you ever use the annotation
+04:55 feature in the inline browser for some
+04:57 of these coding agents,
+04:59 um you see the annotation feature, it's
+05:01 very similar
+05:02 >> Yeah, the annotation is on the top left,
+05:03 right there. There's already an
+05:04 annotation tool in ChatGPT. You can see
+05:07 it right above the word Lumina in the
+05:08 browser window. What's the difference
+05:10 between what comes in ChatGPT and what
+05:13 Live is here from Impeccable Live?
+05:16 >> So, with the annotation feature, you can
+05:18 send things to your agent, but it's
+05:20 fairly limited, right? The only thing
+05:21 you can do is you can chat with the
+05:23 page, but often times I find it much
+05:24 more interesting to be more visual than
+05:27 that. Um Impeccable has a large palette
+05:29 of commands that you can use from the
+05:31 agent window. So, you can say like,
+05:33 "Hey, make this section bolder or fix
+05:35 the layout" or something along those
+05:36 lines. But if you just want to
+05:39 uh edit something in real time visually,
+05:42 this is where this mode comes in really
+05:43 handy. So, you get this new bottom bar
+05:46 in your development server. This is
+05:48 uh to remind you about this is your live
+05:49 website. This isn't This isn't um a fake
+05:52 website or fake representation of it.
+05:55 It's your own development server.
+05:57 >> And and this would work in anything.
+05:58 Cloud code, we were playing with it in
+06:00 cursor before. Anything that you're
+06:02 doing that you're building with. Okay,
+06:03 and so let me see what's on the bottom.
+06:04 What were you about to show?
+06:05 >> Yes. And so you can use this in any
+06:07 other type of environment. Anything that
+06:09 has um
+06:11 you know, uh
+06:12 most coding agents support this.
+06:14 And um and so now you have this picker.
+06:17 And in this picker, you can for
+06:19 instance, if you have a design.md file
+06:21 uh for your design system, you can see
+06:22 it visualized. You can see like, "Okay,
+06:24 this is my system." Now, of course, this
+06:26 is the Slope website, so the system
+06:28 won't be very exciting, but you see it
+06:29 visualized. You see the fonts. And so
+06:31 you can kind of decide, "Do I like this?
+06:33 Do I not like this?"
+06:34 Um you can also
+06:37 uh steer it directly. So, this is
+06:39 similar to talking to and then talking
+06:41 to your agent, but you can do it live on
+06:42 the page. And then you have two modes
+06:44 here. You have pick and insert. With
+06:46 pick, you can pick anything on the page.
+06:48 And so you can click it, and then you
+06:49 get this overlay. Uh and you can say uh
+06:53 you can click this button here.
+06:54 Uh you can either free-form let a design
+06:56 new variants of this particular thing,
+06:59 or you can steer it with one of the
+07:01 impeccable commands. So, for instance,
+07:03 um let's say you want to reduce this a
+07:05 little bit and make it quieter, you can.
+07:07 You can say like, "Hey, I want more
+07:09 colors here." Uh or I want to fix the
+07:11 layout. So, adapt once and it allows you
+07:14 to adapt it for mobile. Animate at some
+07:16 new animations. So, you can steer it in
+07:18 specific directions. You can also uh
+07:20 write something in here.
+07:21 >> Yeah.
+07:23 >> And then um
+07:24 and then you can uh use voice if you
+07:27 like to as well.
+07:28 Uh you can additionally edit things
+07:30 live. Uh so, for instance, if you just
+07:32 don't like the copy, you can say like,
+07:34 uh
+07:35 "Make faster."
+07:36 Um or
+07:38 >> that. I I don't want to just blow past
+07:39 that because sometimes it's so annoying
+07:41 to have to go back into the chat to say,
+07:43 "You see this thing over here? I want
+07:44 you to change that." I just want to go
+07:45 in and edit. Okay, that's beautiful.
+07:48 >> Uh and then if you actually want to
+07:50 visually draw something on top of this
+07:52 like, you know, I want to I don't know
+07:54 like I don't like this word, you can,
+07:56 right? So, you can simply um draw on top
+07:58 of this and then even like I don't know
+08:01 I want to change the position of
+08:02 something. I'll draw an arrow and then
+08:04 the this will be stand-alone to your
+08:05 agent and it will usually pick up on
+08:08 these signals. You can also add comments
+08:10 uh
+08:11 specifically on these different parts of
+08:14 the element and it will do as well.
+08:16 Uh and then when you're happy,
+08:18 um you can decide how many variants you
+08:20 want generated. Say I want two variants.
+08:23 I click um
+08:24 >> I didn't know that.
+08:25 >> Uh and then let's see
+08:28 uh
+08:28 pick up the latest. This is usually
+08:30 something that you don't have to do. I
+08:31 want to make sure that we do it quickly
+08:32 here.
+08:33 Um but usually it will just listen in
+08:35 the background
+08:36 uh to the latest events um and then will
+08:39 generate these variants. So, this is
+08:41 important, right? This isn't happening
+08:43 on some remote server.
+08:45 It's a event that gets sent back to your
+08:47 own
+08:48 agent and it will then do the work on
+08:50 your behalf and then send it back to the
+08:53 site.
+08:53 >> By events, you mean the notes that I've
+08:54 made. Pick up the latest notes that I've
+08:56 sent over and act on them.
+08:58 >> That's right.
+08:58 >> Okay.
+09:00 Yeah. Yeah.
+09:01 >> And so, we have two new variants that it
+09:03 created.
+09:04 And uh I can click through those
+09:05 variants.
+09:06 >> I see.
+09:06 >> Um if I would have clicked something uh
+09:08 a little bit more advanced, I would also
+09:10 have tunable parameters here and if I
+09:13 like something, I can hit accept and it
+09:15 would be
+09:16 production-ready code in my code base.
+09:18 Um but of course, I can also exit out of
+09:20 this again.
+09:21 And then um nothing happened.
+09:23 So, we're back to normal.
+09:24 That is in Pega Build Life. The other
+09:26 thing you can do, which is also kind of
+09:27 neat, is you can insert new elements.
+09:29 So, for instance, I you know, now I get
+09:31 this insert picker. Say like, "Okay,
+09:33 here I want a new section and I think
+09:36 like uh
+09:38 I know I can draw a picture here. I can
+09:40 say like, you know, whatever, and then I
+09:42 can say like make a case study
+09:46 section.
+09:47 Uh I hit go.
+09:49 And then um
+09:52 And then uh it will create that for me.
+09:55 And so now it will check the poll again.
+09:58 Um again, normally happens
+09:59 automatically. But um but it would pick
+10:02 up this generate event, and it will now
+10:04 create the section based on what you
+10:05 gave it and how big you made it as well.
+10:08 So it's a really neat way of working
+10:09 with UI.
+10:11 >> This is like having a marketing agency
+10:13 in your coding uh tool of choice. I love
+10:17 that it gives me something with some
+10:19 taste and some some understanding of
+10:22 what I'm looking for up front, and then
+10:24 I could go back in and I could start
+10:25 making edits by drawing on it, by
+10:27 writing, by asking for for variations.
+10:30 >> Exactly.
+10:31 >> It's fantastic. You wanted to make sure
+10:32 that people saw that you don't just take
+10:34 a before image and then just start, you
+10:37 know, getting an after, that there's a
+10:38 lot of collaboration. Do you want to
+10:40 just switch to cursor for a moment to
+10:41 show people how you did that?
+10:43 >> Yeah, totally.
+10:44 >> Yeah, there you go. So the first thing
+10:46 you said was you said, "Impeccable,
+10:47 critique this site."
+10:49 >> That's right. So this is a typical way
+10:51 of using Impeccable. Uh before I even
+10:53 start anything, I want to know what's
+10:55 actually wrong with my site.
+10:57 >> Right.
+10:58 >> I look into this and say like, "Well,
+10:59 critique this site." You can also say,
+11:01 "Critique the section or critique this
+11:03 particular page of my website." So it
+11:04 doesn't have to be your whole site.
+11:06 And then it does a a full-blown design
+11:09 critique in lots of different areas.
+11:12 And so you see the um actual summary of
+11:15 what was created here. Um let me see.
+11:19 Mm.
+11:22 There we go. Um so you get the design
+11:25 review um and you get the design health
+11:27 score
+11:28 uh across a number of areas. For
+11:29 instance, uh visibility of system
+11:31 status, user control and freedom. So, it
+11:34 it does a pretty thorough critique, then
+11:36 goes into a is this AI slop? So, is this
+11:40 is this something that I would say is is
+11:42 human-made or intentionally made at
+11:44 least, or is it something that just came
+11:46 out of AI and doesn't really have any
+11:48 point of view?
+11:50 And so, this one very clearly failed the
+11:52 bar. All right, it says like, "Okay,
+11:53 this is clearly the typical AI look. Um
+11:57 nothing on the surface is a workflow.
+11:59 This is terrible. All this fails, right?
+12:01 Uh the category interchangeable choices
+12:03 choices are the entire page.
+12:05 Um and so,
+12:07 uh this this is the exact end-to-end
+12:09 reference and uh it's very bad.
+12:11 Um and so, it gets you an overall
+12:12 impression. And now you can decide what
+12:14 to do with this.
+12:16 Uh you can see everything that's broken.
+12:17 You can see also what's working. And
+12:19 then you get a whole bunch of priority
+12:20 issues and importantly, how to fix them.
+12:23 So, Impeccable has this router of
+12:25 commands and it will suggest how you
+12:28 actually fix this, how do you approach
+12:29 it.
+12:30 Um
+12:31 It's also important quality now is that
+12:33 I want Impeccable to be a thought
+12:34 partner for you. I don't just want it to
+12:36 be like a one-shot thing. So, for
+12:38 instance, if you're designing something
+12:39 from scratch, we'll actually interview
+12:41 you first. It will ask you about your
+12:43 target audience. Like, who are you even
+12:44 making this for?
+12:46 Because if you end up making, let's say
+12:47 um a reading app, a kids reading app on
+12:50 the iPad, right?
+12:52 Um who are you making landing page for?
+12:54 Are you making it for the parents? Are
+12:55 you making it for the kids?
+12:57 That's a really important consideration,
+12:59 right? Because it will change the game.
+13:01 So, it's really um it's really supposed
+13:03 to be partner.
+13:04 >> Yeah. Uh I like that you're not
+13:06 replacing one AI decision slop with
+13:09 another AI's decision slop. It's being
+13:11 customized to you based on information
+13:14 about what you want and also informed by
+13:16 previous designs that make it look
+13:18 great. All right, this is
+13:20 fan-freaking-tastic. The whole thing is
+13:21 completely free. Why are you putting it
+13:23 up free um for everyone to use? What's
+13:25 the model here?
+13:26 >> Well, I to
+13:28 um I used to run into these problems
+13:30 myself. So, I used to develop um a lot
+13:32 of different websites with AI over the
+13:33 last year. Um a bunch of contracting
+13:36 jobs and um in the process, I found
+13:38 myself being stuck in these ways often.
+13:41 And so, uh initially, I didn't even have
+13:42 a a plan on making money with this. Uh I
+13:45 figured, "You know what? I'm going to
+13:46 open source everything that worked for
+13:48 me because I want the whole industry to
+13:50 benefit and flourish. I think there's so
+13:52 much we still have to learn about
+13:54 working with AI, working in these new
+13:55 agentic workflows.
+13:57 And uh I wanted to put something out
+13:59 there and see does it work for people or
+14:01 not. I also put a bunch of other open
+14:03 source projects out, but this one was
+14:04 kind of
+14:05 struck a nerve for many, right? It's
+14:06 kind of uh really works in ways that I
+14:09 didn't anticipate. So, I'm very grateful
+14:11 for the community um that have picked it
+14:14 up. Now, I have kind of backwards, but I
+14:17 did turn it into a startup. So, now uh
+14:19 I'm running a startup called Renaissance
+14:21 Geek. And um Impeccable is a product of
+14:24 that startup.
+14:25 Impeccable will stay free, but uh we're
+14:28 we're in closed beta with a new version
+14:30 of Impeccable that is uh running reviews
+14:33 like Reptile or Code Rapid, but design
+14:36 critique, you know, similar critique
+14:37 that I just showed you.
+14:38 But in a in a way supercharged version
+14:40 on your own pull requests every time you
+14:42 make a pull request.
+14:44 Um so, that's a cloud-based service. And
+14:46 then um and then also Impeccable Pro. A
+14:48 lot of people have asked for a
+14:50 subscription tier version of Impeccable.
+14:52 It's even faster, even more capable.
+14:54 Maybe have some teamwork capabilities,
+14:56 gives you access to more worlds. And so,
+14:58 that's coming as well.
+14:59 >> And by worlds, you mean a set of
+15:01 designs. That's what you call the world.
+15:02 >> Visual worlds.
+15:03 >> You know what? Let's take a look at the
+15:04 repo. So, what's in here?
+15:07 >> So, the repository has grown quite a
+15:08 bit. It started as a set of prompts,
+15:11 right? So, it is an agent skill after
+15:12 all. But in fact, if you look at this,
+15:14 uh first of all, Impeccable has
+15:16 different versions for every type of
+15:18 agent. So, there's a specialized version
+15:20 for Codex. There's is
+15:22 version for Claude because they all have
+15:24 different ways of creating slop. So, I
+15:27 needed to have different versions that
+15:28 you can use the Impeccable installer and
+15:30 it will automatically match your coding
+15:32 environment.
+15:33 The other thing that I wanted to point
+15:34 out really quick is if you look at the
+15:36 the CLI and the crates here, Impeccable
+15:38 is quite bionic now. Um so, we have a
+15:42 this is all Rust code. Uh there's a ton
+15:44 of Rust code in here.
+15:46 And if you look at, for instance,
+15:47 detect, this is a deterministic
+15:51 detection engine
+15:52 that detects patterns without even using
+15:54 an LLM. So, these are installed as hooks
+15:57 into your Codex or Claude or whatever.
+16:00 And so, in less than 10 milliseconds,
+16:02 even before you do a critique or
+16:04 anything with Impeccable, it will look
+16:07 at typical patterns, slop patterns in
+16:08 your code like side tap orders or stuff
+16:11 like that, and will automatically tell
+16:13 your agent. So, most of the time, this
+16:15 is the cool thing, you don't have to do
+16:16 anything proactively. It will just
+16:19 magically make it better. So, this is
+16:21 something that a lot of people don't
+16:22 know about Impeccable.
+16:23 >> Okay. And And truthfully, for most
+16:25 people, they just need to know that it
+16:26 exists. All I do is I give the URL from
+16:29 GitHub to my agent and I say, "Let's get
+16:30 started with this." and it starts
+16:32 rolling. And by the way,
+16:33 >> Yeah.
+16:34 You can do that or you can honestly just
+16:35 use this command, right? NPX Impeccable
+16:37 install in your repository folder and
+16:39 that's it.
+16:40 >> And it just runs. Let's see some of the
+16:42 gallery examples and then I want to see
+16:44 a before and after.
+16:45 >> I really wanted to show the world not
+16:47 just how does Impeccable improve
+16:49 websites, how does it remove slop, but
+16:51 then what would you get without
+16:52 Impeccable? So, here is a typical
+16:54 prompt. This is the actual prompt,
+16:55 right? Make me a homepage for Trattoria
+16:58 Da Nonna Lucia, a family Italian
+17:00 restaurant.
+17:01 Pretty simple prompt. Um and then what
+17:03 you get without Impeccable
+17:05 are basically websites that look like
+17:07 this, right? So, this is a service of a
+17:09 website, but I think you pretty clearly
+17:11 see it looks the same every time. I
+17:13 mean, it's not terrible maybe,
+17:15 but it is very very clear that this came
+17:17 out of AI. And
+17:19 if you do that, you don't you don't
+17:21 really want your website to look at
+17:22 everybody else's, right? That's not how
+17:24 you grab attention.
+17:25 Now, with Impeccable, as you can see,
+17:28 you get completely, vastly different
+17:30 results. And not just in terms of
+17:32 quality, but also in terms of
+17:35 creativity. So, here's the same type of
+17:37 prompt, but done with Impeccable. Um so,
+17:41 hopefully, you find it quite different.
+17:45 And so, here's a good example of menu
+17:46 design.
+17:47 >> it. I like also that it's not just about
+17:48 better design. It's just functional. You
+17:50 could see on the very top the two things
+17:52 that you come into a site to get, which
+17:54 is when is it open, and then what's the
+17:56 phone number, so I want to
+17:58 want to book a time there. And frankly,
+18:00 also a link to where the address is with
+18:02 directions.
+18:03 >> That's exactly right. And of course,
+18:04 obviously, it's something can't just
+18:06 look fancy. It has to be functional as
+18:07 well.
+18:08 So, it's trying to really find that
+18:10 balance between functionality and
+18:11 design.
+18:13 >> All right. Again, we're going to have a
+18:15 link to the repo below. Play with it,
+18:16 show us the results. And if you like
+18:17 this video, I've got another one for you
+18:19 right there. See you in that next one.

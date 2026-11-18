@@ -1,0 +1,789 @@
+{
+  "schema_version": "1.0",
+  "ref": "HEAD",
+  "base": {
+    "status": "AVAILABLE",
+    "value": "d7c09fc",
+    "unavailable_reason": null,
+    "evidence": [
+      {
+        "class": "COMMAND",
+        "citation": ".tmp/security/expanded-final-paths.txt:1"
+      }
+    ]
+  },
+  "scope": {
+    "changed_paths": [
+      "CLAUDE.md",
+      "README.md",
+      "apps/docs/index.ts",
+      "apps/docs/package.json",
+      "apps/langchain/index.ts",
+      "apps/langchain/package.json",
+      "apps/motion/index.ts",
+      "apps/motion/package.json",
+      "apps/openai/index.ts",
+      "apps/openai/package.json",
+      "apps/refero/index.ts",
+      "apps/refero/package.json",
+      "docs/evidence/restricted-source-exclusion.md",
+      "docs/plans/2026-11-16-expanded-benchmark.md",
+      "execution/expanded/host.mjs",
+      "execution/expanded/workflow.js",
+      "execution/expanded_benchmark.py",
+      "execution/expanded_models.py",
+      "execution/mcp_client.py",
+      "execution/publicdocs/host.mjs",
+      "execution/publicdocs/workflow.js",
+      "execution/publicdocs_benchmark.py",
+      "execution/publicdocs_models.py",
+      "execution/readonly_relay.py",
+      "execution/scoped_read_guard.py",
+      "execution/source_bridge.py",
+      "execution/test_expanded_relay.py",
+      "execution/test_expanded_workflow.py",
+      "execution/test_publicdocs_fixes.py",
+      "execution/test_publicdocs_workflow.py",
+      "execution/test_readonly_relay.py",
+      "execution/test_scoped_read_guard.py",
+      "mcp-expanded-direct.json",
+      "mcp-publicdocs-direct.json",
+      "memory/task_plan.md"
+    ],
+    "captured_diff_paths": [
+      "CLAUDE.md",
+      "README.md",
+      "apps/docs/index.ts",
+      "apps/docs/package.json",
+      "apps/langchain/index.ts",
+      "apps/langchain/package.json",
+      "apps/motion/index.ts",
+      "apps/motion/package.json",
+      "apps/openai/index.ts",
+      "apps/openai/package.json",
+      "apps/refero/index.ts",
+      "apps/refero/package.json",
+      "docs/evidence/restricted-source-exclusion.md",
+      "docs/plans/2026-11-16-expanded-benchmark.md",
+      "execution/expanded/host.mjs",
+      "execution/expanded/workflow.js",
+      "execution/expanded_benchmark.py",
+      "execution/expanded_models.py",
+      "execution/mcp_client.py",
+      "execution/publicdocs/host.mjs",
+      "execution/publicdocs/workflow.js",
+      "execution/publicdocs_benchmark.py",
+      "execution/publicdocs_models.py",
+      "execution/readonly_relay.py",
+      "execution/scoped_read_guard.py",
+      "execution/source_bridge.py",
+      "execution/test_expanded_relay.py",
+      "execution/test_expanded_workflow.py",
+      "execution/test_publicdocs_fixes.py",
+      "execution/test_publicdocs_workflow.py",
+      "execution/test_readonly_relay.py",
+      "execution/test_scoped_read_guard.py",
+      "mcp-expanded-direct.json",
+      "mcp-publicdocs-direct.json",
+      "memory/task_plan.md"
+    ],
+    "path_classification": [
+      {
+        "path": "CLAUDE.md",
+        "surfaces": [],
+        "evidence": [
+          {
+            "class": "STATIC",
+            "citation": ".tmp/security/expanded-review-notes.md:1"
+          }
+        ]
+      },
+      {
+        "path": "README.md",
+        "surfaces": [],
+        "evidence": [
+          {
+            "class": "STATIC",
+            "citation": ".tmp/security/expanded-review-notes.md:1"
+          }
+        ]
+      },
+      {
+        "path": "apps/docs/index.ts",
+        "surfaces": [
+          "prompt-injection",
+          "secrets",
+          "authentication",
+          "authorization",
+          "untrusted-input",
+          "export"
+        ],
+        "evidence": [
+          {
+            "class": "STATIC",
+            "citation": ".tmp/security/expanded-review-notes.md:1"
+          }
+        ]
+      },
+      {
+        "path": "apps/docs/package.json",
+        "surfaces": [
+          "prompt-injection",
+          "secrets",
+          "authentication",
+          "authorization",
+          "untrusted-input",
+          "export"
+        ],
+        "evidence": [
+          {
+            "class": "STATIC",
+            "citation": ".tmp/security/expanded-review-notes.md:1"
+          }
+        ]
+      },
+      {
+        "path": "apps/langchain/index.ts",
+        "surfaces": [
+          "prompt-injection",
+          "secrets",
+          "authentication",
+          "authorization",
+          "untrusted-input",
+          "export"
+        ],
+        "evidence": [
+          {
+            "class": "STATIC",
+            "citation": ".tmp/security/expanded-review-notes.md:1"
+          }
+        ]
+      },
+      {
+        "path": "apps/langchain/package.json",
+        "surfaces": [
+          "prompt-injection",
+          "secrets",
+          "authentication",
+          "authorization",
+          "untrusted-input",
+          "export"
+        ],
+        "evidence": [
+          {
+            "class": "STATIC",
+            "citation": ".tmp/security/expanded-review-notes.md:1"
+          }
+        ]
+      },
+      {
+        "path": "apps/motion/index.ts",
+        "surfaces": [
+          "prompt-injection",
+          "secrets",
+          "authentication",
+          "authorization",
+          "untrusted-input",
+          "export"
+        ],
+        "evidence": [
+          {
+            "class": "STATIC",
+            "citation": ".tmp/security/expanded-review-notes.md:1"
+          }
+        ]
+      },
+      {
+        "path": "apps/motion/package.json",
+        "surfaces": [
+          "prompt-injection",
+          "secrets",
+          "authentication",
+          "authorization",
+          "untrusted-input",
+          "export"
+        ],
+        "evidence": [
+          {
+            "class": "STATIC",
+            "citation": ".tmp/security/expanded-review-notes.md:1"
+          }
+        ]
+      },
+      {
+        "path": "apps/openai/index.ts",
+        "surfaces": [
+          "prompt-injection",
+          "secrets",
+          "authentication",
+          "authorization",
+          "untrusted-input",
+          "export"
+        ],
+        "evidence": [
+          {
+            "class": "STATIC",
+            "citation": ".tmp/security/expanded-review-notes.md:1"
+          }
+        ]
+      },
+      {
+        "path": "apps/openai/package.json",
+        "surfaces": [
+          "prompt-injection",
+          "secrets",
+          "authentication",
+          "authorization",
+          "untrusted-input",
+          "export"
+        ],
+        "evidence": [
+          {
+            "class": "STATIC",
+            "citation": ".tmp/security/expanded-review-notes.md:1"
+          }
+        ]
+      },
+      {
+        "path": "apps/refero/index.ts",
+        "surfaces": [
+          "prompt-injection",
+          "secrets",
+          "authentication",
+          "authorization",
+          "untrusted-input",
+          "export"
+        ],
+        "evidence": [
+          {
+            "class": "STATIC",
+            "citation": ".tmp/security/expanded-review-notes.md:1"
+          }
+        ]
+      },
+      {
+        "path": "apps/refero/package.json",
+        "surfaces": [
+          "prompt-injection",
+          "secrets",
+          "authentication",
+          "authorization",
+          "untrusted-input",
+          "export"
+        ],
+        "evidence": [
+          {
+            "class": "STATIC",
+            "citation": ".tmp/security/expanded-review-notes.md:1"
+          }
+        ]
+      },
+      {
+        "path": "docs/evidence/restricted-source-exclusion.md",
+        "surfaces": [],
+        "evidence": [
+          {
+            "class": "STATIC",
+            "citation": ".tmp/security/expanded-review-notes.md:1"
+          }
+        ]
+      },
+      {
+        "path": "docs/plans/2026-11-16-expanded-benchmark.md",
+        "surfaces": [],
+        "evidence": [
+          {
+            "class": "STATIC",
+            "citation": ".tmp/security/expanded-review-notes.md:1"
+          }
+        ]
+      },
+      {
+        "path": "execution/expanded/host.mjs",
+        "surfaces": [
+          "prompt-injection",
+          "secrets",
+          "authentication",
+          "authorization",
+          "untrusted-input",
+          "export"
+        ],
+        "evidence": [
+          {
+            "class": "STATIC",
+            "citation": ".tmp/security/expanded-review-notes.md:1"
+          }
+        ]
+      },
+      {
+        "path": "execution/expanded/workflow.js",
+        "surfaces": [
+          "prompt-injection",
+          "secrets",
+          "authentication",
+          "authorization",
+          "untrusted-input",
+          "export"
+        ],
+        "evidence": [
+          {
+            "class": "STATIC",
+            "citation": ".tmp/security/expanded-review-notes.md:1"
+          }
+        ]
+      },
+      {
+        "path": "execution/expanded_benchmark.py",
+        "surfaces": [
+          "prompt-injection",
+          "secrets",
+          "authentication",
+          "authorization",
+          "untrusted-input",
+          "export"
+        ],
+        "evidence": [
+          {
+            "class": "STATIC",
+            "citation": ".tmp/security/expanded-review-notes.md:1"
+          }
+        ]
+      },
+      {
+        "path": "execution/expanded_models.py",
+        "surfaces": [
+          "prompt-injection",
+          "secrets",
+          "authentication",
+          "authorization",
+          "untrusted-input",
+          "export"
+        ],
+        "evidence": [
+          {
+            "class": "STATIC",
+            "citation": ".tmp/security/expanded-review-notes.md:1"
+          }
+        ]
+      },
+      {
+        "path": "execution/mcp_client.py",
+        "surfaces": [
+          "prompt-injection",
+          "secrets",
+          "authentication",
+          "authorization",
+          "untrusted-input",
+          "export"
+        ],
+        "evidence": [
+          {
+            "class": "STATIC",
+            "citation": ".tmp/security/expanded-review-notes.md:1"
+          }
+        ]
+      },
+      {
+        "path": "execution/publicdocs/host.mjs",
+        "surfaces": [
+          "prompt-injection",
+          "secrets",
+          "authentication",
+          "authorization",
+          "untrusted-input",
+          "export"
+        ],
+        "evidence": [
+          {
+            "class": "STATIC",
+            "citation": ".tmp/security/expanded-review-notes.md:1"
+          }
+        ]
+      },
+      {
+        "path": "execution/publicdocs/workflow.js",
+        "surfaces": [
+          "prompt-injection",
+          "secrets",
+          "authentication",
+          "authorization",
+          "untrusted-input",
+          "export"
+        ],
+        "evidence": [
+          {
+            "class": "STATIC",
+            "citation": ".tmp/security/expanded-review-notes.md:1"
+          }
+        ]
+      },
+      {
+        "path": "execution/publicdocs_benchmark.py",
+        "surfaces": [
+          "prompt-injection",
+          "secrets",
+          "authentication",
+          "authorization",
+          "untrusted-input",
+          "export"
+        ],
+        "evidence": [
+          {
+            "class": "STATIC",
+            "citation": ".tmp/security/expanded-review-notes.md:1"
+          }
+        ]
+      },
+      {
+        "path": "execution/publicdocs_models.py",
+        "surfaces": [
+          "prompt-injection",
+          "secrets",
+          "authentication",
+          "authorization",
+          "untrusted-input",
+          "export"
+        ],
+        "evidence": [
+          {
+            "class": "STATIC",
+            "citation": ".tmp/security/expanded-review-notes.md:1"
+          }
+        ]
+      },
+      {
+        "path": "execution/readonly_relay.py",
+        "surfaces": [
+          "prompt-injection",
+          "secrets",
+          "authentication",
+          "authorization",
+          "untrusted-input",
+          "export"
+        ],
+        "evidence": [
+          {
+            "class": "STATIC",
+            "citation": ".tmp/security/expanded-review-notes.md:1"
+          }
+        ]
+      },
+      {
+        "path": "execution/scoped_read_guard.py",
+        "surfaces": [
+          "prompt-injection",
+          "secrets",
+          "authentication",
+          "authorization",
+          "untrusted-input",
+          "export"
+        ],
+        "evidence": [
+          {
+            "class": "STATIC",
+            "citation": ".tmp/security/expanded-review-notes.md:1"
+          }
+        ]
+      },
+      {
+        "path": "execution/source_bridge.py",
+        "surfaces": [
+          "prompt-injection",
+          "secrets",
+          "authentication",
+          "authorization",
+          "untrusted-input",
+          "export"
+        ],
+        "evidence": [
+          {
+            "class": "STATIC",
+            "citation": ".tmp/security/expanded-review-notes.md:1"
+          }
+        ]
+      },
+      {
+        "path": "execution/test_expanded_relay.py",
+        "surfaces": [],
+        "evidence": [
+          {
+            "class": "STATIC",
+            "citation": ".tmp/security/expanded-review-notes.md:1"
+          }
+        ]
+      },
+      {
+        "path": "execution/test_expanded_workflow.py",
+        "surfaces": [],
+        "evidence": [
+          {
+            "class": "STATIC",
+            "citation": ".tmp/security/expanded-review-notes.md:1"
+          }
+        ]
+      },
+      {
+        "path": "execution/test_publicdocs_fixes.py",
+        "surfaces": [],
+        "evidence": [
+          {
+            "class": "STATIC",
+            "citation": ".tmp/security/expanded-review-notes.md:1"
+          }
+        ]
+      },
+      {
+        "path": "execution/test_publicdocs_workflow.py",
+        "surfaces": [],
+        "evidence": [
+          {
+            "class": "STATIC",
+            "citation": ".tmp/security/expanded-review-notes.md:1"
+          }
+        ]
+      },
+      {
+        "path": "execution/test_readonly_relay.py",
+        "surfaces": [],
+        "evidence": [
+          {
+            "class": "STATIC",
+            "citation": ".tmp/security/expanded-review-notes.md:1"
+          }
+        ]
+      },
+      {
+        "path": "execution/test_scoped_read_guard.py",
+        "surfaces": [],
+        "evidence": [
+          {
+            "class": "STATIC",
+            "citation": ".tmp/security/expanded-review-notes.md:1"
+          }
+        ]
+      },
+      {
+        "path": "mcp-expanded-direct.json",
+        "surfaces": [],
+        "evidence": [
+          {
+            "class": "STATIC",
+            "citation": ".tmp/security/expanded-review-notes.md:1"
+          }
+        ]
+      },
+      {
+        "path": "mcp-publicdocs-direct.json",
+        "surfaces": [],
+        "evidence": [
+          {
+            "class": "STATIC",
+            "citation": ".tmp/security/expanded-review-notes.md:1"
+          }
+        ]
+      },
+      {
+        "path": "memory/task_plan.md",
+        "surfaces": [],
+        "evidence": [
+          {
+            "class": "STATIC",
+            "citation": ".tmp/security/expanded-review-notes.md:1"
+          }
+        ]
+      }
+    ],
+    "sensitive_surfaces": [
+      "prompt-injection",
+      "secrets",
+      "authentication",
+      "authorization",
+      "untrusted-input",
+      "export"
+    ],
+    "diff_command_id": "CMD-001",
+    "evidence": [
+      {
+        "class": "COMMAND",
+        "citation": ".tmp/security/expanded-final-paths.txt:1"
+      }
+    ]
+  },
+  "commands": [
+    {
+      "id": "CMD-001",
+      "purpose": "diff",
+      "command": "git diff --name-only d7c09fc...HEAD",
+      "outcome": "PASS",
+      "exit_code": 0,
+      "scope": "d7c09fc...HEAD",
+      "evidence": [
+        {
+          "class": "COMMAND",
+          "citation": ".tmp/security/expanded-final-paths.txt:1"
+        }
+      ],
+      "unavailable_reason": null
+    },
+    {
+      "id": "CMD-002",
+      "purpose": "secrets-scan",
+      "command": "gitleaks detect --source . --no-banner --redact --log-opts d7c09fc..HEAD",
+      "outcome": "PASS",
+      "exit_code": 0,
+      "scope": "d7c09fc..HEAD",
+      "evidence": [
+        {
+          "class": "COMMAND",
+          "citation": ".tmp/security/expanded-final-gitleaks.txt:1"
+        }
+      ],
+      "unavailable_reason": null
+    },
+    {
+      "id": "CMD-003",
+      "purpose": "verification",
+      "command": "python3 -m unittest discover -s execution -p 'test_*.py'",
+      "outcome": "PASS",
+      "exit_code": 0,
+      "scope": "final local pilot tests",
+      "evidence": [
+        {
+          "class": "COMMAND",
+          "citation": ".tmp/final-65-tests.txt:1"
+        }
+      ],
+      "unavailable_reason": null
+    }
+  ],
+  "exports": {
+    "state": "LISTED",
+    "items": [
+      {
+        "id": "EXP-001",
+        "destination": "Local Executor, existing official documentation MCP services and existing Claude Max subscription",
+        "data_classes": [
+          "owned library metadata",
+          "Codex-scoped memory search results",
+          "fixed public documentation queries/results"
+        ],
+        "initiating_identity": "Devin / local read-only pilot",
+        "authorization_evidence": [
+          {
+            "class": "STATIC",
+            "citation": "README.md:1"
+          }
+        ],
+        "recipient_scope": "Two selected search operations in the scoped connection; existing subscription model comparison",
+        "retention_redaction": "Private raw traces remain ignored locally; the dossier contains summaries/code/tests, not full private memory. Audit stores argument hashes, never values.",
+        "failure_behavior": "Scoped broker rejects unlisted calls; runtime failures are recorded and fail acceptance; Read guard denies out-of-scope paths.",
+        "policy_basis": {
+          "status": "OWNER-APPROVED",
+          "citation": "User request to run a larger read-only workflow; README.md Network and data boundaries",
+          "owner": "Devin",
+          "reason": null
+        }
+      }
+    ],
+    "evidence": [
+      {
+        "class": "STATIC",
+        "citation": ".tmp/security/expanded-review-notes.md:7"
+      }
+    ],
+    "unavailable_reason": null
+  },
+  "secrets_scan": {
+    "result": "PASS",
+    "command_id": "CMD-002",
+    "scope": "RANGE",
+    "comparison": "d7c09fc..HEAD",
+    "evidence": [
+      {
+        "class": "COMMAND",
+        "citation": ".tmp/security/expanded-final-gitleaks.txt:1"
+      }
+    ],
+    "unavailable_reason": null
+  },
+  "export_policy": {
+    "result": "PASS",
+    "evidence": [
+      {
+        "class": "STATIC",
+        "citation": ".tmp/security/expanded-review-notes.md:7"
+      }
+    ],
+    "unavailable_reason": null
+  },
+  "coverage": [
+    {
+      "surface": "prompt-injection",
+      "state": "REVIEWED",
+      "evidence": [
+        {
+          "class": "STATIC",
+          "citation": ".tmp/security/expanded-review-notes.md:1"
+        }
+      ],
+      "unavailable_reason": null
+    },
+    {
+      "surface": "secrets",
+      "state": "REVIEWED",
+      "evidence": [
+        {
+          "class": "STATIC",
+          "citation": ".tmp/security/expanded-review-notes.md:1"
+        }
+      ],
+      "unavailable_reason": null
+    },
+    {
+      "surface": "authentication",
+      "state": "REVIEWED",
+      "evidence": [
+        {
+          "class": "STATIC",
+          "citation": ".tmp/security/expanded-review-notes.md:1"
+        }
+      ],
+      "unavailable_reason": null
+    },
+    {
+      "surface": "authorization",
+      "state": "REVIEWED",
+      "evidence": [
+        {
+          "class": "STATIC",
+          "citation": ".tmp/security/expanded-review-notes.md:1"
+        }
+      ],
+      "unavailable_reason": null
+    },
+    {
+      "surface": "untrusted-input",
+      "state": "REVIEWED",
+      "evidence": [
+        {
+          "class": "STATIC",
+          "citation": ".tmp/security/expanded-review-notes.md:1"
+        }
+      ],
+      "unavailable_reason": null
+    },
+    {
+      "surface": "export",
+      "state": "REVIEWED",
+      "evidence": [
+        {
+          "class": "STATIC",
+          "citation": ".tmp/security/expanded-review-notes.md:1"
+        }
+      ],
+      "unavailable_reason": null
+    }
+  ],
+  "findings": [],
+  "verdict": "PASS"
+}

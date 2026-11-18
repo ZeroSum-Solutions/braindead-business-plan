@@ -1,0 +1,1004 @@
+00:00 Things have changed so much with how we
+00:02 build landing page nowadays.
+00:06 If you're not using Cloud Code or CodeX
+00:09 for building landing pages, you are
+00:12 missing out. And especially today, I
+00:15 want to show you how to build something
+00:18 like this, which is using 3 GS
+00:21 and essentially the whole thing
+00:24 is less than 1 meg in term of file size.
+00:27 I mean, surprisingly, this is all 3D.
+00:30 Super interactive. You can ask the AI to
+00:32 change everything from the weather, from
+00:35 the the lighting, and uh
+00:38 modeling. And some models are doing this
+00:41 better than others. And Opus 5
+00:44 is the reason why I'm so into 3 GS right
+00:46 now. And you can see I started these
+00:49 projects.
+00:51 Like, look look at this.
+00:53 Game quality, seriously, but inside the
+00:56 browser. And you can have all of these
+00:59 weather effects, such as the rain. And
+01:01 then you have like different towers. It
+01:03 has the animations. And again, less than
+01:05 1 meg of file size. You have different
+01:08 lighting from sunset to nighttime.
+01:12 And it's just incredible how beautiful
+01:16 things are now and so flexible in term
+01:20 of making pages. So, 3 GS, you can use
+01:26 um you know, to create books or you can
+01:30 create these amazing effects with
+01:32 shaders, and then you put that onto a
+01:34 website, and basically, it's the only
+01:37 way to stand out because everything else
+01:39 is just AI slob at this point. The AI is
+01:43 very lazy in term of giving you the most
+01:47 standard things.
+01:48 And it it tends to get into these
+01:50 patterns, and everyone gets the same
+01:52 result. And nobody's getting this sort
+01:54 of result. Why? Because we're not asking
+01:56 for it, and we're not using the right
+01:58 model.
+01:59 So, today
+02:01 I'm essentially going to give a deep
+02:03 dive on how I use Cloud Code
+02:07 on desktop, which by the way, very
+02:09 similar to CodeX. And
+02:11 you know, from
+02:13 usage and everything I'm seeing online
+02:15 today,
+02:16 everyone's using CodeX. But,
+02:19 all the other tools are catching up.
+02:21 Cursor, Cloud Code, MiniMax. So, they're
+02:25 all building their own sort of harness,
+02:29 which allows you to create these
+02:30 projects, and also have
+02:33 you know, the whole browser inside
+02:37 the harness, which is super important.
+02:39 Why? Because the AI can test everything.
+02:42 You can browse, you can get your
+02:44 inspiration, you can get your
+02:45 references. You can use MCP, for
+02:48 example, Mobbin. You can connect to
+02:51 those things and get the right
+02:53 interfaces for the right
+02:56 outcome. So, we're going to do a deep
+02:58 dive on this, how to get started, how to
+03:00 pick up the skills. We're going to also
+03:02 look at at all of these open-source
+03:04 projects. So, the three projects that
+03:06 I'm showing you today
+03:08 is all open-source. You're going to be
+03:09 able to get the source code, which is
+03:11 the surest way to get the best result
+03:14 for your landing page. So, you can see
+03:17 it's right here. It has already 866
+03:20 stars,
+03:22 155 forks. And so, it's all open-source.
+03:27 And it's, you know, all of these are
+03:28 online. You can check it out yourself.
+03:30 It's also been tested for mobile.
+03:32 So, this is not some, you know, small
+03:35 demo. This is a lot of work, a lot of,
+03:39 you know, prompting.
+03:41 And I'm going to be sharing you sharing
+03:42 all of this workflow today in this
+03:45 video.
+03:46 So, first things first, we are going to
+03:50 go to Cloud Code for Desktop. This is
+03:53 important
+03:55 because everything has to be local and
+03:58 the harness is so much more powerful if
+04:01 you use the desktop app, which has a lot
+04:04 more access to your computers, to your
+04:06 files, to all your projects, but also it
+04:08 has access to you know, browser use,
+04:10 computer use, all of these things that
+04:13 make the research so so much better. So,
+04:17 you're going to be downloading the macOS
+04:18 app.
+04:19 So, this is Cloud Desktop. Now,
+04:25 there's a lot of things going on and
+04:27 this is kind of a transition for this
+04:31 app because
+04:32 it's kind of a mess right now. You can
+04:33 see design is here. You have like
+04:36 chat and core work and then you have
+04:38 code.
+04:39 Right?
+04:42 We are going to be focusing on code
+04:44 because most people know Cloud from
+04:46 Cloud Code in the terminal,
+04:49 but the world is transitioning to
+04:53 basically
+04:54 uh an IDE. So, an interface a little bit
+04:57 like this where you can manage
+04:59 everything and it's all happening
+05:01 locally and you have the browser, which
+05:03 I think is the most important element in
+05:05 all of this stuff. So,
+05:07 everything is going to have projects.
+05:10 What is an artifact? It's basically
+05:13 you know, it's it's a an isolated
+05:16 uh website or can be
+05:18 something else, not just a website.
+05:21 Um automation.
+05:23 Pretty much Codex has the same thing.
+05:25 Dispatch is for mobile, so if you're on
+05:29 your phone, but then again, this is
+05:31 going to change. So, kind of like the
+05:33 main things, but here we're going to
+05:36 switch
+05:37 to code.
+05:39 Because code is code is the closest
+05:41 closest thing to Codex.
+05:44 And Codex
+05:46 is what is where everyone using to
+05:48 create the most professional things.
+05:51 Now, usually
+05:53 you're going to have all your projects
+05:55 here.
+05:56 And I want you to think about a project
+05:58 like a folder.
+05:59 This has This has always been the case
+06:02 whenever you do coding.
+06:04 So,
+06:05 all of these are actual folders from my
+06:09 computer.
+06:10 And
+06:11 because it's on my computer, I can
+06:14 essentially
+06:16 reference any of my other projects that
+06:19 I have built, which is so essential for
+06:22 giving the right references
+06:25 for your design.
+06:26 Okay? So, once you're going to be
+06:29 getting started,
+06:31 you're going to have
+06:32 these projects. This is probably going
+06:34 to be empty.
+06:36 And then, you're going to want to add
+06:38 something.
+06:40 So, once you add something,
+06:42 you want to reference a project. So, I
+06:46 think it's here, and then you reference
+06:48 the folder, and then you open the
+06:50 folder, and this will be from your
+06:53 computer.
+06:54 Now, whether you organize it in the
+06:57 downloads folder, which is what I do, I
+07:00 put all my projects in the downloads
+07:03 folder because the downloads folder is
+07:05 typically the main folder that I always
+07:07 start all my work and all my downloads
+07:10 and all my references.
+07:12 And then I put
+07:14 a projects folder, and then I put inside
+07:16 the projects folder I put a bunch of
+07:18 folders, React,
+07:20 HTML, and so on and so forth.
+07:22 Another thing that I started doing
+07:24 because I'm creating so many of these
+07:26 these experiments, I created like an
+07:28 HTML folder in which I'm going to have a
+07:31 list of HTML files, and
+07:34 this is what we're going to do.
+07:36 Because you have to remove the notion
+07:39 that you will be creating a complex
+07:42 website every single time.
+07:45 Okay?
+07:46 And it's really important to do this
+07:49 because then you can start working on
+07:52 non-AI slops.
+07:55 What is an AI slop? Basically, when you
+07:57 try to do too much,
+07:59 you ask something too vague,
+08:02 and then you get something extremely
+08:04 standard because you're not
+08:06 specializing, and therefore your
+08:08 likelihood of creating AI slop is going
+08:11 to be very, high.
+08:14 So, before we get into creating a
+08:18 project, we're going to look into the
+08:19 browser because this is where
+08:22 we are heading towards to. In fact,
+08:25 if you look at where Codex is now, they
+08:28 have
+08:30 decided
+08:31 to stop working on Atlas, which is their
+08:34 own AI browser,
+08:36 and I think the reason is simple. They
+08:39 want to have the whole browser
+08:42 experience inside Codex or ChatGPT.
+08:47 And this is really important because you
+08:49 can go to any website such as GitHub or
+08:53 X, which is basically where I visit the
+08:57 most, right?
+08:58 You need a point of reference. You need
+09:00 inspiration. I have a list of website
+09:03 that you want. Some of the new one that
+09:05 I like is, for example, collectui.com
+09:10 or recent.design
+09:13 or mobbin.com.
+09:16 So, you can see this is all pretty much
+09:19 like a
+09:24 Now, at this point, you can see that the
+09:27 maturity of the browser
+09:29 is nowhere near Codex.
+09:32 And that's fine.
+09:34 Obviously, I prefer Codex because the
+09:35 harness is so much more mature than the
+09:37 browser you use, computers use.
+09:40 And but
+09:42 Cloud Code has one superpower and that
+09:45 is Opus 5 and Fable. A lot of people
+09:48 love Fable and a lot of people love or
+09:51 hate
+09:52 Opus 5. Now,
+09:55 if you have done
+09:57 any product design, any landing pages,
+10:01 you will know
+10:02 that
+10:03 Opus 5
+10:05 is actually really good.
+10:07 So, you can see I'm using this in the
+10:09 browser and I'm going to my
+10:12 uh GitHub.
+10:14 And then uh I have
+10:17 the Kagge website
+10:19 and I also use pretty much the harnessed
+10:23 to upload my entire website to GitHub.
+10:26 Now, if you don't have GitHub, by the
+10:27 way, you should absolutely do this.
+10:30 As you get more comfortable with coding
+10:32 and Vibe Coding, you want to have a
+10:36 version history. If you don't know how
+10:37 to use it, I'm not going to cover this.
+10:39 This is a long thing, but
+10:41 if you want to, you know, like have a
+10:42 version history and if you want to host
+10:44 your website, if you want to uh
+10:47 collaborate with teammates, this is the
+10:48 way to go. And also, one key thing that
+10:51 a lot of people are not doing right now
+10:52 is open sourcing, which by the way, I
+10:55 haven't been doing that a lot for many,
+10:56 many years and I started doing that and
+10:58 I'm seeing a ton of success, not in the
+11:01 way that people expect.
+11:03 The success that you will find in open
+11:05 sourcing
+11:06 is that you will get
+11:09 the audience. You will get a portfolio.
+11:11 You know, a lot of people, especially
+11:13 engineers, in the past used GitHub as a
+11:17 way to sort of
+11:18 um showcase their work. Instead of
+11:21 having a website, they have a massive
+11:23 GitHub following. They have a lot of
+11:24 stars and those are ways to convince
+11:27 people to hire them. Companies
+11:30 trust
+11:31 and also interest. Because nowadays,
+11:34 because of AI, anyone can build
+11:36 anything, you can open source it, share
+11:39 with the world, they get sort of like
+11:41 the goodies, all the things, the lessons
+11:43 that you've learned, which is why all
+11:45 these projects
+11:47 if they if people are interested, then
+11:49 it's all open source, they can look at
+11:50 the source, they can use this as a
+11:52 blueprint for their landing page, which
+11:55 is amazing. Win-win-win.
+11:59 Now, let's talk a little bit about
+12:01 inspiration
+12:02 and MCP.
+12:04 These are also superpowers because you
+12:07 will need references,
+12:08 you will need source code, we are which
+12:10 we already just um covered, you know,
+12:12 like GitHub being the source.
+12:15 And then we you have
+12:16 inspiration, collect UI being one of
+12:19 them. And nowadays, if you look at 5
+12:21 years ago, none of the inspirations are
+12:24 with video. Nowadays, everything is with
+12:27 video, and the good news is
+12:31 your AI agent, because of the harness,
+12:34 they basically have hands and legs, and
+12:36 now they have the ability to not just
+12:40 get a screenshot, but they get an
+12:43 amazing inspiration with animations and
+12:47 story and scrolling and interactions and
+12:50 all of these things that will make your
+12:53 landing page way less AI slop.
+12:57 Okay?
+12:58 And the richness of the outcome is going
+13:01 to make a huge, huge difference.
+13:04 So,
+13:06 this is an amazing place
+13:08 to start.
+13:10 And
+13:11 this
+13:13 is an amazing place to start.
+13:17 If you go to Mobbin on MCP,
+13:20 you're going to see that they have this
+13:23 ability
+13:24 to install. So, what is an MCP? Well,
+13:27 it's basically an interface for your
+13:29 agent to access this content. Now,
+13:32 instead of you having to go to the
+13:33 browser and then say, "Oh, okay, I want
+13:35 this and this and that."
+13:37 you can essentially just say,
+13:39 "Go to Mobbin, find the top UI for a
+13:43 mobile design for a travel app." So,
+13:47 Mobbin is going to do all the like your
+13:49 agent is going to connect to Mobbin,
+13:51 it's going to do all the research, it's
+13:53 going to get all of that richness by
+13:55 itself.
+13:57 So, you are creating an interface
+14:00 for your AI to not create AI slop.
+14:04 And so, this is super important. To
+14:06 install it, depending on your harness,
+14:09 sometimes you can just give the URL
+14:11 and say, "Install this in this MCP."
+14:14 But, for lesser mature harnesses,
+14:18 you might need to go through this sort
+14:20 of like instruction one by one and then
+14:22 it has all of these.
+14:25 And yeah, you might need to run a few
+14:27 commands. I know a lot of people are not
+14:30 familiar with this, which is why I tend
+14:32 to
+14:33 not want to
+14:35 go too deep into this, but the
+14:37 instructions are there and you can
+14:40 always ask your AI to do most of it.
+14:44 You can always give the URL
+14:46 and then it's going to do most of that
+14:49 work.
+14:51 If not all.
+14:54 Right. Now that you understand
+14:57 the references, the inspirations, the
+14:59 MCP, and the browser,
+15:03 how powerful it is to have all of this
+15:07 in front of you, then we can get
+15:09 started. So, for example, let's take a
+15:12 look at this one. Now, typically,
+15:15 if you look at
+15:17 3 to 6 months ago, we had to type by
+15:19 hand
+15:21 like prompting these things.
+15:23 I don't do that anymore.
+15:25 And I'm going to tell you a secret. You
+15:26 should definitely do this.
+15:28 And
+15:30 FYI or TLDR,
+15:34 nowadays, I think
+15:36 of AI like a camera or a video camera.
+15:41 So,
+15:42 anyone can have a camera in their hands
+15:44 like their iPhone. They can take a shot
+15:46 of everything. But not everything
+15:48 becomes art. Why? Because you need to
+15:51 mold it to make it different, to think
+15:54 of that as more like a technology and a
+15:56 reference and a mood board, except that
+15:59 now you can build anything that you can
+16:01 dream of. So, as a result, all you need
+16:04 to do, copy the URL.
+16:08 It used to be that I had to describe,
+16:10 oh, I want this landing page with this
+16:13 serif typography and all that stuff. You
+16:16 don't need to do any of that anymore.
+16:18 That stage comes a little later after
+16:21 the mooding the mood boarding process.
+16:24 So,
+16:25 we're going to copy this this URL right
+16:27 here and we're going to go to a new
+16:30 project.
+16:32 And again, you will be
+16:35 opening your
+16:36 your uh project. In this case, I'm just
+16:38 going to use HTML.
+16:40 And we're going to start with something
+16:42 so so simple.
+16:44 I'm going to paste the URL and I'm going
+16:46 to say something like
+16:48 recreate this in a single HTML file.
+16:53 Self-verify
+16:55 until it's perfect.
+16:57 And then, that's it.
+17:00 That's all you need to start and that is
+17:04 the secret sauce.
+17:06 So,
+17:07 before we get into prompting it, I want
+17:10 you to understand one
+17:13 two key elements, actually. The first
+17:15 one is
+17:17 the mode.
+17:18 It used to be that the mode was manual,
+17:21 so you have to approve every single
+17:23 edit, every single browser use, every
+17:26 single authentication, or and so on and
+17:29 so forth. Nowadays, it's by default
+17:33 auto, which is something you have to
+17:35 enable by default. That's all you need.
+17:39 That's what you should do all of the
+17:41 time. Okay?
+17:43 I used to even get into bypass
+17:45 permissions before, but I think auto is
+17:47 just enough. It's safer. It's great for
+17:50 99% of people.
+17:54 The second thing that I need to mention
+17:55 is Opus 5.
+17:58 So,
+17:59 you need to understand that Opus 5 is
+18:03 really, really, really good. In fact,
+18:06 the best in the world right now in term
+18:08 of front-end design.
+18:10 And secondly,
+18:12 a lot of people are
+18:14 disappointed
+18:16 by these models because they use
+18:19 the low or the medium.
+18:22 But what I can tell you, and my secret,
+18:25 is that I'm always using at extra.
+18:29 The same with Codex, I use it at extra
+18:31 high.
+18:32 I tried using it at medium, it was
+18:35 definitely not as good. Now, let me
+18:36 explain why to you.
+18:39 When you use medium or low,
+18:41 it will be low effort, meaning that it's
+18:44 going to do less research. It's going to
+18:46 be less patient. It's going to spend
+18:48 less time doing your research, just like
+18:51 humans.
+18:52 The more time that we have, there's a
+18:54 huge difference between having 5 minutes
+18:56 to do a task,
+18:58 12 hours, 1 week. Think of your days at
+19:01 school, right? You're studying before an
+19:03 exam.
+19:04 Of course, if you prepare like many,
+19:07 many days in advance, you have a much,
+19:08 much higher chance of success. So, extra
+19:12 is my bare minimum here. I want the best
+19:14 designs that is not AI slop.
+19:17 And I want this as perfect as possible
+19:20 to the inspiration. So, press enter and
+19:23 it's going to get to work.
+19:26 So, you can already see
+19:29 it is doing a lot of work.
+19:32 The difference between now and before is
+19:34 that it has a ton more
+19:37 capabilities such as browser usage,
+19:40 computer use. It's able to
+19:42 understand the URL, it's able to
+19:46 download the video, it's able to dissect
+19:48 the video, it's able to understand each
+19:52 frame of the video, and therefore it has
+19:55 so much more context.
+19:58 Before, if you ask it, "Okay, I want the
+20:01 scrolling from this website." It does
+20:03 not understand what that means.
+20:06 Nowadays, it does.
+20:08 It's Even if it doesn't have a video and
+20:09 you give a URL of a website that you
+20:11 like and you want to recreate it,
+20:14 nowadays, the AI is able to perfectly
+20:17 use a tool like Playwright, do the
+20:20 scrolling for you, do the screen
+20:22 recording for you, and then
+20:25 add all of that context to create your
+20:28 landing page.
+20:31 Do you understand like how crazy that
+20:34 is?
+20:34 It's insane.
+20:36 And the only downside is yes, it will
+20:39 lose a lot of tokens. Yes, it's going to
+20:43 cost more money.
+20:45 And yes, it's going to take way more
+20:47 time. But if you value quality and you
+20:51 if you want to avoid AI slop, one, you
+20:54 need the best inspirations, the best
+20:57 references.
+20:58 Two,
+21:00 you need the best model and the best
+21:02 harness to do all of these and all of
+21:06 that analysis to create the perfect
+21:10 replication of the material. And three,
+21:13 which is what I'm going to teach you,
+21:16 you will need to mold it.
+21:20 Okay? Because this is the base.
+21:24 This
+21:26 is going to grow eventually. Your job is
+21:30 to grow your vocabulary, your taste,
+21:33 your ability to
+21:36 um test and see what works, what doesn't
+21:38 work, to see where the AI is going to
+21:41 have trouble. If you look at any of my
+21:43 project,
+21:45 including this one, right? Yeah, I'm
+21:48 going to go to here.
+21:49 And
+21:50 this looks nothing like the first
+21:53 version. I don't have a history of the
+21:55 first version, unfortunately, but
+21:58 this looks zero like
+22:00 maybe 10%. And I'm going to show you
+22:03 where I got my inspiration. And it's
+22:05 from this amazing person called uh
+22:07 Daniel Snow
+22:09 uh Instagram.
+22:10 And you can look at
+22:13 the inspiration.
+22:15 And this is this is something that is
+22:17 really important, because a lot of
+22:19 people
+22:21 a lot of people think that, you know,
+22:24 you replicate something and that's it,
+22:27 you're done.
+22:28 You know, has always been far from the
+22:31 case.
+22:33 Now, of course, just with like any
+22:35 inspiration, whether I'm inspired by
+22:38 Apple or Apple is inspired by Dieter
+22:40 Rams, there will be the essence of it,
+22:43 sort of like the taste, and you choosing
+22:47 it is already one key decision.
+22:50 And you have to practice it. And you
+22:53 have to get the right advice from people
+22:56 that you follow, what like what they
+22:57 use, what inspirations that they use,
+22:59 and all that stuff. But you can see
+23:01 there there is definitely some elements
+23:02 that are
+23:03 kind of similar. It's It's both Japanese
+23:05 style. It has this sort of like um
+23:08 grass in the front. It has also the
+23:11 large text that is kind of hiding. But,
+23:15 one thing that I tried to do
+23:18 is that I made it 3D, and this is not
+23:20 3D.
+23:22 Okay? This is an image in the
+23:25 background, or maybe it's a video
+23:28 um that transitions.
+23:30 But, mine
+23:32 I decided to turn it into 3D.
+23:35 So, yes, there's a little bit like the
+23:37 same sort of grass. Yes, there's like
+23:40 the huge text in the front.
+23:43 Yes, there's this little Japanese gate,
+23:46 red gate. If you've been to Kyoto, for
+23:48 example, it's
+23:50 marvelous. It's amazing.
+23:52 And
+23:53 I went
+23:55 nuts with the concept. So, for example,
+24:00 I turn it into 3D. So, I I specifically
+24:02 asked for like 3 js. Like, I want this
+24:04 to be in 3D. Um I wanted to use 3 js.
+24:09 So, you can definitely put that into the
+24:11 prompt if you want specifically to be
+24:15 different, right? You know, let's say
+24:18 something is cartoon, you want it 3D.
+24:19 Something is
+24:21 um HTML, you want it 3 js. So,
+24:26 that's
+24:27 the vocabulary and the taste that you
+24:29 have to develop with time. So, a lot of
+24:31 things that I added, you know, the the
+24:32 leaves that are falling,
+24:34 um
+24:35 the
+24:37 the the wisp that are moving,
+24:40 the 3D that orbits, again, good
+24:44 vocabulary to learn, the
+24:47 sort of a scrolling and then going into
+24:49 multiple scenes.
+24:52 We also have this
+24:53 really nice
+24:55 cloth effect, which by the way I'm using
+24:58 a website called canvas ui.dev,
+25:02 which is essentially adding
+25:05 uh shader effects
+25:07 on top of HTML. What this means is that
+25:10 you can have these crazy
+25:12 cool effects
+25:14 um like water effect and cloth effect on
+25:18 the UI itself
+25:20 rather than separate
+25:23 into its own layer. Now, if you don't
+25:25 understand that, that's fine. I just
+25:26 want to say it's cool and you should you
+25:29 should definitely give it a try. So,
+25:31 that's how I applied the cloth effect.
+25:35 And I also add these sort of like front
+25:37 elements as I scroll here.
+25:40 And
+25:41 you know, this is
+25:43 yeah, maybe I I should spend more time
+25:45 here, but see the less time that you
+25:47 spend on something, the more it becomes
+25:49 AI slop because AI slop just means it's
+25:51 very standard, it's very basic, it's
+25:53 very bare. Um
+25:55 and then yeah, you know, the scrolling
+25:57 and it lends really nice. Another thing
+25:59 that I I I really did spend a lot of
+26:01 time on is telling the AI to add
+26:04 textures. So, nowadays you're going to
+26:06 have something like um
+26:09 you know,
+26:10 a seedance 2.5,
+26:12 uh which is a new video model, so you
+26:14 can use that instead of doing 3D, you
+26:16 can uh generate a video or you can also
+26:18 use um
+26:20 you know, by plus their model for image
+26:23 generation. Typically, a lot of people
+26:24 use GPT uh
+26:27 uh GPT image 2,
+26:29 but there are new models nowadays that
+26:31 are kind of like very similar in terms
+26:33 of quality.
+26:34 And what you want to ask also is you
+26:37 want transparent PNG. What is a
+26:40 transparent PNG? It's basically like
+26:41 these ones at the bottom
+26:43 that are
+26:45 uh you know, that have that can be
+26:47 sitting on top of any element um or any
+26:51 website. So, instead of having like
+26:54 an image
+26:55 that has a frame
+26:57 that cannot be sitting on top of
+26:58 anything, you have something that can be
+27:01 floating above. So, this makes the
+27:05 website so much so much cooler, and you
+27:07 can do a lot of things with that.
+27:10 Uh, let's say you're not going to doing
+27:11 3D
+27:13 or, you know, in the case of Daniel
+27:15 Snow, for example, this would be
+27:18 an image transparent PNG
+27:21 these
+27:22 branches and tree leaves would be the
+27:24 same.
+27:25 And you can also have this gate. So,
+27:28 you're kind of
+27:29 laying out the layers to create this
+27:32 amazing parallax effect for your landing
+27:35 page.
+27:36 So,
+27:37 normally, we would organize all of these
+27:40 things in Figma, and it's fairly easy in
+27:42 Figma at the time, but it's just that
+27:43 you have to manually do all of that
+27:45 things, which is very time-consuming.
+27:47 Nowadays, you can do far far more
+27:50 with your AI. You just need to tell your
+27:52 AI to do to do to do something like, "I
+27:55 want layers that are transparent. I want
+27:57 them in front. I want them to orbit. I
+28:00 want them to have a parallax." So, these
+28:02 are the kind of vocabulary words that
+28:04 you want to use when you prompt for
+28:06 those changes. So, like I mentioned
+28:08 before, yes, you will start with
+28:11 something that is very much like a
+28:13 replica of the reference, but your job
+28:16 is to mold it and to only use that as a
+28:18 reference as an inspiration, and
+28:21 obviously credit it. Um, and then to
+28:24 mold it into something completely
+28:25 different adapted to your business. So,
+28:27 see, it's it's 12 minutes and it still
+28:30 hasn't finished. So, it's really taking
+28:32 its time. It's It's really not a bad
+28:33 thing, and you can see that it's using
+28:36 the the Higgs Field CLI. I mentioned
+28:38 this in my previous video. You can
+28:39 install this. It has an MCP. It allows
+28:42 you to generate images and videos across
+28:44 multiple models, which are C Dance,
+28:47 uh, GPT-2, and uh you know, even
+28:50 creating three um 3D models as well.
+28:54 So, that is the trick.
+28:56 And I wish I could tell you there's a
+28:58 silver bullet to create an amazing
+29:00 website.
+29:02 It's just different.
+29:04 Okay?
+29:05 Yes, you can totally recreate the whole
+29:07 thing by using my source code. And maybe
+29:09 because you have my source code, you can
+29:11 totally say something like, "Okay, I
+29:12 want uh a western-style
+29:15 like Dark Souls castle." Of course, it's
+29:18 going to be able to do that, but then
+29:20 you're going to get into a point where,
+29:22 "Okay, does it look realistic or not?"
+29:25 So, at that point you're going to be
+29:26 like, "Okay, I want
+29:28 uh transparent PNGs. I want to uh
+29:30 generate textures so that my castle, my
+29:34 stones, my grass looks more realistic."
+29:38 So, that's exactly what I did with this
+29:40 temple here. At the beginning, it didn't
+29:42 have a ton of details. So, I gave it
+29:45 more reference. I also generate more
+29:47 references. And then I let AI to sort of
+29:50 guide me as an art director. It gives me
+29:53 a bunch of references. Okay, here's a
+29:55 nice Japanese temple. Should we model it
+29:58 after this image? Yes or no, right? And
+30:01 then so on and so forth. And eventually,
+30:03 you get into the result that you want
+30:06 using your taste. And there you go, you
+30:09 know, that's that's the secret.
+30:12 So, while it's still building, and
+30:15 again, it's running for 33 minutes now.
+30:18 Uh while it's still building,
+30:20 it's I'm going to talk about skills
+30:22 because this is one of the most
+30:23 important thing. And I myself
+30:26 released my own skills of all the things
+30:29 that I do with Codex and Cloud Code.
+30:31 And yeah, really surprised that it got
+30:34 4.7 thousand stars.
+30:37 You know, it's it's insane how much
+30:39 demand there's in terms of skills. And I
+30:41 have created a bunch of them. These are
+30:43 all the skills that I'm I use
+30:45 day-to-day, including
+30:47 the way that I get all my data
+30:49 inspiration. Sometimes I will I will use
+30:52 this skill to automate
+30:54 uh you know, once I'm happy with the
+30:56 result, I'm going to automate that
+30:58 result into different styles and
+31:00 different textures and all that stuff.
+31:02 You know, the same with
+31:04 whenever I I I try something like game
+31:07 development or 3GS, I would create
+31:10 skills for like the textures, the
+31:12 weather effects, and so on and so forth.
+31:14 So, for example, you can see here you
+31:17 you experiment with these like you
+31:18 create the landscape, you create the
+31:20 structure,
+31:22 and then you go through this phase,
+31:24 okay, well, I created a beautiful um
+31:27 tower, which is again extremely
+31:30 different from the inspiration,
+31:33 and then I'm happy with the texture. You
+31:35 can see here, you know, as I zoom in,
+31:37 there's like a really nice stone
+31:39 textures here, and I use a bunch of
+31:42 skills that I created myself.
+31:44 The the rotation, the orbiting, so
+31:47 anything that
+31:49 you kind of want to remember and
+31:51 eventually reuse it, you want to
+31:54 tell your AI to turn that into skills.
+31:56 And
+31:58 the same with the you know, the style,
+32:00 the weather effect, uh
+32:02 the time of the day the these are some
+32:04 ideas that you can add to your
+32:06 uh 3D website.
+32:08 And
+32:10 then
+32:11 you know, you you might want to look
+32:12 into some of these. So, for example,
+32:14 some some of my favorite ones is to be
+32:16 able to turn something into a super
+32:19 prompt. So, what is a super prompt? It's
+32:21 basically, let's say you turn a video or
+32:23 you turn your L into a super prompt. The
+32:25 super prompt is going to describe the
+32:27 entire website. And because it's a
+32:29 description, then you can ask the AI to
+32:31 change the brand and do that from the
+32:33 start instead of getting the the outcome
+32:36 first and then molding it the outcome,
+32:38 which is typically a little bit further
+32:41 down the line.
+32:42 But, you know, it's also very good idea
+32:44 to
+32:45 to do that from the start. So, super
+32:47 prompt is definitely the right way to do
+32:49 it.
+32:50 And
+32:51 uh you know, having skills for capturing
+32:54 better. But, nowadays, you don't really
+32:55 need anymore. A lot of these skills
+32:59 are used when the harness was not as
+33:02 mature as today, which is why I'm saying
+33:05 if you're using a harness and you just
+33:08 give the URL, and the URL holds all of
+33:10 this important information, such as a
+33:11 video, such as how it was made, such as
+33:14 the source code, then you have
+33:16 everything. And from that prompt, you
+33:18 can basically say, "Okay, I want this,
+33:21 but in the Western style. I want this,
+33:24 but I want a knight in a castle." So,
+33:29 that's how you're supposed to use your
+33:30 imagination instead of going directly
+33:33 with just the exact replication, you can
+33:36 turn one theme into another. And so, I
+33:41 have a bunch of skills for those things.
+33:42 It's really useful,
+33:44 but obviously, it's good to get directly
+33:47 to the source code of that project,
+33:49 which is already open source, which
+33:51 means that you can use it, and you don't
+33:54 have to worry about being too too
+33:56 similar. So, the other thing is, if you
+33:59 want to add a like a bunch of skills, I
+34:01 recommend this website skills.sh, which
+34:03 is really good for finding the skills,
+34:06 such as grill me or front-end design. I
+34:09 would say
+34:11 these are more deeper down the line,
+34:13 right? So, for example, grill me is
+34:15 something that, let's say you have an
+34:17 idea for an app, and you want to sort of
+34:20 the AI to walk you through, and also
+34:22 give you really important cutthroat
+34:25 feedback on the idea,
+34:28 then you get to uh, a really good
+34:31 outcome. The front-end design, this used
+34:33 to be amazing, but nowadays, not really
+34:35 that much more necessary. The technique
+34:37 that I'm showing you is going to be far,
+34:39 far more efficient. And, uh, again, like
+34:43 agent browser, these things that usually
+34:45 the harness, such as cloud code, is able
+34:48 to do that for you without any skill
+34:50 because they're, you know, it's a job of
+34:53 the harness to do all of these things
+34:54 really, really well. But that being
+34:56 said, a lot of the skills that I use is,
+34:58 for example, of write like mang, which
+35:00 is really important because then I don't
+35:02 want the writing to sound too much like
+35:05 AI, or, you know, no
+35:09 no AI slop. So, some of the skills is
+35:11 kind of like removing the parts that it
+35:13 thinks that it looks like AI slop, or it
+35:15 writes like AI slop. So, those are
+35:17 really good skill. So,
+35:19 AI slop, for example.
+35:22 And, uh,
+35:23 you know, no AI slop, or kill AI slop.
+35:26 Those are good for removing, uh, which
+35:29 in design went to a lot of that. And,
+35:32 uh,
+35:33 you know, in coding as well. So, really
+35:35 good skills to have for your arsenal.
+35:38 All right, after 40 minutes, we're
+35:40 finally somewhere with this. And, it,
+35:42 you know, it's pretty cool. Again, use
+35:44 this as more like, uh,
+35:47 a study, right? Like, so often time we
+35:49 download a template.
+35:50 Think of it this way. I'm not going to
+35:52 use this design, of course. I'm just
+35:53 using it for studying.
+35:55 Uh, but you can see how amazingly
+35:58 accurate it is. Right? So, if you look
+36:00 at inspiration, it looks like this.
+36:03 But look at how well it was able to
+36:05 replicate it, okay?
+36:07 And now the question that you have, and,
+36:10 you know, this is what I'm seeing a lot
+36:11 with design, like cloud design kind of
+36:13 introduced this, is that it gives you
+36:15 these options to prototype the design.
+36:17 So, you can see here, I can sort of like
+36:19 customize the style right away, and the
+36:23 words, and the content. This is what
+36:27 you're supposed to do when you're in the
+36:30 creation stage.
+36:32 You should never, ever start and just be
+36:35 happy with the reference. You should
+36:37 always experiment with the layout and
+36:39 you can also ask the AI to sort of
+36:42 you know, ask it to prototype the design
+36:46 and ask it to give you options to play
+36:49 with the typography, with the layout,
+36:51 with the colors, with the text and the
+36:55 styling, right? The border and all of
+36:57 these things. And so,
+37:00 do that. And so, once you're happy with
+37:02 it, you're going to tell your AI, "Okay,
+37:04 I'm happy with this this one."
+37:06 And, you know, do this
+37:09 make these changes permanently and then
+37:12 go with that way moving forward.
+37:14 And the other thing to do is really
+37:16 important, which is to change the
+37:18 images. So, you're going to be using
+37:21 in in Codex, I already have the image
+37:22 image generation embedded, but in Cloud
+37:24 Coding you're going to need to use
+37:25 something like Cloud like Hexfield and
+37:28 you're going to say, "Okay, generate new
+37:30 images in a new theme." So, for example,
+37:33 this is I don't know I'm not even sure
+37:36 what is the theme of this one, but you
+37:38 know, you can say, "Okay, I want a
+37:40 restaurant, but this kind of layout
+37:43 style, I want this
+37:45 rustic or, you know, kind of molded to
+37:48 be different. Uh you want the images and
+37:51 eventually you want to get into the
+37:52 video. So,
+37:53 uh if you don't want to get into 3D, not
+37:56 every concept works with 3D, but in this
+37:58 case you can just say, "Okay, I want to
+37:59 animate. I want to turn this into a
+38:01 video." Usually it's good for the hero
+38:04 and so, fairly inexpensive, you can use
+38:06 the numerous model uh for C ends 2.5 and
+38:09 that's just going to be amazing. And
+38:11 then you can experiment with light mode
+38:13 and dark mode, you can experiment with
+38:15 textures and
+38:17 you know, go to a bunch of different
+38:19 websites, such as
+38:22 um you know, Canvas UI and then you add
+38:24 these effects so for example
+38:27 as I mentioned before you can go to
+38:29 something like canvas UI
+38:33 and then you're going to go here and
+38:34 you're going to copy the prompt
+38:37 and you're going to bring that prompt
+38:40 into
+38:41 the input you're going to paste that and
+38:43 it's going to it's going to apply
+38:45 exactly this flame effect so have fun
+38:49 with it make sure to get the results the
+38:53 resources
+38:54 and the the workflow and once you're
+38:58 happy with the workflow whether it's
+39:00 just a a small scale or a small element
+39:02 or small components or the entire
+39:04 landing page turn those things into
+39:07 skills
+39:08 you know like make something yours and
+39:11 very different recreate to new themes
+39:16 open source it share with the world and
+39:18 I would love to see
+39:20 what you create in the comments right
+39:23 like
+39:23 with this simple prompt right here and
+39:26 maybe just add something right like
+39:28 saying okay I want this for a restaurant
+39:30 or I want this for a game or I want this
+39:32 for
+39:33 you know like a Japanese theme
+39:36 and then you know you can see it's still
+39:38 not finished right 40 44 minutes still
+39:42 not finished it's working really really
+39:44 hard just because it's Opus 5 and it can
+39:47 run for hours and hours and but at the
+39:50 same time you're going to get the best
+39:52 most amazing results such as
+39:55 you know such as this where everything
+39:58 is you know all the entire 3D is in code
+40:01 so it's like less than 1 meg
+40:04 so this is
+40:05 this is incredible and yeah have fun
+40:08 with it and I'll see you in the next
+40:10 video

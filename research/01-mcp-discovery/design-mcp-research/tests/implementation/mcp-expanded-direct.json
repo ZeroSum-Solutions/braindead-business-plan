@@ -1,0 +1,26 @@
+{
+  "mcpServers": {
+    "library": {
+      "type": "http",
+      "url": "http://127.0.0.1:14465/design/mcp"
+    },
+    "refero": {
+      "type": "http",
+      "url": "http://127.0.0.1:14465/refero/mcp"
+    },
+    "motion": {
+      "type": "http",
+      "url": "http://127.0.0.1:14465/motion/mcp"
+    },
+    "docs": {
+      "type": "http",
+      "url": "http://127.0.0.1:14465/docs/mcp"
+    },
+    "memory": {
+      "command": "/usr/bin/python3",
+      "args": [
+        "/Users/zero-suminc./projects/services/executor-pilot/execution/source_bridge.py"
+      ]
+    }
+  }
+}

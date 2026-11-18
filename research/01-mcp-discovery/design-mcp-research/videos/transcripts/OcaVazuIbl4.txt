@@ -1,0 +1,200 @@
+00:00 These two websites came from the same
+00:02 basic prompt in Codex. I asked it to
+00:05 build a website for an architecture
+00:07 studio,
+00:08 and this was the first version.
+00:11 I mean, it works, but it has the all the
+00:14 usual signs of an AI-generated website,
+00:16 as you can see. A centered heading,
+00:18 three cards in a row, rounded boxes
+00:20 everywhere, and the same font that you
+00:23 see like on every AI website.
+00:26 Then I built it again using the five
+00:28 Codex skills I actually would use for
+00:31 web designing, and this was the result.
+00:34 See, now we have a full-screen hero
+00:36 section, much better typography,
+00:39 project images like in different sizes,
+00:42 and small movements as I scroll.
+00:45 And now it actually feels like a website
+00:47 for an architecture studio. What do you
+00:49 think?
+00:51 And I didn't have to write like a
+00:52 massive prompt or anything to get this.
+00:55 Um each skill gave Codex a very
+00:58 different set of design instructions,
+01:00 but they came at the right point in the
+01:02 project. I'll show you what all five do,
+01:06 and how I used them to take the first
+01:08 version into the WordPress. Okay. And of
+01:12 course, as always, I'll leave the skill
+01:14 links, the every prompt, the final code,
+01:16 and the WordPress theme in the
+01:18 description below. Okay, let's start.
+01:21 Um I've already installed the skills
+01:24 we'll use, so let's go back to our first
+01:27 website.
+01:28 The first skill is front-end design.
+01:32 It originally came from Anthropic, but
+01:36 Codex supports the same open skill
+01:38 format, so I installed it here.
+01:40 I normally use it when Codex is creating
+01:43 the first proper version of a website.
+01:45 It tells Codex to avoid generic fonts,
+01:49 purple gradients, emojis used as icons,
+01:52 and repeating the same card layout
+01:54 layout across the page.
+01:56 Now, I'm going to select the skill and
+01:59 use the same simple prompt, which is
+02:02 build a polished responsive website for
+02:05 an architecture studio called Limia.
+02:08 Include a full-screen hero section,
+02:11 selected projects, an about section,
+02:14 services, and a contact section. Use
+02:17 React and Tailwind. And this is what it
+02:21 created.
+02:22 The change is obvious.
+02:24 It chose a stronger type pairing, used
+02:27 the building photography throughout the
+02:28 layout, and gave the sections far more
+02:31 variety. And obviously, I liked this
+02:34 direction, but the main heading is
+02:37 slightly a little too large, and the
+02:40 page still feels a little too loud in a
+02:42 few places. So, this is where I use the
+02:45 second skill.
+02:46 Impeccable is probably the skill I would
+02:49 use most once a website already exists.
+02:53 It has focused commands for typography,
+02:56 layout, color, animation, accessibility,
+02:59 and general polishing.
+03:01 You can make a bland website look a lot
+03:03 bolder, tone down a loud tone, and add
+03:07 motion without rebuilding everything
+03:09 else. And for this page, I selected
+03:11 Impeccable
+03:12 >> [music]
+03:12 >> and asked it to make the design slightly
+03:15 quieter.
+03:16 Now, Codex found the oversized heading,
+03:20 repeated heavy font weights, and too
+03:23 many areas competing for attention. Then
+03:25 it corrected those parts while keeping
+03:28 the design that we liked.
+03:30 Now, I also used its animation command.
+03:33 It added a slow image reveal in the hero
+03:36 section, slight movement on the project
+03:38 images, and a simple text reveal in the
+03:41 about section.
+03:43 This already feels a lot more controlled
+03:45 in my opinion,
+03:46 but now the third skill is UI UX Pro
+03:50 Max.
+03:51 So, this one has a searchable library of
+03:54 interface styles, color palettes, font
+03:56 pairings, and the UX rules.
+03:59 So, I use it when a section feels weak,
+04:01 and I want Codex to consider a few
+04:04 stronger directions. Now, the project
+04:06 section here is a good example. The
+04:09 layout works, but every project has
+04:11 roughly the same weight. So, I asked it
+04:14 to create a more editorial project
+04:16 gallery. So, keep the black, stone, and
+04:20 warm red colors, and make a noticeable
+04:22 change to the layout.
+04:25 And that's pretty much it. I mean, that
+04:27 last instruction matters. If you only
+04:29 say improve it, the result can be like
+04:32 so subtle that you barely notice it. So,
+04:34 Codex made the first project larger,
+04:37 staggered the next two images, and moved
+04:39 the details beside the photography. The
+04:42 section now has a much clearer place for
+04:45 your eye to start. And the fourth skill
+04:47 comes from Vercel. And it is called web
+04:51 design guidelines.
+04:53 Let's dive deeper.
+04:55 I use this
+04:57 uh near the end because it reviews the
+04:59 small decisions that are easy to miss,
+05:01 like keyboard navigation, focus states,
+05:04 mobile tap targets, uh semantic HTML,
+05:07 image sizes, and reduced motion support.
+05:10 I asked it to review the complete
+05:12 website and fix the high-priority
+05:15 issues.
+05:16 It found that the mobile menu could not
+05:18 be opened with a keyboard.
+05:21 Two buttons had a weak focus states, and
+05:24 the image reveal ignored the reduced
+05:26 motion setting.
+05:27 Now, these fixes barely change the
+05:30 screenshot, but they make a huge
+05:32 difference to the people who are
+05:34 actually using the website.
+05:37 And which we want.
+05:39 The fifth skill is the one I created for
+05:41 my own workflow.
+05:43 I used Codex's built-in skill creator,
+05:47 and I gave it the rules, I repeat,
+05:49 across projects. So, understand the
+05:51 business before choosing a style, use no
+05:54 more than two fonts, give every section
+05:57 one clear focal point, avoid generic AI
+06:00 patterns, and keep motion simple on
+06:03 mobile.
+06:04 I also added my WordPress rules. The
+06:07 approved font the approved front end
+06:10 must become an installable block theme.
+06:13 Everything must remain editable in
+06:15 Gutenberg, and the layout should survive
+06:18 normal content changes.
+06:21 Now, to create your own version, select
+06:23 skill creator and describe what it
+06:25 should do.
+06:26 Give it, I would say, two or three
+06:28 website you genuinely like, the patterns
+06:31 you want to avoid, and the way you
+06:32 normally build for WordPress.
+06:36 Now, I can select my WordPress web
+06:38 designer skill and ask it to preserve
+06:40 this approved linear design, convert it
+06:43 into a WordPress block theme, and
+06:46 package it as a zip file,
+06:48 which is convenient.
+06:50 Once the theme was ready, I opened
+06:52 WordPress. I went to appearance from the
+06:55 left sidebar. I clicked on themes,
+06:59 clicked add new, and I uploaded the zip
+07:02 file.
+07:03 Now, here is the same website running
+07:05 inside WordPress. I can open the page in
+07:08 Gutenberg.
+07:09 I can change the main heading,
+07:11 replace the project image, update the
+07:14 button text, and save it.
+07:17 Now, when I open the live page again,
+07:20 the edits are here, and all of the
+07:22 layouts and animations still work, which
+07:24 is perfect.
+07:26 Now, each skill has a different job, as
+07:28 you can see. The front end design
+07:30 creates the first direction, Impeccable
+07:33 corrects specific problems, UI UX Pro
+07:36 Max gives me stronger options,
+07:39 web design guidelines checks the
+07:41 finished experience, and my custom skill
+07:43 carries the approved design into
+07:45 WordPress.
+07:47 And of course, I will leave all the five
+07:49 skills, the prompts I used, the complete
+07:52 project, and the WordPress theme in the
+07:54 description below.
+07:56 So, I would love for you to try them on
+07:58 one of your existing designs first
+08:00 because the before and after is much
+08:02 easier to judge when the content stays
+08:05 the same.
+08:06 So, yeah, that's about it and I will see
+08:08 you in the next video.

@@ -1,0 +1,546 @@
+00:00 These are the top seven GitHub repos to
+00:02 10x your Claude. You're going to get a
+00:04 repo that will turn Claude into a senior
+00:06 engineer, a free Javel alternative that
+00:08 is seven times faster, better design,
+00:10 and even free voice cloning. And if
+00:12 you're new, I'm Jack. I built a somewhat
+00:14 elastic startup with like a gazillion
+00:16 customers. Now I'm building my own AI
+00:18 startup, and on this channel I share the
+00:19 stuff that actually works. So, if you
+00:22 haven't already, grab that beautiful
+00:23 coffee, and let's dive straight in. So,
+00:25 these are the top seven GitHub repos
+00:27 that are going to 10x and take us to a
+00:29 completely new level. They have almost
+00:31 400,000 stars, and we're going to begin
+00:33 now with basically number one, which is
+00:35 going to be Voice Studio.
+00:37 Now, this one is incredible.
+00:38 Essentially, it is a free app that
+00:41 copies your voice and can speak any
+00:43 language that you want to. It's a
+00:45 completely free alternative to 11 Labs.
+00:48 Now, this can help cut down any costs
+00:49 that you've got and keep your own voice.
+00:51 To use it, you can head over to this
+00:52 GitHub link. I'll put a link down below
+00:54 for all the stuff, so you can go ahead
+00:55 and grab it. And you're just going to
+00:56 copy this URL, then come up to Claude,
+00:58 provide that repo, and say, "Hey there,
+01:00 I would like to install this GitHub
+01:01 repo. Please go ahead and support me
+01:03 with that." Little side note, never
+01:05 download any GitHub repo without reading
+01:07 it yourself first and sharing it with
+01:08 Claude or CodeX to make sure that it's
+01:10 completely secure. Then, you'll see an
+01:12 app like this, and you simply drag it
+01:13 over into applications. Once you open
+01:15 the app, you'll see the system check,
+01:16 click all good to continue. Then guys,
+01:18 you can move to the left-hand side to
+01:19 clone on voice and just click on record
+01:21 like so, and then record something like
+01:23 a clear message. And so, you give it an
+01:24 example transcription. "Hey there, my
+01:26 name is Jack. This is an example of
+01:28 Claude." Just like that. So, we give it
+01:29 a profile name, Claude's one, Jack
+01:31 Roberts voice. Then, let's use Claude X
+01:33 to give it a prompt. "Hey there, could
+01:35 you explain to me what is the best way
+01:37 to use Claude?" And then we just send
+01:38 this one off, and then after a couple of
+01:39 seconds, you get a take. "Hey there,
+01:41 could you explain to me what is the best
+01:43 way to use Claude?" And so, now you can
+01:45 literally clone your voice completely
+01:46 free, and they've got some other cool
+01:47 little features in here like dubbing,
+01:49 and they've got some other things you
+01:50 can play around with, making it pretty
+01:51 nifty tool that you can run completely
+01:53 for free. They're open source. And on
+01:55 the bottom left of the screen, guys, you
+01:56 can see the exact text-to-speech model
+01:57 that you're using here. Now, this isn't
+01:59 going to be good as the best ones like
+02:01 you get on Fish Audio, but this one is
+02:02 completely free and open source to get
+02:04 started. You can also go ahead and
+02:05 translate it into different languages
+02:07 and just run this all locally on your
+02:08 computer. Which brings us nicely onto
+02:10 level two, which effectively is
+02:12 HyperFrames. Now, this effectively is
+02:14 going to give you video that you can use
+02:16 very easily with Claude, but most people
+02:18 don't use this correctly. Now,
+02:20 HyperFrames is a tool that turns a web
+02:22 page into a real video and I'm covering
+02:26 it because it just got better. I'll show
+02:28 you exactly what I mean. Now, to use it,
+02:29 you're going to head over to this repo
+02:31 right here. We can actually go ahead and
+02:32 grab HyperFrames. And what's really cool
+02:34 is I can even control this anywhere. For
+02:35 example, I even asked Claude, "Could you
+02:37 go ahead and create for me a short video
+02:39 explaining the Matt Pocock skills,
+02:41 please?" Now, I even built a skill into
+02:43 Claude that does this for me, which is
+02:45 really cool. So, I I call it video
+02:46 maker, and it uses actually um this new
+02:49 HyperFrames to go ahead and do that. And
+02:51 look, now it's gone ahead and created
+02:52 that for me in the background. And then
+02:54 I can just be like, "Hey there, Claude,
+02:55 could you open up the Matt Pocock video,
+02:58 please?" And then, guys, I got this
+02:59 video here. So, let's have a look at
+03:00 this. Matt Pocock at the top, 27 skills
+03:02 the man called asked before it builds,
+03:04 and even got the Claude logo. Now, this
+03:06 is really important because this is in
+03:08 my exact brand guideline styles, and
+03:10 I've also got here on HyperFrames that I
+03:12 can come and edit if I want to. And for
+03:13 example, you'll see this on my
+03:14 community, right, that this is the style
+03:16 that I have and I do all my designs in,
+03:18 and it's also here exactly on YouTube.
+03:20 And with HyperFrames and Claude, I was
+03:22 able to just say, "Hey, here's my brand
+03:23 style. Go ahead and make me consistent
+03:25 videos with it." And then HyperFrames,
+03:27 if you want to, you can come down here
+03:29 and actually edit it. And this even
+03:30 grabbed for me, guys, specifically the
+03:32 fonts that I use as well. The value that
+03:34 HyperFrames adds is really just an
+03:36 interface to do manual edits if you want
+03:38 to. The more information that you give
+03:40 it, the better. I often say, "Go and
+03:42 grab for me logos and go and use these
+03:44 particular fonts," and it will go ahead
+03:45 and do that for you. Here's another
+03:46 example. When I said, "Go and build me
+03:47 seven free GitHub repos," and it
+03:49 generated this one for me. Likewise, you
+03:50 can do slightly more complicated ones
+03:52 like this if you like. Now, these tools
+03:53 are about how you can 10x your code, but
+03:55 the next bonus skill is actually how you
+03:57 can supercharge the productivity of your
+04:00 team. And it is an AI employee called
+04:02 Victor that actually lives inside your
+04:04 Slack and is the sponsor of today's
+04:07 video. And when they agreed to sponsor
+04:08 this video, I was stoked because this
+04:10 genuinely makes things way simpler and
+04:12 will improve your productivity. Let me
+04:14 show you exactly what I mean. The idea
+04:15 is that Victor joins your Slack channel.
+04:17 He connects to everything and then can
+04:19 take actions on your behalf and save you
+04:21 an incredible amount of time. And you
+04:22 can get started completely for free. In
+04:24 fact, you even get $100 of credits. I'll
+04:25 put a link down below so you can go
+04:27 ahead and grab that. And honestly,
+04:28 you'll have so much fun with this. And
+04:29 you can continue here with the Slack.
+04:31 And once you've connected your Slack,
+04:32 you'll see it right here. Just simply
+04:33 click on this guy like so. Then it will
+04:35 find your Slack and you can connect it
+04:37 in one button. Now, the best way to
+04:38 think about Victor is literally like an
+04:40 employee in your Slack channel. You can
+04:42 tag him to ask him questions. He can do
+04:44 things for you. And any data that sits
+04:45 there, he can basically use to make you
+04:47 more productive. And so here, you can
+04:49 just configure permissions. And I'll
+04:50 show what it looks like in real life in
+04:51 a second. But first of all, I can decide
+04:53 which channels I want Victor to be part
+04:55 of and which ones I don't. And then
+04:56 what's really cool is it will
+04:57 automatically identify any of the tools
+05:00 that are currently connected inside your
+05:01 workspace. And so you can actually go
+05:03 ahead and help with productivity across
+05:05 those. Now, this is particularly useful
+05:06 because if I'm working on a Trello board
+05:08 for example with my team to manage some
+05:09 products, it basically Victor can go and
+05:11 grab that and make that easier. Then
+05:12 instantly, Victor does appear and you
+05:14 can ask him to do anything like make
+05:15 your daily brief. I like to always ask
+05:17 him this really simple question. Click
+05:18 on reply and say, "Hey there, Victor.
+05:20 Give me a short, crisp, short overview
+05:22 of all the stuff that you can help me
+05:23 with." And he's giving me the googly
+05:24 eyes. And what's really incredible about
+05:25 this, guys, when you ask that question,
+05:27 it will actually come and give you
+05:28 dynamic suggestions based on what's in
+05:30 your Slack. For example, this will say,
+05:31 "Hey, I can scan code, chat with you,
+05:33 anti-gravity for ideas. I can look at
+05:36 helping you with your community, looking
+05:37 at churn signals, building onboarding
+05:38 flows, whatever the thing is." So for
+05:40 example, I can come down here, message
+05:41 Victor and say, "Hey Victor, I
+05:43 completely forgot. Could you do me a
+05:44 favor? Could you send Lanie a message in
+05:46 the community section just welcoming her
+05:49 and giving her a beautiful onboarding,
+05:50 please. And then Victor has contacted
+05:52 all the apps that we use and is
+05:53 essentially like your another AI
+05:55 employee that just lives in your Slack
+05:56 channel. And just like that, Victor's
+05:58 gone ahead and done that. It said who we
+05:59 are, where things happen, what to know,
+06:01 uh who Victor is, and what the next
+06:03 steps are. And of course, it just gets
+06:05 better the more that you So, if you have
+06:06 a small team that runs in Slack, this is
+06:08 perfect for it. Uh you can start
+06:09 completely free, get $100 of credits.
+06:12 I'll put a link down below. I think it's
+06:13 Jack Roberts 100, it'll be marked down
+06:14 below in the comments if you want to go
+06:15 ahead and check this one out. And this
+06:17 takes us very nicely onto level three,
+06:19 which is Matt Pocock skills. Now,
+06:21 there's been an update to it this month
+06:22 as well, and essentially what they are
+06:24 are 27 skills that make Claude work like
+06:27 a senior engineer. To access it, you're
+06:29 just going to hit this link right here,
+06:30 which will be down below for you in the
+06:32 description. Come ahead and copy the
+06:33 URL. Then basically say, "Hey there, I'd
+06:35 like to go ahead and add these skills to
+06:37 Claude, please." And once you've done
+06:39 that, guys, just go ahead and drop in
+06:40 the GitHub repo. Now, the reason why
+06:41 this is so important to 10x a Claude is
+06:43 because it gives you fewer wrong
+06:45 guesses. With Grill Me, Claude asks
+06:47 around 20 questions first. Without it,
+06:49 it may guess and just guess your
+06:51 assumptions incorrectly. So, your builds
+06:53 actually get better and reflect more
+06:55 accurately the stuff that you actually
+06:57 want. Um yeah, plain text cuz there's
+06:58 nothing to run the skills off, literally
+07:00 just files it runs through straight
+07:01 away. And it is currently the most
+07:02 starred skill pack on GitHub right now.
+07:05 And effectively, they're really great.
+07:06 So, you have all these awesome ones
+07:07 here, and I'll put a link down below for
+07:09 this resource so you can go ahead and
+07:10 grab it. Grill Me is a really awesome
+07:12 one, so you can just copy this prompt
+07:14 and add it to Claude. Then guys, once
+07:15 you've done that, come up to Claude,
+07:16 type in {slash} grill like so, and then
+07:18 give it a question. "Hey there, I'm
+07:20 starting a new business in the AI space.
+07:22 I'd love you to help me think of what
+07:23 the best strategy would be to come up
+07:25 with a great business idea." Whatever
+07:27 your question happens to be, send that
+07:29 one off, and then it will use the Grill
+07:31 Me skill to really make sure that you're
+07:33 asking all of the right questions, and
+07:35 therefore that your output becomes
+07:36 significantly better. And then there's
+07:38 loads of other skills that come
+07:39 alongside with this. Grill with Docs
+07:41 helps you actually manage things
+07:43 specifications. It helps you things
+07:44 implementation, prototypes, diagnostics.
+07:47 They're a really great beautiful set of
+07:48 skills for many different things. What I
+07:51 really like here is the handoff, which
+07:53 writes a short note, so the fresh chat
+07:55 can pick up exactly where that one
+07:57 stopped. It's really handy if you're
+07:58 going from one computer to another, or
+08:01 you want to take it from Claude to Codex
+08:03 or something like that. And as you can
+08:04 see, we can come back now. It's asked a
+08:06 few questions like, why this business?
+08:08 Uh do you use your audience? How much of
+08:10 your time, money and time limit? All the
+08:11 great questions to help us get far
+08:13 ahead. And if this all sounds like I'm
+08:14 speaking Spanish, I'm going to put a
+08:15 link down below for my full Claude Code
+08:17 course, which I update every single
+08:20 month. It has stuff I've never shared on
+08:21 YouTube. You'll learn how to go from
+08:22 complete beginner to power systems,
+08:25 memory systems, Hermes agents, building
+08:27 anything design systems, and you'll even
+08:29 learn how to do stuff like this. Hey
+08:30 Glado, open up my agentic operating
+08:33 system. Now, you even get access to the
+08:35 immediate agentic operating system that
+08:36 has, again, all of my individual
+08:38 systems, shows your dynamic usage in
+08:40 Claude and Codex, manage everything. You
+08:42 even get all the beautiful memory
+08:44 systems, and in this you can ask it a
+08:45 Brazilian different questions, add
+08:47 memories, check with everything. I'll
+08:48 put a link down below if you want to use
+08:50 that and get light years ahead of
+08:52 everybody else. And it does take us
+08:53 nicely, guys, now onto level four, which
+08:55 effectively is a really cool free repo.
+08:58 It's a free AI called Layer that
+09:00 basically sorts text into choices on
+09:02 your own computer. This is a free and
+09:04 open-source version of Jev, if you've
+09:07 been hearing about that. It's very, very
+09:09 cool. What it effectively is is a
+09:11 classification model that runs on your
+09:13 laptop completely free. And there's a
+09:16 couple things about it. So, you could
+09:17 use it to do things like sort your
+09:18 inbox, tickets, or comments. Um it is
+09:21 completely free to use, so there's no
+09:22 bill, and it's kind of a free
+09:23 alternative to the viral Jev model. So,
+09:26 here's an example of it sorting 50
+09:28 different YouTube comments in one go,
+09:29 deciding whether or not something is
+09:31 spam, does it need a reply or not, and
+09:33 exactly what that comment is. And so, if
+09:35 example here, you can see, is it a
+09:36 question? Is it a complaint, or does it
+09:38 need a reply? It's really good at doing
+09:39 things like that. One example I really
+09:41 like, especially if you're running an
+09:42 agentic operating system. So, see,
+09:44 currently I was using Jev here, which
+09:45 I'm paying for. Granted, it is very
+09:47 cheap, but you could use this free
+09:48 open-source alternative here. To give
+09:50 you an example of what that looks like,
+09:51 let's say you get loads of different
+09:53 emails, right? It can go through and
+09:54 quickly identify how they all fit into
+09:56 different categories. I could do that
+09:58 with YouTube comments. It's really good
+10:00 at sorting things very, very, very
+10:02 quickly, and it'll give you a couple of
+10:03 outputs. It'll either say, for example,
+10:05 yes or no. It can give you a range, so a
+10:08 percentage indicator, like I think this
+10:10 is 88% spam, and it really helps with
+10:13 lightning-fast decision-making. And for
+10:14 example, this is Layer doing the same
+10:16 thing, basically filtering all these
+10:18 emails by different categories, and it
+10:19 does the exact same thing with that
+10:21 hyper-fast sorting. But the one caveat
+10:23 with Layer is that out of the box, it is
+10:25 not as good as Jev. And because Jev is
+10:27 so cheap, if you don't do any training,
+10:30 you're better off just using Jev. But
+10:32 the thing is, if you are cold training
+10:33 it, and you train it basically by
+10:35 showing it what the correct examples
+10:37 are, over time, it gets way better. So,
+10:39 for example, speed for one answer, Layer
+10:42 is 26 milliseconds because it's running
+10:44 on your map, meaning it's so much
+10:46 quicker. The cost is free, even though
+10:48 Jev is probably very low cost, Layer is
+10:51 so, so cheap. I mean, it's literally $0,
+10:52 it's just running on your computer.
+10:54 Right out of the box, its accuracy is
+10:56 36% compared to 73% of Jev. But after
+10:59 you train it on your own examples, um
+11:00 that can actually beat the performance
+11:02 of Jev once you go through and do that
+11:04 process. And if you ever confused, their
+11:06 repo has all the instructions to do it.
+11:07 So, all you do is come down here, then
+11:09 head over to the cloud, paste in the
+11:10 repo, and say, "Hey there, I would like
+11:12 to use Layer and train it on my own
+11:14 examples so I can improve its accuracy.
+11:17 Please use this repo to help me
+11:18 understand exactly how to do that, and
+11:20 the best way to improve its
+11:21 performance." Then, I want to compare it
+11:23 against Jev to make sure that it is
+11:25 beating the benchmarks. But that takes
+11:27 us very nicely onto a completely
+11:28 different level, which essentially is
+11:30 level five, which is shaders to make any
+11:32 site look expensive. So, you get 200
+11:35 free moving backgrounds for any website.
+11:38 Something that you can drop in at a
+11:39 different part of that website just to
+11:41 give it a completely new and premium
+11:43 feel. And just to show you exactly what
+11:45 that looks like, guys, if you can take a
+11:46 look at this video here, I was really
+11:48 impressed with the instant glow up this
+11:51 does. You can see this was just one
+11:53 shot. Look how beautiful that is. It's
+11:54 got that blue and that orange galaxy. It
+11:56 doesn't have that cringey AI slop filter
+11:59 that a lot of them do. You hover over
+12:01 it, it looks really beautiful, and it
+12:02 just goes so many different styles. Now,
+12:04 to use it, guys, just come over to this
+12:05 GitHub repo, and as you can see down
+12:07 here, it's actually shown a load of the
+12:09 different ways in which you can actually
+12:10 go ahead and use shaders with all the
+12:11 instructions that you need. And that
+12:13 takes us nicely onto level six, which is
+12:15 reverse engineer anything. Now, I
+12:17 covered this a couple of days ago, but I
+12:18 have to talk about it again simply
+12:20 because it's gotten another huge
+12:22 upgrade. It is even faster than before.
+12:25 It is really powerful. Now, let me
+12:26 explain a couple of things. I'm going to
+12:27 show you this in example here that
+12:29 somebody reverse engineered their own
+12:31 TV. Basically, volume remote control,
+12:34 screens, you can see it. Now, the idea
+12:36 with this is that Rewil actually take a
+12:37 look and understand what is the code
+12:40 behind the actual app, and allows you to
+12:41 reverse engineer essentially anything
+12:44 you want to. You can do this with apps,
+12:46 you can pretty much pick a SAS, point it
+12:48 towards Rewil, and it works magic. This
+12:50 is a live example. This one did with
+12:51 their own TV. This is an example right
+12:53 here that someone used on editing
+12:54 software for CapCut, and it's remarkably
+12:58 capable. I mean, this is a really
+13:00 profound and powerful repo and strategy
+13:02 to use the reverse engineer anything
+13:04 system. Now, you can reverse engineer
+13:06 anything not necessarily having to use
+13:08 this GitHub repo, but if you want to use
+13:10 this system to understand the code and
+13:12 do it that way, Rewil is a good example.
+13:14 You can also use code to extract
+13:15 basically the reverse engineering
+13:17 principles. I'll put a link down below
+13:19 for that Notion as well if you don't
+13:20 want to go ahead and download it. But
+13:22 effectively, this allows you to reverse
+13:24 engineer any software, and it's
+13:25 definitely so game-changing in terms of
+13:28 what AI is capable to do that I had to
+13:30 include it in this lineup as well. To
+13:31 grab it, literally comes with this link.
+13:33 As you can see, it's got almost 240,000
+13:35 stars, and you can actually copy the
+13:36 URL, head back up at the cloud, and just
+13:38 point it to any software. Namely, paste
+13:40 in your URL and say, "Hey there, I'd
+13:42 like to go ahead and reverse engineer
+13:44 how this app works. Help me understand
+13:46 XYZ. I want it to look beautiful, do it
+13:49 in this color palette, and make sure it
+13:51 can accomplish the following outcomes."
+13:53 And then you just describe exactly the
+13:54 stuff that is that you want. And that
+13:55 takes us nicely onto number seven, which
+13:57 is the ability to create a beautiful
+13:58 clean diagram with one sentence. Idea
+14:01 being, type one sentence get a diagram
+14:03 that looks actually designed. Now, check
+14:05 this out. This is AI agent stack. What
+14:07 sits under prompt, interface, agent
+14:09 harness, skills, tools. And it just adds
+14:12 a really nice, beautiful graphical way
+14:15 to actually explain what's going on with
+14:17 any topic that you give it. Meaning that
+14:18 Claude can actually go ahead and draw
+14:20 for you diagrams, has 45 different
+14:22 types, flows, quadrants, timelines, org
+14:24 charts, even bar and line charts
+14:26 available. We care about this because
+14:28 essentially it can explain any idea in
+14:30 picture, which is really cool. The limit
+14:31 though is a little kind of hand on the
+14:33 model, and the same prompt can give you
+14:34 slightly different outputs. For example,
+14:36 this is a 3D floor plan that actually
+14:38 goes ahead and builds itself. So, you
+14:40 can imagine if you were maybe doing
+14:42 short-form content, long-form content,
+14:44 and you wanted something that really
+14:45 decent, you can go ahead and do that,
+14:46 play, pause it, do anything you like to.
+14:49 And it is a really interesting one.
+14:50 Like, here's another one. Like, "Hey,
+14:51 what a month where a month of compute
+14:53 realistically goes." And this is the
+14:55 worst that it will ever be. I think it's
+14:57 done a good job of hitting accuracy,
+15:00 whilst also making it quite interesting.
+15:01 And obviously, you can do various
+15:02 different things like equations. I
+15:04 actually played around with this idea
+15:05 and built something different. I
+15:06 actually built this for my community
+15:07 about, like, let's say you have a
+15:08 problem, like, I don't know. I don't
+15:10 know where to start. Here's where to
+15:11 start. I can't find something. Here's
+15:13 where you go. And I actually incorporate
+15:15 into this some of the whole Moses
+15:16 systems. Like, let's say for example,
+15:17 you have you're trying to buy a build a
+15:18 diagram. One of the coolest applications
+15:20 I think of AI is how do you build a
+15:23 flowchart? So, let's say for example,
+15:24 we've got offer all right. Let's say
+15:26 that everyone's saying about your offer,
+15:27 people say it's too expensive. Well, you
+15:29 can go through something like this. Does
+15:30 your offer answer what result, how
+15:32 likely, how fast, and how easy? If yes,
+15:35 cool. Do you show buyers a case study
+15:37 from a client like them? And if you
+15:38 don't have any specifics, you can come
+15:39 down here, check out more, and it runs
+15:41 you through specifically everything that
+15:43 you need to do. So, I think of building
+15:44 flowcharts with this is really, really
+15:46 handy. It can just help you take things
+15:48 to the next level. However, it does
+15:50 bring us on to a really question. And
+15:51 that's how do we actually use these
+15:53 incredible skills to move our business
+15:55 and personal lives forward? Well, I'll
+15:57 show you exactly how to do that within
+15:59 the Agentic operating system which we
+16:00 built together inside this video right
+16:03 here.

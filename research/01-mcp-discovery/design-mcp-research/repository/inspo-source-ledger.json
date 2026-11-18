@@ -1,0 +1,172 @@
+{
+  "repository": "https://github.com/Nutlope/inspo",
+  "default_branch": "main",
+  "commit": "022f80977c1e84d86284b17c928ab4b29f37f3ed",
+  "checked_at_utc": "2026-11-17T07:52:37.992837+00:00",
+  "method": "crawl4ai GitHub page first, then public GitHub metadata/tree/raw-source reads; no install or live MCP calls",
+  "software_license": "MIT",
+  "content_license_caveat": "README distinguishes software MIT license from third-party screenshot rights",
+  "tools_static_count": 15,
+  "tools_static_names": [
+    "search_screens",
+    "get_screen",
+    "get_design_system",
+    "find_similar",
+    "compare",
+    "find_by_color",
+    "find_examples_for_macrostructure",
+    "list_collections",
+    "get_filters",
+    "get_site_pages",
+    "find_components",
+    "get_collection",
+    "find_reference_components",
+    "recommend",
+    "get_reference_jsx"
+  ],
+  "runtime_discovery_performed": false,
+  "tests_run": false,
+  "future_watch_created": false,
+  "files": [
+    {
+      "path": "README.md",
+      "source_url": "https://raw.githubusercontent.com/Nutlope/inspo/022f80977c1e84d86284b17c928ab4b29f37f3ed/README.md",
+      "browse_url": "https://github.com/Nutlope/inspo/blob/022f80977c1e84d86284b17c928ab4b29f37f3ed/README.md",
+      "sha256": "ddd7500c6ac231919dfa014ba308db359716d9ec0d3fcd60654ed1e1750353c0",
+      "bytes": 3932,
+      "local_snapshot": "/Users/zero-suminc./Documents/Codex/2026-11-16/can-x20-2/work/inspo-review/README.md",
+      "retrieval": "GitHub raw at pinned commit",
+      "read_scope": "full",
+      "archived_file": "sources/ddd7500c6ac2-README.md"
+    },
+    {
+      "path": "LICENSE",
+      "source_url": "https://raw.githubusercontent.com/Nutlope/inspo/022f80977c1e84d86284b17c928ab4b29f37f3ed/LICENSE",
+      "browse_url": "https://github.com/Nutlope/inspo/blob/022f80977c1e84d86284b17c928ab4b29f37f3ed/LICENSE",
+      "sha256": "519b947b8086f3ccb2f660927415f191a94a02cd0eebf7d1c28dd03da1700d55",
+      "bytes": 1085,
+      "local_snapshot": "/Users/zero-suminc./Documents/Codex/2026-11-16/can-x20-2/work/inspo-review/LICENSE",
+      "retrieval": "GitHub raw at pinned commit",
+      "read_scope": "full",
+      "archived_file": "sources/519b947b8086-LICENSE"
+    },
+    {
+      "path": "apps/mcp/README.md",
+      "source_url": "https://raw.githubusercontent.com/Nutlope/inspo/022f80977c1e84d86284b17c928ab4b29f37f3ed/apps/mcp/README.md",
+      "browse_url": "https://github.com/Nutlope/inspo/blob/022f80977c1e84d86284b17c928ab4b29f37f3ed/apps/mcp/README.md",
+      "sha256": "421151d75fdce4d4b2548479ab49e2e8fdaad741039ca677bdaa58881650db01",
+      "bytes": 14868,
+      "local_snapshot": "/Users/zero-suminc./Documents/Codex/2026-11-16/can-x20-2/work/inspo-review/apps/mcp/README.md",
+      "retrieval": "GitHub raw at pinned commit",
+      "read_scope": "full",
+      "archived_file": "sources/421151d75fdc-README.md"
+    },
+    {
+      "path": "apps/mcp/src/tools.ts",
+      "source_url": "https://raw.githubusercontent.com/Nutlope/inspo/022f80977c1e84d86284b17c928ab4b29f37f3ed/apps/mcp/src/tools.ts",
+      "browse_url": "https://github.com/Nutlope/inspo/blob/022f80977c1e84d86284b17c928ab4b29f37f3ed/apps/mcp/src/tools.ts",
+      "sha256": "70700a026505924d2b2e0bcda53a789eb43533f7e88cfb5b4eef30ddbe2857bc",
+      "bytes": 72358,
+      "local_snapshot": "/Users/zero-suminc./Documents/Codex/2026-11-16/can-x20-2/work/inspo-review/apps/mcp/src/tools.ts",
+      "retrieval": "GitHub raw at pinned commit",
+      "read_scope": "selected relevant implementation sections",
+      "archived_file": "sources/70700a026505-tools.ts"
+    },
+    {
+      "path": "apps/mcp/src/server.ts",
+      "source_url": "https://raw.githubusercontent.com/Nutlope/inspo/022f80977c1e84d86284b17c928ab4b29f37f3ed/apps/mcp/src/server.ts",
+      "browse_url": "https://github.com/Nutlope/inspo/blob/022f80977c1e84d86284b17c928ab4b29f37f3ed/apps/mcp/src/server.ts",
+      "sha256": "d71717abf62f153751d13aa740ee301b0882ef8fd8f3c3d4fd8d1e4190a61a72",
+      "bytes": 1590,
+      "local_snapshot": "/Users/zero-suminc./Documents/Codex/2026-11-16/can-x20-2/work/inspo-review/apps/mcp/src/server.ts",
+      "retrieval": "GitHub raw at pinned commit",
+      "read_scope": "full",
+      "archived_file": "sources/d71717abf62f-server.ts"
+    },
+    {
+      "path": "apps/mcp/src/profile.ts",
+      "source_url": "https://raw.githubusercontent.com/Nutlope/inspo/022f80977c1e84d86284b17c928ab4b29f37f3ed/apps/mcp/src/profile.ts",
+      "browse_url": "https://github.com/Nutlope/inspo/blob/022f80977c1e84d86284b17c928ab4b29f37f3ed/apps/mcp/src/profile.ts",
+      "sha256": "cea95929dacdd0a7b745ba1a93365678e33d42bc0e2c03603848498e2ae14418",
+      "bytes": 9079,
+      "local_snapshot": "/Users/zero-suminc./Documents/Codex/2026-11-16/can-x20-2/work/inspo-review/apps/mcp/src/profile.ts",
+      "retrieval": "GitHub raw at pinned commit",
+      "read_scope": "selected relevant implementation sections",
+      "archived_file": "sources/cea95929dacd-profile.ts"
+    },
+    {
+      "path": "apps/mcp/src/format.ts",
+      "source_url": "https://raw.githubusercontent.com/Nutlope/inspo/022f80977c1e84d86284b17c928ab4b29f37f3ed/apps/mcp/src/format.ts",
+      "browse_url": "https://github.com/Nutlope/inspo/blob/022f80977c1e84d86284b17c928ab4b29f37f3ed/apps/mcp/src/format.ts",
+      "sha256": "96cf913400a9dd7f74d9f252d94e2f91e64b80589534f5fcabc172316c5a3120",
+      "bytes": 15418,
+      "local_snapshot": "/Users/zero-suminc./Documents/Codex/2026-11-16/can-x20-2/work/inspo-review/apps/mcp/src/format.ts",
+      "retrieval": "GitHub raw at pinned commit",
+      "read_scope": "selected relevant implementation sections",
+      "archived_file": "sources/96cf913400a9-format.ts"
+    },
+    {
+      "path": "apps/mcp/src/http-handler.ts",
+      "source_url": "https://raw.githubusercontent.com/Nutlope/inspo/022f80977c1e84d86284b17c928ab4b29f37f3ed/apps/mcp/src/http-handler.ts",
+      "browse_url": "https://github.com/Nutlope/inspo/blob/022f80977c1e84d86284b17c928ab4b29f37f3ed/apps/mcp/src/http-handler.ts",
+      "sha256": "ca7495bcea0eb76625c7f7ba5c32616712501108fdf3d9e04d89a2681ee04b77",
+      "bytes": 3742,
+      "local_snapshot": "/Users/zero-suminc./Documents/Codex/2026-11-16/can-x20-2/work/inspo-review/apps/mcp/src/http-handler.ts",
+      "retrieval": "GitHub raw at pinned commit",
+      "read_scope": "selected relevant implementation sections",
+      "archived_file": "sources/ca7495bcea0e-http-handler.ts"
+    },
+    {
+      "path": "apps/mcp/src/budget.ts",
+      "source_url": "https://raw.githubusercontent.com/Nutlope/inspo/022f80977c1e84d86284b17c928ab4b29f37f3ed/apps/mcp/src/budget.ts",
+      "browse_url": "https://github.com/Nutlope/inspo/blob/022f80977c1e84d86284b17c928ab4b29f37f3ed/apps/mcp/src/budget.ts",
+      "sha256": "a6a47fbfae66bd1e69db90a74385674434490f1dccb9e896ca947298a154b49c",
+      "bytes": 7229,
+      "local_snapshot": "/Users/zero-suminc./Documents/Codex/2026-11-16/can-x20-2/work/inspo-review/apps/mcp/src/budget.ts",
+      "retrieval": "GitHub raw at pinned commit",
+      "read_scope": "selected relevant implementation sections",
+      "archived_file": "sources/a6a47fbfae66-budget.ts"
+    },
+    {
+      "path": "apps/mcp/package.json",
+      "source_url": "https://raw.githubusercontent.com/Nutlope/inspo/022f80977c1e84d86284b17c928ab4b29f37f3ed/apps/mcp/package.json",
+      "browse_url": "https://github.com/Nutlope/inspo/blob/022f80977c1e84d86284b17c928ab4b29f37f3ed/apps/mcp/package.json",
+      "sha256": "7cff2af768f9c2a5701206eba7d692fb81138cd2191c44c70c103e746096d753",
+      "bytes": 1189,
+      "local_snapshot": "/Users/zero-suminc./Documents/Codex/2026-11-16/can-x20-2/work/inspo-review/apps/mcp/package.json",
+      "retrieval": "GitHub raw at pinned commit",
+      "read_scope": "selected relevant implementation sections",
+      "archived_file": "sources/7cff2af768f9-package.json"
+    },
+    {
+      "path": "apps/mcp/bench/README.md",
+      "source_url": "https://raw.githubusercontent.com/Nutlope/inspo/022f80977c1e84d86284b17c928ab4b29f37f3ed/apps/mcp/bench/README.md",
+      "browse_url": "https://github.com/Nutlope/inspo/blob/022f80977c1e84d86284b17c928ab4b29f37f3ed/apps/mcp/bench/README.md",
+      "sha256": "69c6058696a537a0333f8be406b28a22581309406a7994a5a4c400980cb19c55",
+      "bytes": 3336,
+      "local_snapshot": "/Users/zero-suminc./Documents/Codex/2026-11-16/can-x20-2/work/inspo-review/apps/mcp/bench/README.md",
+      "retrieval": "GitHub raw at pinned commit",
+      "read_scope": "full",
+      "archived_file": "sources/69c6058696a5-README.md"
+    }
+  ],
+  "verified_findings": [
+    "15 statically registered tools",
+    "recommend bounded domain orchestration and majority macrostructure selection",
+    "three inline exemplar thumbnails",
+    "response detail tiers and approximate budget",
+    "live token supplementation conditional on thin captured data",
+    "current hosted defaults full/thumbs override old bench README statement"
+  ],
+  "creator_claims_not_independently_verified": [
+    "archive dataset counts",
+    "design-quality benefit",
+    "reported historical token/cost/wall ratios",
+    "free availability durability"
+  ],
+  "unreviewed": [
+    "complete security audit",
+    "full screenshot/content rights",
+    "runtime behavior and hosted service health"
+  ]
+}

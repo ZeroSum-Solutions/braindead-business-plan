@@ -1,0 +1,499 @@
+00:01 [music]
+00:13 >> Hello.
+00:14 Thank you for coming. Um I'm going to
+00:17 talk to you about Agility Sites, how we
+00:20 call it as building hyper-personalized
+00:23 websites. I'm not going to just talk
+00:25 about it. I'm going to show you what
+00:27 we're building.
+00:28 Um I've been working on on this project
+00:31 for for a bit now, and
+00:34 we'll try to show you what is possible
+00:36 today with with AI.
+00:39 Uh I work at Adobe at a
+00:42 I'm a principal scientist at a product
+00:44 that not many people know, Adobe
+00:45 Experience Manager, content management.
+00:47 We run a lot of
+00:49 uh
+00:50 website properties for big brands, and
+00:53 my background is in in open source, uh
+00:56 contributing to to a lot of foundations
+00:58 and projects.
+01:01 What are Agility Sites, and how are we
+01:04 building this thing?
+01:06 So, we're looking for sites
+01:08 that are
+01:10 uh
+01:11 looking at the what intent the user
+01:14 browsing
+01:15 uh has. What is the user doing? What is
+01:19 the user trying to achieve? And the end
+01:22 goal is to personalize these pages for
+01:25 the for the current user browsing, so
+01:28 that eventually this
+01:31 uh drives uh higher engagement or uh
+01:34 conversions, whatever the marketing
+01:36 teams want to want to achieve.
+01:39 And these pages are personalized in real
+01:41 time based on the on the user that is
+01:45 uh accessing the site, and what is the
+01:48 what is the user doing.
+01:50 The stack we're using is AMH delivery.
+01:53 So, this is the part of the product we
+01:55 we have,
+01:56 uh where all the content is on the edge
+01:59 and then we have back end service that
+02:02 powers this experience with
+02:05 different LLM providers LLM services
+02:09 we use Cerebras for fast inference or we
+02:13 can use also we tried bedrock and and a
+02:15 bunch of others. I'll be showing
+02:17 Cerebras today
+02:19 and you will see the reason why.
+02:22 The
+02:23 the engine that is personalizing this
+02:27 this bits is
+02:30 using the rich content and blocks.
+02:33 So different blocks on the site are
+02:36 customized depending on on what the user
+02:38 persona is.
+02:40 We don't want the the whole site to be
+02:42 generated. I mean if you talk to
+02:44 marketing people they they have a very
+02:46 strict brand guidelines. You don't want
+02:48 to just
+02:49 come up with our have some
+02:51 hallucinations there. So the what is
+02:54 personalized is different sections of
+02:56 the site and we use the whole site as
+03:00 a corpus. We built a rack from the whole
+03:03 site. So what is generated is grounded
+03:06 on on the existing site.
+03:09 We tried to solve the problem where one
+03:12 size fits all. We want
+03:14 hyper-personalized experiences. Also we
+03:16 want to help
+03:18 our customers to do more automatic
+03:21 authoring. So not having to create
+03:24 thousands of different variations of the
+03:26 site but use AI for this
+03:29 and then do these multiple layers of of
+03:32 personalization.
+03:35 Some examples of what we're doing or
+03:37 I'll show in the demo. It's
+03:40 instant persona adaptation, query
+03:43 generation when the user search for
+03:44 something on the site, the page with the
+03:47 results is customized for them and also
+03:50 uh, something like recommendations where
+03:52 after you browse the site for a period
+03:54 of time, we
+03:55 we can create a page that recommends
+03:58 something based on on on what you are
+04:00 what we think you are looking for.
+04:02 For marketers, uh, they can define this
+04:05 strategy on natural language, and they
+04:07 can use analytics to
+04:10 to drive the loop of personalization,
+04:13 and what is the end goal, and how this
+04:17 goes back again to change to adapt the
+04:19 personalization to improve that uh,
+04:22 whole cycle. Everybody's talking about
+04:24 loops in this conference, so that's
+04:26 that's one of the loops there.
+04:30 How the architecture look like? So, it's
+04:32 a dynamic front end with some blocks,
+04:34 what I mentioned before, and with uh,
+04:37 edge delivery services is basically you
+04:39 compose these blocks, and uh, they are
+04:42 updated on on real time through with the
+04:46 AI.
+04:47 The back end,
+04:49 uh, we
+04:51 we do the um,
+04:53 evaluation of the models and the
+04:55 providers,
+04:56 and one thing we realized is is that
+04:58 this is very dependent on the site. So,
+05:01 we have a bunch of prompts, and we look
+05:04 uh, we run it across a huge variety of
+05:06 uh, models and providers, and then we
+05:08 look at the accuracy, we look at the
+05:10 speed, but this is going to depend
+05:12 highly on what type of site, like how
+05:14 big is the site, how I don't know, what
+05:16 different
+05:19 what different um,
+05:21 area is the site targeting, what what
+05:24 type of commerce it is, and so on. So,
+05:26 we we run this this
+05:29 um, evaluation continuously. We use uh,
+05:32 Promptfoo. Uh, anybody heard about
+05:34 Promptfoo?
+05:35 Okay, some people.
+05:37 So, Promptfoo allows you to evaluate
+05:39 models um, prompts against my multiple
+05:43 models, providers, and you can do local
+05:46 models and any of the
+05:49 a bunch of open AI compatible
+05:52 uh providers and and uh
+05:55 a lot of them, basically.
+05:57 We look for two things. Why? Accuracy.
+06:01 That's that's typically what people look
+06:03 for, but also we want the speed because
+06:05 we don't want the site generation to
+06:08 take
+06:09 more than 1 or 2 seconds,
+06:12 right? Because people uh
+06:14 this is already
+06:17 uh proven that people want the the
+06:19 faster the site, the more conversions it
+06:22 it generates or the the better the
+06:23 experience it is for the user.
+06:26 Um yeah, what I mentioned is different
+06:27 sites may have different requirements.
+06:29 Uh so, you may have to run this uh
+06:32 evaluation of models depending on the
+06:35 site.
+06:37 This is a an ex
+06:39 uh we we secured this
+06:41 some of these queries, so we have a 15
+06:44 prompts for this example site.
+06:46 Um we have uh
+06:49 at the top you can see with Cerebras on
+06:51 the Gemma 4 model that was announced
+06:53 last last week,
+06:55 we can get an average latency of 1.1
+06:58 seconds generating a page.
+07:00 You you can compare that to the second
+07:02 one, which is 4.6 seconds, right? So,
+07:06 the difference is huge.
+07:09 And that's why uh we use Cerebras for
+07:11 for this use case.
+07:13 And uh
+07:16 you can see that different providers,
+07:18 different models have different
+07:21 um
+07:22 different speeds. And here is uh let me
+07:25 I can show you the whole
+07:28 thing here. Not this one, this one,
+07:30 right? So, at the at the bottom we have
+07:33 other other tasks.
+07:35 Sometimes uh maybe some of them may be
+07:38 good.
+07:39 They don't need to be perfect, but
+07:41 they're good enough if they're fast
+07:42 enough. So, that's going to be the the
+07:44 kind of
+07:45 decisions that you need to make on
+07:47 whether the model is good enough for
+07:50 your use case or not.
+07:53 Yeah, we're looking Yeah, average 1.1
+07:55 seconds. And then the the next ones are
+07:58 going from 4 seconds higher.
+08:01 And you don't need a huge LLM to do this
+08:03 sort of work because you are generating
+08:06 text, you are deciding where to put
+08:09 blocks and how to organize the website,
+08:12 you don't need a lots of information for
+08:14 that.
+08:16 So, this browsing and the queries
+08:20 uh is are being recorded. So, these are
+08:23 the metrics or the
+08:27 the the data we gather from the user,
+08:30 and this is fed into the LLM to
+08:33 personalize the site. And then in this
+08:36 example, we personalize the hero card,
+08:38 the products, the blog feeds, and and
+08:41 the navigation based based on the
+08:42 persona.
+08:44 Also, what are some of the buttons like
+08:46 our call to action navigation, you can
+08:48 also we can also personalize those.
+08:52 We
+08:53 we create and I'll show you the a for
+08:55 you page, which is a recommendation.
+08:57 And this is a interesting one because
+09:00 this you could
+09:02 pre-generate, right? As the user browses
+09:05 your site, you gather these signals, and
+09:08 you could keep generating in this. So,
+09:10 in this case, you wouldn't need so such
+09:12 a big speed.
+09:14 But
+09:16 but that's interesting because it it
+09:17 would be if a user wanted to
+09:20 buy something, you could just say,
+09:22 "Okay, for you, I will recommend these
+09:24 three products or or something like
+09:26 that."
+09:27 Um
+09:29 Yeah, and then they can see this
+09:31 recommendation, and if they go there,
+09:33 that that could be pre-fetched for them.
+09:35 And obviously, you have to keep updating
+09:37 it as the user navigates around the site
+09:39 and and so on. So that that's also
+09:42 something to consider on the cost cost
+09:46 implications of doing multiple
+09:48 generations, multiple LLM calls.
+09:54 When
+09:55 when the user runs a query, dynamic
+09:58 personalized page is shown to them.
+10:00 When the
+10:02 these queries are also grouped into
+10:05 personas or intent types. So what is
+10:08 this guy what is this guy trying to do
+10:11 in the site? Is trying to buy something?
+10:13 Is trying to just get information? So
+10:16 you can get marketers to decide what
+10:20 type of groups, how many groups you want
+10:22 to have, how you want to deal with with
+10:23 customers. And the AI will choose the
+10:26 the blocks and the suggestions for for
+10:28 those groups of people.
+10:31 Um
+10:33 And we can adopt yes, the the different
+10:36 blocks, the the the sequence of the
+10:39 blocks and
+10:41 media. You could also do media. One of
+10:44 the things we consider is
+10:46 there was some a model announced
+10:48 today or yesterday the
+10:50 the nano banana light. So you could even
+10:53 generate images
+10:55 very fast on the fly.
+10:58 Obviously not as fast as text, but
+11:00 that's also something that would be
+11:03 I don't I don't know if it's that
+11:04 something like marketing people would
+11:06 want to have generated images. That
+11:09 depends on on the quality a lot if it's
+11:11 on brand.
+11:13 And
+11:15 the site in this example we have a a
+11:18 product site
+11:20 and then we have guides, experiences,
+11:21 blocks and the whole response of the LLM
+11:24 is grounded there. And
+11:27 there's comparisons. We can do
+11:28 comparisons between products that are
+11:30 tailor and the product pages can be
+11:32 tailored for the for the user.
+11:36 Okay, this is this is a bit of the
+11:38 stack.
+11:39 Um not going to spend too much time
+11:42 here, but the browser you have some
+11:45 layers. You have the browser where the
+11:47 signals get
+11:50 get
+11:51 uh
+11:52 from I got I got I got so
+11:55 I got from the from the user and then we
+11:58 have the back end. Uh
+12:00 we can have the back end. We run this
+12:01 some of these in in Google. Some of
+12:03 these are in our Cloudflare. So, the
+12:06 back end is basically just calling the
+12:07 LLM and doing some reasoning using the
+12:11 rack that is built on on the site to do
+12:13 the generation.
+12:16 And you have obviously you have to have
+12:18 the vector database, the inference uh
+12:21 machinery and uh
+12:24 that obvious business manager is doing
+12:25 the serving the
+12:28 the
+12:29 at the edge is serving the the pages and
+12:31 the static content.
+12:33 So, let me show you because I think this
+12:35 is uh so, we call this uh audience of
+12:38 one
+12:39 because the idea of in marketing
+12:43 they they always dream on being able to
+12:45 personalize things for each individual.
+12:49 So, we call it yeah audience of one. So,
+12:51 I have this this site. Uh this is a site
+12:54 that is absolutely generated
+12:56 uh example site. It's a coffee
+12:59 uh machinery. So, I can go and and read
+13:02 some stories
+13:04 and I can go and look at some products.
+13:08 Let's go and look at this product.
+13:11 I can spend some time here.
+13:16 Uh
+13:17 let's go and click
+13:19 here.
+13:20 Okay, so I'm I'm browsing around the
+13:22 site and I have this debugging tool
+13:25 thing uh which
+13:28 Uh
+13:29 let me go here, I think.
+13:37 Let's see.
+13:40 So, down there is the signals that the
+13:44 that the browsing
+13:46 is giving us. So, I don't know if you
+13:48 can see it much because I cannot see it
+13:50 much. The So,
+13:52 the user is bucketed into the exploring
+13:55 category. We have the pages that have
+14:00 have visited, and then we have how much
+14:02 time is spending on each page. All of
+14:04 this data is now available for the LLM.
+14:09 So,
+14:11 if I go here, I already have a for you
+14:14 page that was generated for me
+14:16 and
+14:18 based on my browser.
+14:21 And you will not notice that it's
+14:24 slightly different than everything else,
+14:26 but if I go here and I run a query
+14:29 like I want I'm looking for a coffee
+14:33 machine to
+14:36 uh prepare
+14:38 coffee
+14:40 while camping.
+14:44 The site is this was just generated for
+14:47 me.
+14:48 And then you're going to see some things
+14:50 like the text is customized. Camping
+14:52 shouldn't mean compromising on your
+14:55 uh whatever routine.
+14:57 Uh the coffee tips for camping um
+15:00 machinery that are being recommended are
+15:02 coffee agile and um or the nano, which
+15:05 are
+15:07 good for
+15:09 for the
+15:11 for a camping trip, right?
+15:14 So, you saw how fast this was.
+15:17 I'm going to run it here something
+15:19 similar that I had here and I can run it
+15:22 on the debug mode here.
+15:25 And you will see, let's make this
+15:27 bigger.
+15:30 Total time 164 seconds to generate the
+15:33 page. So, this includes a round trip to
+15:35 the LLM. This is using Cerebras Gemma 4.
+15:38 So, the the Gemma model from Google
+15:40 running on Cerebras on their
+15:43 very fast chips.
+15:45 Uh we get
+15:47 2,300
+15:48 tokens per second.
+15:50 Which is not bad.
+15:52 I would say.
+15:53 >> [snorts]
+15:54 >> And if I run it again, uh probably
+15:56 something like that.
+15:58 Uh the LLM time is 1 second. And again,
+16:01 2,200 tokens per second.
+16:04 This is something that we only dreamed
+16:06 about before.
+16:10 On the on this site example site, we
+16:13 have some other options.
+16:16 Uh
+16:16 so, because we we've been showing this
+16:18 to customers, so we have the
+16:20 the ability to change the different
+16:22 models, temper temperature, tokens, and
+16:24 so on. And we can uh
+16:28 we can
+16:29 show uh and try the different models and
+16:31 see how they behave. Besides the
+16:33 automatic test with Prompt Full, then we
+16:36 can uh manually come and and click
+16:38 things and see and see how that how that
+16:40 works.
+16:42 And uh
+16:44 we also have
+16:46 uh OfOneLabs.
+16:48 So, we have we build this tool that
+16:50 generates an agentic site for any site
+16:53 we want. So, if somebody wants to have a
+16:57 demo for a customer, come here
+17:00 and enter the URL. In less than an hour,
+17:02 you have an agentic site. I did this
+17:03 last week with the AI engineering site.
+17:07 And
+17:08 I got this site that is just a search
+17:11 box and a few things.
+17:13 And
+17:15 let me open it here, the full page. Not
+17:18 this one. Yeah, okay.
+17:20 So, I could say
+17:23 Europe AI conferences.
+17:25 So, these suggestions are also AI
+17:27 generated. And I get a page that is
+17:32 more focused on
+17:34 It should be more focused on on the on
+17:37 this European conferences.
+17:40 If I go back, did I go
+17:44 I can search for anything the same way I
+17:47 did with with the Arco. So, I as a
+17:49 specific There was someone that was
+17:52 generating a good comparison side to
+17:54 side.
+17:55 Let me see if this one. Okay, here. This
+17:57 one.
+17:58 I went and this generated a page with
+18:02 a pretty good comparison. If I'm looking
+18:04 at two conferences and I need to decide,
+18:06 if I figure out that the user wants to
+18:08 do that, this is great because that
+18:10 gives them a side-by-side comparison on
+18:12 the fly.
+18:14 Now,
+18:17 this this is I think this is cool
+18:19 already, but then we have I have this
+18:22 idea that
+18:24 probably the I'm
+18:27 a bunch of people are we are talking
+18:28 about is the web that is is the web the
+18:31 future still and so on. Nobody knows.
+18:34 But we can also do something with this
+18:38 with this audience of one, this
+18:40 generative sites. So, imagine you have
+18:43 you have your personal assistant and you
+18:46 ask a query through in this case through
+18:49 Google and you say I want to buy I don't
+18:52 remember what the query said. It was
+18:53 something like I want to buy a machine
+18:57 and I get this on my Google TV.
+18:59 Right? So, this is absolutely
+19:01 personalized to my query.
+19:04 Okay? No, go back.
+19:08 This is absolutely personalized to my
+19:09 query. So, I'm there in my living room.
+19:11 I don't need a phone, I don't need a
+19:13 computer, I don't need anything, just my
+19:16 voice and something that will
+19:19 kind of show me
+19:21 something that is absolutely
+19:22 personalized to to me.
+19:29 Okay, so that one.
+19:31 So,
+19:33 what I was trying to show and hopefully
+19:35 you remember from this session is that
+19:38 this is now possible.
+19:40 It's only going to get better from here
+19:42 on. It's only going to get cheaper, it's
+19:44 only going to get faster.
+19:45 And you will uh be able to have uh
+19:48 huge personalization options for sites
+19:52 and for other things.
+19:54 And you can do this with intent driven.
+19:57 So, what is the what is my user trying
+19:59 to do? What does my user want to buy?
+20:02 These sort of questions. And you can uh
+20:06 assemble a page just for them.
+20:08 And you can also do this with uh
+20:11 multiple models and and eventually
+20:14 it's just going to be
+20:16 faster and faster, right?
+20:18 So,
+20:19 that's it. Um
+20:21 thank you for coming and I hope you you
+20:22 got the idea. Thanks.
+20:24 >> [applause]

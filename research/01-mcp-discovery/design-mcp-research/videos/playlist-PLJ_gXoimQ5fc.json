@@ -1,0 +1,104 @@
+{
+  "source": "AI EDUCATION",
+  "playlist_id": "PLJ_gXoimQ5fc",
+  "displayed_count": 16,
+  "captured_at": "2026-11-17T07:53:22.268Z",
+  "videos": [
+    {
+      "title": "Deep Agents Explained",
+      "url": "https://www.youtube.com/watch?v=GbzEDgcuGJU",
+      "channel": "LangChain\n  \n  \n  \n    LangChain",
+      "video_id": "GbzEDgcuGJU"
+    },
+    {
+      "title": "Jensen Huang: Why companies need open agent systems",
+      "url": "https://www.youtube.com/watch?v=Yy3JH6dDugc",
+      "channel": "LangChain and 2 more\n  \n  \n  \n    LangChain and 2 more",
+      "video_id": "Yy3JH6dDugc"
+    },
+    {
+      "title": "Continual Learning for Long-Running Agents: Agents That Keep Getting Better",
+      "url": "https://www.youtube.com/watch?v=SVWmuJx0hHM",
+      "channel": "NVIDIA Developer\n  \n  \n  \n    NVIDIA Developer",
+      "video_id": "SVWmuJx0hHM"
+    },
+    {
+      "title": "From fork() to Fleet: Designing an Agent Sandbox Cloud \u2014 Abhishek Bhardwaj, OpenAI",
+      "url": "https://www.youtube.com/watch?v=OqM67QG_Ikk",
+      "channel": "AI Engineer\n  \n  \n  \n    AI Engineer",
+      "video_id": "OqM67QG_Ikk"
+    },
+    {
+      "title": "WTF Is the Context Layer? The Missing Infrastructure for Production Agents \u2014 Prukalpa Sankar",
+      "url": "https://www.youtube.com/watch?v=8G_1-3IO4ZQ",
+      "channel": "AI Engineer\n  \n  \n  \n    AI Engineer",
+      "video_id": "8G_1-3IO4ZQ"
+    },
+    {
+      "title": "How to Run RL Autoresearch with Agent Skills | Nemotron Labs",
+      "url": "https://www.youtube.com/watch?v=Vg-N4xcgI3k",
+      "channel": "NVIDIA Developer\n  \n  \n  \n    NVIDIA Developer",
+      "video_id": "Vg-N4xcgI3k"
+    },
+    {
+      "title": "Understanding is the new bottleneck \u2014 Geoffrey Litt, Notion",
+      "url": "https://www.youtube.com/watch?v=WkBPX-oDMnA",
+      "channel": "AI Engineer\n  \n  \n  \n    AI Engineer",
+      "video_id": "WkBPX-oDMnA"
+    },
+    {
+      "title": "How Our Outbound Setting Team Made Us $75M (Full Course)",
+      "url": "https://www.youtube.com/watch?v=oWYKaIULG9Q",
+      "channel": "Cole Gordon\n  \n  \n  \n    Cole Gordon",
+      "video_id": "oWYKaIULG9Q"
+    },
+    {
+      "title": "\"The engineer of the future is the person who chooses what is worth doing.\" \u2014 Addy Osmani, Anthropic",
+      "url": "https://www.youtube.com/watch?v=n97BCfyFIvw",
+      "channel": "AI Engineer\n  \n  \n  \n    AI Engineer",
+      "video_id": "n97BCfyFIvw"
+    },
+    {
+      "title": "CrabRAG: Why Automated Assistants Need Graph Memory, Not More Tokens \u2014 Stephen Chin, Neo4j",
+      "url": "https://www.youtube.com/watch?v=Q0VkgCyNVUg",
+      "channel": "AI Engineer\n  \n  \n  \n    AI Engineer",
+      "video_id": "Q0VkgCyNVUg"
+    },
+    {
+      "title": "Agentic Sites: Building Hyper Personalized Websites \u2014 Carlos Sanchez, Adobe",
+      "url": "https://www.youtube.com/watch?v=jebp4V0vh30",
+      "channel": "AI Engineer\n  \n  \n  \n    AI Engineer",
+      "video_id": "jebp4V0vh30"
+    },
+    {
+      "title": "Inside Steve Yegge's Software Factory: Lessons from Running 50 Agents",
+      "url": "https://www.youtube.com/watch?v=I3iRsti-Lmw",
+      "channel": "re:cinq APS\n  \n  \n  \n    re:cinq APS",
+      "video_id": "I3iRsti-Lmw"
+    },
+    {
+      "title": "Full Course: Spec-Driven Development with Coding Agents",
+      "url": "https://www.youtube.com/watch?v=hy8UstR2NEg",
+      "channel": "DeepLearningAI and JetBrains\n  \n  \n  \n    DeepLearningAI and JetBrains",
+      "video_id": "hy8UstR2NEg"
+    },
+    {
+      "title": "Fable 5.1 + GPT-6 Astra Built a Multiplayer Game in 20 Min",
+      "url": "https://www.youtube.com/watch?v=1bfeWX1z6TE",
+      "channel": "Leon van Zyl\n  \n  \n  \n    Leon van Zyl",
+      "video_id": "1bfeWX1z6TE"
+    },
+    {
+      "title": "Agents Without Code: Skills, YAML, and Filesystems Replaced Python \u2014 Philipp Schmid, Google DeepMind",
+      "url": "https://www.youtube.com/watch?v=fjF8EKnxKCU",
+      "channel": "AI Engineer\n  \n  \n  \n    AI Engineer",
+      "video_id": "fjF8EKnxKCU"
+    },
+    {
+      "title": "Grok Bot Cut My Limits... So I Built My Own (Open Source)",
+      "url": "https://www.youtube.com/watch?v=vNpJz-K644k",
+      "channel": "Nick Vasilescu\n  \n  \n  \n    Nick Vasilescu",
+      "video_id": "vNpJz-K644k"
+    }
+  ]
+}

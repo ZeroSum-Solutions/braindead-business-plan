@@ -1,0 +1,226 @@
+{
+  "source": "/Users/zero-suminc./projects/services/executor-pilot",
+  "commit": "bb606fc400664df2460f7c2a43d615de4e5fd661",
+  "files": [
+    {
+      "path": ".gitignore",
+      "sha256": "ec9e9bb9c9f5099bbdd10b918b48f1604354665f73b8430f1013c084ff34e6b6"
+    },
+    {
+      "path": "CLAUDE.md",
+      "sha256": "210364d980f26c0c28db89a18b76e2128c98fe5b8e515bd461b2a05c95e6445f"
+    },
+    {
+      "path": "README.md",
+      "sha256": "31f26a3ecb6e07e007402c5b65114e15fb4af68ab8fad3517dfa611cbad7b755"
+    },
+    {
+      "path": "apps/design/index.ts",
+      "sha256": "67f6186d9e4ad422064d548600a7b26b3086517452c3898880aaf06454fd77a5"
+    },
+    {
+      "path": "apps/design/package.json",
+      "sha256": "47138315d92febe10ed31a6fac637c64b34fc2b0630e3d3108c9f6ccc3b09352"
+    },
+    {
+      "path": "apps/docs/index.ts",
+      "sha256": "7837eb6d9c06909500e53cf4c29cf25449b593a72a6e3421016ebe6bd91d0ff5"
+    },
+    {
+      "path": "apps/docs/package.json",
+      "sha256": "3a1a2481903389dc18a3fdba8f915cd8cbf007239de0b889b2a3ad0fb164b1ef"
+    },
+    {
+      "path": "apps/langchain/index.ts",
+      "sha256": "a0e5f35d4f4e80a9721df1665fb8e4fbb202bf5550bae46078a3cf480ac762ec"
+    },
+    {
+      "path": "apps/langchain/package.json",
+      "sha256": "9540cd95f9244660afe74f0e74384a31ecf4bb1f7f9f5aeb189b00f0a3d60606"
+    },
+    {
+      "path": "apps/memory/index.ts",
+      "sha256": "a10385f9fe4abe89415503b294d1dc87776b690b1b4f0c445a586a02525acc2d"
+    },
+    {
+      "path": "apps/memory/package.json",
+      "sha256": "c17a3c4fb5c330b40d0c2f5690f7f744cca901fdb2c5eafcc5e698e4b1b2fbb6"
+    },
+    {
+      "path": "apps/motion/index.ts",
+      "sha256": "587745dd5fbfa0a527958dfce16d8c42ae9893712f8ad6d6ba3b6e604e43e0a0"
+    },
+    {
+      "path": "apps/motion/package.json",
+      "sha256": "ad199963c34757d327053a9da1c1b413534ea90574c303519f5f9baf2a3c950b"
+    },
+    {
+      "path": "apps/openai/index.ts",
+      "sha256": "96ca7d78d2bb4b49ff5250a1c7ce0cb9e5178d6c1326722dcfe0c3d1086be619"
+    },
+    {
+      "path": "apps/openai/package.json",
+      "sha256": "fc2839f75859ef9b8191c09d874ae284d498c51a2b581b15b183f7ffb0b82825"
+    },
+    {
+      "path": "apps/refero/index.ts",
+      "sha256": "9096262ee7af1a55533f5ce7884d7c1af1b19f4b86c46dd74f470d502528ba44"
+    },
+    {
+      "path": "apps/refero/package.json",
+      "sha256": "0b94a65ff376fae697708f585e3fd5128c9abef717f16cf2ea75a08cfcd5223c"
+    },
+    {
+      "path": "compose.yaml",
+      "sha256": "dad22021dfa7b654f4745df02c7d5c695c68d3425c877cc3bb73bdc9ea5ac0b5"
+    },
+    {
+      "path": "docs/evidence/design-catalog.json",
+      "sha256": "553e9b5675382de59b48fbbaae1a289f0923bda3e9ae6ce03a7d73612360ee49"
+    },
+    {
+      "path": "docs/evidence/memory-catalog.json",
+      "sha256": "11677bfd2afa5d3105d2db9b81d7858893bd82cd68e231e48a8b3af36bab5394"
+    },
+    {
+      "path": "docs/evidence/restricted-source-exclusion.md",
+      "sha256": "6109b06fb69e4fe746cf533477ee8fcdf0ba7e26f18d9f10559437a7d88c28fd"
+    },
+    {
+      "path": "docs/plans/2026-11-16-blueprint.md",
+      "sha256": "3dd9d213804c2211899525badfcd358b7856de44abaffae2596457f7f9ec55cb"
+    },
+    {
+      "path": "docs/plans/2026-11-16-expanded-benchmark.md",
+      "sha256": "b622c075a5ad4129b6165dc5f19c92928a6cb7430d5f7a577100b6c802e6f3b5"
+    },
+    {
+      "path": "execution/benchmark.py",
+      "sha256": "ebf7d04321b84892da42a0ab2b63c33a08a7d6ee0d2dc98d2457fc297fc2bb86"
+    },
+    {
+      "path": "execution/expanded/host.mjs",
+      "sha256": "b3b3d202c7ca85f913242fe3fc75d85495d36501448f2e42aaeb0cc4abf6a06b"
+    },
+    {
+      "path": "execution/expanded/workflow.js",
+      "sha256": "661748850ffebc1f20306eb8ba69b648295a90c1640d72ec0ef2c9a59852fc6d"
+    },
+    {
+      "path": "execution/expanded_benchmark.py",
+      "sha256": "3a58e539ec7ad16662a9dfe9783228ae83e1d8172b710b67d6e7faf41558f04b"
+    },
+    {
+      "path": "execution/expanded_models.py",
+      "sha256": "e28a57086ed919722980832a9aa18bd99b274f21ea087ed38a52725a9ec19b5f"
+    },
+    {
+      "path": "execution/mcp_client.py",
+      "sha256": "d5085179f5a7b2bcd3875a0b8d8492b07db820ec754f6ee32df93b347d912878"
+    },
+    {
+      "path": "execution/model_benchmark.py",
+      "sha256": "523d0af5814bbbd63ac198d63ca8226a1401a7d953b94ed97fd5d76e64ab5cf1"
+    },
+    {
+      "path": "execution/publicdocs/host.mjs",
+      "sha256": "152d5d5479970e0b011ea2f614a1e331e74eca950dc10ba6b3aef396a5d36b9a"
+    },
+    {
+      "path": "execution/publicdocs/workflow.js",
+      "sha256": "368949b76eab0a789406b6f92a2e037261dd1464601c7e7118be7fb1c392d3bd"
+    },
+    {
+      "path": "execution/publicdocs_benchmark.py",
+      "sha256": "cda8ad813269ff8d3929d23a819c3ff97900e3aacd00b5201f97d3847c534105"
+    },
+    {
+      "path": "execution/publicdocs_models.py",
+      "sha256": "de528206b78bc4c10540b89100a02642cb8c82129a7a3b007dde2ec93bf7d63f"
+    },
+    {
+      "path": "execution/readonly_relay.py",
+      "sha256": "3bd313ce3ed559c6ab46acd422d1557bb6795930b6a1ba8ab6f04ee8c20c8f34"
+    },
+    {
+      "path": "execution/scoped_read_guard.py",
+      "sha256": "6e08e2d75cd439567f1f108ef5a69c3d999439c70c919ce72f219b99a5d8a76f"
+    },
+    {
+      "path": "execution/serve_mcp.py",
+      "sha256": "1fa3f7b9f68ce94b1510f008559e37469176192ae7a1f1268f7385dbb88fa3d8"
+    },
+    {
+      "path": "execution/source_bridge.py",
+      "sha256": "b45e4bcf6849ca990da56cf05fc866726f2138a02761130e9fef4ba0efaf3a95"
+    },
+    {
+      "path": "execution/test_benchmarks.py",
+      "sha256": "3863c0bbf787d959bb99d53d1c741ee78a1909da25146c6664d2ad9d690d30d1"
+    },
+    {
+      "path": "execution/test_expanded_relay.py",
+      "sha256": "decb8488b1773da39de20a6147a4f42ddab2fb2cd1e83918597a35aefbb33e3a"
+    },
+    {
+      "path": "execution/test_expanded_workflow.py",
+      "sha256": "dec05435d263b00e05afc13105d6b3a4043a874366caee24d155e3cb530f1e9d"
+    },
+    {
+      "path": "execution/test_oauth_refresh.py",
+      "sha256": "febf7c446e595a5c737288640779b4a1b558297fd5992127a37dca253861fb92"
+    },
+    {
+      "path": "execution/test_publicdocs_fixes.py",
+      "sha256": "607ccea12547672ca5c17f668770594d07c3af247d48696807e467e143223fd3"
+    },
+    {
+      "path": "execution/test_publicdocs_workflow.py",
+      "sha256": "e52855a7ce9884541b3af555d342f6561309325097ecd882d4df4564640e5c1e"
+    },
+    {
+      "path": "execution/test_readonly_relay.py",
+      "sha256": "53b06df43d461a534203e1360bf8a81234ba4b7792a77f24645e0141aa601881"
+    },
+    {
+      "path": "execution/test_scoped_read_guard.py",
+      "sha256": "955a9fe9d7914a44e886b9f89b4437f228cdd48b384c32016b64297802e1eab6"
+    },
+    {
+      "path": "launchd/com.zs.executor-pilot-relay.plist",
+      "sha256": "aa9400d49391b5dd2368e22f018ba3e1a2ce6d9ce78041b407c62cdae70c1226"
+    },
+    {
+      "path": "mcp-direct.json",
+      "sha256": "7ca3ac2fed63ab6f247d254b27c583976e4e1231ef21cd40db6f972c0cf3ae2f"
+    },
+    {
+      "path": "mcp-expanded-direct.json",
+      "sha256": "e4874faa9c0a6b99a09938427ce30c227718b39ad12b7e12377421e84b6897c2"
+    },
+    {
+      "path": "mcp-pilot.json",
+      "sha256": "8d876a293ccf644e238e09880ad5f6b2fdef2319a3e7d7e7e001b2f051b13489"
+    },
+    {
+      "path": "mcp-publicdocs-direct.json",
+      "sha256": "531034f7e29b7f3aea8b11a0bfb0027c74ce8cbb00ba4eb4ce56d040a4e4c8f5"
+    },
+    {
+      "path": "memory/decisions.md",
+      "sha256": "4254035edeff5fc1df949053bd8210238ff4d2fab7849d6d8cd39dd54e950d2c"
+    },
+    {
+      "path": "memory/findings.md",
+      "sha256": "4f2650fc7e7bc27ae6666b8879f1a0cd89f10371a96251d8f54f8d4dca764dfd"
+    },
+    {
+      "path": "memory/progress.md",
+      "sha256": "1e65bb0e04b81df351a06d508b65dd62c783b4e40aeb376f5718fe5dab5c6ccc"
+    },
+    {
+      "path": "memory/task_plan.md",
+      "sha256": "fe7a158fcb91d81f80811f2f0ce5d4e8249145afe05fcfd04ea1b0942ca7f0b8"
+    }
+  ]
+}

@@ -1,0 +1,810 @@
+{
+  "cohort": 2,
+  "scope": "11 assigned saved videos; full provided English captions and captured metadata/descriptions, no visual inspection or execution",
+  "quotes_used": 0,
+  "records": [
+    {
+      "video_id": "IYNAyRkUsjI",
+      "title": "How to Use Claude Design Better Than 99% of People",
+      "channel": "Jack Roberts",
+      "url": "https://www.youtube.com/watch?v=IYNAyRkUsjI",
+      "review_status": "full supplied English captions read",
+      "visual_inspection": false,
+      "independent_execution_test": false,
+      "caption_file": "transcripts/IYNAyRkUsjI.txt",
+      "caption_sha256": "dd94e04f65dc1f591c6badade6fb65eea09d5a8c23ca0ca9437a748bda40ac81",
+      "caption_words_including_timestamps": 9532,
+      "timestamp_notes": [
+        {
+          "timestamp": "01:40",
+          "seconds": 100,
+          "url": "https://www.youtube.com/watch?v=IYNAyRkUsjI&t=100s",
+          "caption_grounded_note": "Motion brief starts with a reference clip, desired behavior and brand assets; later micro-interaction examples point to Lottie, transitions and motion libraries."
+        },
+        {
+          "timestamp": "21:25",
+          "seconds": 1285,
+          "url": "https://www.youtube.com/watch?v=IYNAyRkUsjI&t=1285s",
+          "caption_grounded_note": "Design loop turns a gold-standard reference into a critic-guided target; the presenter describes separate checks and refinements rather than relying only on the first generation."
+        },
+        {
+          "timestamp": "33:22",
+          "seconds": 2002,
+          "url": "https://www.youtube.com/watch?v=IYNAyRkUsjI&t=2002s",
+          "caption_grounded_note": "Personal design operating system indexes generated assets and designs; searches both metadata and apparent visual content, then reuses selected assets as references."
+        }
+      ],
+      "named_tools_or_mechanisms": [
+        "Claude Design / Claude Code",
+        "Higgsfield CLI/MCP",
+        "LottieFiles",
+        "transitions.dev",
+        "60fps.design",
+        "Kinetics / Colorion",
+        "Motion Primitives",
+        "Linearity (caption product name; not independently verified)",
+        "SlopMonster",
+        "Mobbin",
+        "Refero",
+        "ASD-STE100"
+      ],
+      "repository_links_in_captured_description": [
+        "https://github.com/ItsssssJack/SlopMonster"
+      ],
+      "all_exact_description_links": [
+        "https://bit.ly/4hG7kio",
+        "https://bit.ly/4AYzk8C",
+        "https://bit.ly/4kol0y5",
+        "https://bit.ly/4hG8Px2",
+        "https://bit.ly/3RNNDLa",
+        "https://www.skool.com/ai-automation-vault/claude-design-10000-websites-no-ai-slop",
+        "https://github.com/ItsssssJack/SlopMonster",
+        "https://get.glaido.com/jack",
+        "https://claude.ai/",
+        "https://lottiefiles.com",
+        "https://transitions.dev",
+        "https://60fps.design",
+        "https://kinetics.colorion.co",
+        "https://motion-primitives.com",
+        "https://brandguidelines.net",
+        "https://deck.gallery",
+        "https://logosystem.co",
+        "https://visualjournal.it",
+        "https://rebrand.gallery",
+        "https://www.typewolf.com",
+        "https://fontsinuse.com",
+        "https://www.myfonts.com/pages/whatthefont",
+        "https://www.fontshare.com",
+        "https://www.flaticon.com",
+        "https://icons8.com",
+        "https://navbar.gallery",
+        "https://footer.design",
+        "https://cta.gallery",
+        "https://404s.design",
+        "https://unsection.com",
+        "https://bentogrids.com",
+        "https://savee.com",
+        "https://mobbin.com",
+        "https://refero.design",
+        "https://x.com/iamtanzil_/status/2106710926145781986",
+        "https://sensible.com/dont-make-me-think/",
+        "https://www.asd-ste100.org",
+        "https://youtu.be/fq3wx-AR6B0",
+        "https://youtu.be/VwGrXe2ricE",
+        "https://design-inspo-bay.vercel.app/",
+        "https://bit.ly/4mamFIH"
+      ],
+      "design_mcp_implications_proposed": [
+        "Reference records should be queryable by artifact type and by section (navbar/footer/CTA), not only whole-page keywords.",
+        "A persistent brand contract should keep approved colors, typography, logo and copy rules bound to each job.",
+        "Keep generated media, source references and critic findings in a local searchable asset ledger; preserve the difference between metadata search and visual similarity."
+      ],
+      "evaluation_ideas_proposed": [
+        "Does a selected reference retain source URL, crop, asset identity, brand constraints and critic evidence through the build?",
+        "Can independent rendered critics identify a concrete mismatch rather than merely agree on a subjective score?"
+      ],
+      "unverified_promotional_or_technical_claims": [
+        "Broad one-shot claims, engagement/view counts and superlatives are creator claims, not measured outcomes here.",
+        "Exact Claude Design feature availability and Linearity integration were not independently checked in this caption review.",
+        "Gallery access does not grant a license to copy third-party fonts, images, logos or entire libraries."
+      ]
+    },
+    {
+      "video_id": "0zlwXSVmoeg",
+      "title": "Kimi K3 Designs Websites That Feel Like MOVIES For Just $1",
+      "channel": "Nick Saraev",
+      "url": "https://www.youtube.com/watch?v=0zlwXSVmoeg",
+      "review_status": "full supplied English captions read",
+      "visual_inspection": false,
+      "independent_execution_test": false,
+      "caption_file": "transcripts/0zlwXSVmoeg.txt",
+      "caption_sha256": "4292ffbd94deaea4fe7c0f337879e53a6fce4f3e54bd0450c0ec5223784136ad",
+      "caption_words_including_timestamps": 5688,
+      "timestamp_notes": [
+        {
+          "timestamp": "06:25",
+          "seconds": 385,
+          "url": "https://www.youtube.com/watch?v=0zlwXSVmoeg&t=385s",
+          "caption_grounded_note": "Presenter explains that the apparent cinematic page motion is primarily a background video; the creative asset carries much of the result, while the model builds interaction around it."
+        },
+        {
+          "timestamp": "08:27",
+          "seconds": 507,
+          "url": "https://www.youtube.com/watch?v=0zlwXSVmoeg&t=507s",
+          "caption_grounded_note": "Video is interpolated before scroll binding to reduce visible stepping; later the Higgsfield MCP is connected so media generation and interpolation can become a pipeline."
+        },
+        {
+          "timestamp": "16:34",
+          "seconds": 994,
+          "url": "https://www.youtube.com/watch?v=0zlwXSVmoeg&t=994s",
+          "caption_grounded_note": "Website build consumes the local video and the original concept prompt; the demo describes scroll control plus an automatic tour, then static hosting."
+        }
+      ],
+      "named_tools_or_mechanisms": [
+        "Kimi K3 / Kimi Code",
+        "Higgsfield MCP/CLI",
+        "Cinema Studio 3.0",
+        "ByteDance AIGC interpolation (as named)",
+        "Netlify",
+        "Vercel"
+      ],
+      "repository_links_in_captured_description": [],
+      "all_exact_description_links": [
+        "https://higgsfield.ai/s/ACwcay",
+        "https://www.kimi.com",
+        "https://skool.com/makerschool/about",
+        "https://skool.com/maker-zero/about"
+      ],
+      "design_mcp_implications_proposed": [
+        "Model the asset preparation pipeline separately from page layout/code generation: concept \u2192 generated video \u2192 interpolation \u2192 scroll mapping.",
+        "Store original concept, media path, aspect ratio, frame rate and derived versions in a linked manifest.",
+        "A cinematic reference is not necessarily a 3D scene; inspect the actual implementation/asset type before choosing a renderer."
+      ],
+      "evaluation_ideas_proposed": [
+        "Test scroll scrubbing, reduced-motion fallback, mobile memory/network budget and autoplay/tour alternatives on the rendered page.",
+        "Measure complete workflow cost and retries, including media generation and interpolation, before making price claims."
+      ],
+      "unverified_promotional_or_technical_claims": [
+        "The title's low dollar cost and model comparisons are not established by a complete measured bill.",
+        "Generated-media quality, frame interpolation benefit and model availability are not independently tested here.",
+        "The presenter shows credential-pasting/deployment shortcuts; reuse Vault-backed secret handling, not that credential pattern."
+      ]
+    },
+    {
+      "video_id": "747ZnEtsRbg",
+      "title": "How to Make Insane Motion Graphics With Opus 5.5",
+      "channel": "Lukas Margerie",
+      "url": "https://www.youtube.com/watch?v=747ZnEtsRbg",
+      "review_status": "full supplied English captions read",
+      "visual_inspection": false,
+      "independent_execution_test": false,
+      "caption_file": "transcripts/747ZnEtsRbg.txt",
+      "caption_sha256": "19b911b89dffe6d3aae789e5b925e34a88b10dc1d6be809722ae5b5501c4d5b9",
+      "caption_words_including_timestamps": 4612,
+      "timestamp_notes": [
+        {
+          "timestamp": "04:10",
+          "seconds": 250,
+          "url": "https://www.youtube.com/watch?v=747ZnEtsRbg&t=250s",
+          "caption_grounded_note": "Motion Studio rules separate render contract, visual direction, sound and feedback loop; model output is code that must be rendered, not an MP4 emitted directly by the language model."
+        },
+        {
+          "timestamp": "11:33",
+          "seconds": 693,
+          "url": "https://www.youtube.com/watch?v=747ZnEtsRbg&t=693s",
+          "caption_grounded_note": "A reference video is sampled to a style guide covering palette, typography, shot length, transitions and text motion, then used with actual product screenshots."
+        },
+        {
+          "timestamp": "18:42",
+          "seconds": 1122,
+          "url": "https://www.youtube.com/watch?v=747ZnEtsRbg&t=1122s",
+          "caption_grounded_note": "Critique is iterative, and the presenter discloses substantial model calls and elapsed work for a cited example despite the earlier one-prompt framing."
+        }
+      ],
+      "named_tools_or_mechanisms": [
+        "Claude Opus 5.5",
+        "HyperFrames",
+        "Remotion",
+        "Diffusion Studio",
+        "Playwright",
+        "FFmpeg",
+        "MagicPath",
+        "Fish Audio MCP",
+        "whatships.com (caption mention)",
+        "Motion Studio rules / 0xMovez article"
+      ],
+      "repository_links_in_captured_description": [],
+      "all_exact_description_links": [
+        "https://lukas-margerie.lemonsqueezy.com/checkout/buy/e5d01fe1-eb84-4e7b-bc6f-1351ab5d8fb7",
+        "https://fish.audio/?fpr=c2c1tf",
+        "https://www.weekly10x.com/",
+        "https://youtu.be/wCvIHkuZYYs",
+        "https://www.youtube.com/watch?si=v8MYMX80fi3ykjvh&v=oA8z3LrEjU0&feature=youtu.be",
+        "https://x.com/0xMovez/status/2104216919033192746",
+        "https://magicpath.ai",
+        "https://shotbase.link/lukas-margerie",
+        "https://x.com/lukas_margerie",
+        "https://www.linkedin.com/in/lukas-margerie-99196118a"
+      ],
+      "design_mcp_implications_proposed": [
+        "Export a motion style contract and a beat/state sheet before rendering, preserving reference grammar separately from brand content.",
+        "Separate renderer/runtime selection from the language model; render contract must include deterministic frame production and outputs.",
+        "Track real call counts, retries and time rather than treating a single top-level prompt as a single execution."
+      ],
+      "evaluation_ideas_proposed": [
+        "Verify actual product screenshots/logo identity, sampled timing, audio/picture alignment and final rendered frames.",
+        "Compare first-pass output with a bounded critique loop on owned/permitted media; report all iterations."
+      ],
+      "unverified_promotional_or_technical_claims": [
+        "The prompt/harness percentage split is rhetorical, not a controlled attribution experiment.",
+        "Fish Audio promotional access, competitor comparisons, cost and speed require current primary verification; sponsorship is disclosed in the captions.",
+        "Reference-video downloads/reuse, voice cloning permissions and claims about example production costs are unverified here."
+      ]
+    },
+    {
+      "video_id": "EUavfcfHtu4",
+      "title": "Your AI Website Looks Like Slop. Here's the Free Fix.",
+      "channel": "The Next New Thing",
+      "url": "https://www.youtube.com/watch?v=EUavfcfHtu4",
+      "review_status": "full supplied English captions read",
+      "visual_inspection": false,
+      "independent_execution_test": false,
+      "caption_file": "transcripts/EUavfcfHtu4.txt",
+      "caption_sha256": "350165d3b23622dcaa9107889ed19e39c9a1b765e7de87c15cbe744355635ec8",
+      "caption_words_including_timestamps": 4341,
+      "timestamp_notes": [
+        {
+          "timestamp": "00:54",
+          "seconds": 54,
+          "url": "https://www.youtube.com/watch?v=EUavfcfHtu4&t=54s",
+          "caption_grounded_note": "Impeccable interview and world-building produce reviewable creative directions, show their inspiration and record a chosen direction before building."
+        },
+        {
+          "timestamp": "06:14",
+          "seconds": 374,
+          "url": "https://www.youtube.com/watch?v=EUavfcfHtu4&t=374s",
+          "caption_grounded_note": "Impeccable Live exposes design-system information and element selection on the development site; annotations, drawings, local text edits and requested variants are sent back as events to the coding agent."
+        },
+        {
+          "timestamp": "15:33",
+          "seconds": 933,
+          "url": "https://www.youtube.com/watch?v=EUavfcfHtu4&t=933s",
+          "caption_grounded_note": "Creator describes a Rust deterministic pattern detector installed through hooks, complementing the agent's qualitative critique; later examples discuss function as well as appearance."
+        }
+      ],
+      "named_tools_or_mechanisms": [
+        "Impeccable",
+        "Impeccable Worlds",
+        "Impeccable Live",
+        "Codex",
+        "Claude Code",
+        "Cursor",
+        "Renaissance Geek",
+        "Zapier (sponsor)"
+      ],
+      "repository_links_in_captured_description": [
+        "https://github.com/pbakaus/impeccable"
+      ],
+      "all_exact_description_links": [
+        "https://thenextnewthing.ai/my-resources",
+        "https://zapier.com/",
+        "https://github.com/pbakaus/impeccable",
+        "https://thenextnewthing.ai/l/sponsor",
+        "https://thenextnewthing.ai/"
+      ],
+      "design_mcp_implications_proposed": [
+        "Treat design feedback as structured element-scoped events with source selection, annotations and a retained chosen variant.",
+        "Separate deterministic checks (tokens, layout/accessibility patterns) from subjective model critique.",
+        "Preserve the approved direction when applying targeted changes; support explicit accept/discard for variants."
+      ],
+      "evaluation_ideas_proposed": [
+        "Can a selected DOM element and annotation map reliably to the intended source component and survive rerender?",
+        "Test accepted versus discarded variants, feedback-event delivery and keyboard/accessibility findings on actual pages."
+      ],
+      "unverified_promotional_or_technical_claims": [
+        "Live workflow behavior and detector performance are narrated demonstrations, not independently executed tests.",
+        "Production-ready acceptance and universal editor compatibility should not be inferred without checking the current repo/client.",
+        "Free/pro/beta product claims are time-sensitive; the captions disclose a weak-model hiccup and manual polling during the demo."
+      ]
+    },
+    {
+      "video_id": "-bv2xKQzZio",
+      "title": "Creator Of The Best Design Skill Just Unveiled His AI Design Workflow",
+      "channel": "AI LABS",
+      "url": "https://www.youtube.com/watch?v=-bv2xKQzZio",
+      "review_status": "full supplied English captions read",
+      "visual_inspection": false,
+      "independent_execution_test": false,
+      "caption_file": "transcripts/-bv2xKQzZio.txt",
+      "caption_sha256": "edc8f955587747c0d02bbade104e22432efceee69ce80d1a4d1b776542a860f2",
+      "caption_words_including_timestamps": 3971,
+      "timestamp_notes": [
+        {
+          "timestamp": "00:53",
+          "seconds": 53,
+          "url": "https://www.youtube.com/watch?v=-bv2xKQzZio&t=53s",
+          "caption_grounded_note": "Workflow prioritizes short prompts with strong visual references; screenshot/reference discovery is distinct from later implementation."
+        },
+        {
+          "timestamp": "03:39",
+          "seconds": 219,
+          "url": "https://www.youtube.com/watch?v=-bv2xKQzZio&t=219s",
+          "caption_grounded_note": "Build several lightweight targets/mockups before the full application; compare side by side and on small screens. Static layout should be stabilized before animation is added."
+        },
+        {
+          "timestamp": "11:53",
+          "seconds": 713,
+          "url": "https://www.youtube.com/watch?v=-bv2xKQzZio&t=713s",
+          "caption_grounded_note": "Independent fresh-context reviewers judge the output; cook packages a brief, saved references, screenshots, side-by-side comparisons and scored rounds into a bounded loop."
+        }
+      ],
+      "named_tools_or_mechanisms": [
+        "Leon Lin / Taste Skill",
+        "cook",
+        "Inspo MCP (caption mention; exact URL not supplied)",
+        "Awwwards MCP (caption mention; exact URL not supplied)",
+        "Agent Browser",
+        "Claude Code",
+        "Codex",
+        "MetalBear / mirrord (sponsor)"
+      ],
+      "repository_links_in_captured_description": [
+        "https://github.com/Leonxlnx/cook"
+      ],
+      "all_exact_description_links": [
+        "https://ailabspro.io/?v=-bv2xKQzZio",
+        "https://www.theroundup.so/",
+        "https://autometa.dev/yt",
+        "https://github.com/Leonxlnx/cook",
+        "https://x.com/LexnLin/status/2116662591363690999"
+      ],
+      "design_mcp_implications_proposed": [
+        "Reference acquisition, target selection and implementation should be separate resumable stages.",
+        "Keep original references, design brief, per-round screenshots and reviewer instructions as artifacts.",
+        "Make time/usage limits and stopping conditions explicit; a subjective target percentage is not an objective visual metric."
+      ],
+      "evaluation_ideas_proposed": [
+        "Blind-reference comparison plus deterministic design-token/accessibility checks; distinguish self-score from independent evidence.",
+        "Verify that animation refinements preserve approved static layout and selected direction."
+      ],
+      "unverified_promotional_or_technical_claims": [
+        "High percentage-match prompts and reviewer score thresholds are motivational targets, not calibrated accuracy measures.",
+        "Trending/quality claims and reports that much longer runtimes improve output are not controlled comparisons.",
+        "The cited X article and cook repository require their own source/version review before adoption."
+      ]
+    },
+    {
+      "video_id": "mav15aW9lLM",
+      "title": "Why Your Enterprise Tech Stack Isn\u2019t Ready for AI Agents \u2014 Christopher Lovejoy & Saul Howard",
+      "channel": "AI Engineer",
+      "url": "https://www.youtube.com/watch?v=mav15aW9lLM",
+      "review_status": "full supplied English captions read",
+      "visual_inspection": false,
+      "independent_execution_test": false,
+      "caption_file": "transcripts/mav15aW9lLM.txt",
+      "caption_sha256": "43b120d9ad5a6bcfdecb17ede9ab0d80660a864e505f7a8df1a6624277b94c32",
+      "caption_words_including_timestamps": 3898,
+      "timestamp_notes": [
+        {
+          "timestamp": "05:23",
+          "seconds": 323,
+          "url": "https://www.youtube.com/watch?v=mav15aW9lLM&t=323s",
+          "caption_grounded_note": "Enterprise auditability is framed as complete actions, data access and authorization evidence; an append-only event/transaction log is proposed as a foundation."
+        },
+        {
+          "timestamp": "10:26",
+          "seconds": 626,
+          "url": "https://www.youtube.com/watch?v=mav15aW9lLM&t=626s",
+          "caption_grounded_note": "Schema-driven immutable object storage is separated from orchestration events; events point to data objects so debugging views can omit sensitive payloads."
+        },
+        {
+          "timestamp": "13:47",
+          "seconds": 827,
+          "url": "https://www.youtube.com/watch?v=mav15aW9lLM&t=827s",
+          "caption_grounded_note": "Human and model agents share action/context contracts; later replay and human/model comparisons are proposed as privacy-preserving evaluation primitives."
+        }
+      ],
+      "named_tools_or_mechanisms": [
+        "Christopher Lovejoy",
+        "Saul Howard",
+        "Anthropic",
+        "Anterior",
+        "event sourcing / transaction log",
+        "schema-driven object storage",
+        "human\u2013agent equivalency"
+      ],
+      "repository_links_in_captured_description": [],
+      "all_exact_description_links": [
+        "https://x.com/ChrisLovejoy_",
+        "https://www.chrislovejoy.me",
+        "https://x.com/saulhoward",
+        "https://linkedin.com/in/saulhoward",
+        "https://ai.engineer/talks/mav15aW9lLM-why-your-enterprise-tech-stack-isn-t-ready-for-ai-agents-and-what-to-build-instead",
+        "https://ai.engineer"
+      ],
+      "design_mcp_implications_proposed": [
+        "Use immutable evidence/reference handles in a design workflow event ledger, with original assets stored separately from agent instructions and logs.",
+        "The same review task can be represented as a human UI or a model prompt without changing downstream artifact contracts.",
+        "Version the source evidence and contracts so a changed prompt or renderer can be replayed against owned/permitted fixtures."
+      ],
+      "evaluation_ideas_proposed": [
+        "Reconstruct which reference version, token set, authorization and critic result produced a given artifact.",
+        "Ensure trace/operational access does not automatically reveal private client assets or reference-provider credentials."
+      ],
+      "unverified_promotional_or_technical_claims": [
+        "This is architecture guidance from a healthcare talk, not evidence of design-MCP performance or compliance certification.",
+        "Claims that auditability/evals become trivial depend on complete capture, replayable effects and correct storage/access controls.",
+        "No implementation repository is linked in the captured description."
+      ]
+    },
+    {
+      "video_id": "aD9X6Lc3dVk",
+      "title": "10 GitHub Repos to 10x Your AI Motion Graphics",
+      "channel": "Matt Penny | Applied AI",
+      "url": "https://www.youtube.com/watch?v=aD9X6Lc3dVk",
+      "review_status": "full supplied English captions read",
+      "visual_inspection": false,
+      "independent_execution_test": false,
+      "caption_file": "transcripts/aD9X6Lc3dVk.txt",
+      "caption_sha256": "f5c7547f2c0792d29a0cefa8cc7e3f522ceb0cd222a01e3e828db7ab0e6a7a74",
+      "caption_words_including_timestamps": 3542,
+      "timestamp_notes": [
+        {
+          "timestamp": "00:45",
+          "seconds": 45,
+          "url": "https://www.youtube.com/watch?v=aD9X6Lc3dVk&t=45s",
+          "caption_grounded_note": "Style packs and code libraries provide distinct rendering capabilities: curated film looks, Three.js scenes and PixelFX effects rather than a new language-model capability."
+        },
+        {
+          "timestamp": "04:54",
+          "seconds": 294,
+          "url": "https://www.youtube.com/watch?v=aD9X6Lc3dVk&t=294s",
+          "caption_grounded_note": "Blender MCP is presented as the tool-connection example; later prompt packs and ClaudeAnimationBase supply reusable animation recipes/assets."
+        },
+        {
+          "timestamp": "08:59",
+          "seconds": 539,
+          "url": "https://www.youtube.com/watch?v=aD9X6Lc3dVk&t=539s",
+          "caption_grounded_note": "React Three Rapier, react-postprocessing and librosa address different needs: physics, image post-processing and audio/beat timing; Video ShotCraft supplies promo templates."
+        }
+      ],
+      "named_tools_or_mechanisms": [
+        "Lemo Opuscar",
+        "Three.js",
+        "PixelFX",
+        "Blender MCP",
+        "awesome-opus5-5-videos",
+        "opus-video-prompts",
+        "ClaudeAnimationBase",
+        "React Three Rapier",
+        "react-postprocessing",
+        "librosa",
+        "Video ShotCraft"
+      ],
+      "repository_links_in_captured_description": [
+        "https://github.com/lemomo-ai/lemo-opuscar",
+        "https://github.com/mrdoob/three.js",
+        "https://github.com/patch-gg/pixelfx",
+        "https://github.com/ahujasid/mcp-for-blender",
+        "https://github.com/yihui-dev/awesome-opus5-5-videos",
+        "https://github.com/joeseesun/opus-video-prompts",
+        "https://github.com/JohnHeibel/ClaudeAnimationBase",
+        "https://github.com/pmndrs/react-three-rapier",
+        "https://github.com/pmndrs/react-postprocessing",
+        "https://github.com/librosa/librosa",
+        "https://github.com/Vincentwei1021/video-shotcraft"
+      ],
+      "all_exact_description_links": [
+        "https://go.its-applied-ai.com/go/d6h3jt0",
+        "https://github.com/lemomo-ai/lemo-opuscar",
+        "https://github.com/mrdoob/three.js",
+        "https://github.com/patch-gg/pixelfx",
+        "https://github.com/ahujasid/mcp-for-blender",
+        "https://github.com/yihui-dev/awesome-opus5-5-videos",
+        "https://github.com/joeseesun/opus-video-prompts",
+        "https://github.com/JohnHeibel/ClaudeAnimationBase",
+        "https://github.com/pmndrs/react-three-rapier",
+        "https://github.com/pmndrs/react-postprocessing",
+        "https://github.com/librosa/librosa",
+        "https://github.com/Vincentwei1021/video-shotcraft"
+      ],
+      "design_mcp_implications_proposed": [
+        "Catalog code libraries, prompt/style packs, assets and actual MCP adapters as different source types.",
+        "Route a brief to the renderer/capability it needs rather than loading every library into every prompt.",
+        "Record dependency versions and asset licenses before bundling a reusable style/template."
+      ],
+      "evaluation_ideas_proposed": [
+        "Verify chart/physics/science claims from data and code, not just attractive animation.",
+        "Check deterministic render reproducibility, frame/audio timing, resource budget and dependencies for each chosen recipe."
+      ],
+      "unverified_promotional_or_technical_claims": [
+        "The creator's repository rankings, one-shot results and cost/replacement claims are unverified.",
+        "Blender MCP's ability to do anything a human can is an overbroad claim, not a proven contract.",
+        "Listed repositories were named and linked; their current code, licenses and security were not audited in this caption pass."
+      ]
+    },
+    {
+      "video_id": "_SVU3oC4JX8",
+      "title": "25 Tricks to Level Up Claude Design in 13 Mins",
+      "channel": "Jay E | RoboNuggets",
+      "url": "https://www.youtube.com/watch?v=_SVU3oC4JX8",
+      "review_status": "full supplied English captions read",
+      "visual_inspection": false,
+      "independent_execution_test": false,
+      "caption_file": "transcripts/_SVU3oC4JX8.txt",
+      "caption_sha256": "5e85f3c504603cb3903479a6509c5b6d4c0a553e8c04dc026ae7ed13271ab7f0",
+      "caption_words_including_timestamps": 3126,
+      "timestamp_notes": [
+        {
+          "timestamp": "00:32",
+          "seconds": 32,
+          "url": "https://www.youtube.com/watch?v=_SVU3oC4JX8&t=32s",
+          "caption_grounded_note": "Design-system creation imports fonts, logos, assets and reference styles; the presenter suggests shortlisting candidate systems before adopting one."
+        },
+        {
+          "timestamp": "06:02",
+          "seconds": 362,
+          "url": "https://www.youtube.com/watch?v=_SVU3oC4JX8&t=362s",
+          "caption_grounded_note": "A personal reference library saves screenshots and notes; later reusable UI components, SVG/icon packs and source-specific code examples are added to that system."
+        },
+        {
+          "timestamp": "12:02",
+          "seconds": 722,
+          "url": "https://www.youtube.com/watch?v=_SVU3oC4JX8&t=722s",
+          "caption_grounded_note": "Word-timestamped narration is used to identify moments for HyperFrames graphics; a personal design OS indexes reusable assets and designs for future projects."
+        }
+      ],
+      "named_tools_or_mechanisms": [
+        "Claude Design / Claude Code",
+        "Refero Styles (caption rendered as referral)",
+        "Fontshare",
+        "Fontesk",
+        "FontJoy",
+        "Kie.ai",
+        "Rubric References",
+        "Impeccable",
+        "ASD-STE100",
+        "21st.dev",
+        "React Bits",
+        "Canvas UI",
+        "Iconify",
+        "Flaticon",
+        "Lordicon",
+        "Creator's Toolbox",
+        "Apple HIG",
+        "GSAP",
+        "Whisper",
+        "HyperFrames"
+      ],
+      "repository_links_in_captured_description": [],
+      "all_exact_description_links": [
+        "https://www.skool.com/robonuggets-free/classroom/750914f0?md=06efe68ca21248c08017b6ae204a794a",
+        "https://www.skool.com/robonuggets",
+        "https://getrendo.app/?v=n76",
+        "https://www.getrubric.app/",
+        "https://blotato.com/?ref=robonuggets",
+        "https://n8n.partnerlinks.io/o3jqtj032c02",
+        "https://www.make.com/en/register?pc=robonuggets",
+        "https://try.elevenlabs.io/m5mn2jkv5rzk",
+        "https://www.apify.com?fpr=sffv1",
+        "https://www.youtube.com/@RoboNuggets",
+        "https://www.instagram.com/robonuggets",
+        "https://www.tiktok.com/@robonuggets",
+        "https://www.twitter.com/robonuggets",
+        "https://www.linkedin.com/in/j-enri/",
+        "https://robolabs.so"
+      ],
+      "design_mcp_implications_proposed": [
+        "A reference schema should include screenshot plus user note, source URL, fonts/tokens and permitted reuse.",
+        "Retrieve existing approved projects and components before generating new ones.",
+        "Represent transcript-aligned motion as time-coded cues linked to reusable graphic assets."
+      ],
+      "evaluation_ideas_proposed": [
+        "Check asset retrieval by both text metadata and source identity; verify approved brand constraints remain unchanged.",
+        "Test transcript cue alignment, reduced motion and keyboard/mobile behavior rather than accepting a visually impressive preview alone."
+      ],
+      "unverified_promotional_or_technical_claims": [
+        "Gallery counts, free-resource descriptions, provider pricing and universal quality claims were not independently verified.",
+        "Claims about official /design behavior are time-sensitive and were not tested in this review.",
+        "Mixing design systems is the presenter's suggestion; it should not override an existing approved client design contract."
+      ]
+    },
+    {
+      "video_id": "zg-vMVGQAQw",
+      "title": "Claude Code + Seedance 2.5 = Cinematic Websites",
+      "channel": "Kyle Skelly",
+      "url": "https://www.youtube.com/watch?v=zg-vMVGQAQw",
+      "review_status": "full supplied English captions read",
+      "visual_inspection": false,
+      "independent_execution_test": false,
+      "caption_file": "transcripts/zg-vMVGQAQw.txt",
+      "caption_sha256": "127b7bd1bbfde93a52484393da8bb0414d1472bc79ee9db7f57f48cf1b4e56d2",
+      "caption_words_including_timestamps": 2764,
+      "timestamp_notes": [
+        {
+          "timestamp": "01:17",
+          "seconds": 77,
+          "url": "https://www.youtube.com/watch?v=zg-vMVGQAQw&t=77s",
+          "caption_grounded_note": "Product imagery is supplied as a generation reference to reduce identity drift; the presenter later distinguishes a concept visualization from real product imagery."
+        },
+        {
+          "timestamp": "04:33",
+          "seconds": 273,
+          "url": "https://www.youtube.com/watch?v=zg-vMVGQAQw&t=273s",
+          "caption_grounded_note": "A chosen Figma frame is handed to Claude Code via Dev Mode prompt and implemented with Astro, before further media and scroll refinements."
+        },
+        {
+          "timestamp": "07:50",
+          "seconds": 470,
+          "url": "https://www.youtube.com/watch?v=zg-vMVGQAQw&t=470s",
+          "caption_grounded_note": "A video is made sticky and progress-bound to scrolling with feature overlays; a generated unwanted logo is noticed and erased later."
+        }
+      ],
+      "named_tools_or_mechanisms": [
+        "Figma",
+        "Claude Code",
+        "Astro",
+        "Higgsfield",
+        "Seedance 2.5",
+        "Photoshop (fallback mention)"
+      ],
+      "repository_links_in_captured_description": [],
+      "all_exact_description_links": [
+        "https://higgsfield.ai/s/seedance-2-5-kyleslyf-wfteLM",
+        "https://futuredesigner.io/",
+        "https://x.com/KyleSkelly",
+        "https://kyleskelly.com"
+      ],
+      "design_mcp_implications_proposed": [
+        "Keep approved product assets and generated concept variants distinct in the manifest.",
+        "A design MCP handoff should bind a specific Figma frame to its tokens/assets and target implementation, then verify the rendered result.",
+        "Scroll-driven video needs a timeline/overlay contract, not just a video URL."
+      ],
+      "evaluation_ideas_proposed": [
+        "Inspect generated assets for product geometry, invented logos/text and brand drift; label concept media clearly.",
+        "Test media loading, mobile/reduced-motion behavior and scroll/video synchronization; add SEO/CMS/backend checks separately."
+      ],
+      "unverified_promotional_or_technical_claims": [
+        "Visual fidelity, mobile quality and model superiority are presenter judgments, not our tested results.",
+        "Higgsfield sponsorship is stated at the start; early-access/model resolution/duration promotions are time-sensitive.",
+        "The presenter explicitly says the site is not ready to ship and still needs SEO and CMS/backend work."
+      ]
+    },
+    {
+      "video_id": "Zt0O2WUDrz4",
+      "title": "This FREE Open-Source Video Agent Is WILD",
+      "channel": "Julian Goldie SEO",
+      "url": "https://www.youtube.com/watch?v=Zt0O2WUDrz4",
+      "review_status": "full supplied English captions read",
+      "visual_inspection": false,
+      "independent_execution_test": false,
+      "caption_file": "transcripts/Zt0O2WUDrz4.txt",
+      "caption_sha256": "18f03d20ef40ffd9a195076461707fe420203b534c18f1895596ef07f8ed5557",
+      "caption_words_including_timestamps": 2275,
+      "timestamp_notes": [
+        {
+          "timestamp": "01:28",
+          "seconds": 88,
+          "url": "https://www.youtube.com/watch?v=Zt0O2WUDrz4&t=88s",
+          "caption_grounded_note": "Open Montage is described as a playbook/skills system where the coding agent researches, scripts, plans scenes, creates assets and edits, with creative checkpoints."
+        },
+        {
+          "timestamp": "02:48",
+          "seconds": 168,
+          "url": "https://www.youtube.com/watch?v=Zt0O2WUDrz4&t=168s",
+          "caption_grounded_note": "Presenter claims a zero-key path using offline narration and public footage, with optional paid models and renderer selection between Remotion and HyperFrames."
+        },
+        {
+          "timestamp": "07:23",
+          "seconds": 443,
+          "url": "https://www.youtube.com/watch?v=Zt0O2WUDrz4&t=443s",
+          "caption_grounded_note": "Recommended setup starts with the zero-key route, a reference video and visible decision/progress logs; the surrounding video repeatedly promotes an Agent OS community."
+        }
+      ],
+      "named_tools_or_mechanisms": [
+        "Open Montage",
+        "Agent OS (creator product)",
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "Hermes",
+        "fal.ai",
+        "Remotion",
+        "HyperFrames",
+        "archive.org",
+        "Wikimedia",
+        "GPT Image 2"
+      ],
+      "repository_links_in_captured_description": [],
+      "all_exact_description_links": [
+        "https://www.skool.com/ai-profit-lab-7462/about"
+      ],
+      "design_mcp_implications_proposed": [
+        "A reusable production workflow should expose stage artifacts, chosen tools and budget/approval decisions.",
+        "Preserve brand context across jobs while keeping reference assets and generated content traceable.",
+        "Treat this as a research lead until its actual repository and contracts are identified."
+      ],
+      "evaluation_ideas_proposed": [
+        "Verify the claimed offline/no-key path and renderer dependencies on permitted assets before adopting it.",
+        "Check whether checkpoints, cost estimates and resume behavior exist in code rather than assuming them from the narration."
+      ],
+      "unverified_promotional_or_technical_claims": [
+        "The captured description links only a community, not the Open Montage repository; exact repository identity remains unresolved.",
+        "Open-source, star count, first-of-kind, zero-cost, output-quality and full-team-replacement claims are not independently verified.",
+        "No technical execution or visual inspection was performed; this is a highly promotional narrated account."
+      ]
+    },
+    {
+      "video_id": "OcaVazuIbl4",
+      "title": "5 Skills I Use to Design Beautiful Websites With Codex",
+      "channel": "WPDev",
+      "url": "https://www.youtube.com/watch?v=OcaVazuIbl4",
+      "review_status": "full supplied English captions read",
+      "visual_inspection": false,
+      "independent_execution_test": false,
+      "caption_file": "transcripts/OcaVazuIbl4.txt",
+      "caption_sha256": "de3e59057c1e28a103f7519806ee6a14ae1e1326f422157c9f74eef2c4158fc3",
+      "caption_words_including_timestamps": 1396,
+      "timestamp_notes": [
+        {
+          "timestamp": "01:28",
+          "seconds": 88,
+          "url": "https://www.youtube.com/watch?v=OcaVazuIbl4&t=88s",
+          "caption_grounded_note": "Anthropic frontend-design skill supplies an initial direction; later Impeccable is used for targeted quieting and motion changes while preserving the chosen design."
+        },
+        {
+          "timestamp": "04:47",
+          "seconds": 287,
+          "url": "https://www.youtube.com/watch?v=OcaVazuIbl4&t=287s",
+          "caption_grounded_note": "Vercel web-design-guidelines reviews keyboard access, focus, tap targets, semantics and reduced-motion behavior near the end."
+        },
+        {
+          "timestamp": "05:39",
+          "seconds": 339,
+          "url": "https://www.youtube.com/watch?v=OcaVazuIbl4&t=339s",
+          "caption_grounded_note": "A custom skill carries business/style and WordPress requirements; the approved frontend is converted to an editable Gutenberg block theme and content edits are checked."
+        }
+      ],
+      "named_tools_or_mechanisms": [
+        "Codex",
+        "Anthropic frontend-design skill",
+        "Impeccable",
+        "UI UX Pro Max",
+        "Vercel web-design-guidelines",
+        "skill-creator",
+        "React",
+        "Tailwind",
+        "WordPress / Gutenberg",
+        "Airlift (description link)"
+      ],
+      "repository_links_in_captured_description": [
+        "https://github.com/anthropics/skills/tree/main/skills/frontend-design",
+        "https://github.com/pbakaus/impeccable",
+        "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+        "https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines"
+      ],
+      "all_exact_description_links": [
+        "https://airlift.net/?utm_source=youtube&utm_medium=social",
+        "https://drive.google.com/drive/folders/1rfPl3s8-c1o7YXl22lY64DhUfd5hu7be?usp=sharing",
+        "https://github.com/anthropics/skills/tree/main/skills/frontend-design",
+        "https://github.com/pbakaus/impeccable",
+        "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+        "https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines"
+      ],
+      "design_mcp_implications_proposed": [
+        "Route separate stages to direction, targeted polish, options, experience QA and platform packaging; they are skill instructions, not separate MCP protocols.",
+        "A design contract should include editability and content-change behavior alongside the visual specification.",
+        "Preserve the approved design during platform conversion."
+      ],
+      "evaluation_ideas_proposed": [
+        "Change real headings, images and button text in the target CMS and verify layout/motion survive.",
+        "Verify keyboard menu, focus visibility and prefers-reduced-motion behavior in the final artifact."
+      ],
+      "unverified_promotional_or_technical_claims": [
+        "Before/after quality and claimed theme-editability are creator demonstrations, not independently repeated tests.",
+        "Claims of style-library coverage and skill benefits require current repository inspection.",
+        "The captured shared Drive folder was not opened in this caption review."
+      ]
+    }
+  ]
+}

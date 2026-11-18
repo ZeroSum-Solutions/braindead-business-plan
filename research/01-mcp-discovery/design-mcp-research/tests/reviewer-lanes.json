@@ -1,0 +1,22 @@
+{
+  "scope": "Expanded pilot code packet, not live vendor benchmark",
+  "lanes": {
+    "deepseek-status": {
+      "lane": "deepseek",
+      "exit": 0
+    },
+    "carbon-status": {
+      "lane": "carbon",
+      "exit": "timeout"
+    },
+    "grok-status": {
+      "lane": "grok",
+      "exit": "timeout"
+    },
+    "sol-status": {
+      "lane": "sol",
+      "exit": 0
+    }
+  },
+  "note": "Unavailable lanes are not counted as clean; verified findings were consolidated by Opus5.5 in one batch."
+}

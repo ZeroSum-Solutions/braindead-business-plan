@@ -1,0 +1,286 @@
+00:00 Color is one of the most important parts
+00:02 of graphic design. So, essentially, what
+00:04 I'm saying is you cannot afford to mess
+00:06 it up. And that's what this full guide
+00:08 color video is all about. And hey, let's
+00:10 kick things off with an insightful
+00:12 visual experiment.
+00:13 So, according to standard color theory,
+00:16 red means danger or passion, right?
+00:19 Yet, this luxury watch advertisement
+00:21 uses red.
+00:23 This Formula 1 poster uses red. And
+00:26 Netflix uses red as well. It's the same
+00:29 color, essentially, but a completely
+00:30 different feeling or meaning across the
+00:32 board. Nobody looks at premium watch
+00:35 advert and thinks, "This feels
+00:37 dangerous." Nobody opens up Netflix and
+00:39 thinks, "How romantic." I guess Netflix
+00:42 and chill is kind of close. But anyway,
+00:44 this is because one of the biggest myths
+00:46 in graphic design is that colors have
+00:47 fixed meanings. They don't. At least,
+00:50 not in the way many people have actually
+00:52 been taught. And I'm here to properly
+00:54 teach you color theory in the first part
+00:56 of this video. Because the truth is that
+00:58 color psychology isn't completely wrong
+01:00 as such. It's just sort of incomplete in
+01:02 some people's minds.
+01:04 The thing they are normally missing is
+01:05 that context is super super important
+01:08 when considering the meaning of color.
+01:10 For example, the typography changes the
+01:13 meaning.
+01:14 The imagery changes the meaning.
+01:16 >> [music]
+01:16 >> The industry changes the meaning. And of
+01:18 course, the audience changes the
+01:19 meaning, too. In a fact, I could take
+01:22 the exact same shade of red and make it
+01:24 feel premium,
+01:26 make it feel loud,
+01:27 or make it feel playful.
+01:29 And that's without ever changing the
+01:30 color itself.
+01:32 But yes, color psychology is real, of
+01:34 course. But it's more nuanced than a lot
+01:36 of designers realize. You do need to
+01:39 consider everything from imagery,
+01:40 typeface psychology, layout, and the
+01:42 whole nine yards. And throughout this
+01:45 guide, you'll see that color is often
+01:46 doing far less work than people think. A
+01:49 lot of what we give color credit for is
+01:51 actually being ushered along by
+01:52 hierarchy, by contrast, placement,
+01:55 context, strategy, and everything else.
+01:57 those design principles. And once you
+01:59 understand those things, color almost,
+02:01 if by magic, becomes much more easier to
+02:03 work with.
+02:05 So, to take things a bit further, I like
+02:07 to personally think about color as
+02:09 operating across five different layers.
+02:11 And we are going to go through those
+02:13 layers right now. And after that, we're
+02:14 going to build a system around them.
+02:16 Yes, you're going to get all sorts of
+02:17 value from this color guide video today.
+02:20 So, the first layer of color is what you
+02:22 might think of as the functional colors
+02:24 on your designs. Functional colors exist
+02:27 to help people understand information,
+02:28 essentially. So, think about buttons,
+02:31 navigation systems, warnings, status
+02:33 indicators, dashboards, all that good
+02:35 stuff.
+02:36 And so, before we start worrying about
+02:37 emotion, branding, or visual styles, we
+02:40 should ask a very simple question. Can
+02:42 people understand what they are looking
+02:43 at?
+02:44 If the answer is no, then it doesn't
+02:46 really matter how good the palette is.
+02:48 The color has failed its primary job.
+02:52 The second layer is emotional color,
+02:53 which is the layer that most designers
+02:55 are already familiar with.
+02:57 Certain colors absolutely influence how
+02:59 people feel. Warm colors can feel
+03:01 energetic, cooler colors can feel
+03:03 calmer. Certain palettes can feel
+03:05 playful, while others feel serious. And
+03:07 of course, you have things like
+03:08 desaturation, tints, vibrance, and so
+03:10 on.
+03:11 But, the problem is that people often
+03:12 take these ideas too far, too literally.
+03:15 Blue can communicate trust, for sure.
+03:18 But, it can also feel cold, it can feel
+03:19 corporate, clinical, modern, premium, or
+03:21 even boring, depending on how it's used.
+03:24 Emotional color is useful, but it should
+03:26 be treated as a guide and not a rule
+03:28 book.
+03:29 And the third layer is cultural color.
+03:31 And really, I think this is one of the
+03:32 most overlooked areas of design.
+03:35 Color meanings change dramatically,
+03:37 depending on where your audience comes
+03:38 from. For example, white is often
+03:40 associated with weddings, purity, and
+03:42 celebrations throughout much of the
+03:44 Western world. Yet, in parts of Asia,
+03:46 white has historically been associated
+03:48 with mourning and funerals.
+03:50 Green might communicate sustainability
+03:52 to one audience, finance to another
+03:54 audience, and religion to another. And
+03:56 as designers increasingly work for
+03:58 global audiences, understanding cultural
+04:00 context becomes incredibly important.
+04:04 The fourth layer is competitive color,
+04:06 which is one of my favorite ways to
+04:08 think about color strategy. Most
+04:10 industries gradually develop color
+04:12 monopolies. Banks love blue, luxury
+04:14 brands love black and gold, eco brands
+04:17 love green, technology companies often,
+04:19 you know, lean heavily towards blue and
+04:20 purple.
+04:21 >> [music]
+04:21 >> These color associations become
+04:23 reinforced over time because they
+04:24 actually work. But here's where a mature
+04:27 designer can step in. This knowledge
+04:29 creates an interesting strategic
+04:30 decision. Do you fit into this, or do
+04:33 you want to stand out? Sometimes using
+04:35 the established industry color instantly
+04:37 builds trust because audiences already
+04:40 associate with that sector, but
+04:42 sometimes it can actually make you
+04:43 disappear into a sea of identical
+04:45 competition, aka bad juju. With
+04:48 knowledge comes power, and with this
+04:51 power you decide for the best.
+04:53 And that brings us to the fifth and
+04:55 highest layer, the strategic color.
+04:57 Instead of asking what color looks good,
+05:00 professional designers ask what this
+05:01 color is trying to achieve. Is it trying
+05:04 to attract attention, build trust,
+05:06 differentiate from competitors, as we've
+05:08 discussed earlier. And once you actually
+05:10 start asking yourself this as a
+05:11 designer, color decisions become far
+05:13 easier because you're no longer just
+05:15 decorating a design as such.
+05:18 I realized more recently that being a
+05:20 designer at times is mostly just finding
+05:22 things, replying to things, and
+05:24 remembering where somebody sent
+05:26 something, which of course can be
+05:27 somewhat life or straining.
+05:30 But something that aims to totally
+05:31 change that and flip it on its head is
+05:33 Superhuman Mail. I what I actually like
+05:36 about it is that it doesn't feel like
+05:37 one of those tools trying to completely
+05:39 reinvent mail. It mostly just removes a
+05:41 lot of the headaches around the whole
+05:43 email thing as a designer. For example,
+05:46 this Ask AI feature is genuinely useful.
+05:49 I can just ask something like, "Where
+05:51 did the client mention the final
+05:53 dimensions?" And it pulls it up
+05:54 instantly instead of me spending 15
+05:56 minutes digging through old threads like
+05:58 I'm searching for ancient scriptures or
+06:00 something. And I'll be honest, I thought
+06:02 the write with voice thing was going to
+06:04 be terrible, broken, just not usable.
+06:07 Because normally AI written emails sound
+06:10 incredibly obvious, right? Like somebody
+06:12 trying far too hard to sound
+06:14 professional. But this actually keeps
+06:16 the way you naturally speak surprisingly
+06:18 well, which means replies still sound
+06:20 like you instead of sounding weirdly
+06:22 robotic or overly formal. And then
+06:24 there's auto drafts, which is probably
+06:26 the feature I ended up appreciating the
+06:28 most over time. Mainly because
+06:30 follow-ups are one of those things,
+06:31 those tiny things that slowly drain your
+06:33 energy throughout the day. Having those
+06:35 replies drafted and ready to go
+06:37 genuinely makes the whole communication
+06:39 side of work feel so much lighter.
+06:41 Basically, it's just less mental
+06:42 clutter, which is probably one of the
+06:44 biggest compliments I can give a tool
+06:46 like this. And so, if you do want to try
+06:48 Superhuman Mail yourself, you can get 1
+06:51 month free with my link down below. And
+06:53 thanks to them for sponsoring this part
+06:55 of today's video.
+06:57 Now, let's take all of these ideas and
+06:59 turn them into a practical system that
+07:00 you can actually use right now. That
+07:02 would be pretty nice, right?
+07:04 For this system to work, it helps to
+07:06 think of your colors as having different
+07:08 jobs.
+07:09 So first, you have your primary color.
+07:12 This is the hero color, if you will.
+07:14 It's the color most strongly associated
+07:16 with that brand, maybe the product, or
+07:18 the concept. And this is often where
+07:20 your emotional, your cultural, your
+07:22 competitive, and your strategic
+07:23 decisions we spoke about earlier begin
+07:25 to show themselves. It's essentially the
+07:28 color carrying the identity of the
+07:29 project.
+07:31 Then you have your secondary color.
+07:33 This color exists to support the primary
+07:35 color.
+07:36 It can add flexibility, it can add
+07:38 depth, and it can add variation without
+07:40 trying to steal the spotlight.
+07:42 In many cases, this is where you can
+07:44 reinforce the emotional direction of a
+07:46 brand or introduce additional visual
+07:48 characters without disrupting the
+07:49 overall message.
+07:52 And after that, comes your accent color.
+07:54 This is where attention lives. So,
+07:57 things like the call to action,
+07:58 important information, focal points,
+08:00 areas you actively want people to
+08:02 notice.
+08:03 And this is often where functional color
+08:05 becomes incredibly important because
+08:07 these colors aren't just there to look
+08:09 nice. They're there to guide behavior
+08:10 and to create hierarchy.
+08:14 And finally, you have your neutral
+08:15 colors. And if you ask me, these are
+08:17 probably the most underrated colors in
+08:19 the entire palette.
+08:22 Neutrals create structure. They actively
+08:24 create breathing room on your designs
+08:26 and they support readability. They allow
+08:28 your primary and accent colors to
+08:30 actually do their jobs and that's why
+08:32 they're so underrated.
+08:34 Without them, every color ends up
+08:35 fighting for attention and eventually,
+08:37 none of them would win. And this is one
+08:39 of the reasons why professional palettes
+08:41 often feel so much cleaner than amateur
+08:43 ones. And that real fundamental reason
+08:46 is that every color has a clearly
+08:48 defined job.
+08:49 >> [music]
+08:49 >> And that's, more than anything else, is
+08:51 the real secret behind color in modern
+08:53 design.
+08:54 The truly competent designers out there
+08:56 today are building systems with color in
+08:58 this way. And once you start approaching
+09:00 it this way yourself, you'll find that
+09:02 your work suddenly just feels a bit more
+09:04 intentional, far more professional than
+09:06 before, and ultimately, more effective
+09:08 in the end game.
+09:11 But if you would like to brush up on
+09:12 your skills and learn some new skills,
+09:14 just click a video on screen because
+09:15 YouTube thinks you will find this one
+09:17 useful. But until next time, design your
+09:19 future today. Peace.
+09:23 >> [music]

@@ -1,0 +1,15 @@
+READ-ONLY REVIEW. Do not edit, create or delete any file. Do not run git commands that change state.
+
+You are auditing a business + product plan, not code. Repo root: ~/projects/zs-agent-business.
+Read: plans/v1-original-plan.md (the plan under review) and research/01-mcp-discovery/design-mcp-research/START-HERE.md (evidence it rests on). You may skim ~/projects/zs-business/README.md and ~/projects/mish/README.md for what already exists.
+
+Context: small team (solo engineer + a few teammates) at ZeroSum Solutions. Goals: (A) MCP tools so any small business can run on agents, (B) an automated marketing engine dogfooded on ZeroSum first, (C) a creative canvas for marketing material, websites, brand assets, video/storyboards, with Savee-like and Rebrand-Gallery-like reference features and Higgsfield-style generation; the question of building it vs using Paper (paper.design). The team works from a self-hosted Plane tracker ("ZS LazyGurl") shared by humans and agents.
+
+Questions that matter:
+1. Is the scope realistic for this team? What should be cut or sequenced later?
+2. Is "build the canvas inside Mish" right vs a separate app vs Paper long-term? Library choice (xyflow/React Flow vs tldraw vs others) and licence risk.
+3. Gaps or wrong claims: rights/licensing of reference sources, approval gates, data/tenant isolation, cost of generation, MCP architecture.
+4. Is the 30-day plan's ordering right for making money soonest with least work? What is the single best first revenue bet?
+5. Agent-team method: what will fail in practice?
+
+Output contract: a list of findings, each one line starting with BLOCK, WARN or NIT, then the plan section number, then the issue and a concrete fix. List every issue; do not stop at the first BLOCK. End with a 5-line "what I would change first".

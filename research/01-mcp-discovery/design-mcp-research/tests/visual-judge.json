@@ -1,0 +1,29 @@
+{
+  "model": "jev-1.14.0",
+  "answers": {
+    "legibility": {
+      "type": "choice",
+      "choice": "pass",
+      "confidence": 0.92,
+      "probabilities": {
+        "pass": 0.95,
+        "fix": 0.05,
+        "uncertain": 0
+      }
+    },
+    "fidelity": {
+      "type": "choice",
+      "choice": "supported",
+      "confidence": 1,
+      "probabilities": {
+        "supported": 1,
+        "unsupported": 0,
+        "uncertain": 0
+      }
+    }
+  },
+  "usage": {
+    "input_tokens": 5254,
+    "output_tokens": 81
+  }
+}

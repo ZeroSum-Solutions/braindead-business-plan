@@ -1,0 +1,441 @@
+00:00 We have just got access back to Claude
+00:02 Fable 5, and I want to show you how to
+00:03 get the most out of Fable 5 while you
+00:05 have access. And what I want to show you
+00:07 today is how to solve one of the biggest
+00:09 problems if you're building with AI
+00:11 right now. Because everybody can build
+00:13 something with AI, but not everyone can
+00:15 build something that looks and feels
+00:17 incredible to use and will actually get
+00:19 real customers. And so in this video, I
+00:21 want to break down exactly how I create
+00:24 design systems using Fable 5 and Claude
+00:27 Code, and how you can do this in just a
+00:29 matter of minutes using these custom
+00:31 skills that I've created. And in this
+00:32 video, I want to walk through how I
+00:34 create design systems, how to use this
+00:36 design system skill to create your full
+00:38 design system in minutes, and how to
+00:40 actually use your design system inside
+00:43 of AI coding agents like Claude Code. If
+00:45 you don't know me, my name is Chris, and
+00:46 for the last 15 years I've been
+00:48 designing apps and advising startups on
+00:49 product and design, and I've helped
+00:51 hundreds of people to build and launch
+00:54 real apps and products and get real
+00:56 customers all using AI tools like Claude
+00:58 Code, Codex, and Corsa. And with that
+01:00 said, let's get straight into the video
+01:02 and show you how to set up your design
+01:03 system with Claude Fable 5. So in this
+01:06 video, we're going to be setting up a
+01:07 full design system using my system for
+01:09 building with AI, which is called
+01:11 Builder OS. You can get Builder OS by
+01:13 going to builder-os.dev
+01:15 and just installing it with this MPX
+01:17 skills add command here, or you can go
+01:19 over to GitHub and install it from the
+01:21 GitHub repository as well. It's
+01:22 completely open source, so totally free.
+01:24 You can install it in any project and
+01:26 get up and running in a matter of
+01:27 minutes. And the skill that we're going
+01:28 to be looking at inside of Builder OS
+01:30 today is the design system skill. And
+01:33 this is the skill that I use to create
+01:34 any design system from any image
+01:37 reference, website URL, or Figma design.
+01:39 And the skill basically takes any design
+01:42 that you have, and it translates it into
+01:44 two files. First, a design.md following
+01:47 Google's open-source well-established
+01:50 design system format. And this design.md
+01:52 file is going to be a markdown file that
+01:54 outlines all of the styles and
+01:56 definitions for your design system
+01:57 inside of your code base. And then on
+01:59 top of that, it also creates a
+02:01 design.html file, which is a visual
+02:04 reference of your design system so that
+02:06 you can see exactly what is going on
+02:08 inside your design.md. Have a look at
+02:10 all of the components, what everything
+02:12 looks like, all the hover states,
+02:13 everything to do with your entire design
+02:15 system. And then on top of that, I'm
+02:16 going to show you how you can make sure
+02:19 that your coding agent, i.e. Claude
+02:20 Code, stays consistent with your design
+02:23 system using a small rule that you can
+02:25 add to your Claude.md file. If you don't
+02:28 know what Claude.md, basically Claude.md
+02:30 is a rules file that Claude Code will
+02:32 follow in any prompt that you send to it
+02:35 inside of a project. It's basically a
+02:36 set of rules are injected before your
+02:38 prompt gets to Claude so that it knows
+02:41 exactly what to do and how to work
+02:42 inside of your project. So, let's jump
+02:44 over to Claude Code where I have Builder
+02:46 OS already set up inside of my project.
+02:49 And I've got it set on Claude Fable 5
+02:51 here. And where I would recommend
+02:53 starting with Fable 5 is to use it on
+02:55 the high effort level. From what I have
+02:57 heard about Fable 5, people are getting
+02:59 better results from high than they are
+03:00 with extra. And max just uses an insane
+03:03 amount of tokens. So, if you really want
+03:04 to get the maximum usage out of Claude
+03:06 Fable 5, then high is a really, really
+03:09 good balance of effort to use with the
+03:11 model. And especially if you're using
+03:13 detailed spec documents and plans
+03:15 before, you're going to get really,
+03:17 really good results with Fable 5 on high
+03:19 effort. So, that's what we're going to
+03:20 use here. If I look inside of this
+03:22 eyedropper project that we've got here,
+03:24 we can see that inside of the files in
+03:27 .agents, we've got our design system
+03:29 skill set up. So, Builder OS is
+03:30 installed in this project. And this
+03:32 skill is basically going to take an
+03:33 image or a Figma or a website URL
+03:36 reference and turn it into a design.md
+03:37 and a design.html file. It's going to
+03:40 extract the visual language from this
+03:43 image reference that we provide it. And
+03:45 it's going to ask us maybe some
+03:46 follow-up questions. And then it's going
+03:47 to turn that into a design.md that is
+03:49 basically going to be the foundation for
+03:51 our design system. So, let's go back to
+03:53 a new session here inside of this
+03:55 project. And all I'm going to do is say,
+03:57 "Can you use the design system skill
+03:59 inside of this project with this image
+04:01 reference?" And then what I'm going to
+04:03 do is I'm going to find an image
+04:04 reference of a design style that I want
+04:06 to recreate. Now, for the app that I'm
+04:09 building, which is called iDropper,
+04:10 which is going to basically be a
+04:11 dashboard with an MCP where you store
+04:14 your design system so that any of your
+04:16 team members can access that design
+04:17 system with their coding agents via MCP.
+04:20 Basically, I want to go for something
+04:21 that is minimal, clean, but still have a
+04:23 high level of design polish to it
+04:25 because what I'm trying to create in
+04:27 this product is an invisible UI layer
+04:30 that the user can put their own design
+04:32 system, their own design rules on top
+04:34 of. And so, the direction that I'm going
+04:36 to go here with this is something that's
+04:37 a little bit more interesting, a little
+04:39 bit more editorial compared to a lot of
+04:41 other user interfaces out there.
+04:43 Something in line with this where we
+04:45 have very strong typographic rules, we
+04:47 have very strong layout and structure,
+04:50 with very hard edges, and we're just
+04:51 using a black and white color palette
+04:54 here. Again, something a little bit like
+04:56 this that is more kind of editorial
+04:58 feeling that user can kind of put their
+05:00 own design system on top of. So, I'm
+05:02 going to take this reference here. So,
+05:04 let's take this. Let's actually take
+05:05 this reference here because I think this
+05:07 is clearer and cleaner in terms of like
+05:10 what the menu looks like and having the
+05:12 type more visible here as well. And then
+05:14 what I'm going to do is I'm just going
+05:15 to go back to ClaudeCode. I'm going to
+05:17 paste this image in. And so, it says And
+05:20 so, the prompt here says, "Let's use the
+05:21 the design system skill inside of this
+05:23 project with this image reference." This
+05:25 is using Fable 5 on high. Now that we
+05:27 have access to Fable 5 again, let's send
+05:29 this off. ClaudeCode is going to use
+05:31 this design system skill, and then it's
+05:33 going to create our design.md file.
+05:35 Maybe it asks us a couple of questions
+05:36 off the back of that. And this is going
+05:38 to be the foundation for our design
+05:39 system. And the reason that we're
+05:41 creating this design.html file as well
+05:43 alongside this is because that's going
+05:45 to be the visible version of our design
+05:47 system that we can look at and make any
+05:49 amends or tweaks to. And we can do that
+05:51 inside of this project. And doing this
+05:53 before I've actually built the
+05:54 application here as well. So, I would
+05:56 recommend figuring out your design style
+05:58 or figuring out rough design direction
+06:00 before you actually build any products,
+06:02 before you build your app that you're
+06:03 working on, because that's going to make
+06:05 it way easier to do any changes later,
+06:07 because you're not going to have to
+06:08 change the entire style of the whole
+06:10 application. You're just going to have
+06:12 to make small tweaks here and there. And
+06:14 also, we're going to add in a rule to
+06:16 Claude.md that's going to automatically
+06:18 check against our design.md files and
+06:21 make any updates as we change our design
+06:23 as we go, so that our design.md and
+06:24 design.html always stays in sync in our
+06:27 project. So, now Claude Code isn't asked
+06:29 us a few follow-up questions based on
+06:31 the design reference that we've pasted
+06:33 in here. So, it's asking, "Should the
+06:34 design system be light mode, dark mode,
+06:36 or both?" I'm going to go for light only
+06:38 to start off with. The reference is pure
+06:40 monochrome. How should interactive
+06:41 emphasis and color work in the app?
+06:43 Either pure monochrome, where black is
+06:46 the accent, solid black for primary
+06:47 actions, white scale for hierarchy,
+06:49 semantic states get muted and
+06:51 desaturated hues used sparingly, boldest
+06:54 and the most on-reference choice. Or we
+06:56 do monochrome plus one signal color,
+06:58 like a acid yellow or signal orange,
+07:01 like a very bold saturated color, which
+07:03 could be good from a branding point of
+07:05 view. Or we do monochrome plus plus a
+07:08 restrained accent. So, I'm actually
+07:11 going to go for pure monochrome here,
+07:12 because we want to keep this as minimal
+07:15 amount of kind of impact as possible,
+07:18 because we want the design system for
+07:20 the user to actually shine here and take
+07:22 precedent. So, I'm going to go with pure
+07:24 monochrome. Which typeface direction for
+07:25 the condensed grotesque look? Archivo
+07:28 plus JetBrains Mono, Oswald plus Inter
+07:30 plus Mono. We definitely don't want to
+07:32 use Inter, because that is very kind of
+07:34 design sloppy. Let's have a look at
+07:36 these fonts first to see what they look
+07:38 like. I already know what JetBrains Mono
+07:40 looks like, but let's have a look at
+07:41 Archivo. So, this is Archivo here. Let's
+07:45 have a look what it looks like when it's
+07:46 big and bold and I want to just put in
+07:48 eye dropper here to see what this looks
+07:51 like at thicker weights as well. It's
+07:53 okay. It doesn't have like a ton of
+07:55 character and it doesn't it's not
+07:57 necessarily the
+07:58 the closest to the Swiss design that we
+08:01 were going for. It maybe works better as
+08:04 like body copy to make tabs something
+08:07 more readable like this sort of size.
+08:10 And I maybe want to go with something
+08:12 that's a little bit more of a display
+08:13 font at larger sizes. So, I think let's
+08:15 go with number one Archivo plus
+08:18 JetBrains Mono, but I think we could
+08:19 also do a more like characterful display
+08:22 font just dotted around here and there.
+08:25 So, I'm going to go to Fontshare, which
+08:27 is my kind of go to for free
+08:30 well-designed fonts and there's one that
+08:33 I want to look for specifically. Quick
+08:35 break in the video to talk about how you
+08:37 can make 5 to 50k from your app or
+08:39 product idea inside of my program the
+08:42 Product Studio. Now, in the Product
+08:43 Studio, I teach people the exact process
+08:46 to go from idea to live products with
+08:48 real paying customers. The program walks
+08:50 you through the entire process from
+08:52 start to finish from finding the right
+08:54 idea, figuring out the business
+08:56 strategy, building your design system
+08:57 and product identity to building the
+08:59 full product with AI coding agents and
+09:02 launching it to real paying customers
+09:04 with a strategy that is tailored to your
+09:06 specific product. Plus, you get a load
+09:08 of ongoing support to help you actually
+09:11 reach that 5 to 50k tally as well. So,
+09:13 if you're interested in learning more
+09:15 about how you can launch your products
+09:18 and make between 5 to 50k, then you can
+09:20 click the link in the description down
+09:21 below to apply to the Product Studio and
+09:24 I'll see you there. Let's get back to
+09:26 the video, which is this Panchang font
+09:28 here because if I write in eye dropper
+09:30 here, I think that looks really good and
+09:32 especially that's the logo at small
+09:34 size, I think that could work really
+09:35 really well, especially with the other
+09:38 fonts. So, I'm going to say let's go
+09:39 with Panchang very sparingly for large
+09:43 headings in caps in a heavy weight.
+09:46 Let's go with option one of Archivo plus
+09:49 JetBrains Mono, but also add in Panchang
+09:52 from Fontshare very sparingly in a bold
+09:56 weight and all caps for top-level
+09:59 headings and the eyedropper logo. And
+10:03 what I'm going to do is I'm just going
+10:04 to paste in the link here to the font,
+10:05 as well. So, let's go with that. And
+10:07 then the last question here is which
+10:09 anti-patterns must this design never
+10:11 drift into? And these are there become
+10:13 our enforceable don't rules inside of
+10:15 our design.md. So, we never want to do
+10:18 this generic SaaS softness. I don't mind
+10:21 about decorative shadows and depth. I
+10:23 think we might want to add some of those
+10:24 sparingly. Let's make sure we're not
+10:26 using color to decorate anything. And I
+10:28 think we can we're all right with going
+10:29 with lowercase here. I don't want to
+10:31 keep everything in caps because I feel
+10:33 like it is a bit too aggressive. So, we
+10:34 can change that slightly from the
+10:36 reference that we've provided here.
+10:37 Let's submit those answers. So, now
+10:40 Fable 5 has created our full design
+10:42 system here, and you can see this is
+10:44 pretty much spot-on for exactly what we
+10:47 were looking for here. We've got the
+10:49 typography choices we made. We've got
+10:51 this eyedropper font as the logo at the
+10:53 top level here. We've got this
+10:54 monochrome color palette with muted
+10:56 error and success and warning states
+10:59 here. We've got spacing scales, radius,
+11:01 which is none, elevation and depth,
+11:03 components, which are these buttons and
+11:05 the hover states here, inputs. And this
+11:07 is all looking pretty much spot-on for
+11:09 exactly what we wanted. We also have the
+11:11 do's and don'ts from the design.md
+11:13 pulled out in our HTML document here, as
+11:15 well. And so, now we have our
+11:17 design.html here and our design.md file,
+11:21 which is down here, which is basically
+11:24 the the design.md format from Google,
+11:28 including everything we need for our
+11:30 coding agent to follow our design system
+11:32 that we have here in this HTML file. And
+11:35 now I want to show you one final thing
+11:36 that you can do here with this design
+11:38 system now that Fable 5 has created this
+11:40 in just a matter of minutes from our
+11:43 reference image. And I've just dropped
+11:45 this Claude.md file into this project.
+11:47 So let me show you what it actually
+11:48 does. So here you can see the Claude.md
+11:51 that I'm using inside of this project.
+11:53 And this is the extra rules. It's going
+11:54 to keep your design system in check and
+11:57 also update your design.md and
+11:58 design.html anytime there are changes
+12:01 that are made by your AI coding agent
+12:03 and make sure that they're just staying
+12:04 consistent throughout working on your
+12:06 entire project. Because we don't want
+12:08 our design styles to drift. Now this
+12:11 Claude.md is taken from Car Party's
+12:13 four-rule Claude.md file. And this is
+12:15 one that I use all the time, but it
+12:16 basically just reduces the amount of
+12:18 errors and bugs made by your AI coding
+12:21 agent significantly and it has been
+12:23 proven to do so and has over 170,000
+12:26 stars, I think, on GitHub. So it's a
+12:28 really good one to use as just a generic
+12:30 Claude.md inside of every coding
+12:32 project. But I've added in one extra
+12:33 section at the bottom here called design
+12:35 system. And this basically says the
+12:37 design system is defined by two paired
+12:38 files that live in the code base,
+12:39 design.md and design.html.
+12:42 Design.md is canonical and design.html
+12:45 mirrors it. If the two ever disagree,
+12:46 treat design.md as correct but bring
+12:48 design.html back in line. And here are
+12:51 the rules. Follow design.md for any
+12:53 front-end work. Before writing or
+12:54 changing any UI, read the file and build
+12:57 it. Reuse documented tokens, components,
+12:59 and patterns instead of inventing new
+13:01 ones or hard coding values that already
+13:03 exist. And then review front-end changes
+13:05 against design.md and propose new
+13:07 patterns if there are any. And then keep
+13:10 design.md and design.html consistent so
+13:12 that the two files must always describe
+13:14 the same design system. Whenever you
+13:16 change one, update the other one in the
+13:17 same commit so that they never drift.
+13:19 And after editing, either verify that
+13:21 they still match. And this is the rules
+13:23 that's going to keep everything in check
+13:25 here. So to cover off everything we've
+13:27 created here, we've built our design.md,
+13:30 we've built our design.html
+13:33 design system here to follow inside of
+13:36 our project, and we've got our Claude.md
+13:39 rules that instruct our coding agent
+13:41 exactly how to follow this design system
+13:43 and keep design.md and design.html in
+13:46 check as we're building out our product.
+13:48 And that is how you can create a
+13:49 professional design system in under half
+13:52 an hour here. We've done it with Fable 5
+13:54 inside of Claude Code so that you can
+13:57 ensure anything that you build with AI
+13:59 has a professional-looking design that
+14:01 doesn't drift, but maintains a high
+14:03 level of quality, that doesn't look like
+14:05 AI slop. So, that is how I've been
+14:07 building my design systems using my
+14:10 Builder OS set of skills, creating a
+14:12 design.md and design.html file from an
+14:15 image reference, a Figma file, or a
+14:17 website URL, and then adding those rules
+14:19 into Claude.md to maintain consistency
+14:22 across my entire project, and make sure
+14:24 that your AI coding agent, or Claude
+14:26 Code in this instance, is always
+14:28 following those front-end rules whenever
+14:30 it builds any front-end changes to your
+14:32 user interface. And those two files
+14:33 paired together work really, really well
+14:35 because you can see the design system
+14:37 visually in your design.html. You can
+14:39 make any changes to it visually to the
+14:41 design.html and then get it to reflect
+14:44 those changes back in design.md, and so
+14:46 you have full control over your entire
+14:48 design system inside of your project.
+14:51 And if you want to get started with
+14:52 this, you can just get Builder OS by
+14:54 clicking the link in the description
+14:55 down below, and I teach Builder OS
+14:58 inside my community on School as well,
+15:00 so you can learn exactly how this whole
+15:02 system works in more detail. If you
+15:05 enjoyed this video, don't forget to like
+15:06 and subscribe. Thank you for watching,
+15:08 and I will see you next time.

@@ -1,0 +1,384 @@
+00:00 If you've ever designed a site with AI,
+00:02 you'll know how generic the designs
+00:03 these models generate can look. There
+00:05 are a lot of tools and skills out there
+00:07 that try to fix that problem, and some
+00:09 of them do give pretty solid designs.
+00:11 But, there's one gap that every single
+00:13 one of them has, and that's why their
+00:14 designs still feel generated. To fill
+00:16 that gap, there's a tool called Inspo,
+00:18 and it was made by the same person
+00:20 behind Hallmark, which has been one of
+00:22 the top trending design skills on GitHub
+00:24 for a long time. And, Inspo solves the
+00:26 problem in a way that not only makes
+00:27 your agent design better, but also gives
+00:30 it a better taste for design. And, while
+00:31 the other tools that do this for your
+00:33 agent are paid, this one is absolutely
+00:35 free. So, if this is your first time
+00:37 here, we're a software company, and this
+00:39 is our channel AI Labs. And, in this
+00:41 video, we're going to show you exactly
+00:43 how Inspo fixes your agent's design
+00:45 problem. But, before [snorts] we get
+00:47 into what the tool does, you need to
+00:48 understand why models actually build
+00:51 sites that look generic. A model is
+00:53 actually trained on a huge amount of
+00:55 data, and when it is being trained, it
+00:57 learns the patterns that show up the
+00:58 most in the designs it sees during
+01:00 training. Since they appear so many
+01:02 times, the model thinks that that design
+01:04 is the safest. That's why when you don't
+01:06 provide much design direction in your
+01:08 prompt, it just chooses the patterns it
+01:10 has seen most often, because that is
+01:12 what the model thinks of as safe. Those
+01:14 choices might look good at first, but
+01:16 once you've seen them across a lot of
+01:17 sites, they get recognized as the
+01:19 model's own style. Each model has its
+01:21 own pattern that shows up in all its
+01:24 sites. For some models, it was the color
+01:25 choice of purple or blue on white
+01:28 backgrounds. For other models, it became
+01:29 the warm orange and cream colors. That's
+01:32 why you need something so that you can
+01:33 guide the model away from this generic
+01:35 look in order to make your site stand
+01:37 out from the others. Now, there are
+01:39 plenty of design skills that already fix
+01:41 this problem, and we have also covered a
+01:43 lot of them on our channel. They all do
+01:45 work really well, each helping in its
+01:47 own way by giving the model's design
+01:49 direction so that they can generate a
+01:50 good design. One of them is the one we
+01:52 mentioned earlier, Hallmark, which we
+01:54 already have a video on. It is one of
+01:56 the skills that we also use a lot
+01:58 because it gives the model a design
+02:00 direction and checks the page against
+02:02 the patterns that models fall into. We
+02:04 also use other design skills and the
+02:06 ones we use in our workflows are in our
+02:08 AI Labs Pro design system, which we have
+02:10 provided to you in our community as
+02:12 well. All these skills give the model
+02:14 instructions on what it should do and
+02:16 tell it which common patterns to avoid.
+02:18 Some of these skills like Hallmark also
+02:20 have references from popular sites that
+02:22 worked so that the model can get
+02:24 inspiration from them as well when it's
+02:26 working on the design because these are
+02:27 the ones that have worked previously.
+02:29 But most of those references and
+02:31 instructions are described in mock down
+02:33 files, which are the text from which the
+02:35 agent has to work out what the finished
+02:37 page should look like. It can read which
+02:39 fonts to use and how to arrange the
+02:41 page, but that description doesn't help
+02:43 the model figure out how the site should
+02:45 look when all the components work
+02:46 together. Models also don't understand
+02:49 the kind of design the site needs and
+02:50 they just design whatever is listed in
+02:52 their instructions. That's exactly why
+02:54 Inspo was needed because it gives the
+02:56 models much more than the design
+02:58 instructions. But before we move on to
+03:00 the tool, it would be great if you
+03:01 subscribe to the channel and hit the
+03:03 hype button. This small gesture of
+03:05 support goes a long way for us. Inspo
+03:07 [snorts] is actually an MCP server that
+03:10 solves the problem we talked about by
+03:11 giving your coding agent access to real
+03:14 websites instead of just design
+03:16 instructions. This helps because now
+03:18 with this tool, the agent knows which
+03:20 design has worked for the type of site
+03:22 you are designing and can actually study
+03:23 the design. And from that, it creates a
+03:25 new one for you. It contains 832 sites
+03:29 with 2,320
+03:31 captured pages in the form of images. It
+03:33 also has screenshots of those sites
+03:35 captured on both desktop and mobile, so
+03:37 your agent can see how the design
+03:39 changes to fit a smaller screen and
+03:41 design for all screen types. It also has
+03:44 references for individual parts of a
+03:46 page like the navigation menu or the
+03:48 pricing section. So when the agent is
+03:50 working on a specific part of your site,
+03:52 it can look through examples of that
+03:54 part. The agent can also get the code
+03:55 for the one it wants to use. But most
+03:57 importantly, every site in it also comes
+04:00 with a design.md file, which describes
+04:02 the design in a structured way that the
+04:04 agents can understand better. It
+04:06 contains the color palette with the
+04:08 exact color values along with the exact
+04:10 fonts and the measurements it captured
+04:12 for things like text sizes and spacing.
+04:14 The agent can use this file to
+04:16 understand the design components rather
+04:18 than figuring out the fonts and styles
+04:20 from just the image and references. You
+04:22 can check out the sites on their landing
+04:24 page, where you'll find a bunch of
+04:25 different sites, each with its own
+04:27 design style. And you can also visit
+04:29 their original sites. And it is actually
+04:31 free to use, and you don't need an
+04:32 account or an API key to connect your
+04:34 agent. But before we actually install
+04:37 Inspo, you need to understand how it
+04:39 actually works underneath. When you give
+04:41 your agent a prompt, the agent sends a
+04:43 description of what you want to build to
+04:45 Inspo through a tool called recommend.
+04:47 Inspo then searches the captured pages
+04:49 for matches and checks how the pages in
+04:51 the closest results are arranged. It
+04:53 then chooses the layout that appears
+04:54 most often among those top results and
+04:56 returns up to five examples that use it.
+04:59 So, the agent gets several references
+05:01 that follow a similar arrangement, which
+05:03 it compares before deciding how to
+05:04 design your page. Along with those
+05:06 examples, Inspo also returns matching
+05:09 component references and a suggested
+05:11 color palette. And the response includes
+05:13 up to three screenshots. So, the agent
+05:15 actually looks at the pages and sees how
+05:17 those design choices work together. All
+05:19 of them are combined and sent to the
+05:21 agent, which then uses them to decide
+05:23 how to build what you're asking for.
+05:24 Inspo has search filters for different
+05:26 industries and different page layouts,
+05:28 along with options for whether the
+05:30 design uses a light or dark theme. So,
+05:32 you can tell the agent in your prompt
+05:34 what direction you want specifically,
+05:36 and it then narrows down the results
+05:37 using those filters to get more suitable
+05:39 references. Once the agent has found
+05:41 references that fit, it requests more
+05:43 detail on those pages and their
+05:45 design.md files before it starts
+05:48 building. And Inspo also tells it to
+05:50 study only a few of those in detail
+05:52 before building. This is because every
+05:54 additional search adds more results to
+05:56 the conversation, which gives the model
+05:57 a lot to look at and can make it unsure
+05:59 about which style to pick. So, the agent
+06:01 doesn't need to keep searching once it
+06:03 has enough references to work from. But
+06:05 before we install it, let's have a word
+06:07 by our sponsor, Manifold. Every real
+06:09 build eventually needs data it doesn't
+06:11 have yet, and getting it means signing
+06:12 up for yet another API and wiring in
+06:15 another key by hand. Manifold is the
+06:17 open router for agent tools. So, one key
+06:19 reaches every API and you skip all that
+06:21 setup. We drop its skill into Claude
+06:23 code, then ask for exactly what the
+06:25 build needs. Say the search volume on a
+06:27 keyword or the contact behind a profile,
+06:29 and it finds the right endpoint, fires
+06:31 the call, and the data lands back in our
+06:33 session in seconds. No server to stand
+06:36 up, no config. That same key covers
+06:38 1,900 more tools. Scraping, contact
+06:41 lookup, search data, video generation,
+06:43 for whatever comes next. Stripe just
+06:45 bought open router for $7 billion, and
+06:48 Manifold is that same idea for agent
+06:50 tools. One key, every API. There's no
+06:52 subscription, either. You pay per call,
+06:54 so cost scales as you grow, and you get
+06:56 free credits the moment you sign up.
+06:57 Grab your key and make your first call
+06:59 today. The link's in the description.
+07:01 Now, in order to install Inspo, you just
+07:03 need to copy this installation command
+07:05 available on its website, which will be
+07:07 linked in the description, and then
+07:09 paste it in your terminal. When you run
+07:11 the command, the installer automatically
+07:13 detects which coding agents you already
+07:15 have installed and asks whether you want
+07:17 to add Inspo to all of them. You can
+07:18 install it for all of them if you want,
+07:20 but if you only want it in a specific
+07:22 agent, the installation path doesn't let
+07:24 you choose for now. When you type no, it
+07:26 straight up cancels the installation
+07:28 completely. So, if you want to install
+07:30 it only for a specific coding agent, you
+07:32 need to run the installation command
+07:34 with a client flag and then mention your
+07:36 coding agent's name. It actually
+07:38 installs in user scope, which means
+07:40 Inspo is available whenever you open
+07:42 your agent in any folder and won't be
+07:44 just limited to the project you've
+07:45 installed it in. Once the installation
+07:47 is done, you need to reopen whichever
+07:49 agent you're using and run the MCP
+07:51 command. And then you'll see Inspo
+07:53 listed alongside your other MCP servers
+07:56 that you've installed with all 15 tools
+07:58 available for the agent to use. So, in
+08:00 order to use Inspo, you just need to
+08:02 give your agent a prompt for the site
+08:05 you want to build. We tested it on a
+08:06 demo fashion landing page. In our
+08:08 prompt, we also asked the agent to give
+08:10 us a few styles to choose from before it
+08:12 started building. You don't have to ask
+08:14 for alternatives, but asking it first
+08:16 before it starts designing lets you stop
+08:18 before it has built the complete site
+08:20 and ask for a different direction. So,
+08:21 when we gave our prompt, even though we
+08:23 hadn't asked it explicitly to use Inspo,
+08:25 the agent called the Inspo MCP we'd
+08:28 connected earlier. Instead of directly
+08:30 sending the prompt you give it, the
+08:31 agent first adds in more keywords
+08:33 related to the style you've asked for in
+08:35 the prompt. This helps especially when
+08:37 you give it a prompt that is not very
+08:39 descriptive of the site you want, so
+08:40 that the search can be narrowed properly
+08:42 to exactly what you want, and the MCP
+08:45 can find exact references that fit what
+08:47 you're asking for. It then studies the
+08:49 references that come back and compares
+08:51 the patterns they have in common, so it
+08:52 works out which design choices belong to
+08:55 that style. In our case, the agent
+08:57 studied around 24 sites and used those
+08:59 references to make its design decisions.
+09:01 For our site, the agent gave us three
+09:03 design directions and described each one
+09:05 so we could choose. Once we picked a
+09:07 direction, it started building the page,
+09:09 and when it was done building the site,
+09:11 the result looked different from the
+09:12 designs we'd been getting from models on
+09:14 their own, even with a design skill. The
+09:16 first section of the page uses images
+09:19 instead of putting huge text across the
+09:21 entire width, which is something models
+09:23 tend to do. The agent used bold fonts
+09:25 and neutral colors matching the theme we
+09:27 asked for. Now, if you've ever given the
+09:29 agent a site to use as a reference, you
+09:31 would know that it most of the time ends
+09:33 up copying that site's design exactly
+09:35 instead of using it as inspiration. So,
+09:38 we wanted to see whether our page had
+09:39 done the same thing or whether it had
+09:41 actually followed the style across the
+09:43 references. For that, we asked the agent
+09:45 which sites it had referenced, and it
+09:47 gave us the links to all the sites it
+09:48 used. When we checked those sites, they
+09:50 all looked different from each other,
+09:52 and our page hadn't copied any of them
+09:54 exactly. It borrowed the hero section
+09:56 style from one site, the buttons from
+09:58 another one, and the way the products
+09:59 were arranged from a third. So, the
+10:01 agent combined parts of those references
+10:03 into a design that didn't look like any
+10:05 of them. The agent also referenced the
+10:07 mobile layouts, so it had examples of
+10:09 how those sites arrange their content on
+10:11 a smaller screen. That's why the design
+10:13 also worked well when we checked it on a
+10:15 smaller screen. But, even though the
+10:17 design was closer to what we'd asked
+10:19 for, the page was still static and
+10:21 didn't have any animations. That is one
+10:23 thing that makes the site complete, and
+10:24 Inspo doesn't handle that bit. For that,
+10:26 we use the UI skills MCP server. This
+10:29 MCP gives the agent access to a library
+10:32 of design skills from different authors.
+10:34 So, you can ask the agent to find a
+10:36 skill for the site you're working on,
+10:38 and it will look through its library and
+10:39 narrow it down to the skills that match
+10:42 your request. We have also covered this
+10:44 MCP in our previous video. So, for our
+10:46 site, we prompted the agent to add in
+10:48 animations on the site using the MCP.
+10:51 So, when we gave the prompt, it loaded
+10:53 Emil Kowalski's animation skill and Meng
+10:55 To's scroll animation skill. And the
+10:57 agent then added the animations, and
+10:59 they were timed properly together. We
+11:01 tested Inspo on several other sites,
+11:03 too, and the results worked well most of
+11:05 the time for us across those builds.
+11:07 Now, even though this tool designed the
+11:09 site pretty well for us, it's still new,
+11:10 so there were a few problems. When we
+11:12 were testing, on two occasions, it got
+11:14 the wrong references, even though our
+11:16 prompt had explicitly stated the kind of
+11:18 site we wanted. The references Inspo
+11:20 returned were from other types of sites
+11:22 that were completely unrelated. In one
+11:24 test, our prompt asked for a coffee
+11:26 subscription site, but we got references
+11:28 from health and business sites. When we
+11:30 searched again with the food and
+11:32 beverage industry filter selected, we
+11:34 got references from coffee sites. And
+11:36 there are some issues in the screenshots
+11:38 it gives. Some of them have parts of the
+11:40 design covered by the pop-up that
+11:41 appears when you open the site. In our
+11:43 earlier test, one of the screenshots had
+11:45 a privacy pop-up in the middle of the
+11:47 page, so the agent couldn't see the
+11:49 design behind it, and it just used its
+11:51 own thinking to build that part of the
+11:53 design instead, which is exactly what
+11:55 you installed the tool to avoid. That's
+11:57 why, just like we mentioned earlier, you
+11:59 need to ask for design directions first,
+12:01 just like how we did when we were
+12:03 testing, so that you can catch it if
+12:05 it's drifting in the wrong direction,
+12:06 and then re-prompt so that it can fix
+12:08 these issues. Now, the design system we
+12:10 showed you here, along with other
+12:12 resources, are all available in AI Labs
+12:14 Pro, which is our community. So, if you
+12:16 found value in what we do and want to
+12:18 support the channel, this is the best
+12:20 way to do it. The link's in the
+12:21 description. That brings us to the end
+12:23 of this video. If you'd like to support
+12:25 the channel and help us keep making
+12:27 videos like this, you can do so by using
+12:29 the Super Thanks button below. As
+12:30 always, thank you for watching, and I'll
+12:32 see you in the next one.

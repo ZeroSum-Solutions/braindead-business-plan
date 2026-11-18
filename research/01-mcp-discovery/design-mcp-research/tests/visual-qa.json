@@ -1,0 +1,17 @@
+{
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "mobile_page_width": 390,
+  "mobile_viewport_width": 390,
+  "wide_diagrams": "Intentional horizontally scrollable, labeled keyboard-focusable containers",
+  "root_visual_check": "Header and architecture screenshot inspected; no material clipping/overlap. No full design-quality benchmark claimed.",
+  "scope": "Research-page QA only, not quality of any generated client design."
+}

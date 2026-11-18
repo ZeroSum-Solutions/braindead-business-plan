@@ -1,0 +1,42 @@
+{
+  "collections": [
+    {
+      "file": "watch-later-inventory.json",
+      "collection": "YouTube Watch Later",
+      "captured_entries": 87,
+      "displayed_count": 87
+    },
+    {
+      "file": "design-playlist-inventory.json",
+      "collection": "YouTube Design playlist",
+      "captured_entries": 17,
+      "displayed_count": 17
+    },
+    {
+      "file": "playlist-PLX_vWakq8zoc.json",
+      "collection": "Broken English",
+      "captured_entries": 3,
+      "displayed_count": 3
+    },
+    {
+      "file": "playlist-LL.json",
+      "collection": "Liked videos",
+      "captured_entries": 49,
+      "displayed_count": 49
+    },
+    {
+      "file": "playlist-PLJ_gXoimQ5fc.json",
+      "collection": "AI EDUCATION",
+      "captured_entries": 16,
+      "displayed_count": 16
+    },
+    {
+      "file": "playlist-PLXGWe37pnY9k.json",
+      "collection": "Marketing",
+      "captured_entries": 4,
+      "displayed_count": 4
+    }
+  ],
+  "scope": "Visible saved playlists and Liked/Watch Later in signed-in Devin Wiggins account; not watch history or all subscriptions.",
+  "repository_watch": "User clarified: design videos and domain MCP comparison, no repository watch requested."
+}

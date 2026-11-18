@@ -1,0 +1,492 @@
+00:01 [music]
+00:13 All right. The dark arts of web
+00:17 automation. That sounds ominous, right?
+00:20 Sounds like something I'm going to teach
+00:22 you that you're going to need a lawyer
+00:24 for. Uh, well, actually, we'll come back
+00:26 to the lawyer in a minute, but a little
+00:27 bit of background.
+00:29 As I was preparing for this talk, OpenAI
+00:32 threatened to ban my account just for
+00:35 the work that I was doing in preparing
+00:36 for the talk.
+00:42 So I checked my inbox a few days ago and
+00:46 got this and that's a real shocker,
+00:49 right? So what does one do to earn the
+00:52 banhammer for cyber abuse with a web
+00:57 browser?
+00:59 this.
+01:01 I was doing this. So, what you see here
+01:05 is every one of these is being solved by
+01:07 an AI agent with no human in the loop.
+01:12 And in 15 minutes or so, you'll
+01:14 understand exactly how this is possible.
+01:18 I want my agents to be able to use the
+01:20 web exactly the way that I do. I want
+01:22 them to book the things, to send the
+01:25 emails, to fill in the forms so that I
+01:28 don't have to. But the moment that
+01:30 something isn't a person starts clicking
+01:33 into a page, web pages often fight back.
+01:37 So this talk is about winning that
+01:39 fight. And it starts with one slightly
+01:42 unconventional idea.
+01:45 And here it is. This is the premise of
+01:47 the whole talk on one slide. A CDP
+01:50 browser is just like a meatag with a
+01:54 mouse.
+01:56 No joke. Well, at least as far as Google
+01:59 and Cloudflare and the rest can tell. No
+02:01 joke. If you have a browser, an agent
+02:04 drive a browser using the Chrome
+02:05 DevTools protocol, [snorts] your agents
+02:08 clicks and keystrokes travel the exact
+02:11 same path inside Chrome that yours do.
+02:15 And that's the big idea. The rest of the
+02:17 talk is about how to pull it off. And
+02:19 that comes down to three things
+02:22 to you need a a CLI, not an MCP,
+02:26 the Chrome DevTools protocol, which is
+02:29 where a tool that I wrote called Chrome
+02:31 Agent comes into play, and then a loop
+02:35 run on a ladder. So, let's start with
+02:37 the one that picks a fight.
+02:40 The first thing is to give your agent a
+02:43 CLI and not an MCP server. And by CLI, I
+02:46 mean shell-based tools. Before you in
+02:49 the back knuckle up on this one, there
+02:52 are some specific reasons as to why this
+02:54 is necessary. First of all, it's worth
+02:57 noting that capability is a wash. So, in
+02:59 a recent study by the guys at Arise AI,
+03:02 both a CLI and an MCP given the same
+03:05 task achieve those tasks successfully
+03:08 roughly 83% of the time.
+03:10 However, a CLI beats MCP in reuse, in
+03:15 speed, and in cost. So, let's take reuse
+03:19 first. A CLI sequence can be programmed.
+03:23 You write it once and you run it a
+03:25 thousand times without a model in the
+03:26 loop, whereas MCP hits the model on
+03:30 every single turn.
+03:32 The CLI is faster for a similar reason,
+03:34 because there's not a model in the
+03:36 middle of every step. So in that same
+03:38 study that I mentioned before, MCP took
+03:40 71 round trips and 8 minutes for the
+03:44 same task that took a CLI only seven
+03:47 turns and in under one minute.
+03:50 So hold on to speed because that
+03:53 actually comes back at the end. Lastly,
+03:56 token cost. Anthropic themselves
+03:58 reported that the CLI can be as much as
+04:01 75 times cheaper in terms of token cost.
+04:06 So what is it that we're actually
+04:07 running on the command line?
+04:10 We drive the browser in the Chrome
+04:12 DevTools protocol. And that's the second
+04:14 thing that your agent needs to appear
+04:16 human. You already know this protocol
+04:18 even if you don't know its name. That
+04:20 panel that pops up when you hit F12 that
+04:22 drives the browser using exactly this
+04:24 protocol.
+04:26 Your agents can speak it too. They can
+04:28 use the Chrome agent tool. And Chrome
+04:30 Agent also makes it really easy for your
+04:32 agents to write code to replay CDP
+04:36 interactions.
+04:37 [snorts] The surface area of CDP is
+04:40 enormous and it changes really
+04:42 frequently. So as of now it's 57 domains
+04:45 and within those there are hundreds and
+04:47 hundreds of methods and events. So I've
+04:50 kind of bucketed all of the domains into
+04:52 eight buckets to make it a little easier
+04:54 to keep it in your head. But no worries,
+04:57 you don't actually need all 57 domains.
+04:59 In order to interact with a browser in
+05:01 the way that a human does, you need a
+05:03 small subset of these. And the best way
+05:06 to think about that small subset is in
+05:09 terms of the digital senses that they
+05:11 give your agent. So you see the page,
+05:14 you may read its structure from the DOM,
+05:17 you may read its semantics from the
+05:19 accessibility tree, or just take a
+05:21 screenshot if you need the pixels. you
+05:24 hear the page. So that may be network
+05:27 traffic to and from uh or the console or
+05:31 logs and then you operate the page with
+05:34 clicks and with keystrokes and with
+05:37 navigation.
+05:39 The third and final thing that you need
+05:41 for your agent to appear human is what I
+05:44 like to call a loop on a ladder. So
+05:47 here's the loop. sense, act, verify, and
+05:52 you repeat that until the page gives in.
+05:55 So in sensing, we perceive the page
+05:58 through one or more channels. The DOM,
+06:00 the accessibility tree, a screenshot as
+06:01 I just mentioned, and then you act, you
+06:04 do one thing. You click something, you
+06:07 type something, you take a you uh select
+06:10 something, and then you verify. And now
+06:12 this is sensing again, but it's sensing
+06:15 through a different channel than the
+06:17 interaction. So, for example, if you've
+06:19 clicked something, don't ask the click
+06:21 if it was successful. Check the network
+06:24 or check the screen. So, you sense where
+06:27 you are. You make one move, you confirm
+06:30 that it landed, and then you iterate
+06:32 again. And when the loop won't close, so
+06:35 you sense, act, verify, and the page
+06:38 still won't do what it is you're trying
+06:39 to do. That's the page fighting back.
+06:41 And so, that's telling you to climb the
+06:44 ladder, the meatag ladder. That is this
+06:47 is a ladder of techniques that are
+06:49 increasingly more human as you climb it.
+06:53 It has three rungs and you climb only as
+06:55 high as the page forces you. Or said
+06:58 differently, you you climb to the lowest
+06:59 ladder that the lowest rung, sorry, that
+07:01 actually works. So [snorts] on rung one,
+07:04 you don't act human at all. If you can
+07:07 just use the API that's exposed within
+07:10 the page then and issue a synthetic
+07:13 JavaScript click, then do that. It's
+07:15 easy. It's free. It's instant. And it's
+07:18 the right default. You climb to rung two
+07:22 when faking it stops working. So when
+07:26 you need to use a real click, for
+07:27 example, using the CDP input domain. Now
+07:31 this is agent input that the page cannot
+07:34 tell apart from your own. You climb to
+07:37 rung three when you need human input and
+07:41 human behavior. So this is a real mouse
+07:44 path maybe with a little dwell and some
+07:47 jitter uh or vision to actually see and
+07:50 interpret things. So you start cheap,
+07:53 you climb run one rung rung at a time
+07:56 only when the page makes you climb the
+07:58 ladder loop on each rung and then write
+08:01 down the path that worked. And that's
+08:05 how you arrive at fully automated AI
+08:08 agent-driven browsing. First you explore
+08:12 You run the loop by hand. You climb
+08:14 rungs until you the thing actually
+08:15 works. And then you automate. You write
+08:18 the solution down so you never have to
+08:21 figure it out again. And you write it
+08:23 down as code or as an agent skill or
+08:27 very often as both. So let me show you
+08:30 how this all comes together. But first
+08:32 of all with a word from my attorney. So,
+08:35 I mentioned that the lawyer would be
+08:36 back and everything you're about to see
+08:39 is in fact real agent browser use in the
+08:43 wild. It's taken from real experience.
+08:45 However, upon the advice of council,
+08:48 everything that you're seeing is running
+08:49 only on infrastructure that I own and
+08:52 accounts that I operate right now. So,
+08:55 who's ready to see the agents get busy
+08:57 with the browser?
+09:01 All right.
+09:02 So, here's a simple one, everyday use
+09:05 case we'll start with. Let's send a
+09:07 batch of personalized emails, each one
+09:10 different from your Outlook web client.
+09:13 And we've got some lovely pseudo code on
+09:15 the right side. Oh, sorry, left side.
+09:17 It's inverted. Left side of the uh the
+09:19 slide that makes it really simple for
+09:21 you to see how it all kind of works in
+09:23 code.
+09:24 Outlook's compose box has nothing for us
+09:27 to defeat. So, this is rung one of the
+09:29 meatag ladder. You don't act human at
+09:31 all.
+09:32 A synthetic click opens the compose
+09:34 window. We fill this in programmatically
+09:36 and another synthetic click sends it and
+09:40 then you let that rip. Right? So the
+09:42 reason this is going so smoothly is it's
+09:45 executing a program. So you capture the
+09:47 sequence once and then loop it whether
+09:50 it's 20 emails or 200 and
+09:54 from from just that one command. So you
+09:57 solve it once and reuse it forever.
+10:00 The agent is riffing on content to
+10:02 personalize here as we go, but it's
+10:05 running a program to drive all of the
+10:07 interactions. Now, you may ask, why
+10:10 would we drive the web UI at all? Like,
+10:13 why not just use the API?
+10:16 And in corporate environments, the API
+10:20 for an Office 365 tenant requires an app
+10:23 registration and it also requires admin
+10:26 approval, which as an employee, you
+10:27 can't often get. And so in this pattern
+10:30 or sorry whereas the the web login you
+10:32 have is all you need to be able to do
+10:34 exactly what you see on the screen here
+10:36 now. And so in this pattern the web UI
+10:38 itself kind of becomes a universal API
+10:41 right like a permissionless API which is
+10:44 really neat. So that's rung one but what
+10:47 happens when the page starts fighting
+10:49 back?
+10:51 So, let's say that you're browsing on
+10:54 your favorite online mega store and
+10:56 we'll just call them Demon.
+10:59 So, they're a crafty bunch over there at
+11:01 Amazon and they have no love for your
+11:03 bots at all. Now, if you take that same
+11:07 JavaScript click that just worked in
+11:09 Outlook and you point it at say the add
+11:11 to cart button, you get nothing.
+11:14 Literally nothing. There's there's no
+11:16 failure. There's no error. just nothing
+11:18 happens and the page is ignoring it. And
+11:22 the reason for that is the page is
+11:23 checking was this click from a human
+11:27 source.
+11:29 Chrome stamps every single event with
+11:32 just that answer whether it's trusted or
+11:34 untrusted. So the JavaScript click that
+11:37 we fired previously is stamped
+11:39 untrusted.
+11:40 And in this case, the page just quietly
+11:43 drops that input. But that's no worries.
+11:46 we'll just climb the meatag ladder. So,
+11:48 we move to rung two and we click using
+11:51 Chrome's input domain and that uses the
+11:54 exact same input path that your actual
+11:56 mouse uses. And now it's stamped trusted
+11:59 and the page can't tell the difference
+12:01 between your mouse and our agent and
+12:04 bam, the items drop straight into the
+12:07 cart. So, we've got quite the inside
+12:10 view of demazon.com here. So if you look
+12:11 at this lower panel, you can imagine
+12:13 that this is what the pages logs look
+12:16 like. Every one of the untrusted clicks
+12:19 fails, but the trusted ones go through.
+12:22 No worries. Now, as a heads up going
+12:25 forward, when you see this mouse cursor
+12:28 moving here, that is added
+12:30 programmatically just so that you can
+12:32 visually see the mouse inputs that the
+12:34 agent is giving to the browser using
+12:37 Chrome agent and CDP. It's not actually
+12:39 moving my mouse here.
+12:41 All right,
+12:43 rung two is where the real meatag inputs
+12:46 begin. But that's not enough to replace
+12:48 you in the browser. So we climb to the
+12:51 top of the meatag ladder, rung three.
+12:54 And this is the narrow frontier where
+12:56 pages are actively hunting for bots.
+12:59 There are a variety of techniques that
+13:01 we're going to deploy here though. So
+13:02 let's talk through a few of them. I'm
+13:05 sure this guy looks familiar, right?
+13:06 This is Cloudflare turn style. It looks
+13:10 deceptively simple, but it is the
+13:12 hardest target that we've hit yet. And
+13:16 it's because that little checkbox can't
+13:19 be easily reached through typical web
+13:22 automation programming because these
+13:25 cheeky guys have hidden this thing
+13:26 through isolated boundaries. First, it's
+13:29 encapsulated beneath a closed shadow
+13:32 route. And then the whole widget itself
+13:35 lives in a cross origin iframe which in
+13:38 it then also has another shadow route.
+13:41 So to every cheap trick that that
+13:44 checkbox is uncclickable. There's no
+13:47 element to grab. So what do we do? Well,
+13:50 we just stop trying to grab it, right?
+13:52 We ask the browser where it is that the
+13:55 iframe sits on the screen. We do a
+13:58 little bit of math to figure out where
+13:59 the checkbox is. Then we fire a trusted
+14:02 click right at that position on the
+14:04 glass and then Chrome does the rest for
+14:06 us, right? A real click lands right in
+14:09 the checkbox and we're off and running.
+14:12 There's no human in the loop. This is
+14:13 all agent. So that's level one cleared.
+14:17 And the trick here was really just kind
+14:19 of figuring out how to interact with it.
+14:21 But all the next levels now make you
+14:23 prove that you can actually see.
+14:26 So, this is MT capture. You remember
+14:28 this guy? And these guys are then like
+14:30 it. They're they're still around. Um,
+14:33 your agent's actually got to read this
+14:34 guy. And so, what the agent does is
+14:37 simulate what you would do. It takes a
+14:39 screenshot of the challenge, looks at
+14:41 it, and then uses its own vision
+14:43 capability to pick the characters out of
+14:45 the noise. Then it types the answer back
+14:50 using real trusted keystrokes
+14:53 routed into the widgets cross origin
+14:56 iframe one character at a time and these
+15:00 are the same keyboard inputs that you
+15:02 would send and then the server agrees
+15:05 the text is verified and the token is
+15:07 issued. Now, there's one more level
+15:10 before the final boss, and this one is
+15:12 one or lost based on how it is that you
+15:15 move like a meat bag.
+15:17 So, this is by Lemon. Uh, it's a little
+15:20 jigsaw puzzle where you spot where the
+15:22 piece belongs and then you drag it in to
+15:24 fill the gap. And there's an entire
+15:26 class of captures just like this. Now,
+15:29 this one's Trixie in different ways.
+15:31 There's no shadow route. There's no
+15:34 cross origin iframe. The piece is
+15:35 sitting right there in the page. The
+15:37 hard part here is the drag itself. So
+15:40 when you drop the puzzle piece, these
+15:43 types of captures sample the mouse
+15:45 movement into a trail of points the
+15:48 whole way. And so that includes jitter
+15:51 and changing speeds and all of that. So
+15:53 it's not just solving the puzzle, but
+15:56 it's solving it with moves like Jagger.
+15:58 So the agent drags the exact same way
+16:01 that a hand would drag, right? If you
+16:02 kind of watch him move, it eases in
+16:05 gently. There's like a slight curve. It
+16:07 actually deliberately overshoots the
+16:10 puzzle piece and then eases it right
+16:12 back in [snorts] just like a meat bag
+16:14 with a mouse. And it's using vision to
+16:18 identify the gap and then humanlike
+16:21 motion to cross it. So that's turn
+16:24 style, that's MT capture, and that's
+16:28 lemon. Three gates built to keep agents
+16:30 out. And we've just beat each one of
+16:32 them, which leaves only one boss
+16:34 standing.
+16:36 And here he is, the final boss of the
+16:39 internet.
+16:41 Recapture V2.
+16:43 It's that little checkbox and then the
+16:45 blurry grid with like fuzzy pictures of
+16:48 crosswalks or traffic lights in it.
+16:50 We've all squinted at these ones, but
+16:53 we've got the whole kit now on how to
+16:55 beat this guy, too. The digital sensors,
+16:58 the loop to deploy them in, the meatag
+17:01 ladder, everything that you need to take
+17:04 down this cheeky bastard. So let's go.
+17:08 This is the whole machine and it comes
+17:10 in two halves.
+17:13 On one side we have the solver. This is
+17:16 pure code. No agent, no model. It does
+17:19 everything programmatically. It does the
+17:21 trusted click in the checkbox. It
+17:23 pierces into the challenge iframe and
+17:26 then every round it screenshots the grid
+17:29 and if for some reason a round expires,
+17:31 it just rearms itself and goes again.
+17:34 All of that that bit there is
+17:35 deterministic. It's fast and it's free.
+17:38 [clears throat and cough] But there's
+17:39 one step in the loop that the code can't
+17:41 do. And that's look at that grid of
+17:44 fuzzy tiles and figure out what it is
+17:46 that's in it. Is this a bus for example?
+17:48 That's vision and thinking. And that
+17:50 needs eyes and a brain. And so that's
+17:53 the only thing that we give the agent as
+17:55 a job. We call that bit the operator.
+17:58 The solver taps the agent on the
+18:00 shoulder and the agent takes one look at
+18:02 the grid, picks the tiles with whatever
+18:06 the thing is that we're looking for in
+18:07 them, hands that answer back to the
+18:09 solver, and then just hangs out waiting
+18:11 until the next lab. And this is really
+18:15 the entire talk running as one system.
+18:19 Code does the deterministic driving and
+18:21 the agent does the only bits that
+18:23 require eyes and a brain. All right. Who
+18:26 wants to see a go?
+18:30 There it is.
+18:32 So, while this is playing, by the way,
+18:34 kind of have a look. Like, some of these
+18:36 are really hard. The the agent was able
+18:39 to spot bicycles in some of these tiles
+18:42 that I didn't see. But ultimately, it's
+18:46 solved. It's verified by the server. And
+18:49 it's fast. And fast is the whole game
+18:52 here because this big bad boss is on a
+18:56 clock. Every round expires and one
+18:59 challenge can be multiple rounds back to
+19:02 back. An agent that roundtrips a model
+19:06 on every click and on every look burns
+19:08 that clock and loses. The challenge
+19:11 expires well before it ever finishes.
+19:13 The only thing that I found that defeats
+19:16 this whole mess is exactly what you're
+19:19 looking at here. deterministic code
+19:21 running at machine speed with one quick
+19:23 AI look per round. So remember when I
+19:26 told you to hold on to speed, this is
+19:28 exactly why. And this is also why this
+19:30 had to be a CLI running the CDP and not
+19:34 a model sitting in the middle of every
+19:36 single interaction. By the way, in case
+19:39 you're wondering, this wasn't a fluke.
+19:41 It's a repeatable, reliable solution now
+19:45 for solving this and and other forms of
+19:47 captures. But here's what I want you to
+19:49 really walk out of here with. The big
+19:52 takeaway is the methodology that enabled
+19:54 this. The captures themselves were just
+19:57 trixy little tests that demonstrate the
+19:59 methodology.
+20:00 This came down to careful disciplined
+20:03 engineering and the engineering enabled
+20:05 the agent to do something that it could
+20:06 not do at all off the shelf. And the
+20:09 method is simple.
+20:11 Give your agent a CLI so that you can
+20:13 program it. drive the whole browser
+20:16 through CDP using its digital sensors.
+20:19 Run it as a loop on the meatag ladder
+20:22 and climb only as high as the page
+20:24 forces you to and then explore until you
+20:27 solve it and write the solution down.
+20:30 That's what makes this durable and
+20:32 useful. You figure it out once and you
+20:34 do it forever. Which brings us all the
+20:37 way back to the good folks at OpenAI.
+20:40 After a quiet word, they kindly
+20:42 rescended the thread. So, I've still got
+20:43 access to codeex, which is nice.
+20:48 So, you too can use Chrome Agent. It's
+20:50 installable in the Python ecosystem.
+20:53 That's the tool that I wrote that I do
+20:55 all of this with and I use it all day
+20:56 every day or frankly build your own,
+20:58 right? Like I'm not here shilling a
+21:00 product. Uh we live in the age of
+21:02 unbounded personalized software. Please,
+21:04 however, do follow me on X. I'd love to
+21:07 chat to you and learn how it is that
+21:09 you're automating the web with AI. And
+21:11 if you'd like to chat more about it,
+21:13 I'll pop out there into the uh huddle
+21:15 space and we can have a chat now. But
+21:17 happy hacking.
+21:19 [applause]

@@ -1,0 +1,219 @@
+00:00 Hello everyone. This is Open Design and
+00:03 open-source alternative to Claude
+00:04 Design. Basically, it can take your idea
+00:07 and generate prototypes, websites,
+00:09 slides, and even HTML videos, all while
+00:12 running locally on your own machine. You
+00:15 can simply download it as a desktop app.
+00:17 What makes it even cooler is that you're
+00:19 not locked into a single AI model like
+00:21 Claude Design. If you open the GitHub
+00:23 repository, you can see it supports more
+00:26 than 21 coding agents including Claude
+00:28 Code, CodeX CLI, Gemini CLI, Open Code,
+00:32 and many more.
+00:34 It also comes with 129 built-in design
+00:37 systems, is licensed under Apache 2.0,
+00:40 and already has more than 71,000 GitHub
+00:43 stars, which is really impressive for an
+00:45 open-source project. So, let's install
+00:47 it and see what it can actually do. Once
+00:50 you've installed it, it'll ask you a few
+00:52 onboarding questions. Just complete
+00:54 those and you'll be taken to the main
+00:55 chat interface. At the top right, you
+00:57 can select your AI agent provider. For
+01:00 local CLI providers, you can use Claude
+01:02 Code, CodeX CLI, Gemini CLI, which also
+01:06 has some free usage limits, Open Code,
+01:09 and more. I'm going to use Open Code
+01:11 with the GLM 5.2 model because it's been
+01:14 doing a really great job recently,
+01:16 especially for front-end development. If
+01:18 you want to know more about GLM 5.2,
+01:21 I've already made a dedicated video, so
+01:23 be sure to check that out.
+01:25 In the chat, we also have an attach file
+01:27 option if you want to provide reference
+01:29 files. There's also a plugin section.
+01:31 For example, if you need 3D elements,
+01:34 you can use the available plugins. It
+01:36 comes with more than 460 plugins
+01:38 including tools for building, testing,
+01:40 3D mockups, mobile devices, desktop
+01:43 devices, and more.
+01:45 I'm going to paste my prompt. Basically,
+01:47 I want to build a landing page for an AI
+01:49 writing tool called Draft. I also
+01:52 included a few design constraints like
+01:54 avoiding glassmorphism. If you want to
+01:56 try this prompt yourself, I'll leave it
+01:58 in the description or the pinned
+01:59 comment. Once I submit the prompt, Open
+02:02 Design starts preparing the project.
+02:04 While that's happening, here's something
+02:05 worth mentioning. You can base your
+02:07 designs on popular design systems from
+02:09 companies like Apple, Airbnb, BMW, IBM,
+02:14 Spotify, and many more. I'm not using
+02:16 that feature in this demo, but it's nice
+02:18 to have if you want to match a specific
+02:20 design style.
+02:22 After about a minute, Open Design asks a
+02:24 few follow-up questions about your
+02:25 project. You can answer them for better
+02:27 results or just click skip all like I'm
+02:30 doing here. Then it'll continue
+02:32 preparing the actual build.
+02:36 Finally, the landing page design is
+02:38 complete. From here you can download the
+02:40 generated code, and if you want, you can
+02:42 also switch to the code view to see all
+02:44 the generated files. Now, back to the
+02:46 preview. Here it shows the total
+02:49 completion time as around 11 minutes,
+02:51 but the actual landing page was
+02:53 completed in about 6 minutes. Here I
+02:55 took a screenshot right when the landing
+02:57 page finished generating, and you can
+02:59 see it was completed at around the
+03:01 6-minute mark. After that, Open Design
+03:03 spent the remaining time running
+03:05 self-checks, verifying the structure,
+03:07 reviewing the layout, checking the
+03:09 animations, making small improvements,
+03:11 and fixing any issues before marking the
+03:13 build as fully complete. Now, I'll show
+03:16 you the full website. For that, click
+03:18 this present icon here. It gives you a
+03:21 tab view and a full screen view. I'll
+03:23 open it in a new tab. Now you can see
+03:25 the website properly. If I click this
+03:27 exit button, it'll take us back to the
+03:29 chat page. So, this is the hero section.
+03:32 It added a typing animation that looks
+03:34 like AI generating text from a prompt.
+03:37 We also have smooth scroll animations.
+03:39 Here it also added a real editor-like
+03:42 section. You can type a prompt, click
+03:44 the generate button, and it provides a
+03:45 nice experience.
+03:49 Next, we have the workflow section, a
+03:52 nice customer results section, and the
+03:54 pricing section showing both monthly and
+03:56 yearly plans. This section follows a
+03:58 pretty standard pricing layout, but it
+04:00 looks clean. Then, we have the FAQ
+04:03 section, which also looks nice. Finally,
+04:05 we have the footer section. I like this
+04:07 footer UI. Overall, I'm really liking
+04:10 the design. It looks really nice. We can
+04:12 also switch to the tablet view and
+04:14 mobile view to check the responsive
+04:15 design, which is a common feature that
+04:18 every tool should provide.
+04:19 Next, I'll show you the right side
+04:21 toolbar features. The first one is for
+04:23 taking a screenshot of the website. The
+04:26 next one is the comment feature. Here,
+04:28 you can select any element on the
+04:30 website. I'll select this hero heading
+04:33 text, and maybe I'll ask it to change
+04:35 the "actually" word to the orange theme
+04:38 color.
+04:39 You can add multiple comments first and
+04:41 submit them all at once, or you can
+04:43 submit them directly to the chat and ask
+04:46 for the changes right away.
+04:47 We also have the marker option. Just
+04:50 mark any area and share it. Then, we
+04:53 have the element edit option. Using
+04:55 this, you can directly edit things like
+04:57 fonts, width, colors, and more, so you
+04:59 don't have to waste tokens for these
+05:01 simple changes. You can also view all
+05:04 the available comments. Zoom in and zoom
+05:06 out are also available, which are just
+05:08 common features.
+05:10 And while we're talking about this
+05:11 toolbar, you can see the "actually" text
+05:13 color has already changed. Awesome.
+05:16 Above the toolbar, we have the download
+05:18 option. You can download the project as
+05:20 a PDF, image, zip, or HTML. We also have
+05:25 the save as template feature. Using
+05:27 this, you can save this design as a
+05:28 template and reuse it whenever you start
+05:31 another project. Now, coming to the
+05:33 share option, this is really
+05:35 interesting. From here, you can deploy
+05:37 your project to Vercel with just one
+05:39 click. You just need to connect your
+05:41 Vercel account using your access token
+05:43 and click deploy. Maybe I'll deploy this
+05:45 one, and I'll share the link below so
+05:47 you can check it out on your own device.
+05:50 In the same way, you can also deploy it
+05:51 to Cloudflare.
+05:53 You also have the option to open this
+05:55 design directly in editors like Cursor
+05:57 and VS Code. The same goes for CLI tools
+06:00 like Gemini CLI, Code X, and Claude
+06:03 Code. It provides the generated HTML
+06:06 file along with the Open Design Skills
+06:08 folder. Using those, you can easily
+06:11 convert this into a Next.js project or
+06:13 any other framework you want. If you
+06:16 open the settings page, you can add
+06:17 global rules like always using
+06:19 TypeScript or any other coding
+06:21 preferences. You can also add useful
+06:23 memories, similar to Claude's memory
+06:26 feature.
+06:27 Under media providers, you can add your
+06:29 11 Labs API key if you want to generate
+06:31 voice or sound effects. In the same way,
+06:34 you can integrate Nano Banana for image
+06:36 generation along with OpenAI and
+06:38 OpenRouter APIs. You can also add
+06:41 different skills. For example, there's
+06:43 an agent browser skill, which is really
+06:45 nice if you want to automate browser
+06:47 tasks. You'll also find several
+06:49 front-end skills that can help improve
+06:51 your designs. The same goes for MCP
+06:54 servers. You can configure those as
+06:55 well. And finally, if you want, you can
+06:58 also change the default project
+07:00 location, just like I've done here. So,
+07:02 it's not like you have to use only paid
+07:04 AI models. You can also use free models
+07:07 like Gemini with its free usage limits.
+07:10 In fact, this entire website was
+07:12 generated using Gemini, and as you can
+07:14 see, the result still looks really good.
+07:17 For most landing pages and front-end
+07:19 designs, I think the free models are
+07:20 already capable enough. Of course, if
+07:23 you want better quality or more advanced
+07:25 results, you can always switch to a paid
+07:27 model later. It's nice that Open Design
+07:29 gives you the flexibility to choose
+07:31 whichever model works best for your
+07:33 needs. Overall, I think Open Design is
+07:35 one of the most interesting open-source
+07:38 AI design tools available right now.
+07:40 What makes it different is that you're
+07:41 not locked into a single AI model or
+07:44 platform. You can use different coding
+07:46 agents, bring your own API keys, and
+07:48 export or deploy your project however
+07:50 you want. If you want to try it
+07:52 yourself, I'll leave all the links in
+07:54 the description below. That's it for
+07:55 this video. If you found it helpful,
+07:57 don't forget to like the video,
+07:58 subscribe to the channel, and let me
+08:00 know your thoughts in the comments.
+08:02 Thanks for watching, and I'll see you in
+08:03 the next one.

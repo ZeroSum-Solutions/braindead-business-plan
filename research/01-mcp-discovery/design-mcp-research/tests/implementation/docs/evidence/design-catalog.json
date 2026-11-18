@@ -1,0 +1,93 @@
+{
+  "result": {
+    "tools": [
+      {
+        "name": "find_references"
+      },
+      {
+        "name": "reference_thumbnails"
+      },
+      {
+        "name": "keep_reference"
+      },
+      {
+        "name": "rerank_references"
+      },
+      {
+        "name": "save_reference"
+      },
+      {
+        "name": "search_library",
+        "title": "Search Devin's library",
+        "description": "zs-lib search over Devin's library (design packets, study tags, captures, kits, fonts, docs, saved references). Use 2-3 keywords: zs-lib ANDs prefix tokens.",
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 200
+            },
+            "kind": {
+              "description": "e.g. design, captures, prompts, docs",
+              "type": "string",
+              "maxLength": 40
+            },
+            "collection": {
+              "description": "e.g. study-tags, study, refs, design-captures",
+              "type": "string",
+              "maxLength": 64
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            }
+          },
+          "required": [
+            "query"
+          ]
+        },
+        "annotations": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "execution": {
+          "taskSupport": "forbidden"
+        }
+      },
+      {
+        "name": "plan_resources"
+      },
+      {
+        "name": "get_resource"
+      },
+      {
+        "name": "add_resource"
+      },
+      {
+        "name": "find_prompt"
+      },
+      {
+        "name": "find_fonts"
+      },
+      {
+        "name": "find_components"
+      },
+      {
+        "name": "check_access"
+      },
+      {
+        "name": "find_similar"
+      },
+      {
+        "name": "export_board"
+      }
+    ]
+  },
+  "jsonrpc": "2.0",
+  "id": 1
+}

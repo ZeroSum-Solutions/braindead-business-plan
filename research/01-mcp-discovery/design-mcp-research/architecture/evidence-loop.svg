@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1056 460" width="1056" height="460" role="img" aria-labelledby="d2-title d2-desc">
+  <title id="d2-title">Fig. 2. Design evidence loop: a proposed build map, not a shipped system</title>
+  <desc id="d2-desc">Five steps in a row. Step 1, brief and references, exists today through zs-design find, similar and rerank tools with stored runs, rights and source dates. Step 2, a versioned contract of tokens, components, layout and content rules, is proposed. Step 3, build and render, uses existing skills, code and browser or media renderers. Step 4, independent checks, is a proposed composite: actual visual inspection, invariants, mobile states, accessibility and reduced motion. Step 5, an approved version with a render receipt, failures, unseen states and accept or discard history, is proposed. A dashed return path carries a scoped change from step 5 back to step 2 as the next contract version. A proposed fixture set of owned or explicitly permitted material feeds steps 3 and 4.</desc>
+  <defs>
+    <style>
+      .d2-sans{font-family:"SF Pro Text",-apple-system,BlinkMacSystemFont,"Inter","Helvetica Neue",Helvetica,Arial,sans-serif}
+      .d2-node{fill:#1d1d1f;stroke:#86868b;stroke-width:1}
+      .d2-dash{stroke-dasharray:6 5}
+      .d2-focus{stroke:#f5f5f7;stroke-width:1.5}
+      .d2-line{fill:none;stroke:#86868b;stroke-width:1.25}
+      .d2-tag{font-size:11px;fill:#86868b;font-weight:600;letter-spacing:.01em}
+      .d2-h{font-size:14px;fill:#f5f5f7;font-weight:600}
+      .d2-s{font-size:11px;fill:#86868b}
+    </style>
+    <marker id="d2-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L9 5 L0 9 z" fill="#86868b"/>
+    </marker>
+  </defs>
+
+  <rect width="1056" height="460" fill="#161617"/>
+
+  <text class="d2-sans d2-tag" x="32" y="28">Fig. 2 · Design evidence loop</text>
+  <text class="d2-sans d2-s" x="1024" y="28" text-anchor="end">Build map, not a shipped system</text>
+
+  <!-- connectors -->
+  <path class="d2-line d2-dash" d="M204 220 H236" marker-end="url(#d2-arrow)"/>
+  <path class="d2-line d2-dash" d="M409 220 H441" marker-end="url(#d2-arrow)"/>
+  <path class="d2-line d2-dash" d="M614 220 H646" marker-end="url(#d2-arrow)"/>
+  <path class="d2-line d2-dash" d="M819 220 H851" marker-end="url(#d2-arrow)"/>
+  <!-- return: scoped change back to the contract -->
+  <path class="d2-line d2-dash" d="M938 150 V96 H323 V149" marker-end="url(#d2-arrow)"/>
+  <rect x="520" y="70" width="218" height="17" fill="#161617"/>
+  <text class="d2-sans d2-s" x="629" y="83" text-anchor="middle">scoped change → next contract version</text>
+  <!-- fixtures feed build and checks -->
+  <path class="d2-line d2-dash" d="M528 340 V291" marker-end="url(#d2-arrow)"/>
+  <path class="d2-line d2-dash" d="M733 340 V291" marker-end="url(#d2-arrow)"/>
+
+  <!-- 1 brief and references (existing) -->
+  <rect class="d2-node" x="32" y="150" width="172" height="140" rx="14"/>
+  <text class="d2-sans d2-tag" x="46" y="174">1 · Existing</text>
+  <text class="d2-sans d2-h" x="46" y="198">Brief &amp; references</text>
+  <text class="d2-sans d2-s" x="46" y="224">find · similar · rerank</text>
+  <text class="d2-sans d2-s" x="46" y="242">zs-design runs, picks</text>
+  <text class="d2-sans d2-s" x="46" y="260">rights + source dates</text>
+
+  <!-- 2 versioned contract (proposed) -->
+  <rect class="d2-node d2-dash" x="237" y="150" width="172" height="140" rx="14"/>
+  <text class="d2-sans d2-tag" x="251" y="174">2 · Proposed</text>
+  <text class="d2-sans d2-h" x="251" y="198">Versioned contract</text>
+  <text class="d2-sans d2-s" x="251" y="224">tokens, components</text>
+  <text class="d2-sans d2-s" x="251" y="242">layout + content rules</text>
+  <text class="d2-sans d2-s" x="251" y="260">element-scoped edits</text>
+
+  <!-- 3 build and render (existing tools) -->
+  <rect class="d2-node" x="442" y="150" width="172" height="140" rx="14"/>
+  <text class="d2-sans d2-tag" x="456" y="174">3 · Existing tools</text>
+  <text class="d2-sans d2-h" x="456" y="198">Build &amp; render</text>
+  <text class="d2-sans d2-s" x="456" y="224">skills + code</text>
+  <text class="d2-sans d2-s" x="456" y="242">browser, media renderers</text>
+  <text class="d2-sans d2-s" x="456" y="260">matched viewports</text>
+
+  <!-- 4 independent checks (proposed composite; the missing piece) -->
+  <rect class="d2-node d2-dash d2-focus" x="647" y="150" width="172" height="140" rx="14"/>
+  <text class="d2-sans d2-tag" x="661" y="174">4 · Proposed composite</text>
+  <text class="d2-sans d2-h" x="661" y="198">Independent checks</text>
+  <text class="d2-sans d2-s" x="661" y="224">actual visual inspection</text>
+  <text class="d2-sans d2-s" x="661" y="242">invariants, mobile states</text>
+  <text class="d2-sans d2-s" x="661" y="260">a11y, reduced motion</text>
+
+  <!-- 5 approved version (proposed) -->
+  <rect class="d2-node d2-dash" x="852" y="150" width="172" height="140" rx="14"/>
+  <text class="d2-sans d2-tag" x="866" y="174">5 · Proposed</text>
+  <text class="d2-sans d2-h" x="866" y="198">Approved version</text>
+  <text class="d2-sans d2-s" x="866" y="224">render receipt</text>
+  <text class="d2-sans d2-s" x="866" y="242">failures + unseen states</text>
+  <text class="d2-sans d2-s" x="866" y="260">accept / discard history</text>
+
+  <!-- 6 fixtures (proposed) -->
+  <rect class="d2-node d2-dash" x="440" y="340" width="381" height="56" rx="14"/>
+  <text class="d2-sans d2-h" x="630" y="364" text-anchor="middle">Owned or explicitly permitted fixtures</text>
+  <text class="d2-sans d2-s" x="630" y="383" text-anchor="middle">Proposed fixture set · no third-party screenshots without rights</text>
+
+  <!-- legend -->
+  <path class="d2-line" d="M32 432 H64"/>
+  <text class="d2-sans d2-s" x="74" y="436">Exists today</text>
+  <path class="d2-line d2-dash" d="M176 432 H208"/>
+  <text class="d2-sans d2-s" x="218" y="436">Proposed</text>
+  <text class="d2-sans d2-s" x="320" y="436">Screenshot similarity does not prove interaction quality; check interaction and accessibility separately.</text>
+</svg>

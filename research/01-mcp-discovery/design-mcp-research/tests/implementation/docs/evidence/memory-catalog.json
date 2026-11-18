@@ -1,0 +1,56 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "tools": [
+      {
+        "name": "add_memories"
+      },
+      {
+        "name": "update_memory"
+      },
+      {
+        "name": "search_memory",
+        "description": "Search through stored memories. Call this whenever context from past sessions could help.",
+        "inputSchema": {
+          "properties": {
+            "query": {
+              "title": "Query",
+              "type": "string"
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "title": "search_memoryArguments",
+          "type": "object"
+        },
+        "outputSchema": {
+          "properties": {
+            "result": {
+              "title": "Result",
+              "type": "string"
+            }
+          },
+          "required": [
+            "result"
+          ],
+          "title": "search_memoryOutput",
+          "type": "object"
+        }
+      },
+      {
+        "name": "list_memories"
+      },
+      {
+        "name": "memory_stats"
+      },
+      {
+        "name": "delete_memories"
+      },
+      {
+        "name": "delete_all_memories"
+      }
+    ]
+  }
+}

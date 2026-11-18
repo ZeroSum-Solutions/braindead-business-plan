@@ -1,0 +1,496 @@
+00:00 There are a million and one skills and
+00:02 plugins that claim to solve Claude's
+00:04 front-end design problem. But as someone
+00:06 who has tested literally hundreds of
+00:08 them, there is one that stands above the
+00:10 rest and it just got a huge upgrade.
+00:13 Now, I'm talking about Impeccable 4.0
+00:15 and it is the king of giving Claude code
+00:17 the power to create front-end designs
+00:19 and web designs that actually look good
+00:22 and give you control while you do it.
+00:24 So, in this video, I'm going to break
+00:25 down what this tool is, how it works,
+00:27 and how you can get the most out of this
+00:29 thing so you can start building
+00:31 front-end designs you actually like.
+00:33 Now, in my last design-related video, we
+00:35 touched on Impeccable a little bit, but
+00:37 that was in the greater scheme of how to
+00:39 essentially inject taste into your web
+00:41 design process so we can get away from
+00:43 generic AI slop outputs. If you haven't
+00:45 watched that video, I highly suggest you
+00:47 do because I'm not going to repeat all
+00:49 the baseline things you need to
+00:51 understand when it comes to injecting
+00:53 your taste and sort of avoiding AI slop
+00:55 from a design process and instead we're
+00:58 going to be deep diving Impeccable as a
+01:00 specific tool. Now, there will be some
+01:02 overlap, but it helps to have that
+01:04 background coming into this. Now, before
+01:05 we do a full deep dive on the tool
+01:07 itself, let's talk about some of the
+01:08 changes because chances are there's a
+01:10 lot of you out there who used this tool
+01:11 a few months ago and are now wondering,
+01:13 "Okay, it's 4.0, what actually changed
+01:14 here?" Now, the biggest change over the
+01:16 last few months is a live mode. Now,
+01:17 this was something that was sort of in
+01:19 the alpha when they were in their 2.0
+01:21 range and now it's gotten a lot more
+01:22 fleshed out. It's much smoother, it's
+01:24 much snappier, and allows us again to
+01:26 get outside of the terminal and start
+01:28 iterating visually, which makes the
+01:30 design process so much more simple. The
+01:32 other big change is worlds. They talk
+01:34 about adding 177
+01:37 high-rated worlds into this skill. Now,
+01:39 what the heck does that mean? Well, that
+01:41 means they've essentially created 177
+01:44 different design templates, different
+01:46 aesthetics that you can use when you're
+01:49 trying to create your website from
+01:50 scratch. So, kind of like what we did
+01:52 manually in the last video, Impeccable
+01:55 is going to show you A, the first sort
+01:58 of design idea it has and then it's
+01:59 going to give you a few other options
+02:01 that are wildly different. Now, they
+02:03 have a whole article about how they
+02:04 essentially created this to make sure it
+02:06 isn't just like slop, trash every single
+02:08 time. I'm not going to dive that into
+02:10 here because it's going to be a
+02:10 15-minute discussion.
+02:12 But, what it gives us is options and
+02:15 options that we can see visually. And
+02:17 when we hook up something like the Higgs
+02:18 field MCP to this, we can actually see
+02:21 what it would look like with our
+02:22 specific website and you'll see that
+02:24 later. That way it isn't just like a
+02:25 generic template. Like what your thing
+02:27 would look like in these different sort
+02:29 of visual themes. And those two things,
+02:31 the live mode in the world, are the
+02:33 biggest differences over the last few
+02:36 months and I don't think they're small
+02:37 things because they're all about
+02:38 iteration and giving us options
+02:40 throughout the design process. Now,
+02:42 let's do a quick rundown of Impeccable
+02:44 itself because there's probably some of
+02:45 you who've never even used this app. So,
+02:47 what the heck are we even talking about
+02:48 here? Well, Impeccable is a free
+02:50 open-source skill. It's got about 50,000
+02:52 stars on GitHub. GitHub themselves
+02:54 actually integrated it into their own AI
+02:56 tool because they liked it so much and
+02:58 the thesis of the skill is we want to
+03:00 identify AI slop patterns. They consider
+03:02 like 40 different things to be AI slop
+03:04 things like purple gradients, blue
+03:05 gradients, that sort of thing. And
+03:07 instead, we replace those with
+03:09 essentially better design, so to speak.
+03:12 Impeccable itself is one skill but
+03:13 includes 23 different commands that hit
+03:16 different parts of the design continuum.
+03:18 This includes things like shape, polish,
+03:20 making it quieter, animating things,
+03:22 things for onboarding, coloring, type
+03:24 set, on and on and on. Now, while each
+03:25 of those things does something slightly
+03:26 different, the point is this and you can
+03:28 see this over here on the right. Cloud
+03:30 gives us something that's kind of
+03:31 generic, kind of boring. We
+03:32 automatically know it's AI. Impeccable
+03:35 gives us something that is cleaner, less
+03:37 generic, and overall better for the
+03:39 user. As for those 23 different
+03:41 commands, well, if we go to the website
+03:42 itself, which is impeccable.style, you
+03:44 can see all of them in action. So, you
+03:46 know, we have
+03:48 Cloud code version here,
+03:49 Impeccable version here. You can see
+03:51 that for each and every one to get sort
+03:52 of visual idea of what these things
+03:53 actually do. The documentation on the
+03:55 website goes pretty deep and I actually
+03:56 misspoke earlier in terms of AI slop.
+03:58 It's actually 64 different patterns that
+04:01 they say expose AI default and
+04:03 production defects. And you can see how
+04:05 this has changed over the years. Like we
+04:07 all remember this from like the early
+04:09 days of chat GPT, right? And now, you
+04:11 know, AI slop looks something a little
+04:13 bit more like this. Still, these are
+04:15 things we want to move away from. So,
+04:16 that's impeccable in a nutshell.
+04:18 Identify slop and then gives us better
+04:19 options that allow us to iterate and
+04:21 even iterate visually with their live
+04:23 tool. Now, to actually use this thing,
+04:25 it's pretty simple to install. It's just
+04:26 going to be NPX impeccable install. Now,
+04:29 if that is too confusing, you can also
+04:31 go to the impeccable impeccable GitHub
+04:33 page. You can copy this URL, paste it
+04:35 into Claude code, and say, "Hey, can you
+04:37 go ahead and install impeccable for me?"
+04:39 Now, once you install impeccable, the
+04:40 other thing you're going to want to
+04:41 install, like I talked about earlier, is
+04:42 the Higgs Field MCP, which impeccable is
+04:45 going to be able to call on when it
+04:46 builds that world's feature for us. It
+04:48 essentially shows us all the different
+04:50 aesthetic styles for a website. Now, to
+04:52 get the Higgs Field MCP set up, which
+04:53 again is an aggregator for essentially
+04:55 every AI image or video generator out
+04:57 there, you'll just go to higgsfield.ai,
+04:59 go up here to the top where it says MCP
+05:01 and CLI,
+05:03 hit here to Claude code, and you can
+05:05 just copy this prompt right here, and it
+05:07 will walk you through the authentication
+05:08 process. After that, the first step we
+05:11 are going to do is simply run impeccable
+05:14 in it. And in this case, I've opened up
+05:16 a new folder and I've just called it
+05:17 impec-test. You can create whatever
+05:20 folder or directory you want. But,
+05:22 /impeccable in it. And once you do that,
+05:24 it's going to begin asking questions
+05:25 about what it is you're trying to build.
+05:27 So, I'm going to say I'm building a real
+05:30 landing page. Then it will ask what
+05:31 stack this project should use. If you
+05:33 don't know, you can just have it say
+05:34 your call, and that's what we'll do for
+05:35 today.
+05:36 And then it's going to ask about
+05:38 evidence. Essentially, like what do you
+05:39 want to be on this website? If you have
+05:41 screenshots, you can provide them. If
+05:42 you have actual numbers, that's great.
+05:43 If you don't have anything else, you can
+05:45 essentially tell it to make it all up.
+05:47 So, I just told it to create fake data
+05:49 for now and we can see what it comes
+05:51 back with and we can always edit it
+05:52 later. So, after we answered those
+05:53 questions, Impeccable then called on the
+05:55 Higgs field MCP to create those
+05:57 different worlds. Essentially, those
+05:59 different design aesthetics for our web
+06:02 page. It's asking us which one we want
+06:03 to choose. What it does is it brings it
+06:05 up in local host so you can actually see
+06:06 it. So, it looks something like this.
+06:09 So, this was the first one that
+06:12 it came up with. This is essentially be
+06:13 the hero section for Pathfinder. And
+06:16 then we see all these other options.
+06:17 Again, this is very reminiscent to what
+06:19 we did in the last video where we're
+06:20 like, "Hey, come up with the different
+06:21 options for us so we can actually see
+06:23 it." So,
+06:24 we have this one, we have this one. And
+06:26 again, this is just like kind of like a
+06:27 high-level sketch
+06:29 of what it would look like and where you
+06:31 want to go. We have the option if we
+06:33 don't like these, we can re-roll it down
+06:35 here on the right. We also can give it
+06:37 an optional steer. So, we could say
+06:38 like, "Hey, I kind of like number three,
+06:41 but let's do some more variations of
+06:42 that or something to that effect." In
+06:44 this case, what we're doing of these, I
+06:46 kind of like the first one it came up
+06:48 with. So, I'm just going to say build
+06:49 this. So, I just click this.
+06:52 And that's going to get sent back to the
+06:53 terminal. And so now it's going to start
+06:54 building out the prototype of that
+06:56 landing page in that style we chose. And
+06:58 as part of that build process, it's then
+06:59 going to show us multiple variations of
+07:02 that specific style. So, we have at the
+07:04 beginning a bunch of different styles.
+07:06 We choose one style and now we have
+07:07 variations of that style. So, it gives
+07:10 us the constellation option, it gives us
+07:13 sort of the dossier split, and then sort
+07:16 of the find the Y. Again, just like
+07:18 before, if we want to give it an
+07:19 optional steer, I have sort of a prompt
+07:21 window down here that I can point it to.
+07:23 But for this, I kind of like
+07:26 um
+07:26 I think what we'll do is we'll go with
+07:28 number three and we'll say build this.
+07:30 You can see here in the terminal it got
+07:31 passed. It says, "Timeline approved,
+07:33 recording the approval in the surface
+07:34 briefed and loading the craft floor in
+07:36 building." And this is what I like about
+07:38 Impeccable, the fact that it's very
+07:39 visual in terms of how we make the
+07:40 decisions and at every step of the way
+07:42 we have the option to steer. It's not an
+07:44 extremely prescriptive skill, and you've
+07:46 seen those where it's like, "Okay,
+07:48 here's random skill from random GitHub
+07:50 repo." The website it makes is really
+07:52 cool-looking, but that's like the only
+07:54 type of website it can create. It's kind
+07:56 of like a one-trick pony. Things like
+07:57 Impeccable are very general,
+08:00 which means I think it has a lower
+08:02 floor. Like these very sort of one-trick
+08:05 pony skills will always give you a
+08:06 pretty cool website, but it's just that
+08:07 kind. Impeccable, a lot more room for
+08:10 error on your part, but we can make it
+08:13 much more customized, and in the end, if
+08:15 we actually work on it, I think you end
+08:16 up getting a better product. So,
+08:18 Impeccable actually finished creating
+08:19 the website, and what it does at the end
+08:21 of the first iteration is it launches a
+08:22 sub-agent called the Impeccable Finish
+08:25 Reviewer. So, it's essentially checking
+08:27 everything to make sure in the process
+08:30 of building this thing we didn't
+08:31 actually, you know, sort of trip over
+08:33 ourselves and add some {quote} {unquote}
+08:35 AI slop pattern. So, it does an
+08:37 additional run-through with a separate
+08:39 sub-agent that fresh contacts window.
+08:40 So, it's supposed to be a second set of
+08:43 eyes to make sure what we set out to
+08:44 build is what we actually built. So,
+08:46 here's the website it built us. And
+08:47 remember, we gave Impeccable very little
+08:50 information. I just said, "Hey, I want
+08:51 it to be Pathfinder." I gave it no
+08:53 reference images. I really even didn't
+08:55 even give it a CTA. I just said, "This
+08:56 is a fake AI analytics company. Create
+08:59 some information for it." And this is
+09:01 what we got. And if you compare this to
+09:03 what we would have got with the same
+09:04 sort of prompt if we just use like the
+09:06 front-end design skill, the outputs are
+09:07 wildly different. Mainly, this isn't the
+09:10 kind of generic output you would see.
+09:13 Now, is this great? Is it exactly what
+09:15 we want on a one-shot? Probably not. But
+09:17 I think when we do any sort of creative
+09:19 work with AI and Claude, I think you
+09:21 really have to get away from the idea of
+09:22 like, "This must be a one-shot thing."
+09:24 It always is an iterative process, which
+09:26 is why the Impeccable Live feature is so
+09:28 nice. So, to use the Impeccable Live
+09:31 feature, we're going to just going to do
+09:32 Impeccable
+09:33 {forward slash} and then do live, and
+09:35 it's going to bring it up for us. Now,
+09:37 once we do that, it'll bring the website
+09:38 back up and we'll have this little bar
+09:39 down here. Now, what you're going to
+09:41 want to use mostly is the pick element
+09:44 thing, which we see right down here. So,
+09:45 you know, I have insert, but I can click
+09:47 pick and I can see all the different
+09:49 components. So, let's say I want to
+09:50 adjust this. I click on it and I have a
+09:52 prompt window. Now, I can add anything I
+09:54 want here and I can see how many
+09:56 variations I want. You can have one
+09:58 variation, two variations, all the way
+09:59 up to four. You can also do a
+10:01 microphone. You can also choose exactly
+10:03 what it is you want to do. So, let's say
+10:05 if I wanted to make it bolder or quieter
+10:07 or do polish or typeset, those specific
+10:09 sort of domains, we can specify that as
+10:12 well. Now, remember, these are all
+10:13 related to like the impeccable commands.
+10:16 And if I go back to the impeccable
+10:17 website, I can see them all here, right?
+10:19 You know,
+10:20 uh quieter, overdrive, characterize, you
+10:23 know, all these sort of things. Okay, so
+10:25 if you're like, uh what exactly did ask
+10:26 me? What does this do? Just check here.
+10:28 So, let's say I just wanted to make this
+10:30 bolder, right? I just want to make it
+10:32 bolder. I don't even have to give it a
+10:33 prompt and I want three different
+10:34 variations. I'm just going to click
+10:36 that,
+10:37 hit enter, and it's going to start
+10:38 generating the variants. And if you hop
+10:40 back into the terminal, you will see
+10:42 that command sent there because the
+10:44 session you're in is always going to be
+10:45 polling for live mode events. Now, while
+10:48 that's working, let's talk about what
+10:49 else is going on in here. So, we have
+10:51 the detect button that will detect
+10:54 essentially any of those AI slot anti
+10:55 patterns. If you're doing this from
+10:57 scratch, it kind of already did that in
+10:58 the creation process. This is more for
+11:00 if you're using impeccable live on a
+11:01 website you've already generated. We
+11:04 have the design.md.
+11:06 I'll move this over a little bit and
+11:07 this is our entire design file, all of
+11:09 our colors, components, what we're doing
+11:12 for our buttons. Again, very similar to
+11:15 uh Google Stitch and also what you see
+11:17 these days inside of flaw design. We can
+11:19 also see the actual raw file if we want
+11:22 that as well. We also have the ability
+11:23 to insert things and we have a prompt
+11:25 window here as well, which is you
+11:27 steering the page. So, this is pretty
+11:28 much exactly the same as if you had the
+11:30 terminal up here saying, "Hey, let's do
+11:31 X, Y, and Z a little bit differently
+11:33 versus trying to pick a specific
+11:35 component and doing sort of these three
+11:36 variants that I just showed you." And
+11:38 speaking of those three variants, here's
+11:39 what it gave us when we told it to make
+11:41 it bolder. So, this is variation one,
+11:45 variation two, we kind of added just
+11:47 like the red line,
+11:49 and then we have variation three. We
+11:50 have the ability to tune these things as
+11:52 well, so I can kind of
+11:54 mess with the tilt. Do I want the stamp
+11:57 border on and off? So, not only do I
+11:59 have three variations, I have variations
+12:01 of each variation, which I honestly love
+12:04 versus having to prompt Claude Code to
+12:06 create some sort of like micro tweak
+12:08 section on its own. And once you like
+12:10 it, all you have to do is hit accept.
+12:11 And again, what is that going to do?
+12:12 It's just going to send that information
+12:14 back to the terminal. Now, at this
+12:15 point, all that is left is to iterate,
+12:18 iterate, iterate. Now, we don't have to
+12:20 do everything inside of Impeccable Live,
+12:22 even though that's what I've been
+12:23 showcasing. The use case for Impeccable
+12:24 Live is what you have seen, which is for
+12:27 micro adjustments and variations in
+12:29 specific components. If we want to think
+12:31 big picture, we want big big layout
+12:33 changes, or just completely go in
+12:35 another direction, we're going to want
+12:36 to use the terminal for that. So, if
+12:38 that's the case, let's say I didn't like
+12:39 this design at all. I was like, "Hey,
+12:41 like we did the variations. Turns out
+12:42 this just isn't what I like." Well,
+12:44 let's just do what we would normally do
+12:46 inside of a design process and feed it
+12:47 some different references. So, this
+12:49 right here is sort of my inspiration
+12:51 library of all these different sort of
+12:53 hero pages and designs that I've liked
+12:55 and I've seen across the web. So, if I
+12:58 wanted to now have a new variation that
+13:00 looks something like this. Well, what
+13:02 I'm going to do is I'm just going to
+13:03 point Claude Code at this library or
+13:06 drop in the screenshot and say, "Hey,
+13:07 let's try a new variation, something
+13:09 that looks like this." So, let's say we
+13:10 instead wanted to go with like this ASC2
+13:14 sort of like web section, this like kind
+13:16 of vibe we're going for. So, I can just
+13:18 copy this image. I'm going to paste this
+13:20 in, and I'm just going to give it a
+13:21 prompt like so.
+13:23 So, take a look at this reference image
+13:25 I gave you. This is also inside of my
+13:27 taste vault. This is currently running
+13:29 on the 4610
+13:32 localhost port. I kind of want to go in
+13:34 a new direction
+13:36 with sort of the landing page we've
+13:38 created. I want to go with this like
+13:39 ASC2 type style. Remember we still have
+13:43 access to the Hicksfield MCP, so if we
+13:45 need to create assets for the background
+13:47 hero page, we can do that as well. But
+13:49 go ahead and create a variation like
+13:50 that. So again, this is a huge sweeping
+13:52 change, not something we would
+13:54 necessarily use the live thing for. And
+13:56 here's the second version of our
+13:57 website. Again, a huge departure from
+13:59 what we saw before. Definitely has a
+14:00 ASC2 theme based on our reference, but
+14:02 this is still an impeccable based
+14:05 product. It ran the impeccable reviewer,
+14:06 made sure there wasn't slop, and so
+14:08 we're able to kind of get the best of
+14:09 both worlds in this case. And just like
+14:11 you saw before, we could again bring up
+14:13 impeccable live, we could start doing
+14:15 things. I think something that would
+14:16 look cool is if we ran essentially like
+14:18 the animate um thing on each one of
+14:20 these sections to give it a little bit
+14:22 little bit of movement so it isn't so
+14:23 static. But this is kind of how you want
+14:26 to approach it. Big picture, the lion
+14:28 claw code. Small picture, really start
+14:30 knocking out stuff with impeccable. And
+14:33 actually, now that I look at this, there
+14:34 is some motion in some of the numbers
+14:36 coming in and out on this hero if you
+14:38 look closely. So that's where I'm going
+14:39 to leave you guys for today. Impeccable
+14:42 is a great tool in your toolbox for any
+14:44 sort of front end design work. And as
+14:46 you saw, you can actually get pretty far
+14:48 if you stay 100% within the impeccable
+14:50 ecosystem. I think the best use case for
+14:52 it is a more, you know, sort of
+14:55 wide-ranging design approach that brings
+14:57 in outside sources like references that
+14:59 we saw at the end. And that whole sort
+15:01 of workflow is what I detailed, you
+15:03 know, step by step in my last video
+15:05 about how to sort of defeat AI slop. But
+15:08 I think it was nice to sort of do a deep
+15:09 dive on what I think is the best front
+15:11 end design skill in the game right now.
+15:13 So, as always, let me know what you
+15:14 thought. Make sure to check out Chase AI
+15:16 Plus if you want to get your hands on my
+15:18 claw code master class. It's actually
+15:20 going to have a huge update coming out
+15:22 this week, which is exciting. And other
+15:24 than that, I'll see you around.

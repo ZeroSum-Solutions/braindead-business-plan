@@ -1,0 +1,805 @@
+[
+  {
+    "video_id": "lAE78Iorby0",
+    "title": "The NEW Fable 5.2 Design Workflow Everyone Is Stealing",
+    "channel": "Chase AI",
+    "url": "https://www.youtube.com/watch?v=lAE78Iorby0",
+    "collections": [
+      "YouTube Watch Later"
+    ],
+    "duration": 979,
+    "upload_date": "20261111",
+    "description": "\ud83d\udcabHiggsfield (60% off): https://higgsfield.ai/s/chase-h-ai-VpRogK\n\u26a1Master Claude Code: https://chaseai.io/plus\n\ud83d\udd25FREE community: https://chaseai.io/community\n\ud83d\udcbbGet 1:1 help: https://chaseai.io\n\nClaude Fable 5.2 has upped the frontend design bar (again).\n\n\nTIMESTAMPS:\n0:00 Did Fable 5.2 kill AI slop?\n1:55 What AI slop looks like\n2:54 Step 1: Taste\n6:10 Step 2: Tools\n9:03 Step 3: Direction\n12:55 Step 4: Dial\n\nRESOURCES FROM THIS VIDEO:\n\u27a1\ufe0f Master Claude Code: https://chaseai.io/plus\n\u27a1\ufe0f My Website: https://www.chaseai.io\n\n#claude",
+    "caption_status": "retrieved",
+    "links": [
+      "https://higgsfield.ai/s/chase-h-ai-VpRogK",
+      "https://chaseai.io/plus",
+      "https://chaseai.io/community",
+      "https://chaseai.io",
+      "https://www.chaseai.io"
+    ],
+    "transcript_file": "transcripts/lAE78Iorby0.txt"
+  },
+  {
+    "video_id": "cDb-wPq0Iyk",
+    "title": "Claude Opus 5.5: How To Make Motion Graphics",
+    "channel": "Rourke",
+    "url": "https://www.youtube.com/watch?v=cDb-wPq0Iyk",
+    "collections": [
+      "Liked videos",
+      "YouTube Watch Later"
+    ],
+    "duration": 1078,
+    "upload_date": "20261106",
+    "description": "\ud83d\udca1 AI Education at GenHQ: https://join.genhq.io/\n\ud83d\udd17 Download the free Claude SaaS Animation Skill: https://rourkeideas.com/downloads/claude-opus-motion-graphics\n\ud83e\uddca Download Blender, the free 3D program: https://www.blender.org/download/\n\ud83d\udcbc GenHQ job marketplace, find paid AI work: https://www.genhq.io\n\nClaude can now make high-end ads and motion graphics for any app or product. In this video I break down the whole process in three levels: prompting Claude on its own for clean app ads, connecting AI tools for your own voiceover and music, then connecting Claude to Blender for 3D product ads with cinematic lighting. I've never opened Blender in my life, and you won't need to either.\n\nIf you've got an app, a product or a business, this is a workflow you can use for your own brand or for clients. You'll see the same four steps every time: give Claude the ingredients, approve a storyboard, let Claude build it, then add sound, music and a voiceover. I'll also share my top tips along the way, like why every shot should transform into the next one, why you storyboard first, and why you should check everything against the real product.\n\nTools used in this video:\n\u2022 Claude + Claude Code: https://claude.ai\n\u2022 Blender: https://www.blender.org\n\u2022 ElevenLabs: https://elevenlabs.io\n\u2022 Suno: https://suno.com\n\u2022 Ocular Sounds, not affiliated: https://ocularsounds.com\n\u2022 Artlist, a cheaper option for sound effects: https://artlist.io\n\nGot questions? Drop them in the comments, I read them. Thanks for watching.\n\n\ud83d\udcf2 Follow me:\nInstagram \u2192 https://www.instagram.com/rourke\n\n\u23f1\ufe0f Chapters\n0:00 Claude Can Now Make Videos Like This\n1:37 The 4 Simple Steps\n2:02 Level 1: The Spotify Ad and Your Folder\n3:54 Step 2: The Storyboard\n5:58 Step 3: Claude Builds It\n6:52 Step 4: Sound Design\n8:43 The Candy Crush Ad\n9:56 Level 2: AI Voiceover and Music\n12:27 GenHQ\n13:47 Level 3: Blender\n15:26 Ending on Real Footage\n\nIf you're searching for how to make SaaS animations, motion graphics with Claude, Claude Code video, AI product ads, Blender with Claude or app promo videos, this video covers all of it.\n\n#Claude #ClaudeCode #MotionGraphics #SaaSAnimation #Blender",
+    "caption_status": "retrieved",
+    "links": [
+      "https://join.genhq.io/",
+      "https://rourkeideas.com/downloads/claude-opus-motion-graphics",
+      "https://www.blender.org/download/",
+      "https://www.genhq.io",
+      "https://claude.ai",
+      "https://www.blender.org",
+      "https://elevenlabs.io",
+      "https://suno.com",
+      "https://ocularsounds.com",
+      "https://artlist.io",
+      "https://www.instagram.com/rourke"
+    ],
+    "transcript_file": "transcripts/cDb-wPq0Iyk.txt"
+  },
+  {
+    "video_id": "of628n5754g",
+    "title": "Head Of Design At X's New Claude Skill Is Insane",
+    "channel": "AI LABS",
+    "url": "https://www.youtube.com/watch?v=of628n5754g",
+    "collections": [
+      "YouTube Watch Later"
+    ],
+    "duration": 736,
+    "upload_date": "20261107",
+    "description": "This Claude skill, Stageshow, gives your agent the design process of Benji Taylor, head of design at X. Most skills Claude uses are just rules; this one is a full process. Learn how to use Claude skills to build animated landing page demos, and how to set up Claude Code skills and Claude AI skills.\n\nStageshow: https://benji.org/stageshow\nStageshow on GitHub: https://github.com/benjitaylor/skills/tree/main/stageshow\n\nCommunity with All Resources: https://ailabspro.io/?v=of628n5754g\n\nThe Roundup, our daily newsletter covering the AI stories that matter. Join now: https://www.theroundup.so/\n\nGot a software idea but don't have the team to build it? Autometa turns your ideas into production-ready software. Check out https://autometa.dev/yt to see what we can build for you.\n\nWhat we cover in this video:\n\nThe problem with product demos on landing pages\n- Why a plain screenshot of your app gets skipped: it's too cluttered to hook anyone\n- Why asking Claude Code for an animated demo usually comes out clunky, overdone and generic\n- Benji's five ways AI demos go wrong: bland, too much, wireframe, boxed and flat\n- The core issue for AI agents in design: they don't have taste\n\nWhat are Claude skills, and what makes Stageshow different\n- What are Claude skills: written-down instructions and resources your agent reads and follows\n- Stageshow is Benji's taste written down as a hundred small design decisions, so you don't have to repeat them to the agent\n- It builds a stripped-down working copy of one app screen and plays a short planned story on it, with a drawn-in cursor\n- It builds on the style your site already has instead of redesigning the whole page\n- Claude skills vs MCP: Stageshow is a skill, not an MCP server. It's a SKILL.md file, reference files, icons and example demos, not a tool connection\n- One of the new Claude skills built around a design process rather than a list of rules\n\nBenji's seven-step design process\n- Placement: still or animated, how big, and a separate phone version designed for the phone\n- Look: it reads your app's colours, fonts and corner roundness\n- Story: one action, three to five moments, 10 to 16 seconds\n- Real example: it starts from the closest of about 40 of Benji's own demos\n- Screen: only three to seven real words, the rest are text placeholder bars\n- Motion: curved cursor movement, parts slide in, and a loop with no visible restart\n- Self-check: it records the demo as it plays, checks every moment side by side, and since version 1.1 can't hand it over until the check passes\n- Its limit, in Benji's own words: the check catches mistakes, but it can't tell you if the idea is boring\n- Plus a word from our sponsor, Higgsfield\n\nClaude skills setup\n- Copy the install command from the Stageshow GitHub or website and run it in your project's terminal\n- Pick your agent: by default it installs into the .agents folder that many agents already use, or you can select a specific one\n- Install it for one project or every project on your computer\n- A look inside: SKILL.md, app icons, reference files and a bento grid reference\n- The Stageshow playground: browse every scene on phone and desktop, demos of products like Notion and Excel, and the reduced-motion version\n\nHow to use Claude skills on a real app\n- Calling Stageshow with its slash command on a music beat-making app we built with Claude\n- The agent records each section and checks it frame by frame\n- REHEARSAL.md: the agent's handover note on which demo it started from, what it changed and what it checked\n- The result: the fake animated drawing in the hero replaced by a section that matches the real app, plus animated mixer and beat arrangement pieces in the features grid\n- Giving feedback in plain words, then adding the fix to the skill so the next demo doesn't repeat it\n\nLearn Claude skills with AI Labs\n- This works as a short Claude skills tutorial on one skill from start to finish: what it is, setup and use\n- If you've been looking for a Claude skills course, every skill and workflow from our videos is in AI Labs Pro\n- Why we rate Stageshow among the top Claude skills for anyone with an app and a landing page\n- Made for people building with AI, Claude, Claude AI, Claude Code and other AI agents, on the skill format from Anthropic\n\n00:00 Intro\n00:55 Why Screenshots Fail\n02:07 5 Demo Mistakes\n02:52 What Stage Show Is\n04:16 The 7 Steps\n07:56 Installing Stage Show\n09:20 The Playground\n10:03 Testing on a Real App\n\nHashtags\n#ai #claude #higgsfield #ClaudeCode #ClaudeAI #ClaudeSkills #AIAgents #Anthropic",
+    "caption_status": "retrieved",
+    "links": [
+      "https://benji.org/stageshow",
+      "https://github.com/benjitaylor/skills/tree/main/stageshow",
+      "https://ailabspro.io/?v=of628n5754g",
+      "https://www.theroundup.so/",
+      "https://autometa.dev/yt"
+    ],
+    "transcript_file": "transcripts/of628n5754g.txt"
+  },
+  {
+    "video_id": "EUavfcfHtu4",
+    "title": "Your AI Website Looks Like Slop. Here's the Free Fix.",
+    "channel": "The Next New Thing",
+    "url": "https://www.youtube.com/watch?v=EUavfcfHtu4",
+    "collections": [
+      "YouTube Watch Later"
+    ],
+    "duration": 1102,
+    "upload_date": "20261012",
+    "description": "Link to Resources: https://thenextnewthing.ai/my-resources\nPresented by Zapier: https://zapier.com/\nAndrew Warner sits down with Paul Bakaus, creator of Impeccable, to show how this free, open-source tool helps AI coding agents create more distinctive, polished, and functional website designs.\n\nInstead of settling for generic AI-generated websites, Impeccable critiques your design, asks about your goals and target audience, explores different visual directions, and helps you refine the results through live visual feedback. Paul demonstrates how to generate design variations, edit elements directly on a development server, draw annotations, add new sections, and improve websites using design systems and reusable visual styles. The conversation also explores how Impeccable works with Claude Code and Codex, detects common AI design patterns, and makes better design accessible to developers building with AI.\n\nLinks featured\n\n- Impeccable: https://github.com/pbakaus/impeccable\n- Zapier: https://zapier.com/\n\n00:00 - Impeccable: Transform generic AI website designs\n00:25 - AI Design: Recognize common website patterns\n00:54 - Impeccable Worlds: Explore different visual directions\n02:06 - Design Systems: Understand and refine creative choices\n04:21 - Impeccable Live: Edit websites visually in real time\n05:06 - Live Editing: Go beyond basic AI annotations\n06:18 - Design Systems: Preview fonts, colors, and styles\n06:45 - Visual Picker: Select and improve page elements\n07:21 - Live Feedback: Edit copy and use voice commands\n07:48 - Annotations: Draw directly on website designs\n08:18 - Design Variations: Generate and compare alternatives\n09:27 - Insert Mode: Add new website sections visually\n10:12 - AI Design: Collaborate with your coding agent\n10:48 - Design Critique: Identify and fix website problems\n12:36 - Design Partner: Customize websites for your audience\n13:21 - Impeccable: Keep the open-source tool free\n15:09 - GitHub Repo: Explore agent-specific implementations\n15:45 - Rust Engine: Detect common AI design patterns\n16:30 - Installation: Add Impeccable to your project\n16:48 - Before and After: Compare AI-generated websites\n17:24 - Design Gallery: Create more distinctive websites\n17:51 - Functional Design: Balance aesthetics and usability\n\nMedia/Sponsorship Inquiries: https://thenextnewthing.ai/l/sponsor\n\n\ud83d\udc49 Join us: https://thenextnewthing.ai/",
+    "caption_status": "retrieved",
+    "links": [
+      "https://thenextnewthing.ai/my-resources",
+      "https://zapier.com/",
+      "https://github.com/pbakaus/impeccable",
+      "https://thenextnewthing.ai/l/sponsor",
+      "https://thenextnewthing.ai/"
+    ],
+    "transcript_file": "transcripts/EUavfcfHtu4.txt"
+  },
+  {
+    "video_id": "y4GwCCsYwvQ",
+    "title": "Claude Opus 5.5 Is INSANE at Motion Graphics 0$ (Turned it into a skill)",
+    "channel": "Jad M.H  | AI Automation",
+    "url": "https://www.youtube.com/watch?v=y4GwCCsYwvQ",
+    "collections": [
+      "YouTube Watch Later"
+    ],
+    "duration": 1478,
+    "upload_date": "20261009",
+    "description": "I made the same viral-style music video twice with Claude: one paid, one for $0. Here's what each cost, how much Claude usage it took, and the whole process \ud83d\udc47\n\n\ud83c\udf81 Get the free music video skill: https://www.skool.com/nextphase-5790\n\n\ud83d\ude45 Not sponsored. I don't make money from the skill and I'm not monetized. Everything here came out of my own pocket.\n\n\ud83d\udc40 How the viral ones were really made\n1\ufe0f\u20e3 The original (2.8M views) was posted by a Berkeley master's student with about 1,600 followers. Claude ran 7 Opus 5.5 agents, each coding a scene at the same time.\n2\ufe0f\u20e3 Donald's remake (almost 4M views) says \"one prompt\" and \"Claude worked for 12 hours\". His prompt is 9,608 characters, tells Claude to spend all his Max plan usage, and gives it roughly $2,000 in AI credits (Seedance 2.5, ElevenLabs). Frame by frame: 114 cuts in 2:21, and most of it is motion graphics, not AI video.\n3\ufe0f\u20e3 The Blender one: Opus 5.5 wrote the code, but the girl, key images and music came from paid models (MiniMax, Midjourney).\n\n\ud83c\udfac How Claude makes a video\nClaude can't output video. It writes code (a web page), a browser screenshots every frame, and FFmpeg (free) glues them together. 2:45 at 30 fps = 4,950 screenshots. Because it's code, you can change anything and render again.\n\n\ud83c\udfb5 Step 1: the song ($0)\nClaude wrote the lyrics and made the song on my MacBook Air (16 GB) with ACE-Step 1.5, a free, open-source music model. No Suno, no subscription. It made 4 takes, transcribed each one and picked the clearest. The singer kept saying Claude wrong, so Claude spelled its name \"Clawd\" in the lyrics. Then it timed every word.\n\n\ud83d\udcb0 Version 1: paid\n\u2022 Her character sheet: Higgsfield, 10 credits\n\u2022 21 poses (Nano Banana 2.1) + 6 clips of her moving, 5 s each (Kling 3.0), through kie.ai (pay as you go, no subscription)\n\u2022 A lip-sync test ($0.24). It worked, but it looked like every AI avatar, so I dropped it and told Claude: make her out of code.\n\u2022 17 scenes, 15 builders coding at the same time. Then Claude watched it and fixed what was wrong.\nTotal: $2.97 on kie.ai + 10 Higgsfield credits. Not $2,000.\n\n\ud83c\udd93 Version 2: $0\nOne rule: nothing paid. No Higgsfield, no kie.ai, no AI images, no AI video. Only my Claude subscription.\n\u2022 Code can't draw an anime girl yet, so Claude made its own mascot: CURSOR.\n\u2022 He sings with no lip-sync model. His mouth follows the vowels measured from the song itself.\n\u2022 The rulebook: nothing stays still for more than 0.4 s, something hits on every beat, everything bright.\n\u2022 Claude grades itself: it puts a screenshot of every shot on one page, caught the galaxy turning into a white blob, and fixed it.\n\n\ud83d\udcca Paid vs $0\n\u2022 Character: paid wins if you want a real character or your own avatar. A few credits is enough, then code does the rest. My take: a mix of both.\n\u2022 Money: $2.97 + 10 Higgsfield credits vs $0.\n\u2022 Claude usage (Max plan, weekly limit): paid about 16-19%, $0 about 19%. $0 saves you money, not usage.\n\u2022 Time: each one took Claude about 1.5 to 2 hours. Not 12.\n\u2022 Just starting? Use the $0 one and ask for 15 seconds first.\n\n\u2699\ufe0f How to install the skill\n1. Join my free Skool: https://www.skool.com/nextphase-5790\n2. Find the post with this video's title (or go to the free resources). It links to my Google Drive. Download the folder.\n3. Open Claude Code, open the install prompt from the Drive, copy everything, paste it in and hit enter. It sets up the free tools (ACE-Step, HyperFrames) for you.\n4. Start a new Claude Code session so the skill loads.\n5. Use Opus 5.5: type /model and pick it. These are big builds.\nThe music model takes about 11 GB of disk space. On Pro? Start with a 30-second video, not the full song.\n\n\u23f1\ufe0f Chapters\n0:00 Two music videos: paid vs $0\n0:57 What you asked for\n3:12 How the viral ones were made\n10:34 How Claude makes a video\n11:22 Step 1: the song\n12:57 Version 1: paid\n17:49 Version 2: $0\n21:47 Paid vs $0\n22:35 How to install the skill\n23:46 My take\n\n\ud83d\udcfa Watch next: https://youtu.be/zke3bTtvmLo\n\n\ud83d\ude4f 400 to almost 4,000 subscribers in less than a week. Thank you. I read every comment, and this whole video is built on your feedback.\n\n\ud83d\udcac Which one did you like more: the paid one or the $0 one?\n\n\ud83d\udd14 Subscribe if you want more skills like these. See you in the next one.\n\n#claude #motiongraphics #aimusicvideo #claude #motiongraphics #aimusicvideo #claudecode #aivideo #aimusic #anthropic #acestep #higgsfield #aitools #musicvideo #aianimation #contentcreator",
+    "caption_status": "retrieved",
+    "links": [
+      "https://www.skool.com/nextphase-5790",
+      "https://youtu.be/zke3bTtvmLo"
+    ],
+    "transcript_file": "transcripts/y4GwCCsYwvQ.txt"
+  },
+  {
+    "video_id": "747ZnEtsRbg",
+    "title": "How to Make Insane Motion Graphics With Opus 5.5",
+    "channel": "Lukas Margerie",
+    "url": "https://www.youtube.com/watch?v=747ZnEtsRbg",
+    "collections": [
+      "YouTube Watch Later"
+    ],
+    "duration": 1216,
+    "upload_date": "20260929",
+    "description": "Get the full Opus 5.5 video kit (every prompt, rule file, and template from this video): https://lukas-margerie.lemonsqueezy.com/checkout/buy/e5d01fe1-eb84-4e7b-bc6f-1351ab5d8fb7\n\nTry Fish Audio's S2.1 Pro API for free: https://fish.audio/?fpr=c2c1tf\nSign up with my link and get 10,000 free credits instead of 8,000.\n\nJoin CreatorNTWRK (free weekly live co-working):\nhttps://www.weekly10x.com/\n\nPeople are generating insane videos with Opus 5.5, but when most people try it they get a generic AI video with centered text and a gradient. The prompt is only 10% of the result. The other 90% is the harness. In this video I show you the full workflow to make stunning launch videos with Opus 5.5 and Claude Code: motion rules, real brand assets, reference videos, a voiceover in your own cloned voice with Fish Audio, sound synced to the beat, and a critique loop that keeps improving the output.\n\nWhat we cover:\n- How Opus 5.5 actually generates video\n- Motion studio rules that ban generic output\n- Turning a one-line prompt into a branded launch video\n- Voiceovers and voice cloning with the Fish Audio MCP\n- Stealing the style of a reference video\n- Brand and spec files for consistent results\n- Scoring the video to a 120 BPM beat\n- The director's brief behind the best Opus 5.5 videos\n- A critique loop that scores and fixes the output\n- Packaging the whole pipeline as a skill\n\nVideo Editing with Claude Code Full Tutorial: https://youtu.be/wCvIHkuZYYs\n\nTimestamps:\n0:00 - Intro\n1:16 - How Opus 5.5 makes videos\n3:59 - Motion studio rules\n5:20 - Adding a real brand\n7:46 - Fish Audio: Sponsor\n10:20 - Sound\n10:56 - Reference videos\n16:17 - Director's brief and critique loop\n\nI Found 8 Tools That Make Opus 5.5 Motion Graphics Better: https://www.youtube.com/watch?si=v8MYMX80fi3ykjvh&v=oA8z3LrEjU0&feature=youtu.be\n\nReferenced:\nOpus 5.5 video deep dive by Movez: https://x.com/0xMovez/status/2104216919033192746\n\nTools:\nFish Audio: https://fish.audio/?fpr=c2c1tf\nMagicPath: https://magicpath.ai\nHyperFrames, Remotion, Diffusion Studio\nWhat I use to record/screenshot: https://shotbase.link/lukas-margerie\n\nSocials:\nX: https://x.com/lukas_margerie\nLinkedIn: https://www.linkedin.com/in/lukas-margerie-99196118a\n\nThis video is sponsored by Fish Audio.\n\n#FishAudio #FishAudioTurns1 #Opus55 #ClaudeCode #AIVideo #MotionGraphics",
+    "caption_status": "retrieved",
+    "links": [
+      "https://lukas-margerie.lemonsqueezy.com/checkout/buy/e5d01fe1-eb84-4e7b-bc6f-1351ab5d8fb7",
+      "https://fish.audio/?fpr=c2c1tf",
+      "https://www.weekly10x.com/",
+      "https://youtu.be/wCvIHkuZYYs",
+      "https://www.youtube.com/watch?si=v8MYMX80fi3ykjvh&v=oA8z3LrEjU0&feature=youtu.be",
+      "https://x.com/0xMovez/status/2104216919033192746",
+      "https://magicpath.ai",
+      "https://shotbase.link/lukas-margerie",
+      "https://x.com/lukas_margerie",
+      "https://www.linkedin.com/in/lukas-margerie-99196118a"
+    ],
+    "transcript_file": "transcripts/747ZnEtsRbg.txt"
+  },
+  {
+    "video_id": "VXGDHZIGf40",
+    "title": "Your Website Won't Matter in 2027. Prepare Now.",
+    "channel": "Wes McDowell",
+    "url": "https://www.youtube.com/watch?v=VXGDHZIGf40",
+    "collections": [
+      "YouTube Watch Later"
+    ],
+    "duration": 1202,
+    "upload_date": "20260922",
+    "description": "\ud83c\udfac Register for the FREE On-demand video masterclass training, \"How to Attract Unlimited Clients From YouTube\" Just go to: https://wesmcdowell.com/utm/220920261\n\nYour website still has a job, but I don\u2019t think it\u2019s going to be the main way clients find you or decide to hire you for much longer.\n\nIn this video, I break down how AI is changing the way people search for experts, why this matters for service businesses, and what I believe you should start building now instead.\n\nI\u2019ll show you real examples of businesses already benefiting from this shift, explain what your website\u2019s new role looks like, and walk through the kinds of content that can help people find you and trust you before they ever book a call.\n\n\ud83d\udc49 Get VidIQ for just $1: https://wesmcdowell.com/utm/220920262",
+    "caption_status": "retrieved",
+    "links": [
+      "https://wesmcdowell.com/utm/220920261",
+      "https://wesmcdowell.com/utm/220920262"
+    ],
+    "transcript_file": "transcripts/VXGDHZIGf40.txt"
+  },
+  {
+    "video_id": "zVlqXgQLcag",
+    "title": "Stop Selling BORING Websites \u2014 Sell AI Talking Websites",
+    "channel": "Anthony Shoosh",
+    "url": "https://www.youtube.com/watch?v=zVlqXgQLcag",
+    "collections": [
+      "YouTube Watch Later"
+    ],
+    "duration": 724,
+    "upload_date": "20260903",
+    "description": "\ud83d\ude80 Join Anthony\u2019s AI Circle & Land Your First Client: https://www.skool.com/anthonys-circle/about\n\n\ud83d\udee0\ufe0f Tools:\nRetell AI: https://www.retellai.com/\nGemini: aistudio.google.com/api-keys\nCal.com: cal.com\nClaude Code: https://claude.com/claude-code\n\n\ud83d\udcf7 Socials:\nInstagram: https://www.instagram.com/anthonyshoosh/\nLinkedin: https://www.linkedin.com/in/anthonyshoosh/\n\nBuild AI talking websites with Claude Code and stop selling boring static sites. In this Claude Code tutorial I show you step by step how to build a website with AI, embed an AI voice agent using Retell AI, generate images with Gemini (Nano Banana), and wire real appointment booking with Cal.com \u2014 no coding skills needed. This is the easiest way to make money with AI in 2026: a beginner-friendly AI side hustle where you sell websites to local businesses for monthly recurring revenue instead of one-time fees. If you want to start an AI business or find an AI money making method that actually works for beginners, this is it.",
+    "caption_status": "retrieved",
+    "links": [
+      "https://www.skool.com/anthonys-circle/about",
+      "https://www.retellai.com/",
+      "https://claude.com/claude-code",
+      "https://www.instagram.com/anthonyshoosh/",
+      "https://www.linkedin.com/in/anthonyshoosh/"
+    ],
+    "transcript_file": "transcripts/zVlqXgQLcag.txt"
+  },
+  {
+    "video_id": "QUI6Ug4cHnE",
+    "title": "I Built The Ultimate Claude Website Design Skill (steal this)",
+    "channel": "Nate Herk | AI Automation",
+    "url": "https://www.youtube.com/watch?v=QUI6Ug4cHnE",
+    "collections": [
+      "Liked videos",
+      "YouTube Design playlist",
+      "YouTube Watch Later"
+    ],
+    "duration": 1004,
+    "upload_date": "20260822",
+    "description": "My playbook for growing a $1M AI agency: https://app.aiautomationsociety.ai/opaa-ads-optin\nMy FREE resources: https://www.skool.com/ai-automation-society/about?el=scroll-craft&hcategory=youtube-videos&utm_campaign=free-group\n\nMy Tools\ud83d\udcbb\nFREE MONTH voice to text: https://get.glaido.com/nate\nCode NATEHERK for 10% off VPS (annual plan): https://www.hostinger.com/vps/claude-code-hosting\n\nI built Scrollcraft, a free Claude Code skill that turns ordinary landing pages into premium, scroll-driven websites without locking every project into the same template. \n\nIn this video, I break down how the skill interviews you about the user journey, works with existing or AI-generated assets, and verifies its own build. Then I use it to redesign the AI Automation Society website live and improve the first draft with a focused feedback pass.\n\nSponsorship Inquiries:\n\ud83d\udce7 nate@smoothmedia.co\n\nConnect with me:\nhttps://www.linkedin.com/in/nateherkelman/\nhttps://x.com/nateherk\nhttps://www.instagram.com/nateherk/\n\nTIMESTAMPS \n0:00 Introducing Scrollcraft\n2:26 Get the Free Skill\n3:25 Live Website Redesign\n4:39 Generating Website Assets\n5:27 Defining the Scroll Journey\n8:15 Building & Verification\n9:11 Reviewing the First Draft\n12:16 Giving Claude Feedback\n14:11 Reviewing the Final Version\n16:22 Download Scrollcraft",
+    "caption_status": "retrieved",
+    "links": [
+      "https://app.aiautomationsociety.ai/opaa-ads-optin",
+      "https://www.skool.com/ai-automation-society/about?el=scroll-craft&hcategory=youtube-videos&utm_campaign=free-group",
+      "https://get.glaido.com/nate",
+      "https://www.hostinger.com/vps/claude-code-hosting",
+      "https://www.linkedin.com/in/nateherkelman/",
+      "https://x.com/nateherk",
+      "https://www.instagram.com/nateherk/"
+    ],
+    "transcript_file": "transcripts/QUI6Ug4cHnE.txt"
+  },
+  {
+    "video_id": "26RtyAm9y_Q",
+    "title": "The Dark Arts of Web Automation: Teaching Agents to Use Websites Like Humans \u2014 Corey Gallon, Rexmore",
+    "channel": "AI Engineer",
+    "url": "https://www.youtube.com/watch?v=26RtyAm9y_Q",
+    "collections": [
+      "YouTube Watch Later"
+    ],
+    "duration": 1297,
+    "upload_date": "20260814",
+    "description": "Preparing this talk got Corey Gallon a warning from OpenAI that his account faced a ban for cyber abuse with a web browser. The offending work was an agent clearing Cloudflare Turnstile, two image captchas, and finally reCAPTCHA v2 with no human in the loop. His premise fits on one slide: a browser driven through the Chrome DevTools Protocol is just a meat bag with a mouse, because the agent's clicks and keystrokes travel the same path inside Chrome that yours do. Chrome stamps every event as trusted or untrusted, which is why a synthetic JavaScript click that works fine in Outlook gets silently dropped by Amazon's add to cart button.\n\nThe method is a loop of sense, act, verify, climbed up a three rung ladder only as high as the page forces. A synthetic click first, then a real CDP input event, then a human mouse path with jitter and a deliberate overshoot. He argues for a CLI over an MCP server on speed rather than capability, citing a study where both cleared tasks about 83% of the time while MCP took 71 round trips and eight minutes against seven turns and under a minute. That gap decides the last fight, because reCAPTCHA rounds expire on a clock. His solution splits the work: deterministic code drives the whole challenge and rearms itself, and the agent is called in only to look at the grid and name the tiles. Everything demonstrated runs on infrastructure and accounts he owns.\n\nSpeaker info:\n- https://x.com/coreygallon\n- https://www.linkedin.com/in/coreygallon\n- https://gallon.me\n- https://github.com/captivus/chrome-agent\n\nTimestamps:\n0:00 - Threatened with a ban for preparing this talk\n1:50 - The premise: a CDP browser is a meat bag with a mouse\n2:43 - Why a CLI beats an MCP server\n4:06 - The DevTools Protocol and the agent's digital senses\n5:47 - The loop: sense, act, verify\n6:38 - The three rung ladder\n8:27 - Rung one: batch emails, and the web UI as a permissionless API\n10:44 - Rung two: trusted clicks and the add to cart button\n12:51 - Rung three: Cloudflare Turnstile\n14:26 - Image captchas, drag puzzles, and human motion\n16:36 - Final boss: reCAPTCHA v2, solver and operator\n19:47 - The methodology is the takeaway\n\n---\n\nWatch along with the corrected transcript, summary, timestamps and resources on this talk's official AIE page:\nhttps://ai.engineer/talks/26RtyAm9y_Q-the-dark-arts-of-web-automation-teaching-agents-to-use-websites-like-humans\n\nJoin our upcoming AI Engineer conferences (see https://ai.engineer landing page):\n\n- AIEi Shanghai, November 5\u20136 \u2014 the first for meeting top Chinese labs and engineers\n- AIE CODE in SF, November 10\u201312 \u2014 the top AI Coding conference returns\n- AIEi Sydney, December 7\u20138 \u2014 the first AIEi run alongside NeurIPS 2026 in Sydney\n\n---",
+    "caption_status": "retrieved",
+    "links": [
+      "https://x.com/coreygallon",
+      "https://www.linkedin.com/in/coreygallon",
+      "https://gallon.me",
+      "https://github.com/captivus/chrome-agent",
+      "https://ai.engineer/talks/26RtyAm9y_Q-the-dark-arts-of-web-automation-teaching-agents-to-use-websites-like-humans",
+      "https://ai.engineer"
+    ],
+    "transcript_file": "transcripts/26RtyAm9y_Q.txt"
+  },
+  {
+    "video_id": "nlGr4GRIzAg",
+    "title": "The REAL 2026 Color Theory Knowledge Designers Need To Know!",
+    "channel": "Satori Graphics",
+    "url": "https://www.youtube.com/watch?v=nlGr4GRIzAg",
+    "collections": [
+      "YouTube Watch Later"
+    ],
+    "duration": 567,
+    "upload_date": "20260619",
+    "description": "This is a colour guide you will need to watch as a graphic designer in 2026!\nSign up and get 1-month free of Superhuman Mail with my link http://superhuman.com/satori\n\nColour is one of the most important tools in graphic design, yet it's also one of the most misunderstood. In this complete 2026 guide to colour theory, you'll learn why colours don't have fixed meanings, how context changes perception, and why colour psychology is only one small piece of the puzzle. We'll explore the real factors that influence how colours are interpreted, including typography, imagery, layout, industry conventions, audience expectations, and brand strategy.\n\nYou'll also discover the five layers of colour used by professional designers: functional colour, emotional colour, cultural colour, competitive colour, and strategic colour. Understanding these layers will help you make smarter design decisions, build stronger visual identities, create more effective branding systems, and develop a deeper understanding of how colour works in modern graphic design.\n\nWhether you're a beginner learning graphic design fundamentals or an experienced designer looking to refine your skills, this tutorial will help you approach colour with greater confidence and intention. We'll also cover practical colour systems, visual hierarchy, branding, logo design, and colour strategy so you can create work that feels more professional, more effective, and more visually compelling.\n\n\u25b6\u25b6\u25b6\u25b6\u25b6\u25b6\u25b6\u25b6\u25b6\u25b6\u25b6\u25b6\u25b6\u25b6\u25b6\u25b6\u25b6\u25b6\u25b6\u25b6\u25b6\u25b6\n\n\ud83d\udc49 The most in-depth selection of graphic design content videos: https://www.youtube.com/playlist?list=PL-c9Rq56P4KmK4sVH49C4rjYh5VH6uK4o\n\n\ud83d\udc49 The Graphic Design Roadmap for 2026: https://www.youtube.com/playlist?list=PL-c9Rq56P4KkKDj7t4vn1thaswZkrwJQg\n\n\ud83d\udc49 The playlist that will take you from an intermediate designer to a pro! https://www.youtube.com/playlist?list=PL-c9Rq56P4KkVSa8huBzjHwIqE3qtHwzA\n\n\ud83d\udc49 Checkout The NEWEST Satori Graphics Videos: https://www.youtube.com/playlist?list=PL-c9Rq56P4KmLkA3fasRTp3M3GIw8UN4e\n\n\ud83d\udccc\ud83d\udccc\ud83d\udccc\ud83d\udccc\ud83d\udccc\ud83d\udccc\ud83d\udccc\ud83d\udccc\ud83d\udccc\ud83d\udccc\ud83d\udccc\ud83d\udccc\ud83d\udccc\ud83d\udccc\ud83d\udccc\ud83d\udccc\ud83d\udccc\ud83d\udccc\ud83d\udccc\ud83d\udccc\n\n\ud83d\udca1 My Advanced Course On The Graphic Design Process: https://logodesignprocess.com/advanced-graphic-design-workflow/\n\n\ud83d\udd25 Take Your Logo Design Process To New Heights here: https://logodesignprocess.com/\nor on Gumroad here: satorigraphics.gumroad.com/l/logoguide\n\n\ud83c\udf33\ud83c\udf33\ud83c\udf33 SATORI LINKTREE: https://linktr.ee/satorigraphics\n\n\ud83d\udd25 The BEST guide to colour in graphic design: https://logodesignprocess.com/marketing-colour-guide/\n\n\ud83e\udd47 Use ChatGPT like a PRO and elevate your design workflow here: https://logodesignprocess.com/ai-prompts/\n\n\ud83d\udccc\ud83d\udccc\ud83d\udccc\ud83d\udccc\ud83d\udccc\ud83d\udccc\ud83d\udccc\ud83d\udccc\ud83d\udccc\ud83d\udccc\ud83d\udccc\ud83d\udccc\ud83d\udccc\ud83d\udccc\ud83d\udccc\ud83d\udccc\ud83d\udccc\ud83d\udccc\ud83d\udccc\ud83d\udccc\n\n\ud83d\udc26 Join Me On Twitter: https://twitter.com/satorigraphic2k\n\n\ud83d\udcf8 Here's My Instagram: https://www.instagram.com/satori_graphics/?hl=en\n\n********************************************************************\n\n\u2764\ufe0f SUBSCRIBE To My Main Channel: https://www.youtube.com/c/SatoriGraphics\n\ud83e\udde1 SUBSCRIBE To My Backup Channel (in case this channel becomes compromised): https://www.youtube.com/channel/UCnQNh827deb9xToVxgx2LFQ\n\n\n********************************************************************\n\n\u00a9\ufe0f Copyright\nThe work is protected by copyright, produced by Satori Graphics\u00ae\nThis is applied to the video recording of itself as well as all artistic aspects including special protection on the final outcome. Legal steps will have to be taken if copyright is breeched. Music is used from the YouTube audio library and or sourced with permission from the author \n\nDesigned with Freepik: https://www.freepik.com\n\nSubscribe to stay updated to all of my uploads and until next time, design your future today, peace \u270c\ufe0f\nSatori Graphics\u00ae",
+    "caption_status": "retrieved",
+    "links": [
+      "http://superhuman.com/satori",
+      "https://www.youtube.com/playlist?list=PL-c9Rq56P4KmK4sVH49C4rjYh5VH6uK4o",
+      "https://www.youtube.com/playlist?list=PL-c9Rq56P4KkKDj7t4vn1thaswZkrwJQg",
+      "https://www.youtube.com/playlist?list=PL-c9Rq56P4KkVSa8huBzjHwIqE3qtHwzA",
+      "https://www.youtube.com/playlist?list=PL-c9Rq56P4KmLkA3fasRTp3M3GIw8UN4e",
+      "https://logodesignprocess.com/advanced-graphic-design-workflow/",
+      "https://logodesignprocess.com/",
+      "https://linktr.ee/satorigraphics",
+      "https://logodesignprocess.com/marketing-colour-guide/",
+      "https://logodesignprocess.com/ai-prompts/",
+      "https://twitter.com/satorigraphic2k",
+      "https://www.instagram.com/satori_graphics/?hl=en",
+      "https://www.youtube.com/c/SatoriGraphics",
+      "https://www.youtube.com/channel/UCnQNh827deb9xToVxgx2LFQ",
+      "https://www.freepik.com"
+    ],
+    "transcript_file": "transcripts/nlGr4GRIzAg.txt"
+  },
+  {
+    "video_id": "wJWO91mi5o0",
+    "title": "Claude Design 3.0 Just Destroyed AI slop Forever",
+    "channel": "Jack Roberts",
+    "url": "https://www.youtube.com/watch?v=wJWO91mi5o0",
+    "collections": [
+      "Liked videos",
+      "YouTube Design playlist",
+      "YouTube Watch Later"
+    ],
+    "duration": 1075,
+    "upload_date": "20260806",
+    "description": "\ud83d\udc8e Unlock Higgsfield: https://bit.ly/4w5AmvH\n\ud83e\ude75 FREE Resources: https://bit.ly/4fI8DMP\n\ud83d\udcc8 ALL Systems: https://bit.ly/4kol0y5\n\ud83d\udd25 Glaido: https://bit.ly/4eGoI3R (use code: WHSAAKXO for 1 FREE month)\n\n*\ud83d\udc4b Howdy*\nHey, I'm Jack, I built and sold my last tech startup with a Gazillion customers, now I'm building AI startups and I share stuff that works. I quit my corporate job to do my start-up and have never looked back since.\n\n*\ud83d\udcac Overview*\nClaude Design gets genuinely useful once you stop prompting from scratch and build a proper design system first, and that is exactly what this walkthrough covers using a made up burger brand as the example. We start by creating a design system inside Claude Design, letting Claude interview us about the brand, then connect a skill to Higgsfield to generate logos, textures and hero images in one go. From there we build a full website on those assets, export the project and hand it over to Claude Code, where a 3D website skill adds a scroll animated showstopper section. There is also UI sniping from 21st.dev, Aceternity UI and React Bits, plus reusing the same system for animated video graphics. It works even if you are a complete beginner who just wants designs that do not look like AI slop.\n\n*Links*\n\u2601\ufe0f Claude: https://claude.ai/\n\ud83c\udfac Higgsfield: https://bit.ly/4w5AmvH\n\ud83d\udd25 Firecrawl: https://bit.ly/4feyw72\n\ud83e\udde9 21st.dev: https://21st.dev/\n\u2728 Aceternity UI: https://ui.aceternity.com/\n\u269b\ufe0f React Bits: https://reactbits.dev/\n\ud83d\udcc1 GitHub: https://github.com/\n\ud83d\udd25 Glaido: https://bit.ly/4eGoI3R (use code: WHSAAKXO for 1 FREE month)\n\n\u231a\ufe0f *Stamps:*\n0:00 - Stop AI Slop Forever\n0:32 - The Five-Step System\n1:12 - Level 1\n1:43 - Design System Created\n2:12 - Higsfield Skill Unlocked\n2:53 - Claude Builds Your Brand\n3:19 - Your Brand Identity Ready\n3:42 - Full Asset Pack Generated\n3:59 - Level 2\n4:29 - Brand Assets Loaded In\n4:55 - Brand Blurb Applied\n5:11 - Best Model For Results\n5:52 - Beautiful Website Born\n6:18 - Endless Iterations Possible\n6:35 - Level 3\n6:52 - The Design Handover\n7:20 - Export Your Project\n7:37 - Site Live In Claude Code\n9:34 - The Showstopping Feature\n10:09 - 3D Website Skill Ready\n10:25 - 3D Animation Triggered\n12:01 - Perfect Clip Length Tips\n12:12 - Trending UI Components Found\n12:48 - Distortion Shaders Added\n13:05 - Premium Edgy Components\n13:31 - Burger Site Comes Alive\n14:12 - Level 4\n14:57 - Your Style PDF Uploaded\n15:15 - Animated Text Components Built\n15:37 - Prompt Refined By AI\n16:01 - Real Workflow Revealed\n16:41 - Animation Rendered Live\n17:06 - Iterating Toward Perfection\n17:45 - What's Next\n\nThis tutorial shows you how to build a Claude Design system, generate brand assets with Higgsfield, hand your project over to Claude Code and create beautiful AI websites with 3D animations and UI components from 21st.dev, Aceternity UI and React Bits.\n\n#ClaudeDesign #ClaudeCode #Higgsfield #AIWebsiteBuilder #DesignSystem #WebDesign",
+    "caption_status": "retrieved",
+    "links": [
+      "https://bit.ly/4w5AmvH",
+      "https://bit.ly/4fI8DMP",
+      "https://bit.ly/4kol0y5",
+      "https://bit.ly/4eGoI3R",
+      "https://claude.ai/",
+      "https://bit.ly/4feyw72",
+      "https://21st.dev/",
+      "https://ui.aceternity.com/",
+      "https://reactbits.dev/",
+      "https://github.com/"
+    ],
+    "transcript_file": "transcripts/wJWO91mi5o0.txt"
+  },
+  {
+    "video_id": "7FU98O0JLHs",
+    "title": "Turn Claude Into A Design GENIUS In 3 Simple Steps",
+    "channel": "Chase AI",
+    "url": "https://www.youtube.com/watch?v=7FU98O0JLHs",
+    "collections": [
+      "YouTube Watch Later"
+    ],
+    "duration": 1379,
+    "upload_date": "20260723",
+    "description": "\ud83d\udfe1Higgsfield: https://higgsfield.ai/s/mcp-chase-h-ai-ohgbot \n\u26a1Master Claude Code: https://www.skool.com/chase-ai\n\ud83d\udd25FREE community: https://www.skool.com/chase-ai-community\n\n\ud83d\udcbb Need custom work? Book a consult \ud83d\udcbb\nhttps://chaseai.io\n\nLets defeat AI slop and learn how to actually inject taste in our Claude Code web design.\n\n\n\u23f0TIMESTAMPS:\n0:00 - Intro\n0:59 - Step 1\n3:55 - Step 2\n9:58 - Step 3\n22:05 - Outro\n\nRESOURCES FROM THIS VIDEO:\n\u27a1\ufe0f Master Claude Code: https://www.skool.com/chase-ai\n\u27a1\ufe0f My Website: https://www.chaseai.io\n\n#claudecode",
+    "caption_status": "retrieved",
+    "links": [
+      "https://higgsfield.ai/s/mcp-chase-h-ai-ohgbot",
+      "https://www.skool.com/chase-ai",
+      "https://www.skool.com/chase-ai-community",
+      "https://chaseai.io",
+      "https://www.chaseai.io"
+    ],
+    "transcript_file": "transcripts/7FU98O0JLHs.txt"
+  },
+  {
+    "video_id": "0zlwXSVmoeg",
+    "title": "Kimi K3 Designs Websites That Feel Like MOVIES For Just $1",
+    "channel": "Nick Saraev",
+    "url": "https://www.youtube.com/watch?v=0zlwXSVmoeg",
+    "collections": [
+      "YouTube Watch Later"
+    ],
+    "duration": 1299,
+    "upload_date": "20260722",
+    "description": "\u27a1\ufe0f Higgsfield: https://higgsfield.ai/s/ACwcay \u27a1\ufe0f Kimi: https://www.kimi.com\n\ud83d\udd25 Join Maker School & get customer #1 guaranteed: https://skool.com/makerschool/about\n\ud83d\udc8e Get all course resources 100% free: https://skool.com/maker-zero/about\n\n\u27a1\ufe0f If this is your first video: I'm Nick Saraev. I run LeftClick, an AI growth agency. We've done work for large brands you're likely familiar with, like Mr. Beast, Anthropic, OpenAI, and a few others.\n\nIn plain English: I help people build systems that generate leads, close deals, and scale businesses, mostly using new AI models like Claude. I also make videos about how to do all of that here on YouTube.\n\nIt hasn't always been this way. My family immigrated from a Soviet bloc country (People's Republic of Bulgaria) in the 90s. They worked extremely hard, and we were broke for a very long time. I grew up wishing for more security, stability, and freedom over my own life.\n\nI don't have a programming degree, and never took formal education for IT or workflows. I learned it all myself from YouTube videos like you're watching now.\n\nAs for my path: I started my first business at 19 in college. We threw events (mostly parties) at campus bars, and charged people for entry. \n\nThat failed to provide me enough money to pay my bills, so at 21, I started another business, a door-to-door marketing agency.\n\nFrom there, every year, I would start several companies, over 10 in total. I did this in a variety of industries, like e-commerce, photography, videography, SaaS, credit repair, etc. Each grew slightly more profitable, until, at 25, I would start 1SecondCopy, a content writing company. A friend and I eventually scaled that to over $90,000/m. It was my first taste of financial independence, and the reason I'm here today.\n\nSince starting my journey, I've grown a fair bit of capital. To diversify my income, at 30, I began investing in other businesses and advising companies on how to grow in the AI era. These include SaaS businesses, like Clairvo, agencies like Dental Connect, and more. \n\nCollectively, the businesses that I own outright or are a part of generate over $10 million per year. This returns far more than the 5-10% you would get in the stock market, but also requires a lot of my active time. There's a tradeoff there, but I greatly prefer active investing, where I have control over the entities I'm a part of.\n\nIt wasn't easy to get here. But I did in the end! For anyone on their own entrepreneurial journey: I wish you luck, happiness, and perseverance. You can make it!\n\nSummary \u2935\ufe0f\nThe end-to-end, definitive course on Claude Code for beginners! I'll take you through a full four-hour masterclass where I start by teaching you how to set up and install Claude Code in a tutorial, how to configure your IDE or integrated development environment (we'll use Antigravity), how to utilize your CLAUDE.md file as your project brain, how to build your first project in Antigravity using Claude Code in under 15 minutes, advanced Claude Code functionality including hooks, slash commands, and more. \n\nI also teach you how to spin up multiple Claude Code instances and have them work on your behalf; how to parallelize work using sub-agents; how to use Git work trees to accomplish many hours of work in just a few minutes; how to conserve tokens and use context management to crush your coding and software projects; how to deploy things to the cloud using Modal and related services, and in general... how to be awesome at Claude Code! Hope you enjoy the tutorial.\n\nChapters",
+    "caption_status": "retrieved",
+    "links": [
+      "https://higgsfield.ai/s/ACwcay",
+      "https://www.kimi.com",
+      "https://skool.com/makerschool/about",
+      "https://skool.com/maker-zero/about"
+    ],
+    "transcript_file": "transcripts/0zlwXSVmoeg.txt"
+  },
+  {
+    "video_id": "2AdKzkQyKkg",
+    "title": "Open Design: The FREE Open-Source Claude Design Alternative",
+    "channel": "Code A Program",
+    "url": "https://www.youtube.com/watch?v=2AdKzkQyKkg",
+    "collections": [
+      "YouTube Watch Later"
+    ],
+    "duration": 485,
+    "upload_date": "20260626",
+    "description": "Open Design: The FREE Open-Source Claude Design Alternative\n\nInstagram: https://www.instagram.com/codeaprogram/\nx: https://x.com/code_a_program\n\n\ud83d\ude80 In this video, we explore Open Design, an open-source AI design tool that lets you generate websites, prototypes, slides, and more using different AI coding agents.\n\nIn this demo, I generate an AI writing tool landing page, explore the editing workflow, deployment options, and some of the unique features Open Design offers.\n\nWatch Next: https://youtu.be/jjx2wtD2Txc?si=rzeUWlV_R9x4L7xU\n\n\ud83d\udd17 Links:\n\nOpen Design: https://open-design.ai/\nGitHub: https://github.com/nexu-io/open-design\nDemo Website: https://withdraft.vercel.app/\nGLM 5.2 Video: https://youtu.be/iRfqNbiuOLg?si=tGEcwmXm4YX2kLtF\n\n\ud83d\udcdd Prompt Used:\n\nCreate a premium landing page for an AI writing assistant called Draft. Use a restrained palette of slate black, soft ivory, and electric orange. Include a minimal sticky navigation, a bold editorial hero with a live AI text generation animation, an interactive writing canvas preview, a social-proof strip with publication logos, a three-step workflow section, a customer results section with animated word count metrics, a two-tier pricing table with a toggle, an FAQ accordion, and a strong final call to action. Avoid cards, gradients, glassmorphism, and generic robot imagery. Typography should feel editorial and intelligent. Motion limited to the text generation animation and a single scroll fade-in.\n\nIf you enjoyed the video, don't forget to like, subscribe, and share your thoughts in the comments. Thanks for watching!\n\n#ai #freeaitools #opensource",
+    "caption_status": "retrieved",
+    "links": [
+      "https://www.instagram.com/codeaprogram/",
+      "https://x.com/code_a_program",
+      "https://youtu.be/jjx2wtD2Txc?si=rzeUWlV_R9x4L7xU",
+      "https://open-design.ai/",
+      "https://github.com/nexu-io/open-design",
+      "https://withdraft.vercel.app/",
+      "https://youtu.be/iRfqNbiuOLg?si=tGEcwmXm4YX2kLtF"
+    ],
+    "transcript_file": "transcripts/2AdKzkQyKkg.txt"
+  },
+  {
+    "video_id": "Ot582-E61ac",
+    "title": "Insane Claude Design Skills You Need To Build Beautiful Websites",
+    "channel": "AI LABS",
+    "url": "https://www.youtube.com/watch?v=Ot582-E61ac",
+    "collections": [
+      "YouTube Watch Later"
+    ],
+    "duration": 854,
+    "upload_date": "20260623",
+    "description": "Get the Claude design skills we use in AI Labs Pro: the best Claude skills and agent skills for design that stop your Claude Code output from looking AI-generated.\nGet the full design system and resources here: https://ailabspro.io/?v=Ot582-E61ac\n\nClaude design skills decide whether your site looks generic or actually stands out. We break down the best Claude skills for design, the ones that change your output, not the ones that just add noise, plus the Claude workflow we use daily and the top AI tools for designers.\n\nModels got better at design, but everything they generate looks the same. The edge now is giving the model a decision before it writes any code, and that's exactly what the right agent skills and instructions do.\n\nTry SciSpace:\u00a0 https://scispace.com/?via=jun1ailabs\nUse the code JNLAB35 to get 35% off on the Max plan\u00a0 (40000 credits)\n\nCommunity with All Resources: https://ailabspro.io/?v=Ot582-E61ac\n\n\ud83d\udce9 The Roundup (our daily AI newsletter): https://www.theroundup.so/\n\nIn this video we go through the Claude design skills that actually change your output. We start with Anthropic's frontend design skill, the minimal version that shapes your design direction before any code is written. It's the Claude Code frontend design skills foundation a lot of other skills build on, since it forces a real direction (editorial, brutalist, luxury) instead of drifting into AI slop. Strongest for Claude website design and portfolios.\n\nOnce you move into functional products, the problem changes. We cover shadcn, the skill and the MCP, for proper Claude Code design on dashboards and real apps, plus a dedicated dashboard skill that arranges data like a real analytics tool. For Claude design UI matched to your product, UI UX Pro Max runs an engine first: five searches across an open-source database, then a color palette, font pairing, and layout tuned to your industry.\n\nWe also break down GSAP for animations, drop-in UI style presets (minimalist, brutalist, all-rounder, premium), Higgsfield for image and video visuals inside your agent, and the full mobile set (principles, Material 3, SwiftUI, Expo). A lot of these are open, so the Claude Code open design tooling here is yours to grab, read, and adapt to any model. This is the Claude design skill stack that takes a site from generic to something with a real point of view.\n\nSkills mentioned in this video:\nFrontend design skill: https://github.com/anthropics/claude-code/blob/main/plugins/frontend-design/skills/frontend-design/SKILL.md\nshadcn UI skill: https://github.com/shadcn-ui/ui/blob/main/skills/shadcn/SKILL.md\nDashboard: https://github.com/bergside/awesome-design-skills/tree/main/skills/dashboard\nUI UX Pro Max: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill\nGSAP: https://github.com/greensock/gsap-skills\nMinimalist UI: https://www.skills.sh/leonxlnx/taste-skill/minimalist-ui\nIndustrial brutalist UI: https://www.skills.sh/leonxlnx/taste-skill/industrial-brutalist-ui\nFrontend UI UX: https://www.skills.sh/code-yeongyu/oh-my-opencode/frontend-ui-ux\nPremium frontend UI: https://www.skills.sh/github/awesome-copilot/premium-frontend-ui\nMobile app UI design: https://github.com/ceorkm/mobile-app-ui-design\nSwiftUI skill: https://github.com/ameyalambat128/swiftui-skills\nMaterial 3 skill: https://github.com/hamen/material-3-skill\nExpo apps: https://github.com/expo/skills/blob/main/plugins/expo/skills/building-native-ui/SKILL.md\n\n#claude #claudecode #claudedesign #claudeai #claudeskills #vibecoding #aitools #shadcn #uidesign #webdesign #ai",
+    "caption_status": "retrieved",
+    "links": [
+      "https://ailabspro.io/?v=Ot582-E61ac",
+      "https://scispace.com/?via=jun1ailabs",
+      "https://www.theroundup.so/",
+      "https://github.com/anthropics/claude-code/blob/main/plugins/frontend-design/skills/frontend-design/SKILL.md",
+      "https://github.com/shadcn-ui/ui/blob/main/skills/shadcn/SKILL.md",
+      "https://github.com/bergside/awesome-design-skills/tree/main/skills/dashboard",
+      "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "https://github.com/greensock/gsap-skills",
+      "https://www.skills.sh/leonxlnx/taste-skill/minimalist-ui",
+      "https://www.skills.sh/leonxlnx/taste-skill/industrial-brutalist-ui",
+      "https://www.skills.sh/code-yeongyu/oh-my-opencode/frontend-ui-ux",
+      "https://www.skills.sh/github/awesome-copilot/premium-frontend-ui",
+      "https://github.com/ceorkm/mobile-app-ui-design",
+      "https://github.com/ameyalambat128/swiftui-skills",
+      "https://github.com/hamen/material-3-skill",
+      "https://github.com/expo/skills/blob/main/plugins/expo/skills/building-native-ui/SKILL.md"
+    ],
+    "transcript_file": "transcripts/Ot582-E61ac.txt"
+  },
+  {
+    "video_id": "lxmrK4RCWQQ",
+    "title": "How To Create Stunning Motion Graphics With Claude Design (Dead Simple Animations)",
+    "channel": "Paul J Lipsky",
+    "url": "https://www.youtube.com/watch?v=lxmrK4RCWQQ",
+    "collections": [
+      "YouTube Watch Later"
+    ],
+    "duration": 955,
+    "upload_date": "20260630",
+    "description": "The easiest way I've found to create motion graphics with Claude Design, no code, no terminal, no complicated storyboards. Just a few simple tricks: templates, screenshots, transcripts, and animating any UI. \n\nAll The Resources: https://docs.google.com/document/d/13suyqdyQVPxU4YIPttF__YRmHmyUfxPFT_bpg3I5x-g/edit?usp=sharing\n\n\n0:00 Intro\n0:29 Get Started in Claude Design\n1:27 Trick 1: Use Templates\n4:02 Trick 2: Recreate With Screenshots\n7:33 Trick 3: From a Transcript\n10:38 Editing With the Markup Tool\n11:26 Animate Any UI or Website\n13:18 Exporting Your Motion Graphic",
+    "caption_status": "retrieved",
+    "links": [
+      "https://docs.google.com/document/d/13suyqdyQVPxU4YIPttF__YRmHmyUfxPFT_bpg3I5x-g/edit?usp=sharing"
+    ],
+    "transcript_file": "transcripts/lxmrK4RCWQQ.txt"
+  },
+  {
+    "video_id": "gaQpXmJt-C8",
+    "title": "This NEW Claude Skill Is Blowing People\u2019s Minds (Cook)",
+    "channel": "Mansel Scheffel",
+    "url": "https://www.youtube.com/watch?v=gaQpXmJt-C8",
+    "collections": [
+      "YouTube Design playlist"
+    ],
+    "duration": 822,
+    "upload_date": "20261112",
+    "description": "\ud83d\ude80 Join my community and land your first AI client - https://skool.com/ainative\n\nLinks I mentioned:\nCook: https://github.com/Leonxlnx/cook\n\n\nTimestamps:\n00:00 The taste skill author's new skill\n00:40 What he built with it and what it used\n02:20 What Cook is actually for\n04:50 Install it and write the brief\n06:45 What one hour got me\n08:40 The Cook loop, step by step\n11:03 One round: helpers and judges\n\n-- Work with me:\n\n\ud83e\udd1d Ready to transform your business? Let's talk: https://bit.ly/3TinLo5\n\ud83d\udca1 Add me on LinkedIn - https://www.linkedin.com/in/mansel-scheffel/\n\n[ABOUT ME]\n\nIf you're new here \u2014 I'm Mansel.\n\nIn 2010, I left South Africa with nothing but a laptop and a digital piano.\n\nI taught myself IT, broke into cybersecurity in London, and built two consulting businesses - one in cyber, one in cloud - scaling solo to $52K+/month.\n\nToday, I run atomicOps, an AI consultancy based in New York where we help mid-market companies turn AI chaos into scalable systems as a transformation partner.\n\nI also help you build an AI-native business and sell the systems companies pay thousands for inside my community.",
+    "caption_status": "retrieved",
+    "links": [
+      "https://skool.com/ainative",
+      "https://github.com/Leonxlnx/cook",
+      "https://bit.ly/3TinLo5",
+      "https://www.linkedin.com/in/mansel-scheffel/"
+    ],
+    "transcript_file": "transcripts/gaQpXmJt-C8.txt"
+  },
+  {
+    "video_id": "-bv2xKQzZio",
+    "title": "Creator Of The Best Design Skill Just Unveiled His AI Design Workflow",
+    "channel": "AI LABS",
+    "url": "https://www.youtube.com/watch?v=-bv2xKQzZio",
+    "collections": [
+      "YouTube Design playlist"
+    ],
+    "duration": 921,
+    "upload_date": "20261112",
+    "description": "AI design that doesn't look AI-made comes from a process, not a long prompt. We break down Leon Lin's AI design process, apply it to Claude AI design in Claude Code, show the AI design system we use to catch slop, and run Cook, the skill that loops AI product design until it hits your bar.\n\nCommunity with All Resources: https://ailabspro.io/?v=-bv2xKQzZio\n\nThe Roundup, our daily newsletter covering the AI stories that matter. Join now: https://www.theroundup.so/\n\nGot a software idea but don't have the team to build it? Autometa turns your ideas into production-ready software. Check out https://autometa.dev/yt to see what we can build for you.\n\nCook skill: https://github.com/Leonxlnx/cook\n\nX Article: https://x.com/LexnLin/status/2116662591363690999\n\nWhat we cover in this video\n- Leon Lin's AI design process for AI product design, from the top trending author on GitHub\n- Claude AI design built in Claude Code, but works in any coding agent, on Claude, Google Gemini or another model\n- Short prompt, strong references: Dribbble and AI tools like Inspo MCP, Awwwards MCP and Agent Browser\n- Mockups first, so you can design with AI without burning tokens\n- Setting the bar with a number, and our 99% test that landed near 66%\n- Giving a Claude design run time for real AI website design quality\n- Banning the slop that makes AI web design look AI-made\n- AI motion design: get the design right first, then motion design with AI from reference videos\n- Feedback with targets, and letting another model judge\n- Cook: the AI system design that runs Claude AI website design in rounds until it hits your bar\n\n0:00 Intro\n0:53 Tip 1\n3:39 Tip 2\n4:58 Tip 3\n6:39 Sponsor\n7:31 Tip 4\n8:42 Tip 5\n10:15 Tip 6\n11:11 Tip 7\n11:50 Tip 8\n12:53 The Cook Skill\n\n#ai #claude #ClaudeCode #ClaudeAI #ClaudeDesign #AITools #GoogleGemini #aidesign",
+    "caption_status": "retrieved",
+    "links": [
+      "https://ailabspro.io/?v=-bv2xKQzZio",
+      "https://www.theroundup.so/",
+      "https://autometa.dev/yt",
+      "https://github.com/Leonxlnx/cook",
+      "https://x.com/LexnLin/status/2116662591363690999"
+    ],
+    "transcript_file": "transcripts/-bv2xKQzZio.txt"
+  },
+  {
+    "video_id": "aD9X6Lc3dVk",
+    "title": "10 GitHub Repos to 10x Your AI Motion Graphics",
+    "channel": "Matt Penny | Applied AI",
+    "url": "https://www.youtube.com/watch?v=aD9X6Lc3dVk",
+    "collections": [
+      "YouTube Design playlist"
+    ],
+    "duration": 784,
+    "upload_date": "20261109",
+    "description": "\u2705 Access all my AI Content Creation tools and workflows here: https://go.its-applied-ai.com/go/d6h3jt0\n\nClaude is good at motion graphics. But your AI motion graphics can get a whole of a lot better when you integrate these repos into your workflow...\n\nREPOS\nLemo Opuscar: https://github.com/lemomo-ai/lemo-opuscar\n\nThree.js: https://github.com/mrdoob/three.js\n\npixelfx: https://github.com/patch-gg/pixelfx\n\nBlender MCP: https://github.com/ahujasid/mcp-for-blender\n\nPrompt Packs (two repos):\nOpus 5.5 videos: https://github.com/yihui-dev/awesome-opus5-5-videos\nOpus video prompts: https://github.com/joeseesun/opus-video-prompts\n\nClaude Animation Base: https://github.com/JohnHeibel/ClaudeAnimationBase\n\nReact Rapier: https://github.com/pmndrs/react-three-rapier\n\nReact Postprocessing: https://github.com/pmndrs/react-postprocessing\n\nlibrosa: https://github.com/librosa/librosa\n\nVideo ShotCraft: https://github.com/Vincentwei1021/video-shotcraft\n\nCHAPTERS\n0:00 Intro\n0:44 Repo 1\n2:34 Repo 2\n4:00 Repo 3\n4:53 Repo 4\n7:04 Repo 5\n8:13 Repo 6\n8:58 Repo 7\n9:56 Repo 8\n10:49 Repo 9\n11:38 Repo 10",
+    "caption_status": "retrieved",
+    "links": [
+      "https://go.its-applied-ai.com/go/d6h3jt0",
+      "https://github.com/lemomo-ai/lemo-opuscar",
+      "https://github.com/mrdoob/three.js",
+      "https://github.com/patch-gg/pixelfx",
+      "https://github.com/ahujasid/mcp-for-blender",
+      "https://github.com/yihui-dev/awesome-opus5-5-videos",
+      "https://github.com/joeseesun/opus-video-prompts",
+      "https://github.com/JohnHeibel/ClaudeAnimationBase",
+      "https://github.com/pmndrs/react-three-rapier",
+      "https://github.com/pmndrs/react-postprocessing",
+      "https://github.com/librosa/librosa",
+      "https://github.com/Vincentwei1021/video-shotcraft"
+    ],
+    "transcript_file": "transcripts/aD9X6Lc3dVk.txt"
+  },
+  {
+    "video_id": "nkg3cquwKiw",
+    "title": "7 Free Repos That Make Claude So Good It Feels Illegal",
+    "channel": "Jack Roberts",
+    "url": "https://www.youtube.com/watch?v=nkg3cquwKiw",
+    "collections": [
+      "YouTube Design playlist"
+    ],
+    "duration": 964,
+    "upload_date": "20261018",
+    "description": "\ud83e\udd16 Hire Viktor, the AI employee for your team: https://ref.viktor.com/jroberts-yt\nUse code JACKROBERTS100 for $100 in free credits.\nThis video is a paid partnership with Viktor.\n\ud83d\udcc8 Grab Agentic OS + Full Course & Community: https://bit.ly/4kol0y5\n\n\ud83d\udc4b Howdy\nHey, I'm Jack, I built and sold my last tech startup with a Gazillion customers, now I'm building AI startups and I share stuff that works. I quit my corporate job to do my start-up and have never looked back since.\n\n\ud83d\udcac Overview\nSeven free GitHub repos that make Claude more useful. Every link is below.\n\nVoiceStudio clones your voice locally. Hyperframes turns your designs into videos you can still edit. Matt Pocock's skills get Claude to ask better questions before it builds anything. Laya sorts emails and comments on your own computer. It has a catch, though: without training on your own examples, it falls short, and I show you exactly where.\n\nShaders adds animated effects to your websites. Rea helps you reverse engineer how apps work. Diagram Design turns an idea into a diagram.\n\nPlus, I set up Viktor in Slack and use it to welcome a new team member.\n\nLinks\n\ud83c\udf99\ufe0f VoiceStudio: https://github.com/debpalash/VoiceStudio\n\ud83c\udfac Hyperframes: https://github.com/heygen-com/hyperframes\n\ud83e\udde0 Matt Pocock's Skills: https://github.com/mattpocock/skills\n\u26a1 Laya: https://github.com/NandhaKishorM/laya\n\u2728 Shaders: https://github.com/shader-effects-inc/shaders\n\ud83d\udd0d Rea: https://github.com/morluto/rea\n\ud83d\udcca Diagram Design: https://github.com/cathrynlavery/diagram-design\n\ud83d\udcac Reverse Engineer Prompt: https://bit.ly/4i0wNCh\n\ud83e\udd16 Viktor: https://ref.viktor.com/jroberts-yt (code JACKROBERTS100)\n\ud83d\udcc8 Agentic OS + Full Course & Community: https://bit.ly/4kol0y5\n\ud83d\udde3\ufe0f Glaido: https://get.glaido.com/jack\n\ud83e\udd16 Claude: https://claude.ai/\n\n\u231a\ufe0f Stamps:\n0:00 - 7 GitHub Repos to 10X Claude\n0:34 - Level 1: VoiceStudio\n2:09 - Level 2: Hyperframes\n3:53 - Bonus: Viktor \n6:17 - Level 3: Matt Pocock's Skills\n8:51 - Level 4: Laya\n11:27 - Level 5: Shaders\n12:13 - Level 6: Rea\n13:55 - Level 7: Diagram Design\n15:49 - Do this next\n\nFree GitHub repos for Claude Code and Codex: local voice cloning, video creation, engineering skills, text classification, website effects, reverse engineering and diagrams.\n\n#GitHub #Claude #ClaudeCode #OpenSource #AITools #Codex",
+    "caption_status": "retrieved",
+    "links": [
+      "https://ref.viktor.com/jroberts-yt",
+      "https://bit.ly/4kol0y5",
+      "https://github.com/debpalash/VoiceStudio",
+      "https://github.com/heygen-com/hyperframes",
+      "https://github.com/mattpocock/skills",
+      "https://github.com/NandhaKishorM/laya",
+      "https://github.com/shader-effects-inc/shaders",
+      "https://github.com/morluto/rea",
+      "https://github.com/cathrynlavery/diagram-design",
+      "https://bit.ly/4i0wNCh",
+      "https://get.glaido.com/jack",
+      "https://claude.ai/"
+    ],
+    "transcript_file": "transcripts/nkg3cquwKiw.txt"
+  },
+  {
+    "video_id": "IYNAyRkUsjI",
+    "title": "How to Use Claude Design Better Than 99% of People",
+    "channel": "Jack Roberts",
+    "url": "https://www.youtube.com/watch?v=IYNAyRkUsjI",
+    "collections": [
+      "YouTube Design playlist"
+    ],
+    "duration": 2090,
+    "upload_date": "20261009",
+    "description": "\ud83c\udfac Claude Image & Video: https://bit.ly/4hG7kio\n\ud83c\udfa8 Linearity (Claude designs you can edit): https://bit.ly/4AYzk8C\n\ud83d\udcc8 Agentic OS + Claude Code Masterclass: https://bit.ly/4kol0y5\n\n\ud83d\udc4b Howdy\nHey, I'm Jack, I built and sold my last tech startup with a Gazillion customers, now I'm building AI startups and I share stuff that works. I quit my corporate job to do my start-up and have never looked back since.\n\n\ud83d\udcac Overview\nClaude Design can now build gorgeous websites, brands and motion graphics, yet most people's results still look like AI slop. These are the 15 Claude Design hacks I use after hundreds of hours of building, from simple to advanced. We start with motion: animations built from a reference clip, loops that start and end on the same frame, and small premium touches like hover lifts and counters. Then we build a brand: a brand guideline in one file, logos and campaign images made with Higgsfield right inside Claude, and on-brand social posts you can actually edit with Linearity. Next, where to find great design: font and icon sites, navbar, footer, CTA and 404 galleries, plus Mobbin and Refero for real app flows. Then the rules: the design loop skill, a five-agent design check, Don't Make Me Think, and Slop Monster to strip the AI tells out of your copy.\n\nLinks\n\ud83e\ude75 15 Hacks: https://bit.ly/4hG8Px2\n\ud83c\udfac Higgsfield (MCP + CLI): https://bit.ly/4hG7kio\n\ud83c\udfa8 Linearity: https://bit.ly/4AYzk8C\n\ud83c\udf81 FREE Claude Design prompts + skills (the vault): https://bit.ly/3RNNDLa\n\ud83d\udd01 Design Loop skill: https://www.skool.com/ai-automation-vault/claude-design-10000-websites-no-ai-slop\n\ud83d\udc79 Slop Monster (free repo): https://github.com/ItsssssJack/SlopMonster\n\ud83c\udf93 Claude Code Masterclass + my Agentic OS: https://bit.ly/4kol0y5\n\ud83d\udde3\ufe0f Glaido (FREE Month): https://get.glaido.com/jack\n\u2601\ufe0f Claude: https://claude.ai/\n\n\ud83c\udf9e\ufe0f Motion\nLottieFiles: https://lottiefiles.com\nTransitions: https://transitions.dev\n60fps: https://60fps.design\nKinetics: https://kinetics.colorion.co\nMotion Primitives: https://motion-primitives.com\n\n\ud83c\udff7\ufe0f Brand\nBrand Guidelines: https://brandguidelines.net\nDeck Gallery: https://deck.gallery\nLogo System: https://logosystem.co\nVisual Journal: https://visualjournal.it\nRebrand Gallery: https://rebrand.gallery\n\n\ud83d\udd24 Fonts + Icons\nTypewolf: https://www.typewolf.com\nFonts In Use: https://fontsinuse.com\nWhatTheFont: https://www.myfonts.com/pages/whatthefont\nFontshare: https://www.fontshare.com\nFlaticon: https://www.flaticon.com\nIcons8: https://icons8.com\n\n\ud83e\udded Inspiration\nNavbar Gallery: https://navbar.gallery\nFooter Design: https://footer.design\nCTA Gallery: https://cta.gallery\n404s Design: https://404s.design\nUnsection: https://unsection.com\nBento Grids: https://bentogrids.com\nSavee: https://savee.com\nMobbin: https://mobbin.com\nRefero: https://refero.design\nGallery list via @iamtanzil_: https://x.com/iamtanzil_/status/2106710926145781986\n\n\ud83d\udccf Rules\nDon't Make Me Think (Steve Krug): https://sensible.com/dont-make-me-think/\nASD-STE100 Simplified Technical English: https://www.asd-ste100.org\n\n\u25b6\ufe0f Watch Next\nClaude Motion Design (full video): https://youtu.be/fq3wx-AR6B0\nDesign Loop skill (full video): https://youtu.be/VwGrXe2ricE\n\ud83d\udcda My 40 favourite design sites: https://design-inspo-bay.vercel.app/\n\n\ud83e\ude75 Free Resources (the vault): https://bit.ly/3RNNDLa\n\ud83d\udc68\u200d\ud83c\udfeb Skool: https://bit.ly/4mamFIH\n\n\u231a\ufe0f Stamps:\n0:00 - 15 Claude Design Hacks\n0:57 - Hack 1: Motion Graphics From a Reference\n2:31 - Hack 2: Looping Animations\n3:34 - Hack 3: Premium Micro Interactions\n5:17 - Hack 4: Build a Brand Guideline\n7:58 - Make Images and Video Inside Claude\n9:47 - Hack 5: Edit Your AI Designs\n13:48 - Connect Your Brand to Claude\n14:41 - Hack 6: Fonts and Icons\n17:18 - Hack 7: Design Inspiration Galleries\n19:48 - Hack 8: Mobbin and Refero\n21:04 - Hack 9: The Design Loop\n24:32 - Hack 10: Five Agent Design Check\n24:52 - Claude Code + Claude Design Masterclass\n25:29 - Hack 11: Don't Make Me Think\n26:45 - Hack 12: Slop Monster\n28:44 - Simplified Technical English\n29:51 - Hack 13: Recreate Any Poster\n31:42 - Hack 14: 3D Websites\n32:38 - Claude Motion Design\n33:17 - Hack 15: Your Design Operating System\n34:36 - Do This Next\n\nLearn 15 Claude Design hacks to build beautiful websites, brands and motion graphics with Opus 5.5, Higgsfield image and video generation, Linearity and free design resources.\n\n#ClaudeDesign #Claude #Opus55 #WebDesign",
+    "caption_status": "retrieved",
+    "links": [
+      "https://bit.ly/4hG7kio",
+      "https://bit.ly/4AYzk8C",
+      "https://bit.ly/4kol0y5",
+      "https://bit.ly/4hG8Px2",
+      "https://bit.ly/3RNNDLa",
+      "https://www.skool.com/ai-automation-vault/claude-design-10000-websites-no-ai-slop",
+      "https://github.com/ItsssssJack/SlopMonster",
+      "https://get.glaido.com/jack",
+      "https://claude.ai/",
+      "https://lottiefiles.com",
+      "https://transitions.dev",
+      "https://60fps.design",
+      "https://kinetics.colorion.co",
+      "https://motion-primitives.com",
+      "https://brandguidelines.net",
+      "https://deck.gallery",
+      "https://logosystem.co",
+      "https://visualjournal.it",
+      "https://rebrand.gallery",
+      "https://www.typewolf.com",
+      "https://fontsinuse.com",
+      "https://www.myfonts.com/pages/whatthefont",
+      "https://www.fontshare.com",
+      "https://www.flaticon.com",
+      "https://icons8.com",
+      "https://navbar.gallery",
+      "https://footer.design",
+      "https://cta.gallery",
+      "https://404s.design",
+      "https://unsection.com",
+      "https://bentogrids.com",
+      "https://savee.com",
+      "https://mobbin.com",
+      "https://refero.design",
+      "https://x.com/iamtanzil_/status/2106710926145781986",
+      "https://sensible.com/dont-make-me-think/",
+      "https://www.asd-ste100.org",
+      "https://youtu.be/fq3wx-AR6B0",
+      "https://youtu.be/VwGrXe2ricE",
+      "https://design-inspo-bay.vercel.app/",
+      "https://bit.ly/4mamFIH"
+    ],
+    "transcript_file": "transcripts/IYNAyRkUsjI.txt"
+  },
+  {
+    "video_id": "_SVU3oC4JX8",
+    "title": "25 Tricks to Level Up Claude Design in 13 Mins",
+    "channel": "Jay E | RoboNuggets",
+    "url": "https://www.youtube.com/watch?v=_SVU3oC4JX8",
+    "collections": [
+      "Liked videos",
+      "YouTube Design playlist"
+    ],
+    "duration": 812,
+    "upload_date": "20260927",
+    "description": "Get the 25 Claude Design Tricks guide for free \u27a1 https://www.skool.com/robonuggets-free/classroom/750914f0?md=06efe68ca21248c08017b6ae204a794a search for n76\nLearn how to build AI businesses \ud83d\ude80https://www.skool.com/robonuggets\n\n***\nGet RENDO - The AI Harness that Auto-Edits All our Videos: https://getrendo.app/?v=n76\n\nGet RUBRIC - The Command Centre for AI Agents: https://www.getrubric.app/\n\n***\n\n\nOur AI Partner Tools (affiliate revenue go to community perks):\n\ud83e\udd5a Free trial of Blotato: https://blotato.com/?ref=robonuggets\n\ud83e\udd5a Free trial of n8n: https://n8n.partnerlinks.io/o3jqtj032c02\n\ud83e\udd5a Free trial of Make https://www.make.com/en/register?pc=robonuggets\n\ud83e\udd5a Free trial of ElevenLabs: https://try.elevenlabs.io/m5mn2jkv5rzk\n\ud83e\udd5a Free credits at Apify:  https://www.apify.com?fpr=sffv1\n\n---\nAbout Me \ud83d\udc4b\ud83c\udffb\n\nHey thanks for watching! I'm Jay - spent my career in data and brand building, founded the ROBO Group to help forward-looking businesses grow with AI, and now teaching what I know through this channel and the RoboNuggets community.\n\nIf you learned something new and want to see more, support the channel by subscribing: https://www.youtube.com/@RoboNuggets\n\nFollow on other platforms \ud83d\udd3b\n\u2797 Instagram: https://www.instagram.com/robonuggets\n\u2796 Tiktok: https://www.tiktok.com/@robonuggets\n\u2716\ufe0f Twitter/X:  https://www.twitter.com/robonuggets\n\u2795 LinkedIn: https://www.linkedin.com/in/j-enri/\n\nFor business, reach out at https://robolabs.so\n\nLeave me a comment if you have a specific request! Thanks.\n- Jay\n\n---\n\nTimestamps\n00:00 - Intro\n00:33 - Easy\n04:22 - Intermediate\n10:05 - Advanced\n13:07 - Wrap up\n\n#ClaudeDesign #ClaudeCode #Anthropic #AIDesign #WebDesign #UIDesign #AIAgents #AgenticAI #VibeCoding #AITools #DesignSystems #MotionGraphics #GSAP #FrontendDesign #AIWorkflow",
+    "caption_status": "retrieved",
+    "links": [
+      "https://www.skool.com/robonuggets-free/classroom/750914f0?md=06efe68ca21248c08017b6ae204a794a",
+      "https://www.skool.com/robonuggets",
+      "https://getrendo.app/?v=n76",
+      "https://www.getrubric.app/",
+      "https://blotato.com/?ref=robonuggets",
+      "https://n8n.partnerlinks.io/o3jqtj032c02",
+      "https://www.make.com/en/register?pc=robonuggets",
+      "https://try.elevenlabs.io/m5mn2jkv5rzk",
+      "https://www.apify.com?fpr=sffv1",
+      "https://www.youtube.com/@RoboNuggets",
+      "https://www.instagram.com/robonuggets",
+      "https://www.tiktok.com/@robonuggets",
+      "https://www.twitter.com/robonuggets",
+      "https://www.linkedin.com/in/j-enri/",
+      "https://robolabs.so"
+    ],
+    "transcript_file": "transcripts/_SVU3oC4JX8.txt"
+  },
+  {
+    "video_id": "ylXeuDp_8XM",
+    "title": "The Best Motion Design & Animation of 2026 (So Far...)",
+    "channel": "Ben Marriott",
+    "url": "https://www.youtube.com/watch?v=ylXeuDp_8XM",
+    "collections": [
+      "YouTube Design playlist"
+    ],
+    "duration": 1110,
+    "upload_date": "20260901",
+    "description": "A showcase & breakdown of some of the most interesting Animation & Motion Design projects from the first half of the year. A mix of 2D animation, 3D, traditional hand-drawn & combinations of all of them.\nNo AI in anything shown here.\n\nEverything Mentioned:\nMathilde Loubes | Burberry, Nature's Affection\nhttps://www.eddyanimation.tv/all/work/2391/burberry-nature-s-affection\n\nManVsMachine | Moncler x Gilga Farm\nhttps://vimeo.com/1142037205\n\nSpace Dawg (Michael Lim) | Herm\u00e8s, 520 Campaign\nhttps://www.instagram.com/p/DYkJxQvsHuz/\n\nTezo Don Lee | RIMOWA I Holiday reunions + Misc projects\nhttps://www.youtube.com/watch?v=igH1sj1i9T0\nhttps://www.instagram.com/tezodonlee/\n\nGiant Ant | Open Table, Find A Restaurant\nhttps://vimeo.com/1163448564\n\nMattis Dovier + Chlo\u00e9 Nicquet | Monsters We Make Vol. 3\nhttps://www.catsuka.com/player/monsters_we_make_vol_3_trailer\n\nKaho Yoshida | Yoodles, Polymer Clay\nhttps://www.instagram.com/p/DWT7RkojvjX/?img_index=2\n\nCatherine Prowse, Passion Animation | Telstra, Satellite Messaging\nhttps://vimeo.com/1182730839?fl=pl&fe=vl\n\nNOMINT | Milano Cortina 2026 Olympic Winter Games\nhttps://youtu.be/7wdwqYcMoaQ?si=AkLAGcyr0Tj9EGaY\n\nJOYCGI | Nike GT Cut 4\nhttps://www.instagram.com/reel/DVf67ZFiUJi/\n\nFuture Deluxe | Nike Tiempo\nhttps://www.instagram.com/p/DZKq1xpjIht/?img_index=1\n\nKapi Kurtaran | No Barking + 5MC2\nhttps://www.instagram.com/kaps_motion/reel/DVgf1YejPlh/\nhttps://www.instagram.com/p/DYesah4tezC/\n\nAndreas Wannerstedt | Soft Logic\nhttps://www.instagram.com/reel/DXwgH2IsyST/?igsh=MTFjOGIyZ3RqZGJleg%3D%3D\n\nPaul Chadeisson | Second Skin\nhttps://www.youtube.com/watch?v=QIdiTzjIuII\n\nS\u00e9lim Lallaoui | Above The Sea\nhttps://vimeo.com/1138509330\n\nFaFa Zhu | A Visual Journey of Yau Ma Tei Fruit Market\nhttps://vimeo.com/1169564589?fl=pl&fe=vl\n\nZack Lee | Happy Horse Year!\nhttps://vimeo.com/1163861344?fl=pl&fe=vl\n\nJimograph | Year Of The Horse\nhttps://www.instagram.com/jimograph/reel/DU20Nx4jWkF/\n\nM\u00e1ra \u010cm\u00e1ra | Horse in Motion\nhttps://www.behance.net/gallery/244094985/Horse-in-Motion-Animation\n\nThomas Bryson-King | Trio of Horses\nhttps://www.instagram.com/p/DU2zrnvkWnI/\n\nFLiiiP Design | Year of the Horse\nhttps://www.instagram.com/p/DVb255PAobC/\n\nVi\u1ec7t Nguy\u1ec5n | Water Horse\nhttps://www.instagram.com/p/DYSQL7PpHRn/\n\nDana\u00eb Gosset | Mac Miller, Rush Hour\nhttps://youtu.be/6AlRQzmhLUI?si=w90H7oFVbqhx1pE-\n\nThe Line | Gorillaz, The Mountain, The Moon Cave and The Sad God\nhttps://www.youtube.com/watch?v=ucRulNQsuYQ\n\nAxel Digoix (Wizz) | Tinariwen, Erghad Afewo\nhttps://www.youtube.com/watch?v=Snu2cGohYC4\n\nMasanobu Hiraoka | Max Cooper & F\u00e9lix Gerbelot, On Being\nhttps://www.youtube.com/watch?v=dtTdjRB4Q4g\n\nA Qing Yu A | \u6cdb\u6cdb\u76f8\u751f (Abstwin)\nhttps://www.youtube.com/watch?v=e6tCVipGAFU\n\nJocelyn Charles | Dealies Opening\nhttps://www.youtube.com/watch?v=4AwV9EZAouU\n\nPotto Collective | La Langue des Vip\u00e8res\nhttps://www.youtube.com/watch?v=EH56ljIb3eE\n\nRobbie C. Ward | Animal Math\nhttps://www.youtube.com/watch?v=mgOcc9cfMSA\n\nArco | Official Final Trailer\nhttps://www.youtube.com/watch?v=drWEEuLc3jg\n\n\nChapters:\n00:00 Intro\n00:39 Mathilde Loubes | Burberry\n00:57 ManVsMachine | Moncler x Gilga Farm\n01:14 Space Dawg (Michael Lim) | Herm\u00e8s, 520 Campaign\n01:33 Tezo Don Lee | RIMOWA, Holiday Reunions\n02:15 Giant Ant | Open Table, Find A Restaurant\n02:59 Mattis Dovier + Chlo\u00e9 Nicquet | Monsters We Make Vol. 3\n03:42 Kaho Yoshida | Yoodles, Polymer Clay\n03:56 Catherine Prowse | Telstra, Satellite Messaging\n04:34 NOMINT | Milano Cortina 2026 Olympic Winter Games\n05:20 JOYCGI | Nike GT Cut 4\n05:50 Future Deluxe | Nike Tiempo\n06:07 Kapi Kurtaran | No Barking\n07:01 Andreas Wannerstedt | Soft Logic\n07:27 Paul Chadeisson | Second Skin\n08:10 S\u00e9lim Lallaoui | Above The Sea\n08:44 FaFa Zhu | A Visual Journey of Yau Ma Tei Fruit Market\n09:07 Zack Lee | Happy Horse Year!\n09:16 Jimograph | Year Of The Horse\n09:28 M\u00e1ra \u010cm\u00e1ra | Horse in Motion\n09:33 Thomas Bryson-King | Trio of Horses\n09:41 FLiiiP Design | Year of the Horse\n09:50 Vi\u1ec7t Nguy\u1ec5n | Water Horse\n10:05 Dana\u00eb Gosset | Mac Miller, Rush Hour\n10:33 The Line | Gorillaz, The Mountain, The Moon Cave and The Sad God\n11:14 Axel Digoix (Wizz) | Tinariwen, Erghad Afewo\n12:20 Masanobu Hiraoka | Max Cooper & F\u00e9lix Gerbelot, On Being\n13:05 A Qing Yu A | \u6cdb\u6cdb\u76f8\u751f (Abstwin)\n13:59 Jocelyn Charles | Dealies Opening\n14:48 Potto Collective | La Langue des Vip\u00e8res\n15:20 Robbie C. Ward | Animal Math\n16:12 Arco\n17:22 Closing Thoughts\n\n\nThis video was researched, written & edited \nby Derek Lau & Ben Marriott\nhttps://www.instagram.com/dereklaudesign/\nhttps://www.instagram.com/ben_marriott_/\n\n\n\u2764 My Motion Design Courses:\nhttps://www.benmarriott.com",
+    "caption_status": "retrieved",
+    "links": [
+      "https://www.eddyanimation.tv/all/work/2391/burberry-nature-s-affection",
+      "https://vimeo.com/1142037205",
+      "https://www.instagram.com/p/DYkJxQvsHuz/",
+      "https://www.youtube.com/watch?v=igH1sj1i9T0",
+      "https://www.instagram.com/tezodonlee/",
+      "https://vimeo.com/1163448564",
+      "https://www.catsuka.com/player/monsters_we_make_vol_3_trailer",
+      "https://www.instagram.com/p/DWT7RkojvjX/?img_index=2",
+      "https://vimeo.com/1182730839?fl=pl&fe=vl",
+      "https://youtu.be/7wdwqYcMoaQ?si=AkLAGcyr0Tj9EGaY",
+      "https://www.instagram.com/reel/DVf67ZFiUJi/",
+      "https://www.instagram.com/p/DZKq1xpjIht/?img_index=1",
+      "https://www.instagram.com/kaps_motion/reel/DVgf1YejPlh/",
+      "https://www.instagram.com/p/DYesah4tezC/",
+      "https://www.instagram.com/reel/DXwgH2IsyST/?igsh=MTFjOGIyZ3RqZGJleg%3D%3D",
+      "https://www.youtube.com/watch?v=QIdiTzjIuII",
+      "https://vimeo.com/1138509330",
+      "https://vimeo.com/1169564589?fl=pl&fe=vl",
+      "https://vimeo.com/1163861344?fl=pl&fe=vl",
+      "https://www.instagram.com/jimograph/reel/DU20Nx4jWkF/",
+      "https://www.behance.net/gallery/244094985/Horse-in-Motion-Animation",
+      "https://www.instagram.com/p/DU2zrnvkWnI/",
+      "https://www.instagram.com/p/DVb255PAobC/",
+      "https://www.instagram.com/p/DYSQL7PpHRn/",
+      "https://youtu.be/6AlRQzmhLUI?si=w90H7oFVbqhx1pE-",
+      "https://www.youtube.com/watch?v=ucRulNQsuYQ",
+      "https://www.youtube.com/watch?v=Snu2cGohYC4",
+      "https://www.youtube.com/watch?v=dtTdjRB4Q4g",
+      "https://www.youtube.com/watch?v=e6tCVipGAFU",
+      "https://www.youtube.com/watch?v=4AwV9EZAouU",
+      "https://www.youtube.com/watch?v=EH56ljIb3eE",
+      "https://www.youtube.com/watch?v=mgOcc9cfMSA",
+      "https://www.youtube.com/watch?v=drWEEuLc3jg",
+      "https://www.instagram.com/dereklaudesign/",
+      "https://www.instagram.com/ben_marriott_/",
+      "https://www.benmarriott.com"
+    ],
+    "transcript_file": "transcripts/ylXeuDp_8XM.txt"
+  },
+  {
+    "video_id": "Ow_z94c3wKk",
+    "title": "Github #1 Trending Skill's Author Just Fixed Claude's Design Problem",
+    "channel": "AI LABS",
+    "url": "https://www.youtube.com/watch?v=Ow_z94c3wKk",
+    "collections": [
+      "YouTube Design playlist"
+    ],
+    "duration": 755,
+    "upload_date": "20260918",
+    "description": "Claude Code design: free Claude MCP\nGet your Monid key at https://monid.ai?fpr=autometa56 and connect your AI agent to 1,900+ tools with one API key.\n\nClaude Code design still looks generated, even with Claude skills. Inspo is a free Claude design MCP that gives Claude Code real websites to study instead of instructions, so your Claude design finally looks like a designer made it.\n\nCommunity with All Resources: https://ailabspro.io/?v=Ow_z94c3wKk\nThe Roundup, our daily newsletter covering the AI stories that matter. Join now: https://www.theroundup.so/\nInspo: https://github.com/Nutlope/inspo\nUI Skills: https://www.ui-skills.com/skills\n\nWhy AI-built sites look generic\n\n- Models lean on the patterns they saw most during training, so Claude Code design falls back to the same safe layouts on every build\n- Purple and blue on white, warm orange and cream: each model has a look, and once you have seen it across a few sites you recognise it instantly\n- Most fixes are written rules, so Claude Code used to web design pages from markdown descriptions alone, never from a finished page it could actually look at\n\nClaude design, Claude Code, and where references fit\n\n- Claude code skill design files like Hallmark already give the model direction and check the page against the patterns models fall into\n- We use those skills too, and the ones in our workflows ship inside our AI Labs Pro design system\n- But a design skill Claude Code loads is still text, so it cannot show how the whole page looks when every component sits together\n- Inspo closes that gap by handing the agent real sites, which is why Claude Code for website design stops guessing at style\n\nWhat Inspo gives your agent\n\n- A free MCP server from the author of Hallmark, no account and no API key needed\n- 832 sites and 2,320 captured pages, curated by hand: landing pages, pricing pages, about pages and more\n- Desktop and mobile captures of every site, so website design with Claude Code holds up on small screens\n- 68 reference components like navigation menus and pricing sections, with the code available\n- A design.md for every site with the exact colour values, fonts, text sizes and spacing\n\nHow it works under the hood\n\n- The agent sends your brief through the recommend tool, and Inspo finds the layout that repeats across the closest matches\n- It returns up to five examples using that layout, matching components, a suggested colour palette and up to three screenshots\n- Filters for industry, page layout, and light or dark theme narrow a Claude Code website design request down to references that actually fit\n- The agent studies only a few in detail, because every extra search eats context\n- 15 tools show up after install, and it runs in user scope so it is available in every folder\n\nThe workflow we ran\n\n- We prompted a fashion landing page and asked for style options before any building started\n- The agent called Inspo on its own, expanded the prompt with style keywords, and studied around 24 sites\n- It came back with three design directions, and we picked one before it wrote the page\n- The result borrowed the hero from one site, the buttons from another and the product layout from a third, without copying any of them\n- We checked every referenced site by link to confirm it was inspiration, not a clone\n- Claude Code mobile app design is a different job, but the mobile captures meant the page still worked on a phone\n- For motion we used the UI Skills MCP, which loaded Emil Kowalski's animation skill and Meng To's scroll animation skill\n\nWhere it misses\n\n- Twice it returned references from unrelated industries: a coffee subscription brief came back with health and business sites\n- Selecting the food and beverage filter fixed it and returned coffee sites\n- Some screenshots have cookie or privacy popups covering part of the design, and the agent fills that section from its own guess\n- Ask for design directions first so you can catch the drift and reprompt before the whole page is built\n\nWho this is for\n\n- Anyone vibe coding a site who wants it to stop looking like every other AI page\n- Treat this as a Claude Code tutorial for design rather than an AI automation video, though the same MCP setup applies if you already run AI automation workflows with Claude AI\n- Claude skills and Claude design references work better together than either does alone\n\n00:00 Intro\n00:47 Why AI designs look generic\n03:06 What Inspo is\n04:39 How it works\n06:05 Sponsor\n07:02 Installing Inspo\n08:00 Demo build\n10:17 Adding animations\n11:08 Where it falls short\n\nHashtags:\n#Claude #ClaudeCode #ClaudeDesign #aiAutomation #ClaudeAI #vibeCoding #ClaudeSkills #ClaudeCodeTutorial",
+    "caption_status": "retrieved",
+    "links": [
+      "https://monid.ai?fpr=autometa56",
+      "https://ailabspro.io/?v=Ow_z94c3wKk",
+      "https://www.theroundup.so/",
+      "https://github.com/Nutlope/inspo",
+      "https://www.ui-skills.com/skills"
+    ],
+    "transcript_file": "transcripts/Ow_z94c3wKk.txt"
+  },
+  {
+    "video_id": "OcaVazuIbl4",
+    "title": "5 Skills I Use to Design Beautiful Websites With Codex",
+    "channel": "WPDev",
+    "url": "https://www.youtube.com/watch?v=OcaVazuIbl4",
+    "collections": [
+      "YouTube Design playlist"
+    ],
+    "duration": 490,
+    "upload_date": "20260917",
+    "description": "\u2b50 Giveaway: Our 100% FREE plugin makes any site 3X faster - https://airlift.net/?utm_source=youtube&utm_medium=social\n\nIn this video, I show you the five Codex skills I use to turn a generic AI-generated website into a polished, responsive, and fully editable WordPress website.\n\nYou\u2019ll see how I use Frontend Design, Impeccable, UI/UX Pro Max, Web Design Guidelines, and my custom WordPress Web Designer skill\u2014one at a time\u2014to improve the design, accessibility, animations, and Gutenberg editing.\n\nAssets: https://drive.google.com/drive/folders/1rfPl3s8-c1o7YXl22lY64DhUfd5hu7be?usp=sharing\n\nFrontend Design:\nhttps://github.com/anthropics/skills/tree/main/skills/frontend-design\n\nImpeccable:\nhttps://github.com/pbakaus/impeccable\n\nUI/UX Pro Max:\nhttps://github.com/nextlevelbuilder/ui-ux-pro-max-skill\n\nWeb Design Guidelines:\nhttps://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines\n\n00:00 Before and After\n01:28 Skill 1: Frontend Design\n02:47 Skill 2: Impeccable\n03:46 Skill 3: UI/UX Pro Max\n04:46 Skill 4: Web Design Guidelines\n05:38 Skill 5: WordPress Web Designer\n\n#Codex #WordPress #WebDesign #AICoding #AIWebDesign",
+    "caption_status": "retrieved",
+    "links": [
+      "https://airlift.net/?utm_source=youtube&utm_medium=social",
+      "https://drive.google.com/drive/folders/1rfPl3s8-c1o7YXl22lY64DhUfd5hu7be?usp=sharing",
+      "https://github.com/anthropics/skills/tree/main/skills/frontend-design",
+      "https://github.com/pbakaus/impeccable",
+      "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines"
+    ],
+    "transcript_file": "transcripts/OcaVazuIbl4.txt"
+  },
+  {
+    "video_id": "zg-vMVGQAQw",
+    "title": "Claude Code + Seedance 2.5 = Cinematic Websites",
+    "channel": "Kyle Skelly",
+    "url": "https://www.youtube.com/watch?v=zg-vMVGQAQw",
+    "collections": [
+      "YouTube Design playlist"
+    ],
+    "duration": 631,
+    "upload_date": "20260820",
+    "description": "Try Seedance 2.5 1080p now - https://higgsfield.ai/s/seedance-2-5-kyleslyf-wfteLM\nLearn how to create stunning, professional-looking websites using Claude Code and generate AI assets.\n\nLearn the full AI workflow and unlock all templates - https://futuredesigner.io/\n\nFollow me on: https://x.com/KyleSkelly\nAll my links here: https://kyleskelly.com\n\nIn this full walkthrough, I\u2019ll show you how I designed a beautiful animated cinematic landing page using modern AI workflows and clean design practices.\n\nWhether you're a designer, developer, or indie creator, this tutorial will help you create visually impressive sites faster than ever before \u2014 with no code required.\n\nWhat you'll learn:\n\u2013 Design process in Figma\n\u2013 The different ways to get a design into Claude\n\u2013 How to fine-tune your design in claude\n\u2013 Bring it to life using AI assets \n\n#Claude #ClaudeCode #Fable #Opus #AITutorial #WebDesign #ChatGPTDesign #AIDesignWorkflow #LandingPageDesign #UIDesign #NoCodeDesign #ModernWebDesign #Figma #designwithai #higgsfield #higgsfieldAI",
+    "caption_status": "retrieved",
+    "links": [
+      "https://higgsfield.ai/s/seedance-2-5-kyleslyf-wfteLM",
+      "https://futuredesigner.io/",
+      "https://x.com/KyleSkelly",
+      "https://kyleskelly.com"
+    ],
+    "transcript_file": "transcripts/zg-vMVGQAQw.txt"
+  },
+  {
+    "video_id": "mav15aW9lLM",
+    "title": "Why Your Enterprise Tech Stack Isn\u2019t Ready for AI Agents \u2014 Christopher Lovejoy & Saul Howard",
+    "channel": "AI Engineer",
+    "url": "https://www.youtube.com/watch?v=mav15aW9lLM",
+    "collections": [
+      "Liked videos",
+      "YouTube Design playlist"
+    ],
+    "duration": 1155,
+    "upload_date": "20260819",
+    "description": "The proof of concept works. It hits the accuracy targets, it is fast, it is cheap, and the room is happy. Then someone from compliance raises a hand and asks to see the audit trail, and the whole thing stops. Christopher Lovejoy and Saul Howard have watched that meeting happen repeatedly, and their point is that an audit trail is not a developer log. Under the frameworks enterprises actually answer to, it is a complete record of every action an agent took, every place it touched data, and the authorization behind each one, durable enough to stand up as a chain of evidence if the decision were ever examined in court.\n\nTheir answer is to take the constraints seriously first and rebuild toward the accuracy afterwards, rather than bolting requirements onto a demo. An immutable append only event log makes auditability fall out of the storage model instead of being reconstructed later, at the cost of harder reads. Patient data lives in schema driven object storage alongside that log rather than inside it, so the events hold only references, which lets engineers debug what an agent did without being exposed to the health data itself, and gives a natural place to enforce zero trust and constrain prompt injection. Escalation works because humans and models are both treated as agents, so any action either can take, the other can take too. Evaluation then emerges from those three primitives rather than being attached to the side, including on production data that never leaves the customer's environment.\n\nSpeaker info:\n- https://x.com/ChrisLovejoy_\n- https://www.chrislovejoy.me\n- https://x.com/saulhoward\n- https://linkedin.com/in/saulhoward\n\nTimestamps:\n0:00 - Why healthcare is hard, and what transfers to other regulated work\n1:57 - The enterprise proof of concept\n2:49 - What the buildout actually connects to\n3:39 - Everyone assumes the hard part is done\n4:28 - The questions that arrive the next day\n5:19 - An audit trail is not a developer log\n7:03 - The immutable event log, and its tradeoff\n8:46 - What shape healthcare data actually has\n10:28 - Object storage beside the log, not inside it\n11:20 - Debugging an agent without seeing the data\n12:15 - Zero trust and the lethal trifecta\n13:07 - Escalation when you cannot predict it\n13:58 - Treating humans and models as the same kind of agent\n14:49 - Why evals are hard here\n15:39 - Evaluation as a byproduct of the primitives\n17:20 - Architecture as choosing what stays simple\n18:08 - Where it goes wrong, and where it goes right\n\n---\n\nWatch along with the corrected transcript, summary, timestamps and resources on this talk's official AIE page:\nhttps://ai.engineer/talks/mav15aW9lLM-why-your-enterprise-tech-stack-isn-t-ready-for-ai-agents-and-what-to-build-instead\n\nJoin our upcoming AI Engineer conferences (see https://ai.engineer landing page):\n\n- AIEi Shanghai, November 5\u20136 \u2014 the first for meeting top Chinese labs and engineers\n- AIE CODE in SF, November 10\u201312 \u2014 the top AI Coding conference returns\n- AIEi Sydney, December 7\u20138 \u2014 the first AIEi run alongside NeurIPS 2026 in Sydney\n\n---",
+    "caption_status": "retrieved",
+    "links": [
+      "https://x.com/ChrisLovejoy_",
+      "https://www.chrislovejoy.me",
+      "https://x.com/saulhoward",
+      "https://linkedin.com/in/saulhoward",
+      "https://ai.engineer/talks/mav15aW9lLM-why-your-enterprise-tech-stack-isn-t-ready-for-ai-agents-and-what-to-build-instead",
+      "https://ai.engineer"
+    ],
+    "transcript_file": "transcripts/mav15aW9lLM.txt"
+  },
+  {
+    "video_id": "Zt0O2WUDrz4",
+    "title": "This FREE Open-Source Video Agent Is WILD",
+    "channel": "Julian Goldie SEO",
+    "url": "https://www.youtube.com/watch?v=Zt0O2WUDrz4",
+    "collections": [
+      "YouTube Design playlist"
+    ],
+    "duration": 529,
+    "upload_date": "20260819",
+    "description": "Get the Agent OS & OpenMontage Masterclass  \ud83d\udc49 https://www.skool.com/ai-profit-lab-7462/about\n\nWant to make money and save time with AI? Join here: https://www.skool.com/ai-profit-lab-7462/about\n\nOne sentence in, a finished narrated film out \u2014 no slideshow, no editor, no cost. \nOpen Montage turns any AI coding assistant into a full video studio: it researches, \nscripts, generates shots, and cuts the final edit while you stay in control at every \ncreative checkpoint. Runs completely free with zero API keys, or plug in one key for \nstudio-grade results. Full walkthrough of the free path, the one-prompt workflow, the \nimage-only mode, and the three things to set up first.\n\n00:00 Intro \u2013 Free video agent, not a slideshow\n00:30 What It Is \u2013 Open-source agentic video studio\n01:31 How It Works \u2013 Research, script, edit, done\n02:54 Free Path \u2013 Zero keys, real videos\n03:35 One Prompt In \u2013 Full narrated short out\n04:30 Image-Only Mode \u2013 Lighter, honest tradeoff\n06:30 Agent OS Wiring \u2013 Videos that sound like you\n07:20 Start Here \u2013 Three first moves",
+    "caption_status": "retrieved",
+    "links": [
+      "https://www.skool.com/ai-profit-lab-7462/about"
+    ],
+    "transcript_file": "transcripts/Zt0O2WUDrz4.txt"
+  },
+  {
+    "video_id": "G-F5Qvy-7KM",
+    "title": "How I Build Insane Three.js Websites With Claude Opus 5",
+    "channel": "DesignCode",
+    "url": "https://www.youtube.com/watch?v=G-F5Qvy-7KM",
+    "collections": [
+      "YouTube Design playlist"
+    ],
+    "duration": 2411,
+    "upload_date": "20260814",
+    "description": "I have been building more Three.js websites because Claude Code with Opus 5 can now study a live reference, inspect its motion, build locally, and keep testing the result for a long time. Get 20% off Mobbin: https://mobbin.com/designcode\n\nMore resources:\nCollectUI: https://collectui.com/\nKage: https://mengto.github.io/kage/\nKage open-source: https://github.com/MengTo/kage\nTowers open-source: https://github.com/MengTo/towers\nSketchbook open-source: https://github.com/MengTo/sketchbook\nScreen Recording: https://dreamcut.ai\n\nIn this video, I show the complete workflow behind experiments such as Kage, a cinematic night walk through a Kyoto mountain temple.\n\nYou will learn how to:\n\n- organize local projects and quick HTML studies\n- use the browser to research live websites, motion, and scroll behavior\n- give Claude Code a reference URL and one short starting prompt\n- choose a higher effort setting for design-heavy work\n- turn a reference study into a different visual direction\n- add Three.js scenes, camera movement, falling leaves, wisps, and scroll transitions\n- build foreground depth with transparent PNGs and parallax\n- improve stone, wood, grass, and lighting with texture references\n- prototype typography, color, content, and layout choices before committing them\n- save successful effects and workflows as reusable agent skills\n- publish the source on GitHub so other designers can study it\n\nThe starting prompt:\n\n\u201cRecreate this in a single HTML file. Self-verify until it's perfect.\u201d\n\nThat prompt creates the study. Your references, taste, tests, and art direction create the finished work.\n\nChapters:\n00:00 Three.js websites inside the browser\n01:59 Why Claude Code desktop matters\n03:47 Set up the local desktop workflow\n06:04 Organize projects and HTML experiments\n08:15 Give the agent a browser and references\n10:07 Use GitHub for history and open source\n11:59 Find inspiration with video and MCP\n14:54 Start the reference-first build\n16:01 Copy the URL and use one short prompt\n17:15 Choose the automatic permission mode\n17:53 Why Opus 5 needs extra effort\n19:27 Let the agent inspect motion and scroll\n21:49 Turn the reference into Kage\n24:01 Add Three.js, orbit, leaves, and scene changes\n26:37 Build depth with transparent layers and parallax\n30:13 Save repeatable visual decisions as skills\n35:39 Prototype typography, color, and layout options\n39:05 Make it yours and share the source\n\nCanvas UI: https://canvasui.dev/\nAgent Skills Directory: https://www.skills.sh/",
+    "caption_status": "retrieved",
+    "links": [
+      "https://mobbin.com/designcode",
+      "https://collectui.com/",
+      "https://mengto.github.io/kage/",
+      "https://github.com/MengTo/kage",
+      "https://github.com/MengTo/towers",
+      "https://github.com/MengTo/sketchbook",
+      "https://dreamcut.ai",
+      "https://canvasui.dev/",
+      "https://www.skills.sh/"
+    ],
+    "transcript_file": "transcripts/G-F5Qvy-7KM.txt"
+  },
+  {
+    "video_id": "gt8k4bA01Mo",
+    "title": "Claude + Seedance 2.5 Builds $10,000 Websites in Minutes",
+    "channel": "Zubair Trabzada | AI Workshop",
+    "url": "https://www.youtube.com/watch?v=gt8k4bA01Mo",
+    "collections": [
+      "YouTube Design playlist"
+    ],
+    "duration": 890,
+    "upload_date": "20260814",
+    "description": "Higgsfield MCP \ud83d\udc49 https://higgsfield.ai/s/unlimited-seedance-2-5-yt-10-aug-ai-gptworkshop-OcvIXG\n\nGet Your Own JARVIS AI Assistant  \ud83d\udc49 https://skool.com/aiworkshop\n\nFree Website prompt pack (FREE Skool Community) \ud83d\udc49 https://www.skool.com/aiworkshop-lite\n\n\ud83d\udd0c Must Have Claude MCP \ud83d\udc49 https://bit.ly/4cNWpAo\n\nClaude Code + Seedance 2.5 can completely change what an AI-built website looks like. In this video, I show you how to combine Claude Code, Seedance 2.5, and Higgsfield MCP to build a cinematic 3D website from a single prompt.\n\nWe start by looking at high-end award-winning website designs, break down what makes them work, and then use AI to recreate that level of design without spending hours manually coding animations and visual effects.\n\nYou\u2019ll see the entire process\u2014from setting up Claude Code and connecting Higgsfield MCP to running the final prompt and previewing the finished AI-generated website.\n\nIf you want to build better websites with AI, create AI-powered apps, or learn how tools like Claude Code can turn ideas into working products, this tutorial walks you through the full process.\n\nTimestamps:\n\n00:00 Mind-Blowing 3D Website Demos\n00:37 Can One Prompt Really Build This?\n01:08 Finding Award-Winning Website Inspiration\n01:43 Jarvis Roasts the Landing Page\n02:50 CTA Rules That Actually Convert\n03:52 Claude Code Setup\n04:24 Why Seedance 2.5 Changes the Design\n07:25 Connect Higgsfield MCP to Claude Code\n08:55 Get the Free Prompt Pack\n09:56 Run the Full Website Prompt\n11:54 AI Builds the Website\n13:29 Final Results + Free Resources\n\n#ClaudeCode #Seedance2.5 #AIWebsite #WebDesign  #ClaudeAI",
+    "caption_status": "retrieved",
+    "links": [
+      "https://higgsfield.ai/s/unlimited-seedance-2-5-yt-10-aug-ai-gptworkshop-OcvIXG",
+      "https://skool.com/aiworkshop",
+      "https://www.skool.com/aiworkshop-lite",
+      "https://bit.ly/4cNWpAo"
+    ],
+    "transcript_file": "transcripts/gt8k4bA01Mo.txt"
+  },
+  {
+    "video_id": "IR1tzLU-r_4",
+    "title": "Fable 5 for 3D Web Design is Next Level!!! (Interactive, Animated!)",
+    "channel": "Viktor Oddy",
+    "url": "https://www.youtube.com/watch?v=IR1tzLU-r_4",
+    "collections": [
+      "Liked videos",
+      "YouTube Design playlist"
+    ],
+    "duration": 3596,
+    "upload_date": "20260806",
+    "description": "Prompt from the thumbnail: https://motionsites.ai/?prompt=robot-battle-arena\n\nCopy design from any website in one click: https://getdesign.ai/\nAccess exclusive tutorial and course: http://designrocket.io \n\u2764\ufe0f\u200d\ud83d\udd25 Access 500+ prompts for premium websites in one click: https://motionsites.ai/\n\nTwitter -  https://x.com/viktoroddy\nThreads - https://www.threads.com/@viktoroddy\nTelegram- https://t.me/motionsites",
+    "caption_status": "retrieved",
+    "links": [
+      "https://motionsites.ai/?prompt=robot-battle-arena",
+      "https://getdesign.ai/",
+      "http://designrocket.io",
+      "https://motionsites.ai/",
+      "https://x.com/viktoroddy",
+      "https://www.threads.com/@viktoroddy",
+      "https://t.me/motionsites"
+    ],
+    "transcript_file": "transcripts/IR1tzLU-r_4.txt"
+  }
+]

@@ -1,0 +1,1183 @@
+00:00 I'm going to show you exactly how to
+00:01 build beautiful website designs and
+00:03 motion graphics with Clo Design 2.0. And
+00:06 after hundreds of hours building with
+00:09 Clo Design, I'm going to show you 15 Clo
+00:11 hacks that will save you hours and turn
+00:14 Clo into a design [music] genius.
+00:16 Starting from simple and building to
+00:18 advanced, and we'll include stuff I
+00:19 haven't seen [music] anywhere else. So,
+00:21 if you haven't already, grab that
+00:23 beautiful coffee and let's dive straight
+00:25 in. So, let's begin with the very first
+00:26 Clo Design hack. Now, Clo Design itself
+00:29 has genuinely got brand new
+00:31 capabilities. With over 5.5, it can
+00:33 design incredible things like this. You
+00:35 can do so many different kinds of art
+00:37 style. And yet, most people's look like
+00:39 slop. You can do these kinds of things
+00:41 in one shot. And by the end of the
+00:43 video, you're going to be able to use
+00:44 and build beautiful motion graphic
+00:46 animations, everything that you could
+00:47 possibly imagine, like this. Beginning
+00:49 though, of course, with the first thing
+00:52 we're going to cover, which is going to
+00:53 be the workflow. And I've got so many
+00:54 hacks, guys. I hope you're buckled in
+00:56 and ready. Now, level one is motion
+00:58 graphics. And I'm also going to include
+01:00 down below for you guys the full Clo
+01:01 Design uh prompting system. So,
+01:03 everything we talk about in this video,
+01:05 guys, is going to be available for a
+01:06 prompt that you can literally come down,
+01:08 grab whenever you want to, and
+01:10 essentially replicate some of the stuff
+01:11 that we're going to talk about in this
+01:13 video. So, what do I mean when I say Clo
+01:16 motion design? Well, a lot of it is
+01:17 similar to stuff that you've seen. So,
+01:18 if we just come over here to the
+01:19 generative operating system, let me show
+01:21 you the kind of things that you can do
+01:22 with motion design. Now, the question
+01:24 Look, good motion design is one thing,
+01:26 but the question is, how do I actually
+01:27 go and build them? Everything that
+01:30 you're seeing on screen right now is
+01:31 something that I created with motion
+01:33 design. How do you physically do that?
+01:35 Well, using Clo without motion design is
+01:37 like having a Ferrari stuck in first
+01:39 gear. So, the first thing that we're
+01:40 going to do is give Clo a reference and
+01:42 a plan. We do this because you
+01:44 essentially want to explain what you
+01:45 want those motion graphics to look like.
+01:47 You hand it a reference, you explain
+01:49 what you want that thing to do, and then
+01:51 essentially, you just direct it for
+01:53 whatever the thing is that you want. And
+01:55 the system to do this is give it a
+01:56 reference clip that you like, something
+01:58 you find interesting, provide it with
+01:59 your brand, your different logos, your
+02:01 colors, and then sort of briefly explain
+02:02 it. So, you can do is literally copy
+02:04 this prompt by coming down to section
+02:05 one, copy this right here, and then
+02:07 you're ready to go. For example, this
+02:08 thing here that I built with Glido, all
+02:10 I did is gave it my own website. So, I
+02:12 just came down and I said glido.com, I
+02:13 pretty much just gave it this website
+02:15 and said, "I want you to build me some
+02:16 beautiful birds with a glowing logo."
+02:18 And it generated this asset entirely.
+02:20 And you can see here, these are all the
+02:22 other kinds of motion graphics that
+02:23 people have generated using this entire
+02:25 system. People have essentially gone
+02:27 ahead and created horses, they've
+02:28 animated loads of different things.
+02:30 Which brings us on to level two. Level
+02:32 two essentially is the ability to get
+02:34 graphics to loop for you. So, the idea
+02:35 here is that we have one idea and one
+02:37 looping graphic. So, instead of giving
+02:39 presentations, we can actually create
+02:40 these beautiful animations that have the
+02:42 same start frame and end frame. Um it's
+02:46 basically, you know, if you think about
+02:47 why we do this, a a still slide itself
+02:49 is quite static and not interesting. And
+02:51 what is a good example of this? This
+02:52 very thing that I'm showing you right
+02:54 now. So, essentially, it can make any
+02:56 presentation doing significantly more
+02:58 engaging. And all you're going to do to
+02:59 essentially go ahead and build this,
+03:01 guys, is very simple. Essentially, you
+03:03 just explain what you want the thing to
+03:04 explain. Um ask for three different
+03:07 style variations, and then essentially,
+03:09 you're going to make sure that it
+03:10 finishes on a loop. And for example, if
+03:12 you're doing this with Instagram Reels,
+03:14 which is something that I did, when I
+03:15 get it to go ahead and create for me
+03:16 different graphics, I always ask it to
+03:18 generate three different styles so you
+03:19 can actually have a look through, find
+03:21 out the ones you like the best, and then
+03:23 select it. And I have gotten tens and
+03:25 tens and tens of thousands of views
+03:27 using this exact strategy. And even
+03:28 things like YouTube videos, it is pretty
+03:30 handy that you can do that. Again, I'll
+03:31 put the prompt below link so you can
+03:32 just go ahead and copy that. Now, hack
+03:34 number three is how you can make any of
+03:36 your designs feel a lot more expensive.
+03:38 So, the idea is we're going to give
+03:40 small touches, hover lifts, soft
+03:42 presses, counter numbers. How can you
+03:44 actually make the vibe and feel of any
+03:46 design with cool design just feel that
+03:48 little bit extra, a little bit premium.
+03:50 A good example of that is this exact
+03:52 thing that I built here for my startup.
+03:54 Now, check this out. If I run you
+03:55 through this, this entire thing I pretty
+03:57 much just prompted with Claude design
+03:59 using Opus 5.5. If you look at things
+04:01 like this, you look at the hover
+04:03 animation, you can see this for example
+04:05 was built with this. All this sort of
+04:06 stuff here, so part of the velocity here
+04:08 where it goes through and checks the
+04:09 apps. Every one of these animations that
+04:11 you see this rolling animation and text,
+04:14 that looks super premium. Now, Claude
+04:15 design wouldn't do that by itself for
+04:17 example, right? So, the question is how
+04:19 do you go ahead and do that? Well, you
+04:21 can do things like this. So, this is an
+04:22 example. I'm having the birds go to the
+04:24 animation, come down, and things are
+04:26 appearing. One of the sort of resources
+04:27 you can use is something called Lottie
+04:29 files. And what's cool about this is
+04:30 these are graphics that used to be
+04:32 included in websites, but actually here
+04:35 you can just go ahead and integrate them
+04:36 anywhere you want to. Say you like this
+04:37 cash imagine, right? Say you like this.
+04:39 Whatever the thing is, you can go ahead
+04:41 and save them. Does success take a look
+04:43 familiar? Brilliant. All you do is find
+04:45 the right one that you like.
+04:47 You can literally come down and copy it,
+04:48 even copy the URL, and share that. And
+04:51 they have loads of free resources on
+04:52 here, too. Other good options are
+04:53 transitions.dev that show you some
+04:55 really cool crisp transitions. If you
+04:56 want to go and grab that, you also have
+04:58 this again. All these websites will be
+05:00 down below for you in the description.
+05:01 You have 60framespersecond.design, which
+05:03 is great so you can see all these
+05:04 different kind of graphics and motions
+05:06 and how that all moves across. You've
+05:07 got Kinetic that essentially covers
+05:09 motion and how different things move.
+05:10 There are so many different things. Even
+05:12 have motion primitives. It's a really
+05:14 crisp, uh, nice set of designs that you
+05:16 can go ahead and steal here. Now, hack
+05:17 four is how you can actually take any
+05:20 one of your businesses and create an
+05:21 incredible brand guideline for it.
+05:24 Because without a proper brand
+05:25 guideline, it's tough to get any kind of
+05:27 consistency. So, what we're going to do
+05:28 here is we're going to have one file
+05:29 that holds all of your colors, your
+05:31 types, your rules that you can hand to
+05:32 Claude anywhere. And this basically
+05:34 means Claude will remember exactly how
+05:36 you want things. And all you're going to
+05:37 do is essentially just go ahead and
+05:38 develop that. Now, thinking and knowing
+05:40 that you need a brand is one thing, but
+05:42 the question is well, how do I actually
+05:44 go ahead and do that? Well, we can build
+05:46 together something called a brand book
+05:48 using some pretty incredible resources
+05:50 that are completely free. So,
+05:51 effectively what we're going to do is
+05:52 find inspiration, we're going to turn
+05:53 them into a file, and then essentially
+05:55 we're just going to share that with
+05:56 Claude or whatever service we're using.
+05:58 And I've got again a um prompt that you
+05:59 can go ahead and copy and share that
+06:01 with Claude and it'll do it. And again,
+06:02 you can go ahead and literally get so
+06:04 many different things. So, some of the
+06:06 places that I highly recommend that you
+06:07 go and check out when building out your
+06:08 brand. We start by finding existing
+06:10 brilliant brand guidelines. So, you can
+06:12 go ahead and find some of the best
+06:13 brands online and actually see what
+06:15 they're doing to model it. So, this is
+06:16 for example all the brand guidelines for
+06:18 Spotify. What I could do is actually
+06:19 copy this, head over to Claude, and I
+06:21 could say, "I really love the way that
+06:23 Spotify have laid out that brand
+06:24 guidelines. I would like you to help me
+06:26 to develop my own brand guidelines using
+06:28 this exact structure, but make
+06:30 everything completely unique." So, I
+06:32 just finished with glad of that, come
+06:33 down, and I give that as a sort of like
+06:35 a reference file, right? And then it can
+06:37 go ahead and use the documentation for
+06:39 Spotify. Or maybe you prefer Adobe. You
+06:41 can do the exact same thing. As you see,
+06:43 they have a lot more kind of taxonomies,
+06:45 and the brand purpose, vision, that kind
+06:47 of thing. Then you may want to go ahead
+06:48 and build a beautiful deck design with
+06:49 Claude. To do that, what you can do is
+06:51 this website here, which is
+06:51 deck.gallery, and you can see all these
+06:53 beautiful decks that exist to get
+06:55 inspiration. And inspiration is really
+06:56 important when building things. So, you
+06:58 can come through here, find ones you
+06:59 think great. You've got Instacart, some
+07:01 of the best fastest growing brands
+07:03 essentially on the planet. And it also
+07:05 includes overviews of slides. So,
+07:07 eventually any kind of slide that you
+07:09 want to go and find, maybe you like the
+07:10 look of this one. Again, there's like
+07:12 paid options, there's free options. You
+07:13 can play around with it. Next thing is
+07:15 to lock down your logo, because a
+07:16 website without a logo isn't a website
+07:18 at all. logosystem.co is really cool.
+07:20 So, you can come down here and
+07:21 essentially browse and find good
+07:23 inspiration. So, what you would often do
+07:25 is just come down and copy the images,
+07:27 come back over to Claude, and
+07:28 essentially you're looking for a bit of
+07:29 a collage. Let's say I like the near
+07:31 right. Let's say we come down and I love
+07:33 the simplicity of Lyft. We'll come and
+07:34 grab that, check that one out. Come over
+07:36 and just drop down a few different logos
+07:38 that you actually like. Once you've
+07:39 gotten a few that you think are decent,
+07:41 because not everybody can articulate
+07:42 what they look like. You can even say
+07:43 call open call one here for example.
+07:45 Maybe like this with the graphic bird.
+07:46 Then you come back over to Claude and
+07:48 you say, I really love these kind of
+07:49 designs inspired by these. Give me nine
+07:51 options of a logo for a speech to text
+07:54 startup that is all about generating
+07:57 beautiful images. Now, the way that I'm
+07:59 actually generating these images inside
+08:00 Claude, and I do this for everything, is
+08:02 using the Higgs field CLI. If you know
+08:04 already, feel free to skip this bit, but
+08:06 if not, essentially what Higgs field
+08:07 lets you do is use the best image
+08:09 generation models, video generation
+08:10 models. It is unbelievably simple. I do
+08:13 all my generation over here. In fact,
+08:15 you can even come over here if you
+08:16 haven't set it up, and I'll put a link
+08:18 down below so you can click and do this.
+08:19 You just click over to MCP, this section
+08:21 right here. You're going to see this.
+08:22 You're just going to click on Claude or
+08:24 ChatGPT, and you just click on connect
+08:26 Higgs field. And then this page will
+08:28 open. You click on continue. Come down
+08:29 to the bottom. Click on add. It'll check
+08:31 the connection. You click on connect.
+08:32 This will then open up for you in a new
+08:34 window, and then you can do anything.
+08:36 And you'll notice like all the
+08:37 presentations graphics I built in this
+08:38 video were using Higgs field
+08:40 essentially. So, it just makes it way
+08:42 easier to go ahead and build things. And
+08:43 then effectively, it'll all be
+08:44 completely connected and you can
+08:46 generate anything. And whilst that's
+08:47 cooking in the background, if you're
+08:48 looking for inspiration for different
+08:49 campaign, you can go to
+08:50 visualjournal.it.
+08:52 This effectively is just a collection of
+08:54 beautiful different designs that you
+08:56 like. So, say for example, I like the
+08:58 look of I don't know, this bottle,
+09:00 right? So, say I like this image. I can
+09:01 just copy this image. Come back over to
+09:03 Claude for example. Drop that in and
+09:04 say, "Hey, I love this. I want to do
+09:06 something similar for Glido. Could you
+09:08 add a Glido logo to one of the bottles
+09:10 using our exact color scheme and just go
+09:13 ahead and use Higgs field for that.
+09:14 Thank you." And then it comes back and
+09:15 it's generated these beautiful images
+09:17 like so. And I think it's great. It's
+09:18 really captured the essence of the
+09:20 examples that we gave it. And using
+09:22 Claude design, you can build beautiful
+09:23 graphics like this. And then likewise,
+09:25 we've gone ahead, it's gone to my
+09:26 website, understood what that's about,
+09:27 and added the logo to these beautiful
+09:29 bottles. Does Glido do bottles? No, it
+09:31 doesn't, but you get the idea. You can
+09:32 effectively build all of this stuff with
+09:34 Claude design. Then for visual
+09:35 identities, you can move over to
+09:37 rebrand.gallery to see all the different
+09:39 kind of brand styles to see all these
+09:41 beautiful different ways that you can do
+09:42 it. And again, this is all stuff that
+09:43 you can feed to Claude to build
+09:45 essentially your own unique brand
+09:46 identity. Now, Claude is incredible at
+09:48 building and generating websites and
+09:50 graphics and images and designs. But
+09:52 sometimes with a brand, we need to get
+09:54 everything. We need to get X posts, we
+09:56 need to get LinkedIn posts, Instagram,
+09:57 and we need the ability to edit them.
+09:59 Which is where the next tool comes
+10:01 involved here. And this is something
+10:02 called Linearity. So, what Linearity
+10:04 will let us do is only create tools with
+10:07 Claude or whatever models we want, but
+10:09 essentially then edit it, share it with
+10:11 our teams, and make it highly
+10:13 configurable. They've got a really cool
+10:15 flashy 3D website so you can prompt and
+10:17 design loads of cool things. Go ahead,
+10:19 describe the thing that you want, tweak
+10:20 it, and then ahead basically go ahead
+10:22 and use that anywhere you want to. So,
+10:24 to begin, you can actually go over to
+10:25 Linearity and create an account. Now,
+10:27 once you land inside Linearity, come
+10:29 over first of all to the side on the
+10:31 left and click on brands. Here for
+10:33 example, you can actually go ahead and
+10:35 create your own brand. For example, if I
+10:37 click on this and click on new brand,
+10:39 it's actually pretty impressive how it
+10:40 does this. So, I can enter in a website
+10:41 brand name. So, let's go ahead and enter
+10:43 glido.com as if for instance. Once
+10:45 you've done that, you can actually view
+10:46 the brand. Now, I'm already set up for
+10:48 this, but again, it could be anything
+10:49 that you want. So, let's say for
+10:50 example, monzo.com, whatever the thing
+10:53 is. I literally come down here and I
+10:55 click on import, and essentially I can
+10:57 do use this set up pro brand feature. I
+11:00 can upload my own design books if I want
+11:02 to. Now, the idea here is it goes ahead
+11:04 and imports all the assets, all the
+11:06 color scheme, the typography, everything
+11:08 from that brand and has it in one design
+11:11 system that we can basically use
+11:13 whenever we want to. And to show what
+11:14 that looks like in reality, if I come
+11:15 over to Glido for example, you can see
+11:17 it's captured the logo, it's got
+11:18 typography, colors, all this kind of
+11:20 stuff. And essentially, it's kind of if
+11:21 you like the uh magnum opus of the Glido
+11:24 brand. So, I can do this with whatever I
+11:26 want to. But what we want to do is to
+11:28 actually create stuff. So, if you come
+11:29 down and and click on create, and then
+11:31 click on generate design. You're going
+11:33 to land on a page like this with some
+11:34 nice curly arrows. So, let's go ahead
+11:36 and ask it to build something using this
+11:38 brand system. So,
+11:40 I would like you to go ahead and create
+11:41 for me a
+11:43 Instagram post announcing that Glido is
+11:46 now live on Windows. Give me three
+11:50 different ideas or designs based on my
+11:52 design palette. And then right here, we
+11:54 can select the individual brand that
+11:55 we're using, which of course is Glido,
+11:57 and then just go ahead and send that
+11:58 off. And just like that, you'll almost
+12:00 see this thing appearing now in the
+12:01 background. Now, the way that I would
+12:03 think about linearity as a platform
+12:05 using Claude here is I find this a
+12:07 combination of Claude and Canva having a
+12:11 baby in a way because it looks very
+12:13 similar to Canva in the sense that you
+12:15 get this huge canvas style where I can
+12:18 double click in and see things, move
+12:19 things around, and edit them once
+12:21 they're there. Now, we have to clarify
+12:22 what format we want. Now, this is asking
+12:24 the questions, so we're going to go with
+12:25 the classic standard one by one. Come
+12:27 down and click on submit. Obviously, you
+12:29 can if you want to just go and find the
+12:30 exact dimensions that you need, the
+12:32 exact proportions you need for whatever
+12:33 the thing is that you're actually
+12:34 building. And as you can see, guys, we
+12:36 now have these images that have been
+12:37 dropped in that we can use for
+12:38 Instagram. Now, three different designs
+12:40 and style ideas, but what's really cool
+12:42 here is we can actually come down and
+12:44 edit it. So, for example, we think,
+12:45 "Well, this is great, but what if we
+12:47 want to make that slightly larger?"
+12:49 Well, we can do that. We can edit it
+12:50 around and do this. And this is really
+12:52 one of the cool things that we can do
+12:53 here is the editability and the fact
+12:55 that we can make things different. So,
+12:57 we're not just kind of firing it up a
+12:59 pipe, we get to do it. Maybe we want to
+13:01 make this Windows release larger. Okay,
+13:03 cool. And then we want to edit this
+13:04 text, we can come down and do that. We
+13:06 can basically change the fonts to
+13:07 anything we want to. And you know, maybe
+13:09 we want to make this logo a little more
+13:10 prominent, we can bring that over.
+13:11 Essentially, it's editable in any way
+13:13 that you want to. And if you've ever
+13:14 used something like I would say
+13:17 Photoshop or any of these kind like
+13:19 Figma, a lot of this will be really
+13:20 familiar for you. But essentially, you
+13:22 can build these designer and then just
+13:24 make tweaks very easily. And all we can
+13:25 do when we have the designs we like is
+13:28 come over and click share down the right
+13:29 hand side. Share it with teams, download
+13:31 them, do whatever we like. And then on
+13:33 the left hand side, you can click
+13:34 templates if you want inspiration to
+13:36 have a look at some pre-existing things.
+13:37 You can also go on and add elements.
+13:39 Again, it's got that kind of Canva kind
+13:41 of style where you can bring things into
+13:43 it. You can text and even upload images
+13:45 to effectively be able to design
+13:46 yourself whilst also using AI. But then
+13:48 the cool thing is if you actually come
+13:50 back, you can come down here on the
+13:51 right hand side and click on connect to
+13:53 and you can connect this to Claude via
+13:55 the MCP by clicking on say Claude
+13:57 desktop. You come down and then click on
+13:59 continue and after it gives you all the
+14:01 instructions you need to follow. You can
+14:02 copy this, follow the instructions and
+14:04 then you'll actually be able to connect
+14:05 to your entire brand system. The cool
+14:07 point being with this guys is that it
+14:08 has everything for your team, whatever
+14:10 it is that you're trying to build, any
+14:11 different kind of design systems, any
+14:13 kind of projects or different um
+14:15 formats, different sizes, you can go
+14:16 ahead and build in one design system.
+14:18 And then on the left hand side, if you
+14:19 come and click on brands for example,
+14:21 you can see now I've got the Monzo thing
+14:23 here. I can even check out the Monzo
+14:25 assets and essentially these are all the
+14:27 assets that it's extracted from it.
+14:28 Again, I can come down and check out
+14:29 Glido and see the different assets that
+14:31 it has for the brand. Now, bear in mind,
+14:33 I didn't actually go and add these. It
+14:34 just went ahead and extracted them
+14:35 itself. And now what it will sit there
+14:37 so I've got all this beautiful imagery.
+14:38 I can edit to it, I can create to it and
+14:40 do anything that I like. Now, this takes
+14:42 us nicely onto level six. Now, the
+14:43 fastest way that you can actually go
+14:45 ahead and level up the quality of your
+14:47 designs with Claude code and Claude
+14:49 design is to use fonts and icons. Now,
+14:52 you'll know that you can easily spot a
+14:55 bad sloppy AI design based on the fonts
+14:57 that it's used. It's got a very kind of
+14:59 look and feel. So, some places you can
+15:00 do this if you want to. Obviously, first
+15:02 option is if you want, you can generate
+15:04 these using Higgsfield or any AI image
+15:08 video generator. Obviously, I use
+15:09 Higgsfield for this sort of stuff. Now,
+15:10 look how gorgeous this is. This is what
+15:13 has been generated by Higgsfield. So,
+15:15 this is a unique way of generating
+15:18 different images which is gorgeous. Look
+15:19 at this. We've got down here. You've got
+15:20 Auto Hue Counter. This if you want to
+15:22 invent your own typeface, and you can
+15:24 completely do that. Now, for the text on
+15:26 your website, you can go ahead and use
+15:27 things like Typewolf. This will show you
+15:29 lots of different
+15:31 fonts that are crushing it right now,
+15:32 and you can pick ones that you like. In
+15:34 addition to that, you can also go ahead
+15:35 and check out fonts in use.com. I really
+15:37 like this website because, let's say
+15:39 that you love Halo, because every sane
+15:41 person loves Halo. And I love the way
+15:43 that they've integrated that font. I
+15:44 have a specific project that would look
+15:46 great for that. You can go ahead and do
+15:48 it. Now, let's say, for example, you
+15:49 like this one. What you can do is come
+15:50 over, and you can literally copy this
+15:52 image like so. Then, simply come over to
+15:54 Claude and say, "Hey there, I want to
+15:55 build a landing page. Could you please
+15:57 do so with text from this image? I'm
+16:00 really inspired by it." Find for me the
+16:02 closest available free license to use
+16:04 this exact font. And then, you can come
+16:06 down, guys, paste them a link, or paste
+16:07 them an image, and then you can actually
+16:09 go ahead and use that. Obviously, you
+16:10 just have to check the licensing for all
+16:12 the different fonts. What I often do is
+16:14 get Claude to generate for me, you know,
+16:15 six to nine different versions of fonts
+16:17 that I might like. Another good one here
+16:19 is WhatTheFont, which is a pretty
+16:20 helpful website. You also have Font
+16:22 Share, which is loads of gorgeous fonts.
+16:24 You can literally go through and find
+16:25 one that you like. And if you're ever
+16:26 not sure, you can pretty much come here
+16:28 and screenshot this and say, "Hey there,
+16:29 Claude, I really like this. Could you
+16:31 just tell me what font this is?" And
+16:32 build mine in a similar way. Then,
+16:34 another great way to level up the design
+16:35 on your website is to use icons. I
+16:37 personally like using Flat Icon. You can
+16:39 get loads in different styles. So,
+16:41 instead of saying something like, "Hey,
+16:43 there are three things you can do," or
+16:44 "Hey, this is as popular as Lord of the
+16:46 Rings," or "This will save you 3 hours,"
+16:48 you can just use beautiful graphics and
+16:49 icons, and you can download these.
+16:51 Another option is something called
+16:53 Icons8. They show you illustr-
+16:54 illustrations, icons. And I actually
+16:56 used this in my first tech startup on
+16:58 the website to help illustrate um
+17:01 basically the idea, and I even built
+17:02 these into the app, which is great. So,
+17:04 you can come down and search for
+17:05 different things. Let's say I'm looking
+17:06 for popcorn. You can find visual styles
+17:08 that pop with you. And then, basically,
+17:10 once you get a subscription to these
+17:11 platforms, you can go ahead and download
+17:13 them. And I think some of them let you
+17:14 do it uh for free if you give them
+17:16 attributions as well. Level nine is all
+17:18 about getting excellent
+17:19 inspiration-filled designs because a
+17:21 strength of a design is largely
+17:23 determined by what we're actually
+17:24 looking at with this. So, what's the
+17:26 idea here is that we can actually go
+17:28 ahead and find different aspects and
+17:30 different sort of inspirations to go
+17:32 ahead and build websites, assets,
+17:34 graphics, anything that you like.
+17:35 Navbar.gallery is a great place to,
+17:37 believe it or not, find out the best
+17:39 navigation bars on the planet. So, if
+17:41 you seriously want to look at the
+17:42 navigation bar and the navigation system
+17:44 you have, you can check out this
+17:45 website. Then we have a really cool one
+17:47 which is called footer.design. So, this
+17:48 is going to show you some of the most
+17:50 beautiful footers that exist on
+17:51 websites, which I think is really cool
+17:53 and crisp. Now, the idea is you can kind
+17:55 of Frankenstein out and build out your
+17:57 dream footers based on this stuff. So,
+17:59 you can kind of treat it like I showed
+18:00 you here. For example, you kind of think
+18:02 about
+18:03 each one as an individual thing and you
+18:05 snipe and build for that specific
+18:07 section itself. Really helps a lot to do
+18:09 that. We also have CTA.gallery.
+18:11 CTA.gallery basically just shows you a
+18:13 combination of the most gorgeous,
+18:15 potentially high-converting different
+18:17 call to actions that exist. So, if
+18:18 you're thinking, "Damn, I want to get
+18:19 people to sign up, but I don't know what
+18:21 that would look like," you can come here
+18:22 and find different examples of that.
+18:25 Then you've got 404s.design.
+18:27 Now, this is an interesting one because
+18:29 generally speaking in marketing and
+18:30 design, how you do anything is how you
+18:33 do everything. And the reason why brands
+18:35 put such a good emphasis onto 404 pages
+18:39 is largely because if this is the level
+18:41 of detail and attention they're willing
+18:42 to put into a 404 page, how seriously do
+18:45 they take their actual paid product
+18:47 itself? So, you want 404 inspiration,
+18:49 you can find one here for example, and
+18:51 lean on these designs to build your own.
+18:52 Onsection.com is another great example
+18:54 of where you can get some fantastic
+18:56 design inspiration from. Maybe you want
+18:57 to do some better grids, which is a
+18:59 really cool in sort of
+19:01 if you like style right now, which you
+19:02 thankfully is instead of having a big
+19:04 block, you show multiple different
+19:05 assets. This can be great for
+19:07 dashboards, this can be great for
+19:08 websites to show different features.
+19:10 Again, you can come down here, and one
+19:11 that think is cool, a combination of
+19:13 images and numbers and dates. You can do
+19:15 this in your operating systems. For
+19:17 example, "Hey Glider, open up my
+19:19 Agentech operating system Java's." This
+19:21 is the exact same thing that I do in my
+19:22 own operating system, just mainly
+19:24 because I find the Bento grid is a
+19:26 really helpful way to do this. So, you
+19:27 can see I have different numbers here
+19:29 and systems and I'm using fictitious
+19:30 data, but you get the idea. It just
+19:32 makes it easy to use and understand
+19:34 because it just looks better. If you
+19:36 want to get designs from Good Apps, you
+19:37 can try 60fps.design.
+19:40 This is just basically going to show you
+19:41 wonderful different animations about how
+19:43 they're doing. Basically, not just a
+19:45 screenshot, but the videos behind it and
+19:46 the graphics and how they're all linked
+19:47 together. Then this takes us very
+19:49 clearly onto level nine or hack number
+19:51 nine. And this one's really interesting.
+19:53 So, the idea with this one essentially
+19:54 is that we can find basically who are
+19:56 the best people in the world at doing
+19:58 the thing that you want. Maybe a finance
+20:00 app, maybe it's a language learning app.
+20:03 Well, there are actually systems in
+20:04 place that we can go to go ahead and use
+20:06 these. Two that I've been using a lot
+20:07 recently are Mobbin and Refer out there.
+20:10 They're not fantastic. So, for example,
+20:11 mobbin.com is a really interesting one.
+20:14 You can come down here and search by,
+20:15 let's say, finance.
+20:17 Okay. You can do by apps, you can do by
+20:19 sites. So, say for example, I want to
+20:20 grab an app, I can now come down and
+20:22 look at this. So, here's one for
+20:23 Duolingo, for example, and here is one
+20:25 for Revolut. So, if I'm building an app
+20:26 or journey, I can come down and actually
+20:28 look at this, copy this and say, "Hey, I
+20:31 love this." And it's great because it
+20:32 just adds different details. And
+20:34 essentially here, they've captured every
+20:35 screen that exists for that particular
+20:37 app, which is great. They've also got a
+20:39 section here for sites, which is really
+20:41 freaking helpful because you can go and
+20:42 search for sites as well. I also really
+20:44 love, as you can see, Duolingo. So,
+20:46 maybe you want to do a "Hey, you've
+20:48 leveled up" page. Well, you can use this
+20:50 as inspiration to see what that looks
+20:52 like. Equally, you've got refer.design.
+20:54 If you click on styles on the left-hand
+20:55 side, you can come down and see all of
+20:57 these different beautiful designs that
+21:00 look fantastic and find websites that
+21:01 really kind of lean in with the thing
+21:03 that you're building. Now, level nine is
+21:05 one of the most powerful actual design
+21:07 systems I have ever used and it's called
+21:10 the design loop. And when you combine
+21:11 the design loop with Higgs Field for
+21:13 generating images and videos, it
+21:15 genuinely creates stuff that is going to
+21:16 blow your mind. I have never seen
+21:18 anything that I can do literally on a
+21:20 one-shot to create something that is
+21:22 absolutely spectacular. So, the idea
+21:25 with this is with the design loop is
+21:26 that you give Claude what great looks
+21:28 like. So, you give it a gold standard
+21:30 design. And effectively, you're going to
+21:32 give it a prompt. Now, that prompt down
+21:33 here is going to be linked as you can
+21:35 see on the left-hand side. So, you can
+21:37 just literally copy and paste this one
+21:39 and essentially what it will do for you
+21:41 is get Claude to create a sub agent,
+21:44 which is going to be a critic. And
+21:45 effectively, rather than coming back and
+21:47 forth with you, it then assesses its
+21:49 output against your reference material
+21:52 and it will only come back once it's
+21:54 reached there and all the agents have
+21:56 agreed that it hits the design brief.
+21:57 So, let's say for example, you're on
+21:59 saved.com, which is a great actually
+22:01 like a repository. Designers love this.
+22:02 I freaking love this. And you want to
+22:04 look for something like poster videos,
+22:07 okay? Whatever the thing is. And you're
+22:08 looking for some kind of design
+22:10 inspiration that you want it to have.
+22:11 I'll give an example of one that I did
+22:13 previously just to show you how powerful
+22:15 this is. So, for example, I had this one
+22:16 here, which I thought was gorgeous,
+22:17 right? It shows you this thing. It's got
+22:19 this beautiful red flame effect, uh
+22:21 1957,
+22:23 uh Orphic, whatever the thing is. All
+22:25 you're going to do is literally come
+22:26 down and copy this video or you can
+22:28 literally come down and just download
+22:29 it. Then go down below and grab this
+22:31 free skill for you in your resource pack
+22:33 and just copy and paste all of it and
+22:34 then head over to Claude. And in Claude,
+22:36 you'll have it here and you're going to
+22:36 say, "Hey there, I want to go ahead and
+22:38 use my design loop skill with Higgs
+22:41 Field image and video generation to
+22:43 recreate this for me, but instead of
+22:45 that text, I want it to have 1992 and
+22:47 have JR in it." All right, you're going
+22:49 to come down and then you're going to
+22:50 paste that text in. If you don't have
+22:52 this skill, it's fantastic. And
+22:53 essentially, it's a design version of a
+22:55 really cool technique called the
+22:57 gauntlet loop, which is fantastic. I've
+22:58 done a full video on this. I'll link it
+23:00 on screen if you want to learn more
+23:01 about it. And I'm not joking you,
+23:03 literally using Higgs Field, this is the
+23:04 output that I got back with 1992. You
+23:07 can see, look at how carefully it's gone
+23:09 ahead and done this. And this is all
+23:10 generated using Higgs Field and the
+23:13 Design Loop prompt. That's it. I am
+23:15 amazed at how freaking good it's done
+23:17 this. Essentially, there's nothing that
+23:18 you can't recreate. You can choose for
+23:19 yourself to see just how similar they
+23:22 are. And you can do it in any kind of
+23:24 dimensions that you want to. If I like
+23:26 that idea, but I wanted to use yellow
+23:27 instead, or I wanted to have it in
+23:30 something that would fit the Instagram,
+23:31 I can do that using this with Claude as
+23:33 well. It is fantastic. Likewise, guys, I
+23:35 did the exact same thing. Now, this on
+23:37 the left here, for example, looks
+23:38 fantastic. And this is why the Design
+23:40 Loop is so powerful, because
+23:41 you may like say this looks awesome,
+23:43 right? But you can't say why. Now, it
+23:45 turns out there's a few things going on
+23:46 with this. The dimensions, it matched
+23:48 identically. Again, I just used Higgs
+23:49 Field and Claude for this. And
+23:51 literally, it said it needs a muted
+23:52 palette with this kind of overlay.
+23:53 Awesome. And then you'll notice,
+23:56 can you see how the focus point is all
+23:57 in the middle? So, Porsche is a
+23:59 beautiful design. I did the same thing
+24:01 with Claude. Basically, how do I show
+24:03 Claude in imagery and photography? And
+24:05 again, it built this entire thing that's
+24:07 23 seconds long. How did do that? It
+24:10 just generated, I think it was like a
+24:11 like loads and loads of images with a
+24:13 certain time difference. So, the cool
+24:15 thing that the Design Loop does Loop
+24:17 does is it deconstructs everything
+24:19 that's happening. So, you're giving
+24:21 Claude the actual design blueprints.
+24:22 This is by far the best most powerful
+24:24 design skill that I've ever seen. I did
+24:26 the same thing design this 404 animated
+24:28 page, guys, just from an image, so it
+24:30 can be used literally for anything. Hack
+24:32 number 10, guys, is about using
+24:34 essentially an agent checklist to go
+24:36 ahead and make sure that everything is
+24:37 fine. So, effectively, this prompt will
+24:39 basically run any design that you make
+24:41 through through five very specialized
+24:44 agents that will check for completely
+24:45 different things. And only when it's
+24:46 done all of those individual checks,
+24:48 will it then go ahead and approve the
+24:50 design. And by the way, guys, if this
+24:52 sounds like I'm speaking design Spanish,
+24:54 I'm going to put a link down below for
+24:55 my full Claude coding and Claude design
+24:58 masterclass. It will take you from
+24:59 complete foundations. It includes stuff
+25:01 that I have never shared on YouTube
+25:03 including a brand new design systems
+25:06 masterclass that I'm literally recording
+25:08 this week. It going to go through power
+25:10 features, how to build memory systems,
+25:11 build beautiful websites, and you also
+25:13 get access to my entire agentic
+25:15 operating system that breaks down all
+25:16 this in detail. You get access to all of
+25:18 my memory systems here that go through
+25:20 everything on the rings, the design, all
+25:22 this stuff in practice is immediate
+25:23 access. I'll put a link down below so
+25:25 you can use that to level up and
+25:27 absolutely crush it. Now, after we've
+25:29 understood these five agent principles
+25:31 that run through multiple different
+25:32 tracks to actually improve the quality
+25:34 of your output, we need to look at the
+25:36 next one. Now, this one is really
+25:37 important. Remember, these are getting
+25:39 more important as we go along. This one
+25:41 is a design principle that will
+25:43 drastically improve the quality of any
+25:45 Claude design thing that you do. Now,
+25:46 the idea with this is called don't make
+25:48 me think. It's based on a book that
+25:51 effectively says that you want to be
+25:52 using system one thinking rather than
+25:54 system two. So, essentially, we want to
+25:56 have a simplicity bias. You know, I
+25:58 asked everybody in my community to post
+26:00 their websites so I could roast them. I
+26:01 did literally hundreds of these, by the
+26:03 way. And the biggest issue I found
+26:05 across all of them is text density.
+26:07 There was way too much going on each
+26:09 page. Don't make me think things about
+26:11 if I land on the page, let's say I'm on
+26:12 this and I'm checking out a website here
+26:14 for example, can I understand what it's
+26:17 actually about? Does it pass a glance
+26:19 test? For example, this, money for here,
+26:22 there, and everywhere, right? The point
+26:23 is that your money can be trans- ferred
+26:25 globally and the way it shows you that
+26:26 is a globe cash. Really, really
+26:28 important and you can use some of the
+26:29 prompts in the system to make sure does
+26:31 it actually pass a simplicity test and
+26:33 are we not taking the user's attention
+26:35 for granted? And what you can do with
+26:36 this, cool guys, is generate multiple
+26:38 versions of the same design to make sure
+26:40 that you're using the simplest that
+26:41 actually goes ahead and communicates the
+26:43 process as simple as possible. Now,
+26:45 level 12 solves the biggest AI slop
+26:48 issue that exists right now and that is
+26:49 actually making something sound like it
+26:51 has been written by a human. Now,
+26:53 effectively to do this, we're going to
+26:54 go ahead and use a very, very powerful
+26:56 repo called Slop Monster. I actually
+26:59 created this. It's 100% for free for you
+27:01 to use. I use it for everything. And
+27:03 what that I built this is I found the
+27:05 top anti-slop AI writing repos. And I
+27:09 basically took the best aspects from all
+27:11 of them and combined it into the Slop
+27:13 Monster to destroy AI slop once and for
+27:16 all. But then I took it one step further
+27:18 and I solved something that I didn't see
+27:19 anyone else do, which is the sales and
+27:21 marketing system. And essentially this
+27:23 will come through and check it across
+27:24 four or five levels: vocabulary,
+27:26 sentence patterns, punctuations,
+27:29 three-item list, absolutely everything.
+27:32 And just to show what that looks like,
+27:34 so you can understand what the before
+27:35 and after looks like. Check this out.
+27:37 AI slop will say something like this:
+27:38 "Trusted, reliable, and built to last."
+27:41 Turns into six nails per shingle, every
+27:44 shingle. Instead of saying, you know,
+27:46 "Not just X, but Y. Not just a roof, but
+27:48 peace of mind." becomes "A written scope
+27:51 and a fixed number before anybody climbs
+27:53 a ladder." Pulled verbs: "We leverage
+27:55 industry-leading materials to deliver
+27:56 unparalleled protection. We source
+27:58 materials from manufacturers who test
+28:01 for wind, hail, and sun." Again, you can
+28:03 see the examples of how this is bled
+28:05 into it. All you're ever going to do,
+28:06 guys, if you have a website, is just
+28:08 copy the link for this um this basically
+28:11 this repo here and head over to Claude.
+28:12 Then literally say, "Hey there, I would
+28:14 like you to go ahead for me and run all
+28:16 the copy through the Slop Monster,
+28:18 okay?" You can even turn this into a
+28:20 skill by the end by saying, "Turn this
+28:21 into a skill such that when I say Slop
+28:23 Monster, you basically run all the copy
+28:25 through this." And not only will this
+28:27 make it sound like it's been written by
+28:29 an actual human, because we even use the
+28:31 right models for that, it will also
+28:33 understand the context you're in, if
+28:35 it's a post, if it's a website, and make
+28:37 sure you're using the correct sales
+28:38 copy. I use this one all the time. My
+28:40 community absolutely loves it. I highly
+28:42 recommend you add it to your Claude
+28:44 design. And then you can go one step
+28:45 further by using this. Now, essentially
+28:47 what this does here is it also solves
+28:49 the Claude verbosity problem, which
+28:51 means it talks to you more like a human
+28:52 and it's not you know, you just gives
+28:54 you sort of responses that requires you
+28:55 to think so much about it. Um what we
+28:58 can do here with any text to produce is
+28:59 what we call the ASD ST100 simplified
+29:02 technical English. So, this is a real
+29:04 writing standard from the aerospace
+29:05 industry. Airlines use it for
+29:07 maintenance manuals because when you're
+29:09 fixing a plane, you don't want to hear
+29:10 about Shakespearean English and you
+29:12 don't need to be written like you know,
+29:13 Emily Bronte wrote it essentially. It
+29:15 has 900 pre-words, one meaning per word,
+29:18 active voice, one instruction per
+29:20 sentence, maximum six cents per
+29:22 paragraph, there's no phrasal verbs, and
+29:24 it was designed so that a stressed human
+29:27 can read fast and act without
+29:28 misunderstanding, which is exactly what
+29:30 you want from an AI assistant. Again,
+29:32 just copy all of this, head over to
+29:33 Claude and say, "Hey there, going
+29:35 forward, I would like for you to
+29:36 communicate to me in this style and when
+29:38 requested, I also want you to improve my
+29:40 copy such that it actually communicates
+29:42 in the below standard." And with that
+29:44 guys, it will then go ahead and
+29:46 essentially improve the way that it
+29:47 communicates with you in your designs
+29:49 and also natural conversation. Now, hack
+29:51 13 is the fact that Claude itself and
+29:54 using Claude design can recreate
+29:55 essentially any kind of graphic that you
+29:58 want to. So, let's take for example,
+30:00 save.com. Now again, save is pretty
+30:02 fantastic. If I want to come down and
+30:03 find a person, let's say I want to go
+30:06 and find one that's really interesting
+30:07 to me, right? I can find any style I
+30:10 literally want. So, let's say for
+30:11 example, I come down and I pull one
+30:13 piece as an example, this one here. And
+30:15 I love the design and vibe of it. Well,
+30:17 what you can do with Claude now is you
+30:18 can actually copy the image,
+30:21 go over that, drop it in and say, "Hey
+30:23 there, I would like you to create for me
+30:24 an image in this style using my own
+30:27 references and I want you to break down
+30:29 the following information." Okay, then
+30:31 just give it loads of information that
+30:32 you want the person to say. Then what
+30:34 you can do if you want to is you can
+30:36 actually go over then to any website you
+30:38 want. Let's say that you're in my
+30:39 community for example and I want to say,
+30:41 "Hey, I've got all these beautiful
+30:42 courses, and I really like my own design
+30:44 style that kind of guides people through
+30:46 learning everything, right?" I can
+30:47 screenshot this. I can come back over to
+30:49 Claude, and I can drop that in there and
+30:50 say, "Hey, I've attached some design
+30:52 references that I would like you to
+30:53 integrate into the image, all right?"
+30:55 And then you can say, "Hey, talk about
+30:57 the fact that I've got a brand new
+30:59 Agentyc operating system. I'm doing it
+31:00 every week, and I've got all these
+31:01 incredible courses that are dropping,
+31:03 all right?" Then you drop all the
+31:04 information in. And then essentially,
+31:06 when it's done, it can come back and
+31:07 give you an image like this. Everything
+31:09 dropping this month. And you can see,
+31:11 basically, Claude's gone and has got the
+31:13 wizard. Is the wizard there? Yeah, the
+31:14 wizard's there. Awesome. It's got for us
+31:16 the dragon. It's got the two ninjas.
+31:18 It's even been able to capture the fact
+31:20 that it's got a beautiful Claude ninja
+31:22 on his head, which is really freaking
+31:23 cool. And on top of that, it's also in
+31:25 one shot and got all of the new courses
+31:27 and systems I'm dropping, the Agentyc
+31:29 OS, the Essentials Life Business
+31:31 Learning Create Automation, just the
+31:32 stuff that I'm dropping this month
+31:33 inside the community. And you can use
+31:35 this to essentially build any kind of
+31:37 product or personal image that you like.
+31:40 which just takes it to a completely new
+31:41 level. And speaking of new levels, we
+31:43 need to talk about level 14, which is 3D
+31:46 websites. Now, what's really fascinating
+31:48 about 3D websites, guys, is that we can
+31:50 combine Claude design and the graphic
+31:52 design with the ability to create
+31:54 beautiful, show-stopping animations. And
+31:57 I'm going to put a link for you down
+31:58 below, so you can go ahead and grab my
+32:00 um 3D website skill. Again, I built this
+32:02 using Higgsfield and the best models
+32:04 that exist. And essentially, what this
+32:06 skill will do, guys, is it will go ahead
+32:08 and ask you questions, okay? So, say for
+32:10 example, I'm this website here, and I'm
+32:11 like, "I want to build something that
+32:12 shows that we're a smoothie brand." And
+32:14 you can see we've got the fruit dropping
+32:15 down, it comes all the way through,
+32:17 lands in a cup, and have this beautiful
+32:19 interactivity. Again, all I'm doing is
+32:21 just calling one API or using CLI with
+32:24 Higgsfield, and it builds everything
+32:26 like this. So, this is a really easy,
+32:27 crisp way to do it. I have spent
+32:29 hundreds and hundreds of dollars on
+32:31 image generation, so you take take this
+32:33 skill from me, so you don't have to
+32:35 worry about it, and you can just
+32:35 literally generate stuff like this
+32:37 whenever you want it. Now, the new level
+32:39 up really is how you can actually use
+32:42 Claude motion graphic design to take
+32:44 this to a completely new level and I've
+32:46 got a video coming out on that very
+32:48 shortly. If it's posted, I'll link it
+32:49 here. If not, you need to check on that
+32:51 one as well tomorrow. For example, let's
+32:53 say that you've got a navbar and you
+32:54 want to use design. So, this is
+32:56 completely generated by Claude guide.
+32:58 How ridiculous is that? I even created
+33:00 this one here guys where this Claude
+33:01 will literally follow you around and try
+33:03 and capture everything and you can even
+33:04 click and make him jump. I mean, this is
+33:06 the stuff that you literally could not
+33:08 have done before and you can adopt
+33:09 Claude if you want to and he freaking
+33:10 loves it. So, what a great way to get
+33:12 people to click to your stuff. This is
+33:14 absolutely insane and again, I've got a
+33:15 full video breaking this down if you
+33:16 want to check that one out. On level 15
+33:18 is how we can take this to a completely
+33:20 new level using something called the
+33:22 agentic operating system. So, if I land
+33:24 on this agentic operating system, you
+33:25 can see in design now guys, you can
+33:26 build anything you want to. I have a
+33:28 library of everything I build. I even
+33:30 build guys a studio. So, essentially
+33:33 where this really gets interesting is
+33:34 you can use it to anything. So, this is
+33:35 one that I built out for Instagram reels
+33:37 that just auto generates everything for
+33:39 it. You can do things to basically view
+33:41 all the designs, all these different
+33:42 beautiful motion graphics. So, when I'm
+33:44 doing my Instagram content, I can go
+33:45 ahead and do that. And again, all this
+33:47 is powered by Claude design. What's
+33:49 really interesting here guys is I have
+33:51 my own library. So, I can come down here
+33:52 and search for burger. What's
+33:54 interesting is anything, okay, that has
+33:56 the word burger in the metadata or for
+33:59 example, just looks like a burger will
+34:01 pop up. And let's say that I now want to
+34:02 go and use this with Claude to build a
+34:05 website. I can click on reference and
+34:06 now I build my own Higgsfield here that
+34:09 I can use with the Higgsfield API if I
+34:10 wish and just say, "Hey there, go ahead
+34:12 and build me and turn this into a
+34:14 beautiful video." Or whatever I want to
+34:16 do, right? I can choose the model. I can
+34:17 do anything I want to in the design
+34:19 operating system.
+34:20 And very importantly guys, it combines
+34:23 design with functionality. So, you can
+34:25 see all your numbers, all your metrics.
+34:26 I can come down to the memory sections.
+34:28 I can even go ahead and find things. For
+34:30 example, I can ask it questions and
+34:31 those things will pop up. I can see all
+34:33 in beautiful detail. And this is where
+34:35 we bring both things together. But
+34:37 understanding design hacks is one thing,
+34:39 but if you don't know how to combine
+34:40 design with your own business and
+34:42 productivity systems, you're going to
+34:44 fall behind, which is why the next thing
+34:45 that we're going to do is learn how to
+34:46 do exactly that inside this video right
+34:49 here.

@@ -1,0 +1,42 @@
+{
+  "observation": "Tool definitions exposed to this Codex session, not a successful live app call",
+  "observed_at": "2026-11-16",
+  "tools": [
+    {
+      "name": "mcp__paper__create_artboard",
+      "description": "Creates a new artboard (top-level frame) on the canvas.\n- Returns the node ID which you can then use with write_html({mode:'insert-children'}) to add content.\n- Use the styles property to set the artboard size and styles.\n- paper-gen:// URLs in styles (e.g. backgroundImage) generate AI images. ONLY if the user asked; read the \"image-generation\" guide first.\n- Artboards default to `display: \"flex\", flexDirection: \"column\"`\n- The artboard will always be placed in the best empty spot on the canvas.\n- Pass pageId to create the artboard on a specific page. Omit to use the page the user is viewing.\n- Use one of the default sizes below unless the user specifies a size.\n\n**Default sizes by device** (when the user doesn't specify a size):\n  - **Desktop**: 1440 x 900px\n  - **Tablet**: 768 x 1024px\n  - **Mobile**: 390 x 844px — include a status bar at the top. Call `get_guide({ topic: \"mobile-status-bar\" })` for paste-ready markup; do not hand-draw one.\n\nThe suggested device height is just a starting point to set the scene and understand how much space there is for the content above the fold. When wrapping up, if content clips, switch the artboard to `height: \"fit-content\"` via update_styles instead of guessing a new fixed height."
+    },
+    {
+      "name": "mcp__paper__finish_working_on_nodes",
+      "description": "MUST call this when done working.\nRemove the working indicator from artboards you were editing.\n\nCall with no arguments to release all working indicators at once. Pass specific artboard IDs if you want to release only some. Prefer calling with specific artboard IDs so you work better alongside other agents."
+    },
+    {
+      "name": "mcp__paper__get_basic_info",
+      "description": "Get essential context about the current design: file name, page name, node count, artboards with their dimensions, font families used, a compact list of design tokens.\nCall get_basic_info first to understand the canvas situation.\n- When no fileId is provided the file the user is viewing is used.\n- Pass pageId to inspect a specific page; omit to use the page the user is viewing.\n- worldX/worldY properties are the world position of the node\n- worldX/worldY/width/height are null when the size or position depends on layout (e.g. fit-content, flex children) and the node was not measured (i.e. the page is inactive)\n- pages lists the page list in display order: pages (type \"page\") and dividers (type \"divider\"), which separate groups of pages and have no canvas, so their IDs cannot be used as pageId\n- the page with isActive is what the user sees and controls, and it can change while you work if the user switches pages\n- you can work on other pages without disrupting the user by passing their pageId to page-scoped tools (create_artboard, export, get_basic_info); tools that take a nodeId act on whichever page the node lives on"
+    },
+    {
+      "name": "mcp__paper__get_computed_styles",
+      "description": "Get the computed CSS styles for one or more nodes. Returns a map of nodeId to CSSProperties object. Supports batch requests."
+    },
+    {
+      "name": "mcp__paper__get_jsx",
+      "description": "Get the JSX code representation of a node and its descendants. Supports two styling formats: inline styles (default) or Tailwind CSS classes."
+    },
+    {
+      "name": "mcp__paper__get_screenshot",
+      "description": "Capture a screenshot of a specific node by ID. Returns the image as base64-encoded data. Images are automatically capped to fit API size limits. Defaults to 1x scale which is sufficient for verifying layout, spacing, and visual appearance. Use scale=2 only when you need to read small text or inspect fine visual details. Capture child nodes when needing higher resolution screenshots."
+    },
+    {
+      "name": "mcp__paper__get_tokens",
+      "description": "List the file's design tokens (colors, spacing, typography, etc)."
+    },
+    {
+      "name": "mcp__paper__update_styles",
+      "description": "Update styles on one or more nodes. Use this for targeted style changes. Supports design tokens as CSS variables. Supports batch updates in a single call.\n- Setting the top / left styles of an artboard changes its position on the canvas.\n- Anywhere urls are accepted, paper-gen:// URLs can be used to generate images with AI. ONLY use when the user explicitly asked for image generation. Read \"image-generation\" guide first via get_guide.\n- Styles you set that are inert in the node's context are dropped rather than applied; their keys are returned under the ignoredStyles property.\n- On Text nodes, text styles apply to all text, including styled spans. To style only parts of text, read the Text node's content with get_jsx then use set_text_content to replace it."
+    },
+    {
+      "name": "mcp__paper__write_html",
+      "description": "IMPORTANT: Write incrementally. The user sees you write on the canvas in real-time. Show them visual progress every few seconds.\nEach write_html call should create one visual item: a header, a single list row, a button bar, or a paragraph block.\nEven simple components should be incremental: a card = container/header, then each row, then the footer.\nIMPORTANT: Prefer cloning instead of remaking existing Paper nodes using `<x-paper-clone node-id=\"A-01\" style=\"...\" />`.\nFor repeated elements: create the container first, then add each item as a separate write_html call into the container or use the duplicate tool on the first child.\n\nHTML and CSS rules:\n- Always use inline styles (style=\"..\")\n- Enforce consistency with design tokens as CSS variables if available\n- All Google Fonts and locally installed fonts are available in font-family\n- All CSS color formats are supported: hex, rgb(a), hsl(a), oklch, oklab etc\n- Use flex as the primary layout mode. Flexbox, padding, and gap are the core layout tools in Paper's interface\n- Absolute position is fully supported. Use it for decorative elements. Avoid covering the entire artboard with a single absolute element, it blocks cursor interaction underneath\n- Do NOT use: margin, display: inline, display: grid, HTML tables. Use padding and gap for spacing\n- display: block is acceptable for simple elements (text, decorative shapes) but not for layout containers\n- Assume border-box sizing everywhere\n- Use <pre> or white-space: pre for code blocks or indented text\n- Do NOT use emojis as icons. Use SVG icons or images\n- Text spans support limited rich text formatting. See 'Inline formatting' guide\n- Use the layer-name attribute to set names on elements in the Paper layer tree, e.g. <div layer-name=\"Hero\">\n- Local images MUST use absolute paths in an img starting with paper-asset:// e.g. <img src=\"paper-asset:///Users/name/image.svg\">\n- paper-gen:// URLs generate AI images. ONLY if the user asked; read the \"image-generation\" guide first"
+    }
+  ]
+}

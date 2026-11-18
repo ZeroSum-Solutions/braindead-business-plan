@@ -1,0 +1,42 @@
+{
+  "name": "@inspo/mcp",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/server.ts",
+  "exports": {
+    ".": "./src/server.ts",
+    "./http": "./src/http-handler.ts",
+    "./tools": "./src/tools.ts"
+  },
+  "bin": {
+    "inspo-mcp": "./bin/inspo-mcp.js"
+  },
+  "scripts": {
+    "start": "tsx src/server.ts",
+    "inspect": "npx @modelcontextprotocol/inspector tsx src/server.ts",
+    "test": "tsx src/smoke.ts",
+    "build:npm": "node scripts/build-npm.mjs",
+    "typecheck": "tsc --noEmit",
+    "bench": "node bench/response-cost.mjs",
+    "bench:check": "node bench/response-cost.mjs --check",
+    "verify:npm": "node scripts/verify-npm.mjs",
+    "bench:surface": "node --max-old-space-size=6144 bench/measure-surface.mjs"
+  },
+  "dependencies": {
+    "@inspo/db": "workspace:*",
+    "@inspo/shared": "workspace:*",
+    "@inspo/taxonomy": "workspace:*",
+    "@modelcontextprotocol/sdk": "^1.30.0",
+    "@neondatabase/serverless": "^0.10.4",
+    "drizzle-orm": "^0.45.2",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "dotenv": "^16.4.5",
+    "esbuild": "^0.25.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  }
+}

@@ -1,0 +1,18 @@
+name: executor-pilot
+services:
+  executor:
+    image: ghcr.io/usefulsoftwareco/executor-selfhost:2.0.0-beta.58@sha256:7d77de2e75df07a43a707df75ebaf7243643c35195f69d538b7de82696b6598f
+    init: true
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:4400:4400"
+    environment:
+      BETTER_AUTH_URL: http://localhost:4400
+      EXECUTOR_DISABLE_ANALYTICS: "1"
+      DO_NOT_TRACK: "1"
+      EXECUTOR_APPS_ALLOW_PRIVATE_FETCH: "true"
+      EXECUTOR_APP_WORKERS: "4"
+    volumes:
+      - executor-data:/app/data
+volumes:
+  executor-data:
