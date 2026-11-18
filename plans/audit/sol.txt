@@ -1,0 +1,95 @@
+BLOCK §1, §6 — Three platforms plus weekly marketing production exceed a credible first-month commitment for this team; choose one paid workflow and defer the general business OS, custom canvas, and omnichannel engine.
+
+BLOCK §1, §6 — Dogfooding and saved briefs do not establish willingness to pay; my best first revenue hypothesis is a fixed-fee, managed inquiry-to-booking pilot for one reachable service-business niche, using existing tools and manual assistance before adding automation.
+
+BLOCK §3 — Savee import into a persistent zs-design library conflicts with its restrictions on archiving, redistribution, embedding indexes, and model evaluation; retain IDs/links with permitted short-lived caching, and build permanent libraries from owned or expressly licensed material. [Savee developer terms](https://docs.savee.com/)
+
+BLOCK §3 — Rebrand MCP access does not authorize mirroring its catalog into commercial industry packs; obtain permission for that use or keep references within authorized live searches and Rebrand collections. [Rebrand terms](https://www.rebrand.gallery/terms)
+
+BLOCK §3, §6 — Paper’s terms restrict benchmarking and use to create a competing service, affecting both the proposed comparison and “use Paper while we build”; remove those activities pending written clearance and distinguish ordinary client delivery from competitor development. [Paper terms](https://paper.design/legal/tos)
+
+BLOCK §2, §3 — “Tie to zs-business tenants” does not isolate canvas files, references, caches, jobs, or provider accounts; require verified tenant identity across every storage and execution boundary, with denied cross-tenant access demonstrated before handling client data. [Research boundary]( /Users/zero-suminc./projects/zs-agent-business/research/01-mcp-discovery/design-mcp-research/START-HERE.md:37)
+
+BLOCK §2 — The existing dispatcher does not establish approval coverage for every proposed action, and member MCP already includes direct mutations; inventory both MCP surfaces, expose enforced read scopes first, and add explicit contracts for generation, publishing, and other new effects. [Owned-system audit](/Users/zero-suminc./projects/zs-agent-business/research/01-mcp-discovery/design-mcp-research/architecture/business-marketing-reuse-audit.md)
+
+BLOCK §3 — Selling generated assets and selling a Higgsfield-backed generation service have different permissions; define the product’s added functionality and clear its business model against resale and competing-service restrictions before offering generation to clients. [Higgsfield API terms](https://open.higgsfield.ai/terms-of-service)
+
+BLOCK §4, §5 — Ticket statuses alone do not define reliable unattended execution; name the authoritative run store and specify atomic claims, expiring leases, crash recovery, bounded retries, and reconciliation when an external action may already have completed.
+
+WARN §1 — “Any small business” hides incompatible workflows, integrations, and support needs; select one buyer type, one painful process, and one supported software configuration before promising a general platform.
+
+WARN §1, §6 — The research supports technical architecture, not market demand or delivery capacity; label those as untested hypotheses and make customer payment and acceptance separate gates from engineering completion. [Research qualification](/Users/zero-suminc./projects/zs-agent-business/research/01-mcp-discovery/design-mcp-research/START-HERE.md:87)
+
+WARN §2 — The diagram omits durable execution ownership; reuse business workers for effects they already own and identify the worker responsible for each new marketing or generation job, including schedules, cancellation, recovery, and receipts.
+
+WARN §2 — Approval must bind an exact operation rather than a general campaign or ticket; include tenant, account, asset revision, recipients, limits, and expiry, invalidate approval after changes, and recheck suppression and authorization at execution.
+
+WARN §2 — Domain MCPs should expose shared business logic rather than become additional systems of record; keep CRM facts and approvals in their existing owner, with domain tools returning bounded evidence projections.
+
+WARN §2 — The plan drops important evidence requirements from its source research; specify record IDs, reporting bounds, timezone, freshness, pagination, omissions, and currency-separated values, and keep won-deal value distinct from collected cash.
+
+WARN §2, §3 — Direct connectors can bypass domain restrictions if agents retain unrestricted access; enforce tool permissions at dispatch, pin the intended provider account, and keep credentials outside generated code and browser clients.
+
+WARN §2, §3 — Tenant isolation does not prevent disclosure to external models or reference providers; define permitted data per provider, minimize customer information, and verify training, retention, and deletion settings for the chosen access route and fallback. [Higgsfield data terms](https://open.higgsfield.ai/terms-of-service)
+
+WARN §3 — The Paper comparison mixes existing capabilities with hypothetical advantages of your own product; replace “Yes” with “planned/unverified” where appropriate, recognize desktop and remote MCP plus paid video export, and test storyboard requirements separately. [Paper MCP](https://paper.design/docs/mcp), [pricing](https://paper.design/pricing)
+
+WARN §3 — “Sell it to clients: No” conflates delivering client work with reselling an editor; compare asset delivery, collaboration, embedding, and white-label resale as separate business models.
+
+WARN §3 — “Zero build cost” and “Lock-in: Ours” omit integration and maintenance costs; include seats, MCP limits, operational support, dependency changes, and portable project/asset exports in the comparison. [Paper pricing](https://paper.design/pricing)
+
+WARN §3 — Mish is a plausible internal shell, but its README does not establish a deployable client platform: it blocks desktop distribution and describes the hosted frontend as a static shell; resolve those documented limits before productizing it. [Mish limits](/Users/zero-suminc./projects/mish/README.md:112)
+
+WARN §3 — Committing to Mish versus a separate app is premature; use an existing editor for current delivery, isolate any future editor model from its shell, and choose a hosted client application only when paying users require it.
+
+WARN §3 — React Flow fits workflow nodes but does not supply the complete artboard editor described here; reserve it for a later flow view and assess drawing, text editing, selection, history, and collaboration independently. [React Flow guidance](https://next.reactflow.dev/learn/advanced-use/whiteboard)
+
+WARN §3 — Avoiding tldraw solely because it costs money ignores the engineering work it could replace; compare a commercial quote and license continuity against implementation cost, distinguish MIT React Flow core from paid examples, and consider MIT Excalidraw only where a sketchboard fits. [tldraw licensing](https://tldraw.dev/community/license), [React Flow](https://reactflow.dev/pro), [Excalidraw](https://github.com/excalidraw/excalidraw)
+
+WARN §3 — “Two views over one project graph” leaves editing and execution semantics undefined; keep board positions separate from workflow dependencies, and version assets, manual edits, jobs, and downstream invalidation independently of the UI library.
+
+WARN §3, §6 — A rendered clip proves neither a useful editor nor a reliable delivery workflow; define acceptance around reopening projects, editing without losing work, undoing changes, exporting required formats, and preserving approved revisions.
+
+WARN §3 — Live HTML artboards and imported references introduce executable-content and prompt-injection boundaries; isolate previews from application credentials, restrict network access, and prevent reference text from authorizing tool calls.
+
+WARN §3 — Exposing every canvas gesture as an MCP tool creates excessive surface and fragile automation; expose bounded semantic operations over versioned assets, with separate read, edit, generation, and export permissions.
+
+WARN §3 — Subscription credits do not make automated generation unlimited or predictably cheap: Higgsfield MCP consumes credits, while API usage has a separate balance; measure total cost per accepted asset, including rejected attempts, review, rendering, and storage. [MCP billing](https://higgsfield.ai/creator-hub/help-center/integrations/what-is-higgsfield-mcp), [API terms](https://open.higgsfield.ai/terms-of-service)
+
+WARN §3 — Automatic provider fallback can duplicate charges or change privacy and licensing conditions; use durable job IDs, reconcile uncertain submissions before retrying, and require approved provider eligibility and spending limits before fallback.
+
+WARN §3 — “Never ship reference assets” does not establish permission to upload them into generators; record permitted uses for each input and separately clear fonts, music, likenesses, voices, and synthetic advertising claims. [Higgsfield terms](https://higgsfield.ai/terms-of-use-agreement)
+
+WARN §3 — The rights rule understates restrictions on client-facing reference access; 60fps also restricts mirroring, resale, and putting access behind another product, so enforce source-specific use policies rather than a universal “inspiration only” label. [60fps terms](https://60fps.design/terms)
+
+WARN §4 — The three starting roles produce content while sales, onboarding, customer facts, acceptance, support, and collections remain unowned; start with one accountable pilot operator and one reviewer, then add roles against observed bottlenecks.
+
+WARN §2, §4 — Approval for every internal write would create a human throughput bottleneck; preauthorize reversible drafts within bounded budgets while retaining exact approval for external sends, publishing, spending beyond limits, and destructive actions.
+
+WARN §4 — A second model can repeat the maker’s unsupported assumptions; give reviewers authoritative sources and explicit rubrics, use deterministic checks where possible, inspect actual visual outputs, and bound revision loops.
+
+WARN §4 — Two passing weeks say little without a denominator or failure cases; require representative runs, measured intervention and rework, cost limits, and demonstrated recovery from stale inputs, unavailable providers, and rejected approvals.
+
+WARN §5 — A done-check alone is insufficient for shared human-agent work; tickets also need input references, deliverable location, accountable owner, dependencies, budget, and spec revision, with human changes invalidating obsolete runs.
+
+WARN §5 — Title-based idempotency breaks when titles change or collide; identify imported work by stable external keys and stored Plane IDs, and preserve a canonical accepted decision so agents do not resume from superseded comments.
+
+WARN §6 — Publishing quotas are detached from a buyer and acquisition hypothesis; start with the minimum demonstration needed to sell the chosen offer and track qualified conversations, paid pilots, and collected cash instead of treating asset volume as success.
+
+WARN §6 — Marketing publication precedes the planned readiness tools, while ads, attribution, and scheduling remain new work; establish the required manual checks and approved execution path before publishing, then automate the checks delivery actually needs.
+
+WARN §6 — Source availability is treated as operational readiness; verify the exact pilot’s configured integrations and recovery path before promising automation, because the research explicitly does not certify deployed services. [Research limitations](/Users/zero-suminc./projects/zs-agent-business/research/01-mcp-discovery/design-mcp-research/START-HERE.md:35)
+
+WARN §6 — The offer gate omits delivery economics and scope boundaries; require payment timing, customer inputs, volume and revision limits, acceptance, exclusions, and measured operator time before expanding or promising a retainer.
+
+NIT §5 — The referenced `plane/load-tickets.sh` is absent from the reviewed tree; point the plan at the actual loader and document its read-only preview and stable-key behavior.
+
+NIT §7 — Clone discovery and an already-resolved model choice are internal research tasks; assign them internally and reserve the owner decision list for facts or authority that the team cannot obtain itself.
+
+**What I would change first**
+
+1. Freeze custom canvas work and broad platform expansion for the first 30 days.
+2. Week 1: sell one bounded inquiry-to-booking pilot with payment and acceptance agreed.
+3. Week 2: deliver manually with assistance; measure bookings, approval delays, labour, and cost.
+4. Week 3: automate the largest demonstrated bottleneck with scoped tools and recoverable jobs.
+5. Week 4: seek paid renewal or a second buyer; revisit canvas investment after repeatable demand.

@@ -4,6 +4,21 @@ Board: ZS LazyGurl → project **ZAB (ZS Agent Business)**. CLI: `zs-plane list 
 Full answers with sources: `research/02-meeting-questions/answers.md`. Plan: `plans/v1-original-plan.md`
 (the audited, refined v2 lands at `plans/v2-fable-refined-plan.md`).
 
+## Audit headline (GPT-6.1 Sol + Gemini 4 Carbon, read before the questions)
+Both auditors, independently, say the same four things. Full text: `plans/audit/sol.txt`, `plans/audit/carbon.txt`.
+1. **Sell before we build.** v1 spends 30 days on three platforms and earns $0. Week 1: sell one
+   fixed-fee pilot to one niche (Sol: managed inquiry-to-booking; Carbon: AEO/SEO + site + booking
+   package). Deliver it by hand with existing tools (Mish, zs-design, zs-business). Automate only the
+   bottleneck you measure. Success = paid pilots and collected cash, not asset counts.
+2. **Freeze the custom canvas for 30 days.** Revisit after repeatable demand.
+3. **Rights.** Savee and Rebrand Gallery terms forbid mirroring their catalogues into our libraries or
+   client packs: keep links/IDs, not copies. **Paper's terms (Sec. 4 iv) forbid using it "for
+   benchmarking or the creation of a competing service"** (verified). So it is either/or: use Paper as
+   our canvas, or build our own without benchmarking Paper. The local Higgsfield clone is study-only
+   by our own clones rule; Mish already bundles `@higgsfield/cli` and `hyperframes`.
+4. **Safety before agents touch clients:** read-only scopes first; approval binds the exact send /
+   publish / spend; tenant isolation across every store; per-ticket credit and dollar caps.
+
 ## How we run it (grill-me loop)
 For each question: read the recommendation (1 min), grill it (5 min), decide, log.
 - Log a decision: `plane/decide.sh ZAB-1 "We pick X because Y. Rejected: Z."`
