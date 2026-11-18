@@ -105,7 +105,7 @@ Project ZAB, modules unchanged. Canvas build tickets C1–C10 are ZAB tickets in
 module. Nothing is labelled Blocked for a gate; a ticket waits only on a real dependency.
 
 ## 6. Needs Devin (owner items only)
-- Teammate emails for ZS LazyGurl invites (ZAB-19), and who owns tracks A, B and C.
+- Who owns tracks A, B and C. (Team access is done: Alex and Meagan are ZAB members, ZAB-19.)
 - Spend approval: cold-email domains and sending tool (week 2), an AEO tracker, an Opus Clip-type
   clipper, and any Kie.ai/FAL dollar cap.
 - Approve the warm-outreach list and the first message before anyone sends.

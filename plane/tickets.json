@@ -260,14 +260,13 @@
   {
    "module": "Project ops",
    "title": "Invite the team to ZS LazyGurl",
-   "labels": [
-    "Needs human"
-   ],
+   "labels": [],
    "priority": "urgent",
    "desc": "Sign-up is invite-only. Need names and emails.",
    "done_when": "Each teammate can open the ZAB project.",
    "key": "ZAB-19",
-   "cycle": "W1"
+   "cycle": "W1",
+   "state": "done"
   },
   {
    "module": "Project ops",

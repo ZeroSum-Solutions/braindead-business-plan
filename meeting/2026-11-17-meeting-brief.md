@@ -55,6 +55,6 @@ Own the domain MCPs (design, business, marketing); connectors behind them; Execu
 proposal + approval. Evidence: `research/01-mcp-discovery/design-mcp-research/START-HERE.md`.
 
 ## Needs Devin / the team
-- Teammate names + emails for ZS LazyGurl invites (ZAB-19), and one owner each for Sell, Market, Canvas.
+- One owner each for Sell, Market, Canvas. (Team access done: ZAB-19.)
 - Spend approvals: cold-email domains + sending tool (ZAB-40), AEO tracker, clip tool.
 - Path to the local Higgsfield clone (ZAB-13): not found under `~/projects`, home folder or zs-memory.
