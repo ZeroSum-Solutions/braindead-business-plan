@@ -1,9 +1,10 @@
 {
   "title": "Launch brief grill",
-  "updated": "2026-11-17T19:35:00-08:00",
-  "round": 1,
-  "status": "Round 1 is open: who and what. The solo starter research is in (below). Paste more ideas any time.",
+  "updated": "2026-11-17T21:00:00-08:00",
+  "round": 2,
+  "status": "Round 2 is open. Pick who you are, then press Yes to accept a recommendation or write your own answer and press Change.",
   "ideas": [
+    "Recorded: the full grill meeting, Fluid Voice 6:20–6:54 PM → meeting/2026-11-17-grill-transcript.md",
     "Serve people who run a business basically by themselves: they sell products online, or sell themselves as a service (a physical service or what they know).",
     "Many of them do not know where to begin: how to build a website, a social media presence, a portfolio.",
     "Example: Mark. Great at interior design, it is his passion, but he is scared and does not know where to start. He could be our first customer.",
@@ -77,141 +78,178 @@
   "rounds": [
     {
       "n": 1,
-      "name": "Who and what",
+      "name": "Foundations",
       "questions": [
         {
           "id": "Q1",
-          "title": "Who we serve",
-          "ticket": "ZAB-1",
-          "body": "Solo operators who are starting out: one person who sells products online, or sells themselves as a service (a physical service like interior design, or their knowledge like coaching). They have the skill, not the setup. This replaces “one local niche”.",
-          "heard": "People trying to run businesses basically by themselves … sell themselves as a service … the physical service or the knowledge they’re giving.",
-          "rec": "Yes. Lead with people who sell themselves as a service and need a portfolio (Mark’s kind). Product sellers come second, because Shopify and Etsy already guide them. The research picks the exact first segment in round 2.",
-          "status": "open",
-          "answer": ""
+          "title": "What “launched” means",
+          "ticket": "ZAB-44",
+          "status": "changed",
+          "answer": "Yes to the four items. Jan 14 opens the public online portal where people build their own business. Until then the agency sells and delivers to earn money, test, and show backers people want it. The booking portal goes live earlier for the agency, so it is not a launch-day measure."
         },
         {
           "id": "Q2",
-          "title": "Two versions, in this order",
-          "ticket": "ZAB-1",
-          "body": "Agency: we set them up for them, starting now. Self-serve: they work it out themselves with our guided tools and agents.",
-          "heard": "One version where individuals can go and just work it all out themselves, and then there’s the agency at the beginning as well until the launch point.",
-          "rec": "Yes. The agency sells and delivers from now to Jan 14 and teaches us the steps. On Jan 14 the public side opens: agency booking plus a free self-serve “start here” path. The paid self-serve product follows after launch, built from what the agency did by hand.",
-          "status": "open",
-          "answer": ""
+          "title": "Track owners",
+          "ticket": "ZAB-20",
+          "status": "changed",
+          "answer": "Platform: Devin. Canvas: Alex and Devin. Market: Meagan and Alex. Sell: Alex and Meagan, by email and text, no phone calls needed. Hours not stated yet."
         },
         {
           "id": "Q3",
-          "title": "What “getting started” includes",
-          "ticket": "ZAB-7",
-          "body": "The setup a solo starter gets: a website, a portfolio, a social media presence, and booking so people can hire them. Help being found in AI answers and search (AEO/SEO) was our old core.",
-          "heard": "How to begin, how to build your website, how to build a social media presence and a portfolio.",
-          "rec": "Yes. The starter package is site + portfolio + social profiles set up with a first month of posts + booking. AEO/SEO becomes an add-on after setup, not the core.",
-          "status": "open",
-          "answer": ""
+          "title": "Who we serve and the offer",
+          "ticket": "ZAB-1",
+          "status": "changed",
+          "answer": "A one-stop shop for starting a business and running it on AI, canvas attached. Serve solo operators who sell online: products, or themselves as a service. Not narrowed to one niche. Websites + AEO + back-end systems. First prospect: Mark."
         },
         {
           "id": "Q4",
-          "title": "What “launched” means now",
-          "ticket": "ZAB-44",
-          "body": "Launch is the public side going live on Jan 14.",
-          "heard": "What’s live at the launch is the public side … a key metric for launch is the booking portal, because that’s going to need to be live for us to do the agency side.",
-          "rec": "Yes, launched means: (1) the offer page and our booking portal are live and take real bookings; (2) the launch video and campaign go out; (3) at least one agency client is set up and shown as the case study; (4) the free self-serve start path is open. ZAB-44 checks these on Jan 13.",
-          "status": "open",
-          "answer": ""
+          "title": "First agent roles",
+          "ticket": "ZAB-5",
+          "status": "changed",
+          "answer": "SEO/AEO writer first, then content writer (feeds videos), then sales. Video and marketing once the canvas carries them."
         },
         {
           "id": "Q5",
-          "title": "Mark as the first client",
-          "ticket": "ZAB-32",
-          "body": "Mark fits the person exactly: talented, passionate, stuck at the start. A first client gives us the case study the launch needs.",
-          "heard": "Mark is so good at interior design … he seems scared and doesn’t know where to start … perfect, maybe your first customer.",
-          "rec": "Yes. Devin asks Mark this week. He gets the starter package at a founding-client price in exchange for a case study and video. The exact price comes with Q8 in round 2.",
-          "status": "open",
-          "answer": ""
+          "title": "Canvas cut line",
+          "ticket": "ZAB-22",
+          "status": "changed",
+          "answer": "C1 to C6 all must pass by Dec 28. Nothing is cut."
+        },
+        {
+          "id": "Q6",
+          "title": "Meeting rhythm",
+          "ticket": "ZAB-20",
+          "status": "settled",
+          "answer": "Monday cycle review, daily written check-in on the board, decisions logged the same day. Monday, not Tuesday."
+        },
+        {
+          "id": "Q7",
+          "title": "Niche method",
+          "ticket": "ZAB-50",
+          "status": "changed",
+          "answer": "Build a data set of businesses ChatGPT and Claude recommend, reverse-engineer the top ones, sell to similar businesses not featured yet."
         }
       ]
     },
     {
       "n": 2,
-      "name": "Offer and targets",
+      "name": "Dates, money, offer",
       "after": "Round 1",
       "questions": [
         {
-          "id": "Q6",
-          "title": "First segment to lead with",
-          "ticket": "ZAB-1",
-          "status": "queued"
-        },
-        {
-          "id": "Q7",
-          "title": "Self-serve: what it is and when",
-          "ticket": "ZAB-1",
-          "status": "queued"
-        },
-        {
           "id": "Q8",
-          "title": "Prices: starter package, founding price, self-serve",
-          "ticket": "ZAB-7",
-          "status": "queued"
+          "title": "Jan 14 finish, or Jan 27?",
+          "ticket": "ZAB-45",
+          "status": "open",
+          "body": "Round 1 set Jan 14 as the day the public self-serve portal opens. The v3 plan also had Jan 27 as the 'done' review. Which date is the real finish line?",
+          "rec": "Jan 14 is the public launch: portal open and the launch campaign out. Jan 15–27 is the test-and-fix window with the first self-serve sign-ups. Jan 27 is the done review, where we score the launch targets.",
+          "options": [
+            "Jan 14 is launch day and also the finish",
+            "Jan 14 is launch; Jan 15–27 is test and fix; Jan 27 is the done review",
+            "Move launch to Jan 27"
+          ]
         },
         {
           "id": "Q9",
-          "title": "Launch targets",
-          "ticket": "ZAB-44",
-          "status": "queued"
+          "title": "What the Jan 14 self-serve portal is",
+          "ticket": "ZAB-1",
+          "status": "open",
+          "body": "The Jan 14 portal is where people build their own business. What does version 1 actually do on day one? It has to be small enough to ship in 8 weeks next to agency work.",
+          "rec": "A guided “start your business” flow. Sign up, answer questions about the business, and agents draft a website, AEO starter pages and a booking page from our templates. The person edits and publishes. The social kit comes after launch. The canvas is never part of it.",
+          "options": [
+            "Guided start flow: questions in, agents draft the site, AEO pages and booking page",
+            "Full self-serve builder with social kit and content",
+            "Waitlist page only; product later"
+          ]
         },
         {
           "id": "Q10",
-          "title": "Top two channels to reach solo starters",
-          "ticket": "ZAB-3",
-          "status": "queued"
+          "title": "Prices: agency starter and self-serve",
+          "ticket": "ZAB-7",
+          "status": "open",
+          "body": "We now sell to solo operators starting out, not established local businesses. Research: done-for-you starters sell at $699–2,400 (template) to $2,500–6,600 (custom); a solo's tools cost $30–60 a month.",
+          "rec": "Agency “Launch Kit” at $1,500 one-off: site, portfolio, booking, AEO setup and social profiles. Founding price $750 for the first 3 clients in exchange for case-study rights. Optional Care plan at $99 a month. Self-serve portal at $29 a month. The old price ladder stays for established businesses.",
+          "options": [
+            "Agency Launch Kit one-off price",
+            "Founding price for the first clients",
+            "Monthly care plan",
+            "Self-serve monthly price"
+          ]
         },
         {
           "id": "Q11",
+          "title": "Launch targets and a backer",
+          "ticket": "ZAB-48",
+          "status": "open",
+          "body": "The brief still says 3 clients / 1 delivered / $10k. With the agency selling until Jan 14 and a backer in mind, what do we hold ourselves to?",
+          "rec": "By Jan 14: 5 paid agency clients, 3 delivered with case studies, $5,000 cash in. Self-serve sign-up target is set at the Jan 27 review. Backer talks start after the first delivered case study and use the launch numbers. Devin owns the backer track."
+        },
+        {
+          "id": "Q12",
+          "title": "Hours per week per owner",
+          "ticket": "ZAB-46",
+          "status": "open",
+          "body": "Owners are set. Hours are not. Plans fail when nobody says how much time they have.",
+          "rec": "Each person commits at least 15 hours a week until Jan 27 and writes their own number here with Change. We plan the work to the smallest number."
+        },
+        {
+          "id": "Q13",
+          "title": "Paid ads before pilot money?",
+          "ticket": "ZAB-47",
+          "status": "open",
+          "body": "Alex raised $20 a day on ads. Paid ads are new money, so Devin says yes or no.",
+          "rec": "No paid ads until the first client is delivered (about Dec 15). Then a $20 a day Instagram/Meta test for 14 days, capped at $300 before a review. Devin gives the final yes. Until then: organic videos and warm outreach.",
+          "options": [
+            "Ads now",
+            "Ads after the first delivered client",
+            "No ads before launch"
+          ]
+        },
+        {
+          "id": "Q14",
+          "title": "Top two channels",
+          "ticket": "ZAB-3",
+          "status": "open",
+          "body": "We can't do every channel well with three people. Which two get our time first?",
+          "rec": "1) Build-in-public short videos on Instagram and TikTok (Alex). 2) Warm outreach by email and text (Alex and Meagan). Cold email is third. AEO is the long game and runs in the background.",
+          "options": [
+            "Build-in-public short videos",
+            "Warm outreach by email and text",
+            "Cold email",
+            "AEO content",
+            "Paid ads"
+          ]
+        },
+        {
+          "id": "Q15",
           "title": "Brand and name at launch",
           "ticket": "—",
-          "status": "queued"
+          "status": "open",
+          "body": "The agency sells as ZeroSum now. The self-serve portal needs a name people remember.",
+          "rec": "Launch the agency under ZeroSum. The Market owners (Meagan and Alex) shortlist 5 product names for the portal by Nov 24; we pick one at the Nov 24 Monday review."
         }
       ]
     },
     {
       "n": 3,
-      "name": "Team, build, spend",
+      "name": "Spend and outreach",
       "after": "Round 2",
       "questions": [
         {
-          "id": "P1",
-          "title": "Track owners and hours",
-          "ticket": "ZAB-1, 3, 8, 5",
-          "status": "parked"
-        },
-        {
-          "id": "P2",
-          "title": "First agent roles",
-          "ticket": "ZAB-5",
-          "status": "parked"
-        },
-        {
-          "id": "P3",
-          "title": "Canvas cut line",
-          "ticket": "ZAB-22–31",
-          "status": "parked"
-        },
-        {
-          "id": "P4",
-          "title": "Meeting rhythm",
-          "ticket": "—",
-          "status": "parked"
-        },
-        {
-          "id": "Q12",
-          "title": "Spend caps",
-          "ticket": "ZAB-40, 6",
+          "id": "Q16",
+          "title": "Higgsfield Black Friday deal",
+          "ticket": "ZAB-49",
           "status": "queued"
         },
         {
-          "id": "Q13",
-          "title": "Warm list and first message",
+          "id": "Q17",
+          "title": "Cold-email domains and sender",
+          "ticket": "ZAB-40",
+          "status": "queued"
+        },
+        {
+          "id": "Q18",
+          "title": "Warm list, and the first message to Mark",
           "ticket": "ZAB-32",
           "status": "queued"
         }
@@ -237,6 +275,46 @@
     {
       "text": "Alex and Meagan are ZAB members.",
       "ticket": "ZAB-19",
+      "when": "2026-11-17"
+    },
+    {
+      "text": "Jan 14 opens the public self-serve portal; the agency sells and delivers until then.",
+      "ticket": "ZAB-44",
+      "when": "2026-11-17"
+    },
+    {
+      "text": "Owners: Platform Devin · Canvas Alex + Devin · Market Meagan + Alex · Sell Alex + Meagan.",
+      "ticket": "ZAB-20",
+      "when": "2026-11-17"
+    },
+    {
+      "text": "Serve solo operators selling online, products or themselves as a service. Not narrowed.",
+      "ticket": "ZAB-1",
+      "when": "2026-11-17"
+    },
+    {
+      "text": "Agents: SEO/AEO writer, content writer, sales; video later.",
+      "ticket": "ZAB-5",
+      "when": "2026-11-17"
+    },
+    {
+      "text": "Canvas C1–C6 all must pass by Dec 28.",
+      "ticket": "ZAB-22",
+      "when": "2026-11-17"
+    },
+    {
+      "text": "Monday review, daily written check-in, decisions logged same day.",
+      "ticket": "ZAB-20",
+      "when": "2026-11-17"
+    },
+    {
+      "text": "Higgsfield credit cap removed; job IDs still logged.",
+      "ticket": "ZAB-20",
+      "when": "2026-11-17"
+    },
+    {
+      "text": "Build-log clips = build-in-public videos. Alex makes them.",
+      "ticket": "ZAB-17",
       "when": "2026-11-17"
     }
   ]

@@ -102,6 +102,20 @@ section{padding:96px 0}
 .answer{margin-top:14px;padding:20px 24px;border-radius:24px;background:#fff;color:#000}
 .answer .cap{color:#555}
 .answer.heard{background:rgba(255,255,255,.08);color:#fff;border:1px solid var(--edge)}.answer.heard .cap{color:var(--color-support)}
+.respond{margin-top:14px;display:flex;flex-direction:column;gap:10px}
+.respond .row{display:flex;gap:8px;flex-wrap:wrap}
+.respond .btn{height:44px;border:0;cursor:pointer}
+.respond textarea{width:100%;min-height:96px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--edge);color:#fff;font:300 16px/1.45 var(--sans);resize:vertical}
+.respond textarea:focus{outline:none;border-color:rgba(132,125,255,.6)}
+.respond .hint{font:300 13px/1.4 var(--sans);color:var(--color-muted)}
+.votes{display:grid;gap:8px;margin-top:4px}
+.vote{padding:12px 16px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--edge)}
+.vote .mono{color:var(--color-support)}
+.vote.yes{border-color:rgba(94,210,122,.35)}.vote.change{border-color:rgba(132,125,255,.45)}
+.vote p{font:300 15px/1.4 var(--sans);margin-top:4px}
+.who{display:inline-flex;gap:6px;margin-top:28px;padding:6px;border-radius:12px;background:var(--fill);border:1px solid var(--edge)}
+.who button{height:40px;padding:0 16px;border-radius:8px;border:0;background:transparent;color:var(--color-support);font:500 12px/1 var(--mono);letter-spacing:.021em;text-transform:uppercase;cursor:pointer}
+.who button.on{background:#fff;color:#000}
 .answer p{font:300 17px/1.45 var(--sans);margin-top:8px}
 
 /* tree */
@@ -199,7 +213,8 @@ footer{padding:60px 32px 32px;max-width:1400px;margin:0 auto}
     <div class="headwrap">
       <div class="cap" id="round-cap">Round</div>
       <h2 class="chapter" id="round-title" style="margin-top:16px">Foundations</h2>
-      <p class="support">Answer in the Claude terminal. “Yes” accepts the recommendation. Write anything else to change it.</p>
+      <p class="support">Answer right here. “Yes” accepts the recommendation. “Change” lets you write your own answer. Pick who is answering first.</p>
+      <div class="who" id="who" role="group" aria-label="Who is answering"></div>
     </div>
     <div class="qs" id="qs"></div>
   </section>
@@ -242,6 +257,44 @@ const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls)
 let lastJson = "";
 let seenDecisions = 0;
 let lastAnswers = {};
+const drafts = {};
+let votes = [];
+let lastVotes = "";
+let whoNow = "Team";
+try { whoNow = localStorage.getItem("grill-who") || "Team"; } catch (e) {}
+function drawWho() {
+  const w = $("who"); w.replaceChildren();
+  ["Devin", "Alex", "Meagan", "Team"].forEach(n => {
+    const b = el("button", n === whoNow ? "on" : "", n); b.type = "button";
+    b.onclick = () => { whoNow = n; try { localStorage.setItem("grill-who", n); } catch (e) {} drawWho(); };
+    w.appendChild(b);
+  });
+}
+drawWho();
+async function send(id, choice, text) {
+  const res = await fetch("/grill/answer", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id, choice, text, who: whoNow }) });
+  if (!res.ok) { const e = await res.json().catch(() => ({})); alertLine(id, "Not saved: " + (e.error || res.status)); return false; }
+  delete drafts[id]; await pollVotes(); return true;
+}
+function alertLine(id, msg) { const h = document.querySelector('[data-hint="' + id + '"]'); if (h) h.textContent = msg; }
+function drawVotes(id) {
+  const box = document.querySelector('[data-votes="' + id + '"]'); if (!box) return;
+  box.replaceChildren();
+  votes.filter(v => v.id === id).forEach(v => {
+    const d = el("div", "vote " + v.choice);
+    const t = new Date(v.at);
+    d.append(el("div", "mono", v.who + " · " + (v.choice === "yes" ? "Yes" : v.choice === "change" ? "Change" : "Skip") + " · " + (isNaN(t) ? "" : t.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }))));
+    if (v.text) d.appendChild(el("p", null, v.text));
+    box.appendChild(d);
+  });
+}
+async function pollVotes() {
+  try {
+    const r = await fetch("answers.json?t=" + Date.now(), { cache: "no-store" });
+    const t = r.ok ? await r.text() : "[]";
+    if (t !== lastVotes) { lastVotes = t; votes = JSON.parse(t || "[]"); document.querySelectorAll("[data-votes]").forEach(b => drawVotes(b.dataset.votes)); }
+  } catch (e) {}
+}
 
 function tag(status) {
   const labels = { open: "Open", settled: "Settled", changed: "Settled · changed", queued: "Queued", parked: "Parked" };
@@ -274,6 +327,22 @@ function render(s) {
     const rec = el("div", "rec"); rec.append(el("div", "cap", "→ Recommended"), el("p", null, q.rec || "")); right.appendChild(rec);
     if (q.heard) { const h = el("div", "answer heard"); h.append(el("div", "cap", "Heard in the room"), el("p", null, q.heard)); right.appendChild(h); }
     if (q.answer) { const a = el("div", "answer"); a.append(el("div", "cap", "Answer"), el("p", null, q.answer)); right.appendChild(a); }
+    if (q.status === "open") {
+      const r = el("div", "respond");
+      const row = el("div", "row");
+      const yes = el("button", "btn btn-primary", "Yes"); yes.type = "button";
+      const chg = el("button", "btn btn-secondary", "Change"); chg.type = "button";
+      const ta = el("textarea"); ta.placeholder = "Your answer, or what to change"; ta.value = drafts[q.id] || "";
+      ta.setAttribute("aria-label", q.id + " answer");
+      ta.oninput = () => { drafts[q.id] = ta.value; };
+      yes.onclick = () => send(q.id, "yes", ta.value.trim());
+      chg.onclick = () => { if (!ta.value.trim()) { ta.focus(); alertLine(q.id, "Write the change first, then press Change."); return; } send(q.id, "change", ta.value.trim()); };
+      row.append(yes, chg);
+      const hint = el("div", "hint", "A note with Yes is kept too."); hint.dataset.hint = q.id;
+      const vb = el("div", "votes"); vb.dataset.votes = q.id;
+      r.append(ta, row, hint, vb);
+      right.appendChild(r);
+    }
     card.append(left, mid, right);
     if (q.answer && lastAnswers[q.id] !== q.answer) { card.classList.add("flash"); setTimeout(() => card.classList.remove("flash"), 1600); }
     lastAnswers[q.id] = q.answer;
@@ -324,13 +393,14 @@ function render(s) {
   });
 }
 
+setInterval(pollVotes, 2500);
 async function poll() {
   try {
     const res = await fetch("state.json?t=" + Date.now(), { cache: "no-store" });
     if (!res.ok) throw new Error(res.status);
     const text = await res.text();
     $("live-dot").className = "dot green";
-    if (text !== lastJson) { lastJson = text; render(JSON.parse(text)); }
+    if (text !== lastJson) { lastJson = text; render(JSON.parse(text)); document.querySelectorAll("[data-votes]").forEach(b => drawVotes(b.dataset.votes)); }
   } catch (e) {
     $("live-dot").className = "dot";
     $("live").textContent = "Reconnecting…";
