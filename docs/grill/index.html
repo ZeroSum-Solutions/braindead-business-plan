@@ -82,6 +82,7 @@ section{padding:96px 0}
 .tag.open{background:rgba(204,124,1,.12);border:1px solid rgba(204,124,1,.35);color:#f0b45a}
 .tag.settled{background:rgba(94,210,122,.1);border:1px solid rgba(94,210,122,.35);color:#8fe3a4}
 .tag.changed{background:rgba(132,125,255,.12);border:1px solid rgba(132,125,255,.4);color:#b9b4ff}
+.tag.parked{background:transparent;border:1px dashed rgba(255,255,255,.18);color:var(--color-muted)}
 .tag.queued{background:var(--fill);border:1px solid var(--edge);color:var(--color-muted)}
 .tag .dot{width:6px;height:6px}
 
@@ -100,6 +101,7 @@ section{padding:96px 0}
 .rec p{font:300 17px/1.45 var(--sans);letter-spacing:-.01em;margin-top:12px}
 .answer{margin-top:14px;padding:20px 24px;border-radius:24px;background:#fff;color:#000}
 .answer .cap{color:#555}
+.answer.heard{background:rgba(255,255,255,.08);color:#fff;border:1px solid var(--edge)}.answer.heard .cap{color:var(--color-support)}
 .answer p{font:300 17px/1.45 var(--sans);margin-top:8px}
 
 /* tree */
@@ -158,6 +160,7 @@ footer{padding:60px 32px 32px;max-width:1400px;margin:0 auto}
 <nav class="nav" aria-label="Grill sections">
   <div class="mark mono"><i></i>ZS · Grill</div>
   <div class="chips">
+    <a class="chip mono" href="#ideas">Ideas</a>
     <a class="chip mono" href="#round">Round</a>
     <a class="chip mono" href="#tree">Tree</a>
     <a class="chip mono" href="#decisions">Decisions</a>
@@ -184,7 +187,15 @@ footer{padding:60px 32px 32px;max-width:1400px;margin:0 auto}
 </header>
 
 <main class="stage">
-  <section id="round">
+  <section id="ideas">
+    <div class="headwrap">
+      <h2 class="chapter">From the <em>room.</em></h2>
+      <p class="support">Ideas the team said out loud. Paste more into the Claude terminal; each one becomes a line here, then a question.</p>
+    </div>
+    <div class="stack" id="ideas-stack"></div>
+  </section>
+
+  <section id="round" style="padding-top:0">
     <div class="headwrap">
       <div class="cap" id="round-cap">Round</div>
       <h2 class="chapter" id="round-title" style="margin-top:16px">Foundations</h2>
@@ -233,7 +244,7 @@ let seenDecisions = 0;
 let lastAnswers = {};
 
 function tag(status) {
-  const labels = { open: "Open", settled: "Settled", changed: "Settled · changed", queued: "Queued" };
+  const labels = { open: "Open", settled: "Settled", changed: "Settled · changed", queued: "Queued", parked: "Parked" };
   const t = el("span", "tag " + (status || "queued"));
   if (status === "open") t.appendChild(el("span", "dot"));
   t.appendChild(document.createTextNode(labels[status] || status));
@@ -261,6 +272,7 @@ function render(s) {
     if (q.options && q.options.length) { const ul = el("ul"); q.options.forEach(o => ul.appendChild(el("li", null, o))); mid.appendChild(ul); }
     const right = el("div", "rec-col");
     const rec = el("div", "rec"); rec.append(el("div", "cap", "→ Recommended"), el("p", null, q.rec || "")); right.appendChild(rec);
+    if (q.heard) { const h = el("div", "answer heard"); h.append(el("div", "cap", "Heard in the room"), el("p", null, q.heard)); right.appendChild(h); }
     if (q.answer) { const a = el("div", "answer"); a.append(el("div", "cap", "Answer"), el("p", null, q.answer)); right.appendChild(a); }
     card.append(left, mid, right);
     if (q.answer && lastAnswers[q.id] !== q.answer) { card.classList.add("flash"); setTimeout(() => card.classList.remove("flash"), 1600); }
@@ -293,9 +305,13 @@ function render(s) {
   });
   seenDecisions = s.decisions.length;
 
+  const is = $("ideas-stack"); is.replaceChildren();
+  (s.ideas || []).forEach((d, i) => { const n = el("div", "note"); n.append(el("span", "n", String(i + 1).padStart(2, "0")), el("p", null, d)); is.appendChild(n); });
+
   const rl = $("research-list"); rl.replaceChildren();
   (s.research || []).forEach(r => {
     const box = el("div", "quiet");
+    if (r.flag) { const f = tag("parked"); f.lastChild.textContent = r.flag; f.style.marginBottom = "16px"; box.appendChild(f); }
     box.append(el("div", "cap", r.label + " · " + r.path));
     const max = Math.max(...r.rows.map(x => Number(x[1]) || 0), 1);
     r.rows.forEach(([name, val]) => {
