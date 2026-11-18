@@ -1,0 +1,2626 @@
+[
+ {
+  "dry": true,
+  "method": "PATCH",
+  "path": "/modules/446b91f3-57b9-482f-abe3-8b648cf1a7fc/",
+  "body": {
+   "name": "Decisions",
+   "description": "Settled decisions with dated records. Follow-up work lives in its delivery module; unresolved questions remain actionable tickets."
+  }
+ },
+ {
+  "dry": true,
+  "method": "PATCH",
+  "path": "/modules/95f78ef1-b8b8-4d49-a58d-a431738a66e2/",
+  "body": {
+   "name": "Sell",
+   "description": "Alex and Meagan lead sales to solo operators selling online. Sell tested services and tools through email and text, alongside free early build clients and portal testers. No agreed numerical launch targets yet."
+  }
+ },
+ {
+  "dry": true,
+  "method": "PATCH",
+  "path": "/modules/8c39d0db-1c21-4d53-9f2b-4f076a77e1c3/",
+  "body": {
+   "name": "Market",
+   "description": "Daily Instagram and TikTok build videos, shared scripts and weekly filming, warm email, AEO and cold email after domain warm-up. Meagan has no public-face obligation. Human approval for every send, post and spend."
+  }
+ },
+ {
+  "dry": true,
+  "method": "PATCH",
+  "path": "/modules/abef9594-e18b-483f-baf1-1759421bc6eb/",
+  "body": {
+   "name": "Canvas",
+   "description": "Customer-facing canvas for websites, video and 3D, also used for our launch assets. Excalidraw, React Flow and Mish's media runtime; Savee and Rebrand links only; no Paper. The C-items due Dec 28 and the Jan 14 scope are confirmed by Devin at the Nov 23 review (ZAB-22)."
+  }
+ },
+ {
+  "dry": true,
+  "method": "PATCH",
+  "path": "/modules/659207f4-d2be-46e5-866e-f2186c9058cd/",
+  "body": {
+   "name": "Platform",
+   "description": "Devin leads domain MCPs, queue tooling and shared platform integration. Client data remains in zs-business; agents need approval of the exact action before writing client data."
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/modules/",
+  "body": {
+   "name": "Self-serve portal",
+   "description": "Guided business setup, customer accounts, tier limits, billing, refunds and account-data deletion. Complete for the Jan 14 friends-and-family soft launch; fix bugs Jan 15-27; open publicly Jan 27."
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/cycles/",
+  "body": {
+   "name": "W9 Jan 15-21 Bug fixes",
+   "start_date": "2027-01-15T00:00:01Z",
+   "end_date": "2027-01-21T23:59:59Z",
+   "project_id": "0de778e4-b5fb-4ec6-9cff-93f9d923fda2"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/cycles/",
+  "body": {
+   "name": "W10 Jan 22-27 PUBLIC GO-LIVE",
+   "start_date": "2027-01-22T00:00:01Z",
+   "end_date": "2027-01-27T23:59:59Z",
+   "project_id": "0de778e4-b5fb-4ec6-9cff-93f9d923fda2"
+  }
+ },
+ {
+  "dry": true,
+  "method": "PATCH",
+  "path": "/issues/2401cc2c-437b-40a5-990e-61f5e4d8e9ee/",
+  "body": {
+   "assignees": [
+    "3ca5d7dc-421e-4c7b-8ca8-6abcd37a2a25"
+   ],
+   "labels": [
+    "19ec9da3-5d9c-4b23-a7ec-4aae3682f50b"
+   ],
+   "description_html": "<div><p>Draft ranking in research/02-meeting-questions/answers.md section 1. If no other pick by Nov 20, the default is v3: AEO/SEO + AI-ready site + booking for one local niche, AI receptionist as upsell.</p><p><strong>Done when:</strong> Done when the chosen customer, agency and self-serve versions, and Jan 14 product scope are recorded on the ticket.</p></div>",
+   "name": "Record the business and customer decision",
+   "target_date": "2026-11-17",
+   "state": "36bc6c8f-0f1c-484c-a59b-a90a70422874"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/2401cc2c-437b-40a5-990e-61f5e4d8e9ee/comments/",
+  "body": {
+   "comment_html": "<p>Settled Nov 17: help solo operators selling products or services online start and run a business on AI. Agency delivery runs now; Jan 14 includes the guided business flow, agency, enterprise option and customer-facing canvas. No single local niche. Delivery work is tracked separately.</p>"
+  }
+ },
+ {
+  "dry": true,
+  "method": "PATCH",
+  "path": "/issues/4f1b60db-478a-445a-8abb-7a251b89dc42/",
+  "body": {
+   "assignees": [
+    "65c985c1-df10-408e-b443-05aa1b74a3f2",
+    "a36f056f-5051-4acb-bda3-3db0c550a6a6"
+   ],
+   "labels": [
+    "78ba4331-a531-436d-a811-1ac5114ad200"
+   ],
+   "description_html": "<div><p>Start from answers.md section 2. Refresh monthly with sources (last30days skill, WebSearch).</p><p><strong>Done when:</strong> Done when the first refreshed list has dated entries, source links and a clear distinction between proven results and trends.</p></div>",
+   "name": "Refresh the proven and trending list",
+   "priority": "low",
+   "target_date": "2026-11-30",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0"
+  }
+ },
+ {
+  "dry": true,
+  "method": "DELETE",
+  "path": "/modules/446b91f3-57b9-482f-abe3-8b648cf1a7fc/module-issues/4f1b60db-478a-445a-8abb-7a251b89dc42/",
+  "body": null
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/modules/8c39d0db-1c21-4d53-9f2b-4f076a77e1c3/module-issues/",
+  "body": {
+   "issues": [
+    "4f1b60db-478a-445a-8abb-7a251b89dc42"
+   ]
+  }
+ },
+ {
+  "dry": true,
+  "method": "DELETE",
+  "path": "/cycles/00985d16-3795-491b-aaac-a66b9ad99299/cycle-issues/4f1b60db-478a-445a-8abb-7a251b89dc42/",
+  "body": null
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/cycles/45526318-3da1-4894-b03b-093be46c6154/cycle-issues/",
+  "body": {
+   "issues": [
+    "4f1b60db-478a-445a-8abb-7a251b89dc42"
+   ]
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/4f1b60db-478a-445a-8abb-7a251b89dc42/comments/",
+  "body": {
+   "comment_html": "<p>Keep the existing monthly refresh requirement. Research informs the agreed offer; it does not reopen the customer decision or gate delivery.</p>"
+  }
+ },
+ {
+  "dry": true,
+  "method": "PATCH",
+  "path": "/issues/f270ab8a-60ed-4a58-b21b-34f86abbc71e/",
+  "body": {
+   "assignees": [
+    "3ca5d7dc-421e-4c7b-8ca8-6abcd37a2a25"
+   ],
+   "labels": [
+    "19ec9da3-5d9c-4b23-a7ec-4aae3682f50b"
+   ],
+   "description_html": "<div><p>answers.md section 3 lists channels, tools and what stays human.</p><p><strong>Done when:</strong> Done when the channel decision is logged and the remaining workflow implementation has a separate ticket.</p></div>",
+   "name": "Record the marketing channels",
+   "target_date": "2026-11-17",
+   "state": "36bc6c8f-0f1c-484c-a59b-a90a70422874"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/f270ab8a-60ed-4a58-b21b-34f86abbc71e/comments/",
+  "body": {
+   "comment_html": "<p>Settled Nov 17: daily build-in-public Instagram and TikTok videos first, warm email second, AEO alongside. filming has no separate director. Tool-per-step workflow work moves to &#x27;Set up the marketing workflow&#x27;. Warm-message approval and sending roles remain open on ZAB-55.</p>"
+  }
+ },
+ {
+  "dry": true,
+  "method": "PATCH",
+  "path": "/issues/668524cb-22a8-4b0c-bbdb-9add165db743/",
+  "body": {
+   "assignees": [
+    "65c985c1-df10-408e-b443-05aa1b74a3f2",
+    "a383027d-5b49-49ff-bc0c-f4feb68ed1fb"
+   ],
+   "labels": [
+    "78ba4331-a531-436d-a811-1ac5114ad200"
+   ],
+   "description_html": "<div><p>Start from answers.md section 4. For each channel list 3-5 leaders with links and their 3 most-viewed relevant videos. Add transcripts of the top 10 to NotebookLM Second Brain.</p><p><strong>Done when:</strong> Done when the selected channels have sourced creator examples, relevant video links and dated view counts, with the top ten transcripts and NotebookLM source IDs recorded.</p></div>",
+   "name": "Build the marketing watchlist",
+   "target_date": "2026-11-23",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0"
+  }
+ },
+ {
+  "dry": true,
+  "method": "DELETE",
+  "path": "/modules/446b91f3-57b9-482f-abe3-8b648cf1a7fc/module-issues/668524cb-22a8-4b0c-bbdb-9add165db743/",
+  "body": null
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/modules/8c39d0db-1c21-4d53-9f2b-4f076a77e1c3/module-issues/",
+  "body": {
+   "issues": [
+    "668524cb-22a8-4b0c-bbdb-9add165db743"
+   ]
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/668524cb-22a8-4b0c-bbdb-9add165db743/comments/",
+  "body": {
+   "comment_html": "<p>Prioritise examples useful for build-in-public videos, warm outreach and AEO. Research must support the shared scripts and calendar.</p>"
+  }
+ },
+ {
+  "dry": true,
+  "method": "PATCH",
+  "path": "/issues/31860191-e798-4d9a-9743-b2df766f1cef/",
+  "body": {
+   "assignees": [
+    "aa372721-35cc-4d16-b1d9-10544c1b8b50"
+   ],
+   "labels": [
+    "19ec9da3-5d9c-4b23-a7ec-4aae3682f50b"
+   ],
+   "description_html": "<div><p>answers.md section 5 + plan section 4. Proposed first roles: content writer, UGC video maker, SEO/AEO writer.</p><p><strong>Done when:</strong> Done when role priorities are logged and profile implementation is assigned to ZAB-18.</p></div>",
+   "name": "Record the first agent roles",
+   "target_date": "2026-11-17",
+   "state": "36bc6c8f-0f1c-484c-a59b-a90a70422874"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/31860191-e798-4d9a-9743-b2df766f1cef/comments/",
+  "body": {
+   "comment_html": "<p>Settled Nov 17: SEO/AEO writer first, then content writer, then sales. Video and marketing agents follow when the canvas supports them. ZAB-18 must define model lanes, allowed tools, completion checks and approval gates.</p>"
+  }
+ },
+ {
+  "dry": true,
+  "method": "PATCH",
+  "path": "/issues/0f0b00f9-cf7b-4544-8aaf-9c2b112bf1d3/",
+  "body": {
+   "assignees": [
+    "65c985c1-df10-408e-b443-05aa1b74a3f2",
+    "a383027d-5b49-49ff-bc0c-f4feb68ed1fb"
+   ],
+   "labels": [
+    "78ba4331-a531-436d-a811-1ac5114ad200"
+   ],
+   "description_html": "<div><p>Apply the answers.md section 6 checklist to our own site: crawler access, schema, direct-answer blocks, entity mentions, AI-search visibility for 20 target prompts.</p><p><strong>Done when:</strong> Done when crawler access, schema, answer blocks and entity evidence are checked, and a dated baseline for 20 target prompts across ChatGPT, Perplexity and Google AI Mode is recorded.</p></div>",
+   "name": "Audit ZeroSum's AEO baseline",
+   "target_date": "2026-11-23",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0"
+  }
+ },
+ {
+  "dry": true,
+  "method": "DELETE",
+  "path": "/modules/446b91f3-57b9-482f-abe3-8b648cf1a7fc/module-issues/0f0b00f9-cf7b-4544-8aaf-9c2b112bf1d3/",
+  "body": null
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/modules/8c39d0db-1c21-4d53-9f2b-4f076a77e1c3/module-issues/",
+  "body": {
+   "issues": [
+    "0f0b00f9-cf7b-4544-8aaf-9c2b112bf1d3"
+   ]
+  }
+ },
+ {
+  "dry": true,
+  "method": "PATCH",
+  "path": "/issues/d91e8a67-e4f4-4a9f-92da-f932d4a41a54/",
+  "body": {
+   "assignees": [
+    "3ca5d7dc-421e-4c7b-8ca8-6abcd37a2a25",
+    "b58a626d-c63c-48a0-974c-ea52c79943f5"
+   ],
+   "labels": [
+    "26c35ba2-243e-4af5-9665-76005f213d71"
+   ],
+   "description_html": "<div><p>Start now on the v3 default offer (AEO/SEO + site + booking, receptionist upsell) with the 100m-offers and 100m-leads skills. Revise if ZAB-1 picks a different model.</p><p><strong>Done when:</strong> Done when both briefs reflect the current customer, prices, channels and refund policy, and Alex and Meagan record acceptance.</p></div>",
+   "name": "Write the offer and leads briefs",
+   "target_date": "2026-11-23",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0"
+  }
+ },
+ {
+  "dry": true,
+  "method": "DELETE",
+  "path": "/modules/446b91f3-57b9-482f-abe3-8b648cf1a7fc/module-issues/d91e8a67-e4f4-4a9f-92da-f932d4a41a54/",
+  "body": null
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/modules/95f78ef1-b8b8-4d49-a58d-a431738a66e2/module-issues/",
+  "body": {
+   "issues": [
+    "d91e8a67-e4f4-4a9f-92da-f932d4a41a54"
+   ]
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/d91e8a67-e4f4-4a9f-92da-f932d4a41a54/comments/",
+  "body": {
+   "comment_html": "<p>Use Launch Kit $1,500; founding $750 for the first three clients with case-study rights; Care $99/month. Self-serve is Solo $49, Pro $99 and Enterprise $499/month, including the first month, with no trial and a 14-day no-questions refund followed by account-data deletion. Record Meagan&#x27;s dissent without changing the agreed prices. Preserve the established-business ladder and $200 founder-hour floor. Devin&#x27;s tier-limit draft is separate and due Dec 1.</p>"
+  }
+ },
+ {
+  "dry": true,
+  "method": "PATCH",
+  "path": "/issues/efec9b88-99f3-4563-8aed-ec3404ac882c/",
+  "body": {
+   "assignees": [
+    "aa372721-35cc-4d16-b1d9-10544c1b8b50"
+   ],
+   "labels": [
+    "19ec9da3-5d9c-4b23-a7ec-4aae3682f50b"
+   ],
+   "description_html": "<div><p>Devin 2026-11-17: build the canvas now, in parallel with selling, for a 2027-01-14 launch. Prototype for our own use and study, never sold. Paper ToS 4(iv) bars use for a competing service, so Paper is not used in the canvas track. Plan: plans/v3-launch-plan-jan14.md section 3.</p><p><strong>Done when:</strong> Done when the reversal of the private-only decision and the retained technical constraints are recorded.</p></div>",
+   "name": "Record the customer-facing canvas decision",
+   "target_date": "2026-11-17",
+   "state": "36bc6c8f-0f1c-484c-a59b-a90a70422874"
+  }
+ },
+ {
+  "dry": true,
+  "method": "DELETE",
+  "path": "/modules/abef9594-e18b-483f-baf1-1759421bc6eb/module-issues/efec9b88-99f3-4563-8aed-ec3404ac882c/",
+  "body": null
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/modules/446b91f3-57b9-482f-abe3-8b648cf1a7fc/module-issues/",
+  "body": {
+   "issues": [
+    "efec9b88-99f3-4563-8aed-ec3404ac882c"
+   ]
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/cycles/00985d16-3795-491b-aaac-a66b9ad99299/cycle-issues/",
+  "body": {
+   "issues": [
+    "efec9b88-99f3-4563-8aed-ec3404ac882c"
+   ]
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/efec9b88-99f3-4563-8aed-ec3404ac882c/comments/",
+  "body": {
+   "comment_html": "<p>Round 2 reversed &#x27;private prototype, never sold&#x27;. The canvas ships in the product on Jan 14; its exact Jan 14 scope (sites, video, 3D) is confirmed at the Nov 23 review (ZAB-22). Reuse Excalidraw, React Flow and Mish&#x27;s media runtime; Savee and Rebrand remain live links only; Paper stays out. Customer-facing provider permissions remain open on ZAB-56.</p>"
+  }
+ },
+ {
+  "dry": true,
+  "method": "PATCH",
+  "path": "/issues/8b990fbc-409a-4287-b670-a5a6fbf06704/",
+  "body": {
+   "assignees": [
+    "aa372721-35cc-4d16-b1d9-10544c1b8b50"
+   ],
+   "labels": [],
+   "description_html": "<div><p>Cancelled 2026-11-17 by the v3 canvas decision (ZAB-8). Team members may still use Paper for ordinary design work outside the canvas track.</p><p><strong>Done when:</strong> Done when the cancellation records that Paper is excluded from the canvas track.</p></div>",
+   "name": "Paper canvas test cancelled",
+   "target_date": "2026-11-17",
+   "state": "12b26405-484d-4c77-9e66-3211e4a7f65f"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/cycles/00985d16-3795-491b-aaac-a66b9ad99299/cycle-issues/",
+  "body": {
+   "issues": [
+    "8b990fbc-409a-4287-b670-a5a6fbf06704"
+   ]
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/8b990fbc-409a-4287-b670-a5a6fbf06704/comments/",
+  "body": {
+   "comment_html": "<p>Retain cancellation: the Nov 17 ZAB-8 decision excludes Paper from this track. Do not revive the earlier comparison or conditional Paper test.</p>"
+  }
+ },
+ {
+  "dry": true,
+  "method": "PATCH",
+  "path": "/issues/97050159-fe94-4786-9f5d-1c39cb399e06/",
+  "body": {
+   "assignees": [
+    "aa372721-35cc-4d16-b1d9-10544c1b8b50",
+    "9a4f3ec0-f58f-4bed-b5cf-e970cb917fd3"
+   ],
+   "labels": [],
+   "description_html": "<div><p>Feeds canvas C2. Read our own saves/boards live; keep links, IDs and source URLs; cache 24 h max; do not copy Savee's catalogue into zs-design.</p><p><strong>Done when:</strong> Done when the live panel reads permitted Savee saves and boards, pins source links, and keeps no catalogue copy or cache beyond 24 hours.</p></div>",
+   "name": "Connect Savee links",
+   "target_date": "2026-11-23",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/97050159-fe94-4786-9f5d-1c39cb399e06/comments/",
+  "body": {
+   "comment_html": "<p>Complete before ZAB-23. Preserve the recorded links-only restrictions.</p>"
+  }
+ },
+ {
+  "dry": true,
+  "method": "PATCH",
+  "path": "/issues/c0c2a7d9-6d81-4e44-94f4-d6944f3cc9d2/",
+  "body": {
+   "assignees": [
+    "aa372721-35cc-4d16-b1d9-10544c1b8b50",
+    "9a4f3ec0-f58f-4bed-b5cf-e970cb917fd3"
+   ],
+   "labels": [],
+   "description_html": "<div><p>Authenticate with the agent-login ladder (ZS Vault). Live search only; pin links to boards; no reference packs.</p><p><strong>Done when:</strong> Done when authenticated live search works and ten linked cases for one industry appear in the panel without copied reference packs.</p></div>",
+   "name": "Connect Rebrand search",
+   "target_date": "2026-11-23",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0"
+  }
+ },
+ {
+  "dry": true,
+  "method": "DELETE",
+  "path": "/cycles/45526318-3da1-4894-b03b-093be46c6154/cycle-issues/c0c2a7d9-6d81-4e44-94f4-d6944f3cc9d2/",
+  "body": null
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/cycles/00985d16-3795-491b-aaac-a66b9ad99299/cycle-issues/",
+  "body": {
+   "issues": [
+    "c0c2a7d9-6d81-4e44-94f4-d6944f3cc9d2"
+   ]
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/c0c2a7d9-6d81-4e44-94f4-d6944f3cc9d2/comments/",
+  "body": {
+   "comment_html": "<p>Move from W2 to W1 so ZAB-23 can complete after authentication. Retain live-search and links-only restrictions.</p>"
+  }
+ },
+ {
+  "dry": true,
+  "method": "PATCH",
+  "path": "/issues/618eb4b2-9b02-4255-8fc9-c30766d61c0b/",
+  "body": {
+   "assignees": [
+    "aa372721-35cc-4d16-b1d9-10544c1b8b50",
+    "b58a626d-c63c-48a0-974c-ea52c79943f5"
+   ],
+   "labels": [],
+   "description_html": "<div><p>One 15-second ZeroSum ad: shot list, Higgsfield frames, image-to-video, HyperFrames captions. Feeds canvas C4. Cap 100 credits a day; log job IDs; download within 7 days.</p><p><strong>Done when:</strong> Done when an owned-input 15-second storyboard produces frames, clips, captions and an MP4, with rights, Higgsfield job IDs and actual credit use recorded.</p></div>",
+   "name": "Test the storyboard pipeline",
+   "target_date": "2026-11-30",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/618eb4b2-9b02-4255-8fc9-c30766d61c0b/comments/",
+  "body": {
+   "comment_html": "<p>The 100-credit daily and 750-credit cycle caps were removed by the Nov 17 grill. Download generated media within seven days. Any additional purchase or paid provider fallback needs human approval.</p>"
+  }
+ },
+ {
+  "dry": true,
+  "method": "PATCH",
+  "path": "/issues/ad96767b-f8a9-45a6-807f-673edcf0939c/",
+  "body": {
+   "assignees": [
+    "aa372721-35cc-4d16-b1d9-10544c1b8b50"
+   ],
+   "labels": [],
+   "description_html": "<div><p>Not found under ~/projects or the home folder, and not in zs-memory (checked 2026-11-17).</p><p><strong>Done when:</strong> Done when the recorded cancellation explains that the selected Mish runtime removes the need for a clone path.</p></div>",
+   "name": "Higgsfield clone search cancelled",
+   "target_date": "2026-11-17",
+   "state": "12b26405-484d-4c77-9e66-3211e4a7f65f"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/cycles/00985d16-3795-491b-aaac-a66b9ad99299/cycle-issues/",
+  "body": {
+   "issues": [
+    "ad96767b-f8a9-45a6-807f-673edcf0939c"
+   ]
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/ad96767b-f8a9-45a6-807f-673edcf0939c/comments/",
+  "body": {
+   "comment_html": "<p>Retain the existing audit cancellation: clones are study-only, Mish already bundles the relevant Higgsfield and HyperFrames tooling, and no clone path is needed.</p>"
+  }
+ },
+ {
+  "dry": true,
+  "method": "PATCH",
+  "path": "/issues/7c9155cb-8689-4497-a7c3-8bb0be4af4ed/",
+  "body": {
+   "assignees": [
+    "aa372721-35cc-4d16-b1d9-10544c1b8b50",
+    "9a4f3ec0-f58f-4bed-b5cf-e970cb917fd3"
+   ],
+   "labels": [],
+   "description_html": "<div><p>Contract in research/01-mcp-discovery/design-mcp-research/START-HERE.md. Read-only; cites record IDs; reports stale sources.</p><p><strong>Done when:</strong> Done when business.operating_brief is registered, passes its tests, cites authoritative record IDs and reports stale sources without writing client data.</p></div>",
+   "name": "Add the business brief MCP tool",
+   "target_date": "2026-12-07",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/7c9155cb-8689-4497-a7c3-8bb0be4af4ed/comments/",
+  "body": {
+   "comment_html": "<p>Supersede the old queue comment requiring a paid pilot first. Platform and Sell run in parallel.</p>"
+  }
+ },
+ {
+  "dry": true,
+  "method": "PATCH",
+  "path": "/issues/7146b060-8002-4cb9-98cb-b9206631afab/",
+  "body": {
+   "assignees": [
+    "aa372721-35cc-4d16-b1d9-10544c1b8b50",
+    "9a4f3ec0-f58f-4bed-b5cf-e970cb917fd3"
+   ],
+   "labels": [],
+   "description_html": "<div><p>Audience, consent/suppression, assets, mailbox readiness, approval state. Read-only.</p><p><strong>Done when:</strong> Done when marketing.campaign_readiness reports audience, suppression, assets, mailbox readiness and approval evidence, with tests and no sends or client-data writes.</p></div>",
+   "name": "Add the campaign readiness MCP tool",
+   "target_date": "2026-12-14",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/7146b060-8002-4cb9-98cb-b9206631afab/comments/",
+  "body": {
+   "comment_html": "<p>Supersede the old paid-pilot prerequisite. Missing approval or readiness evidence must be reported explicitly.</p>"
+  }
+ },
+ {
+  "dry": true,
+  "method": "PATCH",
+  "path": "/issues/fff313bd-2cbb-478a-af0c-f781638e63c8/",
+  "body": {
+   "assignees": [
+    "aa372721-35cc-4d16-b1d9-10544c1b8b50",
+    "9a4f3ec0-f58f-4bed-b5cf-e970cb917fd3"
+   ],
+   "labels": [],
+   "description_html": "<div><p>Reference manifest with visual handles, tokens, rights and missing coverage. Canvas C6 calls it.</p><p><strong>Done when:</strong> Done when design.research_brief returns reference handles, tokens, rights and missing coverage, and passes tests on owned fixtures.</p></div>",
+   "name": "Add the design research MCP tool",
+   "target_date": "2026-12-21",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/fff313bd-2cbb-478a-af0c-f781638e63c8/comments/",
+  "body": {
+   "comment_html": "<p>Keep this available for C6. Supersede the old paid-pilot prerequisite.</p>"
+  }
+ },
+ {
+  "dry": true,
+  "method": "PATCH",
+  "path": "/issues/0142d7af-ff9f-4ba3-8549-93cc7dfaac97/",
+  "body": {
+   "assignees": [
+    "3ca5d7dc-421e-4c7b-8ca8-6abcd37a2a25"
+   ],
+   "labels": [
+    "26c35ba2-243e-4af5-9665-76005f213d71"
+   ],
+   "description_html": "<div><p>Default channels until ZAB-3 decides: founder build-log clips + AEO articles. Assets made in the canvas once C4 lands. A human approves each publish.</p><p><strong>Done when:</strong> Done when W1&#x27;s daily Instagram and TikTok build-video posts have approval and publication links, and the Nov 23 meeting films the next week&#x27;s batch in under an hour.</p></div>",
+   "name": "Start daily build videos",
+   "target_date": "2026-11-23",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0"
+  }
+ },
+ {
+  "dry": true,
+  "method": "DELETE",
+  "path": "/cycles/64811853-8789-4263-9578-9e323fea9f92/cycle-issues/0142d7af-ff9f-4ba3-8549-93cc7dfaac97/",
+  "body": null
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/cycles/00985d16-3795-491b-aaac-a66b9ad99299/cycle-issues/",
+  "body": {
+   "issues": [
+    "0142d7af-ff9f-4ba3-8549-93cc7dfaac97"
+   ]
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/0142d7af-ff9f-4ba3-8549-93cc7dfaac97/comments/",
+  "body": {
+   "comment_html": "<p>Replace the stale five-clips quota with the agreed daily series. Use build b-roll before the first batch session; do not claim missed posts were published. The team shares scripts and films 60-second videos; no separate director and no public-face obligation for Meagan. Later cycles have their own video tickets. Continuing AEO work has a separate publication ticket.</p>"
+  }
+ },
+ {
+  "dry": true,
+  "method": "PATCH",
+  "path": "/issues/b411f356-b5a7-4408-a436-0ff6f243024b/",
+  "body": {
+   "assignees": [
+    "aa372721-35cc-4d16-b1d9-10544c1b8b50",
+    "b58a626d-c63c-48a0-974c-ea52c79943f5"
+   ],
+   "labels": [
+    "26c35ba2-243e-4af5-9665-76005f213d71"
+   ],
+   "description_html": "<div><p>Roles from v3 section 4: content writer, UGC/video maker, SEO/AEO writer, sales-ops. One file per role in agents/: model lane, allowed MCP tools, done-check, what a human approves.</p><p><strong>Done when:</strong> Done when SEO/AEO, content and sales profiles define model lanes, allowed tools, inputs, deliverables, completion checks and approval gates, and Devin approves a fixture run for each.</p></div>",
+   "name": "Build the first three role agents",
+   "target_date": "2026-11-23",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/b411f356-b5a7-4408-a436-0ff6f243024b/comments/",
+  "body": {
+   "comment_html": "<p>Implement ZAB-5&#x27;s settled priorities. Agents read client data; exact client-data writes, real sends, public posts and new spend require human approval. Keep one review round, then escalate.</p>"
+  }
+ },
+ {
+  "dry": true,
+  "method": "PATCH",
+  "path": "/issues/1f73f73c-236d-49a2-879b-774f1c577011/",
+  "body": {
+   "assignees": [
+    "aa372721-35cc-4d16-b1d9-10544c1b8b50"
+   ],
+   "labels": [],
+   "description_html": "<div><p>Sign-up is invite-only. Need names and emails.</p><p><strong>Done when:</strong> Done when Devin, Alex, Meagan and the five agent accounts are confirmed as ZAB members.</p></div>",
+   "name": "Confirm team access",
+   "target_date": "2026-11-17",
+   "state": "36bc6c8f-0f1c-484c-a59b-a90a70422874"
+  }
+ },
+ {
+  "dry": true,
+  "method": "PATCH",
+  "path": "/issues/d3cbcfff-7872-4ae8-8f76-c437b11aeca2/",
+  "body": {
+   "assignees": [
+    "aa372721-35cc-4d16-b1d9-10544c1b8b50"
+   ],
+   "labels": [
+    "19ec9da3-5d9c-4b23-a7ec-4aae3682f50b"
+   ],
+   "description_html": "<div><p>plans/v3-launch-plan-jan14.md. v1 and v2 kept for reference; audits in plans/audit/.</p><p><strong>Done when:</strong> Done when track ownership, parallel delivery, Monday reviews, daily check-ins and same-day decision logging are recorded.</p></div>",
+   "name": "Record owners and team rhythm",
+   "target_date": "2026-11-17",
+   "state": "36bc6c8f-0f1c-484c-a59b-a90a70422874"
+  }
+ },
+ {
+  "dry": true,
+  "method": "DELETE",
+  "path": "/modules/2f115f81-7517-4802-80a5-7c8c9e37fc62/module-issues/d3cbcfff-7872-4ae8-8f76-c437b11aeca2/",
+  "body": null
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/modules/446b91f3-57b9-482f-abe3-8b648cf1a7fc/module-issues/",
+  "body": {
+   "issues": [
+    "d3cbcfff-7872-4ae8-8f76-c437b11aeca2"
+   ]
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/d3cbcfff-7872-4ae8-8f76-c437b11aeca2/comments/",
+  "body": {
+   "comment_html": "<p>Platform: Devin. Canvas: Alex and Devin. Sell: Alex and Meagan. Market: Meagan and Alex. No cross-track sales gates or required sales calls. Monday reviews replace Tuesday meetings. Daily board updates say done, next and stuck. Higgsfield credit caps are removed; job IDs remain required. Weekly execution is tracked separately.</p>"
+  }
+ },
+ {
+  "dry": true,
+  "method": "PATCH",
+  "path": "/issues/e2e745e4-743c-440d-9956-19fdae569ea6/",
+  "body": {
+   "assignees": [
+    "aa372721-35cc-4d16-b1d9-10544c1b8b50",
+    "9a4f3ec0-f58f-4bed-b5cf-e970cb917fd3"
+   ],
+   "labels": [],
+   "description_html": "<div><p>From plans/v2-fable-refined-plan.md section 5 (Tool fixes). Commit zs-plane changes in ~/bin.</p><h3>Done when</h3><p>setup_zab.py --dry-run prints 0 changes on a second run; zs-plane next --project ZAB --role builder lists only builder tickets with closed dependencies; zs-plane stale --project ZAB lists a test ticket left in Agent working</p></div><p><strong>Done when:</strong> Done when role filtering and dependency handling pass, stale work is reported, setup dry-run is idempotent, and the single-poller limit is documented.</p>",
+   "name": "Fix agent queue selection",
+   "target_date": "2026-11-23",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/modules/659207f4-d2be-46e5-866e-f2186c9058cd/module-issues/",
+  "body": {
+   "issues": [
+    "e2e745e4-743c-440d-9956-19fdae569ea6"
+   ]
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/cycles/00985d16-3795-491b-aaac-a66b9ad99299/cycle-issues/",
+  "body": {
+   "issues": [
+    "e2e745e4-743c-440d-9956-19fdae569ea6"
+   ]
+  }
+ },
+ {
+  "dry": true,
+  "method": "PATCH",
+  "path": "/issues/3195cf89-0338-4a76-834a-1230cc8cc55a/",
+  "body": {
+   "assignees": [
+    "aa372721-35cc-4d16-b1d9-10544c1b8b50",
+    "9a4f3ec0-f58f-4bed-b5cf-e970cb917fd3"
+   ],
+   "labels": [],
+   "description_html": "<div><p>Plan: plans/v3-launch-plan-jan14.md section 3. Private app in this repo. Reuse Excalidraw (MIT). Inactive artboards render as snapshots; live iframe only on focus.</p><p><strong>Done when:</strong> Done when the Excalidraw app saves and reopens three artboards intact, uses snapshots for inactive artboards and mounts a live preview only on focus.</p></div>",
+   "name": "C1: Build the canvas board",
+   "target_date": "2026-11-23",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/3195cf89-0338-4a76-834a-1230cc8cc55a/comments/",
+  "body": {
+   "comment_html": "<p>This remains a build ticket despite carrying grill decisions. Devin said all items under discussion must pass; the C-items due Dec 28 and the Jan 14 scope are confirmed at the Nov 23 review; do not use the old private-only scope.</p>"
+  }
+ },
+ {
+  "dry": true,
+  "method": "PATCH",
+  "path": "/issues/4fec85c5-69d1-4884-b0e1-f5915f757d7e/",
+  "body": {
+   "assignees": [
+    "aa372721-35cc-4d16-b1d9-10544c1b8b50",
+    "9a4f3ec0-f58f-4bed-b5cf-e970cb917fd3"
+   ],
+   "labels": [],
+   "description_html": "<div><p>Plan: plans/v3-launch-plan-jan14.md section 3. Depends on ZAB-10 (Savee) and ZAB-11 (Rebrand). zs-design via find_references / rerank_references.</p><p><strong>Done when:</strong> Done when zs-design, Savee and Rebrand panels pin links with source and rights notes, and third-party cache expires within 24 hours.</p></div>",
+   "name": "C2: Add reference panels",
+   "target_date": "2026-11-23",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/4fec85c5-69d1-4884-b0e1-f5915f757d7e/comments/",
+  "body": {
+   "comment_html": "<p>Depends on ZAB-10, ZAB-11 and the board shell. Both connection tickets move into W1; sequence their completion before this ticket. No copied catalogues or reference packs.</p>"
+  }
+ },
+ {
+  "dry": true,
+  "method": "PATCH",
+  "path": "/issues/296f2d99-59d1-4ecc-ace1-57c551b1dc5d/",
+  "body": {
+   "assignees": [
+    "aa372721-35cc-4d16-b1d9-10544c1b8b50",
+    "9a4f3ec0-f58f-4bed-b5cf-e970cb917fd3"
+   ],
+   "labels": [],
+   "description_html": "<div><p>Plan: plans/v3-launch-plan-jan14.md section 3. xyflow MIT core only. Call Mish daemon media/higgsfield-runtime.ts; do not rewrite it. Cap 100 credits a day.</p><p><strong>Done when:</strong> Done when a brief-to-copy-to-image flow uses React Flow and Mish&#x27;s runtime, records job IDs and credit use, and marks downstream outputs stale after upstream edits.</p></div>",
+   "name": "C3: Add image flows",
+   "target_date": "2026-11-30",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/296f2d99-59d1-4ecc-ace1-57c551b1dc5d/comments/",
+  "body": {
+   "comment_html": "<p>The former 100-credit daily cap is removed. Keep board positions separate from flow dependencies; new purchases still need human approval.</p>"
+  }
+ },
+ {
+  "dry": true,
+  "method": "PATCH",
+  "path": "/issues/729d27f1-9404-4256-bf51-0321549dda6a/",
+  "body": {
+   "assignees": [
+    "aa372721-35cc-4d16-b1d9-10544c1b8b50",
+    "9a4f3ec0-f58f-4bed-b5cf-e970cb917fd3"
+   ],
+   "labels": [],
+   "description_html": "<div><p>Plan: plans/v3-launch-plan-jan14.md section 3. Shot list -&gt; frame per shot -&gt; clip per frame -&gt; timeline -&gt; render via HyperFrames or the premium-video-engine video.json manifest. Uses ZAB-12 learnings.</p><p><strong>Done when:</strong> Done when a shot-list-to-frames-to-clips-to-timeline flow renders a 15-second MP4 and saves versioned inputs and outputs with rights and job IDs.</p></div>",
+   "name": "C4: Add storyboard and video flows",
+   "target_date": "2026-12-07",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/729d27f1-9404-4256-bf51-0321549dda6a/comments/",
+  "body": {
+   "comment_html": "<p>Use ZAB-12&#x27;s results and the existing media runtimes. This acceptance example does not remove the separately scheduled long-video work.</p>"
+  }
+ },
+ {
+  "dry": true,
+  "method": "PATCH",
+  "path": "/issues/7344c8f8-39e0-4ead-af72-2cba095b5a59/",
+  "body": {
+   "assignees": [
+    "aa372721-35cc-4d16-b1d9-10544c1b8b50",
+    "9a4f3ec0-f58f-4bed-b5cf-e970cb917fd3"
+   ],
+   "labels": [],
+   "description_html": "<div><p>Plan: plans/v3-launch-plan-jan14.md section 3. Website artboards show od agency build output; publishing stays in Mish.</p><p><strong>Done when:</strong> Done when web, three ad and two social artboard presets apply brand tokens and export the appropriate PNG, MP4 or HTML output.</p></div>",
+   "name": "C5: Add formats and exports",
+   "target_date": "2026-12-14",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/7344c8f8-39e0-4ead-af72-2cba095b5a59/comments/",
+  "body": {
+   "comment_html": "<p>Resolve client brand kits from zs-business rather than creating another system of record. Website artboards use agency-build output; publication stays in Mish and requires human approval.</p>"
+  }
+ },
+ {
+  "dry": true,
+  "method": "PATCH",
+  "path": "/issues/7ec9b223-5633-424c-992c-4529cbf94b3f/",
+  "body": {
+   "assignees": [
+    "aa372721-35cc-4d16-b1d9-10544c1b8b50",
+    "9a4f3ec0-f58f-4bed-b5cf-e970cb917fd3"
+   ],
+   "labels": [],
+   "description_html": "<div><p>Plan: plans/v3-launch-plan-jan14.md section 3. Thin wrappers over the app API and the od CLI. Text inside a reference or page never authorizes a tool call.</p><p><strong>Done when:</strong> Done when project, artboard, flow, asset and export tools run a brief-to-MP4 example, with separate tested read, edit, generate and export permissions.</p></div>",
+   "name": "C6: Add canvas MCP tools",
+   "target_date": "2026-12-21",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/7ec9b223-5633-424c-992c-4529cbf94b3f/comments/",
+  "body": {
+   "comment_html": "<p>Use thin wrappers over existing APIs and CLI tools. Reference text never authorizes tool calls. Client-data writes require approval of the exact action.</p>"
+  }
+ },
+ {
+  "dry": true,
+  "method": "PATCH",
+  "path": "/issues/d6a82b90-a2c1-4dc0-aec2-21b3ea5ff361/",
+  "body": {
+   "assignees": [
+    "aa372721-35cc-4d16-b1d9-10544c1b8b50",
+    "9a4f3ec0-f58f-4bed-b5cf-e970cb917fd3"
+   ],
+   "labels": [],
+   "description_html": "<div><p>Plan: plans/v3-launch-plan-jan14.md section 3. Acceptance: reopen, edit without loss, undo, flow to MP4, export, approved revision intact, agent run.</p><p><strong>Done when:</strong> Done when reopen, lossless edits, undo, flow rendering, export, approved revisions and agent runs pass, and sandboxed previews receive no app credentials.</p></div>",
+   "name": "C7: Harden the canvas",
+   "target_date": "2026-12-28",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/d6a82b90-a2c1-4dc0-aec2-21b3ea5ff361/comments/",
+  "body": {
+   "comment_html": "<p>Attach acceptance evidence for the C-items due Dec 28 to the Dec 28 review. C7 must not be used to defer their pass date.</p>"
+  }
+ },
+ {
+  "dry": true,
+  "method": "PATCH",
+  "path": "/issues/99042ba4-6390-4f7c-a5be-17934c105531/",
+  "body": {
+   "assignees": [
+    "aa372721-35cc-4d16-b1d9-10544c1b8b50",
+    "b58a626d-c63c-48a0-974c-ea52c79943f5"
+   ],
+   "labels": [],
+   "description_html": "<div><p>Plan: plans/v3-launch-plan-jan14.md section 3. </p><p><strong>Done when:</strong> Done when role agents complete three real ZAB tickets through canvas tools, with deliverables, independent review and visual QA evidence.</p></div>",
+   "name": "C8: Run three real canvas tickets",
+   "target_date": "2027-01-04",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/99042ba4-6390-4f7c-a5be-17934c105531/comments/",
+  "body": {
+   "comment_html": "<p>Human approval remains required for any real send, public release or new spend. Three agent runs are a technical acceptance check, not a business launch target.</p>"
+  }
+ },
+ {
+  "dry": true,
+  "method": "PATCH",
+  "path": "/issues/18738263-8d94-4015-b52e-32706479273d/",
+  "body": {
+   "assignees": [
+    "aa372721-35cc-4d16-b1d9-10544c1b8b50",
+    "9a4f3ec0-f58f-4bed-b5cf-e970cb917fd3"
+   ],
+   "labels": [],
+   "description_html": "<div><p>Plan: plans/v3-launch-plan-jan14.md section 3. </p><p><strong>Done when:</strong> Done when the customer-facing canvas has no open urgent or high bugs and the tested version and regression evidence are linked.</p></div>",
+   "name": "C9: Test the canvas before soft launch",
+   "target_date": "2027-01-08",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/18738263-8d94-4015-b52e-32706479273d/comments/",
+  "body": {
+   "comment_html": "<p>This is the pre-soft-launch bug bash. It does not replace the Jan 15-27 tester bug-fix window.</p>"
+  }
+ },
+ {
+  "dry": true,
+  "method": "PATCH",
+  "path": "/issues/516209f5-90d4-4414-8e82-369df58c3978/",
+  "body": {
+   "assignees": [
+    "3ca5d7dc-421e-4c7b-8ca8-6abcd37a2a25"
+   ],
+   "labels": [
+    "26c35ba2-243e-4af5-9665-76005f213d71"
+   ],
+   "description_html": "<div><p>Plan: plans/v3-launch-plan-jan14.md section 3. </p><p><strong>Done when:</strong> Done when the canvas exports the launch video, three ad drafts, five social posts and landing hero, with rights lines and recorded human approval.</p></div>",
+   "name": "C10: Make the launch assets",
+   "target_date": "2027-01-12",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/516209f5-90d4-4414-8e82-369df58c3978/comments/",
+  "body": {
+   "comment_html": "<p>Keep ad production separate from paid placement. No ad spend follows automatically from this ticket. Assets support Jan 14 testing and the Jan 27 public campaign.</p>"
+  }
+ },
+ {
+  "dry": true,
+  "method": "PATCH",
+  "path": "/issues/b72d4b90-4263-4443-8b50-1ede9ac17e00/",
+  "body": {
+   "assignees": [
+    "65c985c1-df10-408e-b443-05aa1b74a3f2"
+   ],
+   "labels": [
+    "26c35ba2-243e-4af5-9665-76005f213d71"
+   ],
+   "description_html": "<div><p>Agents draft; humans send. Use the Offer Brief (ZAB-7).</p><p><strong>Done when:</strong> Done when warm candidates and their relationship context are recorded in zs-business, message drafts are ready, and unresolved sending roles and list sizes are linked to ZAB-55.</p></div>",
+   "name": "Build the warm list and message drafts",
+   "target_date": "2026-11-23",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/b72d4b90-4263-4443-8b50-1ede9ac17e00/comments/",
+  "body": {
+   "comment_html": "<p>Include the named greeting-card and ceramic-artist candidates and potential founder stories. Mark is an example, not a confirmed prospect. Remove the unagreed 50-name quota and assumed Devin-only approver. Keep contact records in zs-business; ticket comments link record IDs.</p>"
+  }
+ },
+ {
+  "dry": true,
+  "method": "PATCH",
+  "path": "/issues/7eb8a802-6056-4fd1-ac4b-3ca832394a7c/",
+  "body": {
+   "assignees": [
+    "3ca5d7dc-421e-4c7b-8ca8-6abcd37a2a25",
+    "9a4f3ec0-f58f-4bed-b5cf-e970cb917fd3"
+   ],
+   "labels": [
+    "26c35ba2-243e-4af5-9665-76005f213d71"
+   ],
+   "description_html": "<div><p>Read-only agent access to client data; a human approves every send.</p><p><strong>Done when:</strong> Done when a controlled booking reaches zs-business with the expected confirmation, and Meagan approves activation of the real booking and confirmation actions.</p></div>",
+   "name": "Test the agency booking flow",
+   "target_date": "2026-11-30",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/7eb8a802-6056-4fd1-ac4b-3ca832394a7c/comments/",
+  "body": {
+   "comment_html": "<p>Booking is optional access to the agency, not a required phone-sales process. Use fixtures for development; approve exact actions before writing real client records or sending confirmations.</p>"
+  }
+ },
+ {
+  "dry": true,
+  "method": "PATCH",
+  "path": "/issues/44932294-41be-4dbe-b560-5d7f3f292957/",
+  "body": {
+   "assignees": [
+    "65c985c1-df10-408e-b443-05aa1b74a3f2",
+    "b58a626d-c63c-48a0-974c-ea52c79943f5"
+   ],
+   "labels": [
+    "26c35ba2-243e-4af5-9665-76005f213d71"
+   ],
+   "description_html": "<div><p>From ZAB-7. Count paid pilots and cash, not asset counts.</p><p><strong>Done when:</strong> Done when the solo-operator offer, pricing and agreement templates reflect ZAB-7 and ZAB-48, and Alex and Meagan approve them.</p></div>",
+   "name": "Draft the solo offer and agreement",
+   "target_date": "2026-11-30",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/44932294-41be-4dbe-b560-5d7f3f292957/comments/",
+  "body": {
+   "comment_html": "<p>Include site, portfolio, booking, AEO setup and social profiles; distinguish permitted free build clients from the paid founding offer. Preserve the established-business ladder separately. Do not claim unagreed client or revenue targets.</p>"
+  }
+ },
+ {
+  "dry": true,
+  "method": "PATCH",
+  "path": "/issues/412da5e2-98d3-4bf7-8af6-e3ecd710233a/",
+  "body": {
+   "assignees": [
+    "3ca5d7dc-421e-4c7b-8ca8-6abcd37a2a25"
+   ],
+   "labels": [
+    "26c35ba2-243e-4af5-9665-76005f213d71"
+   ],
+   "description_html": "<div><p>Humans own sales calls and collections.</p><p><strong>Done when:</strong> Done when a client signs for a tested service or vetted tool and the agreement and first payment are recorded in zs-business.</p></div>",
+   "name": "Sign the first paid client",
+   "target_date": "2026-12-14",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/412da5e2-98d3-4bf7-8af6-e3ecd710233a/comments/",
+  "body": {
+   "comment_html": "<p>Sell by email and text; no required sales call. Free build clients are allowed alongside this milestone. Count only work in the Nov 17 launch window. This is not a three-client or $10,000 target and does not gate Platform or Canvas.</p>"
+  }
+ },
+ {
+  "dry": true,
+  "method": "PATCH",
+  "path": "/issues/371dc267-526b-4eb3-8aee-4a357960de62/",
+  "body": {
+   "assignees": [
+    "aa372721-35cc-4d16-b1d9-10544c1b8b50"
+   ],
+   "labels": [
+    "26c35ba2-243e-4af5-9665-76005f213d71"
+   ],
+   "description_html": "<div><p>Starts when the first pilot signs. Assets from the canvas. Client records and brand kit live in zs-business only.</p><p><strong>Done when:</strong> Done when an agreed client project delivers its site, AEO and booking scope and the client accepts it in writing, with approved changes and records in zs-business.</p></div>",
+   "name": "Deliver the first client project",
+   "target_date": "2026-12-21",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/371dc267-526b-4eb3-8aee-4a357960de62/comments/",
+  "body": {
+   "comment_html": "<p>Start after that client&#x27;s scope is agreed; a permitted free build client need not wait for ZAB-35. Use the owned delivery tools and available canvas assets. Earlier work does not satisfy this launch-window delivery.</p>"
+  }
+ },
+ {
+  "dry": true,
+  "method": "PATCH",
+  "path": "/issues/41f7c1da-63da-4892-9015-a00f119560e3/",
+  "body": {
+   "assignees": [
+    "65c985c1-df10-408e-b443-05aa1b74a3f2"
+   ],
+   "labels": [
+    "26c35ba2-243e-4af5-9665-76005f213d71"
+   ],
+   "description_html": "<div><p>Needs the client's written permission before publishing.</p><p><strong>Done when:</strong> Done when a case study uses verified delivery evidence and the client grants written permission for the exact public material.</p></div>",
+   "name": "Write the first client case study",
+   "target_date": "2026-12-28",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/41f7c1da-63da-4892-9015-a00f119560e3/comments/",
+  "body": {
+   "comment_html": "<p>Keep client records and permission evidence in zs-business. A free build client can supply a case study; that does not make it a paid pilot.</p>"
+  }
+ },
+ {
+  "dry": true,
+  "method": "PATCH",
+  "path": "/issues/05b70062-6b3f-41ff-a0e3-8d234079a2e5/",
+  "body": {
+   "assignees": [
+    "65c985c1-df10-408e-b443-05aa1b74a3f2"
+   ],
+   "labels": [
+    "26c35ba2-243e-4af5-9665-76005f213d71"
+   ],
+   "description_html": "<div><p>Built with od agency build; hero from canvas C10.</p><p><strong>Done when:</strong> Done when the approved solo-operator offer is live on zerosumsolutions.com with correct pricing, working booking and the AEO checklist passed.</p></div>",
+   "name": "Publish the solo offer and booking page",
+   "target_date": "2026-11-30",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0"
+  }
+ },
+ {
+  "dry": true,
+  "method": "DELETE",
+  "path": "/cycles/e3003a63-f68c-451f-98bd-feddf06deed0/cycle-issues/05b70062-6b3f-41ff-a0e3-8d234079a2e5/",
+  "body": null
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/cycles/45526318-3da1-4894-b03b-093be46c6154/cycle-issues/",
+  "body": {
+   "issues": [
+    "05b70062-6b3f-41ff-a0e3-8d234079a2e5"
+   ]
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/05b70062-6b3f-41ff-a0e3-8d234079a2e5/comments/",
+  "body": {
+   "comment_html": "<p>Publish the agency offer early using an approved available asset. Remove the hard dependency on C10&#x27;s January hero; a later approved refresh can use it.</p>"
+  }
+ },
+ {
+  "dry": true,
+  "method": "PATCH",
+  "path": "/issues/79aaebd3-0c6c-416e-90cd-1d808fac2989/",
+  "body": {
+   "assignees": [
+    "65c985c1-df10-408e-b443-05aa1b74a3f2",
+    "b58a626d-c63c-48a0-974c-ea52c79943f5"
+   ],
+   "labels": [],
+   "description_html": "<div><p>Shows the offer: AI-ready site + AEO + booking.</p><p><strong>Done when:</strong> Done when an agency-build preview demonstrates a solo operator&#x27;s site, portfolio, AEO and booking, with rights evidence and visual QA.</p></div>",
+   "name": "Build the solo-business demo",
+   "target_date": "2026-11-30",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/79aaebd3-0c6c-416e-90cd-1d808fac2989/comments/",
+  "body": {
+   "comment_html": "<p>Use owned example material. Do not present Mark or another named candidate as a confirmed customer.</p>"
+  }
+ },
+ {
+  "dry": true,
+  "method": "PATCH",
+  "path": "/issues/7e5ebb21-6723-4a26-acce-b25695f6ec84/",
+  "body": {
+   "assignees": [
+    "aa372721-35cc-4d16-b1d9-10544c1b8b50"
+   ],
+   "labels": [
+    "26c35ba2-243e-4af5-9665-76005f213d71"
+   ],
+   "description_html": "<div><p>New spend, so Devin approves first.</p><p><strong>Done when:</strong> Done when the selected domain has authenticated sending mailboxes, an approved sending setup and a recorded warm-up start and readiness checklist.</p></div>",
+   "name": "Set up and warm the mailboxes",
+   "target_date": "2026-11-30",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/7e5ebb21-6723-4a26-acce-b25695f6ec84/comments/",
+  "body": {
+   "comment_html": "<p>Depends on the Nov 23 name pick and domain registration. Devin&#x27;s three existing addresses may be used for practice; they do not bypass approval for real messages. Confirm new charges before purchase. Cold sending follows readiness, not an assumed fixed warm-up duration.</p>"
+  }
+ },
+ {
+  "dry": true,
+  "method": "PATCH",
+  "path": "/issues/722af3eb-fbd8-437c-8865-b82890d254fd/",
+  "body": {
+   "assignees": [
+    "65c985c1-df10-408e-b443-05aa1b74a3f2"
+   ],
+   "labels": [
+    "26c35ba2-243e-4af5-9665-76005f213d71"
+   ],
+   "description_html": "<div><p>Starts when domains finish warming. A human approves the copy and list.</p><p><strong>Done when:</strong> Done when ready mailboxes send a human-approved batch to an approved list, with approval evidence and replies tracked in zs-business.</p></div>",
+   "name": "Send the first cold-email batch",
+   "target_date": "2026-12-21",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/722af3eb-fbd8-437c-8865-b82890d254fd/comments/",
+  "body": {
+   "comment_html": "<p>The date is a planning target, conditional on mailbox readiness. Remove the unagreed 200-send quota. Approve the actual recipients, copy and volume before sending.</p>"
+  }
+ },
+ {
+  "dry": true,
+  "method": "PATCH",
+  "path": "/issues/d9fe164b-dccf-430c-800a-d11c6a635860/",
+  "body": {
+   "assignees": [
+    "3ca5d7dc-421e-4c7b-8ca8-6abcd37a2a25",
+    "b58a626d-c63c-48a0-974c-ea52c79943f5"
+   ],
+   "labels": [
+    "26c35ba2-243e-4af5-9665-76005f213d71"
+   ],
+   "description_html": "<div><p>Channels from ZAB-3.</p><p><strong>Done when:</strong> Done when Alex and Meagan approve a calendar through Jan 27 that distinguishes the daily build series, Jan 14 soft launch, tester updates and public launch, with available canvas assets linked.</p></div>",
+   "name": "Build the public launch calendar",
+   "target_date": "2026-12-28",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/d9fe164b-dccf-430c-800a-d11c6a635860/comments/",
+  "body": {
+   "comment_html": "<p>The immediate pillars and filming calendar are separate W1 work. Do not wait until December to begin daily content. Paid placements remain conditional on a later spend decision.</p>"
+  }
+ },
+ {
+  "dry": true,
+  "method": "PATCH",
+  "path": "/issues/616cb6c1-1e14-4638-84e9-a8bd4d962f43/",
+  "body": {
+   "assignees": [
+    "65c985c1-df10-408e-b443-05aa1b74a3f2"
+   ],
+   "labels": [
+    "26c35ba2-243e-4af5-9665-76005f213d71"
+   ],
+   "description_html": "<div><p>Publishing to the public needs human approval.</p><p><strong>Done when:</strong> Done when public-launch copy and assets are approved and staged for Jan 27, the 20-prompt tracker runs, and release actions remain subject to the public go-live decision.</p></div>",
+   "name": "Prepare the public launch campaign",
+   "target_date": "2027-01-12",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/616cb6c1-1e14-4638-84e9-a8bd4d962f43/comments/",
+  "body": {
+   "comment_html": "<p>Replace the old Jan 14 public campaign schedule. Jan 14 is friends-and-family soft launch. Do not schedule automatic public release that bypasses the bug-fix window or human approval.</p>"
+  }
+ },
+ {
+  "dry": true,
+  "method": "PATCH",
+  "path": "/issues/0b2f9970-bfcb-4ab1-b2cb-0e6aef6c1776/",
+  "body": {
+   "assignees": [
+    "aa372721-35cc-4d16-b1d9-10544c1b8b50"
+   ],
+   "labels": [
+    "19ec9da3-5d9c-4b23-a7ec-4aae3682f50b",
+    "26c35ba2-243e-4af5-9665-76005f213d71"
+   ],
+   "description_html": "<p class=\"editor-paragraph-block\" data-id=\"e71884f1-d677-408b-976f-afe189e32b2a\">All three tracks report here.</p><p class=\"editor-paragraph-block\" data-id=\"cede02be-195b-436e-bd43-61737b013b50\"><strong>Done when:</strong> Go/no-go decision comment on Jan 13 with every launch ticket checked.</p><p><strong>Done when:</strong> Done when the Jan 13 go/no-go decision links evidence for the full Jan 14 scope, agency readiness, client results, provider permissions, approvals and tester support, with gaps recorded.</p>",
+   "name": "Review soft-launch readiness",
+   "target_date": "2027-01-13",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/0b2f9970-bfcb-4ab1-b2cb-0e6aef6c1776/comments/",
+  "body": {
+   "comment_html": "<p>The existing W8 cycle name means soft launch. Sites, video, 3D, guided business setup, agency and enterprise remain in scope. Review the brief&#x27;s qualitative launch conditions and only numerical targets actually settled on ZAB-53. Public go-live is Jan 27.</p>"
+  }
+ },
+ {
+  "dry": true,
+  "method": "PATCH",
+  "path": "/issues/f189d5d6-44a1-4e92-97b0-faa1ad4fd6d3/",
+  "body": {
+   "assignees": [
+    "aa372721-35cc-4d16-b1d9-10544c1b8b50"
+   ],
+   "labels": [
+    "19ec9da3-5d9c-4b23-a7ec-4aae3682f50b"
+   ],
+   "description_html": "<p>Grill 2026-11-17: Alex understood '14th was pilot and 27th was done'; Devin said done by the 14th with time to the 27th to test. Decide what must be true on each date.</p><p><strong>Done when:</strong> Done when Jan 14 soft launch, Jan 15-27 bug fixing and Jan 27 public go-live are logged.</p>",
+   "name": "Record the two launch dates",
+   "target_date": "2026-11-17",
+   "state": "36bc6c8f-0f1c-484c-a59b-a90a70422874"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/modules/446b91f3-57b9-482f-abe3-8b648cf1a7fc/module-issues/",
+  "body": {
+   "issues": [
+    "f189d5d6-44a1-4e92-97b0-faa1ad4fd6d3"
+   ]
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/cycles/00985d16-3795-491b-aaac-a66b9ad99299/cycle-issues/",
+  "body": {
+   "issues": [
+    "f189d5d6-44a1-4e92-97b0-faa1ad4fd6d3"
+   ]
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/f189d5d6-44a1-4e92-97b0-faa1ad4fd6d3/comments/",
+  "body": {
+   "comment_html": "<p>Settled in round 2: everything built for friends and family on Thu Jan 14; find and fix bugs Jan 15-27; public go-live Wed Jan 27. This supersedes Jan 14 public-launch wording.</p>"
+  }
+ },
+ {
+  "dry": true,
+  "method": "PATCH",
+  "path": "/issues/2e4d1c12-8383-4595-8a76-c99ad6634514/",
+  "body": {
+   "assignees": [
+    "aa372721-35cc-4d16-b1d9-10544c1b8b50"
+   ],
+   "labels": [
+    "19ec9da3-5d9c-4b23-a7ec-4aae3682f50b"
+   ],
+   "description_html": "<p>Owners were named in the grill (ZAB-20); hours were not stated.</p><p><strong>Done when:</strong> Done when Devin&#x27;s 40, Alex&#x27;s 15 and Meagan&#x27;s 15 weekly hours through Jan 27 are recorded.</p>",
+   "name": "Record weekly team capacity",
+   "target_date": "2026-11-17",
+   "state": "36bc6c8f-0f1c-484c-a59b-a90a70422874"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/modules/446b91f3-57b9-482f-abe3-8b648cf1a7fc/module-issues/",
+  "body": {
+   "issues": [
+    "2e4d1c12-8383-4595-8a76-c99ad6634514"
+   ]
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/cycles/00985d16-3795-491b-aaac-a66b9ad99299/cycle-issues/",
+  "body": {
+   "issues": [
+    "2e4d1c12-8383-4595-8a76-c99ad6634514"
+   ]
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/2e4d1c12-8383-4595-8a76-c99ad6634514/comments/",
+  "body": {
+   "comment_html": "<p>Plan to 70 human hours per week plus agent execution. Include filming, reviews, integration, approvals and support inside those hours. Additional human time is not assumed.</p>"
+  }
+ },
+ {
+  "dry": true,
+  "method": "PATCH",
+  "path": "/issues/1bfbca42-aea6-4716-a1a1-05de96c54ca0/",
+  "body": {
+   "assignees": [
+    "aa372721-35cc-4d16-b1d9-10544c1b8b50"
+   ],
+   "labels": [
+    "19ec9da3-5d9c-4b23-a7ec-4aae3682f50b"
+   ],
+   "description_html": "<p>Alex: find someone with money before running ads. Devin: ads can start at about 20 dollars a day. Agreed: something must work before ads scale. Decide a start date and a daily cap.</p><p><strong>Done when:</strong> Done when ads are recorded as supported in principle but tabled, with Monday reconsideration assigned.</p>",
+   "name": "Record the deferred ads decision",
+   "target_date": "2026-11-17",
+   "state": "36bc6c8f-0f1c-484c-a59b-a90a70422874"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/modules/446b91f3-57b9-482f-abe3-8b648cf1a7fc/module-issues/",
+  "body": {
+   "issues": [
+    "1bfbca42-aea6-4716-a1a1-05de96c54ca0"
+   ]
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/cycles/00985d16-3795-491b-aaac-a66b9ad99299/cycle-issues/",
+  "body": {
+   "issues": [
+    "1bfbca42-aea6-4716-a1a1-05de96c54ca0"
+   ]
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/1bfbca42-aea6-4716-a1a1-05de96c54ca0/comments/",
+  "body": {
+   "comment_html": "<p>No paid launch, daily amount, total budget or start date was approved. Each Monday review checks readiness; any later placement needs an explicit human spend approval.</p>"
+  }
+ },
+ {
+  "dry": true,
+  "method": "PATCH",
+  "path": "/issues/aecaa53c-a4d9-4263-92c0-df17448e1447/",
+  "body": {
+   "assignees": [
+    "65c985c1-df10-408e-b443-05aa1b74a3f2"
+   ],
+   "labels": [
+    "19ec9da3-5d9c-4b23-a7ec-4aae3682f50b"
+   ],
+   "description_html": "<p>Devin: besides 10k cash we need an actual backer; early sales make that pitch easier. Decide the goal and the timing.</p><p><strong>Done when:</strong> Done when the settled free-build-client and paid-tool policy is logged, with fundraising explicitly left unanswered.</p>",
+   "name": "Record the free-client policy",
+   "target_date": "2026-11-17",
+   "state": "36bc6c8f-0f1c-484c-a59b-a90a70422874"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/modules/446b91f3-57b9-482f-abe3-8b648cf1a7fc/module-issues/",
+  "body": {
+   "issues": [
+    "aecaa53c-a4d9-4263-92c0-df17448e1447"
+   ]
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/cycles/00985d16-3795-491b-aaac-a66b9ad99299/cycle-issues/",
+  "body": {
+   "issues": [
+    "aecaa53c-a4d9-4263-92c0-df17448e1447"
+   ]
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/aecaa53c-a4d9-4263-92c0-df17448e1447/comments/",
+  "body": {
+   "comment_html": "<p>First build clients may be free; built and vetted tools are sold. Aim for about 20 simultaneous free portal testers. Mark is not confirmed. Numerical launch targets remain on ZAB-53. Devin raised the backer; no target, owner or timing was agreed.</p>"
+  }
+ },
+ {
+  "dry": true,
+  "method": "PATCH",
+  "path": "/issues/a84883ce-a562-4145-b725-a65b7527854c/",
+  "body": {
+   "assignees": [
+    "aa372721-35cc-4d16-b1d9-10544c1b8b50"
+   ],
+   "labels": [
+    "26c35ba2-243e-4af5-9665-76005f213d71"
+   ],
+   "description_html": "<p>Raised in the grill (about 64 percent off). New spend needs Devin's yes; decide the plan and the amount.</p><p><strong>Done when:</strong> Done when Devin confirms the exact plan, charge and offer deadline, completes the approved purchase before expiry, and records the receipt and entitlement.</p>",
+   "name": "Buy Higgsfield Ultra",
+   "priority": "high",
+   "target_date": "2026-11-20",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/modules/abef9594-e18b-483f-baf1-1759421bc6eb/module-issues/",
+  "body": {
+   "issues": [
+    "a84883ce-a562-4145-b725-a65b7527854c"
+   ]
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/cycles/00985d16-3795-491b-aaac-a66b9ad99299/cycle-issues/",
+  "body": {
+   "issues": [
+    "a84883ce-a562-4145-b725-a65b7527854c"
+   ]
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/a84883ce-a562-4145-b725-a65b7527854c/comments/",
+  "body": {
+   "comment_html": "<p>Ultra at the Black Friday offer is approved in principle. The approximately 64% discount is not an exact purchase amount or verified expiry date. Nov 20 is an execution target, not a claimed deal deadline.</p>"
+  }
+ },
+ {
+  "dry": true,
+  "method": "PATCH",
+  "path": "/issues/d5434478-7c63-4832-80ed-9574c66c913c/",
+  "body": {
+   "assignees": [
+    "aa372721-35cc-4d16-b1d9-10544c1b8b50",
+    "a383027d-5b49-49ff-bc0c-f4feb68ed1fb"
+   ],
+   "labels": [
+    "03ba7076-ce5b-46ae-8249-2cec8e123e20",
+    "78ba4331-a531-436d-a811-1ac5114ad200"
+   ],
+   "description_html": "<p>Grill 2026-11-17 (Devin): collect which businesses ChatGPT and Claude recommend for a set of prompts, take the top recommended, reverse-engineer what they do and how their sites look, and pick similar businesses that are not featured yet as targets. Alex's caveat: the set is biased toward businesses with good AEO already, so we study them, we do not sell to them. Done when: data set file + a ranked target list in research/05-ai-recs/.</p><p><strong>Done when:</strong> Done when a dated ChatGPT-and-Claude recommendation data set preserves prompts, results and sources, explains the top businesses&#x27; patterns, and ranks similar unfeatured targets.</p>",
+   "name": "Build the AI-recommendation data set",
+   "target_date": "2026-11-30",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/modules/95f78ef1-b8b8-4d49-a58d-a431738a66e2/module-issues/",
+  "body": {
+   "issues": [
+    "d5434478-7c63-4832-80ed-9574c66c913c"
+   ]
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/cycles/45526318-3da1-4894-b03b-093be46c6154/cycle-issues/",
+  "body": {
+   "issues": [
+    "d5434478-7c63-4832-80ed-9574c66c913c"
+   ]
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/d5434478-7c63-4832-80ed-9574c66c913c/comments/",
+  "body": {
+   "comment_html": "<p>Study recommended businesses rather than assuming they are prospects. Cover solo operators selling products and services; do not choose a mandatory single niche. Keep prospect contact records in zs-business. Research only: no outreach, no messages, no sign-ups, no spend. Contact records go to zs-business for human review.</p>"
+  }
+ },
+ {
+  "dry": true,
+  "method": "PATCH",
+  "path": "/issues/c21002a0-29b0-4a98-8d7e-b8e388889d84/",
+  "body": {
+   "assignees": [
+    "aa372721-35cc-4d16-b1d9-10544c1b8b50",
+    "3ca5d7dc-421e-4c7b-8ca8-6abcd37a2a25",
+    "65c985c1-df10-408e-b443-05aa1b74a3f2"
+   ],
+   "labels": [
+    "19ec9da3-5d9c-4b23-a7ec-4aae3682f50b",
+    "26c35ba2-243e-4af5-9665-76005f213d71"
+   ],
+   "description_html": "<div><p>Grill round 2, Q15: the name is not settled. ZeroSum's meaning was debated (zero-sum = one winner; 'Solutions' changes it). Mishmash is not used: it is a different company. Each of Devin, Alex and Meagan brings 5 names to the Monday Nov 24 meeting; the team picks one from the 15.</p><h3>Done when</h3><p>15 names are on this ticket and one is picked at the Nov 24 review, logged with plane/decide.sh.</p></div><p><strong>Done when:</strong> Done when Devin, Alex and Meagan contribute five names each and the team logs its chosen name at the Nov 23 review.</p>",
+   "name": "Pick the product name",
+   "target_date": "2026-11-23",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/modules/2f115f81-7517-4802-80a5-7c8c9e37fc62/module-issues/",
+  "body": {
+   "issues": [
+    "c21002a0-29b0-4a98-8d7e-b8e388889d84"
+   ]
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/cycles/00985d16-3795-491b-aaac-a66b9ad99299/cycle-issues/",
+  "body": {
+   "issues": [
+    "c21002a0-29b0-4a98-8d7e-b8e388889d84"
+   ]
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/c21002a0-29b0-4a98-8d7e-b8e388889d84/comments/",
+  "body": {
+   "comment_html": "<p>Monday is Nov 23, not Nov 24. Mishmash is excluded. Domain registration is separate same-day execution after the choice.</p>"
+  }
+ },
+ {
+  "dry": true,
+  "method": "PATCH",
+  "path": "/issues/727e4749-c670-4eb3-8f47-c69eaf1a4d4b/",
+  "body": {
+   "assignees": [
+    "3ca5d7dc-421e-4c7b-8ca8-6abcd37a2a25"
+   ],
+   "labels": [],
+   "description_html": "<p>Grill round 2 (2026-11-17): not Mishmash (a different company); ZeroSum's meaning was debated. Each of Devin, Alex and Meagan brings 5 names; the team picks one on Nov 23 and registers the domain the same day (then cold-email setup, ZAB-40).</p><p><strong>Done when:</strong> Done when the cancellation points to ZAB-51 as the sole naming decision ticket.</p>",
+   "name": "Duplicate name ticket cancelled",
+   "target_date": "2026-11-17",
+   "state": "12b26405-484d-4c77-9e66-3211e4a7f65f"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/modules/2f115f81-7517-4802-80a5-7c8c9e37fc62/module-issues/",
+  "body": {
+   "issues": [
+    "727e4749-c670-4eb3-8f47-c69eaf1a4d4b"
+   ]
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/cycles/00985d16-3795-491b-aaac-a66b9ad99299/cycle-issues/",
+  "body": {
+   "issues": [
+    "727e4749-c670-4eb3-8f47-c69eaf1a4d4b"
+   ]
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/727e4749-c670-4eb3-8f47-c69eaf1a4d4b/comments/",
+  "body": {
+   "comment_html": "<p>Retain the recorded duplicate cancellation. ZAB-51 contains the corrected Nov 23 process; same-day domain work has its own execution ticket.</p>"
+  }
+ },
+ {
+  "dry": true,
+  "method": "PATCH",
+  "path": "/issues/3e43ee2f-74f2-4c7e-82ca-6d00edfc324f/",
+  "body": {
+   "assignees": [
+    "aa372721-35cc-4d16-b1d9-10544c1b8b50"
+   ],
+   "labels": [
+    "19ec9da3-5d9c-4b23-a7ec-4aae3682f50b",
+    "26c35ba2-243e-4af5-9665-76005f213d71"
+   ],
+   "description_html": "<p>Grill 2026-11-17 did not set numbers. Agreed frame: sell services and proven tools, free first testers allowed, only work from Nov 17 counts. Proposal on the table was 5 paid / 3 delivered / $5,000. Settle at the Nov 23 review.</p><p><strong>Done when:</strong> Done when the team logs its launch-target decision for Jan 14 and Jan 27, distinguishing paid clients, accepted work, cash and free testers.</p>",
+   "name": "Set the launch targets",
+   "target_date": "2026-11-23",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/modules/2f115f81-7517-4802-80a5-7c8c9e37fc62/module-issues/",
+  "body": {
+   "issues": [
+    "3e43ee2f-74f2-4c7e-82ca-6d00edfc324f"
+   ]
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/cycles/00985d16-3795-491b-aaac-a66b9ad99299/cycle-issues/",
+  "body": {
+   "issues": [
+    "3e43ee2f-74f2-4c7e-82ca-6d00edfc324f"
+   ]
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/3e43ee2f-74f2-4c7e-82ca-6d00edfc324f/comments/",
+  "body": {
+   "comment_html": "<p>Neither three pilots/$10,000 nor five paid/three delivered/$5,000 is agreed. Count only the Nov 17 launch window. Meagan coordinates the decision; the assignee does not predetermine its answer.</p>"
+  }
+ },
+ {
+  "dry": true,
+  "method": "PATCH",
+  "path": "/issues/3439ff91-8f10-433f-9273-c3ed6f63c162/",
+  "body": {
+   "assignees": [
+    "aa372721-35cc-4d16-b1d9-10544c1b8b50"
+   ],
+   "labels": [
+    "19ec9da3-5d9c-4b23-a7ec-4aae3682f50b",
+    "26c35ba2-243e-4af5-9665-76005f213d71"
+   ],
+   "description_html": "<p>Raised in grill round 2: Meagan objects to avatars posing as real people; Alex said avatar of yourself, not claiming to be a real person. Brief section 7 lists faceless channels as a no. Decide before the first avatar video.</p><p><strong>Done when:</strong> Done when the team logs whether avatars are allowed and any identity, likeness, disclosure and approval conditions before an avatar video is used.</p>",
+   "name": "Decide the AI-avatar policy",
+   "target_date": "2026-11-23",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/modules/8c39d0db-1c21-4d53-9f2b-4f076a77e1c3/module-issues/",
+  "body": {
+   "issues": [
+    "3439ff91-8f10-433f-9273-c3ed6f63c162"
+   ]
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/cycles/00985d16-3795-491b-aaac-a66b9ad99299/cycle-issues/",
+  "body": {
+   "issues": [
+    "3439ff91-8f10-433f-9273-c3ed6f63c162"
+   ]
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/3439ff91-8f10-433f-9273-c3ed6f63c162/comments/",
+  "body": {
+   "comment_html": "<p>Do not infer approval from the full canvas scope or make Meagan a public face. Ordinary build videos continue while this question is open.</p>"
+  }
+ },
+ {
+  "dry": true,
+  "method": "PATCH",
+  "path": "/issues/37641f88-8a76-418c-8b7d-2f577791333c/",
+  "body": {
+   "assignees": [
+    "aa372721-35cc-4d16-b1d9-10544c1b8b50"
+   ],
+   "labels": [
+    "19ec9da3-5d9c-4b23-a7ec-4aae3682f50b",
+    "26c35ba2-243e-4af5-9665-76005f213d71"
+   ],
+   "description_html": "<p>Grill round 3 named warm candidates (ZAB-32) and a goal of ~20 free testers, but not the approver, the sender or each person's list size. Rule: a person approves every send to a real person.</p><p><strong>Done when:</strong> Done when the team names the approver and sender for warm messages, agrees per-person list expectations and records the approval process.</p>",
+   "name": "Name the warm-message approver and sender",
+   "target_date": "2026-11-23",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/modules/95f78ef1-b8b8-4d49-a58d-a431738a66e2/module-issues/",
+  "body": {
+   "issues": [
+    "37641f88-8a76-418c-8b7d-2f577791333c"
+   ]
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/cycles/00985d16-3795-491b-aaac-a66b9ad99299/cycle-issues/",
+  "body": {
+   "issues": [
+    "37641f88-8a76-418c-8b7d-2f577791333c"
+   ]
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/37641f88-8a76-418c-8b7d-2f577791333c/comments/",
+  "body": {
+   "comment_html": "<p>Meagan owns resolving the question, not an assumed sending appointment. Every actual message still needs human approval of its content and recipients.</p>"
+  }
+ },
+ {
+  "dry": true,
+  "method": "PATCH",
+  "path": "/issues/32eb079e-cf71-41cb-a95c-563e8b259767/",
+  "body": {
+   "assignees": [
+    "aa372721-35cc-4d16-b1d9-10544c1b8b50",
+    "a383027d-5b49-49ff-bc0c-f4feb68ed1fb"
+   ],
+   "labels": [
+    "26c35ba2-243e-4af5-9665-76005f213d71",
+    "78ba4331-a531-436d-a811-1ac5114ad200"
+   ],
+   "description_html": "<p class=\"editor-paragraph-block\" data-id=\"6196222b-26da-4450-9dfa-6b03850e6be4\">Grill round 2 made the canvas part of the product. Check Higgsfield, Kie.ai, HyperFrames and premium-video-engine terms for resale / customer-facing generation before the canvas is sold. Fact-finding task for an agent; report back with links.</p><p><strong>Done when:</strong> Done when a dated, linked assessment covers Higgsfield, Kie, HyperFrames and premium-video-engine customer-facing use, identifies unresolved permissions and receives Devin&#x27;s disposition.</p>",
+   "name": "Check customer-facing media permissions",
+   "priority": "high",
+   "target_date": "2026-11-23",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/modules/abef9594-e18b-483f-baf1-1759421bc6eb/module-issues/",
+  "body": {
+   "issues": [
+    "32eb079e-cf71-41cb-a95c-563e8b259767"
+   ]
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/cycles/00985d16-3795-491b-aaac-a66b9ad99299/cycle-issues/",
+  "body": {
+   "issues": [
+    "32eb079e-cf71-41cb-a95c-563e8b259767"
+   ]
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/32eb079e-cf71-41cb-a95c-563e8b259767/comments/",
+  "body": {
+   "comment_html": "<p>Research is agent-executable. Existing access or the Ultra purchase does not establish resale permission. Do not sell customer-facing provider functionality while its permission remains unresolved.</p>"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/",
+  "body": {
+   "name": "Draft the tier limits",
+   "assignees": [
+    "aa372721-35cc-4d16-b1d9-10544c1b8b50"
+   ],
+   "labels": [
+    "26c35ba2-243e-4af5-9665-76005f213d71"
+   ],
+   "priority": "high",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0",
+   "description_html": "<p>Prices are already settled at $49/$99/$499 per month. Draft the limits by Dec 1 and record their disposition before billing and enforcement are finalised; do not invent allowances.</p><p><em>Source: BRIEF section 3; ZAB-7 round 3 decision</em></p><p><strong>Done when:</strong> Done when Devin&#x27;s Solo, Pro and Enterprise draft defines business-size thresholds, features, seats, departments, image usage and agent usage for implementation.</p>",
+   "target_date": "2026-12-01"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/",
+  "body": {
+   "name": "Build guided business setup",
+   "assignees": [
+    "aa372721-35cc-4d16-b1d9-10544c1b8b50",
+    "9a4f3ec0-f58f-4bed-b5cf-e970cb917fd3"
+   ],
+   "labels": [
+    "26c35ba2-243e-4af5-9665-76005f213d71"
+   ],
+   "priority": "urgent",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0",
+   "description_html": "<p>Build the Jan 14 guided start-your-business flow using owned templates and tools. The person edits and publishes. Use fixtures for development and keep client records in zs-business. Devin reviews integration.</p><p><em>Source: BRIEF sections 2-3; ZAB-1 round 2 decision</em></p><p><strong>Done when:</strong> Done when a test user signs up, answers business questions, receives editable website, AEO and booking drafts, and explicitly approves publication through the existing publishing route.</p>",
+   "target_date": "2026-12-14"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/",
+  "body": {
+   "name": "Add self-serve billing",
+   "assignees": [
+    "aa372721-35cc-4d16-b1d9-10544c1b8b50",
+    "9a4f3ec0-f58f-4bed-b5cf-e970cb917fd3"
+   ],
+   "labels": [
+    "26c35ba2-243e-4af5-9665-76005f213d71"
+   ],
+   "priority": "urgent",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0",
+   "description_html": "<p>Depends on the tier-limit draft and its recorded disposition. Verify signup, renewal and plan entitlement behaviour in test mode. Devin approves live activation and any new service spend.</p><p><em>Source: BRIEF section 3; ZAB-7 pricing and first-month decisions</em></p><p><strong>Done when:</strong> Done when test billing charges the full $49/$99/$499 monthly tier price from month one, has no free trial, and applies the approved tier entitlements and usage limits.</p>",
+   "target_date": "2026-12-14"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/",
+  "body": {
+   "name": "Add refunds and account-data deletion",
+   "assignees": [
+    "aa372721-35cc-4d16-b1d9-10544c1b8b50",
+    "9a4f3ec0-f58f-4bed-b5cf-e970cb917fd3"
+   ],
+   "labels": [
+    "26c35ba2-243e-4af5-9665-76005f213d71"
+   ],
+   "priority": "urgent",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0",
+   "description_html": "<p>Implement the agreed promise without a questionnaire or cheaper-first-month substitute. Test on fixtures. Real client-data changes require human approval of the exact refund and deletion actions; Devin reviews the live workflow.</p><p><em>Source: BRIEF sections 3 and 6; ZAB-7 round 3 decision</em></p><p><strong>Done when:</strong> Done when a test refund within 14 days needs no reason, returns the payment, ends the paid entitlement and deletes the account data, with verified results.</p>",
+   "target_date": "2026-12-21"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/",
+  "body": {
+   "name": "Connect agency and enterprise options",
+   "assignees": [
+    "aa372721-35cc-4d16-b1d9-10544c1b8b50",
+    "b58a626d-c63c-48a0-974c-ea52c79943f5"
+   ],
+   "labels": [
+    "26c35ba2-243e-4af5-9665-76005f213d71"
+   ],
+   "priority": "high",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0",
+   "description_html": "<p>Reuse the early agency offer and booking work. Enterprise is the agreed $499 self-serve tier with the approved limits; do not invent a separate enterprise contract or price. Alex and Meagan approve customer copy.</p><p><em>Source: BRIEF section 3; Jan 14 v1 scope and pricing</em></p><p><strong>Done when:</strong> Done when users can find the agency offer and Enterprise option, see their agreed prices and scope, and follow working booking or signup paths.</p>",
+   "target_date": "2026-12-21"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/",
+  "body": {
+   "name": "Connect the canvas to customer accounts",
+   "assignees": [
+    "aa372721-35cc-4d16-b1d9-10544c1b8b50",
+    "9a4f3ec0-f58f-4bed-b5cf-e970cb917fd3"
+   ],
+   "labels": [
+    "26c35ba2-243e-4af5-9665-76005f213d71"
+   ],
+   "priority": "urgent",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0",
+   "description_html": "<p>Turn the canvas into the lightweight customer-facing product the brief names. Reuse the existing runtime. Check ZAB-56 before enabling customer-facing provider use and resolve client and brand records through zs-business. Devin approves release.</p><p><em>Source: BRIEF sections 3, 5 and 6; ZAB-8 reversal</em></p><p><strong>Done when:</strong> Done when signed-in customers can use their own canvas projects with the approved entitlements, isolated account access and tested usage enforcement.</p>",
+   "target_date": "2026-12-28"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/",
+  "body": {
+   "name": "Add customer 3D creation",
+   "assignees": [
+    "aa372721-35cc-4d16-b1d9-10544c1b8b50",
+    "9a4f3ec0-f58f-4bed-b5cf-e970cb917fd3"
+   ],
+   "labels": [
+    "26c35ba2-243e-4af5-9665-76005f213d71"
+   ],
+   "priority": "high",
+   "state": "62d3efd7-b179-42d5-8690-e124706e646d",
+   "description_html": "<p>3D stays in Jan 14 scope. Devin and Alex must record the concrete acceptance example before implementation; the files do not specify its format or editing depth. Do not defer it beyond public launch or assume a paid provider is approved. Scope for Jan 14 is confirmed at the Nov 23 review (ZAB-22); stays in Backlog until then.</p><p><em>Source: BRIEF section 5; ZAB-22 round 3 decision</em></p><p><strong>Done when:</strong> Done when an agreed business-marketing 3D example can be created, saved, reopened and exported through the customer canvas, with rights and provider-use evidence.</p>",
+   "target_date": "2026-12-21"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/",
+  "body": {
+   "name": "Support long videos",
+   "assignees": [
+    "aa372721-35cc-4d16-b1d9-10544c1b8b50",
+    "9a4f3ec0-f58f-4bed-b5cf-e970cb917fd3"
+   ],
+   "labels": [
+    "26c35ba2-243e-4af5-9665-76005f213d71"
+   ],
+   "priority": "high",
+   "state": "62d3efd7-b179-42d5-8690-e124706e646d",
+   "description_html": "<p>The 15-second C4 example does not cover the full commitment. Devin and Alex must specify the acceptance duration and format; no duration is settled in the supplied files. Reuse the chosen runtimes and keep the work before Jan 14. Scope for Jan 14 is confirmed at the Nov 23 review (ZAB-22); stays in Backlog until then.</p><p><em>Source: BRIEF section 5; ZAB-22 round 3 decision retaining long video</em></p><p><strong>Done when:</strong> Done when the agreed long-video example completes the storyboard, render, save and export flow with verified output and recorded job IDs.</p>",
+   "target_date": "2026-12-28"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/",
+  "body": {
+   "name": "Test the full customer portal",
+   "assignees": [
+    "aa372721-35cc-4d16-b1d9-10544c1b8b50",
+    "9a4f3ec0-f58f-4bed-b5cf-e970cb917fd3"
+   ],
+   "labels": [
+    "26c35ba2-243e-4af5-9665-76005f213d71"
+   ],
+   "priority": "urgent",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0",
+   "description_html": "<p>Test the actual Jan 14 product rather than a waitlist or private prototype. Use test accounts and payments. Devin reviews the evidence; human approval remains required for public release.</p><p><em>Source: BRIEF sections 2-3, 5 and 6</em></p><p><strong>Done when:</strong> Done when an integrated test covers guided setup, editing and publishing, agency and Enterprise paths, all tiers, refunds, deletion and canvas sites, video and 3D, with failures filed.</p>",
+   "target_date": "2027-01-04"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/",
+  "body": {
+   "name": "Write the content pillars and scripts",
+   "assignees": [
+    "3ca5d7dc-421e-4c7b-8ca8-6abcd37a2a25"
+   ],
+   "labels": [
+    "26c35ba2-243e-4af5-9665-76005f213d71"
+   ],
+   "priority": "high",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0",
+   "description_html": "<p>Create this together over the next few days, with agent drafting support. Use the building-a-business hook without revenue promises. Include build b-roll and personal problem updates; do not appoint a separate filming director or require Meagan to be a public face.</p><p><em>Source: BRIEF section 7a; ZAB-17 round 3 decision</em></p><p><strong>Done when:</strong> Done when the team has agreed content pillars, initial 60-second scripts and a daily calendar ready for the Nov 23 filming session.</p>",
+   "target_date": "2026-11-20"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/",
+  "body": {
+   "name": "Set up Instagram and TikTok",
+   "assignees": [
+    "65c985c1-df10-408e-b443-05aa1b74a3f2"
+   ],
+   "labels": [
+    "26c35ba2-243e-4af5-9665-76005f213d71"
+   ],
+   "priority": "high",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0",
+   "description_html": "<p>Support the daily build series using the current agency identity while the product name is unresolved. Do not claim a product name or handle has been chosen. account administration does not make Meagan a public face.</p><p><em>Source: BRIEF section 7a; ZAB-17 account setup follow-up</em></p><p><strong>Done when:</strong> Done when the team has working accounts, access and approved profiles, with the final naming update recorded after ZAB-51.</p>",
+   "target_date": "2026-11-23"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/",
+  "body": {
+   "name": "Set up the marketing workflow",
+   "assignees": [
+    "65c985c1-df10-408e-b443-05aa1b74a3f2",
+    "b58a626d-c63c-48a0-974c-ea52c79943f5"
+   ],
+   "labels": [
+    "26c35ba2-243e-4af5-9665-76005f213d71"
+   ],
+   "priority": "high",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0",
+   "description_html": "<p>Carry forward ZAB-3&#x27;s unfinished tool-per-step work for videos, warm email and supporting AEO. Use existing tools where possible. Keep real sends and public posting behind recorded human approval; use ZAB-55&#x27;s decision for warm-message roles. New subscriptions need separate spend approval.</p><p><em>Source: ZAB-3 original completion requirement; BRIEF sections 6 and 7a</em></p><p><strong>Done when:</strong> Done when each channel step names its tool, inputs, output, owner and approval requirement, and a controlled draft-to-approval run succeeds.</p>",
+   "target_date": "2026-11-30"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/",
+  "body": {
+   "name": "Publish AEO pages and track citations",
+   "assignees": [
+    "65c985c1-df10-408e-b443-05aa1b74a3f2"
+   ],
+   "labels": [
+    "26c35ba2-243e-4af5-9665-76005f213d71"
+   ],
+   "priority": "high",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0",
+   "description_html": "<p>Begin from ZAB-6&#x27;s baseline in W1 and plan agent drafting at each Monday review. This is ongoing work, not work deferred to W10. Meagan owns approval and publication within her weekly Market allocation. Report actual citations and gaps without promising rankings or reviving a fixed article quota.</p><p><em>Source: BRIEF sections 4, 7a and 8; continuing AEO work from ZAB-17</em></p><p><strong>Done when:</strong> Done when AEO publication has run alongside the campaign, each public page has approval and rights evidence, and dated weekly results for the 20 target prompts are linked through Jan 27.</p>",
+   "target_date": "2027-01-27"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/",
+  "body": {
+   "name": "Send approved warm outreach",
+   "assignees": [
+    "65c985c1-df10-408e-b443-05aa1b74a3f2"
+   ],
+   "labels": [
+    "26c35ba2-243e-4af5-9665-76005f213d71"
+   ],
+   "priority": "high",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0",
+   "description_html": "<p>Depends on the warm list, current offer and ZAB-55. Meagan coordinates execution; this assignment does not decide who sends or approves. Distinguish paid offers, permitted free build projects and portal tester invitations. No fixed list quota is assumed. Approver and sender are set on ZAB-55 at the Nov 23 review; a person approves every send.</p><p><em>Source: BRIEF sections 3-4 and 7a; ZAB-32 and ZAB-55</em></p><p><strong>Done when:</strong> Done when the sender chosen on ZAB-55 sends the first approved messages to approved recipients and records responses and next actions in zs-business.</p>",
+   "target_date": "2026-11-30"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/",
+  "body": {
+   "name": "Register the chosen domain",
+   "assignees": [
+    "aa372721-35cc-4d16-b1d9-10544c1b8b50"
+   ],
+   "labels": [
+    "26c35ba2-243e-4af5-9665-76005f213d71"
+   ],
+   "priority": "high",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0",
+   "description_html": "<p>Run after the Nov 23 naming decision. Check availability and price before purchase; do not invent a chosen name or domain. Pass the registered domain to ZAB-40 for mailbox setup and warm-up.</p><p><em>Source: BRIEF section 7a; ZAB-40 round 3 decision</em></p><p><strong>Done when:</strong> Done when the domain for the name chosen on ZAB-51 is registered that day, with Devin&#x27;s exact spend approval, ownership and receipt recorded.</p>",
+   "target_date": "2026-11-23"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/",
+  "body": {
+   "name": "Recruit the portal tester cohort",
+   "assignees": [
+    "65c985c1-df10-408e-b443-05aa1b74a3f2"
+   ],
+   "labels": [
+    "26c35ba2-243e-4af5-9665-76005f213d71"
+   ],
+   "priority": "high",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0",
+   "description_html": "<p>Develop the warm candidates without treating them as confirmed. Use the ZAB-55 approval and sending roles for every invitation. Record contact and participation details in zs-business; the tester aim is separate from paid-client targets.</p><p><em>Source: BRIEF section 2; ZAB-32 and ZAB-48 round 3 decisions</em></p><p><strong>Done when:</strong> Done when consenting candidates are recorded for the friends-and-family cohort, with a plan to have about 20 portal testers active together and any recruitment gap visible.</p>",
+   "target_date": "2027-01-04"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/",
+  "body": {
+   "name": "Onboard the free tester cohort",
+   "assignees": [
+    "65c985c1-df10-408e-b443-05aa1b74a3f2"
+   ],
+   "labels": [
+    "26c35ba2-243e-4af5-9665-76005f213d71"
+   ],
+   "priority": "urgent",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0",
+   "description_html": "<p>Coordinate with the Jan 14 soft launch. Free build-testing access does not create a public free trial or change the agreed self-serve prices. Prepare reproducible bug reports for the Jan 15-27 window.</p><p><em>Source: BRIEF sections 2-3; ZAB-45 and ZAB-48</em></p><p><strong>Done when:</strong> Done when the opted-in cohort has approved invitations, free tester access and a working feedback route, with observed participation and the gap against about 20 concurrent testers recorded.</p>",
+   "target_date": "2027-01-14"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/",
+  "body": {
+   "name": "Soft-launch to friends and family",
+   "assignees": [
+    "aa372721-35cc-4d16-b1d9-10544c1b8b50"
+   ],
+   "labels": [
+    "26c35ba2-243e-4af5-9665-76005f213d71"
+   ],
+   "priority": "urgent",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0",
+   "description_html": "<p>Include guided business setup, agency, Enterprise and the customer-facing canvas with sites, video and 3D. Do not substitute a waitlist or call this the public go-live. Link actual client and delivery evidence against the brief.</p><p><em>Source: BRIEF sections 2-3 and 5; ZAB-45</em></p><p><strong>Done when:</strong> Done when the full agreed product is available to the friends-and-family cohort after ZAB-44&#x27;s review, with release evidence, approved access and support ownership recorded.</p>",
+   "target_date": "2027-01-14"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/",
+  "body": {
+   "name": "Fix the first tester bugs",
+   "assignees": [
+    "aa372721-35cc-4d16-b1d9-10544c1b8b50",
+    "9a4f3ec0-f58f-4bed-b5cf-e970cb917fd3"
+   ],
+   "labels": [],
+   "priority": "urgent",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0",
+   "description_html": "<p>Use real tester reports with controlled reproductions. Devin owns integration and approves exact real client-data changes; those actions require a Needs human ticket before execution. Carry unresolved work into the next bug-fix ticket.</p><p><em>Source: BRIEF section 2; Jan 15-27 bug-fix window</em></p><p><strong>Done when:</strong> Done when Jan 15-21 reports across the portal and canvas are reproduced and triaged, fixes have regression evidence, and unresolved release risks have owners.</p>",
+   "target_date": "2027-01-21"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/",
+  "body": {
+   "name": "Finish fixes before public launch",
+   "assignees": [
+    "aa372721-35cc-4d16-b1d9-10544c1b8b50",
+    "9a4f3ec0-f58f-4bed-b5cf-e970cb917fd3"
+   ],
+   "labels": [],
+   "priority": "urgent",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0",
+   "description_html": "<p>Continue fixes through Jan 27, including portal, billing, refunds and canvas regressions. Give Devin explicit release risks and evidence. Real sends, spend or client-data changes require separate human approval before execution.</p><p><em>Source: BRIEF section 2; ZAB-45</em></p><p><strong>Done when:</strong> Done when Jan 22-27 fixes and carried bugs are verified, full-product regression results are linked, and no unresolved urgent or high bug is presented as release-ready.</p>",
+   "target_date": "2027-01-27"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/",
+  "body": {
+   "name": "Open the product publicly",
+   "assignees": [
+    "aa372721-35cc-4d16-b1d9-10544c1b8b50"
+   ],
+   "labels": [
+    "26c35ba2-243e-4af5-9665-76005f213d71"
+   ],
+   "priority": "urgent",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0",
+   "description_html": "<p>Use the bug-fix evidence and confirm provider permissions, refund behaviour, full canvas scope and support readiness. Record the actual release result and unresolved limitations; do not silently cut scope or substitute an unagreed launch target.</p><p><em>Source: BRIEF sections 2-3 and 5; ZAB-45</em></p><p><strong>Done when:</strong> Done when the Jan 27 public go-live is approved and executed, and public signup, paid plans and the full agreed product pass smoke checks.</p>",
+   "target_date": "2027-01-27"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/",
+  "body": {
+   "name": "Publish the public launch campaign",
+   "assignees": [
+    "65c985c1-df10-408e-b443-05aa1b74a3f2"
+   ],
+   "labels": [
+    "26c35ba2-243e-4af5-9665-76005f213d71"
+   ],
+   "priority": "urgent",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0",
+   "description_html": "<p>Release ZAB-43&#x27;s prepared campaign in coordination with public product go-live. Alex leads social creative. Every send and post needs human approval. Paid ads run only if the deferred decision has been reopened with explicit spend approval.</p><p><em>Source: BRIEF sections 2, 6-8; ZAB-45 and ZAB-47</em></p><p><strong>Done when:</strong> Done when the approved Jan 27 public campaign is released with working destinations, publication links, rights evidence and the 20-prompt tracker running.</p>",
+   "target_date": "2027-01-27"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/",
+  "body": {
+   "name": "Record the launch results",
+   "assignees": [
+    "65c985c1-df10-408e-b443-05aa1b74a3f2"
+   ],
+   "labels": [],
+   "priority": "high",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0",
+   "description_html": "<p>Separate Jan 14 soft-launch results from Jan 27 public-release results and distinguish free testers from paying clients. Exclude earlier work from the Nov 17 launch window. Do not use asset counts as the business score.</p><p><em>Source: BRIEF sections 2 and 8; ZAB-53</em></p><p><strong>Done when:</strong> Done when paid clients, accepted work, cash collected, booked calls, tester participation and 20-prompt citation results are recorded against any targets actually agreed on ZAB-53.</p>",
+   "target_date": "2027-01-27"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/",
+  "body": {
+   "name": "Film and post the Nov 24-30 videos",
+   "assignees": [
+    "3ca5d7dc-421e-4c7b-8ca8-6abcd37a2a25"
+   ],
+   "labels": [
+    "26c35ba2-243e-4af5-9665-76005f213d71"
+   ],
+   "priority": "high",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0",
+   "description_html": "<p>Use the Nov 23 batch, build b-roll and shared scripts. Keep production within Alex&#x27;s video allocation, accommodate Thanksgiving and record missed posts honestly. Meagan has no public-face obligation.</p><p><em>Source: BRIEF section 7a; ZAB-17</em></p><p><strong>Done when:</strong> Done when each day&#x27;s approved build video is linked on Instagram and TikTok and the Nov 30 meeting films the following week&#x27;s batch in under an hour.</p>",
+   "target_date": "2026-11-30"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/",
+  "body": {
+   "name": "Film and post the Dec 1-7 videos",
+   "assignees": [
+    "3ca5d7dc-421e-4c7b-8ca8-6abcd37a2a25"
+   ],
+   "labels": [
+    "26c35ba2-243e-4af5-9665-76005f213d71"
+   ],
+   "priority": "high",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0",
+   "description_html": "<p>Use shared pillars, scripts and personal build-problem updates. Show verified work rather than revenue promises. Agents can draft and edit; humans approve every post.</p><p><em>Source: BRIEF section 7a; ZAB-17</em></p><p><strong>Done when:</strong> Done when daily approved Instagram and TikTok build videos are linked and the Dec 7 meeting films the next week&#x27;s batch in under an hour.</p>",
+   "target_date": "2026-12-07"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/",
+  "body": {
+   "name": "Film and post the Dec 8-14 videos",
+   "assignees": [
+    "3ca5d7dc-421e-4c7b-8ca8-6abcd37a2a25"
+   ],
+   "labels": [
+    "26c35ba2-243e-4af5-9665-76005f213d71"
+   ],
+   "priority": "high",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0",
+   "description_html": "<p>Keep Alex accountable for the social campaign while the team supplies scripts and b-roll. Use available canvas output without delaying daily posts for unfinished features.</p><p><em>Source: BRIEF section 7a; ZAB-17</em></p><p><strong>Done when:</strong> Done when daily approved Instagram and TikTok build videos are linked and the Dec 14 meeting films the next week&#x27;s batch in under an hour.</p>",
+   "target_date": "2026-12-14"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/",
+  "body": {
+   "name": "Film and post the Dec 15-21 videos",
+   "assignees": [
+    "3ca5d7dc-421e-4c7b-8ca8-6abcd37a2a25"
+   ],
+   "labels": [
+    "26c35ba2-243e-4af5-9665-76005f213d71"
+   ],
+   "priority": "high",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0",
+   "description_html": "<p>Use verified build and delivery progress. Obtain exact client permission before showing client material; keep the approved rights line with each shipped asset.</p><p><em>Source: BRIEF sections 6 and 7a</em></p><p><strong>Done when:</strong> Done when daily approved Instagram and TikTok build videos are linked and the Dec 21 meeting films the next week&#x27;s batch in under an hour.</p>",
+   "target_date": "2026-12-21"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/",
+  "body": {
+   "name": "Film and post the Dec 22-28 videos",
+   "assignees": [
+    "3ca5d7dc-421e-4c7b-8ca8-6abcd37a2a25"
+   ],
+   "labels": [
+    "26c35ba2-243e-4af5-9665-76005f213d71"
+   ],
+   "priority": "high",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0",
+   "description_html": "<p>Prepare holiday coverage within the existing hours. Explain the actual the C-items due Dec 28 checkpoint result; do not claim acceptance before evidence exists.</p><p><em>Source: BRIEF sections 5 and 7a</em></p><p><strong>Done when:</strong> Done when daily approved Instagram and TikTok build videos are linked and the Dec 28 meeting films the next week&#x27;s batch in under an hour.</p>",
+   "target_date": "2026-12-28"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/",
+  "body": {
+   "name": "Film and post the Dec 29-Jan 4 videos",
+   "assignees": [
+    "3ca5d7dc-421e-4c7b-8ca8-6abcd37a2a25"
+   ],
+   "labels": [
+    "26c35ba2-243e-4af5-9665-76005f213d71"
+   ],
+   "priority": "high",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0",
+   "description_html": "<p>Use prepared holiday coverage and real full-product testing. Describe Jan 14 as friends-and-family soft launch and Jan 27 as public go-live.</p><p><em>Source: BRIEF sections 2 and 7a</em></p><p><strong>Done when:</strong> Done when daily approved Instagram and TikTok build videos are linked and the Jan 4 meeting films the next week&#x27;s batch in under an hour.</p>",
+   "target_date": "2027-01-04"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/",
+  "body": {
+   "name": "Film and post the final build videos",
+   "assignees": [
+    "3ca5d7dc-421e-4c7b-8ca8-6abcd37a2a25"
+   ],
+   "labels": [
+    "26c35ba2-243e-4af5-9665-76005f213d71"
+   ],
+   "priority": "high",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0",
+   "description_html": "<p>The W8 cycle spans ten days: budget against weekly hours, not a seven-day content batch. Do not turn the soft launch into an early public release or require Meagan to appear.</p><p><em>Source: BRIEF sections 2 and 7a</em></p><p><strong>Done when:</strong> Done when the daily build series through Jan 14 is approved and linked, including the Jan 11 filming session and remaining soft-launch coverage.</p>",
+   "target_date": "2027-01-14"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/",
+  "body": {
+   "name": "Run the Nov 23 review",
+   "assignees": [
+    "aa372721-35cc-4d16-b1d9-10544c1b8b50"
+   ],
+   "labels": [
+    "26c35ba2-243e-4af5-9665-76005f213d71"
+   ],
+   "priority": "high",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0",
+   "description_html": "<p>Proposed weekly planning envelopes: Devin 22h build/integration, 7h client delivery, 3h meetings/check-ins and 8h reserve; Alex 7h video including filming, 4h Sell, 2h Canvas review, 1h review/check-ins and 1h reserve; Meagan 6h Sell/testers, 4h Market, 2h administration/approvals, 1h review/check-ins and 2h reserve. These total 40/15/15 and are planning allocations, not new commitments. Include W1 naming, content setup and purchase work inside the envelopes. Agents execute builds and research; human review time still counts. Log decisions the same day and report any full-scope schedule conflict rather than assuming overtime.</p><p><em>Source: BRIEF sections 4, 6 and 7a; ZAB-20 and ZAB-46</em></p><p><strong>Done when:</strong> Done when the Monday review records decisions on ZAB-51 and ZAB-53-56, rechecks ads, estimates the next human workload and links the week&#x27;s daily check-ins.</p>",
+   "target_date": "2026-11-23"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/",
+  "body": {
+   "name": "Run the Nov 30 review",
+   "assignees": [
+    "aa372721-35cc-4d16-b1d9-10544c1b8b50"
+   ],
+   "labels": [
+    "26c35ba2-243e-4af5-9665-76005f213d71"
+   ],
+   "priority": "high",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0",
+   "description_html": "<p>Use the Nov 23 planning envelopes, including filming and approvals. Check Thanksgiving carryover and the Dec 1 tier-limit deadline. Link daily done/next/stuck updates, AEO publication progress and same-day decision records.</p><p><em>Source: BRIEF section 4; ZAB-20 and ZAB-46</em></p><p><strong>Done when:</strong> Done when booking, the early offer page, warm outreach, mailbox warm-up and C3 are reviewed, ads are rechecked and next-cycle estimates fit 40/15/15 hours.</p>",
+   "target_date": "2026-11-30"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/",
+  "body": {
+   "name": "Run the Dec 7 review",
+   "assignees": [
+    "aa372721-35cc-4d16-b1d9-10544c1b8b50"
+   ],
+   "labels": [
+    "26c35ba2-243e-4af5-9665-76005f213d71"
+   ],
+   "priority": "high",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0",
+   "description_html": "<p>Carry forward daily board check-ins, weekly AEO evidence and same-day decisions. Preserve reserve and review time; do not allocate all 70 human hours to implementation.</p><p><em>Source: BRIEF section 4; ZAB-20 and ZAB-46</em></p><p><strong>Done when:</strong> Done when tier-limit disposition, C4, role-agent use and the business MCP are reviewed, ads are rechecked and next-cycle estimates fit 40/15/15 hours.</p>",
+   "target_date": "2026-12-07"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/",
+  "body": {
+   "name": "Run the Dec 14 review",
+   "assignees": [
+    "aa372721-35cc-4d16-b1d9-10544c1b8b50"
+   ],
+   "labels": [
+    "26c35ba2-243e-4af5-9665-76005f213d71"
+   ],
+   "priority": "high",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0",
+   "description_html": "<p>Mid-December is a possible ads reconsideration point, not an approved start date. Record any exact budget approval separately. Link daily check-ins, weekly content evidence and same-day decisions.</p><p><em>Source: BRIEF sections 4 and 7; ZAB-47</em></p><p><strong>Done when:</strong> Done when paid-client progress, guided setup, billing, C5 and campaign readiness are reviewed, ads are explicitly rechecked and next-cycle estimates fit 40/15/15 hours.</p>",
+   "target_date": "2026-12-14"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/",
+  "body": {
+   "name": "Run the Dec 21 review",
+   "assignees": [
+    "aa372721-35cc-4d16-b1d9-10544c1b8b50"
+   ],
+   "labels": [
+    "26c35ba2-243e-4af5-9665-76005f213d71"
+   ],
+   "priority": "high",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0",
+   "description_html": "<p>Confirm the remaining the C-items due Dec 28 evidence needed by Dec 28. Include Alex&#x27;s filming and Meagan&#x27;s approvals and AEO work in the estimates. Link daily check-ins and log decisions the same day.</p><p><em>Source: BRIEF sections 4-7a</em></p><p><strong>Done when:</strong> Done when client delivery, refunds and deletion, 3D, C6 and cold-mail readiness are reviewed, ads are rechecked and holiday estimates fit 40/15/15 hours.</p>",
+   "target_date": "2026-12-21"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/",
+  "body": {
+   "name": "Run the Dec 28 review",
+   "assignees": [
+    "aa372721-35cc-4d16-b1d9-10544c1b8b50"
+   ],
+   "labels": [
+    "26c35ba2-243e-4af5-9665-76005f213d71"
+   ],
+   "priority": "urgent",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0",
+   "description_html": "<p>The committed checkpoint is all six passing by Dec 28; report a miss rather than silently moving it. Review customer integration, long video, the case study and launch calendar. Keep daily check-ins, AEO evidence and same-day decisions.</p><p><em>Source: BRIEF sections 4-5; ZAB-22</em></p><p><strong>Done when:</strong> Done when the C-items due Dec 28 each have an explicit pass or failure with evidence, full-scope gaps have owners, ads are rechecked and next-cycle estimates fit 40/15/15 hours.</p>",
+   "target_date": "2026-12-28"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/",
+  "body": {
+   "name": "Run the Jan 4 review",
+   "assignees": [
+    "aa372721-35cc-4d16-b1d9-10544c1b8b50"
+   ],
+   "labels": [
+    "26c35ba2-243e-4af5-9665-76005f213d71"
+   ],
+   "priority": "high",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0",
+   "description_html": "<p>W8 is ten days long; check human capacity per rolling seven days rather than treating it as one ordinary week. Link daily check-ins, weekly AEO evidence and same-day decisions.</p><p><em>Source: BRIEF sections 2, 4 and 7a</em></p><p><strong>Done when:</strong> Done when full-product tests, C8, tester recruitment and launch assets are reviewed, ads are rechecked and W8 estimates respect weekly 40/15/15 limits.</p>",
+   "target_date": "2027-01-04"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/",
+  "body": {
+   "name": "Run the Jan 11 review",
+   "assignees": [
+    "aa372721-35cc-4d16-b1d9-10544c1b8b50"
+   ],
+   "labels": [
+    "26c35ba2-243e-4af5-9665-76005f213d71"
+   ],
+   "priority": "urgent",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0",
+   "description_html": "<p>Review remaining full-scope defects and the actual client results without inventing targets. Keep the filming session within its video allocation, link daily check-ins and log decisions the same day.</p><p><em>Source: BRIEF sections 2, 4 and 7a; ZAB-44</em></p><p><strong>Done when:</strong> Done when the Jan 13 readiness evidence, Jan 14 cohort and Jan 15-27 support plan are reviewed, ads are rechecked and release-week work fits 40/15/15 hours.</p>",
+   "target_date": "2027-01-11"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/",
+  "body": {
+   "name": "Run the Jan 18 review",
+   "assignees": [
+    "aa372721-35cc-4d16-b1d9-10544c1b8b50"
+   ],
+   "labels": [
+    "26c35ba2-243e-4af5-9665-76005f213d71"
+   ],
+   "priority": "high",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0",
+   "description_html": "<p>Reallocate the existing envelopes toward bug integration and tester support; do not add hours. Agents reproduce and fix; humans approve real client changes, communications and release actions. Keep daily check-ins, AEO evidence and same-day decisions.</p><p><em>Source: BRIEF sections 2, 4 and 6; ZAB-45 and ZAB-46</em></p><p><strong>Done when:</strong> Done when tester participation, reproduced bugs, fixes and public-launch risks are reviewed, ads are rechecked and the next workload fits 40/15/15 hours.</p>",
+   "target_date": "2027-01-18"
+  }
+ },
+ {
+  "dry": true,
+  "method": "POST",
+  "path": "/issues/",
+  "body": {
+   "name": "Run the Jan 25 review",
+   "assignees": [
+    "aa372721-35cc-4d16-b1d9-10544c1b8b50"
+   ],
+   "labels": [
+    "26c35ba2-243e-4af5-9665-76005f213d71"
+   ],
+   "priority": "urgent",
+   "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0",
+   "description_html": "<p>Keep weekly limits at Devin 40h, Alex 15h and Meagan 15h; do not assume a full extra week after Jan 27 for this six-day cycle. Include support and final approvals, link daily check-ins and log decisions the same day.</p><p><em>Source: BRIEF sections 2, 4, 6 and 8</em></p><p><strong>Done when:</strong> Done when Jan 27 readiness, remaining fixes, campaign approvals and measurement are reviewed, ads are rechecked and remaining work fits available hours through Jan 27.</p>",
+   "target_date": "2027-01-25"
+  }
+ }
+]

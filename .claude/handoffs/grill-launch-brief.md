@@ -14,8 +14,8 @@ line in `meeting/decisions.md`; new open questions are ZAB tickets; ZAB track ti
 Devin confirms the shared understanding; the changes are committed.
 
 ## Decisions (already settled, do not re-ask)
-- Launch is 2027-01-14. Sell, market and build in parallel. No gates, no waiting (Devin, 2026-11-17).
-- The canvas is a private prototype for study and testing, never sold (ZAB-8, done).
+- Jan 14 2027: build complete plus friends-and-family soft launch; Jan 27: public go-live (ZAB-45). Sell, market and build in parallel. No gates, no waiting (Devin, 2026-11-17).
+- The canvas is part of the product (ZAB-8; reversed in grill round 2. It was a private prototype, never sold).
 - Paper is not used in the canvas track (Paper ToS 4(iv), competing service).
 - People approve every send to real people, every public post and every new spend.
 - Team access is done: Alex and Meagan are ZAB members (ZAB-19).
@@ -87,6 +87,10 @@ grilling, 100m-offers, 100m-leads
   docs/grill/state.json carry them. Round 2 was logged by another session (c3bebc4); duplicates removed.
 - New open tickets for the Monday 2026-11-23 review: ZAB-53 launch numbers, ZAB-54 AI avatars,
   ZAB-55 warm-message approver and sender, ZAB-56 media-provider terms for the canvas. ZAB-51 names.
-- To confirm with Devin: the round 3 reading of Q17 (canvas keeps full scope on Jan 14).
+- Recording audit (GPT-6.2 Sol, checked by Claude): 11 corrections logged at 20:28 (decisions.md lines 30-40).
+- To confirm at the Nov 23 review: the Jan 14 canvas scope and the C-items due Dec 28 (ZAB-22).
 - Next: Devin confirms shared understanding; plan v3 needs a rewrite for soft launch Jan 14 / public Jan 27
   and the canvas in the product.
+- Board set up on ZAB (2026-11-17, plan by GPT-6.1 Sol and Claude): 286 writes, 0 errors; ZAB-57..96 new;
+  cycles W9, W10; module "Self-serve portal"; modules renamed. "Agent ready" restored on 20 agent-built
+  tickets (21 with ZAB-50). Receipt: plane/setup-2026-11-17.receipt.json. Plan v3 rewritten to match BRIEF.md.

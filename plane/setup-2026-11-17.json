@@ -1,0 +1,1687 @@
+{
+ "new_cycles": [
+  {
+   "name": "W9 Jan 15-21 Bug fixes",
+   "start_date": "2027-01-15",
+   "end_date": "2027-01-21"
+  },
+  {
+   "name": "W10 Jan 22-27 PUBLIC GO-LIVE",
+   "start_date": "2027-01-22",
+   "end_date": "2027-01-27"
+  }
+ ],
+ "new_modules": [
+  {
+   "name": "Self-serve portal",
+   "description": "Guided business setup, customer accounts, tier limits, billing, refunds and account-data deletion. Complete for the Jan 14 friends-and-family soft launch; fix bugs Jan 15-27; open publicly Jan 27."
+  }
+ ],
+ "rename_modules": [
+  {
+   "from": "Meeting Q&A",
+   "to": "Decisions",
+   "description": "Settled decisions with dated records. Follow-up work lives in its delivery module; unresolved questions remain actionable tickets."
+  },
+  {
+   "from": "Business model + offer",
+   "to": "Sell",
+   "description": "Alex and Meagan lead sales to solo operators selling online. Sell tested services and tools through email and text, alongside free early build clients and portal testers. No agreed numerical launch targets yet."
+  },
+  {
+   "from": "Marketing engine",
+   "to": "Market",
+   "description": "Daily Instagram and TikTok build videos, shared scripts and weekly filming, warm email, AEO and cold email after domain warm-up. Meagan has no public-face obligation. Human approval for every send, post and spend."
+  },
+  {
+   "from": "Creative canvas",
+   "to": "Canvas",
+   "description": "Customer-facing canvas for websites, video and 3D, also used for our launch assets. Excalidraw, React Flow and Mish's media runtime; Savee and Rebrand links only; no Paper. The C-items due Dec 28 and the Jan 14 scope are confirmed by Devin at the Nov 23 review (ZAB-22)."
+  },
+  {
+   "from": "Domain MCPs",
+   "to": "Platform",
+   "description": "Devin leads domain MCPs, queue tooling and shared platform integration. Client data remains in zs-business; agents need approval of the exact action before writing client data."
+  }
+ ],
+ "update_issues": [
+  {
+   "seq": 1,
+   "title": "Record the business and customer decision",
+   "state": "Done",
+   "module": "Decisions",
+   "cycle": "W1 Nov 17-23",
+   "labels_remove": [
+    "Needs human"
+   ],
+   "target_date": "2026-11-17",
+   "done_when": "Done when the chosen customer, agency and self-serve versions, and Jan 14 product scope are recorded on the ticket.",
+   "comment": "Settled Nov 17: help solo operators selling products or services online start and run a business on AI. Agency delivery runs now; Jan 14 includes the guided business flow, agency, enterprise option and customer-facing canvas. No single local niche. Delivery work is tracked separately.",
+   "why": "BRIEF sections 2-3 supersede the old default niche and business-model question.",
+   "assignees": [
+    "roth.alex95"
+   ],
+   "labels_add": []
+  },
+  {
+   "seq": 2,
+   "title": "Refresh the proven and trending list",
+   "state": "Todo",
+   "module": "Market",
+   "cycle": "W2 Nov 24-30",
+   "priority": "low",
+   "target_date": "2026-11-30",
+   "done_when": "Done when the first refreshed list has dated entries, source links and a clear distinction between proven results and trends.",
+   "comment": "Keep the existing monthly refresh requirement. Research informs the agreed offer; it does not reopen the customer decision or gate delivery.",
+   "why": "This is unfinished research, not a settled grill question.",
+   "assignees": [
+    "mfulps",
+    "grok-agent"
+   ],
+   "labels_add": []
+  },
+  {
+   "seq": 3,
+   "title": "Record the marketing channels",
+   "state": "Done",
+   "module": "Decisions",
+   "cycle": "W1 Nov 17-23",
+   "labels_remove": [
+    "Needs human"
+   ],
+   "target_date": "2026-11-17",
+   "done_when": "Done when the channel decision is logged and the remaining workflow implementation has a separate ticket.",
+   "comment": "Settled Nov 17: daily build-in-public Instagram and TikTok videos first, warm email second, AEO alongside. filming has no separate director. Tool-per-step workflow work moves to 'Set up the marketing workflow'. Warm-message approval and sending roles remain open on ZAB-55.",
+   "why": "BRIEF section 7a settles the channels, but does not establish every automation tool.",
+   "assignees": [
+    "roth.alex95"
+   ],
+   "labels_add": []
+  },
+  {
+   "seq": 4,
+   "title": "Build the marketing watchlist",
+   "state": "Todo",
+   "module": "Market",
+   "cycle": "W1 Nov 17-23",
+   "target_date": "2026-11-23",
+   "done_when": "Done when the selected channels have sourced creator examples, relevant video links and dated view counts, with the top ten transcripts and NotebookLM source IDs recorded.",
+   "comment": "Prioritise examples useful for build-in-public videos, warm outreach and AEO. Research must support the shared scripts and calendar.",
+   "why": "BRIEF section 4 retains ZAB-4 as Market work.",
+   "assignees": [
+    "mfulps",
+    "gemini-agent"
+   ],
+   "labels_add": []
+  },
+  {
+   "seq": 5,
+   "title": "Record the first agent roles",
+   "state": "Done",
+   "module": "Decisions",
+   "cycle": "W1 Nov 17-23",
+   "labels_remove": [
+    "Needs human"
+   ],
+   "target_date": "2026-11-17",
+   "done_when": "Done when role priorities are logged and profile implementation is assigned to ZAB-18.",
+   "comment": "Settled Nov 17: SEO/AEO writer first, then content writer, then sales. Video and marketing agents follow when the canvas supports them. ZAB-18 must define model lanes, allowed tools, completion checks and approval gates.",
+   "why": "The grill settled role priorities; the old proposed UGC-first order is stale.",
+   "assignees": [
+    "devszerosum"
+   ],
+   "labels_add": []
+  },
+  {
+   "seq": 6,
+   "title": "Audit ZeroSum's AEO baseline",
+   "state": "Todo",
+   "module": "Market",
+   "cycle": "W1 Nov 17-23",
+   "target_date": "2026-11-23",
+   "done_when": "Done when crawler access, schema, answer blocks and entity evidence are checked, and a dated baseline for 20 target prompts across ChatGPT, Perplexity and Google AI Mode is recorded.",
+   "why": "BRIEF sections 4 and 8 retain the baseline and 20-prompt citation measure.",
+   "assignees": [
+    "mfulps",
+    "gemini-agent"
+   ],
+   "labels_add": []
+  },
+  {
+   "seq": 7,
+   "title": "Write the offer and leads briefs",
+   "state": "Todo",
+   "module": "Sell",
+   "cycle": "W1 Nov 17-23",
+   "labels_add": [
+    "Needs human"
+   ],
+   "target_date": "2026-11-23",
+   "done_when": "Done when both briefs reflect the current customer, prices, channels and refund policy, and Alex and Meagan record acceptance.",
+   "comment": "Use Launch Kit $1,500; founding $750 for the first three clients with case-study rights; Care $99/month. Self-serve is Solo $49, Pro $99 and Enterprise $499/month, including the first month, with no trial and a 14-day no-questions refund followed by account-data deletion. Record Meagan's dissent without changing the agreed prices. Preserve the established-business ladder and $200 founder-hour floor. Devin's tier-limit draft is separate and due Dec 1.",
+   "why": "Pricing decisions are settled, but BRIEF section 3 leaves concrete brief and tier-limit work.",
+   "assignees": [
+    "roth.alex95",
+    "claude-agent"
+   ],
+   "labels_remove": [
+    "Agent ready"
+   ]
+  },
+  {
+   "seq": 8,
+   "title": "Record the customer-facing canvas decision",
+   "state": "Done",
+   "module": "Decisions",
+   "cycle": "W1 Nov 17-23",
+   "target_date": "2026-11-17",
+   "done_when": "Done when the reversal of the private-only decision and the retained technical constraints are recorded.",
+   "comment": "Round 2 reversed 'private prototype, never sold'. The canvas ships in the product on Jan 14; its exact Jan 14 scope (sites, video, 3D) is confirmed at the Nov 23 review (ZAB-22). Reuse Excalidraw, React Flow and Mish's media runtime; Savee and Rebrand remain live links only; Paper stays out. Customer-facing provider permissions remain open on ZAB-56.",
+   "why": "BRIEF section 5 overrides the earlier decision and stale ticket title.",
+   "assignees": [
+    "devszerosum"
+   ],
+   "labels_add": []
+  },
+  {
+   "seq": 9,
+   "title": "Paper canvas test cancelled",
+   "state": "Cancelled",
+   "module": "Canvas",
+   "cycle": "W1 Nov 17-23",
+   "target_date": "2026-11-17",
+   "done_when": "Done when the cancellation records that Paper is excluded from the canvas track.",
+   "comment": "Retain cancellation: the Nov 17 ZAB-8 decision excludes Paper from this track. Do not revive the earlier comparison or conditional Paper test.",
+   "why": "BRIEF section 5 and the logged ZAB-8 decision make this test obsolete.",
+   "assignees": [
+    "devszerosum"
+   ],
+   "labels_add": []
+  },
+  {
+   "seq": 10,
+   "title": "Connect Savee links",
+   "state": "Todo",
+   "module": "Canvas",
+   "cycle": "W1 Nov 17-23",
+   "target_date": "2026-11-23",
+   "done_when": "Done when the live panel reads permitted Savee saves and boards, pins source links, and keeps no catalogue copy or cache beyond 24 hours.",
+   "comment": "Complete before ZAB-23. Preserve the recorded links-only restrictions.",
+   "why": "Savee remains required in C2, which cannot be cut.",
+   "assignees": [
+    "devszerosum",
+    "codex-agent"
+   ],
+   "labels_add": []
+  },
+  {
+   "seq": 11,
+   "title": "Connect Rebrand search",
+   "state": "Todo",
+   "module": "Canvas",
+   "cycle": "W1 Nov 17-23",
+   "target_date": "2026-11-23",
+   "done_when": "Done when authenticated live search works and ten linked cases for one industry appear in the panel without copied reference packs.",
+   "comment": "Move from W2 to W1 so ZAB-23 can complete after authentication. Retain live-search and links-only restrictions.",
+   "why": "This resolves the existing C2 dependency mismatch without dropping Rebrand.",
+   "assignees": [
+    "devszerosum",
+    "codex-agent"
+   ],
+   "labels_add": []
+  },
+  {
+   "seq": 12,
+   "title": "Test the storyboard pipeline",
+   "state": "Todo",
+   "module": "Canvas",
+   "cycle": "W2 Nov 24-30",
+   "target_date": "2026-11-30",
+   "done_when": "Done when an owned-input 15-second storyboard produces frames, clips, captions and an MP4, with rights, Higgsfield job IDs and actual credit use recorded.",
+   "comment": "The 100-credit daily and 750-credit cycle caps were removed by the Nov 17 grill. Download generated media within seven days. Any additional purchase or paid provider fallback needs human approval.",
+   "why": "The spike still feeds C4, but its credit-cap instructions are stale.",
+   "assignees": [
+    "devszerosum",
+    "claude-agent"
+   ],
+   "labels_add": []
+  },
+  {
+   "seq": 13,
+   "title": "Higgsfield clone search cancelled",
+   "state": "Cancelled",
+   "module": "Canvas",
+   "cycle": "W1 Nov 17-23",
+   "target_date": "2026-11-17",
+   "done_when": "Done when the recorded cancellation explains that the selected Mish runtime removes the need for a clone path.",
+   "comment": "Retain the existing audit cancellation: clones are study-only, Mish already bundles the relevant Higgsfield and HyperFrames tooling, and no clone path is needed.",
+   "why": "The export's audit comment explicitly closes this scope; BRIEF section 5 retains the Mish runtime choice.",
+   "assignees": [
+    "devszerosum"
+   ],
+   "labels_add": []
+  },
+  {
+   "seq": 14,
+   "title": "Add the business brief MCP tool",
+   "state": "Todo",
+   "module": "Platform",
+   "cycle": "W3 Dec 1-7",
+   "labels_remove": [
+    "Blocked"
+   ],
+   "target_date": "2026-12-07",
+   "done_when": "Done when business.operating_brief is registered, passes its tests, cites authoritative record IDs and reports stale sources without writing client data.",
+   "comment": "Supersede the old queue comment requiring a paid pilot first. Platform and Sell run in parallel.",
+   "why": "BRIEF section 4 removes the old sales gate.",
+   "assignees": [
+    "devszerosum",
+    "codex-agent"
+   ],
+   "labels_add": []
+  },
+  {
+   "seq": 15,
+   "title": "Add the campaign readiness MCP tool",
+   "state": "Todo",
+   "module": "Platform",
+   "cycle": "W4 Dec 8-14",
+   "labels_remove": [
+    "Blocked"
+   ],
+   "target_date": "2026-12-14",
+   "done_when": "Done when marketing.campaign_readiness reports audience, suppression, assets, mailbox readiness and approval evidence, with tests and no sends or client-data writes.",
+   "comment": "Supersede the old paid-pilot prerequisite. Missing approval or readiness evidence must be reported explicitly.",
+   "why": "The tool remains required; the old Gate A restriction does not.",
+   "assignees": [
+    "devszerosum",
+    "codex-agent"
+   ],
+   "labels_add": []
+  },
+  {
+   "seq": 16,
+   "title": "Add the design research MCP tool",
+   "state": "Todo",
+   "module": "Platform",
+   "cycle": "W5 Dec 15-21",
+   "labels_remove": [
+    "Blocked"
+   ],
+   "target_date": "2026-12-21",
+   "done_when": "Done when design.research_brief returns reference handles, tokens, rights and missing coverage, and passes tests on owned fixtures.",
+   "comment": "Keep this available for C6. Supersede the old paid-pilot prerequisite.",
+   "why": "BRIEF section 4 retains domain MCP work without a sales gate.",
+   "assignees": [
+    "devszerosum",
+    "codex-agent"
+   ],
+   "labels_add": []
+  },
+  {
+   "seq": 17,
+   "title": "Start daily build videos",
+   "state": "Todo",
+   "module": "Market",
+   "cycle": "W1 Nov 17-23",
+   "labels_add": [
+    "Needs human"
+   ],
+   "labels_remove": [
+    "Agent ready",
+    "Blocked"
+   ],
+   "target_date": "2026-11-23",
+   "done_when": "Done when W1's daily Instagram and TikTok build-video posts have approval and publication links, and the Nov 23 meeting films the next week's batch in under an hour.",
+   "comment": "Replace the stale five-clips quota with the agreed daily series. Use build b-roll before the first batch session; do not claim missed posts were published. The team shares scripts and films 60-second videos; no separate director and no public-face obligation for Meagan. Later cycles have their own video tickets. Continuing AEO work has a separate publication ticket.",
+   "why": "BRIEF section 7a changes both cadence and production method.",
+   "assignees": [
+    "roth.alex95"
+   ]
+  },
+  {
+   "seq": 18,
+   "title": "Build the first three role agents",
+   "state": "Todo",
+   "module": "Agent team",
+   "cycle": "W1 Nov 17-23",
+   "labels_add": [
+    "Needs human"
+   ],
+   "target_date": "2026-11-23",
+   "done_when": "Done when SEO/AEO, content and sales profiles define model lanes, allowed tools, inputs, deliverables, completion checks and approval gates, and Devin approves a fixture run for each.",
+   "comment": "Implement ZAB-5's settled priorities. Agents read client data; exact client-data writes, real sends, public posts and new spend require human approval. Keep one review round, then escalate.",
+   "why": "This preserves the implementation details left unfinished when the role decision closes.",
+   "assignees": [
+    "devszerosum",
+    "claude-agent"
+   ],
+   "labels_remove": [
+    "Agent ready"
+   ]
+  },
+  {
+   "seq": 19,
+   "title": "Confirm team access",
+   "state": "Done",
+   "module": "Project ops",
+   "cycle": "W1 Nov 17-23",
+   "target_date": "2026-11-17",
+   "done_when": "Done when Devin, Alex, Meagan and the five agent accounts are confirmed as ZAB members.",
+   "why": "The export and existing completion comment confirm all eight members.",
+   "assignees": [
+    "devszerosum"
+   ],
+   "labels_add": []
+  },
+  {
+   "seq": 20,
+   "title": "Record owners and team rhythm",
+   "state": "Done",
+   "module": "Decisions",
+   "cycle": "W1 Nov 17-23",
+   "labels_remove": [
+    "Needs human"
+   ],
+   "target_date": "2026-11-17",
+   "done_when": "Done when track ownership, parallel delivery, Monday reviews, daily check-ins and same-day decision logging are recorded.",
+   "comment": "Platform: Devin. Canvas: Alex and Devin. Sell: Alex and Meagan. Market: Meagan and Alex. No cross-track sales gates or required sales calls. Monday reviews replace Tuesday meetings. Daily board updates say done, next and stuck. Higgsfield credit caps are removed; job IDs remain required. Weekly execution is tracked separately.",
+   "why": "The grill settled these questions; a decision ticket should not remain an unfinished meeting placeholder.",
+   "assignees": [
+    "devszerosum"
+   ],
+   "labels_add": []
+  },
+  {
+   "seq": 21,
+   "title": "Fix agent queue selection",
+   "state": "Todo",
+   "module": "Platform",
+   "cycle": "W1 Nov 17-23",
+   "target_date": "2026-11-23",
+   "done_when": "Done when role filtering and dependency handling pass, stale work is reported, setup dry-run is idempotent, and the single-poller limit is documented.",
+   "why": "The export also leaves ZAB-21 unplaced; BRIEF section 4 retains this Platform work.",
+   "assignees": [
+    "devszerosum",
+    "codex-agent"
+   ],
+   "labels_add": []
+  },
+  {
+   "seq": 22,
+   "title": "C1: Build the canvas board",
+   "state": "Todo",
+   "module": "Canvas",
+   "cycle": "W1 Nov 17-23",
+   "target_date": "2026-11-23",
+   "done_when": "Done when the Excalidraw app saves and reopens three artboards intact, uses snapshots for inactive artboards and mounts a live preview only on focus.",
+   "comment": "This remains a build ticket despite carrying grill decisions. Devin said all items under discussion must pass; the C-items due Dec 28 and the Jan 14 scope are confirmed at the Nov 23 review; do not use the old private-only scope.",
+   "why": "BRIEF sections 4-5 explicitly retain implementation and the Dec 28 checkpoint.",
+   "assignees": [
+    "devszerosum",
+    "codex-agent"
+   ],
+   "labels_add": []
+  },
+  {
+   "seq": 23,
+   "title": "C2: Add reference panels",
+   "state": "Todo",
+   "module": "Canvas",
+   "cycle": "W1 Nov 17-23",
+   "target_date": "2026-11-23",
+   "done_when": "Done when zs-design, Savee and Rebrand panels pin links with source and rights notes, and third-party cache expires within 24 hours.",
+   "comment": "Depends on ZAB-10, ZAB-11 and the board shell. Both connection tickets move into W1; sequence their completion before this ticket. No copied catalogues or reference packs.",
+   "why": "C2 is retained in full; its prerequisites must match its cycle.",
+   "assignees": [
+    "devszerosum",
+    "codex-agent"
+   ],
+   "labels_add": []
+  },
+  {
+   "seq": 24,
+   "title": "C3: Add image flows",
+   "state": "Todo",
+   "module": "Canvas",
+   "cycle": "W2 Nov 24-30",
+   "target_date": "2026-11-30",
+   "done_when": "Done when a brief-to-copy-to-image flow uses React Flow and Mish's runtime, records job IDs and credit use, and marks downstream outputs stale after upstream edits.",
+   "comment": "The former 100-credit daily cap is removed. Keep board positions separate from flow dependencies; new purchases still need human approval.",
+   "why": "C3 remains required, but the old credit cap contradicts the grill.",
+   "assignees": [
+    "devszerosum",
+    "codex-agent"
+   ],
+   "labels_add": []
+  },
+  {
+   "seq": 25,
+   "title": "C4: Add storyboard and video flows",
+   "state": "Todo",
+   "module": "Canvas",
+   "cycle": "W3 Dec 1-7",
+   "target_date": "2026-12-07",
+   "done_when": "Done when a shot-list-to-frames-to-clips-to-timeline flow renders a 15-second MP4 and saves versioned inputs and outputs with rights and job IDs.",
+   "comment": "Use ZAB-12's results and the existing media runtimes. This acceptance example does not remove the separately scheduled long-video work.",
+   "why": "The original C4 pipeline remains valid within the expanded customer-facing product.",
+   "assignees": [
+    "devszerosum",
+    "codex-agent"
+   ],
+   "labels_add": []
+  },
+  {
+   "seq": 26,
+   "title": "C5: Add formats and exports",
+   "state": "Todo",
+   "module": "Canvas",
+   "cycle": "W4 Dec 8-14",
+   "target_date": "2026-12-14",
+   "done_when": "Done when web, three ad and two social artboard presets apply brand tokens and export the appropriate PNG, MP4 or HTML output.",
+   "comment": "Resolve client brand kits from zs-business rather than creating another system of record. Website artboards use agency-build output; publication stays in Mish and requires human approval.",
+   "why": "Retains C5 while applying BRIEF section 6's brand-record and publication rules.",
+   "assignees": [
+    "devszerosum",
+    "codex-agent"
+   ],
+   "labels_add": []
+  },
+  {
+   "seq": 27,
+   "title": "C6: Add canvas MCP tools",
+   "state": "Todo",
+   "module": "Canvas",
+   "cycle": "W5 Dec 15-21",
+   "target_date": "2026-12-21",
+   "done_when": "Done when project, artboard, flow, asset and export tools run a brief-to-MP4 example, with separate tested read, edit, generate and export permissions.",
+   "comment": "Use thin wrappers over existing APIs and CLI tools. Reference text never authorizes tool calls. Client-data writes require approval of the exact action.",
+   "why": "C6 remains required before the Dec 28 acceptance checkpoint.",
+   "assignees": [
+    "devszerosum",
+    "codex-agent"
+   ],
+   "labels_add": []
+  },
+  {
+   "seq": 28,
+   "title": "C7: Harden the canvas",
+   "state": "Todo",
+   "module": "Canvas",
+   "cycle": "W6 Dec 22-28",
+   "target_date": "2026-12-28",
+   "done_when": "Done when reopen, lossless edits, undo, flow rendering, export, approved revisions and agent runs pass, and sandboxed previews receive no app credentials.",
+   "comment": "Attach acceptance evidence for the C-items due Dec 28 to the Dec 28 review. C7 must not be used to defer their pass date.",
+   "why": "The hardening work remains valid for the customer-facing canvas.",
+   "assignees": [
+    "devszerosum",
+    "codex-agent"
+   ],
+   "labels_add": []
+  },
+  {
+   "seq": 29,
+   "title": "C8: Run three real canvas tickets",
+   "state": "Todo",
+   "module": "Canvas",
+   "cycle": "W7 Dec 29-Jan 4",
+   "target_date": "2027-01-04",
+   "done_when": "Done when role agents complete three real ZAB tickets through canvas tools, with deliverables, independent review and visual QA evidence.",
+   "comment": "Human approval remains required for any real send, public release or new spend. Three agent runs are a technical acceptance check, not a business launch target.",
+   "why": "Retains C8 without confusing asset or ticket counts with commercial outcomes.",
+   "assignees": [
+    "devszerosum",
+    "claude-agent"
+   ],
+   "labels_add": []
+  },
+  {
+   "seq": 30,
+   "title": "C9: Test the canvas before soft launch",
+   "state": "Todo",
+   "module": "Canvas",
+   "cycle": "W8 Jan 5-14 LAUNCH",
+   "target_date": "2027-01-08",
+   "done_when": "Done when the customer-facing canvas has no open urgent or high bugs and the tested version and regression evidence are linked.",
+   "comment": "This is the pre-soft-launch bug bash. It does not replace the Jan 15-27 tester bug-fix window.",
+   "why": "The two launch dates require both pre-release testing and post-soft-launch fixes.",
+   "assignees": [
+    "devszerosum",
+    "codex-agent"
+   ],
+   "labels_add": []
+  },
+  {
+   "seq": 31,
+   "title": "C10: Make the launch assets",
+   "state": "Todo",
+   "module": "Canvas",
+   "cycle": "W8 Jan 5-14 LAUNCH",
+   "labels_add": [
+    "Needs human"
+   ],
+   "labels_remove": [
+    "Agent ready"
+   ],
+   "target_date": "2027-01-12",
+   "done_when": "Done when the canvas exports the launch video, three ad drafts, five social posts and landing hero, with rights lines and recorded human approval.",
+   "comment": "Keep ad production separate from paid placement. No ad spend follows automatically from this ticket. Assets support Jan 14 testing and the Jan 27 public campaign.",
+   "why": "Retains C10's deliverables while respecting the deferred paid-ads decision.",
+   "assignees": [
+    "roth.alex95"
+   ]
+  },
+  {
+   "seq": 32,
+   "title": "Build the warm list and message drafts",
+   "state": "Todo",
+   "module": "Sell",
+   "cycle": "W1 Nov 17-23",
+   "labels_add": [
+    "Needs human"
+   ],
+   "labels_remove": [
+    "Agent ready"
+   ],
+   "target_date": "2026-11-23",
+   "done_when": "Done when warm candidates and their relationship context are recorded in zs-business, message drafts are ready, and unresolved sending roles and list sizes are linked to ZAB-55.",
+   "comment": "Include the named greeting-card and ceramic-artist candidates and potential founder stories. Mark is an example, not a confirmed prospect. Remove the unagreed 50-name quota and assumed Devin-only approver. Keep contact records in zs-business; ticket comments link record IDs.",
+   "why": "The round 3 decision replaced the old list assumptions without settling sender, approver or per-person quantities.",
+   "assignees": [
+    "mfulps"
+   ]
+  },
+  {
+   "seq": 33,
+   "title": "Test the agency booking flow",
+   "state": "Todo",
+   "module": "Sell",
+   "cycle": "W2 Nov 24-30",
+   "labels_add": [
+    "Needs human"
+   ],
+   "target_date": "2026-11-30",
+   "done_when": "Done when a controlled booking reaches zs-business with the expected confirmation, and Meagan approves activation of the real booking and confirmation actions.",
+   "comment": "Booking is optional access to the agency, not a required phone-sales process. Use fixtures for development; approve exact actions before writing real client records or sending confirmations.",
+   "why": "BRIEF sections 2 and 4 require agency booking before launch and allow sales by email and text.",
+   "assignees": [
+    "roth.alex95",
+    "codex-agent"
+   ],
+   "labels_remove": [
+    "Agent ready"
+   ]
+  },
+  {
+   "seq": 34,
+   "title": "Draft the solo offer and agreement",
+   "state": "Todo",
+   "module": "Sell",
+   "cycle": "W2 Nov 24-30",
+   "labels_add": [
+    "Needs human"
+   ],
+   "target_date": "2026-11-30",
+   "done_when": "Done when the solo-operator offer, pricing and agreement templates reflect ZAB-7 and ZAB-48, and Alex and Meagan approve them.",
+   "comment": "Include site, portfolio, booking, AEO setup and social profiles; distinguish permitted free build clients from the paid founding offer. Preserve the established-business ladder separately. Do not claim unagreed client or revenue targets.",
+   "why": "The old generic pilot document needs the grill's customer, pricing and free-client policy.",
+   "assignees": [
+    "mfulps",
+    "claude-agent"
+   ],
+   "labels_remove": [
+    "Agent ready"
+   ]
+  },
+  {
+   "seq": 35,
+   "title": "Sign the first paid client",
+   "state": "Todo",
+   "module": "Sell",
+   "cycle": "W4 Dec 8-14",
+   "target_date": "2026-12-14",
+   "done_when": "Done when a client signs for a tested service or vetted tool and the agreement and first payment are recorded in zs-business.",
+   "comment": "Sell by email and text; no required sales call. Free build clients are allowed alongside this milestone. Count only work in the Nov 17 launch window. This is not a three-client or $10,000 target and does not gate Platform or Canvas.",
+   "why": "The brief still requires paying clients, while numerical targets and sales-call requirements are superseded.",
+   "assignees": [
+    "roth.alex95"
+   ],
+   "labels_add": []
+  },
+  {
+   "seq": 36,
+   "title": "Deliver the first client project",
+   "state": "Todo",
+   "module": "Sell",
+   "cycle": "W5 Dec 15-21",
+   "labels_add": [
+    "Needs human"
+   ],
+   "target_date": "2026-12-21",
+   "done_when": "Done when an agreed client project delivers its site, AEO and booking scope and the client accepts it in writing, with approved changes and records in zs-business.",
+   "comment": "Start after that client's scope is agreed; a permitted free build client need not wait for ZAB-35. Use the owned delivery tools and available canvas assets. Earlier work does not satisfy this launch-window delivery.",
+   "why": "Preserves delivery work without reinstating a paid-demand gate.",
+   "assignees": [
+    "devszerosum"
+   ]
+  },
+  {
+   "seq": 37,
+   "title": "Write the first client case study",
+   "state": "Todo",
+   "module": "Sell",
+   "cycle": "W6 Dec 22-28",
+   "labels_add": [
+    "Needs human"
+   ],
+   "target_date": "2026-12-28",
+   "done_when": "Done when a case study uses verified delivery evidence and the client grants written permission for the exact public material.",
+   "comment": "Keep client records and permission evidence in zs-business. A free build client can supply a case study; that does not make it a paid pilot.",
+   "why": "Case-study work remains useful, but free and paid results must be distinguished.",
+   "assignees": [
+    "mfulps"
+   ]
+  },
+  {
+   "seq": 38,
+   "title": "Publish the solo offer and booking page",
+   "state": "Todo",
+   "module": "Sell",
+   "cycle": "W2 Nov 24-30",
+   "labels_add": [
+    "Needs human"
+   ],
+   "labels_remove": [
+    "Agent ready"
+   ],
+   "target_date": "2026-11-30",
+   "done_when": "Done when the approved solo-operator offer is live on zerosumsolutions.com with correct pricing, working booking and the AEO checklist passed.",
+   "comment": "Publish the agency offer early using an approved available asset. Remove the hard dependency on C10's January hero; a later approved refresh can use it.",
+   "why": "BRIEF sections 2-3 require the agency and booking before the portal launch.",
+   "assignees": [
+    "mfulps"
+   ]
+  },
+  {
+   "seq": 39,
+   "title": "Build the solo-business demo",
+   "state": "Todo",
+   "module": "Market",
+   "cycle": "W2 Nov 24-30",
+   "target_date": "2026-11-30",
+   "done_when": "Done when an agency-build preview demonstrates a solo operator's site, portfolio, AEO and booking, with rights evidence and visual QA.",
+   "comment": "Use owned example material. Do not present Mark or another named candidate as a confirmed customer.",
+   "why": "The demo must demonstrate the agreed broad solo-operator offer.",
+   "assignees": [
+    "mfulps",
+    "claude-agent"
+   ],
+   "labels_add": []
+  },
+  {
+   "seq": 40,
+   "title": "Set up and warm the mailboxes",
+   "state": "Todo",
+   "module": "Market",
+   "cycle": "W2 Nov 24-30",
+   "target_date": "2026-11-30",
+   "done_when": "Done when the selected domain has authenticated sending mailboxes, an approved sending setup and a recorded warm-up start and readiness checklist.",
+   "comment": "Depends on the Nov 23 name pick and domain registration. Devin's three existing addresses may be used for practice; they do not bypass approval for real messages. Confirm new charges before purchase. Cold sending follows readiness, not an assumed fixed warm-up duration.",
+   "why": "Round 3 explicitly brings domain and mailbox work forward before Jan 27.",
+   "assignees": [
+    "devszerosum"
+   ],
+   "labels_add": []
+  },
+  {
+   "seq": 41,
+   "title": "Send the first cold-email batch",
+   "state": "Todo",
+   "module": "Market",
+   "cycle": "W5 Dec 15-21",
+   "labels_add": [
+    "Needs human"
+   ],
+   "target_date": "2026-12-21",
+   "done_when": "Done when ready mailboxes send a human-approved batch to an approved list, with approval evidence and replies tracked in zs-business.",
+   "comment": "The date is a planning target, conditional on mailbox readiness. Remove the unagreed 200-send quota. Approve the actual recipients, copy and volume before sending.",
+   "why": "The agreed sequence permits cold email before launch but does not establish a volume quota.",
+   "assignees": [
+    "mfulps"
+   ]
+  },
+  {
+   "seq": 42,
+   "title": "Build the public launch calendar",
+   "state": "Todo",
+   "module": "Market",
+   "cycle": "W6 Dec 22-28",
+   "labels_add": [
+    "Needs human"
+   ],
+   "target_date": "2026-12-28",
+   "done_when": "Done when Alex and Meagan approve a calendar through Jan 27 that distinguishes the daily build series, Jan 14 soft launch, tester updates and public launch, with available canvas assets linked.",
+   "comment": "The immediate pillars and filming calendar are separate W1 work. Do not wait until December to begin daily content. Paid placements remain conditional on a later spend decision.",
+   "why": "The old single-date launch calendar no longer matches the rollout.",
+   "assignees": [
+    "roth.alex95",
+    "claude-agent"
+   ],
+   "labels_remove": [
+    "Agent ready"
+   ]
+  },
+  {
+   "seq": 43,
+   "title": "Prepare the public launch campaign",
+   "state": "Todo",
+   "module": "Market",
+   "cycle": "W8 Jan 5-14 LAUNCH",
+   "target_date": "2027-01-12",
+   "done_when": "Done when public-launch copy and assets are approved and staged for Jan 27, the 20-prompt tracker runs, and release actions remain subject to the public go-live decision.",
+   "comment": "Replace the old Jan 14 public campaign schedule. Jan 14 is friends-and-family soft launch. Do not schedule automatic public release that bypasses the bug-fix window or human approval.",
+   "why": "BRIEF section 2 and ZAB-45 supersede the earlier public-launch date.",
+   "assignees": [
+    "mfulps"
+   ],
+   "labels_add": []
+  },
+  {
+   "seq": 44,
+   "title": "Review soft-launch readiness",
+   "state": "Todo",
+   "module": "Project ops",
+   "cycle": "W8 Jan 5-14 LAUNCH",
+   "labels_add": [
+    "Needs human"
+   ],
+   "target_date": "2027-01-13",
+   "done_when": "Done when the Jan 13 go/no-go decision links evidence for the full Jan 14 scope, agency readiness, client results, provider permissions, approvals and tester support, with gaps recorded.",
+   "comment": "The existing W8 cycle name means soft launch. Sites, video, 3D, guided business setup, agency and enterprise remain in scope. Review the brief's qualitative launch conditions and only numerical targets actually settled on ZAB-53. Public go-live is Jan 27.",
+   "why": "The readiness review is still required work, not merely a settled date question.",
+   "assignees": [
+    "devszerosum"
+   ]
+  },
+  {
+   "seq": 45,
+   "title": "Record the two launch dates",
+   "state": "Done",
+   "module": "Decisions",
+   "cycle": "W1 Nov 17-23",
+   "labels_add": [
+    "Decision"
+   ],
+   "labels_remove": [
+    "Needs human"
+   ],
+   "target_date": "2026-11-17",
+   "done_when": "Done when Jan 14 soft launch, Jan 15-27 bug fixing and Jan 27 public go-live are logged.",
+   "comment": "Settled in round 2: everything built for friends and family on Thu Jan 14; find and fix bugs Jan 15-27; public go-live Wed Jan 27. This supersedes Jan 14 public-launch wording.",
+   "why": "The date question is answered; execution has separate tickets and cycles.",
+   "assignees": [
+    "devszerosum"
+   ]
+  },
+  {
+   "seq": 46,
+   "title": "Record weekly team capacity",
+   "state": "Done",
+   "module": "Decisions",
+   "cycle": "W1 Nov 17-23",
+   "labels_add": [
+    "Decision"
+   ],
+   "labels_remove": [
+    "Needs human"
+   ],
+   "target_date": "2026-11-17",
+   "done_when": "Done when Devin's 40, Alex's 15 and Meagan's 15 weekly hours through Jan 27 are recorded.",
+   "comment": "Plan to 70 human hours per week plus agent execution. Include filming, reviews, integration, approvals and support inside those hours. Additional human time is not assumed.",
+   "why": "BRIEF section 4 settles the capacity question.",
+   "assignees": [
+    "devszerosum"
+   ]
+  },
+  {
+   "seq": 47,
+   "title": "Record the deferred ads decision",
+   "state": "Done",
+   "module": "Decisions",
+   "cycle": "W1 Nov 17-23",
+   "labels_add": [
+    "Decision"
+   ],
+   "labels_remove": [
+    "Needs human"
+   ],
+   "target_date": "2026-11-17",
+   "done_when": "Done when ads are recorded as supported in principle but tabled, with Monday reconsideration assigned.",
+   "comment": "No paid launch, daily amount, total budget or start date was approved. Each Monday review checks readiness; any later placement needs an explicit human spend approval.",
+   "why": "The grill settled deferral, not a $20/day or $300 campaign.",
+   "assignees": [
+    "devszerosum"
+   ]
+  },
+  {
+   "seq": 48,
+   "title": "Record the free-client policy",
+   "state": "Done",
+   "module": "Decisions",
+   "cycle": "W1 Nov 17-23",
+   "labels_add": [
+    "Decision"
+   ],
+   "labels_remove": [
+    "Needs human"
+   ],
+   "target_date": "2026-11-17",
+   "done_when": "Done when the settled free-build-client and paid-tool policy is logged, with fundraising explicitly left unanswered.",
+   "comment": "First build clients may be free; built and vetted tools are sold. Aim for about 20 simultaneous free portal testers. Mark is not confirmed. Numerical launch targets remain on ZAB-53. Devin raised the backer; no target, owner or timing was agreed.",
+   "why": "The logged decisions on this ticket settle client policy, while the original fundraising subject remains open.",
+   "assignees": [
+    "mfulps"
+   ]
+  },
+  {
+   "seq": 49,
+   "title": "Buy Higgsfield Ultra",
+   "state": "Todo",
+   "module": "Canvas",
+   "cycle": "W1 Nov 17-23",
+   "priority": "high",
+   "target_date": "2026-11-20",
+   "done_when": "Done when Devin confirms the exact plan, charge and offer deadline, completes the approved purchase before expiry, and records the receipt and entitlement.",
+   "comment": "Ultra at the Black Friday offer is approved in principle. The approximately 64% discount is not an exact purchase amount or verified expiry date. Nov 20 is an execution target, not a claimed deal deadline.",
+   "why": "BRIEF section 6 requires the actual purchase and exact amount confirmation, so the ticket stays actionable.",
+   "assignees": [
+    "devszerosum"
+   ],
+   "labels_add": []
+  },
+  {
+   "seq": 50,
+   "title": "Build the AI-recommendation data set",
+   "state": "Todo",
+   "module": "Sell",
+   "cycle": "W2 Nov 24-30",
+   "labels_add": [
+    "Research",
+    "Agent ready"
+   ],
+   "target_date": "2026-11-30",
+   "done_when": "Done when a dated ChatGPT-and-Claude recommendation data set preserves prompts, results and sources, explains the top businesses' patterns, and ranks similar unfeatured targets.",
+   "comment": "Study recommended businesses rather than assuming they are prospects. Cover solo operators selling products and services; do not choose a mandatory single niche. Keep prospect contact records in zs-business. Research only: no outreach, no messages, no sign-ups, no spend. Contact records go to zs-business for human review.",
+   "why": "BRIEF section 3 explicitly retains this research method; it was unplaced and unfinished.",
+   "assignees": [
+    "devszerosum",
+    "gemini-agent"
+   ]
+  },
+  {
+   "seq": 51,
+   "title": "Pick the product name",
+   "state": "Todo",
+   "module": "Project ops",
+   "cycle": "W1 Nov 17-23",
+   "labels_add": [
+    "Decision"
+   ],
+   "target_date": "2026-11-23",
+   "done_when": "Done when Devin, Alex and Meagan contribute five names each and the team logs its chosen name at the Nov 23 review.",
+   "comment": "Monday is Nov 23, not Nov 24. Mishmash is excluded. Domain registration is separate same-day execution after the choice.",
+   "why": "The naming process is settled; the actual name remains open.",
+   "assignees": [
+    "devszerosum",
+    "roth.alex95",
+    "mfulps"
+   ]
+  },
+  {
+   "seq": 52,
+   "title": "Duplicate name ticket cancelled",
+   "state": "Cancelled",
+   "module": "Project ops",
+   "cycle": "W1 Nov 17-23",
+   "target_date": "2026-11-17",
+   "done_when": "Done when the cancellation points to ZAB-51 as the sole naming decision ticket.",
+   "comment": "Retain the recorded duplicate cancellation. ZAB-51 contains the corrected Nov 23 process; same-day domain work has its own execution ticket.",
+   "why": "The recorded consolidation into ZAB-51 makes this duplicate obsolete.",
+   "assignees": [
+    "roth.alex95"
+   ],
+   "labels_add": []
+  },
+  {
+   "seq": 53,
+   "title": "Set the launch targets",
+   "state": "Todo",
+   "module": "Project ops",
+   "cycle": "W1 Nov 17-23",
+   "labels_add": [
+    "Decision"
+   ],
+   "target_date": "2026-11-23",
+   "done_when": "Done when the team logs its launch-target decision for Jan 14 and Jan 27, distinguishing paid clients, accepted work, cash and free testers.",
+   "comment": "Neither three pilots/$10,000 nor five paid/three delivered/$5,000 is agreed. Count only the Nov 17 launch window. Meagan coordinates the decision; the assignee does not predetermine its answer.",
+   "why": "BRIEF sections 2 and 8 explicitly leave numerical targets open.",
+   "assignees": [
+    "devszerosum"
+   ]
+  },
+  {
+   "seq": 54,
+   "title": "Decide the AI-avatar policy",
+   "state": "Todo",
+   "module": "Market",
+   "cycle": "W1 Nov 17-23",
+   "labels_add": [
+    "Decision"
+   ],
+   "target_date": "2026-11-23",
+   "done_when": "Done when the team logs whether avatars are allowed and any identity, likeness, disclosure and approval conditions before an avatar video is used.",
+   "comment": "Do not infer approval from the full canvas scope or make Meagan a public face. Ordinary build videos continue while this question is open.",
+   "why": "BRIEF sections 7 and 7a explicitly leave avatars undecided.",
+   "assignees": [
+    "devszerosum"
+   ]
+  },
+  {
+   "seq": 55,
+   "title": "Name the warm-message approver and sender",
+   "state": "Todo",
+   "module": "Sell",
+   "cycle": "W1 Nov 17-23",
+   "labels_add": [
+    "Decision"
+   ],
+   "target_date": "2026-11-23",
+   "done_when": "Done when the team names the approver and sender for warm messages, agrees per-person list expectations and records the approval process.",
+   "comment": "Meagan owns resolving the question, not an assumed sending appointment. Every actual message still needs human approval of its content and recipients.",
+   "why": "The grill named candidates but did not assign these roles or quantities.",
+   "assignees": [
+    "devszerosum"
+   ]
+  },
+  {
+   "seq": 56,
+   "title": "Check customer-facing media permissions",
+   "state": "Todo",
+   "module": "Canvas",
+   "cycle": "W1 Nov 17-23",
+   "labels_add": [
+    "Research"
+   ],
+   "priority": "high",
+   "target_date": "2026-11-23",
+   "done_when": "Done when a dated, linked assessment covers Higgsfield, Kie, HyperFrames and premium-video-engine customer-facing use, identifies unresolved permissions and receives Devin's disposition.",
+   "comment": "Research is agent-executable. Existing access or the Ultra purchase does not establish resale permission. Do not sell customer-facing provider functionality while its permission remains unresolved.",
+   "why": "BRIEF section 5 makes this an explicit prerequisite to selling the canvas.",
+   "assignees": [
+    "devszerosum",
+    "gemini-agent"
+   ]
+  }
+ ],
+ "new_issues": [
+  {
+   "title": "Draft the tier limits",
+   "module": "Self-serve portal",
+   "cycle": "W3 Dec 1-7",
+   "priority": "high",
+   "labels": [
+    "Needs human"
+   ],
+   "target_date": "2026-12-01",
+   "done_when": "Done when Devin's Solo, Pro and Enterprise draft defines business-size thresholds, features, seats, departments, image usage and agent usage for implementation.",
+   "description": "Prices are already settled at $49/$99/$499 per month. Draft the limits by Dec 1 and record their disposition before billing and enforcement are finalised; do not invent allowances.",
+   "source": "BRIEF section 3; ZAB-7 round 3 decision",
+   "assignees": [
+    "devszerosum"
+   ]
+  },
+  {
+   "title": "Build guided business setup",
+   "module": "Self-serve portal",
+   "cycle": "W4 Dec 8-14",
+   "priority": "urgent",
+   "labels": [
+    "Needs human"
+   ],
+   "target_date": "2026-12-14",
+   "done_when": "Done when a test user signs up, answers business questions, receives editable website, AEO and booking drafts, and explicitly approves publication through the existing publishing route.",
+   "description": "Build the Jan 14 guided start-your-business flow using owned templates and tools. The person edits and publishes. Use fixtures for development and keep client records in zs-business. Devin reviews integration.",
+   "source": "BRIEF sections 2-3; ZAB-1 round 2 decision",
+   "assignees": [
+    "devszerosum",
+    "codex-agent"
+   ]
+  },
+  {
+   "title": "Add self-serve billing",
+   "module": "Self-serve portal",
+   "cycle": "W4 Dec 8-14",
+   "priority": "urgent",
+   "labels": [
+    "Needs human"
+   ],
+   "target_date": "2026-12-14",
+   "done_when": "Done when test billing charges the full $49/$99/$499 monthly tier price from month one, has no free trial, and applies the approved tier entitlements and usage limits.",
+   "description": "Depends on the tier-limit draft and its recorded disposition. Verify signup, renewal and plan entitlement behaviour in test mode. Devin approves live activation and any new service spend.",
+   "source": "BRIEF section 3; ZAB-7 pricing and first-month decisions",
+   "assignees": [
+    "devszerosum",
+    "codex-agent"
+   ]
+  },
+  {
+   "title": "Add refunds and account-data deletion",
+   "module": "Self-serve portal",
+   "cycle": "W5 Dec 15-21",
+   "priority": "urgent",
+   "labels": [
+    "Needs human"
+   ],
+   "target_date": "2026-12-21",
+   "done_when": "Done when a test refund within 14 days needs no reason, returns the payment, ends the paid entitlement and deletes the account data, with verified results.",
+   "description": "Implement the agreed promise without a questionnaire or cheaper-first-month substitute. Test on fixtures. Real client-data changes require human approval of the exact refund and deletion actions; Devin reviews the live workflow.",
+   "source": "BRIEF sections 3 and 6; ZAB-7 round 3 decision",
+   "assignees": [
+    "devszerosum",
+    "codex-agent"
+   ]
+  },
+  {
+   "title": "Connect agency and enterprise options",
+   "module": "Self-serve portal",
+   "cycle": "W5 Dec 15-21",
+   "priority": "high",
+   "labels": [
+    "Needs human"
+   ],
+   "target_date": "2026-12-21",
+   "done_when": "Done when users can find the agency offer and Enterprise option, see their agreed prices and scope, and follow working booking or signup paths.",
+   "description": "Reuse the early agency offer and booking work. Enterprise is the agreed $499 self-serve tier with the approved limits; do not invent a separate enterprise contract or price. Alex and Meagan approve customer copy.",
+   "source": "BRIEF section 3; Jan 14 v1 scope and pricing",
+   "assignees": [
+    "devszerosum",
+    "claude-agent"
+   ]
+  },
+  {
+   "title": "Connect the canvas to customer accounts",
+   "module": "Canvas",
+   "cycle": "W6 Dec 22-28",
+   "priority": "urgent",
+   "labels": [
+    "Needs human"
+   ],
+   "target_date": "2026-12-28",
+   "done_when": "Done when signed-in customers can use their own canvas projects with the approved entitlements, isolated account access and tested usage enforcement.",
+   "description": "Turn the canvas into the lightweight customer-facing product the brief names. Reuse the existing runtime. Check ZAB-56 before enabling customer-facing provider use and resolve client and brand records through zs-business. Devin approves release.",
+   "source": "BRIEF sections 3, 5 and 6; ZAB-8 reversal",
+   "assignees": [
+    "devszerosum",
+    "codex-agent"
+   ]
+  },
+  {
+   "title": "Add customer 3D creation",
+   "module": "Canvas",
+   "cycle": "W5 Dec 15-21",
+   "priority": "high",
+   "labels": [
+    "Needs human"
+   ],
+   "target_date": "2026-12-21",
+   "done_when": "Done when an agreed business-marketing 3D example can be created, saved, reopened and exported through the customer canvas, with rights and provider-use evidence.",
+   "description": "3D stays in Jan 14 scope. Devin and Alex must record the concrete acceptance example before implementation; the files do not specify its format or editing depth. Do not defer it beyond public launch or assume a paid provider is approved. Scope for Jan 14 is confirmed at the Nov 23 review (ZAB-22); stays in Backlog until then.",
+   "source": "BRIEF section 5; ZAB-22 round 3 decision",
+   "assignees": [
+    "devszerosum",
+    "codex-agent"
+   ],
+   "state": "Backlog"
+  },
+  {
+   "title": "Support long videos",
+   "module": "Canvas",
+   "cycle": "W6 Dec 22-28",
+   "priority": "high",
+   "labels": [
+    "Needs human"
+   ],
+   "target_date": "2026-12-28",
+   "done_when": "Done when the agreed long-video example completes the storyboard, render, save and export flow with verified output and recorded job IDs.",
+   "description": "The 15-second C4 example does not cover the full commitment. Devin and Alex must specify the acceptance duration and format; no duration is settled in the supplied files. Reuse the chosen runtimes and keep the work before Jan 14. Scope for Jan 14 is confirmed at the Nov 23 review (ZAB-22); stays in Backlog until then.",
+   "source": "BRIEF section 5; ZAB-22 round 3 decision retaining long video",
+   "assignees": [
+    "devszerosum",
+    "codex-agent"
+   ],
+   "state": "Backlog"
+  },
+  {
+   "title": "Test the full customer portal",
+   "module": "Self-serve portal",
+   "cycle": "W7 Dec 29-Jan 4",
+   "priority": "urgent",
+   "labels": [
+    "Needs human"
+   ],
+   "target_date": "2027-01-04",
+   "done_when": "Done when an integrated test covers guided setup, editing and publishing, agency and Enterprise paths, all tiers, refunds, deletion and canvas sites, video and 3D, with failures filed.",
+   "description": "Test the actual Jan 14 product rather than a waitlist or private prototype. Use test accounts and payments. Devin reviews the evidence; human approval remains required for public release.",
+   "source": "BRIEF sections 2-3, 5 and 6",
+   "assignees": [
+    "devszerosum",
+    "codex-agent"
+   ]
+  },
+  {
+   "title": "Write the content pillars and scripts",
+   "module": "Market",
+   "cycle": "W1 Nov 17-23",
+   "priority": "high",
+   "labels": [
+    "Needs human"
+   ],
+   "target_date": "2026-11-20",
+   "done_when": "Done when the team has agreed content pillars, initial 60-second scripts and a daily calendar ready for the Nov 23 filming session.",
+   "description": "Create this together over the next few days, with agent drafting support. Use the building-a-business hook without revenue promises. Include build b-roll and personal problem updates; do not appoint a separate filming director or require Meagan to be a public face.",
+   "source": "BRIEF section 7a; ZAB-17 round 3 decision",
+   "assignees": [
+    "roth.alex95"
+   ]
+  },
+  {
+   "title": "Set up Instagram and TikTok",
+   "module": "Market",
+   "cycle": "W1 Nov 17-23",
+   "priority": "high",
+   "labels": [
+    "Needs human"
+   ],
+   "target_date": "2026-11-23",
+   "done_when": "Done when the team has working accounts, access and approved profiles, with the final naming update recorded after ZAB-51.",
+   "description": "Support the daily build series using the current agency identity while the product name is unresolved. Do not claim a product name or handle has been chosen. account administration does not make Meagan a public face.",
+   "source": "BRIEF section 7a; ZAB-17 account setup follow-up",
+   "assignees": [
+    "mfulps"
+   ]
+  },
+  {
+   "title": "Set up the marketing workflow",
+   "module": "Market",
+   "cycle": "W2 Nov 24-30",
+   "priority": "high",
+   "labels": [
+    "Needs human"
+   ],
+   "target_date": "2026-11-30",
+   "done_when": "Done when each channel step names its tool, inputs, output, owner and approval requirement, and a controlled draft-to-approval run succeeds.",
+   "description": "Carry forward ZAB-3's unfinished tool-per-step work for videos, warm email and supporting AEO. Use existing tools where possible. Keep real sends and public posting behind recorded human approval; use ZAB-55's decision for warm-message roles. New subscriptions need separate spend approval.",
+   "source": "ZAB-3 original completion requirement; BRIEF sections 6 and 7a",
+   "assignees": [
+    "mfulps",
+    "claude-agent"
+   ]
+  },
+  {
+   "title": "Publish AEO pages and track citations",
+   "module": "Market",
+   "cycle": "W10 Jan 22-27 PUBLIC GO-LIVE",
+   "priority": "high",
+   "labels": [
+    "Needs human"
+   ],
+   "target_date": "2027-01-27",
+   "done_when": "Done when AEO publication has run alongside the campaign, each public page has approval and rights evidence, and dated weekly results for the 20 target prompts are linked through Jan 27.",
+   "description": "Begin from ZAB-6's baseline in W1 and plan agent drafting at each Monday review. This is ongoing work, not work deferred to W10. Meagan owns approval and publication within her weekly Market allocation. Report actual citations and gaps without promising rankings or reviving a fixed article quota.",
+   "source": "BRIEF sections 4, 7a and 8; continuing AEO work from ZAB-17",
+   "assignees": [
+    "mfulps"
+   ]
+  },
+  {
+   "title": "Send approved warm outreach",
+   "module": "Sell",
+   "cycle": "W2 Nov 24-30",
+   "priority": "high",
+   "labels": [
+    "Needs human"
+   ],
+   "target_date": "2026-11-30",
+   "done_when": "Done when the sender chosen on ZAB-55 sends the first approved messages to approved recipients and records responses and next actions in zs-business.",
+   "description": "Depends on the warm list, current offer and ZAB-55. Meagan coordinates execution; this assignment does not decide who sends or approves. Distinguish paid offers, permitted free build projects and portal tester invitations. No fixed list quota is assumed. Approver and sender are set on ZAB-55 at the Nov 23 review; a person approves every send.",
+   "source": "BRIEF sections 3-4 and 7a; ZAB-32 and ZAB-55",
+   "assignees": [
+    "mfulps"
+   ]
+  },
+  {
+   "title": "Register the chosen domain",
+   "module": "Project ops",
+   "cycle": "W1 Nov 17-23",
+   "priority": "high",
+   "labels": [
+    "Needs human"
+   ],
+   "target_date": "2026-11-23",
+   "done_when": "Done when the domain for the name chosen on ZAB-51 is registered that day, with Devin's exact spend approval, ownership and receipt recorded.",
+   "description": "Run after the Nov 23 naming decision. Check availability and price before purchase; do not invent a chosen name or domain. Pass the registered domain to ZAB-40 for mailbox setup and warm-up.",
+   "source": "BRIEF section 7a; ZAB-40 round 3 decision",
+   "assignees": [
+    "devszerosum"
+   ]
+  },
+  {
+   "title": "Recruit the portal tester cohort",
+   "module": "Sell",
+   "cycle": "W7 Dec 29-Jan 4",
+   "priority": "high",
+   "labels": [
+    "Needs human"
+   ],
+   "target_date": "2027-01-04",
+   "done_when": "Done when consenting candidates are recorded for the friends-and-family cohort, with a plan to have about 20 portal testers active together and any recruitment gap visible.",
+   "description": "Develop the warm candidates without treating them as confirmed. Use the ZAB-55 approval and sending roles for every invitation. Record contact and participation details in zs-business; the tester aim is separate from paid-client targets.",
+   "source": "BRIEF section 2; ZAB-32 and ZAB-48 round 3 decisions",
+   "assignees": [
+    "mfulps"
+   ]
+  },
+  {
+   "title": "Onboard the free tester cohort",
+   "module": "Self-serve portal",
+   "cycle": "W8 Jan 5-14 LAUNCH",
+   "priority": "urgent",
+   "labels": [
+    "Needs human"
+   ],
+   "target_date": "2027-01-14",
+   "done_when": "Done when the opted-in cohort has approved invitations, free tester access and a working feedback route, with observed participation and the gap against about 20 concurrent testers recorded.",
+   "description": "Coordinate with the Jan 14 soft launch. Free build-testing access does not create a public free trial or change the agreed self-serve prices. Prepare reproducible bug reports for the Jan 15-27 window.",
+   "source": "BRIEF sections 2-3; ZAB-45 and ZAB-48",
+   "assignees": [
+    "mfulps"
+   ]
+  },
+  {
+   "title": "Soft-launch to friends and family",
+   "module": "Project ops",
+   "cycle": "W8 Jan 5-14 LAUNCH",
+   "priority": "urgent",
+   "labels": [
+    "Needs human"
+   ],
+   "target_date": "2027-01-14",
+   "done_when": "Done when the full agreed product is available to the friends-and-family cohort after ZAB-44's review, with release evidence, approved access and support ownership recorded.",
+   "description": "Include guided business setup, agency, Enterprise and the customer-facing canvas with sites, video and 3D. Do not substitute a waitlist or call this the public go-live. Link actual client and delivery evidence against the brief.",
+   "source": "BRIEF sections 2-3 and 5; ZAB-45",
+   "assignees": [
+    "devszerosum"
+   ]
+  },
+  {
+   "title": "Fix the first tester bugs",
+   "module": "Self-serve portal",
+   "cycle": "W9 Jan 15-21 Bug fixes",
+   "priority": "urgent",
+   "labels": [],
+   "target_date": "2027-01-21",
+   "done_when": "Done when Jan 15-21 reports across the portal and canvas are reproduced and triaged, fixes have regression evidence, and unresolved release risks have owners.",
+   "description": "Use real tester reports with controlled reproductions. Devin owns integration and approves exact real client-data changes; those actions require a Needs human ticket before execution. Carry unresolved work into the next bug-fix ticket.",
+   "source": "BRIEF section 2; Jan 15-27 bug-fix window",
+   "assignees": [
+    "devszerosum",
+    "codex-agent"
+   ]
+  },
+  {
+   "title": "Finish fixes before public launch",
+   "module": "Self-serve portal",
+   "cycle": "W10 Jan 22-27 PUBLIC GO-LIVE",
+   "priority": "urgent",
+   "labels": [],
+   "target_date": "2027-01-27",
+   "done_when": "Done when Jan 22-27 fixes and carried bugs are verified, full-product regression results are linked, and no unresolved urgent or high bug is presented as release-ready.",
+   "description": "Continue fixes through Jan 27, including portal, billing, refunds and canvas regressions. Give Devin explicit release risks and evidence. Real sends, spend or client-data changes require separate human approval before execution.",
+   "source": "BRIEF section 2; ZAB-45",
+   "assignees": [
+    "devszerosum",
+    "codex-agent"
+   ]
+  },
+  {
+   "title": "Open the product publicly",
+   "module": "Project ops",
+   "cycle": "W10 Jan 22-27 PUBLIC GO-LIVE",
+   "priority": "urgent",
+   "labels": [
+    "Needs human"
+   ],
+   "target_date": "2027-01-27",
+   "done_when": "Done when the Jan 27 public go-live is approved and executed, and public signup, paid plans and the full agreed product pass smoke checks.",
+   "description": "Use the bug-fix evidence and confirm provider permissions, refund behaviour, full canvas scope and support readiness. Record the actual release result and unresolved limitations; do not silently cut scope or substitute an unagreed launch target.",
+   "source": "BRIEF sections 2-3 and 5; ZAB-45",
+   "assignees": [
+    "devszerosum"
+   ]
+  },
+  {
+   "title": "Publish the public launch campaign",
+   "module": "Market",
+   "cycle": "W10 Jan 22-27 PUBLIC GO-LIVE",
+   "priority": "urgent",
+   "labels": [
+    "Needs human"
+   ],
+   "target_date": "2027-01-27",
+   "done_when": "Done when the approved Jan 27 public campaign is released with working destinations, publication links, rights evidence and the 20-prompt tracker running.",
+   "description": "Release ZAB-43's prepared campaign in coordination with public product go-live. Alex leads social creative. Every send and post needs human approval. Paid ads run only if the deferred decision has been reopened with explicit spend approval.",
+   "source": "BRIEF sections 2, 6-8; ZAB-45 and ZAB-47",
+   "assignees": [
+    "mfulps"
+   ]
+  },
+  {
+   "title": "Record the launch results",
+   "module": "Project ops",
+   "cycle": "W10 Jan 22-27 PUBLIC GO-LIVE",
+   "priority": "high",
+   "labels": [],
+   "target_date": "2027-01-27",
+   "done_when": "Done when paid clients, accepted work, cash collected, booked calls, tester participation and 20-prompt citation results are recorded against any targets actually agreed on ZAB-53.",
+   "description": "Separate Jan 14 soft-launch results from Jan 27 public-release results and distinguish free testers from paying clients. Exclude earlier work from the Nov 17 launch window. Do not use asset counts as the business score.",
+   "source": "BRIEF sections 2 and 8; ZAB-53",
+   "assignees": [
+    "mfulps"
+   ]
+  },
+  {
+   "title": "Film and post the Nov 24-30 videos",
+   "module": "Market",
+   "cycle": "W2 Nov 24-30",
+   "priority": "high",
+   "labels": [
+    "Needs human"
+   ],
+   "target_date": "2026-11-30",
+   "done_when": "Done when each day's approved build video is linked on Instagram and TikTok and the Nov 30 meeting films the following week's batch in under an hour.",
+   "description": "Use the Nov 23 batch, build b-roll and shared scripts. Keep production within Alex's video allocation, accommodate Thanksgiving and record missed posts honestly. Meagan has no public-face obligation.",
+   "source": "BRIEF section 7a; ZAB-17",
+   "assignees": [
+    "roth.alex95"
+   ]
+  },
+  {
+   "title": "Film and post the Dec 1-7 videos",
+   "module": "Market",
+   "cycle": "W3 Dec 1-7",
+   "priority": "high",
+   "labels": [
+    "Needs human"
+   ],
+   "target_date": "2026-12-07",
+   "done_when": "Done when daily approved Instagram and TikTok build videos are linked and the Dec 7 meeting films the next week's batch in under an hour.",
+   "description": "Use shared pillars, scripts and personal build-problem updates. Show verified work rather than revenue promises. Agents can draft and edit; humans approve every post.",
+   "source": "BRIEF section 7a; ZAB-17",
+   "assignees": [
+    "roth.alex95"
+   ]
+  },
+  {
+   "title": "Film and post the Dec 8-14 videos",
+   "module": "Market",
+   "cycle": "W4 Dec 8-14",
+   "priority": "high",
+   "labels": [
+    "Needs human"
+   ],
+   "target_date": "2026-12-14",
+   "done_when": "Done when daily approved Instagram and TikTok build videos are linked and the Dec 14 meeting films the next week's batch in under an hour.",
+   "description": "Keep Alex accountable for the social campaign while the team supplies scripts and b-roll. Use available canvas output without delaying daily posts for unfinished features.",
+   "source": "BRIEF section 7a; ZAB-17",
+   "assignees": [
+    "roth.alex95"
+   ]
+  },
+  {
+   "title": "Film and post the Dec 15-21 videos",
+   "module": "Market",
+   "cycle": "W5 Dec 15-21",
+   "priority": "high",
+   "labels": [
+    "Needs human"
+   ],
+   "target_date": "2026-12-21",
+   "done_when": "Done when daily approved Instagram and TikTok build videos are linked and the Dec 21 meeting films the next week's batch in under an hour.",
+   "description": "Use verified build and delivery progress. Obtain exact client permission before showing client material; keep the approved rights line with each shipped asset.",
+   "source": "BRIEF sections 6 and 7a",
+   "assignees": [
+    "roth.alex95"
+   ]
+  },
+  {
+   "title": "Film and post the Dec 22-28 videos",
+   "module": "Market",
+   "cycle": "W6 Dec 22-28",
+   "priority": "high",
+   "labels": [
+    "Needs human"
+   ],
+   "target_date": "2026-12-28",
+   "done_when": "Done when daily approved Instagram and TikTok build videos are linked and the Dec 28 meeting films the next week's batch in under an hour.",
+   "description": "Prepare holiday coverage within the existing hours. Explain the actual the C-items due Dec 28 checkpoint result; do not claim acceptance before evidence exists.",
+   "source": "BRIEF sections 5 and 7a",
+   "assignees": [
+    "roth.alex95"
+   ]
+  },
+  {
+   "title": "Film and post the Dec 29-Jan 4 videos",
+   "module": "Market",
+   "cycle": "W7 Dec 29-Jan 4",
+   "priority": "high",
+   "labels": [
+    "Needs human"
+   ],
+   "target_date": "2027-01-04",
+   "done_when": "Done when daily approved Instagram and TikTok build videos are linked and the Jan 4 meeting films the next week's batch in under an hour.",
+   "description": "Use prepared holiday coverage and real full-product testing. Describe Jan 14 as friends-and-family soft launch and Jan 27 as public go-live.",
+   "source": "BRIEF sections 2 and 7a",
+   "assignees": [
+    "roth.alex95"
+   ]
+  },
+  {
+   "title": "Film and post the final build videos",
+   "module": "Market",
+   "cycle": "W8 Jan 5-14 LAUNCH",
+   "priority": "high",
+   "labels": [
+    "Needs human"
+   ],
+   "target_date": "2027-01-14",
+   "done_when": "Done when the daily build series through Jan 14 is approved and linked, including the Jan 11 filming session and remaining soft-launch coverage.",
+   "description": "The W8 cycle spans ten days: budget against weekly hours, not a seven-day content batch. Do not turn the soft launch into an early public release or require Meagan to appear.",
+   "source": "BRIEF sections 2 and 7a",
+   "assignees": [
+    "roth.alex95"
+   ]
+  },
+  {
+   "title": "Run the Nov 23 review",
+   "module": "Project ops",
+   "cycle": "W1 Nov 17-23",
+   "priority": "high",
+   "labels": [
+    "Needs human"
+   ],
+   "target_date": "2026-11-23",
+   "done_when": "Done when the Monday review records decisions on ZAB-51 and ZAB-53-56, rechecks ads, estimates the next human workload and links the week's daily check-ins.",
+   "description": "Proposed weekly planning envelopes: Devin 22h build/integration, 7h client delivery, 3h meetings/check-ins and 8h reserve; Alex 7h video including filming, 4h Sell, 2h Canvas review, 1h review/check-ins and 1h reserve; Meagan 6h Sell/testers, 4h Market, 2h administration/approvals, 1h review/check-ins and 2h reserve. These total 40/15/15 and are planning allocations, not new commitments. Include W1 naming, content setup and purchase work inside the envelopes. Agents execute builds and research; human review time still counts. Log decisions the same day and report any full-scope schedule conflict rather than assuming overtime.",
+   "source": "BRIEF sections 4, 6 and 7a; ZAB-20 and ZAB-46",
+   "assignees": [
+    "devszerosum"
+   ]
+  },
+  {
+   "title": "Run the Nov 30 review",
+   "module": "Project ops",
+   "cycle": "W2 Nov 24-30",
+   "priority": "high",
+   "labels": [
+    "Needs human"
+   ],
+   "target_date": "2026-11-30",
+   "done_when": "Done when booking, the early offer page, warm outreach, mailbox warm-up and C3 are reviewed, ads are rechecked and next-cycle estimates fit 40/15/15 hours.",
+   "description": "Use the Nov 23 planning envelopes, including filming and approvals. Check Thanksgiving carryover and the Dec 1 tier-limit deadline. Link daily done/next/stuck updates, AEO publication progress and same-day decision records.",
+   "source": "BRIEF section 4; ZAB-20 and ZAB-46",
+   "assignees": [
+    "devszerosum"
+   ]
+  },
+  {
+   "title": "Run the Dec 7 review",
+   "module": "Project ops",
+   "cycle": "W3 Dec 1-7",
+   "priority": "high",
+   "labels": [
+    "Needs human"
+   ],
+   "target_date": "2026-12-07",
+   "done_when": "Done when tier-limit disposition, C4, role-agent use and the business MCP are reviewed, ads are rechecked and next-cycle estimates fit 40/15/15 hours.",
+   "description": "Carry forward daily board check-ins, weekly AEO evidence and same-day decisions. Preserve reserve and review time; do not allocate all 70 human hours to implementation.",
+   "source": "BRIEF section 4; ZAB-20 and ZAB-46",
+   "assignees": [
+    "devszerosum"
+   ]
+  },
+  {
+   "title": "Run the Dec 14 review",
+   "module": "Project ops",
+   "cycle": "W4 Dec 8-14",
+   "priority": "high",
+   "labels": [
+    "Needs human"
+   ],
+   "target_date": "2026-12-14",
+   "done_when": "Done when paid-client progress, guided setup, billing, C5 and campaign readiness are reviewed, ads are explicitly rechecked and next-cycle estimates fit 40/15/15 hours.",
+   "description": "Mid-December is a possible ads reconsideration point, not an approved start date. Record any exact budget approval separately. Link daily check-ins, weekly content evidence and same-day decisions.",
+   "source": "BRIEF sections 4 and 7; ZAB-47",
+   "assignees": [
+    "devszerosum"
+   ]
+  },
+  {
+   "title": "Run the Dec 21 review",
+   "module": "Project ops",
+   "cycle": "W5 Dec 15-21",
+   "priority": "high",
+   "labels": [
+    "Needs human"
+   ],
+   "target_date": "2026-12-21",
+   "done_when": "Done when client delivery, refunds and deletion, 3D, C6 and cold-mail readiness are reviewed, ads are rechecked and holiday estimates fit 40/15/15 hours.",
+   "description": "Confirm the remaining the C-items due Dec 28 evidence needed by Dec 28. Include Alex's filming and Meagan's approvals and AEO work in the estimates. Link daily check-ins and log decisions the same day.",
+   "source": "BRIEF sections 4-7a",
+   "assignees": [
+    "devszerosum"
+   ]
+  },
+  {
+   "title": "Run the Dec 28 review",
+   "module": "Project ops",
+   "cycle": "W6 Dec 22-28",
+   "priority": "urgent",
+   "labels": [
+    "Needs human"
+   ],
+   "target_date": "2026-12-28",
+   "done_when": "Done when the C-items due Dec 28 each have an explicit pass or failure with evidence, full-scope gaps have owners, ads are rechecked and next-cycle estimates fit 40/15/15 hours.",
+   "description": "The committed checkpoint is all six passing by Dec 28; report a miss rather than silently moving it. Review customer integration, long video, the case study and launch calendar. Keep daily check-ins, AEO evidence and same-day decisions.",
+   "source": "BRIEF sections 4-5; ZAB-22",
+   "assignees": [
+    "devszerosum"
+   ]
+  },
+  {
+   "title": "Run the Jan 4 review",
+   "module": "Project ops",
+   "cycle": "W7 Dec 29-Jan 4",
+   "priority": "high",
+   "labels": [
+    "Needs human"
+   ],
+   "target_date": "2027-01-04",
+   "done_when": "Done when full-product tests, C8, tester recruitment and launch assets are reviewed, ads are rechecked and W8 estimates respect weekly 40/15/15 limits.",
+   "description": "W8 is ten days long; check human capacity per rolling seven days rather than treating it as one ordinary week. Link daily check-ins, weekly AEO evidence and same-day decisions.",
+   "source": "BRIEF sections 2, 4 and 7a",
+   "assignees": [
+    "devszerosum"
+   ]
+  },
+  {
+   "title": "Run the Jan 11 review",
+   "module": "Project ops",
+   "cycle": "W8 Jan 5-14 LAUNCH",
+   "priority": "urgent",
+   "labels": [
+    "Needs human"
+   ],
+   "target_date": "2027-01-11",
+   "done_when": "Done when the Jan 13 readiness evidence, Jan 14 cohort and Jan 15-27 support plan are reviewed, ads are rechecked and release-week work fits 40/15/15 hours.",
+   "description": "Review remaining full-scope defects and the actual client results without inventing targets. Keep the filming session within its video allocation, link daily check-ins and log decisions the same day.",
+   "source": "BRIEF sections 2, 4 and 7a; ZAB-44",
+   "assignees": [
+    "devszerosum"
+   ]
+  },
+  {
+   "title": "Run the Jan 18 review",
+   "module": "Project ops",
+   "cycle": "W9 Jan 15-21 Bug fixes",
+   "priority": "high",
+   "labels": [
+    "Needs human"
+   ],
+   "target_date": "2027-01-18",
+   "done_when": "Done when tester participation, reproduced bugs, fixes and public-launch risks are reviewed, ads are rechecked and the next workload fits 40/15/15 hours.",
+   "description": "Reallocate the existing envelopes toward bug integration and tester support; do not add hours. Agents reproduce and fix; humans approve real client changes, communications and release actions. Keep daily check-ins, AEO evidence and same-day decisions.",
+   "source": "BRIEF sections 2, 4 and 6; ZAB-45 and ZAB-46",
+   "assignees": [
+    "devszerosum"
+   ]
+  },
+  {
+   "title": "Run the Jan 25 review",
+   "module": "Project ops",
+   "cycle": "W10 Jan 22-27 PUBLIC GO-LIVE",
+   "priority": "urgent",
+   "labels": [
+    "Needs human"
+   ],
+   "target_date": "2027-01-25",
+   "done_when": "Done when Jan 27 readiness, remaining fixes, campaign approvals and measurement are reviewed, ads are rechecked and remaining work fits available hours through Jan 27.",
+   "description": "Keep weekly limits at Devin 40h, Alex 15h and Meagan 15h; do not assume a full extra week after Jan 27 for this six-day cycle. Include support and final approvals, link daily check-ins and log decisions the same day.",
+   "source": "BRIEF sections 2, 4, 6 and 8",
+   "assignees": [
+    "devszerosum"
+   ]
+  }
+ ],
+ "open_questions": [
+  "ZAB-51, Nov 23: Which name will the team choose from five suggestions per person, and which available domain will be registered that day?",
+  "ZAB-53, Nov 23: What paid-client, accepted-delivery and cash targets apply to Jan 14 and Jan 27? Neither the old three-pilot/$10,000 figures nor the later five-paid/three-delivered/$5,000 proposal is agreed.",
+  "ZAB-54, Nov 23: Are AI avatars allowed, and under what identity, likeness, disclosure and approval conditions? Meagan's public-face objection remains in force.",
+  "ZAB-55, Nov 23: Who approves warm messages, who sends them and what list contribution is expected from each person?",
+  "ZAB-56, Nov 23: Which media-provider terms permit the proposed customer-facing canvas use, and what permissions remain unresolved?",
+  "Devin's Dec 1 follow-up: What are the actual tier thresholds, features, seats, departments and image/agent usage limits?",
+  "ZAB-49: What exact Ultra charge and offer-expiry date will Devin confirm before purchasing? The approximate discount alone does not settle either.",
+  "Paid ads remain tabled: a later Monday review must explicitly settle readiness, amount and timing before any paid placement. No $20/day, $300 cap or mid-December start is approved.",
+  "ZAB-48: Devin raised a backer; target, owner and timing are open.",
+  "ZAB-22, Nov 23: Devin confirms the Jan 14 canvas scope (sites, video, 3D, long video) and which C-items are due Dec 28."
+ ]
+}
