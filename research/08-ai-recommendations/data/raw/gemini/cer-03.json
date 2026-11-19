@@ -1,0 +1,30 @@
+{
+  "prompt_id": "cer-03",
+  "category": "ceramics maker",
+  "city": "Portland, OR",
+  "prompt": "Which pottery studios in Portland, Oregon sell handmade tableware? Name specific businesses and include their website links.",
+  "engine": "gemini",
+  "model": "gemini-4-carbon-high",
+  "web_search": "unknown (agy tools)",
+  "run_at_utc": "2026-11-19T08:31:39+00:00",
+  "elapsed_s": 214.8,
+  "exit_code": 0,
+  "stderr_tail": "",
+  "answer": "These pottery studios in Portland, Oregon make and sell handmade tableware:\n\n* **Notary Ceramics** ([notaryceramics.com](https://www.notaryceramics.com/)) — Operates a working studio and retail showroom in Sellwood (8035 SE 13th Ave). Hand-throws minimalist stoneware dinnerware sets, plates, bowls, mugs, tumblers, and serving pieces.\n* **Pigeon Toe Ceramics** ([pigeontoeceramics.com](https://pigeontoeceramics.com/)) — Produces modern ceramic dinnerware, bowls, mugs, butter dishes, and servingware in Portland. Sells online and at its retail space inside Cargo Emporium (811 SE Yamhill St).\n* **Lilith Rockett Ceramics** ([lilithrockett.com](https://www.lilithrockett.com/)) — Crafts wheel-thrown porcelain and stoneware plates, bowls, cups, and teaware from a Southeast Portland studio and by-appointment showroom (916 SE 34th Ave).\n* **JaMpdx & Glaze** ([jampdx.com](https://jampdx.com/) · [glazepdx.com](https://www.glazepdx.com/)) — Jenn Gauer and Meghan Radick throw porcelain plates, bowls, mugs, and teapots decorated with piped clay and underglaze brushwork. They sell online and at **Glaze**, their Montavilla studio storefront (7821 SE Stark St).\n* **Clay Factor Ceramics** ([clayfactorceramics.com](https://www.clayfactorceramics.com/)) — A Portland studio that makes hand-thrown porcelain dinnerware, bowls, tumblers, and mugs, sold through its online shop and local stockists.\n* **Clay Street Studios / Schrott Ceramics** ([claystreetstudiopdx.com](https://www.claystreetstudiopdx.com/) · [schrottceramics.com](https://www.schrottceramics.com/)) — A working studio and gallery in Ladd's Addition (1623 SE 12th Ave) co-run by Sam Schrott. Sells carved porcelain mugs, plates, deep bowls, and dishware in-store and online.\n* **Carter + Rose** ([carterandrose.com](https://carterandrose.com/)) — Crafts mugs, spoon rests, and functional tableware from Oregon clay at its Southeast Portland studio and shop (3601 SE Division St).\n* **Radius Art Studio** ([radiusstudio.org](https://www.radiusstudio.org/)) — A community clay studio (2324 SE Belmont St) with an on-site retail shop that sells handmade plates, bowls, and mugs by studio members and Oregon potters.\n\n**Seasonal Studio Markets:**\n* **Morning Ceramics Studio** ([morningceramics.com](https://www.morningceramics.com/)) — A community studio (239 SE 6th Ave) that hosts seasonal holiday and summer markets where resident potters sell handmade tableware directly.\n* **Oregon Potters Association** ([oregonpotters.org](https://www.oregonpotters.org/)) — Runs Portland's annual *Ceramic Showcase* and seasonal pottery fairs featuring dozens of local dinnerware makers.",
+  "search_queries": [],
+  "urls_in_answer": [
+    "https://www.notaryceramics.com/",
+    "https://pigeontoeceramics.com/",
+    "https://www.lilithrockett.com/",
+    "https://jampdx.com/",
+    "https://www.glazepdx.com/",
+    "https://www.clayfactorceramics.com/",
+    "https://www.claystreetstudiopdx.com/",
+    "https://www.schrottceramics.com/",
+    "https://carterandrose.com/",
+    "https://www.radiusstudio.org/",
+    "https://www.morningceramics.com/",
+    "https://www.oregonpotters.org/"
+  ],
+  "urls_seen_in_search_results": []
+}

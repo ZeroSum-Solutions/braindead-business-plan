@@ -1,0 +1,60 @@
+{
+ "businesses": [
+  {
+   "name": "Little Fire Ceramics",
+   "domain": "littlefireceramics.com",
+   "rank": 1,
+   "kind": "solo_or_small_business",
+   "location": "Chicago, IL"
+  },
+  {
+   "name": "Andrew Molleur Studio",
+   "domain": "andrewmolleur.com",
+   "rank": 2,
+   "kind": "solo_or_small_business",
+   "location": "Kingston, NY"
+  },
+  {
+   "name": "Taylor Ceramics",
+   "domain": "carataylor.com",
+   "rank": 3,
+   "kind": "solo_or_small_business",
+   "location": "Easthampton / Northampton, MA"
+  },
+  {
+   "name": "Utility Objects",
+   "domain": "utility-objects.com",
+   "rank": 4,
+   "kind": "solo_or_small_business",
+   "location": "Atlanta, GA"
+  },
+  {
+   "name": "Tiny Badger Ceramics",
+   "domain": "tinybadger.com",
+   "rank": 5,
+   "kind": "solo_or_small_business",
+   "location": "San Diego, CA"
+  },
+  {
+   "name": "Malka Dina",
+   "domain": "malka-dina.com",
+   "rank": 6,
+   "kind": "solo_or_small_business",
+   "location": "Brooklyn, NY"
+  },
+  {
+   "name": "Studio Joo",
+   "domain": "studiojoo.com",
+   "rank": 7,
+   "kind": "solo_or_small_business",
+   "location": "Brooklyn, NY"
+  },
+  {
+   "name": "Base Ceramics",
+   "domain": "baseceramics.com",
+   "rank": 8,
+   "kind": "solo_or_small_business",
+   "location": "Brooklyn, NY"
+  }
+ ]
+}

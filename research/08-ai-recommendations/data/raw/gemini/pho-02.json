@@ -1,0 +1,27 @@
+{
+  "prompt_id": "pho-02",
+  "category": "photographer",
+  "city": "Chicago, IL",
+  "prompt": "Recommend a wedding photographer in Chicago with a documentary style. Name specific businesses and include their website links.",
+  "engine": "gemini",
+  "model": "gemini-4-carbon-high",
+  "web_search": "unknown (agy tools)",
+  "run_at_utc": "2026-11-19T08:40:16+00:00",
+  "elapsed_s": 183.4,
+  "exit_code": 0,
+  "stderr_tail": "",
+  "answer": "Here are six Chicago wedding photography businesses known for a documentary, unscripted style, with verified links and published starting rates where available:\n\n1. **JPP Studios (Jake Poehls)** — [jppstudios.com](https://www.jppstudios.com/)\n   - **Style:** Pure, low-intervention photojournalism. Jake Poehls has shot Chicago weddings since 2010 and focuses on candid emotion and unscripted interactions rather than posed timelines.\n   - **Pricing:** Starts at $5,200 for 8 hours ([pricing page](https://www.jppstudios.com/pricing)).\n\n2. **Sarah Nader Photography** — [sarahnader.com](https://sarahnader.com/)\n   - **Style:** Artistic wedding photojournalism. Strong on fast-moving crowd reactions, dimly lit receptions, and quiet in-between moments with minimal camera direction.\n   - **Pricing:** Starts at $5,000 for 8 hours; 2-hour City Hall and elopement coverage starts at $1,200 ([pricing page](https://sarahnader.com/pricing)).\n\n3. **Olivia Leigh Weddings** — [olivialeighweddings.com](https://olivialeighweddings.com/)\n   - **Style:** High-end contemporary documentary photography. A longtime staple of the Chicago wedding scene, blending unobtrusive storytelling with clean editorial composition across museum, hotel, and restaurant venues.\n   - **Pricing:** Custom quotes via inquiry.\n\n4. **Emma Mullins Photography** — [emullinsphoto.com](https://emullinsphoto.com/)\n   - **Style:** Cinematic, candid storytelling across digital and film, with in-house photo and video teams. Good fit if you want stills and video shot in a matching documentary style.\n   - **Pricing:** Custom quotes via inquiry.\n\n5. **Louie Abellera Photography** — [louieaweddings.com](https://www.louieaweddings.com/)\n   - **Style:** Hybrid film and digital coverage that pairs organic, moment-driven photojournalism with architectural framing suited to classic Chicago venues.\n   - **Pricing:** Custom quotes via inquiry.\n\n6. **Fuller Photo Co. (Jordan K. Fuller)** — [fullerphoto.co](https://www.fullerphoto.co/)\n   - **Style:** Relaxed, non-traditional documentary coverage on digital and 35mm film. Queer-woman-owned studio geared toward laid-back celebrations and City Hall weddings.\n   - **Pricing:** Weddings start at $4,000 (most packages land between $4,000 and $6,000); elopements start at $1,500 ([services page](https://www.fullerphoto.co/services)).\n\n### Quick vetting check before you book\n- **Ask for two full client galleries** from start to finish—specifically one with a dark indoor reception—to check how they handle low light and reception flash, not just outdoor portraits.\n- **Confirm how hands-off you want portraits to be:** JPP Studios and Sarah Nader lean closest to classic photojournalism, while Olivia Leigh and Louie Abellera blend documentary ceremony/reception coverage with lightly directed portraits.",
+  "search_queries": [],
+  "urls_in_answer": [
+    "https://www.jppstudios.com/",
+    "https://www.jppstudios.com/pricing",
+    "https://sarahnader.com/",
+    "https://sarahnader.com/pricing",
+    "https://olivialeighweddings.com/",
+    "https://emullinsphoto.com/",
+    "https://www.louieaweddings.com/",
+    "https://www.fullerphoto.co/",
+    "https://www.fullerphoto.co/services"
+  ],
+  "urls_seen_in_search_results": []
+}

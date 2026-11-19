@@ -1,0 +1,39 @@
+{
+ "businesses": [
+  {
+   "name": "Bedrock Design",
+   "domain": "bedrockdesign.co.uk",
+   "rank": 1,
+   "kind": "solo_or_small_business",
+   "location": "Northampton and London, UK"
+  },
+  {
+   "name": "Grey Coffee",
+   "domain": "greycoffee.co.uk",
+   "rank": 2,
+   "kind": "solo_or_small_business",
+   "location": "Just outside London, UK"
+  },
+  {
+   "name": "Sansa Interiors",
+   "domain": "sansainteriors.com",
+   "rank": 3,
+   "kind": "solo_or_small_business",
+   "location": "Toronto, Canada"
+  },
+  {
+   "name": "Kellie Patry",
+   "domain": "kelliepatry.notion.site",
+   "rank": 4,
+   "kind": "solo_or_small_business",
+   "location": "Los Angeles, US"
+  },
+  {
+   "name": "balbek bureau",
+   "domain": "balbek.com",
+   "rank": 5,
+   "kind": "solo_or_small_business",
+   "location": "Kyiv, Ukraine"
+  }
+ ]
+}

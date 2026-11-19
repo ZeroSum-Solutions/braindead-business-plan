@@ -1,0 +1,23 @@
+{
+  "prompt_id": "con-05",
+  "category": "consultant",
+  "city": "Portland, OR",
+  "prompt": "Recommend a freelance web designer or small web studio in Portland, Oregon for a local service business. Name specific businesses and include their website links.",
+  "engine": "gemini",
+  "model": "gemini-4-carbon-high",
+  "web_search": "unknown (agy tools)",
+  "run_at_utc": "2026-11-19T08:51:20+00:00",
+  "elapsed_s": 141.3,
+  "exit_code": 0,
+  "stderr_tail": "",
+  "answer": "Here are five vetted freelance web designers and small web studios in **Portland, Oregon** that work well for local service businesses:\n\n### Freelancers & Micro-Studios\n\n1. **Good & Local Web Studio** — [goodlocalwebstudio.com](https://goodlocalwebstudio.com/)\n   - **Structure:** Solo developer studio run by Steve Replogle in Portland.\n   - **Best for:** Contractors, trades, and local operators who want a fast site without a high upfront build cost.\n   - **Why they fit:** They build custom, hand-coded sites (no slow page builders) focused on mobile speed and local SEO. They offer a flat monthly subscription that covers the build, hosting, and ongoing edits.\n\n2. **Alyssa Storm Design** — [storm.design](https://storm.design/)\n   - **Structure:** Independent freelance web and graphic designer in Portland.\n   - **Best for:** Clinics, wellness practices, and local professionals who want 1-on-1 collaboration on both branding and web.\n   - **Why she fits:** Over 10 years of design experience (including healthcare marketing). She builds responsive, SEO-ready sites on WordPress, Webflow, and Squarespace, and can handle print collateral and logos alongside the site.\n\n### Small Portland Web Studios\n\n3. **Hunch Theory Web Design** — [hunchtheory.com](https://hunchtheory.com/)\n   - **Structure:** Small web design and SEO studio founded by Dacie Doucette in SE Portland.\n   - **Best for:** Service businesses that want a clean site they can easily update themselves, backed by strong local search setup.\n   - **Why they fit:** A Squarespace Circle Platinum Partner focused on everyday service businesses rather than enterprise retainers. They offer both custom builds and fast \"Website in a Week\" packages, paired with local SEO.\n\n4. **Sproutbox Media** — [sproutbox.co](https://sproutbox.co/)\n   - **Structure:** Small web and digital studio on S Macadam Ave.\n   - **Best for:** Growing service businesses that need lead-generation WordPress design plus local SEO, Google Ads, or on-site photo and video.\n   - **Why they fit:** They build conversion-focused WordPress sites designed around calls, bookings, and quote requests, without long-term lock-in contracts.\n\n5. **Stylechilde** — [stylechilde.com](https://stylechilde.com/)\n   - **Structure:** Boutique design studio led by Sarah Victoria Whitney in Downtown Portland.\n   - **Best for:** Local businesses refreshing their full visual identity (logos, vehicle/storefront signage, print) alongside a new WordPress website.\n   - **Why they fit:** Combines custom WordPress builds and foundational SEO with physical branding and print production.\n\n---\n\n### Quick Selection Guide\n* **Lowest upfront cost & hands-off maintenance:** [Good & Local Web Studio](https://goodlocalwebstudio.com/)\n* **Fastest launch + local SEO on Squarespace:** [Hunch Theory](https://hunchtheory.com/)\n* **Solo freelancer across WordPress / Webflow / Squarespace:** [Alyssa Storm Design](https://storm.design/)\n* **WordPress + lead-gen marketing / video:** [Sproutbox Media](https://sproutbox.co/)\n\nBefore signing with any designer, confirm that **you retain direct ownership** of your domain registrar, Google Business Profile, and CMS admin login after launch.",
+  "search_queries": [],
+  "urls_in_answer": [
+    "https://goodlocalwebstudio.com/",
+    "https://storm.design/",
+    "https://hunchtheory.com/",
+    "https://sproutbox.co/",
+    "https://stylechilde.com/"
+  ],
+  "urls_seen_in_search_results": []
+}

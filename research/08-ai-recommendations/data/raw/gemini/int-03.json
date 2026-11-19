@@ -1,0 +1,24 @@
+{
+  "prompt_id": "int-03",
+  "category": "interior designer",
+  "city": "Portland, OR",
+  "prompt": "Recommend a small interior design studio in Portland, Oregon for a historic home renovation. Name specific businesses and include their website links.",
+  "engine": "gemini",
+  "model": "gemini-4-carbon-high",
+  "web_search": "unknown (agy tools)",
+  "run_at_utc": "2026-11-19T08:26:07+00:00",
+  "elapsed_s": 144.3,
+  "exit_code": 0,
+  "stderr_tail": "",
+  "answer": "For a small, independent interior design studio in Portland, start with **Bright Designlab** or **Angela Todd Studios**. Both run tight teams (3–4 people) and have deep portfolios in Portland’s early-1900s housing stock.\n\nHere are the best small and boutique studios in Portland for a historic renovation, grouped by project fit:\n\n### Best Pure Interior Design Studios (Small Teams)\n\n* **[Bright Designlab](https://www.brightdesignlab.com/)** (`brightdesignlab.com`)\n  * **Size & location:** 3-person studio in NE Portland’s historic Bakery Block, led by Alissa Pulcrano.\n  * **Why pick them:** Strong track record on Ladd’s Addition Craftsmen and Beaumont Tudors. They handle spatial reconfiguration, kitchen and bath architecture, and custom millwork while pairing historic woodwork with saturated color and custom furniture.\n\n* **[Angela Todd Studios](https://www.angelatoddstudios.com/)** (`angelatoddstudios.com`)\n  * **Size & location:** 3-person full-service studio in Portland, led by Angela Todd.\n  * **Why pick them:** Focused on reworking choppy early-20th-century floor plans—including 1912 Tudors, Irvington Foursquares, and Laurelhurst cottages—without stripping original trim, built-ins, or proportions.\n\n* **[Casework](https://casework.it/)** (`casework.it`)\n  * **Size & location:** ~4-person studio in Portland, founded by Casey Keasler.\n  * **Why pick them:** Best if you want to keep the historic shell, fireplaces, and original wood details (such as their 1920s Arts & Crafts Hofer House restoration) while introducing clean, modern cabinetry and contemporary finishes.\n\n### Best When Structural Architecture or Permitting Is Involved\n\n* **[Workaday Design](https://www.workadaydesign.com/)** (`workadaydesign.com`)\n  * **Size & location:** Small partner-led architecture and interiors studio in Portland.\n  * **Why pick them:** Combines residential architecture and interior design in one small shop. Their portfolio includes an 1892 NW Thurman Victorian, a 1922 Craftsman bungalow, and a 1927 Irvington historic remodel—useful if your project moves load-bearing walls or triggers Portland historic design review.\n\n* **[Jessica Helgerson Interior Design (JHID)](https://www.jhinteriordesign.com/)** (`jhinteriordesign.com`)\n  * **Size & location:** Boutique ~10-person studio Downtown (SW 1st Ave), led by Jessica Helgerson.\n  * **Why pick them:** Larger than a 3-person shop, but Portland’s benchmark for historic residential gut-renovations (1920s Tudors, Victorians, and Foursquares). Choose JHID if you have a larger budget and want museum-grade period millwork and major floor-plan changes.\n\n### Design-Build Alternative\n\n* **[Arciform](https://www.arciform.com/)** (`arciform.com`)\n  * **Why pick them:** Not a small interiors-only studio, but worth knowing if you want design and construction under one contract. Founded by Richard and Anne De Wolf, Arciform specializes in historic Portland restorations and runs an in-house woodshop to match century-old windows, doors, and built-ins.\n\n### Quick Selection Guide\n* **Keep period warmth + bold color in a small-studio workflow:** [Bright Designlab](https://www.brightdesignlab.com/) or [Angela Todd Studios](https://www.angelatoddstudios.com/)\n* **Historic bones + modern, minimalist interiors:** [Casework](https://casework.it/)\n* **Moving walls, dormers, or historic-district permitting:** [Workaday Design](https://www.workadaydesign.com/) or [Arciform](https://www.arciform.com/) (design-build)",
+  "search_queries": [],
+  "urls_in_answer": [
+    "https://www.brightdesignlab.com/",
+    "https://www.angelatoddstudios.com/",
+    "https://casework.it/",
+    "https://www.workadaydesign.com/",
+    "https://www.jhinteriordesign.com/",
+    "https://www.arciform.com/"
+  ],
+  "urls_seen_in_search_results": []
+}

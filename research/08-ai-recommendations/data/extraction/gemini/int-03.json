@@ -1,0 +1,46 @@
+{
+ "businesses": [
+  {
+   "name": "Bright Designlab",
+   "domain": "brightdesignlab.com",
+   "rank": 1,
+   "kind": "solo_or_small_business",
+   "location": "Portland, OR (NE Portland, Bakery Block)"
+  },
+  {
+   "name": "Angela Todd Studios",
+   "domain": "angelatoddstudios.com",
+   "rank": 2,
+   "kind": "solo_or_small_business",
+   "location": "Portland, OR"
+  },
+  {
+   "name": "Casework",
+   "domain": "casework.it",
+   "rank": 3,
+   "kind": "solo_or_small_business",
+   "location": "Portland, OR"
+  },
+  {
+   "name": "Workaday Design",
+   "domain": "workadaydesign.com",
+   "rank": 4,
+   "kind": "solo_or_small_business",
+   "location": "Portland, OR"
+  },
+  {
+   "name": "Jessica Helgerson Interior Design (JHID)",
+   "domain": "jhinteriordesign.com",
+   "rank": 5,
+   "kind": "solo_or_small_business",
+   "location": "Portland, OR (Downtown, SW 1st Ave)"
+  },
+  {
+   "name": "Arciform",
+   "domain": "arciform.com",
+   "rank": 6,
+   "kind": "solo_or_small_business",
+   "location": "Portland, OR"
+  }
+ ]
+}

@@ -1,0 +1,95 @@
+{
+ "businesses": [
+  {
+   "name": "Random Acts of Breadness",
+   "domain": "breadness.com",
+   "rank": 1,
+   "kind": "solo_or_small_business",
+   "location": "Burbank, CA"
+  },
+  {
+   "name": "The Sour Bee Bread & Garden",
+   "domain": "sourbeebread.com",
+   "rank": 2,
+   "kind": "solo_or_small_business",
+   "location": "Idaho"
+  },
+  {
+   "name": "Jen's Buns",
+   "domain": "jensbuns.com",
+   "rank": 3,
+   "kind": "solo_or_small_business",
+   "location": "Edmond, OK"
+  },
+  {
+   "name": "Surf Bread Co.",
+   "domain": "surfbreadco.com",
+   "rank": 4,
+   "kind": "solo_or_small_business",
+   "location": "Destin, FL"
+  },
+  {
+   "name": "Jar of Happiness Bakery",
+   "domain": "jarofhappinessbakery.com",
+   "rank": 5,
+   "kind": "solo_or_small_business",
+   "location": "Oakland, NJ"
+  },
+  {
+   "name": "Artisan Home Bakery",
+   "domain": "artisanhomebakery.com",
+   "rank": 6,
+   "kind": "solo_or_small_business",
+   "location": "Carlstadt, NJ"
+  },
+  {
+   "name": "Eliça's Baking",
+   "domain": "elicasbaking.com",
+   "rank": 7,
+   "kind": "solo_or_small_business",
+   "location": "Fort Lauderdale, FL"
+  },
+  {
+   "name": "Knead Love Bakery NYC",
+   "domain": "kneadlovebakerynyc.com",
+   "rank": 8,
+   "kind": "solo_or_small_business",
+   "location": "New York, NY"
+  },
+  {
+   "name": "Cass's Sassy Sourdough Micro Bakery",
+   "domain": "cass-sassy-sourdough.com",
+   "rank": 9,
+   "kind": "solo_or_small_business",
+   "location": "Big Rapids, MI"
+  },
+  {
+   "name": "Wildflour Microbakery",
+   "domain": "wildflourmicrobakery.net",
+   "rank": 10,
+   "kind": "solo_or_small_business",
+   "location": "Dickinson / Houston area, TX"
+  },
+  {
+   "name": "Gu Choki Pan",
+   "domain": "guchokipan.com",
+   "rank": 11,
+   "kind": "solo_or_small_business",
+   "location": "West London, U.K."
+  },
+  {
+   "name": "Good In Bread",
+   "domain": "wearegoodinbread.com",
+   "rank": 12,
+   "kind": "solo_or_small_business",
+   "location": "London, U.K."
+  },
+  {
+   "name": "Micro Bakery Directory",
+   "domain": "microbakerydirectory.com",
+   "rank": 13,
+   "kind": "directory_or_publication",
+   "location": "U.S. (nationwide directory)"
+  }
+ ]
+}

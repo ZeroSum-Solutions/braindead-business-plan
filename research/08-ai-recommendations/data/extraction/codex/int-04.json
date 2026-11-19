@@ -1,0 +1,39 @@
+{
+ "businesses": [
+  {
+   "name": "Havenly",
+   "domain": "havenly.com",
+   "rank": 1,
+   "kind": "larger_company_or_marketplace",
+   "location": "U.S. (online service; U.S. availability assumed)"
+  },
+  {
+   "name": "IKEA Interior Design",
+   "domain": "ikea.com",
+   "rank": 2,
+   "kind": "larger_company_or_marketplace",
+   "location": "U.S. (IKEA US online service; U.S. availability assumed)"
+  },
+  {
+   "name": "Carolini Interior Design (Cecilia Carolini)",
+   "domain": "carolinidesign.com",
+   "rank": 3,
+   "kind": "solo_or_small_business",
+   "location": "Not stated in answer (U.S. availability assumed)"
+  },
+  {
+   "name": "Spacejoy",
+   "domain": "spacejoy.com",
+   "rank": 4,
+   "kind": "larger_company_or_marketplace",
+   "location": "U.S. (online service; U.S. availability assumed)"
+  },
+  {
+   "name": "Crate & Barrel Design Desk",
+   "domain": "crateandbarrel.com",
+   "rank": 5,
+   "kind": "larger_company_or_marketplace",
+   "location": "U.S. (online service; U.S. availability assumed)"
+  }
+ ]
+}

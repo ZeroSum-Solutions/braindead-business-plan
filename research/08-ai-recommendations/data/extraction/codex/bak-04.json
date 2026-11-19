@@ -1,0 +1,46 @@
+{
+ "businesses": [
+  {
+   "name": "The Sour Bee",
+   "domain": "sourbeebread.com",
+   "rank": 1,
+   "kind": "solo_or_small_business",
+   "location": "Idaho"
+  },
+  {
+   "name": "The Urban Ladybug Farm Bakery",
+   "domain": "theurbanladybug.com",
+   "rank": 2,
+   "kind": "solo_or_small_business",
+   "location": "Not stated in the answer"
+  },
+  {
+   "name": "Your Local Bread B****",
+   "domain": "yourlocalbreadb.com",
+   "rank": 3,
+   "kind": "solo_or_small_business",
+   "location": "Herriman, Utah"
+  },
+  {
+   "name": "Random Acts of Breadness",
+   "domain": "breadness.com",
+   "rank": 4,
+   "kind": "solo_or_small_business",
+   "location": "Burbank, California"
+  },
+  {
+   "name": "Gliding Grains",
+   "domain": "glidinggrains.com",
+   "rank": 5,
+   "kind": "solo_or_small_business",
+   "location": "Near Fort Meade, Maryland"
+  },
+  {
+   "name": "Miss Monica's Artisan Sourdough",
+   "domain": "missmonicasourdough.com",
+   "rank": 6,
+   "kind": "solo_or_small_business",
+   "location": "Surprise, Arizona"
+  }
+ ]
+}

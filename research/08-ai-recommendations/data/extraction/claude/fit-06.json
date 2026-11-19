@@ -1,0 +1,67 @@
+{
+ "businesses": [
+  {
+   "name": "MUTU System",
+   "domain": "mutusystem.com",
+   "rank": 1,
+   "kind": "solo_or_small_business",
+   "location": "not stated"
+  },
+  {
+   "name": "Restore Your Core",
+   "domain": "restoreyourcore.com",
+   "rank": 2,
+   "kind": "solo_or_small_business",
+   "location": "not stated"
+  },
+  {
+   "name": "Postpartum Movement Academy (Jemila Medley)",
+   "domain": "jemilamedley.teachable.com",
+   "rank": 3,
+   "kind": "solo_or_small_business",
+   "location": "not stated"
+  },
+  {
+   "name": "Core Restore: 5-Phase Rebuild (Rachel Jensen)",
+   "domain": "my.playbookapp.io",
+   "rank": 4,
+   "kind": "solo_or_small_business",
+   "location": "not stated"
+  },
+  {
+   "name": "MamasteFit",
+   "domain": "mamastefit.com",
+   "rank": 5,
+   "kind": "solo_or_small_business",
+   "location": "not stated"
+  },
+  {
+   "name": "The Bloom Method",
+   "domain": "thebloommethod.com",
+   "rank": 6,
+   "kind": "other",
+   "location": "not stated"
+  },
+  {
+   "name": "Moms Into Fitness",
+   "domain": "",
+   "rank": 7,
+   "kind": "other",
+   "location": "not stated"
+  },
+  {
+   "name": "FORM Prenatal Programme (Calyn Brooke)",
+   "domain": "",
+   "rank": 8,
+   "kind": "other",
+   "location": "not stated"
+  },
+  {
+   "name": "Girls Gone Strong",
+   "domain": "girlsgonestrong.com",
+   "rank": 9,
+   "kind": "other",
+   "location": "not stated"
+  }
+ ]
+}

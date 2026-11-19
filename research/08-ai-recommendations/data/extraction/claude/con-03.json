@@ -1,0 +1,102 @@
+{
+ "businesses": [
+  {
+   "name": "Colorado SBDC, Denver Metro",
+   "domain": "sbdc.colorado.gov",
+   "rank": 1,
+   "kind": "other",
+   "location": "Denver, CO"
+  },
+  {
+   "name": "SCORE Denver",
+   "domain": "score.org",
+   "rank": 2,
+   "kind": "other",
+   "location": "Denver, CO"
+  },
+  {
+   "name": "Boxelder Consulting",
+   "domain": "boxelderconsulting.com",
+   "rank": 3,
+   "kind": "solo_or_small_business",
+   "location": "Denver, CO"
+  },
+  {
+   "name": "Iconic Brand Group",
+   "domain": "iconicbrandgroup.com",
+   "rank": 4,
+   "kind": "solo_or_small_business",
+   "location": "Denver, Aurora and Lakewood, CO"
+  },
+  {
+   "name": "Haynie & Company",
+   "domain": "hayniecpa.com",
+   "rank": 5,
+   "kind": "larger_company_or_marketplace",
+   "location": "Denver, CO"
+  },
+  {
+   "name": "Tamarron Consulting",
+   "domain": "tamarronconsulting.com",
+   "rank": 6,
+   "kind": "solo_or_small_business",
+   "location": "Denver, CO"
+  },
+  {
+   "name": "Barb Stevens (EOS implementer)",
+   "domain": "",
+   "rank": 7,
+   "kind": "solo_or_small_business",
+   "location": "Denver area, CO"
+  },
+  {
+   "name": "Ken Schrader (EOS implementer)",
+   "domain": "",
+   "rank": 8,
+   "kind": "solo_or_small_business",
+   "location": "Denver area, CO"
+  },
+  {
+   "name": "Tyler Quinn (EOS implementer)",
+   "domain": "",
+   "rank": 9,
+   "kind": "solo_or_small_business",
+   "location": "Denver area, CO"
+  },
+  {
+   "name": "Brad Whitehead (EOS implementer)",
+   "domain": "",
+   "rank": 10,
+   "kind": "solo_or_small_business",
+   "location": "Denver area, CO"
+  },
+  {
+   "name": "Jay Strear (EOS implementer)",
+   "domain": "",
+   "rank": 11,
+   "kind": "solo_or_small_business",
+   "location": "Denver area, CO"
+  },
+  {
+   "name": "EOS Worldwide",
+   "domain": "eosworldwide.com",
+   "rank": 12,
+   "kind": "directory_or_publication",
+   "location": "Denver area, CO (free matching call)"
+  },
+  {
+   "name": "Clutch",
+   "domain": "clutch.co",
+   "rank": 13,
+   "kind": "directory_or_publication",
+   "location": "Online (Denver listings)"
+  },
+  {
+   "name": "DesignRush",
+   "domain": "designrush.com",
+   "rank": 14,
+   "kind": "directory_or_publication",
+   "location": "Online (Denver listings)"
+  }
+ ]
+}

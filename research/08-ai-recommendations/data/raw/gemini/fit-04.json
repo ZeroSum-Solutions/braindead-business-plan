@@ -1,0 +1,30 @@
+{
+  "prompt_id": "fit-04",
+  "category": "fitness coach",
+  "city": "Austin, TX",
+  "prompt": "Who are good independent strength and mobility coaches in Austin, Texas? Name specific businesses and include their website links.",
+  "engine": "gemini",
+  "model": "gemini-4-carbon-high",
+  "web_search": "unknown (agy tools)",
+  "run_at_utc": "2026-11-19T08:37:27+00:00",
+  "elapsed_s": 209.9,
+  "exit_code": 0,
+  "stderr_tail": "",
+  "answer": "Here are well-regarded independent strength and mobility coaches and locally owned coaching studios in Austin, Texas, grouped by solo/small-practice coaches and independent training studios.\n\n### Solo Practices & Mobility-First Coaching Studios\n\n* **Motive Training** — [movewithpurpose.com](https://www.movewithpurpose.com/) *(St. Elmo / South Austin)*\n  Founded by Brian Murray, Motive is built specifically around bridging joint mobility and loaded strength. Every trainer on staff holds Functional Range Conditioning (FRC) credentials. New clients start with a Functional Range Assessment (FRA) before moving into 1-on-1 strength coaching or group **Kinstretch** classes (CARs, PAILs/RAILs, and end-range joint control).\n* **Pillar Movement** — [pillarmovement.com](https://www.pillarmovement.com/) *(South & East Austin)*\n  Run by independent coach Ryan Darby, Pillar Movement pairs 1-on-1 strength coaching and StrongFirst kettlebell work with **ELDOA** (targeted spinal decompression and myofascial stretching). Strong fit if back stiffness or chronic joint pain limits your lifting.\n* **Chase | Strength (Jaime Chase)** — [chasestrength.com](https://www.chasestrength.com/) *(Hyde Park / Central Austin)*\n  Independent coach Jaime Chase (M.S., CSCS, NASM-CES, USAW L2) coaches 1-on-1 out of [Hyde Park Gym](https://hydeparkgym.com/). She specializes in barbell mechanics, corrective exercise, and hip/shoulder mobility—particularly for women 35+ and experienced lifters working around nagging joint issues.\n* **The Maha Project (Ben Heath)** — [themahaproject.com](https://themahaproject.com/) *(Central Austin)*\n  Independent movement and Kinstretch/FRC practitioner Ben Heath offers 1-on-1 in-person sessions focused on objective joint assessments, motor control, and end-range strength for injury recovery and joint longevity (and periodically teaches Kinstretch series at Castle Hill Fitness).\n* **Grounded Strength** — [groundedstrengthatx.com](https://groundedstrengthatx.com/) *(Downtown / Seaholm)*\n  Appointment-only studio owned by Bert Massey. Focuses on \"pain to performance\" by combining asymmetry and movement assessments, neuromuscular re-education (including NeuFit), and progressive 1-on-1 strength training.\n* **Fit4LeFan (Jake LeFan)** — [fit4lefan.com](https://www.fit4lefan.com/) *(South-Central Austin)*\n  Independent 1-on-1 personal trainer working out of private studio space near Barton Springs, frequently recommended locally for patient strength programming around alignment issues, hypermobility, and old injuries.\n\n---\n\n### Independent Strength Studios & Rehab-to-Performance Hubs\n\n* **Recover + Perform** — [recoverperform.com](https://recoverperform.com/) *(South Austin)*\n  Locally operated sports physical therapy and performance facility on W. Ben White Blvd. Combines orthopedic/sports PT with 1-on-1 and small-group strength and mobility coaching—ideal if you are transitioning directly out of rehab.\n* **Austin Simply Fit** — [austinsimplyfit.com](https://austinsimplyfit.com/) *(Central / Burnet Rd & South Austin)*\n  Private, appointment-only personal training studios (no open-gym crowds) with coaches holding FRCms, FRA, and corrective-exercise certifications. Starts with a structural-balance and movement screen to program around joint restrictions.\n* **GrassIron** — [grassiron.com](https://grassiron.com/) *(North-Central / N. Lamar)*\n  Woman-owned independent strength studio using a semi-private (1:3 coach-to-lifter) model. Every lifter begins with a movement and flexibility assessment and follows an individualized barbell and mobility program.\n* **Travis County Strength** — [traviscountystrength.com](https://www.traviscountystrength.com/) *(Crestview / North-Central)*\n  Independent community strength gym offering coach-led barbell, kettlebell, strongman/sandbag, and movement-modification work alongside dedicated mobility workshops.\n* **Castle Hill Fitness** — [castlehillfitness.com](https://www.castlehillfitness.com/) *(Downtown / Clarksville)* & **Hyde Park Gym** — [hydeparkgym.com](https://hydeparkgym.com/) *(Central Austin)*\n  Two long-running Austin gyms where independent strength coaches, RKC/SFG kettlebell instructors, and structural-integration/FRC specialists operate 1-on-1 practices.\n\n### Quick Way to Narrow Down\n* **Purest joint-mobility + strength system (FRC / Kinstretch):** [Motive Training](https://www.movewithpurpose.com/) or [The Maha Project](https://themahaproject.com/)\n* **Spine health, ELDOA, and kettlebell strength:** [Pillar Movement](https://www.pillarmovement.com/)\n* **Barbell lifting + corrective mobility in Central/North Austin:** [Chase | Strength](https://www.chasestrength.com/), [GrassIron](https://grassiron.com/), or [Austin Simply Fit](https://austinsimplyfit.com/)\n* **Post-surgery or clinical pain-to-strength bridge:** [Recover + Perform](https://recoverperform.com/) or [Grounded Strength](https://groundedstrengthatx.com/)",
+  "search_queries": [],
+  "urls_in_answer": [
+    "https://www.movewithpurpose.com/",
+    "https://www.pillarmovement.com/",
+    "https://www.chasestrength.com/",
+    "https://hydeparkgym.com/",
+    "https://themahaproject.com/",
+    "https://groundedstrengthatx.com/",
+    "https://www.fit4lefan.com/",
+    "https://recoverperform.com/",
+    "https://austinsimplyfit.com/",
+    "https://grassiron.com/",
+    "https://www.traviscountystrength.com/",
+    "https://www.castlehillfitness.com/"
+  ],
+  "urls_seen_in_search_results": []
+}

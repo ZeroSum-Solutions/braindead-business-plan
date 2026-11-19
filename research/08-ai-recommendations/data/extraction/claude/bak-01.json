@@ -1,0 +1,102 @@
+{
+ "businesses": [
+  {
+   "name": "We Take The Cake",
+   "domain": "wetakethecake.com",
+   "rank": 1,
+   "kind": "solo_or_small_business",
+   "location": "Fort Lauderdale, FL"
+  },
+  {
+   "name": "Doan's Bakery",
+   "domain": "",
+   "rank": 2,
+   "kind": "solo_or_small_business",
+   "location": "Woodland Hills, CA"
+  },
+  {
+   "name": "Cakes By Carmen",
+   "domain": "",
+   "rank": 3,
+   "kind": "solo_or_small_business",
+   "location": "Georgia"
+  },
+  {
+   "name": "Blue Owl Bakery",
+   "domain": "",
+   "rank": 4,
+   "kind": "solo_or_small_business",
+   "location": ""
+  },
+  {
+   "name": "Sassy Cakes",
+   "domain": "",
+   "rank": 5,
+   "kind": "solo_or_small_business",
+   "location": ""
+  },
+  {
+   "name": "Nana Dot's Southern Sweets",
+   "domain": "",
+   "rank": 6,
+   "kind": "solo_or_small_business",
+   "location": "Mesquite, TX"
+  },
+  {
+   "name": "Mini Melanie",
+   "domain": "minimelanie.com",
+   "rank": 7,
+   "kind": "solo_or_small_business",
+   "location": ""
+  },
+  {
+   "name": "Baked by Melissa",
+   "domain": "bakedbymelissa.com",
+   "rank": 8,
+   "kind": "solo_or_small_business",
+   "location": ""
+  },
+  {
+   "name": "Russ & Daughters",
+   "domain": "",
+   "rank": 9,
+   "kind": "solo_or_small_business",
+   "location": "New York City, NY"
+  },
+  {
+   "name": "Jars by Dani",
+   "domain": "jarsbydani.com",
+   "rank": 10,
+   "kind": "solo_or_small_business",
+   "location": ""
+  },
+  {
+   "name": "Fatty Sundays",
+   "domain": "fattysundays.com",
+   "rank": 11,
+   "kind": "solo_or_small_business",
+   "location": ""
+  },
+  {
+   "name": "Southern Roots Vegan Bakery",
+   "domain": "",
+   "rank": 12,
+   "kind": "solo_or_small_business",
+   "location": ""
+  },
+  {
+   "name": "Awesome Bites Co.",
+   "domain": "",
+   "rank": 13,
+   "kind": "solo_or_small_business",
+   "location": ""
+  },
+  {
+   "name": "Goldbelly",
+   "domain": "goldbelly.com",
+   "rank": 14,
+   "kind": "directory_or_publication",
+   "location": ""
+  }
+ ]
+}

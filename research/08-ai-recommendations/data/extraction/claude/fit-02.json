@@ -1,0 +1,39 @@
+{
+ "businesses": [
+  {
+   "name": "Fight Gravity Fitness",
+   "domain": "fightgravityfit.com",
+   "rank": 1,
+   "kind": "solo_or_small_business",
+   "location": "3300 Walnut St., Suite 128, RiNo, Denver, CO 80205"
+  },
+  {
+   "name": "Alloy Personal Training (Broadway Park)",
+   "domain": "alloypersonaltraining.com",
+   "rank": 2,
+   "kind": "larger_company_or_marketplace",
+   "location": "357 S Bannock St, Suite R104, Denver, CO (Broadway Park)"
+  },
+  {
+   "name": "Superset",
+   "domain": "",
+   "rank": 3,
+   "kind": "solo_or_small_business",
+   "location": "430 N Broadway, Denver, CO"
+  },
+  {
+   "name": "Four Horsman Fitness",
+   "domain": "",
+   "rank": 4,
+   "kind": "solo_or_small_business",
+   "location": "Denver, CO"
+  },
+  {
+   "name": "ClassPass",
+   "domain": "classpass.com",
+   "rank": 5,
+   "kind": "directory_or_publication",
+   "location": "Online (booking platform for Superset in Denver)"
+  }
+ ]
+}

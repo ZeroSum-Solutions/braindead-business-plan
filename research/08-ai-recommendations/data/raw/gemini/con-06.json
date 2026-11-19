@@ -1,0 +1,26 @@
+{
+  "prompt_id": "con-06",
+  "category": "consultant",
+  "city": "",
+  "prompt": "Who are good solo business coaches for freelancers who want to raise their prices? Name specific businesses and include their website links.",
+  "engine": "gemini",
+  "model": "gemini-4-carbon-high",
+  "web_search": "unknown (agy tools)",
+  "run_at_utc": "2026-11-19T08:53:48+00:00",
+  "elapsed_s": 220.4,
+  "exit_code": 0,
+  "stderr_tail": "",
+  "answer": "These solo business coaches specialize in helping freelancers and independent consultants stop undercharging, leave hourly billing behind, and command higher fees:\n\n### 1. Pricing & Value-Based Billing Specialists\n\n* **Jonathan Stark** — [jonathanstark.com](https://jonathanstark.com/)\n  * **Coach:** Jonathan Stark (author of *Hourly Billing Is Nuts*)\n  * **Focus:** Replaces hourly billing with value-based pricing, productized services, and fixed-fee advisory retainers through 1-on-1 coaching and mentoring.\n  * **Best for:** Developers, designers, and solo consultants hitting an income ceiling on billable hours.\n\n* **The Pricing Lady** — [thepricinglady.com](https://thepricinglady.com/)\n  * **Coach:** Janene Liston (Certified Pricing Professional)\n  * **Focus:** Dedicated 1-on-1 pricing coaching covering service packaging, tiered offers, rate-increase strategy, and pricing confidence for solopreneurs.\n  * **Best for:** Service freelancers who want a pure pricing specialist to overhaul their rate sheet and packages.\n\n* **Freelance Cake** — [freelancecake.com](https://www.freelancecake.com/)\n  * **Coach:** Austin L. Church (author of *Free Money*)\n  * **Focus:** 1-on-1 coaching built around calculating your real baseline rate, packaging flat-fee services, and using higher prices as a quality signal.\n  * **Best for:** Mid-career freelancers breaking out of feast-or-famine pricing.\n\n---\n\n### 2. Positioning & Authority Coaches (Raising Rates by Moving Upmarket)\n\n* **Rochelle Moulton** — [rochellemoulton.com](https://rochellemoulton.com/)\n  * **Coach:** Rochelle Moulton (co-host of *The Business of Authority*)\n  * **Focus:** 1-on-1 mentoring (*Re\\*Shift* and *Authority Business Coaching*) that helps \"soloists\" package their expertise and land high-ticket consulting engagements.\n  * **Best for:** Senior freelancers stepping up from execution work to strategic advisory fees.\n\n* **Philip Morgan** — [philipmorgan.net](https://philipmorgan.net/)\n  * **Coach:** Philip Morgan (author of *The Positioning Manual for Indie Consultants*)\n  * **Focus:** Narrow specialization and market positioning so soloists escape commodity price comparisons and charge premium rates.\n  * **Best for:** Technical freelancers and indie consultants whose generalist positioning keeps their rates low.\n\n---\n\n### 3. Craft-Specific & Negotiation-Focused Solo Coaches\n\n* **Marketing Mentor** — [marketing-mentor.com](https://www.marketing-mentor.com/)\n  * **Coach:** Ilise Benun (author of *The Creative Professional's Guide to Money*)\n  * **Focus:** 1-on-1 coaching and small-group mentoring for creative soloists on quoting higher project fees, handling money conversations, and targeting better-funded clients.\n  * **Best for:** Graphic designers, illustrators, web designers, and creative freelancers.\n\n* **High-Income Business Writing (Gandia Communications)** — [b2blauncher.com](https://www.b2blauncher.com/)\n  * **Coach:** Ed Gandia\n  * **Focus:** Coaching programs that move freelance writers off per-word and hourly rates onto flat project fees and higher-paying B2B clients.\n  * **Best for:** Freelance writers, copywriters, and content strategists.\n\n* **Jamie Brindle (The Freelancing Program)** — [jamiebrindle.io](https://jamiebrindle.io/)\n  * **Coach:** Jamie Brindle\n  * **Focus:** Courses and coaching focused on tactical client-facing scripts for quoting higher rates, defending scope, and countering budget pushback.\n  * **Best for:** Creative and digital freelancers who know they undercharge but fold during live price negotiations.\n\n---\n\n### Quick Selection Guide\n* **Stuck trading hours for dollars:** Start with **Jonathan Stark** or **The Pricing Lady**.\n* **Getting compared to cheap competitors:** Start with **Philip Morgan** or **Rochelle Moulton**.\n* **Nervous quoting higher numbers or pitching bigger clients:** Start with **Freelance Cake**, **Marketing Mentor**, or **Jamie Brindle**.",
+  "search_queries": [],
+  "urls_in_answer": [
+    "https://jonathanstark.com/",
+    "https://thepricinglady.com/",
+    "https://www.freelancecake.com/",
+    "https://rochellemoulton.com/",
+    "https://philipmorgan.net/",
+    "https://www.marketing-mentor.com/",
+    "https://www.b2blauncher.com/",
+    "https://jamiebrindle.io/"
+  ],
+  "urls_seen_in_search_results": []
+}

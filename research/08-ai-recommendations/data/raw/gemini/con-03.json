@@ -1,0 +1,29 @@
+{
+  "prompt_id": "con-03",
+  "category": "consultant",
+  "city": "Denver, CO",
+  "prompt": "Which small business consultants in Denver, Colorado help with operations and growth? Name specific businesses and include their website links.",
+  "engine": "gemini",
+  "model": "gemini-4-carbon-high",
+  "web_search": "unknown (agy tools)",
+  "run_at_utc": "2026-11-19T08:50:39+00:00",
+  "elapsed_s": 190.4,
+  "exit_code": 0,
+  "stderr_tail": "",
+  "answer": "Here are verified Denver-area consulting firms and organizations that help small businesses improve operations and scale, grouped by how they work.\n\n### Small Business Growth & Operational Scaling\n* **Portocol** — [portocol.com](https://portocol.com/)\n  Denver-based small business consulting and coaching firm. Builds milestone-based growth roadmaps ($1M, $5M, $10M+ tiers), standard operating procedures (SOPs), and middle-management structures so founders can step out of daily bottlenecks.\n* **Denver Business Coach** — [denverbusinesscoach.com](https://denverbusinesscoach.com/)\n  Denver-metro advisory firm (Arvada) serving founder-led small businesses. Uses frameworks such as EOS, Profit First, and the Value Builder System to tighten operations, align teams, reduce owner dependence, and increase company value.\n* **Front Range Entrepreneur Advisors** — [cosmallbiz.com](https://cosmallbiz.com/)\n  Hands-on Denver advisory practice for startups and small businesses. Helps owners build financial models, forecast cash flow, set up accounting workflows, and solve operational growth bottlenecks.\n\n### Workflow, Process & Systems Automation\n* **Quandary Consulting Group** — [quandarycg.com](https://www.quandarycg.com/)\n  Denver operations and technology consultancy focused on business process management (BPM). Audits manual workflows, removes operational bottlenecks, builds custom low-code apps (Quickbase), and connects CRM, ERP, and accounting tools.\n* **Optimal Business Consulting** — [optimalbusinessconsulting.com](https://optimalbusinessconsulting.com/)\n  Denver-area revenue operations (RevOps) and CRM consultancy. Aligns sales, marketing, and operations workflows across Salesforce and HubSpot on flexible pay-as-you-go or fractional terms.\n\n### Fractional COO & Embedded Operations Leadership\n* **Valdivya** — [valdivya.com](https://valdivya.com/)\n  Denver operations advisory firm providing hands-on fractional COO/CIO/CTO leadership, process audits, operational roadmaps, and workflow automation for growing teams.\n* **Chou Consulting** — [chou-consulting.com](https://www.chou-consulting.com/)\n  Denver fractional COO, CAO, and CHRO practice for post-startup small and midsize businesses. Builds SOPs, KPI dashboards, HR structures, and AI-enabled administrative workflows without the cost of a full-time executive.\n* **Canopy Advisory Group** — [canopyadvisory.com](https://canopyadvisory.com/)\n  Denver-headquartered fractional executive network. Matches growth-stage companies with vetted part-time or project-based COOs, CROs, and operations leaders to fix internal systems and guide scaling.\n\n### Larger SMB & Lower-Mid-Market Transformation\n* **Sand Cherry Associates** — [sandcherryassociates.com](https://www.sandcherryassociates.com/)\n  Denver-headquartered management consultancy that embeds operators into growing companies to execute strategic initiatives, redesign processes, and scale customer operations.\n* **RevGen Partners** — [revgenpartners.com](https://www.revgenpartners.com/)\n  Downtown Denver business and technology consultancy specializing in data-driven operations, process automation, and revenue growth for scaling midsize organizations.\n\n### No-Cost Public Consulting\n* **Colorado SBDC – Denver Metro** — [sbdc.colorado.gov/denvermetro](https://sbdc.colorado.gov/denvermetro)\n  Publicly funded center offering free, confidential 1-on-1 consulting and growth cohorts (*Leading Edge*, *TechSource*) with experienced local advisors covering operations, cash-flow management, and expansion strategy.",
+  "search_queries": [],
+  "urls_in_answer": [
+    "https://portocol.com/",
+    "https://denverbusinesscoach.com/",
+    "https://cosmallbiz.com/",
+    "https://www.quandarycg.com/",
+    "https://optimalbusinessconsulting.com/",
+    "https://valdivya.com/",
+    "https://www.chou-consulting.com/",
+    "https://canopyadvisory.com/",
+    "https://www.sandcherryassociates.com/",
+    "https://www.revgenpartners.com/",
+    "https://sbdc.colorado.gov/denvermetro"
+  ],
+  "urls_seen_in_search_results": []
+}

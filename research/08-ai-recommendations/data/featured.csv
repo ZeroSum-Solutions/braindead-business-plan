@@ -1,0 +1,81 @@
+domain,name,kind,location,category,prompts,engines,engine_list,mentions,mean_rank
+notaryceramics.com,Notary Ceramics,solo_or_small_business,"Portland, OR, USA",ceramics maker,3,3,claude|codex|gemini,7,3.0
+feltandfat.com,Felt+Fat,solo_or_small_business,"Philadelphia, PA",ceramics maker,3,3,claude|codex|gemini,5,4.6
+mayascookies.com,Maya's Cookies,solo_or_small_business,"San Diego, CA",bakery,2,3,claude|codex|gemini,4,1.25
+jonopandolfi.com,Jono Pandolfi Designs,solo_or_small_business,New Jersey,ceramics maker,2,3,claude|codex|gemini,5,3.4
+sugarmamasbakeshop.com,Sugar Mama's Bakeshop,solo_or_small_business,"Austin, TX",bakery,1,3,claude|codex|gemini,3,1.0
+deflouredbakery.com,defloured: A Gluten Free Bakery,solo_or_small_business,"1477 W. Balmoral Ave, Chicago, IL 60640 (Andersonville)",bakery,1,3,claude|codex|gemini,3,1.0
+jonathanstark.com,Jonathan Stark,solo_or_small_business,not given in answer,consultant,1,3,claude|codex|gemini,3,1.0
+movewithpurpose.com,Motive Training,solo_or_small_business,"714 Shelby Ln, Suite E, South Austin, Texas",fitness coach,1,3,claude|codex|gemini,3,1.0
+adventureinstead.com,Adventure Instead,solo_or_small_business,Colorado (Maddie Mae is based there; Amber Sovorsky's location not stated),photographer,1,3,claude|codex|gemini,3,2.33
+peterhurley.com,Peter Hurley Photography,solo_or_small_business,New York,photographer,1,3,claude|codex|gemini,3,2.67
+yvonnesvegankitchen.com,Yvonne's Vegan Kitchen,solo_or_small_business,"Pasadena, CA (most products ship nationwide)",bakery,1,3,claude|codex|gemini,3,3.0
+jamiercox.com,Jamie R. Cox,solo_or_small_business,Not stated in answer,consultant,1,3,claude|codex|gemini,3,3.33
+strengthafter50.com,Strength After 50,solo_or_small_business,Online,fitness coach,1,3,claude|codex|gemini,3,3.33
+akirasatake.com,Akira Satake Ceramics,solo_or_small_business,"240 Clingman Ave Ext, Asheville, NC",ceramics maker,1,3,claude|codex|gemini,3,4.0
+mamastefit.com,MamasteFit,solo_or_small_business,not stated,fitness coach,1,3,claude|codex|gemini,3,4.33
+cassiebutcher.com,Cassie Butcher Ceramics,solo_or_small_business,"115 Roberts St (Philip DeAngelo Studio), Asheville, NC",ceramics maker,1,3,claude|codex|gemini,3,5.33
+erinhuppceramics.com,Erin Hupp Ceramics,solo_or_small_business,"Oakland, CA",ceramics maker,1,3,claude|codex|gemini,3,5.67
+thebloommethod.com,The Bloom Method,solo_or_small_business,not stated,fitness coach,1,3,claude|codex|gemini,3,8.33
+littlefireceramics.com,Little Fire Ceramics,solo_or_small_business,"Chicago, IL",ceramics maker,2,2,codex|gemini,3,3.33
+helenlevi.com,Helen Levi Ceramics,solo_or_small_business,New York,ceramics maker,2,2,codex|gemini,3,5.67
+haand.us,Haand,solo_or_small_business,"Burlington, NC",ceramics maker,2,2,codex|gemini,3,6.33
+mmclay.com,MMclay,solo_or_small_business,"San Francisco, CA",ceramics maker,2,2,codex|gemini,3,6.33
+farmhousepottery.com,Farmhouse Pottery,solo_or_small_business,Vermont,ceramics maker,2,2,codex|gemini,3,8.33
+aubrielegaultphotography.com,Aubrie LeGault Photography,solo_or_small_business,"Portland, OR",photographer,1,2,claude|codex,2,1.0
+andybaker.com,Baker Personal Training,solo_or_small_business,Not stated in answer,fitness coach,1,2,codex|gemini,2,1.0
+brightdesignlab.com,Bright Designlab,solo_or_small_business,"Portland, OR (2222 NE Oregon St)",interior designer,1,2,claude|gemini,2,1.5
+dinaavila.com,Dina Ávila,solo_or_small_business,"Portland, OR",photographer,1,2,claude|gemini,2,1.5
+sourbeebread.com,The Sour Bee,solo_or_small_business,Idaho,bakery,1,2,codex|gemini,2,1.5
+sweetelegancecakes.com,Sweet Elegance Cakes,solo_or_small_business,"Asheville, NC",bakery,1,2,codex|gemini,2,1.5
+bornfitness.com,Born Fitness,solo_or_small_business,Not stated in answer,fitness coach,1,2,codex|gemini,2,1.5
+lauranorrisrunning.com,Laura Norris Running,solo_or_small_business,Not stated in answer (remote coaching),fitness coach,1,2,codex|gemini,2,1.5
+wheatsendcafe.com,Wheat's End Café & Bakery,solo_or_small_business,"Chicago, IL (543 W. Diversey Pkwy.)",bakery,1,2,codex|gemini,2,2.0
+sarahkersten.com,Sarah Kersten Studio,solo_or_small_business,California,ceramics maker,1,2,codex|gemini,2,2.0
+carterhiyama.com,Carter Hiyama,solo_or_small_business,"Portland, Oregon",photographer,1,2,codex|gemini,2,2.0
+hunchtheory.com,Hunch Theory,solo_or_small_business,"3321 SE 20th Ave, Portland, OR",consultant,1,2,claude|gemini,2,2.5
+sweettreetsbakery.com,Sweet Treets Bakery,solo_or_small_business,"Austin, TX (southwest Austin, US-290)",bakery,1,2,codex|gemini,2,2.5
+breadness.com,Random Acts of Breadness,solo_or_small_business,"Burbank, California",bakery,1,2,codex|gemini,2,2.5
+freelancecake.com,Freelance Cake (Austin L. Church),solo_or_small_business,not stated in answer,consultant,1,2,codex|gemini,2,2.5
+runningexplained.com,Running Explained,solo_or_small_business,Not stated in answer (remote coaching),fitness coach,1,2,codex|gemini,2,2.5
+liquidesign.co.uk,Liqui Design,solo_or_small_business,UK,interior designer,1,2,codex|gemini,2,2.5
+portraitstothepeople.com,Portraits to the People (Sarah Deragon),solo_or_small_business,San Francisco Bay Area; Sausalito studio,photographer,1,2,codex|gemini,2,2.5
+rabbitandfoxphoto.com,Rabbit & Fox Photography,solo_or_small_business,"Denver, Colorado area",photographer,1,2,codex|gemini,2,2.5
+karapearson.com,Kara Pearson Photography,solo_or_small_business,"Lakewood, Colorado (studio); serves Denver",photographer,1,2,codex|gemini,2,2.5
+erinmckennasbakery.com,Erin McKenna's Bakery,solo_or_small_business,,bakery,1,2,codex|gemini,2,3.0
+henry-tieu.com,Henry Tieu Photography,solo_or_small_business,"Seattle, Washington; nationwide travel",photographer,1,2,codex|gemini,2,3.0
+fightgravityfit.com,Fight Gravity Fitness,solo_or_small_business,"3300 Walnut St., Suite 128, RiNo, Denver, CO 80205",fitness coach,1,2,claude|gemini,2,3.5
+greycoffee.co.uk,Grey Coffee,solo_or_small_business,"Just outside London, UK",interior designer,1,2,claude|gemini,2,3.5
+shortstreetcakes.com,Short Street Cakes,solo_or_small_business,"West Asheville, NC",bakery,1,2,codex|gemini,2,3.5
+butterbugs.com,Butterbug's Baked-to-Order,solo_or_small_business,"Asheville, NC",bakery,1,2,codex|gemini,2,3.5
+jampdx.com,JaMpdx,solo_or_small_business,"Portland, OR",ceramics maker,1,2,codex|gemini,2,3.5
+lilithrockett.com,Lilith Rockett,solo_or_small_business,"Southeast Portland, OR",ceramics maker,1,2,codex|gemini,2,3.5
+crazygreenstudios.com,Crazy Green Studios,solo_or_small_business,"Asheville, NC",ceramics maker,1,2,codex|gemini,2,3.5
+emullinsphoto.com,Emma Mullins Photography,solo_or_small_business,"Chicago, IL",photographer,1,2,codex|gemini,2,3.5
+foxshipbakery.com,Foxship Bakery,solo_or_small_business,"Chicago, IL (online-only, ships nationwide)",bakery,1,2,claude|gemini,2,4.0
+cassieclarkmarketing.com,Cassie Clark Marketing,solo_or_small_business,Not stated,consultant,1,2,claude|gemini,2,4.0
+fiftyplus.fitness,FiftyPlus Fitness (Craig),solo_or_small_business,"Fort Collins, CO, US (online coaching nationwide)",fitness coach,1,2,claude|codex,2,4.0
+jhinteriordesign.com,Jessica Helgerson Interior Design,solo_or_small_business,"Portland, OR (112 SW 1st Ave)",interior designer,1,2,claude|gemini,2,4.0
+polkadotscupcakefactory.com,Polkadots Bakery,solo_or_small_business,"Austin, TX (East 51st Street)",bakery,1,2,codex|gemini,2,4.0
+claystreetstudiopdx.com,Clay Street Studios,solo_or_small_business,"Ladd's Addition, Portland, OR",ceramics maker,1,2,codex|gemini,2,4.0
+mark1stfirearts.com,Mark 1st Fire Arts,solo_or_small_business,"Asheville, NC",ceramics maker,1,2,codex|gemini,2,4.0
+liftrunperform.com,Lift Run Perform,solo_or_small_business,Not stated in answer (remote coaching),fitness coach,1,2,codex|gemini,2,4.0
+studiosven.com,Studio Sven,solo_or_small_business,"Chicago, IL",interior designer,1,2,codex|gemini,2,4.0
+thenaughtycookie.com,Naughty Cookie,solo_or_small_business,,bakery,1,2,codex|gemini,2,4.5
+marketing-mentor.com,Marketing Mentor (Ilise Benun),solo_or_small_business,not stated in answer,consultant,1,2,codex|gemini,2,4.5
+thehearnes.com,The Hearnes Adventure Photography,solo_or_small_business,"Moab, Utah, and Alaska",photographer,1,2,codex|gemini,2,4.5
+uppercrustbakery.com,Upper Crust Bakery,solo_or_small_business,"Austin, TX",bakery,1,2,claude|gemini,2,5.0
+playsinmud.com,Plays in Mud Pottery,solo_or_small_business,"Asheville, NC",ceramics maker,1,2,codex|gemini,2,5.0
+battonclayworks.com,Batton Clayworks,solo_or_small_business,"Asheville, NC",ceramics maker,1,2,codex|gemini,2,5.0
+jessiemundell.com,Jessie Mundell / JMG Fitness,solo_or_small_business,not stated in answer,fitness coach,1,2,codex|gemini,2,5.5
+sugarees.com,Sugaree's Bakery,solo_or_small_business,"New Albany, MS",bakery,1,2,codex|gemini,2,6.0
+ethercycle.com,Kurt Elster (Ethercycle),solo_or_small_business,,consultant,1,2,claude|gemini,2,6.5
+cidesignbuild.com,CI Design + Build (Centaur Interiors),solo_or_small_business,"Chicago, IL",interior designer,1,2,claude|gemini,2,6.5
+briannabattles.com,Brianna Battles / Pregnancy & Postpartum Athleticism,solo_or_small_business,not stated in answer,fitness coach,1,2,codex|gemini,2,6.5
+fitfatherproject.com,Fit Father Project,solo_or_small_business,Online,fitness coach,1,2,claude|gemini,2,7.0
+sansainteriors.com,Sansa Interiors,solo_or_small_business,"Toronto, Canada",interior designer,1,2,claude|gemini,2,7.0
+getmomstrong.com,Get Mom Strong,solo_or_small_business,not stated in answer,fitness coach,1,2,codex|gemini,2,7.0
+expectingandempowered.com,Expecting & Empowered,solo_or_small_business,not stated in answer,fitness coach,1,2,codex|gemini,2,7.5
+morningceramics.com,Morning Ceramics,solo_or_small_business,"239 SE 6th Ave, Portland, OR",ceramics maker,1,2,claude|gemini,2,8.5
+daradenney.com,Dara Denney,solo_or_small_business,,consultant,1,2,claude|gemini,2,9.5
+leachpottery.com,Leach Pottery,solo_or_small_business,"St Ives, UK",ceramics maker,1,2,claude|gemini,2,10.5

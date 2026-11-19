@@ -1,0 +1,679 @@
+domain,name,kind,location,category,prompts,engines,engine_list,mentions,mean_rank
+notaryceramics.com,Notary Ceramics,solo_or_small_business,"Portland, OR, USA",ceramics maker,3,3,claude|codex|gemini,7,3.0
+feltandfat.com,Felt+Fat,solo_or_small_business,"Philadelphia, PA",ceramics maker,3,3,claude|codex|gemini,5,4.6
+mayascookies.com,Maya's Cookies,solo_or_small_business,"San Diego, CA",bakery,2,3,claude|codex|gemini,4,1.25
+havenly.com,Havenly,larger_company_or_marketplace,Online,interior designer,2,3,claude|codex|gemini,4,1.75
+jonopandolfi.com,Jono Pandolfi Designs,solo_or_small_business,New Jersey,ceramics maker,2,3,claude|codex|gemini,5,3.4
+spacejoy.com,Spacejoy,larger_company_or_marketplace,Online,interior designer,2,3,claude|codex|gemini,4,3.5
+sugarmamasbakeshop.com,Sugar Mama's Bakeshop,solo_or_small_business,"Austin, TX",bakery,1,3,claude|codex|gemini,3,1.0
+deflouredbakery.com,defloured: A Gluten Free Bakery,solo_or_small_business,"1477 W. Balmoral Ave, Chicago, IL 60640 (Andersonville)",bakery,1,3,claude|codex|gemini,3,1.0
+jonathanstark.com,Jonathan Stark,solo_or_small_business,not given in answer,consultant,1,3,claude|codex|gemini,3,1.0
+movewithpurpose.com,Motive Training,solo_or_small_business,"714 Shelby Ln, Suite E, South Austin, Texas",fitness coach,1,3,claude|codex|gemini,3,1.0
+adventureinstead.com,Adventure Instead,solo_or_small_business,Colorado (Maddie Mae is based there; Amber Sovorsky's location not stated),photographer,1,3,claude|codex|gemini,3,2.33
+peterhurley.com,Peter Hurley Photography,solo_or_small_business,New York,photographer,1,3,claude|codex|gemini,3,2.67
+yvonnesvegankitchen.com,Yvonne's Vegan Kitchen,solo_or_small_business,"Pasadena, CA (most products ship nationwide)",bakery,1,3,claude|codex|gemini,3,3.0
+jamiercox.com,Jamie R. Cox,solo_or_small_business,Not stated in answer,consultant,1,3,claude|codex|gemini,3,3.33
+strengthafter50.com,Strength After 50,solo_or_small_business,Online,fitness coach,1,3,claude|codex|gemini,3,3.33
+akirasatake.com,Akira Satake Ceramics,solo_or_small_business,"240 Clingman Ave Ext, Asheville, NC",ceramics maker,1,3,claude|codex|gemini,3,4.0
+mamastefit.com,MamasteFit,solo_or_small_business,not stated,fitness coach,1,3,claude|codex|gemini,3,4.33
+cassiebutcher.com,Cassie Butcher Ceramics,solo_or_small_business,"115 Roberts St (Philip DeAngelo Studio), Asheville, NC",ceramics maker,1,3,claude|codex|gemini,3,5.33
+erinhuppceramics.com,Erin Hupp Ceramics,solo_or_small_business,"Oakland, CA",ceramics maker,1,3,claude|codex|gemini,3,5.67
+thebloommethod.com,The Bloom Method,solo_or_small_business,not stated,fitness coach,1,3,claude|codex|gemini,3,8.33
+eastfork.com,East Fork,larger_company_or_marketplace,"Asheville, NC",ceramics maker,3,2,claude|gemini,4,6.5
+littlefireceramics.com,Little Fire Ceramics,solo_or_small_business,"Chicago, IL",ceramics maker,2,2,codex|gemini,3,3.33
+helenlevi.com,Helen Levi Ceramics,solo_or_small_business,New York,ceramics maker,2,2,codex|gemini,3,5.67
+haand.us,Haand,solo_or_small_business,"Burlington, NC",ceramics maker,2,2,codex|gemini,3,6.33
+mmclay.com,MMclay,solo_or_small_business,"San Francisco, CA",ceramics maker,2,2,codex|gemini,3,6.33
+farmhousepottery.com,Farmhouse Pottery,solo_or_small_business,Vermont,ceramics maker,2,2,codex|gemini,3,8.33
+girlsgonestrong.com,Girls Gone Strong,other,not stated,fitness coach,2,2,claude|gemini,2,9.5
+aubrielegaultphotography.com,Aubrie LeGault Photography,solo_or_small_business,"Portland, OR",photographer,1,2,claude|codex,2,1.0
+andybaker.com,Baker Personal Training,solo_or_small_business,Not stated in answer,fitness coach,1,2,codex|gemini,2,1.0
+brightdesignlab.com,Bright Designlab,solo_or_small_business,"Portland, OR (2222 NE Oregon St)",interior designer,1,2,claude|gemini,2,1.5
+dinaavila.com,Dina Ávila,solo_or_small_business,"Portland, OR",photographer,1,2,claude|gemini,2,1.5
+sourbeebread.com,The Sour Bee,solo_or_small_business,Idaho,bakery,1,2,codex|gemini,2,1.5
+sweetelegancecakes.com,Sweet Elegance Cakes,solo_or_small_business,"Asheville, NC",bakery,1,2,codex|gemini,2,1.5
+bornfitness.com,Born Fitness,solo_or_small_business,Not stated in answer,fitness coach,1,2,codex|gemini,2,1.5
+lauranorrisrunning.com,Laura Norris Running,solo_or_small_business,Not stated in answer (remote coaching),fitness coach,1,2,codex|gemini,2,1.5
+wheatsendcafe.com,Wheat's End Café & Bakery,solo_or_small_business,"Chicago, IL (543 W. Diversey Pkwy.)",bakery,1,2,codex|gemini,2,2.0
+sarahkersten.com,Sarah Kersten Studio,solo_or_small_business,California,ceramics maker,1,2,codex|gemini,2,2.0
+ikea.com,IKEA Interior Design,larger_company_or_marketplace,U.S. (IKEA US online service; U.S. availability assumed),interior designer,1,2,codex|gemini,2,2.0
+carterhiyama.com,Carter Hiyama,solo_or_small_business,"Portland, Oregon",photographer,1,2,codex|gemini,2,2.0
+hunchtheory.com,Hunch Theory,solo_or_small_business,"3321 SE 20th Ave, Portland, OR",consultant,1,2,claude|gemini,2,2.5
+sweettreetsbakery.com,Sweet Treets Bakery,solo_or_small_business,"Austin, TX (southwest Austin, US-290)",bakery,1,2,codex|gemini,2,2.5
+breadness.com,Random Acts of Breadness,solo_or_small_business,"Burbank, California",bakery,1,2,codex|gemini,2,2.5
+freelancecake.com,Freelance Cake (Austin L. Church),solo_or_small_business,not stated in answer,consultant,1,2,codex|gemini,2,2.5
+runningexplained.com,Running Explained,solo_or_small_business,Not stated in answer (remote coaching),fitness coach,1,2,codex|gemini,2,2.5
+liquidesign.co.uk,Liqui Design,solo_or_small_business,UK,interior designer,1,2,codex|gemini,2,2.5
+portraitstothepeople.com,Portraits to the People (Sarah Deragon),solo_or_small_business,San Francisco Bay Area; Sausalito studio,photographer,1,2,codex|gemini,2,2.5
+rabbitandfoxphoto.com,Rabbit & Fox Photography,solo_or_small_business,"Denver, Colorado area",photographer,1,2,codex|gemini,2,2.5
+karapearson.com,Kara Pearson Photography,solo_or_small_business,"Lakewood, Colorado (studio); serves Denver",photographer,1,2,codex|gemini,2,2.5
+erinmckennasbakery.com,Erin McKenna's Bakery,solo_or_small_business,,bakery,1,2,codex|gemini,2,3.0
+henry-tieu.com,Henry Tieu Photography,solo_or_small_business,"Seattle, Washington; nationwide travel",photographer,1,2,codex|gemini,2,3.0
+fightgravityfit.com,Fight Gravity Fitness,solo_or_small_business,"3300 Walnut St., Suite 128, RiNo, Denver, CO 80205",fitness coach,1,2,claude|gemini,2,3.5
+greycoffee.co.uk,Grey Coffee,solo_or_small_business,"Just outside London, UK",interior designer,1,2,claude|gemini,2,3.5
+shortstreetcakes.com,Short Street Cakes,solo_or_small_business,"West Asheville, NC",bakery,1,2,codex|gemini,2,3.5
+butterbugs.com,Butterbug's Baked-to-Order,solo_or_small_business,"Asheville, NC",bakery,1,2,codex|gemini,2,3.5
+jampdx.com,JaMpdx,solo_or_small_business,"Portland, OR",ceramics maker,1,2,codex|gemini,2,3.5
+lilithrockett.com,Lilith Rockett,solo_or_small_business,"Southeast Portland, OR",ceramics maker,1,2,codex|gemini,2,3.5
+crazygreenstudios.com,Crazy Green Studios,solo_or_small_business,"Asheville, NC",ceramics maker,1,2,codex|gemini,2,3.5
+emullinsphoto.com,Emma Mullins Photography,solo_or_small_business,"Chicago, IL",photographer,1,2,codex|gemini,2,3.5
+foxshipbakery.com,Foxship Bakery,solo_or_small_business,"Chicago, IL (online-only, ships nationwide)",bakery,1,2,claude|gemini,2,4.0
+cassieclarkmarketing.com,Cassie Clark Marketing,solo_or_small_business,Not stated,consultant,1,2,claude|gemini,2,4.0
+fiftyplus.fitness,FiftyPlus Fitness (Craig),solo_or_small_business,"Fort Collins, CO, US (online coaching nationwide)",fitness coach,1,2,claude|codex,2,4.0
+jhinteriordesign.com,Jessica Helgerson Interior Design,solo_or_small_business,"Portland, OR (112 SW 1st Ave)",interior designer,1,2,claude|gemini,2,4.0
+polkadotscupcakefactory.com,Polkadots Bakery,solo_or_small_business,"Austin, TX (East 51st Street)",bakery,1,2,codex|gemini,2,4.0
+claystreetstudiopdx.com,Clay Street Studios,solo_or_small_business,"Ladd's Addition, Portland, OR",ceramics maker,1,2,codex|gemini,2,4.0
+mark1stfirearts.com,Mark 1st Fire Arts,solo_or_small_business,"Asheville, NC",ceramics maker,1,2,codex|gemini,2,4.0
+liftrunperform.com,Lift Run Perform,solo_or_small_business,Not stated in answer (remote coaching),fitness coach,1,2,codex|gemini,2,4.0
+studiosven.com,Studio Sven,solo_or_small_business,"Chicago, IL",interior designer,1,2,codex|gemini,2,4.0
+thenaughtycookie.com,Naughty Cookie,solo_or_small_business,,bakery,1,2,codex|gemini,2,4.5
+marketing-mentor.com,Marketing Mentor (Ilise Benun),solo_or_small_business,not stated in answer,consultant,1,2,codex|gemini,2,4.5
+thehearnes.com,The Hearnes Adventure Photography,solo_or_small_business,"Moab, Utah, and Alaska",photographer,1,2,codex|gemini,2,4.5
+uppercrustbakery.com,Upper Crust Bakery,solo_or_small_business,"Austin, TX",bakery,1,2,claude|gemini,2,5.0
+playsinmud.com,Plays in Mud Pottery,solo_or_small_business,"Asheville, NC",ceramics maker,1,2,codex|gemini,2,5.0
+battonclayworks.com,Batton Clayworks,solo_or_small_business,"Asheville, NC",ceramics maker,1,2,codex|gemini,2,5.0
+jessiemundell.com,Jessie Mundell / JMG Fitness,solo_or_small_business,not stated in answer,fitness coach,1,2,codex|gemini,2,5.5
+sbdc.colorado.gov,"Colorado SBDC, Denver Metro",other,"Denver, CO",consultant,1,2,claude|gemini,2,6.0
+sugarees.com,Sugaree's Bakery,solo_or_small_business,"New Albany, MS",bakery,1,2,codex|gemini,2,6.0
+heathceramics.com,Heath Ceramics,larger_company_or_marketplace,"California, USA",ceramics maker,1,2,claude|gemini,2,6.5
+ethercycle.com,Kurt Elster (Ethercycle),solo_or_small_business,,consultant,1,2,claude|gemini,2,6.5
+cidesignbuild.com,CI Design + Build (Centaur Interiors),solo_or_small_business,"Chicago, IL",interior designer,1,2,claude|gemini,2,6.5
+briannabattles.com,Brianna Battles / Pregnancy & Postpartum Athleticism,solo_or_small_business,not stated in answer,fitness coach,1,2,codex|gemini,2,6.5
+fitfatherproject.com,Fit Father Project,solo_or_small_business,Online,fitness coach,1,2,claude|gemini,2,7.0
+teamrunrun.com,Team Run Run,directory_or_publication,not stated,fitness coach,1,2,claude|gemini,2,7.0
+sansainteriors.com,Sansa Interiors,solo_or_small_business,"Toronto, Canada",interior designer,1,2,claude|gemini,2,7.0
+getmomstrong.com,Get Mom Strong,solo_or_small_business,not stated in answer,fitness coach,1,2,codex|gemini,2,7.0
+radiusstudio.org,Radius,other,"Portland, OR",ceramics maker,1,2,claude|gemini,2,7.5
+expectingandempowered.com,Expecting & Empowered,solo_or_small_business,not stated in answer,fitness coach,1,2,codex|gemini,2,7.5
+morningceramics.com,Morning Ceramics,solo_or_small_business,"239 SE 6th Ave, Portland, OR",ceramics maker,1,2,claude|gemini,2,8.5
+crateandbarrel.com,Crate & Barrel Design Desk,larger_company_or_marketplace,U.S. (online service; U.S. availability assumed),interior designer,1,2,codex|gemini,2,8.5
+microbakerydirectory.com,Microbakery Directory,directory_or_publication,Not stated,bakery,1,2,claude|gemini,2,9.5
+mudaustralia.com,Mud Australia,larger_company_or_marketplace,"Sydney, Australia",ceramics maker,1,2,claude|gemini,2,9.5
+daradenney.com,Dara Denney,solo_or_small_business,,consultant,1,2,claude|gemini,2,9.5
+leachpottery.com,Leach Pottery,solo_or_small_business,"St Ives, UK",ceramics maker,1,2,claude|gemini,2,10.5
+wolfceramics.com,Wolf Ceramics,solo_or_small_business,"Hood River, OR",ceramics maker,3,1,gemini,3,2.33
+candidstudios.net,Candid Studios,solo_or_small_business,"Denver, CO",photographer,2,1,claude,2,1.5
+decorilla.com,Decorilla,larger_company_or_marketplace,Online,interior designer,2,1,claude,2,3.0
+muddyheart.com,Muddy Heart,solo_or_small_business,"Cary, North Carolina",ceramics maker,2,1,codex,2,3.0
+myrth.us,Myrth,solo_or_small_business,"Providence, Rhode Island",ceramics maker,2,1,gemini,2,3.0
+juliejonesdesigns.com,Julie Jones Designs,solo_or_small_business,Not stated in answer,interior designer,2,1,gemini,2,4.0
+rochellemoulton.com,Rochelle Moulton,solo_or_small_business,,consultant,2,1,gemini,2,4.5
+strongmamawellnessco.com,Strong Mama Wellness,solo_or_small_business,Online (not stated),fitness coach,2,1,gemini,2,4.5
+etsy.com,Aud Pottery (on Etsy),solo_or_small_business,"Tennessee, US",ceramics maker|interior designer,2,1,claude,2,5.5
+affordableinteriordesign.com,Affordable Interior Design (Uploft),solo_or_small_business,Not stated in answer,interior designer,2,1,gemini,2,7.0
+goldbelly.com,Goldbelly,directory_or_publication,,bakery,2,1,claude,2,9.0
+wetakethecake.com,We Take The Cake,solo_or_small_business,"Fort Lauderdale, FL",bakery,1,1,claude,1,1.0
+breadsrsly.com,Bread SRSLY,solo_or_small_business,"Bay Area, CA",bakery,1,1,claude,1,1.0
+donatellicakedesigns.com,Karen Donatelli Cake Designs,solo_or_small_business,"Asheville, NC",bakery,1,1,claude,1,1.0
+blanketcreekpottery.com,Blanket Creek Pottery,solo_or_small_business,"Falmouth, Kentucky, US",ceramics maker,1,1,claude,1,1.0
+annaceramics.com,Anna Ceramics,solo_or_small_business,UK and Europe (section heading; not stated per business),ceramics maker,1,1,claude,1,1.0
+hofmanstudios.com,Hofman Studios,solo_or_small_business,"111 Roberts St, Asheville, NC (River Arts District)",ceramics maker,1,1,claude,1,1.0
+getuplift.co,Getuplift (Talia Wolf),solo_or_small_business,,consultant,1,1,claude,1,1.0
+paperboatmedia.com,Paper Boat Media (Robert Urban),solo_or_small_business,"DeLand, Florida",consultant,1,1,claude,1,1.0
+smeria.com,Iulia Smeria,solo_or_small_business,Not stated in answer,consultant,1,1,claude,1,1.0
+hopewelldigital.com,Hopewell Digital,solo_or_small_business,"Portland, OR",consultant,1,1,claude,1,1.0
+over50muscle.com,Over 50 Muscle (Bryan Krahn),solo_or_small_business,Online,fitness coach,1,1,claude,1,1.0
+kathy-butler.com,Kathy Butler Coaching,solo_or_small_business,not stated,fitness coach,1,1,claude,1,1.0
+mutusystem.com,MUTU System,solo_or_small_business,not stated,fitness coach,1,1,claude,1,1.0
+hapemanhill.com,Hapeman Hill,solo_or_small_business,Not stated in answer,interior designer,1,1,claude,1,1.0
+jfisherinteriors.com,J. Fisher Interiors,solo_or_small_business,"Austin, TX",interior designer,1,1,claude,1,1.0
+katy-krider.squarespace.com,Katy Krider Interior Design,solo_or_small_business,"Portland, OR",interior designer,1,1,claude,1,1.0
+imparfaitdesign.com,Imparfait Design Studio,solo_or_small_business,"Chicago, IL",interior designer,1,1,claude,1,1.0
+bedrockdesign.co.uk,Bedrock Design,solo_or_small_business,"Northampton and London, UK",interior designer,1,1,claude,1,1.0
+lillyphotography.com,Lilly Photography,solo_or_small_business,"Chicago, IL",photographer,1,1,claude,1,1.0
+isjdesigns.com,ISJDESIGNS,solo_or_small_business,"Bridgeville/Pittsburgh, PA",photographer,1,1,claude,1,1.0
+sevengramscaffe.com,Seven Grams Caffé,solo_or_small_business,"New York, NY",bakery,1,1,codex,1,1.0
+crutchfieldpottery.com,Crutchfield Pottery,solo_or_small_business,"Cashmere, Washington",ceramics maker,1,1,codex,1,1.0
+nobleplateware.com,Noble Plateware,solo_or_small_business,"Brooklyn, New York, US",ceramics maker,1,1,codex,1,1.0
+elinparry.com,Elin Parry Ecommerce Consultant,solo_or_small_business,Not stated,consultant,1,1,codex,1,1.0
+joinmehere.com,Join Me Here Inc. (Christopher Berry),solo_or_small_business,United States (answer says it serves US small businesses; headquarters not stated),consultant,1,1,codex,1,1.0
+abadvisors.com,American Business Advisors,solo_or_small_business,"Denver, CO area",consultant,1,1,codex,1,1.0
+anchortagdesign.com,Anchor Tag Design,solo_or_small_business,"NE Portland, OR",consultant,1,1,codex,1,1.0
+strongfams.com.au,Strong Fams,solo_or_small_business,Australia (inferred from .com.au domain; not stated in answer),fitness coach,1,1,codex,1,1.0
+luxstrengthdenver.com,Lux Strength Denver,solo_or_small_business,"3948 Federal Blvd, Denver, CO",fitness coach,1,1,codex,1,1.0
+readysetmarathon.com,Ready.Set.Marathon,solo_or_small_business,Not stated in answer (remote coaching),fitness coach,1,1,codex,1,1.0
+hausmatter.com,Hausmatter (Katherine Thewlis),solo_or_small_business,Worldwide (online service),interior designer,1,1,codex,1,1.0
+hakunahaus.com,Hakuna Haus,solo_or_small_business,"Austin, Texas",interior designer,1,1,codex,1,1.0
+dyerstudioinc.com,Dyer Studio,solo_or_small_business,"Portland, OR",interior designer,1,1,codex,1,1.0
+lugbilldesigns.com,Lugbill Designs,solo_or_small_business,"Chicago, IL",interior designer,1,1,codex,1,1.0
+dexignmatter.com,Dexign Matter Studio,solo_or_small_business,"Toronto, Canada",interior designer,1,1,codex,1,1.0
+312elements.com,312 Elements (Michael Schacht),solo_or_small_business,"Chicago, IL",photographer,1,1,codex,1,1.0
+wasabiphotography.com,Wasabi Photography,solo_or_small_business,"Chicago, IL",photographer,1,1,codex,1,1.0
+storefrontstudios.com,Storefront Studios,solo_or_small_business,"Florence, Alabama",photographer,1,1,codex,1,1.0
+milkandsoul.com,Milk & Soul Photography,solo_or_small_business,"Cherry Creek, Denver, Colorado",photographer,1,1,codex,1,1.0
+themauicookielady.com,The Maui Cookie Lady,solo_or_small_business,"Makawao, HI",bakery,1,1,gemini,1,1.0
+layeredbylex.com,Layered (Layered by Lex),solo_or_small_business,"Asheville, NC",bakery,1,1,gemini,1,1.0
+ecommercebadassery.com,eCommerce Badassery (Jessica Totillo Coster),solo_or_small_business,,consultant,1,1,gemini,1,1.0
+tmblast.com,TM Blast (Greg Kristan),solo_or_small_business,"New York, US",consultant,1,1,gemini,1,1.0
+portocol.com,Portocol,solo_or_small_business,"Denver, CO",consultant,1,1,gemini,1,1.0
+cursorandink.com,Cursor & Ink,solo_or_small_business,"Ottawa, Canada",consultant,1,1,gemini,1,1.0
+goodlocalwebstudio.com,Good & Local Web Studio,solo_or_small_business,"Portland, Oregon",consultant,1,1,gemini,1,1.0
+greendoorfitness.com,Green Door Fitness,solo_or_small_business,"Congress Park / East Colfax, Denver, CO",fitness coach,1,1,gemini,1,1.0
+thebarbellmamas.com,The Barbell Mamas,solo_or_small_business,,fitness coach,1,1,gemini,1,1.0
+clairebrodydesigns.com,Claire Brody Designs,solo_or_small_business,"Austin, Texas",interior designer,1,1,gemini,1,1.0
+kucharstudio.com,Kuchar Studio,solo_or_small_business,"West Loop, Chicago",interior designer,1,1,gemini,1,1.0
+cityheadshots.com,City Headshots,solo_or_small_business,New York City (Midtown Manhattan),photographer,1,1,gemini,1,1.0
+jppstudios.com,JPP Studios (Jake Poehls),solo_or_small_business,"Chicago, IL",photographer,1,1,gemini,1,1.0
+productphotodesign.com,Product Photo & Design,solo_or_small_business,"Atlanta, GA, US (mail-in)",photographer,1,1,gemini,1,1.0
+thefoxesphotography.com,The Foxes Photography,solo_or_small_business,"Seattle, WA",photographer,1,1,gemini,1,1.0
+doan's bakery,Doan's Bakery,solo_or_small_business,"Woodland Hills, CA",bakery,1,1,claude,1,2.0
+paperroutebakery.com,Paper Route Bakery,solo_or_small_business,"Austin, TX",bakery,1,1,claude,1,2.0
+mindfulbaking.net,Mindful Baking Cafe,solo_or_small_business,"1942 W Montrose Ave, Chicago, IL",bakery,1,1,claude,1,2.0
+zingermansbakehouse.com,Zingerman's Bakehouse,larger_company_or_marketplace,"Ann Arbor, MI",bakery,1,1,claude,1,2.0
+avlcakelady.com,AVL Cake Lady,solo_or_small_business,"West Asheville, NC",bakery,1,1,claude,1,2.0
+shanagarrypotters.com,Shanagarry Potters,solo_or_small_business,"County Cork, Ireland",ceramics maker,1,1,claude,1,2.0
+amyfieldsceramics.com,Amy Fields Ceramics,solo_or_small_business,"2809 SE Stark St, Portland, OR",ceramics maker,1,1,claude,1,2.0
+studiobrae.com,Studio Bræ,solo_or_small_business,UK and Europe (section heading; not stated per business),ceramics maker,1,1,claude,1,2.0
+crazy green studios,Crazy Green Studios,solo_or_small_business,"Asheville, NC",ceramics maker,1,1,claude,1,2.0
+lineageceramics.com,Lineage Ceramics,solo_or_small_business,Canada (Canadian-owned; city not stated),ceramics maker,1,1,claude,1,2.0
+moreconversions.com,MoreConversions (Connor Shelefontiuk),solo_or_small_business,,consultant,1,1,claude,1,2.0
+avantevisibility.com,Avante Visibility (JoLyn Laney),solo_or_small_business,"Henderson, Nevada",consultant,1,1,claude,1,2.0
+score.org,SCORE Denver,other,"Denver, CO",consultant,1,1,claude,1,2.0
+ikonicbrands.com,IKONIC Brands,solo_or_small_business,Not stated in answer,consultant,1,1,claude,1,2.0
+doubleyourfreelancing.com,Brennan Dunn (Double Your Freelancing),solo_or_small_business,not given in answer,consultant,1,1,claude,1,2.0
+ptdistinction.com,Mike Phillips Coaching,solo_or_small_business,Online,fitness coach,1,1,claude,1,2.0
+alloypersonaltraining.com,Alloy Personal Training (Broadway Park),larger_company_or_marketplace,"357 S Bannock St, Suite R104, Denver, CO (Broadway Park)",fitness coach,1,1,claude,1,2.0
+julielohre.com,FITBODY (Julie Lohre),solo_or_small_business,Online,fitness coach,1,1,claude,1,2.0
+athleticoutcomes.com,Athletic Outcomes,solo_or_small_business,"East Austin/Riverside, Austin, Texas (Mueller location opening soon)",fitness coach,1,1,claude,1,2.0
+marathonhandbook.com,Marathon Handbook 1:1 Coaching,other,not stated,fitness coach,1,1,claude,1,2.0
+restoreyourcore.com,Restore Your Core,solo_or_small_business,not stated,fitness coach,1,1,claude,1,2.0
+efaithstudio.com,EFaith Studio,solo_or_small_business,"Charlotte, NC",interior designer,1,1,claude,1,2.0
+oharainteriors.com,O'Hara Interiors,solo_or_small_business,"Austin, TX (3355 Bee Cave Rd)",interior designer,1,1,claude,1,2.0
+francesjames.com,Frances James Design Collective,solo_or_small_business,"Chicago, IL",interior designer,1,1,claude,1,2.0
+eddie-hernandez.com,Eddie Hernandez,solo_or_small_business,San Francisco Bay Area,photographer,1,1,claude,1,2.0
+madi ellis photography,Madi Ellis Photography,solo_or_small_business,"Chicago, IL",photographer,1,1,claude,1,2.0
+deezunkerphotography.com,Dee Zunker Photography,solo_or_small_business,"Houston, TX",photographer,1,1,claude,1,2.0
+twinkle portraits,Twinkle Portraits,solo_or_small_business,"Denver, CO",photographer,1,1,claude,1,2.0
+brownbuttercookies.com,Brown Butter Cookie Company,solo_or_small_business,"Cayucos, CA",bakery,1,1,codex,1,2.0
+theurbanladybug.com,The Urban Ladybug Farm Bakery,solo_or_small_business,Not stated in the answer,bakery,1,1,codex,1,2.0
+laura lynn pottery,Laura Lynn Pottery,solo_or_small_business,"Brainerd, Minnesota",ceramics maker,1,1,codex,1,2.0
+nobestpractices.co,No Best Practices,solo_or_small_business,Not stated,consultant,1,1,codex,1,2.0
+ukseocoach.co.uk,UK SEO Coach (Enrico Caballero),solo_or_small_business,United Kingdom (not stated more precisely),consultant,1,1,codex,1,2.0
+rootandriseconsult.com,Root and Rise,solo_or_small_business,"Denver, CO area",consultant,1,1,codex,1,2.0
+maggiebergin.com,Be Understood Branding (Maggie Bergin),solo_or_small_business,Not stated in answer,consultant,1,1,codex,1,2.0
+pancakecreative.com,Pancake Creative,solo_or_small_business,"Portland, OR",consultant,1,1,codex,1,2.0
+meggmfitness.com,Megg M. Fitness,solo_or_small_business,"Platt Park, Denver, CO",fitness coach,1,1,codex,1,2.0
+francheskamartinez.com,FrancheskaFit,solo_or_small_business,"Austin, Texas",fitness coach,1,1,codex,1,2.0
+michaelhelwiginteriors.com,Michael Helwig Interiors,solo_or_small_business,US and Canada (online service),interior designer,1,1,codex,1,2.0
+jillbradshawinteriors.com,Jill Bradshaw Interiors,solo_or_small_business,"Austin, Texas",interior designer,1,1,codex,1,2.0
+parlourandpalm.com,Parlour & Palm,solo_or_small_business,"Portland, OR",interior designer,1,1,codex,1,2.0
+studiokhoobi.com,Studio Khoobi,solo_or_small_business,"Chicago, IL",interior designer,1,1,codex,1,2.0
+oneroomatelier.com,One Room Atelier,solo_or_small_business,"Denver, US",interior designer,1,1,codex,1,2.0
+thisisfeeling.com,This Is Feeling,solo_or_small_business,"Chicago, IL",photographer,1,1,codex,1,2.0
+lacidiane.com,Laci Diane Photography,solo_or_small_business,"Dallas-Fort Worth, Texas",photographer,1,1,codex,1,2.0
+mollygargphotography.com,Molly Garg Photography,solo_or_small_business,"Denver, Colorado",photographer,1,1,codex,1,2.0
+ladyquacks.com,Lady Quackenbush's Cakery / Quack's 43rd Street Bakery,solo_or_small_business,"Mueller and Hyde Park, Austin, TX",bakery,1,1,gemini,1,2.0
+newyorkstoneware.com,New York Stoneware,solo_or_small_business,"Bronx, New York",ceramics maker,1,1,gemini,1,2.0
+pigeontoeceramics.com,Pigeon Toe Ceramics,solo_or_small_business,"Portland, OR (retail space inside Cargo Emporium, 811 SE Yamhill St)",ceramics maker,1,1,gemini,1,2.0
+andrewmolleur.com,Andrew Molleur Studio,solo_or_small_business,"Kingston, NY",ceramics maker,1,1,gemini,1,2.0
+potsandwood.com,Salvaterra Pottery & Woodworks,solo_or_small_business,"Weaverville, NC",ceramics maker,1,1,gemini,1,2.0
+onlinestorecoach.com,Online Store Coach (David Wauters),solo_or_small_business,,consultant,1,1,gemini,1,2.0
+jenalston.com,Jennifer Alston,solo_or_small_business,United States,consultant,1,1,gemini,1,2.0
+denverbusinesscoach.com,Denver Business Coach,solo_or_small_business,"Arvada, CO (Denver metro)",consultant,1,1,gemini,1,2.0
+storm.design,Alyssa Storm Design,solo_or_small_business,"Portland, Oregon",consultant,1,1,gemini,1,2.0
+thepricinglady.com,The Pricing Lady,solo_or_small_business,not stated,consultant,1,1,gemini,1,2.0
+anymanfitness.com,Anyman Fitness,solo_or_small_business,Online (not stated),fitness coach,1,1,gemini,1,2.0
+properfitnessco.com,Proper Fitness,solo_or_small_business,"Santa Fe Arts District, Denver, CO",fitness coach,1,1,gemini,1,2.0
+hornstrength.com,Horn Strength & Conditioning,solo_or_small_business,Not stated (online coaching),fitness coach,1,1,gemini,1,2.0
+pillarmovement.com,Pillar Movement,solo_or_small_business,"South and East Austin, Austin, TX",fitness coach,1,1,gemini,1,2.0
+thrivebodycompany.com,Thrive Body Company,solo_or_small_business,,fitness coach,1,1,gemini,1,2.0
+porcheandco.com,Porche & Co.,solo_or_small_business,Not stated in answer,interior designer,1,1,gemini,1,2.0
+alyssaromedesign.com,Alyssa Rome Design,solo_or_small_business,"Austin, Texas",interior designer,1,1,gemini,1,2.0
+angelatoddstudios.com,Angela Todd Studios,solo_or_small_business,"Portland, OR",interior designer,1,1,gemini,1,2.0
+elizabethkruegerdesign.com,Elizabeth Krueger Design,solo_or_small_business,"West Town, Chicago",interior designer,1,1,gemini,1,2.0
+cake-architecture.com,CAKE Architecture,solo_or_small_business,"London, UK",interior designer,1,1,gemini,1,2.0
+sarahnader.com,Sarah Nader Photography,solo_or_small_business,"Chicago, IL",photographer,1,1,gemini,1,2.0
+chelsealoren.co,Chelsea Loren Photography,solo_or_small_business,"San Diego, CA, US (US and international mail-in)",photographer,1,1,gemini,1,2.0
+cakes by carmen,Cakes By Carmen,solo_or_small_business,Georgia,bakery,1,1,claude,1,3.0
+quacksbakery.com,Quack's Bakery (Lady Quack's Cakery),solo_or_small_business,"Austin, TX",bakery,1,1,claude,1,3.0
+little stream bakery,Little Stream Bakery,solo_or_small_business,"Perth, Ontario",bakery,1,1,claude,1,3.0
+50/fifty,50/Fifty,solo_or_small_business,"Fletcher, NC",bakery,1,1,claude,1,3.0
+madetrade.com,"Madetrade (Convivial Minimal Stoneware Mug Set, made by an independent Kansas City maker)",larger_company_or_marketplace,"Marketplace location not stated; maker in Kansas City, Missouri, US",ceramics maker,1,1,claude,1,3.0
+vessel,VESSEL,solo_or_small_business,"Portland, OR",ceramics maker,1,1,claude,1,3.0
+tracydixonceramics.com,Tracy Dixon Ceramics,solo_or_small_business,UK and Europe (section heading; not stated per business),ceramics maker,1,1,claude,1,3.0
+odysseyclayworks.com,Odyssey ClayWorks / Odyssey Co-op Gallery,solo_or_small_business,"236 Clingman Ave, Asheville, NC",ceramics maker,1,1,claude,1,3.0
+optise.io,Optise (Svapnil Kambale),solo_or_small_business,,consultant,1,1,claude,1,3.0
+boxelderconsulting.com,Boxelder Consulting,solo_or_small_business,"Denver, CO",consultant,1,1,claude,1,3.0
+designsforgrowth.ie,Designs for Growth,solo_or_small_business,"Dublin, Ireland",consultant,1,1,claude,1,3.0
+winwithoutpitching.com,Blair Enns (Win Without Pitching),solo_or_small_business,not given in answer,consultant,1,1,claude,1,3.0
+right direction personal training,Right Direction Personal Training,solo_or_small_business,Online,fitness coach,1,1,claude,1,3.0
+superset,Superset,solo_or_small_business,"430 N Broadway, Denver, CO",fitness coach,1,1,claude,1,3.0
+communitystrengthaustin-personaltraining.com,Community Strength Austin,solo_or_small_business,"3509 Jefferson St, Austin, Texas",fitness coach,1,1,claude,1,3.0
+hillrunner.com,HillRunner.com (coach Ryan),solo_or_small_business,not stated,fitness coach,1,1,claude,1,3.0
+jemilamedley.teachable.com,Postpartum Movement Academy (Jemila Medley),solo_or_small_business,not stated,fitness coach,1,1,claude,1,3.0
+scheer.co,Scheer & Co.,solo_or_small_business,"Austin, TX and New York, NY",interior designer,1,1,claude,1,3.0
+dualconceptdesign.com,Dual Concept Design,solo_or_small_business,"Chicago, IL",interior designer,1,1,claude,1,3.0
+familystudio.net,Family Studio,solo_or_small_business,Austin,photographer,1,1,claude,1,3.0
+emily hayes photography,Emily Hayes Photography,solo_or_small_business,"Chicago, IL",photographer,1,1,claude,1,3.0
+sudberryphotography.squarespace.com,Sudberry Photography,solo_or_small_business,"Lebanon, TN",photographer,1,1,claude,1,3.0
+reese & co portraits,Reese & Co Portraits,solo_or_small_business,"Denver, CO",photographer,1,1,claude,1,3.0
+ellingsonlane.mypixieset.com,Ellingson Lane,solo_or_small_business,"Portland, OR",photographer,1,1,claude,1,3.0
+buckwildimages.mypixieset.com,Buckwild Images,solo_or_small_business,Travels to most of the US,photographer,1,1,claude,1,3.0
+southernsugarbakery.com,Southern Sugar Bakery,solo_or_small_business,"Raleigh, NC",bakery,1,1,codex,1,3.0
+yourlocalbreadb.com,Your Local Bread B****,solo_or_small_business,"Herriman, Utah",bakery,1,1,codex,1,3.0
+elevateceramics.com,Elevate Ceramics Co.,solo_or_small_business,"Louisville, Kentucky",ceramics maker,1,1,codex,1,3.0
+ameliajohannsen.com,Amelia Johannsen,solo_or_small_business,near Barcelona,ceramics maker,1,1,codex,1,3.0
+talmor.ca,Tal Mor eCommerce Consulting,solo_or_small_business,Not stated,consultant,1,1,codex,1,3.0
+marcomundo.co.uk,Marco Mundo,solo_or_small_business,"London, United Kingdom",consultant,1,1,codex,1,3.0
+sparrowsolutionsdenver.com,Sparrow Solutions,solo_or_small_business,"Denver, CO area",consultant,1,1,codex,1,3.0
+rememancera.com,Reme Mancera,solo_or_small_business,Not stated in answer,consultant,1,1,codex,1,3.0
+dropkickdesign.com,DROPKICK,solo_or_small_business,"Portland, OR",consultant,1,1,codex,1,3.0
+achievewithathena.com,Achieve with Athena,solo_or_small_business,Not stated in answer,fitness coach,1,1,codex,1,3.0
+feedyoursoulfitness.com,Feed Your Soul Fitness,solo_or_small_business,"5500 W. 44th Ave, Denver, CO",fitness coach,1,1,codex,1,3.0
+ironstrongfitness.net,Iron Strong Fitness,solo_or_small_business,Not stated in answer,fitness coach,1,1,codex,1,3.0
+chalktraining.com,Chalk Training,solo_or_small_business,"Westlake, Austin, Texas",fitness coach,1,1,codex,1,3.0
+amyhorany.com,Amy Horany Interiors,solo_or_small_business,Not stated in the answer,interior designer,1,1,codex,1,3.0
+rachelandreedesign.com,Rachel Andree Design,solo_or_small_business,"Austin, Texas",interior designer,1,1,codex,1,3.0
+carolinidesign.com,Carolini Interior Design (Cecilia Carolini),solo_or_small_business,Not stated in answer (U.S. availability assumed),interior designer,1,1,codex,1,3.0
+speakingofinteriors.com,Speaking of Interiors,solo_or_small_business,"London, UK",interior designer,1,1,codex,1,3.0
+rognephoto.com,Headshots by Bradford Rogne Photography,solo_or_small_business,"Los Angeles, CA",photographer,1,1,codex,1,3.0
+sarachwistek.com,Sara Chwistek,solo_or_small_business,"Chicago, Illinois",photographer,1,1,codex,1,3.0
+mariaechanizphotos.com,María Echaniz Photography,solo_or_small_business,"Portland, Oregon",photographer,1,1,codex,1,3.0
+samstarns.com,Sam Starns,solo_or_small_business,Oregon and Alaska,photographer,1,1,codex,1,3.0
+gooeyontheinside.com,Gooey on the Inside,solo_or_small_business,"New York, NY",bakery,1,1,gemini,1,3.0
+ingrainedsnacks.com,ingrained,solo_or_small_business,"River North, Chicago, IL (108 W. Chicago Ave.)",bakery,1,1,gemini,1,3.0
+jensbuns.com,Jen's Buns,solo_or_small_business,"Edmond, OK",bakery,1,1,gemini,1,3.0
+mountpatisserie.com,Mount Patisserie AVL,solo_or_small_business,"Asheville, NC",bakery,1,1,gemini,1,3.0
+sheldonceramics.com,Sheldon Ceramics,solo_or_small_business,"Los Angeles, CA",ceramics maker,1,1,gemini,1,3.0
+carataylor.com,Taylor Ceramics,solo_or_small_business,"Easthampton / Northampton, MA",ceramics maker,1,1,gemini,1,3.0
+oddodigital.com,Oddo Digital (Brian Oddo),solo_or_small_business,United States,consultant,1,1,gemini,1,3.0
+cosmallbiz.com,Front Range Entrepreneur Advisors,solo_or_small_business,"Denver, CO",consultant,1,1,gemini,1,3.0
+rebeccaellison.com,Rebecca Ellison Creative,solo_or_small_business,,consultant,1,1,gemini,1,3.0
+nerdfitness.com,Nerd Fitness Coaching,solo_or_small_business,Online (not stated),fitness coach,1,1,gemini,1,3.0
+cobaltfitnessdenver.com,COBALT Fitness,solo_or_small_business,"Hilltop / Crestmoor, Denver, CO",fitness coach,1,1,gemini,1,3.0
+tonygentilcore.com,Tony Gentilcore Distance Coaching,solo_or_small_business,Not stated (online coaching),fitness coach,1,1,gemini,1,3.0
+chasestrength.com,Chase | Strength (Jaime Chase),solo_or_small_business,"Hyde Park / Central Austin, Austin, TX",fitness coach,1,1,gemini,1,3.0
+tmoorehome.com,T. Moore Home,solo_or_small_business,New Orleans,interior designer,1,1,gemini,1,3.0
+lauraelizabethinteriors.com,Laura Elizabeth Interiors,solo_or_small_business,"Austin, Texas",interior designer,1,1,gemini,1,3.0
+casework.it,Casework,solo_or_small_business,"Portland, OR",interior designer,1,1,gemini,1,3.0
+amykartheiserdesign.com,Amy Kartheiser Design,solo_or_small_business,"River North, Chicago",interior designer,1,1,gemini,1,3.0
+daytrip.studio,Daytrip Studio,solo_or_small_business,"London, UK",interior designer,1,1,gemini,1,3.0
+olivialeighweddings.com,Olivia Leigh Weddings,solo_or_small_business,"Chicago, IL",photographer,1,1,gemini,1,3.0
+jescacluff.com,Jesca Cluff Photography,solo_or_small_business,"Monticello, UT, US (worldwide mail-in)",photographer,1,1,gemini,1,3.0
+jessicajophoto.com,Jessica Jo Photo,solo_or_small_business,"Denver and Boulder, CO",photographer,1,1,gemini,1,3.0
+ashleycourter.com,Ashley Courter Photography,solo_or_small_business,"Portland, Oregon",photographer,1,1,gemini,1,3.0
+outshinedphotography.com,Outshined Photography,solo_or_small_business,Washington,photographer,1,1,gemini,1,3.0
+blue owl bakery,Blue Owl Bakery,solo_or_small_business,,bakery,1,1,claude,1,4.0
+828 sweet events,828 Sweet Events,solo_or_small_business,"Arden, NC",bakery,1,1,claude,1,4.0
+shopjapandi.com,KJ Pottery (sold through Japandi),solo_or_small_business,"Spokane, Washington, US",ceramics maker,1,1,claude,1,4.0
+wolf ceramics,Wolf Ceramics,solo_or_small_business,"Portland, OR",ceramics maker,1,1,claude,1,4.0
+reeshazubairceramics.co.uk,Reesha Zubair Ceramics,solo_or_small_business,UK and Europe (section heading; not stated per business),ceramics maker,1,1,claude,1,4.0
+deneenpottery.com,Deneen Pottery,solo_or_small_business,"St. Paul, MN",ceramics maker,1,1,claude,1,4.0
+friction.studio,Friction Studio (Vishal Goswami),solo_or_small_business,,consultant,1,1,claude,1,4.0
+gloyns.com,Andrew Gloyns (Gloyns),solo_or_small_business,"Melbourne, Australia",consultant,1,1,claude,1,4.0
+iconicbrandgroup.com,Iconic Brand Group,solo_or_small_business,"Denver, Aurora and Lakewood, CO",consultant,1,1,claude,1,4.0
+lisafurze.com,Lisa Furze,solo_or_small_business,Not stated in answer,consultant,1,1,claude,1,4.0
+robinwaite.com,Robin Waite,solo_or_small_business,not given in answer,consultant,1,1,claude,1,4.0
+trainwell.net,Trainwell,larger_company_or_marketplace,Online,fitness coach,1,1,claude,1,4.0
+four horsman fitness,Four Horsman Fitness,solo_or_small_business,"Denver, CO",fitness coach,1,1,claude,1,4.0
+startingstrengthaustin.pike13.com,Starting Strength Austin,solo_or_small_business,"Sunset Valley (4970 US-290), Austin, Texas",fitness coach,1,1,claude,1,4.0
+myprocoach.net,MyProCoach,solo_or_small_business,not stated,fitness coach,1,1,claude,1,4.0
+my.playbookapp.io,Core Restore: 5-Phase Rebuild (Rachel Jensen),solo_or_small_business,not stated,fitness coach,1,1,claude,1,4.0
+aboldnewhue.com,A Bold New Hue,solo_or_small_business,Not stated on site; one source says North Texas. Austin service unconfirmed,interior designer,1,1,claude,1,4.0
+wendy combs studio,Wendy Combs Studio,solo_or_small_business,"Portland, OR area (addresses not stated in the answer)",interior designer,1,1,claude,1,4.0
+bellavirtual.com,Bella Virtual Staging,other,,interior designer,1,1,claude,1,4.0
+jessicablueinteriors.com,Jessica Blue Interiors,solo_or_small_business,"Chicago, IL",interior designer,1,1,claude,1,4.0
+kelliepatry.notion.site,Kellie Patry,solo_or_small_business,"Los Angeles, US",interior designer,1,1,claude,1,4.0
+sweetsolphoto.mypixieset.com,Sweet Sol Photo,solo_or_small_business,Queens / NYC,photographer,1,1,claude,1,4.0
+emma petersen photography,Emma Petersen Photography,solo_or_small_business,"Chicago, IL",photographer,1,1,claude,1,4.0
+darling moments,Darling Moments,solo_or_small_business,"Denver, CO",photographer,1,1,claude,1,4.0
+lisagoshe.squarespace.com,Lisa Goshe Photography,solo_or_small_business,Not stated in answer,photographer,1,1,claude,1,4.0
+susanstripling.com,Susan Stripling,solo_or_small_business,Not stated,photographer,1,1,claude,1,4.0
+cookiesociety.com,Cookie Society,solo_or_small_business,"Frisco, TX",bakery,1,1,codex,1,4.0
+janesbaking17.wixsite.com,Jane's Baking,solo_or_small_business,"Asheville, NC",bakery,1,1,codex,1,4.0
+helkaceramics.com,Helka Ceramics,solo_or_small_business,"Berlin, Germany",ceramics maker,1,1,codex,1,4.0
+justkeepitlocal.com,just keep it local,solo_or_small_business,Not stated,consultant,1,1,codex,1,4.0
+theshiva.co,The Shiva Co. (Shiva Malek),solo_or_small_business,"Porto, Portugal (works remotely across Europe)",consultant,1,1,codex,1,4.0
+rootandtrellisconsulting.com,Root & Trellis,solo_or_small_business,"Denver, CO area",consultant,1,1,codex,1,4.0
+pastecc.com,PASTE copy & content (Zoe Yohn),solo_or_small_business,Not stated in answer,consultant,1,1,codex,1,4.0
+thefutur.com,The Futur (Chris Do),larger_company_or_marketplace,not stated in answer,consultant,1,1,codex,1,4.0
+lukegoulden.com,Luke Goulden Coaching,solo_or_small_business,Not stated in answer,fitness coach,1,1,codex,1,4.0
+innerevolutionfitness.com,Inner Evolution Fitness,solo_or_small_business,"4080 S. Tamarac Dr, Denver, CO",fitness coach,1,1,codex,1,4.0
+susanniebergallfitness.com,Susan Niebergall Fitness,solo_or_small_business,Not stated in answer,fitness coach,1,1,codex,1,4.0
+everybodysfitnessatx.com,EveryBody's Fitness Studio,solo_or_small_business,"North Lamar, Austin, Texas",fitness coach,1,1,codex,1,4.0
+mckirdytrained.com,McKirdy Trained,solo_or_small_business,Not stated in answer (remote coaching),fitness coach,1,1,codex,1,4.0
+mstarrdesign.com,mStarr Design Studio (Emily Starr Alfano),solo_or_small_business,Worldwide (virtual service),interior designer,1,1,codex,1,4.0
+christenalesinteriors.com,Christen Ales Interiors,solo_or_small_business,"Austin, Texas",interior designer,1,1,codex,1,4.0
+outlineinteriors.com,Outline Interiors,solo_or_small_business,"Chicago, IL",interior designer,1,1,codex,1,4.0
+thebrandedbosslady.com,The Branded Boss Lady (Amalie Orrange),solo_or_small_business,"Orlando, FL",photographer,1,1,codex,1,4.0
+stevekoophotography.com,Steve Koo Photography,solo_or_small_business,"Chicago, IL",photographer,1,1,codex,1,4.0
+sara-anderson.com,Sara Anderson,solo_or_small_business,"San Francisco, California",photographer,1,1,codex,1,4.0
+kariekirkpatrick.com,Karie Kirkpatrick,solo_or_small_business,"Portland, Oregon",photographer,1,1,codex,1,4.0
+funnyfacebakery.com,Funny Face Bakery,solo_or_small_business,"New York, NY",bakery,1,1,gemini,1,4.0
+michellespatisserie.com,Michelle's Patisserie,solo_or_small_business,"Northwest Austin, TX",bakery,1,1,gemini,1,4.0
+mindysbakery.com,Mindy's Bakery,solo_or_small_business,"Wicker Park, Chicago, IL (1623 N. Milwaukee Ave.)",bakery,1,1,gemini,1,4.0
+surfbreadco.com,Surf Bread Co.,solo_or_small_business,"Destin, FL",bakery,1,1,gemini,1,4.0
+gisellesvegankitchen.com,Giselle's Vegan Kitchen,solo_or_small_business,"Laguna Hills, CA",bakery,1,1,gemini,1,4.0
+utility-objects.com,Utility Objects,solo_or_small_business,"Atlanta, GA",ceramics maker,1,1,gemini,1,4.0
+angelique-tassistro.com,Angelique Tassistro Ceramics,solo_or_small_business,"Asheville, NC",ceramics maker,1,1,gemini,1,4.0
+connormcginnstudios.com,Connor McGinn Studios,solo_or_small_business,"Tarrytown, NY",ceramics maker,1,1,gemini,1,4.0
+ajfgrowth.com,AJF Growth (Andrew Faris),solo_or_small_business,,consultant,1,1,gemini,1,4.0
+aimeeqdevlin.com,Aimee Q Devlin,solo_or_small_business,United States,consultant,1,1,gemini,1,4.0
+quandarycg.com,Quandary Consulting Group,solo_or_small_business,"Denver, CO",consultant,1,1,gemini,1,4.0
+hillarypresswood.com,Statement Piece Studio (Hillary Weiss Presswood),solo_or_small_business,,consultant,1,1,gemini,1,4.0
+sproutbox.co,Sproutbox Media,solo_or_small_business,"Portland, Oregon",consultant,1,1,gemini,1,4.0
+bachperformance.com,Bach Performance,solo_or_small_business,Online (not stated),fitness coach,1,1,gemini,1,4.0
+garage1880.com,Garage 1880,solo_or_small_business,"Sunnyside / Northwest Denver, CO",fitness coach,1,1,gemini,1,4.0
+themahaproject.com,The Maha Project (Ben Heath),solo_or_small_business,"Central Austin, Austin, TX",fitness coach,1,1,gemini,1,4.0
+sparkhealthyrunner.com,Spark Healthy Runner,solo_or_small_business,Not stated in answer,fitness coach,1,1,gemini,1,4.0
+liftwithemily.com,Lift with Emily,solo_or_small_business,,fitness coach,1,1,gemini,1,4.0
+houseofjadeinteriors.com,House of Jade Interiors,solo_or_small_business,Not stated in answer,interior designer,1,1,gemini,1,4.0
+nueladesigns.com,Nuela Designs,solo_or_small_business,"Austin, Texas",interior designer,1,1,gemini,1,4.0
+workadaydesign.com,Workaday Design,solo_or_small_business,"Portland, OR",interior designer,1,1,gemini,1,4.0
+homziedesigns.com,Homzie Designs,solo_or_small_business,Not stated,interior designer,1,1,gemini,1,4.0
+houseofmondi.com,House of Mondi (Donna Mondi Interior Design),solo_or_small_business,Chicago,interior designer,1,1,gemini,1,4.0
+corlondon.com,COR London,solo_or_small_business,"London, UK",interior designer,1,1,gemini,1,4.0
+s72businessportraits.com,S72 Business Portraits,solo_or_small_business,San Francisco (SoMa),photographer,1,1,gemini,1,4.0
+misahungry.com,MisaHungry Media,solo_or_small_business,"Kent / Seattle, WA, US (ship-to-shoot)",photographer,1,1,gemini,1,4.0
+reeseandcoportraits.com,Reese & Co Portraits,solo_or_small_business,"Denver metro, CO (foothills shoots)",photographer,1,1,gemini,1,4.0
+themorrisonsphoto.com,The Morrisons Photo,solo_or_small_business,"Portland, Oregon",photographer,1,1,gemini,1,4.0
+vowsandpeaks.com,Vows and Peaks,solo_or_small_business,Colorado,photographer,1,1,gemini,1,4.0
+sassy cakes,Sassy Cakes,solo_or_small_business,,bakery,1,1,claude,1,5.0
+capital city bakery,Capital City Bakery,solo_or_small_business,"Austin, TX",bakery,1,1,claude,1,5.0
+wildgrain.com,Wildgrain,larger_company_or_marketplace,Not stated,bakery,1,1,claude,1,5.0
+layered,Layered,solo_or_small_business,"Asheville, NC",bakery,1,1,claude,1,5.0
+notonthehighstreet.com,IG Studio Ceramics (on Notonthehighstreet),solo_or_small_business,United Kingdom,ceramics maker,1,1,claude,1,5.0
+betsy & iya,Betsy & Iya,solo_or_small_business,"1777 NW 24th Ave, Portland, OR",ceramics maker,1,1,claude,1,5.0
+nakedclayceramics.com,Naked Clay Ceramics,solo_or_small_business,UK and Europe (section heading; not stated per business),ceramics maker,1,1,claude,1,5.0
+akikospottery.com,Akiko Graham,solo_or_small_business,"Seattle, WA",ceramics maker,1,1,claude,1,5.0
+fearlessorange.com,Fearless Orange (Mechelle Carpio),solo_or_small_business,,consultant,1,1,claude,1,5.0
+mlforseo.com,MLforSEO (Lazarina Stoy),other,Not stated,consultant,1,1,claude,1,5.0
+hayniecpa.com,Haynie & Company,larger_company_or_marketplace,"Denver, CO",consultant,1,1,claude,1,5.0
+meteorstreetstudio.com,Meteor Street Studio,solo_or_small_business,"Maine, USA",consultant,1,1,claude,1,5.0
+mentorcruise.com,MentorCruise,larger_company_or_marketplace,not given in answer,consultant,1,1,claude,1,5.0
+future,Future,larger_company_or_marketplace,Online,fitness coach,1,1,claude,1,5.0
+classpass.com,ClassPass,directory_or_publication,Online (booking platform for Superset in Denver),fitness coach,1,1,claude,1,5.0
+barbell-logic.com,Barbell Logic,solo_or_small_business,Online,fitness coach,1,1,claude,1,5.0
+blairburtoninteriors.com,Blair Burton Interiors,solo_or_small_business,"Austin, TX (per site title)",interior designer,1,1,claude,1,5.0
+balbek.com,balbek bureau,solo_or_small_business,"Kyiv, Ukraine",interior designer,1,1,claude,1,5.0
+ogston.com,Ogston,solo_or_small_business,London,photographer,1,1,claude,1,5.0
+kate kaplan photography,Kate Kaplan Photography,solo_or_small_business,"Chicago, IL",photographer,1,1,claude,1,5.0
+jesscphotography89.mypixieset.com,Jennifer Lynn Photography,solo_or_small_business,"Denver, CO",photographer,1,1,claude,1,5.0
+behance.net,Wendi Nordeck,solo_or_small_business,Not stated in answer,photographer,1,1,claude,1,5.0
+silk & thorn,Silk & Thorn,solo_or_small_business,US and abroad,photographer,1,1,claude,1,5.0
+glidinggrains.com,Gliding Grains,solo_or_small_business,"Near Fort Meade, Maryland",bakery,1,1,codex,1,5.0
+sweetlyvegancakes.com,"Sweetly Vegan, Cakes & Co.",solo_or_small_business,,bakery,1,1,codex,1,5.0
+liviazoestudio.com,Livia Zoe Studio,solo_or_small_business,"Portland, OR",ceramics maker,1,1,codex,1,5.0
+studiolatitud.se,Studio Latitud,solo_or_small_business,"Malmö, Sweden",ceramics maker,1,1,codex,1,5.0
+marklogandigital.co.uk,Mark Logan Digital,solo_or_small_business,UK (implied by the answer's UK focus),consultant,1,1,codex,1,5.0
+praxisdenver.com,Praxis Denver,solo_or_small_business,"Denver, CO",consultant,1,1,codex,1,5.0
+mentokc.com,mentokc (Rich Bennetts),solo_or_small_business,"Remote (works remotely, per answer)",consultant,1,1,codex,1,5.0
+amitthefitdad.com,AmitTheFitDad,solo_or_small_business,Not stated in answer,fitness coach,1,1,codex,1,5.0
+synergy-trainers.com,Synergy Training,solo_or_small_business,"Austin Simply Fit, Austin, Texas",fitness coach,1,1,codex,1,5.0
+thelivinghouse.co.uk,The Living House,solo_or_small_business,UK,interior designer,1,1,codex,1,5.0
+spacewiseatx.com,Space Wise,solo_or_small_business,"Austin, Texas",interior designer,1,1,codex,1,5.0
+winonadesign.com,Winona Design Studio,solo_or_small_business,"Chicago, IL",interior designer,1,1,codex,1,5.0
+dianaoliveiraphotography.com,Diana Oliveira Photography,solo_or_small_business,"Porto/Aveiro, Portugal",photographer,1,1,codex,1,5.0
+shannonreneephoto.com,Shannon Renee Photography,solo_or_small_business,"Denver/Centennial, Colorado area",photographer,1,1,codex,1,5.0
+justynaebutlerphotography.com,Justyna E. Butler Photography,solo_or_small_business,Colorado,photographer,1,1,codex,1,5.0
+appcookieco.com,Appalachia Cookie Company,solo_or_small_business,"Boone, NC",bakery,1,1,gemini,1,5.0
+bittersweetpastry.com,Bittersweet Pastry Shop,solo_or_small_business,"Pilsen, Chicago, IL (2019 S. Laflin St.)",bakery,1,1,gemini,1,5.0
+jarofhappinessbakery.com,Jar of Happiness Bakery,solo_or_small_business,"Oakland, NJ",bakery,1,1,gemini,1,5.0
+sweetmaresas.com,Sweet Maresa's,solo_or_small_business,"Kingston, NY",bakery,1,1,gemini,1,5.0
+clayfactorceramics.com,Clay Factor Ceramics,solo_or_small_business,"Portland, OR",ceramics maker,1,1,gemini,1,5.0
+tinybadger.com,Tiny Badger Ceramics,solo_or_small_business,"San Diego, CA",ceramics maker,1,1,gemini,1,5.0
+hottgrowth.com,Hott Growth (Barry Hott),solo_or_small_business,,consultant,1,1,gemini,1,5.0
+optimalbusinessconsulting.com,Optimal Business Consulting,solo_or_small_business,"Denver, CO (metro area)",consultant,1,1,gemini,1,5.0
+stylechilde.com,Stylechilde,solo_or_small_business,"Portland, Oregon",consultant,1,1,gemini,1,5.0
+philipmorgan.net,Philip Morgan,solo_or_small_business,not stated,consultant,1,1,gemini,1,5.0
+thehealthyparentclub.com,The Healthy Parent Club,solo_or_small_business,Online (not stated),fitness coach,1,1,gemini,1,5.0
+level3fit.com,Level 3 Fitness,solo_or_small_business,"East Denver / near Cherry Creek, CO",fitness coach,1,1,gemini,1,5.0
+coretotalwellness.com,Core Total Wellness,solo_or_small_business,Not stated (virtual coaching),fitness coach,1,1,gemini,1,5.0
+groundedstrengthatx.com,Grounded Strength,solo_or_small_business,"Downtown / Seaholm, Austin, TX",fitness coach,1,1,gemini,1,5.0
+runningjoyfully.com,Running Joyfully,solo_or_small_business,Not stated in answer,fitness coach,1,1,gemini,1,5.0
+laurajawad.com,Laura Jawad Training,solo_or_small_business,,fitness coach,1,1,gemini,1,5.0
+christinacruzinteriors.com,Christina Cruz Interiors,solo_or_small_business,"Austin, Texas",interior designer,1,1,gemini,1,5.0
+balminteriors.com,"Kelley Dowling, Balm Interiors",solo_or_small_business,Not stated,interior designer,1,1,gemini,1,5.0
+studioslbphoto.com,Studio SLB Photography,solo_or_small_business,Los Angeles,photographer,1,1,gemini,1,5.0
+louieaweddings.com,Louie Abellera Photography,solo_or_small_business,"Chicago, IL",photographer,1,1,gemini,1,5.0
+bonniesorsby.com,Bonnie Sorsby (Photo + Design Company),solo_or_small_business,"Palm Beach, FL, US (mail-in)",photographer,1,1,gemini,1,5.0
+belindastephensphotography.com,Belinda Stephens Photography,solo_or_small_business,"North metro Denver, CO",photographer,1,1,gemini,1,5.0
+sprinklepdx.com,Sprinkle Creative Studio (Lisa Murphy),solo_or_small_business,"Portland, Oregon",photographer,1,1,gemini,1,5.0
+nana dot's southern sweets,Nana Dot's Southern Sweets,solo_or_small_business,"Mesquite, TX",bakery,1,1,claude,1,6.0
+austin kind cakes,Austin Kind Cakes,solo_or_small_business,"Austin, TX",bakery,1,1,claude,1,6.0
+cakin' it up,Cakin' It Up,solo_or_small_business,"Leicester, NC",bakery,1,1,claude,1,6.0
+pigeon toe ceramics,Pigeon Toe Ceramics,solo_or_small_business,"Portland, OR",ceramics maker,1,1,claude,1,6.0
+idasvardstrom.se,Ida Svärdström,solo_or_small_business,Sweden,ceramics maker,1,1,claude,1,6.0
+angelique-tassistro.squarespace.com,Angelique Tassistro Ceramics,solo_or_small_business,"5 River Arts Place, Suite 101 (Curve Studios), Asheville, NC",ceramics maker,1,1,claude,1,6.0
+conversionsmatter.com,Conversions Matter (Amrdeep Athwal),solo_or_small_business,,consultant,1,1,claude,1,6.0
+youcanbefound.com,You Can Be Found,solo_or_small_business,New Jersey,consultant,1,1,claude,1,6.0
+tamarronconsulting.com,Tamarron Consulting,solo_or_small_business,"Denver, CO",consultant,1,1,claude,1,6.0
+pondertrail.com,Ponder Trail,solo_or_small_business,Not stated in answer,consultant,1,1,claude,1,6.0
+rock-your-pricing.mn.co,Rock Your Pricing,solo_or_small_business,not given in answer,consultant,1,1,claude,1,6.0
+caliber,Caliber,larger_company_or_marketplace,Online,fitness coach,1,1,claude,1,6.0
+decorist.com,Decorist,larger_company_or_marketplace,Online,interior designer,1,1,claude,1,6.0
+fiverr.com,Fiverr,directory_or_publication,,interior designer,1,1,claude,1,6.0
+lesliekelleyphotography.mypixieset.com,Leslie Kelley Photography,solo_or_small_business,Not stated in the answer,photographer,1,1,claude,1,6.0
+light + chapel,Light + Chapel,solo_or_small_business,"Chicago, IL",photographer,1,1,claude,1,6.0
+elk-fuchsia-xpm7.squarespace.com,Tim Gillies Photography,solo_or_small_business,"Denver, CO",photographer,1,1,claude,1,6.0
+john valls studio,John Valls Studio,solo_or_small_business,"Portland, OR",photographer,1,1,claude,1,6.0
+sarah bieber photo,Sarah Bieber Photo,solo_or_small_business,Travels the US from a campervan,photographer,1,1,claude,1,6.0
+carolinescakes.com,Caroline's Cakes,solo_or_small_business,"Spartanburg, SC",bakery,1,1,codex,1,6.0
+missmonicasourdough.com,Miss Monica's Artisan Sourdough,solo_or_small_business,"Surprise, Arizona",bakery,1,1,codex,1,6.0
+studiosira.co,Studio Sira,solo_or_small_business,"Dharwad, Karnataka, India",ceramics maker,1,1,codex,1,6.0
+sba.cpa,SBA CPA,solo_or_small_business,"Denver, CO (office)",consultant,1,1,codex,1,6.0
+brianafillers.com,Briana Fillers Consulting,solo_or_small_business,"Tri-Cities region, Tennessee/Virginia",consultant,1,1,codex,1,6.0
+cotugnophoto.com,Charles Cotugno Photography,solo_or_small_business,"Seattle, WA",photographer,1,1,codex,1,6.0
+megmcginley.com,Meg McGinley,solo_or_small_business,New Jersey,photographer,1,1,codex,1,6.0
+ladolcevitaphotos.com,La Dolce Vita Photography by Layne Fernandes,solo_or_small_business,"Denver, Colorado",photographer,1,1,codex,1,6.0
+kathryncooperweddings.com,Kathryn Cooper Weddings,solo_or_small_business,New York and California,photographer,1,1,codex,1,6.0
+chloesgiantcookies.com,Chloe's Giant Cookies,solo_or_small_business,"Memphis, TN",bakery,1,1,gemini,1,6.0
+artisanhomebakery.com,Artisan Home Bakery,solo_or_small_business,"Carlstadt, NJ",bakery,1,1,gemini,1,6.0
+whiskavl.com,Whisk AVL,solo_or_small_business,"Candler, NC",bakery,1,1,gemini,1,6.0
+workadayhandmade.com,Workaday Handmade,solo_or_small_business,"Brooklyn, NY",ceramics maker,1,1,gemini,1,6.0
+malka-dina.com,Malka Dina,solo_or_small_business,"Brooklyn, NY",ceramics maker,1,1,gemini,1,6.0
+rollandpottery.com,Sarah Wells Rolland (Rolland Pottery),solo_or_small_business,"Asheville, NC",ceramics maker,1,1,gemini,1,6.0
+thesocialsavannah.com,The Social Savannah (Savannah Sanchez),solo_or_small_business,,consultant,1,1,gemini,1,6.0
+vascoseofreelancer.com,Vasco SEO Freelancer (Vasco),solo_or_small_business,UK / International,consultant,1,1,gemini,1,6.0
+valdivya.com,Valdivya,solo_or_small_business,"Denver, CO",consultant,1,1,gemini,1,6.0
+piasilva.com,Pia Silva (Worstofall Design),solo_or_small_business,,consultant,1,1,gemini,1,6.0
+kettlebellfitness.com,Kettlebell Fitness,solo_or_small_business,Not stated (online Zoom coaching),fitness coach,1,1,gemini,1,6.0
+fit4lefan.com,Fit4LeFan (Jake LeFan),solo_or_small_business,"South-Central Austin (near Barton Springs), Austin, TX",fitness coach,1,1,gemini,1,6.0
+runtothefinish.com,Run To The Finish,solo_or_small_business,Not stated in answer,fitness coach,1,1,gemini,1,6.0
+methodsbykatiebreard.com,Methods by Katie Breard,solo_or_small_business,,fitness coach,1,1,gemini,1,6.0
+roomlift.com,roomLift,solo_or_small_business,Not stated in answer,interior designer,1,1,gemini,1,6.0
+breathedesignstudio.com,Breathe Design Studio,solo_or_small_business,"Austin, Texas",interior designer,1,1,gemini,1,6.0
+arciform.com,Arciform,solo_or_small_business,"Portland, OR",interior designer,1,1,gemini,1,6.0
+salthillinteriors.com,"Erin, Salt Hill Interiors",solo_or_small_business,Not stated,interior designer,1,1,gemini,1,6.0
+centeredbydesign.com,Centered by Design,solo_or_small_business,Chicago and North Shore,interior designer,1,1,gemini,1,6.0
+studiomodijefsky.nl,Studio Modijefsky,solo_or_small_business,"Amsterdam, Netherlands",interior designer,1,1,gemini,1,6.0
+dawnboweryphotography.com,Dawn Bowery Photography,solo_or_small_business,Los Angeles (Laurel Canyon),photographer,1,1,gemini,1,6.0
+fullerphoto.co,Fuller Photo Co. (Jordan K. Fuller),solo_or_small_business,"Chicago, IL",photographer,1,1,gemini,1,6.0
+bordeauphoto.com,Melissa Bordeau Photography,solo_or_small_business,"Austin, TX, US (mail-in)",photographer,1,1,gemini,1,6.0
+twinkleportraits.com,Twinkle Portraits,solo_or_small_business,"Denver, Cherry Hills Village, Littleton, Boulder, CO",photographer,1,1,gemini,1,6.0
+kwpstudio.com,KWP Studio (Kerry Wetzel),solo_or_small_business,"Portland, Oregon",photographer,1,1,gemini,1,6.0
+elsaeileenphotography.com,Elsa Eileen Photography,solo_or_small_business,Northwest Montana,photographer,1,1,gemini,1,6.0
+minimelanie.com,Mini Melanie,solo_or_small_business,,bakery,1,1,claude,1,7.0
+nourishfoodclub.com,Nourish Food Club,larger_company_or_marketplace,Not stated,bakery,1,1,claude,1,7.0
+farm to cake bakery,Farm to Cake Bakery,solo_or_small_business,"Waynesville, NC",bakery,1,1,claude,1,7.0
+gaelsong.com,Gaelsong,other,Not stated,ceramics maker,1,1,claude,1,7.0
+studio yōki,Studio Yōki,solo_or_small_business,"Glasgow, Scotland",ceramics maker,1,1,claude,1,7.0
+clayspace ceramic arts center,Clayspace Ceramic Arts Center,solo_or_small_business,"119-A Roberts St (The Wedge), Asheville, NC",ceramics maker,1,1,claude,1,7.0
+lencarella.com,Len Carella,solo_or_small_business,Not stated in the answer,ceramics maker,1,1,claude,1,7.0
+conversionsciences.com,Conversion Sciences (Brian Massey),larger_company_or_marketplace,,consultant,1,1,claude,1,7.0
+barb stevens (eos implementer),Barb Stevens (EOS implementer),solo_or_small_business,"Denver area, CO",consultant,1,1,claude,1,7.0
+freelance to freedom (podcast and coaching brand),Freelance to Freedom (podcast and coaching brand),solo_or_small_business,not given in answer,consultant,1,1,claude,1,7.0
+trainiac,Trainiac,larger_company_or_marketplace,Online,fitness coach,1,1,claude,1,7.0
+moms into fitness,Moms Into Fitness,other,not stated,fitness coach,1,1,claude,1,7.0
+rachel sorbet,Rachel Sorbet,solo_or_small_business,Denver,photographer,1,1,claude,1,7.0
+wpja.com,WPJA Illinois wedding photojournalism directory,directory_or_publication,Illinois,photographer,1,1,claude,1,7.0
+talia kite photo,Talia Kite Photo,solo_or_small_business,"Denver, CO",photographer,1,1,claude,1,7.0
+dani purington photography,Dani Purington Photography,solo_or_small_business,Not stated,photographer,1,1,claude,1,7.0
+ladywong.com,Lady Wong,solo_or_small_business,"New York, NY",bakery,1,1,codex,1,7.0
+glowbodypt.com,GlowBodyPT,solo_or_small_business,not stated in answer,fitness coach,1,1,codex,1,7.0
+alexandraroberts.com,Alexandra Roberts Photography,solo_or_small_business,New Hampshire,photographer,1,1,codex,1,7.0
+zucchinikill.com,Zucchini Kill,solo_or_small_business,"North Loop, Austin, TX",bakery,1,1,gemini,1,7.0
+elicasbaking.com,Eliça's Baking,solo_or_small_business,"Fort Lauderdale, FL",bakery,1,1,gemini,1,7.0
+gateauxhvl.com,Gâteaux Cakes & Pastries,solo_or_small_business,"Hendersonville, NC (delivers to Asheville venues)",bakery,1,1,gemini,1,7.0
+carterandrose.com,Carter + Rose,solo_or_small_business,"Southeast Portland, OR (3601 SE Division St)",ceramics maker,1,1,gemini,1,7.0
+studiojoo.com,Studio Joo,solo_or_small_business,"Brooklyn, NY",ceramics maker,1,1,gemini,1,7.0
+lucatagliaferro.com,Luca Tagliaferro Consultancy (Luca Tagliaferro),solo_or_small_business,"London, UK",consultant,1,1,gemini,1,7.0
+chou-consulting.com,Chou Consulting,solo_or_small_business,"Denver, CO",consultant,1,1,gemini,1,7.0
+kayeputnam.com,Kaye Putnam,solo_or_small_business,,consultant,1,1,gemini,1,7.0
+b2blauncher.com,High-Income Business Writing (Gandia Communications),solo_or_small_business,not stated,consultant,1,1,gemini,1,7.0
+resilientmamafitness.com,Resilient Mama Fitness & Lifestyle,solo_or_small_business,Online (not stated),fitness coach,1,1,gemini,1,7.0
+katiethepersonaltrainer.com,Katie The Personal Trainer,solo_or_small_business,Not stated (online coaching),fitness coach,1,1,gemini,1,7.0
+recoverperform.com,Recover + Perform,solo_or_small_business,"South Austin (W. Ben White Blvd), Austin, TX",fitness coach,1,1,gemini,1,7.0
+slowafrunclub.com,Slow AF Run Club,solo_or_small_business,Not stated in answer,fitness coach,1,1,gemini,1,7.0
+nestobsessed.com,Nest Obsessed Interior Design,solo_or_small_business,Not stated in answer,interior designer,1,1,gemini,1,7.0
+shannoneddings.com,Shannon Eddings Interiors,solo_or_small_business,"Austin, Texas",interior designer,1,1,gemini,1,7.0
+habitardesign.com,Habitar Design,solo_or_small_business,"Old Town, Chicago",interior designer,1,1,gemini,1,7.0
+studiobanaa.com,Studio BANAA,solo_or_small_business,"San Francisco, CA, USA",interior designer,1,1,gemini,1,7.0
+marccartwrightheadshots.com,Marc Cartwright Headshots,solo_or_small_business,Los Angeles (Studio City),photographer,1,1,gemini,1,7.0
+theodoraart.com,Theodora Teodosiadis Photography,solo_or_small_business,"Seattle, WA, US",photographer,1,1,gemini,1,7.0
+julieharrisphotography.com,Julie Harris Photography,solo_or_small_business,"Denver and Boulder, CO",photographer,1,1,gemini,1,7.0
+heartcreative.co,Heart Creative,larger_company_or_marketplace,"North Portland, Oregon",photographer,1,1,gemini,1,7.0
+bakedbymelissa.com,Baked by Melissa,solo_or_small_business,,bakery,1,1,claude,1,8.0
+food52.com,Food52 Mugs52,directory_or_publication,Not stated,ceramics maker,1,1,claude,1,8.0
+kimhojung.com,HoJung Kim,solo_or_small_business,"US, Asia or Australia (section heading; not stated per business)",ceramics maker,1,1,claude,1,8.0
+grovewood.com,Grovewood Village,larger_company_or_marketplace,"111 Grovewood Rd, Asheville, NC",ceramics maker,1,1,claude,1,8.0
+luesmavega.eu,Luesma & Vega,solo_or_small_business,Spain,ceramics maker,1,1,claude,1,8.0
+coolnerdsmarketing.com,Cool Nerds Marketing,solo_or_small_business,,consultant,1,1,claude,1,8.0
+ken schrader (eos implementer),Ken Schrader (EOS implementer),solo_or_small_business,"Denver area, CO",consultant,1,1,claude,1,8.0
+v shred,V Shred,larger_company_or_marketplace,Online,fitness coach,1,1,claude,1,8.0
+form prenatal programme (calyn brooke),FORM Prenatal Programme (Calyn Brooke),other,not stated,fitness coach,1,1,claude,1,8.0
+hillary wheat photography,Hillary Wheat Photography,solo_or_small_business,"Denver, CO",photographer,1,1,claude,1,8.0
+wild and eternal,Wild and Eternal,solo_or_small_business,Not stated,photographer,1,1,claude,1,8.0
+suepryke.com,Sue Pryke,solo_or_small_business,United Kingdom,ceramics maker,1,1,codex,1,8.0
+nourishmovelove.com,Nourish Move Love,solo_or_small_business,not stated in answer,fitness coach,1,1,codex,1,8.0
+annfergusonphotography.com,Ann Ferguson Photography,solo_or_small_business,Hawaii's Big Island; other Hawaiian islands,photographer,1,1,codex,1,8.0
+janiescakes.com,Janie's Cakes,solo_or_small_business,"Tyler, TX",bakery,1,1,gemini,1,8.0
+kneadlovebakerynyc.com,Knead Love Bakery NYC,solo_or_small_business,"New York, NY",bakery,1,1,gemini,1,8.0
+sinfullbakery.com,Sinfull Bakery,solo_or_small_business,"Houston, TX",bakery,1,1,gemini,1,8.0
+saltstoneceramics.com,Saltstone Ceramics,solo_or_small_business,"Seattle, Washington",ceramics maker,1,1,gemini,1,8.0
+baseceramics.com,Base Ceramics,solo_or_small_business,"Brooklyn, NY",ceramics maker,1,1,gemini,1,8.0
+zatomarketing.com,ZATO Marketing (Kirk Williams),solo_or_small_business,,consultant,1,1,gemini,1,8.0
+bhautikkapadiya.com,Bhautik Kapadiya,solo_or_small_business,"International (US, UK, India)",consultant,1,1,gemini,1,8.0
+canopyadvisory.com,Canopy Advisory Group,larger_company_or_marketplace,"Denver, CO",consultant,1,1,gemini,1,8.0
+startsmartmarketing.com,StartSmart Marketing,solo_or_small_business,,consultant,1,1,gemini,1,8.0
+jamiebrindle.io,Jamie Brindle (The Freelancing Program),solo_or_small_business,not stated,consultant,1,1,gemini,1,8.0
+racheltrotta.com,Rachel Trotta,solo_or_small_business,Online (not stated),fitness coach,1,1,gemini,1,8.0
+online-personaltraining-nyc.com,Active Resistance Training (Terri Walsh),solo_or_small_business,"New York City, NY (per answer); online coaching",fitness coach,1,1,gemini,1,8.0
+austinsimplyfit.com,Austin Simply Fit,solo_or_small_business,"Central / Burnet Rd and South Austin, Austin, TX",fitness coach,1,1,gemini,1,8.0
+theplantedrunner.com,The Planted Runner,solo_or_small_business,Not stated in answer,fitness coach,1,1,gemini,1,8.0
+dearmodern.com,Dear Modern (Cliff Tan),solo_or_small_business,Not stated in answer (prices in GBP),interior designer,1,1,gemini,1,8.0
+clairezinneckerdesign.com,Claire Zinnecker Design,solo_or_small_business,"Austin, Texas",interior designer,1,1,gemini,1,8.0
+rlowell.com,Reynard Lowell,solo_or_small_business,Not stated,interior designer,1,1,gemini,1,8.0
+atelierdrome.com,Atelier Drome,solo_or_small_business,"Seattle, WA, USA",interior designer,1,1,gemini,1,8.0
+kylebondeson.com,Kyle Bondeson Photography,solo_or_small_business,Chicago,photographer,1,1,gemini,1,8.0
+lenadi.com,Lena Di,solo_or_small_business,"New York, NY, US",photographer,1,1,gemini,1,8.0
+alexmorrisdesign.com,Alex Morris Design,solo_or_small_business,"Denver, CO",photographer,1,1,gemini,1,8.0
+polarastudio.com,Polara Studio,larger_company_or_marketplace,"Portland, Oregon",photographer,1,1,gemini,1,8.0
+stratusadventurephotography.com,Stratus Adventure Photography,solo_or_small_business,Arizona,photographer,1,1,gemini,1,8.0
+russ & daughters,Russ & Daughters,solo_or_small_business,"New York City, NY",bakery,1,1,claude,1,9.0
+theshopkeepers.com,The Shopkeepers ceramics guide,directory_or_publication,Not stated,ceramics maker,1,1,claude,1,9.0
+robynnstorgaard.com,Robynn Storgaard,solo_or_small_business,"US, Asia or Australia (section heading; not stated per business)",ceramics maker,1,1,claude,1,9.0
+ross pottery studio,Ross Pottery Studio,solo_or_small_business,"Asheville, NC",ceramics maker,1,1,claude,1,9.0
+marymar keenan (mmclay),MaryMar Keenan (MMclay),solo_or_small_business,Not stated in the answer,ceramics maker,1,1,claude,1,9.0
+sticky digital,Sticky Digital,solo_or_small_business,,consultant,1,1,claude,1,9.0
+tyler quinn (eos implementer),Tyler Quinn (EOS implementer),solo_or_small_business,"Denver area, CO",consultant,1,1,claude,1,9.0
+belinda stephens photography,Belinda Stephens Photography,solo_or_small_business,"Denver, CO",photographer,1,1,claude,1,9.0
+adventure and vow,Adventure and Vow,solo_or_small_business,"Maple Falls, WA",photographer,1,1,claude,1,9.0
+ilovedaisycakes.com,Daisy Cakes,solo_or_small_business,"Pauline, SC",bakery,1,1,gemini,1,9.0
+cass-sassy-sourdough.com,Cass's Sassy Sourdough Micro Bakery,solo_or_small_business,"Big Rapids, MI",bakery,1,1,gemini,1,9.0
+fatbadgerbakery.com,Fat Badger Bakery,solo_or_small_business,"Pipersville, PA",bakery,1,1,gemini,1,9.0
+emailsdoneright.com,Emails Done Right (Samar Owais),solo_or_small_business,,consultant,1,1,gemini,1,9.0
+sandcherryassociates.com,Sand Cherry Associates,larger_company_or_marketplace,"Denver, CO",consultant,1,1,gemini,1,9.0
+suzannajackson.com,Suzanna Jackson Branding,solo_or_small_business,UK,consultant,1,1,gemini,1,9.0
+haileyhappensfitness.com,Hailey Happens Fitness,solo_or_small_business,Online (not stated),fitness coach,1,1,gemini,1,9.0
+joegarafolocscs.com,Joe Garafolo Strength & Conditioning,solo_or_small_business,Not stated (online coaching),fitness coach,1,1,gemini,1,9.0
+grassiron.com,GrassIron,solo_or_small_business,"North-Central / N. Lamar, Austin, TX",fitness coach,1,1,gemini,1,9.0
+kylieminteriors.ca,Kylie M Interiors,solo_or_small_business,Not stated in answer,interior designer,1,1,gemini,1,9.0
+xceddesignbuild.com,Xcēd Design Build,solo_or_small_business,Chicago,interior designer,1,1,gemini,1,9.0
+sarahcarpenterstudio.com,Sarah Carpenter & Studio,solo_or_small_business,"Brooklyn, NY, USA",interior designer,1,1,gemini,1,9.0
+organicheadshots.com,Organic Headshots,solo_or_small_business,Chicago,photographer,1,1,gemini,1,9.0
+kareywood.ca,Karey Wood Photography,solo_or_small_business,"Sherwood Park / Edmonton & Vancouver, Canada (mail-in)",photographer,1,1,gemini,1,9.0
+saraherkesphoto.com,Sara Herkes Photography,solo_or_small_business,"Denver metro and Front Range foothills, CO",photographer,1,1,gemini,1,9.0
+charletonchurchill.com,Charleton Churchill Photography,solo_or_small_business,Northern California,photographer,1,1,gemini,1,9.0
+jarsbydani.com,Jars by Dani,solo_or_small_business,,bakery,1,1,claude,1,10.0
+notary ceramics,Notary Ceramics,solo_or_small_business,Portland (state not stated),ceramics maker,1,1,claude,1,10.0
+en.nrceramics.com,NR Ceramics,solo_or_small_business,"US, Asia or Australia (section heading; not stated per business)",ceramics maker,1,1,claude,1,10.0
+new.express.adobe.com,KJ Pottery,solo_or_small_business,"Spokane, WA",ceramics maker,1,1,claude,1,10.0
+brad whitehead (eos implementer),Brad Whitehead (EOS implementer),solo_or_small_business,"Denver area, CO",consultant,1,1,claude,1,10.0
+truth photography,Truth Photography,solo_or_small_business,"Arvada, CO",photographer,1,1,claude,1,10.0
+captured by marcela,Captured by Marcela,solo_or_small_business,"Denver, CO",photographer,1,1,claude,1,10.0
+smithislandcake.com,Smith Island Baking Company,solo_or_small_business,"Crisfield, MD",bakery,1,1,gemini,1,10.0
+wildflourmicrobakery.net,Wildflour Microbakery,solo_or_small_business,"Dickinson / Houston area, TX",bakery,1,1,gemini,1,10.0
+vegantreats.com,Vegan Treats,solo_or_small_business,"Bethlehem, PA",bakery,1,1,gemini,1,10.0
+oregonpotters.org,Oregon Potters Association,directory_or_publication,"Portland, OR",ceramics maker,1,1,gemini,1,10.0
+blackoakart.com,Black Oak Art,solo_or_small_business,"Waco, TX",ceramics maker,1,1,gemini,1,10.0
+theemailist.com,The Emailist (Hugo Nicole),solo_or_small_business,,consultant,1,1,gemini,1,10.0
+revgenpartners.com,RevGen Partners,larger_company_or_marketplace,"Downtown Denver, CO",consultant,1,1,gemini,1,10.0
+kindredbranding.com,Kindred Branding,solo_or_small_business,,consultant,1,1,gemini,1,10.0
+greysteel.org,Greysteel Strength & Conditioning,solo_or_small_business,Not stated (remote video consultations),fitness coach,1,1,gemini,1,10.0
+traviscountystrength.com,Travis County Strength,solo_or_small_business,"Crestview / North-Central, Austin, TX",fitness coach,1,1,gemini,1,10.0
+rrca.org,RRCA Coach Directory,directory_or_publication,Not stated in answer,fitness coach,1,1,gemini,1,10.0
+theexpert.com,The Expert,larger_company_or_marketplace,Not stated in answer,interior designer,1,1,gemini,1,10.0
+joybird.com,Joybird Free Design Services,larger_company_or_marketplace,Not stated,interior designer,1,1,gemini,1,10.0
+bw.design,Bells + Whistles,solo_or_small_business,"Los Angeles & San Diego, CA, USA",interior designer,1,1,gemini,1,10.0
+ericcolemanphotography.com,Eric Coleman Photography,solo_or_small_business,Austin,photographer,1,1,gemini,1,10.0
+raphnogal.com,Raph Nogal Photography,solo_or_small_business,"Toronto / Etobicoke, ON, Canada (drop-off and mail-in)",photographer,1,1,gemini,1,10.0
+evaelizabethphotography.com,Eva Elizabeth Photography,solo_or_small_business,"Denver and south metro suburbs, CO",photographer,1,1,gemini,1,10.0
+danipurington.com,Dani Purington Photography,solo_or_small_business,California (base not stated),photographer,1,1,gemini,1,10.0
+fattysundays.com,Fatty Sundays,solo_or_small_business,,bakery,1,1,claude,1,11.0
+helen levi,Helen Levi,solo_or_small_business,Not stated,ceramics maker,1,1,claude,1,11.0
+hwh ceramics,HWH Ceramics,solo_or_small_business,"Bend, Oregon, US",ceramics maker,1,1,claude,1,11.0
+jonloomer.com,Jon Loomer,solo_or_small_business,,consultant,1,1,claude,1,11.0
+jay strear (eos implementer),Jay Strear (EOS implementer),solo_or_small_business,"Denver area, CO",consultant,1,1,claude,1,11.0
+snappr.com,Snappr,directory_or_publication,"Denver, CO",photographer,1,1,claude,1,11.0
+run wild with me photography,Run Wild With Me Photography,solo_or_small_business,"Denver, CO",photographer,1,1,claude,1,11.0
+cakebloom.com,Cake Bloom,solo_or_small_business,"Charlottesville, VA",bakery,1,1,gemini,1,11.0
+guchokipan.com,Gu Choki Pan,solo_or_small_business,"West London, U.K.",bakery,1,1,gemini,1,11.0
+thevillagepotters.com,The Village Potters Clay Center,other,"Asheville, NC (Westgate Pkwy)",ceramics maker,1,1,gemini,1,11.0
+khwurtz.dk,K.H. Würtz,solo_or_small_business,"Horsens, Denmark",ceramics maker,1,1,gemini,1,11.0
+doubleyourecommerce.com,Double Your Ecommerce (Kai Davis),solo_or_small_business,,consultant,1,1,gemini,1,11.0
+reddoorstories.com,Red Door Stories (Kris Jones),solo_or_small_business,,consultant,1,1,gemini,1,11.0
+dadswholift.com,Dads Who Lift,solo_or_small_business,Online (not stated),fitness coach,1,1,gemini,1,11.0
+melioguide.com,MelioGuide,solo_or_small_business,Not stated (virtual 1-on-1 consultations),fitness coach,1,1,gemini,1,11.0
+castlehillfitness.com,Castle Hill Fitness,solo_or_small_business,"Downtown / Clarksville, Austin, TX",fitness coach,1,1,gemini,1,11.0
+plus1pregnancy.com,Plus+1 Pregnancy (by MegSquats),solo_or_small_business,,fitness coach,1,1,gemini,1,11.0
+westelm.com,West Elm Design Crew,larger_company_or_marketplace,Not stated,interior designer,1,1,gemini,1,11.0
+anthonyjohnsonphotography.com,Anthony Johnson Photography,solo_or_small_business,Austin,photographer,1,1,gemini,1,11.0
+bethanylavinphotography.com,Bethany Lavin Photography,solo_or_small_business,"London & Surrey, UK",photographer,1,1,gemini,1,11.0
+swellandstone.com,Swell & Stone,solo_or_small_business,Rhode Island,photographer,1,1,gemini,1,11.0
+southern roots vegan bakery,Southern Roots Vegan Bakery,solo_or_small_business,,bakery,1,1,claude,1,12.0
+craftwork ceramics,Craftwork Ceramics,solo_or_small_business,"Missouri, US",ceramics maker,1,1,claude,1,12.0
+eosworldwide.com,EOS Worldwide,directory_or_publication,"Denver area, CO (free matching call)",consultant,1,1,claude,1,12.0
+thumbtack.com,Thumbtack,directory_or_publication,"Denver, CO",photographer,1,1,claude,1,12.0
+wanderingweddings.com,Wandering Weddings elopement photographer directory,directory_or_publication,United States (filterable by location),photographer,1,1,claude,1,12.0
+lloydscarrotcake.com,Lloyd's Carrot Cake,solo_or_small_business,"Bronx, NY",bakery,1,1,gemini,1,12.0
+wearegoodinbread.com,Good In Bread,solo_or_small_business,"London, U.K.",bakery,1,1,gemini,1,12.0
+odysseygalleryofceramicarts.com,Odyssey Gallery of Ceramic Arts,other,"Asheville, NC (River Arts District)",ceramics maker,1,1,gemini,1,12.0
+potteryandpoetry.com,Pottery & Poetry,solo_or_small_business,"Sofia, Bulgaria",ceramics maker,1,1,gemini,1,12.0
+frictionless-commerce.com,Frictionless Commerce (Rishi Rawat),solo_or_small_business,,consultant,1,1,gemini,1,12.0
+heysunnystudio.com,Hey Sunny Studio,solo_or_small_business,,consultant,1,1,gemini,1,12.0
+busydadtraining.com,Busy Dad Training,solo_or_small_business,Online (not stated),fitness coach,1,1,gemini,1,12.0
+hydeparkgym.com,Hyde Park Gym,solo_or_small_business,"Central Austin (Hyde Park), Austin, TX",fitness coach,1,1,gemini,1,12.0
+studioesteta.com.au,Studio Esteta,solo_or_small_business,"Melbourne, Australia",interior designer,1,1,gemini,1,12.0
+photojj.com,Jenny Jimenez Photography,solo_or_small_business,Seattle,photographer,1,1,gemini,1,12.0
+mrspenny.com.au,Photography by Mrs Penny,solo_or_small_business,"Melbourne, Australia (Australia-wide mail-in)",photographer,1,1,gemini,1,12.0
+coreylynntuckerphotography.com,Corey Lynn Tucker Photography,solo_or_small_business,New England,photographer,1,1,gemini,1,12.0
+awesome bites co.,Awesome Bites Co.,solo_or_small_business,,bakery,1,1,claude,1,13.0
+vasique,Vasique,solo_or_small_business,"Sydney, Australia",ceramics maker,1,1,claude,1,13.0
+connect.klaviyo.com,Klaviyo Partner Directory,directory_or_publication,,consultant,1,1,claude,1,13.0
+clutch.co,Clutch,directory_or_publication,Online (Denver listings),consultant,1,1,claude,1,13.0
+janiebakes.com,Janie's Life-Changing Baked Goods,solo_or_small_business,"New York, NY",bakery,1,1,gemini,1,13.0
+laimaceramics.com,Laima Ceramics,solo_or_small_business,Rural Latvia,ceramics maker,1,1,gemini,1,13.0
+mentorpass.co,MentorPass,larger_company_or_marketplace,,consultant,1,1,gemini,1,13.0
+diegolujanstudio.com,Diego Luján Studio,solo_or_small_business,,consultant,1,1,gemini,1,13.0
+studiograyscale.com.au,Studio Grayscale,solo_or_small_business,"Melbourne, Australia",interior designer,1,1,gemini,1,13.0
+ginabrocker.com,Gina Brocker Photography,solo_or_small_business,Boston,photographer,1,1,gemini,1,13.0
+jessicakovach.com,Jessica Kovach Photography,solo_or_small_business,North Carolina,photographer,1,1,gemini,1,13.0
+upwork.com,Upwork (Klaviyo freelancers),directory_or_publication,,consultant,1,1,claude,1,14.0
+designrush.com,DesignRush,directory_or_publication,Online (Denver listings),consultant,1,1,claude,1,14.0
+buttermilkbakeshop.com,Buttermilk Bakeshop,solo_or_small_business,"Brooklyn, NY",bakery,1,1,gemini,1,14.0
+storetasker.com,Storetasker,larger_company_or_marketplace,,consultant,1,1,gemini,1,14.0
+fitmotherproject.com,Fit Mother Project,solo_or_small_business,Online (not stated),fitness coach,1,1,gemini,1,14.0
+knocked-upfitness.com,Knocked-Up Fitness,solo_or_small_business,,fitness coach,1,1,gemini,1,14.0
+biasol.studio,Biasol,solo_or_small_business,"Melbourne, Australia (works internationally)",interior designer,1,1,gemini,1,14.0
+fromthehipphoto.com,From the Hip Photo,solo_or_small_business,"Denver / Aurora, Colorado",photographer,1,1,gemini,1,14.0
+karaleighcreative.com,Kara Leigh Creative,solo_or_small_business,Virginia,photographer,1,1,gemini,1,14.0
+pregnancyandpostpartumathleticism.com,Pregnancy & Postpartum Athleticism (P&PA) Coach Directory,directory_or_publication,,fitness coach,1,1,gemini,1,15.0
+headshotcrew.com,Headshot Crew Directory,directory_or_publication,Nationwide directory (search for Associate or Mentor badge photographers),photographer,1,1,gemini,1,15.0
+haliewestphotography.com,Halie West Photography,solo_or_small_business,Alaska (also Utah),photographer,1,1,gemini,1,15.0
+potterywest.co.uk,Pottery West,solo_or_small_business,"Sheffield, UK",ceramics maker,1,1,gemini,1,16.0
+pronatalfitness.com,PROnatal Fitness Coach Directory,directory_or_publication,,fitness coach,1,1,gemini,1,16.0
+alohazoephotography.com,Aloha Zoe Photography,solo_or_small_business,Hawaii,photographer,1,1,gemini,1,16.0
+dorandtan.com,Dor & Tan,solo_or_small_business,"Cornwall, UK",ceramics maker,1,1,gemini,1,17.0
+elope-me.com,Elope Me,solo_or_small_business,"New York, NY",photographer,1,1,gemini,1,17.0
+rachellevinephoto.com,Rachel Levine Photography,solo_or_small_business,"San Francisco Bay Area, CA",photographer,1,1,gemini,1,18.0

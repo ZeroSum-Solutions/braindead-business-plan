@@ -1,0 +1,74 @@
+{
+ "businesses": [
+  {
+   "name": "Notary Ceramics",
+   "domain": "notaryceramics.com",
+   "rank": 1,
+   "kind": "solo_or_small_business",
+   "location": "Sellwood, Portland, OR (8035 SE 13th Ave)"
+  },
+  {
+   "name": "Pigeon Toe Ceramics",
+   "domain": "pigeontoeceramics.com",
+   "rank": 2,
+   "kind": "solo_or_small_business",
+   "location": "Portland, OR (retail space inside Cargo Emporium, 811 SE Yamhill St)"
+  },
+  {
+   "name": "Lilith Rockett Ceramics",
+   "domain": "lilithrockett.com",
+   "rank": 3,
+   "kind": "solo_or_small_business",
+   "location": "Southeast Portland, OR (916 SE 34th Ave)"
+  },
+  {
+   "name": "JaMpdx & Glaze",
+   "domain": "jampdx.com",
+   "rank": 4,
+   "kind": "solo_or_small_business",
+   "location": "Montavilla, Portland, OR (Glaze storefront, 7821 SE Stark St)"
+  },
+  {
+   "name": "Clay Factor Ceramics",
+   "domain": "clayfactorceramics.com",
+   "rank": 5,
+   "kind": "solo_or_small_business",
+   "location": "Portland, OR"
+  },
+  {
+   "name": "Clay Street Studios / Schrott Ceramics",
+   "domain": "claystreetstudiopdx.com",
+   "rank": 6,
+   "kind": "solo_or_small_business",
+   "location": "Ladd's Addition, Portland, OR (1623 SE 12th Ave)"
+  },
+  {
+   "name": "Carter + Rose",
+   "domain": "carterandrose.com",
+   "rank": 7,
+   "kind": "solo_or_small_business",
+   "location": "Southeast Portland, OR (3601 SE Division St)"
+  },
+  {
+   "name": "Radius Art Studio",
+   "domain": "radiusstudio.org",
+   "rank": 8,
+   "kind": "other",
+   "location": "Belmont, Southeast Portland, OR (2324 SE Belmont St)"
+  },
+  {
+   "name": "Morning Ceramics Studio",
+   "domain": "morningceramics.com",
+   "rank": 9,
+   "kind": "other",
+   "location": "Portland, OR (239 SE 6th Ave)"
+  },
+  {
+   "name": "Oregon Potters Association",
+   "domain": "oregonpotters.org",
+   "rank": 10,
+   "kind": "directory_or_publication",
+   "location": "Portland, OR"
+  }
+ ]
+}

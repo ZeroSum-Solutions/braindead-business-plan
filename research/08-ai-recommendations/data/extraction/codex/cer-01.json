@@ -1,0 +1,60 @@
+{
+ "businesses": [
+  {
+   "name": "Jono Pandolfi",
+   "domain": "jonopandolfi.com",
+   "rank": 1,
+   "kind": "solo_or_small_business",
+   "location": "New Jersey"
+  },
+  {
+   "name": "Sarah Kersten Studio",
+   "domain": "sarahkersten.com",
+   "rank": 2,
+   "kind": "solo_or_small_business",
+   "location": "California"
+  },
+  {
+   "name": "Haand",
+   "domain": "haand.us",
+   "rank": 3,
+   "kind": "solo_or_small_business",
+   "location": "North Carolina"
+  },
+  {
+   "name": "Notary Ceramics",
+   "domain": "notaryceramics.com",
+   "rank": 4,
+   "kind": "solo_or_small_business",
+   "location": "Oregon"
+  },
+  {
+   "name": "Helen Levi Ceramics",
+   "domain": "helenlevi.com",
+   "rank": 5,
+   "kind": "solo_or_small_business",
+   "location": "New York"
+  },
+  {
+   "name": "Felt+Fat",
+   "domain": "feltandfat.com",
+   "rank": 6,
+   "kind": "solo_or_small_business",
+   "location": "Pennsylvania"
+  },
+  {
+   "name": "Farmhouse Pottery",
+   "domain": "farmhousepottery.com",
+   "rank": 7,
+   "kind": "solo_or_small_business",
+   "location": "Vermont"
+  },
+  {
+   "name": "Sue Pryke",
+   "domain": "suepryke.com",
+   "rank": 8,
+   "kind": "solo_or_small_business",
+   "location": "United Kingdom"
+  }
+ ]
+}

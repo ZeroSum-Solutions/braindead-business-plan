@@ -1,0 +1,32 @@
+{
+ "businesses": [
+  {
+   "name": "Join Me Here Inc. (Christopher Berry)",
+   "domain": "joinmehere.com",
+   "rank": 1,
+   "kind": "solo_or_small_business",
+   "location": "United States (answer says it serves US small businesses; headquarters not stated)"
+  },
+  {
+   "name": "UK SEO Coach (Enrico Caballero)",
+   "domain": "ukseocoach.co.uk",
+   "rank": 2,
+   "kind": "solo_or_small_business",
+   "location": "United Kingdom (not stated more precisely)"
+  },
+  {
+   "name": "Marco Mundo",
+   "domain": "marcomundo.co.uk",
+   "rank": 3,
+   "kind": "solo_or_small_business",
+   "location": "London, United Kingdom"
+  },
+  {
+   "name": "The Shiva Co. (Shiva Malek)",
+   "domain": "theshiva.co",
+   "rank": 4,
+   "kind": "solo_or_small_business",
+   "location": "Porto, Portugal (works remotely across Europe)"
+  }
+ ]
+}

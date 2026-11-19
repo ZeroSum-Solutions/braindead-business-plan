@@ -1,0 +1,130 @@
+{
+ "businesses": [
+  {
+   "name": "The Foxes Photography",
+   "domain": "thefoxesphotography.com",
+   "rank": 1,
+   "kind": "solo_or_small_business",
+   "location": "Seattle, WA"
+  },
+  {
+   "name": "Henry Tieu Photography",
+   "domain": "henry-tieu.com",
+   "rank": 2,
+   "kind": "solo_or_small_business",
+   "location": "Seattle, WA"
+  },
+  {
+   "name": "Outshined Photography",
+   "domain": "outshinedphotography.com",
+   "rank": 3,
+   "kind": "solo_or_small_business",
+   "location": "Washington"
+  },
+  {
+   "name": "Vows and Peaks",
+   "domain": "vowsandpeaks.com",
+   "rank": 4,
+   "kind": "solo_or_small_business",
+   "location": "Colorado"
+  },
+  {
+   "name": "Adventure Instead",
+   "domain": "adventureinstead.com",
+   "rank": 5,
+   "kind": "solo_or_small_business",
+   "location": "Colorado"
+  },
+  {
+   "name": "Elsa Eileen Photography",
+   "domain": "elsaeileenphotography.com",
+   "rank": 6,
+   "kind": "solo_or_small_business",
+   "location": "Northwest Montana"
+  },
+  {
+   "name": "The Hearnes Adventure Photography",
+   "domain": "thehearnes.com",
+   "rank": 7,
+   "kind": "solo_or_small_business",
+   "location": "Moab, UT"
+  },
+  {
+   "name": "Stratus Adventure Photography",
+   "domain": "stratusadventurephotography.com",
+   "rank": 8,
+   "kind": "solo_or_small_business",
+   "location": "Arizona"
+  },
+  {
+   "name": "Charleton Churchill Photography",
+   "domain": "charletonchurchill.com",
+   "rank": 9,
+   "kind": "solo_or_small_business",
+   "location": "Northern California"
+  },
+  {
+   "name": "Dani Purington Photography",
+   "domain": "danipurington.com",
+   "rank": 10,
+   "kind": "solo_or_small_business",
+   "location": "California (base not stated)"
+  },
+  {
+   "name": "Swell & Stone",
+   "domain": "swellandstone.com",
+   "rank": 11,
+   "kind": "solo_or_small_business",
+   "location": "Rhode Island"
+  },
+  {
+   "name": "Corey Lynn Tucker Photography",
+   "domain": "coreylynntuckerphotography.com",
+   "rank": 12,
+   "kind": "solo_or_small_business",
+   "location": "New England"
+  },
+  {
+   "name": "Jessica Kovach Photography",
+   "domain": "jessicakovach.com",
+   "rank": 13,
+   "kind": "solo_or_small_business",
+   "location": "North Carolina"
+  },
+  {
+   "name": "Kara Leigh Creative",
+   "domain": "karaleighcreative.com",
+   "rank": 14,
+   "kind": "solo_or_small_business",
+   "location": "Virginia"
+  },
+  {
+   "name": "Halie West Photography",
+   "domain": "haliewestphotography.com",
+   "rank": 15,
+   "kind": "solo_or_small_business",
+   "location": "Alaska (also Utah)"
+  },
+  {
+   "name": "Aloha Zoe Photography",
+   "domain": "alohazoephotography.com",
+   "rank": 16,
+   "kind": "solo_or_small_business",
+   "location": "Hawaii"
+  },
+  {
+   "name": "Elope Me",
+   "domain": "elope-me.com",
+   "rank": 17,
+   "kind": "solo_or_small_business",
+   "location": "New York, NY"
+  },
+  {
+   "name": "Rachel Levine Photography",
+   "domain": "rachellevinephoto.com",
+   "rank": 18,
+   "kind": "solo_or_small_business",
+   "location": "San Francisco Bay Area, CA"
+  }
+ ]
+}

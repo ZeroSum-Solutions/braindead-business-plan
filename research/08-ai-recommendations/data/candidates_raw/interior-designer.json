@@ -1,0 +1,76 @@
+{
+ "candidates": [
+  {
+   "name": "Anne Coyle Interiors",
+   "domain": "annecoyleinteriors.com",
+   "location": "Chicago, IL",
+   "offer": "Boutique residential interior design (classicism with relaxed glamour); 15-minute intro chat",
+   "solo_evidence": "https://www.annecoyleinteriors.com — 'small boutique design firm based in Chicago… All interior design, and every aspect of that design, is created by me personally.'",
+   "why_similar": "One principal designer doing all design for private residential clients in a major city, like Studio Sven and other solo-led studios."
+  },
+  {
+   "name": "EKR Interior Design",
+   "domain": "ekrinteriordesign.com",
+   "location": "Asheville, NC",
+   "offer": "Residential, hospitality and vacation-rental interior design",
+   "solo_evidence": "https://www.ekrinteriordesign.com/about — the page lists a team of one, founder Emily Richter (NCIDQ, LEED AP), and calls the practice a 'one-woman show'.",
+   "why_similar": "One-person residential and hospitality studio in a regional market, with design-led full-service work."
+  },
+  {
+   "name": "Angela Anderson Interiors",
+   "domain": "angelaandersoninteriors.com",
+   "location": "Colorado Springs, CO",
+   "offer": "Boutique residential design, mountain modern and refined Western interiors; drawings, 3D renderings, material selections",
+   "solo_evidence": "https://angelaandersoninteriors.com/about — 'I'm Angela Anderson — the founder and designer behind… a boutique residential design studio'; she works personally with each client.",
+   "why_similar": "Founder-led boutique residential studio; small Colorado market, not a large-city firm."
+  },
+  {
+   "name": "Diane Lohman Design Studio",
+   "domain": "lohmandesignstudio.com",
+   "location": "La Veta, CO (serves Central Texas and southern Colorado)",
+   "offer": "New homes, remodels and reimagined interiors; home design and consultations",
+   "solo_evidence": "https://www.lohmandesignstudio.com/ — written in first person by Diane Lohman, with no staff listed. Team size is not stated.",
+   "why_similar": "Independent single-designer residential practice in a small town, with consultations at the lower end of the price tier."
+  },
+  {
+   "name": "KP Spaces",
+   "domain": "kpspaces.com",
+   "location": "Seattle, WA (Ballard)",
+   "offer": "Boutique residential interior design: renovations, furnishings, flexible design packages; also staging",
+   "solo_evidence": "https://kpspaces.com/about/ — 'Hi, I'm Keri'; owner and creative director Keri Petersen is the only person named. The 'team' is outside contractors and vendors.",
+   "why_similar": "Owner-led boutique residential studio with packaged design services, like Liqui Design and Bright Designlab."
+  },
+  {
+   "name": "Evensen Design",
+   "domain": "evensendesign.com",
+   "location": "Austin, TX",
+   "offer": "Full-service residential, commercial and hospitality interior design",
+   "solo_evidence": "https://www.evensendesign.com/about — Principal and Founder Erica Volkmer; the studio is 'intentionally structured as a boutique, collaborative studio… Our size allows us to stay nimble'. Headcount not stated.",
+   "why_similar": "Small founder-led design studio in Austin; her profile says she started the studio on her own in 2015."
+  },
+  {
+   "name": "Erin Williamson Design",
+   "domain": "erinwilliamsondesign.com",
+   "location": "Austin, TX",
+   "offer": "Full-service residential and boutique commercial interior design; concept boards, construction documents, schedules",
+   "solo_evidence": "https://erinwilliamsondesign.com/about-erin-williamson-design — founder-led, with 'our small but mighty team'; only Erin Williamson is named.",
+   "why_similar": "Tiny founder-led studio doing full-service residential design at a similar price tier."
+  },
+  {
+   "name": "Ashley Stiles Interiors",
+   "domain": "ashleystilesinteriors.com",
+   "location": "Asheville, NC",
+   "offer": "Full-service residential interior design; mountain retreat and cottage projects",
+   "solo_evidence": "https://www.ashleystilesinteriors.com — a single-name brand with contact ashley@ashleystilesinteriors.com and no staff listed. Team size is not stated.",
+   "why_similar": "Named-designer residential studio in a regional mountain market, working with builders and architects."
+  },
+  {
+   "name": "Wendy O'Brien Interior Planning & Design",
+   "domain": "wendyobrienid.com",
+   "location": "Portland, OR (NW Thurman St.)",
+   "offer": "Residential new-construction and remodel design, kitchens and baths, finish and furnishing selection",
+   "solo_evidence": "https://wendyobrienid.com/studio-id/ — Wendy O'Brien is the owner and principal designer and is the only person named; the page says 'her team' without naming or counting anyone.",
+   "why_similar": "Owner-led residential studio about 19 years old, in the Portland market where Jessica Helgerson and Bright Designlab work."
+  }
+ ]
+}

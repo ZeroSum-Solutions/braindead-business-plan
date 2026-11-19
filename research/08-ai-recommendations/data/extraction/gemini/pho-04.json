@@ -1,0 +1,74 @@
+{
+ "businesses": [
+  {
+   "name": "Kara Pearson Photography",
+   "domain": "karapearson.com",
+   "rank": 1,
+   "kind": "solo_or_small_business",
+   "location": "Lakewood, CO (serves Denver area)"
+  },
+  {
+   "name": "Rabbit & Fox Photography",
+   "domain": "rabbitandfoxphoto.com",
+   "rank": 2,
+   "kind": "solo_or_small_business",
+   "location": "Metro Denver; South Denver/Englewood studio"
+  },
+  {
+   "name": "Jessica Jo Photo",
+   "domain": "jessicajophoto.com",
+   "rank": 3,
+   "kind": "solo_or_small_business",
+   "location": "Denver and Boulder, CO"
+  },
+  {
+   "name": "Reese & Co Portraits",
+   "domain": "reeseandcoportraits.com",
+   "rank": 4,
+   "kind": "solo_or_small_business",
+   "location": "Denver metro, CO (foothills shoots)"
+  },
+  {
+   "name": "Belinda Stephens Photography",
+   "domain": "belindastephensphotography.com",
+   "rank": 5,
+   "kind": "solo_or_small_business",
+   "location": "North metro Denver, CO"
+  },
+  {
+   "name": "Twinkle Portraits",
+   "domain": "twinkleportraits.com",
+   "rank": 6,
+   "kind": "solo_or_small_business",
+   "location": "Denver, Cherry Hills Village, Littleton, Boulder, CO"
+  },
+  {
+   "name": "Julie Harris Photography",
+   "domain": "julieharrisphotography.com",
+   "rank": 7,
+   "kind": "solo_or_small_business",
+   "location": "Denver and Boulder, CO"
+  },
+  {
+   "name": "Alex Morris Design",
+   "domain": "alexmorrisdesign.com",
+   "rank": 8,
+   "kind": "solo_or_small_business",
+   "location": "Denver, CO"
+  },
+  {
+   "name": "Sara Herkes Photography",
+   "domain": "saraherkesphoto.com",
+   "rank": 9,
+   "kind": "solo_or_small_business",
+   "location": "Denver metro and Front Range foothills, CO"
+  },
+  {
+   "name": "Eva Elizabeth Photography",
+   "domain": "evaelizabethphotography.com",
+   "rank": 10,
+   "kind": "solo_or_small_business",
+   "location": "Denver and south metro suburbs, CO"
+  }
+ ]
+}

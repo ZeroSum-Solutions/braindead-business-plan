@@ -1,0 +1,23 @@
+{
+  "prompt_id": "bak-03",
+  "category": "bakery",
+  "city": "Chicago, IL",
+  "prompt": "Recommend a small bakery in Chicago for gluten-free pastries. Name specific businesses and include their website links.",
+  "engine": "gemini",
+  "model": "gemini-4-carbon-high",
+  "web_search": "unknown (agy tools)",
+  "run_at_utc": "2026-11-19T08:44:12+00:00",
+  "elapsed_s": 162.7,
+  "exit_code": 0,
+  "stderr_tail": "",
+  "answer": "Start with **Defloured** in Andersonville—it is Chicago's standout small, 100% dedicated gluten-free pastry shop. Below is my top pick along with three other strong small-bakery options in the city, grouped by kitchen safety.\n\n### 100% Dedicated Gluten-Free Kitchens (Celiac-Safe)\n\n1. **Defloured: A Gluten-Free Bakery** — *Andersonville (1477 W. Balmoral Ave.)*\n   - **Website:** [deflouredbakery.com](https://www.deflouredbakery.com/)\n   - **Why go:** A cozy neighborhood storefront where everything is baked in a dedicated gluten-free facility. Their rotating case features scones (blueberry, fig-honey, cheddar-chive), cream puffs, mini bundts, lemon and fruit bars, whoopie pies, and \"Pucks of Love\" (chocolate-coated filled snack cakes), plus weekend challah and baguettes. Many items are also dairy-free or vegan.\n\n2. **Wheat's End Café & Bakery** — *Lincoln Park (543 W. Diversey Pkwy.)*\n   - **Website:** [wheatsendcafe.com](https://wheatsendcafe.com/)\n   - **Why go:** A dedicated 100% gluten-free bakery and café focused on morning pastries and brunch bakes. Pick up cinnamon rolls, popovers with honey butter, scones, sweet blueberry breakfast buns, cake doughnuts, muffins, and house-made bagels. *(Note: carryout and delivery only; no dine-in seating.)*\n\n3. **ingrained** — *River North (108 W. Chicago Ave.)*\n   - **Website:** [ingrainedsnacks.com](https://ingrainedsnacks.com/)\n   - **Why go:** A tiny, owner-run shop where every batch is gluten-free, vegan, soy-free, and refined-sugar-free. They make small-batch dessert bars, brownies, cookies, and cakes. Storefront hours skew afternoon/evening and items sell out, so check their daily online menu before heading over.\n\n### Shared Kitchens (Great Pastries, Not Celiac-Safe)\n\n4. **Mindy's Bakery** — *Wicker Park (1623 N. Milwaukee Ave.)*\n   - **Website:** [mindysbakery.com](https://www.mindysbakery.com/)\n   - **Why go:** James Beard Award–winning pastry chef Mindy Segal's neighborhood walk-up shop keeps rotating gluten-free muffins, coffee cakes, and bagels on the counter. Because the small kitchen mills and bakes with wheat flour, skip this one if cross-contact is a concern.\n\n5. **Bittersweet Pastry Shop** — *Pilsen (2019 S. Laflin St. — pickup & local delivery)*\n   - **Website:** [bittersweetpastry.com](https://bittersweetpastry.com/)\n   - **Why go:** A classic small Chicago patisserie with a dedicated gluten-free menu of French macarons, individual flourless chocolate mousse cakes, fudge brownies, and cupcakes, though baked in a shared facility.",
+  "search_queries": [],
+  "urls_in_answer": [
+    "https://www.deflouredbakery.com/",
+    "https://wheatsendcafe.com/",
+    "https://ingrainedsnacks.com/",
+    "https://www.mindysbakery.com/",
+    "https://bittersweetpastry.com/"
+  ],
+  "urls_seen_in_search_results": []
+}

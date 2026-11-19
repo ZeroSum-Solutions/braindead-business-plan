@@ -1,0 +1,32 @@
+{
+ "businesses": [
+  {
+   "name": "Jonathan Stark",
+   "domain": "jonathanstark.com",
+   "rank": 1,
+   "kind": "solo_or_small_business",
+   "location": "not stated in answer"
+  },
+  {
+   "name": "Freelance Cake (Austin L. Church)",
+   "domain": "freelancecake.com",
+   "rank": 2,
+   "kind": "solo_or_small_business",
+   "location": "not stated in answer"
+  },
+  {
+   "name": "Marketing Mentor (Ilise Benun)",
+   "domain": "marketing-mentor.com",
+   "rank": 3,
+   "kind": "solo_or_small_business",
+   "location": "not stated in answer"
+  },
+  {
+   "name": "The Futur (Chris Do)",
+   "domain": "thefutur.com",
+   "rank": 4,
+   "kind": "larger_company_or_marketplace",
+   "location": "not stated in answer"
+  }
+ ]
+}

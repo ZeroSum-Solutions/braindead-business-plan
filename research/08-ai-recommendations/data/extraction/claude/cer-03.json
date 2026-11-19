@@ -1,0 +1,60 @@
+{
+ "businesses": [
+  {
+   "name": "Notary Ceramics",
+   "domain": "notaryceramics.com",
+   "rank": 1,
+   "kind": "solo_or_small_business",
+   "location": "8035 SE 13th Ave, Sellwood, Portland, OR"
+  },
+  {
+   "name": "Amy Fields Ceramics",
+   "domain": "amyfieldsceramics.com",
+   "rank": 2,
+   "kind": "solo_or_small_business",
+   "location": "2809 SE Stark St, Portland, OR"
+  },
+  {
+   "name": "VESSEL",
+   "domain": "",
+   "rank": 3,
+   "kind": "solo_or_small_business",
+   "location": "Portland, OR"
+  },
+  {
+   "name": "Wolf Ceramics",
+   "domain": "",
+   "rank": 4,
+   "kind": "solo_or_small_business",
+   "location": "Portland, OR"
+  },
+  {
+   "name": "Betsy & Iya",
+   "domain": "",
+   "rank": 5,
+   "kind": "solo_or_small_business",
+   "location": "1777 NW 24th Ave, Portland, OR"
+  },
+  {
+   "name": "Pigeon Toe Ceramics",
+   "domain": "",
+   "rank": 6,
+   "kind": "solo_or_small_business",
+   "location": "Portland, OR"
+  },
+  {
+   "name": "Radius",
+   "domain": "radiusstudio.org",
+   "rank": 7,
+   "kind": "other",
+   "location": "Portland, OR"
+  },
+  {
+   "name": "Morning Ceramics",
+   "domain": "morningceramics.com",
+   "rank": 8,
+   "kind": "solo_or_small_business",
+   "location": "239 SE 6th Ave, Portland, OR"
+  }
+ ]
+}

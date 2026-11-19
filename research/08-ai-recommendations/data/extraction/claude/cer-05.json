@@ -1,0 +1,67 @@
+{
+ "businesses": [
+  {
+   "name": "Hofman Studios",
+   "domain": "hofmanstudios.com",
+   "rank": 1,
+   "kind": "solo_or_small_business",
+   "location": "111 Roberts St, Asheville, NC (River Arts District)"
+  },
+  {
+   "name": "Crazy Green Studios",
+   "domain": "",
+   "rank": 2,
+   "kind": "solo_or_small_business",
+   "location": "Asheville, NC"
+  },
+  {
+   "name": "Odyssey ClayWorks / Odyssey Co-op Gallery",
+   "domain": "odysseyclayworks.com",
+   "rank": 3,
+   "kind": "solo_or_small_business",
+   "location": "236 Clingman Ave, Asheville, NC"
+  },
+  {
+   "name": "Akira Satake Ceramics",
+   "domain": "akirasatake.com",
+   "rank": 4,
+   "kind": "solo_or_small_business",
+   "location": "240 Clingman Ave Ext, Asheville, NC"
+  },
+  {
+   "name": "Cassie Ryalls Butcher Ceramics",
+   "domain": "cassiebutcher.com",
+   "rank": 5,
+   "kind": "solo_or_small_business",
+   "location": "115 Roberts St (Philip DeAngelo Studio), Asheville, NC"
+  },
+  {
+   "name": "Angelique Tassistro Ceramics",
+   "domain": "angelique-tassistro.squarespace.com",
+   "rank": 6,
+   "kind": "solo_or_small_business",
+   "location": "5 River Arts Place, Suite 101 (Curve Studios), Asheville, NC"
+  },
+  {
+   "name": "Clayspace Ceramic Arts Center",
+   "domain": "",
+   "rank": 7,
+   "kind": "solo_or_small_business",
+   "location": "119-A Roberts St (The Wedge), Asheville, NC"
+  },
+  {
+   "name": "Grovewood Village",
+   "domain": "grovewood.com",
+   "rank": 8,
+   "kind": "larger_company_or_marketplace",
+   "location": "111 Grovewood Rd, Asheville, NC"
+  },
+  {
+   "name": "Ross Pottery Studio",
+   "domain": "",
+   "rank": 9,
+   "kind": "solo_or_small_business",
+   "location": "Asheville, NC"
+  }
+ ]
+}

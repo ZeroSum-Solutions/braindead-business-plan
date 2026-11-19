@@ -1,0 +1,25 @@
+{
+ "businesses": [
+  {
+   "name": "Sugar Mama's Bakeshop",
+   "domain": "sugarmamasbakeshop.com",
+   "rank": 1,
+   "kind": "solo_or_small_business",
+   "location": "Austin, TX (South First Street)"
+  },
+  {
+   "name": "Sweet Treets Bakery",
+   "domain": "sweettreetsbakery.com",
+   "rank": 2,
+   "kind": "solo_or_small_business",
+   "location": "Austin, TX (southwest Austin, US-290)"
+  },
+  {
+   "name": "Polkadots Bakery",
+   "domain": "polkadotscupcakefactory.com",
+   "rank": 3,
+   "kind": "solo_or_small_business",
+   "location": "Austin, TX (East 51st Street)"
+  }
+ ]
+}

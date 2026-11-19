@@ -1,0 +1,76 @@
+{
+ "candidates": [
+  {
+   "name": "REACH Ecommerce Consulting (Karsten)",
+   "domain": "reach-ecommerce-consulting.com",
+   "location": "Denver, CO",
+   "offer": "Shopify and DTC growth consulting: paid media, email and SMS retention. From $2,000 to $3,500 per month.",
+   "solo_evidence": "https://reach-ecommerce-consulting.com/ (\"no junior team members, no account managers, and no offshore subcontractors\"; the founder does the work; 720 area code)",
+   "why_similar": "Senior solo operator for Shopify and DTC brands, like Kurt Elster and Dara Denney. Priced as a monthly retainer."
+  },
+  {
+   "name": "Chad Chandler",
+   "domain": "chadchandler.com",
+   "location": "Denver, CO",
+   "offer": "Marketing strategy audit, website design, website audit and SEO for entrepreneurs and small businesses. Rates are scoped per job and on a separate rates page.",
+   "solo_evidence": "https://chadchandler.com/about (first-person \"I\"; \"My lack of overhead translates to cost savings for you\"; footer says Denver, CO)",
+   "why_similar": "Individual marketing consultant who sells audits and strategy to small businesses, like Cassie Clark Marketing and Marketing Mentor."
+  },
+  {
+   "name": "Draft (Nick Disabato)",
+   "domain": "draft.nu",
+   "location": "Chicago, IL",
+   "offer": "Value-based design and conversion consulting: Draft Revise, Draft Roadmap, Value Retainer and one-hour strategy calls. Prices are not listed.",
+   "solo_evidence": "https://draft.nu/about/ (\"Draft is a small interaction design consultancy\"; Nick Disabato, a designer and writer from Chicago, is the lead; hours are in Central Time)",
+   "why_similar": "Tiny consultancy that sells value-based design advice and retainers, like Jonathan Stark's value-pricing work. I could not confirm an exact headcount, so treat \"tiny\" as likely."
+  },
+  {
+   "name": "Blue Penguin Development (Michael Katz)",
+   "domain": "bluepenguindevelopment.com",
+   "location": "Massachusetts (508 area code); the site does not state a city",
+   "offer": "Marketing and email newsletter coaching and consulting for independent professional service providers. Also pay-what-you-want products.",
+   "solo_evidence": "https://bluepenguindevelopment.com/about/michael-katz/ (\"Blue Penguin founder and Chief Penguin\"; first-person copy: \"I've shown more than 1,000 independent professional service providers\"; no staff named)",
+   "why_similar": "Solo marketing advisor for independent service providers, close to Marketing Mentor (Ilise Benun). Solo status is inferred from the first-person voice and no staff listed."
+  },
+  {
+   "name": "Taylor Sicard Consulting",
+   "domain": "taylorsicard.com",
+   "location": "Ottawa, Canada (not a US city; works with clients worldwide)",
+   "offer": "Shopify and DTC strategy, pricing and go-to-market advice. The Read is a $5,000 fixed-fee diagnostic. Retainers run from $6,000 to $20,000 a month.",
+   "solo_evidence": "https://taylorsicard.com/ (\"I reply myself within two business days\"; \"I keep a small roster\"; \"Three retainers, one seat\")",
+   "why_similar": "Independent Shopify ecosystem advisor who sells judgment, like Kurt Elster. This is a higher price tier."
+  },
+  {
+   "name": "Emre Arslan",
+   "domain": "arslanemre.com",
+   "location": "Not stated on the page",
+   "offer": "Independent Shopify Plus consultant and ecommerce project manager: migration audits, CRO and technical SEO sprints, fractional ecommerce PM. Most projects start with a paid audit; no amounts are listed.",
+   "solo_evidence": "https://arslanemre.com/about (describes himself as an independent Shopify Plus consultant; first-person page, no team)",
+   "why_similar": "One-person Shopify consultant who sells audits and sprints, like Ethercycle. Location is unverified."
+  },
+  {
+   "name": "Erick Kagai",
+   "domain": "kagai.me",
+   "location": "Nairobi, Kenya (remote; keeps hours that overlap the US East Coast)",
+   "offer": "Independent Shopify Plus consulting: $285 shop check, then fix work quoted after a call (2 to 12 weeks).",
+   "solo_evidence": "https://kagai.me/about (\"I work with two or three Shopify Plus brands at a time\"; refers out large migrations)",
+   "why_similar": "Solo Shopify consultant who sells a fixed-price audit that credits toward the fix, like Kurt Elster. Not US-based."
+  },
+  {
+   "name": "MarkCMO (Mark Gabrielli)",
+   "domain": "markcmo.com",
+   "location": "Remote; the page says \"I am not in Austin\" and gives no home city",
+   "offer": "Fractional CMO for Shopify brands: CRO, email and SMS retention, paid acquisition, analytics. $5,000 to $40,000 a month.",
+   "solo_evidence": "https://markcmo.com/shopify-expert-austin (one person writes as \"I\" throughout; Mark Gabrielli is named as the consultant)",
+   "why_similar": "One-person fractional CMO for ecommerce, close to Dara Denney and Kurt Elster. This is a higher price tier, and solo status is inferred."
+  },
+  {
+   "name": "Goodstory (Gina Clementi)",
+   "domain": "itsagoodstory.com",
+   "location": "Portland, OR per a third-party listicle; the site does not state a location",
+   "offer": "Brand strategy and fractional CMO services built around storytelling. Prices are not listed.",
+   "solo_evidence": "https://itsagoodstory.com/about-goodstory (led by Gina Clementi; parent company Clementi Consulting LLC; described as a collective of strategists, so a small network rather than staff)",
+   "why_similar": "Founder-led brand strategy and fractional CMO practice, like Hunch Theory and Cassie Clark Marketing. Team size and location are the weakest points to confirm."
+  }
+ ]
+}

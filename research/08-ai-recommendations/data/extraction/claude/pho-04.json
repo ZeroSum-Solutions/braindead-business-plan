@@ -1,0 +1,88 @@
+{
+ "businesses": [
+  {
+   "name": "Candid Studios",
+   "domain": "candidstudios.net",
+   "rank": 1,
+   "kind": "solo_or_small_business",
+   "location": "Denver, CO"
+  },
+  {
+   "name": "Twinkle Portraits",
+   "domain": "",
+   "rank": 2,
+   "kind": "solo_or_small_business",
+   "location": "Denver, CO"
+  },
+  {
+   "name": "Reese & Co Portraits",
+   "domain": "",
+   "rank": 3,
+   "kind": "solo_or_small_business",
+   "location": "Denver, CO"
+  },
+  {
+   "name": "Darling Moments",
+   "domain": "",
+   "rank": 4,
+   "kind": "solo_or_small_business",
+   "location": "Denver, CO"
+  },
+  {
+   "name": "Jennifer Lynn Photography",
+   "domain": "jesscphotography89.mypixieset.com",
+   "rank": 5,
+   "kind": "solo_or_small_business",
+   "location": "Denver, CO"
+  },
+  {
+   "name": "Tim Gillies Photography",
+   "domain": "elk-fuchsia-xpm7.squarespace.com",
+   "rank": 6,
+   "kind": "solo_or_small_business",
+   "location": "Denver, CO"
+  },
+  {
+   "name": "Talia Kite Photo",
+   "domain": "",
+   "rank": 7,
+   "kind": "solo_or_small_business",
+   "location": "Denver, CO"
+  },
+  {
+   "name": "Hillary Wheat Photography",
+   "domain": "",
+   "rank": 8,
+   "kind": "solo_or_small_business",
+   "location": "Denver, CO"
+  },
+  {
+   "name": "Belinda Stephens Photography",
+   "domain": "",
+   "rank": 9,
+   "kind": "solo_or_small_business",
+   "location": "Denver, CO"
+  },
+  {
+   "name": "Truth Photography",
+   "domain": "",
+   "rank": 10,
+   "kind": "solo_or_small_business",
+   "location": "Arvada, CO"
+  },
+  {
+   "name": "Snappr",
+   "domain": "snappr.com",
+   "rank": 11,
+   "kind": "directory_or_publication",
+   "location": "Denver, CO"
+  },
+  {
+   "name": "Thumbtack",
+   "domain": "thumbtack.com",
+   "rank": 12,
+   "kind": "directory_or_publication",
+   "location": "Denver, CO"
+  }
+ ]
+}

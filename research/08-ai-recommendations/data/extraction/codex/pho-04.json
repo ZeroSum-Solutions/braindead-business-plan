@@ -1,0 +1,46 @@
+{
+ "businesses": [
+  {
+   "name": "Milk & Soul Photography",
+   "domain": "milkandsoul.com",
+   "rank": 1,
+   "kind": "solo_or_small_business",
+   "location": "Cherry Creek, Denver, Colorado"
+  },
+  {
+   "name": "Molly Garg Photography",
+   "domain": "mollygargphotography.com",
+   "rank": 2,
+   "kind": "solo_or_small_business",
+   "location": "Denver, Colorado"
+  },
+  {
+   "name": "Rabbit & Fox Photography",
+   "domain": "rabbitandfoxphoto.com",
+   "rank": 3,
+   "kind": "solo_or_small_business",
+   "location": "Denver, Colorado area"
+  },
+  {
+   "name": "Kara Pearson Photography",
+   "domain": "karapearson.com",
+   "rank": 4,
+   "kind": "solo_or_small_business",
+   "location": "Lakewood, Colorado (studio); serves Denver"
+  },
+  {
+   "name": "Shannon Renee Photography",
+   "domain": "shannonreneephoto.com",
+   "rank": 5,
+   "kind": "solo_or_small_business",
+   "location": "Denver/Centennial, Colorado area"
+  },
+  {
+   "name": "La Dolce Vita Photography by Layne Fernandes",
+   "domain": "ladolcevitaphotos.com",
+   "rank": 6,
+   "kind": "solo_or_small_business",
+   "location": "Denver, Colorado"
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "candidates": [
+  {
+   "name": "STT Ceramics (Scott Thomas Taylor)",
+   "domain": "sttceramics.com",
+   "location": "Portland, OR",
+   "offer": "Handmade ceramic mugs, bowls and dinnerware, made one at a time",
+   "solo_evidence": "https://sttceramics.com/ (site states: \"Every piece is made by hand, one at a time, by one person\")",
+   "why_similar": "One-person Portland potter with his own site selling handmade tableware, like Notary and Pigeon Toe."
+  },
+  {
+   "name": "Tamara Bryan Pottery",
+   "domain": "tamarabryanpottery.com",
+   "location": "Portland, OR",
+   "offer": "Made-to-order dinnerware, mugs ($85–$125), plates (from $28), bowls and pitchers",
+   "solo_evidence": "https://tamarabryanpottery.com/about (first-person bio; each piece handcrafted start to finish in her backyard studio; no staff mentioned)",
+   "why_similar": "Solo studio potter with own site, small-batch functional tableware and a similar price tier."
+  },
+  {
+   "name": "Ryan McKerley Pottery",
+   "domain": "ryanmckerley.com",
+   "location": "Austin, TX",
+   "offer": "Functional pottery (mugs, cups, jars, vessels), $45–$175, sold in limited drops",
+   "solo_evidence": "https://ryanmckerley.com/pages/about (names only Ryan McKerley, making pots in Austin since 1995; first-person newsletter copy)",
+   "why_similar": "Single-maker functional pottery with a Shopify store and limited releases, like Jono Pandolfi and Akira Satake."
+  },
+  {
+   "name": "Era Ceramics",
+   "domain": "eraceramics.com",
+   "location": "Austin, TX",
+   "offer": "Wheel-thrown dinnerware, bowls and mugs ($45–$230); restaurant and hospitality work",
+   "solo_evidence": "https://www.eraceramics.com (Story page: a clay studio run by Lindsey and Dimitar, \"two people growing and learning together\"); shop at shop.eraceramics.com",
+   "why_similar": "Two-person studio making handmade dinnerware at a similar price tier, like Helen Levi and Little Fire."
+  },
+  {
+   "name": "Nom Ceramics (East Side Pot Shop)",
+   "domain": "nomceramics.com",
+   "location": "Austin, TX (3401 East 4th St)",
+   "offer": "Handmade pinched cups and tumblers ($45–$60), sold in limited drops",
+   "solo_evidence": "https://www.nomceramics.com (small Shopify shop with only a contact page and policies; earlier search results describe a married couple running it). The site itself does not state team size.",
+   "why_similar": "Tiny two-person studio selling limited-run handmade drinkware online at a similar price point."
+  },
+  {
+   "name": "Raereu Ceramics",
+   "domain": "raereuceramics.com",
+   "location": "Denver, CO",
+   "offer": "Cups and mugs, home goods, seconds and wearables, sold via a Shopify store",
+   "solo_evidence": "https://raereuceramics.com/pages/about (woman-owned and operated by Rachael Reuter; no staff named)",
+   "why_similar": "Small independent Denver studio selling handmade functional pottery direct, like Felt+Fat and Little Fire."
+  },
+  {
+   "name": "EMRIS Ceramics",
+   "domain": "emrisceramics.com",
+   "location": "Chicago, IL",
+   "offer": "Stoneware tableware (snack plates $46, nub cups) and candelabras ($130)",
+   "solo_evidence": "https://www.emrisceramics.com/about-3 (founded 2020 by maker Emily Christopherson; each piece handmade by her in her Chicago studio)",
+   "why_similar": "One-maker Chicago tableware brand with its own shop and a similar price tier to Notary and Helen Levi."
+  },
+  {
+   "name": "Keira Marie Designs",
+   "domain": "keiramariedesigns.com",
+   "location": "Asheville, NC (River Arts District)",
+   "offer": "Handmade mugs ($65–$100), espresso cups ($55–$70) and ornaments",
+   "solo_evidence": "https://www.keiramariedesigns.com/about (single ceramic artist, Keira M. Peterson, written as \"her studio\"; no staff named)",
+   "why_similar": "Solo Asheville ceramic artist with her own online shop and a similar price tier to Erin Hupp and Cassie Butcher."
+  },
+  {
+   "name": "Theresa Arrison Ceramics",
+   "domain": "theresa-arrison.com",
+   "location": "Portland, OR",
+   "offer": "Made-to-order planters, fruit bowls and kitchen ceramics; wheel-thrown, hand-built and slip-cast, with her own glazes",
+   "solo_evidence": "https://www.theresa-arrison.com/pages/about (first-person bio by Theresa Arrison, a full-time artist and educator; no staff named)",
+   "why_similar": "Solo studio artist with her own shop and custom hand-finished tableware, like Cassie Butcher and Erin Hupp."
+  }
+ ]
+}

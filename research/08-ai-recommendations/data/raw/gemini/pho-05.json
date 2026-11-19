@@ -1,0 +1,26 @@
+{
+  "prompt_id": "pho-05",
+  "category": "photographer",
+  "city": "Portland, OR",
+  "prompt": "Recommend a food and restaurant photographer in Portland, Oregon. Name specific businesses and include their website links.",
+  "engine": "gemini",
+  "model": "gemini-4-carbon-high",
+  "web_search": "unknown (agy tools)",
+  "run_at_utc": "2026-11-19T08:42:48+00:00",
+  "elapsed_s": 220.7,
+  "exit_code": 0,
+  "stderr_tail": "",
+  "answer": "For an independent restaurant shoot in Portland, start with **Dina Ávila** (bold, editorial food and interiors) or **Carter Hiyama** (documentary service and kitchen energy). Below are top Portland-based food and restaurant photographers, grouped by specialty.\n\n### Independent Restaurant & Editorial Photographers\n\n* **Dina Ávila Photography** — [dinaavila.com](https://dinaavila.com/)\n  Shoots vibrant, high-contrast food, beverage, and restaurant interiors across Portland. Her portfolio includes local spots like Fermenter, editorial spreads for *Eater* and *Saveur*, and multiple cookbooks (*Dumplings Equal Love*, *Tacos A–Z*).\n* **Carter Hiyama** — [carterhiyama.com](https://carterhiyama.com/)\n  Focuses on food, beverage, and the atmosphere of active service (stills and video). He published *On Service*, a photobook documenting five years inside kitchens and dining rooms.\n* **Ashley Courter Photography** — [ashleycourter.com/food](https://www.ashleycourter.com/food)\n  Works as both a photographer and food stylist. She books half-day and full-day sessions covering plated menus, working kitchens, farm visits, and chef portraits.\n* **The Morrisons Photo** — [themorrisonsphoto.com](https://themorrisonsphoto.com/)\n  Portland duo Theo and Theresa Morrison specialize in hospitality spaces, architectural restaurant interiors, and editorial lifestyle shoots—ideal for openings and PR kits.\n* **Sprinkle Creative Studio (Lisa Murphy)** — [sprinklepdx.com](https://sprinklepdx.com/)\n  Shoots commercial and editorial food for Portland restaurants, cafés, and bakeries, drawing on a baking background for close-up texture and lighting work.\n* **KWP Studio (Kerry Wetzel)** — [kwpstudio.com](https://kwpstudio.com/)\n  Covers food, bar programs, interior architecture, and staff portraits together so restaurants can refresh a full website and press kit in one booking.\n\n### Full-Service Commercial Food Studios\n\nIf you need multi-location campaign assets, packaged food (CPG) shoots, or full motion crews:\n\n* **Heart Creative** — [heartcreative.co](https://heartcreative.co/)\n  North Portland food and beverage studio with in-house test kitchens, food stylists, and video production.\n* **Polara Studio** — [polarastudio.com/work/food-photography](https://polarastudio.com/work/food-photography/)\n  Full-production commercial photography and motion studio in Portland handling large-scale food, beverage, and post-production projects under one roof.\n\n### Quick Pick by Need\n* **Editorial press, menus, and bold color:** [Dina Ávila](https://dinaavila.com/)\n* **Moody dining room and live-kitchen storytelling:** [Carter Hiyama](https://carterhiyama.com/)\n* **On-site menu + food styling in one hire:** [Ashley Courter](https://www.ashleycourter.com/food)\n* **Design-forward restaurant interiors:** [The Morrisons Photo](https://themorrisonsphoto.com/)\n* **Large restaurant group or CPG campaign:** [Heart Creative](https://heartcreative.co/) or [Polara Studio](https://polarastudio.com/work/food-photography/)",
+  "search_queries": [],
+  "urls_in_answer": [
+    "https://dinaavila.com/",
+    "https://carterhiyama.com/",
+    "https://www.ashleycourter.com/food",
+    "https://themorrisonsphoto.com/",
+    "https://sprinklepdx.com/",
+    "https://kwpstudio.com/",
+    "https://heartcreative.co/",
+    "https://polarastudio.com/work/food-photography/"
+  ],
+  "urls_seen_in_search_results": []
+}

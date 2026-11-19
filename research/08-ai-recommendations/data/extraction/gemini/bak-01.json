@@ -1,0 +1,102 @@
+{
+ "businesses": [
+  {
+   "name": "The Maui Cookie Lady",
+   "domain": "themauicookielady.com",
+   "rank": 1,
+   "kind": "solo_or_small_business",
+   "location": "Makawao, HI"
+  },
+  {
+   "name": "Maya's Cookies",
+   "domain": "mayascookies.com",
+   "rank": 2,
+   "kind": "solo_or_small_business",
+   "location": "San Diego, CA"
+  },
+  {
+   "name": "Gooey on the Inside",
+   "domain": "gooeyontheinside.com",
+   "rank": 3,
+   "kind": "solo_or_small_business",
+   "location": "New York, NY"
+  },
+  {
+   "name": "Funny Face Bakery",
+   "domain": "funnyfacebakery.com",
+   "rank": 4,
+   "kind": "solo_or_small_business",
+   "location": "New York, NY"
+  },
+  {
+   "name": "Appalachia Cookie Company",
+   "domain": "appcookieco.com",
+   "rank": 5,
+   "kind": "solo_or_small_business",
+   "location": "Boone, NC"
+  },
+  {
+   "name": "Chloe's Giant Cookies",
+   "domain": "chloesgiantcookies.com",
+   "rank": 6,
+   "kind": "solo_or_small_business",
+   "location": "Memphis, TN"
+  },
+  {
+   "name": "Sugaree's Bakery",
+   "domain": "sugarees.com",
+   "rank": 7,
+   "kind": "solo_or_small_business",
+   "location": "New Albany, MS"
+  },
+  {
+   "name": "Janie's Cakes",
+   "domain": "janiescakes.com",
+   "rank": 8,
+   "kind": "solo_or_small_business",
+   "location": "Tyler, TX"
+  },
+  {
+   "name": "Daisy Cakes",
+   "domain": "ilovedaisycakes.com",
+   "rank": 9,
+   "kind": "solo_or_small_business",
+   "location": "Pauline, SC"
+  },
+  {
+   "name": "Smith Island Baking Company",
+   "domain": "smithislandcake.com",
+   "rank": 10,
+   "kind": "solo_or_small_business",
+   "location": "Crisfield, MD"
+  },
+  {
+   "name": "Cake Bloom",
+   "domain": "cakebloom.com",
+   "rank": 11,
+   "kind": "solo_or_small_business",
+   "location": "Charlottesville, VA"
+  },
+  {
+   "name": "Lloyd's Carrot Cake",
+   "domain": "lloydscarrotcake.com",
+   "rank": 12,
+   "kind": "solo_or_small_business",
+   "location": "Bronx, NY"
+  },
+  {
+   "name": "Janie's Life-Changing Baked Goods",
+   "domain": "janiebakes.com",
+   "rank": 13,
+   "kind": "solo_or_small_business",
+   "location": "New York, NY"
+  },
+  {
+   "name": "Buttermilk Bakeshop",
+   "domain": "buttermilkbakeshop.com",
+   "rank": 14,
+   "kind": "solo_or_small_business",
+   "location": "Brooklyn, NY"
+  }
+ ]
+}

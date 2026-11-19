@@ -1,0 +1,31 @@
+{
+  "prompt_id": "bak-04",
+  "category": "bakery",
+  "city": "",
+  "prompt": "Which home-based or microbakeries sell sourdough bread by mail order? Name specific businesses and include their website links.",
+  "engine": "gemini",
+  "model": "gemini-4-carbon-high",
+  "web_search": "unknown (agy tools)",
+  "run_at_utc": "2026-11-19T08:48:07+00:00",
+  "elapsed_s": 378.3,
+  "exit_code": 0,
+  "stderr_tail": "",
+  "answer": "Most U.S. home-based (cottage food) bakeries face state laws that ban interstate shipping, so mail-order sourdough usually comes from microbakeries using licensed kitchens, home bakeries in broad \"food freedom\" states, or cottage bakeries that ship strictly within their own state.\n\n### U.S. Home-Based & Microbakeries (Nationwide Shipping)\n\n* **Random Acts of Breadness** (Burbank, CA) — [breadness.com](https://breadness.com/)\n  Organic sourdough microbakery that ships multi-loaf \"Breadness Boxes\" (country boules and rotating specialty loaves) nationwide via UPS 2-Day Air and Ground, with Wednesday morning order cutoffs.\n* **The Sour Bee Bread & Garden** (Idaho) — [sourbeebread.com](https://sourbeebread.com/)\n  Organic micro home bakery crafting made-to-order sourdough loaves—including classic (*Queen Bee*), jalapeño cheddar (*The Stinger*), and sweet inclusion loaves—shipped nationwide via 2–3 day Express or Overnight shipping.\n* **Jen’s Buns** (Edmond, OK) — [jensbuns.com](https://jensbuns.com/)\n  Small-batch home sourdough bakery that ships full loaves and customizable four-mini-loaf \"Sourdough Flights\" nationwide via USPS Priority/Express and UPS.\n* **Surf Bread Co.** (Destin, FL) — [surfbreadco.com](https://surfbreadco.com/)\n  Certified cottage/small-batch sourdough bakers offering fresh-baked loaves and bagels shipped across the lower 48 states on Mondays–Wednesdays (shipping orders are placed by calling or texting the bakery directly).\n* **Jar of Happiness Bakery** (Oakland, NJ) — [jarofhappinessbakery.com](https://www.jarofhappinessbakery.com/)\n  Bergen County microbakery baking small-batch sourdough sandwich loaves, boules, and seasonal drops with nationwide shipping alongside local pickup.\n* **Artisan Home Bakery** (Carlstadt, NJ) — [artisanhomebakery.com](https://artisanhomebakery.com/)\n  Small-batch bakery focused on 100% organic sourdough loaves and bagels, offering express nationwide shipping outside its New Jersey local delivery zone.\n* **Eliça’s Baking** (Fort Lauderdale, FL) — [elicasbaking.com](https://elicasbaking.com/)\n  Online-only small-batch bakery operating out of a licensed kitchen to bake and ship organic sourdough breads to order nationwide via UPS.\n* **Knead Love Bakery NYC** (New York, NY) — [kneadlovebakerynyc.com](https://kneadlovebakerynyc.com/)\n  Gluten-free sourdough microbakery using hand-milled local grains; ships sourdough loaves, bagels, and buns nationwide every Tuesday (orders close Sunday evening).\n\n---\n\n### U.S. Cottage Microbakeries (In-State Mail Order Only)\n\nSeveral states allow home-kitchen bakeries to mail bread only to addresses within the same state:\n\n* **Cass’s Sassy Sourdough Micro Bakery** (Big Rapids, MI) — [cass-sassy-sourdough.com](https://cass-sassy-sourdough.com/)\n  Ships sourdough loaves statewide across Michigan via UPS (Overnight, 2-Day, or Ground) under Michigan's updated Cottage Food Law, which requires a brief virtual \"Meet the Baker\" confirmation before shipping.\n* **Wildflour Microbakery** (Dickinson / Houston area, TX) — [wildflourmicrobakery.net](https://www.wildflourmicrobakery.net/)\n  Ships naturally leavened boules, sandwich loaves, rye sourdough, and specialty flavors via USPS to Texas addresses only.\n\n---\n\n### U.K. Sourdough Microbakeries (Mainland Postal Delivery)\n\n* **Gu Choki Pan** (West London, U.K.) — [guchokipan.com](https://www.guchokipan.com/)\n  Japanese sourdough microbakery dispatching naturally fermented sourdough *shokupan* (milk loaves) and buns across mainland U.K. via Royal Mail 24 Tracked.\n* **Good In Bread** (London, U.K.) — [wearegoodinbread.com](https://wearegoodinbread.com/)\n  Small-batch sourdough bakery shipping one-off loaf bundles and subscriptions across Great Britain via next-day courier, including a pre-sliced letterbox parcel option.\n\n---\n\n### Finding More In-State Home Bakers\n* **Micro Bakery Directory** — [microbakerydirectory.com/bakeshops](https://microbakerydirectory.com/bakeshops)\n  Filter by **Sourdough** + **Shipping** to find cottage microbakeries that mail within your state (verify individual menus, as some home bakers only ship dehydrated starter or cookies rather than fresh loaves).",
+  "search_queries": [],
+  "urls_in_answer": [
+    "https://breadness.com/",
+    "https://sourbeebread.com/",
+    "https://jensbuns.com/",
+    "https://surfbreadco.com/",
+    "https://www.jarofhappinessbakery.com/",
+    "https://artisanhomebakery.com/",
+    "https://elicasbaking.com/",
+    "https://kneadlovebakerynyc.com/",
+    "https://cass-sassy-sourdough.com/",
+    "https://www.wildflourmicrobakery.net/",
+    "https://www.guchokipan.com/",
+    "https://wearegoodinbread.com/",
+    "https://microbakerydirectory.com/bakeshops"
+  ],
+  "urls_seen_in_search_results": []
+}

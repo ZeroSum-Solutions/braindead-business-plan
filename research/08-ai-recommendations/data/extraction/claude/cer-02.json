@@ -1,0 +1,81 @@
+{
+ "businesses": [
+  {
+   "name": "Blanket Creek Pottery",
+   "domain": "blanketcreekpottery.com",
+   "rank": 1,
+   "kind": "solo_or_small_business",
+   "location": "Falmouth, Kentucky, US"
+  },
+  {
+   "name": "Shanagarry Potters",
+   "domain": "shanagarrypotters.com",
+   "rank": 2,
+   "kind": "solo_or_small_business",
+   "location": "County Cork, Ireland"
+  },
+  {
+   "name": "Madetrade (Convivial Minimal Stoneware Mug Set, made by an independent Kansas City maker)",
+   "domain": "madetrade.com",
+   "rank": 3,
+   "kind": "larger_company_or_marketplace",
+   "location": "Marketplace location not stated; maker in Kansas City, Missouri, US"
+  },
+  {
+   "name": "KJ Pottery (sold through Japandi)",
+   "domain": "shopjapandi.com",
+   "rank": 4,
+   "kind": "solo_or_small_business",
+   "location": "Spokane, Washington, US"
+  },
+  {
+   "name": "IG Studio Ceramics (on Notonthehighstreet)",
+   "domain": "notonthehighstreet.com",
+   "rank": 5,
+   "kind": "solo_or_small_business",
+   "location": "United Kingdom"
+  },
+  {
+   "name": "Aud Pottery (on Etsy)",
+   "domain": "etsy.com",
+   "rank": 6,
+   "kind": "solo_or_small_business",
+   "location": "Tennessee, US"
+  },
+  {
+   "name": "Gaelsong",
+   "domain": "gaelsong.com",
+   "rank": 7,
+   "kind": "other",
+   "location": "Not stated"
+  },
+  {
+   "name": "Food52 Mugs52",
+   "domain": "food52.com",
+   "rank": 8,
+   "kind": "directory_or_publication",
+   "location": "Not stated"
+  },
+  {
+   "name": "The Shopkeepers ceramics guide",
+   "domain": "theshopkeepers.com",
+   "rank": 9,
+   "kind": "directory_or_publication",
+   "location": "Not stated"
+  },
+  {
+   "name": "Notary Ceramics",
+   "domain": "",
+   "rank": 10,
+   "kind": "solo_or_small_business",
+   "location": "Portland (state not stated)"
+  },
+  {
+   "name": "Helen Levi",
+   "domain": "",
+   "rank": 11,
+   "kind": "solo_or_small_business",
+   "location": "Not stated"
+  }
+ ]
+}
