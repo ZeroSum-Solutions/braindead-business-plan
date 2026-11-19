@@ -1,0 +1,96 @@
+$ searchstack meta
+
+  Meta Tag Audit
+  Sitemap: https://zerosumsolutions.com/sitemap.xml
+
+  Checking 13 pages...
+
+  Page            Title   Desc  Issues
+  ──────────────  ─────  ─────  ──────────────────────────────
+  /                  46    215  Desc too long (215)
+  /services          30    102  OK
+  /process           22    102  Title too short (22)
+  /about             16     94  Title too short (16), Desc too short (94)
+  /book              27     60  Title too short (27), Desc too short (60)
+  /contact           18     64  Title too short (18), Desc too short (64)
+  /privacy           25    144  Title too short (25)
+  /terms             23    115  Title too short (23)
+  /accessibility     24    135  Title too short (24)
+  /for/jewelers      77    180  Title too long (77), Desc too long (180)
+  /for/studios       94    167  Title too long (94), Desc too long (167)
+  /for/fitness       78    159  Title too long (78)
+  /for/agencies      73    169  Title too long (73), Desc too long (169)
+
+  Total: 13 pages, 18 issues
+
+
+$ searchstack schema
+
+  JSON-LD Schema Validation
+  Sitemap: https://zerosumsolutions.com/sitemap.xml
+
+  Checking 13 pages...
+
+  Page            Schemas
+  ──────────────  ────────────────────────────────────────
+  /               ProfessionalService
+  /services       ProfessionalService
+  /process        ProfessionalService
+  /about          ProfessionalService
+  /book           ProfessionalService
+  /contact        ProfessionalService
+  /privacy        ProfessionalService
+  /terms          ProfessionalService
+  /accessibility  ProfessionalService
+  /for/jewelers   ProfessionalService, Service
+  /for/studios    ProfessionalService, Service
+  /for/fitness    ProfessionalService, Service
+  /for/agencies   ProfessionalService, Service
+
+  Total: 13 pages | 13 with valid schema | 0 issues
+
+
+$ searchstack links
+
+  Internal Link Analysis
+  Sitemap: https://zerosumsolutions.com/sitemap.xml
+
+  Crawling 13 pages...
+
+  Page             Out    In  Notes
+  ──────────────  ────  ────  ───────────────
+  /                 13    13  
+  /about            13    13  
+  /accessibility    13    13  
+  /book             14    13  
+  /contact          13    13  
+  /for/agencies     13    13  
+  /for/fitness      13    13  
+  /for/jewelers     13    13  
+  /for/studios      13    13  
+  /privacy          13    13  
+  /process          13    13  
+  /services         13    13  
+  /terms            13    13  
+
+  Total: 13 pages | 0 orphans
+
+
+$ searchstack onpage https://zerosumsolutions.com/
+
+  On-Page SEO Score
+  URL: https://zerosumsolutions.com/
+
+  ✅  Title tag         10/10  46 chars (optimal)
+  ⚠️  Meta description   5/10  215 chars (too long)
+  ✅  H1 heading        10/10  1 H1 found
+  ✅  H2 subheadings     5/5   5 found
+  ⚠️  Image alt text     5/10  0/18 (0%)
+  ✅  Word count         5/5   1105 words
+  ✅  JSON-LD schema    10/10  1 block(s)
+  ✅  Canonical URL      5/5   Present
+  ✅  Internal links     5/5   24 links
+
+  SCORE: 60/70 (86%)
+
+

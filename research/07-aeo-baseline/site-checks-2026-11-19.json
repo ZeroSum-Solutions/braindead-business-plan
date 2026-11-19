@@ -1,0 +1,400 @@
+{
+ "robots_txt": {
+  "status": 200,
+  "body": "User-Agent: *\nAllow: /\n\nHost: https://zerosumsolutions.com\nSitemap: https://zerosumsolutions.com/sitemap.xml\n"
+ },
+ "bots": {
+  "GPTBot": {
+   "robots_allows": true,
+   "http_status": 200
+  },
+  "OAI-SearchBot": {
+   "robots_allows": true,
+   "http_status": 200
+  },
+  "ChatGPT-User": {
+   "robots_allows": true,
+   "http_status": 200
+  },
+  "ClaudeBot": {
+   "robots_allows": true,
+   "http_status": 200
+  },
+  "Claude-SearchBot": {
+   "robots_allows": true,
+   "http_status": 200
+  },
+  "Claude-User": {
+   "robots_allows": true,
+   "http_status": 200
+  },
+  "PerplexityBot": {
+   "robots_allows": true,
+   "http_status": 200
+  },
+  "Perplexity-User": {
+   "robots_allows": true,
+   "http_status": 200
+  },
+  "Google-Extended": {
+   "robots_allows": true,
+   "http_status": 200
+  },
+  "Googlebot": {
+   "robots_allows": true,
+   "http_status": 200
+  },
+  "Bingbot": {
+   "robots_allows": true,
+   "http_status": 200
+  },
+  "Applebot-Extended": {
+   "robots_allows": true,
+   "http_status": 200
+  },
+  "CCBot": {
+   "robots_allows": true,
+   "http_status": 200
+  },
+  "Bytespider": {
+   "robots_allows": true,
+   "http_status": 200
+  }
+ },
+ "files": {
+  "/llms.txt": {
+   "status": 404,
+   "bytes": 0,
+   "html_fallback": false
+  },
+  "/llms-full.txt": {
+   "status": 404,
+   "bytes": 0,
+   "html_fallback": false
+  },
+  "/sitemap.xml": {
+   "status": 200,
+   "bytes": 1665,
+   "html_fallback": false
+  },
+  "/ai.txt": {
+   "status": 404,
+   "bytes": 0,
+   "html_fallback": false
+  },
+  "/.well-known/security.txt": {
+   "status": 404,
+   "bytes": 0,
+   "html_fallback": false
+  }
+ },
+ "sitemap_urls": [
+  "https://zerosumsolutions.com",
+  "https://zerosumsolutions.com/services",
+  "https://zerosumsolutions.com/process",
+  "https://zerosumsolutions.com/about",
+  "https://zerosumsolutions.com/book",
+  "https://zerosumsolutions.com/contact",
+  "https://zerosumsolutions.com/privacy",
+  "https://zerosumsolutions.com/terms",
+  "https://zerosumsolutions.com/accessibility",
+  "https://zerosumsolutions.com/for/jewelers",
+  "https://zerosumsolutions.com/for/studios",
+  "https://zerosumsolutions.com/for/fitness",
+  "https://zerosumsolutions.com/for/agencies"
+ ],
+ "pages": {
+  "https://zerosumsolutions.com": {
+   "status": 200,
+   "ld_types": [
+    "ProfessionalService"
+   ],
+   "has_faqpage": false,
+   "has_logo": false,
+   "has_sameas": false,
+   "has_breadcrumb": false,
+   "headings": 9,
+   "question_headings": [],
+   "answer_blocks_40_60w": 0,
+   "answer_blocks_total": 8,
+   "images": 18,
+   "images_without_alt": 18,
+   "words": 367,
+   "has_details_faq": false,
+   "has_og": true,
+   "has_canonical": true,
+   "has_author_byline": true,
+   "has_date": false
+  },
+  "https://zerosumsolutions.com/services": {
+   "status": 200,
+   "ld_types": [
+    "ProfessionalService"
+   ],
+   "has_faqpage": false,
+   "has_logo": false,
+   "has_sameas": false,
+   "has_breadcrumb": false,
+   "headings": 16,
+   "question_headings": [],
+   "answer_blocks_40_60w": 0,
+   "answer_blocks_total": 10,
+   "images": 7,
+   "images_without_alt": 7,
+   "words": 542,
+   "has_details_faq": false,
+   "has_og": true,
+   "has_canonical": true,
+   "has_author_byline": true,
+   "has_date": false
+  },
+  "https://zerosumsolutions.com/process": {
+   "status": 200,
+   "ld_types": [
+    "ProfessionalService"
+   ],
+   "has_faqpage": false,
+   "has_logo": false,
+   "has_sameas": false,
+   "has_breadcrumb": false,
+   "headings": 19,
+   "question_headings": [],
+   "answer_blocks_40_60w": 0,
+   "answer_blocks_total": 11,
+   "images": 7,
+   "images_without_alt": 7,
+   "words": 696,
+   "has_details_faq": true,
+   "has_og": true,
+   "has_canonical": true,
+   "has_author_byline": true,
+   "has_date": false
+  },
+  "https://zerosumsolutions.com/about": {
+   "status": 200,
+   "ld_types": [
+    "ProfessionalService"
+   ],
+   "has_faqpage": false,
+   "has_logo": false,
+   "has_sameas": false,
+   "has_breadcrumb": false,
+   "headings": 6,
+   "question_headings": [
+    "Building something related?"
+   ],
+   "answer_blocks_40_60w": 0,
+   "answer_blocks_total": 5,
+   "images": 7,
+   "images_without_alt": 7,
+   "words": 249,
+   "has_details_faq": false,
+   "has_og": true,
+   "has_canonical": true,
+   "has_author_byline": true,
+   "has_date": false
+  },
+  "https://zerosumsolutions.com/book": {
+   "status": 200,
+   "ld_types": [
+    "ProfessionalService"
+   ],
+   "has_faqpage": false,
+   "has_logo": false,
+   "has_sameas": false,
+   "has_breadcrumb": false,
+   "headings": 1,
+   "question_headings": [],
+   "answer_blocks_40_60w": 0,
+   "answer_blocks_total": 0,
+   "images": 3,
+   "images_without_alt": 3,
+   "words": 107,
+   "has_details_faq": false,
+   "has_og": true,
+   "has_canonical": true,
+   "has_author_byline": true,
+   "has_date": false
+  },
+  "https://zerosumsolutions.com/contact": {
+   "status": 200,
+   "ld_types": [
+    "ProfessionalService"
+   ],
+   "has_faqpage": false,
+   "has_logo": false,
+   "has_sameas": false,
+   "has_breadcrumb": false,
+   "headings": 6,
+   "question_headings": [],
+   "answer_blocks_40_60w": 0,
+   "answer_blocks_total": 4,
+   "images": 3,
+   "images_without_alt": 3,
+   "words": 110,
+   "has_details_faq": false,
+   "has_og": true,
+   "has_canonical": true,
+   "has_author_byline": true,
+   "has_date": false
+  },
+  "https://zerosumsolutions.com/privacy": {
+   "status": 200,
+   "ld_types": [
+    "ProfessionalService"
+   ],
+   "has_faqpage": false,
+   "has_logo": false,
+   "has_sameas": false,
+   "has_breadcrumb": false,
+   "headings": 19,
+   "question_headings": [],
+   "answer_blocks_40_60w": 5,
+   "answer_blocks_total": 11,
+   "images": 3,
+   "images_without_alt": 3,
+   "words": 1877,
+   "has_details_faq": false,
+   "has_og": true,
+   "has_canonical": true,
+   "has_author_byline": true,
+   "has_date": false
+  },
+  "https://zerosumsolutions.com/terms": {
+   "status": 200,
+   "ld_types": [
+    "ProfessionalService"
+   ],
+   "has_faqpage": false,
+   "has_logo": false,
+   "has_sameas": false,
+   "has_breadcrumb": false,
+   "headings": 10,
+   "question_headings": [],
+   "answer_blocks_40_60w": 3,
+   "answer_blocks_total": 8,
+   "images": 3,
+   "images_without_alt": 3,
+   "words": 817,
+   "has_details_faq": false,
+   "has_og": true,
+   "has_canonical": true,
+   "has_author_byline": true,
+   "has_date": false
+  },
+  "https://zerosumsolutions.com/accessibility": {
+   "status": 200,
+   "ld_types": [
+    "ProfessionalService"
+   ],
+   "has_faqpage": false,
+   "has_logo": false,
+   "has_sameas": false,
+   "has_breadcrumb": false,
+   "headings": 6,
+   "question_headings": [],
+   "answer_blocks_40_60w": 1,
+   "answer_blocks_total": 3,
+   "images": 3,
+   "images_without_alt": 3,
+   "words": 291,
+   "has_details_faq": false,
+   "has_og": true,
+   "has_canonical": true,
+   "has_author_byline": true,
+   "has_date": false
+  },
+  "https://zerosumsolutions.com/for/jewelers": {
+   "status": 200,
+   "ld_types": [
+    "ProfessionalService",
+    "Service"
+   ],
+   "has_faqpage": false,
+   "has_logo": false,
+   "has_sameas": false,
+   "has_breadcrumb": false,
+   "headings": 22,
+   "question_headings": [],
+   "answer_blocks_40_60w": 0,
+   "answer_blocks_total": 15,
+   "images": 5,
+   "images_without_alt": 5,
+   "words": 918,
+   "has_details_faq": true,
+   "has_og": true,
+   "has_canonical": true,
+   "has_author_byline": true,
+   "has_date": false
+  },
+  "https://zerosumsolutions.com/for/studios": {
+   "status": 200,
+   "ld_types": [
+    "ProfessionalService",
+    "Service"
+   ],
+   "has_faqpage": false,
+   "has_logo": false,
+   "has_sameas": false,
+   "has_breadcrumb": false,
+   "headings": 22,
+   "question_headings": [],
+   "answer_blocks_40_60w": 0,
+   "answer_blocks_total": 15,
+   "images": 5,
+   "images_without_alt": 5,
+   "words": 909,
+   "has_details_faq": true,
+   "has_og": true,
+   "has_canonical": true,
+   "has_author_byline": true,
+   "has_date": false
+  },
+  "https://zerosumsolutions.com/for/fitness": {
+   "status": 200,
+   "ld_types": [
+    "ProfessionalService",
+    "Service"
+   ],
+   "has_faqpage": false,
+   "has_logo": false,
+   "has_sameas": false,
+   "has_breadcrumb": false,
+   "headings": 22,
+   "question_headings": [],
+   "answer_blocks_40_60w": 0,
+   "answer_blocks_total": 15,
+   "images": 5,
+   "images_without_alt": 5,
+   "words": 902,
+   "has_details_faq": true,
+   "has_og": true,
+   "has_canonical": true,
+   "has_author_byline": true,
+   "has_date": false
+  },
+  "https://zerosumsolutions.com/for/agencies": {
+   "status": 200,
+   "ld_types": [
+    "ProfessionalService",
+    "Service"
+   ],
+   "has_faqpage": false,
+   "has_logo": false,
+   "has_sameas": false,
+   "has_breadcrumb": false,
+   "headings": 22,
+   "question_headings": [],
+   "answer_blocks_40_60w": 0,
+   "answer_blocks_total": 15,
+   "images": 5,
+   "images_without_alt": 5,
+   "words": 884,
+   "has_details_faq": true,
+   "has_og": true,
+   "has_canonical": true,
+   "has_author_byline": true,
+   "has_date": false
+  }
+ }
+}
