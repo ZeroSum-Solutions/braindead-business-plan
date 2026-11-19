@@ -5,7 +5,7 @@ from .citation import score_answer
 def rescore(rows, brand):
     out = []
     for r in rows:
-        s = score_answer(r.get("text", ""), brand, r.get("links"))
+        s = score_answer(r.get("text", ""), brand, r.get("source_links") or r.get("links"))
         out.append({**r, **s})
     return out
 

@@ -76,7 +76,7 @@ class Parsers(unittest.TestCase):
         out = "\n".join(json.dumps(e) for e in [
             {"type": "assistant", "message": {"content": [{"type": "tool_use"}, {"type": "text"}]}},
             {"type": "result", "result": "final"}]) + "\nnot json"
-        self.assertEqual(engines.parse_claude_stream(out), ("final", {"tool_calls": 1}))
+        self.assertEqual(engines.parse_claude_stream(out), ("final", {"tool_calls": 1, "is_error": False}))
 
     def test_ask_retries_then_records_error(self):
         calls = []

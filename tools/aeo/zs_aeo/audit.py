@@ -6,6 +6,7 @@ Idea sources, reimplemented (no code copied):
 - gtm-engineer-skills audit-website-aeo (MIT): llms.txt validity, RSS/Atom, freshness, prioritised fixes.
 Real fetch per crawler user agent is added on top of robots.txt: a robots allow with a 403 for the bot is a fail.
 """
+import html
 import re
 import urllib.robotparser
 from urllib.parse import urljoin, urlsplit
@@ -41,22 +42,31 @@ def _check(cat, cid, label, points, earned, detail, fix=None):
             "passed": earned >= points - 1e-9, "detail": detail, "fix": fix}
 
 
+def _locs(xml: str):
+    return [html.unescape(x).strip() for x in re.findall(r"<loc>\s*(.*?)\s*</loc>", xml, re.S)]
+
+
 def sitemap_urls(fetch: Fetcher, base: str, limit: int = 40):
-    """Return (urls, has_lastmod, sitemap_status). Follows one level of sitemap index."""
+    """Return (urls, has_lastmod, sitemap_status). Follows one level of sitemap index; same host only, checked before each fetch."""
+    host = urlsplit(base).hostname
+
+    def same_host(u):
+        p = urlsplit(u)
+        return p.scheme in ("http", "https") and p.hostname == host
+
     r = fetch.get(urljoin(base, "/sitemap.xml"))
     if r.status != 200 or "<" not in r.body[:200]:
         return [], False, r.status
-    locs = re.findall(r"<loc>\s*(.*?)\s*</loc>", r.body)
+    locs = _locs(r.body)
     lastmod = "<lastmod>" in r.body
     if "<sitemapindex" in r.body:
         urls = []
-        for sm in locs[:5]:
+        for sm in [u for u in locs if same_host(u)][:5]:
             sub = fetch.get(sm)
-            urls += re.findall(r"<loc>\s*(.*?)\s*</loc>", sub.body)
+            urls += _locs(sub.body)
             lastmod = lastmod or "<lastmod>" in sub.body
         locs = urls
-    host = urlsplit(base).hostname
-    locs = [u for u in locs if urlsplit(u).hostname == host]  # same host only
+    locs = [u for u in locs if same_host(u)]
     return locs[:limit], lastmod, r.status
 
 

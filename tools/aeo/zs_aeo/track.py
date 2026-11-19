@@ -9,7 +9,8 @@ from .citation import score_answer
 
 def row(engine, p, text, brand, meta=None, links=None, secs=0, error=None, model=""):
     return {"engine": engine, "model": model, "id": p["id"], "type": p["type"], "q": p["q"], "text": text,
-            "meta": meta or {}, "secs": secs, "error": error, **score_answer(text, brand, links)}
+            "meta": meta or {}, "secs": secs, "error": error, "source_links": list(links or []),
+            **score_answer(text, brand, links)}
 
 
 def run_lanes(prompts, brand, lanes, workers=4, runner_for=None):
@@ -29,6 +30,9 @@ def ui_rows(engine, rows, prompts_by_id, brand):
     out = []
     for r in rows:
         p = prompts_by_id[r["id"]]
+        if not r["complete"]:  # no answer boundary found: record an error, never score the page
+            out.append(row(engine, p, "", brand, {"complete": False}, error="incomplete capture: no answer boundary", model="ui"))
+            continue
         out.append(row(engine, p, r["text"], brand, {"complete": r["complete"], "source_links": len(r["links"])}, links=r["links"], model="ui"))
     return out
 

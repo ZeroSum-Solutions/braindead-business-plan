@@ -61,7 +61,7 @@ def parse_codex_stream(stdout: str):
 
 
 def parse_claude_stream(stdout: str):
-    text, tools = "", 0
+    text, tools, is_err = "", 0, False
     for line in stdout.splitlines():
         try:
             e = json.loads(line)
@@ -69,18 +69,22 @@ def parse_claude_stream(stdout: str):
             continue
         if e.get("type") == "result":
             text = e.get("result", "")
+            is_err = bool(e.get("is_error"))
         elif e.get("type") == "assistant":
             tools += sum(1 for b in e.get("message", {}).get("content", []) if b.get("type") == "tool_use")
-    return text, {"tool_calls": tools}
+    return text, {"tool_calls": tools, "is_error": is_err}
 
 
 def run_chatgpt(q, timeout=420):
     cwd = tempfile.mkdtemp(prefix="zs-aeo-iso-")
     p = subprocess.run(["codex", "exec", "--json", "--ephemeral", "--skip-git-repo-check",
-                        "--dangerously-bypass-approvals-and-sandbox", "--model", "gpt-6.1-sol",
+                        "--sandbox", "read-only", "--model", "gpt-6.1-sol",
                         "-c", 'reasoning_effort="low"', "-"], input=SYSTEM + "\n\n" + q, text=True,
-                       capture_output=True, cwd=cwd, env=clean_env({"CODEX_HOME": codex_home()}), timeout=timeout)
-    return parse_codex_stream(p.stdout)
+                       capture_output=True, cwd=cwd, env=clean_env({"CODEX_HOME": codex_home(), "HOME": cwd}), timeout=timeout)
+    text, meta = parse_codex_stream(p.stdout)
+    if p.returncode != 0 and not text.strip():
+        raise RuntimeError("codex exit %d: %s" % (p.returncode, (p.stderr or "")[-200:]))
+    return text, meta
 
 
 def run_claude(q, web=False, timeout=420):
@@ -91,7 +95,10 @@ def run_claude(q, web=False, timeout=420):
     args += ["--tools", "WebSearch,WebFetch", "--permission-mode", "bypassPermissions"] if web else ["--tools", ""]
     p = subprocess.run(args, input=q, text=True, capture_output=True, cwd=cwd, timeout=timeout,
                        env=clean_env({"CLAUDE_CODE_DISABLE_CLAUDE_MDS": "1"}))
-    return parse_claude_stream(p.stdout)
+    text, meta = parse_claude_stream(p.stdout)
+    if meta.get("is_error") or (p.returncode != 0 and not text.strip()):
+        raise RuntimeError("claude failed (exit %d): %s" % (p.returncode, text[:200]))
+    return text, meta
 
 
 def _post_chat(url, key, body, timeout=300):

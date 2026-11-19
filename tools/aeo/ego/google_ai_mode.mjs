@@ -13,7 +13,8 @@ for (const p of prompts) {
   await new Promise(r => setTimeout(r, 20000));
   const r = await page.evaluate(() => ({
     text: document.body.innerText,
-    links: [...document.querySelectorAll('a[href^="http"]')].map(a => a.href).filter(h => !/google\.com/.test(h)),
+    links: [...(document.querySelector('main, #main, body')).querySelectorAll('a[href^="http"]')]
+      .filter(a => !a.closest('nav, aside, header, footer')).map(a => a.href).filter(h => !/google\.com/.test(h)),
     captcha: /unusual traffic|captcha/i.test(document.body.innerText)}));
   out.push({ id: p.id, q: p.q, ...r });
   await new Promise(r => setTimeout(r, 8000));

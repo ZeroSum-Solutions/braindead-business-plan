@@ -7,6 +7,7 @@ import sys
 from . import compare as cmp
 from . import engines, track
 from .audit import audit_site
+from .http import Fetcher
 from .brand import load_brand
 from .uiimport import load_ui_rows
 
@@ -27,6 +28,7 @@ def main(argv=None):
     a = sub.add_parser("audit", help="site audit (0-100, five categories)")
     a.add_argument("--url", default=None, help="default: https://<brand domain>")
     a.add_argument("--max-pages", type=int, default=30)
+    a.add_argument("--allow-private", action="store_true", help="audit a local or private-network site (off by default: SSRF guard)")
     a.add_argument("--out", required=True)
     t = sub.add_parser("track", help="run prompts on engine lanes and score the answers")
     t.add_argument("--prompts", default=DEFAULT_PROMPTS)
@@ -45,7 +47,7 @@ def main(argv=None):
     brand = load_brand(args.brand)
 
     if args.cmd == "audit":
-        res = audit_site(args.url or f"https://{brand.domain}", max_pages=args.max_pages)
+        res = audit_site(args.url or f"https://{brand.domain}", max_pages=args.max_pages, fetch=Fetcher(allow_private=args.allow_private))
         with open(args.out, "w") as f:
             json.dump(res, f, indent=1)
         print(f"{res['base']}: {res['score']}/100 ({res['grade']}); " + ", ".join(f"{k} {v['earned']}/{v['points']}" for k, v in res["categories"].items()))

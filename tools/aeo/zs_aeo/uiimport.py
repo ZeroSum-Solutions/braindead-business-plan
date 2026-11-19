@@ -9,24 +9,28 @@ import re
 def perplexity_answer(page_text: str):
     """Answer = text after the 'Finished' marker up to the sources or related block. Returns (text, complete)."""
     i = page_text.find("\nFinished")
-    body = page_text[i + len("\nFinished"):] if i >= 0 else page_text
+    if i < 0:
+        return "", False  # no answer boundary: fail closed
+    body = page_text[i + len("\nFinished"):]
     body = re.sub(r"^\s*\d+s\n", "", body)
     cut = len(body)
     for pat in (r"^\d+ sources?$", r"^Sources$", r"^Ask a follow-up", r"^Related$"):
         m = re.search(pat, body, re.M)
         if m:
             cut = min(cut, m.start())
-    return body[:cut].strip(), i >= 0
+    return body[:cut].strip(), True
 
 
 def google_ai_mode_answer(page_text: str):
     m = re.search(r"^AI Mode reply for .*$", page_text, re.M)
-    body = page_text[m.end():] if m else page_text
+    if not m:
+        return "", False
+    body = page_text[m.end():]
     for pat in (r"^Try without personalization$", r"^Skip to previous prompt$", r"^AI Mode response is ready$"):
         c = re.search(pat, body, re.M)
         if c:
             body = body[:c.start()]
-    return body.strip(), bool(m)
+    return body.strip(), True
 
 
 PARSERS = {"perplexity": perplexity_answer, "google_ai_mode": google_ai_mode_answer}
