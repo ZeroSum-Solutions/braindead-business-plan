@@ -1,0 +1,65 @@
+[aeo.js] Scanning https://zerosumsolutions.com/ ...
+[aeo.js] Crawled 11 page(s).
+GEO Readiness Score for https://zerosumsolutions.com/: 73/100 (Fair)
+══════════════════════════════════════════════════
+
+AEO files:
+  + robots.txt
+  - llms.txt
+  - llms-full.txt
+  + sitemap.xml
+  - ai-index.json
+
+AI crawler access: 23/23 allowed
+
+AI Access: 17/20
+  █████████████████░░░
+  + robots.txt exists
+  - llms.txt exists
+  + sitemap.xml exists
+  + No blanket disallow rules blocking AI crawlers
+  + Major AI bots allowed (GPTBot, ClaudeBot, Google-Extended, PerplexityBot)
+  + 23/23 AI crawlers can access site
+
+Content Structure: 16/20
+  ████████████████░░░░
+  + Pages found
+  + Pages with substantial content
+  + Heading structure present
+  + Well-structured paragraphs
+  - Images have alt text (70%+)
+
+Schema Presence: 4/20
+  ████░░░░░░░░░░░░░░░░
+  + JSON-LD schema found
+  - Organization name
+  - Organization logo
+  - FAQPage or HowTo schema
+  - Article/WebPage schema
+
+Meta Quality: 16/20
+  ████████████████░░░░
+  + Title length (10-70 chars)
+  - Description length (50-200 chars)
+  + Open Graph tags present
+  + 80%+ pages have titles
+  + Canonical URL set
+
+Citability: 20/20
+  ████████████████████
+  + Direct answer paragraphs
+  + Statistical data present
+  + FAQ/Q&A patterns
+  + Structured lists
+  + 500+ total words
+
+Citability: 70/100 average across 11 page(s)
+
+Top fixes:
+  * Create an llms.txt file describing your site for LLMs. aeo.js generates this automatically.
+  * Add descriptive alt text to your images. Good alt text helps AI understand visual content and improves accessibility.
+  * Add Organization schema with your company name.
+  * Add a logo URL to your Organization schema.
+  * Add FAQPage or HowTo structured data to boost AI citation rate. aeo.js can generate this automatically.
+
+Get these files generated automatically: npm install aeo.js — https://aeojs.org

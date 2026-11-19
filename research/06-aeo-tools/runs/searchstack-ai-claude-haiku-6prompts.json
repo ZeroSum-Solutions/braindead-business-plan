@@ -1,0 +1,80 @@
+{
+  "domain": "zerosumsolutions.com",
+  "queries": [
+    "What is Zero Sum Solutions in Los Angeles and what do they do?",
+    "Is zerosumsolutions.com a legitimate business systems studio? What do they offer?",
+    "Who is Devin Wiggins, founder of Zero Sum Solutions in Los Angeles?",
+    "How much does Zero Sum Solutions charge for a workflow automation project?",
+    "Who are the best business systems studios in Los Angeles for small businesses?",
+    "How can a jewelry store follow up on bridal and custom enquiries automatically?"
+  ],
+  "providers": {
+    "ollama": {
+      "provider": "ollama",
+      "results": [
+        {
+          "query": "What is Zero Sum Solutions in Los Angeles and what do they do?",
+          "cited": false,
+          "url": "",
+          "text": "I don't have reliable information about a organization called \"Zero Sum Solutions\" in Los Angeles, and I can't browse the web in this session, so I can't confirm what it does. I'd rather tell you that than guess at its mission or programs.\n\nTo find out, you could check:\n\n- **Its own website or socia",
+          "citations": [],
+          "model": "claude-haiku-5-5",
+          "error": null,
+          "raw": ""
+        },
+        {
+          "query": "Is zerosumsolutions.com a legitimate business systems studio? What do they offer?",
+          "cited": true,
+          "url": "",
+          "text": "I can't verify this company. I don't have a reliable record of zerosumsolutions.com in my training data, and I have no web browsing or lookup tool available in this session, so I can't check its current status or offerings.\n\nYou can check it yourself with these steps:\n\n1. **Visit the site directly**",
+          "citations": [],
+          "model": "claude-haiku-5-5",
+          "error": null,
+          "raw": ""
+        },
+        {
+          "query": "Who is Devin Wiggins, founder of Zero Sum Solutions in Los Angeles?",
+          "cited": false,
+          "url": "",
+          "text": "I don't have reliable information about a Devin Wiggins or a company called Zero Sum Solutions in Los Angeles. I'd rather say that than guess at a biography. I also don't have a web search tool in this session, so I can't look it up live.\n\nThese sources would likely confirm the details:\n\n- **Califor",
+          "citations": [],
+          "model": "claude-haiku-5-5",
+          "error": null,
+          "raw": ""
+        },
+        {
+          "query": "How much does Zero Sum Solutions charge for a workflow automation project?",
+          "cited": false,
+          "url": "",
+          "text": "I don't have reliable information about Zero Sum Solutions' pricing for workflow automation projects, and I haven't looked anything up here. I'd rather not guess a figure or give you a website address I can't verify.\n\nTo find out, you could:\n\n- **Check their website** for a services or pricing page,",
+          "citations": [],
+          "model": "claude-haiku-5-5",
+          "error": null,
+          "raw": ""
+        },
+        {
+          "query": "Who are the best business systems studios in Los Angeles for small businesses?",
+          "cited": false,
+          "url": "",
+          "text": "I can't browse the web or verify current listings, so I can't name the current top studios in Los Angeles with confidence. Firms change, and I may not know about newer or closed ones. But these directories are good places to find vetted LA-area builders:\n\n- **Zapier Experts directory** (zapier.com/e",
+          "citations": [],
+          "model": "claude-haiku-5-5",
+          "error": null,
+          "raw": ""
+        },
+        {
+          "query": "How can a jewelry store follow up on bridal and custom enquiries automatically?",
+          "cited": false,
+          "url": "",
+          "text": "A good automated follow-up system for bridal and custom enquiries captures every lead, responds immediately, qualifies the lead, nurtures it over weeks, and hands off to a person at the right moment. Bridal and custom work often takes months, so the sequence should be long and patient.\n\n## 1. Captur",
+          "citations": [],
+          "model": "claude-haiku-5-5",
+          "error": null,
+          "raw": ""
+        }
+      ],
+      "cited": 1,
+      "total": 6
+    }
+  }
+}
