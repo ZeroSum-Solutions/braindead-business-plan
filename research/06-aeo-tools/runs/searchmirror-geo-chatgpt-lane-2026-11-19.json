@@ -1,0 +1,48 @@
+[
+ {
+  "q": "What is Zero Sum Solutions in Los Angeles and what do they do?",
+  "response_text": "**ZeroSum Solutions appears to be an AI-assisted design and software business that builds websites and digital tools for clients.** Its public GitHub describes **Mish!**, a design workspace it uses to deliver client work.\n\nThe documented work includes turning client briefs into website pages, using AI agents to create and edit designs, and supporting prototypes, presentations, images, documents, video, and audio. [ZeroSum Solutions\u2019 public project](https://github.com/ZeroSum-Solutions/mish)\n\nPublic information is limited. I could verify those activities, but **could not independently confirm its Los Angeles address or a complete service list**. Its website was inaccessible during my check.",
+  "is_mention": false,
+  "mention_count": 0,
+  "citations": [
+   "github.com"
+  ],
+  "sentiment": "neutral",
+  "sentiment_score": 0.035,
+  "context_summary": "**ZeroSum Solutions appears to be an AI-assisted design and software business that builds websites and digital tools for clients.** Its public GitHub describes **Mish!**, a design workspace it uses to...",
+  "position_score": 0.0
+ },
+ {
+  "q": "Who are the best business systems studios in Los Angeles for small businesses?",
+  "response_text": "**I\u2019d start with Axe Automation, Evenbuilt, and EfficientScale**, depending on whether you need automation, custom software, or better operating processes.\n\n\u201cBusiness systems studio\u201d is a loose category. These are promising LA-area options based on their published services; this is a fit-based shortlist, not a verified quality ranking.\n\n| Firm | Best fit | Why consider it |\n|---|---|---|\n| **[Axe Automation](https://www.axeautomation.co/)** | Service businesses rebuilding operations and automating repetitive work | Offers business audits, CRM and project-management setup, automation, training, and SOPs. Its site includes named client examples in accounting, marketing, and order management. |\n| **[Evenbuilt](https://evenbuilt.com/)** | Businesses needing custom internal tools, customer portals, or integrations | Publishes an audit-to-build process, fixed-scope projects, documentation, and optional ongoing support. Lists a **$5,000 minimum engagement** and on-site availability across LA and Orange County. |\n| **[EfficientScale](https://www.efficientscale.com/)** | Owners struggling with unclear workflows, handoffs, and accountability | Combines process mapping and SOP development with CRM implementation, automation, and team operating routines. |\n| **[The Saint Studio](https://www.thesaint.studio/business-operations-systems)** \u2014 Glendale | New businesses needing branding, a website, and operational setup together | Covers CRM, dashboards, onboarding automation, payment systems, implementation, and training alongside its design services. |\n\n**My recommendation:** Contact **Axe** for a broader operations overhaul, **Evenbuilt** for software tailored to your business, or **EfficientScale** when you first need to clarify how the team should work.\n\nBefore signing, ask each for a comparable small-business reference, a written scope, total software costs, and a clear explanation of who owns and maintains the finished systems.\n\nWhat kind of business do you run, and which process is causing the most trouble?",
+  "is_mention": false,
+  "mention_count": 0,
+  "citations": [
+   "axeautomation.co",
+   "evenbuilt.com",
+   "efficientscale.com",
+   "thesaint.studio"
+  ],
+  "sentiment": "positive",
+  "sentiment_score": 0.191,
+  "context_summary": "**I\u2019d start with Axe Automation, Evenbuilt, and EfficientScale**, depending on whether you need automation, custom software, or better operating processes.\n\n\u201cBusiness systems studio\u201d is a loose catego...",
+  "position_score": 0.0
+ },
+ {
+  "q": "Who offers website audits for small businesses in Los Angeles and how much do they cost?",
+  "response_text": "Several providers serve Los Angeles small businesses, with published prices ranging from **free introductory reviews to $2,485 for a detailed SEO report**. These cover different scopes, so they are not directly interchangeable.\n\n| Provider | Published audit price | What you get |\n|---|---:|---|\n| **Platinum Web Studio** | **Free** | A 15-minute review covering your mobile website, Google Business Profile and how calls reach you. You keep the fix list. Focuses on LA contractors and home services. [Details](https://platinumwebstudio.com/pricing) |\n| **SEO Los Angeles \u2014 SEO.LA** | **$1,000** | SEO audit listed as a website-package add-on. Confirm whether it is available separately. An accessibility report starts at **$500**. [Pricing](https://seo.la/pricing/) |\n| **SEO Los Angeles City** | **$697** | Basic package with an SEO audit, keyword suggestions, performance snapshot and one website review. The page does not clearly specify whether the fee recurs; confirm before booking. [Pricing](https://www.seolosangelescity.com/pricing/) |\n| **Feedback Studios** | **$500** | Marketing audit, credited toward a plan if you sign within 30 days. Based in Miami and serves LA remotely; confirm the website-specific scope. [Details](https://feedback-studios.com/seo/los-angeles/) |\n| **ImpressionMine** | **$2,485 one-time** | DIY SEO report covering technical issues across up to 500 pages, keyword mapping and competitor analysis. Markets this service to LA businesses. [Details](https://www.impressionmine.com/blog/seo-audit-service-los-angeles/) |\n\nFor a small business, I\u2019d start with a free review to identify the main problem. Before paying for a larger audit, request a sample report and a written scope covering **mobile usability, speed, SEO, forms and booking**, plus a prioritized fix list. Confirm whether the price includes implementing any fixes.\n\nThese are providers\u2019 advertised offers, checked November 19, 2026\u2014not independent endorsements.",
+  "is_mention": false,
+  "mention_count": 0,
+  "citations": [
+   "platinumwebstudio.com",
+   "seo.la",
+   "seolosangelescity.com",
+   "feedback-studios.com",
+   "impressionmine.com"
+  ],
+  "sentiment": "neutral",
+  "sentiment_score": 0.087,
+  "context_summary": "Several providers serve Los Angeles small businesses, with published prices ranging from **free introductory reviews to $2,485 for a detailed SEO report**. These cover different scopes, so they are no...",
+  "position_score": 0.0
+ }
+]

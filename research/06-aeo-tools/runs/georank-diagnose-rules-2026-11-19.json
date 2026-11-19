@@ -1,0 +1,776 @@
+[
+ {
+  "url": "https://zerosumsolutions.com/",
+  "schema": {
+   "found_types": [
+    "ProfessionalService"
+   ],
+   "missing_recommended": [
+    "WebSite",
+    "Organization",
+    "FAQPage",
+    "Article",
+    "BreadcrumbList"
+   ],
+   "schema_count": 1,
+   "score": 16,
+   "coverage_ratio": 0,
+   "has_faq": false,
+   "has_org": false,
+   "has_article": false,
+   "has_breadcrumb": false,
+   "has_product": false,
+   "has_website": false
+  },
+  "meta": {
+   "checks": {
+    "title": true,
+    "title_length": 46,
+    "html_lang": true,
+    "meta_description": true,
+    "meta_description_length": 215,
+    "canonical": true,
+    "viewport": true,
+    "robots": true,
+    "favicon": true,
+    "og_title": true,
+    "og_description": true,
+    "og_image": true,
+    "og_type": true,
+    "og_locale": true,
+    "twitter_card": true
+   },
+   "missing": [],
+   "score": 100,
+   "preview_score": 100
+  },
+  "content": {
+   "h1_count": 1,
+   "h2_count": 5,
+   "h3_count": 4,
+   "paragraph_count": 27,
+   "word_count": 428,
+   "character_count": 2019,
+   "reading_time_minutes": 4,
+   "has_single_h1": true,
+   "has_h2_structure": true,
+   "first_para_quality": false,
+   "heading_hierarchy_ok": true,
+   "list_count": 7,
+   "table_count": 0,
+   "image_count": 18,
+   "image_with_alt_count": 0,
+   "image_alt_ratio": 0,
+   "faq_like_sections": 0,
+   "cta_count": 2,
+   "score": 70
+  },
+  "citations": {
+   "external_link_count": 0,
+   "authority_link_count": 0,
+   "internal_link_count": 0,
+   "social_link_count": 0,
+   "authority_links": [],
+   "social_links": [],
+   "score": 0
+  },
+  "overall_err": "NameError(\"name 'DEFAULT_DIAGNOSTIC_RULE_WEIGHTS' is not defined\")"
+ },
+ {
+  "url": "https://zerosumsolutions.com/services",
+  "schema": {
+   "found_types": [
+    "ProfessionalService"
+   ],
+   "missing_recommended": [
+    "WebSite",
+    "Organization",
+    "FAQPage",
+    "Article",
+    "BreadcrumbList"
+   ],
+   "schema_count": 1,
+   "score": 16,
+   "coverage_ratio": 0,
+   "has_faq": false,
+   "has_org": false,
+   "has_article": false,
+   "has_breadcrumb": false,
+   "has_product": false,
+   "has_website": false
+  },
+  "meta": {
+   "checks": {
+    "title": true,
+    "title_length": 30,
+    "html_lang": true,
+    "meta_description": true,
+    "meta_description_length": 102,
+    "canonical": true,
+    "viewport": true,
+    "robots": true,
+    "favicon": true,
+    "og_title": true,
+    "og_description": true,
+    "og_image": true,
+    "og_type": true,
+    "og_locale": true,
+    "twitter_card": true
+   },
+   "missing": [],
+   "score": 100,
+   "preview_score": 100
+  },
+  "content": {
+   "h1_count": 1,
+   "h2_count": 7,
+   "h3_count": 9,
+   "paragraph_count": 36,
+   "word_count": 603,
+   "character_count": 3023,
+   "reading_time_minutes": 7,
+   "has_single_h1": true,
+   "has_h2_structure": true,
+   "first_para_quality": false,
+   "heading_hierarchy_ok": true,
+   "list_count": 15,
+   "table_count": 0,
+   "image_count": 7,
+   "image_with_alt_count": 0,
+   "image_alt_ratio": 0,
+   "faq_like_sections": 0,
+   "cta_count": 2,
+   "score": 70
+  },
+  "citations": {
+   "external_link_count": 0,
+   "authority_link_count": 0,
+   "internal_link_count": 0,
+   "social_link_count": 0,
+   "authority_links": [],
+   "social_links": [],
+   "score": 0
+  },
+  "overall_err": "NameError(\"name 'DEFAULT_DIAGNOSTIC_RULE_WEIGHTS' is not defined\")"
+ },
+ {
+  "url": "https://zerosumsolutions.com/process",
+  "schema": {
+   "found_types": [
+    "ProfessionalService"
+   ],
+   "missing_recommended": [
+    "WebSite",
+    "Organization",
+    "FAQPage",
+    "Article",
+    "BreadcrumbList"
+   ],
+   "schema_count": 1,
+   "score": 16,
+   "coverage_ratio": 0,
+   "has_faq": false,
+   "has_org": false,
+   "has_article": false,
+   "has_breadcrumb": false,
+   "has_product": false,
+   "has_website": false
+  },
+  "meta": {
+   "checks": {
+    "title": true,
+    "title_length": 22,
+    "html_lang": true,
+    "meta_description": true,
+    "meta_description_length": 102,
+    "canonical": true,
+    "viewport": true,
+    "robots": true,
+    "favicon": true,
+    "og_title": true,
+    "og_description": true,
+    "og_image": true,
+    "og_type": true,
+    "og_locale": true,
+    "twitter_card": true
+   },
+   "missing": [],
+   "score": 100,
+   "preview_score": 100
+  },
+  "content": {
+   "h1_count": 1,
+   "h2_count": 6,
+   "h3_count": 13,
+   "paragraph_count": 46,
+   "word_count": 757,
+   "character_count": 3435,
+   "reading_time_minutes": 8,
+   "has_single_h1": true,
+   "has_h2_structure": true,
+   "first_para_quality": false,
+   "heading_hierarchy_ok": true,
+   "list_count": 8,
+   "table_count": 0,
+   "image_count": 7,
+   "image_with_alt_count": 0,
+   "image_alt_ratio": 0,
+   "faq_like_sections": 0,
+   "cta_count": 2,
+   "score": 70
+  },
+  "citations": {
+   "external_link_count": 0,
+   "authority_link_count": 0,
+   "internal_link_count": 0,
+   "social_link_count": 0,
+   "authority_links": [],
+   "social_links": [],
+   "score": 0
+  },
+  "overall_err": "NameError(\"name 'DEFAULT_DIAGNOSTIC_RULE_WEIGHTS' is not defined\")"
+ },
+ {
+  "url": "https://zerosumsolutions.com/about",
+  "schema": {
+   "found_types": [
+    "ProfessionalService"
+   ],
+   "missing_recommended": [
+    "WebSite",
+    "Organization",
+    "FAQPage",
+    "Article",
+    "BreadcrumbList"
+   ],
+   "schema_count": 1,
+   "score": 16,
+   "coverage_ratio": 0,
+   "has_faq": false,
+   "has_org": false,
+   "has_article": false,
+   "has_breadcrumb": false,
+   "has_product": false,
+   "has_website": false
+  },
+  "meta": {
+   "checks": {
+    "title": true,
+    "title_length": 16,
+    "html_lang": true,
+    "meta_description": true,
+    "meta_description_length": 94,
+    "canonical": true,
+    "viewport": true,
+    "robots": true,
+    "favicon": true,
+    "og_title": true,
+    "og_description": true,
+    "og_image": true,
+    "og_type": true,
+    "og_locale": true,
+    "twitter_card": true
+   },
+   "missing": [],
+   "score": 100,
+   "preview_score": 100
+  },
+  "content": {
+   "h1_count": 1,
+   "h2_count": 4,
+   "h3_count": 2,
+   "paragraph_count": 19,
+   "word_count": 310,
+   "character_count": 1472,
+   "reading_time_minutes": 3,
+   "has_single_h1": true,
+   "has_h2_structure": true,
+   "first_para_quality": false,
+   "heading_hierarchy_ok": true,
+   "list_count": 6,
+   "table_count": 0,
+   "image_count": 7,
+   "image_with_alt_count": 0,
+   "image_alt_ratio": 0,
+   "faq_like_sections": 0,
+   "cta_count": 2,
+   "score": 70
+  },
+  "citations": {
+   "external_link_count": 0,
+   "authority_link_count": 0,
+   "internal_link_count": 0,
+   "social_link_count": 0,
+   "authority_links": [],
+   "social_links": [],
+   "score": 0
+  },
+  "overall_err": "NameError(\"name 'DEFAULT_DIAGNOSTIC_RULE_WEIGHTS' is not defined\")"
+ },
+ {
+  "url": "https://zerosumsolutions.com/book",
+  "schema": {
+   "found_types": [
+    "ProfessionalService"
+   ],
+   "missing_recommended": [
+    "WebSite",
+    "Organization",
+    "FAQPage",
+    "Article",
+    "BreadcrumbList"
+   ],
+   "schema_count": 1,
+   "score": 16,
+   "coverage_ratio": 0,
+   "has_faq": false,
+   "has_org": false,
+   "has_article": false,
+   "has_breadcrumb": false,
+   "has_product": false,
+   "has_website": false
+  },
+  "meta": {
+   "checks": {
+    "title": true,
+    "title_length": 27,
+    "html_lang": true,
+    "meta_description": true,
+    "meta_description_length": 60,
+    "canonical": true,
+    "viewport": true,
+    "robots": true,
+    "favicon": true,
+    "og_title": true,
+    "og_description": true,
+    "og_image": true,
+    "og_type": true,
+    "og_locale": true,
+    "twitter_card": true
+   },
+   "missing": [],
+   "score": 100,
+   "preview_score": 100
+  },
+  "content": {
+   "h1_count": 1,
+   "h2_count": 1,
+   "h3_count": 0,
+   "paragraph_count": 20,
+   "word_count": 168,
+   "character_count": 851,
+   "reading_time_minutes": 2,
+   "has_single_h1": true,
+   "has_h2_structure": false,
+   "first_para_quality": false,
+   "heading_hierarchy_ok": false,
+   "list_count": 5,
+   "table_count": 0,
+   "image_count": 3,
+   "image_with_alt_count": 0,
+   "image_alt_ratio": 0,
+   "faq_like_sections": 0,
+   "cta_count": 2,
+   "score": 50
+  },
+  "citations": {
+   "external_link_count": 0,
+   "authority_link_count": 0,
+   "internal_link_count": 1,
+   "social_link_count": 0,
+   "authority_links": [],
+   "social_links": [],
+   "score": 0
+  },
+  "overall_err": "NameError(\"name 'DEFAULT_DIAGNOSTIC_RULE_WEIGHTS' is not defined\")"
+ },
+ {
+  "url": "https://zerosumsolutions.com/contact",
+  "schema": {
+   "found_types": [
+    "ProfessionalService"
+   ],
+   "missing_recommended": [
+    "WebSite",
+    "Organization",
+    "FAQPage",
+    "Article",
+    "BreadcrumbList"
+   ],
+   "schema_count": 1,
+   "score": 16,
+   "coverage_ratio": 0,
+   "has_faq": false,
+   "has_org": false,
+   "has_article": false,
+   "has_breadcrumb": false,
+   "has_product": false,
+   "has_website": false
+  },
+  "meta": {
+   "checks": {
+    "title": true,
+    "title_length": 18,
+    "html_lang": true,
+    "meta_description": true,
+    "meta_description_length": 64,
+    "canonical": true,
+    "viewport": true,
+    "robots": true,
+    "favicon": true,
+    "og_title": true,
+    "og_description": true,
+    "og_image": true,
+    "og_type": true,
+    "og_locale": true,
+    "twitter_card": true
+   },
+   "missing": [],
+   "score": 100,
+   "preview_score": 100
+  },
+  "content": {
+   "h1_count": 1,
+   "h2_count": 2,
+   "h3_count": 4,
+   "paragraph_count": 25,
+   "word_count": 171,
+   "character_count": 931,
+   "reading_time_minutes": 2,
+   "has_single_h1": true,
+   "has_h2_structure": true,
+   "first_para_quality": false,
+   "heading_hierarchy_ok": true,
+   "list_count": 6,
+   "table_count": 0,
+   "image_count": 3,
+   "image_with_alt_count": 0,
+   "image_alt_ratio": 0,
+   "faq_like_sections": 0,
+   "cta_count": 2,
+   "score": 70
+  },
+  "citations": {
+   "external_link_count": 0,
+   "authority_link_count": 0,
+   "internal_link_count": 0,
+   "social_link_count": 0,
+   "authority_links": [],
+   "social_links": [],
+   "score": 0
+  },
+  "overall_err": "NameError(\"name 'DEFAULT_DIAGNOSTIC_RULE_WEIGHTS' is not defined\")"
+ },
+ {
+  "url": "https://zerosumsolutions.com/for/jewelers",
+  "schema": {
+   "found_types": [
+    "ProfessionalService",
+    "Service"
+   ],
+   "missing_recommended": [
+    "WebSite",
+    "Organization",
+    "FAQPage",
+    "Article",
+    "BreadcrumbList"
+   ],
+   "schema_count": 2,
+   "score": 32,
+   "coverage_ratio": 0,
+   "has_faq": false,
+   "has_org": false,
+   "has_article": false,
+   "has_breadcrumb": false,
+   "has_product": false,
+   "has_website": false
+  },
+  "meta": {
+   "checks": {
+    "title": true,
+    "title_length": 77,
+    "html_lang": true,
+    "meta_description": true,
+    "meta_description_length": 180,
+    "canonical": true,
+    "viewport": true,
+    "robots": true,
+    "favicon": true,
+    "og_title": true,
+    "og_description": true,
+    "og_image": true,
+    "og_type": true,
+    "og_locale": true,
+    "twitter_card": true
+   },
+   "missing": [],
+   "score": 100,
+   "preview_score": 100
+  },
+  "content": {
+   "h1_count": 1,
+   "h2_count": 8,
+   "h3_count": 14,
+   "paragraph_count": 63,
+   "word_count": 979,
+   "character_count": 4532,
+   "reading_time_minutes": 10,
+   "has_single_h1": true,
+   "has_h2_structure": true,
+   "first_para_quality": false,
+   "heading_hierarchy_ok": true,
+   "list_count": 13,
+   "table_count": 0,
+   "image_count": 5,
+   "image_with_alt_count": 0,
+   "image_alt_ratio": 0,
+   "faq_like_sections": 0,
+   "cta_count": 2,
+   "score": 70
+  },
+  "citations": {
+   "external_link_count": 0,
+   "authority_link_count": 0,
+   "internal_link_count": 0,
+   "social_link_count": 0,
+   "authority_links": [],
+   "social_links": [],
+   "score": 0
+  },
+  "overall_err": "NameError(\"name 'DEFAULT_DIAGNOSTIC_RULE_WEIGHTS' is not defined\")"
+ },
+ {
+  "url": "https://zerosumsolutions.com/for/studios",
+  "schema": {
+   "found_types": [
+    "ProfessionalService",
+    "Service"
+   ],
+   "missing_recommended": [
+    "WebSite",
+    "Organization",
+    "FAQPage",
+    "Article",
+    "BreadcrumbList"
+   ],
+   "schema_count": 2,
+   "score": 32,
+   "coverage_ratio": 0,
+   "has_faq": false,
+   "has_org": false,
+   "has_article": false,
+   "has_breadcrumb": false,
+   "has_product": false,
+   "has_website": false
+  },
+  "meta": {
+   "checks": {
+    "title": true,
+    "title_length": 94,
+    "html_lang": true,
+    "meta_description": true,
+    "meta_description_length": 167,
+    "canonical": true,
+    "viewport": true,
+    "robots": true,
+    "favicon": true,
+    "og_title": true,
+    "og_description": true,
+    "og_image": true,
+    "og_type": true,
+    "og_locale": true,
+    "twitter_card": true
+   },
+   "missing": [],
+   "score": 100,
+   "preview_score": 100
+  },
+  "content": {
+   "h1_count": 1,
+   "h2_count": 8,
+   "h3_count": 14,
+   "paragraph_count": 63,
+   "word_count": 970,
+   "character_count": 4527,
+   "reading_time_minutes": 10,
+   "has_single_h1": true,
+   "has_h2_structure": true,
+   "first_para_quality": false,
+   "heading_hierarchy_ok": true,
+   "list_count": 13,
+   "table_count": 0,
+   "image_count": 5,
+   "image_with_alt_count": 0,
+   "image_alt_ratio": 0,
+   "faq_like_sections": 0,
+   "cta_count": 2,
+   "score": 70
+  },
+  "citations": {
+   "external_link_count": 0,
+   "authority_link_count": 0,
+   "internal_link_count": 0,
+   "social_link_count": 0,
+   "authority_links": [],
+   "social_links": [],
+   "score": 0
+  },
+  "overall_err": "NameError(\"name 'DEFAULT_DIAGNOSTIC_RULE_WEIGHTS' is not defined\")"
+ },
+ {
+  "url": "https://zerosumsolutions.com/for/fitness",
+  "schema": {
+   "found_types": [
+    "ProfessionalService",
+    "Service"
+   ],
+   "missing_recommended": [
+    "WebSite",
+    "Organization",
+    "FAQPage",
+    "Article",
+    "BreadcrumbList"
+   ],
+   "schema_count": 2,
+   "score": 32,
+   "coverage_ratio": 0,
+   "has_faq": false,
+   "has_org": false,
+   "has_article": false,
+   "has_breadcrumb": false,
+   "has_product": false,
+   "has_website": false
+  },
+  "meta": {
+   "checks": {
+    "title": true,
+    "title_length": 78,
+    "html_lang": true,
+    "meta_description": true,
+    "meta_description_length": 159,
+    "canonical": true,
+    "viewport": true,
+    "robots": true,
+    "favicon": true,
+    "og_title": true,
+    "og_description": true,
+    "og_image": true,
+    "og_type": true,
+    "og_locale": true,
+    "twitter_card": true
+   },
+   "missing": [],
+   "score": 100,
+   "preview_score": 100
+  },
+  "content": {
+   "h1_count": 1,
+   "h2_count": 8,
+   "h3_count": 14,
+   "paragraph_count": 63,
+   "word_count": 963,
+   "character_count": 4511,
+   "reading_time_minutes": 10,
+   "has_single_h1": true,
+   "has_h2_structure": true,
+   "first_para_quality": false,
+   "heading_hierarchy_ok": true,
+   "list_count": 13,
+   "table_count": 0,
+   "image_count": 5,
+   "image_with_alt_count": 0,
+   "image_alt_ratio": 0,
+   "faq_like_sections": 0,
+   "cta_count": 2,
+   "score": 70
+  },
+  "citations": {
+   "external_link_count": 0,
+   "authority_link_count": 0,
+   "internal_link_count": 0,
+   "social_link_count": 0,
+   "authority_links": [],
+   "social_links": [],
+   "score": 0
+  },
+  "overall_err": "NameError(\"name 'DEFAULT_DIAGNOSTIC_RULE_WEIGHTS' is not defined\")"
+ },
+ {
+  "url": "https://zerosumsolutions.com/for/agencies",
+  "schema": {
+   "found_types": [
+    "ProfessionalService",
+    "Service"
+   ],
+   "missing_recommended": [
+    "WebSite",
+    "Organization",
+    "FAQPage",
+    "Article",
+    "BreadcrumbList"
+   ],
+   "schema_count": 2,
+   "score": 32,
+   "coverage_ratio": 0,
+   "has_faq": false,
+   "has_org": false,
+   "has_article": false,
+   "has_breadcrumb": false,
+   "has_product": false,
+   "has_website": false
+  },
+  "meta": {
+   "checks": {
+    "title": true,
+    "title_length": 73,
+    "html_lang": true,
+    "meta_description": true,
+    "meta_description_length": 169,
+    "canonical": true,
+    "viewport": true,
+    "robots": true,
+    "favicon": true,
+    "og_title": true,
+    "og_description": true,
+    "og_image": true,
+    "og_type": true,
+    "og_locale": true,
+    "twitter_card": true
+   },
+   "missing": [],
+   "score": 100,
+   "preview_score": 100
+  },
+  "content": {
+   "h1_count": 1,
+   "h2_count": 8,
+   "h3_count": 14,
+   "paragraph_count": 63,
+   "word_count": 945,
+   "character_count": 4434,
+   "reading_time_minutes": 10,
+   "has_single_h1": true,
+   "has_h2_structure": true,
+   "first_para_quality": false,
+   "heading_hierarchy_ok": true,
+   "list_count": 13,
+   "table_count": 0,
+   "image_count": 5,
+   "image_with_alt_count": 0,
+   "image_alt_ratio": 0,
+   "faq_like_sections": 0,
+   "cta_count": 2,
+   "score": 70
+  },
+  "citations": {
+   "external_link_count": 0,
+   "authority_link_count": 0,
+   "internal_link_count": 0,
+   "social_link_count": 0,
+   "authority_links": [],
+   "social_links": [],
+   "score": 0
+  },
+  "overall_err": "NameError(\"name 'DEFAULT_DIAGNOSTIC_RULE_WEIGHTS' is not defined\")"
+ }
+]

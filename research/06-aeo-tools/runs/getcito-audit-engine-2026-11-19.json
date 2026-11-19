@@ -1,0 +1,1423 @@
+[
+ {
+  "url": "https://zerosumsolutions.com/",
+  "totalScore": 0.4766483516483516,
+  "categoryScores": {
+   "structure": {
+    "score": 0.6923076923076923,
+    "evaluated": 13,
+    "total": 13
+   },
+   "authority": {
+    "score": 0.2857142857142857,
+    "evaluated": 7,
+    "total": 8
+   },
+   "content": {
+    "score": 0.16666666666666666,
+    "evaluated": 3,
+    "total": 12
+   },
+   "trust": {
+    "score": 0.7142857142857143,
+    "evaluated": 7,
+    "total": 7
+   },
+   "eeat": {
+    "score": 0.6666666666666666,
+    "evaluated": 3,
+    "total": 8
+   }
+  },
+  "signals": [
+   {
+    "key": "structural-depth",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "depth": 3,
+     "levelSkips": 0,
+     "levels": [
+      1,
+      2,
+      3
+     ]
+    }
+   },
+   {
+    "key": "internal-linking",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "internalLinks": 24
+    }
+   },
+   {
+    "key": "page-weight",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "htmlKb": 60
+    }
+   },
+   {
+    "key": "json-ld-presence",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "blockCount": 1
+    }
+   },
+   {
+    "key": "json-ld-validity",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "blocks": 1,
+     "parsed": 1,
+     "wellFormedNodes": 1
+    }
+   },
+   {
+    "key": "json-ld-relevance",
+    "status": "warn",
+    "score": 0.5,
+    "evidence": {
+     "types": [
+      "professionalservice"
+     ]
+    }
+   },
+   {
+    "key": "faq-schema",
+    "status": "fail",
+    "score": 0,
+    "evidence": {
+     "faqPage": false,
+     "questionCount": 0
+    }
+   },
+   {
+    "key": "h1-quality",
+    "status": "warn",
+    "score": 0.5,
+    "evidence": {
+     "count": 1,
+     "length": 73,
+     "text": "Fix your costliest workflow first, with the software you already pay for."
+    }
+   },
+   {
+    "key": "h2-coverage",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "h2Count": 5
+    }
+   },
+   {
+    "key": "lists",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "lists": 7,
+     "listsWith3PlusItems": 6
+    }
+   },
+   {
+    "key": "tables",
+    "status": "fail",
+    "score": 0,
+    "evidence": {
+     "tables": 0,
+     "structuredTables": 0
+    }
+   },
+   {
+    "key": "alt-text",
+    "status": "fail",
+    "score": 0,
+    "evidence": {
+     "images": 18,
+     "withAlt": 0,
+     "ratio": 0
+    }
+   },
+   {
+    "key": "open-graph",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "present": [
+      "og:title",
+      "og:description",
+      "og:image",
+      "og:type"
+     ],
+     "missing": []
+    }
+   },
+   {
+    "key": "outbound-authority-links",
+    "status": "fail",
+    "score": 0,
+    "evidence": {
+     "authorityHosts": [],
+     "count": 0,
+     "authorityKinds": {},
+     "otherHosts": [],
+     "trustedSources": []
+    }
+   },
+   {
+    "key": "citation-density",
+    "status": "fail",
+    "score": 0,
+    "evidence": {
+     "outboundLinks": 0,
+     "words": 343,
+     "per1000Words": 0
+    }
+   },
+   {
+    "key": "statistic-density",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "numericClaims": 17,
+     "per1000Words": 49.6
+    }
+   },
+   {
+    "key": "quotations",
+    "status": "fail",
+    "score": 0,
+    "evidence": {
+     "quotations": 0
+    }
+   },
+   {
+    "key": "author-byline",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "schemaAuthor": false,
+     "metaAuthor": true,
+     "relAuthor": false,
+     "textByline": false
+    }
+   },
+   {
+    "key": "date-markup",
+    "status": "fail",
+    "score": 0,
+    "evidence": {
+     "dateSignals": 0
+    }
+   },
+   {
+    "key": "freshness",
+    "status": "fail",
+    "score": 0,
+    "evidence": {
+     "reason": "no date markup"
+    }
+   },
+   {
+    "key": "readability",
+    "status": "warn",
+    "score": 0.5,
+    "evidence": {
+     "language": "en",
+     "formula": "flesch",
+     "readingScore": 76,
+     "wordsPerSentence": 8.7,
+     "syllablesPerWord": 1.4,
+     "lettersPerWord": 4.5,
+     "wordsPerParagraph": 12,
+     "mobileLinesPerParagraph": 2
+    }
+   },
+   {
+    "key": "length",
+    "status": "fail",
+    "score": 0,
+    "evidence": {
+     "words": 343
+    }
+   },
+   {
+    "key": "youtube-embed",
+    "status": "fail",
+    "score": 0,
+    "evidence": {
+     "youtubeEmbed": false
+    }
+   },
+   {
+    "key": "product-description-opening",
+    "status": "na",
+    "score": null,
+    "evidence": {
+     "reason": "not a product page"
+    }
+   },
+   {
+    "key": "https",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "https": true,
+     "mixedContentRefs": 0
+    }
+   },
+   {
+    "key": "ai-bot-access",
+    "status": "warn",
+    "score": 0.5,
+    "evidence": {
+     "aiBotsMentioned": [],
+     "blocked": false,
+     "blockedBots": []
+    }
+   },
+   {
+    "key": "llms-txt-presence",
+    "status": "fail",
+    "score": 0,
+    "evidence": {
+     "llmsTxt": false
+    }
+   },
+   {
+    "key": "canonical",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "canonical": "https://zerosumsolutions.com"
+    }
+   },
+   {
+    "key": "viewport",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "viewport": true
+    }
+   },
+   {
+    "key": "twitter-card",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "card": "summary_large_image",
+     "hasImage": true
+    }
+   },
+   {
+    "key": "meta-description",
+    "status": "warn",
+    "score": 0.5,
+    "evidence": {
+     "length": 215
+    }
+   },
+   {
+    "key": "first-person",
+    "status": "fail",
+    "score": 0,
+    "evidence": {
+     "language": "en",
+     "firstPersonSentences": 0,
+     "sentences": 31
+    }
+   },
+   {
+    "key": "privacy-terms",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "privacy": true,
+     "terms": true
+    }
+   },
+   {
+    "key": "contact-info",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "mailto": true,
+     "tel": false,
+     "contactLink": true,
+     "emailInText": true
+    }
+   }
+  ]
+ },
+ {
+  "url": "https://zerosumsolutions.com/services",
+  "totalScore": 0.5158424908424908,
+  "categoryScores": {
+   "structure": {
+    "score": 0.6538461538461539,
+    "evaluated": 13,
+    "total": 13
+   },
+   "authority": {
+    "score": 0.2857142857142857,
+    "evaluated": 7,
+    "total": 8
+   },
+   "content": {
+    "score": 0.3333333333333333,
+    "evaluated": 3,
+    "total": 12
+   },
+   "trust": {
+    "score": 0.7857142857142857,
+    "evaluated": 7,
+    "total": 7
+   },
+   "eeat": {
+    "score": 0.6666666666666666,
+    "evaluated": 3,
+    "total": 8
+   }
+  },
+  "signals": [
+   {
+    "key": "structural-depth",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "depth": 3,
+     "levelSkips": 0,
+     "levels": [
+      1,
+      2,
+      3
+     ]
+    }
+   },
+   {
+    "key": "internal-linking",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "internalLinks": 24
+    }
+   },
+   {
+    "key": "page-weight",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "htmlKb": 59
+    }
+   },
+   {
+    "key": "json-ld-presence",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "blockCount": 1
+    }
+   },
+   {
+    "key": "json-ld-validity",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "blocks": 1,
+     "parsed": 1,
+     "wellFormedNodes": 1
+    }
+   },
+   {
+    "key": "json-ld-relevance",
+    "status": "warn",
+    "score": 0.5,
+    "evidence": {
+     "types": [
+      "professionalservice"
+     ]
+    }
+   },
+   {
+    "key": "faq-schema",
+    "status": "fail",
+    "score": 0,
+    "evidence": {
+     "faqPage": false,
+     "questionCount": 0
+    }
+   },
+   {
+    "key": "h1-quality",
+    "status": "fail",
+    "score": 0,
+    "evidence": {
+     "count": 1,
+     "length": 8,
+     "text": "Services"
+    }
+   },
+   {
+    "key": "h2-coverage",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "h2Count": 7
+    }
+   },
+   {
+    "key": "lists",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "lists": 15,
+     "listsWith3PlusItems": 11
+    }
+   },
+   {
+    "key": "tables",
+    "status": "fail",
+    "score": 0,
+    "evidence": {
+     "tables": 0,
+     "structuredTables": 0
+    }
+   },
+   {
+    "key": "alt-text",
+    "status": "fail",
+    "score": 0,
+    "evidence": {
+     "images": 7,
+     "withAlt": 0,
+     "ratio": 0
+    }
+   },
+   {
+    "key": "open-graph",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "present": [
+      "og:title",
+      "og:description",
+      "og:image",
+      "og:type"
+     ],
+     "missing": []
+    }
+   },
+   {
+    "key": "outbound-authority-links",
+    "status": "fail",
+    "score": 0,
+    "evidence": {
+     "authorityHosts": [],
+     "count": 0,
+     "authorityKinds": {},
+     "otherHosts": [],
+     "trustedSources": []
+    }
+   },
+   {
+    "key": "citation-density",
+    "status": "fail",
+    "score": 0,
+    "evidence": {
+     "outboundLinks": 0,
+     "words": 488,
+     "per1000Words": 0
+    }
+   },
+   {
+    "key": "statistic-density",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "numericClaims": 26,
+     "per1000Words": 53.3
+    }
+   },
+   {
+    "key": "quotations",
+    "status": "fail",
+    "score": 0,
+    "evidence": {
+     "quotations": 0
+    }
+   },
+   {
+    "key": "author-byline",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "schemaAuthor": false,
+     "metaAuthor": true,
+     "relAuthor": false,
+     "textByline": false
+    }
+   },
+   {
+    "key": "date-markup",
+    "status": "fail",
+    "score": 0,
+    "evidence": {
+     "dateSignals": 0
+    }
+   },
+   {
+    "key": "freshness",
+    "status": "fail",
+    "score": 0,
+    "evidence": {
+     "reason": "no date markup"
+    }
+   },
+   {
+    "key": "readability",
+    "status": "warn",
+    "score": 0.5,
+    "evidence": {
+     "language": "en",
+     "formula": "flesch",
+     "readingScore": 75,
+     "wordsPerSentence": 7.9,
+     "syllablesPerWord": 1.5,
+     "lettersPerWord": 4.7,
+     "wordsPerParagraph": 11,
+     "mobileLinesPerParagraph": 2
+    }
+   },
+   {
+    "key": "length",
+    "status": "warn",
+    "score": 0.5,
+    "evidence": {
+     "words": 488
+    }
+   },
+   {
+    "key": "youtube-embed",
+    "status": "fail",
+    "score": 0,
+    "evidence": {
+     "youtubeEmbed": false
+    }
+   },
+   {
+    "key": "product-description-opening",
+    "status": "na",
+    "score": null,
+    "evidence": {
+     "reason": "not a product page"
+    }
+   },
+   {
+    "key": "https",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "https": true,
+     "mixedContentRefs": 0
+    }
+   },
+   {
+    "key": "ai-bot-access",
+    "status": "warn",
+    "score": 0.5,
+    "evidence": {
+     "aiBotsMentioned": [],
+     "blocked": false,
+     "blockedBots": []
+    }
+   },
+   {
+    "key": "llms-txt-presence",
+    "status": "fail",
+    "score": 0,
+    "evidence": {
+     "llmsTxt": false
+    }
+   },
+   {
+    "key": "canonical",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "canonical": "https://zerosumsolutions.com/services"
+    }
+   },
+   {
+    "key": "viewport",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "viewport": true
+    }
+   },
+   {
+    "key": "twitter-card",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "card": "summary_large_image",
+     "hasImage": true
+    }
+   },
+   {
+    "key": "meta-description",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "length": 102
+    }
+   },
+   {
+    "key": "first-person",
+    "status": "fail",
+    "score": 0,
+    "evidence": {
+     "language": "en",
+     "firstPersonSentences": 0,
+     "sentences": 58
+    }
+   },
+   {
+    "key": "privacy-terms",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "privacy": true,
+     "terms": true
+    }
+   },
+   {
+    "key": "contact-info",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "mailto": true,
+     "tel": false,
+     "contactLink": true,
+     "emailInText": true
+    }
+   }
+  ]
+ },
+ {
+  "url": "https://zerosumsolutions.com/about",
+  "totalScore": 0.47417582417582416,
+  "categoryScores": {
+   "structure": {
+    "score": 0.6538461538461539,
+    "evaluated": 13,
+    "total": 13
+   },
+   "authority": {
+    "score": 0.2857142857142857,
+    "evaluated": 7,
+    "total": 8
+   },
+   "content": {
+    "score": 0.16666666666666666,
+    "evaluated": 3,
+    "total": 12
+   },
+   "trust": {
+    "score": 0.7857142857142857,
+    "evaluated": 7,
+    "total": 7
+   },
+   "eeat": {
+    "score": 0.6666666666666666,
+    "evaluated": 3,
+    "total": 8
+   }
+  },
+  "signals": [
+   {
+    "key": "structural-depth",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "depth": 3,
+     "levelSkips": 0,
+     "levels": [
+      1,
+      2,
+      3
+     ]
+    }
+   },
+   {
+    "key": "internal-linking",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "internalLinks": 24
+    }
+   },
+   {
+    "key": "page-weight",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "htmlKb": 51
+    }
+   },
+   {
+    "key": "json-ld-presence",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "blockCount": 1
+    }
+   },
+   {
+    "key": "json-ld-validity",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "blocks": 1,
+     "parsed": 1,
+     "wellFormedNodes": 1
+    }
+   },
+   {
+    "key": "json-ld-relevance",
+    "status": "warn",
+    "score": 0.5,
+    "evidence": {
+     "types": [
+      "professionalservice"
+     ]
+    }
+   },
+   {
+    "key": "faq-schema",
+    "status": "fail",
+    "score": 0,
+    "evidence": {
+     "faqPage": false,
+     "questionCount": 0
+    }
+   },
+   {
+    "key": "h1-quality",
+    "status": "fail",
+    "score": 0,
+    "evidence": {
+     "count": 1,
+     "length": 5,
+     "text": "About"
+    }
+   },
+   {
+    "key": "h2-coverage",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "h2Count": 4
+    }
+   },
+   {
+    "key": "lists",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "lists": 6,
+     "listsWith3PlusItems": 4
+    }
+   },
+   {
+    "key": "tables",
+    "status": "fail",
+    "score": 0,
+    "evidence": {
+     "tables": 0,
+     "structuredTables": 0
+    }
+   },
+   {
+    "key": "alt-text",
+    "status": "fail",
+    "score": 0,
+    "evidence": {
+     "images": 7,
+     "withAlt": 0,
+     "ratio": 0
+    }
+   },
+   {
+    "key": "open-graph",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "present": [
+      "og:title",
+      "og:description",
+      "og:image",
+      "og:type"
+     ],
+     "missing": []
+    }
+   },
+   {
+    "key": "outbound-authority-links",
+    "status": "fail",
+    "score": 0,
+    "evidence": {
+     "authorityHosts": [],
+     "count": 0,
+     "authorityKinds": {},
+     "otherHosts": [],
+     "trustedSources": []
+    }
+   },
+   {
+    "key": "citation-density",
+    "status": "fail",
+    "score": 0,
+    "evidence": {
+     "outboundLinks": 0,
+     "words": 241,
+     "per1000Words": 0
+    }
+   },
+   {
+    "key": "statistic-density",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "numericClaims": 6,
+     "per1000Words": 24.9
+    }
+   },
+   {
+    "key": "quotations",
+    "status": "fail",
+    "score": 0,
+    "evidence": {
+     "quotations": 0
+    }
+   },
+   {
+    "key": "author-byline",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "schemaAuthor": false,
+     "metaAuthor": true,
+     "relAuthor": false,
+     "textByline": false
+    }
+   },
+   {
+    "key": "date-markup",
+    "status": "fail",
+    "score": 0,
+    "evidence": {
+     "dateSignals": 0
+    }
+   },
+   {
+    "key": "freshness",
+    "status": "fail",
+    "score": 0,
+    "evidence": {
+     "reason": "no date markup"
+    }
+   },
+   {
+    "key": "readability",
+    "status": "warn",
+    "score": 0.5,
+    "evidence": {
+     "language": "en",
+     "formula": "flesch",
+     "readingScore": 78,
+     "wordsPerSentence": 7.2,
+     "syllablesPerWord": 1.4,
+     "lettersPerWord": 4.5,
+     "wordsPerParagraph": 10,
+     "mobileLinesPerParagraph": 2
+    }
+   },
+   {
+    "key": "length",
+    "status": "fail",
+    "score": 0,
+    "evidence": {
+     "words": 241
+    }
+   },
+   {
+    "key": "youtube-embed",
+    "status": "fail",
+    "score": 0,
+    "evidence": {
+     "youtubeEmbed": false
+    }
+   },
+   {
+    "key": "product-description-opening",
+    "status": "na",
+    "score": null,
+    "evidence": {
+     "reason": "not a product page"
+    }
+   },
+   {
+    "key": "https",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "https": true,
+     "mixedContentRefs": 0
+    }
+   },
+   {
+    "key": "ai-bot-access",
+    "status": "warn",
+    "score": 0.5,
+    "evidence": {
+     "aiBotsMentioned": [],
+     "blocked": false,
+     "blockedBots": []
+    }
+   },
+   {
+    "key": "llms-txt-presence",
+    "status": "fail",
+    "score": 0,
+    "evidence": {
+     "llmsTxt": false
+    }
+   },
+   {
+    "key": "canonical",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "canonical": "https://zerosumsolutions.com/about"
+    }
+   },
+   {
+    "key": "viewport",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "viewport": true
+    }
+   },
+   {
+    "key": "twitter-card",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "card": "summary_large_image",
+     "hasImage": true
+    }
+   },
+   {
+    "key": "meta-description",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "length": 94
+    }
+   },
+   {
+    "key": "first-person",
+    "status": "fail",
+    "score": 0,
+    "evidence": {
+     "language": "en",
+     "firstPersonSentences": 0,
+     "sentences": 26
+    }
+   },
+   {
+    "key": "privacy-terms",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "privacy": true,
+     "terms": true
+    }
+   },
+   {
+    "key": "contact-info",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "mailto": true,
+     "tel": false,
+     "contactLink": true,
+     "emailInText": true
+    }
+   }
+  ]
+ },
+ {
+  "url": "https://zerosumsolutions.com/for/jewelers",
+  "totalScore": 0.5695970695970696,
+  "categoryScores": {
+   "structure": {
+    "score": 0.7307692307692307,
+    "evaluated": 13,
+    "total": 13
+   },
+   "authority": {
+    "score": 0.2857142857142857,
+    "evaluated": 7,
+    "total": 8
+   },
+   "content": {
+    "score": 0.5,
+    "evaluated": 3,
+    "total": 12
+   },
+   "trust": {
+    "score": 0.7142857142857143,
+    "evaluated": 7,
+    "total": 7
+   },
+   "eeat": {
+    "score": 0.6666666666666666,
+    "evaluated": 3,
+    "total": 8
+   }
+  },
+  "signals": [
+   {
+    "key": "structural-depth",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "depth": 3,
+     "levelSkips": 0,
+     "levels": [
+      1,
+      2,
+      3
+     ]
+    }
+   },
+   {
+    "key": "internal-linking",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "internalLinks": 25
+    }
+   },
+   {
+    "key": "page-weight",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "htmlKb": 68
+    }
+   },
+   {
+    "key": "json-ld-presence",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "blockCount": 2
+    }
+   },
+   {
+    "key": "json-ld-validity",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "blocks": 2,
+     "parsed": 2,
+     "wellFormedNodes": 2
+    }
+   },
+   {
+    "key": "json-ld-relevance",
+    "status": "warn",
+    "score": 0.5,
+    "evidence": {
+     "types": [
+      "professionalservice",
+      "service"
+     ]
+    }
+   },
+   {
+    "key": "faq-schema",
+    "status": "fail",
+    "score": 0,
+    "evidence": {
+     "faqPage": false,
+     "questionCount": 0
+    }
+   },
+   {
+    "key": "h1-quality",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "count": 1,
+     "length": 42,
+     "text": "Some bridal enquiries never reach a quote."
+    }
+   },
+   {
+    "key": "h2-coverage",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "h2Count": 8
+    }
+   },
+   {
+    "key": "lists",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "lists": 13,
+     "listsWith3PlusItems": 11
+    }
+   },
+   {
+    "key": "tables",
+    "status": "fail",
+    "score": 0,
+    "evidence": {
+     "tables": 0,
+     "structuredTables": 0
+    }
+   },
+   {
+    "key": "alt-text",
+    "status": "fail",
+    "score": 0,
+    "evidence": {
+     "images": 5,
+     "withAlt": 0,
+     "ratio": 0
+    }
+   },
+   {
+    "key": "open-graph",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "present": [
+      "og:title",
+      "og:description",
+      "og:image",
+      "og:type"
+     ],
+     "missing": []
+    }
+   },
+   {
+    "key": "outbound-authority-links",
+    "status": "fail",
+    "score": 0,
+    "evidence": {
+     "authorityHosts": [],
+     "count": 0,
+     "authorityKinds": {},
+     "otherHosts": [],
+     "trustedSources": []
+    }
+   },
+   {
+    "key": "citation-density",
+    "status": "fail",
+    "score": 0,
+    "evidence": {
+     "outboundLinks": 0,
+     "words": 828,
+     "per1000Words": 0
+    }
+   },
+   {
+    "key": "statistic-density",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "numericClaims": 36,
+     "per1000Words": 43.5
+    }
+   },
+   {
+    "key": "quotations",
+    "status": "fail",
+    "score": 0,
+    "evidence": {
+     "quotations": 0
+    }
+   },
+   {
+    "key": "author-byline",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "schemaAuthor": false,
+     "metaAuthor": true,
+     "relAuthor": false,
+     "textByline": false
+    }
+   },
+   {
+    "key": "date-markup",
+    "status": "fail",
+    "score": 0,
+    "evidence": {
+     "dateSignals": 0
+    }
+   },
+   {
+    "key": "freshness",
+    "status": "fail",
+    "score": 0,
+    "evidence": {
+     "reason": "no date markup"
+    }
+   },
+   {
+    "key": "readability",
+    "status": "warn",
+    "score": 0.5,
+    "evidence": {
+     "language": "en",
+     "formula": "flesch",
+     "readingScore": 82,
+     "wordsPerSentence": 9.5,
+     "syllablesPerWord": 1.4,
+     "lettersPerWord": 4.4,
+     "wordsPerParagraph": 14,
+     "mobileLinesPerParagraph": 2
+    }
+   },
+   {
+    "key": "length",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "words": 828
+    }
+   },
+   {
+    "key": "youtube-embed",
+    "status": "fail",
+    "score": 0,
+    "evidence": {
+     "youtubeEmbed": false
+    }
+   },
+   {
+    "key": "product-description-opening",
+    "status": "na",
+    "score": null,
+    "evidence": {
+     "reason": "not a product page"
+    }
+   },
+   {
+    "key": "https",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "https": true,
+     "mixedContentRefs": 0
+    }
+   },
+   {
+    "key": "ai-bot-access",
+    "status": "warn",
+    "score": 0.5,
+    "evidence": {
+     "aiBotsMentioned": [],
+     "blocked": false,
+     "blockedBots": []
+    }
+   },
+   {
+    "key": "llms-txt-presence",
+    "status": "fail",
+    "score": 0,
+    "evidence": {
+     "llmsTxt": false
+    }
+   },
+   {
+    "key": "canonical",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "canonical": "https://zerosumsolutions.com/for/jewelers"
+    }
+   },
+   {
+    "key": "viewport",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "viewport": true
+    }
+   },
+   {
+    "key": "twitter-card",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "card": "summary_large_image",
+     "hasImage": true
+    }
+   },
+   {
+    "key": "meta-description",
+    "status": "warn",
+    "score": 0.5,
+    "evidence": {
+     "length": 180
+    }
+   },
+   {
+    "key": "first-person",
+    "status": "fail",
+    "score": 0,
+    "evidence": {
+     "language": "en",
+     "firstPersonSentences": 0,
+     "sentences": 81
+    }
+   },
+   {
+    "key": "privacy-terms",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "privacy": true,
+     "terms": true
+    }
+   },
+   {
+    "key": "contact-info",
+    "status": "pass",
+    "score": 1,
+    "evidence": {
+     "mailto": true,
+     "tel": false,
+     "contactLink": true,
+     "emailInText": true
+    }
+   }
+  ]
+ }
+]
