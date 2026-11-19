@@ -1,0 +1,27 @@
+{
+ "ld_blocks": 1,
+ "ld_parse_errors": 0,
+ "ld_types": [
+  "Person",
+  "PostalAddress",
+  "ProfessionalService"
+ ],
+ "has_faqpage": false,
+ "has_logo": false,
+ "has_sameas": false,
+ "has_breadcrumb": false,
+ "headings": 16,
+ "question_headings_n": 0,
+ "question_headings": [],
+ "answer_blocks_40_60w": 0,
+ "answer_blocks_total": 10,
+ "images": 7,
+ "images_without_alt": 7,
+ "words": 542,
+ "details_faq": 0,
+ "has_og": true,
+ "has_canonical": true,
+ "has_date": false,
+ "title_len": 30,
+ "desc_len": 102
+}

@@ -1,0 +1,330 @@
+{
+ "site": "https://www.evensendesign.com",
+ "checked": "2026-11-19 01:52",
+ "own_site": false,
+ "robots_txt": {
+  "status": 200,
+  "is_real_robots": true,
+  "body": "User-agent: *\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\nCrawl-delay: 10\n\nSitemap: https://evensendesign.com/wp-sitemap.xml"
+ },
+ "robots_crawl_delay_honoured": 10.0,
+ "bots": {
+  "GPTBot": {
+   "robots_allows": true
+  },
+  "OAI-SearchBot": {
+   "robots_allows": true
+  },
+  "ChatGPT-User": {
+   "robots_allows": true
+  },
+  "ClaudeBot": {
+   "robots_allows": true
+  },
+  "Claude-SearchBot": {
+   "robots_allows": true
+  },
+  "Claude-User": {
+   "robots_allows": true
+  },
+  "PerplexityBot": {
+   "robots_allows": true
+  },
+  "Perplexity-User": {
+   "robots_allows": true
+  },
+  "Google-Extended": {
+   "robots_allows": true
+  },
+  "Googlebot": {
+   "robots_allows": true
+  },
+  "Bingbot": {
+   "robots_allows": true
+  },
+  "Applebot-Extended": {
+   "robots_allows": true
+  },
+  "CCBot": {
+   "robots_allows": true
+  },
+  "Bytespider": {
+   "robots_allows": true
+  }
+ },
+ "files": {
+  "/llms.txt": {
+   "status": 404,
+   "bytes": 0,
+   "html_fallback": false
+  },
+  "/sitemap.xml": {
+   "status": 200,
+   "bytes": 459,
+   "html_fallback": false
+  },
+  "/wp-sitemap.xml": {
+   "status": 200,
+   "bytes": 459,
+   "html_fallback": false
+  }
+ },
+ "sitemap_found": true,
+ "home_status": 200,
+ "sitemap_urls": [
+  "https://www.evensendesign.com/",
+  "https://evensendesign.com/contact/",
+  "https://evensendesign.com/services/",
+  "https://evensendesign.com/about/",
+  "https://evensendesign.com/",
+  "https://evensendesign.com/details/",
+  "https://evensendesign.com/tour/",
+  "https://evensendesign.com/press/",
+  "https://evensendesign.com/team/",
+  "https://evensendesign.com/portfolio/",
+  "https://evensendesign.com/porfolio/westlake-renovation/",
+  "https://evensendesign.com/porfolio/nueces-office/",
+  "https://evensendesign.com/porfolio/travis-heights-modern/",
+  "https://evensendesign.com/porfolio/westlake-addition/",
+  "https://evensendesign.com/porfolio/austin-tech-hq/",
+  "https://evensendesign.com/porfolio/south-first-modern/",
+  "https://evensendesign.com/porfolio/forest-hills-tudor/",
+  "https://evensendesign.com/porfolio/four-seasons-residence/",
+  "https://evensendesign.com/porfolio/the-austonian-penthouse/",
+  "https://evensendesign.com/porfolio/austonian-penthouse-the-next-chapter/",
+  "https://evensendesign.com/porfolio/north-austin-salon/",
+  "https://evensendesign.com/porfolio/highland-hills-midcentury/",
+  "https://evensendesign.com/porfolio/tarrytown-colonial/",
+  "https://evensendesign.com/porfolio/the-austonian-club/",
+  "https://evensendesign.com/porfolio/seven-oaks-residence/",
+  "https://evensendesign.com/author/evensendesistg/"
+ ],
+ "pages": {
+  "https://www.evensendesign.com/": {
+   "status": 200,
+   "title": "Evensen Design \u2013 Evensen Design",
+   "meta_description_len": 0,
+   "h1": [
+    "Interiors that feel collected, layered & deeply personal",
+    "Austonian Penthouse\u200b\u200b\u200b"
+   ],
+   "ld_types": [],
+   "has_faqpage": false,
+   "has_logo": false,
+   "has_sameas": false,
+   "has_telephone_ld": false,
+   "has_address_ld": false,
+   "has_hours_ld": false,
+   "has_rating_ld": false,
+   "has_product_or_offer_ld": false,
+   "has_breadcrumb": false,
+   "headings": 10,
+   "question_headings": [
+    "your environment and everything in it should resonate with you \u2014 otherwise, what's the point?"
+   ],
+   "answer_blocks_40_60w": 0,
+   "answer_blocks_total": 3,
+   "images": 6,
+   "images_without_alt": 0,
+   "images_empty_alt": 6,
+   "words": 182,
+   "phone_on_page": true,
+   "street_address_on_page": true,
+   "prices_on_page": [],
+   "social_links": [
+    "http://instagram.com/EvensenDesign",
+    "https://www.google.com/maps/place/807+Nueces+St,+Austin,+TX+78701/@30.2719696,-97.7494875,17z/data=!3m1!4b1!4m5!3m4!1s0x8644b50c777036f3:0xaf199f8870015e68!8m2!3d30.271965!4d-97.7472935"
+   ],
+   "has_details_faq": false,
+   "has_og": false,
+   "has_canonical": true,
+   "has_date": false
+  },
+  "https://evensendesign.com/contact/": {
+   "status": 200,
+   "title": "Contact \u2013 Evensen Design",
+   "meta_description_len": 0,
+   "h1": [
+    "Let\u2019s create a space with a story of its own."
+   ],
+   "ld_types": [],
+   "has_faqpage": false,
+   "has_logo": false,
+   "has_sameas": false,
+   "has_telephone_ld": false,
+   "has_address_ld": false,
+   "has_hours_ld": false,
+   "has_rating_ld": false,
+   "has_product_or_offer_ld": false,
+   "has_breadcrumb": false,
+   "headings": 2,
+   "question_headings": [],
+   "answer_blocks_40_60w": 0,
+   "answer_blocks_total": 0,
+   "images": 5,
+   "images_without_alt": 0,
+   "images_empty_alt": 5,
+   "words": 99,
+   "phone_on_page": true,
+   "street_address_on_page": true,
+   "prices_on_page": [],
+   "social_links": [
+    "http://instagram.com/EvensenDesign",
+    "https://www.google.com/maps/place/807+Nueces+St,+Austin,+TX+78701/@30.2719696,-97.7494875,17z/data=!3m1!4b1!4m5!3m4!1s0x8644b50c777036f3:0xaf199f8870015e68!8m2!3d30.271965!4d-97.7472935"
+   ],
+   "has_details_faq": false,
+   "has_og": false,
+   "has_canonical": true,
+   "has_date": false
+  },
+  "https://evensendesign.com/services/": {
+   "status": 200,
+   "title": "Services \u2013 Evensen Design",
+   "meta_description_len": 0,
+   "h1": [
+    "Let\u2019s create a space with a story of its own."
+   ],
+   "ld_types": [],
+   "has_faqpage": false,
+   "has_logo": false,
+   "has_sameas": false,
+   "has_telephone_ld": false,
+   "has_address_ld": false,
+   "has_hours_ld": false,
+   "has_rating_ld": false,
+   "has_product_or_offer_ld": false,
+   "has_breadcrumb": false,
+   "headings": 5,
+   "question_headings": [],
+   "answer_blocks_40_60w": 1,
+   "answer_blocks_total": 3,
+   "images": 7,
+   "images_without_alt": 0,
+   "images_empty_alt": 7,
+   "words": 273,
+   "phone_on_page": true,
+   "street_address_on_page": true,
+   "prices_on_page": [],
+   "social_links": [
+    "http://instagram.com/EvensenDesign",
+    "https://www.google.com/maps/place/807+Nueces+St,+Austin,+TX+78701/@30.2719696,-97.7494875,17z/data=!3m1!4b1!4m5!3m4!1s0x8644b50c777036f3:0xaf199f8870015e68!8m2!3d30.271965!4d-97.7472935"
+   ],
+   "has_details_faq": false,
+   "has_og": false,
+   "has_canonical": true,
+   "has_date": false
+  },
+  "https://evensendesign.com/about/": {
+   "status": 200,
+   "title": "About \u2013 Evensen Design",
+   "meta_description_len": 0,
+   "h1": [
+    "Evensen Design Is An Austin Based Interior Design Studio Creating collected, character-rich spaces throughout Texas and beyond."
+   ],
+   "ld_types": [],
+   "has_faqpage": false,
+   "has_logo": false,
+   "has_sameas": false,
+   "has_telephone_ld": false,
+   "has_address_ld": false,
+   "has_hours_ld": false,
+   "has_rating_ld": false,
+   "has_product_or_offer_ld": false,
+   "has_breadcrumb": false,
+   "headings": 11,
+   "question_headings": [],
+   "answer_blocks_40_60w": 2,
+   "answer_blocks_total": 5,
+   "images": 5,
+   "images_without_alt": 0,
+   "images_empty_alt": 5,
+   "words": 522,
+   "phone_on_page": true,
+   "street_address_on_page": true,
+   "prices_on_page": [],
+   "social_links": [
+    "http://instagram.com/EvensenDesign",
+    "https://www.google.com/maps/place/807+Nueces+St,+Austin,+TX+78701/@30.2719696,-97.7494875,17z/data=!3m1!4b1!4m5!3m4!1s0x8644b50c777036f3:0xaf199f8870015e68!8m2!3d30.271965!4d-97.7472935"
+   ],
+   "has_details_faq": false,
+   "has_og": false,
+   "has_canonical": true,
+   "has_date": false
+  },
+  "https://evensendesign.com/": {
+   "status": 200,
+   "title": "Evensen Design \u2013 Evensen Design",
+   "meta_description_len": 0,
+   "h1": [
+    "Interiors that feel collected, layered & deeply personal",
+    "Austonian Penthouse\u200b\u200b\u200b"
+   ],
+   "ld_types": [],
+   "has_faqpage": false,
+   "has_logo": false,
+   "has_sameas": false,
+   "has_telephone_ld": false,
+   "has_address_ld": false,
+   "has_hours_ld": false,
+   "has_rating_ld": false,
+   "has_product_or_offer_ld": false,
+   "has_breadcrumb": false,
+   "headings": 10,
+   "question_headings": [
+    "your environment and everything in it should resonate with you \u2014 otherwise, what's the point?"
+   ],
+   "answer_blocks_40_60w": 0,
+   "answer_blocks_total": 3,
+   "images": 6,
+   "images_without_alt": 0,
+   "images_empty_alt": 6,
+   "words": 182,
+   "phone_on_page": true,
+   "street_address_on_page": true,
+   "prices_on_page": [],
+   "social_links": [
+    "http://instagram.com/EvensenDesign",
+    "https://www.google.com/maps/place/807+Nueces+St,+Austin,+TX+78701/@30.2719696,-97.7494875,17z/data=!3m1!4b1!4m5!3m4!1s0x8644b50c777036f3:0xaf199f8870015e68!8m2!3d30.271965!4d-97.7472935"
+   ],
+   "has_details_faq": false,
+   "has_og": false,
+   "has_canonical": true,
+   "has_date": false
+  },
+  "https://evensendesign.com/details/": {
+   "status": 200,
+   "title": "Details \u2013 Evensen Design",
+   "meta_description_len": 0,
+   "h1": [],
+   "ld_types": [],
+   "has_faqpage": false,
+   "has_logo": false,
+   "has_sameas": false,
+   "has_telephone_ld": false,
+   "has_address_ld": false,
+   "has_hours_ld": false,
+   "has_rating_ld": false,
+   "has_product_or_offer_ld": false,
+   "has_breadcrumb": false,
+   "headings": 2,
+   "question_headings": [],
+   "answer_blocks_40_60w": 0,
+   "answer_blocks_total": 1,
+   "images": 4,
+   "images_without_alt": 0,
+   "images_empty_alt": 4,
+   "words": 50,
+   "phone_on_page": true,
+   "street_address_on_page": true,
+   "prices_on_page": [],
+   "social_links": [
+    "http://instagram.com/EvensenDesign",
+    "https://www.google.com/maps/place/807+Nueces+St,+Austin,+TX+78701/@30.2719696,-97.7494875,17z/data=!3m1!4b1!4m5!3m4!1s0x8644b50c777036f3:0xaf199f8870015e68!8m2!3d30.271965!4d-97.7472935"
+   ],
+   "has_details_faq": false,
+   "has_og": false,
+   "has_canonical": true,
+   "has_date": false
+  }
+ }
+}

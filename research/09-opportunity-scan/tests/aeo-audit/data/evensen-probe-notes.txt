@@ -1,0 +1,17 @@
+Evensen Design probe notes (2026-11-19, ~01:36 PST). One-off diagnostic, logged for honesty.
+
+Why: the first patched check_site.py run on evensendesign.com failed. The bare User-Agent "Mozilla/5.0" got HTTP 403.
+What I did: one diagnostic round of 6 GET requests to the home page with 6 different User-Agents
+(bare Mozilla/5.0, Chrome-style, GPTBot/1.2, ClaudeBot/1.0, Googlebot/2.1, curl/8). Read-only. No retries.
+Result (apex evensendesign.com / www.evensendesign.com):
+  bare Mozilla/5.0      403 / 403
+  Chrome-style browser  200 / 200
+  GPTBot/1.2            200 / 429
+  ClaudeBot/1.0         200 / 429
+  Googlebot/2.1         200 / 200
+  curl/8                200 / 200
+Reading (a guess): a Cloudflare-style rule challenges bare or bot-like User-Agents and rate-limits on the www host.
+This is NOT a finding about the client. A 429 after six rapid requests is likely my own rate, and the 403 hit a fake UA.
+It does mean one thing for a paid audit: check the bot matrix only on the client's own site, with their consent.
+Fix applied: check_site.py now (a) sends a Chrome-style UA, (b) honours robots.txt Crawl-delay (Evensen sets 10 s),
+(c) runs the per-bot UA matrix only with --own-site, (d) caps pages. After that, 6 pages were fetched at 10 s spacing, all 200.

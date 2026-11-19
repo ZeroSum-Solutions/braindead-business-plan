@@ -1,0 +1,759 @@
+{
+  "url": "https://zs-draft.test/",
+  "scannedAt": "2026-11-19T09:46:30.510Z",
+  "discovery": {
+    "robotsTxt": {
+      "exists": true,
+      "content": "User-Agent: *\nAllow: /\n\nSitemap: https://zs-draft.test/sitemap.xml\n",
+      "hasAiDisallow": false
+    },
+    "llmsTxt": {
+      "exists": false,
+      "contentLength": 0,
+      "content": null
+    },
+    "llmsFullTxt": {
+      "exists": false,
+      "contentLength": 0
+    },
+    "sitemap": {
+      "exists": true,
+      "urls": [
+        "https://zs-draft.test/"
+      ]
+    },
+    "aiIndex": {
+      "exists": false,
+      "content": null
+    },
+    "homepage": {
+      "url": "https://zs-draft.test/"
+    },
+    "botAccess": [
+      {
+        "bot": "GPTBot",
+        "company": "OpenAI",
+        "purpose": "AI training & ChatGPT",
+        "allowed": true
+      },
+      {
+        "bot": "ChatGPT-User",
+        "company": "OpenAI",
+        "purpose": "ChatGPT browsing",
+        "allowed": true
+      },
+      {
+        "bot": "OAI-SearchBot",
+        "company": "OpenAI",
+        "purpose": "ChatGPT search",
+        "allowed": true
+      },
+      {
+        "bot": "ClaudeBot",
+        "company": "Anthropic",
+        "purpose": "Claude AI training",
+        "allowed": true
+      },
+      {
+        "bot": "Claude-User",
+        "company": "Anthropic",
+        "purpose": "Claude web access",
+        "allowed": true
+      },
+      {
+        "bot": "Claude-SearchBot",
+        "company": "Anthropic",
+        "purpose": "Claude search",
+        "allowed": true
+      },
+      {
+        "bot": "anthropic-ai",
+        "company": "Anthropic",
+        "purpose": "Claude training (legacy)",
+        "allowed": true
+      },
+      {
+        "bot": "Google-Extended",
+        "company": "Google",
+        "purpose": "Gemini AI training",
+        "allowed": true
+      },
+      {
+        "bot": "Gemini-Deep-Research",
+        "company": "Google",
+        "purpose": "Gemini Deep Research",
+        "allowed": true
+      },
+      {
+        "bot": "PerplexityBot",
+        "company": "Perplexity",
+        "purpose": "Perplexity search",
+        "allowed": true
+      },
+      {
+        "bot": "Perplexity-User",
+        "company": "Perplexity",
+        "purpose": "Perplexity browsing",
+        "allowed": true
+      },
+      {
+        "bot": "Bytespider",
+        "company": "ByteDance",
+        "purpose": "TikTok / Doubao AI",
+        "allowed": true
+      },
+      {
+        "bot": "CCBot",
+        "company": "Common Crawl",
+        "purpose": "Open training datasets",
+        "allowed": true
+      },
+      {
+        "bot": "Meta-ExternalAgent",
+        "company": "Meta",
+        "purpose": "Llama AI training",
+        "allowed": true
+      },
+      {
+        "bot": "FacebookBot",
+        "company": "Meta",
+        "purpose": "Meta link previews & AI",
+        "allowed": true
+      },
+      {
+        "bot": "Amazonbot",
+        "company": "Amazon",
+        "purpose": "Alexa & Rufus AI",
+        "allowed": true
+      },
+      {
+        "bot": "Applebot-Extended",
+        "company": "Apple",
+        "purpose": "Apple Intelligence",
+        "allowed": true
+      },
+      {
+        "bot": "cohere-ai",
+        "company": "Cohere",
+        "purpose": "Cohere AI training",
+        "allowed": true
+      },
+      {
+        "bot": "DuckAssistBot",
+        "company": "DuckDuckGo",
+        "purpose": "DuckAssist AI answers",
+        "allowed": true
+      },
+      {
+        "bot": "GrokBot",
+        "company": "xAI",
+        "purpose": "Grok AI training",
+        "allowed": true
+      },
+      {
+        "bot": "AI2Bot",
+        "company": "Allen AI",
+        "purpose": "Academic AI research",
+        "allowed": true
+      },
+      {
+        "bot": "YouBot",
+        "company": "You.com",
+        "purpose": "You.com AI search",
+        "allowed": true
+      },
+      {
+        "bot": "PetalBot",
+        "company": "Huawei",
+        "purpose": "Petal Search & AI",
+        "allowed": true
+      }
+    ]
+  },
+  "pages": [
+    {
+      "url": "https://zs-draft.test/",
+      "pathname": "/",
+      "title": "Zero Sum vs Evenbuilt: business systems studios in Los Angeles",
+      "description": "Zero Sum vs Evenbuilt: two Los Angeles studios compared. What each builds, how each starts, and what we could not check about Evenbuilt as of 19 Nov 2026.",
+      "content": "[Zero Sum](https://zerosumsolutions.com/) › Zero Sum vs Evenbuilt\n\n## Zero Sum vs Evenbuilt\n\nPublished 19 November 2026 · Updated 19 November 2026 · Facts about Evenbuilt are as of 19 November 2026. Draft for review.\n\nTwo Los Angeles studios, one comparison. We wrote this page from Zero Sum's own site and from what we could confirm about Evenbuilt. For Evenbuilt, that is very little.\n\n## What is the difference between Zero Sum and Evenbuilt?\n\nZero Sum fixes one costly workflow at a time, inside the software a business already pays for, on a fixed quote with tests agreed first. Evenbuilt is described by an AI answer as a studio that builds portals, dashboards and custom web apps. We could not check that against Evenbuilt's own site.\n\nBoth are described as Los Angeles studios run by a founder. That is where the facts we can stand behind end for Evenbuilt. Read the \"What we could not check\" note below before you use this page to decide.\n\n## What we could not check\n\nOn 19 November 2026, evenbuilt.com did not load a site. It returned a hosting-platform error page, so we could not read Evenbuilt's own description of its work, prices or terms. Everything here about Evenbuilt comes from one AI answer (ChatGPT, 19 November 2026) and has not been checked against their site. A site that is down on one day may be fine the next.\n\nNothing on this page says Evenbuilt lacks a feature, a price or a guarantee. \"Not read\" means we could not read it. If you work at Evenbuilt and something here is wrong, email devin@zerosumsolutions.com and we will correct it.\n\n## Zero Sum and Evenbuilt at a glance\n\nEvenbuilt column: as of 19 November 2026. Source: one AI answer, not checked against their site.\n\nQuestion\n\nZero Sum\n\nEvenbuilt (as of 19 Nov 2026)\n\nBased\n\nLos Angeles. In person across Southern California, remote everywhere else.\n\nLos Angeles, per an AI answer. Not checked.\n\nWho does the work\n\nOne founder, Devin Wiggins. AI agents do parts of the build; he checks the result.\n\n\"Founder-run\", per an AI answer. Not checked.\n\nWhat it builds\n\nOne workflow at a time inside your existing tools. Dashboards, apps and a command centre as later milestones.\n\nPortals, dashboards, custom web apps and connected systems, per an AI answer. Not checked.\n\nHow it starts\n\nFree 30-minute call, then a $1,000 read-only check that counts toward the build.\n\nNot read. Their site did not load on 19 Nov 2026.\n\nPublished prices\n\nFirst workflow from $5,000. Care from $750 a month. Fixed quote on every project.\n\nNone found. Their site did not load on 19 Nov 2026.\n\nPay and refund terms\n\nHalf before building, half when agreed tests pass. A failed milestone is refunded after 10 business days of fixes.\n\nNot read.\n\nCase studies and reviews\n\nNone published.\n\nNot read.\n\n## What does each studio build?\n\nZero Sum starts with one named workflow, such as enquiry follow-up or booking reminders, built inside your current tools. Dashboards, single-purpose apps and a command centre come later, in milestones. An AI answer says Evenbuilt builds portals, dashboards, custom web apps and connected systems. Evenbuilt's real scope is not confirmed.\n\nThe two can overlap. Zero Sum also builds dashboards and small apps, but only after a first workflow, and each one is quoted and tested as its own milestone. Zero Sum does not sell a software product.\n\n## How much does each studio cost?\n\nZero Sum publishes starting prices: a $1,000 read-only check, a first workflow from $5,000 and Care from $750 a month. Every project gets a fixed quote before work starts. We found no Evenbuilt prices, because their site did not load when we checked on 19 November 2026. Ask them for a written quote.\n\nZero Sum's prices are starting prices in US dollars. Hosting, model usage, software, travel and ad spend are billed at cost and disclosed before signing. Whatever studio you pick, ask what is billed on top of the fee.\n\n## How does each studio manage risk?\n\nZero Sum looks before it touches: read-only access comes first. You and Devin agree the tests before anything is built. Half the fee is due before building and half when the tests pass. If a failed milestone is not fixed in 10 business days, its fee is refunded. We found no Evenbuilt terms to compare.\n\nAfter acceptance, Zero Sum corrects defects for 30 days. Monthly Care is optional and has no contract. Evenbuilt may offer terms of its own. We could not read them, so we say nothing about them.\n\n## Who is Zero Sum best for?\n\nZero Sum fits owner-led businesses that already pay for good software and lose enquiries, bookings or follow-up in the gaps between it. It is not the right fit if you want to replace all your software at once, or want a fixed price for the whole business before anyone has looked at it.\n\nIt is also not the right fit if your software will not allow outside access. The read-only check finds that out before any build starts. Zero Sum is one person, Devin Wiggins. He scopes, builds and tests each project, and AI agents do parts of the build.\n\n## Who is Evenbuilt best for?\n\nPer an AI answer, Evenbuilt suits businesses whose existing software does not fit their workflow and that want a custom internal tool or integration. We have not checked that against Evenbuilt's site. If that describes you, Evenbuilt may be the better fit. Ask them for client references before you hire.\n\nThe same AI answer advises asking any studio for relevant client references. Zero Sum has no published case studies or reviews. Client work appears on its site only with the client's written consent. Ask both studios the same questions.\n\n## Can Zero Sum work with software Evenbuilt built?\n\nWe do not know. We have not seen what Evenbuilt builds or how it is hosted. Zero Sum's $1,000 read-only check finds out whether a system allows outside access. If it blocks access, the work stops there and you get the reason in writing. The check counts toward the build if you go ahead.\n\nZero Sum has no switcher stories to show, so this page has no customer quotes.\n\n## What should you ask any studio before you hire?\n\nAsk each studio to quote the same single workflow, such as enquiry, then follow-up, then booking, then payment. Compare what each quote includes: software fees, documentation, who owns the work, how you export it, running costs and what happens if the tests fail. Then ask for references.\n\n- What can you see in my systems, and is that access read-only first?\n- Who owns the work, and how do I export it?\n- What will it cost to run each month, and who pays for hosting and model usage?\n- What tests must the work pass, and what happens if it fails them?\n- Who does the work, and who answers if it breaks?\n\n## Talk to Devin first\n\nA free 30-minute call with Devin. No purchase required. You leave with a suggested first step and its price, or a plain answer that it isn't a fit.\n\n[Book a free 30-minute call](https://zerosumsolutions.com/book)\n\nOr send your website address to [devin@zerosumsolutions.com](mailto:devin@zerosumsolutions.com). Devin replies with what he would fix first. No call needed.\n\nMore: [services and prices](https://zerosumsolutions.com/services) · [how we work](https://zerosumsolutions.com/process) · [about Zero Sum](https://zerosumsolutions.com/about)\n\n## Sources and dates\n\n- Zero Sum facts: zerosumsolutions.com (home, services, how we work, about), read 19 November 2026.\n\n- Evenbuilt: one ChatGPT answer to the question \"Who are the best business systems studios in Los Angeles for small businesses?\", 19 November 2026. Not verified. The AI called its fit notes its own interpretation of each company's stated services.\n\n- Evenbuilt's own site (evenbuilt.com): did not load on 19 November 2026. Not read. Re-check before you rely on this page.\n\n- Zero Sum writes this page, so it is not a neutral source. Check each claim on both studios' own sites.",
+      "jsonLd": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebPage",
+              "@id": "https://zerosumsolutions.com/vs/evenbuilt#webpage",
+              "url": "https://zerosumsolutions.com/vs/evenbuilt",
+              "name": "Zero Sum vs Evenbuilt: business systems studios in Los Angeles",
+              "description": "Zero Sum vs Evenbuilt: two Los Angeles studios compared. What each builds, how each starts, and what we could not check about Evenbuilt as of 19 Nov 2026.",
+              "inLanguage": "en",
+              "datePublished": "2026-11-19",
+              "dateModified": "2026-11-19",
+              "breadcrumb": {
+                "@id": "https://zerosumsolutions.com/vs/evenbuilt#breadcrumb"
+              },
+              "about": {
+                "@id": "https://zerosumsolutions.com/#business"
+              },
+              "publisher": {
+                "@id": "https://zerosumsolutions.com/#business"
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": "https://zerosumsolutions.com/vs/evenbuilt#breadcrumb",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Zero Sum",
+                  "item": "https://zerosumsolutions.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Zero Sum vs Evenbuilt",
+                  "item": "https://zerosumsolutions.com/vs/evenbuilt"
+                }
+              ]
+            },
+            {
+              "@type": "ProfessionalService",
+              "@id": "https://zerosumsolutions.com/#business",
+              "name": "Zero Sum Solutions",
+              "url": "https://zerosumsolutions.com/",
+              "email": "devin@zerosumsolutions.com",
+              "description": "Business systems studio in Los Angeles. Fixes one costly workflow at a time, inside the software a business already pays for.",
+              "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Los Angeles"
+              },
+              "areaServed": "Southern California, remote elsewhere",
+              "founder": {
+                "@type": "Person",
+                "name": "Devin Wiggins"
+              }
+            },
+            {
+              "@type": "FAQPage",
+              "@id": "https://zerosumsolutions.com/vs/evenbuilt#faq",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "What is the difference between Zero Sum and Evenbuilt?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Zero Sum fixes one costly workflow at a time, inside the software a business already pays for, on a fixed quote with tests agreed first. Evenbuilt is described by an AI answer as a studio that builds portals, dashboards and custom web apps. We could not check that against Evenbuilt's own site."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "What does each studio build?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Zero Sum starts with one named workflow, such as enquiry follow-up or booking reminders, built inside your current tools. Dashboards, single-purpose apps and a command centre come later, in milestones. An AI answer says Evenbuilt builds portals, dashboards, custom web apps and connected systems. Evenbuilt's real scope is not confirmed."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "How much does each studio cost?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Zero Sum publishes starting prices: a $1,000 read-only check, a first workflow from $5,000 and Care from $750 a month. Every project gets a fixed quote before work starts. We found no Evenbuilt prices, because their site did not load when we checked on 19 November 2026. Ask them for a written quote."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "How does each studio manage risk?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Zero Sum looks before it touches: read-only access comes first. You and Devin agree the tests before anything is built. Half the fee is due before building and half when the tests pass. If a failed milestone is not fixed in 10 business days, its fee is refunded. We found no Evenbuilt terms to compare."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Who is Zero Sum best for?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Zero Sum fits owner-led businesses that already pay for good software and lose enquiries, bookings or follow-up in the gaps between it. It is not the right fit if you want to replace all your software at once, or want a fixed price for the whole business before anyone has looked at it."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Who is Evenbuilt best for?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Per an AI answer, Evenbuilt suits businesses whose existing software does not fit their workflow and that want a custom internal tool or integration. We have not checked that against Evenbuilt's site. If that describes you, Evenbuilt may be the better fit. Ask them for client references before you hire."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Can Zero Sum work with software Evenbuilt built?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "We do not know. We have not seen what Evenbuilt builds or how it is hosted. Zero Sum's $1,000 read-only check finds out whether a system allows outside access. If it blocks access, the work stops there and you get the reason in writing. The check counts toward the build if you go ahead."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "What should you ask any studio before you hire?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Ask each studio to quote the same single workflow, such as enquiry, then follow-up, then booking, then payment. Compare what each quote includes: software fees, documentation, who owns the work, how you export it, running costs and what happens if the tests fail. Then ask for references."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "ogTags": {
+        "og:type": "article",
+        "og:site_name": "Zero Sum Solutions",
+        "og:title": "Zero Sum vs Evenbuilt: business systems studios in Los Angeles",
+        "og:description": "Zero Sum vs Evenbuilt: two Los Angeles studios compared. What each builds, how each starts, and what we could not check about Evenbuilt as of 19 Nov 2026.",
+        "og:url": "https://zerosumsolutions.com/vs/evenbuilt",
+        "og:locale": "en_US"
+      }
+    }
+  ],
+  "audit": {
+    "score": 81,
+    "categories": [
+      {
+        "name": "AI Access",
+        "score": 17,
+        "maxScore": 20,
+        "checks": [
+          {
+            "label": "robots.txt exists",
+            "passed": true,
+            "points": 3
+          },
+          {
+            "label": "llms.txt exists",
+            "passed": false,
+            "points": 0
+          },
+          {
+            "label": "sitemap.xml exists",
+            "passed": true,
+            "points": 3
+          },
+          {
+            "label": "No blanket disallow rules blocking AI crawlers",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "Major AI bots allowed (GPTBot, ClaudeBot, Google-Extended, PerplexityBot)",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "23/23 AI crawlers can access site",
+            "passed": true,
+            "points": 3
+          }
+        ]
+      },
+      {
+        "name": "Content Structure",
+        "score": 20,
+        "maxScore": 20,
+        "checks": [
+          {
+            "label": "Pages found",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "Pages with substantial content",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "Heading structure present",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "Well-structured paragraphs",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "Images have alt text (70%+)",
+            "passed": true,
+            "points": 4
+          }
+        ]
+      },
+      {
+        "name": "Schema Presence",
+        "score": 4,
+        "maxScore": 20,
+        "checks": [
+          {
+            "label": "JSON-LD schema found",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "Organization name",
+            "passed": false,
+            "points": 0
+          },
+          {
+            "label": "Organization logo",
+            "passed": false,
+            "points": 0
+          },
+          {
+            "label": "FAQPage or HowTo schema",
+            "passed": false,
+            "points": 0
+          },
+          {
+            "label": "Article/WebPage schema",
+            "passed": false,
+            "points": 0
+          }
+        ]
+      },
+      {
+        "name": "Meta Quality",
+        "score": 20,
+        "maxScore": 20,
+        "checks": [
+          {
+            "label": "Title length (10-70 chars)",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "Description length (50-200 chars)",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "Open Graph tags present",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "80%+ pages have titles",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "Canonical URL set",
+            "passed": true,
+            "points": 4
+          }
+        ]
+      },
+      {
+        "name": "Citability",
+        "score": 20,
+        "maxScore": 20,
+        "checks": [
+          {
+            "label": "Direct answer paragraphs",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "Statistical data present",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "FAQ/Q&A patterns",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "Structured lists",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "500+ total words",
+            "passed": true,
+            "points": 4
+          }
+        ]
+      }
+    ],
+    "issues": [
+      {
+        "category": "AI Access",
+        "severity": "error",
+        "message": "Missing: llms.txt exists",
+        "fix": "Create an llms.txt file describing your site for LLMs. aeo.js generates this automatically."
+      },
+      {
+        "category": "Schema Presence",
+        "severity": "error",
+        "message": "Missing: Organization name",
+        "fix": "Add Organization schema with your company name."
+      },
+      {
+        "category": "Schema Presence",
+        "severity": "error",
+        "message": "Missing: Organization logo",
+        "fix": "Add a logo URL to your Organization schema."
+      },
+      {
+        "category": "Schema Presence",
+        "severity": "error",
+        "message": "Missing: FAQPage or HowTo schema",
+        "fix": "Add FAQPage or HowTo structured data to boost AI citation rate. aeo.js can generate this automatically."
+      },
+      {
+        "category": "Schema Presence",
+        "severity": "error",
+        "message": "Missing: Article/WebPage schema",
+        "fix": "Add Article or WebPage schema to content pages."
+      }
+    ],
+    "suggestions": [
+      "Create an llms.txt file describing your site for LLMs. aeo.js generates this automatically.",
+      "Add Organization schema with your company name.",
+      "Add a logo URL to your Organization schema.",
+      "Add FAQPage or HowTo structured data to boost AI citation rate. aeo.js can generate this automatically.",
+      "Add Article or WebPage schema to content pages."
+    ]
+  },
+  "citability": {
+    "averageScore": 71,
+    "pages": [
+      {
+        "pathname": "/",
+        "score": 71,
+        "dimensions": [
+          {
+            "name": "Answer Blocks",
+            "score": 12,
+            "maxScore": 25,
+            "details": "16 answer-quality paragraphs found"
+          },
+          {
+            "name": "Self-Containment",
+            "score": 25,
+            "maxScore": 25,
+            "details": "95% of paragraphs are self-contained"
+          },
+          {
+            "name": "Statistical Density",
+            "score": 12,
+            "maxScore": 25,
+            "details": "20 statistical claims (1.5 per 100 words)"
+          },
+          {
+            "name": "Structure Quality",
+            "score": 22,
+            "maxScore": 25,
+            "details": "13 headings, 9 list items, avg 32 words/paragraph, has short intro"
+          }
+        ],
+        "hints": [
+          {
+            "type": "suggestion",
+            "message": "2 paragraph(s) depend on surrounding context — rephrase to be self-contained for better AI citation"
+          }
+        ]
+      }
+    ]
+  },
+  "platformHints": [
+    {
+      "platform": "ChatGPT / SearchGPT",
+      "status": "needs-work",
+      "tips": [
+        "Enable llms.txt — ChatGPT uses this to understand your site content",
+        "Add Article or WebPage schema — helps ChatGPT extract structured content"
+      ]
+    },
+    {
+      "platform": "Perplexity",
+      "status": "good",
+      "tips": [
+        "Your site is well-optimized for Perplexity"
+      ]
+    },
+    {
+      "platform": "Google AI Overviews",
+      "status": "needs-work",
+      "tips": [
+        "Configure Organization name — Google AI uses this for E-E-A-T authority signals",
+        "Add sameAs social profiles — critical for Google Knowledge Panel and E-E-A-T",
+        "Add Organization logo — enhances Google search presence and AI Overviews"
+      ]
+    },
+    {
+      "platform": "Bing Copilot",
+      "status": "good",
+      "tips": [
+        "Your site is well-optimized for Bing Copilot"
+      ]
+    },
+    {
+      "platform": "Claude",
+      "status": "good",
+      "tips": [
+        "Add llms.txt — Claude uses this to understand your site's purpose and structure."
+      ]
+    },
+    {
+      "platform": "Gemini",
+      "status": "good",
+      "tips": [
+        "Add FAQPage schema — Gemini heavily favors structured Q&A content for AI Overviews."
+      ]
+    }
+  ],
+  "botAccess": [
+    {
+      "bot": "GPTBot",
+      "company": "OpenAI",
+      "purpose": "AI training & ChatGPT",
+      "allowed": true
+    },
+    {
+      "bot": "ChatGPT-User",
+      "company": "OpenAI",
+      "purpose": "ChatGPT browsing",
+      "allowed": true
+    },
+    {
+      "bot": "OAI-SearchBot",
+      "company": "OpenAI",
+      "purpose": "ChatGPT search",
+      "allowed": true
+    },
+    {
+      "bot": "ClaudeBot",
+      "company": "Anthropic",
+      "purpose": "Claude AI training",
+      "allowed": true
+    },
+    {
+      "bot": "Claude-User",
+      "company": "Anthropic",
+      "purpose": "Claude web access",
+      "allowed": true
+    },
+    {
+      "bot": "Claude-SearchBot",
+      "company": "Anthropic",
+      "purpose": "Claude search",
+      "allowed": true
+    },
+    {
+      "bot": "anthropic-ai",
+      "company": "Anthropic",
+      "purpose": "Claude training (legacy)",
+      "allowed": true
+    },
+    {
+      "bot": "Google-Extended",
+      "company": "Google",
+      "purpose": "Gemini AI training",
+      "allowed": true
+    },
+    {
+      "bot": "Gemini-Deep-Research",
+      "company": "Google",
+      "purpose": "Gemini Deep Research",
+      "allowed": true
+    },
+    {
+      "bot": "PerplexityBot",
+      "company": "Perplexity",
+      "purpose": "Perplexity search",
+      "allowed": true
+    },
+    {
+      "bot": "Perplexity-User",
+      "company": "Perplexity",
+      "purpose": "Perplexity browsing",
+      "allowed": true
+    },
+    {
+      "bot": "Bytespider",
+      "company": "ByteDance",
+      "purpose": "TikTok / Doubao AI",
+      "allowed": true
+    },
+    {
+      "bot": "CCBot",
+      "company": "Common Crawl",
+      "purpose": "Open training datasets",
+      "allowed": true
+    },
+    {
+      "bot": "Meta-ExternalAgent",
+      "company": "Meta",
+      "purpose": "Llama AI training",
+      "allowed": true
+    },
+    {
+      "bot": "FacebookBot",
+      "company": "Meta",
+      "purpose": "Meta link previews & AI",
+      "allowed": true
+    },
+    {
+      "bot": "Amazonbot",
+      "company": "Amazon",
+      "purpose": "Alexa & Rufus AI",
+      "allowed": true
+    },
+    {
+      "bot": "Applebot-Extended",
+      "company": "Apple",
+      "purpose": "Apple Intelligence",
+      "allowed": true
+    },
+    {
+      "bot": "cohere-ai",
+      "company": "Cohere",
+      "purpose": "Cohere AI training",
+      "allowed": true
+    },
+    {
+      "bot": "DuckAssistBot",
+      "company": "DuckDuckGo",
+      "purpose": "DuckAssist AI answers",
+      "allowed": true
+    },
+    {
+      "bot": "GrokBot",
+      "company": "xAI",
+      "purpose": "Grok AI training",
+      "allowed": true
+    },
+    {
+      "bot": "AI2Bot",
+      "company": "Allen AI",
+      "purpose": "Academic AI research",
+      "allowed": true
+    },
+    {
+      "bot": "YouBot",
+      "company": "You.com",
+      "purpose": "You.com AI search",
+      "allowed": true
+    },
+    {
+      "bot": "PetalBot",
+      "company": "Huawei",
+      "purpose": "Petal Search & AI",
+      "allowed": true
+    }
+  ],
+  "usesAeoJs": false
+}

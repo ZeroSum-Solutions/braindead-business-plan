@@ -1,0 +1,714 @@
+{
+  "url": "https://zs-draft.test/",
+  "scannedAt": "2026-11-19T10:07:46.297Z",
+  "discovery": {
+    "robotsTxt": {
+      "exists": true,
+      "content": "User-Agent: *\nAllow: /\n\nSitemap: https://zs-draft.test/sitemap.xml\n",
+      "hasAiDisallow": false
+    },
+    "llmsTxt": {
+      "exists": false,
+      "contentLength": 0,
+      "content": null
+    },
+    "llmsFullTxt": {
+      "exists": false,
+      "contentLength": 0
+    },
+    "sitemap": {
+      "exists": true,
+      "urls": [
+        "https://zs-draft.test/"
+      ]
+    },
+    "aiIndex": {
+      "exists": false,
+      "content": null
+    },
+    "homepage": {
+      "url": "https://zs-draft.test/"
+    },
+    "botAccess": [
+      {
+        "bot": "GPTBot",
+        "company": "OpenAI",
+        "purpose": "AI training & ChatGPT",
+        "allowed": true
+      },
+      {
+        "bot": "ChatGPT-User",
+        "company": "OpenAI",
+        "purpose": "ChatGPT browsing",
+        "allowed": true
+      },
+      {
+        "bot": "OAI-SearchBot",
+        "company": "OpenAI",
+        "purpose": "ChatGPT search",
+        "allowed": true
+      },
+      {
+        "bot": "ClaudeBot",
+        "company": "Anthropic",
+        "purpose": "Claude AI training",
+        "allowed": true
+      },
+      {
+        "bot": "Claude-User",
+        "company": "Anthropic",
+        "purpose": "Claude web access",
+        "allowed": true
+      },
+      {
+        "bot": "Claude-SearchBot",
+        "company": "Anthropic",
+        "purpose": "Claude search",
+        "allowed": true
+      },
+      {
+        "bot": "anthropic-ai",
+        "company": "Anthropic",
+        "purpose": "Claude training (legacy)",
+        "allowed": true
+      },
+      {
+        "bot": "Google-Extended",
+        "company": "Google",
+        "purpose": "Gemini AI training",
+        "allowed": true
+      },
+      {
+        "bot": "Gemini-Deep-Research",
+        "company": "Google",
+        "purpose": "Gemini Deep Research",
+        "allowed": true
+      },
+      {
+        "bot": "PerplexityBot",
+        "company": "Perplexity",
+        "purpose": "Perplexity search",
+        "allowed": true
+      },
+      {
+        "bot": "Perplexity-User",
+        "company": "Perplexity",
+        "purpose": "Perplexity browsing",
+        "allowed": true
+      },
+      {
+        "bot": "Bytespider",
+        "company": "ByteDance",
+        "purpose": "TikTok / Doubao AI",
+        "allowed": true
+      },
+      {
+        "bot": "CCBot",
+        "company": "Common Crawl",
+        "purpose": "Open training datasets",
+        "allowed": true
+      },
+      {
+        "bot": "Meta-ExternalAgent",
+        "company": "Meta",
+        "purpose": "Llama AI training",
+        "allowed": true
+      },
+      {
+        "bot": "FacebookBot",
+        "company": "Meta",
+        "purpose": "Meta link previews & AI",
+        "allowed": true
+      },
+      {
+        "bot": "Amazonbot",
+        "company": "Amazon",
+        "purpose": "Alexa & Rufus AI",
+        "allowed": true
+      },
+      {
+        "bot": "Applebot-Extended",
+        "company": "Apple",
+        "purpose": "Apple Intelligence",
+        "allowed": true
+      },
+      {
+        "bot": "cohere-ai",
+        "company": "Cohere",
+        "purpose": "Cohere AI training",
+        "allowed": true
+      },
+      {
+        "bot": "DuckAssistBot",
+        "company": "DuckDuckGo",
+        "purpose": "DuckAssist AI answers",
+        "allowed": true
+      },
+      {
+        "bot": "GrokBot",
+        "company": "xAI",
+        "purpose": "Grok AI training",
+        "allowed": true
+      },
+      {
+        "bot": "AI2Bot",
+        "company": "Allen AI",
+        "purpose": "Academic AI research",
+        "allowed": true
+      },
+      {
+        "bot": "YouBot",
+        "company": "You.com",
+        "purpose": "You.com AI search",
+        "allowed": true
+      },
+      {
+        "bot": "PetalBot",
+        "company": "Huawei",
+        "purpose": "Petal Search & AI",
+        "allowed": true
+      }
+    ]
+  },
+  "pages": [
+    {
+      "url": "https://zs-draft.test/",
+      "pathname": "/",
+      "title": "Zero Sum vs EfficientScale: Business Systems Compared",
+      "description": "Zero Sum is based in Los Angeles. The EfficientScale home page title names Los Angeles. Compare process, pricing terms and fit, with facts dated 19 Nov 2026.",
+      "content": "[Home](https://zerosumsolutions.com/) &rsaquo; Zero Sum vs EfficientScale\n\n## Zero Sum vs EfficientScale\n\nDraft prepared 19 November 2026. Not published.\nFacts about EfficientScale are as of 19 November 2026.\n\nZero Sum wrote this page, so it is not neutral. The facts about EfficientScale's services below come from its own public pages: the [home page](https://www.efficientscale.com/), [FAQs](https://www.efficientscale.com/faqs) and [About](https://www.efficientscale.com/about) page. We did not contact EfficientScale. We did not ask it to review this page. Check anything that matters to you with them.\n\n## What is the difference between Zero Sum and EfficientScale?\n\nZero Sum fixes one costly workflow at a time, inside the software you already pay for, with a fixed quote and tests agreed first. EfficientScale lists broader consulting: workflow mapping, CRM setup, written procedures, AI support and a business operating system framework. No price figure appears on its home, FAQ or About pages. Zero Sum is based in Los Angeles. EfficientScale's home page title says Los Angeles.\n\nBoth firms help owners who lose time to manual work and unclear ownership. The difference is the shape of the job. Zero Sum takes one named workflow and proves it works. EfficientScale describes a staged programme that starts with workflow mapping and can grow into planning and metrics.\n\n## How do Zero Sum and EfficientScale compare at a glance?\n\nThe table below sets the two side by side. Where EfficientScale's pages say nothing, the cell says \"not listed\". That is a note about their pages, not proof that something does not exist. Zero Sum's column comes from its own services, process and About pages. Zero Sum has no published client case studies or reviews yet.\n\nZero Sum and EfficientScale compared. EfficientScale facts as of 19 November 2026, from its public pages.\n\nTopic\n\nZero Sum\n\nEfficientScale (as of 19 Nov 2026)\n\nBased\n\nLos Angeles. In person across Southern California, remote everywhere else.\n\nHome page title says Los Angeles. No street address on the pages read.\n\nWho does the work\n\nDevin Wiggins, one founder, from first call to handover. AI agents do parts of the build; Devin checks the result.\n\nGreg Spear writes the About page in first person and says \"My team and I work hand-in-hand with yours\". Team size not listed.\n\nWhat it covers\n\nOne defined workflow at a time, inside your current tools. Also website audits, fix sprints and redesigns.\n\nWorkflow automation, CRM implementation, procedures (SOPs), AI augmentation, chat solutions and business consulting.\n\nFirst step\n\nFree 30-minute call, then a $1,000 read-only feasibility check (five hours, written go or no-go, counts toward the build).\n\nA no-obligation consultation, plus a free \"Efficiency Boost\" quiz that returns a report.\n\nPrice\n\nFirst working workflow from $5,000. Operations audit from $2,500. Fixed quote before work starts.\n\n\"Customized based on the scope, timeline, and specific needs\". No price figure on the pages read.\n\nPayment terms\n\nBuilds: half before building, half when the agreed tests pass. Audits paid at booking.\n\nNot listed.\n\nIf it does not work\n\n10 business days to fix a failed build. If it still fails, that milestone's fee is refunded. Then 30 days of defect correction.\n\nRefund or guarantee terms not listed.\n\nSoftware\n\nWorks inside the tools you already pay for. No rip and replace.\n\nSays it will \"optimize existing systems or implement new ones\". Software fees are part of costs.\n\nAfter launch\n\nCare from $750 a month, month to month, no contract.\n\nSays ongoing support and training are available. Price not listed.\n\nExperience\n\nYears in business not stated on its pages. No published client case studies or reviews.\n\nFounder says 20+ years across small teams to large enterprises. Client list and reviews not listed on the pages read.\n\n## How do the two approaches differ?\n\nZero Sum starts by looking, with read-only access, before it touches anything. You and Devin agree the tests first, and you approve each milestone. EfficientScale starts with an initial consultation and high-level workflow mapping, then sorts work into Quick Wins, Major Projects and Fill Ins. Both stage the work.\n\n### Zero Sum\n\nThe process has five steps: call, feasibility check, build, acceptance, next. Write access comes only for a build you approved. Numbers in a report point to where they came from. AI replies can wait as drafts until your team approves them.\n\nThe trade-off: Zero Sum does one defined improvement at a time. Its site says it is not the right fit if you want a fixed price for the whole business before anyone has looked at it.\n\n### EfficientScale\n\nEfficientScale describes four stages: Discover, Design, Deliver and Support. Its \"What We Do\" section runs from documented procedures, through automation and CRM, up to a Business Operating System framework with Baseline, Optimize and Scale levels. Its workflow-automation FAQ says at least two key team members become experts in the tools it sets up.\n\nThe trade-off: the pages read do not state a fixed-quote policy, so ask how scope and cost are agreed.\n\n## How do their prices and terms compare?\n\nZero Sum publishes starting prices in US dollars: $5,000 for a first workflow, $2,500 for an operations audit, $750 a month for Care. Each project gets a fixed quote before work starts. EfficientScale's pages say pricing is customized and show no figure, so compare by asking each firm to quote the same job.\n\nA fair test is to ask both for a written quote for one workflow, such as enquiry to follow-up to booking. Ask what software fees, training, documentation, ownership and upkeep it includes. Zero Sum bills hosting, model usage, software and travel at cost and shows them before you sign. EfficientScale's FAQ says its costs include consultant time, developer resources and any software fees.\n\nZero Sum's prices are \"from\" prices. The fixed quote sets the real number.\n\n## Who is Zero Sum best for?\n\nZero Sum suits owner-led businesses that already pay for good software and lose enquiries in the gaps between it. It fits an owner who wants one workflow fixed, a fixed quote, tests agreed first and a refund exit. It does not suit anyone who wants to replace all their software at once.\n\n- You want to keep your current tools and fix the handoffs between them.\n\n- You want to pay half before building and the rest when the agreed tests pass.\n\n- You want one named person to answer for the work.\n\n- You want a plain \"no\" if it is not a fit. Devin says so on the free call.\n\nKnow the limits. Zero Sum is one founder. It has no published client case studies or reviews, and its pages do not state years in business. If your software will not allow outside access, the work stops at the check.\n\n## Who is EfficientScale best for?\n\nEfficientScale advertises wider consulting than one workflow, which may suit owners who want: documented procedures with owners and backups, a CRM chosen and set up, AI policy and training, and a planning framework with metrics. Its founder also cites 20+ years in process improvement. Confirm scope, price and terms directly.\n\n- You want written procedures (SOPs) and a full process map, not only one fixed workflow.\n\n- You are choosing or setting up a CRM, or want chat tools on your site.\n\n- You want a planning and metrics framework with weekly, quarterly and annual cadence.\n\n- You value a founder who names Six Sigma, Lean and Total Quality Management as past methods.\n\nThese points come from EfficientScale's own pages. We have not tested its service.\n\n## Does Zero Sum have customer reviews?\n\nNot yet. Zero Sum has no published client case studies or reviews. Client work will appear on this site only with the client's written consent. Business OS, the system Zero Sum runs itself, is internal work and not a client result.\n\nInstead of reviews, Zero Sum offers terms you can check: a $1,000 read-only check that counts toward the build, a written go or no-go, tests agreed before building, and a",
+      "jsonLd": [
+        {
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          "@id": "https://zerosumsolutions.com/vs/efficientscale#webpage",
+          "url": "https://zerosumsolutions.com/vs/efficientscale",
+          "name": "Zero Sum vs EfficientScale: Business Systems Compared",
+          "description": "Zero Sum is based in Los Angeles. The EfficientScale home page title names Los Angeles. Compare process, pricing terms and fit, with facts dated 19 Nov 2026.",
+          "inLanguage": "en",
+          "dateModified": "2026-11-19",
+          "isPartOf": {
+            "@id": "https://zerosumsolutions.com/#business"
+          },
+          "about": {
+            "@id": "https://zerosumsolutions.com/#business"
+          },
+          "publisher": {
+            "@id": "https://zerosumsolutions.com/#business"
+          },
+          "breadcrumb": {
+            "@id": "https://zerosumsolutions.com/vs/efficientscale#breadcrumb"
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "@id": "https://zerosumsolutions.com/vs/efficientscale#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://zerosumsolutions.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Zero Sum vs EfficientScale",
+              "item": "https://zerosumsolutions.com/vs/efficientscale"
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "ProfessionalService",
+          "@id": "https://zerosumsolutions.com/#business",
+          "name": "Zero Sum Solutions",
+          "url": "https://zerosumsolutions.com",
+          "email": "devin@zerosumsolutions.com",
+          "description": "Business systems studio in Los Angeles. Fixes one costly workflow at a time, inside the software a business already pays for.",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Los Angeles",
+            "addressRegion": "CA",
+            "addressCountry": "US"
+          },
+          "founder": {
+            "@type": "Person",
+            "name": "Devin Wiggins"
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "@id": "https://zerosumsolutions.com/vs/efficientscale#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Does EfficientScale publish its prices?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Not on the pages read. Its FAQ says pricing is customized to scope, timeline and needs, and includes consultant time, developer resources and software fees. No price figure appeared on its home, FAQ or About pages as of 19 November 2026. Ask EfficientScale for a written quote."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does EfficientScale offer a refund or guarantee?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Not listed on the pages read as of 19 November 2026. That does not mean it has none. Its pages do not cover the subject either way. Ask EfficientScale what happens if a project misses its goals. Zero Sum refunds a milestone fee if the agreed tests still fail after 10 business days of fixes."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do I have to replace my software with Zero Sum?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Zero Sum works inside the tools you already pay for, such as scheduling, CRM, accounting and point of sale. It starts with read-only access. If your software blocks outside access, the work stops at the $1,000 feasibility check, and you get the reason in writing."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does Zero Sum use AI to build the work?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, in parts. AI agents do parts of the build. Devin Wiggins checks the result before you see it, and you approve each milestone before it starts. Where AI writes to your customers, replies can wait as drafts until someone on your team approves them."
+              }
+            }
+          ]
+        }
+      ],
+      "ogTags": {
+        "og:type": "article",
+        "og:site_name": "Zero Sum Solutions",
+        "og:locale": "en_US",
+        "og:title": "Zero Sum vs EfficientScale: Business Systems Compared",
+        "og:description": "Zero Sum is based in Los Angeles. The EfficientScale home page title names Los Angeles. Compare process, pricing terms and fit, with facts dated 19 Nov 2026.",
+        "og:url": "https://zerosumsolutions.com/vs/efficientscale"
+      }
+    }
+  ],
+  "audit": {
+    "score": 89,
+    "categories": [
+      {
+        "name": "AI Access",
+        "score": 17,
+        "maxScore": 20,
+        "checks": [
+          {
+            "label": "robots.txt exists",
+            "passed": true,
+            "points": 3
+          },
+          {
+            "label": "llms.txt exists",
+            "passed": false,
+            "points": 0
+          },
+          {
+            "label": "sitemap.xml exists",
+            "passed": true,
+            "points": 3
+          },
+          {
+            "label": "No blanket disallow rules blocking AI crawlers",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "Major AI bots allowed (GPTBot, ClaudeBot, Google-Extended, PerplexityBot)",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "23/23 AI crawlers can access site",
+            "passed": true,
+            "points": 3
+          }
+        ]
+      },
+      {
+        "name": "Content Structure",
+        "score": 20,
+        "maxScore": 20,
+        "checks": [
+          {
+            "label": "Pages found",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "Pages with substantial content",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "Heading structure present",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "Well-structured paragraphs",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "Images have alt text (70%+)",
+            "passed": true,
+            "points": 4
+          }
+        ]
+      },
+      {
+        "name": "Schema Presence",
+        "score": 12,
+        "maxScore": 20,
+        "checks": [
+          {
+            "label": "JSON-LD schema found",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "Organization name",
+            "passed": false,
+            "points": 0
+          },
+          {
+            "label": "Organization logo",
+            "passed": false,
+            "points": 0
+          },
+          {
+            "label": "FAQPage or HowTo schema",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "Article/WebPage schema",
+            "passed": true,
+            "points": 4
+          }
+        ]
+      },
+      {
+        "name": "Meta Quality",
+        "score": 20,
+        "maxScore": 20,
+        "checks": [
+          {
+            "label": "Title length (10-70 chars)",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "Description length (50-200 chars)",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "Open Graph tags present",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "80%+ pages have titles",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "Canonical URL set",
+            "passed": true,
+            "points": 4
+          }
+        ]
+      },
+      {
+        "name": "Citability",
+        "score": 20,
+        "maxScore": 20,
+        "checks": [
+          {
+            "label": "Direct answer paragraphs",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "Statistical data present",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "FAQ/Q&A patterns",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "Structured lists",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "500+ total words",
+            "passed": true,
+            "points": 4
+          }
+        ]
+      }
+    ],
+    "issues": [
+      {
+        "category": "AI Access",
+        "severity": "error",
+        "message": "Missing: llms.txt exists",
+        "fix": "Create an llms.txt file describing your site for LLMs. aeo.js generates this automatically."
+      },
+      {
+        "category": "Schema Presence",
+        "severity": "error",
+        "message": "Missing: Organization name",
+        "fix": "Add Organization schema with your company name."
+      },
+      {
+        "category": "Schema Presence",
+        "severity": "error",
+        "message": "Missing: Organization logo",
+        "fix": "Add a logo URL to your Organization schema."
+      }
+    ],
+    "suggestions": [
+      "Create an llms.txt file describing your site for LLMs. aeo.js generates this automatically.",
+      "Add Organization schema with your company name.",
+      "Add a logo URL to your Organization schema."
+    ]
+  },
+  "citability": {
+    "averageScore": 71,
+    "pages": [
+      {
+        "pathname": "/",
+        "score": 71,
+        "dimensions": [
+          {
+            "name": "Answer Blocks",
+            "score": 12,
+            "maxScore": 25,
+            "details": "17 answer-quality paragraphs found"
+          },
+          {
+            "name": "Self-Containment",
+            "score": 25,
+            "maxScore": 25,
+            "details": "96% of paragraphs are self-contained"
+          },
+          {
+            "name": "Statistical Density",
+            "score": 12,
+            "maxScore": 25,
+            "details": "12 statistical claims (0.9 per 100 words)"
+          },
+          {
+            "name": "Structure Quality",
+            "score": 22,
+            "maxScore": 25,
+            "details": "10 headings, 8 list items, avg 26 words/paragraph, has short intro"
+          }
+        ],
+        "hints": [
+          {
+            "type": "suggestion",
+            "message": "2 paragraph(s) depend on surrounding context — rephrase to be self-contained for better AI citation"
+          }
+        ]
+      }
+    ]
+  },
+  "platformHints": [
+    {
+      "platform": "ChatGPT / SearchGPT",
+      "status": "good",
+      "tips": [
+        "Enable llms.txt — ChatGPT uses this to understand your site content"
+      ]
+    },
+    {
+      "platform": "Perplexity",
+      "status": "good",
+      "tips": [
+        "Your site is well-optimized for Perplexity"
+      ]
+    },
+    {
+      "platform": "Google AI Overviews",
+      "status": "needs-work",
+      "tips": [
+        "Configure Organization name — Google AI uses this for E-E-A-T authority signals",
+        "Add sameAs social profiles — critical for Google Knowledge Panel and E-E-A-T",
+        "Add Organization logo — enhances Google search presence and AI Overviews"
+      ]
+    },
+    {
+      "platform": "Bing Copilot",
+      "status": "good",
+      "tips": [
+        "Your site is well-optimized for Bing Copilot"
+      ]
+    },
+    {
+      "platform": "Claude",
+      "status": "good",
+      "tips": [
+        "Add llms.txt — Claude uses this to understand your site's purpose and structure."
+      ]
+    },
+    {
+      "platform": "Gemini",
+      "status": "good",
+      "tips": [
+        "Your site is well-optimized for Gemini. Maintain your structured data and content quality."
+      ]
+    }
+  ],
+  "botAccess": [
+    {
+      "bot": "GPTBot",
+      "company": "OpenAI",
+      "purpose": "AI training & ChatGPT",
+      "allowed": true
+    },
+    {
+      "bot": "ChatGPT-User",
+      "company": "OpenAI",
+      "purpose": "ChatGPT browsing",
+      "allowed": true
+    },
+    {
+      "bot": "OAI-SearchBot",
+      "company": "OpenAI",
+      "purpose": "ChatGPT search",
+      "allowed": true
+    },
+    {
+      "bot": "ClaudeBot",
+      "company": "Anthropic",
+      "purpose": "Claude AI training",
+      "allowed": true
+    },
+    {
+      "bot": "Claude-User",
+      "company": "Anthropic",
+      "purpose": "Claude web access",
+      "allowed": true
+    },
+    {
+      "bot": "Claude-SearchBot",
+      "company": "Anthropic",
+      "purpose": "Claude search",
+      "allowed": true
+    },
+    {
+      "bot": "anthropic-ai",
+      "company": "Anthropic",
+      "purpose": "Claude training (legacy)",
+      "allowed": true
+    },
+    {
+      "bot": "Google-Extended",
+      "company": "Google",
+      "purpose": "Gemini AI training",
+      "allowed": true
+    },
+    {
+      "bot": "Gemini-Deep-Research",
+      "company": "Google",
+      "purpose": "Gemini Deep Research",
+      "allowed": true
+    },
+    {
+      "bot": "PerplexityBot",
+      "company": "Perplexity",
+      "purpose": "Perplexity search",
+      "allowed": true
+    },
+    {
+      "bot": "Perplexity-User",
+      "company": "Perplexity",
+      "purpose": "Perplexity browsing",
+      "allowed": true
+    },
+    {
+      "bot": "Bytespider",
+      "company": "ByteDance",
+      "purpose": "TikTok / Doubao AI",
+      "allowed": true
+    },
+    {
+      "bot": "CCBot",
+      "company": "Common Crawl",
+      "purpose": "Open training datasets",
+      "allowed": true
+    },
+    {
+      "bot": "Meta-ExternalAgent",
+      "company": "Meta",
+      "purpose": "Llama AI training",
+      "allowed": true
+    },
+    {
+      "bot": "FacebookBot",
+      "company": "Meta",
+      "purpose": "Meta link previews & AI",
+      "allowed": true
+    },
+    {
+      "bot": "Amazonbot",
+      "company": "Amazon",
+      "purpose": "Alexa & Rufus AI",
+      "allowed": true
+    },
+    {
+      "bot": "Applebot-Extended",
+      "company": "Apple",
+      "purpose": "Apple Intelligence",
+      "allowed": true
+    },
+    {
+      "bot": "cohere-ai",
+      "company": "Cohere",
+      "purpose": "Cohere AI training",
+      "allowed": true
+    },
+    {
+      "bot": "DuckAssistBot",
+      "company": "DuckDuckGo",
+      "purpose": "DuckAssist AI answers",
+      "allowed": true
+    },
+    {
+      "bot": "GrokBot",
+      "company": "xAI",
+      "purpose": "Grok AI training",
+      "allowed": true
+    },
+    {
+      "bot": "AI2Bot",
+      "company": "Allen AI",
+      "purpose": "Academic AI research",
+      "allowed": true
+    },
+    {
+      "bot": "YouBot",
+      "company": "You.com",
+      "purpose": "You.com AI search",
+      "allowed": true
+    },
+    {
+      "bot": "PetalBot",
+      "company": "Huawei",
+      "purpose": "Petal Search & AI",
+      "allowed": true
+    }
+  ],
+  "usesAeoJs": false
+}

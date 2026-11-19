@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Find the leaks: Evensen Design</title>
+<meta name="description" content="One-page AI answer audit of evensendesign.com: 12 buyer questions, 5 fixes, each tied to evidence. Sample, not sent.">
+<meta name="design-source" content="Refero Styles: Origin — nature behind intelligence (f153be24-603b-43bb-ba54-6eafaa4ffe60)">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400;500&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--canvas:#050505;--card:rgba(255,255,255,.04);--edge:rgba(255,255,255,.08);--rule:#282828;--muted:#9b9b9b;--dim:#6f6f6f;
+--white:#fff;--heading:#fafafa;--blue:#219ff8;--violet:#847dff;--green:#61a133;--ochre:#cc7c01}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--canvas)}
+body{background:var(--canvas);color:var(--white);font-family:"Inter",Arial,sans-serif;font-weight:300;font-size:11px;line-height:1.4;
+-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet{position:relative;width:816px;height:1056px;margin:0 auto;padding:30px 36px 0;overflow:hidden;background:var(--canvas)}
+.seam{position:absolute;left:-60px;right:-60px;top:-110px;height:150px;background:linear-gradient(70deg,#219ff8,#847dff 52%);
+filter:blur(50px);border-radius:20%;opacity:.55;z-index:0}
+.in{position:relative;z-index:1}
+.top{display:flex;justify-content:space-between;align-items:center;font-family:"Roboto Mono",monospace;font-size:10px;
+letter-spacing:.021em;text-transform:uppercase;color:var(--muted)}
+.chip{background:var(--card);border:1px solid var(--edge);border-radius:8px;padding:4px 9px;color:var(--white)}
+h1{font-family:"Cormorant Garamond","Lyondisplay App",Georgia,serif;font-weight:300;font-size:40px;line-height:1.02;letter-spacing:-.01em;
+margin:12px 0 3px;color:var(--heading)}
+h1 em{font-style:italic}
+.sub{font-family:"Roboto Mono",monospace;font-size:10px;letter-spacing:.021em;text-transform:uppercase;color:var(--muted)}
+.head{font-size:12.5px;color:#d8d8d8;margin:8px 0 10px;max-width:700px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:8px}
+.panel{background:var(--card);border:1px solid var(--edge);border-radius:16px;padding:9px 16px}
+.panel h3{font-family:"Roboto Mono",monospace;font-weight:400;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.pair{display:flex;gap:26px}
+.stat{font-family:"Cormorant Garamond",Georgia,serif;font-weight:300;font-size:34px;line-height:1;color:var(--heading)}
+.stat small{font-family:"Inter",sans-serif;font-size:11px;color:var(--muted);display:block;margin-top:3px}
+.fixes h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:300;font-size:24px;margin:0 0 4px;color:var(--heading)}
+.fixes h2 em{font-style:italic}
+.fix{display:grid;grid-template-columns:24px 1.3fr 1fr;gap:12px;padding:7px 0;border-top:1px solid var(--rule)}
+.evc{border-left:1px solid var(--rule);padding-left:12px}
+.evc .evh{font-family:"Roboto Mono",monospace;font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:3px}
+.n{font-family:"Cormorant Garamond",Georgia,serif;font-size:26px;line-height:1;color:var(--blue);font-style:italic}
+.fix h4{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;font-size:17.5px;line-height:1.1;color:var(--heading)}
+.fix h4 span{display:block;font-family:"Roboto Mono",monospace;font-size:8.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin-top:2px}
+.leak{color:#d0d0d0;margin-top:2px}
+.leak b{font-weight:500;color:var(--white)}
+.do{color:var(--muted);margin-top:2px}
+.do b{font-weight:500;color:#cfcfcf}
+ul.ev{list-style:none;font-size:9.5px;line-height:1.32;color:var(--muted)}
+ul.ev li+li{margin-top:3px}
+ul.ev li{padding-left:10px;position:relative}
+ul.ev li::before{content:"";position:absolute;left:0;top:6px;width:4px;height:4px;border-radius:50%;background:var(--violet)}
+.tag{font-family:"Roboto Mono",monospace;font-size:8.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--white);background:var(--edge);border-radius:4px;padding:1px 5px}
+.q{font-style:italic;color:var(--dim)}
+q{quotes:none;color:#cdcdcd}
+q::before{content:"\201C"}q::after{content:"\201D"}
+ul.ev b{font-weight:500;color:#e6e6e6}
+.foot{position:absolute;left:36px;right:36px;bottom:12px;border-top:1px solid var(--rule);padding-top:6px;font-size:8.5px;line-height:1.4;color:var(--dim);z-index:1}
+.foot b{color:var(--muted);font-weight:400}
+@page{size:816px 1056px;margin:0}
+@media print{html,body{background:var(--canvas)}.sheet{margin:0}}
+@media screen and (max-width:840px){.sheet{width:auto;height:auto;padding:24px 16px 24px;overflow:hidden}h1{font-size:32px}
+.stats{grid-template-columns:1fr}.fix{grid-template-columns:22px 1fr}.evc{grid-column:2;border-left:0;padding-left:0;border-top:1px dashed var(--rule);padding-top:6px}
+.foot{position:static;margin-top:14px;font-size:10px}.pair{gap:20px}}
+</style></head>
+<body><main class="sheet"><div class="seam"></div><div class="in">
+<div class="top"><span>Find the leaks · AI answer audit</span><span class="chip">Sample audit, not sent</span></div>
+<h1>How AI answers see <em>Evensen Design</em></h1>
+<div class="sub">evensendesign.com · Austin, Texas · checked 2026-11-19 · 12 buyer questions</div>
+<p class="head">ChatGPT knows the studio well, through AD PRO and Houzz. No buyer question names it, and Claude, asked without web search, does not know it.</p>
+<div class="stats">
+<div class="panel"><h3>Buyer questions that name you</h3><div class="pair">
+<div class="stat">0 of 8<small>ChatGPT lane</small></div>
+<div class="stat">0 of 8<small>Claude lane</small></div></div></div>
+<div class="panel"><h3>Asked by name, does it know you</h3><div class="pair">
+<div class="stat">4 of 4<small>ChatGPT lane</small></div>
+<div class="stat">0 of 4<small>Claude lane</small></div></div></div>
+</div>
+<section class="fixes"><h2>Five fixes, <em>in order</em></h2>
+<div class="fix"><div class="n">1</div><div><h4>Publish how a project starts and what it costs<span>est. 1.5 h of work</span></h4><p class="leak"><b>Leak.</b> The site shows no price. ChatGPT quotes a Houzz range and a generic city rate.</p><p class="do"><b>Fix.</b> Add a &quot;Starting a project&quot; block to /services: first call, fee structure, a typical range or starting figure, timeline. The studio sets the numbers. Use the same wording on Houzz and AD PRO.</p></div><div class="evc"><div class="evh">Evidence</div><ul class="ev"><li><span class="tag">ChatGPT</span> <span class="q">to “Is evensendesign.com a legitimate interior design studio…”</span> <q>typical project cost of $200,000–$10 million</q></li><li><span class="tag">ChatGPT</span> <span class="q">to “How much does a full-service interior designer…”</span> <q>published full-service design fees start around $2,000 per room</q></li><li><span class="tag">Check</span> Pages that show a price: <b>0 of 6</b></li></ul></div></div><div class="fix"><div class="n">2</div><div><h4>Fix titles, headings and the misspelled URL<span>est. 1.5 h of work</span></h4><p class="leak"><b>Leak.</b> The home title repeats the name. No search descriptions. Services and Contact share one H1. Project URLs say /porfolio/.</p><p class="do"><b>Fix.</b> Retitle: &quot;Interior designer in Austin, TX | Evensen Design&quot;, same pattern per page. Write a 140-character description for each. Give each page its own H1. Redirect /porfolio/ to /portfolio/.</p></div><div class="evc"><div class="evh">Evidence</div><ul class="ev"><li><span class="tag">Claude</span> <span class="q">to “What is Evensen Design in Austin and…”</span> <q>I don&#x27;t have reliable information about a business called Evensen Design in Austin, Texas</q></li><li><span class="tag">Check</span> Home title / pages with a search description: <b>Evensen Design – Evensen Design / 0 of 6</b></li><li><span class="tag">Check</span> Services H1 / Contact H1 / project URLs with the typo: <b>Let’s create a space with a story of its own. / Let’s create a space with a story of its own. / 15</b></li></ul></div></div><div class="fix"><div class="n">3</div><div><h4>Add studio and founder markup<span>est. 1 h of work</span></h4><p class="leak"><b>Leak.</b> No page has structured data. ChatGPT builds its picture from AD PRO and Houzz, which list name, address and phone.</p><p class="do"><b>Fix.</b> Add ProfessionalService and Person markup (address, phone, founder Erica Volkmer, sameAs to Houzz, AD PRO, Instagram, Google Maps). An SEO plugin can do this in one sitting.</p></div><div class="evc"><div class="evh">Evidence</div><ul class="ev"><li><span class="tag">ChatGPT</span> <span class="q">to “Is evensendesign.com a legitimate interior design studio…”</span> <q>lists the same founder, website, address and phone number</q></li><li><span class="tag">Check</span> Pages with any structured data: <b>0 of 6</b></li></ul></div></div><div class="fix"><div class="n">4</div><div><h4>Give hospitality and commercial work its own page<span>est. 4 h of work</span></h4><p class="leak"><b>Leak.</b> Buyers ask who designs hotels and restaurants. ChatGPT names firms with a hospitality page. The site has none.</p><p class="do"><b>Fix.</b> Add /hospitality/ and /vacation-homes/: three named projects each, with city, scope and alt text, under a first line such as &quot;Boutique hotel and restaurant interiors in Austin&quot;. Link both from home.</p></div><div class="evc"><div class="evh">Evidence</div><ul class="ev"><li><span class="tag">ChatGPT</span> <span class="q">to “Who designs boutique hotel and restaurant interiors…”</span> <q>https://joelmozersky.com/hospitality/</q></li><li><span class="tag">ChatGPT</span> <span class="q">to “Who are the top hospitality interior designers…”</span> <q>belong on a strong Texas hospitality-design shortlist</q></li><li><span class="tag">Check</span> Site URLs with hospitality or vacation in the path (of the URLs in the sitemap): <b>0 of 26</b></li></ul></div></div><div class="fix"><div class="n">5</div><div><h4>Describe the portfolio images<span>est. 2 h of work</span></h4><p class="leak"><b>Leak.</b> Every image has empty alt text. The furniture page has 50 words.</p><p class="do"><b>Fix.</b> Write one line of alt text per project image: room, materials, city. Add 150 words on furniture and styling to /details/. The furniture and styling question went to other studios.</p></div><div class="evc"><div class="evh">Evidence</div><ul class="ev"><li><span class="tag">ChatGPT</span> <span class="q">to “Boutique interior design studios in downtown Austin…”</span> <q>LSD Studio is the closest match to your brief</q></li><li><span class="tag">Check</span> Images with empty alt / words on /details/: <b>33 of 33 / 50</b></li></ul></div></div>
+</section></div>
+<div class="foot"><b>AI answers change run to run; this is a sample, not a ranking.</b> Method: 8 questions as a buyer would ask them and 4 that use your name,
+put to the ChatGPT and Claude subscription lanes on 2026-11-19. A name counts only when the answer states a fact about you; echoes and “I could not verify” do not count.
+The Claude lane does not browse the web. Hours are estimates for a person who can edit the site. Public site of an interior design studio. Read-only: a polite crawl that honours the robots.txt delay. Nothing sent.<br>
+Design style: Origin — nature behind intelligence, via Refero Styles. Zero Sum Solutions.</div>
+</main></body></html>

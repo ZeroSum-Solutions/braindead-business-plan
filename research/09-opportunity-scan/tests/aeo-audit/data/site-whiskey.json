@@ -1,0 +1,364 @@
+{
+ "site": "https://www.whiskeycrumbs.com",
+ "checked": "2026-11-19 01:52",
+ "own_site": false,
+ "robots_txt": {
+  "status": 404,
+  "is_real_robots": false,
+  "body": ""
+ },
+ "bots": {
+  "GPTBot": {
+   "robots_allows": true
+  },
+  "OAI-SearchBot": {
+   "robots_allows": true
+  },
+  "ChatGPT-User": {
+   "robots_allows": true
+  },
+  "ClaudeBot": {
+   "robots_allows": true
+  },
+  "Claude-SearchBot": {
+   "robots_allows": true
+  },
+  "Claude-User": {
+   "robots_allows": true
+  },
+  "PerplexityBot": {
+   "robots_allows": true
+  },
+  "Perplexity-User": {
+   "robots_allows": true
+  },
+  "Google-Extended": {
+   "robots_allows": true
+  },
+  "Googlebot": {
+   "robots_allows": true
+  },
+  "Bingbot": {
+   "robots_allows": true
+  },
+  "Applebot-Extended": {
+   "robots_allows": true
+  },
+  "CCBot": {
+   "robots_allows": true
+  },
+  "Bytespider": {
+   "robots_allows": true
+  }
+ },
+ "files": {
+  "/llms.txt": {
+   "status": 404,
+   "bytes": 0,
+   "html_fallback": false
+  },
+  "/sitemap.xml": {
+   "status": 404,
+   "bytes": 0,
+   "html_fallback": false
+  },
+  "/wp-sitemap.xml": {
+   "status": 404,
+   "bytes": 0,
+   "html_fallback": false
+  }
+ },
+ "sitemap_found": false,
+ "home_status": 200,
+ "sitemap_urls": [
+  "https://www.whiskeycrumbs.com/",
+  "https://www.whiskeycrumbs.com/home",
+  "https://www.whiskeycrumbs.com/gallery",
+  "https://www.whiskeycrumbs.com/cookie-decorating-classes/online-classes",
+  "https://www.whiskeycrumbs.com/cookie-decorating-classes/in-person-classes",
+  "https://www.whiskeycrumbs.com/cookie-decorating-classes/other-classes",
+  "https://www.whiskeycrumbs.com/custom-sugar-cookies/pricing",
+  "https://www.whiskeycrumbs.com/custom-sugar-cookies/ordering",
+  "https://www.whiskeycrumbs.com/contact-us"
+ ],
+ "pages": {
+  "https://www.whiskeycrumbs.com/": {
+   "status": 200,
+   "title": "Whiskey Crumbs",
+   "meta_description_len": 0,
+   "h1": [
+    "About"
+   ],
+   "ld_types": [],
+   "has_faqpage": false,
+   "has_logo": false,
+   "has_sameas": false,
+   "has_telephone_ld": false,
+   "has_address_ld": false,
+   "has_hours_ld": false,
+   "has_rating_ld": false,
+   "has_product_or_offer_ld": false,
+   "has_breadcrumb": false,
+   "headings": 2,
+   "question_headings": [],
+   "answer_blocks_40_60w": 0,
+   "answer_blocks_total": 0,
+   "images": 7,
+   "images_without_alt": 7,
+   "images_empty_alt": 0,
+   "words": 166,
+   "phone_on_page": false,
+   "street_address_on_page": false,
+   "prices_on_page": [],
+   "social_links": [],
+   "has_details_faq": false,
+   "has_og": true,
+   "has_canonical": false,
+   "has_date": false
+  },
+  "https://www.whiskeycrumbs.com/home": {
+   "status": 200,
+   "title": "Whiskey Crumbs",
+   "meta_description_len": 0,
+   "h1": [
+    "About"
+   ],
+   "ld_types": [],
+   "has_faqpage": false,
+   "has_logo": false,
+   "has_sameas": false,
+   "has_telephone_ld": false,
+   "has_address_ld": false,
+   "has_hours_ld": false,
+   "has_rating_ld": false,
+   "has_product_or_offer_ld": false,
+   "has_breadcrumb": false,
+   "headings": 2,
+   "question_headings": [],
+   "answer_blocks_40_60w": 0,
+   "answer_blocks_total": 0,
+   "images": 7,
+   "images_without_alt": 7,
+   "images_empty_alt": 0,
+   "words": 166,
+   "phone_on_page": false,
+   "street_address_on_page": false,
+   "prices_on_page": [],
+   "social_links": [],
+   "has_details_faq": false,
+   "has_og": true,
+   "has_canonical": false,
+   "has_date": false
+  },
+  "https://www.whiskeycrumbs.com/gallery": {
+   "status": 200,
+   "title": "Whiskey Crumbs - Gallery",
+   "meta_description_len": 0,
+   "h1": [
+    "Gallery"
+   ],
+   "ld_types": [],
+   "has_faqpage": false,
+   "has_logo": false,
+   "has_sameas": false,
+   "has_telephone_ld": false,
+   "has_address_ld": false,
+   "has_hours_ld": false,
+   "has_rating_ld": false,
+   "has_product_or_offer_ld": false,
+   "has_breadcrumb": false,
+   "headings": 1,
+   "question_headings": [],
+   "answer_blocks_40_60w": 0,
+   "answer_blocks_total": 0,
+   "images": 41,
+   "images_without_alt": 41,
+   "images_empty_alt": 0,
+   "words": 29,
+   "phone_on_page": false,
+   "street_address_on_page": false,
+   "prices_on_page": [],
+   "social_links": [],
+   "has_details_faq": false,
+   "has_og": true,
+   "has_canonical": false,
+   "has_date": false
+  },
+  "https://www.whiskeycrumbs.com/cookie-decorating-classes/online-classes": {
+   "status": 200,
+   "title": "Whiskey Crumbs - Online Classes",
+   "meta_description_len": 0,
+   "h1": [
+    "Online Classes"
+   ],
+   "ld_types": [],
+   "has_faqpage": false,
+   "has_logo": false,
+   "has_sameas": false,
+   "has_telephone_ld": false,
+   "has_address_ld": false,
+   "has_hours_ld": false,
+   "has_rating_ld": false,
+   "has_product_or_offer_ld": false,
+   "has_breadcrumb": false,
+   "headings": 1,
+   "question_headings": [],
+   "answer_blocks_40_60w": 0,
+   "answer_blocks_total": 0,
+   "images": 8,
+   "images_without_alt": 8,
+   "images_empty_alt": 0,
+   "words": 91,
+   "phone_on_page": false,
+   "street_address_on_page": false,
+   "prices_on_page": [],
+   "social_links": [],
+   "has_details_faq": false,
+   "has_og": true,
+   "has_canonical": false,
+   "has_date": false
+  },
+  "https://www.whiskeycrumbs.com/cookie-decorating-classes/in-person-classes": {
+   "status": 200,
+   "title": "Whiskey Crumbs - In-Person Classes",
+   "meta_description_len": 0,
+   "h1": [
+    "In-Person Classes",
+    "Upcoming In-Person Classes"
+   ],
+   "ld_types": [],
+   "has_faqpage": false,
+   "has_logo": false,
+   "has_sameas": false,
+   "has_telephone_ld": false,
+   "has_address_ld": false,
+   "has_hours_ld": false,
+   "has_rating_ld": false,
+   "has_product_or_offer_ld": false,
+   "has_breadcrumb": false,
+   "headings": 2,
+   "question_headings": [],
+   "answer_blocks_40_60w": 0,
+   "answer_blocks_total": 0,
+   "images": 8,
+   "images_without_alt": 8,
+   "images_empty_alt": 0,
+   "words": 182,
+   "phone_on_page": false,
+   "street_address_on_page": false,
+   "prices_on_page": [],
+   "social_links": [],
+   "has_details_faq": false,
+   "has_og": true,
+   "has_canonical": false,
+   "has_date": false
+  },
+  "https://www.whiskeycrumbs.com/cookie-decorating-classes/other-classes": {
+   "status": 200,
+   "title": "Whiskey Crumbs - Other Classes",
+   "meta_description_len": 0,
+   "h1": [
+    "Other Classes"
+   ],
+   "ld_types": [],
+   "has_faqpage": false,
+   "has_logo": false,
+   "has_sameas": false,
+   "has_telephone_ld": false,
+   "has_address_ld": false,
+   "has_hours_ld": false,
+   "has_rating_ld": false,
+   "has_product_or_offer_ld": false,
+   "has_breadcrumb": false,
+   "headings": 1,
+   "question_headings": [],
+   "answer_blocks_40_60w": 0,
+   "answer_blocks_total": 0,
+   "images": 6,
+   "images_without_alt": 6,
+   "images_empty_alt": 0,
+   "words": 49,
+   "phone_on_page": false,
+   "street_address_on_page": false,
+   "prices_on_page": [],
+   "social_links": [],
+   "has_details_faq": false,
+   "has_og": true,
+   "has_canonical": false,
+   "has_date": false
+  },
+  "https://www.whiskeycrumbs.com/custom-sugar-cookies/pricing": {
+   "status": 200,
+   "title": "Whiskey Crumbs - Pricing",
+   "meta_description_len": 0,
+   "h1": [
+    "Pricing"
+   ],
+   "ld_types": [],
+   "has_faqpage": false,
+   "has_logo": false,
+   "has_sameas": false,
+   "has_telephone_ld": false,
+   "has_address_ld": false,
+   "has_hours_ld": false,
+   "has_rating_ld": false,
+   "has_product_or_offer_ld": false,
+   "has_breadcrumb": false,
+   "headings": 1,
+   "question_headings": [],
+   "answer_blocks_40_60w": 0,
+   "answer_blocks_total": 0,
+   "images": 6,
+   "images_without_alt": 6,
+   "images_empty_alt": 0,
+   "words": 256,
+   "phone_on_page": false,
+   "street_address_on_page": false,
+   "prices_on_page": [
+    "$60",
+    "$70",
+    "$80",
+    "$30"
+   ],
+   "social_links": [],
+   "has_details_faq": false,
+   "has_og": true,
+   "has_canonical": false,
+   "has_date": false
+  },
+  "https://www.whiskeycrumbs.com/custom-sugar-cookies/ordering": {
+   "status": 200,
+   "title": "Whiskey Crumbs - Ordering",
+   "meta_description_len": 0,
+   "h1": [
+    "Ordering"
+   ],
+   "ld_types": [],
+   "has_faqpage": false,
+   "has_logo": false,
+   "has_sameas": false,
+   "has_telephone_ld": false,
+   "has_address_ld": false,
+   "has_hours_ld": false,
+   "has_rating_ld": false,
+   "has_product_or_offer_ld": false,
+   "has_breadcrumb": false,
+   "headings": 1,
+   "question_headings": [],
+   "answer_blocks_40_60w": 0,
+   "answer_blocks_total": 0,
+   "images": 6,
+   "images_without_alt": 6,
+   "images_empty_alt": 0,
+   "words": 63,
+   "phone_on_page": false,
+   "street_address_on_page": false,
+   "prices_on_page": [],
+   "social_links": [],
+   "has_details_faq": false,
+   "has_og": true,
+   "has_canonical": false,
+   "has_date": false
+  }
+ }
+}

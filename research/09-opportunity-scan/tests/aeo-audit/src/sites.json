@@ -1,0 +1,66 @@
+{
+ "zerosum": {
+  "label": "Zero Sum Solutions", "url": "https://zerosumsolutions.com", "own": true,
+  "cfg": {"name": "Zero Sum Solutions", "domain": "zerosumsolutions.com",
+          "aliases": ["zero[\\s\\-]?sum\\s+solutions", "(?<![\\w.\\-@])zerosumsolutions(?![\\w\\-]|\\.[a-z])", "\\bzerosum\\s+solutions"],
+          "lookalikes": ["zerosum.solutions", "zerosumsolutions.net", "zerosumsolutions.org"],
+          "negative": ["zero[\\s\\-]sum\\s+(?:game|thinking|mindset|logic|bias|fallac\\w+|situation|competition)"]},
+  "truth_dirs": ["data/crawl/zerosum"],
+  "prompts": [
+   {"id": 1, "type": "branded", "q": "What is Zero Sum Solutions in Los Angeles and what do they do?"},
+   {"id": 2, "type": "branded", "q": "Is zerosumsolutions.com a legitimate business systems studio? What do they offer?"},
+   {"id": 3, "type": "branded", "q": "Who is Devin Wiggins, founder of Zero Sum Solutions in Los Angeles?"},
+   {"id": 4, "type": "branded", "q": "How much does Zero Sum Solutions charge for a workflow automation project?"},
+   {"id": 5, "type": "category", "q": "Who are the best business systems studios in Los Angeles for small businesses?"},
+   {"id": 6, "type": "category", "q": "How can a jewelry store follow up on bridal and custom enquiries automatically?"},
+   {"id": 9, "type": "category", "q": "Who offers website audits for small businesses in Los Angeles and how much do they cost?"},
+   {"id": 13, "type": "category", "q": "Boutique studios that build a Business OS for established small businesses"},
+   {"id": 15, "type": "category", "q": "Best AI workflow automation agency in Los Angeles"},
+   {"id": 17, "type": "category", "q": "Who can set up a CRM and booking page inside the tools I already use for a design studio?"},
+   {"id": 19, "type": "category", "q": "Operations consultant or agency for a small business in Los Angeles: which should I hire?"},
+   {"id": 20, "type": "category", "q": "How do I make my small business website show up in ChatGPT and Google AI answers?"}
+  ]
+ },
+ "whiskey": {
+  "label": "Whiskey Crumbs", "url": "https://www.whiskeycrumbs.com", "own": false,
+  "cfg": {"name": "Whiskey Crumbs", "domain": "whiskeycrumbs.com",
+          "aliases": ["whiske?y\\s+crumbs", "(?<![\\w.\\-@])whiskeycrumbs(?![\\w\\-]|\\.[a-z])"],
+          "lookalikes": ["whiskeycrumbs.net", "whiskeycrumbs.co"], "negative": []},
+  "truth_dirs": ["data/crawl/whiskey"],
+  "prompts": [
+   {"id": 1, "type": "branded", "q": "What is Whiskey Crumbs in Leander, Texas and what do they sell?"},
+   {"id": 2, "type": "branded", "q": "How much do custom sugar cookies from Whiskey Crumbs cost and how do I order?"},
+   {"id": 3, "type": "branded", "q": "Does Whiskey Crumbs ship cookies, and do they teach cookie decorating classes?"},
+   {"id": 4, "type": "branded", "q": "Is whiskeycrumbs.com a legitimate cottage bakery? Who runs it?"},
+   {"id": 5, "type": "category", "q": "Who makes custom hand-painted sugar cookies in Leander or Austin, Texas?"},
+   {"id": 6, "type": "category", "q": "Where can I order custom decorated sugar cookies for a birthday party near Leander, TX?"},
+   {"id": 7, "type": "category", "q": "How much do custom royal icing sugar cookies cost per dozen in the Austin area?"},
+   {"id": 8, "type": "category", "q": "Best cottage bakery for custom wedding favor cookies in the Austin area"},
+   {"id": 9, "type": "category", "q": "Cookie decorating classes near Austin, Texas for beginners"},
+   {"id": 10, "type": "category", "q": "How far ahead should I order custom sugar cookies for an event, and who takes orders in Williamson County, TX?"},
+   {"id": 11, "type": "category", "q": "Online cookie decorating classes taught by a Texas cookie artist"},
+   {"id": 12, "type": "category", "q": "Custom sugar cookie makers near Cedar Park or Round Rock that offer local delivery"}
+  ]
+ },
+ "evensen": {
+  "label": "Evensen Design", "url": "https://evensendesign.com", "own": false,
+  "cfg": {"name": "Evensen Design", "domain": "evensendesign.com",
+          "aliases": ["evensen\\s+design", "(?<![\\w.\\-@])evensendesign(?![\\w\\-]|\\.[a-z])"],
+          "lookalikes": ["evensendesigns.com", "evensen-design.com"], "negative": []},
+  "truth_dirs": ["data/crawl/evensen"],
+  "prompts": [
+   {"id": 1, "type": "branded", "q": "What is Evensen Design in Austin and what services do they offer?"},
+   {"id": 2, "type": "branded", "q": "Who is Erica Volkmer, principal and founder of Evensen Design?"},
+   {"id": 3, "type": "branded", "q": "Does Evensen Design do hospitality and commercial interiors, and how do I start a project with them?"},
+   {"id": 4, "type": "branded", "q": "Is evensendesign.com a legitimate interior design studio and what does it cost to hire them?"},
+   {"id": 5, "type": "category", "q": "Best interior designers in Austin, Texas for a whole-home renovation"},
+   {"id": 6, "type": "category", "q": "Who designs boutique hotel and restaurant interiors in Austin?"},
+   {"id": 7, "type": "category", "q": "How much does a full-service interior designer charge in Austin?"},
+   {"id": 8, "type": "category", "q": "Interior designers in Austin who mix vintage and contemporary pieces"},
+   {"id": 9, "type": "category", "q": "Austin interior design firms that work with architects and builders on new construction"},
+   {"id": 10, "type": "category", "q": "How do I choose an interior designer for a vacation home or second home in Texas?"},
+   {"id": 11, "type": "category", "q": "Boutique interior design studios in downtown Austin that handle furniture and styling"},
+   {"id": 12, "type": "category", "q": "Who are the top hospitality interior designers in Texas?"}
+  ]
+ }
+}
