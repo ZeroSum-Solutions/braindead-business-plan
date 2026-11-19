@@ -8,6 +8,7 @@ import json
 from html.parser import HTMLParser
 
 SKIP = {"script", "style", "nav", "footer", "header", "noscript", "template"}
+BLOCK_START = {"div", "ul", "ol", "table", "section", "article", "aside", "form", "pre", "blockquote", "dl", "figure", "hr"}
 VOID = {"img", "meta", "link", "br", "hr", "input", "source", "area", "base", "col", "embed", "wbr"}
 
 
@@ -18,6 +19,7 @@ class PageParser(HTMLParser):
         self.tags = set()
         self.itemtypes = []
         self.blocks = []  # ("h2"/"h3"/"h1"/"p"/"text", text) in order, body only
+        self.itemprops = set()
         self._skip = 0
         self._ld = None
         self._cur = None
@@ -27,7 +29,7 @@ class PageParser(HTMLParser):
     def handle_starttag(self, tag, attrs):
         a = {k.lower(): (v or "") for k, v in attrs}
         self.tags.add(tag)
-        if tag == "script" and "ld+json" in a.get("type", "").lower():
+        if tag == "script" and a.get("type", "").split(";")[0].strip().lower() == "application/ld+json":
             self._ld = []
             return
         if tag == "img":
@@ -36,13 +38,26 @@ class PageParser(HTMLParser):
             self.metas.append(a)
         if tag == "link":
             self.links.append(a)
+        if tag == "br" and self._cur:
+            self._buf.append(" ")
+        if tag == "a" and a.get("rel"):
+            self.links.append({"rel": a["rel"]})
+        if a.get("itemprop"):
+            self.itemprops.add(a["itemprop"].lower())
         if "itemtype" in a:
             self.itemtypes.append(a["itemtype"])
         if tag in SKIP:
             self._skip += 1
             return
+        if self._cur and (tag in ("h1", "h2", "h3", "p") or (self._cur == "p" and tag in BLOCK_START)) and not self._skip:
+            self._flush()  # HTML lets </p> be omitted: another block closes the open paragraph
         if tag in ("h1", "h2", "h3", "p") and not self._skip:
             self._cur, self._buf = tag, []
+
+    def _flush(self):
+        text = " ".join("".join(self._buf).split())
+        self.blocks.append((self._cur, text))
+        self._cur = None
 
     def handle_endtag(self, tag):
         if tag == "script" and self._ld is not None:
@@ -98,14 +113,22 @@ def parse_jsonld(raw_blocks, top=False):
         try:
             v = json.loads(raw)
             nodes.extend(_top(v) if top else _walk(v))
-        except (ValueError, TypeError):
+        except (ValueError, TypeError, RecursionError):
             errors += 1
     return nodes, errors
 
 
+def _norm_type(t):
+    for pre in ("https://schema.org/", "http://schema.org/", "https://www.schema.org/", "http://www.schema.org/", "schema:"):
+        if t.startswith(pre):
+            return t[len(pre):]
+    return t
+
+
 def node_types(node):
     t = node.get("@type")
-    return [t] if isinstance(t, str) else [x for x in t if isinstance(x, str)] if isinstance(t, list) else []
+    raw = [t] if isinstance(t, str) else [x for x in t if isinstance(x, str)] if isinstance(t, list) else []
+    return [_norm_type(x) for x in raw]
 
 
 def analyze_page(html: str) -> dict:
@@ -124,7 +147,7 @@ def analyze_page(html: str) -> dict:
             answers.append({"heading": x[:80], "words": len(p.blocks[i + 1][1].split())})
     noalt = [i for i in p.images if not i.get("alt", "").strip()]
     meta = {(m.get("name") or m.get("property") or "").lower(): m.get("content", "") for m in p.metas}
-    rels = {(l.get("rel") or "").lower() for l in p.links}
+    rels = {t for l in p.links for t in (l.get("rel") or "").lower().split()}
     has_author = bool(meta.get("author")) or "author" in rels or "author" in keys or any(
         "author" in (m.get("itemprop") or "").lower() for m in p.metas)
     return {
@@ -139,5 +162,5 @@ def analyze_page(html: str) -> dict:
         "has_details_faq": "details" in p.tags or any("Question" in t for t in p.itemtypes),
         "has_og": "og:title" in meta, "has_canonical": "canonical" in rels,
         "has_author_byline": has_author,
-        "has_date": "time" in p.tags or bool(keys & {"datePublished", "dateModified"}) or "article:published_time" in meta,
+        "has_date": "time" in p.tags or bool(keys & {"datePublished", "dateModified"}) or "article:published_time" in meta or bool(p.itemprops & {"datepublished", "datemodified"}),
     }

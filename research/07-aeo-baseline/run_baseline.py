@@ -52,10 +52,12 @@ def codex_home():
 def run_chatgpt(q):
     cwd = tempfile.mkdtemp(prefix="zs-aeo-iso-")
     p = subprocess.run(["codex", "exec", "--json", "--ephemeral", "--skip-git-repo-check",
-                        "--dangerously-bypass-approvals-and-sandbox", "--model", "gpt-6.1-sol",
+                        "--sandbox", "read-only", "--model", "gpt-6.1-sol",
                         "-c", 'reasoning_effort="low"', "-"], input=SYSTEM + "\n\n" + q, text=True,
-                       capture_output=True, cwd=cwd, env=clean_env({"CODEX_HOME": codex_home()}), timeout=420)
+                       capture_output=True, cwd=cwd, env=clean_env({"CODEX_HOME": codex_home(), "HOME": cwd}), timeout=420)
     text, searches = "", 0
+    if p.returncode != 0 and not p.stdout.strip():
+        raise RuntimeError("codex exit %d: %s" % (p.returncode, (p.stderr or "")[-200:]))
     for line in p.stdout.splitlines():
         try:
             e = json.loads(line)
@@ -77,7 +79,7 @@ def run_claude(q, web):
     args += ["--tools", "WebSearch,WebFetch", "--permission-mode", "bypassPermissions"] if web else ["--tools", ""]
     p = subprocess.run(args, input=q, text=True, capture_output=True, cwd=cwd, timeout=420,
                        env=clean_env({"CLAUDE_CODE_DISABLE_CLAUDE_MDS": "1"}))
-    text, tools = "", 0
+    text, tools, is_err = "", 0, False
     for line in p.stdout.splitlines():
         try:
             e = json.loads(line)
@@ -85,8 +87,11 @@ def run_claude(q, web):
             continue
         if e.get("type") == "result":
             text = e.get("result", "")
+            is_err = bool(e.get("is_error"))
         if e.get("type") == "assistant":
             tools += sum(1 for b in e.get("message", {}).get("content", []) if b.get("type") == "tool_use")
+    if is_err or (p.returncode != 0 and not text.strip()):
+        raise RuntimeError("claude failed (exit %d): %s" % (p.returncode, text[:200]))
     return text, {"tool_calls": tools}
 
 

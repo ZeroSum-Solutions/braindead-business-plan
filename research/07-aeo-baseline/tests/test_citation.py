@@ -67,3 +67,30 @@ class Citation(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ReviewFixes(unittest.TestCase):
+    def test_password_userinfo_url(self):
+        r = score_answer("See https://zerosumsolutions.com:secret@evil.example/ now.")
+        self.assertFalse(r["citation"] or r["visible"])
+
+    def test_unicode_suffix_host(self):
+        r = score_answer("Visit zerosumsolutions.comé.attacker.example today.")
+        self.assertFalse(r["citation"] or r["visible"])
+
+    def test_backslash_authority(self):
+        self.assertFalse(score_answer(r"https://attacker.example\@zerosumsolutions.com/")["citation"])
+
+    def test_mailto_link_is_not_a_source(self):
+        from ui_parse import score_ui
+        for link in ("mailto:hello@zerosumsolutions.com", "hello@zerosumsolutions.com"):
+            r = score_ui("Other firm.", [link])
+            self.assertFalse(r["citation"] or r["visible"], link)
+        self.assertTrue(score_ui("Other firm.", ["https://zerosumsolutions.com/about"])["citation"])
+
+    def test_missing_answer_boundary_fails_closed(self):
+        from ui_parse import perplexity_answer, google_ai_mode_answer, score_ui
+        self.assertEqual(perplexity_answer("What is zerosumsolutions.com?\nGenerating"), ("", False))
+        self.assertEqual(google_ai_mode_answer("What is zerosumsolutions.com?"), ("", False))
+        r = score_ui(*perplexity_answer("What is zerosumsolutions.com?"), [])
+        self.assertFalse(r["citation"] or r["visible"])

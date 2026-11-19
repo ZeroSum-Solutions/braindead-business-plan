@@ -61,3 +61,23 @@ class HtmlChecks(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ReviewFixes(unittest.TestCase):
+    def test_ld_json_template_is_not_json_ld(self):
+        self.assertFalse(analyze_page('<script type="application/ld+json-template">{"@type":"FAQPage"}</script>')["has_faqpage"])
+
+    def test_schema_iri_types(self):
+        self.assertTrue(analyze_page('<script type="application/ld+json">{"@type":"https://schema.org/FAQPage"}</script>')["has_faqpage"])
+
+    def test_deep_json_does_not_crash(self):
+        r = analyze_page('<script type="application/ld+json">' + "[" * 1100 + "0" + "]" * 1100 + "</script>")
+        self.assertEqual(r["ld_parse_errors"], 1)
+
+    def test_implicit_paragraph_close_and_br(self):
+        self.assertEqual(analyze_page("<h2>How much?</h2><p>" + " ".join(["w"] * 45) + "<h2>Next?</h2>")["answer_blocks_40_60w"], 1)
+        self.assertEqual(analyze_page("<h2>Q?</h2><p>" + "<br>".join(["word"] * 45) + "</p>")["answer_blocks_40_60w"], 1)
+
+    def test_author_anchor_and_microdata_date(self):
+        self.assertTrue(analyze_page('<a rel="author" href="/a">D</a>')["has_author_byline"])
+        self.assertTrue(analyze_page('<meta itemprop="datePublished" content="2026-11-19">')["has_date"])
