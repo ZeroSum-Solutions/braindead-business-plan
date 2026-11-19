@@ -1,0 +1,22 @@
+// Capture Google AI Mode answers in EGO Lite (signed in). Run: ego-browser nodejs < google_ai_mode.mjs
+// Edit PROMPTS_JSON and OUT first. If a dialog intercepts clicks, use page.mouse.click(x, y).
+// A CAPTCHA page is recorded as captcha:true and skipped; hand it to a person.
+const PROMPTS_JSON = "/ABS/PATH/tools/aeo/configs/prompts-zerosumsolutions.json";
+const OUT = "/ABS/PATH/raw-google-ai-mode.json";
+const fs = await import("node:fs/promises");
+const prompts = JSON.parse(await fs.readFile(PROMPTS_JSON, "utf8"));
+const task = await taskSpace("google ai mode baseline");
+const page = task.page("g1");
+const out = [];
+for (const p of prompts) {
+  await page.goto("https://www.google.com/search?udm=50&q=" + encodeURIComponent(p.q));
+  await new Promise(r => setTimeout(r, 20000));
+  const r = await page.evaluate(() => ({
+    text: document.body.innerText,
+    links: [...document.querySelectorAll('a[href^="http"]')].map(a => a.href).filter(h => !/google\.com/.test(h)),
+    captcha: /unusual traffic|captcha/i.test(document.body.innerText)}));
+  out.push({ id: p.id, q: p.q, ...r });
+  await new Promise(r => setTimeout(r, 8000));
+}
+await fs.writeFile(OUT, JSON.stringify({ date: new Date().toISOString().slice(0, 10), engine: "google_ai_mode", results: out }, null, 1));
+console.log("saved", out.length);

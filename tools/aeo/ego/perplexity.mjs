@@ -1,0 +1,22 @@
+// Capture Perplexity (free web UI) answers in EGO Lite. Run: ego-browser nodejs < perplexity.mjs
+// Edit PROMPTS_JSON and OUT first. Slow and polite on purpose: one query per ~33 s, free account, no API.
+// Streaming answers can be cut off at 25 s: re-open the saved session URL later and read again.
+// Afterwards finish the task space in a separate script: task.finish({keep:[]}).
+const PROMPTS_JSON = "/ABS/PATH/tools/aeo/configs/prompts-zerosumsolutions.json";
+const OUT = "/ABS/PATH/raw-perplexity.json";
+const fs = await import("node:fs/promises");
+const prompts = JSON.parse(await fs.readFile(PROMPTS_JSON, "utf8"));
+const task = await taskSpace("perplexity free baseline");
+const page = task.page("p1");
+const out = [];
+for (const p of prompts) {
+  await page.goto("https://www.perplexity.ai/search/new?q=" + encodeURIComponent(p.q));
+  await new Promise(r => setTimeout(r, 25000));
+  const r = await page.evaluate(() => ({
+    url: location.href, text: document.body.innerText,
+    links: [...document.querySelectorAll('a[href^="http"]')].map(a => a.href)}));
+  out.push({ id: p.id, q: p.q, ...r });
+  await new Promise(r => setTimeout(r, 8000));
+}
+await fs.writeFile(OUT, JSON.stringify({ date: new Date().toISOString().slice(0, 10), engine: "perplexity", results: out }, null, 1));
+console.log("saved", out.length);

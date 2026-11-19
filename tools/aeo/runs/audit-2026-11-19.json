@@ -1,0 +1,863 @@
+{
+ "base": "https://zerosumsolutions.com",
+ "score": 49,
+ "grade": "Needs work",
+ "categories": {
+  "crawler_access": {
+   "points": 20,
+   "earned": 20.0
+  },
+  "structured_data": {
+   "points": 20,
+   "earned": 8.0
+  },
+  "answer_readiness": {
+   "points": 20,
+   "earned": 6.5
+  },
+  "discovery_freshness": {
+   "points": 20,
+   "earned": 2.0
+  },
+  "entity_meta": {
+   "points": 20,
+   "earned": 12.3
+  }
+ },
+ "checks": [
+  {
+   "category": "crawler_access",
+   "id": "bots",
+   "label": "AI crawlers allowed by robots.txt and served 200",
+   "points": 16,
+   "earned": 16.0,
+   "passed": true,
+   "detail": "14/14 bots ok",
+   "fix": null
+  },
+  {
+   "category": "crawler_access",
+   "id": "robots",
+   "label": "robots.txt present and lists a sitemap",
+   "points": 4,
+   "earned": 4,
+   "passed": true,
+   "detail": "robots.txt status 200",
+   "fix": "Add robots.txt with a Sitemap line."
+  },
+  {
+   "category": "structured_data",
+   "id": "org",
+   "label": "Organization-type entity",
+   "points": 5,
+   "earned": 5,
+   "passed": true,
+   "detail": "found",
+   "fix": null
+  },
+  {
+   "category": "structured_data",
+   "id": "person",
+   "label": "Person entity (founder or author)",
+   "points": 3,
+   "earned": 3,
+   "passed": true,
+   "detail": "found",
+   "fix": null
+  },
+  {
+   "category": "structured_data",
+   "id": "faq",
+   "label": "FAQPage markup",
+   "points": 4,
+   "earned": 0,
+   "passed": false,
+   "detail": "missing",
+   "fix": "Mark up existing Q&A with FAQPage."
+  },
+  {
+   "category": "structured_data",
+   "id": "breadcrumb",
+   "label": "BreadcrumbList",
+   "points": 2,
+   "earned": 0,
+   "passed": false,
+   "detail": "missing",
+   "fix": "Add BreadcrumbList to inner pages."
+  },
+  {
+   "category": "structured_data",
+   "id": "webpage",
+   "label": "WebPage/Article markup",
+   "points": 2,
+   "earned": 0,
+   "passed": false,
+   "detail": "missing",
+   "fix": "Add a WebPage type per page."
+  },
+  {
+   "category": "structured_data",
+   "id": "logo",
+   "label": "logo property",
+   "points": 2,
+   "earned": 0,
+   "passed": false,
+   "detail": "missing",
+   "fix": "Add a logo to the Organization."
+  },
+  {
+   "category": "structured_data",
+   "id": "sameas",
+   "label": "sameAs profile links",
+   "points": 2,
+   "earned": 0,
+   "passed": false,
+   "detail": "missing",
+   "fix": "Link verified profiles with sameAs."
+  },
+  {
+   "category": "answer_readiness",
+   "id": "question_headings",
+   "label": "Pages with a question-style heading",
+   "points": 8,
+   "earned": 0.62,
+   "passed": false,
+   "detail": "8% of pages",
+   "fix": "Phrase section headings as the questions buyers ask."
+  },
+  {
+   "category": "answer_readiness",
+   "id": "answer_blocks",
+   "label": "Pages with a 40-60 word answer under a heading",
+   "points": 8,
+   "earned": 1.85,
+   "passed": false,
+   "detail": "23% of pages",
+   "fix": "Open each section with a 40-60 word direct answer."
+  },
+  {
+   "category": "answer_readiness",
+   "id": "faq_content",
+   "label": "FAQ content on the site",
+   "points": 4,
+   "earned": 4,
+   "passed": true,
+   "detail": "found",
+   "fix": "Add FAQ sections."
+  },
+  {
+   "category": "discovery_freshness",
+   "id": "llms_txt",
+   "label": "Valid llms.txt (heading, links, over 100 bytes)",
+   "points": 6,
+   "earned": 0,
+   "passed": false,
+   "detail": "missing (status 404)",
+   "fix": "Publish /llms.txt with a # heading and links."
+  },
+  {
+   "category": "discovery_freshness",
+   "id": "sitemap",
+   "label": "sitemap.xml present",
+   "points": 2,
+   "earned": 2,
+   "passed": true,
+   "detail": "13 URLs",
+   "fix": "Publish sitemap.xml."
+  },
+  {
+   "category": "discovery_freshness",
+   "id": "lastmod",
+   "label": "Sitemap lastmod dates",
+   "points": 3,
+   "earned": 0,
+   "passed": false,
+   "detail": "missing",
+   "fix": "Add lastmod to sitemap entries."
+  },
+  {
+   "category": "discovery_freshness",
+   "id": "rss",
+   "label": "RSS or Atom feed",
+   "points": 3,
+   "earned": 0,
+   "passed": false,
+   "detail": "missing",
+   "fix": "Add a feed (RSS or Atom)."
+  },
+  {
+   "category": "discovery_freshness",
+   "id": "dates",
+   "label": "Pages carry date signals",
+   "points": 4,
+   "earned": 0.0,
+   "passed": false,
+   "detail": "0% of pages",
+   "fix": "Add datePublished/dateModified or <time> to content pages."
+  },
+  {
+   "category": "discovery_freshness",
+   "id": "markdown",
+   "label": "Markdown version served (Accept: text/markdown or /index.md)",
+   "points": 2,
+   "earned": 0,
+   "passed": false,
+   "detail": "no",
+   "fix": "Serve a markdown twin for agents."
+  },
+  {
+   "category": "entity_meta",
+   "id": "title",
+   "label": "Title length 20-65",
+   "points": 4,
+   "earned": 2.15,
+   "passed": false,
+   "detail": "54% of pages",
+   "fix": "Rewrite titles to 20-65 characters."
+  },
+  {
+   "category": "entity_meta",
+   "id": "description",
+   "label": "Meta description 70-160",
+   "points": 4,
+   "earned": 2.15,
+   "passed": false,
+   "detail": "54% of pages",
+   "fix": "Rewrite meta descriptions to 70-160 characters."
+  },
+  {
+   "category": "entity_meta",
+   "id": "canonical",
+   "label": "Canonical link",
+   "points": 2,
+   "earned": 2.0,
+   "passed": true,
+   "detail": "100% of pages",
+   "fix": "Add rel=canonical."
+  },
+  {
+   "category": "entity_meta",
+   "id": "og",
+   "label": "Open Graph title",
+   "points": 2,
+   "earned": 2.0,
+   "passed": true,
+   "detail": "100% of pages",
+   "fix": "Add Open Graph tags."
+  },
+  {
+   "category": "entity_meta",
+   "id": "alt",
+   "label": "Images with alt text (90% or more)",
+   "points": 4,
+   "earned": 0.0,
+   "passed": false,
+   "detail": "0% of 74 images",
+   "fix": "Write real alt text."
+  },
+  {
+   "category": "entity_meta",
+   "id": "h1",
+   "label": "Exactly one h1",
+   "points": 2,
+   "earned": 2.0,
+   "passed": true,
+   "detail": "100% of pages",
+   "fix": "Use one h1 per page."
+  },
+  {
+   "category": "entity_meta",
+   "id": "author",
+   "label": "Author or byline signal",
+   "points": 2,
+   "earned": 2,
+   "passed": true,
+   "detail": "found",
+   "fix": "Add an author meta tag or Person author in JSON-LD."
+  }
+ ],
+ "bots": {
+  "GPTBot": {
+   "robots_allows": true,
+   "http_status": 200,
+   "ok": true
+  },
+  "OAI-SearchBot": {
+   "robots_allows": true,
+   "http_status": 200,
+   "ok": true
+  },
+  "ChatGPT-User": {
+   "robots_allows": true,
+   "http_status": 200,
+   "ok": true
+  },
+  "ClaudeBot": {
+   "robots_allows": true,
+   "http_status": 200,
+   "ok": true
+  },
+  "Claude-SearchBot": {
+   "robots_allows": true,
+   "http_status": 200,
+   "ok": true
+  },
+  "Claude-User": {
+   "robots_allows": true,
+   "http_status": 200,
+   "ok": true
+  },
+  "PerplexityBot": {
+   "robots_allows": true,
+   "http_status": 200,
+   "ok": true
+  },
+  "Perplexity-User": {
+   "robots_allows": true,
+   "http_status": 200,
+   "ok": true
+  },
+  "Google-Extended": {
+   "robots_allows": true,
+   "http_status": 200,
+   "ok": true
+  },
+  "Googlebot": {
+   "robots_allows": true,
+   "http_status": 200,
+   "ok": true
+  },
+  "Bingbot": {
+   "robots_allows": true,
+   "http_status": 200,
+   "ok": true
+  },
+  "Applebot-Extended": {
+   "robots_allows": true,
+   "http_status": 200,
+   "ok": true
+  },
+  "CCBot": {
+   "robots_allows": true,
+   "http_status": 200,
+   "ok": true
+  },
+  "Bytespider": {
+   "robots_allows": true,
+   "http_status": 200,
+   "ok": true
+  }
+ },
+ "llms_txt": {
+  "status": 404,
+  "found": false,
+  "has_h1": false,
+  "links": 0,
+  "bytes": 0
+ },
+ "rss": false,
+ "markdown": false,
+ "sitemap": {
+  "urls": 13,
+  "lastmod": false
+ },
+ "pages": {
+  "https://zerosumsolutions.com": {
+   "status": 200,
+   "title": "Zero Sum: business systems studio, Los Angeles",
+   "title_len": 46,
+   "description_len": 215,
+   "h1_count": 1,
+   "ld_types": [
+    "Person",
+    "PostalAddress",
+    "ProfessionalService"
+   ],
+   "ld_top_types": [
+    "ProfessionalService"
+   ],
+   "ld_nodes": 3,
+   "ld_parse_errors": 0,
+   "has_faqpage": false,
+   "has_logo": false,
+   "has_sameas": false,
+   "has_breadcrumb": false,
+   "headings": 9,
+   "question_headings": [],
+   "answer_blocks_40_60w": 0,
+   "answer_blocks_total": 8,
+   "images": 18,
+   "images_without_alt": 18,
+   "words": 360,
+   "has_details_faq": false,
+   "has_og": true,
+   "has_canonical": true,
+   "has_author_byline": true,
+   "has_date": false
+  },
+  "https://zerosumsolutions.com/services": {
+   "status": 200,
+   "title": "Services and prices \u00b7 Zero Sum",
+   "title_len": 30,
+   "description_len": 102,
+   "h1_count": 1,
+   "ld_types": [
+    "Person",
+    "PostalAddress",
+    "ProfessionalService"
+   ],
+   "ld_top_types": [
+    "ProfessionalService"
+   ],
+   "ld_nodes": 3,
+   "ld_parse_errors": 0,
+   "has_faqpage": false,
+   "has_logo": false,
+   "has_sameas": false,
+   "has_breadcrumb": false,
+   "headings": 16,
+   "question_headings": [],
+   "answer_blocks_40_60w": 0,
+   "answer_blocks_total": 12,
+   "images": 7,
+   "images_without_alt": 7,
+   "words": 536,
+   "has_details_faq": false,
+   "has_og": true,
+   "has_canonical": true,
+   "has_author_byline": true,
+   "has_date": false
+  },
+  "https://zerosumsolutions.com/process": {
+   "status": 200,
+   "title": "How we work \u00b7 Zero Sum",
+   "title_len": 22,
+   "description_len": 102,
+   "h1_count": 1,
+   "ld_types": [
+    "Person",
+    "PostalAddress",
+    "ProfessionalService"
+   ],
+   "ld_top_types": [
+    "ProfessionalService"
+   ],
+   "ld_nodes": 3,
+   "ld_parse_errors": 0,
+   "has_faqpage": false,
+   "has_logo": false,
+   "has_sameas": false,
+   "has_breadcrumb": false,
+   "headings": 19,
+   "question_headings": [],
+   "answer_blocks_40_60w": 0,
+   "answer_blocks_total": 17,
+   "images": 7,
+   "images_without_alt": 7,
+   "words": 690,
+   "has_details_faq": true,
+   "has_og": true,
+   "has_canonical": true,
+   "has_author_byline": true,
+   "has_date": false
+  },
+  "https://zerosumsolutions.com/about": {
+   "status": 200,
+   "title": "About \u00b7 Zero Sum",
+   "title_len": 16,
+   "description_len": 94,
+   "h1_count": 1,
+   "ld_types": [
+    "Person",
+    "PostalAddress",
+    "ProfessionalService"
+   ],
+   "ld_top_types": [
+    "ProfessionalService"
+   ],
+   "ld_nodes": 3,
+   "ld_parse_errors": 0,
+   "has_faqpage": false,
+   "has_logo": false,
+   "has_sameas": false,
+   "has_breadcrumb": false,
+   "headings": 6,
+   "question_headings": [
+    "Building something related?"
+   ],
+   "answer_blocks_40_60w": 0,
+   "answer_blocks_total": 5,
+   "images": 7,
+   "images_without_alt": 7,
+   "words": 245,
+   "has_details_faq": false,
+   "has_og": true,
+   "has_canonical": true,
+   "has_author_byline": true,
+   "has_date": false
+  },
+  "https://zerosumsolutions.com/book": {
+   "status": 200,
+   "title": "Book a free call \u00b7 Zero Sum",
+   "title_len": 27,
+   "description_len": 60,
+   "h1_count": 1,
+   "ld_types": [
+    "Person",
+    "PostalAddress",
+    "ProfessionalService"
+   ],
+   "ld_top_types": [
+    "ProfessionalService"
+   ],
+   "ld_nodes": 3,
+   "ld_parse_errors": 0,
+   "has_faqpage": false,
+   "has_logo": false,
+   "has_sameas": false,
+   "has_breadcrumb": false,
+   "headings": 1,
+   "question_headings": [],
+   "answer_blocks_40_60w": 0,
+   "answer_blocks_total": 0,
+   "images": 3,
+   "images_without_alt": 3,
+   "words": 100,
+   "has_details_faq": false,
+   "has_og": true,
+   "has_canonical": true,
+   "has_author_byline": true,
+   "has_date": false
+  },
+  "https://zerosumsolutions.com/contact": {
+   "status": 200,
+   "title": "Contact \u00b7 Zero Sum",
+   "title_len": 18,
+   "description_len": 64,
+   "h1_count": 1,
+   "ld_types": [
+    "Person",
+    "PostalAddress",
+    "ProfessionalService"
+   ],
+   "ld_top_types": [
+    "ProfessionalService"
+   ],
+   "ld_nodes": 3,
+   "ld_parse_errors": 0,
+   "has_faqpage": false,
+   "has_logo": false,
+   "has_sameas": false,
+   "has_breadcrumb": false,
+   "headings": 6,
+   "question_headings": [],
+   "answer_blocks_40_60w": 0,
+   "answer_blocks_total": 4,
+   "images": 3,
+   "images_without_alt": 3,
+   "words": 106,
+   "has_details_faq": false,
+   "has_og": true,
+   "has_canonical": true,
+   "has_author_byline": true,
+   "has_date": false
+  },
+  "https://zerosumsolutions.com/privacy": {
+   "status": 200,
+   "title": "Privacy Policy \u00b7 Zero Sum",
+   "title_len": 25,
+   "description_len": 144,
+   "h1_count": 1,
+   "ld_types": [
+    "Person",
+    "PostalAddress",
+    "ProfessionalService"
+   ],
+   "ld_top_types": [
+    "ProfessionalService"
+   ],
+   "ld_nodes": 3,
+   "ld_parse_errors": 0,
+   "has_faqpage": false,
+   "has_logo": false,
+   "has_sameas": false,
+   "has_breadcrumb": false,
+   "headings": 19,
+   "question_headings": [],
+   "answer_blocks_40_60w": 5,
+   "answer_blocks_total": 13,
+   "images": 3,
+   "images_without_alt": 3,
+   "words": 1872,
+   "has_details_faq": false,
+   "has_og": true,
+   "has_canonical": true,
+   "has_author_byline": true,
+   "has_date": false
+  },
+  "https://zerosumsolutions.com/terms": {
+   "status": 200,
+   "title": "Terms of Use \u00b7 Zero Sum",
+   "title_len": 23,
+   "description_len": 115,
+   "h1_count": 1,
+   "ld_types": [
+    "Person",
+    "PostalAddress",
+    "ProfessionalService"
+   ],
+   "ld_top_types": [
+    "ProfessionalService"
+   ],
+   "ld_nodes": 3,
+   "ld_parse_errors": 0,
+   "has_faqpage": false,
+   "has_logo": false,
+   "has_sameas": false,
+   "has_breadcrumb": false,
+   "headings": 10,
+   "question_headings": [],
+   "answer_blocks_40_60w": 3,
+   "answer_blocks_total": 8,
+   "images": 3,
+   "images_without_alt": 3,
+   "words": 811,
+   "has_details_faq": false,
+   "has_og": true,
+   "has_canonical": true,
+   "has_author_byline": true,
+   "has_date": false
+  },
+  "https://zerosumsolutions.com/accessibility": {
+   "status": 200,
+   "title": "Accessibility \u00b7 Zero Sum",
+   "title_len": 24,
+   "description_len": 135,
+   "h1_count": 1,
+   "ld_types": [
+    "Person",
+    "PostalAddress",
+    "ProfessionalService"
+   ],
+   "ld_top_types": [
+    "ProfessionalService"
+   ],
+   "ld_nodes": 3,
+   "ld_parse_errors": 0,
+   "has_faqpage": false,
+   "has_logo": false,
+   "has_sameas": false,
+   "has_breadcrumb": false,
+   "headings": 6,
+   "question_headings": [],
+   "answer_blocks_40_60w": 1,
+   "answer_blocks_total": 3,
+   "images": 3,
+   "images_without_alt": 3,
+   "words": 287,
+   "has_details_faq": false,
+   "has_og": true,
+   "has_canonical": true,
+   "has_author_byline": true,
+   "has_date": false
+  },
+  "https://zerosumsolutions.com/for/jewelers": {
+   "status": 200,
+   "title": "For jewelers: every bridal and custom enquiry, followed to a quote \u00b7 Zero Sum",
+   "title_len": 77,
+   "description_len": 180,
+   "h1_count": 1,
+   "ld_types": [
+    "BusinessAudience",
+    "Country",
+    "Offer",
+    "Person",
+    "PostalAddress",
+    "PriceSpecification",
+    "ProfessionalService",
+    "Service"
+   ],
+   "ld_top_types": [
+    "ProfessionalService",
+    "Service"
+   ],
+   "ld_nodes": 14,
+   "ld_parse_errors": 0,
+   "has_faqpage": false,
+   "has_logo": false,
+   "has_sameas": false,
+   "has_breadcrumb": false,
+   "headings": 22,
+   "question_headings": [],
+   "answer_blocks_40_60w": 0,
+   "answer_blocks_total": 18,
+   "images": 5,
+   "images_without_alt": 5,
+   "words": 904,
+   "has_details_faq": true,
+   "has_og": true,
+   "has_canonical": true,
+   "has_author_byline": true,
+   "has_date": false
+  },
+  "https://zerosumsolutions.com/for/studios": {
+   "status": 200,
+   "title": "For ceramics and craft studios: class bookings, payments and waitlists in one place \u00b7 Zero Sum",
+   "title_len": 94,
+   "description_len": 167,
+   "h1_count": 1,
+   "ld_types": [
+    "BusinessAudience",
+    "Country",
+    "Offer",
+    "Person",
+    "PostalAddress",
+    "PriceSpecification",
+    "ProfessionalService",
+    "Service"
+   ],
+   "ld_top_types": [
+    "ProfessionalService",
+    "Service"
+   ],
+   "ld_nodes": 14,
+   "ld_parse_errors": 0,
+   "has_faqpage": false,
+   "has_logo": false,
+   "has_sameas": false,
+   "has_breadcrumb": false,
+   "headings": 22,
+   "question_headings": [],
+   "answer_blocks_40_60w": 0,
+   "answer_blocks_total": 18,
+   "images": 5,
+   "images_without_alt": 5,
+   "words": 893,
+   "has_details_faq": true,
+   "has_og": true,
+   "has_canonical": true,
+   "has_author_byline": true,
+   "has_date": false
+  },
+  "https://zerosumsolutions.com/for/fitness": {
+   "status": 200,
+   "title": "For gyms and fitness studios: intro sessions that turn into members \u00b7 Zero Sum",
+   "title_len": 78,
+   "description_len": 159,
+   "h1_count": 1,
+   "ld_types": [
+    "BusinessAudience",
+    "Country",
+    "Offer",
+    "Person",
+    "PostalAddress",
+    "PriceSpecification",
+    "ProfessionalService",
+    "Service"
+   ],
+   "ld_top_types": [
+    "ProfessionalService",
+    "Service"
+   ],
+   "ld_nodes": 14,
+   "ld_parse_errors": 0,
+   "has_faqpage": false,
+   "has_logo": false,
+   "has_sameas": false,
+   "has_breadcrumb": false,
+   "headings": 22,
+   "question_headings": [],
+   "answer_blocks_40_60w": 0,
+   "answer_blocks_total": 18,
+   "images": 5,
+   "images_without_alt": 5,
+   "words": 888,
+   "has_details_faq": true,
+   "has_og": true,
+   "has_canonical": true,
+   "has_author_byline": true,
+   "has_date": false
+  },
+  "https://zerosumsolutions.com/for/agencies": {
+   "status": 200,
+   "title": "For small agencies: one intake and proposals that do not stall \u00b7 Zero Sum",
+   "title_len": 73,
+   "description_len": 169,
+   "h1_count": 1,
+   "ld_types": [
+    "BusinessAudience",
+    "Country",
+    "Offer",
+    "Person",
+    "PostalAddress",
+    "PriceSpecification",
+    "ProfessionalService",
+    "Service"
+   ],
+   "ld_top_types": [
+    "ProfessionalService",
+    "Service"
+   ],
+   "ld_nodes": 14,
+   "ld_parse_errors": 0,
+   "has_faqpage": false,
+   "has_logo": false,
+   "has_sameas": false,
+   "has_breadcrumb": false,
+   "headings": 22,
+   "question_headings": [],
+   "answer_blocks_40_60w": 0,
+   "answer_blocks_total": 18,
+   "images": 5,
+   "images_without_alt": 5,
+   "words": 870,
+   "has_details_faq": true,
+   "has_og": true,
+   "has_canonical": true,
+   "has_author_byline": true,
+   "has_date": false
+  }
+ },
+ "top_fixes": [
+  {
+   "fix": "Phrase section headings as the questions buyers ask.",
+   "points_lost": 7.4,
+   "check": "question_headings"
+  },
+  {
+   "fix": "Open each section with a 40-60 word direct answer.",
+   "points_lost": 6.2,
+   "check": "answer_blocks"
+  },
+  {
+   "fix": "Publish /llms.txt with a # heading and links.",
+   "points_lost": 6,
+   "check": "llms_txt"
+  },
+  {
+   "fix": "Mark up existing Q&A with FAQPage.",
+   "points_lost": 4,
+   "check": "faq"
+  },
+  {
+   "fix": "Add datePublished/dateModified or <time> to content pages.",
+   "points_lost": 4.0,
+   "check": "dates"
+  },
+  {
+   "fix": "Write real alt text.",
+   "points_lost": 4.0,
+   "check": "alt"
+  },
+  {
+   "fix": "Add lastmod to sitemap entries.",
+   "points_lost": 3,
+   "check": "lastmod"
+  },
+  {
+   "fix": "Add a feed (RSS or Atom).",
+   "points_lost": 3,
+   "check": "rss"
+  }
+ ]
+}
