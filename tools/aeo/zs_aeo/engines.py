@@ -52,9 +52,11 @@ class LaneError(RuntimeError):
 # --- chatgpt (Codex) ---------------------------------------------------------------------------
 CODEX_HOME = os.environ.get("ZS_AEO_CODEX_HOME") or os.path.expanduser("~/.config/zs-aeo/codex-home")
 CODEX_OFF = ["shell_tool", "unified_exec", "unified_exec_tty", "apps", "browser_use", "browser_use_external",
-             "browser_use_full_cdp_access", "in_app_browser", "computer_use", "code_mode_host", "memories", "plugins",
+             "browser_use_full_cdp_access", "in_app_browser", "computer_use", "memories", "plugins",
              "remote_plugin", "hooks", "multi_agent", "image_generation", "skill_search", "skill_mcp_dependency_install",
              "view_image", "worktrees", "goals", "in_app_local_automation", "sleep_tool"]
+# code_mode_host must stay on: turning it off also removes the web_search tool (codex-cli 0.170.0,
+# checked 2026-11-19), and the lane then answers from memory.
 CODEX_CONFIG = ('model = "gpt-6.1-sol"\nweb_search = "live"\nforced_login_method = "chatgpt"\n'
                 'approval_policy = "never"\nsandbox_mode = "read-only"\n\n[features]\n'
                 + "".join(f"{f} = false\n" for f in CODEX_OFF))

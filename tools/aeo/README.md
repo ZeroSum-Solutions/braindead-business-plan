@@ -103,3 +103,13 @@ header h1, unclosed p, template images, empty keys), and llms.txt byte counts an
 Claims in the first README that were wrong: "4/4 ChatGPT answers say they cannot verify" was right, but the brand did not "appear
 in every lane" as a visible mention; "ChatGPT citations 3/20 to 1/20" was wrong (the first run also scores 1/20); "Gemini citations
 3/20 to 4/20" is now 3/20 to 2/20; the leak was the ChatGPT lane, not Claude.
+
+## Corrections (web search), 2026-11-19
+The chatgpt lane had answered from memory: the fix round turned off the Codex `code_mode_host` feature, which also removes the
+`web_search` tool (0 searches in 20 answers). It is back on, with a test. Rerun with search on
+(`runs/track-chatgpt-websearch-2026-11-19.json`, 1-4 searches per answer): category 0/16, branded 0/4, citations 0/20.
+With search, ChatGPT finds Devin Wiggins and "Zero-sum Inc." only through business-record sites (Bizprofile) and describes it
+as a nutrition-planning company. Its web tool returns "Internal Error … not accessible via this tool" for every
+zerosumsolutions.com URL, while example.com and nextjs.org load. Bing returns no zerosumsolutions.com pages for
+`site:zerosumsolutions.com`. Likely cause: the site is not in Bing's index, which ChatGPT search uses. Fix: Bing Webmaster
+Tools plus IndexNow.

@@ -118,5 +118,14 @@ class Ui(unittest.TestCase):
         self.assertTrue(compare.rescore([row], BRAND)[0]["citation"])
 
 
+
+class CodexWebSearchConfig(unittest.TestCase):
+    def test_code_mode_host_not_disabled(self):
+        # Disabling code_mode_host removes the web_search tool; the 2026-11-19 run got 0 searches in 20 answers.
+        from zs_aeo import engines
+        self.assertNotIn("code_mode_host", engines.CODEX_OFF)
+        self.assertIn('web_search = "live"', engines.CODEX_CONFIG)
+
+
 if __name__ == "__main__":
     unittest.main()
