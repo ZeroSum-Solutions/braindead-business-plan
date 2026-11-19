@@ -1,0 +1,217 @@
+{
+  "family": "anthropic",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "\"This issue finds that videos opening on a finished result are beating videos that open on an opinion. That matters this week because we post daily...\"",
+          "note": "The opening states a specific finding and gives a reason for this week. The finding itself has no evidence behind it."
+        },
+        "pacing_structure": {
+          "at": "Idea 7 \"Why now: AI search.\" and Idea 6 \"Why now: logs are common.\"",
+          "note": "The rhythm of lead, footage and reason holds. The reasons shrink to fragments lower down, so the ranking order goes unexplained."
+        },
+        "phone_readability": {
+          "at": "\"**The failed run.** Film: the error and the fix. Why now: failure hooks work.\"",
+          "note": "The item has a bold lead and one line, so it reads in seconds. The signal items have no bold leads."
+        },
+        "truthful_proof": {
+          "at": "\"ai agent setup: [count] searches. [Data](https://example.com/t1)\"",
+          "note": "The counts are unfilled placeholders and every link is an example.com stub. The outliers name no creator. A reader who opens any link is misled."
+        },
+        "visual_continuity": {
+          "at": "Outlier 2 \"This automation failed three times\" -> Idea 2 \"The failed run\"; Signal 5 cost breakdowns -> Idea 3 \"Our real monthly tool costs\"",
+          "note": "The ideas map back to the hooks and signals, so the issue holds one thread from what worked to what to film."
+        },
+        "voice": {
+          "at": "\"Early failure builds trust.\"",
+          "note": "Each outlier carries a short judgment. The ideas give no reason for their rank."
+        }
+      },
+      "last_third": "Ideas 7 to 10 run out of steam: the reasons shrink to 'AI search', 'terms are rising' and 'proof sells', and nothing ties them to evidence.",
+      "saw": "A Markdown digest dated the week of 16 November 2026. It opens with a two-sentence thesis, then gives five outlier hooks, five signals, five search terms, three AI search changes and ten ranked ideas. Every link points to example.com, and every search count reads '[count]'.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 1,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "\"This is the most important issue we have ever published, because the shifts below will transform how we film.\"",
+          "note": "The opening is hype and says nothing specific about this week. It breaks the brief's no-hype rule."
+        },
+        "pacing_structure": {
+          "at": "\"Ranked from great to greatest.\"",
+          "note": "Each section opens with filler, and the ranking has no logic behind it."
+        },
+        "phone_readability": {
+          "at": "\"AI side project, red hot. [Link]\"",
+          "note": "The lines are short but empty. There are no bold leads and nothing to act on."
+        },
+        "truthful_proof": {
+          "at": "\"Citations favor trusted sources, and our site is trusted by countless teams. [Link]\"",
+          "note": "The claim is invented and the link is a placeholder. The search terms have no counts: 'Every count below is huge.'"
+        },
+        "visual_continuity": {
+          "at": "Section order Outlier videos -> Signals -> Rising search terms -> How AI search is changing -> Ranked video ideas",
+          "note": "The issue follows the brief's section order, but no item builds on another."
+        },
+        "voice": {
+          "at": "\"Small teams now beat giants, guaranteed.\"",
+          "note": "This is hype, not editorial judgment. It is also an unsupported guarantee."
+        }
+      },
+      "last_third": "It ends on 'this is the best plan on the market', a hype line with no content.",
+      "saw": "A digest titled 'A Game-Changing Week'. It uses hype words in every line, gives bare '[Link]' and '[Links]' placeholders, and gives no names, counts or sources.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "\"Outlier videos this week won on a named process, a first-person test of a new tool, or a specific number, and the signals point to developer workflow and AI search.\"",
+          "note": "The opening states a specific finding and what to do with it. A one-line contents list follows."
+        },
+        "pacing_structure": {
+          "at": "Section leads such as \"Watch developer workflow with ai first, because it has 13 independent sources...\"",
+          "note": "Each section has a lead line, then detail. Padding drags the rhythm: 'what is aeon 2' autocomplete noise, a duplicated evidence link in idea 5, and the methods block."
+        },
+        "phone_readability": {
+          "at": "Idea 1 block: five sub-bullets plus \"https://hn.algolia.com/api/v1/search_by_date?query=%22ai+news%22&tags=story...\"",
+          "note": "Each idea runs six lines, with raw API URLs and internal 'Strength by [tool]: 0.95' scores. It does not scan in a few seconds on a phone."
+        },
+        "truthful_proof": {
+          "at": "\"92.9x the median (929,243 views against 9,999)\" and \"Our site today (checked 2026-11-19): no ai.txt; ... no Organization JSON-LD\"",
+          "note": "The figures are checkable and the links real. There are defects: the section lead says outliers run 'from 92.93x to 28.61x' while the list holds 40.1x, 19.9x and 8.4x out of order, and '[tool]' hides several names."
+        },
+        "visual_continuity": {
+          "at": "AEO change 3 (Organization JSON-LD) -> Idea 3 \"Can [tool] tell who we are\"; Outlier 1 audit -> Idea 6 \"We audited our own workflow\"",
+          "note": "The ideas are built from the outliers, signals and site changes above them. But the ideas lead says start with idea 3 while idea 1 ranks first."
+        },
+        "voice": {
+          "at": "\"start with 'Can [tool] tell who we are', since it pairs with the Organization JSON-LD change and gives us a before-and-after recording.\"",
+          "note": "The editor makes a clear call and gives the reason. Matt Wolfe's item also carries a fair caveat: 'though the title gives no specific news item'."
+        }
+      },
+      "last_third": "Ideas 9 and 10 stay concrete, with before-and-after footage and 'including no change'. The issue ends on a methods note and an open approval item, not on a line worth keeping.",
+      "saw": "A full digest dated 2026-11-16. It gives five YouTube outliers with view ratios and links, five signal clusters with three named article links each, five HN keyword counts with Algolia query links plus YouTube autocomplete queries, three AEO changes with a status check of its own site, ten ideas with the footage to capture and evidence links, and a methods note. Several tool names appear as '[tool]'.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 3,
+        "phone_readability": 2,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "\"Did you know that the videos your audience remembers are often the ones that felt the most honest?\"",
+          "note": "The opening is a generic rhetorical question. It says nothing about this week, and the issue that follows has no content for this week."
+        },
+        "pacing_structure": {
+          "at": "\"Small steps, taken every day, add up to a body of work.\"",
+          "note": "Every item has the same weight and there is no strongest item. It closes on a platitude."
+        },
+        "phone_readability": {
+          "at": "Item 2: six sentences under \"**Watch for signals, not noise.**\"",
+          "note": "Each item has a bold lead but is a dense paragraph of method advice."
+        },
+        "truthful_proof": {
+          "at": "\"Save the link to each video so the others can open it\"",
+          "note": "The digest tells the reader to keep links but gives none. It names no source, figure or creator."
+        },
+        "visual_continuity": {
+          "at": "Items 1-5 \"Study the outliers\" ... \"Rank your ideas and film the real thing\"",
+          "note": "The items follow the brief's order as a process, but no week's content holds them together."
+        },
+        "voice": {
+          "at": "\"Borrow the structure and never the words.\"",
+          "note": "The advice has a sensible point of view, but it is generic and does not respond to anything this week."
+        }
+      },
+      "last_third": "It ends on a motivational platitude, not on anything the team can film.",
+      "saw": "Five paragraphs of general advice on how to find outliers, signals, search terms, AI search changes and ideas. There are no actual videos, figures, events or links.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "\"This issue brings together outlier videos, signals, rising search terms, AI search changes and ranked video ideas for the week ahead.\"",
+          "note": "The opening is a generic table of contents with no finding for this week."
+        },
+        "pacing_structure": {
+          "at": "\"Thank you for reading. We remain committed to delivering timely, relevant and reliable insights...\"",
+          "note": "The benefits list, sources note and thank-you are padding around empty sections."
+        },
+        "phone_readability": {
+          "at": "\"**Why this digest helps** - Save time with one clear summary you can read on your phone.\"",
+          "note": "There are bold leads, but the space goes on self-description, not content."
+        },
+        "truthful_proof": {
+          "at": "\"Every item carries a link the reader can open, and no figure appears without a source.\"",
+          "note": "The digest holds no figures, and the links are '[link]' placeholders. This claim is false and misleads the reader."
+        },
+        "visual_continuity": {
+          "at": "Sections 1-5 in brief order",
+          "note": "The issue follows the required order, but each section is a template description with nothing that links one item to the next."
+        },
+        "voice": {
+          "at": "\"Editor's view: a term that rises steadily deserves a video before a term that spikes once.\"",
+          "note": "This is a real rule of thumb, but it is generic and not applied to any actual term."
+        }
+      },
+      "last_third": "It ends on corporate filler and a generic call to pick three ideas, with no ideas to pick from.",
+      "saw": "A template digest. It lists the five required sections with placeholders such as '[link]' and '[terms and counts]', short 'Editor's view' lines, a benefits list and a thank-you note.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    }
+  },
+  "judge": "opus",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 62.146
+  },
+  "modality": "text",
+  "model": "claude-opus-5-5",
+  "pack_id": "run-digest-6d9079f7",
+  "pack_sha256": "94401c4df57a1b805763234f4401bf4881b223bfc736969edcc7eae7e87f3b01",
+  "ranking": [
+    "C",
+    "A",
+    "D",
+    "E",
+    "B"
+  ],
+  "run_id": "judge-20261119T115839Z-dd7db2"
+}

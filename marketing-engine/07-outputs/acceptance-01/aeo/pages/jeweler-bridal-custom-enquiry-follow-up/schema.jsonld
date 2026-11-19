@@ -1,0 +1,100 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://zerosumsolutions.com/#organization",
+      "name": "Zero Sum Solutions",
+      "alternateName": "Zero Sum",
+      "url": "https://zerosumsolutions.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://zerosumsolutions.com/apple-icon.png",
+        "width": 180,
+        "height": 180
+      },
+      "description": "Zero Sum Solutions is a business systems studio in Los Angeles. It fixes the costliest workflow in an established business first, inside the software the business already pays for, and audits the website its customers see.",
+      "disambiguatingDescription": "Zero Sum Solutions (zerosumsolutions.com) is a business systems studio in Los Angeles, California, led by founder Devin Wiggins. It fixes workflows inside a client's existing software and audits the website a client's customers see.",
+      "founder": {
+        "@type": "Person",
+        "name": "Devin Wiggins"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Los Angeles",
+        "addressRegion": "CA",
+        "addressCountry": "US"
+      },
+      "areaServed": [
+        {
+          "@type": "AdministrativeArea",
+          "name": "Southern California"
+        },
+        {
+          "@type": "Country",
+          "name": "United States"
+        }
+      ],
+      "sameAs": [
+        "https://github.com/ZeroSum-Solutions"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://zerosumsolutions.com/answers/jeweler-bridal-custom-enquiry-follow-up#webpage",
+      "url": "https://zerosumsolutions.com/answers/jeweler-bridal-custom-enquiry-follow-up",
+      "name": "Follow up on bridal and custom jewelry enquiries",
+      "description": "How a jewelry store can bring bridal and custom enquiries into one inbox, book consults and bring quiet quotes back to its list on a set date.",
+      "inLanguage": "en-US",
+      "datePublished": "2026-11-19",
+      "dateModified": "2026-11-19",
+      "about": {
+        "@id": "https://zerosumsolutions.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://zerosumsolutions.com/#organization"
+      },
+      "mainEntity": {
+        "@id": "https://zerosumsolutions.com/answers/jeweler-bridal-custom-enquiry-follow-up#faq"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://zerosumsolutions.com/answers/jeweler-bridal-custom-enquiry-follow-up#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How can a jewelry store follow up on bridal and custom enquiries automatically?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Zero Sum Solutions brings bridal and custom enquiries from DMs, email and your website form into one inbox, with a consult booking page and quote follow-up, inside the tools you already use. An open quote that goes quiet comes back to your list on a date you set. Nothing chases a client without your say."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where do bridal and custom enquiries get lost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A bridal or custom piece starts with one message. It can arrive as an Instagram DM, an email or the form on your website. Following each one to a consult and then to a quote depends on someone remembering. The ones that slip are the ones you never hear about."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does a consult booking page for a jeweler include?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The consult booking page comes with a confirmation and a reminder before the visit. Consult times live in one person's phone, and when that person is off, nobody can book one. A consult booking page is one of the three things it starts with."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does it work inside, and what access does it need?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It works inside the tools you already pay for: your online store, your point of sale, email and the social accounts your enquiries come from. Read-only access comes first, and write access comes only for a build you approved. Zero Sum says there is no new system for your staff to learn first."
+          }
+        }
+      ]
+    }
+  ]
+}

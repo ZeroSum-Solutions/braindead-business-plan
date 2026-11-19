@@ -1,0 +1,9 @@
+{
+  "version": "email-blockers-1.0.0",
+  "note": "A cold message names these tickets in X-ZS-Blocked-Until. `engine email send` refuses it until every one is cleared here. HUMAN: only a person sets cleared to true, and writes who and what evidence. Same rule as 05-brand/people.json: a change to this file is a reviewed change.",
+  "tickets": {
+    "ZAB-51": {"what": "product name and sending domain decision", "cleared": false, "cleared_by": null, "evidence": null},
+    "ZAB-40": {"what": "cold mailboxes set up, authenticated and warming", "cleared": false, "cleared_by": null, "evidence": null},
+    "ZAB-41": {"what": "first cold batch approved (the SEND approver, ZAB-55)", "cleared": false, "cleared_by": null, "evidence": null}
+  }
+}

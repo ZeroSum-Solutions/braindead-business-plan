@@ -1,0 +1,109 @@
+{
+  "ai_generated": false,
+  "approval_ref": null,
+  "content_digest": "31c902fccbec13c2ea5c9bbafc93a38ae6d6aa239c4726e8f392b7f8bea22d87",
+  "counts": {
+    "aeo": 1,
+    "ideas": 10,
+    "outliers": 5,
+    "rising": 5,
+    "signals": 5
+  },
+  "created_at": "2026-11-19T13:10:22Z",
+  "digest_version": "digest-v1.0.0",
+  "higgsfield": [],
+  "idea_rejects": 0,
+  "inputs": [
+    {
+      "bytes": 2076,
+      "path": "inputs/selection.json",
+      "role": "selected rows",
+      "sha256": "ee89be161d3ddc495402383c201e41a0d2370893cb60d19aaf606892a5c050ff"
+    },
+    {
+      "bytes": 171756,
+      "path": "observations.jsonl",
+      "role": "intel run file",
+      "sha256": "e11ee3710f07a7d993318fb254e970f5ddd53c3c5bb3c9760d417c78fc9f1ecf"
+    },
+    {
+      "bytes": 3790,
+      "path": "manifest.json",
+      "role": "intel run file",
+      "sha256": "1d6eb33f7b34a4698565e832f5aa543fb4b5ba3db39f39ccb05b20285a49cbfb"
+    },
+    {
+      "bytes": 705,
+      "path": "rights.json",
+      "role": "intel run file",
+      "sha256": "3fdc95f47bfadea22f97efa8258946a32b65913d1ca9441b9bcc784ecf25cd9a"
+    }
+  ],
+  "internal_rehearsal": false,
+  "judge": null,
+  "link_count": 49,
+  "meets": {
+    "aeo": false,
+    "ideas": true,
+    "outliers": true,
+    "rising": true,
+    "signals": true
+  },
+  "models": [
+    "claude-sonnet-5-5",
+    "claude-opus-5-5",
+    "jev-1.14.0"
+  ],
+  "notes": [
+    "AEO shortfall: 1 of 24 headlines checked were a confirmed change in how AI search finds, quotes or cites pages (looked back 45 days); the list was not padded",
+    "ideas.json not reused: it was made for another selection, week or policy; ideas are regenerated"
+  ],
+  "outputs": [
+    {
+      "bytes": 42273,
+      "path": "digest.json",
+      "sha256": "72979a36269d3994b32da77e629530c90d5c4602558ba3655b5563570969a0f4"
+    },
+    {
+      "bytes": 14278,
+      "path": "digest.md",
+      "sha256": "3ee3bb995feddace9afc6bb592a87d19b4e922eaa614a9a716262a7186463323"
+    },
+    {
+      "bytes": 242889,
+      "path": "digest.html",
+      "sha256": "7520d7e34f49aa31c09b745e893e5b5adb255c4425d0e5cfe156f2f5c98a7b63"
+    },
+    {
+      "bytes": 715,
+      "path": "digest-rights.json",
+      "sha256": "cf9c53a1a4b165c2d3b7a9c7da792362fd8884ce3b24d4c494d9217841369832"
+    }
+  ],
+  "pipeline": "digest",
+  "prompt_versions": {
+    "hook-type": "intel-hook-type-v1",
+    "idea-gates": "intel-idea-gates-v1",
+    "ideas": "intel-ideas-v1",
+    "label": "intel-label-v1",
+    "topics": "intel-topics-v1"
+  },
+  "qc": null,
+  "rights": {
+    "ai_disclosure": "Reasons, AEO notes, editor lines and ideas written by Claude; classes and idea gates by TypeSafe Jev; no generated media",
+    "inputs": [
+      "https://www.youtube.com/watch?v=X2T92MVx7xs",
+      "https://www.youtube.com/watch?v=yO5O_ngyA_8",
+      "https://www.youtube.com/watch?v=lVbQqjAJpkE",
+      "https://www.youtube.com/watch?v=G_Jrexy_5Bg",
+      "rows in data/*.jsonl written by engine intel run"
+    ],
+    "licence": "Headlines, counts and short quotations for internal study; nothing is republished",
+    "scope": "internal note to the team. Never posted.",
+    "source": "Rows written by `engine intel run` from public YouTube feeds, Hacker News counts, public blog feeds and our own site files"
+  },
+  "run_id": "digest-20261119T130849Z-841e4f",
+  "schema_version": 1,
+  "tools": {},
+  "week_of": "2026-11-16"
+}

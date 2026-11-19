@@ -1,0 +1,100 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://zerosumsolutions.com/#organization",
+      "name": "Zero Sum Solutions",
+      "alternateName": "Zero Sum",
+      "url": "https://zerosumsolutions.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://zerosumsolutions.com/apple-icon.png",
+        "width": 180,
+        "height": 180
+      },
+      "description": "Zero Sum Solutions is a business systems studio in Los Angeles. It fixes the costliest workflow in an established business first, inside the software the business already pays for, and audits the website its customers see.",
+      "disambiguatingDescription": "Zero Sum Solutions (zerosumsolutions.com) is a business systems studio in Los Angeles, California, led by founder Devin Wiggins. It fixes workflows inside a client's existing software and audits the website a client's customers see.",
+      "founder": {
+        "@type": "Person",
+        "name": "Devin Wiggins"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Los Angeles",
+        "addressRegion": "CA",
+        "addressCountry": "US"
+      },
+      "areaServed": [
+        {
+          "@type": "AdministrativeArea",
+          "name": "Southern California"
+        },
+        {
+          "@type": "Country",
+          "name": "United States"
+        }
+      ],
+      "sameAs": [
+        "https://github.com/ZeroSum-Solutions"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://zerosumsolutions.com/answers/fix-costliest-workflow-with-software-you-pay-for#webpage",
+      "url": "https://zerosumsolutions.com/answers/fix-costliest-workflow-with-software-you-pay-for",
+      "name": "Fix your costliest workflow with software you already pay for",
+      "description": "How to fix one costly business workflow inside the tools you already pay for, with read-only access first and your approval at each step.",
+      "inLanguage": "en-US",
+      "datePublished": "2026-11-19",
+      "dateModified": "2026-11-19",
+      "about": {
+        "@id": "https://zerosumsolutions.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://zerosumsolutions.com/#organization"
+      },
+      "mainEntity": {
+        "@id": "https://zerosumsolutions.com/answers/fix-costliest-workflow-with-software-you-pay-for#faq"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://zerosumsolutions.com/answers/fix-costliest-workflow-with-software-you-pay-for#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix my costliest business workflow using software I already pay for?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Zero Sum fixes one costly workflow at a time, inside the tools you already have, with no rip and replace. Zero Sum Solutions is a business systems studio in Los Angeles. Read-only access comes first, you and Devin agree the tests before anything is built, and you approve each milestone before it starts."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where do the hours usually go?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Zero Sum says the work falls in the gaps between good software. It gives scenes in an owner's words. An enquiry arrives on Friday afternoon and nobody answers it until Tuesday. Bookings live in one app and invoices in another, so someone types them in twice. Only one person knows how the month-end report gets made."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why start with a read-only check?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Access is checked before any promise is made. The check is five hours of read-only work on your own systems, with a live sample. You get a written go or no-go and a fixed quote. If your software blocks access during the check, the work stops there and you get the reason in writing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who is this not a fit for?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "If you want to replace all your software at once, or want a fixed price for the whole business before anyone has looked at it, Zero Sum is not the right fit. If your software will not allow outside access, the feasibility check finds that out before any build starts."
+          }
+        }
+      ]
+    }
+  ]
+}

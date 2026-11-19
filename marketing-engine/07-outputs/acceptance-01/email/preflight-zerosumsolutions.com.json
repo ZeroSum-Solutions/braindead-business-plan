@@ -1,0 +1,36 @@
+{
+  "checked_at": "2026-11-19T12:30:38Z",
+  "checks": [
+    {
+      "check": "SPF",
+      "detail": "soft fail (~all): receivers may accept forged mail; move to -all once every sender is listed",
+      "direct_lookups": 1,
+      "record": "v=spf1 include:_spf.google.com ~all",
+      "status": "warn"
+    },
+    {
+      "check": "DKIM",
+      "detail": "valid public key at selector(s): google, resend",
+      "selectors": [
+        "google",
+        "resend"
+      ],
+      "status": "pass"
+    },
+    {
+      "at": "_dmarc.zerosumsolutions.com",
+      "check": "DMARC",
+      "detail": "policy none: monitoring only; move to quarantine once reports are clean",
+      "record": "v=DMARC1; p=none; rua=mailto:devin@zerosumsolutions.com; fo=1",
+      "status": "warn"
+    },
+    {
+      "check": "Unsubscribe headers",
+      "detail": "warm one-to-one mail: the opt-out line in the body is the mechanism",
+      "status": "pass"
+    }
+  ],
+  "domain": "zerosumsolutions.com",
+  "kind": "warm",
+  "overall": "warn"
+}

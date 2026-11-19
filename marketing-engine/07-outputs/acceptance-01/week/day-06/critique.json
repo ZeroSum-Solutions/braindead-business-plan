@@ -1,0 +1,268 @@
+{
+  "day": 6,
+  "merged": {
+    "accepted": [
+      {
+        "applied_text": "Instead we set a 14-day refund rule with no questions asked.",
+        "finding": "f1",
+        "from": "carbon"
+      },
+      {
+        "applied_text": "Medium shot then tight close shot: builder at the laptop for the first-month line (0:18-0:23), then a tight phone close shot (0:23-0:30) of only the rejected first-month options line in a local plain-text window with all names and browser or repo headers out of frame.",
+        "finding": "f2",
+        "from": "carbon"
+      },
+      {
+        "applied_text": "Would you trade a free trial for a 14-day refund rule like that?",
+        "finding": "f3",
+        "from": "carbon"
+      },
+      {
+        "applied_text": "No free trial. We picked a 14-day refund rule instead, and a refund deletes the account data.",
+        "finding": "f4",
+        "from": "carbon"
+      },
+      {
+        "applied_text": "Medium shot: builder looking directly into the phone lens and speaking the closing question (0:30-0:35).",
+        "finding": "f7",
+        "from": "carbon"
+      },
+      {
+        "applied_text": "0:00-0:03 builder at laptop, hook on screen; 0:03-0:10 same shot, no free trial and the 14-day refund rule; 0:10-0:18 tight close shot of the account data deletion line; 0:18-0:23 back to the builder at the laptop, first month at the tier price; 0:23-0:30 tight close shot of the rejected first-month options; 0:30-0:35 builder looks at camera and asks the closing question.",
+        "finding": "f8",
+        "from": "carbon"
+      },
+      {
+        "applied_text": "only the account data deletion line, held long enough to read, with guarantee wording, prices, names and company or product identifiers outside the frame.",
+        "finding": "f6",
+        "from": "sol"
+      }
+    ],
+    "merged_by": "claude-opus-5-5",
+    "reason": "Accepted every edit that removes the promise or guarantee framing, exposed names or headers, and the missing spoken question, and kept the supported hook; carbon f2, f5 and f8 are applied without the added \"before drafting tier limits\" clause and the person's name, because the sheet does not contain",
+    "rejected": [
+      {
+        "finding": "f5",
+        "from": "carbon",
+        "reason": "the merge editor named this change but its words are not in the final script"
+      },
+      {
+        "finding": "f6",
+        "from": "carbon",
+        "reason": "the merge editor named this change but its words are not in the final script"
+      },
+      {
+        "finding": "f1",
+        "from": "sol",
+        "reason": "The hook is supported: D24 logs data deletion on refund as the condition, and the script names that catch at once; the hook rule says keep it unless the FACTS contradict it, and they do not."
+      },
+      {
+        "finding": "f2",
+        "from": "sol",
+        "reason": "Carbon f1 fixes the same guarantee wording and keeps the 14-day fact; \"We chose a refund policy\" drops a sourced fact and makes the line vague."
+      },
+      {
+        "finding": "f3",
+        "from": "sol",
+        "reason": "No price number appears, so the no-price rule is not broken; the tier-price and rejected-options lines are D24 facts, and the fix adds \"November\", a detail not in the sheet."
+      },
+      {
+        "finding": "f4",
+        "from": "sol",
+        "reason": "The day's ending is the fixed question in endings; carbon f3 and f5 now put that question at the end of the script, so a new question would change the day's ending."
+      },
+      {
+        "finding": "f5",
+        "from": "sol",
+        "reason": "The fix shows a revised hook and round three, but the hook is kept and the round-three line is cut; carbon f8 gives the cuts that match the new script."
+      }
+    ]
+  },
+  "reviewers": {
+    "carbon": {
+      "claims_checked": [
+        {
+          "claim": "Our refund has one catch: if you take the refund, your account data is deleted.",
+          "supported_by": "D24"
+        },
+        {
+          "claim": "We said no to a free trial.",
+          "supported_by": "D24"
+        },
+        {
+          "claim": "Policy sets a 14-day money-back refund, no questions asked.",
+          "supported_by": "D24"
+        },
+        {
+          "claim": "The first-month pricing rule is the tier price.",
+          "supported_by": "D24"
+        },
+        {
+          "claim": "We looked at a cheaper first month and a higher first month and turned both down.",
+          "supported_by": "D24"
+        },
+        {
+          "claim": "The trial and first-month decision was settled on November 17 in round three of the grill session.",
+          "supported_by": "D24"
+        },
+        {
+          "claim": "A live customer promise has already been made and the first month currently costs a live tier price on 2026-11-28 (before tier limits are drafted by Dec 1).",
+          "supported_by": "none"
+        },
+        {
+          "claim": "Decision D24 lines contain prices to crop out in Shot 4.",
+          "supported_by": "none"
+        }
+      ],
+      "family": "google",
+      "findings": [
+        {
+          "fix": "Instead we set a 14-day refund rule with no questions asked.",
+          "id": "f1",
+          "problem": "Violates Check (3) and House Rule 1 ('No ... guarantee' / no promise) by stating an unconditional money-back promise, and fails Check (4) and the developer test because on 2026-11-28 the product name is unset and tier limits are not drafted until Dec 1 (D24), so no customer promise exists yet—only a refund rule was logged.",
+          "quote": "Instead we made a 14-day money-back promise.\nNo questions asked.",
+          "severity": "block"
+        },
+        {
+          "fix": "4. Medium shot then tight close shot: builder at the laptop for the first-month line (0:18-0:23), then a tight phone close shot (0:23-0:30) of only 'Rejected: a free trial, a cheaper first month, a higher first month.' in a local plain-text window with 'Devin' and all browser or repo headers out of frame.",
+          "id": "f2",
+          "problem": "Fails Check (6), House Rule 2, and Check before posting: a desktop 'Screen shot ... cropped out' is not a single-session phone shot; in D24, 'Devin drafts the tier limits (usage, seats, departments) by Dec 1.' sits directly between 'The first month is the tier price.' and 'Rejected: a free trial, a cheaper first month, a higher first month.', so a rectangular crop cannot show both clauses while hiding 'Devin'; opening the GitHub URL in evidence also exposes company name 'ZeroSum-Solutions'; and ",
+          "quote": "4. Screen shot: the decision log lines on the first month at the tier price and the two rejected options, with names and prices cropped out.",
+          "severity": "block"
+        },
+        {
+          "fix": "Line: \"Would you trade a free trial for a 14-day refund rule like that?\"",
+          "id": "f3",
+          "problem": "Repeats the prohibited 'promise' framing (Check 3 / House Rule 1); in addition, Cuts allocates 0:30-0:35 to this spoken question, but it is missing from the Script section.",
+          "quote": "Line: \"Would you trade a free trial for a promise like that?\"",
+          "severity": "block"
+        },
+        {
+          "fix": "No free trial. We picked a 14-day refund rule instead, and a refund deletes the account data.",
+          "id": "f4",
+          "problem": "Caption repeats 'money-back promise', which acts as a prohibited guarantee/promise under House Rule 1 and Check (3).",
+          "quote": "No free trial. We picked a 14-day money-back promise instead, and a refund deletes the account data.",
+          "severity": "block"
+        },
+        {
+          "fix": "(Back to the laptop.) Our rule sets the first month at the tier price.\n(Cut to the rejected options line.) We rejected a cheaper first month and a higher one, before even drafting tier limits.\n(Back to the builder, looking at camera.) Would you trade a free trial for a 14-day refund rule like that?",
+          "id": "f5",
+          "problem": "Fails Check (4), Check (5), and both viewer tests: 'costs the tier price' implies live pricing today before tier limits are even drafted by Dec 1 (D24); 'round three of our grill session' is opaque internal jargon to an everyday stranger and 'on the 17th' is low-stakes calendar trivia after the hook's catch was already answered at 0:15; pacing lurches from 7 words in 5s (0:18-0:23) to 29 words in 7s (0:23-0:30); and Script omits the 0:30-0:35 closing question.",
+          "quote": "(Back to the laptop.) The first month costs the tier price.\nWe also looked at a cheaper first month and a higher one.\nWe turned both down.\nWe settled it on the 17th, in round three of our grill session.",
+          "severity": "warn"
+        },
+        {
+          "fix": "1. Medium shot: builder speaking to the phone camera beside the laptop (0:00-0:03) for the hook, screen angled out of readable focus so no names or headers show.\n2. Same medium shot continuing (0:03-0:10) for the no-free-trial and 14-day refund-rule lines.\n3. Tight phone close shot (0:10-0:18): only 'on refund the account data is deleted.' in a clean local plain-text window, held steady to read.",
+          "id": "f6",
+          "problem": "Fails Check (6) and contradicts Cuts/Script: a vertical 9:16 phone medium shot of the builder cannot also keep laptop body text readable (and making full D24 readable in Shot 1 or holding D24's 'money-back promise' wording in Shot 2 exposes 'Devin', 'promise', or GitHub company headers); Cuts also holds the opening medium shot from 0:00-0:10 before cutting to the screen at 0:10.",
+          "quote": "1. Medium shot: builder at the laptop, decision log entry on screen, for the hook and the no free trial line.\n2. Close shot: the 14-day refund wording on screen, held long enough to read.\n3. Close shot: the line about account data deletion on a refund.",
+          "severity": "warn"
+        },
+        {
+          "fix": "5. Medium shot: builder looking directly into the phone lens and speaking the closing question (0:30-0:35).",
+          "id": "f7",
+          "problem": "Staring motionlessly at a laptop screen for 5 seconds (0:30-0:35) during a direct audience question hurts warmth for an everyday stranger and requires separate voiceover instead of speaking the question on camera in one phone session (Check 5, Check 6).",
+          "quote": "5. Medium shot: builder looking at the screen, held still for the closing question.",
+          "severity": "warn"
+        },
+        {
+          "fix": "0:00-0:03 builder at laptop, hook on screen; 0:03-0:10 same shot, no free trial and the 14-day refund rule; 0:10-0:18 tight close shot of the account data deletion clause; 0:18-0:23 back to the builder at the laptop, first month at the tier price; 0:23-0:30 tight close shot of the rejected first-month options before drafting tier limits; 0:30-0:35 builder looks at camera and asks the closing question.",
+          "id": "f8",
+          "problem": "Cuts summary still references 'the 14-day promise', 'round three on the 17th', and 'hold on the builder' once Script and Shots are updated.",
+          "quote": "0:00-0:03 builder at laptop, hook on screen; 0:03-0:10 same shot, no free trial and the 14-day promise; 0:10-0:18 close shot of the refund wording, data deletion line; 0:18-0:23 back to the laptop, first month at the tier price; 0:23-0:30 decision log entry with the two rejected options and round th",
+          "severity": "nit"
+        }
+      ],
+      "model": "gemini-4-carbon-high",
+      "verdict": "block"
+    },
+    "sol": {
+      "claims_checked": [
+        {
+          "claim": "Our refund has one catch.",
+          "supported_by": "none"
+        },
+        {
+          "claim": "We said no to a free trial.",
+          "supported_by": "D24"
+        },
+        {
+          "claim": "Instead we made a 14-day money-back promise.",
+          "supported_by": "D24"
+        },
+        {
+          "claim": "No questions asked.",
+          "supported_by": "D24"
+        },
+        {
+          "claim": "The catch: if you take the refund, your account data is deleted.",
+          "supported_by": "D24"
+        },
+        {
+          "claim": "The first month costs the tier price.",
+          "supported_by": "D24"
+        },
+        {
+          "claim": "We also looked at a cheaper first month and a higher one.",
+          "supported_by": "D24"
+        },
+        {
+          "claim": "We turned both down.",
+          "supported_by": "D24"
+        },
+        {
+          "claim": "We settled it on the 17th, in round three of our grill session.",
+          "supported_by": "D24"
+        }
+      ],
+      "family": "openai",
+      "findings": [
+        {
+          "fix": "We chose to delete account data after a refund.",
+          "id": "f1",
+          "problem": "The hook withholds the concrete decision and sounds like a sales trap. D24 establishes the deletion consequence, but does not establish that it is the only condition. Decision wording also avoids implying a live offer.",
+          "quote": "Our refund has one catch.",
+          "severity": "warn"
+        },
+        {
+          "fix": "We chose a refund policy.",
+          "id": "f2",
+          "problem": "D24 supports the decision, but this is a refund guarantee, which the house rules prohibit. The factual support does not override that restriction.",
+          "quote": "Instead we made a 14-day money-back promise.\nNo questions asked.",
+          "severity": "block"
+        },
+        {
+          "fix": "(Back to the laptop.) We settled that decision on November 17, in round three of our grill session.",
+          "id": "f3",
+          "problem": "These claims match D24, but discuss pricing despite the no-price rule. They also divert attention from the refund decision before the ending.",
+          "quote": "(Back to the laptop.) The first month costs the tier price.\nWe also looked at a cheaper first month and a higher one.\nWe turned both down.",
+          "severity": "block"
+        },
+        {
+          "fix": "Would you ask for a refund if it meant losing your account data?",
+          "id": "f4",
+          "problem": "The actual spoken ending is meeting chronology. It contains neither the required question nor tomorrow's stakes, despite the metadata and checklist saying it ends on a question. With the date moved into the preceding replacement, use this line for the ending.",
+          "quote": "We settled it on the 17th, in round three of our grill session.",
+          "severity": "warn"
+        },
+        {
+          "fix": "0:00-0:04 builder at laptop, revised hook on screen; 0:04-0:09 same shot, no free trial and the refund policy decision; 0:09-0:18 close shot of only the account data deletion line; 0:18-0:27 cropped decision log showing the decision date and round three; 0:27-0:35 builder on camera asking the closing question.",
+          "id": "f5",
+          "problem": "The cuts stop at an unfinished timestamp. The preceding seven seconds carry roughly 29 spoken words plus a readable log shot, making the final section rushed. The phone shots are otherwise feasible at one desk in one session.",
+          "quote": "0:00-0:03 builder at laptop, hook on screen; 0:03-0:10 same shot, no free trial and the 14-day promise; 0:10-0:18 close shot of the refund wording, data deletion line; 0:18-0:23 back to the laptop, first month at the tier price; 0:23-0:30 decision log entry with the two rejected options and round th",
+          "severity": "warn"
+        },
+        {
+          "fix": "Close shot: only the account data deletion line, held long enough to read, with guarantee wording, prices, names and company or product identifiers outside the frame.",
+          "id": "f6",
+          "problem": "Removing the spoken guarantee would still leave it readable on screen. The log provides concrete work evidence, but its visible excerpts must also meet the house rules.",
+          "quote": "Close shot: the 14-day refund wording on screen, held long enough to read.",
+          "severity": "block"
+        }
+      ],
+      "model": "gpt-6.1-sol",
+      "verdict": "block"
+    }
+  },
+  "version": 1
+}

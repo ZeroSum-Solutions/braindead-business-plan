@@ -1,0 +1,23 @@
+{
+  "block": "cover-v1",
+  "purpose": "Three 1080x1920 reel covers. The title sits inside the centre 1080x1350 zone (y 285 to 1635) so a 4:5 grid crop loses no word, and it reads at 180x320 and as a 160 px thumbnail.",
+  "canvas": "1080x1920",
+  "references": [
+    {
+      "url": "https://savee.com/devszerosum/boards/zs-agent-business-canvas-refs/",
+      "what_we_took": "The team's own board (BRIEF.md): near-black canvas, hairline rules, one violet accent, large serif display set against small mono capital labels",
+      "rights": "Team-curated Savee board; reference only, link the board, no media stored"
+    }
+  ],
+  "craft_sources": [
+    {
+      "name": "rise-motion skill (References, Idea, Style, Examine)",
+      "what_we_took": "Start from a real reference, then examine the render at the size it is seen"
+    },
+    {
+      "name": "motion-craft skill",
+      "what_we_took": "Restraint: one accent, no decoration that does not carry meaning"
+    }
+  ],
+  "notes": "Big italic violet number over two lines of pale serif, mono kicker top, mono footer bottom, optional phone outline. The Jev readback check proves the title reads at small sizes."
+}

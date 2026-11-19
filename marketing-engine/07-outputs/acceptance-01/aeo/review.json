@@ -1,0 +1,201 @@
+{
+  "aeo_js": {
+    "failed_checks": [],
+    "pass": true,
+    "score": 100
+  },
+  "claim_check": {
+    "claims": 85,
+    "pass": true,
+    "unsourced": 0
+  },
+  "human": [
+    {
+      "id": "H1",
+      "supplies": "a tick per claim",
+      "what": "Tick every claim in each page's claims.md: replace the last-column text with `[x] <name> <YYYY-MM-DD>` after reading the quote in its evidence snapshot. 85 claims across 3 pages have no tick. `engine aeo lint --require-tick` fails until they do.",
+      "who": "Meagan (ZAB-69)"
+    },
+    {
+      "id": "H2",
+      "supplies": "the publish, by a person",
+      "what": "Approve publishing the three pages on the live site and apply `site-fixes/APPLY.txt` (llms.txt, RSS, sitemap lastmod, entity text, Organization JSON-LD). The engine never publishes; it writes local files and a preview.",
+      "who": "the ZAB-69 approver"
+    },
+    {
+      "id": "H3",
+      "supplies": "a raw browser capture per engine",
+      "what": "Google AI Mode and Perplexity were not observed in the live run (they need a signed-in browser). Capture them with a browser run and pass `engine aeo track --ui google_ai_mode=<file>`. Until then they stay MISSING, never zero.",
+      "who": "a person with the browser sign-in (ZAB-70)"
+    }
+  ],
+  "lint": {
+    "all_pass": true,
+    "pending_ticks": 85
+  },
+  "live_tracker": {
+    "chatgpt": {
+      "category_visible": "0/16",
+      "citation": 1,
+      "denial": 4,
+      "linked": 1,
+      "mentioned": 4,
+      "not_observed": 0,
+      "observed": 20,
+      "state": "observed",
+      "status_counts": {
+        "error": 0,
+        "missing": 0,
+        "ok": 20
+      },
+      "visible": 2
+    },
+    "claude": {
+      "category_visible": "0/16",
+      "citation": 1,
+      "denial": 6,
+      "linked": 1,
+      "mentioned": 4,
+      "not_observed": 0,
+      "observed": 20,
+      "state": "observed",
+      "status_counts": {
+        "error": 0,
+        "missing": 0,
+        "ok": 20
+      },
+      "visible": 4
+    },
+    "gemini": {
+      "category_visible": "0/16",
+      "citation": 2,
+      "denial": 2,
+      "linked": 2,
+      "mentioned": 4,
+      "not_observed": 0,
+      "observed": 20,
+      "state": "observed",
+      "status_counts": {
+        "error": 0,
+        "missing": 0,
+        "ok": 20
+      },
+      "visible": 4
+    },
+    "google_ai_mode": {
+      "citation": null,
+      "note": "not observed in this run; this is not a score of 0",
+      "observed": 0,
+      "state": "missing",
+      "status_counts": {
+        "error": 0,
+        "missing": 20,
+        "ok": 0
+      },
+      "visible": null
+    }
+  },
+  "pages": [
+    "crm-booking-inside-tools-you-already-use",
+    "fix-costliest-workflow-with-software-you-pay-for",
+    "jeweler-bridal-custom-enquiry-follow-up"
+  ],
+  "scope": "engine aeo review summary: tracker replay, pages, lint, aeo.js, claim check. A person's tick is separate and is not written here.",
+  "tracker_replay": {
+    "all_pass": true,
+    "drop_perplexity": {
+      "all_pass": false,
+      "dropped": [
+        "perplexity"
+      ],
+      "summary_by_engine": {
+        "chatgpt": {
+          "citation": null,
+          "note": "not observed in this run; this is not a score of 0",
+          "observed": 0,
+          "state": "missing",
+          "status_counts": {
+            "error": 0,
+            "missing": 0,
+            "ok": 0
+          },
+          "visible": null
+        },
+        "google_ai_mode": {
+          "category_visible": "5/16",
+          "citation": 9,
+          "denial": 0,
+          "linked": 9,
+          "mentioned": 8,
+          "not_observed": 0,
+          "observed": 20,
+          "state": "observed",
+          "status_counts": {
+            "error": 0,
+            "missing": 0,
+            "ok": 20
+          },
+          "visible": 9
+        },
+        "perplexity": {
+          "citation": null,
+          "note": "not observed in this run; this is not a score of 0",
+          "observed": 0,
+          "state": "missing",
+          "status_counts": {
+            "error": 0,
+            "missing": 0,
+            "ok": 0
+          },
+          "visible": null
+        }
+      }
+    },
+    "summary_by_engine": {
+      "chatgpt": {
+        "citation": null,
+        "note": "not observed in this run; this is not a score of 0",
+        "observed": 0,
+        "state": "missing",
+        "status_counts": {
+          "error": 0,
+          "missing": 0,
+          "ok": 0
+        },
+        "visible": null
+      },
+      "google_ai_mode": {
+        "category_visible": "5/16",
+        "citation": 9,
+        "denial": 0,
+        "linked": 9,
+        "mentioned": 8,
+        "not_observed": 0,
+        "observed": 20,
+        "state": "observed",
+        "status_counts": {
+          "error": 0,
+          "missing": 0,
+          "ok": 20
+        },
+        "visible": 9
+      },
+      "perplexity": {
+        "category_visible": "0/16",
+        "citation": 2,
+        "denial": 2,
+        "linked": 2,
+        "mentioned": 4,
+        "not_observed": 0,
+        "observed": 20,
+        "state": "observed",
+        "status_counts": {
+          "error": 0,
+          "missing": 0,
+          "ok": 20
+        },
+        "visible": 4
+      }
+    }
+  }
+}

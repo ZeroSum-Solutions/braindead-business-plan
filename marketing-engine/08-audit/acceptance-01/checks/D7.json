@@ -1,0 +1,547 @@
+{
+  "actor": "engine verify (verify-20261119T204242Z-ad9d)",
+  "artefacts": [],
+  "blocker": "the Day 1 pack records the blocks it used, at least six distinct installed blocks (a record in the pack, not a plan example): recorded per version {'v1': [], 'v2': [], 'v3': []}; the pack has no plan.json or blocks.json; blind vision panel (motion block stills pack): every judge 4.4+ mean, every dimension 4.0+, candidate above comparison and slop controls, three families: no verdict.json under 08-audit/acceptance-01/blind/motion: the panel has not judged this type",
+  "check_file": "08-audit/checks/D7.py",
+  "checked_at": "2026-11-19T20:46:08Z",
+  "code_gate": {
+    "check_sha256": "ed196ff81f20e9b27a01bd89cd5d0211eb528dd85c9023b26eceb9057691a601",
+    "core_ok": false,
+    "core_reason": "BLOCK findings against this file are still open: ['P13-CL-3', 'P13-CL-4', 'P13-CG-3', 'P13-daylib-qc']",
+    "ok": false,
+    "reason": "BLOCK findings against this file are still open: ['P13-D7-3', 'P13-D7-6']"
+  },
+  "command": "bin/engine verify D7",
+  "commands": [
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/06-templates/motion/_tools/mb",
+        "stage",
+        "--root",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d7-stage-x0vkn3m9/motion",
+        "--stage",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d7-stage-x0vkn3m9/stage",
+        "--brand",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/05-brand/brand.json"
+      ],
+      "output_sha256": "21ba91263886c0d15bbe377d058ded3c615a202b0f727b80be4c906eb97ed22d",
+      "output_tail": "stage: 12 projects under /private/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d7-stage-x0vkn3m9/stage\n",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "npx",
+        "--yes",
+        "hyperframes@0.9.70",
+        "check",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d7-stage-x0vkn3m9/stage/checklist-reveal",
+        "--no-cache"
+      ],
+      "output_sha256": "7b1b452e8b239dc5774b1194acc26da39f5e4246b1b0ac917216f5335f6c85c1",
+      "output_tail": "mes] check: craft 28/36\n[hyperframes] check: craft 29/36\n[hyperframes] check: craft 30/36\n[hyperframes] check: craft 31/36\n[hyperframes] check: craft 32/36\n[hyperframes] check: craft 33/36\n[hyperframes] check: craft 34/36\n[hyperframes] check: craft 35/36\n[hyperframes] check: craft 36/36\n[hyperframes] check: overlap 1/4\n[hyperframes] check: overlap 2/4\n[hyperframes] check: overlap 3/4\n[hyperframes] check: overlap 4/4\n[hyperframes] check: checking samples\n[hyperframes] check: analyze 0/3\n[hyperframes] check: analyzing the samples\n[hyperframes] check: analyze 1/3\n[hyperframes] check: analyze 2/3\n",
+      "rc": 0,
+      "secs": 2.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "npx",
+        "--yes",
+        "hyperframes@0.9.70",
+        "check",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d7-stage-x0vkn3m9/stage/counter",
+        "--no-cache"
+      ],
+      "output_sha256": "c7db7b6513dbbb89811db4ecb250fd298baad366c84b54ccc8b14c61980d564e",
+      "output_tail": "mes] check: craft 15/24\n[hyperframes] check: craft 16/24\n[hyperframes] check: craft 17/24\n[hyperframes] check: craft 18/24\n[hyperframes] check: craft 19/24\n[hyperframes] check: craft 20/24\n[hyperframes] check: craft 21/24\n[hyperframes] check: craft 22/24\n[hyperframes] check: craft 23/24\n[hyperframes] check: craft 24/24\n[hyperframes] check: overlap 1/3\n[hyperframes] check: overlap 2/3\n[hyperframes] check: overlap 3/3\n[hyperframes] check: checking samples\n[hyperframes] check: analyze 0/3\n[hyperframes] check: analyzing the samples\n[hyperframes] check: analyze 1/3\n[hyperframes] check: analyze 2/3\n",
+      "rc": 0,
+      "secs": 2.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "npx",
+        "--yes",
+        "hyperframes@0.9.70",
+        "check",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d7-stage-x0vkn3m9/stage/day-label",
+        "--no-cache"
+      ],
+      "output_sha256": "401ea3f54bcec3e2614ce1de82fab407be30f70c575ebe4d1aa1dd52bba16442",
+      "output_tail": "mes] check: craft 15/24\n[hyperframes] check: craft 16/24\n[hyperframes] check: craft 17/24\n[hyperframes] check: craft 18/24\n[hyperframes] check: craft 19/24\n[hyperframes] check: craft 20/24\n[hyperframes] check: craft 21/24\n[hyperframes] check: craft 22/24\n[hyperframes] check: craft 23/24\n[hyperframes] check: craft 24/24\n[hyperframes] check: overlap 1/3\n[hyperframes] check: overlap 2/3\n[hyperframes] check: overlap 3/3\n[hyperframes] check: checking samples\n[hyperframes] check: analyze 0/3\n[hyperframes] check: analyzing the samples\n[hyperframes] check: analyze 1/3\n[hyperframes] check: analyze 2/3\n",
+      "rc": 0,
+      "secs": 1.9,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "npx",
+        "--yes",
+        "hyperframes@0.9.70",
+        "check",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d7-stage-x0vkn3m9/stage/end-question",
+        "--no-cache"
+      ],
+      "output_sha256": "87b1aa13902b7781865996aebb393e2cee5a5c4634bf8e5a27ae054e04c2bd6e",
+      "output_tail": "mes] check: craft 24/32\n[hyperframes] check: craft 25/32\n[hyperframes] check: craft 26/32\n[hyperframes] check: craft 27/32\n[hyperframes] check: craft 28/32\n[hyperframes] check: craft 29/32\n[hyperframes] check: craft 30/32\n[hyperframes] check: craft 31/32\n[hyperframes] check: craft 32/32\n[hyperframes] check: overlap 1/4\n[hyperframes] check: overlap 2/4\n[hyperframes] check: overlap 3/4\n[hyperframes] check: overlap 4/4\n[hyperframes] check: checking samples\n[hyperframes] check: analyze 0/3\n[hyperframes] check: analyzing the samples\n[hyperframes] check: analyze 1/3\n[hyperframes] check: analyze 2/3\n",
+      "rc": 0,
+      "secs": 1.9,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "npx",
+        "--yes",
+        "hyperframes@0.9.70",
+        "check",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d7-stage-x0vkn3m9/stage/hook-title",
+        "--no-cache"
+      ],
+      "output_sha256": "dfcb204402b1888cc1953c9fe107b50fee766ca17093c0849f8160884c1306cb",
+      "output_tail": "mes] check: craft 15/24\n[hyperframes] check: craft 16/24\n[hyperframes] check: craft 17/24\n[hyperframes] check: craft 18/24\n[hyperframes] check: craft 19/24\n[hyperframes] check: craft 20/24\n[hyperframes] check: craft 21/24\n[hyperframes] check: craft 22/24\n[hyperframes] check: craft 23/24\n[hyperframes] check: craft 24/24\n[hyperframes] check: overlap 1/3\n[hyperframes] check: overlap 2/3\n[hyperframes] check: overlap 3/3\n[hyperframes] check: checking samples\n[hyperframes] check: analyze 0/3\n[hyperframes] check: analyzing the samples\n[hyperframes] check: analyze 1/3\n[hyperframes] check: analyze 2/3\n",
+      "rc": 0,
+      "secs": 2.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "npx",
+        "--yes",
+        "hyperframes@0.9.70",
+        "check",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d7-stage-x0vkn3m9/stage/lower-third",
+        "--no-cache"
+      ],
+      "output_sha256": "72c06fd24e0542d8f07f5239a6b48178f7e7bdcfe5dd4826042dfd2be9527158",
+      "output_tail": "mes] check: craft 20/28\n[hyperframes] check: craft 21/28\n[hyperframes] check: craft 22/28\n[hyperframes] check: craft 23/28\n[hyperframes] check: craft 24/28\n[hyperframes] check: craft 25/28\n[hyperframes] check: craft 26/28\n[hyperframes] check: craft 27/28\n[hyperframes] check: craft 28/28\n[hyperframes] check: overlap 1/4\n[hyperframes] check: overlap 2/4\n[hyperframes] check: overlap 3/4\n[hyperframes] check: overlap 4/4\n[hyperframes] check: checking samples\n[hyperframes] check: analyze 0/3\n[hyperframes] check: analyzing the samples\n[hyperframes] check: analyze 1/3\n[hyperframes] check: analyze 2/3\n",
+      "rc": 0,
+      "secs": 2.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "npx",
+        "--yes",
+        "hyperframes@0.9.70",
+        "check",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d7-stage-x0vkn3m9/stage/name-reveal",
+        "--no-cache"
+      ],
+      "output_sha256": "12ba296a663fe0e08aa910a12f65740fab8b9738724464c4be7db3e6be203eda",
+      "output_tail": "mes] check: craft 28/36\n[hyperframes] check: craft 29/36\n[hyperframes] check: craft 30/36\n[hyperframes] check: craft 31/36\n[hyperframes] check: craft 32/36\n[hyperframes] check: craft 33/36\n[hyperframes] check: craft 34/36\n[hyperframes] check: craft 35/36\n[hyperframes] check: craft 36/36\n[hyperframes] check: overlap 1/4\n[hyperframes] check: overlap 2/4\n[hyperframes] check: overlap 3/4\n[hyperframes] check: overlap 4/4\n[hyperframes] check: checking samples\n[hyperframes] check: analyze 0/3\n[hyperframes] check: analyzing the samples\n[hyperframes] check: analyze 1/3\n[hyperframes] check: analyze 2/3\n",
+      "rc": 0,
+      "secs": 2.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "npx",
+        "--yes",
+        "hyperframes@0.9.70",
+        "check",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d7-stage-x0vkn3m9/stage/quote-card",
+        "--no-cache"
+      ],
+      "output_sha256": "df0c56a560dd6bcb7b255fa5f736ebfbcb68294586d37d874866c481e62aa75c",
+      "output_tail": "mes] check: craft 24/32\n[hyperframes] check: craft 25/32\n[hyperframes] check: craft 26/32\n[hyperframes] check: craft 27/32\n[hyperframes] check: craft 28/32\n[hyperframes] check: craft 29/32\n[hyperframes] check: craft 30/32\n[hyperframes] check: craft 31/32\n[hyperframes] check: craft 32/32\n[hyperframes] check: overlap 1/4\n[hyperframes] check: overlap 2/4\n[hyperframes] check: overlap 3/4\n[hyperframes] check: overlap 4/4\n[hyperframes] check: checking samples\n[hyperframes] check: analyze 0/3\n[hyperframes] check: analyzing the samples\n[hyperframes] check: analyze 1/3\n[hyperframes] check: analyze 2/3\n",
+      "rc": 0,
+      "secs": 2.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "npx",
+        "--yes",
+        "hyperframes@0.9.70",
+        "check",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d7-stage-x0vkn3m9/stage/screen-frame-zoom",
+        "--no-cache"
+      ],
+      "output_sha256": "1a67d92f5a22d52ab9364a9d331ad7ae9c11bec2e13cd1a420a1aff2c84b747b",
+      "output_tail": "mes] check: craft 28/36\n[hyperframes] check: craft 29/36\n[hyperframes] check: craft 30/36\n[hyperframes] check: craft 31/36\n[hyperframes] check: craft 32/36\n[hyperframes] check: craft 33/36\n[hyperframes] check: craft 34/36\n[hyperframes] check: craft 35/36\n[hyperframes] check: craft 36/36\n[hyperframes] check: overlap 1/4\n[hyperframes] check: overlap 2/4\n[hyperframes] check: overlap 3/4\n[hyperframes] check: overlap 4/4\n[hyperframes] check: checking samples\n[hyperframes] check: analyze 0/3\n[hyperframes] check: analyzing the samples\n[hyperframes] check: analyze 1/3\n[hyperframes] check: analyze 2/3\n",
+      "rc": 0,
+      "secs": 2.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "npx",
+        "--yes",
+        "hyperframes@0.9.70",
+        "check",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d7-stage-x0vkn3m9/stage/split-compare",
+        "--no-cache"
+      ],
+      "output_sha256": "3a8fb4398461dcc4ac012cf318822d2bb42ba054594a797be0e40ab31b6e8c84",
+      "output_tail": "mes] check: craft 24/32\n[hyperframes] check: craft 25/32\n[hyperframes] check: craft 26/32\n[hyperframes] check: craft 27/32\n[hyperframes] check: craft 28/32\n[hyperframes] check: craft 29/32\n[hyperframes] check: craft 30/32\n[hyperframes] check: craft 31/32\n[hyperframes] check: craft 32/32\n[hyperframes] check: overlap 1/4\n[hyperframes] check: overlap 2/4\n[hyperframes] check: overlap 3/4\n[hyperframes] check: overlap 4/4\n[hyperframes] check: checking samples\n[hyperframes] check: analyze 0/3\n[hyperframes] check: analyzing the samples\n[hyperframes] check: analyze 1/3\n[hyperframes] check: analyze 2/3\n",
+      "rc": 0,
+      "secs": 2.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "npx",
+        "--yes",
+        "hyperframes@0.9.70",
+        "check",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d7-stage-x0vkn3m9/stage/timeline",
+        "--no-cache"
+      ],
+      "output_sha256": "a94d21656d4554d23b15fae990c33bc2b6d4266295dd3f117ed4fb4986bb5e76",
+      "output_tail": "mes] check: craft 33/40\n[hyperframes] check: craft 34/40\n[hyperframes] check: craft 35/40\n[hyperframes] check: craft 36/40\n[hyperframes] check: craft 37/40\n[hyperframes] check: craft 38/40\n[hyperframes] check: craft 39/40\n[hyperframes] check: craft 40/40\n[hyperframes] check: overlap 1/5\n[hyperframes] check: overlap 2/5\n[hyperframes] check: overlap 3/5\n[hyperframes] check: overlap 4/5\n[hyperframes] check: overlap 5/5\n[hyperframes] check: checking samples\n[hyperframes] check: analyze 0/3\n[hyperframes] check: analyzing the samples\n[hyperframes] check: analyze 1/3\n[hyperframes] check: analyze 2/3\n",
+      "rc": 0,
+      "secs": 2.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "npx",
+        "--yes",
+        "hyperframes@0.9.70",
+        "check",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d7-stage-x0vkn3m9/stage/word-caption",
+        "--no-cache"
+      ],
+      "output_sha256": "0c5bd6fc7b3308ad5002c75ded21aed9bbcda515150f1fb367a90ec14101a438",
+      "output_tail": "mes] check: craft 28/36\n[hyperframes] check: craft 29/36\n[hyperframes] check: craft 30/36\n[hyperframes] check: craft 31/36\n[hyperframes] check: craft 32/36\n[hyperframes] check: craft 33/36\n[hyperframes] check: craft 34/36\n[hyperframes] check: craft 35/36\n[hyperframes] check: craft 36/36\n[hyperframes] check: overlap 1/4\n[hyperframes] check: overlap 2/4\n[hyperframes] check: overlap 3/4\n[hyperframes] check: overlap 4/4\n[hyperframes] check: checking samples\n[hyperframes] check: analyze 0/3\n[hyperframes] check: analyzing the samples\n[hyperframes] check: analyze 1/3\n[hyperframes] check: analyze 2/3\n",
+      "rc": 0,
+      "secs": 2.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/06-templates/motion/_tools/mb",
+        "lint-motion"
+      ],
+      "output_sha256": "ca53fc135dda34699eaf5d15275008382b7834b334b61b88210b38c46df858c3",
+      "output_tail": "lint-motion: PASS (12 blocks + base.js: no linear tween on UI, no ease-in outside exits, no scale(0), no loops, no bounce, no tween over 1.4s unless marked /*long*/, no computed duration or ease)\n",
+      "rc": 0,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/06-templates/motion/_tools/mb",
+        "lint-copy"
+      ],
+      "output_sha256": "4f7015da457e166f9d7c6c2431d12bd50cfcaeaab9389589ac402c4588a35e7b",
+      "output_tail": "lint-copy: PASS (12 blocks: no banned claim, no price, hook <= 7 words)\n",
+      "rc": 0,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/06-templates/motion/_tools/mb",
+        "validate"
+      ],
+      "output_sha256": "ca6335d7adfdf19a9af1b92335dea937ac14f1e22fa73beb3f393d8621eb454f",
+      "output_tail": "validate: PASS (12 blocks: schema == variables, real reference, regions present; safe-zones.json == intersection of the platform bands)\n",
+      "rc": 0,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/06-templates/motion/_tools/mb",
+        "sync",
+        "--root",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d7-sync-s9_tsywt",
+        "--brand",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/05-brand/brand.json"
+      ],
+      "output_sha256": "6631983f04e7d6a5facf30987c0a3269b36999f51a61501ac83a0d7fce8fc531",
+      "output_tail": "sync: 12 blocks, brand 0.1.0-prename, accent #847dff, canvas #050505\n",
+      "rc": 0,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/06-templates/motion/_tools/mb",
+        "rebrand-test",
+        "--only",
+        "checklist-reveal"
+      ],
+      "output_sha256": "d46ede1ea80a87d5bbaee5e2221b7f533eb7e20c64d9442f6c817c2c588a4282",
+      "output_tail": "ame, accent #847dff, canvas #050505\nsync: 1 blocks, brand 0.1.0-prename, accent #ff6a3d, canvas #050505\nblock                     0%     25%     50%     75%    100%   frames_changed  control_max  verdict   (cells = % of pixels that differ from the fresh baseline)\nchecklist-reveal        1.98    6.71    6.83    6.83    6.83   5/5             0.00        CHANGED\nrebrand-test: PASS: 1/1 blocks changed after editing one token in brand.json (fresh baseline and control rendered in the same run)\nrebrand-test: --only run, so _reports/rebrand-test.json and the before/after sheet were left as they were\n",
+      "rc": 0,
+      "secs": 7.8,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/06-templates/motion/_tools/mb",
+        "rebrand-test",
+        "--only",
+        "counter"
+      ],
+      "output_sha256": "40414e52367f8aec4b9ca8dc5fb42baebc786b60afbae9e473205ef0e740b9ab",
+      "output_tail": "ame, accent #847dff, canvas #050505\nsync: 1 blocks, brand 0.1.0-prename, accent #ff6a3d, canvas #050505\nblock                     0%     25%     50%     75%    100%   frames_changed  control_max  verdict   (cells = % of pixels that differ from the fresh baseline)\ncounter                 1.09    6.53    6.69    6.69    6.69   5/5             0.00        CHANGED\nrebrand-test: PASS: 1/1 blocks changed after editing one token in brand.json (fresh baseline and control rendered in the same run)\nrebrand-test: --only run, so _reports/rebrand-test.json and the before/after sheet were left as they were\n",
+      "rc": 0,
+      "secs": 7.6,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/06-templates/motion/_tools/mb",
+        "rebrand-test",
+        "--only",
+        "day-label"
+      ],
+      "output_sha256": "5fa17f88f6c020dd8e3b85e047f10d64ec4189dd7b2b689eeadab9d0da16033c",
+      "output_tail": "ame, accent #847dff, canvas #050505\nsync: 1 blocks, brand 0.1.0-prename, accent #ff6a3d, canvas #050505\nblock                     0%     25%     50%     75%    100%   frames_changed  control_max  verdict   (cells = % of pixels that differ from the fresh baseline)\nday-label               0.04    0.04    0.05    0.05    0.05   5/5             0.00        CHANGED\nrebrand-test: PASS: 1/1 blocks changed after editing one token in brand.json (fresh baseline and control rendered in the same run)\nrebrand-test: --only run, so _reports/rebrand-test.json and the before/after sheet were left as they were\n",
+      "rc": 0,
+      "secs": 7.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/06-templates/motion/_tools/mb",
+        "rebrand-test",
+        "--only",
+        "end-question"
+      ],
+      "output_sha256": "168f22919a3f6ee56973df234a3795e88201e3fdaf9156ae4994c9eea8ec0057",
+      "output_tail": "ame, accent #847dff, canvas #050505\nsync: 1 blocks, brand 0.1.0-prename, accent #ff6a3d, canvas #050505\nblock                     0%     25%     50%     75%    100%   frames_changed  control_max  verdict   (cells = % of pixels that differ from the fresh baseline)\nend-question            4.93    8.14    8.12    8.12    8.12   5/5             0.00        CHANGED\nrebrand-test: PASS: 1/1 blocks changed after editing one token in brand.json (fresh baseline and control rendered in the same run)\nrebrand-test: --only run, so _reports/rebrand-test.json and the before/after sheet were left as they were\n",
+      "rc": 0,
+      "secs": 7.6,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/06-templates/motion/_tools/mb",
+        "rebrand-test",
+        "--only",
+        "hook-title"
+      ],
+      "output_sha256": "408dd1f967f213a93a6645628c6488309d8a4158d5fa78c31345f2864eb1494c",
+      "output_tail": "ame, accent #847dff, canvas #050505\nsync: 1 blocks, brand 0.1.0-prename, accent #ff6a3d, canvas #050505\nblock                     0%     25%     50%     75%    100%   frames_changed  control_max  verdict   (cells = % of pixels that differ from the fresh baseline)\nhook-title              6.40    9.00    9.36    9.39    9.35   5/5             0.00        CHANGED\nrebrand-test: PASS: 1/1 blocks changed after editing one token in brand.json (fresh baseline and control rendered in the same run)\nrebrand-test: --only run, so _reports/rebrand-test.json and the before/after sheet were left as they were\n",
+      "rc": 0,
+      "secs": 7.8,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/06-templates/motion/_tools/mb",
+        "rebrand-test",
+        "--only",
+        "lower-third"
+      ],
+      "output_sha256": "5d4904001c49c98a387d60f6848b4af350a79e2b898a5761cfcd2ce727a07736",
+      "output_tail": "ame, accent #847dff, canvas #050505\nsync: 1 blocks, brand 0.1.0-prename, accent #ff6a3d, canvas #050505\nblock                     0%     25%     50%     75%    100%   frames_changed  control_max  verdict   (cells = % of pixels that differ from the fresh baseline)\nlower-third             0.00    3.05    3.05    3.05    3.05   4/5             0.00        CHANGED\nrebrand-test: PASS: 1/1 blocks changed after editing one token in brand.json (fresh baseline and control rendered in the same run)\nrebrand-test: --only run, so _reports/rebrand-test.json and the before/after sheet were left as they were\n",
+      "rc": 0,
+      "secs": 7.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/06-templates/motion/_tools/mb",
+        "rebrand-test",
+        "--only",
+        "name-reveal"
+      ],
+      "output_sha256": "80112504a07b12bf5192287e4c171878ffd5e70f734b442cc6f41454b9d5bc09",
+      "output_tail": "ame, accent #847dff, canvas #050505\nsync: 1 blocks, brand 0.1.0-prename, accent #ff6a3d, canvas #050505\nblock                     0%     25%     50%     75%    100%   frames_changed  control_max  verdict   (cells = % of pixels that differ from the fresh baseline)\nname-reveal             3.73    8.14    8.13    8.13    8.13   5/5             0.00        CHANGED\nrebrand-test: PASS: 1/1 blocks changed after editing one token in brand.json (fresh baseline and control rendered in the same run)\nrebrand-test: --only run, so _reports/rebrand-test.json and the before/after sheet were left as they were\n",
+      "rc": 0,
+      "secs": 7.5,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/06-templates/motion/_tools/mb",
+        "rebrand-test",
+        "--only",
+        "quote-card"
+      ],
+      "output_sha256": "3ca40b10746e922790b47f11b90594a78ccfd6e7a5b80fba1e8e171e6cd06f7e",
+      "output_tail": "ame, accent #847dff, canvas #050505\nsync: 1 blocks, brand 0.1.0-prename, accent #ff6a3d, canvas #050505\nblock                     0%     25%     50%     75%    100%   frames_changed  control_max  verdict   (cells = % of pixels that differ from the fresh baseline)\nquote-card              2.59    7.83    7.81    7.81    7.81   5/5             0.00        CHANGED\nrebrand-test: PASS: 1/1 blocks changed after editing one token in brand.json (fresh baseline and control rendered in the same run)\nrebrand-test: --only run, so _reports/rebrand-test.json and the before/after sheet were left as they were\n",
+      "rc": 0,
+      "secs": 7.4,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/06-templates/motion/_tools/mb",
+        "rebrand-test",
+        "--only",
+        "screen-frame-zoom"
+      ],
+      "output_sha256": "6f9a339a3c37bed0da6694bf360d2077d7b047ccd6298e2faffee98d6f503f6b",
+      "output_tail": "ame, accent #847dff, canvas #050505\nsync: 1 blocks, brand 0.1.0-prename, accent #ff6a3d, canvas #050505\nblock                     0%     25%     50%     75%    100%   frames_changed  control_max  verdict   (cells = % of pixels that differ from the fresh baseline)\nscreen-frame-zoom       1.99    6.64    6.63    6.63    6.63   5/5             0.00        CHANGED\nrebrand-test: PASS: 1/1 blocks changed after editing one token in brand.json (fresh baseline and control rendered in the same run)\nrebrand-test: --only run, so _reports/rebrand-test.json and the before/after sheet were left as they were\n",
+      "rc": 0,
+      "secs": 7.7,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/06-templates/motion/_tools/mb",
+        "rebrand-test",
+        "--only",
+        "split-compare"
+      ],
+      "output_sha256": "787923b322a0161cebc2dd05bb36eebc35dd9e8795741282894e21170725aab1",
+      "output_tail": "ame, accent #847dff, canvas #050505\nsync: 1 blocks, brand 0.1.0-prename, accent #ff6a3d, canvas #050505\nblock                     0%     25%     50%     75%    100%   frames_changed  control_max  verdict   (cells = % of pixels that differ from the fresh baseline)\nsplit-compare           1.09    6.57    6.05    6.06    6.06   5/5             0.00        CHANGED\nrebrand-test: PASS: 1/1 blocks changed after editing one token in brand.json (fresh baseline and control rendered in the same run)\nrebrand-test: --only run, so _reports/rebrand-test.json and the before/after sheet were left as they were\n",
+      "rc": 0,
+      "secs": 7.7,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/06-templates/motion/_tools/mb",
+        "rebrand-test",
+        "--only",
+        "timeline"
+      ],
+      "output_sha256": "12a8cea8452cd0a75ad39fe714931736fae3bde9c385de93046d1c7cdb813467",
+      "output_tail": "ame, accent #847dff, canvas #050505\nsync: 1 blocks, brand 0.1.0-prename, accent #ff6a3d, canvas #050505\nblock                     0%     25%     50%     75%    100%   frames_changed  control_max  verdict   (cells = % of pixels that differ from the fresh baseline)\ntimeline                1.96    6.67    6.81    6.81    6.81   5/5             0.00        CHANGED\nrebrand-test: PASS: 1/1 blocks changed after editing one token in brand.json (fresh baseline and control rendered in the same run)\nrebrand-test: --only run, so _reports/rebrand-test.json and the before/after sheet were left as they were\n",
+      "rc": 0,
+      "secs": 8.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/06-templates/motion/_tools/mb",
+        "rebrand-test",
+        "--only",
+        "word-caption"
+      ],
+      "output_sha256": "f7ab79bdf0aae234b6f3a8a2a2c0e1ecd79e87b7a3859e3076b44ecc819d9c98",
+      "output_tail": "ame, accent #847dff, canvas #050505\nsync: 1 blocks, brand 0.1.0-prename, accent #ff6a3d, canvas #050505\nblock                     0%     25%     50%     75%    100%   frames_changed  control_max  verdict   (cells = % of pixels that differ from the fresh baseline)\nword-caption            0.00    0.24    0.00    0.11    0.11   3/5             0.00        CHANGED\nrebrand-test: PASS: 1/1 blocks changed after editing one token in brand.json (fresh baseline and control rendered in the same run)\nrebrand-test: --only run, so _reports/rebrand-test.json and the before/after sheet were left as they were\n",
+      "rc": 0,
+      "secs": 7.7,
+      "timed_out": false,
+      "truncated": false
+    }
+  ],
+  "id": "D7",
+  "inputs": {
+    "05-brand/brand.json": "a5ba46e29020aaa18b80cddde499ed92b5ddfd39579dc28b15110f5b8707b06a",
+    "06-templates/motion/checklist-reveal/block.html": "18452832e4d960dc66c6b8cdad557b72727f799159ae36105af4e8750d6cdc8d",
+    "06-templates/motion/counter/block.html": "5096bf638c44b00cded55154bbd8d6aa91e523277ec3b9217f53319432569d2f",
+    "06-templates/motion/day-label/block.html": "59aad73e0f44d46f28ff869c5318cf4ece0beef19dc1c5c2bcdd09766cd0168e",
+    "06-templates/motion/end-question/block.html": "34fc742a94ad3ca7d93ca3bdb60bc536719ab14838a38c95b2fae11f9e74100b",
+    "06-templates/motion/hook-title/block.html": "d4a4b25dd01184374cb3ab9d33f3ec07b53bd64a4909506b015fd0c04545f7a4",
+    "06-templates/motion/lower-third/block.html": "a6b758e09f8f21ec14654e7f71d1489de0964f6fd8d13d3a651f34cfc8aaa8e2",
+    "06-templates/motion/name-reveal/block.html": "0d9e5a332d3c6dbef75258a63b2d38e109aa2d7c9c5d6e2c0c99c8cf3c3426cf",
+    "06-templates/motion/quote-card/block.html": "74e1c0b8908e04e38f91a12567edf38dbb5da0229c5736d2b6cac0d02ff7a02d",
+    "06-templates/motion/screen-frame-zoom/block.html": "1fd1662790650c8bd61a8d46cbbbfb491b9b90c3459dcd094639ab8f548abaa6",
+    "06-templates/motion/split-compare/block.html": "839976cb7db0ef5bd4d1aa784326ad95feccadfd9f65ab5ab60c498904fa4bcc",
+    "06-templates/motion/timeline/block.html": "1f3a5d4ebae0f98f9de2aae053b4d30bf8fd456546ac3c7e972ebfbbf7a79626",
+    "06-templates/motion/word-caption/block.html": "aa5ce18507fa43d23145e6edd9f130233d38c196745d8a754264e0fd1963d337",
+    "06-templates/video/daily-v1/plan.example.json": "0342420f782f085a1539ad3adda3b6b786552ed823654f5bf708f797fb84e0c3",
+    "07-outputs/acceptance-01/day01/v1/edl.json": "4678796fdc9d37d4cfd8a768aa7b8696ca8e5585647c16bff9c9f0ca9db523d4",
+    "07-outputs/acceptance-01/day01/v2/edl.json": "1f13f46487bdb00c1ebf9a6679e1c87afc847db86d09155329c3796647f99d8d",
+    "07-outputs/acceptance-01/day01/v3/edl.json": "f1a84ae2862dd61f5a7b5fe51b3a6de6099e2f2522237b17f75104ac714c5bc9"
+  },
+  "inputs_sha256": "29450e2ccf452db249e3b864e465849a10742dc45f99e234ee110939453c4008",
+  "judge": "CMD plus PANEL (stills pack)",
+  "kind": "row",
+  "observed": "ok exactly the twelve named blocks exist (12 found; missing []; extra []); ok every block has block.html, params.schema.json, a reference.json with https url, what_we_took and rights, and five 1080x1920 frame PNGs (); ok npx hyperframes@0.9.70 check passes for every block, run here on a scratch stage (no outside_safe_zone finding) (12 of 12 pass; failed []); ok an independent scan finds no linear tween, scale(0) or transition: all in any block (); ok mb lint-motion passes (lint-motion: PASS (12 blocks + base.js: no linear tween on UI, no ease-in outside exits, no scale(0), no loops, no bounc); ok mb lint-copy passes (lint-copy: PASS (12 blocks: no banned claim, no price, hook <= 7 words)); ok mb validate passes (validate: PASS (12 blocks: schema == variables, real reference, regions present; safe-zones.json == intersection of the ); ok every block carries the brand.json accent colour in its brand region (accent #847dff; missing in []); ok a fresh sync from brand.json (scratch copy) changes no block: tokens are read from brand.json, none are stale (drifted []); ok live rebrand test: changing color.accent changes at least one of the five frames of every block (mb rule: CHANGED), the control render differs by 0.00, and the saved frame PNGs match a fresh render (); ok the daily-v1 template plan names at least six distinct blocks (['day-label', 'end-question', 'hook-title', 'lower-third', 'name-reveal', 'word-caption']); FAIL the Day 1 pack records the blocks it used, at least six distinct installed blocks (a record in the pack, not a plan example) (recorded per version {'v1': [], 'v2': [], 'v3': []}; the pack has no plan.json or blocks.json); FAIL blind vision panel (motion block stills pack): every judge 4.4+ mean, every dimension 4.0+, candidate above comparison and slop controls, three families (no verdict.json under 08-audit/acceptance-01/blind/motion: the panel has not judged this type)",
+  "parts": [
+    {
+      "detail": "12 found; missing []; extra []",
+      "name": "exactly the twelve named blocks exist",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "every block has block.html, params.schema.json, a reference.json with https url, what_we_took and rights, and five 1080x1920 frame PNGs",
+      "ok": true
+    },
+    {
+      "detail": "12 of 12 pass; failed []",
+      "name": "npx hyperframes@0.9.70 check passes for every block, run here on a scratch stage (no outside_safe_zone finding)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "an independent scan finds no linear tween, scale(0) or transition: all in any block",
+      "ok": true
+    },
+    {
+      "detail": "lint-motion: PASS (12 blocks + base.js: no linear tween on UI, no ease-in outside exits, no scale(0), no loops, no bounc",
+      "name": "mb lint-motion passes",
+      "ok": true
+    },
+    {
+      "detail": "lint-copy: PASS (12 blocks: no banned claim, no price, hook <= 7 words)",
+      "name": "mb lint-copy passes",
+      "ok": true
+    },
+    {
+      "detail": "validate: PASS (12 blocks: schema == variables, real reference, regions present; safe-zones.json == intersection of the ",
+      "name": "mb validate passes",
+      "ok": true
+    },
+    {
+      "detail": "accent #847dff; missing in []",
+      "name": "every block carries the brand.json accent colour in its brand region",
+      "ok": true
+    },
+    {
+      "detail": "drifted []",
+      "name": "a fresh sync from brand.json (scratch copy) changes no block: tokens are read from brand.json, none are stale",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "live rebrand test: changing color.accent changes at least one of the five frames of every block (mb rule: CHANGED), the control render differs by 0.00, and the saved frame PNGs match a fresh render",
+      "ok": true
+    },
+    {
+      "detail": "['day-label', 'end-question', 'hook-title', 'lower-third', 'name-reveal', 'word-caption']",
+      "name": "the daily-v1 template plan names at least six distinct blocks",
+      "ok": true
+    },
+    {
+      "detail": "recorded per version {'v1': [], 'v2': [], 'v3': []}; the pack has no plan.json or blocks.json",
+      "name": "the Day 1 pack records the blocks it used, at least six distinct installed blocks (a record in the pack, not a plan example)",
+      "ok": false
+    },
+    {
+      "detail": "no verdict.json under 08-audit/acceptance-01/blind/motion: the panel has not judged this type",
+      "name": "blind vision panel (motion block stills pack): every judge 4.4+ mean, every dimension 4.0+, candidate above comparison and slop controls, three families",
+      "ok": false
+    }
+  ],
+  "passed": false,
+  "points": 0,
+  "proof": "`06-templates/motion/*/`, `A/checks/D7.json`",
+  "requirement": "Twelve motion blocks exist in `06-templates/motion/`, each with `block.html`, `params.schema.json`, `reference.json` naming a real reference, and five-frame PNGs (0/25/50/75/100%). Each passes `npx hyperframes@0.9.70 check`. No linear tween on UI elements. Blocks read tokens from `05-brand/brand.json`; changing one token and re-rendering changes every block (rebrand test). Day 1 uses at least six blocks.",
+  "run_id": "verify-20261119T204242Z-ad9d",
+  "seconds": 117.0,
+  "status": "fail",
+  "weight": 3,
+  "would_pass_without_code_gate": false
+}

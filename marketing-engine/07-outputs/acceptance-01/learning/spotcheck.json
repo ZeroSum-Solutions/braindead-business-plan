@@ -1,0 +1,121 @@
+{
+ "ok": false,
+ "seed": "zab68-h2",
+ "sqlite_rebuilt": true,
+ "sqlite": "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/data/engine.sqlite",
+ "figures_on_page": 109,
+ "figures_checked": 109,
+ "by_kind": {
+  "derived": 51,
+  "sql": 50,
+  "unavailable": 8
+ },
+ "sql_figures_checked": 50,
+ "monday_cells_checked": 4,
+ "mismatches": [
+  {
+   "id": "prod_assets",
+   "kind": "sql",
+   "page": 2.0,
+   "sql": 4,
+   "match": false,
+   "how": "sql"
+  }
+ ],
+ "sample_10": [
+  {
+   "id": "cite_gemini_cited",
+   "page": 2.0,
+   "sql": 2,
+   "match": true
+  },
+  {
+   "id": "views7d:pst_73663a1c486d990b69ae",
+   "page": 8002.0,
+   "sql": 8002,
+   "match": true
+  },
+  {
+   "id": "prod_judgements",
+   "page": 146.0,
+   "sql": 146,
+   "match": true
+  },
+  {
+   "id": "cite_claude_cited",
+   "page": 1.0,
+   "sql": 1,
+   "match": true
+  },
+  {
+   "id": "prod_assets",
+   "page": 2.0,
+   "sql": 4,
+   "match": false
+  },
+  {
+   "id": "reh_watch_na",
+   "page": 3.0,
+   "sql": 3,
+   "match": true
+  },
+  {
+   "id": "views7d:pst_cdcf72ee99b59b611847",
+   "page": 11289.0,
+   "sql": 11289,
+   "match": true
+  },
+  {
+   "id": "reh_disputed",
+   "page": 2.0,
+   "sql": 2,
+   "match": true
+  },
+  {
+   "id": "views7d:pst_1540efe99f5508073e89",
+   "page": 8542.0,
+   "sql": 8542,
+   "match": true
+  },
+  {
+   "id": "views7d:pst_4f58a412c85b43bf127a",
+   "page": 11136.0,
+   "sql": 11136,
+   "match": true
+  }
+ ],
+ "monday_sample": [
+  {
+   "id": "monday:views7d:pst_4c3219e2022cf5faba8c",
+   "kind": "monday",
+   "page": "9,075",
+   "sql": 9075,
+   "match": true,
+   "how": "sql"
+  },
+  {
+   "id": "monday:views7d:pst_4bc96c056d904336a6aa",
+   "kind": "monday",
+   "page": "9,985",
+   "sql": 9985,
+   "match": true,
+   "how": "sql"
+  },
+  {
+   "id": "monday:views7d:pst_d2d7a19f440f7c14b4c9",
+   "kind": "monday",
+   "page": "5,998",
+   "sql": 5998,
+   "match": true,
+   "how": "sql"
+  },
+  {
+   "id": "monday:views7d:pst_66f2c447016fea2df44d",
+   "kind": "monday",
+   "page": "5,676",
+   "sql": 5676,
+   "match": true,
+   "how": "sql"
+  }
+ ]
+}

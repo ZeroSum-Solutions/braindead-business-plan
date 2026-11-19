@@ -1,0 +1,435 @@
+{
+  "day": 3,
+  "merged": {
+    "accepted": [],
+    "hook_change_refused": {
+      "text": "Our private prototype became part of the product.",
+      "why": "8 words (need 2 to 6)"
+    },
+    "merged_by": "claude-opus-5-5",
+    "reason": "Both reviewers showed that the hook, the build-state wording and the holiday ending go beyond FACTS, so the sheet now claims only the recorded decisions, keeps the stakes ending type, and replaces canvas footage with readable, cropped close shots of the decision log.",
+    "rejected": [
+      {
+        "finding": "f1",
+        "from": "carbon",
+        "reason": "the merged text failed `engine script lint` (S08), so the linted draft stands"
+      },
+      {
+        "finding": "f2",
+        "from": "sol",
+        "reason": "the merged text failed `engine script lint` (S08), so the linted draft stands"
+      },
+      {
+        "finding": "f3",
+        "from": "sol",
+        "reason": "the merged text failed `engine script lint` (S08), so the linted draft stands"
+      },
+      {
+        "finding": "f3",
+        "from": "carbon",
+        "reason": "the merged text failed `engine script lint` (S08), so the linted draft stands"
+      },
+      {
+        "finding": "f4",
+        "from": "carbon",
+        "reason": "the merged text failed `engine script lint` (S08), so the linted draft stands"
+      },
+      {
+        "finding": "f4",
+        "from": "sol",
+        "reason": "the merged text failed `engine script lint` (S08), so the linted draft stands"
+      },
+      {
+        "finding": "f5",
+        "from": "carbon",
+        "reason": "the merged text failed `engine script lint` (S08), so the linted draft stands"
+      },
+      {
+        "finding": "f6",
+        "from": "carbon",
+        "reason": "the merged text failed `engine script lint` (S08), so the linted draft stands"
+      },
+      {
+        "finding": "f8",
+        "from": "carbon",
+        "reason": "the merged text failed `engine script lint` (S08), so the linted draft stands"
+      },
+      {
+        "finding": "f8",
+        "from": "sol",
+        "reason": "the merged text failed `engine script lint` (S08), so the linted draft stands"
+      },
+      {
+        "finding": "f9",
+        "from": "carbon",
+        "reason": "the merged text failed `engine script lint` (S08), so the linted draft stands"
+      },
+      {
+        "finding": "f10",
+        "from": "carbon",
+        "reason": "the merged text failed `engine script lint` (S08), so the linted draft stands"
+      },
+      {
+        "finding": "f1",
+        "from": "sol",
+        "reason": "Only one corrected hook is allowed; carbon f1 fixes the same overstatement ('part of the product') while keeping most of the original hook words, and sol's version drops the reversal the video is about."
+      },
+      {
+        "finding": "f5",
+        "from": "sol",
+        "reason": "The unsupported Thanksgiving ending is replaced under carbon f5, but this fix turns the day's stakes ending into a question, which breaks the required ending type."
+      },
+      {
+        "finding": "f6",
+        "from": "sol",
+        "reason": "The overlay is replaced under carbon f6; this fix carries the question ending, which breaks the day's stakes ending type."
+      },
+      {
+        "finding": "f7",
+        "from": "sol",
+        "reason": "Carbon f8 retimes the cuts to fit the revised script while keeping the hook to camera; this fix opens on the log instead of the speaker and times a canvas segment and a question close that the sheet no longer has."
+      },
+      {
+        "finding": "f9",
+        "from": "sol",
+        "reason": "Carbon f9 covers the readability problem; this fix calls for full-frame canvas capture, which FACTS do not support because they do not establish a working canvas."
+      },
+      {
+        "finding": "f10",
+        "from": "sol",
+        "reason": "FACTS only show build tickets and a same-day reversal, not a working canvas, so filming a working action would show a build state the facts do not support; carbon f10 replaces the shot with the scope line."
+      },
+      {
+        "finding": "f2",
+        "from": "carbon",
+        "reason": "Same problem as sol f2, which is applied; carbon's wording repeats 'prototype' right after the corrected hook."
+      },
+      {
+        "finding": "f7",
+        "from": "carbon",
+        "reason": "'Sell and build in parallel' is not in the sheet, and no fact may be added; sol f4 removes the unsupported build-in-public line instead."
+      }
+    ]
+  },
+  "reviewers": {
+    "carbon": {
+      "claims_checked": [
+        {
+          "claim": "Our test app became the product.",
+          "supported_by": "none"
+        },
+        {
+          "claim": "We built the canvas as a private app.",
+          "supported_by": "none"
+        },
+        {
+          "claim": "Study and testing only.",
+          "supported_by": "D01"
+        },
+        {
+          "claim": "Never sold / Private, never sold.",
+          "supported_by": "D01"
+        },
+        {
+          "claim": "We wrote down that the canvas would never be sold.",
+          "supported_by": "D01"
+        },
+        {
+          "claim": "The same day, we reversed it.",
+          "supported_by": "D11"
+        },
+        {
+          "claim": "The canvas is part of the product now.",
+          "supported_by": "D11"
+        },
+        {
+          "claim": "It has to stay light.",
+          "supported_by": "none"
+        },
+        {
+          "claim": "And it has to help a business market itself.",
+          "supported_by": "D11"
+        },
+        {
+          "claim": "Websites, video and 3D. Not only code for sites.",
+          "supported_by": "D11"
+        },
+        {
+          "claim": "We also use the canvas to market ourselves (as part of product scope).",
+          "supported_by": "D11"
+        },
+        {
+          "claim": "The canvas is already open and in active use for a screen capture.",
+          "supported_by": "none"
+        },
+        {
+          "claim": "Plans change fast when you build in public.",
+          "supported_by": "none"
+        },
+        {
+          "claim": "Tomorrow is Thanksgiving.",
+          "supported_by": "none"
+        },
+        {
+          "claim": "Tomorrow we show you how we film.",
+          "supported_by": "none"
+        },
+        {
+          "claim": "No studio. No director.",
+          "supported_by": "none"
+        }
+      ],
+      "family": "google",
+      "findings": [
+        {
+          "fix": "Our private prototype became part of the product",
+          "id": "f1",
+          "problem": "Overstates D11 and contradicts line 7 and the caption: D11 says the canvas IS 'part of the product', not the entire product, and D01 calls it a planned 'canvas prototype', not an already-built 'test app'. A developer immediately hears the bait-and-switch between 0:00 and 0:07.",
+          "quote": "Our test app became the product",
+          "severity": "block"
+        },
+        {
+          "fix": "We planned our canvas prototype as a private app.",
+          "id": "f2",
+          "problem": "The speaker cannot say this as true: in D01 (2026-11-17) the team planned and ticketed the prototype ('Build our canvas prototype now ... Build tickets ZAB-22..31') and reversed 'private prototype, never sold' in D11 that same day rather than building it first. Dropping 'the canvas' cold also leaves a stranger guessing what it is.",
+          "quote": "We built the canvas as a private app.",
+          "severity": "block"
+        },
+        {
+          "fix": "It has to become lightweight.",
+          "id": "f3",
+          "problem": "Misstates D11 ('It must become lightweight') by implying the canvas is already built and light, hiding the real engineering work a developer expects to see.",
+          "quote": "It has to stay light.",
+          "severity": "block"
+        },
+        {
+          "fix": "(close shot of the scope line in the decision log) And we will use it to market ourselves too.",
+          "id": "f4",
+          "problem": "While D11 sets 'We also use it to market ourselves' as product scope, D01 only created build tickets ZAB-22..31, so FACTS does not establish a working canvas in live use yet; pairing present-tense 'We use it' with a canvas screen capture claims unverified build state and breaks single-phone filming.",
+          "quote": "(screen capture of the canvas) We use it to market ourselves too.",
+          "severity": "block"
+        },
+        {
+          "fix": "Launch is January 14. Now ten prototype tickets have to ship in the product.",
+          "id": "f5",
+          "problem": "Violates House Rules 5 and 6 and ending_type 'stakes': FACTS has nothing about Thanksgiving, tomorrow's topic, a studio or a director; 'No studio. No director.' puts film-only details into spoken dialogue; 'We show you how we film' is an unsupported promise and teaser rather than real stakes.",
+          "quote": "Tomorrow is Thanksgiving. We show you how we film. No studio. No director.",
+          "severity": "block"
+        },
+        {
+          "fix": "0:31 Launch: January 14",
+          "id": "f6",
+          "problem": "Adds an unverified tomorrow episode topic that does not exist in FACTS, violating House Rule 6.",
+          "quote": "0:31 Tomorrow: how we film",
+          "severity": "block"
+        },
+        {
+          "fix": "Plans change fast when you sell and build in parallel.",
+          "id": "f7",
+          "problem": "FACTS never mentions building in public (both D01 and D11 happened in internal meeting ZAB-8 on 2026-11-17), and generic creator talk gives developers less signal than D01's actual operating rule ('Sell and build in parallel, no gates'); update 0:25 on-screen text to match.",
+          "quote": "Plans change fast when you build in public.",
+          "severity": "warn"
+        },
+        {
+          "fix": "0:00 hook to camera, laptop in frame. 0:09 cut to the decision log on the reversal line. 0:15 close phone shot of the scope line in the log through websites, video, 3D and self-marketing. 0:24 back to the builder for the last two lines. 0:30 hold on the speaker for the ending.",
+          "id": "f8",
+          "problem": "Pacing crams 61 words into 0:00-0:13 (~280 wpm) and leaves only 7 words across the 11-second 0:13-0:24 window (~8 seconds of dead air), causing the 0:10 ('Reversed the same day') and 0:17 ('Websites, video and 3D') captions to appear several seconds after those lines are spoken.",
+          "quote": "0:00 hook to camera, laptop in frame. 0:07 cut to the decision log, hold on the reversal line. 0:13 screen capture of the canvas in use. 0:24 back to the builder for the last two lines. 0:30 hold on the speaker for the ending.",
+          "severity": "warn"
+        },
+        {
+          "fix": "Framing: Vertical, builder centered at eye level with the open laptop angled in the lower foreground; capture readable text in close phone inserts.",
+          "id": "f9",
+          "problem": "Not filmable on a phone at a standard work table with no set dressing: in a narrow 9:16 portrait frame, a table-level laptop sits below eye level facing the builder, and a one-third vertical column cannot render laptop text readable alongside a properly exposed face.",
+          "quote": "Framing: Vertical, speaker at eye level in the left third, laptop screen readable in the right third.",
+          "severity": "warn"
+        },
+        {
+          "fix": "3. Close phone shot of the decision log scope line ('websites, video, 3D') with all names and neighboring entries cropped out.",
+          "id": "f10",
+          "problem": "A desktop screen capture is not filmed on a phone in one session, assumes a working canvas UI not established in FACTS, and risks exposing third-party tool panels listed in D01.",
+          "quote": "3. Screen capture of the canvas in use, simple and uncluttered.",
+          "severity": "warn"
+        }
+      ],
+      "model": "gemini-4-carbon-high",
+      "verdict": "block"
+    },
+    "sol": {
+      "claims_checked": [
+        {
+          "claim": "Our test app became the product.",
+          "supported_by": "none"
+        },
+        {
+          "claim": "We built the canvas as a private app.",
+          "supported_by": "none"
+        },
+        {
+          "claim": "Study and testing only.",
+          "supported_by": "D01"
+        },
+        {
+          "claim": "Never sold.",
+          "supported_by": "D01"
+        },
+        {
+          "claim": "We wrote that down.",
+          "supported_by": "D01"
+        },
+        {
+          "claim": "The same day, we reversed it.",
+          "supported_by": "D11"
+        },
+        {
+          "claim": "The canvas is part of the product now.",
+          "supported_by": "D11"
+        },
+        {
+          "claim": "It has to stay light.",
+          "supported_by": "none"
+        },
+        {
+          "claim": "And it has to help a business market itself.",
+          "supported_by": "D11"
+        },
+        {
+          "claim": "Websites, video and 3D.",
+          "supported_by": "D11"
+        },
+        {
+          "claim": "Not only code for sites.",
+          "supported_by": "D11"
+        },
+        {
+          "claim": "We use it to market ourselves too.",
+          "supported_by": "D11"
+        },
+        {
+          "claim": "Plans change fast when you build in public.",
+          "supported_by": "none"
+        },
+        {
+          "claim": "When we reverse one, we say so.",
+          "supported_by": "none"
+        },
+        {
+          "claim": "Tomorrow is Thanksgiving.",
+          "supported_by": "none"
+        },
+        {
+          "claim": "We show you how we film.",
+          "supported_by": "none"
+        },
+        {
+          "claim": "No studio.",
+          "supported_by": "none"
+        },
+        {
+          "claim": "No director.",
+          "supported_by": "none"
+        },
+        {
+          "claim": "We wrote down that the canvas would never be sold.",
+          "supported_by": "D01"
+        },
+        {
+          "claim": "The same day, we made it part of the product.",
+          "supported_by": "D11"
+        },
+        {
+          "claim": "Private, never sold",
+          "supported_by": "D01"
+        },
+        {
+          "claim": "Reversed the same day",
+          "supported_by": "D11"
+        },
+        {
+          "claim": "Plans change fast in public",
+          "supported_by": "none"
+        },
+        {
+          "claim": "Tomorrow: how we film",
+          "supported_by": "none"
+        }
+      ],
+      "family": "openai",
+      "findings": [
+        {
+          "fix": "We said we'd never sell this app.",
+          "id": "f1",
+          "problem": "D11 makes the canvas part of the product, not the whole product. The hook also frames a decision as a delivered result. A stranger gets little immediate conflict from 'test app.' Apply the replacement to the spoken opener and both hook text versions.",
+          "quote": "Our test app became the product.",
+          "severity": "warn"
+        },
+        {
+          "fix": "Our first plan kept the canvas private.",
+          "id": "f2",
+          "problem": "D01 directs the team to build a private prototype; it does not establish that this build was completed. 'Never sold' is supported as the original restriction, not as verified sales history.",
+          "quote": "We built the canvas as a private app.",
+          "severity": "warn"
+        },
+        {
+          "fix": "It has to become lightweight.",
+          "id": "f3",
+          "problem": "D11 says it must become lightweight. 'Stay' implies that requirement is already met.",
+          "quote": "It has to stay light.",
+          "severity": "nit"
+        },
+        {
+          "fix": "We wrote down both decisions.",
+          "id": "f4",
+          "problem": "The facts establish two recorded decisions, not public building or a continuing disclosure habit. This generic lesson also displaces the specific work. Replace the matching 'Plans change fast in public' overlay with 'Both decisions, recorded.'",
+          "quote": "Plans change fast when you build in public.\nWhen we reverse one, we say so.",
+          "severity": "warn"
+        },
+        {
+          "fix": "Can we keep it light and make it useful for websites, video and 3D?",
+          "id": "f5",
+          "problem": "Neither fact supports the holiday, tomorrow's filming promise or the production claims. The ending switches away from the decision's stakes. No price, income, ranking or guarantee appears elsewhere.",
+          "quote": "Tomorrow is Thanksgiving. We show you how we film. No studio. No director.",
+          "severity": "warn"
+        },
+        {
+          "fix": "0:29 Can we keep it light?",
+          "id": "f6",
+          "problem": "This repeats the unsupported tomorrow promise and would conflict with the revised ending.",
+          "quote": "0:31 Tomorrow: how we film",
+          "severity": "warn"
+        },
+        {
+          "fix": "0:00 full-frame decision log under the spoken hook. 0:03 show the original private-app decision. 0:09 show the same-day reversal. 0:13 show the canvas while describing its required scope and our own use. 0:26 back to the builder. 0:29 ask the closing question and hold to 0:35.",
+          "id": "f7",
+          "problem": "The spoken stage directions put roughly 30 words before the seven-second log cut and 61 before the thirteen-second canvas cut. Those beats require rushed delivery, despite the overall word count being workable. Open on the actual decision and retime around the revised lines.",
+          "quote": "0:00 hook to camera, laptop in frame. 0:07 cut to the decision log, hold on the reversal line. 0:13 screen capture of the canvas in use. 0:24 back to the builder for the last two lines. 0:30 hold on the speaker for the ending.",
+          "severity": "warn"
+        },
+        {
+          "fix": "Show cropped excerpts of the original private-app decision and its same-day reversal. Hide every product, company, client, tester and tool name.",
+          "id": "f8",
+          "problem": "Showing only the reversal hides the evidence for the original restriction, which is the hook's central claim.",
+          "quote": "The decision log on screen shows only the reversal, with no product, company, client, tester or tool names.",
+          "severity": "warn"
+        },
+        {
+          "fix": "Framing: Vertical, speaker at eye level for talking shots. Capture the decision log and canvas separately at full frame so their relevant details are readable.",
+          "id": "f9",
+          "problem": "A laptop confined to one third of a vertical phone frame is unlikely to provide readable evidence. The five shots are otherwise feasible at one table in one session, with only the builder present.",
+          "quote": "Framing: Vertical, speaker at eye level in the left third, laptop screen readable in the right third.",
+          "severity": "warn"
+        },
+        {
+          "fix": "3. Full-frame screen capture of one working action in the current canvas. Show the input and its visible effect. Keep names, logos and client work out of frame.",
+          "id": "f10",
+          "problem": "This does not specify an observable action. A developer could see a static interface without evidence of working behavior.",
+          "quote": "3. Screen capture of the canvas in use, simple and uncluttered.",
+          "severity": "warn"
+        }
+      ],
+      "model": "gpt-6.1-sol",
+      "verdict": "revise"
+    }
+  },
+  "version": 1
+}

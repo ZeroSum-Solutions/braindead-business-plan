@@ -1,0 +1,131 @@
+{
+  "actor": "engine verify (verify-20261119T204242Z-ad9d)",
+  "artefacts": [],
+  "blocker": "CODE gate: BLOCK findings against this file are still open: ['P13-CL-3', 'P13-CL-4', 'P13-CG-3', 'P13-daylib-qc']",
+  "check_file": "08-audit/checks/H1.py",
+  "checked_at": "2026-11-19T20:50:13Z",
+  "code_gate": {
+    "check_sha256": "60cf488ef684e0793efeffa16ba3238cc1600a6fa65d421c38772e709920c40f",
+    "core_ok": false,
+    "core_reason": "BLOCK findings against this file are still open: ['P13-CL-3', 'P13-CL-4', 'P13-CG-3', 'P13-daylib-qc']",
+    "ok": true,
+    "reason": "all listed findings closed"
+  },
+  "command": "bin/engine verify H1",
+  "commands": [
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
+        "--root",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine",
+        "measure",
+        "verify",
+        "--rehearsal"
+      ],
+      "output_sha256": "f40e7b3a358ae10f11b4b1a5ed65a23f5938b58ab2cf4a9f090ae9353e8bd5d9",
+      "output_tail": "not fill a missed window\n     1 late reads kept with no window, 1 missed-window rows; windows follow the age of every read\nPASS duplicate imports dedupe; conflicting readings both stay, both marked disputed\n     exact repeats left in the store: 0; conflicting groups: 1, all rows marked disputed: True\nPASS hold is never inferred from average watch\n     31 hold values, each from a hold field\nPASS lift normalisation equals a hand calculation on a seeded set\n     median 0.4750 (hand 0.4750); lifts 1.2000, 1.6000, 0.5895 (hand 1.2000, 1.6000, 0.5895); two comparable posts give: unavailable\nH1 PASS\n",
+      "rc": 0,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
+        "--root",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine",
+        "test",
+        "--only",
+        "measure"
+      ],
+      "output_sha256": "1e725809800eb2801cf203b822a2e7c560cb4cc39622659f19427c6399afc1eb",
+      "output_tail": "................................\n----------------------------------------------------------------------\nRan 32 tests in 0.648s\n\nOK\n",
+      "rc": 0,
+      "secs": 0.7,
+      "timed_out": false,
+      "truncated": false
+    }
+  ],
+  "id": "H1",
+  "inputs": {
+    "data/_rehearsal/metrics.jsonl": "27f9da451f9ad978ea35112325243ecc33c7725b0fcd3084e1e8df2d89599db9",
+    "data/_rehearsal/posts.jsonl": "aefc1f4dfd580b42b1c9072569f3d7f7478ad722c558193dfaf94aa7a2262bec",
+    "data/_rehearsal/scripts.jsonl": "a904e47fcc12cfdc2765d51cf3bac31932186f357775d7df32b65de96170ff16",
+    "data/_rehearsal/specs.jsonl": "f7bc9adbe1dca1ee55777d3ac294275553e5af3743e18ef675a05d0b30fec49c"
+  },
+  "inputs_sha256": "a6cd888ac2e21cbbad29923eaa3883a0e4ecd8913c6558ce64e1da30adbb65c3",
+  "judge": "CMD",
+  "kind": "row",
+  "observed": "ok at least 10 rehearsal posts hold a row for each of 24 h, 48 h and 7 d (a read, or an explicit missed row) (24 of 24 posts have all three); ok every read's window is the one this check computes from capture time minus publication time (24 h, 48 h, 7 d with 6, 6 and 12 h of tolerance); reads outside any window carry none (74 reads; wrong window []; no-window reads [('pst_3dcd2aa41fdbfe1fc2ad', 41.0)]); ok a late first read is kept with no window, every window it passed without a read has a missed row, and each missed row holds no value and a reason for every metric (1 late reads; 1 missed rows; windows with no missed row []; bad missed rows []); ok every value keeps numerator, denominator, source, timezone (IANA), window and field, and numerator/denominator reproduces the value (387 values; problems []); ok a missing metric reads 'unavailable' with a reason and no value; no zero stands in for a missing read (57 unavailable cells; zeros without a count []); ok hold is present only when its source field is a hold or skip-rate field; TikTok and YouTube rows have none (32 hold values; bad []); ok no two stored rows share an idempotency key; a post, window and source with two different readings keeps both, each marked disputed (a marked row supersedes the earlier unmarked version of itself) (duplicate keys 0; conflict groups 1; all marked and different True; identical readings []); ok every post joins to a spec and a known script, and every metric row to a post (24 posts, 24 specs; orphans []; orphan metrics []); ok planted: remove one post's spec and this join check reports that post (and only it) as an orphan (planted orphan pst_5fc055635a98c09d86c6; reported ['pst_5fc055635a98c09d86c6']); ok lift normalisation equals this check's own hand calculation on a seeded set (median of the newest ten priors; lift = value / median; two priors give none) (hand median 0.475; engine lifts [1.2, 1.6, 0.5895] vs hand [1.2, 1.6, 0.5895]); ok engine measure verify --rehearsal prints H1 PASS (the pipeline's own seven checks, including the lift hand calculation) (exit 0; H1 PASS); ok engine test --only measure (ran 32 tests, 0 skipped, 0 expected failures; exit 0)",
+  "parts": [
+    {
+      "detail": "24 of 24 posts have all three",
+      "name": "at least 10 rehearsal posts hold a row for each of 24 h, 48 h and 7 d (a read, or an explicit missed row)",
+      "ok": true
+    },
+    {
+      "detail": "74 reads; wrong window []; no-window reads [('pst_3dcd2aa41fdbfe1fc2ad', 41.0)]",
+      "name": "every read's window is the one this check computes from capture time minus publication time (24 h, 48 h, 7 d with 6, 6 and 12 h of tolerance); reads outside any window carry none",
+      "ok": true
+    },
+    {
+      "detail": "1 late reads; 1 missed rows; windows with no missed row []; bad missed rows []",
+      "name": "a late first read is kept with no window, every window it passed without a read has a missed row, and each missed row holds no value and a reason for every metric",
+      "ok": true
+    },
+    {
+      "detail": "387 values; problems []",
+      "name": "every value keeps numerator, denominator, source, timezone (IANA), window and field, and numerator/denominator reproduces the value",
+      "ok": true
+    },
+    {
+      "detail": "57 unavailable cells; zeros without a count []",
+      "name": "a missing metric reads 'unavailable' with a reason and no value; no zero stands in for a missing read",
+      "ok": true
+    },
+    {
+      "detail": "32 hold values; bad []",
+      "name": "hold is present only when its source field is a hold or skip-rate field; TikTok and YouTube rows have none",
+      "ok": true
+    },
+    {
+      "detail": "duplicate keys 0; conflict groups 1; all marked and different True; identical readings []",
+      "name": "no two stored rows share an idempotency key; a post, window and source with two different readings keeps both, each marked disputed (a marked row supersedes the earlier unmarked version of itself)",
+      "ok": true
+    },
+    {
+      "detail": "24 posts, 24 specs; orphans []; orphan metrics []",
+      "name": "every post joins to a spec and a known script, and every metric row to a post",
+      "ok": true
+    },
+    {
+      "detail": "planted orphan pst_5fc055635a98c09d86c6; reported ['pst_5fc055635a98c09d86c6']",
+      "name": "planted: remove one post's spec and this join check reports that post (and only it) as an orphan",
+      "ok": true
+    },
+    {
+      "detail": "hand median 0.475; engine lifts [1.2, 1.6, 0.5895] vs hand [1.2, 1.6, 0.5895]",
+      "name": "lift normalisation equals this check's own hand calculation on a seeded set (median of the newest ten priors; lift = value / median; two priors give none)",
+      "ok": true
+    },
+    {
+      "detail": "exit 0; H1 PASS",
+      "name": "engine measure verify --rehearsal prints H1 PASS (the pipeline's own seven checks, including the lift hand calculation)",
+      "ok": true
+    },
+    {
+      "detail": "ran 32 tests, 0 skipped, 0 expected failures; exit 0",
+      "name": "engine test --only measure",
+      "ok": true
+    }
+  ],
+  "passed": false,
+  "points": 0,
+  "proof": "`data/_rehearsal/metrics.jsonl`, `A/checks/H1.json`",
+  "requirement": "Replay metrics for at least 10 rehearsal posts at 24 h, 48 h and 7 d. Each metric keeps numerator, denominator, source, timezone and window. Missing shows \"unavailable\", never zero. A late first read cannot fill a missed window. Duplicate imports dedupe; conflicting readings both stay. Every post joins to its spec; an orphan post fails verify. Hold is never inferred from average watch. Lift normalisation matches a hand calculation on a seeded set.",
+  "run_id": "verify-20261119T204242Z-ad9d",
+  "seconds": 0.9,
+  "status": "fail",
+  "weight": 3,
+  "would_pass_without_code_gate": true
+}

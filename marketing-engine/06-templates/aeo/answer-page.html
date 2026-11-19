@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESCRIPTION}}">
+<link rel="canonical" href="{{CANONICAL}}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="{{SITE_NAME}}">
+<meta property="og:title" content="{{TITLE}}">
+<meta property="og:description" content="{{DESCRIPTION}}">
+<meta property="og:url" content="{{CANONICAL}}">
+<meta property="og:image" content="{{OG_IMAGE}}">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="{{PUBLISHED}}">
+<meta property="article:modified_time" content="{{MODIFIED}}">
+<link rel="alternate" type="application/rss+xml" title="{{SITE_NAME}}: answers" href="/rss.xml">
+{{JSONLD_SCRIPTS}}
+<style>
+:root{--ink:#16181d;--muted:#5b616b;--rule:#d9dce1;--paper:#fbfbf9;--accent:#1f4fd8}
+@media (prefers-color-scheme:dark){:root{--ink:#eceef2;--muted:#a3a9b3;--rule:#2b2f37;--paper:#101216;--accent:#8fb0ff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 Georgia,"Iowan Old Style","Times New Roman",serif}
+header,main,footer{max-width:42rem;margin:0 auto;padding:0 16px}
+header{padding-top:28px;padding-bottom:12px;border-bottom:1px solid var(--rule);font:14px/1.4 system-ui,sans-serif;color:var(--muted)}
+header a{color:inherit;text-decoration:none;font-weight:600}
+h1{font-size:clamp(1.7rem,4.6vw,2.4rem);line-height:1.15;margin:1.6rem 0 .6rem;letter-spacing:-.01em}
+.intro{color:var(--muted);margin-top:0}
+.updated{font:13px/1.4 system-ui,sans-serif;color:var(--muted);margin:0 0 .8rem}
+h2{font-size:1.25rem;line-height:1.3;margin:2.2rem 0 .5rem}
+.answer{font-size:1.06rem;border-left:3px solid var(--accent);padding-left:14px;margin:.4rem 0 1rem}
+section p,section ul{margin:.6rem 0}
+a{color:var(--accent)}
+footer{padding-top:24px;padding-bottom:40px;margin-top:2.4rem;border-top:1px solid var(--rule);font:13px/1.5 system-ui,sans-serif;color:var(--muted)}
+</style>
+</head>
+<body>
+<header><a href="{{SITE}}">{{ORG_NAME}}</a> &middot; {{ORG_CITY}}</header>
+<main>
+<article>
+{{BODY}}
+</article>
+</main>
+<footer>
+<p>Published {{PUBLISHED}}. Last updated {{MODIFIED}}. {{ORG_NAME}} is a business systems studio in {{ORG_CITY}}. Facts on this page are quoted from the studio's own public pages; the evidence file lists each source.</p>
+<p><img src="{{LOGO}}" width="48" height="48" alt="{{ORG_NAME}} logo"></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,62 @@
+{
+  "front": {
+    "date": "2026-11-28",
+    "day": 6,
+    "ending_known": true,
+    "ending_type": "question",
+    "event": "evt_265aa43562923246f2a7",
+    "evidence": [
+      "https://github.com/ZeroSum-Solutions/zs-agent-business/blob/main/meeting/decisions.md"
+    ],
+    "format": "short",
+    "pillar": "decisions",
+    "target_seconds": 35
+  },
+  "lint_rounds": [
+    {
+      "errors": [],
+      "round": 0
+    }
+  ],
+  "sections": {
+    "caption": "No free trial. We picked a 14-day money-back promise instead, and a refund deletes the account data.",
+    "check_before_posting": [
+      "The refund wording and the data deletion line on screen match decision D24.",
+      "No price, product name or person's name is readable in the decision log shot.",
+      "The first line and the on-screen hook both read: Our refund has one catch.",
+      "The video ends on the question and does not ask for likes, follows or comments."
+    ],
+    "cuts": "0:00-0:03 builder at laptop, hook on screen; 0:03-0:10 same shot, no free trial and the 14-day promise; 0:10-0:18 close shot of the refund wording, data deletion line; 0:18-0:23 back to the laptop, first month at the tier price; 0:23-0:30 decision log entry with the two rejected options and round three on the 17th; 0:30-0:35 hold on the builder for the question.",
+    "endings": [
+      {
+        "label": "",
+        "text": "Would you trade a free trial for a promise like that?",
+        "when": "Always."
+      }
+    ],
+    "first_line": "Our refund has one catch.",
+    "onscreen_hook": "Our refund has one catch.",
+    "onscreen_text": [
+      "0:00 Our refund has one catch",
+      "0:04 No free trial",
+      "0:07 14 days, no questions asked",
+      "0:12 A refund deletes your account data",
+      "0:19 First month at the tier price",
+      "0:24 Rejected: a cheaper or a higher first month"
+    ],
+    "picture": "A builder at the laptop, the decision log entry on screen, the refund line in focus.",
+    "script": "Our refund has one catch. We said no to a free trial. Instead we made a 14-day money-back promise. No questions asked. (Cut to the close shot of the refund wording.) The catch: if you take the refund, your account data is deleted. (Back to the laptop.) The first month costs the tier price. We also looked at a cheaper first month and a higher one. We turned both down. We settled it on the 17th, in round three of our grill session.",
+    "shots": {
+      "capture": "vertical 9:16, 4K, 30 fps",
+      "framing": "Vertical medium shot of the builder at the laptop with the screen readable, then a tight close shot of the refund wording.",
+      "list": [
+        "Medium shot: builder at the laptop, decision log entry on screen, for the hook and the no free trial line.",
+        "Close shot: the 14-day refund wording on screen, held long enough to read.",
+        "Close shot: the line about account data deletion on a refund.",
+        "Screen shot: the decision log lines on the first month at the tier price and the two rejected options, with names and prices cropped out.",
+        "Medium shot: builder looking at the screen, held still for the closing question."
+      ],
+      "location": "The team's usual work desk, with no client material or other business visible."
+    }
+  }
+}

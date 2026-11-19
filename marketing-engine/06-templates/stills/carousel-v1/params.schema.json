@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "zs-stills-template/carousel-v1/params",
+  "title": "carousel-v1 parameters",
+  "type": "object",
+  "properties": {
+    "template": {
+      "type": "string",
+      "const": "carousel-v1"
+    },
+    "kicker": {
+      "type": "string",
+      "maxLength": 24
+    },
+    "slides": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "properties": {
+          "layout": {
+            "enum": [
+              "hook",
+              "rows",
+              "stats",
+              "tally",
+              "zero",
+              "question"
+            ]
+          },
+          "headline": {
+            "type": "string",
+            "description": "*word* marks the accent word",
+            "maxLength": 90
+          },
+          "claims": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string"
+                },
+                "fact": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "text",
+                "fact",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "alt": {
+            "type": "string",
+            "minLength": 40
+          }
+        },
+        "required": [
+          "layout",
+          "headline",
+          "alt"
+        ]
+      }
+    }
+  },
+  "additionalProperties": false,
+  "x-block": "carousel-v1",
+  "x-canvas": "1080x1350"
+}

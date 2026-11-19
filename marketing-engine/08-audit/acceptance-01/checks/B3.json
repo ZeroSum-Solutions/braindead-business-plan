@@ -1,0 +1,95 @@
+{
+  "actor": "engine verify (verify-20261119T204242Z-ad9d)",
+  "artefacts": [],
+  "blocker": "CODE gate: BLOCK findings against this file are still open: ['P13-CL-3', 'P13-CL-4', 'P13-CG-3', 'P13-daylib-qc']",
+  "check_file": "08-audit/checks/B3.py",
+  "checked_at": "2026-11-19T20:43:21Z",
+  "code_gate": {
+    "check_sha256": "b4b1df51f545783d4f342b93d7570f83bd23866e91f3a7c1797e4067b84dd755",
+    "core_ok": false,
+    "core_reason": "BLOCK findings against this file are still open: ['P13-CL-3', 'P13-CL-4', 'P13-CG-3', 'P13-daylib-qc']",
+    "ok": true,
+    "reason": "all listed findings closed"
+  },
+  "command": "bin/engine verify B3",
+  "commands": [
+    {
+      "argv": [
+        "uv",
+        "run",
+        "--no-project",
+        "--python",
+        "3.12",
+        "--with",
+        "pytest",
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "08-audit/gate-tests/b3"
+      ],
+      "output_sha256": "d8889a6d1a2dc192b1568d61731e8a59f9da0c0cb08091e164475b5f9e8b028d",
+      "output_tail": "..................................................... [ 96%]\n..                                                                       [100%]\n55 passed, 19 subtests passed in 0.26s\n",
+      "rc": 0,
+      "secs": 0.4,
+      "timed_out": false,
+      "truncated": false
+    }
+  ],
+  "id": "B3",
+  "inputs": {
+    "05-brand/people.json": "27d5227ecad7749b0b19649b1059a4cc4317fb1ef38def4de2de4acd1d8d7de6",
+    "08-audit/gate-tests/carrier.json": "4d3a67d651238cb8cd769c45e0eb1ab4cc8e114dfe23d5bac7a49a0e772d9a56",
+    "data/approvals.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/audit.jsonl": "2fe6f56bc1a46746a5399f05709db417c92e854bc4c312ae848674efaa903e54"
+  },
+  "inputs_sha256": "90feec808e72775809269b50eac7c4fe61e7bce7a99b7f90caf0db3e806e56b6",
+  "judge": "CMD plus HUMAN (one genuine approval of the acceptance-01 Day 1 pack)",
+  "kind": "row",
+  "observed": "ok pytest 08-audit/gate-tests/b3 (bots, journal files, typed names, screenshots refused; carrier result) (55 passed; exit 0); ok 05-brand/people.json loads (no ID shared with a bot) and names at least one human with a carrier user ID (humans with an ID: ['devin', 'alex', 'meagan']); ok planted bot, unknown-ID, typed-name, screenshot, edited, journal and forged-ledger approvals are refused; a human reply is recorded ({'bot': 'refused', 'unknown id': 'refused', 'typed name': 'ignored', 'screenshot': 'refused', 'edited': 'refused', 'journal carrier': 'refused'}; approve rows from them 0; human reply recorded, authorizes True; forged ledger row allowed False (the store refused the forged row: ValidationError)); ok the carrier test result is recorded (08-audit/gate-tests/carrier.json) (carriers {'plane_comment': 'closed', 'slack_thread': 'open'}, probed 2026-11-19T11:24:07Z); ok at least one carrier is open and the gate opens only proven carriers, or none works and the gate is closed and says so (proven open ['slack_thread']; the gate accepts ['slack_thread']); ok the Slack probe thread re-read now: the distinct bot identity's reply is there and the gate refuses it (2 messages; bot reply found True; refused True; bot identity listed True)",
+  "parts": [
+    {
+      "detail": "55 passed; exit 0",
+      "name": "pytest 08-audit/gate-tests/b3 (bots, journal files, typed names, screenshots refused; carrier result)",
+      "ok": true
+    },
+    {
+      "detail": "humans with an ID: ['devin', 'alex', 'meagan']",
+      "name": "05-brand/people.json loads (no ID shared with a bot) and names at least one human with a carrier user ID",
+      "ok": true
+    },
+    {
+      "detail": "{'bot': 'refused', 'unknown id': 'refused', 'typed name': 'ignored', 'screenshot': 'refused', 'edited': 'refused', 'journal carrier': 'refused'}; approve rows from them 0; human reply recorded, authorizes True; forged ledger row allowed False (the store refused the forged row: ValidationError)",
+      "name": "planted bot, unknown-ID, typed-name, screenshot, edited, journal and forged-ledger approvals are refused; a human reply is recorded",
+      "ok": true
+    },
+    {
+      "detail": "carriers {'plane_comment': 'closed', 'slack_thread': 'open'}, probed 2026-11-19T11:24:07Z",
+      "name": "the carrier test result is recorded (08-audit/gate-tests/carrier.json)",
+      "ok": true
+    },
+    {
+      "detail": "proven open ['slack_thread']; the gate accepts ['slack_thread']",
+      "name": "at least one carrier is open and the gate opens only proven carriers, or none works and the gate is closed and says so",
+      "ok": true
+    },
+    {
+      "detail": "2 messages; bot reply found True; refused True; bot identity listed True",
+      "name": "the Slack probe thread re-read now: the distinct bot identity's reply is there and the gate refuses it",
+      "ok": true
+    }
+  ],
+  "passed": false,
+  "points": 0,
+  "proof": "`A/checks/B3.json`, `A/decisions.jsonl`",
+  "requirement": "Approval comes only from an allowlisted human ID in `05-brand/people.json`. Bot-authored replies, journal files, typed names and screenshots are refused. The carrier test (Slack thread reply or Plane comment from a distinct bot identity) is run and its result recorded; if no carrier works the gate stays closed and the check says so.",
+  "run_id": "verify-20261119T204242Z-ad9d",
+  "seconds": 1.0,
+  "status": "fail",
+  "waiting_for": "Devin, Alex or Meagan: one genuine approval of the Day 1 pack: a person replies `approve <12 hex>` in the card thread in #agent-inbox (bin/engine gate register, then bin/engine gate ingest); now: data/approvals.jsonl holds 0 gate approvals. Only Devin has a Slack ID in 05-brand/people.json; Alex and Meagan need theirs added (see 08-audit/acceptance-01/decisions.jsonl)",
+  "waiting_on_person": true,
+  "weight": 3,
+  "would_pass_without_code_gate": false
+}

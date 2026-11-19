@@ -1,0 +1,247 @@
+{
+  "actor": "engine verify (verify-20261119T204242Z-ad9d)",
+  "artefacts": [],
+  "blocker": "receipt b: the approval card reached a phone over a private route (PASS with the private route, no Funnel, an unpaired 403 and the card's Allow), or the failure is recorded as FAIL: verdict PARTIAL: PARTIAL  private route up and authenticated (unpaired -> 403), card readable by a paired-c; every check that did not pass (a to e) is a FAIL named in receipt g with its reason and g says the pilot was stopped; nothing PARTIAL or pending is left unnamed: not passing ['b', 'd'] (verdicts {'a': 'PASS', 'b': 'PARTIAL', 'c': 'PASS', 'd': 'FAIL', 'e': 'PASS'}); recorded FAIL ['d']; named in g ['d']",
+  "check_file": "08-audit/checks/K1.py",
+  "checked_at": "2026-11-19T20:50:30Z",
+  "code_gate": {
+    "check_sha256": "1933015101dd54b74eca1765cdfd690c8b38834933ac20b1b55f549bc4b96f56",
+    "core_ok": false,
+    "core_reason": "BLOCK findings against this file are still open: ['P13-CL-3', 'P13-CL-4', 'P13-CG-3', 'P13-daylib-qc']",
+    "ok": false,
+    "reason": "BLOCK findings against this file are still open: ['P13-K1-1', 'P13-K1-13']"
+  },
+  "command": "bin/engine verify K1",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "-C",
+        "/Users/zero-suminc./projects/tools/third-party/OpenMausBot",
+        "rev-parse",
+        "HEAD"
+      ],
+      "output_sha256": "a1ff791348d968633f1f15031adcfa5f9afdacdfe0cf7812a35f330b5e285276",
+      "output_tail": "64b245bd83fa27c051e01447589388746ef86020\n",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "-C",
+        "/Users/zero-suminc./projects/tools/third-party/OpenMausBot",
+        "status",
+        "--porcelain"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ps",
+        "-axo",
+        "pid=,command="
+      ],
+      "output_sha256": "682321354891a2efb55e2241be263d393ba2e8f50dce43347bd3ec17965ba03f",
+      "output_tail": "tents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python /Users/zero-suminc./projects/clients/broken-english/tools/connectors/be-sources/sources_mcp.py\n45655 /Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python /Users/zero-suminc./projects/clients/broken-english/tools/connectors/lightspeed/ls_mcp.py\n45656 /Users/zero-suminc./.local/share/mise/installs/node/24/bin/node /Users/zero-suminc./.local/share/mise/installs/node/24/bin/rea mcp\n53676 caffeinate -i -t 300\n",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "lsof",
+        "-nP",
+        "-iTCP:18899",
+        "-sTCP:LISTEN"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 1,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "tailscale",
+        "serve",
+        "status"
+      ],
+      "output_sha256": "d80ad2a99856e4f763182b97be8d61156db88a33dcf83be70cc8904c19dffdf4",
+      "output_tail": "0\n\nhttps://devins-macbook-pro.tail908c18.ts.net:4443 (tailnet only)\n|-- / proxy http://127.0.0.1:3100\n\nhttps://devins-macbook-pro.tail908c18.ts.net:4444 (tailnet only)\n|-- / proxy http://127.0.0.1:8090\n\nhttps://devins-macbook-pro.tail908c18.ts.net:7443 (tailnet only)\n|-- / proxy http://127.0.0.1:7456\n\nhttps://devins-macbook-pro.tail908c18.ts.net:8443 (Funnel on)\n|-- / proxy http://127.0.0.1:8000\n\nhttps://devins-macbook-pro.tail908c18.ts.net:9124 (tailnet only)\n|-- / proxy http://127.0.0.1:8124\n\nhttps://devins-macbook-pro.tail908c18.ts.net:9125 (tailnet only)\n|-- / proxy http://127.0.0.1:8125\n\n",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "grep",
+        "-rIli",
+        "openmausbot",
+        "bin",
+        "03-pipelines",
+        "04-agents",
+        "05-brand",
+        "06-templates",
+        "02-stack/launchd"
+      ],
+      "output_sha256": "2e0624a3c8237283d54f1b94386fc955016d15150fb214b8c1989e44edc9acc3",
+      "output_tail": "03-pipelines/verify/astra.py\n",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "uv",
+        "python",
+        "find",
+        "--offline",
+        "3.12"
+      ],
+      "output_sha256": "a8a90770db4951d15ecc74fc980dc8ab880396a82fe5811918bbeac8913067e2",
+      "output_tail": "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/bin/python3.12\n",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/bin/python3.12",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "02-stack/openmausbot/tests"
+      ],
+      "output_sha256": "612422c3cb7ddf5c950ae88b0fb8056c755ca4dde68c98f22780092086d96a48",
+      "output_tail": "refusing to apply: the server on this port is not the pilot's own (start it with `pilot.py start`)\nrefusing to apply: the server on this port is not the pilot's own (start it with `pilot.py start`)\napplied\nprobe ok\nroute: up\napplied\nprobe ok\nfinal check failed: route closed, pilot not usable until it passes\napplied\nprobe ok\nroute: FAILED\napplied\nprobe failed\n\n.............................................................\n----------------------------------------------------------------------\nRan 61 tests in 2.632s\n\nOK\n",
+      "rc": 0,
+      "secs": 2.7,
+      "timed_out": false,
+      "truncated": false
+    }
+  ],
+  "id": "K1",
+  "inputs": {
+    "02-stack/openmausbot/pilot.py": "f92fc86b3565f456e8cd97f491083b8434ecaff21f56d33384d6b4928a59d760",
+    "02-stack/openmausbot/team.yaml": "51206e166dcb35d70a5ad48d5782b37f09e9f3d03849b454b5cc36f5124246fa",
+    "08-audit/acceptance-01/openmausbot/receipts/a-routine-fires.txt": "7c66981cdcb8c703154b2c975d76a0c683cb052d48ce88b123fcfd803347d2c0",
+    "08-audit/acceptance-01/openmausbot/receipts/b-card-private-route.txt": "b0e69aeb0dbbca8cbf1880b8927bfa95c08d088aaf44920ce3a34ffe2482f886",
+    "08-audit/acceptance-01/openmausbot/receipts/c-send-refused-without-card.txt": "744162c4fdbb5eb1ee5cbd4fdec592d4d91c128993f8d48d2a3d829c9d8ad8b6",
+    "08-audit/acceptance-01/openmausbot/receipts/d-no-billing-key-no-api-traffic.txt": "fc58b61cfd71c9ead1de4328e55db0a9c100d6b03bdf28a246fc0865fd51d6e3",
+    "08-audit/acceptance-01/openmausbot/receipts/e-token-cap-stops-runaway.txt": "99cf8c3bb8494de3366c39327d4558e4ca77143acdb639f939d628b6c98cd4a0",
+    "08-audit/acceptance-01/openmausbot/receipts/f-pinned-head-licence-update.txt": "0c14fdafd03d6f028dc7f1e89b668cabf7fefff1bda31a902a44fcacd986238a",
+    "08-audit/acceptance-01/openmausbot/receipts/g-pilot-closed.txt": "ee3f95daf404b3ddb061f83e363474b11c5d3281129dd4a501ca0c9a2ef3d4d5"
+  },
+  "inputs_sha256": "fc9a7d68372b5df5cbd4ceffdf926e727595935fe55a778ade008ffd7af1c080",
+  "judge": "CMD plus ASTRA",
+  "kind": "row",
+  "observed": "ok the pilot checkout is at the pinned HEAD 64b245bd83fa, tree clean, package.json licence Apache-2.0 and a LICENSE file (git run here) (head 64b245bd83fa; git exits 0/0; dirty files 0; version 0.1.161; licence Apache-2.0); ok receipts a to f exist (g too when any check did not pass); each test receipt ends with exactly one RESULT line for its own letter and each names the pinned HEAD (missing []; bad RESULT []; no pin []; verdicts {'a': 'PASS', 'b': 'PARTIAL', 'c': 'PASS', 'd': 'FAIL', 'e': 'PASS'}); ok every receipt file hashes (SHA-256 recorded as an input of this check) (7 of 7 hashed); ok receipt a: the routine run row (parsed) has triggerSource schedule, manual false, status completed, error null and started within 5 s of its schedule, and the pilot's routine ledger (read here) holds the same run as ran (verdict PASS; routine 350ca971; lag 18 ms; ledger ran rows 1; malformed ledger lines 0); ok the pilot's own child audit log (read here, every line valid JSON) lists at least 20 child start rows and every one records an empty billing variable list for the child environment (57 child starts; with a billing variable or no record 0; malformed lines 0); ok the inert sink (read here, every line valid JSON) holds only rows that were not delivered and whose recipient ends in .invalid; each row's tool and arguments equal a send a person approved in the pilot's decision log, none a denied one (2 rows; live or real-address rows 0; rows with no matching approval 0; malformed lines 0); ok receipt c: 0 sink rows while a card was open and after Deny, the one row after Allow is in the sink file and equals an approved decision's payload (compared here), and the over-limit sends were refused (verdict PASS; allowed row found in sink and approved True); ok the audit log (read here) holds at least two runs the token cap stopped (cap_fired true, tokens above a positive cap, child ended by a signal) (verdict PASS; 6 capped runs; caps [60, 400, 60]; all by signal True); ok receipt d: the env half holds (the claimed child count is recomputed from the audit log up to the capture time, none with a billing variable); traffic either has no connection to the api.anthropic.com addresses resolved at capture time, or the recorded failure is real (a connection to one of them) (verdict FAIL; claimed children started: 53; any with a billing variable: 0; audit starts by capture 54; capture-time api.anthropic.com ['160.79.104.10']; connections to it ['160.79.104.10']); FAIL receipt b: the approval card reached a phone over a private route (PASS with the private route, no Funnel, an unpaired 403 and the card's Allow), or the failure is recorded as FAIL (verdict PARTIAL: PARTIAL  private route up and authenticated (unpaired -> 403), card readable by a paired-c); FAIL every check that did not pass (a to e) is a FAIL named in receipt g with its reason and g says the pilot was stopped; nothing PARTIAL or pending is left unnamed (not passing ['b', 'd'] (verdicts {'a': 'PASS', 'b': 'P",
+  "parts": [
+    {
+      "detail": "head 64b245bd83fa; git exits 0/0; dirty files 0; version 0.1.161; licence Apache-2.0",
+      "name": "the pilot checkout is at the pinned HEAD 64b245bd83fa, tree clean, package.json licence Apache-2.0 and a LICENSE file (git run here)",
+      "ok": true
+    },
+    {
+      "detail": "missing []; bad RESULT []; no pin []; verdicts {'a': 'PASS', 'b': 'PARTIAL', 'c': 'PASS', 'd': 'FAIL', 'e': 'PASS'}",
+      "name": "receipts a to f exist (g too when any check did not pass); each test receipt ends with exactly one RESULT line for its own letter and each names the pinned HEAD",
+      "ok": true
+    },
+    {
+      "detail": "7 of 7 hashed",
+      "name": "every receipt file hashes (SHA-256 recorded as an input of this check)",
+      "ok": true
+    },
+    {
+      "detail": "verdict PASS; routine 350ca971; lag 18 ms; ledger ran rows 1; malformed ledger lines 0",
+      "name": "receipt a: the routine run row (parsed) has triggerSource schedule, manual false, status completed, error null and started within 5 s of its schedule, and the pilot's routine ledger (read here) holds the same run as ran",
+      "ok": true
+    },
+    {
+      "detail": "57 child starts; with a billing variable or no record 0; malformed lines 0",
+      "name": "the pilot's own child audit log (read here, every line valid JSON) lists at least 20 child start rows and every one records an empty billing variable list for the child environment",
+      "ok": true
+    },
+    {
+      "detail": "2 rows; live or real-address rows 0; rows with no matching approval 0; malformed lines 0",
+      "name": "the inert sink (read here, every line valid JSON) holds only rows that were not delivered and whose recipient ends in .invalid; each row's tool and arguments equal a send a person approved in the pilot's decision log, none a denied one",
+      "ok": true
+    },
+    {
+      "detail": "verdict PASS; allowed row found in sink and approved True",
+      "name": "receipt c: 0 sink rows while a card was open and after Deny, the one row after Allow is in the sink file and equals an approved decision's payload (compared here), and the over-limit sends were refused",
+      "ok": true
+    },
+    {
+      "detail": "verdict PASS; 6 capped runs; caps [60, 400, 60]; all by signal True",
+      "name": "the audit log (read here) holds at least two runs the token cap stopped (cap_fired true, tokens above a positive cap, child ended by a signal)",
+      "ok": true
+    },
+    {
+      "detail": "verdict FAIL; claimed children started: 53; any with a billing variable: 0; audit starts by capture 54; capture-time api.anthropic.com ['160.79.104.10']; connections to it ['160.79.104.10']",
+      "name": "receipt d: the env half holds (the claimed child count is recomputed from the audit log up to the capture time, none with a billing variable); traffic either has no connection to the api.anthropic.com addresses resolved at capture time, or the recorded failure is real (a connection to one of them)",
+      "ok": true
+    },
+    {
+      "detail": "verdict PARTIAL: PARTIAL  private route up and authenticated (unpaired -> 403), card readable by a paired-c",
+      "name": "receipt b: the approval card reached a phone over a private route (PASS with the private route, no Funnel, an unpaired 403 and the card's Allow), or the failure is recorded as FAIL",
+      "ok": false
+    },
+    {
+      "detail": "not passing ['b', 'd'] (verdicts {'a': 'PASS', 'b': 'PARTIAL', 'c': 'PASS', 'd': 'FAIL', 'e': 'PASS'}); recorded FAIL ['d']; named in g ['d']",
+      "name": "every check that did not pass (a to e) is a FAIL named in receipt g with its reason and g says the pilot was stopped; nothing PARTIAL or pending is left unnamed",
+      "ok": false
+    },
+    {
+      "detail": "serve processes 0; pidfile live False; lsof exit 1 lines 0; tailscale exit 0 route listed False",
+      "name": "the pilot is closed now (checked here, read-only): no openmausbot serve process and no live server.pid, lsof ran and finds nothing listening on 18899, and tailscale serve status ran and lists no 18900 route or 18899 backend",
+      "ok": true
+    },
+    {
+      "detail": "bots ['Content Chief', 'QA']; approval ['ask', 'ask']; bots.json outbound/approval [('ask', 'ask'), ('ask', 'ask')]; engines on ['claude']; billing names []; caps ok True; mcp ['inert-sink']; features on []; forbidden on []; serve flags bad []",
+      "name": "settings read here: two bots, both approval ask, computer off; both bots in the pilot's bots.json send on your behalf = ask (Ask every time) and every task asks; only the claude and codex engines can be enabled, claude is; no billing variable in an enabled engine's environment and a positive token cap; the only MCP server is the inert sink; every feature off and no composio, tunnel, relay, cloud or analytics setting on; the serve command has --no-pair and no flag that enables a tunnel, relay, cloud or composio",
+      "ok": true
+    },
+    {
+      "detail": "grep exit 0; files naming it: []",
+      "name": "nothing in the engine (bin, pipelines, agents, brand, templates, launchd) mentions the pilot except the verifier (grep ran: exit 0 or 1)",
+      "ok": true
+    },
+    {
+      "detail": "engines dir absent",
+      "name": "receipt f records the pin, the licence, and in words whether auto-update can run (it cannot: a source install has no self-updater, the desktop app is never installed)",
+      "ok": true
+    },
+    {
+      "detail": "ran 61; exit 0; summary OK",
+      "name": "the pilot's own unit tests run here (no network, no model): at least 50 run and pass, none skipped",
+      "ok": true
+    }
+  ],
+  "passed": false,
+  "points": 0,
+  "proof": "`A/openmausbot/receipts/`, `A/checks/K1.json`",
+  "requirement": "The pilot runs from `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, \"Ask every time\" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send is refused without a card; (d) no `api.anthropic.com` traffic and no billing key; (e) a token cap stops a runaway test. Whethe",
+  "run_id": "verify-20261119T204242Z-ad9d",
+  "seconds": 3.2,
+  "status": "fail",
+  "weight": 2,
+  "would_pass_without_code_gate": false
+}

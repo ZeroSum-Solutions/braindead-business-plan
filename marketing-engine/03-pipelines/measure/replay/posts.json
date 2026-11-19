@@ -1,0 +1,417 @@
+{
+ "scripts": [
+  {
+   "key": "rs01",
+   "day": 1,
+   "pillar": "story",
+   "ending_type": "question",
+   "format": "short",
+   "length_s": 40,
+   "hook_type": "relatable",
+   "first_frame_type": "face",
+   "caption_style": "word-pop",
+   "blocks": [
+    "hook-title",
+    "word-caption",
+    "lower-third",
+    "end-question"
+   ]
+  },
+  {
+   "key": "rs02",
+   "day": 2,
+   "pillar": "build",
+   "ending_type": "stakes",
+   "format": "short",
+   "length_s": 40,
+   "hook_type": "number",
+   "first_frame_type": "proof-shot",
+   "caption_style": "word-pop",
+   "blocks": [
+    "hook-title",
+    "word-caption",
+    "counter",
+    "end-question"
+   ]
+  },
+  {
+   "key": "rs03",
+   "day": 3,
+   "pillar": "aeo",
+   "ending_type": "question",
+   "format": "short",
+   "length_s": 35,
+   "hook_type": "question",
+   "first_frame_type": "hook-card",
+   "caption_style": "line",
+   "blocks": [
+    "hook-title",
+    "word-caption",
+    "lower-third",
+    "end-question"
+   ]
+  },
+  {
+   "key": "rs04",
+   "day": 4,
+   "pillar": "decisions",
+   "ending_type": "stakes",
+   "format": "moment",
+   "length_s": 12,
+   "hook_type": "confession",
+   "first_frame_type": "face",
+   "caption_style": "word-pop",
+   "blocks": [
+    "hook-title",
+    "word-caption",
+    "end-question"
+   ]
+  },
+  {
+   "key": "rs05",
+   "day": 5,
+   "pillar": "build",
+   "ending_type": "stakes",
+   "format": "short",
+   "length_s": 40,
+   "hook_type": "reveal",
+   "first_frame_type": "proof-shot",
+   "caption_style": "word-pop",
+   "blocks": [
+    "hook-title",
+    "word-caption",
+    "screen-frame-zoom",
+    "end-question"
+   ]
+  },
+  {
+   "key": "rs06",
+   "day": 6,
+   "pillar": "aeo",
+   "ending_type": "stakes",
+   "format": "short",
+   "length_s": 35,
+   "hook_type": "contrarian",
+   "first_frame_type": "proof-shot",
+   "caption_style": "word-pop",
+   "blocks": [
+    "hook-title",
+    "word-caption",
+    "checklist-reveal",
+    "end-question"
+   ]
+  },
+  {
+   "key": "rs07",
+   "day": 7,
+   "pillar": "human",
+   "ending_type": "question",
+   "format": "short",
+   "length_s": 30,
+   "hook_type": "relatable",
+   "first_frame_type": "face",
+   "caption_style": "line",
+   "blocks": [
+    "hook-title",
+    "word-caption",
+    "lower-third",
+    "end-question"
+   ]
+  },
+  {
+   "key": "rs08",
+   "day": 8,
+   "pillar": "decisions",
+   "ending_type": "question",
+   "format": "recap",
+   "length_s": 90,
+   "hook_type": "stakes",
+   "first_frame_type": "face",
+   "caption_style": "line",
+   "blocks": [
+    "hook-title",
+    "word-caption",
+    "timeline",
+    "end-question"
+   ]
+  },
+  {
+   "key": "rs09",
+   "day": 9,
+   "pillar": "story",
+   "ending_type": "question",
+   "format": "short",
+   "length_s": 38,
+   "hook_type": "question",
+   "first_frame_type": "hook-card",
+   "caption_style": "line",
+   "blocks": [
+    "hook-title",
+    "word-caption",
+    "lower-third",
+    "end-question"
+   ]
+  },
+  {
+   "key": "rs10",
+   "day": 10,
+   "pillar": "build",
+   "ending_type": "question",
+   "format": "short",
+   "length_s": 42,
+   "hook_type": "past-vs-future",
+   "first_frame_type": "hook-card",
+   "caption_style": "line",
+   "blocks": [
+    "hook-title",
+    "word-caption",
+    "split-compare",
+    "end-question"
+   ]
+  }
+ ],
+ "posts": [
+  {
+   "key": "in01",
+   "script": "rs01",
+   "platform": "instagram",
+   "native_id": "rehearsal-ig-01",
+   "url": "rehearsal://instagram/rehearsal-ig-01",
+   "posted_at": "2026-10-24T16:00:00Z",
+   "timezone": "America/Los_Angeles",
+   "platform_note": "rehearsal post: never published"
+  },
+  {
+   "key": "in02",
+   "script": "rs02",
+   "platform": "instagram",
+   "native_id": "rehearsal-ig-02",
+   "url": "rehearsal://instagram/rehearsal-ig-02",
+   "posted_at": "2026-10-25T16:00:00Z",
+   "timezone": "America/Los_Angeles",
+   "platform_note": "rehearsal post: never published"
+  },
+  {
+   "key": "in03",
+   "script": "rs03",
+   "platform": "instagram",
+   "native_id": "rehearsal-ig-03",
+   "url": "rehearsal://instagram/rehearsal-ig-03",
+   "posted_at": "2026-10-26T16:00:00Z",
+   "timezone": "America/Los_Angeles",
+   "platform_note": "rehearsal post: never published"
+  },
+  {
+   "key": "in04",
+   "script": "rs04",
+   "platform": "instagram",
+   "native_id": "rehearsal-ig-04",
+   "url": "rehearsal://instagram/rehearsal-ig-04",
+   "posted_at": "2026-10-27T16:00:00Z",
+   "timezone": "America/Los_Angeles",
+   "platform_note": "rehearsal post: never published"
+  },
+  {
+   "key": "in05",
+   "script": "rs05",
+   "platform": "instagram",
+   "native_id": "rehearsal-ig-05",
+   "url": "rehearsal://instagram/rehearsal-ig-05",
+   "posted_at": "2026-10-28T16:00:00Z",
+   "timezone": "America/Los_Angeles",
+   "platform_note": "rehearsal post: never published"
+  },
+  {
+   "key": "in06",
+   "script": "rs06",
+   "platform": "instagram",
+   "native_id": "rehearsal-ig-06",
+   "url": "rehearsal://instagram/rehearsal-ig-06",
+   "posted_at": "2026-10-29T16:00:00Z",
+   "timezone": "America/Los_Angeles",
+   "platform_note": "rehearsal post: never published"
+  },
+  {
+   "key": "in07",
+   "script": "rs07",
+   "platform": "instagram",
+   "native_id": "rehearsal-ig-07",
+   "url": "rehearsal://instagram/rehearsal-ig-07",
+   "posted_at": "2026-10-30T16:00:00Z",
+   "timezone": "America/Los_Angeles",
+   "platform_note": "rehearsal post: never published"
+  },
+  {
+   "key": "in08",
+   "script": "rs08",
+   "platform": "instagram",
+   "native_id": "rehearsal-ig-08",
+   "url": "rehearsal://instagram/rehearsal-ig-08",
+   "posted_at": "2026-10-31T16:00:00Z",
+   "timezone": "America/Los_Angeles",
+   "platform_note": "rehearsal post: never published"
+  },
+  {
+   "key": "in09",
+   "script": "rs09",
+   "platform": "instagram",
+   "native_id": "rehearsal-ig-09",
+   "url": "rehearsal://instagram/rehearsal-ig-09",
+   "posted_at": "2026-11-01T16:00:00Z",
+   "timezone": "America/Los_Angeles",
+   "platform_note": "rehearsal post: never published"
+  },
+  {
+   "key": "in10",
+   "script": "rs10",
+   "platform": "instagram",
+   "native_id": "rehearsal-ig-10",
+   "url": "rehearsal://instagram/rehearsal-ig-10",
+   "posted_at": "2026-11-02T16:00:00Z",
+   "timezone": "America/Los_Angeles",
+   "platform_note": "rehearsal post: never published"
+  },
+  {
+   "key": "ti01",
+   "script": "rs01",
+   "platform": "tiktok",
+   "native_id": "rehearsal-tt-01",
+   "url": "rehearsal://tiktok/rehearsal-tt-01",
+   "posted_at": "2026-10-24T17:30:00Z",
+   "timezone": "America/Los_Angeles",
+   "platform_note": "rehearsal post: never published"
+  },
+  {
+   "key": "ti02",
+   "script": "rs02",
+   "platform": "tiktok",
+   "native_id": "rehearsal-tt-02",
+   "url": "rehearsal://tiktok/rehearsal-tt-02",
+   "posted_at": "2026-10-25T17:30:00Z",
+   "timezone": "America/Los_Angeles",
+   "platform_note": "rehearsal post: never published"
+  },
+  {
+   "key": "ti03",
+   "script": "rs03",
+   "platform": "tiktok",
+   "native_id": "rehearsal-tt-03",
+   "url": "rehearsal://tiktok/rehearsal-tt-03",
+   "posted_at": "2026-10-26T17:30:00Z",
+   "timezone": "America/Los_Angeles",
+   "platform_note": "rehearsal post: never published"
+  },
+  {
+   "key": "ti04",
+   "script": "rs04",
+   "platform": "tiktok",
+   "native_id": "rehearsal-tt-04",
+   "url": "rehearsal://tiktok/rehearsal-tt-04",
+   "posted_at": "2026-10-27T17:30:00Z",
+   "timezone": "America/Los_Angeles",
+   "platform_note": "rehearsal post: never published"
+  },
+  {
+   "key": "ti05",
+   "script": "rs05",
+   "platform": "tiktok",
+   "native_id": "rehearsal-tt-05",
+   "url": "rehearsal://tiktok/rehearsal-tt-05",
+   "posted_at": "2026-10-28T17:30:00Z",
+   "timezone": "America/Los_Angeles",
+   "platform_note": "rehearsal post: never published"
+  },
+  {
+   "key": "ti06",
+   "script": "rs06",
+   "platform": "tiktok",
+   "native_id": "rehearsal-tt-06",
+   "url": "rehearsal://tiktok/rehearsal-tt-06",
+   "posted_at": "2026-10-29T17:30:00Z",
+   "timezone": "America/Los_Angeles",
+   "platform_note": "rehearsal post: never published"
+  },
+  {
+   "key": "ti07",
+   "script": "rs07",
+   "platform": "tiktok",
+   "native_id": "rehearsal-tt-07",
+   "url": "rehearsal://tiktok/rehearsal-tt-07",
+   "posted_at": "2026-10-30T17:30:00Z",
+   "timezone": "America/Los_Angeles",
+   "platform_note": "rehearsal post: never published"
+  },
+  {
+   "key": "ti08",
+   "script": "rs08",
+   "platform": "tiktok",
+   "native_id": "rehearsal-tt-08",
+   "url": "rehearsal://tiktok/rehearsal-tt-08",
+   "posted_at": "2026-10-31T17:30:00Z",
+   "timezone": "America/Los_Angeles",
+   "platform_note": "rehearsal post: never published"
+  },
+  {
+   "key": "ti09",
+   "script": "rs09",
+   "platform": "tiktok",
+   "native_id": "rehearsal-tt-09",
+   "url": "rehearsal://tiktok/rehearsal-tt-09",
+   "posted_at": "2026-11-01T17:30:00Z",
+   "timezone": "America/Los_Angeles",
+   "platform_note": "rehearsal post: never published"
+  },
+  {
+   "key": "ti10",
+   "script": "rs10",
+   "platform": "tiktok",
+   "native_id": "rehearsal-tt-10",
+   "url": "rehearsal://tiktok/rehearsal-tt-10",
+   "posted_at": "2026-11-02T17:30:00Z",
+   "timezone": "America/Los_Angeles",
+   "platform_note": "rehearsal post: never published"
+  },
+  {
+   "key": "yo01",
+   "script": "rs01",
+   "platform": "youtube",
+   "native_id": "rehearsal-yt-01",
+   "url": "rehearsal://youtube/rehearsal-yt-01",
+   "posted_at": "2026-10-24T19:00:00Z",
+   "timezone": "America/Los_Angeles",
+   "platform_note": "rehearsal post: never published"
+  },
+  {
+   "key": "yo02",
+   "script": "rs02",
+   "platform": "youtube",
+   "native_id": "rehearsal-yt-02",
+   "url": "rehearsal://youtube/rehearsal-yt-02",
+   "posted_at": "2026-10-25T19:00:00Z",
+   "timezone": "America/Los_Angeles",
+   "platform_note": "rehearsal post: never published"
+  },
+  {
+   "key": "yo05",
+   "script": "rs05",
+   "platform": "youtube",
+   "native_id": "rehearsal-yt-05",
+   "url": "rehearsal://youtube/rehearsal-yt-05",
+   "posted_at": "2026-10-28T19:00:00Z",
+   "timezone": "America/Los_Angeles",
+   "platform_note": "rehearsal post: never published"
+  },
+  {
+   "key": "yo09",
+   "script": "rs09",
+   "platform": "youtube",
+   "native_id": "rehearsal-yt-09",
+   "url": "rehearsal://youtube/rehearsal-yt-09",
+   "posted_at": "2026-11-01T19:00:00Z",
+   "timezone": "America/Los_Angeles",
+   "platform_note": "rehearsal post: never published"
+  }
+ ],
+ "now": "2026-11-19T12:00:00Z",
+ "label": "internal_rehearsal"
+}

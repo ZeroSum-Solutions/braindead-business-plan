@@ -1,0 +1,225 @@
+{
+  "chunks": [
+    {
+      "first_s": 0.237,
+      "i": 0,
+      "in_s": 0.177,
+      "last_e": 1.212,
+      "late_by": 0.0,
+      "nominal_in": 0.177,
+      "out_e": 1.352,
+      "out_s": 1.212,
+      "text": "Nothing works yet."
+    },
+    {
+      "first_s": 1.412,
+      "i": 1,
+      "in_s": 1.352,
+      "last_e": 2.397,
+      "late_by": 0.0,
+      "nominal_in": 1.352,
+      "out_e": 2.537,
+      "out_s": 2.397,
+      "text": "We start anyway."
+    },
+    {
+      "first_s": 2.597,
+      "i": 2,
+      "in_s": 2.537,
+      "last_e": 3.387,
+      "late_by": 0.0,
+      "nominal_in": 2.537,
+      "out_e": 3.527,
+      "out_s": 3.387,
+      "text": "Three friends."
+    },
+    {
+      "first_s": 3.587,
+      "i": 3,
+      "in_s": 3.527,
+      "last_e": 4.42,
+      "late_by": 0.0,
+      "nominal_in": 3.527,
+      "out_e": 4.56,
+      "out_s": 4.42,
+      "text": "One company."
+    },
+    {
+      "first_s": 4.62,
+      "i": 4,
+      "in_s": 4.56,
+      "last_e": 5.737,
+      "late_by": 0.0,
+      "nominal_in": 4.56,
+      "out_e": 5.877,
+      "out_s": 5.737,
+      "text": "We do not have"
+    },
+    {
+      "first_s": 5.847,
+      "i": 5,
+      "in_s": 5.877,
+      "last_e": 6.425,
+      "late_by": 0.09,
+      "nominal_in": 5.787,
+      "out_e": 6.565,
+      "out_s": 6.425,
+      "text": "a name yet."
+    },
+    {
+      "first_s": 6.625,
+      "i": 6,
+      "in_s": 6.565,
+      "last_e": 7.413,
+      "late_by": 0.0,
+      "nominal_in": 6.565,
+      "out_e": 7.553,
+      "out_s": 7.413,
+      "text": "We are building it"
+    },
+    {
+      "first_s": 7.413,
+      "i": 7,
+      "in_s": 7.553,
+      "last_e": 8.607,
+      "late_by": 0.2,
+      "nominal_in": 7.353,
+      "out_e": 8.747,
+      "out_s": 8.607,
+      "text": "in public, one short"
+    },
+    {
+      "first_s": 8.747,
+      "i": 8,
+      "in_s": 8.747,
+      "last_e": 9.705,
+      "late_by": 0.06,
+      "nominal_in": 8.687,
+      "out_e": 9.845,
+      "out_s": 9.705,
+      "text": "video every day."
+    },
+    {
+      "first_s": 9.905,
+      "i": 9,
+      "in_s": 9.845,
+      "last_e": 10.693,
+      "late_by": 0.0,
+      "nominal_in": 9.845,
+      "out_e": 10.833,
+      "out_s": 10.693,
+      "text": "This screen is our"
+    },
+    {
+      "first_s": 10.733,
+      "i": 10,
+      "in_s": 10.833,
+      "last_e": 11.913,
+      "late_by": 0.16,
+      "nominal_in": 10.673,
+      "out_e": 12.053,
+      "out_s": 11.913,
+      "text": "engine checking itself."
+    },
+    {
+      "first_s": 12.113,
+      "i": 11,
+      "in_s": 12.053,
+      "last_e": 12.917,
+      "late_by": 0.0,
+      "nominal_in": 12.053,
+      "out_e": 13.057,
+      "out_s": 12.917,
+      "text": "Every line you see"
+    },
+    {
+      "first_s": 13.017,
+      "i": 12,
+      "in_s": 13.057,
+      "last_e": 13.917,
+      "late_by": 0.1,
+      "nominal_in": 12.957,
+      "out_e": 14.057,
+      "out_s": 13.917,
+      "text": "is real output from"
+    },
+    {
+      "first_s": 13.957,
+      "i": 13,
+      "in_s": 14.057,
+      "last_e": 14.72,
+      "late_by": 0.16,
+      "nominal_in": 13.897,
+      "out_e": 14.86,
+      "out_s": 14.72,
+      "text": "this machine."
+    },
+    {
+      "first_s": 14.92,
+      "i": 14,
+      "in_s": 14.86,
+      "last_e": 15.79,
+      "late_by": 0.0,
+      "nominal_in": 14.86,
+      "out_e": 15.93,
+      "out_s": 15.79,
+      "text": "Today the plan is"
+    },
+    {
+      "first_s": 15.79,
+      "i": 15,
+      "in_s": 15.93,
+      "last_e": 16.21,
+      "late_by": 0.2,
+      "nominal_in": 15.73,
+      "out_e": 16.35,
+      "out_s": 16.21,
+      "text": "simple."
+    },
+    {
+      "first_s": 16.41,
+      "i": 16,
+      "in_s": 16.35,
+      "last_e": 17.623,
+      "late_by": 0.0,
+      "nominal_in": 16.35,
+      "out_e": 17.763,
+      "out_s": 17.623,
+      "text": "Run every check, then"
+    },
+    {
+      "first_s": 17.75,
+      "i": 17,
+      "in_s": 17.763,
+      "last_e": 18.871,
+      "late_by": 0.073,
+      "nominal_in": 17.69,
+      "out_e": 19.011,
+      "out_s": 18.871,
+      "text": "fix whatever breaks."
+    },
+    {
+      "first_s": 19.071,
+      "i": 18,
+      "in_s": 19.011,
+      "last_e": 19.757,
+      "late_by": 0.0,
+      "nominal_in": 19.011,
+      "out_e": 19.897,
+      "out_s": 19.757,
+      "text": "What should we build"
+    },
+    {
+      "first_s": 19.897,
+      "i": 19,
+      "in_s": 19.897,
+      "last_e": 20.307,
+      "late_by": 0.06,
+      "nominal_in": 19.837,
+      "out_e": null,
+      "out_s": null,
+      "text": "next?"
+    }
+  ],
+  "schema": "caption-schedule-v1"
+}

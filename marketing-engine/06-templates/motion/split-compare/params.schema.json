@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "zs-motion-block/split-compare/params",
+  "title": "split-compare parameters",
+  "description": "Before and after as two stacked cards.",
+  "type": "object",
+  "properties": {
+    "top_label": {
+      "type": "string",
+      "title": "Top label",
+      "default": "Before",
+      "maxLength": 20
+    },
+    "top_text": {
+      "type": "string",
+      "title": "Top text",
+      "default": "A plan on paper",
+      "maxLength": 40
+    },
+    "bottom_label": {
+      "type": "string",
+      "title": "Bottom label",
+      "default": "After",
+      "maxLength": 20
+    },
+    "bottom_text": {
+      "type": "string",
+      "title": "Bottom text",
+      "default": "A thing that runs",
+      "maxLength": 40
+    }
+  },
+  "additionalProperties": false,
+  "x-block": "split-compare",
+  "x-duration_s": 4.0,
+  "x-canvas": "1080x1920@30"
+}

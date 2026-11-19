@@ -1,0 +1,854 @@
+{
+  "candidates": [
+    {
+      "text": "59 videos beat their channel's median",
+      "type": "number"
+    },
+    {
+      "text": "I saved 81 lines, copied none",
+      "type": "confession"
+    },
+    {
+      "text": "81 saved lines, none copied",
+      "type": "number"
+    },
+    {
+      "text": "22 description lines, studied, never copied",
+      "type": "number"
+    },
+    {
+      "text": "59 titles, studied but never copied",
+      "type": "number"
+    },
+    {
+      "text": "We found 59 outliers",
+      "type": "reveal"
+    },
+    {
+      "text": "What do 59 outliers share?",
+      "type": "question"
+    },
+    {
+      "text": "Can 81 lines teach a pattern?",
+      "type": "question"
+    },
+    {
+      "text": "I will not copy these 59",
+      "type": "stakes"
+    },
+    {
+      "text": "Copying is the easy mistake",
+      "type": "contrarian"
+    },
+    {
+      "text": "Study the shape, never the words",
+      "type": "contrarian"
+    },
+    {
+      "text": "I read 59 titles without copying",
+      "type": "confession"
+    },
+    {
+      "text": "Outliers beat their own channel's median",
+      "type": "reveal"
+    },
+    {
+      "text": "Beating your median is the filter",
+      "type": "reveal"
+    },
+    {
+      "text": "Our intel step found 59 outliers",
+      "type": "reveal"
+    },
+    {
+      "text": "The scan saved 81 lines",
+      "type": "reveal"
+    },
+    {
+      "text": "22 first description lines, saved",
+      "type": "number"
+    },
+    {
+      "text": "Why save lines I won't copy?",
+      "type": "question"
+    },
+    {
+      "text": "Copying teaches nothing; shapes do",
+      "type": "contrarian"
+    },
+    {
+      "text": "I scanned public channels for outliers",
+      "type": "reveal"
+    },
+    {
+      "text": "What lifted 59 videos above median?",
+      "type": "question"
+    },
+    {
+      "text": "My intel step never copies",
+      "type": "reveal"
+    },
+    {
+      "text": "Studying 59 winners, stealing nothing",
+      "type": "confession"
+    },
+    {
+      "text": "81 lines I only study",
+      "type": "number"
+    },
+    {
+      "text": "This isn't a swipe file",
+      "type": "contrarian"
+    },
+    {
+      "text": "Saving 81 lines, copying zero",
+      "type": "number"
+    },
+    {
+      "text": "Next, what do 81 lines share?",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "These are titles, not spoken openings",
+      "type": "reveal"
+    },
+    {
+      "text": "Honest limit: titles, not spoken openings",
+      "type": "confession"
+    },
+    {
+      "text": "I haven't checked the spoken openings",
+      "type": "confession"
+    },
+    {
+      "text": "59 outliers, zero copying",
+      "type": "number"
+    },
+    {
+      "text": "The first run found 59",
+      "type": "reveal"
+    },
+    {
+      "text": "First run: 81 lines saved",
+      "type": "number"
+    },
+    {
+      "text": "Would you copy these 59?",
+      "type": "stakes"
+    },
+    {
+      "text": "Each of 59 beat its median",
+      "type": "number"
+    },
+    {
+      "text": "A median is the bar",
+      "type": "reveal"
+    },
+    {
+      "text": "I keep shapes, not sentences",
+      "type": "contrarian"
+    },
+    {
+      "text": "Shapes to study, never to copy",
+      "type": "contrarian"
+    },
+    {
+      "text": "59 titles, shapes only, no words",
+      "type": "number"
+    },
+    {
+      "text": "What would 22 description lines reveal?",
+      "type": "question"
+    },
+    {
+      "text": "Why 22 description lines, not 59?",
+      "type": "question"
+    },
+    {
+      "text": "Our scan kept 81 lines",
+      "type": "reveal"
+    },
+    {
+      "text": "Public channels, 59 outliers, one rule",
+      "type": "reveal"
+    },
+    {
+      "text": "One rule: never copy the outlier",
+      "type": "stakes"
+    },
+    {
+      "text": "Copying an outlier kills the point",
+      "type": "stakes"
+    },
+    {
+      "text": "Why does one upload beat median?",
+      "type": "question"
+    },
+    {
+      "text": "Everyone wants to copy the winners",
+      "type": "relatable"
+    },
+    {
+      "text": "59 outliers and I copied none",
+      "type": "confession"
+    },
+    {
+      "text": "81 lines saved, not one borrowed",
+      "type": "number"
+    },
+    {
+      "text": "Zero copying starts with 59 outliers",
+      "type": "reveal"
+    }
+  ],
+  "day": 5,
+  "filter_dropped": [],
+  "filter_kept": 50,
+  "final": {
+    "chosen_by": "grok",
+    "jev_rank": 1,
+    "text": "What do 59 outliers share?",
+    "type": "question"
+  },
+  "finalists": [
+    {
+      "key": "h06",
+      "text": "What do 59 outliers share?",
+      "type": "question"
+    },
+    {
+      "key": "h17",
+      "text": "Why save lines I won't copy?",
+      "type": "question"
+    },
+    {
+      "key": "h26",
+      "text": "Next, what do 81 lines share?",
+      "type": "past-vs-future"
+    },
+    {
+      "key": "h07",
+      "text": "Can 81 lines teach a pattern?",
+      "type": "question"
+    },
+    {
+      "key": "h25",
+      "text": "Saving 81 lines, copying zero",
+      "type": "number"
+    }
+  ],
+  "gate_passed": 7,
+  "gates": [
+    {
+      "held_out": "Jev: promise",
+      "hype": 0.25,
+      "key": "h00",
+      "promise": 0.69,
+      "supported": 0.96,
+      "text": "59 videos beat their channel's median",
+      "two_viewer": 0.44,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.1,
+      "key": "h01",
+      "promise": 0.06,
+      "supported": 0.83,
+      "text": "I saved 81 lines, copied none",
+      "two_viewer": 0.42,
+      "type": "confession"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.05,
+      "key": "h02",
+      "promise": 0.04,
+      "supported": 0.86,
+      "text": "81 saved lines, none copied",
+      "two_viewer": 0.29,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.02,
+      "key": "h03",
+      "promise": 0.02,
+      "supported": 0.67,
+      "text": "22 description lines, studied, never copied",
+      "two_viewer": 0.14,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.09,
+      "key": "h04",
+      "promise": 0.05,
+      "supported": 0.47,
+      "text": "59 titles, studied but never copied",
+      "two_viewer": 0.34,
+      "type": "number"
+    },
+    {
+      "held_out": null,
+      "hype": 0.12,
+      "key": "h05",
+      "promise": 0.09,
+      "supported": 0.98,
+      "text": "We found 59 outliers",
+      "two_viewer": 0.52,
+      "type": "reveal"
+    },
+    {
+      "held_out": null,
+      "hype": 0.11,
+      "key": "h06",
+      "promise": 0.03,
+      "supported": 0.59,
+      "text": "What do 59 outliers share?",
+      "two_viewer": 0.67,
+      "type": "question"
+    },
+    {
+      "held_out": null,
+      "hype": 0.15,
+      "key": "h07",
+      "promise": 0.02,
+      "supported": 0.72,
+      "text": "Can 81 lines teach a pattern?",
+      "two_viewer": 0.53,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.07,
+      "key": "h08",
+      "promise": 0.01,
+      "supported": 0.6,
+      "text": "I will not copy these 59",
+      "two_viewer": 0.44,
+      "type": "stakes"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.07,
+      "key": "h09",
+      "promise": 0.01,
+      "supported": 0.12,
+      "text": "Copying is the easy mistake",
+      "two_viewer": 0.45,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.03,
+      "key": "h10",
+      "promise": 0.01,
+      "supported": 0.38,
+      "text": "Study the shape, never the words",
+      "two_viewer": 0.47,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.05,
+      "key": "h11",
+      "promise": 0.04,
+      "supported": 0.37,
+      "text": "I read 59 titles without copying",
+      "two_viewer": 0.4,
+      "type": "confession"
+    },
+    {
+      "held_out": "Jev: promise",
+      "hype": 0.4,
+      "key": "h12",
+      "promise": 0.64,
+      "supported": 0.91,
+      "text": "Outliers beat their own channel's median",
+      "two_viewer": 0.47,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.23,
+      "key": "h13",
+      "promise": 0.45,
+      "supported": 0.6,
+      "text": "Beating your median is the filter",
+      "two_viewer": 0.43,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.11,
+      "key": "h14",
+      "promise": 0.14,
+      "supported": 0.96,
+      "text": "Our intel step found 59 outliers",
+      "two_viewer": 0.25,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h15",
+      "promise": 0.02,
+      "supported": 0.95,
+      "text": "The scan saved 81 lines",
+      "two_viewer": 0.24,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h16",
+      "promise": 0.02,
+      "supported": 0.8,
+      "text": "22 first description lines, saved",
+      "two_viewer": 0.13,
+      "type": "number"
+    },
+    {
+      "held_out": null,
+      "hype": 0.06,
+      "key": "h17",
+      "promise": 0.01,
+      "supported": 0.58,
+      "text": "Why save lines I won't copy?",
+      "two_viewer": 0.59,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.04,
+      "key": "h18",
+      "promise": 0.01,
+      "supported": 0.05,
+      "text": "Copying teaches nothing; shapes do",
+      "two_viewer": 0.51,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.05,
+      "key": "h19",
+      "promise": 0.03,
+      "supported": 0.8,
+      "text": "I scanned public channels for outliers",
+      "two_viewer": 0.49,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.16,
+      "key": "h20",
+      "promise": 0.39,
+      "supported": 0.37,
+      "text": "What lifted 59 videos above median?",
+      "two_viewer": 0.69,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.04,
+      "key": "h21",
+      "promise": 0.02,
+      "supported": 0.44,
+      "text": "My intel step never copies",
+      "two_viewer": 0.25,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.2,
+      "key": "h22",
+      "promise": 0.35,
+      "supported": 0.26,
+      "text": "Studying 59 winners, stealing nothing",
+      "two_viewer": 0.53,
+      "type": "confession"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.03,
+      "key": "h23",
+      "promise": 0.01,
+      "supported": 0.52,
+      "text": "81 lines I only study",
+      "two_viewer": 0.33,
+      "type": "number"
+    },
+    {
+      "held_out": null,
+      "hype": 0.03,
+      "key": "h24",
+      "promise": 0.01,
+      "supported": 0.54,
+      "text": "This isn't a swipe file",
+      "two_viewer": 0.55,
+      "type": "contrarian"
+    },
+    {
+      "held_out": null,
+      "hype": 0.04,
+      "key": "h25",
+      "promise": 0.03,
+      "supported": 0.84,
+      "text": "Saving 81 lines, copying zero",
+      "two_viewer": 0.5,
+      "type": "number"
+    },
+    {
+      "held_out": null,
+      "hype": 0.03,
+      "key": "h26",
+      "promise": 0.01,
+      "supported": 0.61,
+      "text": "Next, what do 81 lines share?",
+      "two_viewer": 0.56,
+      "type": "past-vs-future"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h27",
+      "promise": 0.03,
+      "supported": 0.91,
+      "text": "These are titles, not spoken openings",
+      "two_viewer": 0.34,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.03,
+      "key": "h28",
+      "promise": 0.02,
+      "supported": 0.67,
+      "text": "Honest limit: titles, not spoken openings",
+      "two_viewer": 0.35,
+      "type": "confession"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.11,
+      "key": "h29",
+      "promise": 0.01,
+      "supported": 0.81,
+      "text": "I haven't checked the spoken openings",
+      "two_viewer": 0.18,
+      "type": "confession"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.14,
+      "key": "h30",
+      "promise": 0.09,
+      "supported": 0.78,
+      "text": "59 outliers, zero copying",
+      "two_viewer": 0.08,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.11,
+      "key": "h31",
+      "promise": 0.12,
+      "supported": 0.95,
+      "text": "The first run found 59",
+      "two_viewer": 0.13,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.13,
+      "key": "h32",
+      "promise": 0.12,
+      "supported": 0.91,
+      "text": "First run: 81 lines saved",
+      "two_viewer": 0.11,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.06,
+      "key": "h33",
+      "promise": 0.03,
+      "supported": 0.42,
+      "text": "Would you copy these 59?",
+      "two_viewer": 0.22,
+      "type": "stakes"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.08,
+      "key": "h34",
+      "promise": 0.28,
+      "supported": 0.92,
+      "text": "Each of 59 beat its median",
+      "two_viewer": 0.13,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.02,
+      "key": "h35",
+      "promise": 0.06,
+      "supported": 0.38,
+      "text": "A median is the bar",
+      "two_viewer": 0.15,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.03,
+      "key": "h36",
+      "promise": 0.01,
+      "supported": 0.49,
+      "text": "I keep shapes, not sentences",
+      "two_viewer": 0.17,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.05,
+      "key": "h37",
+      "promise": 0.01,
+      "supported": 0.74,
+      "text": "Shapes to study, never to copy",
+      "two_viewer": 0.18,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.07,
+      "key": "h38",
+      "promise": 0.04,
+      "supported": 0.19,
+      "text": "59 titles, shapes only, no words",
+      "two_viewer": 0.13,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.04,
+      "key": "h39",
+      "promise": 0.04,
+      "supported": 0.53,
+      "text": "What would 22 description lines reveal?",
+      "two_viewer": 0.14,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.04,
+      "key": "h40",
+      "promise": 0.04,
+      "supported": 0.7,
+      "text": "Why 22 description lines, not 59?",
+      "two_viewer": 0.13,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.03,
+      "key": "h41",
+      "promise": 0.05,
+      "supported": 0.89,
+      "text": "Our scan kept 81 lines",
+      "two_viewer": 0.1,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.05,
+      "key": "h42",
+      "promise": 0.07,
+      "supported": 0.45,
+      "text": "Public channels, 59 outliers, one rule",
+      "two_viewer": 0.1,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.09,
+      "key": "h43",
+      "promise": 0.03,
+      "supported": 0.68,
+      "text": "One rule: never copy the outlier",
+      "two_viewer": 0.32,
+      "type": "stakes"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.15,
+      "key": "h44",
+      "promise": 0.07,
+      "supported": 0.13,
+      "text": "Copying an outlier kills the point",
+      "two_viewer": 0.32,
+      "type": "stakes"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.05,
+      "key": "h45",
+      "promise": 0.18,
+      "supported": 0.2,
+      "text": "Why does one upload beat median?",
+      "two_viewer": 0.34,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.08,
+      "key": "h46",
+      "promise": 0.08,
+      "supported": 0.01,
+      "text": "Everyone wants to copy the winners",
+      "two_viewer": 0.33,
+      "type": "relatable"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.16,
+      "key": "h47",
+      "promise": 0.07,
+      "supported": 0.69,
+      "text": "59 outliers and I copied none",
+      "two_viewer": 0.19,
+      "type": "confession"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.19,
+      "key": "h48",
+      "promise": 0.08,
+      "supported": 0.72,
+      "text": "81 lines saved, not one borrowed",
+      "two_viewer": 0.16,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.15,
+      "key": "h49",
+      "promise": 0.07,
+      "supported": 0.67,
+      "text": "Zero copying starts with 59 outliers",
+      "two_viewer": 0.1,
+      "type": "reveal"
+    }
+  ],
+  "generated": 50,
+  "generator": {
+    "lane": "sonnet",
+    "model": "claude-sonnet-5-5",
+    "why": "DeepSeek not used: DeepSeek needs a person's SPEND approval of $0.4 for script:hook-variants:2026-W48 (this spend is above the no-approval limit; approved_ref is required; this re"
+  },
+  "hook_row": "hok_7ec702b4deeb4969b4fa",
+  "idea": {
+    "angle": "Our intel step found 59 outlier videos that beat their channel's median and saved 81 lines as shapes to study, never copy.",
+    "pillar": "build",
+    "title": "59 Outliers, Zero Copying"
+  },
+  "pair_rank": [
+    {
+      "answered": 12,
+      "key": "h06",
+      "pairs": 12,
+      "score": 8.86,
+      "text": "What do 59 outliers share?"
+    },
+    {
+      "answered": 12,
+      "key": "h17",
+      "pairs": 12,
+      "score": 6.91,
+      "text": "Why save lines I won't copy?"
+    },
+    {
+      "answered": 12,
+      "key": "h26",
+      "pairs": 12,
+      "score": 6.67,
+      "text": "Next, what do 81 lines share?"
+    },
+    {
+      "answered": 12,
+      "key": "h07",
+      "pairs": 12,
+      "score": 5.52,
+      "text": "Can 81 lines teach a pattern?"
+    },
+    {
+      "answered": 12,
+      "key": "h25",
+      "pairs": 12,
+      "score": 5.3,
+      "text": "Saving 81 lines, copying zero"
+    },
+    {
+      "answered": 12,
+      "key": "h05",
+      "pairs": 12,
+      "score": 5.2,
+      "text": "We found 59 outliers"
+    },
+    {
+      "answered": 12,
+      "key": "h24",
+      "pairs": 12,
+      "score": 3.54,
+      "text": "This isn't a swipe file"
+    }
+  ],
+  "retrieved": [
+    {
+      "hook_id": "hok_4a0595f8d168eac93b53",
+      "hook_type": "reveal",
+      "similarity": 0.3926,
+      "source_url": "https://www.youtube.com/shorts/RwbnBj7SsfU",
+      "text": "I just built an AI Video Researcher Agent with Microsoft Copilot Studio #shorts"
+    },
+    {
+      "hook_id": "hok_0774275ce160dabb93e6",
+      "hook_type": "reveal",
+      "similarity": 0.3892,
+      "source_url": "https://www.youtube.com/shorts/3Lv9YMOAyEY",
+      "text": "We've officially crossed the Uncanny Valley #shorts"
+    },
+    {
+      "hook_id": "hok_ed81a6232d1cae771832",
+      "hook_type": "reveal",
+      "similarity": 0.3503,
+      "source_url": "https://www.youtube.com/watch?v=B7b_2LaWOzs",
+      "text": "I built this app on the side for fun. It just hit $100K"
+    },
+    {
+      "hook_id": "hok_1f402d0e0202164d8cc0",
+      "hook_type": "reveal",
+      "similarity": 0.3481,
+      "source_url": "https://www.youtube.com/watch?v=HiK0ztFJsm4",
+      "text": "How to Get Rich as a Startup Founder (and How Not To)"
+    },
+    {
+      "hook_id": "hok_4ad102adcb9468cbbf5e",
+      "hook_type": "number",
+      "similarity": 0.3384,
+      "source_url": "https://www.youtube.com/shorts/YTEwtezeKik",
+      "text": "The million-dollar business hiding your private photos"
+    }
+  ],
+  "scroll_check": {
+    "pick": 0,
+    "reason": "I'd stop for line 1 because a specific count with an open question beats a vague paradox, a 'Next' recap, a yes/no I can shrug off, and a slogan that already spent the point, and the count still sounds earned so I trust them.",
+    "scores": [
+      4.0,
+      3.0,
+      1.0,
+      2.0,
+      3.0
+    ]
+  }
+}

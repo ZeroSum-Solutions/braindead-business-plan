@@ -1,0 +1,1 @@
+A spoken script for a 30 to 45 second phone video. Three founders of a new company are filming everything on the way to launch. Day 1: who they are and how they picked the company name from fifteen candidates in one day. The audience is a stranger scrolling a feed. The video must open on its hook, stand alone, and end by saying friends and family get it on January 14.

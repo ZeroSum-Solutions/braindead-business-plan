@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "zs-motion-block/counter/params",
+  "title": "counter parameters",
+  "description": "One number that proves the work (checks run, tickets closed). Currency and percent labels are blocked until price_approved is true.",
+  "type": "object",
+  "properties": {
+    "value": {
+      "type": "number",
+      "title": "Final count (a real number from a log or the repo)",
+      "default": 41,
+      "minimum": 0,
+      "maximum": 99999,
+      "multipleOf": 1
+    },
+    "label": {
+      "type": "string",
+      "title": "What was counted (no currency, no percentages, no results)",
+      "default": "checks run",
+      "maxLength": 32
+    },
+    "from": {
+      "type": "number",
+      "title": "Start value",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 99999,
+      "multipleOf": 1
+    }
+  },
+  "additionalProperties": false,
+  "x-block": "counter",
+  "x-duration_s": 3.0,
+  "x-canvas": "1080x1920@30"
+}

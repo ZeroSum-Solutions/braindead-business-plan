@@ -1,0 +1,539 @@
+{
+  "crm-booking-inside-tools-you-already-use": {
+    "fingerprints": {
+      "C1": "8e564c09d8080da6c0968a7f",
+      "C10": "14e0c25daab38b795be2ca93",
+      "C11": "f542a33d225902fb48b1747f",
+      "C12": "0793cbc5bc2c30858330e116",
+      "C13": "eed74dfac84627567f68756c",
+      "C14": "861797fd20d73bcd48bccab4",
+      "C15": "5e76e8561aa1112d0b01213f",
+      "C16": "b5b5762df0d7c0cce8de88ff",
+      "C17": "4908517e02cd94918d4c69e0",
+      "C18": "fc0bf90565114b9effd8ca45",
+      "C19": "c15877c859c998d523c1fe5e",
+      "C2": "b713df1155854639d6fc37bf",
+      "C20": "e40a075e81635ea36dd7c606",
+      "C21": "ec9630cf30386652bc959492",
+      "C22": "a2d4b363cba5d01b3a8f6f71",
+      "C23": "3ef3b8d9ba4bed5930fb6d59",
+      "C24": "ee02d889b56570d63d1c7a91",
+      "C25": "9ad1d7d0daab69d99e47f6f3",
+      "C26": "79648a45a93c3ab17baf8118",
+      "C27": "04e28a781a523acfb9f20e8c",
+      "C28": "4f66f35262b9065fa456d5f5",
+      "C29": "410dd50dc21358d0f3bd7735",
+      "C3": "0e7dc8556c279c5ee0544072",
+      "C30": "bdb686fdaf8048949a867297",
+      "C31": "abd3d74eaadd7a596724d934",
+      "C32": "aee747c2fc0f3d0cdca862cf",
+      "C4": "4076a4d19ba0dc6c76983d38",
+      "C5": "adeff0090d1199fcd06981e8",
+      "C6": "4a4d765f010a625014222919",
+      "C7": "563acc0c52324c9152816f19",
+      "C8": "5121ccfcce322240349c2631",
+      "C9": "2c883294e2f932d0e6a5a045"
+    },
+    "model": "gpt-6.1-sol",
+    "ok": true,
+    "run_id": "aeo-20261119T130916Z-721213",
+    "verdicts": {
+      "C1": {
+        "id": "C1",
+        "reason": "E1 states the location, workflow focus and existing-software approach; E2 establishes both names.",
+        "verdict": "supported"
+      },
+      "C10": {
+        "id": "C10",
+        "reason": "E11 states the four-week aim, preserving its qualification as an aim.",
+        "verdict": "supported"
+      },
+      "C11": {
+        "id": "C11",
+        "reason": "E12 states both the access dependency and dates being set in the quote.",
+        "verdict": "supported"
+      },
+      "C12": {
+        "id": "C12",
+        "reason": "E13 explicitly answers that changing software is unnecessary.",
+        "verdict": "supported"
+      },
+      "C13": {
+        "id": "C13",
+        "reason": "E14 states the same existing-tools approach.",
+        "verdict": "supported"
+      },
+      "C14": {
+        "id": "C14",
+        "reason": "E15 states the same access condition and check before building.",
+        "verdict": "supported"
+      },
+      "C15": {
+        "id": "C15",
+        "reason": "E16 explicitly establishes read-only access first and write access only for an approved build.",
+        "verdict": "supported"
+      },
+      "C16": {
+        "id": "C16",
+        "reason": "E17 contains the statement attributed to Zero Sum.",
+        "verdict": "supported"
+      },
+      "C17": {
+        "id": "C17",
+        "reason": "E18 establishes a free 30-minute starting call; E19 names Devin.",
+        "verdict": "supported"
+      },
+      "C18": {
+        "id": "C18",
+        "reason": "E20 explicitly states that no purchase is required.",
+        "verdict": "supported"
+      },
+      "C19": {
+        "id": "C19",
+        "reason": "E21 and E22 together state both possible outcomes.",
+        "verdict": "supported"
+      },
+      "C2": {
+        "id": "C2",
+        "reason": "E3 lists all three starting elements; E4 identifies small agencies as the audience.",
+        "verdict": "supported"
+      },
+      "C20": {
+        "id": "C20",
+        "reason": "E23 establishes the paid first step, five hours, own systems, live sample, written decision and fixed quote.",
+        "verdict": "supported"
+      },
+      "C21": {
+        "id": "C21",
+        "reason": "E24 states the same approval requirement before each step.",
+        "verdict": "supported"
+      },
+      "C22": {
+        "id": "C22",
+        "reason": "E25 states that the client and Devin agree required tests before building.",
+        "verdict": "supported"
+      },
+      "C23": {
+        "id": "C23",
+        "reason": "E26 states the same agent involvement, Devin review and client approval.",
+        "verdict": "supported"
+      },
+      "C24": {
+        "id": "C24",
+        "reason": "E2 explicitly supplies Zero Sum Solutions as name and Zero Sum as alternateName.",
+        "verdict": "supported"
+      },
+      "C25": {
+        "id": "C25",
+        "reason": "E1 states every fact included in the schema description.",
+        "verdict": "supported"
+      },
+      "C26": {
+        "id": "C26",
+        "reason": "E27 explicitly supplies Los Angeles as addressLocality and CA as addressRegion.",
+        "verdict": "supported"
+      },
+      "C27": {
+        "id": "C27",
+        "reason": "E28 explicitly names Devin Wiggins in the founder field.",
+        "verdict": "supported"
+      },
+      "C28": {
+        "id": "C28",
+        "reason": "E29 explicitly states in-person coverage across Southern California and remote coverage everywhere else.",
+        "verdict": "supported"
+      },
+      "C29": {
+        "id": "C29",
+        "reason": "E30 explicitly names United States in the areaServed field.",
+        "verdict": "supported"
+      },
+      "C3": {
+        "id": "C3",
+        "reason": "E5 explicitly names the existing CRM, email, calendar and website forms.",
+        "verdict": "supported"
+      },
+      "C30": {
+        "id": "C30",
+        "reason": "E31 describes the website audit and its ordered recommendations.",
+        "verdict": "supported"
+      },
+      "C31": {
+        "id": "C31",
+        "reason": "E32–E33 confirm the URL, HTTP 200 and PNG content type. A person must confirm the image is the studio's logo.",
+        "verdict": "supported"
+      },
+      "C32": {
+        "id": "C32",
+        "reason": "E34–E35 support the GitHub URL and website listing. A person must confirm organizational identity before using sameAs.",
+        "verdict": "supported"
+      },
+      "C4": {
+        "id": "C4",
+        "reason": "E6 lists all four named business groups.",
+        "verdict": "supported"
+      },
+      "C5": {
+        "id": "C5",
+        "reason": "E7 explicitly identifies Devin Wiggins and his accountability from first call through handover.",
+        "verdict": "supported"
+      },
+      "C6": {
+        "id": "C6",
+        "reason": "E3 lists three starting elements, and E4 establishes the small-agency context.",
+        "verdict": "supported"
+      },
+      "C7": {
+        "id": "C7",
+        "reason": "E8 states the same enquiry sources, shared record and ownership.",
+        "verdict": "supported"
+      },
+      "C8": {
+        "id": "C8",
+        "reason": "E9 describes discovery-call booking that writes the call to the same record.",
+        "verdict": "supported"
+      },
+      "C9": {
+        "id": "C9",
+        "reason": "E10 explicitly states the next step, date and reminder to the owner.",
+        "verdict": "supported"
+      }
+    }
+  },
+  "fix-costliest-workflow-with-software-you-pay-for": {
+    "fingerprints": {
+      "C1": "c4ad37edc2d1b48c3bf607e6",
+      "C10": "956453ef4cabc7ae60fdad2b",
+      "C11": "392b15c004441bb1c6b7cb7c",
+      "C12": "583196c525c2237a3d4f160e",
+      "C13": "8656cf6f3ec5c3e42cfbdf13",
+      "C14": "35532b87c3cfe6a88e78fc4a",
+      "C15": "4b478a08925b6709ba08ee66",
+      "C16": "14b66ae8e46d11ca976ac5d4",
+      "C17": "7eb3df806171be247e70b7d1",
+      "C18": "66fd170a55ab6d96d412ed0a",
+      "C19": "25429dd73d04d189c62884d0",
+      "C2": "f3f47832a72bf604a06b1cd5",
+      "C20": "c60515813c45828833125c21",
+      "C21": "b18eb72ee35dbc14c9652d0c",
+      "C22": "31851b444ca051aa8f97e370",
+      "C23": "8ce5d9335ff8a5c57932085c",
+      "C24": "151b7e4e0d30e363b47cae1f",
+      "C25": "ebae1cb3475eb7ea09f7ebb6",
+      "C26": "3649340c30b3726caf6dec91",
+      "C27": "a37559ea64f0b6e25ce834ba",
+      "C3": "9d5c19d246417cc54e816d23",
+      "C4": "a8347649e1f143b53d48c2d7",
+      "C5": "65bd749f96a7be529d5844a3",
+      "C6": "d73c6bcd2e78d1444c93d032",
+      "C7": "bc33ddeb40b5d880cb275344",
+      "C8": "a14ba4a9866dfba0e077f399",
+      "C9": "078166cb182a46de07231f1d"
+    },
+    "model": "gpt-6.1-sol",
+    "ok": true,
+    "run_id": "aeo-20261119T130916Z-2b358e",
+    "verdicts": {
+      "C1": {
+        "id": "C1",
+        "reason": "E1 states the workflow focus, use of existing tools, and no replacement.",
+        "verdict": "supported"
+      },
+      "C10": {
+        "id": "C10",
+        "reason": "E11 states exactly the proposition attributed to Zero Sum.",
+        "verdict": "supported"
+      },
+      "C11": {
+        "id": "C11",
+        "reason": "E12 explicitly places access checking before any promise.",
+        "verdict": "supported"
+      },
+      "C12": {
+        "id": "C12",
+        "reason": "E13 specifies five hours, read-only work, the customer's systems, and a live sample.",
+        "verdict": "supported"
+      },
+      "C13": {
+        "id": "C13",
+        "reason": "E14 explicitly promises a written go or no-go and a fixed quote.",
+        "verdict": "supported"
+      },
+      "C14": {
+        "id": "C14",
+        "reason": "E15 states the access-blocking condition, work stoppage, and written explanation.",
+        "verdict": "supported"
+      },
+      "C15": {
+        "id": "C15",
+        "reason": "E16 states that inspection precedes changes and write access requires an approved build.",
+        "verdict": "supported"
+      },
+      "C16": {
+        "id": "C16",
+        "reason": "E17 states both conditions that make Zero Sum an unsuitable fit.",
+        "verdict": "supported"
+      },
+      "C17": {
+        "id": "C17",
+        "reason": "E18 states the claim verbatim, including discovering access restrictions before any build starts.",
+        "verdict": "supported"
+      },
+      "C18": {
+        "id": "C18",
+        "reason": "E19 rejects industry restrictions and explains that work starts from workflows and their software.",
+        "verdict": "supported"
+      },
+      "C19": {
+        "id": "C19",
+        "reason": "E3 explicitly supplies both the name and alternateName.",
+        "verdict": "supported"
+      },
+      "C2": {
+        "id": "C2",
+        "reason": "E2 gives the studio type and location; E3 establishes Zero Sum Solutions and Zero Sum as names.",
+        "verdict": "supported"
+      },
+      "C20": {
+        "id": "C20",
+        "reason": "E2 supplies every element of the description, including location, workflow priority, and existing software.",
+        "verdict": "supported"
+      },
+      "C21": {
+        "id": "C21",
+        "reason": "E20 explicitly lists Los Angeles as addressLocality and CA as addressRegion.",
+        "verdict": "supported"
+      },
+      "C22": {
+        "id": "C22",
+        "reason": "E21 explicitly names Devin Wiggins in the founder field; E22 corroborates his connection to Zero Sum.",
+        "verdict": "supported"
+      },
+      "C23": {
+        "id": "C23",
+        "reason": "E23 states both the Southern California in-person coverage and remote coverage everywhere else.",
+        "verdict": "supported"
+      },
+      "C24": {
+        "id": "C24",
+        "reason": "E24 explicitly names the United States in areaServed.",
+        "verdict": "supported"
+      },
+      "C25": {
+        "id": "C25",
+        "reason": "E25 describes a website audit identifying obstacles and the order to fix them.",
+        "verdict": "supported"
+      },
+      "C26": {
+        "id": "C26",
+        "reason": "E26 and E27 establish the URL, HTTP status, and content type. A person must confirm the image is the studio's logo.",
+        "verdict": "supported"
+      },
+      "C27": {
+        "id": "C27",
+        "reason": "E28 and E29 establish the GitHub page and listed website. A person must confirm organizational identity before using sameAs.",
+        "verdict": "supported"
+      },
+      "C3": {
+        "id": "C3",
+        "reason": "E4 explicitly states all three access, testing, and milestone approval conditions.",
+        "verdict": "supported"
+      },
+      "C4": {
+        "id": "C4",
+        "reason": "E5 lists every tool category named in the claim.",
+        "verdict": "supported"
+      },
+      "C5": {
+        "id": "C5",
+        "reason": "E6 states that the work falls in gaps between good software.",
+        "verdict": "supported"
+      },
+      "C6": {
+        "id": "C6",
+        "reason": "E7 explicitly describes scenes in an owner's words.",
+        "verdict": "supported"
+      },
+      "C7": {
+        "id": "C7",
+        "reason": "E8 states the Friday afternoon arrival and Tuesday response.",
+        "verdict": "supported"
+      },
+      "C8": {
+        "id": "C8",
+        "reason": "E9 describes bookings and invoices in separate apps with duplicate manual entry.",
+        "verdict": "supported"
+      },
+      "C9": {
+        "id": "C9",
+        "reason": "E10 states the claim verbatim.",
+        "verdict": "supported"
+      }
+    }
+  },
+  "jeweler-bridal-custom-enquiry-follow-up": {
+    "fingerprints": {
+      "C1": "ba54676b44b30c5e76e3206b",
+      "C10": "5cc57b50f9927d28e3327028",
+      "C11": "48bdf93203740d1d5fdda8bf",
+      "C12": "92752077cdfdef61b591800e",
+      "C13": "5bf56d32a4251a7457be8396",
+      "C14": "e2657d729666955ffa5d51be",
+      "C15": "db55748354ad15ffe59a93df",
+      "C16": "073c0d892d5c967ceccc7a7b",
+      "C17": "f6355c480c1ebbbdfcdd4e43",
+      "C18": "ee02d889b56570d63d1c7a91",
+      "C19": "738f84f7b7a4213ff7121797",
+      "C2": "e49f2e2ae8e36c32b2e12378",
+      "C20": "bfd6f4e6e51d62dbb08d03fb",
+      "C21": "e4fb8696106e95625f5017f2",
+      "C22": "04d70dc399cdea7cc5d50b84",
+      "C23": "0ac3c6e0fcd98fbc329ae336",
+      "C24": "f8da5b06fdc13fcd5c1c851e",
+      "C25": "2b2ffb773bc9b5a3318850e5",
+      "C26": "a90c1b32871ff0c5db2f8021",
+      "C3": "285263a9cfb2082bfe8d39c9",
+      "C4": "977d49650076e75b43e2cd4c",
+      "C5": "7bdd7c471ca365ea78725f6f",
+      "C6": "0c044d67d579cca1b8e1ddbc",
+      "C7": "2a81489176fd7d2172bf85bc",
+      "C8": "616d14c0f1d209f8a29e72f0",
+      "C9": "3fefdc9bf46c383500f5fddd"
+    },
+    "model": "gpt-6.1-sol",
+    "ok": true,
+    "run_id": "aeo-20261119T130916Z-d63d28",
+    "verdicts": {
+      "C1": {
+        "id": "C1",
+        "reason": "E1 states the service exactly; E2 confirms Zero Sum Solutions and Zero Sum are alternate names.",
+        "verdict": "supported"
+      },
+      "C10": {
+        "id": "C10",
+        "reason": "E11 describes the same sequence and reason for absent follow-up.",
+        "verdict": "supported"
+      },
+      "C11": {
+        "id": "C11",
+        "reason": "E12 explicitly includes a consult booking page, confirmation and reminder before the visit.",
+        "verdict": "supported"
+      },
+      "C12": {
+        "id": "C12",
+        "reason": "E13 states the same dependency on one person's phone and availability.",
+        "verdict": "supported"
+      },
+      "C13": {
+        "id": "C13",
+        "reason": "E6 lists three starting components, including a consult booking page.",
+        "verdict": "supported"
+      },
+      "C14": {
+        "id": "C14",
+        "reason": "E14 specifies the existing paid tools and every listed category.",
+        "verdict": "supported"
+      },
+      "C15": {
+        "id": "C15",
+        "reason": "E15 states the same access sequence and approval condition.",
+        "verdict": "supported"
+      },
+      "C16": {
+        "id": "C16",
+        "reason": "E16 directly supports the statement attributed to Zero Sum.",
+        "verdict": "supported"
+      },
+      "C17": {
+        "id": "C17",
+        "reason": "E17 states the draft and team-approval condition verbatim.",
+        "verdict": "supported"
+      },
+      "C18": {
+        "id": "C18",
+        "reason": "E2 explicitly supplies the name and alternateName values.",
+        "verdict": "supported"
+      },
+      "C19": {
+        "id": "C19",
+        "reason": "E18 states the studio type, location, workflow priority, business scope and existing-software condition.",
+        "verdict": "supported"
+      },
+      "C2": {
+        "id": "C2",
+        "reason": "E3 states the claim verbatim, including the user-set date.",
+        "verdict": "supported"
+      },
+      "C20": {
+        "id": "C20",
+        "reason": "E19 explicitly lists Los Angeles as addressLocality and CA as addressRegion.",
+        "verdict": "supported"
+      },
+      "C21": {
+        "id": "C21",
+        "reason": "E20 explicitly names Devin Wiggins in the founder field; E21 corroborates his association with Zero Sum.",
+        "verdict": "supported"
+      },
+      "C22": {
+        "id": "C22",
+        "reason": "E22 states both the Southern California in-person coverage and remote coverage everywhere else.",
+        "verdict": "supported"
+      },
+      "C23": {
+        "id": "C23",
+        "reason": "E23 explicitly names United States in the areaServed field.",
+        "verdict": "supported"
+      },
+      "C24": {
+        "id": "C24",
+        "reason": "E24 describes the website audit and its ordered recommendations exactly.",
+        "verdict": "supported"
+      },
+      "C25": {
+        "id": "C25",
+        "reason": "E25 and E26 support the URL, HTTP status and content type. A person must confirm the image is the studio's logo.",
+        "verdict": "supported"
+      },
+      "C26": {
+        "id": "C26",
+        "reason": "E27 and E28 support the GitHub URL and website listing. A person must confirm the organization represents the same studio.",
+        "verdict": "supported"
+      },
+      "C3": {
+        "id": "C3",
+        "reason": "E4 states the approval promise verbatim.",
+        "verdict": "supported"
+      },
+      "C4": {
+        "id": "C4",
+        "reason": "E5 states the channels, shared destination and response tracking verbatim.",
+        "verdict": "supported"
+      },
+      "C5": {
+        "id": "C5",
+        "reason": "E6 lists the same three starting components.",
+        "verdict": "supported"
+      },
+      "C6": {
+        "id": "C6",
+        "reason": "E7 states the claim verbatim.",
+        "verdict": "supported"
+      },
+      "C7": {
+        "id": "C7",
+        "reason": "E8 states the same three enquiry channels verbatim.",
+        "verdict": "supported"
+      },
+      "C8": {
+        "id": "C8",
+        "reason": "E9 states the claim verbatim.",
+        "verdict": "supported"
+      },
+      "C9": {
+        "id": "C9",
+        "reason": "E10 states the claim verbatim.",
+        "verdict": "supported"
+      }
+    }
+  }
+}

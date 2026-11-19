@@ -1,0 +1,852 @@
+{
+  "actor": "engine verify (verify-20261119T204242Z-ad9d)",
+  "artefacts": [],
+  "blocker": "every step of every job names a command and flags that the real parser accepts (`engine <pipeline> <command> --help` run here; every flag a whole option of that command, no stray arguments): 9 jobs; [\"cut: `engine cut run --new-only` (exit 0; ['--new-only'])\", \"measure: `engine measure run --due` (exit 2; ['--due'])\", \"week: `engine learn weekly` (exit 2; engine learn: error: argument <command>: invalid choice: 'weekly' (choose from review, das)\"]; no job's latest real run (recomputed from data/runs.jsonl) ends in anything but ok or skipped (a job that fails every time is alerting correctly but is not a working job): failing now: ['brief (failed)', 'cut (failed)']; engine test --only ops -v: at least 30 tests, none skipped, and the named idempotence, catch-up-once, quiet-scan, alert, drill, dry-run and lost-state tests each ran and passed here: ran 39 tests; exit 1; skipped 0; named tests not passing []",
+  "check_file": "08-audit/checks/J1.py",
+  "checked_at": "2026-11-19T20:50:26Z",
+  "code_gate": {
+    "check_sha256": "399005ea115aee9ab25dea53917496d6448110f0d495d1fa3e840b03e1604820",
+    "core_ok": false,
+    "core_reason": "BLOCK findings against this file are still open: ['P13-CL-3', 'P13-CL-4', 'P13-CG-3', 'P13-daylib-qc']",
+    "ok": false,
+    "reason": "BLOCK findings against this file are still open: ['P13-J1-7']"
+  },
+  "command": "bin/engine verify J1",
+  "commands": [
+    {
+      "argv": [
+        "plutil",
+        "-lint",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/02-stack/launchd/com.zs.zab.engine.brief.plist"
+      ],
+      "output_sha256": "f8c62ebceb3141a3f587c58cc8d78d5ca0fab72b8aaac615db27324802a78f41",
+      "output_tail": "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/02-stack/launchd/com.zs.zab.engine.brief.plist: OK\n",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "plutil",
+        "-convert",
+        "json",
+        "-o",
+        "-",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/02-stack/launchd/com.zs.zab.engine.brief.plist"
+      ],
+      "output_sha256": "e9dd6a1ee04de171106fd5d56f47e6d0a34f130a7d80c1fc6bea2f042b9e38ac",
+      "output_tail": "wPriorityIO\":true,\"EnvironmentVariables\":{\"ZS_ENGINE_ROOT\":\"{{ENGINE_ROOT}}\",\"LANG\":\"en_US.UTF-8\",\"ZS_OPS_SCHEDULED\":\"1\",\"PATH\":\"{{HOME}}\\/.local\\/bin:{{HOME}}\\/bin:\\/opt\\/homebrew\\/bin:\\/usr\\/local\\/bin:\\/usr\\/bin:\\/bin:\\/usr\\/sbin:\\/sbin\",\"HOME\":\"{{HOME}}\"},\"ExitTimeOut\":120,\"WorkingDirectory\":\"{{ENGINE_ROOT}}\",\"Nice\":5,\"StandardOutPath\":\"{{LOG_DIR}}\\/launchd-brief.log\",\"Label\":\"com.zs.zab.engine.brief\",\"StandardErrorPath\":\"{{LOG_DIR}}\\/launchd-brief.log\",\"ProgramArguments\":[\"{{ENGINE_ROOT}}\\/bin\\/engine\",\"ops\",\"run\",\"brief\"],\"RunAtLoad\":true,\"ThrottleInterval\":30,\"ProcessType\":\"Background\"}",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "plutil",
+        "-lint",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/02-stack/launchd/com.zs.zab.engine.cut.plist"
+      ],
+      "output_sha256": "711867eb72d3e6befd9606ae03eddf2fb84c284a80b1aabfd6f7f8f076be02f9",
+      "output_tail": "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/02-stack/launchd/com.zs.zab.engine.cut.plist: OK\n",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "plutil",
+        "-convert",
+        "json",
+        "-o",
+        "-",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/02-stack/launchd/com.zs.zab.engine.cut.plist"
+      ],
+      "output_sha256": "d50a4299380841c1aa271c491b5c38f65d445763db2c955664fbabd767a8dc17",
+      "output_tail": "\"{{ENGINE_ROOT}}\",\"LANG\":\"en_US.UTF-8\",\"ZS_OPS_SCHEDULED\":\"1\",\"PATH\":\"{{HOME}}\\/.local\\/bin:{{HOME}}\\/bin:\\/opt\\/homebrew\\/bin:\\/usr\\/local\\/bin:\\/usr\\/bin:\\/bin:\\/usr\\/sbin:\\/sbin\",\"HOME\":\"{{HOME}}\"},\"ExitTimeOut\":120,\"WorkingDirectory\":\"{{ENGINE_ROOT}}\",\"Nice\":5,\"WatchPaths\":[\"{{ENGINE_ROOT}}\\/assets\\/raw\"],\"StandardOutPath\":\"{{LOG_DIR}}\\/launchd-cut.log\",\"Label\":\"com.zs.zab.engine.cut\",\"StartInterval\":1800,\"StandardErrorPath\":\"{{LOG_DIR}}\\/launchd-cut.log\",\"ProgramArguments\":[\"{{ENGINE_ROOT}}\\/bin\\/engine\",\"ops\",\"run\",\"cut\"],\"RunAtLoad\":true,\"ThrottleInterval\":30,\"ProcessType\":\"Background\"}",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "plutil",
+        "-lint",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/02-stack/launchd/com.zs.zab.engine.inbox.plist"
+      ],
+      "output_sha256": "0199e7d1c066253dbea9a827dcba8e51c98954979accb8afb6219fce44ce74ee",
+      "output_tail": "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/02-stack/launchd/com.zs.zab.engine.inbox.plist: OK\n",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "plutil",
+        "-convert",
+        "json",
+        "-o",
+        "-",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/02-stack/launchd/com.zs.zab.engine.inbox.plist"
+      ],
+      "output_sha256": "6a49728825ff92cbdc8886fb33ffa950e89e6d29f5b142f5999ece20ab4549b7",
+      "output_tail": "wPriorityIO\":true,\"EnvironmentVariables\":{\"ZS_ENGINE_ROOT\":\"{{ENGINE_ROOT}}\",\"LANG\":\"en_US.UTF-8\",\"ZS_OPS_SCHEDULED\":\"1\",\"PATH\":\"{{HOME}}\\/.local\\/bin:{{HOME}}\\/bin:\\/opt\\/homebrew\\/bin:\\/usr\\/local\\/bin:\\/usr\\/bin:\\/bin:\\/usr\\/sbin:\\/sbin\",\"HOME\":\"{{HOME}}\"},\"ExitTimeOut\":120,\"WorkingDirectory\":\"{{ENGINE_ROOT}}\",\"Nice\":5,\"StandardOutPath\":\"{{LOG_DIR}}\\/launchd-inbox.log\",\"Label\":\"com.zs.zab.engine.inbox\",\"StandardErrorPath\":\"{{LOG_DIR}}\\/launchd-inbox.log\",\"ProgramArguments\":[\"{{ENGINE_ROOT}}\\/bin\\/engine\",\"ops\",\"run\",\"inbox\"],\"RunAtLoad\":true,\"ThrottleInterval\":30,\"ProcessType\":\"Background\"}",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "plutil",
+        "-lint",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/02-stack/launchd/com.zs.zab.engine.measure.plist"
+      ],
+      "output_sha256": "03675142244674d615a8b2e3647c0eab066356b2ba27e89a1e66c877fb29bc24",
+      "output_tail": "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/02-stack/launchd/com.zs.zab.engine.measure.plist: OK\n",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "plutil",
+        "-convert",
+        "json",
+        "-o",
+        "-",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/02-stack/launchd/com.zs.zab.engine.measure.plist"
+      ],
+      "output_sha256": "0e89d045ecedbd7c57b4effdf6483d5e392b8d08c205c250ea16c80ff85e97e9",
+      "output_tail": "yIO\":true,\"EnvironmentVariables\":{\"ZS_ENGINE_ROOT\":\"{{ENGINE_ROOT}}\",\"LANG\":\"en_US.UTF-8\",\"ZS_OPS_SCHEDULED\":\"1\",\"PATH\":\"{{HOME}}\\/.local\\/bin:{{HOME}}\\/bin:\\/opt\\/homebrew\\/bin:\\/usr\\/local\\/bin:\\/usr\\/bin:\\/bin:\\/usr\\/sbin:\\/sbin\",\"HOME\":\"{{HOME}}\"},\"ExitTimeOut\":120,\"WorkingDirectory\":\"{{ENGINE_ROOT}}\",\"Nice\":5,\"StandardOutPath\":\"{{LOG_DIR}}\\/launchd-measure.log\",\"Label\":\"com.zs.zab.engine.measure\",\"StandardErrorPath\":\"{{LOG_DIR}}\\/launchd-measure.log\",\"ProgramArguments\":[\"{{ENGINE_ROOT}}\\/bin\\/engine\",\"ops\",\"run\",\"measure\"],\"RunAtLoad\":true,\"ThrottleInterval\":30,\"ProcessType\":\"Background\"}",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "plutil",
+        "-lint",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/02-stack/launchd/com.zs.zab.engine.intel.plist"
+      ],
+      "output_sha256": "b95157ed4c07c43e85a79b4edf7d9ac7036e6f30950a1cc8ec616a199f0c6727",
+      "output_tail": "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/02-stack/launchd/com.zs.zab.engine.intel.plist: OK\n",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "plutil",
+        "-convert",
+        "json",
+        "-o",
+        "-",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/02-stack/launchd/com.zs.zab.engine.intel.plist"
+      ],
+      "output_sha256": "4f5ae49cb347b4c00eeeacf15415c1f3813dc7ec94767f71e0e05e3f79f18144",
+      "output_tail": "wPriorityIO\":true,\"EnvironmentVariables\":{\"ZS_ENGINE_ROOT\":\"{{ENGINE_ROOT}}\",\"LANG\":\"en_US.UTF-8\",\"ZS_OPS_SCHEDULED\":\"1\",\"PATH\":\"{{HOME}}\\/.local\\/bin:{{HOME}}\\/bin:\\/opt\\/homebrew\\/bin:\\/usr\\/local\\/bin:\\/usr\\/bin:\\/bin:\\/usr\\/sbin:\\/sbin\",\"HOME\":\"{{HOME}}\"},\"ExitTimeOut\":120,\"WorkingDirectory\":\"{{ENGINE_ROOT}}\",\"Nice\":5,\"StandardOutPath\":\"{{LOG_DIR}}\\/launchd-intel.log\",\"Label\":\"com.zs.zab.engine.intel\",\"StandardErrorPath\":\"{{LOG_DIR}}\\/launchd-intel.log\",\"ProgramArguments\":[\"{{ENGINE_ROOT}}\\/bin\\/engine\",\"ops\",\"run\",\"intel\"],\"RunAtLoad\":true,\"ThrottleInterval\":30,\"ProcessType\":\"Background\"}",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "plutil",
+        "-lint",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/02-stack/launchd/com.zs.zab.engine.week.plist"
+      ],
+      "output_sha256": "800109848ff7b3c295aad341145daf6e9392d1f83c7c8ab9d77363638ed5b319",
+      "output_tail": "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/02-stack/launchd/com.zs.zab.engine.week.plist: OK\n",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "plutil",
+        "-convert",
+        "json",
+        "-o",
+        "-",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/02-stack/launchd/com.zs.zab.engine.week.plist"
+      ],
+      "output_sha256": "a65fc1d7cc51655168d2f3e5feb3b1fed4da61f913b96ed9c437da0336f40d10",
+      "output_tail": ",\"LowPriorityIO\":true,\"EnvironmentVariables\":{\"ZS_ENGINE_ROOT\":\"{{ENGINE_ROOT}}\",\"LANG\":\"en_US.UTF-8\",\"ZS_OPS_SCHEDULED\":\"1\",\"PATH\":\"{{HOME}}\\/.local\\/bin:{{HOME}}\\/bin:\\/opt\\/homebrew\\/bin:\\/usr\\/local\\/bin:\\/usr\\/bin:\\/bin:\\/usr\\/sbin:\\/sbin\",\"HOME\":\"{{HOME}}\"},\"ExitTimeOut\":120,\"WorkingDirectory\":\"{{ENGINE_ROOT}}\",\"Nice\":5,\"StandardOutPath\":\"{{LOG_DIR}}\\/launchd-week.log\",\"Label\":\"com.zs.zab.engine.week\",\"StandardErrorPath\":\"{{LOG_DIR}}\\/launchd-week.log\",\"ProgramArguments\":[\"{{ENGINE_ROOT}}\\/bin\\/engine\",\"ops\",\"run\",\"week\"],\"RunAtLoad\":true,\"ThrottleInterval\":30,\"ProcessType\":\"Background\"}",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "plutil",
+        "-lint",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/02-stack/launchd/com.zs.zab.engine.aeo.plist"
+      ],
+      "output_sha256": "33e650eb7efe5dff564d945f186b9e4438aa263ec70c625d39fa209fb0f1e2d4",
+      "output_tail": "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/02-stack/launchd/com.zs.zab.engine.aeo.plist: OK\n",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "plutil",
+        "-convert",
+        "json",
+        "-o",
+        "-",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/02-stack/launchd/com.zs.zab.engine.aeo.plist"
+      ],
+      "output_sha256": "0431940255e8cd145542acce6cea45b78840c21f6ba766f791ecd78628787bd4",
+      "output_tail": "\":0},\"LowPriorityIO\":true,\"EnvironmentVariables\":{\"ZS_ENGINE_ROOT\":\"{{ENGINE_ROOT}}\",\"LANG\":\"en_US.UTF-8\",\"ZS_OPS_SCHEDULED\":\"1\",\"PATH\":\"{{HOME}}\\/.local\\/bin:{{HOME}}\\/bin:\\/opt\\/homebrew\\/bin:\\/usr\\/local\\/bin:\\/usr\\/bin:\\/bin:\\/usr\\/sbin:\\/sbin\",\"HOME\":\"{{HOME}}\"},\"ExitTimeOut\":120,\"WorkingDirectory\":\"{{ENGINE_ROOT}}\",\"Nice\":5,\"StandardOutPath\":\"{{LOG_DIR}}\\/launchd-aeo.log\",\"Label\":\"com.zs.zab.engine.aeo\",\"StandardErrorPath\":\"{{LOG_DIR}}\\/launchd-aeo.log\",\"ProgramArguments\":[\"{{ENGINE_ROOT}}\\/bin\\/engine\",\"ops\",\"run\",\"aeo\"],\"RunAtLoad\":true,\"ThrottleInterval\":30,\"ProcessType\":\"Background\"}",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "plutil",
+        "-lint",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/02-stack/launchd/com.zs.zab.engine.digest.plist"
+      ],
+      "output_sha256": "c99d7f4a988edf957413fcd44ff64ab771156d85926e52183bfb5ead2af9a07f",
+      "output_tail": "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/02-stack/launchd/com.zs.zab.engine.digest.plist: OK\n",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "plutil",
+        "-convert",
+        "json",
+        "-o",
+        "-",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/02-stack/launchd/com.zs.zab.engine.digest.plist"
+      ],
+      "output_sha256": "34a9b84b5583051977d843405128c2ff74fa5059edd6114db2909502c2ca6527",
+      "output_tail": "orityIO\":true,\"EnvironmentVariables\":{\"ZS_ENGINE_ROOT\":\"{{ENGINE_ROOT}}\",\"LANG\":\"en_US.UTF-8\",\"ZS_OPS_SCHEDULED\":\"1\",\"PATH\":\"{{HOME}}\\/.local\\/bin:{{HOME}}\\/bin:\\/opt\\/homebrew\\/bin:\\/usr\\/local\\/bin:\\/usr\\/bin:\\/bin:\\/usr\\/sbin:\\/sbin\",\"HOME\":\"{{HOME}}\"},\"ExitTimeOut\":120,\"WorkingDirectory\":\"{{ENGINE_ROOT}}\",\"Nice\":5,\"StandardOutPath\":\"{{LOG_DIR}}\\/launchd-digest.log\",\"Label\":\"com.zs.zab.engine.digest\",\"StandardErrorPath\":\"{{LOG_DIR}}\\/launchd-digest.log\",\"ProgramArguments\":[\"{{ENGINE_ROOT}}\\/bin\\/engine\",\"ops\",\"run\",\"digest\"],\"RunAtLoad\":true,\"ThrottleInterval\":30,\"ProcessType\":\"Background\"}",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "plutil",
+        "-lint",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/02-stack/launchd/com.zs.zab.engine.verify.plist"
+      ],
+      "output_sha256": "90e535d7ef3b71cf8b4dc70e9b5691d05c2b980fd31ef146c8b0831396ec6882",
+      "output_tail": "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/02-stack/launchd/com.zs.zab.engine.verify.plist: OK\n",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "plutil",
+        "-convert",
+        "json",
+        "-o",
+        "-",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/02-stack/launchd/com.zs.zab.engine.verify.plist"
+      ],
+      "output_sha256": "3795b4827a912a2fd2f0dbd4051ba78d59cca43cdf4eb9d34df219f5641d1563",
+      "output_tail": "orityIO\":true,\"EnvironmentVariables\":{\"ZS_ENGINE_ROOT\":\"{{ENGINE_ROOT}}\",\"LANG\":\"en_US.UTF-8\",\"ZS_OPS_SCHEDULED\":\"1\",\"PATH\":\"{{HOME}}\\/.local\\/bin:{{HOME}}\\/bin:\\/opt\\/homebrew\\/bin:\\/usr\\/local\\/bin:\\/usr\\/bin:\\/bin:\\/usr\\/sbin:\\/sbin\",\"HOME\":\"{{HOME}}\"},\"ExitTimeOut\":120,\"WorkingDirectory\":\"{{ENGINE_ROOT}}\",\"Nice\":5,\"StandardOutPath\":\"{{LOG_DIR}}\\/launchd-verify.log\",\"Label\":\"com.zs.zab.engine.verify\",\"StandardErrorPath\":\"{{LOG_DIR}}\\/launchd-verify.log\",\"ProgramArguments\":[\"{{ENGINE_ROOT}}\\/bin\\/engine\",\"ops\",\"run\",\"verify\"],\"RunAtLoad\":true,\"ThrottleInterval\":30,\"ProcessType\":\"Background\"}",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "launchctl",
+        "print",
+        "gui/501/com.zs.zab.engine.brief"
+      ],
+      "output_sha256": "c1de7874d675edd6ed75efae4927fc57ae71f6fa86dd736ae49eb1e69c174b3b",
+      "output_tail": "\tmanaged = 1\n\t\t\treset = 0\n\t\t\thide = 0\n\t\t\twatching = 1\n\t\t}\n\t}\n\n\tresource coalition = {\n\t\tID = 21237\n\t\ttype = resource\n\t\tstate = active\n\t\tactive count = 1\n\t\tname = com.zs.zab.engine.brief\n\t}\n\n\tjetsam coalition = {\n\t\tID = 21238\n\t\ttype = jetsam\n\t\tstate = active\n\t\tactive count = 1\n\t\tname = com.zs.zab.engine.brief\n\t}\n\n\tspawn type = background (5)\n\tjetsam priority = 40\n\tjetsam memory limit (active) = (unlimited)\n\tjetsam memory limit (inactive) = (unlimited)\n\tjetsamproperties category = daemon\n\tjetsam thread limit = 32\n\tcpumon = default\n\n\tproperties = runatload | low priority i/o | inferred program\n}\n",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "plutil",
+        "-lint",
+        "/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.brief.plist"
+      ],
+      "output_sha256": "1e29f9cf846245ec1b92dc3090c47a0a85d08cdfc9a9f58ccf772ff1cf8f6752",
+      "output_tail": "/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.brief.plist: OK\n",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "launchctl",
+        "print",
+        "gui/501/com.zs.zab.engine.cut"
+      ],
+      "output_sha256": "19e812f96d216e55c420f27aadfcf706bd5b2c1bccca5a2d1498184f0f8b2e85",
+      "output_tail": "\n\t\t\thide = 0\n\t\t\twatching = 1\n\t\t}\n\t}\n\n\tresource coalition = {\n\t\tID = 21239\n\t\ttype = resource\n\t\tstate = active\n\t\tactive count = 1\n\t\tname = com.zs.zab.engine.cut\n\t}\n\n\tjetsam coalition = {\n\t\tID = 21240\n\t\ttype = jetsam\n\t\tstate = active\n\t\tactive count = 1\n\t\tname = com.zs.zab.engine.cut\n\t}\n\n\tspawn type = background (5)\n\tjetsam priority = 40\n\tjetsam memory limit (active) = (unlimited)\n\tjetsam memory limit (inactive) = (unlimited)\n\tjetsamproperties category = daemon\n\tjetsam thread limit = 32\n\tcpumon = default\n\trun interval = 1800 seconds\n\n\tproperties = runatload | low priority i/o | inferred program\n}\n",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "plutil",
+        "-lint",
+        "/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.cut.plist"
+      ],
+      "output_sha256": "3ed9a755d504ff19982a4268d7118c0fa2de7b30f81ccd160960d3e4f95de236",
+      "output_tail": "/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.cut.plist: OK\n",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "launchctl",
+        "print",
+        "gui/501/com.zs.zab.engine.inbox"
+      ],
+      "output_sha256": "1bc6cd5710693beb8d0a6918559709112af54f917baae7ab20668b2b4187a8c1",
+      "output_tail": "\tmanaged = 1\n\t\t\treset = 0\n\t\t\thide = 0\n\t\t\twatching = 1\n\t\t}\n\t}\n\n\tresource coalition = {\n\t\tID = 21241\n\t\ttype = resource\n\t\tstate = active\n\t\tactive count = 1\n\t\tname = com.zs.zab.engine.inbox\n\t}\n\n\tjetsam coalition = {\n\t\tID = 21242\n\t\ttype = jetsam\n\t\tstate = active\n\t\tactive count = 1\n\t\tname = com.zs.zab.engine.inbox\n\t}\n\n\tspawn type = background (5)\n\tjetsam priority = 40\n\tjetsam memory limit (active) = (unlimited)\n\tjetsam memory limit (inactive) = (unlimited)\n\tjetsamproperties category = daemon\n\tjetsam thread limit = 32\n\tcpumon = default\n\n\tproperties = runatload | low priority i/o | inferred program\n}\n",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "plutil",
+        "-lint",
+        "/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.inbox.plist"
+      ],
+      "output_sha256": "35c611cda9120e813319e855f03fc6deba7f07e24a165ca6fe5721189d30aab0",
+      "output_tail": "/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.inbox.plist: OK\n",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "launchctl",
+        "print",
+        "gui/501/com.zs.zab.engine.measure"
+      ],
+      "output_sha256": "ccfb0feda90566364f192856f3894e926aff8faf8fa201185fa351111a186a3b",
+      "output_tail": "aged = 1\n\t\t\treset = 0\n\t\t\thide = 0\n\t\t\twatching = 1\n\t\t}\n\t}\n\n\tresource coalition = {\n\t\tID = 21243\n\t\ttype = resource\n\t\tstate = active\n\t\tactive count = 1\n\t\tname = com.zs.zab.engine.measure\n\t}\n\n\tjetsam coalition = {\n\t\tID = 21244\n\t\ttype = jetsam\n\t\tstate = active\n\t\tactive count = 1\n\t\tname = com.zs.zab.engine.measure\n\t}\n\n\tspawn type = background (5)\n\tjetsam priority = 40\n\tjetsam memory limit (active) = (unlimited)\n\tjetsam memory limit (inactive) = (unlimited)\n\tjetsamproperties category = daemon\n\tjetsam thread limit = 32\n\tcpumon = default\n\n\tproperties = runatload | low priority i/o | inferred program\n}\n",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "plutil",
+        "-lint",
+        "/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.measure.plist"
+      ],
+      "output_sha256": "e399ad14e979adb621256b40cddaaac696ef3fe6911d4ff78c18f40eee71f134",
+      "output_tail": "/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.measure.plist: OK\n",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "launchctl",
+        "print",
+        "gui/501/com.zs.zab.engine.intel"
+      ],
+      "output_sha256": "5e4ff01a7dfa1f47e49a086fc0ee3b7bd50aed197cf83653ab213c2e7a1b2f72",
+      "output_tail": "\tmanaged = 1\n\t\t\treset = 0\n\t\t\thide = 0\n\t\t\twatching = 1\n\t\t}\n\t}\n\n\tresource coalition = {\n\t\tID = 21245\n\t\ttype = resource\n\t\tstate = active\n\t\tactive count = 1\n\t\tname = com.zs.zab.engine.intel\n\t}\n\n\tjetsam coalition = {\n\t\tID = 21246\n\t\ttype = jetsam\n\t\tstate = active\n\t\tactive count = 1\n\t\tname = com.zs.zab.engine.intel\n\t}\n\n\tspawn type = background (5)\n\tjetsam priority = 40\n\tjetsam memory limit (active) = (unlimited)\n\tjetsam memory limit (inactive) = (unlimited)\n\tjetsamproperties category = daemon\n\tjetsam thread limit = 32\n\tcpumon = default\n\n\tproperties = runatload | low priority i/o | inferred program\n}\n",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "plutil",
+        "-lint",
+        "/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.intel.plist"
+      ],
+      "output_sha256": "c689df46d92d658bb34e85279299ce740fcb1e1ece0aba147d80e625b82527bf",
+      "output_tail": "/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.intel.plist: OK\n",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "launchctl",
+        "print",
+        "gui/501/com.zs.zab.engine.week"
+      ],
+      "output_sha256": "260be660e2af87d22d7109a0e6c71e69c1f44e08c368b8665b5bbcb39b9d73b7",
+      "output_tail": "\t\t\tmanaged = 1\n\t\t\treset = 0\n\t\t\thide = 0\n\t\t\twatching = 1\n\t\t}\n\t}\n\n\tresource coalition = {\n\t\tID = 21247\n\t\ttype = resource\n\t\tstate = active\n\t\tactive count = 1\n\t\tname = com.zs.zab.engine.week\n\t}\n\n\tjetsam coalition = {\n\t\tID = 21248\n\t\ttype = jetsam\n\t\tstate = active\n\t\tactive count = 1\n\t\tname = com.zs.zab.engine.week\n\t}\n\n\tspawn type = background (5)\n\tjetsam priority = 40\n\tjetsam memory limit (active) = (unlimited)\n\tjetsam memory limit (inactive) = (unlimited)\n\tjetsamproperties category = daemon\n\tjetsam thread limit = 32\n\tcpumon = default\n\n\tproperties = runatload | low priority i/o | inferred program\n}\n",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "plutil",
+        "-lint",
+        "/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.week.plist"
+      ],
+      "output_sha256": "339e8ef9c07bfe5fe014167f042b05e59200555dcd56acaf54a26a44dccf81dc",
+      "output_tail": "/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.week.plist: OK\n",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "launchctl",
+        "print",
+        "gui/501/com.zs.zab.engine.aeo"
+      ],
+      "output_sha256": "39928fc3e338c5ce0811e6658590a0702eb2c644d64ecd032cd70121a2b220a0",
+      "output_tail": "0\n\t\t\tmanaged = 1\n\t\t\treset = 0\n\t\t\thide = 0\n\t\t\twatching = 1\n\t\t}\n\t}\n\n\tresource coalition = {\n\t\tID = 21249\n\t\ttype = resource\n\t\tstate = active\n\t\tactive count = 1\n\t\tname = com.zs.zab.engine.aeo\n\t}\n\n\tjetsam coalition = {\n\t\tID = 21250\n\t\ttype = jetsam\n\t\tstate = active\n\t\tactive count = 1\n\t\tname = com.zs.zab.engine.aeo\n\t}\n\n\tspawn type = background (5)\n\tjetsam priority = 40\n\tjetsam memory limit (active) = (unlimited)\n\tjetsam memory limit (inactive) = (unlimited)\n\tjetsamproperties category = daemon\n\tjetsam thread limit = 32\n\tcpumon = default\n\n\tproperties = runatload | low priority i/o | inferred program\n}\n",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "plutil",
+        "-lint",
+        "/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.aeo.plist"
+      ],
+      "output_sha256": "b74af89565205809ec5f969f50fb20ccf9cc5aac0cc500559321c704b552ea07",
+      "output_tail": "/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.aeo.plist: OK\n",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "launchctl",
+        "print",
+        "gui/501/com.zs.zab.engine.digest"
+      ],
+      "output_sha256": "41688fed61dae0ae3fb7efa54ad4d0bbf96a11bd1d0be1718b9e34c480a8d59a",
+      "output_tail": "anaged = 1\n\t\t\treset = 0\n\t\t\thide = 0\n\t\t\twatching = 1\n\t\t}\n\t}\n\n\tresource coalition = {\n\t\tID = 21251\n\t\ttype = resource\n\t\tstate = active\n\t\tactive count = 1\n\t\tname = com.zs.zab.engine.digest\n\t}\n\n\tjetsam coalition = {\n\t\tID = 21252\n\t\ttype = jetsam\n\t\tstate = active\n\t\tactive count = 1\n\t\tname = com.zs.zab.engine.digest\n\t}\n\n\tspawn type = background (5)\n\tjetsam priority = 40\n\tjetsam memory limit (active) = (unlimited)\n\tjetsam memory limit (inactive) = (unlimited)\n\tjetsamproperties category = daemon\n\tjetsam thread limit = 32\n\tcpumon = default\n\n\tproperties = runatload | low priority i/o | inferred program\n}\n",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "plutil",
+        "-lint",
+        "/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.digest.plist"
+      ],
+      "output_sha256": "677f286d976d4117583cd78318275e4ef982831dbd9ed625f29e199da1d752c0",
+      "output_tail": "/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.digest.plist: OK\n",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "launchctl",
+        "print",
+        "gui/501/com.zs.zab.engine.verify"
+      ],
+      "output_sha256": "6cb1dc3fa65fe9b8108ffeca8bb859a15da65e3065ceade91e4200616969e7d4",
+      "output_tail": "anaged = 1\n\t\t\treset = 0\n\t\t\thide = 0\n\t\t\twatching = 1\n\t\t}\n\t}\n\n\tresource coalition = {\n\t\tID = 21253\n\t\ttype = resource\n\t\tstate = active\n\t\tactive count = 1\n\t\tname = com.zs.zab.engine.verify\n\t}\n\n\tjetsam coalition = {\n\t\tID = 21254\n\t\ttype = jetsam\n\t\tstate = active\n\t\tactive count = 1\n\t\tname = com.zs.zab.engine.verify\n\t}\n\n\tspawn type = background (5)\n\tjetsam priority = 40\n\tjetsam memory limit (active) = (unlimited)\n\tjetsam memory limit (inactive) = (unlimited)\n\tjetsamproperties category = daemon\n\tjetsam thread limit = 32\n\tcpumon = default\n\n\tproperties = runatload | low priority i/o | inferred program\n}\n",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "plutil",
+        "-lint",
+        "/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.verify.plist"
+      ],
+      "output_sha256": "4acd63ac5b88fbcd46ff1fab628b3fcda58f855868ae54369c23eb69376176b3",
+      "output_tail": "/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.verify.plist: OK\n",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
+        "--root",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine",
+        "ops",
+        "jobs",
+        "--json"
+      ],
+      "output_sha256": "bf5392e708b196898296f3eeac52d3d797ddd911d8e0c651a77d4ead89f87cf2",
+      "output_tail": "teps\": [\n      \"engine aeo track --record\"\n    ],\n    \"summary\": \"P7 AEO check\"\n  },\n  {\n    \"catch_up_h\": 48,\n    \"job\": \"digest\",\n    \"label\": \"com.zs.zab.engine.digest\",\n    \"quiet_check\": null,\n    \"schedule\": \"Friday 15:00\",\n    \"steps\": [\n      \"engine digest build --post\"\n    ],\n    \"summary\": \"P9 Friday digest\"\n  },\n  {\n    \"catch_up_h\": 24,\n    \"job\": \"verify\",\n    \"label\": \"com.zs.zab.engine.verify\",\n    \"quiet_check\": null,\n    \"schedule\": \"daily 23:00\",\n    \"steps\": [\n      \"engine verify --all\"\n    ],\n    \"summary\": \"engine verify --all; a score drop posts to #agent-alerts\"\n  }\n]\n",
+      "rc": 0,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
+        "--root",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine",
+        "plan",
+        "brief",
+        "--help"
+      ],
+      "output_sha256": "c3395e94de7561e5e6a4307d2bd8d392b93490117471b42eec0da2c477c322f9",
+      "output_tail": "usage: engine plan brief [-h] [--date DATE] [--out OUT] [--post-card]\n\noptions:\n  -h, --help   show this help message and exit\n  --date DATE  YYYY-MM-DD (default today)\n  --out OUT    output file (default 07-outputs/briefs/<date>.md)\n  --post-card  post the brief to the internal #agent-inbox channel\n",
+      "rc": 0,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
+        "--root",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine",
+        "cut",
+        "run",
+        "--help"
+      ],
+      "output_sha256": "882cfc41972cea55aea2d358d8154ded9eb79e68ae360b9d4ddd8da0f9f1eb9b",
+      "output_tail": "usage: engine cut run [-h] --day DAY [--no-model]\n\noptions:\n  -h, --help  show this help message and exit\n  --day DAY\n  --no-model  choose takes by score only (no Opus call)\n",
+      "rc": 0,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
+        "--root",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine",
+        "gate",
+        "ingest",
+        "--help"
+      ],
+      "output_sha256": "08c339d16a276b588cbd5b748acdbe5cd8dcc4f77f60957ee128a7e3e71e805f",
+      "output_tail": "usage: engine gate ingest [-h] [--digest DIGEST]\n\noptions:\n  -h, --help       show this help message and exit\n  --digest DIGEST  only cards whose digest starts with this\n",
+      "rc": 0,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
+        "--root",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine",
+        "intel",
+        "inbox",
+        "--help"
+      ],
+      "output_sha256": "b1e04b767112a0c2ef601076672c96df45a10606c5d7f5d1bcd1b701e9fdf1fd",
+      "output_tail": "usage: engine intel inbox [-h] [--file FILE] [--rehearsal]\n\noptions:\n  -h, --help   show this help message and exit\n  --file FILE\n  --rehearsal\n",
+      "rc": 0,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
+        "--root",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine",
+        "measure",
+        "run",
+        "--help"
+      ],
+      "output_sha256": "0ede687fd4593f4865a38b9ef6ecf14c893e7862fed77a1e8c1e767f7a54eaa5",
+      "output_tail": "\nusage: engine measure [-h] <command> ...\nengine measure: error: argument <command>: invalid choice: 'run' (choose from import, close-windows, status, verify)\n",
+      "rc": 2,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
+        "--root",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine",
+        "intel",
+        "run",
+        "--help"
+      ],
+      "output_sha256": "f5d7882b6ae01c11c75d15bf6aaa887503d53c3be113a64c968b76155bb71933",
+      "output_tail": "so scan creators a person has not approved yet (the\n                        manifest says so)\n  --rehearsal           write rehearsal rows, never live rows\n  --now NOW             ISO time to use as now (default: the clock)\n  --skip-transcripts\n  --skip-models         no Jev or Claude calls; heuristic hook types only\n  --skip-web            creators only: no signals, trends or keywords\n  --limit-creators LIMIT_CREATORS\n  --max-transcripts MAX_TRANSCRIPTS\n  --feeds-dir FEEDS_DIR\n                        read <channel_id>.xml from this folder instead of\n                        YouTube (fixtures)\n",
+      "rc": 0,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
+        "--root",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine",
+        "learn",
+        "weekly",
+        "--help"
+      ],
+      "output_sha256": "859abcd62af21c1a986030f3e83901de9e11f6589d8a9cb22041ab7e6948934b",
+      "output_tail": "\nusage: engine learn [-h] <command> ...\nengine learn: error: argument <command>: invalid choice: 'weekly' (choose from review, dashboard, spotcheck, verify, build)\n",
+      "rc": 2,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
+        "--root",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine",
+        "plan",
+        "week",
+        "--help"
+      ],
+      "output_sha256": "c08e3d9a87b6b0e46721f6a8ef0a80bf5df46d5d2e5c95f8cc42ccd1c61c7081",
+      "output_tail": "usage: engine plan week [-h] --from FROM_DATE [--out OUT]\n\noptions:\n  -h, --help        show this help message and exit\n  --from FROM_DATE  YYYY-MM-DD, usually a Monday\n  --out OUT         output folder (default 07-outputs/plans/<date>)\n",
+      "rc": 0,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
+        "--root",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine",
+        "script",
+        "week",
+        "--help"
+      ],
+      "output_sha256": "62d525c9534084a12a288f849df2c1025a45ab00426b25a9ee201fa7f673b2cd",
+      "output_tail": "al]\n                          [--from FROM_DATE]\n\noptions:\n  -h, --help        show this help message and exit\n  --out OUT         week folder (default 07-outputs/acceptance-01/week)\n  --fresh           ignore the _work cache and call the models again\n  --rehearsal       write rehearsal rows, never live rows\n  --from FROM_DATE  batch start date (default 2026-11-23: Days 1 to 8). A\n                    later date builds from that day to the next Monday into\n                    07-outputs/acceptance-01/week-dNN, using events no earlier\n                    week used; the last batch ends at Day 66\n",
+      "rc": 0,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
+        "--root",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine",
+        "aeo",
+        "track",
+        "--help"
+      ],
+      "output_sha256": "2590e2bd6e3fac21ea2dc90323501bf5fea8c6f69d3be9c8f3752df7f8e1e769",
+      "output_tail": "ni,google_ai_mode,perplexity\n  --ui ENGINE=FILE   browser capture (raw JSON like the baseline) for a UI\n                     engine; without one the engine is recorded missing\n  --prompts PROMPTS  comma list of prompt ids (default all 20)\n  --workers WORKERS\n  --record           append rows to the aeo_checks table (idempotent)\n  --rehearsal        record to the rehearsal store only\n  --out OUT          output folder (default 07-outputs/acceptance-01/aeo)\n  --now NOW          ISO time to stamp the run (default: the clock)\n  --run-id RUN_ID    stable id for the live run (default: from the time)\n",
+      "rc": 0,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
+        "--root",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine",
+        "digest",
+        "build",
+        "--help"
+      ],
+      "output_sha256": "505e44fe5227d9af1f18d1d7eff61b1ae734909005a80ce274bc63c9f13255b7",
+      "output_tail": "tel)\n  --now NOW         ISO time to use as now (default: the clock)\n  --rehearsal       write rehearsal idea rows, never live rows\n  --from-rehearsal  read the rehearsal tables instead of the live ones\n  --skip-models     no model calls: plain editor lines, no ideas (dry run of\n                    layout)\n  --reuse-ideas     reuse ideas.json from the output folder instead of\n                    generating\n  --post            post the card to #agent-inbox after a clean build and\n                    record the receipt\n  --repost          post again even when a receipt exists for the same bytes\n",
+      "rc": 0,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
+        "--root",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine",
+        "verify",
+        "--help"
+      ],
+      "output_sha256": "71b8a698febee17228efc8125b5ae274686446eb5136b00edbad0abda940f6ba",
+      "output_tail": "ne.sqlite as it is (tests)\n\ndecisions:\n  --ingest              record valid human replies from the card thread\n  --post-card           post one card to #agent-inbox\n  --record ID           record one reply (needs --channel --thread-ts --ts)\n  --channel CHANNEL\n  --thread-ts THREAD_TS\n  --ts TS\n\nfindings / index / astra:\n  --compile             findings: rebuild findings.jsonl from the review files\n  --check               index: only check, do not rebuild\n  --only [ONLY ...]     astra: section names\n  --assemble            astra: rebuild the scorecard from the transcripts\n  --parallel PARALLEL\n",
+      "rc": 0,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
+        "--root",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine",
+        "ops",
+        "status",
+        "--json"
+      ],
+      "output_sha256": "d2fac09007d64bb73ab20e9653b0005aa5c7d8612f12036544de74e8de8c6577",
+      "output_tail": "chd\": {\n        \"last_exit_code\": \"0\",\n        \"path\": \"/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.verify.plist\",\n        \"program\": \"/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine\",\n        \"runs\": \"1\",\n        \"state\": \"not running\"\n      },\n      \"loaded\": true,\n      \"next_slot\": \"2026-11-19T23:00:00\",\n      \"plist_lint\": true,\n      \"plist_lint_msg\": \"/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.verify.plist: OK\",\n      \"points_at_this_root\": true,\n      \"watermark\": \"2026-11-18\"\n    }\n  ],\n  \"ok\": true\n}\n",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
+        "--root",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine",
+        "test",
+        "--only",
+        "ops",
+        "-v"
+      ],
+      "output_sha256": "3d158b84f79522b77ad59f379ee6d1b7c3cceea73b4a8ec758860bfb46e43503",
+      "output_tail": "s-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/ops/tests/test_ops.py\", line 463, in test_every_step_with_a_built_pipeline_parses_with_the_real_parser\n    self.fail(f\"job {job.name}: `engine {' '.join(argv)}` is refused by its parser (exit {exc.code})\")\nAssertionError: job cut: `engine cut run --new-only` is refused by its parser (exit 2)\n\n----------------------------------------------------------------------\nRan 39 tests in 5.563s\n\nFAILED (failures=1)\n\nusage: engine cut run [-h] --day DAY [--no-model]\nengine cut run: error: the following arguments are required: --day\n",
+      "rc": 1,
+      "secs": 5.7,
+      "timed_out": false,
+      "truncated": false
+    }
+  ],
+  "id": "J1",
+  "inputs": {
+    "03-pipelines/ops/alert.py": "b5b2be9e8481e0c395ea8fa9d85716ec56cda6de937fc44d8d4d19a10d1bcec0",
+    "data/runs.jsonl": "3176ba02cab81feab26043fe21213feec628492311831a0da73bfd83f505e172"
+  },
+  "inputs_sha256": "f92d4cf337cb96a714bfe6ba8c80e0c09be4ddb25eab3537b7be0c78797bb3b5",
+  "judge": "CMD",
+  "kind": "row",
+  "observed": "ok the nine plists com.zs.zab.engine.<job>.plist exist in 02-stack/launchd/ and each passes plutil -lint run here (9 read; problems []); ok each Label equals its file name and each runs `bin/engine ops run <job>` for its own job (label []; args []); ok each schedule equals the ops PIPELINE.md table (brief 06:30, cut on a drop in assets/raw, inbox every 30 min 07:00-22:00 as 31 triggers, measure 21:00, intel Sun 18:00, week Mon 07:00, aeo Wed 07:00, digest Fri 15:00, verify 23:00) ([]); ok launchctl print (run here) shows all nine labels loaded in gui/<uid>, each from its ~/Library/LaunchAgents plist, running `<this root>/bin/engine ops run <job>` (not loaded or loaded from elsewhere []); ok the installed plists in ~/Library/LaunchAgents lint, run `<this root>/bin/engine ops run <job>` and equal the 02-stack/launchd template filled for this root (same schedule, no Disabled) (missing or bad []; wrong argv []); ok each job has a persisted state file with an installed_at time and a watermark that is a real slot key of that job and either the install baseline or the newest slot a real run closed in the runs table (cut keeps per-drop keys) (state dir 9ddbc6c6a3; problems []); ok the Monday job's dry run wrote runs rows (a start and an end under one run id, same Monday slot, status ok, dry_run true, zero model calls and no model_call row) (1 complete dry runs of 1 dry end rows; slots ['2026-11-16']); ok a dry run left the week watermark alone (the watermark is the install baseline or the newest slot a real run closed, never a dry-run slot alone) (week watermark 2026-11-16; written by a run False; real closed slots []); ok failure alerts go to #agent-alerts (alert.py sends to the alerts channel) and every receipt either posted (sent true, a Slack ts) or was a rate-limit skip; each is a single line that names its job, slot and a non-empty log file that exists (19 receipts, 6 sent with ts, 13 rate-limit skips; bad receipts []; missing logs []; alerts channel in alert.py True); ok at least one alert came from the forced-failure drill (tagged [drill]), proving the path without a real failure (3 drill lines); ok a repeated failure of the same slot is rate-limited: no real slot posted twice within the window, and a slot that failed again has a 'skipped (sent within ...)' receipt (13 suppressed; 1 real slots failed more than once; posted twice []); ok quiet inbox scans are recorded (the model step is quiet_skip) with model_calls 0 and no model_call row under the same run id (12 quiet runs; bad []); FAIL every step of every job names a command and flags that the real parser accepts (`engine <pipeline> <command> --help` run here; every flag a whole option of that command, no stray arguments) (9 jobs; [\"cut: `engine cut run --new-only` (exit 0; ['--new-only'])\", \"measure: `engine measure run --due` (exit 2; ['--due'])\", \"week: `engine learn weekly` (exit 2; engine learn: error: argument <command>: invalid choice: 'weekly' (choose from review, das)\"]); FAIL no job'",
+  "parts": [
+    {
+      "detail": "9 read; problems []",
+      "name": "the nine plists com.zs.zab.engine.<job>.plist exist in 02-stack/launchd/ and each passes plutil -lint run here",
+      "ok": true
+    },
+    {
+      "detail": "label []; args []",
+      "name": "each Label equals its file name and each runs `bin/engine ops run <job>` for its own job",
+      "ok": true
+    },
+    {
+      "detail": "[]",
+      "name": "each schedule equals the ops PIPELINE.md table (brief 06:30, cut on a drop in assets/raw, inbox every 30 min 07:00-22:00 as 31 triggers, measure 21:00, intel Sun 18:00, week Mon 07:00, aeo Wed 07:00, digest Fri 15:00, verify 23:00)",
+      "ok": true
+    },
+    {
+      "detail": "not loaded or loaded from elsewhere []",
+      "name": "launchctl print (run here) shows all nine labels loaded in gui/<uid>, each from its ~/Library/LaunchAgents plist, running `<this root>/bin/engine ops run <job>`",
+      "ok": true
+    },
+    {
+      "detail": "missing or bad []; wrong argv []",
+      "name": "the installed plists in ~/Library/LaunchAgents lint, run `<this root>/bin/engine ops run <job>` and equal the 02-stack/launchd template filled for this root (same schedule, no Disabled)",
+      "ok": true
+    },
+    {
+      "detail": "state dir 9ddbc6c6a3; problems []",
+      "name": "each job has a persisted state file with an installed_at time and a watermark that is a real slot key of that job and either the install baseline or the newest slot a real run closed in the runs table (cut keeps per-drop keys)",
+      "ok": true
+    },
+    {
+      "detail": "1 complete dry runs of 1 dry end rows; slots ['2026-11-16']",
+      "name": "the Monday job's dry run wrote runs rows (a start and an end under one run id, same Monday slot, status ok, dry_run true, zero model calls and no model_call row)",
+      "ok": true
+    },
+    {
+      "detail": "week watermark 2026-11-16; written by a run False; real closed slots []",
+      "name": "a dry run left the week watermark alone (the watermark is the install baseline or the newest slot a real run closed, never a dry-run slot alone)",
+      "ok": true
+    },
+    {
+      "detail": "19 receipts, 6 sent with ts, 13 rate-limit skips; bad receipts []; missing logs []; alerts channel in alert.py True",
+      "name": "failure alerts go to #agent-alerts (alert.py sends to the alerts channel) and every receipt either posted (sent true, a Slack ts) or was a rate-limit skip; each is a single line that names its job, slot and a non-empty log file that exists",
+      "ok": true
+    },
+    {
+      "detail": "3 drill lines",
+      "name": "at least one alert came from the forced-failure drill (tagged [drill]), proving the path without a real failure",
+      "ok": true
+    },
+    {
+      "detail": "13 suppressed; 1 real slots failed more than once; posted twice []",
+      "name": "a repeated failure of the same slot is rate-limited: no real slot posted twice within the window, and a slot that failed again has a 'skipped (sent within ...)' receipt",
+      "ok": true
+    },
+    {
+      "detail": "12 quiet runs; bad []",
+      "name": "quiet inbox scans are recorded (the model step is quiet_skip) with model_calls 0 and no model_call row under the same run id",
+      "ok": true
+    },
+    {
+      "detail": "9 jobs; [\"cut: `engine cut run --new-only` (exit 0; ['--new-only'])\", \"measure: `engine measure run --due` (exit 2; ['--due'])\", \"week: `engine learn weekly` (exit 2; engine learn: error: argument <command>: invalid choice: 'weekly' (choose from review, das)\"]",
+      "name": "every step of every job names a command and flags that the real parser accepts (`engine <pipeline> <command> --help` run here; every flag a whole option of that command, no stray arguments)",
+      "ok": false
+    },
+    {
+      "detail": "failing now: ['brief (failed)', 'cut (failed)']",
+      "name": "no job's latest real run (recomputed from data/runs.jsonl) ends in anything but ok or skipped (a job that fails every time is alerting correctly but is not a working job)",
+      "ok": false
+    },
+    {
+      "detail": "exit 0",
+      "name": "`engine ops status` exits 0 (all nine loaded, linted, pointing at this root)",
+      "ok": true
+    },
+    {
+      "detail": "ran 39 tests; exit 1; skipped 0; named tests not passing []",
+      "name": "engine test --only ops -v: at least 30 tests, none skipped, and the named idempotence, catch-up-once, quiet-scan, alert, drill, dry-run and lost-state tests each ran and passed here",
+      "ok": false
+    }
+  ],
+  "passed": false,
+  "points": 0,
+  "proof": "`A/checks/J1.json`, `02-stack/launchd/`",
+  "requirement": "Nine launchd plists `com.zs.zab.engine.*` exist in `02-stack/launchd/`, pass `plutil -lint`, and are installed and loaded (`launchctl print` shows each). Each job is idempotent, persists its slot date and last-success watermark, and catches up once after a sleep. A failed job posts one line to `#agent-alerts` with a log path (receipt). Dry-run of the Monday job writes `runs` rows. A quiet scan makes no model call.",
+  "run_id": "verify-20261119T204242Z-ad9d",
+  "seconds": 6.3,
+  "status": "fail",
+  "weight": 2,
+  "would_pass_without_code_gate": false
+}

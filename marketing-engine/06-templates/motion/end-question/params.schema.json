@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "zs-motion-block/end-question/params",
+  "title": "end-question parameters",
+  "description": "Closing question and tomorrow line. Drives the comment or follow.",
+  "type": "object",
+  "properties": {
+    "question": {
+      "type": "string",
+      "title": "A real question we want answered",
+      "default": "What should we build *next*?",
+      "maxLength": 70
+    },
+    "tomorrow": {
+      "type": "string",
+      "title": "Tomorrow line (stakes, no begging)",
+      "default": "Tomorrow: day two. Same desk.",
+      "maxLength": 60
+    }
+  },
+  "additionalProperties": false,
+  "x-block": "end-question",
+  "x-duration_s": 4.0,
+  "x-canvas": "1080x1920@30"
+}

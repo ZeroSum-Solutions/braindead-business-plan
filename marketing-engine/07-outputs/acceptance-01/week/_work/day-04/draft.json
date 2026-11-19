@@ -1,0 +1,58 @@
+{
+  "front": {
+    "date": "2026-11-26",
+    "day": 4,
+    "ending_known": true,
+    "ending_type": "question",
+    "event": "evt_a5f57b0c98ca24f876c8",
+    "evidence": [
+      "https://github.com/ZeroSum-Solutions/zs-agent-business/blob/main/meeting/decisions.md"
+    ],
+    "format": "moment",
+    "pillar": "human",
+    "target_seconds": 12
+  },
+  "lint_rounds": [
+    {
+      "errors": [],
+      "round": 0
+    }
+  ],
+  "sections": {
+    "caption": "No director, no glam. Builders at a laptop, sharing the work.",
+    "check_before_posting": [
+      "Meagan is not in any shot, cut or line of this video.",
+      "No product, company or client name is visible on the screen or in the audio.",
+      "Nothing on screen or in the audio gives a day count or a first post date, because that date is still open.",
+      "Alex is fine with being named in the joke line."
+    ],
+    "cuts": "0:00-0:03 wide handheld shot of the desk, hook line. 0:03-0:06 same shot, slow push in, nobody directs and the joke. 0:06-0:10 hold on the laptop, scripts, calendar and filming when we meet. 0:10-0:12 hold on the desk for the ending question.",
+    "endings": [
+      {
+        "label": "",
+        "text": "Do you need a studio to share your work?",
+        "when": ""
+      }
+    ],
+    "first_line": "No studio, just three builders.",
+    "onscreen_hook": "No studio, just three builders.",
+    "onscreen_text": [
+      "0:00 No studio, just three builders",
+      "0:03 Nobody directs",
+      "0:05 Alex directing was a joke",
+      "0:07 Scripts and calendar together, filmed when we meet"
+    ],
+    "picture": "One builder at a laptop on a plain desk, handheld and wide enough to show the whole setup.",
+    "script": "No studio, just three builders. We decided nobody directs. Someone said Alex would direct. It was a joke. We agreed to build the scripts and the calendar together, and film when we meet.",
+    "shots": {
+      "capture": "vertical 9:16, 4K, 30 fps",
+      "framing": "Handheld phone, wide enough to show the laptop and the plain desk, one builder at work.",
+      "list": [
+        "Wide handheld shot of one builder at a laptop, desk setup in frame, 6 to 8 seconds.",
+        "Slow push in toward the laptop, no readable screen content or names visible, 3 to 4 seconds.",
+        "Held shot of the desk for the ending question, 2 to 3 seconds."
+      ],
+      "location": "The team's usual working desk, no set dressing."
+    }
+  }
+}

@@ -1,0 +1,264 @@
+{
+  "actor": "engine verify (verify-20261119T204242Z-ad9d)",
+  "artefacts": [],
+  "blocker": "CODE gate: BLOCK findings against this file are still open: ['P13-D8-7']",
+  "check_file": "08-audit/checks/D8.py",
+  "checked_at": "2026-11-19T20:46:11Z",
+  "code_gate": {
+    "check_sha256": "65a1bacdbb3f9adb7bc4235e605127419cf0947c4354096b30781244223d357b",
+    "core_ok": false,
+    "core_reason": "BLOCK findings against this file are still open: ['P13-CL-3', 'P13-CL-4', 'P13-CG-3', 'P13-daylib-qc']",
+    "ok": false,
+    "reason": "BLOCK findings against this file are still open: ['P13-D8-7']"
+  },
+  "command": "bin/engine verify D8",
+  "commands": [
+    {
+      "argv": [
+        "uv",
+        "run",
+        "--no-project",
+        "--python",
+        "3.12",
+        "--with",
+        "pytest",
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "03-pipelines/cut/tests"
+      ],
+      "output_sha256": "f89b23f0ff51d78ae09e33e432a06a7573e8f62604fd33c52222e6097fcc286b",
+      "output_tail": "................................................                         [100%]\n48 passed in 2.05s\n",
+      "rc": 0,
+      "secs": 2.2,
+      "timed_out": false,
+      "truncated": false
+    }
+  ],
+  "id": "D8",
+  "inputs": {
+    "07-outputs/acceptance-01/day01/change-request-v2.json": "d2d6853578fcf0418a5cd640c1f98a88059ba1e24071e7de93b12e8a4c8cf7b5",
+    "07-outputs/acceptance-01/day01/change-request-v3.json": "f13975bc9d10cfe3d042224dac3dddeeaa0fd058e610b510140ced5cab3336ac",
+    "07-outputs/acceptance-01/day01/recovery-test.json": "afcd0a2efd9913f36a2d63a5d609285e217aab6f6ea58a528957f3621ce41a37",
+    "07-outputs/acceptance-01/day01/v1/caption-ig.txt": "cbbe2b8328a8d37495ba221bb6d85b20a58d4fa07e3f3e10737c9cf44c5c1f05",
+    "07-outputs/acceptance-01/day01/v1/caption-schedule.json": "5878997538a90551405f98fd2ba2d2d75c8d94a03bad33e1964c75be8ce93991",
+    "07-outputs/acceptance-01/day01/v1/caption-tiktok.txt": "6cb6947c153fdffc0f59460aa6ff5fa7a0363c8898a14385633864ed18dc27f5",
+    "07-outputs/acceptance-01/day01/v1/captions.vtt": "adc1efda0a37bea6da7e6c24e7b2f85ecf3e033c916e9f033c6b6c4dd9d92a3b",
+    "07-outputs/acceptance-01/day01/v1/cover.png": "e47336da641fc2321f6be5190a4de80b43f7887b0192cb7c23a9435dd2430225",
+    "07-outputs/acceptance-01/day01/v1/cut-sheet.md": "2e0a3058b2225c50135aec6de6cb23d2e53fc40c967079e39d0a94570fcae62a",
+    "07-outputs/acceptance-01/day01/v1/edl.json": "4678796fdc9d37d4cfd8a768aa7b8696ca8e5585647c16bff9c9f0ca9db523d4",
+    "07-outputs/acceptance-01/day01/v1/excerpts.json": "dcc94c6a356a3429110d88315e0d363f6cd378d6359288a7c73556f23f64389e",
+    "07-outputs/acceptance-01/day01/v1/final-9x16.mp4": "fefd6e0192cfd918ea32f75528777de7e1714bf3d5d754a2bc54536b6441741c",
+    "07-outputs/acceptance-01/day01/v1/inputs.json": "7ba63e8f8c6ff7c9b38b45ef69c4f339b19895ba429a97734e871c7c7032f565",
+    "07-outputs/acceptance-01/day01/v1/judge.json": "a46929d167906dcbc52d31dcd4336c278167d5170a5f56df7b1710fc585abeff",
+    "07-outputs/acceptance-01/day01/v1/manifest.json": "f17f781739151e4663c58a7a2fd9a39f52d3f647b3bb797455b26baeaba44f11",
+    "07-outputs/acceptance-01/day01/v1/original-excerpts-360.mp4": "2bd0ab3e5c7c748e9efa546980ba871067ba3be272769d135ebf1eb7c3e7caa9",
+    "07-outputs/acceptance-01/day01/v1/post-checklist.md": "d34563401a70fec5d08dd682b4efa6c957194a9023ef4c02732ee95acd064828",
+    "07-outputs/acceptance-01/day01/v1/proof-shot.png": "92f7b4f9e161919aeb4223556dd8d791ebc31a90c2da0e56185688dd9319e621",
+    "07-outputs/acceptance-01/day01/v1/proxy-480.mp4": "8bd8bd832732cb43148f99553a0f3836c78704df9ccf5a83bbf33d600ff3b50a",
+    "07-outputs/acceptance-01/day01/v1/qc.json": "deb536cdb03b6da2ad02c5f8b6f7e47def7afe1193bcd9cce804367b517b2d6e",
+    "07-outputs/acceptance-01/day01/v1/redactions.json": "c7386dd53d758b8e18b01d79cdd3c83f5d0e4e96d37fba7aac90cda37bdfbb66",
+    "07-outputs/acceptance-01/day01/v1/review.html": "635b0e4037c13ea6d2dc78ae0af2585a0835c5e722f06663c9d045ce7c631a7b",
+    "07-outputs/acceptance-01/day01/v1/rights.json": "1972682d363ec54b889753542f9ad883275691b1b6d0d584e6d23f04398dc8eb",
+    "07-outputs/acceptance-01/day01/v2/caption-ig.txt": "cbbe2b8328a8d37495ba221bb6d85b20a58d4fa07e3f3e10737c9cf44c5c1f05",
+    "07-outputs/acceptance-01/day01/v2/caption-schedule.json": "b5e020b2949a35e22eb52d72b0cf2b91cf108a9e37e9096c346cc95f13bcab20",
+    "07-outputs/acceptance-01/day01/v2/caption-tiktok.txt": "6cb6947c153fdffc0f59460aa6ff5fa7a0363c8898a14385633864ed18dc27f5",
+    "07-outputs/acceptance-01/day01/v2/captions.vtt": "bfaf53ff1cffe652d5ab4b8611afe9067320607d836d53dc2c5c8b31d422d0a8",
+    "07-outputs/acceptance-01/day01/v2/cover.png": "8129c9b04f92643d9f0d78c934890712d29e4d6bb76a642d30dc0819d023ca7e",
+    "07-outputs/acceptance-01/day01/v2/cut-sheet.md": "f324b2a128b04f530a1dff1bce4a238388b6d860c48f8cb854268c57ee3e002d",
+    "07-outputs/acceptance-01/day01/v2/edl.json": "1f13f46487bdb00c1ebf9a6679e1c87afc847db86d09155329c3796647f99d8d",
+    "07-outputs/acceptance-01/day01/v2/excerpts.json": "57b60aa36bfd8fadb8cc0b9ad08586d09cf439bcfdd261cb44482a152122fc7e",
+    "07-outputs/acceptance-01/day01/v2/final-9x16.mp4": "090d216458c6637f64935d4d651f27b627d7a9cef2ca2c60ecdb8f4e940eabc4",
+    "07-outputs/acceptance-01/day01/v2/inputs.json": "5084a0615dfda62a3fcf4241795a02036776207b1c732b4f32b091805c56b4dd",
+    "07-outputs/acceptance-01/day01/v2/judge.json": "a46929d167906dcbc52d31dcd4336c278167d5170a5f56df7b1710fc585abeff",
+    "07-outputs/acceptance-01/day01/v2/manifest.json": "96800a01dea291ab41be720f86d67d89657748770e3bb8b5f3b20e80c708329e",
+    "07-outputs/acceptance-01/day01/v2/original-excerpts-360.mp4": "967b4d1cd21b85f14e987b5986dcff24d610f75b830c8041c1908f9a7b639543",
+    "07-outputs/acceptance-01/day01/v2/post-checklist.md": "f5ab646f38827d2aa064f7c8385341baa29d9538a17f782f6eebfed2adc27885",
+    "07-outputs/acceptance-01/day01/v2/proof-shot.png": "a252b34e378c010b0c0f9ff990d7bde6debb52263810937a79a3d8ee903d1fec",
+    "07-outputs/acceptance-01/day01/v2/proxy-480.mp4": "3905acf4673e3c2d17763dea78ffcf5a1dde547539b35032169571bdd53dd95d",
+    "07-outputs/acceptance-01/day01/v2/qc.json": "30a9ee2c16b25f0f34d5bd247904aa234cfee11b8cab56fa6ed664ea375206d4",
+    "07-outputs/acceptance-01/day01/v2/redactions.json": "e02386f23c16345c10d05e1279c243735f63ce168c8c3b9dbaf8b16e85f31096",
+    "07-outputs/acceptance-01/day01/v2/review.html": "8dbdf06b8e5ad81a020e79be4f4d2718eba4d7b96a088b80886e06093790007b",
+    "07-outputs/acceptance-01/day01/v2/rights.json": "1972682d363ec54b889753542f9ad883275691b1b6d0d584e6d23f04398dc8eb",
+    "07-outputs/acceptance-01/day01/v3/caption-ig.txt": "cbbe2b8328a8d37495ba221bb6d85b20a58d4fa07e3f3e10737c9cf44c5c1f05",
+    "07-outputs/acceptance-01/day01/v3/caption-schedule.json": "b061be2b61eb54a4f5d82617709f80c71632cbb0be4426d345152b3f78a82511",
+    "07-outputs/acceptance-01/day01/v3/caption-tiktok.txt": "6cb6947c153fdffc0f59460aa6ff5fa7a0363c8898a14385633864ed18dc27f5",
+    "07-outputs/acceptance-01/day01/v3/captions.vtt": "3d053cd9d866423cb5cd745223b8b2304a8be3510115d25ec04e3cb28573a210",
+    "07-outputs/acceptance-01/day01/v3/cover.png": "403744d934a08526a891a50aaef348676f52c5018919409e73a28fd444f562e4",
+    "07-outputs/acceptance-01/day01/v3/cut-sheet.md": "1abf63ac36586f9495a49f4c6020762f432ae2ddbd6c26e191ba7a7290e023b6",
+    "07-outputs/acceptance-01/day01/v3/edl.json": "f1a84ae2862dd61f5a7b5fe51b3a6de6099e2f2522237b17f75104ac714c5bc9",
+    "07-outputs/acceptance-01/day01/v3/excerpts.json": "7b224f6f6381ce8c7dd2b98c9fbe3aa2dc14e382db7f115b95a1031c49a22c0c",
+    "07-outputs/acceptance-01/day01/v3/final-9x16.mp4": "0554c7898c64a92e56b80fe3688a3f18638a93b844f68824898e6b490cba5286",
+    "07-outputs/acceptance-01/day01/v3/inputs.json": "3b11ded731548cc65afda688397dd841bd965a9cb635cb68ef8cc78fe62de1e6",
+    "07-outputs/acceptance-01/day01/v3/judge.json": "a46929d167906dcbc52d31dcd4336c278167d5170a5f56df7b1710fc585abeff",
+    "07-outputs/acceptance-01/day01/v3/manifest.json": "93082792b4e64af57abb371254be46b095e502f015e3889b24443b753c175e33",
+    "07-outputs/acceptance-01/day01/v3/original-excerpts-360.mp4": "7504c04b48efd677cac389c0a7add2e911ee72180f9a80bafe2f6301f97259c1",
+    "07-outputs/acceptance-01/day01/v3/post-checklist.md": "2f1ded4f543d4f237a8eedf36d720397baed8fa0837aaafe3ee449b90bacd857",
+    "07-outputs/acceptance-01/day01/v3/proof-shot.png": "61dc9959be3facad8ccc7c6a66a4e3e943a37772367fe9b4bdc612b4dfb716a9",
+    "07-outputs/acceptance-01/day01/v3/proxy-480.mp4": "c6d5da541d6c88d5f17f5fe20d2117116460981eebf5057cf86422b418f52296",
+    "07-outputs/acceptance-01/day01/v3/qc.json": "79a826a8bd9a0e60fc63a9fe534ab95f520f8bf7b0f822224866ce219e75ca72",
+    "07-outputs/acceptance-01/day01/v3/redactions.json": "5eae045aeef6bb6e7999ceebffb892d20f606d79fa065897ad608e1c790a3117",
+    "07-outputs/acceptance-01/day01/v3/review.html": "0ae3707cfa1e3b908d554d5ed033d36f29dbbd2e1ecd01ab16a975238cdd4cf8",
+    "07-outputs/acceptance-01/day01/v3/rights.json": "1972682d363ec54b889753542f9ad883275691b1b6d0d584e6d23f04398dc8eb"
+  },
+  "inputs_sha256": "20f2db0e368f6951e0990cbaa66191166993413df2a1f1adb8c7103b7ae529e6",
+  "judge": "CMD plus HUMAN (timed test)",
+  "kind": "row",
+  "observed": "ok Day 1 has the v1 and v2 pack folders (rubric: D checks run on v1 and v2; every version present is measured; the one-caption change is checked below) (['v1', 'v2', 'v3']); ok v1 pack holds every SPEC 3.4 P4 file, every file in the pack is a manifest output, and every manifest output re-hashes (missing []; changed since manifest []; not in manifest []; 19 outputs); ok v1 post-checklist.md carries the AI label step when ai_generated is true (ai_generated True); ok v1 review.html is offline (parsed: no external src, link, poster, srcset, CSS url or @import, no network call in scripts) and every local link resolves (external []; unresolved []; local links ['captions.vtt', 'cover.png', 'original-excerpts-360.mp4', 'proof-shot.png', 'proxy-480.mp4']); ok v1 review.html has every section (rights, proof, captions, compare, overlay, rules, privacy, QC, request, files) (missing []); ok v1 review.html lists nine named rules and every cut of edl.json at the same time (0.05 s), each replayable 2 s either side (replayCut defined and called) (9/9 named rules; 6 cuts vs edl 6; cuts off time []; replayCut defined True, calls 1); ok v1 review.html has the IG and TikTok overlay crops and the 'restore the word at 00:12' request box (zones ['tiktok', 'reels', 'shorts', 'caption_band']); ok v1 review.html names the digest of the final it describes, and it matches the bytes on disk (fefd6e0192cfd918); ok v2 pack holds every SPEC 3.4 P4 file, every file in the pack is a manifest output, and every manifest output re-hashes (missing []; changed since manifest []; not in manifest []; 19 outputs); ok v2 post-checklist.md carries the AI label step when ai_generated is true (ai_generated True); ok v2 review.html is offline (parsed: no external src, link, poster, srcset, CSS url or @import, no network call in scripts) and every local link resolves (external []; unresolved []; local links ['captions.vtt', 'cover.png', 'original-excerpts-360.mp4', 'proof-shot.png', 'proxy-480.mp4']); ok v2 review.html has every section (rights, proof, captions, compare, overlay, rules, privacy, QC, request, files) (missing []); ok v2 review.html lists nine named rules and every cut of edl.json at the same time (0.05 s), each replayable 2 s either side (replayCut defined and called) (9/9 named rules; 7 cuts vs edl 7; cuts off time []; replayCut defined True, calls 1); ok v2 review.html has the IG and TikTok overlay crops and the 'restore the word at 00:12' request box (zones ['tiktok', 'reels', 'shorts', 'caption_band']); ok v2 review.html names the digest of the final it describes, and it matches the bytes on disk (090d216458c6637f); ok v3 pack holds every SPEC 3.4 P4 file, every file in the pack is a manifest output, and every manifest output re-hashes (missing []; changed since manifest []; not in manifest []; 19 outputs); ok v3 post-checklist.md carries the AI label step when ai_generated is true (ai_generated True); ok v3 review.html is offline (parsed: no external src, link, poster, srcse",
+  "parts": [
+    {
+      "detail": "['v1', 'v2', 'v3']",
+      "name": "Day 1 has the v1 and v2 pack folders (rubric: D checks run on v1 and v2; every version present is measured; the one-caption change is checked below)",
+      "ok": true
+    },
+    {
+      "detail": "missing []; changed since manifest []; not in manifest []; 19 outputs",
+      "name": "v1 pack holds every SPEC 3.4 P4 file, every file in the pack is a manifest output, and every manifest output re-hashes",
+      "ok": true
+    },
+    {
+      "detail": "ai_generated True",
+      "name": "v1 post-checklist.md carries the AI label step when ai_generated is true",
+      "ok": true
+    },
+    {
+      "detail": "external []; unresolved []; local links ['captions.vtt', 'cover.png', 'original-excerpts-360.mp4', 'proof-shot.png', 'proxy-480.mp4']",
+      "name": "v1 review.html is offline (parsed: no external src, link, poster, srcset, CSS url or @import, no network call in scripts) and every local link resolves",
+      "ok": true
+    },
+    {
+      "detail": "missing []",
+      "name": "v1 review.html has every section (rights, proof, captions, compare, overlay, rules, privacy, QC, request, files)",
+      "ok": true
+    },
+    {
+      "detail": "9/9 named rules; 6 cuts vs edl 6; cuts off time []; replayCut defined True, calls 1",
+      "name": "v1 review.html lists nine named rules and every cut of edl.json at the same time (0.05 s), each replayable 2 s either side (replayCut defined and called)",
+      "ok": true
+    },
+    {
+      "detail": "zones ['tiktok', 'reels', 'shorts', 'caption_band']",
+      "name": "v1 review.html has the IG and TikTok overlay crops and the 'restore the word at 00:12' request box",
+      "ok": true
+    },
+    {
+      "detail": "fefd6e0192cfd918",
+      "name": "v1 review.html names the digest of the final it describes, and it matches the bytes on disk",
+      "ok": true
+    },
+    {
+      "detail": "missing []; changed since manifest []; not in manifest []; 19 outputs",
+      "name": "v2 pack holds every SPEC 3.4 P4 file, every file in the pack is a manifest output, and every manifest output re-hashes",
+      "ok": true
+    },
+    {
+      "detail": "ai_generated True",
+      "name": "v2 post-checklist.md carries the AI label step when ai_generated is true",
+      "ok": true
+    },
+    {
+      "detail": "external []; unresolved []; local links ['captions.vtt', 'cover.png', 'original-excerpts-360.mp4', 'proof-shot.png', 'proxy-480.mp4']",
+      "name": "v2 review.html is offline (parsed: no external src, link, poster, srcset, CSS url or @import, no network call in scripts) and every local link resolves",
+      "ok": true
+    },
+    {
+      "detail": "missing []",
+      "name": "v2 review.html has every section (rights, proof, captions, compare, overlay, rules, privacy, QC, request, files)",
+      "ok": true
+    },
+    {
+      "detail": "9/9 named rules; 7 cuts vs edl 7; cuts off time []; replayCut defined True, calls 1",
+      "name": "v2 review.html lists nine named rules and every cut of edl.json at the same time (0.05 s), each replayable 2 s either side (replayCut defined and called)",
+      "ok": true
+    },
+    {
+      "detail": "zones ['tiktok', 'reels', 'shorts', 'caption_band']",
+      "name": "v2 review.html has the IG and TikTok overlay crops and the 'restore the word at 00:12' request box",
+      "ok": true
+    },
+    {
+      "detail": "090d216458c6637f",
+      "name": "v2 review.html names the digest of the final it describes, and it matches the bytes on disk",
+      "ok": true
+    },
+    {
+      "detail": "missing []; changed since manifest []; not in manifest []; 19 outputs",
+      "name": "v3 pack holds every SPEC 3.4 P4 file, every file in the pack is a manifest output, and every manifest output re-hashes",
+      "ok": true
+    },
+    {
+      "detail": "ai_generated True",
+      "name": "v3 post-checklist.md carries the AI label step when ai_generated is true",
+      "ok": true
+    },
+    {
+      "detail": "external []; unresolved []; local links ['captions.vtt', 'cover.png', 'original-excerpts-360.mp4', 'proof-shot.png', 'proxy-480.mp4']",
+      "name": "v3 review.html is offline (parsed: no external src, link, poster, srcset, CSS url or @import, no network call in scripts) and every local link resolves",
+      "ok": true
+    },
+    {
+      "detail": "missing []",
+      "name": "v3 review.html has every section (rights, proof, captions, compare, overlay, rules, privacy, QC, request, files)",
+      "ok": true
+    },
+    {
+      "detail": "9/9 named rules; 6 cuts vs edl 6; cuts off time []; replayCut defined True, calls 1",
+      "name": "v3 review.html lists nine named rules and every cut of edl.json at the same time (0.05 s), each replayable 2 s either side (replayCut defined and called)",
+      "ok": true
+    },
+    {
+      "detail": "zones ['tiktok', 'reels', 'shorts', 'caption_band']",
+      "name": "v3 review.html has the IG and TikTok overlay crops and the 'restore the word at 00:12' request box",
+      "ok": true
+    },
+    {
+      "detail": "0554c7898c64a92e",
+      "name": "v3 review.html names the digest of the final it describes, and it matches the bytes on disk",
+      "ok": true
+    },
+    {
+      "detail": "from/to 1/2; wall 124.7 s; v1 hash match True; v2 hash match True",
+      "name": "a change request made v2 from v1 in 10 minutes or less and v1 is byte-for-byte intact (manifest hashes on record equal the files now)",
+      "ok": true
+    },
+    {
+      "detail": "from/to 2/3; wall 126.5 s; 1 resolved; v2 hash match True; v3 hash match True; v1 intact True",
+      "name": "a one-caption change made v3 from v2 in 5 minutes or less ('restore the word at 00:08'), v1 and v2 intact",
+      "ok": true
+    },
+    {
+      "detail": "fefd6e0192cf vs 090d216458c6",
+      "name": "v1 and v2 are different files: an approval bound to v1's bytes cannot cover v2",
+      "ok": true
+    },
+    {
+      "detail": "allowed [True, False, False, False, True, False]; digests differ True; changed 10 fields; tick follows ledger True",
+      "name": "approval demo re-run here on copies of v1 and v2: v1 approved by a person, then refused for v2 before and after it is registered, v1 refused once v2 exists, v2 allowed by its own reply, and the tick follows the ledger",
+      "ok": true
+    },
+    {
+      "detail": "kill exit -9, replay files ['final-9x16.mp4'], edl identical True",
+      "name": "a killed render leaves no final, and the replay gives one canonical file: nothing partial left, same EDL, no model call",
+      "ok": true
+    },
+    {
+      "detail": "48 passed; exit 0",
+      "name": "pytest 03-pipelines/cut/tests (revise, replay, pack, review page)",
+      "ok": true
+    }
+  ],
+  "passed": false,
+  "points": 0,
+  "proof": "`O/day01/v1/`, `O/day01/v2/`, `A/checks/D8.json`",
+  "requirement": "Review pack complete: all files in SPEC 3.4 P4. `review.html` runs offline and lets a reviewer replay 2 s either side of each cut, see IG and TikTok overlay crops, read the nine rules, and enter \"restore the word at 00:12\". A change request produces `v2` in 10 minutes or less (a one-caption change in 5 or less), v1 stays intact, and the v1 approval fails on v2. Unfamiliar-reviewer test: proof shot, rights line and both captions found in 90 s or less (timed record). A killed render replays to one canonical file.",
+  "run_id": "verify-20261119T204242Z-ad9d",
+  "seconds": 2.5,
+  "status": "fail",
+  "waiting_for": "a reviewer who did not build the pack, plus a second person with a stopwatch: D8-timed-review (see 08-audit/acceptance-01/decisions.jsonl)",
+  "waiting_on_person": true,
+  "weight": 3,
+  "would_pass_without_code_gate": false
+}

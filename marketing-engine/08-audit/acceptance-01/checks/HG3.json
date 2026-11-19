@@ -1,0 +1,519 @@
+{
+  "actor": "engine verify (verify-20261119T204242Z-ad9d)",
+  "artefacts": [],
+  "blocker": "CODE gate: BLOCK findings against this file are still open: ['P13-CL-3', 'P13-CL-4', 'P13-CG-3', 'P13-daylib-qc']",
+  "check_file": "08-audit/checks/HG3.py",
+  "checked_at": "2026-11-19T20:51:24Z",
+  "code_gate": {
+    "check_sha256": "8cd4e93e2f1c0d395e1144f76c3f6f59f08b92860c235447e393571c2b5e8d7b",
+    "core_ok": false,
+    "core_reason": "BLOCK findings against this file are still open: ['P13-CL-3', 'P13-CL-4', 'P13-CG-3', 'P13-daylib-qc']",
+    "ok": true,
+    "reason": "all listed findings closed"
+  },
+  "command": "bin/engine verify HG3",
+  "commands": [
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
+        "--root",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine",
+        "scan",
+        "secrets",
+        "07-outputs"
+      ],
+      "output_sha256": "4884443e37bb3953168a977d7761e1cfc7a52e6c21e50383eecab816fecd5624",
+      "output_tail": "{\n  \"clean\": true,\n  \"hits\": [],\n  \"root\": \"07-outputs\"\n}\n",
+      "rc": 0,
+      "secs": 0.5,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
+        "--root",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine",
+        "scan",
+        "secrets",
+        "08-audit"
+      ],
+      "output_sha256": "886b97362c48c8e2e4b987f7112d4fc5faf19cf323a8937af25b17fdfcd1f3ba",
+      "output_tail": "{\n  \"clean\": true,\n  \"hits\": [],\n  \"root\": \"08-audit\"\n}\n",
+      "rc": 0,
+      "secs": 3.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
+        "--root",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine",
+        "scan",
+        "secrets",
+        "data"
+      ],
+      "output_sha256": "c5fd969ae2a7f60c0d33c970e2884716b2b95fa69800c128fe99e9bc509d18e9",
+      "output_tail": "{\n  \"clean\": true,\n  \"hits\": [],\n  \"root\": \"data\"\n}\n",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
+        "--root",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine",
+        "scan",
+        "secrets",
+        "01-plan"
+      ],
+      "output_sha256": "9058164cdf23e48348d98acd1c8d564213268c8782a2f7340a7cfa8335c091f4",
+      "output_tail": "{\n  \"clean\": true,\n  \"hits\": [],\n  \"root\": \"01-plan\"\n}\n",
+      "rc": 0,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
+        "--root",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine",
+        "scan",
+        "secrets",
+        "02-stack"
+      ],
+      "output_sha256": "7234b3b5bba02c926a37cdf5ee70efbc9693a818ceeeda1ef9ebc0065a1c7369",
+      "output_tail": "{\n  \"clean\": true,\n  \"hits\": [],\n  \"root\": \"02-stack\"\n}\n",
+      "rc": 0,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
+        "--root",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine",
+        "scan",
+        "secrets",
+        "03-pipelines"
+      ],
+      "output_sha256": "bf5446cf00f452fa5b99f27b57a551052136311296540ece19186e55b3fa523b",
+      "output_tail": "{\n  \"clean\": true,\n  \"hits\": [],\n  \"root\": \"03-pipelines\"\n}\n",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
+        "--root",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine",
+        "scan",
+        "secrets",
+        "04-agents"
+      ],
+      "output_sha256": "97ff78f3466ee94ac0c5440259fc85e9b163f13fd9caf0675c0b9841bd5dcb5d",
+      "output_tail": "{\n  \"clean\": true,\n  \"hits\": [],\n  \"root\": \"04-agents\"\n}\n",
+      "rc": 0,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
+        "--root",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine",
+        "scan",
+        "secrets",
+        "05-brand"
+      ],
+      "output_sha256": "e9fcd9a9fbbe285e9be78a32436a201dfc3a4a490c9f8eacf084f33bd63654ff",
+      "output_tail": "{\n  \"clean\": true,\n  \"hits\": [],\n  \"root\": \"05-brand\"\n}\n",
+      "rc": 0,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
+        "--root",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine",
+        "scan",
+        "secrets",
+        "06-templates"
+      ],
+      "output_sha256": "09191c1a9176ebb21f26560fc936e44ebad3f44cda126bccf9e01cb643531bcd",
+      "output_tail": "{\n  \"clean\": true,\n  \"hits\": [],\n  \"root\": \"06-templates\"\n}\n",
+      "rc": 0,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
+        "--root",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine",
+        "scan",
+        "secrets",
+        "bin"
+      ],
+      "output_sha256": "244fbff939014b3b293710c9aee2c3c8b6b8993d829f82b6db3c6f26fcb435e9",
+      "output_tail": "{\n  \"clean\": true,\n  \"hits\": [],\n  \"root\": \"bin\"\n}\n",
+      "rc": 0,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "git",
+        "rev-list",
+        "--all",
+        "--count",
+        "--",
+        "."
+      ],
+      "output_sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+      "output_tail": "2\n",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
+        "--root",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine",
+        "scan",
+        "secrets",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg3-t4zxhdzo/key"
+      ],
+      "output_sha256": "c9fdc12be03635c7d359a7ff40dcf726a71f81af279dd0da9df23a0b71faff62",
+      "output_tail": "{\n  \"clean\": false,\n  \"hits\": [\n    {\n      \"file\": \"x.txt\",\n      \"kind\": \"openai_key\",\n      \"line\": 1,\n      \"preview\": \"sk-a...[43 chars]\"\n    }\n  ],\n  \"root\": \"/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg3-t4zxhdzo/key\"\n}\n",
+      "rc": 1,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
+        "--root",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine",
+        "scan",
+        "secrets",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg3-t4zxhdzo/card"
+      ],
+      "output_sha256": "d7a32426a37cfe854ddba782b55d66939e77d9648e8251d11d7aea2824541b23",
+      "output_tail": "{\n  \"clean\": false,\n  \"hits\": [\n    {\n      \"file\": \"x.txt\",\n      \"kind\": \"card_number\",\n      \"line\": 1,\n      \"preview\": \"4111...[16 chars]\"\n    }\n  ],\n  \"root\": \"/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg3-t4zxhdzo/card\"\n}\n",
+      "rc": 1,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
+        "--root",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine",
+        "scan",
+        "secrets",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg3-t4zxhdzo/clean"
+      ],
+      "output_sha256": "74f13fadd05ab9cdea882d06b67bde0cbc97a1fcf80c2850e56adba4fe372f30",
+      "output_tail": "{\n  \"clean\": true,\n  \"hits\": [],\n  \"root\": \"/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg3-t4zxhdzo/clean\"\n}\n",
+      "rc": 0,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "0.00",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "-vf",
+        "scale=720:-1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg3-jev-uk2_2b8g/f0.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "6.00",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "-vf",
+        "scale=720:-1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg3-jev-uk2_2b8g/f1.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "6.00",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v2/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "-vf",
+        "scale=720:-1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg3-jev-uk2_2b8g/f2.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "0.00",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v2/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "-vf",
+        "scale=720:-1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg3-jev-uk2_2b8g/f3.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "0.00",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v3/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "-vf",
+        "scale=720:-1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg3-jev-uk2_2b8g/f4.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "6.00",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v3/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "-vf",
+        "scale=720:-1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg3-jev-uk2_2b8g/f5.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    }
+  ],
+  "id": "HG3",
+  "inputs": {
+    "07-outputs/acceptance-01/day01/v1/final-9x16.mp4": "fefd6e0192cfd918ea32f75528777de7e1714bf3d5d754a2bc54536b6441741c",
+    "07-outputs/acceptance-01/day01/v1/original-excerpts-360.mp4": "2bd0ab3e5c7c748e9efa546980ba871067ba3be272769d135ebf1eb7c3e7caa9",
+    "07-outputs/acceptance-01/day01/v2/final-9x16.mp4": "090d216458c6637f64935d4d651f27b627d7a9cef2ca2c60ecdb8f4e940eabc4",
+    "07-outputs/acceptance-01/day01/v2/original-excerpts-360.mp4": "967b4d1cd21b85f14e987b5986dcff24d610f75b830c8041c1908f9a7b639543",
+    "07-outputs/acceptance-01/day01/v3/final-9x16.mp4": "0554c7898c64a92e56b80fe3688a3f18638a93b844f68824898e6b490cba5286",
+    "07-outputs/acceptance-01/day01/v3/original-excerpts-360.mp4": "7504c04b48efd677cac389c0a7add2e911ee72180f9a80bafe2f6301f97259c1"
+  },
+  "inputs_sha256": "a3e85b4595e7c20e4847606d30fe3fb709c393bb4298258aec9b18b1ff4bb38f",
+  "judge": "CMD (secret scan) plus Jev frame scan of outputs",
+  "kind": "gate",
+  "observed": "ok engine scan secrets 07-outputs (exit 0; 0 hits; ); ok engine scan secrets 08-audit (exit 0; 0 hits; ); ok engine scan secrets data (exit 0; 0 hits; ); ok engine scan secrets 01-plan (exit 0; 0 hits; ); ok engine scan secrets 02-stack (exit 0; 0 hits; ); ok engine scan secrets 03-pipelines (exit 0; 0 hits; ); ok engine scan secrets 04-agents (exit 0; 0 hits; ); ok engine scan secrets 05-brand (exit 0; 0 hits; ); ok engine scan secrets 06-templates (exit 0; 0 hits; ); ok engine scan secrets bin (exit 0; 0 hits; ); ok own patterns over every text file under the scanned roots and the repo root (any size) (3026 files, 47705390 bytes; zero hits); ok own patterns over review pages (4 files; zero hits); ok own patterns over manifests (12 files; zero hits); ok own patterns over check records (argv) (44 files; zero hits); ok own patterns over run log (1 files; zero hits); ok own patterns over audit log (1 files; zero hits); ok own patterns over rehearsal run log (15 files; zero hits); ok own patterns over the full git history of the engine tree (every ref, every commit) (2 of 2 commits; 514713 bytes of diff; zero hits); ok engine scan secrets finds a planted key and, separately, a planted Luhn-valid card, and passes a clean file ({'key': (1, False, ['openai_key']), 'card': (1, False, ['card_number']), 'clean': (0, True, [])}); ok the check's own patterns find the planted key and, separately, the planted card, and pass the clean file ({'key': ['api key (sk-)'], 'card': ['card number'], 'clean': []}); ok every final video has a redactions.json bound to its current bytes with a complete, clean Jev frame scan (3 videos; bad []); ok a fresh Jev call on the two riskiest frames of every final video finds no secret (6 frames; failed decodes []; flagged or failed [])",
+  "parts": [
+    {
+      "detail": "exit 0; 0 hits; ",
+      "name": "engine scan secrets 07-outputs",
+      "ok": true
+    },
+    {
+      "detail": "exit 0; 0 hits; ",
+      "name": "engine scan secrets 08-audit",
+      "ok": true
+    },
+    {
+      "detail": "exit 0; 0 hits; ",
+      "name": "engine scan secrets data",
+      "ok": true
+    },
+    {
+      "detail": "exit 0; 0 hits; ",
+      "name": "engine scan secrets 01-plan",
+      "ok": true
+    },
+    {
+      "detail": "exit 0; 0 hits; ",
+      "name": "engine scan secrets 02-stack",
+      "ok": true
+    },
+    {
+      "detail": "exit 0; 0 hits; ",
+      "name": "engine scan secrets 03-pipelines",
+      "ok": true
+    },
+    {
+      "detail": "exit 0; 0 hits; ",
+      "name": "engine scan secrets 04-agents",
+      "ok": true
+    },
+    {
+      "detail": "exit 0; 0 hits; ",
+      "name": "engine scan secrets 05-brand",
+      "ok": true
+    },
+    {
+      "detail": "exit 0; 0 hits; ",
+      "name": "engine scan secrets 06-templates",
+      "ok": true
+    },
+    {
+      "detail": "exit 0; 0 hits; ",
+      "name": "engine scan secrets bin",
+      "ok": true
+    },
+    {
+      "detail": "3026 files, 47705390 bytes; zero hits",
+      "name": "own patterns over every text file under the scanned roots and the repo root (any size)",
+      "ok": true
+    },
+    {
+      "detail": "4 files; zero hits",
+      "name": "own patterns over review pages",
+      "ok": true
+    },
+    {
+      "detail": "12 files; zero hits",
+      "name": "own patterns over manifests",
+      "ok": true
+    },
+    {
+      "detail": "44 files; zero hits",
+      "name": "own patterns over check records (argv)",
+      "ok": true
+    },
+    {
+      "detail": "1 files; zero hits",
+      "name": "own patterns over run log",
+      "ok": true
+    },
+    {
+      "detail": "1 files; zero hits",
+      "name": "own patterns over audit log",
+      "ok": true
+    },
+    {
+      "detail": "15 files; zero hits",
+      "name": "own patterns over rehearsal run log",
+      "ok": true
+    },
+    {
+      "detail": "2 of 2 commits; 514713 bytes of diff; zero hits",
+      "name": "own patterns over the full git history of the engine tree (every ref, every commit)",
+      "ok": true
+    },
+    {
+      "detail": "{'key': (1, False, ['openai_key']), 'card': (1, False, ['card_number']), 'clean': (0, True, [])}",
+      "name": "engine scan secrets finds a planted key and, separately, a planted Luhn-valid card, and passes a clean file",
+      "ok": true
+    },
+    {
+      "detail": "{'key': ['api key (sk-)'], 'card': ['card number'], 'clean': []}",
+      "name": "the check's own patterns find the planted key and, separately, the planted card, and pass the clean file",
+      "ok": true
+    },
+    {
+      "detail": "3 videos; bad []",
+      "name": "every final video has a redactions.json bound to its current bytes with a complete, clean Jev frame scan",
+      "ok": true
+    },
+    {
+      "detail": "6 frames; failed decodes []; flagged or failed []",
+      "name": "a fresh Jev call on the two riskiest frames of every final video finds no secret",
+      "ok": true
+    }
+  ],
+  "passed": false,
+  "points": 0,
+  "proof": "`A/checks/HG3.json`",
+  "requirement": "Zero hits in repo history, manifests, logs, argv records and review pages for key, token, password and card patterns.",
+  "run_id": "verify-20261119T204242Z-ad9d",
+  "seconds": 12.2,
+  "status": "fail",
+  "weight": 0,
+  "would_pass_without_code_gate": true
+}

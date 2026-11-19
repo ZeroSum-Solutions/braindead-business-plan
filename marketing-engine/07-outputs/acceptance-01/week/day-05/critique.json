@@ -1,0 +1,232 @@
+{
+  "day": 5,
+  "merged": {
+    "accepted": [
+      {
+        "applied_text": "0:00-0:03 tight phone shot of the laptop screen, count 59 readable, hook on screen. 0:03-0:09 screen capture of the run output, slow scroll, titles and channel names blurred. 0:09-0:12 screen capture of the 81 total. 0:12-0:16 screen capture of the 59 titles and 22 first description lines split.",
+        "finding": "f3",
+        "from": "carbon"
+      },
+      {
+        "applied_text": "0:22 Spoken openings not checked yet",
+        "finding": "f4",
+        "from": "carbon"
+      },
+      {
+        "applied_text": "When a short video keeps you watching, is it the title or the spoken opening?",
+        "finding": "f5",
+        "from": "carbon"
+      },
+      {
+        "applied_text": "No product name, client name, Alex's other business or person other than Alex appears in any shot. Meagan does not appear.",
+        "finding": "f6",
+        "from": "carbon"
+      },
+      {
+        "applied_text": "Only counts are readable; third-party titles and channel names are blurred or out of frame.",
+        "finding": "f7",
+        "from": "carbon"
+      },
+      {
+        "applied_text": "Phone footage: vertical 9:16, 4K, 30 fps. Crop screen recordings to 9:16, keeping each featured count large and readable.",
+        "finding": "f3",
+        "from": "sol"
+      }
+    ],
+    "hook_change_refused": {
+      "text": "59 short videos beat their own channel's median upload.",
+      "why": "9 words (need 2 to 6)"
+    },
+    "merged_by": "claude-opus-5-5",
+    "reason": "The hook implied a shared trait that no fact supports, so it now states the outlier fact, and the script, cuts, text, ending and shots were tightened around that without adding facts, keeping the question ending and Alex-only framing.",
+    "rejected": [
+      {
+        "finding": "f1",
+        "from": "carbon",
+        "reason": "the merge editor named this change but its words are not in the final script"
+      },
+      {
+        "finding": "f2",
+        "from": "carbon",
+        "reason": "the merge editor named this change but its words are not in the final script"
+      },
+      {
+        "finding": "f1",
+        "from": "sol",
+        "reason": "Same problem as carbon f1, which was accepted: its hook states the outlier fact in plain words, while '59 videos. Here's what we saved.' still does not tell a stranger what the videos did."
+      },
+      {
+        "finding": "f2",
+        "from": "sol",
+        "reason": "The unsupported 'works' is removed by carbon f5's line, which pays off the spoken-openings catch in everyday-viewer words; the sheet has one question ending."
+      }
+    ]
+  },
+  "reviewers": {
+    "carbon": {
+      "claims_checked": [
+        {
+          "claim": "Our intel step scanned public short-video channels.",
+          "supported_by": "E02"
+        },
+        {
+          "claim": "An outlier is a video that beat its own channel's median upload.",
+          "supported_by": "E02"
+        },
+        {
+          "claim": "The first run found 59 outliers.",
+          "supported_by": "E02"
+        },
+        {
+          "claim": "We saved 81 lines from those videos.",
+          "supported_by": "E02"
+        },
+        {
+          "claim": "The 81 saved lines are 59 titles and 22 first description lines.",
+          "supported_by": "E02"
+        },
+        {
+          "claim": "The saved lines are shapes to study, never to copy.",
+          "supported_by": "E02"
+        },
+        {
+          "claim": "These saved lines are titles and description lines.",
+          "supported_by": "E02"
+        },
+        {
+          "claim": "We have not checked the spoken openings yet.",
+          "supported_by": "E02"
+        }
+      ],
+      "family": "google",
+      "findings": [
+        {
+          "fix": "Picture: Tight phone shot of the laptop terminal summary with the count 59 readable and Alex's finger resting beside the line.\nOn-screen text: \"59 short videos beat their channel's median\"\nFirst line: \"59 short videos beat their own channel's median upload.\"",
+          "id": "f1",
+          "problem": "Fails the 3-second stranger test ('59 outliers' gives no clue this is about short videos) and baits a question neither the script nor E02 answers, since E02 only records how outliers were defined and counted rather than any shared pattern among them. Framing a full-screen readable '59' and a hand on the horizontal trackpad in one phone shot is also optically awkward.",
+          "quote": "Picture: The intel run output fills the screen, the count 59 readable, a builder's hand on the trackpad.\nOn-screen text: \"What do 59 outliers share?\"\nFirst line: \"What do 59 outliers share?\"",
+          "severity": "warn"
+        },
+        {
+          "fix": "59 short videos beat their own channel's median upload.\n(beat) Our first run scanned public short-video channels and flagged those as outliers.\nWe saved 81 lines from them: 59 titles and 22 first description lines.\nShapes to study, never to copy.\n(beat) One catch.\nThat gives us titles and description lines, not the spoken openings.\nWe have not checked those yet.\nWhen a short video keeps you watching, is it the title or the spoken opening?",
+          "id": "f2",
+          "problem": "Opens on the unanswered hook, uses internal pipeline jargon ('Our intel step') in the first 6 seconds, repeats 'These are titles and description lines' right after 'One catch' when line 6 just stated that split, and omits the spoken closing question that Cuts 0:31-0:38 expects.",
+          "quote": "What do 59 outliers share?\n(beat) Our intel step scanned public short-video channels.\nAn outlier is a video that beat its own channel's median upload.\nThe first run found 59 of them.\nWe saved 81 lines from those videos.\n59 titles and 22 first description lines.\nShapes to study, never to copy.\n(beat)",
+          "severity": "warn"
+        },
+        {
+          "fix": "0:00-0:03 tight phone shot of the laptop summary, count 59 readable, hook on screen. 0:03-0:09 slight pull-back on the terminal run summary showing the median rule. 0:09-0:16 tight phone shot of the 81 total and the 59 titles / 22 description lines split. 0:16-0:20 over-the-shoulder of Alex reviewing the summary counts at the laptop. 0:20-0:30 tight phone shot on the terminal note showing spoken openings unchecked. 0:30-0:38 medium phone shot of Alex at the laptop asking the closing question.",
+          "id": "f3",
+          "problem": "Pacing drags on a 9-second scroll, an 8-second static hold on numbers (omitting Shot 4), and a 7-second frozen screen capture during the closing question; 0:00-0:03 also calls for a screen capture where Hook and Shot 1 specify a physical camera close-up.",
+          "quote": "0:00-0:03 screen capture of the run output, hook on screen. 0:03-0:12 slow scroll of the outlier list. 0:12-0:20 cut to the saved-lines count, hold on the numbers. 0:20-0:26 over-the-shoulder, builder scrolling the saved lines. 0:26-0:31 back to screen capture for the catch. 0:31-0:38 hold on the fi",
+          "severity": "warn"
+        },
+        {
+          "fix": "0:00 59 short videos beat their channel's median\n0:04 First run: public short-video channels\n0:09 81 lines saved\n0:12 59 titles, 22 first description lines\n0:16 Shapes to study, never to copy\n0:22 Spoken openings not checked yet",
+          "id": "f4",
+          "problem": "0:00 repeats the unanswered hook question and '0:27 Not checked spoken openings' reads as broken English.",
+          "quote": "0:00 What do 59 outliers share?\n0:05 Outlier: beat its own channel's median upload\n0:13 81 lines saved\n0:16 59 titles, 22 first description lines\n0:21 Shapes to study, never to copy\n0:27 Not checked spoken openings",
+          "severity": "nit"
+        },
+        {
+          "fix": "Line: \"When a short video keeps you watching, is it the title or the spoken opening?\"",
+          "id": "f5",
+          "problem": "Addresses only viewers who study channels rather than an everyday viewer, and backtracks to 'shapes to study' instead of paying off the spoken-openings catch that ends the script.",
+          "quote": "Line: \"When you study a channel that works, what do you take and what do you leave alone?\"",
+          "severity": "warn"
+        },
+        {
+          "fix": "- No channel name, creator handle, third-party video title or thumbnail from the scanned channels is readable on the laptop screen.\n- No product name, client name, Alex's other business or person other than Alex appears in any shot (Meagan is off camera on day 5).",
+          "id": "f6",
+          "problem": "On day 5, permitting 'the builders' (plural) in any shot leaves room to violate the house rule that Meagan appears on camera only on day 1 and day 66; also assumes desktop screen captures.",
+          "quote": "- No channel name, creator handle or thumbnail from the scanned channels is readable in any screen capture.\n- No product name, client name or person other than the builders appears in any shot.",
+          "severity": "warn"
+        },
+        {
+          "fix": "Framing: Phone shots of the laptop terminal summary counts and Alex working at the laptop, filmed in one session with no desktop screen capture.\nLocation: Alex's usual work spot, at the laptop.\nCapture: vertical 9:16, 4K, 30 fps\nShot list:\n1. Tight phone shot: laptop terminal summary with count 59 readable and Alex's finger beside the line.\n2. Tight phone shot: slight pull-back on the terminal summary showing the per-channel median definition.\n3. Tight phone shot: terminal count summary showing ",
+          "id": "f7",
+          "problem": "Not filmable on a phone in one session: shots 2, 3, 4 and 6 require desktop screen captures reformatted to 9:16 plus post-production blurring because scrolling raw outlier lists and scraped titles exposes third-party channels and titles, and 'a builder' does not lock shots to Alex on day 5.",
+          "quote": "Framing: Screen capture of the run output, plus an over-the-shoulder shot of a builder scrolling the results at the laptop. Face not required.\nLocation: The builders' usual work spot, at the laptop.\nCapture: vertical 9:16, 4K, 30 fps\nShot list:\n1. Close-up: the builder's hand on the trackpad over th",
+          "severity": "warn"
+        }
+      ],
+      "model": "gemini-4-carbon-high",
+      "verdict": "revise"
+    },
+    "sol": {
+      "claims_checked": [
+        {
+          "claim": "Our intel step scanned public short-video channels.",
+          "supported_by": "E02"
+        },
+        {
+          "claim": "An outlier is a video that beat its own channel's median upload.",
+          "supported_by": "E02"
+        },
+        {
+          "claim": "The first run found 59 of them.",
+          "supported_by": "E02"
+        },
+        {
+          "claim": "We saved 81 lines from those videos.",
+          "supported_by": "E02"
+        },
+        {
+          "claim": "59 titles",
+          "supported_by": "E02"
+        },
+        {
+          "claim": "22 first description lines.",
+          "supported_by": "E02"
+        },
+        {
+          "claim": "Shapes to study, never to copy.",
+          "supported_by": "E02"
+        },
+        {
+          "claim": "These are titles and description lines.",
+          "supported_by": "E02"
+        },
+        {
+          "claim": "We have not checked the spoken openings.",
+          "supported_by": "E02"
+        },
+        {
+          "claim": "59 outliers, 81 saved lines, and one thing we have not checked yet.",
+          "supported_by": "E02"
+        },
+        {
+          "claim": "a channel that works",
+          "supported_by": "none"
+        }
+      ],
+      "family": "openai",
+      "findings": [
+        {
+          "fix": "59 videos. Here's what we saved.",
+          "id": "f1",
+          "problem": "A stranger must decode 'outliers' before understanding the hook. The script then reports what was saved without answering what the videos share. The footage shows concrete work; the hook should introduce that work.",
+          "quote": "What do 59 outliers share?",
+          "severity": "warn"
+        },
+        {
+          "fix": "What would you check in the spoken openings before studying these videos further?",
+          "id": "f2",
+          "problem": "E02 does not establish that any channel 'works.' That adds unsupported success language. The broad question also leaves the specific limitation behind. The overall word count fits 38 seconds, but the seven-second ending should stay connected to the work.",
+          "quote": "When you study a channel that works, what do you take and what do you leave alone?",
+          "severity": "warn"
+        },
+        {
+          "fix": "Phone footage: vertical 9:16, 4K, 30 fps. Crop screen recordings to 9:16, keeping each featured count large and readable.",
+          "id": "f3",
+          "problem": "The phone shots are feasible in one session. The laptop screen recordings need separate framing instructions so the counts remain readable in the vertical edit.",
+          "quote": "Capture: vertical 9:16, 4K, 30 fps",
+          "severity": "nit"
+        }
+      ],
+      "model": "gpt-6.1-sol",
+      "verdict": "revise"
+    }
+  },
+  "version": 1
+}

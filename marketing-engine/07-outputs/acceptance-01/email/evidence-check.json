@@ -1,0 +1,53 @@
+{
+  "drafts": [
+    {
+      "draft": "cold-a-2",
+      "pass": true,
+      "problems": [],
+      "sha256": "476fd7d8b7cee66d328d2507f548578fe2e121626118e3c8d251658b817de096",
+      "snapshot": "snapshots/evensen-about.txt",
+      "url": "https://www.evensendesign.com/about"
+    },
+    {
+      "draft": "cold-a-3",
+      "pass": true,
+      "problems": [],
+      "sha256": "e9571cda7a360e028e7cb47bbffd464b55a5d22b2cc61f2d8f5eeb8d92150089",
+      "snapshot": "snapshots/evensen-home.txt",
+      "url": "https://www.evensendesign.com/"
+    },
+    {
+      "draft": "cold-b-1",
+      "pass": true,
+      "problems": [],
+      "sha256": "1a5858e8a273c61dcefb64ef33c1265fa73210c6f87d37beadcc49b2857b1b14",
+      "snapshot": "snapshots/whiskeycrumbs-home.txt",
+      "url": "https://www.whiskeycrumbs.com/"
+    },
+    {
+      "draft": "cold-b-2",
+      "pass": true,
+      "problems": [],
+      "sha256": "2367fe0a2de8279471f117967af28bf7e021ca68eb47583ffc5b77ca4576e02d",
+      "snapshot": "snapshots/whiskeycrumbs-ordering.txt",
+      "url": "https://www.whiskeycrumbs.com/custom-sugar-cookies/ordering"
+    },
+    {
+      "draft": "cold-b-3",
+      "pass": true,
+      "problems": [],
+      "sha256": "5a4f4547f23b306c63f79376d55b8b69a0fb5bbf515de162292899111e2abd89",
+      "snapshot": "snapshots/whiskeycrumbs-in-person-classes.txt",
+      "url": "https://www.whiskeycrumbs.com/cookie-decorating-classes/in-person-classes"
+    },
+    {
+      "draft": "cold-a-1",
+      "pass": true,
+      "problems": [],
+      "sha256": "476fd7d8b7cee66d328d2507f548578fe2e121626118e3c8d251658b817de096",
+      "snapshot": "snapshots/evensen-about.txt",
+      "url": "https://www.evensendesign.com/about"
+    }
+  ],
+  "pass": true
+}

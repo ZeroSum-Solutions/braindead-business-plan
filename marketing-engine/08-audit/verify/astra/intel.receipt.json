@@ -1,0 +1,10 @@
+{
+ "evidence_digest": "900e811cecb81b20a490f3aa0ba8a8235537f020454fed150d12cf7154877054",
+ "exit": 0,
+ "finished_at": "2026-11-19T19:57:41Z",
+ "model": "gpt-6.2-astra",
+ "o_digest": "ea0e21cd1a15615d0d327a53f41328d19e04ed973814c86d7def138ae7212861",
+ "rubric_sha256": "6e9f46e354df1ae42e3dabe72d504a24f30df377f3147e1a5825df44a72d0459",
+ "section": "intel",
+ "started_at": "2026-11-19T19:56:02Z"
+}

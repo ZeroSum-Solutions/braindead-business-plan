@@ -1,0 +1,72 @@
+{
+  "generated_at": "2026-11-19T12:24:12.364Z",
+  "i2_all_types_pass": false,
+  "types": {
+    "aeo": {
+      "any_passed": false,
+      "latest_passed": false,
+      "runs": [],
+      "status": "waiting",
+      "waiting_for": "a finished aeo asset and a matched comparison; run `bin/engine judge asset --type aeo ...`"
+    },
+    "digest": {
+      "any_passed": false,
+      "latest_passed": false,
+      "runs": [
+        {
+          "checked_at": "2026-11-19T12:05:57.817Z",
+          "failures": 8,
+          "families_passed": [],
+          "passed": false,
+          "subject": "digest-2026-W47",
+          "verdict": "08-audit/acceptance-01/blind/digest/digest-2026-W47/verdict.json"
+        },
+        {
+          "checked_at": "2026-11-19T12:17:25.305Z",
+          "failures": 7,
+          "families_passed": [],
+          "passed": false,
+          "subject": "digest-2026-W47-r2",
+          "verdict": "08-audit/acceptance-01/blind/digest/digest-2026-W47-r2/verdict.json"
+        }
+      ],
+      "status": "judged"
+    },
+    "email": {
+      "any_passed": false,
+      "latest_passed": false,
+      "runs": [],
+      "status": "waiting",
+      "waiting_for": "a finished email asset and a matched comparison; run `bin/engine judge asset --type email ...`"
+    },
+    "script": {
+      "any_passed": false,
+      "latest_passed": false,
+      "runs": [
+        {
+          "checked_at": "2026-11-19T11:53:57.085Z",
+          "failures": 16,
+          "families_passed": [],
+          "passed": false,
+          "subject": "day1-who-we-are",
+          "verdict": "08-audit/acceptance-01/blind/script/day1-who-we-are/verdict.json"
+        }
+      ],
+      "status": "judged"
+    },
+    "still": {
+      "any_passed": false,
+      "latest_passed": false,
+      "runs": [],
+      "status": "waiting",
+      "waiting_for": "a finished still asset and a matched comparison; run `bin/engine judge asset --type still ...`"
+    },
+    "video": {
+      "any_passed": false,
+      "latest_passed": false,
+      "runs": [],
+      "status": "waiting",
+      "waiting_for": "a finished video asset and a matched comparison; run `bin/engine judge asset --type video ...`"
+    }
+  }
+}

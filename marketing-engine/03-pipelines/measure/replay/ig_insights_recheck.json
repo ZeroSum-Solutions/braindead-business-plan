@@ -1,0 +1,81 @@
+[
+ {
+  "media_id": "rehearsal-ig-02",
+  "captured_at": "2026-10-27T19:56:32Z",
+  "timezone": "America/Los_Angeles",
+  "data": [
+   {
+    "name": "views",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 5190
+     }
+    ]
+   },
+   {
+    "name": "reach",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 4048
+     }
+    ]
+   },
+   {
+    "name": "saved",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 139
+     }
+    ]
+   },
+   {
+    "name": "shares",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 56
+     }
+    ]
+   },
+   {
+    "name": "follows",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 13
+     }
+    ]
+   },
+   {
+    "name": "reels_skip_rate",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 0.5826
+     }
+    ]
+   },
+   {
+    "name": "ig_reels_avg_watch_time",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 8050
+     }
+    ]
+   },
+   {
+    "name": "ig_reels_video_view_total_time",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 41781567
+     }
+    ]
+   }
+  ]
+ }
+]

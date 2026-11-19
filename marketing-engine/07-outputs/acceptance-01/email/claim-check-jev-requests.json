@@ -1,0 +1,33 @@
+{
+  "cold-b-3": {
+    "fingerprints": {
+      "C1": "271fb7ff4f2d83ee"
+    },
+    "questions": {
+      "C1": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C1. The email sentences this claim covers are in state.claims[].email_says: every fact in those sentences must be in the quotes.",
+        "type": "noul"
+      }
+    },
+    "state": {
+      "claims": [
+        {
+          "claim": "The Whiskey Crumbs In-Person Classes page has a section titled Upcoming In-Person Classes.",
+          "email_says": [
+            "Your in-person classes page (https://www.whiskeycrumbs.com/cookie-decorating-classes/in-person-classes) has a section titled Upcoming In-Person Classes."
+          ],
+          "evidence_quotes": [
+            "Whiskey Crumbs - In-Person Classes",
+            "Upcoming In-Person Classes"
+          ],
+          "id": "C1"
+        }
+      ],
+      "page": "cold-b-3"
+    }
+  }
+}

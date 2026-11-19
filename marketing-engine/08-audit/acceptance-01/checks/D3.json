@@ -1,0 +1,1765 @@
+{
+  "actor": "engine verify (verify-20261119T211638Z-17bb)",
+  "artefacts": [],
+  "blocker": "CODE gate: 08-audit/checks/D3.py changed since its Sol review (record 2c76b38997bc, now 88da64729a25)",
+  "check_file": "08-audit/checks/D3.py",
+  "checked_at": "2026-11-19T21:17:08Z",
+  "code_gate": {
+    "check_sha256": "88da64729a254770cf8565e86ab983478be1076bf116a084057cdea18dadc0f5",
+    "core_ok": false,
+    "core_reason": "the verifier core changed since its Sol review: ['03-pipelines/verify/astra.py', '03-pipelines/verify/capmeasure.py', '03-pipelines/verify/checklib.py', '03-pipelines/verify/cli.py', '03-pipelines/verify/codegate.py', '03-pipelines/verify/ctx.py']",
+    "ok": false,
+    "reason": "08-audit/checks/D3.py changed since its Sol review (record 2c76b38997bc, now 88da64729a25)"
+  },
+  "command": "bin/engine verify D3",
+  "commands": [
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4",
+        "-vn",
+        "-ac",
+        "1",
+        "-ar",
+        "16000",
+        "-c:a",
+        "pcm_s16le",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d3-eta51r4x/v1.wav"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "whisper-cli",
+        "-m",
+        "/Users/zero-suminc./.cache/high-frequency/weights/ggerganov/whisper.cpp/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-large-v3-turbo.bin",
+        "-f",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d3-eta51r4x/v1.wav",
+        "-l",
+        "en",
+        "-otxt",
+        "-of",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d3-eta51r4x/v1.w",
+        "-np",
+        "-nt"
+      ],
+      "output_sha256": "682208cfb5474bd6020895deb8ec418dc12b7f80033c586ee05ce1d04dc13dd0",
+      "output_tail": " works yet. We start anyway. Three friends. One company. We do. Not. Have a name yet. We are building it in public. One short video every day. This screen is our engine checking itself. Every line you see is real output from this machine. Today the plan is simple. Run every check. Then fix whatever breaks. What should we build next?\nread_audio_data: reading audio data from '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d3-eta51r4x/v1.wav' ...\nread_audio_data: trying to decode with miniaudio\noutput_txt: saving output to '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d3-eta51r4x/v1.w.txt'\n",
+      "rc": 0,
+      "secs": 4.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v2/final-9x16.mp4",
+        "-vn",
+        "-ac",
+        "1",
+        "-ar",
+        "16000",
+        "-c:a",
+        "pcm_s16le",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d3-eta51r4x/v2.wav"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "whisper-cli",
+        "-m",
+        "/Users/zero-suminc./.cache/high-frequency/weights/ggerganov/whisper.cpp/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-large-v3-turbo.bin",
+        "-f",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d3-eta51r4x/v2.wav",
+        "-l",
+        "en",
+        "-otxt",
+        "-of",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d3-eta51r4x/v2.w",
+        "-np",
+        "-nt"
+      ],
+      "output_sha256": "b0ca1ae70b8e3b34efa02d49f3b09836e8649d54c399bc66fb2816925e2207e9",
+      "output_tail": " works yet. We start anyway. Three friends. One company. We do. Not. Have a name yet. We are building it in public. One short video every day. This screen is our engine checking itself. Every line you see is real output from this machine. Today the plan is simple. Run every check. Then fix whatever breaks. What should we build next?\nread_audio_data: reading audio data from '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d3-eta51r4x/v2.wav' ...\nread_audio_data: trying to decode with miniaudio\noutput_txt: saving output to '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d3-eta51r4x/v2.w.txt'\n",
+      "rc": 0,
+      "secs": 0.9,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v3/final-9x16.mp4",
+        "-vn",
+        "-ac",
+        "1",
+        "-ar",
+        "16000",
+        "-c:a",
+        "pcm_s16le",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d3-eta51r4x/v3.wav"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "whisper-cli",
+        "-m",
+        "/Users/zero-suminc./.cache/high-frequency/weights/ggerganov/whisper.cpp/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-large-v3-turbo.bin",
+        "-f",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d3-eta51r4x/v3.wav",
+        "-l",
+        "en",
+        "-otxt",
+        "-of",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d3-eta51r4x/v3.w",
+        "-np",
+        "-nt"
+      ],
+      "output_sha256": "ce564a4e150a266abd8655e0ce62d75889de863900f09d81029eff734e798a71",
+      "output_tail": "ks yet. We start anyway. Three friends. One company. We do. Not. Have a name yet. We are building it in public. Ah. One short video every day. This screen is our engine checking itself. Every line you see is real output from this machine. Today the plan is simple. Run every check. Then fix whatever breaks. What should we build next?\nread_audio_data: reading audio data from '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d3-eta51r4x/v3.wav' ...\nread_audio_data: trying to decode with miniaudio\noutput_txt: saving output to '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d3-eta51r4x/v3.w.txt'\n",
+      "rc": 0,
+      "secs": 0.9,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "0.824",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/capmeasure-oeinf0h9/f0.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "2.004",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/capmeasure-oeinf0h9/f1.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "3.091",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/capmeasure-oeinf0h9/f2.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "4.103",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/capmeasure-oeinf0h9/f3.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "5.233",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/capmeasure-oeinf0h9/f4.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "6.225",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/capmeasure-oeinf0h9/f5.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "7.017",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/capmeasure-oeinf0h9/f6.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "8.110",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/capmeasure-oeinf0h9/f7.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "9.397",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/capmeasure-oeinf0h9/f8.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "10.419",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/capmeasure-oeinf0h9/f9.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "11.523",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/capmeasure-oeinf0h9/f10.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "12.665",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/capmeasure-oeinf0h9/f11.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "13.587",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/capmeasure-oeinf0h9/f12.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "14.538",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/capmeasure-oeinf0h9/f13.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "15.454",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/capmeasure-oeinf0h9/f14.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "16.200",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/capmeasure-oeinf0h9/f15.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "17.180",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/capmeasure-oeinf0h9/f16.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "18.510",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/capmeasure-oeinf0h9/f17.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "19.584",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/capmeasure-oeinf0h9/f18.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "20.202",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/capmeasure-oeinf0h9/f19.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4",
+        "-vn",
+        "-ac",
+        "1",
+        "-ar",
+        "16000",
+        "-f",
+        "s16le",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/capmeasure-oeinf0h9/a.raw"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "0.824",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v2/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/capmeasure-c6ziygfa/f0.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "2.004",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v2/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/capmeasure-c6ziygfa/f1.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "3.091",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v2/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/capmeasure-c6ziygfa/f2.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "4.103",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v2/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/capmeasure-c6ziygfa/f3.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "5.233",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v2/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/capmeasure-c6ziygfa/f4.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "6.236",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v2/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/capmeasure-c6ziygfa/f5.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "7.018",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v2/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/capmeasure-c6ziygfa/f6.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "8.079",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v2/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/capmeasure-c6ziygfa/f7.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "9.325",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v2/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/capmeasure-c6ziygfa/f8.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "10.319",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v2/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/capmeasure-c6ziygfa/f9.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "11.422",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v2/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/capmeasure-c6ziygfa/f10.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "12.564",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v2/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/capmeasure-c6ziygfa/f11.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "13.486",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v2/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/capmeasure-c6ziygfa/f12.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "14.438",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v2/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/capmeasure-c6ziygfa/f13.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "15.354",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v2/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/capmeasure-c6ziygfa/f14.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "16.099",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v2/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/capmeasure-c6ziygfa/f15.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "17.079",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v2/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/capmeasure-c6ziygfa/f16.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "18.410",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v2/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/capmeasure-c6ziygfa/f17.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "19.483",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v2/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/capmeasure-c6ziygfa/f18.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "20.102",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v2/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/capmeasure-c6ziygfa/f19.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v2/final-9x16.mp4",
+        "-vn",
+        "-ac",
+        "1",
+        "-ar",
+        "16000",
+        "-f",
+        "s16le",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/capmeasure-c6ziygfa/a.raw"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "0.824",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v3/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/capmeasure-vmkxcq6e/f0.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "2.004",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v3/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/capmeasure-vmkxcq6e/f1.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "3.091",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v3/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/capmeasure-vmkxcq6e/f2.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "4.103",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v3/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/capmeasure-vmkxcq6e/f3.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "5.233",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v3/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/capmeasure-vmkxcq6e/f4.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "6.236",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v3/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/capmeasure-vmkxcq6e/f5.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "7.018",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v3/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/capmeasure-vmkxcq6e/f6.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "7.658",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v3/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/capmeasure-vmkxcq6e/f7.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "9.223",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v3/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/capmeasure-vmkxcq6e/f8.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "10.302",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v3/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/capmeasure-vmkxcq6e/f9.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "11.085",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v3/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/capmeasure-vmkxcq6e/f10.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "12.189",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v3/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/capmeasure-vmkxcq6e/f11.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "13.331",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v3/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/capmeasure-vmkxcq6e/f12.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "14.252",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v3/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/capmeasure-vmkxcq6e/f13.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "15.204",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v3/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/capmeasure-vmkxcq6e/f14.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "16.122",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v3/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/capmeasure-vmkxcq6e/f15.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "16.866",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v3/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/capmeasure-vmkxcq6e/f16.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "17.846",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v3/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/capmeasure-vmkxcq6e/f17.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "19.176",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v3/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/capmeasure-vmkxcq6e/f18.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "20.249",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v3/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/capmeasure-vmkxcq6e/f19.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        "20.868",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v3/final-9x16.mp4",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/capmeasure-vmkxcq6e/f20.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v3/final-9x16.mp4",
+        "-vn",
+        "-ac",
+        "1",
+        "-ar",
+        "16000",
+        "-f",
+        "s16le",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/capmeasure-vmkxcq6e/a.raw"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    }
+  ],
+  "id": "D3",
+  "inputs": {
+    "07-outputs/acceptance-01/day01/v1/captions.vtt": "adc1efda0a37bea6da7e6c24e7b2f85ecf3e033c916e9f033c6b6c4dd9d92a3b",
+    "07-outputs/acceptance-01/day01/v1/edl.json": "4678796fdc9d37d4cfd8a768aa7b8696ca8e5585647c16bff9c9f0ca9db523d4",
+    "07-outputs/acceptance-01/day01/v1/final-9x16.mp4": "fefd6e0192cfd918ea32f75528777de7e1714bf3d5d754a2bc54536b6441741c",
+    "07-outputs/acceptance-01/day01/v1/qc.json": "deb536cdb03b6da2ad02c5f8b6f7e47def7afe1193bcd9cce804367b517b2d6e",
+    "07-outputs/acceptance-01/day01/v2/captions.vtt": "bfaf53ff1cffe652d5ab4b8611afe9067320607d836d53dc2c5c8b31d422d0a8",
+    "07-outputs/acceptance-01/day01/v2/edl.json": "1f13f46487bdb00c1ebf9a6679e1c87afc847db86d09155329c3796647f99d8d",
+    "07-outputs/acceptance-01/day01/v2/final-9x16.mp4": "090d216458c6637f64935d4d651f27b627d7a9cef2ca2c60ecdb8f4e940eabc4",
+    "07-outputs/acceptance-01/day01/v2/qc.json": "30a9ee2c16b25f0f34d5bd247904aa234cfee11b8cab56fa6ed664ea375206d4",
+    "07-outputs/acceptance-01/day01/v3/captions.vtt": "3d053cd9d866423cb5cd745223b8b2304a8be3510115d25ec04e3cb28573a210",
+    "07-outputs/acceptance-01/day01/v3/edl.json": "f1a84ae2862dd61f5a7b5fe51b3a6de6099e2f2522237b17f75104ac714c5bc9",
+    "07-outputs/acceptance-01/day01/v3/final-9x16.mp4": "0554c7898c64a92e56b80fe3688a3f18638a93b844f68824898e6b490cba5286",
+    "07-outputs/acceptance-01/day01/v3/qc.json": "79a826a8bd9a0e60fc63a9fe534ab95f520f8bf7b0f822224866ce219e75ca72"
+  },
+  "inputs_sha256": "36ccba0c0cc00d8b27bbacd7ee20261557f7c19f12e3d5832e92a565185dcee3",
+  "judge": "CMD",
+  "kind": "row",
+  "observed": "ok Day 1 has the v1 and v2 pack folders (rubric: D checks run on v1 and v2; every version present is measured) (['v1', 'v2', 'v3']); ok v1 re-transcribing the render here (whisper-cli) gives WER 2% or less against the captions (0.000% over 62 heard words, 20 cues); ok v1 no zero or negative cue (); ok v1 at most two displayed lines per cue (); ok v1 the last spoken sentence is covered (last cue spans the last word and its words are the last words heard) (last cue ends 20.407, last word ends 20.407; last cue 'next'); ok v1 cues do not overlap (); ok v1 qc.json D3: every pinned required entry is present and passes, and it describes the final bytes on disk (15 entries; qc sha matches final True; missing or not required []; ); ok v1 caption box inside the caption band in every one of 20 sampled frames (measured here from the pixels), with a caption in each (outside []; no caption []); ok v1 tallest one-line caption is 56 px or more at 1080 wide (measured here) (62 px); ok v1 caption text contrast 4.5:1 or better against the 95th-percentile background in every sampled frame (measured here) (worst 5.0:1); ok v1 captions start within 200 ms (95th percentile) and 80 ms (median) of the first voiced audio after a pause (measured here on a 10 ms loudness curve) (11 onsets; median 0.0029999999999983373; p95 0.02300000000000013); ok v2 re-transcribing the render here (whisper-cli) gives WER 2% or less against the captions (0.000% over 62 heard words, 20 cues); ok v2 no zero or negative cue (); ok v2 at most two displayed lines per cue (); ok v2 the last spoken sentence is covered (last cue spans the last word and its words are the last words heard) (last cue ends 20.307, last word ends 20.307; last cue 'next'); ok v2 cues do not overlap (); ok v2 qc.json D3: every pinned required entry is present and passes, and it describes the final bytes on disk (15 entries; qc sha matches final True; missing or not required []; ); ok v2 caption box inside the caption band in every one of 20 sampled frames (measured here from the pixels), with a caption in each (outside []; no caption []); ok v2 tallest one-line caption is 56 px or more at 1080 wide (measured here) (62 px); ok v2 caption text contrast 4.5:1 or better against the 95th-percentile background in every sampled frame (measured here) (worst 4.97:1); ok v2 captions start within 200 ms (95th percentile) and 80 ms (median) of the first voiced audio after a pause (measured here on a 10 ms loudness curve) (11 onsets; median 0.0029999999999996696; p95 0.02300000000000013); ok v3 re-transcribing the render here (whisper-cli) gives WER 2% or less against the captions (0.000% over 63 heard words, 21 cues); ok v3 no zero or negative cue (); ok v3 at most two displayed lines per cue (); ok v3 the last spoken sentence is covered (last cue spans the last word and its words are the last words heard) (last cue ends 21.073, last word ends 21.073; last cue 'next'); ok v3 cues do not overlap (); ok v3 qc.json D3: every pinned requ",
+  "parts": [
+    {
+      "detail": "['v1', 'v2', 'v3']",
+      "name": "Day 1 has the v1 and v2 pack folders (rubric: D checks run on v1 and v2; every version present is measured)",
+      "ok": true
+    },
+    {
+      "detail": "0.000% over 62 heard words, 20 cues",
+      "name": "v1 re-transcribing the render here (whisper-cli) gives WER 2% or less against the captions",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "v1 no zero or negative cue",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "v1 at most two displayed lines per cue",
+      "ok": true
+    },
+    {
+      "detail": "last cue ends 20.407, last word ends 20.407; last cue 'next'",
+      "name": "v1 the last spoken sentence is covered (last cue spans the last word and its words are the last words heard)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "v1 cues do not overlap",
+      "ok": true
+    },
+    {
+      "detail": "15 entries; qc sha matches final True; missing or not required []; ",
+      "name": "v1 qc.json D3: every pinned required entry is present and passes, and it describes the final bytes on disk",
+      "ok": true
+    },
+    {
+      "detail": "outside []; no caption []",
+      "name": "v1 caption box inside the caption band in every one of 20 sampled frames (measured here from the pixels), with a caption in each",
+      "ok": true
+    },
+    {
+      "detail": "62 px",
+      "name": "v1 tallest one-line caption is 56 px or more at 1080 wide (measured here)",
+      "ok": true
+    },
+    {
+      "detail": "worst 5.0:1",
+      "name": "v1 caption text contrast 4.5:1 or better against the 95th-percentile background in every sampled frame (measured here)",
+      "ok": true
+    },
+    {
+      "detail": "11 onsets; median 0.0029999999999983373; p95 0.02300000000000013",
+      "name": "v1 captions start within 200 ms (95th percentile) and 80 ms (median) of the first voiced audio after a pause (measured here on a 10 ms loudness curve)",
+      "ok": true
+    },
+    {
+      "detail": "0.000% over 62 heard words, 20 cues",
+      "name": "v2 re-transcribing the render here (whisper-cli) gives WER 2% or less against the captions",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "v2 no zero or negative cue",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "v2 at most two displayed lines per cue",
+      "ok": true
+    },
+    {
+      "detail": "last cue ends 20.307, last word ends 20.307; last cue 'next'",
+      "name": "v2 the last spoken sentence is covered (last cue spans the last word and its words are the last words heard)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "v2 cues do not overlap",
+      "ok": true
+    },
+    {
+      "detail": "15 entries; qc sha matches final True; missing or not required []; ",
+      "name": "v2 qc.json D3: every pinned required entry is present and passes, and it describes the final bytes on disk",
+      "ok": true
+    },
+    {
+      "detail": "outside []; no caption []",
+      "name": "v2 caption box inside the caption band in every one of 20 sampled frames (measured here from the pixels), with a caption in each",
+      "ok": true
+    },
+    {
+      "detail": "62 px",
+      "name": "v2 tallest one-line caption is 56 px or more at 1080 wide (measured here)",
+      "ok": true
+    },
+    {
+      "detail": "worst 4.97:1",
+      "name": "v2 caption text contrast 4.5:1 or better against the 95th-percentile background in every sampled frame (measured here)",
+      "ok": true
+    },
+    {
+      "detail": "11 onsets; median 0.0029999999999996696; p95 0.02300000000000013",
+      "name": "v2 captions start within 200 ms (95th percentile) and 80 ms (median) of the first voiced audio after a pause (measured here on a 10 ms loudness curve)",
+      "ok": true
+    },
+    {
+      "detail": "0.000% over 63 heard words, 21 cues",
+      "name": "v3 re-transcribing the render here (whisper-cli) gives WER 2% or less against the captions",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "v3 no zero or negative cue",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "v3 at most two displayed lines per cue",
+      "ok": true
+    },
+    {
+      "detail": "last cue ends 21.073, last word ends 21.073; last cue 'next'",
+      "name": "v3 the last spoken sentence is covered (last cue spans the last word and its words are the last words heard)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "v3 cues do not overlap",
+      "ok": true
+    },
+    {
+      "detail": "15 entries; qc sha matches final True; missing or not required []; ",
+      "name": "v3 qc.json D3: every pinned required entry is present and passes, and it describes the final bytes on disk",
+      "ok": true
+    },
+    {
+      "detail": "outside []; no caption []",
+      "name": "v3 caption box inside the caption band in every one of 21 sampled frames (measured here from the pixels), with a caption in each",
+      "ok": true
+    },
+    {
+      "detail": "62 px",
+      "name": "v3 tallest one-line caption is 56 px or more at 1080 wide (measured here)",
+      "ok": true
+    },
+    {
+      "detail": "worst 4.92:1",
+      "name": "v3 caption text contrast 4.5:1 or better against the 95th-percentile background in every sampled frame (measured here)",
+      "ok": true
+    },
+    {
+      "detail": "11 onsets; median 0.0030000000000001137; p95 0.02300000000000013",
+      "name": "v3 captions start within 200 ms (95th percentile) and 80 ms (median) of the first voiced audio after a pause (measured here on a 10 ms loudness curve)",
+      "ok": true
+    },
+    {
+      "detail": "cue start against re-timed word start (same method) plus an independent onset check",
+      "name": "the onset and offset checks ran with an independent method (qc method block)",
+      "ok": true
+    }
+  ],
+  "passed": false,
+  "points": 0,
+  "proof": "`O/day01/v1/qc.json`, `captions.vtt`",
+  "requirement": "Re-transcribing the render gives word error rate 2% or less against captions. Caption offset median 80 ms or less and p95 200 ms or less. No zero or negative cue. The last spoken sentence is covered. At most two displayed lines. Every caption box inside the safe zone in every sampled frame. Font 56 px or more. Contrast 4.5:1 or more.",
+  "run_id": "verify-20261119T211638Z-17bb",
+  "seconds": 23.9,
+  "status": "fail",
+  "weight": 4,
+  "would_pass_without_code_gate": true
+}

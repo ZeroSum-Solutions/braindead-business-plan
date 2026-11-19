@@ -1,0 +1,2107 @@
+{
+  "actor": "engine verify (verify-20261119T204242Z-ad9d)",
+  "artefacts": [],
+  "blocker": "CODE gate: BLOCK findings against this file are still open: ['P13-CL-3', 'P13-CL-4', 'P13-CG-3', 'P13-daylib-qc']",
+  "check_file": "08-audit/checks/E1.py",
+  "checked_at": "2026-11-19T20:47:14Z",
+  "code_gate": {
+    "check_sha256": "a390d311ea665208d73516871e2c909e557d6afed3e6abce176c99b1e6f2191e",
+    "core_ok": false,
+    "core_reason": "BLOCK findings against this file are still open: ['P13-CL-3', 'P13-CL-4', 'P13-CG-3', 'P13-daylib-qc']",
+    "ok": true,
+    "reason": "all listed findings closed"
+  },
+  "command": "bin/engine verify E1",
+  "commands": [
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-print_format",
+        "json",
+        "-show_format",
+        "-show_streams",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/film-16x9.mp4"
+      ],
+      "output_sha256": "326b97927f6fa1e5553d80e4e53055d77baf2f077e34323d93e0e31cc0f86b06",
+      "output_tail": "    \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"65.000000\",\n        \"size\": \"73361421\",\n        \"bit_rate\": \"9029097\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"isom\",\n            \"minor_version\": \"512\",\n            \"compatible_brands\": \"isomiso2avc1mp41\",\n            \"encoder\": \"Lavf63.1.102\",\n            \"comment\": \"zs-agent-business product-v1; simplified recreation; internal_rehearsal\"\n        }\n    }\n}\n",
+      "rc": 0,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-select_streams",
+        "v:0",
+        "-show_entries",
+        "frame=pts_time",
+        "-of",
+        "csv=p=0",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/film-16x9.mp4"
+      ],
+      "output_sha256": "e04359a50730ef4c924a79493573b43072d05a4a72fe4432f7ef7c906aacf4b6",
+      "output_tail": "63.000000\n63.033333\n63.066667\n63.100000\n63.133333\n63.166667\n63.200000\n63.233333\n63.266667\n63.300000\n63.333333\n63.366667\n63.400000\n63.433333\n63.466667\n63.500000\n63.533333\n63.566667\n63.600000\n63.633333\n63.666667\n63.700000\n63.733333\n63.766667\n63.800000\n63.833333\n63.866667\n63.900000\n63.933333\n63.966667\n64.000000\n64.033333\n64.066667\n64.100000\n64.133333\n64.166667\n64.200000\n64.233333\n64.266667\n64.300000\n64.333333\n64.366667\n64.400000\n64.433333\n64.466667\n64.500000\n64.533333\n64.566667\n64.600000\n64.633333\n64.666667\n64.700000\n64.733333\n64.766667\n64.800000\n64.833333\n64.866667\n64.900000\n64.933333\n64.966667\n",
+      "rc": 0,
+      "secs": 2.8,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostats",
+        "-hide_banner",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/film-16x9.mp4",
+        "-vn",
+        "-af",
+        "ebur128=peak=true",
+        "-f",
+        "null",
+        "-"
+      ],
+      "output_sha256": "0926ecc4de5cdb2054f1832233dc3d4fad1ffc1dd3a89f9d231742a941cd00ca",
+      "output_tail": "T:-23 LUFS    M: -36.7 S: -16.4     I: -13.9 LUFS       LRA:   0.5 LU  FTPK: -39.2 -37.9 dBFS  TPK:  -4.6  -5.7 dBFS\n[Parsed_ebur128_0 @ 0x9f9040a80] Summary:\n\n  Integrated loudness:\n    I:         -13.9 LUFS\n    Threshold: -24.0 LUFS\n\n  Loudness range:\n    LRA:         0.5 LU\n    Threshold: -33.9 LUFS\n    LRA low:   -14.1 LUFS\n    LRA high:  -13.6 LUFS\n\n  True peak:\n    Peak:       -4.6 dBFS\n[out#0/null @ 0x9f9040300] video:0KiB audio:12188KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:01:05.00 bitrate=N/A speed= 276x elapsed=0:00:00.23    \n",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-print_format",
+        "json",
+        "-show_format",
+        "-show_streams",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/vertical-9x16.mp4"
+      ],
+      "output_sha256": "7dabbd210f6379dd3d3aa5d4f8046adff7738b081d8fbadc79af2613aa45824b",
+      "output_tail": "    \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"25.000000\",\n        \"size\": \"27944899\",\n        \"bit_rate\": \"8942367\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"isom\",\n            \"minor_version\": \"512\",\n            \"compatible_brands\": \"isomiso2avc1mp41\",\n            \"encoder\": \"Lavf63.1.102\",\n            \"comment\": \"zs-agent-business product-v1; simplified recreation; internal_rehearsal\"\n        }\n    }\n}\n",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-select_streams",
+        "v:0",
+        "-show_entries",
+        "frame=pts_time",
+        "-of",
+        "csv=p=0",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/vertical-9x16.mp4"
+      ],
+      "output_sha256": "3d18b9d1a5156073af2504b92ccb0c95db90982ff1ecaf000226449d05982db9",
+      "output_tail": "23.000000\n23.033333\n23.066667\n23.100000\n23.133333\n23.166667\n23.200000\n23.233333\n23.266667\n23.300000\n23.333333\n23.366667\n23.400000\n23.433333\n23.466667\n23.500000\n23.533333\n23.566667\n23.600000\n23.633333\n23.666667\n23.700000\n23.733333\n23.766667\n23.800000\n23.833333\n23.866667\n23.900000\n23.933333\n23.966667\n24.000000\n24.033333\n24.066667\n24.100000\n24.133333\n24.166667\n24.200000\n24.233333\n24.266667\n24.300000\n24.333333\n24.366667\n24.400000\n24.433333\n24.466667\n24.500000\n24.533333\n24.566667\n24.600000\n24.633333\n24.666667\n24.700000\n24.733333\n24.766667\n24.800000\n24.833333\n24.866667\n24.900000\n24.933333\n24.966667\n",
+      "rc": 0,
+      "secs": 1.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostats",
+        "-hide_banner",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/vertical-9x16.mp4",
+        "-vn",
+        "-af",
+        "ebur128=peak=true",
+        "-f",
+        "null",
+        "-"
+      ],
+      "output_sha256": "d05ed1636c125d88faa6147aca9363fac839719f8d3611ea21e48afa21a41af9",
+      "output_tail": "ET:-23 LUFS    M: -36.4 S: -16.2     I: -13.9 LUFS       LRA:   1.0 LU  FTPK: -39.1 -37.9 dBFS  TPK:  -5.1  -5.6 dBFS\n[Parsed_ebur128_0 @ 0xb9b040a80] Summary:\n\n  Integrated loudness:\n    I:         -13.9 LUFS\n    Threshold: -24.1 LUFS\n\n  Loudness range:\n    LRA:         1.0 LU\n    Threshold: -33.8 LUFS\n    LRA low:   -14.4 LUFS\n    LRA high:  -13.4 LUFS\n\n  True peak:\n    Peak:       -5.1 dBFS\n[out#0/null @ 0xb9b040300] video:0KiB audio:4688KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:25.00 bitrate=N/A speed= 280x elapsed=0:00:00.08    \n",
+      "rc": 0,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-print_format",
+        "json",
+        "-show_format",
+        "-show_streams",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/film-1x1.mp4"
+      ],
+      "output_sha256": "ca3454332bdd2df2e9f853ce57fa6b906d523d6f21d1afb48c272ed6b3d2d5ea",
+      "output_tail": "    \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"25.000000\",\n        \"size\": \"27805321\",\n        \"bit_rate\": \"8897702\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"isom\",\n            \"minor_version\": \"512\",\n            \"compatible_brands\": \"isomiso2avc1mp41\",\n            \"encoder\": \"Lavf63.1.102\",\n            \"comment\": \"zs-agent-business product-v1; simplified recreation; internal_rehearsal\"\n        }\n    }\n}\n",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-select_streams",
+        "v:0",
+        "-show_entries",
+        "frame=pts_time",
+        "-of",
+        "csv=p=0",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/film-1x1.mp4"
+      ],
+      "output_sha256": "3d18b9d1a5156073af2504b92ccb0c95db90982ff1ecaf000226449d05982db9",
+      "output_tail": "23.000000\n23.033333\n23.066667\n23.100000\n23.133333\n23.166667\n23.200000\n23.233333\n23.266667\n23.300000\n23.333333\n23.366667\n23.400000\n23.433333\n23.466667\n23.500000\n23.533333\n23.566667\n23.600000\n23.633333\n23.666667\n23.700000\n23.733333\n23.766667\n23.800000\n23.833333\n23.866667\n23.900000\n23.933333\n23.966667\n24.000000\n24.033333\n24.066667\n24.100000\n24.133333\n24.166667\n24.200000\n24.233333\n24.266667\n24.300000\n24.333333\n24.366667\n24.400000\n24.433333\n24.466667\n24.500000\n24.533333\n24.566667\n24.600000\n24.633333\n24.666667\n24.700000\n24.733333\n24.766667\n24.800000\n24.833333\n24.866667\n24.900000\n24.933333\n24.966667\n",
+      "rc": 0,
+      "secs": 1.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostats",
+        "-hide_banner",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/film-1x1.mp4",
+        "-vn",
+        "-af",
+        "ebur128=peak=true",
+        "-f",
+        "null",
+        "-"
+      ],
+      "output_sha256": "a64b5f5aa31277e88290e67fbdeefc9aee03553b8ca6ba2574963763c2fbba56",
+      "output_tail": "ET:-23 LUFS    M: -36.4 S: -16.2     I: -13.9 LUFS       LRA:   1.0 LU  FTPK: -39.1 -37.9 dBFS  TPK:  -5.1  -5.6 dBFS\n[Parsed_ebur128_0 @ 0x833024a80] Summary:\n\n  Integrated loudness:\n    I:         -13.9 LUFS\n    Threshold: -24.1 LUFS\n\n  Loudness range:\n    LRA:         1.0 LU\n    Threshold: -33.8 LUFS\n    LRA low:   -14.4 LUFS\n    LRA high:  -13.4 LUFS\n\n  True peak:\n    Peak:       -5.1 dBFS\n[out#0/null @ 0x833024300] video:0KiB audio:4688KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:25.00 bitrate=N/A speed= 274x elapsed=0:00:00.09    \n",
+      "rc": 0,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-print_format",
+        "json",
+        "-show_format",
+        "-show_streams",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/film-16x9.mp4"
+      ],
+      "output_sha256": "326b97927f6fa1e5553d80e4e53055d77baf2f077e34323d93e0e31cc0f86b06",
+      "output_tail": "    \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"65.000000\",\n        \"size\": \"73361421\",\n        \"bit_rate\": \"9029097\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"isom\",\n            \"minor_version\": \"512\",\n            \"compatible_brands\": \"isomiso2avc1mp41\",\n            \"encoder\": \"Lavf63.1.102\",\n            \"comment\": \"zs-agent-business product-v1; simplified recreation; internal_rehearsal\"\n        }\n    }\n}\n",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-print_format",
+        "json",
+        "-show_format",
+        "-show_streams",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/film-1x1.mp4"
+      ],
+      "output_sha256": "ca3454332bdd2df2e9f853ce57fa6b906d523d6f21d1afb48c272ed6b3d2d5ea",
+      "output_tail": "    \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"25.000000\",\n        \"size\": \"27805321\",\n        \"bit_rate\": \"8897702\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"isom\",\n            \"minor_version\": \"512\",\n            \"compatible_brands\": \"isomiso2avc1mp41\",\n            \"encoder\": \"Lavf63.1.102\",\n            \"comment\": \"zs-agent-business product-v1; simplified recreation; internal_rehearsal\"\n        }\n    }\n}\n",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-print_format",
+        "json",
+        "-show_format",
+        "-show_streams",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/vertical-9x16.mp4"
+      ],
+      "output_sha256": "7dabbd210f6379dd3d3aa5d4f8046adff7738b081d8fbadc79af2613aa45824b",
+      "output_tail": "    \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"25.000000\",\n        \"size\": \"27944899\",\n        \"bit_rate\": \"8942367\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"isom\",\n            \"minor_version\": \"512\",\n            \"compatible_brands\": \"isomiso2avc1mp41\",\n            \"encoder\": \"Lavf63.1.102\",\n            \"comment\": \"zs-agent-business product-v1; simplified recreation; internal_rehearsal\"\n        }\n    }\n}\n",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-print_format",
+        "json",
+        "-show_format",
+        "-show_streams",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/film-16x9.mp4"
+      ],
+      "output_sha256": "326b97927f6fa1e5553d80e4e53055d77baf2f077e34323d93e0e31cc0f86b06",
+      "output_tail": "    \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"65.000000\",\n        \"size\": \"73361421\",\n        \"bit_rate\": \"9029097\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"isom\",\n            \"minor_version\": \"512\",\n            \"compatible_brands\": \"isomiso2avc1mp41\",\n            \"encoder\": \"Lavf63.1.102\",\n            \"comment\": \"zs-agent-business product-v1; simplified recreation; internal_rehearsal\"\n        }\n    }\n}\n",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/film-16x9.mp4",
+        "-ss",
+        "6.5",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-mt4lx8g3/v1-16x9-0.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-mt4lx8g3/v1-16x9-0.png",
+        "-",
+        "--psm",
+        "11",
+        "tsv"
+      ],
+      "output_sha256": "0118888b3172a1ea50a3186ed954bc508daae18b9abbf7ebb61c2554a2ff9e63",
+      "output_tail": "\t83.689201\t08\n2\t1\t30\t0\t0\t0\t120\t935\t376\t53\t-1\t\n3\t1\t30\t1\t0\t0\t120\t939\t376\t45\t-1\t\n4\t1\t30\t1\t1\t0\t120\t935\t376\t53\t-1\t\n5\t1\t30\t1\t1\t1\t120\t939\t176\t45\t73.246475\t(SIMPLIFIED\n5\t1\t30\t1\t1\t2\t317\t935\t151\t53\t93.190643\tRECREATION\n5\t1\t30\t1\t1\t3\t480\t939\t16\t45\t93.156586\t)\n2\t1\t31\t0\t0\t0\t122\t1002\t499\t17\t-1\t\n3\t1\t31\t1\t0\t0\t122\t1002\t499\t17\t-1\t\n4\t1\t31\t1\t1\t0\t122\t1002\t499\t17\t-1\t\n5\t1\t31\t1\t1\t1\t122\t1002\t76\t16\t95.823151\tPILOT\n5\t1\t31\t1\t1\t2\t219\t1002\t76\t16\t92.444183\tBUILD\n5\t1\t31\t1\t1\t3\t318\t1002\t8\t17\t92.444183\t/\n5\t1\t31\t1\t1\t4\t350\t1002\t124\t16\t96.297096\tINVENTED\n5\t1\t31\t1\t1\t5\t496\t1002\t125\t16\t96.322166\tBUSINESS\n\nEstimating resolution as 221\n",
+      "rc": 0,
+      "secs": 0.4,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/film-16x9.mp4",
+        "-ss",
+        "19.5",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-mt4lx8g3/v1-16x9-1.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.4,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-mt4lx8g3/v1-16x9-1.png",
+        "-",
+        "--psm",
+        "11",
+        "tsv"
+      ],
+      "output_sha256": "0a3f5aa4ada8ce6db82883c61ea860ec077aafb52b94f90d489d56479e12e0d3",
+      "output_tail": "\t77.558861\t08\n2\t1\t25\t0\t0\t0\t120\t935\t376\t53\t-1\t\n3\t1\t25\t1\t0\t0\t120\t939\t376\t45\t-1\t\n4\t1\t25\t1\t1\t0\t120\t935\t376\t53\t-1\t\n5\t1\t25\t1\t1\t1\t120\t939\t176\t45\t72.903427\t(SIMPLIFIED\n5\t1\t25\t1\t1\t2\t317\t935\t151\t53\t93.188606\tRECREATION\n5\t1\t25\t1\t1\t3\t480\t939\t16\t45\t93.186188\t)\n2\t1\t26\t0\t0\t0\t122\t1002\t499\t17\t-1\t\n3\t1\t26\t1\t0\t0\t122\t1002\t499\t17\t-1\t\n4\t1\t26\t1\t1\t0\t122\t1002\t499\t17\t-1\t\n5\t1\t26\t1\t1\t1\t122\t1002\t76\t16\t95.916794\tPILOT\n5\t1\t26\t1\t1\t2\t219\t1002\t76\t16\t93.093758\tBUILD\n5\t1\t26\t1\t1\t3\t318\t1002\t8\t17\t93.093758\t/\n5\t1\t26\t1\t1\t4\t350\t1002\t124\t16\t95.780418\tINVENTED\n5\t1\t26\t1\t1\t5\t496\t1002\t125\t16\t96.601967\tBUSINESS\n\nEstimating resolution as 220\n",
+      "rc": 0,
+      "secs": 0.4,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/film-16x9.mp4",
+        "-ss",
+        "32.5",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-mt4lx8g3/v1-16x9-2.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.6,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-mt4lx8g3/v1-16x9-2.png",
+        "-",
+        "--psm",
+        "11",
+        "tsv"
+      ],
+      "output_sha256": "94fd447329a7d35c8d040ccc1ab4d3c7f67416d22121bc70cd157a5dd61096ab",
+      "output_tail": "\t84.431137\t68\n2\t1\t24\t0\t0\t0\t120\t935\t376\t53\t-1\t\n3\t1\t24\t1\t0\t0\t120\t939\t376\t45\t-1\t\n4\t1\t24\t1\t1\t0\t120\t935\t376\t53\t-1\t\n5\t1\t24\t1\t1\t1\t120\t940\t176\t44\t54.307724\t(SIMPLIFIED\n5\t1\t24\t1\t1\t2\t317\t935\t151\t53\t93.193665\tRECREATION\n5\t1\t24\t1\t1\t3\t480\t939\t16\t45\t93.162643\t)\n2\t1\t25\t0\t0\t0\t122\t1002\t499\t17\t-1\t\n3\t1\t25\t1\t0\t0\t122\t1002\t499\t17\t-1\t\n4\t1\t25\t1\t1\t0\t122\t1002\t499\t17\t-1\t\n5\t1\t25\t1\t1\t1\t122\t1002\t76\t16\t95.981979\tPILOT\n5\t1\t25\t1\t1\t2\t219\t1002\t76\t16\t92.873726\tBUILD\n5\t1\t25\t1\t1\t3\t318\t1002\t8\t17\t92.873726\t/\n5\t1\t25\t1\t1\t4\t350\t1002\t124\t16\t96.294014\tINVENTED\n5\t1\t25\t1\t1\t5\t496\t1002\t125\t16\t96.463852\tBUSINESS\n\nEstimating resolution as 211\n",
+      "rc": 0,
+      "secs": 0.4,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/film-16x9.mp4",
+        "-ss",
+        "45.5",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-mt4lx8g3/v1-16x9-3.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.8,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-mt4lx8g3/v1-16x9-3.png",
+        "-",
+        "--psm",
+        "11",
+        "tsv"
+      ],
+      "output_sha256": "a254fe4a3ad8cd6e154d47041d7d8cfe2ab1f58dc5e5cd5299f64b51c5dc5856",
+      "output_tail": "\t61.471809\t08\n2\t1\t18\t0\t0\t0\t120\t935\t376\t53\t-1\t\n3\t1\t18\t1\t0\t0\t120\t939\t376\t45\t-1\t\n4\t1\t18\t1\t1\t0\t120\t935\t376\t53\t-1\t\n5\t1\t18\t1\t1\t1\t120\t939\t176\t45\t70.623802\t(SIMPLIFIED\n5\t1\t18\t1\t1\t2\t317\t935\t151\t53\t93.208351\tRECREATION\n5\t1\t18\t1\t1\t3\t480\t939\t16\t45\t93.185738\t)\n2\t1\t19\t0\t0\t0\t122\t1002\t499\t17\t-1\t\n3\t1\t19\t1\t0\t0\t122\t1002\t499\t17\t-1\t\n4\t1\t19\t1\t1\t0\t122\t1002\t499\t17\t-1\t\n5\t1\t19\t1\t1\t1\t122\t1002\t76\t16\t95.747696\tPILOT\n5\t1\t19\t1\t1\t2\t219\t1002\t76\t16\t93.071030\tBUILD\n5\t1\t19\t1\t1\t3\t318\t1002\t8\t17\t93.071030\t/\n5\t1\t19\t1\t1\t4\t350\t1002\t124\t16\t96.151237\tINVENTED\n5\t1\t19\t1\t1\t5\t496\t1002\t125\t16\t96.397530\tBUSINESS\n\nEstimating resolution as 223\n",
+      "rc": 0,
+      "secs": 0.4,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/film-16x9.mp4",
+        "-ss",
+        "58.5",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-mt4lx8g3/v1-16x9-4.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.9,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-mt4lx8g3/v1-16x9-4.png",
+        "-",
+        "--psm",
+        "11",
+        "tsv"
+      ],
+      "output_sha256": "aa17fce2ce5011ad6e7cf6e4940e34265e06cedf5116ded5e3fcc869e9e57874",
+      "output_tail": "\t67.844467\t08\n2\t1\t26\t0\t0\t0\t120\t935\t376\t53\t-1\t\n3\t1\t26\t1\t0\t0\t120\t939\t376\t45\t-1\t\n4\t1\t26\t1\t1\t0\t120\t935\t376\t53\t-1\t\n5\t1\t26\t1\t1\t1\t120\t939\t176\t45\t62.550602\t(SIMPLIFIED\n5\t1\t26\t1\t1\t2\t317\t935\t151\t53\t93.174095\tRECREATION\n5\t1\t26\t1\t1\t3\t480\t939\t16\t45\t93.174095\t)\n2\t1\t27\t0\t0\t0\t122\t1002\t499\t17\t-1\t\n3\t1\t27\t1\t0\t0\t122\t1002\t499\t17\t-1\t\n4\t1\t27\t1\t1\t0\t122\t1002\t499\t17\t-1\t\n5\t1\t27\t1\t1\t1\t122\t1002\t76\t16\t96.292023\tPILOT\n5\t1\t27\t1\t1\t2\t219\t1002\t76\t16\t92.900696\tBUILD\n5\t1\t27\t1\t1\t3\t318\t1002\t8\t17\t92.900696\t/\n5\t1\t27\t1\t1\t4\t350\t1002\t124\t16\t96.123360\tINVENTED\n5\t1\t27\t1\t1\t5\t496\t1002\t125\t16\t96.071732\tBUSINESS\n\nEstimating resolution as 209\n",
+      "rc": 0,
+      "secs": 0.4,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-print_format",
+        "json",
+        "-show_format",
+        "-show_streams",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/vertical-9x16.mp4"
+      ],
+      "output_sha256": "7dabbd210f6379dd3d3aa5d4f8046adff7738b081d8fbadc79af2613aa45824b",
+      "output_tail": "    \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"25.000000\",\n        \"size\": \"27944899\",\n        \"bit_rate\": \"8942367\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"isom\",\n            \"minor_version\": \"512\",\n            \"compatible_brands\": \"isomiso2avc1mp41\",\n            \"encoder\": \"Lavf63.1.102\",\n            \"comment\": \"zs-agent-business product-v1; simplified recreation; internal_rehearsal\"\n        }\n    }\n}\n",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/vertical-9x16.mp4",
+        "-ss",
+        "2.5",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-mt4lx8g3/v1-9x16-0.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.4,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-mt4lx8g3/v1-9x16-0.png",
+        "-",
+        "--psm",
+        "11",
+        "tsv"
+      ],
+      "output_sha256": "629234542f65cd45781adca5ddffd74f85368f55fe17bdd9ac8a43f401ad0048",
+      "output_tail": "\t96.653648\tA\n5\t1\t4\t1\t1\t2\t182\t455\t202\t28\t96.435524\tcustomer\n5\t1\t4\t1\t1\t3\t401\t439\t95\t44\t96.544205\tasks.\n5\t1\t4\t1\t1\t4\t511\t444\t42\t38\t96.594116\tA\n5\t1\t4\t1\t1\t5\t564\t458\t150\t41\t96.594116\tperson\n5\t1\t4\t1\t1\t6\t728\t438\t137\t45\t95.412476\tdecides\n2\t1\t5\t0\t0\t0\t128\t628\t407\t27\t-1\t\n3\t1\t5\t1\t0\t0\t128\t628\t407\t27\t-1\t\n4\t1\t5\t1\t1\t0\t128\t628\t407\t27\t-1\t\n5\t1\t5\t1\t1\t1\t128\t628\t83\t21\t94.704422\tDrawn\n5\t1\t5\t1\t1\t2\t221\t628\t60\t21\t96.692337\tfrom\n5\t1\t5\t1\t1\t3\t291\t629\t41\t20\t95.814339\tthe\n5\t1\t5\t1\t1\t4\t343\t629\t46\t20\t95.814339\treal\n5\t1\t5\t1\t1\t5\t400\t628\t55\t27\t96.970741\tpilot\n5\t1\t5\t1\t1\t6\t466\t628\t69\t21\t96.261787\tbuild.\n\nEstimating resolution as 274\n",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/vertical-9x16.mp4",
+        "-ss",
+        "7.5",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-mt4lx8g3/v1-9x16-1.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-mt4lx8g3/v1-9x16-1.png",
+        "-",
+        "--psm",
+        "11",
+        "tsv"
+      ],
+      "output_sha256": "312ce48e93973df73ec71b923f6ce72259904d6033ff56ddd58b0d01706ffca9",
+      "output_tail": "9\t1\t1\t5\t631\t1039\t27\t11\t96.524681\tNov\n5\t1\t19\t1\t1\t6\t664\t1039\t17\t13\t96.524681\t19,\n5\t1\t19\t1\t1\t7\t687\t1039\t38\t11\t96.539413\t10:30\n5\t1\t19\t1\t1\t8\t730\t1039\t23\t11\t96.870102\tAM\n2\t1\t20\t0\t0\t0\t457\t1061\t291\t14\t-1\t\n3\t1\t20\t1\t0\t0\t457\t1061\t291\t14\t-1\t\n4\t1\t20\t1\t1\t0\t457\t1061\t291\t14\t-1\t\n5\t1\t20\t1\t1\t1\t457\t1061\t72\t14\t96.858833\tApproving\n5\t1\t20\t1\t1\t2\t535\t1063\t51\t12\t96.847679\tqueues\n5\t1\t20\t1\t1\t3\t593\t1062\t7\t10\t91.817917\tit\n5\t1\t20\t1\t1\t4\t604\t1061\t20\t11\t96.929337\tfor\n5\t1\t20\t1\t1\t5\t629\t1061\t56\t14\t96.810196\tdelivery\n5\t1\t20\t1\t1\t6\t691\t1061\t15\t14\t96.801437\tby\n5\t1\t20\t1\t1\t7\t712\t1061\t36\t11\t96.605522\temail\n\nEstimating resolution as 199\n",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/vertical-9x16.mp4",
+        "-ss",
+        "12.5",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-mt4lx8g3/v1-9x16-2.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-mt4lx8g3/v1-9x16-2.png",
+        "-",
+        "--psm",
+        "11",
+        "tsv"
+      ],
+      "output_sha256": "238b93e3e3fec81f3ae6dbaa01071d3e20b8f2726d44fe95e52f03e144490d76",
+      "output_tail": "\t1\t1\t5\t631\t1039\t27\t11\t96.593735\tNov\n5\t1\t16\t1\t1\t6\t663\t1039\t18\t14\t96.513046\t19,\n5\t1\t16\t1\t1\t7\t687\t1039\t38\t11\t95.564285\t10:30\n5\t1\t16\t1\t1\t8\t730\t1039\t23\t11\t96.878723\tAM\n2\t1\t17\t0\t0\t0\t457\t1061\t296\t14\t-1\t\n3\t1\t17\t1\t0\t0\t457\t1061\t296\t14\t-1\t\n4\t1\t17\t1\t1\t0\t457\t1061\t296\t14\t-1\t\n5\t1\t17\t1\t1\t1\t457\t1061\t72\t14\t96.860214\tApproving\n5\t1\t17\t1\t1\t2\t535\t1063\t51\t12\t96.787529\tqueues\n5\t1\t17\t1\t1\t3\t592\t1062\t8\t10\t95.669487\tit\n5\t1\t17\t1\t1\t4\t604\t1061\t20\t11\t96.877632\tfor\n5\t1\t17\t1\t1\t5\t629\t1061\t56\t14\t96.576859\tdelivery\n5\t1\t17\t1\t1\t6\t691\t1061\t16\t14\t96.485367\tby\n5\t1\t17\t1\t1\t7\t712\t1061\t41\t11\t96.166977\temail.\n\nEstimating resolution as 200\n",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/vertical-9x16.mp4",
+        "-ss",
+        "17.5",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-mt4lx8g3/v1-9x16-3.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.4,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-mt4lx8g3/v1-9x16-3.png",
+        "-",
+        "--psm",
+        "11",
+        "tsv"
+      ],
+      "output_sha256": "2535fc9cc068fe1b7a2a70f988c04f748c8e52eee0a9122ecfc6144e324ed8b2",
+      "output_tail": "-1\t\n4\t1\t11\t1\t1\t0\t218\t988\t130\t17\t-1\t\n5\t1\t11\t1\t1\t1\t218\t988\t44\t17\t95.987862\tOpen\n5\t1\t11\t1\t1\t2\t268\t988\t28\t13\t95.892479\tthe\n5\t1\t11\t1\t1\t3\t301\t988\t47\t13\t96.462471\tInbox\n2\t1\t12\t0\t0\t0\t379\t1070\t79\t14\t-1\t\n3\t1\t12\t1\t0\t0\t379\t1070\t79\t14\t-1\t\n4\t1\t12\t1\t1\t0\t379\t1070\t79\t14\t-1\t\n5\t1\t12\t1\t1\t1\t379\t1070\t34\t14\t96.761589\tRun\n5\t1\t12\t1\t1\t2\t420\t1073\t38\t11\t96.573967\tnow\n2\t1\t13\t0\t0\t0\t178\t1070\t136\t18\t-1\t\n3\t1\t13\t1\t0\t0\t178\t1070\t136\t18\t-1\t\n4\t1\t13\t1\t1\t0\t178\t1070\t136\t18\t-1\t\n5\t1\t13\t1\t1\t1\t178\t1070\t42\t18\t96.850792\tStop\n5\t1\t13\t1\t1\t2\t226\t1070\t29\t14\t95.562340\tthe\n5\t1\t13\t1\t1\t3\t261\t1071\t53\t17\t96.896095\tagent\n\nEstimating resolution as 194\n",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/vertical-9x16.mp4",
+        "-ss",
+        "22.5",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-mt4lx8g3/v1-9x16-4.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.5,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-mt4lx8g3/v1-9x16-4.png",
+        "-",
+        "--psm",
+        "11",
+        "tsv"
+      ],
+      "output_sha256": "261a88a436e4aad8c3e30922f009242831f7525c8f262d74eae00fb51042fe71",
+      "output_tail": "5\t65\t27\t96.579010\tprice\n5\t1\t5\t1\t1\t6\t605\t597\t41\t20\t96.705544\tnot\n5\t1\t5\t1\t1\t7\t655\t595\t86\t22\t96.110291\tshown\n5\t1\t5\t1\t1\t8\t751\t597\t40\t25\t87.072800\tyet\n2\t1\t6\t0\t0\t0\t126\t699\t568\t77\t-1\t\n3\t1\t6\t1\t0\t0\t126\t699\t591\t77\t-1\t\n4\t1\t6\t1\t1\t0\t126\t699\t568\t77\t-1\t\n5\t1\t6\t1\t1\t1\t126\t704\t95\t53\t20.681486\tNAME\n5\t1\t6\t1\t1\t2\t247\t721\t128\t20\t79.488838\tPENDING\n5\t1\t6\t1\t1\t3\t389\t699\t14\t40\t0.000000\t~\n5\t1\t6\t1\t1\t4\t421\t699\t114\t77\t36.788593\t\"PRICE\n5\t1\t6\t1\t1\t5\t556\t699\t138\t69\t48.767723\tPENDING\n2\t1\t7\t0\t0\t0\t600\t773\t8\t1\t-1\t\n3\t1\t7\t1\t0\t0\t600\t773\t8\t1\t-1\t\n4\t1\t7\t1\t1\t0\t600\t773\t8\t1\t-1\t\n5\t1\t7\t1\t1\t1\t600\t773\t8\t1\t0.000000\t_\n\nEstimating resolution as 255\n",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-print_format",
+        "json",
+        "-show_format",
+        "-show_streams",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/film-1x1.mp4"
+      ],
+      "output_sha256": "ca3454332bdd2df2e9f853ce57fa6b906d523d6f21d1afb48c272ed6b3d2d5ea",
+      "output_tail": "    \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"25.000000\",\n        \"size\": \"27805321\",\n        \"bit_rate\": \"8897702\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"isom\",\n            \"minor_version\": \"512\",\n            \"compatible_brands\": \"isomiso2avc1mp41\",\n            \"encoder\": \"Lavf63.1.102\",\n            \"comment\": \"zs-agent-business product-v1; simplified recreation; internal_rehearsal\"\n        }\n    }\n}\n",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/film-1x1.mp4",
+        "-ss",
+        "2.5",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-mt4lx8g3/v1-1x1-0.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-mt4lx8g3/v1-1x1-0.png",
+        "-",
+        "--psm",
+        "11",
+        "tsv"
+      ],
+      "output_sha256": "cd2bfd8e019e7dd33ac975e9896ee7c65f4a07374ac76e6208640732202cf6fd",
+      "output_tail": "t\n5\t1\t4\t1\t1\t6\t430\t331\t69\t21\t96.040298\tbuild.\n2\t1\t5\t0\t0\t0\t93\t937\t336\t40\t-1\t\n3\t1\t5\t1\t0\t0\t93\t937\t352\t40\t-1\t\n4\t1\t5\t1\t1\t0\t93\t937\t336\t40\t-1\t\n5\t1\t5\t1\t1\t1\t93\t937\t166\t40\t79.518707\t(SIMPLIFIED\n5\t1\t5\t1\t1\t2\t279\t949\t150\t15\t95.381622\tRECREATION\n5\t1\t5\t1\t1\t3\t438\t937\t7\t40\t89.740417\t|\n2\t1\t6\t0\t0\t0\t92\t996\t476\t16\t-1\t\n3\t1\t6\t1\t0\t0\t92\t996\t476\t16\t-1\t\n4\t1\t6\t1\t1\t0\t92\t996\t476\t16\t-1\t\n5\t1\t6\t1\t1\t1\t92\t996\t72\t15\t96.814491\tPILOT\n5\t1\t6\t1\t1\t2\t185\t996\t72\t15\t92.967209\tBUILD\n5\t1\t6\t1\t1\t3\t279\t996\t8\t16\t92.967209\t/\n5\t1\t6\t1\t1\t4\t310\t996\t118\t15\t96.359055\tINVENTED\n5\t1\t6\t1\t1\t5\t449\t996\t119\t15\t96.368088\tBUSINESS\n\nEstimating resolution as 315\n",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/film-1x1.mp4",
+        "-ss",
+        "7.5",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-mt4lx8g3/v1-1x1-1.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-mt4lx8g3/v1-1x1-1.png",
+        "-",
+        "--psm",
+        "11",
+        "tsv"
+      ],
+      "output_sha256": "cd6ef103fc3ecebae59f609b341cf314df2bd1e0e038a79cef10c20843351bc2",
+      "output_tail": "822\t753\t36\t11\t96.351204\temail\n2\t1\t15\t0\t0\t0\t90\t931\t360\t52\t-1\t\n3\t1\t15\t1\t0\t0\t90\t935\t360\t44\t-1\t\n4\t1\t15\t1\t1\t0\t90\t931\t360\t52\t-1\t\n5\t1\t15\t1\t1\t1\t90\t935\t169\t44\t70.516953\t(SIMPLIFIED\n5\t1\t15\t1\t1\t2\t279\t931\t144\t52\t93.175247\tRECREATION\n5\t1\t15\t1\t1\t3\t435\t935\t15\t44\t93.143311\t)\n2\t1\t16\t0\t0\t0\t92\t996\t476\t16\t-1\t\n3\t1\t16\t1\t0\t0\t92\t996\t476\t16\t-1\t\n4\t1\t16\t1\t1\t0\t92\t996\t476\t16\t-1\t\n5\t1\t16\t1\t1\t1\t92\t996\t72\t15\t96.566139\tPILOT\n5\t1\t16\t1\t1\t2\t185\t996\t72\t15\t93.232788\tBUILD\n5\t1\t16\t1\t1\t3\t279\t996\t8\t16\t92.550125\t/\n5\t1\t16\t1\t1\t4\t310\t996\t118\t15\t96.232018\tINVENTED\n5\t1\t16\t1\t1\t5\t449\t996\t119\t15\t96.347908\tBUSINESS\n\nEstimating resolution as 196\n",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/film-1x1.mp4",
+        "-ss",
+        "12.5",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-mt4lx8g3/v1-1x1-2.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-mt4lx8g3/v1-1x1-2.png",
+        "-",
+        "--psm",
+        "11",
+        "tsv"
+      ],
+      "output_sha256": "bacfeab155eda890b05fd145821d215176ac98424377575e66d87532855473a7",
+      "output_tail": "22\t753\t41\t11\t95.942970\temail.\n2\t1\t14\t0\t0\t0\t90\t931\t360\t52\t-1\t\n3\t1\t14\t1\t0\t0\t90\t935\t360\t44\t-1\t\n4\t1\t14\t1\t1\t0\t90\t931\t360\t52\t-1\t\n5\t1\t14\t1\t1\t1\t90\t935\t169\t44\t83.532730\t(SIMPLIFIED\n5\t1\t14\t1\t1\t2\t279\t931\t144\t52\t93.177254\tRECREATION\n5\t1\t14\t1\t1\t3\t435\t935\t15\t44\t93.128113\t)\n2\t1\t15\t0\t0\t0\t92\t996\t476\t16\t-1\t\n3\t1\t15\t1\t0\t0\t92\t996\t476\t16\t-1\t\n4\t1\t15\t1\t1\t0\t92\t996\t476\t16\t-1\t\n5\t1\t15\t1\t1\t1\t92\t996\t72\t15\t96.375206\tPILOT\n5\t1\t15\t1\t1\t2\t185\t996\t72\t15\t93.229828\tBUILD\n5\t1\t15\t1\t1\t3\t279\t996\t8\t16\t92.607254\t/\n5\t1\t15\t1\t1\t4\t309\t996\t119\t15\t96.195923\tINVENTED\n5\t1\t15\t1\t1\t5\t449\t996\t119\t15\t96.363655\tBUSINESS\n\nEstimating resolution as 197\n",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/film-1x1.mp4",
+        "-ss",
+        "17.5",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-mt4lx8g3/v1-1x1-3.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-mt4lx8g3/v1-1x1-3.png",
+        "-",
+        "--psm",
+        "11",
+        "tsv"
+      ],
+      "output_sha256": "ab14c83b5f0175ad01bfc534abd720b9b42e2b095aa2649ad5c6327e973a9ac2",
+      "output_tail": "1\t1\t1\t256\t797\t34\t1\t0.000000\ta\n2\t1\t14\t0\t0\t0\t90\t932\t360\t51\t-1\t\n3\t1\t14\t1\t0\t0\t90\t936\t360\t43\t-1\t\n4\t1\t14\t1\t1\t0\t90\t932\t360\t51\t-1\t\n5\t1\t14\t1\t1\t1\t90\t936\t169\t43\t71.574394\t(SIMPLIFIED\n5\t1\t14\t1\t1\t2\t279\t932\t145\t51\t93.108902\tRECREATION\n5\t1\t14\t1\t1\t3\t436\t936\t14\t43\t92.014206\t)\n2\t1\t15\t0\t0\t0\t92\t996\t476\t16\t-1\t\n3\t1\t15\t1\t0\t0\t92\t996\t476\t16\t-1\t\n4\t1\t15\t1\t1\t0\t92\t996\t476\t16\t-1\t\n5\t1\t15\t1\t1\t1\t92\t996\t72\t15\t95.936577\tPILOT\n5\t1\t15\t1\t1\t2\t185\t996\t72\t15\t93.172028\tBUILD\n5\t1\t15\t1\t1\t3\t279\t996\t8\t16\t92.955322\t/\n5\t1\t15\t1\t1\t4\t309\t996\t119\t15\t96.316292\tINVENTED\n5\t1\t15\t1\t1\t5\t449\t996\t119\t15\t96.396866\tBUSINESS\n\nEstimating resolution as 195\n",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/film-1x1.mp4",
+        "-ss",
+        "22.5",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-mt4lx8g3/v1-1x1-4.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.4,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-mt4lx8g3/v1-1x1-4.png",
+        "-",
+        "--psm",
+        "11",
+        "tsv"
+      ],
+      "output_sha256": "b3cc7a9e1d125002af5e7cdd650924453baa1006694a4f7ac7e210865248d539",
+      "output_tail": "\t1\t6\t1\t1\t2\t512\t423\t123\t18\t96.097351\tPENDING\n2\t1\t7\t0\t0\t0\t90\t931\t360\t52\t-1\t\n3\t1\t7\t1\t0\t0\t90\t935\t360\t44\t-1\t\n4\t1\t7\t1\t1\t0\t90\t931\t360\t52\t-1\t\n5\t1\t7\t1\t1\t1\t90\t935\t169\t44\t78.727676\t(SIMPLIFIED\n5\t1\t7\t1\t1\t2\t279\t931\t144\t52\t93.142044\tRECREATION\n5\t1\t7\t1\t1\t3\t435\t935\t15\t44\t93.142044\t)\n2\t1\t8\t0\t0\t0\t92\t996\t476\t16\t-1\t\n3\t1\t8\t1\t0\t0\t92\t996\t476\t16\t-1\t\n4\t1\t8\t1\t1\t0\t92\t996\t476\t16\t-1\t\n5\t1\t8\t1\t1\t1\t92\t996\t72\t15\t95.978928\tPILOT\n5\t1\t8\t1\t1\t2\t185\t996\t72\t15\t93.189255\tBUILD\n5\t1\t8\t1\t1\t3\t279\t996\t8\t16\t92.827957\t/\n5\t1\t8\t1\t1\t4\t309\t996\t119\t15\t96.172737\tINVENTED\n5\t1\t8\t1\t1\t5\t449\t996\t119\t15\t96.578331\tBUSINESS\n\nEstimating resolution as 237\n",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-print_format",
+        "json",
+        "-show_format",
+        "-show_streams",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/v2/film-16x9.mp4"
+      ],
+      "output_sha256": "79e8f3830464b67b9a8ff826fceea9002c63571dbd9206147b9cda982baca943",
+      "output_tail": "    \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"65.000000\",\n        \"size\": \"73361422\",\n        \"bit_rate\": \"9029098\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"isom\",\n            \"minor_version\": \"512\",\n            \"compatible_brands\": \"isomiso2avc1mp41\",\n            \"encoder\": \"Lavf63.1.102\",\n            \"comment\": \"zs-agent-business product-v1; simplified recreation; internal_rehearsal\"\n        }\n    }\n}\n",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/v2/film-16x9.mp4",
+        "-ss",
+        "6.5",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-mt4lx8g3/v2-16x9-0.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-mt4lx8g3/v2-16x9-0.png",
+        "-",
+        "--psm",
+        "11",
+        "tsv"
+      ],
+      "output_sha256": "0118888b3172a1ea50a3186ed954bc508daae18b9abbf7ebb61c2554a2ff9e63",
+      "output_tail": "\t83.689201\t08\n2\t1\t30\t0\t0\t0\t120\t935\t376\t53\t-1\t\n3\t1\t30\t1\t0\t0\t120\t939\t376\t45\t-1\t\n4\t1\t30\t1\t1\t0\t120\t935\t376\t53\t-1\t\n5\t1\t30\t1\t1\t1\t120\t939\t176\t45\t73.246475\t(SIMPLIFIED\n5\t1\t30\t1\t1\t2\t317\t935\t151\t53\t93.190643\tRECREATION\n5\t1\t30\t1\t1\t3\t480\t939\t16\t45\t93.156586\t)\n2\t1\t31\t0\t0\t0\t122\t1002\t499\t17\t-1\t\n3\t1\t31\t1\t0\t0\t122\t1002\t499\t17\t-1\t\n4\t1\t31\t1\t1\t0\t122\t1002\t499\t17\t-1\t\n5\t1\t31\t1\t1\t1\t122\t1002\t76\t16\t95.823151\tPILOT\n5\t1\t31\t1\t1\t2\t219\t1002\t76\t16\t92.444183\tBUILD\n5\t1\t31\t1\t1\t3\t318\t1002\t8\t17\t92.444183\t/\n5\t1\t31\t1\t1\t4\t350\t1002\t124\t16\t96.297096\tINVENTED\n5\t1\t31\t1\t1\t5\t496\t1002\t125\t16\t96.322166\tBUSINESS\n\nEstimating resolution as 221\n",
+      "rc": 0,
+      "secs": 0.4,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/v2/film-16x9.mp4",
+        "-ss",
+        "19.5",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-mt4lx8g3/v2-16x9-1.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.4,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-mt4lx8g3/v2-16x9-1.png",
+        "-",
+        "--psm",
+        "11",
+        "tsv"
+      ],
+      "output_sha256": "0a3f5aa4ada8ce6db82883c61ea860ec077aafb52b94f90d489d56479e12e0d3",
+      "output_tail": "\t77.558861\t08\n2\t1\t25\t0\t0\t0\t120\t935\t376\t53\t-1\t\n3\t1\t25\t1\t0\t0\t120\t939\t376\t45\t-1\t\n4\t1\t25\t1\t1\t0\t120\t935\t376\t53\t-1\t\n5\t1\t25\t1\t1\t1\t120\t939\t176\t45\t72.903427\t(SIMPLIFIED\n5\t1\t25\t1\t1\t2\t317\t935\t151\t53\t93.188606\tRECREATION\n5\t1\t25\t1\t1\t3\t480\t939\t16\t45\t93.186188\t)\n2\t1\t26\t0\t0\t0\t122\t1002\t499\t17\t-1\t\n3\t1\t26\t1\t0\t0\t122\t1002\t499\t17\t-1\t\n4\t1\t26\t1\t1\t0\t122\t1002\t499\t17\t-1\t\n5\t1\t26\t1\t1\t1\t122\t1002\t76\t16\t95.916794\tPILOT\n5\t1\t26\t1\t1\t2\t219\t1002\t76\t16\t93.093758\tBUILD\n5\t1\t26\t1\t1\t3\t318\t1002\t8\t17\t93.093758\t/\n5\t1\t26\t1\t1\t4\t350\t1002\t124\t16\t95.780418\tINVENTED\n5\t1\t26\t1\t1\t5\t496\t1002\t125\t16\t96.601967\tBUSINESS\n\nEstimating resolution as 220\n",
+      "rc": 0,
+      "secs": 0.4,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/v2/film-16x9.mp4",
+        "-ss",
+        "32.5",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-mt4lx8g3/v2-16x9-2.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.6,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-mt4lx8g3/v2-16x9-2.png",
+        "-",
+        "--psm",
+        "11",
+        "tsv"
+      ],
+      "output_sha256": "985aa06db7c23d761871e6374ef83d6fe6a0043f44ab825a157deb6ce18e03a1",
+      "output_tail": "\t81.029587\t68\n2\t1\t23\t0\t0\t0\t120\t935\t376\t53\t-1\t\n3\t1\t23\t1\t0\t0\t120\t939\t376\t45\t-1\t\n4\t1\t23\t1\t1\t0\t120\t935\t376\t53\t-1\t\n5\t1\t23\t1\t1\t1\t120\t940\t176\t44\t74.649887\t(SIMPLIFIED\n5\t1\t23\t1\t1\t2\t317\t935\t151\t53\t93.198502\tRECREATION\n5\t1\t23\t1\t1\t3\t480\t939\t16\t45\t93.167847\t)\n2\t1\t24\t0\t0\t0\t122\t1002\t499\t17\t-1\t\n3\t1\t24\t1\t0\t0\t122\t1002\t499\t17\t-1\t\n4\t1\t24\t1\t1\t0\t122\t1002\t499\t17\t-1\t\n5\t1\t24\t1\t1\t1\t122\t1002\t76\t16\t96.408951\tPILOT\n5\t1\t24\t1\t1\t2\t219\t1002\t76\t16\t92.406982\tBUILD\n5\t1\t24\t1\t1\t3\t318\t1002\t8\t17\t92.406982\t/\n5\t1\t24\t1\t1\t4\t350\t1002\t124\t16\t96.221107\tINVENTED\n5\t1\t24\t1\t1\t5\t496\t1002\t125\t16\t96.213600\tBUSINESS\n\nEstimating resolution as 211\n",
+      "rc": 0,
+      "secs": 0.4,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/v2/film-16x9.mp4",
+        "-ss",
+        "45.5",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-mt4lx8g3/v2-16x9-3.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.8,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-mt4lx8g3/v2-16x9-3.png",
+        "-",
+        "--psm",
+        "11",
+        "tsv"
+      ],
+      "output_sha256": "a254fe4a3ad8cd6e154d47041d7d8cfe2ab1f58dc5e5cd5299f64b51c5dc5856",
+      "output_tail": "\t61.471809\t08\n2\t1\t18\t0\t0\t0\t120\t935\t376\t53\t-1\t\n3\t1\t18\t1\t0\t0\t120\t939\t376\t45\t-1\t\n4\t1\t18\t1\t1\t0\t120\t935\t376\t53\t-1\t\n5\t1\t18\t1\t1\t1\t120\t939\t176\t45\t70.623802\t(SIMPLIFIED\n5\t1\t18\t1\t1\t2\t317\t935\t151\t53\t93.208351\tRECREATION\n5\t1\t18\t1\t1\t3\t480\t939\t16\t45\t93.185738\t)\n2\t1\t19\t0\t0\t0\t122\t1002\t499\t17\t-1\t\n3\t1\t19\t1\t0\t0\t122\t1002\t499\t17\t-1\t\n4\t1\t19\t1\t1\t0\t122\t1002\t499\t17\t-1\t\n5\t1\t19\t1\t1\t1\t122\t1002\t76\t16\t95.747696\tPILOT\n5\t1\t19\t1\t1\t2\t219\t1002\t76\t16\t93.071030\tBUILD\n5\t1\t19\t1\t1\t3\t318\t1002\t8\t17\t93.071030\t/\n5\t1\t19\t1\t1\t4\t350\t1002\t124\t16\t96.151237\tINVENTED\n5\t1\t19\t1\t1\t5\t496\t1002\t125\t16\t96.397530\tBUSINESS\n\nEstimating resolution as 223\n",
+      "rc": 0,
+      "secs": 0.4,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/v2/film-16x9.mp4",
+        "-ss",
+        "58.5",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-mt4lx8g3/v2-16x9-4.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.9,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-mt4lx8g3/v2-16x9-4.png",
+        "-",
+        "--psm",
+        "11",
+        "tsv"
+      ],
+      "output_sha256": "aa17fce2ce5011ad6e7cf6e4940e34265e06cedf5116ded5e3fcc869e9e57874",
+      "output_tail": "\t67.844467\t08\n2\t1\t26\t0\t0\t0\t120\t935\t376\t53\t-1\t\n3\t1\t26\t1\t0\t0\t120\t939\t376\t45\t-1\t\n4\t1\t26\t1\t1\t0\t120\t935\t376\t53\t-1\t\n5\t1\t26\t1\t1\t1\t120\t939\t176\t45\t62.550602\t(SIMPLIFIED\n5\t1\t26\t1\t1\t2\t317\t935\t151\t53\t93.174095\tRECREATION\n5\t1\t26\t1\t1\t3\t480\t939\t16\t45\t93.174095\t)\n2\t1\t27\t0\t0\t0\t122\t1002\t499\t17\t-1\t\n3\t1\t27\t1\t0\t0\t122\t1002\t499\t17\t-1\t\n4\t1\t27\t1\t1\t0\t122\t1002\t499\t17\t-1\t\n5\t1\t27\t1\t1\t1\t122\t1002\t76\t16\t96.292023\tPILOT\n5\t1\t27\t1\t1\t2\t219\t1002\t76\t16\t92.900696\tBUILD\n5\t1\t27\t1\t1\t3\t318\t1002\t8\t17\t92.900696\t/\n5\t1\t27\t1\t1\t4\t350\t1002\t124\t16\t96.123360\tINVENTED\n5\t1\t27\t1\t1\t5\t496\t1002\t125\t16\t96.071732\tBUSINESS\n\nEstimating resolution as 209\n",
+      "rc": 0,
+      "secs": 0.4,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-print_format",
+        "json",
+        "-show_format",
+        "-show_streams",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/v2/vertical-9x16.mp4"
+      ],
+      "output_sha256": "b5f3d4fbd042654043953cb39c218c856d043487898edf29bcbf68c81bc1bcb5",
+      "output_tail": "    \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"25.000000\",\n        \"size\": \"27944917\",\n        \"bit_rate\": \"8942373\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"isom\",\n            \"minor_version\": \"512\",\n            \"compatible_brands\": \"isomiso2avc1mp41\",\n            \"encoder\": \"Lavf63.1.102\",\n            \"comment\": \"zs-agent-business product-v1; simplified recreation; internal_rehearsal\"\n        }\n    }\n}\n",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/v2/vertical-9x16.mp4",
+        "-ss",
+        "2.5",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-mt4lx8g3/v2-9x16-0.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.4,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-mt4lx8g3/v2-9x16-0.png",
+        "-",
+        "--psm",
+        "11",
+        "tsv"
+      ],
+      "output_sha256": "629234542f65cd45781adca5ddffd74f85368f55fe17bdd9ac8a43f401ad0048",
+      "output_tail": "\t96.653648\tA\n5\t1\t4\t1\t1\t2\t182\t455\t202\t28\t96.435524\tcustomer\n5\t1\t4\t1\t1\t3\t401\t439\t95\t44\t96.544205\tasks.\n5\t1\t4\t1\t1\t4\t511\t444\t42\t38\t96.594116\tA\n5\t1\t4\t1\t1\t5\t564\t458\t150\t41\t96.594116\tperson\n5\t1\t4\t1\t1\t6\t728\t438\t137\t45\t95.412476\tdecides\n2\t1\t5\t0\t0\t0\t128\t628\t407\t27\t-1\t\n3\t1\t5\t1\t0\t0\t128\t628\t407\t27\t-1\t\n4\t1\t5\t1\t1\t0\t128\t628\t407\t27\t-1\t\n5\t1\t5\t1\t1\t1\t128\t628\t83\t21\t94.704422\tDrawn\n5\t1\t5\t1\t1\t2\t221\t628\t60\t21\t96.692337\tfrom\n5\t1\t5\t1\t1\t3\t291\t629\t41\t20\t95.814339\tthe\n5\t1\t5\t1\t1\t4\t343\t629\t46\t20\t95.814339\treal\n5\t1\t5\t1\t1\t5\t400\t628\t55\t27\t96.970741\tpilot\n5\t1\t5\t1\t1\t6\t466\t628\t69\t21\t96.261787\tbuild.\n\nEstimating resolution as 274\n",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/v2/vertical-9x16.mp4",
+        "-ss",
+        "7.5",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-mt4lx8g3/v2-9x16-1.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-mt4lx8g3/v2-9x16-1.png",
+        "-",
+        "--psm",
+        "11",
+        "tsv"
+      ],
+      "output_sha256": "312ce48e93973df73ec71b923f6ce72259904d6033ff56ddd58b0d01706ffca9",
+      "output_tail": "9\t1\t1\t5\t631\t1039\t27\t11\t96.524681\tNov\n5\t1\t19\t1\t1\t6\t664\t1039\t17\t13\t96.524681\t19,\n5\t1\t19\t1\t1\t7\t687\t1039\t38\t11\t96.539413\t10:30\n5\t1\t19\t1\t1\t8\t730\t1039\t23\t11\t96.870102\tAM\n2\t1\t20\t0\t0\t0\t457\t1061\t291\t14\t-1\t\n3\t1\t20\t1\t0\t0\t457\t1061\t291\t14\t-1\t\n4\t1\t20\t1\t1\t0\t457\t1061\t291\t14\t-1\t\n5\t1\t20\t1\t1\t1\t457\t1061\t72\t14\t96.858833\tApproving\n5\t1\t20\t1\t1\t2\t535\t1063\t51\t12\t96.847679\tqueues\n5\t1\t20\t1\t1\t3\t593\t1062\t7\t10\t91.817917\tit\n5\t1\t20\t1\t1\t4\t604\t1061\t20\t11\t96.929337\tfor\n5\t1\t20\t1\t1\t5\t629\t1061\t56\t14\t96.810196\tdelivery\n5\t1\t20\t1\t1\t6\t691\t1061\t15\t14\t96.801437\tby\n5\t1\t20\t1\t1\t7\t712\t1061\t36\t11\t96.605522\temail\n\nEstimating resolution as 199\n",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/v2/vertical-9x16.mp4",
+        "-ss",
+        "12.5",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-mt4lx8g3/v2-9x16-2.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-mt4lx8g3/v2-9x16-2.png",
+        "-",
+        "--psm",
+        "11",
+        "tsv"
+      ],
+      "output_sha256": "3915e56ef75518165e5ddcab8903678efab9023a1969522defe3e29087e80e0d",
+      "output_tail": "\t1\t1\t5\t631\t1039\t27\t11\t96.364693\tNov\n5\t1\t16\t1\t1\t6\t663\t1039\t18\t14\t96.364693\t19,\n5\t1\t16\t1\t1\t7\t687\t1039\t38\t11\t93.416016\t10:30\n5\t1\t16\t1\t1\t8\t730\t1039\t23\t11\t96.912018\tAM\n2\t1\t17\t0\t0\t0\t457\t1061\t296\t14\t-1\t\n3\t1\t17\t1\t0\t0\t457\t1061\t296\t14\t-1\t\n4\t1\t17\t1\t1\t0\t457\t1061\t296\t14\t-1\t\n5\t1\t17\t1\t1\t1\t457\t1061\t72\t14\t96.845657\tApproving\n5\t1\t17\t1\t1\t2\t535\t1063\t51\t12\t96.699593\tqueues\n5\t1\t17\t1\t1\t3\t592\t1062\t8\t10\t94.770622\tit\n5\t1\t17\t1\t1\t4\t604\t1061\t20\t11\t96.943558\tfor\n5\t1\t17\t1\t1\t5\t629\t1061\t56\t14\t96.009613\tdelivery\n5\t1\t17\t1\t1\t6\t691\t1061\t16\t14\t96.360924\tby\n5\t1\t17\t1\t1\t7\t712\t1061\t41\t11\t96.044922\temail.\n\nEstimating resolution as 201\n",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/v2/vertical-9x16.mp4",
+        "-ss",
+        "17.5",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-mt4lx8g3/v2-9x16-3.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.4,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-mt4lx8g3/v2-9x16-3.png",
+        "-",
+        "--psm",
+        "11",
+        "tsv"
+      ],
+      "output_sha256": "2535fc9cc068fe1b7a2a70f988c04f748c8e52eee0a9122ecfc6144e324ed8b2",
+      "output_tail": "-1\t\n4\t1\t11\t1\t1\t0\t218\t988\t130\t17\t-1\t\n5\t1\t11\t1\t1\t1\t218\t988\t44\t17\t95.987862\tOpen\n5\t1\t11\t1\t1\t2\t268\t988\t28\t13\t95.892479\tthe\n5\t1\t11\t1\t1\t3\t301\t988\t47\t13\t96.462471\tInbox\n2\t1\t12\t0\t0\t0\t379\t1070\t79\t14\t-1\t\n3\t1\t12\t1\t0\t0\t379\t1070\t79\t14\t-1\t\n4\t1\t12\t1\t1\t0\t379\t1070\t79\t14\t-1\t\n5\t1\t12\t1\t1\t1\t379\t1070\t34\t14\t96.761589\tRun\n5\t1\t12\t1\t1\t2\t420\t1073\t38\t11\t96.573967\tnow\n2\t1\t13\t0\t0\t0\t178\t1070\t136\t18\t-1\t\n3\t1\t13\t1\t0\t0\t178\t1070\t136\t18\t-1\t\n4\t1\t13\t1\t1\t0\t178\t1070\t136\t18\t-1\t\n5\t1\t13\t1\t1\t1\t178\t1070\t42\t18\t96.850792\tStop\n5\t1\t13\t1\t1\t2\t226\t1070\t29\t14\t95.562340\tthe\n5\t1\t13\t1\t1\t3\t261\t1071\t53\t17\t96.896095\tagent\n\nEstimating resolution as 194\n",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/v2/vertical-9x16.mp4",
+        "-ss",
+        "22.5",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-mt4lx8g3/v2-9x16-4.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.5,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-mt4lx8g3/v2-9x16-4.png",
+        "-",
+        "--psm",
+        "11",
+        "tsv"
+      ],
+      "output_sha256": "261a88a436e4aad8c3e30922f009242831f7525c8f262d74eae00fb51042fe71",
+      "output_tail": "5\t65\t27\t96.579010\tprice\n5\t1\t5\t1\t1\t6\t605\t597\t41\t20\t96.705544\tnot\n5\t1\t5\t1\t1\t7\t655\t595\t86\t22\t96.110291\tshown\n5\t1\t5\t1\t1\t8\t751\t597\t40\t25\t87.072800\tyet\n2\t1\t6\t0\t0\t0\t126\t699\t568\t77\t-1\t\n3\t1\t6\t1\t0\t0\t126\t699\t591\t77\t-1\t\n4\t1\t6\t1\t1\t0\t126\t699\t568\t77\t-1\t\n5\t1\t6\t1\t1\t1\t126\t704\t95\t53\t20.681486\tNAME\n5\t1\t6\t1\t1\t2\t247\t721\t128\t20\t79.488838\tPENDING\n5\t1\t6\t1\t1\t3\t389\t699\t14\t40\t0.000000\t~\n5\t1\t6\t1\t1\t4\t421\t699\t114\t77\t36.788593\t\"PRICE\n5\t1\t6\t1\t1\t5\t556\t699\t138\t69\t48.767723\tPENDING\n2\t1\t7\t0\t0\t0\t600\t773\t8\t1\t-1\t\n3\t1\t7\t1\t0\t0\t600\t773\t8\t1\t-1\t\n4\t1\t7\t1\t1\t0\t600\t773\t8\t1\t-1\t\n5\t1\t7\t1\t1\t1\t600\t773\t8\t1\t0.000000\t_\n\nEstimating resolution as 255\n",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-print_format",
+        "json",
+        "-show_format",
+        "-show_streams",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/v2/film-1x1.mp4"
+      ],
+      "output_sha256": "b432439ac14266ed3d1ba5109394013bb422757cc4f11e2e3ef346d5d392d58f",
+      "output_tail": "    \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"25.000000\",\n        \"size\": \"27805272\",\n        \"bit_rate\": \"8897687\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"isom\",\n            \"minor_version\": \"512\",\n            \"compatible_brands\": \"isomiso2avc1mp41\",\n            \"encoder\": \"Lavf63.1.102\",\n            \"comment\": \"zs-agent-business product-v1; simplified recreation; internal_rehearsal\"\n        }\n    }\n}\n",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/v2/film-1x1.mp4",
+        "-ss",
+        "2.5",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-mt4lx8g3/v2-1x1-0.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-mt4lx8g3/v2-1x1-0.png",
+        "-",
+        "--psm",
+        "11",
+        "tsv"
+      ],
+      "output_sha256": "cd2bfd8e019e7dd33ac975e9896ee7c65f4a07374ac76e6208640732202cf6fd",
+      "output_tail": "t\n5\t1\t4\t1\t1\t6\t430\t331\t69\t21\t96.040298\tbuild.\n2\t1\t5\t0\t0\t0\t93\t937\t336\t40\t-1\t\n3\t1\t5\t1\t0\t0\t93\t937\t352\t40\t-1\t\n4\t1\t5\t1\t1\t0\t93\t937\t336\t40\t-1\t\n5\t1\t5\t1\t1\t1\t93\t937\t166\t40\t79.518707\t(SIMPLIFIED\n5\t1\t5\t1\t1\t2\t279\t949\t150\t15\t95.381622\tRECREATION\n5\t1\t5\t1\t1\t3\t438\t937\t7\t40\t89.740417\t|\n2\t1\t6\t0\t0\t0\t92\t996\t476\t16\t-1\t\n3\t1\t6\t1\t0\t0\t92\t996\t476\t16\t-1\t\n4\t1\t6\t1\t1\t0\t92\t996\t476\t16\t-1\t\n5\t1\t6\t1\t1\t1\t92\t996\t72\t15\t96.814491\tPILOT\n5\t1\t6\t1\t1\t2\t185\t996\t72\t15\t92.967209\tBUILD\n5\t1\t6\t1\t1\t3\t279\t996\t8\t16\t92.967209\t/\n5\t1\t6\t1\t1\t4\t310\t996\t118\t15\t96.359055\tINVENTED\n5\t1\t6\t1\t1\t5\t449\t996\t119\t15\t96.368088\tBUSINESS\n\nEstimating resolution as 315\n",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/v2/film-1x1.mp4",
+        "-ss",
+        "7.5",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-mt4lx8g3/v2-1x1-1.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-mt4lx8g3/v2-1x1-1.png",
+        "-",
+        "--psm",
+        "11",
+        "tsv"
+      ],
+      "output_sha256": "cd6ef103fc3ecebae59f609b341cf314df2bd1e0e038a79cef10c20843351bc2",
+      "output_tail": "822\t753\t36\t11\t96.351204\temail\n2\t1\t15\t0\t0\t0\t90\t931\t360\t52\t-1\t\n3\t1\t15\t1\t0\t0\t90\t935\t360\t44\t-1\t\n4\t1\t15\t1\t1\t0\t90\t931\t360\t52\t-1\t\n5\t1\t15\t1\t1\t1\t90\t935\t169\t44\t70.516953\t(SIMPLIFIED\n5\t1\t15\t1\t1\t2\t279\t931\t144\t52\t93.175247\tRECREATION\n5\t1\t15\t1\t1\t3\t435\t935\t15\t44\t93.143311\t)\n2\t1\t16\t0\t0\t0\t92\t996\t476\t16\t-1\t\n3\t1\t16\t1\t0\t0\t92\t996\t476\t16\t-1\t\n4\t1\t16\t1\t1\t0\t92\t996\t476\t16\t-1\t\n5\t1\t16\t1\t1\t1\t92\t996\t72\t15\t96.566139\tPILOT\n5\t1\t16\t1\t1\t2\t185\t996\t72\t15\t93.232788\tBUILD\n5\t1\t16\t1\t1\t3\t279\t996\t8\t16\t92.550125\t/\n5\t1\t16\t1\t1\t4\t310\t996\t118\t15\t96.232018\tINVENTED\n5\t1\t16\t1\t1\t5\t449\t996\t119\t15\t96.347908\tBUSINESS\n\nEstimating resolution as 196\n",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/v2/film-1x1.mp4",
+        "-ss",
+        "12.5",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-mt4lx8g3/v2-1x1-2.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-mt4lx8g3/v2-1x1-2.png",
+        "-",
+        "--psm",
+        "11",
+        "tsv"
+      ],
+      "output_sha256": "5687b2ed5419b6f2fb1f1b8b6dea65629327cf159b6d1b2cf97970f5784e9b72",
+      "output_tail": "22\t753\t41\t11\t96.033211\temail.\n2\t1\t16\t0\t0\t0\t90\t931\t360\t52\t-1\t\n3\t1\t16\t1\t0\t0\t90\t935\t360\t44\t-1\t\n4\t1\t16\t1\t1\t0\t90\t931\t360\t52\t-1\t\n5\t1\t16\t1\t1\t1\t90\t935\t169\t44\t81.257729\t(SIMPLIFIED\n5\t1\t16\t1\t1\t2\t279\t931\t144\t52\t93.143448\tRECREATION\n5\t1\t16\t1\t1\t3\t435\t935\t15\t44\t93.113831\t)\n2\t1\t17\t0\t0\t0\t92\t996\t476\t16\t-1\t\n3\t1\t17\t1\t0\t0\t92\t996\t476\t16\t-1\t\n4\t1\t17\t1\t1\t0\t92\t996\t476\t16\t-1\t\n5\t1\t17\t1\t1\t1\t92\t996\t72\t15\t96.511650\tPILOT\n5\t1\t17\t1\t1\t2\t185\t996\t72\t15\t93.171272\tBUILD\n5\t1\t17\t1\t1\t3\t279\t996\t8\t16\t92.938911\t/\n5\t1\t17\t1\t1\t4\t309\t996\t119\t15\t96.488022\tINVENTED\n5\t1\t17\t1\t1\t5\t449\t996\t119\t15\t96.358315\tBUSINESS\n\nEstimating resolution as 198\n",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/v2/film-1x1.mp4",
+        "-ss",
+        "17.5",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-mt4lx8g3/v2-1x1-3.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-mt4lx8g3/v2-1x1-3.png",
+        "-",
+        "--psm",
+        "11",
+        "tsv"
+      ],
+      "output_sha256": "ab14c83b5f0175ad01bfc534abd720b9b42e2b095aa2649ad5c6327e973a9ac2",
+      "output_tail": "1\t1\t1\t256\t797\t34\t1\t0.000000\ta\n2\t1\t14\t0\t0\t0\t90\t932\t360\t51\t-1\t\n3\t1\t14\t1\t0\t0\t90\t936\t360\t43\t-1\t\n4\t1\t14\t1\t1\t0\t90\t932\t360\t51\t-1\t\n5\t1\t14\t1\t1\t1\t90\t936\t169\t43\t71.574394\t(SIMPLIFIED\n5\t1\t14\t1\t1\t2\t279\t932\t145\t51\t93.108902\tRECREATION\n5\t1\t14\t1\t1\t3\t436\t936\t14\t43\t92.014206\t)\n2\t1\t15\t0\t0\t0\t92\t996\t476\t16\t-1\t\n3\t1\t15\t1\t0\t0\t92\t996\t476\t16\t-1\t\n4\t1\t15\t1\t1\t0\t92\t996\t476\t16\t-1\t\n5\t1\t15\t1\t1\t1\t92\t996\t72\t15\t95.936577\tPILOT\n5\t1\t15\t1\t1\t2\t185\t996\t72\t15\t93.172028\tBUILD\n5\t1\t15\t1\t1\t3\t279\t996\t8\t16\t92.955322\t/\n5\t1\t15\t1\t1\t4\t309\t996\t119\t15\t96.316292\tINVENTED\n5\t1\t15\t1\t1\t5\t449\t996\t119\t15\t96.396866\tBUSINESS\n\nEstimating resolution as 195\n",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/v2/film-1x1.mp4",
+        "-ss",
+        "22.5",
+        "-frames:v",
+        "1",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-mt4lx8g3/v2-1x1-4.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.4,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-mt4lx8g3/v2-1x1-4.png",
+        "-",
+        "--psm",
+        "11",
+        "tsv"
+      ],
+      "output_sha256": "b3cc7a9e1d125002af5e7cdd650924453baa1006694a4f7ac7e210865248d539",
+      "output_tail": "\t1\t6\t1\t1\t2\t512\t423\t123\t18\t96.097351\tPENDING\n2\t1\t7\t0\t0\t0\t90\t931\t360\t52\t-1\t\n3\t1\t7\t1\t0\t0\t90\t935\t360\t44\t-1\t\n4\t1\t7\t1\t1\t0\t90\t931\t360\t52\t-1\t\n5\t1\t7\t1\t1\t1\t90\t935\t169\t44\t78.727676\t(SIMPLIFIED\n5\t1\t7\t1\t1\t2\t279\t931\t144\t52\t93.142044\tRECREATION\n5\t1\t7\t1\t1\t3\t435\t935\t15\t44\t93.142044\t)\n2\t1\t8\t0\t0\t0\t92\t996\t476\t16\t-1\t\n3\t1\t8\t1\t0\t0\t92\t996\t476\t16\t-1\t\n4\t1\t8\t1\t1\t0\t92\t996\t476\t16\t-1\t\n5\t1\t8\t1\t1\t1\t92\t996\t72\t15\t95.978928\tPILOT\n5\t1\t8\t1\t1\t2\t185\t996\t72\t15\t93.189255\tBUILD\n5\t1\t8\t1\t1\t3\t279\t996\t8\t16\t92.827957\t/\n5\t1\t8\t1\t1\t4\t309\t996\t119\t15\t96.172737\tINVENTED\n5\t1\t8\t1\t1\t5\t449\t996\t119\t15\t96.578331\tBUSINESS\n\nEstimating resolution as 237\n",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-print_format",
+        "json",
+        "-show_format",
+        "-show_streams",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/v2/film-16x9.mp4"
+      ],
+      "output_sha256": "79e8f3830464b67b9a8ff826fceea9002c63571dbd9206147b9cda982baca943",
+      "output_tail": "    \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"65.000000\",\n        \"size\": \"73361422\",\n        \"bit_rate\": \"9029098\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"isom\",\n            \"minor_version\": \"512\",\n            \"compatible_brands\": \"isomiso2avc1mp41\",\n            \"encoder\": \"Lavf63.1.102\",\n            \"comment\": \"zs-agent-business product-v1; simplified recreation; internal_rehearsal\"\n        }\n    }\n}\n",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-select_streams",
+        "v:0",
+        "-show_entries",
+        "frame=pts_time",
+        "-of",
+        "csv=p=0",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/v2/film-16x9.mp4"
+      ],
+      "output_sha256": "e04359a50730ef4c924a79493573b43072d05a4a72fe4432f7ef7c906aacf4b6",
+      "output_tail": "63.000000\n63.033333\n63.066667\n63.100000\n63.133333\n63.166667\n63.200000\n63.233333\n63.266667\n63.300000\n63.333333\n63.366667\n63.400000\n63.433333\n63.466667\n63.500000\n63.533333\n63.566667\n63.600000\n63.633333\n63.666667\n63.700000\n63.733333\n63.766667\n63.800000\n63.833333\n63.866667\n63.900000\n63.933333\n63.966667\n64.000000\n64.033333\n64.066667\n64.100000\n64.133333\n64.166667\n64.200000\n64.233333\n64.266667\n64.300000\n64.333333\n64.366667\n64.400000\n64.433333\n64.466667\n64.500000\n64.533333\n64.566667\n64.600000\n64.633333\n64.666667\n64.700000\n64.733333\n64.766667\n64.800000\n64.833333\n64.866667\n64.900000\n64.933333\n64.966667\n",
+      "rc": 0,
+      "secs": 2.7,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostats",
+        "-hide_banner",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/v2/film-16x9.mp4",
+        "-vn",
+        "-af",
+        "ebur128=peak=true",
+        "-f",
+        "null",
+        "-"
+      ],
+      "output_sha256": "fdba13c2c48231ef76a3b34c1cca2b1bd223c84bea553439000f567b8dde400a",
+      "output_tail": "T:-23 LUFS    M: -36.7 S: -16.4     I: -13.9 LUFS       LRA:   0.5 LU  FTPK: -39.2 -37.9 dBFS  TPK:  -4.6  -5.7 dBFS\n[Parsed_ebur128_0 @ 0xa73040a80] Summary:\n\n  Integrated loudness:\n    I:         -13.9 LUFS\n    Threshold: -24.0 LUFS\n\n  Loudness range:\n    LRA:         0.5 LU\n    Threshold: -33.9 LUFS\n    LRA low:   -14.1 LUFS\n    LRA high:  -13.6 LUFS\n\n  True peak:\n    Peak:       -4.6 dBFS\n[out#0/null @ 0xa73040300] video:0KiB audio:12188KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:01:05.00 bitrate=N/A speed= 278x elapsed=0:00:00.23    \n",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-print_format",
+        "json",
+        "-show_format",
+        "-show_streams",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/v2/vertical-9x16.mp4"
+      ],
+      "output_sha256": "b5f3d4fbd042654043953cb39c218c856d043487898edf29bcbf68c81bc1bcb5",
+      "output_tail": "    \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"25.000000\",\n        \"size\": \"27944917\",\n        \"bit_rate\": \"8942373\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"isom\",\n            \"minor_version\": \"512\",\n            \"compatible_brands\": \"isomiso2avc1mp41\",\n            \"encoder\": \"Lavf63.1.102\",\n            \"comment\": \"zs-agent-business product-v1; simplified recreation; internal_rehearsal\"\n        }\n    }\n}\n",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-select_streams",
+        "v:0",
+        "-show_entries",
+        "frame=pts_time",
+        "-of",
+        "csv=p=0",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/v2/vertical-9x16.mp4"
+      ],
+      "output_sha256": "3d18b9d1a5156073af2504b92ccb0c95db90982ff1ecaf000226449d05982db9",
+      "output_tail": "23.000000\n23.033333\n23.066667\n23.100000\n23.133333\n23.166667\n23.200000\n23.233333\n23.266667\n23.300000\n23.333333\n23.366667\n23.400000\n23.433333\n23.466667\n23.500000\n23.533333\n23.566667\n23.600000\n23.633333\n23.666667\n23.700000\n23.733333\n23.766667\n23.800000\n23.833333\n23.866667\n23.900000\n23.933333\n23.966667\n24.000000\n24.033333\n24.066667\n24.100000\n24.133333\n24.166667\n24.200000\n24.233333\n24.266667\n24.300000\n24.333333\n24.366667\n24.400000\n24.433333\n24.466667\n24.500000\n24.533333\n24.566667\n24.600000\n24.633333\n24.666667\n24.700000\n24.733333\n24.766667\n24.800000\n24.833333\n24.866667\n24.900000\n24.933333\n24.966667\n",
+      "rc": 0,
+      "secs": 1.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostats",
+        "-hide_banner",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/v2/vertical-9x16.mp4",
+        "-vn",
+        "-af",
+        "ebur128=peak=true",
+        "-f",
+        "null",
+        "-"
+      ],
+      "output_sha256": "3add32892e6a246f68603236d422e5d6bbf5cf15e2a4a1caaba8a6e45559e1b8",
+      "output_tail": "ET:-23 LUFS    M: -36.4 S: -16.2     I: -13.9 LUFS       LRA:   1.0 LU  FTPK: -39.1 -37.9 dBFS  TPK:  -5.1  -5.6 dBFS\n[Parsed_ebur128_0 @ 0x759040a80] Summary:\n\n  Integrated loudness:\n    I:         -13.9 LUFS\n    Threshold: -24.1 LUFS\n\n  Loudness range:\n    LRA:         1.0 LU\n    Threshold: -33.8 LUFS\n    LRA low:   -14.4 LUFS\n    LRA high:  -13.4 LUFS\n\n  True peak:\n    Peak:       -5.1 dBFS\n[out#0/null @ 0x759040300] video:0KiB audio:4688KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:25.00 bitrate=N/A speed= 279x elapsed=0:00:00.08    \n",
+      "rc": 0,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-print_format",
+        "json",
+        "-show_format",
+        "-show_streams",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/v2/film-1x1.mp4"
+      ],
+      "output_sha256": "b432439ac14266ed3d1ba5109394013bb422757cc4f11e2e3ef346d5d392d58f",
+      "output_tail": "    \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"25.000000\",\n        \"size\": \"27805272\",\n        \"bit_rate\": \"8897687\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"isom\",\n            \"minor_version\": \"512\",\n            \"compatible_brands\": \"isomiso2avc1mp41\",\n            \"encoder\": \"Lavf63.1.102\",\n            \"comment\": \"zs-agent-business product-v1; simplified recreation; internal_rehearsal\"\n        }\n    }\n}\n",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-select_streams",
+        "v:0",
+        "-show_entries",
+        "frame=pts_time",
+        "-of",
+        "csv=p=0",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/v2/film-1x1.mp4"
+      ],
+      "output_sha256": "3d18b9d1a5156073af2504b92ccb0c95db90982ff1ecaf000226449d05982db9",
+      "output_tail": "23.000000\n23.033333\n23.066667\n23.100000\n23.133333\n23.166667\n23.200000\n23.233333\n23.266667\n23.300000\n23.333333\n23.366667\n23.400000\n23.433333\n23.466667\n23.500000\n23.533333\n23.566667\n23.600000\n23.633333\n23.666667\n23.700000\n23.733333\n23.766667\n23.800000\n23.833333\n23.866667\n23.900000\n23.933333\n23.966667\n24.000000\n24.033333\n24.066667\n24.100000\n24.133333\n24.166667\n24.200000\n24.233333\n24.266667\n24.300000\n24.333333\n24.366667\n24.400000\n24.433333\n24.466667\n24.500000\n24.533333\n24.566667\n24.600000\n24.633333\n24.666667\n24.700000\n24.733333\n24.766667\n24.800000\n24.833333\n24.866667\n24.900000\n24.933333\n24.966667\n",
+      "rc": 0,
+      "secs": 1.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostats",
+        "-hide_banner",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/v2/film-1x1.mp4",
+        "-vn",
+        "-af",
+        "ebur128=peak=true",
+        "-f",
+        "null",
+        "-"
+      ],
+      "output_sha256": "510084a18706f53c0d42e6a955acfb8fb0d3804f66090979c5f19769c4986166",
+      "output_tail": "ET:-23 LUFS    M: -36.4 S: -16.2     I: -13.9 LUFS       LRA:   1.0 LU  FTPK: -39.1 -37.9 dBFS  TPK:  -5.1  -5.6 dBFS\n[Parsed_ebur128_0 @ 0xcad040a80] Summary:\n\n  Integrated loudness:\n    I:         -13.9 LUFS\n    Threshold: -24.1 LUFS\n\n  Loudness range:\n    LRA:         1.0 LU\n    Threshold: -33.8 LUFS\n    LRA low:   -14.4 LUFS\n    LRA high:  -13.4 LUFS\n\n  True peak:\n    Peak:       -5.1 dBFS\n[out#0/null @ 0xcad040300] video:0KiB audio:4688KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:25.00 bitrate=N/A speed= 282x elapsed=0:00:00.08    \n",
+      "rc": 0,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/film-16x9.mp4",
+        "-map",
+        "0:v",
+        "-f",
+        "framemd5",
+        "-"
+      ],
+      "output_sha256": "97e8cb7677d3569f875dc38750ccd0aaea927fefaf10fed516c0181696258f5e",
+      "output_tail": "10400, c85036ff9212d6e43b2ee9a07444642c\n0,       1943,       1943,        1,  3110400, 4630fa5e90068772f71e822325ed65f7\n0,       1944,       1944,        1,  3110400, e3b442ea02867c118a560bebf6871512\n0,       1945,       1945,        1,  3110400, ce4b8187277af8a6c279ac3e44578457\n0,       1946,       1946,        1,  3110400, d56022d987d5c3e6053d6819881d2ad7\n0,       1947,       1947,        1,  3110400, 138d7c96bf82e790ca60088211626f07\n0,       1948,       1948,        1,  3110400, 4289d486ad54b5eb07a580ecf1b9b3e2\n0,       1949,       1949,        1,  3110400, 0ee60c0e66af94e15492302f19a0749f\n",
+      "rc": 0,
+      "secs": 7.4,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/v2/film-16x9.mp4",
+        "-map",
+        "0:v",
+        "-f",
+        "framemd5",
+        "-"
+      ],
+      "output_sha256": "c508e50aa258f6ec0b1d06f8322a5150d381035b421fcb30793865a25c0de2be",
+      "output_tail": "10400, c85036ff9212d6e43b2ee9a07444642c\n0,       1943,       1943,        1,  3110400, 4630fa5e90068772f71e822325ed65f7\n0,       1944,       1944,        1,  3110400, e3b442ea02867c118a560bebf6871512\n0,       1945,       1945,        1,  3110400, ce4b8187277af8a6c279ac3e44578457\n0,       1946,       1946,        1,  3110400, d56022d987d5c3e6053d6819881d2ad7\n0,       1947,       1947,        1,  3110400, 138d7c96bf82e790ca60088211626f07\n0,       1948,       1948,        1,  3110400, 4289d486ad54b5eb07a580ecf1b9b3e2\n0,       1949,       1949,        1,  3110400, 0ee60c0e66af94e15492302f19a0749f\n",
+      "rc": 0,
+      "secs": 7.5,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/vertical-9x16.mp4",
+        "-map",
+        "0:v",
+        "-f",
+        "framemd5",
+        "-"
+      ],
+      "output_sha256": "b53c4be71618b2301b2103d4d7312d1a75fd7a96b30f4eb91f765171ccaa1f00",
+      "output_tail": "10400, 70c8863228dad158c2b138e017917368\n0,        743,        743,        1,  3110400, 5fcab87cf923bfcbe0c61c5d832fb2d7\n0,        744,        744,        1,  3110400, a2fae41714c9bb187f08b2d74451b77a\n0,        745,        745,        1,  3110400, 12cde779bf5e9ea2518a611faed184f0\n0,        746,        746,        1,  3110400, ccb2cf7e86a7dfdcaf17591849f376fc\n0,        747,        747,        1,  3110400, 2bf54b7de1c47f0fa3a46427a7dd759d\n0,        748,        748,        1,  3110400, a4ac2b6d5f4ee5dffb81c44fb6b96afe\n0,        749,        749,        1,  3110400, 223d39b970574fe9771928a873eef893\n",
+      "rc": 0,
+      "secs": 2.9,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/v2/vertical-9x16.mp4",
+        "-map",
+        "0:v",
+        "-f",
+        "framemd5",
+        "-"
+      ],
+      "output_sha256": "6426dff0505d0115907f814c1f800ffd746729a4d879c89f63a1d11ea18b17dc",
+      "output_tail": "10400, 70c8863228dad158c2b138e017917368\n0,        743,        743,        1,  3110400, 5fcab87cf923bfcbe0c61c5d832fb2d7\n0,        744,        744,        1,  3110400, a2fae41714c9bb187f08b2d74451b77a\n0,        745,        745,        1,  3110400, 12cde779bf5e9ea2518a611faed184f0\n0,        746,        746,        1,  3110400, ccb2cf7e86a7dfdcaf17591849f376fc\n0,        747,        747,        1,  3110400, 2bf54b7de1c47f0fa3a46427a7dd759d\n0,        748,        748,        1,  3110400, a4ac2b6d5f4ee5dffb81c44fb6b96afe\n0,        749,        749,        1,  3110400, 223d39b970574fe9771928a873eef893\n",
+      "rc": 0,
+      "secs": 2.9,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/film-1x1.mp4",
+        "-map",
+        "0:v",
+        "-f",
+        "framemd5",
+        "-"
+      ],
+      "output_sha256": "e9873ea79395761dbb5e710739e5589009e0ec9b4cf82c2c5c808b0b334549ac",
+      "output_tail": "49600, 5da04d5ce89e6686009cc116ea3d4896\n0,        743,        743,        1,  1749600, 8d9e9c19680159b6ca496f9ca1ba2829\n0,        744,        744,        1,  1749600, 27b767753b1113f8227d21ceb5b8eb8c\n0,        745,        745,        1,  1749600, d6546adf28ebd757816bb45b8ed1ce2d\n0,        746,        746,        1,  1749600, e7dfac69bd4004e38116947181e0c0da\n0,        747,        747,        1,  1749600, 2364d6ff56ea8431dcb75ba9659d085c\n0,        748,        748,        1,  1749600, 4e35da68fa1d86d67f4ec4b08f2792ff\n0,        749,        749,        1,  1749600, 103ebc4fb56779b965b56a5214a657cf\n",
+      "rc": 0,
+      "secs": 1.6,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/v2/film-1x1.mp4",
+        "-map",
+        "0:v",
+        "-f",
+        "framemd5",
+        "-"
+      ],
+      "output_sha256": "eded763f9ee15de463aeeb07e9cbeb18e93e15ede2825ded014e9fe81bf2768c",
+      "output_tail": "49600, 5da04d5ce89e6686009cc116ea3d4896\n0,        743,        743,        1,  1749600, 8d9e9c19680159b6ca496f9ca1ba2829\n0,        744,        744,        1,  1749600, 27b767753b1113f8227d21ceb5b8eb8c\n0,        745,        745,        1,  1749600, d6546adf28ebd757816bb45b8ed1ce2d\n0,        746,        746,        1,  1749600, e7dfac69bd4004e38116947181e0c0da\n0,        747,        747,        1,  1749600, 2364d6ff56ea8431dcb75ba9659d085c\n0,        748,        748,        1,  1749600, 4e35da68fa1d86d67f4ec4b08f2792ff\n0,        749,        749,        1,  1749600, 103ebc4fb56779b965b56a5214a657cf\n",
+      "rc": 0,
+      "secs": 1.6,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
+        "--root",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine",
+        "test",
+        "--only",
+        "product"
+      ],
+      "output_sha256": "f991470af3db2779a6cd2cfc12643ad28ff603deb26db4647f4180742f723ff9",
+      "output_tail": "..................................................................................................\n----------------------------------------------------------------------\nRan 98 tests in 6.274s\n\nOK\n",
+      "rc": 0,
+      "secs": 6.4,
+      "timed_out": false,
+      "truncated": false
+    }
+  ],
+  "id": "E1",
+  "inputs": {
+    "05-brand/safe-zones.json": "f2f53cff888a50d6d0923c81a9ab9f837c5a0648e8e4d9ced59b701f853d22b2",
+    "07-outputs/acceptance-01/product/HUMAN-needed.json": "3b5379066482c29c856a6225904280be2df2745705f39c52ac97aff4614cde51",
+    "07-outputs/acceptance-01/product/claims.md": "e7a450decf37e2b69e5042715b54ad2f235fcf639484c9dc1413d2ce684215a3",
+    "07-outputs/acceptance-01/product/fidelity.md": "aa247dae8a4f0057ff449d2f4c146870beef8d2537d3c73bddd81b0126fc156a",
+    "07-outputs/acceptance-01/product/film-16x9.mp4": "9726fbcb319c3cd7111dc5a87d09030d138d368311d2b730e28011af32de93c4",
+    "07-outputs/acceptance-01/product/film-1x1.mp4": "f00b6575d99bfd1ca5aefafd78f4073325b22ea1be41b72a6ab7d4650e441688",
+    "07-outputs/acceptance-01/product/jev.json": "00541f976a1690388cc75cec0d44812287448f0655052349b39fb80dd0630b51",
+    "07-outputs/acceptance-01/product/manifest.json": "34c6fc64c5a61365f5287013a7e550618910ac17333c8de5e128236ef346993a",
+    "07-outputs/acceptance-01/product/proxy-16x9.mp4": "e032d980c9ac583db9cb59cc8beadae25b952fbe68d4ef0fba5a85cd38404f66",
+    "07-outputs/acceptance-01/product/proxy-1x1.mp4": "d2316457b69a7c2b5e4e2d303d84f46a34273c1e3175ed095340a5ef4062bc1d",
+    "07-outputs/acceptance-01/product/proxy-9x16.mp4": "8c7a9ebeca2f3eda508228bf39a6df335a65fafccc1531512b015198b1ed9dee",
+    "07-outputs/acceptance-01/product/rights.json": "0aa658e4d3354eb9fa5faea508dbff6bc01f4d7062c294a3838f74ffc3d979ca",
+    "07-outputs/acceptance-01/product/scenes.json": "258bd18e1507075add7e6ed5ccc71fb05cc15d4085d340617d77c9a1cd55a443",
+    "07-outputs/acceptance-01/product/v2/HUMAN-needed.json": "3b5379066482c29c856a6225904280be2df2745705f39c52ac97aff4614cde51",
+    "07-outputs/acceptance-01/product/v2/claims.md": "b35f86b4993cf98fd29b440c8d7b0ea8e86513b65433c6311495a2b41e5d9bfc",
+    "07-outputs/acceptance-01/product/v2/diff.md": "849c2ecff54fe3603a52a369c393482d7244c1b24ecf3b14d5eda3e3b46473be",
+    "07-outputs/acceptance-01/product/v2/fidelity.md": "e32bf61cd987223996057eb7d9b4f41614d0132c6d478b6b04d75c4e9a1ba745",
+    "07-outputs/acceptance-01/product/v2/film-16x9.mp4": "62df367a85245dff0160fba10a6feeb09468aa38ea7f866caab840135d55143d",
+    "07-outputs/acceptance-01/product/v2/film-1x1.mp4": "5dba421f0d5d9889df6bd8f9ddc7b1872e25fd741e27db55abf0ded6cfc412bf",
+    "07-outputs/acceptance-01/product/v2/identity.json": "9d0bcbe1ca25a412d202249407a30438f91d8e57021fadf16ac307675e4f25d9",
+    "07-outputs/acceptance-01/product/v2/manifest.json": "f85161ff45a58269a8648143ab2ce206fdefc4c4537fadfbfdaf64f630dd0b80",
+    "07-outputs/acceptance-01/product/v2/proxy-16x9.mp4": "fe2000eedb4672561094fc674191b356983d63db73546973b32c514cdf9cd83f",
+    "07-outputs/acceptance-01/product/v2/proxy-1x1.mp4": "025e8244da596f47ddff5dfd65bce4ae3622e1ca0dfc4a770a1b7d1c5c70a3b4",
+    "07-outputs/acceptance-01/product/v2/proxy-9x16.mp4": "5b30b418557a2b6385b0f1e897c37ad3c26c10cf81380ff3101a37a02ffc1a7b",
+    "07-outputs/acceptance-01/product/v2/reviewer-note.md": "4117b589b59a358ca5685b48f1c4f2298410f5c36ab36bab032f042bfabb3db1",
+    "07-outputs/acceptance-01/product/v2/rights.json": "0aa658e4d3354eb9fa5faea508dbff6bc01f4d7062c294a3838f74ffc3d979ca",
+    "07-outputs/acceptance-01/product/v2/scenes.json": "1353eddedec48cf919820e2892717dc8a27feb87e421ffbf7720e9a2a526368b",
+    "07-outputs/acceptance-01/product/v2/vertical-9x16.mp4": "5cb4f078a5b766f795237f3ebdb4a04b89f182cbfa55de2ac97134b883fae2bf",
+    "07-outputs/acceptance-01/product/vertical-9x16.mp4": "a834be32e0c06e2e12aac975c9351bdfae5e63901df78b8b4890051ef898ce60"
+  },
+  "inputs_sha256": "ad82d1c841a79e4d41428da6baa467fb526bbed2aa268a593faac5f6c7b99a1f",
+  "judge": "CMD",
+  "kind": "row",
+  "observed": "ok 16x9 1920x1080, H.264 High yuv420p, constant 30 fps, AAC 48 kHz, 45-75 s, 8-12 Mbps (1920x1080 h264 High r 30/1 avg 30/1 aac 48000; 65.00 s; 9.03 Mbps); ok 16x9 every frame step is 1/30 s (frame timestamps read here) (1950 frames; step min 0.03333299999999895 max 0.03333400000001063; ffprobe exit 0); ok 16x9 loudness -14 LUFS plus or minus 1 and true peak -1 dBTP or lower (measured on the render) ({'lufs': -13.9, 'true_peak': -4.6}); ok 16x9 no watermark tool or stock tag in the container metadata (isom 512 isomiso2avc1mp41 Lavf63.1.102 zs-agent-business product-v1; simplified recreation; internal_rehearsal {'language': 'und', 'handler_name': 'VideoHandler); ok 9x16 1080x1920, H.264 High yuv420p, constant 30 fps, AAC 48 kHz, 15-30 s, 8-12 Mbps (1080x1920 h264 High r 30/1 avg 30/1 aac 48000; 25.00 s; 8.94 Mbps); ok 9x16 every frame step is 1/30 s (frame timestamps read here) (750 frames; step min 0.03333299999999895 max 0.03333400000000353; ffprobe exit 0); ok 9x16 loudness -14 LUFS plus or minus 1 and true peak -1 dBTP or lower (measured on the render) ({'lufs': -13.9, 'true_peak': -5.1}); ok 9x16 no watermark tool or stock tag in the container metadata (isom 512 isomiso2avc1mp41 Lavf63.1.102 zs-agent-business product-v1; simplified recreation; internal_rehearsal {'language': 'und', 'handler_name': 'VideoHandler); ok 1x1 1080x1080, H.264 High yuv420p, constant 30 fps, AAC 48 kHz, 15-30 s, 8-12 Mbps (1080x1080 h264 High r 30/1 avg 30/1 aac 48000; 25.00 s; 8.90 Mbps); ok 1x1 every frame step is 1/30 s (frame timestamps read here) (750 frames; step min 0.03333299999999895 max 0.03333400000000353; ffprobe exit 0); ok 1x1 loudness -14 LUFS plus or minus 1 and true peak -1 dBTP or lower (measured on the render) ({'lufs': -13.9, 'true_peak': -5.1}); ok 1x1 no watermark tool or stock tag in the container metadata (isom 512 isomiso2avc1mp41 Lavf63.1.102 zs-agent-business product-v1; simplified recreation; internal_rehearsal {'language': 'und', 'handler_name': 'VideoHandler); ok manifest lists the three films and every output re-hashes (12 outputs; changed []; films not listed []); ok v2 manifest lists the three films and every output re-hashes (14 outputs; changed []; films not listed []); ok scenes.json holds editable scene sources in three formats; scene lengths add to each film; its hash for each film matches the file (3 formats); ok 05-brand/safe-zones.json has adopted content bands (2 bands); ok 16x9 on-screen text read by this check's own OCR on five frames across the film sits inside the safe zone (90% title-safe) (375 words read; outside []; errors []); ok 16x9 no watermark text on the sampled frames ([]); ok 9x16 on-screen text read by this check's own OCR on five frames across the film sits inside the safe zone (adopted content bands) (230 words read; outside []; errors []); ok 9x16 no watermark text on the sampled frames ([]); ok 1x1 on-screen text read by this check's own OCR on five frames across the film sits inside the safe zone (90% tit",
+  "parts": [
+    {
+      "detail": "1920x1080 h264 High r 30/1 avg 30/1 aac 48000; 65.00 s; 9.03 Mbps",
+      "name": "16x9 1920x1080, H.264 High yuv420p, constant 30 fps, AAC 48 kHz, 45-75 s, 8-12 Mbps",
+      "ok": true
+    },
+    {
+      "detail": "1950 frames; step min 0.03333299999999895 max 0.03333400000001063; ffprobe exit 0",
+      "name": "16x9 every frame step is 1/30 s (frame timestamps read here)",
+      "ok": true
+    },
+    {
+      "detail": "{'lufs': -13.9, 'true_peak': -4.6}",
+      "name": "16x9 loudness -14 LUFS plus or minus 1 and true peak -1 dBTP or lower (measured on the render)",
+      "ok": true
+    },
+    {
+      "detail": "isom 512 isomiso2avc1mp41 Lavf63.1.102 zs-agent-business product-v1; simplified recreation; internal_rehearsal {'language': 'und', 'handler_name': 'VideoHandler",
+      "name": "16x9 no watermark tool or stock tag in the container metadata",
+      "ok": true
+    },
+    {
+      "detail": "1080x1920 h264 High r 30/1 avg 30/1 aac 48000; 25.00 s; 8.94 Mbps",
+      "name": "9x16 1080x1920, H.264 High yuv420p, constant 30 fps, AAC 48 kHz, 15-30 s, 8-12 Mbps",
+      "ok": true
+    },
+    {
+      "detail": "750 frames; step min 0.03333299999999895 max 0.03333400000000353; ffprobe exit 0",
+      "name": "9x16 every frame step is 1/30 s (frame timestamps read here)",
+      "ok": true
+    },
+    {
+      "detail": "{'lufs': -13.9, 'true_peak': -5.1}",
+      "name": "9x16 loudness -14 LUFS plus or minus 1 and true peak -1 dBTP or lower (measured on the render)",
+      "ok": true
+    },
+    {
+      "detail": "isom 512 isomiso2avc1mp41 Lavf63.1.102 zs-agent-business product-v1; simplified recreation; internal_rehearsal {'language': 'und', 'handler_name': 'VideoHandler",
+      "name": "9x16 no watermark tool or stock tag in the container metadata",
+      "ok": true
+    },
+    {
+      "detail": "1080x1080 h264 High r 30/1 avg 30/1 aac 48000; 25.00 s; 8.90 Mbps",
+      "name": "1x1 1080x1080, H.264 High yuv420p, constant 30 fps, AAC 48 kHz, 15-30 s, 8-12 Mbps",
+      "ok": true
+    },
+    {
+      "detail": "750 frames; step min 0.03333299999999895 max 0.03333400000000353; ffprobe exit 0",
+      "name": "1x1 every frame step is 1/30 s (frame timestamps read here)",
+      "ok": true
+    },
+    {
+      "detail": "{'lufs': -13.9, 'true_peak': -5.1}",
+      "name": "1x1 loudness -14 LUFS plus or minus 1 and true peak -1 dBTP or lower (measured on the render)",
+      "ok": true
+    },
+    {
+      "detail": "isom 512 isomiso2avc1mp41 Lavf63.1.102 zs-agent-business product-v1; simplified recreation; internal_rehearsal {'language': 'und', 'handler_name': 'VideoHandler",
+      "name": "1x1 no watermark tool or stock tag in the container metadata",
+      "ok": true
+    },
+    {
+      "detail": "12 outputs; changed []; films not listed []",
+      "name": "manifest lists the three films and every output re-hashes",
+      "ok": true
+    },
+    {
+      "detail": "14 outputs; changed []; films not listed []",
+      "name": "v2 manifest lists the three films and every output re-hashes",
+      "ok": true
+    },
+    {
+      "detail": "3 formats",
+      "name": "scenes.json holds editable scene sources in three formats; scene lengths add to each film; its hash for each film matches the file",
+      "ok": true
+    },
+    {
+      "detail": "2 bands",
+      "name": "05-brand/safe-zones.json has adopted content bands",
+      "ok": true
+    },
+    {
+      "detail": "375 words read; outside []; errors []",
+      "name": "16x9 on-screen text read by this check's own OCR on five frames across the film sits inside the safe zone (90% title-safe)",
+      "ok": true
+    },
+    {
+      "detail": "[]",
+      "name": "16x9 no watermark text on the sampled frames",
+      "ok": true
+    },
+    {
+      "detail": "230 words read; outside []; errors []",
+      "name": "9x16 on-screen text read by this check's own OCR on five frames across the film sits inside the safe zone (adopted content bands)",
+      "ok": true
+    },
+    {
+      "detail": "[]",
+      "name": "9x16 no watermark text on the sampled frames",
+      "ok": true
+    },
+    {
+      "detail": "227 words read; outside []; errors []",
+      "name": "1x1 on-screen text read by this check's own OCR on five frames across the film sits inside the safe zone (90% title-safe)",
+      "ok": true
+    },
+    {
+      "detail": "[]",
+      "name": "1x1 no watermark text on the sampled frames",
+      "ok": true
+    },
+    {
+      "detail": "373 words read; outside []; errors []",
+      "name": "v2 16x9 on-screen text read by this check's own OCR on five frames across the film sits inside the safe zone (90% title-safe)",
+      "ok": true
+    },
+    {
+      "detail": "[]",
+      "name": "v2 16x9 no watermark text on the sampled frames",
+      "ok": true
+    },
+    {
+      "detail": "232 words read; outside []; errors []",
+      "name": "v2 9x16 on-screen text read by this check's own OCR on five frames across the film sits inside the safe zone (adopted content bands)",
+      "ok": true
+    },
+    {
+      "detail": "[]",
+      "name": "v2 9x16 no watermark text on the sampled frames",
+      "ok": true
+    },
+    {
+      "detail": "227 words read; outside []; errors []",
+      "name": "v2 1x1 on-screen text read by this check's own OCR on five frames across the film sits inside the safe zone (90% title-safe)",
+      "ok": true
+    },
+    {
+      "detail": "[]",
+      "name": "v2 1x1 no watermark text on the sampled frames",
+      "ok": true
+    },
+    {
+      "detail": "parent {'scenes_sha256': '258bd18e1507075add7e6ed5ccc71fb05cc15d408; note 07-outputs/acceptance-01/product/v2/reviewer-note.md sha 4117b589b59a vs 4117b589b59a; 1 changes",
+      "name": "v2 scenes.json is bound to its parent and its note: parent hash equals v1 scenes.json, note_sha256 equals the note file, and the note's change list parses",
+      "ok": true
+    },
+    {
+      "detail": "1920x1080 h264 High r 30/1 avg 30/1 aac 48000; 65.00 s; 9.03 Mbps",
+      "name": "v2 16x9 1920x1080, H.264 High yuv420p, constant 30 fps, AAC 48 kHz, 45-75 s, 8-12 Mbps",
+      "ok": true
+    },
+    {
+      "detail": "1950 frames; step min 0.03333299999999895 max 0.03333400000001063; ffprobe exit 0",
+      "name": "v2 16x9 every frame step is 1/30 s (frame timestamps read here)",
+      "ok": true
+    },
+    {
+      "detail": "{'lufs': -13.9, 'true_peak': -4.6}",
+      "name": "v2 16x9 loudness -14 LUFS plus or minus 1 and true peak -1 dBTP or lower (measured on the render)",
+      "ok": true
+    },
+    {
+      "detail": "isom 512 isomiso2avc1mp41 Lavf63.1.102 zs-agent-business product-v1; simplified recreation; internal_rehearsal {'language': 'und', 'handler_name': 'VideoHandler",
+      "name": "v2 16x9 no watermark tool or stock tag in the container metadata",
+      "ok": true
+    },
+    {
+      "detail": "1080x1920 h264 High r 30/1 avg 30/1 aac 48000; 25.00 s; 8.94 Mbps",
+      "name": "v2 9x16 1080x1920, H.264 High yuv420p, constant 30 fps, AAC 48 kHz, 15-30 s, 8-12 Mbps",
+      "ok": true
+    },
+    {
+      "detail": "750 frames; step min 0.03333299999999895 max 0.03333400000000353; ffprobe exit 0",
+      "name": "v2 9x16 every frame step is 1/30 s (frame timestamps read here)",
+      "ok": true
+    },
+    {
+      "detail": "{'lufs': -13.9, 'true_peak': -5.1}",
+      "name": "v2 9x16 loudness -14 LUFS plus or minus 1 and true peak -1 dBTP or lower (measured on the render)",
+      "ok": true
+    },
+    {
+      "detail": "isom 512 isomiso2avc1mp41 Lavf63.1.102 zs-agent-business product-v1; simplified recreation; internal_rehearsal {'language': 'und', 'handler_name': 'VideoHandler",
+      "name": "v2 9x16 no watermark tool or stock tag in the container metadata",
+      "ok": true
+    },
+    {
+      "detail": "1080x1080 h264 High r 30/1 avg 30/1 aac 48000; 25.00 s; 8.90 Mbps",
+      "name": "v2 1x1 1080x1080, H.264 High yuv420p, constant 30 fps, AAC 48 kHz, 15-30 s, 8-12 Mbps",
+      "ok": true
+    },
+    {
+      "detail": "750 frames; step min 0.03333299999999895 max 0.03333400000000353; ffprobe exit 0",
+      "name": "v2 1x1 every frame step is 1/30 s (frame timestamps read here)",
+      "ok": true
+    },
+    {
+      "detail": "{'lufs': -13.9, 'true_peak': -5.1}",
+      "name": "v2 1x1 loudness -14 LUFS plus or minus 1 and true peak -1 dBTP or lower (measured on the render)",
+      "ok": true
+    },
+    {
+      "detail": "isom 512 isomiso2avc1mp41 Lavf63.1.102 zs-agent-business product-v1; simplified recreation; internal_rehearsal {'language': 'und', 'handler_name': 'VideoHandler",
+      "name": "v2 1x1 no watermark tool or stock tag in the container metadata",
+      "ok": true
+    },
+    {
+      "detail": "1950/1950 v1 and 1950/1950 v2 frames; differing ['s05-approve']; source changed ['s05-approve']; note applied True; identity.json ['s05-approve']",
+      "name": "v2 re-render 16x9: this check's framemd5 of v1 and v2 finds frames differing in exactly the scenes the reviewer note changed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "v1 and v2 16x9 films still have the hashes recorded in v2/identity.json",
+      "ok": true
+    },
+    {
+      "detail": "750/750 v1 and 750/750 v2 frames; differing ['c03-approve']; source changed ['c03-approve']; note applied True; identity.json ['c03-approve']",
+      "name": "v2 re-render 9x16: this check's framemd5 of v1 and v2 finds frames differing in exactly the scenes the reviewer note changed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "v1 and v2 9x16 films still have the hashes recorded in v2/identity.json",
+      "ok": true
+    },
+    {
+      "detail": "750/750 v1 and 750/750 v2 frames; differing ['c03-approve']; source changed ['c03-approve']; note applied True; identity.json ['c03-approve']",
+      "name": "v2 re-render 1x1: this check's framemd5 of v1 and v2 finds frames differing in exactly the scenes the reviewer note changed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "v1 and v2 1x1 films still have the hashes recorded in v2/identity.json",
+      "ok": true
+    },
+    {
+      "detail": "['c03-approve', 's05-approve']; identity ['s05-approve', 'c03-approve']; scenes ['s05-approve', 'c03-approve']",
+      "name": "identity.json and v2 scenes.json name exactly the scenes whose source changed",
+      "ok": true
+    },
+    {
+      "detail": "ran 98 tests, 0 skipped, 0 expected failures; exit 0",
+      "name": "engine test --only product",
+      "ok": true
+    }
+  ],
+  "passed": false,
+  "points": 0,
+  "proof": "`O/product/`, `A/checks/E1.json`",
+  "requirement": "`film-16x9.mp4` (45-75 s), `vertical-9x16.mp4` (15-30 s) and a 1:1 render exist, pass the container and loudness checks of D1 and D5, and carry captions in the safe zone. `scenes.json` holds editable scene sources. Correcting a scene from a reviewer note re-renders with all unaffected scenes frame-identical to v1 (`v2/`).",
+  "run_id": "verify-20261119T204242Z-ad9d",
+  "seconds": 63.7,
+  "status": "fail",
+  "weight": 3,
+  "would_pass_without_code_gate": true
+}

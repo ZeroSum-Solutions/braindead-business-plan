@@ -1,0 +1,21 @@
+{
+  "from_version": 2,
+  "limit_s": 600,
+  "note": "restore the word at 00:08",
+  "resolved": [
+    {
+      "at": 8,
+      "out_t": 8.066666,
+      "src_s": 94.333333,
+      "what": "Ah.",
+      "why": "filler or false start, pause on both sides"
+    }
+  ],
+  "schema": "change-request-v1",
+  "to_version": 3,
+  "v1_manifest_sha256": "96800a01dea291ab41be720f86d67d89657748770e3bb8b5f3b20e80c708329e",
+  "v1_unchanged": true,
+  "v2_manifest_sha256": "93082792b4e64af57abb371254be46b095e502f015e3889b24443b753c175e33",
+  "wall_s": 126.5,
+  "within_limit": true
+}

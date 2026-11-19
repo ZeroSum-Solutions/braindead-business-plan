@@ -1,0 +1,347 @@
+{
+  "all_pass": true,
+  "pages": [
+    {
+      "checks": [
+        {
+          "check": "page.md parses",
+          "detail": "slug crm-booking-inside-tools-you-already-use, prompt 17",
+          "pass": true
+        },
+        {
+          "check": "title 10-70 chars",
+          "detail": "54 chars",
+          "pass": true
+        },
+        {
+          "check": "description 50-200 chars",
+          "detail": "138 chars",
+          "pass": true
+        },
+        {
+          "check": "question headings (>=3, all end with ?)",
+          "detail": "4 headings; not questions: []",
+          "pass": true
+        },
+        {
+          "check": "direct answer 40-60 words under every heading",
+          "detail": "44, 55, 50, 60",
+          "pass": true
+        },
+        {
+          "check": "answer is a paragraph, not a list",
+          "detail": "list first under: []",
+          "pass": true
+        },
+        {
+          "check": "index.html matches page.md (rebuild gives identical bytes)",
+          "detail": "index.html missing or stale; run engine aeo build",
+          "pass": true
+        },
+        {
+          "check": "schema.jsonld matches page.md",
+          "detail": "schema.jsonld missing or stale",
+          "pass": true
+        },
+        {
+          "check": "JSON-LD blocks inside index.html (one per node)",
+          "detail": "script blocks missing or different",
+          "pass": true
+        },
+        {
+          "check": "Organization has @id, name, logo, sameAs",
+          "detail": "@id=https://zerosumsolutions.com/#organization name=Zero Sum Solutions logo=ok sameAs=['https://github.com/ZeroSum-Solutions']",
+          "pass": true
+        },
+        {
+          "check": "Organization @id is the one shared entity",
+          "detail": "Organization differs from org.json",
+          "pass": true
+        },
+        {
+          "check": "FAQPage lists every heading with the page's own answer text",
+          "detail": "FAQPage entries 4 vs headings 4",
+          "pass": true
+        },
+        {
+          "check": "WebPage node present with canonical url",
+          "detail": "url https://zerosumsolutions.com/answers/crm-booking-inside-tools-you-already-use",
+          "pass": true
+        },
+        {
+          "check": "canonical link",
+          "detail": "ok",
+          "pass": true
+        },
+        {
+          "check": "no banned phrase, price or product name",
+          "detail": "ok",
+          "pass": true
+        },
+        {
+          "check": "evidence.md and claims.md exist",
+          "detail": "missing or empty",
+          "pass": true
+        },
+        {
+          "check": "every sentence of the page is a claim row",
+          "detail": "0 uncovered, first: []",
+          "pass": true
+        },
+        {
+          "check": "no claim row for text that is not on the page",
+          "detail": "orphans []",
+          "pass": true
+        },
+        {
+          "check": "every claim cites evidence that exists",
+          "detail": "claims without valid evidence: []",
+          "pass": true
+        },
+        {
+          "check": "schema facts (logo, each sameAs) have a claim row",
+          "detail": "no [schema] claim names []",
+          "pass": true
+        },
+        {
+          "check": "evidence quotes found in stored snapshots (sha256 verified)",
+          "detail": "35 entries",
+          "pass": true
+        }
+      ],
+      "page": "crm-booking-inside-tools-you-already-use",
+      "pass": true,
+      "passed": 21,
+      "pending_ticks": 32,
+      "total": 21
+    },
+    {
+      "checks": [
+        {
+          "check": "page.md parses",
+          "detail": "slug fix-costliest-workflow-with-software-you-pay-for, prompt 8",
+          "pass": true
+        },
+        {
+          "check": "title 10-70 chars",
+          "detail": "61 chars",
+          "pass": true
+        },
+        {
+          "check": "description 50-200 chars",
+          "detail": "137 chars",
+          "pass": true
+        },
+        {
+          "check": "question headings (>=3, all end with ?)",
+          "detail": "4 headings; not questions: []",
+          "pass": true
+        },
+        {
+          "check": "direct answer 40-60 words under every heading",
+          "detail": "53, 56, 54, 50",
+          "pass": true
+        },
+        {
+          "check": "answer is a paragraph, not a list",
+          "detail": "list first under: []",
+          "pass": true
+        },
+        {
+          "check": "index.html matches page.md (rebuild gives identical bytes)",
+          "detail": "index.html missing or stale; run engine aeo build",
+          "pass": true
+        },
+        {
+          "check": "schema.jsonld matches page.md",
+          "detail": "schema.jsonld missing or stale",
+          "pass": true
+        },
+        {
+          "check": "JSON-LD blocks inside index.html (one per node)",
+          "detail": "script blocks missing or different",
+          "pass": true
+        },
+        {
+          "check": "Organization has @id, name, logo, sameAs",
+          "detail": "@id=https://zerosumsolutions.com/#organization name=Zero Sum Solutions logo=ok sameAs=['https://github.com/ZeroSum-Solutions']",
+          "pass": true
+        },
+        {
+          "check": "Organization @id is the one shared entity",
+          "detail": "Organization differs from org.json",
+          "pass": true
+        },
+        {
+          "check": "FAQPage lists every heading with the page's own answer text",
+          "detail": "FAQPage entries 4 vs headings 4",
+          "pass": true
+        },
+        {
+          "check": "WebPage node present with canonical url",
+          "detail": "url https://zerosumsolutions.com/answers/fix-costliest-workflow-with-software-you-pay-for",
+          "pass": true
+        },
+        {
+          "check": "canonical link",
+          "detail": "ok",
+          "pass": true
+        },
+        {
+          "check": "no banned phrase, price or product name",
+          "detail": "ok",
+          "pass": true
+        },
+        {
+          "check": "evidence.md and claims.md exist",
+          "detail": "missing or empty",
+          "pass": true
+        },
+        {
+          "check": "every sentence of the page is a claim row",
+          "detail": "0 uncovered, first: []",
+          "pass": true
+        },
+        {
+          "check": "no claim row for text that is not on the page",
+          "detail": "orphans []",
+          "pass": true
+        },
+        {
+          "check": "every claim cites evidence that exists",
+          "detail": "claims without valid evidence: []",
+          "pass": true
+        },
+        {
+          "check": "schema facts (logo, each sameAs) have a claim row",
+          "detail": "no [schema] claim names []",
+          "pass": true
+        },
+        {
+          "check": "evidence quotes found in stored snapshots (sha256 verified)",
+          "detail": "29 entries",
+          "pass": true
+        }
+      ],
+      "page": "fix-costliest-workflow-with-software-you-pay-for",
+      "pass": true,
+      "passed": 21,
+      "pending_ticks": 27,
+      "total": 21
+    },
+    {
+      "checks": [
+        {
+          "check": "page.md parses",
+          "detail": "slug jeweler-bridal-custom-enquiry-follow-up, prompt 6",
+          "pass": true
+        },
+        {
+          "check": "title 10-70 chars",
+          "detail": "48 chars",
+          "pass": true
+        },
+        {
+          "check": "description 50-200 chars",
+          "detail": "142 chars",
+          "pass": true
+        },
+        {
+          "check": "question headings (>=3, all end with ?)",
+          "detail": "4 headings; not questions: []",
+          "pass": true
+        },
+        {
+          "check": "direct answer 40-60 words under every heading",
+          "detail": "55, 50, 44, 53",
+          "pass": true
+        },
+        {
+          "check": "answer is a paragraph, not a list",
+          "detail": "list first under: []",
+          "pass": true
+        },
+        {
+          "check": "index.html matches page.md (rebuild gives identical bytes)",
+          "detail": "index.html missing or stale; run engine aeo build",
+          "pass": true
+        },
+        {
+          "check": "schema.jsonld matches page.md",
+          "detail": "schema.jsonld missing or stale",
+          "pass": true
+        },
+        {
+          "check": "JSON-LD blocks inside index.html (one per node)",
+          "detail": "script blocks missing or different",
+          "pass": true
+        },
+        {
+          "check": "Organization has @id, name, logo, sameAs",
+          "detail": "@id=https://zerosumsolutions.com/#organization name=Zero Sum Solutions logo=ok sameAs=['https://github.com/ZeroSum-Solutions']",
+          "pass": true
+        },
+        {
+          "check": "Organization @id is the one shared entity",
+          "detail": "Organization differs from org.json",
+          "pass": true
+        },
+        {
+          "check": "FAQPage lists every heading with the page's own answer text",
+          "detail": "FAQPage entries 4 vs headings 4",
+          "pass": true
+        },
+        {
+          "check": "WebPage node present with canonical url",
+          "detail": "url https://zerosumsolutions.com/answers/jeweler-bridal-custom-enquiry-follow-up",
+          "pass": true
+        },
+        {
+          "check": "canonical link",
+          "detail": "ok",
+          "pass": true
+        },
+        {
+          "check": "no banned phrase, price or product name",
+          "detail": "ok",
+          "pass": true
+        },
+        {
+          "check": "evidence.md and claims.md exist",
+          "detail": "missing or empty",
+          "pass": true
+        },
+        {
+          "check": "every sentence of the page is a claim row",
+          "detail": "0 uncovered, first: []",
+          "pass": true
+        },
+        {
+          "check": "no claim row for text that is not on the page",
+          "detail": "orphans []",
+          "pass": true
+        },
+        {
+          "check": "every claim cites evidence that exists",
+          "detail": "claims without valid evidence: []",
+          "pass": true
+        },
+        {
+          "check": "schema facts (logo, each sameAs) have a claim row",
+          "detail": "no [schema] claim names []",
+          "pass": true
+        },
+        {
+          "check": "evidence quotes found in stored snapshots (sha256 verified)",
+          "detail": "28 entries",
+          "pass": true
+        }
+      ],
+      "page": "jeweler-bridal-custom-enquiry-follow-up",
+      "pass": true,
+      "passed": 21,
+      "pending_ticks": 26,
+      "total": 21
+    }
+  ]
+}

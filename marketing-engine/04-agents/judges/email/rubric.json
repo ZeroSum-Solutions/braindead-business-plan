@@ -1,0 +1,20 @@
+{
+ "type": "email",
+ "modality": "text",
+ "unit": "A plain-text email from one named person to one person they want a reply from. Read it as the recipient, in a busy inbox, on a phone.",
+ "calibration_brief": "Each item is a plain-text email from a founder to one person. Score each as an email that will be read on a phone by someone who owes the sender nothing: is it clear what is wanted, is it true, and would a real person answer it?",
+ "dimensions": {
+  "opening_clarity": "The subject line and first sentence say who is writing and what this is about. Cite the subject or the first line. A vague subject or a pleasantry opener caps this at 2.",
+  "truthful_proof": "Specific, checkable detail (a name, a number, a thing that happened) instead of claims. Cite the proof. Unverifiable boasts cap this at 2.",
+  "visual_continuity": "One thread from the greeting to the sign-off: one ask, no tone breaks, nothing pasted in from a template. Cite a join that works or breaks.",
+  "phone_readability": "Short paragraphs, no walls of text, no jargon, one clear ask a person can answer in a line. Cite the ask.",
+  "pacing_structure": "A shape: why you, why now, the ask, an easy way out. No padding. Cite where the ask lands.",
+  "voice": "A real person writing to another real person, in their own words, with a reason to reply. Cite a phrase only this sender would write."
+ },
+ "last_third": "the closing paragraph and sign-off: does it make replying easy and honest, or fade into pleasantries?",
+ "defects": [
+  "'I hope this email finds you well' or any pleasantry opener: caps opening_clarity at 2",
+  "'game-changer', 'revolutionary', '10x', 'trusted by thousands': caps truthful_proof at 2",
+  "benefit bullets and 'Dear valued customer' template tone: caps voice at 2"
+ ]
+}

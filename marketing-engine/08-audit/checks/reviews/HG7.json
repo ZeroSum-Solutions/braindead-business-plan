@@ -1,0 +1,24 @@
+{
+  "closed_findings": [
+    "P13-HGb-7.1",
+    "P13-HGb-7.2",
+    "P13-HGb-7.3",
+    "P13-HGb-7.4",
+    "P13-HGb-7.5",
+    "P13-HGb-7.6",
+    "P13-HGb-7.7",
+    "P13-HGb-7.8",
+    "P13-HGb-7.9"
+  ],
+  "effort": "xhigh",
+  "id": "HG7",
+  "note": "Sol round 1 not clean; one parallel four-reviewer audit (Sol, DeepSeek V4.1 Flash, Gemini 4 Carbon, Grok); one Opus fix round; dispositions in 08-audit/findings.jsonl (P13 rows)",
+  "path": "08-audit/checks/HG7.py",
+  "review_token": "08-audit/checks/HG7.py@d18025efc4e01a80",
+  "reviewed_at": "2026-11-19T18:33:40Z",
+  "reviewer": "gpt-6.1-sol",
+  "sha256": "d18025efc4e01a808d4bb2c0d160ed74a1f82845c35c7cc3e47388e21ac2e1d0",
+  "transcript": "08-audit/checks/reviews/transcripts/round1-HGb.md",
+  "transcript_sha256": "345b4af4ddfae6e156fdb43673ae0c8ca6a8ef4174901ae724a02d44aa465b2e",
+  "verdict": "fixed-after-escalation"
+}

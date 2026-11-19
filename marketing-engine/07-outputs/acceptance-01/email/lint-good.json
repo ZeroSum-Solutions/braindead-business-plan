@@ -1,0 +1,142 @@
+{
+  "all_ok": true,
+  "checked": 9,
+  "mode": "pass",
+  "reports": [
+    {
+      "failed_rules": [],
+      "file": "cold-a-2.eml",
+      "findings": [
+        {
+          "level": "warn",
+          "message": "fixture postal address: a person supplies the real one (footers.json) before any real send",
+          "rule": "E06"
+        }
+      ],
+      "kind": "cold",
+      "limit": 120,
+      "pass": true,
+      "sha256": "38d680ae15c65f3f3f4b0f73f586ebdcee7ac4f49d4f11c675776c0014da6c60",
+      "step": 2,
+      "words": 68
+    },
+    {
+      "failed_rules": [],
+      "file": "cold-a-3.eml",
+      "findings": [
+        {
+          "level": "warn",
+          "message": "fixture postal address: a person supplies the real one (footers.json) before any real send",
+          "rule": "E06"
+        }
+      ],
+      "kind": "cold",
+      "limit": 120,
+      "pass": true,
+      "sha256": "429e11e99aeeb338c1017d870ec2693985ac9f40818477e386b917a8227f441f",
+      "step": 3,
+      "words": 64
+    },
+    {
+      "failed_rules": [],
+      "file": "cold-b-1.eml",
+      "findings": [
+        {
+          "level": "warn",
+          "message": "fixture postal address: a person supplies the real one (footers.json) before any real send",
+          "rule": "E06"
+        }
+      ],
+      "kind": "cold",
+      "limit": 120,
+      "pass": true,
+      "sha256": "2d294ba0b53d298cb46eeb18487898159e244783cf8617da0968abe0bc31ac3c",
+      "step": 1,
+      "words": 71
+    },
+    {
+      "failed_rules": [],
+      "file": "cold-b-2.eml",
+      "findings": [
+        {
+          "level": "warn",
+          "message": "fixture postal address: a person supplies the real one (footers.json) before any real send",
+          "rule": "E06"
+        }
+      ],
+      "kind": "cold",
+      "limit": 120,
+      "pass": true,
+      "sha256": "ddac1bc4157f1f2defa4727c22b16ae80df27ddfe4c9828e9dd45f2e8497e40a",
+      "step": 2,
+      "words": 70
+    },
+    {
+      "failed_rules": [],
+      "file": "cold-b-3.eml",
+      "findings": [
+        {
+          "level": "warn",
+          "message": "fixture postal address: a person supplies the real one (footers.json) before any real send",
+          "rule": "E06"
+        }
+      ],
+      "kind": "cold",
+      "limit": 120,
+      "pass": true,
+      "sha256": "edad290c90ba2e06272f4b482be71d6c70fe1028999f621e9925aa52a02209cd",
+      "step": 3,
+      "words": 61
+    },
+    {
+      "failed_rules": [],
+      "file": "cold.eml",
+      "findings": [
+        {
+          "level": "warn",
+          "message": "fixture postal address: a person supplies the real one (footers.json) before any real send",
+          "rule": "E06"
+        }
+      ],
+      "kind": "cold",
+      "limit": 120,
+      "pass": true,
+      "sha256": "4e5d51381c80bfa6f9ee5e9f5a6714ebd90fdb1d086ed1a7572f255ffd17de25",
+      "step": 1,
+      "words": 72
+    },
+    {
+      "failed_rules": [],
+      "file": "warm-founding.eml",
+      "findings": [],
+      "kind": "warm",
+      "limit": 150,
+      "pass": true,
+      "sha256": "5b293892d5062142f23f4daa71199b0f77977eb2836b306240ab8d5a4e16a630",
+      "step": 1,
+      "words": 93
+    },
+    {
+      "failed_rules": [],
+      "file": "warm-tester.eml",
+      "findings": [],
+      "kind": "warm",
+      "limit": 150,
+      "pass": true,
+      "sha256": "43a759e0fceb130ef1537cc1f3e4749bf43eb367847d47c48d823543c716ea31",
+      "step": 1,
+      "words": 68
+    },
+    {
+      "failed_rules": [],
+      "file": "warm.eml",
+      "findings": [],
+      "kind": "warm",
+      "limit": 150,
+      "pass": true,
+      "sha256": "4c597256b63871b2dc1e5b9f6d7d4f117425a5d47a39bf1d8cbaf1b92e1eb2cc",
+      "step": 1,
+      "words": 90
+    }
+  ]
+}

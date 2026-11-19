@@ -1,0 +1,441 @@
+{
+  "critique": {
+    "day": 7,
+    "merged": {
+      "accepted": [
+        {
+          "applied_text": "0:18 Round one plan: open public portal Jan 14",
+          "finding": "f3",
+          "from": "sol"
+        },
+        {
+          "applied_text": "0:18 Round one plan: open public portal Jan 14",
+          "finding": "f3",
+          "from": "carbon"
+        },
+        {
+          "applied_text": "The revised plan puts friends and family first, then bug fixing, then the public launch.",
+          "finding": "f4",
+          "from": "sol"
+        },
+        {
+          "applied_text": "The revised plan puts friends and family first, then bug fixing, then the public launch.",
+          "finding": "f4",
+          "from": "carbon"
+        },
+        {
+          "applied_text": "What's at stake next: every bug friends and family find from Jan 15 to 27 has to be fixed before public go-live on Jan 27.",
+          "finding": "f5",
+          "from": "sol"
+        },
+        {
+          "applied_text": "The dates moved again. What's at stake next: every bug friends and family find has to be fixed before the new public go-live.",
+          "finding": "f6",
+          "from": "sol"
+        },
+        {
+          "applied_text": "Check the current launch plan before filming. If any date changed, verify it and update the narration, on-screen text, calendar and caption together.",
+          "finding": "f7",
+          "from": "sol"
+        },
+        {
+          "applied_text": "0:27 builder to camera, ending",
+          "finding": "f9",
+          "from": "sol"
+        },
+        {
+          "applied_text": "0:16 back to builder, round one plan | 0:22 close on calendar, Jan 14 moved to Jan 27 | 0:27 builder to camera, ending | 0:36 out",
+          "finding": "f7",
+          "from": "carbon"
+        },
+        {
+          "applied_text": "Vertical, medium shot of the builder at the laptop (screen legibility not required in the wide take). Close-ups of a clean schedule view showing only the Jan 14, Jan 15 to 27 and Jan 27 milestones.",
+          "finding": "f8",
+          "from": "carbon"
+        },
+        {
+          "applied_text": "Builder to camera for the ending stakes",
+          "finding": "f10",
+          "from": "sol"
+        },
+        {
+          "applied_text": "Builder to camera for the ending stakes",
+          "finding": "f9",
+          "from": "carbon"
+        }
+      ],
+      "merged_by": "claude-opus-5-5",
+      "reason": "The sheet keeps its supported hook and stakes ending but drops the past-tense opening, the unrecorded motive, the recap and team-size claims and the static calendar ending, and adds no fact that the sheet did not already hold (the Jan 13 check and agency booking are left out).",
+      "rejected": [
+        {
+          "finding": "f2",
+          "from": "sol",
+          "reason": "the merge editor named this change but its words are not in the final script"
+        },
+        {
+          "finding": "f2",
+          "from": "carbon",
+          "reason": "the merge editor named this change but its words are not in the final script"
+        },
+        {
+          "finding": "f1",
+          "from": "carbon",
+          "reason": "the merge editor named this change but its words are not in the final script"
+        },
+        {
+          "finding": "f6",
+          "from": "carbon",
+          "reason": "the merge editor named this change but its words are not in the final script"
+        },
+        {
+          "finding": "f1",
+          "from": "sol",
+          "reason": "The hook is kept: the FACTS support it (soft launch Jan 14, public go-live Jan 27), and the rule changes a hook only when it is unsupported, not when another hook is stronger."
+        },
+        {
+          "finding": "f5",
+          "from": "carbon",
+          "reason": "The hook is kept: 'Soft launch first, public later' matches the Jan 14 soft launch and Jan 27 go-live, and the rule allows a hook change only for an unsupported claim."
+        },
+        {
+          "finding": "f8",
+          "from": "sol",
+          "reason": "The day's ending type is stakes and must stay; the unsupported recap and team-size words are removed with new stakes endings instead of a question."
+        }
+      ]
+    },
+    "reviewers": {
+      "carbon": {
+        "claims_checked": [
+          {
+            "claim": "The launch plan sets a soft launch first and public launch later",
+            "supported_by": "D09"
+          },
+          {
+            "claim": "Jan 14 is build complete ('everything is built')",
+            "supported_by": "D09"
+          },
+          {
+            "claim": "Jan 14 soft-launches to friends and family first",
+            "supported_by": "D09"
+          },
+          {
+            "claim": "Jan 15 to 27 is for finding and fixing bugs",
+            "supported_by": "D09"
+          },
+          {
+            "claim": "Jan 27 is public go-live ('the public gets it')",
+            "supported_by": "D09"
+          },
+          {
+            "claim": "Round 1 plan had Jan 14 opening the public portal (misstated in past tense as 'opened')",
+            "supported_by": "D09"
+          },
+          {
+            "claim": "Round 2 changed the plan and moved public go-live to Jan 27",
+            "supported_by": "D09"
+          },
+          {
+            "claim": "We wanted time to fix problems before the public sees anything (motive unstated in facts, and D36 states agency booking goes live earlier)",
+            "supported_by": "none"
+          },
+          {
+            "claim": "Tomorrow is our Monday recap",
+            "supported_by": "none"
+          },
+          {
+            "claim": "Three people keep the plan on track / stay on track (team headcount of three)",
+            "supported_by": "none"
+          }
+        ],
+        "family": "google",
+        "findings": [
+          {
+            "fix": "A (if on filming day the plan still has Jan 27 as the public go-live): \"Before friends and family try it on Jan 14, we have to pass a Jan 13 go/no-go check, and our public campaign date and pilot numbers are still open.\"\nB (if the dates changed again before filming day): Hold filming and rewrite the script and caption from the updated decision log before shooting.",
+            "id": "f1",
+            "problem": "Violates House Rules by inventing facts and a number absent from FACTS ('Monday recap', 'three people'); Ending A also pitches an unproven result ('keep a plan like this on track') instead of real stakes, and Ending B leaves the main script reading superseded Jan 14 and Jan 27 dates as current if dates moved before filming day.",
+            "quote": "A (if On filming day the plan still has Jan 27 as the public go-live.): \"Tomorrow is our Monday recap. We'll show how three people keep a plan like this on track.\"\nB (if The dates changed again before filming day.): \"Tomorrow, in our Monday recap, we'll say what moved, and how three people stay on t",
+            "severity": "block"
+          },
+          {
+            "fix": "In our first planning round, Jan 14 was going to open the public portal.\nIn round two, we moved public go-live to Jan 27.",
+            "id": "f2",
+            "problem": "On 2026-11-29, Jan 14 is in the future and never happened; past-tense 'opened' states a superseded plan (D09: 'Jan 14 opens the public portal') as a completed event the speaker cannot say as true, and 'round one' without 'planning' sounds to a stranger like an earlier launch.",
+            "quote": "In round one, Jan 14 opened the public portal.\nIn round two, we changed it.",
+            "severity": "block"
+          },
+          {
+            "fix": "0:18 Round one plan: open public portal Jan 14",
+            "id": "f3",
+            "problem": "Past-tense 'opened' on screen tells viewers Jan 14 already took place and opened to the public, which is untrue on 2026-11-29 and misstates D09.",
+            "quote": "0:18 Round one: Jan 14 opened to the public",
+            "severity": "block"
+          },
+          {
+            "fix": "Agency booking goes live earlier, while the public portal waits until after that Jan 15 to 27 bug-fix window.",
+            "id": "f4",
+            "problem": "Adds an unrecorded motive and claims 'before the public sees anything', which conflicts with D36 ('Agency booking goes live earlier'). Citing the earlier agency booking track also shows developers real release structure.",
+            "quote": "We wanted time to fix problems before the public sees anything.",
+            "severity": "block"
+          },
+          {
+            "fix": "On-screen text: \"We moved public go-live from Jan 14 to Jan 27.\"\nFirst line: \"We moved public go-live from Jan 14 to Jan 27.\"\n\n## Script\nWe moved public go-live from Jan 14 to Jan 27.\n(Builder points at the calendar.) Here is the plan we set.",
+            "id": "f5",
+            "problem": "'Soft launch first, public later' is an abstract process slogan for an unnamed project and buries the actual decision—pushing public go-live from Jan 14 to Jan 27—until 0:16, failing the 3-second stranger hook test.",
+            "quote": "On-screen text: \"Soft launch first, public later.\"\nFirst line: \"Soft launch first, public later.\"\n\n## Script\nSoft launch first, public later.\n(Builder points at the calendar.) That's the launch plan we set.",
+            "severity": "warn"
+          },
+          {
+            "fix": "(Point at Jan 14.) Jan 14 targets build complete, when friends and family try it first.\n(Sweep across Jan 15 to 27.) Jan 15 to 27 is set aside to find and fix bugs.\n(Point at Jan 27.) Jan 27 is target public go-live.\nThat wasn't the plan at first.",
+            "id": "f6",
+            "problem": "Six weeks ahead of Jan 14, flat indicative claims ('everything is built', 'the public gets it') read as guaranteed results to a developer when D36 gates soft launch on a Jan 13 go/no-go check, and each pointing cue sits one beat after the date it illustrates.",
+            "quote": "Jan 14, everything is built.\nFriends and family try it first.\n(Point at Jan 14.) Jan 15 to 27, we find and fix bugs.\n(Sweep across the range.) Jan 27, the public gets it.\n(Point at Jan 27.) That wasn't the plan at first.",
+            "severity": "warn"
+          },
+          {
+            "fix": "0:16 back to builder, round one plan | 0:22 close on calendar, Jan 14 moved to Jan 27 | 0:27 builder to camera, Jan 13 go/no-go stakes | 0:36 out",
+            "id": "f7",
+            "problem": "Pacing stalls with a 12-second unbroken talking-head shot (0:16-0:28) followed by a 10-second static calendar hold (0:28-0:38) carrying roughly 4 seconds of dead air and hiding the speaker during the ending stakes.",
+            "quote": "0:16 back to builder, round one versus round two | 0:28 hold on full calendar, ending | 0:38 out",
+            "severity": "warn"
+          },
+          {
+            "fix": "Framing: Vertical, medium shot of the builder at the laptop (screen legibility not required in the wide take). Separate phone close-ups of a clean schedule view showing only the Jan 14, Jan 15 to 27 and Jan 27 milestones.",
+            "id": "f8",
+            "problem": "In vertical 9:16 on a phone, a medium shot framing both builder and laptop cannot keep laptop calendar text readable due to narrow width and screen glare, and filming a full January grid conflicts with the pre-post check that no other dates appear on screen.",
+            "quote": "Framing: Vertical, medium shot of the builder beside the laptop, with the screen readable. Close-ups of the calendar for each date.",
+            "severity": "warn"
+          },
+          {
+            "fix": "6. Builder to camera for the ending stakes",
+            "id": "f9",
+            "problem": "A full calendar grid displays all January dates (conflicting with the first Check before posting item) and keeps the builder off-camera for the closing stakes.",
+            "quote": "6. Hold on the full calendar for the ending",
+            "severity": "nit"
+          }
+        ],
+        "model": "gemini-4-carbon-high",
+        "verdict": "block"
+      },
+      "sol": {
+        "claims_checked": [
+          {
+            "claim": "Soft launch first, public later.",
+            "supported_by": "D09"
+          },
+          {
+            "claim": "That's the launch plan we set.",
+            "supported_by": "D09"
+          },
+          {
+            "claim": "Jan 14, everything is built.",
+            "supported_by": "D09"
+          },
+          {
+            "claim": "Friends and family try it first.",
+            "supported_by": "D09"
+          },
+          {
+            "claim": "Jan 15 to 27, we find and fix bugs.",
+            "supported_by": "D09"
+          },
+          {
+            "claim": "Jan 27, the public gets it.",
+            "supported_by": "D09"
+          },
+          {
+            "claim": "That wasn't the plan at first.",
+            "supported_by": "D09"
+          },
+          {
+            "claim": "In round one, Jan 14 opened the public portal.",
+            "supported_by": "none"
+          },
+          {
+            "claim": "In round two, we changed it.",
+            "supported_by": "D09"
+          },
+          {
+            "claim": "We wanted time to fix problems before the public sees anything.",
+            "supported_by": "none"
+          },
+          {
+            "claim": "Jan 14: built, soft launch to friends and family",
+            "supported_by": "D09"
+          },
+          {
+            "claim": "Jan 15 to 27: find and fix bugs",
+            "supported_by": "D09"
+          },
+          {
+            "claim": "Jan 27: public go-live",
+            "supported_by": "D09"
+          },
+          {
+            "claim": "Round one: Jan 14 opened to the public",
+            "supported_by": "none"
+          },
+          {
+            "claim": "Round two: public go-live moved to Jan 27",
+            "supported_by": "D09"
+          },
+          {
+            "claim": "Tomorrow is our Monday recap.",
+            "supported_by": "none"
+          },
+          {
+            "claim": "We'll show how three people keep a plan like this on track.",
+            "supported_by": "none"
+          },
+          {
+            "claim": "Tomorrow, in our Monday recap, we'll say what moved, and how three people stay on track.",
+            "supported_by": "none"
+          },
+          {
+            "claim": "Soft launch Jan 14, fix bugs Jan 15 to 27, public go-live Jan 27.",
+            "supported_by": "D09"
+          }
+        ],
+        "family": "openai",
+        "findings": [
+          {
+            "fix": "We moved our public launch from Jan 14 to Jan 27.",
+            "id": "f1",
+            "problem": "This explains a release sequence before giving a stranger a reason to care. The concrete story is the changed launch decision. Use that as both the first spoken line and opening text.",
+            "quote": "Soft launch first, public later.",
+            "severity": "warn"
+          },
+          {
+            "fix": "Our first plan put the public launch on Jan 14.",
+            "id": "f2",
+            "problem": "D09 supports a superseded plan, not an opening that actually happened. The past tense turns a planning decision into a claimed result.",
+            "quote": "In round one, Jan 14 opened the public portal.",
+            "severity": "warn"
+          },
+          {
+            "fix": "First plan: Jan 14 public launch",
+            "id": "f3",
+            "problem": "The overlay repeats the unsupported claim that a public opening happened.",
+            "quote": "Round one: Jan 14 opened to the public",
+            "severity": "warn"
+          },
+          {
+            "fix": "The revised plan puts friends and family first, then bug fixing, then the public launch.",
+            "id": "f4",
+            "problem": "The facts establish the revised sequence, not the speaker's motivation. 'Anything' also overstates the restriction: D36 says agency booking goes live earlier. Keep the claim tied to this public launch.",
+            "quote": "We wanted time to fix problems before the public sees anything.",
+            "severity": "warn"
+          },
+          {
+            "fix": "What would you want checked before a public launch?",
+            "id": "f5",
+            "problem": "Neither the recap schedule nor the three-person team is established. This also promises a future video without supporting facts. A direct question gives the ending a supported purpose.",
+            "quote": "Tomorrow is our Monday recap. We'll show how three people keep a plan like this on track.",
+            "severity": "warn"
+          },
+          {
+            "fix": "What would you want checked before a public launch?",
+            "id": "f6",
+            "problem": "This repeats the unsupported recap and team-size claims. Changed dates would also require revisions throughout the video, not merely a different closing line.",
+            "quote": "Tomorrow, in our Monday recap, we'll say what moved, and how three people stay on track.",
+            "severity": "warn"
+          },
+          {
+            "fix": "Check the current launch plan before filming. If any date changed, verify it and update the narration, on-screen text, calendar and caption together.",
+            "id": "f7",
+            "problem": "Branch B permits posting obsolete dates as the current plan in the narration, overlays and caption. The supplied facts establish the November 17 decision; they cannot verify the filming-day schedule.",
+            "quote": "The right ending is used: Jan 27 is still the public go-live (A) or the dates moved (B).",
+            "severity": "warn"
+          },
+          {
+            "fix": "ending_type: question",
+            "id": "f8",
+            "problem": "Replacing the unsupported tomorrow promises with the proposed question changes the ending type.",
+            "quote": "ending_type: stakes",
+            "severity": "nit"
+          },
+          {
+            "fix": "0:28 back to builder, ending",
+            "id": "f9",
+            "problem": "The word count fits roughly 40 seconds, and the phone shots are achievable in one session. However, ten seconds on a static calendar weakens the human ending. The developer-facing substance is the revised decision; finish with the person who made it.",
+            "quote": "0:28 hold on full calendar, ending",
+            "severity": "nit"
+          },
+          {
+            "fix": "6. Builder to camera asking the closing question",
+            "id": "f10",
+            "problem": "Keep the capture list consistent with the revised ending cut.",
+            "quote": "6. Hold on the full calendar for the ending",
+            "severity": "nit"
+          }
+        ],
+        "model": "gpt-6.1-sol",
+        "verdict": "revise"
+      }
+    },
+    "version": 1
+  },
+  "front": {
+    "date": "2026-11-29",
+    "day": 7,
+    "ending_known": false,
+    "ending_type": "stakes",
+    "event": "evt_4f6f9ff1e60372842f82",
+    "evidence": [
+      "https://github.com/ZeroSum-Solutions/zs-agent-business/blob/main/meeting/decisions.md"
+    ],
+    "format": "short",
+    "pillar": "story",
+    "target_seconds": 40
+  },
+  "hook_change": null,
+  "sections": {
+    "caption": "Soft launch Jan 14, fix bugs Jan 15 to 27, public go-live Jan 27.",
+    "check_before_posting": [
+      "The dates on screen read Jan 14, Jan 15 to 27 and Jan 27, and nothing else.",
+      "No product, company, client or tester name, and no private calendar entry, is visible or spoken.",
+      "Check the current launch plan before filming. If any date changed, verify it and update the narration, on-screen text, calendar and caption together.",
+      "The right ending is used: Jan 27 is still the public go-live (A) or the dates moved (B).",
+      "Meagan does not appear in any shot."
+    ],
+    "cuts": "0:00 builder at laptop, hook line | 0:04 close on calendar, Jan 14 | 0:09 sweep across Jan 15 to 27 | 0:13 close on Jan 27 | 0:16 back to builder, round one plan | 0:22 close on calendar, Jan 14 moved to Jan 27 | 0:27 builder to camera, ending | 0:36 out",
+    "endings": [
+      {
+        "label": "A",
+        "text": "What's at stake next: every bug friends and family find from Jan 15 to 27 has to be fixed before public go-live on Jan 27.",
+        "when": "On filming day the plan still has Jan 27 as the public go-live."
+      },
+      {
+        "label": "B",
+        "text": "The dates moved again. What's at stake next: every bug friends and family find has to be fixed before the new public go-live.",
+        "when": "The dates changed again before filming day. Hold filming, rewrite the script, on-screen text, calendar and caption from the updated plan, then use this ending."
+      }
+    ],
+    "first_line": "Soft launch first, public later.",
+    "onscreen_hook": "Soft launch first, public later.",
+    "onscreen_text": [
+      "0:00 Soft launch first, public later",
+      "0:04 Jan 14 target: build complete, soft launch to friends and family",
+      "0:09 Jan 15 to 27: find and fix bugs",
+      "0:13 Jan 27: target public go-live",
+      "0:18 Round one plan: open public portal Jan 14",
+      "0:22 Round two: public go-live moved to Jan 27"
+    ],
+    "picture": "A builder at a laptop points at a calendar on the screen, with Jan 14 circled.",
+    "script": "Soft launch first, public later. (Builder points at the calendar.) That's the launch plan we set. (Point at Jan 14.) Jan 14 is the target for build complete, when friends and family try it first. (Sweep across Jan 15 to 27.) Jan 15 to 27 is set aside to find and fix bugs. (Point at Jan 27.) Jan 27 is the target public go-live. That wasn't the plan at first. In our first planning round, Jan 14 was going to open the public portal. In round two, we moved public go-live to Jan 27. The revised plan puts friends and family first, then bug fixing, then the public launch.",
+    "shots": {
+      "capture": "vertical 9:16, 4K, 30 fps",
+      "framing": "Vertical, medium shot of the builder at the laptop (screen legibility not required in the wide take). Close-ups of a clean schedule view showing only the Jan 14, Jan 15 to 27 and Jan 27 milestones.",
+      "list": [
+        "Builder at the laptop saying the hook line, calendar visible on screen",
+        "Close-up of the screen with Jan 14 circled",
+        "Finger or cursor sweeping across Jan 15 to 27",
+        "Close-up of Jan 27 circled",
+        "Builder to camera for the round one line",
+        "Close-up of the calendar as Jan 14 moves to Jan 27",
+        "Builder to camera for the ending stakes"
+      ],
+      "location": "The team's usual workspace, at a table with a laptop."
+    }
+  }
+}

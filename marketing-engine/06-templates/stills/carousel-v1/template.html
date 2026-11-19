@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<title>{{title}}</title>
+<style>
+{{{tokens_css}}}
+{{{style_css}}}
+</style>
+</head>
+<body>
+<main id="slide" class="slide" data-layout="{{layout}}" data-index="{{index}}" data-total="{{total}}">
+{{{seam}}}
+<section class="stage">
+{{{body}}}
+</section>
+<!-- reading order: the content first, then the label and the page number -->
+<header class="top"><span class="mono" data-role="kicker">{{kicker}}</span><span class="mono live" data-role="index">{{index_label}}</span></header>
+<div class="rule"></div>
+<div class="progress" aria-hidden="true">{{{progress}}}</div>
+</main>
+</body>
+</html>

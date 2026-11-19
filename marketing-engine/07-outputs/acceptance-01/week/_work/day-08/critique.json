@@ -1,0 +1,423 @@
+{
+  "critique": {
+    "day": 8,
+    "merged": {
+      "accepted": [
+        {
+          "applied_text": "Medium shot of Devin to camera at the laptop in the workspace.",
+          "finding": "f5",
+          "from": "carbon"
+        },
+        {
+          "applied_text": "The usual workspace at the laptop with a sanitized local copy of the team board and decision log open.",
+          "finding": "f6",
+          "from": "carbon"
+        }
+      ],
+      "merged_by": "claude-opus-5-5",
+      "reason": "I kept the hook and both branched endings, which the sheet's facts and posting checks support. I fixed the camera cues so they match the cuts, replaced the unsupported 'enough' and 'whole system' lines, and moved filming to a sanitized copy away from the live review. Carbon f4 and f5 were applied in",
+      "rejected": [
+        {
+          "finding": "f3",
+          "from": "carbon",
+          "reason": "the merge editor named this change but its words are not in the final script"
+        },
+        {
+          "finding": "f4",
+          "from": "carbon",
+          "reason": "the merge editor named this change but its words are not in the final script"
+        },
+        {
+          "finding": "f4",
+          "from": "sol",
+          "reason": "the merge editor named this change but its words are not in the final script"
+        },
+        {
+          "finding": "f1",
+          "from": "sol",
+          "reason": "The hook is a question, not a claim, so it says nothing the facts fail to support; the rule keeps hook words unless they are unsupported."
+        },
+        {
+          "finding": "f2",
+          "from": "sol",
+          "reason": "The unsupported line is already replaced through carbon f3 with 'We are starting with one review a week.', which avoids repeating the Monday review line spoken a few seconds earlier."
+        },
+        {
+          "finding": "f3",
+          "from": "sol",
+          "reason": "The track names are in the sheet and name no product or company, the next line needs 'sell' to make sense, and the reviewer agrees the sell-owner line is supported."
+        },
+        {
+          "finding": "f5",
+          "from": "sol",
+          "reason": "Ending A is used only when check_before_posting confirms that no note was missed, so it is true when posted, and 'next Monday' is tomorrow's stakes; the day's branched ending type must stay."
+        },
+        {
+          "finding": "f6",
+          "from": "sol",
+          "reason": "Ending B is used only when a check-in was actually skipped, as check_before_posting requires; removing the condition would break the day's branched ending type."
+        },
+        {
+          "finding": "f1",
+          "from": "carbon",
+          "reason": "The hook is a question with no unsupported claim, so the rule keeps it; the stray opening camera cue was removed in the cue realignment from carbon f3."
+        },
+        {
+          "finding": "f2",
+          "from": "carbon",
+          "reason": "The line states the rule set on November seventeenth ('we set our rhythm'), not a compliance record, and ending B reads as an exception to that rule; the proposed wording is also stiffer in voice."
+        },
+        {
+          "finding": "f7",
+          "from": "carbon",
+          "reason": "The hook stays unchanged under the hook rule, so the 0:00 text still matches it."
+        }
+      ]
+    },
+    "reviewers": {
+      "carbon": {
+        "claims_checked": [
+          {
+            "claim": "Three people are staying aligned across the team tracks",
+            "supported_by": "D04"
+          },
+          {
+            "claim": "On November 17, 2026, the team set its meeting rhythm",
+            "supported_by": "D04"
+          },
+          {
+            "claim": "The rhythm sets a Monday cycle review and a daily written check-in on the board",
+            "supported_by": "D04"
+          },
+          {
+            "claim": "Every Monday the team already reviews the cycle and every day each member writes a check-in without misses",
+            "supported_by": "none"
+          },
+          {
+            "claim": "The daily check-in covers done, next and stuck",
+            "supported_by": "D04"
+          },
+          {
+            "claim": "Decisions are logged the same day",
+            "supported_by": "D04"
+          },
+          {
+            "claim": "Tuesday meetings came up and were rejected",
+            "supported_by": "D04"
+          },
+          {
+            "claim": "One review a week is proven to be enough",
+            "supported_by": "none"
+          },
+          {
+            "claim": "On November 17, every track was given an owner across platform, canvas, market and sell",
+            "supported_by": "D04"
+          },
+          {
+            "claim": "Some tracks have two owners",
+            "supported_by": "D04"
+          },
+          {
+            "claim": "One team member (Devin) was turned down as the sell owner",
+            "supported_by": "D04"
+          },
+          {
+            "claim": "Sell may run pilots and collections by email and text with no phone calls needed",
+            "supported_by": "D04"
+          },
+          {
+            "claim": "A tool cap of 100 credits a day and 750 a cycle was removed after one member (Devin) said it was not realistic",
+            "supported_by": "D04"
+          },
+          {
+            "claim": "Job IDs are still logged on the ticket",
+            "supported_by": "D04"
+          },
+          {
+            "claim": "Ending A: So far, no one has missed a daily check-in note",
+            "supported_by": "none"
+          },
+          {
+            "claim": "Ending B: At least one team member already skipped a daily check-in",
+            "supported_by": "none"
+          }
+        ],
+        "family": "google",
+        "findings": [
+          {
+            "fix": "Three people, four tracks, one meeting a week.\n(Close shot of the board notes.) On November seventeenth, we set that rhythm.",
+            "id": "f1",
+            "problem": "The hook opens on an abstract productivity question instead of a concrete moment that makes a stranger stay in 3 seconds, follows with a dry meeting-minutes date line, and asks for the laptop screen to be visible behind the speaker's hands during a medium shot to camera.",
+            "quote": "How do three people stay aligned?\n(To camera at the laptop, board visible behind the hands.) On November seventeenth, we set our rhythm.\nIt's small.",
+            "severity": "warn"
+          },
+          {
+            "fix": "Every Monday is a cycle review.\nEvery day is a written check-in on the board.",
+            "id": "f2",
+            "problem": "D04 only establishes the meeting rhythm rule set on November 17, not unbroken daily execution by each member, and if Ending B ('One of us already skipped a check-in.') applies, the speaker contradicts this claim a minute later.",
+            "quote": "Every Monday, we review the cycle.\nEvery day, each of us writes a check-in on the board.",
+            "severity": "warn"
+          },
+          {
+            "fix": "(Close shot of the decision log.) And when we decide something, we log it the same day.\n(To camera.) Tuesday meetings came up.\nWe said no.\nWe are starting with one review a week.\n(Wide of the laptop and desk.) That day we also gave every track an owner.",
+            "id": "f3",
+            "problem": "Every inline camera cue here is shifted off by one beat against Cuts (0:15 decision log, 0:20 to camera, 0:27 laptop wide) and Shots 3-5, and 'One review a week is enough.' states an untested outcome not in D04 while undercutting the ending question.",
+            "quote": "(Close shot of the board notes.) And when we decide something, we log it the same day.\n(Close shot of the decision log.) Tuesday meetings came up.\nWe said no.\nOne review a week is enough.\n(Back to camera.) That day we also gave every track an owner.",
+            "severity": "warn"
+          },
+          {
+            "fix": "We even turned me down as the sell owner.\n(Close shot of the sell track note.) Sell can run pilots and collections by email and text.\nNo phone calls needed.\n(Close shot of the decision log.) Here's one decision from the log.\nWe had a cap on one of our tools.\nA hundred credits a day, seven hundred fifty a cycle.\nI said it was not realistic.\nSo we removed it.\nWe still log the job IDs on the ticket.\n(To camera.) That's the whole system.",
+            "id": "f4",
+            "problem": "In D04, Devin is both the rejected sell owner and the person who called the credit cap unrealistic; with Devin allowed as the on-camera speaker, referring to himself twice as 'one of us' sounds evasive and untrue in first person, and the inline camera cues contradict Cuts (0:40, 0:46, 1:02) and Shots 6-8.",
+            "quote": "We even turned down one of us as the sell owner.\n(Wide of the laptop and desk.) Sell can run pilots and collections by email and text.\nNo phone calls needed.\nHere's one decision from the log.\nWe had a cap on one of our tools.\nA hundred credits a day, seven hundred fifty a cycle.\nOne of us said it wa",
+            "severity": "warn"
+          },
+          {
+            "fix": "Picture: Medium shot of Devin to camera at the laptop in the workspace.\nOn-screen text: \"Three people, four tracks, one meeting a week.\"\nFirst line: \"Three people, four tracks, one meeting a week.\"",
+            "id": "f5",
+            "problem": "Hook Picture calls for a laptop screen close-up at 0:00 while Cuts (0:00 to camera, hook) and Shot 1 call for a shot to camera, and the hook text needs to match the concrete 3-second opener.",
+            "quote": "Picture: Close on the laptop screen showing the team board with three short notes under done, next and stuck.\nOn-screen text: \"How do three people stay aligned?\"\nFirst line: \"How do three people stay aligned?\"",
+            "severity": "warn"
+          },
+          {
+            "fix": "Framing: Vertical 9:16. Hands and screen for the board and log close-ups; medium shots of Devin to camera for the hook, the Tuesday line and the closing lines. Keep the frame free of other people.\nLocation: The usual workspace at the laptop with a sanitized local copy of the team board and decision log open.\nCapture: vertical 9:16, 4K, 30 fps\nShot list:\n1. To camera at the laptop, hook line\n2. Close shot of the sanitized board with done, next and stuck notes, product, company and member names hi",
+            "id": "f6",
+            "problem": "Leaving the speaker as 'Devin or Alex' breaks first-person truth on the Devin-specific lines; filming 'during the Monday review' contradicts Ending B deferring a skipped check-in to 'next Monday'; and shooting live close-ups of the board and sell/decision entries (Shots 2, 3, 6) in one phone session risks exposing company, repo and off-camera co-owner names on screen unless a sanitized local copy is prepared first.",
+            "quote": "Framing: Vertical 9:16. Hands and screen for the board and log close-ups; medium shots of Devin or Alex to camera for the hook, the Tuesday line and the closing lines. Keep the frame free of other people.\nLocation: The usual workspace at the laptop with the team board open, during the Monday review.",
+            "severity": "warn"
+          },
+          {
+            "fix": "0:00 Three people, four tracks, one meeting a week",
+            "id": "f7",
+            "problem": "The 0:00 on-screen text repeats the generic question hook and falls out of sync once the opening hook is revised.",
+            "quote": "0:00 How do three people stay aligned?",
+            "severity": "nit"
+          }
+        ],
+        "model": "gemini-4-carbon-high",
+        "verdict": "revise"
+      },
+      "sol": {
+        "claims_checked": [
+          {
+            "claim": "The team has three people.",
+            "supported_by": "D04"
+          },
+          {
+            "claim": "The meeting rhythm was set on November seventeenth.",
+            "supported_by": "D04"
+          },
+          {
+            "claim": "The agreed rhythm includes a Monday cycle review.",
+            "supported_by": "D04"
+          },
+          {
+            "claim": "The agreed rhythm includes a daily written check-in on the board.",
+            "supported_by": "D04"
+          },
+          {
+            "claim": "The check-in has three headings: done, next and stuck.",
+            "supported_by": "D04"
+          },
+          {
+            "claim": "Decisions are to be logged the same day.",
+            "supported_by": "D04"
+          },
+          {
+            "claim": "Tuesday meetings were considered and rejected.",
+            "supported_by": "D04"
+          },
+          {
+            "claim": "One review a week is enough.",
+            "supported_by": "none"
+          },
+          {
+            "claim": "Track owners were assigned that day.",
+            "supported_by": "D04"
+          },
+          {
+            "claim": "Every listed track has an owner.",
+            "supported_by": "D04"
+          },
+          {
+            "claim": "The tracks are platform, canvas, market and sell.",
+            "supported_by": "D04"
+          },
+          {
+            "claim": "Some tracks have two owners.",
+            "supported_by": "D04"
+          },
+          {
+            "claim": "One team member was rejected as the sell owner.",
+            "supported_by": "D04"
+          },
+          {
+            "claim": "Sell may run pilots by email and text.",
+            "supported_by": "D04"
+          },
+          {
+            "claim": "Sell may run collections by email and text.",
+            "supported_by": "D04"
+          },
+          {
+            "claim": "Those activities need no phone calls.",
+            "supported_by": "D04"
+          },
+          {
+            "claim": "A tool had a cap of one hundred credits a day.",
+            "supported_by": "D04"
+          },
+          {
+            "claim": "The tool also had a cap of seven hundred fifty credits a cycle.",
+            "supported_by": "D04"
+          },
+          {
+            "claim": "One team member said the cap was not realistic.",
+            "supported_by": "D04"
+          },
+          {
+            "claim": "The credit cap was removed.",
+            "supported_by": "D04"
+          },
+          {
+            "claim": "Job IDs are still logged on the ticket.",
+            "supported_by": "D04"
+          },
+          {
+            "claim": "The three closing items describe the whole system.",
+            "supported_by": "none"
+          },
+          {
+            "claim": "No one has missed a daily note since the rhythm was set.",
+            "supported_by": "none"
+          },
+          {
+            "claim": "Next Monday's review will tell the team more.",
+            "supported_by": "none"
+          },
+          {
+            "claim": "One team member has already skipped a check-in.",
+            "supported_by": "none"
+          },
+          {
+            "claim": "The skipped check-in will be discussed next Monday.",
+            "supported_by": "none"
+          }
+        ],
+        "family": "openai",
+        "findings": [
+          {
+            "fix": "We said no to Tuesday meetings.",
+            "id": "f1",
+            "problem": "An abstract management question opens before anything happens. The rejected meeting gives a stranger a concrete decision immediately. Replace the spoken hook and its matching text.",
+            "quote": "How do three people stay aligned?",
+            "severity": "warn"
+          },
+          {
+            "fix": "We chose a Monday cycle review.",
+            "id": "f2",
+            "problem": "D04 establishes the chosen schedule, not that it works or is sufficient. This states an unsupported effectiveness conclusion.",
+            "quote": "One review a week is enough.",
+            "severity": "block"
+          },
+          {
+            "fix": "That day, we assigned owners to each area of work.\nSome areas have two.",
+            "id": "f3",
+            "problem": "The internal labels slow comprehension. The unexplained personal rejection is supported, but makes a teammate sound unwanted without showing why. Shortening this section leaves more attention for the concrete cap decision.",
+            "quote": "That day we also gave every track an owner.\nPlatform, canvas, market and sell.\nSome tracks have two.\nWe even turned down one of us as the sell owner.",
+            "severity": "warn"
+          },
+          {
+            "fix": "That's the rhythm we agreed on.\nOne Monday review.\nA daily check-in.\nDecisions logged the same day.",
+            "id": "f4",
+            "problem": "The source does not establish a complete system. The shorthand also loses the daily frequency and same-day logging rule. The approximately 182–185 spoken words fit 85 seconds, and the eight phone shots are workable in one session with the stated screen and framing checks.",
+            "quote": "That's the whole system.\nOne review.\nOne note.\nOne log.",
+            "severity": "warn"
+          },
+          {
+            "fix": "Can three short lines catch a problem before it grows?",
+            "id": "f5",
+            "problem": "Ending A asserts perfect compliance without supplied evidence and promises information from a future review. Selecting this branch after checking another source would still leave it outside the supplied facts; the compliance result also violates the no-result rule. The final question works by itself.",
+            "quote": "So far, no one has missed a note. Next Monday's review will tell us more. Can three short lines catch a problem before it grows?",
+            "severity": "block"
+          },
+          {
+            "fix": "Is a daily note too much for three people?",
+            "id": "f6",
+            "problem": "Ending B invents a missed check-in and a specific future agenda item relative to D04. Its condition is not evidence, and the reported compliance result violates the no-result rule.",
+            "quote": "One of us already skipped a check-in. We'll look at it next Monday. Is a daily note too much for three people?",
+            "severity": "block"
+          }
+        ],
+        "model": "gpt-6.1-sol",
+        "verdict": "block"
+      }
+    },
+    "version": 1
+  },
+  "front": {
+    "date": "2026-11-30",
+    "day": 8,
+    "ending_known": false,
+    "ending_type": "question",
+    "event": "evt_080adf69b3f62bb79744",
+    "evidence": [
+      "https://github.com/ZeroSum-Solutions/zs-agent-business/blob/main/meeting/decisions.md"
+    ],
+    "format": "recap",
+    "pillar": "human",
+    "target_seconds": 85
+  },
+  "hook_change": null,
+  "sections": {
+    "caption": "We set our rhythm: one Monday review, one short daily note, decisions logged the same day.",
+    "check_before_posting": [
+      "The board and decision log on screen show no product, company, client or tester names, and no name of Meagan.",
+      "The credit cap line says only 'one of our tools' and the tool name is not visible in any shot.",
+      "Meagan is not in any shot, cut or reflection.",
+      "Pick ending A or B to match what actually happened since the rhythm was set."
+    ],
+    "cuts": "0:00 to camera, hook. 0:04 board close-up, done/next/stuck. 0:15 decision log close-up. 0:20 to camera, Tuesday meetings. 0:27 laptop wide, track owners. 0:40 screen close-up, sell by email and text. 0:46 decision log, credit cap removed. 1:02 to camera, closing lines. 1:08 chosen ending.",
+    "endings": [
+      {
+        "label": "A",
+        "text": "So far, no one has missed a note. Next Monday's review will tell us more. Can three short lines catch a problem before it grows?",
+        "when": "Every daily check-in was written on the board since the rhythm was set."
+      },
+      {
+        "label": "B",
+        "text": "One of us already skipped a check-in. We'll look at it next Monday. Is a daily note too much for three people?",
+        "when": "At least one daily check-in was skipped since the rhythm was set."
+      }
+    ],
+    "first_line": "How do three people stay aligned?",
+    "onscreen_hook": "How do three people stay aligned?",
+    "onscreen_text": [
+      "0:00 How do three people stay aligned?",
+      "0:06 Monday: cycle review",
+      "0:09 Daily note: done, next, stuck",
+      "0:15 Decisions logged the same day",
+      "0:20 Tuesday meetings: no",
+      "0:28 Every track has an owner",
+      "0:48 Credit cap of 100 a day: removed",
+      "1:02 One Monday review. A daily check-in. Decisions logged the same day."
+    ],
+    "picture": "Medium shot of Devin to camera at the laptop in the workspace.",
+    "script": "How do three people stay aligned? On November seventeenth, we set our rhythm. It's small. (Close shot of the board notes.) Every Monday, we review the cycle. Every day, each of us writes a check-in on the board. Three headings. Done. Next. Stuck. (Close shot of the decision log.) And when we decide something, we log it the same day. (To camera.) Tuesday meetings came up. We said no. We are starting with one review a week. (Wide of the laptop and desk.) That day we also gave every track an owner. Platform, canvas, market and sell. Some tracks have two. We even turned down one of us as the sell owner. (Close shot of the sell track note.) Sell can run pilots and collections by email and text. No phone calls needed. (Close shot of the decision log.) Here's one decision from the log. We had a cap on one of our tools. A hundred credits a day, seven hundred fifty a cycle. One of us said it was not realistic. So we removed it. We still log the job IDs on the ticket. (To camera.) That's the rhythm we agreed on. One Monday review. A daily check-in. Decisions logged the same day.",
+    "shots": {
+      "capture": "vertical 9:16, 4K, 30 fps",
+      "framing": "Vertical 9:16. Hands and screen for the board and log close-ups; medium shots of Devin to camera for the hook, the Tuesday line and the closing lines. Keep the frame free of other people.",
+      "list": [
+        "To camera at the laptop, hook line",
+        "Close shot of the sanitized board with done, next and stuck notes, product, company and member names hidden",
+        "Close shot of the decision log",
+        "To camera, Tuesday meetings line",
+        "Wide of the laptop and desk while the track owner lines play",
+        "Screen close-up of the sell track note about email and text",
+        "Close shot of the decision log entry about the removed credit cap, job IDs and tool name hidden",
+        "To camera, closing lines and chosen ending"
+      ],
+      "location": "The usual workspace at the laptop with a sanitized local copy of the team board and decision log open."
+    }
+  }
+}

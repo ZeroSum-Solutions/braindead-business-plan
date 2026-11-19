@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "set_on": "2026-11-19",
+  "note": "Only a person edits this file. Anything not listed here is new spend and needs a person's approval first (BRIEF rule 6). Agents may read it and write rows to data/spend.jsonl, never raise a cap.",
+  "caps": {
+    "monthly_metered_usd": 10,
+    "higgsfield_weekly_credits": 300,
+    "higgsfield_package_credits": 150,
+    "new_recurring_usd": 0,
+    "single_spend_needs_approval_above_usd": 0
+  },
+  "vendors": {
+    "higgsfield": {"units": ["credits"], "recurring": false, "lane": "subscription credits; run `higgsfield generate cost` first and log every job id"},
+    "deepseek": {"units": ["usd"], "recurring": false, "lane": "approved metered lane (billing-lanes.md); bulk mechanical generation only"},
+    "claude": {"units": [], "recurring": false, "lane": "Max subscription; no per-call spend"},
+    "codex": {"units": [], "recurring": false, "lane": "ChatGPT/Codex subscription; no per-call spend"},
+    "agy": {"units": [], "recurring": false, "lane": "Antigravity subscription; no per-call spend"},
+    "grok": {"units": [], "recurring": false, "lane": "SuperGrok subscription; no per-call spend"}
+  },
+  "forbidden_hosts": ["api.anthropic.com", "api.openai.com"]
+}

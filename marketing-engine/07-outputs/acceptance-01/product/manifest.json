@@ -1,0 +1,188 @@
+{
+  "ai_generated": true,
+  "approval_ref": null,
+  "content_digest": "d2236ca734664e97143513b544a76947ac2b68c907e3e547bd167d44cb73d3db",
+  "created_at": "2026-11-19T16:56:15Z",
+  "footage": {
+    "kind": "internal_rehearsal",
+    "note": "hook is broll-01; all product screens are recreations of screen captures"
+  },
+  "higgsfield": [
+    {
+      "cost_probe": "reused, not regenerated: no credits spent by this run",
+      "credits": 22.5,
+      "job_id": "25e3ae18-61c0-485d-85e1-00c825b1b83d",
+      "model": "seedance_2_0",
+      "prompt": "Slow locked-off macro shot of a machined block of dark graphite metal on a seamless near-black studio surface. A single thin line of violet light travels slowly across its brushed surface like an inspection beam, catching fine texture and a few drifting dust particles. Shallow depth of field, a soft violet glow far behind, restrained, cinematic, steady camera. Avoid: no people, no hands, no faces, no screens, no interface, no text, no logos."
+    }
+  ],
+  "hook_media": [
+    {
+      "aspect": "16x9",
+      "file": "assets/generated/broll-01/clip.mp4",
+      "scene": "s01-hook",
+      "sha256": "b692585003dea0588c0cae9a74127bf37fc40757b7c33f1b8375aa4b58f73b74",
+      "source": "broll-01"
+    },
+    {
+      "aspect": "1x1",
+      "file": "assets/generated/broll-01/clip.mp4",
+      "scene": "c01-hook",
+      "sha256": "b692585003dea0588c0cae9a74127bf37fc40757b7c33f1b8375aa4b58f73b74",
+      "source": "broll-01"
+    },
+    {
+      "aspect": "9x16",
+      "file": "assets/generated/broll-01/clip.mp4",
+      "scene": "c01-hook",
+      "sha256": "b692585003dea0588c0cae9a74127bf37fc40757b7c33f1b8375aa4b58f73b74",
+      "source": "broll-01"
+    }
+  ],
+  "inputs": [
+    {
+      "asset_id": "ast_7501ab0efcc7ac80ed0b",
+      "role": "b-roll",
+      "sha256": "b692585003dea0588c0cae9a74127bf37fc40757b7c33f1b8375aa4b58f73b74"
+    },
+    {
+      "bytes": 3457,
+      "path": "../../../05-brand/brand.json",
+      "role": "brand-tokens",
+      "sha256": "a5ba46e29020aaa18b80cddde499ed92b5ddfd39579dc28b15110f5b8707b06a"
+    },
+    {
+      "bytes": 32006,
+      "path": "../../../06-templates/video/product-v1/template.py",
+      "role": "template",
+      "sha256": "1d6a92f8d6655c71a90c71a443ef30895a5a9525b13f5e555931a6a1e9ec1962"
+    },
+    {
+      "bytes": 8098,
+      "path": "capture/receipts.json",
+      "role": "capture-receipts",
+      "sha256": "53abc35234b74b4db38688a02c8cde07f0134e8e8440d1ab94a0384078364567"
+    }
+  ],
+  "internal_rehearsal": true,
+  "judge": null,
+  "models": [
+    "claude-opus-5-5",
+    "jev-1.14.0"
+  ],
+  "outputs": [
+    {
+      "bytes": 73361421,
+      "path": "film-16x9.mp4",
+      "role": "film-16x9",
+      "sha256": "9726fbcb319c3cd7111dc5a87d09030d138d368311d2b730e28011af32de93c4"
+    },
+    {
+      "bytes": 792613,
+      "path": "proxy-16x9.mp4",
+      "role": "proxy-16x9",
+      "sha256": "e032d980c9ac583db9cb59cc8beadae25b952fbe68d4ef0fba5a85cd38404f66"
+    },
+    {
+      "bytes": 27944899,
+      "path": "vertical-9x16.mp4",
+      "role": "film-9x16",
+      "sha256": "a834be32e0c06e2e12aac975c9351bdfae5e63901df78b8b4890051ef898ce60"
+    },
+    {
+      "bytes": 404013,
+      "path": "proxy-9x16.mp4",
+      "role": "proxy-9x16",
+      "sha256": "8c7a9ebeca2f3eda508228bf39a6df335a65fafccc1531512b015198b1ed9dee"
+    },
+    {
+      "bytes": 27805321,
+      "path": "film-1x1.mp4",
+      "role": "film-1x1",
+      "sha256": "f00b6575d99bfd1ca5aefafd78f4073325b22ea1be41b72a6ab7d4650e441688"
+    },
+    {
+      "bytes": 395391,
+      "path": "proxy-1x1.mp4",
+      "role": "proxy-1x1",
+      "sha256": "d2316457b69a7c2b5e4e2d303d84f46a34273c1e3175ed095340a5ef4062bc1d"
+    },
+    {
+      "bytes": 15569,
+      "path": "scenes.json",
+      "role": "support",
+      "sha256": "258bd18e1507075add7e6ed5ccc71fb05cc15d4085d340617d77c9a1cd55a443"
+    },
+    {
+      "bytes": 10318,
+      "path": "fidelity.md",
+      "role": "support",
+      "sha256": "aa247dae8a4f0057ff449d2f4c146870beef8d2537d3c73bddd81b0126fc156a"
+    },
+    {
+      "bytes": 7158,
+      "path": "claims.md",
+      "role": "support",
+      "sha256": "e7a450decf37e2b69e5042715b54ad2f235fcf639484c9dc1413d2ce684215a3"
+    },
+    {
+      "bytes": 1331,
+      "path": "rights.json",
+      "role": "support",
+      "sha256": "0aa658e4d3354eb9fa5faea508dbff6bc01f4d7062c294a3838f74ffc3d979ca"
+    },
+    {
+      "bytes": 2596,
+      "path": "HUMAN-needed.json",
+      "role": "support",
+      "sha256": "3b5379066482c29c856a6225904280be2df2745705f39c52ac97aff4614cde51"
+    },
+    {
+      "bytes": 44260,
+      "path": "jev.json",
+      "role": "support",
+      "sha256": "00541f976a1690388cc75cec0d44812287448f0655052349b39fb80dd0630b51"
+    }
+  ],
+  "pipeline": "product",
+  "prompt_versions": {
+    "product-filmmaker": "product-filmmaker-v1.0.0",
+    "scenes": "v1",
+    "template": "product-v1"
+  },
+  "qc": {
+    "check": "engine product check",
+    "note": "run it; it re-measures the shipped files"
+  },
+  "rights": {
+    "ai_disclosure": "b-roll: one AI-generated clip (Seedance 2.0 via Higgsfield, abstract, no person, no UI). Copy and layout written by Claude; the music is code-generated. The product screens are recreations of real captures, labelled simplified on screen.",
+    "inputs": [
+      "05-brand/brand.json",
+      "05-brand/fonts (Cormorant Garamond, Inter, Roboto Mono; OFL 1.1)",
+      "06-templates/video/product-v1/template.py",
+      "07-outputs/acceptance-01/product/capture (screen captures of the zs-business owner dashboard build 26a948cc7097)",
+      "assets/audio/product-bed-*.m4a (original, code-synthesised in 03-pipelines/product/music.py)",
+      "assets/generated/broll-01/clip.mp4 (ast_7501ab0efcc7ac80ed0b, Higgsfield job 25e3ae18-61c0-485d-85e1-00c825b1b83d)"
+    ],
+    "internal_rehearsal": true,
+    "job_ids": [
+      "25e3ae18-61c0-485d-85e1-00c825b1b83d"
+    ],
+    "licence": "Own work; fonts SIL OFL 1.1; b-roll under the Higgsfield account terms (a person confirms commercial use before any public post); music is original code",
+    "scope": "Internal acceptance example. A person approves claims.md and the film before any public post (BRIEF rule 6). Not for posting.",
+    "source": "Own layout built from screen captures of the pilot build (invented business), one generated b-roll clip, and an original synthesised music bed"
+  },
+  "run_id": "product-20261119T165614Z-69b1ee",
+  "schema_version": 1,
+  "tools": {
+    "capture": "agent-browser + hyperframes capture",
+    "encode": "cbr9000k-x264-slow-high-gop30-nalhrd-v1",
+    "renderer": "hyperframes@0.9.70",
+    "versions": {
+      "ffmpeg": "ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg deve",
+      "hyperframes": "hyperframes@0.9.70",
+      "tesseract": "tesseract 5.5.4"
+    }
+  },
+  "version": "v1"
+}

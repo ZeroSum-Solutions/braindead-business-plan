@@ -1,0 +1,146 @@
+{
+  "beat": "second-reader-45",
+  "items": [
+    {
+      "alt": "Near-black slide. Top left, a small grey label reads Build log; top right, 01/06 in violet. A large pale serif headline reads: A second AI found 45 problems in our work, with the 45 in violet italic. Along the bottom, a grid of 45 empty outlined cells, nine across and five down, over a soft violet glow.",
+      "file": "slide-01.png",
+      "height": 1350,
+      "index": 1,
+      "kind": "slide",
+      "png_sha256": "9d5831a9d4bd2b66b467fc2366eec361faf3c6de0bc72544808155e633ccc3b0",
+      "reading_order": [
+        "A second AI found 45 problems in our work.",
+        "BUILD LOG",
+        "01/06"
+      ],
+      "width": 1080
+    },
+    {
+      "alt": "Near-black slide, label 02/06. Headline in pale serif: Three builds. One tough reader, with the word tough in violet italic. Below it, three rows separated by thin lines. Each row has a white label on the left and a violet italic number on the right: Data and manifests 14, The approval gate 17, Motion blocks and brand 14.",
+      "file": "slide-02.png",
+      "height": 1350,
+      "index": 2,
+      "kind": "slide",
+      "png_sha256": "6a290460695f45ae8d74d267ff1a49395d5f61dec73f5a002f10f678d5e97b2e",
+      "reading_order": [
+        "Three builds. One tough reader.",
+        "Data and manifests",
+        "14",
+        "The approval gate",
+        "17",
+        "Motion blocks and brand",
+        "14",
+        "BUILD LOG",
+        "02/06"
+      ],
+      "width": 1080
+    },
+    {
+      "alt": "Near-black slide, label 03/06. Two stacked statements separated by a thin line. Each has a huge violet italic number on the left and white bold text on the right: 20 could break it, and 25 would bite later. A grey line at the bottom reads: Sorted by how much they hurt.",
+      "file": "slide-03.png",
+      "height": 1350,
+      "index": 3,
+      "kind": "slide",
+      "png_sha256": "407679ffebc9af9769cfd849f4e2909f443fe02dc515ecfdd3bd7aecb9fb2f25",
+      "reading_order": [
+        "20",
+        "could break it",
+        "25",
+        "would bite later",
+        "Sorted by how much they hurt.",
+        "BUILD LOG",
+        "03/06"
+      ],
+      "width": 1080
+    },
+    {
+      "alt": "Near-black slide, label 04/06. A giant violet italic zero fills the left of the slide. Beside its base, pale serif text reads false alarms, with alarms in violet italic. Under a thin line, grey text reads: Each finding was read against the code first. All 45 were real.",
+      "file": "slide-04.png",
+      "height": 1350,
+      "index": 4,
+      "kind": "slide",
+      "png_sha256": "bcf58a6bc086b03c4485f3ccbb5d69038ac01c0130c4bd3f73fee236322433c6",
+      "reading_order": [
+        "0",
+        "false alarms",
+        "Each finding was read against the code first. All 45 were real.",
+        "BUILD LOG",
+        "04/06"
+      ],
+      "width": 1080
+    },
+    {
+      "alt": "Near-black slide, label 05/06. Pale serif headline: 44 fixed. One needs a phone, with 44 in violet italic. Below, a grid of 45 cells in nine columns and five rows. 44 are filled solid violet; the last one, bottom right, is only an outline with a glow. Under the grid, grey text reads: It needs a real phone screenshot. We cannot fake that one.",
+      "file": "slide-05.png",
+      "height": 1350,
+      "index": 5,
+      "kind": "slide",
+      "png_sha256": "4f59a17772c2931bb0b655365e40f6bf054d6a89b358121885434a85ddcce7cb",
+      "reading_order": [
+        "44 fixed. One needs a phone.",
+        "It needs a real phone screenshot. We cannot fake that one.",
+        "BUILD LOG",
+        "05/06"
+      ],
+      "width": 1080
+    },
+    {
+      "alt": "Near-black slide, label 06/06. A very large pale serif question fills the slide: What would you ask a second AI to check in your work? The word your is violet italic. A small solid violet dot sits at the bottom left, over a soft violet glow.",
+      "file": "slide-06.png",
+      "height": 1350,
+      "index": 6,
+      "kind": "slide",
+      "png_sha256": "d5a7633ce1fc4e8f1896c07805cc1ba82f75659e1d3d56bc9c645e3b41f439a4",
+      "reading_order": [
+        "What would you ask a second AI to check in your work?",
+        "BUILD LOG",
+        "06/06"
+      ],
+      "width": 1080
+    },
+    {
+      "alt": "Near-black vertical cover with a faint violet glow at the lower right. At the top left, a small grey monospace label in capitals reads SECOND AI REVIEW, with a thin line under it. Below, a huge violet italic serif 45 on its own line, and under it two lines of large pale serif text: problems, then found. Near the bottom, a thin line, and under it a small violet monospace label in capitals reads BUILD LOG.",
+      "file": "cover-01.png",
+      "height": 1920,
+      "index": 1,
+      "kind": "cover",
+      "png_sha256": "417e04d853d705b957b0520e23efe5163b32f6f203de699122704470700973d0",
+      "reading_order": [
+        "SECOND AI REVIEW",
+        "45 problems found",
+        "BUILD LOG"
+      ],
+      "width": 1080
+    },
+    {
+      "alt": "Near-black vertical cover with a faint violet glow at the lower right. At the top left, a small grey monospace label in capitals reads SECOND AI REVIEW, with a thin line under it. Below, a huge violet italic serif 20 on its own line, and under it two lines of large pale serif text: could, then break it. Near the bottom, a thin line, and under it a small violet monospace label in capitals reads BUILD LOG.",
+      "file": "cover-02.png",
+      "height": 1920,
+      "index": 2,
+      "kind": "cover",
+      "png_sha256": "99155337ce3d2fd848a2dd1200d464ff1758381324a4f729515fe092393e014c",
+      "reading_order": [
+        "SECOND AI REVIEW",
+        "20 could break it",
+        "BUILD LOG"
+      ],
+      "width": 1080
+    },
+    {
+      "alt": "Near-black vertical cover with a faint violet glow. At the top left, a small grey monospace label in capitals reads SECOND AI REVIEW, with a thin line under it. Three lines of very large pale serif text read: One fix, needs a, phone, with the word phone in violet italic. At the lower right, the plain outline of a smartphone drawn in glowing violet, with a small round button at its base. Near the bottom, a thin line, and under it a small violet monospace label in capitals reads BUILD LOG.",
+      "file": "cover-03.png",
+      "height": 1920,
+      "index": 3,
+      "kind": "cover",
+      "png_sha256": "4392b29077a114e69ef3d5c9a7cc48cb9cd0bf1d2244e06ccd2253f3e9d7a929",
+      "reading_order": [
+        "SECOND AI REVIEW",
+        "One fix needs a phone",
+        "BUILD LOG"
+      ],
+      "width": 1080
+    }
+  ],
+  "note": "reading_order is the DOM order of the real text in each source file. alt describes the picture.",
+  "schema": "stills-alt-v1"
+}

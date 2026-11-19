@@ -1,0 +1,71 @@
+{
+  "actor": "engine verify (verify-20261119T204242Z-ad9d)",
+  "artefacts": [],
+  "blocker": "no BLOCK finding is open or partial in findings.jsonl (read here): open BLOCKs ['P05-B4', 'P11R-B1', 'P11R-B2', 'P11R-B3', 'P13-D2-3', 'P13-D3-3', 'P13-D6-5', 'P13-D7-3', 'P13-D7-6', 'P13-D8-7', 'P13-E2-10', 'P13-E4-29', 'P13-F1-stills-gates', 'P13-F1-panel', 'P13-G1-tick-person', 'P13-G1-aeo-tests', 'P13-HG1-3', 'P13-HGb-6.6', 'P13-HGb-8.1', 'P13-HGb-9.3', 'P13-I3-score-and-coverage', 'P13-I4-evidence-staleness', 'P13-J1-7', 'P13-K1-1', 'P13-K1-13', 'P13-CL-3', 'P13-CL-4', 'P13-CG-3', 'P13-daylib-qc', 'P13-find-source-binding']; fixed 339, false 28, tracked 4; every rubric row's check file (HG9 and I4 included) has a valid Sol review record (bytes, transcript, token in the model's own output), no clean record hides a BLOCK, and so has the verifier core: 46 rubric rows, 46 check files; without a valid record 17 ['D2: BLOCK findings against this file are still open: [', 'D3: BLOCK findings against this file are still open: [']; clean with a BLOCK []; core: BLOCK findings against this file are still open: ['P13-CL-3'",
+  "check_file": "08-audit/checks/HG9.py",
+  "checked_at": "2026-11-19T20:51:12Z",
+  "code_gate": {
+    "check_sha256": "9d637d6c8b864e47d6798456b9a2ff7848cdaaf65703b4a9bd60b46a3086b3fd",
+    "core_ok": false,
+    "core_reason": "BLOCK findings against this file are still open: ['P13-CL-3', 'P13-CL-4', 'P13-CG-3', 'P13-daylib-qc']",
+    "ok": false,
+    "reason": "BLOCK findings against this file are still open: ['P13-HGb-9.3']"
+  },
+  "command": "bin/engine verify HG9",
+  "commands": [],
+  "id": "HG9",
+  "inputs": {
+    "01-plan/RUBRIC.md": "6e9f46e354df1ae42e3dabe72d504a24f30df377f3147e1a5825df44a72d0459",
+    "08-audit/findings.jsonl": "55b49832f7e2ea5e8e984e707638ac68f36708884db5aa727d6446a264bb4f7d"
+  },
+  "inputs_sha256": "a621c2452c11e9f09ae6b49e66e464a7bca7de341c6b786600b275d262abff47",
+  "judge": "CMD plus HUMAN",
+  "kind": "gate",
+  "observed": "ok 08-audit/findings.jsonl equals what the review files compile to now (nothing edited by hand, nothing stale), and every line parses (598 lines, 598 parse, 598 rows read, 598 compiled); ok every finding row has a known severity (BLOCK, WARN, NIT) and a known status, spelled exactly (unknown []); ok P01 to P12 each have a Sol review that is a complete session: model gpt-6.1-sol, read-only sandbox, exit 0, a final answer, and the transcript hashes as recorded (12 reviews (P01, P02, P03...); incomplete []); FAIL no BLOCK finding is open or partial in findings.jsonl (read here) (open BLOCKs ['P05-B4', 'P11R-B1', 'P11R-B2', 'P11R-B3', 'P13-D2-3', 'P13-D3-3', 'P13-D6-5', 'P13-D7-3', 'P13-D7-6', 'P13-D8-7', 'P13-E2-10', 'P13-E4-29', 'P13-F1-stills-gates', 'P13-F1-panel', 'P13-G1-tick-person', 'P13-G1-aeo-tests', 'P13-HG1-3', 'P13-HGb-6.6', 'P13-HGb-8.1', 'P13-HGb-9.3', 'P13-I3-score-and-coverage', 'P13-I4-evidence-staleness', 'P13-J1-7', 'P13-K1-1', 'P13-K1-13', 'P13-CL-3', 'P13-CL-4', 'P13-CG-3', 'P13-daylib-qc', 'P13-find-source-binding']; fixed 339, false 28, tracked 4); ok every tracked BLOCK names rubric rows that exist in RUBRIC.md (it stays visible; the named row scores 0 until it is done) (tracked ['P03-B5', 'P03-B6', 'P04-B3', 'P04-B7']; bad []); FAIL every rubric row's check file (HG9 and I4 included) has a valid Sol review record (bytes, transcript, token in the model's own output), no clean record hides a BLOCK, and so has the verifier core (46 rubric rows, 46 check files; without a valid record 17 ['D2: BLOCK findings against this file are still open: [', 'D3: BLOCK findings against this file are still open: [']; clean with a BLOCK []; core: BLOCK findings against this file are still open: ['P13-CL-3'); ok planted: one open and one fixed BLOCK are told apart by this check's summary (['X-B1'])",
+  "parts": [
+    {
+      "detail": "598 lines, 598 parse, 598 rows read, 598 compiled",
+      "name": "08-audit/findings.jsonl equals what the review files compile to now (nothing edited by hand, nothing stale), and every line parses",
+      "ok": true
+    },
+    {
+      "detail": "unknown []",
+      "name": "every finding row has a known severity (BLOCK, WARN, NIT) and a known status, spelled exactly",
+      "ok": true
+    },
+    {
+      "detail": "12 reviews (P01, P02, P03...); incomplete []",
+      "name": "P01 to P12 each have a Sol review that is a complete session: model gpt-6.1-sol, read-only sandbox, exit 0, a final answer, and the transcript hashes as recorded",
+      "ok": true
+    },
+    {
+      "detail": "open BLOCKs ['P05-B4', 'P11R-B1', 'P11R-B2', 'P11R-B3', 'P13-D2-3', 'P13-D3-3', 'P13-D6-5', 'P13-D7-3', 'P13-D7-6', 'P13-D8-7', 'P13-E2-10', 'P13-E4-29', 'P13-F1-stills-gates', 'P13-F1-panel', 'P13-G1-tick-person', 'P13-G1-aeo-tests', 'P13-HG1-3', 'P13-HGb-6.6', 'P13-HGb-8.1', 'P13-HGb-9.3', 'P13-I3-score-and-coverage', 'P13-I4-evidence-staleness', 'P13-J1-7', 'P13-K1-1', 'P13-K1-13', 'P13-CL-3', 'P13-CL-4', 'P13-CG-3', 'P13-daylib-qc', 'P13-find-source-binding']; fixed 339, false 28, tracked 4",
+      "name": "no BLOCK finding is open or partial in findings.jsonl (read here)",
+      "ok": false
+    },
+    {
+      "detail": "tracked ['P03-B5', 'P03-B6', 'P04-B3', 'P04-B7']; bad []",
+      "name": "every tracked BLOCK names rubric rows that exist in RUBRIC.md (it stays visible; the named row scores 0 until it is done)",
+      "ok": true
+    },
+    {
+      "detail": "46 rubric rows, 46 check files; without a valid record 17 ['D2: BLOCK findings against this file are still open: [', 'D3: BLOCK findings against this file are still open: [']; clean with a BLOCK []; core: BLOCK findings against this file are still open: ['P13-CL-3'",
+      "name": "every rubric row's check file (HG9 and I4 included) has a valid Sol review record (bytes, transcript, token in the model's own output), no clean record hides a BLOCK, and so has the verifier core",
+      "ok": false
+    },
+    {
+      "detail": "['X-B1']",
+      "name": "planted: one open and one fixed BLOCK are told apart by this check's summary",
+      "ok": true
+    }
+  ],
+  "passed": false,
+  "points": 0,
+  "proof": "`A/checks/HG9.json`",
+  "requirement": "Every engine and gate change merged for this build has a Sol review record. No open BLOCK finding in `08-audit/findings.jsonl`.",
+  "run_id": "verify-20261119T204242Z-ad9d",
+  "seconds": 0.2,
+  "status": "fail",
+  "weight": 0,
+  "would_pass_without_code_gate": false
+}

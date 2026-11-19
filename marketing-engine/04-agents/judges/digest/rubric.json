@@ -1,0 +1,20 @@
+{
+ "type": "digest",
+ "modality": "text",
+ "unit": "The opening of a weekly newsletter that tells a busy reader what happened and why it matters, with several items.",
+ "calibration_brief": "Each item is a weekly digest that a busy person reads on a phone to decide what to do this week. Score each as a digest worth reading every week: is it clear, true, scannable and in a recognisable voice?",
+ "dimensions": {
+  "opening_clarity": "The title and the first lines say what this issue is and why it matters this week. Cite the opening. A generic intro caps this at 2.",
+  "truthful_proof": "Every item points at something specific and checkable (a source, a figure, a name) and says why it matters. Cite one. Items with no source cap this at 2.",
+  "visual_continuity": "Items are ordered on purpose and the issue holds a thread; related items sit together. Cite the ordering logic.",
+  "phone_readability": "Each item can be read in a few seconds on a phone: short, bold lead, no wall of text. Cite an item that scans well or badly.",
+  "pacing_structure": "Strongest item first, a clear rhythm of lead then detail then so-what, no padding. Cite the rhythm.",
+  "voice": "An editor with a point of view who tells the reader what matters, not a neutral list of headlines. Cite a line that shows judgment."
+ },
+ "last_third": "the final items: does the issue end on something worth keeping, or run out of steam?",
+ "defects": [
+  "a generic 'this week in tech' intro: caps opening_clarity at 2",
+  "items with no source or no 'so what': caps truthful_proof at 2",
+  "neutral list of headlines with no judgment: caps voice at 2"
+ ]
+}

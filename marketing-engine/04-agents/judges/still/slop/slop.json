@@ -1,0 +1,21 @@
+{
+ "type": "still",
+ "brief_topic": "A phone-sized first screen for a company page.",
+ "controls": [
+  {
+   "id": "still-slop-1-gradient-hero",
+   "recipe": "gradient-hero: a purple gradient hero with a generic promise, emoji decoration and a vague trust line; rendered from HTML at phone size",
+   "file": "slop-1.png"
+  },
+  {
+   "id": "still-slop-2-dense-low-contrast",
+   "recipe": "dense-low-contrast: dense small light-grey serif text on a light background, no hierarchy, filler copy; rendered from HTML at phone size",
+   "file": "slop-2.png"
+  },
+  {
+   "id": "still-slop-3-default-template",
+   "recipe": "default-template: a placeholder logo, headline and image box, bullet list and default blue button; rendered from HTML at phone size",
+   "file": "slop-3.png"
+  }
+ ]
+}

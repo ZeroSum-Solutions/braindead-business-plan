@@ -1,0 +1,75 @@
+{
+  "gates": [
+    {
+      "gate": "files (9 PNGs, sizes, hashes)",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "gate": "beat is clean (copy gate and layout variables)",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "gate": "words (<= 30 per slide)",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "gate": "text size (>= 40 px)",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "gate": "slide 1 headline (<= 9 words)",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "gate": "last slide is a question",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "gate": "cover title (block and every run) inside the centre zone",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "gate": "text inside the canvas, no overflow, no generated text",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "gate": "contrast (>= 4.5:1, CSS opacity and measured on the PNG)",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "gate": "fonts loaded",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "gate": "copy gate HG7 (price, name, banned phrases)",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "gate": "numbers bound to a fact and its label (slides, covers, alt text)",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "gate": "OCR of the PNG agrees with the DOM text (headline found, no extra number, HG7)",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "gate": "alt text and reading order",
+      "ok": true,
+      "problems": []
+    }
+  ],
+  "ok": true
+}

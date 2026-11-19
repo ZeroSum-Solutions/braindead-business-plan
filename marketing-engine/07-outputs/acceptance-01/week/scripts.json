@@ -1,0 +1,435 @@
+{
+  "all_lint_ok": true,
+  "days": [
+    {
+      "critique": {
+        "accepted": 10,
+        "carbon_findings": 7,
+        "rejected": 4,
+        "sol_findings": 7
+      },
+      "day": 1,
+      "event_id": "evt_73cc1d1c898db01a450e",
+      "file": "day-01.md",
+      "format": "short",
+      "hook": "A daily record, not a launch.",
+      "lint_ok": true,
+      "pillar": "story",
+      "script_id": "scr_9c6f14f633aac2f9d831",
+      "sha256": "95f16a3ef15591e6ee259330f673f2f1c0b6016c4ba58e52902fd0b7b0e7dc57",
+      "stats": {
+        "day": 1,
+        "ending_known": false,
+        "ending_type": "question",
+        "evidence": {
+          "links": 1,
+          "notes": 0
+        },
+        "format": "short",
+        "hook_seconds": 2.0,
+        "hook_words": 6,
+        "pillar": "story",
+        "words": {
+          "body": 57,
+          "max_total": 68,
+          "min_total": 62
+        }
+      },
+      "title": "Day 1 of 58 Starts Now",
+      "version": 2
+    },
+    {
+      "critique": {
+        "accepted": 3,
+        "carbon_findings": 5,
+        "rejected": 10,
+        "sol_findings": 8
+      },
+      "day": 2,
+      "event_id": "evt_2cad4b1532ae2a7c4ca6",
+      "file": "day-02.md",
+      "format": "short",
+      "hook": "A second AI found 14 problems.",
+      "lint_ok": true,
+      "pillar": "build",
+      "script_id": "scr_2a8f77225b1df739c0d1",
+      "sha256": "895765bc90fa5bd9b1cbe0b127c16997a2bb80d3b1ae210d5a3d7494015cf932",
+      "stats": {
+        "day": 2,
+        "ending_known": true,
+        "ending_type": "stakes",
+        "evidence": {
+          "links": 0,
+          "notes": 1
+        },
+        "format": "short",
+        "hook_seconds": 2.0,
+        "hook_words": 6,
+        "pillar": "build",
+        "words": {
+          "body": 57,
+          "max_total": 70,
+          "min_total": 70
+        }
+      },
+      "title": "A Second AI Found 14 Problems",
+      "version": 2
+    },
+    {
+      "critique": {
+        "accepted": 0,
+        "carbon_findings": 10,
+        "rejected": 20,
+        "sol_findings": 10
+      },
+      "day": 3,
+      "event_id": "evt_8ec1d87f2667228d0b21",
+      "file": "day-03.md",
+      "format": "short",
+      "hook": "Our test app became the product.",
+      "lint_ok": true,
+      "pillar": "decisions",
+      "script_id": "scr_cd17f4c0480a2242d088",
+      "sha256": "cca14fc671f55fc20b484148547d668b527b0d910898a0ed465771ee2867d340",
+      "stats": {
+        "day": 3,
+        "ending_known": true,
+        "ending_type": "stakes",
+        "evidence": {
+          "links": 1,
+          "notes": 0
+        },
+        "format": "short",
+        "hook_seconds": 2.0,
+        "hook_words": 6,
+        "pillar": "decisions",
+        "words": {
+          "body": 83,
+          "max_total": 96,
+          "min_total": 96
+        }
+      },
+      "title": "We Reversed Our Canvas Decision",
+      "version": 2
+    },
+    {
+      "critique": {
+        "accepted": 6,
+        "carbon_findings": 7,
+        "rejected": 7,
+        "sol_findings": 6
+      },
+      "day": 4,
+      "event_id": "evt_a5f57b0c98ca24f876c8",
+      "file": "day-04.md",
+      "format": "moment",
+      "hook": "No studio, just three builders.",
+      "lint_ok": true,
+      "pillar": "human",
+      "script_id": "scr_dc075cf067d48c493053",
+      "sha256": "797527a66d0ab5410d04b426c9e28ff84377ba2b5bf276ffcdb383b1c1416c14",
+      "stats": {
+        "day": 4,
+        "ending_known": true,
+        "ending_type": "question",
+        "evidence": {
+          "links": 1,
+          "notes": 0
+        },
+        "format": "moment",
+        "hook_seconds": 1.67,
+        "hook_words": 5,
+        "pillar": "human",
+        "words": {
+          "body": 26,
+          "max_total": 33,
+          "min_total": 33
+        }
+      },
+      "title": "No Studio, Just Builders",
+      "version": 2
+    },
+    {
+      "critique": {
+        "accepted": 6,
+        "carbon_findings": 7,
+        "rejected": 4,
+        "sol_findings": 3
+      },
+      "day": 5,
+      "event_id": "evt_53c54a3a3f88714dc1c1",
+      "file": "day-05.md",
+      "format": "short",
+      "hook": "What do 59 outliers share?",
+      "lint_ok": true,
+      "pillar": "build",
+      "script_id": "scr_a349e98933013bc253a2",
+      "sha256": "3646c863f385dee1d01df63ad69d9e000ad273da2956f85c49f2e657ba244450",
+      "stats": {
+        "day": 5,
+        "ending_known": true,
+        "ending_type": "question",
+        "evidence": {
+          "links": 0,
+          "notes": 1
+        },
+        "format": "short",
+        "hook_seconds": 1.67,
+        "hook_words": 5,
+        "pillar": "build",
+        "words": {
+          "body": 70,
+          "max_total": 85,
+          "min_total": 85
+        }
+      },
+      "title": "59 Outliers, Zero Copying",
+      "version": 2
+    },
+    {
+      "critique": {
+        "accepted": 7,
+        "carbon_findings": 8,
+        "rejected": 7,
+        "sol_findings": 6
+      },
+      "day": 6,
+      "event_id": "evt_265aa43562923246f2a7",
+      "file": "day-06.md",
+      "format": "short",
+      "hook": "Our refund has one catch.",
+      "lint_ok": true,
+      "pillar": "decisions",
+      "script_id": "scr_a8a6a41585ba61e0b792",
+      "sha256": "84bb80856b8ac674fb5ceef22ee5c6abc45282ab6ac2a709cf1844b870ea8762",
+      "stats": {
+        "day": 6,
+        "ending_known": true,
+        "ending_type": "question",
+        "evidence": {
+          "links": 1,
+          "notes": 0
+        },
+        "format": "short",
+        "hook_seconds": 1.67,
+        "hook_words": 5,
+        "pillar": "decisions",
+        "words": {
+          "body": 68,
+          "max_total": 81,
+          "min_total": 81
+        }
+      },
+      "title": "No Free Trial, Here's Why",
+      "version": 2
+    },
+    {
+      "critique": {
+        "accepted": 12,
+        "carbon_findings": 9,
+        "rejected": 7,
+        "sol_findings": 10
+      },
+      "day": 7,
+      "event_id": "evt_4f6f9ff1e60372842f82",
+      "file": "day-07.md",
+      "format": "short",
+      "hook": "Soft launch first, public later.",
+      "lint_ok": true,
+      "pillar": "story",
+      "script_id": "scr_2954655c1b365374bb13",
+      "sha256": "0a12ccb40a42e3f2dd4b4e2b20d4098f79a55f698ed43822662fc3d8e0988ccd",
+      "stats": {
+        "day": 7,
+        "ending_known": false,
+        "ending_type": "stakes",
+        "evidence": {
+          "links": 1,
+          "notes": 0
+        },
+        "format": "short",
+        "hook_seconds": 1.67,
+        "hook_words": 5,
+        "pillar": "story",
+        "words": {
+          "body": 90,
+          "max_total": 115,
+          "min_total": 113
+        }
+      },
+      "title": "Three Stages to Jan 27",
+      "version": 2
+    },
+    {
+      "critique": {
+        "accepted": 2,
+        "carbon_findings": 7,
+        "rejected": 11,
+        "sol_findings": 6
+      },
+      "day": 8,
+      "event_id": "evt_080adf69b3f62bb79744",
+      "file": "day-08.md",
+      "format": "recap",
+      "hook": "How do three people stay aligned?",
+      "lint_ok": true,
+      "pillar": "human",
+      "script_id": "scr_2598d0d735d4cc380b66",
+      "sha256": "de20288d23585e63f2d2751b3d872a5005a896536bdd46f05aa37c8268f3abed",
+      "stats": {
+        "day": 8,
+        "ending_known": false,
+        "ending_type": "question",
+        "evidence": {
+          "links": 1,
+          "notes": 0
+        },
+        "format": "recap",
+        "hook_seconds": 2.0,
+        "hook_words": 6,
+        "pillar": "human",
+        "words": {
+          "body": 169,
+          "max_total": 194,
+          "min_total": 191
+        }
+      },
+      "title": "Week One Recap: Our Rhythm",
+      "version": 2
+    }
+  ],
+  "first_day": 1,
+  "hooks": {
+    "1": {
+      "final": {
+        "chosen_by": "grok",
+        "jev_rank": 5,
+        "text": "A daily record, not a launch.",
+        "type": "contrarian"
+      },
+      "generated": 50,
+      "generator": {
+        "lane": "sonnet",
+        "model": "claude-sonnet-5-5",
+        "why": "DeepSeek not used: DeepSeek needs a person's SPEND approval of $0.4 for script:hook-variants:2026-W48 (this spend is above the no-approval limit; approved_ref is required; this re"
+      },
+      "kept_by_filter": 47,
+      "passed_gates": 11
+    },
+    "2": {
+      "final": {
+        "chosen_by": "grok",
+        "jev_rank": 1,
+        "text": "A second AI found 14 problems.",
+        "type": "reveal"
+      },
+      "generated": 50,
+      "generator": {
+        "lane": "sonnet",
+        "model": "claude-sonnet-5-5",
+        "why": "DeepSeek not used: DeepSeek needs a person's SPEND approval of $0.4 for script:hook-variants:2026-W48 (this spend is above the no-approval limit; approved_ref is required; this re"
+      },
+      "kept_by_filter": 50,
+      "passed_gates": 1
+    },
+    "3": {
+      "final": {
+        "chosen_by": "grok",
+        "jev_rank": 1,
+        "text": "Our test app became the product.",
+        "type": "reveal"
+      },
+      "generated": 50,
+      "generator": {
+        "lane": "sonnet",
+        "model": "claude-sonnet-5-5",
+        "why": "DeepSeek not used: DeepSeek needs a person's SPEND approval of $0.4 for script:hook-variants:2026-W48 (this spend is above the no-approval limit; approved_ref is required; this re"
+      },
+      "kept_by_filter": 42,
+      "passed_gates": 1
+    },
+    "4": {
+      "final": {
+        "chosen_by": "grok",
+        "jev_rank": 3,
+        "text": "No studio, just three builders.",
+        "type": "contrarian"
+      },
+      "generated": 50,
+      "generator": {
+        "lane": "sonnet",
+        "model": "claude-sonnet-5-5",
+        "why": "DeepSeek not used: DeepSeek needs a person's SPEND approval of $0.4 for script:hook-variants:2026-W48 (this spend is above the no-approval limit; approved_ref is required; this re"
+      },
+      "kept_by_filter": 48,
+      "passed_gates": 4
+    },
+    "5": {
+      "final": {
+        "chosen_by": "grok",
+        "jev_rank": 1,
+        "text": "What do 59 outliers share?",
+        "type": "question"
+      },
+      "generated": 50,
+      "generator": {
+        "lane": "sonnet",
+        "model": "claude-sonnet-5-5",
+        "why": "DeepSeek not used: DeepSeek needs a person's SPEND approval of $0.4 for script:hook-variants:2026-W48 (this spend is above the no-approval limit; approved_ref is required; this re"
+      },
+      "kept_by_filter": 50,
+      "passed_gates": 7
+    },
+    "6": {
+      "final": {
+        "chosen_by": "grok",
+        "jev_rank": 1,
+        "text": "Our refund has one catch.",
+        "type": "reveal"
+      },
+      "generated": 50,
+      "generator": {
+        "lane": "sonnet",
+        "model": "claude-sonnet-5-5",
+        "why": "DeepSeek not used: DeepSeek needs a person's SPEND approval of $0.4 for script:hook-variants:2026-W48 (this spend is above the no-approval limit; approved_ref is required; this re"
+      },
+      "kept_by_filter": 40,
+      "passed_gates": 14
+    },
+    "7": {
+      "final": {
+        "chosen_by": "grok",
+        "jev_rank": 1,
+        "text": "Soft launch first, public later.",
+        "type": "contrarian"
+      },
+      "generated": 50,
+      "generator": {
+        "lane": "sonnet",
+        "model": "claude-sonnet-5-5",
+        "why": "DeepSeek not used: DeepSeek needs a person's SPEND approval of $0.4 for script:hook-variants:2026-W48 (this spend is above the no-approval limit; approved_ref is required; this re"
+      },
+      "kept_by_filter": 42,
+      "passed_gates": 1
+    },
+    "8": {
+      "final": {
+        "chosen_by": "grok",
+        "jev_rank": 1,
+        "text": "How do three people stay aligned?",
+        "type": "question"
+      },
+      "generated": 50,
+      "generator": {
+        "lane": "sonnet",
+        "model": "claude-sonnet-5-5",
+        "why": "DeepSeek not used: DeepSeek needs a person's SPEND approval of $0.4 for script:hook-variants:2026-W48 (this spend is above the no-approval limit; approved_ref is required; this re"
+      },
+      "kept_by_filter": 48,
+      "passed_gates": 1
+    }
+  },
+  "last_day": 8,
+  "version": "script-v1.0.0",
+  "week": "2026-W48"
+}

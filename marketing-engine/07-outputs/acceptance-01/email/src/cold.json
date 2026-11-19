@@ -1,0 +1,28 @@
+{
+  "id": "cold-a-1",
+  "kind": "cold",
+  "segment": "cold-interior-design",
+  "step": 1,
+  "recipient_ref": "ref:fixture-cold-a",
+  "to": "studio-a@recipient.invalid",
+  "from_name": "Devin Wiggins",
+  "from_addr": "devin@cold-sender.invalid",
+  "subject": "Your studio's first conversation",
+  "date": "2026-11-19T09:00:00+00:00",
+  "body": [
+    "Hi Erica,",
+    "Your about page (https://www.evensendesign.com/about) says the studio takes time to understand the people who will experience a space before it discusses finishes or furnishings.",
+    "We build your site, portfolio and booking.",
+    "Can I send you a two-line description of how it would work for your studio?"
+  ],
+  "source": {
+    "url": "https://www.evensendesign.com/about",
+    "quote": "Before discussing finishes or furnishings, we take the time to understand the people who will experience the space"
+  },
+  "fixture": true,
+  "blocked_until": [
+    "ZAB-51",
+    "ZAB-40",
+    "ZAB-41"
+  ]
+}

@@ -1,0 +1,36 @@
+From: Devin Wiggins <devin@cold-sender.invalid>
+To: studio-a@recipient.invalid
+Reply-To: devin@cold-sender.invalid
+Subject: Your studio's first conversation
+Date: Thu, 19 Nov 2026 09:00:00 +0000
+Message-ID: <d87f22eba0b5865e9a15@zs-draft.invalid>
+MIME-Version: 1.0
+X-ZS-Draft-Id: cold-a-1
+X-ZS-Kind: cold
+X-ZS-Segment: cold-interior-design
+X-ZS-Step: 1
+X-ZS-Recipient-Ref: ref:fixture-cold-a
+X-ZS-Fixture: true
+X-ZS-Blocked-Until: ZAB-51, ZAB-40, ZAB-41
+X-ZS-Source-Url: http://localhost:8099/page
+X-ZS-Source-Quote: A single cookie can take up to an hour to decorate
+List-Unsubscribe:
+ <mailto:unsubscribe@cold-sender.invalid?subject=unsubscribe>,
+ <https://cold-sender.invalid/u/fixture-cold-a>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+X-ZS-Expect-Fail: E10
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Hi Erica,
+
+Your about page (https://www.evensendesign.com/about) says the studio takes time to understand the people who will experience a space before it discusses finishes or furnishings.
+
+We build your site, portfolio and booking.
+
+Can I send you a two-line description of how it would work for your studio?
+
+Devin Wiggins
+100 Example Street, Los Angeles, CA 90000
+
+If you would rather not hear from me again, reply "no" and I will stop.

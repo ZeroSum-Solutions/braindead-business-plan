@@ -1,0 +1,132 @@
+<!doctype html>
+<html data-composition-variables='[{"id":"cues","type":"string","label":"Word cues, JSON [{w,s,e}] in seconds","default":"[{\"w\":\"Three\",\"s\":0.0,\"e\":0.35},{\"w\":\"friends.\",\"s\":0.35,\"e\":0.95},{\"w\":\"One\",\"s\":1.2,\"e\":1.45},{\"w\":\"company.\",\"s\":1.45,\"e\":2.05},{\"w\":\"No\",\"s\":2.3,\"e\":2.5},{\"w\":\"name\",\"s\":2.5,\"e\":2.8},{\"w\":\"yet.\",\"s\":2.8,\"e\":3.4}]"}]'>
+<head><meta charset="UTF-8"><meta name="credit" content="zs-agent-business marketing-engine, motion block word-caption"></head>
+<body>
+<template>
+<style>
+/*brand:begin*/
+@font-face{font-family:"Lyondisplay App";font-style:normal;font-weight:300 700;src:url("assets/fonts/CormorantGaramond-normal.woff2") format("woff2");font-display:block}
+@font-face{font-family:"Lyondisplay App";font-style:italic;font-weight:300 700;src:url("assets/fonts/CormorantGaramond-italic.woff2") format("woff2");font-display:block}
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;src:url("assets/fonts/Inter.woff2") format("woff2");font-display:block}
+@font-face{font-family:"Roboto Mono";font-style:normal;font-weight:100 700;src:url("assets/fonts/RobotoMono.woff2") format("woff2");font-display:block}
+#root{--canvas:#050505;--card:#0f0f0f;--edge:#191919;--rule:#282828;--muted:#555555;--support:#9b9b9b;--heading:#fafafa;--white:#ffffff;--accent:#847dff;--accent-alt:#219ff8;--font-display:"Lyondisplay App",serif;--font-body:"Inter",system-ui,sans-serif;--font-mono:"Roboto Mono",ui-monospace,monospace;--mono-track:0.14em;--r-action:8px;--r-card:24px;--hook-size:148px;--hook-lh:0.98;--hook-track:-0.02em;--cap-size:64px;--cap-lh:1.12;--cap-weight:700;--display-weight:300;}
+/* Shared by every block. Generated into each block.html by `mb sync`; edit here, never in a block. */
+#root{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:var(--canvas);color:var(--heading);font-family:var(--font-body);-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+#root *{box-sizing:border-box;margin:0;padding:0}
+.stage{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.mono{font-family:var(--font-mono);font-weight:500;font-size:28px;letter-spacing:var(--mono-track);text-transform:uppercase;color:var(--support);line-height:1.3}
+.serif{font-family:var(--font-display);font-weight:300;letter-spacing:-0.01em}
+.serif i,.serif em{font-style:italic;font-weight:300}
+.hair{position:absolute;height:2px;background:var(--rule)}
+.hair.live{background:var(--accent)}
+.card{background:var(--card);border:1px solid var(--edge);border-radius:var(--r-card)}
+.seam{position:absolute;pointer-events:none;background:radial-gradient(60% 60% at 50% 50%,color-mix(in srgb,var(--accent) 55%,transparent) 0%,color-mix(in srgb,var(--accent-alt) 22%,transparent) 45%,transparent 75%);filter:blur(60px)}
+.accent{color:var(--accent)}
+.w{display:inline-block;will-change:transform,opacity}
+/*brand:end*/
+#root .band{position:absolute;left:120px;top:960px;width:660px;height:248px;display:flex;align-items:flex-end}
+#root .chunk{position:absolute;left:0;bottom:0;width:660px;font-family:var(--font-body);font-weight:var(--cap-weight);font-size:var(--cap-size);line-height:var(--cap-lh);color:var(--white);text-shadow:0 2px 18px rgba(0,0,0,.8)}
+#root .chunk .cw{display:inline-block;color:var(--white)}
+#root .scrim{position:absolute;left:0;top:860px;width:1080px;height:420px;background:linear-gradient(to bottom,color-mix(in srgb,var(--canvas) 0%,transparent),color-mix(in srgb,var(--canvas) 72%,transparent));}
+</style>
+<div id="root" data-composition-id="mb-word-caption" data-width="1080" data-height="1920" data-mb-duration="4.5">
+  <div id="stage" class="stage clip" data-start="0" data-duration="4.5" data-track-index="0">
+    <div class="scrim" id="scrim"></div>
+    <div class="band" id="band"></div>
+  </div>
+</div>
+<script>
+/*brand-js:begin*/
+const BRAND = {"brand_version":"0.1.0-prename","name_approved":false,"price_approved":false,"name":null,"product_name":null,"motion":{"ease_arrive":"expo.out","ease_arrive_alt":"power4.out","ease_move":"power2.inOut","ease_exit":"power3.in","ease_draw":"power3.out","enter_s":0.7,"move_s":0.6,"exit_s":0.35,"stagger_s":0.08,"start_scale":0.94,"enter_distance_px":36,"max_tween_s":1.4},"color":{"canvas":"#050505","card":"#0f0f0f","edge":"#191919","rule":"#282828","muted":"#555555","support":"#9b9b9b","heading":"#fafafa","white":"#ffffff","accent":"#847dff","accent_alt":"#219ff8"},"caption":{"size_px":64,"max_lines":2},"hook_max_words":7};
+/* Shared helpers. Generated into each block.html by `mb sync`. No Date.now, no Math.random, no timers. */
+const MB = (() => {
+  const B = BRAND;
+  const raw = (window.__hyperframes && window.__hyperframes.getVariables) ? window.__hyperframes.getVariables() : {};
+  return {
+    params(defaults){ return Object.assign({}, defaults, raw || {}); },
+    words(el, text, cls){
+      el.textContent = "";
+      const out = [];
+      String(text).trim().split(/\s+/).forEach((w, i, a) => {
+        const s = document.createElement("span");
+        s.className = "w" + (cls ? " " + cls : "");
+        s.textContent = w;
+        el.appendChild(s);
+        if (i < a.length - 1) el.appendChild(document.createTextNode(" "));
+        out.push(s);
+      });
+      return out;
+    },
+    /* arrival: long-tail ease-out, small rise, opacity from 0, never from scale 0 */
+    enter(tl, targets, at, o){
+      o = o || {};
+      tl.fromTo(targets,
+        { opacity: 0, y: o.y === undefined ? B.motion.enter_distance_px : o.y, scale: o.scale === undefined ? B.motion.start_scale : o.scale },
+        { opacity: 1, y: 0, scale: 1, duration: o.d || B.motion.enter_s, ease: o.ease || B.motion.ease_arrive, stagger: o.stagger === undefined ? 0 : o.stagger },
+        at);
+    },
+    /* focus pull: already on screen at frame 0 (thumbnail-safe), then resolves. Long-tail ease-out, no scale(0). */
+    focus(tl, targets, at, o){
+      o = o || {};
+      tl.fromTo(targets,
+        { opacity: o.from === undefined ? 0.4 : o.from, y: o.y === undefined ? B.motion.enter_distance_px : o.y, filter: "blur(" + (o.blur || 14) + "px)" },
+        { opacity: 1, y: 0, filter: "blur(0px)", duration: o.d || B.motion.enter_s, ease: o.ease || B.motion.ease_arrive, stagger: o.stagger || 0 },
+        at);
+    },
+    /* exit: shorter than the entrance, ease-in allowed only here */
+    exit(tl, targets, at, o){
+      o = o || {};
+      tl.to(targets, { opacity: 0, y: o.y === undefined ? -B.motion.enter_distance_px * 0.5 : o.y, duration: o.d || B.motion.exit_s, ease: B.motion.ease_exit /*exit*/, stagger: o.stagger || 0 }, at);
+    },
+    /* hairline draw via clip-path, never scale(0) */
+    draw(tl, el, at, o){
+      o = o || {};
+      tl.fromTo(el, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: o.d || B.motion.move_s, ease: B.motion.ease_draw }, at);
+    },
+    gate: { nameApproved: B.name_approved === true, priceApproved: B.price_approved === true }
+  };
+})();
+/*brand-js:end*/
+const P = MB.params({ cues: "[]" });
+const cues = typeof P.cues === "string" ? JSON.parse(P.cues) : P.cues;
+/* group into chunks. daily-v1 build.py measures the text and marks each chunk's first cue with b:true so a chunk always fits two lines;
+   without those marks (the block on its own) the fallback is at most 4 words, a break on a pause over 0.35 s or at a sentence end */
+const chunks = [];
+let cur = [];
+const marked = cues.some((c) => c.b === true);
+cues.forEach((c, i) => {
+  cur.push(c);
+  const next = cues[i + 1];
+  const end = !next || (marked ? next.b === true : (cur.length >= 4 || /[.!?]$/.test(c.w) || (next.s - c.e) > 0.35));
+  if (end) { chunks.push(cur); cur = []; }
+});
+const band = document.getElementById("band");
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+const GAP = 0.06;
+chunks.forEach((ch, ci) => {
+  const el = document.createElement("div");
+  el.className = "chunk";
+  const ws = ch.map((c, i) => {
+    const s = document.createElement("span");
+    s.className = "cw";
+    s.textContent = c.w;
+    el.appendChild(s);
+    if (i < ch.length - 1) el.appendChild(document.createTextNode(" "));
+    return s;
+  });
+  band.appendChild(el);
+  const t0 = Math.max(0, ch[0].s - GAP);
+  const t1 = ch[ch.length - 1].e;
+  MB.focus(tl, el, t0, { y: 24, blur: 10, d: 0.45, from: ci === 0 ? 0.5 : 0 });
+  ws.forEach((w, i) => {
+    tl.to(w, { color: BRAND.color.accent, duration: 0.12, ease: BRAND.motion.ease_draw }, ch[i].s);
+    if (i < ws.length - 1) tl.to(w, { color: BRAND.color.white, duration: 0.2, ease: BRAND.motion.ease_draw }, ch[i + 1].s);
+  });
+  const nextStart = chunks[ci + 1] ? chunks[ci + 1][0].s - GAP : null;
+  if (nextStart !== null) tl.to(el, { opacity: 0, y: -12, duration: 0.14, ease: BRAND.motion.ease_exit /*exit*/ }, Math.max(t1, nextStart - 0.14));
+});
+window.__timelines["mb-word-caption"] = tl;
+</script>
+</template>
+</body></html>

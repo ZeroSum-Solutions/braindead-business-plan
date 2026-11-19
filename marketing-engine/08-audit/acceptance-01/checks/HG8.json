@@ -1,0 +1,97 @@
+{
+  "actor": "engine verify (verify-20261119T211638Z-17bb)",
+  "artefacts": [],
+  "blocker": "this is a full run that began by deleting the verifier outputs; every rubric row and gate in RUBRIC.md has a record made in this run, none carried over: 7 of 42 rows recorded in run verify-20261119T211638Z-17bb; rubric rows 46, loaded 46; stale []; leftover files ['D4', 'A3', 'E2']; outputs cleared at the start 0; score.json and scorecard.md did not exist when this check ran (they are written only after every check has finished): absent; the run's own `engine db rebuild` (data/engine.sqlite rebuilt from the JSONL files at the start; it exits nonzero on unequal counts) exited 0: rc None; data/engine.sqlite holds the same counts as that fresh rebuild in every table (runs may trail the files only by lines created during this run): differences [\"('runs', False): fresh 3537 index 3465\"]; `engine db verify` (run here) reports counts_equal true with no differences (runs.jsonl lines appended during this run excepted): exit 1; differences [\"runs: jsonl {'live': 3537, 'rehearsal': 469} != sqlite {'live': 3465, 'rehearsal': 469}\"]",
+  "check_file": "08-audit/checks/HG8.py",
+  "checked_at": "2026-11-19T21:17:35Z",
+  "code_gate": {
+    "check_sha256": "dcd4f1c3bc9b35370a0ab9f932ad7369b2a970d5b9b8e8cfc6422c360d39207f",
+    "core_ok": false,
+    "core_reason": "the verifier core changed since its Sol review: ['03-pipelines/verify/astra.py', '03-pipelines/verify/capmeasure.py', '03-pipelines/verify/checklib.py', '03-pipelines/verify/cli.py', '03-pipelines/verify/codegate.py', '03-pipelines/verify/ctx.py']",
+    "ok": false,
+    "reason": "08-audit/checks/HG8.py changed since its Sol review (record 43193b9435e5, now dcd4f1c3bc9b)"
+  },
+  "command": "bin/engine verify HG8",
+  "commands": [
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
+        "--root",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine",
+        "db",
+        "verify"
+      ],
+      "output_sha256": "cf719d468e00ea1fe13c432fffed2801969333a33c543bb7647481c8669d3fb3",
+      "output_tail": "9,\n      \"rehearsal\": 59\n    },\n    \"posts\": {\n      \"live\": 0,\n      \"rehearsal\": 24\n    },\n    \"renders\": {\n      \"live\": 0,\n      \"rehearsal\": 0\n    },\n    \"reviews\": {\n      \"live\": 0,\n      \"rehearsal\": 1\n    },\n    \"runs\": {\n      \"live\": 3537,\n      \"rehearsal\": 469\n    },\n    \"scripts\": {\n      \"live\": 16,\n      \"rehearsal\": 10\n    },\n    \"signals\": {\n      \"live\": 162,\n      \"rehearsal\": 133\n    },\n    \"specs\": {\n      \"live\": 0,\n      \"rehearsal\": 24\n    },\n    \"spend\": {\n      \"live\": 9,\n      \"rehearsal\": 1\n    },\n    \"trends\": {\n      \"live\": 62,\n      \"rehearsal\": 45\n    }\n  }\n}\n",
+      "rc": 1,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    }
+  ],
+  "id": "HG8",
+  "inputs": {
+    "01-plan/RUBRIC.md": "6e9f46e354df1ae42e3dabe72d504a24f30df377f3147e1a5825df44a72d0459",
+    "07-outputs/acceptance-01/manifest.json": "4d9a94012ac5b0625f83f6b92554d01841b9b589740fe7a4b44a49d16f291418"
+  },
+  "inputs_sha256": "895d6d5fa514e61fc5201557a1abce50632b4094e32e08ba786805442af8195d",
+  "judge": "CMD",
+  "kind": "gate",
+  "observed": "FAIL this is a full run that began by deleting the verifier outputs; every rubric row and gate in RUBRIC.md has a record made in this run, none carried over (7 of 42 rows recorded in run verify-20261119T211638Z-17bb; rubric rows 46, loaded 46; stale []; leftover files ['D4', 'A3', 'E2']; outputs cleared at the start 0); FAIL score.json and scorecard.md did not exist when this check ran (they are written only after every check has finished) (absent); FAIL the run's own `engine db rebuild` (data/engine.sqlite rebuilt from the JSONL files at the start; it exits nonzero on unequal counts) exited 0 (rc None); ok a database built from scratch in a temp folder from copies of every JSONL file has the same row counts as those files (live and rehearsal, every table) (39 table files; None live and None rehearsal rows; differences []); FAIL data/engine.sqlite holds the same counts as that fresh rebuild in every table (runs may trail the files only by lines created during this run) (differences [\"('runs', False): fresh 3537 index 3465\"]); FAIL `engine db verify` (run here) reports counts_equal true with no differences (runs.jsonl lines appended during this run excepted) (exit 1; differences [\"runs: jsonl {'live': 3537, 'rehearsal': 469} != sqlite {'live': 3465, 'rehearsal': 469}\"]); ok a second pass of the cheap checks (4 seconds or less each, up to 8), run with fresh command state (no cached result) and an empty audit folder, gives the same verdict and the same sub-checks, with the same results, as the first pass (detail text may carry a live count) (4 re-run (C2, C4, HG4, HG5); differences []); ok the outputs digest in the manifest built at the start of this run equals the digest of the files now (the run changed no example output) (493 files; digest ea0e21cd1a15615d; manifest ea0e21cd1a15615d); ok planted: the digest changes when one byte of one file changes and not when the list order changes ()",
+  "parts": [
+    {
+      "detail": "7 of 42 rows recorded in run verify-20261119T211638Z-17bb; rubric rows 46, loaded 46; stale []; leftover files ['D4', 'A3', 'E2']; outputs cleared at the start 0",
+      "name": "this is a full run that began by deleting the verifier outputs; every rubric row and gate in RUBRIC.md has a record made in this run, none carried over",
+      "ok": false
+    },
+    {
+      "detail": "absent",
+      "name": "score.json and scorecard.md did not exist when this check ran (they are written only after every check has finished)",
+      "ok": false
+    },
+    {
+      "detail": "rc None",
+      "name": "the run's own `engine db rebuild` (data/engine.sqlite rebuilt from the JSONL files at the start; it exits nonzero on unequal counts) exited 0",
+      "ok": false
+    },
+    {
+      "detail": "39 table files; None live and None rehearsal rows; differences []",
+      "name": "a database built from scratch in a temp folder from copies of every JSONL file has the same row counts as those files (live and rehearsal, every table)",
+      "ok": true
+    },
+    {
+      "detail": "differences [\"('runs', False): fresh 3537 index 3465\"]",
+      "name": "data/engine.sqlite holds the same counts as that fresh rebuild in every table (runs may trail the files only by lines created during this run)",
+      "ok": false
+    },
+    {
+      "detail": "exit 1; differences [\"runs: jsonl {'live': 3537, 'rehearsal': 469} != sqlite {'live': 3465, 'rehearsal': 469}\"]",
+      "name": "`engine db verify` (run here) reports counts_equal true with no differences (runs.jsonl lines appended during this run excepted)",
+      "ok": false
+    },
+    {
+      "detail": "4 re-run (C2, C4, HG4, HG5); differences []",
+      "name": "a second pass of the cheap checks (4 seconds or less each, up to 8), run with fresh command state (no cached result) and an empty audit folder, gives the same verdict and the same sub-checks, with the same results, as the first pass (detail text may carry a live count)",
+      "ok": true
+    },
+    {
+      "detail": "493 files; digest ea0e21cd1a15615d; manifest ea0e21cd1a15615d",
+      "name": "the outputs digest in the manifest built at the start of this run equals the digest of the files now (the run changed no example output)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "planted: the digest changes when one byte of one file changes and not when the list order changes",
+      "ok": true
+    }
+  ],
+  "passed": false,
+  "points": 0,
+  "proof": "`A/checks/HG8.json`",
+  "requirement": "Verify from an empty `O/` and `A/` rebuilds every score. Deleting `data/engine.sqlite` and running `engine db rebuild` yields identical counts.",
+  "run_id": "verify-20261119T211638Z-17bb",
+  "seconds": 7.4,
+  "status": "fail",
+  "weight": 0,
+  "would_pass_without_code_gate": false
+}

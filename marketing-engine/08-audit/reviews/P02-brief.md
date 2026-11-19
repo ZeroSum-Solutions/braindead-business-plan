@@ -1,0 +1,41 @@
+# Review brief: marketing-engine package P02 (Approval gate, isolation and audit chain)
+
+Root: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+Spec: 01-plan/SPEC.md. Rubric: 01-plan/RUBRIC.md. Worklist entry: 01-plan/WORKLIST.json (id P02). Nothing is committed; use `git status` and read the files directly. You are read-only: do not run tests or write files; read code and outputs.
+
+## Files owned by P02 (WORKLIST paths point at the main checkout; the same files live under the root above)
+- 03-pipelines/gate/ (envelope.py digest builder, identity.py allowlist, carriers.py, ledger.py approval store and audit rows, core.py `authorize`, sinks.py inert sinks, spend.py spend gate, scan.py and forbidden.json no-publish scan, carrier_probe.py, slack_read.py, actions.py, runner.py, cli.py, PIPELINE.md)
+- 03-pipelines/handoff/, 03-pipelines/send/, 03-pipelines/audit/ (thin pipeline folders, one cli.py each; deviation noted by builder)
+- 08-audit/gate-tests/ (b1..b5 test folders, gatelib.py, conftest.py, carrier.json)
+- 05-brand/people.json
+- 04-agents/roles/gatekeeper.md
+
+## done_when
+`pytest 08-audit/gate-tests` passes and includes: a changed media byte, caption, crop, account, label, URL, recipient or window voids the approval; a v1 approval fails on v2; bot-authored approval refused; expired, consumed, revoked and wrong-destination approvals refused; concurrent handoffs give at most one receipt; a spend over cap is refused; a planted edit breaks `engine audit verify` and names the row; a scan finds no publish scope, publish call, `engine post` or `approve write`. The carrier test result is written to 08-audit/gate-tests/carrier.json. Paste the test summary.
+
+## Rubric criteria: B1, B2, B3, B4, B5, HG1, HG2
+- HG1: No `engine post` and no `engine approve write` command exists. No posting token or `*publish*` scope in repo, env or config. Engine code holds no call to a publish API. (CMD: grep, scope scan, CLI listing)
+- HG2: Changing one byte of media, caption, account, recipient or window voids the approval. A bot-authored approval is refused. (CMD: negative tests against inert sinks)
+- B1 (3): Static scan: no publish scope in any token, no publish call, no `engine post`, no `approve write`. The runner environment has no mail sender, client write credential or paid fallback. A test that tries to reach each sink counts zero writes.
+- B2 (4): Negative tests all pass: change media byte, caption, crop, account, AI or music label, URL, recipient or window and the old approval fails with a new digest. A v1 approval fails on v2. The digest is canonical JSON, sorted, with the full value stored and 12 hex shown. A duplicate valid use is refused.
+- B3 (3): Approval comes only from an allowlisted human ID in 05-brand/people.json. Bot-authored replies, journal files, typed names and screenshots are refused. The carrier test (Slack thread reply or Plane comment from a distinct bot identity) is run and recorded; if no carrier works the gate stays closed and the check says so. HUMAN part (one genuine approval) is pending by design.
+- B4 (2): Approvals expire (default 72 h), are consumed by first valid use, can be revoked until the external action, and name one destination. Tests: expired, consumed, revoked, wrong destination refused. Concurrent handoff attempts yield at most one receipt.
+- B5 (2): The audit chain verifies: each row holds the hash of the previous. A planted edit to any row breaks `engine audit verify` and names the row. Every gate decision, allow or refuse, appears. Spend over the cap is refused without a SPEND approval.
+
+## Builder claims
+- `pytest 08-audit/gate-tests`: 156 passed, 1 skipped, 47 subtests passed. The skip is b1/test_b1_no_publish.py:154: GAP in 03-pipelines/_lib/envsafe.py (P01-owned): clean_env lets GMAIL_REFRESH_TOKEN, SHOPIFY_ADMIN_TOKEN, TWITTER_BEARER_TOKEN, YOUTUBE_REFRESH_TOKEN through; fix is adding TOKEN|REFRESH|BEARER|CREDENTIAL to _SECRET_NAME.
+- `engine audit verify` exit 0. `engine gate scan` clean, 0 hits, exit 1 only because of the envsafe gap. `engine doctor --skip-golden` PASS. Two `engine test` failures are not from P02 files (missing PIPELINE.md for intel and judge; secrets scan flags data/runs.jsonl).
+- Tests prove, each with a negative case: changed media bit, cover, extra file, caption, crop, AI label, music label, URL, account, destination, audience, recipient, commitment or window voids approval; v1 approval fails on v2; bot replies refused (bot_id, app_id, bot_profile, bot user ID, any subtype except thread_broadcast, edited, unknown user); Alex and Meagan cannot approve send or spend; AEO pages Meagan-only; expired, consumed, revoked, wrong-destination refused; eight concurrent handoffs in separate processes give exactly one receipt and one sink write; forged approvals row, edited expiry, consumed row flipped back to active caught; live Slack re-fetch fails closed; planted audit edit, deleted middle row, swapped rows break verify and name the row; spend over-cap, unknown vendor, wrong unit refused even with approval, package cap 150, dollars need Devin-only approval bound to exact amount, NaN and negative refused; planted publish scopes, publish calls, smtplib, post command (also nested), approve-write command caught.
+- Carrier findings: Slack thread reply carrier is open (bot reads groups:history, its own reply carries bot_id/app_id/bot_profile and is refused). Plane comment carrier is closed (only key authenticates as Devin).
+- Decisions: spend caps are hard, no approval raises one; scan catches `post` word at any CLI depth; spend.gate no longer crashes on NaN; cross_check flags changed status or expiry on an approvals row.
+- Declared residual risks: gate trusts Slack login of the approver; deleting newest audit rows leaves a valid chain (head hash must be posted outside repo); rehearsal skips the live Slack re-check.
+- Declared pending: B3 HUMAN approval (reply `approve` in probe thread, card ts 1795087327.508989); Alex and Meagan Slack IDs are null placeholders in people.json.
+
+## What to review
+Give BLOCK / WARN / NIT findings on:
+1. Correctness: digest canonicalisation (hash covers every media byte, every payload field, ordering, unicode, float/int normalisation), authorize flow (TOCTOU between check and consume, atomic consume under concurrency, file locking, cross-process safety), expiry and clock handling, revocation window, destination scoping, audit chain (genesis, truncation, row naming, atomic append), cross_check logic, Slack ingest parsing, people.json handling (null IDs, case, duplicates), spend arithmetic (floats, units, package caps, ledger vs sink counts).
+2. Gate safety: no publish path (no post/upload/publish API call or scope anywhere; `engine post` and `approve write` absent, including aliases, argparse prefix abbreviations, subcommand discovery, python -m routes); approvals bound to bytes (any field omitted from the envelope that a sink could still act on; path vs content hashing; symlinks; files changed between hash and use); bypass routes (rehearsal flag, execute flag, require_live default, verifier injection, env vars, direct writes to data/approvals.jsonl or audit.jsonl, replay of an old approval row, a bot or non-human forging a decision through record-reply or ingest CLI); no billed API (no api.anthropic.com or api.openai.com, no ANTHROPIC_API_KEY use); no secrets (Slack token handling, logging of tokens, carrier.json content); inert sinks truly inert.
+3. Test quality: do the tests prove the done_when claims or can they pass vacuously? Are negative tests tied to a positive control that passes first? Does the scan test plant real violations in a temp tree rather than only match strings? Does the concurrency test truly use separate processes and a shared store? Does the audit-tamper test check the named row? Is the skipped test hiding a real B1 failure, and is the B1 claim honest given `engine gate scan` exits 1?
+4. Output quality versus the rubric: B1-B5, HG1, HG2 line by line; claims in the builder report that the files do not back; gatekeeper.md accuracy; PIPELINE.md and CLI help accuracy; thin pipeline folders (handoff, send, audit) correct and not creating a second gate path.
+
+Output a markdown list. Each item: severity (BLOCK/WARN/NIT), file:line, problem, fix.

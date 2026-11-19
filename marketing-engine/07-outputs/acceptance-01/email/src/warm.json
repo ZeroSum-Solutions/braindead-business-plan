@@ -1,0 +1,22 @@
+{
+  "id": "warm-referral-1",
+  "kind": "warm",
+  "segment": "warm-referral",
+  "step": 1,
+  "recipient_ref": "ref:fixture-warm-1",
+  "to": "sam.rivera@recipient.invalid",
+  "from_name": "Devin Wiggins",
+  "from_addr": "devin@zerosumsolutions.com",
+  "subject": "What we are building",
+  "date": "2026-11-19T09:00:00+00:00",
+  "body": [
+    "Hi Sam,",
+    "We sat next to each other at the Eastside makers market last spring, so I wanted you to hear this from me first. Three friends are building a company in public, and we think small businesses can run on agents: found, booked and followed up without hiring.",
+    "I am not asking you for anything today. Do you know anyone starting a business who would want this built for them?"
+  ],
+  "relationship": {
+    "ref": "rel:fixture-warm-1",
+    "text": "We sat next to each other at the Eastside makers market last spring"
+  },
+  "fixture": true
+}

@@ -1,0 +1,246 @@
+{
+  "candidates": [
+    {
+      "text": "Three people, one Monday review.",
+      "type": "reveal"
+    },
+    {
+      "text": "We rejected the Tuesday meeting.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Daily note: done, next, stuck.",
+      "type": "reveal"
+    },
+    {
+      "text": "We log decisions the same day.",
+      "type": "reveal"
+    },
+    {
+      "text": "Why we rejected Tuesday meetings.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Our three-person team starts Mondays.",
+      "type": "reveal"
+    },
+    {
+      "text": "What happens when someone's stuck?",
+      "type": "question"
+    },
+    {
+      "text": "We dropped a 100-a-day cap.",
+      "type": "number"
+    },
+    {
+      "text": "We removed the 750-a-cycle cap.",
+      "type": "number"
+    },
+    {
+      "text": "Our 100-a-day cap wasn't realistic.",
+      "type": "confession"
+    },
+    {
+      "text": "No phone calls needed for pilots.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Monday review, daily note, same-day decisions.",
+      "type": "reveal"
+    },
+    {
+      "text": "Done, next, stuck: every single day.",
+      "type": "relatable"
+    },
+    {
+      "text": "Decisions get logged the same day.",
+      "type": "reveal"
+    },
+    {
+      "text": "How do three people stay aligned?",
+      "type": "question"
+    },
+    {
+      "text": "Is a Monday review enough?",
+      "type": "question"
+    },
+    {
+      "text": "Would you skip the Tuesday meeting?",
+      "type": "question"
+    },
+    {
+      "text": "Why we log decisions same-day.",
+      "type": "question"
+    },
+    {
+      "text": "This is the check-in we write daily.",
+      "type": "reveal"
+    },
+    {
+      "text": "We don't meet on Tuesdays.",
+      "type": "contrarian"
+    },
+    {
+      "text": "A meeting rhythm for three people.",
+      "type": "reveal"
+    },
+    {
+      "text": "We write our check-in daily.",
+      "type": "relatable"
+    },
+    {
+      "text": "Here's what \"stuck\" looks like.",
+      "type": "reveal"
+    },
+    {
+      "text": "Every day we name what's stuck.",
+      "type": "relatable"
+    },
+    {
+      "text": "Our daily note has three parts.",
+      "type": "number"
+    },
+    {
+      "text": "The Monday review sets our week.",
+      "type": "reveal"
+    },
+    {
+      "text": "What did you finish yesterday?",
+      "type": "relatable"
+    },
+    {
+      "text": "What's next, and what's stuck?",
+      "type": "question"
+    },
+    {
+      "text": "Tell the team what's stuck.",
+      "type": "relatable"
+    },
+    {
+      "text": "Decide today, log it today.",
+      "type": "stakes"
+    },
+    {
+      "text": "If it's decided, it's logged.",
+      "type": "stakes"
+    },
+    {
+      "text": "Nobody guesses what we decided.",
+      "type": "stakes"
+    },
+    {
+      "text": "Cycle review happens every Monday.",
+      "type": "reveal"
+    },
+    {
+      "text": "We run on a written check-in.",
+      "type": "reveal"
+    },
+    {
+      "text": "Not one phone call required.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Every track has a named owner.",
+      "type": "reveal"
+    },
+    {
+      "text": "Our week starts with a review.",
+      "type": "reveal"
+    },
+    {
+      "text": "Was 100 a day ever realistic?",
+      "type": "question"
+    },
+    {
+      "text": "Log it, or argue it twice.",
+      "type": "stakes"
+    },
+    {
+      "text": "Three people can't afford surprises.",
+      "type": "stakes"
+    },
+    {
+      "text": "I check one board daily.",
+      "type": "relatable"
+    },
+    {
+      "text": "Our board shows done, next, stuck.",
+      "type": "reveal"
+    },
+    {
+      "text": "Write the status instead of meeting.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Daily notes, not Tuesday meetings.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Monday decides, the board remembers.",
+      "type": "reveal"
+    },
+    {
+      "text": "Pilots and collections run by email.",
+      "type": "reveal"
+    },
+    {
+      "text": "Text and email, no phone calls.",
+      "type": "contrarian"
+    },
+    {
+      "text": "What's the point of a Monday review?",
+      "type": "question"
+    },
+    {
+      "text": "Where does a three-person team start?",
+      "type": "question"
+    },
+    {
+      "text": "Our decisions never wait until Monday.",
+      "type": "reveal"
+    }
+  ],
+  "generator": {
+    "lane": "sonnet",
+    "model": "claude-sonnet-5-5",
+    "why": "DeepSeek not used: DeepSeek needs a person's SPEND approval of $0.4 for script:hook-variants:2026-W48 (this spend is above the no-approval limit; approved_ref is required; this re"
+  },
+  "structures": [
+    {
+      "hook_id": "hok_a7c65991b954be747d4c",
+      "hook_type": "reveal",
+      "similarity": 0.3636,
+      "source_url": "https://www.youtube.com/shorts/zFcsXAEfKTE",
+      "text": "This is the AI Agent Audit Process every business should run to “agentify their workflow”"
+    },
+    {
+      "hook_id": "hok_2234e051ef5e3ec5a38e",
+      "hook_type": "reveal",
+      "similarity": 0.3151,
+      "source_url": "https://www.youtube.com/watch?v=LWYxwNrL9rU",
+      "text": "First try of my Contour on our trip to Pebble Creek."
+    },
+    {
+      "hook_id": "hok_e3b80835d915d31db35e",
+      "hook_type": "number",
+      "similarity": 0.3139,
+      "source_url": "https://www.youtube.com/watch?v=IXDYEF22CG8",
+      "text": "I Rebuilt This 46-Person Accounting Firm With AI (in 4 Days)"
+    },
+    {
+      "hook_id": "hok_36dfe2e5dfe3ae165a1b",
+      "hook_type": "relatable",
+      "similarity": 0.3127,
+      "source_url": "https://www.youtube.com/watch?v=gIc-J2jGP4A",
+      "text": "Explore the world while working remotely with Nomad List"
+    },
+    {
+      "hook_id": "hok_7137ed7bd19b3399372a",
+      "hook_type": "reveal",
+      "similarity": 0.2943,
+      "source_url": "https://www.youtube.com/watch?v=y1-9yeYLJUo",
+      "text": "The Rise Of AI Coworkers"
+    }
+  ]
+}

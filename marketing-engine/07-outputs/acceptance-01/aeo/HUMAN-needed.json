@@ -1,0 +1,26 @@
+{
+  "note": "Written by `engine aeo package`. This file lists what only a person can do. It carries no tick.",
+  "status": "OPEN",
+  "ticked_by": null,
+  "ticked_on": null,
+  "to_do": [
+    {
+      "id": "H1",
+      "supplies": "a tick per claim",
+      "what": "Tick every claim in each page's claims.md: replace the last-column text with `[x] <name> <YYYY-MM-DD>` after reading the quote in its evidence snapshot. 85 claims across 3 pages have no tick. `engine aeo lint --require-tick` fails until they do.",
+      "who": "Meagan (ZAB-69)"
+    },
+    {
+      "id": "H2",
+      "supplies": "the publish, by a person",
+      "what": "Approve publishing the three pages on the live site and apply `site-fixes/APPLY.txt` (llms.txt, RSS, sitemap lastmod, entity text, Organization JSON-LD). The engine never publishes; it writes local files and a preview.",
+      "who": "the ZAB-69 approver"
+    },
+    {
+      "id": "H3",
+      "supplies": "a raw browser capture per engine",
+      "what": "Google AI Mode and Perplexity were not observed in the live run (they need a signed-in browser). Capture them with a browser run and pass `engine aeo track --ui google_ai_mode=<file>`. Until then they stay MISSING, never zero.",
+      "who": "a person with the browser sign-in (ZAB-70)"
+    }
+  ]
+}

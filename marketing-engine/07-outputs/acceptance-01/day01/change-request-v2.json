@@ -1,0 +1,13 @@
+{
+  "from_version": 1,
+  "limit_s": 600,
+  "note": "use L3-t3",
+  "resolved": [],
+  "schema": "change-request-v1",
+  "to_version": 2,
+  "v1_manifest_sha256": "f17f781739151e4663c58a7a2fd9a39f52d3f647b3bb797455b26baeaba44f11",
+  "v1_unchanged": true,
+  "v2_manifest_sha256": "96800a01dea291ab41be720f86d67d89657748770e3bb8b5f3b20e80c708329e",
+  "wall_s": 124.7,
+  "within_limit": true
+}

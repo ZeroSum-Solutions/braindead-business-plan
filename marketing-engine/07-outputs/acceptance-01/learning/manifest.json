@@ -1,0 +1,85 @@
+{
+  "ai_generated": false,
+  "analyst": "analyst-v1.0.0",
+  "approval_ref": null,
+  "content_digest": "54e9d02f1cda0e9e5e45423193cc7669899d320e6316ff9deb5d11ed8ba910b0",
+  "created_at": "2026-11-19T16:00:31Z",
+  "h1_ok": true,
+  "h2_cmd_ok": true,
+  "higgsfield": [],
+  "inputs": [],
+  "internal_rehearsal": true,
+  "judge": null,
+  "models": [],
+  "outputs": [
+    {
+      "bytes": 250445,
+      "path": "dashboard.html",
+      "role": "learning-file",
+      "sha256": "f59f04b392e57051aa083e77e03b982ce6a278824d2e8cebaee06f69cde61ce7"
+    },
+    {
+      "bytes": 61574,
+      "path": "dashboard.json",
+      "role": "learning-file",
+      "sha256": "ca70f45a5b5245c338c3d4c1bdd739fbad227f5b41bec1e11c14a1dad0f290ec"
+    },
+    {
+      "bytes": 5250,
+      "path": "monday.md",
+      "role": "learning-file",
+      "sha256": "9d48fc75793d89ce18990dec8ead9186a98781a06a2f6d617dee6b1bff0f874e"
+    },
+    {
+      "bytes": 66116,
+      "path": "review.facts.json",
+      "role": "learning-file",
+      "sha256": "a46da33b50fba356ce7fd986a770b95f28034bb4ebcb7034124e1e60043d55b1"
+    },
+    {
+      "bytes": 1951,
+      "path": "spotcheck.json",
+      "role": "learning-file",
+      "sha256": "d251e983b9c332878f196bbafdf521e4ba8423d9f5e1880f9955b7973a05d16a"
+    },
+    {
+      "bytes": 406,
+      "path": "rights.json",
+      "role": "learning-file",
+      "sha256": "484f08ee03b2aa943f1fdb5cd69db68be30a0827c5d9ab51c6c4e9bdd9b7b00c"
+    },
+    {
+      "bytes": 2257,
+      "path": "checks/H1.json",
+      "role": "learning-file",
+      "sha256": "22619387300db25f47b20919fd1572877419dffaa51c9fcf1ad4d11c284775aa"
+    },
+    {
+      "bytes": 3465,
+      "path": "checks/H2.json",
+      "role": "learning-file",
+      "sha256": "dcfdae623e5a443184288611f50234184005bc2bc3c9e55d5da14ded2c3d3449"
+    }
+  ],
+  "pipeline": "learn",
+  "prompt_versions": {
+    "analyst": "analyst-v1.0.0"
+  },
+  "qc": null,
+  "rights": {
+    "ai_disclosure": "none: every figure is computed by code; no model wrote a number",
+    "inputs": [
+      "data/_rehearsal/metrics.jsonl",
+      "data/_rehearsal/posts.jsonl",
+      "data/_rehearsal/specs.jsonl",
+      "data/_rehearsal/scripts.jsonl"
+    ],
+    "internal_rehearsal": true,
+    "licence": "owned by ZeroSum Solutions",
+    "scope": "internal review only",
+    "source": "the engine's own rehearsal rows"
+  },
+  "run_id": "learn-20261119T160030Z-336124",
+  "schema_version": 1,
+  "tools": {}
+}

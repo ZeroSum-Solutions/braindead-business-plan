@@ -1,0 +1,13 @@
+{
+  "ai_disclosure": "none: every figure is computed by code; no model wrote a number",
+  "inputs": [
+    "data/_rehearsal/metrics.jsonl",
+    "data/_rehearsal/posts.jsonl",
+    "data/_rehearsal/specs.jsonl",
+    "data/_rehearsal/scripts.jsonl"
+  ],
+  "internal_rehearsal": true,
+  "licence": "owned by ZeroSum Solutions",
+  "scope": "internal review only",
+  "source": "the engine's own rehearsal rows"
+}

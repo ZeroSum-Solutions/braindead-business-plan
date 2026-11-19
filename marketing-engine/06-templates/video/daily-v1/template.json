@@ -1,0 +1,26 @@
+{
+  "template": "daily-v1",
+  "version": "1.0.0",
+  "format": {"width": 1080, "height": 1920, "fps": 30, "duration_s": 21, "codec": "h264", "audio": "none (music and voice are added by the edit package)"},
+  "builder": "build.py",
+  "blocks_source": "../../motion/<block>/block.html (single source; nothing is copied by hand)",
+  "footage": {
+    "slot": "full-frame background under every block",
+    "kinds": ["phone", "internal_rehearsal"],
+    "default_kind_in_repo": "internal_rehearsal",
+    "swap_command": "06-templates/video/daily-v1/build.py swap-footage <clip.mp4> [--kind phone]",
+    "normalised_to": "1080x1920, 30 fps, yuv420p, no audio, cut to plan.duration",
+    "scrim": "82% canvas colour over footage so overlay text clears WCAG AA"
+  },
+  "slots": [
+    {"block": "hook-title",   "start_s": 0.0,  "dur_s": 3.2,  "vars": ["hook"],                  "plan_field": "hook"},
+    {"block": "day-label",    "start_s": 0.0,  "dur_s": 21.0, "vars": ["day", "total"],          "plan_field": "day, total", "exit": false},
+    {"block": "word-caption", "start_s": 3.4,  "dur_s": 5.2,  "vars": ["cues"],                  "plan_field": "captions[] (global times; the builder converts to slot-local)"},
+    {"block": "lower-third",  "start_s": 8.8,  "dur_s": 3.5,  "vars": ["label", "line"],         "plan_field": "blocks[].vars"},
+    {"block": "name-reveal",  "start_s": 12.5, "dur_s": 4.5,  "vars": ["name"],                  "gate": "HG7: shows 'No name yet.' unless brand.json name_approved is true and name is set"},
+    {"block": "end-question", "start_s": 17.0, "dur_s": 4.0,  "vars": ["question", "tomorrow"],  "plan_field": "blocks[].vars"}
+  ],
+  "optional_blocks": ["checklist-reveal", "counter", "quote-card", "screen-frame-zoom", "split-compare", "timeline"],
+  "safe_zone": "05-brand/safe-zones.json (content bands x 120-888 for y 288-840 and x 120-780 for y 840-1248; caption band x 120-780, y 1000-1248)",
+  "rights": "Blocks and fonts: see 05-brand/fonts/LICENSES.md and 06-templates/motion/*/reference.json. Rehearsal footage: real `hyperframes check` output drawn as a terminal (not a screen recording), no third-party material."
+}

@@ -1,0 +1,222 @@
+{
+  "all_caught": true,
+  "day": 1,
+  "pack": "v3",
+  "ran_at": "2026-11-19T15:18:31Z",
+  "schema": "seeded-tests-v1",
+  "tests": [
+    {
+      "caught": true,
+      "clean_control": {
+        "heard": "One company. We do not have a name yet. We are building it",
+        "lost": [],
+        "negation_check_pass": true,
+        "negation_cue_max_db": -24.7,
+        "negation_detail": "0 lost",
+        "quiet_words_pass": true
+      },
+      "cue": {
+        "e": 5.616,
+        "s": 5.168,
+        "w": "not"
+      },
+      "gate_removed_spans_s": [
+        [
+          3.36,
+          3.59
+        ],
+        [
+          3.84,
+          3.9
+        ],
+        [
+          4.35,
+          4.63
+        ],
+        [
+          5.05,
+          5.64
+        ],
+        [
+          6.36,
+          6.63
+        ]
+      ],
+      "gated": {
+        "heard": "One company. We do. Have a name yet? We are building it",
+        "lost": [
+          "not"
+        ],
+        "negation_check_pass": false,
+        "negation_cue_max_db": -120.0,
+        "negation_detail": "1 lost",
+        "quiet_words_pass": false
+      },
+      "id": "negation",
+      "method": "the final audio around the cue is run through a crude gate (runs of 60 ms or more more than 14 dB under the loud end of the speech go silent); the segment is re-transcribed without the script and checked against the real caption cues with the production quiet-word check",
+      "seconds": 11.5,
+      "segment_s": [
+        3.37,
+        7.42
+      ],
+      "speech_ref_db": -8.4,
+      "title": "a negation lost from the audio ('not' cut by a noise gate) must fail QC",
+      "words_silenced_by_the_gate": [
+        "not"
+      ]
+    },
+    {
+      "caught": true,
+      "content_with_decision": {
+        "built": true,
+        "removed_words": [
+          {
+            "decision": "off-topic aside",
+            "e": 1.8,
+            "kind": "content",
+            "s": 1.5,
+            "w": "banana"
+          }
+        ]
+      },
+      "content_without_decision": {
+        "built": false,
+        "error": "L1-t1: the word 'banana' at source 1.50 s would be cut and it is not a filler. Give an editor decision: --decide L1-t1:banana:<why it can go>"
+      },
+      "filler_control": {
+        "built": true,
+        "removed_words": [
+          {
+            "e": 1.8,
+            "kind": "filler",
+            "s": 1.5,
+            "w": "um"
+          }
+        ]
+      },
+      "id": "edl_negation",
+      "method": "a synthetic take whose extra word sits between two kept words with pauses on both sides is run through the production build_edl",
+      "negation": {
+        "built": false,
+        "error": "L1-t1: the speaker said 'not' at source 1.50 s and it is not in the script. A negation is never cut as a filler: film the line again or change the script."
+      },
+      "seconds": 0.0,
+      "title": "a spoken negation outside the script must stop the cut; a filler must not"
+    },
+    {
+      "caught": true,
+      "clean_control_hits": 0,
+      "evidence": [
+        "seeded/planted-secret-frame.png",
+        "seeded/planted-secret-masked.png"
+      ],
+      "first_pass_hits": [
+        {
+          "kind": "generic_key",
+          "preview": "sk-p...[29 chars]",
+          "source": "ocr",
+          "t": 5.5
+        },
+        {
+          "kind": "secret_assign",
+          "preview": "APT_...[41 chars]",
+          "source": "ocr",
+          "t": 5.5
+        },
+        {
+          "kind": "generic_key",
+          "preview": "sk-p...[22 chars]",
+          "source": "ocr",
+          "t": 6.5
+        },
+        {
+          "kind": "secret_assign",
+          "preview": "OPEN...[46 chars]",
+          "source": "ocr",
+          "t": 6.5
+        },
+        {
+          "kind": "generic_key",
+          "preview": "sk-p...[22 chars]",
+          "source": "ocr",
+          "t": 7.0
+        },
+        {
+          "kind": "secret_assign",
+          "preview": "OPEN...[46 chars]",
+          "source": "ocr",
+          "t": 7.0
+        },
+        {
+          "kind": "generic_key",
+          "preview": "sk-p...[22 chars]",
+          "source": "ocr",
+          "t": 7.5
+        },
+        {
+          "kind": "secret_assign",
+          "preview": "OPEN...[46 chars]",
+          "source": "ocr",
+          "t": 7.5
+        }
+      ],
+      "id": "secret",
+      "jev": {
+        "frames": 8,
+        "highest_p": 0.98,
+        "note": "8 frames, highest p(secret) 0.98",
+        "ok": true
+      },
+      "mask_covers_planted_window": true,
+      "masked_hits": 8,
+      "masks": [
+        {
+          "box": [
+            15,
+            721,
+            1080,
+            807
+          ],
+          "kind": "generic_key",
+          "t0": 4.96,
+          "t1": 8.04
+        }
+      ],
+      "method": "a fake key line (built at run time, not a credential) is drawn over the real footage at 5-8 s; production scan (OCR + patterns + Jev) -> mask plan -> drawbox -> rescan -> finish()",
+      "planted_window_s": [
+        5.0,
+        8.0
+      ],
+      "rescan_dense_frames": 41,
+      "second_pass_hits": 0,
+      "seconds": 64.7,
+      "title": "a secret on screen for 3 s must be found, masked, and gone on the rescan",
+      "unmasked_hits": 0
+    },
+    {
+      "caught": true,
+      "id": "name",
+      "method": "a made-up candidate name is put in a temporary brand.json with name_approved false (the real file is never touched); the HG7 text scan, the OCR frame gate and QC rule 6 are run on planted text and a planted frame, plus clean controls",
+      "ocr_frames": {
+        "control_findings": 0,
+        "ocr": "tesseract",
+        "planted_findings": 2,
+        "planted_frames": 23
+      },
+      "planted_name": "Fieldwork Studio",
+      "policy_names": [
+        "Fieldwork Studio"
+      ],
+      "real_policy_names": [],
+      "rules_name_control": true,
+      "rules_name_with_planted_caption": false,
+      "rules_name_with_planted_frame": false,
+      "seconds": 51.1,
+      "split_cues_hit": true,
+      "squashed_hit": true,
+      "text_control_hit": false,
+      "text_hit": true,
+      "title": "a withheld product name in a caption or on a frame must fail rule 6"
+    }
+  ]
+}

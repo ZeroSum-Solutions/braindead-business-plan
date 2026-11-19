@@ -1,0 +1,176 @@
+{
+  "version": "routing-v1.0.0",
+  "updated": "2026-11-19",
+  "spec": "01-plan/SPEC.md section 3.2 and 3.3, 02-stack/STACK.md",
+  "human_copy": "04-agents/ROUTING.md (generated from this file by `engine judge routing --write`; the check fails when it is stale)",
+  "billing": {
+    "rule": "Subscription lanes only, plus the one approved metered lane. Never a billed Anthropic or OpenAI host.",
+    "denied_hosts": ["api.anthropic.com", "api.openai.com"],
+    "banned_model_ids": ["fable-5-1", "deepseek-v4-pro", "gpt-6-terra"],
+    "metered": {"api.deepseek.com": "DeepSeek V4.1 Flash only, cap in 02-stack/budget.json, spend row first"}
+  },
+  "step_down": {
+    "chain": ["fable-5.2", "opus-5.5", "sonnet-5.5"],
+    "trivial_only": "haiku-5.5 takes status, labels, log triage and formatting; it is never a step-down for judgement",
+    "rule": "retry once on the same model, then step down one tier; log the step-down in the run row"
+  },
+  "models": {
+    "fable-5.2": {
+      "name": "Claude Fable 5.2", "model_id": "claude-fable-5-2", "effort": "high", "backend": "claude",
+      "host": "claude-cli-oauth", "status": "active", "billing": "Max OAuth subscription",
+      "jobs": ["Planning (this spec's origin)", "Launch-film treatment", "Goal check every second Monday: score the machine against the rubric and BRIEF.md section 8 and name one change", "Rescue after Opus fails twice"],
+      "limits": "One run per two weeks plus the gates. Burns quota.",
+      "fallback": ["opus-5.5"]
+    },
+    "astra-6.2": {
+      "name": "GPT-6.2 Astra", "model_id": "gpt-6-astra", "effort": "xhigh", "backend": "codex",
+      "host": "codex-cli-oauth", "status": "on_request", "billing": "ChatGPT/Codex OAuth subscription",
+      "jobs": ["Co-planner", "Independent audit of evidence files at the gates and at acceptance-01 (criterion I4)", "Launch-narrative review"],
+      "limits": "On request only. `< /dev/null` always.",
+      "fallback": ["sol-6.1"]
+    },
+    "opus-5.5": {
+      "name": "Claude Opus 5.5", "model_id": "claude-opus-5-5", "effort": "medium", "effort_high_for": ["product film", "weekly learning"],
+      "backend": "claude", "host": "claude-cli-oauth", "status": "active", "billing": "Max OAuth subscription",
+      "jobs": ["Creative director and editor-in-chief: final script pass, take selection, EDL decisions, b-roll placement", "All motion and still design, review page and dashboard design", "Merge of critiques, weekly synthesis", "Fresh-context Opus is a blind judge"],
+      "limits": "Design work always runs on Opus.",
+      "fallback": ["sonnet-5.5"]
+    },
+    "sonnet-5.5": {
+      "name": "Claude Sonnet 5.5", "model_id": "claude-sonnet-5-5", "effort": "default", "backend": "claude",
+      "host": "claude-cli-oauth", "status": "active", "billing": "Max OAuth subscription",
+      "jobs": ["Story miner", "Script first drafts", "Transcript-to-script alignment", "Cut sheets", "Intel extraction", "AEO and email drafts", "Digest assembly", "QC orchestration", "Engine code builders", "Claude-side reviewers"],
+      "limits": "Default for subagents.",
+      "fallback": ["haiku-5.5"]
+    },
+    "haiku-5.5": {
+      "name": "Claude Haiku 5.5", "model_id": "claude-haiku-5-5", "effort": "default", "backend": "claude",
+      "host": "claude-cli-oauth", "status": "active", "billing": "Max OAuth subscription",
+      "jobs": ["Status lines", "Labels", "Log triage", "CSV parsing", "Caption formatting", "Slack summaries", "Link checks"],
+      "limits": "No judgement.",
+      "fallback": []
+    },
+    "sol-6.1": {
+      "name": "GPT-6.1 Sol", "model_id": "gpt-6.1-sol", "effort": "xhigh", "service_tier": "priority", "backend": "codex",
+      "host": "codex-cli-oauth", "status": "active", "billing": "ChatGPT/Codex OAuth subscription",
+      "jobs": ["Cross-family review of every engine change (gate CODE)", "Claim checker: find the promise, find the unsourced fact", "Blind judge (family openai)", "Mentor critique A"],
+      "limits": "`< /dev/null` always.",
+      "fallback": ["opus-5.5"],
+      "fallback_note": "a fresh-context Claude Opus is the second family when Sol is down"
+    },
+    "carbon-4": {
+      "name": "Gemini 4 Carbon", "model_id": "gemini-4-carbon-high", "effort": "high", "backend": "agy",
+      "host": "agy-cli", "status": "active", "billing": "Google Ultra subscription via agy",
+      "jobs": ["Blind judge 2 (family google): text, and frames through agy where the probe proves it", "Mentor critique B", "Whole-corpus reads of outlier transcripts", "Creative reviewer"],
+      "limits": "Text-only through the :11458 proxy (scheduled jobs). Frames and video only through agy, and only where `engine judge probe` shows them accepted.",
+      "fallback": ["sol-6.1", "sonnet-5.5"]
+    },
+    "flash-3.8": {
+      "name": "Gemini 3.8 Flash", "model_id": "gemini-3.8-flash", "effort": "default", "backend": "agy",
+      "host": "agy-cli", "status": "active", "billing": "Google Ultra subscription via agy",
+      "jobs": ["Discovery: trend search, source finding, rising keywords, AEO result reads"],
+      "limits": "Search lane only.",
+      "fallback": ["websearch"]
+    },
+    "grok": {
+      "name": "Grok", "model_id": "grok-4.7", "effort": "default", "backend": "grok",
+      "host": "grok-subscription", "status": "active", "billing": "SuperGrok subscription",
+      "jobs": ["Live X and culture signals", "Would this stop a scroll hook check", "Counterexample reader", "Blind judge 3 (family xai)", "Fourth reviewer in an escalation audit"],
+      "limits": "Headless runs need `--prompt-file` and an explicit `--allow Read`; reads images only through its Read tool.",
+      "fallback": ["sol-6.1"]
+    },
+    "grok-bot": {
+      "name": "Grok Bot", "model_id": "grok.com bot", "effort": "n/a", "backend": "external",
+      "host": "grok-subscription", "status": "active", "billing": "SuperGrok subscription",
+      "jobs": ["Phone capture hub: save this creator or link posts to #agent-inbox"],
+      "limits": "Never merges, sends or spends.",
+      "fallback": []
+    },
+    "deepseek-flash": {
+      "name": "DeepSeek V4.1 Flash", "model_id": "deepseek-flash", "effort": "high", "backend": "deepseek",
+      "host": "api.deepseek.com", "status": "active", "billing": "metered, approved lane; spend row before each call",
+      "jobs": ["50 hook variants per idea", "Caption and alt-text variants", "Keyword expansion", "JSONL transforms", "Parallel mechanical code edits with tests behind them"],
+      "limits": "Metered. Never deepseek-v4-pro. Never architecture. Fails twice, then diagnose, then Sol.",
+      "fallback": ["sonnet-5.5"]
+    },
+    "kimi-k3": {
+      "name": "Kimi K3", "model_id": "kimi-k3", "effort": "default", "backend": "external",
+      "host": "n/a", "status": "inactive", "billing": "balance suspended",
+      "jobs": ["Reserved bulk long-context summaries"],
+      "limits": "Inactive.",
+      "fallback": ["deepseek-flash"]
+    },
+    "jev": {
+      "name": "TypeSafe Jev", "model_id": "jev-latest", "effort": "n/a", "backend": "jev-mcp",
+      "host": "jev-mcp", "status": "active", "billing": "TypeSafe account, one request per evaluation",
+      "jobs": ["Every yes/no or ranking: idea gates, hype and promise checks, rules 1-9, hook pairs, inbox routing", "Frame checks: caption in safe zone, secrets on screen, person in an AI clip, cover title legible", "Approval-evidence check", "Typed checks next to the panel (promise no, hype no, both viewers follow yes)"],
+      "limits": "Never generation, maths or dates. Gate on yes/no. Rank by pairs. Not a scoring family: it never counts toward the three families.",
+      "fallback": ["sonnet-5.5"],
+      "fallback_note": "a Sonnet yes/no prompt, logged as a fallback"
+    },
+    "whisper-local": {
+      "name": "whisper-cli (local)", "model_id": "large-v3-turbo", "effort": "n/a", "backend": "local",
+      "host": "local", "status": "active", "billing": "none",
+      "jobs": ["Transcripts"],
+      "limits": "base.en for a draft only; never for a shipped caption.",
+      "fallback": []
+    },
+    "embeddinggemma": {
+      "name": "embeddinggemma (Ollama, local)", "model_id": "embeddinggemma", "effort": "n/a", "backend": "local",
+      "host": "127.0.0.1:11434", "status": "active", "billing": "none",
+      "jobs": ["Topic retrieval, not style"],
+      "limits": "Retrieval only.",
+      "fallback": ["keyword-retrieval"]
+    },
+    "higgsfield": {
+      "name": "Higgsfield", "model_id": "seedance-2.0, kling-3.0-turbo, gpt_image_2_6, nano_banana_2_1, seed_audio", "effort": "n/a",
+      "backend": "external", "host": "higgsfield", "status": "active", "billing": "subscription credits; weekly cap, then Devin",
+      "jobs": ["Seedance 2.0 draft b-roll", "Kling 3.0 Turbo drafts", "gpt_image_2_6 textures", "nano_banana_2_1 reference edits", "seed_audio effects only after a person reads the licence"],
+      "limits": "Log job IDs in the manifest. Run `higgsfield generate cost` first.",
+      "fallback": []
+    },
+    "code": {
+      "name": "Deterministic code", "model_id": "n/a", "effort": "n/a", "backend": "local",
+      "host": "local", "status": "active", "billing": "none",
+      "jobs": ["Gatekeeper, QC checks, linters, hashing, the pass rule"],
+      "limits": "No judgement outside the written rules.",
+      "fallback": []
+    }
+  },
+  "fallback_tools": {
+    "websearch": "WebSearch tool",
+    "keyword-retrieval": "keyword search over the same corpus"
+  },
+  "roles": {
+    "inbox-router": {"models": ["jev", "haiku-5.5"], "output": "Typed rows from Slack drops", "check": "Jev class with confidence; low confidence goes to a person"},
+    "intel-scout": {"models": ["sonnet-5.5", "flash-3.8", "grok"], "output": "outliers, hooks, signals, trends, keywords", "check": "Outlier rule, trend rule, link check"},
+    "story-miner": {"models": ["sonnet-5.5"], "output": "events rows with evidence links", "check": "Every event has a link or a human note"},
+    "planner": {"models": ["opus-5.5"], "output": "Week plan and calendar rows", "check": "Team accepts on Monday"},
+    "idea-judge": {"models": ["jev", "deepseek-flash"], "output": "Gate results and pair ranks", "check": "Rerun agreement 85% or more"},
+    "scriptwriter": {"models": ["sonnet-5.5", "opus-5.5"], "output": "Script in cut-sheet format", "check": "engine script lint"},
+    "mentor": {"models": ["sol-6.1", "carbon-4", "opus-5.5"], "output": "critique.json", "check": "One accepted change or a stated reason", "note": "Sol and Carbon critique, merged by Opus"},
+    "editor": {"models": ["opus-5.5", "code"], "output": "takes.json, edl.json, composition", "check": "engine qc", "note": "Opus decides, code executes"},
+    "motion-designer": {"models": ["opus-5.5"], "output": "Blocks", "check": "hyperframes check, five-frame check, Jev frame checks"},
+    "still-designer": {"models": ["opus-5.5"], "output": "Slides, covers", "check": "hyperframes check, five-frame check, Jev frame checks"},
+    "product-filmmaker": {"models": ["opus-5.5"], "effort": "high", "output": "Film, fidelity.md", "check": "Fidelity pairs, claims ledger"},
+    "aeo-writer": {"models": ["sonnet-5.5", "deepseek-flash"], "output": "Page, JSON-LD", "check": "engine aeo lint, Sol claim check", "note": "SPEC 3.3 says Sonnet, Flash; Flash here is DeepSeek V4.1 Flash for variants, Gemini Flash stays on the search lane"},
+    "email-writer": {"models": ["sonnet-5.5", "deepseek-flash"], "output": "Drafts", "check": "engine email lint, Sol claim check"},
+    "qc-inspector": {"models": ["code", "jev"], "output": "qc.json", "check": "All checks pass"},
+    "judge-panel": {"models": ["sol-6.1", "carbon-4", "grok", "opus-5.5", "jev"], "output": "judge.json", "check": "SPEC section 6.3", "note": "Opus runs as a fresh-context judge in an empty folder with no session; Jev is the typed lane and never counts as a family"},
+    "gatekeeper": {"models": ["code"], "output": "Allow or refuse", "check": "Negative tests"},
+    "analyst": {"models": ["sonnet-5.5", "haiku-5.5", "opus-5.5"], "output": "Snapshots, dashboard, review", "check": "Figures match SQL"},
+    "auditor": {"models": ["astra-6.2", "fable-5.2"], "output": "Independent scorecard", "check": "Within 2 points of the code score"}
+  },
+  "judge_panel": {
+    "scoring_judges": {
+      "sol": {"model": "sol-6.1", "family": "openai"},
+      "opus": {"model": "opus-5.5", "family": "anthropic"},
+      "carbon": {"model": "carbon-4", "family": "google"},
+      "grok": {"model": "grok", "family": "xai"}
+    },
+    "typed_lane": {"model": "jev", "counts_as_family": false},
+    "min_families": 3,
+    "modality_source": "04-agents/judges/modality.json (written by `engine judge probe`; a judge is used for a modality only where it shows accepted)",
+    "calibration_source": "04-agents/judges/<type>/calibration.json (a judge is active for a type only if it ranks all 3 anchors above all 3 slop controls)"
+  }
+}

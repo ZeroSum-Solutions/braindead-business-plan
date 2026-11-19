@@ -1,0 +1,196 @@
+{
+  "ai_generated": true,
+  "approval_ref": null,
+  "content_digest": "3402536449d204fadd9f6e34d23a54e3e1247f4056f006f5d8e7b00003e3cb53",
+  "created_at": "2026-11-19T15:14:07Z",
+  "final": "final-9x16.mp4",
+  "higgsfield": [],
+  "inputs": [
+    {
+      "bytes": 84964612,
+      "path": "../../../../assets/raw/day-01/rehearsal-session.mp4",
+      "role": "source-footage",
+      "sha256": "605be905981253f228d36abfad5dc67d6db8f6a6ab5f8e8c38a83f7d78e3dbac"
+    },
+    {
+      "bytes": 1304,
+      "path": "../../../../assets/raw/day-01/script.json",
+      "role": "script",
+      "sha256": "e3dea4f704480c276d3c40e0984140bf4da6677f56bdf98e28495add2a13de18"
+    }
+  ],
+  "internal_rehearsal": true,
+  "judge": {
+    "file": "judge.json",
+    "status": "partial"
+  },
+  "models": [
+    {
+      "model": "claude-opus-5-5",
+      "role": "take choice (or the score fallback, recorded in inputs.json)"
+    },
+    {
+      "model": "whisper-cli large-v3-turbo",
+      "role": "transcript and QC re-transcription"
+    },
+    {
+      "model": "jev-latest",
+      "role": "sensitive-scan image check"
+    }
+  ],
+  "outputs": [
+    {
+      "bytes": 7180,
+      "path": "cut-sheet.md",
+      "role": "pack-file",
+      "sha256": "f324b2a128b04f530a1dff1bce4a238388b6d860c48f8cb854268c57ee3e002d"
+    },
+    {
+      "bytes": 22815,
+      "path": "edl.json",
+      "role": "pack-file",
+      "sha256": "1f13f46487bdb00c1ebf9a6679e1c87afc847db86d09155329c3796647f99d8d"
+    },
+    {
+      "bytes": 38577,
+      "path": "qc.json",
+      "role": "pack-file",
+      "sha256": "30a9ee2c16b25f0f34d5bd247904aa234cfee11b8cab56fa6ed664ea375206d4"
+    },
+    {
+      "bytes": 438,
+      "path": "judge.json",
+      "role": "pack-file",
+      "sha256": "a46929d167906dcbc52d31dcd4336c278167d5170a5f56df7b1710fc585abeff"
+    },
+    {
+      "bytes": 1313,
+      "path": "redactions.json",
+      "role": "pack-file",
+      "sha256": "e02386f23c16345c10d05e1279c243735f63ce168c8c3b9dbaf8b16e85f31096"
+    },
+    {
+      "bytes": 575,
+      "path": "rights.json",
+      "role": "pack-file",
+      "sha256": "1972682d363ec54b889753542f9ad883275691b1b6d0d584e6d23f04398dc8eb"
+    },
+    {
+      "bytes": 773720,
+      "path": "cover.png",
+      "role": "pack-file",
+      "sha256": "8129c9b04f92643d9f0d78c934890712d29e4d6bb76a642d30dc0819d023ca7e"
+    },
+    {
+      "bytes": 1685566,
+      "path": "proxy-480.mp4",
+      "role": "pack-file",
+      "sha256": "3905acf4673e3c2d17763dea78ffcf5a1dde547539b35032169571bdd53dd95d"
+    },
+    {
+      "bytes": 1018,
+      "path": "captions.vtt",
+      "role": "pack-file",
+      "sha256": "bfaf53ff1cffe652d5ab4b8611afe9067320607d836d53dc2c5c8b31d422d0a8"
+    },
+    {
+      "bytes": 195,
+      "path": "caption-ig.txt",
+      "role": "pack-file",
+      "sha256": "cbbe2b8328a8d37495ba221bb6d85b20a58d4fa07e3f3e10737c9cf44c5c1f05"
+    },
+    {
+      "bytes": 109,
+      "path": "caption-tiktok.txt",
+      "role": "pack-file",
+      "sha256": "6cb6947c153fdffc0f59460aa6ff5fa7a0363c8898a14385633864ed18dc27f5"
+    },
+    {
+      "bytes": 1752,
+      "path": "post-checklist.md",
+      "role": "pack-file",
+      "sha256": "f5ab646f38827d2aa064f7c8385341baa29d9538a17f782f6eebfed2adc27885"
+    },
+    {
+      "bytes": 217919,
+      "path": "review.html",
+      "role": "pack-file",
+      "sha256": "8dbdf06b8e5ad81a020e79be4f4d2718eba4d7b96a088b80886e06093790007b"
+    },
+    {
+      "bytes": 25364143,
+      "path": "final-9x16.mp4",
+      "role": "pack-file",
+      "sha256": "090d216458c6637f64935d4d651f27b627d7a9cef2ca2c60ecdb8f4e940eabc4"
+    },
+    {
+      "bytes": 365598,
+      "path": "original-excerpts-360.mp4",
+      "role": "pack-file",
+      "sha256": "967b4d1cd21b85f14e987b5986dcff24d610f75b830c8041c1908f9a7b639543"
+    },
+    {
+      "bytes": 2965,
+      "path": "excerpts.json",
+      "role": "pack-file",
+      "sha256": "57b60aa36bfd8fadb8cc0b9ad08586d09cf439bcfdd261cb44482a152122fc7e"
+    },
+    {
+      "bytes": 4526,
+      "path": "caption-schedule.json",
+      "role": "pack-file",
+      "sha256": "b5e020b2949a35e22eb52d72b0cf2b91cf108a9e37e9096c346cc95f13bcab20"
+    },
+    {
+      "bytes": 23033,
+      "path": "inputs.json",
+      "role": "pack-file",
+      "sha256": "5084a0615dfda62a3fcf4241795a02036776207b1c732b4f32b091805c56b4dd"
+    },
+    {
+      "bytes": 624768,
+      "path": "proof-shot.png",
+      "role": "pack-file",
+      "sha256": "a252b34e378c010b0c0f9ff990d7bde6debb52263810937a79a3d8ee903d1fec"
+    }
+  ],
+  "pipeline": "cut",
+  "postable": false,
+  "postable_why": "internal rehearsal",
+  "prompt_versions": {
+    "take-choice": "cut-takes-v1"
+  },
+  "qc": {
+    "file": "qc.json",
+    "final_sha256": "090d216458c6637f64935d4d651f27b627d7a9cef2ca2c60ecdb8f4e940eabc4",
+    "needs_person": [
+      "sensitive.human_tick"
+    ],
+    "passed": true,
+    "required": 57,
+    "required_passed": 57,
+    "sha256": "30a9ee2c16b25f0f34d5bd247904aa234cfee11b8cab56fa6ed664ea375206d4"
+  },
+  "rights": {
+    "ai_disclosure": "synthetic voice (macOS text-to-speech, voices Samantha and Daniel); no generated face or person",
+    "inputs": [
+      "assets/raw/day-01/rehearsal-session.mp4",
+      "assets/raw/day-01/script.json"
+    ],
+    "internal_rehearsal": true,
+    "licence": "internal use only; the synthetic voice and the replay are ours, no third-party material, no person recorded",
+    "scope": "not postable: internal rehearsal, review and QC proof only",
+    "source": "internal rehearsal: a terminal replay of real engine output, read by a synthetic voice (macOS text-to-speech)"
+  },
+  "run_id": "cut-20261119T151202Z-a99e20",
+  "schema_version": 1,
+  "tools": {
+    "ffmpeg": "9.0.2",
+    "ffprobe": "9.0.2",
+    "hyperframes": "0.9.70",
+    "tesseract": "5.5.4",
+    "whisper-cli": "1.9.5_2",
+    "whisper-model": "large-v3-turbo"
+  },
+  "version": 2
+}

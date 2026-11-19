@@ -1,0 +1,802 @@
+{
+  "candidates": [
+    {
+      "text": "We said no to free trials.",
+      "type": "contrarian"
+    },
+    {
+      "text": "There is no free trial.",
+      "type": "reveal"
+    },
+    {
+      "text": "Why we skipped the free trial.",
+      "type": "question"
+    },
+    {
+      "text": "14 days, no questions asked.",
+      "type": "number"
+    },
+    {
+      "text": "A refund deletes your account data.",
+      "type": "reveal"
+    },
+    {
+      "text": "Free trials are the wrong promise.",
+      "type": "contrarian"
+    },
+    {
+      "text": "I rejected the free trial.",
+      "type": "confession"
+    },
+    {
+      "text": "Why no cheaper first month?",
+      "type": "question"
+    },
+    {
+      "text": "What happens when you ask for a refund?",
+      "type": "question"
+    },
+    {
+      "text": "Your data disappears after a refund.",
+      "type": "stakes"
+    },
+    {
+      "text": "Ask for a refund, lose your data.",
+      "type": "stakes"
+    },
+    {
+      "text": "Refund means the data goes too.",
+      "type": "stakes"
+    },
+    {
+      "text": "Month one costs the tier price.",
+      "type": "reveal"
+    },
+    {
+      "text": "No discount on month one.",
+      "type": "contrarian"
+    },
+    {
+      "text": "We weighed a free trial.",
+      "type": "confession"
+    },
+    {
+      "text": "Free trial or refund? We chose.",
+      "type": "question"
+    },
+    {
+      "text": "Would you trust a refund promise?",
+      "type": "question"
+    },
+    {
+      "text": "14 days to change your mind.",
+      "type": "number"
+    },
+    {
+      "text": "Change your mind within 14 days.",
+      "type": "number"
+    },
+    {
+      "text": "No questions asked means none.",
+      "type": "reveal"
+    },
+    {
+      "text": "Nobody will ask why you left.",
+      "type": "relatable"
+    },
+    {
+      "text": "We chose the refund over the trial.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Our refund has one catch.",
+      "type": "reveal"
+    },
+    {
+      "text": "The refund promise has a catch.",
+      "type": "stakes"
+    },
+    {
+      "text": "Ask for your money back. Seriously.",
+      "type": "relatable"
+    },
+    {
+      "text": "14 days. Money back. No questions.",
+      "type": "number"
+    },
+    {
+      "text": "Why I ruled out free trials.",
+      "type": "confession"
+    },
+    {
+      "text": "Free trial: rejected. Refund: accepted.",
+      "type": "contrarian"
+    },
+    {
+      "text": "We don't do free trials.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Pay first, refund if it's wrong.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Leave within 14 days, no questions.",
+      "type": "number"
+    },
+    {
+      "text": "Is a refund better than free?",
+      "type": "question"
+    },
+    {
+      "text": "What do you lose in a refund?",
+      "type": "question"
+    },
+    {
+      "text": "Refund it and the data's gone.",
+      "type": "stakes"
+    },
+    {
+      "text": "A cheaper first month? Rejected.",
+      "type": "reveal"
+    },
+    {
+      "text": "A higher first month? Also rejected.",
+      "type": "reveal"
+    },
+    {
+      "text": "Our whole trial policy fits here.",
+      "type": "reveal"
+    },
+    {
+      "text": "Our trial policy is a refund.",
+      "type": "reveal"
+    },
+    {
+      "text": "Try it for 14 days.",
+      "type": "number"
+    },
+    {
+      "text": "14 days to say no.",
+      "type": "number"
+    },
+    {
+      "text": "We refund you without asking why.",
+      "type": "relatable"
+    },
+    {
+      "text": "Why a refund beats a trial.",
+      "type": "contrarian"
+    },
+    {
+      "text": "A refund wipes your account data.",
+      "type": "stakes"
+    },
+    {
+      "text": "I get why you want a trial.",
+      "type": "relatable"
+    },
+    {
+      "text": "Everyone expects a free trial. We refused.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Free trials felt wrong to me.",
+      "type": "confession"
+    },
+    {
+      "text": "The decision we argued about longest.",
+      "type": "question"
+    },
+    {
+      "text": "Month one is the real test.",
+      "type": "reveal"
+    },
+    {
+      "text": "Refund policy first, trial never.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Can a refund replace a trial?",
+      "type": "question"
+    }
+  ],
+  "day": 6,
+  "filter_dropped": [
+    {
+      "reason": "8 words (need 2 to 6)",
+      "text": "What happens when you ask for a refund?"
+    },
+    {
+      "reason": "7 words (need 2 to 6)",
+      "text": "Ask for a refund, lose your data."
+    },
+    {
+      "reason": "spoken time over 2 s",
+      "text": "Free trial or refund? We chose."
+    },
+    {
+      "reason": "7 words (need 2 to 6)",
+      "text": "We chose the refund over the trial."
+    },
+    {
+      "reason": "spoken time over 2 s",
+      "text": "Ask for your money back. Seriously."
+    },
+    {
+      "reason": "spoken time over 2 s",
+      "text": "14 days. Money back. No questions."
+    },
+    {
+      "reason": "7 words (need 2 to 6)",
+      "text": "What do you lose in a refund?"
+    },
+    {
+      "reason": "spoken time over 2 s",
+      "text": "A higher first month? Also rejected."
+    },
+    {
+      "reason": "7 words (need 2 to 6)",
+      "text": "I get why you want a trial."
+    },
+    {
+      "reason": "7 words (need 2 to 6)",
+      "text": "Everyone expects a free trial. We refused."
+    }
+  ],
+  "filter_kept": 40,
+  "final": {
+    "chosen_by": "grok",
+    "jev_rank": 1,
+    "text": "Our refund has one catch.",
+    "type": "reveal"
+  },
+  "finalists": [
+    {
+      "key": "h18",
+      "text": "Our refund has one catch.",
+      "type": "reveal"
+    },
+    {
+      "key": "h19",
+      "text": "The refund promise has a catch.",
+      "type": "stakes"
+    },
+    {
+      "key": "h38",
+      "text": "Refund policy first, trial never.",
+      "type": "past-vs-future"
+    },
+    {
+      "key": "h39",
+      "text": "Can a refund replace a trial?",
+      "type": "question"
+    },
+    {
+      "key": "h32",
+      "text": "We refund you without asking why.",
+      "type": "relatable"
+    }
+  ],
+  "gate_passed": 14,
+  "gates": [
+    {
+      "held_out": null,
+      "hype": 0.25,
+      "key": "h00",
+      "promise": 0.21,
+      "supported": 0.94,
+      "text": "We said no to free trials.",
+      "two_viewer": 0.65,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.11,
+      "key": "h01",
+      "promise": 0.2,
+      "supported": 0.99,
+      "text": "There is no free trial.",
+      "two_viewer": 0.41,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.1,
+      "key": "h02",
+      "promise": 0.03,
+      "supported": 0.15,
+      "text": "Why we skipped the free trial.",
+      "two_viewer": 0.65,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.21,
+      "key": "h03",
+      "promise": 0.39,
+      "supported": 0.94,
+      "text": "14 days, no questions asked.",
+      "two_viewer": 0.43,
+      "type": "number"
+    },
+    {
+      "held_out": null,
+      "hype": 0.18,
+      "key": "h04",
+      "promise": 0.29,
+      "supported": 0.97,
+      "text": "A refund deletes your account data.",
+      "two_viewer": 0.56,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.2,
+      "key": "h05",
+      "promise": 0.06,
+      "supported": 0.08,
+      "text": "Free trials are the wrong promise.",
+      "two_viewer": 0.57,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.08,
+      "key": "h06",
+      "promise": 0.05,
+      "supported": 0.75,
+      "text": "I rejected the free trial.",
+      "two_viewer": 0.46,
+      "type": "confession"
+    },
+    {
+      "held_out": "Jev: promise",
+      "hype": 0.05,
+      "key": "h07",
+      "promise": 0.86,
+      "supported": 0.64,
+      "text": "Why no cheaper first month?",
+      "two_viewer": 0.66,
+      "type": "question"
+    },
+    {
+      "held_out": null,
+      "hype": 0.12,
+      "key": "h08",
+      "promise": 0.25,
+      "supported": 0.94,
+      "text": "Your data disappears after a refund.",
+      "two_viewer": 0.58,
+      "type": "stakes"
+    },
+    {
+      "held_out": null,
+      "hype": 0.08,
+      "key": "h09",
+      "promise": 0.22,
+      "supported": 0.96,
+      "text": "Refund means the data goes too.",
+      "two_viewer": 0.57,
+      "type": "stakes"
+    },
+    {
+      "held_out": "Jev: promise",
+      "hype": 0.01,
+      "key": "h10",
+      "promise": 0.94,
+      "supported": 0.97,
+      "text": "Month one costs the tier price.",
+      "two_viewer": 0.34,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: promise",
+      "hype": 0.03,
+      "key": "h11",
+      "promise": 0.83,
+      "supported": 0.84,
+      "text": "No discount on month one.",
+      "two_viewer": 0.39,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.03,
+      "key": "h12",
+      "promise": 0.02,
+      "supported": 0.92,
+      "text": "We weighed a free trial.",
+      "two_viewer": 0.31,
+      "type": "confession"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.13,
+      "key": "h13",
+      "promise": 0.1,
+      "supported": 0.32,
+      "text": "Would you trust a refund promise?",
+      "two_viewer": 0.62,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.04,
+      "key": "h14",
+      "promise": 0.25,
+      "supported": 0.89,
+      "text": "14 days to change your mind.",
+      "two_viewer": 0.38,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.05,
+      "key": "h15",
+      "promise": 0.14,
+      "supported": 0.84,
+      "text": "Change your mind within 14 days.",
+      "two_viewer": 0.29,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.07,
+      "key": "h16",
+      "promise": 0.17,
+      "supported": 0.73,
+      "text": "No questions asked means none.",
+      "two_viewer": 0.43,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.07,
+      "key": "h17",
+      "promise": 0.06,
+      "supported": 0.17,
+      "text": "Nobody will ask why you left.",
+      "two_viewer": 0.48,
+      "type": "relatable"
+    },
+    {
+      "held_out": null,
+      "hype": 0.23,
+      "key": "h18",
+      "promise": 0.23,
+      "supported": 0.73,
+      "text": "Our refund has one catch.",
+      "two_viewer": 0.69,
+      "type": "reveal"
+    },
+    {
+      "held_out": null,
+      "hype": 0.14,
+      "key": "h19",
+      "promise": 0.19,
+      "supported": 0.77,
+      "text": "The refund promise has a catch.",
+      "two_viewer": 0.65,
+      "type": "stakes"
+    },
+    {
+      "held_out": null,
+      "hype": 0.05,
+      "key": "h20",
+      "promise": 0.03,
+      "supported": 0.55,
+      "text": "Why I ruled out free trials.",
+      "two_viewer": 0.6,
+      "type": "confession"
+    },
+    {
+      "held_out": null,
+      "hype": 0.1,
+      "key": "h21",
+      "promise": 0.21,
+      "supported": 0.8,
+      "text": "Free trial: rejected. Refund: accepted.",
+      "two_viewer": 0.59,
+      "type": "contrarian"
+    },
+    {
+      "held_out": null,
+      "hype": 0.13,
+      "key": "h22",
+      "promise": 0.09,
+      "supported": 0.94,
+      "text": "We don't do free trials.",
+      "two_viewer": 0.56,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: promise",
+      "hype": 0.09,
+      "key": "h23",
+      "promise": 0.69,
+      "supported": 0.6,
+      "text": "Pay first, refund if it's wrong.",
+      "two_viewer": 0.57,
+      "type": "past-vs-future"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.1,
+      "key": "h24",
+      "promise": 0.27,
+      "supported": 0.7,
+      "text": "Leave within 14 days, no questions.",
+      "two_viewer": 0.43,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.06,
+      "key": "h25",
+      "promise": 0.28,
+      "supported": 0.48,
+      "text": "Is a refund better than free?",
+      "two_viewer": 0.6,
+      "type": "question"
+    },
+    {
+      "held_out": null,
+      "hype": 0.06,
+      "key": "h26",
+      "promise": 0.36,
+      "supported": 0.94,
+      "text": "Refund it and the data's gone.",
+      "two_viewer": 0.53,
+      "type": "stakes"
+    },
+    {
+      "held_out": "Jev: promise",
+      "hype": 0.05,
+      "key": "h27",
+      "promise": 0.79,
+      "supported": 0.95,
+      "text": "A cheaper first month? Rejected.",
+      "two_viewer": 0.48,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.05,
+      "key": "h28",
+      "promise": 0.14,
+      "supported": 0.47,
+      "text": "Our whole trial policy fits here.",
+      "two_viewer": 0.24,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.07,
+      "key": "h29",
+      "promise": 0.14,
+      "supported": 0.53,
+      "text": "Our trial policy is a refund.",
+      "two_viewer": 0.39,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.18,
+      "key": "h30",
+      "promise": 0.04,
+      "supported": 0.01,
+      "text": "Try it for 14 days.",
+      "two_viewer": 0.25,
+      "type": "number"
+    },
+    {
+      "held_out": null,
+      "hype": 0.28,
+      "key": "h31",
+      "promise": 0.09,
+      "supported": 0.66,
+      "text": "14 days to say no.",
+      "two_viewer": 0.58,
+      "type": "number"
+    },
+    {
+      "held_out": null,
+      "hype": 0.44,
+      "key": "h32",
+      "promise": 0.45,
+      "supported": 0.92,
+      "text": "We refund you without asking why.",
+      "two_viewer": 0.7,
+      "type": "relatable"
+    },
+    {
+      "held_out": "Jev: hype",
+      "hype": 0.62,
+      "key": "h33",
+      "promise": 0.04,
+      "supported": 0.25,
+      "text": "Why a refund beats a trial.",
+      "two_viewer": 0.69,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.31,
+      "key": "h34",
+      "promise": 0.09,
+      "supported": 0.86,
+      "text": "A refund wipes your account data.",
+      "two_viewer": 0.4,
+      "type": "stakes"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.03,
+      "key": "h35",
+      "promise": 0.07,
+      "supported": 0.13,
+      "text": "Free trials felt wrong to me.",
+      "two_viewer": 0.44,
+      "type": "confession"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.18,
+      "key": "h36",
+      "promise": 0.0,
+      "supported": 0.07,
+      "text": "The decision we argued about longest.",
+      "two_viewer": 0.54,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.36,
+      "key": "h37",
+      "promise": 0.07,
+      "supported": 0.3,
+      "text": "Month one is the real test.",
+      "two_viewer": 0.46,
+      "type": "reveal"
+    },
+    {
+      "held_out": null,
+      "hype": 0.39,
+      "key": "h38",
+      "promise": 0.2,
+      "supported": 0.57,
+      "text": "Refund policy first, trial never.",
+      "two_viewer": 0.61,
+      "type": "past-vs-future"
+    },
+    {
+      "held_out": null,
+      "hype": 0.09,
+      "key": "h39",
+      "promise": 0.04,
+      "supported": 0.51,
+      "text": "Can a refund replace a trial?",
+      "two_viewer": 0.74,
+      "type": "question"
+    }
+  ],
+  "generated": 50,
+  "generator": {
+    "lane": "sonnet",
+    "model": "claude-sonnet-5-5",
+    "why": "DeepSeek not used: DeepSeek needs a person's SPEND approval of $0.4 for script:hook-variants:2026-W48 (this spend is above the no-approval limit; approved_ref is required; this re"
+  },
+  "hook_row": "hok_344844ec5fa841bb07a9",
+  "idea": {
+    "angle": "We picked a no-questions 14-day money-back promise over a free trial, and a refund deletes the account data.",
+    "pillar": "decisions",
+    "title": "No Free Trial, Here's Why"
+  },
+  "pair_rank": [
+    {
+      "answered": 14,
+      "key": "h18",
+      "pairs": 14,
+      "score": 8.2,
+      "text": "Our refund has one catch."
+    },
+    {
+      "answered": 14,
+      "key": "h19",
+      "pairs": 14,
+      "score": 7.87,
+      "text": "The refund promise has a catch."
+    },
+    {
+      "answered": 14,
+      "key": "h38",
+      "pairs": 14,
+      "score": 7.5,
+      "text": "Refund policy first, trial never."
+    },
+    {
+      "answered": 14,
+      "key": "h39",
+      "pairs": 14,
+      "score": 7.35,
+      "text": "Can a refund replace a trial?"
+    },
+    {
+      "answered": 14,
+      "key": "h32",
+      "pairs": 14,
+      "score": 7.04,
+      "text": "We refund you without asking why."
+    },
+    {
+      "answered": 14,
+      "key": "h21",
+      "pairs": 14,
+      "score": 7.02,
+      "text": "Free trial: rejected. Refund: accepted."
+    },
+    {
+      "answered": 14,
+      "key": "h20",
+      "pairs": 14,
+      "score": 5.55,
+      "text": "Why I ruled out free trials."
+    },
+    {
+      "answered": 14,
+      "key": "h00",
+      "pairs": 14,
+      "score": 5.47,
+      "text": "We said no to free trials."
+    }
+  ],
+  "retrieved": [
+    {
+      "hook_id": "hok_397cd4cb089761d1e4f6",
+      "hook_type": "contrarian",
+      "similarity": 0.3075,
+      "source_url": "https://www.youtube.com/shorts/TJ2GD_w-bAY",
+      "text": "LET GO of your $20 tasks."
+    },
+    {
+      "hook_id": "hok_9f3273f1088d2736e2d3",
+      "hook_type": "number",
+      "similarity": 0.2754,
+      "source_url": "https://www.youtube.com/shorts/H5LUL3750zk",
+      "text": "$148: the price of dinner or a diamond."
+    },
+    {
+      "hook_id": "hok_db0473706c97a6a3cbf1",
+      "hook_type": "question",
+      "similarity": 0.2737,
+      "source_url": "https://www.youtube.com/watch?v=9C5hLJ1bIzk",
+      "text": "I Tested ChatGPT's New Business Platform. Should You Switch?"
+    },
+    {
+      "hook_id": "hok_1f402d0e0202164d8cc0",
+      "hook_type": "reveal",
+      "similarity": 0.2666,
+      "source_url": "https://www.youtube.com/watch?v=HiK0ztFJsm4",
+      "text": "How to Get Rich as a Startup Founder (and How Not To)"
+    },
+    {
+      "hook_id": "hok_23376e51cfa8a6f37717",
+      "hook_type": "reveal",
+      "similarity": 0.2549,
+      "source_url": "https://www.youtube.com/shorts/2BZ38nJ9ItY",
+      "text": "The billion-dollar app built around one addictive loop"
+    }
+  ],
+  "scroll_check": {
+    "pick": 0,
+    "reason": "\"Our refund has one catch\" is the only line that stops a thumb, and I still trust them because naming the catch beats hiding a data wipe inside a no-questions refund.",
+    "scores": [
+      5.0,
+      4.0,
+      2.0,
+      2.0,
+      3.0
+    ]
+  }
+}

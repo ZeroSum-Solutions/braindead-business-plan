@@ -1,0 +1,1052 @@
+{
+  "method": {
+    "jev": "TypeSafe Jev jev-latest, one noul question per claim, p(supported); keyed by claim text + evidence quotes",
+    "sol": "GPT-6.1 Sol via codex exec (subscription), verdict per claim; counts only when the cached verdict's fingerprint (prompt, claim text, evidence id/url/quote) matches the claim now",
+    "unsourced_if": "Sol verdict is not exactly 'supported' (partial, unsupported, unknown or stale all fail), or Jev p(supported) < 0.5"
+  },
+  "pages": {
+    "crm-booking-inside-tools-you-already-use": {
+      "claims": [
+        {
+          "claim": "Zero Sum Solutions, a business systems studio in Los Angeles, fixes the costliest workflow in an established business inside the software the business already pays for.",
+          "id": "C1",
+          "jev_p_supported": 0.9,
+          "problems": [],
+          "sol": {
+            "id": "C1",
+            "reason": "E1 states the location, workflow focus and existing-software approach; E2 establishes both names.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "Its page for small agencies starts with one intake for enquiries, a discovery-call booking link and proposal reminders.",
+          "id": "C2",
+          "jev_p_supported": 0.82,
+          "problems": [],
+          "sol": {
+            "id": "C2",
+            "reason": "E3 lists all three starting elements; E4 identifies small agencies as the audience.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "The work happens inside the tools you already pay for: your CRM, your email and calendar, and the forms on your website.",
+          "id": "C3",
+          "jev_p_supported": 0.94,
+          "problems": [],
+          "sol": {
+            "id": "C3",
+            "reason": "E5 explicitly names the existing CRM, email, calendar and website forms.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "Its list of who it works with names jewelers, ceramics and craft studios, gyms and fitness studios and small agencies.",
+          "id": "C4",
+          "jev_p_supported": 0.84,
+          "problems": [],
+          "sol": {
+            "id": "C4",
+            "reason": "E6 lists all four named business groups.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "Zero Sum is Devin Wiggins, one person accountable from the first call to the handover.",
+          "id": "C5",
+          "jev_p_supported": 0.64,
+          "problems": [],
+          "sol": {
+            "id": "C5",
+            "reason": "E7 explicitly identifies Devin Wiggins and his accountability from first call through handover.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "For a small agency it starts with three things.",
+          "id": "C6",
+          "jev_p_supported": 0.81,
+          "problems": [],
+          "sol": {
+            "id": "C6",
+            "reason": "E3 lists three starting elements, and E4 establishes the small-agency context.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "Form, email and LinkedIn enquiries land in one record, with an owner for each.",
+          "id": "C7",
+          "jev_p_supported": 0.94,
+          "problems": [],
+          "sol": {
+            "id": "C7",
+            "reason": "E8 states the same enquiry sources, shared record and ownership.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "A booking link for discovery calls writes each call to the same record.",
+          "id": "C8",
+          "jev_p_supported": 0.74,
+          "problems": [],
+          "sol": {
+            "id": "C8",
+            "reason": "E9 describes discovery-call booking that writes the call to the same record.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "Each open proposal has a next step and a date, and its owner is reminded when it comes due.",
+          "id": "C9",
+          "jev_p_supported": 0.85,
+          "problems": [],
+          "sol": {
+            "id": "C9",
+            "reason": "E10 explicitly states the next step, date and reminder to the owner.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "The aim is a working first workflow within four weeks.",
+          "id": "C10",
+          "jev_p_supported": 0.91,
+          "problems": [],
+          "sol": {
+            "id": "C10",
+            "reason": "E11 states the four-week aim, preserving its qualification as an aim.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "Dates depend on access to your systems and are set in your quote.",
+          "id": "C11",
+          "jev_p_supported": 0.95,
+          "problems": [],
+          "sol": {
+            "id": "C11",
+            "reason": "E12 states both the access dependency and dates being set in the quote.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "You do not have to change software.",
+          "id": "C12",
+          "jev_p_supported": 0.87,
+          "problems": [],
+          "sol": {
+            "id": "C12",
+            "reason": "E13 explicitly answers that changing software is unnecessary.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "The work happens inside the tools you already pay for.",
+          "id": "C13",
+          "jev_p_supported": 0.97,
+          "problems": [],
+          "sol": {
+            "id": "C13",
+            "reason": "E14 states the same existing-tools approach.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "If one of them will not allow outside access, the read-only check finds that out before any build starts.",
+          "id": "C14",
+          "jev_p_supported": 0.91,
+          "problems": [],
+          "sol": {
+            "id": "C14",
+            "reason": "E15 states the same access condition and check before building.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "Read-only access comes first, and write access comes only for a build you approved.",
+          "id": "C15",
+          "jev_p_supported": 0.96,
+          "problems": [],
+          "sol": {
+            "id": "C15",
+            "reason": "E16 explicitly establishes read-only access first and write access only for an approved build.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "Zero Sum says there is no new system for your team to learn first.",
+          "id": "C16",
+          "jev_p_supported": 0.9,
+          "problems": [],
+          "sol": {
+            "id": "C16",
+            "reason": "E17 contains the statement attributed to Zero Sum.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "One way to start is a free 30-minute call with Devin.",
+          "id": "C17",
+          "jev_p_supported": 0.63,
+          "problems": [],
+          "sol": {
+            "id": "C17",
+            "reason": "E18 establishes a free 30-minute starting call; E19 names Devin.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "No purchase is required.",
+          "id": "C18",
+          "jev_p_supported": 0.96,
+          "problems": [],
+          "sol": {
+            "id": "C18",
+            "reason": "E20 explicitly states that no purchase is required.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "You leave with a suggested first step, or a plain answer that it is not a fit.",
+          "id": "C19",
+          "jev_p_supported": 0.81,
+          "problems": [],
+          "sol": {
+            "id": "C19",
+            "reason": "E21 and E22 together state both possible outcomes.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "Step 1 of the work is a paid read-only check: five hours on your own systems, a live sample, a written go or no-go and a fixed quote.",
+          "id": "C20",
+          "jev_p_supported": 0.85,
+          "problems": [],
+          "sol": {
+            "id": "C20",
+            "reason": "E23 establishes the paid first step, five hours, own systems, live sample, written decision and fixed quote.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "You approve each step before it starts.",
+          "id": "C21",
+          "jev_p_supported": 0.97,
+          "problems": [],
+          "sol": {
+            "id": "C21",
+            "reason": "E24 states the same approval requirement before each step.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "Before building, you and Devin agree the tests the workflow must pass.",
+          "id": "C22",
+          "jev_p_supported": 0.93,
+          "problems": [],
+          "sol": {
+            "id": "C22",
+            "reason": "E25 states that the client and Devin agree required tests before building.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "AI agents do parts of the build; Devin checks the result before you see it, and you approve what ships.",
+          "id": "C23",
+          "jev_p_supported": 0.96,
+          "problems": [],
+          "sol": {
+            "id": "C23",
+            "reason": "E26 states the same agent involvement, Devin review and client approval.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "[schema] name: the studio's own structured data names it Zero Sum Solutions, also called Zero Sum.",
+          "id": "C24",
+          "jev_p_supported": 0.59,
+          "problems": [],
+          "sol": {
+            "id": "C24",
+            "reason": "E2 explicitly supplies Zero Sum Solutions as name and Zero Sum as alternateName.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "[schema] description: Zero Sum is a business systems studio in Los Angeles that fixes the costliest workflow in an established business first, inside the software the business already pays for.",
+          "id": "C25",
+          "jev_p_supported": 0.88,
+          "problems": [],
+          "sol": {
+            "id": "C25",
+            "reason": "E1 states every fact included in the schema description.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "[schema] address: the studio's own structured data lists Los Angeles, region CA.",
+          "id": "C26",
+          "jev_p_supported": 0.86,
+          "problems": [],
+          "sol": {
+            "id": "C26",
+            "reason": "E27 explicitly supplies Los Angeles as addressLocality and CA as addressRegion.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "[schema] founder: the studio's own page data names Devin Wiggins as its founder.",
+          "id": "C27",
+          "jev_p_supported": 0.82,
+          "problems": [],
+          "sol": {
+            "id": "C27",
+            "reason": "E28 explicitly names Devin Wiggins in the founder field.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "[schema] areaServed: the studio works in person across Southern California and remotely everywhere else.",
+          "id": "C28",
+          "jev_p_supported": 0.8,
+          "problems": [],
+          "sol": {
+            "id": "C28",
+            "reason": "E29 explicitly states in-person coverage across Southern California and remote coverage everywhere else.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "[schema] areaServed: the studio's own structured data names the United States as an area served.",
+          "id": "C29",
+          "jev_p_supported": 0.57,
+          "problems": [],
+          "sol": {
+            "id": "C29",
+            "reason": "E30 explicitly names United States in the areaServed field.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "[schema] offer: Zero Sum offers a website audit that says what holds the site back, in the order to fix it.",
+          "id": "C30",
+          "jev_p_supported": 0.68,
+          "problems": [],
+          "sol": {
+            "id": "C30",
+            "reason": "E31 describes the website audit and its ordered recommendations.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "[schema] logo: https://zerosumsolutions.com/apple-icon.png returns HTTP 200 with content-type image/png.",
+          "id": "C31",
+          "jev_p_supported": 0.83,
+          "problems": [],
+          "sol": {
+            "id": "C31",
+            "reason": "E32–E33 confirm the URL, HTTP 200 and PNG content type. A person must confirm the image is the studio's logo.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "[schema] sameAs: the GitHub organization page at https://github.com/ZeroSum-Solutions lists Website: https://zerosumsolutions.com.",
+          "id": "C32",
+          "jev_p_supported": 0.68,
+          "problems": [],
+          "sol": {
+            "id": "C32",
+            "reason": "E34–E35 support the GitHub URL and website listing. A person must confirm organizational identity before using sameAs.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        }
+      ],
+      "sol_model": "gpt-6.1-sol",
+      "unsourced": []
+    },
+    "fix-costliest-workflow-with-software-you-pay-for": {
+      "claims": [
+        {
+          "claim": "Zero Sum fixes one costly workflow at a time, inside the tools you already have, with no rip and replace.",
+          "id": "C1",
+          "jev_p_supported": 0.52,
+          "problems": [],
+          "sol": {
+            "id": "C1",
+            "reason": "E1 states the workflow focus, use of existing tools, and no replacement.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "Zero Sum Solutions is a business systems studio in Los Angeles.",
+          "id": "C2",
+          "jev_p_supported": 0.9,
+          "problems": [],
+          "sol": {
+            "id": "C2",
+            "reason": "E2 gives the studio type and location; E3 establishes Zero Sum Solutions and Zero Sum as names.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "Read-only access comes first, you and Devin agree the tests before anything is built, and you approve each milestone before it starts.",
+          "id": "C3",
+          "jev_p_supported": 0.94,
+          "problems": [],
+          "sol": {
+            "id": "C3",
+            "reason": "E4 explicitly states all three access, testing, and milestone approval conditions.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "The tools it works inside include point of sale, scheduling and booking, CRM, accounting and e-commerce.",
+          "id": "C4",
+          "jev_p_supported": 0.7,
+          "problems": [],
+          "sol": {
+            "id": "C4",
+            "reason": "E5 lists every tool category named in the claim.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "Zero Sum says the work falls in the gaps between good software.",
+          "id": "C5",
+          "jev_p_supported": 0.67,
+          "problems": [],
+          "sol": {
+            "id": "C5",
+            "reason": "E6 states that the work falls in gaps between good software.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "It gives scenes in an owner's words.",
+          "id": "C6",
+          "jev_p_supported": 0.67,
+          "problems": [],
+          "sol": {
+            "id": "C6",
+            "reason": "E7 explicitly describes scenes in an owner's words.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "An enquiry arrives on Friday afternoon and nobody answers it until Tuesday.",
+          "id": "C7",
+          "jev_p_supported": 0.96,
+          "problems": [],
+          "sol": {
+            "id": "C7",
+            "reason": "E8 states the Friday afternoon arrival and Tuesday response.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "Bookings live in one app and invoices in another, so someone types them in twice.",
+          "id": "C8",
+          "jev_p_supported": 0.87,
+          "problems": [],
+          "sol": {
+            "id": "C8",
+            "reason": "E9 describes bookings and invoices in separate apps with duplicate manual entry.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "Only one person knows how the month-end report gets made.",
+          "id": "C9",
+          "jev_p_supported": 0.97,
+          "problems": [],
+          "sol": {
+            "id": "C9",
+            "reason": "E10 states the claim verbatim.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "Zero Sum says most established businesses already pay for good software.",
+          "id": "C10",
+          "jev_p_supported": 0.94,
+          "problems": [],
+          "sol": {
+            "id": "C10",
+            "reason": "E11 states exactly the proposition attributed to Zero Sum.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "Access is checked before any promise is made.",
+          "id": "C11",
+          "jev_p_supported": 0.66,
+          "problems": [],
+          "sol": {
+            "id": "C11",
+            "reason": "E12 explicitly places access checking before any promise.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "The check is five hours of read-only work on your own systems, with a live sample.",
+          "id": "C12",
+          "jev_p_supported": 0.66,
+          "problems": [],
+          "sol": {
+            "id": "C12",
+            "reason": "E13 specifies five hours, read-only work, the customer's systems, and a live sample.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "You get a written go or no-go and a fixed quote.",
+          "id": "C13",
+          "jev_p_supported": 0.95,
+          "problems": [],
+          "sol": {
+            "id": "C13",
+            "reason": "E14 explicitly promises a written go or no-go and a fixed quote.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "If your software blocks access during the check, the work stops there and you get the reason in writing.",
+          "id": "C14",
+          "jev_p_supported": 0.94,
+          "problems": [],
+          "sol": {
+            "id": "C14",
+            "reason": "E15 states the access-blocking condition, work stoppage, and written explanation.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "Zero Sum looks before it touches, and write access comes later, only for a build you approved.",
+          "id": "C15",
+          "jev_p_supported": 0.91,
+          "problems": [],
+          "sol": {
+            "id": "C15",
+            "reason": "E16 states that inspection precedes changes and write access requires an approved build.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "If you want to replace all your software at once, or want a fixed price for the whole business before anyone has looked at it, Zero Sum is not the right fit.",
+          "id": "C16",
+          "jev_p_supported": 0.82,
+          "problems": [],
+          "sol": {
+            "id": "C16",
+            "reason": "E17 states both conditions that make Zero Sum an unsuitable fit.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "If your software will not allow outside access, the feasibility check finds that out before any build starts.",
+          "id": "C17",
+          "jev_p_supported": 0.87,
+          "problems": [],
+          "sol": {
+            "id": "C17",
+            "reason": "E18 states the claim verbatim, including discovering access restrictions before any build starts.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "Zero Sum does not limit itself to certain industries, because the work starts from a workflow and the software behind it.",
+          "id": "C18",
+          "jev_p_supported": 0.68,
+          "problems": [],
+          "sol": {
+            "id": "C18",
+            "reason": "E19 rejects industry restrictions and explains that work starts from workflows and their software.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "[schema] name: the studio's own structured data names it Zero Sum Solutions, also called Zero Sum.",
+          "id": "C19",
+          "jev_p_supported": 0.59,
+          "problems": [],
+          "sol": {
+            "id": "C19",
+            "reason": "E3 explicitly supplies both the name and alternateName.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "[schema] description: Zero Sum is a business systems studio in Los Angeles that fixes the costliest workflow in an established business first, inside the software the business already pays for.",
+          "id": "C20",
+          "jev_p_supported": 0.88,
+          "problems": [],
+          "sol": {
+            "id": "C20",
+            "reason": "E2 supplies every element of the description, including location, workflow priority, and existing software.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "[schema] address: the studio's own structured data lists Los Angeles, region CA.",
+          "id": "C21",
+          "jev_p_supported": 0.86,
+          "problems": [],
+          "sol": {
+            "id": "C21",
+            "reason": "E20 explicitly lists Los Angeles as addressLocality and CA as addressRegion.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "[schema] founder: the studio's own page data names Devin Wiggins as its founder.",
+          "id": "C22",
+          "jev_p_supported": 0.82,
+          "problems": [],
+          "sol": {
+            "id": "C22",
+            "reason": "E21 explicitly names Devin Wiggins in the founder field; E22 corroborates his connection to Zero Sum.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "[schema] areaServed: the studio works in person across Southern California and remotely everywhere else.",
+          "id": "C23",
+          "jev_p_supported": 0.8,
+          "problems": [],
+          "sol": {
+            "id": "C23",
+            "reason": "E23 states both the Southern California in-person coverage and remote coverage everywhere else.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "[schema] areaServed: the studio's own structured data names the United States as an area served.",
+          "id": "C24",
+          "jev_p_supported": 0.57,
+          "problems": [],
+          "sol": {
+            "id": "C24",
+            "reason": "E24 explicitly names the United States in areaServed.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "[schema] offer: Zero Sum offers a website audit that says what holds the site back, in the order to fix it.",
+          "id": "C25",
+          "jev_p_supported": 0.68,
+          "problems": [],
+          "sol": {
+            "id": "C25",
+            "reason": "E25 describes a website audit identifying obstacles and the order to fix them.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "[schema] logo: https://zerosumsolutions.com/apple-icon.png returns HTTP 200 with content-type image/png.",
+          "id": "C26",
+          "jev_p_supported": 0.83,
+          "problems": [],
+          "sol": {
+            "id": "C26",
+            "reason": "E26 and E27 establish the URL, HTTP status, and content type. A person must confirm the image is the studio's logo.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "[schema] sameAs: the GitHub organization page at https://github.com/ZeroSum-Solutions lists Website: https://zerosumsolutions.com.",
+          "id": "C27",
+          "jev_p_supported": 0.68,
+          "problems": [],
+          "sol": {
+            "id": "C27",
+            "reason": "E28 and E29 establish the GitHub page and listed website. A person must confirm organizational identity before using sameAs.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        }
+      ],
+      "sol_model": "gpt-6.1-sol",
+      "unsourced": []
+    },
+    "jeweler-bridal-custom-enquiry-follow-up": {
+      "claims": [
+        {
+          "claim": "Zero Sum Solutions brings bridal and custom enquiries from DMs, email and your website form into one inbox, with a consult booking page and quote follow-up, inside the tools you already use.",
+          "id": "C1",
+          "jev_p_supported": 0.9,
+          "problems": [],
+          "sol": {
+            "id": "C1",
+            "reason": "E1 states the service exactly; E2 confirms Zero Sum Solutions and Zero Sum are alternate names.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "An open quote that goes quiet comes back to your list on a date you set.",
+          "id": "C2",
+          "jev_p_supported": 0.94,
+          "problems": [],
+          "sol": {
+            "id": "C2",
+            "reason": "E3 states the claim verbatim, including the user-set date.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "Nothing chases a client without your say.",
+          "id": "C3",
+          "jev_p_supported": 0.94,
+          "problems": [],
+          "sol": {
+            "id": "C3",
+            "reason": "E4 states the approval promise verbatim.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "DMs, email and the website form land in one place, with who answered and when.",
+          "id": "C4",
+          "jev_p_supported": 0.99,
+          "problems": [],
+          "sol": {
+            "id": "C4",
+            "reason": "E5 states the channels, shared destination and response tracking verbatim.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "Zero Sum starts with one inbox for enquiries, a consult booking page and follow-up on open quotes.",
+          "id": "C5",
+          "jev_p_supported": 0.91,
+          "problems": [],
+          "sol": {
+            "id": "C5",
+            "reason": "E6 lists the same three starting components.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "A bridal or custom piece starts with one message.",
+          "id": "C6",
+          "jev_p_supported": 0.97,
+          "problems": [],
+          "sol": {
+            "id": "C6",
+            "reason": "E7 states the claim verbatim.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "It can arrive as an Instagram DM, an email or the form on your website.",
+          "id": "C7",
+          "jev_p_supported": 0.84,
+          "problems": [],
+          "sol": {
+            "id": "C7",
+            "reason": "E8 states the same three enquiry channels verbatim.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "Following each one to a consult and then to a quote depends on someone remembering.",
+          "id": "C8",
+          "jev_p_supported": 0.92,
+          "problems": [],
+          "sol": {
+            "id": "C8",
+            "reason": "E9 states the claim verbatim.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "The ones that slip are the ones you never hear about.",
+          "id": "C9",
+          "jev_p_supported": 0.97,
+          "problems": [],
+          "sol": {
+            "id": "C9",
+            "reason": "E10 states the claim verbatim.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "In one scene, a quote goes out, the couple goes quiet, and nobody follows up because nobody owns it.",
+          "id": "C10",
+          "jev_p_supported": 0.89,
+          "problems": [],
+          "sol": {
+            "id": "C10",
+            "reason": "E11 describes the same sequence and reason for absent follow-up.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "The consult booking page comes with a confirmation and a reminder before the visit.",
+          "id": "C11",
+          "jev_p_supported": 0.96,
+          "problems": [],
+          "sol": {
+            "id": "C11",
+            "reason": "E12 explicitly includes a consult booking page, confirmation and reminder before the visit.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "Consult times live in one person's phone, and when that person is off, nobody can book one.",
+          "id": "C12",
+          "jev_p_supported": 0.97,
+          "problems": [],
+          "sol": {
+            "id": "C12",
+            "reason": "E13 states the same dependency on one person's phone and availability.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "A consult booking page is one of the three things it starts with.",
+          "id": "C13",
+          "jev_p_supported": 0.74,
+          "problems": [],
+          "sol": {
+            "id": "C13",
+            "reason": "E6 lists three starting components, including a consult booking page.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "It works inside the tools you already pay for: your online store, your point of sale, email and the social accounts your enquiries come from.",
+          "id": "C14",
+          "jev_p_supported": 0.71,
+          "problems": [],
+          "sol": {
+            "id": "C14",
+            "reason": "E14 specifies the existing paid tools and every listed category.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "Read-only access comes first, and write access comes only for a build you approved.",
+          "id": "C15",
+          "jev_p_supported": 0.96,
+          "problems": [],
+          "sol": {
+            "id": "C15",
+            "reason": "E15 states the same access sequence and approval condition.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "Zero Sum says there is no new system for your staff to learn first.",
+          "id": "C16",
+          "jev_p_supported": 0.74,
+          "problems": [],
+          "sol": {
+            "id": "C16",
+            "reason": "E16 directly supports the statement attributed to Zero Sum.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "A reply can wait as a draft until someone on your team approves it.",
+          "id": "C17",
+          "jev_p_supported": 0.97,
+          "problems": [],
+          "sol": {
+            "id": "C17",
+            "reason": "E17 states the draft and team-approval condition verbatim.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "[schema] name: the studio's own structured data names it Zero Sum Solutions, also called Zero Sum.",
+          "id": "C18",
+          "jev_p_supported": 0.59,
+          "problems": [],
+          "sol": {
+            "id": "C18",
+            "reason": "E2 explicitly supplies the name and alternateName values.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "[schema] description: Zero Sum is a business systems studio in Los Angeles that fixes the costliest workflow in an established business first, inside the software the business already pays for.",
+          "id": "C19",
+          "jev_p_supported": 0.88,
+          "problems": [],
+          "sol": {
+            "id": "C19",
+            "reason": "E18 states the studio type, location, workflow priority, business scope and existing-software condition.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "[schema] address: the studio's own structured data lists Los Angeles, region CA.",
+          "id": "C20",
+          "jev_p_supported": 0.86,
+          "problems": [],
+          "sol": {
+            "id": "C20",
+            "reason": "E19 explicitly lists Los Angeles as addressLocality and CA as addressRegion.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "[schema] founder: the studio's own page data names Devin Wiggins as its founder.",
+          "id": "C21",
+          "jev_p_supported": 0.82,
+          "problems": [],
+          "sol": {
+            "id": "C21",
+            "reason": "E20 explicitly names Devin Wiggins in the founder field; E21 corroborates his association with Zero Sum.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "[schema] areaServed: the studio works in person across Southern California and remotely everywhere else.",
+          "id": "C22",
+          "jev_p_supported": 0.8,
+          "problems": [],
+          "sol": {
+            "id": "C22",
+            "reason": "E22 states both the Southern California in-person coverage and remote coverage everywhere else.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "[schema] areaServed: the studio's own structured data names the United States as an area served.",
+          "id": "C23",
+          "jev_p_supported": 0.57,
+          "problems": [],
+          "sol": {
+            "id": "C23",
+            "reason": "E23 explicitly names United States in the areaServed field.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "[schema] offer: Zero Sum offers a website audit that says what holds the site back, in the order to fix it.",
+          "id": "C24",
+          "jev_p_supported": 0.68,
+          "problems": [],
+          "sol": {
+            "id": "C24",
+            "reason": "E24 describes the website audit and its ordered recommendations exactly.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "[schema] logo: https://zerosumsolutions.com/apple-icon.png returns HTTP 200 with content-type image/png.",
+          "id": "C25",
+          "jev_p_supported": 0.83,
+          "problems": [],
+          "sol": {
+            "id": "C25",
+            "reason": "E25 and E26 support the URL, HTTP status and content type. A person must confirm the image is the studio's logo.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "[schema] sameAs: the GitHub organization page at https://github.com/ZeroSum-Solutions lists Website: https://zerosumsolutions.com.",
+          "id": "C26",
+          "jev_p_supported": 0.68,
+          "problems": [],
+          "sol": {
+            "id": "C26",
+            "reason": "E27 and E28 support the GitHub URL and website listing. A person must confirm the organization represents the same studio.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        }
+      ],
+      "sol_model": "gpt-6.1-sol",
+      "unsourced": []
+    }
+  },
+  "totals": {
+    "claims": 85,
+    "pass": true,
+    "unsourced": 0
+  }
+}

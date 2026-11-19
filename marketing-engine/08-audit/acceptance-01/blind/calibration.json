@@ -1,0 +1,728 @@
+{
+  "generated_at": "2026-11-19T12:24:12.362Z",
+  "note": "One scoring pass per judge per item, so a borderline judge can flip between runs. Every drop is in 08-audit/judge-runs/dropped.jsonl.",
+  "probe_id": "probe-20261119T111535",
+  "types": {
+    "aeo": {
+      "active": [
+        "carbon",
+        "grok",
+        "opus",
+        "sol"
+      ],
+      "active_families": [
+        "anthropic",
+        "google",
+        "openai",
+        "xai"
+      ],
+      "calibrated_at": "2026-11-19T12:21:55.864Z",
+      "eligible": true,
+      "judges": {
+        "carbon": {
+          "anchor_means": {
+            "anchor-1": 2.8333,
+            "anchor-2": 3.6667,
+            "anchor-3": 3.0
+          },
+          "family": "google",
+          "margin": 0.1666,
+          "model": "gemini-4-carbon-high",
+          "ranking": [
+            "anchor-2",
+            "anchor-3",
+            "anchor-1",
+            "slop-3",
+            "slop-1",
+            "slop-2"
+          ],
+          "reasons": [],
+          "slop_means": {
+            "slop-1": 2.1667,
+            "slop-2": 1.8333,
+            "slop-3": 2.6667
+          },
+          "valid": true
+        },
+        "grok": {
+          "anchor_means": {
+            "anchor-1": 3.6667,
+            "anchor-2": 4.3333,
+            "anchor-3": 3.5
+          },
+          "family": "xai",
+          "margin": 0.3333,
+          "model": "grok-4.7",
+          "ranking": [
+            "anchor-2",
+            "anchor-1",
+            "anchor-3",
+            "slop-1",
+            "slop-3",
+            "slop-2"
+          ],
+          "reasons": [],
+          "slop_means": {
+            "slop-1": 2.8333,
+            "slop-2": 2.5,
+            "slop-3": 3.1667
+          },
+          "valid": true
+        },
+        "opus": {
+          "anchor_means": {
+            "anchor-1": 3.3333,
+            "anchor-2": 4.0,
+            "anchor-3": 3.0
+          },
+          "family": "anthropic",
+          "margin": 0.1667,
+          "model": "claude-opus-5-5",
+          "ranking": [
+            "anchor-2",
+            "anchor-1",
+            "anchor-3",
+            "slop-3",
+            "slop-1",
+            "slop-2"
+          ],
+          "reasons": [],
+          "slop_means": {
+            "slop-1": 2.1667,
+            "slop-2": 2.1667,
+            "slop-3": 2.8333
+          },
+          "valid": true
+        },
+        "sol": {
+          "anchor_means": {
+            "anchor-1": 3.1667,
+            "anchor-2": 3.6667,
+            "anchor-3": 3.0
+          },
+          "family": "openai",
+          "margin": 0.1667,
+          "model": "gpt-6.1-sol",
+          "ranking": [
+            "anchor-2",
+            "anchor-1",
+            "anchor-3",
+            "slop-3",
+            "slop-1",
+            "slop-2"
+          ],
+          "reasons": [],
+          "slop_means": {
+            "slop-1": 2.3333,
+            "slop-2": 2.3333,
+            "slop-3": 2.8333
+          },
+          "valid": true
+        }
+      },
+      "modality": "text",
+      "pack": "08-audit/judge-runs/calibration-aeo-20261119T121604"
+    },
+    "digest": {
+      "active": [
+        "carbon",
+        "grok",
+        "opus"
+      ],
+      "active_families": [
+        "anthropic",
+        "google",
+        "xai"
+      ],
+      "calibrated_at": "2026-11-19T11:53:32.044Z",
+      "eligible": true,
+      "judges": {
+        "carbon": {
+          "anchor_means": {
+            "anchor-1": 3.1667,
+            "anchor-2": 2.3333,
+            "anchor-3": 2.6667
+          },
+          "family": "google",
+          "margin": 0.1666,
+          "model": "gemini-4-carbon-high",
+          "ranking": [
+            "anchor-1",
+            "anchor-3",
+            "anchor-2",
+            "slop-1",
+            "slop-3",
+            "slop-2"
+          ],
+          "reasons": [],
+          "slop_means": {
+            "slop-1": 2.1667,
+            "slop-2": 1.6667,
+            "slop-3": 2.0
+          },
+          "valid": true
+        },
+        "grok": {
+          "anchor_means": {
+            "anchor-1": 4.0,
+            "anchor-2": 3.1667,
+            "anchor-3": 3.5
+          },
+          "family": "xai",
+          "margin": 0.3334,
+          "model": "grok-4.7",
+          "ranking": [
+            "anchor-1",
+            "anchor-3",
+            "anchor-2",
+            "slop-1",
+            "slop-3",
+            "slop-2"
+          ],
+          "reasons": [],
+          "slop_means": {
+            "slop-1": 2.8333,
+            "slop-2": 2.3333,
+            "slop-3": 2.5
+          },
+          "valid": true
+        },
+        "opus": {
+          "anchor_means": {
+            "anchor-1": 3.6667,
+            "anchor-2": 3.0,
+            "anchor-3": 3.0
+          },
+          "family": "anthropic",
+          "margin": 0.5,
+          "model": "claude-opus-5-5",
+          "ranking": [
+            "anchor-1",
+            "anchor-3",
+            "anchor-2",
+            "slop-1",
+            "slop-3",
+            "slop-2"
+          ],
+          "reasons": [],
+          "slop_means": {
+            "slop-1": 2.5,
+            "slop-2": 2.1667,
+            "slop-3": 2.1667
+          },
+          "valid": true
+        },
+        "sol": {
+          "anchor_means": {
+            "anchor-1": 2.8333,
+            "anchor-2": 2.1667,
+            "anchor-3": 2.6667
+          },
+          "family": "openai",
+          "margin": -0.1666,
+          "model": "gpt-6.1-sol",
+          "ranking": [
+            "anchor-1",
+            "anchor-3",
+            "slop-1",
+            "anchor-2",
+            "slop-3",
+            "slop-2"
+          ],
+          "reasons": [
+            "an anchor does not beat a slop control: anchor-2 2.1667 vs slop-1 2.3333; anchor-2 2.1667 vs slop-3 2.1667",
+            "the forced ranking puts a slop control above an anchor: anchor-1 > anchor-3 > slop-1 > anchor-2 > slop-3 > slop-2"
+          ],
+          "slop_means": {
+            "slop-1": 2.3333,
+            "slop-2": 2.0,
+            "slop-3": 2.1667
+          },
+          "valid": false
+        }
+      },
+      "modality": "text",
+      "pack": "08-audit/judge-runs/calibration-digest-20261119T114445"
+    },
+    "email": {
+      "active": [
+        "carbon",
+        "grok",
+        "opus",
+        "sol"
+      ],
+      "active_families": [
+        "anthropic",
+        "google",
+        "openai",
+        "xai"
+      ],
+      "calibrated_at": "2026-11-19T11:55:39.092Z",
+      "eligible": true,
+      "judges": {
+        "carbon": {
+          "anchor_means": {
+            "anchor-1": 3.6667,
+            "anchor-2": 2.8333,
+            "anchor-3": 3.3333
+          },
+          "family": "google",
+          "margin": 0.8333,
+          "model": "gemini-4-carbon-high",
+          "ranking": [
+            "anchor-1",
+            "anchor-3",
+            "anchor-2",
+            "slop-1",
+            "slop-2",
+            "slop-3"
+          ],
+          "reasons": [],
+          "slop_means": {
+            "slop-1": 2.0,
+            "slop-2": 1.8333,
+            "slop-3": 1.5
+          },
+          "valid": true
+        },
+        "grok": {
+          "anchor_means": {
+            "anchor-1": 2.8333,
+            "anchor-2": 2.6667,
+            "anchor-3": 4.3333
+          },
+          "family": "xai",
+          "margin": 0.3334,
+          "model": "grok-4.7",
+          "ranking": [
+            "anchor-3",
+            "anchor-1",
+            "anchor-2",
+            "slop-1",
+            "slop-2",
+            "slop-3"
+          ],
+          "reasons": [],
+          "slop_means": {
+            "slop-1": 2.3333,
+            "slop-2": 2.1667,
+            "slop-3": 2.0
+          },
+          "valid": true
+        },
+        "opus": {
+          "anchor_means": {
+            "anchor-1": 3.0,
+            "anchor-2": 2.8333,
+            "anchor-3": 3.6667
+          },
+          "family": "anthropic",
+          "margin": 0.5,
+          "model": "claude-opus-5-5",
+          "ranking": [
+            "anchor-3",
+            "anchor-1",
+            "anchor-2",
+            "slop-1",
+            "slop-2",
+            "slop-3"
+          ],
+          "reasons": [],
+          "slop_means": {
+            "slop-1": 2.3333,
+            "slop-2": 2.1667,
+            "slop-3": 1.5
+          },
+          "valid": true
+        },
+        "sol": {
+          "anchor_means": {
+            "anchor-1": 2.1667,
+            "anchor-2": 2.8333,
+            "anchor-3": 3.3333
+          },
+          "family": "openai",
+          "margin": 0.3334,
+          "model": "gpt-6.1-sol",
+          "ranking": [
+            "anchor-3",
+            "anchor-2",
+            "anchor-1",
+            "slop-1",
+            "slop-3",
+            "slop-2"
+          ],
+          "reasons": [],
+          "slop_means": {
+            "slop-1": 1.8333,
+            "slop-2": 1.8333,
+            "slop-3": 1.8333
+          },
+          "valid": true
+        }
+      },
+      "modality": "text",
+      "pack": "08-audit/judge-runs/calibration-email-20261119T114445"
+    },
+    "script": {
+      "active": [
+        "carbon",
+        "grok",
+        "sol"
+      ],
+      "active_families": [
+        "google",
+        "openai",
+        "xai"
+      ],
+      "calibrated_at": "2026-11-19T11:55:14.147Z",
+      "eligible": true,
+      "judges": {
+        "carbon": {
+          "anchor_means": {
+            "anchor-1": 4.0,
+            "anchor-2": 2.8333,
+            "anchor-3": 2.6667
+          },
+          "family": "google",
+          "margin": 0.6667,
+          "model": "gemini-4-carbon-high",
+          "ranking": [
+            "anchor-1",
+            "anchor-2",
+            "anchor-3",
+            "slop-1",
+            "slop-3",
+            "slop-2"
+          ],
+          "reasons": [],
+          "slop_means": {
+            "slop-1": 2.0,
+            "slop-2": 1.6667,
+            "slop-3": 1.8333
+          },
+          "valid": true
+        },
+        "grok": {
+          "anchor_means": {
+            "anchor-1": 4.5,
+            "anchor-2": 3.8333,
+            "anchor-3": 3.5
+          },
+          "family": "xai",
+          "margin": 1.0,
+          "model": "grok-4.7",
+          "ranking": [
+            "anchor-1",
+            "anchor-2",
+            "anchor-3",
+            "slop-1",
+            "slop-2",
+            "slop-3"
+          ],
+          "reasons": [],
+          "slop_means": {
+            "slop-1": 2.5,
+            "slop-2": 2.3333,
+            "slop-3": 2.1667
+          },
+          "valid": true
+        },
+        "opus": {
+          "anchor_means": {
+            "anchor-1": 4.0,
+            "anchor-2": 2.8333,
+            "anchor-3": 2.3333
+          },
+          "family": "anthropic",
+          "margin": -0.1667,
+          "model": "claude-opus-5-5",
+          "ranking": [
+            "anchor-1",
+            "anchor-2",
+            "anchor-3",
+            "slop-3",
+            "slop-2",
+            "slop-1"
+          ],
+          "reasons": [
+            "an anchor does not beat a slop control: anchor-3 2.3333 vs slop-2 2.5"
+          ],
+          "slop_means": {
+            "slop-1": 1.6667,
+            "slop-2": 2.5,
+            "slop-3": 2.0
+          },
+          "valid": false
+        },
+        "sol": {
+          "anchor_means": {
+            "anchor-1": 3.8333,
+            "anchor-2": 2.8333,
+            "anchor-3": 3.0
+          },
+          "family": "openai",
+          "margin": 0.5,
+          "model": "gpt-6.1-sol",
+          "ranking": [
+            "anchor-1",
+            "anchor-3",
+            "anchor-2",
+            "slop-1",
+            "slop-3",
+            "slop-2"
+          ],
+          "reasons": [],
+          "slop_means": {
+            "slop-1": 2.3333,
+            "slop-2": 2.1667,
+            "slop-3": 2.1667
+          },
+          "valid": true
+        }
+      },
+      "modality": "text",
+      "pack": "08-audit/judge-runs/calibration-script-20261119T114445"
+    },
+    "still": {
+      "active": [
+        "carbon",
+        "grok",
+        "opus",
+        "sol"
+      ],
+      "active_families": [
+        "anthropic",
+        "google",
+        "openai",
+        "xai"
+      ],
+      "calibrated_at": "2026-11-19T11:54:17.518Z",
+      "eligible": true,
+      "judges": {
+        "carbon": {
+          "anchor_means": {
+            "anchor-1": 3.5,
+            "anchor-2": 2.6667,
+            "anchor-3": 3.8333
+          },
+          "family": "google",
+          "margin": 0.5,
+          "model": "gemini-4-carbon-high",
+          "ranking": [
+            "anchor-3",
+            "anchor-1",
+            "anchor-2",
+            "slop-1",
+            "slop-3",
+            "slop-2"
+          ],
+          "reasons": [],
+          "slop_means": {
+            "slop-1": 2.1667,
+            "slop-2": 1.0,
+            "slop-3": 1.5
+          },
+          "valid": true
+        },
+        "grok": {
+          "anchor_means": {
+            "anchor-1": 3.8333,
+            "anchor-2": 3.0,
+            "anchor-3": 3.6667
+          },
+          "family": "xai",
+          "margin": 0.6667,
+          "model": "grok-4.7",
+          "ranking": [
+            "anchor-1",
+            "anchor-3",
+            "anchor-2",
+            "slop-1",
+            "slop-3",
+            "slop-2"
+          ],
+          "reasons": [],
+          "slop_means": {
+            "slop-1": 2.3333,
+            "slop-2": 1.0,
+            "slop-3": 1.6667
+          },
+          "valid": true
+        },
+        "opus": {
+          "anchor_means": {
+            "anchor-1": 3.6667,
+            "anchor-2": 3.6667,
+            "anchor-3": 3.6667
+          },
+          "family": "anthropic",
+          "margin": 2.0,
+          "model": "claude-opus-5-5",
+          "ranking": [
+            "anchor-1",
+            "anchor-2",
+            "anchor-3",
+            "slop-1",
+            "slop-3",
+            "slop-2"
+          ],
+          "reasons": [],
+          "slop_means": {
+            "slop-1": 1.6667,
+            "slop-2": 1.0,
+            "slop-3": 1.5
+          },
+          "valid": true
+        },
+        "sol": {
+          "anchor_means": {
+            "anchor-1": 3.5,
+            "anchor-2": 2.6667,
+            "anchor-3": 3.6667
+          },
+          "family": "openai",
+          "margin": 1.0,
+          "model": "gpt-6.1-sol",
+          "ranking": [
+            "anchor-3",
+            "anchor-1",
+            "anchor-2",
+            "slop-1",
+            "slop-3",
+            "slop-2"
+          ],
+          "reasons": [],
+          "slop_means": {
+            "slop-1": 1.6667,
+            "slop-2": 1.1667,
+            "slop-3": 1.5
+          },
+          "valid": true
+        }
+      },
+      "modality": "frames",
+      "pack": "08-audit/judge-runs/calibration-still-20261119T114445"
+    },
+    "video": {
+      "active": [
+        "carbon",
+        "grok",
+        "opus",
+        "sol"
+      ],
+      "active_families": [
+        "anthropic",
+        "google",
+        "openai",
+        "xai"
+      ],
+      "calibrated_at": "2026-11-19T11:54:00.574Z",
+      "eligible": true,
+      "judges": {
+        "carbon": {
+          "anchor_means": {
+            "anchor-1": 3.1667,
+            "anchor-2": 2.6667,
+            "anchor-3": 3.3333
+          },
+          "family": "google",
+          "margin": 0.8334,
+          "model": "gemini-4-carbon-high",
+          "ranking": [
+            "anchor-3",
+            "anchor-1",
+            "anchor-2",
+            "slop-1",
+            "slop-2",
+            "slop-3"
+          ],
+          "reasons": [],
+          "slop_means": {
+            "slop-1": 1.8333,
+            "slop-2": 1.5,
+            "slop-3": 1.3333
+          },
+          "valid": true
+        },
+        "grok": {
+          "anchor_means": {
+            "anchor-1": 4.0,
+            "anchor-2": 3.6667,
+            "anchor-3": 2.5
+          },
+          "family": "xai",
+          "margin": 0.5,
+          "model": "grok-4.7",
+          "ranking": [
+            "anchor-1",
+            "anchor-2",
+            "anchor-3",
+            "slop-1",
+            "slop-3",
+            "slop-2"
+          ],
+          "reasons": [],
+          "slop_means": {
+            "slop-1": 2.0,
+            "slop-2": 1.5,
+            "slop-3": 1.8333
+          },
+          "valid": true
+        },
+        "opus": {
+          "anchor_means": {
+            "anchor-1": 3.1667,
+            "anchor-2": 3.5,
+            "anchor-3": 3.8333
+          },
+          "family": "anthropic",
+          "margin": 1.6667,
+          "model": "claude-opus-5-5",
+          "ranking": [
+            "anchor-3",
+            "anchor-2",
+            "anchor-1",
+            "slop-1",
+            "slop-3",
+            "slop-2"
+          ],
+          "reasons": [],
+          "slop_means": {
+            "slop-1": 1.5,
+            "slop-2": 1.3333,
+            "slop-3": 1.3333
+          },
+          "valid": true
+        },
+        "sol": {
+          "anchor_means": {
+            "anchor-1": 3.5,
+            "anchor-2": 3.0,
+            "anchor-3": 3.0
+          },
+          "family": "openai",
+          "margin": 1.0,
+          "model": "gpt-6.1-sol",
+          "ranking": [
+            "anchor-1",
+            "anchor-3",
+            "anchor-2",
+            "slop-1",
+            "slop-3",
+            "slop-2"
+          ],
+          "reasons": [],
+          "slop_means": {
+            "slop-1": 2.0,
+            "slop-2": 1.8333,
+            "slop-3": 1.8333
+          },
+          "valid": true
+        }
+      },
+      "modality": "frames",
+      "pack": "08-audit/judge-runs/calibration-video-20261119T114445"
+    }
+  }
+}

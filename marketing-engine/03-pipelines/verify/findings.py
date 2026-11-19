@@ -1,0 +1,311 @@
+"""08-audit/findings.jsonl: every Sol review finding for the build, with its severity and its state.
+
+The source is what each package builder wrote after its Sol review: `08-audit/reviews/Pnn-sol.md` (the transcript, kept
+verbatim, with an `.exit` file) and `Pnn-fixes.md` (one row per finding: verdict and fix). `compile_findings` reads those
+files and writes one row per finding and one `review` row per package. Rows for packages outside P01..P12 (this
+package's own review rounds) are kept as they are.
+
+Status of a finding:
+  fixed      the fix is in the tree and a test or a command covers it.
+  false      the builder showed the finding is wrong (the reason is in the fixes file).
+  tracked    a BLOCK whose remainder is a named rubric row that is scored on its own (a person's record, a panel run).
+             It stays visible here and cannot hide: the row scores 0 until the remainder is done.
+  open       anything else. An open BLOCK fails hard gate HG9.
+"""
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+from _lib.atomic import atomic_write_bytes
+from _lib.hashing import canonical_json, sha256_file
+
+REVIEWS = "08-audit/reviews"
+FINDINGS = "08-audit/findings.jsonl"
+PACKAGES = [f"P{n:02d}" for n in range(1, 13)]
+
+# A BLOCK that is fixed as far as the code can go and whose rest is a scored rubric row. Source: the Pnn-fixes.md verdict
+# PARTIAL, which names the row. Each entry is checked against the file text by `compile_findings` (the id must exist).
+TRACKED: dict[str, list[str]] = {
+    "P03-B5": ["C1"],      # watchlist approval is a person's reply; hooks need spoken openers
+    "P03-B6": ["C4"],      # the digest panel is scored by C4 and I2
+    "P04-B3": ["C2"],      # DeepSeek spend approval: without one the pipeline uses Sonnet
+    "P04-B7": ["C2", "I2"],  # the script panel is P10's, scored by C2 and I2
+}
+
+_SEV = {"B": "BLOCK", "W": "WARN", "N": "NIT"}
+
+# P11's first Sol run (08-audit/reviews/P11-sol.md) ended with a transcript only: no findings, no exit file. This package ran
+# the same review again; the rerun is the P11 review record and its bullets are findings that stay open until a fix is recorded.
+RERUNS = {"P11": "08-audit/checks/reviews/transcripts/P11-sol.md"}
+
+
+def _sev_from(text: str) -> str | None:
+    m = re.search(r"\b(BLOCK|WARN|NIT)\b", text)
+    return m.group(1) if m else None
+
+
+_UNRESOLVED = re.compile(r"\b(not|un)\s*-?(fixed|resolved|closed|mine)\b|\bunresolved\b|\bopen\b|\bpending\b|\bdeferred\b|\btodo\b"
+                         r"|\bwon'?t fix\b|\bperson\b|\bnot (yet )?done\b")
+
+
+def _status(verdict: str) -> str:
+    """Map a builder's verdict to a state. Only the leading verdict word decides false/real; a qualifier that says the
+    fix is partial or not done (\"REAL (partly)\", \"CONFIRMED, not fixed\", \"REAL, PERSON\") never reads as fixed."""
+    v = re.sub(r"\s+", " ", verdict.lower()).strip(" .*_")
+    head = re.match(r"(false|partial|partly|real|confirmed|fixed)\b", v)
+    if not head:
+        return "open"
+    word = head.group(1)
+    if word == "false":
+        return "false"
+    if word in ("partial", "partly") or re.search(r"\bpart(ial|ly)\b", v):
+        return "partial"
+    if _UNRESOLVED.search(v):
+        return "open"
+    return "fixed"
+
+
+def _cells(line: str) -> list[str]:
+    safe = line.strip().replace("\\|", "\x00")      # an escaped pipe (`\|`) is text, not a column break
+    return [c.replace("\x00", "|").strip() for c in safe.strip("|").split("|")]
+
+
+def parse_fixes(text: str, package: str) -> list[dict]:
+    """Rows of one Pnn-fixes.md. Handles the three layouts the builders used: a table with a header, a table whose
+    header is `Finding | Verdict | ...`, and `B1 file:line text. VERDICT.` paragraphs."""
+    rows: list[dict] = []
+    lines = text.splitlines()
+    heading_sev: str | None = None
+    cols: list[str] | None = None
+    seq = 0
+    last_para: dict | None = None
+    for ln in lines:
+        if last_para is not None and ln.startswith("Fix:"):
+            last_para["fix"] = ln[4:].strip()[:300]
+            last_para = None
+            continue
+        h = re.match(r"^#{1,4}\s*(.*)$", ln)
+        if h:
+            heading_sev = _sev_from(h.group(1).upper()) or heading_sev
+            cols = None
+            continue
+        if ln.startswith("|"):
+            cs = _cells(ln)
+            if all(re.fullmatch(r":?-{2,}:?", c) for c in cs):
+                continue
+            low = [c.lower() for c in cs]
+            if any(c in ("finding", "#") for c in low[:2]) and "verdict" in low:
+                cols = low
+                continue
+            if cols is None and not re.match(r"^[BWN]-?\d+$", cs[0]):
+                continue
+            row = dict(zip(cols or ["#", "finding", "verdict", "fix"], cs))   # headerless: id | finding | verdict | fix
+            raw_id = cs[0]
+            title = row.get("finding") or (cs[1] if len(cs) > 1 else "")
+            if not title and "#" in row:
+                title = cs[1]
+            verdict = row.get("verdict", "")
+            sev = _sev_from((row.get("sev", "") or "").upper()) or _sev_from(verdict.upper()) or heading_sev
+            m = re.match(r"^([BWN])-?(\d+)\b", raw_id)
+            if m:
+                sev = _SEV[m.group(1)]
+                rid = f"{package}-{m.group(1)}{int(m.group(2))}"
+            else:
+                seq += 1
+                rid = f"{package}-{(sev or 'X')[0]}{raw_id}" if raw_id.isdigit() else f"{package}-{raw_id}"
+            rows.append({"id": rid, "package": package, "severity": sev or "WARN", "title": title[:240],
+                         "status": _status(verdict), "verdict": verdict[:60], "fix": (row.get("fix") or "")[:300]})
+            continue
+        m = re.match(r"^([BWN])(\d+)\s+(.+?)\s+((?:CONFIRMED|PARTLY|PARTIAL|FALSE|REAL|FIXED)\b.*?)\.?\s*$", ln)
+        if m:
+            last_para = {"id": f"{package}-{m.group(1)}{int(m.group(2))}", "package": package, "severity": _SEV[m.group(1)],
+                         "title": m.group(3)[:240], "status": _status(m.group(4)), "verdict": m.group(4)[:60], "fix": ""}
+            rows.append(last_para)
+    # A table with no header row whose rows start with a finding id (`| B1 | text | VERDICT |`) is read as
+    # id | finding | verdict | fix. A verdict that reads as fixed but records no fix stays open: the fix is the proof.
+    for r in rows:
+        if r["status"] == "fixed" and not str(r.get("fix") or "").strip():
+            r["status"] = "open"
+    return rows
+
+
+def final_answer(text: str) -> str:
+    """The model's last answer in a codex transcript: the text after the last `codex` line up to `tokens used`, or, when
+    that is empty, the text codex prints after the `tokens used` count. Prompt text and tool output are never in it."""
+    i = text.rfind("\ncodex\n")
+    if i < 0:
+        return ""
+    body = text[i + len("\ncodex\n"):]
+    j = body.find("\ntokens used")
+    if j < 0:
+        return body if not body.startswith("tokens used") else re.sub(r"^tokens used\n[\d,]*\n?", "", body)
+    before = body[:j] if not body.startswith("tokens used") else ""
+    if before.strip():
+        return before
+    after = body[j + 1:] if not body.startswith("tokens used") else body
+    return re.sub(r"^tokens used\n[\d,]*\n?", "", after)
+
+
+_NONE = re.compile(r"(?im)^\W*no (blocking )?(findings|issues|problems)( found)?\b")
+_BULLET = re.compile(r"(?m)^\s*[-*]\s*\**(BLOCK|WARN|NIT)\b\**\s*(.+)$")
+
+
+def sol_counts(root: Path, package: str) -> dict[str, int]:
+    """How many BLOCK, WARN and NIT bullets the package's Sol final answer holds (the reviewer's own list)."""
+    p = Path(root) / REVIEWS / f"{package}-sol.md"
+    n = {"BLOCK": 0, "WARN": 0, "NIT": 0}
+    if p.is_file():
+        for m in _BULLET.finditer(final_answer(p.read_text(encoding="utf-8", errors="replace"))):
+            n[m.group(1)] += 1
+    return n
+
+
+def review_row(root: Path, package: str) -> dict:
+    d = Path(root) / REVIEWS
+    sol = d / f"{package}-sol.md"
+    exitf = d / f"{package}-sol.exit"
+    rel = f"{REVIEWS}/{package}-sol.md"
+    if package in RERUNS and (Path(root) / RERUNS[package]).is_file():
+        sol = Path(root) / RERUNS[package]
+        exitf = sol.with_suffix(".exit")
+        rel = RERUNS[package]
+    row = {"kind": "review", "id": f"{package}-sol", "package": package, "transcript": rel,
+           "transcript_sha256": sha256_file(sol) if sol.is_file() else None, "exit": None, "complete": False}
+    if exitf.is_file():
+        txt = exitf.read_text(encoding="utf-8").strip()
+        m = re.search(r"-?\d+", txt)
+        row["exit"] = int(m.group()) if m else None
+    if sol.is_file():
+        full = sol.read_text(encoding="utf-8", errors="replace")
+        head = full[:4000]
+        row["model_ok"] = "model: gpt-6.1-sol" in head
+        row["read_only"] = "sandbox: read-only" in head
+        fa = final_answer(full)
+        # an answer is a BLOCK/WARN/NIT bullet list or an explicit "no findings" line, not just text after the usage footer
+        row["final_answer"] = bool(_BULLET.search(fa) or _NONE.search(fa))
+        row["complete"] = bool(row["model_ok"] and row["read_only"] and row["exit"] == 0 and row["final_answer"])
+    return row
+
+
+def parse_rerun(root: Path, package: str) -> list[dict]:
+    """The bullets of the final answer of a rerun transcript: `- BLOCK [file:line](link): text`. All start open."""
+    p = Path(root) / RERUNS[package]
+    if not p.is_file():
+        return []
+    body = final_answer(p.read_text(encoding="utf-8", errors="replace"))
+    rows, n = [], {"BLOCK": 0, "WARN": 0, "NIT": 0}
+    for m in _BULLET.finditer(body):
+        sev = m.group(1)
+        n[sev] += 1
+        txt = re.sub(r"\]\([^)]*\)", "]", m.group(2)).replace("[", "", 1)
+        rows.append({"id": f"{package}R-{sev[0]}{n[sev]}", "package": package, "severity": sev, "title": txt[:240],
+                     "status": "open", "verdict": "rerun finding, no fix recorded", "fix": "", "source": RERUNS[package]})
+    return rows
+
+
+def _unaccounted(pk: str, sev: str, k: int, why: str) -> dict:
+    return {"id": f"{pk}-{sev[0]}-unaccounted-{k}", "package": pk, "severity": sev, "title": why, "status": "open",
+            "verdict": "no disposition recorded", "fix": "", "source": f"{REVIEWS}/{pk}-sol.md"}
+
+
+def compile_findings(root: Path) -> list[dict]:
+    """Reviewer findings first: every BLOCK, WARN and NIT bullet in a package's Sol final answer must have a row in
+    Pnn-fixes.md (B1..Bn, W1..Wn in Sol's order); one with no row is an open finding. A rerun's bullets start open and
+    close only through a `PnnR-fixes.md` written the same way."""
+    root = Path(root)
+    out: list[dict] = []
+    for pk in PACKAGES:
+        out.append(review_row(root, pk))
+        if pk in RERUNS:
+            rr = parse_rerun(root, pk)
+            out.extend(rr)
+            rfx = root / REVIEWS / f"{pk}R-fixes.md"
+            if rfx.is_file():
+                rids = {r["id"] for r in rr}
+                for r in parse_fixes(rfx.read_text(encoding="utf-8"), f"{pk}R"):
+                    if r["id"] in rids:
+                        r["source"] = f"{REVIEWS}/{pk}R-fixes.md"
+                        out.append(r)
+        fx = root / REVIEWS / f"{pk}-fixes.md"
+        got: list[dict] = []
+        if fx.is_file():
+            got = parse_fixes(fx.read_text(encoding="utf-8"), pk)
+        ids = [r["id"] for r in got]
+        dup = sorted({i for i in ids if ids.count(i) > 1})
+        for i in dup:                                # two rows with one id collapse to one in `current()`: reject them
+            out.append({"id": f"{pk}-duplicate-{i.split('-', 1)[-1]}", "package": pk, "severity": "BLOCK", "status": "open",
+                        "title": f"{pk}-fixes.md has {ids.count(i)} rows with the id {i}", "verdict": "duplicate disposition id",
+                        "fix": "", "source": f"{REVIEWS}/{pk}-fixes.md"})
+        if pk not in RERUNS:                         # the builders number rows per severity or across all rows: count DISTINCT ids
+            for sev, n in sol_counts(root, pk).items():
+                have = len({r["id"] for r in got if r["severity"] == sev})
+                for k in range(have + 1, n + 1):
+                    out.append(_unaccounted(pk, sev, k, f"Sol listed {n} {sev}; {pk}-fixes.md has rows for {have} distinct ids"))
+        for r in got:
+            r["source"] = f"{REVIEWS}/{pk}-fixes.md"
+            if r["id"] in TRACKED and r["severity"] == "BLOCK" and r["status"] in ("partial", "open"):
+                r["status"] = "tracked"
+                r["tracked_by"] = TRACKED[r["id"]]
+            out.append(r)
+    seen = {r["id"] for r in out if r.get("kind") != "review"}
+    for tid in sorted(TRACKED):
+        if tid not in seen:
+            out.append({"id": tid, "package": tid.split("-")[0], "severity": "BLOCK", "status": "open", "fix": "",
+                        "title": "TRACKED names a finding that is not in the fixes file", "verdict": "stale TRACKED entry",
+                        "source": "03-pipelines/verify/findings.py"})
+    prefixes = tuple(f"{pk}-" for pk in PACKAGES) + tuple(f"{pk}R-" for pk in RERUNS)
+    old = read(root)
+    keep = [r for r in old if r.get("package") not in PACKAGES and r.get("kind") != "review"
+            and not str(r.get("id", "")).startswith(prefixes) and r.get("id") not in seen]
+    return out + keep
+
+
+def read(root: Path) -> list[dict]:
+    p = Path(root) / FINDINGS
+    rows = []
+    try:
+        text = p.read_text(encoding="utf-8")
+    except OSError:
+        return rows
+    for n, ln in enumerate(text.splitlines(), 1):
+        if not ln.strip():
+            continue
+        try:
+            r = json.loads(ln)
+        except ValueError:
+            r = None
+        if not isinstance(r, dict):                   # a damaged line fails closed: it reads as an open BLOCK
+            r = {"id": f"{FINDINGS}:{n}", "severity": "BLOCK", "status": "open", "title": "line is not a JSON object"}
+        rows.append(r)
+    return rows
+
+
+def write(root: Path, rows: list[dict]) -> Path:
+    p = Path(root) / FINDINGS
+    atomic_write_bytes(p, b"".join(canonical_json(r) + b"\n" for r in rows))
+    return p
+
+
+def current(rows: list[dict]) -> dict[str, dict]:
+    """id -> latest row (a later row for the same id supersedes an earlier one)."""
+    cur: dict[str, dict] = {}
+    for r in rows:
+        if r.get("kind") != "review" and r.get("id"):
+            cur[r["id"]] = r
+    return cur
+
+
+def summary(rows: list[dict]) -> dict:
+    cur = list(current(rows).values())
+    by = {}
+    for sev in ("BLOCK", "WARN", "NIT"):
+        by[sev] = {s: sum(1 for r in cur if r.get("severity") == sev and r.get("status") == s)
+                   for s in ("fixed", "false", "tracked", "partial", "open", "closed-after-escalation")}
+    reviews = [r for r in rows if r.get("kind") == "review"]
+    return {"findings": len(cur), "by_severity": by,
+            "open_block": [r["id"] for r in cur if r.get("severity") == "BLOCK"
+                           and r.get("status") not in ("fixed", "false", "tracked", "closed-after-escalation")],
+            "tracked_block": [r["id"] for r in cur if r.get("severity") == "BLOCK" and r.get("status") == "tracked"],
+            "reviews": len(reviews), "reviews_incomplete": [r["package"] for r in reviews if not r.get("complete")]}

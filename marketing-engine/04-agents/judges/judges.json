@@ -1,0 +1,28 @@
+{
+ "judges": {
+  "sol": {
+   "family": "openai",
+   "backend": "codex",
+   "model": "gpt-6.1-sol",
+   "note": "GPT-6.1 Sol through codex exec on the ChatGPT/Codex login"
+  },
+  "opus": {
+   "family": "anthropic",
+   "backend": "claude",
+   "model": "claude-opus-5-5",
+   "note": "a fresh Opus 5.5 with no memory of the build, in an empty folder, through claude -p on Max OAuth"
+  },
+  "carbon": {
+   "family": "google",
+   "backend": "agy",
+   "model": "gemini-4-carbon-high",
+   "note": "Gemini 4 Carbon through agy on the Ultra subscription"
+  },
+  "grok": {
+   "family": "xai",
+   "backend": "grok",
+   "model": "grok-4.7",
+   "note": "Grok through grok-subscription on SuperGrok"
+  }
+ }
+}

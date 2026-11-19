@@ -1,0 +1,36 @@
+From: Devin Wiggins <devin@cold-sender.invalid>
+To: bakery-b@recipient.invalid
+Reply-To: devin@cold-sender.invalid
+Subject: Your ordering page
+Date: Thu, 19 Nov 2026 09:00:00 +0000
+Message-ID: <f7971c5441ec6dda5e88@zs-draft.invalid>
+MIME-Version: 1.0
+X-ZS-Draft-Id: cold-b-2
+X-ZS-Kind: cold
+X-ZS-Segment: cold-home-bakery
+X-ZS-Step: 2
+X-ZS-Recipient-Ref: ref:fixture-cold-b
+X-ZS-Fixture: true
+X-ZS-Blocked-Until: ZAB-51, ZAB-40, ZAB-41
+X-ZS-Source-Url: https://www.whiskeycrumbs.com/custom-sugar-cookies/ordering
+X-ZS-Source-Quote: tell me your event's theme, must-have designs, preferred
+ colors, and inspiration
+List-Unsubscribe:
+ <mailto:unsubscribe@cold-sender.invalid?subject=unsubscribe>,
+ <https://cold-sender.invalid/u/fixture-cold-b>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Hi Jess,
+
+Your ordering page (https://www.whiskeycrumbs.com/custom-sugar-cookies/ordering) asks buyers to email their event's theme, must-have designs, preferred colors and inspiration, and says photos would be helpful.
+
+We build your site, portfolio and booking, and you approve everything before it goes live.
+
+Would a one-page example built around your own ordering steps be useful to see?
+
+Devin Wiggins
+100 Example Street, Los Angeles, CA 90000
+
+If you would rather not hear from me again, reply "no" and I will stop.

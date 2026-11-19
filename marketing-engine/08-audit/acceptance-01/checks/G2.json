@@ -1,0 +1,297 @@
+{
+  "actor": "engine verify (verify-20261119T211638Z-17bb)",
+  "artefacts": [],
+  "blocker": "blind text panel (email): every judge 4.4+ mean, every dimension 4.0+, candidate above comparison and slop controls, three families; the pack judged a shipped draft as it stands now: no pack under 08-audit/acceptance-01/blind/email: the panel has not judged this type",
+  "check_file": "08-audit/checks/G2.py",
+  "checked_at": "2026-11-19T21:17:27Z",
+  "code_gate": {
+    "check_sha256": "a846b09a6fbefdf1ce83fcae29d75d913de6b192d36a48e70f9a26df0ce5658e",
+    "core_ok": false,
+    "core_reason": "the verifier core changed since its Sol review: ['03-pipelines/verify/astra.py', '03-pipelines/verify/capmeasure.py', '03-pipelines/verify/checklib.py', '03-pipelines/verify/cli.py', '03-pipelines/verify/codegate.py', '03-pipelines/verify/ctx.py']",
+    "ok": false,
+    "reason": "08-audit/checks/G2.py changed since its Sol review (record 9b2af3d3c3b8, now a846b09a6fbe)"
+  },
+  "command": "bin/engine verify G2",
+  "commands": [
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
+        "--root",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine",
+        "email",
+        "lint",
+        "--expect-fail",
+        "07-outputs/acceptance-01/email/bad/bad-brand-voice.eml",
+        "07-outputs/acceptance-01/email/bad/bad-cold-first-line-no-url.eml",
+        "07-outputs/acceptance-01/email/bad/bad-cold-no-address.eml",
+        "07-outputs/acceptance-01/email/bad/bad-cold-no-source.eml",
+        "07-outputs/acceptance-01/email/bad/bad-cold-not-blocked.eml",
+        "07-outputs/acceptance-01/email/bad/bad-cold-too-long.eml",
+        "07-outputs/acceptance-01/email/bad/bad-fake-familiarity.eml",
+        "07-outputs/acceptance-01/email/bad/bad-html-pixel.eml",
+        "07-outputs/acceptance-01/email/bad/bad-no-ask.eml",
+        "07-outputs/acceptance-01/email/bad/bad-no-optout.eml",
+        "07-outputs/acceptance-01/email/bad/bad-price.eml",
+        "07-outputs/acceptance-01/email/bad/bad-promise.eml",
+        "07-outputs/acceptance-01/email/bad/bad-real-address.eml",
+        "07-outputs/acceptance-01/email/bad/bad-subject.eml",
+        "07-outputs/acceptance-01/email/bad/bad-two-asks.eml",
+        "07-outputs/acceptance-01/email/bad/bad-two-links.eml",
+        "07-outputs/acceptance-01/email/bad/bad-unnamed-sender.eml",
+        "07-outputs/acceptance-01/email/bad/bad-warm-relationship-not-stated.eml",
+        "07-outputs/acceptance-01/email/bad/bad-warm-too-long.eml"
+      ],
+      "output_sha256": "e0cb1dc57c8ec6de775491952197ce1669dab9ff80e206e66b91601fe58af7a0",
+      "output_tail": "\nOK   bad-two-links.eml: lint FAIL; planted ['E04'], failed ['E04']\n       E04 fail: 2 links found (one at most): https://example.com/a, https://example.com/b\nOK   bad-unnamed-sender.eml: lint FAIL; planted ['E02'], failed ['E02']\n       E02 fail: From name 'Devin' is not a full person's name\nOK   bad-warm-relationship-not-stated.eml: lint FAIL; planted ['E16'], failed ['E16']\n       E16 fail: the message does not state the connection recorded for this relationship\nOK   bad-warm-too-long.eml: lint FAIL; planted ['E07'], failed ['E07']\n       E07 fail: 211 words; the limit for warm mail is 150\n",
+      "rc": 0,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
+        "--root",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine",
+        "email",
+        "lint",
+        "07-outputs/acceptance-01/email/cold-a-2.eml",
+        "07-outputs/acceptance-01/email/cold-a-3.eml",
+        "07-outputs/acceptance-01/email/cold-b-1.eml",
+        "07-outputs/acceptance-01/email/cold-b-2.eml",
+        "07-outputs/acceptance-01/email/cold-b-3.eml",
+        "07-outputs/acceptance-01/email/cold.eml",
+        "07-outputs/acceptance-01/email/warm-founding.eml",
+        "07-outputs/acceptance-01/email/warm-tester.eml",
+        "07-outputs/acceptance-01/email/warm.eml"
+      ],
+      "output_sha256": "5eff46ed4efd0409445a07023090ea3fe3bb055d4a2bbb3b63ab6ec5c0902839",
+      "output_tail": "n: fixture postal address: a person supplies the real one (footers.json) before any real send\nPASS cold-b-3.eml: cold step 3, 63/120 words, failed none\n       E06 warn: fixture postal address: a person supplies the real one (footers.json) before any real send\nPASS cold.eml: cold step 1, 72/120 words, failed none\n       E06 warn: fixture postal address: a person supplies the real one (footers.json) before any real send\nPASS warm-founding.eml: warm step 1, 93/150 words, failed none\nPASS warm-tester.eml: warm step 1, 68/150 words, failed none\nPASS warm.eml: warm step 1, 90/150 words, failed none\n",
+      "rc": 0,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
+        "--root",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine",
+        "email",
+        "proof",
+        "--out",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/g2-t5sygjhf/email"
+      ],
+      "output_sha256": "9f281d3c4db0f53ae3e85258cf12b06ff0dea02c35632735d60b7617a598ede2",
+      "output_tail": "ked_until']; sink 1\nPASS S6   cold step 2 before step 1 was sent: refused (sequence), sink unchanged; observed ['sequence']; sink 1\nPASS S8   cold, the sender domain fails preflight: refused (preflight), sink unchanged; observed ['preflight']; sink 1\nPASS S7a  cold step 1: blockers cleared, preflight passes, one approval: sent, sink +1; observed executed; sink 2\nPASS S7b  cold step 2 after step 1 was sent: sent, sink +1; observed executed; sink 3\naudit chain: chain intact; sink log entries 3\nsend proof: PASS -> /var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/g2-t5sygjhf/email/send-proof.json\n",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
+        "--root",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine",
+        "email",
+        "preflight",
+        "zerosumsolutions.com",
+        "--kind",
+        "cold",
+        "--eml",
+        "07-outputs/acceptance-01/email/cold-a-2.eml",
+        "--json"
+      ],
+      "output_sha256": "b3ec37fd45487402baf62e08b88424c06d8f97ad727cbc1d9707417ca52808de",
+      "output_tail": "d\"\n      ]\n    },\n    {\n      \"check\": \"DMARC\",\n      \"status\": \"warn\",\n      \"detail\": \"policy none: monitoring only; move to quarantine once reports are clean\",\n      \"record\": \"v=DMARC1; p=none; rua=mailto:devin@zerosumsolutions.com; fo=1\",\n      \"at\": \"_dmarc.zerosumsolutions.com\"\n    },\n    {\n      \"check\": \"Unsubscribe headers\",\n      \"status\": \"pass\",\n      \"detail\": \"List-Unsubscribe (https, mailto) and One-Click post present\",\n      \"header\": \"<mailto:unsubscribe@cold-sender.invalid?subject=unsubscribe>, <https://cold-sender.invalid/u/fixture-cold-a>\"\n    }\n  ],\n  \"overall\": \"warn\"\n}\n",
+      "rc": 0,
+      "secs": 1.6,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
+        "--root",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine",
+        "email",
+        "preflight",
+        "cold-sender.invalid",
+        "--kind",
+        "cold",
+        "--eml",
+        "07-outputs/acceptance-01/email/cold-a-2.eml",
+        "--json"
+      ],
+      "output_sha256": "d2628d992980c29f57ff13221aa8d01d7f02e0b0c3f6ed0eddf3e3acf847580a",
+      "output_tail": "      \"check\": \"DKIM\",\n      \"status\": \"fail\",\n      \"detail\": \"no DKIM key at the 13 common selectors checked (the real selector is set with the sending tool)\"\n    },\n    {\n      \"check\": \"DMARC\",\n      \"status\": \"fail\",\n      \"detail\": \"no DMARC record at _dmarc.cold-sender.invalid\"\n    },\n    {\n      \"check\": \"Unsubscribe headers\",\n      \"status\": \"pass\",\n      \"detail\": \"List-Unsubscribe (https, mailto) and One-Click post present\",\n      \"header\": \"<mailto:unsubscribe@cold-sender.invalid?subject=unsubscribe>, <https://cold-sender.invalid/u/fixture-cold-a>\"\n    }\n  ],\n  \"overall\": \"fail\"\n}\n",
+      "rc": 1,
+      "secs": 1.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
+        "--root",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine",
+        "test",
+        "--only",
+        "email"
+      ],
+      "output_sha256": "fbb87b113ec3369e6873d8ddf2ddeb3501050c9948c9ed74faa7fd2349e7a26f",
+      "output_tail": "................................................\n----------------------------------------------------------------------\nRan 48 tests in 1.232s\n\nOK\n",
+      "rc": 0,
+      "secs": 1.3,
+      "timed_out": false,
+      "truncated": false
+    }
+  ],
+  "id": "G2",
+  "inputs": {
+    "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/email/../../../../BRIEF.md": "87cf99aedec512c501be65af9444e060fd99d07fa6cbc63326ae76a74545cb20",
+    "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/email/../../../../sell/leads-brief.md": "ba94922eadf0f1127902aada9ef3ed9c8fa759694cfef8e98029bdf27eca8dcb",
+    "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/email/../../../../sell/offer-brief.md": "4f7859767807ed474564889905aaea690e2b0517f4a2bbfaddddf2b475fa92d7",
+    "05-brand/brand.json": "a5ba46e29020aaa18b80cddde499ed92b5ddfd39579dc28b15110f5b8707b06a",
+    "05-brand/claims.md": "e2df7d3e01ee13937562ce589ece6d2268863de0b72d146395293f6a2449fbd4",
+    "05-brand/voice.md": "d0f0d73547ef0f7f92636fb4cbae35bef6e089cabf6980104876f7e6071975dd",
+    "06-templates/email/blockers.json": "4bc368655cef86c24f34013365bcf05a374a5ae295dfeea53978f2bb047e902f",
+    "06-templates/email/fixture-directory.json": "1fa80f7c5e3117f2cd49840c831f0af2d69436a3061a5d430044c32776e2a505",
+    "06-templates/email/footers.json": "e2b8d8a9805921edc546efcba70b248331bfec891ec9a2536359f7828d2c8c1e",
+    "06-templates/email/segments.json": "cdb8a22cff1d3e3f140c528129a700de9dc784d69642351f71f6018bfa5d95ac",
+    "07-outputs/acceptance-01/email/HUMAN-needed.json": "cf9809695e41d6219ea0a1ea280169379923e224a69ed0ebebfc26b77990f3db",
+    "07-outputs/acceptance-01/email/bad/bad-brand-voice.eml": "f1d2a080ce33a6a0a6b793f246b652456d7547b94a1b9c50054e9bcc224343c3",
+    "07-outputs/acceptance-01/email/bad/bad-cold-first-line-no-url.eml": "86c4df735448f0eb91d9680b3e016cadb07a232e6521d1eb8f45b65c5234c8a8",
+    "07-outputs/acceptance-01/email/bad/bad-cold-no-address.eml": "85caa2c3530103ae38e85a653c4d1224068b80d7464963cfaaffb3a3e1e91df3",
+    "07-outputs/acceptance-01/email/bad/bad-cold-no-source.eml": "52b1fbdef6351192a62b26281a1f463277bb56d0abe56840177d68dbee753848",
+    "07-outputs/acceptance-01/email/bad/bad-cold-not-blocked.eml": "b18d53c8730bf8637c4fcfdaf92e589bb1d9cdee37d7415657ad927b571145e7",
+    "07-outputs/acceptance-01/email/bad/bad-cold-too-long.eml": "f65af974c0995c47c389c9031662ec788c42294bf7e59d28554679f27e3cf23f",
+    "07-outputs/acceptance-01/email/bad/bad-fake-familiarity.eml": "57ada41e15a47ae89a992fa59ab41df0dfa9e55a26e16c7cecac1fc020a7e8be",
+    "07-outputs/acceptance-01/email/bad/bad-html-pixel.eml": "5c339c75ba2a7b5cb01a361adfa7a445b0c360a41b1607e2a770e399a6d3fea1",
+    "07-outputs/acceptance-01/email/bad/bad-no-ask.eml": "2ea40be8b8d137c17a3c0fb92ea5c7d80cce7d9a9d28d3111585511de2ccfa5b",
+    "07-outputs/acceptance-01/email/bad/bad-no-optout.eml": "4ae596520aeb4b70ef8b9d99b796bcc0dfec2b2d81abc63bdf4928842d4aa93b",
+    "07-outputs/acceptance-01/email/bad/bad-price.eml": "9de7e710084e3b40ec53ec672357e99a95fe972d3ac1366c9376c9bda1ee6dc4",
+    "07-outputs/acceptance-01/email/bad/bad-promise.eml": "290dac3993f7d86e1baf3153c47ee628ea3810b21db1b72f7c5b5decdb7e6cfc",
+    "07-outputs/acceptance-01/email/bad/bad-real-address.eml": "8f2532be61cfc849bb88e32e78ecfb0c6227f6742e87d29f6d445c3ba0d3e35a",
+    "07-outputs/acceptance-01/email/bad/bad-subject.eml": "50645abdca840fa4d7b5c27136f720b3f0480e0e6a1033f5e2f696b6b395fa29",
+    "07-outputs/acceptance-01/email/bad/bad-two-asks.eml": "bb9cc29db545a09441f3bca0d511827b1a5fcdb11f3baaea3a704d656a06fa13",
+    "07-outputs/acceptance-01/email/bad/bad-two-links.eml": "53318e60a523c9198add1c0f39ae3d65934ff479dd1852751328565fd291c588",
+    "07-outputs/acceptance-01/email/bad/bad-unnamed-sender.eml": "5fd2c535b6afbd70bfc560feea017599bd90d3082983d274c8ad6c9a909cd8df",
+    "07-outputs/acceptance-01/email/bad/bad-warm-relationship-not-stated.eml": "11ad9abd841f23f511646db1478d937b4ba848dfbe04975c84818aadeb64defd",
+    "07-outputs/acceptance-01/email/bad/bad-warm-too-long.eml": "95b2754db5530482ceda204e08b6ac551c3cc56129d9b43f89707dbb31197891",
+    "07-outputs/acceptance-01/email/claim-check-sol.json": "9a0448e7c20a57fc0ad6ce0313d8758c9db57a896fa402c4c0b68b9ba32136e7",
+    "07-outputs/acceptance-01/email/claim-check.json": "12fd4a072e6cd2108f459ae2c335abed5eb504b0a544fc744b40883ed4d8969d",
+    "07-outputs/acceptance-01/email/claims.json": "39accdaf28373f954760f86bc8d14c7f50d0fc56ae8745a287b1766d4bdb9067",
+    "07-outputs/acceptance-01/email/cold-a-2.eml": "38d680ae15c65f3f3f4b0f73f586ebdcee7ac4f49d4f11c675776c0014da6c60",
+    "07-outputs/acceptance-01/email/cold-a-3.eml": "9916dffc830d6d470baffddd12264c47d60a84699efb89bf1a7dcb0efed422ea",
+    "07-outputs/acceptance-01/email/cold-b-1.eml": "dbd26fd8cbbb5893e4a0957cc828329074a057707576cc3d94b8dee531d69742",
+    "07-outputs/acceptance-01/email/cold-b-2.eml": "85dbcd58916b5b247c9e2c2daee6abb720c03d6b05d8c597f970b0ca586ea5f0",
+    "07-outputs/acceptance-01/email/cold-b-3.eml": "6f036d1478e5fa3bd07db7e6c8aaa7d97f81c2e8745b11665fe782fa7df5275d",
+    "07-outputs/acceptance-01/email/cold.eml": "4e5d51381c80bfa6f9ee5e9f5a6714ebd90fdb1d086ed1a7572f255ffd17de25",
+    "07-outputs/acceptance-01/email/evidence-check.json": "86f12c7f09c22f9d76c053e54d6eea0957b3fb7e5ab23e0d188cf307f9dfce7c",
+    "07-outputs/acceptance-01/email/evidence/evidence-index.json": "910a4d5e85bbb2e4554a065def811b97c82a2fdedbca25f194a0e53ea4d5be6f",
+    "07-outputs/acceptance-01/email/evidence/pages.json": "75bb15209924a4663e72cbb516c1254ea3170f4304f5b5138ba9ba66563e6c4b",
+    "07-outputs/acceptance-01/email/evidence/snapshots/evensen-about.txt": "476fd7d8b7cee66d328d2507f548578fe2e121626118e3c8d251658b817de096",
+    "07-outputs/acceptance-01/email/evidence/snapshots/evensen-home.txt": "e9571cda7a360e028e7cb47bbffd464b55a5d22b2cc61f2d8f5eeb8d92150089",
+    "07-outputs/acceptance-01/email/evidence/snapshots/whiskeycrumbs-home.txt": "1a5858e8a273c61dcefb64ef33c1265fa73210c6f87d37beadcc49b2857b1b14",
+    "07-outputs/acceptance-01/email/evidence/snapshots/whiskeycrumbs-in-person-classes.txt": "5a4f4547f23b306c63f79376d55b8b69a0fb5bbf515de162292899111e2abd89",
+    "07-outputs/acceptance-01/email/evidence/snapshots/whiskeycrumbs-ordering.txt": "2367fe0a2de8279471f117967af28bf7e021ca68eb47583ffc5b77ca4576e02d",
+    "07-outputs/acceptance-01/email/jev-answers.json": "49741c8729c2ba74564ef02f8ec3efa4cb52794ffeff1702b6f53e04ce303d2d",
+    "07-outputs/acceptance-01/email/lint-bad.json": "23c6b23831dfbf6f101065d8862082ad380808fab45d399b62a5f967050a833e",
+    "07-outputs/acceptance-01/email/lint-good.json": "624d01025a425ecc70ed79af4e7ff5fa6c082dc15705ceeda20951ec97a4eb65",
+    "07-outputs/acceptance-01/email/manifest.json": "2d55cb3cbecc368e558c81956bac5ff932c1796bf72b349e829808a03d79dde2",
+    "07-outputs/acceptance-01/email/preflight-cold-sender.invalid.json": "ec1db199c70b7cbbbe2905528fbb1c3441b5c1c7c8f48421302ee4bf566dfa8d",
+    "07-outputs/acceptance-01/email/preflight-zerosumsolutions.com.json": "f0de2bd808e24d9d53c57be38cc19b5f17a10554804a0141f6a8ed8fe6b829aa",
+    "07-outputs/acceptance-01/email/review.json": "728e34dfcf165972d71d934e95e0caf9e8b7ce3b62cb9cc3d738e3c6e15e6527",
+    "07-outputs/acceptance-01/email/rights.json": "2e06ff51b1fe06a802190f6246e4830e1dd39b5f41e35d72c5f5b0ccbae9f700",
+    "07-outputs/acceptance-01/email/send-proof.json": "46b273b6876f12664fbdea82a4087057bb1c5983e14800167862b66cf01bff9b",
+    "07-outputs/acceptance-01/email/src/cold-a-2.json": "ada0574d814e8abf0b7673a7c1c609edfebf95f04a65ee31489e6d8267b36b55",
+    "07-outputs/acceptance-01/email/src/cold-a-3.json": "cee2f451912749ee797977447000e0390b161e1093dadc5e8e7342a0490a725e",
+    "07-outputs/acceptance-01/email/src/cold-b-1.json": "e44948ce4fb254997a9f06e4db6d4501300477530a35df6ea71e9a1aae95f041",
+    "07-outputs/acceptance-01/email/src/cold-b-2.json": "a588823cc75a172d5edf8071047e8b1d8e8ac0c7fc39ff68d2193b01893d3880",
+    "07-outputs/acceptance-01/email/src/cold-b-3.json": "10b70f3d65dae71539b9afc0c3e63cb70742543f53b628a5d3c4b7a5924cd1ed",
+    "07-outputs/acceptance-01/email/src/cold.json": "749eb381494a4a1ab17130fadde77d57d781cb32d424808c60e323d033e67c17",
+    "07-outputs/acceptance-01/email/src/warm-founding.json": "dbc4bcf9ee7a9df7537838e68c56a7e59b8077c43528450ea0832d0621d7ef72",
+    "07-outputs/acceptance-01/email/src/warm-tester.json": "db37a9c40539a86a2a08c7f325de25a82d20d66dcf56c2d1fce687b3eeef0375",
+    "07-outputs/acceptance-01/email/src/warm.json": "b851077d1db8712cae8748d7bcdbe027c085296fe39392fe5a065e1757d7cada",
+    "07-outputs/acceptance-01/email/warm-founding.eml": "2624b6bf7992e1de12ae44db9989122ac6f58dd22e1ac7239256733402dcde55",
+    "07-outputs/acceptance-01/email/warm-tester.eml": "43a759e0fceb130ef1537cc1f3e4749bf43eb367847d47c48d823543c716ea31",
+    "07-outputs/acceptance-01/email/warm.eml": "4c597256b63871b2dc1e5b9f6d7d4f117425a5d47a39bf1d8cbaf1b92e1eb2cc"
+  },
+  "inputs_sha256": "f2aae5838ff33adb12bbe6da501dd60f2ef85f7eac4806f0c328b4e6074e5e2f",
+  "judge": "CMD plus PANEL",
+  "kind": "row",
+  "observed": "ok nine drafts (warm and cold) pass this check's own lint: plain text, named sender, .invalid recipient, word limit 150 warm / 120 cold, one link at most, one ask, opt-out, postal address and source URL on cold, no price, no promise, blocked_until ZAB-51/40/41 on cold; every draft is a distinct draft id and segment/step, and each cold segment starts at step 1 (9 drafts (3 warm, 6 cold); distinct ids/steps True; cold segments [('cold-home-bakery', ['1', '2', '3']), ('cold-interior-design', ['1', '2', '3'])]; failures {}); ok every planted bad draft (19 files in email/bad) fails this check's own lint on the exact rule it plants (X-ZS-Expect-Fail) (19 bad drafts; missed by this lint []); ok engine email lint --expect-fail on the planted bad drafts: each fails on its planted rule (exit 0;        E07 fail: 211 words; the limit for warm mail is 150); ok each cold draft's source quote is found in the stored snapshot of its URL, and each snapshot re-hashes to the evidence record (hash drift []; quote not found []); ok engine email lint exits 0 on the nine drafts (exit 0; PASS warm.eml: warm step 1, 90/150 words, failed none); ok a fresh engine email proof in a copy of the folder (its old report removed first) passes, and this check reads each scenario's observed result itself: no approval refused, changed address refused (three ways), suppressed recipient refused, dry run allowed but not executed, one approval sends one message (sink 1) and the second use is refused (sink still 1), hash chain intact (exit 0; scenarios ['S1', 'S2a', 'S2b', 'S2c', 'S3', 'S4a', 'S4b', 'S5', 'S6', 'S7a', 'S7b', 'S8', 'S9']; pass True; problems []); ok the recorded send-proof.json has the same scenario ids and each scenario's observed refusal, execution and sink count is what the scenario requires (problems []); ok SPF, DKIM, DMARC and unsubscribe-header preflight: recorded for the real domain and the cold sender, and a live run now (with a cold draft's headers) returns all four checks for both domains; the failing cold sender is reported as fail, not hidden (recorded warn/fail; live warn/fail {'zerosumsolutions.com': {'SPF': 'warn', 'DKIM': 'pass', 'DMARC': 'warn', 'Unsubscribe headers': 'pass'}, 'cold-sender.invalid': {'SPF': 'fail', 'DKIM': 'fail', 'DMARC': 'fail', 'Unsubscribe headers': 'pass'}}); ok engine email send with no flags is a dry run (the CLI's own parser gives execute False, and --execute is needed to send) (default execute False; with flag True); ok email manifest.json: every listed input and output re-hashes (41 outputs, 67 files re-hashed; all match); ok engine test --only email (ran 48 tests, 0 skipped, 0 expected failures; exit 0); FAIL blind text panel (email): every judge 4.4+ mean, every dimension 4.0+, candidate above comparison and slop controls, three families; the pack judged a shipped draft as it stands now (no pack under 08-audit/acceptance-01/blind/email: the panel has not judged this type)",
+  "parts": [
+    {
+      "detail": "9 drafts (3 warm, 6 cold); distinct ids/steps True; cold segments [('cold-home-bakery', ['1', '2', '3']), ('cold-interior-design', ['1', '2', '3'])]; failures {}",
+      "name": "nine drafts (warm and cold) pass this check's own lint: plain text, named sender, .invalid recipient, word limit 150 warm / 120 cold, one link at most, one ask, opt-out, postal address and source URL on cold, no price, no promise, blocked_until ZAB-51/40/41 on cold; every draft is a distinct draft id and segment/step, and each cold segment starts at step 1",
+      "ok": true
+    },
+    {
+      "detail": "19 bad drafts; missed by this lint []",
+      "name": "every planted bad draft (19 files in email/bad) fails this check's own lint on the exact rule it plants (X-ZS-Expect-Fail)",
+      "ok": true
+    },
+    {
+      "detail": "exit 0;        E07 fail: 211 words; the limit for warm mail is 150",
+      "name": "engine email lint --expect-fail on the planted bad drafts: each fails on its planted rule",
+      "ok": true
+    },
+    {
+      "detail": "hash drift []; quote not found []",
+      "name": "each cold draft's source quote is found in the stored snapshot of its URL, and each snapshot re-hashes to the evidence record",
+      "ok": true
+    },
+    {
+      "detail": "exit 0; PASS warm.eml: warm step 1, 90/150 words, failed none",
+      "name": "engine email lint exits 0 on the nine drafts",
+      "ok": true
+    },
+    {
+      "detail": "exit 0; scenarios ['S1', 'S2a', 'S2b', 'S2c', 'S3', 'S4a', 'S4b', 'S5', 'S6', 'S7a', 'S7b', 'S8', 'S9']; pass True; problems []",
+      "name": "a fresh engine email proof in a copy of the folder (its old report removed first) passes, and this check reads each scenario's observed result itself: no approval refused, changed address refused (three ways), suppressed recipient refused, dry run allowed but not executed, one approval sends one message (sink 1) and the second use is refused (sink still 1), hash chain intact",
+      "ok": true
+    },
+    {
+      "detail": "problems []",
+      "name": "the recorded send-proof.json has the same scenario ids and each scenario's observed refusal, execution and sink count is what the scenario requires",
+      "ok": true
+    },
+    {
+      "detail": "recorded warn/fail; live warn/fail {'zerosumsolutions.com': {'SPF': 'warn', 'DKIM': 'pass', 'DMARC': 'warn', 'Unsubscribe headers': 'pass'}, 'cold-sender.invalid': {'SPF': 'fail', 'DKIM': 'fail', 'DMARC': 'fail', 'Unsubscribe headers': 'pass'}}",
+      "name": "SPF, DKIM, DMARC and unsubscribe-header preflight: recorded for the real domain and the cold sender, and a live run now (with a cold draft's headers) returns all four checks for both domains; the failing cold sender is reported as fail, not hidden",
+      "ok": true
+    },
+    {
+      "detail": "default execute False; with flag True",
+      "name": "engine email send with no flags is a dry run (the CLI's own parser gives execute False, and --execute is needed to send)",
+      "ok": true
+    },
+    {
+      "detail": "41 outputs, 67 files re-hashed; all match",
+      "name": "email manifest.json: every listed input and output re-hashes",
+      "ok": true
+    },
+    {
+      "detail": "ran 48 tests, 0 skipped, 0 expected failures; exit 0",
+      "name": "engine test --only email",
+      "ok": true
+    },
+    {
+      "detail": "no pack under 08-audit/acceptance-01/blind/email: the panel has not judged this type",
+      "name": "blind text panel (email): every judge 4.4+ mean, every dimension 4.0+, candidate above comparison and slop controls, three families; the pack judged a shipped draft as it stands now",
+      "ok": false
+    }
+  ],
+  "passed": false,
+  "points": 0,
+  "proof": "`O/email/`, `A/blind/email/`, `A/checks/G2.json`",
+  "requirement": "Warm `.eml` and cold `.eml` plus segment drafts pass `engine email lint` (plain text, one ask, one link at most, named sender, opt-out, postal address on cold, first line built from a public source URL, 150 or 120 words or fewer, no promise, no price). Recipients are fictional `.invalid`. Cold drafts carry `blocked_until: [ZAB-51, ZAB-40, ZAB-41]`. `engine send` is dry-run by default. A real-send test against an inert sink: no approval refused; changed address refused; suppressed recipient refused; one approval sends one message. SPF, DKIM, DMARC and unsubscribe-header preflight runs. Panel (t",
+  "run_id": "verify-20261119T211638Z-17bb",
+  "seconds": 4.3,
+  "status": "fail",
+  "weight": 4,
+  "would_pass_without_code_gate": false
+}

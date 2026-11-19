@@ -1,0 +1,63 @@
+{
+  "front": {
+    "date": "2026-11-27",
+    "day": 5,
+    "ending_known": true,
+    "ending_type": "question",
+    "event": "evt_53c54a3a3f88714dc1c1",
+    "evidence": [
+      "human: build record `marketing-engine/07-outputs/acceptance-01/intel/digest.json` and `data/hooks.jsonl` in the working tree"
+    ],
+    "format": "short",
+    "pillar": "build",
+    "target_seconds": 38
+  },
+  "lint_rounds": [
+    {
+      "errors": [],
+      "round": 0
+    }
+  ],
+  "sections": {
+    "caption": "59 outliers, 81 saved lines, and one thing we have not checked yet.",
+    "check_before_posting": [
+      "The numbers match the facts: 59 outliers, 81 lines, 59 titles and 22 first description lines.",
+      "No channel name, creator handle or thumbnail from the scanned channels is readable in any screen capture.",
+      "No product name, client name or person other than the builders appears in any shot.",
+      "The catch line says these are titles and description lines, not checked spoken openings."
+    ],
+    "cuts": "0:00-0:03 screen capture of the run output, hook on screen. 0:03-0:12 slow scroll of the outlier list. 0:12-0:20 cut to the saved-lines count, hold on the numbers. 0:20-0:26 over-the-shoulder, builder scrolling the saved lines. 0:26-0:31 back to screen capture for the catch. 0:31-0:38 hold on the final frame while the question is spoken.",
+    "endings": [
+      {
+        "label": "",
+        "text": "When you study a channel that works, what do you take and what do you leave alone?",
+        "when": ""
+      }
+    ],
+    "first_line": "What do 59 outliers share?",
+    "onscreen_hook": "What do 59 outliers share?",
+    "onscreen_text": [
+      "0:00 What do 59 outliers share?",
+      "0:05 Outlier: beat its own channel's median upload",
+      "0:13 81 lines saved",
+      "0:16 59 titles, 22 first description lines",
+      "0:21 Shapes to study, never to copy",
+      "0:27 Not checked spoken openings"
+    ],
+    "picture": "The intel run output fills the screen, the count 59 readable, a builder's hand on the trackpad.",
+    "script": "What do 59 outliers share? (beat) Our intel step scanned public short-video channels. An outlier is a video that beat its own channel's median upload. The first run found 59 of them. We saved 81 lines from those videos. 59 titles and 22 first description lines. Shapes to study, never to copy. (beat) One catch. These are titles and description lines. We have not checked the spoken openings.",
+    "shots": {
+      "capture": "vertical 9:16, 4K, 30 fps",
+      "framing": "Screen capture of the run output, plus an over-the-shoulder shot of a builder scrolling the results at the laptop. Face not required.",
+      "list": [
+        "Close-up: the builder's hand on the trackpad over the run output, count 59 readable, for the opening frame.",
+        "Screen capture: the intel run output listing the outliers, slow scroll.",
+        "Screen capture: the saved lines, with the 81 total readable.",
+        "Screen capture: the split into 59 titles and 22 first description lines.",
+        "Over-the-shoulder: a builder scrolling the saved lines at the laptop.",
+        "Screen capture: a held final frame of the results list, for the closing question."
+      ],
+      "location": "The builders' usual work spot, at the laptop."
+    }
+  }
+}

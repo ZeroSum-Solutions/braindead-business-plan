@@ -1,0 +1,272 @@
+{
+  "day": 4,
+  "merged": {
+    "accepted": [
+      {
+        "applied_text": "Will filming without a director hold up?",
+        "finding": "f2",
+        "from": "carbon"
+      },
+      {
+        "applied_text": "2. Same continuous take from 0:03 to 0:10: slow 3-second push in and 4-second hold on the laptop showing a plain markdown script and calendar outline, with no product, company, client or tester names, dates or day counts visible.",
+        "finding": "f3",
+        "from": "carbon"
+      },
+      {
+        "applied_text": "1. Continuous handheld take: wide shot of the desk setup from 0:00 to 0:03 before pushing in.",
+        "finding": "f5",
+        "from": "carbon"
+      },
+      {
+        "applied_text": "0:04 We joked Alex would direct",
+        "finding": "f6",
+        "from": "carbon"
+      },
+      {
+        "applied_text": "No director, no glam. Builders at a computer, sharing the work.",
+        "finding": "f7",
+        "from": "carbon"
+      },
+      {
+        "applied_text": "0:06 Scripts and calendar together, film when we meet",
+        "finding": "f3",
+        "from": "sol"
+      }
+    ],
+    "hook_change_refused": {
+      "text": "No glam, just builders at a computer",
+      "why": "7 words (need 2 to 6)"
+    },
+    "merged_by": "claude-opus-5-5",
+    "reason": "Both reviewers showed the studio claim is not in the FACTS, so the hook, overlay and ending now use D18's 'no glam, builders at a computer' wording, the director lines are tightened, and the laptop shot shows real, name-free and date-free work.",
+    "rejected": [
+      {
+        "finding": "f1",
+        "from": "carbon",
+        "reason": "the merge editor named this change but its words are not in the final script"
+      },
+      {
+        "finding": "f4",
+        "from": "carbon",
+        "reason": "the merge editor named this change but its words are not in the final script"
+      },
+      {
+        "finding": "f1",
+        "from": "sol",
+        "reason": "Only one corrected hook is allowed; carbon f1 replaces the unsupported studio claim with D18's own words, and the joke still lands as the second line."
+      },
+      {
+        "finding": "f2",
+        "from": "sol",
+        "reason": "The fix drops 'nobody directs' and the joke, which the kept hook does not carry; the 'agreed to' framing it asks for is already kept in the script."
+      },
+      {
+        "finding": "f4",
+        "from": "sol",
+        "reason": "Carbon f2 already replaces the studio ending with a real open question tied to the team's actual no-director decision; the sheet has one ending."
+      },
+      {
+        "finding": "f5",
+        "from": "sol",
+        "reason": "The retime fits sol's shorter script, which was rejected; the kept script now runs 7, 6 and 15 words across the existing 3, 3 and 4 second cuts, and the ending is 7 words in 2 seconds."
+      },
+      {
+        "finding": "f6",
+        "from": "sol",
+        "reason": "A draft calendar slot shows a date, and the posting check bans any day count or first post date on screen; carbon f3 covers the same real-work point without dates."
+      }
+    ]
+  },
+  "reviewers": {
+    "carbon": {
+      "claims_checked": [
+        {
+          "claim": "No studio",
+          "supported_by": "none"
+        },
+        {
+          "claim": "Three builders on the team",
+          "supported_by": "D27"
+        },
+        {
+          "claim": "We decided nobody directs / no director",
+          "supported_by": "D27"
+        },
+        {
+          "claim": "Saying Alex would direct was a joke",
+          "supported_by": "D27"
+        },
+        {
+          "claim": "We agreed to build the scripts and the calendar together",
+          "supported_by": "D18"
+        },
+        {
+          "claim": "We agreed to film when we meet",
+          "supported_by": "D27"
+        },
+        {
+          "claim": "No glam; builders at a computer",
+          "supported_by": "D18"
+        },
+        {
+          "claim": "Meagan does not appear in this video",
+          "supported_by": "D18"
+        },
+        {
+          "claim": "The first post date is still open",
+          "supported_by": "D27"
+        }
+      ],
+      "family": "google",
+      "findings": [
+        {
+          "fix": "No glam, just builders at a computer",
+          "id": "f1",
+          "problem": "Violates House Rule 6 (Check 2): neither D18 nor D27 mentions a studio; D18 says 'No glam; builders at a computer.' Also fails the 3-second stranger check (Check 1): saying 'three builders' over a shot of one lone person at a desk creates an immediate visual mismatch and opens on a creator cliche instead of the moment.",
+          "quote": "No studio, just three builders",
+          "severity": "block"
+        },
+        {
+          "fix": "Will filming without a director hold up?",
+          "id": "f2",
+          "problem": "Repeats the unsupported 'studio' claim (House Rule 6), violates House Rule 5 by ending on a rhetorical yes/no bait question whose answer was already asserted in line 1 rather than a real open question or tomorrow's stakes, and crams 9 words into the 2-second 0:10-0:12 hold at 4.5 words/sec (Check 5).",
+          "quote": "Do you need a studio to share your work?",
+          "severity": "block"
+        },
+        {
+          "fix": "2. Same continuous take from 0:03 to 0:10: slow 3-second push in and 4-second hold on the laptop showing a plain markdown script and calendar outline, with no product, company, client or tester names, dates or day counts visible.",
+          "id": "f3",
+          "problem": "Fails the developer viewer test and Check 6: pushing in on a laptop in 4K and holding from 0:06-0:10 with 'no readable screen content' either looks like staged blank-screen B-roll with zero real work visible or requires post-blurring, and omits the 4-second laptop hold specified in Cuts. House Rule 2 only bans product, company, client and tester names (plus Check before posting bans dates/day counts), not real markdown work.",
+          "quote": "2. Slow push in toward the laptop, no readable screen content or names visible, 3 to 4 seconds.",
+          "severity": "block"
+        },
+        {
+          "fix": "Nobody directs. We joked Alex would.\nWe build the scripts and calendar together, and film when we meet.",
+          "id": "f4",
+          "problem": "Fails Checks 4 and 5: because the sheet leaves 'one builder' unnamed and Meagan cannot appear on Day 4, Alex is one of the two eligible speakers and could not truthfully say 'Someone said Alex would direct' in the third person; even for Devin in a 3-person meeting, 'Someone said' sounds evasive. Also crams 13 words across 3 sentences into the 3-second 0:03-0:06 cut (4.33 words/sec), rushing past the joke.",
+          "quote": "We decided nobody directs.\nSomeone said Alex would direct.\nIt was a joke.\nWe agreed to build the scripts and the calendar together, and film when we meet.",
+          "severity": "warn"
+        },
+        {
+          "fix": "1. Continuous handheld take (Alex filming on phone, Devin speaking at the laptop): wide shot of desk setup from 0:00 to 0:03 before pushing in.",
+          "id": "f5",
+          "problem": "Fails Checks 4 and 6: a 6-to-8-second static wide shot contradicts Cuts ('0:00-0:03 wide handheld shot' then '0:03-0:06 same shot, slow push in'), and leaves the camera operator and speaker unspecified—one builder cannot work in wide frame while pushing a handheld phone in, and Devin must be named at the laptop so Alex is not speaking about himself in the third person.",
+          "quote": "1. Wide handheld shot of one builder at a laptop, desk setup in frame, 6 to 8 seconds.",
+          "severity": "warn"
+        },
+        {
+          "fix": "0:04 We joked Alex would direct\n0:06 Scripts and calendar together, filmed when we meet",
+          "id": "f6",
+          "problem": "Pacing mismatch in Check 5: the 0:05 caption stays up for only 2 seconds and bleeds across the 0:06 audio/visual cut, delaying the scripts-and-calendar caption until 0:07.",
+          "quote": "0:05 Alex directing was a joke\n0:07 Scripts and calendar together, filmed when we meet",
+          "severity": "nit"
+        },
+        {
+          "fix": "Builders at a computer, sharing the work.",
+          "id": "f7",
+          "problem": "House Rule 6 keeps film-only prop details ('laptop') inside Shots; Caption should match D18's wording ('builders at a computer').",
+          "quote": "Builders at a laptop, sharing the work.",
+          "severity": "nit"
+        }
+      ],
+      "model": "gemini-4-carbon-high",
+      "verdict": "block"
+    },
+    "sol": {
+      "claims_checked": [
+        {
+          "claim": "The team has no studio.",
+          "supported_by": "none"
+        },
+        {
+          "claim": "Three people film together.",
+          "supported_by": "D27"
+        },
+        {
+          "claim": "They are builders.",
+          "supported_by": "D18"
+        },
+        {
+          "claim": "There is no director.",
+          "supported_by": "D27"
+        },
+        {
+          "claim": "Someone said Alex would direct.",
+          "supported_by": "D27"
+        },
+        {
+          "claim": "Alex directing was a joke.",
+          "supported_by": "D27"
+        },
+        {
+          "claim": "The team agreed to build the scripts together.",
+          "supported_by": "D27"
+        },
+        {
+          "claim": "The team agreed to build the calendar together.",
+          "supported_by": "D27"
+        },
+        {
+          "claim": "The plan is to film together when they meet.",
+          "supported_by": "D27"
+        },
+        {
+          "claim": "Filming has already happened, as 'filmed' can imply.",
+          "supported_by": "none"
+        },
+        {
+          "claim": "No glam; builders at a computer.",
+          "supported_by": "D18"
+        }
+      ],
+      "family": "openai",
+      "findings": [
+        {
+          "fix": "Alex directing was a joke.",
+          "id": "f1",
+          "problem": "The facts do not establish 'No studio.' The opening describes a setup instead of starting on the recorded moment. Use the joke as the spoken and displayed hook.",
+          "quote": "No studio, just three builders.",
+          "severity": "warn"
+        },
+        {
+          "fix": "We agreed to write scripts and plan the calendar together, then film when we meet.",
+          "id": "f2",
+          "problem": "The director explanation takes three sentences. After the revised hook, move straight to the shared work. Keep it framed as an agreement; the facts do not confirm completed scripts or filming.",
+          "quote": "We decided nobody directs.\nSomeone said Alex would direct.\nIt was a joke.\nWe agreed to build the scripts and the calendar together, and film when we meet.",
+          "severity": "warn"
+        },
+        {
+          "fix": "0:00 Alex directing was a joke\n0:03 The plan: scripts and calendar together\n0:07 Film when we meet\n0:09 Would you plan videos together?",
+          "id": "f3",
+          "problem": "The overlays repeat the explanation, retain the unsupported studio claim, and use 'filmed' where the evidence establishes a plan.",
+          "quote": "0:00 No studio, just three builders\n0:03 Nobody directs\n0:05 Alex directing was a joke\n0:07 Scripts and calendar together, filmed when we meet",
+          "severity": "warn"
+        },
+        {
+          "fix": "Would you plan videos together?",
+          "id": "f4",
+          "problem": "The ending returns to the unsupported studio premise. It invites a predictable answer instead of opening a question about the team's actual decision.",
+          "quote": "Do you need a studio to share your work?",
+          "severity": "warn"
+        },
+        {
+          "fix": "0:00-0:03 wide on the builder delivering the hook. 0:03-0:09 close-up of the builder editing this script and its slot in a draft calendar while delivering the plan. 0:09-0:12 hold on the builder for the ending question.",
+          "id": "f5",
+          "problem": "The original has 42 spoken words in 12 seconds. The director section needs 13 words in three seconds, and the ending needs nine in two. That leaves little room for a human delivery or reaction. Retiming must accompany the shorter copy.",
+          "quote": "0:00-0:03 wide handheld shot of the desk, hook line. 0:03-0:06 same shot, slow push in, nobody directs and the joke. 0:06-0:10 hold on the laptop, scripts, calendar and filming when we meet. 0:10-0:12 hold on the desk for the ending question.",
+          "severity": "warn"
+        },
+        {
+          "fix": "2. Close-up of the builder editing this video's script and moving its slot in a draft calendar, 8 seconds. Show only the relevant text and calendar slot; hide all names.",
+          "id": "f6",
+          "problem": "The setup is filmable on a phone in one session. However, an unreadable screen gives the developer viewer no concrete work to inspect. Show a real script or calendar edit, with names hidden. Record enough footage for the revised six-second middle.",
+          "quote": "2. Slow push in toward the laptop, no readable screen content or names visible, 3 to 4 seconds.",
+          "severity": "warn"
+        }
+      ],
+      "model": "gpt-6.1-sol",
+      "verdict": "revise"
+    }
+  },
+  "version": 1
+}

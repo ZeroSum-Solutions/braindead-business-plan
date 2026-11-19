@@ -1,0 +1,217 @@
+"""The edit decision list: where the video is cut, in order to keep the chosen takes and lose the pauses, fillers
+and false starts. Pure functions of the transcript, the take picks and the source loudness curve, so the same inputs
+always give the same EDL (the replay test and the v2 diff depend on that).
+
+Rules: every cut sits in a pause of the source (loudness under -48 dBFS on both sides of the join), on the 30 fps
+frame grid, with air between the cut and the nearest voiced word. A word is never cut. A filler or false start is
+removed only when both margins hold.
+"""
+from __future__ import annotations
+
+from . import common as cm
+from . import takes as tk
+from . import timing
+
+FPS = cm.FPS
+SILENT_DB = -48.0
+PRE_ROLL = 0.25        # first spoken word lands 0.25 s into the video (hook rule: by 0.4 s)
+LINE_PAD = 0.12        # air kept either side of a join between two lines
+KEEP_PAD = 0.15        # air kept either side of a trimmed pause
+MAX_PAUSE = 0.32       # a pause longer than this inside a line is trimmed to 2 x KEEP_PAD
+END_TAIL = 1.5         # video after the last word (the end card); the audio is room tone after TAIL_AUDIO
+TAIL_AUDIO = 0.35
+ZOOM = 1.08
+
+
+def level(lv: list[float], t: float, half: float = 0.01) -> float:
+    a = max(0, int((t - half) / timing.HOP))
+    b = min(len(lv), max(a + 1, int((t + half) / timing.HOP) + 1))
+    return max(lv[a:b]) if b > a else -120.0
+
+
+def to_grid(t: float) -> float:
+    return round(round(t * FPS) / FPS, 6)
+
+
+def quiet_point(lv, t: float, lo: float, hi: float) -> float:
+    """The frame-grid time nearest `t` inside [lo, hi] where the source is silent; the grid time of `t` otherwise."""
+    g = to_grid(t)
+    for k in range(0, 16):
+        for sgn in (1, -1):
+            c = to_grid(g + sgn * k / FPS)
+            if lo - 1e-6 <= c <= hi + 1e-6 and level(lv, c) <= SILENT_DB:
+                return c
+    return g
+
+
+def classify_dropped(d: dict, prev_kept: dict | None, next_kept: dict | None) -> str:
+    """What an unscripted word is: a filler, a repeat or false start of a neighbouring kept word, a negation, or another
+    content word. Only a filler or a repeat may leave the cut on the editor's own say-so; a content word needs an explicit
+    decision, and a negation never leaves (it changes what the speaker said)."""
+    n = tk.squash(d["w"])
+    if n in tk.NEGATIONS:
+        return "negation"
+    if n in tk.FILLERS:
+        return "filler"
+    for k in (next_kept, prev_kept):
+        if k and n and (n == tk.squash(k["w"]) or tk.squash(k["w"]).startswith(n)):
+            return "repeat"
+    return "content"
+
+
+def decided(decisions: tuple, take_id: str, word: str) -> dict | None:
+    n = tk.squash(word)
+    return next((d for d in decisions if d.get("take") == take_id and tk.squash(d.get("word", "")) == n and d.get("reason")), None)
+
+
+def dropped_record(take_id: str, d: dict, kind: str, decisions: tuple) -> dict:
+    """One dropped word, classified. A negation stops the cut; a content word without a decision stops it too."""
+    if kind == "negation":
+        raise cm.CutError(f"{take_id}: the speaker said {d['w']!r} at source {d['s']:.2f} s and it is not in the script. A negation is never "
+                          "cut as a filler: film the line again or change the script.")
+    dec = decided(decisions, take_id, d["w"]) if kind == "content" else None
+    if kind == "content" and dec is None:
+        raise cm.CutError(f"{take_id}: the word {d['w']!r} at source {d['s']:.2f} s would be cut and it is not a filler. Give an editor decision: "
+                          f"--decide {take_id}:{tk.squash(d['w'])}:<why it can go>")
+    return {"w": d["w"], "s": d["s"], "e": d["e"], "kind": kind, **({"decision": dec["reason"]} if dec else {})}
+
+
+def kept_words(take: dict) -> tuple[list[dict], list[dict]]:
+    """(kept, dropped) in source order. Kept words carry the script spelling; dropped are fillers and extras."""
+    al = take["align"]
+    keep_idx = {x["h"]: x for x in al["items"] if x["h"] is not None}
+    kept, dropped = [], []
+    for j, w in enumerate(take["words"]):
+        if j in keep_idx:
+            x = keep_idx[j]
+            kept.append({"w": x["script"], "s": w["s"], "e": w["e"], "kind": x["kind"], "heard": w["w"], "j": j})
+        else:
+            dropped.append({"w": w["w"], "s": w["s"], "e": w["e"], "j": j})
+    return kept, dropped
+
+
+def plan_take(take: dict, lv: list[float], *, first: bool, last: bool, restore: tuple = (), decisions: tuple = ()) -> tuple[list[dict], list[dict]]:
+    """Source segments [{src_in, src_out, words}] for one take, and the removed stretches (for the cut sheet)."""
+    kept, dropped = kept_words(take)
+    if not kept:
+        raise cm.CutError(f"{take['id']}: no kept words")
+    segs: list[dict] = []
+    removed: list[dict] = []
+    first_w = kept[0]
+    # words the speaker said before the first or after the last kept word leave the cut with the take's edges: classify them too
+    for d in dropped:
+        if d["j"] < kept[0]["j"]:
+            rec = dropped_record(take["id"], d, classify_dropped(d, None, kept[0]), decisions)
+            removed.append({"src_s": d["s"], "src_e": d["e"], "what": d["w"], "why": f"{rec['kind']} before the first kept word", "words": [rec]})
+        elif d["j"] > kept[-1]["j"]:
+            rec = dropped_record(take["id"], d, classify_dropped(d, kept[-1], None), decisions)
+            removed.append({"src_s": d["s"], "src_e": d["e"], "what": d["w"], "why": f"{rec['kind']} after the last kept word", "words": [rec]})
+    pad = PRE_ROLL if first else LINE_PAD
+    cur_in = quiet_point(lv, first_w["s"] - pad, first_w["s"] - 2.0, first_w["s"] - 0.02)
+    cur_words: list[dict] = []
+    for n, k in enumerate(kept):
+        cur_words.append(k)
+        nxt = kept[n + 1] if n + 1 < len(kept) else None
+        if nxt is None:
+            break
+        between = [d for d in dropped if k["j"] < d["j"] < nxt["j"]]
+        gap = nxt["s"] - k["e"]
+        if between:
+            recs = [dropped_record(take["id"], d, classify_dropped(d, k, nxt), decisions) for d in between]
+            p1 = between[0]["s"] - k["e"]
+            p2 = nxt["s"] - between[-1]["e"]
+            if p1 < 0.16 or p2 < 0.16:
+                raise cm.CutError(f"{take['id']}: cannot cut {[d['w'] for d in between]} (no pause on both sides)")
+            out_t = quiet_point(lv, k["e"] + min(KEEP_PAD, 0.6 * p1), k["e"] + 0.04, between[0]["s"] - 0.04)
+            in_t = quiet_point(lv, nxt["s"] - min(KEEP_PAD, 0.6 * p2), between[-1]["e"] + 0.04, nxt["s"] - 0.04)
+            if any(abs(out_t - r) < 0.05 for r in restore):
+                # change request: keep this stretch. The heard words stay and get a caption (kind "restored").
+                for d in between:
+                    cur_words.append({"w": d["w"].strip(" ,.?!"), "s": d["s"], "e": d["e"], "kind": "restored", "heard": d["w"], "j": d["j"]})
+                continue
+            segs.append({"src_in": cur_in, "src_out": out_t, "words": cur_words})
+            removed.append({"src_s": out_t, "src_e": in_t, "what": " ".join(d["w"] for d in between),
+                            "why": "filler or false start, pause on both sides", "words": recs})
+            cur_in, cur_words = in_t, []
+        elif gap > MAX_PAUSE:
+            out_t = quiet_point(lv, k["e"] + KEEP_PAD, k["e"] + 0.04, nxt["s"] - 0.1)
+            in_t = quiet_point(lv, nxt["s"] - KEEP_PAD, out_t + 0.02, nxt["s"] - 0.04)
+            if in_t - out_t >= 0.04 and not any(abs(out_t - r) < 0.05 for r in restore):
+                segs.append({"src_in": cur_in, "src_out": out_t, "words": cur_words})
+                removed.append({"src_s": out_t, "src_e": in_t, "what": "pause %.2f s kept as %.2f s" % (gap, KEEP_PAD * 2),
+                                "why": "dead air trimmed", "words": []})
+                cur_in, cur_words = in_t, []
+    last_w = kept[-1]
+    end_t = to_grid(last_w["e"] + (TAIL_AUDIO if last else LINE_PAD))
+    if not last:
+        end_t = quiet_point(lv, end_t, last_w["e"] + 0.04, end_t + 0.2)
+    segs.append({"src_in": cur_in, "src_out": end_t, "words": cur_words})
+    return segs, removed
+
+
+def build_edl(takes_by_id: dict, picks: dict[str, str], line_order: list[str], lv: list[float], source_dur: float,
+              *, end_tail: float = END_TAIL, restore: tuple = (), decisions: tuple = ()) -> dict:
+    segs: list[dict] = []
+    removed: list[dict] = []
+    for n, line in enumerate(line_order):
+        take = takes_by_id[picks[line]]
+        s, r = plan_take(take, lv, first=(n == 0), last=(n == len(line_order) - 1), restore=tuple(restore),
+                     decisions=tuple(decisions))
+        for x in s:
+            x["take"], x["line"] = take["id"], line
+        segs += s
+        for x in r:
+            x["take"] = take["id"]
+        removed += r
+    last_voice = segs[-1]["src_out"] - TAIL_AUDIO
+    segs[-1]["audio_until"] = to_grid(last_voice + TAIL_AUDIO)
+    segs[-1]["src_out"] = min(to_grid(last_voice + end_tail), to_grid(source_dur - 0.05))
+    t = 0.0
+    out_words: list[dict] = []
+    for i, sg in enumerate(segs):
+        sg["src_in"], sg["src_out"] = to_grid(sg["src_in"]), to_grid(sg["src_out"])
+        d = round(sg["src_out"] - sg["src_in"], 6)
+        sg["out_in"], sg["out_out"] = round(t, 6), round(t + d, 6)
+        sg["zoom"] = 1.0 if i % 2 == 0 else ZOOM
+        for w in sg["words"]:
+            out_words.append({"w": w["w"], "s": round(sg["out_in"] + (w["s"] - sg["src_in"]), 3),
+                              "e": round(sg["out_in"] + (w["e"] - sg["src_in"]), 3), "kind": w["kind"],
+                              "heard": w["heard"], "take": sg["take"], "line": sg["line"],
+                              "src_s": w["s"], "src_e": w["e"]})
+        t += d
+    cuts = []
+    for a, b in zip(segs, segs[1:]):
+        la, lb = level(lv, a["src_out"]), level(lv, b["src_in"])
+        cuts.append({"out_t": a["out_out"], "src_before": a["src_out"], "src_after": b["src_in"],
+                     "level_before_db": round(la, 1), "level_after_db": round(lb, 1),
+                     "in_silence": la <= SILENT_DB and lb <= SILENT_DB})
+    for sg in segs:
+        sg["words"] = [{"w": w["w"], "src_s": w["s"], "src_e": w["e"]} for w in sg["words"]]
+    return {"schema": "edl-v1", "fps": FPS, "duration": round(t, 6), "first_word_s": out_words[0]["s"],
+            "last_word_e": max(w["e"] for w in out_words), "segments": segs, "removed": removed, "cuts": cuts,
+            "words": out_words,
+            "picked_takes": {tid: {"s": takes_by_id[tid]["s"], "e": takes_by_id[tid]["e"], "line": takes_by_id[tid]["line"]}
+                             for tid in sorted({sg["take"] for sg in segs})},
+            "settings": {"pre_roll": PRE_ROLL, "line_pad": LINE_PAD, "keep_pad": KEEP_PAD, "max_pause": MAX_PAUSE,
+                         "end_tail": end_tail, "tail_audio": TAIL_AUDIO, "silent_db": SILENT_DB, "zoom": ZOOM}}
+
+
+def caption_cues(edl: dict) -> list[dict]:
+    """One cue per word, script spelling, times on the output clock. A cue runs on to the next word when the pause
+    is under 0.35 s (a phrase reads as one); a word never lingers longer than 0.9 s."""
+    ws = edl["words"]
+    cues = []
+    for i, w in enumerate(ws):
+        s, e = w["s"], w["e"]
+        if i + 1 < len(ws):
+            nx = ws[i + 1]["s"]
+            if nx - e < 0.35 and nx > s:
+                e = nx
+        e = min(e, s + 0.9)
+        if e - s < 0.1:
+            e = s + 0.1
+        cues.append({"w": w["w"], "s": round(s, 3), "e": round(e, 3)})
+    for a, b in zip(cues, cues[1:]):
+        if a["e"] > b["s"] - 0.001:
+            a["e"] = round(max(a["s"] + 0.05, b["s"] - 0.001), 3)
+    return cues

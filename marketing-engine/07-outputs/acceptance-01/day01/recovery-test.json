@@ -1,0 +1,39 @@
+{
+  "after_kill": {
+    "exit": -9,
+    "final_exists": false,
+    "killed_after_s": 16.5,
+    "out_dir": [],
+    "partials_left_behind": [
+      "work/staging/.render.partial.hf-transaction-DHofzY"
+    ]
+  },
+  "day": 1,
+  "edl_replay": {
+    "day": 1,
+    "edl_sha256": "27d911e1259158b7eeea380f17af70de4ce998e09044b54e9bd4cd7cd41b7c04",
+    "identical_edl": true,
+    "model_calls": 0,
+    "network": "none used: whisper, ffmpeg and file reads only",
+    "schema": "replay-v1",
+    "stored_edl_sha256": "27d911e1259158b7eeea380f17af70de4ce998e09044b54e9bd4cd7cd41b7c04",
+    "version": 3
+  },
+  "ok": true,
+  "replay": {
+    "decodes": true,
+    "duration_s": 22.566667,
+    "exit": 0,
+    "files_in_out_dir": [
+      "final-9x16.mp4"
+    ],
+    "partials_left": [],
+    "reference_duration_s": 22.566667,
+    "same_bytes_as_pack_final": false,
+    "seconds": 30.1,
+    "sha256": "61d9cb0c66bec9f70032199d0cf3f8094a3a695c681da4c5d2c42eca63838424",
+    "staging_dir_left": false
+  },
+  "schema": "recovery-test-v1",
+  "version": 3
+}

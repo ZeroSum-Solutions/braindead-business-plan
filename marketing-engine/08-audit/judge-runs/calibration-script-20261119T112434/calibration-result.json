@@ -1,0 +1,159 @@
+{
+  "active": [
+    "carbon",
+    "grok",
+    "opus",
+    "sol"
+  ],
+  "active_families": [
+    "anthropic",
+    "google",
+    "openai",
+    "xai"
+  ],
+  "anchors": [
+    {
+      "id": "jobs-calligraphy",
+      "role": "anchor-1",
+      "url": "https://news.stanford.edu/stories/2005/06/youve-got-find-love-jobs-says"
+    },
+    {
+      "id": "sivers-movement",
+      "role": "anchor-2",
+      "url": "https://www.ted.com/talks/derek_sivers_how_to_start_a_movement/transcript"
+    },
+    {
+      "id": "founder-edit-take",
+      "role": "anchor-3",
+      "url": "https://www.youtube.com/watch?v=5tFsjosgu6o"
+    }
+  ],
+  "calibrated_at": "2026-11-19T11:31:44.181Z",
+  "eligible": true,
+  "judges": {
+    "carbon": {
+      "anchor_means": {
+        "anchor-1": 4.3333,
+        "anchor-2": 2.6667,
+        "anchor-3": 3.0
+      },
+      "family": "google",
+      "margin": 0.5,
+      "model": "gemini-4-carbon-high",
+      "ranking": [
+        "anchor-1",
+        "anchor-3",
+        "anchor-2",
+        "slop-1",
+        "slop-3",
+        "slop-2"
+      ],
+      "reasons": [],
+      "slop_means": {
+        "slop-1": 2.1667,
+        "slop-2": 2.0,
+        "slop-3": 2.0
+      },
+      "valid": true
+    },
+    "grok": {
+      "anchor_means": {
+        "anchor-1": 4.3333,
+        "anchor-2": 3.3333,
+        "anchor-3": 3.6667
+      },
+      "family": "xai",
+      "margin": 0.8333,
+      "model": "grok-4.7",
+      "ranking": [
+        "anchor-1",
+        "anchor-3",
+        "anchor-2",
+        "slop-1",
+        "slop-3",
+        "slop-2"
+      ],
+      "reasons": [],
+      "slop_means": {
+        "slop-1": 2.5,
+        "slop-2": 2.1667,
+        "slop-3": 2.3333
+      },
+      "valid": true
+    },
+    "opus": {
+      "anchor_means": {
+        "anchor-1": 4.0,
+        "anchor-2": 2.8333,
+        "anchor-3": 2.5
+      },
+      "family": "anthropic",
+      "margin": 0.1667,
+      "model": "claude-opus-5-5",
+      "ranking": [
+        "anchor-1",
+        "anchor-2",
+        "anchor-3",
+        "slop-3",
+        "slop-1",
+        "slop-2"
+      ],
+      "reasons": [],
+      "slop_means": {
+        "slop-1": 1.8333,
+        "slop-2": 2.3333,
+        "slop-3": 2.1667
+      },
+      "valid": true
+    },
+    "sol": {
+      "anchor_means": {
+        "anchor-1": 3.8333,
+        "anchor-2": 3.1667,
+        "anchor-3": 3.0
+      },
+      "family": "openai",
+      "margin": 0.5,
+      "model": "gpt-6.1-sol",
+      "ranking": [
+        "anchor-1",
+        "anchor-2",
+        "anchor-3",
+        "slop-3",
+        "slop-1",
+        "slop-2"
+      ],
+      "reasons": [],
+      "slop_means": {
+        "slop-1": 2.5,
+        "slop-2": 2.3333,
+        "slop-3": 2.5
+      },
+      "valid": true
+    }
+  },
+  "key_commitment": "588d46f6349d5db17885bb417f674f3dd6041885365a37484a0525800d8d36b1",
+  "modality": "text",
+  "pack": "08-audit/judge-runs/calibration-script-20261119T112434",
+  "pack_id": "calibration-script-8eb4afb9",
+  "probe_id": "probe-20261119T111535",
+  "rule": "a judge is active only if every anchor mean is strictly above every slop mean and the forced ranking puts all anchors first; at least 3 active families make the type eligible",
+  "slop_controls": [
+    {
+      "id": "script-slop-1-stock-hook",
+      "recipe": "stock-hook: a stock hook, then generic advice with no specific detail; written by claude -p (sonnet) from the brief alone",
+      "role": "slop-1"
+    },
+    {
+      "id": "script-slop-2-vague-claim",
+      "recipe": "vague-claim: big unverifiable claims, superlatives and no proof; written by claude -p (sonnet) from the brief alone",
+      "role": "slop-2"
+    },
+    {
+      "id": "script-slop-3-default-template",
+      "recipe": "default-template: the mechanical default template: benefit bullets, corporate closing, generic call to action; written by claude -p (sonnet) from the brief alone",
+      "role": "slop-3"
+    }
+  ],
+  "type": "script"
+}

@@ -1,0 +1,85 @@
+{
+  "site": "https://zerosumsolutions.com",
+  "site_lastmod": "2026-11-19",
+  "og_image": "https://zerosumsolutions.com/opengraph-image.png",
+  "site_pages": [
+    [
+      "/",
+      "Home"
+    ],
+    [
+      "/services",
+      "Services"
+    ],
+    [
+      "/process",
+      "How we work"
+    ],
+    [
+      "/about",
+      "About"
+    ],
+    [
+      "/book",
+      "Book a free call"
+    ],
+    [
+      "/contact",
+      "Contact"
+    ],
+    [
+      "/for/jewelers",
+      "For jewelers"
+    ],
+    [
+      "/for/studios",
+      "For ceramics and craft studios"
+    ],
+    [
+      "/for/fitness",
+      "For gyms and fitness studios"
+    ],
+    [
+      "/for/agencies",
+      "For small agencies"
+    ]
+  ],
+  "organization": {
+    "@type": "Organization",
+    "@id": "https://zerosumsolutions.com/#organization",
+    "name": "Zero Sum Solutions",
+    "alternateName": "Zero Sum",
+    "url": "https://zerosumsolutions.com",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://zerosumsolutions.com/apple-icon.png",
+      "width": 180,
+      "height": 180
+    },
+    "description": "Zero Sum Solutions is a business systems studio in Los Angeles. It fixes the costliest workflow in an established business first, inside the software the business already pays for, and audits the website its customers see.",
+    "disambiguatingDescription": "Zero Sum Solutions (zerosumsolutions.com) is a business systems studio in Los Angeles, California, led by founder Devin Wiggins. It fixes workflows inside a client's existing software and audits the website a client's customers see.",
+    "founder": {
+      "@type": "Person",
+      "name": "Devin Wiggins"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Los Angeles",
+      "addressRegion": "CA",
+      "addressCountry": "US"
+    },
+    "areaServed": [
+      {
+        "@type": "AdministrativeArea",
+        "name": "Southern California"
+      },
+      {
+        "@type": "Country",
+        "name": "United States"
+      }
+    ],
+    "sameAs": [
+      "https://github.com/ZeroSum-Solutions"
+    ]
+  }
+}

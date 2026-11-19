@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "zs-motion-block/timeline/params",
+  "title": "timeline parameters",
+  "description": "Up to 5 steps on a vertical spine; last step is the accent one.",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "title": "Kicker",
+      "default": "The loop",
+      "maxLength": 28
+    },
+    "steps": {
+      "type": "string",
+      "title": "Steps, separated by |",
+      "default": "Idea|Build|Break|Fix|Ship",
+      "maxLength": 120
+    }
+  },
+  "additionalProperties": false,
+  "x-block": "timeline",
+  "x-duration_s": 5.0,
+  "x-canvas": "1080x1920@30"
+}

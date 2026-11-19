@@ -1,0 +1,1658 @@
+{
+  "built_at": "2026-11-19T12:25:15Z",
+  "facts": {
+    "block": 20,
+    "false_alarms": 0,
+    "fixed": 44,
+    "open": 1,
+    "packages": 3,
+    "per_package": [
+      {
+        "block": 8,
+        "false_alarms": 0,
+        "file": "P01-fixes.md",
+        "fixed": 14,
+        "package": "P01",
+        "total": 14,
+        "warn": 6
+      },
+      {
+        "block": 8,
+        "false_alarms": 0,
+        "file": "P02-fixes.md",
+        "fixed": 17,
+        "package": "P02",
+        "total": 17,
+        "warn": 9
+      },
+      {
+        "block": 4,
+        "false_alarms": 0,
+        "file": "P05-fixes.md",
+        "fixed": 13,
+        "package": "P05",
+        "total": 14,
+        "warn": 10
+      }
+    ],
+    "total": 45,
+    "warn": 25
+  },
+  "files": {
+    "cover-01.png": {
+      "audit": {
+        "blocks": [
+          {
+            "group": null,
+            "overflow": false,
+            "rect": [
+              90,
+              345,
+              611,
+              389
+            ],
+            "role": "kicker",
+            "size": 44,
+            "text": "SECOND AI REVIEW"
+          },
+          {
+            "group": null,
+            "overflow": false,
+            "rect": [
+              90,
+              520,
+              990,
+              1420
+            ],
+            "role": "title",
+            "size": 32,
+            "text": "45 problems found"
+          },
+          {
+            "group": null,
+            "overflow": false,
+            "rect": [
+              90,
+              1528,
+              383,
+              1572
+            ],
+            "role": "footer",
+            "size": 44,
+            "text": "BUILD LOG"
+          }
+        ],
+        "decor": [],
+        "fonts_loaded": [
+          "Lyondisplay App normal",
+          "Lyondisplay App italic",
+          "Roboto Mono normal"
+        ],
+        "fonts_ok": true,
+        "h": 1920,
+        "pseudo": [],
+        "runs": [
+          {
+            "alpha": 1,
+            "color": "rgb(155, 155, 155)",
+            "family": "Roboto Mono",
+            "rect": [
+              90,
+              338,
+              611,
+              396
+            ],
+            "role": "kicker",
+            "size": 44,
+            "text": "Second AI review",
+            "visible": true,
+            "weight": "500"
+          },
+          {
+            "alpha": 1,
+            "color": "rgb(132, 125, 255)",
+            "family": "Lyondisplay App",
+            "rect": [
+              90,
+              403,
+              488,
+              1057
+            ],
+            "role": "title",
+            "size": 540,
+            "text": "45",
+            "visible": true,
+            "weight": "300"
+          },
+          {
+            "alpha": 1,
+            "color": "rgb(250, 250, 250)",
+            "family": "Lyondisplay App",
+            "rect": [
+              90,
+              969,
+              875,
+              1235
+            ],
+            "role": "title",
+            "size": 220,
+            "text": "problems",
+            "visible": true,
+            "weight": "300"
+          },
+          {
+            "alpha": 1,
+            "color": "rgb(250, 250, 250)",
+            "family": "Lyondisplay App",
+            "rect": [
+              90,
+              1181,
+              591,
+              1447
+            ],
+            "role": "title",
+            "size": 220,
+            "text": "found",
+            "visible": true,
+            "weight": "300"
+          },
+          {
+            "alpha": 1,
+            "color": "rgb(132, 125, 255)",
+            "family": "Roboto Mono",
+            "rect": [
+              90,
+              1521,
+              383,
+              1579
+            ],
+            "role": "footer",
+            "size": 44,
+            "text": "Build log",
+            "visible": true,
+            "weight": "500"
+          }
+        ],
+        "w": 1080
+      },
+      "height": 1920,
+      "index": 1,
+      "kind": "cover",
+      "sha256": "417e04d853d705b957b0520e23efe5163b32f6f203de699122704470700973d0",
+      "source": "source/cover-01.html",
+      "width": 1080
+    },
+    "cover-02.png": {
+      "audit": {
+        "blocks": [
+          {
+            "group": null,
+            "overflow": false,
+            "rect": [
+              90,
+              345,
+              611,
+              389
+            ],
+            "role": "kicker",
+            "size": 44,
+            "text": "SECOND AI REVIEW"
+          },
+          {
+            "group": null,
+            "overflow": false,
+            "rect": [
+              90,
+              520,
+              990,
+              1420
+            ],
+            "role": "title",
+            "size": 32,
+            "text": "20 could break it"
+          },
+          {
+            "group": null,
+            "overflow": false,
+            "rect": [
+              90,
+              1528,
+              383,
+              1572
+            ],
+            "role": "footer",
+            "size": 44,
+            "text": "BUILD LOG"
+          }
+        ],
+        "decor": [],
+        "fonts_loaded": [
+          "Lyondisplay App normal",
+          "Lyondisplay App italic",
+          "Roboto Mono normal"
+        ],
+        "fonts_ok": true,
+        "h": 1920,
+        "pseudo": [],
+        "runs": [
+          {
+            "alpha": 1,
+            "color": "rgb(155, 155, 155)",
+            "family": "Roboto Mono",
+            "rect": [
+              90,
+              338,
+              611,
+              396
+            ],
+            "role": "kicker",
+            "size": 44,
+            "text": "Second AI review",
+            "visible": true,
+            "weight": "500"
+          },
+          {
+            "alpha": 1,
+            "color": "rgb(132, 125, 255)",
+            "family": "Lyondisplay App",
+            "rect": [
+              90,
+              403,
+              504,
+              1057
+            ],
+            "role": "title",
+            "size": 540,
+            "text": "20",
+            "visible": true,
+            "weight": "300"
+          },
+          {
+            "alpha": 1,
+            "color": "rgb(250, 250, 250)",
+            "family": "Lyondisplay App",
+            "rect": [
+              90,
+              969,
+              555,
+              1235
+            ],
+            "role": "title",
+            "size": 220,
+            "text": "could",
+            "visible": true,
+            "weight": "300"
+          },
+          {
+            "alpha": 1,
+            "color": "rgb(250, 250, 250)",
+            "family": "Lyondisplay App",
+            "rect": [
+              90,
+              1181,
+              745,
+              1447
+            ],
+            "role": "title",
+            "size": 220,
+            "text": "break it",
+            "visible": true,
+            "weight": "300"
+          },
+          {
+            "alpha": 1,
+            "color": "rgb(132, 125, 255)",
+            "family": "Roboto Mono",
+            "rect": [
+              90,
+              1521,
+              383,
+              1579
+            ],
+            "role": "footer",
+            "size": 44,
+            "text": "Build log",
+            "visible": true,
+            "weight": "500"
+          }
+        ],
+        "w": 1080
+      },
+      "height": 1920,
+      "index": 2,
+      "kind": "cover",
+      "sha256": "99155337ce3d2fd848a2dd1200d464ff1758381324a4f729515fe092393e014c",
+      "source": "source/cover-02.html",
+      "width": 1080
+    },
+    "cover-03.png": {
+      "audit": {
+        "blocks": [
+          {
+            "group": null,
+            "overflow": false,
+            "rect": [
+              90,
+              345,
+              611,
+              389
+            ],
+            "role": "kicker",
+            "size": 44,
+            "text": "SECOND AI REVIEW"
+          },
+          {
+            "group": null,
+            "overflow": false,
+            "rect": [
+              90,
+              653,
+              990,
+              1287
+            ],
+            "role": "title",
+            "size": 32,
+            "text": "One fix needs a phone"
+          },
+          {
+            "group": null,
+            "overflow": false,
+            "rect": [
+              90,
+              1528,
+              383,
+              1572
+            ],
+            "role": "footer",
+            "size": 44,
+            "text": "BUILD LOG"
+          }
+        ],
+        "decor": [
+          {
+            "name": "phone-outline",
+            "rect": [
+              770,
+              1120,
+              990,
+              1470
+            ]
+          }
+        ],
+        "fonts_loaded": [
+          "Lyondisplay App normal",
+          "Lyondisplay App italic",
+          "Inter normal",
+          "Roboto Mono normal"
+        ],
+        "fonts_ok": true,
+        "h": 1920,
+        "pseudo": [],
+        "runs": [
+          {
+            "alpha": 1,
+            "color": "rgb(155, 155, 155)",
+            "family": "Roboto Mono",
+            "rect": [
+              90,
+              338,
+              611,
+              396
+            ],
+            "role": "kicker",
+            "size": 44,
+            "text": "Second AI review",
+            "visible": true,
+            "weight": "500"
+          },
+          {
+            "alpha": 1,
+            "color": "rgb(250, 250, 250)",
+            "family": "Lyondisplay App",
+            "rect": [
+              90,
+              625,
+              730,
+              891
+            ],
+            "role": "title",
+            "size": 220,
+            "text": "One fix",
+            "visible": true,
+            "weight": "300"
+          },
+          {
+            "alpha": 1,
+            "color": "rgb(250, 250, 250)",
+            "family": "Lyondisplay App",
+            "rect": [
+              90,
+              836,
+              703,
+              1102
+            ],
+            "role": "title",
+            "size": 220,
+            "text": "needs a",
+            "visible": true,
+            "weight": "300"
+          },
+          {
+            "alpha": 1,
+            "color": "rgb(132, 125, 255)",
+            "family": "Lyondisplay App",
+            "rect": [
+              90,
+              1048,
+              538,
+              1314
+            ],
+            "role": "title",
+            "size": 220,
+            "text": "phone",
+            "visible": true,
+            "weight": "300"
+          },
+          {
+            "alpha": 1,
+            "color": "rgb(132, 125, 255)",
+            "family": "Roboto Mono",
+            "rect": [
+              90,
+              1521,
+              383,
+              1579
+            ],
+            "role": "footer",
+            "size": 44,
+            "text": "Build log",
+            "visible": true,
+            "weight": "500"
+          }
+        ],
+        "w": 1080
+      },
+      "height": 1920,
+      "index": 3,
+      "kind": "cover",
+      "sha256": "4392b29077a114e69ef3d5c9a7cc48cb9cd0bf1d2244e06ccd2253f3e9d7a929",
+      "source": "source/cover-03.html",
+      "width": 1080
+    },
+    "slide-01.png": {
+      "audit": {
+        "blocks": [
+          {
+            "group": null,
+            "overflow": false,
+            "rect": [
+              90,
+              232,
+              990,
+              812
+            ],
+            "role": "headline",
+            "size": 148,
+            "text": "A second AI found 45 problems in our work."
+          },
+          {
+            "group": null,
+            "overflow": false,
+            "rect": [
+              90,
+              94,
+              356,
+              134
+            ],
+            "role": "kicker",
+            "size": 40,
+            "text": "BUILD LOG"
+          },
+          {
+            "group": null,
+            "overflow": false,
+            "rect": [
+              842,
+              94,
+              990,
+              134
+            ],
+            "role": "index",
+            "size": 40,
+            "text": "01/06"
+          }
+        ],
+        "decor": [],
+        "fonts_loaded": [
+          "Lyondisplay App normal",
+          "Lyondisplay App italic",
+          "Roboto Mono normal"
+        ],
+        "fonts_ok": true,
+        "h": 1350,
+        "pseudo": [],
+        "runs": [
+          {
+            "alpha": 1,
+            "color": "rgb(250, 250, 250)",
+            "family": "Lyondisplay App",
+            "rect": [
+              90,
+              215,
+              625,
+              539
+            ],
+            "role": "headline",
+            "size": 148,
+            "text": "A second AI found",
+            "visible": true,
+            "weight": "300"
+          },
+          {
+            "alpha": 1,
+            "color": "rgb(132, 125, 255)",
+            "family": "Lyondisplay App",
+            "rect": [
+              625,
+              360,
+              743,
+              539
+            ],
+            "role": "headline",
+            "size": 148,
+            "text": "45",
+            "visible": true,
+            "weight": "300"
+          },
+          {
+            "alpha": 1,
+            "color": "rgb(250, 250, 250)",
+            "family": "Lyondisplay App",
+            "rect": [
+              90,
+              505,
+              742,
+              829
+            ],
+            "role": "headline",
+            "size": 148,
+            "text": "problems in our work.",
+            "visible": true,
+            "weight": "300"
+          },
+          {
+            "alpha": 1,
+            "color": "rgb(155, 155, 155)",
+            "family": "Roboto Mono",
+            "rect": [
+              90,
+              87,
+              356,
+              140
+            ],
+            "role": "kicker",
+            "size": 40,
+            "text": "Build log",
+            "visible": true,
+            "weight": "500"
+          },
+          {
+            "alpha": 1,
+            "color": "rgb(132, 125, 255)",
+            "family": "Roboto Mono",
+            "rect": [
+              842,
+              87,
+              990,
+              140
+            ],
+            "role": "index",
+            "size": 40,
+            "text": "01/06",
+            "visible": true,
+            "weight": "500"
+          }
+        ],
+        "w": 1080
+      },
+      "height": 1350,
+      "index": 1,
+      "kind": "slide",
+      "sha256": "9d5831a9d4bd2b66b467fc2366eec361faf3c6de0bc72544808155e633ccc3b0",
+      "source": "source/slide-01.html",
+      "width": 1080
+    },
+    "slide-02.png": {
+      "audit": {
+        "blocks": [
+          {
+            "group": null,
+            "overflow": false,
+            "rect": [
+              90,
+              232,
+              990,
+              475
+            ],
+            "role": "headline",
+            "size": 124,
+            "text": "Three builds. One tough reader."
+          },
+          {
+            "group": 0,
+            "overflow": false,
+            "rect": [
+              90,
+              743,
+              560,
+              798
+            ],
+            "role": "label",
+            "size": 50,
+            "text": "Data and manifests"
+          },
+          {
+            "group": 0,
+            "overflow": false,
+            "rect": [
+              909,
+              709,
+              990,
+              803
+            ],
+            "role": "number",
+            "size": 104,
+            "text": "14"
+          },
+          {
+            "group": 1,
+            "overflow": false,
+            "rect": [
+              90,
+              903,
+              529,
+              958
+            ],
+            "role": "label",
+            "size": 50,
+            "text": "The approval gate"
+          },
+          {
+            "group": 1,
+            "overflow": false,
+            "rect": [
+              913,
+              869,
+              990,
+              962
+            ],
+            "role": "number",
+            "size": 104,
+            "text": "17"
+          },
+          {
+            "group": 2,
+            "overflow": false,
+            "rect": [
+              90,
+              1062,
+              693,
+              1117
+            ],
+            "role": "label",
+            "size": 50,
+            "text": "Motion blocks and brand"
+          },
+          {
+            "group": 2,
+            "overflow": false,
+            "rect": [
+              909,
+              1028,
+              990,
+              1122
+            ],
+            "role": "number",
+            "size": 104,
+            "text": "14"
+          },
+          {
+            "group": null,
+            "overflow": false,
+            "rect": [
+              90,
+              94,
+              356,
+              134
+            ],
+            "role": "kicker",
+            "size": 40,
+            "text": "BUILD LOG"
+          },
+          {
+            "group": null,
+            "overflow": false,
+            "rect": [
+              842,
+              94,
+              990,
+              134
+            ],
+            "role": "index",
+            "size": 40,
+            "text": "02/06"
+          }
+        ],
+        "decor": [],
+        "fonts_loaded": [
+          "Lyondisplay App normal",
+          "Lyondisplay App italic",
+          "Inter normal",
+          "Roboto Mono normal"
+        ],
+        "fonts_ok": true,
+        "h": 1350,
+        "pseudo": [],
+        "runs": [
+          {
+            "alpha": 1,
+            "color": "rgb(250, 250, 250)",
+            "family": "Lyondisplay App",
+            "rect": [
+              90,
+              217,
+              689,
+              490
+            ],
+            "role": "headline",
+            "size": 124,
+            "text": "Three builds. One",
+            "visible": true,
+            "weight": "300"
+          },
+          {
+            "alpha": 1,
+            "color": "rgb(132, 125, 255)",
+            "family": "Lyondisplay App",
+            "rect": [
+              318,
+              339,
+              550,
+              490
+            ],
+            "role": "headline",
+            "size": 124,
+            "text": "tough",
+            "visible": true,
+            "weight": "300"
+          },
+          {
+            "alpha": 1,
+            "color": "rgb(250, 250, 250)",
+            "family": "Lyondisplay App",
+            "rect": [
+              550,
+              339,
+              882,
+              490
+            ],
+            "role": "headline",
+            "size": 124,
+            "text": "reader.",
+            "visible": true,
+            "weight": "300"
+          },
+          {
+            "alpha": 1,
+            "color": "rgb(250, 250, 250)",
+            "family": "Inter",
+            "rect": [
+              90,
+              740,
+              560,
+              800
+            ],
+            "role": "label",
+            "size": 50,
+            "text": "Data and manifests",
+            "visible": true,
+            "weight": "700"
+          },
+          {
+            "alpha": 1,
+            "color": "rgb(132, 125, 255)",
+            "family": "Lyondisplay App",
+            "rect": [
+              909,
+              692,
+              990,
+              818
+            ],
+            "role": "number",
+            "size": 104,
+            "text": "14",
+            "visible": true,
+            "weight": "300"
+          },
+          {
+            "alpha": 1,
+            "color": "rgb(250, 250, 250)",
+            "family": "Inter",
+            "rect": [
+              90,
+              900,
+              529,
+              960
+            ],
+            "role": "label",
+            "size": 50,
+            "text": "The approval gate",
+            "visible": true,
+            "weight": "700"
+          },
+          {
+            "alpha": 1,
+            "color": "rgb(132, 125, 255)",
+            "family": "Lyondisplay App",
+            "rect": [
+              913,
+              852,
+              990,
+              978
+            ],
+            "role": "number",
+            "size": 104,
+            "text": "17",
+            "visible": true,
+            "weight": "300"
+          },
+          {
+            "alpha": 1,
+            "color": "rgb(250, 250, 250)",
+            "family": "Inter",
+            "rect": [
+              90,
+              1059,
+              693,
+              1119
+            ],
+            "role": "label",
+            "size": 50,
+            "text": "Motion blocks and brand",
+            "visible": true,
+            "weight": "700"
+          },
+          {
+            "alpha": 1,
+            "color": "rgb(132, 125, 255)",
+            "family": "Lyondisplay App",
+            "rect": [
+              909,
+              1011,
+              990,
+              1137
+            ],
+            "role": "number",
+            "size": 104,
+            "text": "14",
+            "visible": true,
+            "weight": "300"
+          },
+          {
+            "alpha": 1,
+            "color": "rgb(155, 155, 155)",
+            "family": "Roboto Mono",
+            "rect": [
+              90,
+              87,
+              356,
+              140
+            ],
+            "role": "kicker",
+            "size": 40,
+            "text": "Build log",
+            "visible": true,
+            "weight": "500"
+          },
+          {
+            "alpha": 1,
+            "color": "rgb(132, 125, 255)",
+            "family": "Roboto Mono",
+            "rect": [
+              842,
+              87,
+              990,
+              140
+            ],
+            "role": "index",
+            "size": 40,
+            "text": "02/06",
+            "visible": true,
+            "weight": "500"
+          }
+        ],
+        "w": 1080
+      },
+      "height": 1350,
+      "index": 2,
+      "kind": "slide",
+      "sha256": "6a290460695f45ae8d74d267ff1a49395d5f61dec73f5a002f10f678d5e97b2e",
+      "source": "source/slide-02.html",
+      "width": 1080
+    },
+    "slide-03.png": {
+      "audit": {
+        "blocks": [
+          {
+            "group": 0,
+            "overflow": false,
+            "rect": [
+              90,
+              263,
+              530,
+              551
+            ],
+            "role": "number",
+            "size": 360,
+            "text": "20"
+          },
+          {
+            "group": 0,
+            "overflow": false,
+            "rect": [
+              578,
+              336,
+              958,
+              478
+            ],
+            "role": "label",
+            "size": 66,
+            "text": "could break it"
+          },
+          {
+            "group": 1,
+            "overflow": false,
+            "rect": [
+              90,
+              620,
+              530,
+              908
+            ],
+            "role": "number",
+            "size": 360,
+            "text": "25"
+          },
+          {
+            "group": 1,
+            "overflow": false,
+            "rect": [
+              578,
+              693,
+              958,
+              835
+            ],
+            "role": "label",
+            "size": 66,
+            "text": "would bite later"
+          },
+          {
+            "group": null,
+            "overflow": false,
+            "rect": [
+              90,
+              1065,
+              990,
+              1154
+            ],
+            "role": "body",
+            "size": 46,
+            "text": "Sorted by how much they hurt."
+          },
+          {
+            "group": null,
+            "overflow": false,
+            "rect": [
+              90,
+              94,
+              356,
+              134
+            ],
+            "role": "kicker",
+            "size": 40,
+            "text": "BUILD LOG"
+          },
+          {
+            "group": null,
+            "overflow": false,
+            "rect": [
+              842,
+              94,
+              990,
+              134
+            ],
+            "role": "index",
+            "size": 40,
+            "text": "03/06"
+          }
+        ],
+        "decor": [],
+        "fonts_loaded": [
+          "Lyondisplay App italic",
+          "Inter normal",
+          "Roboto Mono normal"
+        ],
+        "fonts_ok": false,
+        "h": 1350,
+        "pseudo": [],
+        "runs": [
+          {
+            "alpha": 1,
+            "color": "rgb(132, 125, 255)",
+            "family": "Lyondisplay App",
+            "rect": [
+              90,
+              189,
+              373,
+              625
+            ],
+            "role": "number",
+            "size": 360,
+            "text": "20",
+            "visible": true,
+            "weight": "300"
+          },
+          {
+            "alpha": 1,
+            "color": "rgb(250, 250, 250)",
+            "family": "Inter",
+            "rect": [
+              578,
+              331,
+              819,
+              482
+            ],
+            "role": "label",
+            "size": 66,
+            "text": "could break it",
+            "visible": true,
+            "weight": "700"
+          },
+          {
+            "alpha": 1,
+            "color": "rgb(132, 125, 255)",
+            "family": "Lyondisplay App",
+            "rect": [
+              90,
+              546,
+              354,
+              982
+            ],
+            "role": "number",
+            "size": 360,
+            "text": "25",
+            "visible": true,
+            "weight": "300"
+          },
+          {
+            "alpha": 1,
+            "color": "rgb(250, 250, 250)",
+            "family": "Inter",
+            "rect": [
+              578,
+              688,
+              862,
+              839
+            ],
+            "role": "label",
+            "size": 66,
+            "text": "would bite later",
+            "visible": true,
+            "weight": "700"
+          },
+          {
+            "alpha": 1,
+            "color": "rgb(155, 155, 155)",
+            "family": "Inter",
+            "rect": [
+              90,
+              1096,
+              767,
+              1152
+            ],
+            "role": "body",
+            "size": 46,
+            "text": "Sorted by how much they hurt.",
+            "visible": true,
+            "weight": "500"
+          },
+          {
+            "alpha": 1,
+            "color": "rgb(155, 155, 155)",
+            "family": "Roboto Mono",
+            "rect": [
+              90,
+              87,
+              356,
+              140
+            ],
+            "role": "kicker",
+            "size": 40,
+            "text": "Build log",
+            "visible": true,
+            "weight": "500"
+          },
+          {
+            "alpha": 1,
+            "color": "rgb(132, 125, 255)",
+            "family": "Roboto Mono",
+            "rect": [
+              842,
+              87,
+              990,
+              140
+            ],
+            "role": "index",
+            "size": 40,
+            "text": "03/06",
+            "visible": true,
+            "weight": "500"
+          }
+        ],
+        "w": 1080
+      },
+      "height": 1350,
+      "index": 3,
+      "kind": "slide",
+      "sha256": "407679ffebc9af9769cfd849f4e2909f443fe02dc515ecfdd3bd7aecb9fb2f25",
+      "source": "source/slide-03.html",
+      "width": 1080
+    },
+    "slide-04.png": {
+      "audit": {
+        "blocks": [
+          {
+            "group": null,
+            "overflow": false,
+            "rect": [
+              90,
+              232,
+              436,
+              854
+            ],
+            "role": "number",
+            "size": 840,
+            "text": "0"
+          },
+          {
+            "group": null,
+            "overflow": false,
+            "rect": [
+              472,
+              716,
+              926,
+              854
+            ],
+            "role": "headline",
+            "size": 110,
+            "text": "false alarms"
+          },
+          {
+            "group": null,
+            "overflow": false,
+            "rect": [
+              90,
+              1006,
+              990,
+              1154
+            ],
+            "role": "body",
+            "size": 46,
+            "text": "Each finding was read against the code first. All 45 were real."
+          },
+          {
+            "group": null,
+            "overflow": false,
+            "rect": [
+              90,
+              94,
+              356,
+              134
+            ],
+            "role": "kicker",
+            "size": 40,
+            "text": "BUILD LOG"
+          },
+          {
+            "group": null,
+            "overflow": false,
+            "rect": [
+              842,
+              94,
+              990,
+              134
+            ],
+            "role": "index",
+            "size": 40,
+            "text": "04/06"
+          }
+        ],
+        "decor": [],
+        "fonts_loaded": [
+          "Lyondisplay App normal",
+          "Lyondisplay App italic",
+          "Inter normal",
+          "Roboto Mono normal"
+        ],
+        "fonts_ok": true,
+        "h": 1350,
+        "pseudo": [],
+        "runs": [
+          {
+            "alpha": 1,
+            "color": "rgb(132, 125, 255)",
+            "family": "Lyondisplay App",
+            "rect": [
+              90,
+              34,
+              436,
+              1051
+            ],
+            "role": "number",
+            "size": 840,
+            "text": "0",
+            "visible": true,
+            "weight": "300"
+          },
+          {
+            "alpha": 1,
+            "color": "rgb(250, 250, 250)",
+            "family": "Lyondisplay App",
+            "rect": [
+              472,
+              702,
+              674,
+              836
+            ],
+            "role": "headline",
+            "size": 110,
+            "text": "false",
+            "visible": true,
+            "weight": "300"
+          },
+          {
+            "alpha": 1,
+            "color": "rgb(132, 125, 255)",
+            "family": "Lyondisplay App",
+            "rect": [
+              674,
+              702,
+              926,
+              836
+            ],
+            "role": "headline",
+            "size": 110,
+            "text": "alarms",
+            "visible": true,
+            "weight": "300"
+          },
+          {
+            "alpha": 1,
+            "color": "rgb(155, 155, 155)",
+            "family": "Inter",
+            "rect": [
+              90,
+              1037,
+              953,
+              1152
+            ],
+            "role": "body",
+            "size": 46,
+            "text": "Each finding was read against the code first. All 45 were real.",
+            "visible": true,
+            "weight": "500"
+          },
+          {
+            "alpha": 1,
+            "color": "rgb(155, 155, 155)",
+            "family": "Roboto Mono",
+            "rect": [
+              90,
+              87,
+              356,
+              140
+            ],
+            "role": "kicker",
+            "size": 40,
+            "text": "Build log",
+            "visible": true,
+            "weight": "500"
+          },
+          {
+            "alpha": 1,
+            "color": "rgb(132, 125, 255)",
+            "family": "Roboto Mono",
+            "rect": [
+              842,
+              87,
+              990,
+              140
+            ],
+            "role": "index",
+            "size": 40,
+            "text": "04/06",
+            "visible": true,
+            "weight": "500"
+          }
+        ],
+        "w": 1080
+      },
+      "height": 1350,
+      "index": 4,
+      "kind": "slide",
+      "sha256": "bcf58a6bc086b03c4485f3ccbb5d69038ac01c0130c4bd3f73fee236322433c6",
+      "source": "source/slide-04.html",
+      "width": 1080
+    },
+    "slide-05.png": {
+      "audit": {
+        "blocks": [
+          {
+            "group": null,
+            "overflow": false,
+            "rect": [
+              90,
+              232,
+              990,
+              475
+            ],
+            "role": "headline",
+            "size": 124,
+            "text": "44 fixed. One needs a phone."
+          },
+          {
+            "group": null,
+            "overflow": false,
+            "rect": [
+              90,
+              1036,
+              950,
+              1154
+            ],
+            "role": "body",
+            "size": 46,
+            "text": "It needs a real phone screenshot. We cannot fake that one."
+          },
+          {
+            "group": null,
+            "overflow": false,
+            "rect": [
+              90,
+              94,
+              356,
+              134
+            ],
+            "role": "kicker",
+            "size": 40,
+            "text": "BUILD LOG"
+          },
+          {
+            "group": null,
+            "overflow": false,
+            "rect": [
+              842,
+              94,
+              990,
+              134
+            ],
+            "role": "index",
+            "size": 40,
+            "text": "05/06"
+          }
+        ],
+        "decor": [],
+        "fonts_loaded": [
+          "Lyondisplay App normal",
+          "Lyondisplay App italic",
+          "Inter normal",
+          "Roboto Mono normal"
+        ],
+        "fonts_ok": true,
+        "h": 1350,
+        "pseudo": [],
+        "runs": [
+          {
+            "alpha": 1,
+            "color": "rgb(132, 125, 255)",
+            "family": "Lyondisplay App",
+            "rect": [
+              90,
+              217,
+              191,
+              368
+            ],
+            "role": "headline",
+            "size": 124,
+            "text": "44",
+            "visible": true,
+            "weight": "300"
+          },
+          {
+            "alpha": 1,
+            "color": "rgb(250, 250, 250)",
+            "family": "Lyondisplay App",
+            "rect": [
+              90,
+              217,
+              756,
+              490
+            ],
+            "role": "headline",
+            "size": 124,
+            "text": "fixed. One needs a phone.",
+            "visible": true,
+            "weight": "300"
+          },
+          {
+            "alpha": 1,
+            "color": "rgb(155, 155, 155)",
+            "family": "Inter",
+            "rect": [
+              90,
+              1037,
+              904,
+              1152
+            ],
+            "role": "body",
+            "size": 46,
+            "text": "It needs a real phone screenshot. We cannot fake that one.",
+            "visible": true,
+            "weight": "500"
+          },
+          {
+            "alpha": 1,
+            "color": "rgb(155, 155, 155)",
+            "family": "Roboto Mono",
+            "rect": [
+              90,
+              87,
+              356,
+              140
+            ],
+            "role": "kicker",
+            "size": 40,
+            "text": "Build log",
+            "visible": true,
+            "weight": "500"
+          },
+          {
+            "alpha": 1,
+            "color": "rgb(132, 125, 255)",
+            "family": "Roboto Mono",
+            "rect": [
+              842,
+              87,
+              990,
+              140
+            ],
+            "role": "index",
+            "size": 40,
+            "text": "05/06",
+            "visible": true,
+            "weight": "500"
+          }
+        ],
+        "w": 1080
+      },
+      "height": 1350,
+      "index": 5,
+      "kind": "slide",
+      "sha256": "4f59a17772c2931bb0b655365e40f6bf054d6a89b358121885434a85ddcce7cb",
+      "source": "source/slide-05.html",
+      "width": 1080
+    },
+    "slide-06.png": {
+      "audit": {
+        "blocks": [
+          {
+            "group": null,
+            "overflow": false,
+            "rect": [
+              90,
+              232,
+              990,
+              957
+            ],
+            "role": "headline",
+            "size": 148,
+            "text": "What would you ask a second AI to check in your work?"
+          },
+          {
+            "group": null,
+            "overflow": false,
+            "rect": [
+              90,
+              94,
+              356,
+              134
+            ],
+            "role": "kicker",
+            "size": 40,
+            "text": "BUILD LOG"
+          },
+          {
+            "group": null,
+            "overflow": false,
+            "rect": [
+              842,
+              94,
+              990,
+              134
+            ],
+            "role": "index",
+            "size": 40,
+            "text": "06/06"
+          }
+        ],
+        "decor": [],
+        "fonts_loaded": [
+          "Lyondisplay App normal",
+          "Lyondisplay App italic",
+          "Roboto Mono normal"
+        ],
+        "fonts_ok": true,
+        "h": 1350,
+        "pseudo": [],
+        "runs": [
+          {
+            "alpha": 1,
+            "color": "rgb(250, 250, 250)",
+            "family": "Lyondisplay App",
+            "rect": [
+              90,
+              215,
+              775,
+              829
+            ],
+            "role": "headline",
+            "size": 148,
+            "text": "What would you ask a second AI to check in",
+            "visible": true,
+            "weight": "300"
+          },
+          {
+            "alpha": 1,
+            "color": "rgb(132, 125, 255)",
+            "family": "Lyondisplay App",
+            "rect": [
+              90,
+              795,
+              320,
+              974
+            ],
+            "role": "headline",
+            "size": 148,
+            "text": "your",
+            "visible": true,
+            "weight": "300"
+          },
+          {
+            "alpha": 1,
+            "color": "rgb(250, 250, 250)",
+            "family": "Lyondisplay App",
+            "rect": [
+              320,
+              795,
+              681,
+              974
+            ],
+            "role": "headline",
+            "size": 148,
+            "text": "work?",
+            "visible": true,
+            "weight": "300"
+          },
+          {
+            "alpha": 1,
+            "color": "rgb(155, 155, 155)",
+            "family": "Roboto Mono",
+            "rect": [
+              90,
+              87,
+              356,
+              140
+            ],
+            "role": "kicker",
+            "size": 40,
+            "text": "Build log",
+            "visible": true,
+            "weight": "500"
+          },
+          {
+            "alpha": 1,
+            "color": "rgb(132, 125, 255)",
+            "family": "Roboto Mono",
+            "rect": [
+              842,
+              87,
+              990,
+              140
+            ],
+            "role": "index",
+            "size": 40,
+            "text": "06/06",
+            "visible": true,
+            "weight": "500"
+          }
+        ],
+        "w": 1080
+      },
+      "height": 1350,
+      "index": 6,
+      "kind": "slide",
+      "sha256": "d5a7633ce1fc4e8f1896c07805cc1ba82f75659e1d3d56bc9c645e3b41f439a4",
+      "source": "source/slide-06.html",
+      "width": 1080
+    }
+  },
+  "schema": "stills-audit-v1"
+}

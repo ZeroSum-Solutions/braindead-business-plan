@@ -1,0 +1,51 @@
+{
+  "dense_frames": 0,
+  "duration_s": 21.9,
+  "excerpts": {
+    "frames": 41,
+    "hits_first_pass": 0,
+    "jev_expected": 7,
+    "jev_frames": 7,
+    "jev_ok": true,
+    "masks": [],
+    "ocr_frames": 41,
+    "residual_hits": 0,
+    "scanned": "full size (1080x1920) before the reduction to 360x640",
+    "video": "original-excerpts-360.mp4",
+    "video_sha256": "2bd0ab3e5c7c748e9efa546980ba871067ba3be272769d135ebf1eb7c3e7caa9"
+  },
+  "first_pass": {
+    "frames": 44,
+    "hits": []
+  },
+  "fps": 2,
+  "frames": 44,
+  "frames_expected": 43,
+  "hits": [],
+  "human_tick": null,
+  "human_tick_note": "HUMAN: a person ticks this box on review.html (it exports a tick file) and replies on the Slack card. The scan cannot tick it.",
+  "human_tick_text": "I looked for anything private",
+  "jev_expected": 8,
+  "jev_frames": 8,
+  "jev_note": "8 frames, highest p(secret) 0.26",
+  "jev_ok": true,
+  "jev_p": {
+    "0.0": 0.26,
+    "12.0": 0.09,
+    "15.0": 0.04,
+    "18.0": 0.08,
+    "21.0": 0.06,
+    "3.0": 0.07,
+    "6.0": 0.25,
+    "9.0": 0.07
+  },
+  "masked_hits": 0,
+  "masks": [],
+  "ocr_frames": 44,
+  "pending_masks": [],
+  "review": [],
+  "schema": "redactions-v1",
+  "unmasked_hits": 0,
+  "video": "final-9x16.mp4",
+  "video_sha256": "fefd6e0192cfd918ea32f75528777de7e1714bf3d5d754a2bc54536b6441741c"
+}

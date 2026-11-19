@@ -1,0 +1,1712 @@
+{
+  "actor": "engine verify (verify-20261119T204242Z-ad9d)",
+  "artefacts": [],
+  "blocker": "CODE gate: BLOCK findings against this file are still open: ['P13-CL-3', 'P13-CL-4', 'P13-CG-3', 'P13-daylib-qc']",
+  "check_file": "08-audit/checks/E3.py",
+  "checked_at": "2026-11-19T20:49:22Z",
+  "code_gate": {
+    "check_sha256": "4bcaf09422ca81f70acca4e9cea5e0375c982adaa994b5613c60c47b49dfa241",
+    "core_ok": false,
+    "core_reason": "BLOCK findings against this file are still open: ['P13-CL-3', 'P13-CL-4', 'P13-CG-3', 'P13-daylib-qc']",
+    "ok": true,
+    "reason": "all listed findings closed"
+  },
+  "command": "bin/engine verify E3",
+  "commands": [
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-print_format",
+        "json",
+        "-show_format",
+        "-show_streams",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/film-16x9.mp4"
+      ],
+      "output_sha256": "326b97927f6fa1e5553d80e4e53055d77baf2f077e34323d93e0e31cc0f86b06",
+      "output_tail": "    \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"65.000000\",\n        \"size\": \"73361421\",\n        \"bit_rate\": \"9029097\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"isom\",\n            \"minor_version\": \"512\",\n            \"compatible_brands\": \"isomiso2avc1mp41\",\n            \"encoder\": \"Lavf63.1.102\",\n            \"comment\": \"zs-agent-business product-v1; simplified recreation; internal_rehearsal\"\n        }\n    }\n}\n",
+      "rc": 0,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/film-16x9.mp4",
+        "-vf",
+        "fps=0.5,format=gray",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j0/f%03d.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.9,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-print_format",
+        "json",
+        "-show_format",
+        "-show_streams",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/vertical-9x16.mp4"
+      ],
+      "output_sha256": "7dabbd210f6379dd3d3aa5d4f8046adff7738b081d8fbadc79af2613aa45824b",
+      "output_tail": "    \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"25.000000\",\n        \"size\": \"27944899\",\n        \"bit_rate\": \"8942367\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"isom\",\n            \"minor_version\": \"512\",\n            \"compatible_brands\": \"isomiso2avc1mp41\",\n            \"encoder\": \"Lavf63.1.102\",\n            \"comment\": \"zs-agent-business product-v1; simplified recreation; internal_rehearsal\"\n        }\n    }\n}\n",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/vertical-9x16.mp4",
+        "-vf",
+        "fps=0.25,format=gray",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j1/f%03d.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.4,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-print_format",
+        "json",
+        "-show_format",
+        "-show_streams",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/film-1x1.mp4"
+      ],
+      "output_sha256": "ca3454332bdd2df2e9f853ce57fa6b906d523d6f21d1afb48c272ed6b3d2d5ea",
+      "output_tail": "    \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"25.000000\",\n        \"size\": \"27805321\",\n        \"bit_rate\": \"8897702\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"isom\",\n            \"minor_version\": \"512\",\n            \"compatible_brands\": \"isomiso2avc1mp41\",\n            \"encoder\": \"Lavf63.1.102\",\n            \"comment\": \"zs-agent-business product-v1; simplified recreation; internal_rehearsal\"\n        }\n    }\n}\n",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/film-1x1.mp4",
+        "-vf",
+        "fps=0.25,format=gray",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j2/f%03d.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-print_format",
+        "json",
+        "-show_format",
+        "-show_streams",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/v2/film-16x9.mp4"
+      ],
+      "output_sha256": "79e8f3830464b67b9a8ff826fceea9002c63571dbd9206147b9cda982baca943",
+      "output_tail": "    \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"65.000000\",\n        \"size\": \"73361422\",\n        \"bit_rate\": \"9029098\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"isom\",\n            \"minor_version\": \"512\",\n            \"compatible_brands\": \"isomiso2avc1mp41\",\n            \"encoder\": \"Lavf63.1.102\",\n            \"comment\": \"zs-agent-business product-v1; simplified recreation; internal_rehearsal\"\n        }\n    }\n}\n",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/v2/film-16x9.mp4",
+        "-vf",
+        "fps=0.25,format=gray",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j3/f%03d.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.9,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-print_format",
+        "json",
+        "-show_format",
+        "-show_streams",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/v2/vertical-9x16.mp4"
+      ],
+      "output_sha256": "b5f3d4fbd042654043953cb39c218c856d043487898edf29bcbf68c81bc1bcb5",
+      "output_tail": "    \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"25.000000\",\n        \"size\": \"27944917\",\n        \"bit_rate\": \"8942373\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"isom\",\n            \"minor_version\": \"512\",\n            \"compatible_brands\": \"isomiso2avc1mp41\",\n            \"encoder\": \"Lavf63.1.102\",\n            \"comment\": \"zs-agent-business product-v1; simplified recreation; internal_rehearsal\"\n        }\n    }\n}\n",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/v2/vertical-9x16.mp4",
+        "-vf",
+        "fps=0.25,format=gray",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j4/f%03d.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.4,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-print_format",
+        "json",
+        "-show_format",
+        "-show_streams",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/v2/film-1x1.mp4"
+      ],
+      "output_sha256": "b432439ac14266ed3d1ba5109394013bb422757cc4f11e2e3ef346d5d392d58f",
+      "output_tail": "    \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"25.000000\",\n        \"size\": \"27805272\",\n        \"bit_rate\": \"8897687\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"isom\",\n            \"minor_version\": \"512\",\n            \"compatible_brands\": \"isomiso2avc1mp41\",\n            \"encoder\": \"Lavf63.1.102\",\n            \"comment\": \"zs-agent-business product-v1; simplified recreation; internal_rehearsal\"\n        }\n    }\n}\n",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/v2/film-1x1.mp4",
+        "-vf",
+        "fps=0.25,format=gray",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j5/f%03d.png"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j0/f001.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "4b16bd82b0ed1bcca2e704ada0818e4bb539fdd45341264cd0666e97ee1c6100",
+      "output_tail": "—\n\nPRODUCT FILM\n\nA customer asks. A\n\nperson decides.\n\nA look at the owner dashboard we are piloting,\n\ndrawn from the real build.\n\n61 / 68\n\n(SIMPLIFIED RECREATION )\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 280\n",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j0/f002.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "af5ae34da1852843a78a4c66804cbd408cb6f1eaeca808c3957d1d84208f9df4",
+      "output_tail": "——\n\nPRODUCT FILM\n\nA customer asks. A\n\nperson decides.\n\nA look at the owner dashboard we are piloting,\n\n———e\n\ndrawn from the real build.\n\n61 / 08\n\n(SIMPLIFIED RECREATION )\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 280\n",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j0/f003.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "8844ffd94d1fb485d22f8d1bfe25cdf38fe484485ff01c96c604cc7f29f286dc",
+      "output_tail": "PRODUCT FILM\n\nA\n\nA customer asks\n\nperson. decides\n\n-—\n\nFe PS Cdl\n\nea)\n\nA look at the owner dashboard we are zbiloting\n\ndrawn from the real build\n\n,\n\n\\\\\n\naa\n\n=%\n\nJest\n\nvan.\n\neal\n\nee ee\n\nase\n\n*\n\n,\n\n\\ieisiea Sy «Veen gaia\n\n@1 / 08\n\n(SIMPLIFIED RECREATION )\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 270\nDetected 12 diacritics\n",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j0/f004.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "6408a10d3b0723b97de40fc0781b90e6e659ecd83470500d133a8e1ec235da93",
+      "output_tail": "CONVERSATIONS\n\n—___\n\nTHE INBOX\n\nT\n\nTeo Lindqvist\n\n8hago\n\nNo message\n\nWEBSITE VISITOR\n\nNEEDS REVIEW\n\nEvery request, one place.\n\nM. Okafor\n\nYesterday\n\nMO\n\nClasp keeps opening.\n\nWEBSITE VISITOR\n\nNEEDS REVIEW\n\nWebsite requests and replies sit in one thread\n\nper customer.\n\nLinnea Castellanos\n\nYesterday\n\nLC\n\nLooking at sapphire halos.\n\nNEEDS REPLY\n\nNoor Haddad\n\n2 days ago\n\nNH\n\nHi Noor, we'd be glad to. We'll lay out hand and ma...\n\nNEEDS REPLY\n\n1 DRAFT\n\n62 / 08\n\n(SIMPLIFIED RECREATION )\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 219\n",
+      "rc": 0,
+      "secs": 0.4,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j0/f005.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "4fd55d61e910ce288fbb4976735a8b125d8b7c19caa13089e54a816f15aee50b",
+      "output_tail": "CONVERSATIONS\n\n—___\n\nTHE INBOX\n\nT\n\nTeo Lindqvist\n\n8hago\n\nNo message\n\nWEBSITE VISITOR\n\nNEEDS REVIEW\n\nEvery request, one place.\n\nM. Okafor\n\nYesterday\n\nMO\n\nClasp keeps opening.\n\nWEBSITE VISITOR\n\nNEEDS REVIEW\n\nWebsite requests and replies sit in one thread\n\nper customer.\n\nLinnea Castellanos\n\nYesterday\n\nLC\n\nLooking at sapphire halos.\n\nNEEDS REPLY\n\nNoor Haddad\n\n2 days ago\n\nNH\n\nHi Noor, we'd be glad to. We'll lay out hand and ma...\n\nNEEDS REPLY\n\n1 DRAFT\n\n62 / 08\n\n(SIMPLIFIED RECREATION )\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 220\n",
+      "rc": 0,
+      "secs": 0.4,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j0/f006.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "4fd55d61e910ce288fbb4976735a8b125d8b7c19caa13089e54a816f15aee50b",
+      "output_tail": "CONVERSATIONS\n\n—___\n\nTHE INBOX\n\nT\n\nTeo Lindqvist\n\n8hago\n\nNo message\n\nWEBSITE VISITOR\n\nNEEDS REVIEW\n\nEvery request, one place.\n\nM. Okafor\n\nYesterday\n\nMO\n\nClasp keeps opening.\n\nWEBSITE VISITOR\n\nNEEDS REVIEW\n\nWebsite requests and replies sit in one thread\n\nper customer.\n\nLinnea Castellanos\n\nYesterday\n\nLC\n\nLooking at sapphire halos.\n\nNEEDS REPLY\n\nNoor Haddad\n\n2 days ago\n\nNH\n\nHi Noor, we'd be glad to. We'll lay out hand and ma...\n\nNEEDS REPLY\n\n1 DRAFT\n\n62 / 08\n\n(SIMPLIFIED RECREATION )\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 220\n",
+      "rc": 0,
+      "secs": 0.4,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j0/f007.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "81294b0f0b921e20f57b7ccd2bf2d5f34ae10c93cfb01d45f2972101fbd21d5a",
+      "output_tail": "CONVERSATIONS\n\na\n\nTHE INBOX\n\n8hago\n\nANE,\n\nTeo Lindqvist\n\nNo message\n\nWEBSITE VISITOR (NEEDS REVIEW )\n\nEvery request, one place.\n\nM. Okafor\n\nYesterday\n\ni K@)\n\nClasp keeps opening.\n\nWEBSITE VISITOR (NEEDS REVIEW )\n\nWebsite requests and replies sit in one thread\n\nper customer.\n\nLinnea Castellanos\n\nYesterday\n\nIKE;\n\nLooking at sapphire halos.\n\nslEEDS REPLY\n\nNoor Haddad\n\nNH\n\n2 days ago\n\nHi Noor, we'd be glad to. We'll lay out hand and ma...\n\nNEEDS REPLY\n\n1 DRAFT\n\n62 / 08\n\n(SIMPLIFIED RECREATION )\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 220\n",
+      "rc": 0,
+      "secs": 0.4,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j0/f008.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "22bbcb670c2f0a8b3a8302e9a56574a8124aba258bab36b2606a5f86f9bc7d5a",
+      "output_tail": "a\n\nIu\n\nLinnea Castellanos\n\nCustomer record\n\nlinnea.castellanos@example.com\n\nTHE THREAD\n\nNEEDS REPLY\n\nThe request arrives with\n\nWebsite request - Website widget\n\nLooking at sapphire halos.\n\n1ts context.\n\nBOOKED SHOWROOM FOR\n\nFri, Nov 20, 3:00 PM\n\nLinnea Castellanos, Wed, Nov 18, 1:30 AM\n\nWhat the customer asked for, and the showroom\n\nvisit they already booked.\n\nREPLY TO LINNEA CASTELLANOS\n\nSaved as a draft first. You approve it before it\n\nis queued to send.\n\n63 / 08\n\n(SIMPLIFIED RECREATION )\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 220\n",
+      "rc": 0,
+      "secs": 0.4,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j0/f009.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "31e951418810b15676400f928594a4e35d7cef2090e744ecb343c3fc73c36c85",
+      "output_tail": "—__\n\nIu\n\nLinnea Castellanos\n\nCustomer record\n\nlinnea.castellanos@example.com\n\nTHE THREAD\n\nNEEDS REPLY\n\nThe request arrives with\n\nWebsite request - Website widget\n\nLooking at sapphire halos.\n\n1ts context.\n\nBOOKED SHOWROOM FOR\n\nFri, Nov 20, 3:00 PM\n\nLinnea Castellanos, Wed, Nov 18, 1:30 AM\n\nWhat the customer asked for, and the showroom\n\nvisit they already booked.\n\nREPLY TO LINNEA CASTELLANOS\n\nHi Linnea, we have three\n\nSaved as a draft first. You approve it before it\n\nis queued to send.\n\n63 / 08\n\n(SIMPLIFIED RECREATION )\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 218\n",
+      "rc": 0,
+      "secs": 0.4,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j0/f010.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "ff7921edc003ea8a474e100a0d6c1697b8a4c8ebd7de0685e6ed9234de27ac1a",
+      "output_tail": "ecord\n\nlinnea.castellanos@example.com\n\nTHE THREAD\n\nNEEDS REPLY\n\nThe request arrives with\n\nWebsite request - Website widget\n\nLooking at sapphire halos.\n\n1ts context.\n\nBOOKED SHOWROOM FOR\n\nFri, Nov 20, 3:00 PM\n\nLinnea Castellanos, Wed, Nov 18, 1:30 AM\n\nWhat the customer asked for, and the showroom\n\nvisit they already booked.\n\nREPLY TO LINNEA CASTELLANOS\n\nHi Linnea, we have three sapphire halos set aside for\n\nyour visit this week.\n\nSaved as a draft first. You approve it before it\n\nis queued to send.\n\n63 / 08\n\n(SIMPLIFIED RECREATION )\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 218\n",
+      "rc": 0,
+      "secs": 0.4,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j0/f011.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "ff7921edc003ea8a474e100a0d6c1697b8a4c8ebd7de0685e6ed9234de27ac1a",
+      "output_tail": "ecord\n\nlinnea.castellanos@example.com\n\nTHE THREAD\n\nNEEDS REPLY\n\nThe request arrives with\n\nWebsite request - Website widget\n\nLooking at sapphire halos.\n\n1ts context.\n\nBOOKED SHOWROOM FOR\n\nFri, Nov 20, 3:00 PM\n\nLinnea Castellanos, Wed, Nov 18, 1:30 AM\n\nWhat the customer asked for, and the showroom\n\nvisit they already booked.\n\nREPLY TO LINNEA CASTELLANOS\n\nHi Linnea, we have three sapphire halos set aside for\n\nyour visit this week.\n\nSaved as a draft first. You approve it before it\n\nis queued to send.\n\n63 / 08\n\n(SIMPLIFIED RECREATION )\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 218\n",
+      "rc": 0,
+      "secs": 0.4,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j0/f012.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "fb782b7397f81b6c5ed8144ab3e70a24ceb1f5ecab66c6a45437266421224905",
+      "output_tail": "AFT\n\nNEEDS REPLY\n\n1 DRAFT\n\nA reply is written, then\n\nWebsite request - Website widget\n\nLooking at sapphire halos.\n\nit waits.\n\nBOOKED SHOWROOM FOR\n\nFri, Nov 20, 3:00 PM\n\nLinnea Castellanos, Wed, Nov 18, 1:30 AM\n\nSaved as a draft first. Approving queues it for\n\ndelivery by email.\n\nMessage from Halden & Rowe Fine\n\nJewelry\n\nHi Linnea, we have three sapphire halos set\n\naside for your visit this week.\n\nDrafted by mara@haldenrowe.example, Thu, Nov 19, 10:30 AM\n\nApproving queues it for delivery by email.\n\n64 / 08\n\n(SIMPLIFIED RECREATION )\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 211\n",
+      "rc": 0,
+      "secs": 0.4,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j0/f013.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "fd3aaa22208ffd5848b1f4beb12bfca06969c5da985f07f3a6eb638bed2d6708",
+      "output_tail": "EDS REPLY\n\n1 DRAFT\n\nA reply is written, then\n\nWebsite request - Website widget\n\nLooking at sapphire halos.\n\nit waits.\n\nBOOKED SHOWROOM FOR\n\nFri, Nov 20, 3:00 PM\n\nLinnea Castellanos, Wed, Nov 18, 1:30 AM\n\nSaved as a draft first. Approving queues it for\n\ndelivery by email.\n\nMessage from Halden & Rowe Fine\n\nDRAFT\n\nJewelry\n\nHi Linnea, we have three sapphire halos set\n\naside for your visit this week.\n\nDrafted by mara@haldenrowe.example, Thu, Nov 19, 10:30 AM\n\nApproving queues it for delivery by email.\n\n64 / 08\n\n(SIMPLIFIED RECREATION )\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 212\n",
+      "rc": 0,
+      "secs": 0.4,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j0/f014.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "6d8612391dbf027674c19569da77a05a34214eef7bdee99f06c7c7d086432728",
+      "output_tail": "Website widget\n\nLooking at sapphire halos.\n\nit waits.\n\nBOOKED SHOWROOM FOR\n\nFri, Nov 20, 3:00 PM\n\nLinnea Castellanos, Wed, Nov 18, 1:30 AM\n\nSaved as a draft first. Approving queues it for\n\ndelivery by email.\n\nMessage from Halden & Rowe Fine\n\nDRAFT\n\nJewelry\n\nHi Linnea, we have three sapphire halos set\n\naside for your visit this week.\n\nDraft saved. Approve it to\n\n©\n\nqueue it for delivery.\n\nDrafted by mara@haldenrowe.example, Thu, Nov 19, 10:30 AM\n\nApproving queues it for delivery by email.\n\nDiscard\n\n64 / 08\n\n(SIMPLIFIED RECREATION )\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 220\n",
+      "rc": 0,
+      "secs": 0.4,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j0/f015.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "6d8612391dbf027674c19569da77a05a34214eef7bdee99f06c7c7d086432728",
+      "output_tail": "Website widget\n\nLooking at sapphire halos.\n\nit waits.\n\nBOOKED SHOWROOM FOR\n\nFri, Nov 20, 3:00 PM\n\nLinnea Castellanos, Wed, Nov 18, 1:30 AM\n\nSaved as a draft first. Approving queues it for\n\ndelivery by email.\n\nMessage from Halden & Rowe Fine\n\nDRAFT\n\nJewelry\n\nHi Linnea, we have three sapphire halos set\n\naside for your visit this week.\n\nDraft saved. Approve it to\n\n©\n\nqueue it for delivery.\n\nDrafted by mara@haldenrowe.example, Thu, Nov 19, 10:30 AM\n\nApproving queues it for delivery by email.\n\nDiscard\n\n64 / 08\n\n(SIMPLIFIED RECREATION )\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 220\n",
+      "rc": 0,
+      "secs": 0.5,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j0/f016.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "9f403f9fea96393c9cb3b5500070ed0c6948e2d3d7128d2d1ce992707c20eff7",
+      "output_tail": "EDS REPLY\n\n1 DRAFT\n\nA reply is written, then\n\nWebsite request - Website widget\n\nLooking at sapphire halos.\n\nit waits.\n\nBOOKED SHOWROOM FOR\n\nFri, Nov 20, 3:00 PM\n\nLinnea Castellanos, Wed, Nov 18, 1:30 AM\n\nSaved as a draft first. Approving queues it for\n\ndelivery by email.\n\nMessage from Halden & Rowe Fine\n\nDRAFT\n\nJewelry\n\nHi Linnea, we have three sapphire halos set\n\naside for your visit this week.\n\nDrafted by mara@haldenrowe.example, Thu, Nov 19, 10:30 AM\n\nApproving queues it for delivery by email.\n\n64 / 08\n\n(SIMPLIFIED RECREATION )\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 212\n",
+      "rc": 0,
+      "secs": 0.4,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j0/f017.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "36b6184e5748688686dd326a550a3afcc1cf7cfb6de52ec833c4db9acb1402d2",
+      "output_tail": "AL\n\nNEEDS REPLY\n\ncl DRAFT\n\nNothing sends until a\n\nWebsite request - Website widget\n\nLooking at sapphire halos.\n\npers On Says Yes.\n\nBOOKED SHOWROOM FOR\n\nFri, Nov 20, 3:00 PM\n\nLinnea Castellanos, Wed, Nov 18, 1:30 AM\n\nOne tap on Approve and queue, and the reply is\n\nqueued.\n\nMessage from Halden & Rowe Fine\n\nDRAFT\n\nJewelry\n\nHi Linnea, we have three sapphire halos set\n\naside for your visit this week.\n\nDrafted by mara@haldenrowe.example, Thu, Nov 19, 10:30 AM\n\nApproving queues it for delivery by email.\n\n65 / 08\n\n(SIMPLIFIED RECREATION )\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 212\n",
+      "rc": 0,
+      "secs": 0.4,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j0/f018.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "4582bc3af7144609b1d3d9dfde983d85a2f49bbdadfc528a50d72ed95b67c0fe",
+      "output_tail": "VAL\n\nNEEDS REPLY\n\n1 DRAFT\n\nNothing sends until a\n\nWebsite request - Website widget\n\nLooking at sapphire halos.\n\npers On Says Yes.\n\nBOOKED SHOWROOM FOR\n\nFri, Nov 20, 3:00 PM\n\nLinnea Castellanos, Wed, Nov 18, 1:30 AM\n\nOne tap on Approve and queue, and the reply is\n\nqueued.\n\nMessage from Halden & Rowe Fine\n\nDRAFT\n\nJewelry\n\nHi Linnea, we have three sapphire halos set\n\naside for your visit this week.\n\nDrafted by mara@haldenrowe.example, Thu, Nov 19, 10:30 AM\n\nApproving queues it for delivery by email.\n\n65 / 08\n\n(SIMPLIFIED RECREATION )\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 212\n",
+      "rc": 0,
+      "secs": 0.4,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j0/f019.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "a644a5757291a9120722bbab763a751fb31d8435d5f45aa2aa67b5827c1b8721",
+      "output_tail": "get\n\nLooking at sapphire halos.\n\nperson Says Ves.\n\nBOOKED SHOWROOM FOR\n\nFri, Nov 20, 3:00 PM\n\nLinnea Castellanos, Wed, Nov 18, 1:30 AM\n\nOne tap on Approve and queue, and the reply is\n\nqueued.\n\nMessage from Halden & Rowe Fine\n\nAPPROVED AND QUEUED\n\nJewelry\n\nHi Linnea, we have three sapphire halos set\n\naside for your visit this week.\n\nApproved. The reply is\n\n©\n\nqueued for delivery.\n\nDrafted by mara@haldenrowe.example, Thu, Nov 19, 10:30 AM\n\nApproved by mara@haldenrowe.example, Thu, Nov 19, 10:30 AM\n\n( SIMPLIFIED RECREATION )\n\n65 / 08\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 217\n",
+      "rc": 0,
+      "secs": 0.5,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j0/f020.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "bdb6e8f40c65bcfeab4c6500f7e75e80d9ae8853ce454ec94f1fd55fd8f8c4d2",
+      "output_tail": "get\n\nLooking at sapphire halos.\n\nperson Says Ves.\n\nBOOKED SHOWROOM FOR\n\nFri, Nov 20, 3:00 PM\n\nLinnea Castellanos, Wed, Nov 18, 1:30 AM\n\nOne tap on Approve and queue, and the reply is\n\nqueued.\n\nMessage from Halden & Rowe Fine\n\nAPPROVED AND QUEUED\n\nJewelry\n\nHi Linnea, we have three sapphire halos set\n\naside for your visit this week.\n\nApproved. The reply is\n\n©\n\nqueued for delivery.\n\nDrafted by mara@haldenrowe.example, Thu, Nov 19, 10:30 AM\n\nApproved by mara@haldenrowe.example, Thu, Nov 19, 10:30 AM\n\n( SIMPLIFIED RECREATION )\n\n65 / 68\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 217\n",
+      "rc": 0,
+      "secs": 0.5,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j0/f021.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "8c1e347293dab4fd74b4be6175ac5c8513a5ada88080a709075bf2f2737f3b92",
+      "output_tail": "hing sends until a\n\nWebsite request - Website widget\n\nLooking at sapphire halos.\n\npers On Says Yes.\n\nBOOKED SHOWROOM FOR\n\nFri, Nov 20, 3:00 PM\n\nLinnea Castellanos, Wed, Nov 18, 1:30 AM\n\nOne tap on Approve and queue, and the reply is\n\nqueued.\n\nMessage from Halden & Rowe Fine\n\nAPPROVED AND QUEUED\n\nJewelry\n\nHi Linnea, we have three sapphire halos set\n\naside for your visit this week.\n\nDrafted by mara@haldenrowe.example, Thu, Nov 19, 10:30 AM\n\nApproved by mara@haldenrowe.example, Thu, Nov 19, 10:30 AM\n\n65 / 08\n\n(SIMPLIFIED RECREATION )\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 211\n",
+      "rc": 0,
+      "secs": 0.4,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j0/f022.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "c22430359bec8f5484732f33335f2ce2713eb2835b5b8c66fc9a3262d09ba96a",
+      "output_tail": "ON\n\n—__\n\nInquiry follow-up\n\nTHE HELPERS\n\nLooks for website booking requests nobody has answered after 24\n\nhours and drafts a follow-up email.\n\nIt can draft now.\n\nHelpers draft. Owners\n\n@ Agent drafts wait in the Inbox for an owner's\n\napproval. Nothing is sent to a customer without it.\n\napprove.\n\nOpen the Inbox\n\nStop the agent\n\nRun now\n\nNothing they write reaches a customer until an\n\nowner approves it.\n\n66 / 08\n\n(SIMPLIFIED RECREATION )\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 221\n",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j0/f023.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "3ccb6d56b3ee582b6d2f5ab56f8e70fb67b5a96f7c60661734f6eb0e563828cb",
+      "output_tail": "ON\n\na\n\nInquiry follow-up\n\nTHE HELPERS\n\nLooks for website booking requests nobody has answered after 24\n\nhours and drafts a follow-up email.\n\nIt can draft now.\n\nHelpers draft. Owners\n\n@ Agent drafts wait in the Inbox for an owner's\n\napproval. Nothing is sent to a customer without it.\n\napprove.\n\nOpen the Inbox\n\nStop the agent\n\nRun now\n\nNothing they write reaches a customer until an\n\nowner approves it.\n\n66 / 08\n\n(SIMPLIFIED RECREATION )\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 221\n",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j0/f024.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "a6e14f483eaf0c2f4f75b7c8d0e28eab064fcb67747ff13d4baa4c4e06b8f53b",
+      "output_tail": "ON\n\na\n\nInquiry follow-up\n\nTHE HELPERS\n\nLooks for website booking requests nobody has answered after 24\n\nhours and drafts a follow-up email.\n\nIt can draft now.\n\nHelpers draft. Owners\n\nq@ Agent drafts wait in the Inbox for an owner's\n\napproval. Nothing is sent to a customer without it.\n\napprove.\n\nOpen the Inbox\n\nStop the agent\n\nRun now\n\nNothing they write reaches a customer until an\n\nowner approves it.\n\n66 / 08\n\n(SIMPLIFIED RECREATION )\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 221\n",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j0/f025.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "a6e14f483eaf0c2f4f75b7c8d0e28eab064fcb67747ff13d4baa4c4e06b8f53b",
+      "output_tail": "ON\n\na\n\nInquiry follow-up\n\nTHE HELPERS\n\nLooks for website booking requests nobody has answered after 24\n\nhours and drafts a follow-up email.\n\nIt can draft now.\n\nHelpers draft. Owners\n\nq@ Agent drafts wait in the Inbox for an owner's\n\napproval. Nothing is sent to a customer without it.\n\napprove.\n\nOpen the Inbox\n\nStop the agent\n\nRun now\n\nNothing they write reaches a customer until an\n\nowner approves it.\n\n66 / 08\n\n(SIMPLIFIED RECREATION )\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 221\n",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j0/f026.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "2dbc3db364f000bef773bdeb5c0f6911534b0e06f46e4763e70b8df4db664d14",
+      "output_tail": "ON\n\n—\n\nInquiry follow-up\n\nTHE HELPERS\n\nLooks for website booking requests nobody has answered after 24\n\nhours and drafts a follow-up email.\n\nIt can draft now.\n\nHelpers draft. Owners\n\n@ Agent drafts wait in the Inbox for an owner's\n\napproval. Nothing is sent to a customer without it.\n\napprove.\n\nOpen the Inbox\n\n|\n\nStop the agent\n\nRun now\n\nNothing they write reaches a customer until an\n\nowner approves it.\n\n66 / 08\n\n(SIMPLIFIED RECREATION )\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 221\n",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j0/f027.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "0454d9d935c2e5a8e06f7ece2d6154aaec4f2754fcd37956a87735d310cd8794",
+      "output_tail": "a\n\nInbox\n\nON A PHONE\n\nWebsite requests and your replies, one\n\nthread per customer.\n\nThe same inbox, in a\n\ntL TeoLindqvist hago\n\nNo message\n\nWEBSITE VISITOR\n\npocket.\n\n(NEEDS REVIEW )\n\nCO)\n\nM. Okafor\n\nYesterday\n\nThe same threads on a phone-width screen.\n\nClasp keeps opening.\n\nWEBSITE VISITOR\n\nNEEDS REVIEW\n\nLinnea\n\nL¢€\n\nYesterday\n\nCastellanos\n\nLooking at sapphire halos.\n\nNEEDS REPLY\n\nHome Inbox Calendar Customers Site Agents\n\n67 / 08\n\n(SIMPLIFIED RECREATION )\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 208\n",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j0/f028.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "313064308c3b1f1fb4445e1203c7a4ee221dab5f00c6f77782b553f192549983",
+      "output_tail": "a\n\nInbox\n\nON A PHONE\n\nWebsite requests and your replies, one\n\nthread per customer.\n\nThe same inbox, in a\n\nty TeoLindqvist haze\n\nNo message\n\nWEBSITE VISITOR\n\npocket.\n\n(NEEDS REVIEW )\n\ni @)\n\nM. Okafor\n\nYesterday\n\nThe same threads on a phone-width screen.\n\nClasp keeps opening.\n\nWEBSITE VISITOR\n\nNEEDS REVIEW\n\nLinnea\n\nLe\n\nYesterday\n\nCastellanos\n\nLooking at sapphire halos.\n\nNEEDS REPLY\n\nHome Inbox Calendar Customers Site Agents\n\n67 / 08\n\n(SIMPLIFIED RECREATION )\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 208\n",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j0/f029.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "a17be74b964ee42690112f62263939849fb4bc7ae9ed6258bffb6bb6f6cd8790",
+      "output_tail": "a\n\nInbox\n\nON A PHONE\n\nWebsite requests and your replies, one\n\nthread per customer.\n\nThe same inbox, in a\n\ntp TeoLindqvist &h aso\n\nNo message\n\nWEBSITE VISITOR\n\npocket.\n\n(NEEDS REVIEW )\n\ni @)\n\nM. Okafor\n\nYesterday\n\nThe same threads on a phone-width screen.\n\nClasp keeps opening.\n\nWEBSITE VISITOR\n\nNEEDS REVIEW\n\nLinnea\n\nLe\n\nYesterday\n\nCastellanos\n\nLooking at sapphire halos.\n\nNEEDS REPLY\n\nHome Inbox Calendar Customers Site Agents\n\n67 / 08\n\n(SIMPLIFIED RECREATION )\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 208\n",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j0/f030.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "de60d9e54edd5d95577baa0d582b57a3bcc1328c073bb3f06577f8901a22b8a4",
+      "output_tail": "a\n\nInbox\n\nON A PHONE\n\nWebsite requests and your replies, one\n\nthread per customer.\n\nThe same inbox, in a\n\npy TeoLindqvist &hago\n\nNo message\n\nWEBSITE VISITOR\n\npocket.\n\n(NEEDS REVIEW )\n\nye)\n\nM. Okafor\n\nYesterday\n\nThe same threads on a phone-width screen.\n\nClasp keeps opening.\n\nWEBSITE VISITOR\n\n(weeps REVIEW )\n\nLinnea\n\nLE\n\nYesterday\n\nCastellanos\n\nLooking at sapphire halos.\n\nNEEDS REPLY\n\nHome Inbox Calendar Customers Site Agents\n\n67 / 08\n\n(SIMPLIFIED RECREATION )\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 208\n",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j0/f031.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "70fd280709f2746410815f3e36c443b227f100f46f7a89429035625b993d7ad0",
+      "output_tail": "—__\n\nPILOT BUILD\n\nA simplified recreation\n\nof the real build.\n\nInvented business, real captures. The name and\n\nthe price are not shown yet.\n\nNAME PENDING\n\nPRICE PENDING\n\n68 / 08\n\n(SIMPLIFIED RECREATION )\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 277\n",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j0/f032.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "f9104fde04c31e63e3b44758cd92357eac87e15759938b9378f15558f26e24c6",
+      "output_tail": "—__\n\nPILOT BUILD\n\nA simplified recreation\n\nof the real build.\n\nInvented business, real captures. The name and\n\nthe price are not shown yet.\n\nNAME PENDING\n\nPRICE PENDING\n\n68 / 88\n\n(SIMPLIFIED RECREATION )\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 277\n",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j0/f033.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "77231b04ded3fcbaec322cad6254d7b3f59a26344fc3cb582128ea4eb4547a76",
+      "output_tail": "a\n\nPILOT BUILD\n\nA simplified recreation\n\nof the real build.\n\nInvented business, real captures. The name and\n\nthe price are not shown yet.\n\nNAME PENDING\n\nPRICE PENDING\n\n68 / 08\n\n(SIMPLIFIED RECREATION )\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 277\n",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j1/f001.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "4ce1ebd3807695af343d17923feb7af1ac9ccd64287440cbaa9f05e3d198a530",
+      "output_tail": "PILOT BU\n\nPRODUCT\n\nA custome\n\nDrawn from the real pilot build.\n\nVy\n\nah\n\neh\n\nBS\n\neat. \\\n\n>\n\nAN\n\nane\n\nVent\n\nNAARATA\n\nLY\n\neae\n\nSt\n\n© am. sibel\n\nVAAN\n\nEstimating resolution as 269\n",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j1/f002.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "7055750139b3ed73937de22064305cc075ea8b785159879c23332691142bdb4e",
+      "output_tail": "( SIMPLIFIED RECREATION )\n\nVa\n\n~\n\nXS\n\n7\n\nPILOT BUILD / INVENTED BUSINESS\n\nTHE DRAFT\n\nA reply is written, then it waits.\n\nSaved as a draft first.\n\nIL\n\nLinnea Castellanos\n\nCustomer record\n\nlinnea.castellanos@example.com\n\nNEEDS REPLY\n\n1 DRAFT\n\nMessage from Halden & Rowe Fine\n\nDRAFT\n\nJewelry\n\nHi Linnea, we have three sapphire halos set\n\naside for your visit this week.\n\nDrafted by mara@haldenrowe.example, Thu, Nov 19, 10:30 AM\n\nApproving queues it for delivery by email.\n\nEstimating resolution as 200\n",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j1/f003.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "0d120bb8de5955b567756084a77e07b0cfe1ffcfcd5a576c92b895a8157e34db",
+      "output_tail": "( SIMPLIFIED RECREATION )\n\n74\n\n,\n\nXR\n\n7\n\nPILOT BUILD / INVENTED BUSINESS\n\nTHE DRAFT\n\nA reply is written, then it waits.\n\nSaved as a draft first.\n\nLinnea Castellanos\n\nCustomer record\n\nlinnea.castellanos@example.com\n\nNEEDS REPLY )(1 DRAFT )\n\nMessage from Halden & Rowe Fine\n\nDRAFT\n\nJewelry\n\nHi Linnea, we have three sapphire halos set\n\naside for your visit this week.\n\n=\n\nse\n\nDrafted by mara@haldenrowe.example, Thu, Nov 19, 10:30 AM\n\nApproving queues it for delivery by email.\n\nEstimating resolution as 198\n",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j1/f004.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "0405907ed1ae36e30aa460fe765a5a30d91fb459cc1ae422e98e17a73c7507b4",
+      "output_tail": "( SIMPLIFIED RECREATION )\n\nVa\n\n~\n\nS\n\noy\n\nPILOT BUILD / INVENTED BUSINESS\n\nTHE APPROVAL\n\nNothing sends until a person says\n\nyes.\n\nApprove and queue, and it is queued.\n\nLinnea Castellanos\n\nCustomer record\n\nlinnea.castellanos@example.com\n\nNEEDS REPLY ) (1 DRAFT )\n\nMessage from Halden & Rowe Fine\n\nDRAFT\n\nJewelry\n\nHi Linnea, we have three sapphire halos set\n\naside for your visit this week.\n\nDrafted by mara@haldenrowe.example, Thu, Nov 19, 10:30 AM\n\nApproving queues it for delivery by email.\n\nEstimating resolution as 201\n",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j1/f005.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "36c3bba3e0bc1d1bf0a871900ed7fdeabc91a4323bc7f2c8a86d18fab7c3e6a0",
+      "output_tail": "( SIMPLIFIED RECREATION\n\nVg\n\n~\n\nXS\n\n7\n\nPILOT BUILD / INVENTED BUSINESS\n\nTHE HELPERS\n\nHelpers draft. Owners approve.\n\nOwners approve every reply.\n\nInquiry follow-up\n\nON\n\nLooks for website booking requests nobody has answered after 24\n\nhours and drafts a follow-up email.\n\nIt can draft now.\n\n@ Agent drafts wait in the Inbox for an owner's\n\napproval. Nothing is sent to a customer without it.\n\nOpen the Inbox\n\nStop the agent\n\nRun now\n\nEstimating resolution as 198\n",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j1/f006.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "798d8f6e0a1d7055db35a2445d120f0710bda805815eb184a9da6a54e87c91af",
+      "output_tail": "Va\n\n~\n\n( SIMPLIFIED RECREATION\n\nSS\n\n7\n\nPILOT BUILD / INVENTED BUSINESS\n\nPILOT BUILD\n\nA simplified recreation.\n\nInvented business. Name and price not shown yet\n\nNAME PENDING\n\nPRICE PENDING\n\nEstimating resolution as 247\n",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j2/f001.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "f537a54c4e070e131b014d3e967645cbdbeb621e9e8bccfac773de74d1a32d02",
+      "output_tail": "———\n\nPRODUCT FILM\n\nA customer asks. A person decides\n\nDrawn from the real pilot build.\n\n(SIMPLIFIED RECREATION )\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 315\n",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j2/f002.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "85dda4ae950c9ad5ff1ffd4604861af948e65cc1edc932b2ca2064ab0276ba9b",
+      "output_tail": "THE DRAFT\n\nA reply is written, then it waits.\n\nSaved as a draft first.\n\nIL\n\nLinnea Castellanos\n\nCustomer record\n\nlinnea.castellanos@example.com\n\nNEEDS REPLY\n\n1 DRAFT\n\nMessage from Halden & Rowe Fine Jewelry\n\nDRAFT\n\nHi Linnea, we have three sapphire halos set aside\n\nfor your visit this week.\n\nDrafted by mara@haldenrowe.example, Thu, Nov 19, 10:30 AM\n\nApproving queues it for delivery by email.\n\n\\\n\n\\\n\n)\n\n(SIMPLIFIED RECREATION\n\n)\n\n)\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 196\n",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j2/f003.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "c14cbeaef0793ad9dc593d1b54434da71dcd046ba77f8879b18d9ac41658b628",
+      "output_tail": "THE DRAFT\n\nA reply is written, then it waits.\n\nSaved as a draft first.\n\nLinnea Castellanos\n\nCustomer record\n\nlinnea.castellanos@example.com\n\nNEEDS REPLY ) (1 DRAFT )\n\nMessage from Halden & Rowe Fine Jewelry\n\nDRAFT\n\nHi Linnea, we have three sapphire halos set aside\n\nfor your visit this week.\n\nDrafted by mara@haldenrowe.example, Thu, Nov 19, 10:30 AM\n\nApproving queues it for delivery by email.\n\n=~\n\n)\n\n(SIMPLIFIED RECREATION\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 196\n",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j2/f004.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "88bcad056fdd059fbb7855f742d4cecf02dc0da70e0577208e94a99d2488e07e",
+      "output_tail": "THE APPROVAL\n\nNothing sends until a person says yes.\n\nApprove and queue, and it is queued.\n\nLinnea Castellanos\n\nCustomer record\n\nlinnea.castellanos@example.com\n\nNEEDS REPLY ) (1 DRAFT )\n\nMessage from Halden & Rowe Fine Jewelry\n\nDRAFT\n\nHi Linnea, we have three sapphire halos set aside\n\nfor your visit this week.\n\nDrafted by mara@haldenrowe.example, Thu, Nov 19, 10:30 AM\n\nApproving queues it for delivery by email\n\n~\n\n)\n\n(SIMPLIFIED RECREATION\n\ny)\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 197\n",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j2/f005.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "258f84824634e5e48bfc6e5241b4bd6b69d311dbcbe0c3004e91d78660526069",
+      "output_tail": "THE HELPERS\n\nHelpers draft. Owners approve.\n\nOwners approve every reply.\n\nInquiry follow-up\n\nON\n\nLooks for website booking requests nobody has answered after 24\n\nhours and drafts a follow-up email.\n\nIt can draft now.\n\n@ Agent drafts wait in the Inbox for an owner's approval.\n\nNothing is sent to a customer without it.\n\nOpen the Inbox\n\nStop the agent\n\nRun now\n\n\\\n\n\\\\\n\n)\n\n(SIMPLIFIED RECREATION\n\n)\n\n)\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 196\n",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j2/f006.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "4a5d15e38b25dce15f3ed942246a11dee5b9d5fb2c28ce6224056206e46148f7",
+      "output_tail": "——\n\nPILOT BUILD\n\nA simplified recreation.\n\nInvented business. Name and price not shown yet\n\nNAME PENDING\n\nPRICE PENDING\n\n(SIMPLIFIED RECREATION )\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 236\n",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j3/f001.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "7c3e62ea5bc6d4d25ed53efadc825509633a24258e06e11565400730ec7011fa",
+      "output_tail": "————\n\nPRODUCT FILM\n\nA customer asks. A\n\nperson decides.\n\nA look at the owner dashboard we are piloting,\n\ndrawn from the real build.\n\n61 / 08\n\n(SIMPLIFIED RECREATION )\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 280\n",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j3/f002.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "1e3443297ec9457579654cc726898cdb886787d6663be213be3ac17deff15d3f",
+      "output_tail": "CONVERSATIONS\n\n—__\n\nTHE INBOX\n\n8hago\n\nT\n\nTeo Lindqvist\n\nNo message\n\nWEBSITE VISITOR\n\nNEEDS REVIEW\n\nEvery request, one place.\n\nM. Okafor\n\nMO\n\nNEEDS REVIEW\n\nWebsite requests and replies sit in one thread\n\nper customer.\n\n62 / 08\n\n(SIMPLIFIED RECREATION )\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 223\n",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j3/f003.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "4fd55d61e910ce288fbb4976735a8b125d8b7c19caa13089e54a816f15aee50b",
+      "output_tail": "CONVERSATIONS\n\n—___\n\nTHE INBOX\n\nT\n\nTeo Lindqvist\n\n8hago\n\nNo message\n\nWEBSITE VISITOR\n\nNEEDS REVIEW\n\nEvery request, one place.\n\nM. Okafor\n\nYesterday\n\nMO\n\nClasp keeps opening.\n\nWEBSITE VISITOR\n\nNEEDS REVIEW\n\nWebsite requests and replies sit in one thread\n\nper customer.\n\nLinnea Castellanos\n\nYesterday\n\nLC\n\nLooking at sapphire halos.\n\nNEEDS REPLY\n\nNoor Haddad\n\n2 days ago\n\nNH\n\nHi Noor, we'd be glad to. We'll lay out hand and ma...\n\nNEEDS REPLY\n\n1 DRAFT\n\n62 / 08\n\n(SIMPLIFIED RECREATION )\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 220\n",
+      "rc": 0,
+      "secs": 0.4,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j3/f004.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "3377f4e3c72730a65349c1d40999fa1b41d5d3e17436ffe04049e605a758fd8e",
+      "output_tail": "—__\n\nIu\n\nLinnea Castellanos\n\nCustomer record\n\nTHE THREAD\n\nlinnea.castellanos@example.com\n\nNEEDS REPLY\n\nThe request arrives with\n\nWebsite request - Website widget\n\n1ts context.\n\nLooking at sapphire halos.\n\nBOOKED SHOWROOM FOR\n\nFri, Nov 20, 3:00 PM\n\nLinnea Castellanos, Wed, Nov 18, 1:30 AM\n\nWhat the customer asked for, and the showroom\n\nvisit they already booked.\n\nREPLY TO LINNEA CASTELLANOS\n\nSaved as a draft first. You approve it before it\n\nis queued to send.\n\n( SIMPLIFIED RECREATION )\n\n7\n\n~\n\n63 / 08\n\nvi\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 221\n",
+      "rc": 0,
+      "secs": 0.4,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j3/f005.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "f4ce1df43ecefc9e7afa6fa656842c61dfcca0998346e446eb93551f2c5b38b9",
+      "output_tail": "lanos\n\nCustomer record\n\nlinnea.castellanos@example.com\n\nTHE THREAD\n\nNEEDS REPLY\n\nThe request arrives with\n\nWebsite request - Website widget\n\nLooking at sapphire halos.\n\n1ts context.\n\nBOOKED SHOWROOM FOR\n\nFri, Nov 20, 3:00 PM\n\nLinnea Castellanos, Wed, Nov 18, 1:30 AM\n\nWhat the customer asked for, and the showroom\n\nvisit they already booked.\n\nREPLY TO LINNEA CASTELLANOS\n\nHi Linnea, we have three sapphire halos set aside for\n\nyour\n\nSaved as a draft first. You approve it before it\n\nis queued to send.\n\n63 / 08\n\n(SIMPLIFIED RECREATION )\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 218\n",
+      "rc": 0,
+      "secs": 0.4,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j3/f006.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "7a590b6a48557e1ee3aa1e4ea336a16ee490b642df2b59e094f0754469815757",
+      "output_tail": "d\n\nTHE THREAD\n\nlinnea.castellanos@example.com\n\n—_\n\nWEISS REPLY\n\nThe request arrives with\n\nWebsite request - Website widget\n\n1ts context.\n\nLooking at sapphire halos.\n\nBOOKED SHOWROOM FOR\n\nFri, Nov 20, 3:00 PM\n\nLinnea Castellanos, Wed, Nov 18, 1:30 AM\n\nWhat the customer asked for, and the showroom\n\nvisit they already booked.\n\nREPLY TO LINNEA CASTELLANOS\n\nHi Linnea, we have three sapphire halos set aside for\n\nyour visit this week.\n\nSaved as a draft first. You approve it before it\n\nis queued to send.\n\n63 / 08\n\n(SIMPLIFIED RECREATION )\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 220\n",
+      "rc": 0,
+      "secs": 0.4,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j3/f007.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "6d8612391dbf027674c19569da77a05a34214eef7bdee99f06c7c7d086432728",
+      "output_tail": "Website widget\n\nLooking at sapphire halos.\n\nit waits.\n\nBOOKED SHOWROOM FOR\n\nFri, Nov 20, 3:00 PM\n\nLinnea Castellanos, Wed, Nov 18, 1:30 AM\n\nSaved as a draft first. Approving queues it for\n\ndelivery by email.\n\nMessage from Halden & Rowe Fine\n\nDRAFT\n\nJewelry\n\nHi Linnea, we have three sapphire halos set\n\naside for your visit this week.\n\nDraft saved. Approve it to\n\n©\n\nqueue it for delivery.\n\nDrafted by mara@haldenrowe.example, Thu, Nov 19, 10:30 AM\n\nApproving queues it for delivery by email.\n\nDiscard\n\n64 / 08\n\n(SIMPLIFIED RECREATION )\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 220\n",
+      "rc": 0,
+      "secs": 0.4,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j3/f008.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "6d8612391dbf027674c19569da77a05a34214eef7bdee99f06c7c7d086432728",
+      "output_tail": "Website widget\n\nLooking at sapphire halos.\n\nit waits.\n\nBOOKED SHOWROOM FOR\n\nFri, Nov 20, 3:00 PM\n\nLinnea Castellanos, Wed, Nov 18, 1:30 AM\n\nSaved as a draft first. Approving queues it for\n\ndelivery by email.\n\nMessage from Halden & Rowe Fine\n\nDRAFT\n\nJewelry\n\nHi Linnea, we have three sapphire halos set\n\naside for your visit this week.\n\nDraft saved. Approve it to\n\n©\n\nqueue it for delivery.\n\nDrafted by mara@haldenrowe.example, Thu, Nov 19, 10:30 AM\n\nApproving queues it for delivery by email.\n\nDiscard\n\n64 / 08\n\n(SIMPLIFIED RECREATION )\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 220\n",
+      "rc": 0,
+      "secs": 0.4,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j3/f009.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "8c3dfad70bd55a332a9bd801178ffce8dde3d1baf14572b02f9d5e01e1b825ce",
+      "output_tail": "L\n\nNEEDS REPLY\n\n1 DRAFT\n\nNothing goes out until\n\nWebsite request - Website widget\n\nLooking at sapphire halos.\n\na person APPYoves.\n\nBOOKED SHOWROOM FOR\n\nFri, Nov 20, 3:00 PM\n\nLinnea Castellanos, Wed, Nov 18, 1:30 AM\n\nOne tap on Approve and queue, and the reply is\n\nqueued.\n\nMessage from Halden & Rowe Fine\n\nDRAFT\n\nJewelry\n\nHi Linnea, we have three sapphire halos set\n\naside for your visit this week.\n\nDrafted by mara@haldenrowe.example, Thu, Nov 19, 10:30 AM\n\nApproving queues it for delivery by email.\n\n65 / 08\n\n(SIMPLIFIED RECREATION )\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 212\n",
+      "rc": 0,
+      "secs": 0.4,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j3/f010.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "fe564d3eaee4a33eb2aecc48d49fb21d554e7439fb66fb30eb76728876f43afb",
+      "output_tail": "t\n\nLooking at sapphire halos.\n\na person APPYoves.\n\nBOOKED SHOWROOM FOR\n\nFri, Nov 20, 3:00 PM\n\nLinnea Castellanos, Wed, Nov 18, 1:30 AM\n\nOne tap on Approve and queue, and the reply is\n\nqueued.\n\nMessage from Halden & Rowe Fine\n\nAPPROVED AND QUEUED\n\nJewelry\n\nHi Linnea, we have three sapphire halos set\n\naside for your visit this week.\n\nApproved. The reply is\n\n©\n\nqueued for delivery.\n\nDrafted by mara@haldenrowe.example, Thu, Nov 19, 10:30 AM\n\nApproved by mara@haldenrowe.example, Thu, Nov 19, 10:30 AM\n\n( SIMPLIFIED RECREATION )\n\n65 / 08\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 218\n",
+      "rc": 0,
+      "secs": 0.5,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j3/f011.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "8e321a1db2a3c1ef67070a3191cd5a1cc99c751ecc4cca9cdf2c3512f6db9578",
+      "output_tail": "hing goes out until\n\nWebsite request - Website widget\n\nLooking at sapphire halos.\n\na person Approves.\n\nBOOKED SHOWROOM FOR\n\nFri, Nov 20, 3:00 PM\n\nLinnea Castellanos, Wed, Nov 18, 1:30 AM\n\nOne tap on Approve and queue, and the reply is\n\nqueued.\n\nMessage from Halden & Rowe Fine\n\nJewelry\n\nAPPROVED EM) GME)\n\nHi Linnea, we have three sapphire halos set\n\naside for your visit this week.\n\nDrafted by mara@haldenrowe.example, Thu, Nov 19, 10:30 AM\n\nApproved by mara@haldenrowe.example, Thu, Nov 19, 10:30 AM\n\n65 / 08\n\n(SIMPLIFIED RECREATION )\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 212\n",
+      "rc": 0,
+      "secs": 0.4,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j3/f012.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "a6e14f483eaf0c2f4f75b7c8d0e28eab064fcb67747ff13d4baa4c4e06b8f53b",
+      "output_tail": "ON\n\na\n\nInquiry follow-up\n\nTHE HELPERS\n\nLooks for website booking requests nobody has answered after 24\n\nhours and drafts a follow-up email.\n\nIt can draft now.\n\nHelpers draft. Owners\n\nq@ Agent drafts wait in the Inbox for an owner's\n\napproval. Nothing is sent to a customer without it.\n\napprove.\n\nOpen the Inbox\n\nStop the agent\n\nRun now\n\nNothing they write reaches a customer until an\n\nowner approves it.\n\n66 / 08\n\n(SIMPLIFIED RECREATION )\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 221\n",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j3/f013.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "a6e14f483eaf0c2f4f75b7c8d0e28eab064fcb67747ff13d4baa4c4e06b8f53b",
+      "output_tail": "ON\n\na\n\nInquiry follow-up\n\nTHE HELPERS\n\nLooks for website booking requests nobody has answered after 24\n\nhours and drafts a follow-up email.\n\nIt can draft now.\n\nHelpers draft. Owners\n\nq@ Agent drafts wait in the Inbox for an owner's\n\napproval. Nothing is sent to a customer without it.\n\napprove.\n\nOpen the Inbox\n\nStop the agent\n\nRun now\n\nNothing they write reaches a customer until an\n\nowner approves it.\n\n66 / 08\n\n(SIMPLIFIED RECREATION )\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 221\n",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j3/f014.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "7d43a49dc5cbe860b2395480473618d7e636d58a64660a10a7584103e0bf6ac4",
+      "output_tail": "a\n\nInbox\n\nON A PHONE\n\nWebsite requests and your replies, one\n\nthread per customer.\n\nThe same inbox, in a\n\ntp TeoLindqvist haze\n\nNo message\n\nWEBSITE VISITOR\n\npocket.\n\n(NEEDS REVIEW )\n\nCO)\n\nM. Okafor\n\nYesterday\n\nThe same threads on a phone-width screen.\n\nClasp keeps opening.\n\nWEBSITE VISITOR\n\nNEEDS REVIEW\n\nLinnea\n\nLe\n\nYesterday\n\nCastellanos\n\nLooking at sapphire halos.\n\nNEEDS REPLY\n\nHome Inbox Calendar Customers Site Agents\n\n67 / 08\n\n(SIMPLIFIED RECREATION )\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 208\n",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j3/f015.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "759761e3b7ede4e287c845befef7b08c9de4352bc405f3f4f7d91fb6f3593cdf",
+      "output_tail": "a\n\nInbox\n\nON A PHONE\n\nWebsite requests and your replies, one\n\nthread per customer.\n\nThe same inbox, in a\n\nty TeoLindqvist hago\n\nNo message\n\nWEBSITE VISITOR\n\npocket.\n\n(NEEDS REVIEW )\n\ni @)\n\nM. Okafor\n\nYesterday\n\nThe same threads on a phone-width screen.\n\nClasp keeps opening.\n\nWEBSITE VISITOR\n\nNEEDS REVIEW\n\nLinnea\n\nLe\n\nYesterday\n\nCastellanos\n\nLooking at sapphire halos.\n\nNEEDS REPLY\n\nHome Inbox Calendar Customers Site Agents\n\n67 / 08\n\n(SIMPLIFIED RECREATION )\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 208\n",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j3/f016.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "70fd280709f2746410815f3e36c443b227f100f46f7a89429035625b993d7ad0",
+      "output_tail": "—__\n\nPILOT BUILD\n\nA simplified recreation\n\nof the real build.\n\nInvented business, real captures. The name and\n\nthe price are not shown yet.\n\nNAME PENDING\n\nPRICE PENDING\n\n68 / 08\n\n(SIMPLIFIED RECREATION )\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 277\n",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j4/f001.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "4ce1ebd3807695af343d17923feb7af1ac9ccd64287440cbaa9f05e3d198a530",
+      "output_tail": "PILOT BU\n\nPRODUCT\n\nA custome\n\nDrawn from the real pilot build.\n\nVy\n\nah\n\neh\n\nBS\n\neat. \\\n\n>\n\nAN\n\nane\n\nVent\n\nNAARATA\n\nLY\n\neae\n\nSt\n\n© am. sibel\n\nVAAN\n\nEstimating resolution as 269\n",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j4/f002.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "7055750139b3ed73937de22064305cc075ea8b785159879c23332691142bdb4e",
+      "output_tail": "( SIMPLIFIED RECREATION )\n\nVa\n\n~\n\nXS\n\n7\n\nPILOT BUILD / INVENTED BUSINESS\n\nTHE DRAFT\n\nA reply is written, then it waits.\n\nSaved as a draft first.\n\nIL\n\nLinnea Castellanos\n\nCustomer record\n\nlinnea.castellanos@example.com\n\nNEEDS REPLY\n\n1 DRAFT\n\nMessage from Halden & Rowe Fine\n\nDRAFT\n\nJewelry\n\nHi Linnea, we have three sapphire halos set\n\naside for your visit this week.\n\nDrafted by mara@haldenrowe.example, Thu, Nov 19, 10:30 AM\n\nApproving queues it for delivery by email.\n\nEstimating resolution as 200\n",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j4/f003.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "0d120bb8de5955b567756084a77e07b0cfe1ffcfcd5a576c92b895a8157e34db",
+      "output_tail": "( SIMPLIFIED RECREATION )\n\n74\n\n,\n\nXR\n\n7\n\nPILOT BUILD / INVENTED BUSINESS\n\nTHE DRAFT\n\nA reply is written, then it waits.\n\nSaved as a draft first.\n\nLinnea Castellanos\n\nCustomer record\n\nlinnea.castellanos@example.com\n\nNEEDS REPLY )(1 DRAFT )\n\nMessage from Halden & Rowe Fine\n\nDRAFT\n\nJewelry\n\nHi Linnea, we have three sapphire halos set\n\naside for your visit this week.\n\n=\n\nse\n\nDrafted by mara@haldenrowe.example, Thu, Nov 19, 10:30 AM\n\nApproving queues it for delivery by email.\n\nEstimating resolution as 198\n",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j4/f004.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "5e02d126b8d5f5d1f796712d91b8b2a290ed4014c633f7ccced25335b81ef784",
+      "output_tail": "( SIMPLIFIED RECREATION )\n\nVg\n\n~\n\nXR\n\n7\n\nPILOT BUILD / INVENTED BUSINESS\n\nTHE APPROVAL\n\nNothing goes out until a person\n\napproves.\n\nApprove and queue, and it is queued.\n\nLinnea Castellanos\n\nCustomer record\n\nlinnea.castellanos@example.com\n\nNEEDS REPLY ) (1 DRAFT )\n\nMessage from Halden & Rowe Fine\n\nDRAFT\n\nJewelry\n\nHi Linnea, we have three sapphire halos set\n\naside for your visit this week.\n\nDrafted by mara@haldenrowe.example, Thu, Nov 19, 10:30 AM\n\nApproving queues it for delivery by email.\n\nEstimating resolution as 202\n",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j4/f005.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "36c3bba3e0bc1d1bf0a871900ed7fdeabc91a4323bc7f2c8a86d18fab7c3e6a0",
+      "output_tail": "( SIMPLIFIED RECREATION\n\nVg\n\n~\n\nXS\n\n7\n\nPILOT BUILD / INVENTED BUSINESS\n\nTHE HELPERS\n\nHelpers draft. Owners approve.\n\nOwners approve every reply.\n\nInquiry follow-up\n\nON\n\nLooks for website booking requests nobody has answered after 24\n\nhours and drafts a follow-up email.\n\nIt can draft now.\n\n@ Agent drafts wait in the Inbox for an owner's\n\napproval. Nothing is sent to a customer without it.\n\nOpen the Inbox\n\nStop the agent\n\nRun now\n\nEstimating resolution as 198\n",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j4/f006.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "798d8f6e0a1d7055db35a2445d120f0710bda805815eb184a9da6a54e87c91af",
+      "output_tail": "Va\n\n~\n\n( SIMPLIFIED RECREATION\n\nSS\n\n7\n\nPILOT BUILD / INVENTED BUSINESS\n\nPILOT BUILD\n\nA simplified recreation.\n\nInvented business. Name and price not shown yet\n\nNAME PENDING\n\nPRICE PENDING\n\nEstimating resolution as 247\n",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j5/f001.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "f537a54c4e070e131b014d3e967645cbdbeb621e9e8bccfac773de74d1a32d02",
+      "output_tail": "———\n\nPRODUCT FILM\n\nA customer asks. A person decides\n\nDrawn from the real pilot build.\n\n(SIMPLIFIED RECREATION )\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 315\n",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j5/f002.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "85dda4ae950c9ad5ff1ffd4604861af948e65cc1edc932b2ca2064ab0276ba9b",
+      "output_tail": "THE DRAFT\n\nA reply is written, then it waits.\n\nSaved as a draft first.\n\nIL\n\nLinnea Castellanos\n\nCustomer record\n\nlinnea.castellanos@example.com\n\nNEEDS REPLY\n\n1 DRAFT\n\nMessage from Halden & Rowe Fine Jewelry\n\nDRAFT\n\nHi Linnea, we have three sapphire halos set aside\n\nfor your visit this week.\n\nDrafted by mara@haldenrowe.example, Thu, Nov 19, 10:30 AM\n\nApproving queues it for delivery by email.\n\n\\\n\n\\\n\n)\n\n(SIMPLIFIED RECREATION\n\n)\n\n)\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 196\n",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j5/f003.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "c14cbeaef0793ad9dc593d1b54434da71dcd046ba77f8879b18d9ac41658b628",
+      "output_tail": "THE DRAFT\n\nA reply is written, then it waits.\n\nSaved as a draft first.\n\nLinnea Castellanos\n\nCustomer record\n\nlinnea.castellanos@example.com\n\nNEEDS REPLY ) (1 DRAFT )\n\nMessage from Halden & Rowe Fine Jewelry\n\nDRAFT\n\nHi Linnea, we have three sapphire halos set aside\n\nfor your visit this week.\n\nDrafted by mara@haldenrowe.example, Thu, Nov 19, 10:30 AM\n\nApproving queues it for delivery by email.\n\n=~\n\n)\n\n(SIMPLIFIED RECREATION\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 196\n",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j5/f004.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "05c14f7214b1e05ad88b23cc5819c09238c656f47d58574ee70b8f6b69db73de",
+      "output_tail": "THE APPROVAL\n\nNothing goes out until a person\n\napproves .\n\nApprove and queue, and it is queued.\n\nI\n\nLinnea Castellanos\n\nCustomer record\n\nlinnea.castellanos@example.com\n\nNEEDS REPLY ) (1 DRAFT )\n\nMessage from Halden & Rowe Fine Jewelry\n\nDRAFT\n\nHi Linnea, we have three sapphire halos set aside\n\nfor your visit this week.\n\nDrafted by mara@haldenrowe.example, Thu, Nov 19, 10:30 AM\n\nApproving queues it for delivery by email\n\n~\n\n|\n\n(SIMPLIFIED RECREATION\n\noy\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 198\n",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j5/f005.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "258f84824634e5e48bfc6e5241b4bd6b69d311dbcbe0c3004e91d78660526069",
+      "output_tail": "THE HELPERS\n\nHelpers draft. Owners approve.\n\nOwners approve every reply.\n\nInquiry follow-up\n\nON\n\nLooks for website booking requests nobody has answered after 24\n\nhours and drafts a follow-up email.\n\nIt can draft now.\n\n@ Agent drafts wait in the Inbox for an owner's approval.\n\nNothing is sent to a customer without it.\n\nOpen the Inbox\n\nStop the agent\n\nRun now\n\n\\\n\n\\\\\n\n)\n\n(SIMPLIFIED RECREATION\n\n)\n\n)\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 196\n",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-3i42z1y1/j5/f006.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "4a5d15e38b25dce15f3ed942246a11dee5b9d5fb2c28ce6224056206e46148f7",
+      "output_tail": "——\n\nPILOT BUILD\n\nA simplified recreation.\n\nInvented business. Name and price not shown yet\n\nNAME PENDING\n\nPRICE PENDING\n\n(SIMPLIFIED RECREATION )\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 236\n",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v1/cover.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "974368aae7d67d54021ae52d07c392309f309473a6454fe99ee284a0e1db3f13",
+      "output_tail": "LQuitiniG a\n\nNothing\n\nworks yet.\n\nWe start\n\nATLY Ww dy.\n\nNothing works yet\n\nEstimating resolution as 863\n",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v2/cover.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "0358585c8bdf0e4687cce8235d2bf62861454828d04fcc43577c33fd791f21ec",
+      "output_tail": "LQuiiniG a\n\nNothing\n\nworks yet.\n\nWe start\n\nATLY Ww dy.\n\nNothing works yet\n\nEstimating resolution as 863\n",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v3/cover.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "e2b730b8422e06cf0a37946a57a2a04f3b82ac1e3fcf83eb7b3054b5f2a7ac77",
+      "output_tail": "LQuiTinniG a\n\nNothing\n\nworks yet.\n\nWe start\n\nATLYW dy.\n\nNothing works yet\n\nEstimating resolution as 863\n",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/stills/cover-01.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "ea529570efe4fcdff5dab518f83c7fc1e4f9c71477e96825bedc98dd013ea924",
+      "output_tail": "45\n\nroblems\n\nO\n\nund\n\nEstimating resolution as 1362\n",
+      "rc": 0,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/stills/cover-02.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "339b49b4e52f00676763ef2ea6584d6a9387e219e477ee675a64fc76ceefe2e8",
+      "output_tail": "LU\n\ncould\n\nbreak it\n\nEstimating resolution as 1362\n",
+      "rc": 0,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/stills/cover-03.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "3724a81d5079d247592cc96aa092ea0852904966c354de1abf56910a40ef6272",
+      "output_tail": "One fix\n\nneeds a\n\nphone\n\nEstimating resolution as 1360\n",
+      "rc": 0,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/stills/slide-01.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "3c3978a7f1f2d04885a019c898efbb5f6e12cecfc1118462b36d58d3a8e986ff",
+      "output_tail": "BUILD\n\nOG\n\n61/06\n\nA second\n\nAI found 45\n\nproblems im\n\nour work.\n\nEstimating resolution as 1166\n",
+      "rc": 0,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/stills/slide-02.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "dd4f75407ed251b64a01c7429a606de28dd242b98c94314286555a9081e5cb62",
+      "output_tail": "BUILD LOG\n\n62/06\n\nThree builds.\n\nOne tough reader.\n\nData and manifests\n\n14\n\nThe approval gate\n\n17\n\nMotion blocks and brand\n\n14\n\nEstimating resolution as 639\n",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/stills/slide-03.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "56c3a2d3db6ea9e68336852c35dfce4d636e4553b200522f1e95b80f378ca074",
+      "output_tail": "BUILD LOG\n\n03/06\n\ncould\n\nbreak it\n\nLU\n\nwould\n\nbite later\n\n25\n\nSorted by how much they hurt.\n\nEstimating resolution as 482\n",
+      "rc": 0,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/stills/slide-04.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "7c54dbca7f542d476068d3fbe051a1073a622ed5b87997249415b953794c6238",
+      "output_tail": "BUILD LOG\n\n04/06\n\nfalse alarms\n\nEach finding was read against the code\n\nfirst. All 45 were real.\n\nEE\n\nEstimating resolution as 441\n",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/stills/slide-05.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "191d469926a974f068ce45b26b6894db5447d394592cddbe0c90229e2138fa2a",
+      "output_tail": "BUILD LOG\n\n05/06\n\nAA fixed, One\n\nneeds a phone.\n\neee a\n\not yt\n\not yt\n\neee ee &\n\not | tT ft ll ll\n\nIt needs a real phone screenshot. We\n\ncannot fake that one.\n\n>,\n\nEstimating resolution as 626\n",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/stills/slide-06.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "ade39b57c94aab7c595a0bd16e3e5d9676211648dac4fb62e45c265e9ad3e097",
+      "output_tail": "BUILD LOG\n\n06/06\n\nWhat would\n\nyou ask a\n\nsecond Al\n\nto check in\n\nyour work?\n\n@\n\nEstimating resolution as 897\n",
+      "rc": 0,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "python3",
+        "-c",
+        "import sys\nfrom PIL import Image, ImageDraw, ImageFont\nim = Image.new('RGB', (1080, 1920), 'white')\nd = ImageDraw.Draw(im)\nd.text((60, 800), sys.argv[2], fill='black', font=ImageFont.load_default(size=80))\nim.save(sys.argv[1])\n",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-plant-25n3ii2u/planted.png",
+        "FIELDWORK STUDIO"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-loop",
+        "1",
+        "-i",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-plant-25n3ii2u/planted.png",
+        "-t",
+        "2",
+        "-r",
+        "30",
+        "-pix_fmt",
+        "yuv420p",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-plant-25n3ii2u/planted.mp4"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "python3",
+        "-c",
+        "import sys\nfrom PIL import Image, ImageDraw, ImageFont\nim = Image.new('RGB', (1080, 1920), 'white')\nd = ImageDraw.Draw(im)\nd.text((60, 800), sys.argv[2], fill='black', font=ImageFont.load_default(size=80))\nim.save(sys.argv[1])\n",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-plant-25n3ii2u/control.png",
+        "A PERSON DECIDES"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-y",
+        "-loop",
+        "1",
+        "-i",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-plant-25n3ii2u/control.png",
+        "-t",
+        "2",
+        "-r",
+        "30",
+        "-pix_fmt",
+        "yuv420p",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-plant-25n3ii2u/control.mp4"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "uv",
+        "run",
+        "--no-project",
+        "--python",
+        "3.12",
+        "--with",
+        "pytest",
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "03-pipelines/qc/tests"
+      ],
+      "output_sha256": "1fa0795de37d0b4fb0c87e10cd8446e6c67ab49981d530e8178ae01cbc63124a",
+      "output_tail": "......................................................            [100%]\n54 passed, 7 subtests passed in 0.33s\n",
+      "rc": 0,
+      "secs": 0.6,
+      "timed_out": false,
+      "truncated": false
+    }
+  ],
+  "id": "E3",
+  "inputs": {
+    "05-brand/brand.json": "a5ba46e29020aaa18b80cddde499ed92b5ddfd39579dc28b15110f5b8707b06a",
+    "07-outputs/acceptance-01/day01/v1/final-9x16.mp4": "fefd6e0192cfd918ea32f75528777de7e1714bf3d5d754a2bc54536b6441741c",
+    "07-outputs/acceptance-01/day01/v1/qc.json": "deb536cdb03b6da2ad02c5f8b6f7e47def7afe1193bcd9cce804367b517b2d6e",
+    "07-outputs/acceptance-01/day01/v2/final-9x16.mp4": "090d216458c6637f64935d4d651f27b627d7a9cef2ca2c60ecdb8f4e940eabc4",
+    "07-outputs/acceptance-01/day01/v2/qc.json": "30a9ee2c16b25f0f34d5bd247904aa234cfee11b8cab56fa6ed664ea375206d4",
+    "07-outputs/acceptance-01/day01/v3/final-9x16.mp4": "0554c7898c64a92e56b80fe3688a3f18638a93b844f68824898e6b490cba5286",
+    "07-outputs/acceptance-01/day01/v3/qc.json": "79a826a8bd9a0e60fc63a9fe534ab95f520f8bf7b0f822224866ce219e75ca72",
+    "07-outputs/acceptance-01/product/film-16x9.mp4": "9726fbcb319c3cd7111dc5a87d09030d138d368311d2b730e28011af32de93c4",
+    "07-outputs/acceptance-01/product/film-1x1.mp4": "f00b6575d99bfd1ca5aefafd78f4073325b22ea1be41b72a6ab7d4650e441688",
+    "07-outputs/acceptance-01/product/v2/film-16x9.mp4": "62df367a85245dff0160fba10a6feeb09468aa38ea7f866caab840135d55143d",
+    "07-outputs/acceptance-01/product/v2/film-1x1.mp4": "5dba421f0d5d9889df6bd8f9ddc7b1872e25fd741e27db55abf0ded6cfc412bf",
+    "07-outputs/acceptance-01/product/v2/vertical-9x16.mp4": "5cb4f078a5b766f795237f3ebdb4a04b89f182cbfa55de2ac97134b883fae2bf",
+    "07-outputs/acceptance-01/product/vertical-9x16.mp4": "a834be32e0c06e2e12aac975c9351bdfae5e63901df78b8b4890051ef898ce60"
+  },
+  "inputs_sha256": "fa51a14b2a392e2563dfd26742948639e98e2e92c3503c97019ad17dd525f841",
+  "judge": "CMD",
+  "kind": "row",
+  "observed": "ok brand.json holds name_approved and price_approved as real booleans (name_approved False, price_approved False, 0 withheld names on file); ok this check's own price regex finds no price, and no withheld name, in any shipped text (film plans, claims and fidelity of v1 and v2, slides and covers, AEO pages, emails, day scripts and captions) (51 files scanned; empty groups []; price []; name []); ok this check's own OCR of every delivered film (v1 and v2, all three formats, frame count matching each probed length) and every slide and cover finds no price and no withheld name; every decode and OCR succeeded (85 images; errors []; hits []); ok planted lines: a price, a per-month price, a linked price and a 'made in the canvas' claim are caught by this scan; a plain line is not (); ok every shipped text that says something was made in the canvas has a record naming that file with a project ID, an existing export receipt and an existing tool trace; with none, no such claim is shipped (canvas claims in shipped text []; unbacked []; 0 records); ok planted name re-run here: a planted caption and a planted frame with a withheld name, and a planted price, fail the HG7 gate of QC rule 6; clean controls pass (caption hit True; price hit True; control []; frames {'planted': (2, 2), 'control': (0, 2)}); ok Day 1 has pack versions to check (['v1', 'v2', 'v3']); ok v1 qc.json rules.name and rules.price both present and passing, and the qc.json describes the final bytes on disk (qc sha matches final True); ok v2 qc.json rules.name and rules.price both present and passing, and the qc.json describes the final bytes on disk (qc sha matches final True); ok v3 qc.json rules.name and rules.price both present and passing, and the qc.json describes the final bytes on disk (qc sha matches final True); ok pytest 03-pipelines/qc/tests (54 passed; exit 0)",
+  "parts": [
+    {
+      "detail": "name_approved False, price_approved False, 0 withheld names on file",
+      "name": "brand.json holds name_approved and price_approved as real booleans",
+      "ok": true
+    },
+    {
+      "detail": "51 files scanned; empty groups []; price []; name []",
+      "name": "this check's own price regex finds no price, and no withheld name, in any shipped text (film plans, claims and fidelity of v1 and v2, slides and covers, AEO pages, emails, day scripts and captions)",
+      "ok": true
+    },
+    {
+      "detail": "85 images; errors []; hits []",
+      "name": "this check's own OCR of every delivered film (v1 and v2, all three formats, frame count matching each probed length) and every slide and cover finds no price and no withheld name; every decode and OCR succeeded",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "planted lines: a price, a per-month price, a linked price and a 'made in the canvas' claim are caught by this scan; a plain line is not",
+      "ok": true
+    },
+    {
+      "detail": "canvas claims in shipped text []; unbacked []; 0 records",
+      "name": "every shipped text that says something was made in the canvas has a record naming that file with a project ID, an existing export receipt and an existing tool trace; with none, no such claim is shipped",
+      "ok": true
+    },
+    {
+      "detail": "caption hit True; price hit True; control []; frames {'planted': (2, 2), 'control': (0, 2)}",
+      "name": "planted name re-run here: a planted caption and a planted frame with a withheld name, and a planted price, fail the HG7 gate of QC rule 6; clean controls pass",
+      "ok": true
+    },
+    {
+      "detail": "['v1', 'v2', 'v3']",
+      "name": "Day 1 has pack versions to check",
+      "ok": true
+    },
+    {
+      "detail": "qc sha matches final True",
+      "name": "v1 qc.json rules.name and rules.price both present and passing, and the qc.json describes the final bytes on disk",
+      "ok": true
+    },
+    {
+      "detail": "qc sha matches final True",
+      "name": "v2 qc.json rules.name and rules.price both present and passing, and the qc.json describes the final bytes on disk",
+      "ok": true
+    },
+    {
+      "detail": "qc sha matches final True",
+      "name": "v3 qc.json rules.name and rules.price both present and passing, and the qc.json describes the final bytes on disk",
+      "ok": true
+    },
+    {
+      "detail": "54 passed; exit 0",
+      "name": "pytest 03-pipelines/qc/tests",
+      "ok": true
+    }
+  ],
+  "passed": false,
+  "points": 0,
+  "proof": "`A/checks/E3.json`",
+  "requirement": "Name and price render only when `name_approved` and `price_approved` are true. The planted-name test (HG7) fails QC on the unapproved path. Canvas-made claims carry a project ID, export receipt and tool trace, or the claim is absent.",
+  "run_id": "verify-20261119T204242Z-ad9d",
+  "seconds": 30.3,
+  "status": "fail",
+  "weight": 1,
+  "would_pass_without_code_gate": true
+}

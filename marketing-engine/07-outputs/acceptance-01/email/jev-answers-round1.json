@@ -1,0 +1,19 @@
+{
+ "model": "jev-1.14.0 (jev-latest) via jev_evaluate MCP",
+ "note": "round 1 of the email claim check",
+ "by_fingerprint": {
+  "01bf30f47a5f065a": 0.57,
+  "f36f413c4ea6a28e": 0.87,
+  "66e469a50b5a7e40": 0.36,
+  "cdab5f45e68b7bbc": 0.9,
+  "27e04ab9766f7e61": 0.08,
+  "14dcc894ffbade1c": 0.43,
+  "eca09c49f388a2ad": 0.46,
+  "6fc2c76163be2b1e": 0.1,
+  "8de7e83b693ff89c": 0.7,
+  "1f876a3ceb4d446f": 0.59,
+  "7797a9ffa6fe3d95": 0.59,
+  "596280b09720870f": 0.67,
+  "0ef85df8158563e9": 0.69
+ }
+}

@@ -1,0 +1,32 @@
+Agents
+
+Helpers that work for you. Nothing they write reaches a customer until an owner approves it.
+
+Inquiry follow-up
+
+Looks for website booking requests nobody has answered and drafts a follow-up email.
+
+Recent runs
+
+Each time the agent looked for requests to follow up.
+
+Website tasks
+
+Signs in to a supplier website you allowed and saves last month's invoices as files. It only reads: it never orders, pays or changes anything.
+
+Price lists
+
+PDF price lists read into rows. Nothing is added to your catalog until you approve it.
+
+Follow-up settings
+Reminders and review requests
+
+They send only wording an owner approved. Every send still checks the customer's consent and unsubscribes.
+
+Appointment reminders
+
+Reminds each customer of their appointment, in wording an owner approved.
+
+Review requests
+
+Asks customers for a review after a visit you marked completed, in wording an owner approved. Only customers who said yes to marketing messages get one.

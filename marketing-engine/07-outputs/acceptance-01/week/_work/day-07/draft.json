@@ -1,0 +1,68 @@
+{
+  "front": {
+    "date": "2026-11-29",
+    "day": 7,
+    "ending_known": false,
+    "ending_type": "stakes",
+    "event": "evt_4f6f9ff1e60372842f82",
+    "evidence": [
+      "https://github.com/ZeroSum-Solutions/zs-agent-business/blob/main/meeting/decisions.md"
+    ],
+    "format": "short",
+    "pillar": "story",
+    "target_seconds": 40
+  },
+  "lint_rounds": [
+    {
+      "errors": [],
+      "round": 0
+    }
+  ],
+  "sections": {
+    "caption": "Soft launch Jan 14, fix bugs Jan 15 to 27, public go-live Jan 27.",
+    "check_before_posting": [
+      "The dates on screen read Jan 14, Jan 15 to 27 and Jan 27, and nothing else.",
+      "No product, company, client or tester name, and no private calendar entry, is visible or spoken.",
+      "The right ending is used: Jan 27 is still the public go-live (A) or the dates moved (B).",
+      "Meagan does not appear in any shot."
+    ],
+    "cuts": "0:00 builder at laptop, hook line | 0:04 close on calendar, Jan 14 | 0:09 sweep across Jan 15 to 27 | 0:13 close on Jan 27 | 0:16 back to builder, round one versus round two | 0:28 hold on full calendar, ending | 0:38 out",
+    "endings": [
+      {
+        "label": "A",
+        "text": "Tomorrow is our Monday recap. We'll show how three people keep a plan like this on track.",
+        "when": "On filming day the plan still has Jan 27 as the public go-live."
+      },
+      {
+        "label": "B",
+        "text": "Tomorrow, in our Monday recap, we'll say what moved, and how three people stay on track.",
+        "when": "The dates changed again before filming day."
+      }
+    ],
+    "first_line": "Soft launch first, public later.",
+    "onscreen_hook": "Soft launch first, public later.",
+    "onscreen_text": [
+      "0:00 Soft launch first, public later",
+      "0:04 Jan 14: built, soft launch to friends and family",
+      "0:09 Jan 15 to 27: find and fix bugs",
+      "0:13 Jan 27: public go-live",
+      "0:18 Round one: Jan 14 opened to the public",
+      "0:22 Round two: public go-live moved to Jan 27"
+    ],
+    "picture": "A builder at a laptop points at a calendar on the screen, with Jan 14 circled.",
+    "script": "Soft launch first, public later. (Builder points at the calendar.) That's the launch plan we set. Jan 14, everything is built. Friends and family try it first. (Point at Jan 14.) Jan 15 to 27, we find and fix bugs. (Sweep across the range.) Jan 27, the public gets it. (Point at Jan 27.) That wasn't the plan at first. In round one, Jan 14 opened the public portal. In round two, we changed it. We wanted time to fix problems before the public sees anything.",
+    "shots": {
+      "capture": "vertical 9:16, 4K, 30 fps",
+      "framing": "Vertical, medium shot of the builder beside the laptop, with the screen readable. Close-ups of the calendar for each date.",
+      "list": [
+        "Builder at the laptop saying the hook line, calendar visible on screen",
+        "Close-up of the screen with Jan 14 circled",
+        "Finger or cursor sweeping across Jan 15 to 27",
+        "Close-up of Jan 27 circled",
+        "Builder to camera for the round one and round two lines",
+        "Hold on the full calendar for the ending"
+      ],
+      "location": "The team's usual workspace, at a table with a laptop."
+    }
+  }
+}

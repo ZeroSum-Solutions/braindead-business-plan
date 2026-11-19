@@ -1,0 +1,73 @@
+{
+  "at": "2026-11-19T12:12:36.247869+00:00",
+  "engines": [
+    "chatgpt",
+    "claude",
+    "gemini",
+    "google_ai_mode"
+  ],
+  "note": "ratios are over observed answers only",
+  "run_id": "run-20261119T121236Z",
+  "summary": {
+    "chatgpt": {
+      "category_visible": "0/16",
+      "citation": 1,
+      "denial": 4,
+      "linked": 1,
+      "mentioned": 4,
+      "not_observed": 0,
+      "observed": 20,
+      "state": "observed",
+      "status_counts": {
+        "error": 0,
+        "missing": 0,
+        "ok": 20
+      },
+      "visible": 2
+    },
+    "claude": {
+      "category_visible": "0/16",
+      "citation": 1,
+      "denial": 6,
+      "linked": 1,
+      "mentioned": 4,
+      "not_observed": 0,
+      "observed": 20,
+      "state": "observed",
+      "status_counts": {
+        "error": 0,
+        "missing": 0,
+        "ok": 20
+      },
+      "visible": 4
+    },
+    "gemini": {
+      "category_visible": "0/16",
+      "citation": 2,
+      "denial": 2,
+      "linked": 2,
+      "mentioned": 4,
+      "not_observed": 0,
+      "observed": 20,
+      "state": "observed",
+      "status_counts": {
+        "error": 0,
+        "missing": 0,
+        "ok": 20
+      },
+      "visible": 4
+    },
+    "google_ai_mode": {
+      "citation": null,
+      "note": "not observed in this run; this is not a score of 0",
+      "observed": 0,
+      "state": "missing",
+      "status_counts": {
+        "error": 0,
+        "missing": 20,
+        "ok": 0
+      },
+      "visible": null
+    }
+  }
+}

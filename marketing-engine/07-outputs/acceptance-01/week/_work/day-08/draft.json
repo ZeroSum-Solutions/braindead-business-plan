@@ -1,0 +1,72 @@
+{
+  "front": {
+    "date": "2026-11-30",
+    "day": 8,
+    "ending_known": false,
+    "ending_type": "question",
+    "event": "evt_080adf69b3f62bb79744",
+    "evidence": [
+      "https://github.com/ZeroSum-Solutions/zs-agent-business/blob/main/meeting/decisions.md"
+    ],
+    "format": "recap",
+    "pillar": "human",
+    "target_seconds": 85
+  },
+  "lint_rounds": [
+    {
+      "errors": [],
+      "round": 0
+    }
+  ],
+  "sections": {
+    "caption": "We set our rhythm: one Monday review, one short daily note, decisions logged the same day.",
+    "check_before_posting": [
+      "The board and decision log on screen show no product, company, client or tester names, and no name of Meagan.",
+      "The credit cap line says only 'one of our tools' and the tool name is not visible in any shot.",
+      "Meagan is not in any shot, cut or reflection.",
+      "Pick ending A or B to match what actually happened since the rhythm was set."
+    ],
+    "cuts": "0:00 to camera, hook. 0:04 board close-up, done/next/stuck. 0:15 decision log close-up. 0:20 to camera, Tuesday meetings. 0:27 laptop wide, track owners. 0:40 screen close-up, sell by email and text. 0:46 decision log, credit cap removed. 1:02 to camera, closing lines. 1:08 chosen ending.",
+    "endings": [
+      {
+        "label": "A",
+        "text": "So far, no one has missed a note. Next Monday's review will tell us more. Can three short lines catch a problem before it grows?",
+        "when": "Every daily check-in was written on the board since the rhythm was set."
+      },
+      {
+        "label": "B",
+        "text": "One of us already skipped a check-in. We'll look at it next Monday. Is a daily note too much for three people?",
+        "when": "At least one daily check-in was skipped since the rhythm was set."
+      }
+    ],
+    "first_line": "How do three people stay aligned?",
+    "onscreen_hook": "How do three people stay aligned?",
+    "onscreen_text": [
+      "0:00 How do three people stay aligned?",
+      "0:06 Monday: cycle review",
+      "0:09 Daily note: done, next, stuck",
+      "0:15 Decisions logged the same day",
+      "0:20 Tuesday meetings: no",
+      "0:28 Every track has an owner",
+      "0:48 Credit cap of 100 a day: removed",
+      "1:02 One review. One note. One log."
+    ],
+    "picture": "Close on the laptop screen showing the team board with three short notes under done, next and stuck.",
+    "script": "How do three people stay aligned? (To camera at the laptop, board visible behind the hands.) On November seventeenth, we set our rhythm. It's small. Every Monday, we review the cycle. Every day, each of us writes a check-in on the board. Three headings. Done. Next. Stuck. (Close shot of the board notes.) And when we decide something, we log it the same day. (Close shot of the decision log.) Tuesday meetings came up. We said no. One review a week is enough. (Back to camera.) That day we also gave every track an owner. Platform, canvas, market and sell. Some tracks have two. We even turned down one of us as the sell owner. (Wide of the laptop and desk.) Sell can run pilots and collections by email and text. No phone calls needed. Here's one decision from the log. We had a cap on one of our tools. A hundred credits a day, seven hundred fifty a cycle. One of us said it was not realistic. So we removed it. We still log the job IDs on the ticket. (Hold on the decision log.) That's the whole system. One review. One note. One log.",
+    "shots": {
+      "capture": "vertical 9:16, 4K, 30 fps",
+      "framing": "Vertical 9:16. Hands and screen for the board and log close-ups; medium shots of Devin or Alex to camera for the hook, the Tuesday line and the closing lines. Keep the frame free of other people.",
+      "list": [
+        "To camera at the laptop, hook line",
+        "Close shot of the board with done, next and stuck notes",
+        "Close shot of the decision log",
+        "To camera, Tuesday meetings line",
+        "Wide of the laptop and desk while the track owner lines play",
+        "Screen close-up of the sell track note about email and text",
+        "Close shot of the decision log entry about the removed credit cap, job IDs and tool name hidden",
+        "To camera, closing lines and chosen ending"
+      ],
+      "location": "The usual workspace at the laptop with the team board open, during the Monday review."
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "drafts": [
+    "cold-a-2.eml",
+    "cold-a-3.eml",
+    "cold-b-1.eml",
+    "cold-b-2.eml",
+    "cold-b-3.eml",
+    "cold.eml",
+    "warm-founding.eml",
+    "warm-tester.eml",
+    "warm.eml"
+  ],
+  "note": "Written by `engine email package`. This file lists what only a person can do. It carries no tick. A tick is the person's own edit, with their name and the date.",
+  "status": "OPEN",
+  "ticked_by": null,
+  "ticked_on": null,
+  "to_do": [
+    {
+      "id": "H1",
+      "supplies": "rel:<ref> and one sentence per person",
+      "what": "Confirm the real relationship behind each warm draft. The relationship text in the drafts is a rehearsal fixture, not a fact. Supply the real connection from the contact record in zs-business (ZAB-32)."
+    },
+    {
+      "id": "H2",
+      "supplies": "one reply per draft",
+      "what": "Read the exact text of every draft and approve it. Approval is a Slack reply `approve <12 hex>` on the review card for that draft, from an allowlisted person (03-pipelines/gate)."
+    },
+    {
+      "id": "H3",
+      "supplies": "cleared_by and evidence per ticket",
+      "what": "Cold mail only: clear ZAB-51 (product name), ZAB-40 (mailboxes and tool) and ZAB-41 (first batch) in 06-templates/email/blockers.json, with the evidence for each."
+    },
+    {
+      "id": "H4",
+      "supplies": "mailbox, postal address",
+      "what": "Cold mail only: supply the real sender mailbox on the chosen domain and the real postal address (06-templates/email/footers.json, approved=true)."
+    },
+    {
+      "id": "H5",
+      "supplies": "DNS records at the chosen domain (ZAB-71, ZAB-40)",
+      "what": "Cold mail only: the sender domain must pass `engine email preflight` (SPF, DKIM, DMARC, unsubscribe headers)."
+    },
+    {
+      "id": "H6",
+      "supplies": "directory file, vault entry",
+      "what": "Put real recipient addresses in the private directory (ZS_EMAIL_DIRECTORY, outside this repo) and the commitment key in ZS Vault (ZS_EMAIL_COMMIT_KEY)."
+    }
+  ],
+  "who": {
+    "approver": "the ZAB-55 approver (open: Devin, Alex or Meagan)",
+    "note": "BRIEF hard rule: a person approves every send to a real person."
+  }
+}

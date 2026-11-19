@@ -1,0 +1,20 @@
+{
+  "_note": "One draft source. `engine email build` turns it into a plain-text .eml. Fields starting with _ are ignored. Warm drafts carry relationship{ref,text}; cold drafts carry source{url,quote} and blocked_until.",
+  "id": "warm-<segment>-<n>",
+  "kind": "warm",
+  "segment": "warm-referral",
+  "step": 1,
+  "recipient_ref": "ref:<opaque id from the private directory; never an address>",
+  "to": "<name>@recipient.invalid",
+  "from_name": "<sender's full name>",
+  "from_addr": "<sender mailbox on the approved domain>",
+  "subject": "<plain, under 50 characters, no spam words, no fake Re:>",
+  "date": "2026-01-01T09:00:00+00:00",
+  "body": [
+    "Hi <first name>,",
+    "<warm: the real connection, in the sender's words. cold: one sentence built from a public page, carrying its URL and quoting its words.>",
+    "<one reply-sized ask, a single question or request>"
+  ],
+  "relationship": {"ref": "rel:<id>", "text": "<the connection, in words that appear in the body>"},
+  "fixture": true
+}

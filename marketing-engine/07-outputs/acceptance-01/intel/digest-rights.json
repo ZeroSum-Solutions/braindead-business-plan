@@ -1,0 +1,13 @@
+{
+  "ai_disclosure": "Reasons, AEO notes, editor lines and ideas written by Claude; classes and idea gates by TypeSafe Jev; no generated media",
+  "inputs": [
+    "https://www.youtube.com/watch?v=X2T92MVx7xs",
+    "https://www.youtube.com/watch?v=yO5O_ngyA_8",
+    "https://www.youtube.com/watch?v=lVbQqjAJpkE",
+    "https://www.youtube.com/watch?v=G_Jrexy_5Bg",
+    "rows in data/*.jsonl written by engine intel run"
+  ],
+  "licence": "Headlines, counts and short quotations for internal study; nothing is republished",
+  "scope": "internal note to the team. Never posted.",
+  "source": "Rows written by `engine intel run` from public YouTube feeds, Hacker News counts, public blog feeds and our own site files"
+}

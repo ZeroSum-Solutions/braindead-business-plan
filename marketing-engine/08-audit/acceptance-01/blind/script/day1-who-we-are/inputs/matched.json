@@ -1,0 +1,31 @@
+{
+  "files": [
+    {
+      "file": "08-audit/acceptance-01/blind/script/day1-who-we-are/inputs/comparison.txt",
+      "recipe": "baseline",
+      "role": "comparison",
+      "words": 124
+    },
+    {
+      "file": "08-audit/acceptance-01/blind/script/day1-who-we-are/inputs/slop-1.txt",
+      "recipe": "stock-hook",
+      "role": "slop-1",
+      "words": 112
+    },
+    {
+      "file": "08-audit/acceptance-01/blind/script/day1-who-we-are/inputs/slop-2.txt",
+      "recipe": "vague-claim",
+      "role": "slop-2",
+      "words": 115
+    },
+    {
+      "file": "08-audit/acceptance-01/blind/script/day1-who-we-are/inputs/slop-3.txt",
+      "recipe": "default-template",
+      "role": "slop-3",
+      "words": 136
+    }
+  ],
+  "model": "claude-sonnet-5-5",
+  "type": "script",
+  "written_by": "claude -p, sees the brief only"
+}

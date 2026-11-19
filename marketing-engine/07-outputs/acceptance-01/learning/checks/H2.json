@@ -1,0 +1,69 @@
+{
+  "checks": [
+    {
+      "detail": "dashboard.html, dashboard.json, monday.md and review.facts.json exist",
+      "name": "files written",
+      "ok": true
+    },
+    {
+      "detail": "section order ['business', 'content', 'rehearsal', 'production', 'checks']; first figures on the page: ['biz_paid_pilots', 'biz_accepted_work', 'biz_cash_collected_usd', 'biz_booked_calls', 'cite_prompts_cited']; production counts sit after the rehearsal view",
+      "name": "leads with BRIEF section 8 measures",
+      "ok": true
+    },
+    {
+      "detail": "banner and label present in section 3; rehearsal figures outside it: 0",
+      "name": "rehearsal data is a separate labelled view",
+      "ok": true
+    },
+    {
+      "detail": "no URL, no script tag, no external src, href, action, import or url()",
+      "name": "page loads nothing from the network",
+      "ok": true
+    },
+    {
+      "detail": "109 figures in dashboard.json, 109 distinct on the page; duplicates: []",
+      "name": "figure list matches the page",
+      "ok": true
+    },
+    {
+      "detail": "8 unavailable figures all read 'unavailable'",
+      "name": "unknown figures read unavailable, never 0",
+      "ok": true
+    },
+    {
+      "detail": "2 winners share {'caption_style': 'word-pop', 'ending_type': 'stakes', 'first_frame_type': 'proof-shot', 'format': 'short', 'length_band': '15-45s', 'template': 'daily-v1'}; 2 losers share {'caption_style': 'line', 'ending_type': 'question', 'first_frame_type': 'hook-card', 'format': 'short', 'length_band': '15-45s', 'template': 'daily-v1'}",
+      "name": "monday.md has winners and losers with shared spec fields",
+      "ok": true
+    },
+    {
+      "detail": "1 experiment; stop rule: Post 6 per arm (12 posts), one arm per slot, alternating, every other spec field held the same. Stop at the first of: 12 posts read at 7d; 2026-12-31; an arm whose first 3 posts all have lift at or below 0.6 (drop that arm). Judge on average-watch lift only (posts on a platform that gives no avg watch s read are left out of the count and not replaced by another metric). Call a winner only if its median 7d average-watch lift is at least 0.3 higher AND it beats its paired post in at least 5 of 6 pairs; otherwise record 'no difference' and end it.",
+      "name": "one experiment with a stop rule",
+      "ok": true
+    },
+    {
+      "detail": "3 numbered changes in monday.md, 3 in the facts",
+      "name": "three proposed changes",
+      "ok": true
+    },
+    {
+      "detail": "not tuned: 0 of 30 needed posts have both a judge score and a lift (24 posts exist). No judge threshold or weight was changed.",
+      "name": "\"not tuned\" below 30 posts",
+      "ok": true
+    },
+    {
+      "detail": "1 experiment row(s) status ['proposed']; 1 review row(s), decided_by [None]",
+      "name": "experiment and review rows stored, nothing applied",
+      "ok": true
+    },
+    {
+      "detail": "109 page figures checked ({'derived': 51, 'sql': 50, 'unavailable': 8}), 4 monday.md cells; mismatches: 0; sample of 10 all match: True",
+      "name": "figures match the SQL (10-figure spot check plus all)",
+      "ok": true
+    }
+  ],
+  "failed": [],
+  "human": "Monday read-through: a person reads monday.md and says whether the winners and losers make sense; see human-H2.md",
+  "id": "H2",
+  "ok": true,
+  "out_dir": "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/learning"
+}

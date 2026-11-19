@@ -1,0 +1,29 @@
+{
+  "crm-booking-inside-tools-you-already-use": {
+    "fingerprints": {
+      "C20": "0b44a41ada538411"
+    },
+    "questions": {
+      "C20": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C20.",
+        "type": "noul"
+      }
+    },
+    "state": {
+      "claims": [
+        {
+          "claim": "Step 1 of the work is a paid read-only check: five hours on your own systems, a live sample, a written go or no-go and a fixed quote.",
+          "evidence_quotes": [
+            "Step 1 : Read-only check $1,000, counts toward the build Five hours of read-only work on your own systems, with a live sample. You get a written go or no-go and a fixed quote."
+          ],
+          "id": "C20"
+        }
+      ],
+      "page": "crm-booking-inside-tools-you-already-use"
+    }
+  }
+}
