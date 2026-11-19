@@ -1,0 +1,2631 @@
+{
+  "url": "https://zerosumsolutions.com/",
+  "generatedAt": "2026-11-19T08:26:57.737Z",
+  "crawledPages": 13,
+  "maxPages": 13,
+  "scoring": {
+    "foundationalScore": 76,
+    "heuristicIntelligenceScore": 75,
+    "provisionalScore": 76,
+    "provisionalGrade": "B",
+    "note": "provisionalScore uses a deterministic heuristic for the intelligence half. The agent should replace heuristicIntelligenceScore with its own 6-dimension LLM evaluation, then compute finalScore = round(0.5*foundationalScore + 0.5*llmIntelligenceScore)."
+  },
+  "checks": [
+    {
+      "id": "title",
+      "label": "Clear page title",
+      "points": 10,
+      "passed": true,
+      "details": "13/13 pages passed this check."
+    },
+    {
+      "id": "meta-description",
+      "label": "Meta description",
+      "points": 10,
+      "passed": true,
+      "details": "13/13 pages passed this check."
+    },
+    {
+      "id": "canonical",
+      "label": "Canonical URL",
+      "points": 8,
+      "passed": true,
+      "details": "13/13 pages passed this check."
+    },
+    {
+      "id": "h1",
+      "label": "Single H1 heading",
+      "points": 8,
+      "passed": true,
+      "details": "13/13 pages passed this check."
+    },
+    {
+      "id": "schema",
+      "label": "Structured data present",
+      "points": 8,
+      "passed": true,
+      "details": "13/13 pages passed this check."
+    },
+    {
+      "id": "schema-types",
+      "label": "Schema types identified",
+      "points": 8,
+      "passed": false,
+      "details": "0/13 pages passed this check."
+    },
+    {
+      "id": "og",
+      "label": "Open Graph basics",
+      "points": 8,
+      "passed": true,
+      "details": "13/13 pages passed this check."
+    },
+    {
+      "id": "internal-links",
+      "label": "Internal linking",
+      "points": 10,
+      "passed": true,
+      "details": "13/13 pages passed this check."
+    },
+    {
+      "id": "image-alt",
+      "label": "Image alt coverage",
+      "points": 8,
+      "passed": false,
+      "details": "0/13 pages passed this check."
+    },
+    {
+      "id": "text-depth",
+      "label": "Readable content depth",
+      "points": 12,
+      "passed": true,
+      "details": "11/13 pages passed this check."
+    },
+    {
+      "id": "indexability",
+      "label": "Indexable for discovery",
+      "points": 10,
+      "passed": true,
+      "details": "13/13 pages passed this check."
+    },
+    {
+      "id": "ai-meta-tags",
+      "label": "AI-accessible meta tags",
+      "points": 6,
+      "passed": true,
+      "details": "13/13 pages passed this check."
+    },
+    {
+      "id": "heading-hierarchy",
+      "label": "Content structure",
+      "points": 6,
+      "passed": true,
+      "details": "13/13 pages passed this check."
+    },
+    {
+      "id": "llms-txt",
+      "label": "llms.txt valid",
+      "passed": false,
+      "points": 10,
+      "details": "No llms.txt found."
+    },
+    {
+      "id": "ai-bot-access",
+      "label": "AI bot access",
+      "passed": true,
+      "points": 12,
+      "details": "No AI bots blocked in robots.txt."
+    },
+    {
+      "id": "rss-feed",
+      "label": "RSS/Atom feed",
+      "passed": false,
+      "points": 8,
+      "details": "No RSS/Atom feed found."
+    }
+  ],
+  "coverage": [
+    {
+      "pageType": "other",
+      "pages": 10,
+      "avgScore": 85
+    },
+    {
+      "pageType": "home",
+      "pages": 1,
+      "avgScore": 86
+    },
+    {
+      "pageType": "about",
+      "pages": 1,
+      "avgScore": 86
+    },
+    {
+      "pageType": "contact",
+      "pages": 1,
+      "avgScore": 75
+    }
+  ],
+  "prioritizedFixes": [
+    {
+      "title": "Publish a valid llms.txt with heading, links, and policy info",
+      "impact": "Medium",
+      "effort": "Low",
+      "why": "It gives AI systems a direct index of trusted URLs and constraints."
+    },
+    {
+      "title": "Add an RSS or Atom feed",
+      "impact": "Medium",
+      "effort": "Low",
+      "why": "RSS feeds help AI systems discover and track new content."
+    },
+    {
+      "title": "Add recognized schema types to JSON-LD",
+      "impact": "Medium",
+      "effort": "Medium",
+      "why": "Named types like Organization, Product, Article help AI classify your content."
+    },
+    {
+      "title": "Create a docs/knowledge section for product facts",
+      "impact": "Medium",
+      "effort": "Medium",
+      "why": "A stable docs corpus helps agents extract precise answers."
+    }
+  ],
+  "worstPages": [
+    {
+      "url": "https://zerosumsolutions.com/contact",
+      "score": 84,
+      "maxScore": 112,
+      "pageType": "contact"
+    },
+    {
+      "url": "https://zerosumsolutions.com/book",
+      "score": 84,
+      "maxScore": 112,
+      "pageType": "other"
+    },
+    {
+      "url": "https://zerosumsolutions.com/",
+      "score": 96,
+      "maxScore": 112,
+      "pageType": "home"
+    },
+    {
+      "url": "https://zerosumsolutions.com/process",
+      "score": 96,
+      "maxScore": 112,
+      "pageType": "other"
+    },
+    {
+      "url": "https://zerosumsolutions.com/services",
+      "score": 96,
+      "maxScore": 112,
+      "pageType": "other"
+    }
+  ],
+  "diagnostics": {
+    "crawlMs": 812,
+    "robotsFound": true,
+    "robotsBlockedCount": 0,
+    "discoveredFromSitemap": 13,
+    "failedPages": 0
+  },
+  "robots": {
+    "found": true,
+    "aiBotBlocked": [],
+    "sitemapCount": 13
+  },
+  "llmsTxt": {
+    "found": false,
+    "hasH1": false,
+    "hasLink": false,
+    "contentLength": 0,
+    "fullTxtFound": false
+  },
+  "rssFeed": false,
+  "heuristicIntelligenceSignals": [
+    {
+      "id": "answer-readiness",
+      "signal": "Answer Readiness",
+      "score": 41,
+      "rationale": "Does the content lead with direct answers to questions agents get asked?",
+      "keyFinding": "8% pages have Q&A-style headings; 15% lead with definitions.",
+      "status": "Weak",
+      "fixPriority": "Critical"
+    },
+    {
+      "id": "freshness",
+      "signal": "Freshness",
+      "score": 45,
+      "rationale": "Date signals, update timestamps, and active maintenance indicators.",
+      "keyFinding": "0% pages have date signals; no RSS feed.",
+      "status": "Weak",
+      "fixPriority": "High ROI"
+    },
+    {
+      "id": "quotability",
+      "signal": "Quotability",
+      "score": 86,
+      "rationale": "Can an agent extract clean, self-contained passages to quote as citations?",
+      "keyFinding": "92% pages have rich headings; 85% meet depth threshold.",
+      "status": "Strong",
+      "fixPriority": "Monitor"
+    },
+    {
+      "id": "content-depth",
+      "signal": "Content Depth",
+      "score": 88,
+      "rationale": "Substantive long-form content that covers topics with depth and breadth.",
+      "keyFinding": "85% pages meet depth threshold across 4 template types.",
+      "status": "Strong",
+      "fixPriority": "Monitor"
+    },
+    {
+      "id": "evidence-density",
+      "signal": "Evidence Density",
+      "score": 94,
+      "rationale": "Density of statistics, data points, named sources, and in-text citations.",
+      "keyFinding": "92% pages include numeric evidence; 100% have author attribution.",
+      "status": "Strong",
+      "fixPriority": "Monitor"
+    },
+    {
+      "id": "structural-clarity",
+      "signal": "Structural Clarity",
+      "score": 95,
+      "rationale": "Clean semantic HTML structure that survives extraction to markdown.",
+      "keyFinding": "100% clean heading hierarchy; 100% have single H1.",
+      "status": "Strong",
+      "fixPriority": "Monitor"
+    }
+  ],
+  "pagesForReview": [
+    {
+      "url": "https://zerosumsolutions.com/",
+      "pageType": "home",
+      "score": 96,
+      "maxScore": 112,
+      "aiView": {
+        "title": "Zero Sum: business systems studio, Los Angeles",
+        "metaDescription": "Zero Sum is a business systems studio in Los Angeles. It fixes the costliest workflow in an established business first, inside the software the business already pays for, and improves the websites its customers see.",
+        "h1": [
+          "Fix your costliest workflow first, with the software you already pay for."
+        ],
+        "h1Count": 1,
+        "headings": [
+          "Where the hours go",
+          "Two ways in",
+          "What you can check, before and after.",
+          "Read-only first",
+          "Knowledge capture",
+          "Cited data",
+          "Human approval",
+          "Who does the work",
+          "Start with one workflow."
+        ],
+        "jsonLdCount": 1,
+        "schemaTypes": [
+          "ProfessionalService"
+        ],
+        "jsonLdSummary": "@type=ProfessionalService | name=Zero Sum Solutions | description=Zero Sum is a business systems studio in Los Angeles. It fixes the costliest workflow in an establis",
+        "internalLinkCount": 24,
+        "textExcerpt": "Fix your costliest workflow first, with the software you already pay for. Studio Business systems studio Los Angeles First workflow from $5,000 Works inside Point of sale Scheduling and booking CRM Accounting E-commerce Where the hours go An enquiry arrives on Friday afternoon. Nobody answers it until Tuesday. Bookings live in one app and invoices in another. Someone types them in twice. Zero Sum fixes one costly workflow at a time, inside the tools you already have. No rip and replace. Read-only access comes first. You and Devin agree the tests before anything is built, and you approve each milestone before it starts. Two ways in Operations first: one workflow, working, from $5,000. Or start with the website your customers see: an audit from $1,500. Operations: the enquiry that waits until Tuesday, the invoice typed in twice, the report only one person knows how to make. Fixed one at a time, toward a full business operating system. Websites: an audit that says what holds the site back, in the order to fix it. Then a fix sprint or a redesign, if you want one. Method What you can check, before and after. 01 / 04 Read-only first Zero Sum looks before it touches. Write access comes later, only for a build you approved. 02 / 04 Knowledge capture How the work really runs gets written down, so it no longer lives in one person's head. 03 / 04 Cited data Numbers in a report point to where they came from. Nothing is estimated and passed off as measured. 04 / 04 Human approval AI agents do parts of the build. Devin checks the result before you see it, and you approve what ships. Who does the work You'll talk to Devin, who does the work. AI agents do parts of the build; Devin checks the result before you see it. How we work How we work How we work How a project runs",
+        "bodyWordCount": 421,
+        "publishedDate": "",
+        "modifiedDate": "",
+        "author": "Devin Wiggins",
+        "aiMetaTags": [],
+        "hasNoindex": false,
+        "canonical": "https://zerosumsolutions.com",
+        "hasOg": true,
+        "imgCount": 18,
+        "imgsWithAlt": 0,
+        "headingLevels": [
+          1,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3,
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "url": "https://zerosumsolutions.com/process",
+      "pageType": "other",
+      "score": 96,
+      "maxScore": 112,
+      "aiView": {
+        "title": "How we work · Zero Sum",
+        "metaDescription": "Five steps from a free call to a working workflow. Read-only access first; you approve each milestone.",
+        "h1": [
+          "How we work"
+        ],
+        "h1Count": 1,
+        "headings": [
+          "Where the hours go",
+          "Scenes in an owner&#x27;s words.",
+          "An enquiry arrives on Friday afternoon. Nobody answers it until Tuesday.",
+          "Bookings live in one app and invoices in another. Someone types them in twice.",
+          "Only one person knows how the month-end report gets made.",
+          "The automation someone set up last year stopped working. Nobody is sure when.",
+          "Access checked before any promise.",
+          "Step 1 : Call",
+          "Step 2 : Feasibility check",
+          "Step 3 : Build",
+          "Step 4 : Acceptance",
+          "Step 5 : Next",
+          "The method, labelled as what it is.",
+          "Read-only first",
+          "Knowledge capture",
+          "Cited data"
+        ],
+        "jsonLdCount": 1,
+        "schemaTypes": [
+          "ProfessionalService"
+        ],
+        "jsonLdSummary": "@type=ProfessionalService | name=Zero Sum Solutions | description=Zero Sum is a business systems studio in Los Angeles. It fixes the costliest workflow in an establis",
+        "internalLinkCount": 24,
+        "textExcerpt": "How we work Steps Five Access Read-only first You approve Each milestone What ships Where the hours go Good software. The work falls in the gaps between it. Most established businesses already pay for good software. Zero Sum fixes one of these gaps at a time, inside the tools you already have. Sound familiar? Scenes in an owner's words. Scene 1 An enquiry arrives on Friday afternoon. Nobody answers it until Tuesday. Scene 2 Bookings live in one app and invoices in another. Someone types them in twice. Scene 3 Only one person knows how the month-end report gets made. Scene 4 The automation someone set up last year stopped working. Nobody is sure when. The five steps Access checked before any promise. 01 Step 1 : Call Free, 30 minutes, with Devin. You leave with a suggested first step and its price, or a plain answer that it isn't a fit. 02 Step 2 : Feasibility check $1,000 at signing. Five hours of read-only work on your own systems, with a live sample. You get a written go or no-go and a fixed quote. If your software blocks access, the work stops here. 03 Step 3 : Build Before building, you and Devin agree the tests the workflow must pass. Half the fee is due now; the $1,000 counts toward it. 04 Step 4 : Acceptance The other half is due when the tests pass. If they still fail after 10 business days of fixes, that milestone's fee is refunded. Then 30 days of defect correction. 05 Step 5 : Next Approve the next milestone on its own, keep it running with monthly support, or stop. Read-only access comes first. You approve each milestone before it starts. Business OS is Zero Sum's own operating system, built with the same method. Zero Sum is its first tenant. Internal work, not a client result. Client work appears here only with the client's written consent. Method The method, labelled as what it is. 01 / 04 Read-only first Zero Sum looks before it touches. Write access comes later, only for a build you approved. 02 / 04 Knowledge capture How the work really runs gets wr",
+        "bodyWordCount": 751,
+        "publishedDate": "",
+        "modifiedDate": "",
+        "author": "Devin Wiggins",
+        "aiMetaTags": [],
+        "hasNoindex": false,
+        "canonical": "https://zerosumsolutions.com/process",
+        "hasOg": true,
+        "imgCount": 7,
+        "imgsWithAlt": 0,
+        "headingLevels": [
+          1,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3,
+          2,
+          3,
+          3,
+          3,
+          3,
+          3,
+          2,
+          3,
+          3,
+          3,
+          3,
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "url": "https://zerosumsolutions.com/services",
+      "pageType": "other",
+      "score": 96,
+      "maxScore": 112,
+      "aiView": {
+        "title": "Services and prices · Zero Sum",
+        "metaDescription": "Operations work led by Business OS, and website audits, fixes and redesigns. Starting prices, in full.",
+        "h1": [
+          "Services"
+        ],
+        "h1Count": 1,
+        "headings": [
+          "Operations · Business OS",
+          "Starting prices",
+          "First working workflow",
+          "Operations audit",
+          "Larger projects are scoped in milestones. Each has its own fixed quote and its own tests.",
+          "Custom dashboard",
+          "Single-purpose app",
+          "Command centre",
+          "Websites &amp; design",
+          "Starting prices",
+          "Website audit",
+          "Fix sprint",
+          "Website redesign",
+          "Keep it running",
+          "Care",
+          "Start with one workflow."
+        ],
+        "jsonLdCount": 1,
+        "schemaTypes": [
+          "ProfessionalService"
+        ],
+        "jsonLdSummary": "@type=ProfessionalService | name=Zero Sum Solutions | description=Zero Sum is a business systems studio in Los Angeles. It fixes the costliest workflow in an establis",
+        "internalLinkCount": 24,
+        "textExcerpt": "Services Operations First workflow from $5,000 Websites Audit from $1,500 Every project Fixed quote Tests agreed first Operations · Business OS Start with one workflow. Grow into an operating system. Not an AI agency that sells a build. Not a fractional COO who sells an executive seat. One founder scopes, builds, tests and stays accountable for one defined improvement at a time. Operations Starting prices First working workflow from $5,000 Short discovery One named workflow and its success test Limited integrations, testing, training and handover Starts with a $1,000 read-only feasibility check (5 hours, written go/no-go, counts toward the fee) A client can start here without an audit Operations audit from $2,500 One department Workflow map and data sample Priced recommendation The $1,000 read-only check comes first and counts toward the fee. No audit needed to start. After the first workflow Larger projects are scoped in milestones. Each has its own fixed quote and its own tests. 01 / 03 Custom dashboard One view for the owner, a manager or the team, on the data you already have. 02 / 03 Single-purpose app One job done well: intake, approvals, quoting, scheduling or a staff tool. 03 / 03 Command centre One screen that watches or opens the apps the business runs on, with views for the owner and staff. Where the two lines meet: an enquiry on your website that actually reaches follow-up. A form on your site takes the enquiry. It lands in your CRM, a reply goes out the same day, and the next step sits on someone's list. The website and the workflow behind it, fixed together. Websites & design Website holding the business back? Start with an audit: a priced report on what holds it back, in the order to fix it. Websites Starting prices Website audit from $1,500 One site, up to five representative pages and one enquiry or booking journey Design, content, mobile use, speed, basic SEO and accessibility Prioritised report and walkthrough Fix sprint from $2,500 One landing pa",
+        "bodyWordCount": 597,
+        "publishedDate": "",
+        "modifiedDate": "",
+        "author": "Devin Wiggins",
+        "aiMetaTags": [],
+        "hasNoindex": false,
+        "canonical": "https://zerosumsolutions.com/services",
+        "hasOg": true,
+        "imgCount": 7,
+        "imgsWithAlt": 0,
+        "headingLevels": [
+          1,
+          2,
+          2,
+          3,
+          3,
+          2,
+          3,
+          3,
+          3,
+          2,
+          2,
+          3,
+          3,
+          3,
+          2,
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "url": "https://zerosumsolutions.com/terms",
+      "pageType": "other",
+      "score": 96,
+      "maxScore": 112,
+      "aiView": {
+        "title": "Terms of Use · Zero Sum",
+        "metaDescription": "Terms for using zerosumsolutions.com, booking a call, and the ZS Business Connections Shopify app for Zero Sum Hub.",
+        "h1": [
+          "Terms of Use"
+        ],
+        "h1Count": 1,
+        "headings": [
+          "What these terms cover",
+          "Using this website",
+          "Prices and calls",
+          "Client projects",
+          "ZS Business Connections (Shopify app)",
+          "Our content",
+          "Warranties and liability",
+          "Governing law",
+          "Changes and contact",
+          "Start with one workflow."
+        ],
+        "jsonLdCount": 1,
+        "schemaTypes": [
+          "ProfessionalService"
+        ],
+        "jsonLdSummary": "@type=ProfessionalService | name=Zero Sum Solutions | description=Zero Sum is a business systems studio in Los Angeles. It fixes the costliest workflow in an establis",
+        "internalLinkCount": 25,
+        "textExcerpt": "Legal Terms of Use Updated 7 November 2026 From Zero Sum Solutions Questions devin@zerosumsolutions.com What these terms cover These terms apply when you use zerosumsolutions.com, book a call through our booking page, or install the ZS Business Connections Shopify app for Zero Sum Hub. Zero Sum Solutions (“Zero Sum”, “we”, “us”) is a business systems studio in Los Angeles, California. By using the site or the app you agree to these terms. How we handle personal information is set out in the Privacy Policy . Using this website You may read, link to and share pages of this site. Please do not try to break, overload or get around the security of the site or the booking page, and do not use them to send anything unlawful or harmful. Prices and calls Prices on this site are starting prices in US dollars. They are not an offer. The price for any work is the one in the written proposal you accept. The first call is free and you are under no obligation to buy anything. If you cannot make a booked call, please tell us by email so the time can go to someone else. Client projects Paid work is governed by a separate written agreement or proposal that sets out the scope, price, milestones, ownership and access. Where that agreement and these terms differ, the agreement wins. ZS Business Connections (Shopify app) ZS Business Connections connects a Shopify store to Zero Sum Hub so that the Hub can read the store's orders when someone at that business asks it to. These terms apply to the business that installs it (“you”) in addition to Shopify's own terms. Who can install it. Any Shopify merchant can install the app. If your store has no Zero Sum Hub yet, the store owner can create one from the app, using the email address of the owner's Shopify account. Only the store owner can create a Hub or sign in to it from the app; staff and collaborator accounts cannot. You must be authorised to connect the store. What it does. It asks Shopify for one permission, read_orders . It can read o",
+        "bodyWordCount": 899,
+        "publishedDate": "",
+        "modifiedDate": "",
+        "author": "Devin Wiggins",
+        "aiMetaTags": [],
+        "hasNoindex": false,
+        "canonical": "https://zerosumsolutions.com/terms",
+        "hasOg": true,
+        "imgCount": 3,
+        "imgsWithAlt": 0,
+        "headingLevels": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "url": "https://zerosumsolutions.com/privacy",
+      "pageType": "other",
+      "score": 96,
+      "maxScore": 112,
+      "aiView": {
+        "title": "Privacy Policy · Zero Sum",
+        "metaDescription": "How Zero Sum Solutions handles personal information on this website, the booking page, Zero Sum Hub and the ZS Business Connections Shopify app.",
+        "h1": [
+          "Privacy Policy"
+        ],
+        "h1Count": 1,
+        "headings": [
+          "Who we are",
+          "This website",
+          "Booking a call",
+          "ZS Business Connections (Shopify app)",
+          "How a store connects",
+          "What the app can access",
+          "What it reads, and when",
+          "Who sees the results",
+          "What we store",
+          "Composio",
+          "Disconnecting and uninstalling",
+          "Shopify privacy requests",
+          "Who processes data for us",
+          "How long we keep data",
+          "Your choices and rights",
+          "Security"
+        ],
+        "jsonLdCount": 1,
+        "schemaTypes": [
+          "ProfessionalService"
+        ],
+        "jsonLdSummary": "@type=ProfessionalService | name=Zero Sum Solutions | description=Zero Sum is a business systems studio in Los Angeles. It fixes the costliest workflow in an establis",
+        "internalLinkCount": 23,
+        "textExcerpt": "Legal Privacy Policy Updated 7 November 2026 From Zero Sum Solutions Questions devin@zerosumsolutions.com Who we are Zero Sum Solutions (“Zero Sum”, “we”, “us”) is a business systems studio in Los Angeles, California. This policy covers: this website, zerosumsolutions.com; our booking page at api.zerosumsolutions.com; Zero Sum Hub, our business software for client businesses, and its Shopify app ZS Business Connections . Questions about this policy or your data go to devin@zerosumsolutions.com . This website The website has no analytics, no advertising pixels and no tracking cookies. It does not build a profile of you. Our hosting provider processes standard request data (IP address, browser type, the page requested and the time) to deliver the site and protect it from abuse. We do not use that data to identify you. If you email us, we receive your email address and what you write, and we use it to reply. If you ask to join the People programme list, we keep your email address (and anything else you choose to send) separately from business enquiries and use it only to tell you when the programme starts. Because the site does not track you, there is nothing for a Do Not Track or Global Privacy Control signal to switch off. We treat both as a request not to sell or share your information, which we do not do in any case. Booking a call The calendar on the Book page is our own booking page, shown inside this site. When you book, we collect your name, email address, the time you choose and anything you write about what you want fixed. We use it to hold the call, send the invite and reminders, and prepare for the conversation. The booking is added to Devin's calendar. ZS Business Connections (Shopify app) ZS Business Connections lets any Shopify merchant connect their store to Zero Sum Hub, so the Hub can read the store's orders when someone at that business asks it to (for example, to look up an order or follow up with a customer). The business is the owner of its store ",
+        "bodyWordCount": 1965,
+        "publishedDate": "",
+        "modifiedDate": "",
+        "author": "Devin Wiggins",
+        "aiMetaTags": [],
+        "hasNoindex": false,
+        "canonical": "https://zerosumsolutions.com/privacy",
+        "hasOg": true,
+        "imgCount": 3,
+        "imgsWithAlt": 0,
+        "headingLevels": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    }
+  ],
+  "pageAudits": [
+    {
+      "url": "https://zerosumsolutions.com/",
+      "score": 96,
+      "maxScore": 112,
+      "summary": "Strong for AI agents. Improve a few weak signals to harden performance.",
+      "checks": [
+        {
+          "id": "title",
+          "label": "Clear page title",
+          "passed": true,
+          "points": 10,
+          "details": "Found title (46 chars)."
+        },
+        {
+          "id": "meta-description",
+          "label": "Meta description",
+          "passed": true,
+          "points": 10,
+          "details": "Found description (215 chars)."
+        },
+        {
+          "id": "canonical",
+          "label": "Canonical URL",
+          "passed": true,
+          "points": 8,
+          "details": "Canonical: https://zerosumsolutions.com"
+        },
+        {
+          "id": "h1",
+          "label": "Single H1 heading",
+          "passed": true,
+          "points": 8,
+          "details": "Found 1 h1 tag(s)."
+        },
+        {
+          "id": "schema",
+          "label": "Structured data present",
+          "passed": true,
+          "points": 8,
+          "details": "Found 1 JSON-LD block(s)."
+        },
+        {
+          "id": "schema-types",
+          "label": "Schema types identified",
+          "passed": false,
+          "points": 8,
+          "details": "No recognized @type found in JSON-LD."
+        },
+        {
+          "id": "og",
+          "label": "Open Graph basics",
+          "passed": true,
+          "points": 8,
+          "details": "og:title and og:description found."
+        },
+        {
+          "id": "internal-links",
+          "label": "Internal linking",
+          "passed": true,
+          "points": 10,
+          "details": "Found 24 internal links."
+        },
+        {
+          "id": "image-alt",
+          "label": "Image alt coverage",
+          "passed": false,
+          "points": 8,
+          "details": "0/18 images include alt text."
+        },
+        {
+          "id": "text-depth",
+          "label": "Readable content depth",
+          "passed": true,
+          "points": 12,
+          "details": "Estimated 421 words in body text."
+        },
+        {
+          "id": "indexability",
+          "label": "Indexable for discovery",
+          "passed": true,
+          "points": 10,
+          "details": "No noindex directive found."
+        },
+        {
+          "id": "ai-meta-tags",
+          "label": "AI-accessible meta tags",
+          "passed": true,
+          "points": 6,
+          "details": "No restrictive AI meta tags."
+        },
+        {
+          "id": "heading-hierarchy",
+          "label": "Content structure",
+          "passed": true,
+          "points": 6,
+          "details": "Clean heading structure (3 levels) — easy for AI agents to chunk and cite."
+        }
+      ],
+      "aiView": {
+        "title": "Zero Sum: business systems studio, Los Angeles",
+        "metaDescription": "Zero Sum is a business systems studio in Los Angeles. It fixes the costliest workflow in an established business first, inside the software the business already pays for, and improves the websites its customers see.",
+        "h1": [
+          "Fix your costliest workflow first, with the software you already pay for."
+        ],
+        "h1Count": 1,
+        "headings": [
+          "Where the hours go",
+          "Two ways in",
+          "What you can check, before and after.",
+          "Read-only first",
+          "Knowledge capture",
+          "Cited data",
+          "Human approval",
+          "Who does the work",
+          "Start with one workflow."
+        ],
+        "jsonLdCount": 1,
+        "schemaTypes": [
+          "ProfessionalService"
+        ],
+        "jsonLdSummary": "@type=ProfessionalService | name=Zero Sum Solutions | description=Zero Sum is a business systems studio in Los Angeles. It fixes the costliest workflow in an establis",
+        "internalLinkCount": 24,
+        "textExcerpt": "Fix your costliest workflow first, with the software you already pay for. Studio Business systems studio Los Angeles First workflow from $5,000 Works inside Point of sale Scheduling and booking CRM Accounting E-commerce Where the hours go An enquiry arrives on Friday afternoon. Nobody answers it until Tuesday. Bookings live in one app and invoices in another. Someone types them in twice. Zero Sum fixes one costly workflow at a time, inside the tools you already have. No rip and replace. Read-only access comes first. You and Devin agree the tests before anything is built, and you approve each milestone before it starts. Two ways in Operations first: one workflow, working, from $5,000. Or start with the website your customers see: an audit from $1,500. Operations: the enquiry that waits until Tuesday, the invoice typed in twice, the report only one person knows how to make. Fixed one at a time, toward a full business operating system. Websites: an audit that says what holds the site back, in the order to fix it. Then a fix sprint or a redesign, if you want one. Method What you can check, before and after. 01 / 04 Read-only first Zero Sum looks before it touches. Write access comes later, only for a build you approved. 02 / 04 Knowledge capture How the work really runs gets written down, so it no longer lives in one person's head. 03 / 04 Cited data Numbers in a report point to where they came from. Nothing is estimated and passed off as measured. 04 / 04 Human approval AI agents do parts of the build. Devin checks the result before you see it, and you approve what ships. Who does the work You'll talk to Devin, who does the work. AI agents do parts of the build; Devin checks the result before you see it. How we work How we work How we work How a project runs",
+        "bodyWordCount": 421,
+        "publishedDate": "",
+        "modifiedDate": "",
+        "author": "Devin Wiggins",
+        "aiMetaTags": [],
+        "hasNoindex": false,
+        "canonical": "https://zerosumsolutions.com",
+        "hasOg": true,
+        "imgCount": 18,
+        "imgsWithAlt": 0,
+        "headingLevels": [
+          1,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3,
+          2,
+          2
+        ]
+      },
+      "pageType": "home"
+    },
+    {
+      "url": "https://zerosumsolutions.com/process",
+      "score": 96,
+      "maxScore": 112,
+      "summary": "Strong for AI agents. Improve a few weak signals to harden performance.",
+      "checks": [
+        {
+          "id": "title",
+          "label": "Clear page title",
+          "passed": true,
+          "points": 10,
+          "details": "Found title (22 chars)."
+        },
+        {
+          "id": "meta-description",
+          "label": "Meta description",
+          "passed": true,
+          "points": 10,
+          "details": "Found description (102 chars)."
+        },
+        {
+          "id": "canonical",
+          "label": "Canonical URL",
+          "passed": true,
+          "points": 8,
+          "details": "Canonical: https://zerosumsolutions.com/process"
+        },
+        {
+          "id": "h1",
+          "label": "Single H1 heading",
+          "passed": true,
+          "points": 8,
+          "details": "Found 1 h1 tag(s)."
+        },
+        {
+          "id": "schema",
+          "label": "Structured data present",
+          "passed": true,
+          "points": 8,
+          "details": "Found 1 JSON-LD block(s)."
+        },
+        {
+          "id": "schema-types",
+          "label": "Schema types identified",
+          "passed": false,
+          "points": 8,
+          "details": "No recognized @type found in JSON-LD."
+        },
+        {
+          "id": "og",
+          "label": "Open Graph basics",
+          "passed": true,
+          "points": 8,
+          "details": "og:title and og:description found."
+        },
+        {
+          "id": "internal-links",
+          "label": "Internal linking",
+          "passed": true,
+          "points": 10,
+          "details": "Found 24 internal links."
+        },
+        {
+          "id": "image-alt",
+          "label": "Image alt coverage",
+          "passed": false,
+          "points": 8,
+          "details": "0/7 images include alt text."
+        },
+        {
+          "id": "text-depth",
+          "label": "Readable content depth",
+          "passed": true,
+          "points": 12,
+          "details": "Estimated 751 words in body text."
+        },
+        {
+          "id": "indexability",
+          "label": "Indexable for discovery",
+          "passed": true,
+          "points": 10,
+          "details": "No noindex directive found."
+        },
+        {
+          "id": "ai-meta-tags",
+          "label": "AI-accessible meta tags",
+          "passed": true,
+          "points": 6,
+          "details": "No restrictive AI meta tags."
+        },
+        {
+          "id": "heading-hierarchy",
+          "label": "Content structure",
+          "passed": true,
+          "points": 6,
+          "details": "Clean heading structure (3 levels) — easy for AI agents to chunk and cite."
+        }
+      ],
+      "aiView": {
+        "title": "How we work · Zero Sum",
+        "metaDescription": "Five steps from a free call to a working workflow. Read-only access first; you approve each milestone.",
+        "h1": [
+          "How we work"
+        ],
+        "h1Count": 1,
+        "headings": [
+          "Where the hours go",
+          "Scenes in an owner&#x27;s words.",
+          "An enquiry arrives on Friday afternoon. Nobody answers it until Tuesday.",
+          "Bookings live in one app and invoices in another. Someone types them in twice.",
+          "Only one person knows how the month-end report gets made.",
+          "The automation someone set up last year stopped working. Nobody is sure when.",
+          "Access checked before any promise.",
+          "Step 1 : Call",
+          "Step 2 : Feasibility check",
+          "Step 3 : Build",
+          "Step 4 : Acceptance",
+          "Step 5 : Next",
+          "The method, labelled as what it is.",
+          "Read-only first",
+          "Knowledge capture",
+          "Cited data"
+        ],
+        "jsonLdCount": 1,
+        "schemaTypes": [
+          "ProfessionalService"
+        ],
+        "jsonLdSummary": "@type=ProfessionalService | name=Zero Sum Solutions | description=Zero Sum is a business systems studio in Los Angeles. It fixes the costliest workflow in an establis",
+        "internalLinkCount": 24,
+        "textExcerpt": "How we work Steps Five Access Read-only first You approve Each milestone What ships Where the hours go Good software. The work falls in the gaps between it. Most established businesses already pay for good software. Zero Sum fixes one of these gaps at a time, inside the tools you already have. Sound familiar? Scenes in an owner's words. Scene 1 An enquiry arrives on Friday afternoon. Nobody answers it until Tuesday. Scene 2 Bookings live in one app and invoices in another. Someone types them in twice. Scene 3 Only one person knows how the month-end report gets made. Scene 4 The automation someone set up last year stopped working. Nobody is sure when. The five steps Access checked before any promise. 01 Step 1 : Call Free, 30 minutes, with Devin. You leave with a suggested first step and its price, or a plain answer that it isn't a fit. 02 Step 2 : Feasibility check $1,000 at signing. Five hours of read-only work on your own systems, with a live sample. You get a written go or no-go and a fixed quote. If your software blocks access, the work stops here. 03 Step 3 : Build Before building, you and Devin agree the tests the workflow must pass. Half the fee is due now; the $1,000 counts toward it. 04 Step 4 : Acceptance The other half is due when the tests pass. If they still fail after 10 business days of fixes, that milestone's fee is refunded. Then 30 days of defect correction. 05 Step 5 : Next Approve the next milestone on its own, keep it running with monthly support, or stop. Read-only access comes first. You approve each milestone before it starts. Business OS is Zero Sum's own operating system, built with the same method. Zero Sum is its first tenant. Internal work, not a client result. Client work appears here only with the client's written consent. Method The method, labelled as what it is. 01 / 04 Read-only first Zero Sum looks before it touches. Write access comes later, only for a build you approved. 02 / 04 Knowledge capture How the work really runs gets wr",
+        "bodyWordCount": 751,
+        "publishedDate": "",
+        "modifiedDate": "",
+        "author": "Devin Wiggins",
+        "aiMetaTags": [],
+        "hasNoindex": false,
+        "canonical": "https://zerosumsolutions.com/process",
+        "hasOg": true,
+        "imgCount": 7,
+        "imgsWithAlt": 0,
+        "headingLevels": [
+          1,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3,
+          2,
+          3,
+          3,
+          3,
+          3,
+          3,
+          2,
+          3,
+          3,
+          3,
+          3,
+          2,
+          2
+        ]
+      },
+      "pageType": "other"
+    },
+    {
+      "url": "https://zerosumsolutions.com/services",
+      "score": 96,
+      "maxScore": 112,
+      "summary": "Strong for AI agents. Improve a few weak signals to harden performance.",
+      "checks": [
+        {
+          "id": "title",
+          "label": "Clear page title",
+          "passed": true,
+          "points": 10,
+          "details": "Found title (30 chars)."
+        },
+        {
+          "id": "meta-description",
+          "label": "Meta description",
+          "passed": true,
+          "points": 10,
+          "details": "Found description (102 chars)."
+        },
+        {
+          "id": "canonical",
+          "label": "Canonical URL",
+          "passed": true,
+          "points": 8,
+          "details": "Canonical: https://zerosumsolutions.com/services"
+        },
+        {
+          "id": "h1",
+          "label": "Single H1 heading",
+          "passed": true,
+          "points": 8,
+          "details": "Found 1 h1 tag(s)."
+        },
+        {
+          "id": "schema",
+          "label": "Structured data present",
+          "passed": true,
+          "points": 8,
+          "details": "Found 1 JSON-LD block(s)."
+        },
+        {
+          "id": "schema-types",
+          "label": "Schema types identified",
+          "passed": false,
+          "points": 8,
+          "details": "No recognized @type found in JSON-LD."
+        },
+        {
+          "id": "og",
+          "label": "Open Graph basics",
+          "passed": true,
+          "points": 8,
+          "details": "og:title and og:description found."
+        },
+        {
+          "id": "internal-links",
+          "label": "Internal linking",
+          "passed": true,
+          "points": 10,
+          "details": "Found 24 internal links."
+        },
+        {
+          "id": "image-alt",
+          "label": "Image alt coverage",
+          "passed": false,
+          "points": 8,
+          "details": "0/7 images include alt text."
+        },
+        {
+          "id": "text-depth",
+          "label": "Readable content depth",
+          "passed": true,
+          "points": 12,
+          "details": "Estimated 597 words in body text."
+        },
+        {
+          "id": "indexability",
+          "label": "Indexable for discovery",
+          "passed": true,
+          "points": 10,
+          "details": "No noindex directive found."
+        },
+        {
+          "id": "ai-meta-tags",
+          "label": "AI-accessible meta tags",
+          "passed": true,
+          "points": 6,
+          "details": "No restrictive AI meta tags."
+        },
+        {
+          "id": "heading-hierarchy",
+          "label": "Content structure",
+          "passed": true,
+          "points": 6,
+          "details": "Clean heading structure (3 levels) — easy for AI agents to chunk and cite."
+        }
+      ],
+      "aiView": {
+        "title": "Services and prices · Zero Sum",
+        "metaDescription": "Operations work led by Business OS, and website audits, fixes and redesigns. Starting prices, in full.",
+        "h1": [
+          "Services"
+        ],
+        "h1Count": 1,
+        "headings": [
+          "Operations · Business OS",
+          "Starting prices",
+          "First working workflow",
+          "Operations audit",
+          "Larger projects are scoped in milestones. Each has its own fixed quote and its own tests.",
+          "Custom dashboard",
+          "Single-purpose app",
+          "Command centre",
+          "Websites &amp; design",
+          "Starting prices",
+          "Website audit",
+          "Fix sprint",
+          "Website redesign",
+          "Keep it running",
+          "Care",
+          "Start with one workflow."
+        ],
+        "jsonLdCount": 1,
+        "schemaTypes": [
+          "ProfessionalService"
+        ],
+        "jsonLdSummary": "@type=ProfessionalService | name=Zero Sum Solutions | description=Zero Sum is a business systems studio in Los Angeles. It fixes the costliest workflow in an establis",
+        "internalLinkCount": 24,
+        "textExcerpt": "Services Operations First workflow from $5,000 Websites Audit from $1,500 Every project Fixed quote Tests agreed first Operations · Business OS Start with one workflow. Grow into an operating system. Not an AI agency that sells a build. Not a fractional COO who sells an executive seat. One founder scopes, builds, tests and stays accountable for one defined improvement at a time. Operations Starting prices First working workflow from $5,000 Short discovery One named workflow and its success test Limited integrations, testing, training and handover Starts with a $1,000 read-only feasibility check (5 hours, written go/no-go, counts toward the fee) A client can start here without an audit Operations audit from $2,500 One department Workflow map and data sample Priced recommendation The $1,000 read-only check comes first and counts toward the fee. No audit needed to start. After the first workflow Larger projects are scoped in milestones. Each has its own fixed quote and its own tests. 01 / 03 Custom dashboard One view for the owner, a manager or the team, on the data you already have. 02 / 03 Single-purpose app One job done well: intake, approvals, quoting, scheduling or a staff tool. 03 / 03 Command centre One screen that watches or opens the apps the business runs on, with views for the owner and staff. Where the two lines meet: an enquiry on your website that actually reaches follow-up. A form on your site takes the enquiry. It lands in your CRM, a reply goes out the same day, and the next step sits on someone's list. The website and the workflow behind it, fixed together. Websites & design Website holding the business back? Start with an audit: a priced report on what holds it back, in the order to fix it. Websites Starting prices Website audit from $1,500 One site, up to five representative pages and one enquiry or booking journey Design, content, mobile use, speed, basic SEO and accessibility Prioritised report and walkthrough Fix sprint from $2,500 One landing pa",
+        "bodyWordCount": 597,
+        "publishedDate": "",
+        "modifiedDate": "",
+        "author": "Devin Wiggins",
+        "aiMetaTags": [],
+        "hasNoindex": false,
+        "canonical": "https://zerosumsolutions.com/services",
+        "hasOg": true,
+        "imgCount": 7,
+        "imgsWithAlt": 0,
+        "headingLevels": [
+          1,
+          2,
+          2,
+          3,
+          3,
+          2,
+          3,
+          3,
+          3,
+          2,
+          2,
+          3,
+          3,
+          3,
+          2,
+          3,
+          2
+        ]
+      },
+      "pageType": "other"
+    },
+    {
+      "url": "https://zerosumsolutions.com/about",
+      "score": 96,
+      "maxScore": 112,
+      "summary": "Strong for AI agents. Improve a few weak signals to harden performance.",
+      "checks": [
+        {
+          "id": "title",
+          "label": "Clear page title",
+          "passed": true,
+          "points": 10,
+          "details": "Found title (16 chars)."
+        },
+        {
+          "id": "meta-description",
+          "label": "Meta description",
+          "passed": true,
+          "points": 10,
+          "details": "Found description (94 chars)."
+        },
+        {
+          "id": "canonical",
+          "label": "Canonical URL",
+          "passed": true,
+          "points": 8,
+          "details": "Canonical: https://zerosumsolutions.com/about"
+        },
+        {
+          "id": "h1",
+          "label": "Single H1 heading",
+          "passed": true,
+          "points": 8,
+          "details": "Found 1 h1 tag(s)."
+        },
+        {
+          "id": "schema",
+          "label": "Structured data present",
+          "passed": true,
+          "points": 8,
+          "details": "Found 1 JSON-LD block(s)."
+        },
+        {
+          "id": "schema-types",
+          "label": "Schema types identified",
+          "passed": false,
+          "points": 8,
+          "details": "No recognized @type found in JSON-LD."
+        },
+        {
+          "id": "og",
+          "label": "Open Graph basics",
+          "passed": true,
+          "points": 8,
+          "details": "og:title and og:description found."
+        },
+        {
+          "id": "internal-links",
+          "label": "Internal linking",
+          "passed": true,
+          "points": 10,
+          "details": "Found 24 internal links."
+        },
+        {
+          "id": "image-alt",
+          "label": "Image alt coverage",
+          "passed": false,
+          "points": 8,
+          "details": "0/7 images include alt text."
+        },
+        {
+          "id": "text-depth",
+          "label": "Readable content depth",
+          "passed": true,
+          "points": 12,
+          "details": "Estimated 306 words in body text."
+        },
+        {
+          "id": "indexability",
+          "label": "Indexable for discovery",
+          "passed": true,
+          "points": 10,
+          "details": "No noindex directive found."
+        },
+        {
+          "id": "ai-meta-tags",
+          "label": "AI-accessible meta tags",
+          "passed": true,
+          "points": 6,
+          "details": "No restrictive AI meta tags."
+        },
+        {
+          "id": "heading-hierarchy",
+          "label": "Content structure",
+          "passed": true,
+          "points": 6,
+          "details": "Clean heading structure (3 levels) — easy for AI agents to chunk and cite."
+        }
+      ],
+      "aiView": {
+        "title": "About · Zero Sum",
+        "metaDescription": "Zero Sum is a business systems studio in Los Angeles, run by Devin Wiggins, who does the work.",
+        "h1": [
+          "About"
+        ],
+        "h1Count": 1,
+        "headings": [
+          "Who does the work",
+          "People",
+          "Two open doors.",
+          "The People programme",
+          "Building something related?",
+          "Start with one workflow."
+        ],
+        "jsonLdCount": 1,
+        "schemaTypes": [
+          "ProfessionalService"
+        ],
+        "jsonLdSummary": "@type=ProfessionalService | name=Zero Sum Solutions | description=Zero Sum is a business systems studio in Los Angeles. It fixes the costliest workflow in an establis",
+        "internalLinkCount": 24,
+        "textExcerpt": "About Founder Devin Wiggins Based Los Angeles Works In person across Southern California Remote everywhere else Who does the work Zero Sum is Devin Wiggins. One person accountable, from the first call to the handover. Devin scopes, builds and tests each project. AI agents do parts of the build; Devin checks the result before you see it. Why the name: in a zero-sum game, one side wins only when the other loses. AI is starting to work that way for owner-led businesses. Zero Sum is here to change the score. People AI will change some jobs in the businesses Zero Sum works with. Zero Sum plans a programme to help people who are let go turn their strengths into a service they can sell. Get in touch Two open doors. Not operating yet The People programme It is not operating yet. Join the list and you'll hear when it starts. Nothing is promised beyond that email. You can ask to be removed at any time. Join the list by email Partners and investors Building something related? Or want to talk about the stage Zero Sum is at? Write to Devin directly. Email devin@zerosumsolutions.com Book a free call Book a free call Book a free call Talk to Devin",
+        "bodyWordCount": 306,
+        "publishedDate": "",
+        "modifiedDate": "",
+        "author": "Devin Wiggins",
+        "aiMetaTags": [],
+        "hasNoindex": false,
+        "canonical": "https://zerosumsolutions.com/about",
+        "hasOg": true,
+        "imgCount": 7,
+        "imgsWithAlt": 0,
+        "headingLevels": [
+          1,
+          2,
+          2,
+          2,
+          3,
+          3,
+          2
+        ]
+      },
+      "pageType": "about"
+    },
+    {
+      "url": "https://zerosumsolutions.com/contact",
+      "score": 84,
+      "maxScore": 112,
+      "summary": "Decent base, but key machine-readable signals are missing.",
+      "checks": [
+        {
+          "id": "title",
+          "label": "Clear page title",
+          "passed": true,
+          "points": 10,
+          "details": "Found title (18 chars)."
+        },
+        {
+          "id": "meta-description",
+          "label": "Meta description",
+          "passed": true,
+          "points": 10,
+          "details": "Found description (64 chars)."
+        },
+        {
+          "id": "canonical",
+          "label": "Canonical URL",
+          "passed": true,
+          "points": 8,
+          "details": "Canonical: https://zerosumsolutions.com/contact"
+        },
+        {
+          "id": "h1",
+          "label": "Single H1 heading",
+          "passed": true,
+          "points": 8,
+          "details": "Found 1 h1 tag(s)."
+        },
+        {
+          "id": "schema",
+          "label": "Structured data present",
+          "passed": true,
+          "points": 8,
+          "details": "Found 1 JSON-LD block(s)."
+        },
+        {
+          "id": "schema-types",
+          "label": "Schema types identified",
+          "passed": false,
+          "points": 8,
+          "details": "No recognized @type found in JSON-LD."
+        },
+        {
+          "id": "og",
+          "label": "Open Graph basics",
+          "passed": true,
+          "points": 8,
+          "details": "og:title and og:description found."
+        },
+        {
+          "id": "internal-links",
+          "label": "Internal linking",
+          "passed": true,
+          "points": 10,
+          "details": "Found 24 internal links."
+        },
+        {
+          "id": "image-alt",
+          "label": "Image alt coverage",
+          "passed": false,
+          "points": 8,
+          "details": "0/3 images include alt text."
+        },
+        {
+          "id": "text-depth",
+          "label": "Readable content depth",
+          "passed": false,
+          "points": 12,
+          "details": "Estimated 167 words in body text."
+        },
+        {
+          "id": "indexability",
+          "label": "Indexable for discovery",
+          "passed": true,
+          "points": 10,
+          "details": "No noindex directive found."
+        },
+        {
+          "id": "ai-meta-tags",
+          "label": "AI-accessible meta tags",
+          "passed": true,
+          "points": 6,
+          "details": "No restrictive AI meta tags."
+        },
+        {
+          "id": "heading-hierarchy",
+          "label": "Content structure",
+          "passed": true,
+          "points": 6,
+          "details": "Clean heading structure (3 levels) — easy for AI agents to chunk and cite."
+        }
+      ],
+      "aiView": {
+        "title": "Contact · Zero Sum",
+        "metaDescription": "Email devin@zerosumsolutions.com, or book a free 30-minute call.",
+        "h1": [
+          "Contact"
+        ],
+        "h1Count": 1,
+        "headings": [
+          "Write, or book a time.",
+          "Email →",
+          "Talk first →",
+          "Where",
+          "Partners and investors →",
+          "Start with one workflow."
+        ],
+        "jsonLdCount": 1,
+        "schemaTypes": [
+          "ProfessionalService"
+        ],
+        "jsonLdSummary": "@type=ProfessionalService | name=Zero Sum Solutions | description=Zero Sum is a business systems studio in Los Angeles. It fixes the costliest workflow in an establis",
+        "internalLinkCount": 24,
+        "textExcerpt": "Zero Sum Solutions Contact Email devin@zerosumsolutions.com Based Los Angeles Hours Pacific time Ways in Write, or book a time. Email → devin@zerosumsolutions.com Devin replies himself. Talk first → Book a free call 30 minutes with Devin. No purchase required. Where Los Angeles In person across Southern California; remote everywhere else. Partners and investors → devin@zerosumsolutions.com Building something related, or want to talk about the stage Zero Sum is at?",
+        "bodyWordCount": 167,
+        "publishedDate": "",
+        "modifiedDate": "",
+        "author": "Devin Wiggins",
+        "aiMetaTags": [],
+        "hasNoindex": false,
+        "canonical": "https://zerosumsolutions.com/contact",
+        "hasOg": true,
+        "imgCount": 3,
+        "imgsWithAlt": 0,
+        "headingLevels": [
+          1,
+          2,
+          3,
+          3,
+          3,
+          3,
+          2
+        ]
+      },
+      "pageType": "contact"
+    },
+    {
+      "url": "https://zerosumsolutions.com/book",
+      "score": 84,
+      "maxScore": 112,
+      "summary": "Decent base, but key machine-readable signals are missing.",
+      "checks": [
+        {
+          "id": "title",
+          "label": "Clear page title",
+          "passed": true,
+          "points": 10,
+          "details": "Found title (27 chars)."
+        },
+        {
+          "id": "meta-description",
+          "label": "Meta description",
+          "passed": true,
+          "points": 10,
+          "details": "Found description (60 chars)."
+        },
+        {
+          "id": "canonical",
+          "label": "Canonical URL",
+          "passed": true,
+          "points": 8,
+          "details": "Canonical: https://zerosumsolutions.com/book"
+        },
+        {
+          "id": "h1",
+          "label": "Single H1 heading",
+          "passed": true,
+          "points": 8,
+          "details": "Found 1 h1 tag(s)."
+        },
+        {
+          "id": "schema",
+          "label": "Structured data present",
+          "passed": true,
+          "points": 8,
+          "details": "Found 1 JSON-LD block(s)."
+        },
+        {
+          "id": "schema-types",
+          "label": "Schema types identified",
+          "passed": false,
+          "points": 8,
+          "details": "No recognized @type found in JSON-LD."
+        },
+        {
+          "id": "og",
+          "label": "Open Graph basics",
+          "passed": true,
+          "points": 8,
+          "details": "og:title and og:description found."
+        },
+        {
+          "id": "internal-links",
+          "label": "Internal linking",
+          "passed": true,
+          "points": 10,
+          "details": "Found 23 internal links."
+        },
+        {
+          "id": "image-alt",
+          "label": "Image alt coverage",
+          "passed": false,
+          "points": 8,
+          "details": "0/3 images include alt text."
+        },
+        {
+          "id": "text-depth",
+          "label": "Readable content depth",
+          "passed": false,
+          "points": 12,
+          "details": "Estimated 161 words in body text."
+        },
+        {
+          "id": "indexability",
+          "label": "Indexable for discovery",
+          "passed": true,
+          "points": 10,
+          "details": "No noindex directive found."
+        },
+        {
+          "id": "ai-meta-tags",
+          "label": "AI-accessible meta tags",
+          "passed": true,
+          "points": 6,
+          "details": "No restrictive AI meta tags."
+        },
+        {
+          "id": "heading-hierarchy",
+          "label": "Content structure",
+          "passed": true,
+          "points": 6,
+          "details": "Clean heading structure (2 levels) — easy for AI agents to chunk and cite."
+        }
+      ],
+      "aiView": {
+        "title": "Book a free call · Zero Sum",
+        "metaDescription": "Book a free 30-minute call with Devin. No purchase required.",
+        "h1": [
+          "Book a free 30-minute call"
+        ],
+        "h1Count": 1,
+        "headings": [
+          "Start with one workflow."
+        ],
+        "jsonLdCount": 1,
+        "schemaTypes": [
+          "ProfessionalService"
+        ],
+        "jsonLdSummary": "@type=ProfessionalService | name=Zero Sum Solutions | description=Zero Sum is a business systems studio in Los Angeles. It fixes the costliest workflow in an establis",
+        "internalLinkCount": 23,
+        "textExcerpt": "Book Book a free 30-minute call With Devin Wiggins Length 30 minutes, free You leave with A suggested first step and its price Or a plain answer that it isn't a fit Free 30-minute conversation. No purchase required. First working workflow from $5,000. Website audits from $1,500. Calendar not loading? Open the booking page in a new tab . Or email devin@zerosumsolutions.com .",
+        "bodyWordCount": 161,
+        "publishedDate": "",
+        "modifiedDate": "",
+        "author": "Devin Wiggins",
+        "aiMetaTags": [],
+        "hasNoindex": false,
+        "canonical": "https://zerosumsolutions.com/book",
+        "hasOg": true,
+        "imgCount": 3,
+        "imgsWithAlt": 0,
+        "headingLevels": [
+          1,
+          2
+        ]
+      },
+      "pageType": "other"
+    },
+    {
+      "url": "https://zerosumsolutions.com/terms",
+      "score": 96,
+      "maxScore": 112,
+      "summary": "Strong for AI agents. Improve a few weak signals to harden performance.",
+      "checks": [
+        {
+          "id": "title",
+          "label": "Clear page title",
+          "passed": true,
+          "points": 10,
+          "details": "Found title (23 chars)."
+        },
+        {
+          "id": "meta-description",
+          "label": "Meta description",
+          "passed": true,
+          "points": 10,
+          "details": "Found description (115 chars)."
+        },
+        {
+          "id": "canonical",
+          "label": "Canonical URL",
+          "passed": true,
+          "points": 8,
+          "details": "Canonical: https://zerosumsolutions.com/terms"
+        },
+        {
+          "id": "h1",
+          "label": "Single H1 heading",
+          "passed": true,
+          "points": 8,
+          "details": "Found 1 h1 tag(s)."
+        },
+        {
+          "id": "schema",
+          "label": "Structured data present",
+          "passed": true,
+          "points": 8,
+          "details": "Found 1 JSON-LD block(s)."
+        },
+        {
+          "id": "schema-types",
+          "label": "Schema types identified",
+          "passed": false,
+          "points": 8,
+          "details": "No recognized @type found in JSON-LD."
+        },
+        {
+          "id": "og",
+          "label": "Open Graph basics",
+          "passed": true,
+          "points": 8,
+          "details": "og:title and og:description found."
+        },
+        {
+          "id": "internal-links",
+          "label": "Internal linking",
+          "passed": true,
+          "points": 10,
+          "details": "Found 25 internal links."
+        },
+        {
+          "id": "image-alt",
+          "label": "Image alt coverage",
+          "passed": false,
+          "points": 8,
+          "details": "0/3 images include alt text."
+        },
+        {
+          "id": "text-depth",
+          "label": "Readable content depth",
+          "passed": true,
+          "points": 12,
+          "details": "Estimated 899 words in body text."
+        },
+        {
+          "id": "indexability",
+          "label": "Indexable for discovery",
+          "passed": true,
+          "points": 10,
+          "details": "No noindex directive found."
+        },
+        {
+          "id": "ai-meta-tags",
+          "label": "AI-accessible meta tags",
+          "passed": true,
+          "points": 6,
+          "details": "No restrictive AI meta tags."
+        },
+        {
+          "id": "heading-hierarchy",
+          "label": "Content structure",
+          "passed": true,
+          "points": 6,
+          "details": "Clean heading structure (2 levels) — easy for AI agents to chunk and cite."
+        }
+      ],
+      "aiView": {
+        "title": "Terms of Use · Zero Sum",
+        "metaDescription": "Terms for using zerosumsolutions.com, booking a call, and the ZS Business Connections Shopify app for Zero Sum Hub.",
+        "h1": [
+          "Terms of Use"
+        ],
+        "h1Count": 1,
+        "headings": [
+          "What these terms cover",
+          "Using this website",
+          "Prices and calls",
+          "Client projects",
+          "ZS Business Connections (Shopify app)",
+          "Our content",
+          "Warranties and liability",
+          "Governing law",
+          "Changes and contact",
+          "Start with one workflow."
+        ],
+        "jsonLdCount": 1,
+        "schemaTypes": [
+          "ProfessionalService"
+        ],
+        "jsonLdSummary": "@type=ProfessionalService | name=Zero Sum Solutions | description=Zero Sum is a business systems studio in Los Angeles. It fixes the costliest workflow in an establis",
+        "internalLinkCount": 25,
+        "textExcerpt": "Legal Terms of Use Updated 7 November 2026 From Zero Sum Solutions Questions devin@zerosumsolutions.com What these terms cover These terms apply when you use zerosumsolutions.com, book a call through our booking page, or install the ZS Business Connections Shopify app for Zero Sum Hub. Zero Sum Solutions (“Zero Sum”, “we”, “us”) is a business systems studio in Los Angeles, California. By using the site or the app you agree to these terms. How we handle personal information is set out in the Privacy Policy . Using this website You may read, link to and share pages of this site. Please do not try to break, overload or get around the security of the site or the booking page, and do not use them to send anything unlawful or harmful. Prices and calls Prices on this site are starting prices in US dollars. They are not an offer. The price for any work is the one in the written proposal you accept. The first call is free and you are under no obligation to buy anything. If you cannot make a booked call, please tell us by email so the time can go to someone else. Client projects Paid work is governed by a separate written agreement or proposal that sets out the scope, price, milestones, ownership and access. Where that agreement and these terms differ, the agreement wins. ZS Business Connections (Shopify app) ZS Business Connections connects a Shopify store to Zero Sum Hub so that the Hub can read the store's orders when someone at that business asks it to. These terms apply to the business that installs it (“you”) in addition to Shopify's own terms. Who can install it. Any Shopify merchant can install the app. If your store has no Zero Sum Hub yet, the store owner can create one from the app, using the email address of the owner's Shopify account. Only the store owner can create a Hub or sign in to it from the app; staff and collaborator accounts cannot. You must be authorised to connect the store. What it does. It asks Shopify for one permission, read_orders . It can read o",
+        "bodyWordCount": 899,
+        "publishedDate": "",
+        "modifiedDate": "",
+        "author": "Devin Wiggins",
+        "aiMetaTags": [],
+        "hasNoindex": false,
+        "canonical": "https://zerosumsolutions.com/terms",
+        "hasOg": true,
+        "imgCount": 3,
+        "imgsWithAlt": 0,
+        "headingLevels": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "pageType": "other"
+    },
+    {
+      "url": "https://zerosumsolutions.com/privacy",
+      "score": 96,
+      "maxScore": 112,
+      "summary": "Strong for AI agents. Improve a few weak signals to harden performance.",
+      "checks": [
+        {
+          "id": "title",
+          "label": "Clear page title",
+          "passed": true,
+          "points": 10,
+          "details": "Found title (25 chars)."
+        },
+        {
+          "id": "meta-description",
+          "label": "Meta description",
+          "passed": true,
+          "points": 10,
+          "details": "Found description (144 chars)."
+        },
+        {
+          "id": "canonical",
+          "label": "Canonical URL",
+          "passed": true,
+          "points": 8,
+          "details": "Canonical: https://zerosumsolutions.com/privacy"
+        },
+        {
+          "id": "h1",
+          "label": "Single H1 heading",
+          "passed": true,
+          "points": 8,
+          "details": "Found 1 h1 tag(s)."
+        },
+        {
+          "id": "schema",
+          "label": "Structured data present",
+          "passed": true,
+          "points": 8,
+          "details": "Found 1 JSON-LD block(s)."
+        },
+        {
+          "id": "schema-types",
+          "label": "Schema types identified",
+          "passed": false,
+          "points": 8,
+          "details": "No recognized @type found in JSON-LD."
+        },
+        {
+          "id": "og",
+          "label": "Open Graph basics",
+          "passed": true,
+          "points": 8,
+          "details": "og:title and og:description found."
+        },
+        {
+          "id": "internal-links",
+          "label": "Internal linking",
+          "passed": true,
+          "points": 10,
+          "details": "Found 23 internal links."
+        },
+        {
+          "id": "image-alt",
+          "label": "Image alt coverage",
+          "passed": false,
+          "points": 8,
+          "details": "0/3 images include alt text."
+        },
+        {
+          "id": "text-depth",
+          "label": "Readable content depth",
+          "passed": true,
+          "points": 12,
+          "details": "Estimated 1965 words in body text."
+        },
+        {
+          "id": "indexability",
+          "label": "Indexable for discovery",
+          "passed": true,
+          "points": 10,
+          "details": "No noindex directive found."
+        },
+        {
+          "id": "ai-meta-tags",
+          "label": "AI-accessible meta tags",
+          "passed": true,
+          "points": 6,
+          "details": "No restrictive AI meta tags."
+        },
+        {
+          "id": "heading-hierarchy",
+          "label": "Content structure",
+          "passed": true,
+          "points": 6,
+          "details": "Clean heading structure (3 levels) — easy for AI agents to chunk and cite."
+        }
+      ],
+      "aiView": {
+        "title": "Privacy Policy · Zero Sum",
+        "metaDescription": "How Zero Sum Solutions handles personal information on this website, the booking page, Zero Sum Hub and the ZS Business Connections Shopify app.",
+        "h1": [
+          "Privacy Policy"
+        ],
+        "h1Count": 1,
+        "headings": [
+          "Who we are",
+          "This website",
+          "Booking a call",
+          "ZS Business Connections (Shopify app)",
+          "How a store connects",
+          "What the app can access",
+          "What it reads, and when",
+          "Who sees the results",
+          "What we store",
+          "Composio",
+          "Disconnecting and uninstalling",
+          "Shopify privacy requests",
+          "Who processes data for us",
+          "How long we keep data",
+          "Your choices and rights",
+          "Security"
+        ],
+        "jsonLdCount": 1,
+        "schemaTypes": [
+          "ProfessionalService"
+        ],
+        "jsonLdSummary": "@type=ProfessionalService | name=Zero Sum Solutions | description=Zero Sum is a business systems studio in Los Angeles. It fixes the costliest workflow in an establis",
+        "internalLinkCount": 23,
+        "textExcerpt": "Legal Privacy Policy Updated 7 November 2026 From Zero Sum Solutions Questions devin@zerosumsolutions.com Who we are Zero Sum Solutions (“Zero Sum”, “we”, “us”) is a business systems studio in Los Angeles, California. This policy covers: this website, zerosumsolutions.com; our booking page at api.zerosumsolutions.com; Zero Sum Hub, our business software for client businesses, and its Shopify app ZS Business Connections . Questions about this policy or your data go to devin@zerosumsolutions.com . This website The website has no analytics, no advertising pixels and no tracking cookies. It does not build a profile of you. Our hosting provider processes standard request data (IP address, browser type, the page requested and the time) to deliver the site and protect it from abuse. We do not use that data to identify you. If you email us, we receive your email address and what you write, and we use it to reply. If you ask to join the People programme list, we keep your email address (and anything else you choose to send) separately from business enquiries and use it only to tell you when the programme starts. Because the site does not track you, there is nothing for a Do Not Track or Global Privacy Control signal to switch off. We treat both as a request not to sell or share your information, which we do not do in any case. Booking a call The calendar on the Book page is our own booking page, shown inside this site. When you book, we collect your name, email address, the time you choose and anything you write about what you want fixed. We use it to hold the call, send the invite and reminders, and prepare for the conversation. The booking is added to Devin's calendar. ZS Business Connections (Shopify app) ZS Business Connections lets any Shopify merchant connect their store to Zero Sum Hub, so the Hub can read the store's orders when someone at that business asks it to (for example, to look up an order or follow up with a customer). The business is the owner of its store ",
+        "bodyWordCount": 1965,
+        "publishedDate": "",
+        "modifiedDate": "",
+        "author": "Devin Wiggins",
+        "aiMetaTags": [],
+        "hasNoindex": false,
+        "canonical": "https://zerosumsolutions.com/privacy",
+        "hasOg": true,
+        "imgCount": 3,
+        "imgsWithAlt": 0,
+        "headingLevels": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "pageType": "other"
+    },
+    {
+      "url": "https://zerosumsolutions.com/accessibility",
+      "score": 96,
+      "maxScore": 112,
+      "summary": "Strong for AI agents. Improve a few weak signals to harden performance.",
+      "checks": [
+        {
+          "id": "title",
+          "label": "Clear page title",
+          "passed": true,
+          "points": 10,
+          "details": "Found title (24 chars)."
+        },
+        {
+          "id": "meta-description",
+          "label": "Meta description",
+          "passed": true,
+          "points": 10,
+          "details": "Found description (135 chars)."
+        },
+        {
+          "id": "canonical",
+          "label": "Canonical URL",
+          "passed": true,
+          "points": 8,
+          "details": "Canonical: https://zerosumsolutions.com/accessibility"
+        },
+        {
+          "id": "h1",
+          "label": "Single H1 heading",
+          "passed": true,
+          "points": 8,
+          "details": "Found 1 h1 tag(s)."
+        },
+        {
+          "id": "schema",
+          "label": "Structured data present",
+          "passed": true,
+          "points": 8,
+          "details": "Found 1 JSON-LD block(s)."
+        },
+        {
+          "id": "schema-types",
+          "label": "Schema types identified",
+          "passed": false,
+          "points": 8,
+          "details": "No recognized @type found in JSON-LD."
+        },
+        {
+          "id": "og",
+          "label": "Open Graph basics",
+          "passed": true,
+          "points": 8,
+          "details": "og:title and og:description found."
+        },
+        {
+          "id": "internal-links",
+          "label": "Internal linking",
+          "passed": true,
+          "points": 10,
+          "details": "Found 23 internal links."
+        },
+        {
+          "id": "image-alt",
+          "label": "Image alt coverage",
+          "passed": false,
+          "points": 8,
+          "details": "0/3 images include alt text."
+        },
+        {
+          "id": "text-depth",
+          "label": "Readable content depth",
+          "passed": true,
+          "points": 12,
+          "details": "Estimated 361 words in body text."
+        },
+        {
+          "id": "indexability",
+          "label": "Indexable for discovery",
+          "passed": true,
+          "points": 10,
+          "details": "No noindex directive found."
+        },
+        {
+          "id": "ai-meta-tags",
+          "label": "AI-accessible meta tags",
+          "passed": true,
+          "points": 6,
+          "details": "No restrictive AI meta tags."
+        },
+        {
+          "id": "heading-hierarchy",
+          "label": "Content structure",
+          "passed": true,
+          "points": 6,
+          "details": "Clean heading structure (2 levels) — easy for AI agents to chunk and cite."
+        }
+      ],
+      "aiView": {
+        "title": "Accessibility · Zero Sum",
+        "metaDescription": "Zero Sum's accessibility statement for zerosumsolutions.com: the WCAG 2.2 AA target, what we checked, known limits and how to reach us.",
+        "h1": [
+          "Accessibility"
+        ],
+        "h1Count": 1,
+        "headings": [
+          "Our target",
+          "How the site is built",
+          "Motion",
+          "Known limits",
+          "Tell us",
+          "Start with one workflow."
+        ],
+        "jsonLdCount": 1,
+        "schemaTypes": [
+          "ProfessionalService"
+        ],
+        "jsonLdSummary": "@type=ProfessionalService | name=Zero Sum Solutions | description=Zero Sum is a business systems studio in Los Angeles. It fixes the costliest workflow in an establis",
+        "internalLinkCount": 23,
+        "textExcerpt": "Legal Accessibility Updated 7 November 2026 From Zero Sum Solutions Questions devin@zerosumsolutions.com Our target We aim for this website to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA. We check it with automated tools, by keyboard and at phone width before each release. How the site is built Every page can be used with a keyboard alone, with a visible focus ring and a “Skip to content” link first. Text and controls meet AA contrast in both the dark and the light theme. Pages use real headings, lists and landmarks, and images that carry meaning have text alternatives. Questions on the How we work page use native disclosure controls. Layouts reflow down to 320 pixels wide without sideways scrolling. Motion The site uses scroll and page-transition motion, a moving light field and an animated wordmark. If your device asks for reduced motion, the site turns these off: content appears at once, the light field stops, and the wordmark shows finished. Known limits The calendar on the Book page is our booking page, shown in a frame. If it does not work well for you, open it in its own tab from the link under it, or email us and we will book the call for you. The decorative light field is drawn with WebGL and is hidden from screen readers. Tell us If something on this site is hard to use, email devin@zerosumsolutions.com with the page and what went wrong. Devin reads every message and will reply.",
+        "bodyWordCount": 361,
+        "publishedDate": "",
+        "modifiedDate": "",
+        "author": "Devin Wiggins",
+        "aiMetaTags": [],
+        "hasNoindex": false,
+        "canonical": "https://zerosumsolutions.com/accessibility",
+        "hasOg": true,
+        "imgCount": 3,
+        "imgsWithAlt": 0,
+        "headingLevels": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "pageType": "other"
+    },
+    {
+      "url": "https://zerosumsolutions.com/for/studios",
+      "score": 96,
+      "maxScore": 112,
+      "summary": "Strong for AI agents. Improve a few weak signals to harden performance.",
+      "checks": [
+        {
+          "id": "title",
+          "label": "Clear page title",
+          "passed": true,
+          "points": 10,
+          "details": "Found title (94 chars)."
+        },
+        {
+          "id": "meta-description",
+          "label": "Meta description",
+          "passed": true,
+          "points": 10,
+          "details": "Found description (167 chars)."
+        },
+        {
+          "id": "canonical",
+          "label": "Canonical URL",
+          "passed": true,
+          "points": 8,
+          "details": "Canonical: https://zerosumsolutions.com/for/studios"
+        },
+        {
+          "id": "h1",
+          "label": "Single H1 heading",
+          "passed": true,
+          "points": 8,
+          "details": "Found 1 h1 tag(s)."
+        },
+        {
+          "id": "schema",
+          "label": "Structured data present",
+          "passed": true,
+          "points": 8,
+          "details": "Found 2 JSON-LD block(s)."
+        },
+        {
+          "id": "schema-types",
+          "label": "Schema types identified",
+          "passed": false,
+          "points": 8,
+          "details": "No recognized @type found in JSON-LD."
+        },
+        {
+          "id": "og",
+          "label": "Open Graph basics",
+          "passed": true,
+          "points": 8,
+          "details": "og:title and og:description found."
+        },
+        {
+          "id": "internal-links",
+          "label": "Internal linking",
+          "passed": true,
+          "points": 10,
+          "details": "Found 25 internal links."
+        },
+        {
+          "id": "image-alt",
+          "label": "Image alt coverage",
+          "passed": false,
+          "points": 8,
+          "details": "0/5 images include alt text."
+        },
+        {
+          "id": "text-depth",
+          "label": "Readable content depth",
+          "passed": true,
+          "points": 12,
+          "details": "Estimated 954 words in body text."
+        },
+        {
+          "id": "indexability",
+          "label": "Indexable for discovery",
+          "passed": true,
+          "points": 10,
+          "details": "No noindex directive found."
+        },
+        {
+          "id": "ai-meta-tags",
+          "label": "AI-accessible meta tags",
+          "passed": true,
+          "points": 6,
+          "details": "No restrictive AI meta tags."
+        },
+        {
+          "id": "heading-hierarchy",
+          "label": "Content structure",
+          "passed": true,
+          "points": 6,
+          "details": "Clean heading structure (3 levels) — easy for AI agents to chunk and cite."
+        }
+      ],
+      "aiView": {
+        "title": "For ceramics and craft studios: class bookings, payments and waitlists in one place · Zero Sum",
+        "metaDescription": "Zero Sum helps pottery, ceramics and craft studios handle class and workshop bookings, payment, waitlists and reminders in one place, inside the tools you already use.",
+        "h1": [
+          "Class spots and payments slip between messages."
+        ],
+        "h1Count": 1,
+        "headings": [
+          "Two ways to start. Both free.",
+          "Book a free 30-minute call →",
+          "Get a free website check →",
+          "Where it leaks",
+          "Three scenes from a normal week.",
+          "Someone cancels the night before. The waitlist is a note on a phone.",
+          "A workshop fills by DM. Two of the spots were never paid.",
+          "A private-event enquiry waits until someone has time after teaching.",
+          "What Zero Sum fixes first.",
+          "Booking with payment",
+          "A waitlist that works",
+          "Reminders",
+          "Read-only check, first workflow, then it keeps running.",
+          "Step 1 : Read-only check",
+          "Step 2 : First workflow",
+          "Step 3 : Ongoing care"
+        ],
+        "jsonLdCount": 2,
+        "schemaTypes": [
+          "ProfessionalService",
+          "Service"
+        ],
+        "jsonLdSummary": "@type=ProfessionalService | name=Zero Sum Solutions | description=Zero Sum is a business systems studio in Los Angeles. It fixes the costliest workflow in an establis\n@type=Service | name=First working workflow for ceramics and craft studios | description=Zero Sum helps pottery, ceramics and craft studios handle class and workshop bookings, payment, wait",
+        "internalLinkCount": 25,
+        "textExcerpt": "For ceramics, pottery and craft studios Class spots and payments slip between messages. For Ceramics and pottery studios Craft and workshop studios Starts with Booking with payment A waitlist that refills spots Reminders before class Start here Two ways to start. Both free. Book a free 30-minute call → With Devin Wiggins You leave with a suggested first step and its price, or a plain answer that it isn't a fit. Get a free website check → devin@zerosumsolutions.com Send your website address. Devin replies with what he would fix first. No call needed. Where it leaks Class, workshop and private-event enquiries arrive by DM, email and form. Each one needs a confirmed spot and a payment. When someone cancels, the spot needs a call down the waitlist. That work happens between classes, by whoever has a free hand. Sound familiar? Three scenes from a normal week. Scene 1 Someone cancels the night before. The waitlist is a note on a phone. Scene 2 A workshop fills by DM. Two of the spots were never paid. Scene 3 A private-event enquiry waits until someone has time after teaching. Aim: weeks 1 to 4 What Zero Sum fixes first. 01 / 03 Booking with payment A spot is confirmed when it is paid, not when someone says yes in a DM. 02 / 03 A waitlist that works When a spot opens, the next person on the list is offered it. You see who said yes. 03 / 03 Reminders A reminder before each class, and one place for private-event enquiries. Inside the tools you already pay for: your class booking software, your point of sale or payments, and the email and social accounts your students write to. No new system for your staff to learn first. Read-only access comes first; write access only for a build you approved. How it works Read-only check, first workflow, then it keeps running. 01 Step 1 : Read-only check $1,000, counts toward the build Five hours of read-only work on your own systems, with a live sample. You get a written go or no-go and a fixed quote. If your software blocks access, the wo",
+        "bodyWordCount": 954,
+        "publishedDate": "",
+        "modifiedDate": "",
+        "author": "Devin Wiggins",
+        "aiMetaTags": [],
+        "hasNoindex": false,
+        "canonical": "https://zerosumsolutions.com/for/studios",
+        "hasOg": true,
+        "imgCount": 5,
+        "imgsWithAlt": 0,
+        "headingLevels": [
+          1,
+          2,
+          3,
+          3,
+          2,
+          2,
+          3,
+          3,
+          3,
+          2,
+          3,
+          3,
+          3,
+          2,
+          3,
+          3,
+          3,
+          2,
+          3,
+          3,
+          3,
+          2,
+          2
+        ]
+      },
+      "pageType": "other"
+    },
+    {
+      "url": "https://zerosumsolutions.com/for/jewelers",
+      "score": 96,
+      "maxScore": 112,
+      "summary": "Strong for AI agents. Improve a few weak signals to harden performance.",
+      "checks": [
+        {
+          "id": "title",
+          "label": "Clear page title",
+          "passed": true,
+          "points": 10,
+          "details": "Found title (77 chars)."
+        },
+        {
+          "id": "meta-description",
+          "label": "Meta description",
+          "passed": true,
+          "points": 10,
+          "details": "Found description (180 chars)."
+        },
+        {
+          "id": "canonical",
+          "label": "Canonical URL",
+          "passed": true,
+          "points": 8,
+          "details": "Canonical: https://zerosumsolutions.com/for/jewelers"
+        },
+        {
+          "id": "h1",
+          "label": "Single H1 heading",
+          "passed": true,
+          "points": 8,
+          "details": "Found 1 h1 tag(s)."
+        },
+        {
+          "id": "schema",
+          "label": "Structured data present",
+          "passed": true,
+          "points": 8,
+          "details": "Found 2 JSON-LD block(s)."
+        },
+        {
+          "id": "schema-types",
+          "label": "Schema types identified",
+          "passed": false,
+          "points": 8,
+          "details": "No recognized @type found in JSON-LD."
+        },
+        {
+          "id": "og",
+          "label": "Open Graph basics",
+          "passed": true,
+          "points": 8,
+          "details": "og:title and og:description found."
+        },
+        {
+          "id": "internal-links",
+          "label": "Internal linking",
+          "passed": true,
+          "points": 10,
+          "details": "Found 25 internal links."
+        },
+        {
+          "id": "image-alt",
+          "label": "Image alt coverage",
+          "passed": false,
+          "points": 8,
+          "details": "0/5 images include alt text."
+        },
+        {
+          "id": "text-depth",
+          "label": "Readable content depth",
+          "passed": true,
+          "points": 12,
+          "details": "Estimated 965 words in body text."
+        },
+        {
+          "id": "indexability",
+          "label": "Indexable for discovery",
+          "passed": true,
+          "points": 10,
+          "details": "No noindex directive found."
+        },
+        {
+          "id": "ai-meta-tags",
+          "label": "AI-accessible meta tags",
+          "passed": true,
+          "points": 6,
+          "details": "No restrictive AI meta tags."
+        },
+        {
+          "id": "heading-hierarchy",
+          "label": "Content structure",
+          "passed": true,
+          "points": 6,
+          "details": "Clean heading structure (3 levels) — easy for AI agents to chunk and cite."
+        }
+      ],
+      "aiView": {
+        "title": "For jewelers: every bridal and custom enquiry, followed to a quote · Zero Sum",
+        "metaDescription": "Zero Sum brings bridal and custom enquiries from DMs, email and your website form into one inbox, with a consult booking page and quote follow-up, inside the tools you already use.",
+        "h1": [
+          "Some bridal enquiries never reach a quote."
+        ],
+        "h1Count": 1,
+        "headings": [
+          "Two ways to start. Both free.",
+          "Book a free 30-minute call →",
+          "Get a free website check →",
+          "Where it leaks",
+          "Three scenes from a normal week.",
+          "A couple asks about a custom ring by DM on Saturday. On Tuesday nobody is sure who answered.",
+          "A quote goes out. The couple goes quiet. Nobody follows up, because nobody owns it.",
+          "Consult times live in one person&#x27;s phone. When they are off, nobody can book one.",
+          "What Zero Sum fixes first.",
+          "One inbox",
+          "Consult booking",
+          "Quote follow-up",
+          "Read-only check, first workflow, then it keeps running.",
+          "Step 1 : Read-only check",
+          "Step 2 : First workflow",
+          "Step 3 : Ongoing care"
+        ],
+        "jsonLdCount": 2,
+        "schemaTypes": [
+          "ProfessionalService",
+          "Service"
+        ],
+        "jsonLdSummary": "@type=ProfessionalService | name=Zero Sum Solutions | description=Zero Sum is a business systems studio in Los Angeles. It fixes the costliest workflow in an establis\n@type=Service | name=First working workflow for jewelers | description=Zero Sum brings bridal and custom enquiries from DMs, email and your website form into one inbox, wi",
+        "internalLinkCount": 25,
+        "textExcerpt": "For jewelers Some bridal enquiries never reach a quote. For Owner-led jewelers Bridal and custom work Starts with One inbox for enquiries A consult booking page Follow-up on open quotes Start here Two ways to start. Both free. Book a free 30-minute call → With Devin Wiggins You leave with a suggested first step and its price, or a plain answer that it isn't a fit. Get a free website check → devin@zerosumsolutions.com Send your website address. Devin replies with what he would fix first. No call needed. Where it leaks A bridal or custom piece starts with one message. It can arrive as an Instagram DM, an email or the form on your website. Following each one to a consult and then to a quote depends on someone remembering. The ones that slip are the ones you never hear about. Sound familiar? Three scenes from a normal week. Scene 1 A couple asks about a custom ring by DM on Saturday. On Tuesday nobody is sure who answered. Scene 2 A quote goes out. The couple goes quiet. Nobody follows up, because nobody owns it. Scene 3 Consult times live in one person's phone. When they are off, nobody can book one. Aim: weeks 1 to 4 What Zero Sum fixes first. 01 / 03 One inbox DMs, email and the website form land in one place, with who answered and when. 02 / 03 Consult booking A booking page for consults, with a confirmation and a reminder before the visit. 03 / 03 Quote follow-up An open quote that goes quiet comes back to your list on a date you set. Nothing chases a client without your say. Inside the tools you already pay for: your online store, your point of sale, email and the social accounts your enquiries come from. No new system for your staff to learn first. Read-only access comes first; write access only for a build you approved. How it works Read-only check, first workflow, then it keeps running. 01 Step 1 : Read-only check $1,000, counts toward the build Five hours of read-only work on your own systems, with a live sample. You get a written go or no-go and a fixed quote",
+        "bodyWordCount": 965,
+        "publishedDate": "",
+        "modifiedDate": "",
+        "author": "Devin Wiggins",
+        "aiMetaTags": [],
+        "hasNoindex": false,
+        "canonical": "https://zerosumsolutions.com/for/jewelers",
+        "hasOg": true,
+        "imgCount": 5,
+        "imgsWithAlt": 0,
+        "headingLevels": [
+          1,
+          2,
+          3,
+          3,
+          2,
+          2,
+          3,
+          3,
+          3,
+          2,
+          3,
+          3,
+          3,
+          2,
+          3,
+          3,
+          3,
+          2,
+          3,
+          3,
+          3,
+          2,
+          2
+        ]
+      },
+      "pageType": "other"
+    },
+    {
+      "url": "https://zerosumsolutions.com/for/agencies",
+      "score": 96,
+      "maxScore": 112,
+      "summary": "Strong for AI agents. Improve a few weak signals to harden performance.",
+      "checks": [
+        {
+          "id": "title",
+          "label": "Clear page title",
+          "passed": true,
+          "points": 10,
+          "details": "Found title (73 chars)."
+        },
+        {
+          "id": "meta-description",
+          "label": "Meta description",
+          "passed": true,
+          "points": 10,
+          "details": "Found description (169 chars)."
+        },
+        {
+          "id": "canonical",
+          "label": "Canonical URL",
+          "passed": true,
+          "points": 8,
+          "details": "Canonical: https://zerosumsolutions.com/for/agencies"
+        },
+        {
+          "id": "h1",
+          "label": "Single H1 heading",
+          "passed": true,
+          "points": 8,
+          "details": "Found 1 h1 tag(s)."
+        },
+        {
+          "id": "schema",
+          "label": "Structured data present",
+          "passed": true,
+          "points": 8,
+          "details": "Found 2 JSON-LD block(s)."
+        },
+        {
+          "id": "schema-types",
+          "label": "Schema types identified",
+          "passed": false,
+          "points": 8,
+          "details": "No recognized @type found in JSON-LD."
+        },
+        {
+          "id": "og",
+          "label": "Open Graph basics",
+          "passed": true,
+          "points": 8,
+          "details": "og:title and og:description found."
+        },
+        {
+          "id": "internal-links",
+          "label": "Internal linking",
+          "passed": true,
+          "points": 10,
+          "details": "Found 25 internal links."
+        },
+        {
+          "id": "image-alt",
+          "label": "Image alt coverage",
+          "passed": false,
+          "points": 8,
+          "details": "0/5 images include alt text."
+        },
+        {
+          "id": "text-depth",
+          "label": "Readable content depth",
+          "passed": true,
+          "points": 12,
+          "details": "Estimated 931 words in body text."
+        },
+        {
+          "id": "indexability",
+          "label": "Indexable for discovery",
+          "passed": true,
+          "points": 10,
+          "details": "No noindex directive found."
+        },
+        {
+          "id": "ai-meta-tags",
+          "label": "AI-accessible meta tags",
+          "passed": true,
+          "points": 6,
+          "details": "No restrictive AI meta tags."
+        },
+        {
+          "id": "heading-hierarchy",
+          "label": "Content structure",
+          "passed": true,
+          "points": 6,
+          "details": "Clean heading structure (3 levels) — easy for AI agents to chunk and cite."
+        }
+      ],
+      "aiView": {
+        "title": "For small agencies: one intake and proposals that do not stall · Zero Sum",
+        "metaDescription": "Zero Sum sets up one intake, a booking link for discovery calls and a shared record of proposals with reminders for owner-led agencies, inside the tools you already use.",
+        "h1": [
+          "Open proposals wait on whoever remembers."
+        ],
+        "h1Count": 1,
+        "headings": [
+          "Two ways to start. Both free.",
+          "Book a free 30-minute call →",
+          "Get a free website check →",
+          "Where it leaks",
+          "Three scenes from a normal week.",
+          "A referral email sits in a partner&#x27;s inbox for a week.",
+          "A proposal goes out on Thursday. Nobody checks back.",
+          "The pipeline lives in a spreadsheet only one person updates.",
+          "What Zero Sum fixes first.",
+          "One intake",
+          "Discovery booking",
+          "Proposal reminders",
+          "Read-only check, first workflow, then it keeps running.",
+          "Step 1 : Read-only check",
+          "Step 2 : First workflow",
+          "Step 3 : Ongoing care"
+        ],
+        "jsonLdCount": 2,
+        "schemaTypes": [
+          "ProfessionalService",
+          "Service"
+        ],
+        "jsonLdSummary": "@type=ProfessionalService | name=Zero Sum Solutions | description=Zero Sum is a business systems studio in Los Angeles. It fixes the costliest workflow in an establis\n@type=Service | name=First working workflow for small agencies | description=Zero Sum sets up one intake, a booking link for discovery calls and a shared record of proposals wit",
+        "internalLinkCount": 25,
+        "textExcerpt": "For small agencies Open proposals wait on whoever remembers. For Owner-led agencies Studios and consultancies Starts with One intake for enquiries A discovery-call booking link Proposal reminders Start here Two ways to start. Both free. Book a free 30-minute call → With Devin Wiggins You leave with a suggested first step and its price, or a plain answer that it isn't a fit. Get a free website check → devin@zerosumsolutions.com Send your website address. Devin replies with what he would fix first. No call needed. Where it leaks New work reaches a small agency by contact form, referral email and LinkedIn message. Each sits in a different inbox. Once a proposal goes out, the follow-up waits on whoever remembers. Nobody sees the whole pipeline in one place. Sound familiar? Three scenes from a normal week. Scene 1 A referral email sits in a partner's inbox for a week. Scene 2 A proposal goes out on Thursday. Nobody checks back. Scene 3 The pipeline lives in a spreadsheet only one person updates. Aim: weeks 1 to 4 What Zero Sum fixes first. 01 / 03 One intake Form, email and LinkedIn enquiries land in one record, with an owner for each. 02 / 03 Discovery booking A booking link for discovery calls that writes the call to the same record. 03 / 03 Proposal reminders Each open proposal has a next step and a date. The owner is reminded when it comes due. Inside the tools you already pay for: your CRM, your email and calendar, and the forms on your website. No new system for your team to learn first. Read-only access comes first; write access only for a build you approved. How it works Read-only check, first workflow, then it keeps running. 01 Step 1 : Read-only check $1,000, counts toward the build Five hours of read-only work on your own systems, with a live sample. You get a written go or no-go and a fixed quote. If your software blocks access, the work stops here. 02 Step 2 : First workflow from $5,000 Built inside the tools you already use. Before building, you and Devin a",
+        "bodyWordCount": 931,
+        "publishedDate": "",
+        "modifiedDate": "",
+        "author": "Devin Wiggins",
+        "aiMetaTags": [],
+        "hasNoindex": false,
+        "canonical": "https://zerosumsolutions.com/for/agencies",
+        "hasOg": true,
+        "imgCount": 5,
+        "imgsWithAlt": 0,
+        "headingLevels": [
+          1,
+          2,
+          3,
+          3,
+          2,
+          2,
+          3,
+          3,
+          3,
+          2,
+          3,
+          3,
+          3,
+          2,
+          3,
+          3,
+          3,
+          2,
+          3,
+          3,
+          3,
+          2,
+          2
+        ]
+      },
+      "pageType": "other"
+    },
+    {
+      "url": "https://zerosumsolutions.com/for/fitness",
+      "score": 96,
+      "maxScore": 112,
+      "summary": "Strong for AI agents. Improve a few weak signals to harden performance.",
+      "checks": [
+        {
+          "id": "title",
+          "label": "Clear page title",
+          "passed": true,
+          "points": 10,
+          "details": "Found title (78 chars)."
+        },
+        {
+          "id": "meta-description",
+          "label": "Meta description",
+          "passed": true,
+          "points": 10,
+          "details": "Found description (159 chars)."
+        },
+        {
+          "id": "canonical",
+          "label": "Canonical URL",
+          "passed": true,
+          "points": 8,
+          "details": "Canonical: https://zerosumsolutions.com/for/fitness"
+        },
+        {
+          "id": "h1",
+          "label": "Single H1 heading",
+          "passed": true,
+          "points": 8,
+          "details": "Found 1 h1 tag(s)."
+        },
+        {
+          "id": "schema",
+          "label": "Structured data present",
+          "passed": true,
+          "points": 8,
+          "details": "Found 2 JSON-LD block(s)."
+        },
+        {
+          "id": "schema-types",
+          "label": "Schema types identified",
+          "passed": false,
+          "points": 8,
+          "details": "No recognized @type found in JSON-LD."
+        },
+        {
+          "id": "og",
+          "label": "Open Graph basics",
+          "passed": true,
+          "points": 8,
+          "details": "og:title and og:description found."
+        },
+        {
+          "id": "internal-links",
+          "label": "Internal linking",
+          "passed": true,
+          "points": 10,
+          "details": "Found 25 internal links."
+        },
+        {
+          "id": "image-alt",
+          "label": "Image alt coverage",
+          "passed": false,
+          "points": 8,
+          "details": "0/5 images include alt text."
+        },
+        {
+          "id": "text-depth",
+          "label": "Readable content depth",
+          "passed": true,
+          "points": 12,
+          "details": "Estimated 949 words in body text."
+        },
+        {
+          "id": "indexability",
+          "label": "Indexable for discovery",
+          "passed": true,
+          "points": 10,
+          "details": "No noindex directive found."
+        },
+        {
+          "id": "ai-meta-tags",
+          "label": "AI-accessible meta tags",
+          "passed": true,
+          "points": 6,
+          "details": "No restrictive AI meta tags."
+        },
+        {
+          "id": "heading-hierarchy",
+          "label": "Content structure",
+          "passed": true,
+          "points": 6,
+          "details": "Clean heading structure (3 levels) — easy for AI agents to chunk and cite."
+        }
+      ],
+      "aiView": {
+        "title": "For gyms and fitness studios: intro sessions that turn into members · Zero Sum",
+        "metaDescription": "Zero Sum sets up intro booking, reminders and follow-up for missed sessions for gyms, boutique studios and personal trainers, inside the tools you already use.",
+        "h1": [
+          "Missed intro sessions wait on someone remembering."
+        ],
+        "h1Count": 1,
+        "headings": [
+          "Two ways to start. Both free.",
+          "Book a free 30-minute call →",
+          "Get a free website check →",
+          "Where it leaks",
+          "Three scenes from a normal week.",
+          "A new lead books an intro, then does not show. Nobody calls until Thursday.",
+          "Leads from the website, Instagram and walk-ins sit in three different lists.",
+          "A client cancels a session with a trainer. The slot stays empty.",
+          "What Zero Sum fixes first.",
+          "Intro booking",
+          "Reminders",
+          "Missed-session follow-up",
+          "Read-only check, first workflow, then it keeps running.",
+          "Step 1 : Read-only check",
+          "Step 2 : First workflow",
+          "Step 3 : Ongoing care"
+        ],
+        "jsonLdCount": 2,
+        "schemaTypes": [
+          "ProfessionalService",
+          "Service"
+        ],
+        "jsonLdSummary": "@type=ProfessionalService | name=Zero Sum Solutions | description=Zero Sum is a business systems studio in Los Angeles. It fixes the costliest workflow in an establis\n@type=Service | name=First working workflow for gyms and fitness studios | description=Zero Sum sets up intro booking, reminders and follow-up for missed sessions for gyms, boutique studi",
+        "internalLinkCount": 25,
+        "textExcerpt": "For gyms, boutique studios and personal trainers Missed intro sessions wait on someone remembering. For Gyms and boutique studios Personal trainers Starts with Intro booking Reminders before the session Follow-up when someone misses it Start here Two ways to start. Both free. Book a free 30-minute call → With Devin Wiggins You leave with a suggested first step and its price, or a plain answer that it isn't a fit. Get a free website check → devin@zerosumsolutions.com Send your website address. Devin replies with what he would fix first. No call needed. Where it leaks For many studios, the intro session is the first real step to membership. Leads come from the website, social messages and walk-ins. When someone misses the intro, the follow-up waits for a quiet moment at the front desk. Some never get one. Sound familiar? Three scenes from a normal week. Scene 1 A new lead books an intro, then does not show. Nobody calls until Thursday. Scene 2 Leads from the website, Instagram and walk-ins sit in three different lists. Scene 3 A client cancels a session with a trainer. The slot stays empty. Aim: weeks 1 to 4 What Zero Sum fixes first. 01 / 03 Intro booking One booking link for intro sessions, from every place a lead arrives. 02 / 03 Reminders A confirmation and a reminder before the session, by email or text. 03 / 03 Missed-session follow-up A missed intro gets a message that offers a new time, and lands on a list your team works from. Inside the tools you already pay for: your class or appointment booking software, your membership and payments system, and your CRM or email. No new system for your staff to learn first. Read-only access comes first; write access only for a build you approved. How it works Read-only check, first workflow, then it keeps running. 01 Step 1 : Read-only check $1,000, counts toward the build Five hours of read-only work on your own systems, with a live sample. You get a written go or no-go and a fixed quote. If your software blocks access, t",
+        "bodyWordCount": 949,
+        "publishedDate": "",
+        "modifiedDate": "",
+        "author": "Devin Wiggins",
+        "aiMetaTags": [],
+        "hasNoindex": false,
+        "canonical": "https://zerosumsolutions.com/for/fitness",
+        "hasOg": true,
+        "imgCount": 5,
+        "imgsWithAlt": 0,
+        "headingLevels": [
+          1,
+          2,
+          3,
+          3,
+          2,
+          2,
+          3,
+          3,
+          3,
+          2,
+          3,
+          3,
+          3,
+          2,
+          3,
+          3,
+          3,
+          2,
+          3,
+          3,
+          3,
+          2,
+          2
+        ]
+      },
+      "pageType": "other"
+    }
+  ]
+}
