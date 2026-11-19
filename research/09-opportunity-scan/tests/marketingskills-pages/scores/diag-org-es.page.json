@@ -1,0 +1,42 @@
+{
+ "ld_blocks": 4,
+ "ld_parse_errors": 0,
+ "ld_types": [
+  "Answer",
+  "BreadcrumbList",
+  "FAQPage",
+  "ListItem",
+  "Organization",
+  "Person",
+  "PostalAddress",
+  "Question",
+  "WebPage"
+ ],
+ "has_faqpage": true,
+ "has_logo": false,
+ "has_sameas": false,
+ "has_breadcrumb": true,
+ "headings": 17,
+ "question_headings_n": 13,
+ "question_headings": [
+  "What is the difference between Zero Sum and EfficientScale?",
+  "How do Zero Sum and EfficientScale compare at a glance?",
+  "How do the two approaches differ?",
+  "How do their prices and terms compare?",
+  "Who is Zero Sum best for?",
+  "Who is EfficientScale best for?",
+  "Does Zero Sum have customer reviews?",
+  "What if I already work with EfficientScale?"
+ ],
+ "answer_blocks_40_60w": 9,
+ "answer_blocks_total": 11,
+ "images": 0,
+ "images_without_alt": 0,
+ "words": 1777,
+ "details_faq": 0,
+ "has_og": true,
+ "has_canonical": true,
+ "has_date": true,
+ "title_len": 53,
+ "desc_len": 158
+}

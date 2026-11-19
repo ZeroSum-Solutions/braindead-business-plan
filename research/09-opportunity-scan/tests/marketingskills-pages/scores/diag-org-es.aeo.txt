@@ -1,0 +1,62 @@
+[aeo.js] Scanning https://zs-draft.test/ ...
+[aeo.js] Crawled 1 page(s).
+GEO Readiness Score for https://zs-draft.test/: 93/100 (Excellent)
+══════════════════════════════════════════════════
+
+AEO files:
+  + robots.txt
+  - llms.txt
+  - llms-full.txt
+  + sitemap.xml
+  - ai-index.json
+
+AI crawler access: 23/23 allowed
+
+AI Access: 17/20
+  █████████████████░░░
+  + robots.txt exists
+  - llms.txt exists
+  + sitemap.xml exists
+  + No blanket disallow rules blocking AI crawlers
+  + Major AI bots allowed (GPTBot, ClaudeBot, Google-Extended, PerplexityBot)
+  + 23/23 AI crawlers can access site
+
+Content Structure: 20/20
+  ████████████████████
+  + Pages found
+  + Pages with substantial content
+  + Heading structure present
+  + Well-structured paragraphs
+  + Images have alt text (70%+)
+
+Schema Presence: 16/20
+  ████████████████░░░░
+  + JSON-LD schema found
+  + Organization name
+  - Organization logo
+  + FAQPage or HowTo schema
+  + Article/WebPage schema
+
+Meta Quality: 20/20
+  ████████████████████
+  + Title length (10-70 chars)
+  + Description length (50-200 chars)
+  + Open Graph tags present
+  + 80%+ pages have titles
+  + Canonical URL set
+
+Citability: 20/20
+  ████████████████████
+  + Direct answer paragraphs
+  + Statistical data present
+  + FAQ/Q&A patterns
+  + Structured lists
+  + 500+ total words
+
+Citability: 71/100 average across 1 page(s)
+
+Top fixes:
+  * Create an llms.txt file describing your site for LLMs. aeo.js generates this automatically.
+  * Add a logo URL to your Organization schema.
+
+Get these files generated automatically: npm install aeo.js — https://aeojs.org

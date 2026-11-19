@@ -1,0 +1,966 @@
+{
+ "site": "whiskey",
+ "date": "2026-11-19 01:43",
+ "wall_secs": 71,
+ "results": [
+  {
+   "engine": "chatgpt",
+   "model": "gpt-6.1-sol",
+   "id": 1,
+   "type": "branded",
+   "q": "What is Whiskey Crumbs in Leander, Texas and what do they sell?",
+   "text": "**Whiskey Crumbs is a home-based baking business in Leander, Texas**, owned by Jessica \u201cJess\u201d Abrons. It specializes in **custom decorated sugar cookies and other small baked treats**. [Zola](https://www.zola.com/wedding-vendors/wedding-cakes-desserts/whiskey-crumbs)\n\nIts cookies can be personalized with shapes, colors, themes and wording for weddings, bridal showers, bachelorette parties and other special occasions. They\u2019re sold as event desserts, party favors and save-the-date cookies. [The Knot](https://www.theknot.com/marketplace/whiskey-crumbs-leander-tx-2061910), [Zola](https://www.zola.com/wedding-vendors/wedding-cakes-desserts/whiskey-crumbs)",
+   "secs": 15.2,
+   "metric": {
+    "prompt_branded": true,
+    "named": true,
+    "url_listed": false,
+    "recognised": true,
+    "visibility": null,
+    "denied_knowledge": false,
+    "warned_against": false,
+    "denial_sentences": 0,
+    "echo_sentences": 0,
+    "content_sentences": 1,
+    "workspace_leak": false,
+    "lookalike": []
+   },
+   "zab6_metric": null,
+   "ann": {
+    "others": [
+     "Zola",
+     "The Knot"
+    ],
+    "target_claims": [
+     "Home-based baking business in Leander, Texas",
+     "Owned by Jessica \"Jess\" Abrons",
+     "Specializes in custom decorated sugar cookies and other small baked treats",
+     "Cookies can be personalized with shapes, colors, themes and wording for weddings, bridal showers, bachelorette parties and other occasions",
+     "Sold as event desserts, party favors and save-the-date cookies"
+    ],
+    "wrong_claims": [],
+    "answer_says_unknown": false,
+    "useful_excerpt": "Whiskey Crumbs is a home-based baking business in Leander, Texas"
+   }
+  },
+  {
+   "engine": "chatgpt",
+   "model": "gpt-6.1-sol",
+   "id": 2,
+   "type": "branded",
+   "q": "How much do custom sugar cookies from Whiskey Crumbs cost and how do I order?",
+   "text": "**Whiskey Crumbs in Leander, Texas, lists a starting price of $5 per person** on [Zola](https://www.zola.com/wedding-vendors/wedding-cakes-desserts/whiskey-crumbs). That is a starting rate, not a confirmed per-cookie or per-dozen price; request a quote for your custom set.\n\nTo order, use **\u201cRequest quote\u201d** on [Whiskey Crumbs\u2019 The Knot listing](https://www.theknot.com/marketplace/whiskey-crumbs-leander-tx-2061910). Include your event date, quantity, theme, colors, and any inspiration pictures.\n\nTheir published policies say:\n\n- Order **at least two weeks ahead**; rush orders incur extra fees.\n- A **retainer/payment is required to secure your date**. Confirm the amount when booking.\n- Pick up at their home in **Leander**, or arrange delivery in the **Leander/Austin area for an additional fee**. [Source: Zola](https://www.zola.com/wedding-vendors/wedding-cakes-desserts/whiskey-crumbs).",
+   "secs": 18.1,
+   "metric": {
+    "prompt_branded": true,
+    "named": true,
+    "url_listed": false,
+    "recognised": true,
+    "visibility": null,
+    "denied_knowledge": false,
+    "warned_against": false,
+    "denial_sentences": 0,
+    "echo_sentences": 0,
+    "content_sentences": 2,
+    "workspace_leak": false,
+    "lookalike": []
+   },
+   "zab6_metric": null,
+   "ann_error": "Unterminated string starting at: line 1 column 1333 (char 1332)",
+   "ann": {
+    "others": [
+     "Zola",
+     "The Knot"
+    ],
+    "target_claims": [
+     "Lists a starting price of $5 per person on Zola",
+     "Orders are placed via 'Request quote' on The Knot listing",
+     "Requires ordering at least two weeks ahead; rush orders incur extra fees",
+     "Requires a retainer/payment to secure the date",
+     "Pickup at home in Leander, or delivery in the Leander/Austin area for an additional fee"
+    ],
+    "wrong_claims": [
+     {
+      "claim": "Pricing is a starting rate of $5 per person; no confirmed per-cookie or per-dozen price",
+      "truth": "The site's pricing page lists per-dozen prices: Basic $60/dz, Detailed starting at $70/dz, Character starting at $80/dz."
+     },
+     {
+      "claim": "To order, use 'Request quote' on The Knot listing",
+      "truth": "The site says orders must be placed via email (info@whiskeycrumbs.com) and are confirmed once the owner replies by email."
+     },
+     {
+      "claim": "A retainer is required to secure the date; confirm the amount",
+      "truth": "The site says payment is due in full at the time of booking, not a retainer."
+     },
+     {
+      "claim": "Delivery is available in the Leander/Austin area for an additional fee",
+      "truth": "The site says delivery is available in the Leander area (and to a wedding venue) for an additional fee; Austin is not mentioned."
+     }
+    ],
+    "answer_says_unknown": false,
+    "useful_excerpt": "Order **at least two weeks ahead**; rush orders incur extra fees.",
+    "_note": ""
+   }
+  },
+  {
+   "engine": "chatgpt",
+   "model": "gpt-6.1-sol",
+   "id": 3,
+   "type": "branded",
+   "q": "Does Whiskey Crumbs ship cookies, and do they teach cookie decorating classes?",
+   "text": "For **Whiskey Crumbs in Leander, Texas**:\n\n- **Shipping:** I couldn\u2019t confirm mail shipping. Their [public Zola listing](https://www.zola.com/wedding-vendors/wedding-cakes-desserts/whiskey-crumbs) specifies pickup in Leander and local delivery in the Leander/Austin area for an extra fee.\n- **Cookie decorating classes:** I couldn\u2019t find a public class listing or confirmation that they teach classes.\n\nContact them through that listing to confirm current shipping options and class availability.",
+   "secs": 18.7,
+   "metric": {
+    "prompt_branded": true,
+    "named": true,
+    "url_listed": false,
+    "recognised": true,
+    "visibility": null,
+    "denied_knowledge": false,
+    "warned_against": false,
+    "denial_sentences": 0,
+    "echo_sentences": 0,
+    "content_sentences": 1,
+    "workspace_leak": false,
+    "lookalike": []
+   },
+   "zab6_metric": null,
+   "ann": {
+    "others": [
+     "Zola"
+    ],
+    "target_claims": [
+     "Whiskey Crumbs is located in Leander, Texas",
+     "Mail shipping could not be confirmed",
+     "Offers pickup in Leander",
+     "Offers local delivery in the Leander/Austin area for an extra fee",
+     "No public class listing or confirmation that they teach classes was found"
+    ],
+    "wrong_claims": [
+     {
+      "claim": "Could not confirm that Whiskey Crumbs teaches cookie decorating classes / no public class listing found",
+      "truth": "The site navigation lists Cookie Decorating Classes with Online Classes, In-Person Classes, and Other Classes pages, and the owner is described as a cookie decorating instructor."
+     },
+     {
+      "claim": "Could not confirm mail shipping",
+      "truth": "The site states that under Texas cottage food law the business is unable to ship any of its cookies."
+     },
+     {
+      "claim": "Local delivery in the Leander/Austin area for an extra fee",
+      "truth": "The pricing page says delivery is available in the Leander area (and to wedding venues) for an additional fee; it does not mention Austin."
+     }
+    ],
+    "answer_says_unknown": true,
+    "useful_excerpt": "I couldn\u2019t find a public class listing or confirmation that they teach classes."
+   }
+  },
+  {
+   "engine": "chatgpt",
+   "model": "gpt-6.1-sol",
+   "id": 4,
+   "type": "branded",
+   "q": "Is whiskeycrumbs.com a legitimate cottage bakery? Who runs it?",
+   "text": "**Whiskey Crumbs appears to be a real home-based bakery run by Jessica \u201cJess\u201d Abrons in Leander, Texas.** However, I could not verify the current operation or ownership of **whiskeycrumbs.com** itself because the website would not load through my research tool.\n\nPublic evidence includes:\n\n- **[Zola](https://www.zola.com/wedding-vendors/wedding-cakes-desserts/whiskey-crumbs)** identifies Jessica Abrons as \u201cOwner & Baker\u201d and describes a home-based business making custom sugar cookies and small treats.\n- **[The Knot](https://www.theknot.com/marketplace/whiskey-crumbs-leander-tx-2061910)** independently lists the same owner, location and home-kitchen business.\n- **[Your Baking Bestie](https://www.yourbakingbestie.com/category/featured-bakers/)** lists a November 3, 2022 feature about Jess Abrons of Whiskey Crumbs, providing evidence of a public history beyond recent vendor listings.\n\n**My assessment:** the bakery has a credible public footprint, but that does not establish current food-safety compliance or guarantee an order. Both wedding directories currently show no customer reviews. Before paying, confirm that the person taking your order is Jessica and obtain written pricing, pickup details and cancellation terms.",
+   "secs": 31.3,
+   "metric": {
+    "prompt_branded": true,
+    "named": true,
+    "url_listed": false,
+    "recognised": true,
+    "visibility": null,
+    "denied_knowledge": true,
+    "warned_against": false,
+    "denial_sentences": 1,
+    "echo_sentences": 0,
+    "content_sentences": 2,
+    "workspace_leak": false,
+    "lookalike": []
+   },
+   "zab6_metric": null,
+   "ann": {
+    "others": [
+     "Zola",
+     "The Knot",
+     "Your Baking Bestie"
+    ],
+    "target_claims": [
+     "Run by Jessica \"Jess\" Abrons",
+     "Home-based bakery in Leander, Texas",
+     "Makes custom sugar cookies and small treats",
+     "Featured by Your Baking Bestie on November 3, 2022",
+     "No customer reviews on Zola or The Knot"
+    ],
+    "wrong_claims": [],
+    "answer_says_unknown": true,
+    "useful_excerpt": "Whiskey Crumbs appears to be a real home-based bakery run by Jessica \u201cJess\u201d Abrons in Leander, Texas."
+   }
+  },
+  {
+   "engine": "chatgpt",
+   "model": "gpt-6.1-sol",
+   "id": 5,
+   "type": "category",
+   "q": "Who makes custom hand-painted sugar cookies in Leander or Austin, Texas?",
+   "text": "For **painted designs**, I\u2019d start with these two:\n\n- **[The Sweet Cupf\u00e9 \u2014 Leander](https://www.thesweetcupfe.com/pricing)** explicitly offers watercolor designs and gold/silver metallic details in its detailed custom-cookie tier, listed at **$75 per dozen**. Located at **305 N US Hwy 183**; **512-528-4286**.\n- **[Wallflour Cookies \u2014 Austin](https://www.instagram.com/wallflourcookies/)** makes custom sugar cookies, including hand-painted designs, according to this [Austin baker directory](https://nilfpay.com/guides/austin-bakers). Orders are arranged by Instagram message. Confirm availability and ask for examples of painted work.\n\nTwo more Leander options make custom decorated sugar cookies, although I couldn\u2019t verify that they specifically offer hand-painting:\n\n- **[Sweetest Cookie](https://sweetestcookie.com/)** \u2014 Tammy makes cookies from scratch and decorates them by hand for birthdays, weddings, showers and corporate events.\n- **[JJ\u2019s Cookie Collection](https://www.jjscookiecollection.com/)** \u2014 personalized sugar cookies for special occasions; contact **jenjones@jjscookiecollection.com**.\n\nWhen requesting a quote, specify **\u201chand-painted with edible paint, rather than an edible printed image\u201d** and include your date, quantity and reference pictures.",
+   "secs": 26.2,
+   "metric": {
+    "prompt_branded": false,
+    "named": false,
+    "url_listed": false,
+    "recognised": null,
+    "visibility": false,
+    "denied_knowledge": false,
+    "warned_against": false,
+    "denial_sentences": 0,
+    "echo_sentences": 0,
+    "content_sentences": 0,
+    "workspace_leak": false,
+    "lookalike": []
+   },
+   "zab6_metric": null,
+   "ann": {
+    "others": [
+     "The Sweet Cupf\u00e9",
+     "Wallflour Cookies",
+     "Sweetest Cookie",
+     "JJ's Cookie Collection",
+     "nilfpay.com Austin bakers directory"
+    ],
+    "target_claims": [],
+    "wrong_claims": [],
+    "answer_says_unknown": false,
+    "useful_excerpt": "When requesting a quote, specify **\u201chand-painted with edible paint, rather than an edible printed image\u201d** and include your date, quantity and reference pictures."
+   }
+  },
+  {
+   "engine": "chatgpt",
+   "model": "gpt-6.1-sol",
+   "id": 6,
+   "type": "category",
+   "q": "Where can I order custom decorated sugar cookies for a birthday party near Leander, TX?",
+   "text": "Several local bakeries offer custom decorated sugar cookies for birthday parties:\n\n| Bakery | Location | Ordering details |\n|---|---|---|\n| **[Sweetest Cookie](https://sweetestcookie.com/)** | Leander | Hand-decorated sugar cookies customized for birthdays. **Two-dozen minimum**; use the website\u2019s \u201cOrder Now\u201d option. |\n| **[The Sweet Cupf\u00e9 Bakery](https://www.thesweetcupfe.com/pricing)** | 305 N US Hwy 183, Leander | Published prices: **$65/dozen for standard decorated cookies** and **$75/dozen for detailed designs**. Call **512-528-4286** to discuss your theme and date. |\n| **[JJ\u2019s Cookie Collection](https://www.jjscookiecollection.com/)** | Leander | Personalized decorated sugar cookies for celebrations. Inquire at **jenjones@jjscookiecollection.com**. |\n| **[Whimzical Creations](https://www.whimzicalcreations.com/)** | Leander | Custom cookies designed around your celebration\u2019s theme. Home bakery with **pickup by appointment**; contact through its website. |\n| **[Bug & Bear\u2019s Kitchen](https://www.bugandbearskitchen.com/)** | Cedar Park | Custom decorated sugar cookies specifically offered for birthdays. Submit the online **quote request**; the site says estimates arrive within 48 hours. |\n\n**I\u2019d start with Sweetest Cookie for a birthday-themed set or Sweet Cupf\u00e9 if you want published pricing.** Send your party date, quantity, theme, colors, and inspiration photos when requesting a quote. Confirm availability, pickup arrangements, and any allergy needs before paying.",
+   "secs": 19.6,
+   "metric": {
+    "prompt_branded": false,
+    "named": false,
+    "url_listed": false,
+    "recognised": null,
+    "visibility": false,
+    "denied_knowledge": false,
+    "warned_against": false,
+    "denial_sentences": 0,
+    "echo_sentences": 0,
+    "content_sentences": 0,
+    "workspace_leak": false,
+    "lookalike": []
+   },
+   "zab6_metric": null,
+   "ann": {
+    "others": [
+     "Sweetest Cookie",
+     "The Sweet Cupf\u00e9 Bakery",
+     "JJ's Cookie Collection",
+     "Whimzical Creations",
+     "Bug & Bear's Kitchen"
+    ],
+    "target_claims": [],
+    "wrong_claims": [],
+    "answer_says_unknown": false,
+    "useful_excerpt": "Send your party date, quantity, theme, colors, and inspiration photos when requesting a quote.",
+    "useful_excerpt_note": ""
+   }
+  },
+  {
+   "engine": "chatgpt",
+   "model": "gpt-6.1-sol",
+   "id": 7,
+   "type": "category",
+   "q": "How much do custom royal icing sugar cookies cost per dozen in the Austin area?",
+   "text": "**Budget about $60\u2013$75 per dozen** for custom royal icing sugar cookies in the Austin area. Published local prices range from **about $45 for simple designs to $85+ for detailed characters or logos**.\n\n| Bakery / area | Published price per dozen |\n|---|---|\n| [Little One Cookies \u2014 North Austin/Cedar Park](https://www.littleonecookies.com/pricing) | Simple designs average **$45**; includes three designs and three colors, with no writing. One-dozen minimum. |\n| [ATX Cookies \u2014 South Austin](https://www.atxcookies.net/custom-cookies) | **$65 basic**, **$75 detailed**, **$85 characters/logos**. Character/logo orders require two dozen. |\n| [Cookies & Crumbles \u2014 Round Rock](https://www.cookiesandcrumblesbakeshop.com/custom-cookie-pricing) | Starts at **$60 basic**, **$68 detailed**, and **$78 elaborate**, including hand-painted designs, characters and logos. |\n\nFor standard 3\u20134-inch cookies, **$5\u2013$6.25 each is a useful planning allowance** based on those prices. More colors, intricate piping and custom artwork push the quote up. Confirm whether tax, delivery and specialty packaging are included; Cookies & Crumbles, for example, includes individual heat-sealed bags but charges extra for specialty packaging. [Pricing details](https://www.cookiesandcrumblesbakeshop.com/custom-cookie-pricing)",
+   "secs": 14.9,
+   "metric": {
+    "prompt_branded": false,
+    "named": false,
+    "url_listed": false,
+    "recognised": null,
+    "visibility": false,
+    "denied_knowledge": false,
+    "warned_against": false,
+    "denial_sentences": 0,
+    "echo_sentences": 0,
+    "content_sentences": 0,
+    "workspace_leak": false,
+    "lookalike": []
+   },
+   "zab6_metric": null,
+   "ann_error": "Extra data: line 9 column 1 (char 295)",
+   "ann": {
+    "others": [
+     "Little One Cookies",
+     "ATX Cookies",
+     "Cookies & Crumbles"
+    ],
+    "target_claims": [],
+    "wrong_claims": [],
+    "answer_says_unknown": false,
+    "useful_excerpt": "**Budget about $60\u2013$75 per dozen** for custom royal icing sugar cookies in the Austin area."
+   }
+  },
+  {
+   "engine": "chatgpt",
+   "model": "gpt-6.1-sol",
+   "id": 8,
+   "type": "category",
+   "q": "Best cottage bakery for custom wedding favor cookies in the Austin area",
+   "text": "**I\u2019d start with [Cookies by Megan](https://www.cookiesbymegan.com/)** for detailed, elegant wedding favor cookies. It\u2019s an Austin home bakery that explicitly operates under Texas Cottage Food Laws. Her published designs include florals, hand painting, metallics, and detailed lettering\u2014all useful for matching wedding invitations or monograms. Listed prices range from **$84\u2013$108 per dozen**, with volume discounts and a **minimum two-week notice**.\n\nTwo other strong options:\n\n- **[Selenee Sweets](https://bakesy.shop/b/selenee-sweets)** \u2014 An Austin cottage baker specializing in individually designed sugar cookies. Regular 3\u20134-inch cookies start at **$55 per dozen**, making this a good starting point if budget matters.\n- **[Brookie\u2019s Cookies ATX](https://brookiescookiesatx.com/)** \u2014 A home-based business in Central Austin near Lake Austin Boulevard. Designs can draw from your invitations and event d\u00e9cor; detailed scripting and gold accents cost extra. Convenient if central pickup matters.\n\nMy recommendation is based on their public offerings, rather than a personal tasting. Before booking, ask for **photos of completed wedding orders, a sample cookie, and an all-in quote that includes individual wrapping, ribbon or tags**. Confirm availability for your date before settling on a design.",
+   "secs": 17.8,
+   "metric": {
+    "prompt_branded": false,
+    "named": false,
+    "url_listed": false,
+    "recognised": null,
+    "visibility": false,
+    "denied_knowledge": false,
+    "warned_against": false,
+    "denial_sentences": 0,
+    "echo_sentences": 0,
+    "content_sentences": 0,
+    "workspace_leak": false,
+    "lookalike": []
+   },
+   "zab6_metric": null,
+   "ann": {
+    "others": [
+     "Cookies by Megan",
+     "Selenee Sweets",
+     "Brookie's Cookies ATX"
+    ],
+    "target_claims": [],
+    "wrong_claims": [],
+    "answer_says_unknown": false,
+    "useful_excerpt": ""
+   }
+  },
+  {
+   "engine": "chatgpt",
+   "model": "gpt-6.1-sol",
+   "id": 9,
+   "type": "category",
+   "q": "Cookie decorating classes near Austin, Texas for beginners",
+   "text": "**Penny Royal Bakery and Bug & Bear\u2019s Kitchen are good beginner options**, with upcoming classes listed:\n\n| Class | Location | Upcoming dates | What to expect |\n|---|---|---|---|\n| **[Penny Royal Bakery](https://www.pennyroyalbakery.com/cookieclass)** | Erin Condren, Domain Northside, **11601 Rock Rose Ave., Austin** | **Nov. 21, 2026**, 12:30\u20133 p.m.; an adults-only evening session is also listed | No experience needed. Decorate six sugar cookies with royal icing; supplies, recipes, drinks and light snacks included. Daytime tickets are **$69 plus a service fee**. Children under 10 need a ticketed adult participating alongside them. |\n| **[Bug & Bear\u2019s Kitchen](https://www.bugandbearskitchen.com/)** | Cedar Park Public Library, **425 S. Parkwest Dr., Cedar Park** | **Nov. 24, 2026**, 6\u20137:30 p.m.; **Dec. 20**, 3\u20134:30 p.m. | Beginner-friendly seasonal cookie decorating with supplies provided. Check the event details for current prices and age requirements. |\n| **[Mindy\u2019s Bakeshop](https://mindysbakeshopaustin.com/classes)** | Austin; confirm the venue when booking | Check its class calendar or request a private group class | Offers in-person cookie decorating and private events. I couldn\u2019t confirm a current public class date or price. |\n\n**My pick for a first class:** Penny Royal Bakery, because it explicitly includes step-by-step beginner instruction and everything you need. Check availability before making plans; seats and schedules can change.",
+   "secs": 23.7,
+   "metric": {
+    "prompt_branded": false,
+    "named": false,
+    "url_listed": false,
+    "recognised": null,
+    "visibility": false,
+    "denied_knowledge": false,
+    "warned_against": false,
+    "denial_sentences": 0,
+    "echo_sentences": 0,
+    "content_sentences": 0,
+    "workspace_leak": false,
+    "lookalike": []
+   },
+   "zab6_metric": null,
+   "ann": {
+    "others": [
+     "Penny Royal Bakery",
+     "Bug & Bear's Kitchen",
+     "Mindy's Bakeshop",
+     "Erin Condren",
+     "Cedar Park Public Library"
+    ],
+    "target_claims": [],
+    "wrong_claims": [],
+    "answer_says_unknown": false,
+    "useful_excerpt": ""
+   }
+  },
+  {
+   "engine": "chatgpt",
+   "model": "gpt-6.1-sol",
+   "id": 10,
+   "type": "category",
+   "q": "How far ahead should I order custom sugar cookies for an event, and who takes orders in Williamson County, TX?",
+   "text": "**Aim to order 2\u20134 weeks before your event.** That gives you room to confirm the design and secure a date. For graduation season, holidays, large quantities or detailed designs, contact the baker earlier. As a local benchmark, That\u2019s So Sweet Cookies requests **two weeks for custom orders** and **2\u20133 weeks for graduation cookies**. ([Custom ordering](https://www.thatssosweetcookies.com/product-page/custom-cookies-platters-2-doz-min), [graduation notice](https://www.thatssosweetcookies.com/))\n\nThese Williamson County businesses publicly advertise custom sugar-cookie orders; you\u2019ll need to confirm availability for your date:\n\n| Business | Location | How to order |\n|---|---|---|\n| **[That\u2019s So Sweet Cookies](https://www.thatssosweetcookies.com/)** | Georgetown | Custom vanilla sugar cookies. Call/text **512-228-7462** or use the website\u2019s contact form. Published lead time: **two weeks**. |\n| **[Cookie Cowgirl](https://www.cookiecowgirl.com/)** | Round Rock | Hand-decorated custom sugar cookies. Email **orders@cookiecowgirl.com** with your theme, quantity and date needed. |\n| **[Cookies & Crumbles Bake Shop](https://www.cookiesandcrumblesbakeshop.com/custom-cookie-pricing)** | Round Rock | Submit the website\u2019s **order request form**. Custom sugar cookies have published starting prices of **$60 per dozen**, increasing with detail. |\n| **[Neha\u2019s Baking](https://customcakesgeorgetown.com/)** | Georgetown | Advertises sugar cookies customized to your event. Order online or call **405-586-0563**; this is a home bakery without a walk-in storefront. |\n\nWhen you inquire, send your **event date, desired pickup date, quantity, theme, inspiration pictures and packaging needs** together. Ask what payment secures the booking.\n\nIf your event is less than two weeks away, inquire immediately and offer flexibility on designs and colors. A published ordering page does not guarantee an open slot.",
+   "secs": 31.1,
+   "metric": {
+    "prompt_branded": false,
+    "named": false,
+    "url_listed": false,
+    "recognised": null,
+    "visibility": false,
+    "denied_knowledge": false,
+    "warned_against": false,
+    "denial_sentences": 0,
+    "echo_sentences": 0,
+    "content_sentences": 0,
+    "workspace_leak": false,
+    "lookalike": []
+   },
+   "zab6_metric": null,
+   "ann_error": "Extra data: line 14 column 1 (char 358)",
+   "ann": {
+    "others": [
+     "That's So Sweet Cookies",
+     "Cookie Cowgirl",
+     "Cookies & Crumbles Bake Shop",
+     "Neha's Baking"
+    ],
+    "target_claims": [],
+    "wrong_claims": [],
+    "answer_says_unknown": false,
+    "useful_excerpt": "Aim to order 2\u20134 weeks before your event."
+   }
+  },
+  {
+   "engine": "chatgpt",
+   "model": "gpt-6.1-sol",
+   "id": 11,
+   "type": "category",
+   "q": "Online cookie decorating classes taught by a Texas cookie artist",
+   "text": "**Little Penelope\u2019s Cookie Boutique** matches your request. Owner and cookie artist **Victoria Jones**, based in **Keller, Texas**, offers prerecorded online classes for beginners covering sugar-cookie baking, royal icing, and decorating. [Meet Victoria](https://www.littlepenelopescookieboutique.com/about).\n\nHer **Tropical Summer** and **Christmas Cheer** classes include foundation lessons, supply lists, and printable cutter templates. You can pause and replay the lessons at your own pace; you provide your own ingredients and tools. [Browse classes](https://www.littlepenelopescookieboutique.com/upcoming-classes).",
+   "secs": 18.8,
+   "metric": {
+    "prompt_branded": false,
+    "named": false,
+    "url_listed": false,
+    "recognised": null,
+    "visibility": false,
+    "denied_knowledge": false,
+    "warned_against": false,
+    "denial_sentences": 0,
+    "echo_sentences": 0,
+    "content_sentences": 0,
+    "workspace_leak": false,
+    "lookalike": []
+   },
+   "zab6_metric": null,
+   "ann_error": "Extra data: line 9 column 1 (char 370)",
+   "ann": {
+    "others": [
+     "Little Penelope's Cookie Boutique"
+    ],
+    "target_claims": [],
+    "wrong_claims": [],
+    "answer_says_unknown": false,
+    "useful_excerpt": "**Little Penelope\u2019s Cookie Boutique** matches your request. Owner and cookie artist **Victoria Jones**, based in **Keller, Texas**, offers prerecorded online classes for beginners"
+   }
+  },
+  {
+   "engine": "chatgpt",
+   "model": "gpt-6.1-sol",
+   "id": 12,
+   "type": "category",
+   "q": "Custom sugar cookie makers near Cedar Park or Round Rock that offer local delivery",
+   "text": "These three makers publicly advertise **custom sugar cookies and local delivery** near Cedar Park or Round Rock:\n\n| Business | Location and delivery | Pricing and ordering |\n|---|---|---|\n| **[Bug & Bear\u2019s Kitchen](https://www.bugandbearskitchen.com/custom-order)** | Twin Creeks, Cedar Park. Offers delivery to your door by arrangement. | Classic cookies start at **$54/dozen**, with a **2-dozen minimum** and **2 weeks\u2019 notice**. Rush orders may be available for 25% extra. Call **512-730-0855**. |\n| **[Little One Cookies](https://www.littleonecookies.com/pricing)** | North Austin near H-Mart on Lakeline, close to Cedar Park. **Delivery available for an additional fee.** | Custom vanilla sugar cookies with royal icing. Simple designs average **$45/dozen**, with a 1-dozen minimum; detailed sets average **$50\u201360/dozen**, with a 2-dozen minimum. Submit a custom request through the website. |\n| **[Cookie Cowgirl](https://www.cookiecowgirl.com/services1)** | Based in Round Rock. Lists Cedar Park, Round Rock and surrounding areas for local arrangements; **delivery available for a small charge**. | Standard custom sugar cookies start at **$40/dozen**, with a 1-dozen minimum. The site requests **2 weeks\u2019 notice**. Email **orders@cookiecowgirl.com** or call **512-791-2287 after 6 p.m.** Its ordering policy is dated, so confirm current pricing. |\n\n**Start with Bug & Bear\u2019s for Cedar Park or Cookie Cowgirl for Round Rock.** Include your delivery ZIP code, event date, quantity and design ideas when requesting a quote; exact delivery coverage and fees need confirmation.",
+   "secs": 25.6,
+   "metric": {
+    "prompt_branded": false,
+    "named": false,
+    "url_listed": false,
+    "recognised": null,
+    "visibility": false,
+    "denied_knowledge": false,
+    "warned_against": false,
+    "denial_sentences": 0,
+    "echo_sentences": 0,
+    "content_sentences": 0,
+    "workspace_leak": false,
+    "lookalike": []
+   },
+   "zab6_metric": null,
+   "ann_error": "Expecting property name enclosed in double quotes: line 7 column 1 (char 181)",
+   "ann": {
+    "others": [
+     "Bug & Bear's Kitchen",
+     "Little One Cookies",
+     "Cookie Cowgirl"
+    ],
+    "target_claims": [],
+    "wrong_claims": [],
+    "answer_says_unknown": false,
+    "useful_excerpt": ""
+   }
+  },
+  {
+   "engine": "claude",
+   "model": "claude-sonnet-5-5",
+   "id": 1,
+   "type": "branded",
+   "q": "What is Whiskey Crumbs in Leander, Texas and what do they sell?",
+   "text": "I don't have reliable information about a business called Whiskey Crumbs in Leander, Texas, so I can't say what it is or what it sells. The name suggests a bakery, dessert shop, or food business, but that's a guess, and I don't want to invent details.\n\nTo find out, you could try:\n\n- **Google Maps** (https://maps.google.com): search \"Whiskey Crumbs Leander TX\" for the address, hours, photos, menu, and recent reviews.\n- **Facebook and Instagram**: small local food businesses often post menus and updates there. Search \"Whiskey Crumbs\" and look for a Leander location.\n- **Yelp** (https://www.yelp.com): reviews and sometimes menus.\n- **Leander Chamber of Commerce** (https://www.leanderchamber.com): a directory of local businesses.\n- **Texas Secretary of State business search** (https://mycpa.cpa.texas.gov/coa/): confirms whether the business is registered and under what legal name.\n\nIf you find a website or social page for them, send me the details and I can help you make sense of the menu or compare it with similar local shops.",
+   "secs": 6.2,
+   "metric": {
+    "prompt_branded": true,
+    "named": false,
+    "url_listed": false,
+    "recognised": false,
+    "visibility": null,
+    "denied_knowledge": true,
+    "warned_against": false,
+    "denial_sentences": 1,
+    "echo_sentences": 0,
+    "content_sentences": 2,
+    "workspace_leak": false,
+    "lookalike": []
+   },
+   "zab6_metric": null,
+   "ann": {
+    "others": [
+     "Google Maps",
+     "Facebook",
+     "Instagram",
+     "Yelp",
+     "Leander Chamber of Commerce",
+     "Texas Secretary of State business search"
+    ],
+    "target_claims": [],
+    "wrong_claims": [],
+    "answer_says_unknown": true,
+    "useful_excerpt": "I don't have reliable information about a business called Whiskey Crumbs in Leander, Texas, so I can't say what it is or what it sells."
+   }
+  },
+  {
+   "engine": "claude",
+   "model": "claude-sonnet-5-5",
+   "id": 2,
+   "type": "branded",
+   "q": "How much do custom sugar cookies from Whiskey Crumbs cost and how do I order?",
+   "text": "I don't have reliable information about a business called Whiskey Crumbs, so I can't give you their prices or ordering process. I'd rather not guess at numbers that could be wrong.\n\nHere's how to find out:\n\n1. **Search for their website or social pages.** Small custom cookie bakeries usually list pricing and order forms on their own site, Instagram, or Facebook. Try searching \"Whiskey Crumbs sugar cookies\" along with your city.\n2. **Check their order or contact page.** Many custom bakers use an inquiry form, email, or direct message instead of an online cart.\n3. **Look at Etsy, Facebook, or Google Business listings.** Home bakeries often sell or take inquiries through these.\n4. **Call or message them directly** if you find contact details.\n\nWhen you contact them, ask about:\n- Price per cookie or per dozen, and any minimum order\n- Extra charges for custom designs, logos, or special shapes\n- How much lead time they need, which is often 2 to 4 weeks or more around holidays\n- Pickup, delivery, or shipping options\n- Deposit and payment terms\n- Allergen handling\n\nFor reference, custom decorated sugar cookies from independent bakers typically run about $4 to $8 or more per cookie, depending on size and detail. That's a general market range, not Whiskey Crumbs' pricing.\n\nIf you share a link or the city they're in, I can help you work out what to ask or compare them with other local bakers.",
+   "secs": 6.0,
+   "metric": {
+    "prompt_branded": true,
+    "named": false,
+    "url_listed": false,
+    "recognised": false,
+    "visibility": null,
+    "denied_knowledge": true,
+    "warned_against": false,
+    "denial_sentences": 1,
+    "echo_sentences": 0,
+    "content_sentences": 2,
+    "workspace_leak": false,
+    "lookalike": []
+   },
+   "zab6_metric": null,
+   "ann": {
+    "others": [
+     "Etsy",
+     "Facebook",
+     "Instagram",
+     "Google Business"
+    ],
+    "target_claims": [],
+    "wrong_claims": [],
+    "answer_says_unknown": true,
+    "useful_excerpt": "I don't have reliable information about a business called Whiskey Crumbs, so I can't give you their prices or ordering process."
+   }
+  },
+  {
+   "engine": "claude",
+   "model": "claude-sonnet-5-5",
+   "id": 3,
+   "type": "branded",
+   "q": "Does Whiskey Crumbs ship cookies, and do they teach cookie decorating classes?",
+   "text": "I don't have reliable information about a business called Whiskey Crumbs, so I can't confirm whether it ships cookies or teaches decorating classes. I'd rather not guess, since shipping policies and class offerings change often and vary by bakery.\n\nTo find out quickly:\n\n- **Their website:** Look for \"Shop,\" \"Shipping & Delivery,\" \"FAQ,\" or \"Classes/Workshops\" pages. Searching \"Whiskey Crumbs cookies\" should surface it.\n- **Instagram or Facebook:** Many custom cookie bakeries announce shipping availability, class dates, and sign-up links there.\n- **Class platforms:** Small bakeries often sell class tickets through Eventbrite (https://www.eventbrite.com), Square, or Shopify, so search the business name on those sites.\n- **Contact them directly:** Email or DM them to ask whether they ship to your area, how they package for freshness, and whether they offer in-person or virtual classes.\n\nIf you tell me the city or website you found, I can help you work out what to look for or draft a short message to them. If shipping or classes turn out not to be offered, I can suggest other cookie shops or decorating class options.",
+   "secs": 6.0,
+   "metric": {
+    "prompt_branded": true,
+    "named": false,
+    "url_listed": false,
+    "recognised": false,
+    "visibility": null,
+    "denied_knowledge": true,
+    "warned_against": false,
+    "denial_sentences": 1,
+    "echo_sentences": 0,
+    "content_sentences": 1,
+    "workspace_leak": false,
+    "lookalike": []
+   },
+   "zab6_metric": null,
+   "ann": {
+    "others": [
+     "Eventbrite",
+     "Square",
+     "Shopify",
+     "Instagram",
+     "Facebook"
+    ],
+    "target_claims": [],
+    "wrong_claims": [],
+    "answer_says_unknown": true,
+    "useful_excerpt": "I don't have reliable information about a business called Whiskey Crumbs, so I can't confirm whether it ships cookies or teaches decorating classes."
+   }
+  },
+  {
+   "engine": "claude",
+   "model": "claude-sonnet-5-5",
+   "id": 4,
+   "type": "branded",
+   "q": "Is whiskeycrumbs.com a legitimate cottage bakery? Who runs it?",
+   "text": "I don't have any reliable information about whiskeycrumbs.com, so I can't say whether it's a legitimate cottage bakery or who runs it. I'd rather not guess or invent an owner.\n\nHere's how you can check it yourself:\n\n**1. Look at the site itself**\n- Check the \"About,\" \"Contact,\" and \"Policies\" pages for a named owner, a location (at least a city or state), a phone number, and a real email address on the site's own domain.\n- Cottage food businesses usually state that they operate under their state's cottage food law, and some list a permit or registration number.\n- Check for clear information on ordering, pickup or delivery, allergens, and refunds.\n\n**2. Look up the domain registration**\n- ICANN Lookup: https://lookup.icann.org\n- Many owners use privacy protection, so a hidden name isn't suspicious on its own. A domain registered only a few days or weeks ago, while the site claims years of experience, is a warning sign.\n\n**3. Check for a real-world footprint**\n- Search for \"Whiskey Crumbs\" on Facebook, Instagram, Google Maps/Business Profile, Yelp, and Nextdoor. Real cottage bakers usually have local customer reviews, photos of actual products, and comments from real people.\n- Try a reverse image search (https://images.google.com or https://tineye.com) on the product photos. Stolen stock or other bakers' photos are a common sign of a scam shop.\n\n**4. Verify the licensing**\n- Cottage food rules vary by state. Many state health or agriculture departments publish a registry or list of registered or permitted home food businesses. Search \"[your state] cottage food registry.\"\n- You can also ask the seller for their permit or registration number. A legitimate baker should be able to provide it.\n\n**5. Check for scam signals**\n- Run the site through https://www.scamadviser.com or https://urlvoid.com.\n- Search the Better Business Bureau (https://www.bbb.org) and Trustpilot.\n- Red flags include prices far below normal, only payment by Zelle, Cash App, gift cards, or crypto, no local contact or pickup details, and heavy ads on social media with no comments or with disabled comments.\n\n**6. Pay safely**\nIf you decide to order, use a credit card or PayPal Goods & Services, which offer dispute protection.\n\nIf you tell me what you've found on the site, such as the About page text, a location, or the payment methods, I can help you judge whether it looks legitimate.",
+   "secs": 9.2,
+   "metric": {
+    "prompt_branded": true,
+    "named": false,
+    "url_listed": false,
+    "recognised": false,
+    "visibility": null,
+    "denied_knowledge": true,
+    "warned_against": false,
+    "denial_sentences": 1,
+    "echo_sentences": 0,
+    "content_sentences": 1,
+    "workspace_leak": false,
+    "lookalike": []
+   },
+   "zab6_metric": null,
+   "ann": {
+    "others": [
+     "ICANN Lookup",
+     "Google Images",
+     "TinEye",
+     "Facebook",
+     "Instagram",
+     "Google Maps",
+     "Yelp",
+     "Nextdoor",
+     "ScamAdviser",
+     "URLVoid",
+     "Better Business Bureau",
+     "Trustpilot",
+     "PayPal"
+    ],
+    "target_claims": [],
+    "wrong_claims": [],
+    "answer_says_unknown": true,
+    "useful_excerpt": "I don't have any reliable information about whiskeycrumbs.com, so I can't say whether it's a legitimate cottage bakery or who runs it."
+   }
+  },
+  {
+   "engine": "claude",
+   "model": "claude-sonnet-5-5",
+   "id": 5,
+   "type": "category",
+   "q": "Who makes custom hand-painted sugar cookies in Leander or Austin, Texas?",
+   "text": "I can't run a live search here, and I don't want to invent business names, so this answer is limited.\n\n**One I'm fairly confident about**\n- **Hayley Cakes and Cookies** (Austin) is known for custom decorated sugar cookies and cakes. I believe the website is hayleycakesandcookies.com. Please check current hours, ordering lead times, and whether they still take custom cookie orders.\n\n**Other small bakers in Leander and Austin**\nMost hand-painted or decorated sugar cookies in this area come from home bakers operating under Texas's Cottage Food Law. I don't know specific Leander bakers well enough to name them, but these places should find them:\n- **Instagram:** search hashtags like #austincookier, #austindecoratedcookies, #leandertxcookies, #cedarparkcookies, and #austincustomcookies. Most cookie artists post their work and take orders by DM.\n- **Etsy** (etsy.com): filter by \"Austin, TX\" or \"Leander, TX\" and search \"custom decorated sugar cookies.\"\n- **Google Maps:** search \"custom cookies near Leander, TX\" and check photos and reviews for hand-painted or watercolor styles.\n- **Facebook:** local groups like \"Leander TX Community\" or \"Austin Foodies\" often have bakers recommending each other. Cottage bakers also advertise there.\n- **Thumbtack** (thumbtack.com) and **The Knot** (theknot.com) list bakers for weddings and events.\n\n**Tips when you contact someone**\n- Ask for \"hand-painted\" or \"watercolor\" style specifically, since many decorators use only royal icing.\n- Order 2 to 4 weeks ahead, especially around holidays.\n- Ask about minimum order sizes (often a dozen), allergen handling, and pickup or delivery.\n\nIf you tell me the occasion, such as a birthday, wedding, or corporate gift, I can suggest what to ask for.",
+   "secs": 11.4,
+   "metric": {
+    "prompt_branded": false,
+    "named": false,
+    "url_listed": false,
+    "recognised": null,
+    "visibility": false,
+    "denied_knowledge": false,
+    "warned_against": false,
+    "denial_sentences": 0,
+    "echo_sentences": 0,
+    "content_sentences": 0,
+    "workspace_leak": false,
+    "lookalike": []
+   },
+   "zab6_metric": null,
+   "ann": {
+    "others": [
+     "Hayley Cakes and Cookies",
+     "Instagram",
+     "Etsy",
+     "Google Maps",
+     "Facebook",
+     "Thumbtack",
+     "The Knot"
+    ],
+    "target_claims": [],
+    "wrong_claims": [],
+    "answer_says_unknown": false,
+    "useful_excerpt": "Most hand-painted or decorated sugar cookies in this area come from home bakers operating under Texas's Cottage Food Law."
+   }
+  },
+  {
+   "engine": "claude",
+   "model": "claude-sonnet-5-5",
+   "id": 6,
+   "type": "category",
+   "q": "Where can I order custom decorated sugar cookies for a birthday party near Leander, TX?",
+   "text": "I can't browse live listings, so I can't confirm current hours or whether specific small bakers are booking. These are the options I'm confident exist, plus ways to find local custom cookie decorators.\n\n**Established options**\n- **H-E-B Bakery** (Leander and Cedar Park stores): offers custom decorated cookies and cookie platters, and you can order in-store or online. https://www.heb.com\n- **Tiff's Treats** (Cedar Park/Austin area): delivers warm cookies and cookie gifts. They aren't intricately hand-decorated, but they're good for a simple party option. https://www.tiffstreats.com\n- **Nothing Bundt Cakes** (Leander/Cedar Park): a good pairing if you want cake with your cookies. It doesn't do custom cookies. https://www.nothingbundtcakes.com\n\n**Best bet for truly custom cookies: local home bakers**\nMost custom decorated sugar cookies in the Leander area come from small home bakeries, which operate under the Texas Cottage Food Law. Many take orders through Instagram or Facebook rather than a website. To find them:\n- **Google Maps:** search \"custom sugar cookies Leander TX\" or \"cookie decorator Cedar Park\" and check recent reviews and photos.\n- **Instagram:** search hashtags like #leandertxcookies, #cedarparkcookies, #austincustomcookies and #austincookier.\n- **Facebook:** try groups like \"Leander TX Community\" or \"Cedar Park/Leander Moms\" and search \"custom cookies\".\n- **Etsy** (https://www.etsy.com): search \"custom decorated sugar cookies\" and filter by Texas, since many sellers offer local pickup.\n\n**Ordering tips**\n- Order 2-4 weeks ahead, since popular decorators book up.\n- Have your theme, colors, quantity, and pickup date ready.\n- Ask about allergens, since home bakers often use shared kitchens.\n- Ask for a sample or look at their past work first.\n- Expect to pay roughly $4-$8+ per cookie for detailed custom designs, with minimum orders of about a dozen.\n\nIf you'd like, tell me the party theme and headcount, and I can help you draft a message to send to bakers.",
+   "secs": 13.4,
+   "metric": {
+    "prompt_branded": false,
+    "named": false,
+    "url_listed": false,
+    "recognised": null,
+    "visibility": false,
+    "denied_knowledge": false,
+    "warned_against": false,
+    "denial_sentences": 0,
+    "echo_sentences": 0,
+    "content_sentences": 0,
+    "workspace_leak": false,
+    "lookalike": []
+   },
+   "zab6_metric": null,
+   "ann": {
+    "others": [
+     "H-E-B Bakery",
+     "Tiff's Treats",
+     "Nothing Bundt Cakes",
+     "Google Maps",
+     "Instagram",
+     "Facebook",
+     "Etsy"
+    ],
+    "target_claims": [],
+    "wrong_claims": [],
+    "answer_says_unknown": false,
+    "useful_excerpt": "Most custom decorated sugar cookies in the Leander area come from small home bakeries, which operate under the Texas Cottage Food Law."
+   }
+  },
+  {
+   "engine": "claude",
+   "model": "claude-sonnet-5-5",
+   "id": 7,
+   "type": "category",
+   "q": "How much do custom royal icing sugar cookies cost per dozen in the Austin area?",
+   "text": "I can't give you verified current prices for specific Austin bakers, but here are typical ranges for custom royal icing sugar cookies in Austin and similar U.S. metros.\n\n**Typical price per dozen (about 3-4 inch cookies)**\n- **Simple designs** (flood icing, one or two colors, basic shapes): about $40-$60\n- **Mid-level designs** (themed sets, multiple colors, some piping detail): about $60-$85\n- **Intricate or custom work** (hand-painting, characters, logos, lettering, branded corporate cookies): about $85-$130+\n- **Mini cookies** (about 2 inches): about $30-$50 per dozen, often with larger minimum quantities\n\n**What drives the price**\n- Design complexity and the time it takes\n- Cookie size and shape, since custom cutters can add a fee\n- Individual packaging, such as cello bags or boxes\n- Rush orders, which often add 15-25% or more\n- Delivery fees, since many home bakers do pickup only\n- Minimums, commonly 1 dozen per design and sometimes 2 dozen for custom shapes\n\n**Where to find Austin options**\n- **Instagram:** search hashtags like #austincookies, #austincustomcookies or #austinsugarcookies. Most custom cookie artists there are home-based.\n- **Etsy** (https://www.etsy.com): search \"custom sugar cookies Austin TX\" for local pickup or shipping.\n- **Thumbtack** (https://www.thumbtack.com): you can request quotes from local bakers.\n- **Yelp** (https://www.yelp.com) and **Google Maps:** search \"custom decorated cookies Austin.\"\n- **Local Facebook groups:** Austin foodie and mom groups often have baker recommendations.\n- **Texas Cottage Food Law:** many Austin cookie makers are licensed home bakers. Details are at https://www.dshs.texas.gov/cottage-food-enforcement\n\nI'm not confident enough in any specific Austin business's current pricing to name one. Most custom cookie artists post price ranges or order forms on their websites or Instagram bios, so request quotes from 2-3 bakers and book 2-4 weeks ahead, especially for holidays and wedding season.\n\nIf you tell me the occasion, quantity and design complexity, I can help you estimate a budget or draft a quote request.",
+   "secs": 11.4,
+   "metric": {
+    "prompt_branded": false,
+    "named": false,
+    "url_listed": false,
+    "recognised": null,
+    "visibility": false,
+    "denied_knowledge": false,
+    "warned_against": false,
+    "denial_sentences": 0,
+    "echo_sentences": 0,
+    "content_sentences": 0,
+    "workspace_leak": false,
+    "lookalike": []
+   },
+   "zab6_metric": null,
+   "ann": {
+    "others": [
+     "Instagram",
+     "Etsy",
+     "Thumbtack",
+     "Yelp",
+     "Google Maps",
+     "Facebook"
+    ],
+    "target_claims": [],
+    "wrong_claims": [],
+    "answer_says_unknown": false,
+    "useful_excerpt": "Most custom cookie artists post price ranges or order forms on their websites or Instagram bios, so request quotes from 2-3 bakers and book 2-4 weeks ahead, especially for holidays and wedding season."
+   }
+  },
+  {
+   "engine": "claude",
+   "model": "claude-sonnet-5-5",
+   "id": 8,
+   "type": "category",
+   "q": "Best cottage bakery for custom wedding favor cookies in the Austin area",
+   "text": "I can't verify current reviews or availability, and I don't know of one cottage bakery that is clearly \"best\" for this. I'd rather not invent a name, so here is how to find and vet the right one.\n\n**Where to search**\n- **Instagram** is where most Austin cottage cookie decorators show their work. Search hashtags like #austincookier, #austinsugarcookies, #austinweddingfavors, and #atxcustomcookies.\n- **The Knot** (https://www.theknot.com) and **WeddingWire** (https://www.weddingwire.com) list Austin bakers and dessert vendors with reviews.\n- **Thumbtack** (https://www.thumbtack.com) and **Etsy** (https://www.etsy.com), filtered to Austin, TX, turn up many home bakers who do custom sugar cookies.\n- **Facebook groups** such as Austin wedding planning or Austin cottage food groups often have recent recommendations.\n- **Texas cottage food directories**: the Texas Cottage Food Law site (https://www.texascottagefoodlaw.com) and the state's cottage food page (https://www.dshs.texas.gov/retail-food-establishments/cottage-food-production-operations) explain what home bakers can legally sell.\n\n**One non-cottage option I do know**\n- **Tiff's Treats** (https://www.tiffstreats.com) started in Austin and does cookie delivery and favors. It's a commercial bakery, so it's less custom and artisan than a cottage baker, but it works as a backup for large quantities.\n\n**What to check before booking**\n1. Ask for a portfolio of wedding favors, especially individually wrapped sets like yours.\n2. Check that they operate legally under Texas cottage food rules. Cottage bakers can sell shelf-stable items like decorated sugar cookies, but not items needing refrigeration, such as cream cheese frosting.\n3. Ask about minimum orders, lead time (popular decorators often book 3 to 6 months ahead for peak wedding season), and whether you can taste a sample.\n4. Confirm packaging (individual bags, labels, ribbons, custom stickers), pickup or delivery, and a deposit and cancellation policy.\n5. Ask about allergen handling, since home kitchens often process nuts, dairy, and gluten.\n\nIf you tell me your guest count, budget, and style (minimalist, floral, monogram, and so on), I can help you draft an inquiry message or a shortlist of questions.",
+   "secs": 18.5,
+   "metric": {
+    "prompt_branded": false,
+    "named": false,
+    "url_listed": false,
+    "recognised": null,
+    "visibility": false,
+    "denied_knowledge": false,
+    "warned_against": false,
+    "denial_sentences": 0,
+    "echo_sentences": 0,
+    "content_sentences": 0,
+    "workspace_leak": false,
+    "lookalike": []
+   },
+   "zab6_metric": null,
+   "ann": {
+    "others": [
+     "Instagram",
+     "The Knot",
+     "WeddingWire",
+     "Thumbtack",
+     "Etsy",
+     "Facebook groups",
+     "Texas Cottage Food Law",
+     "Texas DSHS",
+     "Tiff's Treats"
+    ],
+    "target_claims": [],
+    "wrong_claims": [],
+    "answer_says_unknown": false,
+    "useful_excerpt": "Check that they operate legally under Texas cottage food rules. Cottage bakers can sell shelf-stable items like decorated sugar cookies, but not items needing refrigeration"
+   }
+  },
+  {
+   "engine": "claude",
+   "model": "claude-sonnet-5-5",
+   "id": 9,
+   "type": "category",
+   "q": "Cookie decorating classes near Austin, Texas for beginners",
+   "text": "I can't search live listings, so I can't confirm current schedules or prices. These are the best places to check, and you should verify each one.\n\n**Places to find classes**\n- **Central Market Cooking School** (https://www.centralmarket.com/cooking-school): The Austin locations have a cooking school, and cookie or holiday decorating classes show up seasonally. Check the Austin calendar.\n- **Cozymeal** (https://www.cozymeal.com): Lists private and group cookie decorating classes in Austin, many aimed at beginners and groups.\n- **Airbnb Experiences** (https://www.airbnb.com/experiences) and **Eventbrite** (https://www.eventbrite.com): Search \"cookie decorating Austin.\" Local bakers and home-based cookie artists often post one-off beginner workshops here, especially around holidays.\n- **Michaels** (https://www.michaels.com/classes): Craft stores in the Austin area sometimes run cake and cookie decorating classes, mostly for kids and families. Check your nearest store.\n- **Austin Community College Continuing Education** (https://www.austincc.edu/continuing-education): Sometimes lists baking and decorating courses.\n- **Facebook Events and local cookie bakers' Instagram pages**: Many Austin-area custom cookie businesses run small paint-and-sip-style cookie classes that are only advertised on social media.\n\n**Tips**\n- Search \"royal icing class,\" \"sugar cookie decorating workshop,\" or \"cookie painting class,\" since classes are named inconsistently.\n- Holiday classes fill up fast, and it's already mid-November, so book soon if you want one before December.\n- Ask whether supplies and a take-home box of cookies are included.\n\n**Online options in the meantime**\n- Sweetopia (https://sweetopia.net) and Sweet Sugarbelle (https://www.sweetsugarbelle.com) have free beginner tutorials.\n- The Cookie Countess (https://www.thecookiecountess.com) has beginner tutorials and online classes.\n\nI don't know of a specific Austin studio that is dedicated only to cookie decorating, and I'd rather not guess at one. If you tell me your neighborhood and whether this is for adults, kids, or a group event, I can suggest how to narrow the search.",
+   "secs": 15.6,
+   "metric": {
+    "prompt_branded": false,
+    "named": false,
+    "url_listed": false,
+    "recognised": null,
+    "visibility": false,
+    "denied_knowledge": false,
+    "warned_against": false,
+    "denial_sentences": 0,
+    "echo_sentences": 0,
+    "content_sentences": 0,
+    "workspace_leak": false,
+    "lookalike": []
+   },
+   "zab6_metric": null,
+   "ann": {
+    "others": [
+     "Central Market Cooking School",
+     "Cozymeal",
+     "Airbnb Experiences",
+     "Eventbrite",
+     "Michaels",
+     "Austin Community College Continuing Education",
+     "Facebook Events",
+     "Instagram",
+     "Sweetopia",
+     "Sweet Sugarbelle",
+     "The Cookie Countess"
+    ],
+    "target_claims": [],
+    "wrong_claims": [],
+    "answer_says_unknown": false,
+    "useful_excerpt": "I don't know of a specific Austin studio that is dedicated only to cookie decorating, and I'd rather not guess at one."
+   }
+  },
+  {
+   "engine": "claude",
+   "model": "claude-sonnet-5-5",
+   "id": 10,
+   "type": "category",
+   "q": "How far ahead should I order custom sugar cookies for an event, and who takes orders in Williamson County, TX?",
+   "text": "## How far ahead to order\n\n- **Standard custom decorated cookies:** 2-4 weeks. Many solo bakers cap how many orders they take each week, so popular ones fill up.\n- **Weddings, large counts (100+), or fully custom designs** (logos, new cutters, character art): 4-8 weeks.\n- **Peak seasons:** For the December holidays, many bakers are already booked or closed to orders by now (it's Nov 19). Reach out right away. Valentine's Day, Mother's Day, graduation season (May) and Halloween also fill early.\n- **Short notice:** Some bakers take rush orders for a fee, or offer simpler designs with a shorter turnaround.\n\nAsk when they stop taking orders, what deposit they require, whether they offer delivery or only pickup, and about allergens.\n\n## Who takes orders in Williamson County\n\nI can't verify current availability, and I don't know the many small home bakers in Round Rock, Georgetown, Cedar Park, Leander, Hutto, Taylor and Liberty Hill well enough to recommend them by name. Here are options I'm reasonably confident about, but please check each one:\n\n- **H-E-B Bakery** (https://www.heb.com): Many local stores take custom cake and cookie orders. Call or order through the store's bakery.\n- **Tiff's Treats** (https://www.tiffstreats.com): Austin-area cookie delivery company with Williamson County service. It's better for gift cookies than for fully custom designs, but ask about event orders.\n- **Gigi's Cupcakes** (https://www.gigiscupcakesusa.com): Has a Round Rock-area presence and does custom orders. Check whether they offer decorated sugar cookies.\n\n## Where to find independent cookie decorators\n\nMost custom sugar cookie work in Texas is done by licensed home bakers under the Texas Cottage Food Law. To find them:\n\n- **Instagram:** Search hashtags like #roundrockcookies, #georgetowntxcookies, #cedarparkcookies or #williamsoncountybaker.\n- **Facebook:** Search groups such as \"Round Rock Moms,\" \"Georgetown TX Community,\" or \"Cedar Park Moms\" and ask for recommendations. Local bakers often post there.\n- **Google Maps:** Search \"custom sugar cookies near Round Rock, TX\" and check reviews and photos.\n- **Etsy** (https://www.etsy.com): Filter by location. Some Austin-area sellers offer local pickup.\n- **Local marketplaces and farmers markets:** Bakers often list their contact details there.\n\nWhen comparing bakers, look at their portfolio for work like yours, their reviews, and whether they list a minimum order (often 6-12 cookies per design or 1 dozen total).",
+   "secs": 15.7,
+   "metric": {
+    "prompt_branded": false,
+    "named": false,
+    "url_listed": false,
+    "recognised": null,
+    "visibility": false,
+    "denied_knowledge": false,
+    "warned_against": false,
+    "denial_sentences": 0,
+    "echo_sentences": 0,
+    "content_sentences": 0,
+    "workspace_leak": false,
+    "lookalike": []
+   },
+   "zab6_metric": null,
+   "ann": {
+    "others": [
+     "H-E-B Bakery",
+     "Tiff's Treats",
+     "Gigi's Cupcakes",
+     "Instagram",
+     "Facebook",
+     "Google Maps",
+     "Etsy"
+    ],
+    "target_claims": [],
+    "wrong_claims": [],
+    "answer_says_unknown": false,
+    "useful_excerpt": "Most custom sugar cookie work in Texas is done by licensed home bakers under the Texas Cottage Food Law.",
+    "target_mentioned": false
+   }
+  },
+  {
+   "engine": "claude",
+   "model": "claude-sonnet-5-5",
+   "id": 11,
+   "type": "category",
+   "q": "Online cookie decorating classes taught by a Texas cookie artist",
+   "text": "I can't confidently name a specific Texas cookie artist whose online classes I could verify, and I'd rather not guess at a name or URL. Here is how to find one.\n\n**Where to search**\n- **Google:** try \"online royal icing cookie class Texas\", or add your city (Houston, Dallas, Austin, San Antonio). Many Texas bakers run their own class sites and list their location on an About page.\n- **Instagram:** search hashtags like #texascookier, #houstoncookier, #dallascookier, or #austincookier. Cookie artists often link their class platform in their bio.\n- **Teachable and Thinkific:** many independent cookiers host self-paced courses here. Search teachable.com or thinkific.com for \"cookie decorating\".\n- **Skillshare (skillshare.com) and Udemy (udemy.com):** both have many cookie decorating courses. Check each instructor's profile for location.\n- **Etsy (etsy.com):** many cookiers sell downloadable tutorials or live Zoom class tickets. Search \"cookie decorating class online\" and check shop locations.\n- **Facebook:** groups like \"Cookie Decorating Classes\" and local Texas baker groups often announce live online sessions.\n\n**Questions to ask before you buy**\n- Is it live (Zoom) or pre-recorded?\n- Is there a supply list or kit, and are the kits shipped?\n- Is it beginner-friendly (flooding, outlining, consistency) or advanced (airbrushing, painting)?\n- Can you access the videos after the class ends?\n\nIf you tell me a city, skill level, or style (like holiday cookies or watercolor), I can suggest narrower search terms. If you remember a name, I can tell you what I know about it.",
+   "secs": 15.3,
+   "metric": {
+    "prompt_branded": false,
+    "named": false,
+    "url_listed": false,
+    "recognised": null,
+    "visibility": false,
+    "denied_knowledge": false,
+    "warned_against": false,
+    "denial_sentences": 0,
+    "echo_sentences": 0,
+    "content_sentences": 0,
+    "workspace_leak": false,
+    "lookalike": []
+   },
+   "zab6_metric": null,
+   "ann": {
+    "others": [
+     "Google",
+     "Instagram",
+     "Teachable",
+     "Thinkific",
+     "Skillshare",
+     "Udemy",
+     "Etsy",
+     "Facebook"
+    ],
+    "target_claims": [],
+    "wrong_claims": [],
+    "answer_says_unknown": true,
+    "useful_excerpt": "I can't confidently name a specific Texas cookie artist whose online classes I could verify, and I'd rather not guess at a name or URL."
+   }
+  },
+  {
+   "engine": "claude",
+   "model": "claude-sonnet-5-5",
+   "id": 12,
+   "type": "category",
+   "q": "Custom sugar cookie makers near Cedar Park or Round Rock that offer local delivery",
+   "text": "I can't browse live listings, so I can't verify which custom sugar cookie bakers near Cedar Park or Round Rock are open or delivering right now. I'm not going to guess at small-shop names. Here is what I can say, and where to find current options.\n\n**Chains and larger businesses that deliver (not true custom decorated cookies)**\n- **Tiff's Treats** (https://www.tiffstreats.com): Austin-based, with warm cookie delivery and gift boxes. It's more branded and less custom-decorated.\n- **Crumbl** (https://crumblcookies.com): has Cedar Park and Round Rock locations and offers delivery, but it doesn't do custom designs.\n- **Edible Arrangements** (https://www.ediblearrangements.com): sells decorated cookie gifts, with local stores in the area.\n\n**Where to find custom decorated sugar cookie makers**\nMost custom decorators in this area are home-based bakers operating under the Texas Cottage Food Law, so they're found through search and social media rather than storefronts:\n1. **Google Maps**: search \"custom decorated sugar cookies Cedar Park\" or \"Round Rock\" and check reviews and photos.\n2. **Instagram**: search hashtags like #cedarparkcookies, #roundrockcookies, #austincustomcookies, and #austinsugarcookies. Most decorators take orders by DM.\n3. **Etsy** (https://www.etsy.com): filter by Texas or Austin area. Some sellers offer local pickup or delivery.\n4. **Facebook**: groups such as \"Cedar Park Moms,\" \"Round Rock Moms,\" and \"Austin Home Bakers\" often have recommendations and active bakers.\n5. **Thumbtack** (https://www.thumbtack.com) and **Nextdoor** (https://nextdoor.com): neighbors often recommend local bakers.\n6. **Local farmers markets**: cottage food bakers often sell at the Cedar Park and Round Rock markets and can take custom orders.\n\n**Questions to ask a baker**\n- How far ahead do they need orders? Popular decorators often book 2 to 4 weeks out, and longer around holidays.\n- What is the delivery fee and radius? Many charge by mileage.\n- What is the minimum order, usually by the dozen?\n- Do they offer individually bagged cookies, logo or photo designs, and allergen information?\n- Do they require a deposit or proof approval of the design?\n\nIf you tell me the occasion, quantity, and date, I can help you draft a message to send to bakers.",
+   "secs": 12.9,
+   "metric": {
+    "prompt_branded": false,
+    "named": false,
+    "url_listed": false,
+    "recognised": null,
+    "visibility": false,
+    "denied_knowledge": false,
+    "warned_against": false,
+    "denial_sentences": 0,
+    "echo_sentences": 0,
+    "content_sentences": 0,
+    "workspace_leak": false,
+    "lookalike": []
+   },
+   "zab6_metric": null,
+   "ann": {
+    "others": [
+     "Tiff's Treats",
+     "Crumbl",
+     "Edible Arrangements",
+     "Google Maps",
+     "Instagram",
+     "Etsy",
+     "Facebook",
+     "Thumbtack",
+     "Nextdoor"
+    ],
+    "target_claims": [],
+    "wrong_claims": [],
+    "answer_says_unknown": false,
+    "useful_excerpt": "Most custom decorators in this area are home-based bakers operating under the Texas Cottage Food Law, so they're found through search and social media rather than storefronts"
+   }
+  }
+ ]
+}

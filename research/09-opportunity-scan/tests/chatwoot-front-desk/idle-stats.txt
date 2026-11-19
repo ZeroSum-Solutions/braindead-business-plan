@@ -1,0 +1,15 @@
+cwtest-postgres-1 87.79MiB / 15.66GiB 0.12%
+cwtest-rails-1 410.9MiB / 15.66GiB 0.02%
+cwtest-redis-1 6.227MiB / 15.66GiB 0.26%
+cwtest-sidekiq-1 462.1MiB / 15.66GiB 0.32%
+---
+cwtest-postgres-1 78.38MiB / 15.66GiB 0.36%
+cwtest-rails-1 410.9MiB / 15.66GiB 0.06%
+cwtest-redis-1 6.023MiB / 15.66GiB 0.30%
+cwtest-sidekiq-1 461.8MiB / 15.66GiB 0.24%
+---
+cwtest-postgres-1 77.83MiB / 15.66GiB 0.50%
+cwtest-rails-1 410.9MiB / 15.66GiB 0.13%
+cwtest-redis-1 6.043MiB / 15.66GiB 0.32%
+cwtest-sidekiq-1 462MiB / 15.66GiB 0.31%
+---

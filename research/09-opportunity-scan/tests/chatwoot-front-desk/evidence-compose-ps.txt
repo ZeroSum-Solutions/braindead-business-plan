@@ -1,0 +1,6 @@
+NAME                IMAGE                      COMMAND                  SERVICE    CREATED          STATUS                      PORTS
+cwtest-base-1       chatwoot/chatwoot:latest   "irb"                    base       13 minutes ago   Exited (0) 13 minutes ago   
+cwtest-postgres-1   pgvector/pgvector:pg16     "docker-entrypoint.s…"   postgres   13 minutes ago   Up 13 minutes               127.0.0.1:5432->5432/tcp
+cwtest-rails-1      chatwoot/chatwoot:latest   "docker/entrypoints/…"   rails      8 minutes ago    Up 8 minutes                127.0.0.1:3000->3000/tcp
+cwtest-redis-1      redis:alpine               "docker-entrypoint.s…"   redis      8 minutes ago    Up 8 minutes                127.0.0.1:6379->6379/tcp
+cwtest-sidekiq-1    chatwoot/chatwoot:latest   "bundle exec sidekiq…"   sidekiq    8 minutes ago    Up 8 minutes                3000/tcp

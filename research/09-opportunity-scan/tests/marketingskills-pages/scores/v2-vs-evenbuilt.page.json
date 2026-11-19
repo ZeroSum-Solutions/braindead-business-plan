@@ -1,0 +1,42 @@
+{
+ "ld_blocks": 4,
+ "ld_parse_errors": 0,
+ "ld_types": [
+  "Answer",
+  "BreadcrumbList",
+  "FAQPage",
+  "ListItem",
+  "Person",
+  "PostalAddress",
+  "ProfessionalService",
+  "Question",
+  "WebPage"
+ ],
+ "has_faqpage": true,
+ "has_logo": false,
+ "has_sameas": false,
+ "has_breadcrumb": true,
+ "headings": 13,
+ "question_headings_n": 8,
+ "question_headings": [
+  "What is the difference between Zero Sum and Evenbuilt?",
+  "What does each studio build?",
+  "How much does each studio cost?",
+  "How does each studio manage risk?",
+  "Who is Zero Sum best for?",
+  "Who is Evenbuilt best for?",
+  "Can Zero Sum work with software Evenbuilt built?",
+  "What should you ask any studio before you hire?"
+ ],
+ "answer_blocks_40_60w": 8,
+ "answer_blocks_total": 11,
+ "images": 0,
+ "images_without_alt": 0,
+ "words": 1353,
+ "details_faq": 0,
+ "has_og": true,
+ "has_canonical": true,
+ "has_date": true,
+ "title_len": 56,
+ "desc_len": 160
+}

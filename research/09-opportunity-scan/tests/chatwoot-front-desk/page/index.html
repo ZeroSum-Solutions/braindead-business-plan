@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zero Sum Solutions (chat test page)</title>
+<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:64px auto;padding:0 16px;color:#222}h1{font-size:28px}small{color:#777}</style></head>
+<body><h1>Zero Sum Solutions</h1><p>Websites, AI search visibility and agents for small businesses.</p><p><small>Local test page for the Chatwoot front-desk trial. Demo FAQ only. Chat bubble is bottom right.</small></p>
+
+    <script>
+      (function(d,t) {
+        var BASE_URL="http://localhost:3000";
+        var g=d.createElement(t),s=d.getElementsByTagName(t)[0];
+        g.src=BASE_URL+"/packs/js/sdk.js";
+        g.async = true;
+        s.parentNode.insertBefore(g,s);
+        g.onload=function(){
+          window.chatwootSDK.run({
+            websiteToken: 'c9Mt6VgKn6S7vbqpjS6xpQDh',
+            baseUrl: BASE_URL
+          })
+        }
+      })(document,"script");
+    </script>
+    
+</body></html>

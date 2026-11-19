@@ -1,0 +1,2 @@
+Warning: claude.ai MCP servers blocked by enterprise policy: claude.ai Claude Docs, claude.ai Canva, claude.ai Vercel, claude.ai Supabase, claude.ai Gmail
+claude -p --model claude-sonnet-5-5 --permission-mode acceptEdits --add-dir    4.73s user 2.22s system 10% cpu 1:09.24 total
