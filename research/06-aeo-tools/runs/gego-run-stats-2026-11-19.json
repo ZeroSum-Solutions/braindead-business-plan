@@ -1,0 +1,79 @@
+{
+ "stats": {
+  "success": true,
+  "data": {
+   "total_responses": 3,
+   "total_prompts": 3,
+   "total_llms": 1,
+   "total_schedules": 0,
+   "top_keywords": null,
+   "brand_trends": [],
+   "prompt_stats": [
+    {
+     "prompt_id": "479bde99-7a69-4543-ab7d-7df5494e92b7",
+     "total_responses": 1,
+     "unique_llms": 1,
+     "llm_counts": {
+      "b6d27632-92da-49c8-b06d-a0735ddab923": 1
+     },
+     "avg_tokens": 22229,
+     "updated_at": "2026-11-19T09:03:39.653596455Z"
+    },
+    {
+     "prompt_id": "a6874f76-4605-46ce-a578-114382fcc2bc",
+     "total_responses": 1,
+     "unique_llms": 1,
+     "llm_counts": {
+      "b6d27632-92da-49c8-b06d-a0735ddab923": 1
+     },
+     "avg_tokens": 9815,
+     "updated_at": "2026-11-19T09:03:39.653864705Z"
+    },
+    {
+     "prompt_id": "abe2de10-d782-48ef-975a-f191840e34c7",
+     "total_responses": 1,
+     "unique_llms": 1,
+     "llm_counts": {
+      "b6d27632-92da-49c8-b06d-a0735ddab923": 1
+     },
+     "avg_tokens": 18735,
+     "updated_at": "2026-11-19T09:03:39.654100581Z"
+    }
+   ],
+   "llm_stats": [
+    {
+     "llm_id": "b6d27632-92da-49c8-b06d-a0735ddab923",
+     "total_responses": 3,
+     "unique_prompts": 3,
+     "prompt_counts": {
+      "479bde99-7a69-4543-ab7d-7df5494e92b7": 1,
+      "a6874f76-4605-46ce-a578-114382fcc2bc": 1,
+      "abe2de10-d782-48ef-975a-f191840e34c7": 1
+     },
+     "avg_tokens": 16926.333333333332,
+     "updated_at": "2026-11-19T09:03:39.654351956Z"
+    }
+   ],
+   "response_trends": [],
+   "last_updated": "2026-11-19T09:03:39.654581915Z"
+  }
+ },
+ "search": {
+  "success": true,
+  "data": {
+   "keyword": "zerosumsolutions",
+   "search_terms": [
+    "zerosumsolutions"
+   ],
+   "total_responses": 0,
+   "total_mentions": 0,
+   "unique_prompts": 0,
+   "unique_llms": 0,
+   "by_prompt": {},
+   "by_llm": {},
+   "by_provider": {},
+   "first_seen": "0001-01-01T00:00:00Z",
+   "last_seen": "0001-01-01T00:00:00Z"
+  }
+ }
+}

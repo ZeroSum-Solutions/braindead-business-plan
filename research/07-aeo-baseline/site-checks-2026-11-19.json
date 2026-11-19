@@ -107,8 +107,15 @@
   "https://zerosumsolutions.com": {
    "status": 200,
    "ld_types": [
+    "Person",
+    "PostalAddress",
     "ProfessionalService"
    ],
+   "ld_top_types": [
+    "ProfessionalService"
+   ],
+   "ld_nodes": 3,
+   "ld_parse_errors": 0,
    "has_faqpage": false,
    "has_logo": false,
    "has_sameas": false,
@@ -129,8 +136,15 @@
   "https://zerosumsolutions.com/services": {
    "status": 200,
    "ld_types": [
+    "Person",
+    "PostalAddress",
     "ProfessionalService"
    ],
+   "ld_top_types": [
+    "ProfessionalService"
+   ],
+   "ld_nodes": 3,
+   "ld_parse_errors": 0,
    "has_faqpage": false,
    "has_logo": false,
    "has_sameas": false,
@@ -138,7 +152,7 @@
    "headings": 16,
    "question_headings": [],
    "answer_blocks_40_60w": 0,
-   "answer_blocks_total": 10,
+   "answer_blocks_total": 12,
    "images": 7,
    "images_without_alt": 7,
    "words": 542,
@@ -151,8 +165,15 @@
   "https://zerosumsolutions.com/process": {
    "status": 200,
    "ld_types": [
+    "Person",
+    "PostalAddress",
     "ProfessionalService"
    ],
+   "ld_top_types": [
+    "ProfessionalService"
+   ],
+   "ld_nodes": 3,
+   "ld_parse_errors": 0,
    "has_faqpage": false,
    "has_logo": false,
    "has_sameas": false,
@@ -160,7 +181,7 @@
    "headings": 19,
    "question_headings": [],
    "answer_blocks_40_60w": 0,
-   "answer_blocks_total": 11,
+   "answer_blocks_total": 17,
    "images": 7,
    "images_without_alt": 7,
    "words": 696,
@@ -173,8 +194,15 @@
   "https://zerosumsolutions.com/about": {
    "status": 200,
    "ld_types": [
+    "Person",
+    "PostalAddress",
     "ProfessionalService"
    ],
+   "ld_top_types": [
+    "ProfessionalService"
+   ],
+   "ld_nodes": 3,
+   "ld_parse_errors": 0,
    "has_faqpage": false,
    "has_logo": false,
    "has_sameas": false,
@@ -197,8 +225,15 @@
   "https://zerosumsolutions.com/book": {
    "status": 200,
    "ld_types": [
+    "Person",
+    "PostalAddress",
     "ProfessionalService"
    ],
+   "ld_top_types": [
+    "ProfessionalService"
+   ],
+   "ld_nodes": 3,
+   "ld_parse_errors": 0,
    "has_faqpage": false,
    "has_logo": false,
    "has_sameas": false,
@@ -219,8 +254,15 @@
   "https://zerosumsolutions.com/contact": {
    "status": 200,
    "ld_types": [
+    "Person",
+    "PostalAddress",
     "ProfessionalService"
    ],
+   "ld_top_types": [
+    "ProfessionalService"
+   ],
+   "ld_nodes": 3,
+   "ld_parse_errors": 0,
    "has_faqpage": false,
    "has_logo": false,
    "has_sameas": false,
@@ -241,8 +283,15 @@
   "https://zerosumsolutions.com/privacy": {
    "status": 200,
    "ld_types": [
+    "Person",
+    "PostalAddress",
     "ProfessionalService"
    ],
+   "ld_top_types": [
+    "ProfessionalService"
+   ],
+   "ld_nodes": 3,
+   "ld_parse_errors": 0,
    "has_faqpage": false,
    "has_logo": false,
    "has_sameas": false,
@@ -250,7 +299,7 @@
    "headings": 19,
    "question_headings": [],
    "answer_blocks_40_60w": 5,
-   "answer_blocks_total": 11,
+   "answer_blocks_total": 13,
    "images": 3,
    "images_without_alt": 3,
    "words": 1877,
@@ -263,8 +312,15 @@
   "https://zerosumsolutions.com/terms": {
    "status": 200,
    "ld_types": [
+    "Person",
+    "PostalAddress",
     "ProfessionalService"
    ],
+   "ld_top_types": [
+    "ProfessionalService"
+   ],
+   "ld_nodes": 3,
+   "ld_parse_errors": 0,
    "has_faqpage": false,
    "has_logo": false,
    "has_sameas": false,
@@ -285,8 +341,15 @@
   "https://zerosumsolutions.com/accessibility": {
    "status": 200,
    "ld_types": [
+    "Person",
+    "PostalAddress",
     "ProfessionalService"
    ],
+   "ld_top_types": [
+    "ProfessionalService"
+   ],
+   "ld_nodes": 3,
+   "ld_parse_errors": 0,
    "has_faqpage": false,
    "has_logo": false,
    "has_sameas": false,
@@ -307,9 +370,21 @@
   "https://zerosumsolutions.com/for/jewelers": {
    "status": 200,
    "ld_types": [
+    "BusinessAudience",
+    "Country",
+    "Offer",
+    "Person",
+    "PostalAddress",
+    "PriceSpecification",
     "ProfessionalService",
     "Service"
    ],
+   "ld_top_types": [
+    "ProfessionalService",
+    "Service"
+   ],
+   "ld_nodes": 14,
+   "ld_parse_errors": 0,
    "has_faqpage": false,
    "has_logo": false,
    "has_sameas": false,
@@ -317,7 +392,7 @@
    "headings": 22,
    "question_headings": [],
    "answer_blocks_40_60w": 0,
-   "answer_blocks_total": 15,
+   "answer_blocks_total": 18,
    "images": 5,
    "images_without_alt": 5,
    "words": 918,
@@ -330,9 +405,21 @@
   "https://zerosumsolutions.com/for/studios": {
    "status": 200,
    "ld_types": [
+    "BusinessAudience",
+    "Country",
+    "Offer",
+    "Person",
+    "PostalAddress",
+    "PriceSpecification",
     "ProfessionalService",
     "Service"
    ],
+   "ld_top_types": [
+    "ProfessionalService",
+    "Service"
+   ],
+   "ld_nodes": 14,
+   "ld_parse_errors": 0,
    "has_faqpage": false,
    "has_logo": false,
    "has_sameas": false,
@@ -340,7 +427,7 @@
    "headings": 22,
    "question_headings": [],
    "answer_blocks_40_60w": 0,
-   "answer_blocks_total": 15,
+   "answer_blocks_total": 18,
    "images": 5,
    "images_without_alt": 5,
    "words": 909,
@@ -353,9 +440,21 @@
   "https://zerosumsolutions.com/for/fitness": {
    "status": 200,
    "ld_types": [
+    "BusinessAudience",
+    "Country",
+    "Offer",
+    "Person",
+    "PostalAddress",
+    "PriceSpecification",
     "ProfessionalService",
     "Service"
    ],
+   "ld_top_types": [
+    "ProfessionalService",
+    "Service"
+   ],
+   "ld_nodes": 14,
+   "ld_parse_errors": 0,
    "has_faqpage": false,
    "has_logo": false,
    "has_sameas": false,
@@ -363,7 +462,7 @@
    "headings": 22,
    "question_headings": [],
    "answer_blocks_40_60w": 0,
-   "answer_blocks_total": 15,
+   "answer_blocks_total": 18,
    "images": 5,
    "images_without_alt": 5,
    "words": 902,
@@ -376,9 +475,21 @@
   "https://zerosumsolutions.com/for/agencies": {
    "status": 200,
    "ld_types": [
+    "BusinessAudience",
+    "Country",
+    "Offer",
+    "Person",
+    "PostalAddress",
+    "PriceSpecification",
     "ProfessionalService",
     "Service"
    ],
+   "ld_top_types": [
+    "ProfessionalService",
+    "Service"
+   ],
+   "ld_nodes": 14,
+   "ld_parse_errors": 0,
    "has_faqpage": false,
    "has_logo": false,
    "has_sameas": false,
@@ -386,7 +497,7 @@
    "headings": 22,
    "question_headings": [],
    "answer_blocks_40_60w": 0,
-   "answer_blocks_total": 15,
+   "answer_blocks_total": 18,
    "images": 5,
    "images_without_alt": 5,
    "words": 884,

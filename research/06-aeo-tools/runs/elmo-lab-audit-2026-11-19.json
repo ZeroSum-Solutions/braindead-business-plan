@@ -1,0 +1,354 @@
+{
+  "schemaVersion": 1,
+  "auditedAt": "2026-11-19T08:47:52.990Z",
+  "userAgent": "ElmoBot/1.0 (+https://www.elmohq.com/docs/user-guide/agent-readiness-audit#elmobot)",
+  "hosts": [
+    {
+      "host": "zerosumsolutions.com",
+      "outcome": "site",
+      "finalOrigin": "https://zerosumsolutions.com",
+      "hops": []
+    }
+  ],
+  "sites": [
+    {
+      "origin": "https://zerosumsolutions.com",
+      "aliases": [],
+      "pages": [
+        "https://zerosumsolutions.com/",
+        "https://zerosumsolutions.com/for/fitness",
+        "https://zerosumsolutions.com/accessibility",
+        "https://zerosumsolutions.com/book",
+        "https://zerosumsolutions.com/process",
+        "https://zerosumsolutions.com/services",
+        "https://zerosumsolutions.com/contact",
+        "https://zerosumsolutions.com/about",
+        "https://zerosumsolutions.com/for/agencies",
+        "https://zerosumsolutions.com/for/studios",
+        "https://zerosumsolutions.com/for/jewelers",
+        "https://zerosumsolutions.com/privacy",
+        "https://zerosumsolutions.com/terms"
+      ],
+      "checks": [
+        {
+          "id": "robots-valid",
+          "group": "reach",
+          "title": "robots.txt",
+          "status": "pass",
+          "evidence": "robots.txt has rules for 1 user agent."
+        },
+        {
+          "id": "robots-ai-search",
+          "group": "reach",
+          "title": "AI Search Crawlers Allowed",
+          "status": "pass",
+          "evidence": "OAI-SearchBot, Claude-SearchBot, and PerplexityBot are allowed on every sampled page (13 pages)."
+        },
+        {
+          "id": "robots-ai-user",
+          "group": "reach",
+          "title": "AI User Agents Allowed",
+          "status": "pass",
+          "evidence": "ChatGPT-User, Claude-User, and Perplexity-User are allowed on every sampled page (13 pages)."
+        },
+        {
+          "id": "robots-ai-training",
+          "group": "reach",
+          "title": "AI Training Crawlers",
+          "status": "info",
+          "evidence": "GPTBot, ClaudeBot, Google-Extended, and CCBot are allowed on every sampled page (13 pages).",
+          "fix": "Decide deliberately whether GPTBot, ClaudeBot, Google-Extended, and CCBot may use your content for training, and say so in robots.txt."
+        },
+        {
+          "id": "content-signals",
+          "group": "reach",
+          "title": "Content Signals",
+          "status": "warn",
+          "evidence": "robots.txt has no Content-Signal declaration.",
+          "fix": "Add a Content-Signal line to robots.txt (for example `Content-Signal: search=yes, ai-input=yes, ai-train=no`) to state how AI systems may use your content."
+        },
+        {
+          "id": "bot-reachability",
+          "group": "reach",
+          "title": "Reachable by AI Agents",
+          "status": "pass",
+          "evidence": "The homepage loads for ChatGPT-User, OAI-SearchBot, Claude-User, and PerplexityBot. Sent with each bot's user agent from Elmo's address, so sites that verify bots by IP may treat the real bots differently."
+        },
+        {
+          "id": "noindex",
+          "group": "reach",
+          "title": "Pages Not Hidden From Search",
+          "status": "pass",
+          "evidence": "No sampled page is marked noindex (13 pages checked)."
+        },
+        {
+          "id": "snippet-directives",
+          "group": "reach",
+          "title": "Snippets Allowed",
+          "status": "pass",
+          "evidence": "No sampled page restricts snippets (13 pages checked)."
+        },
+        {
+          "id": "content-public",
+          "group": "reach",
+          "title": "Content Without Signing In",
+          "status": "pass",
+          "evidence": "All 13 sampled pages are publicly readable."
+        },
+        {
+          "id": "redirect-hygiene",
+          "group": "reach",
+          "title": "Clean Redirects",
+          "status": "pass",
+          "evidence": "No meta-refresh, JavaScript redirects, or long chains across 13 pages."
+        },
+        {
+          "id": "not-found",
+          "group": "reach",
+          "title": "Real 404 Pages",
+          "status": "pass",
+          "evidence": "A missing page returns HTTP 404."
+        },
+        {
+          "id": "content-no-js",
+          "group": "read",
+          "title": "Content Without JavaScript",
+          "status": "pass",
+          "evidence": "Homepage: 2,321 characters of text and 10 headings in the server HTML. All 13 sampled pages have text without JavaScript."
+        },
+        {
+          "id": "page-token-budget",
+          "group": "read",
+          "title": "Page Size for Agents",
+          "status": "pass",
+          "evidence": "The largest sampled page is about 2,844 tokens."
+        },
+        {
+          "id": "markdown-accept",
+          "group": "read",
+          "title": "Markdown via Accept Header",
+          "status": "fail",
+          "evidence": "No sampled page serves markdown when asked with `Accept: text/markdown` (13 pages checked).",
+          "fix": "Return a markdown version of each page when a request sends `Accept: text/markdown`, with `Vary: Accept` so caches keep the two apart."
+        },
+        {
+          "id": "markdown-suffix",
+          "group": "read",
+          "title": "Markdown at .md URLs",
+          "status": "fail",
+          "evidence": "No sampled page serves markdown at a `.md` URL (13 pages checked).",
+          "fix": "Serve each page's markdown at the same path with `.md` appended (and `/index.md` for the homepage)."
+        },
+        {
+          "id": "markdown-alternate",
+          "group": "read",
+          "title": "Markdown Alternate Link",
+          "status": "info",
+          "evidence": "No page advertises a markdown alternate.",
+          "fix": "Advertise each page's markdown with `<link rel=\"alternate\" type=\"text/markdown\" href=\"…\">` in the HTML head."
+        },
+        {
+          "id": "markdown-bot-ua",
+          "group": "read",
+          "title": "Markdown for AI User Agents",
+          "status": "info",
+          "evidence": "AI user agents asking for HTML get HTML.",
+          "fix": "Optionally serve markdown to known AI user agents (ChatGPT-User, Claude-User) even when they ask for HTML."
+        },
+        {
+          "id": "markdown-quality",
+          "group": "read",
+          "title": "Markdown Quality",
+          "status": "not_checked",
+          "evidence": "No markdown documents were served to check."
+        },
+        {
+          "id": "llms-txt",
+          "group": "read",
+          "title": "llms.txt",
+          "status": "fail",
+          "evidence": "/llms.txt returned HTTP 404 with an HTML page.",
+          "fix": "Publish /llms.txt as described at llmstxt.org: an H1 with the site name, a `>` summary, and sections of annotated markdown links."
+        },
+        {
+          "id": "llms-txt-links",
+          "group": "read",
+          "title": "llms.txt Links Resolve",
+          "status": "not_checked",
+          "evidence": "There's no llms.txt to check."
+        },
+        {
+          "id": "llms-full-txt",
+          "group": "read",
+          "title": "llms-full.txt",
+          "status": "warn",
+          "evidence": "/llms-full.txt returned HTTP 404.",
+          "fix": "Publish /llms-full.txt with the full text of your key pages or docs in one markdown file."
+        },
+        {
+          "id": "llms-txt-sections",
+          "group": "read",
+          "title": "Docs Section llms.txt",
+          "status": "not_checked",
+          "evidence": "No /docs section was found to check."
+        },
+        {
+          "id": "sitemap",
+          "group": "read",
+          "title": "Sitemap",
+          "status": "pass",
+          "evidence": "Valid sitemap at https://zerosumsolutions.com/sitemap.xml with 13 entries read."
+        },
+        {
+          "id": "sitemap-lastmod",
+          "group": "read",
+          "title": "Sitemap Freshness Dates",
+          "status": "warn",
+          "evidence": "0% of 13 sitemap entries have a lastmod date.",
+          "fix": "Give every sitemap entry an accurate `<lastmod>`, so crawlers can find new and updated pages first."
+        },
+        {
+          "id": "link-headers",
+          "group": "read",
+          "title": "Discovery Link Headers",
+          "status": "warn",
+          "evidence": "The homepage sends no discovery Link header.",
+          "fix": "Add an HTTP Link header (RFC 8288) to the homepage pointing at your sitemap, llms.txt (`rel=\"describedby\"`), and markdown alternate."
+        },
+        {
+          "id": "agent-view",
+          "group": "read",
+          "title": "Agent View",
+          "status": "info",
+          "evidence": "`?mode=agent` returns the same page as the homepage.",
+          "fix": "Optionally serve a leaner agent-oriented view of the homepage (for example at `?mode=agent`), without navigation and marketing chrome."
+        },
+        {
+          "id": "json-ld-organization",
+          "group": "understand",
+          "title": "Organization Structured Data",
+          "status": "fail",
+          "evidence": "The homepage has no Organization JSON-LD.",
+          "fix": "Add Organization JSON-LD to the homepage with name, url, logo, description, and contactPoint or address."
+        },
+        {
+          "id": "json-ld-sameas",
+          "group": "understand",
+          "title": "Entity Links (sameAs)",
+          "status": "fail",
+          "evidence": "The Organization has no sameAs links.",
+          "fix": "List your official profiles (LinkedIn, GitHub, Crunchbase, Wikipedia, X) in the Organization's `sameAs`, so models tie your site to the right entity."
+        },
+        {
+          "id": "schema-breadth",
+          "group": "understand",
+          "title": "Page Structured Data",
+          "status": "pass",
+          "evidence": "Sampled pages use ProfessionalService and Service."
+        },
+        {
+          "id": "metadata",
+          "group": "understand",
+          "title": "Page Metadata",
+          "status": "pass",
+          "evidence": "All 13 sampled pages have unique titles and complete metadata."
+        },
+        {
+          "id": "content-freshness",
+          "group": "understand",
+          "title": "Content Freshness",
+          "status": "warn",
+          "evidence": "None of the sampled pages says when it was published or updated.",
+          "fix": "State when each page was published and last updated: `datePublished` and `dateModified` in JSON-LD (or `article:modified_time`), and keep them accurate. Answer engines favor content they can tell is current.",
+          "pages": [
+            "https://zerosumsolutions.com/",
+            "https://zerosumsolutions.com/for/fitness",
+            "https://zerosumsolutions.com/accessibility",
+            "https://zerosumsolutions.com/book",
+            "https://zerosumsolutions.com/process",
+            "https://zerosumsolutions.com/services",
+            "https://zerosumsolutions.com/contact",
+            "https://zerosumsolutions.com/about",
+            "https://zerosumsolutions.com/for/agencies",
+            "https://zerosumsolutions.com/for/studios",
+            "https://zerosumsolutions.com/for/jewelers",
+            "https://zerosumsolutions.com/privacy",
+            "https://zerosumsolutions.com/terms"
+          ]
+        },
+        {
+          "id": "citable-passages",
+          "group": "understand",
+          "title": "Quotable Passages",
+          "status": "not_checked",
+          "evidence": "No article pages were in the sample."
+        },
+        {
+          "id": "authorship",
+          "group": "understand",
+          "title": "Article Authors",
+          "status": "not_checked",
+          "evidence": "No article pages were in the sample."
+        },
+        {
+          "id": "trust-pages",
+          "group": "understand",
+          "title": "About, Contact, and Privacy Pages",
+          "status": "pass",
+          "evidence": "About, Contact, and Privacy pages are linked from the homepage."
+        },
+        {
+          "id": "pricing",
+          "group": "understand",
+          "title": "Pricing Page",
+          "status": "info",
+          "evidence": "No pricing page is linked from the homepage.",
+          "fix": "If you sell something, link a public pricing page from the homepage, and optionally publish it as markdown at /pricing.md."
+        },
+        {
+          "id": "document-structure",
+          "group": "understand",
+          "title": "Document Structure",
+          "status": "pass",
+          "evidence": "All 13 sampled pages have a <main>, one H1, and ordered headings."
+        },
+        {
+          "id": "accessible-controls",
+          "group": "understand",
+          "title": "Accessible Controls",
+          "status": "pass",
+          "evidence": "315 of 315 controls have an accessible name (100%); 0 unlabeled form fields; 0 clickable non-native elements."
+        },
+        {
+          "id": "hidden-instructions",
+          "group": "understand",
+          "title": "No Hidden Instructions to AI",
+          "status": "pass",
+          "evidence": "No hidden instructions to AI found across 13 pages."
+        },
+        {
+          "id": "schema-feeds",
+          "group": "understand",
+          "title": "Schema Feeds (NLWeb)",
+          "status": "info",
+          "evidence": "robots.txt has no schemamap line.",
+          "fix": "Optionally add a `schemamap:` line to robots.txt pointing at a feed of your schema.org data, as NLWeb proposes."
+        }
+      ],
+      "summary": {
+        "pass": 18,
+        "warn": 5,
+        "fail": 5,
+        "notChecked": 5
+      },
+      "blockedAudit": false,
+      "score": 73
+    }
+  ],
+  "score": 73,
+  "requests": {
+    "used": 49,
+    "limit": 75,
+    "budgetExhausted": false
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "generatedAt": "2026-11-19T08:49:47.009Z",
+  "brandName": "Zero Sum Solutions",
+  "targets": [
+    "chatgpt:openrouter:openai/gpt-5-mini:online"
+  ],
+  "runsPerTarget": 1,
+  "totals": {
+    "prompts": 5,
+    "targets": 1,
+    "responses": 5,
+    "citations": 26,
+    "fanoutQueries": 0
+  },
+  "overallSov": null,
+  "competitorSov": [],
+  "contentGaps": []
+}
