@@ -1,0 +1,31 @@
+{
+  "prompt_id": "con-04",
+  "category": "consultant",
+  "city": "",
+  "prompt": "Which independent brand strategists work with solo founders and small service businesses? Name specific businesses and include their website links.",
+  "engine": "gemini",
+  "model": "gemini-4-carbon-high",
+  "web_search": "unknown (agy tools)",
+  "run_at_utc": "2026-11-19T08:52:07+00:00",
+  "elapsed_s": 234.9,
+  "exit_code": 0,
+  "stderr_tail": "",
+  "answer": "These independent brand strategists and owner-led micro-studios work specifically with solo founders, consultants, and small service businesses.\n\n### Positioning, Messaging & Brand Advisory (Strategy-First)\n\n* **Cursor & Ink (Kristen VanderHoek)** — [cursorandink.com](https://www.cursorandink.com/)\n  Ottawa-based independent brand strategy consultant for expert and service-based small businesses. Offers 1:1 strategy sessions, a 3-week *Elevated Brand Roadmap* audit, and full messaging and website copy blueprints.\n* **Jamie R. Cox** — [jamiercox.com](https://jamiercox.com/)\n  Brand-led strategic advisor for founders of service businesses and boutique firms. Focuses on market positioning, escaping commoditization, and aligning brand perception with premium pricing.\n* **Rebecca Ellison Creative** — [rebeccaellison.com](https://rebeccaellison.com/)\n  Personal brand and messaging strategist for solo experts, consultants, coaches, and service professionals. Offers brand audits, 1:1 strategy intensives, and lead-focused messaging systems.\n* **Statement Piece Studio (Hillary Weiss Presswood)** — [hillarypresswood.com](https://www.hillarypresswood.com/)\n  Positioning strategist and creative director for solo founders, consultants, and personality-driven online service businesses. Focuses on sharp differentiation, brand voice, and conversion copy architecture.\n* **Rochelle Moulton** — [rochellemoulton.com](https://rochellemoulton.com/)\n  Personal brand and authority strategist for \"Soloists\" (independent consultants, advisors, and small expertise-based firms) and author of *The Authority Code*. Advises on positioning, packaging expertise, and solo-to-boutique brand architecture.\n* **Pia Silva (Worstofall Design)** — [piasilva.com](https://www.piasilva.com/)\n  Brand strategist and author of *Badass Your Brand* focused on 1–2 person expert-led service businesses. Specializes in high-ticket positioning, offer packaging, and condensed brand sprints.\n* **Kaye Putnam** — [kayeputnam.com](https://kayeputnam.com/)\n  Psychology-driven independent brand strategist for solo entrepreneurs, consultants, and founder-led service brands. Uses Jungian brand archetypes to define positioning, voice, and core messaging.\n* **StartSmart Marketing** — [startsmartmarketing.com](https://www.startsmartmarketing.com/)\n  Personal branding and expert-visibility consultancy for solo experts, B2B founders, and advisors. Builds foundational messaging frameworks, website positioning, and LinkedIn thought-leadership systems.\n* **Suzanna Jackson Branding** — [suzannajackson.com](https://suzannajackson.com/)\n  UK-based freelance brand strategy and naming consultant working directly with micro, local, and small business owners. Delivers brand positioning, naming, straplines, and brand architecture.\n\n---\n\n### Brand Strategy + Visual & Web Identity (End-to-End Micro-Studios)\n\n* **Kindred Branding** — [kindredbranding.com](https://www.kindredbranding.com/)\n  Small brand studio serving solopreneurs, small service businesses, and mission-driven organizations. Combines brand strategy and messaging with visual identity and custom web design.\n* **Red Door Stories (Kris Jones)** — [reddoorstories.com](https://reddoorstories.com/)\n  StoryBrand strategist and copywriter for coaches, consultants, and small service providers. Clarifies core brand messaging and translates it into wireframes and conversion-focused websites.\n* **Hey Sunny Studio** — [heysunnystudio.com](https://heysunnystudio.com/)\n  Brand strategy and Squarespace studio for service-based founders and solo practitioners. Runs 1:1 *Brand Camp* intensives covering brand voice, visual identity, and web design, plus single-day *Studio Days*.\n* **Diego Luján Studio** — [diegolujanstudio.com](https://diegolujanstudio.com/)\n  Bilingual (English/Spanish) brand strategy and web practice for founder-led professional service, architecture, and design firms. Offers fixed-scope *Brand Clarity Audits*, identity accelerators, and fractional brand leadership.",
+  "search_queries": [],
+  "urls_in_answer": [
+    "https://www.cursorandink.com/",
+    "https://jamiercox.com/",
+    "https://rebeccaellison.com/",
+    "https://www.hillarypresswood.com/",
+    "https://rochellemoulton.com/",
+    "https://www.piasilva.com/",
+    "https://kayeputnam.com/",
+    "https://www.startsmartmarketing.com/",
+    "https://suzannajackson.com/",
+    "https://www.kindredbranding.com/",
+    "https://reddoorstories.com/",
+    "https://heysunnystudio.com/",
+    "https://diegolujanstudio.com/"
+  ],
+  "urls_seen_in_search_results": []
+}

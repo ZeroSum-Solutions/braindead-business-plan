@@ -1,0 +1,76 @@
+{
+ "candidates": [
+  {
+   "name": "Batch Bake Shop",
+   "domain": "batchbakeshop.com",
+   "location": "Crown Hill, Seattle, WA",
+   "offer": "Licensed cottage bakery: chocolate chip and specialty cookies, sourdough croissant loaf, challah, babka. Pickup only, ordered by the dozen through a Bakesy shop link.",
+   "solo_evidence": "https://batchbakeshop.com/ (\"Hello, I'm Trisha!\"; \"I now operate my own fully licensed cottage bakery\"; \"a small menu of special cookies and breads for local pickup\")",
+   "why_similar": "One-baker cottage bakery with small-batch cookies and breads, like Maya's Cookies and The Sour Bee. Pre-order and pickup model, similar price tier."
+  },
+  {
+   "name": "Chaos Crumble Cottage Bakery",
+   "domain": "chaoscrumblebakery.com",
+   "location": "Colorado Springs, CO (Cimarron Hills)",
+   "offer": "Home-kitchen cookies, brownies, oatmeal cream pies and filled rolls. Cookies are $5 each or $48 per dozen. Also sourdough, cinnamon rolls, donuts and custom orders. Local delivery starts at $10.",
+   "solo_evidence": "https://chaoscrumblebakery.com/ (footer: \"Small-batch cottage bakery in Colorado Springs\"; \"handcrafted in our home kitchen\"). The /our-story/ page is the about page. The team size is not stated, but it reads as one household.",
+   "why_similar": "Home cottage bakery selling premium cookies and sweets by the piece. Same tier as Maya's Cookies and Sweet Treets."
+  },
+  {
+   "name": "Sunflower Microbakery",
+   "domain": "sunflowermicrobakery.com",
+   "location": "Denver, CO (University Hills pickup)",
+   "offer": "Woman-owned microbakery: cinnamon rolls, cookies, breads, muffins, conchas and loaf cakes, made to order. Pickup Sundays and Thursdays.",
+   "solo_evidence": "https://sunflowermicrobakery.com/ (\"Sunflower Microbakery is a small local bakery in Denver... making warm, comforting baked goods in small batches\"; \"Woman-owned\"). The about page is /about-us/. The site says it was established in 2026.",
+   "why_similar": "Pre-order micro bakery with a small menu of sweet baked goods, like Random Acts of Breadness and Sweet Treets. Home or pickup model, same price tier."
+  },
+  {
+   "name": "Flick of the Whisk Cakes",
+   "domain": "flickofthewhiskcakes.com",
+   "location": "Denver, CO",
+   "offer": "Custom cakes and cupcakes (jar cupcakes), sheet cakes, brownie bites, cookies, tasting boxes. Also baking classes and mentoring. Cakes start around $150.",
+   "solo_evidence": "https://flickofthewhiskcakes.com/about (Founded 2019 by Bryonna, self-taught, \"built Flick of the Whisk from scratch\"). The Zola listing says she runs a home bakery. The site does not state team size.",
+   "why_similar": "Home-based custom cake and cupcake studio run by its founder, like Sweet Elegance Cakes and Sugar Mama's Bakeshop. Similar price tier."
+  },
+  {
+   "name": "Whiskey Crumbs",
+   "domain": "whiskeycrumbs.com",
+   "location": "Leander, TX (Austin metro)",
+   "offer": "Made-to-order hand-painted custom sugar cookies. Also macarons and cookie-decorating classes. Home pickup, with local delivery for a fee.",
+   "solo_evidence": "http://www.whiskeycrumbs.com/ (first-person bio from Jess, \"owner of Whiskey Crumbs\"; \"home-based business in Leander, Texas\"; cookies are made to order). The Zola listing also describes a one-person home business.",
+   "why_similar": "Solo home cookie artist in the Austin area making premium custom cookies. Closest to Maya's Cookies and Sweet Treets."
+  },
+  {
+   "name": "Cake My Day Nashville",
+   "domain": "cakemydaynashville.com",
+   "location": "Nashville, TN",
+   "offer": "Home-based bakery making custom cakes, cupcakes, dessert cakes, cake jars and dipped strawberries. Also a \"From Batter to Business\" guide for home bakers, $30.",
+   "solo_evidence": "https://www.cakemydaynashville.com/ (\"Nashville Tn based Home Bakery\"; described as black woman-owned and home-based). The about page is https://www.cakemydaynashville.com/about. The site does not name a team size.",
+   "why_similar": "Owner-run home bakery doing custom celebration cakes and treats, like Sweet Elegance Cakes and Sugar Mama's Bakeshop."
+  },
+  {
+   "name": "Amy Cakes",
+   "domain": "amycakesnc.com",
+   "location": "Cary, NC",
+   "offer": "Home-based bakery with a posted price list: 6\" round cake $45, 10\" $85, cookie cakes $30–$42, cupcakes $22 per dozen, cinnamon rolls, sourdough, cake pops. Custom orders need one week's notice.",
+   "solo_evidence": "https://amycakesnc.com/ (\"home-based bakery\" with one named baker, Amy; a two-link site with a single order form for custom cakes).",
+   "why_similar": "Single-baker home bakery with cakes, cookie cakes and sourdough at modest prices, like Sugar Mama's Bakeshop and The Sour Bee."
+  },
+  {
+   "name": "Cakes by Nita",
+   "domain": "cakesbynita-llc.com",
+   "location": "Bethel, NC",
+   "offer": "Approved home-based bakery: wedding and occasion cakes, cupcakes, cookies, cake jars, cake pops and mini pies. Orders go through an online request form or by phone.",
+   "solo_evidence": "https://www.cakesbynita-llc.com/ (\"approved home-based bakery\"; one named baker, Nita; orders by request form and phone). The site does not state team size.",
+   "why_similar": "Solo or home-scale custom cake and dessert bakery, like Sweet Elegance Cakes and Sweet Treets Bakery. Order-request model, similar price tier."
+  },
+  {
+   "name": "Confections by Irma",
+   "domain": "sites.google.com/view/confections-by-irma-llc",
+   "location": "Chicago, IL (near Midway Airport)",
+   "offer": "Licensed Chicago cottage food business: custom sugar cookies from $66 per dozen (3–4 designs per order), gourmet cookies from $25 for four.",
+   "solo_evidence": "https://sites.google.com/view/confections-by-irma-llc/about-me (Irma opened her licensed Chicago cottage food business in 2024) and https://sites.google.com/view/confections-by-irma-llc/faq. The site runs on Google Sites, not its own domain, so treat it as the weakest candidate.",
+   "why_similar": "Solo cottage-food cookie baker in Chicago with published prices, like Maya's Cookies and Sweet Treets Bakery."
+  }
+ ]
+}

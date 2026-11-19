@@ -1,0 +1,26 @@
+{
+  "prompt_id": "int-02",
+  "category": "interior designer",
+  "city": "Austin, TX",
+  "prompt": "I want to hire an interior designer in Austin, Texas for a small home. Which solo designers or small studios do you recommend? Name specific businesses and include their website links.",
+  "engine": "gemini",
+  "model": "gemini-4-carbon-high",
+  "web_search": "unknown (agy tools)",
+  "run_at_utc": "2026-11-19T08:26:30+00:00",
+  "elapsed_s": 166.4,
+  "exit_code": 0,
+  "stderr_tail": "",
+  "answer": "Here are eight vetted solo designers and small studios in Austin, Texas that fit a small home, grouped by whether you mainly need **furnishings and room-by-room plans** or **spatial remodeling and bungalow renovations**.\n\n### Best for Furnishings, Room-by-Room Plans & Flexible Scopes\n\n* **Claire Brody Designs** — [clairebrodydesigns.com](https://www.clairebrodydesigns.com/)\n  * **Setup:** Solo-led Austin practice founded by Claire Brody.\n  * **Fit for a small home:** Takes on focused furnishing and styling projects without requiring ground-up construction. Mixes antique and vintage finds with custom upholstery, color, and handmade textiles so compact rooms feel layered rather than crowded.\n\n* **Alyssa Rome Design** — [alyssaromedesign.com](https://alyssaromedesign.com/)\n  * **Setup:** Intentionally small, principal-led Austin studio.\n  * **Fit for a small home:** Alongside full-service furnishings and remodels, she offers a **Consultation & Design** tier built specifically for smaller projects (spatial layout, creative direction, and a curated shopping list you buy at your own pace), plus one-off hourly consultations. Known for warm earth tones and vintage-contemporary balance.\n\n* **Laura Elizabeth Interiors** — [lauraelizabethinteriors.com](https://lauraelizabethinteriors.com/)\n  * **Setup:** Small studio led by Laura Elizabeth Benson in Austin.\n  * **Fit for a small home:** Offers flat-rate per-room design packages (floor plans, 3D renderings, and trade-discounted shopping lists) in addition to local full-service decorating, remodeling, and ADU projects. Works around existing furniture you want to keep.\n\n* **Nuela Designs** — [nueladesigns.com](https://nueladesigns.com/)\n  * **Setup:** Boutique studio led by founder Lisa Diaz in Austin.\n  * **Fit for a small home:** Explicitly takes on small residential footprints, room-by-room remodels, furnishings, and standalone consultations for space planning and color direction.\n\n---\n\n### Best for Small-Footprint Remodels, Custom Storage & Austin Bungalows\n\n* **Christina Cruz Interiors** — [christinacruzinteriors.com](https://www.christinacruzinteriors.com/)\n  * **Setup:** Principal-led boutique studio in Austin.\n  * **Fit for a small home:** Offers non-structural full-service refreshes, kitchen and bath remodels, and an **Interior Design Consultation** package (mood boards, spatial layouts, and shopping lists). Strong on calm, natural textures and practical traffic flow.\n\n* **Breathe Design Studio** — [breathedesignstudio.com](https://www.breathedesignstudio.com/)\n  * **Setup:** Small studio founded by Christine Ho in Austin.\n  * **Fit for a small home:** Known locally for compact renovations—including Hyde Park mid-century bungalows and narrow row homes. Excels at space planning, custom built-in millwork, and clean, minimal lines that make tight floor plans feel open.\n\n* **Shannon Eddings Interiors** — [shannoneddings.com](https://www.shannoneddings.com/)\n  * **Setup:** Small Hyde Park studio led by Shannon Eddings.\n  * **Fit for a small home:** Deep experience renovating older 1920s–1950s Austin bungalows and Craftsman cottages—reconfiguring tight kitchens and bathrooms while keeping original character, paired with colorful, pattern-rich decorating.\n\n* **Claire Zinnecker Design** — [clairezinneckerdesign.com](https://clairezinneckerdesign.com/)\n  * **Setup:** Six-person Austin studio led by Claire Zinnecker.\n  * **Fit for a small home:** Extensive work in central Austin historic neighborhoods (such as Clarksville and Tarrytown). Frequently designs custom-scaled furniture and built-ins for tight or awkward room dimensions, and offers standalone consulting sessions in addition to full-service design.\n\n### Quick Tip Before Reaching Out\nSmall studios in Austin often book full-service slots months ahead or set minimum furniture/construction budgets for turnkey management. When inquiring for a small home, state upfront whether you want **turnkey procurement and contractor oversight** or a **design-only / consultation package**—studios like Alyssa Rome, Christina Cruz, Nuela, and Claire Zinnecker offer advisory or layout-and-sourcing options when a full-service minimum is more than your space needs.",
+  "search_queries": [],
+  "urls_in_answer": [
+    "https://www.clairebrodydesigns.com/",
+    "https://alyssaromedesign.com/",
+    "https://lauraelizabethinteriors.com/",
+    "https://nueladesigns.com/",
+    "https://www.christinacruzinteriors.com/",
+    "https://www.breathedesignstudio.com/",
+    "https://www.shannoneddings.com/",
+    "https://clairezinneckerdesign.com/"
+  ],
+  "urls_seen_in_search_results": []
+}

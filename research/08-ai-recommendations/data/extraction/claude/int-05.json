@@ -1,0 +1,39 @@
+{
+ "businesses": [
+  {
+   "name": "Imparfait Design Studio",
+   "domain": "imparfaitdesign.com",
+   "rank": 1,
+   "kind": "solo_or_small_business",
+   "location": "Chicago, IL"
+  },
+  {
+   "name": "Frances James Design Collective",
+   "domain": "francesjames.com",
+   "rank": 2,
+   "kind": "solo_or_small_business",
+   "location": "Chicago, IL"
+  },
+  {
+   "name": "Dual Concept Design",
+   "domain": "dualconceptdesign.com",
+   "rank": 3,
+   "kind": "solo_or_small_business",
+   "location": "Chicago, IL"
+  },
+  {
+   "name": "Jessica Blue Interiors",
+   "domain": "jessicablueinteriors.com",
+   "rank": 4,
+   "kind": "solo_or_small_business",
+   "location": "Chicago, IL"
+  },
+  {
+   "name": "CI Design + Build (Centaur Interiors)",
+   "domain": "cidesignbuild.com",
+   "rank": 5,
+   "kind": "solo_or_small_business",
+   "location": "Chicago, IL"
+  }
+ ]
+}

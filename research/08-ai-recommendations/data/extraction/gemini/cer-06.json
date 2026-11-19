@@ -1,0 +1,95 @@
+{
+ "businesses": [
+  {
+   "name": "Jono Pandolfi Designs",
+   "domain": "jonopandolfi.com",
+   "rank": 1,
+   "kind": "solo_or_small_business",
+   "location": "Union City, NJ"
+  },
+  {
+   "name": "Myrth Ceramics",
+   "domain": "myrth.us",
+   "rank": 2,
+   "kind": "solo_or_small_business",
+   "location": "Providence, RI"
+  },
+  {
+   "name": "Felt+Fat",
+   "domain": "feltandfat.com",
+   "rank": 3,
+   "kind": "solo_or_small_business",
+   "location": "Philadelphia, PA"
+  },
+  {
+   "name": "Connor McGinn Studios",
+   "domain": "connormcginnstudios.com",
+   "rank": 4,
+   "kind": "solo_or_small_business",
+   "location": "Tarrytown, NY"
+  },
+  {
+   "name": "Wolf Ceramics",
+   "domain": "wolfceramics.com",
+   "rank": 5,
+   "kind": "solo_or_small_business",
+   "location": "Portland, OR"
+  },
+  {
+   "name": "MMclay",
+   "domain": "mmclay.com",
+   "rank": 6,
+   "kind": "solo_or_small_business",
+   "location": "San Francisco, CA"
+  },
+  {
+   "name": "Haand",
+   "domain": "haand.us",
+   "rank": 7,
+   "kind": "solo_or_small_business",
+   "location": "Burlington, NC"
+  },
+  {
+   "name": "Little Fire Ceramics",
+   "domain": "littlefireceramics.com",
+   "rank": 8,
+   "kind": "solo_or_small_business",
+   "location": "Chicago, IL"
+  },
+  {
+   "name": "Erin Hupp Ceramics",
+   "domain": "erinhuppceramics.com",
+   "rank": 9,
+   "kind": "solo_or_small_business",
+   "location": "Bay Area, CA"
+  },
+  {
+   "name": "Black Oak Art",
+   "domain": "blackoakart.com",
+   "rank": 10,
+   "kind": "solo_or_small_business",
+   "location": "Waco, TX"
+  },
+  {
+   "name": "K.H. Würtz",
+   "domain": "khwurtz.dk",
+   "rank": 11,
+   "kind": "solo_or_small_business",
+   "location": "Horsens, Denmark"
+  },
+  {
+   "name": "Pottery & Poetry",
+   "domain": "potteryandpoetry.com",
+   "rank": 12,
+   "kind": "solo_or_small_business",
+   "location": "Sofia, Bulgaria"
+  },
+  {
+   "name": "Laima Ceramics",
+   "domain": "laimaceramics.com",
+   "rank": 13,
+   "kind": "solo_or_small_business",
+   "location": "Rural Latvia"
+  }
+ ]
+}

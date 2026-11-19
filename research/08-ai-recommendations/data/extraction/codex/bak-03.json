@@ -1,0 +1,18 @@
+{
+ "businesses": [
+  {
+   "name": "Defloured",
+   "domain": "deflouredbakery.com",
+   "rank": 1,
+   "kind": "solo_or_small_business",
+   "location": "Chicago, IL (Andersonville, 1477 W. Balmoral Ave.)"
+  },
+  {
+   "name": "Wheat's End Café & Bakery",
+   "domain": "wheatsendcafe.com",
+   "rank": 2,
+   "kind": "solo_or_small_business",
+   "location": "Chicago, IL (543 W. Diversey Pkwy.)"
+  }
+ ]
+}

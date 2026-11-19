@@ -1,0 +1,25 @@
+{
+ "businesses": [
+  {
+   "name": "ISJDESIGNS",
+   "domain": "isjdesigns.com",
+   "rank": 1,
+   "kind": "solo_or_small_business",
+   "location": "Bridgeville/Pittsburgh, PA"
+  },
+  {
+   "name": "Dee Zunker Photography",
+   "domain": "deezunkerphotography.com",
+   "rank": 2,
+   "kind": "solo_or_small_business",
+   "location": "Houston, TX"
+  },
+  {
+   "name": "Sudberry Photography",
+   "domain": "sudberryphotography.squarespace.com",
+   "rank": 3,
+   "kind": "solo_or_small_business",
+   "location": "Lebanon, TN"
+  }
+ ]
+}

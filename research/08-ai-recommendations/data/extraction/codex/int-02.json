@@ -1,0 +1,39 @@
+{
+ "businesses": [
+  {
+   "name": "Hakuna Haus",
+   "domain": "hakunahaus.com",
+   "rank": 1,
+   "kind": "solo_or_small_business",
+   "location": "Austin, Texas"
+  },
+  {
+   "name": "Jill Bradshaw Interiors",
+   "domain": "jillbradshawinteriors.com",
+   "rank": 2,
+   "kind": "solo_or_small_business",
+   "location": "Austin, Texas"
+  },
+  {
+   "name": "Rachel Andree Design",
+   "domain": "rachelandreedesign.com",
+   "rank": 3,
+   "kind": "solo_or_small_business",
+   "location": "Austin, Texas"
+  },
+  {
+   "name": "Christen Ales Interiors",
+   "domain": "christenalesinteriors.com",
+   "rank": 4,
+   "kind": "solo_or_small_business",
+   "location": "Austin, Texas"
+  },
+  {
+   "name": "Space Wise",
+   "domain": "spacewiseatx.com",
+   "rank": 5,
+   "kind": "solo_or_small_business",
+   "location": "Austin, Texas"
+  }
+ ]
+}

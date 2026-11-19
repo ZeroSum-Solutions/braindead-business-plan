@@ -1,0 +1,39 @@
+{
+ "businesses": [
+  {
+   "name": "Over 50 Muscle (Bryan Krahn)",
+   "domain": "over50muscle.com",
+   "rank": 1,
+   "kind": "solo_or_small_business",
+   "location": "Online"
+  },
+  {
+   "name": "FITBODY (Julie Lohre)",
+   "domain": "julielohre.com",
+   "rank": 2,
+   "kind": "solo_or_small_business",
+   "location": "Online"
+  },
+  {
+   "name": "FiftyPlus Fitness (Craig)",
+   "domain": "fiftyplus.fitness",
+   "rank": 3,
+   "kind": "solo_or_small_business",
+   "location": "Fort Collins, CO, US (online coaching nationwide)"
+  },
+  {
+   "name": "Strength After 50 (Dave Durell)",
+   "domain": "strengthafter50.com",
+   "rank": 4,
+   "kind": "solo_or_small_business",
+   "location": "Online"
+  },
+  {
+   "name": "Barbell Logic",
+   "domain": "barbell-logic.com",
+   "rank": 5,
+   "kind": "solo_or_small_business",
+   "location": "Online"
+  }
+ ]
+}

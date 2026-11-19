@@ -1,0 +1,46 @@
+{
+ "businesses": [
+  {
+   "name": "Havenly",
+   "domain": "havenly.com",
+   "rank": 1,
+   "kind": "larger_company_or_marketplace",
+   "location": ""
+  },
+  {
+   "name": "Spacejoy",
+   "domain": "spacejoy.com",
+   "rank": 2,
+   "kind": "larger_company_or_marketplace",
+   "location": ""
+  },
+  {
+   "name": "Decorilla",
+   "domain": "decorilla.com",
+   "rank": 3,
+   "kind": "larger_company_or_marketplace",
+   "location": ""
+  },
+  {
+   "name": "Bella Virtual Staging",
+   "domain": "bellavirtual.com",
+   "rank": 4,
+   "kind": "other",
+   "location": ""
+  },
+  {
+   "name": "Etsy",
+   "domain": "etsy.com",
+   "rank": 5,
+   "kind": "directory_or_publication",
+   "location": ""
+  },
+  {
+   "name": "Fiverr",
+   "domain": "fiverr.com",
+   "rank": 6,
+   "kind": "directory_or_publication",
+   "location": ""
+  }
+ ]
+}

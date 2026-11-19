@@ -1,0 +1,53 @@
+{
+ "businesses": [
+  {
+   "name": "Sugar Mama's Bakeshop",
+   "domain": "sugarmamasbakeshop.com",
+   "rank": 1,
+   "kind": "solo_or_small_business",
+   "location": "South Austin, TX"
+  },
+  {
+   "name": "Lady Quackenbush's Cakery / Quack's 43rd Street Bakery",
+   "domain": "ladyquacks.com",
+   "rank": 2,
+   "kind": "solo_or_small_business",
+   "location": "Mueller and Hyde Park, Austin, TX"
+  },
+  {
+   "name": "Sweet Treets Bakery",
+   "domain": "sweettreetsbakery.com",
+   "rank": 3,
+   "kind": "solo_or_small_business",
+   "location": "Oak Hill / Southwest Austin, TX"
+  },
+  {
+   "name": "Michelle's Patisserie",
+   "domain": "michellespatisserie.com",
+   "rank": 4,
+   "kind": "solo_or_small_business",
+   "location": "Northwest Austin, TX"
+  },
+  {
+   "name": "Polkadots Bakery",
+   "domain": "polkadotscupcakefactory.com",
+   "rank": 5,
+   "kind": "solo_or_small_business",
+   "location": "East/Central Austin, TX"
+  },
+  {
+   "name": "Upper Crust Bakery",
+   "domain": "uppercrustbakery.com",
+   "rank": 6,
+   "kind": "solo_or_small_business",
+   "location": "Rosedale, Austin, TX"
+  },
+  {
+   "name": "Zucchini Kill",
+   "domain": "zucchinikill.com",
+   "rank": 7,
+   "kind": "solo_or_small_business",
+   "location": "North Loop, Austin, TX"
+  }
+ ]
+}

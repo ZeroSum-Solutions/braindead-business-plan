@@ -1,0 +1,39 @@
+{
+ "businesses": [
+  {
+   "name": "J. Fisher Interiors",
+   "domain": "jfisherinteriors.com",
+   "rank": 1,
+   "kind": "solo_or_small_business",
+   "location": "Austin, TX"
+  },
+  {
+   "name": "O'Hara Interiors",
+   "domain": "oharainteriors.com",
+   "rank": 2,
+   "kind": "solo_or_small_business",
+   "location": "Austin, TX (3355 Bee Cave Rd)"
+  },
+  {
+   "name": "Scheer & Co.",
+   "domain": "scheer.co",
+   "rank": 3,
+   "kind": "solo_or_small_business",
+   "location": "Austin, TX and New York, NY"
+  },
+  {
+   "name": "A Bold New Hue",
+   "domain": "aboldnewhue.com",
+   "rank": 4,
+   "kind": "solo_or_small_business",
+   "location": "Not stated on site; one source says North Texas. Austin service unconfirmed"
+  },
+  {
+   "name": "Blair Burton Interiors",
+   "domain": "blairburtoninteriors.com",
+   "rank": 5,
+   "kind": "solo_or_small_business",
+   "location": "Austin, TX (per site title)"
+  }
+ ]
+}

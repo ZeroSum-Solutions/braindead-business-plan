@@ -1,0 +1,102 @@
+{
+ "businesses": [
+  {
+   "name": "Getuplift (Talia Wolf)",
+   "domain": "getuplift.co",
+   "rank": 1,
+   "kind": "solo_or_small_business",
+   "location": ""
+  },
+  {
+   "name": "MoreConversions (Connor Shelefontiuk)",
+   "domain": "moreconversions.com",
+   "rank": 2,
+   "kind": "solo_or_small_business",
+   "location": ""
+  },
+  {
+   "name": "Optise (Svapnil Kambale)",
+   "domain": "optise.io",
+   "rank": 3,
+   "kind": "solo_or_small_business",
+   "location": ""
+  },
+  {
+   "name": "Friction Studio (Vishal Goswami)",
+   "domain": "friction.studio",
+   "rank": 4,
+   "kind": "solo_or_small_business",
+   "location": ""
+  },
+  {
+   "name": "Fearless Orange (Mechelle Carpio)",
+   "domain": "fearlessorange.com",
+   "rank": 5,
+   "kind": "solo_or_small_business",
+   "location": ""
+  },
+  {
+   "name": "Conversions Matter (Amrdeep Athwal)",
+   "domain": "conversionsmatter.com",
+   "rank": 6,
+   "kind": "solo_or_small_business",
+   "location": ""
+  },
+  {
+   "name": "Conversion Sciences (Brian Massey)",
+   "domain": "conversionsciences.com",
+   "rank": 7,
+   "kind": "larger_company_or_marketplace",
+   "location": ""
+  },
+  {
+   "name": "Cool Nerds Marketing",
+   "domain": "coolnerdsmarketing.com",
+   "rank": 8,
+   "kind": "solo_or_small_business",
+   "location": ""
+  },
+  {
+   "name": "Sticky Digital",
+   "domain": "",
+   "rank": 9,
+   "kind": "solo_or_small_business",
+   "location": ""
+  },
+  {
+   "name": "Kurt Elster (Ethercycle)",
+   "domain": "ethercycle.com",
+   "rank": 10,
+   "kind": "solo_or_small_business",
+   "location": ""
+  },
+  {
+   "name": "Jon Loomer",
+   "domain": "jonloomer.com",
+   "rank": 11,
+   "kind": "solo_or_small_business",
+   "location": ""
+  },
+  {
+   "name": "Dara Denney",
+   "domain": "daradenney.com",
+   "rank": 12,
+   "kind": "solo_or_small_business",
+   "location": ""
+  },
+  {
+   "name": "Klaviyo Partner Directory",
+   "domain": "connect.klaviyo.com",
+   "rank": 13,
+   "kind": "directory_or_publication",
+   "location": ""
+  },
+  {
+   "name": "Upwork (Klaviyo freelancers)",
+   "domain": "upwork.com",
+   "rank": 14,
+   "kind": "directory_or_publication",
+   "location": ""
+  }
+ ]
+}

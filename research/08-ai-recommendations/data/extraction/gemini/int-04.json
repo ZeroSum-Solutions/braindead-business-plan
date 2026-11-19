@@ -1,0 +1,88 @@
+{
+ "businesses": [
+  {
+   "name": "Havenly",
+   "domain": "havenly.com",
+   "rank": 1,
+   "kind": "larger_company_or_marketplace",
+   "location": "Not stated"
+  },
+  {
+   "name": "IKEA Interior Design Service",
+   "domain": "ikea.com",
+   "rank": 2,
+   "kind": "larger_company_or_marketplace",
+   "location": "Not stated"
+  },
+  {
+   "name": "Spacejoy",
+   "domain": "spacejoy.com",
+   "rank": 3,
+   "kind": "larger_company_or_marketplace",
+   "location": "Not stated"
+  },
+  {
+   "name": "Homzie Designs",
+   "domain": "homziedesigns.com",
+   "rank": 4,
+   "kind": "solo_or_small_business",
+   "location": "Not stated"
+  },
+  {
+   "name": "Kelley Dowling, Balm Interiors",
+   "domain": "balminteriors.com",
+   "rank": 5,
+   "kind": "solo_or_small_business",
+   "location": "Not stated"
+  },
+  {
+   "name": "Erin, Salt Hill Interiors",
+   "domain": "salthillinteriors.com",
+   "rank": 6,
+   "kind": "solo_or_small_business",
+   "location": "Not stated"
+  },
+  {
+   "name": "Julie Jones Designs",
+   "domain": "juliejonesdesigns.com",
+   "rank": 7,
+   "kind": "solo_or_small_business",
+   "location": "Not stated"
+  },
+  {
+   "name": "Reynard Lowell",
+   "domain": "rlowell.com",
+   "rank": 8,
+   "kind": "solo_or_small_business",
+   "location": "Not stated"
+  },
+  {
+   "name": "Betsy Helmuth, Affordable Interior Design",
+   "domain": "affordableinteriordesign.com",
+   "rank": 9,
+   "kind": "solo_or_small_business",
+   "location": "Not stated"
+  },
+  {
+   "name": "Joybird Free Design Services",
+   "domain": "joybird.com",
+   "rank": 10,
+   "kind": "larger_company_or_marketplace",
+   "location": "Not stated"
+  },
+  {
+   "name": "West Elm Design Crew",
+   "domain": "westelm.com",
+   "rank": 11,
+   "kind": "larger_company_or_marketplace",
+   "location": "Not stated"
+  },
+  {
+   "name": "The Design Desk at Crate & Barrel",
+   "domain": "crateandbarrel.com",
+   "rank": 12,
+   "kind": "larger_company_or_marketplace",
+   "location": "Not stated"
+  }
+ ]
+}

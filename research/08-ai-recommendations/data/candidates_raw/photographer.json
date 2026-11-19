@@ -1,0 +1,76 @@
+{
+ "candidates": [
+  {
+   "name": "Maija Martin Photography",
+   "domain": "maijamartinphotography.com",
+   "location": "Chicago, IL",
+   "offer": "Personal brand portraits, headshots and team branding for entrepreneurs; on location or studio; no prices published",
+   "solo_evidence": "https://maijamartinphotography.com/about-maija/ (site fetched; LLC run by Maija Martin, no staff listed)",
+   "why_similar": "Solo Chicago portrait/brand photographer for small business owners, same kind of personal portrait service as Dina Ávila or Carter Hiyama."
+  },
+  {
+   "name": "Lindsay B Photography",
+   "domain": "lindsaybphoto.com",
+   "location": "Arvada / Denver metro, CO",
+   "offer": "Headshots (about $395 session), senior portraits, family sessions, graduation photos",
+   "solo_evidence": "https://lindsaybphoto.com/ (first-person copy, email lindsay@lindsaybphoto.com, no team listed)",
+   "why_similar": "One-person Denver portrait and headshot photographer with a relaxed, natural style and mid-tier pricing."
+  },
+  {
+   "name": "Inna Portraits",
+   "domain": "innaportraits.com",
+   "location": "Minneapolis, MN",
+   "offer": "Family, senior, business headshot and branding portraits in her own studio; sitting fee set on a planning call",
+   "solo_evidence": "https://innaportraits.com/about/ (owner Inna Sumra shoots every session herself)",
+   "why_similar": "Owner-run portrait studio with personal, styled portrait sessions, like Portraits to the People or Aubrie LeGault."
+  },
+  {
+   "name": "Jennifer Henson Photography (Asheville Portrait)",
+   "domain": "ashevilleportrait.com",
+   "location": "Asheville, NC",
+   "offer": "Headshots, personal branding portraits, beauty and senior sessions, '40 Over 40' project",
+   "solo_evidence": "https://ashevilleportrait.com/about/ and https://www.ashevillechamber.org/news-events/capturing-confidence-jennifer-henson-helps-asheville-shine-one-portrait-at-a-time/ (she says she runs most of the business herself; works with a freelance makeup artist)",
+   "why_similar": "Solo Asheville portrait photographer with a confidence-focused headshot and portrait offer."
+  },
+  {
+   "name": "Milana Gilligan Photography",
+   "domain": "milanagilliganphotography.com",
+   "location": "Portland, OR",
+   "offer": "Creative headshots from $350, personal branding from $750, family sessions",
+   "solo_evidence": "https://www.milanagilliganphotography.com/branding-creative-headshots (first-person copy, testimonials name only Milana)",
+   "why_similar": "Portland one-person portrait and headshot business with a similar price tier."
+  },
+  {
+   "name": "Abigayle Tarsches Photography",
+   "domain": "atarschesphoto.com",
+   "location": "Portland, OR",
+   "offer": "Editorial-style personal branding and headshot sessions for entrepreneurs; packages quoted at consultation",
+   "solo_evidence": "https://www.atarschesphoto.com/personal-branding-and-headshots (single photographer 'Abby', no staff mentioned)",
+   "why_similar": "Solo Portland brand and portrait photographer, same service type and a similar price level."
+  },
+  {
+   "name": "Bridgette Bloomquist Photography",
+   "domain": "bridgettebloomquistphotography.com",
+   "location": "Austin, TX",
+   "offer": "Headshots, personal branding, senior and family portraits, team headshots from her own studio",
+   "solo_evidence": "https://www.bridgettebloomquistphotography.com/ (named single photographer, no staff listed; studio at 8820 Business Park Dr)",
+   "why_similar": "Owner-photographer portrait studio in Austin with the same headshot and portrait mix."
+  },
+  {
+   "name": "Erin Schedler Photography",
+   "domain": "erinschedlerphoto.com",
+   "location": "Seattle, WA",
+   "offer": "Branding and headshots, family, maternity, seniors and small weddings; SODO studio",
+   "solo_evidence": "https://erinschedlerphoto.com/?p=10709 (About Erin; first-person site; one testimonial says 'Erin and her team', so team is tiny and unconfirmed)",
+   "why_similar": "Small independent Seattle portrait photographer with a studio and personal branding offer."
+  },
+  {
+   "name": "Kelly Tareski Photography",
+   "domain": "kellytareskiphotography.com",
+   "location": "Nine Mile Falls / Spokane, WA",
+   "offer": "Personal branding and headshot sessions from $300 (most clients spend $1,200 to $2,500); team headshots by quote",
+   "solo_evidence": "https://kellytareskiphotography.com/branding-and-headshot-photography-spokane-wa/ (owner Kelly with direct email and phone; no staff named; solo status not stated outright)",
+   "why_similar": "Owner-led portrait studio selling branding and headshot sessions at a similar price tier."
+  }
+ ]
+}

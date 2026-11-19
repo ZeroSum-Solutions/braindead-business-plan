@@ -1,0 +1,18 @@
+{
+ "businesses": [
+  {
+   "name": "defloured: A Gluten Free Bakery",
+   "domain": "deflouredbakery.com",
+   "rank": 1,
+   "kind": "solo_or_small_business",
+   "location": "1477 W. Balmoral Ave, Chicago, IL 60640 (Andersonville)"
+  },
+  {
+   "name": "Mindful Baking Cafe",
+   "domain": "mindfulbaking.net",
+   "rank": 2,
+   "kind": "solo_or_small_business",
+   "location": "1942 W Montrose Ave, Chicago, IL"
+  }
+ ]
+}

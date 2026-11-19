@@ -1,0 +1,39 @@
+{
+ "businesses": [
+  {
+   "name": "Strong Fams",
+   "domain": "strongfams.com.au",
+   "rank": 1,
+   "kind": "solo_or_small_business",
+   "location": "Australia (inferred from .com.au domain; not stated in answer)"
+  },
+  {
+   "name": "Born Fitness",
+   "domain": "bornfitness.com",
+   "rank": 2,
+   "kind": "solo_or_small_business",
+   "location": "Not stated in answer"
+  },
+  {
+   "name": "Achieve with Athena",
+   "domain": "achievewithathena.com",
+   "rank": 3,
+   "kind": "solo_or_small_business",
+   "location": "Not stated in answer"
+  },
+  {
+   "name": "Luke Goulden Coaching",
+   "domain": "lukegoulden.com",
+   "rank": 4,
+   "kind": "solo_or_small_business",
+   "location": "Not stated in answer"
+  },
+  {
+   "name": "AmitTheFitDad",
+   "domain": "amitthefitdad.com",
+   "rank": 5,
+   "kind": "solo_or_small_business",
+   "location": "Not stated in answer"
+  }
+ ]
+}

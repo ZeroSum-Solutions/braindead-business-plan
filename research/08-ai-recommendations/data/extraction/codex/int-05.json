@@ -1,0 +1,39 @@
+{
+ "businesses": [
+  {
+   "name": "Lugbill Designs",
+   "domain": "lugbilldesigns.com",
+   "rank": 1,
+   "kind": "solo_or_small_business",
+   "location": "Chicago, IL"
+  },
+  {
+   "name": "Studio Khoobi",
+   "domain": "studiokhoobi.com",
+   "rank": 2,
+   "kind": "solo_or_small_business",
+   "location": "Chicago, IL"
+  },
+  {
+   "name": "Studio Sven",
+   "domain": "studiosven.com",
+   "rank": 3,
+   "kind": "solo_or_small_business",
+   "location": "Chicago, IL"
+  },
+  {
+   "name": "Outline Interiors",
+   "domain": "outlineinteriors.com",
+   "rank": 4,
+   "kind": "solo_or_small_business",
+   "location": "Chicago, IL"
+  },
+  {
+   "name": "Winona Design Studio",
+   "domain": "winonadesign.com",
+   "rank": 5,
+   "kind": "solo_or_small_business",
+   "location": "Chicago, IL"
+  }
+ ]
+}

@@ -1,0 +1,116 @@
+{
+ "businesses": [
+  {
+   "name": "The Barbell Mamas",
+   "domain": "thebarbellmamas.com",
+   "rank": 1,
+   "kind": "solo_or_small_business",
+   "location": ""
+  },
+  {
+   "name": "Thrive Body Company",
+   "domain": "thrivebodycompany.com",
+   "rank": 2,
+   "kind": "solo_or_small_business",
+   "location": ""
+  },
+  {
+   "name": "Strong Mama Wellness",
+   "domain": "strongmamawellnessco.com",
+   "rank": 3,
+   "kind": "solo_or_small_business",
+   "location": ""
+  },
+  {
+   "name": "Lift with Emily",
+   "domain": "liftwithemily.com",
+   "rank": 4,
+   "kind": "solo_or_small_business",
+   "location": ""
+  },
+  {
+   "name": "Laura Jawad Training",
+   "domain": "laurajawad.com",
+   "rank": 5,
+   "kind": "solo_or_small_business",
+   "location": ""
+  },
+  {
+   "name": "Methods by Katie Breard",
+   "domain": "methodsbykatiebreard.com",
+   "rank": 6,
+   "kind": "solo_or_small_business",
+   "location": ""
+  },
+  {
+   "name": "MamasteFit",
+   "domain": "mamastefit.com",
+   "rank": 7,
+   "kind": "solo_or_small_business",
+   "location": ""
+  },
+  {
+   "name": "Brianna Battles / Everyday Battles",
+   "domain": "briannabattles.com",
+   "rank": 8,
+   "kind": "solo_or_small_business",
+   "location": ""
+  },
+  {
+   "name": "Jessie Mundell (JMG Fitness)",
+   "domain": "jessiemundell.com",
+   "rank": 9,
+   "kind": "solo_or_small_business",
+   "location": ""
+  },
+  {
+   "name": "Get Mom Strong (SLAM)",
+   "domain": "getmomstrong.com",
+   "rank": 10,
+   "kind": "solo_or_small_business",
+   "location": ""
+  },
+  {
+   "name": "Plus+1 Pregnancy (by MegSquats)",
+   "domain": "plus1pregnancy.com",
+   "rank": 11,
+   "kind": "solo_or_small_business",
+   "location": ""
+  },
+  {
+   "name": "Expecting and Empowered",
+   "domain": "expectingandempowered.com",
+   "rank": 12,
+   "kind": "solo_or_small_business",
+   "location": ""
+  },
+  {
+   "name": "The Bloom Method (Studio Bloom)",
+   "domain": "thebloommethod.com",
+   "rank": 13,
+   "kind": "solo_or_small_business",
+   "location": ""
+  },
+  {
+   "name": "Knocked-Up Fitness",
+   "domain": "knocked-upfitness.com",
+   "rank": 14,
+   "kind": "solo_or_small_business",
+   "location": ""
+  },
+  {
+   "name": "Pregnancy & Postpartum Athleticism (P&PA) Coach Directory",
+   "domain": "pregnancyandpostpartumathleticism.com",
+   "rank": 15,
+   "kind": "directory_or_publication",
+   "location": ""
+  },
+  {
+   "name": "PROnatal Fitness Coach Directory",
+   "domain": "pronatalfitness.com",
+   "rank": 16,
+   "kind": "directory_or_publication",
+   "location": ""
+  }
+ ]
+}

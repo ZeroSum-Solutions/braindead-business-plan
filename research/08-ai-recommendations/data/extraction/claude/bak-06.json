@@ -1,0 +1,25 @@
+{
+ "businesses": [
+  {
+   "name": "Maya's Cookies",
+   "domain": "mayascookies.com",
+   "rank": 1,
+   "kind": "solo_or_small_business",
+   "location": "Not stated in the answer; ships nationwide"
+  },
+  {
+   "name": "Foxship Bakery",
+   "domain": "foxshipbakery.com",
+   "rank": 2,
+   "kind": "solo_or_small_business",
+   "location": "Chicago, IL (online-only, ships nationwide)"
+  },
+  {
+   "name": "Yvonne's Vegan Kitchen",
+   "domain": "yvonnesvegankitchen.com",
+   "rank": 3,
+   "kind": "solo_or_small_business",
+   "location": "Pasadena, CA (most products ship nationwide)"
+  }
+ ]
+}

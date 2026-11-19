@@ -1,0 +1,39 @@
+{
+ "businesses": [
+  {
+   "name": "Notary Ceramics",
+   "domain": "notaryceramics.com",
+   "rank": 1,
+   "kind": "solo_or_small_business",
+   "location": "Sellwood, Portland, OR"
+  },
+  {
+   "name": "Clay Street Studios",
+   "domain": "claystreetstudiopdx.com",
+   "rank": 2,
+   "kind": "solo_or_small_business",
+   "location": "Ladd's Addition, Portland, OR"
+  },
+  {
+   "name": "JaMpdx",
+   "domain": "jampdx.com",
+   "rank": 3,
+   "kind": "solo_or_small_business",
+   "location": "Portland, OR"
+  },
+  {
+   "name": "Lilith Rockett",
+   "domain": "lilithrockett.com",
+   "rank": 4,
+   "kind": "solo_or_small_business",
+   "location": "Southeast Portland, OR"
+  },
+  {
+   "name": "Livia Zoe Studio",
+   "domain": "liviazoestudio.com",
+   "rank": 5,
+   "kind": "solo_or_small_business",
+   "location": "Portland, OR"
+  }
+ ]
+}

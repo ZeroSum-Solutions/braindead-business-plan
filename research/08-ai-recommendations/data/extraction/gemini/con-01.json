@@ -1,0 +1,102 @@
+{
+ "businesses": [
+  {
+   "name": "eCommerce Badassery (Jessica Totillo Coster)",
+   "domain": "ecommercebadassery.com",
+   "rank": 1,
+   "kind": "solo_or_small_business",
+   "location": ""
+  },
+  {
+   "name": "Online Store Coach (David Wauters)",
+   "domain": "onlinestorecoach.com",
+   "rank": 2,
+   "kind": "solo_or_small_business",
+   "location": ""
+  },
+  {
+   "name": "Ethercycle (Kurt Elster)",
+   "domain": "ethercycle.com",
+   "rank": 3,
+   "kind": "solo_or_small_business",
+   "location": ""
+  },
+  {
+   "name": "AJF Growth (Andrew Faris)",
+   "domain": "ajfgrowth.com",
+   "rank": 4,
+   "kind": "solo_or_small_business",
+   "location": ""
+  },
+  {
+   "name": "Hott Growth (Barry Hott)",
+   "domain": "hottgrowth.com",
+   "rank": 5,
+   "kind": "solo_or_small_business",
+   "location": ""
+  },
+  {
+   "name": "The Social Savannah (Savannah Sanchez)",
+   "domain": "thesocialsavannah.com",
+   "rank": 6,
+   "kind": "solo_or_small_business",
+   "location": ""
+  },
+  {
+   "name": "Dara Denney",
+   "domain": "daradenney.com",
+   "rank": 7,
+   "kind": "solo_or_small_business",
+   "location": ""
+  },
+  {
+   "name": "ZATO Marketing (Kirk Williams)",
+   "domain": "zatomarketing.com",
+   "rank": 8,
+   "kind": "solo_or_small_business",
+   "location": ""
+  },
+  {
+   "name": "Emails Done Right (Samar Owais)",
+   "domain": "emailsdoneright.com",
+   "rank": 9,
+   "kind": "solo_or_small_business",
+   "location": ""
+  },
+  {
+   "name": "The Emailist (Hugo Nicole)",
+   "domain": "theemailist.com",
+   "rank": 10,
+   "kind": "solo_or_small_business",
+   "location": ""
+  },
+  {
+   "name": "Double Your Ecommerce (Kai Davis)",
+   "domain": "doubleyourecommerce.com",
+   "rank": 11,
+   "kind": "solo_or_small_business",
+   "location": ""
+  },
+  {
+   "name": "Frictionless Commerce (Rishi Rawat)",
+   "domain": "frictionless-commerce.com",
+   "rank": 12,
+   "kind": "solo_or_small_business",
+   "location": ""
+  },
+  {
+   "name": "MentorPass",
+   "domain": "mentorpass.co",
+   "rank": 13,
+   "kind": "larger_company_or_marketplace",
+   "location": ""
+  },
+  {
+   "name": "Storetasker",
+   "domain": "storetasker.com",
+   "rank": 14,
+   "kind": "larger_company_or_marketplace",
+   "location": ""
+  }
+ ]
+}

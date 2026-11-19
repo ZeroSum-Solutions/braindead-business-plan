@@ -1,0 +1,53 @@
+{
+ "businesses": [
+  {
+   "name": "Layered (Layered by Lex)",
+   "domain": "layeredbylex.com",
+   "rank": 1,
+   "kind": "solo_or_small_business",
+   "location": "Asheville, NC"
+  },
+  {
+   "name": "Sweet Elegance Cakes",
+   "domain": "sweetelegancecakes.com",
+   "rank": 2,
+   "kind": "solo_or_small_business",
+   "location": "Asheville, NC"
+  },
+  {
+   "name": "Mount Patisserie AVL",
+   "domain": "mountpatisserie.com",
+   "rank": 3,
+   "kind": "solo_or_small_business",
+   "location": "Asheville, NC"
+  },
+  {
+   "name": "Butterbug's Baked Goods",
+   "domain": "butterbugs.com",
+   "rank": 4,
+   "kind": "solo_or_small_business",
+   "location": "Woodfin / Greater Asheville, NC"
+  },
+  {
+   "name": "Short Street Cakes",
+   "domain": "shortstreetcakes.com",
+   "rank": 5,
+   "kind": "solo_or_small_business",
+   "location": "West Asheville, NC (225 Haywood Rd)"
+  },
+  {
+   "name": "Whisk AVL",
+   "domain": "whiskavl.com",
+   "rank": 6,
+   "kind": "solo_or_small_business",
+   "location": "Candler, NC"
+  },
+  {
+   "name": "Gâteaux Cakes & Pastries",
+   "domain": "gateauxhvl.com",
+   "rank": 7,
+   "kind": "solo_or_small_business",
+   "location": "Hendersonville, NC (delivers to Asheville venues)"
+  }
+ ]
+}

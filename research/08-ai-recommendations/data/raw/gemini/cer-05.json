@@ -1,0 +1,31 @@
+{
+  "prompt_id": "cer-05",
+  "category": "ceramics maker",
+  "city": "Asheville, NC",
+  "prompt": "Recommend ceramic artists in Asheville, North Carolina whose work I can buy or commission. Name specific businesses and include their website links.",
+  "engine": "gemini",
+  "model": "gemini-4-carbon-high",
+  "web_search": "unknown (agy tools)",
+  "run_at_utc": "2026-11-19T08:32:14+00:00",
+  "elapsed_s": 190.9,
+  "exit_code": 0,
+  "stderr_tail": "",
+  "answer": "Here are Asheville-area ceramic studios, independent artists, and clay collectives where you can buy work directly or commission custom pieces.\n\n### Best for Custom Commissions & Bespoke Tableware\n\n* **Crazy Green Studios** — [crazygreenstudios.com](https://www.crazygreenstudios.com/)  \n  Lori Theriault runs this small-batch Asheville studio specializing in flameware cookware and restaurant-grade tableware (including custom pieces for Asheville’s Jargon Restaurant). The studio has a dedicated **Special Designs and Commissions** program for custom dinnerware, serving pieces, and branded ceramics.\n* **Salvaterra Pottery & Woodworks** — [potsandwood.com](https://potsandwood.com/)  \n  Located just north of downtown Asheville (Weaverville), Sue and Randy Hintz sell wheel-thrown dinnerware, crystalline pottery, and ceramic bathroom vessel sinks online and in their showroom. They take custom commissions for dinnerware sets, wedding gifts, and personalized mugs.\n* **Mark 1st Fire Arts** — [mark1stfirearts.com](https://mark1stfirearts.com/)  \n  Catharine Healy operates this Asheville studio focused on contemporary sculptural and fine-art ceramics. You can buy available pieces online or commission custom sculptural work for residential and commercial interiors.\n* **Angelique Tassistro Ceramics** — [angelique-tassistro.com](https://angelique-tassistro.com/)  \n  Asheville ceramicist creating colorful, hand-built plates, platters, bowls, and vessels. She sells ready-to-ship pieces through her online store and accepts direct inquiries for custom dinnerware sets.\n\n---\n\n### Notable Independent Ceramicists & Small-Batch Studios\n\n* **Akira Satake Ceramics / Gallery Mugen** — [akirasatake.com](https://akirasatake.com/)  \n  Located in the River Arts District (240 Clingman Ave. Ext.), Akira Satake makes gas- and wood-fired functional vessels, tea ware, and sculptural ceramics using traditional Japanese techniques (*kurinuki*, *kohiki*, and layered clay). Buy available work from his online shop or inquire directly about collector commissions around his firing schedule.\n* **Sarah Wells Rolland** — [rollandpottery.com](https://rollandpottery.com/)  \n  Founder of The Village Potters Clay Center, known for fluid wheel-thrown and altered vessels finished in atmospheric wood and soda firings. Available pieces and commission inquiries are handled through her site and The Village Potters gallery.\n* **Cassie Butcher Ceramics** — [cassiebutcher.com](https://cassiebutcher.com/)  \n  Based in the River Arts District (375 Depot St.), Cassie Butcher creates expressive figurative ceramic sculptures. You can purchase pieces from her online shop or contact her studio for custom sculptural commissions.\n* **Batton Clayworks** — [battonclayworks.com](https://www.battonclayworks.com/)  \n  Small-batch Asheville studio known for carved *sgraffito* porcelain and brightly glazed functional stoneware, available through its online store and studio gallery.\n* **Plays In Mud Pottery** — [playsinmud.com](https://www.playsinmud.com/)  \n  West Asheville studio and gallery (735C Haywood Rd.) selling small-batch wheel-thrown mugs, bowls, planters, and vases, with options for small-batch custom orders.\n* **East Fork** — [eastfork.com](https://eastfork.com/)  \n  Asheville’s best-known modern ceramic manufacturer. Best when you want durable, regionally sourced everyday dinnerware, mugs, and seasonal glaze releases ready to ship online or pick up downtown (they sell production collections and hospitality/trade orders rather than one-off custom shapes).\n\n---\n\n### Multi-Artist Clay Collectives (Browse Multiple Potters at Once)\n\n* **The Village Potters Clay Center** — [thevillagepotters.com](https://thevillagepotters.com/)  \n  Reopened in a new Westgate Parkway facility (44 Westgate Pkwy.) after rebuilding from Hurricane Helene. Its onsite and online gallery features functional and sculptural work from resident potters (including Sarah Wells Rolland, Judi Harwood, Julia Mann, and Maria Andrade Troya), and staff can connect you with a resident artist for custom sets.\n* **Odyssey Gallery of Ceramic Arts** — [odysseygalleryofceramicarts.com](https://odysseygalleryofceramicarts.com/)  \n  A cooperative gallery in the River Arts District (238 Clingman Ave. Ext., next to [Odyssey ClayWorks](https://www.odysseyclayworks.com/)) representing more than 20 Western North Carolina ceramic artists. Contact the gallery to purchase current inventory or match with a resident potter for a commission.\n\n### Ordering Notes\n* **Lead times:** Custom wheel-thrown or hand-built commissions typically take **4 to 8+ weeks** to throw, dry, bisque-fire, glaze, and kiln-fire (longer for wood-fired kilns, which fire only a few times a year).\n* **In-person visits:** Several River Arts District studios relocated or adjusted hours during post-Hurricane Helene rebuilding—check studio websites or call ahead before visiting in person.",
+  "search_queries": [],
+  "urls_in_answer": [
+    "https://www.crazygreenstudios.com/",
+    "https://potsandwood.com/",
+    "https://mark1stfirearts.com/",
+    "https://angelique-tassistro.com/",
+    "https://akirasatake.com/",
+    "https://rollandpottery.com/",
+    "https://cassiebutcher.com/",
+    "https://www.battonclayworks.com/",
+    "https://www.playsinmud.com/",
+    "https://eastfork.com/",
+    "https://thevillagepotters.com/",
+    "https://odysseygalleryofceramicarts.com/",
+    "https://www.odysseyclayworks.com/"
+  ],
+  "urls_seen_in_search_results": []
+}

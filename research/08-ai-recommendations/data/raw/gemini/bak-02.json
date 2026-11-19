@@ -1,0 +1,26 @@
+{
+  "prompt_id": "bak-02",
+  "category": "bakery",
+  "city": "Austin, TX",
+  "prompt": "Best independent bakery in Austin, Texas for a custom birthday cake? Name specific businesses and include their website links.",
+  "engine": "gemini",
+  "model": "gemini-4-carbon-high",
+  "web_search": "unknown (agy tools)",
+  "run_at_utc": "2026-11-19T08:43:07+00:00",
+  "elapsed_s": 139.0,
+  "exit_code": 0,
+  "stderr_tail": "",
+  "answer": "For an all-around custom birthday cake that balances custom decoration with scratch-baked flavor, **Sugar Mama’s Bakeshop** and **Lady Quackenbush’s Cakery (Quack’s)** are the strongest independent picks in Austin. Depending on the style, neighborhood, and dietary needs you want, here are the best local independent options:\n\n### Best Overall All-Rounders\n\n* **Sugar Mama’s Bakeshop** (South Austin — 1905 S. 1st St.)\n  * **Website:** [sugarmamasbakeshop.com](https://www.sugarmamasbakeshop.com/)\n  * **Why go:** A longtime South Austin staple and frequent *Austin Chronicle* \"Best Cake\" winner. They bake in small batches from scratch and build everything from vintage-piped celebration cakes to themed creature and character cakes.\n  * **Lead time:** Inquire 2–3+ weeks ahead for custom designs (weekends fill early).\n\n* **Lady Quackenbush’s Cakery / Quack’s 43rd Street Bakery** (Mueller & Hyde Park)\n  * **Website:** [ladyquacks.com](https://ladyquacks.com/) | [quacksbakery.com](https://quacksbakery.com/)\n  * **Why go:** An Austin institution since 1983. Their Mueller outpost (*Lady Quack’s*) serves as the main custom cake hub, offering 25+ mix-and-match cake and icing combinations, bold retro piping, custom themed cakes, and vegan or gluten-free options on request.\n  * **Lead time:** Finalize and pay at least 7 days before pickup.\n\n---\n\n### Best for Intricate, Showstopper Custom Designs\n\n* **Sweet Treets Bakery** (Oak Hill / Southwest Austin — 6705 US-290)\n  * **Website:** [sweettreetsbakery.com](https://www.sweettreetsbakery.com/)\n  * **Why go:** Woman-owned custom cake studio known for clean fondant work, 3D sculpted cakes, and sharp detail for milestone birthdays. They also keep 6-inch daily case cakes on hand for last-minute birthdays (with free inscription).\n  * **Lead time:** 2–3 weeks' notice for custom cakes.\n\n* **Michelle’s Patisserie** (Northwest Austin — 12233 Ranch Rd 620 N)\n  * **Website:** [michellespatisserie.com](https://www.michellespatisserie.com/)\n  * **Why go:** Run by pastry chef Michelle Doyon (a Food Network *The Big Bake* winner), this shop pairs upscale European-style flavors—such as Honey Lavender, Chocolate Amaretto, and Dulce de Leche—with polished tiered and themed birthday designs.\n  * **Lead time:** Typically 2+ weeks ahead via their online custom quote form.\n\n* **Polkadots Bakery** (East/Central Austin — 944 E. 51st St.)\n  * **Website:** [polkadotscupcakefactory.com](https://polkadotscupcakefactory.com/)\n  * **Why go:** Great for custom kids' birthday cakes, character themes, and matching hand-iced sugar cookies alongside sharp, modern buttercream cakes.\n  * **Lead time:** At least 1 week's advance notice.\n\n---\n\n### Best for Classic Flavor & Dietary Needs\n\n* **Upper Crust Bakery** (Rosedale — 4508 Burnet Rd.)\n  * **Website:** [uppercrustbakery.com](https://www.uppercrustbakery.com/)\n  * **Why go:** Choose Upper Crust when flavor comes before sculptural fondant. Their Italian Cream, Mocha Almond, and Gâteau Marisa cakes are local benchmarks, and they take custom decoration requests via the form on their site.\n  * **Lead time:** 48–72 hours for standard whole cakes; inquire further ahead for custom decoration.\n\n* **Zucchini Kill** (North Loop — 701 E. 53rd St.)\n  * **Website:** [zucchinikill.com](https://www.zucchinikill.com/)\n  * **Why go:** Best allergen-friendly option in town. Every custom round or vintage heart cake is 100% vegan, gluten-free, and soy-free, with punk-inspired color palettes and rich frosting.\n  * **Lead time:** Minimum 4 days' notice (books open up to 2 months out).",
+  "search_queries": [],
+  "urls_in_answer": [
+    "https://www.sugarmamasbakeshop.com/",
+    "https://ladyquacks.com/",
+    "https://quacksbakery.com/",
+    "https://www.sweettreetsbakery.com/",
+    "https://www.michellespatisserie.com/",
+    "https://polkadotscupcakefactory.com/",
+    "https://www.uppercrustbakery.com/",
+    "https://www.zucchinikill.com/"
+  ],
+  "urls_seen_in_search_results": []
+}

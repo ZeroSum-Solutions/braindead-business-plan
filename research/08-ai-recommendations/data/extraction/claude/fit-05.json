@@ -1,0 +1,39 @@
+{
+ "businesses": [
+  {
+   "name": "Kathy Butler Coaching",
+   "domain": "kathy-butler.com",
+   "rank": 1,
+   "kind": "solo_or_small_business",
+   "location": "not stated"
+  },
+  {
+   "name": "Marathon Handbook 1:1 Coaching",
+   "domain": "marathonhandbook.com",
+   "rank": 2,
+   "kind": "other",
+   "location": "not stated"
+  },
+  {
+   "name": "HillRunner.com (coach Ryan)",
+   "domain": "hillrunner.com",
+   "rank": 3,
+   "kind": "solo_or_small_business",
+   "location": "not stated"
+  },
+  {
+   "name": "MyProCoach",
+   "domain": "myprocoach.net",
+   "rank": 4,
+   "kind": "solo_or_small_business",
+   "location": "not stated"
+  },
+  {
+   "name": "Team Run Run",
+   "domain": "teamrunrun.com",
+   "rank": 5,
+   "kind": "directory_or_publication",
+   "location": "not stated"
+  }
+ ]
+}

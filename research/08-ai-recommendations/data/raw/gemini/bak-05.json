@@ -1,0 +1,28 @@
+{
+  "prompt_id": "bak-05",
+  "category": "bakery",
+  "city": "Asheville, NC",
+  "prompt": "Where should I order a wedding cake in Asheville, North Carolina from a small baker? Name specific businesses and include their website links.",
+  "engine": "gemini",
+  "model": "gemini-4-carbon-high",
+  "web_search": "unknown (agy tools)",
+  "run_at_utc": "2026-11-19T08:48:59+00:00",
+  "elapsed_s": 351.7,
+  "exit_code": 0,
+  "stderr_tail": "",
+  "answer": "Here are verified small, independent bakers and custom cake studios in and around Asheville, North Carolina that take wedding cake orders, grouped by how they operate:\n\n### Custom Studios & Micro-Bakeries (Appointment-Only)\n\n* **[Layered (Layered by Lex)](https://layeredbylex.com/)** *(Asheville)*\n  An independent custom cake studio specializing in tiered wedding cakes and small elopement or micro-wedding cakes. Lex bakes with ingredients from local farms and markets and pairs precise layers with Swiss and Italian meringue buttercreams (such as blackberry-lime, toasted almond orange, and cinnamon-banana caramel).\n\n* **[Sweet Elegance Cakes](https://sweetelegancecakes.com/)** *(Asheville)*\n  Owned and operated by pastry chef Lindsey Maddox Galvez, this small studio focuses on custom-designed multi-tiered wedding and celebration cakes built around one-on-one consultations.\n\n* **[Mount Patisserie AVL](https://mountpatisserie.com/weddings)** *(Asheville)*\n  A small Asheville pastry team that creates custom wedding cakes (with dietary accommodations available) alongside French-inspired dessert tables—cream puffs, éclairs, tarts, and mini cheesecakes—with full venue delivery and setup.\n\n* **[Butterbug’s Baked Goods](https://butterbugs.com/)** *(Woodfin / Greater Asheville)*\n  An appointment-only, bake-to-order micro-bakery serving the Asheville area since 2002. Everything is scratch-made without preservatives, and both vegan and gluten-free cake options are available.\n\n---\n\n### Small Local Storefront Bakeries\n\n* **[Short Street Cakes](https://shortstreetcakes.com/weddings/)** *(West Asheville — 225 Haywood Rd)*\n  A small, family-owned neighborhood cake shop known for all-natural, Southern-style scratch cakes made with local and organic ingredients when available. They offer tiered buttercream cakes, single-tier cake buffets, and cupcake displays, frequently styled with fresh flowers.\n\n* **[Whisk AVL](https://whiskavl.com/)** *(Candler — just west of Asheville)*\n  A small scratch bakery offering custom buttercream wedding cakes and cupcakes, with gluten-free options available across their menu (note: they do not work with fondant or offer vegan cakes).\n\n* **[Gâteaux Cakes & Pastries](https://www.gateauxhvl.com/wedding-cakes)** *(Hendersonville — delivers to Asheville venues)*\n  Owned by former Biltmore Estate pastry chef Lindsay Cromartie, this boutique shop crafts European-style tiered wedding cakes and dessert bars. Because they take only one wedding delivery per day, reach out 9–12 months ahead for peak dates.\n\n---\n\n### Quick Notes Before You Inquire\n* **Watch out for outdated Asheville wedding lists:** **[Asheville Wedding Cakes](https://www.ashevilleweddingcakes.com/)** no longer accepts wedding cake orders, **[Cakes by Jane](https://www.cakesbyjane.com/)** now focuses on gourmet pound cakes rather than custom tiered weddings, and **[OWL Bakery](https://owlbakery.com/special-orders-weddings/)** offers whole seasonal cakes for pickup but does not do tiered cakes, custom piping, or delivery.\n* **Lead time:** Solo bakers in the Blue Ridge area often cap bookings at one to three weddings per weekend, so inquire 6–12 months ahead for May–June or October foliage dates.",
+  "search_queries": [],
+  "urls_in_answer": [
+    "https://layeredbylex.com/",
+    "https://sweetelegancecakes.com/",
+    "https://mountpatisserie.com/weddings",
+    "https://butterbugs.com/",
+    "https://shortstreetcakes.com/weddings/",
+    "https://whiskavl.com/",
+    "https://www.gateauxhvl.com/wedding-cakes",
+    "https://www.ashevilleweddingcakes.com/",
+    "https://www.cakesbyjane.com/",
+    "https://owlbakery.com/special-orders-weddings/"
+  ],
+  "urls_seen_in_search_results": []
+}

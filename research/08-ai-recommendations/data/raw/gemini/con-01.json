@@ -1,0 +1,33 @@
+{
+  "prompt_id": "con-01",
+  "category": "consultant",
+  "city": "",
+  "prompt": "Who are the best independent marketing consultants for a small e-commerce brand? Name specific businesses and include their website links.",
+  "engine": "gemini",
+  "model": "gemini-4-carbon-high",
+  "web_search": "unknown (agy tools)",
+  "run_at_utc": "2026-11-19T08:48:53+00:00",
+  "elapsed_s": 258.3,
+  "exit_code": 0,
+  "stderr_tail": "",
+  "answer": "For a small e-commerce brand, independent consultants and founder-led micro-consultancies outperform large agencies because you work directly with a senior operator instead of a junior account manager, and many offer fixed-price audits or hourly advisory calls instead of $5,000–$10,000/month retainers.\n\nBelow are top independent consultants and boutique practices grouped by specialty.\n\n### 1. Holistic Growth, Store Strategy & Fractional CMO\n* **eCommerce Badassery (Jessica Totillo Coster)** — [ecommercebadassery.com](https://ecommercebadassery.com/)  \n  Built specifically for small, product-based online stores. Jessica combines 1:1 strategy calls, store audits, and Klaviyo email guidance tailored to solo founders and lean teams.\n* **Online Store Coach (David Wauters)** — [onlinestorecoach.com](https://www.onlinestorecoach.com/)  \n  Independent Shopify consultant and fractional CMO offering 1:1 advisory across traffic acquisition, conversion rate optimization (CRO), and customer retention.\n* **Ethercycle (Kurt Elster)** — [ethercycle.com](https://ethercycle.com/)  \n  Boutique two-person Shopify consultancy run by *The Unofficial Shopify Podcast* host Kurt Elster. Their fixed-fee Shopify Store Audit gives small-to-midsize private-label brands a prioritized roadmap across UX, site speed, tracking, and conversion leaks.\n* **AJF Growth (Andrew Faris)** — [ajfgrowth.com](https://ajfgrowth.com/)  \n  Solo DTC growth consultancy led by former 4x400 CEO Andrew Faris. Offers hourly strategic consulting and executive growth management focused on unit economics, contribution margin, offer structure, and paid media.\n\n### 2. Paid Social, Ad Creative & Paid Search\n* **Hott Growth (Barry Hott)** — [hottgrowth.com](https://www.hottgrowth.com/)  \n  Independent Meta ads and landing-page consultant known for high-converting native (\"ugly\") ad frameworks. Offers 1:1 ad account teardowns and single-session advisory calls (\"The HottLine\") suited to small brands.\n* **The Social Savannah (Savannah Sanchez)** — [thesocialsavannah.com](https://thesocialsavannah.com/)  \n  Independent paid social buyer and UGC ad creative specialist for Meta and TikTok. Best when short-form video production and creative testing volume are your main bottlenecks.\n* **Dara Denney** — [daradenney.com](https://www.daradenney.com/)  \n  Independent performance creative strategist and Meta ads advisor specializing in creative testing systems, ad account audits, and DTC scaling.\n* **ZATO Marketing (Kirk Williams)** — [zatomarketing.com](https://zatomarketing.com/)  \n  Micro-consultancy focused exclusively on Google Shopping, Merchant Center feeds, and Performance Max (PMax), with frameworks built specifically for small-budget e-commerce accounts.\n\n### 3. Email, SMS & Customer Retention\n* **Emails Done Right (Samar Owais)** — [samarowais.com](https://samarowais.com/) / [emailsdoneright.com](https://emailsdoneright.com/)  \n  Independent e-commerce email conversion strategist and copywriter. Audits revenue leaks and builds customer-research-driven welcome, post-purchase, and win-back flows.\n* **The Emailist (Hugo Nicole)** — [theemailist.com](https://www.theemailist.com/)  \n  Solo CRM and Klaviyo consultant specializing in automated lifecycle flows, segmentation, and campaign calendars for boutique fashion, beauty, and lifestyle brands.\n\n### 4. E-Commerce SEO & Product-Page CRO\n* **Double Your Ecommerce (Kai Davis)** — [doubleyourecommerce.com](https://www.doubleyourecommerce.com/)  \n  Independent Shopify SEO consultancy offering fixed-price SEO audits, collection-page optimization, and post-migration traffic recovery without open-ended monthly retainers.\n* **Frictionless Commerce (Rishi Rawat)** — [frictionless-commerce.com](https://frictionless-commerce.com/)  \n  Specialist micro-consultancy focused strictly on Shopify product detail page (PDP) copywriting, buyer psychology, and A/B testing. Best once your store already has steady traffic (typically mid-six-figure+ annual revenue).\n\n### 5. Vetted Solo-Operator Marketplaces (For On-Demand 1:1 Calls)\nIf a specific solo consultant is booked out, these two platforms connect small brands directly with vetted independent operators rather than agencies:\n* **MentorPass** — [mentorpass.co](https://www.mentorpass.co/) — Book 1:1 advisory calls or fractional hours with vetted DTC founders, paid media buyers, and retention operators.\n* **Storetasker** — [storetasker.com](https://www.storetasker.com/) — Matches Shopify merchants with vetted independent CRO, marketing, and technical specialists on fixed-scope projects.\n\n### How to Choose by Stage\n* **Under $250K/year in revenue:** Start with a 1:1 strategy call or fixed-scope foundation setup (**eCommerce Badassery**, **The Emailist**, or a single paid-ads audit via **Hott Growth**) rather than an ongoing retainer.\n* **$250K–$2M/year in revenue:** Invest in high-leverage diagnostics first—such as **Ethercycle** for site conversion, **Double Your Ecommerce** for organic search, **ZATO Marketing** for Google Shopping, or **AJF Growth** for unit economics and scaling strategy.",
+  "search_queries": [],
+  "urls_in_answer": [
+    "https://ecommercebadassery.com/",
+    "https://www.onlinestorecoach.com/",
+    "https://ethercycle.com/",
+    "https://ajfgrowth.com/",
+    "https://www.hottgrowth.com/",
+    "https://thesocialsavannah.com/",
+    "https://www.daradenney.com/",
+    "https://zatomarketing.com/",
+    "https://samarowais.com/",
+    "https://emailsdoneright.com/",
+    "https://www.theemailist.com/",
+    "https://www.doubleyourecommerce.com/",
+    "https://frictionless-commerce.com/",
+    "https://www.mentorpass.co/",
+    "https://www.storetasker.com/"
+  ],
+  "urls_seen_in_search_results": []
+}

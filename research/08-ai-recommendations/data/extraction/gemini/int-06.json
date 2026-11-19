@@ -1,0 +1,102 @@
+{
+ "businesses": [
+  {
+   "name": "Liqui Group",
+   "domain": "liquidesign.co.uk",
+   "rank": 1,
+   "kind": "solo_or_small_business",
+   "location": "Sussex & London, UK (works internationally)"
+  },
+  {
+   "name": "CAKE Architecture",
+   "domain": "cake-architecture.com",
+   "rank": 2,
+   "kind": "solo_or_small_business",
+   "location": "London, UK"
+  },
+  {
+   "name": "Daytrip Studio",
+   "domain": "daytrip.studio",
+   "rank": 3,
+   "kind": "solo_or_small_business",
+   "location": "London, UK"
+  },
+  {
+   "name": "COR London",
+   "domain": "corlondon.com",
+   "rank": 4,
+   "kind": "solo_or_small_business",
+   "location": "London, UK"
+  },
+  {
+   "name": "Grey Coffee",
+   "domain": "greycoffee.co.uk",
+   "rank": 5,
+   "kind": "solo_or_small_business",
+   "location": "Stamford & London, UK"
+  },
+  {
+   "name": "Studio Modijefsky",
+   "domain": "studiomodijefsky.nl",
+   "rank": 6,
+   "kind": "solo_or_small_business",
+   "location": "Amsterdam, Netherlands"
+  },
+  {
+   "name": "Studio BANAA",
+   "domain": "studiobanaa.com",
+   "rank": 7,
+   "kind": "solo_or_small_business",
+   "location": "San Francisco, CA, USA"
+  },
+  {
+   "name": "Atelier Drome",
+   "domain": "atelierdrome.com",
+   "rank": 8,
+   "kind": "solo_or_small_business",
+   "location": "Seattle, WA, USA"
+  },
+  {
+   "name": "Sarah Carpenter & Studio",
+   "domain": "sarahcarpenterstudio.com",
+   "rank": 9,
+   "kind": "solo_or_small_business",
+   "location": "Brooklyn, NY, USA"
+  },
+  {
+   "name": "Bells + Whistles",
+   "domain": "bw.design",
+   "rank": 10,
+   "kind": "solo_or_small_business",
+   "location": "Los Angeles & San Diego, CA, USA"
+  },
+  {
+   "name": "Sansa Interiors",
+   "domain": "sansainteriors.com",
+   "rank": 11,
+   "kind": "solo_or_small_business",
+   "location": "Toronto, Canada"
+  },
+  {
+   "name": "Studio Esteta",
+   "domain": "studioesteta.com.au",
+   "rank": 12,
+   "kind": "solo_or_small_business",
+   "location": "Melbourne, Australia"
+  },
+  {
+   "name": "Studio Grayscale",
+   "domain": "studiograyscale.com.au",
+   "rank": 13,
+   "kind": "solo_or_small_business",
+   "location": "Melbourne, Australia"
+  },
+  {
+   "name": "Biasol",
+   "domain": "biasol.studio",
+   "rank": 14,
+   "kind": "solo_or_small_business",
+   "location": "Melbourne, Australia (works internationally)"
+  }
+ ]
+}

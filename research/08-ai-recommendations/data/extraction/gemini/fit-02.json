@@ -1,0 +1,46 @@
+{
+ "businesses": [
+  {
+   "name": "Green Door Fitness",
+   "domain": "greendoorfitness.com",
+   "rank": 1,
+   "kind": "solo_or_small_business",
+   "location": "Congress Park / East Colfax, Denver, CO"
+  },
+  {
+   "name": "Proper Fitness",
+   "domain": "properfitnessco.com",
+   "rank": 2,
+   "kind": "solo_or_small_business",
+   "location": "Santa Fe Arts District, Denver, CO"
+  },
+  {
+   "name": "COBALT Fitness",
+   "domain": "cobaltfitnessdenver.com",
+   "rank": 3,
+   "kind": "solo_or_small_business",
+   "location": "Hilltop / Crestmoor, Denver, CO"
+  },
+  {
+   "name": "Garage 1880",
+   "domain": "garage1880.com",
+   "rank": 4,
+   "kind": "solo_or_small_business",
+   "location": "Sunnyside / Northwest Denver, CO"
+  },
+  {
+   "name": "Level 3 Fitness",
+   "domain": "level3fit.com",
+   "rank": 5,
+   "kind": "solo_or_small_business",
+   "location": "East Denver / near Cherry Creek, CO"
+  },
+  {
+   "name": "Fight Gravity Fitness",
+   "domain": "fightgravityfit.com",
+   "rank": 6,
+   "kind": "solo_or_small_business",
+   "location": "RiNo Art District, Denver, CO"
+  }
+ ]
+}

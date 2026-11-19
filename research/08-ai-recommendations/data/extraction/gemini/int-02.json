@@ -1,0 +1,60 @@
+{
+ "businesses": [
+  {
+   "name": "Claire Brody Designs",
+   "domain": "clairebrodydesigns.com",
+   "rank": 1,
+   "kind": "solo_or_small_business",
+   "location": "Austin, Texas"
+  },
+  {
+   "name": "Alyssa Rome Design",
+   "domain": "alyssaromedesign.com",
+   "rank": 2,
+   "kind": "solo_or_small_business",
+   "location": "Austin, Texas"
+  },
+  {
+   "name": "Laura Elizabeth Interiors",
+   "domain": "lauraelizabethinteriors.com",
+   "rank": 3,
+   "kind": "solo_or_small_business",
+   "location": "Austin, Texas"
+  },
+  {
+   "name": "Nuela Designs",
+   "domain": "nueladesigns.com",
+   "rank": 4,
+   "kind": "solo_or_small_business",
+   "location": "Austin, Texas"
+  },
+  {
+   "name": "Christina Cruz Interiors",
+   "domain": "christinacruzinteriors.com",
+   "rank": 5,
+   "kind": "solo_or_small_business",
+   "location": "Austin, Texas"
+  },
+  {
+   "name": "Breathe Design Studio",
+   "domain": "breathedesignstudio.com",
+   "rank": 6,
+   "kind": "solo_or_small_business",
+   "location": "Austin, Texas"
+  },
+  {
+   "name": "Shannon Eddings Interiors",
+   "domain": "shannoneddings.com",
+   "rank": 7,
+   "kind": "solo_or_small_business",
+   "location": "Austin, Texas"
+  },
+  {
+   "name": "Claire Zinnecker Design",
+   "domain": "clairezinneckerdesign.com",
+   "rank": 8,
+   "kind": "solo_or_small_business",
+   "location": "Austin, Texas"
+  }
+ ]
+}

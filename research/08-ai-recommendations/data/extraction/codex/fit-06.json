@@ -1,0 +1,60 @@
+{
+ "businesses": [
+  {
+   "name": "MamasteFit",
+   "domain": "mamastefit.com",
+   "rank": 1,
+   "kind": "solo_or_small_business",
+   "location": "not stated in answer"
+  },
+  {
+   "name": "Jessie Mundell / JMG Fitness",
+   "domain": "jessiemundell.com",
+   "rank": 2,
+   "kind": "solo_or_small_business",
+   "location": "not stated in answer"
+  },
+  {
+   "name": "Expecting & Empowered",
+   "domain": "expectingandempowered.com",
+   "rank": 3,
+   "kind": "solo_or_small_business",
+   "location": "not stated in answer"
+  },
+  {
+   "name": "Get Mom Strong",
+   "domain": "getmomstrong.com",
+   "rank": 4,
+   "kind": "solo_or_small_business",
+   "location": "not stated in answer"
+  },
+  {
+   "name": "Brianna Battles / Pregnancy & Postpartum Athleticism",
+   "domain": "briannabattles.com",
+   "rank": 5,
+   "kind": "solo_or_small_business",
+   "location": "not stated in answer"
+  },
+  {
+   "name": "The Bloom Method / Studio Bloom",
+   "domain": "thebloommethod.com",
+   "rank": 6,
+   "kind": "solo_or_small_business",
+   "location": "not stated in answer"
+  },
+  {
+   "name": "GlowBodyPT",
+   "domain": "glowbodypt.com",
+   "rank": 7,
+   "kind": "solo_or_small_business",
+   "location": "not stated in answer"
+  },
+  {
+   "name": "Nourish Move Love",
+   "domain": "nourishmovelove.com",
+   "rank": 8,
+   "kind": "solo_or_small_business",
+   "location": "not stated in answer"
+  }
+ ]
+}

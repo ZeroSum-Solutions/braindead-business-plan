@@ -1,0 +1,109 @@
+{
+ "businesses": [
+  {
+   "name": "City Headshots",
+   "domain": "cityheadshots.com",
+   "rank": 1,
+   "kind": "solo_or_small_business",
+   "location": "New York City (Midtown Manhattan)"
+  },
+  {
+   "name": "Peter Hurley Photography",
+   "domain": "peterhurley.com",
+   "rank": 2,
+   "kind": "solo_or_small_business",
+   "location": "Manhattan and Los Angeles"
+  },
+  {
+   "name": "Portraits to the People",
+   "domain": "portraitstothepeople.com",
+   "rank": 3,
+   "kind": "solo_or_small_business",
+   "location": "San Francisco Bay Area"
+  },
+  {
+   "name": "S72 Business Portraits",
+   "domain": "s72businessportraits.com",
+   "rank": 4,
+   "kind": "solo_or_small_business",
+   "location": "San Francisco (SoMa)"
+  },
+  {
+   "name": "Studio SLB Photography",
+   "domain": "studioslbphoto.com",
+   "rank": 5,
+   "kind": "solo_or_small_business",
+   "location": "Los Angeles"
+  },
+  {
+   "name": "Dawn Bowery Photography",
+   "domain": "dawnboweryphotography.com",
+   "rank": 6,
+   "kind": "solo_or_small_business",
+   "location": "Los Angeles (Laurel Canyon)"
+  },
+  {
+   "name": "Marc Cartwright Headshots",
+   "domain": "marccartwrightheadshots.com",
+   "rank": 7,
+   "kind": "solo_or_small_business",
+   "location": "Los Angeles (Studio City)"
+  },
+  {
+   "name": "Kyle Bondeson Photography",
+   "domain": "kylebondeson.com",
+   "rank": 8,
+   "kind": "solo_or_small_business",
+   "location": "Chicago"
+  },
+  {
+   "name": "Organic Headshots",
+   "domain": "organicheadshots.com",
+   "rank": 9,
+   "kind": "solo_or_small_business",
+   "location": "Chicago"
+  },
+  {
+   "name": "Eric Coleman Photography",
+   "domain": "ericcolemanphotography.com",
+   "rank": 10,
+   "kind": "solo_or_small_business",
+   "location": "Austin"
+  },
+  {
+   "name": "Anthony Johnson Photography",
+   "domain": "anthonyjohnsonphotography.com",
+   "rank": 11,
+   "kind": "solo_or_small_business",
+   "location": "Austin"
+  },
+  {
+   "name": "Jenny Jimenez Photography",
+   "domain": "photojj.com",
+   "rank": 12,
+   "kind": "solo_or_small_business",
+   "location": "Seattle"
+  },
+  {
+   "name": "Gina Brocker Photography",
+   "domain": "ginabrocker.com",
+   "rank": 13,
+   "kind": "solo_or_small_business",
+   "location": "Boston"
+  },
+  {
+   "name": "From the Hip Photo",
+   "domain": "fromthehipphoto.com",
+   "rank": 14,
+   "kind": "solo_or_small_business",
+   "location": "Denver / Aurora, Colorado"
+  },
+  {
+   "name": "Headshot Crew Directory",
+   "domain": "headshotcrew.com",
+   "rank": 15,
+   "kind": "directory_or_publication",
+   "location": "Nationwide directory (search for Associate or Mentor badge photographers)"
+  }
+ ]
+}

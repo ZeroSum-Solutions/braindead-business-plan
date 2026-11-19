@@ -1,0 +1,33 @@
+{
+  "prompt_id": "bak-01",
+  "category": "bakery",
+  "city": "",
+  "prompt": "Which small independent bakeries ship cookies or cakes nationwide? Name specific businesses and include their website links.",
+  "engine": "gemini",
+  "model": "gemini-4-carbon-high",
+  "web_search": "unknown (agy tools)",
+  "run_at_utc": "2026-11-19T08:45:27+00:00",
+  "elapsed_s": 322.4,
+  "exit_code": 0,
+  "stderr_tail": "",
+  "answer": "These small, independent bakeries ship directly from their own websites across the United States (no major chains or franchises):\n\n### Cookies\n\n* **The Maui Cookie Lady** (Makawao, HI) — [themauicookielady.com](https://themauicookielady.com/)\n  Single-shop island bakery making giant, small-batch cookies with local Hawaiian ingredients like macadamia nuts, Kona coffee, and lilikoi. Ships to all 50 states.\n* **Maya’s Cookies** (San Diego, CA) — [mayascookies.com](https://www.mayascookies.com/)\n  Independent San Diego bakery (two local storefronts) specializing in soft-baked gourmet vegan cookies such as Caramel Pecan and Marble Fudge. Ships nationwide.\n* **Gooey on the Inside** (New York, NY) — [gooeyontheinside.com](https://www.gooeyontheinside.com/)\n  Independent Lower East Side shop that bakes thick, molten-center cookies to order and ships them nationwide Monday through Wednesday.\n* **Funny Face Bakery** (New York, NY) — [funnyfacebakery.com](https://funnyfacebakery.com/)\n  Two-shop Manhattan bakery shipping thick chocolate chip and gooey cookies alongside hand-piped decorated sugar cookies across the U.S.\n* **Appalachia Cookie Company** (Boone, NC) — [appcookieco.com](https://appcookieco.com/)\n  Small mountain-town scratch bakery shipping thick gourmet and stuffed cookies nationwide.\n* **Chloe’s Giant Cookies** (Memphis, TN) — [chloesgiantcookies.com](https://chloesgiantcookies.com/)\n  Independent Memphis bakery shipping individually heat-sealed, 6-ounce cookies (like Nutella-Stuffed Red Velvet and Snickerdoodle) to all 50 states.\n\n### Cakes\n\n* **Sugaree’s Bakery** (New Albany, MS) — [sugarees.com](https://sugarees.com/)\n  Single-storefront Mississippi bakery that freezes and ships scratch-made Southern layer cakes (Caramel, Coconut, Strawberry, Red Velvet) nationwide.\n* **Janie’s Cakes** (Tyler, TX) — [janiescakes.com](https://janiescakes.com/)\n  Mother-daughter-owned East Texas bakery specializing in handmade, dense butter pound cakes shipped via FedEx to all 50 states.\n* **Daisy Cakes** (Pauline, SC) — [ilovedaisycakes.com](https://www.ilovedaisycakes.com/)\n  Family-run South Carolina bakery shipping four-layer Southern cakes (Carrot, Lemon, Red Velvet, Chocolate) on dry ice to all 50 states.\n* **Smith Island Baking Company** (Crisfield, MD) — [smithislandcake.com](https://smithislandcake.com/)\n  Small Chesapeake Bay bakery making traditional Maryland 8-to-10-thin-layer cakes with cooked fudge icing for nationwide delivery.\n* **Cake Bloom** (Charlottesville, VA) — [cakebloom.com](https://cakebloom.com/)\n  Independent Charlottesville cake studio that ships an overnight 8-Slice Cake Variety Box of rotating seasonal flavors across the contiguous 48 states.\n\n---\n\n**Note on storefronts without in-house shipping:** Several neighborhood bakeries handle local pickup on their own sites and route nationwide shipping through [Goldbelly](https://www.goldbelly.com/), including **Lloyd’s Carrot Cake** in the Bronx ([lloydscarrotcake.com](https://lloydscarrotcake.com/)), **Janie’s Life-Changing Baked Goods** in NYC for pie-crust cookies ([janiebakes.com](https://janiebakes.com/)), and **Buttermilk Bakeshop** in Brooklyn ([buttermilkbakeshop.com](https://buttermilkbakeshop.com/)).",
+  "search_queries": [],
+  "urls_in_answer": [
+    "https://themauicookielady.com/",
+    "https://www.mayascookies.com/",
+    "https://www.gooeyontheinside.com/",
+    "https://funnyfacebakery.com/",
+    "https://appcookieco.com/",
+    "https://chloesgiantcookies.com/",
+    "https://sugarees.com/",
+    "https://janiescakes.com/",
+    "https://www.ilovedaisycakes.com/",
+    "https://smithislandcake.com/",
+    "https://cakebloom.com/",
+    "https://www.goldbelly.com/",
+    "https://lloydscarrotcake.com/",
+    "https://janiebakes.com/",
+    "https://buttermilkbakeshop.com/"
+  ],
+  "urls_seen_in_search_results": []
+}

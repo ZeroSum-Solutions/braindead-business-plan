@@ -1,0 +1,60 @@
+{
+ "businesses": [
+  {
+   "name": "TM Blast (Greg Kristan)",
+   "domain": "tmblast.com",
+   "rank": 1,
+   "kind": "solo_or_small_business",
+   "location": "New York, US"
+  },
+  {
+   "name": "Jennifer Alston",
+   "domain": "jenalston.com",
+   "rank": 2,
+   "kind": "solo_or_small_business",
+   "location": "United States"
+  },
+  {
+   "name": "Oddo Digital (Brian Oddo)",
+   "domain": "oddodigital.com",
+   "rank": 3,
+   "kind": "solo_or_small_business",
+   "location": "United States"
+  },
+  {
+   "name": "Aimee Q Devlin",
+   "domain": "aimeeqdevlin.com",
+   "rank": 4,
+   "kind": "solo_or_small_business",
+   "location": "United States"
+  },
+  {
+   "name": "Cassie Clark Marketing (Cassie Clark)",
+   "domain": "cassieclarkmarketing.com",
+   "rank": 5,
+   "kind": "solo_or_small_business",
+   "location": "United States"
+  },
+  {
+   "name": "Vasco SEO Freelancer (Vasco)",
+   "domain": "vascoseofreelancer.com",
+   "rank": 6,
+   "kind": "solo_or_small_business",
+   "location": "UK / International"
+  },
+  {
+   "name": "Luca Tagliaferro Consultancy (Luca Tagliaferro)",
+   "domain": "lucatagliaferro.com",
+   "rank": 7,
+   "kind": "solo_or_small_business",
+   "location": "London, UK"
+  },
+  {
+   "name": "Bhautik Kapadiya",
+   "domain": "bhautikkapadiya.com",
+   "rank": 8,
+   "kind": "solo_or_small_business",
+   "location": "International (US, UK, India)"
+  }
+ ]
+}

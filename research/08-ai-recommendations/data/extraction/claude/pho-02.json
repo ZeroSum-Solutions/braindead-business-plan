@@ -1,0 +1,53 @@
+{
+ "businesses": [
+  {
+   "name": "Lilly Photography",
+   "domain": "lillyphotography.com",
+   "rank": 1,
+   "kind": "solo_or_small_business",
+   "location": "Chicago, IL"
+  },
+  {
+   "name": "Madi Ellis Photography",
+   "domain": "",
+   "rank": 2,
+   "kind": "solo_or_small_business",
+   "location": "Chicago, IL"
+  },
+  {
+   "name": "Emily Hayes Photography",
+   "domain": "",
+   "rank": 3,
+   "kind": "solo_or_small_business",
+   "location": "Chicago, IL"
+  },
+  {
+   "name": "Emma Petersen Photography",
+   "domain": "",
+   "rank": 4,
+   "kind": "solo_or_small_business",
+   "location": "Chicago, IL"
+  },
+  {
+   "name": "Kate Kaplan Photography",
+   "domain": "",
+   "rank": 5,
+   "kind": "solo_or_small_business",
+   "location": "Chicago, IL"
+  },
+  {
+   "name": "Light + Chapel",
+   "domain": "",
+   "rank": 6,
+   "kind": "solo_or_small_business",
+   "location": "Chicago, IL"
+  },
+  {
+   "name": "WPJA Illinois wedding photojournalism directory",
+   "domain": "wpja.com",
+   "rank": 7,
+   "kind": "directory_or_publication",
+   "location": "Illinois"
+  }
+ ]
+}

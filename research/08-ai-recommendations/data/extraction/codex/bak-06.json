@@ -1,0 +1,39 @@
+{
+ "businesses": [
+  {
+   "name": "Maya's Cookies",
+   "domain": "mayascookies.com",
+   "rank": 1,
+   "kind": "solo_or_small_business",
+   "location": ""
+  },
+  {
+   "name": "Naughty Cookie",
+   "domain": "thenaughtycookie.com",
+   "rank": 2,
+   "kind": "solo_or_small_business",
+   "location": ""
+  },
+  {
+   "name": "Yvonne's Vegan Kitchen",
+   "domain": "yvonnesvegankitchen.com",
+   "rank": 3,
+   "kind": "solo_or_small_business",
+   "location": ""
+  },
+  {
+   "name": "Erin McKenna's Bakery",
+   "domain": "erinmckennasbakery.com",
+   "rank": 4,
+   "kind": "solo_or_small_business",
+   "location": ""
+  },
+  {
+   "name": "Sweetly Vegan, Cakes & Co.",
+   "domain": "sweetlyvegancakes.com",
+   "rank": 5,
+   "kind": "solo_or_small_business",
+   "location": ""
+  }
+ ]
+}

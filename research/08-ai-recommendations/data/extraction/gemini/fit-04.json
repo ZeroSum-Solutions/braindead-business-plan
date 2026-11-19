@@ -1,0 +1,88 @@
+{
+ "businesses": [
+  {
+   "name": "Motive Training",
+   "domain": "movewithpurpose.com",
+   "rank": 1,
+   "kind": "solo_or_small_business",
+   "location": "St. Elmo / South Austin, Austin, TX"
+  },
+  {
+   "name": "Pillar Movement",
+   "domain": "pillarmovement.com",
+   "rank": 2,
+   "kind": "solo_or_small_business",
+   "location": "South and East Austin, Austin, TX"
+  },
+  {
+   "name": "Chase | Strength (Jaime Chase)",
+   "domain": "chasestrength.com",
+   "rank": 3,
+   "kind": "solo_or_small_business",
+   "location": "Hyde Park / Central Austin, Austin, TX"
+  },
+  {
+   "name": "The Maha Project (Ben Heath)",
+   "domain": "themahaproject.com",
+   "rank": 4,
+   "kind": "solo_or_small_business",
+   "location": "Central Austin, Austin, TX"
+  },
+  {
+   "name": "Grounded Strength",
+   "domain": "groundedstrengthatx.com",
+   "rank": 5,
+   "kind": "solo_or_small_business",
+   "location": "Downtown / Seaholm, Austin, TX"
+  },
+  {
+   "name": "Fit4LeFan (Jake LeFan)",
+   "domain": "fit4lefan.com",
+   "rank": 6,
+   "kind": "solo_or_small_business",
+   "location": "South-Central Austin (near Barton Springs), Austin, TX"
+  },
+  {
+   "name": "Recover + Perform",
+   "domain": "recoverperform.com",
+   "rank": 7,
+   "kind": "solo_or_small_business",
+   "location": "South Austin (W. Ben White Blvd), Austin, TX"
+  },
+  {
+   "name": "Austin Simply Fit",
+   "domain": "austinsimplyfit.com",
+   "rank": 8,
+   "kind": "solo_or_small_business",
+   "location": "Central / Burnet Rd and South Austin, Austin, TX"
+  },
+  {
+   "name": "GrassIron",
+   "domain": "grassiron.com",
+   "rank": 9,
+   "kind": "solo_or_small_business",
+   "location": "North-Central / N. Lamar, Austin, TX"
+  },
+  {
+   "name": "Travis County Strength",
+   "domain": "traviscountystrength.com",
+   "rank": 10,
+   "kind": "solo_or_small_business",
+   "location": "Crestview / North-Central, Austin, TX"
+  },
+  {
+   "name": "Castle Hill Fitness",
+   "domain": "castlehillfitness.com",
+   "rank": 11,
+   "kind": "solo_or_small_business",
+   "location": "Downtown / Clarksville, Austin, TX"
+  },
+  {
+   "name": "Hyde Park Gym",
+   "domain": "hydeparkgym.com",
+   "rank": 12,
+   "kind": "solo_or_small_business",
+   "location": "Central Austin (Hyde Park), Austin, TX"
+  }
+ ]
+}

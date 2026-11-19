@@ -1,0 +1,46 @@
+{
+ "businesses": [
+  {
+   "name": "Paper Boat Media (Robert Urban)",
+   "domain": "paperboatmedia.com",
+   "rank": 1,
+   "kind": "solo_or_small_business",
+   "location": "DeLand, Florida"
+  },
+  {
+   "name": "Avante Visibility (JoLyn Laney)",
+   "domain": "avantevisibility.com",
+   "rank": 2,
+   "kind": "solo_or_small_business",
+   "location": "Henderson, Nevada"
+  },
+  {
+   "name": "Cassie Clark Marketing",
+   "domain": "cassieclarkmarketing.com",
+   "rank": 3,
+   "kind": "solo_or_small_business",
+   "location": "Not stated"
+  },
+  {
+   "name": "Andrew Gloyns (Gloyns)",
+   "domain": "gloyns.com",
+   "rank": 4,
+   "kind": "solo_or_small_business",
+   "location": "Melbourne, Australia"
+  },
+  {
+   "name": "MLforSEO (Lazarina Stoy)",
+   "domain": "mlforseo.com",
+   "rank": 5,
+   "kind": "other",
+   "location": "Not stated"
+  },
+  {
+   "name": "You Can Be Found",
+   "domain": "youcanbefound.com",
+   "rank": 6,
+   "kind": "solo_or_small_business",
+   "location": "New Jersey"
+  }
+ ]
+}

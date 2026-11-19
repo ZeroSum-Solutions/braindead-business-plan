@@ -1,0 +1,74 @@
+{
+ "businesses": [
+  {
+   "name": "Maya's Cookies",
+   "domain": "mayascookies.com",
+   "rank": 1,
+   "kind": "solo_or_small_business",
+   "location": "San Diego, CA"
+  },
+  {
+   "name": "Erin McKenna's Bakery",
+   "domain": "erinmckennasbakery.com",
+   "rank": 2,
+   "kind": "solo_or_small_business",
+   "location": "Los Angeles, CA & Orlando, FL"
+  },
+  {
+   "name": "Yvonne's Vegan Kitchen",
+   "domain": "yvonnesvegankitchen.com",
+   "rank": 3,
+   "kind": "solo_or_small_business",
+   "location": "Pasadena, CA"
+  },
+  {
+   "name": "Giselle's Vegan Kitchen",
+   "domain": "gisellesvegankitchen.com",
+   "rank": 4,
+   "kind": "solo_or_small_business",
+   "location": "Laguna Hills, CA"
+  },
+  {
+   "name": "Sweet Maresa's",
+   "domain": "sweetmaresas.com",
+   "rank": 5,
+   "kind": "solo_or_small_business",
+   "location": "Kingston, NY"
+  },
+  {
+   "name": "Foxship Bakery",
+   "domain": "foxshipbakery.com",
+   "rank": 6,
+   "kind": "solo_or_small_business",
+   "location": "Chicago, IL"
+  },
+  {
+   "name": "The Naughty Cookie",
+   "domain": "thenaughtycookie.com",
+   "rank": 7,
+   "kind": "solo_or_small_business",
+   "location": "Los Angeles, CA"
+  },
+  {
+   "name": "Sinfull Bakery",
+   "domain": "sinfullbakery.com",
+   "rank": 8,
+   "kind": "solo_or_small_business",
+   "location": "Houston, TX"
+  },
+  {
+   "name": "Fat Badger Bakery",
+   "domain": "fatbadgerbakery.com",
+   "rank": 9,
+   "kind": "solo_or_small_business",
+   "location": "Pipersville, PA"
+  },
+  {
+   "name": "Vegan Treats",
+   "domain": "vegantreats.com",
+   "rank": 10,
+   "kind": "solo_or_small_business",
+   "location": "Bethlehem, PA"
+  }
+ ]
+}

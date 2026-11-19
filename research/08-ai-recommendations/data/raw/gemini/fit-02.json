@@ -1,0 +1,24 @@
+{
+  "prompt_id": "fit-02",
+  "category": "fitness coach",
+  "city": "Denver, CO",
+  "prompt": "Recommend a personal trainer or small fitness coaching studio in Denver, Colorado for beginners. Name specific businesses and include their website links.",
+  "engine": "gemini",
+  "model": "gemini-4-carbon-high",
+  "web_search": "unknown (agy tools)",
+  "run_at_utc": "2026-11-19T08:34:31+00:00",
+  "elapsed_s": 151.5,
+  "exit_code": 0,
+  "stderr_tail": "",
+  "answer": "Here are six beginner-friendly personal training and small coaching studios across Denver, grouped by coaching style and neighborhood:\n\n### 1. [Green Door Fitness](https://greendoorfitness.com/) — Congress Park / East Colfax\n* **Location:** 2404 E Colfax Ave, Denver, CO 80206\n* **Best for:** Flexible drop-in hours with hands-on coaching.\n* **How it works:** Certified personal trainers staff the gym floor during all open hours. You start with a baseline assessment and receive a custom training plan, and a coach checks your form and adjusts weights every time you come in—no fixed appointment times required.\n\n### 2. [Proper Fitness](https://www.properfitnessco.com/) — Santa Fe Arts District\n* **Location:** 923 W 9th Ave, Denver, CO 80204\n* **Best for:** Semi-private personal training (2–4 clients per coach) and 1-on-1 coaching.\n* **How it works:** Instead of putting everyone through the same class workout, coaches write an individualized program for each person. You get close form supervision and progression tracking at a lower price point than private 1-on-1 training.\n\n### 3. [COBALT Fitness](https://cobaltfitnessdenver.com/) — Hilltop / Crestmoor *(plus sister studio ALT Fitness in Wash Park)*\n* **Location:** 340 Holly St, Denver, CO 80220\n* **Best for:** Quiet, coaching-first strength training without commercial-gym crowds.\n* **How it works:** Coaches set up your equipment, teach lifting mechanics step by step, and supervise every set in private or small-group sessions. New clients can start with a short intro package before committing to a membership.\n\n### 4. [Garage 1880](https://garage1880.com/) — Sunnyside / Northwest Denver\n* **Location:** 4255 Jason St, Unit B, Denver, CO 80211\n* **Best for:** Dedicated 1-on-1 private personal training.\n* **How it works:** An appointment-only studio built around foundational strength and daily movement quality. Because there is no open-gym floor traffic, beginners can learn barbell, dumbbell, and bodyweight basics in private.\n\n### 5. [Level 3 Fitness](https://level3fit.com/) — East Denver / Near Cherry Creek\n* **Location:** 6795 E Tennessee Ave, #100, Denver, CO 80224\n* **Best for:** Beginners managing old injuries, joint pain, or a return from physical therapy.\n* **How it works:** Pairs in-house physical therapy expertise with 1-on-1 coaching and capped small groups (4–6 people). Coaches modify movements around your mobility and injury history from day one.\n\n### 6. [Fight Gravity Fitness](https://fightgravityfit.com/) — RiNo Art District\n* **Location:** 3300 Walnut St, Suite 128, Denver, CO 80205\n* **Best for:** Approachable 1-on-1 and small-group coaching in central Denver.\n* **How it works:** Starts new members with a consultation and baseline movement check, then builds a progressive strength and conditioning plan paced to your current fitness level.\n\n---\n\n**How to choose:**\n* **Pick the closest studio first:** Staying within a 10–15 minute drive matters most for building a 2–3 day/week habit.\n* **Book an intro assessment:** Ask for a movement screen or starter pack before signing a recurring membership—each of these studios offers a consultation or short trial to check coach fit.",
+  "search_queries": [],
+  "urls_in_answer": [
+    "https://greendoorfitness.com/",
+    "https://www.properfitnessco.com/",
+    "https://cobaltfitnessdenver.com/",
+    "https://garage1880.com/",
+    "https://level3fit.com/",
+    "https://fightgravityfit.com/"
+  ],
+  "urls_seen_in_search_results": []
+}

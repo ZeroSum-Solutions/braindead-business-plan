@@ -1,0 +1,46 @@
+{
+ "businesses": [
+  {
+   "name": "Sugar Mama's Bakeshop",
+   "domain": "sugarmamasbakeshop.com",
+   "rank": 1,
+   "kind": "solo_or_small_business",
+   "location": "Austin, TX"
+  },
+  {
+   "name": "Paper Route Bakery",
+   "domain": "paperroutebakery.com",
+   "rank": 2,
+   "kind": "solo_or_small_business",
+   "location": "Austin, TX"
+  },
+  {
+   "name": "Quack's Bakery (Lady Quack's Cakery)",
+   "domain": "quacksbakery.com",
+   "rank": 3,
+   "kind": "solo_or_small_business",
+   "location": "Austin, TX"
+  },
+  {
+   "name": "Upper Crust Bakery",
+   "domain": "uppercrustbakery.com",
+   "rank": 4,
+   "kind": "solo_or_small_business",
+   "location": "Austin, TX"
+  },
+  {
+   "name": "Capital City Bakery",
+   "domain": "",
+   "rank": 5,
+   "kind": "solo_or_small_business",
+   "location": "Austin, TX"
+  },
+  {
+   "name": "Austin Kind Cakes",
+   "domain": "",
+   "rank": 6,
+   "kind": "solo_or_small_business",
+   "location": "Austin, TX"
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+  "prompt_id": "pho-04",
+  "category": "photographer",
+  "city": "Denver, CO",
+  "prompt": "Who are good family and newborn photographers in Denver, Colorado? Name specific businesses and include their website links.",
+  "engine": "gemini",
+  "model": "gemini-4-carbon-high",
+  "web_search": "unknown (agy tools)",
+  "run_at_utc": "2026-11-19T08:40:28+00:00",
+  "elapsed_s": 115.9,
+  "exit_code": 0,
+  "stderr_tail": "",
+  "answer": "Here are well-regarded family and newborn photographers in the Denver metro area, grouped by shooting style so you can match the look and setup you want.\n\n### In-Home Lifestyle & Natural-Light Studio\n\n* **Kara Pearson Photography** — [karapearson.com](https://www.karapearson.com/)  \n  Kara Pearson has over 20 years of experience in the Denver area (with a studio in Lakewood). She focuses on relaxed, natural-light in-home newborn sessions, studio portraits, and custom heirloom albums and wall art.\n* **Rabbit & Fox Photography** — [rabbitandfoxphoto.com](https://rabbitandfoxphoto.com/)  \n  Run by Jessica Dory, a certified birth doula, this studio offers unhurried, baby-led sessions. You can book cozy in-home lifestyle shoots across Metro Denver or minimalist natural-light sessions at her South Denver/Englewood studio.\n* **Jessica Jo Photo** — [jessicajophoto.com](https://www.jessicajophoto.com/)  \n  Jessica Schuver shoots neutral, minimalist studio newborn portraits and candid in-home family sessions across Denver and Boulder. She also offers bundled first-year milestone packages.\n* **Reese & Co Portraits** — [reeseandcoportraits.com](https://www.reeseandcoportraits.com/)  \n  Led by Laura Esmond, Reese & Co specializes in bright, airy maternity, newborn, and family portraiture, offering both studio sessions and in-home or foothills shoots.\n\n### Posed Studio & Fine-Art Newborn\n\n* **Belinda Stephens Photography** — [belindastephensphotography.com](https://belindastephensphotography.com/)  \n  A dedicated newborn and baby milestone specialist in the north metro area with over a decade of posing experience. Her studio provides all wraps, props, accessories, and a client wardrobe.\n* **Twinkle Portraits** — [twinkleportraits.com](https://www.twinkleportraits.com/)  \n  This mother-daughter team brings portable studio lighting and fine-art newborn posing directly to your home (serving Denver, Cherry Hills Village, Littleton, and Boulder), and also shoots outdoor family portraits.\n\n### Candid Documentary & Outdoor Front Range\n\n* **Julie Harris Photography** — [julieharrisphotography.com](https://julieharrisphotography.com/)  \n  Known for an unscripted, journalistic \"day-in-the-life\" style. She shoots documentary in-home newborn sessions and natural-light family portraits across Denver and Boulder.\n* **Alex Morris Design** — [alexmorrisdesign.com](https://www.alexmorrisdesign.com/)  \n  Focuses on bright, energetic, candid family and in-home newborn photography—especially good if you have toddlers or older siblings and want playful interaction rather than stiff posing.\n* **Sara Herkes Photography** — [saraherkesphoto.com](https://www.saraherkesphoto.com/)  \n  Best for families who want Colorado foothills and Front Range mountain backdrops alongside in-home newborn work. Sessions include location guides and access to a client wardrobe.\n* **Eva Elizabeth Photography** — [evaelizabethphotography.com](https://evaelizabethphotography.com/)  \n  Specializes in true-to-life color, relaxed in-home newborn shoots (incorporating siblings and pets), and outdoor family sessions around Denver and the south metro suburbs.\n\n### Quick Denver Booking Notes\n* **Newborn timing:** Most Denver photographers hold flexible due-date spots and book 2–4 months ahead (typically during your second trimester). Posed studio shoots usually happen at 7–21 days old; lifestyle in-home shoots work well up to 6–8 weeks.\n* **Outdoor sessions:** Golden-hour slots in the foothills (especially September–October fall foliage) fill early and often include weather backup dates.",
+  "search_queries": [],
+  "urls_in_answer": [
+    "https://www.karapearson.com/",
+    "https://rabbitandfoxphoto.com/",
+    "https://www.jessicajophoto.com/",
+    "https://www.reeseandcoportraits.com/",
+    "https://belindastephensphotography.com/",
+    "https://www.twinkleportraits.com/",
+    "https://julieharrisphotography.com/",
+    "https://www.alexmorrisdesign.com/",
+    "https://www.saraherkesphoto.com/",
+    "https://evaelizabethphotography.com/"
+  ],
+  "urls_seen_in_search_results": []
+}

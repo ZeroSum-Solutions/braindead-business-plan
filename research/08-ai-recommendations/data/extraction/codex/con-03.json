@@ -1,0 +1,46 @@
+{
+ "businesses": [
+  {
+   "name": "American Business Advisors",
+   "domain": "abadvisors.com",
+   "rank": 1,
+   "kind": "solo_or_small_business",
+   "location": "Denver, CO area"
+  },
+  {
+   "name": "Root and Rise",
+   "domain": "rootandriseconsult.com",
+   "rank": 2,
+   "kind": "solo_or_small_business",
+   "location": "Denver, CO area"
+  },
+  {
+   "name": "Sparrow Solutions",
+   "domain": "sparrowsolutionsdenver.com",
+   "rank": 3,
+   "kind": "solo_or_small_business",
+   "location": "Denver, CO area"
+  },
+  {
+   "name": "Root & Trellis",
+   "domain": "rootandtrellisconsulting.com",
+   "rank": 4,
+   "kind": "solo_or_small_business",
+   "location": "Denver, CO area"
+  },
+  {
+   "name": "Praxis Denver",
+   "domain": "praxisdenver.com",
+   "rank": 5,
+   "kind": "solo_or_small_business",
+   "location": "Denver, CO"
+  },
+  {
+   "name": "SBA CPA",
+   "domain": "sba.cpa",
+   "rank": 6,
+   "kind": "solo_or_small_business",
+   "location": "Denver, CO (office)"
+  }
+ ]
+}

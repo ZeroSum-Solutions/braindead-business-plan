@@ -1,0 +1,27 @@
+{
+  "prompt_id": "int-05",
+  "category": "interior designer",
+  "city": "Chicago, IL",
+  "prompt": "Who is a good boutique interior designer in Chicago for a condo makeover? Name specific businesses and include their website links.",
+  "engine": "gemini",
+  "model": "gemini-4-carbon-high",
+  "web_search": "unknown (agy tools)",
+  "run_at_utc": "2026-11-19T08:28:04+00:00",
+  "elapsed_s": 197.4,
+  "exit_code": 0,
+  "stderr_tail": "",
+  "answer": "The right boutique firm depends on whether your condo makeover focuses on **furnishings, millwork, and finishes** or involves **kitchen/bath construction and layout changes** under strict Chicago HOA rules.\n\n### Boutique Interior Design Studios\nBest for furnishings, custom millwork, finishes, space planning, and designer-led renovations:\n\n* **Kuchar Studio** (West Loop) — [kucharstudio.com](https://www.kucharstudio.com/)  \n  Led by Sarah Kuchar-Parkinson. Known for bold color, sculptural millwork, and smart spatial layouts across West Loop lofts, downtown high-rises, and neighborhood condos.\n* **Elizabeth Krueger Design** (West Town) — [elizabethkruegerdesign.com](https://www.elizabethkruegerdesign.com/)  \n  Tailored, contemporary urban interiors with strong attention to custom cabinetry, architectural finishes, and turnkey furnishing packages.\n* **Amy Kartheiser Design** (River North) — [amykartheiserdesign.com](https://amykartheiserdesign.com/)  \n  Warm, layered, globally inspired interiors. Handles both full-scale luxury condo renovations and comprehensive furnishing makeovers.\n* **House of Mondi** *(Donna Mondi Interior Design)* — [houseofmondi.com](https://www.houseofmondi.com/)  \n  European-influenced, architectural interiors with custom stone and millwork. Strong track record in Gold Coast, Streeterville, and Magnificent Mile high-rises.\n* **Studio Sven** (Chicago) — [studiosven.com](https://www.studiosven.com/)  \n  Full-service residential studio known for expressive palettes, bespoke furniture sourcing, and livable condo and penthouse overhauls.\n* **Centered by Design** (Chicago & North Shore) — [centeredbydesign.com](https://centeredbydesign.com/)  \n  Led by Claire Staszak. Ideal for vintage Chicago courtyard condos or greystone units where you want classic architectural character, pattern, and updated kitchens or baths.\n\n---\n\n### Boutique Design-Build Studios\nBest if your makeover includes moving walls, remodeling kitchens or baths, or navigating strict high-rise HOA rules with design and general contracting under one roof:\n\n* **Habitar Design** (Old Town) — [habitardesign.com](https://www.habitardesign.com/)  \n  Pairs an in-house interior design team with its sister general contractor (Stratagem Construction). Extensive experience with Chicago condo boards, high-rise kitchens, and spa baths.\n* **CI Design + Build** (River North) — [cidesignbuild.com](https://cidesignbuild.com/)  \n  Boutique turnkey firm focused on interior architecture, custom joinery, and white-glove high-rise condo renovations.\n* **Xcēd Design Build** (Chicago) — [xceddesignbuild.com](https://xceddesignbuild.com/)  \n  Specializes in urban condo floor-plan reconfigurations and manages building permits, elevator reservations, and HOA compliance end to end.\n\n---\n\n### Quick Chicago Condo Checklist Before You Reach Out\n1. **Clarify scope first:** Pure interior design studios excel at furniture, lighting, wall treatments, and custom built-ins (and bring in a separate GC if needed). Design-build studios streamline permits and construction when plumbing or walls move.\n2. **Ask about your building type:** High-rises (concrete ceilings, fixed wet stacks, acoustic underlayment rules) require different solutions than vintage brick three-flats.\n3. **Check HOA requirements early:** Pull your building's alteration packet before consultations so prospective designers see work-hour limits, freight-elevator rules, and contractor insurance (COI) minimums up front.",
+  "search_queries": [],
+  "urls_in_answer": [
+    "https://www.kucharstudio.com/",
+    "https://www.elizabethkruegerdesign.com/",
+    "https://amykartheiserdesign.com/",
+    "https://www.houseofmondi.com/",
+    "https://www.studiosven.com/",
+    "https://centeredbydesign.com/",
+    "https://www.habitardesign.com/",
+    "https://cidesignbuild.com/",
+    "https://xceddesignbuild.com/"
+  ],
+  "urls_seen_in_search_results": []
+}

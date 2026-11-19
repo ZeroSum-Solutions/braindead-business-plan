@@ -1,0 +1,28 @@
+{
+  "prompt_id": "fit-05",
+  "category": "fitness coach",
+  "city": "",
+  "prompt": "Which independent running coaches would you recommend for a first marathon? Name specific businesses and include their website links.",
+  "engine": "gemini",
+  "model": "gemini-4-carbon-high",
+  "web_search": "unknown (agy tools)",
+  "run_at_utc": "2026-11-19T08:37:13+00:00",
+  "elapsed_s": 162.0,
+  "exit_code": 0,
+  "stderr_tail": "",
+  "answer": "For a first marathon, an independent coach helps most with safe mileage progression, easy-day pacing discipline, long-run fueling, and adjusting your schedule when work or soreness gets in the way.\n\nHere are reputable independent running coaches and small coach-owned practices well suited to first-time marathoners:\n\n### Independent Coaches & Small Practices\n\n* **Laura Norris Running** — [lauranorrisrunning.com](https://lauranorrisrunning.com/)\n  Led by Laura Norris (M.S. in Applied Exercise Science, RRCA-certified). She uses Final Surge for 1:1 coaching in flexible 4-week blocks without locking you into a long contract, and places heavy emphasis on intra-run fueling and sustainable aerobic pacing.\n* **Running Explained** — [runningexplained.com](https://www.runningexplained.com/)\n  Founded by Elisabeth Scott with RRCA- and USATF-certified coaches. Built for everyday and adult-onset runners rather than elites. Alongside monthly 1:1 coaching, they offer lower-cost \"Guided\" and custom marathon plans that bundle a structured schedule with periodic 1:1 check-in calls.\n* **Lift | Run | Perform** — [liftrunperform.com](https://liftrunperform.com/)\n  Founded by Mary Johnson. Best if you already lift weights or want structured strength work alongside your marathon build. Their coaches periodize gym work so lifting volume scales down as your long runs peak.\n* **Spark Healthy Runner** — [sparkhealthyrunner.com](https://sparkhealthyrunner.com/)\n  Founded by Dr. Duane Scotti (physical therapist, DPT/PhD, and RRCA coach). Strong choice if you are injury-prone, returning from knee/tendon/shin issues, or starting marathon training later in life and want a PT-led team managing your load.\n* **Running Joyfully** — [runningjoyfully.com](https://www.runningjoyfully.com/)\n  Founded by four-time Olympic Trials qualifier Kaitlin Goodman. An independent all-women roster of coaches, physical therapists, and mental-skills specialists offering high-touch 1:1 coaching (6-month minimum commitment, covering a full base-plus-marathon cycle).\n* **Run To The Finish** — [runtothefinish.com](https://www.runtothefinish.com/)\n  Founded by Amanda Brooks with a small team of certified coaches focused on middle-of-the-pack runners. Good fit if you balance erratic work or family schedules, or want to use a structured run/walk method for 26.2 miles.\n* **Slow AF Run Club** — [slowafrunclub.com](https://slowafrunclub.com/)\n  Founded by RRCA-certified coach Martinus Evans. Built specifically for back-of-the-pack and slower first-timers who want judgment-free 1:1 virtual coaching or group coaching focused on durability, confidence, and navigating race cutoff times.\n* **The Planted Runner** — [theplantedrunner.com](https://theplantedrunner.com/)\n  Run by Claire Bartholic (RRCA- and McMillan-certified). Offers 1:1 coaching and custom marathon plans, with specialized fueling guidance if you eat a vegan or plant-based diet.\n\n### Directories to Find Solo Independent Coaches\n\nIf you want to compare individual solo coaches by budget ($100–$200+/month) or location:\n\n* **Team RunRun** — [teamrunrun.com](https://teamrunrun.com/)\n  A coach-owned marketplace of vetted independent coaches. Each coach sets their own monthly rate and profile, and you can filter specifically for coaches who specialize in beginners and first marathons.\n* **RRCA Coach Directory** — [rrca.org/coaches](https://www.rrca.org/coaches/)\n  The official Road Runners Club of America registry. Useful if you want an independent certified coach in your city who knows your local training routes, weather, and target race course.\n\n### What to Ask on an Intro Call\nMost independent coaches offer a free 15–30 minute consultation. Before signing up, ask three questions:\n1. **How do you adjust the schedule when I miss runs due to work, travel, or soreness?** (Good coaches adapt forward; avoid anyone who tells you to \"make up\" missed mileage.)\n2. **How often do you review workouts and update paces?** (Confirm whether feedback happens weekly, after every key run, or once a month.)\n3. **Do you build a long-run fueling and hydration plan?** (Practicing carb and fluid intake on long runs prevents hitting the wall on race day.)",
+  "search_queries": [],
+  "urls_in_answer": [
+    "https://lauranorrisrunning.com/",
+    "https://www.runningexplained.com/",
+    "https://liftrunperform.com/",
+    "https://sparkhealthyrunner.com/",
+    "https://www.runningjoyfully.com/",
+    "https://www.runtothefinish.com/",
+    "https://slowafrunclub.com/",
+    "https://theplantedrunner.com/",
+    "https://teamrunrun.com/",
+    "https://www.rrca.org/coaches/"
+  ],
+  "urls_seen_in_search_results": []
+}

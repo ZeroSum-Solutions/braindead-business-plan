@@ -1,0 +1,53 @@
+{
+ "businesses": [
+  {
+   "name": "Peter Hurley",
+   "domain": "peterhurley.com",
+   "rank": 1,
+   "kind": "solo_or_small_business",
+   "location": "New York"
+  },
+  {
+   "name": "Eddie Hernandez",
+   "domain": "eddie-hernandez.com",
+   "rank": 2,
+   "kind": "solo_or_small_business",
+   "location": "San Francisco Bay Area"
+  },
+  {
+   "name": "Family Studio",
+   "domain": "familystudio.net",
+   "rank": 3,
+   "kind": "solo_or_small_business",
+   "location": "Austin"
+  },
+  {
+   "name": "Sweet Sol Photo",
+   "domain": "sweetsolphoto.mypixieset.com",
+   "rank": 4,
+   "kind": "solo_or_small_business",
+   "location": "Queens / NYC"
+  },
+  {
+   "name": "Ogston",
+   "domain": "ogston.com",
+   "rank": 5,
+   "kind": "solo_or_small_business",
+   "location": "London"
+  },
+  {
+   "name": "Leslie Kelley Photography",
+   "domain": "lesliekelleyphotography.mypixieset.com",
+   "rank": 6,
+   "kind": "solo_or_small_business",
+   "location": "Not stated in the answer"
+  },
+  {
+   "name": "Rachel Sorbet",
+   "domain": "",
+   "rank": 7,
+   "kind": "solo_or_small_business",
+   "location": "Denver"
+  }
+ ]
+}

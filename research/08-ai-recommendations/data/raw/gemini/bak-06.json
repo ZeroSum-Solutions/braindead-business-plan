@@ -1,0 +1,32 @@
+{
+  "prompt_id": "bak-06",
+  "category": "bakery",
+  "city": "",
+  "prompt": "Which vegan bakeries run by a single founder ship across the US? Name specific businesses and include their website links.",
+  "engine": "gemini",
+  "model": "gemini-4-carbon-high",
+  "web_search": "unknown (agy tools)",
+  "run_at_utc": "2026-11-19T08:52:25+00:00",
+  "elapsed_s": 522.9,
+  "exit_code": 0,
+  "stderr_tail": "",
+  "answer": "Here are active, 100% vegan bakeries founded and led by a single founder that ship baked goods across the United States:\n\n### Year-Round Nationwide Shipping\n\n1. **Maya’s Cookies** — [mayascookies.com](https://www.mayascookies.com/)\n   * **Founder:** Maya Madsen (San Diego, CA; founded 2015)\n   * **What ships:** Soft-baked gourmet vegan cookies (such as Caramel Pecan, Chocolate Chip S'mores, and Snickerdoodle), gift tins, cookie platters, and monthly subscriptions across all 50 states.\n\n2. **Erin McKenna’s Bakery** — [erinmckennasbakery.com](https://www.erinmckennasbakery.com/)\n   * **Founder:** Erin McKenna (Los Angeles, CA & Orlando, FL; founded 2005 as BabyCakes NYC)\n   * **What ships:** 100% vegan, gluten-free, and kosher cakes, donuts, cupcakes, pies, crumb cakes, and cookies shipped nationwide via its online shop and Goldbelly storefront.\n\n3. **Yvonne’s Vegan Kitchen** — [yvonnesvegankitchen.com](https://yvonnesvegankitchen.com/)\n   * **Founder:** Yvonne Ardestani (Pasadena, CA)\n   * **What ships:** Vegan and gluten-free celebration cakes, pies, donuts, cupcakes, cookies, and breads across the 48 contiguous states and Hawaii.\n\n4. **Giselle’s Vegan Kitchen** — [gisellesvegankitchen.com](https://www.gisellesvegankitchen.com/)\n   * **Founder:** Giselle Shah (Laguna Hills, CA)\n   * **What ships:** Organic, vegan, gluten-free, soy-free, and refined-sugar-free cakes, pies, brownies, and dessert bars shipped nationwide in insulated cold packaging (direct and via Goldbelly).\n\n5. **Sweet Maresa’s** — [sweetmaresas.com](https://sweetmaresas.com/)\n   * **Founder:** Maresa Volante (Kingston, NY; founded 2011)\n   * **What ships:** Handmade vegan French macarons, crumb cakes, shortbread, biscotti, and cookies shipped anywhere in the US via USPS Priority and Priority Express ([ship-the-bakery](https://sweetmaresas.com/ship-the-bakery/)).\n\n6. **Foxship Bakery** — [foxshipbakery.com](https://foxshipbakery.com/)\n   * **Founder:** Renee Ferriell (Chicago, IL)\n   * **What ships:** Online-only vegan bakery shipping thick quarter-pound cookies and gourmet brownies nationwide via USPS Priority and UPS.\n\n7. **The Naughty Cookie** — [thenaughtycookie.com](https://www.thenaughtycookie.com/)\n   * **Founder:** Jessica Motes (Los Angeles, CA; founded 2018)\n   * **What ships:** Soft-baked, stuffed gourmet vegan cookies shipped across all 50 states via USPS Priority.\n\n8. **Sinfull Bakery** — [sinfullbakery.com](https://www.sinfullbakery.com/)\n   * **Founder:** Dylan Carnes (Houston, TX)\n   * **What ships:** Vegan dessert bars (including its signature Everything Bar and Coconut Dream Bar), cookies, combo boxes, and granola via its [shipping shop](https://www.sinfullbakery.com/shop).\n\n9. **Fat Badger Bakery** — [fatbadgerbakery.com](https://fatbadgerbakery.com/)\n   * **Founder:** David Bader (Pipersville, PA)\n   * **What ships:** Small-batch vegan, peanut-free, non-GMO, Kosher-Parve cookies baked to order and shipped across the US via [store.fatbadgerbakery.com](https://store.fatbadgerbakery.com/).\n\n---\n\n### Seasonal Nationwide Drops\n\n10. **Vegan Treats** — [vegantreats.com](https://www.vegantreats.com/) (Shop: [shop.vegantreats.com](https://shop.vegantreats.com/))\n    * **Founder:** Danielle Konya (Bethlehem, PA; founded 1998)\n    * **What ships:** Full cakes are local pickup only, while its online shop ships limited-edition seasonal tins (such as cannoli assortments, brownie sticks, and chocolate confections) nationwide during holiday releases.\n\n---\n\n> **Why several well-known names are excluded:**\n> * **Co-founded (not single-founder):** *Southern Roots Vegan Bakery* (Cara & Marcus Pitts), *Cinnaholic* (Shannon & Florian Radke), and *Karma Baker* (Celine & Arek Ikeler).\n> * **Closed or shipping paused as of late 2026:** *Sticky Fingers Bakery* (Doron Petersan; closed its final D.C. bakery in August 2026), *Awesome Bites Co.* (Jennifer Thai; closed its Houston shop in September 2026), *L’Artisane Creative Bakery* (Carolina Molea; closed in late 2025), and *Tubby’s Taste* (Danielle Tubbs; online store currently between releases).",
+  "search_queries": [],
+  "urls_in_answer": [
+    "https://www.mayascookies.com/",
+    "https://www.erinmckennasbakery.com/",
+    "https://yvonnesvegankitchen.com/",
+    "https://www.gisellesvegankitchen.com/",
+    "https://sweetmaresas.com/",
+    "https://sweetmaresas.com/ship-the-bakery/",
+    "https://foxshipbakery.com/",
+    "https://www.thenaughtycookie.com/",
+    "https://www.sinfullbakery.com/",
+    "https://www.sinfullbakery.com/shop",
+    "https://fatbadgerbakery.com/",
+    "https://store.fatbadgerbakery.com/",
+    "https://www.vegantreats.com/",
+    "https://shop.vegantreats.com/"
+  ],
+  "urls_seen_in_search_results": []
+}

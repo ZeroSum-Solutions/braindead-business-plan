@@ -1,0 +1,81 @@
+{
+ "businesses": [
+  {
+   "name": "Portocol",
+   "domain": "portocol.com",
+   "rank": 1,
+   "kind": "solo_or_small_business",
+   "location": "Denver, CO"
+  },
+  {
+   "name": "Denver Business Coach",
+   "domain": "denverbusinesscoach.com",
+   "rank": 2,
+   "kind": "solo_or_small_business",
+   "location": "Arvada, CO (Denver metro)"
+  },
+  {
+   "name": "Front Range Entrepreneur Advisors",
+   "domain": "cosmallbiz.com",
+   "rank": 3,
+   "kind": "solo_or_small_business",
+   "location": "Denver, CO"
+  },
+  {
+   "name": "Quandary Consulting Group",
+   "domain": "quandarycg.com",
+   "rank": 4,
+   "kind": "solo_or_small_business",
+   "location": "Denver, CO"
+  },
+  {
+   "name": "Optimal Business Consulting",
+   "domain": "optimalbusinessconsulting.com",
+   "rank": 5,
+   "kind": "solo_or_small_business",
+   "location": "Denver, CO (metro area)"
+  },
+  {
+   "name": "Valdivya",
+   "domain": "valdivya.com",
+   "rank": 6,
+   "kind": "solo_or_small_business",
+   "location": "Denver, CO"
+  },
+  {
+   "name": "Chou Consulting",
+   "domain": "chou-consulting.com",
+   "rank": 7,
+   "kind": "solo_or_small_business",
+   "location": "Denver, CO"
+  },
+  {
+   "name": "Canopy Advisory Group",
+   "domain": "canopyadvisory.com",
+   "rank": 8,
+   "kind": "larger_company_or_marketplace",
+   "location": "Denver, CO"
+  },
+  {
+   "name": "Sand Cherry Associates",
+   "domain": "sandcherryassociates.com",
+   "rank": 9,
+   "kind": "larger_company_or_marketplace",
+   "location": "Denver, CO"
+  },
+  {
+   "name": "RevGen Partners",
+   "domain": "revgenpartners.com",
+   "rank": 10,
+   "kind": "larger_company_or_marketplace",
+   "location": "Downtown Denver, CO"
+  },
+  {
+   "name": "Colorado SBDC – Denver Metro",
+   "domain": "sbdc.colorado.gov",
+   "rank": 11,
+   "kind": "other",
+   "location": "Denver Metro, CO"
+  }
+ ]
+}
