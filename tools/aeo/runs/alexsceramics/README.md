@@ -8,6 +8,12 @@ The site is in "mug drop" mode: only `/`, `/contact.html`, `/info.html`, `/priva
 `/editions.html`) are live. FAQ, studio, lamp, trade and commission pages redirect (307) to the home
 page, and the sitemap lists only those 4 URLs. The audit therefore scores what crawlers can see now.
 
+**Read the 60/100 with drop mode in mind.** Drop mode is most of the answer-readiness and FAQ gap
+(up to 24 points): the pages that would carry buyer questions and answers are hidden. Alex expects
+photos next week to make the rest of the site live, which should lift the score before any other
+fix; re-run the audit then. The freshness items (page dates, sitemap lastmod, feed, about 10 points)
+do not depend on drop mode.
+
 ## Site audit: 60/100 (Fair) — `audit-2026-11-19.json`
 
 | Category | Score | Notes |
