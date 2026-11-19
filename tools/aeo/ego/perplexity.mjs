@@ -12,11 +12,15 @@ const out = [];
 for (const p of prompts) {
   await page.goto("https://www.perplexity.ai/search/new?q=" + encodeURIComponent(p.q));
   await new Promise(r => setTimeout(r, 25000));
-  const r = await page.evaluate(() => ({
-    url: location.href, text: document.body.innerText,
-    links: [...(document.querySelector('main') || document.body).querySelectorAll('a[href^="http"]')]
-      .filter(a => !a.closest('nav, aside, header, footer')).map(a => a.href)
-      .filter(h => !/(^|\.)perplexity\.ai\//.test(h.replace(/^https?:\/\//, "") + "/"))}));
+  const r = await page.evaluate(() => {
+    const root = document.querySelector('main') || document.body;
+    const host = h => { try { return new URL(h).hostname.toLowerCase(); } catch { return ""; } };
+    return {
+      url: location.href, text: root.innerText,  // main only: the Recents sidebar is not answer text
+      links: [...root.querySelectorAll('a[href^="http"]')]
+        .filter(a => !a.closest('nav, aside, header, footer')).map(a => a.href)
+        .filter(h => { const n = host(h); return n && !/(^|\.)perplexity\.ai$/.test(n); })};
+  });
   out.push({ id: p.id, q: p.q, ...r });
   await new Promise(r => setTimeout(r, 8000));
 }
