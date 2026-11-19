@@ -1,6 +1,6 @@
 {
  "base": "https://zerosumsolutions.com",
- "score": 49,
+ "score": 47,
  "grade": "Needs work",
  "categories": {
   "crawler_access": {
@@ -13,7 +13,7 @@
   },
   "answer_readiness": {
    "points": 20,
-   "earned": 6.5
+   "earned": 4.8
   },
   "discovery_freshness": {
    "points": 20,
@@ -48,7 +48,7 @@
   {
    "category": "structured_data",
    "id": "org",
-   "label": "Organization-type entity",
+   "label": "Organization-type entity (top level)",
    "points": 5,
    "earned": 5,
    "passed": true,
@@ -58,7 +58,7 @@
   {
    "category": "structured_data",
    "id": "person",
-   "label": "Person entity (founder or author)",
+   "label": "Person entity (founder or author, may be nested)",
    "points": 3,
    "earned": 3,
    "passed": true,
@@ -68,7 +68,7 @@
   {
    "category": "structured_data",
    "id": "faq",
-   "label": "FAQPage markup",
+   "label": "FAQPage markup (top level)",
    "points": 4,
    "earned": 0,
    "passed": false,
@@ -78,7 +78,7 @@
   {
    "category": "structured_data",
    "id": "breadcrumb",
-   "label": "BreadcrumbList",
+   "label": "BreadcrumbList (top level)",
    "points": 2,
    "earned": 0,
    "passed": false,
@@ -88,7 +88,7 @@
   {
    "category": "structured_data",
    "id": "webpage",
-   "label": "WebPage/Article markup",
+   "label": "WebPage/Article markup (top level)",
    "points": 2,
    "earned": 0,
    "passed": false,
@@ -118,21 +118,21 @@
   {
    "category": "answer_readiness",
    "id": "question_headings",
-   "label": "Pages with a question-style heading",
+   "label": "Content pages with a question-style heading",
    "points": 8,
-   "earned": 0.62,
+   "earned": 0.8,
    "passed": false,
-   "detail": "8% of pages",
+   "detail": "10% of 10 content pages",
    "fix": "Phrase section headings as the questions buyers ask."
   },
   {
    "category": "answer_readiness",
    "id": "answer_blocks",
-   "label": "Pages with a 40-60 word answer under a heading",
+   "label": "Content pages with a 40-60 word answer under a heading",
    "points": 8,
-   "earned": 1.85,
+   "earned": 0.0,
    "passed": false,
-   "detail": "23% of pages",
+   "detail": "0% of 10 content pages (legal pages excluded)",
    "fix": "Open each section with a 40-60 word direct answer."
   },
   {
@@ -359,7 +359,8 @@
  "markdown": false,
  "sitemap": {
   "urls": 13,
-  "lastmod": false
+  "lastmod": false,
+  "skipped_locations": []
  },
  "pages": {
   "https://zerosumsolutions.com": {
@@ -388,7 +389,7 @@
    "answer_blocks_total": 8,
    "images": 18,
    "images_without_alt": 18,
-   "words": 360,
+   "words": 365,
    "has_details_faq": false,
    "has_og": true,
    "has_canonical": true,
@@ -421,7 +422,7 @@
    "answer_blocks_total": 12,
    "images": 7,
    "images_without_alt": 7,
-   "words": 536,
+   "words": 541,
    "has_details_faq": false,
    "has_og": true,
    "has_canonical": true,
@@ -454,7 +455,7 @@
    "answer_blocks_total": 17,
    "images": 7,
    "images_without_alt": 7,
-   "words": 690,
+   "words": 695,
    "has_details_faq": true,
    "has_og": true,
    "has_canonical": true,
@@ -489,7 +490,7 @@
    "answer_blocks_total": 5,
    "images": 7,
    "images_without_alt": 7,
-   "words": 245,
+   "words": 250,
    "has_details_faq": false,
    "has_og": true,
    "has_canonical": true,
@@ -522,7 +523,7 @@
    "answer_blocks_total": 0,
    "images": 3,
    "images_without_alt": 3,
-   "words": 100,
+   "words": 105,
    "has_details_faq": false,
    "has_og": true,
    "has_canonical": true,
@@ -555,7 +556,7 @@
    "answer_blocks_total": 4,
    "images": 3,
    "images_without_alt": 3,
-   "words": 106,
+   "words": 111,
    "has_details_faq": false,
    "has_og": true,
    "has_canonical": true,
@@ -588,7 +589,7 @@
    "answer_blocks_total": 13,
    "images": 3,
    "images_without_alt": 3,
-   "words": 1872,
+   "words": 1877,
    "has_details_faq": false,
    "has_og": true,
    "has_canonical": true,
@@ -621,7 +622,7 @@
    "answer_blocks_total": 8,
    "images": 3,
    "images_without_alt": 3,
-   "words": 811,
+   "words": 816,
    "has_details_faq": false,
    "has_og": true,
    "has_canonical": true,
@@ -654,7 +655,7 @@
    "answer_blocks_total": 3,
    "images": 3,
    "images_without_alt": 3,
-   "words": 287,
+   "words": 292,
    "has_details_faq": false,
    "has_og": true,
    "has_canonical": true,
@@ -693,7 +694,7 @@
    "answer_blocks_total": 18,
    "images": 5,
    "images_without_alt": 5,
-   "words": 904,
+   "words": 909,
    "has_details_faq": true,
    "has_og": true,
    "has_canonical": true,
@@ -732,7 +733,7 @@
    "answer_blocks_total": 18,
    "images": 5,
    "images_without_alt": 5,
-   "words": 893,
+   "words": 898,
    "has_details_faq": true,
    "has_og": true,
    "has_canonical": true,
@@ -771,7 +772,7 @@
    "answer_blocks_total": 18,
    "images": 5,
    "images_without_alt": 5,
-   "words": 888,
+   "words": 893,
    "has_details_faq": true,
    "has_og": true,
    "has_canonical": true,
@@ -810,7 +811,7 @@
    "answer_blocks_total": 18,
    "images": 5,
    "images_without_alt": 5,
-   "words": 870,
+   "words": 875,
    "has_details_faq": true,
    "has_og": true,
    "has_canonical": true,
@@ -818,16 +819,18 @@
    "has_date": false
   }
  },
+ "pages_ok": 13,
+ "content_pages": 10,
  "top_fixes": [
   {
-   "fix": "Phrase section headings as the questions buyers ask.",
-   "points_lost": 7.4,
-   "check": "question_headings"
+   "fix": "Open each section with a 40-60 word direct answer.",
+   "points_lost": 8.0,
+   "check": "answer_blocks"
   },
   {
-   "fix": "Open each section with a 40-60 word direct answer.",
-   "points_lost": 6.2,
-   "check": "answer_blocks"
+   "fix": "Phrase section headings as the questions buyers ask.",
+   "points_lost": 7.2,
+   "check": "question_headings"
   },
   {
    "fix": "Publish /llms.txt with a # heading and links.",

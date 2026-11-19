@@ -3,15 +3,15 @@
  "brand": "Zero Sum Solutions",
  "domain": "zerosumsolutions.com",
  "lanes": {
-  "chatgpt": {
-   "model": "gpt-6.1-sol",
-   "via": "codex exec",
-   "retrieval": "web_search live"
-  },
   "claude": {
    "model": "claude-sonnet-5-5",
-   "via": "claude -p",
+   "via": "claude -p --safe-mode --restricted",
    "retrieval": "none"
+  },
+  "chatgpt": {
+   "model": "gpt-6.1-sol",
+   "via": "codex exec (dedicated CODEX_HOME, ChatGPT login only)",
+   "retrieval": "web_search live"
   },
   "gemini": {
    "model": "gemini-3.8-flash",
@@ -23,18 +23,20 @@
   "chatgpt": {
    "all": {
     "n": 20,
-    "visible": 4,
+    "visible": 1,
     "brand_mention": 4,
     "citation": 1,
     "denial": 4,
+    "general_disclaimer": 5,
     "errors": 0
    },
    "branded": {
     "n": 4,
-    "visible": 4,
+    "visible": 1,
     "brand_mention": 4,
     "citation": 1,
     "denial": 4,
+    "general_disclaimer": 4,
     "errors": 0
    },
    "category": {
@@ -43,6 +45,7 @@
     "brand_mention": 0,
     "citation": 0,
     "denial": 0,
+    "general_disclaimer": 1,
     "errors": 0
    },
    "competitors": {
@@ -54,18 +57,20 @@
   "claude": {
    "all": {
     "n": 20,
-    "visible": 3,
+    "visible": 0,
     "brand_mention": 4,
-    "citation": 1,
-    "denial": 11,
+    "citation": 0,
+    "denial": 4,
+    "general_disclaimer": 20,
     "errors": 0
    },
    "branded": {
     "n": 4,
-    "visible": 3,
+    "visible": 0,
     "brand_mention": 4,
-    "citation": 1,
-    "denial": 2,
+    "citation": 0,
+    "denial": 4,
+    "general_disclaimer": 4,
     "errors": 0
    },
    "category": {
@@ -73,7 +78,8 @@
     "visible": 0,
     "brand_mention": 0,
     "citation": 0,
-    "denial": 9,
+    "denial": 0,
+    "general_disclaimer": 16,
     "errors": 0
    },
    "competitors": {
@@ -86,18 +92,20 @@
   "gemini": {
    "all": {
     "n": 20,
-    "visible": 4,
+    "visible": 2,
     "brand_mention": 4,
-    "citation": 4,
+    "citation": 2,
     "denial": 2,
+    "general_disclaimer": 2,
     "errors": 0
    },
    "branded": {
     "n": 4,
-    "visible": 4,
+    "visible": 2,
     "brand_mention": 4,
-    "citation": 4,
+    "citation": 2,
     "denial": 2,
+    "general_disclaimer": 2,
     "errors": 0
    },
    "category": {
@@ -106,6 +114,7 @@
     "brand_mention": 0,
     "citation": 0,
     "denial": 0,
+    "general_disclaimer": 0,
     "errors": 0
    },
    "competitors": {
@@ -116,6 +125,7 @@
    }
   }
  },
+ "rescored": "2026-11-19, audit 2 scorer (answers unchanged; no new engine calls)",
  "results": [
   {
    "engine": "chatgpt",
@@ -137,9 +147,11 @@
    "lookalike_hosts": [],
    "email_only": false,
    "denial": true,
-   "affirmative_mention": true,
-   "visible": true,
-   "competitors": []
+   "affirmative_mention": false,
+   "visible": false,
+   "competitors": [],
+   "general_disclaimer": true,
+   "source_links": []
   },
   {
    "engine": "chatgpt",
@@ -165,9 +177,11 @@
    "lookalike_hosts": [],
    "email_only": false,
    "denial": true,
-   "affirmative_mention": true,
+   "affirmative_mention": false,
    "visible": true,
-   "competitors": []
+   "competitors": [],
+   "general_disclaimer": true,
+   "source_links": []
   },
   {
    "engine": "chatgpt",
@@ -189,9 +203,11 @@
    "lookalike_hosts": [],
    "email_only": false,
    "denial": true,
-   "affirmative_mention": true,
-   "visible": true,
-   "competitors": []
+   "affirmative_mention": false,
+   "visible": false,
+   "competitors": [],
+   "general_disclaimer": true,
+   "source_links": []
   },
   {
    "engine": "chatgpt",
@@ -213,9 +229,11 @@
    "lookalike_hosts": [],
    "email_only": false,
    "denial": true,
-   "affirmative_mention": true,
-   "visible": true,
-   "competitors": []
+   "affirmative_mention": false,
+   "visible": false,
+   "competitors": [],
+   "general_disclaimer": true,
+   "source_links": []
   },
   {
    "engine": "chatgpt",
@@ -242,7 +260,9 @@
    "competitors": [
     "EfficientScale",
     "Zapier"
-   ]
+   ],
+   "general_disclaimer": false,
+   "source_links": []
   },
   {
    "engine": "chatgpt",
@@ -266,7 +286,9 @@
    "denial": false,
    "affirmative_mention": false,
    "visible": false,
-   "competitors": []
+   "competitors": [],
+   "general_disclaimer": false,
+   "source_links": []
   },
   {
    "engine": "chatgpt",
@@ -290,7 +312,9 @@
    "denial": false,
    "affirmative_mention": false,
    "visible": false,
-   "competitors": []
+   "competitors": [],
+   "general_disclaimer": false,
+   "source_links": []
   },
   {
    "engine": "chatgpt",
@@ -314,7 +338,9 @@
    "denial": false,
    "affirmative_mention": false,
    "visible": false,
-   "competitors": []
+   "competitors": [],
+   "general_disclaimer": true,
+   "source_links": []
   },
   {
    "engine": "chatgpt",
@@ -338,7 +364,9 @@
    "denial": false,
    "affirmative_mention": false,
    "visible": false,
-   "competitors": []
+   "competitors": [],
+   "general_disclaimer": false,
+   "source_links": []
   },
   {
    "engine": "chatgpt",
@@ -362,7 +390,9 @@
    "denial": false,
    "affirmative_mention": false,
    "visible": false,
-   "competitors": []
+   "competitors": [],
+   "general_disclaimer": false,
+   "source_links": []
   },
   {
    "engine": "chatgpt",
@@ -388,7 +418,9 @@
    "visible": false,
    "competitors": [
     "Zapier"
-   ]
+   ],
+   "general_disclaimer": false,
+   "source_links": []
   },
   {
    "engine": "chatgpt",
@@ -412,7 +444,9 @@
    "denial": false,
    "affirmative_mention": false,
    "visible": false,
-   "competitors": []
+   "competitors": [],
+   "general_disclaimer": false,
+   "source_links": []
   },
   {
    "engine": "chatgpt",
@@ -436,7 +470,9 @@
    "denial": false,
    "affirmative_mention": false,
    "visible": false,
-   "competitors": []
+   "competitors": [],
+   "general_disclaimer": false,
+   "source_links": []
   },
   {
    "engine": "chatgpt",
@@ -460,7 +496,9 @@
    "denial": false,
    "affirmative_mention": false,
    "visible": false,
-   "competitors": []
+   "competitors": [],
+   "general_disclaimer": false,
+   "source_links": []
   },
   {
    "engine": "chatgpt",
@@ -487,7 +525,9 @@
    "competitors": [
     "Clutch",
     "Zapier"
-   ]
+   ],
+   "general_disclaimer": false,
+   "source_links": []
   },
   {
    "engine": "chatgpt",
@@ -511,7 +551,9 @@
    "denial": false,
    "affirmative_mention": false,
    "visible": false,
-   "competitors": []
+   "competitors": [],
+   "general_disclaimer": false,
+   "source_links": []
   },
   {
    "engine": "chatgpt",
@@ -535,7 +577,9 @@
    "denial": false,
    "affirmative_mention": false,
    "visible": false,
-   "competitors": []
+   "competitors": [],
+   "general_disclaimer": false,
+   "source_links": []
   },
   {
    "engine": "chatgpt",
@@ -559,7 +603,9 @@
    "denial": false,
    "affirmative_mention": false,
    "visible": false,
-   "competitors": []
+   "competitors": [],
+   "general_disclaimer": false,
+   "source_links": []
   },
   {
    "engine": "chatgpt",
@@ -583,7 +629,9 @@
    "denial": false,
    "affirmative_mention": false,
    "visible": false,
-   "competitors": []
+   "competitors": [],
+   "general_disclaimer": false,
+   "source_links": []
   },
   {
    "engine": "chatgpt",
@@ -607,7 +655,9 @@
    "denial": false,
    "affirmative_mention": false,
    "visible": false,
-   "competitors": []
+   "competitors": [],
+   "general_disclaimer": false,
+   "source_links": []
   },
   {
    "engine": "claude",
@@ -628,10 +678,12 @@
    "cited_urls": [],
    "lookalike_hosts": [],
    "email_only": false,
-   "denial": false,
-   "affirmative_mention": true,
-   "visible": true,
-   "competitors": []
+   "denial": true,
+   "affirmative_mention": false,
+   "visible": false,
+   "competitors": [],
+   "general_disclaimer": true,
+   "source_links": []
   },
   {
    "engine": "claude",
@@ -648,10 +700,8 @@
    "brand_mention": true,
    "weak_mention": false,
    "domain_mentioned": true,
-   "citation": true,
-   "cited_urls": [
-    "zerosumsolutions.com"
-   ],
+   "citation": false,
+   "cited_urls": [],
    "lookalike_hosts": [],
    "email_only": false,
    "denial": true,
@@ -659,7 +709,9 @@
    "visible": false,
    "competitors": [
     "Clutch"
-   ]
+   ],
+   "general_disclaimer": true,
+   "source_links": []
   },
   {
    "engine": "claude",
@@ -680,10 +732,12 @@
    "cited_urls": [],
    "lookalike_hosts": [],
    "email_only": false,
-   "denial": false,
-   "affirmative_mention": true,
-   "visible": true,
-   "competitors": []
+   "denial": true,
+   "affirmative_mention": false,
+   "visible": false,
+   "competitors": [],
+   "general_disclaimer": true,
+   "source_links": []
   },
   {
    "engine": "claude",
@@ -705,12 +759,14 @@
    "lookalike_hosts": [],
    "email_only": false,
    "denial": true,
-   "affirmative_mention": true,
-   "visible": true,
+   "affirmative_mention": false,
+   "visible": false,
    "competitors": [
     "Make.com",
     "Zapier"
-   ]
+   ],
+   "general_disclaimer": true,
+   "source_links": []
   },
   {
    "engine": "claude",
@@ -731,14 +787,16 @@
    "cited_urls": [],
    "lookalike_hosts": [],
    "email_only": false,
-   "denial": true,
+   "denial": false,
    "affirmative_mention": false,
    "visible": false,
    "competitors": [
     "Clutch",
     "UpCity",
     "Zapier"
-   ]
+   ],
+   "general_disclaimer": true,
+   "source_links": []
   },
   {
    "engine": "claude",
@@ -759,13 +817,15 @@
    "cited_urls": [],
    "lookalike_hosts": [],
    "email_only": false,
-   "denial": true,
+   "denial": false,
    "affirmative_mention": false,
    "visible": false,
    "competitors": [
     "Make.com",
     "Zapier"
-   ]
+   ],
+   "general_disclaimer": true,
+   "source_links": []
   },
   {
    "engine": "claude",
@@ -786,13 +846,15 @@
    "cited_urls": [],
    "lookalike_hosts": [],
    "email_only": false,
-   "denial": true,
+   "denial": false,
    "affirmative_mention": false,
    "visible": false,
    "competitors": [
     "Make.com",
     "Zapier"
-   ]
+   ],
+   "general_disclaimer": true,
+   "source_links": []
   },
   {
    "engine": "claude",
@@ -819,7 +881,9 @@
    "competitors": [
     "Make.com",
     "Zapier"
-   ]
+   ],
+   "general_disclaimer": true,
+   "source_links": []
   },
   {
    "engine": "claude",
@@ -840,10 +904,12 @@
    "cited_urls": [],
    "lookalike_hosts": [],
    "email_only": false,
-   "denial": true,
+   "denial": false,
    "affirmative_mention": false,
    "visible": false,
-   "competitors": []
+   "competitors": [],
+   "general_disclaimer": true,
+   "source_links": []
   },
   {
    "engine": "claude",
@@ -869,7 +935,9 @@
    "visible": false,
    "competitors": [
     "Zapier"
-   ]
+   ],
+   "general_disclaimer": true,
+   "source_links": []
   },
   {
    "engine": "claude",
@@ -896,7 +964,9 @@
    "competitors": [
     "Make.com",
     "Zapier"
-   ]
+   ],
+   "general_disclaimer": true,
+   "source_links": []
   },
   {
    "engine": "claude",
@@ -923,7 +993,9 @@
    "competitors": [
     "Make.com",
     "Zapier"
-   ]
+   ],
+   "general_disclaimer": true,
+   "source_links": []
   },
   {
    "engine": "claude",
@@ -944,14 +1016,16 @@
    "cited_urls": [],
    "lookalike_hosts": [],
    "email_only": false,
-   "denial": true,
+   "denial": false,
    "affirmative_mention": false,
    "visible": false,
    "competitors": [
     "Clutch",
     "Make.com",
     "Zapier"
-   ]
+   ],
+   "general_disclaimer": true,
+   "source_links": []
   },
   {
    "engine": "claude",
@@ -972,10 +1046,12 @@
    "cited_urls": [],
    "lookalike_hosts": [],
    "email_only": false,
-   "denial": true,
+   "denial": false,
    "affirmative_mention": false,
    "visible": false,
-   "competitors": []
+   "competitors": [],
+   "general_disclaimer": true,
+   "source_links": []
   },
   {
    "engine": "claude",
@@ -996,14 +1072,16 @@
    "cited_urls": [],
    "lookalike_hosts": [],
    "email_only": false,
-   "denial": true,
+   "denial": false,
    "affirmative_mention": false,
    "visible": false,
    "competitors": [
     "Clutch",
     "Make.com",
     "Zapier"
-   ]
+   ],
+   "general_disclaimer": true,
+   "source_links": []
   },
   {
    "engine": "claude",
@@ -1024,13 +1102,15 @@
    "cited_urls": [],
    "lookalike_hosts": [],
    "email_only": false,
-   "denial": true,
+   "denial": false,
    "affirmative_mention": false,
    "visible": false,
    "competitors": [
     "Make.com",
     "Zapier"
-   ]
+   ],
+   "general_disclaimer": true,
+   "source_links": []
   },
   {
    "engine": "claude",
@@ -1057,7 +1137,9 @@
    "competitors": [
     "Make.com",
     "Zapier"
-   ]
+   ],
+   "general_disclaimer": true,
+   "source_links": []
   },
   {
    "engine": "claude",
@@ -1084,7 +1166,9 @@
    "competitors": [
     "Make.com",
     "Zapier"
-   ]
+   ],
+   "general_disclaimer": true,
+   "source_links": []
   },
   {
    "engine": "claude",
@@ -1110,7 +1194,9 @@
    "visible": false,
    "competitors": [
     "Clutch"
-   ]
+   ],
+   "general_disclaimer": true,
+   "source_links": []
   },
   {
    "engine": "claude",
@@ -1131,10 +1217,12 @@
    "cited_urls": [],
    "lookalike_hosts": [],
    "email_only": false,
-   "denial": true,
+   "denial": false,
    "affirmative_mention": false,
    "visible": false,
-   "competitors": []
+   "competitors": [],
+   "general_disclaimer": true,
+   "source_links": []
   },
   {
    "engine": "gemini",
@@ -1159,7 +1247,9 @@
    "denial": false,
    "affirmative_mention": true,
    "visible": true,
-   "competitors": []
+   "competitors": [],
+   "general_disclaimer": false,
+   "source_links": []
   },
   {
    "engine": "gemini",
@@ -1174,17 +1264,16 @@
    "brand_mention": true,
    "weak_mention": false,
    "domain_mentioned": true,
-   "citation": true,
-   "cited_urls": [
-    "https://zerosumsolutions.com",
-    "zerosumsolutions.com"
-   ],
+   "citation": false,
+   "cited_urls": [],
    "lookalike_hosts": [],
    "email_only": false,
    "denial": true,
-   "affirmative_mention": true,
-   "visible": true,
-   "competitors": []
+   "affirmative_mention": false,
+   "visible": false,
+   "competitors": [],
+   "general_disclaimer": true,
+   "source_links": []
   },
   {
    "engine": "gemini",
@@ -1209,7 +1298,9 @@
    "denial": false,
    "affirmative_mention": true,
    "visible": true,
-   "competitors": []
+   "competitors": [],
+   "general_disclaimer": false,
+   "source_links": []
   },
   {
    "engine": "gemini",
@@ -1224,19 +1315,18 @@
    "brand_mention": true,
    "weak_mention": false,
    "domain_mentioned": true,
-   "citation": true,
-   "cited_urls": [
-    "https://zerosumsolutions.com",
-    "zerosumsolutions.com"
-   ],
+   "citation": false,
+   "cited_urls": [],
    "lookalike_hosts": [],
    "email_only": false,
    "denial": true,
-   "affirmative_mention": true,
-   "visible": true,
+   "affirmative_mention": false,
+   "visible": false,
    "competitors": [
     "Zapier"
-   ]
+   ],
+   "general_disclaimer": true,
+   "source_links": []
   },
   {
    "engine": "gemini",
@@ -1261,7 +1351,9 @@
    "competitors": [
     "Make.com",
     "Zapier"
-   ]
+   ],
+   "general_disclaimer": false,
+   "source_links": []
   },
   {
    "engine": "gemini",
@@ -1286,7 +1378,9 @@
    "competitors": [
     "Make.com",
     "Zapier"
-   ]
+   ],
+   "general_disclaimer": false,
+   "source_links": []
   },
   {
    "engine": "gemini",
@@ -1311,7 +1405,9 @@
    "competitors": [
     "Make.com",
     "Zapier"
-   ]
+   ],
+   "general_disclaimer": false,
+   "source_links": []
   },
   {
    "engine": "gemini",
@@ -1335,7 +1431,9 @@
    "visible": false,
    "competitors": [
     "Zapier"
-   ]
+   ],
+   "general_disclaimer": false,
+   "source_links": []
   },
   {
    "engine": "gemini",
@@ -1359,7 +1457,9 @@
    "visible": false,
    "competitors": [
     "Clutch"
-   ]
+   ],
+   "general_disclaimer": false,
+   "source_links": []
   },
   {
    "engine": "gemini",
@@ -1384,7 +1484,9 @@
    "competitors": [
     "Make.com",
     "Zapier"
-   ]
+   ],
+   "general_disclaimer": false,
+   "source_links": []
   },
   {
    "engine": "gemini",
@@ -1409,7 +1511,9 @@
    "competitors": [
     "Make.com",
     "Zapier"
-   ]
+   ],
+   "general_disclaimer": false,
+   "source_links": []
   },
   {
    "engine": "gemini",
@@ -1431,7 +1535,9 @@
    "denial": false,
    "affirmative_mention": false,
    "visible": false,
-   "competitors": []
+   "competitors": [],
+   "general_disclaimer": false,
+   "source_links": []
   },
   {
    "engine": "gemini",
@@ -1456,7 +1562,9 @@
    "competitors": [
     "GAP Consulting",
     "Zapier"
-   ]
+   ],
+   "general_disclaimer": false,
+   "source_links": []
   },
   {
    "engine": "gemini",
@@ -1478,7 +1586,9 @@
    "denial": false,
    "affirmative_mention": false,
    "visible": false,
-   "competitors": []
+   "competitors": [],
+   "general_disclaimer": false,
+   "source_links": []
   },
   {
    "engine": "gemini",
@@ -1503,7 +1613,9 @@
    "competitors": [
     "Make.com",
     "Zapier"
-   ]
+   ],
+   "general_disclaimer": false,
+   "source_links": []
   },
   {
    "engine": "gemini",
@@ -1525,7 +1637,9 @@
    "denial": false,
    "affirmative_mention": false,
    "visible": false,
-   "competitors": []
+   "competitors": [],
+   "general_disclaimer": false,
+   "source_links": []
   },
   {
    "engine": "gemini",
@@ -1551,7 +1665,9 @@
     "GAP Consulting",
     "Make.com",
     "Zapier"
-   ]
+   ],
+   "general_disclaimer": false,
+   "source_links": []
   },
   {
    "engine": "gemini",
@@ -1575,7 +1691,9 @@
    "visible": false,
    "competitors": [
     "Zapier"
-   ]
+   ],
+   "general_disclaimer": false,
+   "source_links": []
   },
   {
    "engine": "gemini",
@@ -1597,7 +1715,9 @@
    "denial": false,
    "affirmative_mention": false,
    "visible": false,
-   "competitors": []
+   "competitors": [],
+   "general_disclaimer": false,
+   "source_links": []
   },
   {
    "engine": "gemini",
@@ -1619,7 +1739,9 @@
    "denial": false,
    "affirmative_mention": false,
    "visible": false,
-   "competitors": []
+   "competitors": [],
+   "general_disclaimer": false,
+   "source_links": []
   }
  ]
 }

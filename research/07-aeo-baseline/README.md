@@ -5,7 +5,7 @@ Date: **2026-11-19**. Method, tools and scoring notes: `../06-aeo-tools/README.m
 ## Files
 
 - `prompts.json`: the 20 target prompts (4 branded, 16 category).
-- `run_baseline.py`: runs the prompts on isolated ChatGPT, Claude, Claude web and Gemini lanes. No billed API. `citation.py`, `html_checks.py`, `ui_parse.py`: scoring and parsing code with tests in `tests/`.
+- `run_baseline.py`: runs the prompts on isolated ChatGPT, Claude, Claude web and Gemini lanes. No billed API. `citation.py`, `html_checks.py`, `ui_parse.py`: thin wrappers over the shared code in `tools/aeo/zs_aeo` (one scorer, no drift), with tests in `tests/`.
 - `check_site.py` and `site-checks-2026-11-19.json`: crawler access, JSON-LD, answer blocks, headings, alt text per sitemap URL.
 - `raw-llm-isolated-2026-11-19.json`: corrected answers from the isolated lanes (ChatGPT = gpt-6.1-sol, Claude = claude-sonnet-5-5, Gemini = gemini-3.8-flash).
 - `raw-llm-2026-11-19.json`: first run, not isolated; kept for the record, rescored.
@@ -21,9 +21,9 @@ Date: **2026-11-19**. Method, tools and scoring notes: `../06-aeo-tools/README.m
 | AI bots | GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User, Google-Extended, Googlebot, Bingbot, Applebot-Extended, CCBot, Bytespider all allowed by robots.txt and all got HTTP 200 on a real fetch with that user agent. Pass |
 | sitemap.xml | 13 URLs. Pass. No `lastmod` dates |
 | llms.txt | 404 (also `llms-full.txt`). Low priority per the checklist |
-| Schema | Every page carries the same `ProfessionalService` block (name, URL, email, founder name, address). `/for/*` pages add `Service` with offers. No FAQPage, Article, BreadcrumbList, Person, logo, `sameAs`, `@id`, telephone or opening data |
-| Direct-answer blocks | 0 of 13 pages have a 40-60 word answer directly under a question-shaped heading on service pages. 1 question-style heading on the whole site. FAQ content exists as `<details>` on `/process` and the four `/for/*` pages but has no FAQPage markup |
-| Entity evidence | Founder named on site; no `sameAs`, no profile links, no third-party mentions found in any engine answer. Engines confuse Devin Wiggins with a Los Angeles fitness trainer |
+| Schema | Every page carries the same `ProfessionalService` block (name, URL, email, address) with a nested founder `Person`. `/for/*` pages add `Service` with offers. No FAQPage, Article, BreadcrumbList, top-level Person, logo, `sameAs`, `@id`, telephone or opening data |
+| Direct-answer blocks | 0 of 10 content pages have a 40-60 word answer directly under a question-shaped heading on service pages. 1 question-style heading on the whole site. FAQ content exists as `<details>` on `/process` and the four `/for/*` pages but has no FAQPage markup |
+| Entity evidence | Founder named on site; no `sameAs`, no profile links. Few third-party mentions: Perplexity #3 links our savee.com board; ChatGPT #1 and #3 cite registry listings (opengovus.com, bizprofile.net) for Zero Sum Inc, a different entity. Engines confuse Devin Wiggins with a Los Angeles fitness trainer |
 | Freshness | No dates, no `datePublished` or `dateModified`, no feed |
 | Meta and alt | 18 meta length issues; home description 215 characters; all 18 home images have an empty `alt` |
 
@@ -35,11 +35,13 @@ zerosumsolutions.com URL. Category rows (5-20): M = Zero Sum named in the answer
 | Lane | Category visible | Branded accurate | Real citation | Denial / "cannot verify" |
 |---|---|---|---|---|
 | ChatGPT (gpt-6.1-sol, live web search) | 0/16 | 0/4 | 1/20 | 4/20 |
-| Claude (sonnet-5-5, no retrieval) | 0/16 | 0/4 | 1/20 | 12/20 |
-| Claude web (WebSearch, WebFetch) | 0/16 | 1/4 | 1/20 | 10/20 |
-| Gemini (gemini-3.8-flash, no retrieval) | 0/16 | 0/4 | 2/20 | 2/20 |
+| Claude (sonnet-5-5, no retrieval) | 0/16 | 0/4 | 0/20 | 4/20 |
+| Claude web (WebSearch, WebFetch) | 0/16 | 1/4 | 1/20 | 3/20 |
+| Gemini (gemini-3.8-flash, no retrieval) | 0/16 | 0/4 | 1/20 | 3/20 |
 | Google AI Mode (EGO Lite) | 5/16 (9, 13, 15, 17, 18) | 4/4 | 9/20 | 0/20 |
-| Perplexity free web UI (EGO Lite) | 0/16 | 2/4 (3, 4) | 2/20 | 2/20 |
+| Perplexity free web UI (EGO Lite) | 0/16 | 2/4 (3, 4) | 1/20 | 1/20 |
+
+Rescored after audit 2 (see below). "Denial" now means the answer denies knowing or reaching us; disclaimers about other firms do not count.
 
 Perplexity prompt 1 returns a different company (zerosums.com, cybersecurity); prompt 4 quotes our $5,000 price from our own site.
 Perplexity prompt 3 links `savee.com/devszerosum/boards`, which is not our domain.
@@ -69,9 +71,30 @@ GPT-6.1 Sol audited the first baseline (PR #2). Verified findings and what chang
 5. **Changed numbers.** Category visibility: ChatGPT 0/16 (unchanged), Claude 0/16 (unchanged), Gemini 1/16 to 0/16, Google AI Mode 5/16 (unchanged).
    Branded accurate: ChatGPT 1/4 to 0/4, Claude 0/4, Gemini 0/4, Google AI Mode 4/4. ChatGPT now identifies Zero-sum Inc. (nutrition) as the closest match for prompts 1 and 3.
 
+## Corrections (audit 2), 2026-11-19
+
+GPT-6.1 Sol and Gemini 4 Carbon audited PR #5 and PR #6. Every finding was reproduced; none was dropped. The scorer, UI parser and
+HTML checks here are now wrappers over `tools/aeo/zs_aeo`, so both use one copy. All rows were rescored from the saved answers;
+no engine was called again. `site-checks-2026-11-19.json` was regenerated with the fixed checker.
+
+| Lane | Number | Old | New | Why |
+|---|---|---|---|---|
+| Claude | citations | 1/20 | 0/20 | #2 echoed the prompt's domain while saying it does not know it |
+| Claude | denials | 12/20 | 4/20 | 8 were disclaimers about other firms on category prompts |
+| Claude web | denials | 10/20 | 3/20 | Same; #2 "I don't know of any other Zero Sum Solutions" is not a denial, so its source link counts |
+| Gemini | citations | 2/20 | 1/20 | #2 linked the root domain inside a denial |
+| Gemini | denials | 2/20 | 3/20 | #1 "I do not have verified public information about Zero Sum Solutions" is now caught |
+| Perplexity | citations | 2/20 | 1/20 | #2 named the domain inside "I can't verify zerosumsolutions.com" |
+| Perplexity | denials | 2/20 | 1/20 | #3 "cannot confirm the full founder biography" is about the bio, not the brand |
+| All | category visible, branded accurate | | unchanged | |
+| First run (`raw-llm`) | answers that cite us | 7/60 | 4/60 | Root echoes in denials no longer count |
+
+Wrong claims removed: "no Person" (a nested founder Person is on all 13 pages) and "no third-party mentions" (see Entity evidence).
+The weak alias "zero sum" no longer counts as the brand. The ChatGPT lane now needs its own `CODEX_HOME` with a ChatGPT login.
+
 ## Top 5 gaps (in fix order)
 
-1. **Schema is one thin block repeated on all 13 pages.** Add Organization/ProfessionalService with `@id`, `logo`, `sameAs`, plus a Person for Devin Wiggins; add FAQPage on `/process` and `/for/*` where the `<details>` Q&A already exists; add BreadcrumbList and WebPage per page.
+1. **Schema is one thin block repeated on all 13 pages.** Add Organization/ProfessionalService with `@id`, `logo`, `sameAs`, and give the nested founder Person an `@id` and `sameAs`; add FAQPage on `/process` and `/for/*` where the `<details>` Q&A already exists; add BreadcrumbList and WebPage per page.
 2. **Entity is thin and confusable.** No `sameAs`, no third-party profiles or reviews. ChatGPT found no independent reviews, Gemini attributes a fitness trainer's bio to Devin, and AI Mode links a look-alike domain (`zerosum.solutions`) in one answer. Build verifiable profiles (LinkedIn, GitHub org, Google Business, Clutch-style listings) and link them with `sameAs`.
 3. **Almost no non-branded visibility.** Only Google AI Mode (5/16) names us; ChatGPT, Claude, Gemini and Perplexity never do in isolated runs. Competitors named instead include EfficientScale, Evenbuilt, Elevate Operations, GAP Consulting, Zapier/Make partners, Clutch and UpCity. Needs category content and off-site mentions, not only on-site edits.
 4. **No direct-answer blocks or question headings.** Heuristic Answer Readiness 41/100 (old checker). Open each service and `/for/*` section with a 40-60 word answer under a question heading ("How much does a jeweler workflow cost?"). The price tables are already quotable.
@@ -81,6 +104,7 @@ GPT-6.1 Sol audited the first baseline (PR #2). Verified findings and what chang
 
 ```bash
 cd /Users/zero-suminc./projects/zs-agent-business/research/07-aeo-baseline
+# once: CODEX_HOME=~/.config/zs-aeo/codex-home codex login   (the chatgpt lane refuses an API-key login)
 zsvault run --env ZS_GEMINI_PROXY_KEY=zs_gemini_proxy_key -- python3 run_baseline.py raw-llm-isolated-$(date +%F).json
 python3 check_site.py > site-checks-$(date +%F).json
 ```

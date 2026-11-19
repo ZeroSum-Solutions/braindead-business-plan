@@ -103,9 +103,15 @@
   "https://zerosumsolutions.com/for/fitness",
   "https://zerosumsolutions.com/for/agencies"
  ],
+ "sitemap_lastmod": false,
+ "sitemap_skipped": [],
  "pages": {
   "https://zerosumsolutions.com": {
    "status": 200,
+   "title": "Zero Sum: business systems studio, Los Angeles",
+   "title_len": 46,
+   "description_len": 215,
+   "h1_count": 1,
    "ld_types": [
     "Person",
     "PostalAddress",
@@ -126,7 +132,7 @@
    "answer_blocks_total": 8,
    "images": 18,
    "images_without_alt": 18,
-   "words": 367,
+   "words": 365,
    "has_details_faq": false,
    "has_og": true,
    "has_canonical": true,
@@ -135,6 +141,10 @@
   },
   "https://zerosumsolutions.com/services": {
    "status": 200,
+   "title": "Services and prices \u00b7 Zero Sum",
+   "title_len": 30,
+   "description_len": 102,
+   "h1_count": 1,
    "ld_types": [
     "Person",
     "PostalAddress",
@@ -155,7 +165,7 @@
    "answer_blocks_total": 12,
    "images": 7,
    "images_without_alt": 7,
-   "words": 542,
+   "words": 541,
    "has_details_faq": false,
    "has_og": true,
    "has_canonical": true,
@@ -164,6 +174,10 @@
   },
   "https://zerosumsolutions.com/process": {
    "status": 200,
+   "title": "How we work \u00b7 Zero Sum",
+   "title_len": 22,
+   "description_len": 102,
+   "h1_count": 1,
    "ld_types": [
     "Person",
     "PostalAddress",
@@ -184,7 +198,7 @@
    "answer_blocks_total": 17,
    "images": 7,
    "images_without_alt": 7,
-   "words": 696,
+   "words": 695,
    "has_details_faq": true,
    "has_og": true,
    "has_canonical": true,
@@ -193,6 +207,10 @@
   },
   "https://zerosumsolutions.com/about": {
    "status": 200,
+   "title": "About \u00b7 Zero Sum",
+   "title_len": 16,
+   "description_len": 94,
+   "h1_count": 1,
    "ld_types": [
     "Person",
     "PostalAddress",
@@ -215,7 +233,7 @@
    "answer_blocks_total": 5,
    "images": 7,
    "images_without_alt": 7,
-   "words": 249,
+   "words": 250,
    "has_details_faq": false,
    "has_og": true,
    "has_canonical": true,
@@ -224,6 +242,10 @@
   },
   "https://zerosumsolutions.com/book": {
    "status": 200,
+   "title": "Book a free call \u00b7 Zero Sum",
+   "title_len": 27,
+   "description_len": 60,
+   "h1_count": 1,
    "ld_types": [
     "Person",
     "PostalAddress",
@@ -244,7 +266,7 @@
    "answer_blocks_total": 0,
    "images": 3,
    "images_without_alt": 3,
-   "words": 107,
+   "words": 105,
    "has_details_faq": false,
    "has_og": true,
    "has_canonical": true,
@@ -253,6 +275,10 @@
   },
   "https://zerosumsolutions.com/contact": {
    "status": 200,
+   "title": "Contact \u00b7 Zero Sum",
+   "title_len": 18,
+   "description_len": 64,
+   "h1_count": 1,
    "ld_types": [
     "Person",
     "PostalAddress",
@@ -273,7 +299,7 @@
    "answer_blocks_total": 4,
    "images": 3,
    "images_without_alt": 3,
-   "words": 110,
+   "words": 111,
    "has_details_faq": false,
    "has_og": true,
    "has_canonical": true,
@@ -282,6 +308,10 @@
   },
   "https://zerosumsolutions.com/privacy": {
    "status": 200,
+   "title": "Privacy Policy \u00b7 Zero Sum",
+   "title_len": 25,
+   "description_len": 144,
+   "h1_count": 1,
    "ld_types": [
     "Person",
     "PostalAddress",
@@ -311,6 +341,10 @@
   },
   "https://zerosumsolutions.com/terms": {
    "status": 200,
+   "title": "Terms of Use \u00b7 Zero Sum",
+   "title_len": 23,
+   "description_len": 115,
+   "h1_count": 1,
    "ld_types": [
     "Person",
     "PostalAddress",
@@ -331,7 +365,7 @@
    "answer_blocks_total": 8,
    "images": 3,
    "images_without_alt": 3,
-   "words": 817,
+   "words": 816,
    "has_details_faq": false,
    "has_og": true,
    "has_canonical": true,
@@ -340,6 +374,10 @@
   },
   "https://zerosumsolutions.com/accessibility": {
    "status": 200,
+   "title": "Accessibility \u00b7 Zero Sum",
+   "title_len": 24,
+   "description_len": 135,
+   "h1_count": 1,
    "ld_types": [
     "Person",
     "PostalAddress",
@@ -360,7 +398,7 @@
    "answer_blocks_total": 3,
    "images": 3,
    "images_without_alt": 3,
-   "words": 291,
+   "words": 292,
    "has_details_faq": false,
    "has_og": true,
    "has_canonical": true,
@@ -369,41 +407,10 @@
   },
   "https://zerosumsolutions.com/for/jewelers": {
    "status": 200,
-   "ld_types": [
-    "BusinessAudience",
-    "Country",
-    "Offer",
-    "Person",
-    "PostalAddress",
-    "PriceSpecification",
-    "ProfessionalService",
-    "Service"
-   ],
-   "ld_top_types": [
-    "ProfessionalService",
-    "Service"
-   ],
-   "ld_nodes": 14,
-   "ld_parse_errors": 0,
-   "has_faqpage": false,
-   "has_logo": false,
-   "has_sameas": false,
-   "has_breadcrumb": false,
-   "headings": 22,
-   "question_headings": [],
-   "answer_blocks_40_60w": 0,
-   "answer_blocks_total": 18,
-   "images": 5,
-   "images_without_alt": 5,
-   "words": 918,
-   "has_details_faq": true,
-   "has_og": true,
-   "has_canonical": true,
-   "has_author_byline": true,
-   "has_date": false
-  },
-  "https://zerosumsolutions.com/for/studios": {
-   "status": 200,
+   "title": "For jewelers: every bridal and custom enquiry, followed to a quote \u00b7 Zero Sum",
+   "title_len": 77,
+   "description_len": 180,
+   "h1_count": 1,
    "ld_types": [
     "BusinessAudience",
     "Country",
@@ -437,8 +444,12 @@
    "has_author_byline": true,
    "has_date": false
   },
-  "https://zerosumsolutions.com/for/fitness": {
+  "https://zerosumsolutions.com/for/studios": {
    "status": 200,
+   "title": "For ceramics and craft studios: class bookings, payments and waitlists in one place \u00b7 Zero Sum",
+   "title_len": 94,
+   "description_len": 167,
+   "h1_count": 1,
    "ld_types": [
     "BusinessAudience",
     "Country",
@@ -465,7 +476,46 @@
    "answer_blocks_total": 18,
    "images": 5,
    "images_without_alt": 5,
-   "words": 902,
+   "words": 898,
+   "has_details_faq": true,
+   "has_og": true,
+   "has_canonical": true,
+   "has_author_byline": true,
+   "has_date": false
+  },
+  "https://zerosumsolutions.com/for/fitness": {
+   "status": 200,
+   "title": "For gyms and fitness studios: intro sessions that turn into members \u00b7 Zero Sum",
+   "title_len": 78,
+   "description_len": 159,
+   "h1_count": 1,
+   "ld_types": [
+    "BusinessAudience",
+    "Country",
+    "Offer",
+    "Person",
+    "PostalAddress",
+    "PriceSpecification",
+    "ProfessionalService",
+    "Service"
+   ],
+   "ld_top_types": [
+    "ProfessionalService",
+    "Service"
+   ],
+   "ld_nodes": 14,
+   "ld_parse_errors": 0,
+   "has_faqpage": false,
+   "has_logo": false,
+   "has_sameas": false,
+   "has_breadcrumb": false,
+   "headings": 22,
+   "question_headings": [],
+   "answer_blocks_40_60w": 0,
+   "answer_blocks_total": 18,
+   "images": 5,
+   "images_without_alt": 5,
+   "words": 893,
    "has_details_faq": true,
    "has_og": true,
    "has_canonical": true,
@@ -474,6 +524,10 @@
   },
   "https://zerosumsolutions.com/for/agencies": {
    "status": 200,
+   "title": "For small agencies: one intake and proposals that do not stall \u00b7 Zero Sum",
+   "title_len": 73,
+   "description_len": 169,
+   "h1_count": 1,
    "ld_types": [
     "BusinessAudience",
     "Country",
@@ -500,7 +554,7 @@
    "answer_blocks_total": 18,
    "images": 5,
    "images_without_alt": 5,
-   "words": 884,
+   "words": 875,
    "has_details_faq": true,
    "has_og": true,
    "has_canonical": true,
