@@ -1,0 +1,7 @@
+{
+  "name": "zs-canvas-connectors",
+  "private": true,
+  "type": "module",
+  "main": "connectors.mjs",
+  "scripts": { "test": "node --test canvas/connectors" }
+}
