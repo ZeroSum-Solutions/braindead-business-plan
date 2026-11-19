@@ -48,6 +48,4 @@ export async function boardByName(name) {
 export const boardSaves = (boardId, { limit = 30, cursor } = {}) =>
   cached(`savee:board:${boardId}:${limit}:${cursor ?? ""}`, TTL, async () =>
     parseSaves(await callTool("savee", "list_board_saves", { board_id: boardId, limit, ...(cursor ? { cursor } : {}) })));
-
-export const search = (query, { limit = 10 } = {}) =>
-  cached(`savee:search:${query}:${limit}`, TTL, async () => parseSaves(await callTool("savee", "search", { query, limit })));
+// Savee's public-library search is deliberately not exposed: only our own boards and saves (ZAB-10).

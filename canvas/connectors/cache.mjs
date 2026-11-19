@@ -16,6 +16,7 @@ export async function cached(key, ttlMs, load, now = Date.now()) {
   } catch {}
   const value = await load();
   await mkdir(dir(), { recursive: true });
+  await purgeExpired(now); // expired entries are deleted on every write, not only on panel start
   await writeFile(f, JSON.stringify({ at: now, value }));
   return { ...value, cache: "miss", fetchedAt: now };
 }

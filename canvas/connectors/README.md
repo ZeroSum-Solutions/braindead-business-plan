@@ -2,7 +2,7 @@
 
 Connection layer for the C2 reference panels (ZAB-23). No UI. Plain Node 20+ ESM, no dependencies.
 
-- `savee.mjs`: `listBoards()`, `boardByName(name)`, `boardSaves(shortId)`, `search(q)`.
+- `savee.mjs`: `listBoards()`, `boardByName(name)`, `boardSaves(shortId)`.
 - `rebrand.mjs`: `searchCases({ industry, query, limit })` returns linked cases.
 - `mcp-client.mjs`: MCP over HTTP with OAuth (PKCE). `cli.mjs auth savee|rebrand` signs in; open the printed
   URL in EGO Lite. Tokens go to `~/.config/zs-canvas/` (mode 0600), never into the repo.
@@ -13,5 +13,5 @@ Connection layer for the C2 reference panels (ZAB-23). No UI. Plain Node 20+ ESM
 - Links only: IDs, Savee links, source URLs, Rebrand case links, hot-linked preview URLs. No image bytes,
   no write-ups, no catalogue copies, no reference packs.
 - Cache 24 h at most. No import into zs-design.
-- Savee: only our own boards. The connector never calls `add_comment` or `remove_save_from_board`.
+- Savee: only our own boards and saves; public-library search is not exposed. The connector never calls `add_comment` or `remove_save_from_board`.
 - Rebrand: live search and our own collections only.
