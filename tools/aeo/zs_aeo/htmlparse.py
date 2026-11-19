@@ -5,8 +5,11 @@ Counts, not scores. Idea source: aeo.js (MIT) page checks, reimplemented. Stdlib
 import json
 from html.parser import HTMLParser
 
-SKIP = {"script", "style", "nav", "footer", "header", "noscript", "template"}
-BLOCK_START = {"div", "ul", "ol", "table", "section", "article", "aside", "form", "pre", "blockquote", "dl", "figure", "hr"}
+# <header> is not skipped: many sites put the page h1 in a hero <header>.
+SKIP = {"script", "style", "nav", "footer", "noscript", "template"}
+BLOCK_START = {"div", "ul", "ol", "table", "section", "article", "aside", "form", "pre", "blockquote", "dl", "figure", "hr",
+               "h4", "h5", "h6", "main", "header", "body", "html"}
+BLOCK_END = BLOCK_START | {"li", "td", "th"}
 VOID = {"img", "meta", "link", "br", "hr", "input", "source", "area", "base", "col", "embed", "wbr"}
 
 
@@ -23,8 +26,11 @@ class PageParser(HTMLParser):
         self._cur = None
         self._buf = []
         self.words = 0
+        self._hidden = 0
         self.title = []
         self._in_title = False
+        self._title_done = False
+        self._svg = 0
 
     def handle_starttag(self, tag, attrs):
         a = {k.lower(): (v or "") for k, v in attrs}
@@ -32,9 +38,11 @@ class PageParser(HTMLParser):
         if tag == "script" and a.get("type", "").split(";")[0].strip().lower() == "application/ld+json":
             self._ld = []
             return
-        if tag == "title":
-            self._in_title = True
-        if tag == "img":
+        if tag == "svg":
+            self._svg += 1
+        if tag == "title" and not self._svg and not self._title_done:
+            self._in_title = True  # first document title only; <svg><title> is an icon label
+        if tag == "img" and not (self._skip and self._hidden):
             self.images.append(a)
         if tag == "meta":
             self.metas.append(a)
@@ -50,6 +58,8 @@ class PageParser(HTMLParser):
             self.itemtypes.append(a["itemtype"])
         if tag in SKIP:
             self._skip += 1
+            if tag in ("template", "noscript"):
+                self._hidden += 1
             return
         if self._cur and (tag in ("h1", "h2", "h3", "p") or (self._cur == "p" and tag in BLOCK_START)) and not self._skip:
             self._flush()  # HTML lets </p> be omitted: another block closes the open paragraph
@@ -62,14 +72,22 @@ class PageParser(HTMLParser):
         self._cur = None
 
     def handle_endtag(self, tag):
-        if tag == "title":
+        if tag == "svg" and self._svg:
+            self._svg -= 1
+        if tag == "title" and self._in_title:
             self._in_title = False
+            self._title_done = True
         if tag == "script" and self._ld is not None:
             self.ld_raw.append("".join(self._ld))
             self._ld = None
             return
         if tag in SKIP and self._skip:
             self._skip -= 1
+            if tag in ("template", "noscript") and self._hidden:
+                self._hidden -= 1
+            return
+        if self._cur == "p" and tag in BLOCK_END and not self._skip:
+            self._flush()  # a container closed around an unclosed <p>
             return
         if tag == self._cur:
             text = " ".join("".join(self._buf).split())
@@ -142,11 +160,13 @@ def analyze_page(html: str) -> dict:
     p = PageParser()
     p.feed(html)
     p.close()
+    if p._cur:
+        p._flush()  # an unclosed block at end of input
     nodes, ld_errors = parse_jsonld(p.ld_raw)
     types = sorted({t for n in nodes for t in node_types(n)})
     top_nodes, _ = parse_jsonld(p.ld_raw, top=True)
     top_types = sorted({t for n in top_nodes for t in node_types(n)})
-    keys = {k for n in nodes for k in n}
+    keys = {k for n in nodes for k, v in n.items() if v not in (None, "", [], {})}
     heads = [(t, x) for t, x in p.blocks if t in ("h1", "h2", "h3")]
     answers = []
     for i, (t, x) in enumerate(p.blocks):

@@ -10,7 +10,7 @@ from .citation import score_answer
 def row(engine, p, text, brand, meta=None, links=None, secs=0, error=None, model=""):
     return {"engine": engine, "model": model, "id": p["id"], "type": p["type"], "q": p["q"], "text": text,
             "meta": meta or {}, "secs": secs, "error": error, "source_links": list(links or []),
-            **score_answer(text, brand, links)}
+            **score_answer(text, brand, links, branded=p["type"] == "branded")}
 
 
 def run_lanes(prompts, brand, lanes, workers=4, runner_for=None):
@@ -27,13 +27,22 @@ def run_lanes(prompts, brand, lanes, workers=4, runner_for=None):
 
 
 def ui_rows(engine, rows, prompts_by_id, brand):
+    """Score UI captures. Fail closed (error row, nothing scored) on a CAPTCHA, an incomplete or empty
+    capture, or a capture whose question differs from the configured prompt for that id."""
     out = []
     for r in rows:
         p = prompts_by_id[r["id"]]
-        if not r["complete"]:  # no answer boundary found: record an error, never score the page
-            out.append(row(engine, p, "", brand, {"complete": False}, error="incomplete capture: no answer boundary", model="ui"))
+        err = None
+        if r.get("captcha"):
+            err = "captcha"
+        elif not r["complete"] or not (r.get("text") or "").strip():
+            err = "incomplete capture: no answer"
+        elif " ".join((r.get("q") or "").split()) != " ".join(p["q"].split()):
+            err = "prompt mismatch"
+        if err:
+            out.append(row(engine, p, "", brand, {"complete": False}, error=err, model="ui"))
             continue
-        out.append(row(engine, p, r["text"], brand, {"complete": r["complete"], "source_links": len(r["links"])}, links=r["links"], model="ui"))
+        out.append(row(engine, p, r["text"], brand, {"complete": True, "source_links": len(r["links"])}, links=r["links"], model="ui"))
     return out
 
 
@@ -47,6 +56,7 @@ def summarize(rows):
             n = len(sub)
             d[label] = {"n": n, "visible": sum(r["visible"] for r in sub), "brand_mention": sum(r["brand_mention"] for r in sub),
                         "citation": sum(r["citation"] for r in sub), "denial": sum(r["denial"] for r in sub),
+                        "general_disclaimer": sum(r.get("general_disclaimer", False) for r in sub),
                         "errors": sum(1 for r in sub if r.get("error"))}
         d["competitors"] = {}
         for r in rs:

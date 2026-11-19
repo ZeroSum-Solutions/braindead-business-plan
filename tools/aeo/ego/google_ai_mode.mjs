@@ -11,12 +11,19 @@ const out = [];
 for (const p of prompts) {
   await page.goto("https://www.google.com/search?udm=50&q=" + encodeURIComponent(p.q));
   await new Promise(r => setTimeout(r, 20000));
-  const r = await page.evaluate(() => ({
-    text: document.body.innerText,
-    links: [...(document.querySelector('main, #main, body')).querySelectorAll('a[href^="http"]')]
-      .filter(a => !a.closest('nav, aside, header, footer')).map(a => a.href).filter(h => !/google\.com/.test(h)),
-    captcha: /unusual traffic|captcha/i.test(document.body.innerText)}));
+  const r = await page.evaluate(() => {
+    // querySelector('main, #main, body') returns the first match in tree order (body); pick main first.
+    const root = document.querySelector('main') || document.querySelector('#main') || document.body;
+    const host = h => { try { return new URL(h).hostname.toLowerCase(); } catch { return ""; } };
+    return {
+      text: document.body.innerText,
+      links: [...root.querySelectorAll('a[href^="http"]')]
+        .filter(a => !a.closest('nav, aside, header, footer')).map(a => a.href)
+        .filter(h => { const n = host(h); return n && !/(^|\.)google\.[a-z.]+$/.test(n) && !/(^|\.)gstatic\.com$/.test(n); }),
+      captcha: /unusual traffic|captcha/i.test(document.body.innerText)};
+  });
   out.push({ id: p.id, q: p.q, ...r });
+  if (r.captcha) { console.log("captcha at prompt", p.id, "- stopping; hand this page to a person"); break; }
   await new Promise(r => setTimeout(r, 8000));
 }
 await fs.writeFile(OUT, JSON.stringify({ date: new Date().toISOString().slice(0, 10), engine: "google_ai_mode", results: out }, null, 1));

@@ -1,1 +1,3 @@
 plans/audit/*.err
+__pycache__/
+*.py[cod]

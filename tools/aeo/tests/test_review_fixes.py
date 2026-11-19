@@ -80,7 +80,8 @@ class Sitemap(unittest.TestCase):
         self.assertFalse(url_allowed("http://127.0.0.1:8080/x"))
         self.assertFalse(url_allowed("file:///etc/hosts"))
         self.assertEqual(Fetcher().get("http://127.0.0.1:9/").status, 0)
-        self.assertTrue(url_allowed("http://127.0.0.1:8080/x", allow_private=True))
+        self.assertTrue(url_allowed("http://127.0.0.1:8080/x", allow_private_origin="http://127.0.0.1:8080"))
+        self.assertFalse(url_allowed("http://127.0.0.1:8081/x", allow_private_origin="http://127.0.0.1:8080"))
 
 
 class Engines(unittest.TestCase):
@@ -90,11 +91,12 @@ class Engines(unittest.TestCase):
         with mock.patch("subprocess.run", return_value=proc):
             r = engines.ask("claude", "q", retries=1, pause=0)
         self.assertEqual(r["text"], "")
-        self.assertIn("claude failed", r["error"])
+        self.assertEqual(r["error"], "claude_error")  # a short code, never the raw output
 
     def test_codex_uses_read_only_sandbox(self):
         proc = mock.Mock(stdout="", returncode=0, stderr="")
-        with mock.patch("subprocess.run", return_value=proc) as run:
+        with mock.patch.object(engines, "ensure_codex", return_value="/nonexistent"), \
+                mock.patch("subprocess.run", return_value=proc) as run:
             engines.run_chatgpt("q")
         args = run.call_args[0][0]
         self.assertNotIn("--dangerously-bypass-approvals-and-sandbox", args)

@@ -8,7 +8,7 @@ from zs_aeo import compare, engines, track
 from zs_aeo.uiimport import google_ai_mode_answer, load_ui_rows, perplexity_answer
 
 PROMPTS = [{"id": 1, "type": "branded", "q": "What is Zero Sum Solutions?"}, {"id": 2, "type": "category", "q": "Best studios in LA?"}]
-PPLX = "New\nRecents\nWho founded Zero Sum Solutions?\nFinished\n8s\n\nAcme is best.\npolaris\n\n10 sources\nWho founded Zero Sum Solutions and who leads\nSources\n10\nAsk a follow-up"
+PPLX = "New\nRecents\nBest studios in LA?\nFinished\n8s\n\nAcme is best.\npolaris\n\n10 sources\nWho founded Zero Sum Solutions and who leads\nSources\n10\nAsk a follow-up"
 GOOG = "AI Mode reply for X\nZero Sum Solutions is a studio.\nTry without personalization\nzerosumsolutions.com"
 
 
@@ -17,7 +17,16 @@ class Track(unittest.TestCase):
         # The engine repeats nothing about the brand; a prompt that names the brand must not score.
         rows = track.run_lanes(PROMPTS, BRAND, ["claude"], 1, {"claude": lambda q: ("I have no information about that company.", {})})
         self.assertFalse(any(r["brand_mention"] or r["visible"] for r in rows))
-        self.assertTrue(all(r["denial"] for r in rows))
+        by = {r["type"]: r for r in rows}
+        self.assertTrue(by["branded"]["denial"])  # "that company" refers to the brand only on a branded prompt
+        self.assertFalse(by["category"]["denial"])
+        self.assertTrue(by["category"]["general_disclaimer"])
+
+    def test_verbatim_name_echo_is_not_visible(self):
+        echo = "I don't know Zero Sum Solutions, the name you supplied. If you share a link, I can check it."
+        rows = track.run_lanes(PROMPTS[:1], BRAND, ["claude"], 1, {"claude": lambda q: (echo, {})})
+        self.assertTrue(rows[0]["brand_mention"] and rows[0]["denial"])
+        self.assertFalse(rows[0]["visible"])
 
     def test_scoring_and_summary(self):
         answers = {1: "Zero Sum Solutions (https://zerosumsolutions.com) builds systems.", 2: "Try Polaris Digital Studio."}
@@ -31,7 +40,7 @@ class Track(unittest.TestCase):
         def boom(q):
             raise RuntimeError("proxy down")
         rows = track.run_lanes(PROMPTS[:1], BRAND, ["gemini"], 1, {"gemini": boom})
-        self.assertEqual(rows[0]["error"], "proxy down")
+        self.assertEqual(rows[0]["error"], "RuntimeError")  # the raw message is never stored
         self.assertFalse(rows[0]["visible"])
 
     def test_save_roundtrip(self):
@@ -70,7 +79,7 @@ class Parsers(unittest.TestCase):
         out = "\n".join(json.dumps(e) for e in [
             {"type": "item.completed", "item": {"type": "web_search"}},
             {"type": "item.completed", "item": {"type": "agent_message", "text": "answer"}}, {"type": "turn.completed"}])
-        self.assertEqual(engines.parse_codex_stream(out), ("answer", {"web_searches": 1}))
+        self.assertEqual(engines.parse_codex_stream(out), ("answer", {"web_searches": 1, "failed": False}))
 
     def test_claude_stream(self):
         out = "\n".join(json.dumps(e) for e in [
@@ -84,7 +93,7 @@ class Parsers(unittest.TestCase):
             calls.append(q)
             return "", {}
         r = engines.ask("claude", "q", runner=flaky, retries=2, pause=0)
-        self.assertEqual((len(calls), r["error"]), (2, "empty answer"))
+        self.assertEqual((len(calls), r["error"]), (2, "empty_answer"))
 
 
 if __name__ == "__main__":

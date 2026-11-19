@@ -65,9 +65,6 @@ class Citation(unittest.TestCase):
         self.assertEqual(u, ["https://x.example/a"])
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 
 class ReviewFixes(unittest.TestCase):
     def test_password_userinfo_url(self):
@@ -94,3 +91,25 @@ class ReviewFixes(unittest.TestCase):
         self.assertEqual(google_ai_mode_answer("What is zerosumsolutions.com?"), ("", False))
         r = score_ui(*perplexity_answer("What is zerosumsolutions.com?"), [])
         self.assertFalse(r["citation"] or r["visible"])
+
+
+class Audit2(unittest.TestCase):
+    def test_weak_alias_is_not_the_brand(self):
+        r = score_answer("Zero sum thinking hurts teams.")
+        self.assertFalse(r["brand_mention"] or r["visible"])
+        self.assertTrue(r["weak_mention"])
+
+    def test_same_scorer_as_tool(self):
+        import _shared
+        from zs_aeo.citation import score_answer as shared
+        for t in ("I could not access https://zerosumsolutions.com/x.", "Zero Sum Solutions (zerosumsolutions.com/about) builds systems."):
+            self.assertEqual(score_answer(t), shared(t, _shared.BRAND))
+
+    def test_captcha_and_empty_fail_closed(self):
+        from ui_parse import score_ui
+        self.assertEqual(score_ui("Acme.", ["https://zerosumsolutions.com/"], captcha=True)["error"], "captcha")
+        self.assertFalse(score_ui("", ["https://zerosumsolutions.com/"])["citation"])
+
+
+if __name__ == "__main__":
+    unittest.main()

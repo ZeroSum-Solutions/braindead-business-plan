@@ -28,7 +28,7 @@ def main(argv=None):
     a = sub.add_parser("audit", help="site audit (0-100, five categories)")
     a.add_argument("--url", default=None, help="default: https://<brand domain>")
     a.add_argument("--max-pages", type=int, default=30)
-    a.add_argument("--allow-private", action="store_true", help="audit a local or private-network site (off by default: SSRF guard)")
+    a.add_argument("--allow-private", action="store_true", help="allow the --url origin (scheme, host, port) even when it is private, e.g. a local dev server; every other private target stays blocked")
     a.add_argument("--out", required=True)
     t = sub.add_parser("track", help="run prompts on engine lanes and score the answers")
     t.add_argument("--prompts", default=DEFAULT_PROMPTS)
@@ -47,14 +47,24 @@ def main(argv=None):
     brand = load_brand(args.brand)
 
     if args.cmd == "audit":
-        res = audit_site(args.url or f"https://{brand.domain}", max_pages=args.max_pages, fetch=Fetcher(allow_private=args.allow_private))
+        res = audit_site(args.url or f"https://{brand.domain}", max_pages=args.max_pages, fetch=Fetcher(allow_private_origin=(args.url or f"https://{brand.domain}") if args.allow_private else None))
         with open(args.out, "w") as f:
             json.dump(res, f, indent=1)
         print(f"{res['base']}: {res['score']}/100 ({res['grade']}); " + ", ".join(f"{k} {v['earned']}/{v['points']}" for k, v in res["categories"].items()))
         for fx in res["top_fixes"][:5]:
             print(f"  fix (-{fx['points_lost']}): {fx['fix']}")
+        if not res.get("pages_ok"):
+            print("error: no page returned 200; the score is not meaningful", file=sys.stderr)
+            return 2
     elif args.cmd == "track":
         prompts = _load(args.prompts)
+        if "chatgpt" in args.lanes:
+            try:
+                engines.ensure_codex()
+            except engines.LaneError:
+                print("chatgpt lane refused: the dedicated CODEX_HOME has no ChatGPT login (an API-key login would bill "
+                      f"api.openai.com). Run once: CODEX_HOME={engines.CODEX_HOME} codex login", file=sys.stderr)
+                return 3
         rows = track.run_lanes(prompts, brand, args.lanes, args.workers)
         track.save(args.out, rows, brand)
         for e, d in track.summarize(rows).items():

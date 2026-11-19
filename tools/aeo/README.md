@@ -6,7 +6,8 @@ gtm-engineer-skills ideas. Attribution: `NOTICE.md`.
 
 ```bash
 cd /Users/zero-suminc./projects/zs-agent-business/tools/aeo
-python3 -m zs_aeo audit --out runs/audit.json                       # 0-100 site audit, 5 categories
+python3 -m zs_aeo audit --out runs/audit.json                       # 0-100 site audit, 5 categories (exit 2 if no page returns 200)
+CODEX_HOME=~/.config/zs-aeo/codex-home codex login                  # once, ChatGPT login for the chatgpt lane
 zsvault run --env ZS_GEMINI_PROXY_KEY=zs_gemini_proxy_key -- \
   python3 -m zs_aeo track --lanes chatgpt claude gemini --out runs/track.json
 python3 -m zs_aeo import-ui --engine perplexity --raw raw-perplexity.json --out runs/perplexity.json
@@ -16,44 +17,89 @@ python3 -m unittest discover -s tests -t .                          # tests
 
 ## What it does
 
-- **audit** (`zs_aeo/audit.py`): AI crawler matrix (robots.txt plus a real fetch per bot user agent), structured data
-  (real HTML parser: any attribute order, JSON-LD arrays, `@graph`), answer readiness, llms.txt validity, sitemap
-  `lastmod`, RSS/Atom, date signals, markdown negotiation, titles, descriptions, alt text. Every check lists its points and a fix.
-- **track** (`zs_aeo/track.py`, `engines.py`): runs the prompt set on isolated lanes. Each lane runs from an empty temp dir with no
-  CLAUDE.md, AGENTS.md, memory, skills or MCP. Lanes: `chatgpt` (codex exec, live web search), `claude` (no retrieval),
-  `claude_web` (WebSearch, WebFetch), `gemini` (proxy :11458, no retrieval), `openrouter` (`:online`, metered, opt-in).
-  Never calls api.openai.com or api.anthropic.com. The lane table with retrieval capability is stored in every output file.
+- **audit** (`zs_aeo/audit.py`, `http.py`): AI crawler matrix (robots.txt per RFC 9309 plus a real fetch per bot user agent),
+  structured data (real HTML parser: any attribute order, JSON-LD arrays, `@graph`), answer readiness on content pages (privacy,
+  terms, accessibility and other legal pages are excluded), llms.txt validity, sitemap `lastmod`, RSS/Atom, date signals, markdown
+  negotiation, titles, descriptions, alt text. Every check lists its points and a fix. Pages that do not return 200 earn nothing.
+  The fetcher only reaches public addresses: every DNS answer must be global, the connection is pinned to the checked address,
+  redirects are followed by hand and checked at each hop, and proxy variables are ignored. `--allow-private` lets exactly the
+  `--url` origin through (a local dev server); every other private target stays blocked.
+- **track** (`zs_aeo/track.py`, `engines.py`): runs the prompt set on isolated lanes from an empty temp dir.
+  - `chatgpt`: `codex exec` with a dedicated `CODEX_HOME` (`~/.config/zs-aeo/codex-home`, mode 0700) that holds its own login and a
+    fixed config (`forced_login_method = "chatgpt"`, live web search, shell, apps, browser, plugins, memories and hooks off).
+    The lane refuses to run unless `codex login status` for that home reports a ChatGPT login. The operator's own Codex login is
+    never read, linked or copied.
+  - `claude` (no tools) and `claude_web` (WebSearch and WebFetch only): `claude -p --safe-mode --restricted`, no CLAUDE.md,
+    settings or MCP. `claude_web` uses permission mode `dontAsk` (never `bypassPermissions`), denies WebFetch to loopback and
+    metadata hosts, and on macOS runs under a `sandbox-exec` profile that blocks connections to loopback.
+  - `gemini` (proxy :11458, no retrieval) and `openrouter` (`:online`, metered, opt-in). Credential requests never follow
+    redirects and ignore proxy variables.
+  Never calls api.openai.com or api.anthropic.com. Errors are stored as short codes (`codex_exit_1`, `http_502`, `timeout`),
+  never raw output. The lane table is stored in every output file.
 - **import-ui** (`uiimport.py`, `ego/*.mjs`): Google AI Mode and Perplexity (free web UI) are captured in EGO Lite, then cut down to the
-  answer (no sidebar, related questions or sources block) and scored the same way. Source links are matched by exact hostname.
-  ChatGPT web UI (the aeo-radar path) needs a signed-in ChatGPT session; the capture script pattern is the same.
+  answer and scored the same way. A capture fails closed (error row, nothing scored) on a CAPTCHA, an empty answer, or a page that
+  shows a different question than the configured prompt. Source links are saved in `source_links` and matched by exact hostname.
+- **compare**: rescores both files with the current scorer, using saved `source_links`. UI rows without saved links are flagged
+  and the table prints a warning, because their citations cannot be rebuilt from the text.
 
 ## Citation logic (`zs_aeo/citation.py`)
 
-Only the answer is scored, never the prompt. `brand_mention` = brand or strong alias in the answer. `citation` = a real URL or bare
-host whose hostname is the domain or a subdomain (so `zerosumsolutions.com.attacker.example`, `notzerosumsolutions.com`, and
-`zerosumsolutions.com@evil.example` fail). Emails are stripped. `denial` flags "could not access", "inaccessible", "no information".
-`visible` = a sentence that names the brand or domain without a denial, or an exact-host source link.
-`weak_aliases` ("Zero Sum") are reported as `weak_mention` and never counted.
+Only the answer is scored, never the prompt.
+- `brand_mention`: the brand, a strong alias or the domain in the answer prose. Foreign URLs, lookalike hosts and emails are removed
+  first, so `foo-zerosumsolutions.com`, `zerosumsolutions.ca` and `[zerosumsolutions.com](https://attacker.example/)` do not count.
+  `weak_aliases` ("Zero Sum") are reported as `weak_mention` and never counted.
+- `citation`: a URL or bare host on the domain or a subdomain, in a sentence that does not deny, or a UI source link on the domain.
+  After a denial, a bare root link (no path) is a prompt echo and does not count.
+- `denial`: a sentence denies knowing, finding, reaching or verifying the brand (it names us, or says "that company" when the prompt
+  is branded). `general_disclaimer` records any denial wording at all ("I can't browse"); it is reported, not counted as a denial.
+- `visible`: a citation, or a sentence that names the brand affirmatively. An answer that denies knowing the brand has no affirmative
+  mention; echoes ("the name you supplied") and, in answers with a disclaimer, instructions and hedges ("if you share", "may be") do not count.
 
 ## Limits
 
-Heuristic denial detection (English phrases). Proxy lanes are CLI agents, not the consumer apps. Perplexity and Google AI Mode
+Heuristic denial detection (English phrases). Lanes are CLI agents, not the consumer apps. Perplexity and Google AI Mode
 capture depends on page layout. ChatGPT web UI capture is blocked until the account has a TOTP seed in ZS Vault.
 
-## End-to-end run, 2026-11-19 (zerosumsolutions.com)
+## End-to-end run, 2026-11-19 (zerosumsolutions.com, rescored after audit 2)
 
 Files: `runs/audit-2026-11-19.json`, `runs/track-2026-11-19.json`, `runs/track-perplexity-2026-11-19.json`,
-`runs/track-google-ai-mode-2026-11-19.json`.
+`runs/track-google-ai-mode-2026-11-19.json`. The track answers are the original ones; only the scoring changed.
 
-- Audit score 49/100 (crawler_access, structured_data, answer_readiness, discovery_freshness, entity_meta, 20 points each).
-- Category prompts (16): visible 0/16 on ChatGPT, Claude and Gemini (isolated), 0/16 on Perplexity free UI, 5/16 on Google AI Mode.
-- Branded prompts (4): the brand name appears in every lane, but 4/4 ChatGPT answers say they cannot verify or find the company
-  (`denial` true), and the first and third name the wrong entity (Zero-sum Inc.). Read `denial` next to `visible`.
-- Citation (real link or domain host in the answer): ChatGPT 1/20, Claude 1/20, Gemini 4/20 (isolated).
+- Audit score 47/100: crawler_access 20/20, entity_meta 12.3/20, structured_data 8/20, answer_readiness 4.8/20, discovery_freshness 2/20.
+  13 pages return 200; 10 are content pages (privacy, terms and accessibility excluded). No content page has a 40-60 word answer
+  under a heading; 1 has a question heading. Person is present (nested founder on every page); FAQPage, BreadcrumbList, WebPage,
+  logo and `sameAs` are missing. All 74 images have empty `alt`.
+- Category prompts (16): visible 0/16 on ChatGPT, Claude, Gemini and Perplexity; 5/16 on Google AI Mode (ids 9, 13, 15, 17, 18).
+- Branded prompts (4), visible: ChatGPT 1/4, Claude 0/4, Gemini 2/4, Perplexity 3/4, Google AI Mode 4/4. All 4 ChatGPT and all 4
+  Claude branded answers deny knowing the company; ChatGPT names a different entity (Zero Sum Inc) for prompts 1 and 3.
+- Citations (all 20): ChatGPT 1, Claude 0, Gemini 2, Perplexity 1, Google AI Mode 9. Denials: ChatGPT 4, Claude 4, Gemini 2,
+  Perplexity 1, Google AI Mode 0.
 
-Compared with the old baseline (`research/07-aeo-baseline/raw-llm-2026-11-19.json`, rescored with the strict logic):
-Gemini category visibility 1/16 to 0/16, Gemini citations 3/20 to 4/20, ChatGPT citations 3/20 to 1/20 (the old count included
-substring hits), Claude unchanged (the old Claude proxy run read workspace context; the new lane is isolated). No lane names us
-for a category prompt except Google AI Mode (5/16).
-Audit categories: crawler_access 20/20, entity_meta 12.3/20, structured_data 8/20, answer_readiness 6.5/20, discovery_freshness 2/20.
-Top fixes: question-style headings, 40-60 word direct answers, /llms.txt, FAQPage markup, page dates, alt text, sitemap lastmod, an RSS feed.
+Against the first, non-isolated run (`research/07-aeo-baseline/raw-llm-2026-11-19.json`, rescored with the same logic): ChatGPT
+unchanged (citations 1/20, branded visible 1/4), Claude unchanged (0/20, 0/4), Gemini category visibility 1/16 to 0/16, citations
+3/20 to 2/20, branded visible 3/4 to 2/4. The first run's workspace leak was in the ChatGPT (Codex) lane, prompt 1, not Claude.
+Top fixes: 40-60 word direct answers, question-style headings, /llms.txt, FAQPage markup, page dates, alt text, sitemap lastmod, an RSS feed.
+
+## Corrections (audit 2), 2026-11-19
+
+GPT-6.1 Sol and Gemini 4 Carbon audited PR #5 and PR #6. Every finding was reproduced; none was dropped. Fixed: SSRF (DNS rebinding,
+CGNAT and IPv4-mapped addresses, bad ports, unchecked redirects), the Codex lane (own `CODEX_HOME`, ChatGPT login required,
+features off), Claude web lane permissions, bearer tokens on redirects, raw diagnostics in error fields, UI imports of CAPTCHA, empty
+and mismatched captures, citations lost by `compare`, denial and echo scoring, lookalike hosts, robots.txt (5xx, `$`, longest match),
+sitemap parsing (namespaces, CDATA, bad ports, `lastmod`, www), page credit for 404s and legal pages, the HTML parser (svg titles,
+header h1, unclosed p, template images, empty keys), and llms.txt byte counts and relative links. Regression tests:
+`tests/test_audit2_fixes.py`.
+
+| Number | Old | New | Why |
+|---|---|---|---|
+| Audit score | 49/100 | 47/100 | Answer blocks came only from /privacy, /terms and /accessibility; legal pages no longer count |
+| answer_readiness | 6.5/20 | 4.8/20 | Same reason |
+| Category visible, all engines | 0/16, Google AI Mode 5/16 | unchanged | |
+| Branded visible ChatGPT / Claude / Gemini / Perplexity / Google | 4 / 3 / 4 / 4 / 4 of 4 | 1 / 0 / 2 / 3 / 4 of 4 | Name echoes after a denial no longer count |
+| Citations ChatGPT / Claude / Gemini | 1 / 1 / 4 of 20 | 1 / 0 / 2 of 20 | Root-domain echoes inside denials no longer count |
+| Citations Perplexity / Google AI Mode | 2 / 9 of 20 | 1 / 9 of 20 | Perplexity #2 cited the domain inside a denial; Google links now saved and rescored |
+| Denials Claude / Perplexity | 11 / 2 of 20 | 4 / 1 of 20 | Disclaimers about other firms ("I can't verify a ranked list") are `general_disclaimer`, not denials of us |
+
+Claims in the first README that were wrong: "4/4 ChatGPT answers say they cannot verify" was right, but the brand did not "appear
+in every lane" as a visible mention; "ChatGPT citations 3/20 to 1/20" was wrong (the first run also scores 1/20); "Gemini citations
+3/20 to 4/20" is now 3/20 to 2/20; the leak was the ChatGPT lane, not Claude.

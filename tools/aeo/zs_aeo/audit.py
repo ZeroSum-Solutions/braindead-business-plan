@@ -8,7 +8,7 @@ Real fetch per crawler user agent is added on top of robots.txt: a robots allow 
 """
 import html
 import re
-import urllib.robotparser
+import xml.etree.ElementTree as ET
 from urllib.parse import urljoin, urlsplit
 
 from .htmlparse import analyze_page
@@ -42,40 +42,100 @@ def _check(cat, cid, label, points, earned, detail, fix=None):
             "passed": earned >= points - 1e-9, "detail": detail, "fix": fix}
 
 
-def _locs(xml: str):
-    return [html.unescape(x).strip() for x in re.findall(r"<loc>\s*(.*?)\s*</loc>", xml, re.S)]
+LEGAL = re.compile(r"/(?:privacy|terms|accessibility|legal|cookies?|cookie-policy|imprint|disclaimer)(?:[-/.]|$)", re.I)
+W3C_DATE = re.compile(r"^\d{4}(?:-\d{2}(?:-\d{2}(?:T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:\d{2}))?)?)?$")
 
 
-def sitemap_urls(fetch: Fetcher, base: str, limit: int = 40):
-    """Return (urls, has_lastmod, sitemap_status). Follows one level of sitemap index; same host only, checked before each fetch."""
-    host = urlsplit(base).hostname
+def _local(tag):
+    return tag.rsplit("}", 1)[-1].split(":")[-1].lower()
 
-    def same_host(u):
+
+def parse_sitemap(xml: str):
+    """Return (kind, [(loc, lastmod)]) for a urlset or sitemapindex, namespace-agnostic.
+    DOCTYPE/ENTITY declarations are refused (no entity expansion). Falls back to a regex on broken XML."""
+    head = xml[:5000].lower()
+    if "<!doctype" in head or "<!entity" in head:
+        return "refused", []
+    try:
+        root = ET.fromstring(xml.encode("utf-8"))
+    except ET.ParseError:
+        kind = "sitemapindex" if re.search(r"<(?:\w+:)?sitemapindex[\s>]", xml) else "urlset"
+        body = re.sub(r"<!\[CDATA\[(.*?)\]\]>", r"\1", xml, flags=re.S)
+        out = []
+        for blk in re.findall(r"<(?:\w+:)?(?:url|sitemap)[\s>](.*?)</(?:\w+:)?(?:url|sitemap)>", body, re.S):
+            loc = re.search(r"<(?:\w+:)?loc>\s*(.*?)\s*</(?:\w+:)?loc>", blk, re.S)
+            lm = re.search(r"<(?:\w+:)?lastmod>\s*(.*?)\s*</(?:\w+:)?lastmod>", blk, re.S)
+            if loc:
+                out.append((html.unescape(loc.group(1)).strip(), lm.group(1).strip() if lm else ""))
+        return kind, out
+    kind = _local(root.tag)
+    out = []
+    for entry in root:
+        if _local(entry.tag) not in ("url", "sitemap"):
+            continue
+        loc = lastmod = ""
+        for child in entry:
+            name = _local(child.tag)
+            if name == "loc":
+                loc = (child.text or "").strip()
+            elif name == "lastmod":
+                lastmod = (child.text or "").strip()
+        if loc:
+            out.append((loc, lastmod))
+    return kind, out
+
+
+def _site_key(u):
+    """(scheme, host without www., port) or None for a malformed or non-http URL."""
+    try:
         p = urlsplit(u)
-        return p.scheme in ("http", "https") and p.hostname == host
+        port = p.port
+    except ValueError:
+        return None
+    if p.scheme not in ("http", "https") or not p.hostname:
+        return None
+    host = p.hostname.lower().rstrip(".")
+    host = host[4:] if host.startswith("www.") else host
+    return p.scheme, host, port or (443 if p.scheme == "https" else 80)
+
+
+def sitemap_urls(fetch: Fetcher, base: str, limit: int = 40, report: dict = None):
+    """Return (urls, has_lastmod, sitemap_status). Follows one level of sitemap index. Only URLs on the
+    same scheme, host (www. equivalent) and port are kept, checked before each fetch. Malformed locations
+    are skipped and listed in report["skipped"]. lastmod counts only valid W3C dates on page entries."""
+    report = report if report is not None else {}
+    report.setdefault("skipped", [])
+    key = _site_key(base)
+
+    def keep(u):
+        k = _site_key(u)
+        if k is None:
+            report["skipped"].append(u[:200])
+        return k is not None and k == key
 
     r = fetch.get(urljoin(base, "/sitemap.xml"))
     if r.status != 200 or "<" not in r.body[:200]:
         return [], False, r.status
-    locs = _locs(r.body)
-    lastmod = "<lastmod>" in r.body
-    if "<sitemapindex" in r.body:
-        urls = []
-        for sm in [u for u in locs if same_host(u)][:5]:
+    kind, entries = parse_sitemap(r.body)
+    if kind == "sitemapindex":
+        pages = []
+        for sm, _ in [e for e in entries if keep(e[0])][:5]:
             sub = fetch.get(sm)
-            urls += _locs(sub.body)
-            lastmod = lastmod or "<lastmod>" in sub.body
-        locs = urls
-    locs = [u for u in locs if same_host(u)]
-    return locs[:limit], lastmod, r.status
+            if sub.status == 200:
+                pages += parse_sitemap(sub.body)[1]
+        entries = pages
+    entries = [e for e in entries if keep(e[0])][:limit]
+    lastmod = bool(entries) and any(W3C_DATE.match(lm) for _, lm in entries)
+    return [u for u, _ in entries], lastmod, r.status
 
 
 def llms_txt(fetch: Fetcher, base: str):
     r = fetch.get(urljoin(base, "/llms.txt"))
     body = r.body.strip()
     real = r.status == 200 and not body[:15].lower().startswith(("<!doctype", "<html"))
+    links = len(re.findall(r"\]\((?:https?://|/)[^)\s]*\)", body)) if real else 0
     return {"status": r.status, "found": real, "has_h1": bool(re.search(r"^# \S", body, re.M)) if real else False,
-            "links": len(re.findall(r"\]\(https?://", body)) if real else 0, "bytes": len(body)}
+            "links": links, "bytes": len(body.encode("utf-8"))}
 
 
 def rss_found(fetch: Fetcher, base: str, home_html: str):
@@ -94,16 +154,70 @@ def markdown_negotiation(fetch: Fetcher, base: str):
     r = fetch.get(base, accept="text/markdown")
     ctype = r.headers.get("content-type", "")
     twin = fetch.get(urljoin(base, "/index.md"))
-    return ("markdown" in ctype) or (twin.status == 200 and not twin.body.lstrip()[:15].lower().startswith(("<!doctype", "<html")))
+    return (r.status == 200 and "markdown" in ctype) or (
+        twin.status == 200 and twin.body.strip() != "" and not twin.body.lstrip()[:15].lower().startswith(("<!doctype", "<html")))
+
+
+def parse_robots(text: str):
+    """RFC 9309 groups: {agent (lowercase): [(allow, pattern)]}. Consecutive user-agent lines share a
+    group; groups that name the same agent are merged."""
+    groups, agents, rules, last_ua = {}, [], None, False
+    for raw in text.splitlines():
+        line = raw.split("#", 1)[0].strip()
+        if ":" not in line:
+            continue
+        k, v = (x.strip() for x in line.split(":", 1))
+        k = k.lower()
+        if k == "user-agent":
+            if not last_ua:
+                agents, rules = [], []
+            agents.append(v.lower())
+            groups.setdefault(v.lower(), [])
+            last_ua = True
+        else:
+            last_ua = False
+            if k in ("allow", "disallow") and rules is not None and v:
+                for ag in agents:
+                    groups[ag].append((k == "allow", v))
+    return groups
+
+
+def _rule_match(pattern: str, path: str) -> bool:
+    if not pattern:
+        return False
+    rx = "".join(".*" if c == "*" else re.escape(c) for c in pattern.rstrip("$"))
+    return re.match(rx + ("$" if pattern.endswith("$") else ""), path) is not None
+
+
+def robots_allows(groups: dict, agent: str, path: str = "/") -> bool:
+    """Longest matching rule wins; Allow wins a tie (RFC 9309 2.2.2). Agent match is a case-insensitive product token."""
+    a = agent.lower()
+    rules = None
+    for name, rs in groups.items():
+        if name != "*" and name == a:
+            rules = rs
+            break
+    if rules is None:
+        rules = groups.get("*", [])
+    best = None  # (length, allow)
+    for allow, pat in rules:
+        if _rule_match(pat, path):
+            cand = (len(pat), allow)
+            if best is None or cand[0] > best[0] or (cand[0] == best[0] and allow):
+                best = cand
+    return True if best is None else best[1]
 
 
 def bot_matrix(fetch: Fetcher, base: str):
+    """robots.txt per RFC 9309: 4xx = no restrictions; 5xx or unreachable = everything disallowed."""
     robots = fetch.get(urljoin(base, "/robots.txt"))
-    rp = urllib.robotparser.RobotFileParser()
-    rp.parse(robots.body.splitlines())
+    groups = parse_robots(robots.body) if robots.status == 200 else {}
     matrix = {}
     for name, ua in BOTS.items():
-        allowed = rp.can_fetch(name, base + "/") if robots.status == 200 else True
+        if robots.status == 200:
+            allowed = robots_allows(groups, name, "/")
+        else:
+            allowed = 400 <= robots.status < 500
         status = fetch.get(base + "/", ua=ua).status
         matrix[name] = {"robots_allows": allowed, "http_status": status, "ok": allowed and status == 200}
     return robots, matrix
@@ -113,7 +227,8 @@ def audit_site(base: str, fetch: Fetcher = None, max_pages: int = 30) -> dict:
     fetch = fetch or Fetcher()
     base = base.rstrip("/")
     robots, matrix = bot_matrix(fetch, base)
-    urls, lastmod, sm_status = sitemap_urls(fetch, base, max_pages)
+    sm_report = {}
+    urls, lastmod, sm_status = sitemap_urls(fetch, base, max_pages, sm_report)
     pages = {}
     home_html = ""
     for u in urls or [base + "/"]:
@@ -126,8 +241,11 @@ def audit_site(base: str, fetch: Fetcher = None, max_pages: int = 30) -> dict:
     llms = llms_txt(fetch, base)
     rss = rss_found(fetch, base, home_html)
     md = markdown_negotiation(fetch, base)
-    ok_pages = [p for p in pages.values() if p["status"] == 200] or [{}]
-    n = len(ok_pages)
+    ok_pages = [p for p in pages.values() if p["status"] == 200]
+    n = len(ok_pages) or 1  # no 200 page: every page check earns 0 (shares divide 0 by 1)
+    # Answer readiness is judged on content pages; privacy, terms and similar legal pages do not count.
+    content = [p for u, p in pages.items() if p["status"] == 200 and not LEGAL.search(urlsplit(u).path or "/")]
+    nc = len(content) or 1
 
     def share(key):
         return sum(1 for p in ok_pages if p.get(key)) / n
@@ -148,22 +266,24 @@ def audit_site(base: str, fetch: Fetcher = None, max_pages: int = 30) -> dict:
                          (2 if robots.status == 200 else 0) + (2 if re.search(r"(?im)^sitemap:", robots.body) else 0),
                          f"robots.txt status {robots.status}", "Add robots.txt with a Sitemap line."))
     # B. Structured data (20)
-    org = bool(top & {"Organization", "ProfessionalService", "LocalBusiness", "Corporation"}) or bool(types & {"Organization", "ProfessionalService", "LocalBusiness"})
+    # Page-level types must be top-level entities (a nested publisher is not the page's Organization).
+    # A Person may sit nested (founder, author).
+    org = bool(top & {"Organization", "ProfessionalService", "LocalBusiness", "Corporation"})
     for cid, label, pts, ok, fix in [
-        ("org", "Organization-type entity", 5, org, "Add Organization/ProfessionalService JSON-LD."),
-        ("person", "Person entity (founder or author)", 3, "Person" in types, "Add a Person entity for the founder."),
-        ("faq", "FAQPage markup", 4, "FAQPage" in types, "Mark up existing Q&A with FAQPage."),
-        ("breadcrumb", "BreadcrumbList", 2, "BreadcrumbList" in types, "Add BreadcrumbList to inner pages."),
-        ("webpage", "WebPage/Article markup", 2, bool(types & {"WebPage", "Article", "BlogPosting", "AboutPage", "ContactPage"}), "Add a WebPage type per page."),
+        ("org", "Organization-type entity (top level)", 5, org, "Add Organization/ProfessionalService JSON-LD."),
+        ("person", "Person entity (founder or author, may be nested)", 3, "Person" in types, "Add a Person entity for the founder."),
+        ("faq", "FAQPage markup (top level)", 4, "FAQPage" in top, "Mark up existing Q&A with FAQPage."),
+        ("breadcrumb", "BreadcrumbList (top level)", 2, "BreadcrumbList" in top, "Add BreadcrumbList to inner pages."),
+        ("webpage", "WebPage/Article markup (top level)", 2, bool(top & {"WebPage", "Article", "BlogPosting", "AboutPage", "ContactPage"}), "Add a WebPage type per page."),
         ("logo", "logo property", 2, any_("has_logo"), "Add a logo to the Organization."),
         ("sameas", "sameAs profile links", 2, any_("has_sameas"), "Link verified profiles with sameAs."),
     ]:
         checks.append(_check("structured_data", cid, label, pts, pts if ok else 0, "found" if ok else "missing", None if ok else fix))
     # C. Answer readiness (20)
-    qh = sum(1 for p in ok_pages if p.get("question_headings")) / n
-    ab = sum(1 for p in ok_pages if p.get("answer_blocks_40_60w")) / n
-    checks.append(_check("answer_readiness", "question_headings", "Pages with a question-style heading", 8, 8 * qh, f"{round(qh * 100)}% of pages", "Phrase section headings as the questions buyers ask."))
-    checks.append(_check("answer_readiness", "answer_blocks", "Pages with a 40-60 word answer under a heading", 8, 8 * ab, f"{round(ab * 100)}% of pages", "Open each section with a 40-60 word direct answer."))
+    qh = sum(1 for p in content if p.get("question_headings")) / nc
+    ab = sum(1 for p in content if p.get("answer_blocks_40_60w")) / nc
+    checks.append(_check("answer_readiness", "question_headings", "Content pages with a question-style heading", 8, 8 * qh, f"{round(qh * 100)}% of {len(content)} content pages", "Phrase section headings as the questions buyers ask."))
+    checks.append(_check("answer_readiness", "answer_blocks", "Content pages with a 40-60 word answer under a heading", 8, 8 * ab, f"{round(ab * 100)}% of {len(content)} content pages (legal pages excluded)", "Open each section with a 40-60 word direct answer."))
     checks.append(_check("answer_readiness", "faq_content", "FAQ content on the site", 4, 4 if any_("has_details_faq") or any_("has_faqpage") else 0, "found" if any_("has_details_faq") or any_("has_faqpage") else "missing", "Add FAQ sections."))
     # D. Discovery and freshness (20)
     llms_ok = llms["found"] and llms["has_h1"] and llms["links"] > 0 and llms["bytes"] > 100
@@ -179,7 +299,7 @@ def audit_site(base: str, fetch: Fetcher = None, max_pages: int = 30) -> dict:
     desc_ok = sum(1 for p in ok_pages if 70 <= p.get("description_len", 0) <= 160) / n
     imgs = sum(p.get("images", 0) for p in ok_pages)
     noalt = sum(p.get("images_without_alt", 0) for p in ok_pages)
-    alt_share = 1 - (noalt / imgs) if imgs else 1
+    alt_share = (1 - (noalt / imgs) if imgs else 1) if ok_pages else 0
     h1_ok = sum(1 for p in ok_pages if p.get("h1_count") == 1) / n
     checks.append(_check("entity_meta", "title", "Title length 20-65", 4, 4 * title_ok, f"{round(title_ok * 100)}% of pages", "Rewrite titles to 20-65 characters."))
     checks.append(_check("entity_meta", "description", "Meta description 70-160", 4, 4 * desc_ok, f"{round(desc_ok * 100)}% of pages", "Rewrite meta descriptions to 70-160 characters."))
@@ -199,6 +319,7 @@ def audit_site(base: str, fetch: Fetcher = None, max_pages: int = 30) -> dict:
         "base": base, "score": score, "grade": grade(score),
         "categories": {k: {"points": v["points"], "earned": round(v["earned"], 1)} for k, v in cats.items()},
         "checks": checks, "bots": matrix, "llms_txt": llms, "rss": rss, "markdown": md,
-        "sitemap": {"urls": len(urls), "lastmod": lastmod}, "pages": pages,
+        "sitemap": {"urls": len(urls), "lastmod": lastmod, "skipped_locations": sm_report.get("skipped", [])}, "pages": pages,
+        "pages_ok": len(ok_pages), "content_pages": len(content),
         "top_fixes": [{"fix": c["fix"], "points_lost": round(c["points"] - c["earned"], 1), "check": c["id"]} for c in fixes[:8]],
     }
