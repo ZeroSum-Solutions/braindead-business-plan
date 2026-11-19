@@ -1,0 +1,7 @@
+assets/raw/
+assets/generated/
+assets/renders/
+assets/audio/
+*.mp4
+*.mov
+!07-outputs/**/*.mp4
