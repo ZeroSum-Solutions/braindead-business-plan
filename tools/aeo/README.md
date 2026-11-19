@@ -54,5 +54,5 @@ Files: `runs/audit-2026-11-19.json`, `runs/track-2026-11-19.json`, `runs/track-p
 Compared with the old baseline (`research/07-aeo-baseline/raw-llm-2026-11-19.json`, rescored with the strict logic):
 Gemini category visibility 1/16 to 0/16 (the old run was contaminated by workspace context on the Claude proxy and by prompt
 echo; the isolated Gemini lane has no retrieval and fell back to generic answers), ChatGPT citation 3/20 to 1/20, Claude
-unchanged. No lane cites us for a category prompt. The audit result (49/100) matches the cause: no llms.txt entity depth,
-thin structured data, and no sitemap lastmod.
+unchanged. No lane cites us for a category prompt. Audit categories: crawler_access 20/20, entity_meta 12.3/20, structured_data 8/20, answer_readiness 6.5/20, discovery_freshness 2/20.
+Top fixes: question-style headings, 40-60 word direct answers, /llms.txt, FAQPage markup, page dates, alt text, sitemap lastmod, an RSS feed.
