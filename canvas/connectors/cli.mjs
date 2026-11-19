@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { beginAuth } from "./mcp-client.mjs";
-const URLS = { savee: ["https://mcp.savee.com/mcp", "profile:read saves:read boards:read search:read saves:write boards:write"], rebrand: ["https://mcp.rebrand.gallery/mcp", undefined] };
+const URLS = { savee: ["https://mcp.savee.com/mcp", "profile:read saves:read boards:read" /* read-only: the connector never writes */], rebrand: ["https://mcp.rebrand.gallery/mcp", undefined] };
 const [cmd, ...rest] = process.argv.slice(2);
 if (cmd === "auth") {
   const [u, scope] = URLS[rest[0]] ?? [];

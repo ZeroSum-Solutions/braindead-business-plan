@@ -41,3 +41,41 @@ test("toCase drops write-ups and tracking, keeps links", () => {
   assert.equal(c.url, "https://www.rebrand.gallery/bento/a");
   assert.equal("excerpt" in c, false);
 });
+
+import { stat, readdir, writeFile as wf, mkdir, chmod } from "node:fs/promises";
+
+test("expired entry plus a failing load: the file is gone", async () => {
+  const dir = process.env.ZS_CANVAS_CACHE_DIR;
+  const t0 = 10_000_000;
+  await cached("stale", 1000, async () => ({ v: 1 }), t0);
+  const before = (await readdir(dir)).length;
+  await assert.rejects(cached("stale", 1000, async () => { throw new Error("offline"); }, t0 + MAX_TTL_MS + 1), /offline/);
+  assert.equal((await readdir(dir)).length, before - 1);
+});
+
+test("reads purge other expired entries too", async () => {
+  const dir = process.env.ZS_CANVAS_CACHE_DIR;
+  const t0 = 20_000_000;
+  await cached("a", 1000, async () => ({ v: 1 }), t0);
+  await cached("b", 1000, async () => ({ v: 2 }), t0 + MAX_TTL_MS + 5); // purges "a" before it loads
+  const names = await readdir(dir);
+  assert.equal(names.length, 1);
+});
+
+test("cache dir is 0700 and files are 0600; looser existing modes are repaired", async () => {
+  const dir = process.env.ZS_CANVAS_CACHE_DIR;
+  const t0 = 30_000_000;
+  await cached("perm", 1000, async () => ({ v: 1 }), t0);
+  await chmod(dir, 0o755);
+  for (const n of await readdir(dir)) await chmod(join(dir, n), 0o644);
+  await cached("perm", 1000, async () => ({ v: 1 }), t0 + 1); // a read repairs
+  assert.equal((await stat(dir)).mode & 0o777, 0o700);
+  for (const n of await readdir(dir)) assert.equal((await stat(join(dir, n))).mode & 0o777, 0o600);
+});
+
+test("hit results are marked cached, misses live", async () => {
+  const t0 = 40_000_000;
+  const m = await cached("mark", 1000, async () => ({ v: 1 }), t0);
+  const h = await cached("mark", 1000, async () => ({ v: 1 }), t0 + 1);
+  assert.deepEqual([m.live, m.cache, h.live, h.cache], [true, "miss", false, "hit"]);
+});

@@ -1,5 +1,6 @@
-// Rebrand Gallery links-only live search (ZAB-11). Each call hits Rebrand live; the cache keeps only
-// name, slug, links and taxonomy tags for at most 24 h. No write-ups, no stills saved, no reference packs.
+// Rebrand Gallery links-only search (ZAB-11). A cache miss searches Rebrand live; a hit reuses the last live
+// result for up to 1 h (hard cap 24 h). Results say which: `live: true` (miss) or `cache: "hit"`, `fetchedAt`.
+// Only name, slug, links and taxonomy tags are kept. No write-ups, no stills saved, no reference packs.
 import { callTool } from "./mcp-client.mjs";
 import { cached } from "./cache.mjs";
 

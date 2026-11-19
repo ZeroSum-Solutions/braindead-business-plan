@@ -6,7 +6,7 @@ this page, this page wins until the team changes it. Change it only through a lo
 
 Page view: `docs/brief.html` (regenerate it when this file changes).
 
-Last changed: 2026-11-17 (grill round 3, corrected after the recording audit). Status: **grill done; open items (⚠) go to the Mon Nov 23 review.**
+Last changed: 2026-11-19 (Savee reference board recorded; grill round 3, corrected after the recording audit). Status: **grill done; open items (⚠) go to the Mon Nov 23 review.**
 
 ## 1. Why we exist
 Small businesses can run on agents: they get found, booked and followed up without hiring.
