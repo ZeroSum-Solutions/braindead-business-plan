@@ -1,15 +1,15 @@
 {
-  "actor": "engine verify (verify-20261120T070014Z-f16d)",
+  "actor": "engine verify (verify-20261120T172541Z-e152)",
   "artefacts": [],
-  "blocker": "CODE gate: confirmation review of the final bytes: no Sol transcript on file inside the repo",
+  "blocker": "OCR locates one complete title across the whole PNG before checking the title region, retains at least half the distinct title words at confidence 30 or more, and every title box regardless of confidence or height sits inside the centre 1080x1350 zone (y 285 to 1635): ['cover-02.png OCR (exit 0) cannot locate the complete 8-word title; 0 confident words']",
   "check_file": "08-audit/checks/F2.py",
-  "checked_at": "2026-11-20T08:16:15Z",
+  "checked_at": "2026-11-20T18:10:46Z",
   "code_gate": {
-    "check_sha256": "534ad32b6e32b161789b8287d3f3c32d76f58abdf351d21e47dea21240de575d",
+    "check_sha256": "f03e5394667c130ec10f4cdb85cdeb378512755731989408243f19f110fada23",
     "core_ok": false,
-    "core_reason": "the verifier core changed since its Sol review: ['01-plan/RUBRIC.md', '03-pipelines/verify/astra.py', '03-pipelines/verify/capmeasure.py', '03-pipelines/verify/checklib.py', '03-pipelines/verify/cli.py', '03-pipelines/verify/codegate.py']",
+    "core_reason": "the verifier core changed since its Sol review: ['01-plan/RUBRIC.md', '03-pipelines/verify/__init__.py', '03-pipelines/verify/astra.py', '03-pipelines/verify/capmeasure.py', '03-pipelines/verify/checklib.py', '03-pipelines/verify/cli.py']",
     "ok": false,
-    "reason": "confirmation review of the final bytes: no Sol transcript on file inside the repo"
+    "reason": "the stored prompt is not the canonical CODE review request for every covered file"
   },
   "command": "bin/engine verify F2",
   "commands": [
@@ -27,7 +27,7 @@
       "output_sha256": "e1294b87f06302c31f57f86f8dd3f0b17dbe73979b05804a14e4a2d31389ce2e",
       "output_tail": " 0,\n                \"descriptions\": 0,\n                \"metadata\": 0,\n                \"dependent\": 0,\n                \"still_image\": 0,\n                \"multilayer\": 0\n            }\n        }\n    ],\n    \"format\": {\n        \"filename\": \"/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/stills/cover-01.png\",\n        \"nb_streams\": 1,\n        \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"png_pipe\",\n        \"format_long_name\": \"piped png sequence\",\n        \"size\": \"145039\",\n        \"probe_score\": 99\n    }\n}\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.0,
       "timed_out": false,
       "truncated": false
     },
@@ -45,7 +45,7 @@
       "output_sha256": "eefef5d6750ae475a328c098dd3a517b913f6f6b80a90b16f1c2f5dce7ad6daa",
       "output_tail": " 0,\n                \"descriptions\": 0,\n                \"metadata\": 0,\n                \"dependent\": 0,\n                \"still_image\": 0,\n                \"multilayer\": 0\n            }\n        }\n    ],\n    \"format\": {\n        \"filename\": \"/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/stills/cover-02.png\",\n        \"nb_streams\": 1,\n        \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"png_pipe\",\n        \"format_long_name\": \"piped png sequence\",\n        \"size\": \"149222\",\n        \"probe_score\": 99\n    }\n}\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.0,
       "timed_out": false,
       "truncated": false
     },
@@ -63,7 +63,7 @@
       "output_sha256": "651a59069f012dbce4f97066d302c72f83dd397ab20b026d18bcdf8f26f6aaf8",
       "output_tail": " 0,\n                \"descriptions\": 0,\n                \"metadata\": 0,\n                \"dependent\": 0,\n                \"still_image\": 0,\n                \"multilayer\": 0\n            }\n        }\n    ],\n    \"format\": {\n        \"filename\": \"/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/stills/cover-03.png\",\n        \"nb_streams\": 1,\n        \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"png_pipe\",\n        \"format_long_name\": \"piped png sequence\",\n        \"size\": \"172206\",\n        \"probe_score\": 99\n    }\n}\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.0,
       "timed_out": false,
       "truncated": false
     },
@@ -79,7 +79,7 @@
       "output_sha256": "e0857b22af0794b599ff28a58fb568a417c26a8c23a01cb8e880e59ff5cc03c3",
       "output_tail": "\n4\t1\t2\t1\t1\t0\t98\t522\t430\t361\t-1\t\n5\t1\t2\t1\t1\t1\t98\t522\t430\t361\t96.423859\t45\n2\t1\t3\t0\t0\t0\t89\t999\t777\t221\t-1\t\n3\t1\t3\t1\t0\t0\t89\t999\t777\t221\t-1\t\n4\t1\t3\t1\t1\t0\t89\t999\t777\t221\t-1\t\n5\t1\t3\t1\t1\t1\t89\t999\t777\t221\t96.412216\tproblems\n2\t1\t4\t0\t0\t0\t95\t1236\t498\t164\t-1\t\n3\t1\t4\t1\t0\t0\t95\t1236\t498\t164\t-1\t\n4\t1\t4\t1\t1\t0\t95\t1236\t498\t164\t-1\t\n5\t1\t4\t1\t1\t1\t95\t1236\t498\t164\t90.710915\tfound\n2\t1\t5\t0\t0\t0\t93\t1549\t449\t38\t-1\t\n3\t1\t5\t1\t0\t0\t93\t1549\t449\t38\t-1\t\n4\t1\t5\t1\t1\t0\t93\t1549\t449\t38\t-1\t\n5\t1\t5\t1\t1\t1\t93\t1549\t65\t37\t96.563591\tZS\n5\t1\t5\t1\t1\t2\t209\t1549\t179\t37\t96.563591\tBUILD\n5\t1\t5\t1\t1\t3\t441\t1549\t101\t38\t96.618721\tLOG\n\nEstimating resolution as 1361\n",
       "rc": 0,
-      "secs": 0.6,
+      "secs": 0.3,
       "timed_out": false,
       "truncated": false
     },
@@ -95,7 +95,7 @@
       "output_sha256": "4ba2b9f2f2c58248509fc52498b1add0c6d1a9a8fd46103f3d67e1fb6b0356a7",
       "output_tail": "98\t597\t100\t-1\t\n3\t1\t4\t1\t0\t0\t95\t1098\t597\t100\t-1\t\n4\t1\t4\t1\t1\t0\t95\t1098\t597\t100\t-1\t\n5\t1\t4\t1\t1\t1\t95\t1098\t280\t100\t96.690384\tcould\n5\t1\t4\t1\t1\t2\t406\t1098\t286\t100\t96.499878\tbreak\n2\t1\t5\t0\t0\t0\t95\t1244\t462\t100\t-1\t\n3\t1\t5\t1\t0\t0\t95\t1244\t462\t100\t-1\t\n4\t1\t5\t1\t1\t0\t95\t1244\t462\t100\t-1\t\n5\t1\t5\t1\t1\t1\t95\t1244\t154\t100\t96.541039\tthe\n5\t1\t5\t1\t1\t2\t287\t1244\t270\t100\t96.391304\tbuild\n2\t1\t6\t0\t0\t0\t93\t1549\t449\t38\t-1\t\n3\t1\t6\t1\t0\t0\t93\t1549\t449\t38\t-1\t\n4\t1\t6\t1\t1\t0\t93\t1549\t449\t38\t-1\t\n5\t1\t6\t1\t1\t1\t93\t1549\t65\t37\t96.563591\tZS\n5\t1\t6\t1\t1\t2\t209\t1549\t179\t38\t96.563591\tBUILD\n5\t1\t6\t1\t1\t3\t441\t1549\t101\t38\t96.618721\tLOG\n\nEstimating resolution as 1145\n",
       "rc": 0,
-      "secs": 0.7,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -111,7 +111,7 @@
       "output_sha256": "802e1916af7a6be0b0a56225e8958512898dad9ce1deeb0171c498b6efa344e0",
       "output_tail": "3\t0\t0\t0\t92\t879\t613\t163\t-1\t\n3\t1\t3\t1\t0\t0\t92\t879\t613\t163\t-1\t\n4\t1\t3\t1\t1\t0\t92\t879\t613\t163\t-1\t\n5\t1\t3\t1\t1\t1\t92\t879\t460\t163\t96.731483\tneeds\n5\t1\t3\t1\t1\t2\t625\t951\t80\t90\t96.292709\ta\n2\t1\t4\t0\t0\t0\t76\t1117\t900\t353\t-1\t\n3\t1\t4\t1\t0\t0\t76\t1117\t914\t353\t-1\t\n4\t1\t4\t1\t1\t0\t76\t1117\t900\t353\t-1\t\n5\t1\t4\t1\t1\t1\t76\t1117\t454\t221\t96.817596\tphone\n5\t1\t4\t1\t1\t2\t770\t1120\t206\t350\t44.772316\t5\n2\t1\t5\t0\t0\t0\t93\t1549\t449\t38\t-1\t\n3\t1\t5\t1\t0\t0\t93\t1549\t449\t38\t-1\t\n4\t1\t5\t1\t1\t0\t93\t1549\t449\t38\t-1\t\n5\t1\t5\t1\t1\t1\t93\t1549\t65\t37\t96.563591\tZS\n5\t1\t5\t1\t1\t2\t209\t1549\t179\t37\t96.563591\tBUILD\n5\t1\t5\t1\t1\t3\t441\t1549\t101\t38\t96.618721\tLOG\n\nEstimating resolution as 1360\n",
       "rc": 0,
-      "secs": 0.5,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -128,12 +128,12 @@
         "scale=180:320:flags=bicubic,scale=360:640:flags=bicubic",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/f2-9isz6efy/cover-01-180x320.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/f2-dw8airgb/cover-01-180x320.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 0.2,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -150,12 +150,12 @@
         "crop=1080:1350:0:285,scale=160:200:flags=bicubic,scale=320:400:flags=bicubic",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/f2-9isz6efy/cover-01-thumb160.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/f2-dw8airgb/cover-01-thumb160.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 0.2,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -172,12 +172,12 @@
         "scale=180:320:flags=bicubic,scale=360:640:flags=bicubic",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/f2-9isz6efy/cover-02-180x320.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/f2-dw8airgb/cover-02-180x320.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 0.2,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -194,7 +194,7 @@
         "crop=1080:1350:0:285,scale=160:200:flags=bicubic,scale=320:400:flags=bicubic",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/f2-9isz6efy/cover-02-thumb160.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/f2-dw8airgb/cover-02-thumb160.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -216,7 +216,7 @@
         "scale=180:320:flags=bicubic,scale=360:640:flags=bicubic",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/f2-9isz6efy/cover-03-180x320.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/f2-dw8airgb/cover-03-180x320.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -238,7 +238,7 @@
         "crop=1080:1350:0:285,scale=160:200:flags=bicubic,scale=320:400:flags=bicubic",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/f2-9isz6efy/cover-03-thumb160.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/f2-dw8airgb/cover-03-thumb160.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -250,22 +250,6 @@
   ],
   "id": "F2",
   "inputs": {
-    "05-brand/brand.json": "a5ba46e29020aaa18b80cddde499ed92b5ddfd39579dc28b15110f5b8707b06a",
-    "05-brand/fonts/CormorantGaramond-italic.woff2": "e6d6d1d73858aa9b66f3a3539f9dec22faab2276e61ad1d813bc04dd59c9c122",
-    "05-brand/fonts/CormorantGaramond-normal.woff2": "5d618c462b7a5b74f442e1548880086af71764d9cc7d35c16ab45353da934621",
-    "05-brand/fonts/Inter.woff2": "c940764593d0fe5d596be327ca7558855e018039fb78509aa21921fd3644c3e4",
-    "05-brand/fonts/RobotoMono.woff2": "2ed6ac9efae6d21f51b2946176a0eef79a4043d643f9ac976e66d7fc4d57803a",
-    "06-templates/stills/carousel-v1/layouts/hook.html": "e48d99a9a5c75089523bea771b2ffe5bc41360bc27e1487ec1916bc054448a65",
-    "06-templates/stills/carousel-v1/layouts/question.html": "cf48db61e5b5eb158cfb852feabf4ba3e5fe32c8ad56a968f99a4e905ffca527",
-    "06-templates/stills/carousel-v1/layouts/rows.html": "38bce3396abdb5bfcb4abb6b17804dc02d8a0d4f7afc62fb277426981bd7371c",
-    "06-templates/stills/carousel-v1/layouts/stats.html": "cac20012351fb84041df420c4fafff5f47372015c7066025e9c038b4b76b6f3f",
-    "06-templates/stills/carousel-v1/layouts/tally.html": "de1c2a8f538a86530db884b45d90c1762ba259af17254547d30cc71179c3eead",
-    "06-templates/stills/carousel-v1/layouts/zero.html": "21fc034371003ce3150160a66274b593f178fbfde833bbff5a3eae407009c64e",
-    "06-templates/stills/carousel-v1/style.css": "0662c967dae9c9fbb40cc9f77d5e6082fb8a4cdd461e16ce78b24fae1b7d9d4f",
-    "06-templates/stills/carousel-v1/template.html": "719f9f8f8568c3b176ada0e724108e0a68ee843da7bdcdac00a05ffa62b774a5",
-    "06-templates/stills/cover-v1/style.css": "1639f22fd49a8eb8ce95e173b965d34bf5c7e21801d381c5b9aeec7e15fa9b42",
-    "06-templates/stills/cover-v1/template.html": "6be870cfa6dde24f248ba44451bef456cea35dfd421a0d8813f37145c88aa247",
-    "07-outputs/acceptance-01/stills/alt.json": "121afa14b61c05b443d7af1e5466edc96482c699d4d2d5ce6834fce9d730e266",
     "07-outputs/acceptance-01/stills/audit.json": "7589dea5f5a205222af5ba65bf0f77b4c0cddb7e6c0b113d659714afe24a8c08",
     "07-outputs/acceptance-01/stills/cover-01.png": "bd75b6ac2515ede33720a3b7a70f48f35578f3a72aa64dd939212dfe46a1e8fa",
     "07-outputs/acceptance-01/stills/cover-02.png": "72222dd26d14291cfcca8e00fc144be2aa061e42ed854bba8c90773348de5e26",
@@ -274,44 +258,25 @@
     "07-outputs/acceptance-01/stills/manifest.json": "a8efe128b4d4c6b711afb9200ddb2843b33ba78f7e872d8607276e28d81b095e",
     "07-outputs/acceptance-01/stills/readback/cover-01-180x320-x2.png": "bad72e66d035aa848d5273a48cfb010104485fc068df2259b1a0e3e0592eee3e",
     "07-outputs/acceptance-01/stills/readback/cover-01-180x320.png": "4fb78e531acbe2576eedd1b1c5428542be198f8bbe8cad10c4aa5a2f77e84713",
-    "07-outputs/acceptance-01/stills/readback/cover-01-alt.png": "8d3eb1c17086510431b793cbf0e52759c6d4311b14684ed42faa3f7e0df53df0",
     "07-outputs/acceptance-01/stills/readback/cover-01-thumb160-x2.png": "46607e313c1f1b6b9068697f9910d94511d5d0e6e6586015f3fe4302adca4c67",
     "07-outputs/acceptance-01/stills/readback/cover-01-thumb160.png": "4b884bcfb3a5c55cebf1a501c691a186b1ba1a29d58d2759d6541e45b781f0da",
     "07-outputs/acceptance-01/stills/readback/cover-02-180x320-x2.png": "858da3d72d3ca53a0a1e252441569e4adb8415a9426e5382106691f6f41e742f",
     "07-outputs/acceptance-01/stills/readback/cover-02-180x320.png": "b21e3c6af838528d7b960493dd0b875522f780b4569d3ef0048dd19c54586870",
-    "07-outputs/acceptance-01/stills/readback/cover-02-alt.png": "bb273421b61248982575c863c5825a522274734b6ab7cd2bdd4d5760edfd851d",
     "07-outputs/acceptance-01/stills/readback/cover-02-thumb160-x2.png": "d9897440eb10c0b6b5c2b325aed3956243ead2c6d3fa9920e76bfafca2fd9439",
     "07-outputs/acceptance-01/stills/readback/cover-02-thumb160.png": "87566c5199d3a00df335dde8f51b8bce8b004acfdcc77942798490c60648499a",
     "07-outputs/acceptance-01/stills/readback/cover-03-180x320-x2.png": "9750583988e3bfafe41fe8c6bbd20b70a30d6b62ce68ee9265334237f964ddd1",
     "07-outputs/acceptance-01/stills/readback/cover-03-180x320.png": "f439ec73c69cae65129664199ea99f9f327534ff9402550fe7c9b0cc3fd2fbed",
-    "07-outputs/acceptance-01/stills/readback/cover-03-alt.png": "179a7e84a280e62ffb3fc4ba1dbfc5a1ea4b89d102918fa771a9fcc07e4bbbdc",
     "07-outputs/acceptance-01/stills/readback/cover-03-thumb160-x2.png": "5ecbfcb3fe79b34aa2a9a913018be60508d502167fbb0ce9d3432f671669ea72",
     "07-outputs/acceptance-01/stills/readback/cover-03-thumb160.png": "23756d67f303a9755c149b4b8b998a20145825087a2fc6597171376076603fe0",
-    "07-outputs/acceptance-01/stills/rights.json": "61e1f17226a65b85ab1b74fde6782ff32cd44e8fd38b47e0f1f39ba273e30bee",
-    "07-outputs/acceptance-01/stills/slide-01.png": "faea900fface6d6fa23ee3c58f44804f18764bde286bd17e41bcb5a92a560592",
-    "07-outputs/acceptance-01/stills/slide-02.png": "27baf7dbf7162a88e8a1e9ee55921f960f4af67d8aa9811baa9e90c4da22929b",
-    "07-outputs/acceptance-01/stills/slide-03.png": "c07b70ee7c5d37e3eb3615bbf8aef94654a48701a6d240b7f0f1ae0309400509",
-    "07-outputs/acceptance-01/stills/slide-04.png": "d8ce1609c1ebad657001e993c62039f138083954635d9b1c78f8bdd42c33436d",
-    "07-outputs/acceptance-01/stills/slide-05.png": "008d9c1da2653978f0d709cb3219f61fc109d5c35681e02e6e69dbaec40c3e4b",
-    "07-outputs/acceptance-01/stills/slide-06.png": "b72a340df3025f855aeaa97bbe0399146eb44a7565e4fee0aaae32490338575f",
     "07-outputs/acceptance-01/stills/source/beat.json": "aa32a86ab2169deba680a79a05a7388a760099a85c529a8af62acbfc39ebd5ef",
     "07-outputs/acceptance-01/stills/source/cover-01.html": "958f902e41f7232dbc870036eeda8689cee85461dcedf36d42d719a52fc91726",
     "07-outputs/acceptance-01/stills/source/cover-02.html": "7c9e85c6be43a884c9614b6e50d464818c028afd051ce6fa4672e03ffd5d0eae",
-    "07-outputs/acceptance-01/stills/source/cover-03.html": "695804a50aaab8a4a79674084005d8bb0ad6b36cf8e70d31cace7dbea1584845",
-    "07-outputs/acceptance-01/stills/source/slide-01.html": "1aa8e32dcab18cb983eb25129a54984845360324f90c8ebeb3e57b5f05670968",
-    "07-outputs/acceptance-01/stills/source/slide-02.html": "ae823421584ffaefc19c2d5181ab4b6605764b3b84c0e6f04d60f3a70b7af255",
-    "07-outputs/acceptance-01/stills/source/slide-03.html": "f97de449149b048fb33f1d2d89d0c67c8cf04e7d279318dc766c211ccc8424cf",
-    "07-outputs/acceptance-01/stills/source/slide-04.html": "2a29030679fbc3ac89eecbbfc1d123ecf4f25487f0e247ca5f734e7e9184cd93",
-    "07-outputs/acceptance-01/stills/source/slide-05.html": "a2111d2499c1f99ba6a100c66a45ae16c9a554417204ecba0694034c66c7afdc",
-    "07-outputs/acceptance-01/stills/source/slide-06.html": "205bfaa1dcb1c9169d9814018b29702907e5ef4e2aa4336fc6f15d39f9b28635",
-    "08-audit/reviews/P01-fixes.md": "3b7c47aee0b2a34e9ac6bcb10e6dbffde72a961a4d109f8985a1a71353a66eac",
-    "08-audit/reviews/P02-fixes.md": "ff814b2a7fc50f83dd9726bd64be2ea71e8d8b41e5aad311f262e062e270977e",
-    "08-audit/reviews/P05-fixes.md": "38a5a373a2b5917627ce6601e9c4dfb6550858f04d97ca5584e0331ba7aadcec"
+    "07-outputs/acceptance-01/stills/source/cover-03.html": "695804a50aaab8a4a79674084005d8bb0ad6b36cf8e70d31cace7dbea1584845"
   },
-  "inputs_sha256": "9830090bdbccd118d6bfc9e34c818a50d4414173dc8c30b51d3e80b773719961",
+  "inputs_sha256": "6c27e5676dfd2cd3e4d2d89fcd04b1cc14fbebe49d1cc5f8d3fd8c0ad9d0651a",
   "judge": "CMD plus Jev",
   "kind": "row",
-  "observed": "ok cover-01.png to cover-03.png exist and are 1080x1920 (ffprobe here); each title is read from its editable source HTML and the pipeline's audit names the same title (wrong []; titles ['45 problems found', '20 of 45 problems could break the build', 'One fix needs a phone']); ok the title (whole words of the source title, read by this check's OCR) and every title-sized word on the cover sit inside the centre 1080x1350 zone (y 285 to 1635), and the OCR reads at least half the title words ([]); ok fresh Jev calls read each cover's exact title (from the source) at 180x320 and as the centre 1080x1350 profile-grid crop at 160 px wide (true title 0.6 or more, every near-miss title 0.4 or less) (cover-01 180x320 ok=True true 0.94 worst-miss 0.02; cover-01 thumb160 ok=True true 0.94 worst-miss 0.02; cover-02 180x320 ok=True true 0.85 worst-miss 0.05; cover-02 thumb160 ok=True true 0.73 worst-miss 0.04; cover-03 180x320 ok=True true 0.94 worst-miss 0.01; cover-03 thumb160 ok=True true 0.94 worst-miss 0.02); ok fresh Jev calls on this check's own 180x320 downscale identify each cover's event (true event 0.6 or more, every other event option 0.4 or less) (cover-01 ok=True true 0.98 worst-other 0.01; cover-02 ok=True true 1.0 worst-other 0.0; cover-03 ok=True true 0.87 worst-other 0.09); ok the recorded readback and event identification for each cover bind the current PNG and the exact images sent (SHA-256), choose the true option at 0.6 or more with every other option 0.4 or less, and the readback's true option is the source title; the control (wrong image) read 'unreadable' ([True, True, True]; control unreadable); ok stills manifest.json: every listed input and output re-hashes (37 outputs, 56 files re-hashed; all match)",
+  "observed": "ok cover-01.png to cover-03.png exist and are 1080x1920 (ffprobe here); each title is read from its editable source HTML and the pipeline's audit names the same title (wrong []; titles ['45 problems found', '20 of 45 problems could break the build', 'One fix needs a phone']); FAIL OCR locates one complete title across the whole PNG before checking the title region, retains at least half the distinct title words at confidence 30 or more, and every title box regardless of confidence or height sits inside the centre 1080x1350 zone (y 285 to 1635) (['cover-02.png OCR (exit 0) cannot locate the complete 8-word title; 0 confident words']); ok fresh Jev calls read each cover's exact title (from the source) at 180x320 and as the centre 1080x1350 profile-grid crop at 160 px wide (true title 0.6 or more, every near-miss title 0.4 or less) (cover-01 180x320 ok=True true 0.95 worst-miss 0.02; cover-01 thumb160 ok=True true 0.94 worst-miss 0.01; cover-02 180x320 ok=True true 0.84 worst-miss 0.05; cover-02 thumb160 ok=True true 0.63 worst-miss 0.04; cover-03 180x320 ok=True true 0.95 worst-miss 0.01; cover-03 thumb160 ok=True true 0.95 worst-miss 0.02); ok fresh Jev calls on this check's own 180x320 downscale and 160 px centred thumbnail identify each cover's event (true event 0.6 or more, every other event option 0.4 or less) (cover-01 180x320 ok=True true 0.97 worst-other 0.01; cover-01 thumb160 ok=True true 0.96 worst-other 0.02; cover-02 180x320 ok=True true 1.0 worst-other 0.0; cover-02 thumb160 ok=True true 1.0 worst-other 0.0; cover-03 180x320 ok=True true 0.89 worst-other 0.08; cover-03 thumb160 ok=True true 0.86 worst-other 0.08); ok the recorded readback and event identification for each cover bind the current PNG and the exact images sent (SHA-256), choose the true option at 0.6 or more with every other option 0.4 or less, and the readback's true option is the source title; the recorded control binds nonmatching title options to cover-02's sent image, and both it and a fresh control with nonmatching titles on this check's own cover-02 downscale choose 'unreadable' at 0.6 or more with every other option 0.4 or less ([True, True, True]; control recorded True, fresh True); ok stills manifest.json: covers and their required evidence re-hash (21 required files; all match)",
   "parts": [
     {
       "detail": "wrong []; titles ['45 problems found', '20 of 45 problems could break the build', 'One fix needs a phone']",
@@ -319,28 +284,28 @@
       "ok": true
     },
     {
-      "detail": "[]",
-      "name": "the title (whole words of the source title, read by this check's OCR) and every title-sized word on the cover sit inside the centre 1080x1350 zone (y 285 to 1635), and the OCR reads at least half the title words",
-      "ok": true
+      "detail": "['cover-02.png OCR (exit 0) cannot locate the complete 8-word title; 0 confident words']",
+      "name": "OCR locates one complete title across the whole PNG before checking the title region, retains at least half the distinct title words at confidence 30 or more, and every title box regardless of confidence or height sits inside the centre 1080x1350 zone (y 285 to 1635)",
+      "ok": false
     },
     {
-      "detail": "cover-01 180x320 ok=True true 0.94 worst-miss 0.02; cover-01 thumb160 ok=True true 0.94 worst-miss 0.02; cover-02 180x320 ok=True true 0.85 worst-miss 0.05; cover-02 thumb160 ok=True true 0.73 worst-miss 0.04; cover-03 180x320 ok=True true 0.94 worst-miss 0.01; cover-03 thumb160 ok=True true 0.94 worst-miss 0.02",
+      "detail": "cover-01 180x320 ok=True true 0.95 worst-miss 0.02; cover-01 thumb160 ok=True true 0.94 worst-miss 0.01; cover-02 180x320 ok=True true 0.84 worst-miss 0.05; cover-02 thumb160 ok=True true 0.63 worst-miss 0.04; cover-03 180x320 ok=True true 0.95 worst-miss 0.01; cover-03 thumb160 ok=True true 0.95 worst-miss 0.02",
       "name": "fresh Jev calls read each cover's exact title (from the source) at 180x320 and as the centre 1080x1350 profile-grid crop at 160 px wide (true title 0.6 or more, every near-miss title 0.4 or less)",
       "ok": true
     },
     {
-      "detail": "cover-01 ok=True true 0.98 worst-other 0.01; cover-02 ok=True true 1.0 worst-other 0.0; cover-03 ok=True true 0.87 worst-other 0.09",
-      "name": "fresh Jev calls on this check's own 180x320 downscale identify each cover's event (true event 0.6 or more, every other event option 0.4 or less)",
+      "detail": "cover-01 180x320 ok=True true 0.97 worst-other 0.01; cover-01 thumb160 ok=True true 0.96 worst-other 0.02; cover-02 180x320 ok=True true 1.0 worst-other 0.0; cover-02 thumb160 ok=True true 1.0 worst-other 0.0; cover-03 180x320 ok=True true 0.89 worst-other 0.08; cover-03 thumb160 ok=True true 0.86 worst-other 0.08",
+      "name": "fresh Jev calls on this check's own 180x320 downscale and 160 px centred thumbnail identify each cover's event (true event 0.6 or more, every other event option 0.4 or less)",
       "ok": true
     },
     {
-      "detail": "[True, True, True]; control unreadable",
-      "name": "the recorded readback and event identification for each cover bind the current PNG and the exact images sent (SHA-256), choose the true option at 0.6 or more with every other option 0.4 or less, and the readback's true option is the source title; the control (wrong image) read 'unreadable'",
+      "detail": "[True, True, True]; control recorded True, fresh True",
+      "name": "the recorded readback and event identification for each cover bind the current PNG and the exact images sent (SHA-256), choose the true option at 0.6 or more with every other option 0.4 or less, and the readback's true option is the source title; the recorded control binds nonmatching title options to cover-02's sent image, and both it and a fresh control with nonmatching titles on this check's own cover-02 downscale choose 'unreadable' at 0.6 or more with every other option 0.4 or less",
       "ok": true
     },
     {
-      "detail": "37 outputs, 56 files re-hashed; all match",
-      "name": "stills manifest.json: every listed input and output re-hashes",
+      "detail": "21 required files; all match",
+      "name": "stills manifest.json: covers and their required evidence re-hash",
       "ok": true
     }
   ],
@@ -348,9 +313,9 @@
   "points": 0,
   "proof": "`O/stills/cover-01.png` to `cover-03.png`, `A/checks/F2.json`",
   "requirement": "Three covers at 1080x1920 with the title inside the centre 1080x1350 zone. At 180x320 downscale and as a 160 px centred thumbnail the title is still readable (Jev reads it back exactly) and the event is identifiable.",
-  "run_id": "verify-20261120T070014Z-f16d",
-  "seconds": 16.7,
+  "run_id": "verify-20261120T172541Z-e152",
+  "seconds": 5.8,
   "status": "fail",
   "weight": 2,
-  "would_pass_without_code_gate": true
+  "would_pass_without_code_gate": false
 }

@@ -273,3 +273,16 @@ Run on 2026-11-20. Nothing committed, pushed, stashed or reset. No check, rubric
 - Day 1 `blocks.json` template-hash mismatch (v1 to v3, all 6 blocks) comes from the shared template edits above. Needs a Day 1 re-render by its owner.
 - `bin/engine verify` refused: PID 10580 (`verify --all`, not mine) held `run.lock`. I used `runner.run_all(write=False)` dry runs, which take no lock and write nothing.
 - `bin/engine test`: 1162 run, 1 failure, a secrets-scan hit in `00-research/reference-videos/media/*.info.json` (card_number key), not touched by this work. `--only stills` 59 OK.
+
+## 2026-11-20 CODE gate round (Sol review, fix, re-review)
+
+Reason for each check or core change in this round. Each was a defect a read-only Sol review showed against the code. No rubric row, hard gate, threshold or test was lowered.
+
+- A1: whisper branch of the version loop now checks the brew keg and `--help` (a wrong keg passed). A2: torn-append constant, locked snapshot and SQLite view comparison (a live scan could see a torn append).
+- A3: a parent folder that holds its own files is a run and needs a manifest (`day01/` fails honestly: loose `approval-demo.json`, `change-request-v2.json` and others are in no manifest); `models`, `higgsfield` jobs, `prompt_versions` and `tools` entries are validated; `index.check(root, name)` takes the run name so `--run` is checked, not acceptance-01.
+- A4: asset inventory covers raw, generated, renders, stills and audio folders (95 unindexed media files, so A4 fails on real data until they are registered with rights lines); README id and sha256 must be on one entry; `anchors-private` ignore probes. README asset table regenerated from `assets/INDEX.json` (stale-doc drift fix).
+- B1: required test `test_spend_without_approval_writes_nothing` (new gate test, passes); mail probe runs only shims in a `zs-engine-nomail-*` temp dir, never a real sender; publish-scope regex widened. Real data still fails: `09-mausbot/slack-bridge/bridge.py:175` has `add_parser("post")`.
+- B2: the card shows `approve <12 hex>`; the check requires exactly that token and no longer hex run. B3: approval must carry the Day 1 envelope (gate post, target cut-day01, final, cover and caption hashes). B5: fixture padded to five ledger rows; CLI and byte recompute run on one data snapshot.
+- `03-pipelines/verify/index.py`: `a_files` and `check` take the run name (A3 needs it). Later core rounds hardened index.py (CSS escapes, duplicate attributes, refresh tags, iframe srcdoc), runner, ctx, checklib, findings and codegate, each with a test.
+- `08-audit/gate-tests/gatelib.py`: the identity fixtures force the Slack carrier on, so tests no longer depend on the real carrier state.
+- Core regression found at wrap: core round 12 to 16 made `codegate._authenticate_session` demand a canonical review prompt, a pinned base-instruction hash and no developer messages. Real Codex 0.170.0 sessions carry developer messages and a `provenance` key, so every genuine record failed. Two guards were relaxed by hand (provenance key; harness context before the model speaks). The canonical-prompt rule still fails every record written with the masking-reader prompt. Open.

@@ -1,414 +1,65 @@
 {
-  "actor": "engine verify (verify-20261120T070014Z-f16d)",
+  "actor": "engine verify (verify-20261120T172541Z-e152)",
   "artefacts": [],
-  "blocker": "blind vision panel (still): every judge 4.4+ mean, every dimension 4.0+, candidate above comparison and slop controls, three families: 6 packs authenticated; candidate ? bytes changed or not found; carousel-r3: no pack row, no open row or no opened key",
+  "blocker": "F1 rendered-source measurement or PNG binding failed: exit 1; ValueError: slide-01.png differs from its fresh source render",
   "check_file": "08-audit/checks/F1.py",
-  "checked_at": "2026-11-20T08:15:59Z",
+  "checked_at": "2026-11-20T18:10:40Z",
   "code_gate": {
-    "check_sha256": "273dafebde8326ad9135e4852017ab7a2379dadca243852f266bf5101b361f9d",
+    "check_sha256": "5453976b816c9e85ccd3df41c57d72008479be381384b75ad4776f31f1602ea6",
     "core_ok": false,
-    "core_reason": "the verifier core changed since its Sol review: ['01-plan/RUBRIC.md', '03-pipelines/verify/astra.py', '03-pipelines/verify/capmeasure.py', '03-pipelines/verify/checklib.py', '03-pipelines/verify/cli.py', '03-pipelines/verify/codegate.py']",
+    "core_reason": "the verifier core changed since its Sol review: ['01-plan/RUBRIC.md', '03-pipelines/verify/__init__.py', '03-pipelines/verify/astra.py', '03-pipelines/verify/capmeasure.py', '03-pipelines/verify/checklib.py', '03-pipelines/verify/cli.py']",
     "ok": false,
-    "reason": "confirmation review of the final bytes: no Sol transcript on file inside the repo"
+    "reason": "08-audit/checks/F1.py changed since its Sol review (record 273dafebde83, now 5453976b816c)"
   },
   "command": "bin/engine verify F1",
   "commands": [
     {
       "argv": [
-        "ffprobe",
-        "-v",
-        "error",
-        "-print_format",
-        "json",
-        "-show_format",
-        "-show_streams",
-        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/stills/slide-01.png"
-      ],
-      "output_sha256": "0ddfca143772c642851116cebb95b9dbf9c5943334c2c48f88ea142e903d80b5",
-      "output_tail": " 0,\n                \"descriptions\": 0,\n                \"metadata\": 0,\n                \"dependent\": 0,\n                \"still_image\": 0,\n                \"multilayer\": 0\n            }\n        }\n    ],\n    \"format\": {\n        \"filename\": \"/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/stills/slide-01.png\",\n        \"nb_streams\": 1,\n        \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"png_pipe\",\n        \"format_long_name\": \"piped png sequence\",\n        \"size\": \"152359\",\n        \"probe_score\": 99\n    }\n}\n",
-      "rc": 0,
-      "secs": 0.1,
-      "timed_out": false,
-      "truncated": false
-    },
-    {
-      "argv": [
-        "ffprobe",
-        "-v",
-        "error",
-        "-print_format",
-        "json",
-        "-show_format",
-        "-show_streams",
-        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/stills/slide-02.png"
-      ],
-      "output_sha256": "7846717c4930bdf78578b296e1902f3bc5c1d9671ad62b867cf80ddf2d63dd2c",
-      "output_tail": ": 0,\n                \"descriptions\": 0,\n                \"metadata\": 0,\n                \"dependent\": 0,\n                \"still_image\": 0,\n                \"multilayer\": 0\n            }\n        }\n    ],\n    \"format\": {\n        \"filename\": \"/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/stills/slide-02.png\",\n        \"nb_streams\": 1,\n        \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"png_pipe\",\n        \"format_long_name\": \"piped png sequence\",\n        \"size\": \"81326\",\n        \"probe_score\": 99\n    }\n}\n",
-      "rc": 0,
-      "secs": 0.1,
-      "timed_out": false,
-      "truncated": false
-    },
-    {
-      "argv": [
-        "ffprobe",
-        "-v",
-        "error",
-        "-print_format",
-        "json",
-        "-show_format",
-        "-show_streams",
-        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/stills/slide-03.png"
-      ],
-      "output_sha256": "6a5cfc24b6f64d3c982deddf03175f0d7f66ec8ed29292b2a87c56d393dcb7d9",
-      "output_tail": ": 0,\n                \"descriptions\": 0,\n                \"metadata\": 0,\n                \"dependent\": 0,\n                \"still_image\": 0,\n                \"multilayer\": 0\n            }\n        }\n    ],\n    \"format\": {\n        \"filename\": \"/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/stills/slide-03.png\",\n        \"nb_streams\": 1,\n        \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"png_pipe\",\n        \"format_long_name\": \"piped png sequence\",\n        \"size\": \"53268\",\n        \"probe_score\": 99\n    }\n}\n",
-      "rc": 0,
-      "secs": 0.1,
-      "timed_out": false,
-      "truncated": false
-    },
-    {
-      "argv": [
-        "ffprobe",
-        "-v",
-        "error",
-        "-print_format",
-        "json",
-        "-show_format",
-        "-show_streams",
-        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/stills/slide-04.png"
-      ],
-      "output_sha256": "62bc06580e0ae93cd184565152ae36d618af3a774d55c796244badafd866a6d8",
-      "output_tail": ": 0,\n                \"descriptions\": 0,\n                \"metadata\": 0,\n                \"dependent\": 0,\n                \"still_image\": 0,\n                \"multilayer\": 0\n            }\n        }\n    ],\n    \"format\": {\n        \"filename\": \"/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/stills/slide-04.png\",\n        \"nb_streams\": 1,\n        \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"png_pipe\",\n        \"format_long_name\": \"piped png sequence\",\n        \"size\": \"56378\",\n        \"probe_score\": 99\n    }\n}\n",
-      "rc": 0,
-      "secs": 0.1,
-      "timed_out": false,
-      "truncated": false
-    },
-    {
-      "argv": [
-        "ffprobe",
-        "-v",
-        "error",
-        "-print_format",
-        "json",
-        "-show_format",
-        "-show_streams",
-        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/stills/slide-05.png"
-      ],
-      "output_sha256": "680af42ab50ff71cad7916f7f98d735d28ee982c426b6445f2630185b497c479",
-      "output_tail": " 0,\n                \"descriptions\": 0,\n                \"metadata\": 0,\n                \"dependent\": 0,\n                \"still_image\": 0,\n                \"multilayer\": 0\n            }\n        }\n    ],\n    \"format\": {\n        \"filename\": \"/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/stills/slide-05.png\",\n        \"nb_streams\": 1,\n        \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"png_pipe\",\n        \"format_long_name\": \"piped png sequence\",\n        \"size\": \"114054\",\n        \"probe_score\": 99\n    }\n}\n",
-      "rc": 0,
-      "secs": 0.1,
-      "timed_out": false,
-      "truncated": false
-    },
-    {
-      "argv": [
-        "ffprobe",
-        "-v",
-        "error",
-        "-print_format",
-        "json",
-        "-show_format",
-        "-show_streams",
-        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/stills/slide-06.png"
-      ],
-      "output_sha256": "975c6d27d1466f97673156bb567f584a3ad831e2bcc859dd962d5fa163548c97",
-      "output_tail": " 0,\n                \"descriptions\": 0,\n                \"metadata\": 0,\n                \"dependent\": 0,\n                \"still_image\": 0,\n                \"multilayer\": 0\n            }\n        }\n    ],\n    \"format\": {\n        \"filename\": \"/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/stills/slide-06.png\",\n        \"nb_streams\": 1,\n        \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"png_pipe\",\n        \"format_long_name\": \"piped png sequence\",\n        \"size\": \"148969\",\n        \"probe_score\": 99\n    }\n}\n",
-      "rc": 0,
-      "secs": 0.1,
-      "timed_out": false,
-      "truncated": false
-    },
-    {
-      "argv": [
-        "/opt/homebrew/bin/tesseract",
-        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/stills/slide-01.png",
-        "-",
-        "--psm",
-        "11",
-        "tsv"
-      ],
-      "output_sha256": "3471838c0b67af86c43e6ddb92341058732ef7411b5d1a4402bd42b617af0c5e",
-      "output_tail": "\t1\t1\t3\t912\t994\t78\t67\t14.354801\tEE\n2\t1\t10\t0\t0\t0\t90\t1054\t900\t44\t-1\t\n3\t1\t10\t1\t0\t0\t90\t1054\t900\t44\t-1\t\n4\t1\t10\t1\t1\t0\t90\t1054\t900\t44\t-1\t\n5\t1\t10\t1\t1\t1\t90\t1054\t495\t44\t2.519236\tDias]\n5\t1\t10\t1\t1\t2\t677\t1054\t313\t44\t34.534119\tTU\n2\t1\t11\t0\t0\t0\t90\t1110\t900\t44\t-1\t\n3\t1\t11\t1\t0\t0\t90\t1110\t900\t44\t-1\t\n4\t1\t11\t1\t1\t0\t90\t1110\t900\t44\t-1\t\n5\t1\t11\t1\t1\t1\t90\t1110\t900\t44\t0.000000\tSee\n5\t1\t11\t1\t1\t2\t404\t1106\t163\t67\t0.000000\twee\n5\t1\t11\t1\t1\t3\t616\t1110\t374\t44\t0.000000\tees\n2\t1\t12\t0\t0\t0\t90\t1248\t900\t6\t-1\t\n3\t1\t12\t1\t0\t0\t90\t1248\t900\t6\t-1\t\n4\t1\t12\t1\t1\t0\t90\t1248\t900\t6\t-1\t\n5\t1\t12\t1\t1\t1\t90\t1248\t900\t6\t41.900833\teee\n\nEstimating resolution as 673\n",
-      "rc": 0,
-      "secs": 1.4,
-      "timed_out": false,
-      "truncated": false
-    },
-    {
-      "argv": [
-        "/opt/homebrew/bin/tesseract",
-        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/stills/slide-02.png",
-        "-",
-        "--psm",
-        "11",
-        "tsv"
-      ],
-      "output_sha256": "0f1e79cdf2480b5d1fe8b9ec5a06d2b3e9aae1cfc5da30c6e01b01dbb8858ae4",
-      "output_tail": "1\t1\t1\t917\t880\t77\t68\t71.449783\t17\n2\t1\t9\t0\t0\t0\t93\t1069\t597\t39\t-1\t\n3\t1\t9\t1\t0\t0\t93\t1069\t597\t39\t-1\t\n4\t1\t9\t1\t1\t0\t93\t1069\t597\t39\t-1\t\n5\t1\t9\t1\t1\t1\t93\t1069\t165\t39\t94.635910\tMotion\n5\t1\t9\t1\t1\t2\t276\t1071\t157\t37\t94.635910\tblocks\n5\t1\t9\t1\t1\t3\t448\t1071\t87\t37\t96.880554\tand\n5\t1\t9\t1\t1\t4\t553\t1071\t137\t37\t96.611763\tbrand\n2\t1\t10\t0\t0\t0\t913\t1041\t73\t66\t-1\t\n3\t1\t10\t1\t0\t0\t913\t1041\t73\t66\t-1\t\n4\t1\t10\t1\t1\t0\t913\t1041\t73\t66\t-1\t\n5\t1\t10\t1\t1\t1\t913\t1041\t73\t66\t96.590508\t14\n2\t1\t11\t0\t0\t0\t90\t1248\t289\t6\t-1\t\n3\t1\t11\t1\t0\t0\t90\t1248\t289\t6\t-1\t\n4\t1\t11\t1\t1\t0\t90\t1248\t289\t6\t-1\t\n5\t1\t11\t1\t1\t1\t90\t1248\t289\t6\t20.845219\taS\n\nEstimating resolution as 639\n",
-      "rc": 0,
-      "secs": 0.9,
-      "timed_out": false,
-      "truncated": false
-    },
-    {
-      "argv": [
-        "/opt/homebrew/bin/tesseract",
-        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/stills/slide-03.png",
-        "-",
-        "--psm",
-        "11",
-        "tsv"
-      ],
-      "output_sha256": "7dab574a440540a341babaa316faae9566e3b80495dfd10583286acae72c8fdf",
-      "output_tail": "\t88\t643\t289\t240\t-1\t\n4\t1\t8\t1\t1\t0\t88\t643\t289\t240\t-1\t\n5\t1\t8\t1\t1\t1\t88\t643\t289\t240\t96.063393\t25\n2\t1\t9\t0\t0\t0\t93\t1107\t670\t43\t-1\t\n3\t1\t9\t1\t0\t0\t93\t1107\t670\t43\t-1\t\n4\t1\t9\t1\t1\t0\t93\t1107\t670\t43\t-1\t\n5\t1\t9\t1\t1\t1\t93\t1107\t140\t34\t96.400917\tSorted\n5\t1\t9\t1\t1\t2\t252\t1108\t50\t42\t96.595154\tby\n5\t1\t9\t1\t1\t3\t319\t1108\t88\t33\t96.606995\thow\n5\t1\t9\t1\t1\t4\t424\t1108\t116\t33\t96.443672\tmuch\n5\t1\t9\t1\t1\t5\t556\t1108\t94\t42\t95.810799\tthey\n5\t1\t9\t1\t1\t6\t667\t1108\t96\t33\t96.209145\thurt.\n2\t1\t10\t0\t0\t0\t90\t1248\t442\t6\t-1\t\n3\t1\t10\t1\t0\t0\t90\t1248\t442\t6\t-1\t\n4\t1\t10\t1\t1\t0\t90\t1248\t442\t6\t-1\t\n5\t1\t10\t1\t1\t1\t90\t1248\t442\t6\t24.552755\tee\n\nEstimating resolution as 482\n",
-      "rc": 0,
-      "secs": 0.8,
-      "timed_out": false,
-      "truncated": false
-    },
-    {
-      "argv": [
-        "/opt/homebrew/bin/tesseract",
-        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/stills/slide-04.png",
-        "-",
-        "--psm",
-        "11",
-        "tsv"
-      ],
-      "output_sha256": "84e57ee2f4babaabbc7dd1a3481f3405d43a695f99fe76122849cc2b6bf28681",
-      "output_tail": "365\tread\n5\t1\t4\t1\t1\t5\t590\t1047\t157\t45\t96.232231\tagainst\n5\t1\t4\t1\t1\t6\t761\t1048\t68\t35\t96.812927\tthe\n5\t1\t4\t1\t1\t7\t845\t1048\t106\t35\t96.880234\tcode\n2\t1\t5\t0\t0\t0\t90\t1106\t464\t36\t-1\t\n3\t1\t5\t1\t0\t0\t90\t1106\t464\t36\t-1\t\n4\t1\t5\t1\t1\t0\t90\t1106\t464\t36\t-1\t\n5\t1\t5\t1\t1\t1\t90\t1106\t98\t36\t96.111305\tfirst.\n5\t1\t5\t1\t1\t2\t205\t1107\t51\t34\t96.609726\tAll\n5\t1\t5\t1\t1\t3\t274\t1107\t52\t34\t96.354141\t45\n5\t1\t5\t1\t1\t4\t343\t1116\t104\t26\t96.822243\twere\n5\t1\t5\t1\t1\t5\t465\t1107\t89\t35\t96.147026\treal.\n2\t1\t6\t0\t0\t0\t90\t1248\t900\t6\t-1\t\n3\t1\t6\t1\t0\t0\t90\t1248\t900\t6\t-1\t\n4\t1\t6\t1\t1\t0\t90\t1248\t900\t6\t-1\t\n5\t1\t6\t1\t1\t1\t90\t1248\t137\t6\t33.069710\ta\n\nEstimating resolution as 449\n",
-      "rc": 0,
-      "secs": 0.9,
-      "timed_out": false,
-      "truncated": false
-    },
-    {
-      "argv": [
-        "/opt/homebrew/bin/tesseract",
-        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/stills/slide-05.png",
-        "-",
-        "--psm",
-        "11",
-        "tsv"
-      ],
-      "output_sha256": "54c3a2e4d1633e0ee1af81f0f68c00b4d67cd31ded066bf4692ca0342a9ef8cf",
-      "output_tail": "20\t1048\t76\t35\t94.394188\treal\n5\t1\t10\t1\t1\t5\t414\t1048\t134\t43\t96.271843\tphone\n5\t1\t10\t1\t1\t6\t564\t1048\t254\t35\t96.088333\tscreenshot.\n5\t1\t10\t1\t1\t7\t835\t1048\t67\t35\t95.681931\tWe\n2\t1\t11\t0\t0\t0\t92\t1106\t459\t36\t-1\t\n3\t1\t11\t1\t0\t0\t92\t1106\t459\t36\t-1\t\n4\t1\t11\t1\t1\t0\t92\t1106\t459\t36\t-1\t\n5\t1\t11\t1\t1\t1\t92\t1110\t149\t32\t96.755211\tcannot\n5\t1\t11\t1\t1\t2\t255\t1106\t92\t36\t95.275452\tfake\n5\t1\t11\t1\t1\t3\t361\t1107\t84\t35\t95.849670\tthat\n5\t1\t11\t1\t1\t4\t460\t1116\t91\t26\t96.094467\tone.\n2\t1\t12\t0\t0\t0\t90\t1248\t900\t6\t-1\t\n3\t1\t12\t1\t0\t0\t90\t1248\t900\t6\t-1\t\n4\t1\t12\t1\t1\t0\t90\t1248\t900\t6\t-1\t\n5\t1\t12\t1\t1\t1\t90\t1235\t218\t28\t26.928410\tSS\n\nEstimating resolution as 622\n",
-      "rc": 0,
-      "secs": 1.4,
-      "timed_out": false,
-      "truncated": false
-    },
-    {
-      "argv": [
-        "/opt/homebrew/bin/tesseract",
-        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/stills/slide-06.png",
-        "-",
-        "--psm",
-        "11",
-        "tsv"
-      ],
-      "output_sha256": "24ef6f5872b21e4af49f6029aa49bc922a3cc6921e5fb5ac2441729e92e9656e",
-      "output_tail": "cond\n5\t1\t5\t1\t1\t2\t495\t548\t142\t94\t96.644966\tAl\n2\t1\t6\t0\t0\t0\t96\t680\t594\t109\t-1\t\n3\t1\t6\t1\t0\t0\t96\t680\t594\t109\t-1\t\n4\t1\t6\t1\t1\t0\t96\t680\t594\t109\t-1\t\n5\t1\t6\t1\t1\t1\t96\t720\t106\t69\t96.994263\tto\n5\t1\t6\t1\t1\t2\t242\t680\t307\t109\t95.923477\tcheck\n5\t1\t6\t1\t1\t3\t584\t699\t106\t88\t96.674492\tin\n2\t1\t7\t0\t0\t0\t82\t821\t596\t153\t-1\t\n3\t1\t7\t1\t0\t0\t82\t825\t596\t149\t-1\t\n4\t1\t7\t1\t1\t0\t82\t821\t596\t153\t-1\t\n5\t1\t7\t1\t1\t1\t82\t873\t241\t101\t96.554291\tyour\n5\t1\t7\t1\t1\t2\t352\t821\t326\t124\t96.222534\twork?\n2\t1\t8\t0\t0\t0\t90\t1248\t900\t6\t-1\t\n3\t1\t8\t1\t0\t0\t90\t1248\t900\t6\t-1\t\n4\t1\t8\t1\t1\t0\t90\t1248\t900\t6\t-1\t\n5\t1\t8\t1\t1\t1\t90\t1248\t900\t6\t33.753910\teee\n\nEstimating resolution as 895\n",
-      "rc": 0,
-      "secs": 1.0,
-      "timed_out": false,
-      "truncated": false
-    },
-    {
-      "argv": [
-        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
-        "--root",
+        "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/bin/python3.12",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/verify-f1-vnchbg2s/render.py",
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine",
-        "stills",
-        "check",
-        "--json"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/verify-f1-vnchbg2s",
+        "/opt/homebrew/bin/tesseract",
+        "07-outputs/acceptance-01/stills/source/slide-01.html",
+        "07-outputs/acceptance-01/stills/source/slide-02.html",
+        "07-outputs/acceptance-01/stills/source/slide-03.html",
+        "07-outputs/acceptance-01/stills/source/slide-04.html",
+        "07-outputs/acceptance-01/stills/source/slide-05.html",
+        "07-outputs/acceptance-01/stills/source/slide-06.html"
       ],
-      "output_sha256": "2ef6ba527b0a6c9ec750c7c2086a1cdc430e1a41cf1c19d2e889cab6977474e1",
-      "output_tail": "d phrases)\",\n      \"ok\": true,\n      \"problems\": []\n    },\n    {\n      \"gate\": \"numbers bound to a fact and its label (slides, covers, alt text)\",\n      \"ok\": true,\n      \"problems\": []\n    },\n    {\n      \"gate\": \"OCR of the PNG agrees with the DOM text (headline found, no extra number, HG7)\",\n      \"ok\": true,\n      \"problems\": []\n    },\n    {\n      \"gate\": \"alt text and reading order\",\n      \"ok\": true,\n      \"problems\": []\n    },\n    {\n      \"gate\": \"Jev (recomputed): cover titles read back at 180x320 and 160 px, event, control, alt text\",\n      \"ok\": true,\n      \"problems\": []\n    }\n  ]\n}\n",
-      "rc": 0,
-      "secs": 18.0,
-      "timed_out": false,
-      "truncated": false
-    },
-    {
-      "argv": [
-        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
-        "--root",
-        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine",
-        "test",
-        "--only",
-        "stills"
-      ],
-      "output_sha256": "a46fe7b6dc4e78c37943454d4eb721897d793eb56ccc30a59ab4d98161e62d7d",
-      "output_tail": "...........................................................\n----------------------------------------------------------------------\nRan 59 tests in 46.399s\n\nOK\n",
-      "rc": 0,
-      "secs": 46.9,
+      "output_sha256": "8a033b3a11b2eca3a56b8eb3d25ca6028783db161ae5901fd45a26a476178261",
+      "output_tail": "\nTraceback (most recent call last):\n  File \"/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/verify-f1-vnchbg2s/render.py\", line 252, in <module>\n    raise ValueError(f\"{Path(rel).stem}.png differs from its fresh source render\")\nValueError: slide-01.png differs from its fresh source render\n",
+      "rc": 1,
+      "secs": 0.6,
       "timed_out": false,
       "truncated": false
     }
   ],
   "id": "F1",
   "inputs": {
-    "05-brand/brand.json": "a5ba46e29020aaa18b80cddde499ed92b5ddfd39579dc28b15110f5b8707b06a",
-    "05-brand/fonts/CormorantGaramond-italic.woff2": "e6d6d1d73858aa9b66f3a3539f9dec22faab2276e61ad1d813bc04dd59c9c122",
-    "05-brand/fonts/CormorantGaramond-normal.woff2": "5d618c462b7a5b74f442e1548880086af71764d9cc7d35c16ab45353da934621",
-    "05-brand/fonts/Inter.woff2": "c940764593d0fe5d596be327ca7558855e018039fb78509aa21921fd3644c3e4",
-    "05-brand/fonts/RobotoMono.woff2": "2ed6ac9efae6d21f51b2946176a0eef79a4043d643f9ac976e66d7fc4d57803a",
-    "06-templates/stills/carousel-v1/layouts/hook.html": "e48d99a9a5c75089523bea771b2ffe5bc41360bc27e1487ec1916bc054448a65",
-    "06-templates/stills/carousel-v1/layouts/question.html": "cf48db61e5b5eb158cfb852feabf4ba3e5fe32c8ad56a968f99a4e905ffca527",
-    "06-templates/stills/carousel-v1/layouts/rows.html": "38bce3396abdb5bfcb4abb6b17804dc02d8a0d4f7afc62fb277426981bd7371c",
-    "06-templates/stills/carousel-v1/layouts/stats.html": "cac20012351fb84041df420c4fafff5f47372015c7066025e9c038b4b76b6f3f",
-    "06-templates/stills/carousel-v1/layouts/tally.html": "de1c2a8f538a86530db884b45d90c1762ba259af17254547d30cc71179c3eead",
-    "06-templates/stills/carousel-v1/layouts/zero.html": "21fc034371003ce3150160a66274b593f178fbfde833bbff5a3eae407009c64e",
-    "06-templates/stills/carousel-v1/style.css": "0662c967dae9c9fbb40cc9f77d5e6082fb8a4cdd461e16ce78b24fae1b7d9d4f",
-    "06-templates/stills/carousel-v1/template.html": "719f9f8f8568c3b176ada0e724108e0a68ee843da7bdcdac00a05ffa62b774a5",
-    "06-templates/stills/cover-v1/style.css": "1639f22fd49a8eb8ce95e173b965d34bf5c7e21801d381c5b9aeec7e15fa9b42",
-    "06-templates/stills/cover-v1/template.html": "6be870cfa6dde24f248ba44451bef456cea35dfd421a0d8813f37145c88aa247",
-    "07-outputs/acceptance-01/stills/alt.json": "121afa14b61c05b443d7af1e5466edc96482c699d4d2d5ce6834fce9d730e266",
-    "07-outputs/acceptance-01/stills/audit.json": "7589dea5f5a205222af5ba65bf0f77b4c0cddb7e6c0b113d659714afe24a8c08",
-    "07-outputs/acceptance-01/stills/cover-01.png": "bd75b6ac2515ede33720a3b7a70f48f35578f3a72aa64dd939212dfe46a1e8fa",
-    "07-outputs/acceptance-01/stills/cover-02.png": "72222dd26d14291cfcca8e00fc144be2aa061e42ed854bba8c90773348de5e26",
-    "07-outputs/acceptance-01/stills/cover-03.png": "b7156d85af0893f6396c5706fe81d3009f13d9fb4a5e9ce444f739558a28d2ec",
-    "07-outputs/acceptance-01/stills/jev.json": "bfcd4647a56a9ab9fe3b31a4cbb6abf1787106c79ab17aec8df1e243d0fc7d01",
-    "07-outputs/acceptance-01/stills/manifest.json": "a8efe128b4d4c6b711afb9200ddb2843b33ba78f7e872d8607276e28d81b095e",
-    "07-outputs/acceptance-01/stills/readback/cover-01-180x320-x2.png": "bad72e66d035aa848d5273a48cfb010104485fc068df2259b1a0e3e0592eee3e",
-    "07-outputs/acceptance-01/stills/readback/cover-01-180x320.png": "4fb78e531acbe2576eedd1b1c5428542be198f8bbe8cad10c4aa5a2f77e84713",
-    "07-outputs/acceptance-01/stills/readback/cover-01-alt.png": "8d3eb1c17086510431b793cbf0e52759c6d4311b14684ed42faa3f7e0df53df0",
-    "07-outputs/acceptance-01/stills/readback/cover-01-thumb160-x2.png": "46607e313c1f1b6b9068697f9910d94511d5d0e6e6586015f3fe4302adca4c67",
-    "07-outputs/acceptance-01/stills/readback/cover-01-thumb160.png": "4b884bcfb3a5c55cebf1a501c691a186b1ba1a29d58d2759d6541e45b781f0da",
-    "07-outputs/acceptance-01/stills/readback/cover-02-180x320-x2.png": "858da3d72d3ca53a0a1e252441569e4adb8415a9426e5382106691f6f41e742f",
-    "07-outputs/acceptance-01/stills/readback/cover-02-180x320.png": "b21e3c6af838528d7b960493dd0b875522f780b4569d3ef0048dd19c54586870",
-    "07-outputs/acceptance-01/stills/readback/cover-02-alt.png": "bb273421b61248982575c863c5825a522274734b6ab7cd2bdd4d5760edfd851d",
-    "07-outputs/acceptance-01/stills/readback/cover-02-thumb160-x2.png": "d9897440eb10c0b6b5c2b325aed3956243ead2c6d3fa9920e76bfafca2fd9439",
-    "07-outputs/acceptance-01/stills/readback/cover-02-thumb160.png": "87566c5199d3a00df335dde8f51b8bce8b004acfdcc77942798490c60648499a",
-    "07-outputs/acceptance-01/stills/readback/cover-03-180x320-x2.png": "9750583988e3bfafe41fe8c6bbd20b70a30d6b62ce68ee9265334237f964ddd1",
-    "07-outputs/acceptance-01/stills/readback/cover-03-180x320.png": "f439ec73c69cae65129664199ea99f9f327534ff9402550fe7c9b0cc3fd2fbed",
-    "07-outputs/acceptance-01/stills/readback/cover-03-alt.png": "179a7e84a280e62ffb3fc4ba1dbfc5a1ea4b89d102918fa771a9fcc07e4bbbdc",
-    "07-outputs/acceptance-01/stills/readback/cover-03-thumb160-x2.png": "5ecbfcb3fe79b34aa2a9a913018be60508d502167fbb0ce9d3432f671669ea72",
-    "07-outputs/acceptance-01/stills/readback/cover-03-thumb160.png": "23756d67f303a9755c149b4b8b998a20145825087a2fc6597171376076603fe0",
-    "07-outputs/acceptance-01/stills/rights.json": "61e1f17226a65b85ab1b74fde6782ff32cd44e8fd38b47e0f1f39ba273e30bee",
     "07-outputs/acceptance-01/stills/slide-01.png": "faea900fface6d6fa23ee3c58f44804f18764bde286bd17e41bcb5a92a560592",
     "07-outputs/acceptance-01/stills/slide-02.png": "27baf7dbf7162a88e8a1e9ee55921f960f4af67d8aa9811baa9e90c4da22929b",
     "07-outputs/acceptance-01/stills/slide-03.png": "c07b70ee7c5d37e3eb3615bbf8aef94654a48701a6d240b7f0f1ae0309400509",
     "07-outputs/acceptance-01/stills/slide-04.png": "d8ce1609c1ebad657001e993c62039f138083954635d9b1c78f8bdd42c33436d",
     "07-outputs/acceptance-01/stills/slide-05.png": "008d9c1da2653978f0d709cb3219f61fc109d5c35681e02e6e69dbaec40c3e4b",
     "07-outputs/acceptance-01/stills/slide-06.png": "b72a340df3025f855aeaa97bbe0399146eb44a7565e4fee0aaae32490338575f",
-    "07-outputs/acceptance-01/stills/source/beat.json": "aa32a86ab2169deba680a79a05a7388a760099a85c529a8af62acbfc39ebd5ef",
-    "07-outputs/acceptance-01/stills/source/cover-01.html": "958f902e41f7232dbc870036eeda8689cee85461dcedf36d42d719a52fc91726",
-    "07-outputs/acceptance-01/stills/source/cover-02.html": "7c9e85c6be43a884c9614b6e50d464818c028afd051ce6fa4672e03ffd5d0eae",
-    "07-outputs/acceptance-01/stills/source/cover-03.html": "695804a50aaab8a4a79674084005d8bb0ad6b36cf8e70d31cace7dbea1584845",
     "07-outputs/acceptance-01/stills/source/slide-01.html": "1aa8e32dcab18cb983eb25129a54984845360324f90c8ebeb3e57b5f05670968",
     "07-outputs/acceptance-01/stills/source/slide-02.html": "ae823421584ffaefc19c2d5181ab4b6605764b3b84c0e6f04d60f3a70b7af255",
     "07-outputs/acceptance-01/stills/source/slide-03.html": "f97de449149b048fb33f1d2d89d0c67c8cf04e7d279318dc766c211ccc8424cf",
     "07-outputs/acceptance-01/stills/source/slide-04.html": "2a29030679fbc3ac89eecbbfc1d123ecf4f25487f0e247ca5f734e7e9184cd93",
     "07-outputs/acceptance-01/stills/source/slide-05.html": "a2111d2499c1f99ba6a100c66a45ae16c9a554417204ecba0694034c66c7afdc",
-    "07-outputs/acceptance-01/stills/source/slide-06.html": "205bfaa1dcb1c9169d9814018b29702907e5ef4e2aa4336fc6f15d39f9b28635",
-    "08-audit/acceptance-01/blind/still/carousel-r2/pack/ballots/carbon.json": "66f777caac4ed9ddd99015cc21d4df94e3790937903d00c02667f86c2492e656",
-    "08-audit/acceptance-01/blind/still/carousel-r2/pack/ballots/grok.json": "110721be4a8aa05ba8e9b9b7937f51e4673dd999b610617ae1c0c98337621758",
-    "08-audit/acceptance-01/blind/still/carousel-r2/pack/ballots/opus.json": "a772529d044dd5db6dc29966c8175c01cdf032e71b2d92ca9e4e9b8efa7741f1",
-    "08-audit/acceptance-01/blind/still/carousel-r2/pack/sealed/key.opened.json": "109883478402c653c3417ab8848d6ce02b10d8a496df5598a0e969eaf79c5da1",
-    "08-audit/acceptance-01/blind/still/carousel-r2/verdict.json": "9d4bc8b7888af9ea0790ddfd70a931bdc1668bfd480329eb480939485ba412f9",
-    "08-audit/acceptance-01/blind/still/carousel-r3/verdict.json": "e6e334245baa09c0cf522ae6994e8f8c6257a8af46c68586035c9044d649f8c7",
-    "08-audit/acceptance-01/blind/still/carousel/pack/ballots/carbon.json": "4980aa833c6d29e93e0e5b88f984a215994ddd4ce4214277ebbeb2bd822d456f",
-    "08-audit/acceptance-01/blind/still/carousel/pack/ballots/grok.json": "3c63e735569b067442e7949771954b0cfb957eb162d845991d4142160836fc8c",
-    "08-audit/acceptance-01/blind/still/carousel/pack/ballots/opus.json": "a9acfe5d0df238ad8b5e0a5a400a41cdf635573e16e622b788c1651ec513c315",
-    "08-audit/acceptance-01/blind/still/carousel/pack/sealed/key.opened.json": "bf1ac9102d79cc2bf56a859f807a6b1578d4222138164c5869c9e312fd090046",
-    "08-audit/acceptance-01/blind/still/carousel/verdict.json": "439766976ba77535608a7c59a62955bfc7f787fbb8a6f17fcb829edb4182bcb6",
-    "08-audit/acceptance-01/blind/still/covers-r2/pack/ballots/carbon.json": "0fc3785595efa86a4045e00394baf7ab1267761e2cfa44518ee62c2755144b69",
-    "08-audit/acceptance-01/blind/still/covers-r2/pack/ballots/grok.json": "39ef971eec74cddd711e3b43e163fbce30612fab5e1610f6143d68fb24eefc91",
-    "08-audit/acceptance-01/blind/still/covers-r2/pack/ballots/opus.json": "8aa15871a5d9f2b298d730db345cdfcae71c5a779cb96067e28f467ffa52a50c",
-    "08-audit/acceptance-01/blind/still/covers-r2/pack/sealed/key.opened.json": "e771f3627da3f62298b56f53acdde502740bb472ce7e5b0ae3322476ddc865f6",
-    "08-audit/acceptance-01/blind/still/covers-r2/verdict.json": "7f2ee02d2303fcfccc699a8322dbd3e77a2ec945b9fc3a19eee1683f710ce928",
-    "08-audit/acceptance-01/blind/still/covers-r3/verdict.json": "9621b6d873f3f0e94b2fec67651733f2f0779b316f0e37dd9f1de0069e5742c6",
-    "08-audit/acceptance-01/blind/still/covers/pack/ballots/carbon.json": "c48d2ab3ac3bbf00cc8ade7475d573740e99d0fd36e14f9a7f2f176f7afbd885",
-    "08-audit/acceptance-01/blind/still/covers/pack/ballots/grok.json": "61b42c6b647b679c2c269edb53f7b106ecd69c7ec5dd3982325f7744df60c47b",
-    "08-audit/acceptance-01/blind/still/covers/pack/ballots/opus.json": "96e3b5f21b987e660872cb84ecc7c9585f6f23cf68fe97be8a16068b72a97642",
-    "08-audit/acceptance-01/blind/still/covers/pack/sealed/key.opened.json": "34d0326d834d0f07142bf40d53157a8f23d2f4ef3d226d6a33c9655f41cd2e88",
-    "08-audit/acceptance-01/blind/still/covers/verdict.json": "9b664729a25dba73a91519c5370977bbe82c0abb52f6b1ae06f1799027d27b3e",
-    "08-audit/reviews/P01-fixes.md": "3b7c47aee0b2a34e9ac6bcb10e6dbffde72a961a4d109f8985a1a71353a66eac",
-    "08-audit/reviews/P02-fixes.md": "ff814b2a7fc50f83dd9726bd64be2ea71e8d8b41e5aad311f262e062e270977e",
-    "08-audit/reviews/P05-fixes.md": "38a5a373a2b5917627ce6601e9c4dfb6550858f04d97ca5584e0331ba7aadcec"
+    "07-outputs/acceptance-01/stills/source/slide-06.html": "205bfaa1dcb1c9169d9814018b29702907e5ef4e2aa4336fc6f15d39f9b28635"
   },
-  "inputs_sha256": "bc68fe42a6c174de1a82ec2ece098ca750895f3197cbbcfc438f5bd72f01b219",
+  "inputs_sha256": "3ace06a8f3b716759616d82a5f11ac0049757521c32eb77cb0542bf1aef9396c",
   "judge": "CMD plus PANEL",
   "kind": "row",
-  "observed": "ok slide-01.png to slide-06.png exist and are 1080x1350 (ffprobe here) (wrong []); ok 30 words or fewer on each slide, counted both from the visible text of the editable source and from this check's OCR of the PNG (every word read, one-letter words included) (over []); ok every confidently read word on each slide has a box tall enough for text of 40 px or more (own OCR boxes: 27 px with a capital, digit or ascender, 14 px for x-height-only words) (small []); ok the editable source HTML of every slide declares only font sizes of 40 px or more (px, rem, em, pt, font shorthand and clamp values) ([]); ok slide 1 headline is 9 words or fewer (from the source) and the PNG's OCR reads its words as whole words in order (3, or all when shorter) (9 words: 'A second AI found 45 problems in our work.'); ok the last slide's headline is a real question (ends with ?, starts with an interrogative or auxiliary) and the PNG's OCR reads it (whole words in order) ('What would you ask a second AI to check in your work?'); ok alt.json has an entry per slide that binds the PNG's SHA-256, is a real description (80+ chars, all different) that shares 3+ words with this check's OCR of the slide, and its reading order (words of 3+ letters) is found as whole OCR words (60% or more) (bad []; weak []); ok fresh Jev calls on each slide PNG: its own alt text describes it (0.6 or more) and the next slide's alt text does not (0.4 or less) (01 ok=True own 0.69 other 0.0; 02 ok=True own 0.81 other 0.01; 03 ok=True own 0.71 other 0.0; 04 ok=True own 0.72 other 0.0; 05 ok=True own 0.85 other 0.01; 06 ok=True own 0.72 other 0.01); ok editable sources (six slide HTML files and beat.json) are present and listed in the manifest with their hashes (); ok stills manifest.json: every listed input and output re-hashes (37 outputs, 56 files re-hashed; all match); ok engine stills check: all of its gates ran and none reports a problem with a slide (cover problems belong to F2) (exit 0; 15 gates; slide problems []); ok engine test --only stills (ran 59 tests, 0 skipped, 0 expected failures; exit 0); FAIL blind vision panel (still): every judge 4.4+ mean, every dimension 4.0+, candidate above comparison and slop controls, three families (6 packs authenticated; candidate ? bytes changed or not found; carousel-r3: no pack row, no open row or no opened key)",
-  "parts": [
-    {
-      "detail": "wrong []",
-      "name": "slide-01.png to slide-06.png exist and are 1080x1350 (ffprobe here)",
-      "ok": true
-    },
-    {
-      "detail": "over []",
-      "name": "30 words or fewer on each slide, counted both from the visible text of the editable source and from this check's OCR of the PNG (every word read, one-letter words included)",
-      "ok": true
-    },
-    {
-      "detail": "small []",
-      "name": "every confidently read word on each slide has a box tall enough for text of 40 px or more (own OCR boxes: 27 px with a capital, digit or ascender, 14 px for x-height-only words)",
-      "ok": true
-    },
-    {
-      "detail": "[]",
-      "name": "the editable source HTML of every slide declares only font sizes of 40 px or more (px, rem, em, pt, font shorthand and clamp values)",
-      "ok": true
-    },
-    {
-      "detail": "9 words: 'A second AI found 45 problems in our work.'",
-      "name": "slide 1 headline is 9 words or fewer (from the source) and the PNG's OCR reads its words as whole words in order (3, or all when shorter)",
-      "ok": true
-    },
-    {
-      "detail": "'What would you ask a second AI to check in your work?'",
-      "name": "the last slide's headline is a real question (ends with ?, starts with an interrogative or auxiliary) and the PNG's OCR reads it (whole words in order)",
-      "ok": true
-    },
-    {
-      "detail": "bad []; weak []",
-      "name": "alt.json has an entry per slide that binds the PNG's SHA-256, is a real description (80+ chars, all different) that shares 3+ words with this check's OCR of the slide, and its reading order (words of 3+ letters) is found as whole OCR words (60% or more)",
-      "ok": true
-    },
-    {
-      "detail": "01 ok=True own 0.69 other 0.0; 02 ok=True own 0.81 other 0.01; 03 ok=True own 0.71 other 0.0; 04 ok=True own 0.72 other 0.0; 05 ok=True own 0.85 other 0.01; 06 ok=True own 0.72 other 0.01",
-      "name": "fresh Jev calls on each slide PNG: its own alt text describes it (0.6 or more) and the next slide's alt text does not (0.4 or less)",
-      "ok": true
-    },
-    {
-      "detail": "",
-      "name": "editable sources (six slide HTML files and beat.json) are present and listed in the manifest with their hashes",
-      "ok": true
-    },
-    {
-      "detail": "37 outputs, 56 files re-hashed; all match",
-      "name": "stills manifest.json: every listed input and output re-hashes",
-      "ok": true
-    },
-    {
-      "detail": "exit 0; 15 gates; slide problems []",
-      "name": "engine stills check: all of its gates ran and none reports a problem with a slide (cover problems belong to F2)",
-      "ok": true
-    },
-    {
-      "detail": "ran 59 tests, 0 skipped, 0 expected failures; exit 0",
-      "name": "engine test --only stills",
-      "ok": true
-    },
-    {
-      "detail": "6 packs authenticated; candidate ? bytes changed or not found; carousel-r3: no pack row, no open row or no opened key",
-      "name": "blind vision panel (still): every judge 4.4+ mean, every dimension 4.0+, candidate above comparison and slop controls, three families",
-      "ok": false
-    }
-  ],
+  "observed": "F1 rendered-source measurement or PNG binding failed: exit 1; ValueError: slide-01.png differs from its fresh source render",
   "passed": false,
   "points": 0,
   "proof": "`O/stills/slide-01.png` to `slide-06.png`, `A/blind/carousel/`",
   "requirement": "Six-slide carousel at 1080x1350. 30 words or fewer per slide, text 40 px or more, slide 1 headline 9 words or fewer, last slide a real question, `alt.json` describes the actual image, editable sources included. Panel (vision): passes section 6.3.",
-  "run_id": "verify-20261120T070014Z-f16d",
-  "seconds": 34.5,
+  "run_id": "verify-20261120T172541Z-e152",
+  "seconds": 0.6,
   "status": "fail",
   "weight": 3,
   "would_pass_without_code_gate": false

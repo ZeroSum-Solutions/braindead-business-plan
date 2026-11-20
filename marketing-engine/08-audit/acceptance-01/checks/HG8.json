@@ -1,15 +1,15 @@
 {
-  "actor": "engine verify (verify-20261120T070014Z-f16d)",
+  "actor": "engine verify (verify-20261120T172541Z-e152)",
   "artefacts": [],
-  "blocker": "data/engine.sqlite holds the same counts as that fresh rebuild in every table (runs may trail the files only by lines created during this run): differences [\"('judgements', False): fresh 644 index 623\", \"('scripts', False): fresh 45 index 29\"]; `engine db verify` (run here) reports counts_equal true with no differences (runs.jsonl lines appended during this run excepted): exit 1; differences [\"scripts: jsonl {'live': 45, 'rehearsal': 10} != sqlite {'live': 29, 'rehearsal': 10}\", \"judgements: jsonl {'live': 644, 'rehearsal': 0} != sqlite {'live': 623, 'rehearsal': 0}\"]; an isolated copy with the derived outputs deleted (calendar and its page, manifest, review page) and no audit folder rebuilds the calendar with `plan build` (rc 0, every non-model field and the weeks summary equal to the real calendar): plan build rc 0; calendar rows 66/66; weeks equal True; the outputs digest in the manifest built at the start of this run equals the digest of the files now (the run changed no example output): 504 files; digest 6d383798505bd3f6; manifest 38759076f72859d7",
+  "blocker": "all first-pass baselines exist before finalizing replay: missing ['I4', 'HG3', 'HG9']; runner must finalize HG8 after all baseline checks finish; an isolated copy with the derived outputs deleted (calendar and its page, manifest, review page) and no audit folder rebuilds the calendar with `plan build` (rc 0, every non-model field and the weeks summary equal to the real calendar): plan build rc 0; calendar rows 66/66; weeks equal True; calendar page valid False",
   "check_file": "08-audit/checks/HG8.py",
-  "checked_at": "2026-11-20T08:28:49Z",
+  "checked_at": "2026-11-20T18:40:26Z",
   "code_gate": {
-    "check_sha256": "440f7aab108ab4e480112ef1713421eb120500426f72b19f6d3e43e51a591c1e",
+    "check_sha256": "ea5f6278e63edf044eb810a57098c4bb07fbbffce7f12b778640c2735b28f069",
     "core_ok": false,
-    "core_reason": "the verifier core changed since its Sol review: ['01-plan/RUBRIC.md', '03-pipelines/verify/astra.py', '03-pipelines/verify/capmeasure.py', '03-pipelines/verify/checklib.py', '03-pipelines/verify/cli.py', '03-pipelines/verify/codegate.py']",
+    "core_reason": "the verifier core changed since its Sol review: ['01-plan/RUBRIC.md', '03-pipelines/verify/__init__.py', '03-pipelines/verify/astra.py', '03-pipelines/verify/capmeasure.py', '03-pipelines/verify/checklib.py', '03-pipelines/verify/cli.py']",
     "ok": false,
-    "reason": "08-audit/checks/HG8.py changed since its Sol review (record 43193b9435e5, now 440f7aab108a)"
+    "reason": "08-audit/checks/HG8.py changed since its Sol review (record 43193b9435e5, now ea5f6278e63e)"
   },
   "command": "bin/engine verify HG8",
   "commands": [
@@ -21,72 +21,86 @@
         "db",
         "verify"
       ],
-      "output_sha256": "110c159307053e2754dc37d3e03a419c11966a189021b4926a5228b71d5c4b70",
-      "output_tail": "6,\n      \"rehearsal\": 59\n    },\n    \"posts\": {\n      \"live\": 0,\n      \"rehearsal\": 24\n    },\n    \"renders\": {\n      \"live\": 0,\n      \"rehearsal\": 0\n    },\n    \"reviews\": {\n      \"live\": 0,\n      \"rehearsal\": 3\n    },\n    \"runs\": {\n      \"live\": 9455,\n      \"rehearsal\": 626\n    },\n    \"scripts\": {\n      \"live\": 45,\n      \"rehearsal\": 10\n    },\n    \"signals\": {\n      \"live\": 189,\n      \"rehearsal\": 133\n    },\n    \"specs\": {\n      \"live\": 0,\n      \"rehearsal\": 24\n    },\n    \"spend\": {\n      \"live\": 9,\n      \"rehearsal\": 1\n    },\n    \"trends\": {\n      \"live\": 99,\n      \"rehearsal\": 45\n    }\n  }\n}\n",
+      "output_sha256": "bbb52e2f30249a7aa4fd776e58b98a756e0ee5f310aaf7739cd575c2c31b3cb9",
+      "output_tail": ",\n      \"rehearsal\": 59\n    },\n    \"posts\": {\n      \"live\": 0,\n      \"rehearsal\": 24\n    },\n    \"renders\": {\n      \"live\": 0,\n      \"rehearsal\": 0\n    },\n    \"reviews\": {\n      \"live\": 0,\n      \"rehearsal\": 3\n    },\n    \"runs\": {\n      \"live\": 10022,\n      \"rehearsal\": 630\n    },\n    \"scripts\": {\n      \"live\": 45,\n      \"rehearsal\": 10\n    },\n    \"signals\": {\n      \"live\": 189,\n      \"rehearsal\": 133\n    },\n    \"specs\": {\n      \"live\": 0,\n      \"rehearsal\": 24\n    },\n    \"spend\": {\n      \"live\": 9,\n      \"rehearsal\": 1\n    },\n    \"trends\": {\n      \"live\": 99,\n      \"rehearsal\": 45\n    }\n  }\n}\n",
       "rc": 1,
-      "secs": 2.1,
+      "secs": 0.4,
       "timed_out": false,
       "truncated": false
     },
     {
       "argv": [
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg8-emptyo-vvmxgago/a/marketing-engine/bin/engine",
+        "sandbox-exec",
+        "-f",
+        "/private/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg8-emptyo-hvjy5r9z/sandbox.sb",
+        "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/bin/python3.12",
+        "-B",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg8-emptyo-hvjy5r9z/a/marketing-engine/bin/engine.py",
         "--root",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg8-emptyo-vvmxgago/a/marketing-engine",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg8-emptyo-hvjy5r9z/a/marketing-engine",
         "plan",
         "build",
         "--no-themes"
       ],
-      "output_sha256": "7d12ba8f14b28f415bc8e3e6db895e63f3a1702a4c55c819a7bd4bc5872dd179",
-      "output_tail": "1 row correct: 2026-11-23 Monday, milestone ZAB-51, owner devin\nPASS Day 53 row correct: 2027-01-14 Thursday, milestone ZAB-45, owner devin\nPASS Day 66 row correct: 2027-01-27 Wednesday, milestone ZAB-45, owner devin\nPASS every row has pillar, milestone link, owner, status; Meagan on camera only in the one video she said yes to\nPASS weekly hours within 40/15/15: 9 full weeks exactly 40/15/15, final partial week (3 days) 18/7/7\ncalendar check: PASS (66 rows in /private/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg8-emptyo-vvmxgago/a/marketing-engine/07-outputs/acceptance-01/calendar.json)\n",
+      "output_sha256": "3eec3eaed0709c8c5ee1f33463faa6f5dfbcf9048ed55afb42f1dffd46085209",
+      "output_tail": "1 row correct: 2026-11-23 Monday, milestone ZAB-51, owner devin\nPASS Day 53 row correct: 2027-01-14 Thursday, milestone ZAB-45, owner devin\nPASS Day 66 row correct: 2027-01-27 Wednesday, milestone ZAB-45, owner devin\nPASS every row has pillar, milestone link, owner, status; Meagan on camera only in the one video she said yes to\nPASS weekly hours within 40/15/15: 9 full weeks exactly 40/15/15, final partial week (3 days) 18/7/7\ncalendar check: PASS (66 rows in /private/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg8-emptyo-hvjy5r9z/a/marketing-engine/07-outputs/acceptance-01/calendar.json)\n",
       "rc": 0,
-      "secs": 1.0,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
     {
       "argv": [
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg8-emptyo-vvmxgago/b/marketing-engine/bin/engine",
+        "sandbox-exec",
+        "-f",
+        "/private/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg8-emptyo-hvjy5r9z/sandbox.sb",
+        "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/bin/python3.12",
+        "-B",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg8-emptyo-hvjy5r9z/b/marketing-engine/bin/engine.py",
         "--root",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg8-emptyo-vvmxgago/b/marketing-engine",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg8-emptyo-hvjy5r9z/b/marketing-engine",
         "verify",
         "index"
       ],
       "output_sha256": "db50a9acdd3e33b76a708084acc14edef9bc9e37ac88acbf979bfda8f403ae6f",
       "output_tail": "{\n  \"bad\": [\n    \"evidence files missing from the phase-2 index: none listed\"\n  ],\n  \"external\": [],\n  \"hash_ok\": 0,\n  \"links\": 0,\n  \"ok\": false,\n  \"page\": \"07-outputs/acceptance-01/review.html\",\n  \"resolved\": 0,\n  \"scripts\": 0,\n  \"unlinked\": []\n}\n",
       "rc": 1,
-      "secs": 1.0,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
     {
       "argv": [
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg8-emptyo-vvmxgago/c/marketing-engine/bin/engine",
+        "sandbox-exec",
+        "-f",
+        "/private/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg8-emptyo-hvjy5r9z/sandbox.sb",
+        "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/bin/python3.12",
+        "-B",
+        "-c",
+        "import json,sys; from pathlib import Path; r=Path(sys.argv[-1]); sys.path.insert(0,str(r/'03-pipelines')); from verify import index; d=index.build(r,phase=1); print(json.dumps(d)); sys.exit(0 if d['ok'] else 1)",
         "--root",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg8-emptyo-vvmxgago/c/marketing-engine",
-        "verify",
-        "index"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg8-emptyo-hvjy5r9z/c/marketing-engine"
       ],
-      "output_sha256": "739eb22f713f2a3f2e99e91e82928102cc5c2173093b95cffed0fc2188f919bf",
-      "output_tail": "{\n  \"bad\": [\n    \"evidence files missing from the phase-2 index: none listed\"\n  ],\n  \"external\": [],\n  \"hash_ok\": 505,\n  \"links\": 505,\n  \"ok\": false,\n  \"page\": \"07-outputs/acceptance-01/review.html\",\n  \"resolved\": 505,\n  \"scripts\": 0,\n  \"unlinked\": []\n}\n",
-      "rc": 1,
-      "secs": 74.4,
+      "output_sha256": "94888d0eb4d1eafb943d7dfe52a20ed15a0b50217adfadc67c5af81bc8b14607",
+      "output_tail": "{\"page\": \"07-outputs/acceptance-01/review.html\", \"ok\": true, \"links\": 520, \"resolved\": 520, \"hash_ok\": 520, \"bad\": [], \"unlinked\": [], \"external\": [], \"scripts\": 0}\n",
+      "rc": 0,
+      "secs": 0.8,
       "timed_out": false,
       "truncated": false
     }
   ],
   "id": "HG8",
   "inputs": {
-    "01-plan/RUBRIC.md": "6009ffd3ed9d6d2c4d01a77ea7b2fb6cc41b125df46fc1d08fea4b78cf9b46ba",
-    "07-outputs/acceptance-01/manifest.json": "840020a127b32dc813ac795af54048ecb0e3a8b44974ab1f558ff14e400c0054"
+    "01-plan/RUBRIC.md": "66ca5aef3285810220f2c4d9e6fe13814f98fe94f196e82d95a1da16b458e6e2",
+    "07-outputs/acceptance-01/manifest.json": "01c087b23cf2e31a9eabbbde22cfbe57f425d25c01668178d4be434a5991e0a9"
   },
-  "inputs_sha256": "9ab897e54a7624e343968f60ce2a98ae9f0abb02cabcb5cac4b8bcefaed14912",
+  "inputs_sha256": "8794b6f20dc993b981e741c005e7cdcc8a24594945e79476729369482411ddc5",
   "judge": "CMD",
   "kind": "gate",
-  "observed": "ok this is a full run that began by deleting the verifier outputs; every rubric row and gate in RUBRIC.md has a record made in this run, none carried over (42 of 42 rows recorded in run verify-20261120T070014Z-f16d; rubric rows 46, loaded 46; stale []; leftover files []; outputs cleared at the start 50); ok score.json and scorecard.md did not exist when this check ran (they are written only after every check has finished) (absent); ok the run's own `engine db rebuild` (data/engine.sqlite rebuilt from the JSONL files at the start; it exits nonzero on unequal counts) exited 0 (rc 0); ok a database built from scratch in a temp folder from copies of every JSONL file has the same row counts as those files (live and rehearsal, every table) (39 table files; None live and None rehearsal rows; differences []); FAIL data/engine.sqlite holds the same counts as that fresh rebuild in every table (runs may trail the files only by lines created during this run) (differences [\"('judgements', False): fresh 644 index 623\", \"('scripts', False): fresh 45 index 29\"]); FAIL `engine db verify` (run here) reports counts_equal true with no differences (runs.jsonl lines appended during this run excepted) (exit 1; differences [\"scripts: jsonl {'live': 45, 'rehearsal': 10} != sqlite {'live': 29, 'rehearsal': 10}\", \"judgements: jsonl {'live': 644, 'rehearsal': 0} != sqlite {'live': 623, 'rehearsal': 0}\"]); ok a second pass of the cheap checks (4 seconds or less each, up to 8), run with fresh command state (no cached result) and an empty audit folder, gives the same verdict and the same sub-checks, with the same results, as the first pass (detail text may carry a live count) (5 re-run (B2, C3, D5, HG2, HG5); differences []); FAIL an isolated copy with the derived outputs deleted (calendar and its page, manifest, review page) and no audit folder rebuilds the calendar with `plan build` (rc 0, every non-model field and the weeks summary equal to the real calendar) (plan build rc 0; calendar rows 66/66; weeks equal True); ok an isolated copy whose O/ is completely empty runs the index builder without a crash or a leftover read: a manifest of 0 files and a review page are written, and the empty tree does not verify (ok false, exit 1) (verify index rc 1; ok False; manifest files 0; was empty True); ok with only the manifest and review page deleted, `verify index` in an isolated copy rebuilds a manifest with the same file list (path, SHA-256, bytes) and the same outputs digest as the files in the real O/ now (rebuilt 505 files, digest 6d383798505bd3f6; real 505, 6d383798505bd3f6); FAIL the outputs digest in the manifest built at the start of this run equals the digest of the files now (the run changed no example output) (504 files; digest 6d383798505bd3f6; manifest 38759076f72859d7); ok planted: the digest changes when one byte of one file changes and not when the list order changes ()",
+  "observed": "ok this is a full run that began by deleting the verifier outputs; every rubric row and gate in RUBRIC.md has a record made in this run, none carried over (42 of 42 rows recorded in run verify-20261120T172541Z-e152; rubric rows 46, loaded 46; stale []; leftover files []; outputs cleared at the start 46); ok score.json and scorecard.md did not exist when this check ran (they are written only after every check has finished) (absent); ok the run's own `engine db rebuild` (data/engine.sqlite rebuilt from the JSONL files at the start; it exits nonzero on unequal counts) exited 0 (rc 0); ok a database built from scratch in a temp folder from copies of every JSONL file has the same row counts as those files (live and rehearsal, every table) (39 table files; None live and None rehearsal rows; differences []); ok data/engine.sqlite holds the same counts as that fresh rebuild in every table (runs may trail the files only by lines created during this run) (differences []); ok `engine db verify` (run here) reports counts_equal true with no differences (runs.jsonl lines appended during this run excepted) (exit 1; differences [\"runs: jsonl {'live': 10022, 'rehearsal': 630} != sqlite {'live': 9995, 'rehearsal': 630}\"]); FAIL all first-pass baselines exist before finalizing replay (missing ['I4', 'HG3', 'HG9']; runner must finalize HG8 after all baseline checks finish); FAIL an isolated copy with the derived outputs deleted (calendar and its page, manifest, review page) and no audit folder rebuilds the calendar with `plan build` (rc 0, every non-model field and the weeks summary equal to the real calendar) (plan build rc 0; calendar rows 66/66; weeks equal True; calendar page valid False); ok an isolated copy whose O/ is completely empty runs the index builder without a crash or a leftover read: a manifest of 0 files and a review page are written, and the empty tree does not verify (ok false, exit 1) (verify index rc 1; ok False; manifest files 0; was empty True); ok with only the manifest and review page deleted, the phase-1 index builder regenerates a validated review page and a manifest with the real file list, hashes, sizes and digest (exit 0; page validates True; rebuilt 520 files; real 520); ok the outputs digest in the manifest built at the start of this run equals the digest of the files now (the run changed no example output) (520 files; digest 7222f3dc9bfe3c9e; manifest 7222f3dc9bfe3c9e); ok planted: the digest changes when one byte of one file changes and not when the list order changes ()",
   "parts": [
     {
-      "detail": "42 of 42 rows recorded in run verify-20261120T070014Z-f16d; rubric rows 46, loaded 46; stale []; leftover files []; outputs cleared at the start 50",
+      "detail": "42 of 42 rows recorded in run verify-20261120T172541Z-e152; rubric rows 46, loaded 46; stale []; leftover files []; outputs cleared at the start 46",
       "name": "this is a full run that began by deleting the verifier outputs; every rubric row and gate in RUBRIC.md has a record made in this run, none carried over",
       "ok": true
     },
@@ -106,22 +120,22 @@
       "ok": true
     },
     {
-      "detail": "differences [\"('judgements', False): fresh 644 index 623\", \"('scripts', False): fresh 45 index 29\"]",
+      "detail": "differences []",
       "name": "data/engine.sqlite holds the same counts as that fresh rebuild in every table (runs may trail the files only by lines created during this run)",
-      "ok": false
-    },
-    {
-      "detail": "exit 1; differences [\"scripts: jsonl {'live': 45, 'rehearsal': 10} != sqlite {'live': 29, 'rehearsal': 10}\", \"judgements: jsonl {'live': 644, 'rehearsal': 0} != sqlite {'live': 623, 'rehearsal': 0}\"]",
-      "name": "`engine db verify` (run here) reports counts_equal true with no differences (runs.jsonl lines appended during this run excepted)",
-      "ok": false
-    },
-    {
-      "detail": "5 re-run (B2, C3, D5, HG2, HG5); differences []",
-      "name": "a second pass of the cheap checks (4 seconds or less each, up to 8), run with fresh command state (no cached result) and an empty audit folder, gives the same verdict and the same sub-checks, with the same results, as the first pass (detail text may carry a live count)",
       "ok": true
     },
     {
-      "detail": "plan build rc 0; calendar rows 66/66; weeks equal True",
+      "detail": "exit 1; differences [\"runs: jsonl {'live': 10022, 'rehearsal': 630} != sqlite {'live': 9995, 'rehearsal': 630}\"]",
+      "name": "`engine db verify` (run here) reports counts_equal true with no differences (runs.jsonl lines appended during this run excepted)",
+      "ok": true
+    },
+    {
+      "detail": "missing ['I4', 'HG3', 'HG9']; runner must finalize HG8 after all baseline checks finish",
+      "name": "all first-pass baselines exist before finalizing replay",
+      "ok": false
+    },
+    {
+      "detail": "plan build rc 0; calendar rows 66/66; weeks equal True; calendar page valid False",
       "name": "an isolated copy with the derived outputs deleted (calendar and its page, manifest, review page) and no audit folder rebuilds the calendar with `plan build` (rc 0, every non-model field and the weeks summary equal to the real calendar)",
       "ok": false
     },
@@ -131,14 +145,14 @@
       "ok": true
     },
     {
-      "detail": "rebuilt 505 files, digest 6d383798505bd3f6; real 505, 6d383798505bd3f6",
-      "name": "with only the manifest and review page deleted, `verify index` in an isolated copy rebuilds a manifest with the same file list (path, SHA-256, bytes) and the same outputs digest as the files in the real O/ now",
+      "detail": "exit 0; page validates True; rebuilt 520 files; real 520",
+      "name": "with only the manifest and review page deleted, the phase-1 index builder regenerates a validated review page and a manifest with the real file list, hashes, sizes and digest",
       "ok": true
     },
     {
-      "detail": "504 files; digest 6d383798505bd3f6; manifest 38759076f72859d7",
+      "detail": "520 files; digest 7222f3dc9bfe3c9e; manifest 7222f3dc9bfe3c9e",
       "name": "the outputs digest in the manifest built at the start of this run equals the digest of the files now (the run changed no example output)",
-      "ok": false
+      "ok": true
     },
     {
       "detail": "",
@@ -150,8 +164,8 @@
   "points": 0,
   "proof": "`A/checks/HG8.json`",
   "requirement": "Verify from an empty `O/` and `A/` rebuilds every score. Deleting `data/engine.sqlite` and running `engine db rebuild` yields identical counts.",
-  "run_id": "verify-20261120T070014Z-f16d",
-  "seconds": 158.6,
+  "run_id": "verify-20261120T172541Z-e152",
+  "seconds": 22.1,
   "status": "fail",
   "weight": 0,
   "would_pass_without_code_gate": false
