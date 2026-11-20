@@ -46,7 +46,7 @@ environment.
 | Claude Haiku 5.5 | `claude -p` | same | none |
 | GPT-6.1 Sol | `codex exec ... < /dev/null`, priority tier | codex 0.170.0 (min) | Claude fresh-context Opus as the second family |
 | GPT-6.2 Astra | `codex exec`, on request only | same | Sol |
-| Gemini 4 Carbon | `agy -p --model gemini-4-carbon-high`; scheduled jobs via :11458 (text only) | agy 1.5.12 (min) | Sol or a Claude subagent |
+| Gemini 4 Neon | `agy -p --model gemini-4-neon-medium`; scheduled jobs via :11458 (text only) | agy 1.5.12 (min) | Sol or a Claude subagent |
 | Gemini 3.8 Flash | `agy`, search and discovery | same | `WebSearch` |
 | Grok | `grok-subscription -p` | n/a | Sol |
 | DeepSeek V4.1 Flash | `codex-deepseek exec`, metered, cap in `budget.json` | n/a | Sonnet 5.5. Never `deepseek-v4-pro`; after two failures, diagnose, then Sol |

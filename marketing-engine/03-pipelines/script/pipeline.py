@@ -407,19 +407,24 @@ def day_hooks(ctx: Ctx, item: dict, event: dict, outliers: list[dict], emb_cache
     deps = ["hooks", sha(rp), item, event["summary"], event["fact_ids"], H.SUPPORT_GATE if hasattr(H, "SUPPORT_GATE") else ""]
 
     def make():
-        def one_round(name: str, feedback: str = "") -> dict:
+        def one_round(name: str, feedback: str = "", allow_questions: bool = False) -> dict:
             variants = ctx.cache(f"day-{day:02d}/{name}.json", lambda: H.generate_variants(
                 day=day, idea=idea, allowed_numbers=nums, outliers=outliers, role_prompt=rp, lanes_=ctx.lanes, cache=emb_cache,
                 facts_text=facts_text, feedback=feedback), deps=deps + [feedback])
             return H.run_day(day=day, idea=idea, facts_text=facts_text, allowed_numbers=nums, outliers=outliers, role_prompt=rp,
                              lanes_=ctx.lanes, handle=ctx.handle, rules=ctx.rules, claims=ctx.claims, brand=ctx.brand, cache=emb_cache,
-                             variants=variants)
+                             variants=variants, allow_questions=allow_questions)
         doc = one_round("variants")
+        only_questions = str(doc.get("error", "")).startswith("only question hooks")
         if "final" not in doc:                                      # one more round, told why the first failed (never more than two)
             first = {"error": doc.get("error"), "generated": doc.get("generated"), "filter_kept": doc.get("filter_kept"),
                      "gate_passed": doc.get("gate_passed")}
             doc = one_round("variants-r2", H.feedback_for(doc))
             doc["first_round"] = first
+            if "final" not in doc and only_questions:             # no statement passed in two rounds: the question that passed is kept
+                doc = one_round("variants", allow_questions=True)
+                doc["first_round"] = first
+                doc["question_kept"] = "no statement hook passed the gates in two rounds"
         if "final" not in doc:                                      # nothing survived: the planner's seed gets the same filters and gates
             seed = item["hook_seed"]
             ok, why, g = H.check_hook(seed, facts_text=facts_text, allowed_numbers=nums, lanes_=ctx.lanes, handle=ctx.handle,
@@ -441,7 +446,9 @@ HOUSE_RULES = """- Sentence case. No emoji. No exclamation marks. No hype words.
 - Alex's other business never appears. Meagan appears on camera only on Day 1 and Day 66 of the whole run: no shot, cut or line puts her in any other video.
 - The first spoken words are the HOOK. Never open with a greeting, "today", a day count or "in this video".
 - The ending is a real question or tomorrow's stakes. Never ask people to like, follow, share, comment or subscribe.
-- Every fact and number comes from the FACTS block. Do not add a detail that is not there; film-only details go in the shots."""
+- Every fact and number comes from the FACTS block. Do not add a detail that is not there; film-only details go in the shots.
+- Within the first two spoken lines, say who is talking and what this is (three friends building an AI business in public). Keep one thread; leave out facts that do not serve it.
+- Speak like a person: no spoken labels ("The catch:"), no internal jargon or status words, no unrelated tease at the end."""
 
 
 def front_for(ctx: Ctx, item: dict, event: dict) -> dict:
@@ -749,7 +756,7 @@ def write_week(ctx: Ctx, plan_items: list[dict], finals: dict[int, dict], hooks_
                             "Scripts drafted by Claude Sonnet 5.5 and Opus 5.5, hook variants by " + (
                                 "DeepSeek V4.1 Flash (person-approved spend)" if any((h.get("generator") or {}).get("lane") == "deepseek" for h in hooks_docs.values())
                                 else "Claude Sonnet 5.5 (DeepSeek was not approved for this batch)")
-                            + ", reviewed by GPT-6.1 Sol and Gemini 4 Carbon.",
+                            + ", reviewed by GPT-6.1 Sol and Gemini 4 Neon.",
                             internal_rehearsal=ctx.rehearsal)
     mf.write_rights_json(wd / "rights.json", rights)             # HG5: every postable file has a rights.json at or above its folder
     models_used = [lanes.SONNET, lanes.OPUS, lanes.SOL_MODEL, lanes.CARBON_MODEL, lanes.GROK_MODEL, ijudge.JEV_MODEL]
@@ -800,6 +807,7 @@ def run_week(ctx: Ctx, workers: int = 3) -> dict:
         h = day_hooks(ctx, it, ev, outliers, emb)
         dr = draft_day(ctx, it, ev, h["final"]["text"], known)
         fin = critique_day(ctx, it, ev, dr, known)
+        fin = {**fin, "front": front_for(ctx, it, ev)}              # the front matter is code, never read back from a cache
         if fin.get("hook_change"):                                  # the critique corrected the hook: hooks.json follows the script
             h = record_hook_change(ctx, it, ev, h, fin["hook_change"])
         ctx.log(f"[day {it['day']}] hook {h['final']['text']!r} lint rounds {len(dr['lint_rounds'])} "

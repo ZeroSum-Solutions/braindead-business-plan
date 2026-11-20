@@ -45,7 +45,7 @@
     "agy": {
       "version": "1.5.12", "policy": "min",
       "probe": {"kind": "cmd", "argv": ["agy", "--version"], "regex": "^(\\d+\\.\\d+\\.\\d+)"},
-      "role": "Gemini 4 Carbon second opinion (`agy -p`)"
+      "role": "Gemini 4 Neon second opinion (`agy -p`)"
     },
     "python": {
       "version": "3.12", "policy": "prefix",

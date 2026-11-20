@@ -24,7 +24,7 @@ Rule: retry once on the same model, then step down one tier; log the step-down i
 | sonnet-5.5 | Claude Sonnet 5.5 | `claude-sonnet-5-5` | default | claude | active | haiku-5.5 |
 | haiku-5.5 | Claude Haiku 5.5 | `claude-haiku-5-5` | default | claude | active | none |
 | sol-6.1 | GPT-6.1 Sol | `gpt-6.1-sol` | xhigh | codex | active | opus-5.5 |
-| carbon-4 | Gemini 4 Carbon | `gemini-4-carbon-high` | high | agy | active | sol-6.1, sonnet-5.5 |
+| carbon-4 | Gemini 4 Neon | `gemini-4-neon-medium` | medium | agy | active | sol-6.1, sonnet-5.5 |
 | flash-3.8 | Gemini 3.8 Flash | `gemini-3.8-flash` | default | agy | active | websearch |
 | grok | Grok | `grok-4.7` | default | grok | active | sol-6.1 |
 | grok-bot | Grok Bot | `grok.com bot` | n/a | external | active | none |
@@ -73,7 +73,7 @@ Rule: retry once on the same model, then step down one tier; log the step-down i
 - Limits: `< /dev/null` always.
 - Fallback note: a fresh-context Claude Opus is the second family when Sol is down.
 
-### Gemini 4 Carbon (`carbon-4`)
+### Gemini 4 Neon (`carbon-4`)
 
 - Host: `agy-cli`. Billing: Google Ultra subscription via agy.
 - Jobs: Blind judge 2 (family google): text, and frames through agy where the probe proves it; Mentor critique B; Whole-corpus reads of outlier transcripts; Creative reviewer.

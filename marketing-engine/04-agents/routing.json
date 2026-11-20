@@ -59,7 +59,7 @@
       "fallback_note": "a fresh-context Claude Opus is the second family when Sol is down"
     },
     "carbon-4": {
-      "name": "Gemini 4 Carbon", "model_id": "gemini-4-carbon-high", "effort": "high", "backend": "agy",
+      "name": "Gemini 4 Neon", "model_id": "gemini-4-neon-medium", "effort": "medium", "backend": "agy",
       "host": "agy-cli", "status": "active", "billing": "Google Ultra subscription via agy",
       "jobs": ["Blind judge 2 (family google): text, and frames through agy where the probe proves it", "Mentor critique B", "Whole-corpus reads of outlier transcripts", "Creative reviewer"],
       "limits": "Text-only through the :11458 proxy (scheduled jobs). Frames and video only through agy, and only where `engine judge probe` shows them accepted.",

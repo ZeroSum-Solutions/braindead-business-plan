@@ -1,7 +1,7 @@
 # Role: mentor
 
 version: mentor-v1.1.0 (2026-11-19). Log this line in every manifest the role writes.
-model: GPT-6.1 Sol (critique A, also the claim checker) and Gemini 4 Carbon (critique B), merged by Opus 5.5.
+model: GPT-6.1 Sol (critique A, also the claim checker) and Gemini 4 Neon (critique B), merged by Opus 5.5.
 Checks: `engine script lint` (S14: both reviewers present, an accepted change that appears in the script, or a stated reason).
 
 ## Job

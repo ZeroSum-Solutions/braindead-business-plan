@@ -4,7 +4,7 @@
   sonnet(...)   Claude Sonnet 5.5  story mining, first drafts            `claude -p`, no tools
   opus(...)     Claude Opus 5.5    planner, final pass, critique merge   `claude -p`, no tools
   sol(...)      GPT-6.1 Sol        critique A                            `codex exec`, read-only, no MCP
-  carbon(...)   Gemini 4 Carbon    critique B                            `agy -p`
+  carbon(...)   Gemini 4 Neon    critique B                            `agy -p`
   grok(...)     Grok               scroll check                          `grok-subscription`
   deepseek(...) DeepSeek V4.1 Flash  50 hook variants                    metered; needs a verifiable SPEND approval, else `NotApproved`
   embed(...)    embeddinggemma     hook retrieval                        local Ollama
@@ -28,7 +28,7 @@ from judge import panel
 
 SONNET, OPUS = ijudge.SONNET, ijudge.OPUS
 SOL_MODEL = "gpt-6.1-sol"
-CARBON_MODEL = "gemini-4-carbon-high"
+CARBON_MODEL = "gemini-4-neon-medium"
 GROK_MODEL = "grok"
 DEEPSEEK_MODEL = "deepseek-flash"
 PIPELINE = "script"

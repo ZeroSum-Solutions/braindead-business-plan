@@ -38,7 +38,7 @@
         "run_id": "judge-20261119T215510Z-059ca7",
         "saw_decoy_only": false
       },
-      "model": "gemini-4-carbon-high",
+      "model": "gemini-4-neon-medium",
       "text": {
         "accepted": true,
         "attempted": true,

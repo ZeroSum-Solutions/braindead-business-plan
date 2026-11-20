@@ -1,7 +1,7 @@
 # script
 
 The daily scripts for the first week (P04, SPEC P3): eight cut sheets, Day 1 to Day 8 (2026-11-23 to 2026-11-30), each tied to a
-real event, each reviewed by GPT-6.1 Sol and Gemini 4 Carbon, each gated by `engine script lint`.
+real event, each reviewed by GPT-6.1 Sol and Gemini 4 Neon, each gated by `engine script lint`.
 
 ## Commands
 
@@ -26,7 +26,7 @@ The week folder holds `day-NN.md`, `day-NN/critique.json`, `day-NN/hooks.json`, 
 | 3 plan | Claude Opus 5.5, Jev gates | events | 8 plan items (pillar, format, ending) and `ideas` rows | script | none |
 | 4 hooks | embeddinggemma, DeepSeek V4.1 Flash, code filter, Jev, Grok | idea, 5 nearest outlier hooks | 50 variants, filter counts, gate answers, pair rank, one final hook, `hooks` row | script | a person's live SPEND approval (DeepSeek is metered; without one Sonnet writes the variants) |
 | 5 draft | Claude Sonnet 5.5 draft, Opus 5.5 final pass, lint repair loop | event, facts, hook, format | cut sheet sections JSON, front matter by code | script | none |
-| 6 critique | GPT-6.1 Sol and Gemini 4 Carbon in parallel, Opus 5.5 merge | cut sheet, facts | `critique.json` (both reviews, accepted changes with applied text, rejections with reasons) | script | none |
+| 6 critique | GPT-6.1 Sol and Gemini 4 Neon in parallel, Opus 5.5 merge | cut sheet, facts | `critique.json` (both reviews, accepted changes with applied text, rejections with reasons) | script | none |
 | 7 write | code | all of the above | `day-NN.md`, `scripts.json`, `manifest.json`, `scripts` rows, `07-outputs/scripts/2026-W48/` | script | a person approves each script before it is recorded |
 
 ## Batches and later weeks

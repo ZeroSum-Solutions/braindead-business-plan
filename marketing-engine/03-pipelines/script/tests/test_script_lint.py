@@ -185,7 +185,7 @@ class Critique(unittest.TestCase):
     def doc(self, **kw):
         d = {"reviewers": {
             "sol": {"model": "gpt-6.1-sol", "family": "openai", "findings": [{"id": "s1", "text": "x"}]},
-            "carbon": {"model": "gemini-4-carbon-high", "family": "google", "findings": [{"id": "c1", "text": "y"}]}},
+            "carbon": {"model": "gemini-4-neon-medium", "family": "google", "findings": [{"id": "c1", "text": "y"}]}},
             "merged": {"accepted": [{"from": "sol", "finding": "s1", "applied_text": "Three of us. No product name yet."}],
                        "rejected": [{"from": "carbon", "finding": "c1", "reason": "the hook already starts on the moment"}], "reason": ""}}
         d.update(kw)

@@ -15,8 +15,8 @@
   "carbon": {
    "family": "google",
    "backend": "agy",
-   "model": "gemini-4-carbon-high",
-   "note": "Gemini 4 Carbon through agy on the Ultra subscription"
+   "model": "gemini-4-neon-medium",
+   "note": "Gemini 4 Neon through agy on the Ultra subscription"
   },
   "grok": {
    "family": "xai",

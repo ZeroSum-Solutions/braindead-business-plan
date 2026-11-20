@@ -196,7 +196,7 @@ BACKENDS: dict[str, Backend] = {
     "codex": Backend("codex", "codex", "codex-cli-oauth", "gpt-6.1-sol", _codex,
                      note="ChatGPT/Codex OAuth; stdin is the prompt, never a bare terminal",
                      flags=FLAGS_CODEX, codex_config=True),
-    "agy": Backend("agy", "agy", "agy-cli", "gemini-4-carbon-high", _agy, note="Antigravity subscription",
+    "agy": Backend("agy", "agy", "agy-cli", "gemini-4-neon-medium", _agy, note="Antigravity subscription",
                    flags=FLAGS_NONE),
     "grok": Backend("grok", "grok-subscription", "grok-subscription", "grok-4.7", _grok,
                     note="SuperGrok subscription wrapper", flags=FLAGS_NONE),

@@ -18,7 +18,7 @@ from .windows import parse_ts
 REPLAY_DIR = Path(__file__).resolve().parent / "replay"
 LABEL = "internal_rehearsal"
 PROMPTS = {"scriptwriter": "scriptwriter-v1.1.0", "mentor": "mentor-v1.1.0", "editor": "editor-v1.1.0"}
-MODELS = {"script": "claude-opus-5-5", "critique": ["gpt-6.1-sol", "gemini-4-carbon-high"], "merge": "claude-opus-5-5"}
+MODELS = {"script": "claude-opus-5-5", "critique": ["gpt-6.1-sol", "gemini-4-neon-medium"], "merge": "claude-opus-5-5"}
 
 
 def _seed_posts(store: Store, doc: dict) -> dict:

@@ -37,8 +37,8 @@ DEFAULT_REGISTRY: dict[str, dict] = {
             "note": "GPT-6.1 Sol through codex exec on the ChatGPT/Codex login"},
     "opus": {"family": "anthropic", "backend": "claude", "model": "claude-opus-5-5",
              "note": "a fresh Opus 5.5 with no memory of the build, through claude -p on Max OAuth"},
-    "carbon": {"family": "google", "backend": "agy", "model": "gemini-4-carbon-high",
-               "note": "Gemini 4 Carbon through agy on the Ultra subscription; the :11458 proxy is text-only"},
+    "carbon": {"family": "google", "backend": "agy", "model": "gemini-4-neon-medium",
+               "note": "Gemini 4 Neon through agy on the Ultra subscription; the :11458 proxy is text-only"},
     "grok": {"family": "xai", "backend": "grok", "model": "grok-4.7",
              "note": "Grok through grok-subscription on SuperGrok"},
 }
@@ -111,11 +111,19 @@ def _run(argv: list[str], stdin_text: str | None, env: dict, timeout: float, cwd
     return p.returncode, p.stdout, p.stderr
 
 
+def turn_budget(base: int, n_images: int) -> int:
+    """Turns a Read-only judge (opus, grok) gets: the base, plus one turn for every six images it must open. A 75-frame
+    product film does not fit the base budget (opus and grok stopped on `max turns` with no ballot). Only the turn
+    limit grows: tools, sandbox and the pack the judge sees do not change."""
+    return base + (n_images + 5) // 6
+
+
 def make_runner(backend: str, *, cwd: Path | None, images: list[Path], scratch: Path,
                 read_files: bool = True) -> models.Runner:
     """A runner for `call_model` that delivers the call the way this judge needs. `scratch` holds the
     Grok prompt file and sits outside `cwd`, so a judge cannot read anything but its own pack."""
     cwd_s = str(cwd) if cwd else None
+    n_images = len(image_files(cwd)) if cwd else 0
 
     def run(argv: list[str], stdin_text: str, env: dict, timeout: float) -> tuple[int, str, str]:
         a = list(argv)
@@ -135,7 +143,7 @@ def make_runner(backend: str, *, cwd: Path | None, images: list[Path], scratch: 
         if backend == "grok":
             pf = scratch / "prompt.txt"
             atomic_write_text(pf, stdin_text)
-            a = ["grok-subscription", "--prompt-file", str(pf), "--output-format", "json", "--max-turns", "8",
+            a = ["grok-subscription", "--prompt-file", str(pf), "--output-format", "json", "--max-turns", str(turn_budget(8, n_images)),
                  "--no-subagents", "--disable-web-search", "--allow", "Read"]
             rc, out, err = _run(a, None, env, timeout, cwd_s, scratch)
             if rc == 0:
@@ -157,12 +165,12 @@ def _codex_hardened(a: list[str]) -> list[str]:
     return a[:i] + ["-c", "mcp_servers={}"] + a[i:]
 
 
-def extra_args_for(backend: str, modality: str) -> list[str]:
+def extra_args_for(backend: str, modality: str, n_images: int = 0) -> list[str]:
     if backend == "codex":
         return ["--sandbox", "read-only"]
     if backend == "claude":
         off = ENV_TEXT_OFF if modality == "text" else ENV_TOOLS_OFF
-        return ["--max-turns", "10", "--disallowedTools", off]
+        return ["--max-turns", str(turn_budget(10, n_images)), "--disallowedTools", off]
     return []
 
 
@@ -339,7 +347,7 @@ def run_judge(pack: Path, judge: str, *, registry: dict | None = None, timeout: 
         images = image_files(cwd) if (cfg["backend"] == "codex" and modality != "text") else []
         needs_read = not (modality == "text" and inline)
         runner = make_runner(cfg["backend"], cwd=cwd, images=images, scratch=scratch, read_files=needs_read)
-        extra = extra_args_for(cfg["backend"], modality)
+        extra = extra_args_for(cfg["backend"], modality, len(image_files(cwd)))
         if not inline and modality == "text" and cfg["backend"] == "claude":
             extra = ["--max-turns", "10", "--disallowedTools", ENV_TOOLS_OFF]
         run = JudgeRun(judge=judge, ok=False)

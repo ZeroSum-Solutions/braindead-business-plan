@@ -49,6 +49,6 @@
   "meagan_on_camera_days": [1, 66],
   "reviewers": {
     "sol": {"family": "openai", "models": ["gpt-6.1-sol"]},
-    "carbon": {"family": "google", "models": ["gemini-4-carbon-high"]}
+    "carbon": {"family": "google", "models": ["gemini-4-neon-medium"]}
   }
 }
