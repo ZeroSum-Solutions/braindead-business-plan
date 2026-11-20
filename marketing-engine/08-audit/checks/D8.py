@@ -29,7 +29,7 @@ PACK = ["manifest.json", "cut-sheet.md", "edl.json", "qc.json", "judge.json", "r
 SECTIONS = ["rights", "proof", "captions", "compare", "overlay", "rules", "privacy", "qc", "request", "files"]
 ABS = re.compile(r"^\s*(?:[a-z][a-z0-9+.\-]*:)?//", re.I)
 NONLOCAL = re.compile(r"^\s*(?:data|blob|javascript|mailto|tel|about):", re.I)
-CSS_EXT = re.compile(r"url\(\s*['\"]?\s*(?:[a-z][a-z0-9+.\-]*:)?//|@import\b", re.I)
+CSS_TOKEN = re.compile(r'''/\*.*?\*/|"(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\])*'|(?:\\(?:[0-9a-f]{1,6}[ \t\r\n\f]?|[^\r\n\f])|[-\w])+|\s+|.''', re.I | re.S)
 URL_ATTRS = ("src", "href", "poster", "data", "srcset", "background", "action", "formaction")
 # Verifier-owned specification, from 05-brand/claims.md, 'The nine rules'.
 RULES = (
@@ -205,6 +205,70 @@ def local_file(base, name):
     return p if p.is_relative_to(base.resolve()) and p.is_file() else None
 
 
+def css_unescape(text):
+    def replace(m):
+        if m[1]:
+            code = int(m[1], 16)
+            return chr(code) if 0 < code <= 0x10ffff else "\ufffd"
+        return "" if m[2] in "\r\n\f" else m[2]
+    return re.sub(r"\\(?:([0-9a-f]{1,6})[ \t\r\n\f]?|([\s\S]))", replace, text, flags=re.I)
+
+
+def css_refs(text):
+    tokens = [m[0] for m in CSS_TOKEN.finditer(text) if not m[0].isspace() and not m[0].startswith("/*")]
+    i = 0
+    while i < len(tokens):
+        imported = tokens[i] == "@" and i+1 < len(tokens) and css_unescape(tokens[i+1]).casefold() == "import"
+        if imported:
+            i += 2
+        wrapped = i+1 < len(tokens) and css_unescape(tokens[i]).casefold() == "url" and tokens[i+1] == "("
+        if not imported and not wrapped:
+            i += 1
+            continue
+        i += 2 if wrapped else 0
+        if i >= len(tokens):
+            raise ValueError("missing CSS destination")
+        token = tokens[i]
+        if len(token) >= 2 and token[0] in "\"'" and token[-1] == token[0]:
+            url = css_unescape(token[1:-1])
+            i += 1
+        elif wrapped:
+            start = i
+            while i < len(tokens) and tokens[i] != ")":
+                if tokens[i] == "(":
+                    raise ValueError("invalid CSS destination")
+                i += 1
+            url = css_unescape("".join(tokens[start:i]))
+        else:
+            raise ValueError("invalid CSS import")
+        if not url or (wrapped and (i >= len(tokens) or tokens[i] != ")")):
+            raise ValueError("incomplete CSS destination")
+        i += int(wrapped)
+        yield url, imported
+
+
+def style_assets(ctx, base, styles):
+    pending, seen, bad = list(styles), set(), []
+    while pending:
+        parent, text = pending.pop()
+        try:
+            for url, imported in css_refs(text):
+                u = urlsplit(url)
+                if not imported and (u.scheme == "data" or (not u.path and url.startswith("#"))):
+                    continue
+                f = (parent / unquote(u.path)).resolve()
+                if u.scheme or u.netloc or not u.path or not f.is_relative_to(base.resolve()) or not f.is_file():
+                    bad.append(f"css destination: {url[:40]}")
+                elif imported and f not in seen:
+                    seen.add(f)
+                    pending.append((f.parent, ctx.text(f)))
+                else:
+                    ctx.sha(f)
+        except (OSError, ValueError):
+            bad.append("CSS destination scan failed")
+    return bad
+
+
 def isolated(tmp, argv, *, render_server=False):
     """OS enforcement also covers nested render tools and computed browser requests."""
     if not shutil.which("sandbox-exec"):
@@ -264,9 +328,12 @@ with sync_playwright() as pw:
       navigator.sendBeacon = () => { deny('beacon'); };
       if(navigator.serviceWorker) navigator.serviceWorker.register = () => { deny('service worker'); };
       window.__d8media = [];
+      const record = (v,kind) => window.__d8media.push({id:v.id,kind,src:v.currentSrc,t:v.currentTime,
+        clock:performance.now(),paused:v.paused,seeking:v.seeking,rate:v.playbackRate});
       for (const kind of ['play','pause','seeking','seeked']) document.addEventListener(kind, e => {
-        if(e.target instanceof HTMLMediaElement) window.__d8media.push({id:e.target.id,kind,src:e.target.currentSrc,t:e.target.currentTime,clock:performance.now()});
+        if(e.target instanceof HTMLMediaElement) record(e.target,kind);
       }, true);
+      setInterval(()=>document.querySelectorAll('#vCut,#vOrig').forEach(v=>record(v,'progress')),50);
     })()""")
     def route(r):
         u = urlsplit(r.request.url)
@@ -339,6 +406,28 @@ with sync_playwright() as pw:
             end=p.locator('#vCut').evaluate('(v)=>v.currentTime')
             require(b-0.05<=end<=b+0.35 and events[-1]['clock']-cp[0]['clock']>=(b-a-0.4)*1000)
             require(any(e['id']=='vOrig' and e['kind']=='seeked' and abs(e['t']-ex['after']['x_s'])<0.35 for e in events))
+            oe=[e for e in events if e['id']=='vOrig' and e['clock']>=op[0]['clock']]
+            join=next(e['clock'] for e in oe if e['kind']=='seeked' and abs(e['t']-ex['after']['x_s'])<0.35)
+            def played(samples, start, end):
+                spans=[]; seconds=0
+                for x,y in zip(samples,samples[1:]):
+                    dt=(y['clock']-x['clock'])/1000; advance=y['t']-x['t']
+                    if (x['paused'] or x['seeking'] or y['seeking'] or abs(x['rate']-1)>0.01 or abs(y['rate']-1)>0.01
+                            or not 0<dt<=0.25 or not 0<advance<=dt+0.1 or abs(advance-dt)>0.1): continue
+                    lo,hi=max(start,x['t']),min(end,y['t'])
+                    if hi>lo:
+                        spans.append((lo,hi)); seconds+=dt*(hi-lo)/advance
+                covered=0; edge=start
+                for lo,hi in sorted(spans):
+                    covered+=max(0,hi-max(lo,edge)); edge=max(edge,hi)
+                need=end-start-min(0.35,(end-start)/5)
+                require(end>start and covered>=need and seconds>=need)
+                require(not any(e['kind']=='pause' and e['t']<end-0.15 for e in samples))
+            played([e for e in events if e['id']=='vCut' and e['clock']>=cp[0]['clock']], a, b)
+            played([e for e in oe if e['clock']<join], origin,
+                   ex['before']['x_s']+ex['before']['src_e']-ex['before']['src_s'])
+            played([e for e in oe if e['clock']>=join], ex['after']['x_s'],
+                   ex['after']['x_s']+min(b-c['out_t'],ex['after']['src_e']-ex['after']['src_s']))
             binding(p.locator('#vCut'), ['proxy-480.mp4','final-9x16.mp4'])
             binding(p.locator('#vOrig'), ['original-excerpts-360.mp4'])
     test('replay', replay)
@@ -349,6 +438,11 @@ with sync_playwright() as pw:
             require(phone.locator('video').evaluate('(v)=>v.videoWidth>0 && v.getBoundingClientRect().width>0'))
             binding(phone.locator('video'), ['proxy-480.mp4','final-9x16.mp4'])
             svg=phone.locator('svg'); require(svg.is_visible() and svg.get_attribute('viewBox')=='0 0 1080 1920')
+            video=phone.locator('video').bounding_box(); overlay=svg.bounding_box()
+            require(video and overlay and all(abs(video[k]-overlay[k])<=1 for k in ('x','y','width','height')))
+            corners=svg.evaluate('(s)=>[[0,0],[1080,0],[1080,1920],[0,1920]].map(([x,y])=>{let p=new DOMPoint(x,y).matrixTransform(s.getScreenCTM());return [p.x,p.y]})')
+            require(all(abs(x-(video['x']+u*video['width']))<=1 and abs(y-(video['y']+v*video['height']))<=1
+                        for (x,y),(u,v) in zip(corners, ((0,0),(1,0),(1,1),(0,1)))))
             rects=phone.locator('svg rect').evaluate_all("""(rs)=>rs.map(r=>{
               let b=r.getBoundingClientRect(),s=getComputedStyle(r),opacity=1,shown=true;
               for(let e=r;e;e=e.parentElement){let c=getComputedStyle(e);opacity*=+c.opacity;shown&&=c.display!=='none'}
@@ -359,6 +453,7 @@ with sync_playwright() as pw:
                 return ctx.getImageData(0,0,1,1).data[3]/255*alpha*opacity>=0.05;
               };
               return {x:+r.getAttribute('x'),y:+r.getAttribute('y'),w:+r.getAttribute('width'),h:+r.getAttribute('height'),
+                rendered:{x:b.x,y:b.y,width:b.width,height:b.height},
                 fill:paint(s.fill,+s.fillOpacity),stroke:+parseFloat(s.strokeWidth)>0&&paint(s.stroke,+s.strokeOpacity),
                 visible:shown&&b.width>0&&b.height>0&&s.visibility==='visible'};
             })""")
@@ -366,6 +461,11 @@ with sync_playwright() as pw:
             for band in bands+[zones['adopted']['caption_band']]:
                 require(any(r['visible'] and abs(r['x']-band['x'][0])<1 and abs(r['y']-band['y'][0])<1
                             and abs(r['w']-(band['x'][1]-band['x'][0]))<1 and abs(r['h']-(band['y'][1]-band['y'][0]))<1
+                            and all(abs(r['rendered'][k]-want)<=1 for k,want in (
+                                ('x',video['x']+band['x'][0]/1080*video['width']),
+                                ('y',video['y']+band['y'][0]/1920*video['height']),
+                                ('width',(band['x'][1]-band['x'][0])/1080*video['width']),
+                                ('height',(band['y'][1]-band['y'][0])/1920*video['height'])))
                             and (r['fill'] or r['stroke']) for r in rects))
             require(any(r['visible'] and r['fill'] and r['w']>=1000 and r['h']>=200 for r in rects))
     test('overlays', overlays)
@@ -467,6 +567,7 @@ def media_fingerprint(ctx, tmp, path, stem):
     return rows
 
 
+# Preserve each masking round's encode: combining rounds changes decoded recovery hashes.
 MASK_REPLAY = '''
 def replay_masks(clip, expected, work, *, keep_audio=False):
     from cut import sensitive as sens
@@ -534,8 +635,9 @@ def preview_media(ctx, tmp, pack, edl, excerpts):
         graph = []
         for i, (a, b) in enumerate(merged):
             scale = "" if masks else ",scale=108:192:flags=area"
-            graph += [f"[0:v]trim=start={a:.6f}:end={b:.6f},setpts=PTS-STARTPTS{scale}[v{i}]",
-                      f"[0:a]atrim=start={a:.6f}:end={b:.6f},asetpts=PTS-STARTPTS[a{i}]"]
+            start, end = (f"{t:.4f}" if masks else f"{t:.6f}" for t in (a, b))
+            graph += [f"[0:v]trim=start={start}:end={end},setpts=PTS-STARTPTS{scale}[v{i}]",
+                      f"[0:a]atrim=start={start}:end={end},asetpts=PTS-STARTPTS[a{i}]"]
         graph.append("".join(f"[v{i}][a{i}]" for i in range(len(merged))) + f"concat=n={len(merged)}:v=1:a=1[v][a]")
         reference = work / ("source-excerpts.mp4" if masks else "source-excerpts.mkv")
         codecs = (["-c:v", "libx264", "-preset", "fast", "-crf", "16", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "96k"]
@@ -558,6 +660,14 @@ replay_masks(Path(sys.argv[2]), json.loads(sys.argv[3]), Path(sys.argv[4]), keep
             if not c.ok:
                 raise ValueError("excerpt masks could not be independently validated")
             reference = masked / "validated.mp4"
+            proxy = work / "source-proxy.mp4"
+            c = scratch_sh(ctx, tmp, ["ffmpeg", "-nostdin", "-v", "error", "-xerror", "-y", "-i", reference,
+                                     "-vf", "scale=360:640:flags=lanczos,setsar=1", "-c:v", "libx264", "-preset", "slow",
+                                     "-b:v", "110k", "-maxrate", "165k", "-bufsize", "300k", "-pix_fmt", "yuv420p", "-r", "30",
+                                     "-c:a", "aac", "-b:a", "28k", "-ac", "1", "-movflags", "+faststart", proxy], timeout=180, cache=False)
+            if not c.ok:
+                raise ValueError("masked source proxy did not encode")
+            reference = proxy
         final = pack / "final-9x16.mp4"
         ctx.sha(final)
         proposed, pd = same_media(media_snapshot(ctx, tmp, final, "final"),
@@ -601,13 +711,14 @@ def review_parts(ctx, v):
         parsed = False
     ext = [f"<{tag} {k}={u[:40]}>" for tag, k, u in pg.urls if ABS.match(u) and not (tag == "a" and k == "href")]
     base = ctx.path(daylib.rel(v))
+    styles = [(base, s) for s in pg.styles]
     for tag, key, url in pg.urls:
         f = local_file(base, url) if url and not urlsplit(url).scheme and not ABS.match(url) else None
         if f and ((tag == "script" and key == "src") or f.suffix.lower() == ".js"):
             pg.scripts.append(ctx.text(f))
         if f and f.suffix.lower() == ".css":
-            pg.styles.append(ctx.text(f))
-    ext += [f"css: {m.group(0)[:30]}" for s in pg.styles for m in CSS_EXT.finditer(s)]
+            styles.append((f.parent, ctx.text(f)))
+    ext += style_assets(ctx, base, styles)
     ext += script_network(ctx, pg.scripts)
     loc = sorted({re.split(r"[?#]", u)[0] for _tag, _k, u in pg.urls if u and not ABS.match(u) and not NONLOCAL.match(u) and re.split(r"[?#]", u)[0]})
     gone = [u for u in loc if not local_file(base, u)]
@@ -890,10 +1001,53 @@ def revision_media(ctx, tmp, base, new, edl, reference):
             old = frame(base / "final-9x16.mp4", at, f"old-{i}.gray")
             refs = [frame(source, src_at+shift/30, f"source-{i}-{shift}.gray", transform) for shift in (-1, 0, 1)]
             scores.append((max(correlation(actual, r) for r in refs), max(correlation(old, r) for r in refs)))
-        ok = all(a >= 0.90 for a, _ in scores) and any(a-b >= 0.05 for a, b in scores)
+        # Speech proves the revision changed; stationary source footage can match both renders.
+        old_matches = all(b >= 0.90 for _, b in scores)
+        ok = all(a >= 0.90 for a, _ in scores) and (old_matches or any(a-b >= 0.05 for a, b in scores))
         return ok, f"source speech {min(a for a, _ in audio_scores):.3f}; source frames {min(a for a, _ in scores):.3f}; frames distinguish old render {any(a-b >= 0.05 for a, b in scores)}"
     except Exception as exc:
         return False, f"media comparison failed: {type(exc).__name__}"
+
+
+EDL_REPLAY_CHILD = '''import json, runpy, sys
+from pathlib import Path
+root, version, output = Path(sys.argv[1]), sys.argv[2], Path(sys.argv[3])
+sys.path.insert(0, str(root / "03-pipelines"))
+from cut import edl as edlmod
+built, build = [], edlmod.build_edl
+def capture(*args, **kwargs):
+    result = build(*args, **kwargs)
+    built.append(result)
+    return result
+edlmod.build_edl = capture
+sys.argv = [str(root / "bin/engine.py"), "--root", str(root), "cut", "replay", "--day", "01", "--version", version]
+try:
+    runpy.run_path(sys.argv[0], run_name="__main__")
+except SystemExit as exc:
+    if exc.code not in (None, 0):
+        raise
+if len(built) != 1:
+    raise ValueError("cut replay did not rebuild exactly one EDL")
+output.write_text(json.dumps(built[0], sort_keys=True))
+'''
+
+
+def edl_replay_part(ctx, tmp):
+    name = "current engine cut replay rebuilds the canonical EDL from stored inputs offline, independently compared, packs intact"
+    try:
+        day = tmp / daylib.DAY
+        before = pack_snapshot(day)
+        ver = max(int(v[1:]) for v in before)
+        canonical = json.loads((day / f"v{ver}/edl.json").read_text())
+        work = tmp / f"edl-replay-v{ver}"
+        work.mkdir()
+        rebuilt = work / "rebuilt.json"
+        c = scratch_sh(ctx, tmp, [sys.executable, "-c", EDL_REPLAY_CHILD, tmp, ver, rebuilt], timeout=600, cache=False)
+        same = rebuilt.is_file() and json.loads(rebuilt.read_text()) == canonical
+        intact = pack_snapshot(day) == before
+        return name, bool(c.ok and same and intact), f"v{ver}; exit {c.rc}; independently identical EDL {same}; packs intact {intact}"
+    except Exception as exc:
+        return name, False, f"{type(exc).__name__}: {str(exc)[:160]}"
 
 
 RENDER_CHILD = MASK_REPLAY + '''import json, sys
@@ -1051,6 +1205,7 @@ def retime_parts(ctx):
     except Exception as exc:  # noqa: BLE001 - a timing run that cannot run proves nothing
         parts.append(("v2, v3 and the kill-and-replay re-timed in a scratch root", False, f"{type(exc).__name__}: {str(exc)[:160]}"))
     finally:
+        parts.append(edl_replay_part(ctx, tmp))
         parts.append(recovery_part(ctx, tmp))
         checklib.rmtree(tmp)
     return parts

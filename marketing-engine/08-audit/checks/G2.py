@@ -21,20 +21,31 @@ from verify.ctx import ACCEPT
 E = f"07-outputs/{ACCEPT}/email"  # standalone probe default; run(ctx) always uses ctx.O
 PRICE = re.compile(r"[$€£]\s?\d|\b\d[\d,.]*\s?(?:usd|dollars?|eur|gbp)\b|\bper\s+(?:month|seat|user|year)\b|\bfree trial\b|\bdiscount\b", re.I)
 PROMISE = re.compile(r"\bguarantee[sd]?\b|\byou(?:'ll| will) (?:get|make|earn|grow|double|triple|save)\b|\bdouble your\b|\b\d+x\b|\bfirst page of google\b|\bno risk\b", re.I)
+URL = re.compile(r"https?://[^\s)>\]]+")
+LEAVE = r"(?:opt[- ]out|unsubscribe)"
 STOP = r"I(?:\s+will|['’]ll)\s+stop(?:\s+(?:writing|emailing|sending\s+(?:notes|emails|mail))(?:\s+(?:to\s+)?you)?)?(?=\s*(?:[.?!;,\n]|$))"
 OPT = re.compile(
     r"\b(?:would you rather not (?:(?:get|receive) (?:any |more |these |my |further )?(?:notes|emails|mail)(?: (?:like this|from me|again))*|hear from me(?: again)?)\?\s*)?"
-    r"(?<!not )(?<!never )(?<!n't )(?:"
+    r"(?:"
     r"(?:to (?:opt[- ]out|unsubscribe),?\s+|(?:opt[- ]out|unsubscribe) by\s+)(?:reply|respond)(?:ing)?(?:\s+with)?\s+[\"“‘']?(?:no|stop|unsubscribe)[\"”’']?(?!\w)|"
     r"(?:reply|respond)(?:\s+with)?\s+[\"“‘']?(?:stop|unsubscribe)[\"”’']?(?!\w)(?:\s+and\s+" + STOP + r")?|"
     r"(?:reply|respond)(?:\s+with)?\s+[\"“‘']?no[\"”’']?(?!\w)\s+(?:and\s+" + STOP + r"|to (?:opt[- ]out|unsubscribe|stop receiving (?:notes|emails|mail)))|"
-    r"(?:say so|tell me|let me know|reply)\s+and\s+" + STOP + r")", re.I)
+    r"(?:say so|tell me|let me know|reply)\s+and\s+" + STOP + r"|"
+    r"(?:to " + LEAVE + r",?\s+(?:(?:click|visit|use|follow)\s+)?|" + LEAVE + r"(?:\s+(?:here|at|link))?\s*:?\s+)" + URL.pattern + r"|"
+    r"(?:click|visit|use|follow)\s+" + URL.pattern + r"\s+to " + LEAVE + r"\b|"
+    r"(?:click|visit|use|follow)\s+(?:(?:this|the)\s+)?link\s+to " + LEAVE + r"\s*:\s*" + URL.pattern + r")", re.I)
+MAIL = r"(?:(?:any|more|these|my|further)\s+)*(?:notes|emails|mail)\b"
+PREFERENCE = re.compile(
+    r"\bif you (?:(?:do not|don['’]t) want " + MAIL + r"|would rather not (?:(?:get|receive) " + MAIL + r"|hear from me)|are not interested in " + MAIL + r")(?:\s+(?:like this|from me|again|anymore))*\s*,?\s*|"
+    r"\bif you(?: are|['’]re) not interested\s*,?\s*(?=(?:please\s+)?(?:reply|respond|say so|tell me|let me know)\b)|"
+    r"\bwould you rather not (?:(?:get|receive) " + MAIL + r"|hear from me)(?:\s+(?:like this|from me|again))*\?\s*", re.I)
+NEGATION = r"(?:\b(?:not|never|cannot|unable)\b|\b\w+n['’]t\b)"
 ADDR = re.compile(r"\b\d{1,6}[ \t]+[A-Za-z0-9.' -]+?,[ \t]*[A-Za-z .'-]+,[ \t]*[A-Z]{2}[ \t]+\d{5}(?:-\d{4})?\b")
-URL = re.compile(r"https?://[^\s)>\]]+")
 BRAND = re.compile(r"game[- ]?changer|revolutioni[sz]e|!|synerg|cutting[- ]edge|world[- ]class", re.I)
-CTA = re.compile(r"\b(?:please (?:reply|send|forward|let)|reply (?:with|to)|let me know|send me|forward (?:this|it)|book (?:a|your)|schedule (?:a|your))\b", re.I)
-ACTION = r"(?:reply|respond|send|forward|share|provide|tell|give|confirm|choose|pick|book|schedule|reserve|register|buy|purchase|download|click|sign up|let me know)\b"
+CTA = re.compile(r"\b(?:(?:please|kindly) (?:reply|send|forward|let|call|phone|text|email|contact)|reply (?:with|to)|let me know|send me|forward (?:this|it)|book (?:a|your)|schedule (?:a|your))\b", re.I)
+ACTION = r"(?:reply|respond|send|forward|share|provide|tell|give|confirm|choose|pick|book|schedule|reserve|register|buy|purchase|download|click|call|phone|text|email|contact|sign up|let me know)\b"
 QUESTION = r"(?:could|would|can|will|do|does|did|are|is|have|has)\b"
+POLITE = r"(?:(?:please|kindly)\s+)*"
 GREET = re.compile(r"^\s*(?:hi|hello|dear|hey)\b[^\n]{0,40},?\s*$", re.I)
 FAMILIAR = re.compile(r"\blove (?:your|what you)|\b(?:big|huge) fan\b|\bi (?:came across|stumbled|noticed you)\b|\bhope (?:this|you)\b|\bjust (?:reaching out|checking in|touching base|following up)\b|\bcircling back\b|\bas (?:promised|discussed|agreed)\b|\bour (?:chat|call|conversation)\b", re.I)
 WARM_FILLER = re.compile(r"\bas (?:promised|discussed|agreed)\b|\b(?:big|huge) fan\b|\bhope (?:this|you)|\bjust (?:checking in|touching base)\b", re.I)
@@ -45,15 +56,37 @@ def links_of(body):
     return [u.rstrip(".,;:'\"") for u in URL.findall(body)]
 
 
+def optouts_of(body):
+    """Validate the instruction's clause, including negation outside the matched mechanism."""
+    text = PREFERENCE.sub(" ", URL.sub(" ", body))
+    if re.search(NEGATION + r"(?:\s+(?:ever|really|actually|possibly|to))*\s+" + LEAVE + r"\b", text, re.I):
+        return []
+    valid = []
+    for m in OPT.finditer(body):
+        before = re.split(r"[.?!;]|\n\s*\n", body[:m.start()])[-1]
+        condition, comma, instruction = before.partition(",")
+        if (comma and re.match(r"\s*if\b", condition, re.I)
+                and not re.search(r"\b(?:unsubscrib\w*|opt[- ]out|stop|say so|" + ACTION + ")", condition, re.I)):
+            before = instruction
+        after = "" if m.group().endswith((".", "?", "!", ";")) else re.split(r"[.?!;]|\n\s*\n", body[m.end():], maxsplit=1)[0]
+        if re.search(NEGATION, PREFERENCE.sub(" ", URL.sub(" ", before + m.group() + after)), re.I):
+            return []
+        valid.append(m)
+    return valid
+
+
 def asks_of(body, sender=""):
     """Exclude exact sender signature lines and opt-out instructions; retain every other request."""
     if sender:
         body = "\n".join(line for line in body.splitlines() if line.strip() != sender)
-    t = OPT.sub(" ", URL.sub(" ", body))
-    clauses = re.split(r"(?<=[.?!])\s+|[;\n]+|(?:,\s*|\b(?:and|or|then|also)\s+)(?=(?:please\s+)?(?:" + ACTION + "|" + QUESTION + "))", t, flags=re.I)
+    for m in reversed(optouts_of(body)):
+        body = body[:m.start()] + " " + body[m.end():]
+    t = URL.sub(" ", body)
+    t = re.sub(r"\b(?:who|which|that)\s+(?:(?:will|would|can|could|may|might|must|should)\s+)*" + ACTION, " ", t, flags=re.I)
+    clauses = re.split(r"(?<=[.?!])\s+|[;\n]+|(?:,\s*|\b(?:and|or|then|also)\s+)(?=" + POLITE + "(?:" + ACTION + "|" + QUESTION + "))", t, flags=re.I)
     asks = []
     for clause in clauses:
-        n = max(clause.count("?"), len(CTA.findall(clause)), int(bool(re.match(r"\s*(?:please\s+)?(?:" + ACTION + "|" + QUESTION + ")", clause, re.I))))
+        n = max(clause.count("?"), len(CTA.findall(clause)), int(bool(re.match(r"\s*" + POLITE + "(?:" + ACTION + "|" + QUESTION + ")", clause, re.I))))
         asks.extend([clause.strip()] * n)
     return asks
 
@@ -106,7 +139,7 @@ def lint(raw: bytes, kind_hint=None):
     asks = asks_of(body, fname)
     if len(asks) != 1:
         bad.append(f"E03 {len(asks)} asks (exactly one required)")
-    if not OPT.search(body):
+    if not optouts_of(body):
         bad.append("E05 no opt-out")
     subj = str(m.get("Subject", "")).strip()
     text = subj + "\n" + body
@@ -139,6 +172,34 @@ def lint(raw: bytes, kind_hint=None):
     elif kind == "warm" and re.sub(r"\s+", " ", str(m.get("X-ZS-Relationship-Text"))).strip().lower() not in re.sub(r"\s+", " ", body).lower():
         bad.append("E16 relationship not in the message")
     return bad, len(words)
+
+
+def request_controls_part(drafts):
+    missed = []
+    requests = ("Please call me tomorrow.", "Call me tomorrow.", "Please phone me tomorrow.",
+                "Please text me tomorrow.", "Please email me tomorrow.", "Please contact me tomorrow.",
+                "Kindly call me tomorrow.", "Please kindly call me tomorrow.")
+    for p in drafts:
+        for request in requests:
+            m = BytesParser(policy=policy.default).parsebytes(p.read_bytes())
+            m.set_content(m.get_content() + "\n" + request + "\n")
+            if "E03" not in {e.split()[0] for e in lint(m.as_bytes())[0]}:
+                missed.append(f"{p.name}: {request}")
+    footers = (("If you are not interested, reply STOP.", True),
+               ("If you are not interested reply STOP.", True),
+               ("If you're not interested, reply STOP.", True),
+               ("If you are not interested, tell me and I will stop.", True),
+               ("If this is not relevant, say so and I will stop.", True),
+               ("If this is not relevant, do not reply STOP.", False),
+               ("If you are not interested, do not reply STOP.", False),
+               ("If you are not interested in unsubscribing, reply STOP.", False),
+               ("If you are not interested, reply STOP but I will not stop emailing you.", False),
+               ("If you are not interested, reply STOP. You cannot unsubscribe.", False))
+    for footer, valid in footers:
+        if bool(optouts_of(footer)) != valid or (valid and asks_of(footer)):
+            missed.append(footer)
+    return ("independent extra-request controls require E03 on every draft; recipient preferences permit affirmative opt-outs but action negations fail",
+            bool(drafts) and not missed, f"{len(requests) * len(drafts)} extra-request and {len(footers)} opt-out controls; missed {missed[:3]}")
 
 
 SCEN = {   # id: (allowed, executed, refusal codes that must be present, sink count after)
@@ -520,6 +581,9 @@ def preflight_part(ctx, email, cold):
 
 
 def source_evidence_part(ctx, email, cold):
+    def norm(text):
+        return re.sub(r"\s+", " ", text.translate(str.maketrans("‘’“”", "''\"\""))).strip().lower()
+
     ev = ctx.json(f"{email}/evidence-check.json", {}) or {}
     drift, quote_bad = [], []
     for d in ev.get("drafts", []):
@@ -530,14 +594,14 @@ def source_evidence_part(ctx, email, cold):
             drift.append(d.get("draft"))
     for p in cold:
         m = BytesParser(policy=policy.default).parsebytes(p.read_bytes())
-        q = re.sub(r"\s+", " ", m.get("X-ZS-Source-Quote", "")).strip()
+        q = norm(str(m.get("X-ZS-Source-Quote", "")))
         su = str(m.get("X-ZS-Source-Url", "")).strip()
         if not public_source(su):
             quote_bad.append(f"{p.name}: non-public source")
             continue
         snaps = [s for s in (ev.get("drafts") or []) if s.get("url") == su]
-        txt = re.sub(r"\s+", " ", ctx.text(f"{email}/evidence/{snaps[0]['snapshot']}")) if snaps else ""
-        if not q or q.lower() not in txt.lower():
+        txt = norm(ctx.text(f"{email}/evidence/{snaps[0]['snapshot']}")) if snaps else ""
+        if not q or q not in txt:
             quote_bad.append(p.name)
     return ("each cold draft cites a public source host, its quote is found in the stored snapshot of its URL, and each snapshot re-hashes to the evidence record",
             len(cold) >= 6 and not drift and not quote_bad, f"hash/source drift {drift}; quote/source failures {quote_bad}")
@@ -584,6 +648,7 @@ def run(ctx):
                 subject_missed.append(f"{p.name}: {rule}")
     parts.append(("subject-only price and promise controls fail this check's own lint on E09 and E08 for every draft",
                   bool(good) and not subject_missed, f"{2 * len(good)} controls; missed {subject_missed[:3]}"))
+    parts.append(request_controls_part(good))
     parts.append(checklib.eng_part(ctx, "engine email lint --expect-fail on the planted bad drafts: each fails on its planted rule", "email", "lint", "--expect-fail", *[str(p.relative_to(ctx.root)) for p in badp]))
     cold = [p for p in good if str(msgs[p.name].get("X-ZS-Kind") or "").strip().lower() == "cold"]
     parts.append(source_evidence_part(ctx, E, cold))

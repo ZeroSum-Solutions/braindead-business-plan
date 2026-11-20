@@ -10,7 +10,7 @@ from unittest import mock
 from _lib.hashing import sha256_file
 from _lib.tests.helpers import REAL_ROOT
 from verify import astra, checklib, codegate, ctx as ctxmod, decisions, findings, runner
-from verify.tests.test_verify import Tmp
+from verify.tests.test_verify import Tmp, decision_card
 
 
 class ReviewTurnTests(Tmp):
@@ -137,6 +137,19 @@ class DispositionFingerprintTests(RootCase):
         path.write_text(path.read_text().replace("`review.write` overwrote", "A different operation overwrote"))
         self.assertEqual(self.compile()["P11R-B2"]["status"], "open")
 
+    def test_explicit_reviewer_fingerprint_binds_a_paraphrase_and_rejects_another_cause(self):
+        original = "a.py:10: Missing run lock"
+        fingerprint = findings.finding_fingerprint("BLOCK", original)
+        self.put("08-audit/reviews/P98-sol.md", f"header\ncodex\n- BLOCK {original}\n")
+        path = self.put("08-audit/reviews/P98R-fixes.md",
+                        "| # | Finding | Verdict | Fix | Fingerprint |\n"
+                        f"| B1 | Concurrent acceptance runs race | FIXED | tested the lock | {fingerprint} |\n")
+        with mock.patch.object(findings, "PACKAGES", ["P98"]), mock.patch.object(findings, "TRACKED", {}), \
+                mock.patch.object(findings, "RERUNS", {"P98": "08-audit/reviews/P98-sol.md"}):
+            self.assertEqual(findings.current(findings.compile_findings(self.root))["P98R-B1"]["status"], "fixed")
+            path.write_text(path.read_text().replace(fingerprint, "0" * 64))
+            self.assertEqual(findings.current(findings.compile_findings(self.root))["P98R-B1"]["status"], "open")
+
 
 class SelectedDecisionTests(RootCase):
     def setUp(self):
@@ -151,10 +164,11 @@ class SelectedDecisionTests(RootCase):
         self.put("01-plan/RUBRIC.md", (REAL_ROOT / "01-plan/RUBRIC.md").read_text())
 
     def sign_default(self):
-        decisions._write(self.root, [{"kind": "card", "channel": decisions.CHANNEL, "ts": "100.1"}])
+        card, parent = decision_card(self.root)
+        decisions._write(self.root, [card])
         digest = decisions.digest_for(self.root, self.spec)
         message = {"ts": "100.2", "user": self.devin, "text": f"approve {digest}"}
-        self.reader = lambda ch, th: [message]
+        self.reader = lambda ch, th: [parent, message]
         decisions.record(self.root, self.spec["id"], channel=decisions.CHANNEL, thread_ts="100.1", ts="100.2", reader=self.reader)
 
     def test_selected_run_never_credits_a_previous_run_approval_or_rewrites_its_log(self):
@@ -183,16 +197,47 @@ class SelectedDecisionTests(RootCase):
 
     def test_selected_run_can_record_verify_and_invalidate_its_own_approval(self):
         # Same API as the default run; the optional name must reach storage and every bound file.
-        decisions._write(self.root, [{"kind": "card", "channel": decisions.CHANNEL, "ts": "100.1"}], name="acceptance-02")
+        card, parent = decision_card(self.root, name="acceptance-02")
+        decisions._write(self.root, [card], name="acceptance-02")
         digest = decisions.digest_for(self.root, self.spec, name="acceptance-02")
         msg = {"ts": "100.2", "user": self.devin, "text": f"approve {digest}"}
-        reader = lambda ch, th: [msg]
+        reader = lambda ch, th: [parent, msg]
         decisions.record(self.root, self.spec["id"], channel=decisions.CHANNEL, thread_ts="100.1", ts="100.2",
                          reader=reader, name="acceptance-02")
         self.assertEqual(decisions.status(self.root, reader, name="acceptance-02")[self.spec["id"]]["state"], "recorded")
         self.put("07-outputs/acceptance-02/learning/monday.md", "changed after selected approval\n")
         self.assertEqual(decisions.status(self.root, reader, name="acceptance-02")[self.spec["id"]]["state"], "invalid")
         self.assertFalse((self.root / decisions.LOG).exists())
+
+    def test_run_identity_binds_approvals_of_shared_findings_too(self):
+        self.put("08-audit/findings.jsonl", "[]\n")
+        spec = next(r for r in decisions.RECORDS if r["id"] == "HG9-findings-accepted")
+        self.assertNotEqual(decisions.digest_for(self.root, spec),
+                            decisions.digest_for(self.root, spec, name="acceptance-02"))
+
+    def test_legacy_check_callers_use_selected_files_and_the_scope_is_restored(self):
+        for spec in decisions.records_for("acceptance-02"):
+            if "I3" in spec["rubric"]:
+                for rel in spec["files"]:
+                    self.put(rel)
+        for name in ("warm", "cold"):
+            self.put(f"07-outputs/acceptance-02/email/{name}.eml")
+        self.put("07-outputs/acceptance-02/email/evidence/claim.md")
+        for n in range(1, 4):
+            for name in ("page.md", "index.html", "claims.md"):
+                self.put(f"07-outputs/acceptance-02/aeo/pages/p{n}/{name}")
+        shared = ctxmod.Shared(self.root, "selected-i3", "acceptance-02")
+        self.addCleanup(shared.close)
+        shared.dec = decisions.status(self.root, offline=True, name="acceptance-02")
+        cx = ctxmod.Ctx(shared, "I3")
+        fn = runner.load_check(REAL_ROOT / "08-audit/checks/I3.py")
+        with mock.patch.object(checklib, "pytest_part", return_value=("identity tests", True, "covered separately")):
+            result = fn(cx)
+        self.assertTrue(result.get("waiting_on_person"), result)
+        self.assertEqual(cx.path("07-outputs/acceptance-01/week/day-01.md"),
+                         self.root / "07-outputs/acceptance-02/week/day-01.md")
+        self.assertTrue(all("acceptance-01" not in rel for rel in cx.inputs))
+        self.assertTrue(all("acceptance-01" in rel for rel in decisions.bound_files(self.root, self.spec)))
 
 
 if __name__ == "__main__":

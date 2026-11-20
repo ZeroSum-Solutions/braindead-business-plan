@@ -26,6 +26,80 @@ class VisibleTextAndEvidence(unittest.TestCase):
                 with self.subTest(section=section, direction=direction):
                     self.assertIn(f"begging in {section}", self.errors(section, direction))
 
+    def test_configured_begging_variants_are_rejected_in_directions(self):
+        rules = fixture.lint.load_rules()
+        for section in ("cuts", "shots"):
+            for line in ("Save this.", "Send this to a friend.", "Tell a friend.",
+                         "Hit subscribe.", "Turn on post notifications.", "Comment below.",
+                         "Drop a like.", "Leave a comment.", "Support us.",
+                         "Help us grow.", "More content like this.", "Please help.", "Please watch."):
+                with self.subTest(section=section, line=line):
+                    sections = {**self.sections, section: self.sections[section] + f'\nDisplay "{line}"'}
+                    errors = c2.judge_script(self.meta, sections) + c2.content_problems(sections, {}, {}, rules)
+                    self.assertIn(f"begging in {section}", errors)
+
+    def test_new_configured_begging_patterns_apply_to_every_visible_section(self):
+        rules = {"begging_patterns": [r"\bboost this\b"]}
+        for section in ("hook", "script", "on-screen text", "ending", "caption", "cuts", "shots"):
+            with self.subTest(section=section):
+                sections = {**self.sections, section: self.sections[section] + '\nDisplay "BOOST THIS."'}
+                self.assertIn(f"begging in {section}", c2.content_problems(sections, {}, {}, rules))
+
+    def test_row_enforces_configured_begging_even_when_pipeline_reports_pass(self):
+        case = fixture.C2Acceptance()
+        case.setUp()
+        self.addCleanup(case.doCleanups)
+        case.write("data/events.jsonl", fixture.json.dumps({
+            "id": "event-1", "evidence_links": [], "human_note": "We checked the build log today."}) + "\n")
+        case.write("03-pipelines/script/rules.json", {"begging_patterns": [r"\bsave this\b", r"\bboost this\b"]})
+        for section in ("Cuts", "Shots"):
+            for direction, passes in (("Do not use an AI avatar as the presenter.", True),
+                                      ('Display "Save this."', False), ('Display "BOOST THIS."', False)):
+                with self.subTest(section=section, direction=direction):
+                    case.write(f"{c2.W}/day-01.md", case.script(1).replace(
+                        f"## {section}\n", f"## {section}\n{direction}\n"))
+                    critique = case.critique(1)
+                    critique["script_sha256"] = case.digest("day-01.md")
+                    case.write(f"{c2.W}/day-01/critique.json", critique)
+                    case.refresh_hashes()
+                    result = case.evaluate()
+                    self.assertEqual(result["passed"], passes, result.get("blocker"))
+                    self.assertEqual(case.part(result, "own lint of all eight")["ok"], passes)
+                    self.assertTrue(case.part(result, "engine script lint exits 0")["ok"])
+
+    def test_camera_prohibitions_allow_role_and_purpose_complements(self):
+        for section in ("cuts", "shots"):
+            for direction in (
+                "Do not use an AI avatar as the presenter.",
+                "Never show a digital human as the host.",
+                "Don't include a virtual presenter as our host.",
+                "An AI avatar must not be used as the presenter.",
+                "No AI avatar as the presenter.",
+                "Do not use an AI avatar for narration.",
+                "No cloned voice may be used for narration.",
+                "Do not use an AI avatar as a presenter in any shot.",
+            ):
+                with self.subTest(section=section, direction=direction):
+                    self.assertEqual(self.errors(section, direction), [])
+
+    def test_camera_complements_do_not_hide_affirmative_or_conditional_instructions(self):
+        for section in ("cuts", "shots"):
+            for direction in (
+                "No AI avatar as the presenter, use it in the background.",
+                "Do not use an AI avatar as the presenter or show it in the outro.",
+                "Do not use an AI avatar for narration or generate one for the outro.",
+                "Do not use an AI avatar as the presenter and use it for the outro.",
+                "Do not use an AI avatar as the presenter unless the founder is absent.",
+                "No AI avatar as the presenter except in the outro.",
+                "Do not use an AI avatar as the presenter. Use a cloned voice.",
+                'Display "Do not use an AI avatar as the presenter".',
+                "No AI avatar as a host featuring a digital twin.",
+                "No AI avatar as the presenter is banned.",
+                "No AI avatar for narration is prohibited.",
+            ):
+                with self.subTest(section=section, direction=direction):
+                    self.assertIn(f"cut rule 7 in {section}", self.errors(section, direction))
+
     def test_explicit_camera_prohibitions_are_allowed_in_directions(self):
         for section in ("cuts", "shots"):
             for direction in (

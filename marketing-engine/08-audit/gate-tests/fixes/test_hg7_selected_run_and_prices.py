@@ -115,6 +115,45 @@ class SelectedRunAndPriceTests(unittest.TestCase):
                 for part in self.parts():
                     self.assertFalse(part["ok"], part["detail"])
 
+    def test_yen_prices_fail_all_text_sinks(self):
+        for text in ("¥2900", "2900¥", "￥2900", "JPY 2900", "2900 yen", "twenty-nine yen"):
+            with self.subTest(text=text):
+                self.set_text(text)
+                for part in self.parts():
+                    self.assertFalse(part["ok"], part["detail"])
+
+    def test_standalone_throughput_passes_all_text_sinks(self):
+        for text in ("Thirty per hour.", "30/hour", "Five per day.", "Five daily.",
+                     "Twenty-nine per week.", "Thirty hourly.", "(Thirty per hour.)"):
+            with self.subTest(text=text):
+                self.set_text(text)
+                for part in self.parts():
+                    self.assertTrue(part["ok"], part["detail"])
+
+    def test_hourly_rates_with_monetary_context_fail_all_text_sinks(self):
+        for text in ("Costs thirty per hour.", "Thirty per hour fee.", "Only thirty per hour.",
+                     "Pay 30/hour.", "It's thirty per hour.", "¥2900 per hour."):
+            with self.subTest(text=text):
+                self.set_text(text)
+                for part in self.parts():
+                    self.assertFalse(part["ok"], part["detail"])
+
+    def test_rendered_yen_is_caught_and_throughput_is_clean(self):
+        from PIL import Image, ImageDraw, ImageFont
+
+        images = []
+        for label, text in (("yen", "¥2900"), ("throughput", "Thirty per hour.")):
+            path = self.root / f"{label}.png"
+            image = Image.new("RGB", (1080, 400), "black")
+            ImageDraw.Draw(image).text((30, 150), text, fill="white", font=ImageFont.truetype(hg7.FONT, 64))
+            image.save(path)
+            images.append((label, path))
+        got = hg7.ocr_images(hg7.BoundedCtx(self.ctx, seconds=30), images, {})
+        self.assertTrue(all(ok for _, ok, _ in got))
+        self.assertRegex(got[0][2], r"[¥￥]\s*2,?900")
+        self.assertRegex(got[1][2], r"(?i)thirty\s+per\s+hour")
+        self.assertEqual([label for label, _, text in got if hg7.PRICE.search(text)], ["yen"])
+
     def test_prices_still_require_approval_and_billing_rates_stay_blocked(self):
         for text in ("Cost: twenty-nine", "It costs 29.99", "Costs five per day", "Costs one per minute",
                      "This step costs one minute and USD 29."):

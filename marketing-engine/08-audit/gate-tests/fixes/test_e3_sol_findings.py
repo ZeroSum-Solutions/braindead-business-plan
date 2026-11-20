@@ -488,6 +488,111 @@ class E3GateTests(unittest.TestCase):
         self.assertIn("product/film-16x9.mp4", scan["detail"])
 
 
+    def test_labeled_and_spelled_recurring_prices_in_surrounding_copy_fail_all_scans(self):
+        for text in ("Try Pro: 29/month today.", "Welcome. Only nine per month. Join today.",
+                     "Get it for only twenty-nine a month, starting today.", "Pay two pounds for access."):
+            with self.subTest(text=text):
+                self.write(f"{e3.O}/week/day-01.md", text)
+                self.shown[str(self.root / e3.O / "product/film-16x9.mp4")] = text
+                self.heard["product-0-0"] = text
+                parts, _ = self.run_check()
+                for phrase in ("shipped text (film plans", "this check's own OCR", "own transcript"):
+                    self.assertFalse(self.part(parts, phrase)["ok"], (text, phrase))
+
+    def test_weight_in_pounds_is_clean_in_every_scan(self):
+        text = "The parcel weighs two pounds."
+        self.write(f"{e3.O}/week/day-01.md", text)
+        self.shown[str(self.root / e3.O / "product/film-16x9.mp4")] = text
+        self.heard["product-0-0"] = text
+        parts, _ = self.run_check()
+        for phrase in ("shipped text (film plans", "this check's own OCR", "own transcript"):
+            self.assertTrue(self.part(parts, phrase)["ok"], phrase)
+        for text in ("Two pounds sterling", "Two British pounds", "It costs two pounds.", "Only two pounds."):
+            with self.subTest(price=text):
+                self.assertIsNotNone(e3.PRICE.search(text))
+
+    def test_publication_at_a_frequency_is_not_a_recurring_price(self):
+        text = "We publish at two per week."
+        self.write(f"{e3.O}/week/day-01.md", text)
+        self.shown[str(self.root / e3.O / "product/film-16x9.mp4")] = text
+        self.heard["product-0-0"] = text
+        parts, _ = self.run_check()
+        for phrase in ("shipped text (film plans", "this check's own OCR", "own transcript"):
+            self.assertTrue(self.part(parts, phrase)["ok"], phrase)
+
+    def test_made_on_our_canvas_requires_bound_evidence_in_every_scan(self):
+        text = "This film was made on our canvas."
+        for sink in ("text", "frame", "audio"):
+            with self.subTest(sink=sink):
+                self.shown, self.heard = {}, {}
+                self.write(f"{e3.O}/canvas-claims.json", "[]")
+                self.write(f"{e3.O}/product/claims.md", "A person decides.")
+                if sink == "text":
+                    asset = self.write(f"{e3.O}/product/claims.md", text)
+                else:
+                    asset = self.write(f"{e3.O}/product/film-16x9.mp4", "film bytes")
+                    if sink == "frame":
+                        self.shown[str(asset)] = text
+                    else:
+                        self.heard["product-0-0"] = text
+                parts, _ = self.run_check()
+                self.assertFalse(self.part(parts, "every shipped text that says")["ok"])
+                proof = {"project_id": "project-one", "file": str(asset.relative_to(self.root)),
+                         "sha256": self.ctx.sha(asset), "ok": True, "tool": "canvas.export"}
+                receipt = self.write("receipt.json", json.dumps(proof))
+                trace = self.write("trace.jsonl", json.dumps(proof))
+                record = {"project_id": "project-one", "file": proof["file"], "asset": proof["file"],
+                          "export_receipt": str(receipt), "tool_trace": str(trace)}
+                self.write(f"{e3.O}/canvas-claims.json", json.dumps([record]))
+                parts, _ = self.run_check()
+                self.assertTrue(self.part(parts, "every shipped text that says")["ok"])
+
+    def test_whitespace_and_invisible_unicode_cannot_hide_names_in_any_scan(self):
+        for text in ("Unapproved     Product", "Unapproved\t\n\tProduct", "Unapproved\u00a0\u00a0Product",
+                     "Unap\u200bproved Pro\u00adduct", "Unapproved\u2060 \ufeffProduct",
+                     "Unap\u034fproved Pro\ufe0fduct"):
+            with self.subTest(text=text):
+                self.write(f"{e3.O}/aeo/pages/answer/index.html", f"<p>{text}</p>")
+                self.shown[str(self.root / e3.O / "product/film-16x9.mp4")] = text
+                self.heard["product-0-0"] = text
+                parts, _ = self.run_check()
+                for phrase in ("shipped text (film plans", "this check's own OCR", "own transcript"):
+                    self.assertFalse(self.part(parts, phrase)["ok"], (text, phrase))
+
+    def test_successful_structured_no_speech_result_allows_music_only_product_films(self):
+        original = self.command
+
+        def no_speech(argv, **kw):
+            if Path(argv[0]).name == "whisper-cli":
+                stem = Path(argv[argv.index("-of") + 1])
+                if stem.name.startswith("product-"):
+                    self.heard[stem.name.removesuffix("-transcript")] = ""
+                    if "-oj" in argv:
+                        stem.with_suffix(".json").write_text(json.dumps({"result": {"language": "en"}, "transcription": []}))
+            return original(argv, **kw)
+
+        with patch.object(self, "command", side_effect=no_speech):
+            parts, _ = self.run_check()
+        self.assertTrue(self.part(parts, "own transcript")["ok"])
+
+    def test_empty_text_requires_valid_consistent_structured_no_speech_evidence(self):
+        original = self.command
+        for document in ("not json", "[]", "{}", '{"transcription": null}',
+                         '{"transcription": [{}]}', '{"transcription": [{"text": "Pay nine dollars"}]}'):
+            with self.subTest(document=document):
+                def unexplained_empty(argv, **kw):
+                    if Path(argv[0]).name == "whisper-cli":
+                        stem = Path(argv[argv.index("-of") + 1])
+                        if stem.name == "product-0-0-transcript":
+                            self.heard["product-0-0"] = ""
+                            stem.with_suffix(".json").write_text(document)
+                    return original(argv, **kw)
+
+                with patch.object(self, "command", side_effect=unexplained_empty):
+                    parts, _ = self.run_check()
+                self.assertFalse(self.part(parts, "own transcript")["ok"])
+
+
 class E3FrameTests(unittest.TestCase):
     def test_real_decode_includes_single_frame_name_between_sample_times(self):
         from PIL import Image, ImageDraw, ImageFont

@@ -9,6 +9,7 @@ import json
 import re
 import shutil
 import statistics
+import sys
 import tempfile
 from pathlib import Path
 
@@ -135,29 +136,45 @@ def count_words(s: str) -> int:
 
 
 def pytest_part(ctx, name: str, *paths: str, min_tests: int = 1, extra: tuple = (), require: tuple = ()) -> tuple[str, bool, str]:
-    """Run pytest over `paths` (uv, python 3.12) and return a part. It passes only when pytest exits 0, at least `min_tests`
+    """Run installed pytest over `paths`, offline with temporary caches, and return a part. It passes only when pytest exits 0, at least `min_tests`
     passed, NO test was skipped, expected-failed, deselected or errored (a green run that did not run a test proves nothing
     about it), and every name in `require` is the name of a test that PASSED in this run. A `require` entry is a test
     function name, or a node-id fragment such as `test_b2.py::VersionTwo::test_x`. A caller that knows which tests its row
     needs names them: fifteen unrelated passing tests cannot stand in for the planted-mutation tests (RUBRIC B1 to B5)."""
-    argv = ["uv", "run", "--no-project", "--python", "3.12", "--with", "pytest", "python", "-m", "pytest", "-q", "-p", "no:cacheprovider",
+    # Create scratch in the child so wrappers that set TMPDIR or sandbox writes keep it inside their own boundary.
+    launch = '''import os, runpy, tempfile
+with tempfile.TemporaryDirectory(prefix="verify-pytest-") as scratch:
+    for name, subdir in {"TMPDIR": "", "UV_CACHE_DIR": "uv-cache", "UV_PYTHON_INSTALL_DIR": "python",
+                         "XDG_CACHE_HOME": "cache", "PIP_CACHE_DIR": "pip-cache", "PYTHONUSERBASE": "user"}.items():
+        os.environ[name] = os.path.join(scratch, subdir)
+    os.environ.update(UV_OFFLINE="1", UV_PYTHON_DOWNLOADS="never", PIP_NO_INDEX="1", PYTHONDONTWRITEBYTECODE="1")
+    tempfile.tempdir = scratch
+    runpy.run_module("pytest", run_name="__main__")
+'''
+    argv = [sys.executable, "-B", "-c", launch, "-q", "-p", "no:cacheprovider",
             "-rA", *extra, *paths]
     c = ctx.sh(argv, timeout=900)
-    m = re.search(r"(\d+) passed", c.out)
-    f = re.search(r"(\d+) failed", c.out)
+    # Captured test stdout precedes pytest's own final report and proves no result.
+    headers = list(re.finditer(r"^=+ short test summary info =+[ \t]*$", c.out, re.M))
+    report = c.out[headers[-1].end():] if headers else ""
+    summaries = re.findall(r"^(?:=+ )?\d+ [^\n]+ in \d+(?:\.\d+)?s[^\n]*$", report, re.M)
+    summary = summaries[-1] if summaries else ""
+    m = re.search(r"(\d+) passed", summary)
+    f = re.search(r"(\d+) failed", summary)
     n = int(m.group(1)) if m else 0
-    failed = re.findall(r"^FAILED (\S+)", c.out, re.M)
-    passed_ids = re.findall(r"^PASSED (\S+)", c.out, re.M)
-    passed_names = {i.split("::")[-1].split("[")[0] for i in passed_ids}
-    not_run = {k: int(v) for v, k in re.findall(r"(\d+) (skipped|xfailed|xpassed|deselected|errors?)\b", c.out)}
-    missing = [r for r in require if r not in passed_names and not any(r in i for i in passed_ids)]
-    ok = c.rc == 0 and n >= min_tests and not f and not not_run and not missing
+    failed = re.findall(r"^FAILED (\S+)", report, re.M)
+    passed_ids = re.findall(r"^PASSED (\S+)", report, re.M)
+    passed_names = {i.split("[", 1)[0].split("::")[-1] for i in passed_ids}
+    not_run = {k: int(v) for v, k in re.findall(r"(\d+) (skipped|xfailed|xpassed|deselected|errors?)\b", summary)}
+    missing = [r for r in require if r not in passed_names and not ("::" in r and any(
+        re.search(r"(?:^|/|::)" + re.escape(r) + r"(?=$|::)", i.split("[", 1)[0]) for i in passed_ids))]
+    ok = c.ok and n >= min_tests and not f and not not_run and not missing
     detail = f"{n} passed" + (f", {f.group(1)} failed: {', '.join(x.split('::')[-1] for x in failed[:3])}" if f else "")
     if not_run:
         detail += f"; not run or not clean: {not_run}"
     if require:
         detail += f"; named tests passed {len(require) - len(missing)}/{len(require)}" + (f", missing {missing[:4]}" if missing else "")
-    return (name, ok, detail + f"; exit {c.rc}")
+    return (name, ok, detail + f"; exit {c.rc}" + ("; timed out" if c.timed_out else "") + ("; truncated" if c.truncated else ""))
 
 
 def cmd_json(cmd):
@@ -334,7 +351,7 @@ def _evaluate_pack(ctx, core, vdir: Path) -> dict:
     """Authenticate one blind pack from bytes and recompute its pass rule. Returns {passed, candidate, why, families}."""
     from _lib.hashing import canonical_json, sha256_bytes, sha256_json
     pack = vdir / "pack"
-    out = {"passed": False, "candidate": None, "why": [], "families": set()}
+    out = {"passed": False, "candidate": None, "subject": None, "why": [], "families": set()}
     why = out["why"]
     try:
         rows = core.ledger_read(pack)
@@ -372,6 +389,7 @@ def _evaluate_pack(ctx, core, vdir: Path) -> dict:
             return out
         cand = key["items"]["candidate"]
         out["candidate"] = cand.get("source_sha256")
+        out["subject"] = cand.get("note")
         pack_hashes = core.sealed_pack_hashes(pack, key, rows)
         for judge, family in sorted(roster.items()):
             bp = pack / "ballots" / f"{judge}.json"
@@ -415,21 +433,35 @@ def panel_part(ctx, kind: str, label: str = "", *, examples=None, allow_frozen: 
     frozen copy of an asset cannot stand in for the asset. Without `examples` the pack's own candidate must be a file or folder
     inside the engine that still has the judged bytes (`allow_frozen` lets it sit under 08-audit)."""
     name = label or f"blind panel ({kind}): every judge 4.4+ mean, every dimension 4.0+, candidate above comparison and all slop controls, three families"
+    if examples is not None and not examples:
+        return (name, False, "no shipped example is named for this panel")
     try:
-        from judge import core
+        from judge import core, runs
     except ImportError as exc:
         return (name, False, f"the judge package cannot be imported ({exc})")
     base = ctx.A / "blind" / kind
-    packs = []
+    evals, subjects = [], set()
     if base.is_dir():
-        for v in sorted(base.glob("*/verdict.json")):
-            vj = ctx.json(ctx.rel(v), {}) or {}
+        for d in sorted(p for p in base.iterdir() if p.is_dir()):
+            v = d / "verdict.json"
+            if not v.is_file() or not (d / "pack").is_dir():
+                return (name, False, f"{d.name}: missing revision evidence (verdict.json or pack)")
+            ctx.sha(v)
             if (v.parent / "pack").is_dir():
-                packs.append((str(vj.get("checked_at", "")), v.parent))
-    packs.sort(key=lambda x: x[0])
-    if not packs:
+                ev = _evaluate_pack(ctx, core, v.parent)
+                # The candidate note is authenticated by the sealed key. Neither a report date
+                # nor renaming an older pack directory may invent a newer canonical revision.
+                subject = ev.get("subject")
+                if not isinstance(subject, str) or not subject or v.parent.name != subject.replace("/", "_"):
+                    return (name, False, f"{v.parent.name}: no authenticated canonical subject matches the pack directory")
+                example, revision = runs.example_of(subject)
+                if (example, revision) in subjects:
+                    return (name, False, f"{v.parent.name}: duplicate authenticated example revision")
+                subjects.add((example, revision))
+                evals.append((revision, v.parent, ev))
+    evals.sort(key=lambda x: x[0])
+    if not evals:
         return (name, False, f"no pack under 08-audit/acceptance-01/blind/{kind}: the panel has not judged this type")
-    evals = [(at, d, _evaluate_pack(ctx, core, d)) for at, d in packs]
     notes, bad = [], []
     if examples is None:
         at, d, ev = evals[-1]

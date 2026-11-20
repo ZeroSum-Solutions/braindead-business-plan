@@ -128,6 +128,18 @@ def words(text):
     return len(re.findall(r"[A-Za-z0-9][A-Za-z0-9'’.\-]*", text))
 
 
+def static_css(css):
+    # Read declaration names as tokens: comments are allowed before the colon.
+    tokens = re.findall(
+        r'''url\(\s*(?:"[^"\n\r\f]*"|'[^'\n\r\f]*'|[^\s"'()]*)\s*\)|'''
+        r'''/\*.*?(?:\*/|$)|"[^"\n\r\f]*"|'[^'\n\r\f]*'|[-\w]+|[^\s]''', css, re.S | re.I)
+    tokens = [t.lower() for t in tokens if not t.startswith("/*")]
+    if (re.search(r"content\s*:|@import|\\", css, re.I)
+            or any((a, b) in (("content", ":"), ("url", "(")) for a, b in zip(tokens, tokens[1:]))
+            or any(t in ('"', "'") for t in tokens)):
+        raise ValueError("generated, imported or unparseable CSS content cannot be covered as static page facts")
+
+
 class RenderedFacts(HTMLParser):
     blocks = set("html head body main article section aside header footer div p title h1 h2 h3 h4 h5 h6 li dt dd blockquote figcaption table tr td th".split())
 
@@ -145,8 +157,13 @@ class RenderedFacts(HTMLParser):
     def handle_starttag(self, tag, attrs):
         if self.raw_tag:
             return
+        if tag in ("iframe", "frame", "frameset", "object", "embed"):
+            raise ValueError("embedded documents cannot be covered as static page facts")
         if any(name.startswith("on") for name, _ in attrs):
             raise ValueError("event handlers cannot be covered as static page facts")
+        for name, value in attrs:
+            if name == "style":
+                static_css(value or "")
         attrs = dict(attrs)
         if tag in ("script", "style"):
             self.flush()
@@ -171,8 +188,8 @@ class RenderedFacts(HTMLParser):
             if tag == self.raw_tag:
                 if self.jsonld:
                     self.schema.append(json.loads("".join(self.raw)))
-                elif re.search(r"content\s*:|@import|\\", "".join(self.raw), re.I):
-                    raise ValueError("generated or imported CSS content cannot be covered as static page facts")
+                else:
+                    static_css("".join(self.raw))
                 self.raw_tag = None
             return
         if tag in self.blocks:
@@ -395,14 +412,26 @@ def evidence_part(ctx, pages):
 
 
 def aeo_tests_part(ctx):
+    import shutil
     tmp = checklib.tempdir("g1-tests-")
     try:
         test = ctx.path("08-audit/gate-tests/fixes/test_g1_sol_findings.py")
-        r = ctx.sh([sys.executable, "-B", str(test), "--aeo-suite"], cwd=tmp, timeout=900,
+        shutil.copytree(ctx.path(A), tmp / A)
+        launch = '''import runpy, sys
+from pathlib import Path
+from unittest.mock import patch
+test, root = Path(sys.argv[1]), Path(sys.argv[2])
+sys.path.insert(0, str(test.parents[3] / "03-pipelines"))
+from _lib import paths
+with patch.object(paths, "DEFAULT_ROOT", root):
+    sys.argv = [str(test), "--aeo-suite"]
+    runpy.run_path(str(test), run_name="__main__")
+'''
+        r = ctx.sh([sys.executable, "-B", "-c", launch, str(test), str(tmp), "--aeo-suite"], cwd=tmp, timeout=900,
                    env={"TMPDIR": str(tmp), "PYTHONDONTWRITEBYTECODE": "1"}, cache=False)
         n = sum(int(x) for x in re.findall(r"Ran (\d+) tests?", r.out))
         incomplete = re.search(r"(?:skipped|expected failures|unexpected successes)=[1-9]\d*", r.out)
-        return ("the full AEO unit suite passes (20+ tests); the CRM prose regression uses an isolated rendered fixture",
+        return ("the full AEO unit suite passes (20+ tests) on scratch copies of the selected run; the CRM prose regression uses an isolated rendered fixture",
                 r.ok and n >= 20 and not incomplete, f"ran {n} tests; exit {r.rc}; incomplete {bool(incomplete)}")
     finally:
         checklib.rmtree(tmp)
@@ -465,8 +494,8 @@ def run(ctx):
     parts.append(evidence_part(ctx, pages))
     parts.append(coverage_part(ctx, pages))
     parts.append(claims_part(ctx, pages))
-    parts.append(checklib.eng_part(ctx, "engine aeo lint passes all three pages (page folders passed explicitly, so it writes nothing)", "aeo", "lint", *[ctx.rel(d) for d in pages], expect=r"(?s)PASS.*PASS.*PASS"))
-    parts.append(checklib.eng_part(ctx, "engine aeo evidence-check passes", "aeo", "evidence-check"))
+    parts.append(checklib.eng_part(ctx, "engine aeo lint passes all three pages (page folders passed explicitly, so it writes nothing)", "aeo", "lint", *[ctx.rel(d) for d in pages], "--out", str(ctx.path(A)), expect=r"(?s)PASS.*PASS.*PASS"))
+    parts.append(checklib.eng_part(ctx, "engine aeo evidence-check passes", "aeo", "evidence-check", "--out", str(ctx.path(A))))
     parts.append(preview_part(ctx))
     parts.append(checklib.manifest_part(ctx, A, "aeo manifest.json: every listed input and output re-hashes", min_outputs=5))
     parts.append(aeo_tests_part(ctx))

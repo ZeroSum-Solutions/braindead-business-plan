@@ -18,6 +18,7 @@ import fcntl
 import importlib.util
 import json
 import os
+import re
 import secrets
 import shutil
 import sys
@@ -36,7 +37,7 @@ ACCEPT = "acceptance-01"
 LAST = ("HG8", "HG9", "HG3", "I4")           # these read the other checks' records, so they run after them. HG3 runs
                                              # after HG8 and HG9; I4 needs HG3's result, and its argv reaches the scorecard,
                                              # which `post_scan` rescans with the other written pages after the run
-SLOW = (("product", "check"),)         # started in the background before the first check
+SLOW = ()                                    # producer QC writes assets; checks validate in their own workspaces
 CHECK_TIMEOUT = 1500
 
 
@@ -45,8 +46,20 @@ def utc() -> str:
 
 
 def paths(root: Path, name: str = ACCEPT) -> dict[str, Path]:
+    """Resolve run locations only after refusing unsafe names and directory paths."""
     root = Path(root)
+    if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,63}", name):
+        raise ValueError(f"bad run name {name!r}: lower-case letters, digits and dashes only")
     A, O = root / "08-audit" / name, root / "07-outputs" / name
+    base = root.resolve()
+    for directory in (A, O, A / "checks"):
+        current = root
+        for part in directory.relative_to(root).parts:
+            current = current / part
+            if current.is_symlink():
+                raise ValueError(f"unsafe verifier directory {current}: symlinks are not allowed")
+        if not directory.resolve().is_relative_to(base):
+            raise ValueError(f"unsafe verifier directory {directory}: outside the engine root")
     return {"A": A, "O": O, "checks": A / "checks", "score": A / "score.json", "scorecard": A / "scorecard.md",
             "review": O / "review.html", "manifest": O / "manifest.json", "decisions": A / "decisions.jsonl",
             "astra": A / "astra-scorecard.md", "src": root / "08-audit" / "checks"}
@@ -71,7 +84,8 @@ def load_check(path: Path) -> Callable:
     spec = importlib.util.spec_from_file_location(f"verify_check_{path.stem}", path)
     mod = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = mod
-    spec.loader.exec_module(mod)
+    # Execute current source bytes, never a cached result with the same size and timestamp.
+    exec(compile(path.read_bytes(), str(path), "exec", dont_inherit=True), mod.__dict__)
     if path.stem == "I4" and hasattr(mod, "_snapshot"):
         from . import astra
         # Keep the check file immutable; creation and authentication use the same strict source policy.
@@ -79,7 +93,15 @@ def load_check(path: Path) -> Callable:
     fn = getattr(mod, "run", None)
     if not callable(fn):
         raise RuntimeError(f"{path.name} has no run(ctx)")
-    return fn
+    legacy_outputs = getattr(mod, "O", None) == f"07-outputs/{ACCEPT}"
+
+    def run(cx):
+        with decisions.for_run(cx.shared.acceptance):
+            if legacy_outputs:
+                mod.O = f"07-outputs/{cx.shared.acceptance}"
+            return fn(cx)
+
+    return run
 
 
 def human_records_pending(shared, row: vrubric.Row) -> list[str]:
@@ -261,20 +283,22 @@ def scorecard_md(doc: dict, rows: list[vrubric.Row], recs: dict[str, dict]) -> s
 
 
 def post_scan(root: Path, files: list[Path]) -> list[str]:
-    """Rescan what the run wrote after HG3 ran (score, scorecard, review page, manifest) with HG3's own patterns."""
+    """Rescan what the run wrote after HG3 ran (score, scorecard, review page, manifest) with HG3's complete scanner."""
     try:
-        spec = importlib.util.spec_from_file_location("verify_hg3_patterns", Path(root) / "08-audit" / "checks" / "HG3.py")
+        spec = importlib.util.spec_from_file_location("verify_hg3_scanner", Path(root) / "08-audit" / "checks" / "HG3.py")
         mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mod)
-        pats = dict(getattr(mod, "PATTERNS"))
-    except Exception as exc:                         # no patterns: fail closed
-        return [f"HG3 patterns not loadable: {type(exc).__name__}"]
+        scan_text = getattr(mod, "scan_text")
+        if not callable(scan_text):
+            raise TypeError("HG3 scan_text is not callable")
+    except Exception as exc:                         # no scanner: fail closed
+        return [f"HG3 scanner not loadable: {type(exc).__name__}"]
     hits = []
     for f in files:
         if not f.is_file():
             continue
         t = f.read_text(encoding="utf-8", errors="replace")
-        hits += [f"{f.name}: {name}" for name, rx in pats.items() if rx.search(t)]
+        hits += [f"{f.name}: {name}" for name in scan_text(t)]
     return hits
 
 
@@ -301,10 +325,10 @@ def run_all(root: Path, *, only: list[str] | None = None, write: bool = True, sa
             name: str = ACCEPT) -> tuple[dict, int]:
     """`name` is the --run name: the audit folder 08-audit/<name> and the outputs 07-outputs/<name> come from it (ctx.A, ctx.O)."""
     root = Path(root)
+    P = paths(root, name)
     lock = _take_run_lock(root) if write else None
     prev_root = os.environ.get("ZS_ENGINE_ROOT")
     os.environ["ZS_ENGINE_ROOT"] = str(root)
-    P = paths(root, name)
     started = utc()
     run_id = f"verify-{started.replace('-', '').replace(':', '')}-{secrets.token_hex(2)}"
     rows = vrubric.load(root)
@@ -321,8 +345,8 @@ def run_all(root: Path, *, only: list[str] | None = None, write: bool = True, sa
         shared.started = started                                   # type: ignore[attr-defined]
         shared.rows = rows                                         # type: ignore[attr-defined]
         shared.core = core                                         # type: ignore[attr-defined]
-        shared.dec = (decisions.refresh(root, reader=reader, offline=offline) if write      # type: ignore[attr-defined]
-                      else decisions.status(root, reader=reader, offline=offline))
+        shared.dec = (decisions.refresh(root, reader=reader, offline=offline, name=name) if write      # type: ignore[attr-defined]
+                      else decisions.status(root, reader=reader, offline=offline, name=name))
         shared.reader = reader                                     # type: ignore[attr-defined]
         pre = ctxmod.Ctx(shared, "_pre")
         if only is None and rebuild_db and write:

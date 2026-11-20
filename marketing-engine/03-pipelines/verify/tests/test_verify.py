@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import json
 import os
+import re
+import shlex
 import shutil
 import tempfile
 import importlib.util
@@ -12,12 +14,19 @@ import uuid
 from pathlib import Path
 from unittest import mock
 
-from _lib.hashing import sha256_file, sha256_json
+from _lib.hashing import sha256_bytes, sha256_file, sha256_json
 from _lib.tests.helpers import REAL_ROOT
 from verify import astra, capmeasure, checklib, codegate, daylib, decisions, findings, index, runner, vrubric
 from verify import ctx as ctxmod
 
 HEAD = "OpenAI Codex v0\n--------\nmodel: gpt-6.1-sol\nsandbox: read-only\n--------\nuser\nthe prompt\n"
+
+
+def decision_card(root, thread="100.1", name=decisions.ACCEPT):
+    """The logged card and its Slack parent, as returned by the real thread reader."""
+    text = decisions.card_text(root, name=name)
+    return ({"kind": "card", "channel": decisions.CHANNEL, "ts": thread, "text_sha256": sha256_bytes(text.encode())},
+            {"ts": thread, "bot_id": "BFIXTURE", "text": text})
 
 
 def mkrow(i, w=1, kind="row"):
@@ -45,14 +54,25 @@ class Tmp(unittest.TestCase):
         patch.start()
         self.addCleanup(patch.stop)
 
-    def session(self, out, model="gpt-6.1-sol", sandbox="read-only", complete=True, sid=None):
+    def session(self, out, model="gpt-6.1-sol", sandbox="read-only", complete=True, sid=None, *, prompt=None, reads=None):
         """A fake Codex session store entry for a Sol review whose final message is `out` (the text after the `codex` marker).
         Returns the transcript text a `codex exec` run would have printed."""
         sid = sid or str(uuid.uuid4())
         d = self.store / "2026" / "11" / "19"
         d.mkdir(parents=True, exist_ok=True)
-        rows = [{"type": "session_meta", "payload": {"id": sid}},
+        if reads is None:
+            reads = sorted({p for p in re.findall(r"(?:03-pipelines/verify|01-plan|08-audit/checks)/[\w./-]+", out)
+                            if (self.root / p).is_file()})
+        prompt = prompt if prompt is not None else codegate.review_prompt(reads)
+        rows = [{"type": "session_meta", "payload": {"id": sid, "cwd": str(self.root)}},
                 {"type": "turn_context", "payload": {"model": model, "sandbox_policy": {"type": sandbox}}}]
+        rows.append({"type": "response_item", "payload": {"type": "message", "role": "user",
+                     "content": [{"type": "input_text", "text": prompt}]}})
+        for i, rel in enumerate(reads):
+            rows += [{"type": "response_item", "payload": {"type": "function_call", "name": "exec_command", "call_id": str(i),
+                      "arguments": json.dumps({"cmd": "/bin/cat -- " + shlex.quote(rel), "workdir": str(self.root), "shell": "/bin/sh", "login": False})}},
+                     {"type": "response_item", "payload": {"type": "function_call_output", "call_id": str(i),
+                      "output": json.dumps({"exit_code": 0, "output": (self.root / rel).read_text()})}}]
         if complete:
             rows.append({"type": "event_msg", "payload": {"type": "task_complete", "last_agent_message": out}})
         (d / f"rollout-2026-11-19T00-00-00-{sid}.jsonl").write_text("\n".join(json.dumps(r) for r in rows) + "\n", encoding="utf-8")
@@ -445,10 +465,11 @@ class DecisionTests(Tmp):
         spec = next(r for r in decisions.RECORDS if r["id"] == "HG9-findings-accepted")
         self.digest = decisions.digest_for(self.root, spec)
         self.devin = next(p for p in json.loads((REAL_ROOT / "05-brand" / "people.json").read_text())["people"] if p["id"] == "devin")["slack_user_id"]
-        decisions._write(self.root, [{"kind": "card", "channel": self.CH, "ts": self.TH}])
+        card, self.parent = decision_card(self.root, self.TH)
+        decisions._write(self.root, [card])
 
     def reader(self, msgs):
-        return lambda ch, th: msgs
+        return lambda ch, th: [self.parent] + msgs
 
     def msg(self, text=None, **kw):
         m = {"ts": "100.2", "user": self.devin, "text": text or f"approve {self.digest}", "subtype": None}
@@ -604,7 +625,7 @@ class ConfirmationTests(Tmp):
         files, tok = findings.manifest_for(self.root, ["03-pipelines/a.py"])
         out = final if final is not None else f"{'manifest@0000000000000000' if bad_token else tok}\nVERDICT: CLEAN\n"
         tr = f"08-audit/reviews/confirm/{pk}-confirm.md"
-        self.put(tr, self.session(out))
+        self.put(tr, self.session(out, reads=sorted(files)))
         self.put(tr.replace(".md", ".exit"), "0\n")
         rec = {"schema": "review-confirm-v1", "package": pk, "verdict": "clean", "files": files,
                "manifest_sha256": sha256_json(files), "transcript": tr, "transcript_sha256": sha256_file(self.root / tr)}

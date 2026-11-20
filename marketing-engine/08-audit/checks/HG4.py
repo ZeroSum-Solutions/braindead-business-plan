@@ -2,11 +2,12 @@
 import ast
 import ipaddress
 import json
+import math
 import plistlib
 import re
 import shlex
 import tempfile
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 from verify import checklib
@@ -23,10 +24,21 @@ URL_RX = re.compile(r"https?://api\.(?:anthropic|openai)\.com", re.I)
 HOST_LIT = re.compile(r"^\s*(?:https?://)?api\.(?:anthropic|openai)\.com(?::\d+)?(?:/\S*)?\s*$", re.I)
 DENY_NAME = re.compile(r"^_?(?:DENY|HOST_DENY|DENY_HOSTS|(?:DENIED|BILLED|FORBIDDEN|BANNED)_HOSTS)$", re.I)
 SDK = {"Anthropic", "AsyncAnthropic", "OpenAI", "AsyncOpenAI"}
+SDK_METHODS = {"create", "acreate", "stream", "parse", "list", "retrieve", "update", "delete", "cancel",
+               "complete", "request", "get", "post", "put", "patch", "connect", "generate", "edit", "create_variation",
+               "create_and_poll", "create_and_stream", "submit_tool_outputs", "submit_tool_outputs_stream",
+               "submit_tool_outputs_and_poll", "poll", "upload", "upload_and_poll", "download", "content", "results",
+               "search", "count_tokens"}
 REQUEST = SDK | {"get", "post", "put", "patch", "delete", "head", "options", "request", "urlopen", "Request", "connect", "fetch", "send"}
 NET = ("requests.", "httpx.", "aiohttp.", "urllib.request.", "urllib3.", "http.client.", "socket.")
 CLIENT = {"Client", "AsyncClient", "Session", "ClientSession", "PoolManager", "ProxyManager",
           "HTTPConnection", "HTTPSConnection", "HTTPConnectionPool", "HTTPSConnectionPool"}
+CONNECTION = {"HTTPConnection", "HTTPSConnection", "HTTPConnectionPool", "HTTPSConnectionPool"}
+TRANSPORT_KEYS = DEST_KEYS | {"proxy", "proxy_url", "proxies", "transport", "http_client", "connector", "mounts"}
+INTERPRETER = re.compile(r"(?:python|pypy|node|nodejs|ruby|perl|php|lua|luajit|deno|bun|osascript|pwsh)(?:\d+(?:\.\d+)*)?")
+MODEL_PATH = re.compile(r"/(?:v\d+(?:beta\d*)?(?:/?$|/(?:chat/completions|completions|responses|messages|embeddings|models|"
+                        r"images|audio|batches|fine_tuning|assistants|threads|moderations)(?:[/?#]|$))|"
+                        r"api/(?:chat|generate|embed(?:dings)?)(?:[/?#]|$))", re.I)
 
 
 def _bare(h: str) -> str:
@@ -83,11 +95,22 @@ def _py_hits(src: str) -> list[str]:
             hits.append(f"line {n.lineno}: denied host literal")
     # Abstract values: possible qualified callees, possible strings (None = unknown), denied provenance.
     unknown = (frozenset(), frozenset({None}), False)
+    budget = 100_000
+
+    class ProofLimit(Exception):
+        pass
+
+    def charge(work=1):
+        nonlocal budget
+        budget -= work
+        if budget < 0:
+            raise ProofLimit
 
     def tainted(value):
         return value[2] or any(isinstance(s, str) and _denied(s) for s in value[1])
 
     def join(*values):
+        charge(1 + sum(len(v[0]) + len(v[1]) for v in values))
         return (frozenset().union(*(v[0] for v in values)), frozenset().union(*(v[1] for v in values)),
                 any(tainted(v) for v in values)) if values else unknown
 
@@ -102,22 +125,106 @@ def _py_hits(src: str) -> list[str]:
         def __init__(self):
             self.env = {}
             self.frames, self.local, self.returns = [], set(), []
+            self.owners = {}
             self.functions, self.called, self.active = {}, set(), set()
+            self.mappings = {}
+            self.sequences = {}
+            self.clients = {}
+            self.imports = set()
+            self.allocations = 0
+
+        def client_keys(self, value):
+            return {p.split("()@", 1)[0] + "()@" + p.split("()@", 1)[1].split(".", 1)[0]
+                    for p in value[0] if "()@" in p}
+
+        def endpoint(self, value):
+            keys = self.client_keys(value)
+            if not keys:
+                return value
+            base = join(*(self.clients.get(k, unknown) for k in keys),
+                        *([value] if any("()@" not in p for p in value[0]) else []))
+            return (value[0], base[1], tainted(base))
+
+        def mapping(self, items):
+            key = f"mapping@{len(self.mappings)}"
+            self.mappings[key] = items
+            value = join(*items.values())
+            return (frozenset({key}), value[1], value[2])
+
+        def sequence(self, items):
+            key = f"sequence@{len(self.sequences)}"
+            self.sequences[key] = tuple(items)
+            value = join(*items)
+            return (frozenset({key}), value[1], value[2])
+
+        def iterated(self, value):
+            return join(*(join(*self.sequences[p]) if p in self.sequences else value for p in value[0])) if value[0] else value
+
+        def unpack(self, value):
+            maps = [self.mappings[p] for p in value[0] if p in self.mappings]
+            if not maps or len(maps) != len(value[0]):
+                return {None: join(value, unknown)}
+            return {k: join(*(m.get(k, unknown) for m in maps)) for k in set().union(*maps)}
 
         def snapshot(self):
+            charge(1 + len(self.local))
             if self.frames:
                 self.frames[-1].clear()
-                self.frames[-1].update((k, self.env[k]) for k in self.local if k in self.env)
+                for k in self.local:
+                    if k in self.env:
+                        self.owners.get(k, self.frames[-1])[k] = self.env[k]
+
+        def owner(self, name):
+            return self.owners.get(name, next((f for f in reversed(self.frames) if name in f), None))
+
+        def cells(self):
+            charge(1 + len(self.clients) + sum(len(captured) for _, captured, _ in self.functions.values()))
+            self.snapshot()
+            frames = {id(f): f for f in self.frames}
+            frames.update((id(f), f) for _, captured, _ in self.functions.values() for f in captured)
+            frames[id(self.clients)] = self.clients
+            return {key: (f, dict(f)) for key, f in frames.items()}
+
+        def restore_cells(self, state):
+            for frame, values in state.values():
+                frame.clear()
+                frame.update(values)
+
+        def merge_cells(self, *states):
+            for key in set().union(*states):
+                frame = next(s[key][0] for s in states if key in s)
+                values = [s.get(key, (None, {}))[1] for s in states]
+                merged = {k: join(*(v[k] for v in values if k in v)) if frame is self.clients else
+                          join(*(v.get(k, unknown) for v in values)) for k in set().union(*values)}
+                frame.clear()
+                frame.update(merged)
 
         def scope(self, body, inherited, bindings=None, parents=()):
-            saved = self.env, self.frames, self.local, self.returns
+            saved = self.env, self.frames, self.local, self.returns, self.owners
             self.env = dict(inherited, **(bindings or {}))
             self.frames, self.local, self.returns = [*parents, {}], set(bindings or {}), []
+            self.owners = {}
+            pending = list(body)
+            while pending:
+                node = pending.pop()
+                if isinstance(node, (ast.Global, ast.Nonlocal)):
+                    for name in node.names:
+                        owner = self.frames[0] if isinstance(node, ast.Global) else next(
+                            (f for f in reversed(parents[1:]) if name in f), None)
+                        if owner is None:
+                            hits.append("scope binding owner is unresolved")
+                        else:
+                            self.owners[name] = owner
+                            self.env[name] = owner.get(name, unknown)
+                elif not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef, ast.Lambda)):
+                    pending.extend(ast.iter_child_nodes(node))
             for stmt in body:
                 self.visit(stmt)
             self.snapshot()
             result = join(*self.returns)
-            self.env, self.frames, self.local, self.returns = saved
+            self.env, self.frames, self.local, self.returns, self.owners = saved
+            for frame in self.frames:
+                self.env.update((k, v) for k, v in frame.items() if self.owner(k) is frame)
             return result
 
         def define(self, n):
@@ -145,7 +252,7 @@ def _py_hits(src: str) -> list[str]:
             if fn.args.vararg:
                 bindings[fn.args.vararg.arg] = join(*args[len(positional):])
             if fn.args.kwarg:
-                bindings[fn.args.kwarg.arg] = join(*(v for k, v in (kws or {}).items() if k not in bindings))
+                bindings[fn.args.kwarg.arg] = self.mapping({k: v for k, v in (kws or {}).items() if k not in bindings})
             if spread or None in (kws or {}):
                 bindings = {k: join(v, *args, *(kws or {}).values()) for k, v in bindings.items()}
             context = key, tuple(sorted(inherited.items())), tuple(sorted(bindings.items()))
@@ -165,26 +272,61 @@ def _py_hits(src: str) -> list[str]:
                 self.env[target.id] = value
                 self.local.add(target.id)
             elif isinstance(target, (ast.Tuple, ast.List)):
-                for t in target.elts:
-                    self.bind(t, value)
+                sequences = [self.sequences[p] for p in value[0] if p in self.sequences]
+                star = next((i for i, t in enumerate(target.elts) if isinstance(t, ast.Starred)), None)
+                for i, t in enumerate(target.elts):
+                    elements = []
+                    for items in sequences:
+                        if len(items) != len(target.elts) and (star is None or len(items) < len(target.elts) - 1):
+                            elements.append(join(value, unknown))
+                        elif i == star:
+                            elements.append(self.sequence(items[i:len(items) - len(target.elts) + i + 1]))
+                        else:
+                            elements.append(items[i if star is None or i < star else len(items) - len(target.elts) + i])
+                    if not sequences or len(sequences) != len(value[0]):
+                        elements.append(join(value, unknown))
+                    self.bind(t, join(*elements))
+            elif isinstance(target, ast.Starred):
+                self.bind(target.value, value)
             elif isinstance(target, ast.Attribute):
                 if target.attr in DEST_KEYS:
                     old = self.value(target.value)
-                    if any("()@" in p for p in old[0]):
-                        self.env.update((k, (old[0], value[1], value[2])) for k, v in list(self.env.items()) if v == old)
+                    keys = self.client_keys(old)
+                    for key in keys:
+                        self.clients[key] = value if len(keys) == 1 else join(self.clients.get(key, unknown), value)
+                    if not keys:
+                        charge(len(old[0]) * len(self.imports))
+                        if any(p not in {"openai", "anthropic"} and
+                               any(p == imported or p.startswith(imported + ".") for imported in self.imports)
+                               for p in old[0]):
+                            hits.append(f"line {target.lineno}: imported client endpoint mutation lacks identity proof")
                 self.env[ast.unparse(target)] = value
                 self.local.add(ast.unparse(target))
+                for p in self.value(target.value)[0] & {"openai", "anthropic"}:
+                    self.env[p + "." + target.attr] = value
+                    self.local.add(p + "." + target.attr)
+            elif isinstance(target, ast.Subscript):
+                base = self.value(target.value)
+                self.value(target.slice)
+                for p in base[0]:
+                    if p in self.mappings:
+                        self.mappings[p][None] = join(value, unknown)
+                    if p in self.sequences:
+                        self.sequences[p] = tuple(join(v, value, unknown) for v in self.sequences[p])
 
         def value(self, n):
+            charge()
             if isinstance(n, ast.Name):
                 return self.env.get(n.id, (frozenset({n.id}), unknown[1], False))
             if isinstance(n, ast.Constant):
-                return (frozenset(), frozenset({n.value if isinstance(n.value, str) else None}),
+                return (frozenset(), frozenset({n.value if type(n.value) in {str, int} else None}),
                         isinstance(n.value, str) and _denied(n.value))
             if isinstance(n, ast.Attribute):
+                base = self.endpoint(self.value(n.value))
+                if n.attr in DEST_KEYS and self.client_keys(base):
+                    return (frozenset(), base[1], base[2])
                 if ast.unparse(n) in self.env:
                     return self.env[ast.unparse(n)]
-                base = self.value(n.value)
                 return (frozenset(p + "." + n.attr for p in base[0]), base[1], base[2])
             if isinstance(n, ast.BinOp) and isinstance(n.op, ast.Add):
                 return concat(self.value(n.left), self.value(n.right))
@@ -200,13 +342,60 @@ def _py_hits(src: str) -> list[str]:
                 v = self.value(n.value)
                 self.bind(n.target, v)
                 return v
+            if isinstance(n, ast.BoolOp):
+                result = self.value(n.values[0])
+                for part in n.values[1:]:
+                    before, cells = dict(self.env), self.cells()
+                    result = join(result, self.value(part))
+                    self.merge(before, self.env)
+                    self.merge_cells(cells, self.cells())
+                return result
+            if isinstance(n, ast.IfExp):
+                self.value(n.test)
+                before, cells = dict(self.env), self.cells()
+                yes = self.value(n.body)
+                yes_env, yes_cells = self.env, self.cells()
+                self.env = dict(before)
+                self.restore_cells(cells)
+                no = self.value(n.orelse)
+                no_cells = self.cells()
+                self.merge(yes_env, self.env)
+                self.merge_cells(yes_cells, no_cells)
+                return join(yes, no)
             if isinstance(n, ast.Lambda):
                 return self.define(n)
+            if isinstance(n, ast.Dict):
+                items = {}
+                for key, node in zip(n.keys, n.values):
+                    value = self.value(node)
+                    if key is None:
+                        items.update(self.unpack(value))
+                    else:
+                        keys = self.value(key)[1]
+                        if len(keys) == 1 and all(isinstance(k, str) for k in keys):
+                            items[next(iter(keys))] = value
+                        else:
+                            items[None] = join(value, unknown)
+                return self.mapping(items)
+            if isinstance(n, (ast.Tuple, ast.List)):
+                items = [self.value(x) for x in n.elts]
+                return join(*items, unknown) if any(isinstance(x, ast.Starred) for x in n.elts) else self.sequence(items)
+            if isinstance(n, ast.Starred):
+                return self.iterated(self.value(n.value))
+            if isinstance(n, ast.Subscript):
+                base, key = self.value(n.value), self.value(n.slice)
+                if base[0] and all(p in self.sequences for p in base[0]):
+                    return join(*(self.sequences[p][i] if type(i) is int and -len(self.sequences[p]) <= i < len(self.sequences[p])
+                                  else join(base, unknown) for p in base[0] for i in key[1]))
+                if base[0] and all(p in self.mappings for p in base[0]):
+                    items = self.unpack(base)
+                    return join(*(items.get(k, unknown) for k in key[1]), *([items[None]] if None in items else []))
+                return join(base, unknown)
             if isinstance(n, (ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp)):
                 saved = self.env
                 self.env = dict(saved)
                 for g in n.generators:
-                    self.bind(g.target, self.value(g.iter))
+                    self.bind(g.target, self.iterated(self.value(g.iter)))
                     for condition in g.ifs:
                         self.value(condition)
                 v = join(*(self.value(x) for x in ([n.key, n.value] if isinstance(n, ast.DictComp) else [n.elt])))
@@ -215,28 +404,87 @@ def _py_hits(src: str) -> list[str]:
             if isinstance(n, ast.Call):
                 fn = self.value(n.func)
                 args = [self.value(a) for a in n.args]
-                kws = {k.arg: self.value(k.value) for k in n.keywords}
+                kws = {}
+                for k in n.keywords:
+                    value = self.value(k.value)
+                    kws.update({k.arg: value} if k.arg is not None else self.unpack(value))
                 passed = join(*args, *kws.values())
+                transport = join(*(v for k, v in kws.items() if k in TRANSPORT_KEYS or k is None))
+                headers = self.unpack(kws["headers"]) if "headers" in kws else {}
+                transport = join(transport, *(v for k, v in headers.items() if k is None or k.lower() in {"host", ":authority"}))
                 local = [self.invoke(p, args, kws, any(isinstance(a, ast.Starred) for a in n.args))
                          for p in fn[0] if p in self.functions]
+                fn = self.endpoint(fn)
                 sdk = any(p in SDK or p in {f"{m}.{s}" for m in ("openai", "anthropic") for s in SDK} for p in fn[0])
                 client = sdk or any(p.startswith(NET) and p.rsplit(".", 1)[-1] in CLIENT for p in fn[0])
-                request = any(p.startswith(NET) and p.rsplit(".", 1)[-1] in REQUEST
-                              or "()@" in p and p.split("()@", 1)[0].rsplit(".", 1)[-1] in SDK for p in fn[0])
+                sdk_method = any("()@" in p and p.split("()@", 1)[0].rsplit(".", 1)[-1] in SDK for p in fn[0])
+                modules = {p.split(".", 1)[0] for p in fn[0] if p.startswith(("openai.", "anthropic."))
+                           and "()@" not in p and p.rsplit(".", 1)[-1] in SDK_METHODS}
+                request = sdk_method or bool(modules) or any(p.startswith(NET) and p.rsplit(".", 1)[-1] in REQUEST for p in fn[0])
                 base = kws.get("base_url", unknown)
-                if sdk and (base[2] or not base[1] or any(not isinstance(s, str) or not s.startswith(("http://", "https://"))
-                                                        or _bare(s) not in ALLOW for s in base[1])):
+                if any(p.startswith(NET) and p.rsplit(".", 1)[-1] in {"ProxyManager", "ClientSession"} for p in fn[0]):
+                    base = kws.get("base_url", kws.get("proxy_url", args[0] if args else unknown))
+                connections = {p.rsplit(".", 1)[-1] for p in fn[0] if p.startswith(NET)
+                               and p.rsplit(".", 1)[-1] in CONNECTION}
+                if connections:
+                    host = kws.get("host", args[0] if args else unknown)
+                    schemes = frozenset("https://" if p.startswith("HTTPS") else "http://" for p in connections)
+                    base = concat((frozenset(), schemes, False), host)
+                    if "port" in kws or len(args) > 1:
+                        port = kws.get("port", args[1] if len(args) > 1 else unknown)
+                        suffix = (frozenset(), frozenset(":" + str(s) if type(s) is int or isinstance(s, str) and s.isdecimal()
+                                                         else None for s in port[1]), port[2])
+                        base = concat(base, suffix)
+                if None in kws:
+                    base = join(base, kws[None], unknown)
+                endpoint = join(*(self.env.get(m + ".base_url", unknown) for m in modules)) if modules else fn if sdk_method else base
+                if (sdk or sdk_method or modules) and (tainted(endpoint) or not endpoint[1]
+                        or any(not isinstance(s, str) or not s.startswith(("http://", "https://"))
+                               or _bare(s) not in ALLOW for s in endpoint[1])):
                     hits.append(f"line {n.lineno}: SDK endpoint is not proven allow-listed")
-                if (client or request) and (tainted(fn) or tainted(passed)):
+                if (client or request) and (tainted(fn) or tainted(base) or tainted(transport)):
                     hits.append(f"line {n.lineno}: deny-list value reaches a request")
+                if request and not sdk:
+                    pos = 1 if any(p.rsplit(".", 1)[-1] == "request" or p in {"requests.Request", "httpx.Request"}
+                                   for p in fn[0]) else 0
+                    destination = endpoint if sdk_method or modules else next((kws[k] for k in ("url", "host", "endpoint") if k in kws),
+                                                                              args[pos] if len(args) > pos else unknown)
+                    if None in kws and not (sdk_method or modules):
+                        destination = join(destination, kws[None], unknown)
+                    if any(isinstance(s, str) and s.startswith("/") for s in destination[1]):
+                        destination = concat(fn, destination)
+                    payload = join(*(v for k, v in kws.items() if k in {"body", "json", "data"}), *args[pos + 1:])
+                    model_request = any(isinstance(s, str) and (MODEL_PATH.search(s) or re.search(r'"model"\s*:', s))
+                                        for s in (*destination[1], *payload[1])) or "model" in self.unpack(payload)
+                    if model_request and any(not isinstance(s, str) or _bare(s) not in ALLOW for s in destination[1]):
+                        hits.append(f"line {n.lineno}: model endpoint is not proven allow-listed")
+                    if tainted(destination):
+                        hits.append(f"line {n.lineno}: deny-list destination reaches a request")
+                    if not destination[1] or any(not isinstance(s, str) for s in destination[1]):
+                        hits.append(f"line {n.lineno}: request destination is unresolved")
                 if client:
-                    return (frozenset(f"{p}()@{n.lineno}:{n.col_offset}" for p in fn[0]), base[1], passed[2])
+                    self.allocations += 1
+                    keys = frozenset(f"{p}()@{n.lineno}:{n.col_offset}#{self.allocations}" for p in fn[0])
+                    endpoint = (frozenset(), base[1], tainted(base) or tainted(transport))
+                    for key in keys:
+                        self.clients[key] = endpoint
+                    return (keys, endpoint[1], endpoint[2])
                 if local:
                     return join(*local)
+                if not client and not request:
+                    # Opaque calls may mutate a mapping or an alias passed to them.
+                    for v in (fn, *args, *kws.values()):
+                        for p in v[0]:
+                            key = p.split(".", 1)[0]
+                            if key in self.mappings:
+                                self.mappings[key][None] = unknown
+                            if key in self.sequences:
+                                self.sequences[key] = tuple(join(v, unknown) for v in self.sequences[key])
                 return (frozenset(), unknown[1], passed[2])
             return join(*(self.value(c) for c in ast.iter_child_nodes(n))) if n is not None else unknown
 
         def visit(self, n):
+            charge()
             return self.value(n) if isinstance(n, ast.expr) else super().visit(n)
 
         def visit_Assign(self, n):
@@ -256,11 +504,13 @@ def _py_hits(src: str) -> list[str]:
             for alias in n.names:
                 name = alias.name if alias.asname else alias.name.split(".")[0]
                 self.env[alias.asname or name] = (frozenset({name}), unknown[1], False)
+                self.imports.add(name)
                 self.local.add(alias.asname or name)
 
         def visit_ImportFrom(self, n):
             for alias in n.names:
                 self.env[alias.asname or alias.name] = (frozenset({f"{n.module}.{alias.name}"}), unknown[1], False)
+                self.imports.add(f"{n.module}.{alias.name}")
                 self.local.add(alias.asname or alias.name)
 
         def visit_FunctionDef(self, n):
@@ -274,9 +524,11 @@ def _py_hits(src: str) -> list[str]:
         visit_AsyncFunctionDef = visit_FunctionDef
 
         def visit_ClassDef(self, n):
+            bases = join(*(self.value(base) for base in n.bases))
             self.snapshot()
             self.scope(n.body, self.env, parents=self.frames)
-            self.bind(ast.Name(id=n.name), unknown)
+            sdk = frozenset(p for p in bases[0] if p in SDK or p in {f"{m}.{s}" for m in ("openai", "anthropic") for s in SDK})
+            self.bind(ast.Name(id=n.name), (sdk, unknown[1], bases[2]) if sdk else unknown)
 
         def merge(self, a, b):
             self.env = {k: join(a.get(k, unknown), b.get(k, unknown)) for k in a.keys() | b.keys()}
@@ -284,48 +536,115 @@ def _py_hits(src: str) -> list[str]:
         def visit_If(self, n):
             self.value(n.test)
             before = dict(self.env)
+            cells = self.cells()
             for stmt in n.body:
                 self.visit(stmt)
+            yes_cells = self.cells()
             yes, self.env = self.env, dict(before)
+            self.restore_cells(cells)
             for stmt in n.orelse:
                 self.visit(stmt)
+            no_cells = self.cells()
             self.merge(yes, self.env)
+            self.merge_cells(yes_cells, no_cells)
+
+        def visit_Match(self, n):
+            subject = self.value(n.subject)
+            before, branches = dict(self.env), []
+            cells, cell_branches = self.cells(), []
+
+            def irrefutable(pattern):
+                return (isinstance(pattern, ast.MatchAs) and (pattern.pattern is None or irrefutable(pattern.pattern))
+                        or isinstance(pattern, ast.MatchOr) and any(irrefutable(p) for p in pattern.patterns))
+
+            for case in n.cases:
+                self.env = dict(before)
+                self.restore_cells(cells)
+                self.value(case.pattern)
+                for pattern in ast.walk(case.pattern):
+                    name = getattr(pattern, "name", None) or getattr(pattern, "rest", None)
+                    if name:
+                        self.bind(ast.Name(id=name), subject if pattern is case.pattern and isinstance(pattern, ast.MatchAs) else unknown)
+                if case.guard is not None:
+                    self.value(case.guard)
+                    before = {k: join(before.get(k, unknown), self.env.get(k, unknown)) for k in before.keys() | self.env.keys()}
+                    self.merge_cells(cells, self.cells())
+                    cells = self.cells()
+                for stmt in case.body:
+                    self.visit(stmt)
+                branches.append(self.env)
+                cell_branches.append(self.cells())
+            if not any(case.guard is None and irrefutable(case.pattern) for case in n.cases):
+                branches.append(before)
+                cell_branches.append(cells)
+            self.env = {k: join(*(branch.get(k, unknown) for branch in branches)) for k in set().union(*branches)}
+            self.merge_cells(*cell_branches)
+
+        def loop(self, n, value=None):
+            # Iterate loop-carried values to a fixed point; widen growth to unknown.
+            changed = set()
+            for _ in range(16):
+                before = dict(self.env)
+                cells = self.cells()
+                if value is None:
+                    self.value(n.test)
+                else:
+                    self.bind(n.target, value)
+                for stmt in n.body:
+                    self.visit(stmt)
+                self.merge(before, self.env)
+                self.merge_cells(cells, self.cells())
+                after = self.cells()
+                changed = {k for k in before.keys() | self.env.keys() if before.get(k) != self.env.get(k)}
+                if not changed and {k: v for k, (_, v) in cells.items()} == {k: v for k, (_, v) in after.items()}:
+                    break
+            else:
+                for k in changed:
+                    v = self.env[k]
+                    self.env[k] = (v[0], unknown[1], tainted(v))
+                for key, (frame, values) in after.items():
+                    for k, v in values.items():
+                        if cells.get(key, (None, {}))[1].get(k) != v:
+                            frame[k] = (v[0], unknown[1], tainted(v))
+                # Check sinks once more with the widened state.
+                if value is None:
+                    self.value(n.test)
+                for stmt in n.body:
+                    self.visit(stmt)
+            for stmt in n.orelse:
+                self.visit(stmt)
 
         def visit_For(self, n):
-            value, before = self.value(n.iter), dict(self.env)
-            self.bind(n.target, value)
-            for stmt in n.body:
-                self.visit(stmt)
-            self.merge(before, self.env)
-            for stmt in n.orelse:
-                self.visit(stmt)
+            self.loop(n, self.iterated(self.value(n.iter)))
 
         visit_AsyncFor = visit_For
 
         def visit_While(self, n):
-            self.value(n.test)
-            before = dict(self.env)
-            for stmt in n.body:
-                self.visit(stmt)
-            self.merge(before, self.env)
-            for stmt in n.orelse:
-                self.visit(stmt)
+            self.loop(n)
 
         def visit_Try(self, n):
             before = dict(self.env)
+            cells = self.cells()
             for stmt in n.body:
                 self.visit(stmt)
             self.merge(before, self.env)
+            self.merge_cells(cells, self.cells())
             possible = dict(self.env)
+            possible_cells = self.cells()
             for stmt in n.orelse:
                 self.visit(stmt)
             completed = dict(self.env)
+            completed_cells = self.cells()
             for handler in n.handlers:
                 self.env = dict(possible)
+                self.restore_cells(possible_cells)
                 self.visit(handler)
                 completed = {k: join(completed.get(k, unknown), self.env.get(k, unknown))
                              for k in completed.keys() | self.env.keys()}
+                self.merge_cells(completed_cells, self.cells())
+                completed_cells = self.cells()
             self.env = completed
+            self.restore_cells(completed_cells)
             for stmt in n.finalbody:
                 self.visit(stmt)
 
@@ -340,12 +659,16 @@ def _py_hits(src: str) -> list[str]:
         visit_AsyncWith = visit_With
 
     scan = Scan()
-    scan.scope(tree.body, {})
-    # Uncalled entry points still need a static scan; invoked closures use only their call-site cells.
-    while pending := [key for key in scan.functions if key not in scan.called]:
-        for key in pending:
-            if key not in scan.called:
-                scan.invoke(key)
+    try:
+        scan.scope(tree.body, {})
+        # Uncalled entry points still need a static scan; invoked closures use only their call-site cells.
+        while pending := [key for key in scan.functions if key not in scan.called]:
+            for key in pending:
+                if key not in scan.called:
+                    scan.invoke(key)
+    except (ProofLimit, RecursionError):
+        # Fresh mappings in nested loops and recursive closures may never converge.
+        hits.append("Python static proof limit exceeded; source safety is unproven")
     return hits
 
 
@@ -438,60 +761,213 @@ def _js_hits(src):
             k = pairs.get(k, k) + 1
         return k
 
-    for i, token in enumerate(tokens):
-        if re.fullmatch(r"[\w$]+", token) and i + 1 < len(tokens):
-            augmented = tokens[i + 1:i + 3] == ["+", "="]
-            if augmented or tokens[i + 1] == "=" and tokens[i + 2:i + 3] not in (["="], [">"]):
-                start = i + (3 if augmented else 2)
-                value = evaluate(tokens[start:expression_end(start, len(tokens))])
-                values[token] = concatenate(values.get(token, {None}), value) if augmented else value
-        request = token in {"fetch", "Request"} or i >= 2 and tokens[i - 1] == "." \
-            and tokens[i - 2] in {"axios", "http", "https", "undici", "got"} and token in REQUEST
-        if request and tokens[i + 1:i + 2] == ["("] and i + 1 in pairs:
-            start = i + 2
-            destination = evaluate(tokens[start:expression_end(start, pairs[i + 1])])
-            if any(isinstance(s, str) and _denied(s) for s in destination):
-                hits.append("constructed denied destination reaches a request")
+    references, clients, objects, constructed = {}, {}, {}, {}
 
-    for i, token in enumerate(tokens):
-        if token != "new" or i + 2 >= len(tokens):
-            continue
+    def split_args(start, end):
+        parts, k, begin = [], start, start
+        while k < end:
+            if tokens[k] == ",":
+                parts.append((begin, k))
+                begin = k + 1
+            k = pairs.get(k, k) + 1
+        return [*parts, (begin, end)] if begin < end else parts
+
+    def properties(start, end, literal_only=False):
+        if end - start == 1:
+            return {None: {None}} if literal_only else objects.get(tokens[start], {None: {None}})
+        if tokens[start:start + 1] != ["{"] or pairs.get(start) != end - 1:
+            return {None: {None}}
+        result = {}
+        for a, b in split_args(start + 1, end - 1):
+            key = literal(tokens[a]) or tokens[a]
+            if tokens[a + 1:a + 2] != [":"] or key in {"...", "["} or key in result:
+                result[None] = {None}
+            else:
+                result[key] = ({literal(tokens[a + 2])} if b - a == 3 else {None}) if literal_only else evaluate(tokens[a + 2:b])
+        return result
+
+    def validate(endpoint):
+        if not endpoint or any(not isinstance(s, str) or not s.startswith(("http://", "https://"))
+                               or _denied(s) or _bare(s) not in ALLOW for s in endpoint):
+            hits.append("SDK endpoint is not proven allow-listed")
+
+    def construct(i):
+        if i in constructed:
+            return constructed[i]
         j, path = i + 2, [tokens[i + 1]]
         while j + 1 < len(tokens) and tokens[j] == ".":
             path.append(tokens[j + 1])
             j += 2
         if not (path[0] in aliases and len(path) == 1 or path[-1] in SDK
                 or path[0] in namespaces and path[-1] == "default"):
+            return set(), j
+        args = split_args(j + 1, pairs[j]) if j in pairs else []
+        options = properties(*args[0], literal_only=True) if len(args) == 1 else {None: {None}}
+        endpoint = options.get("baseURL", {None}) | options.get(None, set())
+        validate(endpoint)
+        clients[i] = endpoint
+        constructed[i] = {(i, "")}, pairs.get(j, j) + 1
+        return constructed[i]
+
+    def access(i, end):
+        if i >= end:
+            return set(), i
+        if tokens[i] == "new" and i + 1 < end:
+            refs, j = construct(i)
+        elif tokens[i] == "(" and i in pairs:
+            refs, _ = access(i + 1, pairs[i])
+            j = pairs[i] + 1
+        else:
+            refs, j = references.get(tokens[i], set()), i + 1
+        while j < end:
+            if tokens[j] == "." and j + 1 < end:
+                names, j = {tokens[j + 1]}, j + 2
+            elif tokens[j] == "[" and j in pairs:
+                names, j = evaluate(tokens[j + 1:pairs[j]]), pairs[j] + 1
+            else:
+                break
+            refs = {(key, path + "." + (name if isinstance(name, str) else "?"))
+                    for key, path in refs for name in names}
+        return refs, j
+
+    def ref_value(start, end):
+        if tokens[start:start + 4] == ["Object", ".", "assign", "("] and pairs.get(start + 3) == end - 1:
+            args = split_args(start + 4, end - 1)
+            return ref_value(*args[0]) if args else set()
+        refs, j = access(start, end)
+        if j == end:
+            return refs
+        if j in pairs and pairs[j] == end - 1 and refs and all(path.endswith(".bind") for _, path in refs):
+            return {(key, path[:-5]) for key, path in refs}
+        return set()
+
+    def update(refs, endpoint):
+        # Keep all possible mutations: a conditional update must not erase an unsafe path.
+        for key, _ in refs:
+            clients[key] |= endpoint
+
+    for i, token in enumerate(tokens):
+        if token == "new" and i + 1 < len(tokens):
+            construct(i)
+        if not re.fullmatch(r"[\w$]+", token) or i and tokens[i - 1] == ".":
             continue
-        options, valid = [], False
-        if j + 1 < len(tokens) and tokens[j] == "(" and tokens[j + 1] == "{" and j in pairs and j + 1 in pairs:
-            end = pairs[j + 1]
-            valid = tokens[end + 1:pairs[j]] in ([], [","])
-            start = k = j + 2
-            while k < end:
-                if tokens[k] == ",":
-                    options.append(tokens[start:k])
-                    start = k + 1
-                k = pairs.get(k, k) + 1
-            options.append(tokens[start:end])
-        bases = [p for p in options if p and (p[0] == "baseURL" or literal(p[0]) == "baseURL")]
-        valid = valid and len(bases) == 1 and not any(p and p[0] in {"...", "["} for p in options)
-        base = bases[0] if len(bases) == 1 else []
-        endpoint = literal(base[2]) if len(base) == 3 and base[1] == ":" else None
-        if not valid or not isinstance(endpoint, str) or not endpoint.startswith(("http://", "https://")) \
-                or _denied(endpoint) or _bare(endpoint) not in ALLOW:
-            hits.append("SDK endpoint is not proven allow-listed")
+        refs, j = access(i, len(tokens))
+        augmented = tokens[j:j + 2] == ["+", "="]
+        if augmented or tokens[j:j + 1] == ["="] and tokens[j + 1:j + 2] not in (["="], [">"]):
+            start = j + (2 if augmented else 1)
+            end = expression_end(start, len(tokens))
+            value = evaluate(tokens[start:end])
+            if j == i + 1:
+                values[token] = concatenate(values.get(token, {None}), value) if augmented else value
+                references[token] = ref_value(start, end)
+                objects[token] = properties(start, end)
+            elif refs:
+                update({r for r in refs if r[1].rsplit(".", 1)[-1] in {"baseURL", "base_url", "?"}}, value)
+            elif token in objects:
+                objects[token] = {None: {None}}
+        if tokens[j:j + 1] != ["("] or j not in pairs:
+            continue
+        args = split_args(j + 1, pairs[j])
+        if tokens[i:j] == ["Object", ".", "assign"] and args:
+            target = ref_value(*args[0])
+            for a, b in args[1:]:
+                options = properties(a, b)
+                update(target, options.get("baseURL", set()) | options.get(None, set()))
+            continue
+        sdk_request = {r for r in refs if r[1].rsplit(".", 1)[-1] in SDK_METHODS}
+        for key, _ in sdk_request:
+            validate(clients[key])
+        request = token in {"fetch", "Request"} or token in {"window", "globalThis", "axios", "http", "https", "undici", "got"} \
+            and tokens[j - 1] in REQUEST
+        if request:
+            destination = evaluate(tokens[args[0][0]:args[0][1]]) if args else {None}
+            if any(isinstance(s, str) and _denied(s) for s in destination):
+                hits.append("constructed denied destination reaches a request")
+            if not destination or any(not isinstance(s, str) for s in destination):
+                hits.append("request destination is unresolved")
+            if any(isinstance(s, str) and MODEL_PATH.search(s) and _bare(s) not in ALLOW for s in destination):
+                hits.append("model endpoint is not proven allow-listed")
+        if not sdk_request and (not refs or not all(path.endswith(".bind") for _, path in refs)):
+            for a, b in args:
+                update(ref_value(a, b), {None})
+    return hits
+
+
+def _shell_hits(src):
+    """Inspect curl/wget destinations; shell expansion and external configs need proof we do not have."""
+    hits = [f"line {i}: denied host literal" for i, line in enumerate(src.splitlines(), 1) if URL_RX.search(line)]
+    lexer = shlex.shlex(src, posix=True, punctuation_chars="();&|<>\n")
+    lexer.whitespace = " \t\r"
+    lexer.whitespace_split = True
+    lexer.wordchars += "${}"
+    try:
+        tokens = list(lexer)
+    except ValueError:
+        return [*hits, "shell source cannot be parsed"]
+    takes_value = {"-X", "--request", "-H", "--header", "-d", "--data", "--data-raw", "--data-binary", "--data-urlencode",
+                   "-o", "-O", "--output", "--output-document", "-T", "--upload-file", "-u", "--user", "--user-agent",
+                   "-A", "--max-time", "--connect-timeout", "--retry", "--retry-delay", "--cacert", "--cert", "--key"}
+    flags = {"-s", "-S", "-sS", "-fsS", "-fsSL", "-f", "-L", "-I", "-i", "-v", "-q", "-N", "-k", "-O",
+             "--silent", "--show-error", "--fail", "--location", "--head", "--verbose", "--no-check-certificate"}
+    for i, token in enumerate(tokens):
+        if token.rsplit("/", 1)[-1] not in {"curl", "wget"}:
+            continue
+        destinations, model, j = [], False, i + 1
+        while j < len(tokens) and not all(c in ";&|()<>\n" for c in tokens[j]):
+            arg = tokens[j]
+            option, equals, value = arg.partition("=")
+            if option in {"--url"}:
+                if not equals:
+                    j += 1
+                    value = tokens[j] if j < len(tokens) else ""
+                destinations.append(value)
+            elif option in flags:
+                pass
+            elif option in takes_value:
+                if not equals:
+                    j += 1
+                    value = tokens[j] if j < len(tokens) else ""
+                if option in {"-H", "--header"} and re.match(r"\s*(?:host|:authority)\s*:", value, re.I):
+                    hits.append("shell request authority override is unproven")
+                if option in {"-d", "--data", "--data-raw", "--data-binary", "--data-urlencode"} and re.search(r'"model"\s*:', value):
+                    model = True
+            elif arg.startswith("-"):
+                hits.append("shell network option is unproven")
+            else:
+                destinations.append(arg)
+            j += 1
+        if not destinations or any(not d or "$" in d or "`" in d or "\\" in d for d in destinations):
+            hits.append("shell request destination is unresolved")
+        if any(_denied(d) for d in destinations):
+            hits.append("denied shell request destination")
+        if any((model or MODEL_PATH.search(d)) and _bare(d) not in ALLOW for d in destinations):
+            hits.append("shell model endpoint is not proven allow-listed")
     return hits
 
 
 RESOLVED = re.compile(r"^resolved:\s*(\{.*\})\s*$", re.M)
 CONN = re.compile(r"->(\[[0-9a-fA-F:.]+\]|[0-9a-fA-F:.]+):\d+")
+PEER = re.compile(r"->(\[[0-9a-fA-F:.]+\]|[0-9a-fA-F:.]+):(\d+)(?=\s|$)")
 CAPTURE = re.compile(r"^capture:\s*(\{.*\})\s*$", re.M)
 NETWORK = "openmausbot/receipts/d-no-billing-key-no-api-traffic.txt"
 SUBSCRIPTION = {
     "api.anthropic.com": {"claude-cli-oauth", "127.0.0.1:11455", "localhost:11455"},
     "api.openai.com": {"codex-cli-oauth", "127.0.0.1:11456", "localhost:11456"},
 }
+
+
+def _route_peers(route, addresses):
+    route = _bare(route)
+    port = {"claude-cli-oauth": 11455, "codex-cli-oauth": 11456, "agy-cli": 11458}.get(route)
+    if route in ALLOW and route.startswith(("127.0.0.1:", "localhost:")):
+        port = int(route.rsplit(":", 1)[1])
+    peers = {("127.0.0.1", port), ("::1", port)} if port is not None else set()
+    for host, routes in SUBSCRIPTION.items():
+        if route in routes:
+            peers.update((address, 443) for address in addresses[host])
+    if route == "api.deepseek.com":
+        peers.update((address, 443) for address in addresses.get(route, set()))
+    return peers
 
 
 def _ip(value):
@@ -509,6 +985,29 @@ def _time(value):
     if at.tzinfo is None:
         raise ValueError("timestamp needs timezone")
     return at
+
+
+def _call_window(call):
+    # RunHandle.started_at belongs to the job; created_at and duration_s describe this call.
+    ended = _time(call.get("call_ended_at", call.get("ended_at", call.get("created_at", call.get("at")))))
+    duration = call.get("duration_s")
+    if "duration_s" in call and (type(duration) not in {int, float} or not math.isfinite(duration) or duration < 0):
+        raise ValueError("invalid call duration")
+    began = call.get("call_started_at", call.get("at"))
+    if began is not None:
+        began = _time(began)
+    elif "ended_at" in call:
+        began = _time(call.get("started_at"))
+    elif duration is not None:
+        try:
+            began = ended - timedelta(seconds=duration)
+        except OverflowError:
+            raise ValueError("invalid call duration") from None
+    else:
+        raise ValueError("missing per-call timing")
+    if ended < began or "started_at" in call and _time(call["started_at"]) > began:
+        raise ValueError("invalid model call window")
+    return began, ended
 
 
 def _traffic_receipts(ctx):
@@ -540,8 +1039,31 @@ def _traffic_receipts(ctx):
 
 
 def _network_part(ctx):
-    """Capture metadata covers the full process tree/turn; per-PID OAuth and billing attestations classify API peers."""
+    """Bind the selected run's receipts to audited model calls and validate every child's policy."""
     bad, count = [], 0
+    expected, covered = {}, set()
+    for rel in ("data/runs.jsonl", "data/_rehearsal/runs.jsonl"):
+        for i, ln in enumerate(ctx.text(rel).splitlines(), 1):
+            if not ln.strip():
+                continue
+            try:
+                call = json.loads(ln)
+                if not isinstance(call, dict):
+                    raise ValueError("invalid run log row")
+                if call.get("event") != "model_call":
+                    continue
+                turn = call.get("turn_id", call.get("run_id"))
+                if not isinstance(turn, str) or not turn.strip():
+                    raise ValueError("model call has no turn/run identity")
+                began, ended = _call_window(call)
+                hs = call.get("hosts")
+                if not isinstance(hs, list) or not hs or not all(isinstance(h, str) and _bare(h) in ALLOW for h in hs):
+                    raise ValueError("model call has no allowed routes")
+                expected.setdefault(turn, []).append(((rel, i), began, ended, {_bare(h) for h in hs}))
+            except (ValueError, TypeError):
+                bad.append(f"{rel}:{i}: model call identity, timing or routes cannot be verified")
+    if not expected:
+        bad.append("no model calls to bind network evidence")
     required = ctx.rel(ctx.A / NETWORK)
     files = ctx.files(ctx.A / "openmausbot/receipts", "*.txt")
     if not any(ctx.rel(f) == required for f in files):
@@ -572,13 +1094,13 @@ def _network_part(ctx):
             if end <= start:
                 raise ValueError("invalid capture window")
             turn = capture.get("turn_id")
-            if not isinstance(turn, str) or not turn.strip():
-                raise ValueError("capture needs a turn identifier")
+            if not isinstance(turn, str) or turn not in expected:
+                raise ValueError("capture turn is not a logged model call")
             children, sampled = capture.get("child_pids"), capture.get("sampled_pids")
             if not all(isinstance(ps, list) and ps and all(type(p) is int and p > 0 for p in ps) for ps in (children, sampled)) \
                     or not set(children) <= set(sampled):
                 raise ValueError("child/process coverage is incomplete")
-            rows = {}
+            rows, lifetimes = {}, []
             for ln in text.splitlines():
                 if ln.strip().startswith("{"):
                     row = json.loads(ln)
@@ -594,28 +1116,56 @@ def _network_part(ctx):
                     ended = _time(row.get("ended_at", row.get("at", row.get("started_at"))))
                     if not start <= began <= at <= ended <= end:
                         raise ValueError("child lifetime is outside the capture window")
+                    route = row.get("route", row.get("route_base_url"))
+                    auth, billing = row.get("auth"), row.get("billing")
+                    if not isinstance(route, str) or _bare(route) not in ALLOW:
+                        raise ValueError("child route is not allow-listed")
+                    local = _bare(route) in {"127.0.0.1:11434", "localhost:11434"}
+                    if not isinstance(auth, dict) or type(auth.get("authenticated")) is not bool \
+                            or not isinstance(auth.get("method"), str) or not auth["method"].strip() \
+                            or not local and auth["authenticated"] is not True:
+                        raise ValueError("child lacks authentication evidence")
+                    if not isinstance(billing, dict) or type(billing.get("api_key_present")) is not bool \
+                            or type(billing.get("metered")) is not bool:
+                        raise ValueError("child lacks billing evidence")
+                    if _bare(route) != "api.deepseek.com" and (billing["api_key_present"] or billing["metered"]):
+                        raise ValueError("child declares billed use outside the approved metered lane")
+                    if any(_bare(route) in routes for routes in SUBSCRIPTION.values()) and auth["method"] != "oauth":
+                        raise ValueError("subscription child lacks OAuth authentication")
                     rows[pid] = row
+                    lifetimes.append((_bare(route), began, ended))
             if not set(children) <= rows.keys():
                 raise ValueError("missing child environment evidence")
             for ln in text.splitlines():
                 if "->" not in ln:
                     continue
-                peers = CONN.findall(ln)
+                peers = PEER.findall(ln)
                 pm = re.search(r"\[(\d+)\]", ln)
                 if len(peers) != 1 or not pm or int(pm[1]) not in sampled:
                     raise ValueError("unattributed or unparsed connection")
-                peer, row = _ip(peers[0]), rows.get(int(pm[1]), {})
+                peer, port = _ip(peers[0][0]), int(peers[0][1])
+                row = rows.get(int(pm[1]), {})
+                if not row:
+                    raise ValueError("connection lacks child policy evidence")
+                route = row.get("route", row.get("route_base_url", ""))
+                if (peer, port) not in _route_peers(route, addresses):
+                    raise ValueError("connection destination is not verified for the allowed route")
                 for host in DENY:
                     if peer not in addresses[host]:
                         continue
-                    auth, billing = row.get("auth", {}), row.get("billing", {})
-                    route = row.get("route", row.get("route_base_url", ""))
-                    if not isinstance(route, str) or _bare(route) not in SUBSCRIPTION[host] \
-                            or not isinstance(auth, dict) or auth.get("method") != "oauth" or auth.get("authenticated") is not True \
-                            or not isinstance(billing, dict) or billing.get("api_key_present") is not False or billing.get("metered") is not False:
+                    if _bare(route) not in SUBSCRIPTION[host]:
                         raise ValueError("API peer lacks authenticated subscription and unmetered billing evidence")
+            matches = {key for key, began, ended, routes in expected[turn] if start <= began <= ended <= end
+                       and routes <= {route for route, child_start, child_end in lifetimes
+                                      if child_start <= began <= ended <= child_end}}
+            if not matches:
+                raise ValueError("capture window and child routes do not cover a logged model call")
+            covered.update(matches)
         except (ValueError, KeyError, TypeError) as exc:
             bad.append(f"{f.name}: {exc}")
+    missing = sum(key not in covered for calls in expected.values() for key, *_ in calls)
+    if missing:
+        bad.append(f"{missing} logged model calls lack bound network evidence")
     return ("complete network evidence shows no billed API traffic", count > 0 and not bad,
             f"{count} network receipts; " + ("; ".join(bad[:3]) or "clean"))
 
@@ -660,6 +1210,8 @@ def _config_part(ctx):
             if not command or not command[0]:
                 raise ValueError("missing launchd executable")
             program, argv = command[0], command
+            if INTERPRETER.fullmatch(program.rsplit("/", 1)[-1]):
+                raise ValueError("interpreter child environment is not proven safe")
             if program.rsplit("/", 1)[-1] in {"sh", "bash", "zsh"}:
                 for i, arg in enumerate(argv[1:], 1):
                     if arg == "--":
@@ -669,14 +1221,22 @@ def _config_part(ctx):
                         lexer.wordchars += "${}"
                         lexer.whitespace = " \t\r"
                         shell = list(lexer)
-                        exporting = False
+                        exporting, env_args = False, False
                         for token in shell:
+                            if INTERPRETER.fullmatch(token.rsplit("/", 1)[-1]) or token.rsplit("/", 1)[-1] in {
+                                    "sh", "bash", "zsh", "eval", "source", "."} or token.startswith(("-S", "--split-string")):
+                                raise ValueError("interpreter child environment is not proven safe")
+                            dynamic = "$" in token or "`" in token
+                            target = token.split("=", 1)[0]
+                            if dynamic and (env_args or "=" not in token or not re.fullmatch(r"[a-zA-Z_][a-zA-Z_0-9]*", target)):
+                                raise ValueError("computed shell environment is not proven safe")
+                            if token.rsplit("/", 1)[-1] == "env":
+                                env_args = True
                             if token in {"export", "declare", "typeset"}:
                                 exporting = True
                             elif token and all(c in ";&|()<>\n" for c in token):
-                                exporting = False
+                                exporting, env_args = False, False
                             elif exporting and not token.startswith("-"):
-                                target = token.split("=", 1)[0]
                                 if not re.fullmatch(r"[a-zA-Z_][a-zA-Z_0-9]*", target) or target in BILLED_KEYS:
                                     raise ValueError("export target is not proven safe")
                         tokens += shell
@@ -706,6 +1266,10 @@ def _planted_network_part():
             ctx = Ctx(shared, "HG4")
             receipt = ctx.A / NETWORK
             receipt.parent.mkdir(parents=True)
+            log = ctx.root / "data/runs.jsonl"
+            log.parent.mkdir(parents=True)
+            log.write_text(json.dumps({"event": "model_call", "run_id": "hg4-plant", "at": row["at"],
+                                       "hosts": [row["route"]]}) + "\n")
             receipt.write_text(prefix + json.dumps(row) + connection)
             clean = _network_part(ctx)[1]
             row["billing"]["metered"] = True
@@ -796,7 +1360,7 @@ def run(ctx):
                 h = _js_hits(f.read_text(errors="ignore"))
             elif f.suffix in (".sh", ".zsh", ".bash") or (f.suffix == "" and f.parent.name == "bin"):
                 ncode += 1
-                h = [f"line {t[:60]}" for t in f.read_text(errors="ignore").splitlines() if URL_RX.search(t)]
+                h = _shell_hits(f.read_text(errors="ignore"))
             else:
                 continue
             if h:

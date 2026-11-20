@@ -90,35 +90,81 @@ def parse(text):
         elif cur == "evidence" and ln.strip().startswith("-"):
             evidence.append(ln.strip()[1:].strip())
     meta["evidence"] = ([meta["evidence"]] if meta.get("evidence") else []) + evidence
+    meta["_duplicate_sections"] = []
     secs = {}
     cur = None
     for ln in body.splitlines():
         m = re.match(r"^##[ \t]+(.+?)\s*$", ln)
         if m:
             cur = m.group(1).strip().lower()
-            secs[cur] = []
+            if cur in secs and cur in ("hook", "script", "on-screen text", "ending", "caption", "cuts", "shots"):
+                meta["_duplicate_sections"].append(cur)
+            secs.setdefault(cur, [])
         elif cur:
             secs[cur].append(ln)
     return meta, {k: "\n".join(v).strip() for k, v in secs.items()}
 
 
-def camera_prohibition(text, match):
+def forward_stakes(text):
+    """A marker must describe a future action or consequence, not a past event."""
+    when = r"(?:tomorrow(?:'s)?|next (?:week|time|session|monday|up)|by (?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|jan|december|dec|the end)|on (?:january|jan|monday|friday)|in \d+ days)\b"
+    who = r"(?:we|i|it|the team|devin|alex|meagan)"
+    subject = r"(?:[a-z]+(?:'s)?|(?:the|a|an|our|my|your|his|her|their|this|that|these|those)\s+(?:[a-z]+(?:'s)?\s+){0,3}[a-z]+)"
+    action = r"(?:find out|see|know|show|film|try|ship|fix|vote|explain|test|build|launch|review|recap|record|check|meet|decide|finish|publish|release|start|open|close|learn)\b"
+    future = r"(?:(?:'ll| will)(?: not| never)?| won't|(?:'re| are|'s| is|'m| am)(?: not| never)? going to)"
+    verb = rf"(?!{when}|(?:not|never|until|by|on|in|day|deadline)\b)[a-z]+\b"
+    for clause in re.split(r"[.!?;]\s*", spoken(text).replace("’", "'").lower()):
+        clause = clause.strip()
+        if not STAKES.search(clause):
+            continue
+        step = re.sub(rf"^{when}\s*[:,]?\s*", "", clause)
+        if re.match(rf"{subject}{future}\s+{verb}", step):
+            return True
+        if re.search(when, clause) and re.match(rf"{subject}\s+(?:must|needs? to|has to|have to)\s+{verb}", step):
+            return True
+        if re.search(when, clause) and re.match(rf"{who}\s+{action}", step):
+            return True
+        if step != clause and re.match(
+                r"(?:(?:a|an|our|the)\s+(?:[a-z]+\s+){0,2})?(?:recap|review|look|test|vote|launch|demo|meeting)\b"
+                r"(?:\s*[:,]?\s*(?:and|at|of|on|with|to|how|why|what|says|shows|covers)\b|$)", step):
+            return True
+        if re.match(rf"{who} (?:have|has) until [^,]+? to {action}", clause):
+            return True
+        if re.match(rf"if {who} (?:don't|doesn't|fail|miss|break)\b[^,]*,\s*{who} (?:will|won't|cannot|can't|lose|miss|fail|break)\b", clause):
+            return True
+    return False
+
+
+def camera_prohibition(text, match, patterns=None):
     """Recognise direct prohibitions, scoped to this mention in a production direction."""
     clause = (re.split(r"[.;!?\n]", text[:match.start()])[-1] + match.group()
               + re.split(r"[.;!?\n]", text[match.end():], 1)[0]).strip()
     clause = re.sub(r"^(?:[-*]|\d{1,2}:\d{2}(?:-\d{1,2}:\d{2})?)\s*", "", clause)
-    if re.search(r"\b(?:unless|except|until|if|but|however|(?:and|then)\s+(?:show|use|include|display|record|feature|add|film|generate))\b", clause, re.I):
+    clause = clause.replace("’", "'")
+    who = r"(?:i|we|you|he|she|they|the team|devin|alex|meagan)"
+    direct = r"(?:show|use|include|display|record|feature|add|film|generate)"
+    reuse = (rf"(?:[.;!?\n,:—–]|\s-\s)\s*(?:(?:and|or|but|then|however)\s+)?"
+             rf"(?:{who}(?:\s+(?:will|must|may|can|should)|'ll)?\s+)?"
+             rf"{direct}\s+(?:it|them|one|her|him|its|their)\b")
+    if re.search(reuse, text[match.end():].replace("’", "'"), re.I):
         return False
-    for pattern in CAMERA_RULES.values():
+    if re.search(rf"\b(?:unless|except|until|if|but|however|(?:and|or|then)\s+{who})\b", clause, re.I):
+        return False
+    for pattern in (*CAMERA_RULES.values(), *(re.compile(p, re.I) for p in patterns or [])):
         clause = pattern.sub("SUBJECT", clause)
-    item = r"(?:(?:an?|any|the)\s+)?SUBJECTs?"
+    item = r"(?:(?:an?|any|the)\s+)?(?:SUBJECTs?|(?-i:[A-Z][a-z]+(?:\s+[A-Z][a-z]+)*))"
     items = rf"{item}(?:\s*(?:,?\s*(?:and|or)|,)\s*{item})*"
     action = r"(?:appear|be (?:shown|used|visible|included|featured|displayed|generated|filmed|recorded))"
-    where = r"(?:\s+(?:in|on|at|during|from)\s+(?:(?!SUBJECT)[^,\"“”])+)?"
+    complement = r"(?:\s+(?:(?:as|for)\s+(?:(?:an?|the|our)\s+)?(?:presenter|host|narrator|speaker|actor)s?|for\s+(?:narration|voice[- ]?over|presenting|hosting)))?"
+    place = rf"(?!SUBJECT|(?:{direct}|appear|is|are|will|shall|may|must|can|should|then)\b)[a-z0-9'-]+"
+    where = complement + rf"(?:\s+(?:in|on|at|during|from)\s+{place}(?:\s+{place})*)?"
+    actions = rf"{direct}\s+{items}{where}(?:\s+(?:and|or)\s+{direct}\s+{items}{where})*"
     prohibitions = (
         rf"(?:no|without)\s+{items}(?:\s+(?:may|must|can|should|will|shall)\s+{action})?{where}",
-        rf"(?:(?:do not|don't|don’t|must not|never)\s+(?:show|use|include|film|record|display|feature|generate|add)"
-        rf"|avoid|exclude|omit)\s+{items}{where}",
+        rf"(?:do not|don't|must not|never)\s+{actions}",
+        rf"(?:avoid|exclude|omit)\s+{items}{where}",
+        rf"{who}(?:\s+(?:will|must|may|can|should|shall|do|does)\s+(?:not|never)"
+        rf"|\s+(?:won't|don't|doesn't|cannot|can't|never))\s+{actions}",
         rf"{items}\s+(?:(?:may|must|can|should|will|shall)\s+(?:not|never)\s+{action}"
         rf"|(?:is|are)\s+(?:forbidden|prohibited|banned|not allowed)){where}",
     )
@@ -127,7 +173,7 @@ def camera_prohibition(text, match):
 
 def judge_script(meta, secs):
     """Own lint. Returns a list of problems (empty when the script passes)."""
-    bad = []
+    bad = [f"duplicate ## {section} section" for section in meta.get("_duplicate_sections", [])]
     secs = {k.lower(): v for k, v in secs.items()}
     fmt = str(meta.get("format", "")).strip().lower()
     hook_sec = secs.get("hook", "")
@@ -152,7 +198,7 @@ def judge_script(meta, secs):
         if out:
             bad.append(f"{words(sc)} script words plus an ending gives {out[:2]}, outside {fmt} {lo}-{hi}")
     et = str(meta.get("ending_type", "")).strip().lower()
-    if not end_opts or not (all(e.rstrip().endswith("?") and re.search(r"[a-z]", spoken(e), re.I) for e in end_opts) if et == "question" else all(STAKES.search(e) for e in end_opts) if et == "stakes" else False):
+    if not end_opts or not (all(e.rstrip().endswith("?") and re.search(r"[a-z]", spoken(e), re.I) for e in end_opts) if et == "question" else all(forward_stakes(e) for e in end_opts) if et == "stakes" else False):
         bad.append(f"ending is not a real {et}")
     viewer = {k: secs.get(k, "") for k in ("hook", "script", "on-screen text", "ending", "caption")}
     for k in (*viewer, "cuts", "shots"):
@@ -185,9 +231,14 @@ def content_problems(secs, claims, brand, rules):
         5: [term(n) for n in rules.get("private_names", [])],
         6: [term(n) for n in withheld if n] if brand.get("name_approved") is not True else [],
     }
-    return [f"cut rule {rule} in {section}" for section in ("hook", "script", "on-screen text", "ending", "caption", "cuts", "shots")
+    sections = ("hook", "script", "on-screen text", "ending", "caption", "cuts", "shots")
+    return [f"begging in {section}" for section in sections
+            if any(re.search(p, secs.get(section, ""), re.I) for p in rules.get("begging_patterns", []))] + [
+            f"cut rule {rule} in {section}" for section in sections
             for rule, pats in patterns.items()
-            if any(re.search(p, secs.get(section, "").replace(rules.get("name_placeholder", "[NAME]"), " "), re.I) for p in pats)]
+            if any(rule != 5 or section not in ("cuts", "shots") or not camera_prohibition(text, m, pats)
+                   for text in [secs.get(section, "").replace(rules.get("name_placeholder", "[NAME]"), " ")]
+                   for p in pats for m in re.finditer(p, text, re.I))]
 
 
 def nonblank(s):
@@ -201,7 +252,8 @@ def human_evidence(evidence, event):
     recorded = event.get("human_note")
     if not isinstance(recorded, str) or len(note) < 8 or len(set(re.findall(r"[a-z]{2,}", note.lower()))) < 2:
         return False
-    if re.search(r"\b(?:todo|tbd|placeholder|lorem ipsum|note goes here|add (?:a )?note|not (?:available|applicable))\b", note, re.I):
+    placeholder = r"(?:todo|tbd|placeholder|lorem ipsum|note goes here|add (?:a )?note|not (?:available|applicable))"
+    if re.fullmatch(rf"{placeholder}(?: (?:{placeholder}|human|note|text|evidence|goes|here|later))*", norm(note)):
         return False
     if re.fullmatch(r"(?:test|sample|dummy|pending|some|human) (?:human )?(?:note|text|evidence)(?: here)?", norm(note)):
         return False
@@ -338,9 +390,10 @@ def run(ctx):
     }
     plant_claims = {"price_patterns": [r"[$€£¥]\s?\d"]}
     plant_brand = {"name": "Hidden Product"}
-    plant_rules = {"private_names": ["Laura"]}
+    plant_rules = {"private_names": ["Laura"], "begging_patterns": [r"\b(?:save this|support us|comment)\b"]}
     for section in ("Cuts", "Shots"):
-        planted[f"begging in {section}"] = ({**clean, section: clean.get(section, "") + '\nShow the text "Please follow us".'}, f"begging in {section.lower()}")
+        for bait in ("Please follow us", "Save this.", "Support us.", "Comment below."):
+            planted[f"begging {bait} in {section}"] = ({**clean, section: clean.get(section, "") + f'\nDisplay "{bait}".'}, f"begging in {section.lower()}")
         for rule, direction in ((2, 'Display "You will earn money".'), (3, "Display $49 per month."),
                                 (4, "Alex’s studio is in the background."), (5, "Display Laura's testimonial."),
                                 (6, "Display Hidden Product."), (7, "An AI avatar presents the build.")):
@@ -348,14 +401,36 @@ def run(ctx):
     def plant_errors(v):
         return judge_script(clean_meta, v) + content_problems({k.lower(): s for k, s in v.items()}, plant_claims, plant_brand, plant_rules)
     missed = [k for k, (v, expected) in planted.items() if not any(expected in e for e in plant_errors(v))]
+    for line in ("We worked until lunch.", "We shipped on Monday.", "We missed the deadline.",
+                 "Day 8 was hard.", "We saw friends and family.", "Tomorrow's recap was cancelled."):
+        if "ending is not a real stakes" not in judge_script({**clean_meta, "ending_type": "stakes"}, {**clean, "Ending": f'Line: "{line}"'}):
+            missed.append(f"past-tense stakes: {line}")
     clean_bad = plant_errors(clean)
+    for line in ("Tomorrow, we test the upload.", "We'll find out whether the upload works.",
+                 "We won't find out until tomorrow.", "Tomorrow, we'll retry the upload.",
+                 "Tomorrow: our Monday recap, and how three of us stay on track.",
+                 "The upload must work tomorrow, or we miss Monday's release."):
+        clean_bad += judge_script({**clean_meta, "ending_type": "stakes"}, {**clean, "Ending": f'Line: "{line}"'})
     for section in ("Cuts", "Shots"):
-        clean_bad += plant_errors({**clean, section: clean.get(section, "") + "\nNo AI avatar may appear; record only the real desk."})
-    parts.append(("own planted test: hook limits and tokens, spoken question, begging in viewer text, Cuts and Shots, shots block, result promise, ending length and rules 2 to 7 each fail independently; clean scripts and explicit camera prohibitions pass",
+        for rule, direction in ((5, 'Display "Do not show Laura."'), (5, "Do not show Laura. Show Laura."),
+                                (5, "Do not show Laura unless she is needed."),
+                                (7, "I will not use an AI avatar in the opening and I will use it in the outro."),
+                                (7, "Do not use an AI avatar in the opening — show it in the outro."),
+                                (7, "Do not use an AI avatar in the opening. Show it in the outro."),
+                                (7, "Do not use an AI avatar for the presenter or show it in the outro.")):
+            if f"cut rule {rule} in {section.lower()}" not in plant_errors({**clean, section: clean.get(section, "") + "\n" + direction}):
+                missed.append(f"affirmative or conditional instruction in {section}: {direction}")
+        for direction in ("No AI avatar may appear; record only the real desk.",
+                          "Do not use an AI avatar as the presenter.", "No cloned voice may be used for narration.",
+                          "I will not use an AI avatar.", "We won't show Laura.",
+                          "Do not use an AI avatar for the presenter.", "Do not show Laura.",
+                          "Do not show Laura or use an AI avatar."):
+            clean_bad += plant_errors({**clean, section: clean.get(section, "") + "\n" + direction})
+    parts.append(("own planted test: hook limits and tokens, spoken question, future stakes, begging in viewer text, Cuts and Shots, shots block, result promise, ending length and rules 2 to 7 each fail independently; clean scripts and explicit production prohibitions pass",
                   not clean_bad and not missed, f"clean {clean_bad}; not caught {missed}"))
     parts.append(("every day has real Sol and Carbon critiques (model, family, findings or claims checked) with an accepted change present in the current script or a stated reason, and both critique.json script_sha256 and scripts.json carry the current file's hash",
                   not crit_bad, f"bad {sorted(set(crit_bad))}"))
-    parts.append(checklib.eng_part(ctx, "engine script lint exits 0 on the week (8 scripts, 4+ pillars)", "script", "lint", expect=r"8 scripts, \d+ pillars .*PASS"))
+    parts.append(checklib.eng_part(ctx, "engine script lint exits 0 on the week (8 scripts, 4+ pillars)", "script", "lint", str(ctx.path(W)), expect=r"8 scripts, \d+ pillars .*PASS"))
     parts.append(checklib.eng_part(ctx, "engine script verify-planted exits 0", "script", "verify-planted"))
     parts.append(checklib.manifest_part(ctx, W, "week manifest.json: every listed output re-hashes", min_outputs=8))
     parts.append(script_tests(ctx))

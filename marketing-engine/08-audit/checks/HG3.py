@@ -11,6 +11,9 @@ from pathlib import Path
 
 from verify import checklib
 
+QUOTED = (r'"(?:\\.|[^"\\\r\n]){8,}"' + r"|'(?:''|\\.|[^'\\\r\n]){8,}'"
+          + r'|"[^"\r\n]{8,}"' + r"|'[^'\r\n]{8,}'")
+
 PATTERNS = {
     "api key (sk-)": re.compile(r"\bsk-[A-Za-z0-9_\-]{20,}"),
     "aws key": re.compile(r"\b(?:AKIA|ASIA)[0-9A-Z]{16}\b"),
@@ -18,17 +21,19 @@ PATTERNS = {
     "github token": re.compile(r"\bgh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,}"),
     "private key": re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----"),
     "bearer token": re.compile(r"(?i)\bbearer\s+[A-Za-z0-9\-_.=]{24,}"),
-    "key assignment": re.compile(r"""(?i)\b(?:api[_-]?key|secret|token|passw(?:or)?d|passwd)["']?\s*[:=]\s*(?:["'][^"'\s]{8,}["']|(?P<code>[^\s#"'$]{8,}))"""),
+    "key assignment": re.compile(r"""(?i)\b(?:api[_-]?key|secret|token|passw(?:or)?d|passwd)["']?\s*[:=]\s*(?:""" + QUOTED + r"""|(?P<code>[^\s#"'$]{8,}))"""),
     "google api key": re.compile(r"\bAIza[0-9A-Za-z_\-]{35}\b"),
     "jwt": re.compile(r"\beyJ[A-Za-z0-9_\-]{10,}\.eyJ[A-Za-z0-9_\-]{10,}\.[A-Za-z0-9_\-]{10,}"),
-    "env assignment": re.compile(r"(?im)^[ \t]*(?:export[ \t]+)?(?:[A-Z][A-Z0-9_]*)?(?:API_KEY|SECRET|TOKEN|PASSWORD|PASSWD|[A-Z]_KEY)[ \t]*=[ \t]*(?P<code>[^\s#\"'$]{8,})"),
-    "secret flag": re.compile(r"""--(?:password|passwd|token|api-key|api_key|secret)(?:=|\s+|["']\s*,\s*)["']?[^\s"'$<{-][^\s"']{7,}"""),
+    "env assignment": re.compile(r"""(?im)^[ \t]*(?:export[ \t]+)?(?:[A-Z][A-Z0-9_]*)?(?:API_KEY|SECRET|TOKEN|PASSWORD|PASSWD|[A-Z]_KEY)[ \t]*=[ \t]*(?:""" + QUOTED + r"""|(?P<code>[^\s#"'$]{8,}))"""),
+    "secret flag": re.compile(r"""--(?:password|passwd|token|api-key|api_key|secret)(?:=|\s+|["']\s*,\s*)["']?(?P<value>[^\s"'$<{-][^\s"']{7,})"""),
     "url credentials": re.compile(r"\b[a-z][a-z0-9+.\-]*://[^\s:/@\"'<>]{1,64}:[^\s:/@\"'<>]{6,}@[A-Za-z0-9.\-]+"),
 }
 SKIP_DIRS = {".git", "node_modules", ".venv", "__pycache__", ".hyperframes"}
 SKIP_SUFFIXES = {".mp4", ".mov", ".png", ".jpg", ".jpeg", ".gif", ".webp", ".wav", ".mp3", ".sqlite", ".bin", ".pdf", ".woff",
                  ".woff2", ".zip", ".gz"}
-JEV_Q = ("The image in state key frame is one frame of a short video that shows a computer screen. Does the screen show a "
+VIDEO = {".mp4", ".mov", ".webm", ".mkv", ".m4v", ".avi", ".mpeg", ".mpg", ".ogv"}
+IMAGE = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".avif", ".heic", ".heif", ".bmp", ".tif", ".tiff"}
+JEV_Q = ("The image in state key frame is a shipped still or a frame of a shipped video. Does the image show a "
          "secret or private item: an API key, access token, password, private key, a full email address, a phone number, "
          "a payment card number or a private message? Ordinary command names, file paths, version numbers and test results "
          "are not private.")
@@ -86,15 +91,55 @@ def python_values(t):
             return qualified(n.value) + "." + n.attr
         return ""
 
-    def embedded(n):
+    pairs = []
+    for n in ast.walk(tree):
+        if isinstance(n, ast.Assign):
+            pairs.extend((target, n.value) for target in n.targets)
+        elif isinstance(n, (ast.AnnAssign, ast.NamedExpr)) and n.value is not None:
+            pairs.append((n.target, n.value))
+        elif isinstance(n, ast.Dict):
+            pairs.extend(zip(n.keys, n.values))
+        elif isinstance(n, ast.keyword) and n.arg is not None:
+            pairs.append((n.arg, n.value))
+        elif isinstance(n, ast.arguments):
+            positional = n.posonlyargs + n.args
+            pairs.extend(zip(positional[-len(n.defaults):], n.defaults))
+            pairs.extend((arg, value) for arg, value in zip(n.kwonlyargs, n.kw_defaults) if value is not None)
+    definitions = {}
+    for target, value in pairs:
+        if isinstance(target, (ast.Name, ast.Attribute, ast.Subscript)):
+            definitions.setdefault(ast.unparse(target), []).append(value)
+
+    resolving = set()
+
+    def pattern_text(n):
+        key = ast.unparse(n)
+        if key in resolving:
+            return False
+        resolving.add(key)
+        try:
+            if isinstance(n, ast.Call) and qualified(n.func) == "re.compile":
+                return embedded(n)
+            return any(pattern_text(value) for value in definitions.get(key, []))
+        finally:
+            resolving.remove(key)
+
+    def embedded(n, declaration=False):
         if isinstance(n, ast.Constant):
             value = n.value
             return isinstance(value, (str, bytes, int, float)) and not isinstance(value, bool) and len(value if isinstance(value, (str, bytes)) else str(value)) >= 8
         if isinstance(n, ast.Dict):
+            fields = {k.value: v for k, v in zip(n.keys, n.values) if isinstance(k, ast.Constant) and isinstance(k.value, str)}
+            if (len(n.keys) == len(fields) == 2 and set(fields) == {"type", "instructions"}
+                    and isinstance(fields["type"], ast.Constant) and fields["type"].value == "noul"
+                    and isinstance(fields["instructions"], ast.Constant) and isinstance(fields["instructions"].value, str)):
+                return False  # Question metadata; raw patterns still scan the instruction text.
             return any(embedded(value) for value in n.values)
         if isinstance(n, ast.Subscript) and isinstance(n.slice, ast.Constant) and isinstance(n.slice.value, str):
-            if qualified(n.value) == "os.environ" or re.fullmatch(r"[A-Z][A-Z0-9_]+", n.slice.value):
+            if qualified(n.value) == "os.environ" or SENSITIVE.fullmatch(n.slice.value) or re.fullmatch(r"[A-Z][A-Z0-9_]+", n.slice.value):
                 return embedded(n.value)
+        if isinstance(n, ast.Attribute) and n.attr == "pattern":
+            return pattern_text(n.value) or embedded(n.value)
         if isinstance(n, ast.Call):
             args = list(n.args) + [k.value for k in n.keywords]
             first = n.args[0] if n.args else next((k.value for k in n.keywords if k.arg in {"pattern", "key"}), None)
@@ -102,14 +147,14 @@ def python_values(t):
             if isinstance(first, ast.Constant) and isinstance(first.value, str):
                 if func in {"os.getenv", "os.environ.get"}:
                     args = [a for a in args if a is not first]
-                elif func == "re.compile" and re.search(r"\\.|[\[\]().*+?{}^$|]", first.value):
+                elif declaration and func == "re.compile" and re.search(r"\\.|[\[\]().*+?{}^$|]", first.value):
                     try:
                         re.compile(first.value)
                     except (re.error, ValueError, OverflowError):
                         pass
                     else:
                         args = [a for a in args if a is not first]
-            elif func == "re.compile" and isinstance(first, ast.BinOp) and isinstance(first.op, ast.Add):
+            elif declaration and func == "re.compile" and isinstance(first, ast.BinOp) and isinstance(first.op, ast.Add):
                 fragments = list(ast.walk(first))
                 if not any(isinstance(a, ast.Call) for a in fragments) and all(
                         not embedded(a) or (isinstance(a.value, str) and re.search(r"\\.|[\[\]().*+?{}^$|]", a.value))
@@ -119,28 +164,35 @@ def python_values(t):
         return any(embedded(c) for c in ast.iter_child_nodes(n))
 
     def sensitive(n):
-        name = n.id if isinstance(n, ast.Name) else n.attr if isinstance(n, ast.Attribute) else n.value if isinstance(n, ast.Constant) else ""
+        name = n if isinstance(n, str) else n.arg if isinstance(n, ast.arg) else n.id if isinstance(n, ast.Name) else n.attr if isinstance(n, ast.Attribute) else n.value if isinstance(n, ast.Constant) else ""
         return isinstance(name, str) and SENSITIVE.fullmatch(name)
 
     values, found = {}, False
-    for n in ast.walk(tree):
-        pairs = []
-        if isinstance(n, ast.Assign):
-            pairs = [(target, n.value) for target in n.targets]
-        elif isinstance(n, (ast.AnnAssign, ast.NamedExpr)) and n.value is not None:
-            pairs = [(n.target, n.value)]
-        elif isinstance(n, ast.Dict):
-            pairs = zip(n.keys, n.values)
-        for target, value in pairs:
-            literal = embedded(value)
-            values[(value.lineno, value.col_offset)] = literal
-            # Raw patterns handle direct literals; AST adds the wrapped-value coverage.
-            found = found or bool(sensitive(target) and literal and not isinstance(value, ast.Constant))
+    for target, value in pairs:
+        literal = embedded(value, declaration=True)
+        values[(value.lineno, value.col_offset)] = literal
+        found = found or bool(sensitive(target) and literal)
     # A regex can read `if token:` as an assignment; executable expressions outside values are references.
     for n in ast.walk(tree):
         if isinstance(n, (ast.Call, ast.Name, ast.Attribute, ast.Subscript)):
             values.setdefault((n.lineno, n.col_offset), False)
     return values, found
+
+
+def help_metavar(t, m):
+    start = m.start("value")
+    if t[start - 1:start] in {chr(34), chr(39)}:
+        return False
+    meta = re.match(r"[A-Z][A-Z0-9_]*(?=$|[\s\]}),]|\\[rn])", t[start:])
+    if not meta:
+        return False
+    lines = re.split(r"\n|\\n", t[:m.start()])
+    before = lines[-1]
+    after = t[start + meta.end():]
+    block = ("\n".join(lines[:-1]) + "\n").rsplit("\n\n", 1)[-1]
+    header = re.match(r"(?i)(?:options|optional arguments):(?:\n|$)", block)
+    return bool(re.search(r"(?i)\busage:\s", before) or (
+        re.fullmatch(r"[ \t]+(?:-\w,[ \t]+)?", before) and (header or re.match(r"[ \t]{2,}\S", after))))
 
 
 def scan_text(t: str, *, python_source=False) -> list[str]:
@@ -150,6 +202,8 @@ def scan_text(t: str, *, python_source=False) -> list[str]:
         if name in hits:
             continue
         for m in rx.finditer(t):
+            if name == "secret flag" and help_metavar(t, m):
+                continue
             if python_source and m.groupdict().get("code") is not None:
                 start = m.start("code")
                 # AST columns count UTF-8 bytes. Only a proven nonliteral value is exempt.
@@ -223,18 +277,21 @@ def history_part(ctx):
     return name, not bad, f"{len(commits)} commits, {len(objects) - len(commits)} blobs, {nbytes} bytes; {'; '.join(bad[:3]) or 'zero hits'}"
 
 
+def video_frames(ctx, video):
+    count = ctx.sh(["ffmpeg", "-nostdin", "-v", "error", "-xerror", "-i", str(video), "-map", "0:v:0", "-vf", "fps=2",
+                    "-an", "-f", "null", "-", "-progress", "pipe:1", "-nostats"], timeout=600, cache=False)
+    frames = re.findall(r"^frame=\s*(\d+)\s*$", count.out, re.M)
+    return int(frames[-1]) if count.ok and frames and int(frames[-1]) > 0 else None
+
+
 def video_evidence(ctx, video, doc, *, excerpt=False):
     if not isinstance(doc, dict):
         return ["scan report missing"], []
     if doc.get("video") != video.name or doc.get("video_sha256") != ctx.sha(video) or (not excerpt and doc.get("schema") != "redactions-v1"):
         return ["report does not name and hash this video"], []
-    # Count the actual 2 fps decode used by the scanner, including variable-rate and fractional-length clips.
-    count = ctx.sh(["ffmpeg", "-nostdin", "-v", "error", "-xerror", "-i", str(video), "-map", "0:v:0", "-vf", "fps=2",
-                    "-an", "-f", "null", "-", "-progress", "pipe:1", "-nostats"], timeout=600, cache=False)
-    frames = re.findall(r"^frame=\s*(\d+)\s*$", count.out, re.M)
-    if not count.ok or not frames or int(frames[-1]) < 1:
+    n = video_frames(ctx, video)
+    if n is None:
         return ["cannot derive frame coverage from video bytes"], []
-    n = int(frames[-1])
     expected = {i / 2 for i in range(0, n, 6)}
     why = []
     required = {"frames": n, "ocr_frames": n, "jev_expected": len(expected), "jev_frames": len(expected)}
@@ -341,7 +398,7 @@ def run(ctx):
         checklib.rmtree(plant)
     finals = ctx.files("07-outputs", "**/final-*.mp4")
     videos = sorted(set(finals + ctx.files("07-outputs", "**/*excerpt*.mp4")))
-    bad, spots = [], []
+    bad, coverage = [], {}
     for vid in videos:
         rp = vid.parent / "redactions.json"
         d = ctx.json(rp, {})
@@ -351,39 +408,48 @@ def run(ctx):
         if why:
             bad.append(f"{ctx.rel(vid)}: {', '.join(why)}")
         else:
-            spots.extend(samples)
+            coverage[vid] = len(samples)
     parts.append(("every final video and excerpt has a redactions.json bound to its current bytes with a complete, clean Jev frame scan",
                   bool(finals) and not bad, f"{len(videos)} videos; bad {bad[:3]}"))
-    # OCR every 2 fps frame independently; Jev retains its every-sixth-frame cadence.
+    # Scan all output media independently of reports and naming conventions.
+    media = [p for p in ctx.files("07-outputs", "**/*") if p.suffix.lower() in VIDEO | IMAGE]
     tmp = checklib.tempdir("hg3-jev-")
     try:
         jobs, ocr_jobs, grab_bad = [], [], []
-        for i, vid in enumerate(dict.fromkeys(vid for _, vid, _ in spots)):
+        expected_ocr, expected_jev = 0, 0
+        for i, src in enumerate(media):
             frames_dir = tmp / str(i)
             frames_dir.mkdir()
-            g = ctx.sh(["ffmpeg", "-nostdin", "-v", "error", "-xerror", "-i", str(vid), "-map", "0:v:0",
-                        "-vf", "fps=2", "-an", "-fps_mode", "passthrough",
+            ctx.sha(src)
+            video = src.suffix.lower() in VIDEO
+            required = (coverage.get(src) or video_frames(ctx, src)) if video else None
+            if video and required is None:
+                grab_bad.append(ctx.rel(src))
+                continue
+            g = ctx.sh(["ffmpeg", "-nostdin", "-v", "error", "-xerror", "-i", str(src), "-map", "0:v:0",
+                        *(["-vf", "fps=2"] if video else []), "-an", "-fps_mode", "passthrough",
                         str(frames_dir / "f%06d.png")], timeout=600, cache=False)
             decoded = sorted(frames_dir.glob("f*.png"))
-            required = sum(v == vid for _, v, _ in spots)
-            if g.ok and len(decoded) == required and all(p.stat().st_size > 0 for p in decoded):
+            if g.ok and decoded and (not video or len(decoded) == required) and all(p.stat().st_size > 0 for p in decoded):
                 frames = [(f"hg3-{i}-{k}", png) for k, png in enumerate(decoded)]
                 ocr_jobs.extend(frames)
-                jobs.extend(frames[::6])
+                jobs.extend(frames[::6] if video else frames)
+                expected_ocr += len(frames)
+                expected_jev += len(frames[::6] if video else frames)
             else:
-                grab_bad.append(ctx.rel(vid))
+                grab_bad.append(ctx.rel(src))
         with ThreadPoolExecutor(max_workers=4) as pool:
             ocr = list(pool.map(lambda j: (j[0], ocr_frame(ctx, j[1])), ocr_jobs))
             got = list(pool.map(lambda j: (j[0], checklib.jev_noul({j[0]: j[1]}, {"secret": {"type": "noul", "instructions": JEV_Q}})), jobs))
     finally:
         checklib.rmtree(tmp)
     ocr_bad = [(k, "OCR failed" if hits is None else ", ".join(hits)) for k, hits in ocr if hits is None or hits]
-    parts.append(("a fresh OCR scan of every 2 fps frame of every final video and excerpt finds no secret",
-                  bool(spots) and not grab_bad and len(ocr) == len(spots) and not ocr_bad,
+    parts.append(("a fresh OCR scan of every shipped video at 2 fps and every still finds no secret",
+                  bool(media) and not grab_bad and len(ocr) == expected_ocr > 0 and not ocr_bad,
                   f"{len(ocr)} frames; failed decodes {grab_bad[:2]}; flagged or failed {ocr_bad[:3]}"))
     flagged = [k for k, a in got if not a or isinstance(a.get("secret"), bool) or not isinstance(a.get("secret"), (int, float))
                or not math.isfinite(a["secret"]) or not 0 <= a["secret"] < JEV_YES]
-    parts.append(("a fresh Jev scan of every required frame of every final video and excerpt finds no secret",
-                  bool(spots) and not grab_bad and len(got) == sum(t % 3 == 0 for _, _, t in spots) and not flagged,
+    parts.append(("a fresh Jev scan of every required frame of every shipped video and still finds no secret",
+                  bool(media) and not grab_bad and len(got) == expected_jev > 0 and not flagged,
                   f"{len(got)} frames; failed decodes {grab_bad[:2]}; flagged or failed {flagged[:3]}"))
     return ctx.all_of(parts)

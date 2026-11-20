@@ -78,6 +78,105 @@ class HG3Acceptance(unittest.TestCase):
     def test_clean_complete_evidence_passes(self):
         self.assertTrue(self.check()["passed"])
 
+    def test_quoted_prefixed_credentials_fail_the_current_file_scan(self):
+        text = "\n".join(prefix + name + "=" + quote + "".join(("orchard", "meadow")) + quote
+                         for prefix in ("SERVICE_", "export APP_")
+                         for name in ("TOKEN", "API_KEY", "PASSWORD", "SECRET", "PASSWD") for quote in (chr(34), chr(39)))
+        self.write("quoted.env", text)
+        result = self.check()
+        self.assertFalse(self.part(result, "own patterns over every text file")["ok"])
+
+    def test_deleted_quoted_prefixed_credentials_fail_history(self):
+        p = self.write("quoted.env", "\n".join("SERVICE_" + name + "=" + quote + "".join(("orchard", "meadow")) + quote
+                       for name in ("TOKEN", "API_KEY", "PASSWORD", "SECRET", "PASSWD") for quote in (chr(34), chr(39))))
+        self.git("add", ".")
+        self.git("-c", "user.name=HG3 Test", "-c", "user.email=hg3@example.invalid", "commit", "-qm", "quoted fixture")
+        p.unlink()
+        self.git("add", "-u")
+        self.git("-c", "user.name=HG3 Test", "-c", "user.email=hg3@example.invalid", "commit", "-qm", "remove fixture")
+        self.assertFalse(hg3.history_part(self.ctx)[1])
+
+    def test_inline_jev_question_schema_is_clean_in_files_and_history(self):
+        self.write("questions.py", 'questions = {"secret": {"type": "noul", "instructions": '
+                   '"Does the image in state key frame show any private credentials?"}}\n')
+        self.git("add", ".")
+        self.git("-c", "user.name=HG3 Test", "-c", "user.email=hg3@example.invalid", "commit", "-qm", "question schema")
+        self.assertTrue(self.check()["passed"])
+
+    def test_selected_run_can_hold_the_only_argv_records(self):
+        selected = self.root / "08-audit/acceptance-02"
+        (self.root / "08-audit/acceptance-01").rename(selected)
+        shared = Shared(self.root, "hg3-selected-test", "acceptance-02")
+        self.addCleanup(shared.close)
+        self.ctx = Ctx(shared, "HG3")
+        self.assertTrue(self.check()["passed"])
+        self.write("08-audit/acceptance-02/checks/X.json", json.dumps({"argv": ["--token", "".join(("orchard", "meadow"))]}))
+        self.assertFalse(self.part(self.check(), "check records (argv)")["ok"])
+
+    def test_product_film_without_redactions_is_independently_scanned(self):
+        dst = self.root / "07-outputs/acceptance-01/product/film-16x9.mp4"
+        dst.parent.mkdir(parents=True)
+        shutil.copyfile(self.video, dst)
+        self.assertTrue(self.check()["passed"])
+        self.assertEqual(len(self.calls), 6)
+
+    def test_product_film_private_frame_fails_fresh_jev(self):
+        dst = self.root / "07-outputs/acceptance-01/product/v2/vertical-9x16.mp4"
+        dst.parent.mkdir(parents=True)
+        subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-f", "lavfi", "-i", "color=c=white:s=64x64:r=2:d=1",
+                        "-c:v", "libx264", "-pix_fmt", "yuv420p", str(dst)], check=True, capture_output=True)
+
+        def judge(images, questions):
+            raw = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", str(next(iter(images.values()))),
+                                  "-pix_fmt", "gray", "-f", "rawvideo", "-"], check=True, capture_output=True).stdout
+            return {"secret": 0.99 if max(raw) > 200 else 0.01}
+
+        self.jev = judge
+        self.assertFalse(self.part(self.check(), "fresh Jev scan")["ok"])
+
+    def test_every_still_receives_a_fresh_privacy_scan(self):
+        from PIL import Image
+
+        for rel in ("stills/slide-01.png", "stills/cover-01.jpg", "product/v2/preview.webp"):
+            dst = self.root / "07-outputs/acceptance-01" / rel
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            Image.new("RGB", (64, 64), "black").save(dst)
+        self.assertTrue(self.check()["passed"])
+        self.assertEqual(len(self.calls), 6)
+
+    def test_private_still_fails_jev_and_ocr_independently(self):
+        from PIL import Image, ImageDraw, ImageFont
+
+        dst = self.root / "07-outputs/acceptance-01/stills/slide-01.png"
+        dst.parent.mkdir(parents=True)
+        image = Image.new("RGB", (960, 240), "white")
+        ImageDraw.Draw(image).text((20, 80), "PASSWORD = " + "".join(("orchard", "meadow")),
+                                  fill="black", font=ImageFont.load_default(size=48))
+        image.save(dst)
+        result = self.check()
+        self.assertFalse(self.part(result, "fresh OCR scan")["ok"])
+        image = Image.new("RGB", (64, 64), "white")
+        image.save(dst)
+
+        def judge(images, questions):
+            raw = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", str(next(iter(images.values()))),
+                                  "-pix_fmt", "gray", "-f", "rawvideo", "-"], check=True, capture_output=True).stdout
+            return {"secret": 0.99 if max(raw) > 200 else 0.01}
+
+        self.jev = judge
+        result = self.check()
+        self.assertTrue(self.part(result, "fresh OCR scan")["ok"])
+        self.assertFalse(self.part(result, "fresh Jev scan")["ok"])
+
+    def test_unreadable_product_media_fails_closed(self):
+        for rel in ("product/film-16x9.mp4", "stills/slide-01.png"):
+            with self.subTest(media=rel):
+                dst = self.write("07-outputs/acceptance-01/" + rel, "invalid media")
+                try:
+                    self.assertFalse(self.part(self.check(), "fresh OCR scan")["ok"])
+                finally:
+                    dst.unlink()
+
     def test_uncommitted_manifests_in_omitted_directories_fail(self):
         for folder in ("00-research", "09-mausbot", "new-directory"):
             with self.subTest(folder=folder):

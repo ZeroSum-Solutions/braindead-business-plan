@@ -12,8 +12,10 @@ import statistics
 import sys
 import time
 import wave
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+from qc.checks import percentile
 from verify import checklib, daylib
 
 
@@ -118,7 +120,8 @@ def transcribe(ctx, v, tmp):
     txt = Path(str(stem) + ".txt")
     if not w.ok or not txt.is_file():
         return None
-    text = re.sub(r"\[[^\]]*\]|\([^)]*\)", " ", txt.read_text(encoding="utf-8", errors="replace"))
+    annotation = r"\s*(?:music|applause|laughter|silence|blank_audio|no speech)\s*"
+    text = re.sub(rf"\[{annotation}\]|\({annotation}\)", " ", txt.read_text(encoding="utf-8", errors="replace"), flags=re.I)
     ref = norm(text)
     if not ref:
         return None
@@ -171,14 +174,28 @@ def speech_parts(v, cs, heard, rendered=None, rendered_text=None):
     paired = align(ref, hyp)
     starts = {ci: j for j, (ci, _) in reversed(list(enumerate(tokens)))}
     rendered = rendered or {}
-    offsets = sorted(round(abs(rendered[ci][0] - words[paired[j]]["s"]), 9)
-                     for ci, j in starts.items() if j in paired and ci in rendered)
+    offsets, continuous = [], 0
+    for ci, j in starts.items():
+        if j not in paired or ci not in rendered:
+            continue
+        onset, stop = rendered[ci]
+        offset = round(abs(onset - words[paired[j]]["s"]), 9)
+        if ci and cs[ci - 1][1] == cs[ci][0] and rendered.get(ci - 1) == rendered[ci] \
+                and norm(" ".join(cs[ci - 1][2])) == norm(" ".join(cs[ci][2])):
+            # Identical adjacent cues need no visual reset; independently aligned words must all remain visible.
+            indices = [k for k, (cue, _) in enumerate(tokens) if cue == ci]
+            if not all(k in paired and onset <= words[paired[k]]["s"] < words[paired[k]]["e"] <= stop for k in indices):
+                continue
+            offset = 0.
+            continuous += 1
+        offsets.append(offset)
+    offsets.sort()
     med = round(statistics.median(offsets), 9) if offsets else None
-    p95 = offsets[min(len(offsets) - 1, int(.95 * len(offsets)))] if offsets else None
+    p95 = round(percentile(offsets, .95), 9) if offsets else None
     timing = bool(offsets) and len(offsets) == len(cs) and med <= .080 and p95 <= .200
     tail = norm(re.split(r"(?<=[.!?])\s+", (heard or {}).get("text", "").strip())[-1])
     covered = {ri for j, ri in paired.items() if tokens[j][0] in rendered
-               and rendered[tokens[j][0]][0] <= words[ri]["e"] and rendered[tokens[j][0]][1] >= words[ri]["s"]}
+               and rendered[tokens[j][0]][0] <= words[ri]["s"] < words[ri]["e"] <= rendered[tokens[j][0]][1]}
     last = words[-1]["e"] if words else 0
     final_words = set(range(len(ref) - len(tail), len(ref)))
     tail_cue = norm(" ".join(cs[-1][2])) if cs else []
@@ -192,7 +209,7 @@ def speech_parts(v, cs, heard, rendered=None, rendered_text=None):
         (f"{v} re-transcribing the render here (whisper-cli) gives WER 2% or less against the captions", bool(ref) and e <= .02,
          f"{e:.3%} over {len(ref)} heard words, {len(cs)} cues" if heard else "transcription or independent alignment failed"),
         (f"{v} caption timing against independently aligned speech: median 80 ms or less and p95 200 ms or less, every cue measured",
-         timing, f"{len(offsets)}/{len(cs)} rendered onsets; median {med}; p95 {p95}"),
+         timing, f"{len(offsets)}/{len(cs)} rendered onsets; {continuous} continuous repeats covered; median {med}; p95 {p95}"),
         (f"{v} the last spoken sentence is covered at its independently aligned occurrence",
          ending, f"last cue ends {cs[-1][1] if cs else None}, last heard word ends {last}; {len(final_words - covered)} final sentence words uncovered"),
         (f"{v} independently read rendered captions have WER 2% or less against the final audio",
@@ -202,11 +219,11 @@ def speech_parts(v, cs, heard, rendered=None, rendered_text=None):
 
 
 def text_lines(ctx, img, png):
-    """Locate text on the entire frame; TSV line IDs group dots and stems on one baseline."""
+    """Locate spatial text runs; a shared TSV baseline does not join distant labels."""
     from PIL import Image
     from verify import capmeasure as cm
     Image.fromarray(img).save(png)
-    r = ctx.sh([cm.TESS, str(png), "-", "--psm", "11", "tsv"], timeout=60, cache=False)
+    r = ctx.sh([cm.TESS, str(png), "-", "--psm", "11", "tsv"], timeout=60, cache=False, env={"OMP_THREAD_LIMIT": "1"})
     if not r.ok:
         raise checklib.MeasureError("full-frame caption OCR failed")
     groups = {}
@@ -218,71 +235,200 @@ def text_lines(ctx, img, png):
             raise checklib.MeasureError("invalid full-frame OCR bounds")
         key = tuple(w[k] for k in ("page_num", "block_num", "par_num", "line_num"))
         groups.setdefault(key, []).append((w["text"], (x, y, x + width, y + height)))
-    rows = []
+    runs = []
     for ws in sorted(groups.values(), key=lambda ws: min(w[1][1] for w in ws)):
+        run = []
+        for word in sorted(ws, key=lambda w: w[1][0]):
+            if run and word[1][0] - run[-1][1][2] > 2 * max(word[1][3] - word[1][1], run[-1][1][3] - run[-1][1][1]):
+                runs.append(run)
+                run = []
+            run.append(word)
+        runs.append(run)
+    rows = []
+    for ws in runs:
         b = bounds([box for _, box in ws])
         for row in rows:
             a = bounds([box for _, box in row])
-            if abs(a[3] - b[3]) <= .3 * max(a[3] - a[1], b[3] - b[1]) and min(a[3], b[3]) > max(a[1], b[1]):
+            gap = max(0, a[0] - b[2], b[0] - a[2])
+            if same_baseline(a, b) and gap <= 2 * max(a[3] - a[1], b[3] - b[1]):
                 row.extend(ws)
                 row.sort(key=lambda w: w[1][0])
                 break
         else:
             rows.append(ws)
-    return rows
+    return sorted(rows, key=lambda ws: (min(b[1] for _, b in ws), min(b[0] for _, b in ws)))
 
 
 def bounds(boxes):
     return (min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes))
 
 
-def matching_lines(lines, want):
+def same_baseline(a, b):
+    return abs(a[3] - b[3]) <= .3 * max(a[3] - a[1], b[3] - b[1]) and min(a[3], b[3]) > max(a[1], b[1])
+
+
+def matching_windows(lines, want, scale=1):
+    """Associate cue words over the whole frame, regardless of row spacing or wrapping."""
     from verify import capmeasure as cm
-    boxes = [bounds([b for _, b in ws]) for ws in lines]
-    selected = set()
-    for i in range(len(lines)):
-        words = []
-        for j in range(i, len(lines)):
-            if j > i:
-                a, b = boxes[j - 1], boxes[j]
-                if b[1] - a[3] > 1.5 * max(a[3] - a[1], b[3] - b[1]) or min(a[2], b[2]) <= max(a[0], b[0]):
+    words = [((i, j), cm._squash(w)) for i, row in enumerate(lines) for j, (w, _) in enumerate(row) if cm._squash(w)]
+    target, candidates = cm._squash(want), []
+    if not target:
+        return []
+    central = [w for w in words if lines[w[0][0]][w[0][1]][1][0] < cm.BAND[1] * scale
+               and lines[w[0][0]][w[0][1]][1][2] > cm.BAND[0] * scale]
+    matcher = difflib.SequenceMatcher(None, "", target)
+    for stream in (words, central) if central != words else (words,):
+        for i in range(len(stream)):
+            text = ""
+            for j in range(i, len(stream)):
+                text += stream[j][1]
+                if len(text) > len(target) * (2 / cm.OCR_READ - 1):
                     break
-            words.extend(w for w, _ in lines[j])
-            if difflib.SequenceMatcher(None, cm._squash(" ".join(words)), cm._squash(want)).ratio() >= cm.OCR_READ:
-                selected.update(range(i, j + 1))
+                matcher.set_seq1(text)
+                if matcher.real_quick_ratio() < cm.OCR_READ or matcher.quick_ratio() < cm.OCR_READ:
+                    continue
+                score = matcher.ratio()
+                if score >= cm.OCR_READ:
+                    candidates.append((score, i - j, tuple(w[0] for w in stream[i:j + 1])))
+    return candidates
+
+
+def matching_words(lines, want, scale=1):
+    selected, used = set(), set()
+    # Prefer the best word window per occurrence, without absorbing unrelated boundary rows.
+    for _, _, keys in sorted(matching_windows(lines, want, scale), reverse=True):
+        ids = set(keys)
+        if not ids & used:
+            selected.update(ids)
+            used.update(ids)
     return selected
 
 
-def caption_stats(L, lines, want):
-    """Keep band text and every full-frame occurrence of this cue, including duplicates."""
+def matching_lines(lines, want):
+    return {i for i, _ in matching_words(lines, want)}
+
+
+def caption_overlays(ctx, v):
+    hook = re.sub(r"[*_]", "", str((ctx.json(daylib.rel(v, "inputs.json"), {}) or {}).get("hook", "")))
+    day = int(re.search(r"day(\d+)", daylib.DAY)[1])
+    return ([hook] if 0 < len(norm(hook)) <= 7 else []) + [f"Day {day:02d}"]
+
+
+def caption_lines(lines, wants, scale=1, overlays=()):
+    """Exclude independently read title/label runs, then retain caption occurrences everywhere."""
+    from verify import capmeasure as cm
+    excluded = set()
+    for overlay in overlays:
+        for score, _, keys in matching_windows(lines, overlay, scale):
+            if score != 1:
+                continue
+            rows = [[w for j, w in enumerate(ws) if (i, j) in keys] for i, ws in enumerate(lines)]
+            boxes = sorted((bounds([b for _, b in row]) for row in rows if row), key=lambda b: b[1])
+            # A declared overlay also needs an exact, coherent pixel occurrence above the caption area.
+            if boxes and max(b[3] for b in boxes) < (cm.BAND[2] - cm.BAND_TOL) * scale \
+                    and len(boxes) <= 3 and all(b[1] - a[3] <= max(a[3] - a[1], b[3] - b[1]) for a, b in zip(boxes, boxes[1:])):
+                excluded.update(keys)
+    lines = [[w for j, w in enumerate(ws) if (i, j) not in excluded] for i, ws in enumerate(lines)]
+    lines = [row for row in lines if row]
+    selected = set().union(*(matching_words(lines, want, scale) for want in wants))
+    out = []
+    for i, ws in enumerate(lines):
+        x0, y0, x1, y1 = bounds([b for _, b in ws])
+        band = x0 < cm.BAND[1] * scale and x1 > cm.BAND[0] * scale and y0 < (cm.BAND[3] + cm.BELOW_BAND) * scale and y1 > cm.BAND[2] * scale
+        row = [w for j, w in enumerate(ws) if band or (i, j) in selected]
+        if row:
+            out.append(row)
+    return out
+
+
+def line_count(lines):
+    baselines = []
+    for ws in lines:
+        b = bounds([box for _, box in ws])
+        if not any(same_baseline(a, b) for a in baselines):
+            baselines.append(b)
+    return len(baselines)
+
+
+def glyph_ink(region, bg):
+    """Segment strokes, then recover dim strokes joined to brighter neighbours."""
     import numpy as np
     from verify import capmeasure as cm
-    boxes = [bounds([b for _, b in ws]) for ws in lines]
-    selected = matching_lines(lines, want) | {i for i, b in enumerate(boxes) if b[1] < cm.BAND[3] + cm.BELOW_BAND and b[3] > cm.BAND[2]}
+    srgb = np.where(region <= .0031308, 12.92 * region, 1.055 * region ** (1 / 2.4) - .055)
+    base = 12.92 * bg if bg <= .0031308 else 1.055 * bg ** (1 / 2.4) - .055
+    unseen = abs(srgb - base) > 1 / 255
+    while unseen.any():
+        y, x = np.unravel_index(unseen.argmax(), unseen.shape)
+        mask, stack = np.zeros_like(unseen), [(int(y), int(x))]
+        unseen[y, x] = False
+        while stack:
+            row, col = stack.pop()
+            mask[row, col] = True
+            for yy in range(max(0, row - 1), min(region.shape[0], row + 2)):
+                for xx in range(max(0, col - 1), min(region.shape[1], col + 2)):
+                    if unseen[yy, xx]:
+                        unseen[yy, xx] = False
+                        stack.append((yy, xx))
+        if mask.sum() < 3:  # isolated decode speckles, smaller than a glyph stroke
+            continue
+        lo, hi = np.percentile(region[mask], [5, 95])
+        fg = hi if abs(hi - bg) >= abs(lo - bg) else lo
+        light = fg > bg
+        levels = np.array([bg, fg])
+        threshold = np.mean(np.where(levels <= .0031308, 12.92 * levels, 1.055 * levels ** (1 / 2.4) - .055))
+        threshold = threshold / 12.92 if threshold <= .04045 else ((threshold + .055) / 1.055) ** 2.4
+        ink = mask & (region > threshold if light else region < threshold)
+        if not ink.any():
+            raise checklib.MeasureError("caption stroke segmentation made no progress")
+        unseen |= mask & ~cm._dilate(np.pad(ink, 1), 1)[1:-1, 1:-1]
+        yield ink, threshold, light
+
+
+def caption_stats(L, lines, want, overlays=()):
+    """Measure caption strokes separately so a bright letter cannot hide a dim one."""
+    import numpy as np
+    from verify import capmeasure as cm
+    lines = caption_lines(lines, [want], overlays=overlays)
     measured, heights, contrasts, glyphs = [], [], [], []
-    for i in sorted(selected):
+    for ws in lines:
         ink_boxes = []
-        for word, (x0, y0, x1, y1) in lines[i]:
+        for word, (x0, y0, x1, y1) in ws:
             region = L[y0:y1, x0:x1]
-            ys, xs = np.nonzero(region > cm.TEXT_LUM)
+            around = L[max(0, y0 - 24):min(L.shape[0], y1 + 24), max(0, x0 - 24):min(L.shape[1], x1 + 24)]
+            bg = float(np.median(around))
+            strokes = list(glyph_ink(region, bg))
+            if not strokes:
+                return None
+            ink = np.logical_or.reduce([mask for mask, _, _ in strokes])
+            ys, xs = np.nonzero(ink)
             if not len(xs):
                 return None
             box = (x0 + int(xs.min()), y0 + int(ys.min()), x0 + int(xs.max()) + 1, y0 + int(ys.max()) + 1)
             ink_boxes.append(box)
-            glyphs.append((word, L[box[1]:box[3], box[0]:box[2]] > cm.TEXT_LUM))
-            foreground = region[region > cm.TEXT_LUM]
-            around = L[max(0, y0 - 24):min(L.shape[0], y1 + 24), max(0, x0 - 24):min(L.shape[1], x1 + 24)]
-            background = around[~cm._dilate(around > cm.TEXT_LUM, 4)]
-            if foreground.size < 50 or background.size < 50:
-                return None
-            contrasts.append(float((np.percentile(foreground, 5) + .05) / (np.percentile(background, 95) + .05)))
+            fg = float(np.percentile(region[ink], 95 if np.median(region[ink]) > bg else 5))
+            levels = np.array([bg, fg])
+            levels = np.where(levels <= .0031308, 12.92 * levels, 1.055 * levels ** (1 / 2.4) - .055)
+            srgb = np.where(region <= .0031308, 12.92 * region, 1.055 * region ** (1 / 2.4) - .055)
+            alpha = np.clip((srgb - levels[0]) / (levels[1] - levels[0]), 0, 1)
+            crop = np.s_[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+            glyphs.append((word, ink[crop], alpha[crop]))
+            for mask, threshold, light in strokes:
+                core = ~cm._dilate(~np.pad(mask, 2), 2)[2:-2, 2:-2]
+                if not core.any():
+                    core = ~cm._dilate(~np.pad(mask, 1), 1)[1:-1, 1:-1]
+                foreground = region[core]
+                background = around[~cm._dilate(abs(around - bg) > abs(threshold - bg), 4)]
+                if not foreground.size or background.size < 50:
+                    return None
+                contrasts.append(float((np.percentile(foreground, 5) + .05) / (np.percentile(background, 95) + .05) if light
+                                       else (np.percentile(background, 5) + .05) / (np.percentile(foreground, 95) + .05)))
         box = bounds(ink_boxes)
         heights.append(box[3] - box[1])
         measured.extend(ink_boxes)
     if not measured:
         return None
-    text = " ".join(w for i in sorted(selected) for w, _ in lines[i])
-    return {"box": bounds(measured), "rows": len(heights), "heights": heights, "contrast": min(contrasts), "text": text, "glyphs": glyphs}
+    text = " ".join(w for ws in lines for w, _ in ws)
+    return {"box": bounds(measured), "rows": line_count(lines), "heights": heights, "contrast": min(contrasts), "text": text, "glyphs": glyphs}
 
 
 def font_faces(ctx):
@@ -311,11 +457,12 @@ def font_faces(ctx):
 
 
 def font_px(glyphs, faces):
-    """Fit each observed word to rasterised font metrics; unidentified glyphs fail closed."""
+    """Fit glyph shapes; independently decoded edge levels resolve tied sizes at the font limit."""
     import numpy as np
+    from verify import capmeasure as cm
     sizes = []
-    for word, ink in glyphs:
-        best = (0., 0)
+    for word, ink, *coverage in glyphs:
+        best, candidates = 0., []
         for base, axes in faces:
             mask = np.asarray(base.getmask(word)).reshape(base.getmask(word).size[::-1]) > 124
             ys, xs = np.nonzero(mask)
@@ -327,18 +474,38 @@ def font_px(glyphs, faces):
                 if axes:
                     font.set_variation_by_axes(axes)
                 glyph = font.getmask(word)
-                mask = np.asarray(glyph).reshape(glyph.size[::-1]) > 124
+                alpha = np.asarray(glyph).reshape(glyph.size[::-1]) / 255.
+                mask = alpha > 124 / 255.
                 ys, xs = np.nonzero(mask)
                 if not len(xs):
                     continue
-                mask = mask[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+                crop = np.s_[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+                mask, alpha = mask[crop], alpha[crop]
                 h, w = min(mask.shape[0], ink.shape[0]), min(mask.shape[1], ink.shape[1])
                 score = float(2 * (mask[:h, :w] & ink[:h, :w]).sum() / (mask.sum() + ink.sum()))
-                if score > best[0]:
-                    best = (score, size)
-        if best[0] < .85:
+                if score >= best:
+                    if score > best:
+                        candidates = []
+                    best = score
+                    candidates.append((size, alpha))
+        if best < .85:
             return None
-        sizes.append(best[1])
+        if coverage and len({size for size, _ in candidates}) > 1:
+            errors = []
+            observed = coverage[0]
+            for size, alpha in candidates:
+                h, w = max(alpha.shape[0], observed.shape[0]), max(alpha.shape[1], observed.shape[1])
+                expected = np.pad(alpha, ((0, h - alpha.shape[0]), (0, w - alpha.shape[1])))
+                actual = np.pad(observed, ((0, h - observed.shape[0]), (0, w - observed.shape[1])))
+                errors.append((float(np.mean(abs(expected - actual))), size))
+            # One 8-bit level cannot distinguish candidates; retain that uncertainty.
+            error = min(e for e, _ in errors)
+            choices = {size for e, size in errors if e <= error + 1 / 255.}
+        else:
+            choices = {size for size, _ in candidates}
+        if min(choices) < cm.MIN_FONT_PX <= max(choices):
+            return None
+        sizes.append(min(choices))
     return min(sizes) if sizes else None
 
 
@@ -348,6 +515,7 @@ def caption_parts(ctx, v, cs, tmp, samples=None, rendered_text=None):
     from verify import capmeasure as cm
     frames, sizes, reads, outside, missing, text = [], [], [], [], [], {}
     faces = font_faces(ctx)
+    overlays = caption_overlays(ctx, v)
     for n, (a, b, lines) in enumerate(cs):
         png = tmp / f"{v}-{n}.png"
         r = ctx.sh(["ffmpeg", "-nostdin", "-loglevel", "error", "-y", "-ss", f"{(a + b) / 2:.3f}", "-i",
@@ -360,7 +528,7 @@ def caption_parts(ctx, v, cs, tmp, samples=None, rendered_text=None):
             raise checklib.MeasureError("caption frame is not 1080x1920")
         L = cm.lum(img)
         want = visible(" ".join(lines))
-        st = caption_stats(L, text_lines(ctx, img, tmp / f"{v}-locate{n}.png"), want)
+        st = caption_stats(L, text_lines(ctx, img, tmp / f"{v}-locate{n}.png"), want, overlays)
         reads.append(cm._ocr(ctx, img, tmp / f"{v}-ocr{n}.png", want, (a + b) / 2, st["box"] if st else None))
         if st is None:
             missing.append(n)
@@ -393,11 +561,11 @@ def caption_parts(ctx, v, cs, tmp, samples=None, rendered_text=None):
     ]
 
 
-def rendered_spans(ctx, v, cs, tmp, samples):
+def rendered_spans(ctx, v, cs, tmp, samples, row_counts=None):
     """Expand each midpoint only through the same independently read caption occurrence."""
     import numpy as np
     from verify import capmeasure as cm
-    if not samples:
+    if not samples and row_counts is None:
         return {}
     final = str(ctx.path(daylib.rel(v, "final-9x16.mp4")))
     p = ctx.sh(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_frames", "-show_entries",
@@ -414,34 +582,93 @@ def rendered_spans(ctx, v, cs, tmp, samples):
     if not r.ok or not raw.is_file() or raw.stat().st_size != len(times) * 540 * 960:
         raise checklib.MeasureError("could not decode every caption frame")
     video = np.memmap(raw, dtype=np.uint8, mode="r", shape=(len(times), 960, 540))
-    spans, located, fingerprints = {}, {}, {}
-    # Include every sampled caption's full width, so a neighbouring cue's extra words cannot be cropped away.
-    box = bounds(list(samples.values()))
-    top, bottom = max(0, box[1] // 2 - 8), min(960, (box[3] + 1) // 2 + 8)
-    cutoff = round(255 * (1.055 * cm.TEXT_LUM ** (1 / 2.4) - .055))
+    scans = {}
+    if row_counts is not None:
+        # Every distinct decoded frame is read. Only identical words AND boxes share associations.
+        keys = [hashlib.sha256(video[i].tobytes()).digest() for i in range(len(times))]
+        indices = dict(zip(keys, range(len(times))))
 
-    def read(index):
+        def locate(index):
+            rows = text_lines(ctx, np.asarray(video[index]), tmp / f"{v}-rows-{index}.pgm")
+            return tuple(tuple(row) for row in rows)
+
+        with ThreadPoolExecutor(max_workers=3) as pool:
+            scans = dict(zip(indices, pool.map(locate, indices.values())))
+        counts = {}
+        wants = [visible(" ".join(ls)) for _, _, ls in cs]
+        overlays = caption_overlays(ctx, v)
+        for index, t in enumerate(times):
+            rows = scans[keys[index]]
+            if rows not in counts:
+                counts[rows] = line_count(caption_lines(rows, wants, scale=.5, overlays=overlays))
+            row_counts[float(t)] = counts[rows]
+    if not samples:
+        del video
+        return {}
+    spans, located, fingerprints = {}, {}, {}
+    # Search the safe zone and sampled boxes so motion cannot leave the midpoint crop.
+    box = bounds(list(samples.values()))
+    top = max(0, min(box[1] // 2 - 8, (cm.BAND[2] - cm.BAND_TOL) // 2))
+    bottom = min(960, max((box[3] + 1) // 2 + 8, (cm.BAND[3] + cm.BAND_TOL + 1) // 2))
+
+    def read(index, ci, previous):
         if index not in fingerprints:
-            fingerprints[index] = hashlib.sha256((video[index, top:bottom] > cutoff).tobytes()).digest()
+            if scans:
+                rows = [tuple((w, (x0, y0 - top, x1, y1 - top)) for w, (x0, y0, x1, y1) in row
+                              if y1 > top and y0 < bottom) for row in scans[keys[index]]]
+                fingerprints[index] = tuple(row for row in rows if row)
+            else:
+                crop = video[index, top:bottom]
+                lo, hi = np.percentile(crop, [1, 99])
+                fingerprints[index] = hashlib.sha256((crop > (lo + hi) / 2).tobytes()).digest()
         key = fingerprints[index]
         if key not in located:
-            img = np.repeat(np.asarray(video[index, top:bottom])[..., None], 3, axis=2)
-            located[key] = text_lines(ctx, img, tmp / f"{v}-onset-{index}.png")
-        rows = located[key]
-        return norm(" ".join(w for row in rows for w, _ in row))
+            if scans:
+                rows = key
+            else:
+                img = np.repeat(np.asarray(video[index, top:bottom])[..., None], 3, axis=2)
+                rows = text_lines(ctx, img, tmp / f"{v}-onset-{index}.png")
+            matches = {}
+            words = {(i, j): (n, w, box) for n, (i, j, w, box) in enumerate(
+                (i, j, w, box) for i, row in enumerate(rows) for j, (w, box) in enumerate(row))}
+            for cue in samples:
+                want = visible(" ".join(cs[cue][2]))
+                matches[cue] = [(score, [words[k] for k in keys]) for score, _, keys in matching_windows(rows, want, scale=.5)]
+            located[key] = matches
+        matches = located[key]
+        candidates = []
+        for score, words in matches[ci]:
+            b = bounds([box for _, _, box in words])
+            if min(b[2], previous[2]) > max(b[0], previous[0]) and min(b[3], previous[3]) > max(b[1], previous[1]):
+                candidates.append((score, words, sum(abs(a - z) for a, z in zip(b, previous))))
+        if not candidates:
+            return None
+        score, words, _ = max(candidates, key=lambda c: (c[0], -c[2]))
+        ids = {i for i, _, _ in words}
+        # A longer neighbouring cue sharing these words is a different occurrence.
+        if any((s, len(ws)) > (score, len(words)) and ids <= {i for i, _, _ in ws} for ms in matches.values() for s, ws in ms):
+            return None
+        return norm(" ".join(w for _, w, _ in words)), bounds([box for _, _, box in words])
+
+    def same(index, ci, anchor):
+        got = read(index, ci, anchor[1])
+        return got if got is not None and got[0] == anchor[0] else None
 
     for ci in samples:
         a, b, _ = cs[ci]
         mid = int(np.searchsorted(times, (a + b) / 2))
         if mid >= len(times):
             continue
-        anchor = read(mid)
+        x0, y0, x1, y1 = samples[ci]
+        anchor = read(mid, ci, (x0 / 2, y0 / 2 - top, x1 / 2, y1 / 2 - top))
         if not anchor:
             continue
-        start, end = mid, mid + 1
-        while start and read(start - 1) == anchor:
+        start, end, left, right = mid, mid + 1, anchor, anchor
+        while start and (got := same(start - 1, ci, left)):
+            left = got
             start -= 1
-        while end < len(times) and read(end) == anchor:
+        while end < len(times) and (got := same(end, ci, right)):
+            right = got
             end += 1
         stop = float(times[end]) if end < len(times) else float(times[-1] + float(entries[-1].get("pkt_duration_time", np.median(np.diff(times)))))
         spans[ci] = (float(times[start]), stop)
@@ -491,7 +718,12 @@ def run(ctx):
             parts.append(daylib.qc_part(ctx, v, "D3"))
             samples, text = {}, {}
             parts.extend(caption_parts(ctx, v, cs, tmp, samples, text))
-            parts.extend(speech_parts(v, cs, heard, rendered_spans(ctx, v, cs, tmp, samples), text))
+            rows = {}
+            spans = rendered_spans(ctx, v, cs, tmp, samples, row_counts=rows)
+            excess = [t for t, count in rows.items() if count > 2]
+            parts.append((f"{v} every decoded frame shows at most two caption rows, including transitions",
+                          bool(rows) and not excess, f"{len(rows)} frames; maximum {max(rows.values(), default=0)} rows; excess at {excess[:8]}"))
+            parts.extend(speech_parts(v, cs, heard, spans, text))
             parts.extend(caption_file_parts(ctx, v, cs))
     finally:
         ctx.sh = sh

@@ -99,6 +99,75 @@ class HG9FindingIdentity(unittest.TestCase):
         self.assertTrue(result.get("waiting_on_person"), result)
         self.assertFalse(result["passed"])
 
+    def test_extra_round_rejects_a_fingerprint_for_another_finding(self):
+        title = "[gate.py:7]: repair needed"
+        self.review("P13", f"- BLOCK {title}")
+        wrong = findings.finding_fingerprint("BLOCK", "[other.py:2]: different defect")
+        self.write("08-audit/reviews/P13-fixes.md",
+                   "## BLOCK\n| # | Finding | Verdict | Fix | Fingerprint |\n|---|---|---|---|---|\n"
+                   f"| B1 | {title} | FIXED | repair checked | {wrong} |\n")
+        rows, errors = self.compile()
+        self.assertTrue(errors)
+        self.assertTrue(hg9._summary(rows)["open_block"])
+        findings.write(self.root, rows)
+        findings.write(self.root, findings.compile_findings(self.root))
+        result = hg9.run(Ctx(self.shared, "HG9"))
+        for prefix in ("every review round", "no BLOCK finding"):
+            self.assertFalse(next(p for p in result["parts"] if p["name"].startswith(prefix))["ok"])
+        self.assertFalse(result.get("waiting_on_person"))
+
+    def test_extra_round_accepts_the_matching_fingerprint(self):
+        title = "[gate.py:7]: repair needed"
+        self.review("P13", f"- BLOCK {title}")
+        fingerprint = findings.finding_fingerprint("BLOCK", title)
+        self.write("08-audit/reviews/P13-fixes.md",
+                   "## BLOCK\n| # | Finding | Verdict | Fix | Fingerprint |\n|---|---|---|---|---|\n"
+                   f"| B1 | abbreviated disposition | FIXED | repair checked | {fingerprint} |\n")
+        rows, errors = self.compile()
+        self.assertFalse(errors, errors)
+        self.assertFalse(hg9._summary(rows)["open_block"])
+
+    def test_extra_round_enforces_migrated_disposition_identity(self):
+        title = "[gate.py:7]: repair needed"
+        self.review("P13", f"- BLOCK {title}")
+        self.fixes("P13", [("B1", title, "FIXED", "repair checked")])
+        with patch.dict(findings.MIGRATED_DISPOSITIONS, {"P13-B1": ("different identity", "different disposition")}):
+            rows, errors = self.compile()
+        self.assertTrue(errors)
+        self.assertTrue(hg9._summary(rows)["open_block"])
+
+    def test_compiler_provenance_is_preserved_only_for_the_same_finding(self):
+        title = "[gate.py:7]: repair needed"
+        self.review("P13", f"- BLOCK {title}")
+        self.fixes("P13", [("B1", title, "FIXED", "repair checked")])
+        original = {"id": "P13-B1", "package": "P13", "severity": "BLOCK", "title": title,
+                    "status": "open", "verdict": "no disposition recorded", "fix": "",
+                    "source": "08-audit/reviews/P13-sol.md", "file": "gate.py",
+                    "finding_ids": ["fixture-cause"]}
+        for metadata in ({}, {"fingerprint": findings.finding_fingerprint("BLOCK", title)}):
+            with self.subTest(metadata=metadata):
+                findings.write(self.root, [dict(original, **metadata)])
+                expected = findings.compile_findings(self.root)
+                findings.write(self.root, expected)
+                rows, errors = self.compile()
+                self.assertFalse(errors, errors)
+                self.assertEqual(expected, rows)
+                result = hg9.run(Ctx(self.shared, "HG9"))
+                self.assertTrue(all(p["ok"] for p in result["parts"]), result)
+                self.assertTrue(result.get("waiting_on_person"), result)
+                self.assertFalse(result["passed"])
+
+        for changes in ({"file": "unrelated.py"}, {"finding_ids": "fixture-cause"},
+                        {"fingerprint": "wrong identity"}, {"title": "[gate.py:7]: another defect"},
+                        {"severity": "WARN"}, {"extra": "unverified"}):
+            with self.subTest(changes=changes):
+                findings.write(self.root, [dict(original, **changes)])
+                findings.write(self.root, findings.compile_findings(self.root))
+                result = hg9.run(Ctx(self.shared, "HG9"))
+                equality = next(p for p in result["parts"] if p["name"].startswith("08-audit/findings.jsonl equals"))
+                self.assertFalse(equality["ok"], result)
+                self.assertFalse(result.get("waiting_on_person"))
+
     def test_identity_without_location_uses_the_normalized_title(self):
         self.review("P14", "- BLOCK Missing **review evidence**.")
         self.fixes("P14", [("stable", "Missing review evidence", "FIXED", "repair checked")])
@@ -143,6 +212,39 @@ class HG9FindingIdentity(unittest.TestCase):
         self.assertEqual({"P13-B1": "[gate.py:1]: first", "P13-B2": "[gate.py:2]: second"},
                          {r["id"]: r["title"] for r in rows if r.get("package") == "P13"})
         self.assertFalse(hg9._summary(rows)["open_block"])
+
+    def test_rerun_originals_and_dispositions_survive_ledger_equality(self):
+        title = "[gate.py:7]: rerun defect"
+        self.review("P11", f"- BLOCK {title}")
+        self.write(findings.RERUNS["P11"], (self.root / "08-audit/reviews/P11-sol.md").read_text())
+        self.write(str(Path(findings.RERUNS["P11"]).with_suffix(".exit")), "0\n")
+        for disposition, statuses in ((None, ["open"]), (title, ["open", "fixed"]),
+                                      ("[gate.py:7]: different defect", ["open"])):
+            with self.subTest(disposition=disposition):
+                if disposition is not None:
+                    fingerprint = findings.finding_fingerprint("BLOCK", disposition)
+                    self.write("08-audit/reviews/P11R-fixes.md",
+                               "## BLOCK\n| # | Finding | Verdict | Fix | Fingerprint |\n|---|---|---|---|---|\n"
+                               f"| B1 | {disposition} | FIXED | repair checked | {fingerprint} |\n")
+                expected = findings.compile_findings(self.root)
+                findings.write(self.root, expected)
+                rows, errors = self.compile()
+                self.assertFalse(errors, errors)
+                rerun = [r for r in rows if r.get("id") == "P11R-B1"]
+                self.assertEqual(statuses, [r["status"] for r in rerun])
+                self.assertEqual(["P11", "P11R"][:len(statuses)], [r["package"] for r in rerun])
+                self.assertEqual(expected, rows)
+                result = hg9.run(Ctx(self.shared, "HG9"))
+                self.assertTrue(result["parts"][0]["ok"], result)
+                closed = statuses[-1] == "fixed"
+                no_open = next(p for p in result["parts"] if p["name"].startswith("no BLOCK finding"))
+                self.assertEqual(closed, no_open["ok"], result)
+                self.assertEqual(closed, bool(result.get("waiting_on_person")), result)
+                self.assertFalse(result["passed"])
+                if closed:
+                    findings.write(self.root, [r for r in expected
+                                              if not (r.get("id") == "P11R-B1" and r["package"] == "P11")])
+                    self.assertFalse(hg9.run(Ctx(self.shared, "HG9"))["parts"][0]["ok"])
 
     def test_a_disposition_cannot_close_multiple_or_ambiguous_findings(self):
         for body, fixes in (

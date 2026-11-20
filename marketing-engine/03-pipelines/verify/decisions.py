@@ -21,10 +21,13 @@ without a human message in the thread (the gate tests in 08-audit/gate-tests pro
 """
 from __future__ import annotations
 
+import fcntl
 import fnmatch
 import json
 import re
 import subprocess
+from contextlib import contextmanager
+from contextvars import ContextVar
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Callable
@@ -36,6 +39,42 @@ ACCEPT = "acceptance-01"
 LOG = f"08-audit/{ACCEPT}/decisions.jsonl"
 CHANNEL = "C0CGC45FS2E"
 Reader = Callable[[str, str], "list[dict]"]
+_ACTIVE_RUN = ContextVar("verify_decisions_run", default=ACCEPT)
+
+
+def _run_name(name: str | None = None) -> str:
+    name = _ACTIVE_RUN.get() if name is None else name
+    if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,63}", name):
+        raise ValueError(f"bad run name {name!r}: lower-case letters, digits and dashes only")
+    return name
+
+
+@contextmanager
+def for_run(name: str):
+    """Carry the selected run through legacy check callers without changing their signatures or global definitions."""
+    token = _ACTIVE_RUN.set(_run_name(name))
+    try:
+        yield
+    finally:
+        _ACTIVE_RUN.reset(token)
+
+
+def _run_path(rel: str, name: str | None = None) -> str:
+    name = _run_name(name)
+    for tree in ("07-outputs", "08-audit"):
+        prefix = f"{tree}/{ACCEPT}/"
+        if rel.startswith(prefix):
+            return f"{tree}/{name}/" + rel[len(prefix):]
+    return rel
+
+
+def record_spec(rec: dict, name: str | None = None) -> dict:
+    return dict(rec, **{key: [_run_path(rel, name) for rel in rec[key]]
+                        for key in ("files", "globs", "tickless") if key in rec})
+
+
+def records_for(name: str | None = None) -> list[dict]:
+    return [record_spec(rec, name) for rec in RECORDS]
 
 
 def now() -> str:
@@ -103,10 +142,11 @@ EXTERNAL: list[dict] = [
 ]
 
 
-def bound_files(root: Path, rec: dict) -> list[str]:
+def bound_files(root: Path, rec: dict, *, name: str | None = None) -> list[str]:
     """Every file a record binds: its named files plus every file its globs match now (a glob that matches nothing is
     reported as the glob itself, which is missing, so the record fails closed)."""
     root = Path(root)
+    rec = record_spec(rec, name)
     out = list(rec.get("files", []))
     for g in rec.get("globs", []):
         hits = sorted(q.relative_to(root).as_posix() for q in root.glob(g) if q.is_file() and q.name != ".DS_Store")
@@ -114,8 +154,8 @@ def bound_files(root: Path, rec: dict) -> list[str]:
     return sorted(set(out))
 
 
-def missing_files(root: Path, rec: dict) -> list[str]:
-    return [rel for rel in bound_files(root, rec) if not (Path(root) / rel).is_file()]
+def missing_files(root: Path, rec: dict, *, name: str | None = None) -> list[str]:
+    return [rel for rel in bound_files(root, rec, name=name) if not (Path(root) / rel).is_file()]
 
 
 def blank_tick_cells(text: str) -> str:
@@ -131,11 +171,12 @@ def blank_tick_cells(text: str) -> str:
     return "\n".join(out) + "\n"
 
 
-def file_hash(root: Path, rec: dict, rel: str) -> str:
+def file_hash(root: Path, rec: dict, rel: str, *, name: str | None = None) -> str:
     """SHA-256 of a bound file. A file named by the record's `tickless` globs is hashed with its tick column blank, so the
     digest a person approves binds the claims themselves; the person's own ticks, written after the approval, do not void it.
     Every other byte of those files (the claim text, its evidence, the agent verdict, even an agent-written tick that
     was added before approval) still changes the digest."""
+    rec, rel = record_spec(rec, name), _run_path(rel, name)
     p = Path(root) / rel
     if not p.is_file():
         return "missing"
@@ -144,18 +185,21 @@ def file_hash(root: Path, rec: dict, rel: str) -> str:
     return sha256_file(p)
 
 
-def digest_for(root: Path, rec: dict) -> str:
+def digest_for(root: Path, rec: dict, *, name: str | None = None) -> str:
+    name = _run_name(name)
+    rec = record_spec(rec, name)
     files = {}
-    for rel in bound_files(root, rec):
-        files[rel] = file_hash(root, rec, rel)
+    for rel in bound_files(root, rec, name=name):
+        files[rel] = file_hash(root, rec, rel, name=name)
     # the statement a person approves (`what`) and who may approve it are part of the digest: reword either and every earlier
     # reply stops matching, so a reply approves exactly the text shown on the card
     return sha256_json({"id": rec["id"], "rubric": rec["rubric"], "what": rec.get("what", ""), "who": sorted(rec.get("who", [])),
+                        **({"acceptance": name} if name != ACCEPT else {}),
                         "files": dict(sorted(files.items()))})[:12]
 
 
-def read_log(root: Path) -> list[dict]:
-    p = Path(root) / LOG
+def read_log(root: Path, *, name: str | None = None) -> list[dict]:
+    p = Path(root) / _run_path(LOG, name)
     out = []
     try:
         for ln in p.read_text(encoding="utf-8").splitlines():
@@ -169,25 +213,67 @@ def read_log(root: Path) -> list[dict]:
     return out
 
 
+@contextmanager
+def _log_transaction(root: Path, *, name: str | None = None):
+    """Serialize log replacements on a stable sidecar: atomic writes replace the log's inode."""
+    path = Path(root) / _run_path(LOG, name)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.with_name(path.name + ".lock").open("a+") as lock:
+        fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            fcntl.flock(lock.fileno(), fcntl.LOCK_UN)
+
+
 def _people(root: Path) -> dict:
     from gate import identity
     return identity.load(Path(root))
 
 
-def verify_row(root: Path, row: dict, reader: Reader | None, people: dict | None = None) -> tuple[bool, str]:
-    """Re-verify one `recorded` row against Slack and the current bytes. Fails closed."""
+def _card_messages(root: Path, spec: dict, digest: str, ev: dict, reader: Reader | None, name: str) -> tuple[list[dict] | None, str]:
+    """Authenticate the card before record/status grant authority to a reply. Never trust a handwritten card row."""
+    from gate import carriers
+    cards = [r for r in read_log(root, name=name) if r.get("kind") == "card"]
+    if (str(ev.get("channel")) != CHANNEL or not ev.get("thread_ts") or
+            not any(str(c.get("channel")) == CHANNEL and str(c.get("ts")) == str(ev["thread_ts"]) for c in cards)):
+        return None, f"the reply must be in the thread of a logged card in {CHANNEL}"
+    reader = reader or carriers.slack_replies
+    try:
+        messages = reader(CHANNEL, str(ev["thread_ts"]))
+    except Exception as exc:
+        return None, f"could not read the card thread from Slack: {exc}"
+    parent = next((m for m in messages if str(m.get("ts")) == str(ev["thread_ts"])), None)
+    if not parent or not parent.get("bot_id") or parent.get("edited"):
+        return None, "the logged card has no unedited bot-authored Slack parent"
+    text = str(parent.get("text", ""))
+    if (not any(str(c.get("channel")) == CHANNEL and str(c.get("ts")) == str(ev["thread_ts"])
+                and c.get("text_sha256") == sha256_bytes(text.encode("utf-8")) for c in cards)
+            or text.splitlines()[:1] != [f"ZS marketing engine, {name}: records that only a person can make."]
+            or _card_line(spec, digest) not in text.splitlines()):
+        return None, "the Slack card does not match the logged request for this statement and digest"
+    return messages, "card thread authenticated"
+
+
+def verify_row(root: Path, row: dict, reader: Reader | None, people: dict | None = None, *, name: str | None = None) -> tuple[bool, str]:
+    """Authenticate a reply and current bytes; record/status additionally enforce its registered card.
+
+    Checks may use this primitive with synthetic readers for identity probes. Only status grants
+    `recorded` authority, after authenticating the card and supplying that same Slack snapshot here.
+    """
     from gate import carriers, identity
-    spec = next((r for r in RECORDS if r["id"] == row.get("id")), None)
+    name = _run_name(name)
+    spec = next((r for r in records_for(name) if r["id"] == row.get("id")), None)
     if spec is None:
         return False, "no such record id in this verifier"
     try:
         people = people or _people(root)
     except Exception as exc:
         return False, f"people.json unreadable: {exc}"
-    gone = missing_files(root, spec)
+    gone = missing_files(root, spec, name=name)
     if gone:
         return False, f"bound files are missing: {gone[:3]}"
-    digest = digest_for(root, spec)
+    digest = digest_for(root, spec, name=name)
     if row.get("digest") != digest:
         return False, f"the bound files changed since the record (recorded {row.get('digest')}, now {digest})"
     ev = row.get("evidence") or {}
@@ -203,13 +289,14 @@ def verify_row(root: Path, row: dict, reader: Reader | None, people: dict | None
     return True, "re-verified on Slack"
 
 
-def status(root: Path, reader: Reader | None = None, *, offline: bool = False) -> dict[str, dict]:
+def status(root: Path, reader: Reader | None = None, *, offline: bool = False, name: str | None = None) -> dict[str, dict]:
     """id -> {state: recorded|outstanding|unverified|invalid, reason, digest}. `offline` skips Slack (tests, no network)."""
     root = Path(root)
-    log = read_log(root)
+    name = _run_name(name)
+    log = read_log(root, name=name)
     out: dict[str, dict] = {}
-    for spec in RECORDS:
-        digest = digest_for(root, spec)
+    for spec in records_for(name):
+        digest = digest_for(root, spec, name=name)
         rows = [r for r in log if r.get("kind") == "recorded" and r.get("id") == spec["id"]]
         if not rows:
             out[spec["id"]] = {"state": "outstanding", "reason": "no recorded decision", "digest": digest}
@@ -218,7 +305,10 @@ def status(root: Path, reader: Reader | None = None, *, offline: bool = False) -
         if offline:
             out[spec["id"]] = {"state": "unverified", "reason": "offline: not re-read from Slack", "digest": digest}
             continue
-        ok, why = verify_row(root, row, reader)
+        messages, why = _card_messages(root, spec, digest, row.get("evidence") or {}, reader, name)
+        ok = messages is not None
+        if ok:
+            ok, why = verify_row(root, row, lambda ch, th: messages, name=name)
         if ok:
             out[spec["id"]] = {"state": "recorded", "reason": why, "digest": digest, "person": row.get("person")}
         else:
@@ -227,22 +317,23 @@ def status(root: Path, reader: Reader | None = None, *, offline: bool = False) -
     return out
 
 
-def record(root: Path, rec_id: str, *, channel: str, thread_ts: str, ts: str, reader: Reader | None = None) -> dict:
+def record(root: Path, rec_id: str, *, channel: str, thread_ts: str, ts: str, reader: Reader | None = None,
+           name: str | None = None) -> dict:
     """Write a `recorded` row from a human reply already in the thread. Raises ValueError with the reason otherwise."""
-    from gate import carriers, identity
+    from gate import identity
     root = Path(root)
-    spec = next((r for r in RECORDS if r["id"] == rec_id), None)
+    name = _run_name(name)
+    spec = next((r for r in records_for(name) if r["id"] == rec_id), None)
     if spec is None:
         raise ValueError(f"unknown record id {rec_id}")
-    gone = missing_files(root, spec)
+    gone = missing_files(root, spec, name=name)
     if gone:
         raise ValueError(f"refused: bound files are missing: {gone[:3]}")
-    cards = [r for r in read_log(root) if r.get("kind") == "card"]
-    if str(channel) != CHANNEL or not any(str(c.get("channel")) == str(channel) and str(c.get("ts")) == str(thread_ts) for c in cards):
-        raise ValueError(f"refused: the reply must be in the thread of a logged card in {CHANNEL}")
+    digest = digest_for(root, spec, name=name)
+    msgs, why = _card_messages(root, spec, digest, {"channel": channel, "thread_ts": thread_ts}, reader, name)
+    if msgs is None:
+        raise ValueError(f"refused: {why}")
     people = _people(root)
-    reader = reader or carriers.slack_replies
-    msgs = reader(channel, thread_ts)
     msg = next((m for m in msgs if str(m.get("ts")) == str(ts)), None)
     if msg is None:
         raise ValueError("that message is not in the thread")
@@ -251,7 +342,6 @@ def record(root: Path, rec_id: str, *, channel: str, thread_ts: str, ts: str, re
         raise ValueError(f"refused: {author.reason}")
     if author.person not in spec["who"]:
         raise ValueError(f"refused: {author.person} may not make {rec_id} (allowed: {spec['who']})")
-    digest = digest_for(root, spec)
     parsed = identity.parse_decision(msg.get("text"))
     if parsed != ("approve", digest):
         raise ValueError(f"refused: the reply must read exactly 'approve {digest}'")
@@ -259,19 +349,21 @@ def record(root: Path, rec_id: str, *, channel: str, thread_ts: str, ts: str, re
            "evidence": {"carrier": "slack_thread", "channel": channel, "thread_ts": str(thread_ts), "ts": str(ts),
                         "user": msg.get("user"), "text_sha256": sha256_bytes(str(msg.get("text", "")).encode("utf-8"))},
            "recorded_at": now()}
-    ok, why = verify_row(root, row, reader, people)
+    ok, why = verify_row(root, row, lambda ch, th: msgs, people, name=name)
     if not ok:
         raise ValueError(f"refused: {why}")
-    rows = read_log(root) + [row]
-    _write(root, rows)
+    with _log_transaction(root, name=name):
+        rows = read_log(root, name=name) + [row]
+        _write(root, rows, name=name)
     return row
 
 
-def ingest(root: Path, reader: Reader | None = None) -> list[str]:
+def ingest(root: Path, reader: Reader | None = None, *, name: str | None = None) -> list[str]:
     """Read the card thread and record every valid human reply `approve <digest>` found there. Returns the ids recorded."""
     from gate import carriers
     root = Path(root)
-    log = read_log(root)
+    name = _run_name(name)
+    log = read_log(root, name=name)
     cards = [r for r in log if r.get("kind") == "card"]
     if not cards:
         return []
@@ -282,16 +374,16 @@ def ingest(root: Path, reader: Reader | None = None) -> list[str]:
     except Exception:
         return []
     done: list[str] = []
-    st = status(root, reader=reader)
-    for spec in RECORDS:
+    st = status(root, reader=reader, name=name)
+    for spec in records_for(name):
         if st[spec["id"]]["state"] == "recorded":
             continue
-        digest = digest_for(root, spec)
+        digest = digest_for(root, spec, name=name)
         for m in msgs:
             text = str(m.get("text", ""))
             if digest in text.lower():
                 try:
-                    record(root, spec["id"], channel=card["channel"], thread_ts=str(card["ts"]), ts=str(m["ts"]), reader=reader)
+                    record(root, spec["id"], channel=card["channel"], thread_ts=str(card["ts"]), ts=str(m["ts"]), reader=reader, name=name)
                     done.append(spec["id"])
                     break
                 except ValueError:
@@ -299,10 +391,10 @@ def ingest(root: Path, reader: Reader | None = None) -> list[str]:
     return done
 
 
-def outstanding_from_files(root: Path) -> list[dict]:
+def outstanding_from_files(root: Path, *, name: str | None = None) -> list[dict]:
     """Items each package left for a person: HUMAN-needed.json, human-open.json, c1-waiting.json and the H2 sheet."""
     root = Path(root)
-    base = root / O
+    base = root / _run_path(O + "/", name)
     out: list[dict] = []
     for p in sorted(base.rglob("HUMAN-needed.json")) + sorted(base.rglob("human-open.json")):
         try:
@@ -329,49 +421,59 @@ def outstanding_from_files(root: Path) -> list[dict]:
     return out
 
 
-def _write(root: Path, rows: list[dict]) -> None:
+def _write(root: Path, rows: list[dict], *, name: str | None = None) -> None:
     body = b"".join(canonical_json(r) + b"\n" for r in rows)
-    atomic_write_bytes(Path(root) / LOG, body)
+    atomic_write_bytes(Path(root) / _run_path(LOG, name), body)
 
 
-def refresh(root: Path, reader: Reader | None = None, *, offline: bool = False) -> dict:
-    """Rewrite decisions.jsonl: keep `recorded` and `card` rows, regenerate every `outstanding` and `external` row.
+def refresh(root: Path, reader: Reader | None = None, *, offline: bool = False, name: str | None = None) -> dict:
+    """Keep recorded/card rows and custom pending items; regenerate this verifier's outstanding/external rows.
     Returns the per-record status."""
     root = Path(root)
-    old = read_log(root)
-    keep = [r for r in old if r.get("kind") in ("recorded", "card")]
-    st = status(root, reader=reader, offline=offline)
-    rows = list(keep)
-    for spec in RECORDS:
-        s = st[spec["id"]]
-        if s["state"] == "recorded":
-            continue
-        rows.append({"kind": "outstanding", "id": spec["id"], "rubric": spec["rubric"], "carrier": "decisions", "who": spec["who"],
-                     "what": spec["what"], "how": f"reply exactly `approve {s['digest']}` in the card thread (#agent-inbox)",
-                     "digest": s["digest"], "files": {rel: file_hash(root, spec, rel) for rel in bound_files(root, spec)},
-                     "state": s["state"], "reason": s["reason"]})
-    for ext in EXTERNAL:
-        rows.append(dict(ext, kind="external", state="outstanding"))
-    rows.extend(outstanding_from_files(root))
-    _write(root, rows)
+    name = _run_name(name)
+    with _log_transaction(root, name=name):
+        old = read_log(root, name=name)
+        managed = {r["id"] for r in RECORDS + EXTERNAL}
+        keep = [r for r in old if r.get("kind") in ("recorded", "card") or
+                (r.get("kind") == "outstanding" and r.get("id") not in managed and r.get("carrier") not in ("decisions", "own"))]
+        st = status(root, reader=reader, offline=offline, name=name)
+        rows = list(keep)
+        for spec in records_for(name):
+            s = st[spec["id"]]
+            if s["state"] == "recorded":
+                continue
+            rows.append({"kind": "outstanding", "id": spec["id"], "rubric": spec["rubric"], "carrier": "decisions", "who": spec["who"],
+                         "what": spec["what"], "how": f"reply exactly `approve {s['digest']}` in the card thread (#agent-inbox)",
+                         "digest": s["digest"], "files": {rel: file_hash(root, spec, rel, name=name) for rel in bound_files(root, spec, name=name)},
+                         "state": s["state"], "reason": s["reason"]})
+        for ext in EXTERNAL:
+            rows.append(dict(ext, kind="external", state="outstanding", what=ext["what"].replace(ACCEPT, name)))
+        rows.extend(outstanding_from_files(root, name=name))
+        _write(root, rows, name=name)
     return st
 
 
-def card_text(root: Path) -> str:
-    st = status(Path(root), offline=True)
-    lines = ["ZS marketing engine, acceptance-01: records that only a person can make.",
+def _card_line(spec: dict, digest: str) -> str:
+    return f"{spec['id']} ({', '.join(spec['rubric'])}; by {'/'.join(spec['who'])}): {spec['what']}  code: {digest}"
+
+
+def card_text(root: Path, *, name: str | None = None) -> str:
+    name = _run_name(name)
+    st = status(Path(root), offline=True, name=name)
+    lines = [f"ZS marketing engine, {name}: records that only a person can make.",
              "Reply in this thread with exactly `approve <code>` for each you accept. A typed name or a screenshot does not count.", ""]
-    for spec in RECORDS:
+    for spec in records_for(name):
         if st[spec["id"]]["state"] == "recorded":
             continue
-        lines.append(f"{spec['id']} ({', '.join(spec['rubric'])}; by {'/'.join(spec['who'])}): {spec['what']}  code: {st[spec['id']]['digest']}")
+        lines.append(_card_line(spec, st[spec["id"]]["digest"]))
     return "\n".join(lines)
 
 
-def post_card(root: Path) -> dict:
+def post_card(root: Path, *, name: str | None = None) -> dict:
     """Post one consolidated card to #agent-inbox (an internal channel) and store its ts in the log."""
     root = Path(root)
-    text = card_text(root)
+    name = _run_name(name)
+    text = card_text(root, name=name)
     from _lib import envsafe
     p = subprocess.run([str(Path.home() / "bin" / "zs-slack"), "inbox", text], capture_output=True, text=True, timeout=60,
                        stdin=subprocess.DEVNULL, env=envsafe.tool_env())      # zs-slack fetches its own token from ZS Vault
@@ -380,5 +482,6 @@ def post_card(root: Path) -> dict:
         raise RuntimeError(f"the card was not posted: {(p.stdout or p.stderr).strip()[:200]}")
     row = {"kind": "card", "channel": CHANNEL, "ts": m.group(1), "posted_at": now(),
            "ids": [r["id"] for r in RECORDS], "text_sha256": sha256_bytes(text.encode())}
-    _write(root, read_log(root) + [row])
+    with _log_transaction(root, name=name):
+        _write(root, read_log(root, name=name) + [row], name=name)
     return row

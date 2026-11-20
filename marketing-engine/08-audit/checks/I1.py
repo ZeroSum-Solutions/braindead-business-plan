@@ -15,6 +15,9 @@ J = "04-agents/judges"
 TYPES = ["video", "still", "script", "email", "aeo", "digest"]
 BANNED = re.compile(r"\b(?:opus|sonnet|haiku|fable|claude|anthropic|gpt|chatgpt|openai|codex|gemini|grok|xai|deepseek|jev|typesafe)\b|\bqc\.json\b|\bsystem prompt\b", re.I)
 TEXT = {".eml", ".txt", ".md", ".vtt", ".srt", ".json", ".jsonl", ".html", ".htm", ".yaml", ".yml", ".csv", ".xml", ".svg", ".toml", ".ini", ".css", ".js"}
+PNG_CHUNKS = {b"IHDR": {13}, b"PLTE": range(3, 769, 3), b"IDAT": None, b"IEND": {0},
+              b"tRNS": range(1, 257), b"cHRM": {32}, b"gAMA": {4}, b"sBIT": range(1, 5),
+              b"sRGB": {1}, b"bKGD": {1, 2, 6}, b"pHYs": {9}, b"cICP": {4}}
 INTERNAL = ("pack.json", "ledger.jsonl", ".ledger.lock", "calibration-result.json")   # pipeline records, never shown to a judge
 IDENTITIES = {"codex": ("openai", r"gpt-[0-9][a-z0-9.-]*"),
               "claude": ("anthropic", r"claude-(?:opus|sonnet|haiku|fable)-[0-9][a-z0-9.-]*"),
@@ -64,6 +67,8 @@ def opening_problem(core, pack, pub, key, rows):
     for row in rows:
         data = row.get("data") or {}
         if row.get("event") == "narrow" and row["seq"] < before:
+            if key.get("kind") != "calibration":
+                return "only calibration packs may narrow the sealed roster"
             dropped = sorted(data.get("dropped_for_no_ballot", []))
             want = core._event_mac(pid, "narrow", pid, ",".join(dropped))
             if want and hmac.compare_digest(str(data.get("mac") or ""), want):
@@ -110,7 +115,8 @@ def valid_png(ctx, path):
     while pos + 12 <= len(data):
         size = int.from_bytes(data[pos:pos + 4], "big")
         end, kind = pos + 12 + size, data[pos + 4:pos + 8]
-        if (end > len(data) or not re.fullmatch(b"[A-Za-z]{4}", kind)
+        if (end > len(data) or kind not in PNG_CHUNKS
+                or (PNG_CHUNKS[kind] is not None and size not in PNG_CHUNKS[kind])
                 or zlib.crc32(data[pos + 4:end - 4]) != int.from_bytes(data[end - 4:end], "big")):
             return False
         kinds.append(kind)
@@ -124,6 +130,116 @@ def valid_png(ctx, path):
                               "-i", str(path), "-frames:v", "1", "-f", "null", "-"], timeout=120)
             return decoded.ok and not decoded.out.strip()
     return False
+
+
+def calibration_order(ctx, core, calls, judges):
+    """Inventory sealed packs independently of the editable history; linked calls supply their order."""
+    ordered = {(t, j): [] for t in TYPES for j in judges}
+    problems, seen = [], set()
+    invoked = {(c.get("data") or {}).get("pack_id") for c in calls
+               if c.get("event") == "model_call" and c.get("pipeline") == "judge"
+               and isinstance((c.get("data") or {}).get("pack_id"), str)}
+    publics = set(ctx.root.rglob("pack.json")) | {p.parent.parent / "pack.json" for p in ctx.root.rglob("key.enc.json")
+                                               if p.parent.name == "sealed"}
+    for public in sorted(publics):
+        pack = public.parent
+        try:
+            pub = ctx.json(public, {}) or {}
+            pid = pub.get("pack_id") if isinstance(pub, dict) else None
+            if (not any((pack / p).exists() for p in ("judges", "sealed/key.enc.json", "sealed/key.opened.json"))
+                    and (not isinstance(pid, str) or pid not in invoked)):
+                continue
+            sealed = ctx.json(pack / "sealed/key.enc.json", {}) or {}
+            key = core._unseal_key(sealed, pub["pack_id"])
+            if key.get("kind") != "calibration":
+                continue
+            t, pid = key["type"], key["pack_id"]
+            if (t not in TYPES or pid != pub["pack_id"] or pid in seen
+                    or core.sha256_json(key) != pub.get("key_commitment")):
+                raise ValueError("calibration identity or commitment differs or is repeated")
+            seen.add(pid)
+            rows = core.ledger_read(pack)
+            problem = opening_problem(core, pack, pub, key, rows)
+            if problem:
+                raise ValueError(problem)
+            for j, cfg in judges.items():
+                if key["roster"].get(j) != cfg.get("family"):
+                    continue
+                ballot = ctx.json(pack / "ballots" / f"{j}.json")
+                if ballot is not None:
+                    lock = next((r["data"] for r in rows if r.get("event") == "lock"
+                                 and r.get("data", {}).get("judge") == j), {})
+                    digest = core.sha256_json(ballot)
+                    mac = core._lock_mac(pid, j, digest)
+                    if digest != lock.get("ballot_sha256") or not mac or not hmac.compare_digest(str(lock.get("mac") or ""), mac):
+                        raise ValueError(f"{j}: unauthenticated calibration ballot")
+                    if ballot.get("model") != cfg.get("model"):
+                        continue
+                linked = [(n, c) for n, c in enumerate(calls) if c.get("event") == "model_call"
+                          and c.get("pipeline") == "judge" and c.get("step") == f"score:{j}"
+                          and (c.get("run_id") == ballot.get("run_id") if ballot is not None else
+                               ((c.get("data") or {}).get("pack_id") == pid
+                                and (c.get("data") or {}).get("pack_sha256") == core.sealed_pack_hashes(pack, key, rows).get(j)))]
+                if not linked or (ballot is not None and len(linked) != 1):
+                    raise ValueError(f"{j}: no unique invocation order for calibration")
+                current = [(n, c) for n, c in linked if c.get("models") == [cfg.get("model")]
+                           and (c.get("data") or {}).get("backend") == cfg.get("backend")]
+                if ballot is None and not current:
+                    continue
+                if len(current) != len(linked):
+                    raise ValueError(f"{j}: conflicting calibration fingerprints")
+                if all(c.get("rehearsal") is True for _, c in linked):
+                    continue
+                if any(c.get("rehearsal") is not False for _, c in linked):
+                    raise ValueError(f"{j}: ambiguous live calibration evidence")
+                ordered[t, j].append((linked[-1][0], {"schema": 2, "type": t, "judge": j,
+                    "fingerprint": {k: cfg.get(k) for k in ("backend", "family", "model")},
+                    "pack": ctx.rel(pack), "pack_id": pid, "rehearsal": False}))
+        except (OSError, ValueError, KeyError, TypeError, core.JudgeError) as e:
+            problems.append(f"{ctx.rel(pack)}: calibration order unreadable ({type(e).__name__})")
+    if any(str((c.get("data") or {}).get("pack_id", "")).startswith("calibration-")
+           and (c.get("data") or {}).get("pack_id") not in seen for c in calls
+           if c.get("event") == "model_call" and c.get("pipeline") == "judge" and c.get("rehearsal") is False):
+        problems.append("a live invocation refers to a missing authenticated calibration pack")
+    return {k: [h for _, h in sorted(v, key=lambda x: x[0])] for k, v in ordered.items()}, problems
+
+
+def scoring_prompts(core, pack, j, pub, cfg, calls, run_id):
+    from judge import panel
+    folder = pack / "judges" / j
+    inline = pub["modality"] == "text" and sum(p.stat().st_size for p in folder.rglob("content.txt")) <= panel.INLINE_LIMIT
+    prompt = panel.build_prompt(type_=pub["type"], modality=pub["modality"],
+                                brief=(folder / "brief.md").read_text("utf-8"), judge_dir=folder, inline=inline)
+    digest = lambda text: core.sha256_bytes(text.encode("utf-8"))
+    allowed = {digest(prompt), digest(prompt + "\n\nYour previous reply was not valid. Reply with the JSON object only.")}
+    replies = {core.sha256_file(p): p for p in (pack / "ballots").rglob("*.reply.txt")}
+    for call in calls:
+        if call.get("event") != "model_call":
+            continue
+        if call.get("run_id") == run_id:
+            break
+        data = call.get("data") or {}
+        if (call.get("pipeline") != "judge" or call.get("step") != f"score:{j}"
+                or call.get("models") != [cfg["model"]] or data.get("backend") != cfg["backend"]
+                or call.get("rehearsal") is not False or call.get("status") != "ok"
+                or call.get("exit_code") != 0 or call.get("error")
+                or data.get("pack_id") != pub["pack_id"] or data.get("pack_sha256") != core.pack_sha256(folder)
+                or data.get("prompt_sha256") not in allowed or data.get("output_sha256") not in replies):
+            continue
+        raw = replies[data["output_sha256"]].read_bytes().decode("utf-8")
+        if len(raw) != data.get("output_chars"):
+            continue
+        try:
+            parsed = panel.parse_ballot(raw)
+        except core.JudgeError:
+            continue
+        errs = core.validate_ballot({**parsed, "ranking": parsed.get("ranking")},
+                                    labels=sorted(p.name for p in (folder / "items").iterdir() if p.is_dir()),
+                                    extents=core.extents_for_judge(folder))
+        if errs:
+            allowed.add(digest(prompt + "\n\nYour previous reply was rejected: " + "; ".join(errs[:3])
+                               + "\nReply again with the complete JSON object only."))
+    return allowed
 
 
 def recompute_run(ctx, core, sha256_json, h, j, anchor_ids, slop_ids, cfg=None, calls=None):
@@ -219,6 +335,8 @@ def recompute_run(ctx, core, sha256_json, h, j, anchor_ids, slop_ids, cfg=None, 
             return None, "calibration invocation is not a successful live call of this judge and model"
         if data.get("pack_id") != pub["pack_id"] or data.get("pack_sha256") != ballot["pack_sha256"]:
             return None, "calibration invocation is not bound to this pack and its sealed input bytes"
+        if data.get("prompt_sha256") not in scoring_prompts(core, pack, j, pub, cfg, calls, run_id):
+            return None, "calibration invocation prompt differs from the committed scoring inputs and evidenced retries"
         reply_file = pack / "ballots" / f"{j}.reply.txt"
         if not reply_file.is_file() or ctx.sha(reply_file) != data.get("output_sha256"):
             return None, "calibration full raw reply missing or differs from model-call output digest"
@@ -332,6 +450,7 @@ def run(ctx):
     drop = ctx.jsonl("08-audit/judge-runs/dropped.jsonl")
     mod = ctx.json(f"{J}/modality.json", {}) or {}
     calls = ctx.jsonl("data/runs.jsonl")
+    ordered, history_problems = calibration_order(ctx, core, calls, judges)
     probes = {(j, m): recompute_probe(ctx, core, mod, calls, j, m, cfg)
               for j, cfg in judges.items() for m in core.MODALITIES}
     for t in TYPES:
@@ -341,10 +460,18 @@ def run(ctx):
         hist = ctx.jsonl(f"{J}/{t}/calibration-history.jsonl")
         rubric = ctx.json(f"{J}/{t}/rubric.json", {}) or {}
         modality = rubric.get("modality")
-        active, fam, why = [], set(), []
+        active, fam, why = [], set(), list(history_problems[:2])
+        history_ok = not history_problems
         for j in judges:
             fp = {k: judges[j].get(k) for k in ("backend", "family", "model")}
-            runs = [h for h in hist if h.get("judge") == j and h.get("fingerprint") == fp and h.get("schema") == 2][-3:]
+            recorded = [h for h in hist if h.get("judge") == j and h.get("fingerprint") == fp and h.get("schema") == 2]
+            identity = lambda h: (ctx.rel(ctx.path(h.get("pack") or "x")), h.get("pack_id"), h.get("type"))
+            expected = ordered[t, j]
+            if [identity(h) for h in recorded] != [identity(h) for h in expected]:
+                history_ok = False
+                why.append(f"{j}: history duplicates, omits or reorders authenticated calibration evidence")
+            by_pack = {identity(h): h for h in recorded}
+            runs = [by_pack.get(identity(h), h) for h in expected[-3:]]
             re_runs = [recompute_run(ctx, core, sha256_json, h, j, {a.get("id") for a in an}, {c.get("id") for c in sl}, judges[j], calls) for h in runs]
             distinct = len({h.get("pack_id") for h in runs}) == len(runs) and len({h.get("pack") for h in runs}) == len(runs)
             lied = [h.get("pack") for h, (v, _) in zip(runs, re_runs) if v is not None and bool(h.get("valid")) != v]
@@ -369,7 +496,7 @@ def run(ctx):
                            + (f" [{re_runs[-1][1]}]" if re_runs and re_runs[-1][0] is not True else ""))
                 if not logged:
                     active.append(None)
-        ok = (len(an) >= 3 and len(sl) >= 3 and len(fam) >= 3 and None not in active
+        ok = (history_ok and len(an) >= 3 and len(sl) >= 3 and len(fam) >= 3 and None not in active
               and rubric.get("type") == t and modality in core.MODALITIES and cal.get("modality") == modality
               and sorted(x for x in active if x) == sorted(cal.get("active", [])))
         parts.append((f"{t}: 3 anchors and 3 slop controls; the active judges are those this check re-derives from the locked calibration ballots (every anchor mean above every slop mean and anchors ranked first, last three runs under the current model, {modality or 'its'} modality probed for that model); at least three families; every other judge dropped and logged",
@@ -391,14 +518,18 @@ def run(ctx):
             if f.is_symlink() and f.is_dir():
                 hits.append(f"{f.relative_to(ctx.root)} directory symlink")
                 continue
-            if not f.is_file() or rel.parts[0] in ("sealed", "ballots") or (len(rel.parts) == 1 and rel.name in INTERNAL):
+            if rel.parts[0] in ("sealed", "ballots") or (len(rel.parts) == 1 and rel.name in INTERNAL):
+                continue
+            if rel.parts[0] == "judges" and len(rel.parts) <= 2 and f.is_dir():
                 continue
             # a judge's own folder is named after the judge and is copied to a temp directory before each call, so what it can see
             # starts below judges/<name>/; every other path is shown as it stands
             shown = Path(*rel.parts[2:]) if len(rel.parts) > 2 and rel.parts[0] == "judges" else rel
             hit_name, lint_name = BANNED.search(str(shown)), core.lint_text(str(shown))
             if hit_name or lint_name:
-                hits.append(f"{f.relative_to(ctx.root)} file name {(lint_name or [hit_name.group(0)])[:2]}")
+                hits.append(f"{f.relative_to(ctx.root)} path name {(lint_name or [hit_name.group(0)])[:2]}")
+            if not f.is_file():
+                continue
             if f.suffix.lower() == ".png":
                 if not valid_png(ctx, f):
                     unscanned.append(f"{f.relative_to(ctx.root)} invalid PNG contents")

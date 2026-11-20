@@ -3,12 +3,14 @@ no outside loads; runs every SQL query printed on the page against a private cop
 spot-check figures); recomputes live counts and 7 d views from the JSONL rows; parses monday.md for winners, losers, shared fields, one experiment with a stop
 rule, three changes and the 'not tuned' line. The person's read-through is the HUMAN half."""
 import html
+import json
 import math
 import re
 import shutil
 import sqlite3
 from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation
+from functools import lru_cache
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -17,6 +19,7 @@ from verify import checklib
 SECS = ["business", "content", "rehearsal", "production", "checks"]
 EXPORTS = {f"biz_{k}": k for k in ("paid_pilots", "accepted_work", "cash_collected_usd", "booked_calls")}
 EXPORTS.update({f"biz_attr_{k}": k for k in ("direct", "self_reported", "unattributed")})
+BUSINESS = tuple(EXPORTS)[:4] + ("cite_prompts_cited",)
 
 
 def run(ctx):
@@ -27,7 +30,7 @@ def run(ctx):
     ext = network_refs(t)
     parts.append(("dashboard.html loads nothing from outside (no src, href, action, import or url that is not # or data:)", len(t) > 1000 and not ext, f"{ext[:3]}"))
     # SQL on the page, run here
-    rows = re.findall(r'<tr><td class="v">([^<]+)</td><td>(.*?)</td><td class="v">([^<]+)</td><td>(.*?)</td></tr>', t, re.S)
+    rows = parse_figures(t).checks
     figures = figure_text(t)
     vals = {fid: dv for fid, dv, _ in figures}
     # the visible text of every figure must say what its data-value says (rounded to the digits shown)
@@ -38,7 +41,7 @@ def run(ctx):
     parts.append(("every figure's complete visible text equals its data-value (rounded to the digits shown)", len(vals) >= 40 and len(figures) == len(vals) and not vis_bad, f"{len(vals)} figures; mismatches {vis_bad[:3]}"))
     # Numeric figures without SQL need a known export field or an independent derived-value recompute.
     row_ids = [r[0] for r in rows]
-    nosql_num = [r[0] for r in rows if not re.search(r"<pre>", r[3]) and _num(vals.get(r[0])) is not None and not is_derived(r[0]) and r[0] not in EXPORTS]
+    nosql_num = [r[0] for r in rows if not r[3] and _num(vals.get(r[0])) is not None and not is_derived(r[0]) and r[0] not in EXPORTS]
     parts.append(("every figure has one row in the checks table; numeric figures have printed SQL or a known export or derived source recomputed here", set(row_ids) == set(vals) and len(row_ids) == len(set(row_ids)) and not nosql_num,
                   f"{len(rows)} rows, {len(vals)} figures; missing rows {sorted(set(vals) - set(row_ids))[:3]}; numbers without SQL {nosql_num[:3]}"))
     ep = ctx.path(f"{D}data/business_export.json")
@@ -74,23 +77,25 @@ def run(ctx):
                 return sqlite3.SQLITE_OK
             return sqlite3.SQLITE_OK if action in (sqlite3.SQLITE_SELECT, sqlite3.SQLITE_FUNCTION, getattr(sqlite3, "SQLITE_RECURSIVE", 33)) else sqlite3.SQLITE_DENY
         con.set_authorizer(auth)
-        for fid, _, _, chk in rows:
-            m = re.search(r"<pre>(.*?)</pre>", chk, re.S)
-            if not m:
+        for fid, _, _, queries in rows:
+            if not queries:
                 continue
             nq += 1
-            reads.clear()
-            try:
-                r = con.execute(html.unescape(m.group(1))).fetchall()
-                v = r[0][0] if r else None
-                ok = sql_value_matches(vals.get(fid), r)
-                if not reads:
-                    nosrc.append(fid)
-            except Exception as e:
-                ok = False
-                v = f"error {str(e)[:40]}"
-            if not ok:
-                mism.append(f"{fid}: page {vals.get(fid)} sql {v}")
+            if not all(queries) or len(set(queries)) != 1:
+                mism.append(f"{fid}: hidden or conflicting queries")
+            for query in queries:
+                reads.clear()
+                try:
+                    r = con.execute(query).fetchall()
+                    v = r[0][0] if r else None
+                    ok = sql_value_matches(vals.get(fid), r)
+                    if not reads:
+                        nosrc.append(fid)
+                except Exception as e:
+                    ok = False
+                    v = f"error {str(e)[:40]}"
+                if not ok:
+                    mism.append(f"{fid}: page {vals.get(fid)} sql {v}")
         con.close()
         # the derived rehearsal figures, recomputed from the JSONL rows (H1 checks the lift formula itself by hand)
         from learn import join as ljoin, lift as llift
@@ -321,6 +326,12 @@ def source_values(ctx, D=""):
     return out
 
 
+def markdown_value(value):
+    value = re.sub(r"\s+", " ", str(value))
+    value = re.sub(r"[\\`*\[\]<>&|~#]", lambda m: {"<": "&lt;", ">": "&gt;", "&": "&amp;"}.get(m[0]) or "\\" + m[0], value)
+    return re.sub(r"(?<![A-Za-z0-9])_|_(?![A-Za-z0-9])", r"\\_", value)
+
+
 def shared_fields(section, label, ids, specs, scripts):
     from measure.definitions import duration_band
 
@@ -328,7 +339,8 @@ def shared_fields(section, label, ids, specs, scripts):
     if len(lines) != 1 or not ids:
         return 0, [f"{label}: missing or duplicate shared-fields line or empty group"]
     n, bad = 0, []
-    for claim in lines[0].split(". Blocks in common:", 1)[0].rstrip(". ").split(";"):
+    claims = lines[0].split(". Blocks in common:", 1)[0].rstrip().removesuffix(".")
+    for claim in re.split(r";(?=\s*\w+\s*=)", claims):
         m = re.fullmatch(r"\s*(\w+)\s*=\s*(\S(?:.*\S)?)\s*", claim)
         if not m:
             bad.append(f"{label}: unsupported shared-field claim")
@@ -346,7 +358,7 @@ def shared_fields(section, label, ids, specs, scripts):
                 have = data.get(fld) or ((script.get("data") or {}).get(fld) if fld == "format" else script.get(fld))
             else:
                 have = spec.get(fld, data.get(fld))
-            if have is None or str(have) != val:
+            if have is None or markdown_value(have) != val:
                 bad.append(f"{label}s do not all share {fld} = {val}")
                 break
     return n, bad
@@ -355,6 +367,8 @@ def shared_fields(section, label, ids, specs, scripts):
 def visible_matches(dv, txt):
     """Percentages display the source ratio times 100, rounded to the shown precision."""
     txt = txt.strip()
+    if re.fullmatch(r"[+-]?\d+", str(dv)) and re.fullmatch(r"[+-]?[\d,]+", txt):
+        return int(txt.replace(",", "")) == int(dv)
     a, b = _num(txt), _num(dv)
     if a is None or b is None:
         return txt == dv == "unavailable"
@@ -375,41 +389,6 @@ def css_text(css):
     return re.sub(r"\\([0-9a-fA-F]{1,6}(?:\r\n|[ \t\r\n\f])?|[^\r\n\f])", unescape, css)
 
 
-def visibility_styles(css):
-    out = []
-    allowed = {"display": "none block inline inline-block flex inline-flex grid inline-grid contents table table-row table-cell list-item flow-root",
-               "visibility": "visible hidden collapse inherit initial unset", "content-visibility": "visible hidden"}
-    for key, value in re.findall(r"(?:^|[;{])\s*([\w-]+)\s*:\s*([^;{}]*)", css_text(css).lower()):
-        important = bool(re.search(r"!\s*important\s*$", value))
-        value = re.sub(r"!\s*important\s*$", "", value).strip()
-        if key in allowed:
-            if value not in allowed[key].split():
-                raise ValueError("unsupported CSS visibility value")
-        elif key == "opacity":
-            if _num(value) is None or not 0 <= float(value) <= 1:
-                raise ValueError("unsupported CSS opacity")
-        elif key in ("font", "font-size"):
-            length = r"([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?)(px|pt|pc|in|cm|mm|q|em|rem|ex|ch|lh|rlh|vw|vh|vmin|vmax|%)"
-            size = value if key == "font-size" else next(iter(re.findall(
-                rf"(?:^|\s)((?:{length})|(?:clamp|min|max)\([^()]*\))(?=[/\s]|$)", value)), ("",))[0]
-            sizes = re.fullmatch(r"(clamp|min|max)\(([^()]*)\)", size)
-            terms = sizes[2].split(",") if sizes else [size]
-            if sizes and sizes[1] == "clamp" and len(terms) != 3:
-                raise ValueError("unsupported CSS font size")
-            if any(not (m := re.fullmatch(length, term.strip())) or float(m[1]) <= 0 or not math.isfinite(float(m[1])) for term in terms):
-                raise ValueError("zero or unresolved font size cannot prove visible text")
-            continue
-        else:
-            continue
-        out.append((key, value, important))
-    return out
-
-
-def concealed(key, value):
-    return (key == "display" and value == "none" or key == "visibility" and value in ("hidden", "collapse")
-            or key == "content-visibility" and value == "hidden" or key == "opacity" and float(value) == 0)
-
-
 class _Figures(HTMLParser):
     VOID = set("area base br col embed hr img input link meta param source track wbr".split())
 
@@ -417,21 +396,14 @@ class _Figures(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.rows, self.stack = [], []
         self.sections, self.locations, self.text = [], [], {}
-        self.styles, self.inline_visibility = [], False
+        self.styles, self.fonts = [], False
 
     def handle_starttag(self, tag, attrs):
         if len({k for k, _ in attrs}) != len(attrs):
             raise ValueError("duplicate HTML attributes")
         attrs, row = dict(attrs), None
-        style = {k: v for k, v, _ in sorted(visibility_styles(attrs.get("style") or ""), key=lambda d: d[2])}
-        self.inline_visibility |= bool(style) or "hidden" in attrs
-        blocked = bool(self.stack and self.stack[-1][3]) or "hidden" in attrs or tag in ("head", "script", "style", "template") \
-            or any(concealed(k, v) for k, v in style.items() if k != "visibility")
-        visibility = style.get("visibility", "inherit")
-        if visibility in ("inherit", "unset"):
-            visibility = self.stack[-1][4] if self.stack else "visible"
-        elif visibility == "initial":
-            visibility = "visible"
+        self.fonts |= bool(re.search(r"(?:^|;)\s*font(?:-size)?\s*:", css_text(attrs.get("style") or ""), re.I))
+        blocked = bool(self.stack and self.stack[-1][3]) or "hidden" in attrs or tag in ("head", "script", "style", "template")
         section = attrs.get("id") if tag == "section" else None
         if tag == "section":
             self.sections.append(section)
@@ -439,10 +411,10 @@ class _Figures(HTMLParser):
         if "data-figure" in attrs:
             row = (attrs["data-figure"], attrs.get("data-value", ""), [])
             self.rows.append(row)
-            ancestors = [sid for _, _, sid, _, _ in self.stack if sid is not None]
+            ancestors = [sid for _, _, sid, _ in self.stack if sid is not None]
             self.locations.append((row[0], ancestors + ([section] if section is not None else [])))
         if tag not in self.VOID:
-            self.stack.append((tag, row, section, blocked, visibility))
+            self.stack.append((tag, row, section, blocked))
 
     def handle_startendtag(self, tag, attrs):
         if tag not in self.VOID:
@@ -458,25 +430,191 @@ class _Figures(HTMLParser):
     def handle_data(self, data):
         if self.stack and self.stack[-1][0] == "style":
             self.styles.append(data)
-        if self.stack and (self.stack[-1][3] or self.stack[-1][4] != "visible"):
+        if self.stack and self.stack[-1][3]:
             return
-        for _, row, section, _, _ in self.stack:
+        for _, row, section, _ in self.stack:
             if row is not None:
                 row[2].append(data)
             if section is not None:
                 self.text[section].append(data)
 
 
+def rendered_page(page):
+    from playwright.sync_api import sync_playwright
+    tmp = checklib.tempdir("h2-render-")
+    try:
+        with sync_playwright() as pw:
+            context = pw.chromium.launch_persistent_context(
+                str(tmp / "profile"), headless=True, offline=True, java_script_enabled=False, service_workers="block",
+                accept_downloads=False, downloads_path=str(tmp), traces_dir=str(tmp),
+                env={"HOME": str(tmp), "TMPDIR": str(tmp), "XDG_CACHE_HOME": str(tmp), "XDG_CONFIG_HOME": str(tmp)},
+                args=["--single-process", "--no-zygote", "--in-process-gpu", "--host-resolver-rules=MAP * ~NOTFOUND"])
+            try:
+                context.route("**/*", lambda route: route.abort())
+                tab = context.pages[0]
+                tab.set_content(page, wait_until="load", timeout=30000)
+                tab.evaluate("async () => { await document.fonts.ready; }")
+                unresolved = tab.evaluate(r"""() => [...document.querySelectorAll('[style]')].some(el =>
+                    ['font', 'font-size'].some(key => [...el.style.getPropertyValue(key).matchAll(/var\(\s*(--[\w-]+)\s*\)/g)]
+                        .some(m => !getComputedStyle(el).getPropertyValue(m[1]).trim())))""")
+                if unresolved:
+                    raise ValueError("unresolved font variable cannot prove visible text")
+                client = context.new_cdp_session(tab)
+                options = {"computedStyles": [
+                    "visibility", "opacity", "font-size", "color", "-webkit-text-fill-color", "content-visibility",
+                    "direction", "writing-mode", "clip-path", "transform"],
+                    "includeDOMRects": True}
+                snapshot = client.send("DOMSnapshot.captureSnapshot", options)
+                tab.eval_on_selector_all("#checks details", "nodes => nodes.forEach(n => n.open = true)")
+                expanded = client.send("DOMSnapshot.captureSnapshot", options)
+            finally:
+                context.close()
+    finally:
+        checklib.rmtree(tmp)
+    original = snapshot_content(snapshot)
+    return (*original[:-1], snapshot_content(expanded)[-1])
+
+
+def inset_bounds(value, box):
+    match = re.fullmatch(r"inset\(([^()]*)\)", value)
+    tokens = match[1].split() if match else []
+    if not 1 <= len(tokens) <= 4 or any(not re.fullmatch(r"[+-]?(?:\d*\.)?\d+(?:px|%)", t) for t in tokens):
+        raise ValueError("unsupported clip-path cannot prove rendered text visibility")
+    top, right, bottom, left = (tokens * 4 if len(tokens) == 1 else tokens * 2 if len(tokens) == 2 else
+                                tokens + [tokens[1]] if len(tokens) == 3 else tokens)
+    x, y, width, height = box
+    top, right, bottom, left = [float(t[:-1]) * size / 100 if t.endswith("%") else float(t[:-2])
+                               for t, size in zip((top, right, bottom, left), (height, width, height, width))]
+    return x + left, y + top, max(0, width - left - right), max(0, height - top - bottom)
+
+
+def snapshot_content(snapshot):
+    if len(snapshot["documents"]) != 1:
+        raise ValueError("embedded dashboard documents cannot substantiate figures")
+    strings, doc = snapshot["strings"], snapshot["documents"][0]
+    nodes, layout = doc["nodes"], doc["layout"]
+    children, attrs, styles, text, boxes, layout_boxes = {}, {}, {}, {}, {}, {}
+    text_boxes, reading_boxes = {}, {}
+    tb = doc["textBoxes"]
+    for index, start, length, bounds in zip(tb["layoutIndex"], tb["start"], tb["length"], tb["bounds"]):
+        if strings[layout["text"][index]][start:start + length].strip():
+            text_boxes.setdefault(index, []).append((start, bounds))
+    for i, parent in enumerate(nodes["parentIndex"]):
+        children.setdefault(parent, []).append(i)
+        a = nodes["attributes"][i]
+        attrs[i] = {strings[a[j]]: strings[a[j + 1]] for j in range(0, len(a), 2)}
+    for i, node in enumerate(layout["nodeIndex"]):
+        styles[node] = [strings[s] for s in layout["styles"][i]]
+        layout_boxes[node] = layout["bounds"][i]
+    for i, node in enumerate(layout["nodeIndex"]):
+        if layout["text"][i] < 0:
+            continue
+        s = styles[node]
+        _, _, width, height = layout["bounds"][i]
+        size = _num(s[2].removesuffix("px")) if s else None
+        if not s or s[0] != "visible" or size is None or size <= 0 or width <= 0 or height <= 0 \
+                or any(re.search(r"^rgba\(.*?,\s*0(?:\.0*)?\)$|/\s*0(?:\.0*)?\)$", color) for color in s[3:5]):
+            continue
+        ancestor, hidden, ancestors = node, False, []
+        while ancestor >= 0:
+            a = styles.get(ancestor)
+            hidden |= bool(a and (float(a[1]) == 0 or a[5] == "hidden"))
+            if a:
+                ancestors.append(ancestor)
+            ancestor = nodes["parentIndex"][ancestor]
+        clipped = [n for n in ancestors if nodes["nodeType"][n] == 1 and styles[n][8] != "none"]
+        if clipped and not hidden:
+            if any(styles[n][9] != "none" for n in ancestors):
+                raise ValueError("transformed clip-path cannot prove rendered text visibility")
+            x, y, width, height = layout["bounds"][i]
+            for n in clipped:
+                cx, cy, cw, ch = inset_bounds(styles[n][8], layout_boxes[n])
+                if cw == 0 or ch == 0 or x + width <= cx or y + height <= cy or x >= cx + cw or y >= cy + ch:
+                    hidden = True
+                    break
+                if x < cx or y < cy or x + width > cx + cw or y + height > cy + ch:
+                    raise ValueError("partially clipped text cannot substantiate a complete figure or query")
+        if not hidden:
+            text.setdefault(node, []).append(strings[layout["text"][i]])
+            boxes.setdefault(node, []).append(layout["bounds"][i])
+            reading_boxes.setdefault(node, []).extend(b for _, b in sorted(text_boxes.get(i, [])))
+    pseudo = nodes.get("pseudoType", {"index": [], "value": []})
+    pseudo = {i: strings[v] for i, v in zip(pseudo["index"], pseudo["value"])}
+    rows, sections, locations, section_text = [], [], [], {}
+    contents, positions, checks, reading = {}, {}, [], {}
+
+    def walk(node, figures=(), parents=()):
+        a = attrs[node]
+        tag = strings[nodes["nodeName"][node]]
+        if tag == "SECTION":
+            sections.append(a.get("id"))
+            if a.get("id") is not None:
+                parents += (a["id"],)
+        if "data-figure" in a:
+            row = (a["data-figure"], a.get("data-value", ""), [])
+            rows.append(row)
+            locations.append((row[0], list(parents)))
+            figures += (row,)
+        content = "".join(text.get(node, []))
+        if figures and content.strip() and styles[node][6:8] != ["ltr", "horizontal-tb"]:
+            raise ValueError("figure text has unsupported rendered reading direction")
+        for row in figures:
+            row[2].append(content)
+        for section in parents:
+            section_text.setdefault(section, []).append(content)
+        # Snapshot pseudo nodes precede DOM text nodes even for ::after.
+        fragments, rects, flow = [content], list(boxes.get(node, [])), list(reading_boxes.get(node, []))
+        for child in sorted(children.get(node, []), key=lambda n: {"before": -1, "marker": -1, "after": 1}.get(pseudo.get(n), 0)):
+            walk(child, figures, parents)
+            fragments.append(contents[child])
+            rects.extend(boxes[child])
+            flow.extend(reading[child])
+        contents[node], boxes[node], reading[node] = "".join(fragments), rects, flow
+        if "data-figure" in a:
+            for first, second in zip(flow, flow[1:]):
+                same_line = min(first[1] + first[3], second[1] + second[3]) - max(first[1], second[1]) > min(first[3], second[3]) / 2
+                if (same_line and second[0] <= first[0]) or (not same_line and second[1] < first[1] + first[3]):
+                    raise ValueError("figure text is reordered or overlaps in rendered reading order")
+        if tag == "SECTION" and node in layout_boxes:
+            b = layout_boxes[node]
+            positions[("section", a.get("id"))] = (b[1], b[1] + b[3])
+        if rects and "data-figure" in a:
+            positions[("figure", a["data-figure"])] = (
+                min(b[1] for b in rects), max(b[1] + b[3] for b in rects))
+        if tag == "TR" and parents == ("checks",):
+            cells = [n for n in children.get(node, []) if strings[nodes["nodeName"][n]] == "TD"]
+            if cells:
+                if len(cells) != 4:
+                    raise ValueError("checks row must have four rendered cells")
+                pres = []
+                def queries(n):
+                    if strings[nodes["nodeName"][n]] == "PRE":
+                        pres.append(contents[n].strip())
+                    for child in children.get(n, []):
+                        queries(child)
+                queries(cells[3])
+                if pres and contents[cells[3]].strip() != "".join(pres).strip():
+                    raise ValueError("checks row has conflicting text outside its SQL blocks")
+                checks.append(tuple(contents[n].strip() for n in cells[:3]) + (pres,))
+
+    walk(0)
+    return rows, sections, locations, section_text, positions, checks
+
+
+@lru_cache(maxsize=8)
 def parse_figures(page):
     parser = _Figures()
     parser.feed(page)
     parser.close()
-    if any(row is not None or section is not None for _, row, section, _, _ in parser.stack):
+    if any(row is not None or section is not None for _, row, section, _ in parser.stack):
         raise ValueError("unclosed figure or section element")
-    # Refuse concealment or stylesheet overrides that need a selector cascade to resolve.
-    styles = visibility_styles("\n".join(parser.styles))
-    if any(concealed(k, v) for k, v, _ in styles) or styles and parser.inline_visibility:
-        raise ValueError("stylesheet visibility cannot be proved by the static parser")
+    rows, sections, locations, section_text, positions, checks = rendered_page(page)
+    if sections != parser.sections or locations != parser.locations:
+        raise ValueError("browser and source disagree on figure locations or section order")
+    if (parser.fonts or any("{" in css_text(s) for s in parser.styles)) and any(not visible_matches(v, "".join(t)) for _, v, t in rows):
+        raise ValueError("styled figure text does not match its value")
+    parser.rows, parser.text = rows, section_text
+    parser.positions, parser.checks = positions, checks
     return parser
 
 
@@ -493,12 +631,18 @@ def dashboard_structure(page):
     outside = [fid for fid, sections in rehearsal if sections != ["rehearsal"]]
     biz = "".join(parsed.text.get("business", []))
     production = [fid for fid, sections in parsed.locations if fid.startswith("prod_") and sections != ["production"]]
+    prod_ids = [fid for fid in ids if fid.startswith("prod_")]
+    prod_positions = [parsed.positions.get(("figure", fid)) for fid in prod_ids]
+    biz_positions = [parsed.positions.get(("figure", fid)) for fid in BUSINESS]
+    leading = not prod_ids or all(biz_positions + prod_positions) and max(p[1] for p in biz_positions) <= min(p[0] for p in prod_positions)
+    section_positions = [parsed.positions.get(("section", sid)) for sid in SECS]
+    ordered = parsed.sections == SECS and all(section_positions) and all(a[0] <= b[0] for a, b in zip(section_positions, section_positions[1:]))
     return [
         ("dashboard.html has its five sections in this order: business measures, content learning, rehearsal view, production counts, checks",
-         parsed.sections == SECS, str(parsed.sections)),
+         bool(ordered), str(parsed.sections)),
         ("the business section carries paid pilots, accepted work, cash, booked calls and the citation count, and comes before every asset count",
-         parsed.sections == SECS and all(w in biz for w in ("Paid pilots", "Accepted work", "Cash collected", "Booked calls"))
-         and not production and bool(re.search(r"citation|cited", biz + "".join(parsed.text.get("content", [])), re.I)),
+         bool(ordered) and all(w in biz.casefold() for w in ("paid pilots", "accepted work", "cash collected", "booked calls"))
+         and leading and not production and bool(re.search(r"citation|cited", biz + "".join(parsed.text.get("content", [])), re.I)),
          f"production figures outside their trailing section {production[:3]}"),
         ("every occurrence of every rehearsal figure sits inside the rehearsal view, which is labelled internal rehearsal; no figure id appears twice",
          len(rehearsal) >= 10 and not outside and not duplicates and "internal_rehearsal" in "".join(parsed.text.get("rehearsal", [])),
@@ -625,15 +769,29 @@ def calibration_matches(cal, md, want):
 def delegated_h2(store, out, page, calibration_ok):
     from learn.verify import run_h2
     rec = run_h2(store, out, spot=False)
+    doc = json.loads((out / "dashboard.json").read_text(encoding="utf-8"))
+    figures = doc["figures"]
+    jids = [f["id"] for f in figures]
+    reh_ids = {f["id"] for f in figures if f["store"] == "rehearsal"}
+    leading, rehearsal, membership = False, False, False
     try:
+        parsed = parse_figures(page)
         structure = dashboard_structure(page)
         visible = all(visible_matches(dv, text) for _, dv, text in figure_text(page))
-        leading = all(p[1] for p in structure[:2])
+        ids = [fid for fid, _ in parsed.locations]
+        first = [fid for fid, sections in parsed.locations if sections == ["business"] and fid in BUSINESS]
+        leading = all(p[1] for p in structure[:2]) and doc.get("business_first") == list(BUSINESS) and first[:5] == list(BUSINESS)
+        reh = "".join(parsed.text.get("rehearsal", []))
+        rehearsal = structure[2][1] and "INTERNAL REHEARSAL" in reh \
+            and all(sections == ["rehearsal"] for fid, sections in parsed.locations if fid in reh_ids)
+        membership = set(ids) == set(jids) and len(ids) == len(set(ids))
     except ValueError:
-        visible, leading = False, False
+        visible = False
     rec["checks"].append({"name": "complete visible figures match their values", "ok": visible})
     replacements = {"page loads nothing from the network": not network_refs(page),
-                    "leads with BRIEF section 8 measures": leading and all(c["ok"] for c in rec["checks"] if c["name"] == "leads with BRIEF section 8 measures"),
+                    "leads with BRIEF section 8 measures": leading,
+                    "rehearsal data is a separate labelled view": rehearsal,
+                    "figure list matches the page": membership,
                     'calibration follows the eligible post count ("not tuned" below 30)': calibration_ok}
     seen = set()
     for c in rec.get("checks", []):
@@ -671,15 +829,21 @@ def views7d(rows, pid, metric="views"):
                and r.get("source") != "missed_window" and r.get("id") not in superseded]
     if any(json_disputed(r) for r in current):
         return None
-    values = [_num(r[metric]) for r in current if (r.get("data") or {}).get("status") == "ok" and r.get(metric) is not None]
+    values = [r[metric] for r in current if (r.get("data") or {}).get("status") == "ok" and r.get(metric) is not None]
     if not values:
         return None
+    if metric == "views":
+        try:
+            values = [Decimal(str(v).replace(",", "")) for v in values]
+        except InvalidOperation as exc:
+            raise ValueError(f"invalid 7d views for {pid}") from exc
+        if any(not v.is_finite() or v != v.to_integral_value() for v in values):
+            raise ValueError(f"noninteger 7d views for {pid}")
+        values = [int(v) for v in values]
+    else:
+        values = [_num(v) for v in values]
     if None in values or len(set(values)) != 1:
         raise ValueError(f"invalid or conflicting 7d {metric} for {pid}")
-    if metric == "views":
-        if values[0] != int(values[0]):
-            raise ValueError(f"noninteger 7d views for {pid}")
-        return int(values[0])
     return values[0]
 
 

@@ -1,6 +1,7 @@
 """B3: prove human-only approval identity, carrier state and Day 1 approval provenance. HUMAN stays waiting."""
 import importlib.util
 import re
+from datetime import datetime
 from decimal import Decimal, InvalidOperation
 
 from verify import checklib
@@ -11,7 +12,9 @@ B3_REQUIRED = ("test_message_with_bot_id_is_refused_even_from_a_listed_user", "t
                "test_message_with_bot_profile_is_refused", "test_message_with_app_id_is_refused", "test_the_bots_own_user_id_is_refused",
                "test_unknown_user_is_refused", "test_edited_reply_is_refused", "test_typed_name_is_not_an_approval",
                "test_journal_file_screenshot_and_email_are_not_carriers", "test_alex_and_meagan_cannot_approve_a_send",
-               "test_only_devin_may_approve_spend", "test_a_forged_row_is_named_by_the_cross_check")
+               "test_only_devin_may_approve_spend", "test_a_forged_row_is_named_by_the_cross_check",
+               "test_plane_comment_carrier_is_closed", "test_enabled_plane_distinguishes_human_and_bot",
+               "test_claimed_open_carriers_record_and_authorize_a_human")
 
 
 def _gate_case(ctx):
@@ -66,21 +69,28 @@ def _planted_refusals(ctx):
         t.doCleanups()
         return (name, False, f"probe raised {type(exc).__name__}: {exc}")
     t.doCleanups()
+    t = None
     try:                                              # a row written straight into approvals.jsonl, not through the gate
         g, t = _gate_case(ctx)
         bundle = t.env()
-        t.register(bundle)
+        card = t.register(bundle)
         d = E.digest(bundle)
-        t.store.append("approvals", {"gate": bundle["gate"], "digest": d, "approver": "devin", "carrier": "slack_thread",
+        planted = t.store.append("approvals", {"gate": bundle["gate"], "digest": d, "approver": "devin", "carrier": "slack_thread",
                                      "approved_at": g.iso(t.t0 - g.timedelta(minutes=5)), "destination": bundle["destination"],
                                      "target_ref": bundle["target_ref"], "decision": "approve", "status": "active",
+                                     "source_url": f"slack://{g.CHANNEL}/{card}", "rights_note": "forged approval test fixture",
                                      "expires_at": g.iso(t.t0 + g.timedelta(hours=24)), "data": {}}, rehearsal=True)
+        if planted.written is not True or planted.row not in ledger.approval_rows(t.store, True):
+            raise ValueError("the forged approval was not written to the temporary ledger")
         forged = t.authorize(bundle)
-        forged_ok, forged_why = not forged.allowed, "; ".join(forged.reasons)[:80]
-    except Exception as exc:                          # noqa: BLE001  a store that rejects the forged row also refuses it
-        forged_ok, forged_why = True, f"the store refused the forged row: {type(exc).__name__}"
+        rejection = f"approval {planted.row['id']} has no approval.recorded audit row"
+        forged_ok = forged.allowed is False and any(rejection in why for why in forged.reasons)
+        forged_why = "; ".join(forged.reasons)[:160]
+    except Exception as exc:                          # noqa: BLE001
+        forged_ok, forged_why = False, f"forged-ledger probe raised {type(exc).__name__}: {exc}"
     finally:
-        t.doCleanups()
+        if t is not None:
+            t.doCleanups()
     ok = refused_all and not before and good.get("status") == "recorded" and after and forged_ok
     return (name, ok, f"{res}; approve rows from them {len(from_planted)}; human reply {good.get('status')}, authorizes {after}; "
                       f"forged ledger row allowed {not forged_ok} ({forged_why})")
@@ -106,6 +116,14 @@ def _carrier_status(v):
     if isinstance(v, dict):
         v = v.get("status") or v.get("carrier") or v.get("state")
     return str(v).strip().lower() if v is not None else ""
+
+
+def _carrier_records(raw):
+    if isinstance(raw, dict):
+        return {str(k): _carrier_status(v) for k, v in raw.items()}
+    if isinstance(raw, list):
+        return {str(x.get("name") or x.get("carrier")): _carrier_status(x) for x in raw if isinstance(x, dict)}
+    return {}
 
 
 def _probe_reply(msgs, probe):
@@ -153,8 +171,12 @@ def _card_problem(store, row, evidence, people):
         author = identity.person_by_slack(people, evidence.get("user"))
         if (chans and card["channel"] not in chans) or not author or author["id"] != row["approver"]:
             return "approval channel or evidence author is not allowlisted for this approval"
-    elif row["carrier"] == "mausbot_card" and evidence.get("person_key") != row["approver"]:
-        return "the card answerer differs from the recorded approver"
+    elif row["carrier"] == "mausbot_card":
+        device = next((d for d in people["carriers"]["mausbot_card"].get("devices", [])
+                       if d["session_id"] == evidence.get("session_id") and d["person_key"] == evidence.get("person_key")), None)
+        if (not device or device["person"] != row["approver"]
+                or device["person"] not in {p["id"] for p in people["people"]}):
+            return "the card answerer differs from the recorded approver or is not enrolled and allowlisted"
     return ""
 
 
@@ -162,11 +184,86 @@ def _carrier_tests(ctx, open_rec):
     base = "08-audit/gate-tests/b3"
     paths = [base] if "slack_thread" in open_rec else [
         f"{base}/test_b3_identity.py",
+        f"{base}/test_b3_plane_open.py",
+        f"{base}/test_b3_open_carrier_controls.py",
         *(f"{base}/test_b3_carrier_result.py::CarrierResult::{name}" for name in (
             "test_the_file_answers_the_two_questions", "test_the_human_part_is_a_clear_placeholder_or_received",
             "test_the_file_holds_no_secret"))]
-    return checklib.pytest_part(ctx, "B3 identity refusals and carrier record (Slack success assertions only when open)",
-                                *paths, min_tests=10, require=B3_REQUIRED)
+    tmp = checklib.tempdir("b3-carriers-")
+    try:
+        # Adapt only the in-memory carrier shape; every original assertion and file read still runs.
+        (tmp / "conftest.py").write_text(
+            "import importlib.util\n"
+            f"spec = importlib.util.spec_from_file_location('b3_carrier_adapter', {__file__!r})\n"
+            "b3 = importlib.util.module_from_spec(spec)\nspec.loader.exec_module(b3)\n"
+            "def pytest_collection_modifyitems(items):\n"
+            "    cases = {item.cls for item in items if item.path.name == 'test_b3_carrier_result.py'\n"
+            "             and item.cls is not None and item.cls.__name__ == 'CarrierResult'}\n"
+            "    for cls in cases:\n"
+            "        setup = cls.setUp\n"
+            "        def set_up(self, setup=setup):\n"
+            "            setup(self)\n"
+            "            self.res['carriers'] = b3._carrier_records(self.res['carriers'])\n"
+            "        cls.setUp = set_up\n",
+            encoding="utf-8")
+        return checklib.pytest_part(ctx, "B3 identity refusals, carrier record and human approval through every claimed-open carrier",
+                                    *paths, str(tmp), min_tests=10, require=B3_REQUIRED)
+    finally:
+        checklib.rmtree(tmp)
+
+
+def _plane_comment(probe):
+    import json
+    import subprocess
+    import sys
+    from gate import carrier_probe, carriers
+    fields = ("workspace_slug", "project_id", "issue_id", "bot_comment_id")
+    if not all(isinstance(probe.get(k), str) and re.fullmatch(r"[A-Za-z0-9_-]+", probe[k]) for k in fields):
+        raise ValueError("Plane probe needs workspace, project, issue and bot comment IDs")
+    workspace, project, issue, comment = (probe[k] for k in fields)
+    url = f"{carrier_probe.PLANE_URL}/api/v1/workspaces/{workspace}/projects/{project}/issues/{issue}/comments/{comment}/"
+    code = """
+import json, os, sys, urllib.request
+try:
+    req = urllib.request.Request(sys.argv[1], method="GET", headers={"X-API-Key": os.environ["PLANE_API_KEY"]})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        d = json.loads(r.read())
+    print(json.dumps({"ok": True, "comment": {k: d.get(k) for k in
+          ("id", "actor", "created_by", "external_source", "external_id")}}))
+except Exception as exc:
+    print(json.dumps({"ok": False, "error": type(exc).__name__}))
+"""
+    result = subprocess.run(["zsvault", "run", "--env", "PLANE_API_KEY=plane_mini_api", "--", sys.executable, "-c", code, url],
+                            capture_output=True, text=True, timeout=60, env=carriers.child_env(), stdin=subprocess.DEVNULL)
+    body = json.loads(result.stdout.strip().splitlines()[-1])
+    if result.returncode != 0 or body.get("ok") is not True or not isinstance(body.get("comment"), dict):
+        raise ValueError("Plane bot comment could not be re-read")
+    return body["comment"]
+
+
+def _open_plane_record(c, people):
+    from gate import carrier_probe, identity
+    name = "the open Plane carrier re-read now: the current credential matches a distinct bot comment and the gate refuses it"
+    try:
+        recorded = c.get("plane_comment") or {}
+        live = carrier_probe.plane_probe(people)
+        uid = live.get("key_authenticates_as_user_id")
+        distinct = (live.get("ok") is True and _carrier_status(live) == "open" and isinstance(uid, str) and bool(uid)
+                    and identity.person_by_plane(people, uid) is None and uid in people["bots"].get("plane_user_ids", [])
+                    and recorded.get("ok") is True and _carrier_status(recorded) == "open"
+                    and recorded.get("key_authenticates_as_user_id") == uid
+                    and recorded.get("is_allowlisted_person") is None and recorded.get("agent_users_with_own_key", 0) >= 1)
+        if not distinct:
+            return name, False, "current Plane credential is not the recorded distinct bot identity"
+        probe = recorded.get("probe") or {}
+        comment = _plane_comment(probe)
+        bot = (bool(probe.get("bot_comment_id")) and comment.get("id") == probe["bot_comment_id"]
+               and (comment.get("actor") or comment.get("created_by")) == uid
+               and comment.get("created_by") in (None, uid))
+        refused = not identity.classify_plane(people, comment).ok
+        return name, bot and refused, f"authenticated bot identity matches {distinct}; bot comment matches {bot}; refused {refused}"
+    except Exception as exc:                          # a failed read proves no open-carrier claim
+        return name, False, f"Plane probe failed ({type(exc).__name__})"
 
 
 def _closed_record(c, norm, people, open_rec):
@@ -203,12 +300,19 @@ def _closed_record(c, norm, people, open_rec):
                 channel = sl.get("channel")
                 if channel not in people["carriers"]["slack_thread"].get("channel_ids", []) or not probe.get("card_ts"):
                     raise ValueError("no allowlisted Slack probe thread")
-                msgs = _reread_probe(carriers, channel, probe["card_ts"])
-                bot = _probe_reply(msgs, probe)
-                if not bot or bot.get("user") != who.get("user_id") or bot.get("bot_id") != who.get("bot_id"):
-                    raise ValueError("no distinct bot reply in the Slack probe thread")
-                # Classify independently of the disabled carrier switch.
-                slack_open = not identity.classify_slack(people, bot).ok
+                try:
+                    msgs = _reread_probe(carriers, channel, probe["card_ts"])
+                except carriers.CarrierError as exc:
+                    if not re.fullmatch(r"slack refused: (?:not_in_channel|channel_not_found|missing_scope|no_permission)"
+                                        r"(?: [A-Za-z0-9_:,-]+)?", str(exc)):
+                        raise
+                    slack_open = False
+                else:
+                    bot = _probe_reply(msgs, probe)
+                    if not bot or bot.get("user") != who.get("user_id") or bot.get("bot_id") != who.get("bot_id"):
+                        raise ValueError("no distinct bot reply in the Slack probe thread")
+                    # Classify independently of the disabled carrier switch.
+                    slack_open = not identity.classify_slack(people, bot).ok
             live.append(("Slack closed", known and matches and not slack_open and
                          not flags["has_files_write"] and not flags["has_users_read"]))
         if "plane_comment" not in open_rec:
@@ -359,16 +463,16 @@ def run(ctx):
                   people is not None and bool(humans), perr or f"humans with an ID: {humans}"))
     parts.append(_planted_refusals(ctx))
     c = ctx.json("08-audit/gate-tests/carrier.json", {}) or {}
-    raw = c.get("carriers")
-    if isinstance(raw, dict):
-        norm = {str(k): _carrier_status(v) for k, v in raw.items()}
-    elif isinstance(raw, list):
-        norm = {str(x.get("name") or x.get("carrier")): _carrier_status(x) for x in raw if isinstance(x, dict)}
-    else:
-        norm = {}
+    norm = _carrier_records(c.get("carriers"))
     probed = str(c.get("probed_at") or "")
+    try:
+        at = datetime.fromisoformat(probed.replace("Z", "+00:00"))
+        probed_ok = at.utcoffset() is not None and bool(re.fullmatch(
+            r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:[.,]\d+)?)?(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)", probed))
+    except ValueError:
+        probed_ok = False
     parts.append(("the carrier test result is recorded (08-audit/gate-tests/carrier.json)",
-                  bool(norm) and bool(re.match(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}", probed)), f"carriers {norm}, probed {probed or 'never'}"))
+                  bool(norm) and probed_ok, f"carriers {norm}, probed {probed or 'never'}"))
     open_rec = {k for k, v in norm.items() if v == "open"}
     parts.append(_carrier_tests(ctx, open_rec))
     enabled = {k for k in identity.CARRIERS if people is not None and identity.carrier_status(people, k)[0]}
@@ -393,6 +497,8 @@ def run(ctx):
             parts.append(_closed_fallback(ctx, people, closed))
     if {"slack_thread", "plane_comment"} - open_rec:
         parts.append(_closed_record(c, norm, people, open_rec))
+    if "plane_comment" in open_rec:
+        parts.append(_open_plane_record(c, people))
     if "slack_thread" in open_rec:
         sl = c.get("slack") or {}
         probe = sl.get("probe") or {}

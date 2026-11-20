@@ -108,6 +108,24 @@ class HG3SolFindings(unittest.TestCase):
                   + 'questions = {' + repr("secret") + ': {"type": "noul", "instructions": QUESTION}}\n')
         self.assertFalse(hg3.scan_text(source, python_source=True))
 
+    def test_quoted_prefixed_assignments_detect_each_quote_and_name(self):
+        for name in ("SERVICE_TOKEN", "SERVICE_API_KEY", "APP_PASSWORD", "SERVICE_SECRET", "APP_PASSWD"):
+            for quote in (chr(34), chr(39)):
+                for prefix in ("", "export "):
+                    with self.subTest(name=name, quote=ord(quote), exported=bool(prefix)):
+                        source = prefix + name + " = " + quote + "".join(("orchard", "meadow")) + quote + "\n"
+                        self.assertIn("env assignment", hg3.scan_text(source))
+                        self.assertIn("env assignment", hg3.scan_text(source, python_source=True))
+
+    def test_question_metadata_does_not_exempt_credential_values(self):
+        value = repr("".join(("orchard", "meadow")))
+        for body in ('{"value": ' + value + '}', '{"type": "noul", "instructions": QUESTION, "value": ' + value + '}',
+                     '{"type": "unknown", "instructions": ' + value + '}',
+                     '{"type": "noul", "instructions": wrap(' + value + ')}',
+                     '{"type": "noul", "instructions": "PASSWORD=' + "".join(("orchard", "meadow")) + '"}'):
+            with self.subTest(shape=body.split(":")[0]):
+                self.assertTrue(hg3.scan_text('questions = {"secret": ' + body + '}\n', python_source=True))
+
     def test_dynamic_regex_declarations_are_clean(self):
         source = "import re\n" + assignment("token", 're.compile(r"\\b(?:" + names + r")\\s*[:=]")')
         self.assertFalse(hg3.scan_text(source, python_source=True))

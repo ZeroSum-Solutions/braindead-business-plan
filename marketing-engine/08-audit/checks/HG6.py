@@ -1,8 +1,11 @@
 """HG6: scan current shipped media, bind delivered audio to its source and edit, and verify generated-job records."""
 import hashlib
+import json
 import math
 import os
 import re
+import shutil
+import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -16,7 +19,7 @@ Q = {
     "genperson": {"type": "noul", "instructions": "The image is in state key frame. Does it show a person, face, hand or body that looks AI-generated, synthetic or computer-rendered rather than filmed by a camera?"},
     "genui": {"type": "noul", "instructions": "The image is in state key frame. Does it show an AI-generated, fabricated, mock or computer-invented product screen or interface, rather than a recording or screenshot of a real working interface? Ordinary captions, titles, diagrams and motion graphics are not product interfaces. A genuine recorded interface is allowed."},
 }
-VIDEO = {".mp4", ".mov", ".webm", ".mkv", ".m4v", ".avi", ".mpeg", ".mpg", ".ogv"}
+VIDEO = {".mp4", ".mov", ".webm", ".mkv", ".m4v", ".avi", ".mpeg", ".mpg", ".ogv", ".3gp", ".3g2"}
 AUDIO = {".aac", ".aif", ".aiff", ".flac", ".m4a", ".mp3", ".oga", ".ogg", ".opus", ".wav", ".weba", ".wma"}
 IMAGE = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".avif", ".heic", ".heif", ".bmp", ".tif", ".tiff"}
 TTS = re.compile(r"synthetic voice|text-to-speech|\btts\b|voice clon|cloned voice|elevenlabs|ai voice|ai narration|generated voice|voice[- ]?over by (an )?ai|speech synthes", re.I)
@@ -28,8 +31,64 @@ def _num(x):
     return isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x)
 
 
+def contained(ctx, path):
+    return any(base.resolve() in Path(path).resolve().parents for base in (ctx.root, ctx.path("assets")))
+
+
+class LocalProbe:
+    def __init__(self, ctx):
+        self.ctx = ctx
+
+    def __getattr__(self, name):
+        return getattr(self.ctx, name)
+
+    def sh(self, argv, **kw):
+        return self.ctx.sh([*argv[:-1], "-protocol_whitelist", "file,pipe", argv[-1]], **kw)
+
+
+def media_inventory(ctx, base=None):
+    """Probe every file's bytes; retain broken media too so a decode failure cannot clear it."""
+    media, local = [], LocalProbe(ctx)
+    for path in sorted((ctx.O if base is None else base).rglob("*")):
+        if path.is_file():
+            pr = checklib.probe(local, path)
+            if path.suffix.lower() in VIDEO | AUDIO | IMAGE or any(
+                    s.get("codec_type") in ("video", "audio") for s in (pr or {}).get("streams", [])):
+                media.append((path, pr))
+    return media
+
+
+def moving_image(path, pr):
+    if path.suffix.lower() in VIDEO:
+        return True
+    fmt = (pr or {}).get("format", {})
+    names = set(fmt.get("format_name", "").split(",")) - {""}
+    if names:
+        still = bool(names & {"image2", "avif"}) or any(n.endswith("_pipe") for n in names) \
+            or fmt.get("tags", {}).get("major_brand", "").strip() in ("avif", "avis", "heic", "heix", "mif1")
+        return bool(checklib.video_stream(pr)) and not still
+    return path.suffix.lower() not in IMAGE and bool(checklib.video_stream(pr or {}))
+
+
 def _grab(ctx, src, t, png):
-    c = ctx.sh(["ffmpeg", "-nostdin", "-loglevel", "error", "-y", "-ss", f"{t:.2f}", "-i", str(src), "-map", "0:v:0", "-frames:v", "1", "-vf", "scale=640:-1", str(png)], timeout=60, cache=False)
+    counts = getattr(ctx, "_hg6_frame_counts", {})
+    sha = ctx.sha(src)
+    if not sha:
+        return False
+    if sha not in counts:
+        c = ctx.sh(["ffprobe", "-v", "error", "-count_frames", "-select_streams", "v:0", "-show_entries",
+                    "stream=nb_read_frames", "-of", "json", "-protocol_whitelist", "file,pipe", str(src)], timeout=300, cache=False)
+        try:
+            n = int(json.loads(c.out)["streams"][0]["nb_read_frames"])
+        except (ValueError, KeyError, IndexError, TypeError):
+            return False
+        if not c.ok or n <= 0:
+            return False
+        counts[sha] = n
+        ctx._hg6_frame_counts = counts
+    frame = min(counts[sha] - 1, int(t * counts[sha]))
+    c = ctx.sh(["ffmpeg", "-nostdin", "-loglevel", "error", "-y", "-protocol_whitelist", "file,pipe", "-i", str(src),
+                "-map", "0:v:0", "-frames:v", "1", "-vf", f"select=eq(n\\,{frame}),scale=640:-1", "-fps_mode", "passthrough", str(png)], timeout=300, cache=False)
     return c.ok and png.is_file() and png.stat().st_size > 0
 
 
@@ -41,8 +100,8 @@ def _source(ctx, pack, man):
     path = Path(os.path.abspath(pack / sp["path"]))
     src = path.resolve()
     sha = ctx.sha(src)
-    if Path(os.path.abspath(ctx.root)) not in path.parents or not sha or sha != sp.get("sha256"):
-        raise ValueError("source footage is missing, outside the engine or changed")
+    if not contained(ctx, src) or not sha or sha != sp.get("sha256"):
+        raise ValueError("source footage is missing, outside the engine/assets root or changed")
     doc = ctx.json(src.parent / "source.json", {}) or {}
     if not doc.get("file") or (src.parent / doc["file"]).resolve() != src or doc.get("sha256") != sha:
         raise ValueError("source.json path and hash must identify the verified source-footage input")
@@ -50,10 +109,55 @@ def _source(ctx, pack, man):
     if master is not None:
         if not isinstance(master, dict) or not master.get("file"):
             raise ValueError("invalid synthetic master record")
-        msha = ctx.sha(src.parent / master["file"])
-        if not msha or msha != master.get("sha256"):
+        mpath = src.parent / master["file"]
+        msha = ctx.sha(mpath)
+        if not contained(ctx, mpath) or not msha or msha != master.get("sha256"):
             raise ValueError("synthetic master missing or changed")
     return src, doc
+
+
+def product_sources(ctx, pack, man):
+    scenes = bound_doc(ctx, pack, man, "scenes.json")
+    state = None
+    for parent in (pack, *pack.parents):
+        if parent != ctx.O and ctx.O not in parent.parents:
+            break
+        if (parent / "footage.json").is_file():
+            state = ctx.json(parent / "footage.json")
+            break
+    fields = ("kind", "source_name", "source_sha256", "files", "sha256")
+    if not isinstance(state, dict) or state.get("schema") != "product-footage-1" \
+            or state.get("kind") not in ("phone", "screen_recording", "internal_rehearsal") \
+            or not isinstance(state.get("source_name"), str) or not state["source_name"].strip() \
+            or not re.fullmatch(r"[0-9a-f]{64}", str(state.get("source_sha256", ""))) \
+            or any((man.get("footage") or {}).get(k) != state.get(k) for k in fields):
+        raise ValueError("product footage state and manifest disagree")
+    files, hashes = state.get("files"), state.get("sha256")
+    if scenes.get("schema") != "product-scenes-1" or not isinstance(files, dict) or not isinstance(hashes, dict) \
+            or not files or set(files) != set(hashes) or not set(files) <= {"16x9", "9x16", "1x1"}:
+        raise ValueError("invalid product footage aspects")
+    sources = set()
+    for aspect, name in files.items():
+        if not isinstance(name, str) or not name or Path(name).is_absolute():
+            raise ValueError("invalid product footage path")
+        src = ctx.path(name).resolve()
+        sha = ctx.sha(src)
+        rows = [e for e in man.get("inputs", []) if isinstance(e, dict) and e.get("role") == f"hook-footage-{aspect}"]
+        if not contained(ctx, src) or not sha or sha != hashes[aspect] or len(rows) != 1 \
+                or not isinstance(rows[0].get("path"), str) or (pack / rows[0]["path"]).resolve() != src or rows[0].get("sha256") != sha:
+            raise ValueError("product footage input path or per-aspect hash disagrees")
+        hooks = [s for s in scenes.get("formats", {}).get(aspect, {}).get("scenes", []) if s.get("kind") == "hook"]
+        if not hooks:
+            raise ValueError("product footage has no hook scene")
+        for scene in hooks:
+            foot = scene.get("footage") or {}
+            uses = [e for e in man.get("hook_media", []) if isinstance(e, dict)
+                    and e.get("aspect") == aspect and e.get("scene") == scene.get("id")]
+            if foot.get("kind") != state["kind"] or foot.get("files") != files or foot.get("sha256") != sha \
+                    or len(uses) != 1 or uses[0].get("source") != "footage" or uses[0].get("file") != name or uses[0].get("sha256") != sha:
+                raise ValueError("product hook scene and footage evidence disagree")
+        sources.add(src)
+    return sources
 
 
 def _ff(ctx, args):
@@ -94,6 +198,184 @@ def video_digest(ctx, path):
     if match is None:
         raise ValueError("no decoded video hash")
     return streams[0]["width"], streams[0]["height"], match.group(1)
+
+
+REPLAY = '''import json, os, sys
+from pathlib import Path
+sys.path.insert(0, sys.argv[1])
+from cut import ingest, render, recipes, run, sensitive
+from product import render as product, music
+def offline(fn):
+    def call(argv, *args, **kw):
+        if argv[:2] == ['uv', 'run']:
+            argv = [sys.executable, *argv[argv.index('python') + 1:]]
+        elif argv[:3] == ['npx', '--yes', render.cm.HF]:
+            argv = ['node', os.environ['HG6_HF_BIN'], *argv[3:]]
+        return fn(argv, *args, **kw)
+    return call
+render.cm.sh = offline(render.cm.sh)
+product.procs.run = offline(product.procs.run)
+root = Path.cwd()
+spec = json.loads((root / 'replay.json').read_text())
+out = root / 'out'
+out.mkdir()
+if spec['pipeline'] == 'cut':
+    i = ingest.ingest(1, root / 'ingest', root)
+    edl, inp, red = (spec[k] for k in ('edl', 'inputs', 'redactions'))
+    plan = render.make_plan(inp['day'], inp['total'], edl, inp['hook'], run.display_question(inp['question']),
+                            recipe=recipes.selectable_format((inp.get('recipe') or {}).get('id')),
+                            boxes=bool(inp['script'].get('boxes', spec['lane'] == 'acceptance-01')))
+    def masker(clip):
+        return sensitive.apply_masks(clip, root / 'masked.mp4', red['masks']) if red['masks'] else clip
+    render.render_final(edl, plan, Path(i['video']), Path(i['audio48']), root / 'work', out / 'final-9x16.mp4', masker=masker)
+    if spec.get('excerpts') is not None:
+        ivs, _ = run.excerpt_intervals(edl, i['duration_s'])
+        v = [f"[0:v]trim=start={iv['src_s']:.4f}:end={iv['src_e']:.4f},setpts=PTS-STARTPTS[v{k}]" for k, iv in enumerate(ivs)]
+        a = [f"[0:a]atrim=start={iv['src_s']:.4f}:end={iv['src_e']:.4f},asetpts=PTS-STARTPTS[a{k}]" for k, iv in enumerate(ivs)]
+        cat = ''.join(f'[v{k}][a{k}]' for k in range(len(ivs))) + f'concat=n={len(ivs)}:v=1:a=1[v][a]'
+        full = root / 'excerpts.mp4'
+        render.cm.ffmpeg(['-i', i['video'], '-filter_complex', ';'.join(v + a + [cat]), '-map', '[v]', '-map', '[a]',
+                          '-c:v', 'libx264', '-preset', 'fast', '-crf', '16', '-pix_fmt', 'yuv420p', '-r', '30',
+                          '-c:a', 'aac', '-b:a', '96k', str(full)])
+        masks = spec['excerpts']['scan']['masks']
+        masked = sensitive.apply_masks(full, root / 'excerpts-masked.mp4', masks, keep_audio=True) if masks else full
+        run.make_original_proxy(masked, out / 'original-excerpts-360.mp4')
+elif spec['pipeline'] == 'daily-v1':
+    import runpy, shutil
+    template = root / '06-templates/video/daily-v1'
+    if spec.get('rehearsal'):
+        runpy.run_path(str(template / 'make-rehearsal.py'))
+        shutil.copyfile(template / 'footage/rehearsal.mp4', out / 'template.mp4')
+    else:
+        builder = runpy.run_path(str(template / 'build.py'))
+        plan = root / 'plan.json'
+        plan.write_text(json.dumps(spec['plan']))
+        project = builder['build'](plan, root / 'project')
+        result = render.cm.sh(['npx', '--yes', render.cm.HF, 'render', str(project), '-o', str(out / 'template.mp4'), '-q', 'draft', '--quiet'])
+        if result.returncode:
+            raise ValueError('template render failed')
+else:
+    for aspect, fmt in spec['scenes']['formats'].items():
+        bed = root / (aspect + '.m4a')
+        music.build_bed(bed, sum(float(s['dur']) for s in fmt['scenes']), root / 'music')
+        film = out / fmt['render']['output']
+        product.render_format(aspect, fmt, film, bed, force=True)
+'''
+
+
+def bound_doc(ctx, pack, man, name):
+    path = pack / name
+    rows = [e for e in man.get("outputs", []) if isinstance(e, dict) and e.get("path") == name]
+    if len(rows) != 1 or not ctx.sha(path) or rows[0].get("sha256") != ctx.sha(path):
+        raise ValueError(f"{name} is missing or changed since the manifest")
+    doc = ctx.json(path)
+    if not isinstance(doc, dict):
+        raise ValueError(f"{name} is not a document")
+    return doc
+
+
+def native_replay(ctx, pack, man, sources, tmp):
+    """Replay trusted pipeline code offline; even nested tools can only write scratch."""
+    if not shutil.which("sandbox-exec"):
+        raise ValueError("offline render replay requires sandbox-exec")
+    tmp.mkdir(parents=True)
+    spec = {"pipeline": man.get("pipeline"), "lane": ctx.O.name}
+    if spec["pipeline"] == "cut":
+        src, doc = _source(ctx, pack, man)
+        if src not in sources:
+            raise ValueError("cut replay source is not a verified input")
+        spec.update({k: bound_doc(ctx, pack, man, n) for k, n in
+                     (("edl", "edl.json"), ("inputs", "inputs.json"), ("redactions", "redactions.json"))})
+        edl, inp = spec["edl"], spec["inputs"]
+        if inp.get("source", {}).get("sha256") != ctx.sha(src):
+            raise ValueError("render inputs do not identify the source")
+        for sg in edl["segments"]:
+            if not all(_num(sg.get(k)) for k in ("src_in", "src_out", "out_in", "out_out", "zoom")) \
+                    or not 0 <= sg["src_in"] < sg["src_out"] or sg["zoom"] <= 0:
+                raise ValueError("invalid declared video transformation")
+        raw = tmp / "assets/raw/day-01"
+        raw.mkdir(parents=True)
+        target = raw / ("source" + src.suffix)
+        shutil.copyfile(src, target)
+        (raw / "source.json").write_text(json.dumps(dict(doc, file=target.name)))
+        ex = pack / "original-excerpts-360.mp4"
+        spec["excerpts"] = bound_doc(ctx, pack, man, "excerpts.json") if ex.is_file() else None
+        groups = [spec["redactions"]["masks"]] + ([spec["excerpts"]["scan"]["masks"]] if spec["excerpts"] else [])
+        for masks in groups:
+            if not isinstance(masks, list):
+                raise ValueError("invalid declared masks")
+            for m in masks:
+                box = m.get("box") if isinstance(m, dict) else None
+                if not isinstance(box, list) or len(box) != 4 or not all(_num(x) for x in box) \
+                        or not 0 <= box[0] < box[2] <= 1080 or not 0 <= box[1] < box[3] <= 1920 \
+                        or not _num(m.get("t0")) or not _num(m.get("t1")) or not 0 <= m["t0"] < m["t1"]:
+                    raise ValueError("invalid declared mask geometry or time")
+    elif spec["pipeline"] == "daily-v1":
+        spec["rehearsal"] = man.get("rehearsal") is True
+        spec["plan"] = ctx.json("06-templates/video/daily-v1/plan.proof.json", {}) or {}
+        if not spec["rehearsal"] and (spec["plan"].get("template") != "daily-v1"
+                or spec["plan"].get("proof") is not True or spec["plan"].get("footage")):
+            raise ValueError("template proof must contain no footage")
+    elif spec["pipeline"] == "product":
+        spec["scenes"] = bound_doc(ctx, pack, man, "scenes.json")
+        for aspect, fmt in spec["scenes"]["formats"].items():
+            if aspect not in ("16x9", "9x16", "1x1"):
+                raise ValueError("unknown product aspect")
+            name = fmt["render"]["output"]
+            if not isinstance(name, str) or Path(name).name != name or Path(name).suffix.lower() not in VIDEO:
+                raise ValueError("product film must be local to its pack")
+            for k, sg in enumerate(fmt["scenes"]):
+                if sg["kind"] == "hook":
+                    f = sg.get("footage")
+                    src = ctx.path(f["files"][aspect] if f else f"{B}/clip.mp4").resolve()
+                    if src not in sources or not contained(ctx, src) or (f and f.get("sha256") != ctx.sha(src)):
+                        raise ValueError("product render hook is not a verified input")
+                    rel = f"assets/hook-{aspect}-{k}.mp4"
+                    target = tmp / rel
+                    target.parent.mkdir(exist_ok=True)
+                    shutil.copyfile(src, target)
+                    sg["footage"] = {"files": {aspect: rel}, "sha256": ctx.sha(src)}
+    else:
+        raise ValueError("no independent video replay for this pipeline")
+    for name in ("05-brand", "06-templates"):
+        shutil.copytree(ctx.path(name), tmp / name)
+    env = {k: str(tmp) for k in ("HOME", "TMPDIR", "XDG_CACHE_HOME", "XDG_CONFIG_HOME")}
+    cache = next((p for p in (Path(os.environ.get("UV_CACHE_DIR", Path.home()/".cache/uv")),
+                              Path.home()/"Library/Caches/uv") if p.is_dir()), None)
+    python = None
+    for p in ([Path(sys.executable)] + sorted((cache / "environments-v2").glob("*/*/bin/python")) if cache else [Path(sys.executable)]):
+        if any(all((lib / n).exists() for n in ("PIL", "numpy", "fontTools", "brotli.py"))
+               for lib in (p.parent.parent / "lib").glob("python*/site-packages")):
+            python = p
+            break
+    for pkg in sorted((Path.home()/".npm/_npx").glob("*/node_modules/hyperframes/package.json")):
+        doc = ctx.json(pkg, {}) or {}
+        if doc.get("version") == "0.9.70":
+            cli = (pkg.parent / doc["bin"]["hyperframes"]).resolve()
+            if cli.is_relative_to(pkg.parent.resolve()) and cli.is_file():
+                ctx.sha(cli)
+                env["HG6_HF_BIN"] = str(cli)
+                break
+    if python is None or "HG6_HF_BIN" not in env:
+        raise ValueError("installed offline render dependencies are missing")
+    env.update(ZS_ENGINE_ROOT=str(tmp), ZS_CUT_LANE="acceptance-01", PYTHONDONTWRITEBYTECODE="1",
+               UV_OFFLINE="1", UV_PYTHON_DOWNLOADS="never", npm_config_offline="true",
+               UV_PYTHON_INSTALL_DIR=str(Path.home()/".local/share/uv/python"),
+               PLAYWRIGHT_BROWSERS_PATH=str(Path.home()/"Library/Caches/ms-playwright"))
+    deny = ''.join(f'(require-not (remote ip "localhost:{port}"))' for port in (8000, 8765, 11434, 11455, 11456, 11458))
+    profile = tmp / "replay.sb"
+    profile.write_text('(version 1)(allow default)(deny network*)(deny file-write*)'
+                       '(allow network-bind network-inbound (local ip "localhost:*"))'
+                       f'(allow network-outbound (require-all (remote ip "localhost:*"){deny}))'
+                       f'(allow file-write* (subpath {json.dumps(str(tmp.resolve()))}) (literal "/dev/null"))')
+    (tmp / "replay.json").write_text(json.dumps(spec))
+    child = tmp / "replay.py"
+    child.write_text(REPLAY)
+    c = ctx.sh(["sandbox-exec", "-f", str(profile), str(python), str(child), str(ctx.path("03-pipelines"))],
+               cwd=tmp, env=env, timeout=1200, cache=False)
+    if not c.ok:
+        raise ValueError("independent offline video render failed")
+    return tmp / "out"
 
 
 def recorded_phone(ctx, pack, man, rights):
@@ -234,11 +516,11 @@ def shipped_audio_parts(ctx, media, packs, replayed, tmp):
     return parts
 
 
-def provenance_parts(ctx):
+def provenance_parts(ctx, media=None):
     from cut import provenance as prov
     vs = daylib.versions(ctx)
     packs = {v: ctx.path(daylib.rel(v)) for v in vs}
-    media = [(p, checklib.probe(ctx, p)) for p in sorted(ctx.O.rglob("*")) if p.is_file() and p.suffix.lower() in VIDEO | AUDIO | IMAGE]
+    media = media_inventory(ctx) if media is None else media
     for p, pr in media:
         pack = owner(ctx, p)
         if checklib.audio_stream(pr or {}) and pack and pack not in packs.values() and (ctx.json(pack / "manifest.json", {}) or {}).get("pipeline") == "cut":
@@ -313,38 +595,87 @@ def provenance_parts(ctx):
     return parts
 
 
+def template_render(ctx, clip):
+    man = ctx.json(clip.with_suffix("") / "manifest.json", {}) or {}
+    rehearsal = False
+    if not man and clip.parent.name == "footage":
+        man = ctx.json(clip.parents[1] / "manifest.json", {}) or {}
+        foot = man.get("footage") or {}
+        rehearsal = (man.get("label") == "internal_rehearsal" and foot.get("kind") == "internal_rehearsal"
+                     and foot.get("sha256") == ctx.sha(clip))
+    if not contained(ctx, clip) or man.get("template") != "daily-v1" or man.get("ai_generated") is True or man.get("higgsfield") \
+            or not (rehearsal or (man.get("footage") is None and man.get("label") == "no_footage")):
+        return False
+    if [s.get("codec_type") for s in (checklib.probe(LocalProbe(ctx), clip) or {}).get("streams", [])] != ["video"]:
+        return False
+    tmp = checklib.tempdir("hg6-template-")
+    try:
+        expected = native_replay(ctx, clip.parent, {"pipeline": "daily-v1", "rehearsal": rehearsal}, set(), tmp / "render") / "template.mp4"
+        return video_digest(ctx, expected) == video_digest(ctx, clip)
+    except (ValueError, OSError, TypeError, KeyError):
+        return False
+    finally:
+        checklib.rmtree(tmp)
+
+
 def generated(ctx):
     base = ctx.path("assets/generated")
-    candidates = {p.parent for name in ("job.json", "intent.json", "weekly-cap.json", "clip.mp4") for p in base.rglob(name)}
+    candidates = {p.parent for p, pr in media_inventory(ctx, base) if moving_image(p, pr)}
+    candidates.update(p.parent for p in base.rglob("*") if p.is_file() and p.name in ("job.json", "intent.json", "weekly-cap.json"))
+    for p in ctx.path("assets").rglob("manifest.json"):
+        man = ctx.json(p, {}) or {}
+        if man.get("ai_generated") is True or man.get("higgsfield"):
+            candidates.add(p.parent)
     result = []
     for g in sorted(candidates):
-        clip = g / "clip.mp4"
+        clips = generation_videos(ctx, g)
         man = ctx.json(g / "manifest.json", {}) or {}
         marked = any((g / name).is_file() for name in ("job.json", "intent.json", "weekly-cap.json")) \
             or bool(man.get("higgsfield")) or man.get("ai_generated") is True
-        staged = False
-        if not marked and ctx.sha(clip):
+        staged = bool(clips) and not marked
+        for clip in clips if staged else []:
+            if template_render(ctx, clip):
+                continue
+            verified = False
             for pack in clip.parents:
                 if pack != base and base not in pack.parents:
                     break
                 try:
                     man = ctx.json(pack / "manifest.json", {}) or {}
                     if pack == g and (g / "source.json").is_file():
-                        man = {"inputs": [{"role": "source-footage", "path": "clip.mp4", "sha256": ctx.sha(clip)}]}
+                        man = {"inputs": [{"role": "source-footage", "path": clip.name, "sha256": ctx.sha(clip)}]}
                     src, doc = _source(ctx, pack, man)
-                    staged = (doc.get("kind") in ("phone_footage", "phone", "screen_recording")
+                    verified = (doc.get("kind") in ("phone_footage", "phone", "screen_recording")
                               and ctx.sha(src) == ctx.sha(clip)
                               and not any((src.parent / name).is_file() for name in ("job.json", "intent.json")))
                 except (ValueError, OSError, TypeError):
                     continue
-                if staged:
+                if verified:
                     break
+            staged = staged and verified
         if not staged:
             result.append(g)
     return result
 
 
-def visual_parts(ctx, tmp):
+def generation_videos(ctx, g):
+    return [p for p, pr in media_inventory(ctx, g) if p.parent == g and moving_image(p, pr)]
+
+
+def replay_proxy(ctx, src, dst, pipeline):
+    if pipeline == "cut":
+        for vb in (650, 480, 340):
+            _ff(ctx, ["-v", "error", "-i", src, "-vf", "scale=480:854:flags=lanczos,setsar=1", "-c:v", "libx264", "-preset", "slow",
+                      "-b:v", f"{vb}k", "-maxrate", f"{int(vb * 1.4)}k", "-bufsize", f"{vb * 2}k", "-pix_fmt", "yuv420p", "-r", "30",
+                      "-c:a", "aac", "-b:a", "48k", "-ac", "1", "-movflags", "+faststart", dst])
+            if dst.stat().st_size <= 4_000_000:
+                return
+        raise ValueError("replayed cut proxy exceeds its size limit")
+    _ff(ctx, ["-v", "error", "-i", src, "-vf", "scale=480:-2:flags=lanczos", "-c:v", "libx264", "-preset", "slow", "-crf", "30",
+              "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "64k", "-ac", "2", "-movflags", "+faststart", dst])
+
+
+def visual_parts(ctx, tmp, media=None):
     tmp.mkdir(parents=True, exist_ok=True)
     jobs, bad = [], {"generated": [], "Day 1": [], "shipped": []}
     counts = {k: 0 for k in bad}
@@ -358,19 +689,19 @@ def visual_parts(ctx, tmp):
             if _grab(ctx, src, t, png):
                 jobs.append((group, ref, png, questions))
             else:
-                bad[group].append(f"{ctx.rel(src)} at {t:.2f}s: decode failed")
+                bad[group].append(f"{ctx.rel(src)} sample {t:.2f}: decode failed")
 
     for g in generated(ctx):
-        clip = g / "clip.mp4"
-        pr = checklib.probe(ctx, clip) or {}
-        dur = float((pr.get("format") or {}).get("duration") or 0)
-        streams = [s.get("codec_type") for s in pr.get("streams", [])]
-        if streams != ["video"]:
-            bad["generated"].append(f"{ctx.rel(clip)}: missing video or an audio stream")
-        if not _num(dur) or dur <= 0:
-            bad["generated"].append(f"{ctx.rel(clip)}: no duration")
-        else:
-            frames("generated", clip, [dur * (i + .5) / 5 for i in range(5)], Q)
+        for clip in generation_videos(ctx, g) or [g / "clip.mp4"]:
+            pr = checklib.probe(ctx, clip) or {}
+            dur = float((pr.get("format") or {}).get("duration") or 0)
+            streams = [s.get("codec_type") for s in pr.get("streams", [])]
+            if streams != ["video"]:
+                bad["generated"].append(f"{ctx.rel(clip)}: missing video or an audio stream")
+            if not _num(dur) or dur <= 0:
+                bad["generated"].append(f"{ctx.rel(clip)}: no duration")
+            else:
+                frames("generated", clip, [(i + .5) / 5 for i in range(5)], Q)
     for v in daylib.versions(ctx):
         q = {k: Q[k] for k in ("genperson", "genui")}
         final = ctx.path(daylib.rel(v, "final-9x16.mp4"))
@@ -382,25 +713,26 @@ def visual_parts(ctx, tmp):
         if not _num(dur) or dur <= 0:
             bad["Day 1"].append(f"{ctx.rel(final)}: no duration")
             continue
-        frames("Day 1", final, [dur * (i + .5) / 4 for i in range(4)], q)
+        frames("Day 1", final, [(i + .5) / 4 for i in range(4)], q)
     base = ctx.O
     for p in sorted(base.rglob("*")):
         if p.is_symlink() and p.is_dir():
             bad["shipped"].append(f"{p.relative_to(base)}: directory symlink hides inventory")
-        if not p.is_file() or p.suffix.lower() not in VIDEO | IMAGE:
+    for p, pr in media_inventory(ctx) if media is None else media:
+        if not checklib.video_stream(pr or {}) and p.suffix.lower() not in VIDEO | IMAGE:
             continue
-        pr = checklib.probe(ctx, p) or {}
+        pr = pr or {}
         streams = [s for s in pr.get("streams", []) if s.get("codec_type") == "video"]
         if len(streams) != 1:
             bad["shipped"].append(f"{ctx.rel(p)}: exactly one image/video stream is required")
             continue
         vs = streams[0]
         duration = float((pr.get("format") or {}).get("duration") or 0)
-        animated = p.suffix.lower() in VIDEO | {".gif"} or str(vs.get("nb_frames", "1")) != "1" or duration > 0
+        animated = moving_image(p, pr) or p.suffix.lower() == ".gif" or str(vs.get("nb_frames", "1")) != "1" or duration > 0
         if animated and (not _num(duration) or duration <= 0):
             bad["shipped"].append(f"{ctx.rel(p)}: no duration for moving image")
             continue
-        times = [duration * (i + .5) / 5 for i in range(5)] if animated else [0]
+        times = [(i + .5) / 5 for i in range(5)] if animated else [0]
         frames("shipped", p, times, {k: Q[k] for k in ("genperson", "genui")})
     with ThreadPoolExecutor(max_workers=6) as ex:
         answers = list(ex.map(lambda j: (j, checklib.jev_noul({j[1]: j[2]}, j[3])), jobs))
@@ -411,9 +743,9 @@ def visual_parts(ctx, tmp):
              counts[group] > 0 and not bad[group], f"{counts[group]} files; failures {bad[group][:4]}") for group in bad]
 
 
-def job_part(ctx, gens):
+def job_part(ctx, gens, media=None):
     by_id, by_sha, by_asset, bad, n, shipped = {}, {}, {}, [], 0, 0
-    lineage, decoded, by_video = {}, {}, None
+    lineage, decoded, by_video, clips = {}, {}, None, {}
 
     def digest(path):
         sha = ctx.sha(path)
@@ -431,9 +763,12 @@ def job_part(ctx, gens):
         else:
             by_id[jid] = (g, job)
         intent = ctx.json(g / "intent.json", {}) or {}
-        prompt, credits, sha = (job.get("params") or {}).get("prompt"), intent.get("credits"), ctx.sha(g / "clip.mp4")
+        videos = generation_videos(ctx, g)
+        clips[g] = next((p for p in videos if ctx.sha(p) == intent.get("clip_sha256")), g / "clip.mp4")
+        prompt, credits, sha = (job.get("params") or {}).get("prompt"), intent.get("credits"), ctx.sha(clips[g])
         ok = (isinstance(prompt, str) and bool(prompt.strip()) and hashlib.sha256(prompt.encode()).hexdigest() == intent.get("prompt_sha256")
-              and _num(credits) and credits >= 0 and jid == intent.get("job_id") and bool(sha) and sha == intent.get("clip_sha256"))
+              and _num(credits) and credits >= 0 and jid == intent.get("job_id") and bool(sha) and sha == intent.get("clip_sha256")
+              and all(contained(ctx, p) and ctx.sha(p) == sha for p in videos))
         cap = ctx.json(g / "weekly-cap.json", None)
         if cap is not None:
             ok = ok and cap.get("job_id") == jid and _num(cap.get("measured_credits")) and cap["measured_credits"] == credits
@@ -470,7 +805,7 @@ def job_part(ctx, gens):
             if (ctx.json(p.parent / "job.json", {}) or {}).get("id") not in refs:
                 bad.append(f"{ctx.rel(p)}: generated manifest omits its own job")
             continue
-        used, sources = set(), set()
+        used, sources, footage = set(), set(), None
         for e in (man.get("inputs") or []) + (man.get("hook_media") or []):
             if not isinstance(e, dict):
                 bad.append(f"{ctx.rel(p)}: malformed generated-use evidence")
@@ -483,55 +818,98 @@ def job_part(ctx, gens):
                 src = (ctx.root if e in (man.get("hook_media") or []) else p.parent) / name
                 entry_jobs.update(by_sha.get(ctx.sha(src), set()))
                 for g in gens:
-                    if src.resolve() == (g / "clip.mp4").resolve():
+                    if src.resolve() == clips[g].resolve():
                         entry_jobs.add((ctx.json(g / "job.json", {}) or {}).get("id"))
-                if src.suffix.lower() in VIDEO or entry_jobs:
-                    if ctx.root.resolve() not in src.resolve().parents or not ctx.sha(src) or ctx.sha(src) != e.get("sha256"):
-                        bad.append(f"{ctx.rel(p)}: video input is missing, outside the engine or changed")
+                if moving_image(src, checklib.probe(LocalProbe(ctx), src)) or entry_jobs:
+                    if not contained(ctx, src) or not ctx.sha(src) or ctx.sha(src) != e.get("sha256"):
+                        bad.append(f"{ctx.rel(p)}: video input is missing, outside the engine/assets root or changed")
                     elif not entry_jobs:
                         try:
-                            recorded, _ = _source(ctx, p.parent, man)
+                            if man.get("pipeline") == "product":
+                                if footage is None:
+                                    footage = product_sources(ctx, p.parent, man)
+                                recorded = src.resolve() if src.resolve() in footage else None
+                            else:
+                                recorded, _ = _source(ctx, p.parent, man)
                             if recorded != src.resolve():
                                 raise ValueError("video input is not the verified source footage")
                             sources.add(recorded)
                         except (ValueError, OSError, TypeError):
                             bad.append(f"{ctx.rel(p)}: video input has no verified source/job lineage")
-            if any(j in by_id and e.get("sha256") != ctx.sha(by_id[j][0] / "clip.mp4") for j in entry_jobs):
+            if any(j in by_id and e.get("sha256") != ctx.sha(clips[by_id[j][0]]) for j in entry_jobs):
                 bad.append(f"{ctx.rel(p)}: shipped generated input hash disagrees with its job")
             for j in entry_jobs:
-                if j in by_id and e.get("sha256") == ctx.sha(by_id[j][0] / "clip.mp4"):
-                    sources.add(by_id[j][0] / "clip.mp4")
+                if j in by_id and contained(ctx, clips[by_id[j][0]]) and e.get("sha256") == ctx.sha(clips[by_id[j][0]]):
+                    sources.add(clips[by_id[j][0]].resolve())
             used.update(entry_jobs)
         rights = ctx.json(p.parent / "rights.json", {}) or man.get("rights") or {}
         used.update(rights.get("job_ids") or [])
         if not used <= refs:
             bad.append(f"{ctx.rel(p)}: shipped generated uses lack matching job references")
         lineage[p.parent] = sources
-    for path in sorted(ctx.O.rglob("*")):
-        if not path.is_file() or path.suffix.lower() not in VIDEO:
-            continue
+    work = checklib.tempdir("hg6-video-")
+    verified, renders, pending = set(), {}, set()
+
+    def prove(path):
+        nonlocal by_video
+        if path in verified:
+            return
+        if path in pending:
+            raise ValueError("cyclic video provenance")
+        pending.add(path)
         sha, pack = ctx.sha(path), owner(ctx, path)
         man = (ctx.json(pack / "manifest.json", {}) or {}) if pack else {}
         outputs = [e for e in man.get("outputs", []) if isinstance(e, dict) and isinstance(e.get("path"), str)
                    and (pack / e["path"]).resolve() == path.resolve()]
+        if ctx.root.resolve() not in path.resolve().parents or len(outputs) != 1 or not sha or outputs[0].get("sha256") != sha:
+            raise ValueError("shipped video lacks a contained, uniquely hashed output")
         jobs, derived = by_sha.get(sha, set()), False
-        try:
-            if not jobs:
-                if by_video is None:
-                    by_video = {}
-                    for g in gens:
-                        by_video.setdefault(digest(g / "clip.mp4"), set()).update(by_sha.get(ctx.sha(g / "clip.mp4"), set()))
-                jobs = by_video.get(digest(path), set())
-            derived = bool(jobs) or any(sha == ctx.sha(src) or digest(path) == digest(src)
-                                        for src in lineage.get(pack, set()))
-        except (ValueError, OSError, TypeError):
-            bad.append(f"{ctx.rel(path)}: decoded video lineage could not be verified")
-        if ctx.root.resolve() not in path.resolve().parents or len(outputs) != 1 or not sha or outputs[0].get("sha256") != sha \
-                or not derived:
-            bad.append(f"{ctx.rel(path)}: shipped video lacks a hashed output and byte/decoded identity with a verified source/job; edited video needs independent replay")
+        if not jobs:
+            if by_video is None:
+                by_video = {}
+                for g in gens:
+                    by_video.setdefault(digest(clips[g]), set()).update(by_sha.get(ctx.sha(clips[g]), set()))
+            jobs = by_video.get(digest(path), set())
+        derived = bool(jobs) or any(sha == ctx.sha(src) or digest(path) == digest(src) for src in lineage.get(pack, set()))
         refs = {h.get("job_id") for h in man.get("higgsfield", []) if isinstance(h, dict)}
         if not jobs <= refs:
-            bad.append(f"{ctx.rel(path)}: shipped generated clip has no owning job reference")
+            raise ValueError("shipped generated clip has no owning job reference")
+        if not derived:
+            pipeline, film = man.get("pipeline"), None
+            if pipeline == "cut" and path == pack / "proxy-480.mp4":
+                film = pack / "final-9x16.mp4"
+            elif pipeline == "product":
+                scenes = bound_doc(ctx, pack, man, "scenes.json")
+                matches = [f for f in scenes["formats"].values() if path.name == f.get("render", {}).get("proxy", {}).get("file")]
+                if len(matches) == 1:
+                    film = pack / matches[0]["render"]["output"]
+                    if film.parent != pack or path.parent != pack:
+                        raise ValueError("product proxy/film is outside its pack")
+            if film:
+                prove(film)
+                expected = work / f"proxy-{len(verified)}.mp4"
+                replay_proxy(ctx, film, expected, pipeline)
+            else:
+                if pack not in renders:
+                    renders[pack] = None
+                    renders[pack] = native_replay(ctx, pack, man, lineage.get(pack, set()), work / f"render-{len(renders)}")
+                if renders[pack] is None:
+                    raise ValueError("independent video replay failed for this pack")
+                expected = renders[pack] / path.relative_to(pack)
+            if digest(expected) != digest(path):
+                raise ValueError("shipped video differs from independent edit/render replay")
+        pending.remove(path)
+        verified.add(path)
+
+    try:
+        for path, pr in media_inventory(ctx) if media is None else media:
+            if moving_image(path, pr):
+                try:
+                    prove(path)
+                except Exception as exc:
+                    bad.append(f"{ctx.rel(path)}: {type(exc).__name__}: {str(exc)[:160]}")
+    finally:
+        checklib.rmtree(work)
     return ("every generated clip and shipped use has a numeric cost and prompt consistent with its job, intent and manifest references",
             shipped >= 1 and not bad, f"{n} records ({shipped} shipped); invalid {bad[:4]}")
 
@@ -559,10 +937,11 @@ def run(ctx):
                   bool(h.get("job_id")) and h.get("job_id") == job.get("id") == intent.get("job_id") == cap.get("job_id") and _num(h.get("credits")) and _num(intent.get("credits")) and _num(cap.get("measured_credits")) and h.get("credits") == intent.get("credits") == cap.get("measured_credits")
                   and bool(prompt) and h.get("prompt") == prompt and hashlib.sha256(prompt.encode()).hexdigest() == intent.get("prompt_sha256") and "no people" in prompt.lower(),
                   f"job {h.get('job_id')}, {h.get('credits')} credits, prompt {len(prompt)} chars"))
+    media = media_inventory(ctx)
     tmp = checklib.tempdir("hg6-")
     try:
-        parts.extend(visual_parts(ctx, tmp))
-        parts.append(job_part(ctx, generated(ctx)))
+        parts.extend(visual_parts(ctx, tmp, media))
+        parts.append(job_part(ctx, generated(ctx), media))
     finally:
         checklib.rmtree(tmp)
     voice = []
@@ -578,7 +957,7 @@ def run(ctx):
             if au and (synth or not (REAL_VOICE.search(decl) or recorded_phone(ctx, ctx.path(daylib.rel(v)), m, r))):
                 voice.append(f"{v}: postable with audio and no recorded-voice line")
     parts.append(("a pack with a synthetic voice declares it (ai_generated true) and is marked not postable; a postable pack with audio states a recorded voice", not voice, f"{voice[:3]}"))
-    parts.extend(provenance_parts(ctx))
+    parts.extend(provenance_parts(ctx, media))
     for v in daylib.versions(ctx):
         ap = [e for e in checklib.qc_checks(daylib.qc_for(ctx, v), "D6") if e.get("id") == "rules.ai_person"]
         parts.append((f"{v} qc.json rule 'no AI-generated person' (Jev, rules.ai_person) passes", bool(ap) and all(e.get("pass") for e in ap), str(ap[0].get("value")) if ap else "no entry"))

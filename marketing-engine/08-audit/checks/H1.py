@@ -161,11 +161,16 @@ def source_cells(kind, c):
             value = number(avg)
             numerator = number(total) if total is not None else value * views
             cells["avg_watch_s"] = (round(value, 4), round(numerator, 3), views, avg_field, total is None)
-    return platform, str(native), c["captured_at"], c["timezone"], span, cells
+    zone = c["timezone"]
+    if not isinstance(zone, str):
+        raise ValueError("invalid source timezone")
+    zone = zone.strip()
+    ZoneInfo(zone)
+    return platform, str(native), c["captured_at"], zone, span, cells
 
 
 def export_reads(ctx):
-    out = {}
+    out, origins = {}, {}
     base = ctx.path(EXPORTS).resolve()
     for entry in ctx.json(f"{EXPORTS}/replay.json")["files"]:
         name, kind = entry["file"], entry["kind"]
@@ -174,20 +179,28 @@ def export_reads(ctx):
             raise ValueError("export path outside replay directory")
         text = ctx.text(path)
         if kind == "tiktok_studio_csv":
-            rows = csv.DictReader(io.StringIO(text))
-            if not rows.fieldnames:
+            rows = csv.reader(io.StringIO(text))
+            header = next(rows, [])
+            if not header:
                 raise ValueError("empty CSV")
-            records = [(f"{name}:line {i}", {"fields": {k.strip().lower(): v for k, v in row.items()},
-                        "captured_at": entry["captured_at"], "timezone": entry["timezone"]})
-                       for i, row in enumerate(rows, 2) if any(row.values())]
+            records = []
+            for i, row in enumerate(rows, 2):
+                if not any(v.strip() for v in row):
+                    continue
+                if len(row) != len(header):
+                    raise ValueError("CSV row width differs from header")
+                records.append((f"{name}:line {i}", {"fields": {k.strip().lower(): v for k, v in zip(header, row)},
+                                "captured_at": entry["captured_at"], "timezone": entry["timezone"]}))
         else:
             doc = json.loads(text)
             records = doc.get("records" if kind == "manual_screenshot" else "captures", doc) if isinstance(doc, dict) else doc
             records = records if isinstance(records, list) else [records]
             records = [(f"{name}[{i}]", c) for i, c in enumerate(records)]
         for origin, record in records:
-            if origin in out:
+            source = (kind, record)
+            if origin in origins and origins[origin] != source:
                 raise ValueError("ambiguous source origin")
+            origins[origin] = source
             out[origin] = (kind, *source_cells(kind, record))
     return out
 
@@ -380,8 +393,10 @@ def run(ctx):
     # Stray imports include capture time in their identity; missed rows are unique per post/window/source.
     seen, same = set(), []
     for m in mets:
-        identity = json.dumps([m["post_id"], m.get("window"), m["source"],
-                               m.get("captured_at") if not m.get("window") else None, [m.get(k) for k in VALUES]])
+        identity = (m["post_id"], m.get("window"), m["source"],
+                    ts(m["captured_at"]) if not m.get("window") else None,
+                    tuple((m.get(k), (m.get("numerators") or {}).get(k),
+                           (m.get("denominators") or {}).get(k)) for k in VALUES))
         if identity in seen:
             same.append(m["id"])
         seen.add(identity)

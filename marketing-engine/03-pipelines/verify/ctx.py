@@ -95,36 +95,32 @@ class Cmd:
         return self.out.splitlines()
 
     def json(self) -> Any:
-        """The last JSON document in the output (a whole-output document first, then the last line that parses).
-        Stdout is tried on its own first, so a warning on stderr does not hide a multi-line JSON document."""
-        if self.stdout is not None and self.stdout.strip():
-            so = self.stdout.strip()
+        """The last complete JSON document, preferring stdout over combined output.
+        Log lines may surround documents; nested values are part of their enclosing document."""
+        decoder = json.JSONDecoder()
+        for output in (self.stdout, self.out):
+            if output is None:
+                continue
+            text = output.strip()
             try:
-                return json.loads(so)
+                return json.loads(text)
             except ValueError:
                 pass
-            i = so.find("{")
-            if i >= 0:
+            found, end, last = False, 0, None
+            # Objects/arrays can follow a log prefix; scalar documents must occupy a whole line.
+            for match in re.finditer(r"(?m)^[ \t]*\S|[\[{]", text):
+                start = match.end() - 1
+                if start < end:
+                    continue
                 try:
-                    return json.JSONDecoder().raw_decode(so, i)[0]
+                    value, stop = decoder.raw_decode(text, start)
                 except ValueError:
-                    pass
-        text = self.out.strip()
-        try:
-            return json.loads(text)
-        except ValueError:
-            pass
-        start = text.find("\n{")
-        while start != -1:
-            try:
-                return json.loads(text[start + 1:])
-            except ValueError:
-                start = text.find("\n{", start + 1)
-        for ln in reversed(text.splitlines()):
-            try:
-                return json.loads(ln)
-            except ValueError:
-                continue
+                    continue
+                if not isinstance(value, (dict, list)) and text[stop:].split("\n", 1)[0].strip():
+                    continue
+                found, end, last = True, stop, value
+            if found:
+                return last
         raise ValueError("no JSON in the command output")
 
 
@@ -164,11 +160,11 @@ class Ctx:
     # ---- files -------------------------------------------------------------------------------------------
     def path(self, rel: str | Path) -> Path:
         p = Path(rel)
-        # Existing Day 1 checks call daylib.rel(v, name) without a context. Resolve that legacy prefix
-        # against this context's output folder, so a selected run never borrows acceptance-01 evidence.
-        legacy_day = Path("07-outputs/acceptance-01/day01")
-        if not p.is_absolute() and p.is_relative_to(legacy_day):
-            return self.O / "day01" / p.relative_to(legacy_day)
+        # Legacy checks name acceptance-01 directly. Resolve those paths against the selected run.
+        for legacy, selected in ((Path("07-outputs/acceptance-01"), self.O),
+                                 (Path("08-audit/acceptance-01"), self.A)):
+            if not p.is_absolute() and p.is_relative_to(legacy):
+                return selected / p.relative_to(legacy)
         return p if p.is_absolute() else self.root / p
 
     def rel(self, p: str | Path) -> str:

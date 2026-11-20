@@ -14,7 +14,7 @@ Status of a finding:
 
 Round fixes: findings of a review round outside P01..P12 (P13, this build's own rounds) live in the ledger as they were
 written. `08-audit/reviews/P13-fixes.md` (same table layout as Pnn-fixes.md, one row per finding id) updates them: a row
-replaces the status, verdict and fix of the ledger row with the same id, so a close is a reviewed record and not a hand edit.
+replaces the status, verdict and fix only for the same id, severity and cause (or fingerprint). Duplicate dispositions are refused.
 
 Source binding: a Sol review is bound to the bytes it reviewed by `08-audit/reviews/confirm/Pnn-confirm.json`
 (`review-confirm-v1`): a file-hash manifest taken at review time and a read-only gpt-6.1-sol transcript that prints the
@@ -265,7 +265,8 @@ def confirmation(root: Path, package: str) -> dict:
     if rec.get("manifest_sha256") != sha256_json(files):
         out["reason"] = "manifest_sha256 does not match the file list"
         return out
-    ok, why = codegate._check_transcript(root, rec, "manifest@" + sha256_json(files)[:16])
+    ok, why = codegate._check_transcript(root, rec, "manifest@" + sha256_json(files)[:16],
+                                       covered_files=list(files))
     out["ok"], out["reason"] = ok, why
     return out
 
@@ -395,14 +396,29 @@ def compile_findings(root: Path) -> list[dict]:
         by_old[r.get("id")] = r                       # the latest ledger row of an id is its base
     for pk, rel in ROUND_FIXES.items():
         fx = root / rel
-        if not fx.is_file():
-            continue
-        for r in parse_fixes(fx.read_text(encoding="utf-8"), pk):
-            base = by_old.get(r["id"])
+        fixes = parse_fixes(fx.read_text(encoding="utf-8"), pk) if fx.is_file() else []
+        by_id: dict[str, list[dict]] = {}
+        for r in fixes:
+            by_id.setdefault(r["id"], []).append(r)
+        managed = set(by_id) | {rid for rid, base in by_old.items() if base.get("source") == rel}
+        for rid in sorted(managed):
+            base = by_old.get(rid)
             if base is None:
                 continue                              # a round-fix row only updates a finding the ledger already holds
             row = dict(base)
-            row.update({"status": r["status"], "verdict": r["verdict"], "fix": r["fix"], "source": rel})
+            # Retain the pre-disposition state across compiles. Old compiled rows without this
+            # field cannot authenticate a previous close after its disposition is removed.
+            original = base.get("original_status", "open" if base.get("source") == rel else base.get("status", "open"))
+            row.update({"original_status": original, "source": rel, "status": original,
+                        "verdict": "no current round disposition", "fix": ""})
+            candidates = by_id.get(rid, [])
+            if candidates:
+                r = candidates[0]
+                if (len(candidates) == 1 and r["severity"] == base.get("severity")
+                        and _disposition_matches(r, base["severity"], base.get("title", ""))):
+                    row.update({"status": r["status"], "verdict": r["verdict"], "fix": r["fix"]})
+                else:
+                    row.update({"status": "open", "verdict": "round disposition rejected: duplicate id or different finding"})
             if row["id"] in SOURCE_BINDING and row["status"] in ("fixed", "false", "no_change_needed") and not bound_all:
                 row["status"] = "open"
                 row["verdict"] = "needs a valid confirmation record for every package"

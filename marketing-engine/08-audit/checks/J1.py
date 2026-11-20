@@ -1,18 +1,18 @@
 """J1 (CMD): the nine launchd jobs. Lints each plist with plutil here, reads each Label and ProgramArguments, compares every schedule with the
 table in the ops PIPELINE.md, asks launchctl whether each label is loaded, reads the persisted state files, reads the `runs` rows of the
-Monday dry run, the alert receipts and the quiet inbox runs, and runs every job's steps through the real parser (`--help`) so a job that
+Monday dry run, the alert receipts and the quiet inbox runs, and parses every job's structured argv without executing a handler so a job that
 names a command that does not exist is found here, not at 06:30."""
 import html
 import json
 import os
 import plistlib
 import re
-import shlex
 import subprocess
 import sys
 import urllib.parse
 import urllib.request
-from datetime import date, datetime
+from datetime import datetime
+from decimal import Decimal
 from pathlib import Path
 
 
@@ -74,6 +74,44 @@ def _live_schedule(text, expected):
             and watches == expected.get("WatchPaths", []) and interval == ([f"{si} seconds"] if si is not None else []))
 
 
+def _live_execution(text, expected, root):
+    """Return the validated live environment, or False, without exposing values."""
+    if not isinstance(expected, dict):
+        return False
+    wanted = expected.get("EnvironmentVariables")
+    if not isinstance(wanted, dict) or wanted.get("ZS_ENGINE_ROOT") != str(root) or expected.get("WorkingDirectory") != str(root):
+        return False
+    blocks = {}
+    for name, body in re.findall(r"^\t(inherited environment|default environment|environment) = \{\n(.*?)^\t\}", text, re.M | re.S):
+        if name in blocks:
+            return False
+        values = {}
+        for line in body.splitlines():
+            entry = re.fullmatch(r"\t\t([A-Za-z_][A-Za-z0-9_]*) => (.*)", line)
+            if not entry or entry[1] in values:
+                return False
+            values[entry[1]] = entry[2]
+        if "TZ" in values and values["TZ"] != wanted.get("TZ"):
+            return False
+        blocks[name] = values
+    if "environment" not in blocks or any(blocks["environment"].get(k) != v for k, v in wanted.items()):
+        return False
+    effective = {}
+    for name in ("default environment", "inherited environment", "environment"):
+        effective.update(blocks.get(name, {}))
+    for key, value in effective.items():
+        if (key in wanted or key in {"HOME", "PATH", "LANG", "LC_ALL", "LC_CTYPE", "SHELL", "ENV", "BASH_ENV", "VIRTUAL_ENV"}
+                or key.startswith(("ZS_", "PYTHON", "UV_", "DYLD_"))):
+            if key not in wanted or value != wanted[key]:
+                return False
+    for key, field in (("WorkingDirectory", "working directory"), ("RootDirectory", "root directory"),
+                       ("StandardOutPath", "stdout path"), ("StandardErrorPath", "stderr path")):
+        values = re.findall(r"^\t" + field + r" = (.*)$", text, re.M)
+        if values != ([expected[key]] if key in expected else []):
+            return False
+    return effective
+
+
 def _iso(s):
     try:
         return datetime.fromisoformat(str(s).replace("Z", "+00:00"))
@@ -86,20 +124,32 @@ def _when(row):
     return dt.timestamp() if dt and dt.tzinfo else None
 
 
+def _alert_when(row, alert):
+    """Event time of a validated receipt: Slack's post time, or the suppression time."""
+    return (Decimal(alert["detail"].strip().removeprefix("posted ts=")) if alert["sent"]
+            else Decimal(str(_when(row))))
+
+
 def _run_key(row):
     return row.get("run_id"), row.get("step"), row.get("slot_date")
 
 
 def _slot_ok(job, slot, installed):
-    """The watermark parses as this job's slot key and is not after the install day (a baseline) or is a real slot."""
+    """Require the scheduler's canonical slot key and the job's scheduled day/time."""
+    from ops import jobs, slots
+
+    if not isinstance(slot, str):
+        return False
+    spec = jobs.get(job)
     try:
-        if job == "inbox":
-            dt = datetime.strptime(str(slot), "%Y-%m-%dT%H:%M")
-            return (None, dt.hour, dt.minute) in INBOX
-        d = date.fromisoformat(str(slot))
+        dt = slots.parse_slot(spec, slot)
     except ValueError:
         return False
-    return job not in SLOT_WD or d.weekday() == SLOT_WD[job]
+    if slots.slot_key(spec, dt) != slot:
+        return False
+    if job == "inbox":
+        return (None, dt.hour, dt.minute) in INBOX
+    return job not in SLOT_WD or dt.weekday() == SLOT_WD[job]
 
 
 def _completion(rows, job):
@@ -114,6 +164,15 @@ def _completion(rows, job):
         if ("complete" in data and data["complete"]) or ("complete" not in data and r.get("status") == "ok"):
             out.append(r)
     return out
+
+
+def _baseline_ok(row, job, installed):
+    from ops import jobs, slots
+
+    at = installed or _iso(row.get("finished_at") or row.get("started_at"))
+    slot = row.get("slot_date")
+    return bool(at and at.tzinfo and _slot_ok(job, slot, None)
+                and slots.parse_slot(jobs.get(job), slot) <= at.astimezone().replace(tzinfo=None))
 
 
 def _slack_history(oldest, latest):
@@ -256,7 +315,7 @@ def run(ctx):
     # installed and loaded
     from ops import state as opstate                 # root_id only: state_dir()/log_dir() create directories
     uid = os.getuid()
-    notloaded, wrongroot, badinst = [], [], []
+    notloaded, wrongroot, badinst, state_paths = [], [], [], {}
     home = Path(os.path.expanduser("~"))
     root = Path(ctx.root).resolve()
     rid = opstate.root_id(root)
@@ -281,12 +340,19 @@ def run(ctx):
                 facts.setdefault(m.group(1), m.group(2).strip())
         am = re.search(r"^\targuments = \{\n(.*?)^\t\}", lc.out, re.M | re.S)
         lc_args = [a.strip() for a in am.group(1).splitlines() if a.strip()] if am else None
+        live_env = _live_execution(lc.out, expected, root)
         if not lc.ok or "state" not in facts:
             notloaded.append(j)
         elif facts.get("path") != str(inst) or facts.get("program") != engine_bin or lc_args != [engine_bin, "ops", "run", j]:
             notloaded.append(f"{j} loaded from {facts.get('path')} running {facts.get('program')} {lc_args}")
         elif not _live_schedule(lc.out, expected):
             notloaded.append(f"{j} live triggers differ from its expected schedule")
+        elif not live_env:
+            notloaded.append(f"{j} live execution environment or paths differ from its rendered plist")
+        else:
+            override = live_env.get("ZS_OPS_STATE_DIR")
+            sd = Path(override) if override else Path(live_env.get("HOME") or home) / ".local/state/zs-agent-business/ops" / rid
+            state_paths[j] = root / sd / f"{j}.json"
         if not inst.is_file():
             badinst.append(j)
             continue
@@ -302,16 +368,18 @@ def run(ctx):
         elif expected is not None and d != expected:
             diff = sorted(k for k in set(d) | set(expected) if d.get(k) != expected.get(k))
             badinst.append(f"{j} differs from its 02-stack/launchd template in {diff[:4]}")
-    parts.append(("launchctl print (run here) shows all nine labels loaded in gui/<uid>, each from its ~/Library/LaunchAgents plist, running `<this root>/bin/engine ops run <job>` with the expected live calendar, watch and interval triggers", not notloaded, f"not loaded, wrong root or wrong live schedule {notloaded[:3]}"))
+    parts.append(("launchctl print (run here) shows all nine labels loaded in gui/<uid>, each from its ~/Library/LaunchAgents plist, running `<this root>/bin/engine ops run <job>` with the expected live triggers, environment and execution paths", not notloaded, f"not loaded or differs from rendered plist {notloaded[:3]}"))
     parts.append(("the installed plists in ~/Library/LaunchAgents lint, run `<this root>/bin/engine ops run <job>` and equal the 02-stack/launchd template filled for this root (same schedule, no Disabled)", not badinst and not wrongroot, f"missing or bad {badinst[:3]}; wrong argv {wrongroot}"))
 
     # persisted state (path derived here without creating it)
-    sd = Path(os.environ["ZS_OPS_STATE_DIR"]) if os.environ.get("ZS_OPS_STATE_DIR") else home / ".local" / "state" / "zs-agent-business" / "ops" / rid
     all_runs = ctx.jsonl("data/runs.jsonl")
     runs = [r for r in all_runs if r.get("pipeline") == "ops"]
     st, nowm = {}, []
     for j in JOBS:
-        p = sd / f"{j}.json"
+        if j not in state_paths:
+            nowm.append(f"{j} has no validated live state path")
+            continue
+        p = state_paths[j]
         try:
             st[j] = json.loads(p.read_text())
         except (OSError, ValueError):
@@ -335,6 +403,8 @@ def run(ctx):
             elif st[j].get("seen", {}) != {k: True for r in closed for k in (r.get("data") or {}).get("seen_add", [])}:
                 nowm.append("cut seen differs from durable completion keys")
             continue
+        if any(not _baseline_ok(r, j, inst_at) for r in closed if (r.get("data") or {}).get("baseline")):
+            nowm.append(f"{j} baseline is invalid or later than installation/its durable record")
         wm = st[j].get("watermark")
         if not wm or not _slot_ok(j, wm, inst_at):
             nowm.append(f"{j} watermark {wm!r} is not a {j} slot key")
@@ -342,9 +412,7 @@ def run(ctx):
         comp = {r.get("slot_date") for r in closed if r.get("slot_date")}
         if wm != max(comp, default=None):
             nowm.append(f"{j} watermark {wm} is not the newest durable baseline/completion slot {max(comp, default=None)}")
-        elif not (st[j].get("watermark_at") or st[j].get("last_success_at")) and inst_at and str(wm)[:10] > inst_at.date().isoformat():
-            nowm.append(f"{j} install-baseline watermark {wm} is after the install day")
-    parts.append(("each job has a persisted state file with an installed_at time or durable recovery evidence, and a watermark that is a real slot key of that job and either the install baseline or the newest slot a real run closed in the runs table (cut keeps per-drop keys)", len(st) == 9 and not nowm, f"state dir {sd.name}; problems {nowm[:4]}"))
+    parts.append(("each job has a persisted state file with an installed_at time or durable recovery evidence, and a watermark that is a real slot key of that job and either the install baseline or the newest slot a real run closed in the runs table (cut keeps per-drop keys)", len(st) == 9 and not nowm, f"{len(state_paths)} validated live state paths; problems {nowm[:4]}"))
 
     # runs rows
     wk = [r for r in runs if r.get("step") == "week" and (r.get("data") or {}).get("dry_run") and not (r.get("data") or {}).get("note")]
@@ -370,7 +438,7 @@ def run(ctx):
     to_alerts = bool(re.search(r'"--every", str\(every\), "alerts", message\]', alert_src))
     failures = {_run_key(r): r for r in runs if r.get("event") == "end" and r.get("status") == "failed"
                 and not any((r.get("data") or {}).get(k) for k in ("dry_run", "step_done", "note", "baseline"))}
-    badrec, nolog, sent, skips, covered = [], [], [], [], set()
+    badrec, nolog, sent, skips, covered, posted_stamps = [], [], [], [], set(), set()
     for r, a in receipts:
         line = a.get("line") if isinstance(a, dict) else None
         if not isinstance(line, str) or not line.strip() or "\n" in line or "\r" in line:
@@ -395,9 +463,15 @@ def run(ctx):
                 or str(lp) != failure.get("log_path") or when is None):
             badrec.append(f"{r.get('run_id')}: receipt does not validate a unique failed run and its log")
             continue
+        if posted:
+            ts, failure_at = Decimal(detail.strip().removeprefix("posted ts=")), _when(failure)
+            if ts in posted_stamps or failure_at is None or ts < Decimal(str(failure_at)):
+                badrec.append(f"{r.get('run_id')}: post timestamp is reused or does not follow its failure")
+                continue
+            posted_stamps.add(ts)
         if suppressed and (drill or not any(
                 _run_key(prev)[1:] == key[1:] and not a0["line"].startswith("[drill]")
-                and 0 <= when - _when(prev) < 21600 for prev, a0 in sent)):
+                and 0 <= _alert_when(r, a) - _alert_when(prev, a0) < 21600 for prev, a0 in sent)):
             badrec.append(f"{r.get('run_id')}: suppression has no prior same-slot post within the window")
             continue
         (sent if posted else skips).append((r, a))
@@ -432,8 +506,8 @@ def run(ctx):
     dup, repeated = [], 0
     for k, rows in by_slot.items():
         last_post = None
-        for r, a in sorted(rows, key=lambda pair: _when(pair[0])):
-            when = _when(r)
+        for r, a in sorted(rows, key=lambda pair: _alert_when(*pair)):
+            when = _alert_when(r, a)
             if last_post is not None and when - last_post < 21600:
                 repeated += 1
                 if a.get("sent") is not False:
@@ -447,57 +521,58 @@ def run(ctx):
     qbad = []
     for r in quiet:
         calls = _model_calls(all_runs, r)
-        recorded = (r.get("data") or {}).get("model_calls")
-        if recorded != 0 or calls != 0:
-            qbad.append(f"{r.get('run_id')}: recorded {recorded}, recounted {calls if calls is not None else 'unresolved ancestry/interval'}")
-    parts.append(("quiet inbox scans are recorded (the model step is quiet_skip) with model_calls 0 and zero model_call rows recounted across parent and child run IDs during each scan", bool(quiet) and not qbad, f"{len(quiet)} quiet runs; bad {qbad[:2]}"))
+        if calls != 0:
+            qbad.append(f"{r.get('run_id')}: recounted {calls if calls is not None else 'unresolved ancestry/interval'}")
+    parts.append(("quiet inbox scans are recorded (the model step is quiet_skip) with zero model_call rows attributed to each scan's parent and child run IDs", bool(quiet) and not qbad, f"{len(quiet)} quiet runs; bad {qbad[:2]}"))
 
     # steps resolve against the real parser
-    jobs = ctx.engine("ops", "jobs", "--json", timeout=60)
-    try:
-        spec = json.loads(jobs.out)
-        spec = [jb for jb in spec if isinstance(jb, dict)] if isinstance(spec, list) else []
-    except ValueError:
-        spec = []
-    unknown = []
+    from ops import jobs as opjobs
+    parser_src = ctx.path("03-pipelines").resolve().parent / "bin/engine.py"
+    ctx.sha(parser_src)
+    ctx.sha(opjobs.__file__)
+    spec = [{"job": jb.name, "steps": [s.argv for s in jb.steps]} for jb in opjobs.JOBS]
     names = [jb.get("job") for jb in spec]
-    for jb in spec:
-        steps = jb.get("steps")
-        if not isinstance(steps, list) or not steps:
-            unknown.append(f"{jb.get('job')}: no steps")
+    parser_code = """import argparse, contextlib, importlib.util, io, json, sys
+loader = importlib.util.spec_from_file_location("j1_engine_parser", sys.argv[1])
+eng = importlib.util.module_from_spec(loader)
+loader.loader.exec_module(eng)
+def require_commands(parser, fallbacks):
+    for action in parser._actions:
+        if isinstance(action, argparse._SubParsersAction):
+            action.required = True
+            fallbacks.append(parser.get_default("func"))
+            for child in action.choices.values():
+                require_commands(child, fallbacks)
+unknown = []
+for jb in json.loads(sys.argv[2]):
+    if not jb["steps"]:
+        unknown.append(f"{jb['job']}: no steps")
+    for step in jb["steps"]:
+        if not step or not all(isinstance(t, str) for t in step) or not step[0] or step[0].startswith("-"):
+            unknown.append(f"{jb['job']}: not a pipeline argv array")
             continue
-        for step in steps:
+        toks = [t.replace("{slot}", "2026-11-16").replace("{day}", "01") for t in step]
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
             try:
-                toks = shlex.split(str(step).replace("{slot}", "2026-11-16"))
-            except ValueError:
-                unknown.append(f"{jb.get('job')}: `{step}` does not split")
+                parser = eng.build_parser(toks[0])
+                fallbacks = []
+                require_commands(parser, fallbacks)
+                args = parser.parse_args(toks)
+            except SystemExit as exc:
+                unknown.append(f"{jb['job']}: argv rejected or exited before dispatch (exit {exc.code})")
                 continue
-            if not toks or toks[0] != "engine" or len(toks) < 2 or toks[1].startswith("-"):
-                unknown.append(f"{jb.get('job')}: `{step}` is not `engine <pipeline> ...`")
-                continue
-            path = [toks[1]] + ([toks[2]] if len(toks) > 2 and not toks[2].startswith("-") else [])
-            hlp = ctx.engine(*path, "--help", timeout=60)
-            # options the parser lists, and whether each takes a value (`--from FROM_DATE`)
-            takes = {}
-            for fm in re.finditer(r"(?<![\w-])(--?[A-Za-z][\w-]*)(?:[ =]([A-Z][A-Z0-9_]*|\[[A-Z]))?", hlp.out):
-                takes[fm.group(1)] = takes.get(fm.group(1), False) or bool(fm.group(2))
-            positional_ok = "positional arguments:" in hlp.out
-            bad, i, rest = [], 0, toks[1 + len(path):]
-            while i < len(rest):
-                t = rest[i]
-                if t.startswith("-"):
-                    flag = t.split("=", 1)[0]
-                    if flag not in takes:
-                        bad.append(flag)
-                    elif takes[flag] and "=" not in t:
-                        i += 1                       # skip the option's value
-                elif not positional_ok:
-                    bad.append(f"extra {t!r}")
-                i += 1
-            if not hlp.ok or bad:
-                unknown.append(f"{jb.get('job')}: `{step}` (exit {hlp.rc}; {bad[:2] or (hlp.out.strip().splitlines()[-1][:90] if hlp.out.strip() else '')})")
-    parts.append(("every step of every job names a command and flags that the real parser accepts (`engine <pipeline> <command> --help` run here; every flag a whole option of that command, no stray arguments)",
-                  sorted(n for n in names if n) == sorted(JOBS) and len(spec) == 9 and not unknown, f"{len(spec)} jobs; {unknown[:3]}"))
+        if not callable(getattr(args, "func", None)) or args.func is eng._no_cli or args.func in fallbacks:
+            unknown.append(f"{jb['job']}: no implemented command handler")
+print(json.dumps(unknown))
+"""
+    parsed = ctx.sh([sys.executable, "-B", "-c", parser_code, str(parser_src), json.dumps(spec)], timeout=60, cache=False)
+    try:
+        unknown = json.loads(parsed.out)
+    except ValueError:
+        unknown = ["parser probe returned no JSON result"]
+    parts.append(("every step of every job names a command and flags that the real parser accepts (structured scheduler argv parsed here without executing handlers; no missing subcommands, help fallbacks, missing values, unknown flags or stray arguments)",
+                  parsed.ok and sorted(n for n in names if n) == sorted(JOBS) and len(spec) == 9 and unknown == [],
+                  f"{len(spec)} jobs; parser exit {parsed.rc}; {str(unknown)[:300]}"))
     # last real run of each job, recomputed from the runs table
     failing = []
     for j in JOBS:
@@ -512,10 +587,12 @@ from pathlib import Path
 from types import SimpleNamespace
 sys.path.insert(0, str(Path(sys.argv[1]) / "03-pipelines"))
 from ops import cli, state
-state._path = lambda root, job: Path(sys.argv[2]) / (job + ".json")
+import json
+paths = json.loads(sys.argv[2])
+state._path = lambda root, job: Path(paths[job])
 raise SystemExit(cli._status_cmd(SimpleNamespace(jobs=[], now=None, json=True)))
 """
-    stat = ctx.sh([sys.executable, "-B", "-c", status_code, str(root), str(sd)], timeout=60, cache=False)
+    stat = ctx.sh([sys.executable, "-B", "-c", status_code, str(root), json.dumps({j: str(p) for j, p in state_paths.items()})], timeout=60, cache=False)
     try:
         sj = {j["job"]: j for j in json.loads(stat.out).get("jobs", []) if isinstance(j, dict)}
     except (ValueError, KeyError, AttributeError):

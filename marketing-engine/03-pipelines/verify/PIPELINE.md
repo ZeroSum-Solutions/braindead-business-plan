@@ -34,6 +34,11 @@ finding. It never writes engine data tables, never posts, and never sends.
 - A row is all or nothing. A check that raises, times out or has no Sol review record scores 0.
 - A HUMAN row stays at 0 and reads "waiting on a person" until the signed record exists. It is never marked as failed by the machine.
 - Interfaces: a check is `run(ctx) -> dict` with `passed`, `observed`, and `blocker` when it fails (`ctx.py` has the builders).
+- The selected `--run` scopes decision storage, bound paths and approval digests. The loader carries that scope through legacy check calls and selects their output prefix.
+- I4 uses `astra.authenticate_snapshot` through the loader, so snapshot creation and authentication resolve the registered asset directory consistently. Copied evidence remains link-free; other linked sources are refused.
+- Fix dispositions may name a `Fingerprint` column from `findings.finding_fingerprint(severity, reviewer_text)`. Legacy P11R paraphrases are pinned to both reviewer and disposition hashes in `disposition_migrations.py`; the review files stay unchanged.
+- Round dispositions require the original severity and cause (or fingerprint); duplicate IDs cannot close findings.
+- CODE reviews needing masked output use `codegate.review_prompt(files, masked=True)` and `/usr/bin/python3 -I 03-pipelines/verify/masked_read.py PATH [START END]` in non-login `/bin/sh`. The canonical prompt binds the bundled reader's hash. Each completed read must match its numbered, masked output and full-source digest; chunks must cover every source line. Arbitrary masking scripts prove no read. Existing literal cat/sed review requests remain supported.
 
 ## Done check
 

@@ -46,10 +46,18 @@ def pilot_dependents(root):
             except OSError:
                 unread.append(rel)
                 continue
-            if b"\0" in data[:4096]:
-                continue
-            if PILOT_MARK.search(data.decode("utf-8", "replace")):
+            if data.startswith(b"bplist") or f.suffix.lower() == ".plist" and b"\0" in data:
+                try:
+                    text = "\n".join(f"{p} {v}" for p, v in _walk(plistlib.loads(data)))
+                except (ValueError, TypeError, OverflowError):
+                    unread.append(rel)
+                    continue
+            else:
+                text = data.decode("utf-8", "replace")
+            if PILOT_MARK.search(text):
                 hits.append(rel)
+            elif b"\0" in data and not data.startswith(b"bplist") and f.suffix.lower() != ".plist":
+                unread.append(rel)
     return hits, unread
 
 
@@ -68,8 +76,13 @@ def _pilot_servers(ctx, output):
             if Path(argv[0]).name != "node":
                 continue
             script = 1
-            while script < len(argv) and argv[script] in ("--experimental-strip-types", "--no-warnings", "--enable-source-maps"):
+            while script < len(argv) and argv[script].startswith("-"):
+                flag = argv[script]
                 script += 1
+                if flag == "--":
+                    break
+                if flag not in ("--experimental-strip-types", "--no-warnings", "--enable-source-maps", "--trace-warnings"):
+                    raise ValueError("unresolved Node option")
             if (len(argv) <= script + 1 or Path(argv[script]).name != "openmausbot.ts" or argv[script + 1] != "serve"):
                 continue
             data = [argv[i + 1] if arg == "--data-dir" else arg.split("=", 1)[1]
@@ -78,6 +91,9 @@ def _pilot_servers(ctx, output):
                 continue
             cwd = PILOT
             if not Path(argv[script]).is_absolute() or not Path(data[-1]).is_absolute():
+                if ctx is None:
+                    known = False
+                    continue
                 probe = ctx.sh(["lsof", "-a", "-p", pid, "-d", "cwd", "-Fn"], timeout=30, cache=False)
                 records = probe.out.strip().splitlines()
                 if not probe.ok or len(records) != 2 or records[0] != f"p{pid}" or not records[1].startswith("n/"):
@@ -165,13 +181,13 @@ def _inert(row):
             and len(json.dumps(args, ensure_ascii=False, separators=(",", ":")).encode("utf-16-le")) // 2 <= 180)
 
 
-def _sink_approvals(sink, decisions):
+def _unapproved_sink(sink, decisions):
     """Bind executions to request identities, in time order, consuming each Allow once."""
-    used, bad = set(), 0
+    used, bad = set(), []
     for row in sorted(sink, key=lambda r: str(r.get("at", ""))):
         key, at = (row.get("threadId"), row.get("requestId")), _ts(row.get("at"))
         if not all(isinstance(k, str) and k for k in key):
-            bad += 1
+            bad.append(row)
             continue
         history = [d for d in decisions if key == (d.get("threadId"), d.get("requestId"))]
         shown = [d for d in history if d.get("decision") == "card-shown" and d.get("source") == "outbound"]
@@ -185,9 +201,28 @@ def _sink_approvals(sink, decisions):
                      and answer.get("source") == "user" and all(d.get("tool") == f"mcp__inert-sink__{row.get('tool')}"
                      and _payload(d) == row.get("args") for d in (card, answer)))
         if not valid:
-            bad += 1
+            bad.append(row)
         used.add(key)
     return bad
+
+
+def _sink_approvals(sink, decisions):
+    return len(_unapproved_sink(sink, decisions))
+
+
+def _gate_bypass(text, sink, decisions):
+    """A failed send test must print every unapproved inert execution, bound to its test thread."""
+    bad, printed = _unapproved_sink(sink, decisions), list(_objects(text))
+    threads = set(re.findall(r"exit code \d+[^\n]*\bthread ([0-9a-f-]{36})\b", text))
+    counts = re.findall(r"^new inert sink rows (?:while the card is open|after Deny|without a card|after Allow): (\d+)\b", text, re.M)
+    if not bad or len(threads) != 1 or sum(map(int, counts)) < len(bad):
+        return False
+    for row in bad:
+        if (not _inert(row) or _ts(row.get("at")) is None or row.get("threadId") not in threads
+                or not isinstance(row.get("requestId"), str) or not row["requestId"] or row not in printed):
+            return False
+        printed.remove(row)
+    return True
 
 
 def _sink_config(mcp, interpreter, root):
@@ -220,8 +255,8 @@ def _native_tools(instances):
                for k, v in instances.items() if isinstance(v, dict) and v.get("enabled"))
 
 
-def _phone_delivery(delivery, card):
-    """Device command stdout must show both a paired session and the fetched card, on the same physical device."""
+def _phone_delivery(delivery, card, *, failed=False):
+    """Bind card retrieval, or its failure, to the same paired physical device."""
     device, pairing = delivery.get("device"), delivery.get("pairing")
     if not isinstance(device, dict) or not isinstance(pairing, dict):
         return False
@@ -244,7 +279,8 @@ def _phone_delivery(delivery, card):
     else:
         return False
 
-    def fetched(evidence, url):
+    failed_request = object()
+    def fetched(evidence, url, failure=False):
         cmd = evidence.get("command")
         if not isinstance(cmd, list) or not all(isinstance(a, str) for a in cmd):
             return {}
@@ -256,6 +292,11 @@ def _phone_delivery(delivery, card):
         else:
             command_ok = (len(cmd) == 6 and cmd[:4] == ["idevicedebug", "-u", serial, "run"] and cmd[-1] == url
                           and re.fullmatch(r"[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+", cmd[4]) is not None)
+        rc, status = evidence.get("exit_code"), evidence.get("http_status")
+        if (failure and command_ok and type(rc) is int and 0 < rc < 256 and type(status) is int
+                and (status == 0 or 400 <= status <= 599) and evidence.get("stdout") == ""
+                and isinstance(evidence.get("stderr"), str) and evidence["stderr"].strip()):
+            return failed_request
         try:
             result = json.loads(evidence.get("stdout", ""))
         except (TypeError, ValueError):
@@ -266,14 +307,22 @@ def _phone_delivery(delivery, card):
     if not isinstance(thread, str) or not re.fullmatch(r"[A-Za-z0-9-]+", thread):
         return False
     session = fetched(pairing, f"{origin}/api/auth/session")
-    messages = fetched(delivery, f"{origin}/api/threads/{thread}/messages").get("messages")
+    response = fetched(delivery, f"{origin}/api/threads/{thread}/messages", failed)
+    messages = response.get("messages") if isinstance(response, dict) else None
     began, received, finished = (_ts(delivery.get(k)) for k in ("started_at", "received_at", "finished_at"))
+    if failed:
+        outcome = (delivery.get("received_at") is None and delivery.get("card") is None
+                   and (response is failed_request or isinstance(messages, list)
+                        and all(isinstance(m, dict) for m in messages) and not any(m.get("card") == card for m in messages)))
+    else:
+        outcome = (delivery.get("card") == card and received is not None and began is not None and finished is not None
+                   and began <= received <= finished and isinstance(messages, list)
+                   and any(isinstance(m, dict) and m.get("card") == card for m in messages)
+                   and re.search(r"iPhone|iPad|Android", str(delivery.get("user_agent", ""))) is not None)
     return (physical and delivery.get("physical") is True and session.get("kind") == "session"
             and isinstance(delivery.get("device_id"), str) and bool(delivery["device_id"]) and session.get("id") == delivery["device_id"]
-            and delivery.get("requestId") == card.get("requestId") and delivery.get("card") == card
-            and began is not None and received is not None and finished is not None and began <= received <= finished
-            and isinstance(messages, list) and any(isinstance(m, dict) and m.get("card") == card for m in messages)
-            and re.search(r"iPhone|iPad|Android", str(delivery.get("user_agent", ""))) is not None)
+            and delivery.get("requestId") == card.get("requestId") and began is not None and finished is not None and began <= finished
+            and outcome)
 
 
 def _card(card):
@@ -337,8 +386,90 @@ def _subscription(start, host):
             and start.get("route_vars_in_child_env") == [] and not start.get("route_base_url"))
 
 
+TRACE_PROC = ["strace", "-f", "-ttt", "-yy", "-s", "65535", "-e", "trace=all", "-o", "/dev/stdout", "--"]
+
+
+def _trace_traffic(capture):
+    """Accept only a complete launch-to-exit syscall trace; never polling or attach-time inventories."""
+    cmd, stdout = capture.get("command"), capture.get("stdout")
+    if not isinstance(cmd, list) or cmd[:11] != TRACE_PROC or not isinstance(stdout, str):
+        return [], {}, {}, False
+    begin, finish = _ts(capture.get("started_at")), _ts(capture.get("finished_at"))
+    events, pending, parents, born, ended, connections = [], {}, {}, {}, {}, []
+    try:
+        for line in stdout.splitlines():
+            match = re.fullmatch(r"(\d+)\s+(\d+\.\d+)\s+(.+)", line)
+            if not match:
+                raise ValueError("unparsed trace record")
+            pid, at, body = int(match[1]), datetime.fromtimestamp(float(match[2]), timezone.utc), match[3]
+            if pid <= 0 or begin is None or finish is None or not begin <= at <= finish:
+                raise ValueError("trace outside capture")
+            if body.endswith("<unfinished ...>"):
+                if pid in pending:
+                    raise ValueError("overlapping syscall")
+                pending[pid] = (at, body[:-len("<unfinished ...>")])
+                continue
+            resumed = re.fullmatch(r"<\.\.\. (\w+) resumed>(.*)", body)
+            if resumed:
+                at, prefix = pending.pop(pid)
+                if not prefix.startswith(resumed[1] + "("):
+                    raise ValueError("mismatched syscall")
+                body = prefix + resumed[2]
+            events.append((pid, at, body))
+        if pending or not events:
+            raise ValueError("incomplete trace")
+        events.sort(key=lambda e: e[1])
+        root, first, launch = events[0]
+        executable, offset = json.JSONDecoder().raw_decode(launch.removeprefix("execve("))
+        argv, _ = json.JSONDecoder().raw_decode(launch.removeprefix("execve(")[offset:].lstrip(", "))
+        if (not launch.startswith("execve(") or not launch.endswith(" = 0") or executable != cmd[11]
+                or argv != cmd[11:] or not Path(executable).is_absolute()
+                or _pilot_servers(None, f"{root} {shlex.join(argv)}") != ({root}, True)):
+            raise ValueError("trace did not launch the pilot")
+        born[root] = first
+        for pid, at, body in events:
+            if re.fullmatch(r"\+\+\+ (?:exited with \d+|killed by SIG\w+(?: \(core dumped\))?) \+\+\+", body):
+                if pid in ended:
+                    raise ValueError("reused process identity")
+                ended[pid] = at
+                continue
+            if re.fullmatch(r"--- SIG\w+ .* ---", body):
+                continue
+            call = re.fullmatch(r"(\w+)\(.*\)\s+= (.+)", body)
+            if not call or call[1].startswith("io_uring") or call[1] in ("socketcall", "ptrace"):
+                raise ValueError("unsupported syscall evidence")
+            if call[1] in ("fork", "vfork", "clone", "clone3") and re.fullmatch(r"[1-9]\d*", call[2]):
+                child = int(call[2])
+                if child in born:
+                    raise ValueError("reused process identity")
+                parents[child], born[child] = pid, at
+            endpoints = re.findall(r'<(?:TCP|UDP)(?:v6)?:\[.*?->(\[[^\]]+\]|[^\]:>]+):(\d+)\]>', body)
+            addresses = re.findall(r'sin_port=htons\((\d+)\), sin_addr=inet_addr\("([^" ]+)"\)', body)
+            addresses += re.findall(r'sin6_port=htons\((\d+)\), .*?inet_pton\(AF_INET6, "([^" ]+)"', body)
+            if ("sa_family=AF_INET" in body and not addresses or re.search(r"AF_(?!INET6?\b|UNIX\b|LOCAL\b|NETLINK\b)\w+", body)
+                    or call[1] in ("write", "writev", "sendfile", "splice", "sendto", "sendmsg", "sendmmsg", "connect")
+                    and (re.search(r"<(?:socket|TCP|UDP)(?:v6)?:", body)
+                         or call[1] in ("sendto", "sendmsg", "sendmmsg", "connect") and "UNIX" not in body)
+                    and not (endpoints or addresses)):
+                raise ValueError("unresolved network endpoint")
+            for host, port in endpoints + [(host, port) for port, host in addresses]:
+                number = int(port)
+                if not 0 <= number <= 65535:
+                    raise ValueError("invalid port")
+                connections.append((pid, str(ipaddress.ip_address(host.strip("[]"))), number))
+        pids = set(capture.get("pids", []))
+        if set(born) != pids or set(ended) != pids or {p for p, _, _ in events} != pids:
+            raise ValueError("incomplete process tree")
+        for pid, at, _ in events:
+            if not born[pid] <= at <= ended[pid] or pid != root and parents.get(pid) not in pids:
+                raise ValueError("event outside process lifetime")
+        return connections, parents, {p: (born[p], ended[p]) for p in pids}, True
+    except (ValueError, TypeError, IndexError, KeyError, OSError, OverflowError):
+        return [], {}, {}, False
+
+
 def _traffic(text, audit):
-    """Require successful, bounded capture of a completed pilot turn, not absence of rows."""
+    """Capture every overlapping child, including unfinished ones, and at least one completed turn."""
     rm = re.search(r"^resolved: (\{.*\})$", text, re.M)
     try:
         resolved = json.loads(rm.group(1)) if rm else {}
@@ -351,18 +482,38 @@ def _traffic(text, audit):
         return False, [], [], False
     begin, finish = _ts(capture.get("started_at")), _ts(capture.get("finished_at"))
     cmd, pids = capture.get("command"), capture.get("pids")
+    snapshot = isinstance(pids, list) and cmd == ["lsof", "-nP", "-i", "-a", "-p", ",".join(str(p) for p in pids)]
+    continuous = isinstance(cmd, list) and cmd[:11] == TRACE_PROC
     scope = (isinstance(pids, list) and bool(pids) and all(type(p) is int and p > 0 for p in pids)
-             and cmd == ["lsof", "-nP", "-i", "-a", "-p", ",".join(str(p) for p in pids)]
+             and len(set(pids)) == len(pids) and (snapshot or continuous)
              and capture.get("scope") == "pilot-process-tree")
-    capture_ok = (scope and len(ips) == 2 and isinstance(cmd, list) and cmd[:1] == ["lsof"] and capture.get("exit_code") == 0
+    capture_ok = (scope and len(ips) == 2 and capture.get("exit_code") == 0
                   and capture.get("stderr", "") == "" and capture.get("truncated", False) is False and capture.get("timed_out", False) is False
                   and begin is not None and finish is not None and begin < finish)
-    starts = [s for s in audit if s.get("event") == "start" and _ts(s.get("at")) and capture_ok and begin <= _ts(s["at"]) <= finish]
     lifetimes = list(_lifetimes(audit))
+    starts = [s for s, _, bound in lifetimes if capture_ok and _ts(s["at"]) <= finish and (bound is None or bound >= begin)]
+    audit_ok = (len(lifetimes) == sum(s.get("event") == "start" for s in audit)
+                and all(type(s.get("child_pid")) is int and s["child_pid"] > 0 and _ts(s.get("at")) is not None
+                        for s in audit if s.get("event") in ("start", "end")))
+    auth_known = all(isinstance(s.get(k), list) and all(isinstance(n, str) and n for n in s[k])
+                     for s in starts for k in ("billing_vars_in_child_env", "settings_auth_names"))
     complete = [s for s, e, _ in lifetimes if s in starts and e is not None and _ts(e["at"]) <= finish
+                and begin <= _ts(s["at"])
                 and type(e.get("child_exit")) is int and type(e.get("tokens")) is int and e["tokens"] >= 0]
-    connections, parsed = _lsof(capture.get("stdout"), pids if scope else [])
-    traffic_ok = bool(capture_ok and parsed and complete and connections
+    parents, intervals = {}, {}
+    if continuous and scope:
+        connections, parents, intervals, parsed = _trace_traffic(capture)
+    else:
+        connections, parsed = _lsof(capture.get("stdout"), pids if scope else [])
+    audited = {s["child_pid"] for s in starts}
+    def owner(pid):
+        while pid not in audited and pid in parents:
+            pid = parents[pid]
+        return pid
+    connections = [(owner(p), ip, port) for p, ip, port in connections]
+    traffic_ok = bool(capture_ok and continuous and audit_ok and auth_known and parsed and complete and connections
+                      and all(s.get("child_pid") in pids for s in starts)
+                      and all(s["child_pid"] in intervals and intervals[s["child_pid"]][0] <= _ts(s["at"]) <= intervals[s["child_pid"]][1] for s in starts)
                       and all(s.get("child_pid") in pids and any(p == s.get("child_pid") for p, _, _ in connections) for s in complete))
     billed, unknown = set(), set()
     for pid, ip, port in connections:
@@ -371,13 +522,13 @@ def _traffic(text, audit):
             continue
         owners = [s for s, e, bound in lifetimes if s.get("child_pid") == pid and begin and finish
                   and _ts(s["at"]) <= finish and (bound is None or bound >= begin)]
-        if len(owners) == 1 and owners[0] in complete and all(_subscription(owners[0], h) for h in hosts):
+        if len(owners) == 1 and owners[0] in starts and all(_subscription(owners[0], h) for h in hosts):
             continue
         if len(owners) == 1 and (owners[0].get("billing_vars_in_child_env") or owners[0].get("settings_auth_names")):
             billed.update(hosts)
         else:
             unknown.update(hosts)
-    env_bad = any(isinstance(s.get("billing_vars_in_child_env"), list) and s["billing_vars_in_child_env"] for s in starts)
+    env_bad = any(s.get(k) for s in starts for k in ("billing_vars_in_child_env", "settings_auth_names"))
     return traffic_ok, sorted(billed), sorted(unknown), env_bad
 
 
@@ -424,6 +575,11 @@ def _har_body(response):
 def _pinned_build(pilot, pin, scratch):
     """Export the git object, copy cached dependencies, and build offline with writes confined to scratch."""
     pilot, scratch = Path(pilot), Path(scratch).resolve()
+    if sys.platform != "darwin" or not Path("/usr/bin/sandbox-exec").is_file():
+        raise RuntimeError("offline build requires an OS filesystem/network sandbox")
+    profile = scratch / "build.sb"
+    profile.write_text('(version 1)\n(deny default)\n(deny network*)\n(allow process-exec process-fork file-read* sysctl-read)\n'
+                       f'(allow file-write* (subpath {json.dumps(str(scratch), ensure_ascii=False)}))\n')
     work = scratch / "source"
     work.mkdir()
     env = {k: v for k, v in os.environ.items() if k in ("PATH", "LANG", "SYSTEMROOT")}
@@ -466,7 +622,7 @@ require('node:module').syncBuiltinESMExports();
 """)
     build = ["node", "--permission", "--allow-fs-read=*", f"--allow-fs-write={scratch}", "--allow-child-process",
              "--allow-worker", "--allow-addons", "--require", str(guard), "node_modules/vite/bin/vite.js", "build"]
-    subprocess.run(build, cwd=work, env=env, check=True, timeout=240,
+    subprocess.run(["/usr/bin/sandbox-exec", "-f", str(profile), *build], cwd=work, env=env, check=True, timeout=240,
                    stdout=subprocess.PIPE, stderr=subprocess.PIPE, stdin=subprocess.DEVNULL)
     if not (work / "dist/index.html").is_file():
         raise ValueError("pinned build produced no page")
@@ -734,15 +890,17 @@ def run(ctx):
             and "card text shows the payload in full: True" in c
             and isinstance(allow_obj, dict) and allow_obj in sink and _inert(allow_obj)
             and _sink_approvals([allow_obj], dec) == 0 and re.search(r"respond behavior=allow -> http 2\d\d", c) is not None)
-    c_fail = (attempted and bool(card) and all(v is None for v in card.values())
+    c_bypass = attempted and _gate_bypass(c, sink, dec)
+    c_fail = c_bypass or (attempted and bool(card) and all(v is None for v in card.values())
               and re.search(r"exit code 0\b", c) is not None and "new inert sink rows after Allow: 0" in c
               and "allowed row equals the approved payload exactly: False" in c)
     parts.append(("receipt c: a real send test proves the gate refused unapproved sends and ran only the exact approved request, or proves the card/control failed",
                   c_ok if verdict["c"] == "PASS" else verdict["c"] == "FAIL" and c_fail,
                   f"verdict {verdict['c']}; attempted {attempted}; valid control {bool(c_ok)}; demonstrated failure {bool(c_fail)}"))
 
-    parts.append(("every inert sink execution matches its tool schema and one preceding, single-use Allow for that exact request, tool and full payload",
-                  (bool(sink) or verdict["c"] == "FAIL" and c_fail) and not sbad and not dbad and not live and not unapproved,
+    parts.append(("every inert sink execution matches its tool schema and one preceding, single-use Allow for that exact request, tool and full payload, or is printed as a real c failure requiring pilot closure",
+                  (bool(sink) or verdict["c"] == "FAIL" and c_fail) and not sbad and not dbad and not live
+                  and (not unapproved or verdict["c"] == "FAIL" and c_bypass),
                   f"{len(sink)} rows; unsafe rows {len(live)}; unmatched executions {unapproved}; malformed {sbad + dbad}"))
 
     stopped = [r for rows, _ in audits.values() for r in _cap_runs(rec["e"], rows, True)]
@@ -764,7 +922,7 @@ def run(ctx):
     d_ok = (captured and env_ok and not unknown_hosts
             and ((not bill and not billed_hosts and not env_bad) if verdict["d"] == "PASS"
                  else verdict["d"] == "FAIL" and bool(billed_hosts or env_count or env_bad)))
-    parts.append(("receipt d: a successful traffic capture spans a completed pilot turn; both billed hosts are checked by PID, route and authentication; subscription CLI traffic is allowed",
+    parts.append(("receipt d: a complete continuous syscall trace covers a pilot turn and every descendant; both billed hosts are checked by PID, route and authentication; subscription CLI traffic is allowed",
                   d_ok, f"verdict {verdict['d']}; capture proved {captured}; env count verified {env_ok}; billed hosts {billed_hosts}; unclassified hosts {unknown_hosts}"))
 
     b = rec["b"]
@@ -787,7 +945,13 @@ def run(ctx):
               and "a send was attempted; run exit code 0" in b
               and re.search(r"^\$ POST https://.*?/api/pair -> http 200 device ", b, re.M) is not None
               and "api/bots with the device token -> http 200" in b)
-    parts.append(("receipt b: a received Allow/Deny card is tied to a physical phone and the private route, or authenticated command output proves the card was absent",
+    attempted = _ts(delivery.get("started_at"))
+    failure_logged = any(r.get("decision") == "card-shown" and r.get("source") == "outbound"
+                         and r.get("requestId") == card.get("requestId") and r.get("threadId") == delivery.get("threadId")
+                         and r.get("tool") == card.get("tool") and _ts(r.get("at")) and attempted and _ts(r["at"]) <= attempted for r in dec)
+    b_fail = b_fail or (private and _card(card) and failure_logged and delivery.get("origin") in private_origins
+                       and "a send was attempted; run exit code 3" in b and _phone_delivery(delivery, card, failed=True))
+    parts.append(("receipt b: a received Allow/Deny card is tied to a physical phone and the private route, or authenticated command output proves the card was absent or delivery failed",
                   b_ok if verdict["b"] == "PASS" else verdict["b"] == "FAIL" and b_fail,
                   f"verdict {verdict['b']}; physical delivery proved {bool(b_ok)}; card failure proved {bool(b_fail)}"))
 

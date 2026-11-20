@@ -1,4 +1,5 @@
 """A4: the folder map, indexes, .gitignore and the stack and routing documents."""
+from html.parser import HTMLParser
 import mimetypes
 import re
 import shutil
@@ -8,9 +9,9 @@ from verify import checklib
 
 
 PLACEHOLDER = re.compile(r"<|NN|vN|YYYY|Www|\*")
-OUTPUT_MEDIA = set(".aac .aif .aiff .alac .avi .avif .bmp .flac .gif .heic .heif .jpeg .jpg .m2ts .m4a .m4v "
+OUTPUT_MEDIA = set(".aac .aif .aiff .alac .ass .avi .avif .bmp .dfxp .flac .gif .heic .heif .jpeg .jpg .m2ts .m4a .m4v "
                    ".mkv .mov .mp3 .mp4 .mpeg .mpg .mts .mxf .oga .ogg .ogv .opus .png .svg .tif .tiff .ts "
-                   ".wav .webm .webp .wma .wmv".split())
+                   ".sbv .scc .smi .srt .ssa .stl .sub .sup .ttml .vtt .wav .webm .webp .wma .wmv".split())
 MARKDOWN = re.compile(r"(?P<ticks>`+)(?P<code>.*?)(?P=ticks)"
                       r"|(?<!\w)(?P<mark>\*\*|__|~~|\*|_)(?P<style>\S(?:.*?\S)?)(?P=mark)(?!\w)"
                       r"|\[(?P<label>[^\]]+)\]\([^)]+\)")
@@ -86,7 +87,39 @@ def _file_mime(ctx, f):
 def _output_media(ctx, f):
     if f.suffix.lower() in OUTPUT_MEDIA or (mimetypes.guess_type(f.name)[0] or "").startswith(("audio/", "image/", "video/")):
         return True
-    return _file_mime(ctx, f).startswith(("audio/", "image/", "video/"))
+    if _file_mime(ctx, f).startswith(("audio/", "image/", "video/")):
+        return True
+    tmp = checklib.tempdir("a4-probe-")
+    try:
+        source = tmp / "output"  # Probe the bytes without filename-based format hints.
+        shutil.copyfile(f, source)
+        with source.open("rb") as media:
+            header = media.read(20)
+        demuxer = "concat" if header.startswith(b"ffconcat version 1.0") else "hls" if header.startswith(b"#EXTM3U") else None
+        options = ["-f", demuxer] if demuxer else []
+        if demuxer:
+            source = f.resolve()  # Playlists resolve segments relative to their own location.
+        if demuxer == "concat":
+            options += ["-safe", "0"]
+        result = ctx.sh(["ffprobe", "-v", "quiet", "-protocol_whitelist", "file,pipe", "-show_streams", "-show_error",
+                         "-of", "json", *options, str(source)], timeout=120)
+    finally:
+        checklib.rmtree(tmp)
+    failure = f"cannot inspect output streams: {ctx.rel(f)}"
+    if result.timed_out or result.truncated or result.rc not in (0, 1):
+        raise checklib.MeasureError(failure)
+    try:
+        probe = result.json()
+    except ValueError as exc:
+        raise checklib.MeasureError(failure) from exc
+    if isinstance(probe, dict):
+        streams, error = probe.get("streams"), probe.get("error")
+        if result.ok and not error and isinstance(streams, list) and all(isinstance(s, dict) for s in streams):
+            return any(s.get("codec_type") in ("audio", "video", "subtitle") for s in streams)
+        # AVERROR_INVALIDDATA identifies non-media bytes, unlike a failed measurement.
+        if result.rc == 1 and streams in (None, []) and isinstance(error, dict) and error.get("code") == -1094995529:
+            return False
+    raise checklib.MeasureError(failure)
 
 
 def _ds_store(data):
@@ -182,22 +215,105 @@ def _ds_store(data):
 
 def _asset_metadata(ctx, f, rel, index_ok):
     if rel == "INDEX.json":
-        return index_ok
-    if rel == "audio/LICENCES.md":
+        metadata = index_ok
+    elif rel == "audio/LICENCES.md":
         ctx.sha(f)
-        return _file_mime(ctx, f).startswith("text/")
-    if f.name == ".gitkeep":
+        metadata = _file_mime(ctx, f).startswith("text/")
+    elif f.name == ".gitkeep":
         return f.stat().st_size == 0
-    if f.name == ".DS_Store":
+    elif f.name == ".DS_Store":
         ctx.sha(f)
-        return _ds_store(f.read_bytes())
-    return False
+        metadata = _ds_store(f.read_bytes())
+    else:
+        return False
+    if not metadata:
+        return False
+    result = ctx.sh(["ffprobe", "-v", "quiet", "-protocol_whitelist", "file,pipe", "-show_streams", "-show_error",
+                     "-of", "json", str(f.resolve())], timeout=120)
+    if result.timed_out or result.truncated or result.rc not in (0, 1):
+        return False
+    try:
+        probe = result.json()
+    except ValueError:
+        return False
+    if not isinstance(probe, dict):
+        return False
+    streams, error = probe.get("streams"), probe.get("error")
+    if result.ok:
+        return not error and isinstance(streams, list) and all(isinstance(s, dict) and
+            s.get("codec_type") not in ("audio", "video", "subtitle") for s in streams)
+    # AVERROR_INVALIDDATA is expected for genuine metadata, not a failed measurement.
+    return streams in (None, []) and isinstance(error, dict) and error.get("code") == -1094995529
+
+
+def _visible_md(text):
+    class Visible(HTMLParser):
+        void = set("area base br col embed hr img input link meta param source track wbr".split())
+        hidden = set("script style template head noscript iframe noembed noframes title".split())
+        blocks = set("article aside blockquote div footer h1 h2 h3 h4 h5 h6 header li ol p section ul".split())
+
+        def __init__(self):
+            super().__init__(convert_charrefs=False)
+            self.stack, self.parts = [], []
+
+        def handle_starttag(self, tag, attrs):
+            attrs = dict(reversed(attrs))
+            style = re.sub(r"/\*.*?\*/", "", attrs.get("style") or "", flags=re.S)
+            hidden = (self.stack and self.stack[-1][1]) or tag in self.hidden or "hidden" in attrs or bool(re.search(
+                r"(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*(?:hidden|collapse))\s*(?:!important\s*)?(?:;|$)", style, re.I))
+            if tag not in self.void:
+                self.stack.append((tag, bool(hidden)))
+            self.parts.append("\n" * self.get_starttag_text().count("\n") + ("\n\n" if tag in self.blocks else ""))
+
+        handle_startendtag = handle_starttag  # HTML ignores self-closing syntax on non-void elements.
+
+        def handle_endtag(self, tag):
+            for i in range(len(self.stack) - 1, -1, -1):
+                if self.stack[i][0] == tag:
+                    if not any(t in self.hidden for t, _ in self.stack[i + 1:]):
+                        del self.stack[i:]
+                    break
+            if tag in self.blocks:
+                self.parts.append("\n\n")
+
+        def handle_data(self, data):
+            self.parts.append("\n" * data.count("\n") if self.stack and self.stack[-1][1] else data)
+
+        def handle_comment(self, data):
+            self.parts.append("\n" * data.count("\n"))
+
+        def handle_entityref(self, name):
+            self.handle_data(f"&{name};")
+
+        def handle_charref(self, name):
+            self.handle_data(f"&#{name};")
+
+    parser = Visible()
+    code = re.compile(r"\\[^\n]|^ {0,3}(?P<fence>`{3,}(?=[^`\n]*(?:\n|$))|~{3,})[^\n]*(?:\n|$)"
+                      r"|(?<!`)(?P<ticks>`+)(?!`)(?:(?!\n[ \t]*\n).)*?(?<!`)(?P=ticks)(?!`)", re.M | re.S)
+    pos = 0
+    while match := code.search(text, pos):
+        parser.feed(text[pos:match.start()])
+        end = match.end()
+        # Code is literal text, except inside real HTML attributes, comments or hidden elements.
+        if (match["fence"] or match["ticks"]) and not parser.rawdata and not (parser.stack and parser.stack[-1][1]):
+            if fence := match["fence"]:
+                close = re.search(r"^ {0,3}" + re.escape(fence[0]) + "{" + str(len(fence)) + r",}[ \t]*(?:\n|$)",
+                                  text[end:], re.M)
+                end = end + close.end() if close else len(text)
+            parser.handle_data(text[match.start():end])
+        else:
+            parser.feed(match.group())
+        pos = end
+    parser.feed(text[pos:])
+    # Unclosed HTML remains buffered and cannot supply documentation.
+    return "".join(parser.parts)
 
 
 def _readme_entries(text):
     """Keep table rows, paragraphs and complete list items separate."""
     entry, indent, blank, table = [], None, False, False
-    lines = text.expandtabs().splitlines()
+    lines = _visible_md(text).expandtabs().splitlines()
     for n, line in enumerate(lines):
         stripped = line.strip()
         if not stripped:
@@ -228,15 +344,54 @@ def _readme_pairs(text, ids):
     if not ids:
         return set()
     names = "|".join(re.escape(i) for i in sorted(ids, key=len, reverse=True))
-    token = re.compile(r"(?<![\w./-])(?P<id>" + names + r")(?![\w./-])"
-                       r"|(?<![\w-])(?P<sha>[0-9a-f]{64})(?![\w-])")
+    token = re.compile(r"(?<![\w./\\-])(?P<id>" + names + r")(?![\w/\\-]|\.(?!\s|$))"
+                       r"|(?<![\w-])(?P<sha>[0-9a-fA-F]{64})(?![\w-])")
     pairs = set()
-    for entry in (clause for block in _readme_entries(text) for clause in block.split(";")):
-        ts = list(token.finditer(entry))
-        for a, b in zip(ts[::2], ts[1::2]):
-            if {a.lastgroup, b.lastgroup} == {"id", "sha"}:
-                i, h = (a, b) if a.lastgroup == "id" else (b, a)
-                pairs.add((i.group(), h.group()))
+    lines, prose, columns = _visible_md(text).splitlines(), [], None
+    for n, line in enumerate(lines):
+        table_line = "|" in line and not re.match(r"^\s*(?:[-+*]|\d+[.)]|#{1,6})\s+", line)
+        if table_line and n + 1 < len(lines) and re.fullmatch(
+                r"\|?\s*:?-+:?\s*(?:\|\s*:?-+:?\s*)+\|?", lines[n + 1].strip()):
+            headers = [re.sub(r"[\s-]+", "", c.lower()) for c in _md_cells(line)]
+            id_cols = [i for i, c in enumerate(headers) if c in ("id", "assetid")]
+            hash_cols = [i for i, c in enumerate(headers) if c == "assetsha256"] or [
+                i for i, c in enumerate(headers) if c == "sha256"]
+            columns = (id_cols[0], hash_cols[0]) if len(id_cols) == len(hash_cols) == 1 else ()
+        elif columns is not None and table_line:
+            cells = _md_cells(line)
+            if columns and max(columns) < len(cells):
+                asset_id, digest = (cells[i] for i in columns)
+                if asset_id in ids and re.fullmatch(r"[0-9a-fA-F]{64}", digest):
+                    pairs.add((asset_id, digest.lower()))
+        else:
+            columns = None
+            prose.append(line)
+            continue
+        prose.append("")
+    for entry in (clause for block in _readme_entries("\n".join(prose)) for clause in _md_text(block).split(";")):
+        matches = list(token.finditer(entry))
+        roles = [m.lastgroup for m in matches]
+        for i, match in enumerate(matches):
+            if roles[i] == "id" and re.fullmatch(r"[0-9a-fA-F]{64}", match.group()):
+                label = re.search(r"\b(sha[- ]?256|(?:asset[- ]?)?id)\s*[:=]?\s*$", entry[:match.start()], re.I)
+                roles[i] = ("sha" if label[1].lower().startswith("sha") else "id") if label else None
+        if len(matches) == 2:
+            for i in range(2):
+                if roles[i] is None:
+                    other = roles[1 - i]
+                    roles[i] = ("sha" if other == "id" else "id") if other else ("id" if i == 0 else "sha")
+        pending, kind = set(), None
+        for match, role in zip(matches, roles):
+            role = role or match.lastgroup
+            current = match.group().lower() if role == "sha" else match.group()
+            if pending and kind != role:
+                if len(pending) == 1:
+                    value = next(iter(pending))
+                    pairs.add((value, current) if kind == "id" else (current, value))
+                pending, kind = set(), None
+            else:
+                pending.add(current)
+                kind = role
     return pairs
 
 
@@ -261,7 +416,7 @@ def _md_cells(line):
 def _md_rows(text, fields=None, *, named=False):
     """Rows of tables with a Fallback column: (selected or named cells, fallback cell)."""
     rows, fb, selected = [], None, []
-    lines = text.splitlines()
+    lines = _visible_md(text).splitlines()
     for n, ln in enumerate(lines):
         if "|" not in ln:
             fb = None
@@ -283,7 +438,8 @@ def _md_rows(text, fields=None, *, named=False):
 
 def _filled(fallback):
     f = fallback.strip().strip("`").lower()
-    return bool(f) and f not in ("tbd", "todo", "?", "-", "n/a", "unknown")
+    return bool(f) and f not in ("?", "-", "n/a") and not re.search(
+        r"\b(?:tbd|todo|unknown|to\s+be\s+(?:determined|decided|chosen|confirmed))\b", f)
 
 
 def run(ctx):

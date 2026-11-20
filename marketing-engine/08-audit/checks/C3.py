@@ -5,12 +5,19 @@ import sys
 import tempfile
 from collections import Counter, defaultdict
 from datetime import date, timedelta
-from decimal import Decimal
+from decimal import Decimal, ROUND_HALF_EVEN
 from urllib.parse import urlparse
 
 CAP = {"devin": 40, "alex": 15, "meagan": 15}
+ALLOWED = {"pillar": ("story", "decisions", "aeo", "build", "human"), "owner": tuple(CAP),
+           "status": ("planned", "scripted", "approved", "filmed", "posted", "skipped")}
 KEY = re.compile(r"ZAB-[1-9]\d*")
 NUMBER = r"(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?"
+
+
+def reconciled_hours(hours):
+    # Weekly float sums reconcile to nine decimal places; caps use unrounded values.
+    return Decimal(str(hours)).quantize(Decimal("0.000000001"), rounding=ROUND_HALF_EVEN)
 
 
 def normalized_hours(hours):
@@ -46,8 +53,11 @@ def rendered_hours_errors(rows, weeks, html_by, html_weeks):
         monday = (day - timedelta(days=day.weekday())).isoformat()
         for person, hours in zip(CAP, values):
             displayed[monday][person] += hours
-    if Counter(w.get("week") for w in html_weeks) != Counter(weeks.keys()):
-        bad.append("displayed weeks are missing, duplicated or unexpected")
+    if displayed != weeks or any(h > CAP[p] for totals in displayed.values() for p, h in totals.items()):
+        bad.append("displayed daily hours do not reconcile with weekly sums or exceed 40/15/15")
+    labels = Counter(w.get("week") for w in html_weeks)
+    if any(n != 1 or w not in weeks for w, n in labels.items()):
+        bad.append("displayed weeks are duplicated or unexpected")
     for week in html_weeks:
         monday, totals = week.get("week", ""), {}
         if monday not in weeks or not re.match(rf"Week of {re.escape(monday[5:])}\b", week.get("label", ""), re.I):
@@ -60,7 +70,8 @@ def rendered_hours_errors(rows, weeks, html_by, html_weeks):
                 continue
             person, hours, cap = match[1].lower(), Decimal(match[2]), Decimal(match[3])
             if (person in totals or not hours.is_finite() or cap != CAP[person] or hours > cap
-                    or hours != displayed[monday][person] or hours != weeks[monday][person]):
+                    or any(reconciled_hours(hours) != reconciled_hours(total)
+                           for total in (displayed[monday][person], weeks[monday][person]))):
                 bad.append(f"{monday}: {person} displayed weekly hours or limit differ")
             totals[person] = hours
         if set(totals) != set(CAP):
@@ -91,10 +102,13 @@ def ticket_link_ok(url, key, pattern):
 
 
 def rendered_rows(html):
-    """Measure the loaded DOM with scripts enabled, requests blocked and the browser profile in scratch."""
+    """Measure the scripted DOM in an isolated world, with requests blocked and the profile in scratch."""
+    from base64 import b64encode
+    from io import BytesIO
+    from PIL import Image, ImageChops
     from _lib import envsafe
-    from playwright.sync_api import sync_playwright
-    attempts = []
+    from playwright.sync_api import TimeoutError, sync_playwright
+    attempts, navigation = [], None
     with tempfile.TemporaryDirectory(prefix="verify-c3-") as tmp, sync_playwright() as pw:
         env = envsafe.tool_env()
         env.update({k: tmp for k in ("TMPDIR", "XDG_CACHE_HOME", "XDG_CONFIG_HOME")})
@@ -102,8 +116,14 @@ def rendered_rows(html):
                 service_workers="block", accept_downloads=False, downloads_path=tmp, env=env,
                 args=["--disable-background-networking"], viewport={"width": 1440, "height": 1000}) as browser:
             def block(route):
-                attempts.append(True)
-                route.abort()
+                request = route.request
+                if (navigation is not None and request.is_navigation_request()
+                        and request.resource_type == "document" and request.method == "GET"):
+                    navigation.append(request.url)
+                    route.fulfill(status=200, content_type="text/html", body="<!doctype html><title>Inert ticket</title>")
+                else:
+                    attempts.append(True)
+                    route.abort()
             def block_socket(socket):
                 attempts.append(True)
                 socket.close()
@@ -111,18 +131,57 @@ def rendered_rows(html):
             browser.route_web_socket("**/*", block_socket)
             page = browser.pages[0]
             page.set_content(html, wait_until="load", timeout=15000)
-            rows = page.evaluate(r"""() => {
+            client = browser.new_cdp_session(page)
+            frame = client.send("Page.getFrameTree")["frameTree"]["frame"]["id"]
+            world = client.send("Page.createIsolatedWorld", {"frameId": frame, "worldName": "verify-c3"})["executionContextId"]
+            def measure(function, argument=None):
+                result = client.send("Runtime.callFunctionOn", {
+                    "executionContextId": world, "functionDeclaration": function,
+                    "arguments": [{"value": argument}], "awaitPromise": True, "returnByValue": True})
+                if result.get("exceptionDetails"):
+                    raise ValueError("calendar visibility measurement failed")
+                return result["result"].get("value")
+            def shot():
+                return Image.open(BytesIO(page.screenshot(full_page=True, animations="disabled"))).convert("RGB")
+            original = shot()
+            saved = measure("""() => [...document.querySelectorAll('*')].map(e => {
+                const saved = e.getAttribute('style');
+                for (const p of ['-webkit-text-fill-color', '-webkit-text-stroke-color', 'text-shadow'])
+                    e.style.setProperty(p, p === 'text-shadow' ? 'none' : 'transparent', 'important');
+                return saved;
+            })""")
+            background = shot()
+            measure("""saved => [...document.querySelectorAll('*')].forEach((e, i) => {
+                if (saved[i] === null) e.removeAttribute('style'); else e.setAttribute('style', saved[i]);
+            })""", saved)
+            if original.size != background.size:
+                raise ValueError("calendar geometry changed during text measurement")
+            channels = ImageChops.difference(original, background).split()
+            ink = ImageChops.lighter(ImageChops.lighter(channels[0], channels[1]), channels[2])
+            buffer = BytesIO()
+            ink.save(buffer, format="PNG")
+            rows = measure(r"""async png => {
+                const img = new Image(); img.src = 'data:image/png;base64,' + png;
+                await img.decode();
+                const mask = document.createElement('canvas'); mask.width = img.width; mask.height = img.height;
+                const pixels = mask.getContext('2d', {willReadFrequently:true}); pixels.drawImage(img, 0, 0);
+                const distinct = r => {
+                    const x = Math.max(0, Math.floor(r.x + scrollX)), y = Math.max(0, Math.floor(r.y + scrollY));
+                    const w = Math.min(mask.width, Math.ceil(r.right + scrollX)) - x;
+                    const h = Math.min(mask.height, Math.ceil(r.bottom + scrollY)) - y;
+                    if (w <= 0 || h <= 0) return false;
+                    const data = pixels.getImageData(x, y, w, h).data;
+                    for (let i = 0; i < data.length; i += 4) if (data[i]) return true;
+                    return false;
+                };
                 const paint = document.createElement('canvas').getContext('2d', {willReadFrequently:true});
+                const alpha = color => {
+                    paint.clearRect(0, 0, 1, 1); paint.fillStyle = color; paint.fillRect(0, 0, 1, 1);
+                    return paint.getImageData(0, 0, 1, 1).data[3];
+                };
                 // Noninteractive overlays still cover text and must participate in hit testing.
                 document.querySelectorAll('*').forEach(e => e.style.setProperty('pointer-events', 'auto', 'important'));
-                const visible = el => {
-                    const style = getComputedStyle(el);
-                    if (el.closest('script,style,template,noscript') || style.visibility !== 'visible')
-                        return false;
-                    paint.clearRect(0, 0, 1, 1);
-                    paint.fillStyle = style.webkitTextFillColor || style.color;
-                    paint.fillRect(0, 0, 1, 1);
-                    if (!paint.getImageData(0, 0, 1, 1).data[3]) return false;
+                const paintedLayer = el => {
                     for (let e = el; e; e = e.parentElement) {
                         const s = getComputedStyle(e);
                         if (s.display === 'none' || s.contentVisibility === 'hidden' || +s.opacity === 0) return false;
@@ -130,25 +189,61 @@ def rendered_rows(html):
                     }
                     return true;
                 };
+                const unpaintedBox = el => {
+                    const s = getComputedStyle(el);
+                    return el.namespaceURI === 'http://www.w3.org/1999/xhtml' && !el.shadowRoot &&
+                        !el.localName.includes('-') &&
+                        !el.matches('img,canvas,video,audio,iframe,object,embed,input,textarea,select,button,meter,progress,summary') &&
+                        ![...el.childNodes].some(n => n.nodeType === Node.TEXT_NODE && /\S/.test(n.textContent)) &&
+                        [s.content, getComputedStyle(el, '::before').content, getComputedStyle(el, '::after').content]
+                            .every(c => c === 'none' || c === 'normal') &&
+                        !alpha(s.backgroundColor) && s.backgroundImage === 'none' && s.borderImageSource === 'none' &&
+                        s.boxShadow === 'none' && s.filter === 'none' && s.backdropFilter === 'none' &&
+                        s.display !== 'list-item' &&
+                        (s.outlineStyle === 'none' || !parseFloat(s.outlineWidth) || !alpha(s.outlineColor)) &&
+                        ['Top', 'Right', 'Bottom', 'Left'].every(side =>
+                            !parseFloat(s['border' + side + 'Width']) || !alpha(s['border' + side + 'Color']));
+                };
+                const unpainted = new Set([...document.querySelectorAll('*')].filter(unpaintedBox));
+                const visible = el => {
+                    const style = getComputedStyle(el);
+                    if (el.closest('script,style,template,noscript') || style.visibility !== 'visible' ||
+                        (style.webkitTextSecurity && style.webkitTextSecurity !== 'none'))
+                        return false;
+                    if (!alpha(style.webkitTextFillColor || style.color)) return false;
+                    return paintedLayer(el);
+                };
                 const text = el => {
                     const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), words = [];
-                    let n;
+                    let n, last = null;
                     while ((n = walker.nextNode())) {
                         const parent = n.parentElement;
-                        if (!n.textContent.trim() || !visible(parent)) continue;
+                        if (!n.textContent || !visible(parent)) continue;
                         parent.scrollIntoView({block:'center', inline:'center', behavior:'instant'});
                         const range = document.createRange();
-                        let shown = '';
-                        // Only the foremost hit proves the character is not covered or clipped.
+                        let shown = '', first = true;
+                        // Ignore empty hit-test boxes; painted layers and clipping still obstruct text.
                         for (let i = 0; i < n.length; i++) {
                             range.setStart(n, i); range.setEnd(n, i + 1);
-                            const painted = [...range.getClientRects()].some(r => r.width > 0 && r.height > 0 &&
-                                document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2) === parent);
-                            shown += painted ? n.textContent[i] : ' ';
+                            const r = [...range.getClientRects()].find(r => r.width > 0 && r.height > 0 &&
+                                document.elementsFromPoint(r.x + r.width / 2, r.y + r.height / 2)
+                                    .find(e => e === parent || (paintedLayer(e) && !unpainted.has(e))) === parent &&
+                                (/\s/.test(n.textContent[i]) || distinct(r)));
+                            if (!r) {
+                                if (/\S/.test(n.textContent[i])) shown += ' ';
+                                continue;
+                            }
+                            const box = {left:r.left + scrollX, right:r.right + scrollX,
+                                         top:r.top + scrollY, bottom:r.bottom + scrollY};
+                            // Node boundaries add no space; rendered line breaks and gaps do.
+                            if (first && last && (Math.min(last.bottom, box.bottom) <= Math.max(last.top, box.top) ||
+                                Math.max(box.left - last.right, last.left - box.right) > 0.5)) shown += ' ';
+                            shown += n.textContent[i];
+                            last = box; first = false;
                         }
                         words.push(shown);
                     }
-                    return words.join(' ').replace(/\s+/g, ' ').trim();
+                    return words.join('').replace(/\s+/g, ' ').trim();
                 };
                 const headers = new Map([...document.querySelectorAll('table')].map(t =>
                     [t, t.tHead?.rows[0] ? [...t.tHead.rows[0].cells].map(text) : []]));
@@ -164,7 +259,33 @@ def rendered_rows(html):
                         hours: [...w.querySelectorAll('.hours .hr')].map(text)
                     }))
                 };
-            }""")
+            }""", b64encode(buffer.getvalue()).decode("ascii"))
+            for ri, row in enumerate(rows["rows"]):
+                for ci, cell in enumerate(row):
+                    accepted = []
+                    for ai, (href, label) in enumerate(cell["links"]):
+                        if not label:
+                            continue
+                        try:
+                            # Activation uses original styles, without the paint probe's hit-test overrides.
+                            probe = browser.new_page()
+                            probe.set_content(html, wait_until="load", timeout=15000)
+                            link = probe.locator("tbody tr").nth(ri).locator(":scope > td, :scope > th").nth(ci).locator("a[href]").nth(ai)
+                            navigation = []
+                            with browser.expect_event("requestfinished", predicate=lambda r: r.is_navigation_request()
+                                                      and r.resource_type == "document", timeout=1000):
+                                link.click(timeout=1000, no_wait_after=True)
+                            if navigation == [href] and any(p.url == href and (p == probe or p.opener() == probe)
+                                                            for p in browser.pages if p != page):
+                                accepted.append([href, label])
+                        except TimeoutError:
+                            continue
+                        finally:
+                            navigation = None
+                            for opened in browser.pages:
+                                if opened != page:
+                                    opened.close()
+                    cell["links"] = accepted
     return rows, bool(attempts) or rows["external"]
 
 
@@ -176,11 +297,11 @@ def run(ctx):
     d0 = date(2026, 11, 23)
     want = [(d0 + timedelta(days=i)).isoformat() for i in range(66)]
     parts.append(("exactly 66 rows, one per date from 2026-11-23 to 2027-01-27, no gaps or repeats", [r.get("date") for r in rows] == want and want[-1] == "2027-01-27", f"{len(rows)} rows; first {rows[0].get('date') if rows else None}, last {rows[-1].get('date') if rows else None}"))
-    parts.append(("the rows are numbered Day 1 to Day 66 in order", [r.get("day") for r in rows] == list(range(1, 67)), f"days {[r.get('day') for r in rows][:3]}...{[r.get('day') for r in rows][-2:]}"))
+    parts.append(("the rows are numbered Day 1 to Day 66 in order", all(type(r.get("day")) is int for r in rows) and [r.get("day") for r in rows] == list(range(1, 67)), f"days {[r.get('day') for r in rows][:3]}...{[r.get('day') for r in rows][-2:]}"))
     pat = plane_base()
-    miss = [r.get("date") for r in rows if not (r.get("pillar") and KEY.fullmatch(str(r.get("milestone", ""))) and ticket_link_ok(r.get("milestone_url"), r.get("milestone"), pat)
-                                                 and r.get("owner") and r.get("status"))]
-    parts.append(("every row has a pillar, a ZAB milestone with a link that opens exactly that ticket, an owner and a status", bool(rows) and not miss, f"incomplete {miss[:4]}; Plane pattern {'known' if pat else 'unknown'}"))
+    miss = [r.get("date") for r in rows if not (all(r.get(k) in values for k, values in ALLOWED.items())
+            and KEY.fullmatch(str(r.get("milestone", ""))) and ticket_link_ok(r.get("milestone_url"), r.get("milestone"), pat))]
+    parts.append(("every row has an allowed pillar, owner and status, and a ZAB milestone with a link that opens exactly that ticket", bool(rows) and not miss, f"invalid or incomplete {miss[:4]}; Plane pattern {'known' if pat else 'unknown'}"))
     inventory = ctx.json(ctx.root.parent / "plane" / "zab-keys.json", {}) or {}
     keys = {i.get("key") for i in inventory.get("issues", []) if isinstance(i, dict) and KEY.fullmatch(str(i.get("key", "")))}
     inventory_present = bool(keys)
@@ -243,11 +364,18 @@ def run(ctx):
     rules = ctx.json("03-pipelines/script/rules.json", {})
     consent = rules.get("meagan_on_camera_days", []) if isinstance(rules, dict) else None
     valid_consent = isinstance(consent, list) and len(consent) <= 1 and all(type(d) is int and d in (1, 66) for d in consent)
-    mg = [r.get("day") for r in rows if "meagan" in [str(x).strip().lower() for x in (r.get("on_camera") or [])]]
+    mg, bad_camera = [], []
+    for r in rows:
+        people = r.get("on_camera", [])
+        if not isinstance(people, list) or any(not isinstance(p, str) or p.strip().lower() not in CAP for p in people):
+            bad_camera.append(r.get("day"))
+            continue
+        if any(p.strip().lower() == "meagan" for p in people):
+            mg.append(r.get("day"))
     unauthorized = [d for d in mg if not valid_consent or type(d) is not int or d not in consent]
     parts.append(("Meagan is on camera only in one consented video, on Day 1 or Day 66",
-                  valid_consent and len(mg) <= 1 and not unauthorized,
-                  f"owners {dict(mc)}; valid consent {valid_consent}; on-camera days {mg}; unauthorized {unauthorized[:3]}"))
+                  valid_consent and not bad_camera and len(mg) <= 1 and not unauthorized,
+                  f"owners {dict(mc)}; valid consent {valid_consent}; on-camera days {mg}; unauthorized {unauthorized[:3]}; invalid on_camera days {bad_camera[:3]}"))
     h = ctx.text(ctx.O / "calendar.html")
     try:
         rendered, requests = rendered_rows(h)
@@ -259,9 +387,10 @@ def run(ctx):
     # pillar, a link to its own milestone, owner and status
     html_by, dates = {}, Counter()
     for tr in html_rows:
-        ds = set(re.findall(r"\b\d{4}-\d{2}-\d{2}\b", " ".join(c["text"] for c in tr)))
+        dc = [c for c in tr if c.get("header", "").strip().lower() == "date"]
+        ds = re.findall(r"\b\d{4}-\d{2}-\d{2}\b", dc[0]["text"]) if len(dc) == 1 else []
         if len(ds) == 1:
-            dt = next(iter(ds))
+            dt = ds[0]
             dates[dt] += 1
             html_by[dt] = tr
     hbad = []
@@ -293,7 +422,7 @@ def run(ctx):
                   len(rows) == 66 and len(html_rows) == 66 and dates == Counter(want) and not hbad and not requests,
                   f"{len(html_rows)} table rows, {sum(dates.values())} with one visible date; problems {hbad[:3]}; external {requests}"))
     hour_bad = rendered_hours_errors(rows, wk, html_by, html_weeks)
-    parts.append(("rendered daily hours match JSON and displayed weekly totals match both daily sums and the 40/15/15 limits",
+    parts.append(("rendered daily hours match JSON and weekly sums stay within 40/15/15; optional weekly cards match those sums and limits",
                   bool(rows) and bool(wk) and not hour_bad, f"{len(html_weeks)} displayed weeks; problems {hour_bad[:3]}"))
     # `engine plan check` also demands every full week be exactly 40/15/15 and adds pillar-mix rules the rubric does not ask for; it is
     # run for the record but this row is scored on the rubric's own limits recomputed above

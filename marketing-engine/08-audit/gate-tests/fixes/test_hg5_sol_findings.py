@@ -105,6 +105,69 @@ class HG5SolFindings(unittest.TestCase):
                           field: ["Higgsfield generated footage"] if field == "inputs" else "Higgsfield generated footage"}
                 self.assertTrue(hg5.higgsfield_used(rights))
 
+    def test_does_not_apply_revokes_rehearsal_restrictions(self):
+        for revocation in ("This prohibition does not apply.",
+                           "These restrictions do not apply.",
+                           "That rule did not apply.",
+                           "This prohibition doesn't apply."):
+            with self.subTest(revocation=revocation):
+                rights = dict(self.rights, scope=f"Not for posting. {revocation}")
+                self.write(self.ctx.O / "day01/v2/rights.json", rights)
+                result = hg5.run(self.ctx)
+                self.assertFalse(result["passed"])
+                self.assertIn("scope does not say not for posting", result["blocker"])
+
+    def test_additional_public_use_restrictions_preserve_rehearsal(self):
+        for restriction in ("No public exhibition.", "Not for public exhibition.",
+                            "No public use.", "No public exhibition permitted."):
+            with self.subTest(restriction=restriction):
+                rights = dict(self.rights, scope=f"Not for posting. {restriction}")
+                self.write(self.ctx.O / "day01/v2/rights.json", rights)
+                self.assertTrue(hg5.run(self.ctx)["passed"])
+
+    def test_public_use_restrictions_do_not_hide_permissions_or_revocations(self):
+        for scope in ("No public exhibition.",
+                      "Not for posting. No public exhibition. Publication is allowed.",
+                      "Not for posting. No public exhibition is false.",
+                      "Not for posting. No public exhibition restrictions.",
+                      "Not for posting. Not no public exhibition.",
+                      "Not for posting. No public exhibition without permission.",
+                      "Not for posting. No public exhibition. This prohibition does not apply."):
+            with self.subTest(scope=scope):
+                self.write(self.ctx.O / "day01/v2/rights.json", dict(self.rights, scope=scope))
+                self.assertFalse(hg5.run(self.ctx)["passed"])
+
+    def test_explicit_film_non_use_needs_no_job_ids(self):
+        for disclosure in ("No Higgsfield footage was used in this film.",
+                           "Higgsfield was not used in these films.",
+                           "We did not use Higgsfield to create the film."):
+            with self.subTest(disclosure=disclosure):
+                rights = dict(self.rights, ai_disclosure=disclosure)
+                self.assertFalse(hg5.higgsfield_used(rights))
+                self.write(self.ctx.O / "day01/v2/rights.json", rights)
+                self.assertTrue(hg5.run(self.ctx)["passed"])
+
+    def test_film_non_use_cannot_hide_actual_use(self):
+        negative = "No Higgsfield footage was used in this film"
+        for disclosure in (f"{negative}; generated with Higgsfield.",
+                           f"{negative} and generated with Higgsfield.",
+                           f"{negative}'s intro.", f"{negative} without permission.",
+                           f"It is not true that {negative}."):
+            with self.subTest(disclosure=disclosure):
+                rights = dict(self.rights, ai_disclosure=disclosure)
+                self.assertTrue(hg5.higgsfield_used(rights))
+                self.write(self.ctx.O / "day01/v2/rights.json", rights)
+                self.assertFalse(hg5.run(self.ctx)["passed"])
+        for field in ("source", "licence", "inputs"):
+            with self.subTest(field=field):
+                rights = dict(self.rights, ai_disclosure=f"{negative}.")
+                rights[field] = ["Higgsfield generated footage"] if field == "inputs" else "Higgsfield generated footage"
+                self.write(self.ctx.O / "day01/v2/rights.json", rights)
+                self.assertFalse(hg5.run(self.ctx)["passed"])
+                rights["job_ids"] = ["generation-job"]
+                self.write(self.ctx.O / "day01/v2/rights.json", rights)
+                self.assertTrue(hg5.run(self.ctx)["passed"])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,12 +1,19 @@
 """E3: independent name/price scans, planted QC rule checks and bound canvas export evidence."""
 import json
+import mimetypes
 import re
 import shutil
 import sys
+import time
+import unicodedata
+import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
+from copy import copy
 from email import policy
 from email.parser import BytesParser
 from html.parser import HTMLParser
 from types import SimpleNamespace
+from urllib.parse import quote, unquote, urlsplit
 
 from verify import checklib, daylib
 
@@ -20,18 +27,37 @@ QC_REQUIRED = ("test_clean_passes_everything", "test_each_doctored_property_fail
 O = "07-outputs/acceptance-01"
 WORD = r"(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million|billion)"
 AMOUNT = rf"(?:\d[\d,.]*|{WORD}(?:[\s-]+(?:and[\s-]+)?{WORD})*)"
-CURRENCY = r"(?:usd|dollars?|eur|euros?|gbp|pounds?|cents?|cad|aud)"
+NONMONEY_UNIT = r"(?:seconds?|minutes?|hours?|days?|weeks?|months?|years?|met(?:er|re)s?|kilomet(?:er|re)s?|miles?|grams?|kilograms?|lit(?:er|re)s?|bytes?)"
+MONEY_AMOUNT = rf"(?!{AMOUNT}\s+(?:of|{NONMONEY_UNIT})\b){AMOUNT}\b"
+MONEY_SYMBOL = r"[$€£¥￥]"
+CURRENCY = (r"(?:usd|(?:(?:u\.?s\.?|united\s+states|canadian|australian|new\s+zealand|hong\s+kong|singapore)\s+)?dollars?|"
+            r"eur|euros?|gbp|pounds?\s+sterling|british\s+pounds?|cents?|cad|aud|chf|jpy|yen|cny|rmb|yuan)")
 PERIOD = r"(?:mo|months?|yr|years?|seats?|users?|weeks?|days?|hours?)"
 CADENCE = rf"(?:\s*/\s*{PERIOD}\b|\s+(?:(?:per|a|an|each)\s+{PERIOD}|monthly|yearly|annually|weekly|daily|hourly)\b)"
-FINANCE = r"(?:costs?|prices?|pricing|pays?|paying|paid|charges?|fees?|billed|billing|subscriptions?|subscribe|tiers?|rates?)"
-PRICE = re.compile(rf"[$€£]\s*(?:\d|{AMOUNT}\b)|\b{CURRENCY}\s*{AMOUNT}\b|\b{AMOUNT}\s*(?:{CURRENCY}\b|[$€£])|"
-                   rf"\b{FINANCE}\b[^\n.!?;]*?\b{AMOUNT}{CADENCE}|"
+FINANCE = r"(?:prices?|pricing|fees?|billed|billing|rates?)"
+MONEY_LINK = r"(?:is|are|was|were|at|from|only|just|now|you|us|me|them|will|be|pay|costs?|of|a|an|flat|fixed|total|about|around|roughly|approximately|nearly|under|over|up\s+to|at\s+(?:least|most)|between|comes?\s+to|works?\s+out\s+to|runs?)"
+MONEY_PREFIX = (rf"(?:\s+(?:for|of)\s+[^\n.!?;:]+?\s+(?:is|are|was|were|starts?\s+at|starting\s+at)\b)?"
+                rf"\s*(?:{MONEY_LINK}\b\s*|[:=]\s*|{AMOUNT}\s+(?:and|to)\s*)*")
+PRICE = re.compile(rf"{MONEY_SYMBOL}\s*(?:\d|{AMOUNT}\b)|\b{CURRENCY}\s*{AMOUNT}\b|\b{AMOUNT}\s*(?:{CURRENCY}\b|{MONEY_SYMBOL})|"
+                   rf"\b{FINANCE}\b{MONEY_PREFIX}{MONEY_AMOUNT}(?:{CADENCE}|\s+pounds?\b)?|"
+                   rf"\b(?:costs?|pays?|paying|paid|charges?)\b{MONEY_PREFIX}{MONEY_AMOUNT}(?:\s+(?:hundred|thousand|million|billion)\b)?"
+                   rf"(?:{CADENCE}|\s+(?:pounds?|for|each|total|upfront|including|plus)\b|(?=\s*(?:[.!?;,](?!\d)|\Z)))|"
+                   rf"\b(?:subscriptions?|subscribe|memberships?|tiers?)\b{MONEY_PREFIX}(?:(?=\d){MONEY_AMOUNT}|{MONEY_AMOUNT}(?:{CADENCE}|\s+pounds?\b|(?=[ \t]*(?:[.!?;,\n]|$))))|"
+                   rf"\b(?:solo|starter|basic|standard|plus|pro|premium|business|enterprise)(?:\s+(?:plans?|tiers?))?(?:\s*:\s*|\s+(?:(?:is|are|was|were)\s+)?){AMOUNT}{CADENCE}|"
+                   rf"\b\w+\s+(?:plan|tier)(?:\s*:\s*|\s+){AMOUNT}{CADENCE}|"
+                   rf"(?:^|[.!?;:,\n])\s*(?:only|just|from)\s+{AMOUNT}(?:{CADENCE}|\s+pounds?\b)|"
+                   rf"\b(?:for\s+(?:(?:only|just)\s+)?|at\s+(?:only|just)\s+){AMOUNT}{CADENCE}|"
                    rf"\b(?:starts?\s+at|starting\s+at)\s+{AMOUNT}{CADENCE}|"
                    rf"\b(?:only|just|from|starts?\s+at|starting(?:\s+at)?)\s+\d[\d,.]*{CADENCE}|"
                    rf"^[ \t]*\d[\d,.]*{CADENCE}[ \t]*[.!]?[ \t]*$", re.I | re.M)
 CANVAS_VERB = r"(?:made|built|designed|created|exported|generated|rendered|drawn)"
-CANVAS = re.compile(rf"\b{CANVAS_VERB}\s+(?:in|with|by|using|from)\s+(?:the\s+|our\s+)?canvas\b|"
-                    rf"\bcanvas[\s\u2010-\u2015-]+{CANVAS_VERB}\b", re.I)
+CANVAS_PREP = r"(?:in|on|with|by|using|from|via)"
+CANVAS_ACTION = (r"(?:to\s+(?:\w+ly\s+)*(?:make|build|design|create|export|generate|render|draw)|"
+                 r"for\s+(?:making|building|designing|creating|exporting|generating|rendering|drawing))")
+CANVAS = re.compile(rf"\b{CANVAS_VERB}(?:\s+(?!(?:and|but|or|nor|{CANVAS_VERB})\b)[\w'’-]+)*?\s+{CANVAS_PREP}\s+(?:the\s+|our\s+)?canvas\b|"
+                    rf"\bcanvas[\s\u2010-\u2015-]+{CANVAS_VERB}\b|"
+                    rf"\b(?:use[ds]?|using)\s+(?:the\s+|our\s+)?canvas\s+{CANVAS_ACTION}\b|"
+                    rf"\bcanvas\s+(?:(?:is|are|was|were|has|have|had|be|been|being|gets?|got|will|would|can|could|may|might|must|should|not|never|only|\w+ly|\w+n['’]t)\s+)*used\s+{CANVAS_ACTION}\b", re.I)
 TESS = "/opt/homebrew/bin/tesseract"
 URL = re.compile(r"https?://[^\s\"'<>()\[\]]+")
 FILMS = ("film-16x9.mp4", "vertical-9x16.mp4", "film-1x1.mp4")
@@ -65,21 +91,166 @@ class HTMLText(HTMLParser):
             self.text.append(data)
 
 
-def html_text(text):
+def html_text(text, ctx=None, source=None):
+    return rendered_html(text, ctx, source)
+
+
+def subtitle_text(text):
+    text = re.sub(r"<\d{2}:\d{2}:\d{2}\.\d{3}>|\{\\[^}]*\}", "", text)
     parsed = HTMLText()
     parsed.feed(text)
     parsed.close()
-    return "".join(parsed.text)
+    return " ".join("".join(parsed.text).split())
 
 
-def email_text(raw):
+def subtitle_file(ctx, path):
+    if path.suffix.lower() in {".scc", ".ass", ".ssa"}:
+        decoded = ctx.sh(["ffmpeg", "-nostdin", "-loglevel", "error", "-xerror", "-protocol_whitelist", "file",
+                          "-i", str(path), "-map", "0:s:0", "-f", "srt", "pipe:1"], timeout=60, cache=False)
+        if not decoded.ok:
+            raise checklib.MeasureError(f"subtitle decode failed: {ctx.rel(path)}; exit {decoded.rc}")
+        return subtitle_text(decoded.stdout)
+    if path.suffix.lower() in {".ttml", ".dfxp"}:
+        def cue(node):
+            boundary = " " if node.tag.rsplit("}", 1)[-1] in {"p", "div", "br"} else ""
+            return boundary + (node.text or "") + "".join(cue(c) + (c.tail or "") for c in node) + boundary
+        try:
+            root = ET.fromstring(path.read_bytes())
+            return "\n".join(cue(p) for p in root.iter() if p.tag.rsplit("}", 1)[-1] == "p")
+        except ET.ParseError as exc:
+            raise checklib.MeasureError(f"subtitle XML decode failed: {ctx.rel(path)}") from exc
+    try:
+        return subtitle_text(path.read_text("utf-8-sig"))
+    except UnicodeError as exc:
+        raise checklib.MeasureError(f"subtitle text decode failed: {ctx.rel(path)}") from exc
+
+
+def rendered_html(html, ctx=None, source=None):
+    """Scan visible layout and pixels; fulfill local resources from hashed bytes, never the network."""
+    from _lib import envsafe
+    from playwright.sync_api import sync_playwright
+    tmp = checklib.tempdir("e3-html-")
+    try:
+        env = envsafe.tool_env()
+        env.update({k: str(tmp) for k in ("HOME", "TMPDIR", "XDG_CACHE_HOME", "XDG_CONFIG_HOME")})
+        with sync_playwright() as pw:
+            context = pw.chromium.launch_persistent_context(str(tmp / "profile"), headless=True, offline=True,
+                service_workers="block", accept_downloads=False, downloads_path=str(tmp), traces_dir=str(tmp), env=env,
+                args=["--single-process", "--no-zygote", "--in-process-gpu", "--disable-background-networking", "--host-resolver-rules=MAP * ~NOTFOUND"])
+            try:
+                blocked, loaded, snapshots, texts = [], [], [], []
+                url = "https://e3.invalid/" + (quote(ctx.rel(source)) if ctx is not None and source is not None else "document.html")
+                def block(route):
+                    request = route.request
+                    if request.url == url and request.method == "GET" and not loaded:
+                        loaded.append(True)
+                        route.fulfill(status=200, content_type="text/html; charset=utf-8", body=html)
+                        return
+                    target = urlsplit(request.url)
+                    if ctx is not None and target.scheme == "https" and target.netloc == "e3.invalid" and request.method == "GET" and not request.is_navigation_request():
+                        asset = (ctx.root / unquote(target.path).lstrip("/")).resolve()
+                        if asset.is_relative_to(ctx.root.resolve()) and asset.is_file():
+                            ctx.sha(asset)
+                            route.fulfill(status=200, content_type=mimetypes.guess_type(asset.name)[0] or "application/octet-stream", body=asset.read_bytes())
+                            return
+                    blocked.append(True)
+                    route.abort()
+                def block_socket(socket):
+                    blocked.append(True)
+                    socket.close()
+                context.route("**/*", block)
+                context.route_web_socket("**/*", block_socket)
+                page = context.pages[0]
+                for width, height in ((1280, 720), (390, 844)):
+                    page.set_viewport_size({"width": width, "height": height})
+                    loaded.clear()
+                    page.goto(url, wait_until="load", timeout=15000)
+                    page.evaluate("async () => { await document.fonts.ready; }")
+                    snapshot = context.new_cdp_session(page).send("DOMSnapshot.captureSnapshot", {"computedStyles": [
+                        "visibility", "opacity", "font-size", "color", "-webkit-text-fill-color", "content-visibility", "display"]})
+                    controls = page.locator("input,textarea,select").evaluate_all("""els => els
+                        .filter(e => e.checkVisibility({checkOpacity:true, checkVisibilityCSS:true}) &&
+                            !['hidden','password','checkbox','radio','file','image','range','color'].includes(e.type))
+                        .map(e => e.tagName === 'SELECT' ? Array.from(e.selectedOptions, o => o.text).join(' ') : e.value)""")
+                    if blocked:
+                        raise checklib.MeasureError("HTML requires blocked resources; rendered text is incomplete")
+                    if page.locator("img").evaluate_all("els => els.some(e => e.checkVisibility() && (!e.complete || !e.naturalWidth))"):
+                        raise checklib.MeasureError("HTML image decode failed; rendered pixels are incomplete")
+                    visual = page.locator("img,svg,math,canvas,video,iframe,object,embed,input[type=image]").count() or page.evaluate("""() =>
+                        [...document.querySelectorAll('*')].some(e => [null,'::before','::after','::marker'].some(p => {
+                            const s = getComputedStyle(e, p);
+                            return ['background-image','border-image-source','list-style-image','mask-image','content']
+                                .some(k => s.getPropertyValue(k).includes('url('));
+                        }))""")
+                    pixel_text = ""
+                    if visual:
+                        pixels = tmp / "page.png"
+                        page.screenshot(path=str(pixels), full_page=True, timeout=15000)
+                        ocr = ctx.sh([TESS, str(pixels), "-", "--psm", "11"], timeout=60,
+                                     env={"OMP_THREAD_LIMIT": "1"}, cache=False)
+                        if not ocr.ok:
+                            raise checklib.MeasureError(f"HTML pixel OCR failed: exit {ocr.rc}")
+                        pixel_text = ocr.out
+                    if blocked:
+                        raise checklib.MeasureError("HTML requires blocked resources; rendered pixels are incomplete")
+                    snapshots.append(snapshot)
+                    texts.extend((*controls, pixel_text))
+            finally:
+                context.close()
+        for snapshot in snapshots:
+            strings = snapshot["strings"]
+            for doc in snapshot["documents"]:
+                nodes, layout = doc["nodes"], doc["layout"]
+                children, text = {}, {}
+                for i, parent in enumerate(nodes["parentIndex"]):
+                    children.setdefault(parent, []).append(i)
+                styles = {n: [strings[s] for s in v] for n, v in zip(layout["nodeIndex"], layout["styles"])}
+                for node, value, bounds in zip(layout["nodeIndex"], layout["text"], layout["bounds"]):
+                    s, ancestor, hidden = styles[node], node, False
+                    while ancestor >= 0:
+                        a = styles.get(ancestor)
+                        hidden |= bool(a and (float(a[1]) == 0 or a[5] == "hidden"))
+                        ancestor = nodes["parentIndex"][ancestor]
+                    if value >= 0 and not hidden and s[0] == "visible" and float(s[2].removesuffix("px")) > 0 and min(bounds[2:]) > 0 \
+                            and not any(re.search(r"^rgba\(.*?,\s*0(?:\.0*)?\)$|/\s*0(?:\.0*)?\)$", c) for c in s[3:5]):
+                        text[node] = text.get(node, "") + strings[value]
+                pseudo = nodes.get("pseudoType", {"index": [], "value": []})
+                order = {i: {"before": -1, "marker": -1, "after": 1}.get(strings[v], 0) for i, v in zip(pseudo["index"], pseudo["value"])}
+                def walk(node, separate=False):
+                    display = styles[node][6] if nodes["nodeType"][node] == 1 and styles.get(node) else ""
+                    block = (bool(display) and not display.startswith("inline") and display not in {"contents", "none"}) \
+                        or strings[nodes["nodeName"][node]].lower() == "br" or (separate and node in order)
+                    return (" " if block else "") + text.get(node, "") + "".join(walk(c, separate) for c in sorted(children.get(node, []), key=lambda c: order.get(c, 0))) + (" " if block else "")
+                texts.extend((walk(0), walk(0, True)))
+        return "\n".join(texts)
+    except checklib.MeasureError:
+        raise
+    except Exception as exc:
+        raise checklib.MeasureError(f"HTML rendering failed: {type(exc).__name__}") from exc
+    finally:
+        checklib.rmtree(tmp)
+
+
+def canvas_claim(text):
+    negation = r"(?:not(?!\s+only\b)|never|neither|nor|without|\w+n['’]t)"
+    for match in CANVAS.finditer(text):
+        prefix = text[:match.start()]
+        before = re.search(rf"\b{negation}\s+(?:(?:\w+ly|ever|even|been|be|being|fully|before)\s+)*$", prefix, re.I)
+        inside = re.search(rf"\b(?:not(?!\s+only\b)|never)\s+(?:\w+ly\s+)*{CANVAS_PREP}\b", match.group(), re.I)
+        passive_negated = re.search(rf"\b{negation}\s+(?:(?:\w+ly|ever|even|been|be|being|fully)\s+)*used\b", match.group(), re.I)
+        if not before and not inside and not passive_negated:
+            return True
+    return False
+
+
+def email_text(raw, ctx=None, source=None):
     message = BytesParser(policy=policy.default).parsebytes(raw)
     texts = []
     for part in message.walk():
         texts.extend(str(value) for _, value in part.items())
         if part.get_content_maintype() == "text":
             text = part.get_content(errors="strict")
-            texts.append(html_text(text) if part.get_content_subtype() == "html" else text)
+            texts.append(html_text(text, ctx, source) if part.get_content_subtype() == "html" else text)
     return "\n".join(texts)
 
 
@@ -94,15 +265,43 @@ def final_frames(ctx, video, out):
     return frames, c.ok and expected.isdigit() and int(expected) > 0 and len(frames) == int(expected)
 
 
+def embedded_subtitles(ctx, video):
+    ctx.sha(video)
+    probe = ctx.sh(["ffprobe", "-v", "error", "-protocol_whitelist", "file", "-select_streams", "s",
+                    "-show_entries", "stream=index", "-of", "json", str(video)], timeout=60, cache=False)
+    try:
+        streams = json.loads(probe.stdout if probe.stdout is not None else probe.out)["streams"] if probe.ok else None
+        if not isinstance(streams, list) or any(not isinstance(s, dict) or type(s.get("index")) is not int or s["index"] < 0 for s in streams) \
+                or len({s["index"] for s in streams}) != len(streams):
+            raise ValueError("incomplete stream inventory")
+    except (ValueError, KeyError, TypeError) as exc:
+        raise checklib.MeasureError(f"embedded subtitle probe failed: {ctx.rel(video)}") from exc
+    texts = []
+    for stream in streams:
+        index = stream["index"]
+        decoded = ctx.sh(["ffmpeg", "-nostdin", "-loglevel", "error", "-xerror", "-protocol_whitelist", "file",
+                          "-i", str(video), "-map", f"0:{index}", "-f", "srt", "pipe:1"], timeout=60, cache=False)
+        if not decoded.ok:
+            raise checklib.MeasureError(f"embedded subtitle decode failed or unsupported stream: {ctx.rel(video)}#{index}; exit {decoded.rc}")
+        texts.append((index, subtitle_text(decoded.stdout if decoded.stdout is not None else decoded.out)))
+    return texts
+
+
 def transcript(ctx, video, work, version):
+    """Map all audio: the WAV muxer rejects multiple streams instead of silently skipping one."""
     from cut import common
     wav, stem = work / f"{version}.wav", work / f"{version}-transcript"
     model = common.whisper_model()
-    a = ctx.sh(["ffmpeg", "-nostdin", "-loglevel", "error", "-y", "-i", str(video), "-map", "0:a:0", "-vn", "-ar", "16000", "-ac", "1", str(wav)], timeout=120, cache=False)
-    w = ctx.sh([shutil.which("whisper-cli") or "/opt/homebrew/bin/whisper-cli", "-m", str(model), "-f", str(wav), "-l", "en", "-np", "-otxt", "-of", str(stem)], timeout=240, cache=False) if a.ok else a
-    text = stem.with_suffix(".txt").read_text(errors="replace") if w.ok and stem.with_suffix(".txt").is_file() else ""
+    a = ctx.sh(["ffmpeg", "-nostdin", "-loglevel", "error", "-y", "-i", str(video), "-map", "0:a", "-vn", "-ar", "16000", "-ac", "1", str(wav)], timeout=120, cache=False)
+    w = ctx.sh([shutil.which("whisper-cli") or "/opt/homebrew/bin/whisper-cli", "-m", str(model), "-f", str(wav), "-l", "en", "-np", "-otxt", "-oj", "-of", str(stem)], timeout=240, cache=False) if a.ok else a
+    if not a.ok or not w.ok or not stem.with_suffix(".txt").is_file():
+        raise checklib.MeasureError("audio decode or transcription failed or produced no output")
+    text = stem.with_suffix(".txt").read_text(errors="replace")
     if not text.strip():
-        raise checklib.MeasureError("audio decode or transcription failed or returned no text")
+        result = json.loads(stem.with_suffix(".json").read_text())
+        segments = result.get("transcription") if isinstance(result, dict) else None
+        if not isinstance(segments, list) or any(not isinstance(s, dict) or not isinstance(s.get("text"), str) or s["text"].strip() for s in segments):
+            raise checklib.MeasureError("empty transcript without verified absence of speech")
     return text
 
 
@@ -147,17 +346,26 @@ def canvas_backed(ctx, hit, records):
     return False
 
 
+def name_text(text):
+    text = "".join(c for c in unicodedata.normalize("NFKC", text).casefold()
+                   if unicodedata.category(c) != "Cf" and c != "\u034f" and not "\ufe00" <= c <= "\ufe0f"
+                   and not "\U000e0100" <= c <= "\U000e01ef")
+    return " ".join(text.split())
+
+
 def name_rx(names):
     """Withheld names on word boundaries (no 'Keel' inside 'make elements'); a multi-word name also matches with any separator."""
     out = []
     for n in names:
-        words = re.findall(r"[a-z0-9]+", n.lower())
-        if words:
-            out.append(re.compile(r"(?<![a-z0-9])" + r"[^a-z0-9]{0,3}".join(map(re.escape, words)) + r"(?![a-z0-9])"))
+        words = re.findall(r"[^\W_]+", name_text(n))
+        if not words:
+            raise checklib.MeasureError("nonempty withheld name has no matcher")
+        unspaced = any(unicodedata.name(c, "").startswith(("CJK", "HIRAGANA", "KATAKANA", "HANGUL")) for c in "".join(words))
+        out.append(re.compile(("" if unspaced else r"(?<!\w)") + r"[\W_]{0,3}".join(map(re.escape, words)) + ("" if unspaced else r"(?!\w)")))
     return out
 
 
-def run(ctx):
+def _run(ctx):
     sys.path.insert(0, str(ctx.root / "06-templates" / "motion" / "_tools"))
     import hg7
     parts = []
@@ -167,7 +375,10 @@ def run(ctx):
     nrx = name_rx(names)
 
     def name_in(t):
-        return not name_ok and any(r.search(t.lower()) for r in nrx)
+        if name_ok:
+            return False
+        t = name_text(t)
+        return any(r.search(t) for r in nrx)
 
     parts.append(("brand.json holds name_approved and price_approved as real booleans", isinstance(b.get("name_approved"), bool) and isinstance(b.get("price_approved"), bool),
                   f"name_approved {b.get('name_approved')}, price_approved {b.get('price_approved')}, {len(names)} withheld names on file"))
@@ -180,22 +391,23 @@ def run(ctx):
         "day scripts": list((O_ / "week").glob("day-0?.md")),
         "day 1 captions": [*(O_ / "day01").rglob("captions.vtt"), *(O_ / "day01").rglob("caption-*.txt")],
     }
-    files = sorted({p for g in groups.values() for p in g})
+    subtitles = {p for p in O_.rglob("*") if p.is_file() and p.suffix.lower() in {".vtt", ".srt", ".ass", ".ssa", ".ttml", ".dfxp", ".sbv", ".scc"}}
+    files = sorted({p for g in groups.values() for p in g} | subtitles)
     price_hits, name_hits, canvas_hits = [], [], set()
     for p in files:
         ctx.sha(p)
-        t = email_text(p.read_bytes()) if p.suffix == ".eml" else p.read_text("utf-8", "ignore")
+        t = subtitle_file(ctx, p) if p in subtitles else email_text(p.read_bytes(), ctx, p) if p.suffix == ".eml" else p.read_text("utf-8", "ignore")
         if p.suffix == ".html":
-            t = html_text(t)
+            t = html_text(t, ctx, p)
         m = PRICE.search(URL.sub("", t))
         if not price_ok and m:
             price_hits.append(f"{p.relative_to(O_)}: {m.group(0)}")
         if name_in(t):
             name_hits.append(str(p.relative_to(O_)))
-        if CANVAS.search(t):
+        if canvas_claim(t):
             canvas_hits.add(str(p.relative_to(O_)))
     empty = [g for g, v in groups.items() if not v]
-    parts.append(("this check's own price regex finds no price, and no withheld name, in any shipped text (film plans, claims and fidelity of v1 and v2, slides and covers, AEO pages, emails, day scripts and captions)",
+    parts.append(("this check's own price regex finds no price, and no withheld name, in any shipped text (film plans, claims and fidelity of v1 and v2, slides and covers, AEO pages, emails, day scripts, captions and every shipped subtitle)",
                   not empty and not price_hits and not name_hits, f"{len(files)} files scanned; empty groups {empty}; price {price_hits[:3]}; name {name_hits[:3]}"))
     # own OCR of every delivered film (v1 and v2, three formats) and every slide and cover; a failed decode or OCR fails the part
     tmp = checklib.tempdir("e3-")
@@ -215,40 +427,57 @@ def run(ctx):
             jobs.append((rel, got))
         imgs = [(f"{ctx.path(rel).relative_to(O_)}#{p.name}", p) for rel, got in jobs for p in got]
         imgs += [(str(p.relative_to(O_)), p) for p in sorted([*(O_ / "stills").glob("slide-*.png"), *(O_ / "stills").glob("cover-*.png"), *(O_ / "day01").glob("v*/cover.png")])]
-        for where, p in imgs:
-            nimg += 1
-            c = ctx.sh([TESS, str(p), "-", "--psm", "11"], timeout=60, cache=False)
-            if not c.ok:
-                errs.append(f"{where}: tesseract exit {c.rc}")
-                continue
-            m = PRICE.search(c.out)
-            if not price_ok and m:
-                ocr_hits.append(f"{where}: price {m.group(0)}")
-            if name_in(c.out):
-                ocr_hits.append(f"{where}: withheld name")
-            if CANVAS.search(c.out):
-                canvas_hits.add(where.split("#", 1)[0])
-        tr_bad, tr_hits = [], []
+        def read_image(item):
+            where, p = item
+            return where, ctx.sh([TESS, str(p), "-", "--psm", "11"], timeout=60,
+                                 env={"OMP_THREAD_LIMIT": "1"}, cache=False)
+
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            for where, c in pool.map(read_image, imgs):
+                nimg += 1
+                if not c.ok:
+                    errs.append(f"{where}: tesseract exit {c.rc}")
+                    continue
+                m = PRICE.search(c.out)
+                if not price_ok and m:
+                    ocr_hits.append(f"{where}: price {m.group(0)}")
+                if name_in(c.out):
+                    ocr_hits.append(f"{where}: withheld name")
+                if canvas_claim(c.out):
+                    canvas_hits.add(where.split("#", 1)[0])
+        tr_bad, tr_hits, sub_bad, sub_hits, nsub = [], [], [], [], 0
         for rel, tag in films:
             try:
                 text = transcript(ctx, ctx.path(rel), tmp, tag)
                 if name_in(text) or (not price_ok and PRICE.search(text)):
                     tr_hits.append(rel)
-                if CANVAS.search(text):
+                if canvas_claim(text):
                     canvas_hits.add(str(ctx.path(rel).relative_to(O_)))
             except Exception as exc:
                 tr_bad.append(f"{rel}: {type(exc).__name__}")
-        parts.append(("own transcript of every delivered product film (v1, v2, all three formats) and Day 1 final holds no withheld name or price", bool(vs) and not tr_bad and not tr_hits,
+            try:
+                for index, text in embedded_subtitles(ctx, ctx.path(rel)):
+                    nsub += 1
+                    if name_in(text) or (not price_ok and PRICE.search(text)):
+                        sub_hits.append(f"{rel}#{index}")
+                    if canvas_claim(text):
+                        canvas_hits.add(str(ctx.path(rel).relative_to(O_)))
+            except checklib.MeasureError as exc:
+                sub_bad.append(str(exc))
+        parts.append(("own transcript of every delivered product film (v1, v2, all three formats) and Day 1 final holds no withheld name or price; multiple audio streams are rejected", bool(vs) and not tr_bad and not tr_hits,
                       f"{len(films)} films; errors {tr_bad[:3]}; hits {tr_hits[:3]}"))
+        parts.append(("every embedded subtitle stream of every delivered product film and Day 1 final is decoded and scanned for withheld names, prices and canvas claims; unsupported streams fail",
+                      bool(vs) and not sub_bad and not sub_hits, f"{len(films)} films; {nsub} subtitle streams; errors {sub_bad[:3]}; hits {sub_hits[:3]}"))
     finally:
         checklib.rmtree(tmp)
     parts.append(("this check's own OCR of every frame of every delivered film (v1 and v2, all three formats and every Day 1 final), and every slide and cover finds no price and no withheld name; every decode and OCR succeeded",
                   bool(vs) and nimg > 0 and not errs and not ocr_hits and any("slide-" in w for w, _ in imgs), f"{nimg} images; errors {errs[:3]}; hits {ocr_hits[:3]}"))
     # planted: the scanner must catch a planted price and canvas claim, and not a plain line
     parts.append(("planted lines: prices and made-in, exported-from and canvas-made claims are caught by this scan; plain lines are not",
-                  all([PRICE.search("From $29 a seat"), PRICE.search("12 USD"), PRICE.search("Only 29 €"), PRICE.search("9 per month"), PRICE.search("The price is nine per month"), PRICE.search(URL.sub("", '<a href="https://x.test">$29</a>'))])
-                  and all(CANVAS.search(t) for t in ("Made in the canvas by an agent", "Exported from the canvas", "Canvas-made"))
-                  and not any(PRICE.search(t) for t in ("A customer asks. A person decides.", "We publish two updates per month", "We ship one a day", "We review 9 per month", "Our plan is two per week.")) and not CANVAS.search("A screen capture of the canvas in use")
+                  all(PRICE.search(t) for t in ("From $29 a seat", "12 USD", "Only 29 €", "9 per month", "29 US dollars per month", "twenty-nine U.S. dollars", "The price is nine per month", "The price is 29.", "Price: 29 CHF.", "Price: ¥2900", "Membership is 29 per month.", "Try Pro: 29/month today.", "Pro 29/month", "Pro is 29/month.", "Welcome. Only nine per month.", "Pay two pounds.", "We charge two per month.", "We charge 29.", "This work costs two dollars per hour.", URL.sub("", '<a href="https://x.test">$29</a>')))
+                  and all(canvas_claim(t) for t in ("Made in the canvas by an agent", "Exported from the canvas", "Canvas-made", "This film was made on our canvas", "Made entirely in the canvas", "We used the canvas to create this film.", "The canvas was used to create this film.", "This film was created via the canvas."))
+                  and not any(PRICE.search(t) for t in ("A customer asks. A person decides.", "We publish two updates per month", "We ship one a day", "We review 9 per month", "Our plan is two per week.", "The parcel weighs two pounds.", "Our subscription lets us publish two per week.", "The subscription is one of our existing tools.", "This work costs two hours.", "We charge two phones at once.", "We pay two developers."))
+                  and not any(canvas_claim(t) for t in ("A screen capture of the canvas in use", "This film was not made in the canvas", "We did not use the canvas to create this film.", "The canvas was not used to create this film.", "The canvas wasn't used to create this film.", "The canvas has never been used to create this film.", "This film was not created via the canvas.", "This film was created not via the canvas."))
                   and bool(name_rx(["Keel"])[0].search("keel")) and not name_rx(["Keel"])[0].search("make elements"), ""))
     # Canvas claims need successful, hash-bound export evidence for the named project and asset.
     recs = [r for r in ctx.jsonl("data/canvas-claims.jsonl") if isinstance(r, dict)]
@@ -317,3 +546,22 @@ def run(ctx):
     finally:
         checklib.rmtree(tests)
     return ctx.all_of(parts)
+
+
+def run(ctx):
+    measured, deadline = copy(ctx), time.monotonic() + 900
+
+    def command(argv, **kw):
+        left = deadline - time.monotonic()
+        if left <= 0:
+            raise checklib.MeasureError("E3 runtime budget exhausted; verification incomplete")
+        result = ctx.sh(argv, **{**kw, "timeout": min(kw.get("timeout", 300), left), "cache": False})
+        if time.monotonic() >= deadline:
+            raise checklib.MeasureError("E3 runtime budget exhausted; verification incomplete")
+        return result
+
+    measured.sh = command
+    try:
+        return _run(measured)
+    except checklib.MeasureError as exc:
+        return ctx.all_of([("E3 completes every required measurement within its runtime budget", False, str(exc))])

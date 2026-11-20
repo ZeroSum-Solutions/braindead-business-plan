@@ -9,6 +9,7 @@ from unittest import mock
 
 from _lib.tests.helpers import REAL_ROOT
 from verify import astra, checklib, ctx as ctxmod, decisions, findings, index, runner
+from verify.tests.test_verify import decision_card
 
 
 class RootCase(unittest.TestCase):
@@ -129,7 +130,8 @@ class I3RecordTests(RootCase):
         for paths in self.examples.values():
             for path in paths:
                 self.put(path)
-        decisions._write(self.root, [{"kind": "card", "channel": decisions.CHANNEL, "ts": "100.1"}])
+        card, self.parent = decision_card(self.root)
+        decisions._write(self.root, [card])
 
     def test_stills_and_scripts_can_be_signed_and_changed_bytes_invalidate_each_record(self):
         for rid, examples in self.examples.items():
@@ -141,7 +143,7 @@ class I3RecordTests(RootCase):
                 self.assertTrue(set(examples) <= set(decisions.bound_files(self.root, spec)))
                 digest = decisions.digest_for(self.root, spec)
                 msg = {"ts": "100.2", "user": self.devin, "text": f"approve {digest}"}
-                reader = lambda ch, th: [msg]
+                reader = lambda ch, th: [self.parent, msg]
                 decisions.record(self.root, rid, channel=decisions.CHANNEL, thread_ts="100.1", ts="100.2", reader=reader)
                 self.assertEqual(decisions.status(self.root, reader)[rid]["state"], "recorded")
                 self.put(examples[-1], "changed example\n")

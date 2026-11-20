@@ -175,6 +175,31 @@ class J1SolFindings(fixture.J1Acceptance):
         self.assertIsNone(j1._model_calls(self.rows, end))
         self.assertFalse(self.part(self.check(), "quiet inbox")['ok'])
 
+    def test_quiet_scan_with_concurrent_global_delta_uses_its_own_call_count(self):
+        end = next(r for r in self.rows if r["run_id"] == "quiet")
+        end["data"]["model_calls"] = 1
+        idx = self.rows.index(end)
+        self.rows[idx:idx] = [dict(end, event="start", status="started", data={}),
+                             dict(end, step="intel", run_id="other-job", event="start", data={}),
+                             dict(end, pipeline="intel", step="inbox", run_id="other-child", event="model_call",
+                                  data={"parent_run_id": "other-job"})]
+        self.assertEqual(j1._model_calls(self.rows, end), 0)
+        self.assertTrue(self.part(self.check(), "quiet inbox")["ok"])
+
+    def test_nonzero_global_delta_does_not_excuse_a_quiet_scan_descendant_call(self):
+        end = next(r for r in self.rows if r["run_id"] == "quiet")
+        end["data"]["model_calls"] = 1
+        self.row("call", "quiet-child", None, event="model_call", data={"parent_run_id": "quiet"})
+        self.assertEqual(j1._model_calls(self.rows, end), 1)
+        self.assertFalse(self.part(self.check(), "quiet inbox")["ok"])
+
+    def test_nonzero_global_delta_does_not_excuse_unresolved_overlapping_call(self):
+        end = next(r for r in self.rows if r["run_id"] == "quiet")
+        end["data"]["model_calls"] = 1
+        self.row("call", "unattributed", None, event="model_call")
+        self.assertIsNone(j1._model_calls(self.rows, end))
+        self.assertFalse(self.part(self.check(), "quiet inbox")["ok"])
+
     def test_late_appended_dry_run_call_with_overlapping_timestamp_is_rejected(self):
         self.row("call", "unattributed", None, event="model_call")
         self.assertFalse(self.part(self.check(), "the Monday job's dry run")['ok'])

@@ -13,14 +13,14 @@ import socket
 from html.parser import HTMLParser
 from io import BytesIO
 from pathlib import Path
-from urllib.parse import unquote, urljoin, urlparse
+from urllib.parse import quote, unquote, urljoin, urlparse, urlsplit
 
 from verify import checklib
 
 I = "07-outputs/acceptance-01/intel"
 WANT = [("outliers", 5), ("signals", 5), ("rising keywords", 5), ("AEO changes", 3), ("ranked ideas", 10)]
 HEAD = [r"\boutliers?\b", r"\bsignals?\b", r"\brising keywords?\b", r"\baeo changes?\b", r"\bideas?\b"]
-URL = re.compile(r"https?://[^\s)\]<>\"']+", re.I)
+URL = re.compile(r"(?:https?:)?//[^\s<>\"']+", re.I)
 # hosts the link check must never fetch: billed model APIs and anything private or local
 FORBIDDEN = ("api.openai.com", "api.anthropic.com", "localhost")
 
@@ -36,8 +36,8 @@ def contains(text, phrase):
 def forbidden(u):
     try:
         p = urlparse(u)
-        h = unquote(p.hostname or "").lower().rstrip(".")
-    except ValueError:
+        h = unquote(p.hostname or "").encode("idna").decode("ascii").lower().rstrip(".")
+    except (ValueError, UnicodeError):
         return True
     if p.scheme not in ("http", "https") or not h or p.username is not None or p.password is not None or any(h == f or h.endswith("." + f) for f in FORBIDDEN) or h.endswith((".local", ".internal", ".ts.net")):
         return True
@@ -54,7 +54,7 @@ def safe_http_status(url, timeout=20.0):
         for _ in range(11):
             if forbidden(url):
                 return 0, "forbidden destination"
-            p = urlparse(url)
+            p = urlsplit(url)
             addresses = socket.getaddrinfo(p.hostname, p.port or (443 if p.scheme == "https" else 80), type=socket.SOCK_STREAM)
             if not addresses or any(forbidden("http://" + (f"[{a[4][0]}]" if ":" in a[4][0] else a[4][0]) + "/") for a in addresses):
                 return 0, "non-public DNS answer"
@@ -76,7 +76,8 @@ def safe_http_status(url, timeout=20.0):
             conn = cls(p.hostname, p.port, timeout=timeout)
             conn._create_connection = connect
             try:
-                conn.request("GET", (p.path or "/") + ("?" + p.query if p.query else ""),
+                target = quote((p.path or "/") + ("?" + p.query if p.query else ""), safe="/%?@!$&'()*+,;=:-._~[]")
+                conn.request("GET", target,
                              headers={"User-Agent": "ZS-LinkCheck/1.0 (internal link check)", "Accept": "*/*"})
                 response = conn.getresponse()
                 if response.status in (301, 302, 303, 307, 308):
@@ -105,7 +106,27 @@ def guarded_links_env(ctx, tmp):
 
 
 def urls(text):
-    return {u.rstrip(".,;:") for u in URL.findall(htmllib.unescape(text or ""))}
+    text, found = htmllib.unescape(text or ""), set()
+    for match in URL.finditer(text):
+        u = match.group()
+        if text[match.start() - 1:match.start()] != "<":
+            # Bare Markdown destinations end at an unmatched delimiter; angle destinations do not.
+            stack, i = [], 0
+            while i < len(u):
+                ch = u[i]
+                if ch == "\\" and i + 1 < len(u):
+                    i += 2
+                    continue
+                if ch in "([":
+                    stack.append(")" if ch == "(" else "]")
+                elif ch in ")]" and (not stack or stack.pop() != ch):
+                    u = u[:i]
+                    break
+                i += 1
+            if not re.search(r"\]\(\s*$", text[:match.start()]):
+                u = u.rstrip(".,;:")
+        found.add(re.sub(r"\\([!\"#$%&'()*+,\-./:;<=>?@\[\]\\^_`{|}~])", r"\1", u))
+    return found
 
 
 class Page(HTMLParser):
@@ -118,7 +139,10 @@ class Page(HTMLParser):
     def handle_starttag(self, tag, attrs):
         for key, value in attrs:
             if key != "xmlns" and not key.startswith("xmlns:"):
-                self.urls.update(urls(value))
+                if re.fullmatch(r"(?:https?:)?//\S+", value or "", re.I):
+                    self.urls.add(value)
+                else:
+                    self.urls.update(urls(value))
 
     def handle_data(self, data):
         self.urls.update(urls(data))
@@ -147,6 +171,13 @@ def rendered_sections(html):
                 page.evaluate("() => document.fonts.ready")
                 rects = page.evaluate(r"""() => {
                     window.c4nodes = [];
+                    window.c4items = [...document.querySelectorAll('ol>li')];
+                    window.c4selector = el => {
+                        const path = [];
+                        for (; el.parentElement; el = el.parentElement)
+                            path.unshift(':nth-child(' + ([...el.parentElement.children].indexOf(el) + 1) + ')');
+                        return ':root>' + path.join('>');
+                    };
                     window.c4rects = n => {
                         const range = document.createRange(), boxes = [];
                         let offset = 0;
@@ -166,9 +197,43 @@ def rendered_sections(html):
                     }
                     return rects;
                 }""")
+                client = browser.new_cdp_session(page)
+                document = client.send("DOM.getDocument")["root"]["nodeId"]
+                selected = client.send("DOM.querySelectorAll", {"nodeId": document, "selector": "ol>li"})["nodeIds"]
+                backend = {client.send("DOM.describeNode", {"nodeId": n})["node"]["backendNodeId"]: i for i, n in enumerate(selected)}
+                snapshot = client.send("DOMSnapshot.captureSnapshot", {"computedStyles": []})
+                if len(snapshot["documents"]) != 1:
+                    raise ValueError("embedded documents cannot substantiate digest ranks")
+                strings, doc = snapshot["strings"], snapshot["documents"][0]
+                nodes, layout = doc["nodes"], doc["layout"]
+                lis = {n: backend[b] for n, b in enumerate(nodes["backendNodeId"]) if b in backend}
+                if len(lis) != len(selected):
+                    raise ValueError("list items missing from layout snapshot")
+                pseudo = nodes.get("pseudoType", {"index": [], "value": []})
+                markers = {n for n, kind in zip(pseudo["index"], pseudo["value"]) if strings[kind] == "marker"}
+                marker_text, marker_boxes = {}, {}
+                for n, t, bounds in zip(layout["nodeIndex"], layout["text"], layout["bounds"]):
+                    if t < 0 or not strings[t]:
+                        continue
+                    while n >= 0 and n not in markers:
+                        n = nodes["parentIndex"][n]
+                    if n < 0 or nodes["parentIndex"][n] not in lis:
+                        continue
+                    i = lis[nodes["parentIndex"][n]]
+                    marker_text[i] = marker_text.get(i, "") + strings[t]
+                    if strings[t].strip():
+                        x, y, w, h = bounds
+                        marker_boxes.setdefault(i, []).append([[x, y, x + w, y + h]])
+                ranks = [None] * len(lis)
+                probes = [(i, None, chars) for i, chars in enumerate(rects)]
+                for i, content in marker_text.items():
+                    match = re.fullmatch(r"\s*([+-]?\d+)[.)]?\s*", content)
+                    if match:
+                        probes.append((i, int(match.group(1)), marker_boxes[i]))
                 before = Image.open(BytesIO(page.screenshot(full_page=True, animations="disabled"))).convert("RGB")
                 painted = []
-                for i, chars in enumerate(rects):
+                for i, marker_rank, chars in probes:
+                    marker = marker_rank is not None
                     boxes = [b for char in chars for b in char]
                     if not boxes or any(not char for char in chars):
                         continue
@@ -181,17 +246,33 @@ def rendered_sections(html):
                     def shot(transparent=False):
                         return Image.open(BytesIO(page.screenshot(clip=clip, animations="disabled", omit_background=transparent))).convert("RGBA")
 
-                    page.evaluate("""i => {
+                    page.evaluate("""([i, marker]) => {
+                        window.c4marker = marker ? window.c4items[i] : null;
+                        window.c4layer = 'c4-probe-' + Math.random().toString(36).slice(2);
+                        window.c4hide = 'color:transparent!important;-webkit-text-fill-color:transparent!important;' +
+                            '-webkit-text-stroke-color:transparent!important;text-shadow:none!important';
+                        if (marker) {
+                            const s = getComputedStyle(window.c4marker, '::marker');
+                            window.c4markerInk = ['color','-webkit-text-fill-color','-webkit-text-stroke-color','text-shadow']
+                                .map(k => k + ':' + s.getPropertyValue(k) + '!important').join(';');
+                            window.c4probe = document.createElement('style');
+                            document.head.prepend(window.c4probe); return;
+                        }
                         const n = window.c4nodes[i], p = document.createElement('c4-probe');
                         p.style.setProperty('all', 'unset', 'important');
                         p.style.setProperty('display', 'contents', 'important');
                         n.before(p); p.append(n); window.c4probe = p;
-                    }""", i)
+                    }""", [i, marker])
                     try:
                         original = before.crop(box)
-                        if page.evaluate("i => window.c4rects(window.c4nodes[i])", i) != chars or ImageChops.difference(original, shot().convert("RGB")).getbbox():
+                        if (not marker and page.evaluate("i => window.c4rects(window.c4nodes[i])", i) != chars) or ImageChops.difference(original, shot().convert("RGB")).getbbox():
                             raise ValueError("text probe changed layout or paint")
                         page.evaluate("""() => {
+                            if (window.c4marker) {
+                                window.c4probe.textContent = '@layer ' + window.c4layer + '{' +
+                                    window.c4selector(window.c4marker) + '::marker{' + window.c4hide + '}}';
+                                return;
+                            }
                             for (const [k, v] of [['-webkit-text-fill-color','transparent'],
                                 ['-webkit-text-stroke-color','transparent'], ['text-shadow','none']])
                                 window.c4probe.style.setProperty(k, v, 'important');
@@ -204,12 +285,24 @@ def rendered_sections(html):
                             window.c4styles = [...document.querySelectorAll('*')].map(el => [el, el.getAttribute('style')]);
                             for (const [el] of window.c4styles) el.style.setProperty('visibility', 'hidden', 'important');
                             window.c4reference = document.createElement('style');
-                            window.c4reference.textContent = '@layer c4-probe-' + Math.random().toString(36).slice(2) +
-                                '{*::before,*::after,*::marker{content:none!important;visibility:hidden!important}}';
+                            window.c4reference.textContent = '@layer ' + window.c4layer +
+                                '{*::before,*::after{content:none!important;visibility:hidden!important}' +
+                                '*::marker{' + window.c4hide + '}' + (window.c4marker ?
+                                    window.c4selector(window.c4marker) + '::marker{' + window.c4markerInk + '}' : '') + '}';
                             document.head.prepend(window.c4reference);
-                            const p = window.c4probe;
-                            p.style.cssText = 'all:unset!important;display:contents!important;visibility:visible!important';
-                            for (let el = p.parentElement; el; el = el.parentElement)
+                            const p = window.c4marker || window.c4probe;
+                            if (window.c4marker) {
+                                window.c4probe.textContent = '';
+                                p.style.setProperty('visibility', 'visible', 'important');
+                                p.style.setProperty('background', 'transparent', 'important');
+                                window.c4wraps = [...p.childNodes].filter(n => n.nodeType === Node.TEXT_NODE).map(n => {
+                                    const wrap = document.createElement('c4-probe');
+                                    wrap.style.cssText = 'all:unset!important;display:contents!important;visibility:hidden!important';
+                                    n.before(wrap); wrap.append(n); return wrap;
+                                });
+                            }
+                            else p.style.cssText = 'all:unset!important;display:contents!important;visibility:visible!important';
+                            for (let el = p; el; el = el.parentElement)
                                 for (const [k, v] of [['clip-path','none'], ['clip','auto'], ['mask','none'],
                                     ['overflow','visible'], ['contain','none']]) el.style.setProperty(k, v, 'important');
                             for (const el of [document.documentElement, document.body])
@@ -217,11 +310,12 @@ def rendered_sections(html):
                         }""")
                         try:
                             reference = shot(True)
-                            if page.evaluate("i => window.c4rects(window.c4nodes[i])", i) != chars:
+                            if not marker and page.evaluate("i => window.c4rects(window.c4nodes[i])", i) != chars:
                                 raise ValueError("unclipped reference changed text layout")
                         finally:
                             page.evaluate("""() => {
                                 window.c4reference.remove();
+                                if (window.c4marker) window.c4wraps.forEach(w => w.replaceWith(...w.childNodes));
                                 window.c4styles.forEach(([el, s]) => s === null ? el.removeAttribute('style') : el.setAttribute('style', s));
                             }""")
                         alpha = reference.getchannel("A")
@@ -231,45 +325,58 @@ def rendered_sections(html):
                         expected = Image.alpha_composite(after, reference).convert("RGB")
                         # Allow only integer alpha-compositing rounding, never missing glyph coverage.
                         if complete and max(hi for lo, hi in ImageChops.difference(original, expected).getextrema()) <= 2:
-                            painted.append(i)
+                            if marker:
+                                ranks[i] = marker_rank
+                            else:
+                                painted.append(i)
                     finally:
-                        page.evaluate("() => window.c4probe.replaceWith(...window.c4probe.childNodes)")
-                return page.evaluate(r"""painted => {
+                        page.evaluate("() => window.c4marker ? window.c4probe.remove() : window.c4probe.replaceWith(...window.c4probe.childNodes)")
+                return page.evaluate(r"""([painted, ranks]) => {
                     const ink = new Set(painted.map(i => window.c4nodes[i]));
-                    const visible = el => {
-                        if (el.closest('script,style,template,noscript')) return false;
+                    const visible = (el, checkVisibility = true) => {
+                        if (el.closest('script,style,template,noscript') ||
+                            (checkVisibility && getComputedStyle(el).visibility !== 'visible')) return false;
                         for (let e = el; e; e = e.parentElement) {
                             const s = getComputedStyle(e);
-                            if (s.display === 'none' || s.visibility !== 'visible' || s.contentVisibility === 'hidden' || +s.opacity === 0) return false;
+                            if (s.display === 'none' || s.contentVisibility === 'hidden' || +s.opacity === 0) return false;
                         }
-                        return [...el.getClientRects()].some(r => r.width > 0 && r.height > 0);
+                        return [...el.getClientRects()].some(r => r.width > 0 && r.height > 0) ||
+                            (getComputedStyle(el).display === 'contents' && [...ink].some(n => el.contains(n)));
                     };
                     const text = el => {
-                        const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), out = [];
-                        let n;
-                        while ((n = w.nextNode())) if (ink.has(n) && visible(n.parentElement)) out.push(n.textContent);
-                        return out.join(' ').replace(/\s+/g, ' ').trim();
+                        const out = [];
+                        const walk = n => {
+                            if (n.nodeType === Node.TEXT_NODE) {
+                                if ((ink.has(n) || !n.textContent.trim()) && visible(n.parentElement)) out.push(n.textContent);
+                                return;
+                            }
+                            if (n.nodeType !== Node.ELEMENT_NODE) return;
+                            const s = getComputedStyle(n);
+                            if (n.tagName === 'BR') {
+                                if (s.display !== 'none' && s.visibility === 'visible') out.push(' ');
+                                return;
+                            }
+                            if (s.display !== 'contents' && !visible(n, false)) return;
+                            const block = !/^(inline|contents|ruby)/.test(s.display);
+                            if (block) out.push(' ');
+                            n.childNodes.forEach(walk);
+                            if (block) out.push(' ');
+                        };
+                        walk(el);
+                        return out.join('').replace(/\s+/g, ' ').trim();
                     };
                     const heads = [...document.querySelectorAll('h2')].filter(el => visible(el) && text(el));
                     const items = [...document.querySelectorAll('article,ol>li')].filter(el => visible(el) && text(el) && !el.parentElement.closest('article,ol>li'));
                     const rank = el => {
                         if (el.tagName !== 'LI') return +(text(el).match(/^0*(\d+)\b/) || [])[1];
-                        const list = el.parentElement, children = [...list.children].filter(n => n.tagName === 'LI');
-                        const step = list.reversed ? -1 : 1;
-                        const integer = (e, attr) => /^[\t\n\f\r ]*[+-]?\d+/.test(e.getAttribute(attr) || '');
-                        let value = integer(list, 'start') ? list.start : list.reversed ? children.length : 1;
-                        for (const item of children) {
-                            if (integer(item, 'value')) value = item.value;
-                            if (item === el) return value;
-                            value += step;
-                        }
+                        return ranks[window.c4items.indexOf(el)];
                     };
                     return heads.map((h, i) => ({title: text(h), id: h.closest('section')?.id || '', items: items.filter(el =>
                         (h.compareDocumentPosition(el) & 4) && (!heads[i+1] || (el.compareDocumentPosition(heads[i+1]) & 4))).map(el => ({
                             text: text(el), rank: rank(el),
                             hrefs: [...el.querySelectorAll('a[href]')].filter(a => visible(a) && text(a)).map(a => a.getAttribute('href'))
                         }))}));
-                }""", painted)
+                }""", [painted, ranks])
     finally:
         checklib.rmtree(tmp)
 
@@ -350,7 +457,7 @@ def run(ctx):
             html_bad.append(f"section {i + 1} heading")
         for j, (mi, hi) in enumerate(zip(ms["items"], hs["items"])):
             text = norm(hi["text"])
-            hrefs = {htmllib.unescape(h).rstrip(".,;:") for h in hi["hrefs"]}
+            hrefs = {htmllib.unescape(h) for h in hi["hrefs"]}
             if not contains(text, label(mi)) or not urls(mi) <= hrefs or (i == 4 and hi["rank"] != j + 1):
                 html_bad.append(f"section {i + 1} item {j + 1}")
             if i == 0 and (not hooks[j] or norm(hooks[j]) not in text or not whys[j] or norm(whys[j]) not in text):
@@ -362,7 +469,7 @@ def run(ctx):
     rc = ctx.json(f"{I}/slack-receipt.json", {}) or {}
     digest_sha = ctx.sha(f"{I}/digest.md")
     # the receipt is a claim; read the message back from Slack and require its text to be the receipt's card text
-    slack_ok, why_slack = False, "no ts in the receipt"
+    slack_ok, posted_digest_ok, why_slack = False, False, "no ts in the receipt"
     if rc.get("ts"):
         try:
             from gate import carriers, identity
@@ -371,8 +478,9 @@ def run(ctx):
             body = htmllib.unescape(str((msg or {}).get("text", "")))
             card = str(rc.get("text", ""))
             want = hashlib.sha256(card.encode()).hexdigest()
-            slack_ok = msg is not None and bool(card) and want == rc.get("text_sha256") and hashlib.sha256(body.encode()).hexdigest() == want
-            why_slack = "message read back, text matches" if slack_ok else ("no message at that ts" if msg is None else "the posted text differs from the receipt")
+            posted_digest_ok = bool(digest_sha and re.search(r"\b" + re.escape(digest_sha) + r"\b", body, re.I))
+            slack_ok = msg is not None and bool(card) and want == rc.get("text_sha256") and hashlib.sha256(body.encode()).hexdigest() == want and posted_digest_ok
+            why_slack = "message read back, text and digest hash match" if slack_ok else ("no message at that ts" if msg is None else "the posted text or digest hash differs from current evidence")
         except Exception as exc:
             why_slack = f"could not read the message from Slack: {type(exc).__name__}"
     m = re.search(r"Inside: (\d+) outliers, (\d+) signals, (\d+) rising keywords, (\d+) AEO changes?, (\d+) ranked ideas", str(rc.get("text", "")))
@@ -381,12 +489,17 @@ def run(ctx):
     card = str(rc.get("text", ""))
     top_outlier = re.search(r'^Top outlier: .*?, ["“](.+)["”],', card, re.M)
     top_idea = re.search(r'^Top idea: ["“](.+)["”] \(', card, re.M)
+    destinations = re.findall(r"^Open:[ \t]*([^\r\n]+?)[ \t]*$", card, re.M)
+    try:
+        destination_ok = len(destinations) == 1 and (ctx.root / destinations[0]).resolve() == (ctx.O / "intel/digest.html").resolve()
+    except (OSError, ValueError, RuntimeError):
+        destination_ok = False
     card_content = bool(week and re.search(r"^Weekly intel digest, week of " + week.group(1) + r"\s*$", card, re.M)
                         and outs and top_outlier and contains(norm(top_outlier.group(1)), label(outs[0]))
                         and len(secs) == 5 and secs[4]["items"] and top_idea and contains(norm(top_idea.group(1)), label(secs[4]["items"][0])))
-    parts.append(("the card is in #agent-inbox (read back from Slack, same text), names this digest.md, and matches its counts, week, top outlier and top ranked idea",
-                  rc.get("ok") is True and slack_ok and rc.get("digest_md_sha256") == digest_sha and rc.get("channel") == "agent-inbox" and card_counts == counts and card_content,
-                  f"{why_slack}; receipt digest matches file {rc.get('digest_md_sha256') == digest_sha}; card counts {card_counts} vs {counts}; current highlights {card_content}"))
+    parts.append(("the card is in #agent-inbox (read back from Slack, same text), opens this run's digest.html, names this digest.md SHA-256, and matches its counts, week, top outlier and top ranked idea",
+                  rc.get("ok") is True and slack_ok and rc.get("digest_md_sha256") == digest_sha and rc.get("channel") == "agent-inbox" and card_counts == counts and card_content and destination_ok,
+                  f"{why_slack}; receipt digest matches file {rc.get('digest_md_sha256') == digest_sha}; posted digest matches file {posted_digest_ok}; card counts {card_counts} vs {counts}; current highlights {card_content}; current destination {destination_ok}"))
     # fresh link check into a temp file, after screening every URL it would fetch (digest.json, digest.md, digest.html)
     from links import check as linkcheck
     digest_json = ctx.text(f"{I}/digest.json")
@@ -395,8 +508,8 @@ def run(ctx):
     lc, lrc = {}, None
     tmp = checklib.tempdir("verify-c4-")
     try:
-        for name, text in (("digest.json", digest_json), ("digest.md", md), ("digest.html", html)):
-            (tmp / name).write_text(text, encoding="utf-8")
+        # The core's text regex truncates parentheses; collect JSON plus our parsed destinations only.
+        (tmp / "digest.json").write_text(digest_json, encoding="utf-8")
         try:
             all_urls = set(linkcheck.collect(tmp)) | required
             bad_hosts = sorted(u for u in all_urls if forbidden(u))

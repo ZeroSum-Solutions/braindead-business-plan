@@ -56,12 +56,14 @@ _TURN = re.compile(r"\n(?:codex|thinking|user|exec)\n")
 STATUSES = ("pass", "fail", "waiting")
 # every place the prompt points Astra at besides O and the rubric (PROMPT lists them); a change anywhere here makes the
 # scorecard stale. Only defined generated outputs are left out (GENERATED_*): the verifier's own run folders and the review
-# files of this package, which are written after the scorecard they would otherwise invalidate.
+# files of this package, which are written after the scorecard they would otherwise invalidate. The disposable SQLite
+# index is excluded too: its canonical JSONL inputs (live and rehearsal) are bound instead.
 EVIDENCE_TREES = ("data", "02-stack", "03-pipelines", "04-agents", "05-brand", "06-templates", "08-audit/gate-tests",
                   "08-audit/judge-runs", "08-audit/reviews", "08-audit/acceptance-01/blind", "08-audit/acceptance-01/openmausbot")
 GENERATED_DIRS = {"__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache"}
 GENERATED_SUFFIX = (".pyc", ".lock", ".DS_Store")
 GENERATED_PREFIX = ("08-audit/reviews/P13-",)
+GENERATED_FILES = {"data/engine.sqlite"}
 DECISIONS = "08-audit/acceptance-01/decisions.jsonl"
 PROMPT = """You are the independent scorer for the ZS Marketing Engine acceptance run. The current directory is a separate evidence snapshot.
 Score ONLY the rubric rows listed below, from the evidence files. Rubric: 01-plan/RUBRIC.md (read it). Spec: 01-plan/SPEC.md.
@@ -153,7 +155,7 @@ def _evidence_files(root: Path) -> list[Path]:
             if not q.is_file() or q.is_symlink() or q.name.endswith(GENERATED_SUFFIX):
                 continue
             rel = q.relative_to(root).as_posix()
-            if GENERATED_DIRS & set(q.relative_to(root).parts) or rel.startswith(GENERATED_PREFIX):
+            if rel in GENERATED_FILES or GENERATED_DIRS & set(q.relative_to(root).parts) or rel.startswith(GENERATED_PREFIX):
                 continue
             out.append(q)
     return out
@@ -311,12 +313,13 @@ def authenticate_snapshot(root: Path, cwd: Path) -> tuple[Path, dict]:
     if actual != set(files):
         raise ValueError("evidence snapshot has missing or unlisted files")
     for rel, sha in files.items():
-        if not rel or Path(rel).is_absolute() or ".." in Path(rel).parts or Path(rel).as_posix() != rel:
+        canonical = re.sub(r"(:\d+(?:-\d+)?|#.*)$", "", str(rel).strip().strip("`"))
+        if not rel or canonical != rel or Path(rel).is_absolute() or ".." in Path(rel).parts or Path(rel).as_posix() != rel:
             raise ValueError("noncanonical snapshot path")
         allowed = rel in ("01-plan/RUBRIC.md", "01-plan/SPEC.md", "README.md", ".gitignore", "assets/INDEX.json", DECISIONS)
         allowed |= any(rel.startswith(tree + "/") for tree in (*EVIDENCE_TREES, "07-outputs/acceptance-01"))
         denied = bool(set(Path(rel).parts) & (GENERATED_DIRS | {"score.json", "scorecard.md", "astra-scorecard.md"}))
-        denied |= rel in ("07-outputs/acceptance-01/review.html", "07-outputs/acceptance-01/manifest.json")
+        denied |= rel in GENERATED_FILES or rel in ("07-outputs/acceptance-01/review.html", "07-outputs/acceptance-01/manifest.json")
         if not allowed or denied or rel.startswith(GENERATED_PREFIX) or rel.endswith(GENERATED_SUFFIX):
             raise ValueError("snapshot contains evidence outside the allowlist")
         src, copy = snapshot_source(root, rel), base / rel

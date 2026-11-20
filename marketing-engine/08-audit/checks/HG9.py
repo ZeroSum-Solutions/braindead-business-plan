@@ -9,6 +9,56 @@ from verify import codegate, findings
 
 CLOSED = frozenset(codegate.CLOSED) | {"closed-after-escalation"}
 STATUSES = CLOSED | {"tracked", "open", "partial"}
+NATIVE = re.compile(r"audit-(carbon|grok)-[A-Za-z0-9_-]+")
+
+
+def _provenance(row, ledger, title):
+    bases = [r for r in ledger if all(r.get(k) == row[k] for k in ("id", "package", "severity"))
+             and findings._same_finding(str(r.get("title") or ""), row["title"])]
+    if len(bases) != 1:
+        return {}
+    base, out = bases[0], {}
+    file, loc = base.get("file"), findings._LOCATION.search(title)
+    if isinstance(file, str) and not file.startswith("/") and ".." not in file.split("/") and loc \
+            and (file == loc.group(1) or file.endswith("/" + loc.group(1))):
+        out["file"] = file
+    ids = base.get("finding_ids")
+    if isinstance(ids, list) and ids and all(isinstance(i, str) and i.strip() for i in ids) and len(set(ids)) == len(ids):
+        out["finding_ids"] = ids
+    if base.get("fingerprint") == findings.finding_fingerprint(row["severity"], title):
+        out["fingerprint"] = base["fingerprint"]
+    return out
+
+
+def _supplemental(ctx, p, text):
+    try:
+        doc = json.loads(text)
+        body = doc.get("text", "") if isinstance(doc, dict) else ""
+        body = body if isinstance(body, str) else ""
+    except ValueError:
+        doc, body = None, text
+    native = NATIVE.fullmatch(p.stem)
+    if not native:
+        return body, False
+    if native.group(1) == "grok":
+        usage = doc.get("modelUsage") if isinstance(doc, dict) else None
+        if not (isinstance(doc, dict) and isinstance(doc.get("text"), str) and doc.get("stopReason") == "end_turn"
+                and isinstance(usage, dict) and usage and all(isinstance(k, str) and k.startswith("grok-")
+                    and isinstance(v, dict) and type(v.get("modelCalls")) is int and v["modelCalls"] > 0
+                    for k, v in usage.items())):
+            return body, False
+    elif doc is not None:
+        return body, False
+    # Native archives have no Codex session: bind both their bytes and successful receipt to the committed archive.
+    for path in (p, p.with_suffix(".exit")):
+        rel = path.relative_to(ctx.root.resolve()).as_posix()
+        if codegate._transcript_path(ctx.root, {"transcript": rel}) != path or not path.is_file():
+            return body, False
+        current = ctx.text(rel)
+        saved = ctx.sh(["git", "cat-file", "blob", f"HEAD:./{rel}"], timeout=30)
+        if not saved.ok or saved.stdout != current or (path != p and current.strip() != "0"):
+            return body, False
+    return body, True
 
 
 def _compile(ctx):
@@ -16,7 +66,8 @@ def _compile(ctx):
     managed = set(findings.PACKAGES) | {f"{pk}R" for pk in findings.RERUNS}
     # The core independently compiles packages, but carries other rounds over from the ledger.
     rows = [r for r in findings.compile_findings(root) if r.get("package") in managed
-            and str(r.get("id", "")).startswith(r["package"] + "-")]
+            and (str(r.get("id", "")).startswith(r["package"] + "-")
+                 or r["package"] in findings.RERUNS and str(r.get("id", "")).startswith(r["package"] + "R-"))]
     sources = {p: p.stem.removesuffix("-sol") for p in (root / findings.REVIEWS).glob("*-sol.md")
                if p.stem.removesuffix("-sol") not in findings.PACKAGES}
     reruns = {root / rel for rel in findings.RERUNS.values()}
@@ -47,16 +98,25 @@ def _compile(ctx):
     errors, seen = [], set()
     bound = all(r.get("source_bound") for r in rows if r.get("kind") == "review")
     for p, pk in sorted(sources.items()):
-        if p in archives and p.resolve() not in registered and pk not in registered_rounds and pk not in fixes \
+        rel = p.relative_to(root).as_posix()
+        text = ctx.text(rel)
+        native = p in archives and NATIVE.fullmatch(p.stem)
+        body = text if native else findings.final_answer(text)
+        if not native and p in archives and p.resolve() not in registered and pk not in registered_rounds and pk not in fixes \
                 and ctx.text(p.with_suffix(".exit")).strip() != "0":
-            continue
+            # Only the trusted session store can establish an unfinished attempt.
+            model = re.search(r"^model:\s*(\S+)\s*$", text[:4000], re.M)
+            ok, why = codegate._authenticate_session(text, root, model_expected=model.group(1) if model else "")
+            if not ok and why == "the stored session never completed with a final message":
+                continue
         if pk in seen:
             errors.append(f"duplicate review round {pk}")
         seen.add(pk)
-        rel = p.relative_to(root).as_posix()
-        text = ctx.text(rel)
-        body = findings.final_answer(text)
-        if p.name.endswith("-sol.md") or re.search(r"^model: gpt-6\.1-sol\s*$", text[:4000], re.M):
+        if native:
+            body, ok = _supplemental(ctx, p, text)
+            if not ok:
+                errors.append(f"{rel}: no valid committed native archive")
+        elif p.name.endswith("-sol.md") or re.search(r"^model: gpt-6\.1-sol\s*$", text[:4000], re.M):
             ok, why = codegate._check_transcript(root, {"transcript": rel, "transcript_sha256": ctx.sha(rel)}, None)
             if not ok:
                 errors.append(f"{rel}: {why}")
@@ -66,11 +126,9 @@ def _compile(ctx):
             if not ok or ctx.text(p.with_suffix(".exit")).strip() != "0":
                 errors.append(f"{rel}: {why}; requires exit 0")
         else:
-            try:
-                doc = json.loads(text)
-                body = doc.get("text", "") if isinstance(doc, dict) else ""
-            except ValueError:
-                body = text
+            body, ok = _supplemental(ctx, p, text)
+            if p not in archives or not ok:
+                errors.append(f"{rel}: no authenticated review transcript or valid committed native archive")
         bullets = list(findings._BULLET.finditer(body))
         if not bullets and not findings._NONE.search(body):
             fingerprints = re.findall(r"[\w./-]+@[0-9a-f]{16}\b", body)
@@ -88,7 +146,7 @@ def _compile(ctx):
                 duplicates.add(r["id"])
             by_id[r["id"]] = r
         matches = [[rid for rid, r in by_id.items() if r["severity"] == m.group(1)
-                    and findings._same_finding(r["title"], m.group(2))] for m in bullets]
+                    and findings._disposition_matches(r, m.group(1), m.group(2))] for m in bullets]
         uses = {rid: sum(rid in candidates for candidates in matches) for rid in by_id}
         counts, used = {"BLOCK": 0, "WARN": 0, "NIT": 0}, set()
         for m, candidates in zip(bullets, matches):
@@ -102,8 +160,9 @@ def _compile(ctx):
             # Unmatched dispositions are retained below; they must not overwrite an open reviewer finding.
             while fix is None and rid in by_id:
                 rid += "-unaccounted"
-            row = {"id": rid, "package": pk, "severity": sev, "title": m.group(2)[:240],
+            row = {"id": rid, "package": pk, "severity": sev, "title": m.group(2),
                    "status": "open", "verdict": "no disposition recorded", "fix": "", "source": rel}
+            row.update(_provenance(row, ledger, m.group(2)))
             if fix:
                 used.add(rid)
                 row.update({k: fix[k] for k in ("status", "verdict", "fix")})
@@ -111,6 +170,8 @@ def _compile(ctx):
                 if closure in CLOSED and fix["fix"].strip():
                     row["status"] = closure
                 row["source"] = fp.relative_to(root).as_posix()
+                if findings.ROUND_FIXES.get(pk) == row["source"]:
+                    row["original_status"] = "open"
             rows.append(row)
         unmatched = sorted(set(by_id) - used)
         if unmatched:
@@ -120,7 +181,16 @@ def _compile(ctx):
         errors.append(f"{pk}: dispositions have no review transcript")
         fp = fixes[pk]
         rows.extend(dict(r, source=fp.relative_to(root).as_posix()) for r in findings.parse_fixes(ctx.text(fp), pk))
+    owners = {}
     for row in rows:
+        if row.get("kind") != "review":
+            rid, pk = row.get("id"), row.get("package")
+            # Rerun originals and their dispositions belong to the same review round.
+            if pk in findings.RERUNS and row.get("source") == findings.RERUNS[pk]:
+                pk += "R"
+            owner = owners.setdefault(rid, pk)
+            if owner != pk:
+                errors.append(f"finding ID {rid} is shared by review rounds {owner} and {pk}")
         if row.get("id") in findings.SOURCE_BINDING and row.get("status") in CLOSED and not bound:
             row["status"] = "open"
             row["verdict"] = "needs a valid confirmation record for every package"

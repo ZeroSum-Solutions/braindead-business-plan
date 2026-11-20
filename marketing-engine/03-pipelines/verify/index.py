@@ -203,9 +203,59 @@ def build(root: Path, phase: int = 1, summary: dict | None = None, waiting: list
     return check(root, name)
 
 
-_CSS_LOAD = re.compile(r"""url\(\s*['"]?\s*([^'")\s]+)|@import\s+['"]([^'"]+)""", re.I)
+_CSS_ESC = r"\\(?:[0-9a-fA-F]{1,6}(?:\r\n|[ \t\r\n\f])?|[^\r\n\f])"
+_CSS_STRING = rf'''"(?:[^"\\\r\n\f]|{_CSS_ESC}|\\(?:\r\n|[\r\n\f]))*(?:"|$)|'(?:[^'\\\r\n\f]|{_CSS_ESC}|\\(?:\r\n|[\r\n\f]))*(?:'|$)'''
+_CSS_TOKEN = re.compile(rf"(?P<comment>/\*.*?(?:\*/|$))|(?P<string>{_CSS_STRING})|(?P<ident>(?:[\w-]|{_CSS_ESC})+)|(?P<other>[^\s])", re.S)
+_CSS_UNESCAPE = re.compile(r"\\(?:([0-9a-fA-F]{1,6})(?:\r\n|[ \t\r\n\f])?|(\r\n|[\r\n\f])|(.))", re.S)
+
+
+def _css_unescape(text: str) -> str:
+    def replace(match):
+        if match[1]:
+            code = int(match[1], 16)
+            return chr(code) if 0 < code <= 0x10ffff and not 0xd800 <= code <= 0xdfff else "\ufffd"
+        return "" if match[2] else match[3]
+    return _CSS_UNESCAPE.sub(replace, text)
+
+
+def _css_resources(text: str):
+    # Tokenise before decoding: an escaped quote or parenthesis is part of its
+    # token, never a new string boundary. Comments separate tokens as in CSS.
+    tokens = [m for m in _CSS_TOKEN.finditer(text) if m.lastgroup != "comment"]
+    functions = []
+    for i, token in enumerate(tokens):
+        kind, value = token.lastgroup, _css_unescape(token[0])
+        if kind == "other" and value == "(":
+            function = (_css_unescape(tokens[i - 1][0]).lower()
+                        if i and tokens[i - 1].lastgroup == "ident" else "")
+            if function in ("var", "env", "attr") and any(f in ("image", "image-set", "-webkit-image-set") for f in functions):
+                yield f"unsupported image resource substitution: {function}()"
+            functions.append(function)
+        elif kind == "other" and value == ")" and functions:
+            functions.pop()
+        elif kind == "string" and functions and functions[-1] in ("image", "image-set", "-webkit-image-set"):
+            # These functions accept bare string URLs; type("image/png") is metadata.
+            yield _css_unescape(token[0][1:-1] if token[0].endswith(token[0][0]) else token[0][1:])
+        if (kind == "other" and value == "@" and i + 2 < len(tokens)
+                and tokens[i + 1].lastgroup == "ident" and _css_unescape(tokens[i + 1][0]).lower() == "import"
+                and tokens[i + 2].lastgroup == "string"):
+            raw = tokens[i + 2][0]
+            yield _css_unescape(raw[1:-1] if raw.endswith(raw[0]) else raw[1:])
+        elif (kind == "ident" and value.lower() == "url" and i + 1 < len(tokens)
+              and tokens[i + 1].lastgroup == "other" and tokens[i + 1][0] == "("):
+            end = i + 2
+            while end < len(tokens) and not (tokens[end].lastgroup == "other" and tokens[end][0] == ")"):
+                end += 1
+            raw = text[tokens[i + 1].end():tokens[end].start() if end < len(tokens) else len(text)].strip(" \t\r\n\f")
+            if raw.startswith(('"', "'")):
+                raw = raw[1:-1] if len(raw) > 1 and raw.endswith(raw[0]) else raw[1:]
+            # In an unquoted url(), /*...*/ is URL text, not a CSS comment.
+            yield _css_unescape(raw)
+
+
 _URLISH = re.compile(r"^\s*(?:[a-z][a-z0-9+.\-]*:|//)", re.I)
 _LOAD_ATTRS = {"src", "srcset", "poster", "data", "action", "formaction", "background", "xlink:href", "manifest", "ping", "content"}
+_VOID_TAGS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
 
 
 class _Links(HTMLParser):
@@ -215,24 +265,38 @@ class _Links(HTMLParser):
     def __init__(self):
         super().__init__()
         self.links: list[tuple[str, str | None]] = []
+        self.bad: list[str] = []
         self.external: list[str] = []
         self.scripts = 0
         self._in_style = False
 
     def _css(self, text: str) -> None:
-        for m in _CSS_LOAD.finditer(text or ""):
-            v = m.group(1) or m.group(2)
+        for v in _css_resources(text or ""):
             if v and not v.startswith("#"):
                 self.external.append(f"css:{v}")      # the page loads nothing: any CSS resource is a finding
 
     def handle_starttag(self, tag, attrs):
+        # HTMLParser treats foreign <style> as raw text, unlike browsers.
+        if tag in ("svg", "math"):
+            self.bad.append(f"{tag}: foreign content is not allowed")
+        seen = set()
+        for name, _ in attrs:
+            name = name.lower()
+            if name in seen:
+                self.bad.append(f"{tag}[{name}]: duplicate attribute")
+                return
+            seen.add(name)
         d = {k.lower(): (v or "") for k, v in attrs}
+        if tag in ("iframe", "frame", "object", "embed") or "srcdoc" in d:
+            self.external.append(f"{tag}: embedded documents are not allowed")
         if tag == "script":
             self.scripts += 1
         if tag == "style":
             self._in_style = True
         if tag == "link" and d.get("href"):
             self.external.append(f"link:{d['href']}")  # stylesheets, preloads, icons: none is allowed
+        if tag == "meta" and d.get("http-equiv", "").lower() == "refresh":
+            self.external.append(f"meta refresh:{d.get('content', '')[:80]}")
         self._css(d.get("style", ""))
         for k, v in d.items():
             if k.startswith("on"):
@@ -247,8 +311,6 @@ class _Links(HTMLParser):
                     self.links.append((v, d.get("data-sha256")))
                 continue
             if k == "content":
-                if tag == "meta" and d.get("http-equiv", "").lower() == "refresh" and "url=" in v.lower():
-                    self.external.append(f"meta refresh:{v[:80]}")
                 continue
             if k in _LOAD_ATTRS or k == "href":
                 for part in (v.split(",") if k == "srcset" else [v]):
@@ -259,6 +321,12 @@ class _Links(HTMLParser):
     def handle_endtag(self, tag):
         if tag == "style":
             self._in_style = False
+
+    def handle_startendtag(self, tag, attrs):
+        # Browsers ignore the self-closing slash on non-void HTML elements.
+        if tag not in _VOID_TAGS:
+            self.bad.append(f"{tag}: self-closing non-void element is not allowed")
+        super().handle_startendtag(tag, attrs)
 
     def handle_data(self, data):
         if self._in_style:
@@ -282,6 +350,7 @@ def check(root: Path, name: str = ACCEPT) -> dict:
         return res
     p = _Links()
     p.feed(page.read_text(encoding="utf-8"))
+    res["bad"].extend(p.bad)
     res["external"], res["scripts"], res["links"] = p.external, p.scripts, len(p.links)
     by_path = {e["path"]: e for e in manifest.get("files", []) + manifest.get("evidence", [])}
     linked = set()

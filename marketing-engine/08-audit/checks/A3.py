@@ -15,32 +15,41 @@ CONTAINER_RECORD = re.compile(r"(?:change-request-v\d+|human-open|seeded-tests|r
 SEEDED_EVIDENCE = {"planted-secret-frame.png", "planted-secret-masked.png"}
 
 
-def _run_dirs(O):
+def _discover_runs(O, root=None, by_id=None):
     """Discover runs from the tree; ancestor-listed files identify artifact subfolders."""
     if not O.is_dir():
-        return []
+        return [], []
     dirs = sorted(p for p in O.rglob("*") if p.is_dir())
-    covered, artifacts, evidence = set(), set(), set()
-    for d in dirs:
+    links = [d.relative_to(O).as_posix() for d in dirs if d.is_symlink()]
+    if links:
+        raise ValueError(f"directory symlinks under O bypass validation: {links[:4]}")
+    covered, artifacts, evidence, manifests = set(), set(), set(), set()
+    pack_mans = []
+    for d in [O, *dirs]:
         if d.parent != O and d.name == "seeded" and all(
                 f.is_file() and f.name in SEEDED_EVIDENCE for f in d.iterdir()):
             evidence.add(d)
-        try:
-            doc = json.loads((d / "manifest.json").read_text(encoding="utf-8"))
-        except (OSError, ValueError):
-            continue
-        if not isinstance(doc, dict):
-            continue
-        base = d.resolve()
-        for side in ("inputs", "outputs"):
-            for e in doc.get(side) if isinstance(doc.get(side), list) else []:
-                p = e.get("path") if isinstance(e, dict) else None
-                if not _text(p) or Path(p).is_absolute():
-                    continue
-                f = (d / p).resolve()
-                if f.is_relative_to(base) and f != base:
-                    covered.add(f)
-                    artifacts.update(a for a in f.parents if a != base and a.is_relative_to(base))
+        for m in sorted(d.glob("*manifest*.json"), key=lambda p: (p.name != "manifest.json", p.name)):
+            if not m.is_file() or m == O / "manifest.json":
+                continue
+            try:
+                doc = json.loads(m.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                doc = None
+            if m.resolve() in covered and not (
+                    isinstance(doc, dict) and ("run_id" in doc or "pipeline" in doc)):
+                continue
+            manifests.add(d)
+            pack_mans.append(m)
+            if not isinstance(doc, dict):
+                continue
+            base = d.resolve()
+            for side in ("inputs", "outputs"):
+                for e in doc.get(side) if isinstance(doc.get(side), list) else []:
+                    f = _entry_path(e, d, root, by_id or {})
+                    if f is not None and f.is_relative_to(base) and f != base:
+                        covered.add(f)
+                        artifacts.update(a for a in f.parents if a != base and a.is_relative_to(base))
     out = []
     for d in dirs:
         if d in evidence:
@@ -49,11 +58,15 @@ def _run_dirs(O):
         children = [p for p in entries if p.is_dir() and p not in evidence]
         own = [p for p in entries if p.is_file() and p.name not in (".lock", ".DS_Store")
                and not CONTAINER_RECORD.fullmatch(p.name)]
-        if ((d / "manifest.json").is_file() or re.fullmatch(r"v\d+", d.name)
+        if (d in manifests or re.fullmatch(r"v\d+", d.name)
                 or any(p.resolve() not in covered for p in own)
                 or (not children and d.resolve() not in artifacts)):
             out.append(d)
-    return out
+    return out, pack_mans
+
+
+def _run_dirs(O, root=None, by_id=None):
+    return _discover_runs(O, root, by_id)[0]
 
 
 def _entry_path(e, base, root, by_id):
@@ -70,15 +83,8 @@ def _text(v):
     return isinstance(v, str) and bool(v.strip())
 
 
-def _filled(v):
-    """A tool or prompt-version value: a non-blank string, or a non-empty object or list of filled values."""
-    if isinstance(v, str):
-        return bool(v.strip())
-    if isinstance(v, dict):
-        return bool(v) and all(_text(a) and _filled(b) for a, b in v.items())
-    if isinstance(v, list):
-        return bool(v) and all(_filled(b) for b in v)
-    return isinstance(v, (int, float)) and not isinstance(v, bool)
+def _version_map(v):
+    return isinstance(v, dict) and bool(v) and all(_text(a) and _text(b) for a, b in v.items())
 
 
 def _fields(d):
@@ -109,16 +115,17 @@ def _fields(d):
             bad.append(k)
         elif not v and (k == "tools" or needs_prompt):
             bad.append(f"{k} empty")
-        elif isinstance(v, dict) and not all(_text(a) and _filled(b) for a, b in v.items()):
+        elif isinstance(v, dict) and not all(_text(a) and (
+                _text(b) or (k == "tools" and a == "versions" and _version_map(b))) for a, b in v.items()):
             bad.append(f"{k} entries")
-        elif isinstance(v, list) and not all(_filled(b) for b in v):
+        elif isinstance(v, list) and not all(
+                _version_map(b) and _text(b.get("name")) and _text(b.get("version")) for b in v):
             bad.append(f"{k} entries")
-    if isinstance(d.get("prompt_versions"), dict) and not all(_text(b) for b in d["prompt_versions"].values()):
-        bad.append("prompt_versions values")
     if not isinstance(d.get("ai_generated"), bool):
         bad.append("ai_generated")
     r = d.get("rights")
     if not (isinstance(r, dict) and isinstance(r.get("inputs"), list) and r["inputs"]
+            and all(_text(v) for v in r["inputs"])
             and all(isinstance(r.get(k), str) and r[k].strip() for k in RIGHTS_TEXT)):
         bad.append("rights")
     if d.get("content_digest") != sha256_json({k: v for k, v in d.items() if k != "content_digest"}):
@@ -128,14 +135,12 @@ def _fields(d):
 
 def run(ctx):
     parts = []
-    mans = sorted(ctx.O.rglob("manifest.json"))
-    pack_mans = [m for m in mans if m.parent != ctx.O]
-    runs = _run_dirs(ctx.O)
+    index = ctx.json("assets/INDEX.json", {})
+    by_id = {a.get("id"): a for a in ((index or {}).get("assets") or []) if isinstance(a, dict)} if isinstance(index, dict) else {}
+    runs, pack_mans = _discover_runs(ctx.O, ctx.root, by_id)
     no_man = [ctx.rel(d) for d in runs if not (d / "manifest.json").is_file()]
     parts.append(("every run folder under O has manifest.json", bool(runs) and not no_man,
                   f"{len(runs)} run folders, {len(pack_mans)} manifests; none in {no_man[:4]}"))
-    index = ctx.json("assets/INDEX.json", {})
-    by_id = {a.get("id"): a for a in ((index or {}).get("assets") or []) if isinstance(a, dict)} if isinstance(index, dict) else {}
     bad_keys, bad_hash, checked = [], [], 0
     for m in pack_mans:
         d = ctx.json(m, None)

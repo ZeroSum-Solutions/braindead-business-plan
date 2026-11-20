@@ -6,6 +6,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+from datetime import timedelta, timezone
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -51,6 +52,39 @@ class H1SourceIdentity(unittest.TestCase):
     def test_unmodified_exports_and_rows_agree(self):
         result = self.evaluate()
         self.assertTrue(result["passed"], result["parts"])
+
+    def test_equivalent_stray_capture_instants_are_duplicates(self):
+        original = copy.deepcopy(self.rows)
+        for zone in (timezone.utc, timezone(timedelta(hours=-7))):
+            with self.subTest(zone=zone):
+                self.rows = copy.deepcopy(original)
+                m = copy.deepcopy(next(m for m in h1.current(self.rows["metrics"])
+                                       if not m.get("window")))
+                m.update(id="duplicate-stray", idempotency_key="duplicate-stray",
+                         captured_at=h1.ts(m["captured_at"]).astimezone(zone).isoformat())
+                self.rows["metrics"].append(m)
+                self.rejected("no two stored rows")
+
+    def test_distinct_watch_totals_with_equal_displayed_values_are_retained(self):
+        m = copy.deepcopy(self.youtube())
+        path = self.root / EXPORTS / "youtube_analytics.json"
+        doc = json.loads(path.read_text())
+        capture = copy.deepcopy(doc[0])
+        capture["rows"]["estimatedMinutesWatched"] += 1 / 60
+        m.update(id="distinct-watch-total", idempotency_key="distinct-watch-total")
+        m["numerators"]["avg_watch_s"] += 1
+        m["data"]["origin"] = f"youtube_analytics.json[{len(doc)}]"
+        doc.append(capture)
+        path.write_text(json.dumps(doc))
+        self.rows["metrics"].append(m)
+        result = self.evaluate()
+        self.assertTrue(result["passed"], result["parts"])
+
+    def test_identical_window_readings_with_distinct_row_ids_are_duplicates(self):
+        m = copy.deepcopy(self.youtube())
+        m.update(id="duplicate-window", idempotency_key="duplicate-window")
+        self.rows["metrics"].append(m)
+        self.rejected("no two stored rows")
 
     def test_missing_youtube_saves_cannot_be_forged_as_zero(self):
         m = self.youtube()

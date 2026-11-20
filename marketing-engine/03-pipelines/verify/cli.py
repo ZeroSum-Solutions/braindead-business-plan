@@ -91,7 +91,7 @@ def _run(args, root: Path) -> int:
         only = None
     try:
         doc, rc = runner.run_all(root, only=only, offline=args.offline, reader=None, rebuild_db=not args.no_rebuild, name=name)
-    except runner.RunLocked as exc:
+    except (runner.RunLocked, ValueError) as exc:
         print(f"engine verify: {exc}", file=sys.stderr)
         return 2
     _print_totals(doc)
@@ -104,18 +104,19 @@ def _run(args, root: Path) -> int:
 
 def _decisions(args, root: Path) -> int:
     from verify import decisions
+    name = args.run or decisions.ACCEPT
     if args.post_card:
-        decisions.refresh(root, offline=True)
-        row = decisions.post_card(root)
+        decisions.refresh(root, offline=True, name=name)
+        row = decisions.post_card(root, name=name)
         print(f"card posted to {row['channel']} ts {row['ts']}")
         return 0
     if args.ingest:
-        done = decisions.ingest(root)
+        done = decisions.ingest(root, name=name)
         print("recorded: " + (", ".join(done) or "none"))
     if args.record:
-        row = decisions.record(root, args.record, channel=args.channel, thread_ts=args.thread_ts, ts=args.ts)
+        row = decisions.record(root, args.record, channel=args.channel, thread_ts=args.thread_ts, ts=args.ts, name=name)
         print(f"recorded {row['id']} by {row['person']}")
-    st = decisions.refresh(root, offline=args.offline)
+    st = decisions.refresh(root, offline=args.offline, name=name)
     for k, v in st.items():
         print(f"{k:<18} {v['state']:<12} code {v['digest']}  {v['reason']}")
     return 0
@@ -132,14 +133,23 @@ def _findings(args, root: Path) -> int:
 
 
 def _index(args, root: Path, check_only: bool) -> int:
-    from verify import index
-    res = index.check(root) if (check_only or args.check) else index.build(root, phase=2)
+    from verify import index, runner
+    name = index.ACCEPT if args.run is None else args.run
+    try:
+        runner.paths(root, name)
+    except ValueError as exc:
+        print(f"engine verify index: {exc}", file=sys.stderr)
+        return 2
+    res = index.check(root, name=name) if (check_only or args.check) else index.build(root, phase=2, name=name)
     print(json.dumps({k: v for k, v in res.items() if k != "bad"} | {"bad": res["bad"][:10]}, indent=2, sort_keys=True))
     return 0 if res["ok"] else 1
 
 
 def _astra(args, root: Path) -> int:
     from verify import astra
+    if args.run not in (None, "acceptance-01"):
+        print("engine verify astra: only --run acceptance-01 is supported; no verifier outputs were changed", file=sys.stderr)
+        return 2
     if args.assemble:
         from verify import index, vrubric
         rows = vrubric.load(root)
@@ -147,10 +157,10 @@ def _astra(args, root: Path) -> int:
     return astra.run(root, only=args.only or None, parallel=args.parallel)
 
 
-def _status(root: Path) -> int:
-    p = root / "08-audit" / "acceptance-01" / "score.json"
+def _status(root: Path, name: str = "acceptance-01") -> int:
+    p = root / "08-audit" / name / "score.json"
     if not p.is_file():
-        print("no score yet: run `engine verify --run acceptance-01 --all`")
+        print(f"no score yet: run `engine verify --run {name} --all`")
         return 1
     doc = json.loads(p.read_text(encoding="utf-8"))
     print(f"run {doc['run_id']} finished {doc['finished_at']}")
@@ -170,7 +180,7 @@ def _main(args) -> int:
     if word == "astra":
         return _astra(args, root)
     if word == "status":
-        return _status(root)
+        return _status(root, name=args.run or "acceptance-01")
     if word == "rubric":
         from verify import vrubric
         for r in vrubric.load(root):

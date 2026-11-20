@@ -541,6 +541,512 @@ def motion_panel_part(ctx, root, names):
     return checklib.panel_part(ctx, "motion", label, examples=[f"{M}/_reports/judge-pack"])
 
 
+class MotionHTML(HTMLParser):
+    """Only executable scripts and styles; the shared glow must be an empty, non-semantic div."""
+    def __init__(self, text):
+        super().__init__()
+        self.scripts, self.styles, self.seams, self.stack = [], [], [], []
+        self.mode = None
+        self.feed(text)
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        for node in self.stack:
+            node["content"] = True
+        node = {"tag": tag, "attrs": a, "content": False}
+        if a.get("id") == "seam":
+            self.seams.append(node)
+        if tag not in {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}:
+            self.stack.append(node)
+        if a.get("style"):
+            self.styles.append((None, a["style"]))
+        self.scripts.extend(v for k, v in attrs if k.startswith("on") and v)
+        if tag == "script":
+            self.mode = "script" if (a.get("type") or "").strip().lower() in {
+                "", "module", "text/javascript", "application/javascript", "text/ecmascript", "application/ecmascript"} else "data"
+            if self.mode == "script":
+                self.scripts.append("")
+        elif tag == "style":
+            self.mode = "style"
+            self.styles.append(("sheet", ""))
+
+    def handle_endtag(self, tag):
+        for i in range(len(self.stack) - 1, -1, -1):
+            if self.stack[i]["tag"] == tag:
+                del self.stack[i:]
+                break
+        if tag in {"script", "style"}:
+            self.mode = None
+
+    def handle_data(self, data):
+        if self.mode == "script":
+            self.scripts[-1] += data
+        elif self.mode == "style":
+            kind, text = self.styles[-1]
+            self.styles[-1] = (kind, text + data)
+        elif data.strip():
+            for node in self.stack:
+                node["content"] = True
+
+    def decorative(self):
+        if len(self.seams) != 1:
+            return False
+        node, a = self.seams[0], self.seams[0]["attrs"]
+        return node["tag"] == "div" and not node["content"] and "seam" in a.get("class", "").split() and not any(
+            k in {"role", "title", "tabindex", "contenteditable"} or k.startswith("on") or
+            k.startswith("aria-") and (k != "aria-hidden" or v != "true") for k, v in a.items()) and not any(
+                re.search(r"(?:#seam|\.seam)[^{}]*::?(?:before|after)\s*\{[^{}]*\bcontent\s*:", css, re.I)
+                for kind, css in self.styles if kind == "sheet")
+
+
+MOTION_JS = r'''
+const fs = require('fs'), acorn = require('internal/deps/acorn/acorn/dist/acorn');
+const input = JSON.parse(fs.readFileSync(process.argv[1], 'utf8')), bad = [], styles = [];
+const children = n => Object.values(n).flatMap(v => Array.isArray(v) ? v : [v]).filter(v => v && typeof v.type === 'string');
+const name = n => n?.type === 'Identifier' ? n.name : n?.type === 'Literal' ? n.value : null;
+const key = n => n.computed ? name(n.property?.type === 'Literal' ? n.property : null) : name(n.property);
+const linear = v => typeof v === 'string' && /^(?:none|linear(?:\.\w+)?|power0[\w.]*)$/i.test(v.trim());
+const sharedDefs = new Map(), parents = new WeakMap(), sourceOf = new WeakMap();
+const owner = n => { for (n = parents.get(n); n; n = parents.get(n)) if (/^(?:Function|ArrowFunction)/.test(n.type)) return n; };
+const sources = input.scripts.map(code => {
+  const comments = [], defs = new Map(), assigned = new Set(), assignments = [], calls = [], bindings = [];
+  const tree = acorn.parse(code, {ecmaVersion:'latest', sourceType:'module', allowReturnOutsideFunction:true, onComment:comments});
+  function collect(n) {
+    if (n.type === 'VariableDeclarator' && n.id.type === 'Identifier') defs.set(n.id.name,defs.has(n.id.name) ? null : n.init);
+    if (n.type === 'FunctionDeclaration') defs.set(n.id.name,defs.has(n.id.name) ? null : n);
+    if (n.type === 'AssignmentExpression' && n.left.type === 'Identifier') { defs.set(n.left.name,null); assigned.add(n.left.name); bindings.push(n); }
+    if (n.type === 'AssignmentExpression' && n.left.type === 'MemberExpression') assignments.push(n);
+    if (n.type === 'CallExpression') calls.push(n);
+    children(n).forEach(c => { parents.set(c,n); collect(c); });
+  }
+  collect(tree);
+  const definition = id => defs.has(id) ? defs.get(id) : sharedDefs.get(id);
+  function resolve(n, seen = new Set()) {
+    if (!n || seen.has(n)) return null;
+    seen = new Set(seen); seen.add(n);
+    if (n.type === 'Identifier') return resolve(definition(n.name),seen);
+    if (n.type === 'MemberExpression') {
+      const object = resolve(n.object,seen);
+      if (object?.type === 'ObjectExpression') return resolve(object.properties.find(p =>
+        p.type === 'Property' && (p.computed ? p.key.value : name(p.key)) === key(n))?.value,seen);
+      return null;
+    }
+    if (n.type === 'CallExpression') {
+      const fn = resolve(n.callee,seen);
+      if (fn && /^(?:Function|ArrowFunction)/.test(fn.type)) return resolve(fn.body.type === 'BlockStatement' ?
+        fn.body.body.find(s => s.type === 'ReturnStatement')?.argument : fn.body,seen);
+      return null;
+    }
+    return n;
+  }
+  function target(n, env = new Map(), seen = new Set()) {
+    if (!n || seen.has(n)) return null;
+    seen = new Set(seen); seen.add(n);
+    if (n.type === 'Identifier') {
+      if (assigned.has(n.name)) return null;
+      for (let scope = parents.get(n); scope; scope = parents.get(scope)) {
+        if (scope.type === 'BlockStatement') {
+          const local = scope.body.filter(s => s.type === 'VariableDeclaration').flatMap(s => s.declarations)
+            .find(d => d.id.type === 'Identifier' && d.id.name === n.name);
+          if (local) return target(local.init,env,seen);
+        }
+        if (/^(?:Function|ArrowFunction)/.test(scope.type) && scope.params.some(p => p.name === n.name)) return env.get(n.name) || null;
+      }
+      return env.has(n.name) ? env.get(n.name) : target(definition(n.name),env,seen);
+    }
+    if (n.type === 'CallExpression' && n.callee.type === 'MemberExpression' && key(n.callee) === 'createElement' && n.callee.object.name === 'document') return '@new';
+    if (n.type === 'CallExpression' && n.callee.type === 'MemberExpression' && ['querySelector','getElementById'].includes(key(n.callee))) {
+      if (target(n.callee.object,env,seen) === '@new') return '@new';
+      const value = n.arguments[0]?.value;
+      return typeof value === 'string' ? (key(n.callee) === 'getElementById' ? '#' + value : value) : null;
+    }
+    return null;
+  }
+  function mutates(n, env = new Map(), seen = new Set()) {
+    if (!n || seen.has(n) || /^(?:Function|ArrowFunction)/.test(n.type)) return;
+    seen = new Set(seen); seen.add(n);
+    const unsafe = selector => selector !== '@new' && (!selector || !/^#[\w-]+$/.test(selector) || selector === '#seam');
+    function invoke(fn, args) {
+      if (!fn || !/^(?:Function|ArrowFunction)/.test(fn.type) || seen.has(fn)) return;
+      const bound = new Map(env), active = new Set(seen); active.add(fn);
+      fn.params.forEach((p,i) => { if (p.type === 'Identifier') bound.set(p.name,target(args[i],env)); });
+      mutates(fn.body,bound,active);
+    }
+    if (n.type === 'AssignmentExpression' && n.left.type === 'MemberExpression' && ['textContent','innerHTML','innerText','outerHTML'].includes(key(n.left))) {
+      if (unsafe(target(n.left.object,env))) input.decorative = false;
+    }
+    if (n.type === 'AssignmentExpression' && n.left.type === 'MemberExpression') {
+      if (key(n.left) === 'id' && (typeof n.right.value !== 'string' || n.right.value === 'seam')) input.decorative = false;
+      if (/^on/.test(key(n.left) || '')) invoke(resolve(n.right),[]);
+    }
+    if (n.type === 'CallExpression') {
+      if (n.callee.type === 'MemberExpression') {
+        const method = key(n.callee);
+        if (['appendChild','append','prepend','replaceChildren','insertAdjacentHTML','insertAdjacentText','insertAdjacentElement',
+             'insertBefore','replaceChild','replaceWith','before','after'].includes(method) && unsafe(target(n.callee.object,env))) input.decorative = false;
+        if (method === 'setAttribute' && n.arguments[0]?.value === 'id' &&
+            (typeof n.arguments[1]?.value !== 'string' || n.arguments[1].value === 'seam')) input.decorative = false;
+      }
+      invoke(resolve(n.callee),n.arguments);
+      function callbacks(a, active = new Set()) {
+        const value = resolve(a);
+        if (!value || active.has(value)) return;
+        active = new Set(active); active.add(value);
+        invoke(value,[]);
+        if (value.type === 'ObjectExpression') value.properties.forEach(p => callbacks(p.value,active));
+        if (value.type === 'ArrayExpression') value.elements.forEach(e => callbacks(e,active));
+      }
+      n.arguments.forEach(a => callbacks(a));
+    }
+    children(n).forEach(c => mutates(c,env,seen));
+  }
+  return {code,comments,defs,tree,resolve,mutates,assignments,calls,bindings};
+});
+for (const {defs} of sources) for (const [id,value] of defs) sharedDefs.set(id,sharedDefs.has(id) ? null : value);
+sources.forEach((source,i) => {
+  source.index = i;
+  function tag(n) { sourceOf.set(n,source); children(n).forEach(tag); }
+  tag(source.tree);
+});
+for (const {tree,mutates} of sources) mutates(tree);
+for (const {code,comments,defs,tree,resolve} of sources) {
+  function literal(n, seen = new Set()) {
+    if (!n || seen.has(n)) return null;
+    seen = new Set(seen); seen.add(n);
+    if (n.type === 'Literal') return n.value;
+    if (n.type === 'Identifier') return literal(defs.get(n.name),seen);
+    if (n.type === 'TemplateLiteral') {
+      const values = n.expressions.map(e => literal(e,seen));
+      if (values.some(v => v === null)) return null;
+      return n.quasis.map((q,i) => q.value.cooked + (i < values.length ? values[i] : '')).join('');
+    }
+    if (n.type === 'BinaryExpression' && n.operator === '+') {
+      const a = literal(n.left,seen), b = literal(n.right,seen);
+      if (a !== null && b !== null) return a + b;
+    }
+    return null;
+  }
+  const marked = n => comments.some(c => c.value.includes('constant-motion') && (
+    n.start <= c.start && c.end <= n.end || c.end <= n.start && !code.slice(c.end,n.start).trim() ||
+    c.start >= n.end && /^[ \t]*;?[ \t]*$/.test(code.slice(n.end,c.start))));
+  const css = (prop,n,ambient) => {
+    if (/^(?:--|transition|animation)/i.test(prop || '') || ['transform','cssText'].includes(prop)) {
+      const value = literal(n);
+      if (typeof value === 'string') styles.push([prop,value,ambient]);
+      else bad.push('unresolved motion style expression');
+    }
+  };
+  const unknown = Symbol('unknown ease');
+  function easing(n, seen = new Set(), writes = true) {
+    if (!n || seen.has(n)) return [unknown];
+    seen = new Set(seen); seen.add(n);
+    if (n.type === 'Literal') return [n.value];
+    if (n.type === 'ObjectExpression') return [n];
+    if (n.type === 'Identifier') {
+      for (let fn = parents.get(n); fn; fn = parents.get(fn)) {
+        if (!/^(?:Function|ArrowFunction)/.test(fn.type)) continue;
+        const i = fn.params.findIndex(p => (p.type === 'AssignmentPattern' ? p.left : p).name === n.name);
+        if (i < 0) continue;
+        const edits = sources.flatMap(s => s.bindings).filter(a => a.left.name === n.name && owner(a) === fn);
+        const edit = edits[0], rhs = edit?.right;
+        if (edits.length && (edits.length !== 1 || edit.operator !== '=' || edit.end > n.start ||
+            rhs.type !== 'LogicalExpression' || rhs.operator !== '||' || rhs.left.name !== n.name ||
+            rhs.right.type !== 'ObjectExpression')) return [unknown];
+        const fallback = fn.params[i].right, args = sources.flatMap(s => s.calls.filter(c => s.resolve(c.callee) === fn)
+          .map(c => c.arguments[i] || fallback));
+        return (args.length ? args : [fallback]).flatMap(a => a ? easing(a,seen,writes) : [undefined])
+          .flatMap(v => edit && v !== unknown && !v ? easing(rhs.right,seen,writes) : [v]);
+      }
+      return easing(defs.has(n.name) ? defs.get(n.name) : sharedDefs.get(n.name),seen,writes);
+    }
+    if (n.type === 'ConditionalExpression') return [...easing(n.consequent,seen,writes), ...easing(n.alternate,seen,writes)];
+    if (n.type === 'LogicalExpression') return easing(n.left,seen,writes).flatMap(v => v === unknown ? [unknown] :
+      (n.operator === '||' ? !v : n.operator === '??' ? v == null : !!v) ? easing(n.right,seen,writes) : [v]);
+    if (n.type === 'MemberExpression') {
+      const prop = key(n), obj = n.object;
+      if (obj.type === 'Identifier' && /^(?:Linear|Power0)$/i.test(obj.name) && /^ease/i.test(prop || '')) return ['none'];
+      if (obj.type === 'MemberExpression' && key(obj) === 'motion' && ['B','BRAND'].includes(obj.object.name) && /^ease_/.test(prop || '')) return [input.motion[prop] ?? unknown];
+      return easing(obj,seen,writes).flatMap(object => {
+        if (object?.type !== 'ObjectExpression' || prop === null) return [unknown];
+        const values = object.properties.filter(p => p.type === 'Property' &&
+          (p.computed ? literal(p.key) : name(p.key)) === prop).flatMap(p => easing(p.value,seen,writes));
+        if (object.properties.some(p => p.type === 'SpreadElement' || p.computed && literal(p.key) === null)) values.push(unknown);
+        if (writes) for (const source of sources) for (const node of source.assignments) {
+          if (source.resolve(node.left.object) !== object && !easing(node.left.object,seen,false).includes(object)) continue;
+          if (key(node.left) === null) values.push(unknown);
+          if (key(node.left) === prop) {
+            if (node.operator !== '=') values.push(unknown);
+            values.push(...easing(node.right,seen,writes));
+          }
+        }
+        return values.length ? values : [undefined];
+      });
+    }
+    if (n.type === 'CallExpression') {
+      const fn = resolve(n.callee);
+      if (fn && /^(?:Function|ArrowFunction)/.test(fn.type)) return easing(fn.body.type === 'BlockStatement' ?
+        fn.body.body.find(s => s.type === 'ReturnStatement')?.argument : fn.body,seen,writes);
+    }
+    const value = literal(n);
+    return value === null ? [unknown] : [value];
+  }
+  function checkEase(values, ambient) {
+    for (const value of values) {
+      if (typeof value !== 'string' || !value.trim()) bad.push('unresolved tween options ease');
+      else if (linear(value) && !ambient) bad.push('gsap linear ease on UI');
+    }
+  }
+  const field = (n,prop) => ({type:'MemberExpression',object:n,computed:false,property:{type:'Identifier',name:prop}});
+  const values = (n,prop) => n ? easing(field(n,prop)) : [undefined];
+  function receiver(n, seen = new Set()) {
+    if (!n || seen.has(n)) return [];
+    seen = new Set(seen); seen.add(n);
+    if (n.type === 'ConditionalExpression') return [n.consequent,n.alternate].flatMap(a => receiver(a,seen));
+    if (n.type === 'LogicalExpression') return [n.left,n.right].flatMap(a => receiver(a,seen));
+    if (n.type === 'Identifier') {
+      const source = sourceOf.get(n);
+      let definition = source?.defs.has(n.name) ? source.defs.get(n.name) : sharedDefs.get(n.name);
+      for (let fn = parents.get(n); fn; fn = parents.get(fn)) {
+        if (['Program','BlockStatement'].includes(fn.type)) {
+          const local = fn.body.filter(s => s.type === 'VariableDeclaration').flatMap(s => s.declarations)
+            .find(d => d.id.type === 'Identifier' && d.id.name === n.name);
+          if (local) { definition = local.init; break; }
+        }
+        if (!/^(?:Function|ArrowFunction)/.test(fn.type)) continue;
+        const i = fn.params.findIndex(p => (p.type === 'AssignmentPattern' ? p.left : p).name === n.name);
+        if (i < 0) continue;
+        const args = sources.flatMap(s => s.calls.filter(c => s.resolve(c.callee) === fn).map(c => c.arguments[i]));
+        return args.length ? args.flatMap(a => receiver(a,seen)) : n.name === 'tl' ? ['gsap'] : [];
+      }
+      const writes = sources.flatMap(s => s.bindings.filter(a => a.left.name === n.name && owner(a) === owner(n)));
+      if (writes.length) return [definition,...writes.map(a => a.right)].flatMap(a => receiver(a,seen));
+      if (definition) return receiver(definition,seen);
+      return ['gsap','tl'].includes(n.name) && definition === undefined ? ['gsap'] : [];
+    }
+    if (n.type === 'MemberExpression') {
+      if (['window','globalThis'].includes(n.object.name) && key(n) === 'gsap') return ['gsap'];
+      const object = resolve(n.object);
+      if (object?.type === 'ObjectExpression') return object.properties.filter(p => name(p.key) === key(n))
+        .flatMap(p => receiver(p.value,seen));
+    }
+    if (n.type === 'CallExpression' && n.callee.type === 'MemberExpression') {
+      const roots = receiver(n.callee.object,seen), method = key(n.callee);
+      if (method === 'timeline' && roots.includes('gsap')) return [n];
+      if (['to','from','fromTo','set','add'].includes(method)) return roots.filter(r => r !== 'gsap');
+    }
+    if (n.type === 'CallExpression') {
+      const fn = (sourceOf.get(n) || sourceOf.get(n.callee))?.resolve(n.callee);
+      if (fn && /^(?:Function|ArrowFunction)/.test(fn.type)) return receiver(fn.body.type === 'BlockStatement' ?
+        fn.body.body.find(s => s.type === 'ReturnStatement')?.argument : fn.body,seen);
+    }
+    return [];
+  }
+  function before(a,b) {
+    const left = sourceOf.get(a), right = sourceOf.get(b);
+    return left.index < right.index || left === right && a.start < b.start;
+  }
+  function globalEase(at) {
+    let result = ['power1.out'];
+    const conditional = n => {
+      for (n = parents.get(n); n; n = parents.get(n))
+        if (/^(?:If|Switch|For|While|DoWhile|Try|Catch|Conditional|Logical|Function|ArrowFunction)/.test(n.type)) return true;
+      return false;
+    };
+    const calls = sources.flatMap(s => s.calls).filter(c => c.callee.type === 'MemberExpression' &&
+      key(c.callee) === 'defaults' && receiver(c.callee.object).includes('gsap') && c.arguments.length);
+    calls.sort((a,b) => sourceOf.get(a).index - sourceOf.get(b).index || a.start - b.start);
+    for (const call of calls) {
+      if (!owner(call) && !owner(at) && !before(call,at)) continue;
+      const next = values(call.arguments[0],'ease').flatMap(v => v === undefined ? result : [v]);
+      result = conditional(call) || owner(at) ? [...result,...next] : next;
+    }
+    return result;
+  }
+  function inherited(root,at,seen = new Set()) {
+    if (root === 'gsap') return globalEase(at);
+    if (root === unknown || seen.has(root)) return [unknown];
+    seen = new Set(seen); seen.add(root);
+    const config = root.arguments[0];
+    return values(config,'defaults').flatMap(d => d === undefined ? [undefined] : d?.type === 'ObjectExpression' ?
+      values(d,'ease') : [unknown]).flatMap(v => {
+        if (v !== undefined) return [v];
+        return values(config,'inherit').flatMap(flag => flag === unknown ? [unknown] : flag === false ? globalEase(at) :
+          timelineParents(root,at).flatMap(r => inherited(r,at,seen)));
+      });
+  }
+  function explicitParents(config,fallback) {
+    return values(config,'parent').flatMap(v => v === undefined || v === null ? fallback :
+      receiver(field(config,'parent')).length ? receiver(field(config,'parent')) : [unknown]);
+  }
+  function timelineParents(root,at) {
+    const additions = sources.flatMap(s => s.calls).filter(c => c.callee.type === 'MemberExpression' &&
+      key(c.callee) === 'add' && (owner(c) || owner(at) || before(c,at)) && receiver(c.arguments[0]).includes(root));
+    return additions.length ? additions.flatMap(c => receiver(c.callee.object)) : explicitParents(root.arguments[0],['gsap']);
+  }
+  function tweenEase(call,roots,ambient) {
+    const options = call.arguments[key(call.callee) === 'fromTo' ? 2 : 1];
+    checkEase(values(options,'ease').flatMap(v => v !== undefined ? [v] :
+      values(options,'inherit').flatMap(flag => flag === unknown ? [unknown] : flag === false ? globalEase(call) :
+        explicitParents(options,roots).flatMap(root => inherited(root,call)))),ambient);
+  }
+  const ease = (n,ambient) => checkEase(easing(n),ambient);
+  function walk(n, ambient = false, tween = false, seen = new Set()) {
+    if (!n || seen.has(n)) return;
+    seen = new Set(seen); seen.add(n);
+    if (n.type === 'MemberExpression' && key(n) === 'animate' ||
+        ['Identifier','MemberExpression'].includes(n.type) && ['Animation','KeyframeEffect'].includes(name(n) || key(n)))
+      bad.push('unsupported Web Animations API');
+    if (tween && ['Identifier','MemberExpression','CallExpression'].includes(n.type)) {
+      const object = resolve(n);
+      if (object?.type === 'ObjectExpression') walk(object,ambient,true,seen);
+      else bad.push('unresolved tween options');
+      return;
+    }
+    if (tween && n.type === 'ObjectExpression') {
+      for (const source of sources) for (const node of source.assignments) {
+        if (source.resolve(node.left.object) === n) {
+          const prop = key(node.left);
+          if (prop === null) bad.push('unresolved tween options property');
+          if (prop === 'ease') {
+            if (node.operator !== '=') bad.push('unresolved tween options ease');
+            ease(node.right,ambient);
+          }
+          css(prop,node.right,ambient);
+        }
+      }
+    }
+    if (n.type === 'Property') {
+      const prop = n.computed ? literal(n.key) : name(n.key);
+      if (tween && prop === null) bad.push('unresolved tween options property');
+      if (tween && prop === 'ease') ease(n.value,ambient);
+      if (tween && prop === 'scale' && literal(n.value) === 0) bad.push('scale(0) or transition all');
+      if (tween) css(prop,n.value,ambient);
+      children(n).forEach(c => walk(c,ambient,tween && prop === 'css',seen));
+      return;
+    }
+    if (n.type === 'AssignmentExpression' && n.left.type === 'MemberExpression' && n.left.object.type === 'MemberExpression' && key(n.left.object) === 'style') css(key(n.left),n.right,false);
+    if (n.type === 'CallExpression') {
+      const method = n.callee.type === 'MemberExpression' ? key(n.callee) : null;
+      const roots = n.callee.type === 'MemberExpression' ? receiver(n.callee.object) : [];
+      const isTween = roots.length > 0 && ['to','from','fromTo','set'].includes(method);
+      const direct = n.arguments[0]?.type === 'Literal' || n.arguments[0]?.type === 'TemplateLiteral' && !n.arguments[0].expressions.length;
+      const exempt = isTween && direct && input.decorative && literal(n.arguments[0]) === '#seam' &&
+        ['tl','gsap'].includes(n.callee.object.name) && marked(n);
+      if (method === 'setProperty') css(literal(n.arguments[0]),n.arguments[1],false);
+      if (method === 'setAttribute' && literal(n.arguments[0]) === 'style') css('cssText',n.arguments[1],false);
+      if (isTween && method !== 'set') tweenEase(n,roots,exempt);
+      if (name(n.callee) === 'scale' && literal(n.arguments[0]) === 0) bad.push('scale(0) or transition all');
+      walk(n.callee);
+      const helper = n.callee.type === 'MemberExpression' && n.callee.object.name === 'MB';
+      n.arguments.forEach((a,i) => {
+        const options = isTween && (i === 1 || method === 'fromTo' && i === 2) || helper && i === 3;
+        if (options && a.type === 'Identifier' && !resolve(a)) bad.push('unresolved tween options');
+        walk(a,exempt,options,seen);
+      });
+      return;
+    }
+    if (/^(?:Function|ArrowFunction)/.test(n.type)) { ambient = false; tween = false; }
+    children(n).forEach(c => walk(c,ambient,tween,seen));
+  }
+  walk(tree);
+}
+console.log(JSON.stringify({bad,styles,decorative:input.decorative}));
+'''
+
+
+def css_variables(texts):
+    values = {}
+    for text in texts:
+        code = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
+        for m in re.finditer(r"(?:^|[;{])\s*(--[\w-]+)\s*:\s*([^;{}]*)", code):
+            values.setdefault(m[1], set()).add(re.sub(r"\s*!important\s*$", "", m[2], flags=re.I).strip())
+    return {key: next(iter(vals)) if len(vals) == 1 else None for key, vals in values.items()}
+
+
+def css_value(value, variables, seen=frozenset()):
+    while m := re.search(r"\bvar\s*\(", value, re.I):
+        end, depth = m.end(), 1
+        while end < len(value) and depth:
+            depth += (value[end] == "(") - (value[end] == ")")
+            end += 1
+        if depth:
+            return None
+        key, sep, fallback = value[m.end():end - 1].partition(",")
+        key = key.strip()
+        if not re.fullmatch(r"--[\w-]+", key) or key in seen:
+            return None
+        replacement = variables.get(key, fallback if sep else None)
+        if replacement is None:
+            return None
+        replacement = css_value(replacement, variables, seen | {key})
+        if not replacement:
+            return None
+        if sep and key in variables:
+            fallback = css_value(fallback, variables, seen | {key})
+            if not fallback:
+                return None
+            replacement += " " + fallback  # A definition in another selector need not apply here.
+        value = value[:m.start()] + replacement + value[end:]
+    return value
+
+
+def css_motion(text, sheet=False, decorative=False, variables=None):
+    atom = r'''"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*' '''.strip()
+    # Mask string values and comments before finding declarations; generated content is copy.
+    code = re.sub(atom + r"|/\*.*?\*/", lambda m: " " * len(m[0]), text, flags=re.S)
+    rules = [(m[1], m[2], text[m.start():m.end()]) for m in re.finditer(r"([^{}]+)\{([^{}]*)\}", code)] if sheet else [("", code, text)]
+    variables = css_variables([text]) if variables is None else variables
+    bad = []
+    for selector, body, raw in rules:
+        markers = re.finditer(atom + r"|/\*.*?\*/", raw, re.S)
+        ambient = decorative and any(m[0].startswith("/*") and "constant-motion" in m[0] for m in markers) and bool(
+            re.fullmatch(r"\s*(?:#root\s+)?#seam\s*", selector))
+        for declaration in body.split(";"):
+            prop, sep, value = declaration.partition(":")
+            prop = prop.strip().lower().replace("-", "")
+            if not sep:
+                continue
+            if prop.startswith(("transition", "animation")):
+                value = css_value(value, variables)
+                if value is None:
+                    bad.append("unresolved CSS motion timing")
+                    continue
+                if re.search(r"\blinear\b(?!-)", value, re.I) and not ambient:
+                    bad.append("css linear on UI")
+            if re.search(r"scale\(\s*0\s*\)", value) or prop == "transition" and re.match(r"\s*all\b", value):
+                bad.append("scale(0) or transition all")
+    return bad
+
+
+def motion_scan(text, brand, ctx):
+    html = MotionHTML(text)
+    bad = []
+    if not html.scripts:
+        variables = css_variables([css for kind, css in html.styles])
+        return [e for kind, css in html.styles for e in css_motion(css, kind == "sheet", html.decorative(), variables)]
+    work = checklib.tempdir("d7-motion-")
+    try:
+        source = work / "source.json"
+        source.write_text(json.dumps({"scripts": html.scripts, "motion": brand.get("motion") or {}, "decorative": html.decorative()}))
+        c = ctx.sh(["node", "--expose-internals", "-e", MOTION_JS, str(source)], cwd=work, cache=False, timeout=30)
+        if not c.ok:
+            return bad + ["JavaScript motion parse failed"]
+        try:
+            parsed = c.json()
+        except ValueError:
+            return bad + ["JavaScript motion scan returned no evidence"]
+        bad.extend(parsed["bad"])
+        styles = [value if prop == "cssText" else f"{prop}:{value}" for prop, value, ambient in parsed["styles"]]
+        variables = css_variables([css for kind, css in html.styles] + styles)
+        bad.extend(e for kind, css in html.styles for e in css_motion(css, kind == "sheet", parsed["decorative"], variables))
+        for prop, value, ambient in parsed["styles"]:
+            errors = css_motion(value if prop == "cssText" else f"{prop}:{value}", variables=variables)
+            bad.extend(e for e in errors if not ambient or e != "css linear on UI")
+        return bad
+    finally:
+        checklib.rmtree(work)
+
+
 def run(ctx):
     parts = []
     root = ctx.path(M)
@@ -592,24 +1098,15 @@ def run(ctx):
 
     # tween scan, independent of mb lint
     lin = []
+    brand0 = ctx.json("05-brand/brand.json", {}) or {}
     for n in names:
-        t = re.sub(r"<!--.*?-->", "", ctx.text(f"{M}/{n}/block.html"), flags=re.S)
-        t = re.sub(r"/\*.*?\*/", "", t, flags=re.S)
-        t = re.sub(r"(?m)^\s*//.*$", "", t)
-        for m in re.finditer(r"ease\s*:\s*[\"'`](none|linear|power0[\w.]*|linear\.\w+)[\"'`]|\b(?:Linear|Power0)\.ease\w*", t, re.I):
-            lin.append(f"{n}: gsap ease {m.group(0)[:30]}")
-        for m in re.finditer(r"(?:transition|animation)[\w-]*\s*:[^;{}]*\blinear\b(?!-)", t, re.I | re.S):
-            if "constant-motion" not in t[max(0, m.start() - 200):m.start()]:
-                lin.append(f"{n}: css linear")
-        for m in re.finditer(r"scale\(\s*0\s*\)|transition\s*:\s*all\b", t):
-            lin.append(f"{n}: scale(0) or transition all")
-    parts.append(("an independent scan finds no linear tween, scale(0) or transition: all in any block", not lin, "; ".join(lin[:4])))
+        lin.extend(f"{n}: {e}" for e in motion_scan(ctx.text(f"{M}/{n}/block.html"), brand0, ctx))
+    parts.append(("an independent scan finds no linear tween on UI, scale(0) or transition: all in any block", not lin, "; ".join(lin[:4])))
 
     parts.append(("direct validate: block variables equal params.schema.json (ids and defaults) and the brand regions exist, computed in this check", not direct_validate(ctx, root, names),
                   "; ".join(direct_validate(ctx, root, names)[:3])))
     e = direct_copy(ctx, root, names)
     parts.append(("direct copy lint: no banned phrase, banned pattern, price or hook over 7 words in any variable default (claims.md read here)", not e, "; ".join(e[:3])))
-    brand0 = ctx.json("05-brand/brand.json", {}) or {}
     e = direct_tokens(root, names, brand0)
     parts.append(("direct token check: every block's brand regions hold exactly brand.json's colour tokens and version, and no withheld name (compared here, no sync run)", bool(names) and not e, "; ".join(e[:3])))
 

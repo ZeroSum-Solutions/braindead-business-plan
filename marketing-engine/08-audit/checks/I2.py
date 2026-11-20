@@ -13,11 +13,11 @@ RUBRIC_TYPES = ("video", "still", "script", "email", "aeo")      # RUBRIC I2: ev
 O = "07-outputs/acceptance-01"
 MIN_REQUIRED = {"script": {"day1-who-we-are": r"week/day-01\.md"},
                 "email": {"email-warm": r"email/warm\.eml", "email-cold": r"email/cold\.eml"},
-                "aeo": {"aeo-page": r"aeo/pages/[a-z0-9-]+(?:/index\.html)?"}, "digest": {"digest-2026-W47": r"intel/digest\.md"},
+                "aeo": {"aeo-page": r"aeo/(?:page\.md|answer\.html|pages/[a-z0-9-]+(?:/index\.html)?)"}, "digest": {"digest-2026-W47": r"intel/digest\.md"},
                 "still": {"carousel": r"stills/slide-0[1-6]\.png", "covers": r"stills/cover-0[1-3]\.png"},
-                "video": {"day01-video": r"day01/v\d+/final-9x16\.mp4", "product-film": r"product/(?:v\d+/)?film-(?:16x9|1x1)\.mp4"}}
-SHIPPED = {"script": r"week/(?:[^/]+/)*[^/]+\.(?i:md|txt)", "email": r"email/(?:[^/]+/)*[^/]+\.(?i:eml|html|md|txt)",
-           "aeo": r"aeo/pages/(?:[^/]+/)*[^/]+\.(?i:html|md|txt)", "digest": r"intel/digest\.md",
+                "video": {"day01-video": r"day01/(?:v\d+/)?final-9x16\.mp4", "product-film": r"product/(?:v\d+/)?film-(?:16x9|1x1)\.mp4"}}
+SHIPPED = {"script": r"week/(?:[^/]+/)*[^/]+\.(?i:md|txt)", "email": r"email/(?:[^/]+/)*[^/]+\.(?i:eml|html?|md|txt)",
+           "aeo": r"aeo/(?:[^/]+/)*(?:[^/]+\.(?i:html?|md|txt)|[^/.]+)", "digest": r"intel/digest\.md",
            "still": r".+\.(?i:png|jpe?g|webp|gif|svg|avif|bmp|tiff?|heic)",
            "video": r".+\.(?i:mp4|mov|webm|m4v|mkv)"}
 MODALITIES = {k: {"frames", "video"} if k == "video" else {"frames"} if k == "still" else {"text"} for k in SHIPPED}
@@ -31,7 +31,7 @@ def _internal(rel):
             or re.fullmatch(r"(?:[^/]+/)*(?:(?:original-)?proxy(?:-[^/]+)?|original-excerpts(?:-[^/]+)?)\.(?i:mp4|mov|webm|m4v|mkv)", rel)
             or re.fullmatch(r"day\d+/(?:v\d+/)?proof-shot\.png", rel)
             or re.fullmatch(r"week/(?:batch|brief(?:-[^/]+)?)\.(?i:md|txt)", rel)
-            or re.fullmatch(r"aeo/pages/(?:[^/]+/)*(?:claims|evidence)\.(?i:md|txt)", rel))
+            or re.fullmatch(r"aeo/(?:[^/]+/)*(?:claims|evidence)\.(?i:md|txt)", rel))
 
 
 def _rule(kind, example):
@@ -102,6 +102,47 @@ def _carousel(ctx, pack, key, src, out, judges):
     return set(slides) | {f"{src}/{p.name}" for p in originals}
 
 
+def _read_run(ctx, core, runs, d, kind, pairings, registry, mod_ok):
+    pack = d / "pack"
+    v = ctx.json(ctx.rel(d / "verdict.json"), {}) or {}
+    pub = ctx.json(ctx.rel(pack / "pack.json"), {}) or {}
+    key = ctx.json(ctx.rel(pack / "sealed/key.opened.json"), {}) or {}
+    res, why, act = {}, "", []
+    # The open-file/open-event precondition keeps check_pack read-only.
+    opened = (pack / "sealed/key.opened.json").is_file() and any(e.get("event") == "open" for e in _ledger(core, pack))
+    if not opened:
+        why = "the key of this pack is not opened (verdicts not locked)"
+    elif registry is not None:
+        try:
+            ptype = pub["type"]
+            act, _ = runs.active_judges(ptype, registry)
+            res = core.check_pack(pack, active={ptype: sorted(act)}, modality_ok=mod_ok, registry=registry)
+        except Exception as e:
+            why = f"cannot recompute: {type(e).__name__}: {str(e)[:80]}"
+    candidate = (key.get("items") or {}).get("candidate") or {}
+    subject = candidate.get("note") or pub.get("subject_id") or v.get("subject_id") or d.name
+    identity = ""
+    if not isinstance(subject, str) or not subject.strip():
+        identity, subject = "invalid run subject", d.name
+    default, revision = runs.example_of(subject)
+    ex = pub.get("example_id", v.get("example_id", default))
+    if not isinstance(ex, str) or not ex:
+        identity, ex = "invalid example ID", default
+    expected = {"subject_id": subject, "example_id": ex, "revision": revision}
+    if any(k in doc and (doc[k] != value or (k == "revision" and type(doc[k]) is not int))
+           for doc in (pub, v) for k, value in expected.items()):
+        identity = "public and verdict identities must agree with the sealed subject and its numeric revision"
+    if (not isinstance(candidate.get("note"), str) or not candidate["note"].strip() or not res.get("candidate_sha256")
+            or any(t != kind for t in (key.get("type"), pub.get("type"), res.get("type")))
+            or res.get("candidate_sha256") != candidate.get("source_sha256")
+            or (v and (res.get("candidate_sha256") != v.get("candidate_sha256") or res.get("pack_id") != v.get("pack_id")))
+            or ("pack_id" in pub and res.get("pack_id") != pub["pack_id"])):
+        identity = identity or "run identity is not bound to the recomputed pack and sealed candidate subject"
+    elif not _paired(key, kind, ex, candidate.get("source_path"), pairings):
+        identity = identity or "no registered matched comparison binds this run to its example ID"
+    return ex, revision, (v, key, pub, res, act, why, identity)
+
+
 def run(ctx):
     parts = []
     from judge import core, panel, runs
@@ -114,11 +155,20 @@ def run(ctx):
         return ctx.failed("required examples must map types to lists of nonempty example IDs")
     for k, exs in MIN_REQUIRED.items():
         req[k] = list(dict.fromkeys(req.get(k, []) + list(exs)))
+    try:
+        registry = panel.load_registry()
+        mod_ok = runs.modality_ok_map(runs.modality_doc(), registry)
+    except Exception as e:
+        registry, mod_ok = None, None
+        parts.append(("the judge registry and modality probe load", False, f"{type(e).__name__}: {str(e)[:80]}"))
+    grouped = {}
     for kind in req:
+        grouped[kind] = {}
         base = ctx.path(f"{B}/{kind}")
         for d in sorted(base.iterdir()) if base.is_dir() else []:
             if d.is_dir() and (not d.name.startswith("_") or (d / "verdict.json").is_file() or (d / "pack").is_dir()):
-                ex = re.sub(r"-r\d+$", "", d.name)
+                ex, revision, evidence = _read_run(ctx, core, runs, d, kind, pairings, registry, mod_ok)
+                grouped[kind].setdefault(ex, []).append((revision, d.name, evidence, d / "verdict.json"))
                 if ex not in req[kind]:
                     req[kind].append(ex)
     shipped = {k: set() for k in SHIPPED}
@@ -134,53 +184,30 @@ def run(ctx):
     summ = ctx.json(f"{B}/summary.json", {}) or {}
     short = [t for t in RUBRIC_TYPES if not (isinstance(req.get(t), list) and req.get(t))]
     parts.append(("the required-example list names at least one example of every rubric type (video, still, script, email, AEO)", not short, f"types with no example {short}; listed {sum(len(v) for v in req.values() if isinstance(v, list))}"))
-    try:
-        registry = panel.load_registry()
-        mod_ok = runs.modality_ok_map(runs.modality_doc(), registry)
-    except Exception as e:
-        registry, mod_ok = None, None
-        parts.append(("the judge registry and modality probe load", False, f"{type(e).__name__}: {str(e)[:80]}"))
     for kind, ids in req.items():
         for ex in ids:
-            vs = []
-            for d in ctx.path(f"{B}/{kind}").iterdir() if ctx.path(f"{B}/{kind}").is_dir() else []:
-                m = re.fullmatch(re.escape(ex) + r"(?:-r(\d+))?", d.name)
-                if m and d.is_dir():
-                    p = d / "verdict.json"
-                    vs.append((int(m.group(1) or 0), d.name, (ctx.json(ctx.rel(p), {}) or {}) if p.is_file() else {}, p))
-            # the newest revision is the highest -rN number (the base folder is 0), not the latest editable timestamp; a newer
-            # revision that has no verdict.json is the newest and fails
-            vs.sort(key=lambda x: x[0])
-            vs = [(x[1], x[2], x[3]) for x in vs]
-            if vs and not vs[-1][2]:
-                parts.append((f"{kind}/{ex}: newest blind verdict passes (mean 4.4+, dimensions 4.0+, candidate above comparison and all three slop controls, three families)", False, f"{vs[-1][0]} has no verdict.json: not judged yet"))
-                continue
+            vs = grouped[kind].get(ex, [])
             if not vs:
                 parts.append((f"{kind}/{ex}: newest blind verdict passes (mean 4.4+, dimensions 4.0+, candidate above comparison and all three slop controls, three families)", False, "no verdict.json: not judged yet"))
                 continue
-            sub, v, p = vs[-1]
+            if len({v[0] for v in vs}) != len(vs):
+                parts.append((f"{kind}/{ex}: newest blind verdict is unambiguous", False, f"duplicate numeric revisions: {[(v[0], v[1]) for v in vs]}"))
+                continue
+            _, sub, evidence, p = max(vs, key=lambda v: v[0])
+            v, key, pub, res, act, why, identity = evidence
+            if identity:
+                parts.append((f"registered run identity: {kind}/{sub}", False, identity))
+            if not v:
+                parts.append((f"{kind}/{ex}: newest blind verdict passes (mean 4.4+, dimensions 4.0+, candidate above comparison and all three slop controls, three families)", False, f"{sub} has no verdict.json: not judged yet"))
+                continue
             pack = p.parent / "pack"
-            # recompute from bytes: the pass rule run here on the pack (ledger, lock MACs, ballots against locks, the
-            # candidate source re-hashed, means and roles from the ballots); only on an opened key, so nothing is written
-            opened = (pack / "sealed" / "key.opened.json").is_file() and any(e.get("event") == "open" for e in _ledger(core, pack))
-            res, why, act = {}, "", []
-            if not opened:
-                why = "the key of this pack is not opened (verdicts not locked)"
-            elif registry is not None:
-                try:
-                    ptype = core.load_pack(pack)["type"]
-                    act, _ = runs.active_judges(ptype, registry)
-                    res = core.check_pack(pack, active={ptype: sorted(act)}, modality_ok=mod_ok, registry=registry)
-                except Exception as e:
-                    why = f"cannot recompute: {type(e).__name__}: {str(e)[:80]}"
+            why = why or identity
             ok, bad, fam = verdict_ok(res) if res else (False, [], set())
-            ok = ok and bool(res.get("passed")) and res.get("candidate_sha256") == v.get("candidate_sha256") and res.get("pack_id") == v.get("pack_id")
+            ok = ok and not identity and bool(res.get("passed")) and res.get("candidate_sha256") == v.get("candidate_sha256") and res.get("pack_id") == v.get("pack_id")
             # bind the pack to this example: the pack's type is the example's kind, and its candidate is a file or folder of the
             # shipped deliverable named for this example whose bytes today equal what the panel judged
-            bound, key, carousel_files = "", {}, set()
+            bound, carousel_files = "", set()
             try:
-                key = ctx.json(ctx.rel(pack / "sealed" / "key.opened.json"), {}) or {}
-                pub = core.load_pack(pack)
                 modality = key.get("modality")
                 src = str(((key.get("items") or {}).get("candidate") or {}).get("source_path") or "")
                 carousel = kind == "still" and ex == "carousel" and ctx.path(src).is_dir()
