@@ -7,7 +7,7 @@ import json
 import re
 from pathlib import Path
 
-from verify import astra, index as idx, runner, vrubric
+from verify import astra, codegate, index as idx, runner, vrubric
 from _lib.hashing import sha256_file
 
 MODEL = "gpt-6.2-astra"       # RUBRIC I4 names GPT-6.2 Astra
@@ -17,6 +17,60 @@ def _header(text):
     """The Codex session header: the lines between the first two `--------` rulers."""
     parts = text.split("\n--------\n", 2)
     return parts[1] if len(parts) == 3 else ""
+
+
+def _session_problems(root, txt):
+    """The stored Codex session is the trusted record (the repo transcript file is typed text a builder could edit): it ran in this
+    repository, and none of its own tool calls named or printed a verifier output."""
+    m = re.search(r"^session id:\s*([0-9a-f-]{36})\s*$", txt[:4000], re.M)
+    if not m:
+        return ["no session id"]
+    base = codegate._sessions_dir()
+    hits = sorted(base.glob(f"*/*/*/rollout-*-{m.group(1)}.jsonl")) if base.is_dir() else []
+    if len(hits) != 1:
+        return ["session not in the store"]
+    cwd, bad, calls = None, [], 0
+    try:
+        with hits[0].open(encoding="utf-8") as fh:
+            for ln in fh:
+                try:
+                    r = json.loads(ln)
+                except ValueError:
+                    continue
+                pl = r.get("payload") or {}
+                if r.get("type") == "session_meta":
+                    cwd = pl.get("cwd")
+                elif r.get("type") == "response_item" and pl.get("type") in ("custom_tool_call", "function_call", "local_shell_call"):
+                    calls += 1
+                    body = json.dumps(pl, ensure_ascii=False)
+                    if astra._FORBID_CMD.search(body) or any(f in body for f in astra.FORBIDDEN):
+                        bad.append(body[:140])
+                elif r.get("type") == "response_item" and str(pl.get("type") or "").endswith("_output"):
+                    out = pl.get("output")                              # what a tool printed back: a verifier output that reached the session through a search
+                    out = out if isinstance(out, str) else json.dumps(out, ensure_ascii=False)
+                    if any(astra._FORBID_OUT.search(ln) for ln in out.replace("\\n", "\n").splitlines()):
+                        bad.append("tool output: " + out[:120])
+    except OSError as exc:
+        return [f"session unreadable: {exc}"]
+    out = []
+    if not cwd or Path(cwd).resolve() != Path(root).resolve():
+        out.append(f"the session ran in {cwd!r}, not this repository")
+    if calls == 0:
+        out.append("the session made no tool calls: nothing was read from the evidence")
+    if bad:
+        out.append(f"the stored session's own tool calls touched a verifier output: {bad[:1]}")
+    return out
+
+
+_EV = {}
+
+
+def _evidence_now(root, runs_lines):
+    """The evidence digest on disk now over the first `runs_lines` lines of the append-only run log (the count kept at launch)."""
+    k = (str(root), runs_lines)
+    if k not in _EV:
+        _EV[k] = astra.evidence_digest(root, runs_lines)
+    return _EV[k]
 
 
 def transcript_problems(root, name, ids, t, now):
@@ -43,6 +97,11 @@ def transcript_problems(root, name, ids, t, now):
         why.append(f"header model {models} is not [{MODEL}]")
     if re.findall(r"^sandbox: (\S+)\s*$", head, re.M) != ["read-only"]:
         why.append("header sandbox is not read-only")
+    ok_s, why_s = codegate._authenticate_session(text, root, model_expected=MODEL)     # a real Codex session in the store, not a typed file
+    if not ok_s:
+        why.append(f"not an authenticated {MODEL} session: {why_s}")
+    if ok_s:
+        why += _session_problems(root, text)
     bad = astra.independence(text)
     if bad:
         why.append(f"touched a verifier output: {bad[:2]}")
@@ -58,9 +117,30 @@ def transcript_problems(root, name, ids, t, now):
         why.append(f"runner receipt exit {rc.get('exit')!r} (needs a recorded 0)")
     if rc.get("model") not in (None, MODEL):
         why.append(f"receipt model {rc.get('model')}")
-    if (rc.get("o_digest"), rc.get("rubric_sha256"), rc.get("evidence_digest")) != now:
+    if (rc.get("o_digest"), rc.get("rubric_sha256"), rc.get("evidence_digest")) != (now[0], now[1], _evidence_now(root, rc.get("runs_lines"))):
         why.append("the receipt names other outputs, rubric or evidence bytes")
     return why
+
+
+def _record_stale(root, rid, rec):
+    """A persisted code record is usable only when it was made from today's check file and today's input bytes."""
+    try:
+        cf = Path(root) / f"08-audit/checks/{rid}.py"
+        if (rec.get("code_gate") or {}).get("check_sha256") != sha256_file(cf):
+            return True
+        if rec.get("passed") is True:                  # a cached pass is read only while the live CODE gate of its check file and the core are valid now
+            if not codegate.check_record(root, rid, f"08-audit/checks/{rid}.py").ok or not codegate.check_core(root).ok:
+                return True
+        inputs = rec.get("inputs")
+        if not isinstance(inputs, dict) or not inputs:          # a record that names no input bytes cannot be tied to today's files
+            return True
+        for path, sha in inputs.items():
+            p = Path(path) if Path(path).is_absolute() else Path(root) / path
+            if not p.is_file() or sha256_file(p) != sha:
+                return True
+    except (OSError, TypeError, ValueError):
+        return True
+    return False
 
 
 def run(ctx):
@@ -78,7 +158,7 @@ def run(ctx):
         return ctx.all_of(parts)
     now_o = idx.digest_of_outputs(root)
     now_r = sha256_file(root / "01-plan" / "RUBRIC.md")
-    now_e = astra.evidence_digest(root)
+    now_e = _evidence_now(root, data.get("runs_lines"))
     parts.append(("the scorecard is not stale: its outputs digest, rubric SHA-256 and evidence digest (rehearsal data, blind panels, judge runs, gate tests, signed records) equal the bytes on disk now (a scorecard made for other bytes fails)",
                   data.get("o_digest") == now_o and data.get("rubric_sha256") == now_r and data.get("evidence_digest") == now_e,
                   f"outputs digest {'equal' if data.get('o_digest') == now_o else 'DIFFERENT'}; rubric {'equal' if data.get('rubric_sha256') == now_r else 'DIFFERENT'}; "
@@ -109,12 +189,15 @@ def run(ctx):
                 loaded.append(i)
             except (OSError, ValueError):
                 pass
+    stale = [i for i in loaded if _record_stale(root, i, results[i])]     # a record read from disk must belong to today's check file and inputs
+    for i in stale:
+        results.pop(i, None)
     nocode = [i for i in expected if i not in results]
-    cmp = astra.compare(results, data, rows)
+    cmp = astra.compare({k: v for k, v in results.items() if k in expected}, data, rows)
     gap = abs(cmp["code"] - cmp["astra"])
     parts.append(("Astra's total is within 2 points of the code total over the same 98 points, with a code record for every row",
                   cmp["rows"] == len(expected) and not nocode and not nojudge and gap <= 2,
-                  f"code {cmp['code']}, Astra {cmp['astra']}, gap {gap}, {cmp['rows']} rows; no code record for {nocode[:6]}; {len(loaded)} code records read from disk"))
+                  f"code {cmp['code']}, Astra {cmp['astra']}, gap {gap}, {cmp['rows']} rows; no usable code record for {nocode[:6]}; {len(loaded) - len(stale)} fresh code records read from disk; stale {stale[:6]}"))
     parts.append(("every row where the two disagree carries a reason from the code record and Astra's own reason (written to checks/I4-comparison.md)", not cmp["unexplained"], f"{len(cmp['differences'])} differences; unexplained {cmp['unexplained']}"))
     parts.append(("no criterion Astra marks failed is marked passed by code", not cmp["violations"], f"{cmp['violations'][:4]}"))
     # the Astra total in the scorecard equals the sum of its own row statuses
@@ -129,14 +212,15 @@ def run(ctx):
                        {"rows": {"Z3": {"status": "fail", "reason": "r"}, "Z4": {"status": "pass", "reason": "r"}}}, fake3)
     g3 = abs(p3["code"] - p3["astra"])
     parts.append(("planted: a code total 5 against an Astra total 2 gives a gap of 3, which the 2-point bar rejects", g3 == 3 and not g3 <= 2, f"planted gap {g3}"))
-    # write the comparison
+    # write the comparison (not on a dry run: the runner passes write=False and the acceptance tree stays untouched)
     lines = ["# Code score against Astra", "", f"Code {cmp['code']}, Astra {cmp['astra']} (over the 98 points that exclude I4). Gap {gap}.", "",
              "| ID | Code pts | Astra pts | Why the code row is not the same | Astra's reason |", "|---|---|---|---|---|"]
     for d in cmp["differences"]:
         lines.append(f"| {d['id']} | {d['code_points']} | {d['astra_points']} | {d['why_code'].replace('|', '/')} | {d['why_astra'].replace('|', '/')} |")
     if not cmp["differences"]:
         lines.append("| none | | | | |")
-    (ctx.A / "checks").mkdir(parents=True, exist_ok=True)
-    (ctx.A / "checks" / "I4-comparison.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    ctx.art(ctx.A / "checks" / "I4-comparison.md")           # an artefact of this check, listed in the review index
+    if getattr(ctx.shared, "write", False):
+        (ctx.A / "checks").mkdir(parents=True, exist_ok=True)
+        (ctx.A / "checks" / "I4-comparison.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+        ctx.art(ctx.A / "checks" / "I4-comparison.md")       # an artefact of this check, listed in the review index
     return ctx.all_of(parts)

@@ -19170,3 +19170,475 @@ D8 offline detail external []; unresolved []; local links ['captions.vtt', 'cove
 D8 human helper with recorded reviewer {'passed': True, 'observed': 'ok machine ()', 'parts': [{'name': 'machine', 'ok': True, 'detail': ''}]}
 D6 human helper with verified external tick {'passed': True, 'observed': 'ok machine ()', 'parts': [{'name': 'machine', 'ok': True, 'detail': ''}]}
 
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "python3 -B -c '
+import sys, importlib.util, json
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
+sys.path.insert(0,str(Path.cwd()/\"03-pipelines\"))
+from verify import daylib, checklib
+from verify.ctx import Ctx, Shared, Cmd
+def load(n):
+ p=Path(\"08-audit/checks\")/(n+\".py\"); s=importlib.util.spec_from_file_location(n,p)
+ m=importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
+d4=load(\"D4\"); d8=load(\"D8\")
+shared=Shared(Path(\"/engine\"),\"probe\")
+class Fake(Ctx):
+ def __init__(self):super().__init__(shared,\"D4\"); self.paths=[]
+ def json(self,p,default=None):
+  p=str(p); self.paths.append(p)
+  if p.endswith(\"inputs.json\"):return {\"hook\":\"Build agents today\"}
+  if p.endswith(\"manifest.json\"):return {\"inputs\":[{\"role\":\"script\",\"path\":\"/engine/script.json\",\"sha256\":\"s\"*64}]}
+  if p.endswith(\"script.json\"):return {\"ending\":{\"type\":\"question\",\"line\":\"end\"},\"lines\":[{\"id\":\"end\",\"text\":\"What happens next?\"}]}
+  if p.endswith(\"edl.json\"):return {\"first_word_s\":0.1}
+  if p.endswith(\"qc.json\"):return {\"sha256\":self.sha(p.replace(\"qc.json\",\"final-9x16.mp4\")),\"checks\":[{\"id\":i,\"rubric\":\"D4\",\"level\":\"required\",\"pass\":True} for i in daylib.REQUIRED_QC[\"D4\"]]}
+  return default
+ def text(self,p,default=\"\"):
+  p=str(p); self.paths.append(p)
+  if p.endswith(\"captions.vtt\"):return \"WEBVTT\\n\\n00:00:20.000 --> 00:00:21.000\\nWhat happens next?\\n\"
+  if p.endswith(\"cut-sheet.md\"):return \"Build agents today. What happens next?\"
+  return \"\"
+ def sha(self,p):return \"s\"*64 if str(p).endswith(\"script.json\") else (\"2\"*64 if \"/v2/\" in str(p) else \"1\"*64)
+ def sh(self,argv,**kw):
+  self.paths.extend(map(str,argv))
+  return Cmd(argv,0,\"Stream #0:1: Audio\\nYAVG=100\",0)
+cx=Fake()
+with patch.object(daylib,\"versions\",return_value=[\"v1\",\"v2\"]),patch.object(checklib,\"tempdir\",return_value=Path(\"/tmp/d4-not-created\")),patch.object(checklib,\"rmtree\"),patch.object(d4,\"ocr\",return_value=\"Build agents today. What happens next? DAY 01\"),patch.object(checklib,\"jev_noul\",return_value={\"subject\":1}),patch.object(Path,\"is_file\",return_value=True):
+ r=d4.run(cx)
+ print(\"D4 mock v1 compliant, v2 QC claimed compliant:\",r[\"passed\"])
+ print(\"D4 v2 paths read or measured:\",[p for p in cx.paths if \"/v2/\" in p])
+ print(\"D4 false machine parts:\",[p for p in r[\"parts\"] if not p[\"ok\"]])
+shared.close()
+# Actual review page: remove its replay function while retaining a defined and called no-op.
+from verify.ctx import Ctx
+s=Shared(Path.cwd(),\"probe\")
+cx=Ctx(s,\"D8\")
+page=cx.text(daylib.rel(\"v1\",\"review.html\"))
+import re
+scripts=re.findall(r\"<script["'^>]*>(.*?)</script>",page,re.S)
+print("D8 replay JS excerpt",next((x[x.find("function replayCut"):x.find("function replayCut")+190] for x in scripts if "function replayCut" in x),"absent"))
+# Replacing every executable script with no-op also removes dynamic page behavior, while leaving data block intact.
+page2=re.sub(r"(<script(?![''^>]*type='"\\\"application/json\\\")["'^>]*>).*?</script>",r"'"\\1function replayCut(){};replayCut();</script>\",page,flags=re.S)
+with patch.object(cx,\"text\",side_effect=lambda p,default=\"\":page2 if str(p).endswith(\"review.html\") else Ctx.text(cx,p,default)):
+ parts=d8.review_parts(cx,\"v1\")
+ print(\"D8 all executable scripts replaced with no-op replay:\",[ok for _,ok,_ in parts])
+s.close()
+'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
+D4 mock v1 compliant, v2 QC claimed compliant: True
+D4 v2 paths read or measured: ['07-outputs/acceptance-01/day01/v2/qc.json']
+D4 false machine parts: []
+D8 replay JS excerpt function replayCut(c){var ex=D.excerpts&&D.excerpts.cuts&&D.excerpts.cuts[c.n!=null?c.n:0];var a=Math.max(0,c.out_t-2),b=Math.min(D.duration,c.out_t+2);
+ safe(vC,a);stopAt={c:b,o:null};jump=
+D8 all executable scripts replaced with no-op replay: [True, True, True, True, True]
+
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "nl -ba 08-audit/checks/HG5.py | sed -n '1,135p'
+rg -n 'D3|capmeasure|D4|D6|D8|D7|TypeSafe|typesafe|jev|rebrand' 08-audit/findings.jsonl --max-count 3" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
+     1	"""HG5: a rights line on every shipped asset. Walks every file under 07-outputs/acceptance-01 that a person could post (media, PDFs, AEO pages, email drafts and Markdown scripts and captions)
+     2	and finds the nearest rights.json at or above its folder. Each rights.json must carry inputs, source, licence, scope and an AI disclosure,
+     3	inputs that name repo paths must exist, generated clips must name their job IDs, and an internal rehearsal must say it is not for posting
+     4	and match its manifest's postable flag. Files the pack declares as test evidence (seeded-tests.json) are excluded and counted."""
+     5	import re
+     6	from pathlib import Path
+     7	
+     8	from verify import daylib
+     9	
+    10	O = "07-outputs/acceptance-01"
+    11	MEDIA = {".mp4", ".mov", ".m4a", ".mp3", ".wav", ".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".pdf"}
+    12	# text a person could post or send: email drafts, web pages and their structured data and feeds, caption files
+    13	POST_TEXT = {".eml", ".html", ".htm", ".jsonld", ".xml", ".txt", ".vtt", ".srt", ".md"}   # .md: scripts, captions and page drafts are posted text
+    14	# internal review pages that are never posted (the per-version review page and the top-level planning calendar)
+    15	INTERNAL_PAGES = {"review.html"}
+    16	INTERNAL_TOP = {"calendar.html"}
+    17	# seeded test fixtures live only in this folder; an evidence path anywhere else is not excluded
+    18	SEEDED = "07-outputs/acceptance-01/day01/seeded/"
+    19	POSITIVE = re.compile(r"\b(approved|ready|cleared|ok|okay|fine|free)\s+(to|for)\s+(post|posting|publish)|\bpost\s+(it\s+)?(to|on)\s+(the\s+)?(grid|feed|instagram|tiktok|linkedin|x|youtube|site|web)\b", re.I)
+    20	FIELDS = ("inputs", "source", "licence", "scope", "ai_disclosure")
+    21	ROOTS = ("assets/", "05-brand/", "06-templates/", "07-outputs/", "03-pipelines/", "08-audit/", "sell/", "BRIEF.md", "research/")
+    22	
+    23	
+    24	def run(ctx):
+    25	    parts = []
+    26	    base = ctx.path(O)
+    27	    ev = set()
+    28	    st = ctx.json(f"{O}/day01/seeded-tests.json", {}) or {}
+    29	    for t in st.get("tests", []):
+    30	        for e in t.get("evidence") or []:
+    31	            pe = f"{O}/day01/{e}"
+    32	            if isinstance(e, str) and pe.startswith(SEEDED) and ".." not in e:
+    33	                ev.add(pe)
+    34	    files = []
+    35	    for p in sorted(base.rglob("*")):
+    36	        if not p.is_file() or p.name.startswith("."):
+    37	            continue
+    38	        rel = ctx.rel(p)
+    39	        relb = p.relative_to(base)
+    40	        internal = p.name in INTERNAL_PAGES or (len(relb.parts) == 1 and p.name in INTERNAL_TOP)
+    41	        if p.suffix.lower() in MEDIA or (p.suffix.lower() in POST_TEXT and not internal):
+    42	            files.append((p, rel))
+    43	    excluded = [r for _, r in files if r in ev]
+    44	    files = [(p, r) for p, r in files if r not in ev]
+    45	    rights_by_dir = {}
+    46	    uncovered = []
+    47	    for p, rel in files:
+    48	        d = p.parent
+    49	        found = None
+    50	        while True:
+    51	            rj = d / "rights.json"
+    52	            if rj.is_file():
+    53	                found = ctx.rel(rj)
+    54	                break
+    55	            if d == base or base not in d.parents:
+    56	                break
+    57	            d = d.parent
+    58	        if found:
+    59	            rights_by_dir.setdefault(found, []).append(rel)
+    60	        else:
+    61	            uncovered.append(rel)
+    62	    parts.append(("every postable file under 07-outputs/acceptance-01 has a rights.json at or above its folder", bool(files) and not uncovered,
+    63	                  f"{len(files)} postable files under {len(rights_by_dir)} rights files; {len(excluded)} declared test evidence; uncovered {uncovered[:4]}"))
+    64	    bad, internal_bad, missing_in, job_bad = [], [], [], []
+    65	    for rj, covered in sorted(rights_by_dir.items()):
+    66	        r = ctx.json(rj, {}) or {}
+    67	        ins = r.get("inputs")
+    68	        empty = [k for k in FIELDS if k != "inputs" and not (isinstance(r.get(k), str) and r.get(k).strip())]
+    69	        if not (isinstance(ins, list) and ins and all(isinstance(i, str) and i.strip() for i in ins)):
+    70	            empty.insert(0, "inputs")
+    71	        if empty:
+    72	            bad.append(f"{rj}: empty or malformed {empty}")
+    73	        for i in ins if isinstance(ins, list) else []:
+    74	            m = re.match(r"([A-Za-z0-9_./*\-]+)", str(i))
+    75	            if m and str(i).startswith(ROOTS):
+    76	                pth = m.group(1).rstrip("/")
+    77	                if ".." in pth.split("/"):
+    78	                    missing_in.append(f"{rj}: {pth} (parent segment)")
+    79	                    continue
+    80	                # the exact path, in the engine or in the repo that holds it (sell/, research/ and BRIEF.md live one level up);
+    81	                # a glob only when the input itself writes one
+    82	                bases = (Path(ctx.root), Path(ctx.root).parent)
+    83	                if "*" in pth:
+    84	                    hit = any(list(b.glob(pth)) for b in bases)
+    85	                else:
+    86	                    hit = any((b / pth).exists() for b in bases)
+    87	                if not hit:
+    88	                    missing_in.append(f"{rj}: {pth}")
+    89	        txt = " ".join(str(r.get(k, "")) for k in ("inputs", "ai_disclosure", "source", "licence"))
+    90	        if re.search(r"higgsfield", re.sub(r"\bno\s+higgsfield\b", "", txt, flags=re.I), re.I) and not r.get("job_ids"):
+    91	            job_bad.append(rj)
+    92	        if r.get("internal_rehearsal"):
+    93	            sc = str(r.get("scope", ""))
+    94	            if not re.search(r"\bnot\b[^.]*\b(post|posted|posting|postable|publish)|\binternal\b|\bnever posted\b", sc, re.I) or POSITIVE.search(sc):
+    95	                internal_bad.append(f"{rj}: scope does not say not for posting, or also says it may be posted")
+    96	            man = ctx.json(rj.replace("rights.json", "manifest.json"), {}) or {}
+    97	            if "postable" in man and man["postable"] is not False:
+    98	                internal_bad.append(f"{rj}: rehearsal but manifest postable is {man['postable']}")
+    99	    parts.append(("each rights.json has inputs, source, licence, scope and AI disclosure, all non-empty", not bad, "; ".join(bad[:3])))
+   100	    parts.append(("every repo path named in a rights.json input exists", not missing_in, "; ".join(missing_in[:3])))
+   101	    parts.append(("a rights line that mentions Higgsfield names its job IDs", not job_bad, "; ".join(job_bad)))
+   102	    parts.append(("every rehearsal rights.json says it is not for posting, and its manifest agrees (postable false)", not internal_bad, "; ".join(internal_bad[:3])))
+   103	    vs = daylib.versions(ctx)
+   104	    parts.append(("Day 1 has at least v1 and v2", "v1" in vs and "v2" in vs, f"versions {vs}"))
+   105	    for v in vs:
+   106	        r = ctx.json(f"{O}/day01/{v}/rights.json", {}) or {}
+   107	        man = ctx.json(f"{O}/day01/{v}/manifest.json", {}) or {}
+   108	        parts.append((f"{v} the rights line is in the pack's own post-checklist and manifest", "Rights:" in ctx.text(f"{O}/day01/{v}/post-checklist.md") and bool(man.get("rights")),
+   109	                      f"manifest rights {str(man.get('rights'))[:40]}"))
+   110	    return ctx.all_of(parts)
+15:{"fix":"Card pattern ignores digits glued to a `.` or a longer number. `assigned_secret` skips dotted lowercase design-token names. Real secrets and cards still hit. Hit sources were `06-templates/motion/_reports/rebrand-test.json` and the Sol log (other packages' files, untouched).","id":"P01-W6","package":"P01","severity":"WARN","source":"08-audit/reviews/P01-fixes.md","status":"fixed","title":"secrets_scan.py:20 false positives on `color.accent` and fractional pixels","verdict":"REAL"}
+80:{"fix":"`mb rebrand-test` renders a fresh baseline, a changed copy and a control (the baseline again) in one run. A block passes only when the change exceeds the threshold and the control stays under it. It writes inputs, control percentages and stale-frame drift to `_reports/rebrand-test.json`. Two defects","id":"P05-W8","package":"P05","severity":"WARN","source":"08-audit/reviews/P05-fixes.md","status":"fixed","title":"rebrand test compares against saved PNGs","verdict":"REAL"}
+102:{"fix":"`hook.first_frame_content` (pixel spread) and `hook.first_frame` (Jev image judgment, subject probability). Jev down gives a human item, never a pass. The ending check covers the spoken ending and the displayed question and rejects follow requests. During the final run the Jev image reference was re","id":"P06-W11","package":"P06","severity":"WARN","source":"08-audit/reviews/P06-fixes.md","status":"fixed","title":"`checks.py:286` D4 never checked the first frame; begging regex too narrow.","verdict":"CONFIRMED"}
+
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "rg --files assets 06-templates 03-pipelines | rg '\\.(mp4|mov|m4v)"'$'"' | head -30
+rg -n '180|source-footage|3.minute|three.minute|rehearsal|retake' 08-audit/checks/D1.py 08-audit/checks/HG5.py 03-pipelines/verify/daylib.py
+sed -n '20,35p' 06-templates/motion/_tools/mb
+sed -n '224,251p' /Users/zero-suminc./.claude/scripts/jev_client.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
+03-pipelines/doctor/golden/golden.mp4
+08-audit/checks/D1.py:16:    src = [i for i in man.get("inputs", []) if isinstance(i, dict) and i.get("role") == "source-footage"]
+08-audit/checks/D1.py:25:    return (f"{v} the manifest names the original footage (role source-footage), ffprobe reads a video stream in it and it re-hashes",
+08-audit/checks/HG5.py:3:inputs that name repo paths must exist, generated clips must name their job IDs, and an internal rehearsal must say it is not for posting
+08-audit/checks/HG5.py:92:        if r.get("internal_rehearsal"):
+08-audit/checks/HG5.py:98:                internal_bad.append(f"{rj}: rehearsal but manifest postable is {man['postable']}")
+08-audit/checks/HG5.py:102:    parts.append(("every rehearsal rights.json says it is not for posting, and its manifest agrees (postable false)", not internal_bad, "; ".join(internal_bad[:3])))
+03-pipelines/verify/daylib.py:113:    need = {"source-footage", "script"}
+03-pipelines/verify/daylib.py:131:        res = verify_tick(final, Store(ctx.root), identity.load(ctx.root), rehearsal=False)
+from pathlib import Path
+
+HF = "hyperframes@0.9.70"
+GSAP = "https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"
+HERE = Path(__file__).resolve().parent
+ROOT_DEFAULT = HERE.parent
+ME = ROOT_DEFAULT.parent.parent          # marketing-engine
+BRAND_DEFAULT = ME / "05-brand" / "brand.json"
+STAGE_DEFAULT = ME / "assets" / "generated" / "p05-motion-stage"
+FRAME_PCT = [0, 25, 50, 75, 100]
+CHANGE_PCT = 0.02  # percent of the 1080x1920 frame (about 400 pixels). Renders are deterministic, so an unchanged block differs by exactly 0.
+
+def blocks(root, only=None):
+    names = sorted(p.name for p in Path(root).iterdir() if p.is_dir() and (p / "block.html").exists())
+    if only:
+        want = only.split(",")
+    headers = {"Authorization": "Bearer " + _key(), "Content-Type": "application/json"}
+    if images:
+        # Checked after redaction, so a reference the redactor altered fails here, not upstream.
+        question_text = [[q.get("instructions"), q.get("criteria")] for q in questions.values()
+                         if isinstance(q, dict)]
+        loaded = _load_images(images, _string_values([request["state"], question_text], []))
+        body, headers["Content-Type"] = _multipart(request, loaded)
+        if len(body) > IMAGE_MAX_BODY:
+            raise JevError("request with images exceeds 32 MiB")
+        headers["TypeSafe-Danger-Zone-Images"] = "true"
+    req = urllib.request.Request(JEV_URL, data=body, headers=headers)
+    result: dict = {}
+
+    def call():
+        try:
+            with _OPENER.open(req, timeout=timeout) as resp:
+                raw = resp.read(MAX_RESPONSE_BYTES + 1)
+            if len(raw) > MAX_RESPONSE_BYTES:
+                raise ValueError("response too large")
+            result["data"] = json.loads(raw)
+        except Exception as exc:  # messages can echo request headers: keep the type only
+            result["error"] = type(exc).__name__
+
+    # The socket timeout bounds each read, not the whole call; this bounds the call.
+    worker = threading.Thread(target=call, daemon=True)
+    worker.start()
+    worker.join(timeout + 2)
+    if worker.is_alive():
+
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "python3 -B -c '
+import sys, importlib.util, json
+from pathlib import Path
+from unittest.mock import patch
+sys.path.insert(0,str(Path.cwd()/\"03-pipelines\"))
+from verify.ctx import Ctx, Shared
+from verify import checklib, daylib
+def load(n):
+ s=importlib.util.spec_from_file_location(n,Path(\"08-audit/checks\")/(n+\".py\"))
+ m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m
+d1=load(\"D1\");d2=load(\"D2\");d8=load(\"D8\")
+shared=Shared(Path.cwd(),\"probe\"); cx=Ctx(shared,\"D1\")
+p=Path(\"03-pipelines/doctor/golden/golden.mp4\").resolve()
+import os
+rel=os.path.relpath(p,cx.path(daylib.rel(\"v1\")))
+man={\"inputs\":[{\"role\":\"source-footage\",\"path\":rel,\"sha256\":cx.sha(p)}]}
+pr=checklib.probe(cx,p)
+with patch.object(cx,\"json\",return_value=man):
+ part=d1.footage_part(cx,\"v1\")
+ print(\"D1 actual golden render accepted as original footage:\",part[1:],\"duration\",pr.get(\"format\",{}).get(\"duration\"),\"path\",rel)
+cx=Ctx(shared,\"D8\")
+baseline=d8.pack_parts(cx,\"v1\")
+man=cx.json(daylib.rel(\"v1\",\"manifest.json\"));man[\"outputs\"].append({\"path\":\"phantom-missing-output.bin\"})
+origjson=cx.json
+with patch.object(cx,\"json\",side_effect=lambda p,default=None:man if str(p).endswith(\"manifest.json\") else origjson(p,default)):
+ print(\"D8 pack baseline\",[(ok,detail) for _,ok,detail in baseline])
+ print(\"D8 pack with absent output/no sha\",[(ok,detail) for _,ok,detail in d8.pack_parts(cx,\"v1\")])
+# Prove EDL-driven repeated-take result without executing detector subprocesses.
+cx=Ctx(shared,\"D2\")
+edl=cx.json(daylib.rel(\"v1\",\"edl.json\"));edl[\"segments\"]=[{\"words\":[{\"w\":\"uniquealpha\"}]},{\"words\":[]}]
+origjson=cx.json
+with patch.object(cx,\"json\",side_effect=lambda p,default=None:edl if str(p).endswith(\"edl.json\") else origjson(p,default)),patch.object(d2,\"det\",return_value=(True,[])),patch.object(cx,\"sh\",return_value=type(\"Cmd\",(),{\"ok\":True,\"out\":\"mean_volume: -20.0 dB\"})()):
+ parts=d2.version_parts(cx,\"v1\")
+ print(\"D2 repeated-take with one nonempty and one empty segment\",[(ok,detail) for name,ok,detail in parts if \"no repeated take\" in name])
+shared.close()
+'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 90ms:
+D1 actual golden render accepted as original footage: (True, '1 footage inputs; []') duration 2.000000 path ../../../../03-pipelines/doctor/golden/golden.mp4
+D8 pack baseline [(True, 'missing []; changed since manifest []; not in manifest []; 19 outputs'), (True, 'ai_generated True')]
+D8 pack with absent output/no sha [(True, 'missing []; changed since manifest []; not in manifest []; 20 outputs'), (True, 'ai_generated True')]
+D2 repeated-take with one nonempty and one empty segment [(True, '1 segments with words, worst 0.00')]
+
+codex
+The probes confirmed that D3 still rejects valid short WebVTT timestamps and can miss timing and font-size failures. D4 measures only v1, and D8 accepts both a network-dependent script and a no-op replay function. I’m finishing the side-effect checks and deduplication before hashing all eight files.
+
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "python3 -B -c '
+import sys, importlib.util, importlib.machinery, argparse, contextlib, io
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
+sys.path.insert(0,str(Path.cwd()/\"03-pipelines\"))
+from verify import daylib, checklib
+from verify.ctx import Ctx, Shared
+def load(n):
+ s=importlib.util.spec_from_file_location(n,Path(\"08-audit/checks\")/(n+\".py\"))
+ m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m
+d6=load(\"D6\")
+from qc import tick
+from gate import identity
+s=Shared(Path(\"/engine\"),\"probe\")
+class FC(Ctx):
+ def json(self,p,default=None):
+  p=str(p)
+  if p.endswith(\"qc.json\"):return {\"sha256\":\"f\"*64,\"checks\":[{\"id\":\"truth\",\"rubric\":\"D6\",\"pass\":True}]}
+  if p.endswith(\"redactions.json\"):return {\"video_sha256\":\"f\"*64,\"fps\":2,\"unmasked_hits\":0,\"jev_ok\":True,\"frames_expected\":2,\"ocr_frames\":2,\"pending_masks\":[]}
+  if p.endswith(\"seeded-tests.json\"):return {\"all_caught\":True,\"tests\":[{\"id\":i,\"caught\":True} for i in [\"negation\",\"edl_negation\",\"secret\",\"name\"]]}
+  if p.endswith(\"human-open.json\"):return {\"items\":[{\"id\":\"D6.human_tick\",\"status\":\"open\"}]}
+  return default
+ def sha(self,p):return \"f\"*64
+cx=FC(s,\"D6\")
+with patch.object(daylib,\"versions\",return_value=[\"v1\",\"v2\"]),patch.object(checklib,\"tempdir\",return_value=Path(\"/tmp/d6-not-created\")),patch.object(checklib,\"rmtree\"),patch.object(d6,\"scan_version\",return_value=((\"scan\",True,\"\"),1)),patch.object(d6,\"ocr_png\",side_effect=[\"sk-abcdefghijk\",\"\"]),patch.object(d6,\"png_size\",return_value=(100,100)),patch.object(d6,\"trace_part\",return_value=(\"trace\",True,\"\")),patch.object(tick,\"verify_tick\",return_value={\"ok\":True}),patch.object(identity,\"load\",return_value={}):
+ r=d6.run(cx);print(\"D6 all machine parts pass, verified person tick: passed\",r[\"passed\"],\"waiting\",r.get(\"waiting_on_person\",False))
+s.close()
+# Intercept the motion command'\\''s filesystem mutations.
+path=Path(\"06-templates/motion/_tools/mb\")
+loader=importlib.machinery.SourceFileLoader(\"motion_mb\",str(path))
+spec=importlib.util.spec_from_loader(loader.name,loader)
+mb=importlib.util.module_from_spec(spec);loader.exec_module(mb)
+args=argparse.Namespace(root=str(mb.ROOT_DEFAULT),brand=str(mb.BRAND_DEFAULT),stage=str(mb.STAGE_DEFAULT),token=\"color.accent\",value=\"#ff6a3d\",only=\"counter\")
+with patch(\"tempfile.mkdtemp\",return_value=\"/tmp/rebrand-not-created\"),patch.object(mb.shutil,\"copytree\"),patch.object(Path,\"write_text\",return_value=0),patch.object(mb,\"cmd_sync\"),patch.object(mb,\"blocks\",return_value=[]),patch.object(Path,\"mkdir\") as mk,contextlib.redirect_stdout(io.StringIO()):
+ mb.cmd_rebrand(args)
+ print(\"hidden\")
+print(\"D7 --only rebrand invokes repo mkdir\",mk.call_args_list)
+# Path.mkdir autospec absent does not expose self, repeat binding a recorder.
+seen=[]
+def mkdir(self,*a,**k):seen.append(str(self))
+with patch(\"tempfile.mkdtemp\",return_value=\"/tmp/rebrand-not-created\"),patch.object(mb.shutil,\"copytree\"),patch.object(Path,\"write_text\",return_value=0),patch.object(mb,\"cmd_sync\"),patch.object(mb,\"blocks\",return_value=[]),patch.object(Path,\"mkdir\",new=mkdir),contextlib.redirect_stdout(io.StringIO()):
+ mb.cmd_rebrand(args)
+print(\"D7 attempted directory paths\",seen)
+'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
+D6 all machine parts pass, verified person tick: passed True waiting False
+D7 --only rebrand invokes repo mkdir [call(exist_ok=True)]
+D7 attempted directory paths ['/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/06-templates/motion/_reports']
+
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "python3 -B -c '
+import sys, importlib.util, json
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
+import numpy as np
+from PIL import Image
+sys.path.insert(0,str(Path.cwd()/\"03-pipelines\"))
+from verify import capmeasure, checklib
+from verify.ctx import Ctx, Shared
+spec=importlib.util.spec_from_file_location(\"D6\",Path(\"08-audit/checks/D6.py\"));d6=importlib.util.module_from_spec(spec);spec.loader.exec_module(d6)
+times=[(1,1.8),(3,3.8),(5,5.8),(8,8.8),(9,9.8),(10,10.8)]
+vtt=\"WEBVTT\\n\\n\"+\"\\n\\n\".join(f\"00:00:{a:06.3f} --> 00:00:{b:06.3f}\\nword\" for a,b in times)
+raw=np.zeros(12*16000,dtype=\"<i2\")
+for a,b in [(1,1.8),(3,3.8),(5,5.8),(7,11.5)]:raw[int(a*16000):int(b*16000)]=8000
+arr=np.zeros((1920,1080,3),dtype=np.uint8);arr[1050:1112,200:700]=255
+ctx=SimpleNamespace(text=lambda p:vtt,path=Path,sh=lambda *a,**kw:SimpleNamespace(ok=True))
+with patch.object(checklib,\"tempdir\",return_value=Path(\"/tmp/never-created\")),patch.object(checklib,\"rmtree\"),patch.object(Path,\"is_file\",return_value=True),patch.object(Path,\"read_bytes\",return_value=raw.tobytes()),patch.object(capmeasure.Image,\"open\",side_effect=[Image.fromarray(arr) for _ in times]):
+ result=capmeasure.measure(ctx,\"v1\",\"final.mp4\",\"captions.vtt\")
+ print(\"D3 3 correct + 3 late captions =>\",result)
+class TraceCtx:
+ def __init__(self):self.reads=[];self.root=Path(\"/engine\")
+ def path(self,p):return self.root/p
+ def sha(self,p):return \"s\"*64
+ def json(self,p,default=None):
+  p=str(p);self.reads.append(p)
+  if p.endswith(\"manifest.json\"):return {\"inputs\":[{\"role\":\"script\",\"path\":\"/engine/script-v1.json\",\"sha256\":\"s\"*64}]}
+  if p.endswith(\"script-v1.json\"):return {\"lines\":[{\"id\":\"line1\",\"evidence_ref\":\"event1\"}]}
+  return default
+ def jsonl(self,p):self.reads.append(str(p));return [{\"id\":\"event1\"}]
+cx=TraceCtx()
+with patch.object(Path,\"is_file\",return_value=True):
+ print(\"D6 trace result\",d6.trace_part(cx),\"reads\",cx.reads)
+'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 218ms:
+D3 3 correct + 3 late captions => {'ok': True, 'frames': 6, 'no_caption_frames': [], 'outside': [], 'tallest_one_line': 62, 'worst_contrast': 21.0, 'onsets': 3, 'onset_median': 0.0, 'onset_p95': 0.0, 'safe_zone': True, 'font': True, 'contrast': True, 'timing': True}
+D6 trace result ('every script line traces to an event in the day log (line evidence_ref is an id in data/events.jsonl; script bound by the manifest)', True, '1 lines; untraced []; 1 events') reads ['07-outputs/acceptance-01/day01/v1/manifest.json', '/engine/script-v1.json', 'data/events.jsonl']
+
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "python3 -B -c 'import ast; from pathlib import Path; files=[Path(\"08-audit/checks\") / f\"D{i}.py\" for i in range(1,9)]; [ast.parse(p.read_bytes()) for p in files]; print(\"All eight final check files parse.\")'
+for f in 08-audit/checks/D{1,2,3,4,5,6,7,8}.py; do shasum -a 256 \""'$f"; done' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
+All eight final check files parse.
+23a5258ee3bc9f86c3ee89a0139e0ebc60d10ddd0e644091dcd32d92ab16a0c4  08-audit/checks/D1.py
+69886220f587c4cb23094414122cb388cd7522675eed2dd5d49d664ead8af4e4  08-audit/checks/D2.py
+88da64729a254770cf8565e86ab983478be1076bf116a084057cdea18dadc0f5  08-audit/checks/D3.py
+5b74bf73c12760ace062236e29d73d7df05738bc8e3f9b75c8e2b0ff5ccf6272  08-audit/checks/D4.py
+7ac21ff1b03a392f850c6fab86493c583a13b26dade563399f68b291932dea74  08-audit/checks/D5.py
+8ed66f559336fac5054a350c6265b3f98f4e603b58a261a25dffb3a043960569  08-audit/checks/D6.py
+ed196ff81f20e9b27a01bd89cd5d0211eb528dd85c9023b26eceb9057691a601  08-audit/checks/D7.py
+65a1bacdbb3f9adb7bc4235e605127419cf0947c4354096b30781244223d357b  08-audit/checks/D8.py
+
+codex
+- BLOCK [08-audit/checks/D1.py:21]: P13-D1-2 remains incomplete: a correctly hashed two-second golden video passes as source footage, despite the required three-minute rehearsal minimum; HG5 does not enforce it either. Fix: independently require source footage lasting at least 180 seconds.
+- BLOCK [08-audit/checks/D2.py:71]: P13-D2-5 remains incomplete: repetition is judged from editable EDL words; inventing distinct text or emptying repeated segments hides repeated speech. Fix: independently transcribe each kept segment and compare those transcripts.
+- BLOCK [08-audit/checks/D3.py:96]: P13-D3-1 remains unfixed through the delegated parser: valid `00:01.000` WebVTT timestamps parse here but produce no cues in `capmeasure`, failing compliant captions. Fix: use one parser supporting both valid timestamp forms.
+- BLOCK [08-audit/checks/D3.py:96]: The delegated font check uses the tallest caption; sampled heights of 62, 30 and 30 pixels return `font=True`. Fix: enforce the minimum font size for every sampled caption.
+- BLOCK [08-audit/checks/D3.py:96]: Timing drops cues preceded by speech; three correct pause onsets let three captions delayed during continuous speech pass with median and p95 both zero. Fix: measure alignment across all cues before calculating percentiles.
+- BLOCK [08-audit/checks/D4.py:40]: Independent measurements cover only v1; a v2 missing the hook, subject or ending can pass using fabricated, hash-matching QC entries. Fix: require v1 and v2 and independently measure every version.
+- BLOCK [08-audit/checks/D4.py:105]: Subject verification samples 0.1 seconds instead of the first frame; a white opening frame followed by a face at 0.1 seconds passes both checks. Fix: judge the actual first decoded frame.
+- WARN [08-audit/checks/D4.py:106]: With credentials available, `jev_noul` invokes paid TypeSafe inference during verification, violating the no-spend requirement. Fix: remove paid inference from verification and validate independently authenticated, byte-bound Jev evidence.
+- BLOCK [08-audit/checks/D6.py:54]: Event tracing always reads v1’s script; untraced or invented lines introduced in v2 are never checked. Fix: verify the manifest-bound script and event references for every version.
+- BLOCK [08-audit/checks/D6.py:120]: A verified privacy tick sets `external=True`, allowing D6 to return `passed=True` instead of the required HUMAN waiting status. Fix: return waiting after successful machine checks.
+- WARN [08-audit/checks/D7.py:121]: Temporary-directory isolation remains incomplete: `mb rebrand-test --only` still calls `mkdir` on the real motion `_reports` directory. Fix: invoke rebrand tests against a complete scratch copy.
+- BLOCK [08-audit/checks/D8.py:118]: A manifest output naming a missing file without `sha256` passes because both compared values are `None`; reproduced by appending such an entry. Fix: require an existing regular file and a valid digest before comparing hashes.
+- BLOCK [08-audit/checks/D8.py:80]: P13-D8-3 remains bypassable: `const endpoint="https://example.invalid/remote";fetch(endpoint)` passes every review-page check despite requiring network access. Fix: inspect executable dependencies and exercise the page in a network-blocked browser.
+- BLOCK [08-audit/checks/D8.py:102]: P13-D8-4 remains incomplete: replacing executable scripts with `function replayCut(){};replayCut();` passes every review-page check while disabling replay and overlays. Fix: exercise each replay control and verify its actual seek range and overlay behavior.
+
+TOKEN 08-audit/checks/D1.py@23a5258ee3bc9f86
+TOKEN 08-audit/checks/D2.py@69886220f587c4cb
+TOKEN 08-audit/checks/D3.py@88da64729a254770
+TOKEN 08-audit/checks/D4.py@5b74bf73c12760ac
+TOKEN 08-audit/checks/D5.py@7ac21ff1b03a392f
+TOKEN 08-audit/checks/D6.py@8ed66f559336fac5
+TOKEN 08-audit/checks/D7.py@ed196ff81f20e9b2
+TOKEN 08-audit/checks/D8.py@65a1bacdbb3f9adb
+VERDICT: FINDINGS
+hook: Stop
+hook: Stop Completed
+tokens used
+128,004
+- BLOCK [08-audit/checks/D1.py:21]: P13-D1-2 remains incomplete: a correctly hashed two-second golden video passes as source footage, despite the required three-minute rehearsal minimum; HG5 does not enforce it either. Fix: independently require source footage lasting at least 180 seconds.
+- BLOCK [08-audit/checks/D2.py:71]: P13-D2-5 remains incomplete: repetition is judged from editable EDL words; inventing distinct text or emptying repeated segments hides repeated speech. Fix: independently transcribe each kept segment and compare those transcripts.
+- BLOCK [08-audit/checks/D3.py:96]: P13-D3-1 remains unfixed through the delegated parser: valid `00:01.000` WebVTT timestamps parse here but produce no cues in `capmeasure`, failing compliant captions. Fix: use one parser supporting both valid timestamp forms.
+- BLOCK [08-audit/checks/D3.py:96]: The delegated font check uses the tallest caption; sampled heights of 62, 30 and 30 pixels return `font=True`. Fix: enforce the minimum font size for every sampled caption.
+- BLOCK [08-audit/checks/D3.py:96]: Timing drops cues preceded by speech; three correct pause onsets let three captions delayed during continuous speech pass with median and p95 both zero. Fix: measure alignment across all cues before calculating percentiles.
+- BLOCK [08-audit/checks/D4.py:40]: Independent measurements cover only v1; a v2 missing the hook, subject or ending can pass using fabricated, hash-matching QC entries. Fix: require v1 and v2 and independently measure every version.
+- BLOCK [08-audit/checks/D4.py:105]: Subject verification samples 0.1 seconds instead of the first frame; a white opening frame followed by a face at 0.1 seconds passes both checks. Fix: judge the actual first decoded frame.
+- WARN [08-audit/checks/D4.py:106]: With credentials available, `jev_noul` invokes paid TypeSafe inference during verification, violating the no-spend requirement. Fix: remove paid inference from verification and validate independently authenticated, byte-bound Jev evidence.
+- BLOCK [08-audit/checks/D6.py:54]: Event tracing always reads v1’s script; untraced or invented lines introduced in v2 are never checked. Fix: verify the manifest-bound script and event references for every version.
+- BLOCK [08-audit/checks/D6.py:120]: A verified privacy tick sets `external=True`, allowing D6 to return `passed=True` instead of the required HUMAN waiting status. Fix: return waiting after successful machine checks.
+- WARN [08-audit/checks/D7.py:121]: Temporary-directory isolation remains incomplete: `mb rebrand-test --only` still calls `mkdir` on the real motion `_reports` directory. Fix: invoke rebrand tests against a complete scratch copy.
+- BLOCK [08-audit/checks/D8.py:118]: A manifest output naming a missing file without `sha256` passes because both compared values are `None`; reproduced by appending such an entry. Fix: require an existing regular file and a valid digest before comparing hashes.
+- BLOCK [08-audit/checks/D8.py:80]: P13-D8-3 remains bypassable: `const endpoint="https://example.invalid/remote";fetch(endpoint)` passes every review-page check despite requiring network access. Fix: inspect executable dependencies and exercise the page in a network-blocked browser.
+- BLOCK [08-audit/checks/D8.py:102]: P13-D8-4 remains incomplete: replacing executable scripts with `function replayCut(){};replayCut();` passes every review-page check while disabling replay and overlays. Fix: exercise each replay control and verify its actual seek range and overlay behavior.
+
+TOKEN 08-audit/checks/D1.py@23a5258ee3bc9f86
+TOKEN 08-audit/checks/D2.py@69886220f587c4cb
+TOKEN 08-audit/checks/D3.py@88da64729a254770
+TOKEN 08-audit/checks/D4.py@5b74bf73c12760ac
+TOKEN 08-audit/checks/D5.py@7ac21ff1b03a392f
+TOKEN 08-audit/checks/D6.py@8ed66f559336fac5
+TOKEN 08-audit/checks/D7.py@ed196ff81f20e9b2
+TOKEN 08-audit/checks/D8.py@65a1bacdbb3f9adb
+VERDICT: FINDINGS

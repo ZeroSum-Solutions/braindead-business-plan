@@ -14338,3 +14338,510 @@ exec
 All five files parse.
 HG9 HUMAN with recorded state: {'passed': True, 'observed': 'ok machine check ()', 'parts': [{'name': 'machine check', 'ok': True, 'detail': ''}]}
 
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "python3 -B -c 'import sys, importlib.util; from pathlib import Path; from unittest.mock import patch; sys.path.insert(0,str(Path(\"03-pipelines\").resolve())); from verify.ctx import Ctx,Shared; from verify import checklib; spec=importlib.util.spec_from_file_location(\"review_HG6\",\"08-audit/checks/HG6.py\"); h=importlib.util.module_from_spec(spec); spec.loader.exec_module(h); s=Shared(Path.cwd(),\"read-only-probe\"); c=Ctx(s,\"HG6\"); scans=[]
+def grab(cx,src,t,png): scans.append(cx.rel(src)); return True
+with patch.object(checklib,\"tempdir\",return_value=Path(\"/tmp/unused-review-hg6\")),patch.object(checklib,\"rmtree\"),patch.object(h,\"_grab\",side_effect=grab),patch.object(checklib,\"probe\",return_value={\"streams\":[{\"codec_type\":\"video\"}],\"format\":{\"duration\":\"5\"}}),patch.object(checklib,\"jev_noul\",side_effect=lambda images,qs:{k:0.0 for k in qs}):
+ r=h.run(c)
+print(\"HG6 with only external measurement stubs passes:\",r[\"passed\"])
+print(\"failed parts:\",[p for p in r[\"parts\"] if not p[\"ok\"]])
+print(\"fresh visual sources:\",sorted(set(scans)))
+print(\"existing uninspected outputs:\",[str(p) for sub in (\"product\",\"stills\") for p in c.path(h.O).joinpath(sub).rglob(\"*\") if p.suffix in (\".mp4\",\".png\") and p.is_file()][:10]); s.close()' " in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
+HG6 with only external measurement stubs passes: True
+failed parts: []
+fresh visual sources: ['/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/assets/generated/broll-01/clip.mp4', '07-outputs/acceptance-01/day01/v1/final-9x16.mp4', '07-outputs/acceptance-01/day01/v2/final-9x16.mp4', '07-outputs/acceptance-01/day01/v3/final-9x16.mp4']
+existing uninspected outputs: ['/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/vertical-9x16.mp4', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/proxy-1x1.mp4', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/film-16x9.mp4', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/proxy-9x16.mp4', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/film-1x1.mp4', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/proxy-16x9.mp4', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/v2/vertical-9x16.mp4', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/v2/proxy-1x1.mp4', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/v2/film-16x9.mp4', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/v2/proxy-9x16.mp4']
+
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "python3 -B -c 'import sys,importlib.util; from pathlib import Path; from unittest.mock import patch; sys.path.insert(0,str(Path(\"03-pipelines\").resolve())); from verify.ctx import Ctx,Shared; spec=importlib.util.spec_from_file_location(\"review_HG5\",\"08-audit/checks/HG5.py\"); h=importlib.util.module_from_spec(spec); spec.loader.exec_module(h); s=Shared(Path.cwd(),\"read-only-probe\"); c=Ctx(s,\"HG5\"); rj={\"inputs\":[\"assets/audio/product-bed-25s.m4a\"],\"source\":\"Higgsfield\",\"licence\":\"owned\",\"scope\":\"posting\",\"ai_disclosure\":\"generated clip\",\"job_ids\":[\"\"]}; c.json=lambda rel,default=None:rj if str(rel).endswith(\"rights.json\") else {\"rights\":rj}; c.text=lambda *a,**k:\"Rights:\"; p=c.path(h.O+\"/day01/v1/final.mp4\")
+with patch.object(Path,\"rglob\",return_value=iter([p])),patch.object(Path,\"is_file\",return_value=True),patch.object(h.daylib,\"versions\",return_value=[\"v1\",\"v2\"]):
+ r=h.run(c)
+print(\"HG5 empty-string job ID accepted:\",r[\"passed\"]); print(\"failed parts:\",[p for p in r[\"parts\"] if not p[\"ok\"]]); s.close()' " in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
+HG5 empty-string job ID accepted: True
+failed parts: []
+
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "python3 -B -c 'import sys,importlib.util; from pathlib import Path; from unittest.mock import patch; sys.path.insert(0,str(Path(\"03-pipelines\").resolve())); from verify.ctx import Ctx,Shared; from verify import checklib; spec=importlib.util.spec_from_file_location(\"review_HG6\",\"08-audit/checks/HG6.py\"); h=importlib.util.module_from_spec(spec); spec.loader.exec_module(h); s=Shared(Path.cwd(),\"read-only-probe\"); c=Ctx(s,\"HG6\"); orig=c.json; jid=orig(h.B+\"/job.json\")[\"id\"]
+def changed(rel,default=None):
+ obj=orig(rel,default)
+ if str(rel).endswith(\"07-outputs/acceptance-01/product/manifest.json\"):
+  obj=dict(obj,higgsfield=[{\"job_id\":jid,\"credits\":\"\",\"prompt\":\" \"}])
+ return obj
+c.json=changed
+with patch.object(checklib,\"tempdir\",return_value=Path(\"/tmp/unused-review-hg6\")),patch.object(checklib,\"rmtree\"),patch.object(h,\"_grab\",return_value=True),patch.object(checklib,\"probe\",return_value={\"streams\":[{\"codec_type\":\"video\"}],\"format\":{\"duration\":\"5\"}}),patch.object(checklib,\"jev_noul\",side_effect=lambda images,qs:{k:0.0 for k in qs}):
+ r=h.run(c)
+print(\"HG6 product manifest with empty cost and whitespace prompt passes:\",r[\"passed\"]); print([p for p in r[\"parts\"] if not p[\"ok\"]]); s.close()' " in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
+HG6 product manifest with empty cost and whitespace prompt passes: True
+[]
+
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "python3 -B -c 'import sys,importlib.util,re; from pathlib import Path; sys.path.insert(0,str(Path(\"03-pipelines\").resolve())); spec=importlib.util.spec_from_file_location(\"review_HG5\",\"08-audit/checks/HG5.py\"); h=importlib.util.module_from_spec(spec); spec.loader.exec_module(h); sc=\"internal rehearsal; may be posted publicly\"; bad=not re.search(r\"\\bnot\\b["'^.]*'"\\b(post|posted|posting|postable|publish)|\\binternal\\b|\\bnever posted\\b\",sc,re.I) or bool(h.POSITIVE.search(sc)); print(\"HG5 contradictory rehearsal scope flagged:\",bool(bad)); print(\"HG5 allowed glob input matches only directories:\",[str(p) for p in Path.cwd().glob(\"assets/raw/day-0*\")])' " in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
+HG5 contradictory rehearsal scope flagged: False
+HG5 allowed glob input matches only directories: ['/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/assets/raw/day-01']
+
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "python3 -B -c 'import sys,importlib.util; from pathlib import Path; from unittest.mock import patch; sys.path.insert(0,str(Path(\"03-pipelines\").resolve())); from verify.ctx import Ctx,Shared,Cmd; from verify import checklib,index,vrubric; from _lib import db; spec=importlib.util.spec_from_file_location(\"review_HG8\",\"08-audit/checks/HG8.py\"); h=importlib.util.module_from_spec(spec); spec.loader.exec_module(h); s=Shared(Path.cwd(),\"read-only-probe\"); s.started=\"2026-11-19T00:00:00Z\"; s.rows=vrubric.load(Path.cwd()); s.cleared=[]; s.db_rebuild={\"rc\":0}; s.results={r.id:{\"run_id\":s.run_id,\"checked_at\":s.started,\"seconds\":5.0,\"would_pass_without_code_gate\":True,\"passed\":True} for r in s.rows if r.id not in (\"HG8\",\"HG9\",\"HG3\",\"I4\")}; c=Ctx(s,\"HG8\"); c.A=Path(\"/tmp/unused-hg8-a\"); c.json=lambda rel,default=None:{\"o_digest\":\"digest\",\"file_count\":123}; c.engine=lambda *args,**kw:Cmd(list(args),0,\"{\\\"counts_equal\\\":true,\\\"differences\\\":[]}\",0); counts={(\"table\"+str(i),False):1 for i in range(24)}
+with patch.object(checklib,\"tempdir\",return_value=Path(\"/tmp/unused-review-hg8\")),patch.object(checklib,\"rmtree\"),patch.object(h.shutil,\"copytree\"),patch.object(db,\"rebuild\",return_value={\"skipped_lines\":0,\"rows_live\":24,\"rows_rehearsal\":0}),patch.object(h,\"jsonl_counts\",return_value=counts),patch.object(h,\"db_counts\",return_value=counts),patch.object(index,\"digest_of_outputs\",return_value=\"digest\"):
+ r=h.run(c)
+print(\"HG8 with every correct first-pass check taking 5 seconds passes:\",r[\"passed\"]); print(\"failing parts:\",[p for p in r[\"parts\"] if not p[\"ok\"]]); s.close()' " in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
+HG8 with every correct first-pass check taking 5 seconds passes: False
+failing parts: [{'name': 'a second pass of the cheap checks (4 seconds or less each, up to 8), run with fresh command state (no cached result) and an empty audit folder, gives the same verdict and the same sub-checks, with the same results, as the first pass (detail text may carry a live count)', 'ok': False, 'detail': '0 re-run (); differences []'}]
+
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "python3 -B -c 'import subprocess; make=subprocess.run([\"ffmpeg\",\"-nostdin\",\"-v\",\"error\",\"-f\",\"lavfi\",\"-i\",\"color=c=black:s=32x32:r=30:d=20\",\"-c:v\",\"libx264\",\"-pix_fmt\",\"yuv420p\",\"-movflags\",\"frag_keyframe+empty_moov\",\"-f\",\"mp4\",\"pipe:1\"],stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=True); grab=subprocess.run([\"ffmpeg\",\"-nostdin\",\"-v\",\"error\",\"-ss\",\"20.00\",\"-i\",\"pipe:0\",\"-frames:v\",\"1\",\"-vf\",\"scale=640:-1\",\"-f\",\"image2pipe\",\"-vcodec\",\"png\",\"pipe:1\"],input=make.stdout,stdout=subprocess.PIPE,stderr=subprocess.PIPE); print(\"Actual ffmpeg: valid 20 s video; extract at 20.00 s:\",{\"exit\":grab.returncode,\"frame_bytes\":len(grab.stdout),\"stderr\":grab.stderr.decode()[-120:]}); grab2=subprocess.run([\"ffmpeg\",\"-nostdin\",\"-v\",\"error\",\"-ss\",\"19.00\",\"-i\",\"pipe:0\",\"-frames:v\",\"1\",\"-vf\",\"scale=640:-1\",\"-f\",\"image2pipe\",\"-vcodec\",\"png\",\"pipe:1\"],input=make.stdout,stdout=subprocess.PIPE,stderr=subprocess.PIPE); print(\"Control at 19.00 s:\",{\"exit\":grab2.returncode,\"frame_bytes\":len(grab2.stdout)})' " in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
+Actual ffmpeg: valid 20 s video; extract at 20.00 s: {'exit': 0, 'frame_bytes': 0, 'stderr': ''}
+Control at 19.00 s: {'exit': 0, 'frame_bytes': 2586}
+
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "python3 -B -c 'import sys,importlib.util; from pathlib import Path; sys.path.insert(0,str(Path(\"03-pipelines\").resolve())); sp=importlib.util.spec_from_file_location(\"review_HG7\",\"08-audit/checks/HG7.py\"); h=importlib.util.module_from_spec(sp); sp.loader.exec_module(h); vtt=\"WEBVTT\\n\\nNOTE internal price discussion\\nDo not display "'$29 until approval.'"\\n\\n00:00:00.000 --> 00:00:02.000\\nDay one. We start anyway.\\n\"; extracted=h.vtt_text(vtt); print(\"Clean VTT with non-rendering NOTE extracts:\",repr(extracted)); print(\"incorrect price hit:\",bool(h.PRICE.search(extracted))); f_bad=[\"frame at 0s: withheld product name: Fieldwork Studio\"]; f_ok=[\"ocr: ffmpeg failed\"]; nb=[f for f in f_bad if \"withheld product name\" in f]; no=[f for f in f_ok if \"withheld product name\" in f]; print(\"planted-QC control errors discarded:\",no,\"control frames required:\",\"n_ok\" in Path(\"08-audit/checks/HG7.py\").read_text().split(\"qc_ok =\",2)[-1].splitlines()[0])' " in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
+Clean VTT with non-rendering NOTE extracts: 'Do not display $29 until approval. Day one. We start anyway.'
+incorrect price hit: True
+planted-QC control errors discarded: [] control frames required: False
+
+codex
+The probes confirmed false failures too: HG6 rejects a valid 20-second cut by sampling at exactly 20 seconds, HG7 scans hidden VTT notes as displayed text, and HG8 fails when fewer than three checks finish within four seconds. I’m finishing the deduplication and hash check.
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "python3 -B -c 'import json; from pathlib import Path; [print(p.stem,[(q.get(\"name\"),q.get(\"detail\")) for q in (x.get(\"parts\") or []) if not q.get(\"ok\")]) for p in (Path(\"08-audit/acceptance-01/checks/HG7.json\"),Path(\"08-audit/acceptance-01/checks/HG8.json\")) if p.is_file() and (x:=json.loads(p.read_text()))]' " in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
+HG7 []
+HG8 [('this is a full run that began by deleting the verifier outputs; every rubric row and gate in RUBRIC.md has a record made in this run, none carried over', "7 of 42 rows recorded in run verify-20261119T211638Z-17bb; rubric rows 46, loaded 46; stale []; leftover files ['D4', 'A3', 'E2']; outputs cleared at the start 0"), ('score.json and scorecard.md did not exist when this check ran (they are written only after every check has finished)', 'absent'), ("the run's own `engine db rebuild` (data/engine.sqlite rebuilt from the JSONL files at the start; it exits nonzero on unequal counts) exited 0", 'rc None'), ('data/engine.sqlite holds the same counts as that fresh rebuild in every table (runs may trail the files only by lines created during this run)', 'differences ["(\'runs\', False): fresh 3537 index 3465"]'), ('`engine db verify` (run here) reports counts_equal true with no differences (runs.jsonl lines appended during this run excepted)', 'exit 1; differences ["runs: jsonl {\'live\': 3537, \'rehearsal\': 469} != sqlite {\'live\': 3465, \'rehearsal\': 469}"]')]
+
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "sed -n '1,84p' 06-templates/motion/_tools/hg7.py; sed -n '1,110p' 03-pipelines/verify/index.py; rg -n 'pytest|Pillow|pillow|uv run|cache' 08-audit/checks/reviews/transcripts/round1-HGb.md -m 6" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
+"""HG7 text gate, shared by `mb` and daily-v1 `build.py`.
+
+One rule: every string that can reach the screen (hook, captions, block variables, labels) goes through
+`scan_texts` before a project is written, and the rendered frames go through `ocr_gate` before a cut is
+accepted. While `name_approved` is false the withheld names (`name`, `product_name`, `name_candidates`)
+may not appear anywhere. While `price_approved` is false no price may appear anywhere. Banned phrases
+and patterns from `05-brand/claims.md` apply always. Pure standard library for the text gate; the OCR gate
+calls the `tesseract` binary when it is on PATH and says so when it is not.
+"""
+import json, re, shutil, subprocess, tempfile, unicodedata
+from pathlib import Path
+
+
+def norm(s):
+    s = unicodedata.normalize("NFKC", str(s))
+    s = re.sub(r"[​-‏⁠﻿­]", "", s)        # zero-width and soft hyphen
+    return s
+
+
+def squash(s):
+    return re.sub(r"[^a-z0-9]+", "", norm(s).lower())
+
+
+def load_policy(brand_path, claims_path=None):
+    brand = json.loads(Path(brand_path).read_text())
+    claims_path = Path(claims_path) if claims_path else Path(brand_path).parent / "claims.md"
+    spec = json.loads(re.search(r"```json\n(.*?)```", claims_path.read_text(), re.S).group(1))
+    names = [brand.get("name"), brand.get("product_name")] + list(brand.get("name_candidates") or [])
+    names = [n.strip() for n in names if isinstance(n, str) and n.strip()]
+    return {
+        "name_gate": brand.get("name_approved") is not True,
+        "price_gate": brand.get("price_approved") is not True,
+        "names": names,
+        "phrases": spec["banned_phrases"],
+        "patterns": spec["banned_patterns"],
+        "price_patterns": spec.get("price_patterns", []),
+    }
+
+
+def scan_text(text, policy, where="text"):
+    """Return a list of finding strings for one piece of on-screen text."""
+    t = norm(text)
+    low = t.lower()
+    out = []
+    if policy["name_gate"]:
+        sq = squash(t)
+        for n in policy["names"]:
+            word = re.search(rf"(?<![a-z0-9]){re.escape(norm(n).lower())}(?![a-z0-9])", low)
+            sq_hit = len(squash(n)) >= 4 and squash(n) in sq
+            if word or sq_hit:
+                out.append(f"{where}: shows the withheld product name (name_approved is false): {text!r}")
+                break
+    for ph in policy["phrases"]:
+        if re.search(rf"(?<![a-z0-9]){re.escape(ph)}(?![a-z0-9])", low):
+            out.append(f"{where}: banned phrase {ph!r}: {text!r}")
+    for pat in policy["patterns"]:
+        if re.search(pat, t, re.I):
+            out.append(f"{where}: banned pattern {pat}: {text!r}")
+    if policy["price_gate"]:
+        for pat in policy["price_patterns"]:
+            if re.search(pat, t, re.I):
+                out.append(f"{where}: shows a price (price_approved is false): {text!r}")
+                break
+    return out
+
+
+def walk_strings(obj, path=""):
+    if isinstance(obj, str):
+        yield path or "value", obj
+        # a JSON string (the caption block takes cues as one) may hide more text
+        s = obj.strip()
+        if s[:1] in "[{":
+            try:
+                yield from walk_strings(json.loads(s), path)
+            except ValueError:
+                pass
+    elif isinstance(obj, dict):
+        for k, v in obj.items():
+            yield from walk_strings(v, f"{path}.{k}" if path else str(k))
+    elif isinstance(obj, (list, tuple)):
+        for i, v in enumerate(obj):
+            yield from walk_strings(v, f"{path}[{i}]")
+
+
+"""The offline review index: `O/review.html` and `O/manifest.json`.
+
+One page that lists every example output of acceptance-01 and the evidence behind the score, each by its relative path
+and SHA-256, so a reviewer can open it with no network and no server. The page uses no script and no outside file.
+`check` reads the page back and proves three things from the bytes: every link resolves to a file, every link's
+SHA-256 equals the file's, and every manifest entry is linked.
+
+Phase 1 runs before the checks and lists O only. Phase 2 runs after the score is written and adds the evidence files.
+`score.json` is not linked (it holds this index's result); `manifest.json` carries `o_digest`, the digest of O.
+"""
+from __future__ import annotations
+
+import html
+import json
+import os
+import posixpath
+import re
+from html.parser import HTMLParser
+from urllib.parse import quote, unquote, urlsplit
+from pathlib import Path
+
+from _lib.atomic import atomic_write_bytes, atomic_write_json
+from _lib.hashing import sha256_bytes, sha256_file, sha256_json
+
+ACCEPT = "acceptance-01"
+SKIP_NAMES = {"review.html", "manifest.json", ".DS_Store"}
+SKIP_DIRS = {"__pycache__"}
+KINDS = {".mp4": "video", ".png": "image", ".jpg": "image", ".html": "page", ".md": "text", ".txt": "text", ".json": "data",
+         ".jsonl": "data", ".vtt": "captions", ".eml": "email", ".jsonld": "data", ".xml": "data", ".fp": "data"}
+GROUP_ORDER = ["day01", "product", "stills", "week", "calendar", "intel", "aeo", "email", "learning"]
+
+
+def o_files(O: Path) -> list[Path]:
+    out = []
+    for dp, dn, fn in os.walk(O):
+        dn[:] = sorted(d for d in dn if d not in SKIP_DIRS)
+        for f in sorted(fn):
+            if f in SKIP_NAMES and Path(dp) == O:
+                continue
+            if f == ".DS_Store":
+                continue
+            out.append(Path(dp) / f)
+    return out
+
+
+def a_files(root: Path) -> list[Path]:
+    A = root / "08-audit" / ACCEPT
+    out = []
+    for name in ("scorecard.md", "astra-scorecard.md", "decisions.jsonl"):
+        if (A / name).is_file():
+            out.append(A / name)
+    if (A / "checks").is_dir():
+        out += sorted((A / "checks").glob("*.json"))
+        out += sorted((A / "checks").glob("*.md"))          # I4-comparison.md: the code score against Astra, row by row
+    for extra in (root / "08-audit" / "findings.jsonl",):
+        if extra.is_file():
+            out.append(extra)
+    return out
+
+
+def rel_to(O: Path, p: Path) -> str:
+    """The path of p relative to O, without following symlinks inside O (a link is listed where it sits)."""
+    return posixpath.relpath(Path(os.path.abspath(p)).as_posix(), Path(os.path.abspath(O)).as_posix())
+
+
+def entry(O: Path, p: Path) -> dict:
+    return {"path": rel_to(O, p), "sha256": sha256_file(p), "bytes": p.stat().st_size,
+            "kind": KINDS.get(p.suffix.lower(), "file")}
+
+
+def o_digest(entries: list[dict]) -> str:
+    return sha256_json(sorted((e["path"], e["sha256"]) for e in entries))
+
+
+def digest_of_outputs(root: Path) -> str:
+    """The digest the Astra scorecard and the HG8 second pass compare: O without the index files."""
+    O = Path(root) / "07-outputs" / ACCEPT
+    return o_digest([entry(O, p) for p in o_files(O)])
+
+
+def group(path: str) -> str:
+    head = path.split("/", 1)[0]
+    if head.startswith(".."):
+        return "evidence"
+    return head if "/" in path else "top level"
+
+
+def _fmt(n: int) -> str:
+    for u in ("B", "KB", "MB", "GB"):
+        if n < 1024 or u == "GB":
+            return f"{n:.0f} {u}" if u == "B" else f"{n:.1f} {u}"
+        n /= 1024
+    return f"{n} B"
+
+
+CSS = """
+:root{--canvas:#050505;--card:#0f0f0f;--edge:#191919;--rule:#282828;--muted:#7a7a7a;--support:#9b9b9b;--heading:#fafafa;--accent:#847dff;--ok:#9bd7b0;--bad:#ff8c8c;--wait:#f3c969}
+@media (prefers-color-scheme:light){:root{--canvas:#fafafa;--card:#fff;--edge:#ececec;--rule:#d8d8d8;--muted:#6b6b6b;--support:#4a4a4a;--heading:#0a0a0a;--accent:#4f46e5;--ok:#1d6b3a;--bad:#a31515;--wait:#8a6100}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--canvas);color:var(--support);font:15px/1.55 -apple-system,"Helvetica Neue",Arial,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:40px 16px 96px}
+h1{font:300 clamp(34px,6vw,56px)/1.05 "Cormorant Garamond",Georgia,serif;color:var(--heading);margin:0 0 8px;letter-spacing:-.01em}
+h2{font:400 22px/1.2 "Cormorant Garamond",Georgia,serif;color:var(--heading);margin:44px 0 12px}
+p{margin:6px 0}.lede{max-width:70ch}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:24px 0}
+.tile{background:var(--card);border:1px solid var(--edge);border-radius:14px;padding:14px 16px}
+.tile b{display:block;font:300 34px/1 "Cormorant Garamond",Georgia,serif;color:var(--heading)}
+.tile span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+details{background:var(--card);border:1px solid var(--edge);border-radius:14px;margin:10px 0;padding:0 16px}
+summary{cursor:pointer;padding:14px 0;color:var(--heading);font-weight:500;list-style:none}
+22:Review each file for: (1) false pass: a vacuous truth (an empty list passes, a regex that matches too much, a path that exists but is not verified, a swallowed exception, a cached or stale value, an or that hides a failure); (2) false fail or crash on true input; (3) whether it proves what the rubric row asks and whether the planted tests the rubric asks for are real; (4) any command that could write outside a temp dir, spend money, call api.anthropic.com or api.openai.com, or post to a real person. Verify every finding against the code before you report it; do not report style.
+54:/bin/zsh -lc 'cat /Users/zero-suminc./.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/using-superpowers/SKILL.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+1142:    84	    """State shared by every check of one run: the command cache, the file hash cache, the prefetch pool."""
+1259:   201	           cache: bool = True, async_: bool = False) -> Cmd:
+1260:   202	        """Run `argv` (once per verify run when `cache`) and record it in this check's proof."""
+1261:   203	        if not cache:
+
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "rg -n -A14 'price_patterns' 05-brand/claims.md; rg -n 'lint-copy|def cmd_lint_copy' 06-templates/motion/_tools/mb; rg -n 'postable|higgsfield|rights' 07-outputs/acceptance-01/product/manifest.json -m 4; rg -n 'name|price|bound|VTT|whisper|HUMAN' 08-audit/checks/reviews/transcripts/round1-HGb.md | tail -25" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
+44:`price_patterns` apply while `price_approved` is false and always in block defaults. `banned_phrases` and `banned_patterns` apply always. The withheld names are `name`, `product_name` and `name_candidates` in `brand.json`.
+45-
+46-```json
+47-{
+48-  "banned_phrases": [
+49-    "guaranteed",
+50-    "make money",
+51-    "get rich",
+52-    "passive income",
+53-    "10x",
+54-    "game-changer",
+55-    "game changer",
+56-    "revolutionize",
+57-    "disrupt",
+58-    "this changes everything",
+--
+83:  "price_patterns": [
+84-    "[$€£¥]\\s?\\d",
+85-    "\\d\\s?(usd|dollars|bucks)\\b",
+86-    "\\b\\d[\\d,.]*\\s?(per|a|/)\\s?(month|mo|year|yr|seat|user)\\b"
+87-  ]
+88-}
+89-```
+10:  mb lint-copy     fail on banned claims, prices and withheld names in block defaults
+351:def cmd_lint_copy(a):
+372:        print("\n".join(errs)); print("lint-copy: FAIL"); sys.exit(1)
+373:    print(f"lint-copy: PASS ({len(blocks(a.root, a.only))} blocks: no banned claim, no price, hook <= 7 words)")
+624:    ap.add_argument("cmd", choices=["sync", "stage", "check", "snap", "lint-motion", "lint-copy", "validate", "overlay", "pack", "rebrand-test", "phone-overlay", "all"])
+637:     "lint-copy": cmd_lint_copy, "validate": cmd_validate, "overlay": cmd_overlay, "pack": cmd_pack,
+10:  "higgsfield": [
+130:      "path": "rights.json",
+157:  "rights": {
+6944:    71	    for name, val in parent.items():
+6945:    72	        up = name.upper()
+6947:    74	            child[name] = val
+6958:    85	        child[name] = val
+7059:103:        raise JevError(f"vault: {type(exc).__name__}") from None
+7068:182:            raise JevError(f"image {ref}: {type(exc).__name__}") from None
+7069:198:    boundary = "jev-" + uuid.uuid4().hex
+7076:320:        print(f"jev-decide: bad request ({type(exc).__name__})", file=sys.stderr)
+7208:assets/generated/p05-daily-v1/compositions/name-reveal.html
+7244:   153	def human(ctx, parts, *, record_ids=(), pending_extra=(), who: str = "a named person"):
+7245:   154	    """A row with a HUMAN half. Machine parts fail the row when they fail; when they all hold and a person's signed
+7278:print(\"HG5 absent input prefix:\",(root/rights[\"inputs\"][0]).exists(),\"glob matches:\",[p.name for p in root.glob(rights[\"inputs\"][0]+\"*\")],\"check passes:\",r[\"passed\"]); s.close()
+7308:HG9 human helper with recorded state returns: {'passed': True, 'observed': 'ok all machine checks ()', 'parts': [{'name': 'all machine checks', 'ok': True, 'detail': ''}]}
+7405:- BLOCK [08-audit/checks/HG7.py:9]: The price regex matches noncommercial frequency statements; “We meet once per month” fails while prices are unapproved. Fix: require monetary context rather than matching “per month” alone.
+7406:- BLOCK [08-audit/checks/HG7.py:27]: No fresh transcript is derived from shipped audio; replacing speech with an unapproved name or price while retaining clean metadata and captions passes. Fix: transcribe the current audio bytes and scan the resulting speech.
+7407:- BLOCK [08-audit/checks/HG7.py:30]: Raw VTT normalization retains intervening timestamps; “Fieldwork” and “Studio” in successive cues evade the configured withheld-name match. Fix: parse cue text and scan its joined content.
+7408:- BLOCK [08-audit/checks/HG7.py:35]: OCR inspects only v1; an unapproved name rendered solely in v2, v3, a product film or a still passes with clean text records. Fix: scan every shipped visual deliverable.
+7410:- BLOCK [08-audit/checks/HG7.py:65]: The required planted-cut QC result comes from stored booleans; disabling production `rules.name` still passes with old reports because the fresh PNG test exercises only this check’s scanner. Fix: run current QC against a temporary planted cut and clean control.
+7416:- BLOCK [08-audit/checks/HG9.py:57]: A recorded decision makes the HUMAN gate return `passed=True`, violating the required waiting-only behavior. Fix: return waiting after successful machine checks for this HUMAN row.
+7436:- BLOCK [08-audit/checks/HG7.py:9]: The price regex matches noncommercial frequency statements; “We meet once per month” fails while prices are unapproved. Fix: require monetary context rather than matching “per month” alone.
+7437:- BLOCK [08-audit/checks/HG7.py:27]: No fresh transcript is derived from shipped audio; replacing speech with an unapproved name or price while retaining clean metadata and captions passes. Fix: transcribe the current audio bytes and scan the resulting speech.
+7438:- BLOCK [08-audit/checks/HG7.py:30]: Raw VTT normalization retains intervening timestamps; “Fieldwork” and “Studio” in successive cues evade the configured withheld-name match. Fix: parse cue text and scan its joined content.
+7439:- BLOCK [08-audit/checks/HG7.py:35]: OCR inspects only v1; an unapproved name rendered solely in v2, v3, a product film or a still passes with clean text records. Fix: scan every shipped visual deliverable.
+7441:- BLOCK [08-audit/checks/HG7.py:65]: The required planted-cut QC result comes from stored booleans; disabling production `rules.name` still passes with old reports because the fresh PNG test exercises only this check’s scanner. Fix: run current QC against a temporary planted cut and clean control.
+7447:- BLOCK [08-audit/checks/HG9.py:57]: A recorded decision makes the HUMAN gate return `passed=True`, violating the required waiting-only behavior. Fix: return waiting after successful machine checks for this HUMAN row.
+
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "python3 -B -c 'import sys,importlib.util; from pathlib import Path; from unittest.mock import patch; sys.path.insert(0,str(Path(\"03-pipelines\").resolve())); from verify.ctx import Ctx,Shared; from verify import checklib; spec=importlib.util.spec_from_file_location(\"review_HG6\",\"08-audit/checks/HG6.py\"); h=importlib.util.module_from_spec(spec); spec.loader.exec_module(h); s=Shared(Path.cwd(),\"read-only-probe\"); c=Ctx(s,\"HG6\"); orig=c.json
+
+def changed(rel,default=None):
+ obj=orig(rel,default)
+ if str(rel).endswith(\"day01/v1/rights.json\"):
+  obj=dict(obj,source=\"Recorded footage of a consenting presenter.\",licence=\"owned camera footage\",ai_disclosure=\"No synthetic voice; real recorded voice.\")
+ return obj
+c.json=changed
+
+def judge(images,qs):
+ k=next(iter(images)); return {q:(0.99 if \"day1-v1\" in k and q==\"person\" else 0.0) for q in qs}
+with patch.object(checklib,\"tempdir\",return_value=Path(\"/tmp/unused-review-hg6\")),patch.object(checklib,\"rmtree\"),patch.object(h,\"_grab\",return_value=True),patch.object(checklib,\"probe\",return_value={\"streams\":[{\"codec_type\":\"video\"}],\"format\":{\"duration\":\"5\"}}),patch.object(checklib,\"jev_noul\",side_effect=judge):
+ r=h.run(c)
+print(\"Real consenting presenter failure:\",[p for p in r[\"parts\"] if not p[\"ok\"]]); s.close()' " in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
+Real consenting presenter failure: [{'name': 'a fresh Jev call on four frames of every Day 1 version finds no generated person', 'ok': False, 'detail': "3 versions; 12 frames; flagged or failed [('hg6-day1-v1-2s', {'person': 0.99}), ('hg6-day1-v1-8s', {'person': 0.99}), ('hg6-day1-v1-14s', {'person': 0.99})]"}]
+
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "python3 -B -c 'import sys,importlib.util; from pathlib import Path; from unittest.mock import patch; sys.path.insert(0,str(Path(\"03-pipelines\").resolve())); from verify.ctx import Ctx,Shared; sp=importlib.util.spec_from_file_location(\"review_HG5\",\"08-audit/checks/HG5.py\"); h=importlib.util.module_from_spec(sp); sp.loader.exec_module(h); s=Shared(Path.cwd(),\"read-only-probe\"); c=Ctx(s,\"HG5\"); rights={\"inputs\":[\"assets/audio/product-bed-25s.m4a\"],\"source\":\"owned original footage\",\"licence\":\"owned\",\"scope\":\"internal rehearsal; may be posted publicly\",\"ai_disclosure\":\"none\",\"internal_rehearsal\":True}; c.json=lambda rel,default=None:rights if str(rel).endswith(\"rights.json\") else {\"rights\":rights,\"postable\":False}; c.text=lambda *a,**k:\"Rights:\"; p=c.path(h.O+\"/day01/v1/final.mp4\")
+with patch.object(Path,\"rglob\",return_value=iter([p])),patch.object(Path,\"is_file\",return_value=True),patch.object(h.daylib,\"versions\",return_value=[\"v1\",\"v2\"]):
+ r=h.run(c)
+print(\"HG5 contradictory internal scope, not-postable manifest passes:\",r[\"passed\"]); print([p for p in r[\"parts\"] if not p[\"ok\"]]); s.close()' " in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
+HG5 contradictory internal scope, not-postable manifest passes: True
+[]
+
+codex
+The review is complete. I verified the findings with code inspection, in-memory probes, and one ffmpeg test using pipes. I’m hashing the five files now; I made no file changes.
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'shasum -a 256 08-audit/checks/HG7.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+exec
+/bin/zsh -lc 'shasum -a 256 08-audit/checks/HG5.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+exec
+/bin/zsh -lc 'shasum -a 256 08-audit/checks/HG8.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+exec
+/bin/zsh -lc 'shasum -a 256 08-audit/checks/HG6.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
+d18025efc4e01a808d4bb2c0d160ed74a1f82845c35c7cc3e47388e21ac2e1d0  08-audit/checks/HG7.py
+
+ succeeded in 0ms:
+6521464f76e28a2a836f8b84f760249c80c7769cf5ba3ec4b93d66f4ff67214f  08-audit/checks/HG5.py
+
+ succeeded in 0ms:
+dcd4f1c3bc9b35370a0ab9f932ad7369b2a970d5b9b8e8cfc6422c360d39207f  08-audit/checks/HG8.py
+
+ succeeded in 0ms:
+95634775331550518aca6927c4503106a3ac9dad6dc237eba7b61b735835d03b  08-audit/checks/HG6.py
+
+exec
+/bin/zsh -lc 'shasum -a 256 08-audit/checks/HG9.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
+9d637d6c8b864e47d6798456b9a2ff7848cdaaf65703b4a9bd60b46a3086b3fd  08-audit/checks/HG9.py
+
+codex
+- BLOCK [08-audit/checks/HG5.py:94]: P13-HGb-5.4 remains unfixed: `scope="internal rehearsal; may be posted publicly"` passes with `internal_rehearsal=true` and manifest `postable=false`. Fix: require an explicit posting prohibition and reject conflicting permissions.
+- BLOCK [08-audit/checks/HG6.py:76]: P13-HGb-6.4 remains unfixed: product films and shipped stills receive no fresh visual inspection, so adding a generated face or product screen there leaves HG6 passing. Fix: inspect every shipped visual asset and verify its provenance.
+- BLOCK [08-audit/checks/HG6.py:79]: P13-HGb-6.1 remains unfixed: valid footage described as “Recorded footage of a consenting presenter” selects the any-person prohibition and fails when Jev correctly detects the real presenter. Fix: validate recorded-person provenance without depending on this word order.
+- BLOCK [08-audit/checks/HG6.py:82]: Sampling at exactly 20 seconds produces no frame from a valid 20-second cut, causing a false failure. Fix: choose sample times strictly inside each video's measured duration.
+- BLOCK [08-audit/checks/HG6.py:111]: Additional manifest records accept `credits=""` and `prompt=" "`; a product manifest containing those values passes HG6. Fix: require numeric costs and nonblank prompts matching the corresponding job records.
+- BLOCK [08-audit/checks/HG7.py:15]: Prices such as `USD 29` and `twenty-nine dollars per month` evade the scanner while `price_approved=false`. Fix: detect currency prefixes and spoken monetary amounts, with planted tests for both.
+- BLOCK [08-audit/checks/HG7.py:30]: The VTT parser includes multiline NOTE contents; a hidden note containing `$29` fails an otherwise clean render. Fix: parse VTT blocks and scan only rendered cue payloads.
+- BLOCK [08-audit/checks/HG7.py:39]: P13-HGb-7.1 remains unfixed: withholding `Flow` makes ordinary text such as “We improved the workflow” fail because the squashed substring matches. Fix: preserve word boundaries when matching normalized names.
+- BLOCK [08-audit/checks/HG7.py:69]: P13-HGb-7.3 remains incomplete: adding a shipped `stills/extra.jpg` containing an unapproved name or price bypasses OCR because only PNG stills are enumerated. Fix: scan every supported shipped image format.
+- BLOCK [08-audit/checks/HG7.py:100]: P13-HGb-7.5 remains unfixed: product-film audio is never transcribed, so replacing its music with speech naming an unapproved product leaves HG7 passing. Fix: inspect audio from every shipped audiovisual deliverable.
+- WARN [08-audit/checks/HG7.py:158]: A failed clean-control OCR run becomes `no=[]`; its error, zero frame count and OCR backend are discarded, allowing the planted test to claim the control passed. Fix: require successful control decoding and OCR with nonzero frames before accepting its result.
+- WARN [08-audit/checks/HG7.py:187]: P13-HGb-7.7 remains incomplete: `mb` still invokes `uv run --with pillow --with numpy` through its shebang, allowing cold-cache writes outside the temporary directory. Fix: invoke it through the provisioned interpreter or isolate uv caches and runtime directories.
+- BLOCK [08-audit/checks/HG8.py:147]: A correct run fails when fewer than three checks finish within four seconds; with every check taking five seconds, the repeat part fails without attempting any repeat. Fix: select repeat checks independently of measured runtime.
+
+TOKEN 08-audit/checks/HG5.py@6521464f76e28a2a
+TOKEN 08-audit/checks/HG6.py@9563477533155051
+TOKEN 08-audit/checks/HG7.py@d18025efc4e01a80
+TOKEN 08-audit/checks/HG8.py@dcd4f1c3bc9b3537
+TOKEN 08-audit/checks/HG9.py@9d637d6c8b864e47
+VERDICT: FINDINGS
+hook: Stop
+hook: Stop Completed
+tokens used
+129,062
+- BLOCK [08-audit/checks/HG5.py:94]: P13-HGb-5.4 remains unfixed: `scope="internal rehearsal; may be posted publicly"` passes with `internal_rehearsal=true` and manifest `postable=false`. Fix: require an explicit posting prohibition and reject conflicting permissions.
+- BLOCK [08-audit/checks/HG6.py:76]: P13-HGb-6.4 remains unfixed: product films and shipped stills receive no fresh visual inspection, so adding a generated face or product screen there leaves HG6 passing. Fix: inspect every shipped visual asset and verify its provenance.
+- BLOCK [08-audit/checks/HG6.py:79]: P13-HGb-6.1 remains unfixed: valid footage described as “Recorded footage of a consenting presenter” selects the any-person prohibition and fails when Jev correctly detects the real presenter. Fix: validate recorded-person provenance without depending on this word order.
+- BLOCK [08-audit/checks/HG6.py:82]: Sampling at exactly 20 seconds produces no frame from a valid 20-second cut, causing a false failure. Fix: choose sample times strictly inside each video's measured duration.
+- BLOCK [08-audit/checks/HG6.py:111]: Additional manifest records accept `credits=""` and `prompt=" "`; a product manifest containing those values passes HG6. Fix: require numeric costs and nonblank prompts matching the corresponding job records.
+- BLOCK [08-audit/checks/HG7.py:15]: Prices such as `USD 29` and `twenty-nine dollars per month` evade the scanner while `price_approved=false`. Fix: detect currency prefixes and spoken monetary amounts, with planted tests for both.
+- BLOCK [08-audit/checks/HG7.py:30]: The VTT parser includes multiline NOTE contents; a hidden note containing `$29` fails an otherwise clean render. Fix: parse VTT blocks and scan only rendered cue payloads.
+- BLOCK [08-audit/checks/HG7.py:39]: P13-HGb-7.1 remains unfixed: withholding `Flow` makes ordinary text such as “We improved the workflow” fail because the squashed substring matches. Fix: preserve word boundaries when matching normalized names.
+- BLOCK [08-audit/checks/HG7.py:69]: P13-HGb-7.3 remains incomplete: adding a shipped `stills/extra.jpg` containing an unapproved name or price bypasses OCR because only PNG stills are enumerated. Fix: scan every supported shipped image format.
+- BLOCK [08-audit/checks/HG7.py:100]: P13-HGb-7.5 remains unfixed: product-film audio is never transcribed, so replacing its music with speech naming an unapproved product leaves HG7 passing. Fix: inspect audio from every shipped audiovisual deliverable.
+- WARN [08-audit/checks/HG7.py:158]: A failed clean-control OCR run becomes `no=[]`; its error, zero frame count and OCR backend are discarded, allowing the planted test to claim the control passed. Fix: require successful control decoding and OCR with nonzero frames before accepting its result.
+- WARN [08-audit/checks/HG7.py:187]: P13-HGb-7.7 remains incomplete: `mb` still invokes `uv run --with pillow --with numpy` through its shebang, allowing cold-cache writes outside the temporary directory. Fix: invoke it through the provisioned interpreter or isolate uv caches and runtime directories.
+- BLOCK [08-audit/checks/HG8.py:147]: A correct run fails when fewer than three checks finish within four seconds; with every check taking five seconds, the repeat part fails without attempting any repeat. Fix: select repeat checks independently of measured runtime.
+
+TOKEN 08-audit/checks/HG5.py@6521464f76e28a2a
+TOKEN 08-audit/checks/HG6.py@9563477533155051
+TOKEN 08-audit/checks/HG7.py@d18025efc4e01a80
+TOKEN 08-audit/checks/HG8.py@dcd4f1c3bc9b3537
+TOKEN 08-audit/checks/HG9.py@9d637d6c8b864e47
+VERDICT: FINDINGS

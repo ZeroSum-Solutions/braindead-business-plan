@@ -1,0 +1,13 @@
+Today our intel step found 59 videos that beat their own channel's median.
+
+This is day five of building our company in public.
+
+A median is the middle result for a channel, so these videos did better than that channel usually does.
+
+From them, we saved 81 lines. We treat those lines as shapes to study. We look at how they are built, and we never copy them.
+
+That is all that happened today. The step ran, and now we have material to learn from.
+
+Tomorrow we keep building.
+
+What is one video you would study to see why it did well?

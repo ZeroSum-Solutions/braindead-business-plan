@@ -1,0 +1,46 @@
+# Intel Digest: Week of 16 November 2026
+
+This issue says that videos opening on a real result are doing best in our space, and that AI search favours pages with a plain, direct answer. Both matter this week because we post daily and our site is the one channel we own.
+
+## Outlier videos
+
+1. Hook: "[opening line]". Shows the finished result first, then the build. [Source](https://example.com/v1)
+2. Hook: "[opening line]". Opens on a mistake, so viewers stay for the fix. [Source](https://example.com/v2)
+3. Hook: "[opening line]". Asks the question the viewer already has. [Source](https://example.com/v3)
+4. Hook: "[opening line]". Starts on a raw screen recording with no intro. [Source](https://example.com/v4)
+5. Hook: "[opening line]". States a clear cost or time limit up front. [Source](https://example.com/v5)
+
+## Signals from the last two weeks
+
+1. Viewers ask for build logs more than tool reviews. [One](https://example.com/s1a), [two](https://example.com/s1b), [three](https://example.com/s1c)
+2. Failure stories draw more replies than wins. [One](https://example.com/s2a), [two](https://example.com/s2b), [three](https://example.com/s2c)
+3. Clips are getting shorter. [One](https://example.com/s3a), [two](https://example.com/s3b), [three](https://example.com/s3c)
+4. Audiences distrust unsourced income claims. [One](https://example.com/s4a), [two](https://example.com/s4b), [three](https://example.com/s4c)
+5. Comment sections now work as sign-up funnels. [One](https://example.com/s5a), [two](https://example.com/s5b), [three](https://example.com/s5c)
+
+## Rising search terms
+
+1. [Term one]: [count] searches a month. [Data](https://example.com/t1)
+2. [Term two]: [count] searches a month. [Data](https://example.com/t2)
+3. [Term three]: [count] searches a month. [Data](https://example.com/t3)
+4. [Term four]: [count] searches a month. [Data](https://example.com/t4)
+5. [Term five]: [count] searches a month. [Data](https://example.com/t5)
+
+## Changes in AI search
+
+1. Answer engines quote the first direct answer on a page. We should open each page with a one-sentence answer. [Source](https://example.com/a1)
+2. Citations favour pages with named authors and dates. We should add bylines and update dates to our main pages. [Source](https://example.com/a2)
+3. Structured data helps match pages to questions. We should add FAQ markup to our most visited pages. [Source](https://example.com/a3)
+
+## Ranked video ideas
+
+1. The week's build log. Capture the real work session on screen. Fits signal 1. [Evidence](https://example.com/i1)
+2. A failed task and its fix. Capture the error and the repair. Fits signal 2. [Evidence](https://example.com/i2)
+3. One question, answered in 20 seconds. Capture a live customer question. Fits signal 3. [Evidence](https://example.com/i3)
+4. Our real costs, shown on screen. Capture the billing page. Fits signal 4. [Evidence](https://example.com/i4)
+5. Opening on the result. Capture the finished page before the build. Fits outlier 1. [Evidence](https://example.com/i5)
+6. A rising search term, answered. Capture our own search test. Fits term 1. [Evidence](https://example.com/i6)
+7. Before and after on our site. Capture the page edit. Fits change 1. [Evidence](https://example.com/i7)
+8. Adding a byline and date. Capture the edit and the live page. Fits change 2. [Evidence](https://example.com/i8)
+9. Adding FAQ markup. Capture the code and a test result. Fits change 3. [Evidence](https://example.com/i9)
+10. A comment turned into a video. Capture the real comment. Fits signal 5. [Evidence](https://example.com/i10)

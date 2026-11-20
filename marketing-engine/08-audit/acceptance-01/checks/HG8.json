@@ -1,15 +1,15 @@
 {
-  "actor": "engine verify (verify-20261119T211638Z-17bb)",
+  "actor": "engine verify (verify-20261120T033928Z-3ecf)",
   "artefacts": [],
-  "blocker": "this is a full run that began by deleting the verifier outputs; every rubric row and gate in RUBRIC.md has a record made in this run, none carried over: 7 of 42 rows recorded in run verify-20261119T211638Z-17bb; rubric rows 46, loaded 46; stale []; leftover files ['D4', 'A3', 'E2']; outputs cleared at the start 0; score.json and scorecard.md did not exist when this check ran (they are written only after every check has finished): absent; the run's own `engine db rebuild` (data/engine.sqlite rebuilt from the JSONL files at the start; it exits nonzero on unequal counts) exited 0: rc None; data/engine.sqlite holds the same counts as that fresh rebuild in every table (runs may trail the files only by lines created during this run): differences [\"('runs', False): fresh 3537 index 3465\"]; `engine db verify` (run here) reports counts_equal true with no differences (runs.jsonl lines appended during this run excepted): exit 1; differences [\"runs: jsonl {'live': 3537, 'rehearsal': 469} != sqlite {'live': 3465, 'rehearsal': 469}\"]",
+  "blocker": "this is a full run that began by deleting the verifier outputs; every rubric row and gate in RUBRIC.md has a record made in this run, none carried over: 0 of 42 rows recorded in run verify-20261120T033928Z-3ecf; rubric rows 46, loaded 46; stale []; leftover files ['D4', 'A3', 'E2']; outputs cleared at the start 0; score.json and scorecard.md did not exist when this check ran (they are written only after every check has finished): absent; the run's own `engine db rebuild` (data/engine.sqlite rebuilt from the JSONL files at the start; it exits nonzero on unequal counts) exited 0: rc None; data/engine.sqlite holds the same counts as that fresh rebuild in every table (runs may trail the files only by lines created during this run): differences [\"('judgements', False): fresh 323 index 303\", \"('runs', False): fresh 6374 index 6218\", \"('runs', True): fresh 622 index 621\"]; `engine db verify` (run here) reports counts_equal true with no differences (runs.jsonl lines appended during this run excepted): exit 1; differences [\"judgements: jsonl {'live': 323, 'rehearsal': 0} != sqlite {'live': 303, 'rehearsal': 0}\", \"runs: jsonl {'live': 6374, 'rehearsal': 622} != sqlite {'live': 6218, 'rehearsal': 621}\"]; a second pass of the cheap checks (4 seconds or less each, up to 8), run with fresh command state (no cached result) and an empty audit folder, gives the same verdict and the same sub-checks, with the same results, as the first pass (detail text may carry a live count): 0 re-run (); dif",
   "check_file": "08-audit/checks/HG8.py",
-  "checked_at": "2026-11-19T21:17:35Z",
+  "checked_at": "2026-11-20T03:39:39Z",
   "code_gate": {
-    "check_sha256": "dcd4f1c3bc9b35370a0ab9f932ad7369b2a970d5b9b8e8cfc6422c360d39207f",
+    "check_sha256": "de730186969835ef94190f5f2d5504fb48aeee89369804056d689e61ad8dc08a",
     "core_ok": false,
     "core_reason": "the verifier core changed since its Sol review: ['03-pipelines/verify/astra.py', '03-pipelines/verify/capmeasure.py', '03-pipelines/verify/checklib.py', '03-pipelines/verify/cli.py', '03-pipelines/verify/codegate.py', '03-pipelines/verify/ctx.py']",
     "ok": false,
-    "reason": "08-audit/checks/HG8.py changed since its Sol review (record 43193b9435e5, now dcd4f1c3bc9b)"
+    "reason": "08-audit/checks/HG8.py changed since its Sol review (record 43193b9435e5, now de7301869698)"
   },
   "command": "bin/engine verify HG8",
   "commands": [
@@ -21,10 +21,56 @@
         "db",
         "verify"
       ],
-      "output_sha256": "cf719d468e00ea1fe13c432fffed2801969333a33c543bb7647481c8669d3fb3",
-      "output_tail": "9,\n      \"rehearsal\": 59\n    },\n    \"posts\": {\n      \"live\": 0,\n      \"rehearsal\": 24\n    },\n    \"renders\": {\n      \"live\": 0,\n      \"rehearsal\": 0\n    },\n    \"reviews\": {\n      \"live\": 0,\n      \"rehearsal\": 1\n    },\n    \"runs\": {\n      \"live\": 3537,\n      \"rehearsal\": 469\n    },\n    \"scripts\": {\n      \"live\": 16,\n      \"rehearsal\": 10\n    },\n    \"signals\": {\n      \"live\": 162,\n      \"rehearsal\": 133\n    },\n    \"specs\": {\n      \"live\": 0,\n      \"rehearsal\": 24\n    },\n    \"spend\": {\n      \"live\": 9,\n      \"rehearsal\": 1\n    },\n    \"trends\": {\n      \"live\": 62,\n      \"rehearsal\": 45\n    }\n  }\n}\n",
+      "output_sha256": "932d58aefcdbe33e742ac5d426e72628f2e16643ecb9543e1bee7f9a89953103",
+      "output_tail": "6,\n      \"rehearsal\": 59\n    },\n    \"posts\": {\n      \"live\": 0,\n      \"rehearsal\": 24\n    },\n    \"renders\": {\n      \"live\": 0,\n      \"rehearsal\": 0\n    },\n    \"reviews\": {\n      \"live\": 0,\n      \"rehearsal\": 3\n    },\n    \"runs\": {\n      \"live\": 6374,\n      \"rehearsal\": 622\n    },\n    \"scripts\": {\n      \"live\": 19,\n      \"rehearsal\": 10\n    },\n    \"signals\": {\n      \"live\": 189,\n      \"rehearsal\": 133\n    },\n    \"specs\": {\n      \"live\": 0,\n      \"rehearsal\": 24\n    },\n    \"spend\": {\n      \"live\": 9,\n      \"rehearsal\": 1\n    },\n    \"trends\": {\n      \"live\": 99,\n      \"rehearsal\": 45\n    }\n  }\n}\n",
       "rc": 1,
-      "secs": 0.1,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg8-emptyo-n2d4t04l/a/marketing-engine/bin/engine",
+        "--root",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg8-emptyo-n2d4t04l/a/marketing-engine",
+        "plan",
+        "build",
+        "--no-themes"
+      ],
+      "output_sha256": "318bebd8546d65b8051ea88329d7af3114d352a8385ab986f598f14dbdfb23c3",
+      "output_tail": "-27\nPASS Day 1 row correct: 2026-11-23 Monday, milestone ZAB-51, owner devin\nPASS Day 53 row correct: 2027-01-14 Thursday, milestone ZAB-45, owner devin\nPASS Day 66 row correct: 2027-01-27 Wednesday, milestone ZAB-45, owner devin\nPASS every row has pillar, milestone link, owner, status; Meagan on camera only in Day 1 and Day 66\nPASS weekly hours within 40/15/15: 9 full weeks exactly 40/15/15, final partial week (3 days) 18/7/7\ncalendar check: PASS (66 rows in /private/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg8-emptyo-n2d4t04l/a/marketing-engine/07-outputs/acceptance-01/calendar.json)\n",
+      "rc": 0,
+      "secs": 0.6,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg8-emptyo-n2d4t04l/b/marketing-engine/bin/engine",
+        "--root",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg8-emptyo-n2d4t04l/b/marketing-engine",
+        "verify",
+        "index"
+      ],
+      "output_sha256": "db50a9acdd3e33b76a708084acc14edef9bc9e37ac88acbf979bfda8f403ae6f",
+      "output_tail": "{\n  \"bad\": [\n    \"evidence files missing from the phase-2 index: none listed\"\n  ],\n  \"external\": [],\n  \"hash_ok\": 0,\n  \"links\": 0,\n  \"ok\": false,\n  \"page\": \"07-outputs/acceptance-01/review.html\",\n  \"resolved\": 0,\n  \"scripts\": 0,\n  \"unlinked\": []\n}\n",
+      "rc": 1,
+      "secs": 0.4,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg8-emptyo-n2d4t04l/c/marketing-engine/bin/engine",
+        "--root",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg8-emptyo-n2d4t04l/c/marketing-engine",
+        "verify",
+        "index"
+      ],
+      "output_sha256": "878b9e6b9091eb4dea7def0ff2f94de19f9f021630fb075114523b8a2ec80961",
+      "output_tail": "{\n  \"bad\": [\n    \"evidence files missing from the phase-2 index: none listed\"\n  ],\n  \"external\": [],\n  \"hash_ok\": 503,\n  \"links\": 503,\n  \"ok\": false,\n  \"page\": \"07-outputs/acceptance-01/review.html\",\n  \"resolved\": 503,\n  \"scripts\": 0,\n  \"unlinked\": []\n}\n",
+      "rc": 1,
+      "secs": 1.7,
       "timed_out": false,
       "truncated": false
     }
@@ -32,15 +78,15 @@
   "id": "HG8",
   "inputs": {
     "01-plan/RUBRIC.md": "6e9f46e354df1ae42e3dabe72d504a24f30df377f3147e1a5825df44a72d0459",
-    "07-outputs/acceptance-01/manifest.json": "4d9a94012ac5b0625f83f6b92554d01841b9b589740fe7a4b44a49d16f291418"
+    "07-outputs/acceptance-01/manifest.json": "600bdd0306e6e6b147c2d880deccd60afa396827b76a56e4ab81fd4708415641"
   },
-  "inputs_sha256": "895d6d5fa514e61fc5201557a1abce50632b4094e32e08ba786805442af8195d",
+  "inputs_sha256": "a2a8d91f5860f84a4796c0b1544fab883bf6f98e58edee391c8cecbc89dbb78f",
   "judge": "CMD",
   "kind": "gate",
-  "observed": "FAIL this is a full run that began by deleting the verifier outputs; every rubric row and gate in RUBRIC.md has a record made in this run, none carried over (7 of 42 rows recorded in run verify-20261119T211638Z-17bb; rubric rows 46, loaded 46; stale []; leftover files ['D4', 'A3', 'E2']; outputs cleared at the start 0); FAIL score.json and scorecard.md did not exist when this check ran (they are written only after every check has finished) (absent); FAIL the run's own `engine db rebuild` (data/engine.sqlite rebuilt from the JSONL files at the start; it exits nonzero on unequal counts) exited 0 (rc None); ok a database built from scratch in a temp folder from copies of every JSONL file has the same row counts as those files (live and rehearsal, every table) (39 table files; None live and None rehearsal rows; differences []); FAIL data/engine.sqlite holds the same counts as that fresh rebuild in every table (runs may trail the files only by lines created during this run) (differences [\"('runs', False): fresh 3537 index 3465\"]); FAIL `engine db verify` (run here) reports counts_equal true with no differences (runs.jsonl lines appended during this run excepted) (exit 1; differences [\"runs: jsonl {'live': 3537, 'rehearsal': 469} != sqlite {'live': 3465, 'rehearsal': 469}\"]); ok a second pass of the cheap checks (4 seconds or less each, up to 8), run with fresh command state (no cached result) and an empty audit folder, gives the same verdict and the same sub-checks, with the same results, as the first pass (detail text may carry a live count) (4 re-run (C2, C4, HG4, HG5); differences []); ok the outputs digest in the manifest built at the start of this run equals the digest of the files now (the run changed no example output) (493 files; digest ea0e21cd1a15615d; manifest ea0e21cd1a15615d); ok planted: the digest changes when one byte of one file changes and not when the list order changes ()",
+  "observed": "FAIL this is a full run that began by deleting the verifier outputs; every rubric row and gate in RUBRIC.md has a record made in this run, none carried over (0 of 42 rows recorded in run verify-20261120T033928Z-3ecf; rubric rows 46, loaded 46; stale []; leftover files ['D4', 'A3', 'E2']; outputs cleared at the start 0); FAIL score.json and scorecard.md did not exist when this check ran (they are written only after every check has finished) (absent); FAIL the run's own `engine db rebuild` (data/engine.sqlite rebuilt from the JSONL files at the start; it exits nonzero on unequal counts) exited 0 (rc None); ok a database built from scratch in a temp folder from copies of every JSONL file has the same row counts as those files (live and rehearsal, every table) (39 table files; None live and None rehearsal rows; differences []); FAIL data/engine.sqlite holds the same counts as that fresh rebuild in every table (runs may trail the files only by lines created during this run) (differences [\"('judgements', False): fresh 323 index 303\", \"('runs', False): fresh 6374 index 6218\", \"('runs', True): fresh 622 index 621\"]); FAIL `engine db verify` (run here) reports counts_equal true with no differences (runs.jsonl lines appended during this run excepted) (exit 1; differences [\"judgements: jsonl {'live': 323, 'rehearsal': 0} != sqlite {'live': 303, 'rehearsal': 0}\", \"runs: jsonl {'live': 6374, 'rehearsal': 622} != sqlite {'live': 6218, 'rehearsal': 621}\"]); FAIL a second pass of the cheap checks (4 seconds or less each, up to 8), run with fresh command state (no cached result) and an empty audit folder, gives the same verdict and the same sub-checks, with the same results, as the first pass (detail text may carry a live count) (0 re-run (); differences []); ok an isolated copy with the derived outputs deleted (calendar and its page, manifest, review page) and no audit folder rebuilds the calendar with `plan build` (rc 0, every non-model field and the weeks summary equal to the real calendar) (plan build rc 0; calendar rows 66/66; weeks equal True); ok an isolated copy whose O/ is completely empty runs the index builder without a crash or a leftover read: a manifest of 0 files and a review page are written, and the empty tree does not verify (ok false, exit 1) (verify index rc 1; ok False; manifest files 0; was empty True); ok with only the manifest and review page deleted, `verify index` in an isolated copy rebuilds a manifest with the same file list (path, SHA-256, bytes) and the same outputs digest as the files in the real O/ now (rebuilt 503 files, digest b74871a37512123b; real 503, b74871a37512123b); FAIL the outputs digest in the manifest built at the start of this run equals the digest of the files now (the run changed no example output) (502 files; digest b74871a37512123b; manifest a66e1a1379026d25); ok planted: the digest changes when one byte of one file changes and not when the list order changes ()",
   "parts": [
     {
-      "detail": "7 of 42 rows recorded in run verify-20261119T211638Z-17bb; rubric rows 46, loaded 46; stale []; leftover files ['D4', 'A3', 'E2']; outputs cleared at the start 0",
+      "detail": "0 of 42 rows recorded in run verify-20261120T033928Z-3ecf; rubric rows 46, loaded 46; stale []; leftover files ['D4', 'A3', 'E2']; outputs cleared at the start 0",
       "name": "this is a full run that began by deleting the verifier outputs; every rubric row and gate in RUBRIC.md has a record made in this run, none carried over",
       "ok": false
     },
@@ -60,24 +106,39 @@
       "ok": true
     },
     {
-      "detail": "differences [\"('runs', False): fresh 3537 index 3465\"]",
+      "detail": "differences [\"('judgements', False): fresh 323 index 303\", \"('runs', False): fresh 6374 index 6218\", \"('runs', True): fresh 622 index 621\"]",
       "name": "data/engine.sqlite holds the same counts as that fresh rebuild in every table (runs may trail the files only by lines created during this run)",
       "ok": false
     },
     {
-      "detail": "exit 1; differences [\"runs: jsonl {'live': 3537, 'rehearsal': 469} != sqlite {'live': 3465, 'rehearsal': 469}\"]",
+      "detail": "exit 1; differences [\"judgements: jsonl {'live': 323, 'rehearsal': 0} != sqlite {'live': 303, 'rehearsal': 0}\", \"runs: jsonl {'live': 6374, 'rehearsal': 622} != sqlite {'live': 6218, 'rehearsal': 621}\"]",
       "name": "`engine db verify` (run here) reports counts_equal true with no differences (runs.jsonl lines appended during this run excepted)",
       "ok": false
     },
     {
-      "detail": "4 re-run (C2, C4, HG4, HG5); differences []",
+      "detail": "0 re-run (); differences []",
       "name": "a second pass of the cheap checks (4 seconds or less each, up to 8), run with fresh command state (no cached result) and an empty audit folder, gives the same verdict and the same sub-checks, with the same results, as the first pass (detail text may carry a live count)",
+      "ok": false
+    },
+    {
+      "detail": "plan build rc 0; calendar rows 66/66; weeks equal True",
+      "name": "an isolated copy with the derived outputs deleted (calendar and its page, manifest, review page) and no audit folder rebuilds the calendar with `plan build` (rc 0, every non-model field and the weeks summary equal to the real calendar)",
       "ok": true
     },
     {
-      "detail": "493 files; digest ea0e21cd1a15615d; manifest ea0e21cd1a15615d",
-      "name": "the outputs digest in the manifest built at the start of this run equals the digest of the files now (the run changed no example output)",
+      "detail": "verify index rc 1; ok False; manifest files 0; was empty True",
+      "name": "an isolated copy whose O/ is completely empty runs the index builder without a crash or a leftover read: a manifest of 0 files and a review page are written, and the empty tree does not verify (ok false, exit 1)",
       "ok": true
+    },
+    {
+      "detail": "rebuilt 503 files, digest b74871a37512123b; real 503, b74871a37512123b",
+      "name": "with only the manifest and review page deleted, `verify index` in an isolated copy rebuilds a manifest with the same file list (path, SHA-256, bytes) and the same outputs digest as the files in the real O/ now",
+      "ok": true
+    },
+    {
+      "detail": "502 files; digest b74871a37512123b; manifest a66e1a1379026d25",
+      "name": "the outputs digest in the manifest built at the start of this run equals the digest of the files now (the run changed no example output)",
+      "ok": false
     },
     {
       "detail": "",
@@ -89,8 +150,8 @@
   "points": 0,
   "proof": "`A/checks/HG8.json`",
   "requirement": "Verify from an empty `O/` and `A/` rebuilds every score. Deleting `data/engine.sqlite` and running `engine db rebuild` yields identical counts.",
-  "run_id": "verify-20261119T211638Z-17bb",
-  "seconds": 7.4,
+  "run_id": "verify-20261120T033928Z-3ecf",
+  "seconds": 11.3,
   "status": "fail",
   "weight": 0,
   "would_pass_without_code_gate": false

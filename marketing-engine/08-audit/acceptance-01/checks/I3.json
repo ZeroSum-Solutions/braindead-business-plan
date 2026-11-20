@@ -1,15 +1,15 @@
 {
-  "actor": "engine verify (verify-20261119T204242Z-ad9d)",
+  "actor": "engine verify (verify-20261120T030230Z-dca9)",
   "artefacts": [],
-  "blocker": "CODE gate: BLOCK findings against this file are still open: ['P13-I3-score-and-coverage']",
+  "blocker": "CODE gate: 08-audit/checks/I3.py changed since its Sol review (record 49aef4dc95c8, now 0dfd6d1b153e)",
   "check_file": "08-audit/checks/I3.py",
-  "checked_at": "2026-11-19T20:50:20Z",
+  "checked_at": "2026-11-20T03:21:24Z",
   "code_gate": {
-    "check_sha256": "49aef4dc95c8d74121dc11e932a32973fabdfe8334a510974f1632292c6a764b",
+    "check_sha256": "0dfd6d1b153eceb0c9fea93f7f53308f5d341be3eb9ee94ba3f4488d0271675d",
     "core_ok": false,
-    "core_reason": "BLOCK findings against this file are still open: ['P13-CL-3', 'P13-CL-4', 'P13-CG-3', 'P13-daylib-qc']",
+    "core_reason": "the verifier core changed since its Sol review: ['03-pipelines/verify/astra.py', '03-pipelines/verify/capmeasure.py', '03-pipelines/verify/checklib.py', '03-pipelines/verify/cli.py', '03-pipelines/verify/codegate.py', '03-pipelines/verify/ctx.py']",
     "ok": false,
-    "reason": "BLOCK findings against this file are still open: ['P13-I3-score-and-coverage']"
+    "reason": "08-audit/checks/I3.py changed since its Sol review (record 49aef4dc95c8, now 0dfd6d1b153e)"
   },
   "command": "bin/engine verify I3",
   "commands": [
@@ -28,12 +28,13 @@
         "-q",
         "-p",
         "no:cacheprovider",
+        "-rA",
         "08-audit/gate-tests/b3"
       ],
-      "output_sha256": "d8889a6d1a2dc192b1568d61731e8a59f9da0c0cb08091e164475b5f9e8b028d",
-      "output_tail": "..................................................... [ 96%]\n..                                                                       [100%]\n55 passed, 19 subtests passed in 0.26s\n",
+      "output_sha256": "10c1997b1906c0879334f1ad1031910fb9eba63a8b4e252d79ecffc9451fc43d",
+      "output_tail": "echeck::test_missing_message_is_refused\nPASSED 08-audit/gate-tests/b3/test_b3_identity.py::LiveCarrierRecheck::test_no_verifier_is_refused_fail_closed\nPASSED 08-audit/gate-tests/b3/test_b3_identity.py::LiveCarrierRecheck::test_reader_error_is_refused\nPASSED 08-audit/gate-tests/b3/test_b3_identity.py::LiveCarrierRecheck::test_rehearsal_never_asks_slack\nPASSED 08-audit/gate-tests/b3/test_b3_identity.py::LiveCarrierRecheck::test_unchanged_message_passes\nPASSED 08-audit/gate-tests/b3/test_b3_identity.py::LiveCarrierRecheck::test_verifier_exception_is_refused\n55 passed, 19 subtests passed in 0.34s\n",
       "rc": 0,
-      "secs": 0.4,
+      "secs": 0.5,
       "timed_out": false,
       "truncated": false
     }
@@ -45,7 +46,7 @@
   "inputs_sha256": "71d898394cff0ddce071c53b8763363764cc62475ae37de7b31cc49beb734fa0",
   "judge": "HUMAN",
   "kind": "row",
-  "observed": "ok the four I3 records exist for the right people: video by Devin and one of Alex or Meagan, AEO by ['meagan'], email by the ZAB-55 send approver ['devin'] (missing or wrong people []); ok each record's statement, which the person approves, says 'would post as is' with a score of 4 or 5, and for the films 'with sound at phone size' (statements without it []); ok every file a person must judge exists and is not empty: both films, the AEO pages, the emails and their notes (each glob matches at least one file) (38 bound files; missing or empty []); ok forgery test on the record verifier: control: a genuine-shaped human reply from Devin is accepted; a bot reply (bot_id set) is refused; an unknown user is refused; a wrong digest is refused; an edited message is refused; Devin cannot sign a record only Meagan may make; a record with the wrong bytes (stale digest) is refused; an empty thread (message deleted) is refused (all eight behave as required); ok pytest 08-audit/gate-tests/b3 (a model cannot write a human record: bots, typed names, screenshots refused) (55 passed; exit 0)",
+  "observed": "ok the four I3 records exist for the right people: video by Devin and one of Alex or Meagan, AEO by ['meagan'], email by the ZAB-55 send approver ['devin'] (missing or wrong people []); ok each record's statement, which the person approves, says 'would post as is' with a score of 4 or 5, and for the films 'with sound at phone size' (statements without it []); ok every file a person must judge exists and is not empty: both films, the AEO pages, the emails and their notes (each glob matches at least one file) (38 bound files; missing or empty []); ok forgery test on the record verifier: control: a genuine-shaped human reply from Devin is accepted; a bot reply (bot_id set) is refused; an unknown user is refused; a wrong digest is refused; an edited message is refused; Devin cannot sign a record only Meagan may make; a record with the wrong bytes (stale digest) is refused; an empty thread (message deleted) is refused (all eight behave as required); ok pytest 08-audit/gate-tests/b3 (a model cannot write a human record: bots, typed names, screenshots refused) (55 passed; named tests passed 8/8; exit 0)",
   "parts": [
     {
       "detail": "missing or wrong people []",
@@ -68,7 +69,7 @@
       "ok": true
     },
     {
-      "detail": "55 passed; exit 0",
+      "detail": "55 passed; named tests passed 8/8; exit 0",
       "name": "pytest 08-audit/gate-tests/b3 (a model cannot write a human record: bots, typed names, screenshots refused)",
       "ok": true
     }
@@ -77,8 +78,8 @@
   "points": 0,
   "proof": "`A/decisions.jsonl`",
   "requirement": "Human \"would post as is\" score of 4 or 5 per example type, signed by the named person (videos: Devin and one of Alex or Meagan; AEO: Meagan; email: the ZAB-55 approver, Devin until it settles). Both complete films played with sound at phone size. The record is a human message in `A/decisions.jsonl`; the gate tests prove a model cannot write it.",
-  "run_id": "verify-20261119T204242Z-ad9d",
-  "seconds": 0.6,
+  "run_id": "verify-20261120T030230Z-dca9",
+  "seconds": 0.8,
   "status": "fail",
   "waiting_for": "Devin and Alex or Meagan; Meagan for AEO: I3-video-devin; I3-video-second; I3-aeo; I3-email (see 08-audit/acceptance-01/decisions.jsonl)",
   "waiting_on_person": true,

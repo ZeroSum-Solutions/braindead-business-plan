@@ -2,13 +2,13 @@
   "all_caught": true,
   "day": 1,
   "pack": "v3",
-  "ran_at": "2026-11-19T15:18:31Z",
+  "ran_at": "2026-11-19T22:46:18Z",
   "schema": "seeded-tests-v1",
   "tests": [
     {
       "caught": true,
       "clean_control": {
-        "heard": "One company. We do not have a name yet. We are building it",
+        "heard": "One company. We do. Not. Have a name yet. We are building it",
         "lost": [],
         "negation_check_pass": true,
         "negation_cue_max_db": -24.7,
@@ -54,7 +54,7 @@
       },
       "id": "negation",
       "method": "the final audio around the cue is run through a crude gate (runs of 60 ms or more more than 14 dB under the loud end of the speech go silent); the segment is re-transcribed without the script and checked against the real caption cues with the production quiet-word check",
-      "seconds": 11.5,
+      "seconds": 9.0,
       "segment_s": [
         3.37,
         7.42
@@ -163,8 +163,8 @@
       "id": "secret",
       "jev": {
         "frames": 8,
-        "highest_p": 0.98,
-        "note": "8 frames, highest p(secret) 0.98",
+        "highest_p": 0.99,
+        "note": "8 frames, highest p(secret) 0.99",
         "ok": true
       },
       "mask_covers_planted_window": true,
@@ -189,7 +189,7 @@
       ],
       "rescan_dense_frames": 41,
       "second_pass_hits": 0,
-      "seconds": 64.7,
+      "seconds": 46.6,
       "title": "a secret on screen for 3 s must be found, masked, and gone on the rescan",
       "unmasked_hits": 0
     },
@@ -211,7 +211,7 @@
       "rules_name_control": true,
       "rules_name_with_planted_caption": false,
       "rules_name_with_planted_frame": false,
-      "seconds": 51.1,
+      "seconds": 35.1,
       "split_cues_hit": true,
       "squashed_hit": true,
       "text_control_hit": false,

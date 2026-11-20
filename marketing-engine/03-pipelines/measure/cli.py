@@ -27,6 +27,12 @@ def register(parser) -> None:
     p.add_argument("--now", help="ISO time to use as now (default: the clock)")
     p.set_defaults(func=cmd_close)
 
+    p = sub.add_parser("run", help="the scheduled daily step: close every window that is now due, then report what still needs a platform export")
+    p.add_argument("--due", action="store_true", help="only windows that have closed by now (the default and only mode)")
+    p.add_argument("--rehearsal", action="store_true")
+    p.add_argument("--now", help="ISO time to use as now (default: the clock)")
+    p.set_defaults(func=cmd_run)
+
     p = sub.add_parser("status", help="per post and window: ok, missed, disputed or open")
     p.add_argument("--rehearsal", action="store_true")
     p.add_argument("--now")
@@ -85,7 +91,29 @@ def cmd_close(args) -> int:
     from _lib.data import default_store
     from measure import store as mstore
     r = mstore.close_windows(default_store(), rehearsal=args.rehearsal, now=_now(args))
-    print(json.dumps({"missed_rows_written": r["placeholders"], "examples": r["examples"][:3]}, indent=1))
+    print(json.dumps({"missed_rows_written": r["placeholders"], "examples": r["examples"][:3],
+                      "invalid_publication_times": r["invalid_posts"]}, indent=1))
+    return 0
+
+
+def cmd_run(args) -> int:
+    """Platforms give no numbers to a script (no API key before launch): a person drops an export and runs `measure import`.
+    This step does the part a schedule can do: write the missed-window row for every window that closed with no
+    in-window reading, and say which windows are open or missed so the Monday review knows what it can trust."""
+    from _lib import runlog
+    from _lib.data import default_store
+    from measure import store as mstore
+    store, now = default_store(), _now(args)
+    with runlog.run("measure", "run-due", store=store, rehearsal=args.rehearsal):
+        r = mstore.close_windows(store, rehearsal=args.rehearsal, now=now)
+        s = mstore.snapshots(store, rehearsal=args.rehearsal, now=now)
+    counts: dict[str, int] = {}
+    for wins in s.values():
+        for w in wins.values():
+            counts[w["state"]] = counts.get(w["state"], 0) + 1
+    print(json.dumps({"missed_rows_written": r["placeholders"], "windows_by_state": counts, "posts": len(s),
+                      "needs_export": counts.get("missed", 0) + counts.get("open", 0),
+                      "invalid_publication_times": r["invalid_posts"]}, indent=1, sort_keys=True))
     return 0
 
 

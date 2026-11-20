@@ -121,6 +121,27 @@ def cmd_verify(a) -> int:
     return 0 if r["ok"] else 1
 
 
+# Every file the review, the dashboard and the spot check read. The review reads one store (rehearsal or live); the dashboard
+# reads the rehearsal tables for its rehearsal view and the live tables for the business, content and production sections.
+REVIEW_TABLES = ("metrics", "posts", "specs", "scripts", "judgements", "experiments", "reviews")
+DASH_LIVE_TABLES = ("posts", "metrics", "scripts", "renders", "assets", "judgements", "aeo_checks")
+
+
+def input_files(store, rehearsal: bool) -> list[Path]:
+    """The input files that exist, store tables then the business export, in a fixed order."""
+    from measure import business
+    seen, out = set(), []
+    cands = [store.table_path(t, rehearsal=rehearsal) for t in REVIEW_TABLES]
+    cands += [store.table_path(t, rehearsal=True) for t in ("metrics", "posts", "specs", "scripts")]      # the dashboard's rehearsal view
+    cands += [store.table_path(t, rehearsal=False) for t in DASH_LIVE_TABLES]
+    cands.append(business.export_path(store.root))
+    for c in cands:
+        if c not in seen and c.is_file():
+            seen.add(c)
+            out.append(c)
+    return out
+
+
 def cmd_build(a) -> int:
     from _lib import manifest as mf, runlog
     from _lib.data import default_store
@@ -139,12 +160,20 @@ def cmd_build(a) -> int:
         (out / "checks").mkdir(exist_ok=True)
         atomic_write_json(out / "checks" / "H1.json", h1)
         atomic_write_json(out / "checks" / "H2.json", h2)
-        rights = mf.rights_line(inputs=["data/_rehearsal/metrics.jsonl", "data/_rehearsal/posts.jsonl", "data/_rehearsal/specs.jsonl", "data/_rehearsal/scripts.jsonl"],
-                                source="the engine's own rehearsal rows", licence="owned by ZeroSum Solutions", scope="internal review only",
+        inputs = input_files(store, a.rehearsal)
+        rel = [str(x.resolve().relative_to(store.root.resolve())) for x in inputs]
+        rights = mf.rights_line(inputs=rel,
+                                source="the engine's own rehearsal rows (review and rehearsal view) and its live counts (dashboard)" if a.rehearsal
+                                else "the engine's own live rows, the zs-business read-only export and AEO observations (no third-party material)",
+                                licence="owned by ZeroSum Solutions", scope="internal review only",
                                 ai_disclosure="none: every figure is computed by code; no model wrote a number", internal_rehearsal=a.rehearsal)
         mf.write_rights_json(out / "rights.json", rights)
         mb = mf.ManifestBuilder("learn", out, run_id=h.run_id, rights=rights, internal_rehearsal=a.rehearsal)
-        for n in ("dashboard.html", "dashboard.json", "monday.md", "review.facts.json", "spotcheck.json", "rights.json", "checks/H1.json", "checks/H2.json"):
+        for x in inputs:          # a change to any source row or the export changes a hash here, so the manifest stops verifying
+            mb.add_input(x, "business-export" if x.name == "business_export.json" else "source-rows")
+        names = ["dashboard.html", "dashboard.json", "monday.md", "review.facts.json", "spotcheck.json", "rights.json", "checks/H1.json", "checks/H2.json"]
+        names += sorted(x.name for x in out.glob("monday.*.md")) + sorted(x.name for x in out.glob("review.facts.*.json"))      # versioned reviews
+        for n in names:
             if (out / n).exists():
                 mb.add_output(out / n, "learning-file")
         mb.prompt_versions = {"analyst": VERSION}

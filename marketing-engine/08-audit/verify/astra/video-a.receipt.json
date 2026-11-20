@@ -1,10 +1,11 @@
 {
- "evidence_digest": "900e811cecb81b20a490f3aa0ba8a8235537f020454fed150d12cf7154877054",
+ "evidence_digest": "a491f70af635ec970eac4225eb90a42b394e97939fa8038992730d1390343f22",
  "exit": 0,
- "finished_at": "2026-11-19T19:57:20Z",
+ "finished_at": "2026-11-20T02:56:10Z",
  "model": "gpt-6.2-astra",
- "o_digest": "ea0e21cd1a15615d0d327a53f41328d19e04ed973814c86d7def138ae7212861",
+ "o_digest": "a66e1a1379026d25a751029542b016e2561d9b340d3f1941566863bdb6166296",
  "rubric_sha256": "6e9f46e354df1ae42e3dabe72d504a24f30df377f3147e1a5825df44a72d0459",
+ "runs_lines": 5978,
  "section": "video-a",
- "started_at": "2026-11-19T19:56:02Z"
+ "started_at": "2026-11-20T02:51:15Z"
 }

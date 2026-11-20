@@ -90,6 +90,13 @@ def sandbox_wrap(argv: list[str], scratch: Path, cwd: str | None) -> list[str]:
     deny = [core.root()]
     if cwd and _inside(Path(cwd), core.root()):
         return argv                    # a judge folder inside the denied tree cannot work; only happens in tests
+    # Review P10-W2: other repos and the output folders on this machine are closed too (the model CLIs read none of
+    # them). A folder that holds this judge's own cwd or scratch stays open, so a temp judge folder still works.
+    own = [Path(x) for x in (cwd, str(scratch)) if x]
+    home = Path(os.path.expanduser("~"))
+    for extra in (home / "projects", home / "Inbox", home / "Backups"):
+        if extra.is_dir() and not any(_inside(o, extra) for o in own):
+            deny.append(extra)
     prof = scratch / "judge.sb"
     atomic_write_text(prof, sandbox_profile(deny))
     return [SANDBOX_EXEC, "-f", str(prof), *argv]

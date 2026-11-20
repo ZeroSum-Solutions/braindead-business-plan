@@ -30,7 +30,7 @@ BEHAVIOURS: dict[str, dict] = {
         ("B06", "A reply box and a Save draft action wait below the request", ["Save draft", "Saved as a draft first. You approve it before it is queued to send."])]},
     "draft": {"state": "draft-saved", "behaviours": [
         ("B07", "The saved reply shows as a draft, with who drafted it", ["Draft", "Hi Linnea, we have three sapphire halos set aside for your visit this week.", "Drafted by mara@haldenrowe.example"]),
-        ("B08", "Approving is a separate action and the screen says it queues delivery", ["Approving queues it for delivery by email.", "Discard", "Approve and queue"]),
+        ("B08", "Two choices wait on the saved draft, Discard and Approve and queue; approving is a separate action and the screen says it queues delivery", ["Approving queues it for delivery by email.", "Discard", "Approve and queue"]),
         ("B09", "Saving shows a notice (transient; held by the product's own spec)", [], (E2E, "Draft saved. Approve it to queue it for delivery."))]},
     "approve": {"state": "approved-queued", "behaviours": [
         ("B10", "After the owner approves, the reply is marked Approved and queued", ["Approved and queued", "Approved by mara@haldenrowe.example"]),
@@ -40,7 +40,7 @@ BEHAVIOURS: dict[str, dict] = {
         ("B13", "Helpers are listed with what each one does", ["Inquiry follow-up", "Looks for website booking requests nobody has answered and drafts a follow-up email."]),
         ("B14", "The page says nothing the helpers write reaches a customer until an owner approves it", ["Nothing they write reaches a customer until an owner approves it."])]},
     "phone": {"state": "phone-inbox", "behaviours": [
-        ("B15", "The same inbox renders at phone width (390x844)", ["Inbox", "Linnea Castellanos", "Needs reply"])]},
+        ("B15", "The same inbox renders at phone width (390x844)", ["Inbox", "Website requests and your replies, one thread per customer.", "Linnea Castellanos", "Teo Lindqvist", "Noor Haddad", "Needs reply"])]},
 }
 
 SIMPLIFIED = {
@@ -170,7 +170,7 @@ def write_md(path: Path, ev: dict, scenes_doc: dict, jev: dict | None, *, rel_ou
               f"- Captured files match the receipt hashes: {'yes' if st['files_match_receipt'] else 'NO'}", "",
               "| id | behaviour | evidence | result |", "|---|---|---|---|"]
         for bh in st["behaviours"]:
-            L.append(f"| {bh['id']} | {bh['statement']} | {bh['via']}: " + "; ".join(f"`{x}`" for x in bh["strings"][:3]) + f" | {'ok' if bh['ok'] else 'MISSING: ' + ', '.join(bh['missing'])} |")
+            L.append(f"| {bh['id']} | {bh['statement']} | {bh['via']}: " + "; ".join(f"`{x}`" for x in bh["strings"]) + f" | {'ok' if bh['ok'] else 'MISSING: ' + ', '.join(bh['missing'])} |")
         L += ["", f"Simplified: {st['simplified']}", ""]
     if jev and jev.get("versions"):
         L += ["## Jev check: capture against rendered frame", "",

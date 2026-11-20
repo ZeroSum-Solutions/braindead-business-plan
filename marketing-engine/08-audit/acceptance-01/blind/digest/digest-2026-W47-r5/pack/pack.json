@@ -1,0 +1,43 @@
+{
+  "brief_sha256": "367fdffe70054efcb4c7fb2b2202f9ed5a6e793d349eb21cd0cc27be005b5e83",
+  "created_at": "2026-11-20T02:02:39.179Z",
+  "example_id": "digest-2026-W47",
+  "expected_judges": [
+    {
+      "family": "google",
+      "judge": "carbon"
+    },
+    {
+      "family": "xai",
+      "judge": "grok"
+    },
+    {
+      "family": "anthropic",
+      "judge": "opus"
+    },
+    {
+      "family": "openai",
+      "judge": "sol"
+    }
+  ],
+  "item_count": 5,
+  "judge_pack_sha256": {
+    "carbon": "7ec6cf6de0bc4385592e3e3387d55c66c4aa409c1002d1d45b9ceb4a7b0898da",
+    "grok": "5d70b1a78e88b00e2483c49c3e12216b088335ce69043a4332758e0c4495c102",
+    "opus": "373efee2e431b844d872fd8a4792ba12603996c77d38c76d76f6c98c339848fd",
+    "sol": "6dcd10848cfb90c28140d285084626f5aaf1c04550192fcc2b0dfaeb74afd24e"
+  },
+  "key_commitment": "982532580f163d4c93e47da674bf4eee3856e403a9533624ab041258b5d3da09",
+  "kind": "run",
+  "lint": {
+    "findings": 0,
+    "ok": true,
+    "terms_checked": 52
+  },
+  "modality": "text",
+  "pack_id": "run-digest-e55e130c",
+  "redactions": 29,
+  "revision": 5,
+  "subject_id": "digest-2026-W47-r5",
+  "type": "digest"
+}

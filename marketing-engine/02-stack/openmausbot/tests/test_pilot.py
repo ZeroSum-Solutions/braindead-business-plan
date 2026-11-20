@@ -134,7 +134,7 @@ class ScrubTests(unittest.TestCase):
             fake.chmod(0o755)
             audit = Path(d) / "audit.jsonl"
             env = {"PATH": os.environ["PATH"], "HOME": d, "ZS_PILOT_REAL_CLAUDE": str(fake), "ZS_PILOT_TOKEN_CAP": "250",
-                   "ZS_PILOT_AUDIT": str(audit), "ANTHROPIC_API_KEY": "must-not-reach-child"}
+                   "ZS_PILOT_AUDIT": str(audit), "ANTHROPIC_API_KEY": "must-not-reach-child", "ZS_PILOT_PROXY_KEY": "test-proxy-gate"}
             cp = subprocess.run([sys.executable, str(HERE / "claude_capped.py"), "-p", "--output-format", "stream-json"], env=env, capture_output=True, text=True,
                                 timeout=30, stdin=subprocess.DEVNULL)
             self.assertEqual(cp.returncode, 2)

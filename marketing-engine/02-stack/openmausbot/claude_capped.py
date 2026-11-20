@@ -11,8 +11,9 @@ instance points at this wrapper (`instances.claude.config.cli`). The wrapper:
      settings.json of the Claude config dir and every `--settings` value in the arguments (a file path or an
      inline JSON string; OpenMausBot writes the account's apiKeyHelper and auth keys into that file). An
      unreadable settings source is refused too (fail closed). Then it scrubs billing variables from the child
-     environment (ANTHROPIC_API_KEY, ANTHROPIC_AUTH_TOKEN, ANTHROPIC_BASE_URL, OPENAI_API_KEY), sets
-     CLAUDE_CODE_MAX_OUTPUT_TOKENS, and runs the real `claude` as a child;
+     environment (ANTHROPIC_API_KEY, ANTHROPIC_AUTH_TOKEN, OPENAI_API_KEY, OPENAI_BASE_URL and, before the
+     proxy route below sets them again, ANTHROPIC_BASE_URL and ANTHROPIC_CUSTOM_HEADERS), sets
+     CLAUDE_CODE_MAX_OUTPUT_TOKENS, routes the child through the loopback Claude proxy and runs the real `claude`;
   3. output formats. `stream-json` is metered live: the wrapper adds up tokens per assistant message (usage
      figures or, when they are placeholders, content length), and when the total reaches the cap it ends the
      child and writes one synthetic `result` event that says why (overshoot is at most one message, bounded by
@@ -22,9 +23,20 @@ instance points at this wrapper (`instances.claude.config.cli`). The wrapper:
   4. appends audit rows to ZS_PILOT_AUDIT with the variable NAMES it saw (never values): start and end rows,
      or one `refused` row with the reasons.
 
+Proxy route (HG4, K1 receipt d): the rubric allows zero connections to api.anthropic.com from the pilot, whatever the
+login. Every print-turn child therefore starts with ANTHROPIC_BASE_URL set to the loopback Claude proxy
+(http://127.0.0.1:11455, zs-anthropic-proxy, which answers on the Max subscription login) and the proxy's gate token in
+ANTHROPIC_CUSTOM_HEADERS. That token is the proxy's own gate, not a billing key. It comes from ZS_PILOT_PROXY_KEY or,
+when that is unset, from ZS Vault entry `zs_proxy_key` at the moment of the turn, and it never goes to the audit log,
+the instance environment or a file. A base URL that is not loopback, or a token that cannot be read, REFUSES the turn
+(exit 3): the child never falls back to a direct connection. Settings that carry their own ANTHROPIC_BASE_URL or
+ANTHROPIC_CUSTOM_HEADERS are refused too, because settings override the process environment. No ANTHROPIC_API_KEY
+or ANTHROPIC_AUTH_TOKEN exists in the child. The proxy itself spawns the subscription CLI; that hop is the proxy's.
+
 Settings (environment of the OpenMausBot engine instance): ZS_PILOT_TOKEN_CAP (tokens per child, default
 60000), ZS_PILOT_MAX_OUTPUT_TOKENS (per reply, default 8000), ZS_PILOT_AUDIT (jsonl path),
-ZS_PILOT_REAL_CLAUDE (path of the real claude), ZS_PILOT_ONESHOT_SECONDS.
+ZS_PILOT_REAL_CLAUDE (path of the real claude), ZS_PILOT_ONESHOT_SECONDS, ZS_PILOT_PROXY_URL (loopback only,
+default http://127.0.0.1:11455), ZS_PILOT_PROXY_KEY (the proxy gate token; default: ZS Vault `zs_proxy_key`).
 """
 from __future__ import annotations
 
@@ -37,7 +49,14 @@ import sys
 import time
 from pathlib import Path
 
-BILLING_VARS = ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_BASE_URL", "OPENAI_API_KEY", "OPENAI_BASE_URL")
+# Billing variables never reach a child. ROUTE_VARS are removed from the parent environment too, then set again by the
+# wrapper alone, and only to the loopback proxy (`proxy_route`).
+BILLING_VARS = ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "OPENAI_API_KEY", "OPENAI_BASE_URL")
+ROUTE_VARS = ("ANTHROPIC_BASE_URL", "ANTHROPIC_CUSTOM_HEADERS")
+SCRUB_VARS = BILLING_VARS + ROUTE_VARS
+PROXY_URL = "http://127.0.0.1:11455"
+PROXY_KEY_VAULT_ID = "zs_proxy_key"
+LOOPBACK_HOSTS = ("127.0.0.1", "localhost", "::1")
 CRED_PREFIXES = ("CLAUDE_CODE_OAUTH", "CLAUDE_CODE_API_KEY", "CLAUDE_CODE_USE_", "ANTHROPIC_API", "ANTHROPIC_AUTH",
                  "ANTHROPIC_CUSTOM_HEADERS", "OPENAI_")
 CRED_SETTINGS_KEYS = ("apiKeyHelper", "awsAuthRefresh", "awsCredentialExport", "gcpAuthRefresh")
@@ -171,10 +190,41 @@ def is_print_turn(argv: list[str]) -> bool:
 def scrub(env: dict) -> tuple[dict, list[str]]:
     """The child's environment without billing variables, and the names that were present."""
     out = dict(env)
-    seen = [k for k in BILLING_VARS if k in out]
-    for k in BILLING_VARS:
+    seen = [k for k in SCRUB_VARS if k in out]
+    for k in SCRUB_VARS:
         out.pop(k, None)
     return out, seen
+
+
+def proxy_route(parent: dict) -> tuple[dict, list[str]]:
+    """The variables that send a child through the loopback proxy, and the reasons it cannot be done. Fail closed:
+    any reason means the turn is refused, never a direct connection. The proxy gate token is read here and goes
+    nowhere but the child's environment (not the audit log, not a file)."""
+    from urllib.parse import urlsplit
+    url = (parent.get("ZS_PILOT_PROXY_URL") or PROXY_URL).strip()
+    try:
+        parts = urlsplit(url)
+        host = parts.hostname or ""
+        bad = parts.scheme != "http" or host not in LOOPBACK_HOSTS or bool(parts.username or parts.password)
+    except ValueError:
+        bad = True
+    if bad:
+        return {}, ["proxy route: base URL is not a plain http loopback address"]
+    key = (parent.get("ZS_PILOT_PROXY_KEY") or "").strip()
+    if not key:
+        keep = ("HOME", "PATH", "USER", "LOGNAME", "TMPDIR", "SHELL")
+        try:
+            cp = subprocess.run(["zsvault", "get", PROXY_KEY_VAULT_ID], capture_output=True, text=True, timeout=30,
+                                stdin=subprocess.DEVNULL, env={k: v for k, v in parent.items() if k in keep})
+            key = cp.stdout.strip() if cp.returncode == 0 else ""
+        except (OSError, subprocess.SubprocessError):
+            key = ""
+    if not key or "\n" in key or "\r" in key:
+        return {}, ["proxy route: the proxy gate token could not be read (ZS Vault entry zs_proxy_key)"]
+    return {"ANTHROPIC_BASE_URL": url.rstrip("/"), "ANTHROPIC_CUSTOM_HEADERS": f"x-api-key: {key}",
+            "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1", "DISABLE_TELEMETRY": "1",
+            "DISABLE_ERROR_REPORTING": "1", "DISABLE_AUTOUPDATER": "1",
+            "ENABLE_CLAUDEAI_MCP_SERVERS": "false"}, []
 
 
 def credential_names(data: object) -> list[str]:
@@ -184,7 +234,7 @@ def credential_names(data: object) -> list[str]:
         return ["settings_not_an_object"]
     section = data.get("env")
     names = [str(k) for k in (section if isinstance(section, dict) else {})
-             if k in BILLING_VARS or str(k).startswith(CRED_PREFIXES)]
+             if k in SCRUB_VARS or str(k).startswith(CRED_PREFIXES)]
     for key in CRED_SETTINGS_KEYS:
         if isinstance(data.get(key), str) and data[key].strip():
             names.append(key)
@@ -354,6 +404,11 @@ def main(argv: list[str]) -> int:
         os.execve(real, [real, *argv], env)   # version and auth probes: same scrubbed environment, no meter
     audit_path = os.environ.get("ZS_PILOT_AUDIT")
     plan = decide(argv, env)
+    route: dict = {}
+    if plan["action"] == "run":
+        route, route_reasons = proxy_route(env)
+        if route_reasons:
+            plan = {**plan, "action": "refuse", "reasons": [*plan["reasons"], *route_reasons]}
     if plan["action"] == "refuse":
         audit(audit_path, {"event": "refused", "at": now(), "wrapper_pid": os.getpid(), "reasons": plan["reasons"],
                            "wrapper": str(Path(__file__).resolve()), "settings_auth_names": plan["settings_auth_names"], "output_format": plan["format"],
@@ -362,6 +417,7 @@ def main(argv: list[str]) -> int:
         sys.stdout.flush()
         return 3
     argv = plan["argv"]
+    env.update(route)
     cap = int_env("ZS_PILOT_TOKEN_CAP", DEFAULT_CAP)
     env["CLAUDE_CODE_MAX_OUTPUT_TOKENS"] = str(int_env("ZS_PILOT_MAX_OUTPUT_TOKENS", DEFAULT_REPLY_CAP))
     start_row = {"event": "start", "at": now(), "wrapper": str(Path(__file__).resolve()), "wrapper_pid": os.getpid(), "cap": cap,
@@ -370,6 +426,8 @@ def main(argv: list[str]) -> int:
                  "claude_var_names": sorted(k for k in env if k.startswith(("CLAUDE", "ANTHROPIC"))),
                  "billing_vars_in_parent_env": seen,
                  "billing_vars_in_child_env": sorted(k for k in env if k in BILLING_VARS),
+                 "route_vars_in_child_env": sorted(k for k in env if k in ROUTE_VARS),
+                 "route_base_url": env.get("ANTHROPIC_BASE_URL"),
                  "settings_auth_names": plan["settings_auth_names"], "output_format": plan["format"]}
     if plan["mode"] == "oneshot":
         return run_oneshot(real, argv, env, plan["format"], cap, int_env("ZS_PILOT_ONESHOT_SECONDS", 120),

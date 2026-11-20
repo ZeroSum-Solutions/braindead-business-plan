@@ -94,6 +94,7 @@ def run(ctx):
         parts.append((f"{v} cues do not overlap", all(cs[i][1] <= cs[i + 1][0] + 0.001 for i in range(len(cs) - 1)), ""))
         parts.append(daylib.qc_part(ctx, v, "D3"))
         parts.extend(daylib.caption_parts(ctx, v))
+        parts.extend(daylib.caption_file_parts(ctx, v))
     q = daylib.qc_for(ctx, "v1")
     ons = [c for c in q.get("checks", []) if c.get("id") == "captions.onset"]
     parts.append(("the onset and offset checks ran with an independent method (qc method block)", bool(ons) and "independent" in str((q.get("method") or {}).get("offset", "")), str((q.get("method") or {}).get("offset", ""))[:100]))

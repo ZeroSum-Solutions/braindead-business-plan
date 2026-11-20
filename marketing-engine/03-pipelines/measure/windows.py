@@ -13,6 +13,15 @@ def parse_ts(s: str) -> datetime:
     return d.astimezone(timezone.utc)
 
 
+def valid_ts(s) -> bool:
+    """True for a timezone-aware ISO time. A post whose publication time is not one has no windows: callers skip and report it."""
+    try:
+        parse_ts(s)
+        return True
+    except (ValueError, TypeError, AttributeError):
+        return False
+
+
 def iso(d: datetime) -> str:
     return d.astimezone(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
 

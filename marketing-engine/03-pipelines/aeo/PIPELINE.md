@@ -37,6 +37,7 @@ each carry their own evidence, and checks them. It publishes nothing. A person t
 
 - A fact on a page is a claim with a quote from a dated snapshot. A claim without one is cut, not softened.
 - A missing engine is `missing`. A ratio is over observed answers only. Never write 0 for "not run".
+- The signed decision for the claims (`G1-claims-aeo`, `I3-aeo` in `03-pipelines/verify/decisions.py`) binds each `claims.md` with its last (tick) column blank: the claim text, evidence ids and agent verdict are bound, so Meagan's ticks written after her `approve <digest>` reply do not void it, and a changed claim does. G1 accepts only ticks that name Meagan.
 - The engine has no publish path. Lint warns, and `--require-tick` fails, until a person has ticked.
 
 ## Done check

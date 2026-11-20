@@ -1,15 +1,15 @@
 {
-  "actor": "engine verify (verify-20261119T204242Z-ad9d)",
+  "actor": "engine verify (verify-20261120T032848Z-56d1)",
   "artefacts": [],
-  "blocker": "CODE gate: BLOCK findings against this file are still open: ['P13-CL-3', 'P13-CL-4', 'P13-CG-3', 'P13-daylib-qc']",
+  "blocker": "CODE gate: 08-audit/checks/D5.py changed since its Sol review (record 7ac21ff1b03a, now 00b229fec4ef)",
   "check_file": "08-audit/checks/D5.py",
-  "checked_at": "2026-11-19T20:43:52Z",
+  "checked_at": "2026-11-20T03:28:49Z",
   "code_gate": {
-    "check_sha256": "7ac21ff1b03a392f850c6fab86493c583a13b26dade563399f68b291932dea74",
+    "check_sha256": "00b229fec4ef50d72922f5d3d520e78905371d008322d41b8c6de75e2f81bde4",
     "core_ok": false,
-    "core_reason": "BLOCK findings against this file are still open: ['P13-CL-3', 'P13-CL-4', 'P13-CG-3', 'P13-daylib-qc']",
-    "ok": true,
-    "reason": "all listed findings closed"
+    "core_reason": "the verifier core changed since its Sol review: ['03-pipelines/verify/astra.py', '03-pipelines/verify/capmeasure.py', '03-pipelines/verify/checklib.py', '03-pipelines/verify/cli.py', '03-pipelines/verify/codegate.py', '03-pipelines/verify/ctx.py']",
+    "ok": false,
+    "reason": "08-audit/checks/D5.py changed since its Sol review (record 7ac21ff1b03a, now 00b229fec4ef)"
   },
   "command": "bin/engine verify D5",
   "commands": [
@@ -27,8 +27,8 @@
         "null",
         "-"
       ],
-      "output_sha256": "2444921634d3fa1bbfe38d8eaf37b3cbf04ef987a065e6099a473fdc924a5589",
-      "output_tail": "899979  TARGET:-23 LUFS    M:-153.1 S: -17.2     I: -14.0 LUFS       LRA:   1.2 LU  FTPK:  -inf dBFS  TPK:  -1.4 dBFS\n[Parsed_ebur128_0 @ 0x9f3040a80] Summary:\n\n  Integrated loudness:\n    I:         -14.0 LUFS\n    Threshold: -24.2 LUFS\n\n  Loudness range:\n    LRA:         1.2 LU\n    Threshold: -34.2 LUFS\n    LRA low:   -14.8 LUFS\n    LRA high:  -13.5 LUFS\n\n  True peak:\n    Peak:       -1.4 dBFS\n[out#0/null @ 0x9f3040300] video:0KiB audio:2053KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:21.90 bitrate=N/A speed= 458x elapsed=0:00:00.04    \n",
+      "output_sha256": "2b59bd7a97ab3e11db8419547064632e54f2496442868e58e580b9f24f954075",
+      "output_tail": "899979  TARGET:-23 LUFS    M:-154.3 S: -17.0     I: -14.0 LUFS       LRA:   1.2 LU  FTPK:  -inf dBFS  TPK:  -1.4 dBFS\n[Parsed_ebur128_0 @ 0x74b040a80] Summary:\n\n  Integrated loudness:\n    I:         -14.0 LUFS\n    Threshold: -24.2 LUFS\n\n  Loudness range:\n    LRA:         1.2 LU\n    Threshold: -34.2 LUFS\n    LRA low:   -14.8 LUFS\n    LRA high:  -13.5 LUFS\n\n  True peak:\n    Peak:       -1.4 dBFS\n[out#0/null @ 0x74b040300] video:0KiB audio:2053KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:21.90 bitrate=N/A speed= 341x elapsed=0:00:00.06    \n",
       "rc": 0,
       "secs": 0.1,
       "timed_out": false,
@@ -48,8 +48,8 @@
         "null",
         "-"
       ],
-      "output_sha256": "2a1ed64dd66eb0bd2bf2fe08bb99935d2dad0bd0e39202e4a33406cb48e65c50",
-      "output_tail": "899979  TARGET:-23 LUFS    M:-153.1 S: -17.2     I: -14.0 LUFS       LRA:   1.2 LU  FTPK:  -inf dBFS  TPK:  -1.4 dBFS\n[Parsed_ebur128_0 @ 0x777020a80] Summary:\n\n  Integrated loudness:\n    I:         -14.0 LUFS\n    Threshold: -24.2 LUFS\n\n  Loudness range:\n    LRA:         1.2 LU\n    Threshold: -34.2 LUFS\n    LRA low:   -14.8 LUFS\n    LRA high:  -13.5 LUFS\n\n  True peak:\n    Peak:       -1.4 dBFS\n[out#0/null @ 0x777020300] video:0KiB audio:2053KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:21.90 bitrate=N/A speed= 451x elapsed=0:00:00.04    \n",
+      "output_sha256": "d7050becc61c520c22310563c3fad3ddc95f98148b450e6e58f92eb791be51f7",
+      "output_tail": "899979  TARGET:-23 LUFS    M:-154.3 S: -17.0     I: -14.0 LUFS       LRA:   1.2 LU  FTPK:  -inf dBFS  TPK:  -1.4 dBFS\n[Parsed_ebur128_0 @ 0xc27024a80] Summary:\n\n  Integrated loudness:\n    I:         -14.0 LUFS\n    Threshold: -24.2 LUFS\n\n  Loudness range:\n    LRA:         1.2 LU\n    Threshold: -34.2 LUFS\n    LRA low:   -14.8 LUFS\n    LRA high:  -13.5 LUFS\n\n  True peak:\n    Peak:       -1.4 dBFS\n[out#0/null @ 0xc27024300] video:0KiB audio:2053KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:21.90 bitrate=N/A speed= 321x elapsed=0:00:00.06    \n",
       "rc": 0,
       "secs": 0.1,
       "timed_out": false,
@@ -69,8 +69,8 @@
         "null",
         "-"
       ],
-      "output_sha256": "237bd1e4445150e38d59adb8a5d0b04575289fac316ff70f8fe135df898e2cce",
-      "output_tail": "799979  TARGET:-23 LUFS    M:-145.3 S: -17.1     I: -14.0 LUFS       LRA:   1.4 LU  FTPK:  -inf dBFS  TPK:  -1.4 dBFS\n[Parsed_ebur128_0 @ 0x797044a80] Summary:\n\n  Integrated loudness:\n    I:         -14.0 LUFS\n    Threshold: -24.2 LUFS\n\n  Loudness range:\n    LRA:         1.4 LU\n    Threshold: -34.2 LUFS\n    LRA low:   -14.8 LUFS\n    LRA high:  -13.5 LUFS\n\n  True peak:\n    Peak:       -1.4 dBFS\n[out#0/null @ 0x797044300] video:0KiB audio:2044KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:21.80 bitrate=N/A speed= 465x elapsed=0:00:00.04    \n",
+      "output_sha256": "e09e5ec70423b91ddec2268b3ab48ea8ad05be885a17e67f1770590a8444bd28",
+      "output_tail": "799979  TARGET:-23 LUFS    M:   nan S: -16.9     I: -14.0 LUFS       LRA:   1.4 LU  FTPK:  -inf dBFS  TPK:  -1.4 dBFS\n[Parsed_ebur128_0 @ 0x8c3040a80] Summary:\n\n  Integrated loudness:\n    I:         -14.0 LUFS\n    Threshold: -24.2 LUFS\n\n  Loudness range:\n    LRA:         1.4 LU\n    Threshold: -34.2 LUFS\n    LRA low:   -14.9 LUFS\n    LRA high:  -13.5 LUFS\n\n  True peak:\n    Peak:       -1.4 dBFS\n[out#0/null @ 0x8c3040300] video:0KiB audio:2044KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:21.80 bitrate=N/A speed= 347x elapsed=0:00:00.06    \n",
       "rc": 0,
       "secs": 0.1,
       "timed_out": false,
@@ -90,8 +90,8 @@
         "null",
         "-"
       ],
-      "output_sha256": "37fc5c39e3b1196757b2652a9baa1b104942e939ed77fb8ab9ea79894f33ea43",
-      "output_tail": "799979  TARGET:-23 LUFS    M:-145.3 S: -17.1     I: -14.0 LUFS       LRA:   1.4 LU  FTPK:  -inf dBFS  TPK:  -1.4 dBFS\n[Parsed_ebur128_0 @ 0xacf040a80] Summary:\n\n  Integrated loudness:\n    I:         -14.0 LUFS\n    Threshold: -24.2 LUFS\n\n  Loudness range:\n    LRA:         1.4 LU\n    Threshold: -34.2 LUFS\n    LRA low:   -14.8 LUFS\n    LRA high:  -13.5 LUFS\n\n  True peak:\n    Peak:       -1.4 dBFS\n[out#0/null @ 0xacf040300] video:0KiB audio:2044KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:21.80 bitrate=N/A speed= 464x elapsed=0:00:00.04    \n",
+      "output_sha256": "365b69c42c00584edf655c61c34deae12942f25ef62d6181695900e829377109",
+      "output_tail": "799979  TARGET:-23 LUFS    M:   nan S: -16.9     I: -14.0 LUFS       LRA:   1.4 LU  FTPK:  -inf dBFS  TPK:  -1.4 dBFS\n[Parsed_ebur128_0 @ 0xa77044a80] Summary:\n\n  Integrated loudness:\n    I:         -14.0 LUFS\n    Threshold: -24.2 LUFS\n\n  Loudness range:\n    LRA:         1.4 LU\n    Threshold: -34.2 LUFS\n    LRA low:   -14.9 LUFS\n    LRA high:  -13.5 LUFS\n\n  True peak:\n    Peak:       -1.4 dBFS\n[out#0/null @ 0xa77044300] video:0KiB audio:2044KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:21.80 bitrate=N/A speed= 295x elapsed=0:00:00.07    \n",
       "rc": 0,
       "secs": 0.1,
       "timed_out": false,
@@ -111,8 +111,8 @@
         "null",
         "-"
       ],
-      "output_sha256": "0cae878159682791c5cedd5fc2c2a1d90fef9528b980b003c7282a72ee98538a",
-      "output_tail": "499979  TARGET:-23 LUFS    M:-153.2 S: -17.1     I: -14.0 LUFS       LRA:   1.7 LU  FTPK:  -inf dBFS  TPK:  -1.5 dBFS\n[Parsed_ebur128_0 @ 0xa33044a80] Summary:\n\n  Integrated loudness:\n    I:         -14.0 LUFS\n    Threshold: -24.2 LUFS\n\n  Loudness range:\n    LRA:         1.7 LU\n    Threshold: -34.2 LUFS\n    LRA low:   -15.1 LUFS\n    LRA high:  -13.4 LUFS\n\n  True peak:\n    Peak:       -1.5 dBFS\n[out#0/null @ 0xa33044300] video:0KiB audio:2116KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:22.56 bitrate=N/A speed= 466x elapsed=0:00:00.04    \n",
+      "output_sha256": "4dd8c56254f5968615560caddd863f7bf4fa082bb44bdb9369dbf4faa14b7f09",
+      "output_tail": "499979  TARGET:-23 LUFS    M:   nan S: -16.8     I: -14.0 LUFS       LRA:   1.7 LU  FTPK:  -inf dBFS  TPK:  -1.5 dBFS\n[Parsed_ebur128_0 @ 0xc63024a80] Summary:\n\n  Integrated loudness:\n    I:         -14.0 LUFS\n    Threshold: -24.2 LUFS\n\n  Loudness range:\n    LRA:         1.7 LU\n    Threshold: -34.2 LUFS\n    LRA low:   -15.1 LUFS\n    LRA high:  -13.4 LUFS\n\n  True peak:\n    Peak:       -1.5 dBFS\n[out#0/null @ 0xc63024300] video:0KiB audio:2116KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:22.56 bitrate=N/A speed= 341x elapsed=0:00:00.06    \n",
       "rc": 0,
       "secs": 0.1,
       "timed_out": false,
@@ -132,8 +132,8 @@
         "null",
         "-"
       ],
-      "output_sha256": "525d47400f90a851d3b8e6a3ac33bb141039865cae3a37cb474b1dd5f9fb0baf",
-      "output_tail": "499979  TARGET:-23 LUFS    M:-153.2 S: -17.1     I: -14.0 LUFS       LRA:   1.7 LU  FTPK:  -inf dBFS  TPK:  -1.5 dBFS\n[Parsed_ebur128_0 @ 0x91b044a80] Summary:\n\n  Integrated loudness:\n    I:         -14.0 LUFS\n    Threshold: -24.2 LUFS\n\n  Loudness range:\n    LRA:         1.7 LU\n    Threshold: -34.2 LUFS\n    LRA low:   -15.1 LUFS\n    LRA high:  -13.4 LUFS\n\n  True peak:\n    Peak:       -1.5 dBFS\n[out#0/null @ 0x91b044300] video:0KiB audio:2116KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:22.56 bitrate=N/A speed= 468x elapsed=0:00:00.04    \n",
+      "output_sha256": "131c739b423469c15be4cddc916af25aaf927d0acb9f56327ff90b4483ee3441",
+      "output_tail": "499979  TARGET:-23 LUFS    M:   nan S: -16.8     I: -14.0 LUFS       LRA:   1.7 LU  FTPK:  -inf dBFS  TPK:  -1.5 dBFS\n[Parsed_ebur128_0 @ 0xa4b040a80] Summary:\n\n  Integrated loudness:\n    I:         -14.0 LUFS\n    Threshold: -24.2 LUFS\n\n  Loudness range:\n    LRA:         1.7 LU\n    Threshold: -34.2 LUFS\n    LRA low:   -15.1 LUFS\n    LRA high:  -13.4 LUFS\n\n  True peak:\n    Peak:       -1.5 dBFS\n[out#0/null @ 0xa4b040300] video:0KiB audio:2116KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:22.56 bitrate=N/A speed= 255x elapsed=0:00:00.08    \n",
       "rc": 0,
       "secs": 0.1,
       "timed_out": false,
@@ -142,17 +142,20 @@
   ],
   "id": "D5",
   "inputs": {
-    "07-outputs/acceptance-01/day01/v1/final-9x16.mp4": "fefd6e0192cfd918ea32f75528777de7e1714bf3d5d754a2bc54536b6441741c",
-    "07-outputs/acceptance-01/day01/v1/qc.json": "deb536cdb03b6da2ad02c5f8b6f7e47def7afe1193bcd9cce804367b517b2d6e",
-    "07-outputs/acceptance-01/day01/v2/final-9x16.mp4": "090d216458c6637f64935d4d651f27b627d7a9cef2ca2c60ecdb8f4e940eabc4",
-    "07-outputs/acceptance-01/day01/v2/qc.json": "30a9ee2c16b25f0f34d5bd247904aa234cfee11b8cab56fa6ed664ea375206d4",
-    "07-outputs/acceptance-01/day01/v3/final-9x16.mp4": "0554c7898c64a92e56b80fe3688a3f18638a93b844f68824898e6b490cba5286",
-    "07-outputs/acceptance-01/day01/v3/qc.json": "79a826a8bd9a0e60fc63a9fe534ab95f520f8bf7b0f822224866ce219e75ca72"
+    "07-outputs/acceptance-01/day01/v1/final-9x16.mp4": "6bf6bdad8e7f6e28df8813dc3a8b627b7431e5adc0a17839ab6dac038aa13719",
+    "07-outputs/acceptance-01/day01/v1/qc.json": "b97dea1e7714e3c7ab08f024b6e3661aa05bae5054658046f5587b7c69b100cb",
+    "07-outputs/acceptance-01/day01/v1/render.json": "8b8598921d07426650c8f90d2b8d92911e7580df054583bc7763670c24070cbf",
+    "07-outputs/acceptance-01/day01/v2/final-9x16.mp4": "0f59dd9685ff6f41197d29ce6d7211f5f9dde8f2caa0c440fd5b6a3b17a1044c",
+    "07-outputs/acceptance-01/day01/v2/qc.json": "9e9e9448f27b5ad4bf272cf6774dfdd9a5ca5d5bbf57e2783e79f20bc2013f20",
+    "07-outputs/acceptance-01/day01/v2/render.json": "59dc9fc1ca9686c1f96fe0c20ebdc0123b21ec50cc076b554f77e7c009b23ce4",
+    "07-outputs/acceptance-01/day01/v3/final-9x16.mp4": "e9253548cf8aa63ba240a30cbfa6c59087902c614cb327912e02acb29ccd6a62",
+    "07-outputs/acceptance-01/day01/v3/qc.json": "b8ce70e12f86af431f443c4c708c2f5b06e2453f668ca0a1dc44b73e8c619161",
+    "07-outputs/acceptance-01/day01/v3/render.json": "15dad52c97a493e80e2349240cda702b79b6cf4856fe1562819c658cf891c54b"
   },
-  "inputs_sha256": "18bb0631d0a0faf18c474e2e1d320a50fd728d40ff036758bb173cb33e6a0480",
+  "inputs_sha256": "39eee3b4b5f4b20f13d1a8079cc4c690bb36141d0c1655b36ae017b97b2ff299",
   "judge": "CMD",
   "kind": "row",
-  "observed": "ok Day 1 has the v1 and v2 pack folders (rubric: D checks run on v1 and v2; every version present is measured) (['v1', 'v2', 'v3']); ok v1 integrated loudness -14 +/- 1 LUFS (-14.0 LUFS); ok v1 true peak -1 dBTP or lower (-1.4 dBTP); ok v1 qc.json D5 entries pass and describe the final bytes on disk (3 entries; qc sha matches final True; ); ok v2 integrated loudness -14 +/- 1 LUFS (-14.0 LUFS); ok v2 true peak -1 dBTP or lower (-1.4 dBTP); ok v2 qc.json D5 entries pass and describe the final bytes on disk (3 entries; qc sha matches final True; ); ok v3 integrated loudness -14 +/- 1 LUFS (-14.0 LUFS); ok v3 true peak -1 dBTP or lower (-1.5 dBTP); ok v3 qc.json D5 entries pass and describe the final bytes on disk (3 entries; qc sha matches final True; )",
+  "observed": "ok Day 1 has the v1 and v2 pack folders (rubric: D checks run on v1 and v2; every version present is measured) (['v1', 'v2', 'v3']); ok v1 integrated loudness -14 +/- 1 LUFS (-14.0 LUFS); ok v1 true peak -1 dBTP or lower (-1.4 dBTP); ok v1 two-pass loudnorm is proven: render.json is about this final, pass 1 measured input_i/tp/lra/thresh, the pass-2 filter carries exactly those numbers (linear, -14 LUFS, TP <= -1), and the final measured here is within 0.5 of what pass 1 predicted (final sha match True; pass-1 {'input_i': '-22.83', 'input_tp': '-8.69', 'input_lra': '2.80', 'input_thresh': '-33.11', 'target_offset': '0.06'}; filter ties to pass 1 True; targets True; predicted -14.06 LUFS / -1.5 dBTP, measured -14.0 / -1.4); ok v1 qc.json D5: every pinned entry is present, bound to the final bytes, none reports a failure, and each one is re-measured here (3 entries; qc sha matches final True; missing or not required []; not re-measured here []; ); ok v2 integrated loudness -14 +/- 1 LUFS (-14.0 LUFS); ok v2 true peak -1 dBTP or lower (-1.4 dBTP); ok v2 two-pass loudnorm is proven: render.json is about this final, pass 1 measured input_i/tp/lra/thresh, the pass-2 filter carries exactly those numbers (linear, -14 LUFS, TP <= -1), and the final measured here is within 0.5 of what pass 1 predicted (final sha match True; pass-1 {'input_i': '-22.87', 'input_tp': '-8.69', 'input_lra': '3.10', 'input_thresh': '-33.16', 'target_offset': '0.05'}; filter ties to pass 1 True; targets True; predicted -14.05 LUFS / -1.5 dBTP, measured -14.0 / -1.4); ok v2 qc.json D5: every pinned entry is present, bound to the final bytes, none reports a failure, and each one is re-measured here (3 entries; qc sha matches final True; missing or not required []; not re-measured here []; ); ok v3 integrated loudness -14 +/- 1 LUFS (-14.0 LUFS); ok v3 true peak -1 dBTP or lower (-1.5 dBTP); ok v3 two-pass loudnorm is proven: render.json is about this final, pass 1 measured input_i/tp/lra/thresh, the pass-2 filter carries exactly those numbers (linear, -14 LUFS, TP <= -1), and the final measured here is within 0.5 of what pass 1 predicted (final sha match True; pass-1 {'input_i': '-22.92', 'input_tp': '-8.06', 'input_lra': '3.20', 'input_thresh': '-33.20', 'target_offset': '0.10'}; filter ties to pass 1 True; targets True; predicted -14.1 LUFS / -1.5 dBTP, measured -14.0 / -1.5); ok v3 qc.json D5: every pinned entry is present, bound to the final bytes, none reports a failure, and each one is re-measured here (3 entries; qc sha matches final True; missing or not required []; not re-measured here []; )",
   "parts": [
     {
       "detail": "['v1', 'v2', 'v3']",
@@ -170,8 +173,13 @@
       "ok": true
     },
     {
-      "detail": "3 entries; qc sha matches final True; ",
-      "name": "v1 qc.json D5 entries pass and describe the final bytes on disk",
+      "detail": "final sha match True; pass-1 {'input_i': '-22.83', 'input_tp': '-8.69', 'input_lra': '2.80', 'input_thresh': '-33.11', 'target_offset': '0.06'}; filter ties to pass 1 True; targets True; predicted -14.06 LUFS / -1.5 dBTP, measured -14.0 / -1.4",
+      "name": "v1 two-pass loudnorm is proven: render.json is about this final, pass 1 measured input_i/tp/lra/thresh, the pass-2 filter carries exactly those numbers (linear, -14 LUFS, TP <= -1), and the final measured here is within 0.5 of what pass 1 predicted",
+      "ok": true
+    },
+    {
+      "detail": "3 entries; qc sha matches final True; missing or not required []; not re-measured here []; ",
+      "name": "v1 qc.json D5: every pinned entry is present, bound to the final bytes, none reports a failure, and each one is re-measured here",
       "ok": true
     },
     {
@@ -185,8 +193,13 @@
       "ok": true
     },
     {
-      "detail": "3 entries; qc sha matches final True; ",
-      "name": "v2 qc.json D5 entries pass and describe the final bytes on disk",
+      "detail": "final sha match True; pass-1 {'input_i': '-22.87', 'input_tp': '-8.69', 'input_lra': '3.10', 'input_thresh': '-33.16', 'target_offset': '0.05'}; filter ties to pass 1 True; targets True; predicted -14.05 LUFS / -1.5 dBTP, measured -14.0 / -1.4",
+      "name": "v2 two-pass loudnorm is proven: render.json is about this final, pass 1 measured input_i/tp/lra/thresh, the pass-2 filter carries exactly those numbers (linear, -14 LUFS, TP <= -1), and the final measured here is within 0.5 of what pass 1 predicted",
+      "ok": true
+    },
+    {
+      "detail": "3 entries; qc sha matches final True; missing or not required []; not re-measured here []; ",
+      "name": "v2 qc.json D5: every pinned entry is present, bound to the final bytes, none reports a failure, and each one is re-measured here",
       "ok": true
     },
     {
@@ -200,8 +213,13 @@
       "ok": true
     },
     {
-      "detail": "3 entries; qc sha matches final True; ",
-      "name": "v3 qc.json D5 entries pass and describe the final bytes on disk",
+      "detail": "final sha match True; pass-1 {'input_i': '-22.92', 'input_tp': '-8.06', 'input_lra': '3.20', 'input_thresh': '-33.20', 'target_offset': '0.10'}; filter ties to pass 1 True; targets True; predicted -14.1 LUFS / -1.5 dBTP, measured -14.0 / -1.5",
+      "name": "v3 two-pass loudnorm is proven: render.json is about this final, pass 1 measured input_i/tp/lra/thresh, the pass-2 filter carries exactly those numbers (linear, -14 LUFS, TP <= -1), and the final measured here is within 0.5 of what pass 1 predicted",
+      "ok": true
+    },
+    {
+      "detail": "3 entries; qc sha matches final True; missing or not required []; not re-measured here []; ",
+      "name": "v3 qc.json D5: every pinned entry is present, bound to the final bytes, none reports a failure, and each one is re-measured here",
       "ok": true
     }
   ],
@@ -209,8 +227,8 @@
   "points": 0,
   "proof": "`O/day01/v1/qc.json`",
   "requirement": "Two-pass loudnorm: integrated -14 LUFS +/- 1, true peak -1 dBTP or lower. Measured on the render, not the plan.",
-  "run_id": "verify-20261119T204242Z-ad9d",
-  "seconds": 0.5,
+  "run_id": "verify-20261120T032848Z-56d1",
+  "seconds": 0.8,
   "status": "fail",
   "weight": 2,
   "would_pass_without_code_gate": true

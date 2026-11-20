@@ -3,10 +3,10 @@
   "days": [
     {
       "critique": {
-        "accepted": 10,
-        "carbon_findings": 7,
-        "rejected": 4,
-        "sol_findings": 7
+        "accepted": 7,
+        "carbon_findings": 6,
+        "rejected": 5,
+        "sol_findings": 6
       },
       "day": 1,
       "event_id": "evt_73cc1d1c898db01a450e",
@@ -15,8 +15,8 @@
       "hook": "A daily record, not a launch.",
       "lint_ok": true,
       "pillar": "story",
-      "script_id": "scr_9c6f14f633aac2f9d831",
-      "sha256": "95f16a3ef15591e6ee259330f673f2f1c0b6016c4ba58e52902fd0b7b0e7dc57",
+      "script_id": "scr_ee0d765e1907eb656fe4",
+      "sha256": "826fb8ed8b33e97e52172afc1c59308f48c644220c9d81cd2e55e29e1a52b140",
       "stats": {
         "day": 1,
         "ending_known": false,
@@ -30,13 +30,13 @@
         "hook_words": 6,
         "pillar": "story",
         "words": {
-          "body": 57,
-          "max_total": 68,
-          "min_total": 62
+          "body": 58,
+          "max_total": 67,
+          "min_total": 67
         }
       },
       "title": "Day 1 of 58 Starts Now",
-      "version": 2
+      "version": 5
     },
     {
       "critique": {

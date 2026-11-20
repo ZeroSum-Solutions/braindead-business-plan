@@ -4,6 +4,13 @@ bytes, that the film, pages and emails the person must judge exist, and runs a f
 from verify import checklib, decisions
 from _lib.hashing import sha256_bytes
 
+
+# Identity tests that show a model cannot write a human record, by name; pytest_part requires each to have run and passed.
+B3_IDENTITY_REQUIRED = ("test_bot_message_subtype_is_refused", "test_message_with_bot_id_is_refused_even_from_a_listed_user",
+                        "test_the_bots_own_user_id_is_refused", "test_typed_name_is_not_an_approval",
+                        "test_journal_file_screenshot_and_email_are_not_carriers", "test_unknown_user_is_refused",
+                        "test_bot_reply_cannot_be_replayed_as_a_human_one", "test_a_row_written_outside_the_gate_is_refused")
+
 O = "07-outputs/acceptance-01"
 
 
@@ -18,7 +25,12 @@ def run(ctx):
     miss = [i for i, w in need.items() if i not in recs or set(recs[i].get("who") or []) != w]
     parts.append((f"the four I3 records exist for the right people: video by Devin and one of Alex or Meagan, AEO by {sorted(aeo)}, email by the ZAB-55 send approver {sorted(send)}", not miss, f"missing or wrong people {miss}"))
     # what each person signs says the score (4 or 5) and, for the films, play with sound at phone size
-    words = [i for i in need if i in recs and not ("4 or 5" in recs[i].get("what", "") and (not i.startswith("I3-video") or ("sound" in recs[i]["what"] and "phone" in recs[i]["what"])))]
+    def _says(i):
+        w = " ".join(str(recs[i].get("what", "")).lower().split())
+        import re as _re
+        return (bool(_re.search(r"\bwould (?:post|send)\b.*\bas is\b", w)) and bool(_re.search(r"\b4 or 5\b", w))
+                and (not i.startswith("I3-video") or "with sound at phone size" in w))
+    words = [i for i in need if i in recs and not _says(i)]
     parts.append(("each record's statement, which the person approves, says 'would post as is' with a score of 4 or 5, and for the films 'with sound at phone size'", not words, f"statements without it {words}"))
     # every bound file (named files and every file each glob matches) exists and is not empty
     gone, nbound = [], 0
@@ -64,5 +76,6 @@ def run(ctx):
         "an empty thread (message deleted) is refused": (decisions.verify_row(root, row("I3-video-devin", spec), lambda ch, th: [], people)[0] is False),
     }
     parts.append(("forgery test on the record verifier: " + "; ".join(cases), all(cases.values()), "; ".join(f"{k.split(':')[0][:30]}={v}" for k, v in cases.items() if not v) or "all eight behave as required"))
-    parts.append(checklib.pytest_part(ctx, "pytest 08-audit/gate-tests/b3 (a model cannot write a human record: bots, typed names, screenshots refused)", "08-audit/gate-tests/b3", min_tests=10))
+    parts.append(checklib.pytest_part(ctx, "pytest 08-audit/gate-tests/b3 (a model cannot write a human record: bots, typed names, screenshots refused)", "08-audit/gate-tests/b3", min_tests=10,
+                                      require=B3_IDENTITY_REQUIRED))
     return checklib.human(ctx, parts, record_ids=tuple(need), who="Devin and Alex or Meagan; Meagan for AEO")

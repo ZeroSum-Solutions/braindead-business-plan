@@ -1,0 +1,134 @@
+{
+ "checklist-reveal": {
+  "duration": 4.5,
+  "entrance_settles_s": 2.1,
+  "frames_at_s": [
+   0.0,
+   0.5,
+   1.0,
+   1.6,
+   2.1
+  ]
+ },
+ "counter": {
+  "duration": 3.0,
+  "entrance_settles_s": 1.2,
+  "frames_at_s": [
+   0.0,
+   0.3,
+   0.6,
+   0.9,
+   1.2
+  ]
+ },
+ "day-label": {
+  "duration": 3.0,
+  "entrance_settles_s": 0.4,
+  "frames_at_s": [
+   0.0,
+   0.1,
+   0.2,
+   0.3,
+   0.4
+  ]
+ },
+ "end-question": {
+  "duration": 4.0,
+  "entrance_settles_s": 1.9,
+  "frames_at_s": [
+   0.0,
+   0.5,
+   0.9,
+   1.4,
+   1.9
+  ]
+ },
+ "hook-title": {
+  "duration": 3.0,
+  "entrance_settles_s": 0.8,
+  "frames_at_s": [
+   0.0,
+   0.2,
+   0.4,
+   0.6,
+   0.8
+  ]
+ },
+ "lower-third": {
+  "duration": 3.5,
+  "entrance_settles_s": 0.9,
+  "frames_at_s": [
+   0.0,
+   0.2,
+   0.4,
+   0.7,
+   0.9
+  ]
+ },
+ "name-reveal": {
+  "duration": 4.5,
+  "entrance_settles_s": 1.1,
+  "frames_at_s": [
+   0.0,
+   0.3,
+   0.6,
+   0.8,
+   1.1
+  ]
+ },
+ "quote-card": {
+  "duration": 4.0,
+  "entrance_settles_s": 2.0,
+  "frames_at_s": [
+   0.0,
+   0.5,
+   1.0,
+   1.5,
+   2.0
+  ]
+ },
+ "screen-frame-zoom": {
+  "duration": 4.5,
+  "entrance_settles_s": 3.0,
+  "frames_at_s": [
+   0.0,
+   0.7,
+   1.5,
+   2.2,
+   3.0
+  ]
+ },
+ "split-compare": {
+  "duration": 4.0,
+  "entrance_settles_s": 2.0,
+  "frames_at_s": [
+   0.0,
+   0.5,
+   1.0,
+   1.5,
+   2.0
+  ]
+ },
+ "timeline": {
+  "duration": 5.0,
+  "entrance_settles_s": 2.5,
+  "frames_at_s": [
+   0.0,
+   0.6,
+   1.2,
+   1.9,
+   2.5
+  ]
+ },
+ "word-caption": {
+  "duration": 4.5,
+  "entrance_settles_s": 2.9,
+  "frames_at_s": [
+   0.0,
+   0.7,
+   1.4,
+   2.2,
+   2.9
+  ]
+ }
+}

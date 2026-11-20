@@ -1,8 +1,8 @@
 {
   "ai_generated": true,
   "approval_ref": null,
-  "content_digest": "3402536449d204fadd9f6e34d23a54e3e1247f4056f006f5d8e7b00003e3cb53",
-  "created_at": "2026-11-19T15:14:07Z",
+  "content_digest": "380b3d0f2b0e4a3023eced99b6faf5beb39f22bc912070ee25b06cf6ef6d7f27",
+  "created_at": "2026-11-19T22:22:46Z",
   "final": "final-9x16.mp4",
   "higgsfield": [],
   "inputs": [
@@ -13,10 +13,10 @@
       "sha256": "605be905981253f228d36abfad5dc67d6db8f6a6ab5f8e8c38a83f7d78e3dbac"
     },
     {
-      "bytes": 1304,
+      "bytes": 1654,
       "path": "../../../../assets/raw/day-01/script.json",
       "role": "script",
-      "sha256": "e3dea4f704480c276d3c40e0984140bf4da6677f56bdf98e28495add2a13de18"
+      "sha256": "529406ea27d0c9318135c782163fa4ba0a52c8d4317098404d907e382931ed53"
     }
   ],
   "internal_rehearsal": true,
@@ -40,22 +40,22 @@
   ],
   "outputs": [
     {
-      "bytes": 7180,
+      "bytes": 7344,
       "path": "cut-sheet.md",
       "role": "pack-file",
-      "sha256": "f324b2a128b04f530a1dff1bce4a238388b6d860c48f8cb854268c57ee3e002d"
+      "sha256": "0b829d969926205d08fb5aa674bc2dc0c11a12a1a2f4240cf445865d4ca8cab4"
     },
     {
-      "bytes": 22815,
+      "bytes": 22814,
       "path": "edl.json",
       "role": "pack-file",
-      "sha256": "1f13f46487bdb00c1ebf9a6679e1c87afc847db86d09155329c3796647f99d8d"
+      "sha256": "0213aa5548600d16e3cbb24ef5379d8f11e55214ee3ddebce7179d4399e52877"
     },
     {
-      "bytes": 38577,
+      "bytes": 38584,
       "path": "qc.json",
       "role": "pack-file",
-      "sha256": "30a9ee2c16b25f0f34d5bd247904aa234cfee11b8cab56fa6ed664ea375206d4"
+      "sha256": "9e9e9448f27b5ad4bf272cf6774dfdd9a5ca5d5bbf57e2783e79f20bc2013f20"
     },
     {
       "bytes": 438,
@@ -64,10 +64,10 @@
       "sha256": "a46929d167906dcbc52d31dcd4336c278167d5170a5f56df7b1710fc585abeff"
     },
     {
-      "bytes": 1313,
+      "bytes": 1314,
       "path": "redactions.json",
       "role": "pack-file",
-      "sha256": "e02386f23c16345c10d05e1279c243735f63ce168c8c3b9dbaf8b16e85f31096"
+      "sha256": "9062d8b4bac137a31c9cad04c1065ac7856cf77243296dcbb69677949a0115ac"
     },
     {
       "bytes": 575,
@@ -76,22 +76,22 @@
       "sha256": "1972682d363ec54b889753542f9ad883275691b1b6d0d584e6d23f04398dc8eb"
     },
     {
-      "bytes": 773720,
+      "bytes": 776962,
       "path": "cover.png",
       "role": "pack-file",
-      "sha256": "8129c9b04f92643d9f0d78c934890712d29e4d6bb76a642d30dc0819d023ca7e"
+      "sha256": "561baa003ed093c5626cea9f7e3327ae9e31be95219e6857c3995360a1b0338a"
     },
     {
-      "bytes": 1685566,
+      "bytes": 1701397,
       "path": "proxy-480.mp4",
       "role": "pack-file",
-      "sha256": "3905acf4673e3c2d17763dea78ffcf5a1dde547539b35032169571bdd53dd95d"
+      "sha256": "8beca2762e65978c724fc37d195e4ea150b8ad98f9bbdf21add0a7c6eec16c73"
     },
     {
       "bytes": 1018,
       "path": "captions.vtt",
       "role": "pack-file",
-      "sha256": "bfaf53ff1cffe652d5ab4b8611afe9067320607d836d53dc2c5c8b31d422d0a8"
+      "sha256": "e30bf8b5424973d3d38aeeeebf885a2000a24049bf77977360952f57dfb1d1d7"
     },
     {
       "bytes": 195,
@@ -112,46 +112,58 @@
       "sha256": "f5ab646f38827d2aa064f7c8385341baa29d9538a17f782f6eebfed2adc27885"
     },
     {
-      "bytes": 217919,
+      "bytes": 217939,
       "path": "review.html",
       "role": "pack-file",
-      "sha256": "8dbdf06b8e5ad81a020e79be4f4d2718eba4d7b96a088b80886e06093790007b"
+      "sha256": "96ab1871d67cd1a1151f8e820556f1feba1dd8324d20f523c57f76fab1426346"
     },
     {
-      "bytes": 25364143,
+      "bytes": 24909902,
       "path": "final-9x16.mp4",
       "role": "pack-file",
-      "sha256": "090d216458c6637f64935d4d651f27b627d7a9cef2ca2c60ecdb8f4e940eabc4"
+      "sha256": "0f59dd9685ff6f41197d29ce6d7211f5f9dde8f2caa0c440fd5b6a3b17a1044c"
     },
     {
-      "bytes": 365598,
+      "bytes": 359276,
       "path": "original-excerpts-360.mp4",
       "role": "pack-file",
-      "sha256": "967b4d1cd21b85f14e987b5986dcff24d610f75b830c8041c1908f9a7b639543"
+      "sha256": "bd01b34200ee8768437357c295b6329cefa0ec0fb0c6c11626aa837ef2d795cb"
     },
     {
-      "bytes": 2965,
+      "bytes": 2985,
       "path": "excerpts.json",
       "role": "pack-file",
-      "sha256": "57b60aa36bfd8fadb8cc0b9ad08586d09cf439bcfdd261cb44482a152122fc7e"
+      "sha256": "80755935f636370e9f688db58f118da3dcbc14a0b66f0a9160ed881d12fbdb47"
     },
     {
       "bytes": 4526,
       "path": "caption-schedule.json",
       "role": "pack-file",
-      "sha256": "b5e020b2949a35e22eb52d72b0cf2b91cf108a9e37e9096c346cc95f13bcab20"
+      "sha256": "19f1cdaad58c3d930365007d40bdaf588f6c231a84fc29ef032e9f971320f8a1"
     },
     {
-      "bytes": 23033,
+      "bytes": 3577,
+      "path": "blocks.json",
+      "role": "pack-file",
+      "sha256": "da4188415fa97c4ce70c7b4c7cc1ac3f416fdc7f0724b5484d2e43cf99b5f43c"
+    },
+    {
+      "bytes": 1893,
+      "path": "render.json",
+      "role": "pack-file",
+      "sha256": "59dc9fc1ca9686c1f96fe0c20ebdc0123b21ec50cc076b554f77e7c009b23ce4"
+    },
+    {
+      "bytes": 23599,
       "path": "inputs.json",
       "role": "pack-file",
-      "sha256": "5084a0615dfda62a3fcf4241795a02036776207b1c732b4f32b091805c56b4dd"
+      "sha256": "d8feeeb2c05869f6d341125df12ad2f0a7b8d11f1f5f657a60434a304c6a9036"
     },
     {
-      "bytes": 624768,
+      "bytes": 835871,
       "path": "proof-shot.png",
       "role": "pack-file",
-      "sha256": "a252b34e378c010b0c0f9ff990d7bde6debb52263810937a79a3d8ee903d1fec"
+      "sha256": "93ec84b1bb74ce461fe2f095d67a71745de8dea70a5b31fba50d440326507ce2"
     }
   ],
   "pipeline": "cut",
@@ -162,14 +174,14 @@
   },
   "qc": {
     "file": "qc.json",
-    "final_sha256": "090d216458c6637f64935d4d651f27b627d7a9cef2ca2c60ecdb8f4e940eabc4",
+    "final_sha256": "0f59dd9685ff6f41197d29ce6d7211f5f9dde8f2caa0c440fd5b6a3b17a1044c",
     "needs_person": [
       "sensitive.human_tick"
     ],
     "passed": true,
     "required": 57,
     "required_passed": 57,
-    "sha256": "30a9ee2c16b25f0f34d5bd247904aa234cfee11b8cab56fa6ed664ea375206d4"
+    "sha256": "9e9e9448f27b5ad4bf272cf6774dfdd9a5ca5d5bbf57e2783e79f20bc2013f20"
   },
   "rights": {
     "ai_disclosure": "synthetic voice (macOS text-to-speech, voices Samantha and Daniel); no generated face or person",
@@ -182,7 +194,7 @@
     "scope": "not postable: internal rehearsal, review and QC proof only",
     "source": "internal rehearsal: a terminal replay of real engine output, read by a synthetic voice (macOS text-to-speech)"
   },
-  "run_id": "cut-20261119T151202Z-a99e20",
+  "run_id": "cut-20261119T222030Z-7fc70e",
   "schema_version": 1,
   "tools": {
     "ffmpeg": "9.0.2",

@@ -67,8 +67,8 @@
     },
     {
       "after": {
-        "src_e": 192.9,
-        "src_s": 190.9,
+        "src_e": 198.233333,
+        "src_s": 196.233333,
         "x_s": 18.4
       },
       "before": {
@@ -121,8 +121,8 @@
       "x_s": 16.4
     },
     {
-      "src_e": 192.9,
-      "src_s": 190.9,
+      "src_e": 198.233333,
+      "src_s": 196.233333,
       "x_s": 18.4
     }
   ],
@@ -141,5 +141,5 @@
   "seconds_each_side": 2.0,
   "source_sha256": "605be905981253f228d36abfad5dc67d6db8f6a6ab5f8e8c38a83f7d78e3dbac",
   "video": "original-excerpts-360.mp4",
-  "video_sha256": "2bd0ab3e5c7c748e9efa546980ba871067ba3be272769d135ebf1eb7c3e7caa9"
+  "video_sha256": "36ea516c94cf140ba610cb05acbe193ead6e4b4d2b452977b760300db134dc2d"
 }

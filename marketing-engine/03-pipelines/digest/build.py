@@ -259,3 +259,47 @@ def build(cfg: BuildConfig, store: Store | None = None, log=print) -> dict:
         mb.write("digest-manifest.json")
         log(f"[3/4] wrote {cfg.out_dir}/digest.md and digest.html")
     return d
+
+
+def rerender(out_dir: Path, *, now: datetime | None = None, new_lines: bool = False, claude_runner=None, fonts_dir: Path | None = None,
+             log=print) -> dict:
+    """Write digest.md and digest.html again from the digest.json already in `out_dir`: same selection, same ideas, same links.
+    Use it after a wording or layout change in `render.py`. `new_lines` asks the editor model for fresh section lines from the
+    stored facts (the numbers check still applies); nothing else is chosen again. The manifest and rights file are rewritten;
+    the Slack receipt is not (a changed digest.md makes it stale, so post the card again)."""
+    out_dir = Path(out_dir).resolve()
+    d = json.loads((out_dir / "digest.json").read_text(encoding="utf-8"))
+    store = default_store()
+    with runlog.run("digest", "rerender", store=store, rehearsal=False) as h:
+        if new_lines:
+            sel = {"outliers": d["outliers"], "signals": d["signals"], "rising": d["rising"], "aeo": d["aeo"]}
+            lines, fallback = compose.editor_lines(sel, d["ideas"], handle=h, runner=claude_runner)
+            d["lines"], d["editor_lines_fallback"] = lines, fallback
+            if fallback:
+                d["notes"] = list(d.get("notes", [])) + ["editor lines: model text failed a check on the re-render; plain lines used"]
+        d["links"] = collect_links(d)
+        md, page = render.to_markdown(d), render.to_html(d, fonts_dir or paths.engine_root() / "05-brand" / "fonts")
+        atomic_write_json(out_dir / "digest.json", d)
+        atomic_write_text(out_dir / "digest.md", md)
+        atomic_write_text(out_dir / "digest.html", page)
+        rights = mf.rights_line(
+            inputs=[l["url"] for l in d["links"][:4]] + ["rows in data/*.jsonl written by engine intel run"],
+            source="Rows written by `engine intel run` from public YouTube feeds, Hacker News counts, public blog feeds and our own site files",
+            licence="Headlines, counts and short quotations for internal study; nothing is republished",
+            scope="internal note to the team. Never posted.",
+            ai_disclosure="Reasons, AEO notes, editor lines and ideas written by Claude; classes and idea gates by TypeSafe Jev; no generated media",
+            internal_rehearsal=False)
+        mf.write_rights_json(out_dir / "digest-rights.json", rights)
+        mb = mf.ManifestBuilder("digest", out_dir, run_id=h.run_id, rights=rights, models=[judge.SONNET, judge.OPUS, judge.JEV_MODEL],
+                                prompt_versions=judge.PROMPT_VERSIONS, internal_rehearsal=False,
+                                extra={"digest_version": VERSION, "week_of": d["week_of"], "counts": d["counts"], "meets": d["meets"],
+                                       "notes": d.get("notes", []), "idea_rejects": 0, "link_count": len(d["links"])})
+        mb.add_input(out_dir / "inputs" / "selection.json", role="selected rows")
+        for n in ("observations.jsonl", "manifest.json", "rights.json"):
+            if (out_dir / n).exists() and out_dir.name == "intel":
+                mb.add_input(out_dir / n, role="intel run file")
+        for n in ("digest.json", "digest.md", "digest.html", "digest-rights.json"):
+            mb.add_output(out_dir / n)
+        mb.write("digest-manifest.json")
+        log(f"wrote {out_dir}/digest.md and digest.html again from digest.json")
+    return d

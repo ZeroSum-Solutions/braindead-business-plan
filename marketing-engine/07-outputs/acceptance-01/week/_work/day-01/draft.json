@@ -1,74 +1,69 @@
 {
-  "front": {
-    "date": "2026-11-23",
-    "day": 1,
-    "ending_known": false,
-    "ending_type": "question",
-    "event": "evt_73cc1d1c898db01a450e",
-    "evidence": [
-      "https://github.com/ZeroSum-Solutions/zs-agent-business/blob/main/meeting/decisions.md"
-    ],
-    "format": "short",
-    "pillar": "story",
-    "target_seconds": 35
-  },
-  "lint_rounds": [
-    {
-      "errors": [
-        "S11.2: rule 2: a result, ranking or time-to-result promise ('top')"
-      ],
-      "round": 0
-    },
-    {
-      "errors": [],
-      "round": 1
-    }
+ "front": {
+  "date": "2026-11-23",
+  "day": 1,
+  "ending_known": false,
+  "ending_type": "question",
+  "event": "evt_73cc1d1c898db01a450e",
+  "evidence": [
+   "https://github.com/ZeroSum-Solutions/zs-agent-business/blob/main/meeting/decisions.md"
   ],
-  "sections": {
-    "caption": "A daily record, not a launch. Day 1 of 58.",
-    "check_before_posting": [
-      "Meagan agreed to appear in this video, and no other cut in the run uses her footage.",
-      "No product, company or client name or logo is visible on the laptop screen.",
-      "The spoken script matches what the team actually decided.",
-      "Pick ending A or B based on how Day 1 filming actually went."
-    ],
-    "cuts": "0:00-0:03 team at the laptop, hook line; 0:03-0:09 close on the screen with the Day 1 of 58 line; 0:09-0:13 b-roll of hands working; 0:13-0:18 team talking at the table; 0:18-0:23 wide of the room; 0:23-0:29 Meagan at the laptop; 0:29-0:32 hold on the screen, Day 1 of 58; 0:32-0:35 team looks up for the ending.",
-    "endings": [
-      {
-        "label": "A",
-        "text": "Can we keep this up for all 58 days?",
-        "when": "Day 1 filming went as planned and the team got the footage it wanted."
-      },
-      {
-        "label": "B",
-        "text": "What do we change before tomorrow?",
-        "when": "Something on Day 1 needed a redo or the plan had to change."
-      }
-    ],
-    "first_line": "A daily record, not a launch.",
-    "onscreen_hook": "A daily record, not a launch.",
-    "onscreen_text": [
-      "0:00 A daily record, not a launch",
-      "0:05 One short video a day",
-      "0:07 58 days",
-      "0:13 Once a week, the team",
-      "0:29 Day 1 of 58"
-    ],
-    "picture": "Meagan and the team around one laptop at a table during Monday's review, with the hook line in the upper third of the frame.",
-    "script": "A daily record, not a launch. We decided to film the whole build in public. One short video a day, for 58 days. Most days it's b-roll of the build. Once a week, when we meet, the team is in it too. We're building a company that lets anyone build a business from nothing. Meagan doesn't want to be on camera. So she's in this one and the last one. (Meagan in frame.) This is Day 1 of 58.",
-    "shots": {
-      "capture": "vertical 9:16, 4K, 30 fps",
-      "framing": "Vertical, medium shot at table height on a tripod, plus a handheld close on the screen.",
-      "list": [
-        "Wide of the team around the laptop, Meagan in frame, for the first frame.",
-        "Close on the screen showing the Day 1 of 58 line, readable and held for 3 seconds.",
-        "B-roll of hands typing and the screen scrolling, with no names or logos visible.",
-        "The team talking at the table, no one looking at the camera.",
-        "Wide of the room, for the weekly team video line.",
-        "Meagan at the laptop, held for the line about her.",
-        "The team looks up from the screen, for the ending."
-      ],
-      "location": "The room where the team meets for Monday's review, at the laptop."
-    }
+  "format": "short",
+  "pillar": "story",
+  "target_seconds": 35
+ },
+ "lint_rounds": [
+  {
+   "errors": [],
+   "round": 0
   }
+ ],
+ "sections": {
+  "caption": "A daily record, not a launch. Day 1 of 58.",
+  "check_before_posting": [
+   "Meagan agreed to appear in this video. Her footage is for the first and last videos only.",
+   "The notes page or calendar in shot really shows 58 days.",
+   "No product, company or client name or logo is visible on the laptop screen.",
+   "The spoken script matches what the team actually decided.",
+   "Pick ending A or B based on how Day 1 filming actually went."
+  ],
+  "cuts": "0:00-0:03 team at the laptop, hook line; 0:03-0:07 close on the notes page with 58 days marked; 0:07-0:12 hands working on the build; 0:12-0:19 the screen as the build changes; 0:19-0:24 team talking at the table; 0:24-0:30 wide of the team, Meagan in frame, Day 1 of 58; 0:30-0:35 team looks up for the ending.",
+  "endings": [
+   {
+    "label": "A",
+    "text": "Which part of the build should we show first?",
+    "when": "Day 1 filming went as planned and the team got the footage it wanted."
+   },
+   {
+    "label": "B",
+    "text": "Do you want to see what we redo tomorrow?",
+    "when": "Something on Day 1 needed a redo or the plan had to change."
+   }
+  ],
+  "first_line": "A daily record, not a launch.",
+  "onscreen_hook": "A daily record, not a launch.",
+  "onscreen_text": [
+   "0:00 A daily record, not a launch",
+   "0:05 One short video a day",
+   "0:08 58 days",
+   "0:19 A team video once a week",
+   "0:29 Day 1 of 58"
+  ],
+  "picture": "Meagan and the team around one laptop at a table during Monday's review, with the hook line in the upper third of the frame.",
+  "script": "A daily record, not a launch. We're building a company that helps people build a business from nothing. One short video every day, for 58 days. Every day, you'll see the build itself. Once a week, when we meet, there's a team video too. We won't promise you anything. We'll show you the work. (Meagan in frame.) This is Day 1 of 58.",
+  "shots": {
+   "capture": "vertical 9:16, 4K, 30 fps",
+   "framing": "Vertical wide on a tripod set back at seated eye level so the team fits in 9:16, plus handheld close-ups of the notes page and the screen.",
+   "list": [
+    "Wide of the team around the laptop, Meagan in frame, for the first frame.",
+    "Close on a notes page or wall calendar with 58 days marked, readable and held for 4 seconds.",
+    "B-roll of hands typing and the screen scrolling, with no names or logos visible.",
+    "Close on the screen as one real change to the build is made, readable, with no names or logos visible.",
+    "The team talking at the table, no one looking at the camera.",
+    "Wide of the team with Meagan in frame, held for the Day 1 of 58 line.",
+    "The team looks up from the screen, for the ending."
+   ],
+   "location": "The room where the team meets for Monday's review, at the laptop."
+  }
+ }
 }

@@ -29,6 +29,17 @@ tracked copy is `data/assets.jsonl` (the index file lives in git-ignored shared 
 rebuilt from it). `bin/engine assets register|rebuild|verify|find`. Anything in `07-outputs/` is
 also listed in its run's `manifest.json`.
 
+Assets indexed now (re-check with `bin/engine assets verify`; the verify check fails if this table and `assets/INDEX.json` drift):
+
+| ID | Kind | File | SHA-256 |
+|---|---|---|---|
+| `ast_1c48c6995b277184b1f0` | audio | `assets/audio/product-bed-25s.m4a` | `c95e9ad903503256fdd82354aba9557af1f2b853f488bca4e54bf39ff295e09f` |
+| `ast_5c64f958a3f0aaf5347f` | golden-render | `03-pipelines/doctor/golden/golden.mp4` | `7a53bc47f26a96d48f1639d5bb09acf8a0c7ad7ea538e582156f6569f7b58abe` |
+| `ast_7501ab0efcc7ac80ed0b` | generative-broll | `assets/generated/broll-01/clip.mp4` | `b692585003dea0588c0cae9a74127bf37fc40757b7c33f1b8375aa4b58f73b74` |
+| `ast_7e5c44e15011613defda` | rehearsal-proof | `assets/generated/p05-safe-zone-proof.mp4` | `341ed7bef82ccf5ad79c251d03913143d3bcc5c9b7cebda2b628f8c0052d69e6` |
+| `ast_a9d80192abe2ebb70b15` | rehearsal-proof | `assets/generated/p05-daily-v1/footage/clip.mp4` | `b51e3a6cb33e5953c78ca6e91d9f89b415d05d7e4e643f6e0f70fc461a74dbf5` |
+| `ast_ee04ba367de4ae6ba787` | audio | `assets/audio/product-bed-65s.m4a` | `0e2f4e07b94d813a976d97738d0ba00368258679cc874ce8f59de90691aca1bf` |
+
 ## Command line
 
     bin/engine --help            every built-in and every folder under 03-pipelines

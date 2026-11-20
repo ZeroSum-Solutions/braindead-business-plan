@@ -44,6 +44,18 @@ def cmd_jev(a) -> int:
     return 0 if ev["passed"] else 1
 
 
+def cmd_claimcheck(a) -> int:
+    from product import claimcheck
+    try:
+        docs = claimcheck.run(version=a.version)
+    except (claimcheck.ClaimCheckError, claimcheck.jevcheck.JevCheckError, claimcheck.jevlib.JevCallError) as exc:
+        print(f"engine product claimcheck: {exc}", file=sys.stderr)
+        return 1
+    _print({v: {"passed": d["passed"], "claims": [{"id": r["id"], "sol": (r["sol"] or {}).get("verdict"), "jev": r["jev_p_supported"], "ok": r["ok"]}
+                                                  for r in d["claims"]]} for v, d in sorted(docs.items())})
+    return 0 if all(d["passed"] for d in docs.values()) else 1
+
+
 def cmd_revise(a) -> int:
     from product import revise
     try:
@@ -102,6 +114,9 @@ def register(parser) -> None:
     p = sub.add_parser("jev", help="Jev judges each capture against the rendered frame of its scene")
     p.add_argument("--no-rebuild", action="store_true", help="do not rewrite fidelity.md and the manifest afterwards")
     p.set_defaults(func=cmd_jev)
+    p = sub.add_parser("claimcheck", help="Sol and Jev check every claim and on-screen line against its evidence (E2); writes claimcheck.json per version")
+    p.add_argument("--version", choices=["v1", "v2"], default=None, help="one version (default: every delivered version)")
+    p.set_defaults(func=cmd_claimcheck)
     p = sub.add_parser("revise", help="apply a reviewer note to one scene and build v2/; every other scene stays frame-identical")
     p.add_argument("--note", default=None, help="path of the reviewer note (default: v2/reviewer-note.md, written for the acceptance run)")
     p.add_argument("--force", action="store_true")

@@ -192,5 +192,5 @@ def run(ctx):
             found = None
     except Exception as exc:                                           # fail closed: an unreadable thread is not an approval
         found, why = None, f"could not verify the approval: {type(exc).__name__}: {exc}"
-    pending = [] if found else [f"a person approves the 20-creator watchlist: reply `approve <digest>` in the Slack #agent-inbox thread of the watchlist card (intel/c1-waiting.json names the digest); now: {why}"]
+    pending = [] if found else [f"a person approves the {len(wl_ids)}-creator watchlist (the rubric needs 20 or more): reply `approve <digest>` in the Slack #agent-inbox thread of the watchlist card (intel/c1-waiting.json names the digest); now: {why}"]
     return checklib.human(ctx, parts, pending_extra=pending, external=bool(found), who="Devin, Alex or Meagan")

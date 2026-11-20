@@ -1,0 +1,222 @@
+{
+  "family": "xai",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hey everyone, welcome to Day 8 of our build-in-public series!",
+          "note": "Throat-clearing welcome. The first sentence names a series day and does not say who is talking."
+        },
+        "pacing_structure": {
+          "at": "If you found this helpful, follow along and share it with a friend.",
+          "note": "Setup plus three tips, with no turn. The close asks for a follow and a share, then adds a question."
+        },
+        "phone_readability": {
+          "at": "One, a Monday review where we look at the week ahead.",
+          "note": "Short and easy to say. Minor: 'focused, aligned, and accountable' stacks three abstractions in one breath."
+        },
+        "truthful_proof": {
+          "at": "same-day decision logs so nothing gets lost",
+          "note": "The three habits and a three-person team are named, but 'nothing gets lost' and 'focused, aligned, and accountable' are results with no incident, date, or decision behind them."
+        },
+        "visual_continuity": {
+          "at": "Thanks so much for watching, and we'll see you tomorrow for Day 9.",
+          "note": "The numbered tips can be reordered or cut without a gap, and this line leaves them for a standard goodbye and a follow ask."
+        },
+        "voice": {
+          "at": "Thanks so much for watching, and we'll see you tomorrow for Day 9.",
+          "note": "Benefit lines (aligned, nothing gets lost) plus a series sign-off. No phrase only this speaker would say."
+        }
+      },
+      "last_third": "The close fades into a follow-and-share ask and a broad habit question, after a line that the habits make the team focused, aligned, and accountable.",
+      "last_third_at": "If you found this helpful, follow along and share it with a friend.",
+      "saw": "A short spoken script welcomes viewers to Day 8, lists a Monday review, a daily done-next-stuck note, and same-day decision logs, then thanks them and asks what habit keeps their team on track.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "This tiny habit is a total game-changer, and it's about to change how your team works forever.",
+          "note": "The first sentence promises a forever change, names no person, and does not say which habit. A stranger is misled before any fact."
+        },
+        "pacing_structure": {
+          "at": "So tell me: what's the one habit that keeps your team on track?",
+          "note": "No turn from the three practices into an event. The question arrives after 'secret weapon.'"
+        },
+        "phone_readability": {
+          "at": "It's simple, it's powerful, and it works like magic.",
+          "note": "Later fragments are short, but they are slogans, and the opener is a long double promise. The ear gets praise, not a step."
+        },
+        "truthful_proof": {
+          "at": "It's the best way to run a team on the market.",
+          "note": "Superlatives and promises (game-changer, revolutionary, unstoppable, magic, secret weapon) have no number, incident, or result. One sentence does name the three practices."
+        },
+        "visual_continuity": {
+          "at": "Our whole crew stays unstoppable, totally aligned, never lost.",
+          "note": "After 'That's it.' the lines repeat one boast. Revolutionary, unstoppable, nothing else comes close, magic, and secret weapon could each be cut without a gap."
+        },
+        "voice": {
+          "at": "We're building in public, and this is the secret weapon.",
+          "note": "Interchangeable ad lines. No person with a point of view."
+        }
+      },
+      "last_third": "The ending keeps promising (magic, secret weapon, teams will wish they started sooner) and finishes on a habit question with no fact attached.",
+      "last_third_at": "It's simple, it's powerful, and it works like magic.",
+      "saw": "One spoken paragraph calls a habit a game-changer, names a weekly review, a daily done-next-stuck note, and same-day decision logs, then stacks praise and asks what habit keeps the viewer's team on track.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "How does a three-person team stay on track?",
+          "note": "Rhetorical question. The topic is clear and the speaker is not. A stock question hook caps this at 2."
+        },
+        "pacing_structure": {
+          "at": "None of this is fancy.",
+          "note": "Turn from the three practices to a plain judgment, then one question. Minor: the question does not use a detail from the video."
+        },
+        "phone_readability": {
+          "at": "It takes a couple of minutes, and everyone can see where things stand.",
+          "note": "Plain and one breath. Minor: the 'three parts' sentence is a little long to say in one breath."
+        },
+        "truthful_proof": {
+          "at": "what's done, what's next, and what's stuck",
+          "note": "Monday review of last week and this week, a couple of minutes, and writing the decision the same day are things you can point to. Minor: 'on the same page' has no single logged decision or stuck note."
+        },
+        "visual_continuity": {
+          "at": "And when we make a decision, we write it down the same day, so we don't have to remember it later.",
+          "note": "The decision line follows the daily note, and 'None of this is fancy' gathers the three practices. Minor: the Day 8 sentence sits between 'Here's what we do' and the Monday review."
+        },
+        "voice": {
+          "at": "None of this is fancy.",
+          "note": "A keeper. The speaker waves the system off instead of selling it, then stays with 'the three of us on the same page.'"
+        }
+      },
+      "last_third": "It lands on a modest, specific close, 'None of this is fancy' and the three of them on the same page, then one small question, with no follow ask.",
+      "last_third_at": "None of this is fancy.",
+      "saw": "A spoken script asks how a three-person team stays on track, then describes a Monday review of last week and this week, a daily done-next-stuck note that takes a couple of minutes, and same-day decision notes, and ends with a question.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 5
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "How do three people stay aligned?",
+          "note": "The spoken first line is a rhetorical question. It names the topic and not the speaker. That stock hook caps this at 2."
+        },
+        "pacing_structure": {
+          "at": "ending_known: false",
+          "note": "The turn at 'We said no' is clear, then track owners, sell rules, and the credit cap pile up, and the item stores two opposite endings instead of landing one."
+        },
+        "phone_readability": {
+          "at": "We even turned down one of us as the sell owner.",
+          "note": "Many lines are short ('It's small.', 'We said no.'). This one is hard to parse by ear: who turned down whom."
+        },
+        "truthful_proof": {
+          "at": "A hundred credits a day, seven hundred fifty a cycle.",
+          "note": "Keeper beat: a number, a disagreement ('not realistic'), a removal, and job IDs still logged. November seventeenth, 'We said no' to Tuesday meetings, and named tracks sit beside it."
+        },
+        "visual_continuity": {
+          "at": "Tuesday meetings came up.",
+          "note": "That line joins straight into 'We said no' and one review a week, and the cuts match those beats. Minor: the sell-by-email lines step aside before 'Here's one decision from the log.'"
+        },
+        "voice": {
+          "at": "We said no.",
+          "note": "Keeper. A blunt decision in the speaker's words, followed by 'One of us said it was not realistic. So we removed it.'"
+        }
+      },
+      "last_third": "The end does not lock one true question. Two opposite endings sit above posting checks, and the last shot line is still a chosen ending.",
+      "last_third_at": "To camera, closing lines and chosen ending",
+      "saw": "A vertical shot plan and spoken script cover a Monday cycle review, a done-next-stuck board check-in, and same-day logs, including a no to Tuesday meetings, track owners, and a removed credit cap, with two alternate question endings.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 3,
+        "truthful_proof": 5,
+        "visual_continuity": 4,
+        "voice": 5
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Stop scrolling!",
+          "note": "Stock hook with no person and no subject. The next line, 'the truth nobody tells you about building a team,' still does not say what happened."
+        },
+        "pacing_structure": {
+          "at": "Try it with your own team and see what happens.",
+          "note": "No setup from an event and no turn. The end is a try-it line plus a broad question."
+        },
+        "phone_readability": {
+          "at": "It is not about working harder, it is about working smarter.",
+          "note": "Short plain sentences, easy to say. This pair is easy in the mouth and leaves the ear nothing to picture."
+        },
+        "truthful_proof": {
+          "at": "consistency always wins in the long run",
+          "note": "No number, name, day, or event. 'Key to success' and 'great things happen' are promises with nothing behind them."
+        },
+        "visual_continuity": {
+          "at": "It is not about working harder, it is about working smarter.",
+          "note": "This does not follow from writing decisions or from consistency. Most sentences are sayings you could delete without a gap."
+        },
+        "voice": {
+          "at": "Show up, stay focused, and keep communicating.",
+          "note": "Advice lines and a try-it close. Any brand could say every sentence."
+        }
+      },
+      "last_third": "It fades into mottos, a 'try it and see' line, and a broad question, with no specific thing that happened.",
+      "last_third_at": "Try it with your own team and see what happens.",
+      "saw": "A spoken paragraph starts with 'Stop scrolling,' gives general lines about communication, organization, and consistency, and ends by telling the viewer to try it and asking what helps their team stay on track.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    }
+  },
+  "judge": "grok",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 638.487
+  },
+  "modality": "text",
+  "model": "grok-4.7",
+  "pack_id": "run-script-4f0babfa",
+  "pack_sha256": "8109f5edff47a3c473ebaa9d890f282499659107cfb604b255bb7d5dee603274",
+  "ranking": [
+    "C",
+    "D",
+    "A",
+    "E",
+    "B"
+  ],
+  "run_id": "judge-20261120T032758Z-9ac174"
+}

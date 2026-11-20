@@ -12,9 +12,9 @@ import uuid
 from pathlib import Path
 from unittest import mock
 
-from _lib.hashing import sha256_file
+from _lib.hashing import sha256_file, sha256_json
 from _lib.tests.helpers import REAL_ROOT
-from verify import astra, capmeasure, checklib, codegate, decisions, findings, index, runner, vrubric
+from verify import astra, capmeasure, checklib, codegate, daylib, decisions, findings, index, runner, vrubric
 from verify import ctx as ctxmod
 
 HEAD = "OpenAI Codex v0\n--------\nmodel: gpt-6.1-sol\nsandbox: read-only\n--------\nuser\nthe prompt\n"
@@ -278,6 +278,30 @@ class CodeGateTests(Tmp):
         self.assertTrue(ok, why)
         ok, _ = codegate._authenticate_session(txt + "VERDICT: CLEAN\nanother line\n")      # text after the repeat is not Sol's
         self.assertFalse(ok)
+
+    def test_a_session_store_inside_the_audited_repo_is_refused(self):
+        """P13-CG-3: ZS_CODEX_SESSIONS can point at a folder the builder writes. A store (or one rollout) inside the repo proves nothing."""
+        out = "No findings.\nVERDICT: CLEAN"
+        txt = self.session(out)
+        ok, why = codegate._authenticate_session(txt, self.root)                     # the store is outside the repo: accepted
+        self.assertTrue(ok, why)
+        inside = self.root / "forged-sessions"
+        shutil.copytree(self.store, inside)
+        with mock.patch.dict(os.environ, {"ZS_CODEX_SESSIONS": str(inside)}):
+            ok, why = codegate._authenticate_session(txt, self.root)
+        self.assertFalse(ok)
+        self.assertIn("inside the audited repo", why)
+
+    def test_a_rollout_that_links_out_of_the_store_into_the_repo_is_refused(self):
+        out = "No findings.\nVERDICT: CLEAN"
+        txt = self.session(out)
+        rollout = next(self.store.glob("*/*/*/rollout-*.jsonl"))
+        forged = self.put("08-audit/forged-rollout.jsonl", rollout.read_text(encoding="utf-8"))
+        rollout.unlink()
+        rollout.symlink_to(forged)
+        ok, why = codegate._authenticate_session(txt, self.root)
+        self.assertFalse(ok)
+        self.assertIn("inside the audited repo", why)
 
     def test_a_stored_session_that_never_completed_is_refused(self):
         rel = "08-audit/checks/Z13.py"
@@ -568,6 +592,80 @@ class FindingsTests(Tmp):
             self.assertTrue(set(v) <= ids, k)
 
 
+class ConfirmationTests(Tmp):
+    """P13-find-source-binding: a review is bound to the file bytes it reviewed by a confirmation record."""
+
+    def make(self, pk="P01", body="x = 1\n", final=None, bad_token=False):
+        self.put("03-pipelines/a.py", body)
+        files, tok = findings.manifest_for(self.root, ["03-pipelines/a.py"])
+        out = final if final is not None else f"{'manifest@0000000000000000' if bad_token else tok}\nVERDICT: CLEAN\n"
+        tr = f"08-audit/reviews/confirm/{pk}-confirm.md"
+        self.put(tr, self.session(out))
+        self.put(tr.replace(".md", ".exit"), "0\n")
+        rec = {"schema": "review-confirm-v1", "package": pk, "verdict": "clean", "files": files,
+               "manifest_sha256": sha256_json(files), "transcript": tr, "transcript_sha256": sha256_file(self.root / tr)}
+        self.put(f"{findings.CONFIRM}/{pk}-confirm.json", json.dumps(rec))
+        return files
+
+    def test_a_record_that_names_the_manifest_token_binds_the_bytes(self):
+        self.make()
+        c = findings.confirmation(self.root, "P01")
+        self.assertTrue(c["ok"], c["reason"])
+
+    def test_a_missing_record_binds_nothing_and_is_not_an_error(self):
+        c = findings.confirmation(self.root, "P01")
+        self.assertEqual((c["present"], c["ok"]), (False, False))
+        rows = findings.compile_findings(self.root)
+        self.assertFalse([r for r in rows if str(r.get("id", "")).endswith("confirm-invalid")])
+
+    def test_a_changed_reviewed_file_voids_the_record(self):
+        self.make()
+        (self.root / "03-pipelines/a.py").write_text("x = 2\n", encoding="utf-8")
+        c = findings.confirmation(self.root, "P01")
+        self.assertFalse(c["ok"])
+        self.assertIn("changed after", c["reason"])
+        ids = [r["id"] for r in findings.compile_findings(self.root) if r.get("status") == "open"]
+        self.assertIn("P01-confirm-invalid", ids)
+
+    def test_a_transcript_that_does_not_print_the_token_is_refused(self):
+        self.make(bad_token=True)
+        self.assertFalse(findings.confirmation(self.root, "P01")["ok"])
+
+    def test_a_transcript_with_a_finding_is_refused(self):
+        self.make(final="- BLOCK a.py:1: bad\nVERDICT: CLEAN\n")
+        self.assertFalse(findings.confirmation(self.root, "P01")["ok"])
+
+    def test_an_edited_manifest_is_refused(self):
+        files = self.make()
+        p = self.root / f"{findings.CONFIRM}/P01-confirm.json"
+        rec = json.loads(p.read_text(encoding="utf-8"))
+        rec["files"]["03-pipelines/a.py"] = "0" * 64
+        p.write_text(json.dumps(rec), encoding="utf-8")
+        self.assertFalse(findings.confirmation(self.root, "P01")["ok"])
+
+    def test_a_path_outside_the_repo_is_refused(self):
+        self.make()
+        p = self.root / f"{findings.CONFIRM}/P01-confirm.json"
+        rec = json.loads(p.read_text(encoding="utf-8"))
+        rec["files"]["../x.py"] = "0" * 64
+        p.write_text(json.dumps(rec), encoding="utf-8")
+        self.assertIn("unsafe", findings.confirmation(self.root, "P01")["reason"])
+
+    def test_source_binding_findings_close_only_when_every_package_is_bound(self):
+        self.put("08-audit/findings.jsonl", json.dumps({"id": "P13-HGb-9.3", "package": "P13", "severity": "BLOCK", "status": "open", "title": "t"}) + "\n")
+        self.put(findings.ROUND_FIXES["P13"], "## BLOCK\n\n| # | finding | verdict | fix |\n|---|---|---|---|\n| HGb-9.3 | t | REAL | closed by records |\n")
+        rows = {r["id"]: r for r in findings.compile_findings(self.root)}
+        self.assertEqual(rows["P13-HGb-9.3"]["status"], "open")           # no confirmation records: the close is refused
+
+    def test_a_round_fix_row_updates_a_ledger_finding_by_id(self):
+        self.put("08-audit/findings.jsonl", json.dumps({"id": "P13-X-1", "package": "P13", "severity": "BLOCK", "status": "open", "title": "t"}) + "\n")
+        self.put(findings.ROUND_FIXES["P13"], "## BLOCK\n\n| # | finding | verdict | fix |\n|---|---|---|---|\n| X-1 | t | REAL | fixed in a.py, test passes |\n"
+                                              "| X-2 | unknown id | REAL | ignored |\n")
+        rows = {r["id"]: r for r in findings.compile_findings(self.root)}
+        self.assertEqual((rows["P13-X-1"]["status"], rows["P13-X-1"]["severity"]), ("fixed", "BLOCK"))
+        self.assertNotIn("P13-X-2", rows)
+
+
 class AstraTests(Tmp):
     def test_parse_answer_and_independence(self):
         good = 'codex\n```json\n{"rows": [{"id": "A1", "status": "pass", "evidence": ["x"], "reason": "r"}]}\n```\n'
@@ -576,6 +674,19 @@ class AstraTests(Tmp):
         tx = "head\nexec\n/bin/zsh -lc 'cat 08-audit/acceptance-01/score.json'\n succeeded\nexec\n/bin/zsh -lc 'ls 07-outputs'\n"
         self.assertEqual(len(astra.independence(tx)), 1)
         self.assertEqual(astra.independence("head\nexec\n/bin/zsh -lc 'ls 07-outputs'\n"), [])
+
+    def test_the_run_log_may_grow_after_launch_but_its_first_lines_stay_bound(self):
+        """A scheduled job appends to data/runs.jsonl while Astra reads. The evidence digest binds the first N lines (N kept at launch)."""
+        self.put("data/runs.jsonl", '{"n": 1}\n{"n": 2}\n')
+        n = astra.runs_line_count(self.root)
+        before = astra.evidence_digest(self.root, n)
+        self.put("data/runs.jsonl", '{"n": 1}\n{"n": 2}\n{"n": 3}\n')               # a later run appended a line
+        self.assertEqual(astra.evidence_digest(self.root, n), before)
+        self.assertNotEqual(astra.evidence_digest(self.root), before)                  # the unbound digest sees the new count
+        self.put("data/runs.jsonl", '{"n": 1}\n{"n": 9}\n{"n": 3}\n')               # an earlier line was edited
+        self.assertNotEqual(astra.evidence_digest(self.root, n), before)
+        self.put("data/runs.jsonl", '{"n": 1}\n')                                      # the log is shorter than at launch
+        self.assertNotEqual(astra.evidence_digest(self.root, n), before)
 
     def rows(self):
         return [mkrow("A1", 5), mkrow("A2", 5), mkrow("HG1", 0, "gate"), mkrow("I4", 2)]
@@ -628,6 +739,41 @@ class ClearTests(Tmp):
         gone = runner.clear_outputs(self.root)
         self.assertEqual(len(gone), 5)
         self.assertTrue(keep.is_file() and keep2.is_file())
+
+
+class RunNameTests(Tmp):
+    def test_ctx_derives_a_and_o_from_the_run_name(self):
+        sh = ctxmod.Shared(self.root, "r1", "other-run")
+        try:
+            c = ctxmod.Ctx(sh, "Z9")
+            self.assertEqual(c.A, self.root / "08-audit" / "other-run")
+            self.assertEqual(c.O, self.root / "07-outputs" / "other-run")
+        finally:
+            sh.close()
+        sh = ctxmod.Shared(self.root, "r2")
+        try:
+            self.assertEqual(ctxmod.Ctx(sh, "Z9").A, self.root / "08-audit" / "acceptance-01")
+        finally:
+            sh.close()
+
+    def test_a_bad_run_name_is_refused(self):
+        for bad in ("../x", "A B", "", "x/y", "UP"):
+            with self.assertRaises(ValueError, msg=bad):
+                ctxmod.Shared(self.root, "r", bad)
+
+    def test_clear_outputs_follows_the_run_name_and_keeps_the_pilot_record(self):
+        self.put("08-audit/run-x/score.json", "{}")
+        self.put("08-audit/run-x/checks/K1.json", "{}")
+        rec = self.put("08-audit/run-x/openmausbot/receipts/a.txt", "receipt")
+        other = self.put("08-audit/acceptance-01/score.json", "{}")
+        gone = runner.clear_outputs(self.root, "run-x")
+        self.assertEqual(sorted(gone), ["08-audit/run-x/checks/K1.json", "08-audit/run-x/score.json"])
+        self.assertTrue(rec.is_file() and other.is_file())     # the pilot receipts survive a clear; another run is untouched
+
+    def test_paths_follow_the_run_name(self):
+        P = runner.paths(self.root, "run-y")
+        self.assertEqual(P["score"], self.root / "08-audit" / "run-y" / "score.json")
+        self.assertEqual(P["manifest"], self.root / "07-outputs" / "run-y" / "manifest.json")
 
 
 def _np():
@@ -749,6 +895,167 @@ class CapmeasureTests(unittest.TestCase):
         curve = capmeasure.loudness_curve(raw)
         self.assertEqual(len(curve), 20)
         self.assertGreater(curve[15], curve[2] + 40)
+
+
+    def test_a_second_caption_line_below_the_band_is_ink_outside_the_band(self):
+        """P13-daylib-qc: the scan stopped 20 px under the band, so a second line at y 1300-1360 was never seen."""
+        np = _np()
+        L = np.zeros((1920, 1080))
+        L[1050:1112, 200:800] = 1.0                       # the caption, inside the band
+        L[1300:1360, 200:800] = 1.0                       # a second line far below it
+        st = capmeasure.box_stats(L)
+        self.assertIsNotNone(st)
+        self.assertGreater(st["box"][3], capmeasure.BAND[3] + capmeasure.BAND_TOL)
+
+    def test_a_cue_with_no_hour_field_is_read(self):
+        """P13-daylib-qc: WebVTT allows mm:ss.ttt; the parser read only hh:mm:ss.ttt and returned no cue."""
+        vtt = "WEBVTT\n\n01:05.250 --> 01:07.000\nhello there\n\n1:00:01.000 --> 1:00:02.500\nlong\none\n"
+        self.assertEqual(capmeasure.cues(vtt), [(65.25, 67.0), (3601.0, 3602.5)])
+        self.assertEqual([t for _a, _b, t in capmeasure.cue_texts(vtt)], ["hello there", "long one"])
+
+
+class _FakeCtx:
+    """The one ctx method capmeasure._ocr uses: sh(argv) returning a Cmd-like result."""
+    def __init__(self, out, ok=True):
+        self.out, self.ok_ = out, ok
+
+    def sh(self, argv, **kw):
+        return ctxmod.Cmd(argv, 0 if self.ok_ else 1, self.out, 0.0)
+
+
+class CapmeasureOcrTests(unittest.TestCase):
+    def img(self):
+        return _np().zeros((1920, 1080, 3), dtype="uint8")
+
+    def test_the_caption_read_back_is_scored_against_the_cue_text(self):
+        d = Path(tempfile.mkdtemp(prefix="ocr-"))
+        self.addCleanup(shutil.rmtree, d, True)
+        r = capmeasure._ocr(_FakeCtx("Nothing works yet.\n"), self.img(), d / "o.png", "Nothing works yet.", 1.0, (200, 1100, 700, 1160))
+        self.assertGreaterEqual(r["score"], 0.99)
+        r = capmeasure._ocr(_FakeCtx("a different line of words entirely\n"), self.img(), d / "o.png", "Nothing works yet.", 1.0, (200, 1100, 700, 1160))
+        self.assertLess(r["score"], capmeasure.OCR_READ)
+
+    def test_a_failed_ocr_and_a_frame_with_no_caption_are_not_reads(self):
+        d = Path(tempfile.mkdtemp(prefix="ocr-"))
+        self.addCleanup(shutil.rmtree, d, True)
+        self.assertIsNone(capmeasure._ocr(_FakeCtx("", ok=False), self.img(), d / "o.png", "x y", 1.0, (200, 1100, 700, 1160))["score"])
+        self.assertEqual(capmeasure._ocr(_FakeCtx("anything"), self.img(), d / "o.png", "x y", 1.0, None)["score"], 0.0)
+
+
+class DaylibQcTests(Tmp):
+    """P13-CL-3 and P13-daylib-qc: the verifier does not take a producer's qc.json `pass` as the measurement."""
+    def ctx(self):
+        sh = ctxmod.Shared(self.root, "tq")
+        self.addCleanup(sh.close)
+        return ctxmod.Ctx(sh, "D1")
+
+    def pack(self, entries, sha_of_final=True, final=b"not really a video"):
+        self.put("07-outputs/acceptance-01/day01/v1/final-9x16.mp4", "x")
+        f = self.root / "07-outputs/acceptance-01/day01/v1/final-9x16.mp4"
+        f.write_bytes(final)
+        qc = {"sha256": sha256_file(f) if sha_of_final else "0" * 64, "checks": entries}
+        self.put("07-outputs/acceptance-01/day01/v1/qc.json", json.dumps(qc))
+
+    def all_pass(self, rubric):
+        return [{"id": i, "rubric": rubric, "pass": True, "level": "required"} for i in daylib.REQUIRED_QC[rubric]]
+
+    def test_every_pinned_qc_entry_names_the_measurement_that_covers_it(self):
+        pinned = {i for ids in daylib.REQUIRED_QC.values() for i in ids}
+        self.assertEqual(pinned - set(daylib.MEASURED), set(), "a required qc entry has no re-measurement named")
+        self.assertEqual(set(daylib.MEASURED) - pinned, set(), "MEASURED names an entry that is not pinned")
+
+    def test_a_producer_qc_of_all_passes_does_not_make_a_container_pass(self):
+        """The qc.json says every D1 entry passes; the file is not a video. The measuring parts fail; the row cannot pass on the qc.json."""
+        self.pack(self.all_pass("D1"))
+        c = self.ctx()
+        parts = daylib.container_parts(c, "v1")
+        self.assertFalse(all(ok for _n, ok, _d in parts))
+        self.assertTrue(any("ffprobe reads" in n and not ok for n, ok, _d in parts))
+        n, ok, _d = daylib.qc_part(c, "v1", "D1")
+        self.assertTrue(ok)                                   # structural: complete, bound, no producer failure ...
+        self.assertTrue(daylib.MEASURED["container.size"])    # ... and the credit comes only from the measuring parts above
+
+    def test_a_producer_failure_a_missing_entry_and_a_stale_hash_each_fail_the_part(self):
+        ents = self.all_pass("D1")
+        ents[0]["pass"] = False
+        self.pack(ents)
+        self.assertFalse(daylib.qc_part(self.ctx(), "v1", "D1")[1])
+        self.pack(self.all_pass("D1")[1:])
+        self.assertFalse(daylib.qc_part(self.ctx(), "v1", "D1")[1])
+        self.pack(self.all_pass("D1"), sha_of_final=False)
+        self.assertFalse(daylib.qc_part(self.ctx(), "v1", "D1")[1])
+
+    def test_a_required_entry_with_no_named_measurement_fails_the_part(self):
+        self.pack(self.all_pass("D1"))
+        with mock.patch.dict(daylib.MEASURED, clear=False):
+            gone = daylib.MEASURED.pop("container.audio")
+            try:
+                n, ok, d = daylib.qc_part(self.ctx(), "v1", "D1")
+            finally:
+                daylib.MEASURED["container.audio"] = gone
+        self.assertFalse(ok)
+        self.assertIn("container.audio", d)
+
+    def test_a_black_wrong_size_video_fails_the_measured_container_parts(self):
+        import shutil as sh_
+        if not sh_.which("ffmpeg"):
+            self.skipTest("ffmpeg missing")
+        d = self.root / "07-outputs/acceptance-01/day01/v1"
+        d.mkdir(parents=True)
+        r = __import__("subprocess").run(["ffmpeg", "-nostdin", "-loglevel", "error", "-y", "-f", "lavfi", "-i", "color=black:s=320x240:d=1",
+                                           "-f", "lavfi", "-i", "anullsrc=r=44100", "-t", "1", "-c:v", "libx264", "-c:a", "aac", str(d / "final-9x16.mp4")])
+        self.assertEqual(r.returncode, 0)
+        qc = {"sha256": sha256_file(d / "final-9x16.mp4"), "checks": self.all_pass("D1")}
+        self.put("07-outputs/acceptance-01/day01/v1/qc.json", json.dumps(qc))
+        parts = daylib.container_parts(self.ctx(), "v1")
+        failed = [n for n, ok, _d in parts if not ok]
+        self.assertTrue(any("1080x1920" in n for n in failed), failed)
+        self.assertTrue(any("30 fps" in n or "AAC 48" in n for n in failed), failed)
+
+
+class PytestPartTests(Tmp):
+    """P13-CL-4: a green pytest run is not proof that the tests a row needs ran."""
+    def ctx(self):
+        sh = ctxmod.Shared(self.root, "tpy")
+        self.addCleanup(sh.close)
+        return ctxmod.Ctx(sh, "B1")
+
+    def run_part(self, body, **kw):
+        self.put("pt/test_sample.py", body)
+        return checklib.pytest_part(self.ctx(), "sample", "pt/test_sample.py", **kw)
+
+    GOOD = "def test_alpha():\n    assert True\n\ndef test_beta():\n    assert True\n"
+
+    def test_the_named_tests_must_have_run_and_passed(self):
+        _n, ok, d = self.run_part(self.GOOD, min_tests=2, require=("test_alpha", "test_beta"))
+        self.assertTrue(ok, d)
+        _n, ok, d = self.run_part(self.GOOD, min_tests=2, require=("test_alpha", "test_gamma"))
+        self.assertFalse(ok)
+        self.assertIn("test_gamma", d)
+
+    def test_a_skipped_or_expected_failed_named_test_is_not_a_pass(self):
+        body = ("import pytest\n\ndef test_alpha():\n    assert True\n\n@pytest.mark.skip(reason='later')\ndef test_beta():\n    assert False\n")
+        _n, ok, d = self.run_part(body, min_tests=1, require=("test_alpha", "test_beta"))
+        self.assertFalse(ok, d)
+        body = "def test_alpha():\n    assert True\n"
+        _n, ok, d = self.run_part(body, min_tests=1, extra=("-k", "nomatch"))               # everything deselected: nothing ran
+        self.assertFalse(ok, d)
+
+    def test_a_failing_test_fails_the_part_even_when_the_named_ones_passed(self):
+        body = self.GOOD + "\ndef test_broken():\n    assert False\n"
+        _n, ok, d = self.run_part(body, min_tests=2, require=("test_alpha",))
+        self.assertFalse(ok)
+
+    def test_every_row_that_runs_pytest_names_its_tests(self):
+        """The caller passes `require`: no check file calls pytest_part without naming what must run."""
+        import re as re_
+        bare = []
+        for f in sorted((REAL_ROOT / "08-audit" / "checks").glob("*.py")):
+            t = f.read_text(encoding="utf-8")
+            for m in re_.finditer(r"pytest_part\((?:[^()]|\([^()]*\))*\)", t):
+                if "require=" not in m.group(0) and "needed" not in m.group(0):
+                    bare.append(f.name)
+        self.assertEqual(bare, [])
 
 
 class Hg4ReceiptTests(Tmp):

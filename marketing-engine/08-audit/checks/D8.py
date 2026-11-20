@@ -3,13 +3,26 @@ and re-hashed to it; review.html is offline (parsed: no external src, link, post
 and complete (sections, nine named rules, every edl cut at the same time with a defined and called replayCut, IG and TikTok overlays, restore
 box, local links resolve). v2 and v3 are real new versions with the earlier ones intact (change requests mapped by from and to version), the
 v1 approval cannot carry to v2 (the approval demo is re-run here against copies in a scratch root), a killed render replays to one file, and
-the cut pipeline tests pass. Human half: the timed 90 s test by a person who did not build the pack."""
+the cut pipeline tests pass. Human half: the timed 90 s test by a person who did not build the pack.
+P13-D8-7: the timing claims are measured here, not read from change-request-v*.json or recovery-test.json. The check builds a scratch engine root
+(the real code, brand, templates and raw footage linked in; a copy of the v1 pack, the data folder and the transcript cache), runs the real
+`engine cut revise` twice ("use L3-t3" for v2, "restore the word at 00:08" for v3) and `engine cut recover`, and times each with its own clock
+against the rubric limits (v2 600 s, v3 300 s). The scratch packs must verify, differ from their base, keep v1 intact and show the requested
+change in the edit list; the kill-and-replay must leave no final after the kill and one canonical file after the replay."""
 import json
+import os
 import re
 import shutil
+import time
 from html.parser import HTMLParser
 
 from verify import checklib, daylib
+
+
+# Cut-pipeline tests this row needs by name; pytest_part requires each to have run and passed.
+D8_REQUIRED = ("test_cuts_on_frame_grid_and_no_word_cut", "test_same_inputs_same_edl", "test_bad_decode_publishes_nothing",
+               "test_changed_byte_in_any_file_fails", "test_intact_pack_verifies", "test_block_patch_applies_exactly_once_and_twice_fails",
+               "test_a_tick_written_into_redactions_is_refused", "test_pause_without_margin_refuses")
 
 PACK = ["manifest.json", "cut-sheet.md", "edl.json", "qc.json", "judge.json", "redactions.json", "rights.json", "cover.png", "proxy-480.mp4",
         "captions.vtt", "caption-ig.txt", "caption-tiktok.txt", "post-checklist.md", "review.html", "final-9x16.mp4", "proof-shot.png"]
@@ -171,6 +184,92 @@ def approval_part(ctx):
             "exists, v2 allowed by its own reply, and the tick follows the ledger", ok, detail)
 
 
+def scratch_root(ctx, tmp):
+    """A scratch engine root: code, brand, stack, templates and the raw footage are links to the real ones; data, the transcript cache and the v1 pack are copies."""
+    for d in ("bin", "00-research", "01-plan", "02-stack", "03-pipelines", "04-agents", "05-brand", "06-templates", "08-audit"):
+        if ctx.path(d).exists():
+            os.symlink(ctx.path(d), tmp / d)
+    shutil.copytree(ctx.path("data"), tmp / "data", symlinks=True)
+    (tmp / "assets" / "renders" / "day-01").mkdir(parents=True)
+    os.symlink(ctx.path("assets/raw"), tmp / "assets" / "raw")
+    for extra in ("INDEX.json",):
+        if ctx.path(f"assets/{extra}").is_file():
+            shutil.copy(ctx.path(f"assets/{extra}"), tmp / "assets" / extra)
+    shutil.copytree(ctx.path("assets/renders/day-01/_cache"), tmp / "assets" / "renders" / "day-01" / "_cache")
+    shutil.copytree(ctx.path(daylib.rel("v1")), tmp / daylib.DAY / "v1", symlinks=True)
+    return tmp
+
+
+def retime_parts(ctx):
+    """Re-time a two-step change request and a kill-and-replay in a scratch root, measured by this check's clock."""
+    parts = []
+    tmp = checklib.tempdir("d8-retime-")
+    eng = [str(ctx.path("bin/engine")), "--root", str(tmp)]
+    out = {}
+    try:
+        scratch_root(ctx, tmp)
+        day = tmp / daylib.DAY
+        for ver, note, limit in ((2, "use L3-t3", 600), (3, "restore the word at 00:08", 300)):
+            t0 = time.monotonic()
+            c = ctx.sh(eng + ["cut", "revise", "--day", "01", "--note", note], timeout=limit + 600, cache=False)
+            wall = round(time.monotonic() - t0, 1)
+            out[ver] = (c, wall, limit)
+        for ver, (c, wall, limit) in out.items():
+            base = day / f"v{ver - 1}"
+            new = day / f"v{ver}"
+            cr = {}
+            try:
+                cr = json.loads((day / f"change-request-v{ver}.json").read_text())
+            except (OSError, ValueError):
+                pass
+            fin_new, fin_base = new / "final-9x16.mp4", base / "final-9x16.mp4"
+            edl_new = json.loads((new / "edl.json").read_text()) if (new / "edl.json").is_file() else {}
+            edl_base = json.loads((base / "edl.json").read_text()) if (base / "edl.json").is_file() else {}
+            made = fin_new.is_file() and fin_base.is_file() and ctx_sha(fin_new) != ctx_sha(fin_base)
+            if ver == 2:
+                pn, pb = edl_new.get("picked_takes") or [], edl_base.get("picked_takes") or []
+                changed = "L3-t3" in pn and pn != pb
+                what = "the L3 take in edl.json is the one asked for (L3-t3) and the take list differs from the base"
+            else:
+                before, after = (edl_base.get("settings") or {}).get("restore_src", []), (edl_new.get("settings") or {}).get("restore_src", [])
+                changed = len(after) > len(before)
+                what = "the restore point was added to edl.json settings.restore_src"
+            vp = ctx_verify(new)
+            parts.append((f"v{ver} made by `engine cut revise` in a scratch root in {limit} s or less, timed by this check (limit {limit} s): {what}; new pack verifies, v{ver - 1} untouched, a new file",
+                          c.rc == 0 and not c.timed_out and wall <= limit and made and changed and vp and cr.get("v1_unchanged") is True,
+                          f"exit {c.rc}; wall {wall} s (pipeline says {cr.get('wall_s')}); new final {made}; change shown {changed}; pack verifies {vp}; base intact {cr.get('v1_unchanged')}"))
+        t0 = time.monotonic()
+        rc = ctx.sh(eng + ["cut", "recover", "--day", "01"], timeout=1800, cache=False)
+        rwall = round(time.monotonic() - t0, 1)
+        try:
+            rt = json.loads((day / "recovery-test.json").read_text())
+        except (OSError, ValueError):
+            rt = {}
+        rp, ak, er = rt.get("replay", {}) or {}, rt.get("after_kill", {}) or {}, rt.get("edl_replay") or {}
+        parts.append(("kill-and-replay re-run here in a scratch root: a render killed with SIGKILL leaves no final, the replay gives one canonical file that decodes, same EDL, no model call (recovery-test.json written by this run)",
+                      rc.rc == 0 and rt.get("ok") is True and ak.get("final_exists") is False and rp.get("files_in_out_dir") == ["final-9x16.mp4"] and not rp.get("partials_left")
+                      and rp.get("decodes") is True and er.get("identical_edl") is True and er.get("model_calls") == 0,
+                      f"exit {rc.rc}; wall {rwall} s; killed after {ak.get('killed_after_s')} s, final after kill {ak.get('final_exists')}; replay files {rp.get('files_in_out_dir')}; edl identical {er.get('identical_edl')}"))
+    except Exception as exc:  # noqa: BLE001 - a timing run that cannot run proves nothing
+        parts.append(("v2, v3 and the kill-and-replay re-timed in a scratch root", False, f"{type(exc).__name__}: {str(exc)[:160]}"))
+    finally:
+        checklib.rmtree(tmp)
+    return parts
+
+
+def ctx_sha(p):
+    import hashlib
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def ctx_verify(pack):
+    from cut import run as runmod
+    try:
+        return bool(runmod.verify_pack(pack).get("ok"))
+    except Exception:  # noqa: BLE001
+        return False
+
+
 def run(ctx):
     parts = []
     vs = daylib.versions(ctx)
@@ -188,9 +287,11 @@ def run(ctx):
     rt = ctx.json(f"{daylib.DAY}/recovery-test.json", {}) or {}
     rp, ak = rt.get("replay", {}) or {}, rt.get("after_kill", {}) or {}
     er = rt.get("edl_replay") or {}
-    parts.append(("a killed render leaves no final, and the replay gives one canonical file: nothing partial left, same EDL, no model call",
+    parts.append(("recovery-test.json on record (written by `engine cut recover`) shows a killed render leaves no final, and the replay one canonical file: nothing partial left, same EDL, no model call",
                   rt.get("ok") is True and ak.get("final_exists") is False and rp.get("files_in_out_dir") == ["final-9x16.mp4"] and not rp.get("partials_left")
                   and rp.get("decodes") is True and er.get("identical_edl") is True and er.get("model_calls") == 0,
                   f"kill exit {ak.get('exit')}, replay files {rp.get('files_in_out_dir')}, edl identical {er.get('identical_edl')}"))
-    parts.append(checklib.pytest_part(ctx, "pytest 03-pipelines/cut/tests (revise, replay, pack, review page)", "03-pipelines/cut/tests", min_tests=20))
+    parts.extend(retime_parts(ctx))
+    parts.append(checklib.pytest_part(ctx, "pytest 03-pipelines/cut/tests (revise, replay, pack, review page)", "03-pipelines/cut/tests", min_tests=20,
+                                      require=D8_REQUIRED))
     return checklib.human(ctx, parts, record_ids=("D8-timed-review",), who="a reviewer who did not build the pack, plus a second person with a stopwatch")

@@ -1,15 +1,15 @@
 {
-  "actor": "engine verify (verify-20261119T204242Z-ad9d)",
+  "actor": "engine verify (verify-20261120T032859Z-870e)",
   "artefacts": [],
-  "blocker": "CODE gate: BLOCK findings against this file are still open: ['P13-D2-3']",
+  "blocker": "CODE gate: 08-audit/checks/D2.py changed since its Sol review (record 69886220f587, now 85da5ecd6d0f)",
   "check_file": "08-audit/checks/D2.py",
-  "checked_at": "2026-11-19T20:43:45Z",
+  "checked_at": "2026-11-20T03:29:31Z",
   "code_gate": {
-    "check_sha256": "69886220f587c4cb23094414122cb388cd7522675eed2dd5d49d664ead8af4e4",
+    "check_sha256": "85da5ecd6d0f12c0cbaeb555eb12cbb4cc291f17c3a41d7c03deec66bda92fae",
     "core_ok": false,
-    "core_reason": "BLOCK findings against this file are still open: ['P13-CL-3', 'P13-CL-4', 'P13-CG-3', 'P13-daylib-qc']",
+    "core_reason": "the verifier core changed since its Sol review: ['03-pipelines/verify/astra.py', '03-pipelines/verify/capmeasure.py', '03-pipelines/verify/checklib.py', '03-pipelines/verify/cli.py', '03-pipelines/verify/codegate.py', '03-pipelines/verify/ctx.py']",
     "ok": false,
-    "reason": "BLOCK findings against this file are still open: ['P13-D2-3']"
+    "reason": "08-audit/checks/D2.py changed since its Sol review (record 69886220f587, now 85da5ecd6d0f)"
   },
   "command": "bin/engine verify D2",
   "commands": [
@@ -24,8 +24,8 @@
         "-show_streams",
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4"
       ],
-      "output_sha256": "63e11c02ca651f874c56def27d212491d875ff1113064cc58613cb9abf1d0c34",
-      "output_tail": "/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4\",\n        \"nb_streams\": 2,\n        \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"21.900000\",\n        \"size\": \"25266885\",\n        \"bit_rate\": \"9229912\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"isom\",\n            \"minor_version\": \"512\",\n            \"compatible_brands\": \"isomiso2avc1mp41\",\n            \"encoder\": \"Lavf63.1.102\"\n        }\n    }\n}\n",
+      "output_sha256": "a8d2daa8df727c21f49064a2728c131b12ba09ad7479b36d489f440869cdc8ee",
+      "output_tail": "/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4\",\n        \"nb_streams\": 2,\n        \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"21.900000\",\n        \"size\": \"24786580\",\n        \"bit_rate\": \"9054458\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"isom\",\n            \"minor_version\": \"512\",\n            \"compatible_brands\": \"isomiso2avc1mp41\",\n            \"encoder\": \"Lavf63.1.102\"\n        }\n    }\n}\n",
       "rc": 0,
       "secs": 0.0,
       "timed_out": false,
@@ -44,10 +44,10 @@
         "null",
         "-"
       ],
-      "output_sha256": "08b1d60266626ac34e8210febfa4a05eb3b3038ef6ad7a845ee300c78700bf15",
-      "output_tail": "9300a640] silence_end: 16.505875 | silence_duration: 0.219708\n[Parsed_silencedetect_0 @ 0xb9300a640] silence_start: 17.386583\n[Parsed_silencedetect_0 @ 0xb9300a640] silence_end: 17.601354 | silence_duration: 0.214771\n[Parsed_silencedetect_0 @ 0xb9300a640] silence_start: 20.759167\n[Parsed_silencedetect_0 @ 0xb9300a640] silence_end: 21.9 | silence_duration: 1.140833\n[out#0/null @ 0xb93008a80] video:272KiB audio:2053KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nframe=  657 fps=0.0 q=-0.0 Lsize=N/A time=00:00:21.90 bitrate=N/A speed=57.9x elapsed=0:00:00.37    \n",
+      "output_sha256": "13426c1448784b482bd46b05e104f811a235db174a3ae0fcbfa0df0dd3ddede0",
+      "output_tail": "b9041ec0] silence_end: 16.505875 | silence_duration: 0.219646\n[Parsed_silencedetect_0 @ 0xab9041ec0] silence_start: 17.386583\n[Parsed_silencedetect_0 @ 0xab9041ec0] silence_end: 17.601354 | silence_duration: 0.214771\n[Parsed_silencedetect_0 @ 0xab9041ec0] silence_start: 20.757958\n[Parsed_silencedetect_0 @ 0xab9041ec0] silence_end: 21.9 | silence_duration: 1.142042\n[out#0/null @ 0xab9040300] video:272KiB audio:2053KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nframe=  657 fps=0.0 q=-0.0 Lsize=N/A time=00:00:21.90 bitrate=N/A speed=44.4x elapsed=0:00:00.49    \n",
       "rc": 0,
-      "secs": 0.4,
+      "secs": 0.5,
       "timed_out": false,
       "truncated": false
     },
@@ -65,10 +65,10 @@
         "null",
         "-"
       ],
-      "output_sha256": "7b52cb9e167416e47d6f4004bde07e26a5147a064b04d0f597d939cf4f945d8e",
-      "output_tail": "ult)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x81b020a80] n_samples: 1051200\n[Parsed_volumedetect_0 @ 0x81b020a80] mean_volume: -13.8 dB\n[Parsed_volumedetect_0 @ 0x81b020a80] max_volume: -1.4 dB\n[Parsed_volumedetect_0 @ 0x81b020a80] histogram_1db: 919\n[Parsed_volumedetect_0 @ 0x81b020a80] histogram_2db: 3897\n[out#0/null @ 0x81b020300] video:0KiB audio:2053KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:21.90 bitrate=N/A speed=1.98e+03x elapsed=0:00:00.01    \n",
+      "output_sha256": "91794fa01fd63a8747b61cc893ce0533a36512d8499cb9d1e92d35bf5915a39f",
+      "output_tail": "efault)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x79f024a80] n_samples: 1051200\n[Parsed_volumedetect_0 @ 0x79f024a80] mean_volume: -13.8 dB\n[Parsed_volumedetect_0 @ 0x79f024a80] max_volume: -1.4 dB\n[Parsed_volumedetect_0 @ 0x79f024a80] histogram_1db: 828\n[Parsed_volumedetect_0 @ 0x79f024a80] histogram_2db: 3538\n[out#0/null @ 0x79f024300] video:0KiB audio:2053KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:21.90 bitrate=N/A speed=1e+03x elapsed=0:00:00.02    \n",
       "rc": 0,
-      "secs": 0.0,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -90,8 +90,8 @@
         "null",
         "-"
       ],
-      "output_sha256": "d3d419721a0de908bfaa5208affebc99692a1c5accfbdcdbefca559a9e6d45bf",
-      "output_tail": "eam #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0xb6f044a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0xb6f044a80] mean_volume: -54.5 dB\n[Parsed_volumedetect_0 @ 0xb6f044a80] max_volume: -42.2 dB\n[Parsed_volumedetect_0 @ 0xb6f044a80] histogram_42db: 3\n[out#0/null @ 0xb6f044300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=43.3x elapsed=0:00:00.00    \n",
+      "output_sha256": "3287843da51f8b2a09b36504ea686c2c1c8735b631630c28522ce006b97f27df",
+      "output_tail": "eam #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x96b418a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x96b418a80] mean_volume: -54.5 dB\n[Parsed_volumedetect_0 @ 0x96b418a80] max_volume: -42.4 dB\n[Parsed_volumedetect_0 @ 0x96b418a80] histogram_42db: 3\n[out#0/null @ 0x96b418300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=33.6x elapsed=0:00:00.00    \n",
       "rc": 0,
       "secs": 0.0,
       "timed_out": false,
@@ -115,8 +115,8 @@
         "null",
         "-"
       ],
-      "output_sha256": "4616c3ffb21fde4ba6372532e8dcbc076b530e44eff797f88cc789664d260c0d",
-      "output_tail": "eam #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x881044a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x881044a80] mean_volume: -55.9 dB\n[Parsed_volumedetect_0 @ 0x881044a80] max_volume: -43.3 dB\n[Parsed_volumedetect_0 @ 0x881044a80] histogram_43db: 4\n[out#0/null @ 0x881044300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=51.4x elapsed=0:00:00.00    \n",
+      "output_sha256": "b5fcda7f4633a9868118b418eb0aac6b8a74175906161d49cec6defa843797aa",
+      "output_tail": "eam #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x809040a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x809040a80] mean_volume: -55.9 dB\n[Parsed_volumedetect_0 @ 0x809040a80] max_volume: -43.4 dB\n[Parsed_volumedetect_0 @ 0x809040a80] histogram_43db: 4\n[out#0/null @ 0x809040300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=37.6x elapsed=0:00:00.00    \n",
       "rc": 0,
       "secs": 0.0,
       "timed_out": false,
@@ -140,8 +140,8 @@
         "null",
         "-"
       ],
-      "output_sha256": "8e5b43b1bfea692671bfd9234c60f1b8103c650fd2959a315e2a66b2599c0950",
-      "output_tail": "am #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x9cb040a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x9cb040a80] mean_volume: -54.5 dB\n[Parsed_volumedetect_0 @ 0x9cb040a80] max_volume: -43.0 dB\n[Parsed_volumedetect_0 @ 0x9cb040a80] histogram_43db: 10\n[out#0/null @ 0x9cb040300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=26.7x elapsed=0:00:00.00    \n",
+      "output_sha256": "1e1702a2d44725e962697e2ef8bda81a3c265c52d7e4d21999597668be3c974d",
+      "output_tail": "am #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0xcbf040a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0xcbf040a80] mean_volume: -54.5 dB\n[Parsed_volumedetect_0 @ 0xcbf040a80] max_volume: -43.0 dB\n[Parsed_volumedetect_0 @ 0xcbf040a80] histogram_43db: 10\n[out#0/null @ 0xcbf040300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=17.2x elapsed=0:00:00.00    \n",
       "rc": 0,
       "secs": 0.0,
       "timed_out": false,
@@ -165,8 +165,8 @@
         "null",
         "-"
       ],
-      "output_sha256": "608f2ede2c50be49dba302c9a5d38d0f2f4158375291b94f9c20c947711a1460",
-      "output_tail": "8 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0xb05044a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0xb05044a80] mean_volume: -52.4 dB\n[Parsed_volumedetect_0 @ 0xb05044a80] max_volume: -38.9 dB\n[Parsed_volumedetect_0 @ 0xb05044a80] histogram_38db: 2\n[Parsed_volumedetect_0 @ 0xb05044a80] histogram_39db: 5\n[out#0/null @ 0xb05044300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=47.2x elapsed=0:00:00.00    \n",
+      "output_sha256": "2b06f405b87840cac2ae8a9be5bab8d2c2d03b40cd49a9dab5d221a356b480d1",
+      "output_tail": "8 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0xab9040a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0xab9040a80] mean_volume: -52.4 dB\n[Parsed_volumedetect_0 @ 0xab9040a80] max_volume: -38.9 dB\n[Parsed_volumedetect_0 @ 0xab9040a80] histogram_38db: 2\n[Parsed_volumedetect_0 @ 0xab9040a80] histogram_39db: 6\n[out#0/null @ 0xab9040300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=35.9x elapsed=0:00:00.00    \n",
       "rc": 0,
       "secs": 0.0,
       "timed_out": false,
@@ -190,8 +190,8 @@
         "null",
         "-"
       ],
-      "output_sha256": "83cabaac59abce15a959842bce6fef5c1d365ec3ecda41c23e178b899a0b3bdb",
-      "output_tail": "am #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0xbff009080] n_samples: 3840\n[Parsed_volumedetect_0 @ 0xbff009080] mean_volume: -54.6 dB\n[Parsed_volumedetect_0 @ 0xbff009080] max_volume: -44.0 dB\n[Parsed_volumedetect_0 @ 0xbff009080] histogram_44db: 17\n[out#0/null @ 0xbff008900] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=27.9x elapsed=0:00:00.00    \n",
+      "output_sha256": "aac0025ce1ca51c32b342fd6645e1180ea95f383ca532258c996fd04255657c2",
+      "output_tail": "eam #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x7d3040a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x7d3040a80] mean_volume: -54.6 dB\n[Parsed_volumedetect_0 @ 0x7d3040a80] max_volume: -43.9 dB\n[Parsed_volumedetect_0 @ 0x7d3040a80] histogram_43db: 3\n[out#0/null @ 0x7d3040300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=20.6x elapsed=0:00:00.00    \n",
       "rc": 0,
       "secs": 0.0,
       "timed_out": false,
@@ -215,10 +215,183 @@
         "null",
         "-"
       ],
-      "output_sha256": "7a391871c5822935f3b17e827e5f44125005659f63a648e5fb5879e13f38f6dd",
-      "output_tail": "vc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x957044a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x957044a80] mean_volume: -54.6 dB\n[Parsed_volumedetect_0 @ 0x957044a80] max_volume: -42.4 dB\n[Parsed_volumedetect_0 @ 0x957044a80] histogram_42db: 1\n[Parsed_volumedetect_0 @ 0x957044a80] histogram_43db: 1\n[Parsed_volumedetect_0 @ 0x957044a80] histogram_44db: 10\n[out#0/null @ 0x957044300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=31.4x elapsed=0:00:00.00    \n",
+      "output_sha256": "d5fff4c08910565eb55d9835a8115ddd45f007eded8b53d2201443295afc271c",
+      "output_tail": "8 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x93f040a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x93f040a80] mean_volume: -54.6 dB\n[Parsed_volumedetect_0 @ 0x93f040a80] max_volume: -42.9 dB\n[Parsed_volumedetect_0 @ 0x93f040a80] histogram_42db: 1\n[Parsed_volumedetect_0 @ 0x93f040a80] histogram_43db: 3\n[out#0/null @ 0x93f040300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=25.2x elapsed=0:00:00.00    \n",
       "rc": 0,
       "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostats",
+        "-hide_banner",
+        "-v",
+        "error",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4",
+        "-an",
+        "-vf",
+        "fps=30,scale=108:192,format=gray,tblend=all_mode=difference,signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=-",
+        "-f",
+        "null",
+        "-"
+      ],
+      "output_sha256": "06af0be75b245d6205793e825bc755ef906a350ab88fe785c5c9133193abe7d6",
+      "output_tail": "alstats.YAVG=0.0973187\nframe:648  pts:649     pts_time:21.633333\nlavfi.signalstats.YAVG=0.0591242\nframe:649  pts:650     pts_time:21.666667\nlavfi.signalstats.YAVG=1.16416\nframe:650  pts:651     pts_time:21.7\nlavfi.signalstats.YAVG=0.206501\nframe:651  pts:652     pts_time:21.733333\nlavfi.signalstats.YAVG=0.35735\nframe:652  pts:653     pts_time:21.766667\nlavfi.signalstats.YAVG=1.34896\nframe:653  pts:654     pts_time:21.8\nlavfi.signalstats.YAVG=1.01283\nframe:654  pts:655     pts_time:21.833333\nlavfi.signalstats.YAVG=1.33179\nframe:655  pts:656     pts_time:21.866667\nlavfi.signalstats.YAVG=2.39009\n",
+      "rc": 0,
+      "secs": 0.6,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostats",
+        "-hide_banner",
+        "-ss",
+        "2.427",
+        "-t",
+        "0.08",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4",
+        "-vn",
+        "-af",
+        "volumedetect",
+        "-f",
+        "null",
+        "-"
+      ],
+      "output_sha256": "760456db3e9790357f9d4399c436a9bbf1f13fe2344dcdbdae5bad1d92cd0ca2",
+      "output_tail": "eam #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0xbe1040a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0xbe1040a80] mean_volume: -54.5 dB\n[Parsed_volumedetect_0 @ 0xbe1040a80] max_volume: -42.4 dB\n[Parsed_volumedetect_0 @ 0xbe1040a80] histogram_42db: 3\n[out#0/null @ 0xbe1040300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=35.8x elapsed=0:00:00.00    \n",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostats",
+        "-hide_banner",
+        "-ss",
+        "6.460",
+        "-t",
+        "0.08",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4",
+        "-vn",
+        "-af",
+        "volumedetect",
+        "-f",
+        "null",
+        "-"
+      ],
+      "output_sha256": "6d278627ef29dec93228bdba8f126260bedc876df329bd2251824a9a57e020de",
+      "output_tail": "eam #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x745044a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x745044a80] mean_volume: -55.9 dB\n[Parsed_volumedetect_0 @ 0x745044a80] max_volume: -43.4 dB\n[Parsed_volumedetect_0 @ 0x745044a80] histogram_43db: 4\n[out#0/null @ 0x745044300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=2.44x elapsed=0:00:00.03    \n",
+      "rc": 0,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostats",
+        "-hide_banner",
+        "-ss",
+        "9.860",
+        "-t",
+        "0.08",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4",
+        "-vn",
+        "-af",
+        "volumedetect",
+        "-f",
+        "null",
+        "-"
+      ],
+      "output_sha256": "64c53f44b0f3286a348e75c1b69dcee13363b7b1d5aa5f2ff3460174100c417d",
+      "output_tail": "am #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0xc89040a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0xc89040a80] mean_volume: -54.5 dB\n[Parsed_volumedetect_0 @ 0xc89040a80] max_volume: -43.0 dB\n[Parsed_volumedetect_0 @ 0xc89040a80] histogram_43db: 10\n[out#0/null @ 0xc89040300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=2.23x elapsed=0:00:00.03    \n",
+      "rc": 0,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostats",
+        "-hide_banner",
+        "-ss",
+        "12.060",
+        "-t",
+        "0.08",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4",
+        "-vn",
+        "-af",
+        "volumedetect",
+        "-f",
+        "null",
+        "-"
+      ],
+      "output_sha256": "d2f569c1e524f42f379215185a34ba59fe88e04d6c3e46d26ae465493c1d969d",
+      "output_tail": "8 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0xa33040a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0xa33040a80] mean_volume: -52.4 dB\n[Parsed_volumedetect_0 @ 0xa33040a80] max_volume: -38.9 dB\n[Parsed_volumedetect_0 @ 0xa33040a80] histogram_38db: 2\n[Parsed_volumedetect_0 @ 0xa33040a80] histogram_39db: 6\n[out#0/null @ 0xa33040300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=22.7x elapsed=0:00:00.00    \n",
+      "rc": 0,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostats",
+        "-hide_banner",
+        "-ss",
+        "14.860",
+        "-t",
+        "0.08",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4",
+        "-vn",
+        "-af",
+        "volumedetect",
+        "-f",
+        "null",
+        "-"
+      ],
+      "output_sha256": "489bea428307a29b5c40b34069d33b23e67479e2060ae150858ab29d9249dd11",
+      "output_tail": "eam #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x9c3020a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x9c3020a80] mean_volume: -54.6 dB\n[Parsed_volumedetect_0 @ 0x9c3020a80] max_volume: -43.9 dB\n[Parsed_volumedetect_0 @ 0x9c3020a80] histogram_43db: 3\n[out#0/null @ 0x9c3020300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=11.3x elapsed=0:00:00.00    \n",
+      "rc": 0,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostats",
+        "-hide_banner",
+        "-ss",
+        "19.027",
+        "-t",
+        "0.08",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4",
+        "-vn",
+        "-af",
+        "volumedetect",
+        "-f",
+        "null",
+        "-"
+      ],
+      "output_sha256": "1f1e825844c2daed5c75f279e343fda34cdc01607e492a4591858086caa57ce8",
+      "output_tail": "8 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0xb2f040a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0xb2f040a80] mean_volume: -54.6 dB\n[Parsed_volumedetect_0 @ 0xb2f040a80] max_volume: -42.9 dB\n[Parsed_volumedetect_0 @ 0xb2f040a80] histogram_42db: 1\n[Parsed_volumedetect_0 @ 0xb2f040a80] histogram_43db: 3\n[out#0/null @ 0xb2f040300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=12.6x elapsed=0:00:00.00    \n",
+      "rc": 0,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -235,10 +408,10 @@
         "null",
         "-"
       ],
-      "output_sha256": "4075f3f100bb6c20eb250f41cd098e059879d67a70ee2ade303a3d7c9b77d932",
-      "output_tail": "progressive), 1080x1920 [SAR 1:1 DAR 9:16], q=2-31, 200 kb/s, 30 fps, 30 tbn (default)\n    Metadata:\n      encoder         : Lavc63.1.102 wrapped_avframe\n      handler_name    : VideoHandler\n  Stream #0:1(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[out#0/null @ 0x8f5008a80] video:272KiB audio:2053KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nframe=  657 fps=0.0 q=-0.0 Lsize=N/A time=00:00:21.90 bitrate=N/A speed=57.6x elapsed=0:00:00.38    \n",
+      "output_sha256": "787b76dccc59ec3000778cbc1712f042f061d442a9130fc4792ac7d60df8da63",
+      "output_tail": "progressive), 1080x1920 [SAR 1:1 DAR 9:16], q=2-31, 200 kb/s, 30 fps, 30 tbn (default)\n    Metadata:\n      encoder         : Lavc63.1.102 wrapped_avframe\n      handler_name    : VideoHandler\n  Stream #0:1(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[out#0/null @ 0xa09020300] video:272KiB audio:2053KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nframe=  657 fps=610 q=-0.0 Lsize=N/A time=00:00:21.90 bitrate=N/A speed=20.3x elapsed=0:00:01.07    \n",
       "rc": 0,
-      "secs": 0.4,
+      "secs": 1.2,
       "timed_out": false,
       "truncated": false
     },
@@ -255,10 +428,28 @@
         "null",
         "-"
       ],
-      "output_sha256": "2c4b83cfff9b3120a98137dfc120e4bcdc38d1bb0e63130fc59c59b587a60a98",
-      "output_tail": "progressive), 1080x1920 [SAR 1:1 DAR 9:16], q=2-31, 200 kb/s, 30 fps, 30 tbn (default)\n    Metadata:\n      encoder         : Lavc63.1.102 wrapped_avframe\n      handler_name    : VideoHandler\n  Stream #0:1(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[out#0/null @ 0x7ab008a80] video:272KiB audio:2053KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nframe=  657 fps=0.0 q=-0.0 Lsize=N/A time=00:00:21.90 bitrate=N/A speed=32.7x elapsed=0:00:00.66    \n",
+      "output_sha256": "2c034205ed6bd875695bc7bfde6cd0224f04e453522509ec350d2a4a3b32b776",
+      "output_tail": "progressive), 1080x1920 [SAR 1:1 DAR 9:16], q=2-31, 200 kb/s, 30 fps, 30 tbn (default)\n    Metadata:\n      encoder         : Lavc63.1.102 wrapped_avframe\n      handler_name    : VideoHandler\n  Stream #0:1(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[out#0/null @ 0xb05040300] video:272KiB audio:2053KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nframe=  657 fps=346 q=-0.0 Lsize=N/A time=00:00:21.90 bitrate=N/A speed=11.5x elapsed=0:00:01.89    \n",
       "rc": 0,
-      "secs": 0.7,
+      "secs": 2.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-print_format",
+        "json",
+        "-show_format",
+        "-show_streams",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4"
+      ],
+      "output_sha256": "a8d2daa8df727c21f49064a2728c131b12ba09ad7479b36d489f440869cdc8ee",
+      "output_tail": "/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4\",\n        \"nb_streams\": 2,\n        \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"21.900000\",\n        \"size\": \"24786580\",\n        \"bit_rate\": \"9054458\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"isom\",\n            \"minor_version\": \"512\",\n            \"compatible_brands\": \"isomiso2avc1mp41\",\n            \"encoder\": \"Lavf63.1.102\"\n        }\n    }\n}\n",
+      "rc": 0,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -273,8 +464,8 @@
         "-show_streams",
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v2/final-9x16.mp4"
       ],
-      "output_sha256": "1dc23f58b7574d6bb7df02d10e6d816022b204e422026e393aba0841b518fd31",
-      "output_tail": "/marketing-engine/07-outputs/acceptance-01/day01/v2/final-9x16.mp4\",\n        \"nb_streams\": 2,\n        \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"21.800000\",\n        \"size\": \"25364143\",\n        \"bit_rate\": \"9307942\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"isom\",\n            \"minor_version\": \"512\",\n            \"compatible_brands\": \"isomiso2avc1mp41\",\n            \"encoder\": \"Lavf63.1.102\"\n        }\n    }\n}\n",
+      "output_sha256": "3f09f4956c2129de7e9665a8dd8b692490d0ce69ead751f612be85135b4dd10a",
+      "output_tail": "/marketing-engine/07-outputs/acceptance-01/day01/v2/final-9x16.mp4\",\n        \"nb_streams\": 2,\n        \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"21.800000\",\n        \"size\": \"24909902\",\n        \"bit_rate\": \"9141248\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"isom\",\n            \"minor_version\": \"512\",\n            \"compatible_brands\": \"isomiso2avc1mp41\",\n            \"encoder\": \"Lavf63.1.102\"\n        }\n    }\n}\n",
       "rc": 0,
       "secs": 0.0,
       "timed_out": false,
@@ -293,10 +484,10 @@
         "null",
         "-"
       ],
-      "output_sha256": "5c56467a9d8737616165f99e64c3f096015db4d41ee23dbbf916e75811e44199",
-      "output_tail": "89041ec0] silence_end: 16.405896 | silence_duration: 0.219708\n[Parsed_silencedetect_0 @ 0x789041ec0] silence_start: 17.286583\n[Parsed_silencedetect_0 @ 0x789041ec0] silence_end: 17.501354 | silence_duration: 0.214771\n[Parsed_silencedetect_0 @ 0x789041ec0] silence_start: 20.659167\n[Parsed_silencedetect_0 @ 0x789041ec0] silence_end: 21.8 | silence_duration: 1.140833\n[out#0/null @ 0x789040300] video:271KiB audio:2044KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nframe=  654 fps=0.0 q=-0.0 Lsize=N/A time=00:00:21.80 bitrate=N/A speed=57.7x elapsed=0:00:00.37    \n",
+      "output_sha256": "e4f89cb71479d1e73c7c325715783639bf04c35316b63ea0fba67a12dcccee04",
+      "output_tail": "4500a640] silence_end: 16.405875 | silence_duration: 0.219708\n[Parsed_silencedetect_0 @ 0x94500a640] silence_start: 17.286583\n[Parsed_silencedetect_0 @ 0x94500a640] silence_end: 17.501354 | silence_duration: 0.214771\n[Parsed_silencedetect_0 @ 0x94500a640] silence_start: 20.657958\n[Parsed_silencedetect_0 @ 0x94500a640] silence_end: 21.8 | silence_duration: 1.142042\n[out#0/null @ 0x945008a80] video:271KiB audio:2044KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nframe=  654 fps=0.0 q=-0.0 Lsize=N/A time=00:00:21.80 bitrate=N/A speed=27.9x elapsed=0:00:00.78    \n",
       "rc": 0,
-      "secs": 0.4,
+      "secs": 0.8,
       "timed_out": false,
       "truncated": false
     },
@@ -314,10 +505,10 @@
         "null",
         "-"
       ],
-      "output_sha256": "3544d69ef6541d149a286bf2b69f348dd6bf383f19f623ebd7b3cf0f3481a78a",
-      "output_tail": "ult)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0xadd040a80] n_samples: 1046400\n[Parsed_volumedetect_0 @ 0xadd040a80] mean_volume: -13.8 dB\n[Parsed_volumedetect_0 @ 0xadd040a80] max_volume: -1.5 dB\n[Parsed_volumedetect_0 @ 0xadd040a80] histogram_1db: 891\n[Parsed_volumedetect_0 @ 0xadd040a80] histogram_2db: 3845\n[out#0/null @ 0xadd040300] video:0KiB audio:2044KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:21.80 bitrate=N/A speed=2.02e+03x elapsed=0:00:00.01    \n",
+      "output_sha256": "edc7393907d36355b4a6d2c356569745d1c986326173df804127aa5d3a080ab9",
+      "output_tail": "ult)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0xa95040a80] n_samples: 1046400\n[Parsed_volumedetect_0 @ 0xa95040a80] mean_volume: -13.8 dB\n[Parsed_volumedetect_0 @ 0xa95040a80] max_volume: -1.5 dB\n[Parsed_volumedetect_0 @ 0xa95040a80] histogram_1db: 785\n[Parsed_volumedetect_0 @ 0xa95040a80] histogram_2db: 3478\n[out#0/null @ 0xa95040300] video:0KiB audio:2044KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:21.80 bitrate=N/A speed=1.21e+03x elapsed=0:00:00.01    \n",
       "rc": 0,
-      "secs": 0.0,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -339,8 +530,8 @@
         "null",
         "-"
       ],
-      "output_sha256": "998f57c3e1a714ca2853c0cacba1f920f1887f4bc316111614ee29f51fa69950",
-      "output_tail": "eam #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x703024a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x703024a80] mean_volume: -54.5 dB\n[Parsed_volumedetect_0 @ 0x703024a80] max_volume: -42.2 dB\n[Parsed_volumedetect_0 @ 0x703024a80] histogram_42db: 3\n[out#0/null @ 0x703024300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=44.1x elapsed=0:00:00.00    \n",
+      "output_sha256": "36698f8e8d8b7cc2799c37ab80a32da21fd740a65ced404b66bf3aa1fb12fa88",
+      "output_tail": "eam #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0xa15040a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0xa15040a80] mean_volume: -54.6 dB\n[Parsed_volumedetect_0 @ 0xa15040a80] max_volume: -42.3 dB\n[Parsed_volumedetect_0 @ 0xa15040a80] histogram_42db: 3\n[out#0/null @ 0xa15040300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=34.6x elapsed=0:00:00.00    \n",
       "rc": 0,
       "secs": 0.0,
       "timed_out": false,
@@ -364,8 +555,8 @@
         "null",
         "-"
       ],
-      "output_sha256": "9e4dd883766b3d3450daab8e19462e007f71d24d1d4a2c495926265864397bc6",
-      "output_tail": "8 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0xc65009080] n_samples: 3840\n[Parsed_volumedetect_0 @ 0xc65009080] mean_volume: -55.8 dB\n[Parsed_volumedetect_0 @ 0xc65009080] max_volume: -42.6 dB\n[Parsed_volumedetect_0 @ 0xc65009080] histogram_42db: 2\n[Parsed_volumedetect_0 @ 0xc65009080] histogram_43db: 7\n[out#0/null @ 0xc65008900] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=48.8x elapsed=0:00:00.00    \n",
+      "output_sha256": "b33889c9ea044f5edb6d40d2652f0d7b141f533b98b249511dee5fe7f8258e67",
+      "output_tail": "8 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x8b5009080] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x8b5009080] mean_volume: -55.8 dB\n[Parsed_volumedetect_0 @ 0x8b5009080] max_volume: -42.6 dB\n[Parsed_volumedetect_0 @ 0x8b5009080] histogram_42db: 2\n[Parsed_volumedetect_0 @ 0x8b5009080] histogram_43db: 5\n[out#0/null @ 0x8b5008900] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=39.9x elapsed=0:00:00.00    \n",
       "rc": 0,
       "secs": 0.0,
       "timed_out": false,
@@ -389,8 +580,8 @@
         "null",
         "-"
       ],
-      "output_sha256": "e163ce784b85fc993b9e787c3cffe24404cb45da415701c1051dac619123c9e7",
-      "output_tail": "eam #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x8c3024a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x8c3024a80] mean_volume: -54.3 dB\n[Parsed_volumedetect_0 @ 0x8c3024a80] max_volume: -42.1 dB\n[Parsed_volumedetect_0 @ 0x8c3024a80] histogram_42db: 4\n[out#0/null @ 0x8c3024300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=35.3x elapsed=0:00:00.00    \n",
+      "output_sha256": "bbdbb33d0906bf5fa0bc549a1e35acf22c845880ac43595212390def38179809",
+      "output_tail": "eam #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0xc27438a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0xc27438a80] mean_volume: -54.4 dB\n[Parsed_volumedetect_0 @ 0xc27438a80] max_volume: -42.1 dB\n[Parsed_volumedetect_0 @ 0xc27438a80] histogram_42db: 4\n[out#0/null @ 0xc27438300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=  28x elapsed=0:00:00.00    \n",
       "rc": 0,
       "secs": 0.0,
       "timed_out": false,
@@ -414,8 +605,8 @@
         "null",
         "-"
       ],
-      "output_sha256": "babebe848abeee27159412a65820ef02b505285aa14b8ad74474755b315ae5cd",
-      "output_tail": "eam #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x9b1024a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x9b1024a80] mean_volume: -54.3 dB\n[Parsed_volumedetect_0 @ 0x9b1024a80] max_volume: -42.4 dB\n[Parsed_volumedetect_0 @ 0x9b1024a80] histogram_42db: 3\n[out#0/null @ 0x9b1024300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=27.3x elapsed=0:00:00.00    \n",
+      "output_sha256": "3e6246777fe813e876797e45a7208259628ace1970b1d9f942d2e8f895170ce3",
+      "output_tail": "eam #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0xbd5020a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0xbd5020a80] mean_volume: -54.4 dB\n[Parsed_volumedetect_0 @ 0xbd5020a80] max_volume: -42.7 dB\n[Parsed_volumedetect_0 @ 0xbd5020a80] histogram_42db: 3\n[out#0/null @ 0xbd5020300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=20.4x elapsed=0:00:00.00    \n",
       "rc": 0,
       "secs": 0.0,
       "timed_out": false,
@@ -439,8 +630,8 @@
         "null",
         "-"
       ],
-      "output_sha256": "ae97236c3a16e3ce46a3c7c98100f416dc8070c8c3524d1294f2f2c0cfb97f62",
-      "output_tail": "8 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0xc49020a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0xc49020a80] mean_volume: -52.3 dB\n[Parsed_volumedetect_0 @ 0xc49020a80] max_volume: -38.9 dB\n[Parsed_volumedetect_0 @ 0xc49020a80] histogram_38db: 1\n[Parsed_volumedetect_0 @ 0xc49020a80] histogram_39db: 8\n[out#0/null @ 0xc49020300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=46.3x elapsed=0:00:00.00    \n",
+      "output_sha256": "affd1aad4c32c805495b5d26b611bcea62355ff68d75a421ea4cbba4de8ceab6",
+      "output_tail": "8 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0xadb009080] n_samples: 3840\n[Parsed_volumedetect_0 @ 0xadb009080] mean_volume: -52.3 dB\n[Parsed_volumedetect_0 @ 0xadb009080] max_volume: -38.8 dB\n[Parsed_volumedetect_0 @ 0xadb009080] histogram_38db: 2\n[Parsed_volumedetect_0 @ 0xadb009080] histogram_39db: 5\n[out#0/null @ 0xadb008900] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=36.1x elapsed=0:00:00.00    \n",
       "rc": 0,
       "secs": 0.0,
       "timed_out": false,
@@ -464,8 +655,8 @@
         "null",
         "-"
       ],
-      "output_sha256": "bfdad69f077292504fefa73ac3fdd41f08e290073d8921f4549d56f08a7905ca",
-      "output_tail": "am #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x76d020a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x76d020a80] mean_volume: -54.6 dB\n[Parsed_volumedetect_0 @ 0x76d020a80] max_volume: -44.1 dB\n[Parsed_volumedetect_0 @ 0x76d020a80] histogram_44db: 14\n[out#0/null @ 0x76d020300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=26.6x elapsed=0:00:00.00    \n",
+      "output_sha256": "29486237b45c839e8d8ffa623d2f99852f29d3de018e5ce080ae602c912da02b",
+      "output_tail": " kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x991024a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x991024a80] mean_volume: -54.7 dB\n[Parsed_volumedetect_0 @ 0x991024a80] max_volume: -44.0 dB\n[Parsed_volumedetect_0 @ 0x991024a80] histogram_43db: 1\n[Parsed_volumedetect_0 @ 0x991024a80] histogram_44db: 10\n[out#0/null @ 0x991024300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=17.3x elapsed=0:00:00.00    \n",
       "rc": 0,
       "secs": 0.0,
       "timed_out": false,
@@ -489,8 +680,206 @@
         "null",
         "-"
       ],
-      "output_sha256": "e1f87e1ece30508a4a36840706c9212e9d3c3548e0e2ae0f0540c49895b1d3ff",
-      "output_tail": "eam #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x78f040a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x78f040a80] mean_volume: -54.6 dB\n[Parsed_volumedetect_0 @ 0x78f040a80] max_volume: -43.1 dB\n[Parsed_volumedetect_0 @ 0x78f040a80] histogram_43db: 5\n[out#0/null @ 0x78f040300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=36.2x elapsed=0:00:00.00    \n",
+      "output_sha256": "1e9b2d04e8b1ba4dd6b2001d0a781c65cd1a6168837a3026294f0e8848d27811",
+      "output_tail": "8 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x7b1040a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x7b1040a80] mean_volume: -54.7 dB\n[Parsed_volumedetect_0 @ 0x7b1040a80] max_volume: -42.8 dB\n[Parsed_volumedetect_0 @ 0x7b1040a80] histogram_42db: 1\n[Parsed_volumedetect_0 @ 0x7b1040a80] histogram_43db: 3\n[out#0/null @ 0x7b1040300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=33.8x elapsed=0:00:00.00    \n",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostats",
+        "-hide_banner",
+        "-v",
+        "error",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v2/final-9x16.mp4",
+        "-an",
+        "-vf",
+        "fps=30,scale=108:192,format=gray,tblend=all_mode=difference,signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=-",
+        "-f",
+        "null",
+        "-"
+      ],
+      "output_sha256": "7f1d600964882d8bde779bffa7296677002ba94d6558f4257da540312c4f0def",
+      "output_tail": "lstats.YAVG=0.0949074\nframe:645  pts:646     pts_time:21.533333\nlavfi.signalstats.YAVG=0.0585938\nframe:646  pts:647     pts_time:21.566667\nlavfi.signalstats.YAVG=1.39689\nframe:647  pts:648     pts_time:21.6\nlavfi.signalstats.YAVG=0.184028\nframe:648  pts:649     pts_time:21.633333\nlavfi.signalstats.YAVG=0.353347\nframe:649  pts:650     pts_time:21.666667\nlavfi.signalstats.YAVG=1.57079\nframe:650  pts:651     pts_time:21.7\nlavfi.signalstats.YAVG=1.03009\nframe:651  pts:652     pts_time:21.733333\nlavfi.signalstats.YAVG=1.28858\nframe:652  pts:653     pts_time:21.766667\nlavfi.signalstats.YAVG=2.54668\n",
+      "rc": 0,
+      "secs": 1.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostats",
+        "-hide_banner",
+        "-ss",
+        "2.427",
+        "-t",
+        "0.08",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v2/final-9x16.mp4",
+        "-vn",
+        "-af",
+        "volumedetect",
+        "-f",
+        "null",
+        "-"
+      ],
+      "output_sha256": "e4879b1aa0b7332457b4a4f9727eba69ea26300445ca57262a97f82aba07c12e",
+      "output_tail": "eam #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0xc45024a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0xc45024a80] mean_volume: -54.6 dB\n[Parsed_volumedetect_0 @ 0xc45024a80] max_volume: -42.3 dB\n[Parsed_volumedetect_0 @ 0xc45024a80] histogram_42db: 3\n[out#0/null @ 0xc45024300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=  32x elapsed=0:00:00.00    \n",
+      "rc": 0,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostats",
+        "-hide_banner",
+        "-ss",
+        "6.460",
+        "-t",
+        "0.08",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v2/final-9x16.mp4",
+        "-vn",
+        "-af",
+        "volumedetect",
+        "-f",
+        "null",
+        "-"
+      ],
+      "output_sha256": "991a3735b50fbf14fd4fddd9b28832fa4ab23f8c55cbeca560923523f2c30155",
+      "output_tail": "8 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x78b009080] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x78b009080] mean_volume: -55.8 dB\n[Parsed_volumedetect_0 @ 0x78b009080] max_volume: -42.6 dB\n[Parsed_volumedetect_0 @ 0x78b009080] histogram_42db: 2\n[Parsed_volumedetect_0 @ 0x78b009080] histogram_43db: 5\n[out#0/null @ 0x78b008900] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=38.3x elapsed=0:00:00.00    \n",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostats",
+        "-hide_banner",
+        "-ss",
+        "8.027",
+        "-t",
+        "0.08",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v2/final-9x16.mp4",
+        "-vn",
+        "-af",
+        "volumedetect",
+        "-f",
+        "null",
+        "-"
+      ],
+      "output_sha256": "a17de9a5209672ca1a4a378289ac110e473d2ef8d1aa90d347ec6104f50993e9",
+      "output_tail": "eam #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0xc2f009080] n_samples: 3840\n[Parsed_volumedetect_0 @ 0xc2f009080] mean_volume: -54.4 dB\n[Parsed_volumedetect_0 @ 0xc2f009080] max_volume: -42.1 dB\n[Parsed_volumedetect_0 @ 0xc2f009080] histogram_42db: 4\n[out#0/null @ 0xc2f008900] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=26.8x elapsed=0:00:00.00    \n",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostats",
+        "-hide_banner",
+        "-ss",
+        "9.760",
+        "-t",
+        "0.08",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v2/final-9x16.mp4",
+        "-vn",
+        "-af",
+        "volumedetect",
+        "-f",
+        "null",
+        "-"
+      ],
+      "output_sha256": "26e14d6c87bc95690b52acf40da035873a45f251d604b4f0d3bd0ee522508b97",
+      "output_tail": "eam #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x8db040a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x8db040a80] mean_volume: -54.4 dB\n[Parsed_volumedetect_0 @ 0x8db040a80] max_volume: -42.7 dB\n[Parsed_volumedetect_0 @ 0x8db040a80] histogram_42db: 3\n[out#0/null @ 0x8db040300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=20.2x elapsed=0:00:00.00    \n",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostats",
+        "-hide_banner",
+        "-ss",
+        "11.960",
+        "-t",
+        "0.08",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v2/final-9x16.mp4",
+        "-vn",
+        "-af",
+        "volumedetect",
+        "-f",
+        "null",
+        "-"
+      ],
+      "output_sha256": "9965f07f22dcc8174be3e584dc50db50823ab190473f8e55736d49de28c43fed",
+      "output_tail": "8 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0xbdf009080] n_samples: 3840\n[Parsed_volumedetect_0 @ 0xbdf009080] mean_volume: -52.3 dB\n[Parsed_volumedetect_0 @ 0xbdf009080] max_volume: -38.8 dB\n[Parsed_volumedetect_0 @ 0xbdf009080] histogram_38db: 2\n[Parsed_volumedetect_0 @ 0xbdf009080] histogram_39db: 5\n[out#0/null @ 0xbdf008900] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=35.2x elapsed=0:00:00.00    \n",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostats",
+        "-hide_banner",
+        "-ss",
+        "14.760",
+        "-t",
+        "0.08",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v2/final-9x16.mp4",
+        "-vn",
+        "-af",
+        "volumedetect",
+        "-f",
+        "null",
+        "-"
+      ],
+      "output_sha256": "40786d3c74f547b3b989c148b940a388c4abdb8663e6bda34aa888f10b1b4a42",
+      "output_tail": " kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0xb33040a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0xb33040a80] mean_volume: -54.7 dB\n[Parsed_volumedetect_0 @ 0xb33040a80] max_volume: -44.0 dB\n[Parsed_volumedetect_0 @ 0xb33040a80] histogram_43db: 1\n[Parsed_volumedetect_0 @ 0xb33040a80] histogram_44db: 10\n[out#0/null @ 0xb33040300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=21.7x elapsed=0:00:00.00    \n",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostats",
+        "-hide_banner",
+        "-ss",
+        "18.927",
+        "-t",
+        "0.08",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v2/final-9x16.mp4",
+        "-vn",
+        "-af",
+        "volumedetect",
+        "-f",
+        "null",
+        "-"
+      ],
+      "output_sha256": "50a0606e009bdcd6db22ebb8437a19493fec86273b9469881e36fd08c4e5c195",
+      "output_tail": "8 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0xae3044a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0xae3044a80] mean_volume: -54.7 dB\n[Parsed_volumedetect_0 @ 0xae3044a80] max_volume: -42.8 dB\n[Parsed_volumedetect_0 @ 0xae3044a80] histogram_42db: 1\n[Parsed_volumedetect_0 @ 0xae3044a80] histogram_43db: 3\n[out#0/null @ 0xae3044300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=30.7x elapsed=0:00:00.00    \n",
       "rc": 0,
       "secs": 0.0,
       "timed_out": false,
@@ -509,10 +898,10 @@
         "null",
         "-"
       ],
-      "output_sha256": "0ab8dbeebb81ee7f4389abd8a20ec0211b90e013264093e9176bdb3b6e23c58f",
-      "output_tail": "progressive), 1080x1920 [SAR 1:1 DAR 9:16], q=2-31, 200 kb/s, 30 fps, 30 tbn (default)\n    Metadata:\n      encoder         : Lavc63.1.102 wrapped_avframe\n      handler_name    : VideoHandler\n  Stream #0:1(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[out#0/null @ 0x8cb020300] video:271KiB audio:2044KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nframe=  654 fps=0.0 q=-0.0 Lsize=N/A time=00:00:21.80 bitrate=N/A speed=56.6x elapsed=0:00:00.38    \n",
+      "output_sha256": "ea09052aaeb310bfd1529484a66c4390a018fe4176990f87fa68a54c8e4011a0",
+      "output_tail": "progressive), 1080x1920 [SAR 1:1 DAR 9:16], q=2-31, 200 kb/s, 30 fps, 30 tbn (default)\n    Metadata:\n      encoder         : Lavc63.1.102 wrapped_avframe\n      handler_name    : VideoHandler\n  Stream #0:1(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[out#0/null @ 0x833040300] video:271KiB audio:2044KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nframe=  654 fps=0.0 q=-0.0 Lsize=N/A time=00:00:21.80 bitrate=N/A speed=32.9x elapsed=0:00:00.66    \n",
       "rc": 0,
-      "secs": 0.4,
+      "secs": 0.7,
       "timed_out": false,
       "truncated": false
     },
@@ -529,10 +918,28 @@
         "null",
         "-"
       ],
-      "output_sha256": "c67c11b2497b367cbbe0b8e53899d0f6288a3942ae1f086bcabefac3eb4e0c0c",
-      "output_tail": "progressive), 1080x1920 [SAR 1:1 DAR 9:16], q=2-31, 200 kb/s, 30 fps, 30 tbn (default)\n    Metadata:\n      encoder         : Lavc63.1.102 wrapped_avframe\n      handler_name    : VideoHandler\n  Stream #0:1(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[out#0/null @ 0x87d020300] video:271KiB audio:2044KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nframe=  654 fps=0.0 q=-0.0 Lsize=N/A time=00:00:21.80 bitrate=N/A speed=32.4x elapsed=0:00:00.67    \n",
+      "output_sha256": "92bc588d6c145547c5d28164f9555af3825640643325d4f245d532ac07ac6e07",
+      "output_tail": "progressive), 1080x1920 [SAR 1:1 DAR 9:16], q=2-31, 200 kb/s, 30 fps, 30 tbn (default)\n    Metadata:\n      encoder         : Lavc63.1.102 wrapped_avframe\n      handler_name    : VideoHandler\n  Stream #0:1(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[out#0/null @ 0xbbb044300] video:271KiB audio:2044KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nframe=  654 fps=580 q=-0.0 Lsize=N/A time=00:00:21.80 bitrate=N/A speed=19.3x elapsed=0:00:01.12    \n",
       "rc": 0,
-      "secs": 0.7,
+      "secs": 1.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-print_format",
+        "json",
+        "-show_format",
+        "-show_streams",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v2/final-9x16.mp4"
+      ],
+      "output_sha256": "3f09f4956c2129de7e9665a8dd8b692490d0ce69ead751f612be85135b4dd10a",
+      "output_tail": "/marketing-engine/07-outputs/acceptance-01/day01/v2/final-9x16.mp4\",\n        \"nb_streams\": 2,\n        \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"21.800000\",\n        \"size\": \"24909902\",\n        \"bit_rate\": \"9141248\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"isom\",\n            \"minor_version\": \"512\",\n            \"compatible_brands\": \"isomiso2avc1mp41\",\n            \"encoder\": \"Lavf63.1.102\"\n        }\n    }\n}\n",
+      "rc": 0,
+      "secs": 0.0,
       "timed_out": false,
       "truncated": false
     },
@@ -547,8 +954,8 @@
         "-show_streams",
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v3/final-9x16.mp4"
       ],
-      "output_sha256": "ca532be8a4fb1c22e341e0db0bd3d88f26309c8ea711a4830da5c25c83b89042",
-      "output_tail": "/marketing-engine/07-outputs/acceptance-01/day01/v3/final-9x16.mp4\",\n        \"nb_streams\": 2,\n        \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"22.566667\",\n        \"size\": \"26604067\",\n        \"bit_rate\": \"9431279\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"isom\",\n            \"minor_version\": \"512\",\n            \"compatible_brands\": \"isomiso2avc1mp41\",\n            \"encoder\": \"Lavf63.1.102\"\n        }\n    }\n}\n",
+      "output_sha256": "a8cfe4300a9a39a0f3a046999a6859d309fc1122e6f53cff238ebacb799e2223",
+      "output_tail": "/marketing-engine/07-outputs/acceptance-01/day01/v3/final-9x16.mp4\",\n        \"nb_streams\": 2,\n        \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"22.566667\",\n        \"size\": \"25903616\",\n        \"bit_rate\": \"9182965\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"isom\",\n            \"minor_version\": \"512\",\n            \"compatible_brands\": \"isomiso2avc1mp41\",\n            \"encoder\": \"Lavf63.1.102\"\n        }\n    }\n}\n",
       "rc": 0,
       "secs": 0.0,
       "timed_out": false,
@@ -567,10 +974,10 @@
         "null",
         "-"
       ],
-      "output_sha256": "8d2735ee8a729ca925f59d7f124f4d4cd97a886804369a609b871f8daff3e29d",
-      "output_tail": "a400] silence_end: 17.172542 | silence_duration: 0.219646\n[Parsed_silencedetect_0 @ 0x8f300a400] silence_start: 18.05325\n[Parsed_silencedetect_0 @ 0x8f300a400] silence_end: 18.268021 | silence_duration: 0.214771\n[Parsed_silencedetect_0 @ 0x8f300a400] silence_start: 21.425833\n[Parsed_silencedetect_0 @ 0x8f300a400] silence_end: 22.566667 | silence_duration: 1.140833\n[out#0/null @ 0x8f3008a80] video:280KiB audio:2116KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nframe=  677 fps=0.0 q=-0.0 Lsize=N/A time=00:00:22.56 bitrate=N/A speed=56.3x elapsed=0:00:00.40    \n",
+      "output_sha256": "ce8e9c178a8ca7dcb633fdffe06a7a923b104619b52074709ea8777f290fd858",
+      "output_tail": "1ec0] silence_end: 17.172542 | silence_duration: 0.219687\n[Parsed_silencedetect_0 @ 0xa21021ec0] silence_start: 18.05325\n[Parsed_silencedetect_0 @ 0xa21021ec0] silence_end: 18.268021 | silence_duration: 0.214771\n[Parsed_silencedetect_0 @ 0xa21021ec0] silence_start: 21.424292\n[Parsed_silencedetect_0 @ 0xa21021ec0] silence_end: 22.566667 | silence_duration: 1.142375\n[out#0/null @ 0xa21020300] video:280KiB audio:2116KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nframe=  677 fps=0.0 q=-0.0 Lsize=N/A time=00:00:22.56 bitrate=N/A speed=  31x elapsed=0:00:00.72    \n",
       "rc": 0,
-      "secs": 0.4,
+      "secs": 0.8,
       "timed_out": false,
       "truncated": false
     },
@@ -588,10 +995,10 @@
         "null",
         "-"
       ],
-      "output_sha256": "4c4ee61119e51abdb0148feb8d6fc61650639c8097e5017ff1a68fbf3c368aeb",
-      "output_tail": "lt)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x809044a80] n_samples: 1083200\n[Parsed_volumedetect_0 @ 0x809044a80] mean_volume: -13.9 dB\n[Parsed_volumedetect_0 @ 0x809044a80] max_volume: -1.5 dB\n[Parsed_volumedetect_0 @ 0x809044a80] histogram_1db: 1010\n[Parsed_volumedetect_0 @ 0x809044a80] histogram_2db: 4153\n[out#0/null @ 0x809044300] video:0KiB audio:2116KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:22.56 bitrate=N/A speed=1.97e+03x elapsed=0:00:00.01    \n",
+      "output_sha256": "a6cb1743b12723d24d3ee6d136f3ff0f910d5d8e8162fd763bf29902d92c7484",
+      "output_tail": "ult)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x70d040a80] n_samples: 1083200\n[Parsed_volumedetect_0 @ 0x70d040a80] mean_volume: -13.9 dB\n[Parsed_volumedetect_0 @ 0x70d040a80] max_volume: -1.5 dB\n[Parsed_volumedetect_0 @ 0x70d040a80] histogram_1db: 944\n[Parsed_volumedetect_0 @ 0x70d040a80] histogram_2db: 3836\n[out#0/null @ 0x70d040300] video:0KiB audio:2116KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:22.56 bitrate=N/A speed=1.41e+03x elapsed=0:00:00.01    \n",
       "rc": 0,
-      "secs": 0.0,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -613,8 +1020,8 @@
         "null",
         "-"
       ],
-      "output_sha256": "e9d0ddd14e3b5ddf6019e0ae8113e5ae02fcd38027026179104a9c4e6394d1ce",
-      "output_tail": "eam #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x801044a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x801044a80] mean_volume: -54.5 dB\n[Parsed_volumedetect_0 @ 0x801044a80] max_volume: -42.1 dB\n[Parsed_volumedetect_0 @ 0x801044a80] histogram_42db: 3\n[out#0/null @ 0x801044300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=40.4x elapsed=0:00:00.00    \n",
+      "output_sha256": "9b302d024c960ede9d85c033c2fec53646a5d4c0bef3c4df268e58a1b34d308e",
+      "output_tail": "eam #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x8db040a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x8db040a80] mean_volume: -54.5 dB\n[Parsed_volumedetect_0 @ 0x8db040a80] max_volume: -42.0 dB\n[Parsed_volumedetect_0 @ 0x8db040a80] histogram_42db: 3\n[out#0/null @ 0x8db040300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=34.6x elapsed=0:00:00.00    \n",
       "rc": 0,
       "secs": 0.0,
       "timed_out": false,
@@ -638,8 +1045,8 @@
         "null",
         "-"
       ],
-      "output_sha256": "7916065995178d20bd08eada26cc11497ac9880d00dc10068873e9b7a022e6b2",
-      "output_tail": "8 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0xc45020a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0xc45020a80] mean_volume: -55.8 dB\n[Parsed_volumedetect_0 @ 0xc45020a80] max_volume: -42.6 dB\n[Parsed_volumedetect_0 @ 0xc45020a80] histogram_42db: 2\n[Parsed_volumedetect_0 @ 0xc45020a80] histogram_43db: 6\n[out#0/null @ 0xc45020300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=47.7x elapsed=0:00:00.00    \n",
+      "output_sha256": "99fa0bf510a9084b24e87fcdab5f9e3a0d09b889d1c4ec1768722041afe1eaa4",
+      "output_tail": "8 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x817040a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x817040a80] mean_volume: -55.8 dB\n[Parsed_volumedetect_0 @ 0x817040a80] max_volume: -42.6 dB\n[Parsed_volumedetect_0 @ 0x817040a80] histogram_42db: 2\n[Parsed_volumedetect_0 @ 0x817040a80] histogram_43db: 7\n[out#0/null @ 0x817040300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=39.4x elapsed=0:00:00.00    \n",
       "rc": 0,
       "secs": 0.0,
       "timed_out": false,
@@ -663,8 +1070,8 @@
         "null",
         "-"
       ],
-      "output_sha256": "6fbe9d1c8ff6d81528fb0dc4ac3caa4fdc9dc0eea7151f5f43ea5bd9c9941ea9",
-      "output_tail": "eam #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0xbe3020a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0xbe3020a80] mean_volume: -54.2 dB\n[Parsed_volumedetect_0 @ 0xbe3020a80] max_volume: -42.5 dB\n[Parsed_volumedetect_0 @ 0xbe3020a80] histogram_42db: 5\n[out#0/null @ 0xbe3020300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=24.3x elapsed=0:00:00.00    \n",
+      "output_sha256": "e18bc0959e25ef13b2042c2c9c9b633f7112e51e04dcb52ccca786b98312d33e",
+      "output_tail": "eam #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0xac5020a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0xac5020a80] mean_volume: -54.2 dB\n[Parsed_volumedetect_0 @ 0xac5020a80] max_volume: -42.6 dB\n[Parsed_volumedetect_0 @ 0xac5020a80] histogram_42db: 3\n[out#0/null @ 0xac5020300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=14.6x elapsed=0:00:00.00    \n",
       "rc": 0,
       "secs": 0.0,
       "timed_out": false,
@@ -688,8 +1095,8 @@
         "null",
         "-"
       ],
-      "output_sha256": "a3342c040edf0e8811a01117b5903c7eb8f298e9e1cc05143876189e6ee5bf9f",
-      "output_tail": "8 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x8a3009080] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x8a3009080] mean_volume: -52.2 dB\n[Parsed_volumedetect_0 @ 0x8a3009080] max_volume: -38.6 dB\n[Parsed_volumedetect_0 @ 0x8a3009080] histogram_38db: 2\n[Parsed_volumedetect_0 @ 0x8a3009080] histogram_39db: 8\n[out#0/null @ 0x8a3008900] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=45.1x elapsed=0:00:00.00    \n",
+      "output_sha256": "addb2bb120365e64b67baee737b864d686043437f30df990bf54b8f2d66607ba",
+      "output_tail": "eam #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x987040a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x987040a80] mean_volume: -52.2 dB\n[Parsed_volumedetect_0 @ 0x987040a80] max_volume: -38.6 dB\n[Parsed_volumedetect_0 @ 0x987040a80] histogram_38db: 3\n[out#0/null @ 0x987040300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=34.4x elapsed=0:00:00.00    \n",
       "rc": 0,
       "secs": 0.0,
       "timed_out": false,
@@ -713,8 +1120,8 @@
         "null",
         "-"
       ],
-      "output_sha256": "6076c99db979620a45e2ca3bcffad0ad991c729957c5a45ada022a7534a82f3c",
-      "output_tail": "8 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x98d009080] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x98d009080] mean_volume: -54.5 dB\n[Parsed_volumedetect_0 @ 0x98d009080] max_volume: -42.2 dB\n[Parsed_volumedetect_0 @ 0x98d009080] histogram_42db: 1\n[Parsed_volumedetect_0 @ 0x98d009080] histogram_43db: 2\n[out#0/null @ 0x98d008900] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=26.4x elapsed=0:00:00.00    \n",
+      "output_sha256": "53cc80187c6705202de67d0834d79ed209a3fde80eee0e97eb5a61f5be3578d3",
+      "output_tail": "8 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x91b009080] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x91b009080] mean_volume: -54.5 dB\n[Parsed_volumedetect_0 @ 0x91b009080] max_volume: -42.3 dB\n[Parsed_volumedetect_0 @ 0x91b009080] histogram_42db: 1\n[Parsed_volumedetect_0 @ 0x91b009080] histogram_43db: 2\n[out#0/null @ 0x91b008900] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=21.5x elapsed=0:00:00.00    \n",
       "rc": 0,
       "secs": 0.0,
       "timed_out": false,
@@ -738,8 +1145,181 @@
         "null",
         "-"
       ],
-      "output_sha256": "7fd4941573eaafa1b2008a1eca6f5bc5d48b8793d613159dd4bcbac4a9cd4f6a",
-      "output_tail": "8 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x891009080] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x891009080] mean_volume: -54.5 dB\n[Parsed_volumedetect_0 @ 0x891009080] max_volume: -42.7 dB\n[Parsed_volumedetect_0 @ 0x891009080] histogram_42db: 2\n[Parsed_volumedetect_0 @ 0x891009080] histogram_43db: 3\n[out#0/null @ 0x891008900] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=31.8x elapsed=0:00:00.00    \n",
+      "output_sha256": "7773786ab1d959ea49740dab57bda27ec207a06d40b9f6350f66429184620378",
+      "output_tail": "8 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x839420a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x839420a80] mean_volume: -54.5 dB\n[Parsed_volumedetect_0 @ 0x839420a80] max_volume: -42.7 dB\n[Parsed_volumedetect_0 @ 0x839420a80] histogram_42db: 1\n[Parsed_volumedetect_0 @ 0x839420a80] histogram_43db: 2\n[out#0/null @ 0x839420300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=25.1x elapsed=0:00:00.00    \n",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostats",
+        "-hide_banner",
+        "-v",
+        "error",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v3/final-9x16.mp4",
+        "-an",
+        "-vf",
+        "fps=30,scale=108:192,format=gray,tblend=all_mode=difference,signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=-",
+        "-f",
+        "null",
+        "-"
+      ],
+      "output_sha256": "4cca8b28a944ad7148814812558e69da05b31dd6c22b8654cacdab98b47b7b59",
+      "output_tail": "i.signalstats.YAVG=0.0993924\nframe:668  pts:669     pts_time:22.3\nlavfi.signalstats.YAVG=0.0586902\nframe:669  pts:670     pts_time:22.333333\nlavfi.signalstats.YAVG=1.16406\nframe:670  pts:671     pts_time:22.366667\nlavfi.signalstats.YAVG=0.207948\nframe:671  pts:672     pts_time:22.4\nlavfi.signalstats.YAVG=0.35325\nframe:672  pts:673     pts_time:22.433333\nlavfi.signalstats.YAVG=1.35648\nframe:673  pts:674     pts_time:22.466667\nlavfi.signalstats.YAVG=1.0177\nframe:674  pts:675     pts_time:22.5\nlavfi.signalstats.YAVG=1.34669\nframe:675  pts:676     pts_time:22.533333\nlavfi.signalstats.YAVG=2.40133\n",
+      "rc": 0,
+      "secs": 1.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostats",
+        "-hide_banner",
+        "-ss",
+        "2.427",
+        "-t",
+        "0.08",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v3/final-9x16.mp4",
+        "-vn",
+        "-af",
+        "volumedetect",
+        "-f",
+        "null",
+        "-"
+      ],
+      "output_sha256": "e3530e56f6df5bdd0975ceef9919807cf879e3043ac0d2e62ab7364ef34af23c",
+      "output_tail": "eam #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x703040a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x703040a80] mean_volume: -54.5 dB\n[Parsed_volumedetect_0 @ 0x703040a80] max_volume: -42.0 dB\n[Parsed_volumedetect_0 @ 0x703040a80] histogram_42db: 3\n[out#0/null @ 0x703040300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=19.5x elapsed=0:00:00.00    \n",
+      "rc": 0,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostats",
+        "-hide_banner",
+        "-ss",
+        "6.460",
+        "-t",
+        "0.08",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v3/final-9x16.mp4",
+        "-vn",
+        "-af",
+        "volumedetect",
+        "-f",
+        "null",
+        "-"
+      ],
+      "output_sha256": "13604d4109833ac4ba24947c05fa9a1494ed17dc66fcad09642f3510011ddebc",
+      "output_tail": "8 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x959020a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x959020a80] mean_volume: -55.8 dB\n[Parsed_volumedetect_0 @ 0x959020a80] max_volume: -42.6 dB\n[Parsed_volumedetect_0 @ 0x959020a80] histogram_42db: 2\n[Parsed_volumedetect_0 @ 0x959020a80] histogram_43db: 7\n[out#0/null @ 0x959020300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=33.3x elapsed=0:00:00.00    \n",
+      "rc": 0,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostats",
+        "-hide_banner",
+        "-ss",
+        "10.527",
+        "-t",
+        "0.08",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v3/final-9x16.mp4",
+        "-vn",
+        "-af",
+        "volumedetect",
+        "-f",
+        "null",
+        "-"
+      ],
+      "output_sha256": "e83a3643ed07ebed9f4f242d6f6d4acbd6c9016278caf5fe4799e6b7c3c4a07b",
+      "output_tail": "eam #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0xba3024a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0xba3024a80] mean_volume: -54.2 dB\n[Parsed_volumedetect_0 @ 0xba3024a80] max_volume: -42.6 dB\n[Parsed_volumedetect_0 @ 0xba3024a80] histogram_42db: 3\n[out#0/null @ 0xba3024300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=18.2x elapsed=0:00:00.00    \n",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostats",
+        "-hide_banner",
+        "-ss",
+        "12.727",
+        "-t",
+        "0.08",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v3/final-9x16.mp4",
+        "-vn",
+        "-af",
+        "volumedetect",
+        "-f",
+        "null",
+        "-"
+      ],
+      "output_sha256": "d6569b404ee9ea31cc2e221fe6be8ffd93732e7a6e9225cd184d7a970e00c340",
+      "output_tail": "eam #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x7d3040a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x7d3040a80] mean_volume: -52.2 dB\n[Parsed_volumedetect_0 @ 0x7d3040a80] max_volume: -38.6 dB\n[Parsed_volumedetect_0 @ 0x7d3040a80] histogram_38db: 3\n[out#0/null @ 0x7d3040300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=35.6x elapsed=0:00:00.00    \n",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostats",
+        "-hide_banner",
+        "-ss",
+        "15.527",
+        "-t",
+        "0.08",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v3/final-9x16.mp4",
+        "-vn",
+        "-af",
+        "volumedetect",
+        "-f",
+        "null",
+        "-"
+      ],
+      "output_sha256": "61fa18d983cbc573b05945524c6fc82bf4891235f65f53b50e9df0151431bfc5",
+      "output_tail": "8 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0xc55044a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0xc55044a80] mean_volume: -54.5 dB\n[Parsed_volumedetect_0 @ 0xc55044a80] max_volume: -42.3 dB\n[Parsed_volumedetect_0 @ 0xc55044a80] histogram_42db: 1\n[Parsed_volumedetect_0 @ 0xc55044a80] histogram_43db: 2\n[out#0/null @ 0xc55044300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=21.5x elapsed=0:00:00.00    \n",
+      "rc": 0,
+      "secs": 0.0,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostats",
+        "-hide_banner",
+        "-ss",
+        "19.693",
+        "-t",
+        "0.08",
+        "-i",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v3/final-9x16.mp4",
+        "-vn",
+        "-af",
+        "volumedetect",
+        "-f",
+        "null",
+        "-"
+      ],
+      "output_sha256": "87e36f4ebfaace3bc00fddebcaee4d406ebf8676692fa0e83cc83ca18bc519bd",
+      "output_tail": "8 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x797040a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x797040a80] mean_volume: -54.5 dB\n[Parsed_volumedetect_0 @ 0x797040a80] max_volume: -42.7 dB\n[Parsed_volumedetect_0 @ 0x797040a80] histogram_42db: 1\n[Parsed_volumedetect_0 @ 0x797040a80] histogram_43db: 2\n[out#0/null @ 0x797040300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=25.1x elapsed=0:00:00.00    \n",
       "rc": 0,
       "secs": 0.0,
       "timed_out": false,
@@ -758,10 +1338,10 @@
         "null",
         "-"
       ],
-      "output_sha256": "03c692a24e2ccfe8faed0c9c08842ef4deae02044706022e2bc37d3e879c4275",
-      "output_tail": "progressive), 1080x1920 [SAR 1:1 DAR 9:16], q=2-31, 200 kb/s, 30 fps, 30 tbn (default)\n    Metadata:\n      encoder         : Lavc63.1.102 wrapped_avframe\n      handler_name    : VideoHandler\n  Stream #0:1(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[out#0/null @ 0x7a3008a80] video:280KiB audio:2116KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nframe=  677 fps=0.0 q=-0.0 Lsize=N/A time=00:00:22.56 bitrate=N/A speed=55.6x elapsed=0:00:00.40    \n",
+      "output_sha256": "2009c34c3facc881e71ff50c912d33134cf5d8b8d1ca0da5e0ba7367f3541893",
+      "output_tail": "progressive), 1080x1920 [SAR 1:1 DAR 9:16], q=2-31, 200 kb/s, 30 fps, 30 tbn (default)\n    Metadata:\n      encoder         : Lavc63.1.102 wrapped_avframe\n      handler_name    : VideoHandler\n  Stream #0:1(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[out#0/null @ 0xc4d008a80] video:280KiB audio:2116KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nframe=  677 fps=422 q=-0.0 Lsize=N/A time=00:00:22.56 bitrate=N/A speed=14.1x elapsed=0:00:01.60    \n",
       "rc": 0,
-      "secs": 0.4,
+      "secs": 1.7,
       "timed_out": false,
       "truncated": false
     },
@@ -778,30 +1358,48 @@
         "null",
         "-"
       ],
-      "output_sha256": "78febad22f8952d47bb19d36b5b86db22d7e302e24e21b96613eed270a2d9b85",
-      "output_tail": "progressive), 1080x1920 [SAR 1:1 DAR 9:16], q=2-31, 200 kb/s, 30 fps, 30 tbn (default)\n    Metadata:\n      encoder         : Lavc63.1.102 wrapped_avframe\n      handler_name    : VideoHandler\n  Stream #0:1(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[out#0/null @ 0x763008a80] video:280KiB audio:2116KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nframe=  677 fps=0.0 q=-0.0 Lsize=N/A time=00:00:22.56 bitrate=N/A speed=32.4x elapsed=0:00:00.69    \n",
+      "output_sha256": "c8faa15f7dc60a4edbbae95cc6aae13107c005052340b0e2bfd567b7cea2de45",
+      "output_tail": "progressive), 1080x1920 [SAR 1:1 DAR 9:16], q=2-31, 200 kb/s, 30 fps, 30 tbn (default)\n    Metadata:\n      encoder         : Lavc63.1.102 wrapped_avframe\n      handler_name    : VideoHandler\n  Stream #0:1(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[out#0/null @ 0xafb008a80] video:280KiB audio:2116KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nframe=  677 fps=250 q=-0.0 Lsize=N/A time=00:00:22.56 bitrate=N/A speed=8.34x elapsed=0:00:02.70    \n",
       "rc": 0,
-      "secs": 0.7,
+      "secs": 2.8,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-print_format",
+        "json",
+        "-show_format",
+        "-show_streams",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v3/final-9x16.mp4"
+      ],
+      "output_sha256": "a8cfe4300a9a39a0f3a046999a6859d309fc1122e6f53cff238ebacb799e2223",
+      "output_tail": "/marketing-engine/07-outputs/acceptance-01/day01/v3/final-9x16.mp4\",\n        \"nb_streams\": 2,\n        \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"22.566667\",\n        \"size\": \"25903616\",\n        \"bit_rate\": \"9182965\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"isom\",\n            \"minor_version\": \"512\",\n            \"compatible_brands\": \"isomiso2avc1mp41\",\n            \"encoder\": \"Lavf63.1.102\"\n        }\n    }\n}\n",
+      "rc": 0,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     }
   ],
   "id": "D2",
   "inputs": {
-    "07-outputs/acceptance-01/day01/v1/edl.json": "4678796fdc9d37d4cfd8a768aa7b8696ca8e5585647c16bff9c9f0ca9db523d4",
-    "07-outputs/acceptance-01/day01/v1/final-9x16.mp4": "fefd6e0192cfd918ea32f75528777de7e1714bf3d5d754a2bc54536b6441741c",
-    "07-outputs/acceptance-01/day01/v1/qc.json": "deb536cdb03b6da2ad02c5f8b6f7e47def7afe1193bcd9cce804367b517b2d6e",
-    "07-outputs/acceptance-01/day01/v2/edl.json": "1f13f46487bdb00c1ebf9a6679e1c87afc847db86d09155329c3796647f99d8d",
-    "07-outputs/acceptance-01/day01/v2/final-9x16.mp4": "090d216458c6637f64935d4d651f27b627d7a9cef2ca2c60ecdb8f4e940eabc4",
-    "07-outputs/acceptance-01/day01/v2/qc.json": "30a9ee2c16b25f0f34d5bd247904aa234cfee11b8cab56fa6ed664ea375206d4",
-    "07-outputs/acceptance-01/day01/v3/edl.json": "f1a84ae2862dd61f5a7b5fe51b3a6de6099e2f2522237b17f75104ac714c5bc9",
-    "07-outputs/acceptance-01/day01/v3/final-9x16.mp4": "0554c7898c64a92e56b80fe3688a3f18638a93b844f68824898e6b490cba5286",
-    "07-outputs/acceptance-01/day01/v3/qc.json": "79a826a8bd9a0e60fc63a9fe534ab95f520f8bf7b0f822224866ce219e75ca72"
+    "07-outputs/acceptance-01/day01/v1/edl.json": "609ba8f6b76db72fb5da8e9fb991efd96de431fc3a4b269d3d5f7b971b15874c",
+    "07-outputs/acceptance-01/day01/v1/final-9x16.mp4": "6bf6bdad8e7f6e28df8813dc3a8b627b7431e5adc0a17839ab6dac038aa13719",
+    "07-outputs/acceptance-01/day01/v1/qc.json": "b97dea1e7714e3c7ab08f024b6e3661aa05bae5054658046f5587b7c69b100cb",
+    "07-outputs/acceptance-01/day01/v2/edl.json": "0213aa5548600d16e3cbb24ef5379d8f11e55214ee3ddebce7179d4399e52877",
+    "07-outputs/acceptance-01/day01/v2/final-9x16.mp4": "0f59dd9685ff6f41197d29ce6d7211f5f9dde8f2caa0c440fd5b6a3b17a1044c",
+    "07-outputs/acceptance-01/day01/v2/qc.json": "9e9e9448f27b5ad4bf272cf6774dfdd9a5ca5d5bbf57e2783e79f20bc2013f20",
+    "07-outputs/acceptance-01/day01/v3/edl.json": "fd53c6a7b5e4bf2e7fffe61b60983de72fdc077151ff3543f4f4158a42803033",
+    "07-outputs/acceptance-01/day01/v3/final-9x16.mp4": "e9253548cf8aa63ba240a30cbfa6c59087902c614cb327912e02acb29ccd6a62",
+    "07-outputs/acceptance-01/day01/v3/qc.json": "b8ce70e12f86af431f443c4c708c2f5b06e2453f668ca0a1dc44b73e8c619161"
   },
-  "inputs_sha256": "bc88335906df848df0480ac076c48b463a03ae4bedb08bdea120a9083158a162",
+  "inputs_sha256": "92d6bfa4a3948193c34b9c83fc659849208ffbe1d4587136e241a926e3525b71",
   "judge": "CMD",
   "kind": "row",
-  "observed": "ok Day 1 has the v1 and v2 pack folders (rubric: D checks run on v1 and v2; every version present is measured) (['v1', 'v2', 'v3']); ok v1 every cut point is 30 dB or more under the file's mean level, measured on the final (80 ms window) (file mean -13.8 dB; cut levels {2.47: -54.5, 6.5: -55.9, 9.9: -54.5, 12.1: -52.4, 14.9: -54.6, 19.07: -54.6}; too loud or unmeasured at []); ok v1 no silence over 0.6 s inside the talk (silencedetect -45 dB; talk span measured from the audio) (decode ok True; talk 0.00-20.76 s of 21.90 s; longest inner silence 0.24 s); ok v1 every cut in edl.json is marked in_silence by the editor and measured under -60 dB each side (); ok v1 blackdetect ran to the end and finds nothing (decode ok True; 0 hits); ok v1 freezedetect ran to the end and finds no frozen picture of 4 s or more (a change at least every 4 s) (decode ok True; 0 hits); ok v1 no repeated take: text similarity under 0.8 between every pair of kept segments with words (7 segments with words, worst 0.42); ok v1 qc.json D2 entries pass and describe the final bytes on disk (8 entries; qc sha matches final True; ); ok v2 every cut point is 30 dB or more under the file's mean level, measured on the final (80 ms window) (file mean -13.8 dB; cut levels {2.47: -54.5, 6.5: -55.8, 8.07: -54.3, 9.8: -54.3, 12.0: -52.3, 14.8: -54.6, 18.97: -54.6}; too loud or unmeasured at []); ok v2 no silence over 0.6 s inside the talk (silencedetect -45 dB; talk span measured from the audio) (decode ok True; talk 0.00-20.66 s of 21.80 s; longest inner silence 0.24 s); ok v2 every cut in edl.json is marked in_silence by the editor and measured under -60 dB each side (); ok v2 blackdetect ran to the end and finds nothing (decode ok True; 0 hits); ok v2 freezedetect ran to the end and finds no frozen picture of 4 s or more (a change at least every 4 s) (decode ok True; 0 hits); ok v2 no repeated take: text similarity under 0.8 between every pair of kept segments with words (8 segments with words, worst 0.42); ok v2 qc.json D2 entries pass and describe the final bytes on disk (8 entries; qc sha matches final True; ); ok v3 every cut point is 30 dB or more under the file's mean level, measured on the final (80 ms window) (file mean -13.9 dB; cut levels {2.47: -54.5, 6.5: -55.8, 10.57: -54.2, 12.77: -52.2, 15.57: -54.5, 19.73: -54.5}; too loud or unmeasured at []); ok v3 no silence over 0.6 s inside the talk (silencedetect -45 dB; talk span measured from the audio) (decode ok True; talk 0.00-21.43 s of 22.57 s; longest inner silence 0.24 s); ok v3 every cut in edl.json is marked in_silence by the editor and measured under -60 dB each side (); ok v3 blackdetect ran to the end and finds nothing (decode ok True; 0 hits); ok v3 freezedetect ran to the end and finds no frozen picture of 4 s or more (a change at least every 4 s) (decode ok True; 0 hits); ok v3 no repeated take: text similarity under 0.8 between every pair of kept segments with words (7 segments with words, worst 0.42); ok v3 qc.j",
+  "observed": "ok Day 1 has the v1 and v2 pack folders (rubric: D checks run on v1 and v2; every version present is measured) (['v1', 'v2', 'v3']); ok v1 every cut point is 30 dB or more under the file's mean level, measured on the final (80 ms window) (file mean -13.8 dB; cut levels {2.47: -54.5, 6.5: -55.9, 9.9: -54.5, 12.1: -52.4, 14.9: -54.6, 19.07: -54.6}; too loud or unmeasured at []); ok v1 no silence over 0.6 s inside the talk (silencedetect -45 dB; talk span measured from the audio) (decode ok True; talk 0.00-20.76 s of 21.90 s; longest inner silence 0.24 s); ok v1 every cut in edl.json is marked in_silence by the editor and measured under -60 dB each side (); ok v1 every cut of edl.json shows in the render: a picture jump on the final (>= 0.5 and 4x the median frame difference) within 1 frame, found by measuring the final and not by reading edl.json (decode ok True; median frame diff 0.16; 80 jumps measured; edl cuts 6; not seen in the render at []); ok v1 each cut jump measured in the render falls in silence (-45 dB or quieter, 80 ms window on the final) (levels {2.466667: -54.5, 6.5: -55.9, 9.9: -54.5, 12.1: -52.4, 14.9: -54.6, 19.066667: -54.6}; too loud or unmeasured at []); ok v1 negative control: the render detector does not find a jump at most times 0.5 s either side of the cuts (so a hit at a cut means something) (5 of 12 control times show a jump (at most 6 allowed); cuts hit 6/6); ok v1 blackdetect ran to the end and finds nothing (decode ok True; 0 hits); ok v1 freezedetect ran to the end and finds no frozen picture of 4 s or more (a change at least every 4 s) (decode ok True; 0 hits); ok v1 no repeated take: text similarity under 0.8 between every pair of kept segments with words (7 segments with words, worst 0.42); ok v1 the end card holds at most 2.0 s after the last word (probed duration minus edl last_word_e) (duration 21.90 s, last word ends 20.43 s, hold 1.47 s); ok v1 qc.json D2: every pinned entry is present, bound to the final bytes, none reports a failure, and each one is re-measured here (8 entries; qc sha matches final True; missing or not required []; not re-measured here []; ); ok v2 every cut point is 30 dB or more under the file's mean level, measured on the final (80 ms window) (file mean -13.8 dB; cut levels {2.47: -54.6, 6.5: -55.8, 8.07: -54.4, 9.8: -54.4, 12.0: -52.3, 14.8: -54.7, 18.97: -54.7}; too loud or unmeasured at []); ok v2 no silence over 0.6 s inside the talk (silencedetect -45 dB; talk span measured from the audio) (decode ok True; talk 0.00-20.66 s of 21.80 s; longest inner silence 0.24 s); ok v2 every cut in edl.json is marked in_silence by the editor and measured under -60 dB each side (); ok v2 every cut of edl.json shows in the render: a picture jump on the final (>= 0.5 and 4x the median frame difference) within 1 frame, found by measuring the final and not by reading edl.json (decode ok True; median frame diff 0.14; 69 jumps measured; edl cuts 7; not seen in the render at []); ok v2 each cut jump meas",
   "parts": [
     {
       "detail": "['v1', 'v2', 'v3']",
@@ -824,6 +1422,21 @@
       "ok": true
     },
     {
+      "detail": "decode ok True; median frame diff 0.16; 80 jumps measured; edl cuts 6; not seen in the render at []",
+      "name": "v1 every cut of edl.json shows in the render: a picture jump on the final (>= 0.5 and 4x the median frame difference) within 1 frame, found by measuring the final and not by reading edl.json",
+      "ok": true
+    },
+    {
+      "detail": "levels {2.466667: -54.5, 6.5: -55.9, 9.9: -54.5, 12.1: -52.4, 14.9: -54.6, 19.066667: -54.6}; too loud or unmeasured at []",
+      "name": "v1 each cut jump measured in the render falls in silence (-45 dB or quieter, 80 ms window on the final)",
+      "ok": true
+    },
+    {
+      "detail": "5 of 12 control times show a jump (at most 6 allowed); cuts hit 6/6",
+      "name": "v1 negative control: the render detector does not find a jump at most times 0.5 s either side of the cuts (so a hit at a cut means something)",
+      "ok": true
+    },
+    {
       "detail": "decode ok True; 0 hits",
       "name": "v1 blackdetect ran to the end and finds nothing",
       "ok": true
@@ -839,12 +1452,17 @@
       "ok": true
     },
     {
-      "detail": "8 entries; qc sha matches final True; ",
-      "name": "v1 qc.json D2 entries pass and describe the final bytes on disk",
+      "detail": "duration 21.90 s, last word ends 20.43 s, hold 1.47 s",
+      "name": "v1 the end card holds at most 2.0 s after the last word (probed duration minus edl last_word_e)",
       "ok": true
     },
     {
-      "detail": "file mean -13.8 dB; cut levels {2.47: -54.5, 6.5: -55.8, 8.07: -54.3, 9.8: -54.3, 12.0: -52.3, 14.8: -54.6, 18.97: -54.6}; too loud or unmeasured at []",
+      "detail": "8 entries; qc sha matches final True; missing or not required []; not re-measured here []; ",
+      "name": "v1 qc.json D2: every pinned entry is present, bound to the final bytes, none reports a failure, and each one is re-measured here",
+      "ok": true
+    },
+    {
+      "detail": "file mean -13.8 dB; cut levels {2.47: -54.6, 6.5: -55.8, 8.07: -54.4, 9.8: -54.4, 12.0: -52.3, 14.8: -54.7, 18.97: -54.7}; too loud or unmeasured at []",
       "name": "v2 every cut point is 30 dB or more under the file's mean level, measured on the final (80 ms window)",
       "ok": true
     },
@@ -856,6 +1474,21 @@
     {
       "detail": "",
       "name": "v2 every cut in edl.json is marked in_silence by the editor and measured under -60 dB each side",
+      "ok": true
+    },
+    {
+      "detail": "decode ok True; median frame diff 0.14; 69 jumps measured; edl cuts 7; not seen in the render at []",
+      "name": "v2 every cut of edl.json shows in the render: a picture jump on the final (>= 0.5 and 4x the median frame difference) within 1 frame, found by measuring the final and not by reading edl.json",
+      "ok": true
+    },
+    {
+      "detail": "levels {2.466667: -54.6, 6.5: -55.8, 8.066666: -54.4, 9.799999: -54.4, 11.999999: -52.3, 14.799999: -54.7, 18.966666: -54.7}; too loud or unmeasured at []",
+      "name": "v2 each cut jump measured in the render falls in silence (-45 dB or quieter, 80 ms window on the final)",
+      "ok": true
+    },
+    {
+      "detail": "5 of 14 control times show a jump (at most 7 allowed); cuts hit 7/7",
+      "name": "v2 negative control: the render detector does not find a jump at most times 0.5 s either side of the cuts (so a hit at a cut means something)",
       "ok": true
     },
     {
@@ -874,8 +1507,13 @@
       "ok": true
     },
     {
-      "detail": "8 entries; qc sha matches final True; ",
-      "name": "v2 qc.json D2 entries pass and describe the final bytes on disk",
+      "detail": "duration 21.80 s, last word ends 20.33 s, hold 1.47 s",
+      "name": "v2 the end card holds at most 2.0 s after the last word (probed duration minus edl last_word_e)",
+      "ok": true
+    },
+    {
+      "detail": "8 entries; qc sha matches final True; missing or not required []; not re-measured here []; ",
+      "name": "v2 qc.json D2: every pinned entry is present, bound to the final bytes, none reports a failure, and each one is re-measured here",
       "ok": true
     },
     {
@@ -884,13 +1522,28 @@
       "ok": true
     },
     {
-      "detail": "decode ok True; talk 0.00-21.43 s of 22.57 s; longest inner silence 0.24 s",
+      "detail": "decode ok True; talk 0.00-21.42 s of 22.57 s; longest inner silence 0.24 s",
       "name": "v3 no silence over 0.6 s inside the talk (silencedetect -45 dB; talk span measured from the audio)",
       "ok": true
     },
     {
       "detail": "",
       "name": "v3 every cut in edl.json is marked in_silence by the editor and measured under -60 dB each side",
+      "ok": true
+    },
+    {
+      "detail": "decode ok True; median frame diff 0.13; 69 jumps measured; edl cuts 6; not seen in the render at []",
+      "name": "v3 every cut of edl.json shows in the render: a picture jump on the final (>= 0.5 and 4x the median frame difference) within 1 frame, found by measuring the final and not by reading edl.json",
+      "ok": true
+    },
+    {
+      "detail": "levels {2.466667: -54.5, 6.5: -55.8, 10.566666: -54.2, 12.766666: -52.2, 15.566666: -54.5, 19.733333: -54.5}; too loud or unmeasured at []",
+      "name": "v3 each cut jump measured in the render falls in silence (-45 dB or quieter, 80 ms window on the final)",
+      "ok": true
+    },
+    {
+      "detail": "5 of 12 control times show a jump (at most 6 allowed); cuts hit 6/6",
+      "name": "v3 negative control: the render detector does not find a jump at most times 0.5 s either side of the cuts (so a hit at a cut means something)",
       "ok": true
     },
     {
@@ -909,8 +1562,13 @@
       "ok": true
     },
     {
-      "detail": "8 entries; qc sha matches final True; ",
-      "name": "v3 qc.json D2 entries pass and describe the final bytes on disk",
+      "detail": "duration 22.57 s, last word ends 21.10 s, hold 1.47 s",
+      "name": "v3 the end card holds at most 2.0 s after the last word (probed duration minus edl last_word_e)",
+      "ok": true
+    },
+    {
+      "detail": "8 entries; qc sha matches final True; missing or not required []; not re-measured here []; ",
+      "name": "v3 qc.json D2: every pinned entry is present, bound to the final bytes, none reports a failure, and each one is re-measured here",
       "ok": true
     }
   ],
@@ -918,8 +1576,8 @@
   "points": 0,
   "proof": "`O/day01/v1/qc.json`, `edl.json`",
   "requirement": "Every cut sits in silence. No dead air over 0.6 s. `blackdetect` and `freezedetect` empty. No repeated take (text similarity under 0.8 between kept segments). A visible change at least every 4 s.",
-  "run_id": "verify-20261119T204242Z-ad9d",
-  "seconds": 5.4,
+  "run_id": "verify-20261120T032859Z-870e",
+  "seconds": 17.1,
   "status": "fail",
   "weight": 3,
   "would_pass_without_code_gate": true

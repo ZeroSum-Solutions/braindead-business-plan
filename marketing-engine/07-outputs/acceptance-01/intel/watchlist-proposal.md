@@ -1,12 +1,12 @@
 # Proposed creator watchlist (waiting on a person)
 
-Status: 20 of 20 creators are `proposed`. The intel run reads them only with `--include-proposed`, so every outlier in the digest comes from a proposed list. No creator is `active` until a person approves the list.
+Status: 26 of 26 creators are `proposed`. The intel run reads them only with `--include-proposed`, so every outlier in the digest comes from a proposed list. No creator is `active` until a person approves the list.
 
 ## What the person must do
 
-Read the 20 names below. Then open the card in Slack #agent-inbox (ts 1795093578.947039) and reply in its thread with `approve 5282fef548ec` (the digest of this exact list of channel IDs). Only a person listed in `05-brand/people.json` counts; a bot reply, an edited reply, a typed name or a different digest is refused. An agent then runs `bin/engine intel watchlist approve`, which reads the thread back and checks the author; it takes no `--by` and no `--ref`. To change the list, tell an agent first: a new card has a new digest. After approval, `bin/engine intel run` (no flag) uses only active creators, and `bin/engine intel stats` shows the creators line as `active: 20`.
+Read the 26 names below. Then open the card in Slack #agent-inbox (ts 1795125416.663689) and reply in its thread with `approve 33b9166e75c0` (the digest of this exact list of channel IDs). Only a person listed in `05-brand/people.json` counts; a bot reply, an edited reply, a typed name or a different digest is refused. An agent then runs `bin/engine intel watchlist approve`, which reads the thread back and checks the author; it takes no `--by` and no `--ref`. To change the list, tell an agent first: a new card has a new digest. After approval, `bin/engine intel run` (no flag) uses only active creators, and `bin/engine intel stats` shows the creators line as `active: 26`.
 
-## The 20 proposed creators
+## The 26 proposed creators
 
 | # | Handle | Channel |
 |---|---|---|
@@ -30,5 +30,14 @@ Read the 20 names below. Then open the card in Slack #agent-inbox (ts 1795093578
 | 18 | JulianGoldieSEO | https://www.youtube.com/channel/UCGpsgNbzdF7BECCVbB1COHw |
 | 19 | NateBJones | https://www.youtube.com/channel/UC0C-17n9iuUQPylguM1d-lQ |
 | 20 | theo | https://www.youtube.com/channel/UCbRP3c757lWg9M-U7TyEkXA |
+| 21 | Fireship | https://www.youtube.com/channel/UCsBjURrPoezykLs9EqgamOA |
+| 22 | IndyDevDan | https://www.youtube.com/channel/UC_x36zCEGilGpB1m-V4gmjg |
+| 23 | DaveEbbelaar | https://www.youtube.com/channel/UCn8ujwUInbJkBhffxqAPBVQ |
+| 24 | ThinkMediaTV | https://www.youtube.com/channel/UCGxjDWAN1KwrkXYVi8CXtjQ |
+| 25 | aliabdaal | https://www.youtube.com/channel/UCoOae5nYA7VqaXzerajD0lg |
+| 26 | garyvee | https://www.youtube.com/channel/UCctXZhXmG-kf3tlIXgVZUlw |
+
+
+Change on 2026-11-19: the six reserve creators (Fireship, IndyDevDan, DaveEbbelaar, ThinkMediaTV, aliabdaal, garyvee) joined the proposal, so the first card (digest 5282fef548ec, ts 1795093578.947039) is replaced by this one. Reason: YouTube blocks caption fetches from this address, so no spoken openers exist, and 20 creators gave 81 of the 100 hooks. Nobody had replied to the first card.
 
 Each row carries a source URL and a rights note in `03-pipelines/intel/watchlist.json`. Data used: public channel RSS metadata only (title, views, publish date).

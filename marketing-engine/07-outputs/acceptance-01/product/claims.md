@@ -6,12 +6,12 @@ Read with `05-brand/claims.md`. A person reads this table, checks the proof colu
 
 | id | claim | rests on | behaviours | proof | evidence ok |
 |---|---|---|---|---|---|
-| C01 | A person decides what goes to a customer. | Owner approval gate in the product | B08, B10, B14 | claims.md: 'An agent did X without being asked' is not made; the line says a person decides. | yes |
+| C01 | A customer asks; a person decides whether the reply goes to them: approve and queue it, or discard it. | Owner approval gate in the product | B04, B08, B10, B14 | claims.md: 'An agent did X without being asked' is not made; the line says a person decides. | yes |
 | C02 | Website requests and replies sit in one thread per customer. | Inbox list shows one conversation per customer | B01, B03 | capture R02, DOM text 'Website requests and your replies, one thread per customer.' | yes |
 | C03 | The thread shows the request and the booked showroom visit. | Thread view shows request and booking | B04, B05 | capture R03 | yes |
 | C04 | A reply is saved as a draft first; approving queues it for delivery by email. | Draft state, Approve is separate | B07, B08, B09 | capture R04 and the product's e2e spec | yes |
-| C05 | Nothing sends until a person says yes: one tap on Approve and queue queues the reply. | Approve and queue action | B10, B11, B12 | capture R05 and the product's e2e spec. Queued is not sent: the film says queued. | yes |
-| C06 | Helpers draft; nothing they write reaches a customer until an owner approves it. | Agents page statement | B13, B14 | capture R06, DOM text 'Nothing they write reaches a customer until an owner approves it.' | yes |
+| C05 | Nothing sends until a person says yes: one tap on Approve and queue queues the reply. | Approve and queue action | B08, B09, B10, B11, B12 | capture R05 and the product's e2e spec. Queued is not sent: the film says queued. | yes |
+| C06 | Helpers draft; nothing they write reaches a customer until an owner approves it, and an owner approves a reply before it is queued. | Agents page statement and the draft-first reply box | B06, B08, B10, B13, B14 | capture R06, DOM text 'Nothing they write reaches a customer until an owner approves it.' | yes |
 | C07 | The same threads show on a phone-width screen. | Responsive layout at 390x844 | B15 | capture R07 | yes |
 | C08 | The film is a simplified recreation of a pilot build with an invented business; name and price are not shown yet. | Label and withheld state | none | claims.md rules 3 and 6; the label chip is on every frame | yes |
 
@@ -20,7 +20,7 @@ Read with `05-brand/claims.md`. A person reads this table, checks the proof colu
 | scene | format | where | line | claim ids |
 |---|---|---|---|---|
 | s01-hook | 16x9 | headline | A customer asks. A person decides. | C01 |
-| s01-hook | 16x9 | support | A look at the owner dashboard we are piloting, drawn from the real build. | C01 |
+| s01-hook | 16x9 | support | Drawn from real captures of the pilot build. | C01 |
 | s02-inbox | 16x9 | headline | Every request, one place. | C02 |
 | s02-inbox | 16x9 | support | Website requests and replies sit in one thread per customer. | C02 |
 | s03-thread | 16x9 | headline | The request arrives with its context. | C03 |
@@ -31,28 +31,28 @@ Read with `05-brand/claims.md`. A person reads this table, checks the proof colu
 | s05-approve | 16x9 | support | One tap on Approve and queue, and the reply is queued. | C05 |
 | s06-agents | 16x9 | headline | Helpers draft. Owners approve. | C06 |
 | s06-agents | 16x9 | support | Nothing they write reaches a customer until an owner approves it. | C06 |
-| s07-phone | 16x9 | headline | The same inbox, in a pocket. | C07 |
+| s07-phone | 16x9 | headline | The same inbox, at phone width. | C07 |
 | s07-phone | 16x9 | support | The same threads on a phone-width screen. | C07 |
 | s08-close | 16x9 | headline | A simplified recreation of the real build. | C08 |
 | s08-close | 16x9 | support | Invented business, real captures. The name and the price are not shown yet. | C08 |
 | c01-hook | 1x1 | headline | A customer asks. A person decides. | C01 |
-| c01-hook | 1x1 | support | Drawn from the real pilot build. | C01 |
+| c01-hook | 1x1 | support | Drawn from real captures of the pilot build. | C01 |
 | c02-draft | 1x1 | headline | A reply is written, then it waits. | C04 |
 | c02-draft | 1x1 | support | Saved as a draft first. | C04 |
 | c03-approve | 1x1 | headline | Nothing sends until a person says yes. | C05 |
 | c03-approve | 1x1 | support | Approve and queue, and it is queued. | C05 |
 | c04-agents | 1x1 | headline | Helpers draft. Owners approve. | C06 |
-| c04-agents | 1x1 | support | Owners approve every reply. | C06 |
+| c04-agents | 1x1 | support | Owners approve what the helpers write. | C06 |
 | c05-close | 1x1 | headline | A simplified recreation. | C08 |
 | c05-close | 1x1 | support | Invented business. Name and price not shown yet. | C08 |
 | c01-hook | 9x16 | headline | A customer asks. A person decides. | C01 |
-| c01-hook | 9x16 | support | Drawn from the real pilot build. | C01 |
+| c01-hook | 9x16 | support | Drawn from real captures of the pilot build. | C01 |
 | c02-draft | 9x16 | headline | A reply is written, then it waits. | C04 |
 | c02-draft | 9x16 | support | Saved as a draft first. | C04 |
 | c03-approve | 9x16 | headline | Nothing sends until a person says yes. | C05 |
 | c03-approve | 9x16 | support | Approve and queue, and it is queued. | C05 |
 | c04-agents | 9x16 | headline | Helpers draft. Owners approve. | C06 |
-| c04-agents | 9x16 | support | Owners approve every reply. | C06 |
+| c04-agents | 9x16 | support | Owners approve what the helpers write. | C06 |
 | c05-close | 9x16 | headline | A simplified recreation. | C08 |
 | c05-close | 9x16 | support | Invented business. Name and price not shown yet. | C08 |
 
@@ -84,5 +84,5 @@ Open. A person must read the table above against the film and approve it. Until 
 
 An approval is a person's reply in the engine's Slack thread, not a box in this file: `engine product tick request` posts the card, a person named in `05-brand/people.json` replies `approve <digest>`, `engine product tick apply` records it in `claims-tick.json`, and `engine product check` re-reads the thread every time. The digest binds the three film files of this version and this table.
 
-- Digest of this version: `6d2d38a8e755`
+- Digest of this version: `8f8751af2ac0`
 - [ ] Reviewed by a person (recorded in `claims-tick.json`; this box is never read by the check)

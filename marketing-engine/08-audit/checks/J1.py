@@ -247,6 +247,16 @@ def run(ctx):
         nolog.append("newest drill log missing or empty")
     parts.append(("failure alerts go to #agent-alerts (alert.py sends to the alerts channel) and every receipt either posted (sent true, a Slack ts) or was a rate-limit skip; each is a single line that names its job, slot and a non-empty log file that exists",
                   to_alerts and bool(sent) and not nolog and not badrec, f"{len(receipts)} receipts, {len(sent)} sent with ts, {len(skips)} rate-limit skips; bad receipts {badrec[:2]}; missing logs {nolog[:2]}; alerts channel in alert.py {to_alerts}"))
+    # P13-J1-7: a receipt is a claim; Slack is the proof. `ops readback` asks conversations.history (read only) for each sent ts.
+    rb = ctx.engine("ops", "readback", "--json", timeout=120, cache=False)
+    try:
+        rbd = json.loads(rb.stdout)
+        rbd = rbd if isinstance(rbd, dict) else {}
+    except ValueError:
+        rbd = {}
+    parts.append(("every sent alert receipt is read back from Slack #agent-alerts (conversations.history by ts, run here with the bot token from ZS Vault): the message exists and carries the receipt's line",
+                  rbd.get("verified") is True and rbd.get("matched") == len(sent) and len(sent) > 0,
+                  f"readback rc {rb.rc}; {rbd.get('matched')} of {rbd.get('receipts')} receipts matched in Slack; receipts here {len(sent)}; problems {str(rbd.get('problems'))[:160]}"))
     drills = [a for _, a in sent if a.get("line", "").startswith("[drill]")]
     parts.append(("at least one alert came from the forced-failure drill (tagged [drill]), proving the path without a real failure", bool(drills), f"{len(drills)} drill lines"))
     # one alert per slot: a real slot that failed more than once posted once and then was skipped within the window

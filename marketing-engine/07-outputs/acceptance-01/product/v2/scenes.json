@@ -20,11 +20,11 @@
         },
         "duration_s": 65.0,
         "output": "film-16x9.mp4",
-        "output_sha256": "62df367a85245dff0160fba10a6feeb09468aa38ea7f866caab840135d55143d",
+        "output_sha256": "b37833c7ee2748dd4914cf13fecd9afc7bcf5bf5653d506f95bdf8f7a08c36cc",
         "proxy": {
-          "bytes": 793487,
+          "bytes": 793317,
           "file": "proxy-16x9.mp4",
-          "sha256": "fe2000eedb4672561094fc674191b356983d63db73546973b32c514cdf9cd83f"
+          "sha256": "44c131247b1d3edad7a15b03eb2d9a7da94c3b7f42a27e8933cc3da7b2b38a68"
         }
       },
       "role": "film",
@@ -39,7 +39,7 @@
           "kicker": "Product film",
           "kind": "hook",
           "step": "01 / 08",
-          "support": "A look at the owner dashboard we are piloting, drawn from the real build."
+          "support": "Drawn from real captures of the pilot build."
         },
         {
           "capture": "inbox-list",
@@ -113,7 +113,7 @@
             "C07"
           ],
           "dur": 8,
-          "headline": "The same inbox, *in a pocket.*",
+          "headline": "The same inbox, *at phone width.*",
           "id": "s07-phone",
           "kicker": "On a phone",
           "kind": "phone",
@@ -137,11 +137,11 @@
         {
           "cached": true,
           "dur": 5.0,
-          "hash": "1521f523972ebcada9c14ec85bb94be42b965c861127d22908404af7992de1bb",
+          "hash": "025a3cfe69f41aef6645c9d48e1838c4afe285f4ab34319ce923ea3388c232a1",
           "id": "s01-hook",
           "kind": "hook",
-          "segment": "s01-hook-1521f523972e.mp4",
-          "segment_sha256": "ebbbc9bf480935368508cdb25ca8c3e237cec23d65226599b8af4e065761dfc2",
+          "segment": "s01-hook-025a3cfe69f4.mp4",
+          "segment_sha256": "93951cb715c13c3a8510e0f46545d90c02a0d078755a31f5a009b07525ef8fcc",
           "start": 0.0
         },
         {
@@ -197,11 +197,11 @@
         {
           "cached": true,
           "dur": 8.0,
-          "hash": "025fe2590c21694a642f3cb53e2b36355a231b9c66d5a532a6fbcb52a760f83d",
+          "hash": "3a6a86adb0d12611a0d3b7ad5fb85d107ada9ef7f5cc1726059f3c3ae8385fe4",
           "id": "s07-phone",
           "kind": "phone",
-          "segment": "s07-phone-025fe2590c21.mp4",
-          "segment_sha256": "6f3a307d16f54c61e516ebe1ec188726865e9ed91b53e1cd503cd5d4a5f46c69",
+          "segment": "s07-phone-3a6a86adb0d1.mp4",
+          "segment_sha256": "e18a08354653523e1169f81fce53c821506baa4f211d8cb04d9d77cf9f1ca454",
           "start": 51.0
         },
         {
@@ -224,11 +224,11 @@
         },
         "duration_s": 25.0,
         "output": "film-1x1.mp4",
-        "output_sha256": "5dba421f0d5d9889df6bd8f9ddc7b1872e25fd741e27db55abf0ded6cfc412bf",
+        "output_sha256": "4c80463d2ba590fb41589d3d176df6af83c05f4ac384c4fcf27c87833b1e528b",
         "proxy": {
-          "bytes": 395287,
+          "bytes": 396664,
           "file": "proxy-1x1.mp4",
-          "sha256": "025e8244da596f47ddff5dfd65bce4ae3622e1ca0dfc4a770a1b7d1c5c70a3b4"
+          "sha256": "a2367e3243b95ad5b0e9f15e75346276aa8430936f43255d7cbf0bdcabd4f96a"
         }
       },
       "role": "square",
@@ -242,7 +242,7 @@
           "id": "c01-hook",
           "kicker": "Product film",
           "kind": "hook",
-          "support": "Drawn from the real pilot build."
+          "support": "Drawn from real captures of the pilot build."
         },
         {
           "capture": "draft-saved",
@@ -279,7 +279,7 @@
           "id": "c04-agents",
           "kicker": "The helpers",
           "kind": "agents",
-          "support": "Owners approve every reply."
+          "support": "Owners approve what the helpers write."
         },
         {
           "claims": [
@@ -297,11 +297,11 @@
         {
           "cached": true,
           "dur": 4.0,
-          "hash": "7de8de4d44a0f96639977e37da8d86310ef40b844cb3e609735ac5ef42f7999c",
+          "hash": "f283fb8aa47c8cf2915393ff1e64eee4035c8fc0e083c7cc4e7e4f7441004281",
           "id": "c01-hook",
           "kind": "hook",
-          "segment": "c01-hook-7de8de4d44a0.mp4",
-          "segment_sha256": "fa99216478dc453d35869182e77a771c1479066baa1297817be52cd171a998e7",
+          "segment": "c01-hook-f283fb8aa47c.mp4",
+          "segment_sha256": "67ce2bf6f41dfbc2788e118d54d42ede5fa7e10dda2fc5dec9de4476f3d7854f",
           "start": 0.0
         },
         {
@@ -327,11 +327,11 @@
         {
           "cached": true,
           "dur": 4.0,
-          "hash": "47dd57a1aa8919f0ce58923c56adbaea561f7c064aeb925b1ff4cb937abe7e49",
+          "hash": "04f0cc0920dad3d76310cd535340c6f56aa88ec2ebdec992cccda01f92a6151a",
           "id": "c04-agents",
           "kind": "agents",
-          "segment": "c04-agents-47dd57a1aa89.mp4",
-          "segment_sha256": "5de80b6678f2a8cfa22f3d9ed167cf6e515c2a7011ee70c97b6308ba11d557f3",
+          "segment": "c04-agents-04f0cc0920da.mp4",
+          "segment_sha256": "44adc6d676d4c285ae391d15e6d2fb6ac3e394a0023019416d59fd3caf4b233c",
           "start": 17.0
         },
         {
@@ -354,11 +354,11 @@
         },
         "duration_s": 25.0,
         "output": "vertical-9x16.mp4",
-        "output_sha256": "5cb4f078a5b766f795237f3ebdb4a04b89f182cbfa55de2ac97134b883fae2bf",
+        "output_sha256": "79e0bfab71fcef212b1d6d0aa9b4ff96b0bf48eb91abd1dcb73ded4157acf035",
         "proxy": {
-          "bytes": 405863,
+          "bytes": 408078,
           "file": "proxy-9x16.mp4",
-          "sha256": "5b30b418557a2b6385b0f1e897c37ad3c26c10cf81380ff3101a37a02ffc1a7b"
+          "sha256": "27c481134840595b2cde6d781789ea326d5ec43ebde6d360ec333e5e862a31ab"
         }
       },
       "role": "cutdown",
@@ -372,7 +372,7 @@
           "id": "c01-hook",
           "kicker": "Product film",
           "kind": "hook",
-          "support": "Drawn from the real pilot build."
+          "support": "Drawn from real captures of the pilot build."
         },
         {
           "capture": "draft-saved",
@@ -409,7 +409,7 @@
           "id": "c04-agents",
           "kicker": "The helpers",
           "kind": "agents",
-          "support": "Owners approve every reply."
+          "support": "Owners approve what the helpers write."
         },
         {
           "claims": [
@@ -427,11 +427,11 @@
         {
           "cached": true,
           "dur": 4.0,
-          "hash": "e37c87b144b05f144bbf8a93155e9fbdb998ef8ebe13cbf14e0dc1e72c410e46",
+          "hash": "3a624f9d91f70b3d4122045148bd626fee295a13679c8e4fabfa259972351e23",
           "id": "c01-hook",
           "kind": "hook",
-          "segment": "c01-hook-e37c87b144b0.mp4",
-          "segment_sha256": "563112930345ae504817d9f01268b91b9535bc8af4b0660af0939a9394c7ef25",
+          "segment": "c01-hook-3a624f9d91f7.mp4",
+          "segment_sha256": "16d7e6e17ce0a5e6824f0213889099228b16356dc583e4f31d51d0fcbb4995fa",
           "start": 0.0
         },
         {
@@ -457,11 +457,11 @@
         {
           "cached": true,
           "dur": 4.0,
-          "hash": "e56e8435b906ca63a619a768486cb6bf4a0f74e5ef196fecdbe65467f1ac93e0",
+          "hash": "f27100134c6d3d9efbe00bcab016df61a7bcfe7da84abea0a809d89193510204",
           "id": "c04-agents",
           "kind": "agents",
-          "segment": "c04-agents-e56e8435b906.mp4",
-          "segment_sha256": "d4f459bd2e1e2812b8307eab1b78fcd531d8f0189fa9695d6477267219430c1c",
+          "segment": "c04-agents-f27100134c6d.mp4",
+          "segment_sha256": "b0f0a4eb1db3e472145a1e561b691f6e0957c6175c013c769b8fc304ed4c482c",
           "start": 17.0
         },
         {
@@ -481,7 +481,7 @@
   "note": "reviewer-note.md",
   "note_sha256": "4117b589b59a358ca5685b48f1c4f2298410f5c36ab36bab032f042bfabb3db1",
   "parent": {
-    "scenes_sha256": "258bd18e1507075add7e6ed5ccc71fb05cc15d4085d340617d77c9a1cd55a443",
+    "scenes_sha256": "a78d51ce043cd89de6739d02949f05ed79bac89479fbca7e647860f3ebf06ddb",
     "version": "v1"
   },
   "schema": "product-scenes-1",

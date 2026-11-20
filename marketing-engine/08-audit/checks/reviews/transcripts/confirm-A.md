@@ -17837,3 +17837,1006 @@ lrwxr-xr-x@ 1 zero-suminc.  staff  70 Nov 19 02:25 assets -> /Users/zero-suminc.
 14:- WARN [08-audit/checks/A2.py:81]: _refused catches bare Exception without checking disk state, line 20 only checks key membership in schema.TABLES, and line 73 only checks r.get("rehearsal"), so an append bug raising KeyError after writing, empty {} schemas on 23 tables, or live rows labelled "internal_rehearsal" without "rehearsal": true all pass. Fix: Catch only the schema validation error while asserting creators.jsonl is unchanged, verify every schema.TABLES entry enforces required fields, and flag rows carrying internal_rehearsal labels in live JSONL files.
 15:- WARN [08-audit/checks/A1.py:27]: Neither ff.ok nor hf.ok is checked and the version regexes at lines 27 and 30 lack trailing boundaries, so ffmpeg version 9.0.2.1 (or higgsfield --version exiting nonzero while printing "expected higgsfield 1.2.2") prefix-matches the lockfile pin and falsely passes. Fix: Require ff.ok and hf.ok and anchor both version patterns with trailing word or whitespace boundaries so suffix segments like .1 or _1 cannot match.
 
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "sed -n '350,398p' 03-pipelines/_lib/data.py; sed -n '427,441p' 03-pipelines/_lib/data.py; cat .gitignore; cat bin/engine" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
+                return False, f"line {n}: not a JSON object"
+            errs = schema.validate("audit", row) or self._placement_errors(row, path)
+            if errs:
+                return False, f"line {n} ({row.get('id')}): " + "; ".join(errs)
+            if not (isinstance(row.get("hash"), str) and isinstance(row.get("prev_hash"), str)):
+                return False, f"line {n} ({row.get('id')}): hash or prev_hash is not a string"
+            if row["id"] in seen:
+                return False, f"line {n} ({row['id']}): duplicate id"
+            seen.add(row["id"])
+            if row["prev_hash"] != prev:
+                return False, f"row {n} ({row['id']}): prev_hash does not match the row before it"
+            if audit_hash(row) != row["hash"]:
+                return False, f"row {n} ({row['id']}): content does not match its hash"
+            prev = row["hash"]
+        return True, "chain intact"
+
+    # ---- read -----------------------------------------------------------------------------
+    def _iter_file(self, table: str, path: Path) -> Iterator[tuple[int, dict | None, str | None]]:
+        if not path.exists():
+            return
+        with open(path, "rb") as f:
+            data = f.read()
+        lines = data.split(b"\n")
+        # The last element is b"" (file ends with a newline) or a torn tail: never yield it as a row.
+        for n, raw in enumerate(lines[:-1], 1):
+            if not raw.strip():
+                continue
+            try:
+                row = json.loads(raw.decode("utf-8"))
+            except (UnicodeDecodeError, json.JSONDecodeError):
+                yield n, None, "not valid JSON"
+                continue
+            if not isinstance(row, dict):
+                yield n, None, "not a JSON object"
+                continue
+            errs = schema.validate(table, row) or self._placement_errors(row, path)
+            if errs:
+                yield n, None, "; ".join(errs)
+                continue
+            yield n, row, None
+
+    def _placement_errors(self, row: dict, path: Path) -> list[str]:
+        """A row's rehearsal flag must match the store it sits in (live rows never carry the flag)."""
+        in_rehearsal = path.parent == self.rehearsal_dir
+        if bool(row.get("rehearsal")) == in_rehearsal:
+            return []
+        return ["rehearsal row in the live file" if not in_rehearsal
+                else "row in the rehearsal folder is not flagged rehearsal"]
+
+    def scan(self, table: str, *, rehearsal: bool = False) -> ScanReport:
+        path = self.table_path(table, rehearsal)
+        bad: list[tuple[int, str]] = []
+        rows = 0
+        for n, row, err in self._iter_file(table, path):
+            if row is None:
+                bad.append((n, err or "invalid"))
+            else:
+                rows += 1
+        torn = path.exists() and path.stat().st_size > 0 and not path.read_bytes().endswith(b"\n")
+        return ScanReport(table, str(path), rows, bad, torn)
+
+    def repair(self, table: str, *, rehearsal: bool = False) -> dict:
+        """Quarantine a torn tail and any invalid lines; rewrite the file atomically. Under the lock."""
+        path = self.table_path(table, rehearsal)
+# Large media lives on shared storage (ZAB-97). assets/ is a symlink to it.
+/assets
+assets/raw/
+assets/generated/
+assets/renders/
+assets/audio/
+*.mp4
+*.mov
+!07-outputs/**/proxy-*.mp4
+!07-outputs/**/*-proxy*.mp4
+# The shipped full-size final stays on shared storage: the pack commits only the proxy and the masked excerpts (P06 W18)
+07-outputs/**/final-9x16.mp4
+!03-pipelines/doctor/golden/golden.mp4
+# Disposable index and runtime state (SPEC 3.5, 9)
+data/engine.sqlite
+data/engine.sqlite-*
+data/.writer.lock
+# Private calibration anchors: URLs, notes and captured frames, internal study only (SPEC 6.3)
+04-agents/judges/*/anchors-private/
+05-brand/references/private/
+# Tool caches
+.hyperframes/
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+# Full-size renders stay local (ZAB-97: large media out of git); proxies are committed for review.
+#!/bin/sh
+# ZS marketing engine: the one CLI (SPEC 3.1). Python 3.12 through uv, standard library only.
+# Pipelines add subcommands with 03-pipelines/<name>/cli.py; bin/engine.py discovers them.
+set -eu
+here=$(cd "$(dirname "$0")" && pwd -P)
+exec uv run --no-project --python 3.12 --quiet python -X utf8 "$here/engine.py" "$@"
+
+codex
+I found two apparent gaps: manifest discovery skips a parent run when it has a version subfolder, and asset coverage skips generated images. I’m reproducing both in memory so the review leaves the workspace untouched.
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "python3 -B -c '
+import importlib.util, json, os, sys
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
+
+root = Path.cwd()
+sys.path.insert(0, str(root / \"03-pipelines\"))
+from _lib.hashing import sha256_bytes, sha256_json
+from _lib import manifest
+def load(name):
+    spec = importlib.util.spec_from_file_location(name, root / \"08-audit/checks\" / (name + \".py\"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+a3, a4 = load(\"A3\"), load(\"A4\")
+
+# Run discovery: deleting the existing product manifest must make product a missing run.
+O = root / \"07-outputs/acceptance-01\"
+baseline = a3._run_dirs(O)
+victim_manifest = O / \"product/manifest.json\"
+old_exists = Path.exists
+with patch.object(Path, \"exists\", lambda p: False if p == victim_manifest else old_exists(p)):
+    after = a3._run_dirs(O)
+print(\"A3 discovery baseline includes product:\", O / \"product\" in baseline)
+print(\"A3 discovery after deleting only product/manifest.json includes product:\", O / \"product\" in after)
+print(\"A3 product files besides v2:\", sum(1 for p in (O / \"product\").iterdir() if p.is_file() and p.name "'!= "manifest.json"))
+
+# Exercise the actual planted test and manifest verifier wholly in memory.
+virtual_root = Path("/tmp/confirmation-in-memory")
+src = virtual_root / "07-outputs/acceptance-01/pack/v1/manifest.json"
+payload = b"duplicate-output"
+d = {"run_id":"r", "pipeline":"test", "inputs":[], "outputs":[
+    {"path":"f.txt","sha256":sha256_bytes(payload),"role":"primary"},
+    {"path":"f.txt","sha256":sha256_bytes(payload),"role":"secondary"}],
+    "models":[], "prompt_versions":{}, "tools":{}, "higgsfield":[], "ai_generated":False,
+    "rights":{"inputs":["owned"],"source":"owned","licence":"owned","scope":"test","ai_disclosure":"none"}}
+d["content_digest"] = sha256_json(d)
+fs = {str(src):json.dumps(d).encode(), str(src.parent / "f.txt"):payload}
+def norm(p): return os.path.abspath(str(p))
+def copyfile(a,b): fs[norm(b)] = fs[norm(a)]
+def readb(p): return fs[norm(p)]
+def writeb(p,b): fs[norm(p)] = b; return len(b)
+class CX:
+    root = virtual_root
+    def rel(self,p): return str(Path(p).relative_to(self.root))
+    def json(self,p,default=None): return json.loads(fs[norm(p)])
+    def sh(self,argv,**kw):
+        rep = manifest.verify(argv[-1])
+        return SimpleNamespace(ok=rep.ok, rc=0 if rep.ok else 1, json=rep.as_dict)
+with patch.object(a3.checklib,"tempdir",lambda p: Path("/tmp/a3-planted-memory")), '"\\
+     patch.object(a3.checklib,\"rmtree\",lambda p: None), \\
+     patch.object(Path,\"mkdir\",lambda *a,**kw: None), \\
+     patch.object(Path,\"is_file\",lambda p: norm(p) in fs), \\
+     patch.object(Path,\"exists\",lambda p: norm(p) in fs), \\
+     patch.object(Path,\"stat\",lambda p,**kw: SimpleNamespace(st_size=len(fs[norm(p)]))), \\
+     patch.object(Path,\"read_bytes\",readb), \\
+     patch.object(Path,\"write_bytes\",writeb), \\
+     patch.object(Path,\"read_text\",lambda p,*a,**kw: readb(p).decode()), \\
+     patch.object(a3.shutil,\"copyfile\",copyfile):
+    result = a3._planted(CX(), [src])
+print(\"A3 valid duplicate-output manifest planted result:\", result[1], result[2])
+
+# Exercise the A4 run with all document/asset parts valid, plus a new generated PNG.
+spec_text = (root / \"01-plan/SPEC.md\").read_text()
+lock = json.loads((root / \"02-stack/versions.lock.json\").read_text())
+routing_json = json.loads((root / \"04-agents/routing.json\").read_text())
+stack_text = (root / \"02-stack/STACK.md\").read_text()
+routing_text = (root / \"04-agents/ROUTING.md\").read_text()
+aroot = Path(\"/tmp/a4-in-memory\")
+items = [{\"id\":\"asset-A\",\"path\":\"assets/generated/a.mp4\",\"sha256\":\"a\"*64},
+         {\"id\":\"asset-B\",\"path\":\"assets/generated/b.mp4\",\"sha256\":\"b\"*64}]
+all_paths = [aroot / a[\"path\"] for a in items] + [aroot / \"assets/generated/unindexed.png\"]
+texts = {\"01-plan/SPEC.md\":spec_text, \"02-stack/STACK.md\":stack_text, \"04-agents/ROUTING.md\":routing_text}
+docs = {\"assets/INDEX.json\":{\"assets\":items},\"02-stack/versions.lock.json\":lock,\"04-agents/routing.json\":routing_json}
+class A4CX:
+    root = aroot
+    def text(self,p): return texts[str(p)]
+    def json(self,p,default=None): return docs.get(str(p),default)
+    def exists(self,p): return True
+    def path(self,p): return self.root / p
+    def sha(self,p): return next(a[\"sha256\"] for a in items if self.root / a[\"path\"] == p)
+    def engine(self,*a,**kw):
+        return SimpleNamespace(ok=True,json=lambda: {\"ok\":True,\"missing\":0,\"verified\":len(items)})
+    def all_of(self,parts):
+        return {\"passed\":all(ok for _,ok,_ in parts),\"parts\":parts}
+texts[\"README.md\"] = \"assets/INDEX.json 07-outputs 08-audit verify\\n\" + \"\\n\".join(a[\"id\"] + \" \" + a[\"sha256\"] for a in items)
+with patch.object(Path,\"exists\",lambda p: True), \\
+     patch.object(Path,\"is_dir\",lambda p: str(p) in {str(aroot / \"assets\" / s) for s in (\"generated\",\"audio\",\"stills\")}), \\
+     patch.object(Path,\"is_file\",lambda p: p in all_paths), \\
+     patch.object(Path,\"rglob\",lambda p,pat: iter(all_paths) if p == aroot / \"assets/generated\" else iter([])), \\
+     patch.object(a4,\"_ignore_parts\",lambda ctx: [(\"valid ignore policy\",True,\"unrelated positive control\")]):
+    good = a4.run(A4CX())
+    texts[\"README.md\"] = \"assets/INDEX.json 07-outputs 08-audit verify\\nasset-A \" + \"b\"*64 + \"\\nasset-B \" + \"a\"*64
+    swapped = a4.run(A4CX())
+print(\"A4 with unindexed assets/generated/unindexed.png:\", good[\"passed\"])
+print(\"A4 with swapped README asset hashes:\", swapped[\"passed\"])
+print(\"A4 README pair check:\", next(p for p in swapped[\"parts\"] if p[0].startswith(\"README.md indexes\")))
+print(\"A4 map check with exists=True and required directory types absent:\", next(p for p in good[\"parts\"] if p[0].startswith(\"the SPEC 9\")))
+'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ exited 1 in 0ms:
+Traceback (most recent call last):
+  File "<string>", line 61, in <module>
+  File "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/08-audit/checks/A3.py", line 129, in _planted
+    base = src.parent.resolve()
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/pathlib.py", line 1250, in resolve
+    p.stat()
+  File "<string>", line 56, in <lambda>
+KeyError: '/private/tmp/confirmation-in-memory/07-outputs/acceptance-01/pack/v1'
+A3 discovery baseline includes product: True
+A3 discovery after deleting only product/manifest.json includes product: False
+A3 product files besides v2: 12
+
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "python3 -B -c '
+import importlib.util,json,os,sys
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
+root=Path.cwd(); sys.path.insert(0,str(root/\"03-pipelines\"))
+from _lib.hashing import sha256_bytes,sha256_json
+from _lib import manifest
+def load(name):
+    sp=importlib.util.spec_from_file_location(name,root/\"08-audit/checks\"/(name+\".py\"))
+    m=importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return m
+a3,a4=load(\"A3\"),load(\"A4\")
+vr=Path(\"/tmp/a3-memory\"); src=vr/\"07-outputs/acceptance-01/pack/v1/manifest.json\"; data=b\"duplicate\"
+entry={\"path\":\"f.txt\",\"sha256\":sha256_bytes(data)}
+d={\"run_id\":\"r\",\"pipeline\":\"test\",\"inputs\":[],\"outputs\":[dict(entry,role=\"primary\"),dict(entry,role=\"secondary\")],
+   \"models\":[],\"prompt_versions\":{},\"tools\":{},\"higgsfield\":[],\"ai_generated\":False,
+   \"rights\":{\"inputs\":[\"owned\"],\"source\":\"owned\",\"licence\":\"owned\",\"scope\":\"test\",\"ai_disclosure\":\"none\"}}
+d[\"content_digest\"]=sha256_json(d)
+fs={str(src):json.dumps(d).encode(),str(src.parent/\"f.txt\"):data}
+def norm(p): return os.path.abspath(str(p))
+def cp(a,b): fs[norm(b)]=fs[norm(a)]
+def rb(p): return fs[norm(p)]
+def wb(p,b): fs[norm(p)]=b; return len(b)
+class C:
+    root=vr
+    def rel(self,p): return str(Path(p).relative_to(self.root))
+    def json(self,p,default=None): return json.loads(fs[norm(p)])
+    def sh(self,argv,**kw):
+        r=manifest.verify(argv[-1]); return SimpleNamespace(ok=r.ok,rc=0 if r.ok else 1,json=r.as_dict)
+with patch.object(a3.checklib,\"tempdir\",lambda p:Path(\"/tmp/a3-plant\")),patch.object(a3.checklib,\"rmtree\",lambda p:None), \\
+     patch.object(Path,\"resolve\",lambda p,**kw:Path(norm(p))),patch.object(Path,\"mkdir\",lambda *a,**kw:None), \\
+     patch.object(Path,\"is_file\",lambda p:norm(p) in fs),patch.object(Path,\"exists\",lambda p:norm(p) in fs), \\
+     patch.object(Path,\"stat\",lambda p,**kw:SimpleNamespace(st_size=len(fs[norm(p)]))), \\
+     patch.object(Path,\"read_bytes\",rb),patch.object(Path,\"write_bytes\",wb), \\
+     patch.object(Path,\"read_text\",lambda p,*a,**kw:rb(p).decode()),patch.object(a3.shutil,\"copyfile\",cp):
+    r=a3._planted(C(),[src])
+print(\"A3 duplicate output actual _planted result:\",r[1],r[2])
+spec=(root/\"01-plan/SPEC.md\").read_text()
+lock=json.loads((root/\"02-stack/versions.lock.json\").read_text())
+routing=json.loads((root/\"04-agents/routing.json\").read_text())
+texts={\"01-plan/SPEC.md\":spec,\"02-stack/STACK.md\":(root/\"02-stack/STACK.md\").read_text(),
+       \"04-agents/ROUTING.md\":(root/\"04-agents/ROUTING.md\").read_text()}
+ar=Path(\"/tmp/a4-memory\")
+items=[{\"id\":\"asset-A\",\"path\":\"assets/generated/a.mp4\",\"sha256\":\"a\"*64},
+       {\"id\":\"asset-B\",\"path\":\"assets/generated/b.mp4\",\"sha256\":\"b\"*64}]
+files=[ar/a[\"path\"] for a in items]+[ar/\"assets/generated/unindexed.png\"]
+docs={\"assets/INDEX.json\":{\"assets\":items},\"02-stack/versions.lock.json\":lock,\"04-agents/routing.json\":routing}
+class D:
+    root=ar
+    def text(self,p): return texts[str(p)]
+    def json(self,p,default=None): return docs.get(str(p),default)
+    def exists(self,p): return True
+    def path(self,p): return self.root/p
+    def sha(self,p): return next(a[\"sha256\"] for a in items if self.root/a[\"path\"]==p)
+    def engine(self,*a,**kw): return SimpleNamespace(ok=True,json=lambda:{\"ok\":True,\"missing\":0,\"verified\":2})
+    def all_of(self,parts): return {\"passed\":all(ok for _,ok,_ in parts),\"parts\":parts}
+texts[\"README.md\"]=\"assets/INDEX.json 07-outputs 08-audit verify\\n\"+\"\\n\".join(a[\"id\"]+\" \"+a[\"sha256\"] for a in items)
+with patch.object(Path,\"resolve\",lambda p,**kw:Path(norm(p))),patch.object(Path,\"exists\",lambda p:True), \\
+     patch.object(Path,\"is_dir\",lambda p:p in [ar/\"assets\"/s for s in (\"generated\",\"audio\",\"stills\")]), \\
+     patch.object(Path,\"is_file\",lambda p:p in files), \\
+     patch.object(Path,\"rglob\",lambda p,pat:iter(files) if p==ar/\"assets/generated\" else iter([])), \\
+     patch.object(a4,\"_ignore_parts\",lambda ctx:[(\"valid ignore policy\",True,\"positive control\")]):
+    good=a4.run(D())
+    texts[\"README.md\"]=\"assets/INDEX.json 07-outputs 08-audit verify\\nasset-A \"+\"b\"*64+\"\\nasset-B \"+\"a\"*64
+    swapped=a4.run(D())
+print(\"A4 full run with unindexed generated PNG:\",good[\"passed\"])
+print(\"A4 full run with swapped README hashes:\",swapped[\"passed\"])
+print(\"A4 README check:\",next(p for p in swapped[\"parts\"] if p[0].startswith(\"README.md indexes\")))
+print(\"A4 folder-map check with required directory paths as regular files:\",next(p for p in good[\"parts\"] if p[0].startswith(\"the SPEC 9\"))[:2])
+'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ exited 1 in 0ms:
+Traceback (most recent call last):
+  File "<string>", line 36, in <module>
+  File "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/08-audit/checks/A3.py", line 153, in _planted
+    if not str(target).startswith(str(tmp_r) + os.sep) or target.is_symlink():
+                                                          ^^^^^^^^^^^^^^^^^^^
+  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/pathlib.py", line 914, in is_symlink
+    return S_ISLNK(self.lstat().st_mode)
+                   ^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'types.SimpleNamespace' object has no attribute 'st_mode'
+
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "python3 -B -c '
+import importlib.util,json,os,sys
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
+root=Path.cwd(); sys.path.insert(0,str(root/\"03-pipelines\"))
+from _lib.hashing import sha256_bytes,sha256_json
+from _lib import manifest
+def load(name):
+    sp=importlib.util.spec_from_file_location(name,root/\"08-audit/checks\"/(name+\".py\"))
+    m=importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return m
+a3,a4=load(\"A3\"),load(\"A4\")
+vr=Path(\"/tmp/a3-memory\"); src=vr/\"07-outputs/acceptance-01/pack/v1/manifest.json\"; data=b\"duplicate\"
+entry={\"path\":\"f.txt\",\"sha256\":sha256_bytes(data)}
+d={\"run_id\":\"r\",\"pipeline\":\"test\",\"inputs\":[],\"outputs\":[dict(entry,role=\"primary\"),dict(entry,role=\"secondary\")],
+   \"models\":[],\"prompt_versions\":{},\"tools\":{},\"higgsfield\":[],\"ai_generated\":False,
+   \"rights\":{\"inputs\":[\"owned\"],\"source\":\"owned\",\"licence\":\"owned\",\"scope\":\"test\",\"ai_disclosure\":\"none\"}}
+d[\"content_digest\"]=sha256_json(d)
+fs={str(src):json.dumps(d).encode(),str(src.parent/\"f.txt\"):data}
+def norm(p): return os.path.abspath(str(p))
+def cp(a,b): fs[norm(b)]=fs[norm(a)]
+def rb(p): return fs[norm(p)]
+def wb(p,b): fs[norm(p)]=b; return len(b)
+class C:
+    root=vr
+    def rel(self,p): return str(Path(p).relative_to(self.root))
+    def json(self,p,default=None): return json.loads(fs[norm(p)])
+    def sh(self,argv,**kw):
+        r=manifest.verify(argv[-1]); return SimpleNamespace(ok=r.ok,rc=0 if r.ok else 1,json=r.as_dict)
+with patch.object(a3.checklib,\"tempdir\",lambda p:Path(\"/tmp/a3-plant\")),patch.object(a3.checklib,\"rmtree\",lambda p:None), \\
+     patch.object(Path,\"resolve\",lambda p,**kw:Path(norm(p))),patch.object(Path,\"mkdir\",lambda *a,**kw:None), \\
+     patch.object(Path,\"is_file\",lambda p:norm(p) in fs),patch.object(Path,\"exists\",lambda p:norm(p) in fs), \\
+     patch.object(Path,\"stat\",lambda p,**kw:SimpleNamespace(st_size=len(fs[norm(p)]),st_mode=32768)), \\
+     patch.object(Path,\"read_bytes\",rb),patch.object(Path,\"write_bytes\",wb), \\
+     patch.object(Path,\"read_text\",lambda p,*a,**kw:rb(p).decode()),patch.object(a3.shutil,\"copyfile\",cp):
+    r=a3._planted(C(),[src])
+print(\"A3 duplicate output actual _planted result:\",r[1],r[2])
+spec=(root/\"01-plan/SPEC.md\").read_text()
+lock=json.loads((root/\"02-stack/versions.lock.json\").read_text())
+routing=json.loads((root/\"04-agents/routing.json\").read_text())
+texts={\"01-plan/SPEC.md\":spec,\"02-stack/STACK.md\":(root/\"02-stack/STACK.md\").read_text(),
+       \"04-agents/ROUTING.md\":(root/\"04-agents/ROUTING.md\").read_text()}
+ar=Path(\"/tmp/a4-memory\")
+items=[{\"id\":\"asset-A\",\"path\":\"assets/generated/a.mp4\",\"sha256\":\"a\"*64},
+       {\"id\":\"asset-B\",\"path\":\"assets/generated/b.mp4\",\"sha256\":\"b\"*64}]
+files=[ar/a[\"path\"] for a in items]+[ar/\"assets/generated/unindexed.png\"]
+docs={\"assets/INDEX.json\":{\"assets\":items},\"02-stack/versions.lock.json\":lock,\"04-agents/routing.json\":routing}
+class D:
+    root=ar
+    def text(self,p): return texts[str(p)]
+    def json(self,p,default=None): return docs.get(str(p),default)
+    def exists(self,p): return True
+    def path(self,p): return self.root/p
+    def sha(self,p): return next(a[\"sha256\"] for a in items if self.root/a[\"path\"]==p)
+    def engine(self,*a,**kw): return SimpleNamespace(ok=True,json=lambda:{\"ok\":True,\"missing\":0,\"verified\":2})
+    def all_of(self,parts): return {\"passed\":all(ok for _,ok,_ in parts),\"parts\":parts}
+texts[\"README.md\"]=\"assets/INDEX.json 07-outputs 08-audit verify\\n\"+\"\\n\".join(a[\"id\"]+\" \"+a[\"sha256\"] for a in items)
+with patch.object(Path,\"resolve\",lambda p,**kw:Path(norm(p))),patch.object(Path,\"exists\",lambda p:True), \\
+     patch.object(Path,\"is_dir\",lambda p:p in [ar/\"assets\"/s for s in (\"generated\",\"audio\",\"stills\")]), \\
+     patch.object(Path,\"is_file\",lambda p:p in files), \\
+     patch.object(Path,\"rglob\",lambda p,pat:iter(files) if p==ar/\"assets/generated\" else iter([])), \\
+     patch.object(a4,\"_ignore_parts\",lambda ctx:[(\"valid ignore policy\",True,\"positive control\")]):
+    good=a4.run(D())
+    texts[\"README.md\"]=\"assets/INDEX.json 07-outputs 08-audit verify\\nasset-A \"+\"b\"*64+\"\\nasset-B \"+\"a\"*64
+    swapped=a4.run(D())
+print(\"A4 full run with unindexed generated PNG:\",good[\"passed\"])
+print(\"A4 full run with swapped README hashes:\",swapped[\"passed\"])
+print(\"A4 README check:\",next(p for p in swapped[\"parts\"] if p[0].startswith(\"README.md indexes\")))
+print(\"A4 folder-map check with required directory paths as regular files:\",next(p for p in good[\"parts\"] if p[0].startswith(\"the SPEC 9\"))[:2])
+'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ exited 1 in 0ms:
+Traceback (most recent call last):
+  File "<string>", line 36, in <module>
+  File "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/08-audit/checks/A3.py", line 156, in _planted
+    v0 = ctx.sh(eng, cache=False)
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 29, in sh
+  File "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/_lib/manifest.py", line 237, in verify
+    elif sha256_file(p) != expected:
+         ^^^^^^^^^^^^^^
+  File "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/_lib/hashing.py", line 18, in sha256_file
+    with open(path, "rb") as f:
+         ^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/a3-plant/r/07-outputs/acceptance-01/pack/v1/f.txt'
+
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "python3 -B -c '
+import importlib.util,json,os,sys
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
+root=Path.cwd(); sys.path.insert(0,str(root/\"03-pipelines\"))
+from _lib.hashing import sha256_bytes,sha256_json
+from _lib import manifest
+def load(name):
+    sp=importlib.util.spec_from_file_location(name,root/\"08-audit/checks\"/(name+\".py\"))
+    m=importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return m
+a3,a4=load(\"A3\"),load(\"A4\")
+vr=Path(\"/tmp/a3-memory\"); src=vr/\"07-outputs/acceptance-01/pack/v1/manifest.json\"; data=b\"duplicate\"
+entry={\"path\":\"f.txt\",\"sha256\":sha256_bytes(data)}
+d={\"run_id\":\"r\",\"pipeline\":\"test\",\"inputs\":[],\"outputs\":[dict(entry,role=\"primary\"),dict(entry,role=\"secondary\")],
+   \"models\":[],\"prompt_versions\":{},\"tools\":{},\"higgsfield\":[],\"ai_generated\":False,
+   \"rights\":{\"inputs\":[\"owned\"],\"source\":\"owned\",\"licence\":\"owned\",\"scope\":\"test\",\"ai_disclosure\":\"none\"}}
+d[\"content_digest\"]=sha256_json(d)
+fs={str(src):json.dumps(d).encode(),str(src.parent/\"f.txt\"):data}
+def norm(p): return os.path.abspath(str(p))
+def cp(a,b): fs[norm(b)]=fs[norm(a)]
+def rb(p): return fs[norm(p)]
+def wb(p,b): fs[norm(p)]=b; return len(b)
+class C:
+    root=vr
+    def rel(self,p): return str(Path(p).relative_to(self.root))
+    def json(self,p,default=None): return json.loads(fs[norm(p)])
+    def sh(self,argv,**kw):
+        r=manifest.verify(argv[-1]); return SimpleNamespace(ok=r.ok,rc=0 if r.ok else 1,json=r.as_dict)
+with patch.object(manifest,\"sha256_file\",lambda p:sha256_bytes(rb(p))),patch.object(a3.checklib,\"tempdir\",lambda p:Path(\"/tmp/a3-plant\")),patch.object(a3.checklib,\"rmtree\",lambda p:None), \\
+     patch.object(Path,\"resolve\",lambda p,**kw:Path(norm(p))),patch.object(Path,\"mkdir\",lambda *a,**kw:None), \\
+     patch.object(Path,\"is_file\",lambda p:norm(p) in fs),patch.object(Path,\"exists\",lambda p:norm(p) in fs), \\
+     patch.object(Path,\"stat\",lambda p,**kw:SimpleNamespace(st_size=len(fs[norm(p)]),st_mode=32768)), \\
+     patch.object(Path,\"read_bytes\",rb),patch.object(Path,\"write_bytes\",wb), \\
+     patch.object(Path,\"read_text\",lambda p,*a,**kw:rb(p).decode()),patch.object(a3.shutil,\"copyfile\",cp):
+    r=a3._planted(C(),[src])
+print(\"A3 duplicate output actual _planted result:\",r[1],r[2])
+spec=(root/\"01-plan/SPEC.md\").read_text()
+lock=json.loads((root/\"02-stack/versions.lock.json\").read_text())
+routing=json.loads((root/\"04-agents/routing.json\").read_text())
+texts={\"01-plan/SPEC.md\":spec,\"02-stack/STACK.md\":(root/\"02-stack/STACK.md\").read_text(),
+       \"04-agents/ROUTING.md\":(root/\"04-agents/ROUTING.md\").read_text()}
+ar=Path(\"/tmp/a4-memory\")
+items=[{\"id\":\"asset-A\",\"path\":\"assets/generated/a.mp4\",\"sha256\":\"a\"*64},
+       {\"id\":\"asset-B\",\"path\":\"assets/generated/b.mp4\",\"sha256\":\"b\"*64}]
+files=[ar/a[\"path\"] for a in items]+[ar/\"assets/generated/unindexed.png\"]
+docs={\"assets/INDEX.json\":{\"assets\":items},\"02-stack/versions.lock.json\":lock,\"04-agents/routing.json\":routing}
+class D:
+    root=ar
+    def text(self,p): return texts[str(p)]
+    def json(self,p,default=None): return docs.get(str(p),default)
+    def exists(self,p): return True
+    def path(self,p): return self.root/p
+    def sha(self,p): return next(a[\"sha256\"] for a in items if self.root/a[\"path\"]==p)
+    def engine(self,*a,**kw): return SimpleNamespace(ok=True,json=lambda:{\"ok\":True,\"missing\":0,\"verified\":2})
+    def all_of(self,parts): return {\"passed\":all(ok for _,ok,_ in parts),\"parts\":parts}
+texts[\"README.md\"]=\"assets/INDEX.json 07-outputs 08-audit verify\\n\"+\"\\n\".join(a[\"id\"]+\" \"+a[\"sha256\"] for a in items)
+with patch.object(Path,\"resolve\",lambda p,**kw:Path(norm(p))),patch.object(Path,\"exists\",lambda p:True), \\
+     patch.object(Path,\"is_dir\",lambda p:p in [ar/\"assets\"/s for s in (\"generated\",\"audio\",\"stills\")]), \\
+     patch.object(Path,\"is_file\",lambda p:p in files), \\
+     patch.object(Path,\"rglob\",lambda p,pat:iter(files) if p==ar/\"assets/generated\" else iter([])), \\
+     patch.object(a4,\"_ignore_parts\",lambda ctx:[(\"valid ignore policy\",True,\"positive control\")]):
+    good=a4.run(D())
+    texts[\"README.md\"]=\"assets/INDEX.json 07-outputs 08-audit verify\\nasset-A \"+\"b\"*64+\"\\nasset-B \"+\"a\"*64
+    swapped=a4.run(D())
+print(\"A4 full run with unindexed generated PNG:\",good[\"passed\"])
+print(\"A4 full run with swapped README hashes:\",swapped[\"passed\"])
+print(\"A4 README check:\",next(p for p in swapped[\"parts\"] if p[0].startswith(\"README.md indexes\")))
+print(\"A4 folder-map check with required directory paths as regular files:\",next(p for p in good[\"parts\"] if p[0].startswith(\"the SPEC 9\"))[:2])
+'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
+A3 duplicate output actual _planted result: False unchanged copy exit 0; edited exit 1, 2 problem(s), names f.txt: True
+A4 full run with unindexed generated PNG: True
+A4 full run with swapped README hashes: True
+A4 README check: ('README.md indexes every asset by ID and SHA-256', True, '0 of 2 assets lack their ID or SHA-256 in README.md: []')
+A4 folder-map check with required directory paths as regular files: ('the SPEC 9 folder map exists (parsed from SPEC 9)', True)
+
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "command -v npx; command -v npm; rg -n '\"cache\"|cache:|npxCache|npm\\.cache|_npx|mkdir|reify' /opt/homebrew/lib/node_modules/npm/node_modules/libnpmexec/lib/index.js /opt/homebrew/lib/node_modules/npm/node_modules/@npmcli/config/lib/definitions/definitions.js /opt/homebrew/lib/node_modules/npm/bin/npx-cli.js /Users/zero-suminc./.local/share/mise/installs/node/24.22.1/lib/node_modules/npm/node_modules/libnpmexec/lib/index.js /Users/zero-suminc./.local/share/mise/installs/node/24.22.1/lib/node_modules/npm/node_modules/@npmcli/config/lib/definitions/definitions.js" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
+/Users/zero-suminc./.local/share/mise/shims/npx
+/Users/zero-suminc./.local/share/mise/shims/npm
+/opt/homebrew/lib/node_modules/npm/node_modules/libnpmexec/lib/index.js:5:const { mkdir } = require('node:fs/promises')
+/opt/homebrew/lib/node_modules/npm/node_modules/libnpmexec/lib/index.js:23:// spec.raw so we don't have to fetch again when we check npxCache
+/opt/homebrew/lib/node_modules/npm/node_modules/libnpmexec/lib/index.js:246:    const { npxCache } = flatOptions
+/opt/homebrew/lib/node_modules/npm/node_modules/libnpmexec/lib/index.js:247:    if (!npxCache) {
+/opt/homebrew/lib/node_modules/npm/node_modules/libnpmexec/lib/index.js:248:      throw new Error('Must provide a valid npxCache path')
+/opt/homebrew/lib/node_modules/npm/node_modules/libnpmexec/lib/index.js:262:    const installDir = resolve(npxCache, hash)
+/opt/homebrew/lib/node_modules/npm/node_modules/libnpmexec/lib/index.js:263:    await mkdir(installDir, { recursive: true })
+/opt/homebrew/lib/node_modules/npm/node_modules/libnpmexec/lib/index.js:278:        // Manifest is not in npxCache, we need to install it there
+/opt/homebrew/lib/node_modules/npm/node_modules/libnpmexec/lib/index.js:313:        // Hard-fail before reify if --strict-allow-scripts is set and
+/opt/homebrew/lib/node_modules/npm/node_modules/libnpmexec/lib/index.js:316:        await npxArb.reify({
+/opt/homebrew/lib/node_modules/npm/node_modules/libnpmexec/lib/index.js:325:    pkgJson.update({ _npx: { packages } })
+/Users/zero-suminc./.local/share/mise/installs/node/24.22.1/lib/node_modules/npm/node_modules/libnpmexec/lib/index.js:5:const { mkdir } = require('node:fs/promises')
+/Users/zero-suminc./.local/share/mise/installs/node/24.22.1/lib/node_modules/npm/node_modules/libnpmexec/lib/index.js:23:// spec.raw so we don't have to fetch again when we check npxCache
+/Users/zero-suminc./.local/share/mise/installs/node/24.22.1/lib/node_modules/npm/node_modules/libnpmexec/lib/index.js:246:    const { npxCache } = flatOptions
+/Users/zero-suminc./.local/share/mise/installs/node/24.22.1/lib/node_modules/npm/node_modules/libnpmexec/lib/index.js:247:    if (!npxCache) {
+/Users/zero-suminc./.local/share/mise/installs/node/24.22.1/lib/node_modules/npm/node_modules/libnpmexec/lib/index.js:248:      throw new Error('Must provide a valid npxCache path')
+/Users/zero-suminc./.local/share/mise/installs/node/24.22.1/lib/node_modules/npm/node_modules/libnpmexec/lib/index.js:262:    const installDir = resolve(npxCache, hash)
+/Users/zero-suminc./.local/share/mise/installs/node/24.22.1/lib/node_modules/npm/node_modules/libnpmexec/lib/index.js:263:    await mkdir(installDir, { recursive: true })
+/Users/zero-suminc./.local/share/mise/installs/node/24.22.1/lib/node_modules/npm/node_modules/libnpmexec/lib/index.js:278:        // Manifest is not in npxCache, we need to install it there
+/Users/zero-suminc./.local/share/mise/installs/node/24.22.1/lib/node_modules/npm/node_modules/libnpmexec/lib/index.js:313:        // Hard-fail before reify if --strict-allow-scripts is set and
+/Users/zero-suminc./.local/share/mise/installs/node/24.22.1/lib/node_modules/npm/node_modules/libnpmexec/lib/index.js:316:        await npxArb.reify({
+/Users/zero-suminc./.local/share/mise/installs/node/24.22.1/lib/node_modules/npm/node_modules/libnpmexec/lib/index.js:325:    pkgJson.update({ _npx: { packages } })
+/Users/zero-suminc./.local/share/mise/installs/node/24.22.1/lib/node_modules/npm/node_modules/@npmcli/config/lib/definitions/definitions.js:419:  cache: new Definition('cache', {
+/Users/zero-suminc./.local/share/mise/installs/node/24.22.1/lib/node_modules/npm/node_modules/@npmcli/config/lib/definitions/definitions.js:430:      flatOptions.npxCache = join(obj.cache, '_npx')
+/opt/homebrew/lib/node_modules/npm/node_modules/@npmcli/config/lib/definitions/definitions.js:420:  cache: new Definition('cache', {
+/opt/homebrew/lib/node_modules/npm/node_modules/@npmcli/config/lib/definitions/definitions.js:431:      flatOptions.npxCache = join(obj.cache, '_npx')
+
+codex
+The probes confirmed the discovery and asset gaps. They also found that A3 rejects a valid manifest listing one file twice, while A4 accepts swapped README hashes and files standing in for required directories. I’m checking the remaining metadata and command side effects before hashing the files.
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "python3 -B -c '
+import importlib.util,json,sys
+from pathlib import Path
+from unittest.mock import patch
+root=Path.cwd();sys.path.insert(0,str(root/\"03-pipelines\"))
+from _lib import manifest
+from _lib.hashing import sha256_json
+s=importlib.util.spec_from_file_location(\"a3\",root/\"08-audit/checks/A3.py\")
+m=importlib.util.module_from_spec(s);s.loader.exec_module(m)
+src=root/\"07-outputs/acceptance-01/day01/v1/manifest.json\"
+d=json.loads(src.read_text())
+d.update(models=[None],higgsfield=[{}],tools={\"ffmpeg\":None},prompt_versions={\"script\":None})
+d[\"content_digest\"]=sha256_json({k:v for k,v in d.items() if k"'!="content_digest"})
+original=Path.read_text
+with patch.object(Path,"read_text",lambda p,*a,**kw:json.dumps(d) if p==src else original(p,*a,**kw)):
+    rep=manifest.verify(src)
+print("A3 _fields on null metadata entries:",m._fields(d))
+print("Actual manifest.verify on malformed metadata with real unchanged day01/v1 bytes:",rep.ok,rep.problems[:2])
+'"'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
+A3 _fields on null metadata entries: []
+Actual manifest.verify on malformed metadata with real unchanged day01/v1 bytes: True []
+
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "sed -n '1,25p' /Users/zero-suminc./.local/share/mise/installs/node/24.22.1/lib/node_modules/npm/node_modules/@npmcli/config/lib/definitions/definitions.js; sed -n '415,433p' /Users/zero-suminc./.local/share/mise/installs/node/24.22.1/lib/node_modules/npm/node_modules/@npmcli/config/lib/definitions/definitions.js; sed -n '240,272p' /Users/zero-suminc./.local/share/mise/installs/node/24.22.1/lib/node_modules/npm/node_modules/libnpmexec/lib/index.js; sed -n '275,288p' /Users/zero-suminc./.local/share/mise/installs/node/24.22.1/lib/node_modules/npm/node_modules/libnpmexec/lib/index.js; sed -n '314,330p' /Users/zero-suminc./.local/share/mise/installs/node/24.22.1/lib/node_modules/npm/node_modules/libnpmexec/lib/index.js" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
+const Definition = require('./definition.js')
+const parseAllowScriptsList = require('../parse-allow-scripts-list.js')
+
+const ciInfo = require('ci-info')
+const querystring = require('node:querystring')
+const { join } = require('node:path')
+
+const isWindows = process.platform === 'win32'
+
+// used by cafile flattening to flatOptions.ca
+const { readFileSync } = require('node:fs')
+const maybeReadFile = file => {
+  try {
+    return readFileSync(file, 'utf8')
+  } catch (er) {
+    if (er.code !== 'ENOENT') {
+      throw er
+    }
+    return null
+  }
+}
+
+const buildOmitList = obj => {
+  const include = obj.include || []
+  const omit = obj.omit || []
+    See also the \`strict-ssl\` config.
+  `,
+    flatten,
+  }),
+  cache: new Definition('cache', {
+    default: cache,
+    defaultDescription: `
+      Windows: \`%LocalAppData%\\npm-cache\`, Posix: \`~/.npm\`
+    `,
+    type: path,
+    description: `
+      The location of npm's cache directory.
+    `,
+    flatten (key, obj, flatOptions) {
+      flatOptions.cache = join(obj.cache, '_cacache')
+      flatOptions.npxCache = join(obj.cache, '_npx')
+      flatOptions.tufCache = join(obj.cache, '_tuf')
+    },
+  }),
+    }
+  }
+
+  const add = []
+  if (needInstall.length > 0) {
+    // Install things to the npx cache, if needed
+    const { npxCache } = flatOptions
+    if (!npxCache) {
+      throw new Error('Must provide a valid npxCache path')
+    }
+    const hash = crypto.createHash('sha512')
+      .update(packages.map(p => {
+        // Keeps the npx directory unique to the resolved directory, not the
+        // potentially relative one (i.e. "npx .")
+        const spec = npa(p)
+        if (spec.type === 'directory') {
+          return spec.fetchSpec
+        }
+        return p
+      }).sort((a, b) => a.localeCompare(b, 'en')).join('\n'))
+      .digest('hex')
+      .slice(0, 16)
+    const installDir = resolve(npxCache, hash)
+    await mkdir(installDir, { recursive: true })
+    const npxArb = new Arborist({
+      ...flatOptions,
+      path: installDir,
+    })
+    const lockPath = join(installDir, 'concurrency.lock')
+    const npxTree = await withLock(lockPath, () => npxArb.loadActual())
+    await Promise.all(needInstall.map(async ({ spec }) => {
+      const { manifest } = await missingFromTree({
+        spec,
+        isNpxTree: true,
+      })
+      if (manifest) {
+        // Manifest is not in npxCache, we need to install it there
+        if (!spec.registry) {
+          add.push(manifest._from)
+        } else {
+          add.push(manifest._id)
+        }
+      }
+    }))
+
+    if (add.length) {
+      if (!yes) {
+        // any node has install scripts not covered by allowScripts.
+        await strictAllowScriptsPreflight(npxArb, { ...flatOptions, add })
+        await npxArb.reify({
+          ...flatOptions,
+          save: true,
+          add,
+        })
+      })
+    }
+    binPaths.push(resolve(installDir, 'node_modules/.bin'))
+    const pkgJson = await PackageJson.load(installDir)
+    pkgJson.update({ _npx: { packages } })
+    await pkgJson.save()
+  }
+
+  return await run()
+}
+
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "sed -n '1,110p' bin/engine.py; sed -n '80,115p' 03-pipelines/_lib/data.py; sed -n '286,305p' 03-pipelines/verify/ctx.py; sed -n '1,115p' 03-pipelines/verify/codegate.py; shasum -a 256 08-audit/checks/A1.py 08-audit/checks/A2.py 08-audit/checks/A3.py 08-audit/checks/A4.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
+"""engine: the one command line of the marketing engine.
+
+Subcommands come from two places
+  * built-ins from 03-pipelines/_lib/builtin_cli.py (db, data, manifest, models, assets, budget, scan,
+    pipelines, test);
+  * one subcommand per folder under 03-pipelines/ (not starting with `_` or `.`). A pipeline's
+    03-pipelines/<name>/cli.py has a module-level `SUMMARY = "one line"` and `register(parser)`, which
+    adds arguments and calls `parser.set_defaults(func=fn)` where `fn(args) -> int`.
+
+The module is imported only for the subcommand that runs, so `engine --help` stays fast and a broken
+pipeline cannot break the others. A pipeline folder without a cli.py still shows up in --help.
+"""
+from __future__ import annotations
+
+import argparse
+import ast
+import importlib.util
+import sys
+from pathlib import Path
+
+if sys.version_info < (3, 12):
+    sys.exit("engine needs Python 3.12 or newer (run bin/engine, which uses uv)")
+
+ROOT = Path(__file__).resolve().parents[1]
+PIPELINES = ROOT / "03-pipelines"
+sys.path.insert(0, str(PIPELINES))
+
+from _lib import builtin_cli  # noqa: E402
+
+
+def discover() -> dict[str, dict]:
+    """name -> {summary, cli (Path or None)} for every pipeline folder."""
+    found: dict[str, dict] = {}
+    if not PIPELINES.is_dir():
+        return found
+    for d in sorted(PIPELINES.iterdir()):
+        if not d.is_dir() or d.name.startswith(("_", ".")):
+            continue
+        cli = d / "cli.py"
+        summary = "(no cli.py yet)"
+        if cli.is_file():
+            summary = _read_summary(cli) or "(cli.py has no SUMMARY)"
+        found[d.name] = {"summary": summary, "cli": cli if cli.is_file() else None}
+    return found
+
+
+def _read_summary(cli: Path) -> str | None:
+    try:
+        tree = ast.parse(cli.read_text(encoding="utf-8"))
+    except (OSError, SyntaxError):
+        return None
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "SUMMARY" for t in node.targets):
+            try:
+                v = ast.literal_eval(node.value)
+            except ValueError:
+                return None
+            return v if isinstance(v, str) else None
+    return None
+
+
+def _load(name: str, cli: Path):
+    spec = importlib.util.spec_from_file_location(f"pipeline_{name.replace('-', '_')}_cli", cli)
+    mod = importlib.util.module_from_spec(spec)
+    sys.path.insert(0, str(cli.parent))
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _no_cli(args: argparse.Namespace) -> int:
+    print(f"engine {args.cmd}: this pipeline folder has no cli.py yet", file=sys.stderr)
+    return 2
+
+
+def build_parser(selected: str | None) -> argparse.ArgumentParser:
+    ap = argparse.ArgumentParser(
+        prog="engine", description="ZS marketing engine: run pipelines, check the data, verify manifests.",
+        epilog="Run `engine <command> --help` for a command's options. Files are the interface: each run "
+               "writes a folder with manifest.json; data/*.jsonl is the durable record.")
+    ap.add_argument("--root", help="engine root (default: this checkout)")
+    sub = ap.add_subparsers(dest="cmd", metavar="<command>", title="commands")
+    builtin_cli.register_all(sub)
+    pipes = discover()
+    for name, info in pipes.items():
+        if name in builtin_cli.BUILTIN_NAMES:
+            continue
+        p = sub.add_parser(name, help=f"[pipeline] {info['summary']}", description=info["summary"])
+        p.set_defaults(func=_no_cli)
+        if selected == name and info["cli"] is not None:
+            mod = _load(name, info["cli"])
+            if not hasattr(mod, "register"):
+                raise SystemExit(f"{info['cli']} has no register(parser)")
+            mod.register(p)
+    return ap
+
+
+def main(argv: list[str] | None = None) -> int:
+    argv = list(sys.argv[1:] if argv is None else argv)
+    selected = next((a for a in argv if not a.startswith("-")), None)
+    if "--root" in argv:                          # `--root X` consumes its value
+        i = argv.index("--root")
+        rest = argv[:i] + argv[i + 2:]
+        selected = next((a for a in rest if not a.startswith("-")), None)
+        import os
+        os.environ["ZS_ENGINE_ROOT"] = argv[i + 1]
+    ap = build_parser(selected)
+    args = ap.parse_args(argv)
+    fn = getattr(args, "func", None)
+    if fn is None:
+        ap.print_help()
+
+    def __init__(self) -> None:
+        self.inode = -1
+        self.offset = 0
+        self.ids: set[str] = set()
+        self.idem: dict[str, dict] = {}
+
+
+class Store:
+    def __init__(self, root: str | Path | None = None):
+        self.root = Path(root).resolve() if root else paths.engine_root()
+        self.dir = paths.data_dir(self.root)
+        self.rehearsal_dir = self.dir / "_rehearsal"
+        self.quarantine_dir = self.dir / "_quarantine"
+        self.lock_path = self.dir / ".writer.lock"
+        self._indexes: dict[str, _Index] = {}
+        self._lock_depth = 0
+        self._lock_fd: int | None = None
+
+    # ---- paths ----------------------------------------------------------------------------
+    def table_path(self, table: str, rehearsal: bool = False) -> Path:
+        if table not in schema.TABLES:
+            raise KeyError(f"unknown table {table!r}")
+        return (self.rehearsal_dir if rehearsal else self.dir) / f"{table}.jsonl"
+
+    def ensure_files(self) -> None:
+        """Create an empty JSONL file for every table (live) and the rehearsal folder."""
+        self.dir.mkdir(parents=True, exist_ok=True)
+        self.rehearsal_dir.mkdir(parents=True, exist_ok=True)
+        with self.writer_lock():
+            for t in schema.TABLE_NAMES:
+                p = self.table_path(t)
+                if not p.exists():
+                    p.touch()
+
+    # ---- the one writer lock --------------------------------------------------------------
+            if mine:
+                try:
+                    fut.set_result(self._run(argv, timeout, cwd, env))
+                except BaseException as exc:         # pragma: no cover - _run does not raise
+                    fut.set_exception(exc)
+            cmd = fut.result()
+        self.commands.append(cmd.record())
+        return cmd
+
+    def prefetch(self, argv: list[str], *, timeout: int = 900, env: dict | None = None) -> None:
+        """Start a slow command in the background so the first check that needs it does not wait for it alone."""
+        key = (tuple(argv), "", tuple(sorted((env or {}).items())))
+        with self.shared._lock:
+            if key in self.shared._cmds:
+                return
+            self.shared._cmds[key] = self.shared.pool.submit(self._run, argv, timeout, None, env)
+
+    def engine(self, *args: str, timeout: int = 300, env: dict | None = None, cache: bool = True) -> Cmd:
+        return self.sh([str(self.root / "bin" / "engine"), "--root", str(self.root), *args], timeout=timeout,
+                       env=env, cache=cache)
+"""Gate CODE (SPEC 4.1, 6.1): a changed check with no Sol review record scores 0.
+
+A record lives at 08-audit/checks/reviews/<ID>.json (one per check) and _core.json (the runner, the helpers
+and RUBRIC.md). It names the file, its SHA-256, the Sol transcript, and a token `<path>@<sha256[:16]>`. The
+runner accepts a record only when
+  * the file's current bytes hash to the recorded SHA-256,
+  * the transcript exists and hashes to the recorded transcript SHA-256,
+  * the transcript lies inside the repo, its `.exit` file next to it reads 0, and its header says `model: gpt-6.1-sol` and
+    read-only sandbox, and
+  * either the record is `clean`: Sol's final message holds the token of the current bytes (Sol read exactly these
+    bytes), lists no BLOCK or WARN, and the transcript ends with `VERDICT: CLEAN`; or the record is
+    `fixed-after-escalation`: Sol's output names this file, every finding the record lists names this file and is closed
+    in 08-audit/findings.jsonl, and no BLOCK finding that names this file is still open.
+A forged record needs a forged transcript; the transcript is a Codex session log kept next to the record.
+
+Two checks keep a builder from writing the evidence it is judged by:
+  * the transcript's `session id:` must name a real session in the Codex session store (`~/.codex/sessions`, outside every
+    audited file; `ZS_CODEX_SESSIONS` overrides it): the stored session's model is Sol, its sandbox read-only, it
+    completed, and its final message is the final message in the transcript;
+  * a `fixed-after-escalation` record needs, besides the escalation transcript that closed the findings, a
+    `confirm_transcript` of a Sol session whose final message names the token of the FINAL bytes and ends
+    `VERDICT: CLEAN`. A later edit changes the token; the old transcript cannot cover it.
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+from dataclasses import dataclass
+from pathlib import Path
+
+from _lib.hashing import sha256_file
+
+REVIEWS = "08-audit/checks/reviews"
+CORE_FILES = ("03-pipelines/verify/{name}", "01-plan/RUBRIC.md")
+SOL_MODEL = "gpt-6.1-sol"
+CLOSED = ("fixed", "false", "no_change_needed")
+_FINDING_LINE = re.compile(r"^\s*-\s*\**(BLOCK|WARN)\b", re.M)
+
+
+def token(rel: str, sha: str) -> str:
+    return f"{rel}@{sha[:16]}"
+
+
+def core_members(root: Path) -> list[str]:
+    d = Path(root) / "03-pipelines" / "verify"
+    names = sorted(p.name for p in d.glob("*.py"))
+    return [f"03-pipelines/verify/{n}" for n in names] + ["01-plan/RUBRIC.md"]
+
+
+def core_sha(root: Path) -> tuple[str, dict[str, str]]:
+    from _lib.hashing import sha256_json
+    files = {}
+    for rel in core_members(root):
+        p = Path(root) / rel
+        files[rel] = sha256_file(p) if p.is_file() else "missing"
+    return sha256_json(files), files
+
+
+@dataclass(frozen=True)
+class Verdict:
+    ok: bool
+    reason: str
+    record: dict | None = None
+
+
+def _load(path: Path) -> dict | None:
+    try:
+        d = json.loads(path.read_text(encoding="utf-8"))
+        return d if isinstance(d, dict) else None
+    except (OSError, ValueError):
+        return None
+
+
+def _names(rels: list[str]) -> list[str]:
+    """The ways a finding can name a file: the repo-relative path, or its last two parts (`verify/ctx.py`)."""
+    out = []
+    for r in rels:
+        out.append(r)
+        parts = r.split("/")
+        if len(parts) > 2:
+            out.append("/".join(parts[-2:]))
+    return out
+
+
+def _mentions(row: dict, rels: list[str]) -> bool:
+    if row.get("file") in rels:
+        return True
+    text = f"{row.get('file') or ''} {row.get('title') or ''}"
+    return any(re.search(r"(?<![\w./-])" + re.escape(n) + r"(?![\w-])", text) for n in _names(rels))
+
+
+def _closed(root: Path, ids: list[str], rels: list[str] | None = None) -> tuple[bool, str]:
+    """Every listed finding is closed (and, with `rels`, names one of those files), and no BLOCK finding that names one
+    of those files is still open (a fix round cannot leave a BLOCK against the file behind and list only the rest)."""
+    rows = {}
+    p = Path(root) / "08-audit" / "findings.jsonl"
+    try:
+        for ln in p.read_text(encoding="utf-8").splitlines():
+            if ln.strip():
+                r = json.loads(ln)
+                if isinstance(r, dict):
+                    rows[r.get("id")] = r      # later rows supersede earlier ones
+    except (OSError, ValueError):
+        return False, "findings.jsonl cannot be read"
+    for i in ids:
+        r = rows.get(i)
+        if r is None:
+            return False, f"finding {i} is not in findings.jsonl"
+        if r.get("status") not in CLOSED:
+            return False, f"finding {i} is {r.get('status')}"
+        if rels is not None and not _mentions(r, rels):
+            return False, f"finding {i} does not name {rels[0] if len(rels) == 1 else 'a verifier core file'}"
+    if rels is not None:
+        still = [i for i, r in rows.items() if r.get("kind") != "review" and r.get("severity") == "BLOCK"
+786311111d9efd8fa40c673c46cb026663d1410374d72eeef8b4e82dc111cbe2  08-audit/checks/A1.py
+05920ba09a9419328a1872f3ded179efc13ef03e4e51f667a7c48446c4de3487  08-audit/checks/A2.py
+07ae130b8c8e7ccb84a4ec59e2dc505d8e0a00f4ec41b75ecd76248b43cc0875  08-audit/checks/A3.py
+1266fb188c1e6c75a4d222105337d181fef0cf6d3b6528d563add60fce630ca9  08-audit/checks/A4.py
+
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "python3 -B -c 'import os; print(\"npm cache explicitly isolated:\", any(n.lower()==\"npm_config_cache\" and str(v).startswith((\"/tmp/\",\"/private/tmp/\")) for n,v in os.environ.items()))'; shasum -a 256 08-audit/checks/A1.py; shasum -a 256 08-audit/checks/A2.py; shasum -a 256 08-audit/checks/A3.py; shasum -a 256 08-audit/checks/A4.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
+npm cache explicitly isolated: False
+786311111d9efd8fa40c673c46cb026663d1410374d72eeef8b4e82dc111cbe2  08-audit/checks/A1.py
+05920ba09a9419328a1872f3ded179efc13ef03e4e51f667a7c48446c4de3487  08-audit/checks/A2.py
+07ae130b8c8e7ccb84a4ec59e2dc505d8e0a00f4ec41b75ecd76248b43cc0875  08-audit/checks/A3.py
+1266fb188c1e6c75a4d222105337d181fef0cf6d3b6528d563add60fce630ca9  08-audit/checks/A4.py
+
+codex
+- WARN [08-audit/checks/A1.py:18]: With a cold cache, `npx --yes` installs packages under `~/.npm`, writing outside the temporary directory. Fix: isolate npm’s cache in a temporary directory for every invocation, including doctor.
+- BLOCK [08-audit/checks/A3.py:23]: P13-A3-1 remains incomplete: deleting `product/manifest.json` while `product/v2/` remains hides the parent run despite its loose outputs; a refreshed review index permits a wrong pass. Fix: classify a directory as a container only when it contains exclusively version directories.
+- BLOCK [08-audit/checks/A3.py:34]: Metadata validation accepts `models=[null]`, `higgsfield=[{}]`, `tools={"ffmpeg":null}` and null prompt versions; recomputing `content_digest` also makes the pipeline verifier accept these missing records. Fix: validate required fields and values inside every metadata entry.
+- BLOCK [08-audit/checks/A3.py:164]: A valid manifest listing one output twice produces two correct hash-mismatch reports after the planted edit, falsely failing because exactly one problem is required. Fix: accept nonempty reports consisting entirely of hash mismatches for the edited file.
+- BLOCK [08-audit/checks/A4.py:76]: Replacing a required directory such as `06-templates/video/product-v1/` with a regular file passes the folder-map check. Fix: preserve and verify each required path’s file or directory type.
+- BLOCK [08-audit/checks/A4.py:102]: P13-A4-2 remains incomplete: an unindexed `assets/generated/new.png` is skipped because generated assets are scanned only for audio/video extensions, allowing a wrong pass. Fix: enumerate every asset category, including generated images, when checking index completeness.
+- BLOCK [08-audit/checks/A4.py:121]: Swapping two assets’ SHA-256 values in README passes because IDs and hashes are searched independently, accepting incorrect mappings. Fix: verify each asset ID together with its corresponding hash.
+
+TOKEN 08-audit/checks/A1.py@786311111d9efd8f
+TOKEN 08-audit/checks/A2.py@05920ba09a941932
+TOKEN 08-audit/checks/A3.py@07ae130b8c8e7ccb
+TOKEN 08-audit/checks/A4.py@1266fb188c1e6c75
+VERDICT: FINDINGS
+hook: Stop
+hook: Stop Completed
+tokens used
+138,788
+- WARN [08-audit/checks/A1.py:18]: With a cold cache, `npx --yes` installs packages under `~/.npm`, writing outside the temporary directory. Fix: isolate npm’s cache in a temporary directory for every invocation, including doctor.
+- BLOCK [08-audit/checks/A3.py:23]: P13-A3-1 remains incomplete: deleting `product/manifest.json` while `product/v2/` remains hides the parent run despite its loose outputs; a refreshed review index permits a wrong pass. Fix: classify a directory as a container only when it contains exclusively version directories.
+- BLOCK [08-audit/checks/A3.py:34]: Metadata validation accepts `models=[null]`, `higgsfield=[{}]`, `tools={"ffmpeg":null}` and null prompt versions; recomputing `content_digest` also makes the pipeline verifier accept these missing records. Fix: validate required fields and values inside every metadata entry.
+- BLOCK [08-audit/checks/A3.py:164]: A valid manifest listing one output twice produces two correct hash-mismatch reports after the planted edit, falsely failing because exactly one problem is required. Fix: accept nonempty reports consisting entirely of hash mismatches for the edited file.
+- BLOCK [08-audit/checks/A4.py:76]: Replacing a required directory such as `06-templates/video/product-v1/` with a regular file passes the folder-map check. Fix: preserve and verify each required path’s file or directory type.
+- BLOCK [08-audit/checks/A4.py:102]: P13-A4-2 remains incomplete: an unindexed `assets/generated/new.png` is skipped because generated assets are scanned only for audio/video extensions, allowing a wrong pass. Fix: enumerate every asset category, including generated images, when checking index completeness.
+- BLOCK [08-audit/checks/A4.py:121]: Swapping two assets’ SHA-256 values in README passes because IDs and hashes are searched independently, accepting incorrect mappings. Fix: verify each asset ID together with its corresponding hash.
+
+TOKEN 08-audit/checks/A1.py@786311111d9efd8f
+TOKEN 08-audit/checks/A2.py@05920ba09a941932
+TOKEN 08-audit/checks/A3.py@07ae130b8c8e7ccb
+TOKEN 08-audit/checks/A4.py@1266fb188c1e6c75
+VERDICT: FINDINGS

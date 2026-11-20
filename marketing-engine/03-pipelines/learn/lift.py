@@ -48,7 +48,7 @@ def lift_for(post, others: list, window: str, metric: str) -> dict:
         return {"status": "unavailable" if st == "unavailable" else st, "reason": why, "value": None, "baseline": None, "n": 0, "lift": None}
     prior = sorted((o for o in others if o.id != post.id and o.dt < post.dt and o.platform == post.platform
                     and o.format == post.format and o.band == post.band and post.format and post.band),
-                   key=lambda o: (o.posted_at, o.id))
+                   key=lambda o: (o.dt, o.id))           # by UTC time: a text sort mis-orders mixed offsets
     vals, ids = [], []
     for o in prior:
         ov, ost, _ = o.metric(window, metric)

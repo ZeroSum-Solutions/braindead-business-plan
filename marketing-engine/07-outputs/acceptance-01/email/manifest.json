@@ -1,8 +1,8 @@
 {
   "ai_generated": false,
   "approval_ref": null,
-  "content_digest": "23c08abcdc79bf92064dfbae3ab1813a5c3535a6d7dc15e72e41690f60472e21",
-  "created_at": "2026-11-19T13:17:47Z",
+  "content_digest": "1d50816ef3240c43171119dcb502208459c9295c931df5bc7bf60518d1589a59",
+  "created_at": "2026-11-20T03:32:57Z",
   "drafts": 9,
   "higgsfield": [],
   "inputs": [
@@ -37,10 +37,10 @@
       "sha256": "10b70f3d65dae71539b9afc0c3e63cb70742543f53b628a5d3c4b7a5924cd1ed"
     },
     {
-      "bytes": 971,
+      "bytes": 1181,
       "path": "src/cold.json",
       "role": "draft-source",
-      "sha256": "749eb381494a4a1ab17130fadde77d57d781cb32d424808c60e323d033e67c17"
+      "sha256": "c94edaff3ac911827b9370db7fc7dcef72da580955be5581e04e55212da3bb11"
     },
     {
       "bytes": 915,
@@ -55,16 +55,16 @@
       "sha256": "db37a9c40539a86a2a08c7f325de25a82d20d66dcf56c2d1fce687b3eeef0375"
     },
     {
-      "bytes": 900,
+      "bytes": 1111,
       "path": "src/warm.json",
       "role": "draft-source",
-      "sha256": "b851077d1db8712cae8748d7bcdbe027c085296fe39392fe5a065e1757d7cada"
+      "sha256": "f061f98e04a8f71645deedb1d0f923e2eb0e6dd5bd3ec5ad924e852c270ff119"
     },
     {
-      "bytes": 14676,
+      "bytes": 18186,
       "path": "claims.json",
       "role": "claims",
-      "sha256": "39accdaf28373f954760f86bc8d14c7f50d0fc56ae8745a287b1766d4bdb9067"
+      "sha256": "c3803bcd7e3972c5978adca6cbd06f60738d49251f2443017dc229e076e7075d"
     },
     {
       "bytes": 662,
@@ -175,55 +175,55 @@
       "bytes": 1307,
       "path": "cold-a-2.eml",
       "role": "draft",
-      "sha256": "38d680ae15c65f3f3f4b0f73f586ebdcee7ac4f49d4f11c675776c0014da6c60"
+      "sha256": "136cf99c9d49059fc74a2de47864e60f0c5178846526df0045356d06912e52cb"
     },
     {
       "bytes": 1175,
       "path": "cold-a-3.eml",
       "role": "draft",
-      "sha256": "9916dffc830d6d470baffddd12264c47d60a84699efb89bf1a7dcb0efed422ea"
+      "sha256": "9e569a3c73adaa44b4ec07fea015232d26ebcf53a33b4d9aca5b5b1a992f016a"
     },
     {
       "bytes": 1229,
       "path": "cold-b-1.eml",
       "role": "draft",
-      "sha256": "dbd26fd8cbbb5893e4a0957cc828329074a057707576cc3d94b8dee531d69742"
+      "sha256": "c353a3dcf307994f555e55ce090e17655344a49ddccee29fde577dcec1eab193"
     },
     {
       "bytes": 1391,
       "path": "cold-b-2.eml",
       "role": "draft",
-      "sha256": "85dbcd58916b5b247c9e2c2daee6abb720c03d6b05d8c597f970b0ca586ea5f0"
+      "sha256": "82102974499cd4b37667082e56019fa8ed059948af45f7db7437b0e860f683bc"
     },
     {
       "bytes": 1254,
       "path": "cold-b-3.eml",
       "role": "draft",
-      "sha256": "6f036d1478e5fa3bd07db7e6c8aaa7d97f81c2e8745b11665fe782fa7df5275d"
+      "sha256": "557a7317bce53ada2263e71ac9d7d92d394a83ba7063d39933997e5925f60d45"
     },
     {
-      "bytes": 1337,
+      "bytes": 1533,
       "path": "cold.eml",
       "role": "draft",
-      "sha256": "4e5d51381c80bfa6f9ee5e9f5a6714ebd90fdb1d086ed1a7572f255ffd17de25"
+      "sha256": "3e1e2b788d40fa31b0fffc8fc52f7b597a93ec15cbb1663400e535b76317da42"
     },
     {
       "bytes": 1103,
       "path": "warm-founding.eml",
       "role": "draft",
-      "sha256": "2624b6bf7992e1de12ae44db9989122ac6f58dd22e1ac7239256733402dcde55"
+      "sha256": "025bfef25882d978a6f0447eea01cb80f961390b4cb11f1c6d48348a1bbb21f4"
     },
     {
       "bytes": 957,
       "path": "warm-tester.eml",
       "role": "draft",
-      "sha256": "43a759e0fceb130ef1537cc1f3e4749bf43eb367847d47c48d823543c716ea31"
+      "sha256": "9579c35ed2cb702533c9f43965af71046e57e64932215d544b2587221fbd317d"
     },
     {
-      "bytes": 1087,
+      "bytes": 1286,
       "path": "warm.eml",
       "role": "draft",
-      "sha256": "4c597256b63871b2dc1e5b9f6d7d4f117425a5d47a39bf1d8cbaf1b92e1eb2cc"
+      "sha256": "1fe8fb102866ccddb2ec7d110789d79e00d8c51a4cc5376a61e7c9adf2ac9a41"
     },
     {
       "bytes": 903,
@@ -352,10 +352,10 @@
       "sha256": "86f12c7f09c22f9d76c053e54d6eea0957b3fb7e5ab23e0d188cf307f9dfce7c"
     },
     {
-      "bytes": 3680,
+      "bytes": 3960,
       "path": "lint-good.json",
       "role": "support",
-      "sha256": "624d01025a425ecc70ed79af4e7ff5fa6c082dc15705ceeda20951ec97a4eb65"
+      "sha256": "6e0a02adfe77e174c62c470b51da924e2a254c66b28fa51b0e505caa586e0ffc"
     },
     {
       "bytes": 15308,
@@ -364,28 +364,28 @@
       "sha256": "23c6b23831dfbf6f101065d8862082ad380808fab45d399b62a5f967050a833e"
     },
     {
-      "bytes": 7926,
+      "bytes": 7928,
       "path": "review.json",
       "role": "support",
-      "sha256": "728e34dfcf165972d71d934e95e0caf9e8b7ce3b62cb9cc3d738e3c6e15e6527"
+      "sha256": "f499d2f3728a01e445cc8098d24f6d685e453bda51a77532cdaeac72e65a6fad"
     },
     {
-      "bytes": 8809,
+      "bytes": 11096,
       "path": "claim-check.json",
       "role": "support",
-      "sha256": "12fd4a072e6cd2108f459ae2c335abed5eb504b0a544fc744b40883ed4d8969d"
+      "sha256": "222288af6a34dce303b73a2484e2f4e61e8431e0cda55498ffe6e5419730713b"
     },
     {
-      "bytes": 4792,
+      "bytes": 5959,
       "path": "claim-check-sol.json",
       "role": "support",
-      "sha256": "9a0448e7c20a57fc0ad6ce0313d8758c9db57a896fa402c4c0b68b9ba32136e7"
+      "sha256": "f198360b1009777ba3e46337fd6cf6a4728149671711d7184e3768b34d2bbf24"
     },
     {
-      "bytes": 1750,
+      "bytes": 3510,
       "path": "jev-answers.json",
       "role": "support",
-      "sha256": "49741c8729c2ba74564ef02f8ec3efa4cb52794ffeff1702b6f53e04ce303d2d"
+      "sha256": "f34003cd4262487b0afbcf80b1862130db6dfe050a3fa15cbab0d2412ba4cba9"
     },
     {
       "bytes": 8865,
@@ -441,7 +441,7 @@
     "scope": "Internal acceptance example. A person approves the exact bytes of every message before any send (BRIEF rule 6).",
     "source": "Own text. Cold first lines quote public business web pages, with the URL, the quote and a dated snapshot beside each."
   },
-  "run_id": "email-20261119T131747Z-e8d5f8",
+  "run_id": "email-20261120T033257Z-bbbf5d",
   "schema_version": 1,
   "tools": {
     "lint": "03-pipelines/email/rules.py",

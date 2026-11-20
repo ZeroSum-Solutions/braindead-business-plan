@@ -13,9 +13,9 @@
   ],
   "schema": "change-request-v1",
   "to_version": 3,
-  "v1_manifest_sha256": "96800a01dea291ab41be720f86d67d89657748770e3bb8b5f3b20e80c708329e",
+  "v1_manifest_sha256": "29749e9d18718751f3b7dc170784c7ed82b31d0baf3edd524f1e577b360b1074",
   "v1_unchanged": true,
-  "v2_manifest_sha256": "93082792b4e64af57abb371254be46b095e502f015e3889b24443b753c175e33",
-  "wall_s": 126.5,
+  "v2_manifest_sha256": "675f60bffa1b1330e7129fa4f6bbb901c3d6bcd589468db329622801e636c50e",
+  "wall_s": 95.6,
   "within_limit": true
 }

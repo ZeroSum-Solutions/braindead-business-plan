@@ -12,7 +12,7 @@ from datetime import datetime
 from _lib.data import Store
 from measure import store as mstore
 from measure.definitions import WINDOWS, duration_band
-from measure.windows import parse_ts
+from measure.windows import parse_ts, valid_ts
 
 
 @dataclass
@@ -62,18 +62,21 @@ class JPost:
             return None, s["state"], why or ("window still open" if s["state"] == "open" else "no read in the window")
         if s["state"] == "disputed":
             return None, "disputed", "two readings of this window disagree; both are kept"
+        # readings that are not disputed agree on every metric they both hold; one may hold a metric the other lacks
+        # (a later read that adds the hold figure). The value is the first reading that has it; every row stays in `rows`.
+        for row in s["rows"]:
+            v = row.get(name)
+            if v is not None:
+                return v, "ok", None
         row = s["rows"][0]
-        v = row.get(name)
-        if v is None:
-            meta = ((row.get("data") or {}).get("metric_meta") or {}).get(name) or {}
-            return None, "unavailable", meta.get("reason") or "the source did not report it"
-        return v, "ok", None
+        meta = ((row.get("data") or {}).get("metric_meta") or {}).get(name) or {}
+        return None, "unavailable", meta.get("reason") or "the source did not report it"
 
     def display_value(self, window: str, name: str) -> tuple[float | None, str]:
         """The first read's value even when disputed (shown flagged); used only for display, never for lift."""
         s = self.snaps.get(window)
         if s and s["rows"] and s["state"] in ("ok", "disputed"):
-            return s["rows"][0].get(name), s["state"]
+            return next((r.get(name) for r in s["rows"] if r.get(name) is not None), None), s["state"]
         return None, (s or {}).get("state", "open")
 
     def tokens(self) -> dict[str, str | list[str]]:
@@ -93,12 +96,17 @@ def join_posts(store: Store, *, rehearsal: bool, now: datetime) -> tuple[list[JP
     spec_by_post = {s.get("post_id"): s for s in store.current("specs", rehearsal=rehearsal) if s.get("post_id")}
     snaps = mstore.snapshots(store, rehearsal=rehearsal, now=now)
     out, orphans = [], []
-    for p in sorted(store.current("posts", rehearsal=rehearsal), key=lambda r: (r.get("posted_at") or "", r["id"])):
+    def _order(r: dict):
+        t = parse_ts(r["posted_at"]) if valid_ts(r.get("posted_at")) else None
+        return (t is None, t.timestamp() if t else 0.0, r["id"])     # by UTC time, not by the text of the timestamp
+
+    for p in sorted(store.current("posts", rehearsal=rehearsal), key=_order):
         spec = spec_by_post.get(p["id"])
         script = scripts.get((spec or {}).get("script_id") or p.get("script_id"))
-        if spec is None or script is None or not p.get("posted_at"):
+        if spec is None or script is None or not valid_ts(p.get("posted_at")):
             orphans.append(f"post {p['id']}: " + ("no spec" if spec is None else "spec names no known script" if script is None
-                                                  else "no publication time"))
+                                                  else "no publication time" if not p.get("posted_at")
+                                                  else f"publication time {p['posted_at']!r} is not a timezone-aware ISO time"))
             continue
         out.append(JPost(p, spec, script, snaps.get(p["id"], {})))
     return out, orphans

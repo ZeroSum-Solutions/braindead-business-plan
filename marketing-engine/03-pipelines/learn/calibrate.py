@@ -38,30 +38,57 @@ def spearman(xs: list[float], ys: list[float]) -> float | None:
     return cov / math.sqrt(vx * vy)
 
 
-def judge_scores(store, posts: list, *, rehearsal: bool) -> dict[str, float]:
-    """post id -> mean of the panel's mean scores for that post (or its spec, script or render)."""
+def _subject_keys(p) -> list:
+    return [p.id, (p.spec or {}).get("id"), p.post.get("script_id"), p.post.get("render_id")]
+
+
+def judge_scores(store, posts: list, *, rehearsal: bool, judge: str | None = None) -> dict[str, float]:
+    """post id -> mean of the mean scores for that post (or its spec, script or render).
+
+    With `judge` set, only that judge's rows count: a panel mean hides a judge that disagrees with the others.
+    """
     by_subject: dict[str, list[float]] = {}
     for j in store.current("judgements", rehearsal=rehearsal):
-        if j.get("mean") is not None and j.get("subject_id"):
+        if j.get("mean") is not None and j.get("subject_id") and (judge is None or j.get("judge") == judge):
             by_subject.setdefault(j["subject_id"], []).append(float(j["mean"]))
     out = {}
     for p in posts:
-        keys = [p.id, (p.spec or {}).get("id"), p.post.get("script_id"), p.post.get("render_id")]
-        vals = [v for k in keys if k for v in by_subject.get(k, [])]
+        vals = [v for k in _subject_keys(p) if k for v in by_subject.get(k, [])]
         if vals:
             out[p.id] = sum(vals) / len(vals)
     return out
 
 
-def status(store, posts: list, lifts: dict, *, rehearsal: bool, metric: str = "three_sec_hold") -> dict:
-    scores = judge_scores(store, posts, rehearsal=rehearsal)
-    pairs = []
+def judge_names(store, *, rehearsal: bool) -> list[str]:
+    return sorted({j["judge"] for j in store.current("judgements", rehearsal=rehearsal) if j.get("judge") and j.get("mean") is not None})
+
+
+def _pairs(posts, lifts, scores, metric):
+    out = []
     for p in posts:
         lf = (lifts.get(p.id, {}).get("metrics", {}).get(metric) or {}).get("lift")
         if p.id in scores and lf is not None:
-            pairs.append((scores[p.id], lf))
+            out.append((scores[p.id], lf))
+    return out
+
+
+def status(store, posts: list, lifts: dict, *, rehearsal: bool, metric: str = "three_sec_hold") -> dict:
+    """Panel calibration plus one Spearman per judge, each over its own eligible posts.
+
+    The "not tuned" rule applies to each count separately: a judge with fewer than MIN_POSTS eligible posts reports
+    its count and no correlation, whatever the panel total is.
+    """
+    pairs = _pairs(posts, lifts, judge_scores(store, posts, rehearsal=rehearsal), metric)
     n = len(pairs)
     rho = spearman([a for a, _ in pairs], [b for _, b in pairs]) if n >= MIN_POSTS else None
+    by_judge = {}
+    for name in judge_names(store, rehearsal=rehearsal):
+        jp = _pairs(posts, lifts, judge_scores(store, posts, rehearsal=rehearsal, judge=name), metric)
+        jn = len(jp)
+        jr = spearman([a for a, _ in jp], [b for _, b in jp]) if jn >= MIN_POSTS else None
+        by_judge[name] = {"n_pairs": jn, "needed": MIN_POSTS, "rho": jr, "tuned": jr is not None,
+                          "line": (f"{name}: not tuned, {jn} of {MIN_POSTS} needed posts have this judge's score and a lift" if jn < MIN_POSTS else
+                                   (f"{name}: Spearman rho {jr:.2f} over {jn} posts" if jr is not None else f"{name}: {jn} posts, correlation undefined"))}
     if n < MIN_POSTS:
         line = (f"not tuned: {n} of {MIN_POSTS} needed posts have both a judge score and a lift ({len(posts)} posts exist). "
                 f"No judge threshold or weight was changed.")
@@ -70,4 +97,4 @@ def status(store, posts: list, lifts: dict, *, rehearsal: bool, metric: str = "t
                 f"A change to the judges is proposed, not applied.") if rho is not None else \
                f"{n} posts, but the correlation is undefined (no spread in one series). Not tuned."
     return {"n_pairs": n, "needed": MIN_POSTS, "tuned": n >= MIN_POSTS and rho is not None, "rho": rho, "line": line,
-            "posts": len(posts)}
+            "posts": len(posts), "by_judge": by_judge}

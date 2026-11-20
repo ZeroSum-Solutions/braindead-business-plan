@@ -113,15 +113,15 @@
       "width": 1080
     },
     {
-      "alt": "Near-black vertical cover with a faint violet glow at the lower right. At the top left, a small grey monospace label in capitals reads SECOND AI REVIEW, with a thin line under it. Below, a huge violet italic serif 20 on its own line, and under it two lines of large pale serif text: could, then break it. Near the bottom, a thin line, and under it a small violet monospace label in capitals reads BUILD LOG.",
+      "alt": "Near-black vertical cover with a faint violet glow at the lower right. At the top left, a small grey monospace label in capitals reads SECOND AI REVIEW, with a thin line under it. Below, a huge violet italic serif 20 on its own line, and under it three lines of large pale serif text: of 45 problems, then could break, then the build. Near the bottom, a thin line, and under it a small violet monospace label in capitals reads BUILD LOG.",
       "file": "cover-02.png",
       "height": 1920,
       "index": 2,
       "kind": "cover",
-      "png_sha256": "99155337ce3d2fd848a2dd1200d464ff1758381324a4f729515fe092393e014c",
+      "png_sha256": "b4e75839d0d3373c9c220ebd70ddae8e6bd625e8e1da12a5e1db31b160f238f9",
       "reading_order": [
         "SECOND AI REVIEW",
-        "20 could break it",
+        "20 of 45 problems could break the build",
         "BUILD LOG"
       ],
       "width": 1080
@@ -132,7 +132,7 @@
       "height": 1920,
       "index": 3,
       "kind": "cover",
-      "png_sha256": "4392b29077a114e69ef3d5c9a7cc48cb9cd0bf1d2244e06ccd2253f3e9d7a929",
+      "png_sha256": "c40049e92df0ff1ea3a75b4bc6d5d643af29e443c4446b1c9da73e66ce2b9c24",
       "reading_order": [
         "SECOND AI REVIEW",
         "One fix needs a phone",

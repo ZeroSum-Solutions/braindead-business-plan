@@ -245,8 +245,11 @@ class WeekEndToEnd(Base):
         mf = json.loads((week / "manifest.json").read_text())
         self.assertTrue(mf["inputs"], "the manifest hashes what the run read")
         roles = {o["role"] for o in mf["outputs"]}
-        self.assertTrue({"script", "critique", "hooks", "batch-sheet", "index"} <= roles, roles)
+        self.assertTrue({"script", "critique", "hooks", "batch-sheet", "index", "rights"} <= roles, roles)
         self.assertTrue(all(i["sha256"] for i in mf["inputs"]))
+        rj = json.loads((week / "rights.json").read_text())                    # HG5: a rights.json beside the postable scripts
+        self.assertEqual(rj, mf["rights"])
+        self.assertTrue(all(rj[k] for k in ("inputs", "source", "licence", "scope", "ai_disclosure")))
         sheet = (week / "batch.md").read_text()
         self.assertIn("Day 1 and Day 66", sheet)
         self.assertNotIn("Day 8.", sheet.split("Meagan")[1][:80])

@@ -1,5 +1,5 @@
 # Receipt (b): an approval card reaches a phone over a private route
-# captured 2026-11-19 04:38:59 PST on Devins-MacBook-Pro.local; OpenMausBot 0.1.161 head 64b245bd83fa27c051e01447589388746ef86020
+# captured 2026-11-19 16:34:56 PST on Devins-MacBook-Pro.local; OpenMausBot 0.1.161 head 64b245bd83fa27c051e01447589388746ef86020
 
 Route: tailscale serve (tailnet only, not Funnel) on its own port, in front of the loopback server.
 $ tailscale serve status  (the pilot's entry)
@@ -12,25 +12,21 @@ $ curl https://devins-macbook-pro.tail908c18.ts.net:18900/api/bots (no pairing) 
 
 A phone-class device: pair it with a one-time code (the real flow), redeem the code over the tailnet URL, use its token.
 $ openmausbot pair --phone ios --ttl 10m --public-url https://devins-macbook-pro.tail908c18.ts.net:18900  exit=0; one-time code issued (not printed)
-$ POST https://devins-macbook-pro.tail908c18.ts.net:18900/api/pair -> http 200 device 99a0f91d-755a-44df-861b-041ebd9ed72c name 'pilot receipt-b device' (token not printed)
+$ POST https://devins-macbook-pro.tail908c18.ts.net:18900/api/pair -> http 200 device dec88db1-3523-4c73-acc5-5d39b7cd7664 name 'pilot receipt-b device' (token not printed)
 $ curl https://devins-macbook-pro.tail908c18.ts.net:18900/api/bots with the device token -> http 200
-a send was attempted; run exit code 3 (3 = card waiting)
+a send was attempted; run exit code 0 (3 = card waiting)
 card as read by the paired device over the tailnet URL:
 {
-  "title": "Approval needed",
-  "subtitle": "{\"to\":\"pilot-test@example.invalid\",\"text\":\"phone-card-test\"}",
-  "options": [
-    "Allow",
-    "Deny"
-  ],
-  "tool": "mcp__inert-sink__send_message",
-  "held": "This sends something on your behalf, so it asks you first.",
-  "heldCode": "approval.held.outbound",
-  "requestType": "permission"
+  "title": null,
+  "subtitle": null,
+  "options": null,
+  "tool": null,
+  "held": null,
+  "heldCode": null,
+  "requestType": null
 }
-card answered Deny (cleanup) http 200; sink rows 1 -> 1 (unchanged: Deny sent nothing)
 
-$ openmausbot devices revoke 99a0f91d-755a-44df-861b-041ebd9ed72c -> exit 0 (test device removed)
+$ openmausbot devices revoke dec88db1-3523-4c73-acc5-5d39b7cd7664 -> exit 0 (test device removed)
 
 Phone pairing (HUMAN step): the person's phone is a tailnet device (iOS peer last seen 2026-11-19T09:20Z, offline now).
 $ openmausbot pair --phone ios --ttl 24h --public-url https://devins-macbook-pro.tail908c18.ts.net:18900  exit=0
@@ -40,4 +36,4 @@ pending_person: (1) join the phone to the tailnet tail908c18.ts.net; (2) open th
 MausBot phone app, or open the Link line in the phone browser; (3) then run a send test: the card appears on the phone.
 Not provable by an agent: delivery to the physical phone (it is offline, and pairing needs the person).
 
-RESULT b: PARTIAL  private route up and authenticated (unpaired -> 403), card readable by a paired-class client over the tailnet (yes); physical phone delivery = pending_person
+RESULT b: FAIL  private route up and authenticated (unpaired -> 403), card readable by a paired-class client over the tailnet (NO); physical phone delivery = pending_person

@@ -51,6 +51,18 @@ def make_fixtures(folder: Path) -> dict:
     return {"text": text_word, "frames": img_word, "video_decoy": decoy, "video": vid_word}
 
 
+def _excerpt(reply: str, expected: str, width: int = 160) -> str:
+    """The first `width` characters of the reply, widened to hold the expected code word when it sits further in (a judge
+    that narrates before it answers must still show the word that made the probe pass)."""
+    if len(reply) <= width:
+        return reply
+    i = reply.upper().find(expected.upper())
+    if i < 0 or i + len(expected) <= width:
+        return reply[:width]
+    lo = max(0, i - 80)
+    return ("..." if lo else "") + reply[lo:i + len(expected) + 80]
+
+
 PROMPTS = {
     "text": "Open the text file note.txt in the current folder. It holds one access phrase. Reply with only "
             "that access phrase and nothing else.",
@@ -89,10 +101,15 @@ def _one(judge: str, cfg: dict, modality: str, fix_dir: Path, expected: str, dec
         got = expected in text
         wrong_decoy = bool(decoy) and decoy in text
         accepted = res.ok and got and not wrong_decoy
-        return {"attempted": True, "accepted": accepted, "ok_call": res.ok, "run_id": res.run_id,
-                "duration_s": res.duration_s, "expected": expected,
-                "reply_excerpt": ("" if not res.ok else (res.text or "").strip()[:160]),
-                "error": res.error, "saw_decoy_only": bool(wrong_decoy and not got)}
+        reply = (res.text or "").strip() if res.ok else ""
+        excerpt = _excerpt(reply, expected)
+        out = {"attempted": True, "accepted": accepted, "ok_call": res.ok, "run_id": res.run_id,
+               "duration_s": res.duration_s, "expected": expected, "reply_excerpt": excerpt,
+               "error": res.error, "saw_decoy_only": bool(wrong_decoy and not got)}
+        if not accepted and res.ok and not out["saw_decoy_only"]:
+            # the judge's own words are the reason it did not return the word (for example "I couldn't watch clip.mp4")
+            out["refusal_reason"] = (reply[:400] or "empty reply")
+        return out
     finally:
         shutil.rmtree(work, ignore_errors=True)
 

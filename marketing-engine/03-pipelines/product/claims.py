@@ -13,12 +13,12 @@ from pathlib import Path
 from . import plan, tick
 
 CLAIMS = {
-    "C01": ("A person decides what goes to a customer.", "Owner approval gate in the product", ["B08", "B10", "B14"], "claims.md: 'An agent did X without being asked' is not made; the line says a person decides."),
+    "C01": ("A customer asks; a person decides whether the reply goes to them: approve and queue it, or discard it.", "Owner approval gate in the product", ["B04", "B08", "B10", "B14"], "claims.md: 'An agent did X without being asked' is not made; the line says a person decides."),
     "C02": ("Website requests and replies sit in one thread per customer.", "Inbox list shows one conversation per customer", ["B01", "B03"], "capture R02, DOM text 'Website requests and your replies, one thread per customer.'"),
     "C03": ("The thread shows the request and the booked showroom visit.", "Thread view shows request and booking", ["B04", "B05"], "capture R03"),
     "C04": ("A reply is saved as a draft first; approving queues it for delivery by email.", "Draft state, Approve is separate", ["B07", "B08", "B09"], "capture R04 and the product's e2e spec"),
-    "C05": ("Nothing sends until a person says yes: one tap on Approve and queue queues the reply.", "Approve and queue action", ["B10", "B11", "B12"], "capture R05 and the product's e2e spec. Queued is not sent: the film says queued."),
-    "C06": ("Helpers draft; nothing they write reaches a customer until an owner approves it.", "Agents page statement", ["B13", "B14"], "capture R06, DOM text 'Nothing they write reaches a customer until an owner approves it.'"),
+    "C05": ("Nothing sends until a person says yes: one tap on Approve and queue queues the reply.", "Approve and queue action", ["B08", "B09", "B10", "B11", "B12"], "capture R05 and the product's e2e spec. Queued is not sent: the film says queued."),
+    "C06": ("Helpers draft; nothing they write reaches a customer until an owner approves it, and an owner approves a reply before it is queued.", "Agents page statement and the draft-first reply box", ["B06", "B08", "B10", "B13", "B14"], "capture R06, DOM text 'Nothing they write reaches a customer until an owner approves it.'"),
     "C07": ("The same threads show on a phone-width screen.", "Responsive layout at 390x844", ["B15"], "capture R07"),
     "C08": ("The film is a simplified recreation of a pilot build with an invented business; name and price are not shown yet.", "Label and withheld state", [], "claims.md rules 3 and 6; the label chip is on every frame"),
 }

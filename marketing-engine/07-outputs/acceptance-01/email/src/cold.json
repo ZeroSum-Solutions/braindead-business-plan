@@ -7,17 +7,19 @@
   "to": "studio-a@recipient.invalid",
   "from_name": "Devin Wiggins",
   "from_addr": "devin@cold-sender.invalid",
-  "subject": "Your studio's first conversation",
+  "subject": "A question about Evensen Design's website",
   "date": "2026-11-19T09:00:00+00:00",
   "body": [
     "Hi Erica,",
-    "Your about page (https://www.evensendesign.com/about) says the studio takes time to understand the people who will experience a space before it discusses finishes or furnishings.",
-    "We build your site, portfolio and booking.",
-    "Can I send you a two-line description of how it would work for your studio?"
+    "Your about page, https://www.evensendesign.com/about, says \"we take the time to understand the people who will experience the space.\"",
+    "That line is why I picked your studio: your clients come first.",
+    "I am Devin Wiggins. We are three friends building a company in public. We think small businesses can run on agents: they get found, booked and followed up without hiring.",
+    "We build your site, portfolio and booking, and you approve everything before it goes live. We have no result to cite yet.",
+    "How do new clients find you today?"
   ],
   "source": {
     "url": "https://www.evensendesign.com/about",
-    "quote": "Before discussing finishes or furnishings, we take the time to understand the people who will experience the space"
+    "quote": "we take the time to understand the people who will experience the space"
   },
   "fixture": true,
   "blocked_until": [

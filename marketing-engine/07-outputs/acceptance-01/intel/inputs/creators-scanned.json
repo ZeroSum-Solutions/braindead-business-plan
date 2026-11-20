@@ -178,5 +178,59 @@
   "list_hash": null,
   "row_id": "crt_219ed8275048bb1eba07",
   "status": "proposed"
+ },
+ {
+  "approval_ref": null,
+  "approved_by": null,
+  "channel_id": "UCsBjURrPoezykLs9EqgamOA",
+  "handle": "Fireship",
+  "list_hash": null,
+  "row_id": "crt_8e292940e189405dfaed",
+  "status": "proposed"
+ },
+ {
+  "approval_ref": null,
+  "approved_by": null,
+  "channel_id": "UC_x36zCEGilGpB1m-V4gmjg",
+  "handle": "IndyDevDan",
+  "list_hash": null,
+  "row_id": "crt_2eb000fb5b59217e758f",
+  "status": "proposed"
+ },
+ {
+  "approval_ref": null,
+  "approved_by": null,
+  "channel_id": "UCn8ujwUInbJkBhffxqAPBVQ",
+  "handle": "DaveEbbelaar",
+  "list_hash": null,
+  "row_id": "crt_2ac5c8961884d37d5298",
+  "status": "proposed"
+ },
+ {
+  "approval_ref": null,
+  "approved_by": null,
+  "channel_id": "UCGxjDWAN1KwrkXYVi8CXtjQ",
+  "handle": "ThinkMediaTV",
+  "list_hash": null,
+  "row_id": "crt_d919b99d77a2cc85bd10",
+  "status": "proposed"
+ },
+ {
+  "approval_ref": null,
+  "approved_by": null,
+  "channel_id": "UCoOae5nYA7VqaXzerajD0lg",
+  "handle": "aliabdaal",
+  "list_hash": null,
+  "row_id": "crt_0beb768136f3ad90cc99",
+  "status": "proposed"
+ },
+ {
+  "approval_ref": null,
+  "approved_by": null,
+  "channel_id": "UCctXZhXmG-kf3tlIXgVZUlw",
+  "handle": "garyvee",
+  "list_hash": null,
+  "row_id": "crt_8703117e5e97e1215bdc",
+  "status": "proposed"
  }
 ]

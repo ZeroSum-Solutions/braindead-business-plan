@@ -1,0 +1,222 @@
+{
+  "family": "google",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Subject: Evensen Design's website: a question from Devin",
+          "note": "Names the studio, the website topic, and Devin right in the subject line and opens directly with Erica's about-page quote; minor note that pasting the raw URL in sentence one feels slightly clinical and Devin's surname waits until the sign-off."
+        },
+        "pacing_structure": {
+          "at": "How do new clients find you today?",
+          "note": "Moves cleanly with zero padding from studio quote to offer, candor, single standalone question, and one-word opt-out; minor note that it omits a brief phrase on why they are starting with design studios now."
+        },
+        "phone_readability": {
+          "at": "How do new clients find you today?",
+          "note": "Short one-to-two-sentence paragraphs, zero buzzwords, and a standalone seven-word question easy to answer from a phone; minor note that the full URL in the first sentence adds wrap clutter on a narrow screen."
+        },
+        "truthful_proof": {
+          "at": "We build your site, portfolio and booking, and you approve everything before it goes live. We have no result to cite yet.",
+          "note": "Pairs a checkable studio name, URL, verbatim quote, and concrete approval safeguard with 'We have no result to cite yet.'—a plain seven-word line worth keeping as a reference for honest early-stage outreach."
+        },
+        "visual_continuity": {
+          "at": "That line is why I picked your studio.",
+          "note": "Maintains a spare, consistent register and one ask from start to finish, with one specific defect: this bridge asserts the quote made him pick her studio without explaining how her people-first design line connects to running on agents."
+        },
+        "voice": {
+          "at": "you approve everything before it goes live. We have no result to cite yet.",
+          "note": "Reads like a candid founder who anticipates a studio owner's concern over creative control without flattery; minor note that 'That line is why I picked your studio.' is slightly abrupt."
+        }
+      },
+      "last_third": "Makes opting out effortless with an explicit one-word reply ('reply \"no\" and I will stop') and closes cleanly with Devin's name and postal placeholder without pleasantries.",
+      "last_third_at": "If you would rather not hear from me again, reply \"no\" and I will stop.",
+      "saw": "An RFC-formatted plain-text email draft with placeholder mail headers from Devin Wiggins to Erica at Evensen Design quoting her about page URL, offering a website, portfolio, and booking build with no results cited yet, asking how clients find her today, and offering a 'no' opt-out.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 5,
+        "visual_continuity": 3,
+        "voice": 4
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Subject: A question about your studio's website",
+          "note": "States the topic clearly and opens with a quote from Claire's about page, with one specific defect: neither the subject line nor the first sentence identifies who is writing or names her studio."
+        },
+        "pacing_structure": {
+          "at": "One small question: how do new clients find you today?",
+          "note": "Covers why you, why interior design studios now, the discovery question, and an opt-out in sensible order; minor note that 'That line stayed with me.' and 'I can show you what we've built so far.' add slight slack before the ask."
+        },
+        "phone_readability": {
+          "at": "One small question: how do new clients find you today?",
+          "note": "Plain language with no jargon and a simple question Claire can answer in one line; minor note that the four-sentence third paragraph runs slightly dense on mobile and prefaces the ask with 'One small question:'."
+        },
+        "truthful_proof": {
+          "at": "Your about page says you design \"homes that feel like the people who live in them.\"",
+          "note": "Pairs a specific quote from her about page with an honest disclaimer ('We're still early, so I can't promise results yet.'); minor note that it never names her studio and says 'Three friends and I', implying four people rather than three."
+        },
+        "visual_continuity": {
+          "at": "I can show you what we've built so far.",
+          "note": "Keeps a steady conversational tone, with one specific defect: floating a soft demo offer right before 'One small question: how do new clients find you today?' splits focus from the single question."
+        },
+        "voice": {
+          "at": "We're still early, so I can't promise results yet.",
+          "note": "Modest and human when admitting how early they are, with one specific defect: leans on stock cold-outreach flattery ('That line stayed with me.') and echoes the brief's 'One small question:' phrasing."
+        }
+      },
+      "last_third": "Gives a straightforward, honest opt-out ('tell me and I won't write again') and a brief 'Thanks, Devin Wiggins' sign-off without drawn-out pleasantries, though without specifying a one-word reply.",
+      "last_third_at": "If this isn't useful, tell me and I won't write again.",
+      "saw": "A plain-text email from Devin Wiggins to Claire quoting a phrase from her about page, introducing a team starting with interior design studios to build a website, portfolio, booking page, and reply agents, disclaiming early results, asking how clients find her today, and including an opt-out.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 3,
+        "voice": 3
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Subject: A website, portfolio and booking page for your studio",
+          "note": "Capped at 2 for using the pleasantry filler 'I hope this message finds you well.' alongside an unattributed brochure subject line that omits both the studio's name and who is writing."
+        },
+        "pacing_structure": {
+          "at": "Would it be useful if I sent a short sample of what this could look like for your studio?",
+          "note": "Delays the sender introduction behind pleasantry filler and pads the middle with a four-line bullet block that repeats the exact three deliverables already named in the subject line before landing a sample pitch."
+        },
+        "phone_readability": {
+          "at": "Would it be useful if I sent a short sample of what this could look like for your studio?",
+          "note": "Scannable on a screen and answerable with yes or no, with one specific defect: the bullet block and permission-to-pitch sample ask read like a vendor brochure rather than a quick personal question."
+        },
+        "truthful_proof": {
+          "at": "Your about page says, \"we design rooms that feel lived in, not staged.\"",
+          "note": "Quotes a specific line from her about page and makes no false boasts, with one specific defect: never names the studio and omits disclosing that the team has no live client results yet."
+        },
+        "visual_continuity": {
+          "at": "I hope this message finds you well. My name is Devin Wiggins.",
+          "note": "Breaks across mismatched registers: opens with a personal quote and 'That line stayed with me.', restarts formally with a canned pleasantry, and then drops into a pasted corporate bullet list."
+        },
+        "voice": {
+          "at": "- A clear, professional website",
+          "note": "Capped at 2 for benefit bullets paired with stiff 'Dear Ms. Alvarez,' and 'We would be glad to build the following for your studio:' template phrasing."
+        }
+      },
+      "last_third": "Offers a clear 'reply \"no thanks\"' opt-out, but frames the ask around sending a sales sample and closes with a formal 'Best regards,' sign-off.",
+      "last_third_at": "If this is not a fit, reply \"no thanks\" and I will not write again.",
+      "saw": "A formal plain-text email from Devin Wiggins to Ms. Alvarez quoting her about page, adding a pleasantry opener, listing website, portfolio, and booking deliverables as three bullet points, asking to send a short sample, and closing with a 'no thanks' opt-out and 'Best regards'.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 3,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Subject: Your studio, running on autopilot",
+          "note": "Capped at 2 for a vague hype subject line that neither identifies Devin nor mentions the website, portfolio, or booking offer, followed by a paraphrased opener that also omits what the email is about."
+        },
+        "pacing_structure": {
+          "at": "One small question: do your inquiries mostly arrive by email, Instagram or somewhere else?",
+          "note": "Wastes the entire middle paragraph on unsubstantiated hype padding instead of an honest 'why now' before landing the inquiry question."
+        },
+        "phone_readability": {
+          "at": "One small question: do your inquiries mostly arrive by email, Instagram or somewhere else?",
+          "note": "Short paragraphs and a concrete, easy-to-answer channel question, with one specific defect: marketing buzzwords ('running on autopilot', 'revolutionary shift', 'total game-changer') and the 'One small question:' prefix clutter the read."
+        },
+        "truthful_proof": {
+          "at": "Honestly, it's the best solution on the market, and studios get results they never thought possible. Clients will pour in, effortlessly.",
+          "note": "Uses the capped buzzwords 'revolutionary' and 'game-changer' and actively misleads the recipient by fabricating existing studio results and promising effortless client floods without proof."
+        },
+        "visual_continuity": {
+          "at": "We'd build your website, portfolio and booking system, and it would be a total game-changer.",
+          "note": "Jolts from a casual personal note about Maren's rooms into breathless infomercial superlatives, then snaps back to 'One small question:' as if nothing happened."
+        },
+        "voice": {
+          "at": "Clients will pour in, effortlessly.",
+          "note": "Reads like stock hype copy ('I love that', 'total game-changer', 'best solution on the market') rather than a real founder writing credibly to a studio owner."
+        }
+      },
+      "last_third": "Provides a clear 'reply \"no thanks\"' opt-out and plain signature after a concrete inquiry question, though the preceding overpromises undermine any reason to reply.",
+      "last_third_at": "If this isn't for you, reply \"no thanks\" and I won't write again.",
+      "saw": "A plain-text email from Devin Wiggins to Maren with an 'autopilot' subject line, paraphrasing her about page, calling agents 'revolutionary' and the build a 'total game-changer' and 'best solution on the market', asking how inquiries arrive, and offering a 'no thanks' opt-out.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hi [First name],",
+          "note": "Broken unfilled merge tag in the greeting followed by a generic rhetorical sales hook ('Are you tired of losing potential clients...'), with no studio name, no about-page quote, and no sender identity."
+        },
+        "pacing_structure": {
+          "at": "Is booking a first call the part of your process that feels slowest right now?",
+          "note": "Omits 'why you' altogether and pads the first half of the email with generic advice before introducing the team or landing the leading ask."
+        },
+        "phone_readability": {
+          "at": "Is booking a first call the part of your process that feels slowest right now?",
+          "note": "Buries the sender introduction and closing leading question beneath two multi-sentence lecture blocks and a competing opening rhetorical question."
+        },
+        "truthful_proof": {
+          "at": "Good design studios often lose enquiries simply because the path from first look to first conversation has too many steps.",
+          "note": "Contains zero specific or checkable detail about the recipient's studio, substituting unverified generalizations that presuppose her website is losing clients."
+        },
+        "visual_continuity": {
+          "at": "Most small businesses would do well to make it easy for people to find them, see their work and get in touch.",
+          "note": "Reads like broken template assembly: starts with 'Hi [First name],', launches into an infomercial hook and an impersonal lecture on small businesses, and only introduces Devin in paragraph three."
+        },
+        "voice": {
+          "at": "Are you tired of losing potential clients because your website isn't working as hard as you are?",
+          "note": "Stock mass-blast copywriting hook and preachy lecturing ('Most small businesses would do well to...') instead of one person writing thoughtfully to another."
+        }
+      },
+      "last_third": "Ends with a leading yes/no question about slow call booking, a clear 'reply \"no thanks\"' opt-out, and a plain name sign-off—the only functional section of a broken blast template.",
+      "last_third_at": "If this isn't useful, reply \"no thanks\" and I won't write again.",
+      "saw": "A plain-text email from Devin Wiggins addressed to an unfilled 'Hi [First name],' placeholder that omits any studio about-page quote, opens with a rhetorical question about losing clients, offers a website, portfolio, and booking page, asks if booking feels slowest, and gives a 'no thanks' opt-out.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 2,
+        "visual_continuity": 1,
+        "voice": 2
+      }
+    }
+  },
+  "judge": "carbon",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 436.261
+  },
+  "modality": "text",
+  "model": "gemini-4-carbon-high",
+  "pack_id": "run-email-81cbedf7",
+  "pack_sha256": "c461e7f201e013d4df5dcea483626bf4baf3461360253a3a81d0b940caea5167",
+  "ranking": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "run_id": "judge-20261120T013306Z-afeb14"
+}

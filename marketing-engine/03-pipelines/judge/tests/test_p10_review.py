@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import shutil
 import subprocess
 import tempfile
@@ -333,6 +334,37 @@ class TestWarnAttributionLint(unittest.TestCase):
             self.assertEqual(core.lint_text(ok), [], ok)
 
 
+class TestSubjectNamesStayReadable(unittest.TestCase):
+    """P03-W7: a vendor or model name that is only the subject of a digest becomes a stable alias, not a `[tool]` lead."""
+
+    def test_a_bare_or_cut_off_gpt_in_a_title_is_aliased_too(self):
+        out, n = core.redact_text('"Gemini Carbon, Fable 5.2, Meta Muse Ember, GPT..." and a gptq paper')
+        self.assertEqual(core.lint_text(out), [])
+        self.assertIn("gptq", out)                                  # only the whole word is a model name
+        self.assertGreaterEqual(n, 3)
+
+    def test_subject_names_get_one_stable_alias_and_no_bare_tool_token(self):
+        text = ("Snapchat lets developers build Lenses with assistants like Claude Code and Cursor. "
+                "See https://example.org/llm-gemini-0-38/ and https://example.org/claude-code-tips.")
+        out, n = core.redact_text(text)
+        self.assertEqual(core.lint_text(out), [])
+        self.assertNotIn(core.REDACTION, out)
+        self.assertGreaterEqual(n, 3)
+        alias = out.split("like ")[1].split(" Code")[0]
+        self.assertIn(f"{alias} Code", out)                         # the sentence still reads
+        self.assertIn(f"{alias}-code-tips", out)                    # the same name, the same alias, inside a URL slug too
+        self.assertIn("Cursor", out)                                # a name no lint term matches is left alone
+
+    def test_different_names_get_different_aliases(self):
+        out, _ = core.redact_text("Claude and Gemini and Grok and Perplexity")
+        words = out.split(" and ")
+        self.assertEqual(len(set(words)), 4)
+
+    def test_attribution_and_our_own_file_names_stay_bare_tokens(self):
+        out, _ = core.redact_text("see qc.json\nmodel: x1")
+        self.assertEqual(out.count(core.REDACTION), 2)
+
+
 class TestSandbox(PackCase):
     @unittest.skipUnless(Path(panel.SANDBOX_EXEC).is_file(), "sandbox-exec is not available")
     def test_judge_process_cannot_read_or_write_the_engine_tree(self):
@@ -352,6 +384,31 @@ class TestSandbox(PackCase):
                            capture_output=True, text=True)
         self.assertNotEqual(r.returncode, 0)
         self.assertFalse((self.root / "04-agents" / "new.txt").exists())
+
+    @unittest.skipUnless(Path(panel.SANDBOX_EXEC).is_file(), "sandbox-exec is not available")
+    def test_judge_process_cannot_read_another_repo_or_the_inbox(self):
+        """P10-W2: the profile also closes ~/projects, ~/Inbox and ~/Backups (other repos and outputs). A folder that
+        holds the judge's own cwd is never denied, so a judge folder in a temp dir still reads its own files."""
+        home = Path(tempfile.mkdtemp(prefix="judge-home-", dir="/tmp")).resolve()
+        self.addCleanup(shutil.rmtree, home, True)
+        for d in ("projects", "Inbox", "Backups"):
+            (home / d).mkdir()
+        (home / "projects" / "other.txt").write_text("other repo", "utf-8")
+        work = Path(tempfile.mkdtemp(prefix="judge-sbx-", dir="/tmp"))
+        self.addCleanup(shutil.rmtree, work, True)
+        with mock.patch("os.path.expanduser", return_value=str(home)):
+            argv = panel.sandbox_wrap(["cat", str(home / "projects" / "other.txt")], work, str(work))
+            prof = Path(argv[2]).read_text("utf-8")
+            for d in ("projects", "Inbox", "Backups"):
+                self.assertIn(f'(deny file-read* (subpath "{home / d}"))', prof)
+            r = subprocess.run(argv, capture_output=True, text=True)
+            self.assertNotEqual(r.returncode, 0)
+            self.assertNotIn("other repo", r.stdout)
+            inner = home / "projects" / "judge-folder"
+            inner.mkdir()
+            prof2 = Path(panel.sandbox_wrap(["echo"], work, str(inner))[2]).read_text("utf-8")
+            self.assertNotIn(f'(deny file-read* (subpath "{home / "projects"}"))', prof2)
+            self.assertIn(f'(deny file-read* (subpath "{home / "Inbox"}"))', prof2)
 
     def test_switch_off_leaves_argv_alone(self):
         with mock.patch.dict("os.environ", {"ZS_JUDGE_SANDBOX": "0"}):
@@ -427,3 +484,26 @@ class TestProbeBoundToRegistry(unittest.TestCase):
         self.assertEqual(list(ok), ["c"])
         self.assertIn("a", no)
         self.assertEqual(runs.modality_ok_map(doc, reg), {"c": {"text"}})
+
+
+class TestLegacyPackHashes(unittest.TestCase):
+    """A key sealed before the packer put `judge_pack_sha256` in it must not raise KeyError (verify I1/I2 saw
+    `key: 'judge_pack_sha256'` on every legacy digest pack); its hashes come from the ledger row that commits to that key."""
+    KEY = {"pack_id": "p", "roster": {"j1": "anthropic"}, "items": {}}
+
+    def rows(self, key, hashes, commit=None):
+        from _lib.hashing import canonical_json, sha256_bytes
+        return [{"event": "pack", "data": {"judge_pack_sha256": hashes, "key_commitment": commit or sha256_bytes(canonical_json(key))}}]
+
+    def test_a_current_key_returns_its_own_hashes(self):
+        key = {**self.KEY, "judge_pack_sha256": {"j1": "a" * 64}}
+        self.assertEqual(core.sealed_pack_hashes(Path("."), key, []), {"j1": "a" * 64})
+
+    def test_a_legacy_key_takes_the_hashes_of_the_ledger_row_that_commits_to_it(self):
+        self.assertEqual(core.sealed_pack_hashes(Path("."), self.KEY, self.rows(self.KEY, {"j1": "b" * 64})), {"j1": "b" * 64})
+
+    def test_a_ledger_row_that_commits_to_a_different_key_gives_nothing(self):
+        self.assertEqual(core.sealed_pack_hashes(Path("."), self.KEY, self.rows(self.KEY, {"j1": "b" * 64}, commit="0" * 64)), {})
+
+    def test_no_pack_row_gives_nothing(self):
+        self.assertEqual(core.sealed_pack_hashes(Path("."), self.KEY, []), {})

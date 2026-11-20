@@ -134,17 +134,30 @@ def count_words(s: str) -> int:
     return len(re.findall(r"[A-Za-z0-9'’\-]+", s))
 
 
-def pytest_part(ctx, name: str, *paths: str, min_tests: int = 1, extra: tuple = ()) -> tuple[str, bool, str]:
-    """Run pytest over `paths` (uv, python 3.12) and return a part: exit 0 and at least `min_tests` passed."""
+def pytest_part(ctx, name: str, *paths: str, min_tests: int = 1, extra: tuple = (), require: tuple = ()) -> tuple[str, bool, str]:
+    """Run pytest over `paths` (uv, python 3.12) and return a part. It passes only when pytest exits 0, at least `min_tests`
+    passed, NO test was skipped, expected-failed, deselected or errored (a green run that did not run a test proves nothing
+    about it), and every name in `require` is the name of a test that PASSED in this run. A `require` entry is a test
+    function name, or a node-id fragment such as `test_b2.py::VersionTwo::test_x`. A caller that knows which tests its row
+    needs names them: fifteen unrelated passing tests cannot stand in for the planted-mutation tests (RUBRIC B1 to B5)."""
     argv = ["uv", "run", "--no-project", "--python", "3.12", "--with", "pytest", "python", "-m", "pytest", "-q", "-p", "no:cacheprovider",
-            *extra, *paths]
+            "-rA", *extra, *paths]
     c = ctx.sh(argv, timeout=900)
     m = re.search(r"(\d+) passed", c.out)
     f = re.search(r"(\d+) failed", c.out)
     n = int(m.group(1)) if m else 0
     failed = re.findall(r"^FAILED (\S+)", c.out, re.M)
-    return (name, c.rc == 0 and n >= min_tests and not f,
-            f"{n} passed" + (f", {f.group(1)} failed: {', '.join(x.split('::')[-1] for x in failed[:3])}" if f else "") + f"; exit {c.rc}")
+    passed_ids = re.findall(r"^PASSED (\S+)", c.out, re.M)
+    passed_names = {i.split("::")[-1].split("[")[0] for i in passed_ids}
+    not_run = {k: int(v) for v, k in re.findall(r"(\d+) (skipped|xfailed|xpassed|deselected|errors?)\b", c.out)}
+    missing = [r for r in require if r not in passed_names and not any(r in i for i in passed_ids)]
+    ok = c.rc == 0 and n >= min_tests and not f and not not_run and not missing
+    detail = f"{n} passed" + (f", {f.group(1)} failed: {', '.join(x.split('::')[-1] for x in failed[:3])}" if f else "")
+    if not_run:
+        detail += f"; not run or not clean: {not_run}"
+    if require:
+        detail += f"; named tests passed {len(require) - len(missing)}/{len(require)}" + (f", missing {missing[:4]}" if missing else "")
+    return (name, ok, detail + f"; exit {c.rc}")
 
 
 def cmd_json(cmd):

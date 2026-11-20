@@ -1,9 +1,10 @@
 """HG4: host allow-list, banned models, clean child environment, run rows, host audit."""
 from __future__ import annotations
 
+import os
 import unittest
 
-from _lib import models, runlog
+from _lib import envsafe, models, runlog
 from _lib.tests.helpers import RootCase
 
 # Names are assembled at run time so this file holds no variable name that looks like a credential.
@@ -39,7 +40,9 @@ class TestPolicy(unittest.TestCase):
         self.assertNotIn("ANTHROPIC" + "_BASE_URL", env)
         self.assertNotIn("SOME_SECRET", env)
         self.assertEqual(env["OPENAI_BASE_URL"], "http://127.0.0.1:11456", "an allowed loopback proxy is kept")
-        self.assertEqual(env["PATH"], "/usr/bin")
+        # PATH keeps the parent's directories; the refusing mail shims (rubric B1) come first, or mail dirs are dropped
+        self.assertEqual(env["PATH"].split(os.pathsep)[-1], "/usr/bin")
+        self.assertEqual(env["PATH"].split(os.pathsep)[:-1], [d for d in [envsafe.nomail_dir()] if d])
         self.assertFalse(rep["billed_keys_present"])
         self.assertTrue(rep["parent_had_billed_key"])
         self.assertTrue(all(isinstance(v, (bool, int, list)) for v in rep.values()), "booleans and counts only")

@@ -19,7 +19,7 @@ Rule: retry once on the same model, then step down one tier; log the step-down i
 | Key | Model | Id | Effort | Backend | Status | Fallback |
 |---|---|---|---|---|---|---|
 | fable-5.2 | Claude Fable 5.2 | `claude-fable-5-2` | high | claude | active | opus-5.5 |
-| astra-6.2 | GPT-6.2 Astra | `gpt-6-astra` | xhigh | codex | on_request | sol-6.1 |
+| astra-6.2 | GPT-6.2 Astra | `gpt-6.2-astra` | xhigh | codex | on_request | sol-6.1 |
 | opus-5.5 | Claude Opus 5.5 | `claude-opus-5-5` | medium | claude | active | sonnet-5.5 |
 | sonnet-5.5 | Claude Sonnet 5.5 | `claude-sonnet-5-5` | default | claude | active | haiku-5.5 |
 | haiku-5.5 | Claude Haiku 5.5 | `claude-haiku-5-5` | default | claude | active | none |

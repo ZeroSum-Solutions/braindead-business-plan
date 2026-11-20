@@ -38,10 +38,34 @@ REQUIRED_QC = {
 }
 
 
+# Where each pinned qc.json entry is re-measured by the verifier itself, from the render's bytes (the producer's `pass` bit is never
+# the evidence). Every id of REQUIRED_QC is listed; a test keeps the two in step, so a new required entry cannot be added without
+# naming the measurement that covers it. D1/D2/D4/D5 measure in their own check bodies; D3 measures in `caption_parts`.
+MEASURED = {
+    "container.audio": "container_parts", "container.bitrate": "container_parts", "container.codec": "container_parts",
+    "container.duration": "container_parts", "container.fps": "container_parts", "container.profile": "container_parts",
+    "container.proxy": "container_parts", "container.size": "container_parts", "container.watermark": "D1 corner OCR",
+    "cuts.black": "D2 blackdetect", "cuts.dead_air": "D2 silencedetect", "cuts.end_hold": "end_hold_part",
+    "cuts.freeze": "D2 freezedetect", "cuts.repeat": "D2 take similarity", "cuts.silence": "D2 cut levels",
+    "cuts.word": "D2 cut levels", "rhythm.visual": "D2 freezedetect",
+    "captions.contrast": "capmeasure", "captions.cues": "D3 cue sanity", "captions.font": "capmeasure",
+    "captions.last_sentence": "D3 last cue", "captions.lines": "capmeasure rows", "captions.no_overlap": "D3 cue overlap",
+    "captions.no_overlap_frames": "capmeasure rows", "captions.ocr": "capmeasure tesseract", "captions.offset": "capmeasure onsets",
+    "captions.onset": "capmeasure onsets", "captions.safe_zone": "capmeasure", "captions.schedule": "caption_file_parts",
+    "captions.vtt": "caption_file_parts", "captions.wer": "D3 whisper",
+    "ending.no_begging": "D4 text scan", "ending.question": "D4 script", "hook.day_label": "D4 OCR", "hook.first_frame": "D4 luma",
+    "hook.first_frame_content": "D4 Jev frame 0", "hook.first_word": "D4 silencedetect", "hook.visible": "D4 OCR", "hook.words": "D4 hook text",
+    "audio.loudness": "D5 ebur128", "audio.true_peak": "D5 ebur128",
+}
+
+
 def qc_part(ctx, v: str, *rubrics: str) -> tuple[str, bool, str]:
-    """The pack's qc.json: every pinned required entry for these rubric codes is present at level required and passes, and
-    the qc.json is about the bytes now on disk. The entries are producer-written, so the checks measure the properties
-    themselves as well (container_parts, the D2/D4/D5 check bodies, `caption_parts`); this part proves the set is complete."""
+    """The pack's qc.json is a record the verifier does not trust as evidence (P13-CL-3, P13-daylib-qc). What this part checks:
+      * every pinned required entry for these rubric codes is present at level required and bound to the final's SHA-256;
+      * no producer entry reports a FAIL (a failed producer check is never ignored);
+      * every pinned entry is one the verifier re-measures itself (MEASURED names where), so a producer `pass` is never what makes
+        a property count: the measuring parts (container_parts, capmeasure, caption_file_parts, end_hold_part and the D1/D2/D4/D5
+        bodies) decide that, and a producer `pass` that they contradict fails in them."""
     qc = qc_for(ctx, v)
     final = ctx.sha(rel(v, "final-9x16.mp4"))
     ok, bad = checklib.qc_ok(qc, *rubrics)
@@ -49,9 +73,38 @@ def qc_part(ctx, v: str, *rubrics: str) -> tuple[str, bool, str]:
     have = {c.get("id"): c for c in checklib.qc_checks(qc, *rubrics) if isinstance(c, dict)}
     need = [i for r in rubrics for i in REQUIRED_QC.get(r, ())]
     missing = [i for i in need if i not in have or have[i].get("level") != "required"]
+    unmeasured = [i for i in need if i not in MEASURED]
     same = bool(final) and qc.get("sha256") == final
-    return (f"{v} qc.json {'/'.join(rubrics)}: every pinned required entry is present and passes, and it describes the final bytes on disk", ok and same and not missing,
-            f"{n} entries; qc sha matches final {same}; missing or not required {missing[:4]}; " + "; ".join(bad[:3]))
+    return (f"{v} qc.json {'/'.join(rubrics)}: every pinned entry is present, bound to the final bytes, none reports a failure, and each one is re-measured here",
+            ok and same and not missing and not unmeasured,
+            f"{n} entries; qc sha matches final {same}; missing or not required {missing[:4]}; not re-measured here {unmeasured[:4]}; " + "; ".join(bad[:3]))
+
+
+def caption_file_parts(ctx, v: str) -> list[tuple[str, bool, str]]:
+    """The caption entries of qc.json that are pure functions of files in the pack, recomputed here from those files: captions.vtt and
+    the caption schedule, each against the cues of edl.json."""
+    try:
+        from cut import edl as edlmod
+        from qc import checks as qck
+        cues = edlmod.caption_cues(ctx.json(rel(v, "edl.json"), {}) or {})
+        vtt = qck.vtt_check(ctx.text(rel(v, "captions.vtt")) or None, cues)
+        sch = {c["id"]: c for c in qck.schedule_checks(ctx.json(rel(v, "caption-schedule.json"), None), cues)}
+    except Exception as exc:  # noqa: BLE001 - a pack the verifier cannot read is not a pass
+        why = f"{type(exc).__name__}: {str(exc)[:100]}"
+        return [(f"{v} {k} recomputed here from the pack files", False, why) for k in ("captions.vtt", "caption schedule")]
+    s1, s2 = sch.get("captions.schedule", {}), sch.get("captions.no_overlap", {})
+    return [(f"{v} captions.vtt holds exactly the cue chunks of edl.json (text and times within 5 ms; recomputed here)", bool(vtt.get("pass")), str(vtt.get("value"))),
+            (f"{v} caption-schedule.json holds exactly the cue words in order and no two chunks overlap (recomputed here)",
+             bool(s1.get("pass")) and bool(s2.get("pass")), f"{s1.get('value')}; {s2.get('value')}")]
+
+
+def end_hold_part(ctx, v: str) -> tuple[str, bool, str]:
+    """The end card holds at most 2.0 s after the last word: the render's probed duration minus edl.json's last_word_e."""
+    end = float((ctx.json(rel(v, "edl.json"), {}) or {}).get("last_word_e", 0) or 0)
+    dur = float(((checklib.probe(ctx, rel(v, "final-9x16.mp4")) or {}).get("format") or {}).get("duration", 0) or 0)
+    tail = dur - end
+    return (f"{v} the end card holds at most 2.0 s after the last word (probed duration minus edl last_word_e)", dur > 0 and end > 0 and 0 <= tail <= 2.0,
+            f"duration {dur:.2f} s, last word ends {end:.2f} s, hold {tail:.2f} s")
 
 
 def caption_parts(ctx, v: str) -> list[tuple[str, bool, str]]:
@@ -61,13 +114,16 @@ def caption_parts(ctx, v: str) -> list[tuple[str, bool, str]]:
     m = capmeasure.measure(ctx, v, rel(v, "final-9x16.mp4"), rel(v, "captions.vtt"))
     if not m.get("ok"):
         why = str(m.get("why"))
-        return [(f"{v} {k} measured from the render here", False, why) for k in ("caption safe zone", "caption font size", "caption contrast", "caption timing")]
+        return [(f"{v} {k} measured from the render here", False, why) for k in ("caption safe zone", "caption font size", "caption contrast", "caption rows", "caption OCR", "caption timing")]
     n = m["frames"]
     return [
         (f"{v} caption box inside the caption band in every one of {n} sampled frames (measured here from the pixels), with a caption in each",
          m["safe_zone"], f"outside {m['outside'][:2]}; no caption {m['no_caption_frames'][:3]}"),
         (f"{v} tallest one-line caption is 56 px or more at 1080 wide (measured here)", m["font"], f"{m['tallest_one_line']} px"),
         (f"{v} caption text contrast 4.5:1 or better against the 95th-percentile background in every sampled frame (measured here)", m["contrast"], f"worst {m['worst_contrast']}:1"),
+        (f"{v} no sampled frame shows more than two caption rows (second-line and stale-chunk check, measured here)", m["rows_ok"], f"max rows {m['max_rows']}"),
+        (f"{v} the caption on screen reads back as the cue's own text in {int(capmeasure.OCR_SHARE * 100)}% of sampled frames, with no other chunk's text (tesseract run here)",
+         m["ocr"], f"{m['ocr_ok_share']} read back at {capmeasure.OCR_READ}; stray {[(r['t'], r['got']) for r in m['ocr_stray']]}"),
         (f"{v} captions start within 200 ms (95th percentile) and 80 ms (median) of the first voiced audio after a pause (measured here on a 10 ms loudness curve)",
          m["timing"], f"{m['onsets']} onsets; median {m['onset_median']}; p95 {m['onset_p95']}"),
     ]

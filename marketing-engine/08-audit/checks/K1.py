@@ -171,7 +171,8 @@ def run(ctx):
 
     # (e) cap
     capped = [r for r in audit if r.get("event") == "end" and r.get("cap_fired") is True and isinstance(r.get("cap"), int) and not isinstance(r.get("cap"), bool)
-              and r["cap"] > 0 and isinstance(r.get("tokens"), int) and r["tokens"] > r["cap"]]
+              and r["cap"] > 0 and isinstance(r.get("tokens"), int) and r["tokens"] > r["cap"]
+              and r.get("mode") != "oneshot"]  # a finished one-shot call over its cap was metered, not stopped (FIXLOOP cluster 5)
     sig = all(isinstance(r.get("child_exit"), int) and (r["child_exit"] < 0 or r["child_exit"] > 128) for r in capped)
     parts.append(("the audit log (read here) holds at least two runs the token cap stopped (cap_fired true, tokens above a positive cap, child ended by a signal)",
                   (len(capped) >= 2 and sig) if verdict["e"] == "PASS" else "e" in failed,
@@ -269,6 +270,33 @@ def run(ctx):
                   and bool(serve) and not serve_bad and "--no-pair" in serve_args,
                   f"bots {bots}; approval {approvals}; bots.json outbound/approval {outbound}; engines on {on}; billing names {billing_env}; caps ok {caps_ok}; "
                   f"mcp {sorted(mcp)}; features on {features_on[:3]}; forbidden on {forbidden_on[:3]}; serve flags bad {serve_bad}"))
+    # analytics (P13-K1-13): not provable from server bytes, so this part scopes the gap and checks it is named; it never reads as "analytics off proven"
+    sender = []
+    for sub in ("server", "shared", "electron"):
+        for dp, dn, fn in os.walk(PILOT / sub):
+            dn[:] = [x for x in dn if x != "node_modules"]
+            for f_ in fn:
+                if re.search(r"\.(test|spec)\.|\.json$|\.md$", f_):
+                    continue
+                try:
+                    body = (Path(dp) / f_).read_text(errors="replace")
+                except OSError:
+                    continue
+                if re.search(r"us\.i\.posthog|\bphc_[A-Za-z0-9]{20}|from ['\"]posthog-js", body):
+                    sender.append(str(Path(dp, f_).relative_to(PILOT)))
+    client = (PILOT / "src" / "lib" / "analytics.ts").read_text(errors="replace") if (PILOT / "src" / "lib" / "analytics.ts").is_file() else ""
+    adoc = (PILOT / "docs" / "analytics.md").read_text(errors="replace") if (PILOT / "docs" / "analytics.md").is_file() else ""
+    pmd = ctx.text("02-stack/openmausbot/PILOT.md")
+    slog = STATE / "logs" / "serve.log"
+    slog_txt = slog.read_text(errors="replace") if slog.is_file() else ""
+    parts.append(("analytics off is a NAMED GAP, not a pass: no server code at the pin holds a PostHog host or key (so the pilot server sends none), the host and the opt-out are in the browser client "
+                  "(src/lib/analytics.ts, docs/analytics.md: each server page keeps its own switch in that page's storage), PILOT.md names the gap in its settings table and note 5, pilot.py prints it on every check, "
+                  "and the pilot's serve.log has no PostHog line. A browser that loads the UI is the only sender and its opt-out is not readable from here",
+                  not sender and "us.i.posthog.com" in client and "OPT_OUT_KEY" in client and "that page's storage" in adoc
+                  and re.search(r"Analytics off \| NAMED GAP", pmd) is not None and "Analytics (named GAP" in pmd
+                  and '"GAP"' in pysrc and "posthog" not in slog_txt.lower(),
+                  f"GAP (not proven off): server files with a PostHog host or key {sender[:3]}; client names host {'us.i.posthog.com' in client}; docs say page storage {chr(39) + 's storage' in adoc}; "
+                  f"serve.log read {slog.is_file()}"))
     # nothing depends on the pilot
     g = ctx.sh(["grep", "-rIli", "openmausbot", "bin", "03-pipelines", "04-agents", "05-brand", "06-templates", "02-stack/launchd"], timeout=60, cwd=ctx.root, cache=False)
     users = [p for p in g.out.splitlines() if not p.startswith("03-pipelines/verify/") and "__pycache__" not in p]

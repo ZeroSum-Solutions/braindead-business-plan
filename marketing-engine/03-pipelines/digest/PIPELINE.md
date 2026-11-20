@@ -6,7 +6,7 @@ as markdown and HTML, plus a card in #agent-inbox (P03, SPEC C4).
 ## Commands
 
     bin/engine digest build [--out DIR] [--now ISO] [--rehearsal] [--from-rehearsal] [--skip-models] [--reuse-ideas] [--post] [--repost]
-    bin/engine digest post [--out DIR] [--repost]     # post the card for the digest already built
+    bin/engine digest card [--out DIR] [--repost]     # send the card for the digest already built
 
 Output folder defaults to `07-outputs/acceptance-01/intel/`: `digest.md`, `digest.html`, `digest.json`, `ideas.json`,
 `digest-rights.json`, `digest-manifest.json`, `slack-receipt.json`.

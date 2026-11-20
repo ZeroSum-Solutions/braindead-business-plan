@@ -44,17 +44,17 @@ def utc() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def paths(root: Path) -> dict[str, Path]:
+def paths(root: Path, name: str = ACCEPT) -> dict[str, Path]:
     root = Path(root)
-    A, O = root / "08-audit" / ACCEPT, root / "07-outputs" / ACCEPT
+    A, O = root / "08-audit" / name, root / "07-outputs" / name
     return {"A": A, "O": O, "checks": A / "checks", "score": A / "score.json", "scorecard": A / "scorecard.md",
             "review": O / "review.html", "manifest": O / "manifest.json", "decisions": A / "decisions.jsonl",
             "astra": A / "astra-scorecard.md", "src": root / "08-audit" / "checks"}
 
 
-def clear_outputs(root: Path) -> list[str]:
+def clear_outputs(root: Path, name: str = ACCEPT) -> list[str]:
     """Delete what an earlier run of this verifier wrote. Returns the relative paths removed."""
-    P = paths(root)
+    P = paths(root, name)
     gone: list[str] = []
     if P["checks"].is_dir():
         for f in sorted(P["checks"].glob("*.json")):
@@ -91,7 +91,7 @@ def human_records_pending(shared, row: vrubric.Row) -> list[str]:
 
 def run_check(shared: ctxmod.Shared, row: vrubric.Row, *, core_ok: bool, core_reason: str, started: str, write: bool = True) -> dict:
     root = shared.root
-    P = paths(root)
+    P = paths(root, shared.acceptance)
     src_rel = f"08-audit/checks/{row.id}.py"
     src = root / src_rel
     cx = ctxmod.Ctx(shared, row.id)
@@ -293,24 +293,27 @@ def _take_run_lock(root: Path):
 
 
 def run_all(root: Path, *, only: list[str] | None = None, write: bool = True, say: Callable[[str], None] = print,
-            reader=None, rebuild_db: bool = True, offline: bool = False, index: bool = True) -> tuple[dict, int]:
+            reader=None, rebuild_db: bool = True, offline: bool = False, index: bool = True,
+            name: str = ACCEPT) -> tuple[dict, int]:
+    """`name` is the --run name: the audit folder 08-audit/<name> and the outputs 07-outputs/<name> come from it (ctx.A, ctx.O)."""
     root = Path(root)
     lock = _take_run_lock(root) if write else None
     prev_root = os.environ.get("ZS_ENGINE_ROOT")
     os.environ["ZS_ENGINE_ROOT"] = str(root)
-    P = paths(root)
+    P = paths(root, name)
     started = utc()
     run_id = f"verify-{started.replace('-', '').replace(':', '')}-{secrets.token_hex(2)}"
     rows = vrubric.load(root)
     core = codegate.check_core(root)
-    shared = ctxmod.Shared(root, run_id)
+    shared = ctxmod.Shared(root, run_id, name)
     cleared: list[str] = []
     try:
         if only is None and write:
-            cleared = clear_outputs(root)
+            cleared = clear_outputs(root, name)
         if write:
             P["checks"].mkdir(parents=True, exist_ok=True)
         shared.cleared = cleared                                   # type: ignore[attr-defined]
+        shared.write = write                                       # type: ignore[attr-defined]  (a check that writes an artefact skips it on a dry run)
         shared.started = started                                   # type: ignore[attr-defined]
         shared.rows = rows                                         # type: ignore[attr-defined]
         shared.core = core                                         # type: ignore[attr-defined]
@@ -337,13 +340,13 @@ def run_all(root: Path, *, only: list[str] | None = None, write: bool = True, sa
         fsum = findings.summary(frows)
         totals = score(rows, recs, fsum, held_tracked(frows, recs))
         finished = utc()
-        doc = {"schema": "score-v1", "run_id": run_id, "acceptance": ACCEPT, "root": str(root), "started_at": started,
+        doc = {"schema": "score-v1", "run_id": run_id, "acceptance": name, "root": str(root), "started_at": started,
                "finished_at": finished, "rubric_sha256": sha256_file(root / "01-plan" / "RUBRIC.md"),
                "core_gate": {"ok": core.ok, "reason": core.reason}, "cleared_before_run": len(cleared),
                "partial_run": only is not None, "totals": totals, "findings": fsum,
                "decisions": {k: v["state"] for k, v in shared.dec.items()},
                "rows": [{"id": r.id, "weight": r.weight, "kind": r.kind, "judge": r.judge, "status": recs[r.id]["status"],
-                         "points": recs[r.id]["points"], "passed": recs[r.id]["passed"], "record": f"08-audit/{ACCEPT}/checks/{r.id}.json",
+                         "points": recs[r.id]["points"], "passed": recs[r.id]["passed"], "record": f"08-audit/{name}/checks/{r.id}.json",
                          "record_sha256": (sha256_file(P["checks"] / f"{r.id}.json") if write else sha256_json(recs[r.id]))}
                         for r in rows if r.id in recs]}
         if write and only is None:

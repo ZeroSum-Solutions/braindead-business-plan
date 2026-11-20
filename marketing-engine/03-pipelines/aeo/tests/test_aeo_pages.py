@@ -37,11 +37,48 @@ class RealPages(unittest.TestCase):
         ids = {pagebuild.parse((d / "page.md").read_text(encoding="utf-8"))["meta"]["prompt_id"] for d in PAGES}
         self.assertIn("17", ids)
 
-    def test_pending_ticks_are_reported_not_hidden(self):
-        reps = [lint.lint_page(d, out_root=OUT, require_tick=True) for d in PAGES]
-        # no person has ticked: the strict mode must fail until one does
-        self.assertTrue(any(not r["pass"] for r in reps))
-        self.assertTrue(all(r["pending_ticks"] > 0 for r in reps))
+class TickMode(unittest.TestCase):
+    """Strict mode (`--require-tick`) on isolated copies: what a person has or has not ticked in the shipped files must not decide
+    whether these tests pass, so an unticked copy and a fully ticked copy are built here."""
+    def setUp(self):
+        self._t = tempfile.TemporaryDirectory()
+        self.addCleanup(self._t.cleanup)
+        self.out = Path(self._t.name)
+        shutil.copytree(OUT / "evidence", self.out / "evidence")
+        self.dir = self.out / "pages" / PAGES[0].name
+        shutil.copytree(PAGES[0], self.dir)
+        self.claims = self.dir / "claims.md"
+
+    def set_ticks(self, tick: str | None):
+        rows = []
+        for line in self.claims.read_text(encoding="utf-8").splitlines():
+            cells = [c.strip() for c in line.strip().strip("|").split("|")] if line.startswith("|") else []
+            if len(cells) >= 5 and cells[0] not in ("id", "") and not line.startswith("|---"):
+                cells[4] = tick or "[ ]"
+                line = "| " + " | ".join(cells) + " |"
+            rows.append(line)
+        self.claims.write_text("\n".join(rows) + "\n", encoding="utf-8")
+
+    def test_unticked_claims_are_reported_not_hidden(self):
+        self.set_ticks(None)
+        rep = lint.lint_page(self.dir, out_root=self.out, require_tick=True)
+        self.assertFalse(rep["pass"])
+        self.assertGreater(rep["pending_ticks"], 0)
+        self.assertEqual(rep["pending_ticks"], len(lint.parse_claims(self.claims.read_text(encoding="utf-8"))))
+
+    def test_fully_ticked_claims_pass_strict_mode(self):
+        self.set_ticks("[x] Meagan 2026-11-19")
+        rep = lint.lint_page(self.dir, out_root=self.out, require_tick=True)
+        self.assertEqual(rep["pending_ticks"], 0)
+        self.assertEqual([c["check"] for c in rep["checks"] if not c["pass"]], [])
+
+    def test_one_missing_tick_keeps_strict_mode_failing(self):
+        self.set_ticks("[x] Meagan 2026-11-19")
+        text = self.claims.read_text(encoding="utf-8")
+        self.claims.write_text(text.replace("[x] Meagan 2026-11-19", "[ ]", 1), encoding="utf-8")
+        rep = lint.lint_page(self.dir, out_root=self.out, require_tick=True)
+        self.assertEqual(rep["pending_ticks"], 1)
+        self.assertFalse(rep["pass"])
 
 
 class Planted(unittest.TestCase):

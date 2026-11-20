@@ -895,7 +895,7 @@
         }
       ]
     },
-    "L7-t1": {
+    "L7-t2": {
       "align": {
         "coverage": 1.0,
         "extra": [],
@@ -936,11 +936,11 @@
         "subs": 0,
         "unheard": 0
       },
-      "e": 192.24,
-      "id": "L7-t1",
+      "e": 197.6,
+      "id": "L7-t2",
       "line": "L7",
       "mean_p": 0.0,
-      "s": 191.004,
+      "s": 196.36,
       "script": [
         "What",
         "should",
@@ -950,33 +950,33 @@
       ],
       "words": [
         {
-          "chunk": 23,
-          "e": 191.15,
-          "s": 191.004,
+          "chunk": 24,
+          "e": 196.51,
+          "s": 196.36,
           "w": "What"
         },
         {
-          "chunk": 23,
-          "e": 191.39,
-          "s": 191.23,
+          "chunk": 24,
+          "e": 196.75,
+          "s": 196.57,
           "w": "should"
         },
         {
-          "chunk": 23,
-          "e": 191.49,
-          "s": 191.43,
+          "chunk": 24,
+          "e": 196.85,
+          "s": 196.79,
           "w": "we"
         },
         {
-          "chunk": 23,
-          "e": 191.75,
-          "s": 191.57,
+          "chunk": 24,
+          "e": 197.11,
+          "s": 196.93,
           "w": "build"
         },
         {
-          "chunk": 23,
-          "e": 192.24,
-          "s": 191.83,
+          "chunk": 24,
+          "e": 197.6,
+          "s": 197.19,
           "w": "next?"
         }
       ]
@@ -989,7 +989,7 @@
         "L1-t2"
       ],
       "pick": "L1-t2",
-      "reason": "It is the same full read as t1 with no 'Um' to cut, so it needs no repairs and has the higher score.",
+      "reason": "This take reads the full line cleanly and needs no repairs. t1 opens with an 'Um' that would have to be cut.",
       "score_pick": "L1-t2",
       "source": "model"
     },
@@ -1000,7 +1000,7 @@
         "L2-t3"
       ],
       "pick": "L2-t3",
-      "reason": "It ties t1 on score and volume but is about 0.4 s shorter, which helps a 25-second cut.",
+      "reason": "t1 and t3 are both complete and clean with equal scores. I chose the later take as the warmer delivery, and t2 is incomplete because it breaks off with 'Sorry'.",
       "score_pick": "L2-t1",
       "source": "model"
     },
@@ -1021,7 +1021,7 @@
         "L4-t3"
       ],
       "pick": "L4-t3",
-      "reason": "It ties t2 exactly and is the last clean take, after the 'N, N' stumble in t1.",
+      "reason": "t2 and t3 are both clean and score the same. I chose the later take, and t1 has a stumble ('N, N') that can't be cut.",
       "score_pick": "L4-t2",
       "source": "model"
     },
@@ -1032,7 +1032,7 @@
         "L5-t3"
       ],
       "pick": "L5-t3",
-      "reason": "It ties t1 on score and is about 0.1 s shorter, while t2 repeats 'from this'.",
+      "reason": "t1 and t3 are both clean and score the same. I chose the later take, and t2 repeats 'from this'.",
       "score_pick": "L5-t1",
       "source": "model"
     },
@@ -1043,7 +1043,7 @@
         "L6-t3"
       ],
       "pick": "L6-t3",
-      "reason": "It ties t1 on score and is about 0.15 s shorter, while t2 breaks off with 'no, sorry'.",
+      "reason": "t1 and t3 are both complete and clean with equal scores. I chose the later take, and t2 breaks off with 'no, sorry'.",
       "score_pick": "L6-t1",
       "source": "model"
     },
@@ -1053,8 +1053,8 @@
         "L7-t2",
         "L7-t3"
       ],
-      "pick": "L7-t1",
-      "reason": "It is a clean, full read that ties t2, while t3 ends with 'Sorry, one more'.",
+      "pick": "L7-t2",
+      "reason": "t1 and t2 are both clean and score the same. I chose the later take, and t3 has 'Sorry, one more' after the line.",
       "score_pick": "L7-t1",
       "source": "model"
     },
@@ -1072,36 +1072,43 @@
     "hook": "Nothing works *yet*. We start anyway.",
     "lines": [
       {
+        "evidence_ref": "evt_73cc1d1c898db01a450e",
         "id": "L1",
         "role": "hook",
         "text": "Nothing works yet. We start anyway."
       },
       {
+        "evidence_ref": "evt_f9202890f66a5c86dbbb",
         "id": "L2",
         "role": "beat",
         "text": "Three friends. One company. We do not have a name yet."
       },
       {
+        "evidence_ref": "evt_73cc1d1c898db01a450e",
         "id": "L3",
         "role": "beat",
         "text": "We are building it in public, one short video every day."
       },
       {
+        "evidence_ref": "evt_fbea6e15fdbc23b8c3fe",
         "id": "L4",
         "role": "beat",
         "text": "This screen is our engine checking itself."
       },
       {
+        "evidence_ref": "evt_b0432cbecd3f9458b31d",
         "id": "L5",
         "role": "beat",
         "text": "Every line you see is real output from this machine."
       },
       {
+        "evidence_ref": "evt_fbea6e15fdbc23b8c3fe",
         "id": "L6",
         "role": "beat",
         "text": "Today the plan is simple. Run every check, then fix whatever breaks."
       },
       {
+        "evidence_ref": "evt_e3b043da9705eb736317",
         "id": "L7",
         "role": "ending",
         "text": "What should we build next?"

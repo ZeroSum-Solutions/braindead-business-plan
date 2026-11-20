@@ -2,7 +2,7 @@
 
 > Internal rehearsal. These readings are synthetic replays of 24 rehearsal posts, planted to exercise the machine. They say nothing about how real posts perform. Do not act on them outside the machine.
 
-Computed by `analyst-v1.0.0` from the rehearsal tables at 2026-11-19T16:00:30Z, window 7d. Every figure below was computed by code from stored rows; no model wrote a number. Lift = a post's value divided by the median of the trailing 10 earlier comparable posts (same platform, format and length band, same window), and needs at least 3 of them. Winner: lift 1.5 or more on 3-second hold or average watch. Loser: 0.6 or less.
+Computed by `analyst-v1.0.0` from the rehearsal tables at 2026-11-20T03:31:13Z, window 7d. Reporting cohort: rehearsal replay set: every rehearsal post, replayed together (the synthetic posts all predate the review week) (24 of 24 posts). Every figure below was computed by code from stored rows; no model wrote a number. Lift = a post's value divided by the median of the trailing 10 earlier comparable posts (same platform, format and length band, same window), and needs at least 3 of them. Winner: lift 1.5 or more on 3-second hold or average watch. Loser: 0.6 or less.
 
 ## Decide this Monday
 
@@ -38,7 +38,7 @@ Fields that separate them: ending_type: winners stakes, losers question; caption
 
 - **Variable:** ending_type: stakes against question.
 - **Hypothesis:** Posts with ending_type=stakes get a higher average-watch lift than posts with ending_type=question, all else equal. Basis: every winner this week shows ending_type=stakes (2 posts) and every loser shows ending_type=question (2 posts). Organic posts, small numbers: a pointer, not proof of cause.
-- **Stop rule:** Post 6 per arm (12 posts), one arm per slot, alternating, every other spec field held the same. Stop at the first of: 12 posts read at 7d; 2026-12-31; an arm whose first 3 posts all have lift at or below 0.6 (drop that arm). Judge on average-watch lift only (posts on a platform that gives no avg watch s read are left out of the count and not replaced by another metric). Call a winner only if its median 7d average-watch lift is at least 0.3 higher AND it beats its paired post in at least 5 of 6 pairs; otherwise record 'no difference' and end it.
+- **Stop rule:** Post 6 per arm (12 posts), one arm per slot, alternating, every other spec field held the same. Stop at the first of: 12 posts read at 7d; 2027-01-01; an arm whose first 3 posts all have lift at or below 0.6 (drop that arm). Judge on average-watch lift only (posts on a platform that gives no avg watch s read are left out of the count and not replaced by another metric). Call a winner only if its median 7d average-watch lift is at least 0.3 higher AND it beats its paired post in at least 5 of 6 pairs; otherwise record 'no difference' and end it.
 - **Status:** proposed. A person starts it or drops it.
 
 ## Three proposed changes

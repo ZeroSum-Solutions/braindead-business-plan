@@ -85,6 +85,32 @@ class OfflineRun(unittest.TestCase):
             self.assertEqual(res2["written"].get("outliers", 0), 0)
             self.assertEqual(len(store.read("outliers", rehearsal=True)), 1)
 
+    def test_a_changed_measurement_supersedes_the_outlier_row_of_the_same_day(self):
+        """P13-C1: a rerun on the same day with a new median once returned the stale first row (tier exceptional while
+        scan.jsonl said notable). The new measurement is written as a superseding row and the old one leaves `current`."""
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            feeds = d / "feeds"
+            feeds.mkdir()
+            c0 = runner.load_json("watchlist.json")["creators"][0]
+
+            def feed(views):
+                entries = [{"id": f"PEER{i:07d}", "title": f"peer upload {i}", "age": 6 + 4 * i, "views": 10_000} for i in range(10)]
+                entries.append({"id": "PLANTOUT001", "title": "We tested twelve booking tools and only one survived", "age": 9, "views": views})
+                (feeds / f"{c0['channel_id']}.xml").write_text(planted.feed(c0["channel_id"], c0["name"], entries))
+            store = Store(d / "root")
+            cfg = runner.RunConfig(out_dir=d / "out", now=NOW, include_proposed=True, rehearsal=True, skip_transcripts=True,
+                                   skip_models=True, skip_web=True, limit_creators=1, feeds_dir=feeds)
+            feed(120_000)                                                     # 12x: exceptional
+            runner.run(cfg, store=store, log=lambda m: None)
+            feed(30_000)                                                      # the views were re-read lower: 3x, notable
+            res = runner.run(cfg, store=store, log=lambda m: None)
+            self.assertEqual(res["written"].get("outliers"), 1)
+            cur = store.current("outliers", rehearsal=True)
+            self.assertEqual([r["tier"] for r in cur], ["notable"])
+            obs = [json.loads(l) for l in (d / "out" / "observations.jsonl").read_text().splitlines() if l.strip()]
+            self.assertEqual([o["tier"] for o in obs if o["kind"] == "outlier"], ["notable"])
+
     def test_proposed_creators_are_skipped_without_the_flag(self):
         with tempfile.TemporaryDirectory() as d:
             d = Path(d)

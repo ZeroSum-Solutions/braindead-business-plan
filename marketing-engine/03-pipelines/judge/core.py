@@ -106,7 +106,7 @@ def rel(path: str | Path) -> str:
 _VENDOR_TERMS = (
     r"claude", r"anthropic", r"opus(?:[-\s]?\d(?:\.\d+)?)?", r"sonnet(?:[-\s]?\d(?:\.\d+)?)?", r"haiku(?:[-\s]?\d(?:\.\d+)?)?",
     r"fable(?:[-\s]?\d(?:\.\d+)?)?",
-    r"openai", r"chat\s?gpt", r"gpt[-\s]image(?:[-\s]\d+)*", r"gpt[-\s]?\d(?:\.\d+)?(?:[-\s]?(?:sol|luna|terra|astra))?", r"codex",
+    r"openai", r"chat\s?gpt", r"gpt[-\s]image(?:[-\s]\d+)*", r"gpt[-\s]?\d(?:\.\d+)?(?:[-\s]?(?:sol|luna|terra|astra))?", r"gpt", r"codex",
     r"gemini[-\s]?\d*(?:\.\d+)?", r"antigravity", r"grok(?:[-\s]?\d(?:\.\d+)?)?", r"xai", r"deepseek", r"kimi",
     r"moonshot", r"mistral", r"llama", r"midjourney", r"dall[-\s]?e", r"stable\s+diffusion",
     r"higgsfield", r"seedance", r"kling", r"nano[-\s]?banana", r"seed[-\s]?audio",
@@ -161,8 +161,36 @@ def lint_text(text: str) -> list[str]:
     return hits
 
 
+# Subject names (P03-W7): a digest or page that is about a product ("Claude Code", "Gemini 4") must stay readable, so a vendor or model
+# name that is not maker attribution becomes one stable neutral alias, the same alias for the same name everywhere in the text (also
+# inside a URL slug), not a bare `[tool]` that breaks the sentence. Maker attribution (`model: x`, `made with Sol`) and our own file
+# and prompt names (the meta terms) stay `[tool]`. The aliases are plain words that no lint term matches.
+_VENDOR_RE = re.compile(r"\b(?:" + "|".join(_VENDOR_TERMS) + r")\b", re.I)
+_VENDOR_FAMILIES = tuple(re.compile(r"(?:" + t + r")\Z", re.I) for t in _VENDOR_TERMS)
+_ALIASES = ("Ash", "Birch", "Cedar", "Dune", "Elm", "Fern", "Glen", "Heron", "Iris", "Juniper", "Kestrel", "Larch", "Maple",
+            "Nettle", "Osprey", "Pine", "Quince", "Rowan", "Sage", "Thistle", "Umber", "Vale", "Willow", "Yarrow", "Alder",
+            "Basil", "Clover", "Dahlia", "Egret", "Finch", "Garnet", "Hazel", "Indigo", "Jasper", "Kite", "Lilac", "Marsh",
+            "Newt", "Olive", "Plover", "Quail", "Reed", "Sorrel", "Tansy", "Ursa", "Violet", "Wren", "Zinnia")
+_TRAIL_VERSION = re.compile(r"[\s_-](\d+(?:[._]\d+)*)\s*$")
+
+
+def _alias_for(matched: str) -> str:
+    """The stable alias of one vendor or model name: chosen by which vendor term it is, so the same name gets the same alias
+    in every item of a pack, and different names get different aliases (the term list is shorter than the alias list)."""
+    stem = re.split(r"[\s_-]+", matched.strip(), maxsplit=1)[0]
+    for i, fam in enumerate(_VENDOR_FAMILIES):
+        if fam.match(stem) or fam.match(matched.strip()):
+            alias = _ALIASES[i % len(_ALIASES)]
+            break
+    else:
+        alias = _ALIASES[sum(ord(c) for c in stem.lower()) % len(_ALIASES)]
+    v = _TRAIL_VERSION.search(matched)
+    return alias + (matched[v.start():] if v else "")      # the version keeps its own separator and digits, so a URL slug stays one token
+
+
 def redact_text(text: str) -> tuple[str, int]:
-    """Replace vendor, model and meta names by a neutral token. Returns (text, count)."""
+    """Neutralise names a blind pack must not show. Returns (text, count). Maker attribution and our own meta names become
+    `[tool]`; a vendor or model name that is only a subject of the text becomes a stable neutral alias (P03-W7)."""
     n = 0
 
     def sub(m: re.Match) -> str:
@@ -170,18 +198,31 @@ def redact_text(text: str) -> tuple[str, int]:
         n += 1
         return REDACTION
 
+    def sub_alias(m: re.Match) -> str:
+        nonlocal n
+        n += 1
+        whole = m.group(0)
+        name = whole.rstrip(" \t_-")                  # the term pattern may swallow a trailing separator: keep it as it was
+        return _alias_for(name) + whole[len(name):]
+
     def sub_us(m: re.Match) -> str:
         nonlocal n
         h = m.group(0).replace("_", "-")
-        if _LINT_RE.search(h) or _MODEL_SHAPE.search(h):
+        if _VENDOR_RE.search(h) or _MODEL_SHAPE.search(h):
+            n += 1
+            return _alias_for(h)
+        if _LINT_RE.search(h):
             n += 1
             return REDACTION
         return m.group(0)
 
     out = _ATTRIBUTION.sub(lambda m: (m.group(0)[:1] if m.group(0)[:1] in "{,;" else "") + sub(m), text)
     out = _UNDERSCORE_ID.sub(sub_us, out)
+    # a run of adjacent names (`Claude Opus 5.5`) is one name, so it gets one alias
+    run = re.compile(r"(?:" + _VENDOR_RE.pattern + r")(?:[\s_-]+(?:" + _VENDOR_RE.pattern + r"))*", re.I)
+    out = run.sub(sub_alias, out)
     out = _LINT_RE.sub(sub, out)
-    out = _MODEL_SHAPE.sub(sub, out)
+    out = _MODEL_SHAPE.sub(sub_alias, out)
     return out, n
 
 
@@ -249,6 +290,68 @@ def _frame_files(folder: Path) -> list[Path]:
     return sorted(p for p in folder.iterdir() if p.suffix.lower() in (".png", ".jpg", ".jpeg"))
 
 
+VIDEO_FRAME_STEP_S = 2.5
+VIDEO_FRAME_WIDTH = 720
+
+
+def _video_duration(src: Path) -> float:
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(src)],
+                       capture_output=True, text=True, timeout=60, check=False)
+    try:
+        return float((r.stdout or "").strip())
+    except ValueError as exc:
+        raise JudgeError(f"cannot read the length of {src.name}") from exc
+
+
+def _video_sidecar(src: Path) -> Path | None:
+    """The timed captions that belong to a shipped video: `<name>.vtt` or `captions.vtt` beside it."""
+    for cand in (src.with_suffix(".vtt"), src.parent / "captions.vtt"):
+        if cand.is_file():
+            return cand
+    return None
+
+
+def _expand_video_frames(spec: ItemSpec, dest: Path) -> tuple[list[dict], int, str | None]:
+    """A video judged in the `frames` modality (the video rubric's own): sample the shipped file itself (the first frame at
+    0.5 s, then every 2.5 s, then one near the end) so the candidate stays the shipped bytes. Frames, `timeline.json` and
+    the timed captions beside the file go to the judge. The source digest stays the file's, so a changed video voids the
+    pack; the captions file's own hash is recorded as `sidecar_sha256`."""
+    import tempfile
+    src = spec.source
+    dur = _video_duration(src)
+    if not 3.0 <= dur <= 180.0:
+        raise JudgeError(f"{spec.role}: the video lasts {dur:.1f} s; a judged video lasts 3 to 180 s")
+    times = [0.5]
+    while times[-1] + VIDEO_FRAME_STEP_S < dur - 0.6:
+        times.append(round(times[-1] + VIDEO_FRAME_STEP_S, 3))
+    times.append(round(max(dur - 0.3, times[-1] + 0.1), 3))
+    files: list[dict] = []
+    tl_out: list[dict] = []
+    with tempfile.TemporaryDirectory(prefix="judge-frames-") as td:
+        for i, t in enumerate(times, 1):
+            raw = Path(td) / f"{i:03d}.png"
+            r = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", f"{t:.3f}", "-i", str(src), "-frames:v", "1",
+                                "-vf", f"scale={VIDEO_FRAME_WIDTH}:-2:flags=lanczos", str(raw)],
+                               capture_output=True, text=True, timeout=120, check=False)
+            if r.returncode != 0 or not raw.is_file():
+                raise JudgeError(f"{spec.role}: cannot sample a frame at {t} s: {r.stderr.strip()[:160]}")
+            name = f"frames/{i:03d}.png"
+            _strip_image(raw, dest / name)
+            files.append({"name": name, "sha256": sha256_file(dest / name)})
+            tl_out.append({"file": name, "t": t})
+    atomic_write_json(dest / "timeline.json", tl_out)
+    files.append({"name": "timeline.json", "sha256": sha256_file(dest / "timeline.json")})
+    redactions = 0
+    side = _video_sidecar(src)
+    side_sha = None
+    if side is not None:
+        text, redactions = redact_text(_read_text(side))
+        atomic_write_text(dest / "captions.vtt", text)
+        files.append({"name": "captions.vtt", "sha256": sha256_file(dest / "captions.vtt")})
+        side_sha = sha256_file(side)
+    return files, redactions, side_sha
+
+
 def materialise_item(spec: ItemSpec, dest: Path, modality: str) -> dict:
     """Write what a judge sees for one item into `dest` (a new folder). Returns the item record
     {kind, files[{name, sha256}], redactions, source_sha256}. Metadata stripped, names neutralised."""
@@ -292,6 +395,12 @@ def materialise_item(spec: ItemSpec, dest: Path, modality: str) -> dict:
         elif src.suffix.lower() in (".mp4", ".mov", ".webm") and modality == "video":
             _strip_video(src, dest / "video.mp4")
             files.append({"name": "video.mp4", "sha256": sha256_file(dest / "video.mp4")})
+        elif src.suffix.lower() in (".mp4", ".mov", ".webm") and modality == "frames":
+            files, redactions, side_sha = _expand_video_frames(spec, dest)
+            rec = {"kind": modality, "files": files, "redactions": redactions, "source_sha256": source_digest(src)}
+            if side_sha:
+                rec["sidecar_sha256"] = side_sha
+            return rec
         else:
             raise JudgeError(f"{spec.role}: {src} is not a frames folder, an image or a video for modality {modality}")
     else:
@@ -762,6 +871,10 @@ def _build_pack_inner(*, pack_dir, pack_id, seed, rng, type_, modality, brief, i
             shutil.copytree(it.source, copy)
         else:
             shutil.copy2(it.source, copy)
+            if it.source.suffix.lower() in (".mp4", ".mov", ".webm") and modality == "frames":
+                side = _video_sidecar(it.source)              # timed captions beside a shipped video travel with it
+                if side is not None:
+                    shutil.copy2(side, copy.with_suffix(".vtt") if side.stem == it.source.stem else copy.parent / "captions.vtt")
         rec = materialise_item(ItemSpec(it.role, copy, note=it.note), stage / it.role, modality)
         if source_digest(it.source) != rec["source_sha256"]:
             raise JudgeError(f"{it.role}: the source changed while the pack was being built")
@@ -1004,6 +1117,24 @@ def narrowed_judges(pack: Path) -> set[str]:
     return out
 
 
+def sealed_pack_hashes(pack: Path, key: dict, rows: list[dict] | None = None) -> dict[str, str]:
+    """The judge-folder hashes sealed at pack time. A key sealed by the current packer carries them (`judge_pack_sha256`). A
+    legacy key (packs made before the packer sealed them) has no such field: its hashes are the ones in the pack row of the
+    hash-chained ledger, accepted only when that row commits to exactly this key (its `key_commitment` is the SHA-256 of the
+    key's own canonical bytes), so a legacy pack opens instead of failing with KeyError and a edited pack.json still cannot
+    change them. Returns {} when neither source holds them."""
+    h = key.get("judge_pack_sha256")
+    if isinstance(h, dict) and h:
+        return h
+    rows = rows if rows is not None else ledger_read(Path(pack))
+    head = next((e for e in rows if e.get("event") == "pack"), None)
+    data = (head or {}).get("data") or {}
+    legacy = data.get("judge_pack_sha256")
+    if isinstance(legacy, dict) and legacy and data.get("key_commitment") == sha256_bytes(canonical_json(key)):
+        return legacy
+    return {}
+
+
 def open_key(pack: Path, *, allow_narrowed: bool = False) -> dict:
     """Return the key. The key is read from its sealed copy (never from pack.json or a plaintext file) and is
     released only after every judge of the *sealed* roster has a locked ballot with a valid lock MAC, a ballot
@@ -1020,6 +1151,7 @@ def open_key(pack: Path, *, allow_narrowed: bool = False) -> dict:
     if sealed.get("pack_id") != pub["pack_id"] or blob["plain_sha256"] != pub["key_commitment"]:
         raise JudgeError("sealed key does not match the commitment made at pack time")
     roster = sealed["roster"]
+    sealed_hashes = sealed_pack_hashes(pack, sealed, rows)
     locks = locked_judges(pack)
     skip = narrowed_judges(pack) if allow_narrowed else set()
     for jid in locks:
@@ -1041,7 +1173,7 @@ def open_key(pack: Path, *, allow_narrowed: bool = False) -> dict:
         if not bp.is_file() or sha256_json(json.loads(bp.read_text("utf-8"))) != h:
             raise JudgeError(f"ballot file of {jid} does not match its lock entry")
         jdir = pack / "judges" / jid
-        if pack_sha256(jdir) != sealed["judge_pack_sha256"][jid]:
+        if pack_sha256(jdir) != sealed_hashes.get(jid):
             raise JudgeError(f"the folder judge {jid} saw differs from the folder sealed at pack time")
         errs = validate_ballot(json.loads(bp.read_text("utf-8")), labels=list(sealed["labels"][jid]),
                                extents=extents_for_judge(jdir))
@@ -1093,7 +1225,7 @@ def check_pack(pack: Path, *, candidate_path: Path | None = None, active: dict[s
     roster = key.get("roster")
     if roster != {e["judge"]: e["family"] for e in pub["expected_judges"]}:
         failures.append("roster: the judges and families in pack.json differ from the roster sealed at pack time")
-    if pub.get("judge_pack_sha256") != key.get("judge_pack_sha256"):
+    if pub.get("judge_pack_sha256") != sealed_pack_hashes(pack, key, rows):
         failures.append("pack.json: the judge folder hashes differ from the hashes sealed at pack time")
     if registry is not None:
         for jid, fam in (roster or {}).items():
@@ -1141,7 +1273,7 @@ def check_pack(pack: Path, *, candidate_path: Path | None = None, active: dict[s
             jf.append("ballot bytes changed after the lock")
             continue
         jdir = pack / "judges" / jid
-        sealed_hash = key["judge_pack_sha256"][jid]
+        sealed_hash = sealed_pack_hashes(pack, key, rows).get(jid)
         if pack_sha256(jdir) != sealed_hash or ballot["pack_sha256"] != sealed_hash:
             jf.append("the pack this judge saw has a different hash than the one sealed at pack time")
         labels = key["labels"][jid]                     # label -> role

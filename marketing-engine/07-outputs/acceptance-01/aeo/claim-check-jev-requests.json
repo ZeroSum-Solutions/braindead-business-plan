@@ -1,29 +1,147 @@
 {
   "crm-booking-inside-tools-you-already-use": {
     "fingerprints": {
-      "C20": "0b44a41ada538411"
+      "C21": "4e7317b486a9454b",
+      "C24": "b8f56847be9d385d",
+      "C7": "caae86dcfa15caea"
     },
     "questions": {
-      "C20": {
+      "C21": {
         "criteria": {
           "false": "The claim adds or changes a fact the quotes do not contain.",
           "true": "Every fact in the claim is in the evidence quotes."
         },
-        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C20.",
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C21.",
+        "type": "noul"
+      },
+      "C24": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C24.",
+        "type": "noul"
+      },
+      "C7": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C7.",
         "type": "noul"
       }
     },
     "state": {
       "claims": [
         {
-          "claim": "Step 1 of the work is a paid read-only check: five hours on your own systems, a live sample, a written go or no-go and a fixed quote.",
+          "claim": "A free 30-minute call with Devin comes first.",
           "evidence_quotes": [
-            "Step 1 : Read-only check $1,000, counts toward the build Five hours of read-only work on your own systems, with a live sample. You get a written go or no-go and a fixed quote."
+            "A free 30-minute call with Devin. No purchase required."
           ],
-          "id": "C20"
+          "id": "C7"
+        },
+        {
+          "claim": "It is for owner-led agencies and studios.",
+          "evidence_quotes": [
+            "For Owner-led agencies Studios and consultancies"
+          ],
+          "id": "C21"
+        },
+        {
+          "claim": "Their new work reaches them by contact form, referral email and LinkedIn message, and each sits in a different inbox.",
+          "evidence_quotes": [
+            "New work reaches a small agency by contact form, referral email and LinkedIn message. Each sits in a different inbox."
+          ],
+          "id": "C24"
         }
       ],
       "page": "crm-booking-inside-tools-you-already-use"
+    }
+  },
+  "fix-costliest-workflow-with-software-you-pay-for": {
+    "fingerprints": {
+      "C10": "188bb1b2b8a319e5",
+      "C2": "d22a436f1291390c",
+      "C3": "b1b8192cc1b5d424"
+    },
+    "questions": {
+      "C10": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C10.",
+        "type": "noul"
+      },
+      "C2": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C2.",
+        "type": "noul"
+      },
+      "C3": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C3.",
+        "type": "noul"
+      }
+    },
+    "state": {
+      "claims": [
+        {
+          "claim": "Zero Sum Solutions is a business systems studio in Los Angeles.",
+          "evidence_quotes": [
+            "Zero Sum is a business systems studio in Los Angeles. It fixes the costliest workflow in an established business first, inside the software the business already pays for"
+          ],
+          "id": "C2"
+        },
+        {
+          "claim": "It fixes the costliest workflow in an established business first, inside the software the business already pays for.",
+          "evidence_quotes": [
+            "Zero Sum is a business systems studio in Los Angeles. It fixes the costliest workflow in an established business first, inside the software the business already pays for"
+          ],
+          "id": "C3"
+        },
+        {
+          "claim": "First comes a free 30-minute call with Devin.",
+          "evidence_quotes": [
+            "A free 30-minute call with Devin. No purchase required."
+          ],
+          "id": "C10"
+        }
+      ],
+      "page": "fix-costliest-workflow-with-software-you-pay-for"
+    }
+  },
+  "jeweler-bridal-custom-enquiry-follow-up": {
+    "fingerprints": {
+      "C15": "caae86dcfa15caea"
+    },
+    "questions": {
+      "C15": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C15.",
+        "type": "noul"
+      }
+    },
+    "state": {
+      "claims": [
+        {
+          "claim": "A free 30-minute call with Devin comes first.",
+          "evidence_quotes": [
+            "A free 30-minute call with Devin. No purchase required."
+          ],
+          "id": "C15"
+        }
+      ],
+      "page": "jeweler-bridal-custom-enquiry-follow-up"
     }
   }
 }

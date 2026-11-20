@@ -1,7 +1,6 @@
 """HG2: one changed byte voids an approval; a bot-authored approval is refused. The mutation and identity suites,
 the check's own direct negative probe against a temp gate root, and the tripwire sinks at zero (read from their logs)."""
 import json
-import re
 
 from verify import checklib
 
@@ -92,11 +91,9 @@ B2_NEEDED = ("test_each_changed_value_is_refused_and_writes_nothing", "test_chan
              "test_changed_recipient_voids_a_send_approval")
 B3_NEEDED = ("test_message_with_bot_id_is_refused_even_from_a_listed_user", "test_bot_message_subtype_is_refused",
              "test_bot_reply_is_audited_as_a_refusal")
+B4_NEEDED = ("test_second_use_of_one_approval_is_refused", "test_concurrent_sends_give_exactly_one_receipt",
+             "test_wrong_destination_through_the_action_writes_nothing")
 TRIPWIRES = ("post", "client_write", "vendor_call")
-
-
-def _passed_names(out: str) -> set[str]:
-    return {m.split("::")[-1].split("[")[0] for m in re.findall(r"^PASSED (\S+)", out, re.M)}
 
 
 def run(ctx):
@@ -104,13 +101,9 @@ def run(ctx):
     for name, rel, n, needed in (
             ("pytest gate-tests/b2 (media, caption, account, recipient, window mutations void the approval)", "08-audit/gate-tests/b2", 15, B2_NEEDED),
             ("pytest gate-tests/b3 (a bot-authored approval is refused)", "08-audit/gate-tests/b3", 10, B3_NEEDED),
-            ("pytest gate-tests/b4 (consumed and concurrent use)", "08-audit/gate-tests/b4", 10, ())):
-        part = checklib.pytest_part(ctx, name, rel, min_tests=n, extra=("-rA",))
-        got = _passed_names(ctx.sh(["uv", "run", "--no-project", "--python", "3.12", "--with", "pytest", "python", "-m", "pytest", "-q",
-                                    "-p", "no:cacheprovider", "-rA", rel], timeout=900).out)
-        miss = [t for t in needed if t not in got]
-        parts.append((part[0] + (f" (named tests passed: {len(needed)})" if needed else ""), part[1] and not miss,
-                      part[2] + (f"; not passed: {miss}" if miss else "")))
+            ("pytest gate-tests/b4 (consumed and concurrent use)", "08-audit/gate-tests/b4", 10, B4_NEEDED)):
+        # pytest_part runs with -rA, requires every named test to have PASSED and no test to be skipped, deselected or errored
+        parts.append(checklib.pytest_part(ctx, name, rel, min_tests=n, require=needed))
     # the check's own negative probe: one byte or value changed per field, and bot-authored replies
     tmp = checklib.tempdir("hg2-")
     try:

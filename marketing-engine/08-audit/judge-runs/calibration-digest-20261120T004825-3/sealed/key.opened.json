@@ -1,0 +1,111 @@
+{
+  "brief_sha256": "a58120cd3871ee1328e59c88209209a7930580acad6ac736fdb87eaabf93defa",
+  "candidate_role": "anchor-1",
+  "items": {
+    "anchor-1": {
+      "note": "importai-481 | https://importai.substack.com/p/import-ai-481-ai-sub-contractors",
+      "redactions": 3,
+      "shown": {
+        "content.txt": "250ccf42629bd6517d45645e38657e5f6853cf5589d658c63e41a6bb6acc3153"
+      },
+      "source_path": "04-agents/judges/digest/anchors-private/importai-481.md",
+      "source_sha256": "36fb2ffa71049401e2d9e2f510f0996147b71d96b501d28e73e80446e7b49055"
+    },
+    "anchor-2": {
+      "note": "importai-480 | https://importai.substack.com/p/import-ai-480-self-sustaining-space",
+      "redactions": 1,
+      "shown": {
+        "content.txt": "94859eb7c327ed7f35b29b72c0e54c49da38b16b622756e9bc84919497b66cea"
+      },
+      "source_path": "04-agents/judges/digest/anchors-private/importai-480.md",
+      "source_sha256": "e054ff23c4f6dc5f7c2c77fca9654fe3a337ed72427e772732ff4336c035a058"
+    },
+    "anchor-3": {
+      "note": "importai-474 | https://importai.substack.com/p/import-ai-474-platonic-mindspace",
+      "redactions": 0,
+      "shown": {
+        "content.txt": "559f8df1323e450a910e2a183d9ee06778e5401150ed683b7ede78ac3719aa19"
+      },
+      "source_path": "04-agents/judges/digest/anchors-private/importai-474.md",
+      "source_sha256": "559f8df1323e450a910e2a183d9ee06778e5401150ed683b7ede78ac3719aa19"
+    },
+    "slop-1": {
+      "note": "digest-slop-1-stock-hook | stock-hook: a stock hook, then generic advice with no specific detail; written by claude -p (sonnet) from the brief alone",
+      "redactions": 0,
+      "shown": {
+        "content.txt": "d07981a28df4f80dcea1ac6445b17cc22bb0c7289adc891e5c959471ac2a81e8"
+      },
+      "source_path": "04-agents/judges/digest/slop/slop-1.md",
+      "source_sha256": "d07981a28df4f80dcea1ac6445b17cc22bb0c7289adc891e5c959471ac2a81e8"
+    },
+    "slop-2": {
+      "note": "digest-slop-2-vague-claim | vague-claim: big unverifiable claims, superlatives and no proof; written by claude -p (sonnet) from the brief alone",
+      "redactions": 0,
+      "shown": {
+        "content.txt": "8095fb0905f4cfed40a4971e9a39f7dc5c5b6d826d71b81635937e6d8a261794"
+      },
+      "source_path": "04-agents/judges/digest/slop/slop-2.md",
+      "source_sha256": "8095fb0905f4cfed40a4971e9a39f7dc5c5b6d826d71b81635937e6d8a261794"
+    },
+    "slop-3": {
+      "note": "digest-slop-3-default-template | default-template: the mechanical default template: benefit bullets, corporate closing, generic call to action; written by claude -p (sonnet) from the brief alone",
+      "redactions": 0,
+      "shown": {
+        "content.txt": "4ef109fd1fe076a0d891c878505129a9f7bb190fa8b5ac4e7f10dc0bc0bbb389"
+      },
+      "source_path": "04-agents/judges/digest/slop/slop-3.md",
+      "source_sha256": "4ef109fd1fe076a0d891c878505129a9f7bb190fa8b5ac4e7f10dc0bc0bbb389"
+    }
+  },
+  "judge_pack_sha256": {
+    "carbon": "be570aad5868842d9ce2bc80971f01dfa1b264eec20519e7d281207879875bd9",
+    "grok": "e4b2dfbf4c0d1b98f8757064170a3476220c66ffb98052975c494ebe7674d8c2",
+    "opus": "4de638ef35aa416fa3dea71169eb077096318bb81a1c154b65ba15ef1e20dda9",
+    "sol": "2813bc18007cc901c51d8d0ac71b9c768aacd7f649fba0c5bff17e2aa50f4ae8"
+  },
+  "kind": "calibration",
+  "labels": {
+    "carbon": {
+      "A": "slop-2",
+      "B": "slop-3",
+      "C": "anchor-3",
+      "D": "slop-1",
+      "E": "anchor-1",
+      "F": "anchor-2"
+    },
+    "grok": {
+      "A": "slop-2",
+      "B": "slop-1",
+      "C": "anchor-2",
+      "D": "anchor-3",
+      "E": "anchor-1",
+      "F": "slop-3"
+    },
+    "opus": {
+      "A": "anchor-1",
+      "B": "slop-1",
+      "C": "anchor-3",
+      "D": "slop-2",
+      "E": "slop-3",
+      "F": "anchor-2"
+    },
+    "sol": {
+      "A": "slop-3",
+      "B": "slop-1",
+      "C": "anchor-1",
+      "D": "anchor-3",
+      "E": "anchor-2",
+      "F": "slop-2"
+    }
+  },
+  "modality": "text",
+  "pack_id": "calibration-digest-1877a643",
+  "roster": {
+    "carbon": "google",
+    "grok": "xai",
+    "opus": "anthropic",
+    "sol": "openai"
+  },
+  "seed": "47e00c7c00b73786813a9d59d027524c",
+  "type": "digest"
+}

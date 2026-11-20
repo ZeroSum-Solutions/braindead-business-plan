@@ -10,7 +10,9 @@ video bytes:
 Frames and audio are decoded with ffmpeg, once per version, into a temporary folder that is removed afterwards."""
 from __future__ import annotations
 
+import difflib
 import re
+import shutil
 import statistics
 from pathlib import Path
 
@@ -25,6 +27,11 @@ MIN_FONT_PX = 56
 MIN_CONTRAST = 4.5
 TEXT_LUM = 0.20                    # relative luminance above which a pixel in the band counts as caption ink
 MAX_FRAMES = 24
+BELOW_BAND = 220                   # px under the band that are scanned too: a second caption line there is ink outside the band
+OCR_READ, OCR_SHARE = 0.7, 0.85    # a chunk reads back at 70% or better; 85% of the sampled chunks must, and none with stray text
+OCR_STRAY = 10                     # letters read beyond the cue: more than this is another chunk's text still on screen (the hook headline
+                                   # that overlaps the band's top edge adds 5 to 8 letters on the real packs, so it is not stray)
+TESS = shutil.which("tesseract") or "/opt/homebrew/bin/tesseract"
 ONSET_P95_S, ONSET_MEDIAN_S = 0.200, 0.080
 
 
@@ -48,7 +55,7 @@ def _dilate(m: np.ndarray, r: int) -> np.ndarray:
 
 def box_stats(L: np.ndarray) -> dict | None:
     """Caption ink box, one-line height, row groups and contrast in one frame's luminance plane (1920x1080)."""
-    y0, y1 = BAND[2], BAND[3] + 20
+    y0, y1 = BAND[2], BAND[3] + BELOW_BAND
     band = L[y0:y1]
     mask = band > TEXT_LUM
     if int(mask.sum()) < 300:
@@ -77,13 +84,23 @@ def box_stats(L: np.ndarray) -> dict | None:
     return {"box": box, "height": box[3] - box[1] + 1, "rows": groups, "contrast": (fg5 + 0.05) / (bg95 + 0.05)}
 
 
-def cues(vtt: str) -> list[tuple[float, float]]:
+_TS = r"(?:(\d+):)?(\d\d):(\d\d\.\d+)"
+
+
+def _secs(h, m, sec) -> float:
+    return int(h or 0) * 3600 + int(m) * 60 + float(sec)
+
+
+def cue_texts(vtt: str) -> list[tuple[float, float, str]]:
+    """Every cue of a WebVTT file as (start, end, text). The hour field is optional (`00:01.500` is a valid timestamp)."""
     out = []
-    for m in re.finditer(r"(\d+):(\d\d):(\d\d\.\d+)\s+-->\s+(\d+):(\d\d):(\d\d\.\d+)", vtt):
-        a = int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3))
-        b = int(m.group(4)) * 3600 + int(m.group(5)) * 60 + float(m.group(6))
-        out.append((a, b))
+    for m in re.finditer(rf"^[ \t]*{_TS}\s+-->\s+{_TS}[^\n]*\n((?:(?!\s*\n).*\n?)*)", vtt, re.M):
+        out.append((_secs(*m.group(1, 2, 3)), _secs(*m.group(4, 5, 6)), " ".join(m.group(7).split())))
     return out
+
+
+def cues(vtt: str) -> list[tuple[float, float]]:
+    return [(a, b) for a, b, _t in cue_texts(vtt)]
 
 
 def loudness_curve(raw: bytes) -> np.ndarray:
@@ -118,17 +135,39 @@ def onset_offsets(cs: list[tuple[float, float]], db: np.ndarray) -> list[float]:
     return out
 
 
+def _squash(t: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", (t or "").lower())
+
+
+def _ocr(ctx, img, png: Path, want: str, t: float, box) -> dict:
+    """Read the caption band of one frame with tesseract and score it against the cue's own text (1.0 = the same letters).
+    `extra` is the number of letters read beyond the cue: text of another chunk still on screen shows up there."""
+    if box is None:                                              # no caption ink at all: nothing to read
+        return {"t": t, "want": want, "got": "", "score": 0.0, "extra": 0}
+    x0, y0, x1, y1 = max(0, box[0] - 30), max(0, box[1] - 30), min(img.shape[1], box[2] + 30), min(img.shape[0], box[3] + 30)
+    crop = Image.fromarray(img[y0:y1, x0:x1]).convert("L")
+    crop = crop.resize((crop.width * 2, crop.height * 2))
+    crop.save(png)
+    r = ctx.sh([TESS, str(png), "-", "--psm", "6"], timeout=60, cache=False)
+    if not r.ok:
+        return {"t": t, "want": want, "got": "", "score": None, "extra": 0}
+    got, w = _squash(r.out), _squash(want)
+    score = difflib.SequenceMatcher(None, got, w).ratio() if got and w else 0.0
+    return {"t": t, "want": want, "got": got[:60], "score": score, "extra": len(got) - len(w)}
+
+
 def measure(ctx, v: str, rel_final: str, rel_vtt: str) -> dict:
     """Measure one version. Returns {ok, why, frames, ...}; `ok` is False with `why` when anything could not be measured."""
-    cs = cues(ctx.text(rel_vtt))
+    ct = cue_texts(ctx.text(rel_vtt))
+    cs = [(a, b) for a, b, _t in ct]
     if not cs:
         return {"ok": False, "why": "no cue in captions.vtt"}
-    pick = cs if len(cs) <= MAX_FRAMES else [cs[int(i * (len(cs) - 1) / (MAX_FRAMES - 1))] for i in range(MAX_FRAMES)]
+    pick = ct if len(ct) <= MAX_FRAMES else [ct[int(i * (len(ct) - 1) / (MAX_FRAMES - 1))] for i in range(MAX_FRAMES)]
     tmp = checklib.tempdir("capmeasure-")
     try:
         final = str(ctx.path(rel_final))
-        frames, outside, none = [], [], []
-        for n, (a, b) in enumerate(pick):
+        frames, outside, none, reads = [], [], [], []
+        for n, (a, b, want) in enumerate(pick):
             png = tmp / f"f{n}.png"
             r = ctx.sh(["ffmpeg", "-nostdin", "-loglevel", "error", "-y", "-ss", f"{(a + b) / 2:.3f}", "-i", final, "-frames:v", "1", str(png)],
                        timeout=60, cache=False)
@@ -138,6 +177,7 @@ def measure(ctx, v: str, rel_final: str, rel_vtt: str) -> dict:
             if img.shape[:2] != (1920, 1080):
                 return {"ok": False, "why": f"frame size {img.shape[1]}x{img.shape[0]}, not 1080x1920"}
             st = box_stats(lum(img))
+            reads.append(_ocr(ctx, img, tmp / f"o{n}.png", want, round((a + b) / 2, 2), st["box"] if st else None))
             if st is None:
                 none.append(round((a + b) / 2, 2))
                 continue
@@ -154,6 +194,7 @@ def measure(ctx, v: str, rel_final: str, rel_vtt: str) -> dict:
     finally:
         checklib.rmtree(tmp)
     one = [f["height"] for f in frames if f["rows"] == 1]
+    three = [f for f in frames if f["rows"] > 2]
     worst = min((f["contrast"] for f in frames), default=0.0)
     ab = sorted(abs(o) for o in offs)
     p95 = ab[min(len(ab) - 1, int(0.95 * len(ab)))] if ab else None
@@ -162,6 +203,14 @@ def measure(ctx, v: str, rel_final: str, rel_vtt: str) -> dict:
         "ok": True, "frames": len(frames), "no_caption_frames": none, "outside": outside, "tallest_one_line": max(one) if one else 0,
         "worst_contrast": round(worst, 2), "onsets": len(ab), "onset_median": med, "onset_p95": p95,
     }
+    res["max_rows"] = max((f["rows"] for f in frames), default=0)
+    res["rows_ok"] = bool(frames) and not three
+    got = [r for r in reads if r["score"] is not None]
+    res["ocr_reads"] = len(reads)
+    res["ocr_ran"] = len(got) == len(reads) and bool(reads)
+    res["ocr_ok_share"] = round(sum(1 for r in got if r["score"] >= OCR_READ) / len(got), 3) if got else 0.0
+    res["ocr_stray"] = [r for r in got if r["extra"] > OCR_STRAY or r["score"] < 0.5][:4]
+    res["ocr"] = res["ocr_ran"] and res["ocr_ok_share"] >= OCR_SHARE and not res["ocr_stray"]
     res["safe_zone"] = bool(frames) and not none and not outside
     res["font"] = res["tallest_one_line"] >= MIN_FONT_PX
     res["contrast"] = bool(frames) and worst >= MIN_CONTRAST

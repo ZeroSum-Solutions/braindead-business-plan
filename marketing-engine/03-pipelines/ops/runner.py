@@ -15,6 +15,7 @@ from __future__ import annotations
 import hashlib
 import os
 import json
+import re
 import shlex
 import signal
 import subprocess
@@ -79,8 +80,21 @@ def inbox_hash(root: Path) -> str:
     return "empty" if not lines else hashlib.sha256("\n".join(lines).encode()).hexdigest()[:16]
 
 
-def quiet_check(root: Path, job: Job, state: dict) -> tuple[bool, dict]:
+def calendar_days(root: Path) -> set[str]:
+    try:
+        doc = json.loads((root / "07-outputs" / "acceptance-01" / "calendar.json").read_text("utf-8"))
+        return {str(r["date"]) for r in doc.get("rows", []) if isinstance(r, dict) and r.get("date")}
+    except (OSError, ValueError):
+        return set()
+
+
+def quiet_check(root: Path, job: Job, state: dict, slot: str | None = None) -> tuple[bool, dict]:
     """True when there is no work for the steps that need it. Reads files only: never a model."""
+    if job.quiet == "calendar_day":
+        # a day with no row in the content calendar has nothing to brief: before the first day this is a quiet
+        # run, not a failure (`plan brief` refuses a date outside the calendar)
+        days = calendar_days(root)
+        return str(slot) not in days, {"calendar_day": str(slot) in days, "calendar_rows": len(days)}
     if job.quiet == "inbox_unchanged":
         h = inbox_hash(root)
         quiet = h in ("absent", "empty") or h == state.get("inbox_hash")
@@ -128,8 +142,24 @@ def _row(store: Store, job: Job, run_id: str, event: str, status: str, slot: str
     return store.append("runs", row, rehearsal=rehearsal, idempotency_key=f"{run_id}:{job.name}:{event}{key_extra}").row
 
 
-def _expand(step: Step, slot: str) -> list[str]:
-    return [a.replace("{slot}", slot) for a in step.argv]
+def _expand(step: Step, slot: str, day: str | None = None) -> list[str]:
+    out = [a.replace("{slot}", slot) for a in step.argv]
+    return [a.replace("{day}", day) for a in out] if day is not None else out
+
+
+DAY_FOLDER = re.compile(r"^day-(\d+)/")
+
+
+def new_days(qinfo: dict) -> list[str]:
+    """Footage days (`01`, `02` ...) that hold new files, from the quiet check's `new_files` list."""
+    days = {f"{int(m.group(1)):02d}" for p in qinfo.get("new_files", []) if (m := DAY_FOLDER.match(str(p)))}
+    return sorted(days)
+
+
+def has_cut_version(root: Path, day: str) -> bool:
+    """True when the day already has a finished cut version (v1, v2 ...). Another cut is a change request."""
+    d = root / "07-outputs" / "acceptance-01" / f"day{day}"
+    return any((v / "manifest.json").is_file() for v in d.glob("v[0-9]*"))
 
 
 def _attempt_no(store: Store, job: Job, slot: str, *, dry: bool) -> int:
@@ -185,10 +215,10 @@ def _terminate_group(pgid: int, proc: subprocess.Popen | None = None, grace: flo
 
 
 def _run_child(root: Path, job: Job, step: Step, slot: str, log_path: Path, extra_env: dict,
-               timeout_s: float | None = None) -> tuple[int, str]:
+               timeout_s: float | None = None, day: str | None = None) -> tuple[int, str]:
     """Run one engine step in its own process group. On timeout, and after a normal exit, every process of
     the group is ended and reaped before this returns, so the job lock is never released over live work."""
-    argv = [*engine_cmd(root), *_expand(step, slot)]
+    argv = [*engine_cmd(root), *_expand(step, slot, day)]
     env = envsafe.tool_env()
     env.update({"ZS_ENGINE_ROOT": str(root), "ZS_OPS_JOB": job.name, "ZS_OPS_SLOT": slot, **extra_env})
     limit = timeout_s if timeout_s is not None else min(step.timeout_s, job.timeout_s)
@@ -216,7 +246,7 @@ def _run_child(root: Path, job: Job, step: Step, slot: str, log_path: Path, extr
             _terminate_group(proc.pid, proc, grace=1.0)       # descendants that outlived the leader
     text = redact(out)[-LOG_CAP:]
     with open(log_path, "a", encoding="utf-8") as fh:
-        fh.write(f"$ engine {' '.join(_expand(step, slot))}\n[exit {rc} in {time.monotonic() - t0:.1f}s]\n{text}\n")
+        fh.write(f"$ engine {' '.join(_expand(step, slot, day))}\n[exit {rc} in {time.monotonic() - t0:.1f}s]\n{text}\n")
     return rc, text
 
 
@@ -333,7 +363,7 @@ def _run_locked(job, root, now, state, store, dry_run, drill, slot, force, alert
     if dry_run and not force and _has_dry_run(store, job, slot_key):
         return Outcome(job.name, "already_dry", "ok", slot_key, detail={"reason": "dry run for this slot already recorded"})
 
-    quiet, qinfo = quiet_check(root, job, state)
+    quiet, qinfo = quiet_check(root, job, state, slot_key)
     real = not dry_run and not drill
     done = _done_steps(store, job, slot_key) if real else {}
     inputs = [_step_input(sp, slot_key, qinfo) for sp in job.steps]
@@ -375,6 +405,27 @@ def _run_locked(job, root, now, state, store, dry_run, drill, slot, force, alert
             entry["status"] = "failed"
             entry["error"] = "forced failure drill: no child command was run"
             failed = entry["error"]
+        elif step.per_day:
+            days = new_days(qinfo)
+            todo = [d for d in days if not has_cut_version(root, d)]
+            entry["days"] = {"new": days, "run": todo, "has_version": [d for d in days if d not in todo]}
+            rc, text = 0, ""
+            for d in todo:
+                rc, text = _run_child(root, job, step, slot_key, log_path, {}, day=d)
+                entry["exit_code"] = rc
+                if rc != 0:
+                    entry["day_failed"] = d
+                    break
+            if rc != 0:
+                entry["status"] = "failed"
+                entry["error"] = _tail_reason(text)
+                failed = f"step '{step.pipeline}' day {entry['day_failed']} exit {rc}: {entry['error']}"
+            elif todo:
+                entry["status"] = "ok"
+                _write_step_done(store, job, run_id, slot_key, started, idx, step, inputs[idx])
+            else:
+                entry["status"] = "no_new_day"
+                entry["note"] = "new files only in days that already have a cut version; a change goes through `engine cut revise`"
         else:
             rc, text = _run_child(root, job, step, slot_key, log_path, {})
             entry["exit_code"] = rc

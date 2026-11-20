@@ -1,15 +1,15 @@
 {
-  "actor": "engine verify (verify-20261119T204242Z-ad9d)",
+  "actor": "engine verify (verify-20261120T032637Z-0cf1)",
   "artefacts": [],
-  "blocker": "CODE gate: BLOCK findings against this file are still open: ['P13-CL-3', 'P13-CL-4', 'P13-CG-3', 'P13-daylib-qc']",
+  "blocker": "CODE gate: 08-audit/checks/B5.py changed since its Sol review (record df60f159bad5, now 42ac193bd4b5)",
   "check_file": "08-audit/checks/B5.py",
-  "checked_at": "2026-11-19T20:43:23Z",
+  "checked_at": "2026-11-20T03:27:36Z",
   "code_gate": {
-    "check_sha256": "df60f159bad59669524507d690d13cb153641207e326fd82b28a6e72d93f42cd",
+    "check_sha256": "42ac193bd4b5eddb1de4b70d2a7900f4e8bb548374910b5031cd9190fb972709",
     "core_ok": false,
-    "core_reason": "BLOCK findings against this file are still open: ['P13-CL-3', 'P13-CL-4', 'P13-CG-3', 'P13-daylib-qc']",
-    "ok": true,
-    "reason": "all listed findings closed"
+    "core_reason": "the verifier core changed since its Sol review: ['03-pipelines/verify/astra.py', '03-pipelines/verify/capmeasure.py', '03-pipelines/verify/checklib.py', '03-pipelines/verify/cli.py', '03-pipelines/verify/codegate.py', '03-pipelines/verify/ctx.py']",
+    "ok": false,
+    "reason": "08-audit/checks/B5.py changed since its Sol review (record df60f159bad5, now 42ac193bd4b5)"
   },
   "command": "bin/engine verify B5",
   "commands": [
@@ -33,7 +33,7 @@
       "argv": [
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
         "--root",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/b5-7mpodj9p",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/b5-m032o1hz",
         "audit",
         "verify"
       ],
@@ -48,7 +48,7 @@
       "argv": [
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
         "--root",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/b5-7mpodj9p",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/b5-m032o1hz",
         "audit",
         "verify"
       ],
@@ -63,7 +63,7 @@
       "argv": [
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
         "--root",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/b5-7mpodj9p",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/b5-m032o1hz",
         "audit",
         "verify"
       ],
@@ -78,7 +78,7 @@
       "argv": [
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
         "--root",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/b5-7mpodj9p",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/b5-m032o1hz",
         "audit",
         "verify"
       ],
@@ -93,7 +93,7 @@
       "argv": [
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
         "--root",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/b5-7mpodj9p",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/b5-m032o1hz",
         "audit",
         "verify"
       ],
@@ -108,7 +108,7 @@
       "argv": [
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
         "--root",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/b5-7mpodj9p",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/b5-m032o1hz",
         "audit",
         "verify"
       ],
@@ -123,7 +123,7 @@
       "argv": [
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
         "--root",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/b5-7mpodj9p",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/b5-m032o1hz",
         "audit",
         "verify"
       ],
@@ -138,7 +138,7 @@
       "argv": [
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
         "--root",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/b5-7mpodj9p",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/b5-m032o1hz",
         "audit",
         "verify"
       ],
@@ -153,7 +153,7 @@
       "argv": [
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
         "--root",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/b5-spend-72ifxncc",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/b5-spend-a4isxwvi",
         "gate",
         "spend",
         "--vendor",
@@ -165,8 +165,8 @@
         "--purpose",
         "b5 in-cap control (dry run)"
       ],
-      "output_sha256": "d55049da666ef2adbc09f7cec0a9062c313fb583e2e8338424d1151bf32521ca",
-      "output_tail": "ue,\n    \"reasons\": [\n      \"this request is not registered: run `engine gate register` and get an approval\",\n      \"no person has approved 015a93c9e0ee\"\n    ],\n    \"short\": \"015a93c9e0ee\"\n  },\n  \"digest\": \"015a93c9e0ee2a227a36b9e557acb51e95b0349d7462f0856c89e4d1ab545c84\",\n  \"executed\": false,\n  \"needs_approval\": true,\n  \"reasons\": [\n    \"this spend is above the no-approval limit; approved_ref is required\",\n    \"this request is not registered: run `engine gate register` and get an approval\",\n    \"no person has approved 015a93c9e0ee\"\n  ],\n  \"row\": null,\n  \"unit\": \"usd\",\n  \"vendor\": \"deepseek\"\n}\n",
+      "output_sha256": "05747f83261cf6a88fb721c9dc9d1327f91961618b82718ac42c933a0aeaaf2f",
+      "output_tail": "ue,\n    \"reasons\": [\n      \"this request is not registered: run `engine gate register` and get an approval\",\n      \"no person has approved 8fa9def2164b\"\n    ],\n    \"short\": \"8fa9def2164b\"\n  },\n  \"digest\": \"8fa9def2164b6cda1738ab8cd11255255d1974fb034f04644a0491a9c98f81a4\",\n  \"executed\": false,\n  \"needs_approval\": true,\n  \"reasons\": [\n    \"this spend is above the no-approval limit; approved_ref is required\",\n    \"this request is not registered: run `engine gate register` and get an approval\",\n    \"no person has approved 8fa9def2164b\"\n  ],\n  \"row\": null,\n  \"unit\": \"usd\",\n  \"vendor\": \"deepseek\"\n}\n",
       "rc": 1,
       "secs": 0.1,
       "timed_out": false,
@@ -176,7 +176,7 @@
       "argv": [
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
         "--root",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/b5-spend-72ifxncc",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/b5-spend-a4isxwvi",
         "gate",
         "spend",
         "--vendor",
@@ -211,12 +211,13 @@
         "-q",
         "-p",
         "no:cacheprovider",
+        "-rA",
         "08-audit/gate-tests/b5"
       ],
-      "output_sha256": "0b29ff1b3e74ce5af0f435b95f7e3f4b062a052e5f1ed1596497a773889a79fa",
-      "output_tail": "...............................                                       [100%]\n31 passed, 3 subtests passed in 0.41s\n",
+      "output_sha256": "6796eace13a8517666d46c1d2a422990a838034c169f426ae0d1ce947ffa025f",
+      "output_tail": "pendGate::test_package_cap_is_150_and_no_approval_raises_it\nPASSED 08-audit/gate-tests/b5/test_b5_spend.py::SpendGate::test_the_cap_counts_what_is_already_spent\nPASSED 08-audit/gate-tests/b5/test_b5_spend.py::SpendGate::test_the_spend_sink_count_equals_the_ledger_rows\nPASSED 08-audit/gate-tests/b5/test_b5_spend.py::SpendGate::test_unknown_vendor_is_refused_even_with_an_approval\nPASSED 08-audit/gate-tests/b5/test_b5_spend.py::SpendGate::test_weekly_cap_is_300\nPASSED 08-audit/gate-tests/b5/test_b5_spend.py::SpendGate::test_wrong_unit_for_a_vendor_is_refused\n31 passed, 3 subtests passed in 0.55s\n",
       "rc": 0,
-      "secs": 0.5,
+      "secs": 0.7,
       "timed_out": false,
       "truncated": false
     }
@@ -228,7 +229,7 @@
   "inputs_sha256": "0371f5c797b8745ebac1009fffcee6eef64470ed9ad9a61176cc002c34d03592",
   "judge": "CMD",
   "kind": "row",
-  "observed": "ok the live audit chain recomputed from its bytes is intact and holds rows, and engine audit verify agrees (data/audit.jsonl: 7 rows, intact; CLI chain_ok True, rows 7, cross_check []); ok the rehearsal audit chain recomputed from its bytes is intact, and engine audit verify agrees (data/_rehearsal/audit.jsonl: 0 rows, intact; CLI chain_ok True, rows 0, cross_check []); ok engine audit verify --both exits 0 and reports ok, with the head hash the recompute gives (exit 0; ok True; head 4ade5f792682 vs recompute 4ade5f792682); ok the untouched copy of data/ verifies through the CLI (exit 0) (exit 0; chain intact); ok 7 planted breaks (edits at first, middle and last row, a deleted row, a row re-hashed alone) each fail the CLI, which names the first broken row (all 7 caught at the expected row); ok every gate decision writes an audit row: one refused and one allowed decision each add a matching gate.decision row (refused -> 1 row (allowed False); allowed -> 1 row (allowed True); chain chain intact); ok spend over the cap is refused before any approval: 1000 USD to deepseek exits nonzero, records nothing and logs a refused spend.decision (cap 10 USD; 0.01 USD dry run asks for approval True; 1000 USD exit 1, allowed False, an approval could fix it False, reasons ['monthly metered cap $10 would be passed (0.0 + 1000.0)']; spend rows 0, sink files 0, receipts 0, refused spend.decision rows 1); ok pytest 08-audit/gate-tests/b5 (chain, every decision logged, spend cap) (31 passed; exit 0)",
+  "observed": "ok the live audit chain recomputed from its bytes is intact and holds rows, and engine audit verify agrees (data/audit.jsonl: 7 rows, intact; CLI chain_ok True, rows 7, cross_check []); ok the rehearsal audit chain recomputed from its bytes is intact, and engine audit verify agrees (data/_rehearsal/audit.jsonl: 0 rows, intact; CLI chain_ok True, rows 0, cross_check []); ok engine audit verify --both exits 0 and reports ok, with the head hash the recompute gives (exit 0; ok True; head 4ade5f792682 vs recompute 4ade5f792682); ok the untouched copy of data/ verifies through the CLI (exit 0) (exit 0; chain intact); ok 7 planted breaks (edits at first, middle and last row, a deleted row, a row re-hashed alone) each fail the CLI, which names the first broken row (all 7 caught at the expected row); ok every gate decision writes an audit row: one refused and one allowed decision each add a matching gate.decision row (refused -> 1 row (allowed False); allowed -> 1 row (allowed True); chain chain intact); ok spend over the cap is refused before any approval: 1000 USD to deepseek exits nonzero, records nothing and logs a refused spend.decision (cap 10 USD; 0.01 USD dry run asks for approval True; 1000 USD exit 1, allowed False, an approval could fix it False, reasons ['monthly metered cap $10 would be passed (0.0 + 1000.0)']; spend rows 0, sink files 0, receipts 0, refused spend.decision rows 1); ok pytest 08-audit/gate-tests/b5 (chain, every decision logged, spend cap) (31 passed; named tests passed 10/10; exit 0)",
   "parts": [
     {
       "detail": "data/audit.jsonl: 7 rows, intact; CLI chain_ok True, rows 7, cross_check []",
@@ -266,7 +267,7 @@
       "ok": true
     },
     {
-      "detail": "31 passed; exit 0",
+      "detail": "31 passed; named tests passed 10/10; exit 0",
       "name": "pytest 08-audit/gate-tests/b5 (chain, every decision logged, spend cap)",
       "ok": true
     }
@@ -275,8 +276,8 @@
   "points": 0,
   "proof": "`A/checks/B5.json`",
   "requirement": "The audit chain verifies: each row holds the hash of the previous. A planted edit to any row breaks `engine audit verify` and names the row. Every gate decision, allow or refuse, appears. Spend over the cap is refused without a SPEND approval.",
-  "run_id": "verify-20261119T204242Z-ad9d",
-  "seconds": 1.4,
+  "run_id": "verify-20261120T032637Z-0cf1",
+  "seconds": 1.8,
   "status": "fail",
   "weight": 2,
   "would_pass_without_code_gate": true

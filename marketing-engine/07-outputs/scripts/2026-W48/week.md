@@ -2,14 +2,15 @@
 
 Film by location, not by day. Every shot is vertical 9:16, 4K, 30 fps. Meagan is on camera only for Day 1 and Day 66 of the run; no other day's shot list has her in it.
 
-## The room where the team meets once a week, at the laptop.
+## The room where the team meets, at the laptop.
 
-- Day 1. Medium tripod shot of the team around the laptop, Meagan in frame, for the first frame.
-- Day 1. Close on one actual build task in progress. Show the change being made, clearly enough to understand it. Keep all names and logos out of frame.
-- Day 1. Handheld close-ups of hands working on the build, framed tight so no names or logos appear.
+- Day 1. Wide of the team around the laptop, Meagan in frame, for the first frame.
+- Day 1. Close on a notes page or wall calendar with 58 days marked, readable and held for 4 seconds.
+- Day 1. Tight shot of the build workspace on screen, readable, with no names or logos visible.
+- Day 1. Film one real change from before to after in the same tight, steady crop. Hold both states long enough to read on a phone. Keep names and logos out of frame.
 - Day 1. The team talking at the table, no one looking at the camera.
-- Day 1. Meagan with the team at the laptop, held for the Day 1 of 58 line.
-- Day 1. The team stays in frame for the chosen ending.
+- Day 1. Wide of the team with Meagan in frame, held for the Day 1 of 58 line.
+- Day 1. The team looks up from the screen, for the ending.
 
 ## The team's usual workspace, at the computer.
 

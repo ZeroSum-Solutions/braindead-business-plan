@@ -219,7 +219,7 @@ class Templates(unittest.TestCase):
         self.assertEqual(len(build.words("")), 0)
 
 
-class JevLib(unittest.TestCase):
+class JevLib(RootCase):
     def test_shuffle_is_stable_and_keeps_truth(self):
         a = jevlib.shuffled_options("true", ["a", "b", "c"], "seed")
         b = jevlib.shuffled_options("true", ["a", "b", "c"], "seed")
@@ -236,12 +236,16 @@ class JevLib(unittest.TestCase):
 
     def test_ask_with_runner_logs_and_returns(self):
         doc = jevlib.ask({"s": 1}, {"q": {"type": "noul", "instructions": "i"}}, {},
-                         step="t", runner=lambda payload: json.dumps({"answers": {"q": {"probability": 0.8}}}))
+                         step="t", runner=lambda payload: json.dumps({"answers": {"q": {"probability": 0.8}}}),
+                         store=self.store)
         self.assertEqual(doc["answers"]["q"]["probability"], 0.8)
+        # the call is logged in this test's own root, never in the real engine's data/runs.jsonl
+        self.assertTrue((self.root / "data" / "runs.jsonl").is_file())
+        self.assertIn('"step": "t"', (self.root / "data" / "runs.jsonl").read_text())
 
     def test_ask_raises_on_bad_output(self):
         with self.assertRaises(jevlib.JevCallError):
-            jevlib.ask({}, {}, {}, step="t", runner=lambda p: json.dumps({"oops": 1}))
+            jevlib.ask({}, {}, {}, step="t", runner=lambda p: json.dumps({"oops": 1}), store=self.store)
 
 
 class Broll(RootCase):
@@ -602,6 +606,29 @@ class BuildGates(RootCase):
         with self.assertRaises(build.BuildRefused):
             build.build(self.root)
         self.assertEqual(sorted(p.name for p in dst.iterdir()), ["beat.json"])    # no html, no png, no audit written
+
+    def test_a_broken_cover_does_not_hide_the_slide_gates(self):
+        """P13-F1-stills-gates: the files gate fails alone; every other gate still runs, so F1 reads the slide gates."""
+        import shutil
+        for d in ("05-brand", "06-templates"):
+            shutil.copytree(REAL / d, self.root / d)
+        (self.root / "08-audit").mkdir()
+        shutil.copytree(REAL / "08-audit/reviews", self.root / "08-audit/reviews")
+        out = self.root / "07-outputs/acceptance-01/stills"
+        shutil.copytree(REAL / "07-outputs/acceptance-01/stills", out)
+        good = check.run_check(self.root, jev=False, measure=False)
+        self.assertTrue(good["ok"], [g for g in good["gates"] if not g["ok"]])
+        with open(out / "cover-02.png", "ab") as fh:
+            fh.write(b"\0")                                   # the PNG now differs from the audited bytes
+        res = check.run_check(self.root, jev=False, measure=False)
+        gates = {g["gate"]: g for g in res["gates"]}
+        self.assertEqual(len(res["gates"]), len(good["gates"]))   # no gate was skipped
+        files_gate = next(g for n, g in gates.items() if n.startswith("files"))
+        self.assertFalse(files_gate["ok"])
+        self.assertTrue(all(pr.startswith("cover-02") for pr in files_gate["problems"]))
+        for n, g in gates.items():
+            if not n.startswith("files"):
+                self.assertTrue(g["ok"], (n, g["problems"]))      # slides (and the other covers) are judged on their own
 
 
 if __name__ == "__main__":

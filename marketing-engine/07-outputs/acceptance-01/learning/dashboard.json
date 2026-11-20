@@ -383,10 +383,10 @@
       "fmt": "int",
       "id": "reh_views7d_instagram",
       "kind": "sql",
-      "label": "instagram: views at 7d, all posts",
+      "label": "instagram: views at 7d, all posts (one value per post)",
       "note": null,
       "section": "rehearsal",
-      "sql": "WITH reh_m AS (SELECT * FROM metrics WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM metrics WHERE rehearsal=1 AND supersedes IS NOT NULL)), reh_p AS (SELECT * FROM posts WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM posts WHERE rehearsal=1 AND supersedes IS NOT NULL)) SELECT SUM(m.views) FROM reh_m m JOIN reh_p p ON p.id=m.post_id WHERE json_extract(m.data,'$.status')='ok' AND COALESCE(json_extract(m.data,'$.disputed'),0)=0 AND m.window='7d' AND p.platform='instagram'",
+      "sql": "WITH reh_m AS (SELECT * FROM metrics WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM metrics WHERE rehearsal=1 AND supersedes IS NOT NULL)), reh_p AS (SELECT * FROM posts WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM posts WHERE rehearsal=1 AND supersedes IS NOT NULL)) SELECT SUM(v) FROM (SELECT m.post_id, MAX(m.views) AS v FROM reh_m m JOIN reh_p p ON p.id=m.post_id WHERE json_extract(m.data,'$.status')='ok' AND COALESCE(json_extract(m.data,'$.disputed'),0)=0 AND m.window='7d' AND p.platform='instagram' GROUP BY m.post_id)",
       "store": "rehearsal",
       "value": 76342
     },
@@ -396,10 +396,10 @@
       "fmt": "int",
       "id": "reh_views7d_tiktok",
       "kind": "sql",
-      "label": "tiktok: views at 7d, all posts",
+      "label": "tiktok: views at 7d, all posts (one value per post)",
       "note": null,
       "section": "rehearsal",
-      "sql": "WITH reh_m AS (SELECT * FROM metrics WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM metrics WHERE rehearsal=1 AND supersedes IS NOT NULL)), reh_p AS (SELECT * FROM posts WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM posts WHERE rehearsal=1 AND supersedes IS NOT NULL)) SELECT SUM(m.views) FROM reh_m m JOIN reh_p p ON p.id=m.post_id WHERE json_extract(m.data,'$.status')='ok' AND COALESCE(json_extract(m.data,'$.disputed'),0)=0 AND m.window='7d' AND p.platform='tiktok'",
+      "sql": "WITH reh_m AS (SELECT * FROM metrics WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM metrics WHERE rehearsal=1 AND supersedes IS NOT NULL)), reh_p AS (SELECT * FROM posts WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM posts WHERE rehearsal=1 AND supersedes IS NOT NULL)) SELECT SUM(v) FROM (SELECT m.post_id, MAX(m.views) AS v FROM reh_m m JOIN reh_p p ON p.id=m.post_id WHERE json_extract(m.data,'$.status')='ok' AND COALESCE(json_extract(m.data,'$.disputed'),0)=0 AND m.window='7d' AND p.platform='tiktok' GROUP BY m.post_id)",
       "store": "rehearsal",
       "value": 113224
     },
@@ -409,10 +409,10 @@
       "fmt": "int",
       "id": "reh_views7d_youtube",
       "kind": "sql",
-      "label": "youtube: views at 7d, all posts",
+      "label": "youtube: views at 7d, all posts (one value per post)",
       "note": null,
       "section": "rehearsal",
-      "sql": "WITH reh_m AS (SELECT * FROM metrics WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM metrics WHERE rehearsal=1 AND supersedes IS NOT NULL)), reh_p AS (SELECT * FROM posts WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM posts WHERE rehearsal=1 AND supersedes IS NOT NULL)) SELECT SUM(m.views) FROM reh_m m JOIN reh_p p ON p.id=m.post_id WHERE json_extract(m.data,'$.status')='ok' AND COALESCE(json_extract(m.data,'$.disputed'),0)=0 AND m.window='7d' AND p.platform='youtube'",
+      "sql": "WITH reh_m AS (SELECT * FROM metrics WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM metrics WHERE rehearsal=1 AND supersedes IS NOT NULL)), reh_p AS (SELECT * FROM posts WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM posts WHERE rehearsal=1 AND supersedes IS NOT NULL)) SELECT SUM(v) FROM (SELECT m.post_id, MAX(m.views) AS v FROM reh_m m JOIN reh_p p ON p.id=m.post_id WHERE json_extract(m.data,'$.status')='ok' AND COALESCE(json_extract(m.data,'$.disputed'),0)=0 AND m.window='7d' AND p.platform='youtube' GROUP BY m.post_id)",
       "store": "rehearsal",
       "value": 14011
     },
@@ -422,10 +422,10 @@
       "fmt": "f3",
       "id": "reh_hold7d_instagram_mean",
       "kind": "sql",
-      "label": "instagram: mean 3-second hold at 7d",
+      "label": "instagram: mean 3-second hold at 7d (one value per post)",
       "note": null,
       "section": "rehearsal",
-      "sql": "WITH reh_m AS (SELECT * FROM metrics WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM metrics WHERE rehearsal=1 AND supersedes IS NOT NULL)), reh_p AS (SELECT * FROM posts WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM posts WHERE rehearsal=1 AND supersedes IS NOT NULL)) SELECT AVG(m.three_sec_hold) FROM reh_m m JOIN reh_p p ON p.id=m.post_id WHERE json_extract(m.data,'$.status')='ok' AND COALESCE(json_extract(m.data,'$.disputed'),0)=0 AND m.window='7d' AND p.platform='instagram'",
+      "sql": "WITH reh_m AS (SELECT * FROM metrics WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM metrics WHERE rehearsal=1 AND supersedes IS NOT NULL)), reh_p AS (SELECT * FROM posts WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM posts WHERE rehearsal=1 AND supersedes IS NOT NULL)) SELECT AVG(v) FROM (SELECT m.post_id, MAX(m.three_sec_hold) AS v FROM reh_m m JOIN reh_p p ON p.id=m.post_id WHERE json_extract(m.data,'$.status')='ok' AND COALESCE(json_extract(m.data,'$.disputed'),0)=0 AND m.window='7d' AND p.platform='instagram' GROUP BY m.post_id)",
       "store": "rehearsal",
       "value": 0.41786
     },
@@ -457,7 +457,7 @@
     },
     {
       "check": null,
-      "display": "2",
+      "display": "6",
       "fmt": "int",
       "id": "prod_assets",
       "kind": "sql",
@@ -466,11 +466,11 @@
       "section": "production",
       "sql": "SELECT COUNT(*) FROM live_assets",
       "store": "live",
-      "value": 2
+      "value": 6
     },
     {
       "check": null,
-      "display": "146",
+      "display": "303",
       "fmt": "int",
       "id": "prod_judgements",
       "kind": "sql",
@@ -479,7 +479,7 @@
       "section": "production",
       "sql": "SELECT COUNT(*) FROM live_judgements",
       "store": "live",
-      "value": 146
+      "value": 303
     },
     {
       "check": null,
@@ -490,7 +490,7 @@
       "label": "Views at 7d, pst_5fc055635a98c09d86c6",
       "note": null,
       "section": "rehearsal",
-      "sql": "WITH reh_m AS (SELECT * FROM metrics WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM metrics WHERE rehearsal=1 AND supersedes IS NOT NULL)), reh_p AS (SELECT * FROM posts WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM posts WHERE rehearsal=1 AND supersedes IS NOT NULL)) SELECT m.views FROM reh_m m WHERE m.post_id='pst_5fc055635a98c09d86c6' AND m.window='7d' AND json_extract(m.data,'$.status')='ok' AND COALESCE(json_extract(m.data,'$.disputed'),0)=0",
+      "sql": "WITH reh_m AS (SELECT * FROM metrics WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM metrics WHERE rehearsal=1 AND supersedes IS NOT NULL)), reh_p AS (SELECT * FROM posts WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM posts WHERE rehearsal=1 AND supersedes IS NOT NULL)) SELECT MAX(m.views) FROM reh_m m WHERE m.post_id='pst_5fc055635a98c09d86c6' AND m.window='7d' AND json_extract(m.data,'$.status')='ok' AND COALESCE(json_extract(m.data,'$.disputed'),0)=0",
       "store": "rehearsal",
       "value": 7877
     },
@@ -529,7 +529,7 @@
       "label": "Views at 7d, pst_8d4bd24ff84e88a934e4",
       "note": null,
       "section": "rehearsal",
-      "sql": "WITH reh_m AS (SELECT * FROM metrics WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM metrics WHERE rehearsal=1 AND supersedes IS NOT NULL)), reh_p AS (SELECT * FROM posts WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM posts WHERE rehearsal=1 AND supersedes IS NOT NULL)) SELECT m.views FROM reh_m m WHERE m.post_id='pst_8d4bd24ff84e88a934e4' AND m.window='7d' AND json_extract(m.data,'$.status')='ok' AND COALESCE(json_extract(m.data,'$.disputed'),0)=0",
+      "sql": "WITH reh_m AS (SELECT * FROM metrics WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM metrics WHERE rehearsal=1 AND supersedes IS NOT NULL)), reh_p AS (SELECT * FROM posts WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM posts WHERE rehearsal=1 AND supersedes IS NOT NULL)) SELECT MAX(m.views) FROM reh_m m WHERE m.post_id='pst_8d4bd24ff84e88a934e4' AND m.window='7d' AND json_extract(m.data,'$.status')='ok' AND COALESCE(json_extract(m.data,'$.disputed'),0)=0",
       "store": "rehearsal",
       "value": 7192
     },
@@ -568,7 +568,7 @@
       "label": "Views at 7d, pst_cdb4dcabe934af69037c",
       "note": null,
       "section": "rehearsal",
-      "sql": "WITH reh_m AS (SELECT * FROM metrics WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM metrics WHERE rehearsal=1 AND supersedes IS NOT NULL)), reh_p AS (SELECT * FROM posts WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM posts WHERE rehearsal=1 AND supersedes IS NOT NULL)) SELECT m.views FROM reh_m m WHERE m.post_id='pst_cdb4dcabe934af69037c' AND m.window='7d' AND json_extract(m.data,'$.status')='ok' AND COALESCE(json_extract(m.data,'$.disputed'),0)=0",
+      "sql": "WITH reh_m AS (SELECT * FROM metrics WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM metrics WHERE rehearsal=1 AND supersedes IS NOT NULL)), reh_p AS (SELECT * FROM posts WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM posts WHERE rehearsal=1 AND supersedes IS NOT NULL)) SELECT MAX(m.views) FROM reh_m m WHERE m.post_id='pst_cdb4dcabe934af69037c' AND m.window='7d' AND json_extract(m.data,'$.status')='ok' AND COALESCE(json_extract(m.data,'$.disputed'),0)=0",
       "store": "rehearsal",
       "value": 7812
     },
@@ -607,7 +607,7 @@
       "label": "Views at 7d, pst_f426bbf96525520ccd66",
       "note": null,
       "section": "rehearsal",
-      "sql": "WITH reh_m AS (SELECT * FROM metrics WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM metrics WHERE rehearsal=1 AND supersedes IS NOT NULL)), reh_p AS (SELECT * FROM posts WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM posts WHERE rehearsal=1 AND supersedes IS NOT NULL)) SELECT m.views FROM reh_m m WHERE m.post_id='pst_f426bbf96525520ccd66' AND m.window='7d' AND json_extract(m.data,'$.status')='ok' AND COALESCE(json_extract(m.data,'$.disputed'),0)=0",
+      "sql": "WITH reh_m AS (SELECT * FROM metrics WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM metrics WHERE rehearsal=1 AND supersedes IS NOT NULL)), reh_p AS (SELECT * FROM posts WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM posts WHERE rehearsal=1 AND supersedes IS NOT NULL)) SELECT MAX(m.views) FROM reh_m m WHERE m.post_id='pst_f426bbf96525520ccd66' AND m.window='7d' AND json_extract(m.data,'$.status')='ok' AND COALESCE(json_extract(m.data,'$.disputed'),0)=0",
       "store": "rehearsal",
       "value": 8177
     },
@@ -646,7 +646,7 @@
       "label": "Views at 7d, pst_4c3219e2022cf5faba8c",
       "note": null,
       "section": "rehearsal",
-      "sql": "WITH reh_m AS (SELECT * FROM metrics WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM metrics WHERE rehearsal=1 AND supersedes IS NOT NULL)), reh_p AS (SELECT * FROM posts WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM posts WHERE rehearsal=1 AND supersedes IS NOT NULL)) SELECT m.views FROM reh_m m WHERE m.post_id='pst_4c3219e2022cf5faba8c' AND m.window='7d' AND json_extract(m.data,'$.status')='ok' AND COALESCE(json_extract(m.data,'$.disputed'),0)=0",
+      "sql": "WITH reh_m AS (SELECT * FROM metrics WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM metrics WHERE rehearsal=1 AND supersedes IS NOT NULL)), reh_p AS (SELECT * FROM posts WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM posts WHERE rehearsal=1 AND supersedes IS NOT NULL)) SELECT MAX(m.views) FROM reh_m m WHERE m.post_id='pst_4c3219e2022cf5faba8c' AND m.window='7d' AND json_extract(m.data,'$.status')='ok' AND COALESCE(json_extract(m.data,'$.disputed'),0)=0",
       "store": "rehearsal",
       "value": 9075
     },
@@ -685,7 +685,7 @@
       "label": "Views at 7d, pst_4bc96c056d904336a6aa",
       "note": null,
       "section": "rehearsal",
-      "sql": "WITH reh_m AS (SELECT * FROM metrics WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM metrics WHERE rehearsal=1 AND supersedes IS NOT NULL)), reh_p AS (SELECT * FROM posts WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM posts WHERE rehearsal=1 AND supersedes IS NOT NULL)) SELECT m.views FROM reh_m m WHERE m.post_id='pst_4bc96c056d904336a6aa' AND m.window='7d' AND json_extract(m.data,'$.status')='ok' AND COALESCE(json_extract(m.data,'$.disputed'),0)=0",
+      "sql": "WITH reh_m AS (SELECT * FROM metrics WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM metrics WHERE rehearsal=1 AND supersedes IS NOT NULL)), reh_p AS (SELECT * FROM posts WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM posts WHERE rehearsal=1 AND supersedes IS NOT NULL)) SELECT MAX(m.views) FROM reh_m m WHERE m.post_id='pst_4bc96c056d904336a6aa' AND m.window='7d' AND json_extract(m.data,'$.status')='ok' AND COALESCE(json_extract(m.data,'$.disputed'),0)=0",
       "store": "rehearsal",
       "value": 9985
     },
@@ -724,7 +724,7 @@
       "label": "Views at 7d, pst_3dcd2aa41fdbfe1fc2ad",
       "note": null,
       "section": "rehearsal",
-      "sql": "WITH reh_m AS (SELECT * FROM metrics WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM metrics WHERE rehearsal=1 AND supersedes IS NOT NULL)), reh_p AS (SELECT * FROM posts WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM posts WHERE rehearsal=1 AND supersedes IS NOT NULL)) SELECT m.views FROM reh_m m WHERE m.post_id='pst_3dcd2aa41fdbfe1fc2ad' AND m.window='7d' AND json_extract(m.data,'$.status')='ok' AND COALESCE(json_extract(m.data,'$.disputed'),0)=0",
+      "sql": "WITH reh_m AS (SELECT * FROM metrics WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM metrics WHERE rehearsal=1 AND supersedes IS NOT NULL)), reh_p AS (SELECT * FROM posts WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM posts WHERE rehearsal=1 AND supersedes IS NOT NULL)) SELECT MAX(m.views) FROM reh_m m WHERE m.post_id='pst_3dcd2aa41fdbfe1fc2ad' AND m.window='7d' AND json_extract(m.data,'$.status')='ok' AND COALESCE(json_extract(m.data,'$.disputed'),0)=0",
       "store": "rehearsal",
       "value": 6548
     },
@@ -763,7 +763,7 @@
       "label": "Views at 7d, pst_73663a1c486d990b69ae",
       "note": null,
       "section": "rehearsal",
-      "sql": "WITH reh_m AS (SELECT * FROM metrics WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM metrics WHERE rehearsal=1 AND supersedes IS NOT NULL)), reh_p AS (SELECT * FROM posts WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM posts WHERE rehearsal=1 AND supersedes IS NOT NULL)) SELECT m.views FROM reh_m m WHERE m.post_id='pst_73663a1c486d990b69ae' AND m.window='7d' AND json_extract(m.data,'$.status')='ok' AND COALESCE(json_extract(m.data,'$.disputed'),0)=0",
+      "sql": "WITH reh_m AS (SELECT * FROM metrics WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM metrics WHERE rehearsal=1 AND supersedes IS NOT NULL)), reh_p AS (SELECT * FROM posts WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM posts WHERE rehearsal=1 AND supersedes IS NOT NULL)) SELECT MAX(m.views) FROM reh_m m WHERE m.post_id='pst_73663a1c486d990b69ae' AND m.window='7d' AND json_extract(m.data,'$.status')='ok' AND COALESCE(json_extract(m.data,'$.disputed'),0)=0",
       "store": "rehearsal",
       "value": 8002
     },
@@ -802,7 +802,7 @@
       "label": "Views at 7d, pst_d2d7a19f440f7c14b4c9",
       "note": null,
       "section": "rehearsal",
-      "sql": "WITH reh_m AS (SELECT * FROM metrics WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM metrics WHERE rehearsal=1 AND supersedes IS NOT NULL)), reh_p AS (SELECT * FROM posts WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM posts WHERE rehearsal=1 AND supersedes IS NOT NULL)) SELECT m.views FROM reh_m m WHERE m.post_id='pst_d2d7a19f440f7c14b4c9' AND m.window='7d' AND json_extract(m.data,'$.status')='ok' AND COALESCE(json_extract(m.data,'$.disputed'),0)=0",
+      "sql": "WITH reh_m AS (SELECT * FROM metrics WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM metrics WHERE rehearsal=1 AND supersedes IS NOT NULL)), reh_p AS (SELECT * FROM posts WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM posts WHERE rehearsal=1 AND supersedes IS NOT NULL)) SELECT MAX(m.views) FROM reh_m m WHERE m.post_id='pst_d2d7a19f440f7c14b4c9' AND m.window='7d' AND json_extract(m.data,'$.status')='ok' AND COALESCE(json_extract(m.data,'$.disputed'),0)=0",
       "store": "rehearsal",
       "value": 5998
     },
@@ -841,7 +841,7 @@
       "label": "Views at 7d, pst_66f2c447016fea2df44d",
       "note": null,
       "section": "rehearsal",
-      "sql": "WITH reh_m AS (SELECT * FROM metrics WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM metrics WHERE rehearsal=1 AND supersedes IS NOT NULL)), reh_p AS (SELECT * FROM posts WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM posts WHERE rehearsal=1 AND supersedes IS NOT NULL)) SELECT m.views FROM reh_m m WHERE m.post_id='pst_66f2c447016fea2df44d' AND m.window='7d' AND json_extract(m.data,'$.status')='ok' AND COALESCE(json_extract(m.data,'$.disputed'),0)=0",
+      "sql": "WITH reh_m AS (SELECT * FROM metrics WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM metrics WHERE rehearsal=1 AND supersedes IS NOT NULL)), reh_p AS (SELECT * FROM posts WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM posts WHERE rehearsal=1 AND supersedes IS NOT NULL)) SELECT MAX(m.views) FROM reh_m m WHERE m.post_id='pst_66f2c447016fea2df44d' AND m.window='7d' AND json_extract(m.data,'$.status')='ok' AND COALESCE(json_extract(m.data,'$.disputed'),0)=0",
       "store": "rehearsal",
       "value": 5676
     },
@@ -880,7 +880,7 @@
       "label": "Views at 7d, pst_9ba083a7dc24d216ddd8",
       "note": null,
       "section": "rehearsal",
-      "sql": "WITH reh_m AS (SELECT * FROM metrics WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM metrics WHERE rehearsal=1 AND supersedes IS NOT NULL)), reh_p AS (SELECT * FROM posts WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM posts WHERE rehearsal=1 AND supersedes IS NOT NULL)) SELECT m.views FROM reh_m m WHERE m.post_id='pst_9ba083a7dc24d216ddd8' AND m.window='7d' AND json_extract(m.data,'$.status')='ok' AND COALESCE(json_extract(m.data,'$.disputed'),0)=0",
+      "sql": "WITH reh_m AS (SELECT * FROM metrics WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM metrics WHERE rehearsal=1 AND supersedes IS NOT NULL)), reh_p AS (SELECT * FROM posts WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM posts WHERE rehearsal=1 AND supersedes IS NOT NULL)) SELECT MAX(m.views) FROM reh_m m WHERE m.post_id='pst_9ba083a7dc24d216ddd8' AND m.window='7d' AND json_extract(m.data,'$.status')='ok' AND COALESCE(json_extract(m.data,'$.disputed'),0)=0",
       "store": "rehearsal",
       "value": 11164
     },
@@ -919,7 +919,7 @@
       "label": "Views at 7d, pst_bf8fcdf1a60004e35fc4",
       "note": null,
       "section": "rehearsal",
-      "sql": "WITH reh_m AS (SELECT * FROM metrics WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM metrics WHERE rehearsal=1 AND supersedes IS NOT NULL)), reh_p AS (SELECT * FROM posts WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM posts WHERE rehearsal=1 AND supersedes IS NOT NULL)) SELECT m.views FROM reh_m m WHERE m.post_id='pst_bf8fcdf1a60004e35fc4' AND m.window='7d' AND json_extract(m.data,'$.status')='ok' AND COALESCE(json_extract(m.data,'$.disputed'),0)=0",
+      "sql": "WITH reh_m AS (SELECT * FROM metrics WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM metrics WHERE rehearsal=1 AND supersedes IS NOT NULL)), reh_p AS (SELECT * FROM posts WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM posts WHERE rehearsal=1 AND supersedes IS NOT NULL)) SELECT MAX(m.views) FROM reh_m m WHERE m.post_id='pst_bf8fcdf1a60004e35fc4' AND m.window='7d' AND json_extract(m.data,'$.status')='ok' AND COALESCE(json_extract(m.data,'$.disputed'),0)=0",
       "store": "rehearsal",
       "value": 11520
     },
@@ -958,7 +958,7 @@
       "label": "Views at 7d, pst_4e57ad512cb11c2184c1",
       "note": null,
       "section": "rehearsal",
-      "sql": "WITH reh_m AS (SELECT * FROM metrics WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM metrics WHERE rehearsal=1 AND supersedes IS NOT NULL)), reh_p AS (SELECT * FROM posts WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM posts WHERE rehearsal=1 AND supersedes IS NOT NULL)) SELECT m.views FROM reh_m m WHERE m.post_id='pst_4e57ad512cb11c2184c1' AND m.window='7d' AND json_extract(m.data,'$.status')='ok' AND COALESCE(json_extract(m.data,'$.disputed'),0)=0",
+      "sql": "WITH reh_m AS (SELECT * FROM metrics WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM metrics WHERE rehearsal=1 AND supersedes IS NOT NULL)), reh_p AS (SELECT * FROM posts WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM posts WHERE rehearsal=1 AND supersedes IS NOT NULL)) SELECT MAX(m.views) FROM reh_m m WHERE m.post_id='pst_4e57ad512cb11c2184c1' AND m.window='7d' AND json_extract(m.data,'$.status')='ok' AND COALESCE(json_extract(m.data,'$.disputed'),0)=0",
       "store": "rehearsal",
       "value": 11383
     },
@@ -997,7 +997,7 @@
       "label": "Views at 7d, pst_4f58a412c85b43bf127a",
       "note": null,
       "section": "rehearsal",
-      "sql": "WITH reh_m AS (SELECT * FROM metrics WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM metrics WHERE rehearsal=1 AND supersedes IS NOT NULL)), reh_p AS (SELECT * FROM posts WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM posts WHERE rehearsal=1 AND supersedes IS NOT NULL)) SELECT m.views FROM reh_m m WHERE m.post_id='pst_4f58a412c85b43bf127a' AND m.window='7d' AND json_extract(m.data,'$.status')='ok' AND COALESCE(json_extract(m.data,'$.disputed'),0)=0",
+      "sql": "WITH reh_m AS (SELECT * FROM metrics WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM metrics WHERE rehearsal=1 AND supersedes IS NOT NULL)), reh_p AS (SELECT * FROM posts WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM posts WHERE rehearsal=1 AND supersedes IS NOT NULL)) SELECT MAX(m.views) FROM reh_m m WHERE m.post_id='pst_4f58a412c85b43bf127a' AND m.window='7d' AND json_extract(m.data,'$.status')='ok' AND COALESCE(json_extract(m.data,'$.disputed'),0)=0",
       "store": "rehearsal",
       "value": 11136
     },
@@ -1036,7 +1036,7 @@
       "label": "Views at 7d, pst_8f5c8daa516e874a6589",
       "note": null,
       "section": "rehearsal",
-      "sql": "WITH reh_m AS (SELECT * FROM metrics WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM metrics WHERE rehearsal=1 AND supersedes IS NOT NULL)), reh_p AS (SELECT * FROM posts WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM posts WHERE rehearsal=1 AND supersedes IS NOT NULL)) SELECT m.views FROM reh_m m WHERE m.post_id='pst_8f5c8daa516e874a6589' AND m.window='7d' AND json_extract(m.data,'$.status')='ok' AND COALESCE(json_extract(m.data,'$.disputed'),0)=0",
+      "sql": "WITH reh_m AS (SELECT * FROM metrics WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM metrics WHERE rehearsal=1 AND supersedes IS NOT NULL)), reh_p AS (SELECT * FROM posts WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM posts WHERE rehearsal=1 AND supersedes IS NOT NULL)) SELECT MAX(m.views) FROM reh_m m WHERE m.post_id='pst_8f5c8daa516e874a6589' AND m.window='7d' AND json_extract(m.data,'$.status')='ok' AND COALESCE(json_extract(m.data,'$.disputed'),0)=0",
       "store": "rehearsal",
       "value": 14278
     },
@@ -1075,7 +1075,7 @@
       "label": "Views at 7d, pst_23a3e32755021fd4678f",
       "note": null,
       "section": "rehearsal",
-      "sql": "WITH reh_m AS (SELECT * FROM metrics WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM metrics WHERE rehearsal=1 AND supersedes IS NOT NULL)), reh_p AS (SELECT * FROM posts WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM posts WHERE rehearsal=1 AND supersedes IS NOT NULL)) SELECT m.views FROM reh_m m WHERE m.post_id='pst_23a3e32755021fd4678f' AND m.window='7d' AND json_extract(m.data,'$.status')='ok' AND COALESCE(json_extract(m.data,'$.disputed'),0)=0",
+      "sql": "WITH reh_m AS (SELECT * FROM metrics WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM metrics WHERE rehearsal=1 AND supersedes IS NOT NULL)), reh_p AS (SELECT * FROM posts WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM posts WHERE rehearsal=1 AND supersedes IS NOT NULL)) SELECT MAX(m.views) FROM reh_m m WHERE m.post_id='pst_23a3e32755021fd4678f' AND m.window='7d' AND json_extract(m.data,'$.status')='ok' AND COALESCE(json_extract(m.data,'$.disputed'),0)=0",
       "store": "rehearsal",
       "value": 13542
     },
@@ -1114,7 +1114,7 @@
       "label": "Views at 7d, pst_cdcf72ee99b59b611847",
       "note": null,
       "section": "rehearsal",
-      "sql": "WITH reh_m AS (SELECT * FROM metrics WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM metrics WHERE rehearsal=1 AND supersedes IS NOT NULL)), reh_p AS (SELECT * FROM posts WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM posts WHERE rehearsal=1 AND supersedes IS NOT NULL)) SELECT m.views FROM reh_m m WHERE m.post_id='pst_cdcf72ee99b59b611847' AND m.window='7d' AND json_extract(m.data,'$.status')='ok' AND COALESCE(json_extract(m.data,'$.disputed'),0)=0",
+      "sql": "WITH reh_m AS (SELECT * FROM metrics WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM metrics WHERE rehearsal=1 AND supersedes IS NOT NULL)), reh_p AS (SELECT * FROM posts WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM posts WHERE rehearsal=1 AND supersedes IS NOT NULL)) SELECT MAX(m.views) FROM reh_m m WHERE m.post_id='pst_cdcf72ee99b59b611847' AND m.window='7d' AND json_extract(m.data,'$.status')='ok' AND COALESCE(json_extract(m.data,'$.disputed'),0)=0",
       "store": "rehearsal",
       "value": 11289
     },
@@ -1153,7 +1153,7 @@
       "label": "Views at 7d, pst_cc0fa92da6e1f3d07f0c",
       "note": null,
       "section": "rehearsal",
-      "sql": "WITH reh_m AS (SELECT * FROM metrics WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM metrics WHERE rehearsal=1 AND supersedes IS NOT NULL)), reh_p AS (SELECT * FROM posts WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM posts WHERE rehearsal=1 AND supersedes IS NOT NULL)) SELECT m.views FROM reh_m m WHERE m.post_id='pst_cc0fa92da6e1f3d07f0c' AND m.window='7d' AND json_extract(m.data,'$.status')='ok' AND COALESCE(json_extract(m.data,'$.disputed'),0)=0",
+      "sql": "WITH reh_m AS (SELECT * FROM metrics WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM metrics WHERE rehearsal=1 AND supersedes IS NOT NULL)), reh_p AS (SELECT * FROM posts WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM posts WHERE rehearsal=1 AND supersedes IS NOT NULL)) SELECT MAX(m.views) FROM reh_m m WHERE m.post_id='pst_cc0fa92da6e1f3d07f0c' AND m.window='7d' AND json_extract(m.data,'$.status')='ok' AND COALESCE(json_extract(m.data,'$.disputed'),0)=0",
       "store": "rehearsal",
       "value": 11730
     },
@@ -1192,7 +1192,7 @@
       "label": "Views at 7d, pst_1540efe99f5508073e89",
       "note": null,
       "section": "rehearsal",
-      "sql": "WITH reh_m AS (SELECT * FROM metrics WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM metrics WHERE rehearsal=1 AND supersedes IS NOT NULL)), reh_p AS (SELECT * FROM posts WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM posts WHERE rehearsal=1 AND supersedes IS NOT NULL)) SELECT m.views FROM reh_m m WHERE m.post_id='pst_1540efe99f5508073e89' AND m.window='7d' AND json_extract(m.data,'$.status')='ok' AND COALESCE(json_extract(m.data,'$.disputed'),0)=0",
+      "sql": "WITH reh_m AS (SELECT * FROM metrics WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM metrics WHERE rehearsal=1 AND supersedes IS NOT NULL)), reh_p AS (SELECT * FROM posts WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM posts WHERE rehearsal=1 AND supersedes IS NOT NULL)) SELECT MAX(m.views) FROM reh_m m WHERE m.post_id='pst_1540efe99f5508073e89' AND m.window='7d' AND json_extract(m.data,'$.status')='ok' AND COALESCE(json_extract(m.data,'$.disputed'),0)=0",
       "store": "rehearsal",
       "value": 8542
     },
@@ -1231,7 +1231,7 @@
       "label": "Views at 7d, pst_313ac4fec2d1cc79dc4b",
       "note": null,
       "section": "rehearsal",
-      "sql": "WITH reh_m AS (SELECT * FROM metrics WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM metrics WHERE rehearsal=1 AND supersedes IS NOT NULL)), reh_p AS (SELECT * FROM posts WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM posts WHERE rehearsal=1 AND supersedes IS NOT NULL)) SELECT m.views FROM reh_m m WHERE m.post_id='pst_313ac4fec2d1cc79dc4b' AND m.window='7d' AND json_extract(m.data,'$.status')='ok' AND COALESCE(json_extract(m.data,'$.disputed'),0)=0",
+      "sql": "WITH reh_m AS (SELECT * FROM metrics WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM metrics WHERE rehearsal=1 AND supersedes IS NOT NULL)), reh_p AS (SELECT * FROM posts WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM posts WHERE rehearsal=1 AND supersedes IS NOT NULL)) SELECT MAX(m.views) FROM reh_m m WHERE m.post_id='pst_313ac4fec2d1cc79dc4b' AND m.window='7d' AND json_extract(m.data,'$.status')='ok' AND COALESCE(json_extract(m.data,'$.disputed'),0)=0",
       "store": "rehearsal",
       "value": 8640
     },
@@ -1270,7 +1270,7 @@
       "label": "Views at 7d, pst_a1b590b9892c9802a468",
       "note": null,
       "section": "rehearsal",
-      "sql": "WITH reh_m AS (SELECT * FROM metrics WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM metrics WHERE rehearsal=1 AND supersedes IS NOT NULL)), reh_p AS (SELECT * FROM posts WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM posts WHERE rehearsal=1 AND supersedes IS NOT NULL)) SELECT m.views FROM reh_m m WHERE m.post_id='pst_a1b590b9892c9802a468' AND m.window='7d' AND json_extract(m.data,'$.status')='ok' AND COALESCE(json_extract(m.data,'$.disputed'),0)=0",
+      "sql": "WITH reh_m AS (SELECT * FROM metrics WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM metrics WHERE rehearsal=1 AND supersedes IS NOT NULL)), reh_p AS (SELECT * FROM posts WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM posts WHERE rehearsal=1 AND supersedes IS NOT NULL)) SELECT MAX(m.views) FROM reh_m m WHERE m.post_id='pst_a1b590b9892c9802a468' AND m.window='7d' AND json_extract(m.data,'$.status')='ok' AND COALESCE(json_extract(m.data,'$.disputed'),0)=0",
       "store": "rehearsal",
       "value": 3825
     },
@@ -1309,7 +1309,7 @@
       "label": "Views at 7d, pst_5ed38b3939611749d0a8",
       "note": null,
       "section": "rehearsal",
-      "sql": "WITH reh_m AS (SELECT * FROM metrics WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM metrics WHERE rehearsal=1 AND supersedes IS NOT NULL)), reh_p AS (SELECT * FROM posts WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM posts WHERE rehearsal=1 AND supersedes IS NOT NULL)) SELECT m.views FROM reh_m m WHERE m.post_id='pst_5ed38b3939611749d0a8' AND m.window='7d' AND json_extract(m.data,'$.status')='ok' AND COALESCE(json_extract(m.data,'$.disputed'),0)=0",
+      "sql": "WITH reh_m AS (SELECT * FROM metrics WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM metrics WHERE rehearsal=1 AND supersedes IS NOT NULL)), reh_p AS (SELECT * FROM posts WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM posts WHERE rehearsal=1 AND supersedes IS NOT NULL)) SELECT MAX(m.views) FROM reh_m m WHERE m.post_id='pst_5ed38b3939611749d0a8' AND m.window='7d' AND json_extract(m.data,'$.status')='ok' AND COALESCE(json_extract(m.data,'$.disputed'),0)=0",
       "store": "rehearsal",
       "value": 3543
     },
@@ -1348,7 +1348,7 @@
       "label": "Views at 7d, pst_c073e10fd5d8c6b2d45b",
       "note": null,
       "section": "rehearsal",
-      "sql": "WITH reh_m AS (SELECT * FROM metrics WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM metrics WHERE rehearsal=1 AND supersedes IS NOT NULL)), reh_p AS (SELECT * FROM posts WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM posts WHERE rehearsal=1 AND supersedes IS NOT NULL)) SELECT m.views FROM reh_m m WHERE m.post_id='pst_c073e10fd5d8c6b2d45b' AND m.window='7d' AND json_extract(m.data,'$.status')='ok' AND COALESCE(json_extract(m.data,'$.disputed'),0)=0",
+      "sql": "WITH reh_m AS (SELECT * FROM metrics WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM metrics WHERE rehearsal=1 AND supersedes IS NOT NULL)), reh_p AS (SELECT * FROM posts WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM posts WHERE rehearsal=1 AND supersedes IS NOT NULL)) SELECT MAX(m.views) FROM reh_m m WHERE m.post_id='pst_c073e10fd5d8c6b2d45b' AND m.window='7d' AND json_extract(m.data,'$.status')='ok' AND COALESCE(json_extract(m.data,'$.disputed'),0)=0",
       "store": "rehearsal",
       "value": 4128
     },
@@ -1387,7 +1387,7 @@
       "label": "Views at 7d, pst_9d4fe4fe4f4fb74841db",
       "note": null,
       "section": "rehearsal",
-      "sql": "WITH reh_m AS (SELECT * FROM metrics WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM metrics WHERE rehearsal=1 AND supersedes IS NOT NULL)), reh_p AS (SELECT * FROM posts WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM posts WHERE rehearsal=1 AND supersedes IS NOT NULL)) SELECT m.views FROM reh_m m WHERE m.post_id='pst_9d4fe4fe4f4fb74841db' AND m.window='7d' AND json_extract(m.data,'$.status')='ok' AND COALESCE(json_extract(m.data,'$.disputed'),0)=0",
+      "sql": "WITH reh_m AS (SELECT * FROM metrics WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM metrics WHERE rehearsal=1 AND supersedes IS NOT NULL)), reh_p AS (SELECT * FROM posts WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM posts WHERE rehearsal=1 AND supersedes IS NOT NULL)) SELECT MAX(m.views) FROM reh_m m WHERE m.post_id='pst_9d4fe4fe4f4fb74841db' AND m.window='7d' AND json_extract(m.data,'$.status')='ok' AND COALESCE(json_extract(m.data,'$.disputed'),0)=0",
       "store": "rehearsal",
       "value": 2515
     },
@@ -1457,7 +1457,7 @@
       "value": 13
     }
   ],
-  "generated_for": "2026-11-19T16:00:30Z",
+  "generated_for": "2026-11-20T03:31:13Z",
   "order": [
     "business",
     "content",

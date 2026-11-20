@@ -1,6 +1,7 @@
 """engine ops: slot maths, catch-up once, idempotent reruns, quiet scans, failure alert, plist rendering."""
 from __future__ import annotations
 
+import json
 import os
 import plistlib
 import stat
@@ -13,7 +14,7 @@ from pathlib import Path
 from unittest import mock
 
 from _lib.tests.helpers import REAL_ROOT, RootCase
-from ops import alert, jobs, plist, runner, slots, state
+from ops import alert, jobs, plist, runner, slack_read, slots, state
 
 FAKE_ENGINE = """#!/bin/sh
 # fake engine for tests: log the call, fail when $ZS_ENGINE_ROOT/fail exists, flag a leaked billing key
@@ -45,6 +46,10 @@ class OpsCase(RootCase):
         self.addCleanup(patcher.stop)
         self.alerts: list[tuple[str, str]] = []
         self.root_stub_pipelines("gate", "intel", "plan", "script", "learn", "cut", "measure", "aeo", "digest", "verify")
+        from datetime import date, timedelta
+        cal = self.root / "07-outputs" / "acceptance-01" / "calendar.json"       # every test date has a calendar row
+        cal.parent.mkdir(parents=True, exist_ok=True)
+        cal.write_text(json.dumps({"rows": [{"date": (date(2026, 11, 1) + timedelta(days=i)).isoformat()} for i in range(120)]}))
 
     def root_stub_pipelines(self, *names: str) -> None:
         for n in names:
@@ -211,12 +216,12 @@ class TestRunner(OpsCase):
 
     def test_weekly_job_runs_its_steps_in_order(self):
         self.go("week", "2026-11-23T07:10")
-        self.assertEqual(self.calls(), ["learn weekly", "plan week --from 2026-11-23", "script week --from 2026-11-23"])
+        self.assertEqual(self.calls(), ["learn build", "plan week --from 2026-11-23", "script week --from 2026-11-23"])
 
     def test_a_failing_step_stops_the_steps_after_it(self):
         (self.root / "fail").write_text("")
         self.go("week", "2026-11-23T07:10")
-        self.assertEqual(self.calls(), ["learn weekly"])
+        self.assertEqual(self.calls(), ["learn build"])
 
 
 class TestQuietScan(OpsCase):
@@ -253,24 +258,58 @@ class TestQuietScan(OpsCase):
         self.assertEqual(self.go("cut", "2026-11-23T10:00").action, "idle")     # younger than the 60 s settle time
         self.assertEqual(self.calls(), [])
 
-    def test_cut_runs_once_per_drop(self):
-        raw = self.root / "assets" / "raw"
-        raw.mkdir(parents=True)
-        f = raw / "clip1.mov"
-        f.write_bytes(b"x" * 10)
+    def _drop(self, rel: str, size: int = 10):
+        f = self.root / "assets" / "raw" / rel
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_bytes(b"x" * size)
         old = time.time() - 300
         os.utime(f, (old, old))
-        (raw / "notes.txt").write_text("not media")
+        return f
+
+    def test_cut_runs_once_per_drop_and_once_per_new_day(self):
+        self._drop("day-02/clip1.mov")
+        (self.root / "assets" / "raw" / "day-02" / "notes.txt").write_text("not media")
         o = self.go("cut", "2026-11-23T10:00")
         self.assertEqual((o.action, o.status), ("ran", "ok"))
         self.assertTrue(o.slot.startswith("drop-"))
-        self.assertEqual(self.calls(), ["cut run --new-only"])
+        self.assertEqual(self.calls(), ["cut run --day 02"])
         self.assertEqual(self.go("cut", "2026-11-23T10:05").action, "idle")     # same file: nothing new
-        g = raw / "clip2.mp4"
-        g.write_bytes(b"y" * 10)
-        os.utime(g, (old, old))
+        self._drop("day-03/clip2.mp4")
+        self._drop("day-04/clip3.mp4")
         self.assertEqual(self.go("cut", "2026-11-23T10:10").action, "ran")
-        self.assertEqual(len(self.calls()), 2)
+        self.assertEqual(self.calls(), ["cut run --day 02", "cut run --day 03", "cut run --day 04"])
+
+    def test_cut_skips_a_day_that_already_has_a_version(self):
+        v1 = self.root / "07-outputs" / "acceptance-01" / "day01" / "v1"
+        v1.mkdir(parents=True)
+        (v1 / "manifest.json").write_text("{}")
+        self._drop("day-01/clip1.mov")
+        o = self.go("cut", "2026-11-23T10:00")
+        self.assertEqual(o.status, "skipped")                                    # recorded and closed, not a failure
+        self.assertEqual(self.calls(), [])
+        step = o.detail["steps"][0]
+        self.assertEqual((step["status"], step["days"]["has_version"]), ("no_new_day", ["01"]))
+        self.assertEqual(self.go("cut", "2026-11-23T10:05").action, "idle")     # the files count as seen
+
+
+class TestBriefCalendar(OpsCase):
+    def _calendar(self, *days):
+        p = self.root / "07-outputs" / "acceptance-01" / "calendar.json"
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps({"rows": [{"date": d} for d in days]}))
+
+    def test_a_day_outside_the_calendar_is_a_quiet_run_not_a_failure(self):
+        self._calendar("2026-11-23", "2026-11-24")
+        o = self.go("brief", "2026-11-19T07:00")
+        self.assertEqual((o.action, o.status), ("quiet", "skipped"))
+        self.assertEqual(self.calls(), [])
+        self.assertEqual(o.detail["model_calls"], 0)
+
+    def test_a_calendar_day_runs_the_brief(self):
+        self._calendar("2026-11-23", "2026-11-24")
+        o = self.go("brief", "2026-11-23T07:00")
+        self.assertEqual((o.action, o.status), ("ran", "ok"))
+        self.assertEqual(self.calls(), ["plan brief --date 2026-11-23 --post-card"])
 
 
 class TestBaseline(OpsCase):
@@ -305,6 +344,90 @@ class TestAlert(unittest.TestCase):
         with mock.patch.dict(os.environ, {"ZS_OPS_ALERT_CMD": "/nonexistent/zs-slack"}):
             res = alert.send("hello", key="k")
         self.assertFalse(res["sent"])
+
+
+class TestSlackReadback(unittest.TestCase):
+    """J1 / P13-J1-7: a sent=true receipt is read back from Slack history; a fabricated one is caught."""
+
+    LINE = "ZAB engine job brief failed for slot 2026-11-19: step 'plan' exit 1 & more | log /tmp/x.log"
+
+    def runs(self, d: str, *rows: tuple[str, str, str]) -> Path:
+        p = Path(d) / "runs.jsonl"
+        with p.open("w") as fh:
+            for rid, ts, line in rows:
+                fh.write(json.dumps({"run_id": rid, "data": {"note": "alert receipt",
+                                     "alert": {"sent": True, "detail": f"posted ts={ts}", "line": line}}}) + "\n")
+            fh.write(json.dumps({"run_id": "r9", "data": {"alert": {"sent": False, "detail": "skipped (sent within 60s)"}}}) + "\n")
+        return p
+
+    def fake(self, store: dict, calls: list | None = None):
+        def fetch(params: dict) -> dict:
+            if calls is not None:
+                calls.append(dict(params))
+            lo, hi = float(params["oldest"]), float(params["latest"])
+            msgs = [{"ts": t, "text": x} for t, x in store.items() if lo <= float(t) <= hi]
+            return {"ok": True, "messages": msgs, "has_more": False}
+        return fetch
+
+    def test_a_receipt_slack_holds_with_the_same_text_is_verified(self):
+        with tempfile.TemporaryDirectory() as d:
+            runs = self.runs(d, ("r1", "1795125478.298199", self.LINE))
+            calls: list = []
+            store = {"1795125478.298199": self.LINE.replace("&", "&amp;")}      # Slack escapes & in stored text
+            res = slack_read.readback(runs, fetch=self.fake(store, calls))
+            self.assertTrue(res["verified"], res)
+            self.assertEqual((res["matched"], res["receipts"]), (1, 1))
+            self.assertEqual(calls[0]["channel"], slack_read.CHANNELS["alerts"])    # reads #agent-alerts, one GET page
+
+    def test_a_fabricated_receipt_is_not_verified(self):
+        with tempfile.TemporaryDirectory() as d:
+            runs = self.runs(d, ("r1", "1795125478.298199", self.LINE), ("r2", "1795125999.000100", self.LINE))
+            res = slack_read.readback(runs, fetch=self.fake({"1795125478.298199": self.LINE}))
+            self.assertFalse(res["verified"])
+            self.assertTrue(any("no message at ts 1795125999.000100" in p for p in res["problems"]), res)
+
+    def test_a_message_with_other_text_is_not_verified(self):
+        with tempfile.TemporaryDirectory() as d:
+            runs = self.runs(d, ("r1", "1795125478.298199", self.LINE))
+            res = slack_read.readback(runs, fetch=self.fake({"1795125478.298199": "hello"}))
+            self.assertFalse(res["verified"])
+            self.assertIn("differs", " ".join(res["problems"]))
+
+    def test_no_token_or_a_slack_error_is_never_a_pass(self):
+        with tempfile.TemporaryDirectory() as d:
+            runs = self.runs(d, ("r1", "1795125478.298199", self.LINE))
+            with mock.patch.object(slack_read, "read_token", return_value=""):
+                res = slack_read.readback(runs)
+            self.assertFalse(res["verified"])
+            self.assertIn("token", " ".join(res["problems"]))
+            res = slack_read.readback(runs, fetch=lambda p: {"ok": False, "error": "missing_scope"})
+            self.assertFalse(res["verified"])
+            self.assertIn("missing_scope", " ".join(res["problems"]))
+
+    def test_no_receipts_and_malformed_receipts_are_not_a_pass(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.assertFalse(slack_read.readback(Path(d) / "none.jsonl", fetch=self.fake({}))["verified"])
+            runs = self.runs(d, ("r1", "not-a-ts", self.LINE))
+            runs.write_text(runs.read_text().replace("posted ts=not-a-ts", "posted ts=oops"))
+            res = slack_read.readback(runs, fetch=self.fake({}))
+            self.assertFalse(res["verified"])
+            self.assertIn("no ts", " ".join(res["problems"]))
+
+    def test_pages_are_followed_and_only_history_is_called(self):
+        pages = [{"ok": True, "messages": [{"ts": "5.000001", "text": "a"}], "has_more": True,
+                  "response_metadata": {"next_cursor": "c2"}},
+                 {"ok": True, "messages": [{"ts": "6.000001", "text": "b"}], "has_more": False}]
+        seen = []
+
+        def fetch(params):
+            seen.append(params.get("cursor"))
+            return pages[len(seen) - 1]
+        got, err = slack_read.history("C1", "5.0", "7.0", fetch=fetch)
+        self.assertIsNone(err)
+        self.assertEqual(got, {"5.000001": "a", "6.000001": "b"})
+        self.assertEqual(seen, [None, "c2"])
+        self.assertIn("conversations.history", slack_read.API)
+        self.assertNotIn("postMessage", Path(slack_read.__file__).read_text())
 
 
 class TestPlists(unittest.TestCase):
@@ -348,7 +471,7 @@ class TestResumeAndReconcile(OpsCase):
             shutil.rmtree(self.root / "03-pipelines" / n)
         o = self.go("week", "2026-11-23T07:10")
         self.assertEqual((o.action, o.exit_code), ("incomplete", 0))
-        self.assertEqual(self.calls(), ["learn weekly"])
+        self.assertEqual(self.calls(), ["learn build"])
         self.assertIsNone(state.load(self.root, "week")["watermark"])             # the slot is NOT closed
         n_rows = len(self.rows("week"))
         o = self.go("week", "2026-11-23T07:40")                                  # nothing changed: no work, no rows
@@ -356,14 +479,14 @@ class TestResumeAndReconcile(OpsCase):
         self.root_stub_pipelines("plan", "script")
         o = self.go("week", "2026-11-23T08:10")
         self.assertEqual((o.action, o.status), ("ran", "ok"))
-        self.assertEqual(self.calls(), ["learn weekly", "plan week --from 2026-11-23", "script week --from 2026-11-23"])
+        self.assertEqual(self.calls(), ["learn build", "plan week --from 2026-11-23", "script week --from 2026-11-23"])
         self.assertEqual(state.load(self.root, "week")["watermark"], "2026-11-23")
 
     def test_a_failure_in_a_later_step_does_not_repeat_the_earlier_steps(self):
         (self.root / "fail-script").write_text("")
         o = self.go("week", "2026-11-23T07:10")
         self.assertEqual(o.status, "failed")
-        self.assertEqual(self.calls(), ["learn weekly", "plan week --from 2026-11-23", "script week --from 2026-11-23"])
+        self.assertEqual(self.calls(), ["learn build", "plan week --from 2026-11-23", "script week --from 2026-11-23"])
         (self.root / "fail-script").unlink()
         o = self.go("week", "2026-11-23T07:40")
         self.assertEqual((o.action, o.status), ("ran", "ok"))
@@ -455,7 +578,7 @@ class TestScheduledArguments(unittest.TestCase):
             for step in job.steps:
                 if not (REAL_ROOT / "03-pipelines" / step.pipeline / "cli.py").is_file():
                     continue                                                       # not built yet: reported by the runner
-                argv = [a.replace("{slot}", "2026-11-23") for a in step.argv]
+                argv = [a.replace("{slot}", "2026-11-23").replace("{day}", "01") for a in step.argv]
                 ap = eng.build_parser(argv[0])
                 try:
                     args = ap.parse_args(argv)

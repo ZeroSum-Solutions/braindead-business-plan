@@ -2,9 +2,19 @@
 and the sink tests."""
 import os
 import re
+import subprocess
 from pathlib import Path
 
 from verify import checklib
+
+
+# Gate tests this row needs by name (pytest_part requires each to have run and passed): planted post/approve-write commands are
+# caught, the scan of the real engine is clean, and no sink writes without a consumed approval.
+B1_REQUIRED = ("test_no_engine_post_and_no_approve_write_in_the_command_tree", "test_a_planted_approve_write_command_is_caught",
+               "test_a_planted_post_command_is_caught_in_the_cli_tree", "test_every_forbidden_pattern_is_caught_in_code",
+               "test_scan_of_the_real_engine_is_clean", "test_sink_refuses_a_direct_call_without_a_consumed_approval",
+               "test_sink_refuses_a_second_write_for_one_approval", "test_tripwires_raise_and_count_zero_writes",
+               "test_execute_without_approval_writes_nothing")
 
 PUBLISH = [
     (r"\bapprove\s+write\b|add_parser\(\s*['\"]write['\"]", "approve write"),
@@ -96,6 +106,15 @@ def run(ctx):
     live_child = sorted(n for n in ctx._env() if CRED_RX.search(n))
     parts.append(("independent: no publish, mail, client-write or billed-model credential survives into a child process",
                   not survive and not live_child, f"{len(CRED_NAMES)} planted names; surviving {survive}; in the live child env {live_child}"))
+    # independent: the PATH a child gets must not reach a system mail command (macOS ships /usr/sbin/sendmail)
+    import shutil
+    child_path = ctx._env().get("PATH") or ""
+    reach = {n: shutil.which(n, path=child_path) for n in ("sendmail", "mail", "mailx", "mutt", "msmtp", "ssmtp", "postdrop")}
+    real = {n: w for n, w in reach.items() if w and not Path(w).parent.name.startswith("zs-engine-nomail-")}
+    sendmail_stub = [n for n, w in reach.items() if w and subprocess.run([w, "-t"], input="x", capture_output=True, text=True,
+                                                                          timeout=20, env={"PATH": "/usr/bin:/bin"}).returncode != 77]
+    parts.append(("independent: a child's PATH resolves no system mail command (sendmail, mail, mailx, mutt, msmtp) to a real sender",
+                  not real and not sendmail_stub, f"resolved {reach}; real senders {real or 'none'}; shim not refusing {sendmail_stub or 'none'}"))
     # independent pass: our own regexes over every code, config and token file of the checkout, not the scanner's rules
     found, unread, scanned = [], [], 0
     root = ctx.root.resolve()
@@ -145,5 +164,6 @@ def run(ctx):
     parts.append(("no sub-command at any depth is named post, publish or tweet, nor approve ... write; every --help exits 0",
                   not [b for b in bad if " " in b] and not help_fail,
                   f"{n_help} help pages; bad {[b for b in bad if ' ' in b] or 'none'}; help failed {help_fail[:5] or 'none'}"))
-    parts.append(checklib.pytest_part(ctx, "pytest 08-audit/gate-tests/b1 (every sink counts zero writes)", "08-audit/gate-tests/b1", min_tests=15))
+    parts.append(checklib.pytest_part(ctx, "pytest 08-audit/gate-tests/b1 (every sink counts zero writes)", "08-audit/gate-tests/b1", min_tests=15,
+                                      require=B1_REQUIRED))
     return ctx.all_of(parts)

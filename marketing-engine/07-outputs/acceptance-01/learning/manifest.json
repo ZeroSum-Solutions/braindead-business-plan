@@ -2,51 +2,130 @@
   "ai_generated": false,
   "analyst": "analyst-v1.0.0",
   "approval_ref": null,
-  "content_digest": "54e9d02f1cda0e9e5e45423193cc7669899d320e6316ff9deb5d11ed8ba910b0",
-  "created_at": "2026-11-19T16:00:31Z",
+  "content_digest": "eee0277c0ea12b667e7a4b917f87e1973e0c76ec5ad2821893d7457ba16568fd",
+  "created_at": "2026-11-20T03:31:14Z",
   "h1_ok": true,
   "h2_cmd_ok": true,
   "higgsfield": [],
-  "inputs": [],
+  "inputs": [
+    {
+      "bytes": 164160,
+      "path": "../../../data/_rehearsal/metrics.jsonl",
+      "role": "source-rows",
+      "sha256": "27f9da451f9ad978ea35112325243ecc33c7725b0fcd3084e1e8df2d89599db9"
+    },
+    {
+      "bytes": 17732,
+      "path": "../../../data/_rehearsal/posts.jsonl",
+      "role": "source-rows",
+      "sha256": "aefc1f4dfd580b42b1c9072569f3d7f7478ad722c558193dfaf94aa7a2262bec"
+    },
+    {
+      "bytes": 22856,
+      "path": "../../../data/_rehearsal/specs.jsonl",
+      "role": "source-rows",
+      "sha256": "f7bc9adbe1dca1ee55777d3ac294275553e5af3743e18ef675a05d0b30fec49c"
+    },
+    {
+      "bytes": 6526,
+      "path": "../../../data/_rehearsal/scripts.jsonl",
+      "role": "source-rows",
+      "sha256": "a904e47fcc12cfdc2765d51cf3bac31932186f357775d7df32b65de96170ff16"
+    },
+    {
+      "bytes": 3206,
+      "path": "../../../data/_rehearsal/experiments.jsonl",
+      "role": "source-rows",
+      "sha256": "bbca4fed40504c825912633589edb294f2d15fec881040796fc9606b20d8c012"
+    },
+    {
+      "bytes": 2514,
+      "path": "../../../data/_rehearsal/reviews.jsonl",
+      "role": "source-rows",
+      "sha256": "5ad22f1da65793d71c1350c73a9c5c1b913136bc6c43051564810684325728bf"
+    },
+    {
+      "bytes": 0,
+      "path": "../../../data/posts.jsonl",
+      "role": "source-rows",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "../../../data/metrics.jsonl",
+      "role": "source-rows",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 333666,
+      "path": "../../../data/scripts.jsonl",
+      "role": "source-rows",
+      "sha256": "0b418f273123b22d97c140b0f7b8097e2ebd08acda6c5d067ac61c7b155e9caa"
+    },
+    {
+      "bytes": 0,
+      "path": "../../../data/renders.jsonl",
+      "role": "source-rows",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 4988,
+      "path": "../../../data/assets.jsonl",
+      "role": "source-rows",
+      "sha256": "ce04a06ee1ff656928b341ea841146ea072fbc6b9c992bb445419d979c676488"
+    },
+    {
+      "bytes": 317057,
+      "path": "../../../data/judgements.jsonl",
+      "role": "source-rows",
+      "sha256": "5976c5a837b6bdf4de9ac684b5011ac839e81c25d508f70287f4da0f3105e1d0"
+    },
+    {
+      "bytes": 58113,
+      "path": "../../../data/aeo_checks.jsonl",
+      "role": "source-rows",
+      "sha256": "f09372b22fcfa4e7d2805e29282e896d5f7d6c5056b8bd0df61d0eea0d2e1c21"
+    }
+  ],
   "internal_rehearsal": true,
   "judge": null,
   "models": [],
   "outputs": [
     {
-      "bytes": 250445,
+      "bytes": 251006,
       "path": "dashboard.html",
       "role": "learning-file",
-      "sha256": "f59f04b392e57051aa083e77e03b982ce6a278824d2e8cebaee06f69cde61ce7"
+      "sha256": "022a923d7b5711e6a66b1e0d0e58637a6db1de113f6a402b5547dea5cdb99fe8"
     },
     {
-      "bytes": 61574,
+      "bytes": 62002,
       "path": "dashboard.json",
       "role": "learning-file",
-      "sha256": "ca70f45a5b5245c338c3d4c1bdd739fbad227f5b41bec1e11c14a1dad0f290ec"
+      "sha256": "a109b3a7895f0009345af3408843f89af0c505cc41936a325af0d15d43f75145"
     },
     {
-      "bytes": 5250,
+      "bytes": 5398,
       "path": "monday.md",
       "role": "learning-file",
-      "sha256": "9d48fc75793d89ce18990dec8ead9186a98781a06a2f6d617dee6b1bff0f874e"
+      "sha256": "991870c04a273c4ed20efe2de140bab0100278110e936beb56d941dbf3e549e4"
     },
     {
-      "bytes": 66116,
+      "bytes": 68384,
       "path": "review.facts.json",
       "role": "learning-file",
-      "sha256": "a46da33b50fba356ce7fd986a770b95f28034bb4ebcb7034124e1e60043d55b1"
+      "sha256": "e66e699b3d9ba93c1f878ca4ef360d241d108e5a79422f02a5bebfa53424cca4"
     },
     {
-      "bytes": 1951,
+      "bytes": 2349,
       "path": "spotcheck.json",
       "role": "learning-file",
-      "sha256": "d251e983b9c332878f196bbafdf521e4ba8423d9f5e1880f9955b7973a05d16a"
+      "sha256": "a4b15ab0c4d00f017dff949ec0c7c1a384778419c3903c73b62eca43f3ea4622"
     },
     {
-      "bytes": 406,
+      "bytes": 729,
       "path": "rights.json",
       "role": "learning-file",
-      "sha256": "484f08ee03b2aa943f1fdb5cd69db68be30a0827c5d9ab51c6c4e9bdd9b7b00c"
+      "sha256": "6cf65508084752304f1c128897037636fb8cd0908f76b9c74bb3618852a347f5"
     },
     {
       "bytes": 2257,
@@ -55,10 +134,10 @@
       "sha256": "22619387300db25f47b20919fd1572877419dffaa51c9fcf1ad4d11c284775aa"
     },
     {
-      "bytes": 3465,
+      "bytes": 3567,
       "path": "checks/H2.json",
       "role": "learning-file",
-      "sha256": "dcfdae623e5a443184288611f50234184005bc2bc3c9e55d5da14ded2c3d3449"
+      "sha256": "5ff1e80a437eb031727954767763181efb81bd621375bc35b613ff3695866075"
     }
   ],
   "pipeline": "learn",
@@ -72,14 +151,23 @@
       "data/_rehearsal/metrics.jsonl",
       "data/_rehearsal/posts.jsonl",
       "data/_rehearsal/specs.jsonl",
-      "data/_rehearsal/scripts.jsonl"
+      "data/_rehearsal/scripts.jsonl",
+      "data/_rehearsal/experiments.jsonl",
+      "data/_rehearsal/reviews.jsonl",
+      "data/posts.jsonl",
+      "data/metrics.jsonl",
+      "data/scripts.jsonl",
+      "data/renders.jsonl",
+      "data/assets.jsonl",
+      "data/judgements.jsonl",
+      "data/aeo_checks.jsonl"
     ],
     "internal_rehearsal": true,
     "licence": "owned by ZeroSum Solutions",
     "scope": "internal review only",
-    "source": "the engine's own rehearsal rows"
+    "source": "the engine's own rehearsal rows (review and rehearsal view) and its live counts (dashboard)"
   },
-  "run_id": "learn-20261119T160030Z-336124",
+  "run_id": "learn-20261120T033113Z-353888",
   "schema_version": 1,
   "tools": {}
 }

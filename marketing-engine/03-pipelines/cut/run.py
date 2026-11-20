@@ -32,6 +32,7 @@ from . import common as cm
 from . import edl as edlmod
 from . import ingest as ing
 from . import pack as pk
+from . import provenance as prov
 from . import render as rnd
 from . import review as rv
 from . import sensitive as sens
@@ -40,7 +41,8 @@ from . import timing
 
 PACK_FILES = ["manifest.json", "cut-sheet.md", "edl.json", "qc.json", "judge.json", "redactions.json", "rights.json",
               "cover.png", "proxy-480.mp4", "captions.vtt", "caption-ig.txt", "caption-tiktok.txt", "post-checklist.md",
-              "review.html", "final-9x16.mp4", "original-excerpts-360.mp4", "excerpts.json", "caption-schedule.json"]
+              "review.html", "final-9x16.mp4", "original-excerpts-360.mp4", "excerpts.json", "caption-schedule.json",
+              "blocks.json", "render.json"]
 EXTRA_FILES = ["inputs.json", "proof-shot.png"]
 FINAL = "final-9x16.mp4"
 ORIGINAL_PROXY_KBPS = 110
@@ -364,6 +366,12 @@ def _produce(day, version: int, root: Path, pack_dir: Path, base: dict | None, n
         r = rnd.render_final(edl, plan, Path(i["video"]), Path(i["audio48"]), work, final, masker=masker)
         say(f"loudness {r['loudness']['integrated_lufs']} LUFS, true peak {r['loudness']['true_peak_dbtp']} dBTP")
         shutil.copyfile(work / "caption-schedule.json", pack_dir / "caption-schedule.json")
+        # what the render mounted and measured, written from the built project and the measured audio (D2, D5, D7, HG6 re-check it)
+        atomic.atomic_write_json(pack_dir / "blocks.json", {**r["blocks"], "final_sha256": sha256_file(final)})
+        atomic.atomic_write_json(pack_dir / "render.json", {
+            "schema": "render-v1", "final_sha256": sha256_file(final), "hyperframes": cm.HF, "duration_s": edl["duration"],
+            "loudnorm": r["loudnorm"], "loudness": r["loudness"], "target_tp": r["target_tp"],
+            "audio_provenance": prov.audio_provenance(cm.raw_dir(day, root), src_doc, tmp=work / "provenance")})
 
         # the second scan runs on the shipped file, densely around every mask
         say("sensitive scan of the shipped file")

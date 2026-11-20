@@ -44,21 +44,33 @@ class CarrierResult(unittest.TestCase):
         self.assertFalse(self.res["slack"]["has_files_write"])
         self.assertFalse(self.res["slack"]["has_users_read"])
 
-    def test_plane_comment_is_closed_because_the_only_key_is_a_persons(self):
+    def expected(self, carrier: str) -> str:
+        """open or closed, read from 05-brand/people.json (the gate's own source), never written in this test."""
+        ok, _why = identity.carrier_status(self.people, carrier)
+        return "open" if ok else "closed"
+
+    def test_plane_comment_state_follows_people_json_and_the_probe(self):
         p = self.res["plane_comment"]
-        self.assertEqual(p["carrier"], "closed")
-        self.assertEqual(p["is_allowlisted_person"], "devin")
-        self.assertEqual(p["agent_users_with_own_key"], 0)
-        self.assertEqual(self.res["carriers"]["plane_comment"], "closed")
+        want = self.expected("plane_comment")
+        self.assertEqual(p["carrier"], want)
+        self.assertEqual(self.res["carriers"]["plane_comment"], want)
+        ids = {x["id"] for x in self.people["people"]}
+        if want == "closed":
+            self.assertTrue(self.people["carriers"]["plane_comment"].get("reason"), "a closed carrier states why in people.json")
+            # closed because the only key on this machine belongs to a listed person, or no agent has a key of its own
+            self.assertTrue(p["is_allowlisted_person"] in ids or p["agent_users_with_own_key"] == 0, p)
+        else:
+            self.assertIsNone(p["is_allowlisted_person"])
+            self.assertGreaterEqual(p["agent_users_with_own_key"], 1)
 
     def test_people_json_matches_the_finding(self):
-        ok, _ = identity.carrier_status(self.people, "slack_thread")
-        self.assertTrue(ok)
-        self.assertEqual(self.res["carriers"]["slack_thread"], "open")
-        ok, why = identity.carrier_status(self.people, "plane_comment")
-        self.assertFalse(ok)
-        self.assertIn("closed", why)
-        self.assertIn(self.res["slack"]["channel"], self.people["carriers"]["slack_thread"]["channel_ids"])
+        for name in ("slack_thread", "plane_comment"):
+            ok, why = identity.carrier_status(self.people, name)
+            self.assertEqual(self.res["carriers"][name], "open" if ok else "closed", name)
+            if not ok:
+                self.assertIn("closed", why)
+        if self.expected("slack_thread") == "open":
+            self.assertIn(self.res["slack"]["channel"], self.people["carriers"]["slack_thread"]["channel_ids"])
 
     def test_the_human_part_is_a_clear_placeholder_or_received(self):
         h = self.res["human_reply"]

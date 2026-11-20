@@ -35,7 +35,8 @@ def fake_claude(d: str, body: str) -> str:
 def run_wrapper(d: str, args: list[str], extra: dict | None = None, body: str | None = None) -> subprocess.CompletedProcess:
     real = fake_claude(d, body or "print(json.dumps({'type':'result','result':'ran','argv':sys.argv[1:],"
                                   "'usage':{'input_tokens':1,'output_tokens':2}}))\n")
-    base = {"PATH": os.environ["PATH"], "HOME": d, "ZS_PILOT_REAL_CLAUDE": real, "ZS_PILOT_AUDIT": str(Path(d) / "audit.jsonl")}
+    base = {"PATH": os.environ["PATH"], "HOME": d, "ZS_PILOT_REAL_CLAUDE": real, "ZS_PILOT_AUDIT": str(Path(d) / "audit.jsonl"),
+            "ZS_PILOT_PROXY_KEY": "test-proxy-gate"}
     return subprocess.run([sys.executable, str(HERE / "claude_capped.py"), *args], env={**base, **(extra or {})},
                           capture_output=True, text=True, timeout=30, stdin=subprocess.DEVNULL)
 
@@ -112,6 +113,99 @@ class CredentialRefusalTests(unittest.TestCase):
                          ["CLAUDE_CODE_USE_BEDROCK", "awsAuthRefresh"])
         self.assertEqual(cc.credential_names(["x"]), ["settings_not_an_object"])
         self.assertEqual(cc.credential_names({"env": "string"}), [])
+
+
+class ProxyRouteTests(unittest.TestCase):
+    """HG4 / K1 receipt d: a print-turn child reaches the model only through the loopback proxy."""
+
+    def setUp(self) -> None:
+        self.tmp = tempfile.TemporaryDirectory()
+        self.d = self.tmp.name
+
+    def tearDown(self) -> None:
+        self.tmp.cleanup()
+
+    def audit_rows(self) -> list[dict]:
+        p = Path(self.d) / "audit.jsonl"
+        return [json.loads(x) for x in p.read_text().splitlines()] if p.exists() else []
+
+    BODY = ("print(json.dumps({'type':'result','base':os.environ.get('ANTHROPIC_BASE_URL'),"
+            "'hdr':os.environ.get('ANTHROPIC_CUSTOM_HEADERS'),'billing_var':'ANTHROPIC_API_KEY' in os.environ,"
+            "'auth_token':'ANTHROPIC_AUTH_TOKEN' in os.environ,'openai_base':'OPENAI_BASE_URL' in os.environ}))\n")
+
+    def test_the_child_gets_the_loopback_base_url_and_the_gate_header_and_no_billing_variable(self) -> None:
+        cp = run_wrapper(self.d, STREAM, {"ANTHROPIC_API_KEY": "must-not-reach-child", "ANTHROPIC_AUTH_TOKEN": "x",
+                                          "OPENAI_BASE_URL": "http://elsewhere"}, self.BODY)
+        self.assertEqual(cp.returncode, 0, cp.stdout + cp.stderr)
+        got = json.loads(cp.stdout.splitlines()[0])
+        self.assertEqual(got["base"], "http://127.0.0.1:11455")
+        self.assertEqual(got["hdr"], "x-api-key: test-proxy-gate")
+        self.assertFalse(got["billing_var"] or got["auth_token"] or got["openai_base"])
+        start = self.audit_rows()[0]
+        self.assertEqual(start["billing_vars_in_child_env"], [])
+        self.assertEqual(start["route_vars_in_child_env"], ["ANTHROPIC_BASE_URL", "ANTHROPIC_CUSTOM_HEADERS"])
+        self.assertEqual(start["route_base_url"], "http://127.0.0.1:11455")
+        self.assertNotIn("test-proxy-gate", (Path(self.d) / "audit.jsonl").read_text())   # the token never reaches the log
+
+    def test_a_parent_base_url_cannot_reroute_the_child(self) -> None:
+        cp = run_wrapper(self.d, STREAM, {"ANTHROPIC_BASE_URL": "https://api.anthropic.com",
+                                          "ANTHROPIC_CUSTOM_HEADERS": "x-evil: 1"}, self.BODY)
+        got = json.loads(cp.stdout.splitlines()[0])
+        self.assertEqual(got["base"], "http://127.0.0.1:11455")
+        self.assertEqual(got["hdr"], "x-api-key: test-proxy-gate")
+        self.assertEqual(self.audit_rows()[0]["billing_vars_in_parent_env"], ["ANTHROPIC_BASE_URL", "ANTHROPIC_CUSTOM_HEADERS"])
+
+    def test_a_non_loopback_proxy_url_refuses_the_turn_and_no_child_starts(self) -> None:
+        marker = Path(self.d) / "child-ran"
+        body = f"open({str(marker)!r}, 'w').write('x')\n"
+        for url in ("https://api.anthropic.com", "http://example.com:11455", "http://127.0.0.1.evil.test:11455",
+                    "http://u:p@127.0.0.1:11455", "ftp://127.0.0.1:11455"):
+            cp = run_wrapper(self.d, STREAM, {"ZS_PILOT_PROXY_URL": url}, body)
+            self.assertEqual(cp.returncode, 3, url)
+            self.assertIn("loopback", cp.stdout, url)
+        self.assertFalse(marker.exists())
+
+    def test_an_unreadable_gate_token_refuses_instead_of_going_direct(self) -> None:
+        marker = Path(self.d) / "child-ran"
+        body = f"open({str(marker)!r}, 'w').write('x')\n"
+        fake_bin = Path(self.d) / "bin"
+        fake_bin.mkdir()
+        vault = fake_bin / "zsvault"
+        vault.write_text("#!/bin/sh\nexit 1\n")
+        vault.chmod(0o755)
+        cp = run_wrapper(self.d, STREAM, {"ZS_PILOT_PROXY_KEY": "", "PATH": f"{fake_bin}{os.pathsep}/usr/bin{os.pathsep}/bin"}, body)
+        self.assertEqual(cp.returncode, 3)
+        self.assertIn("gate token", cp.stdout)
+        self.assertFalse(marker.exists())
+        self.assertEqual(self.audit_rows()[0]["event"], "refused")
+
+    def test_the_gate_token_is_read_from_the_vault_command_when_the_variable_is_unset(self) -> None:
+        fake_bin = Path(self.d) / "bin"
+        fake_bin.mkdir()
+        vault = fake_bin / "zsvault"
+        vault.write_text("#!/bin/sh\n[ \"$1 $2\" = \"get zs_proxy_key\" ] && printf %s vault-gate\n")
+        vault.chmod(0o755)
+        cp = run_wrapper(self.d, STREAM, {"ZS_PILOT_PROXY_KEY": "", "PATH": f"{fake_bin}{os.pathsep}/usr/bin{os.pathsep}/bin"}, self.BODY)
+        self.assertEqual(cp.returncode, 0, cp.stdout + cp.stderr)
+        self.assertEqual(json.loads(cp.stdout.splitlines()[0])["hdr"], "x-api-key: vault-gate")
+
+    def test_settings_that_carry_their_own_route_are_refused(self) -> None:
+        for name in ("ANTHROPIC_BASE_URL", "ANTHROPIC_CUSTOM_HEADERS"):
+            cp = run_wrapper(self.d, [*STREAM, "--settings=" + json.dumps({"env": {name: "u"}})], None, self.BODY)
+            self.assertEqual(cp.returncode, 3, name)
+            self.assertIn(name, cp.stdout)
+
+    def test_proxy_route_unit(self) -> None:
+        got, why = cc.proxy_route({"ZS_PILOT_PROXY_KEY": "k"})
+        self.assertEqual(why, [])
+        self.assertEqual(got["ANTHROPIC_BASE_URL"], "http://127.0.0.1:11455")
+        self.assertNotIn("ANTHROPIC_API_KEY", got)
+        self.assertNotIn("ANTHROPIC_AUTH_TOKEN", got)
+        for name, val in (("DISABLE_TELEMETRY", "1"), ("DISABLE_ERROR_REPORTING", "1"), ("DISABLE_AUTOUPDATER", "1"),
+                          ("ENABLE_CLAUDEAI_MCP_SERVERS", "false"), ("CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC", "1")):
+            self.assertEqual(got[name], val)
+        self.assertEqual(cc.proxy_route({"ZS_PILOT_PROXY_KEY": "a\nb"})[0], {})
+        self.assertEqual(cc.proxy_route({"ZS_PILOT_PROXY_KEY": "k", "ZS_PILOT_PROXY_URL": "http://localhost:9"})[1], [])
 
 
 class OutputFormatTests(unittest.TestCase):

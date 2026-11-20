@@ -1,20 +1,22 @@
 {
   "aeo": [
-    "sig_1bd88beb0463257b8616"
+    "sig_a06754b5b0d458283ff4",
+    "sig_f88c529f65f906054ae1",
+    "sig_a69562ff461855ecbdad"
   ],
   "aeo_candidates": 24,
   "binding": {
-    "evidence_sha": "39433e712b21425a",
+    "evidence_sha": "2a74cf3630a927ac",
     "pillars_sha": "04a7c4814ae00740",
     "policy_sha": "5b8a3604969faef1",
     "week": "2026-11-16"
   },
   "outliers": [
-    "out_b8269c311feb755a3a75",
-    "out_4dcdffc0ed7bcd92d7c5",
-    "out_cdc31d7349c2338c2b38",
-    "out_d88a71aa1cfe5f394361",
-    "out_115967d0aaab18267ad4"
+    "out_84ec2095e92eda7ca150",
+    "out_7e54e8c83a60ce4659b4",
+    "out_e40cfffd4527e1640e95",
+    "out_4a745befba6da33e7aba",
+    "out_5cda6fcb61173dd308f6"
   ],
   "questions": [
     "kwd_c9cec2956ff6adc46de7",
@@ -24,11 +26,11 @@
     "kwd_44ec573b4e3786a72b94"
   ],
   "rising": [
-    "kwd_0207938a81885a22e6b6",
-    "kwd_42227bf154328e5e5494",
-    "kwd_90fe83567d0131b2444d",
-    "kwd_83780480ceeec51e8401",
-    "kwd_3684a250ccdb27f4b5fc"
+    "kwd_83e55a6f4ee43adc133a",
+    "kwd_5a77e00d5056ccb1382e",
+    "kwd_25b44521ccb0329487f0",
+    "kwd_064ea497fcf1351bc7d3",
+    "kwd_8c401da594f5f3e816e6"
   ],
   "signals": [
     "trd_f45301bf62a985e3f2e1",
@@ -80,9 +82,9 @@
     }
   ],
   "stats": {
-    "outlier_posts": 59,
-    "outlier_posts_in_window": 36,
-    "outlier_snapshots": 59,
+    "outlier_posts": 81,
+    "outlier_posts_in_window": 54,
+    "outlier_snapshots": 81,
     "reporting_window_days": 45
   },
   "week_of": "2026-11-16"

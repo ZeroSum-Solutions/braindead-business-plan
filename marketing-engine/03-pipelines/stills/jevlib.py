@@ -25,8 +25,9 @@ class JevCallError(RuntimeError):
 
 
 def ask(state: dict, questions: dict, images: dict[str, Path], *, step: str, handle=None, timeout: float = 90.0,
-        runner=None) -> dict:
-    """Return {"model", "answers": {qid: answer}}. `runner(payload_json) -> stdout` is for tests."""
+        runner=None, store=None) -> dict:
+    """Return {"model", "answers": {qid: answer}}. `runner(payload_json) -> stdout` is for tests. `store` names the
+    engine root whose run log receives the call (default: the real engine root; tests pass their own temp root)."""
     payload = json.dumps({"state": state, "questions": questions, "timeout": timeout,
                           "images": {k: str(v) for k, v in images.items()}})
     ok, err, doc = True, None, {}
@@ -46,7 +47,7 @@ def ask(state: dict, questions: dict, images: dict[str, Path], *, step: str, han
         ok, err = False, f"{type(exc).__name__}: {exc}"
     models.record_external_call(host="jev-mcp", model=JEV_MODEL_LABEL, pipeline="stills", step=step,
                                 prompt=json.dumps({"state": state, "questions": questions}), ok=ok, error=err,
-                                handle=handle, env_report=env_report)
+                                handle=handle, env_report=env_report, store=store)
     if not ok:
         raise JevCallError(err or "jev failed")
     return doc

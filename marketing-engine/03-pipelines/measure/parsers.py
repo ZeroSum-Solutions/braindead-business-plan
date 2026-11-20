@@ -41,12 +41,21 @@ def _tz(v, what: str = "timezone") -> str:
     return name
 
 
-# ---- Instagram Graph insights --------------------------------------------------------------------
-def parse_ig(doc, origin: str = "ig") -> tuple[list[Reading], list[str]]:
-    caps = doc.get("captures", doc) if isinstance(doc, dict) else doc
+def _collection(doc, key: str, origin: str) -> tuple[list, list[str]]:
+    """The list of captures inside a JSON document. A root or collection of the wrong type is a structured parse error
+    (JSON null, a number or a string used to crash the parsers with TypeError)."""
+    caps = doc.get(key, doc) if isinstance(doc, dict) else doc
     if isinstance(caps, dict):
         caps = [caps]
-    out, errs = [], []
+    if not isinstance(caps, list):
+        return [], [f"{origin}: expected a JSON object or an array of captures, got {type(caps).__name__ if caps is not None else 'null'}"]
+    return caps, []
+
+
+# ---- Instagram Graph insights --------------------------------------------------------------------
+def parse_ig(doc, origin: str = "ig") -> tuple[list[Reading], list[str]]:
+    caps, errs = _collection(doc, "captures", origin)
+    out = []
     for i, c in enumerate(caps):
         where = f"{origin}[{i}]"
         try:
@@ -85,10 +94,8 @@ def parse_ig(doc, origin: str = "ig") -> tuple[list[Reading], list[str]]:
 
 # ---- YouTube Analytics ---------------------------------------------------------------------------
 def parse_youtube(doc, origin: str = "yt") -> tuple[list[Reading], list[str]]:
-    caps = doc.get("captures", doc) if isinstance(doc, dict) else doc
-    if isinstance(caps, dict):
-        caps = [caps]
-    out, errs = [], []
+    caps, errs = _collection(doc, "captures", origin)
+    out = []
     for i, c in enumerate(caps):
         where = f"{origin}[{i}]"
         try:
@@ -202,11 +209,9 @@ def parse_tiktok_csv(text: str, *, captured_at: str, timezone: str, origin: str 
 # ---- manual screenshot read ----------------------------------------------------------------------
 def parse_manual(doc, *, allow_fixture: bool = False, origin: str = "manual") -> tuple[list[Reading], list[str]]:
     """A screenshot read. It counts only when Jev or a person confirmed it against the image."""
-    recs = doc.get("records", doc) if isinstance(doc, dict) else doc
-    if isinstance(recs, dict):
-        recs = [recs]
+    recs, errs = _collection(doc, "records", origin)
     modes = CONFIRM_MODES + (("fixture",) if allow_fixture else ())
-    out, errs = [], []
+    out = []
     for i, c in enumerate(recs):
         where = f"{origin}[{i}]"
         try:

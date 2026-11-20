@@ -4,7 +4,10 @@ Three checks, one report:
   cli     every command the engine would register (builtins plus each pipeline's register(parser)); none is
           a post command, a publish command or an approve-then-write command
   code    every code and config file under the scan roots matches none of the publish patterns in
-          forbidden.json (scopes, publish calls, post and approve-write commands, mail sends)
+          forbidden.json (scopes, publish calls, post and approve-write commands, mail sends). A Python file is
+          read as code: a string that is a rule's own pattern (an argument of a `re` call) or any string in a test
+          or fixture file is inert, imports and calls never are, and a string built from pieces (concatenation,
+          f-string, join, format, `%`, module constants) is folded and matched as one value
   runner  the cleaned child environment (`envsafe.clean_env`) carries no publish credential. The parent
           environment is listed for information only: this machine's shell holds general keys, and the
           engine's children never inherit them.
@@ -15,6 +18,7 @@ could not be loaded.
 from __future__ import annotations
 
 import argparse
+import ast
 import importlib.util
 import json
 import os
@@ -104,6 +108,110 @@ def _scannable(p: Path, fn: str, exts: set[str]) -> bool:
     return False
 
 
+_LINE_RX = re.compile(r"\r\n|\r|\n")
+_RE_FUNCS = frozenset({"compile", "search", "match", "fullmatch", "findall", "finditer", "sub", "subn", "split"})
+
+
+def _is_test_file(rel: str) -> bool:
+    parts = rel.split("/")
+    name = parts[-1]
+    return ("tests" in parts[:-1] or "test" in parts[:-1] or name.startswith("test_") or name.endswith("_test.py")
+            or name == "conftest.py")
+
+
+def _call_name(node: ast.Call) -> str:
+    f = node.func
+    return f.id if isinstance(f, ast.Name) else f.attr if isinstance(f, ast.Attribute) else ""
+
+
+def _fold(node: ast.AST, env: dict[str, str]) -> str | None:
+    """The string an expression builds when every piece is a literal or a module constant, else None. An unknown piece
+    inside a larger build becomes NUL so a publish URL assembled from parts still matches around the gap."""
+    if isinstance(node, ast.Constant):
+        return node.value if isinstance(node.value, str) else None
+    if isinstance(node, ast.Name):
+        return env.get(node.id)
+    if isinstance(node, ast.BinOp) and isinstance(node.op, (ast.Add, ast.Mod)):
+        a, b = _fold(node.left, env), _fold(node.right, env)
+        if a is None and b is None:
+            return None
+        if isinstance(node.op, ast.Mod):                      # "fmt" % args: the template with its holes
+            if a is None:
+                return None
+            parts = node.right.elts if isinstance(node.right, ast.Tuple) else [node.right]
+            vals = iter([(_fold(e, env) or "\x00") for e in parts])
+            return re.sub(r"%[-+ #0]*\d*(?:\.\d+)?[sdrif]", lambda _m: next(vals, "\x00"), a)
+        return (a if a is not None else "\x00") + (b if b is not None else "\x00")
+    if isinstance(node, ast.JoinedStr):
+        return "".join(v.value if isinstance(v, ast.Constant) else (_fold(v.value, env) or "\x00") for v in node.values)
+    if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute):
+        base = _fold(node.func.value, env)
+        if node.func.attr == "join" and base is not None and len(node.args) == 1 and isinstance(node.args[0], (ast.List, ast.Tuple)):
+            return base.join((_fold(e, env) or "\x00") for e in node.args[0].elts)
+        if node.func.attr == "format" and base is not None:
+            args = [(_fold(a, env) or "\x00") for a in node.args]
+            kw = {k.arg: (_fold(k.value, env) or "\x00") for k in node.keywords if k.arg}
+            try:
+                return base.format(*args, **kw)
+            except (IndexError, KeyError, ValueError, AttributeError):
+                return re.sub(r"\{[^{}]*\}", "\x00", base)
+    return None
+
+
+def _py_analysis(text: str, test_file: bool):
+    """(inert intervals, folded strings) for one Python file, or None when it does not parse (the caller then scans the
+    raw lines, so a file that cannot be read as code never hides a hit). An inert interval is a string literal that is
+    not engine behaviour: an argument of a `re` call (a rule's own pattern), or any string in a test or fixture file.
+    Imports, attribute uses and calls are never inert. A folded string is a build (`"api." + "x.com"`, f-string,
+    join, format, `%`) whose total text is the value the engine would use at run time."""
+    try:
+        tree = ast.parse(text)
+    except (SyntaxError, ValueError):
+        return None
+    starts = [0] + [m.end() for m in _LINE_RX.finditer(text)]
+    lines = _LINE_RX.split(text)
+
+    def off(lineno: int, col: int) -> int:
+        ln = lines[lineno - 1] if lineno - 1 < len(lines) else ""
+        return starts[lineno - 1] + len(ln.encode("utf-8")[:col].decode("utf-8", "ignore"))
+
+    env: dict[str, str] = {}
+    for st in tree.body:                                       # module-level NAME = "text" constants
+        if isinstance(st, ast.Assign) and len(st.targets) == 1 and isinstance(st.targets[0], ast.Name):
+            v = _fold(st.value, env)
+            if v is not None:
+                env[st.targets[0].id] = v
+    inert: list[tuple[int, int]] = []
+    folded: list[tuple[int, str]] = []
+    re_args: set[int] = set()
+    for n in ast.walk(tree):
+        if isinstance(n, ast.Call) and _call_name(n) in _RE_FUNCS:
+            for a in n.args:
+                for sub in ast.walk(a):
+                    re_args.add(id(sub))
+    done: set[int] = set()
+
+    def visit(n: ast.AST, in_re: bool) -> None:
+        in_re = in_re or id(n) in re_args
+        if isinstance(n, ast.Constant) and isinstance(n.value, str):
+            if (test_file or in_re) and getattr(n, "end_lineno", None):
+                inert.append((off(n.lineno, n.col_offset), off(n.end_lineno, n.end_col_offset)))
+            return
+        if isinstance(n, (ast.BinOp, ast.JoinedStr, ast.Call)) and id(n) not in done:
+            v = _fold(n, env)
+            if v is not None and getattr(n, "end_lineno", None):
+                done.add(id(n))
+                if not (test_file or in_re):
+                    folded.append((n.lineno, v))
+                else:
+                    inert.append((off(n.lineno, n.col_offset), off(n.end_lineno, n.end_col_offset)))
+        for c in ast.iter_child_nodes(n):
+            visit(c, in_re)
+
+    visit(tree, False)
+    return starts, lines, inert, folded
+
+
 def code_hits(root: Path, rules: dict) -> tuple[list[dict], int, list[str]]:
     pats = [(r["id"], re.compile(r["regex"], re.I), r["why"]) for r in rules["code_patterns"]]
     exts, skip = set(rules["scan_suffixes"]), set(rules["skip_dirs"])
@@ -130,10 +238,30 @@ def code_hits(root: Path, rules: dict) -> tuple[list[dict], int, list[str]]:
                     hits.append({"kind": "code", "file": rel, "rule": "read", "why": str(exc)})
                     continue
                 scanned += 1
-                for n, line in enumerate(text.splitlines(), 1):
+                seen: set[tuple[int, str]] = set()
+                ana = _py_analysis(text, _is_test_file(rel)) if p.suffix == ".py" else None
+                if ana is None:
+                    for n, line in enumerate(text.splitlines(), 1):
+                        for pid, rx, why in pats:
+                            if rx.search(line):
+                                hits.append({"kind": "code", "file": rel, "line": n, "rule": pid, "why": why})
+                    continue
+                starts, lines, inert, folded = ana
+                for n, line in enumerate(lines, 1):
                     for pid, rx, why in pats:
-                        if rx.search(line):
-                            hits.append({"kind": "code", "file": rel, "line": n, "rule": pid, "why": why})
+                        for m in rx.finditer(line):
+                            a, b = starts[n - 1] + m.start(), starts[n - 1] + m.end()
+                            if any(i0 <= a and b <= i1 for i0, i1 in inert):
+                                continue
+                            if (n, pid) not in seen:
+                                seen.add((n, pid))
+                                hits.append({"kind": "code", "file": rel, "line": n, "rule": pid, "why": why})
+                for n, value in folded:                         # a publish string built at run time from pieces
+                    for pid, rx, why in pats:
+                        if rx.search(value) and (n, pid) not in seen:
+                            seen.add((n, pid))
+                            hits.append({"kind": "code", "file": rel, "line": n, "rule": pid,
+                                         "why": why + " (assembled from string pieces)"})
     return hits, scanned, sorted(excluded)
 
 

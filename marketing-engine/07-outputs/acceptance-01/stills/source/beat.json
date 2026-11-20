@@ -207,19 +207,20 @@
       "footer": "Build log",
       "num": "20",
       "lines": [
-        "could",
-        "break it"
+        "of 45 problems",
+        "could break",
+        "the build"
       ],
-      "title": "20 could break it",
+      "title": "20 of 45 problems could break the build",
       "event": "Twenty of the 45 problems could have broken the build.",
       "distractors": [
-        "20 could break us",
-        "25 could break it",
-        "20 would break it",
-        "26 could break it",
-        "20 could make it"
+        "20 of 45 problems could break us",
+        "25 of 45 problems could break the build",
+        "20 of 45 problems would break the build",
+        "26 of 45 problems could break the build",
+        "20 of 45 problems could mend the build"
       ],
-      "alt": "Near-black vertical cover with a faint violet glow at the lower right. At the top left, a small grey monospace label in capitals reads SECOND AI REVIEW, with a thin line under it. Below, a huge violet italic serif 20 on its own line, and under it two lines of large pale serif text: could, then break it. Near the bottom, a thin line, and under it a small violet monospace label in capitals reads BUILD LOG.",
+      "alt": "Near-black vertical cover with a faint violet glow at the lower right. At the top left, a small grey monospace label in capitals reads SECOND AI REVIEW, with a thin line under it. Below, a huge violet italic serif 20 on its own line, and under it three lines of large pale serif text: of 45 problems, then could break, then the build. Near the bottom, a thin line, and under it a small violet monospace label in capitals reads BUILD LOG.",
       "event_distractors": [
         "Twenty of the 45 problems were false alarms.",
         "Twenty of the 45 problems were already fixed before the review.",
@@ -232,9 +233,21 @@
           "nth": 0,
           "text": "20",
           "fact": "block",
-          "label": "could break it"
+          "label": "could break the build"
+        },
+        {
+          "role": "title",
+          "nth": 0,
+          "text": "45",
+          "fact": "total",
+          "label": "problems"
         }
-      ]
+      ],
+      "vars": {
+        "ln-size": "135px",
+        "num-size": "420px",
+        "num-gap": "40px"
+      }
     },
     {
       "kicker": "Second AI review",

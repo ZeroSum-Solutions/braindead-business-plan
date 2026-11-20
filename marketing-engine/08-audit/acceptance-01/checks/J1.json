@@ -1,15 +1,15 @@
 {
-  "actor": "engine verify (verify-20261119T204242Z-ad9d)",
+  "actor": "engine verify (verify-20261120T032616Z-1b8f)",
   "artefacts": [],
-  "blocker": "every step of every job names a command and flags that the real parser accepts (`engine <pipeline> <command> --help` run here; every flag a whole option of that command, no stray arguments): 9 jobs; [\"cut: `engine cut run --new-only` (exit 0; ['--new-only'])\", \"measure: `engine measure run --due` (exit 2; ['--due'])\", \"week: `engine learn weekly` (exit 2; engine learn: error: argument <command>: invalid choice: 'weekly' (choose from review, das)\"]; no job's latest real run (recomputed from data/runs.jsonl) ends in anything but ok or skipped (a job that fails every time is alerting correctly but is not a working job): failing now: ['brief (failed)', 'cut (failed)']; engine test --only ops -v: at least 30 tests, none skipped, and the named idempotence, catch-up-once, quiet-scan, alert, drill, dry-run and lost-state tests each ran and passed here: ran 39 tests; exit 1; skipped 0; named tests not passing []",
+  "blocker": "CODE gate: 08-audit/checks/J1.py changed since its Sol review (record 399005ea115a, now 18e247c45880)",
   "check_file": "08-audit/checks/J1.py",
-  "checked_at": "2026-11-19T20:50:26Z",
+  "checked_at": "2026-11-20T03:26:27Z",
   "code_gate": {
-    "check_sha256": "399005ea115aee9ab25dea53917496d6448110f0d495d1fa3e840b03e1604820",
+    "check_sha256": "18e247c458806b27819cc781c56b9b043736871ae7985859b031eeac40f241d7",
     "core_ok": false,
-    "core_reason": "BLOCK findings against this file are still open: ['P13-CL-3', 'P13-CL-4', 'P13-CG-3', 'P13-daylib-qc']",
+    "core_reason": "the verifier core changed since its Sol review: ['03-pipelines/verify/astra.py', '03-pipelines/verify/capmeasure.py', '03-pipelines/verify/checklib.py', '03-pipelines/verify/cli.py', '03-pipelines/verify/codegate.py', '03-pipelines/verify/ctx.py']",
     "ok": false,
-    "reason": "BLOCK findings against this file are still open: ['P13-J1-7']"
+    "reason": "08-audit/checks/J1.py changed since its Sol review (record 399005ea115a, now 18e247c45880)"
   },
   "command": "bin/engine verify J1",
   "commands": [
@@ -280,7 +280,7 @@
         "print",
         "gui/501/com.zs.zab.engine.brief"
       ],
-      "output_sha256": "c1de7874d675edd6ed75efae4927fc57ae71f6fa86dd736ae49eb1e69c174b3b",
+      "output_sha256": "494e4ea8719bd6181cef575ffa20ebdd1cf2ca5560e83d740a5d82621334c4cb",
       "output_tail": "\tmanaged = 1\n\t\t\treset = 0\n\t\t\thide = 0\n\t\t\twatching = 1\n\t\t}\n\t}\n\n\tresource coalition = {\n\t\tID = 21237\n\t\ttype = resource\n\t\tstate = active\n\t\tactive count = 1\n\t\tname = com.zs.zab.engine.brief\n\t}\n\n\tjetsam coalition = {\n\t\tID = 21238\n\t\ttype = jetsam\n\t\tstate = active\n\t\tactive count = 1\n\t\tname = com.zs.zab.engine.brief\n\t}\n\n\tspawn type = background (5)\n\tjetsam priority = 40\n\tjetsam memory limit (active) = (unlimited)\n\tjetsam memory limit (inactive) = (unlimited)\n\tjetsamproperties category = daemon\n\tjetsam thread limit = 32\n\tcpumon = default\n\n\tproperties = runatload | low priority i/o | inferred program\n}\n",
       "rc": 0,
       "secs": 0.0,
@@ -306,7 +306,7 @@
         "print",
         "gui/501/com.zs.zab.engine.cut"
       ],
-      "output_sha256": "19e812f96d216e55c420f27aadfcf706bd5b2c1bccca5a2d1498184f0f8b2e85",
+      "output_sha256": "193fb5fb5948cdbdac3af3da4308a4e7a02d8744419ab7c02a749da7658e4a11",
       "output_tail": "\n\t\t\thide = 0\n\t\t\twatching = 1\n\t\t}\n\t}\n\n\tresource coalition = {\n\t\tID = 21239\n\t\ttype = resource\n\t\tstate = active\n\t\tactive count = 1\n\t\tname = com.zs.zab.engine.cut\n\t}\n\n\tjetsam coalition = {\n\t\tID = 21240\n\t\ttype = jetsam\n\t\tstate = active\n\t\tactive count = 1\n\t\tname = com.zs.zab.engine.cut\n\t}\n\n\tspawn type = background (5)\n\tjetsam priority = 40\n\tjetsam memory limit (active) = (unlimited)\n\tjetsam memory limit (inactive) = (unlimited)\n\tjetsamproperties category = daemon\n\tjetsam thread limit = 32\n\tcpumon = default\n\trun interval = 1800 seconds\n\n\tproperties = runatload | low priority i/o | inferred program\n}\n",
       "rc": 0,
       "secs": 0.0,
@@ -332,7 +332,7 @@
         "print",
         "gui/501/com.zs.zab.engine.inbox"
       ],
-      "output_sha256": "1bc6cd5710693beb8d0a6918559709112af54f917baae7ab20668b2b4187a8c1",
+      "output_sha256": "8797b2a8fb9a3d7c16c7f15bd641035655d1ece2eec47688988e8f027c6e8184",
       "output_tail": "\tmanaged = 1\n\t\t\treset = 0\n\t\t\thide = 0\n\t\t\twatching = 1\n\t\t}\n\t}\n\n\tresource coalition = {\n\t\tID = 21241\n\t\ttype = resource\n\t\tstate = active\n\t\tactive count = 1\n\t\tname = com.zs.zab.engine.inbox\n\t}\n\n\tjetsam coalition = {\n\t\tID = 21242\n\t\ttype = jetsam\n\t\tstate = active\n\t\tactive count = 1\n\t\tname = com.zs.zab.engine.inbox\n\t}\n\n\tspawn type = background (5)\n\tjetsam priority = 40\n\tjetsam memory limit (active) = (unlimited)\n\tjetsam memory limit (inactive) = (unlimited)\n\tjetsamproperties category = daemon\n\tjetsam thread limit = 32\n\tcpumon = default\n\n\tproperties = runatload | low priority i/o | inferred program\n}\n",
       "rc": 0,
       "secs": 0.0,
@@ -358,7 +358,7 @@
         "print",
         "gui/501/com.zs.zab.engine.measure"
       ],
-      "output_sha256": "ccfb0feda90566364f192856f3894e926aff8faf8fa201185fa351111a186a3b",
+      "output_sha256": "5bda28dcd63005207c5e8bdf2460c227cee9170137e97287e8d8305b10cffea8",
       "output_tail": "aged = 1\n\t\t\treset = 0\n\t\t\thide = 0\n\t\t\twatching = 1\n\t\t}\n\t}\n\n\tresource coalition = {\n\t\tID = 21243\n\t\ttype = resource\n\t\tstate = active\n\t\tactive count = 1\n\t\tname = com.zs.zab.engine.measure\n\t}\n\n\tjetsam coalition = {\n\t\tID = 21244\n\t\ttype = jetsam\n\t\tstate = active\n\t\tactive count = 1\n\t\tname = com.zs.zab.engine.measure\n\t}\n\n\tspawn type = background (5)\n\tjetsam priority = 40\n\tjetsam memory limit (active) = (unlimited)\n\tjetsam memory limit (inactive) = (unlimited)\n\tjetsamproperties category = daemon\n\tjetsam thread limit = 32\n\tcpumon = default\n\n\tproperties = runatload | low priority i/o | inferred program\n}\n",
       "rc": 0,
       "secs": 0.0,
@@ -384,7 +384,7 @@
         "print",
         "gui/501/com.zs.zab.engine.intel"
       ],
-      "output_sha256": "5e4ff01a7dfa1f47e49a086fc0ee3b7bd50aed197cf83653ab213c2e7a1b2f72",
+      "output_sha256": "5fd3e1023012e548055bab55faacae8a5ef72ae85201c920a807e46c9f4c607b",
       "output_tail": "\tmanaged = 1\n\t\t\treset = 0\n\t\t\thide = 0\n\t\t\twatching = 1\n\t\t}\n\t}\n\n\tresource coalition = {\n\t\tID = 21245\n\t\ttype = resource\n\t\tstate = active\n\t\tactive count = 1\n\t\tname = com.zs.zab.engine.intel\n\t}\n\n\tjetsam coalition = {\n\t\tID = 21246\n\t\ttype = jetsam\n\t\tstate = active\n\t\tactive count = 1\n\t\tname = com.zs.zab.engine.intel\n\t}\n\n\tspawn type = background (5)\n\tjetsam priority = 40\n\tjetsam memory limit (active) = (unlimited)\n\tjetsam memory limit (inactive) = (unlimited)\n\tjetsamproperties category = daemon\n\tjetsam thread limit = 32\n\tcpumon = default\n\n\tproperties = runatload | low priority i/o | inferred program\n}\n",
       "rc": 0,
       "secs": 0.0,
@@ -410,7 +410,7 @@
         "print",
         "gui/501/com.zs.zab.engine.week"
       ],
-      "output_sha256": "260be660e2af87d22d7109a0e6c71e69c1f44e08c368b8665b5bbcb39b9d73b7",
+      "output_sha256": "7199140b7fe839d9152e51ad2b4e97158cdbea71d78c7e06fef25642df055eb5",
       "output_tail": "\t\t\tmanaged = 1\n\t\t\treset = 0\n\t\t\thide = 0\n\t\t\twatching = 1\n\t\t}\n\t}\n\n\tresource coalition = {\n\t\tID = 21247\n\t\ttype = resource\n\t\tstate = active\n\t\tactive count = 1\n\t\tname = com.zs.zab.engine.week\n\t}\n\n\tjetsam coalition = {\n\t\tID = 21248\n\t\ttype = jetsam\n\t\tstate = active\n\t\tactive count = 1\n\t\tname = com.zs.zab.engine.week\n\t}\n\n\tspawn type = background (5)\n\tjetsam priority = 40\n\tjetsam memory limit (active) = (unlimited)\n\tjetsam memory limit (inactive) = (unlimited)\n\tjetsamproperties category = daemon\n\tjetsam thread limit = 32\n\tcpumon = default\n\n\tproperties = runatload | low priority i/o | inferred program\n}\n",
       "rc": 0,
       "secs": 0.0,
@@ -436,7 +436,7 @@
         "print",
         "gui/501/com.zs.zab.engine.aeo"
       ],
-      "output_sha256": "39928fc3e338c5ce0811e6658590a0702eb2c644d64ecd032cd70121a2b220a0",
+      "output_sha256": "52d8658bcb1c109806fb615ab2dbca6d6ef098923b55a11da8044ef7ff137787",
       "output_tail": "0\n\t\t\tmanaged = 1\n\t\t\treset = 0\n\t\t\thide = 0\n\t\t\twatching = 1\n\t\t}\n\t}\n\n\tresource coalition = {\n\t\tID = 21249\n\t\ttype = resource\n\t\tstate = active\n\t\tactive count = 1\n\t\tname = com.zs.zab.engine.aeo\n\t}\n\n\tjetsam coalition = {\n\t\tID = 21250\n\t\ttype = jetsam\n\t\tstate = active\n\t\tactive count = 1\n\t\tname = com.zs.zab.engine.aeo\n\t}\n\n\tspawn type = background (5)\n\tjetsam priority = 40\n\tjetsam memory limit (active) = (unlimited)\n\tjetsam memory limit (inactive) = (unlimited)\n\tjetsamproperties category = daemon\n\tjetsam thread limit = 32\n\tcpumon = default\n\n\tproperties = runatload | low priority i/o | inferred program\n}\n",
       "rc": 0,
       "secs": 0.0,
@@ -462,7 +462,7 @@
         "print",
         "gui/501/com.zs.zab.engine.digest"
       ],
-      "output_sha256": "41688fed61dae0ae3fb7efa54ad4d0bbf96a11bd1d0be1718b9e34c480a8d59a",
+      "output_sha256": "992791c091f007bc5e4c4b2b96e1333eb78e312984f4d881d8b475da33588456",
       "output_tail": "anaged = 1\n\t\t\treset = 0\n\t\t\thide = 0\n\t\t\twatching = 1\n\t\t}\n\t}\n\n\tresource coalition = {\n\t\tID = 21251\n\t\ttype = resource\n\t\tstate = active\n\t\tactive count = 1\n\t\tname = com.zs.zab.engine.digest\n\t}\n\n\tjetsam coalition = {\n\t\tID = 21252\n\t\ttype = jetsam\n\t\tstate = active\n\t\tactive count = 1\n\t\tname = com.zs.zab.engine.digest\n\t}\n\n\tspawn type = background (5)\n\tjetsam priority = 40\n\tjetsam memory limit (active) = (unlimited)\n\tjetsam memory limit (inactive) = (unlimited)\n\tjetsamproperties category = daemon\n\tjetsam thread limit = 32\n\tcpumon = default\n\n\tproperties = runatload | low priority i/o | inferred program\n}\n",
       "rc": 0,
       "secs": 0.0,
@@ -488,7 +488,7 @@
         "print",
         "gui/501/com.zs.zab.engine.verify"
       ],
-      "output_sha256": "6cb1dc3fa65fe9b8108ffeca8bb859a15da65e3065ceade91e4200616969e7d4",
+      "output_sha256": "9e716d851c8893894086213792567c96c915e7577ab775c59eacb761da44fc8d",
       "output_tail": "anaged = 1\n\t\t\treset = 0\n\t\t\thide = 0\n\t\t\twatching = 1\n\t\t}\n\t}\n\n\tresource coalition = {\n\t\tID = 21253\n\t\ttype = resource\n\t\tstate = active\n\t\tactive count = 1\n\t\tname = com.zs.zab.engine.verify\n\t}\n\n\tjetsam coalition = {\n\t\tID = 21254\n\t\ttype = jetsam\n\t\tstate = active\n\t\tactive count = 1\n\t\tname = com.zs.zab.engine.verify\n\t}\n\n\tspawn type = background (5)\n\tjetsam priority = 40\n\tjetsam memory limit (active) = (unlimited)\n\tjetsam memory limit (inactive) = (unlimited)\n\tjetsamproperties category = daemon\n\tjetsam thread limit = 32\n\tcpumon = default\n\n\tproperties = runatload | low priority i/o | inferred program\n}\n",
       "rc": 0,
       "secs": 0.0,
@@ -514,10 +514,26 @@
         "--root",
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine",
         "ops",
+        "readback",
+        "--json"
+      ],
+      "output_sha256": "e26dbe513107217ccd1417e348d91050074eab2ea302485e3619c2da24b1f280",
+      "output_tail": "{\n  \"channel\": \"alerts\",\n  \"matched\": 7,\n  \"problems\": [],\n  \"receipts\": 7,\n  \"verified\": true\n}\n",
+      "rc": 0,
+      "secs": 1.4,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
+        "--root",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine",
+        "ops",
         "jobs",
         "--json"
       ],
-      "output_sha256": "bf5392e708b196898296f3eeac52d3d797ddd911d8e0c651a77d4ead89f87cf2",
+      "output_sha256": "c9771217503c87d842bc1ca1b5cef10997c6dead68b0a942cf0d81bd6da7d758",
       "output_tail": "teps\": [\n      \"engine aeo track --record\"\n    ],\n    \"summary\": \"P7 AEO check\"\n  },\n  {\n    \"catch_up_h\": 48,\n    \"job\": \"digest\",\n    \"label\": \"com.zs.zab.engine.digest\",\n    \"quiet_check\": null,\n    \"schedule\": \"Friday 15:00\",\n    \"steps\": [\n      \"engine digest build --post\"\n    ],\n    \"summary\": \"P9 Friday digest\"\n  },\n  {\n    \"catch_up_h\": 24,\n    \"job\": \"verify\",\n    \"label\": \"com.zs.zab.engine.verify\",\n    \"quiet_check\": null,\n    \"schedule\": \"daily 23:00\",\n    \"steps\": [\n      \"engine verify --all\"\n    ],\n    \"summary\": \"engine verify --all; a score drop posts to #agent-alerts\"\n  }\n]\n",
       "rc": 0,
       "secs": 0.1,
@@ -597,9 +613,9 @@
         "run",
         "--help"
       ],
-      "output_sha256": "0ede687fd4593f4865a38b9ef6ecf14c893e7862fed77a1e8c1e767f7a54eaa5",
-      "output_tail": "\nusage: engine measure [-h] <command> ...\nengine measure: error: argument <command>: invalid choice: 'run' (choose from import, close-windows, status, verify)\n",
-      "rc": 2,
+      "output_sha256": "f3e22181d5194aa56e1eb433e5495302ee14939630158f83f6c6475dce6a916d",
+      "output_tail": "usage: engine measure run [-h] [--due] [--rehearsal] [--now NOW]\n\noptions:\n  -h, --help   show this help message and exit\n  --due        only windows that have closed by now (the default and only\n               mode)\n  --rehearsal\n  --now NOW    ISO time to use as now (default: the clock)\n",
+      "rc": 0,
       "secs": 0.1,
       "timed_out": false,
       "truncated": false
@@ -626,12 +642,12 @@
         "--root",
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine",
         "learn",
-        "weekly",
+        "build",
         "--help"
       ],
-      "output_sha256": "859abcd62af21c1a986030f3e83901de9e11f6589d8a9cb22041ab7e6948934b",
-      "output_tail": "\nusage: engine learn [-h] <command> ...\nengine learn: error: argument <command>: invalid choice: 'weekly' (choose from review, dashboard, spotcheck, verify, build)\n",
-      "rc": 2,
+      "output_sha256": "01cbf186bc213f8cbafbea8cce23fcf8b0989d4cf305afcf91a97c7d044c9296",
+      "output_tail": "usage: engine learn build [-h] [--rehearsal] [--now NOW] [--out OUT]\n\noptions:\n  -h, --help   show this help message and exit\n  --rehearsal\n  --now NOW    ISO time to use as now (default: the clock)\n  --out OUT    output folder (default: 07-outputs/acceptance-01/learning with\n               --rehearsal, else 07-outputs/learning/<week>)\n",
+      "rc": 0,
       "secs": 0.1,
       "timed_out": false,
       "truncated": false
@@ -724,7 +740,7 @@
         "status",
         "--json"
       ],
-      "output_sha256": "d2fac09007d64bb73ab20e9653b0005aa5c7d8612f12036544de74e8de8c6577",
+      "output_sha256": "ad1e0b26d93311ec19b4de6d45eb00b78523c1cf66f873d69bf5947c44effef7",
       "output_tail": "chd\": {\n        \"last_exit_code\": \"0\",\n        \"path\": \"/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.verify.plist\",\n        \"program\": \"/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine\",\n        \"runs\": \"1\",\n        \"state\": \"not running\"\n      },\n      \"loaded\": true,\n      \"next_slot\": \"2026-11-19T23:00:00\",\n      \"plist_lint\": true,\n      \"plist_lint_msg\": \"/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.verify.plist: OK\",\n      \"points_at_this_root\": true,\n      \"watermark\": \"2026-11-18\"\n    }\n  ],\n  \"ok\": true\n}\n",
       "rc": 0,
       "secs": 0.2,
@@ -741,10 +757,10 @@
         "ops",
         "-v"
       ],
-      "output_sha256": "3d158b84f79522b77ad59f379ee6d1b7c3cceea73b4a8ec758860bfb46e43503",
-      "output_tail": "s-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/ops/tests/test_ops.py\", line 463, in test_every_step_with_a_built_pipeline_parses_with_the_real_parser\n    self.fail(f\"job {job.name}: `engine {' '.join(argv)}` is refused by its parser (exit {exc.code})\")\nAssertionError: job cut: `engine cut run --new-only` is refused by its parser (exit 2)\n\n----------------------------------------------------------------------\nRan 39 tests in 5.563s\n\nFAILED (failures=1)\n\nusage: engine cut run [-h] --day DAY [--no-model]\nengine cut run: error: the following arguments are required: --day\n",
-      "rc": 1,
-      "secs": 5.7,
+      "output_sha256": "9fea92c6c4045c08826825ad9d15701bfcc1200f265a0c9fc47d1e4186b0350a",
+      "output_tail": "es_are_followed_and_only_history_is_called) ... ok\ntest_catch_up_plan (ops.tests.test_ops.TestSlots.test_catch_up_plan) ... ok\ntest_interval_slots_stay_in_the_window (ops.tests.test_ops.TestSlots.test_interval_slots_stay_in_the_window) ... ok\ntest_keys_and_parse (ops.tests.test_ops.TestSlots.test_keys_and_parse) ... ok\ntest_next_slot (ops.tests.test_ops.TestSlots.test_next_slot) ... ok\ntest_weekly_slot_is_only_its_weekday (ops.tests.test_ops.TestSlots.test_weekly_slot_is_only_its_weekday) ... ok\n\n----------------------------------------------------------------------\nRan 48 tests in 6.443s\n\nOK\n",
+      "rc": 0,
+      "secs": 6.6,
       "timed_out": false,
       "truncated": false
     }
@@ -752,12 +768,12 @@
   "id": "J1",
   "inputs": {
     "03-pipelines/ops/alert.py": "b5b2be9e8481e0c395ea8fa9d85716ec56cda6de937fc44d8d4d19a10d1bcec0",
-    "data/runs.jsonl": "3176ba02cab81feab26043fe21213feec628492311831a0da73bfd83f505e172"
+    "data/runs.jsonl": "c723760703ae96e5c767074753649ec6ba1937f14737e74c356a94c5de01f5bf"
   },
-  "inputs_sha256": "f92d4cf337cb96a714bfe6ba8c80e0c09be4ddb25eab3537b7be0c78797bb3b5",
+  "inputs_sha256": "1ec02873e6c6aac975e6219449d4a9af6bec1ed1268c00a00e6c6f5bc32151fa",
   "judge": "CMD",
   "kind": "row",
-  "observed": "ok the nine plists com.zs.zab.engine.<job>.plist exist in 02-stack/launchd/ and each passes plutil -lint run here (9 read; problems []); ok each Label equals its file name and each runs `bin/engine ops run <job>` for its own job (label []; args []); ok each schedule equals the ops PIPELINE.md table (brief 06:30, cut on a drop in assets/raw, inbox every 30 min 07:00-22:00 as 31 triggers, measure 21:00, intel Sun 18:00, week Mon 07:00, aeo Wed 07:00, digest Fri 15:00, verify 23:00) ([]); ok launchctl print (run here) shows all nine labels loaded in gui/<uid>, each from its ~/Library/LaunchAgents plist, running `<this root>/bin/engine ops run <job>` (not loaded or loaded from elsewhere []); ok the installed plists in ~/Library/LaunchAgents lint, run `<this root>/bin/engine ops run <job>` and equal the 02-stack/launchd template filled for this root (same schedule, no Disabled) (missing or bad []; wrong argv []); ok each job has a persisted state file with an installed_at time and a watermark that is a real slot key of that job and either the install baseline or the newest slot a real run closed in the runs table (cut keeps per-drop keys) (state dir 9ddbc6c6a3; problems []); ok the Monday job's dry run wrote runs rows (a start and an end under one run id, same Monday slot, status ok, dry_run true, zero model calls and no model_call row) (1 complete dry runs of 1 dry end rows; slots ['2026-11-16']); ok a dry run left the week watermark alone (the watermark is the install baseline or the newest slot a real run closed, never a dry-run slot alone) (week watermark 2026-11-16; written by a run False; real closed slots []); ok failure alerts go to #agent-alerts (alert.py sends to the alerts channel) and every receipt either posted (sent true, a Slack ts) or was a rate-limit skip; each is a single line that names its job, slot and a non-empty log file that exists (19 receipts, 6 sent with ts, 13 rate-limit skips; bad receipts []; missing logs []; alerts channel in alert.py True); ok at least one alert came from the forced-failure drill (tagged [drill]), proving the path without a real failure (3 drill lines); ok a repeated failure of the same slot is rate-limited: no real slot posted twice within the window, and a slot that failed again has a 'skipped (sent within ...)' receipt (13 suppressed; 1 real slots failed more than once; posted twice []); ok quiet inbox scans are recorded (the model step is quiet_skip) with model_calls 0 and no model_call row under the same run id (12 quiet runs; bad []); FAIL every step of every job names a command and flags that the real parser accepts (`engine <pipeline> <command> --help` run here; every flag a whole option of that command, no stray arguments) (9 jobs; [\"cut: `engine cut run --new-only` (exit 0; ['--new-only'])\", \"measure: `engine measure run --due` (exit 2; ['--due'])\", \"week: `engine learn weekly` (exit 2; engine learn: error: argument <command>: invalid choice: 'weekly' (choose from review, das)\"]); FAIL no job'",
+  "observed": "ok the nine plists com.zs.zab.engine.<job>.plist exist in 02-stack/launchd/ and each passes plutil -lint run here (9 read; problems []); ok each Label equals its file name and each runs `bin/engine ops run <job>` for its own job (label []; args []); ok each schedule equals the ops PIPELINE.md table (brief 06:30, cut on a drop in assets/raw, inbox every 30 min 07:00-22:00 as 31 triggers, measure 21:00, intel Sun 18:00, week Mon 07:00, aeo Wed 07:00, digest Fri 15:00, verify 23:00) ([]); ok launchctl print (run here) shows all nine labels loaded in gui/<uid>, each from its ~/Library/LaunchAgents plist, running `<this root>/bin/engine ops run <job>` (not loaded or loaded from elsewhere []); ok the installed plists in ~/Library/LaunchAgents lint, run `<this root>/bin/engine ops run <job>` and equal the 02-stack/launchd template filled for this root (same schedule, no Disabled) (missing or bad []; wrong argv []); ok each job has a persisted state file with an installed_at time and a watermark that is a real slot key of that job and either the install baseline or the newest slot a real run closed in the runs table (cut keeps per-drop keys) (state dir 9ddbc6c6a3; problems []); ok the Monday job's dry run wrote runs rows (a start and an end under one run id, same Monday slot, status ok, dry_run true, zero model calls and no model_call row) (1 complete dry runs of 1 dry end rows; slots ['2026-11-16']); ok a dry run left the week watermark alone (the watermark is the install baseline or the newest slot a real run closed, never a dry-run slot alone) (week watermark 2026-11-16; written by a run False; real closed slots []); ok failure alerts go to #agent-alerts (alert.py sends to the alerts channel) and every receipt either posted (sent true, a Slack ts) or was a rate-limit skip; each is a single line that names its job, slot and a non-empty log file that exists (22 receipts, 7 sent with ts, 15 rate-limit skips; bad receipts []; missing logs []; alerts channel in alert.py True); ok every sent alert receipt is read back from Slack #agent-alerts (conversations.history by ts, run here with the bot token from ZS Vault): the message exists and carries the receipt's line (readback rc 0; 7 of 7 receipts matched in Slack; receipts here 7; problems []); ok at least one alert came from the forced-failure drill (tagged [drill]), proving the path without a real failure (3 drill lines); ok a repeated failure of the same slot is rate-limited: no real slot posted twice within the window, and a slot that failed again has a 'skipped (sent within ...)' receipt (15 suppressed; 2 real slots failed more than once; posted twice []); ok quiet inbox scans are recorded (the model step is quiet_skip) with model_calls 0 and no model_call row under the same run id (25 quiet runs; bad []); ok every step of every job names a command and flags that the real parser accepts (`engine <pipeline> <command> --help` run here; every flag a whole option of that command, no stray arguments) (9 jobs",
   "parts": [
     {
       "detail": "9 read; problems []",
@@ -800,8 +816,13 @@
       "ok": true
     },
     {
-      "detail": "19 receipts, 6 sent with ts, 13 rate-limit skips; bad receipts []; missing logs []; alerts channel in alert.py True",
+      "detail": "22 receipts, 7 sent with ts, 15 rate-limit skips; bad receipts []; missing logs []; alerts channel in alert.py True",
       "name": "failure alerts go to #agent-alerts (alert.py sends to the alerts channel) and every receipt either posted (sent true, a Slack ts) or was a rate-limit skip; each is a single line that names its job, slot and a non-empty log file that exists",
+      "ok": true
+    },
+    {
+      "detail": "readback rc 0; 7 of 7 receipts matched in Slack; receipts here 7; problems []",
+      "name": "every sent alert receipt is read back from Slack #agent-alerts (conversations.history by ts, run here with the bot token from ZS Vault): the message exists and carries the receipt's line",
       "ok": true
     },
     {
@@ -810,24 +831,24 @@
       "ok": true
     },
     {
-      "detail": "13 suppressed; 1 real slots failed more than once; posted twice []",
+      "detail": "15 suppressed; 2 real slots failed more than once; posted twice []",
       "name": "a repeated failure of the same slot is rate-limited: no real slot posted twice within the window, and a slot that failed again has a 'skipped (sent within ...)' receipt",
       "ok": true
     },
     {
-      "detail": "12 quiet runs; bad []",
+      "detail": "25 quiet runs; bad []",
       "name": "quiet inbox scans are recorded (the model step is quiet_skip) with model_calls 0 and no model_call row under the same run id",
       "ok": true
     },
     {
-      "detail": "9 jobs; [\"cut: `engine cut run --new-only` (exit 0; ['--new-only'])\", \"measure: `engine measure run --due` (exit 2; ['--due'])\", \"week: `engine learn weekly` (exit 2; engine learn: error: argument <command>: invalid choice: 'weekly' (choose from review, das)\"]",
+      "detail": "9 jobs; []",
       "name": "every step of every job names a command and flags that the real parser accepts (`engine <pipeline> <command> --help` run here; every flag a whole option of that command, no stray arguments)",
-      "ok": false
+      "ok": true
     },
     {
-      "detail": "failing now: ['brief (failed)', 'cut (failed)']",
+      "detail": "failing now: []",
       "name": "no job's latest real run (recomputed from data/runs.jsonl) ends in anything but ok or skipped (a job that fails every time is alerting correctly but is not a working job)",
-      "ok": false
+      "ok": true
     },
     {
       "detail": "exit 0",
@@ -835,18 +856,18 @@
       "ok": true
     },
     {
-      "detail": "ran 39 tests; exit 1; skipped 0; named tests not passing []",
+      "detail": "ran 48 tests; exit 0; skipped 0; named tests not passing []",
       "name": "engine test --only ops -v: at least 30 tests, none skipped, and the named idempotence, catch-up-once, quiet-scan, alert, drill, dry-run and lost-state tests each ran and passed here",
-      "ok": false
+      "ok": true
     }
   ],
   "passed": false,
   "points": 0,
   "proof": "`A/checks/J1.json`, `02-stack/launchd/`",
   "requirement": "Nine launchd plists `com.zs.zab.engine.*` exist in `02-stack/launchd/`, pass `plutil -lint`, and are installed and loaded (`launchctl print` shows each). Each job is idempotent, persists its slot date and last-success watermark, and catches up once after a sleep. A failed job posts one line to `#agent-alerts` with a log path (receipt). Dry-run of the Monday job writes `runs` rows. A quiet scan makes no model call.",
-  "run_id": "verify-20261119T204242Z-ad9d",
-  "seconds": 6.3,
+  "run_id": "verify-20261120T032616Z-1b8f",
+  "seconds": 9.7,
   "status": "fail",
   "weight": 2,
-  "would_pass_without_code_gate": false
+  "would_pass_without_code_gate": true
 }

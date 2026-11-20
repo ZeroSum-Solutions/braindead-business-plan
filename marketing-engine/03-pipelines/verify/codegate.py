@@ -15,7 +15,7 @@ A forged record needs a forged transcript; the transcript is a Codex session log
 
 Two checks keep a builder from writing the evidence it is judged by:
   * the transcript's `session id:` must name a real session in the Codex session store (`~/.codex/sessions`, outside every
-    audited file; `ZS_CODEX_SESSIONS` overrides it): the stored session's model is Sol, its sandbox read-only, it
+    audited file; `ZS_CODEX_SESSIONS` overrides it only in the engine test run): the stored session's model is Sol, its sandbox read-only, it
     completed, and its final message is the final message in the transcript;
   * a `fixed-after-escalation` record needs, besides the escalation transcript that closed the findings, a
     `confirm_transcript` of a Sol session whose final message names the token of the FINAL bytes and ends
@@ -138,15 +138,37 @@ def _final(txt: str) -> str:
 
 
 
+def _under_tests() -> bool:
+    """True only when this process is the engine's own test run (`engine test`, `python -m unittest`). A verify run, a check
+    or a script the builder starts never is, so the environment cannot swap in a store of fabricated sessions there."""
+    import sys
+    a = [os.path.basename(x) for x in sys.argv[:3]]
+    return "unittest" in sys.modules and (a[:1] == ["unittest"] or a[:1] == ["__main__.py"] or "test" in a[1:2])
+
+
 def _sessions_dir() -> Path:
-    return Path(os.environ.get("ZS_CODEX_SESSIONS") or (Path.home() / ".codex" / "sessions"))
+    """The Codex session store: `~/.codex/sessions`. `ZS_CODEX_SESSIONS` replaces it only inside the engine's own test run."""
+    override = os.environ.get("ZS_CODEX_SESSIONS") if _under_tests() else None
+    return Path(override or (Path.home() / ".codex" / "sessions"))
+
+
+def _inside(path: Path, root: Path | None) -> bool:
+    """True when `path` (symlinks resolved) is the audited tree or sits under it. A session store a builder can write is not
+    evidence, so a store, or one rollout file, that lives in the repo being audited is never accepted."""
+    if root is None:
+        return False
+    try:
+        Path(path).resolve().relative_to(Path(root).resolve())
+    except ValueError:
+        return False
+    return True
 
 
 def _norm(s: str) -> str:
     return re.sub(r"\s+", " ", s or "").strip()
 
 
-def _authenticate_session(txt: str) -> tuple[bool, str]:
+def _authenticate_session(txt: str, root: Path | None = None, model_expected: str = SOL_MODEL) -> tuple[bool, str]:
     """The transcript is the record of a real Sol session: its session id exists in the Codex session store, the stored session
     ran gpt-6.1-sol in a read-only sandbox and completed, and the stored final message is the transcript's final message."""
     m = re.search(r"^session id:\s*([0-9a-f-]{36})\s*$", txt[:4000], re.M)
@@ -154,9 +176,13 @@ def _authenticate_session(txt: str) -> tuple[bool, str]:
         return False, "the transcript header has no session id"
     sid = m.group(1)
     base = _sessions_dir()
+    if _inside(base, root):
+        return False, f"the Codex session store ({base}) is inside the audited repo: a store the builder can write proves nothing"
     hits = sorted(base.glob(f"*/*/*/rollout-*-{sid}.jsonl")) if base.is_dir() else []
     if len(hits) != 1:
         return False, f"session {sid[:8]} is not in the Codex session store ({base}): the review cannot be authenticated"
+    if _inside(hits[0], root):
+        return False, f"session {sid[:8]} resolves to a file inside the audited repo (a link out of the store): refused"
     model = sandbox = last = None
     done = False
     meta_id = None
@@ -180,8 +206,8 @@ def _authenticate_session(txt: str) -> tuple[bool, str]:
         return False, f"the stored session cannot be read: {exc}"
     if meta_id != sid:
         return False, "the stored session id does not match the transcript"
-    if model != SOL_MODEL or sandbox != "read-only":
-        return False, f"the stored session ran {model!r} in {sandbox!r}, not {SOL_MODEL} read-only"
+    if model != model_expected or sandbox != "read-only":
+        return False, f"the stored session ran {model!r} in {sandbox!r}, not {model_expected} read-only"
     if not done or not isinstance(last, str) or not last.strip():
         return False, "the stored session never completed with a final message"
     fin = _final(txt)[len("\ncodex\n"):]
@@ -211,7 +237,7 @@ def _check_transcript(root: Path, rec: dict, need_token: str | None, field: str 
         return False, f"the transcript header is not a {SOL_MODEL} session"
     if "sandbox: read-only" not in head:
         return False, "the transcript is not from a read-only review session"
-    ok, why = _authenticate_session(txt)
+    ok, why = _authenticate_session(txt, root)
     if not ok:
         return False, why
     if need_token is not None:

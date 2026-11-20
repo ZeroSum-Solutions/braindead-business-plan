@@ -107,20 +107,22 @@ def qc_pack(pack: Path, work: Path, *, root: Path | None = None, hyp: list[dict]
     return doc
 
 
-_FRAME_HIT = re.compile(r"^frame at (\d+(?:\.\d+)?)s: banned phrase")
+_FRAME_HIT = re.compile(r"^frame at (\d+(?:\.\d+)?)s: (banned phrase|shows a price)")
 
 
 def confirm_banned_frames(final: Path, findings: list[str], pol, hg7, work: Path) -> tuple[list[str], list[str]]:
     """The 1 fps OCR pass reads dim terminal text noisily ('result: PASS' came back as 'results P', which hit the banned word 'results').
     A banned-phrase hit on a frame stands only when a second read of the same frame (2x upscale, grey, two page modes) finds a banned
-    phrase again. Price and name hits and everything else are never second-guessed. Unconfirmed hits are listed in qc.json, never dropped silently."""
+    phrase again. The same holds for a price hit (P13-D8-7: a dim cursor glyph came back as '€ 0' in one render of three identical edits and failed the
+    cut with rule 3; a price that is really on screen is large text and reads again on the second pass). Name hits and everything else are never
+    second-guessed. Unconfirmed hits are listed in qc.json, never dropped silently."""
     kept, dropped = [], []
     for f in findings:
         m = _FRAME_HIT.match(f)
         if not m:
             kept.append(f)
             continue
-        t = float(m.group(1))
+        t, kind = float(m.group(1)), ("banned" if m.group(2) == "banned phrase" else "price")
         png = work / f"reread-{t:.1f}.png"
         envx = envsafe.tool_env()
         subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", f"{t:.3f}", "-i", str(final), "-frames:v", "1",
@@ -128,7 +130,7 @@ def confirm_banned_frames(final: Path, findings: list[str], pol, hg7, work: Path
         again = []
         for psm in ("6", "11"):
             r = subprocess.run(["tesseract", str(png), "-", "--psm", psm], env=envx, capture_output=True, text=True, timeout=120)
-            again += [x for x in hg7.scan_text(r.stdout or "", pol, f"frame at {t:g}s") if "banned" in x]
+            again += [x for x in hg7.scan_text(r.stdout or "", pol, f"frame at {t:g}s") if kind in x]
         (kept if again else dropped).append(f)
         png.unlink(missing_ok=True)
     return kept, dropped

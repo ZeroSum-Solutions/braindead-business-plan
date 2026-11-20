@@ -1,0 +1,21 @@
+{
+ "type": "motion",
+ "brief_topic": "A contact sheet of UI animations, five frames per row, for a phone interface.",
+ "controls": [
+  {
+   "id": "motion-slop-1-gradient-fade",
+   "recipe": "gradient-fade: rows of generic fade-in text on a purple gradient with the same layout in all five frames; drawn by capture.py",
+   "file": "slop-1.png"
+  },
+  {
+   "id": "motion-slop-2-dense-low-contrast",
+   "recipe": "dense-low-contrast: rows of dense small light-grey text on a light background, no change between frames; drawn by capture.py",
+   "file": "slop-2.png"
+  },
+  {
+   "id": "motion-slop-3-default-template",
+   "recipe": "default-template: rows of a placeholder logo, headline, image box and default blue button, static across frames; drawn by capture.py",
+   "file": "slop-3.png"
+  }
+ ]
+}

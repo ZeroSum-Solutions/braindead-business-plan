@@ -6,24 +6,35 @@ prompt_id: 6
 published: 2026-11-19
 modified: 2026-11-19
 ---
-# Following up on bridal and custom jewelry enquiries
+# How can a jewelry store follow up on bridal and custom enquiries without losing any?
 
-## How can a jewelry store follow up on bridal and custom enquiries automatically?
-Zero Sum Solutions brings bridal and custom enquiries from DMs, email and your website form into one inbox, with a consult booking page and quote follow-up, inside the tools you already use. An open quote that goes quiet comes back to your list on a date you set. Nothing chases a client without your say.
-
-DMs, email and the website form land in one place, with who answered and when.
-
-Zero Sum starts with one inbox for enquiries, a consult booking page and follow-up on open quotes.
+[Zero Sum Solutions](https://zerosumsolutions.com/), a business systems studio in Los Angeles, brings bridal and custom enquiries from DMs, email and your website form into one inbox, with a consult booking page and quote follow-up. The work happens inside the tools you already pay for: your online store, your point of sale, email and the social accounts your enquiries come from.
 
 ## Where do bridal and custom enquiries get lost?
 A bridal or custom piece starts with one message. It can arrive as an Instagram DM, an email or the form on your website. Following each one to a consult and then to a quote depends on someone remembering. The ones that slip are the ones you never hear about.
 
-In one scene, a quote goes out, the couple goes quiet, and nobody follows up because nobody owns it.
+- A couple asks about a custom ring by DM on Saturday, and on Tuesday nobody is sure who answered.
+- A quote goes out, the couple goes quiet, and nobody follows up, because nobody owns it.
 
-## What does a consult booking page for a jeweler include?
-The consult booking page comes with a confirmation and a reminder before the visit. Consult times live in one person's phone, and when that person is off, nobody can book one. A consult booking page is one of the three things it starts with.
+## What does it set up, step by step?
+It starts with three things. DMs, email and the website form land in one place, with who answered and when. A booking page for consults comes with a confirmation and a reminder before the visit. An open quote that goes quiet comes back to your list on a date you set.
 
-## What does it work inside, and what access does it need?
-It works inside the tools you already pay for: your online store, your point of sale, email and the social accounts your enquiries come from. Read-only access comes first, and write access comes only for a build you approved. Zero Sum says there is no new system for your staff to learn first.
+- Nothing chases a client without your say.
+- A reply can wait as a draft until someone on your team approves it.
+- A free 30-minute call with Devin comes first.
+- Next comes a [read-only check](https://zerosumsolutions.com/process): five hours on your own systems, with a live sample, a written go or no-go and a fixed quote.
+- Before building, you and Devin agree the tests the workflow must pass.
 
-A reply can wait as a draft until someone on your team approves it.
+## What does it cost in time and money?
+The aim is a working first workflow within four weeks. Dates depend on access to your systems and are set in your quote. Every project gets a fixed quote before work starts. Hosting, model usage and software are billed at cost and disclosed before signing.
+
+- Online orders can be a later milestone, quoted on its own.
+
+## Do I have to change my software?
+You do not have to change software. There is no new system for your staff to learn first. If one of the tools will not allow outside access, the read-only check finds that out before any build starts. Read-only access comes first, and write access comes only for a build you approved.
+
+## Who is this for, and who is it not for?
+It is for owner-led jewelers who do bridal and custom work. It is not for a business that wants to replace all its software at once. It is not for a business that wants a fixed price for the whole business before anyone has looked at it.
+
+## What if it does not work?
+There are two exits. If your software blocks access during the check, the work stops there and you get the reason in writing. If the build fails the tests you agreed, Devin has 10 business days to fix it; if it still fails, that milestone's fee is refunded.

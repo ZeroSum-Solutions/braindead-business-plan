@@ -1,0 +1,10 @@
+{
+  "ai_disclosure": "Scripts drafted by Claude Sonnet 5.5 and Opus 5.5, hook variants by Claude Sonnet 5.5 (DeepSeek was not approved for this batch), reviewed by GPT-6.1 Sol and Gemini 4 Carbon.",
+  "inputs": [
+    "https://github.com/ZeroSum-Solutions/zs-agent-business/blob/main/meeting/decisions.md",
+    "marketing-engine/data/hooks.jsonl (outlier hooks, structure only)"
+  ],
+  "licence": "Our own work",
+  "scope": "internal draft until a person approves each script",
+  "source": "Our own build record, mined into events and scripted by models; outlier hooks shape a line and are never copied."
+}

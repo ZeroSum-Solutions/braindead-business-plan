@@ -1,0 +1,222 @@
+{
+  "family": "openai",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Should you trust a product before you pay for it?",
+          "note": "The rhetorical question delays the actual decision and triggers the opening cap."
+        },
+        "pacing_structure": {
+          "at": "There's one catch, and we want to be upfront about it.",
+          "note": "This introduces a clear turn toward data deletion, followed by a relevant closing choice, but the script would substantially exceed 35 seconds at a natural pace."
+        },
+        "phone_readability": {
+          "at": "You pay up front.",
+          "note": "Short sentences and familiar words make the payment sequence easy to follow by ear."
+        },
+        "truthful_proof": {
+          "at": "We think that's fair, but it does mean you can't get it back.",
+          "note": "The core policy matches the brief, but permanent irrecoverability goes beyond the supplied fact that a refund deletes account data."
+        },
+        "visual_continuity": {
+          "at": "When we refund you, we also delete your account data.",
+          "note": "The refund explanation leads directly into its consequence. The later uncertainty adds a small digression."
+        },
+        "voice": {
+          "at": "We're not sure it's the right call yet.",
+          "note": "The uncertainty sounds human, but the speaker gives no particular reason for the decision that would distinguish this team."
+        }
+      },
+      "last_third": "The ending admits uncertainty and asks a concrete trial-versus-refund question without an engagement request.",
+      "last_third_at": "We're not sure it's the right call yet. We'll find out as we go.",
+      "saw": "A gives a spoken explanation of the refund decision, data deletion, uncertainty and a closing question, without a shot plan.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hey everyone, welcome to Day 6 of building our company in public.",
+          "note": "The greeting and episode introduction consume the first sentence before the stranger learns the decision."
+        },
+        "pacing_structure": {
+          "at": "If you found this helpful, like and follow for Day 7.",
+          "note": "The deletion consequence supplies a turn, but the ending diverts into promotion before its question, and the script runs long for 35 seconds."
+        },
+        "phone_readability": {
+          "at": "One thing to know: a refund deletes your account data.",
+          "note": "The consequence is plain and easy to hear. The repeated slogan rhythm sounds rehearsed."
+        },
+        "truthful_proof": {
+          "at": "It is simple. It is clear. It is fair.",
+          "note": "The policy details are concrete, but the blanket fairness claim is asserted without evidence that resolves the upfront-payment and deletion trade-offs."
+        },
+        "visual_continuity": {
+          "at": "Simple, because you pay and you try it.",
+          "note": "The script repeats the preceding three-part slogan as explanations; the slogan could disappear without leaving a gap."
+        },
+        "voice": {
+          "at": "Thanks for following along as we build, one day at a time.",
+          "note": "The corporate closing and slogan structure could belong to almost any company, triggering the voice cap."
+        }
+      },
+      "last_third": "The closing shifts from the specific deletion consequence to thanks and a like-and-follow request before asking its question.",
+      "last_third_at": "If you found this helpful, like and follow for Day 7.",
+      "saw": "B explains the refund policy through repeated fairness slogans and ends with a follow request and a question, without a shot plan.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Our refund has one catch.",
+          "note": "The first sentence establishes the refund issue and a reason to listen, but leaves the speaker and company unidentified."
+        },
+        "pacing_structure": {
+          "at": "0:30-0:35 builder looks at camera and asks the closing question.",
+          "note": "The short script has a workable 35-second shape: hook, decision, deletion reveal and closing choice. The pricing insert weakens the final stretch."
+        },
+        "phone_readability": {
+          "at": "The catch: if you take the refund, your account data is deleted.",
+          "note": "The consequence is direct and easy to follow aloud. The later phrase 'tier price' needs plainer wording."
+        },
+        "truthful_proof": {
+          "at": "We rejected a cheaper first month and a higher one.",
+          "note": "The pricing decisions are absent from the supplied brief. A source link and proposed log shots do not establish those additional claims in the material shown."
+        },
+        "visual_continuity": {
+          "at": "Our rule sets the first month at the tier price.",
+          "note": "This jumps from account deletion to pricing without explaining the connection; the pricing passage could be removed without breaking the refund story."
+        },
+        "voice": {
+          "at": "We said no to a free trial.",
+          "note": "The blunt statement sounds like a maker reporting a choice, but the procedural account never reveals a distinctive personal reason."
+        }
+      },
+      "last_third": "The final shot returns to a specific trial-versus-refund question, although the preceding rejected-price insert distracts from that choice.",
+      "last_third_at": "5. Medium shot: builder looking directly into the phone lens and speaking the closing question (0:30-0:35).",
+      "saw": "C supplies a timed script and phone shot plan about the refund decision, with additional first-month pricing claims and decision-log inserts.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 3
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "This is the most game-changing decision we've ever made, and it's revolutionary for how people try software!",
+          "note": "The stock hype withholds the actual decision and gives a stranger no concrete reason to believe its importance."
+        },
+        "pacing_structure": {
+          "at": "And yes, a refund deletes your account data, so it's a clean, total reset.",
+          "note": "Deletion could be the turn, but it is immediately glossed over and followed by more hype before the closing question."
+        },
+        "phone_readability": {
+          "at": "If you don't love it, you ask, and you get your money back.",
+          "note": "The refund sentence is easy to say, but the long, adjective-heavy opening makes the delivery breathless."
+        },
+        "truthful_proof": {
+          "at": "it's the best way to try anything on the market.",
+          "note": "The market-wide superiority claim has no support. The script also omits the material 14-day refund limit."
+        },
+        "visual_continuity": {
+          "at": "so it's a clean, total reset.",
+          "note": "The script turns data loss into a positive slogan without establishing that interpretation; repeated superiority claims add no necessary progression."
+        },
+        "voice": {
+          "at": "Trust us, nothing else comes close.",
+          "note": "This is interchangeable advertising language with no recognisable maker's reasoning or uncertainty."
+        }
+      },
+      "last_third": "The closing makes unsupported claims about changing the market before asking the otherwise relevant trial-versus-refund question.",
+      "last_third_at": "Trust us, nothing else comes close.",
+      "saw": "D describes a refund promise and data deletion through repeated superlatives, omits the 14-day limit and supplies no shot plan.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Stop scrolling, because this one is for you.",
+          "note": "The explicit stock hook gives no subject, speaker identity or concrete reason to listen."
+        },
+        "pacing_structure": {
+          "at": "Here is what I have learned:",
+          "note": "The promised decision becomes a general lesson, with no concrete turn or payoff; the closing trust question cannot resolve the missing event."
+        },
+        "phone_readability": {
+          "at": "Every small choice adds up over time, and trust is hard to earn but easy to lose.",
+          "note": "The words are familiar, but linked abstractions and repeated advice make the script harder to retain by ear."
+        },
+        "truthful_proof": {
+          "at": "That is how real businesses grow, one decision at a time.",
+          "note": "The growth claim has no supporting example or result, and the actual event from the brief never appears."
+        },
+        "visual_continuity": {
+          "at": "Make choices that build trust. Be honest, be clear, and don't overcomplicate things.",
+          "note": "These adjacent maxims repeat a theme without advancing an event; either could be removed without leaving a gap."
+        },
+        "voice": {
+          "at": "So whatever you are building, keep it simple, put people first, and stay consistent.",
+          "note": "The generic advice could be spoken by any business account and contains no particular experience or point of view."
+        }
+      },
+      "last_third": "The ending repeats broad business advice and asks a generic trust question without returning to a specific decision.",
+      "last_third_at": "That is how real businesses grow, one decision at a time.",
+      "saw": "E offers general advice about customer trust without stating the refund decision, the 14-day period or data deletion, and includes no shot plan.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    }
+  },
+  "judge": "sol",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 108.743
+  },
+  "modality": "text",
+  "model": "gpt-6.1-sol",
+  "pack_id": "run-script-9387e8ed",
+  "pack_sha256": "53b8dbedeb0d523fd66e6bbe7e3acd08c39e00975476ddbc78254055a288dc4f",
+  "ranking": [
+    "C",
+    "A",
+    "B",
+    "D",
+    "E"
+  ],
+  "run_id": "judge-20261120T032759Z-47e9f9"
+}

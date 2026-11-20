@@ -1,0 +1,58 @@
+{
+  "audio_provenance": {
+    "audio_stream": {
+      "channels": 1,
+      "codec": "aac",
+      "duration_s": 215.15,
+      "sample_rate": 48000
+    },
+    "lag_s": 0.0,
+    "matched": true,
+    "method": "Pearson r of the 20 ms loudness envelope (dB) of the source audio against the synthetic master, best lag within +-0.25 s, match at r >= 0.9",
+    "r": 1.0,
+    "schema": "audio-provenance-v1",
+    "source_file": "rehearsal-session.mp4",
+    "source_kind": "internal_rehearsal",
+    "source_sha256": "605be905981253f228d36abfad5dc67d6db8f6a6ab5f8e8c38a83f7d78e3dbac",
+    "synthetic_master": {
+      "file": "rehearsal-audio.wav",
+      "generator": "macOS say",
+      "recorded_sha256": "a0280996f6a46a98832f28179861f2afa0cb93914f08f935bad7a3bd37285f4d",
+      "sha256": "a0280996f6a46a98832f28179861f2afa0cb93914f08f935bad7a3bd37285f4d",
+      "voices": [
+        "Daniel",
+        "Samantha"
+      ]
+    },
+    "voice": "synthetic"
+  },
+  "duration_s": 21.900001,
+  "final_sha256": "6bf6bdad8e7f6e28df8813dc3a8b627b7431e5adc0a17839ab6dac038aa13719",
+  "hyperframes": "hyperframes@0.9.70",
+  "loudness": {
+    "integrated_lufs": -14.0,
+    "lra_lu": 1.2,
+    "true_peak_dbtp": -1.4
+  },
+  "loudnorm": {
+    "pass1": {
+      "input_i": "-22.83",
+      "input_lra": "2.80",
+      "input_thresh": "-33.11",
+      "input_tp": "-8.69",
+      "normalization_type": "dynamic",
+      "output_i": "-14.06",
+      "output_lra": "1.20",
+      "output_thresh": "-24.24",
+      "output_tp": "-1.50",
+      "target_offset": "0.06"
+    },
+    "pass1_filter": "loudnorm=I=-14.0:TP=-1.5:LRA=11:print_format=json",
+    "pass2_filter": "loudnorm=I=-14.0:TP=-1.5:LRA=11:measured_I=-22.83:measured_TP=-8.69:measured_LRA=2.80:measured_thresh=-33.11:offset=0.06:linear=true,aresample=48000",
+    "target_i": -14.0,
+    "target_lra": 11.0,
+    "target_tp": -1.5
+  },
+  "schema": "render-v1",
+  "target_tp": -1.5
+}

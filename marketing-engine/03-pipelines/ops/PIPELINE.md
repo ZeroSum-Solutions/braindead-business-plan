@@ -19,12 +19,12 @@ writes `runs` rows and posts one line to #agent-alerts when a step fails.
 
 | job | schedule | catch-up | steps |
 |---|---|---|---|
-| brief | daily 06:30 | 14 h | `plan brief --date {slot} --post-card` |
-| cut | file drop in `assets/raw/` (60 s settle) | 24 h | `cut run --new-only` |
+| brief | daily 06:30 | 14 h | `plan brief --date {slot} --post-card`, only when the slot date has a row in the content calendar (otherwise a quiet run, no model, no alert) |
+| cut | file drop in `assets/raw/` (60 s settle) | 24 h | `cut run --day {day}` once per new footage day that has no cut version (new files in a day with a version are logged `no_new_day`; a change goes through `cut revise`) |
 | inbox | every 30 min, 07:00-22:00 | 2 h | `gate ingest`, then `intel inbox` only when the inbox changed |
 | measure | daily 21:00 | 24 h | `measure run --due` |
 | intel | Sunday 18:00 | 36 h | `intel run` |
-| week | Monday 07:00 | 48 h | `learn weekly`, `plan week --from {slot}`, `script week --from {slot}` |
+| week | Monday 07:00 | 48 h | `learn build`, `plan week --from {slot}`, `script week --from {slot}` |
 | aeo | Wednesday 07:00 | 48 h | `aeo track --record` |
 | digest | Friday 15:00 | 48 h | `digest build --post` |
 | verify | daily 23:00 | 24 h | `verify --all` |

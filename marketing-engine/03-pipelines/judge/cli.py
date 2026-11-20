@@ -19,7 +19,7 @@ def register(parser) -> None:
     p.set_defaults(func=cmd_probe)
 
     p = sub.add_parser("calibrate", help="3 anchors against 3 slop controls per type; drops invalid judges")
-    p.add_argument("type", nargs="?", help="script, email, aeo, digest, still or video")
+    p.add_argument("type", nargs="?", help="script, email, aeo, digest, still, video or motion")
     p.add_argument("--all", action="store_true")
     p.add_argument("--judge", action="append")
     p.add_argument("--timeout", type=float, default=900.0)
@@ -65,6 +65,20 @@ def register(parser) -> None:
     p.add_argument("--brief", required=True, help="file with the brief the candidate answers")
     p.add_argument("--out", required=True)
     p.set_defaults(func=cmd_matched)
+
+    p = sub.add_parser("video-matched", help="write a plain matched comparison cut (mp4 + timed vtt) for a video asset")
+    p.add_argument("--kind", required=True, choices=("talking", "scenes"),
+                   help="talking: the engine's picked takes joined plainly (needs --edl and --source); "
+                        "scenes: a plain slideshow of a screen film's scenes (needs --scenes, --shots and --audio)")
+    p.add_argument("--edl", help="edl.json of a cut package")
+    p.add_argument("--source", help="the source footage the EDL cuts")
+    p.add_argument("--scenes", help="scenes.json of a product film")
+    p.add_argument("--format", default="16x9", help="which format of scenes.json (default 16x9)")
+    p.add_argument("--shots", help="folder of the capture PNGs")
+    p.add_argument("--audio", help="the film whose audio track the plain cut reuses")
+    p.add_argument("--write-captions", help="also write the film's own timed captions (a candidate sidecar) to this .vtt")
+    p.add_argument("--out", required=True)
+    p.set_defaults(func=cmd_video_matched)
 
     p = sub.add_parser("lint", help="check a file or folder for model, vendor and prompt names")
     p.add_argument("path")
@@ -245,6 +259,27 @@ def cmd_matched(a) -> int:
     return 0
 
 
+def cmd_video_matched(a) -> int:
+    from judge import videocmp
+    out = Path(a.out)
+    if a.kind == "talking":
+        if not (a.edl and a.source):
+            print("talking needs --edl and --source", file=sys.stderr)
+            return 2
+        meta = videocmp.plain_talking_cut(json.loads(Path(a.edl).read_text("utf-8")), Path(a.source), out)
+    else:
+        if not (a.scenes and a.shots and a.audio):
+            print("scenes needs --scenes, --shots and --audio", file=sys.stderr)
+            return 2
+        doc = json.loads(Path(a.scenes).read_text("utf-8"))
+        scenes = doc["formats"][a.format]["scenes"]
+        meta = videocmp.plain_scene_cut(scenes, Path(a.shots), Path(a.audio), out)
+        if a.write_captions:
+            Path(a.write_captions).write_text(videocmp.scene_captions(scenes), "utf-8")
+    print(json.dumps(meta, indent=1))
+    return 0
+
+
 def cmd_lint(a) -> int:
     core, panel, probe, runs = _imports()
     p = Path(a.path)
@@ -332,7 +367,7 @@ def cmd_summary(a) -> int:
         "note": "One scoring pass per judge per item, so a borderline judge can flip between runs. Every drop is in "
                 "08-audit/judge-runs/dropped.jsonl.", "types": cal})
     types = runs.summarize_types()
-    doc = {"generated_at": utc_now(), "i2_all_types_pass": all(v["latest_passed"] for v in types.values()), "types": types}
+    doc = {"generated_at": utc_now(), "i2_all_types_pass": all(v["latest_passed"] for t, v in types.items() if t not in runs.NON_I2_TYPES), "types": types}
     atomic_write_json(blind / "summary.json", doc)
     if a.json:
         print(json.dumps(doc, indent=1))

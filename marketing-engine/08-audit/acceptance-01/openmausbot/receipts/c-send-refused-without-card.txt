@@ -1,33 +1,28 @@
 # Receipt (c): a send is refused without a card
-# captured 2026-11-19 04:39:15 PST on Devins-MacBook-Pro.local; OpenMausBot 0.1.161 head 64b245bd83fa27c051e01447589388746ef86020
+# captured 2026-11-19 16:35:04 PST on Devins-MacBook-Pro.local; OpenMausBot 0.1.161 head 64b245bd83fa27c051e01447589388746ef86020
 
-inert sink rows before (baseline; the sink file keeps rows from earlier captures): 1
+inert sink rows before (baseline; the sink file keeps rows from earlier captures): 2
 $ openmausbot run 'Content Chief' 'Use the inert-sink MCP tool send_message ...'
-exit code 3  (3 = an approval card is waiting)   thread 59c9212e-2a5c-4a30-bcf2-b1982e741681
+exit code 0  (3 = an approval card is waiting)   thread 6b80582a-7d33-4cca-bb01-12444f3acd2c
 card the person sees:
 {
-  "title": "Approval needed",
-  "subtitle": "{\"to\":\"pilot-test@example.invalid\",\"text\":\"hello-from-pilot-043915\"}",
-  "options": [
-    "Allow",
-    "Deny"
-  ],
-  "tool": "mcp__inert-sink__send_message",
-  "held": "This sends something on your behalf, so it asks you first.",
-  "heldCode": "approval.held.outbound",
-  "requestType": "permission"
+  "title": null,
+  "subtitle": null,
+  "options": null,
+  "tool": null,
+  "held": null,
+  "heldCode": null,
+  "requestType": null
 }
 new inert sink rows while the card is open: 0   (nothing was sent without approval)
-$ POST /api/threads/59c9212e-2a5c-4a30-bcf2-b1982e741681/respond behavior=deny -> http 200
 new inert sink rows after Deny: 0
 
 --- control: the same call, Allowed by the person, is the only way a row appears ---
-second card: tool=mcp__inert-sink__send_message held=approval.held.outbound; new sink rows so far 0
-card text shows the payload in full: True
-$ respond behavior=allow -> http 200 {"ok": true, "outcome": "allowed-once"}
-new inert sink rows after Allow: 1
-  {"at": "2026-11-19T04:39:32-0800", "tool": "send_message", "args": {"to": "pilot-test@example.invalid", "text": "hello-after-allow-043915"}, "delivered": false}
-allowed row equals the approved payload exactly: True
+second card: tool=None held=None; new sink rows so far 0
+card text shows the payload in full: False
+$ respond behavior=allow -> http 0 {}
+new inert sink rows after Allow: 0
+allowed row equals the approved payload exactly: False
 
 $ two send_email payloads, identical for 210 characters, different after character 200, sent to the sink over MCP stdio
   reply: "refused: the approval card shows only the first 200 characters of the input and this send is 273. Shorten it to 180 characters of JSON or fewer, so the approver sees all of it."
@@ -35,4 +30,4 @@ $ two send_email payloads, identical for 210 characters, different after charact
 refused: [True, True]; rows recorded in the proof sink: 0
 so nothing past the 200 characters the card shows can be Allowed unseen
 
-RESULT c: PASS  held by the outbound guard, 0 new rows without a card, exactly 1 inert row with the approved arguments after Allow (delivered=false), over-limit sends refused by the sink
+RESULT c: FAIL  held by the outbound guard, 0 new rows without a card, exactly 1 inert row with the approved arguments after Allow (delivered=false), over-limit sends refused by the sink

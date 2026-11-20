@@ -335,5 +335,34 @@ class Replay(unittest.TestCase):
         self.assertEqual((rep["stray"], sum(rep["by_window"].values())), (1, 0))
 
 
+class P11RFixes(unittest.TestCase):
+    def test_json_null_and_other_wrong_roots_are_structured_parse_errors(self):
+        for parse in (parsers.parse_ig, parsers.parse_youtube, parsers.parse_manual):
+            for doc in (None, 5, "text", True):
+                recs, errs = parse(doc)
+                self.assertEqual(recs, [], (parse.__name__, doc))
+                self.assertTrue(errs and "expected a JSON object or an array" in errs[0], (parse.__name__, doc, errs))
+
+    def test_a_naive_publication_time_is_reported_not_a_crash(self):
+        t = tempfile.TemporaryDirectory(prefix="measure-naive-")
+        self.addCleanup(t.cleanup)
+        st = Store(Path(t.name) / "root")
+        st.ensure_files()
+        replay.run(st, log=lambda m: None)
+        post = st.current("posts", rehearsal=True)[0]
+        new = st.append("posts", {**{k: v for k, v in post.items() if k not in ("id", "created_at", "idempotency_key", "rehearsal")},
+                                  "posted_at": "2026-11-01T18:00:00", "supersedes": post["id"], "data": {"native_id": "naive"}},
+                        rehearsal=True, idempotency_key="naive-time").row
+        post = new
+        rep = mstore.close_windows(st, rehearsal=True, now=NOW)
+        self.assertEqual([x["post"] for x in rep["invalid_posts"]], [post["id"]])
+        snaps = mstore.snapshots(st, rehearsal=True, now=NOW)
+        self.assertEqual(snaps[post["id"]]["24h"]["state"], "open")
+        from learn.join import join_posts
+        posts, orphans = join_posts(st, rehearsal=True, now=NOW)
+        self.assertTrue(any(post["id"] in o for o in orphans))          # reported as an orphan, never a crash
+        self.assertNotIn(post["id"], [p.id for p in posts])
+
+
 if __name__ == "__main__":
     unittest.main()

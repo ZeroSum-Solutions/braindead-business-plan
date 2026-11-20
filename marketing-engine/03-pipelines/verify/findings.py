@@ -11,6 +11,16 @@ Status of a finding:
   tracked    a BLOCK whose remainder is a named rubric row that is scored on its own (a person's record, a panel run).
              It stays visible here and cannot hide: the row scores 0 until the remainder is done.
   open       anything else. An open BLOCK fails hard gate HG9.
+
+Round fixes: findings of a review round outside P01..P12 (P13, this build's own rounds) live in the ledger as they were
+written. `08-audit/reviews/P13-fixes.md` (same table layout as Pnn-fixes.md, one row per finding id) updates them: a row
+replaces the status, verdict and fix of the ledger row with the same id, so a close is a reviewed record and not a hand edit.
+
+Source binding: a Sol review is bound to the bytes it reviewed by `08-audit/reviews/confirm/Pnn-confirm.json`
+(`review-confirm-v1`): a file-hash manifest taken at review time and a read-only gpt-6.1-sol transcript that prints the
+manifest token (`manifest@<16 hex>`) in its own answer and ends `VERDICT: CLEAN`. `confirmation()` reads and enforces
+it: every listed file must still hash as recorded, and the transcript must pass the same checks as a CODE gate record.
+`SOURCE_BINDING` findings close only when all twelve packages hold a valid record.
 """
 from __future__ import annotations
 
@@ -19,9 +29,14 @@ import re
 from pathlib import Path
 
 from _lib.atomic import atomic_write_bytes
-from _lib.hashing import canonical_json, sha256_file
+from _lib.hashing import canonical_json, sha256_file, sha256_json
 
 REVIEWS = "08-audit/reviews"
+CONFIRM = "08-audit/reviews/confirm"
+# review rounds outside P01..P12 whose rows live in the ledger; `<round>-fixes.md` updates them by id
+ROUND_FIXES = {"P13": "08-audit/reviews/P13-fixes.md"}
+# findings that say "the reviews are not bound to the reviewed bytes"; they close only when every package has a valid confirmation
+SOURCE_BINDING = ("P13-HGb-9.3", "P13-find-source-binding", "P13S-B5")
 FINDINGS = "08-audit/findings.jsonl"
 PACKAGES = [f"P{n:02d}" for n in range(1, 13)]
 
@@ -162,6 +177,58 @@ def sol_counts(root: Path, package: str) -> dict[str, int]:
     return n
 
 
+def manifest_for(root: Path, rels: list[str]) -> tuple[dict[str, str], str]:
+    """The file-hash manifest of `rels` now and its token. The token goes into the reviewer's prompt before the review;
+    a record is valid only when the reviewer's own answer prints it."""
+    files = {rel: sha256_file(Path(root) / rel) for rel in sorted(set(rels))}
+    return files, "manifest@" + sha256_json(files)[:16]
+
+
+def confirmation(root: Path, package: str) -> dict:
+    """State of the review-confirm record of one package: {present, ok, reason, files}. A missing record is not ok and is
+    not an error (nothing is bound yet); a present record that fails any test is an error the compile turns into an open BLOCK."""
+    from . import codegate
+    root = Path(root)
+    p = root / CONFIRM / f"{package}-confirm.json"
+    out = {"present": p.is_file(), "ok": False, "reason": "no confirmation record", "files": 0}
+    if not p.is_file():
+        return out
+    try:
+        rec = json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        out["reason"] = "the confirmation record is not valid JSON"
+        return out
+    files = rec.get("files") if isinstance(rec, dict) else None
+    if not isinstance(rec, dict) or rec.get("schema") != "review-confirm-v1" or rec.get("package") != package \
+            or rec.get("verdict") != "clean" or not isinstance(files, dict) or not files:
+        out["reason"] = "the record is not a review-confirm-v1 record for this package with a clean verdict and a file manifest"
+        return out
+    out["files"] = len(files)
+    base = root.resolve()
+    for rel, want in sorted(files.items()):
+        if not isinstance(rel, str) or not isinstance(want, str) or Path(rel).is_absolute() or ".." in Path(rel).parts:
+            out["reason"] = f"unsafe path or hash in the manifest: {str(rel)[:60]}"
+            return out
+        f = root / rel
+        try:
+            f.resolve().relative_to(base)
+        except ValueError:
+            out["reason"] = f"{rel} resolves outside the repo"
+            return out
+        if not f.is_file():
+            out["reason"] = f"{rel} no longer exists"
+            return out
+        if sha256_file(f) != want:
+            out["reason"] = f"{rel} changed after the reviewed bytes were recorded"
+            return out
+    if rec.get("manifest_sha256") != sha256_json(files):
+        out["reason"] = "manifest_sha256 does not match the file list"
+        return out
+    ok, why = codegate._check_transcript(root, rec, "manifest@" + sha256_json(files)[:16])
+    out["ok"], out["reason"] = ok, why
+    return out
+
+
 def review_row(root: Path, package: str) -> dict:
     d = Path(root) / REVIEWS
     sol = d / f"{package}-sol.md"
@@ -186,6 +253,9 @@ def review_row(root: Path, package: str) -> dict:
         # an answer is a BLOCK/WARN/NIT bullet list or an explicit "no findings" line, not just text after the usage footer
         row["final_answer"] = bool(_BULLET.search(fa) or _NONE.search(fa))
         row["complete"] = bool(row["model_ok"] and row["read_only"] and row["exit"] == 0 and row["final_answer"])
+    if package in PACKAGES:
+        c = confirmation(root, package)
+        row["source_bound"], row["source_reason"] = c["ok"], c["reason"]
     return row
 
 
@@ -249,6 +319,33 @@ def compile_findings(root: Path) -> list[dict]:
                 r["status"] = "tracked"
                 r["tracked_by"] = TRACKED[r["id"]]
             out.append(r)
+    old = read(root)
+    # a bad confirmation record is an open BLOCK; a missing one binds nothing and adds no row (the SOURCE_BINDING findings stay open)
+    reviews = {r["package"]: r for r in out if r.get("kind") == "review"}
+    for pk in PACKAGES:
+        c = confirmation(root, pk)
+        if c["present"] and not c["ok"]:
+            out.append({"id": f"{pk}-confirm-invalid", "package": pk, "severity": "BLOCK", "status": "open", "fix": "",
+                        "title": f"the review confirmation record of {pk} fails: {c['reason']}", "verdict": "invalid confirmation",
+                        "source": f"{CONFIRM}/{pk}-confirm.json"})
+    bound_all = all(reviews[pk].get("source_bound") for pk in PACKAGES if pk in reviews) and len(reviews) == len(PACKAGES)
+    by_old = {}
+    for r in old:
+        by_old[r.get("id")] = r                       # the latest ledger row of an id is its base
+    for pk, rel in ROUND_FIXES.items():
+        fx = root / rel
+        if not fx.is_file():
+            continue
+        for r in parse_fixes(fx.read_text(encoding="utf-8"), pk):
+            base = by_old.get(r["id"])
+            if base is None:
+                continue                              # a round-fix row only updates a finding the ledger already holds
+            row = dict(base)
+            row.update({"status": r["status"], "verdict": r["verdict"], "fix": r["fix"], "source": rel})
+            if row["id"] in SOURCE_BINDING and row["status"] in ("fixed", "false", "no_change_needed") and not bound_all:
+                row["status"] = "open"
+                row["verdict"] = "needs a valid confirmation record for every package"
+            out.append(row)
     seen = {r["id"] for r in out if r.get("kind") != "review"}
     for tid in sorted(TRACKED):
         if tid not in seen:
@@ -256,7 +353,6 @@ def compile_findings(root: Path) -> list[dict]:
                         "title": "TRACKED names a finding that is not in the fixes file", "verdict": "stale TRACKED entry",
                         "source": "03-pipelines/verify/findings.py"})
     prefixes = tuple(f"{pk}-" for pk in PACKAGES) + tuple(f"{pk}R-" for pk in RERUNS)
-    old = read(root)
     keep = [r for r in old if r.get("package") not in PACKAGES and r.get("kind") != "review"
             and not str(r.get("id", "")).startswith(prefixes) and r.get("id") not in seen]
     return out + keep
@@ -308,4 +404,5 @@ def summary(rows: list[dict]) -> dict:
             "open_block": [r["id"] for r in cur if r.get("severity") == "BLOCK"
                            and r.get("status") not in ("fixed", "false", "tracked", "closed-after-escalation")],
             "tracked_block": [r["id"] for r in cur if r.get("severity") == "BLOCK" and r.get("status") == "tracked"],
-            "reviews": len(reviews), "reviews_incomplete": [r["package"] for r in reviews if not r.get("complete")]}
+            "reviews": len(reviews), "reviews_incomplete": [r["package"] for r in reviews if not r.get("complete")],
+            "reviews_unbound": [r["package"] for r in reviews if not r.get("source_bound")]}

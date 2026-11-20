@@ -16,7 +16,7 @@ from _lib.data import Store
 
 from .definitions import METRIC_NAMES, UNAVAILABLE, WINDOWS
 from .normalise import Reading
-from .windows import age_hours, classify, closed_windows, iso, why_not
+from .windows import age_hours, classify, closed_windows, iso, valid_ts, why_not
 
 MISSED_SOURCE = "missed_window"
 REH_SOURCE_URL = "internal:rehearsal-fixture"
@@ -157,8 +157,12 @@ def close_windows(store: Store, *, rehearsal: bool, now: datetime, run_id: str |
         if st == "stray":
             strays.setdefault(x["post_id"], []).append(x)
     made = []
+    invalid = []
     for p in store.current("posts", rehearsal=rehearsal):
         if not p.get("posted_at"):
+            continue
+        if not valid_ts(p["posted_at"]):               # a naive or malformed time: no window can be known, report it
+            invalid.append({"post": p["id"], "posted_at": p["posted_at"]})
             continue
         for w in closed_windows(p["posted_at"], now):
             if have.get((p["id"], w)):
@@ -177,7 +181,7 @@ def close_windows(store: Store, *, rehearsal: bool, now: datetime, run_id: str |
             res = store.append("metrics", row, rehearsal=rehearsal, idempotency_key=f"met:{p['id']}:{w}:missed")
             if res.written:
                 made.append({"post": p["id"], "window": w, "reason": reason})
-    return {"placeholders": len(made), "examples": made[:4]}
+    return {"placeholders": len(made), "examples": made[:4], "invalid_posts": invalid}
 
 
 def snapshots(store: Store, *, rehearsal: bool, now: datetime | None = None) -> dict[str, dict[str, dict]]:
@@ -190,7 +194,7 @@ def snapshots(store: Store, *, rehearsal: bool, now: datetime | None = None) -> 
     out: dict[str, dict[str, dict]] = {}
     for p in store.current("posts", rehearsal=rehearsal):
         wins = {}
-        closed = closed_windows(p["posted_at"], now) if p.get("posted_at") else []
+        closed = closed_windows(p["posted_at"], now) if valid_ts(p.get("posted_at")) else []
         for w in WINDOWS:
             rows = by.get((p["id"], w), [])
             real = sorted((r for r in rows if not is_missed(r)), key=lambda r: r["captured_at"])

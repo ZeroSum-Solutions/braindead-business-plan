@@ -1,0 +1,222 @@
+{
+  "family": "xai",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hey everyone, welcome to Day 2!",
+          "note": "The first sentence is a throat-clearing welcome and does not say who is speaking, what happened, or why a stranger should stay; the 14 problems come after it."
+        },
+        "pacing_structure": {
+          "at": "Follow along, and thanks for watching!",
+          "note": "The turn is the flat First, Second, Third list. November 20 and a blocker count are a real stake, then the last words are a follow plea."
+        },
+        "phone_readability": {
+          "at": "So join us tomorrow, November 20, for Day 3, when I report how many blockers are fixed and how many are still open.",
+          "note": "Most lines are easy to say, but this one packs a date, a series number, and two counts into a single breath."
+        },
+        "truthful_proof": {
+          "at": "Quality and transparency come first for our team, and we are committed to getting this right.",
+          "note": "Fourteen problems, eight blockers, and a code check are specific, but this values line has no number, name, or event behind it, so truthful proof caps at 2."
+        },
+        "visual_continuity": {
+          "at": "Quality and transparency come first for our team",
+          "note": "The count leads into a check and a fix, then this slogan jumps tone and could be cut without losing the day."
+        },
+        "voice": {
+          "at": "we are committed to getting this right",
+          "note": "The numbered steps, this commitment line, and thanks for watching could belong to any channel; no phrase sounds like one maker."
+        }
+      },
+      "last_third": "It names November 20 and a report of how many blockers are fixed versus still open, then ends on a follow plea and a thank-you.",
+      "last_third_at": "Follow along, and thanks for watching!",
+      "saw": "A single spoken paragraph that welcomes a Day 2, states 14 problems and 8 blockers, lists three responses, and closes on November 20 plus a thank-you.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Did you know that the biggest mistakes",
+          "note": "It opens with a stock 'Did you know' question, and that first sentence never says who is talking or that a review found problems."
+        },
+        "pacing_structure": {
+          "at": "Tomorrow, I'll share the next step we take.",
+          "note": "The turn is 'But here's the part people skip.' The ending names no stake, count, or date."
+        },
+        "phone_readability": {
+          "at": "Did you know that the biggest mistakes are the ones you can't see yourself?",
+          "note": "The body is made of slogans. This opener is a long rhetorical question, and 'Fresh eyes catch what tired eyes miss' is built to be quoted rather than heard as a report."
+        },
+        "truthful_proof": {
+          "at": "Fresh eyes catch what tired eyes miss.",
+          "note": "The day is missing: no 14, no 8, no code check. 'It's true' asserts a general lesson with nothing a viewer can point to."
+        },
+        "visual_continuity": {
+          "at": "Be honest, stay curious, and keep your standards high.",
+          "note": "The advice chain is a template, this virtue line can be removed, and the last sentence switches from 'you' advice to an unnamed 'we.'"
+        },
+        "voice": {
+          "at": "That's how good work gets built.",
+          "note": "This close, with 'keep your standards high,' is interchangeable advice voice and could be said by anyone."
+        }
+      },
+      "last_third": "It fades into a promise to share an unnamed next step tomorrow, with no stake or date.",
+      "last_third_at": "Tomorrow, I'll share the next step we take.",
+      "saw": "A single spoken paragraph of general advice about unseen mistakes and second opinions, with no counts from the day and a vague tomorrow line.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Day 2 of building our company in public.",
+          "note": "The first sentence tells a stranger the series and the day. The reason to stay, the 14 problems, is the next sentence."
+        },
+        "pacing_structure": {
+          "at": "We didn't just trust the list.",
+          "note": "That line is the turn. The ending says they fix the blockers and run the review again tomorrow; 'I'll show you what comes back' is a little soft and has no calendar date."
+        },
+        "phone_readability": {
+          "at": "The rest we looked at, and we only changed what the code backed up.",
+          "note": "The other lines fit in one breath, including 'Eight of them were blockers, the kind that stop us from shipping.' This one inverts the clause and is slightly clumsy aloud."
+        },
+        "truthful_proof": {
+          "at": "Some of those problems turned out to be real.",
+          "note": "Fourteen problems, eight blockers, and a check of every one against the code are all stated. This outcome line never says how many or which, a minor gap."
+        },
+        "visual_continuity": {
+          "at": "Tomorrow, we fix the blockers and run the review again.",
+          "note": "Earlier the script says 'We fixed those,' so this next-day fix leaves it unclear whether the eight blockers are already done."
+        },
+        "voice": {
+          "at": "We didn't just trust the list.",
+          "note": "This is the line worth keeping: a flat, skeptical stance that continues through 'That's the whole day' and never slips into a brand slogan."
+        }
+      },
+      "last_third": "It lands on a specific next step, fix the blockers and run the review again, and stops on showing what comes back.",
+      "last_third_at": "I'll show you what comes back.",
+      "saw": "A six-paragraph spoken script that states Day 2, 14 problems, 8 blockers, a code check before any change, and a tomorrow plan to fix blockers and review again.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 3,
+        "voice": 5
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "A second AI found 14 problems.",
+          "note": "The cut list hard-opens at 0:00 on this line over a findings list with 14 in large type, so the subject and the stake are immediate. Who is speaking arrives on the next line, 'our first engine code.'"
+        },
+        "pacing_structure": {
+          "at": "We did not take its word for it.",
+          "note": "That is a clear turn, and the payoff shot is the test count at 0:21. The ending then starts a different story about selling the canvas."
+        },
+        "phone_readability": {
+          "at": "Tomorrow, we explain why we reversed our call to never sell the canvas.",
+          "note": "The earlier spoken lines are one breath each. This ending knots a reversal, a ban, and a canvas into one hard-to-follow sentence."
+        },
+        "truthful_proof": {
+          "at": "the engine's tests went to 95 passing",
+          "note": "'All 14 were real,' 'So we fixed all 14,' and this test count add results the day does not show, and the reviewer is renamed a second AI. A viewer would leave with unsupported facts."
+        },
+        "visual_continuity": {
+          "at": "We checked the review, too.",
+          "note": "Findings, the code check, and the test shot follow in order. This line does not follow from the test count, and the ending then leaves the review for a canvas decision."
+        },
+        "voice": {
+          "at": "never sell the canvas",
+          "note": "That phrase is one only this speaker would use, and 'We did not take its word for it' has a stance worth keeping as a reference."
+        }
+      },
+      "last_third": "The document tail is the posting check and shot list: the test run lands on 95 passing, then the builder looks at the camera for the last line and the ending, and the check keeps Meagan out of frame.",
+      "last_third_at": "Builder looking at the camera for the last line and the ending.",
+      "saw": "A timed 9:16 shot plan and short script that opens on a findings list, says a second AI found 14 problems and 8 blockers, claims all 14 were fixed and tests hit 95, and schedules a canvas explanation.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 1,
+        "visual_continuity": 3,
+        "voice": 5
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "A second reviewer just tore our work apart, and it made us unstoppable!",
+          "note": "A stranger can tell a second reviewer hit the work. 'Unstoppable' supplies no concrete reason to stay, and the 14 and the 8 are absent from the open."
+        },
+        "pacing_structure": {
+          "at": "What we're building is going to change everything.",
+          "note": "The turn is 'Did we panic? Never.' The last line is a promise with no date, count, or stake."
+        },
+        "phone_readability": {
+          "at": "We checked every single one against the actual code before touching a thing, because that's how the best teams on the market work.",
+          "note": "'Did we panic? Never.' is easy in one breath. This sentence is too long to follow by ear and welds the action to a boast."
+        },
+        "truthful_proof": {
+          "at": "it's going to make our product 10x better than anything out there.",
+          "note": "Game-changing, best teams on the market, and this 10x line are promises with no proof, and the 14 problems and 8 blockers are softened to a pile and plenty."
+        },
+        "visual_continuity": {
+          "at": "because that's how the best teams on the market work",
+          "note": "The code check is immediately yoked to a boast, and the later lines about revolutionary discipline and changing everything can be cut without losing an event."
+        },
+        "voice": {
+          "at": "That's revolutionary discipline",
+          "note": "This phrase, with 'change everything' and 'the best teams on the market,' is stock hype and could be any brand."
+        }
+      },
+      "last_third": "It promises the next result will be absolutely incredible and that what they are building will change everything, with no date or count.",
+      "last_third_at": "What we're building is going to change everything.",
+      "saw": "A single hyped spoken paragraph about a second reviewer tearing the work apart, with no counts, calling the method game-changing and the product 10x better.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    }
+  },
+  "judge": "grok",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 703.614
+  },
+  "modality": "text",
+  "model": "grok-4.7",
+  "pack_id": "run-script-fae9529f",
+  "pack_sha256": "e0b3c145018f5292c95d00a16087acab8c7dc9ab4847afb207d667e0b31ccc24",
+  "ranking": [
+    "C",
+    "D",
+    "A",
+    "E",
+    "B"
+  ],
+  "run_id": "judge-20261120T032801Z-6334cb"
+}

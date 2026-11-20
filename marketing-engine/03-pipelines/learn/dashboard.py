@@ -49,9 +49,15 @@ def _q(v: str) -> str:
     """A value placed in a single-quoted SQL literal in dashboard.json."""
     return str(v).replace("'", "''")
 
-# the rehearsal tables, minus rows a later row supersedes (the live_ views do this for live rows only)
-CTE = ("WITH reh_m AS (SELECT * FROM metrics WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM metrics WHERE rehearsal=1 AND supersedes IS NOT NULL)), "
-       "reh_p AS (SELECT * FROM posts WHERE rehearsal=1 AND id NOT IN (SELECT supersedes FROM posts WHERE rehearsal=1 AND supersedes IS NOT NULL)) ")
+def cte(rehearsal: bool = True) -> str:
+    """The metrics and posts tables of one store, minus rows a later row supersedes. The names stay reh_m and reh_p
+    so one query text serves both stores."""
+    r = 1 if rehearsal else 0
+    return (f"WITH reh_m AS (SELECT * FROM metrics WHERE rehearsal={r} AND id NOT IN (SELECT supersedes FROM metrics WHERE rehearsal={r} AND supersedes IS NOT NULL)), "
+            f"reh_p AS (SELECT * FROM posts WHERE rehearsal={r} AND id NOT IN (SELECT supersedes FROM posts WHERE rehearsal={r} AND supersedes IS NOT NULL)) ")
+
+
+CTE = cte(True)
 OKROW = "json_extract(m.data,'$.status')='ok'"
 NOTDISP = "COALESCE(json_extract(m.data,'$.disputed'),0)=0"
 LATEST_CITE = ("WITH latest AS (SELECT engine, prompt_id, MAX(observed_at) AS m FROM live_aeo_checks WHERE engine<>'site-check' AND status='ok' "
@@ -129,9 +135,18 @@ def _citations(store: Store) -> dict:
     return {"per": per, "cited_prompts": len(cited_prompts), "observed_prompts": len(observed_prompts)}
 
 
+def _why_na(biz: dict, key: str) -> str:
+    """Why an export figure is unavailable: its own problem line first, then a file-level one, else the export holds no value."""
+    own = [p for p in biz["problems"] if p.startswith(f"{key}:") or p.startswith(f"attribution.{key}:")]
+    if own:
+        return own[0]
+    general = [p for p in biz["problems"] if not any(p.startswith(f"{k}:") for k, _, _ in business.FIELDS) and not p.startswith("attribution")]
+    return general[0] if general else "the export holds no value for this field"
+
+
 def collect(store: Store, root: Path, now: datetime) -> tuple[Figs, dict]:
     F = Figs()
-    biz = business.load(store.root)   # data/business_export.json lives next to the data it describes
+    biz = business.load(store.root, now)   # data/business_export.json lives next to the data it describes; the page's own clock dates it
     cit = _citations(store)
     reh_m = store.current("metrics", rehearsal=True)
     reh_p = store.current("posts", rehearsal=True)
@@ -144,13 +159,18 @@ def collect(store: Store, root: Path, now: datetime) -> tuple[Figs, dict]:
         spans[key] = F.add(f"biz_{key}", label, "business", v, "usd" if kind == "usd" else "int",
                            kind="export" if v is not None else "unavailable", store="export",
                            check={"type": "export_field", "field": key},
-                           note=None if v is not None else (biz["problems"][0] if biz["problems"] else "the export does not hold this field"))
+                           note=None if v is not None else _why_na(biz, key))
     for a in business.ATTRIBUTION:
         spans[f"attr_{a}"] = F.add(f"biz_attr_{a}", f"Attribution: {a.replace('_', ' ')}", "business", biz["attribution"][a], "int",
                                    kind="export" if biz["attribution"][a] is not None else "unavailable", store="export",
                                    check={"type": "export_attr", "field": a})
-    spans["cite"] = F.add("cite_prompts_cited", f"Target prompts with a citation of our site (of {TARGET_PROMPTS})", "business", cit["cited_prompts"], "int",
-                          sql=LATEST_CITE + "SELECT COUNT(DISTINCT prompt_id) FROM cur WHERE json_extract(data,'$.citation')=1")
+    if cit["observed_prompts"]:
+        spans["cite"] = F.add("cite_prompts_cited", f"Target prompts with a citation of our site (of {TARGET_PROMPTS})", "business", cit["cited_prompts"], "int",
+                              sql=LATEST_CITE + "SELECT COUNT(DISTINCT prompt_id) FROM cur WHERE json_extract(data,'$.citation')=1")
+    else:      # nothing observed is not a score of 0: the headline stays unavailable until an observation exists; coverage is its own figure
+        spans["cite"] = F.add("cite_prompts_cited", f"Target prompts with a citation of our site (of {TARGET_PROMPTS})", "business", None, "int", kind="unavailable",
+                              check={"type": "sql_zero", "sql": LATEST_CITE + "SELECT COUNT(DISTINCT prompt_id) FROM cur"},
+                              note="no target prompt has been observed in any engine yet: this is not a score of 0")
     spans["cite_obs"] = F.add("cite_prompts_observed", f"Target prompts observed in at least one engine (of {TARGET_PROMPTS})", "business", cit["observed_prompts"], "int",
                               sql=LATEST_CITE + "SELECT COUNT(DISTINCT prompt_id) FROM cur")
     for e, d in cit["per"].items():
@@ -184,15 +204,26 @@ def collect(store: Store, root: Path, now: datetime) -> tuple[Figs, dict]:
        f"{OKROW} AND m.avg_watch_s IS NULL")
     spans["reh_posts"] = F.add("reh_posts", "Rehearsal posts", "rehearsal", len(reh_p), "int", store="rehearsal",
                                sql=CTE + "SELECT COUNT(*) FROM reh_p")
+    def one_per_post(metric: str, pl: str) -> list[float]:
+        """One reconciled value per post for the 7d window. Readings that are not disputed agree on every metric they share,
+        so the largest non-null value is the value; a second agreeing source adds a reading, never a post."""
+        per: dict[str, float] = {}
+        for r in reh_m:
+            if ((r.get("data") or {}).get("status") == "ok" and not (r.get("data") or {}).get("disputed") and r.get("window") == "7d"
+                    and r.get(metric) is not None and plat.get(r["post_id"]) == pl):
+                per[r["post_id"]] = max(per.get(r["post_id"], r[metric]), r[metric])
+        return list(per.values())
+
+    def per_post_sql(agg: str, metric: str, pl: str) -> str:
+        return (CTE + f"SELECT {agg}(v) FROM (SELECT m.post_id, MAX(m.{metric}) AS v FROM reh_m m JOIN reh_p p ON p.id=m.post_id "
+                f"WHERE {OKROW} AND {NOTDISP} AND m.window='7d' AND p.platform='{pl}' GROUP BY m.post_id)")
     for pl in PLATFORMS:
-        vals = [r["views"] for r in reh_m if (r.get("data") or {}).get("status") == "ok" and not (r.get("data") or {}).get("disputed")
-                and r.get("window") == "7d" and r.get("views") is not None and plat.get(r["post_id"]) == pl]
-        spans[f"reh_views_{pl}"] = F.add(f"reh_views7d_{pl}", f"{pl}: views at 7d, all posts", "rehearsal", sum(vals) if vals else None, "int", store="rehearsal",
-                                         sql=CTE + f"SELECT SUM(m.views) FROM reh_m m JOIN reh_p p ON p.id=m.post_id WHERE {OKROW} AND {NOTDISP} AND m.window='7d' AND p.platform='{pl}'")
-    hv = [r["three_sec_hold"] for r in reh_m if (r.get("data") or {}).get("status") == "ok" and not (r.get("data") or {}).get("disputed")
-          and r.get("window") == "7d" and r.get("three_sec_hold") is not None and plat.get(r["post_id"]) == "instagram"]
-    spans["reh_hold_ig"] = F.add("reh_hold7d_instagram_mean", "instagram: mean 3-second hold at 7d", "rehearsal", sum(hv) / len(hv) if hv else None, "f3", store="rehearsal",
-                                 sql=CTE + f"SELECT AVG(m.three_sec_hold) FROM reh_m m JOIN reh_p p ON p.id=m.post_id WHERE {OKROW} AND {NOTDISP} AND m.window='7d' AND p.platform='instagram'")
+        vals = one_per_post("views", pl)
+        spans[f"reh_views_{pl}"] = F.add(f"reh_views7d_{pl}", f"{pl}: views at 7d, all posts (one value per post)", "rehearsal", sum(vals) if vals else None, "int", store="rehearsal",
+                                         sql=per_post_sql("SUM", "views", pl))
+    hv = one_per_post("three_sec_hold", "instagram")
+    spans["reh_hold_ig"] = F.add("reh_hold7d_instagram_mean", "instagram: mean 3-second hold at 7d (one value per post)", "rehearsal", sum(hv) / len(hv) if hv else None, "f3", store="rehearsal",
+                                 sql=per_post_sql("AVG", "three_sec_hold", "instagram"))
 
     # 4 production counts -------------------------------------------------------------------------------
     for t, label in (("scripts", "Scripts written"), ("renders", "Renders"), ("assets", "Assets in the register"), ("judgements", "Judge panel rows")):
@@ -213,26 +244,27 @@ def tile(label: str, span: str, *, na: bool, why: str, src: str, wide: bool = Fa
 
 def business_section(F: Figs, ctx: dict) -> str:
     sp, biz, cit = ctx["spans"], ctx["business"], ctx["citations"]
-    why_biz = ("Not published yet. zs-business has not put a read-only aggregate at data/business_export.json; the engine never writes there."
-               if not biz["present"] else "The export holds no value for this field.")
+    why_biz = lambda key: ("Not published yet. zs-business has not put a read-only aggregate at data/business_export.json; the engine never writes there."
+                           if not biz["present"] and not biz["problems"][1:] and "no export file" in (biz["problems"] or [""])[0] else _why_na(biz, key))
     tiles = []
     for key, label, kind in business.FIELDS:
         na = biz["values"][key] is None
-        tiles.append(tile(label, sp[key], na=na, why=why_biz if na else f"As of {biz['as_of']}.", src="source: " + (biz["source"] or "zs-business export (none yet)")))
+        tiles.append(tile(label, sp[key], na=na, why=why_biz(key) if na else (f"As of {biz['as_of']}." + (" STALE: " + next(p for p in biz["problems"] if "stale" in p) if biz["stale"] else "")), src="source: " + (biz["source"] or "zs-business export (none yet)")))
     obs_note = (f"Latest read per engine and prompt. Observed in: " + (", ".join(e for e, d in cit["per"].items() if d["observed"]) or "no engine") +
                 "; not observed: " + (", ".join(e for e, d in cit["per"].items() if not d["observed"]) or "none") + ".")
     rows = "".join(f'<tr><td>{_e(e)}</td><td class="num">{sp[f"cite_obs_{e}"]} / {TARGET_PROMPTS}</td><td class="num">{sp[f"cite_cit_{e}"]}</td></tr>' for e in cit["per"])
     cite = (f'<div class="tile wide"><div class="k">Citations of our site on the {TARGET_PROMPTS} target prompts</div>'
-            f'<div class="big">{sp["cite"]} <small>of {TARGET_PROMPTS} prompts cited</small></div>'
+            f'<div class="big">{sp["cite"]}{"" if not cit["observed_prompts"] else f" <small>of {TARGET_PROMPTS} prompts cited</small>"}</div>'
             f'<div class="why">{sp["cite_obs"]} of {TARGET_PROMPTS} prompts were observed in at least one engine. {_e(obs_note)}</div>'
             f'<table class="eng"><thead><tr><th>engine</th><th class="num">observed</th><th class="num">cited</th></tr></thead><tbody>{rows}</tbody></table>'
             f'<div class="src">source: data/aeo_checks.jsonl (live rows, latest observation per engine and prompt)</div></div>')
     attr = ("<p class=\"muted\" style=\"margin:14px 0 0\">Attribution of the counts above, never merged into them: direct " + sp["attr_direct"] +
             ", self-reported " + sp["attr_self_reported"] + ", unattributed " + sp["attr_unattributed"] +
             ". Organic social does not prove cause.</p>")
+    probs = ("<p class=\"muted\" style=\"margin:10px 0 0\">Export problems: " + _e("; ".join(biz["problems"])) + "</p>") if biz["problems"] else ""
     return ('<section id="business"><h2><span class="n">1</span> Business measures</h2>'
             '<p class="lede">The five measures from BRIEF section 8. They lead because the engine is judged on whether a paid pilot followed, not on how much it made.</p>'
-            f'<div class="tiles">{"".join(tiles)}{cite}</div>{attr}</section>')
+            f'<div class="tiles">{"".join(tiles)}{cite}</div>{attr}{probs}</section>')
 
 
 def content_section(F: Figs, ctx: dict) -> str:
@@ -261,7 +293,7 @@ def rehearsal_section(F: Figs, ctx: dict, facts: dict, posts: list[JPost]) -> st
         states = "".join(f'<td class="num"><span class="cell st-{(p.snaps.get(w) or {"state": "open"})["state"]}">{(p.snaps.get(w) or {"state": "open"})["state"]}</span></td>' for w in ("24h", "48h", "7d"))
         vid = f"views7d:{p.id}"
         v, st = p.metric("7d", "views")[:2]
-        sql = CTE + (f"SELECT m.views FROM reh_m m WHERE m.post_id='{p.id}' AND m.window='7d' AND {OKROW} AND {NOTDISP}")
+        sql = CTE + (f"SELECT MAX(m.views) FROM reh_m m WHERE m.post_id='{p.id}' AND m.window='7d' AND {OKROW} AND {NOTDISP}")
         vs = F.add(vid, f"Views at 7d, {p.id}", "rehearsal", v if st == "ok" else None, "int", store="rehearsal", sql=sql if st == "ok" else None,
                    kind="sql" if st == "ok" else "state", note=None if st == "ok" else st)
         cells = []

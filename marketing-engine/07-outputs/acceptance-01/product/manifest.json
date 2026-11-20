@@ -1,8 +1,8 @@
 {
   "ai_generated": true,
   "approval_ref": null,
-  "content_digest": "d2236ca734664e97143513b544a76947ac2b68c907e3e547bd167d44cb73d3db",
-  "created_at": "2026-11-19T16:56:15Z",
+  "content_digest": "0a0b50b83b648c05b97716fbced3d1ef023afe95245421906d6c0303443bfb51",
+  "created_at": "2026-11-19T22:55:52Z",
   "footage": {
     "kind": "internal_rehearsal",
     "note": "hook is broll-01; all product screens are recreations of screen captures"
@@ -72,58 +72,58 @@
   ],
   "outputs": [
     {
-      "bytes": 73361421,
+      "bytes": 73389078,
       "path": "film-16x9.mp4",
       "role": "film-16x9",
-      "sha256": "9726fbcb319c3cd7111dc5a87d09030d138d368311d2b730e28011af32de93c4"
+      "sha256": "29dfb511712df273a7b72f61db20c735df46ba739cf281b0405c17b1ef6b0a11"
     },
     {
-      "bytes": 792613,
+      "bytes": 792443,
       "path": "proxy-16x9.mp4",
       "role": "proxy-16x9",
-      "sha256": "e032d980c9ac583db9cb59cc8beadae25b952fbe68d4ef0fba5a85cd38404f66"
+      "sha256": "b1a783dedf4d44f271d65d8ec1760c137399c3592fdbfc260b15c9d1d25dc159"
     },
     {
-      "bytes": 27944899,
+      "bytes": 27932326,
       "path": "vertical-9x16.mp4",
       "role": "film-9x16",
-      "sha256": "a834be32e0c06e2e12aac975c9351bdfae5e63901df78b8b4890051ef898ce60"
+      "sha256": "0a528bac3ed9d5daa4a604fb64b7a30f4344328358a0b5d101929108d0e17a44"
     },
     {
-      "bytes": 404013,
+      "bytes": 406203,
       "path": "proxy-9x16.mp4",
       "role": "proxy-9x16",
-      "sha256": "8c7a9ebeca2f3eda508228bf39a6df335a65fafccc1531512b015198b1ed9dee"
+      "sha256": "c2710d49d0df2765934f49171e0c79e6192bc8bc8ebc1c02df8bf2b68ee58871"
     },
     {
-      "bytes": 27805321,
+      "bytes": 27802180,
       "path": "film-1x1.mp4",
       "role": "film-1x1",
-      "sha256": "f00b6575d99bfd1ca5aefafd78f4073325b22ea1be41b72a6ab7d4650e441688"
+      "sha256": "f1d13dc2fdb9a24375e6ebc59f70ed2d911e7455f7cc9f6a2e168b7316766e7d"
     },
     {
-      "bytes": 395391,
+      "bytes": 396661,
       "path": "proxy-1x1.mp4",
       "role": "proxy-1x1",
-      "sha256": "d2316457b69a7c2b5e4e2d303d84f46a34273c1e3175ed095340a5ef4062bc1d"
+      "sha256": "5683bb83a2ad93f2605211e2e7b5e733751aad653d4a93f8f93d84e778b4b8f6"
     },
     {
-      "bytes": 15569,
+      "bytes": 15589,
       "path": "scenes.json",
       "role": "support",
-      "sha256": "258bd18e1507075add7e6ed5ccc71fb05cc15d4085d340617d77c9a1cd55a443"
+      "sha256": "a78d51ce043cd89de6739d02949f05ed79bac89479fbca7e647860f3ebf06ddb"
     },
     {
-      "bytes": 10318,
+      "bytes": 10537,
       "path": "fidelity.md",
       "role": "support",
-      "sha256": "aa247dae8a4f0057ff449d2f4c146870beef8d2537d3c73bddd81b0126fc156a"
+      "sha256": "c0a64589d9f71c9a5297fea299f3ec6c9a3fe5930249f1866813dd678951b9ab"
     },
     {
-      "bytes": 7158,
+      "bytes": 7350,
       "path": "claims.md",
       "role": "support",
-      "sha256": "e7a450decf37e2b69e5042715b54ad2f235fcf639484c9dc1413d2ce684215a3"
+      "sha256": "730f7b967e12934cd0571b483dcdfdcfeaa0857d016642e7e43b208e86bf9c90"
     },
     {
       "bytes": 1331,
@@ -138,10 +138,10 @@
       "sha256": "3b5379066482c29c856a6225904280be2df2745705f39c52ac97aff4614cde51"
     },
     {
-      "bytes": 44260,
+      "bytes": 44274,
       "path": "jev.json",
       "role": "support",
-      "sha256": "00541f976a1690388cc75cec0d44812287448f0655052349b39fb80dd0630b51"
+      "sha256": "f4e2eacad1cd7e99d557c17807ce67171bfbf8b4dee69178d18f7178321d9730"
     }
   ],
   "pipeline": "product",
@@ -172,7 +172,7 @@
     "scope": "Internal acceptance example. A person approves claims.md and the film before any public post (BRIEF rule 6). Not for posting.",
     "source": "Own layout built from screen captures of the pilot build (invented business), one generated b-roll clip, and an original synthesised music bed"
   },
-  "run_id": "product-20261119T165614Z-69b1ee",
+  "run_id": "product-20261119T225552Z-42c685",
   "schema_version": 1,
   "tools": {
     "capture": "agent-browser + hyperframes capture",

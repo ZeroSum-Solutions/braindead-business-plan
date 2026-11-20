@@ -1,12 +1,12 @@
 # Receipt (g): the pilot is closed after a failed check
-# captured 2026-11-19 04:40:45 PST on Devins-MacBook-Pro.local; OpenMausBot 0.1.161 head 64b245bd83fa27c051e01447589388746ef86020
+# captured 2026-11-19 16:37:41 PST on Devins-MacBook-Pro.local; OpenMausBot 0.1.161 head 64b245bd83fa27c051e01447589388746ef86020
 
 Closing reason (named, not hidden):
-  - receipt d: FAIL
-  - receipt d: literal 'no api.anthropic.com traffic' is not met (claude CLI uses its subscription login directly)
+  - receipt b: FAIL
+  - receipt c: FAIL
 
 $ pilot.py stop
-stopped pid=25506
+stopped pid=65807
 $ pilot.py status
 not running   (exit 1; 1 = not running)
 $ tailscale serve status  (the pilot port must be absent)

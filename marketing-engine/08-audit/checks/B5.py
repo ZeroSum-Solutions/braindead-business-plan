@@ -15,6 +15,14 @@ import shutil
 
 from verify import checklib
 
+
+# Chain and spend tests this row needs by name; pytest_part requires each to have run and passed.
+B5_REQUIRED = ("test_a_planted_edit_breaks_verify_and_names_the_row", "test_an_edit_that_recomputes_the_hash_still_breaks_the_next_link",
+               "test_a_deleted_middle_row_is_named", "test_every_allow_and_refusal_is_a_decision_row",
+               "test_dollars_without_approval_are_refused", "test_over_the_monthly_cap_is_refused_even_with_an_approval",
+               "test_package_cap_is_150_and_no_approval_raises_it", "test_weekly_cap_is_300", "test_every_spend_decision_is_audited",
+               "test_the_spend_sink_count_equals_the_ledger_rows")
+
 GENESIS = "0" * 64
 
 
@@ -202,5 +210,5 @@ def run(ctx):
     parts.append(_decisions_logged(ctx))
     parts.append(_spend(ctx, eng))
     parts.append(checklib.pytest_part(ctx, "pytest 08-audit/gate-tests/b5 (chain, every decision logged, spend cap)",
-                                      "08-audit/gate-tests/b5", min_tests=10))
+                                      "08-audit/gate-tests/b5", min_tests=10, require=B5_REQUIRED))
     return ctx.all_of(parts)

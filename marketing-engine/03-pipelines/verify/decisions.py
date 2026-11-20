@@ -21,6 +21,7 @@ without a human message in the thread (the gate tests in 08-audit/gate-tests pro
 """
 from __future__ import annotations
 
+import fnmatch
 import json
 import re
 import subprocess
@@ -57,7 +58,8 @@ RECORDS: list[dict] = [
     {"id": "G1-claims-aeo", "rubric": ["G1"], "who": ["meagan"],
      "what": "Meagan confirms every AEO claim against its evidence quote (ZAB-69). Her Slack user ID is not yet in people.json.",
      "files": [f"{O}/aeo/HUMAN-needed.json", f"{O}/aeo/claim-check.json"],
-     "globs": [f"{O}/aeo/pages/**/*", f"{O}/aeo/evidence/**/*"]},
+     "globs": [f"{O}/aeo/pages/**/*", f"{O}/aeo/evidence/**/*"],
+     "tickless": [f"{O}/aeo/pages/*/claims.md"]},
     {"id": "I3-video-devin", "rubric": ["I3"], "who": ["devin"],
      "what": "Devin plays both complete films with sound at phone size and would post them as is (score 4 or 5 of 5).",
      "files": [f"{O}/day01/v1/final-9x16.mp4", f"{O}/product/film-16x9.mp4"]},
@@ -67,7 +69,8 @@ RECORDS: list[dict] = [
     {"id": "I3-aeo", "rubric": ["I3"], "who": ["meagan"],
      "what": "Meagan would post the three AEO pages as is (4 or 5 of 5).",
      "files": [f"{O}/aeo/HUMAN-needed.json"],
-     "globs": [f"{O}/aeo/pages/**/*"]},
+     "globs": [f"{O}/aeo/pages/**/*"],
+     "tickless": [f"{O}/aeo/pages/*/claims.md"]},
     {"id": "HG9-findings-accepted", "rubric": ["HG9"], "who": ["devin"],
      "what": "Devin reads 08-audit/findings.jsonl (every Sol finding, its state, and the tracked BLOCKs that wait on other rows) and accepts the independent review as done.",
      "files": ["08-audit/findings.jsonl"]},
@@ -89,7 +92,7 @@ EXTERNAL: list[dict] = [
      "who": ["devin", "alex", "meagan"], "what": "Approve the product film claims against the film.",
      "how": "bin/engine product tick request; reply `approve <digest>`; bin/engine product tick apply"},
     {"id": "C1-watchlist-approval", "rubric": ["C1"], "carrier": "engine intel watchlist approve (Slack thread)",
-     "who": ["devin", "alex", "meagan"], "what": "Approve the 20-creator watchlist proposal.",
+     "who": ["devin", "alex", "meagan"], "what": "Approve the 26-creator watchlist proposal.",
      "how": "reply `approve <digest>` in the card thread; bin/engine intel watchlist approve"},
 ]
 
@@ -109,11 +112,36 @@ def missing_files(root: Path, rec: dict) -> list[str]:
     return [rel for rel in bound_files(root, rec) if not (Path(root) / rel).is_file()]
 
 
+def blank_tick_cells(text: str) -> str:
+    """claims.md with the person-tick column emptied: every table row keeps its id, claim, evidence and agent check, and only
+    the last cell (where a person writes `[x] <name> <date>`) is cleared."""
+    out = []
+    for line in text.splitlines():
+        if line.startswith("|") and not line.startswith("|---") and not line.lower().startswith("| id "):
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            if len(cells) >= 5:
+                line = "| " + " | ".join(cells[:-1] + [""]) + " |"
+        out.append(line)
+    return "\n".join(out) + "\n"
+
+
+def file_hash(root: Path, rec: dict, rel: str) -> str:
+    """SHA-256 of a bound file. A file named by the record's `tickless` globs is hashed with its tick column blank, so the
+    digest a person approves binds the claims themselves; the person's own ticks, written after the approval, do not void it.
+    Every other byte of those files (the claim text, its evidence, the agent verdict, even an agent-written tick that
+    was added before approval) still changes the digest."""
+    p = Path(root) / rel
+    if not p.is_file():
+        return "missing"
+    if any(fnmatch.fnmatchcase(rel, g) for g in rec.get("tickless", [])):
+        return sha256_bytes(blank_tick_cells(p.read_text(encoding="utf-8")).encode("utf-8"))
+    return sha256_file(p)
+
+
 def digest_for(root: Path, rec: dict) -> str:
     files = {}
     for rel in bound_files(root, rec):
-        p = Path(root) / rel
-        files[rel] = sha256_file(p) if p.is_file() else "missing"
+        files[rel] = file_hash(root, rec, rel)
     # the statement a person approves (`what`) and who may approve it are part of the digest: reword either and every earlier
     # reply stops matching, so a reply approves exactly the text shown on the card
     return sha256_json({"id": rec["id"], "rubric": rec["rubric"], "what": rec.get("what", ""), "who": sorted(rec.get("who", [])),
@@ -314,8 +342,7 @@ def refresh(root: Path, reader: Reader | None = None, *, offline: bool = False) 
             continue
         rows.append({"kind": "outstanding", "id": spec["id"], "rubric": spec["rubric"], "carrier": "decisions", "who": spec["who"],
                      "what": spec["what"], "how": f"reply exactly `approve {s['digest']}` in the card thread (#agent-inbox)",
-                     "digest": s["digest"], "files": {rel: (sha256_file(root / rel) if (root / rel).is_file() else "missing")
-                                                      for rel in bound_files(root, spec)},
+                     "digest": s["digest"], "files": {rel: file_hash(root, spec, rel) for rel in bound_files(root, spec)},
                      "state": s["state"], "reason": s["reason"]})
     for ext in EXTERNAL:
         rows.append(dict(ext, kind="external", state="outstanding"))

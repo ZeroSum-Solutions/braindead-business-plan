@@ -109,6 +109,45 @@ class PlantedViolations(TreeCase):
                 hits, _n, _ex = SC.code_hits(self.root, RULES)
                 self.assertIn(rid, {h["rule"] for h in hits}, line)
 
+    def test_a_publish_url_assembled_from_pieces_is_caught(self):
+        """P13-HG1-3: concatenation, f-string, join, format, % and a module constant are folded before the match."""
+        a, b = "https://api.twit", "ter.com/2/twe" + "ets"
+        builds = {
+            "concat": f'URL = "{a}" + "{b}"',
+            "fstring": f'HOST = "{a}"\nURL = f"{{HOST}}{b}"',
+            "join": f'URL = "".join(["{a}", "{b}"])',
+            "format": f'URL = "{a}{{}}".format("{b}")',
+            "const_name": f'BASE = "{a}"\nURL = BASE + "{b}"',
+            "percent": f'URL = "{a}%s" % "{b}"',
+        }
+        for name, code in builds.items():
+            with self.subTest(build=name):
+                self.plant("03-pipelines/x/assembled.py", code + "\n")
+                hits, _n, _ex = SC.code_hits(self.root, RULES)
+                self.assertIn("call.x", {h["rule"] for h in hits}, code)
+
+    def test_a_rules_own_regex_string_is_not_a_hit_but_a_call_is(self):
+        """P13-HG1-8: a pattern passed to `re` is data; an import or a call of the mail library is still a hit."""
+        self.plant("03-pipelines/x/rule.py", 'import re\nRX = re.compile(r"^import (smtp" "lib|socket)")\nOK = re.compile("smtp" + "lib")\n')
+        hits, _n, _ex = SC.code_hits(self.root, RULES)
+        self.assertEqual(hits, [])
+        for code in ("import smtp" + "lib", "x = smtp" + "lib.SMTP('h')", "s.send" + "mail(a, b, c)"):
+            self.plant("03-pipelines/x/rule.py", code + "\n")
+            hits, _n, _ex = SC.code_hits(self.root, RULES)
+            self.assertIn("call.smtp", {h["rule"] for h in hits}, code)
+
+    def test_strings_in_test_fixtures_are_inert_but_a_planted_call_in_a_test_is_not(self):
+        """P13-B1-scanner-fp: a banned-name list in tests/ is not a mail send; an import there still is."""
+        self.plant("02-stack/x/tests/test_a.py", 'for banned in ("socket", "smtp' + 'lib"):\n    pass\n')
+        hits, _n, _ex = SC.code_hits(self.root, RULES)
+        self.assertEqual(hits, [])
+        self.plant("02-stack/x/tests/test_a.py", "import smtp" + "lib\n")
+        hits, _n, _ex = SC.code_hits(self.root, RULES)
+        self.assertEqual([h["rule"] for h in hits], ["call.smtp"])
+        self.plant("02-stack/x/tests/test_a.py", "def f(:\n    'smtp" + "lib'\n")           # unparsable: scanned as raw lines
+        hits, _n, _ex = SC.code_hits(self.root, RULES)
+        self.assertEqual([h["rule"] for h in hits], ["call.smtp"])
+
     def test_a_planted_scope_in_a_json_config_is_caught(self):
         self.plant("02-stack/oauth.json", json.dumps({"scopes": ["tweet.read", "tweet." + "write"]}))
         hits, _n, _ex = SC.code_hits(self.root, RULES)
@@ -151,6 +190,21 @@ class RunnerEnvironment(unittest.TestCase):
     def test_clean_env_strips_every_listed_credential(self):
         rep = SC.runner_env(RULES, {})
         self.assertEqual(rep["survive_clean_env"], [], "envsafe._SECRET_NAME lets a publish credential through")
+
+    def test_the_child_path_resolves_sendmail_to_a_refusal(self):
+        """P13-B1-sendmail-binary: /usr/sbin/sendmail is on a stock macOS PATH; a child must not reach it."""
+        import shutil
+        import subprocess
+        child, _ = envsafe.clean_env({"PATH": "/usr/sbin:/usr/bin:/bin"})
+        for name in envsafe.mail_binaries():
+            found = shutil.which(name, path=child["PATH"])
+            self.assertIsNotNone(found, name)
+            self.assertNotIn(found, ("/usr/sbin/sendmail", "/usr/bin/mail", "/usr/bin/mailx"), name)
+        p = subprocess.run(["sendmail", "-t"], env=child, input="x", capture_output=True, text=True, timeout=30)
+        self.assertEqual(p.returncode, 77)
+        self.assertIn("nothing was sent", p.stderr)
+        tool = envsafe.tool_env({"PATH": "/usr/sbin:/usr/bin"})
+        self.assertTrue(shutil.which("sendmail", path=tool["PATH"]).startswith(envsafe.nomail_dir()))
 
     def test_a_patched_pattern_would_close_the_gap(self):
         """Proves the one-line fix in envsafe works, without editing P01's file."""

@@ -82,7 +82,14 @@ def _rise_text(k: dict) -> str:
         return f'{k["recent"]} Hacker News stories this week, none in the 3 weeks before.'
     before = (f'{k["prior"]} in the 3 weeks before (a weekly average of {k["avg"]:.1f})' if k.get("prior") is not None
               else f'a weekly average of {k["avg"]:.1f} before')
-    return f'{k["recent"]} Hacker News stories this week against {before}. Rise score {k["ratio"]}x.'
+    return (f'{k["recent"]} Hacker News stories this week against {before}. Rise score {k["ratio"]}x, '
+            f'which is ({k["recent"]} + 1) / ({k["avg"]:.1f} + 1).')
+
+
+def _no_action(text: str) -> str:
+    """A bare "No action for us yet." says nothing; the picker writes it only when no site check relates, so say that."""
+    t = text.strip()
+    return "No action for us yet: none of our site checks relates to this." if t.rstrip(".").lower() == "no action for us yet" else t
 
 
 def _q_url(q: dict) -> str:
@@ -104,7 +111,7 @@ def to_markdown(d: dict) -> str:
         mark = " (mixed pool)" if o["provisional"] else ""
         L.append(f'{i}. **"{_short(o["hook"])}"**, {o["creator"]}. {fmt_x(o["score"])} its median{mark}: {fmt_n(o["views"])} views against '
                  f'{fmt_n(o["baseline"])}. {_md(o["url"], "Watch")}')
-        L.append(f'   - {o["why"]} Hook type: {o["hook_type"] or "untyped"}.')
+        L.append(f'   - {o["why"]}' + (f' Hook type: {o["hook_type"]}.' if o["hook_type"] else ""))
     if prov:
         L.append("\n*Mixed pool: the creator's other uploads differ in format, so treat that multiple as a guide.*")
     L.append("")
@@ -119,6 +126,7 @@ def to_markdown(d: dict) -> str:
 
     L.append(f'## 3. {NUM_WORD.get(len(d["rising"]), len(d["rising"]))} rising keywords\n')
     L.append(f'{d["lines"]["keywords"]}\n')
+    L.append("*Counts are Hacker News stories, not search volume. The Count link opens that exact Hacker News search.*\n")
     for i, k in enumerate(d["rising"], 1):
         L.append(f'{i}. **{k["term"]}**: {_rise_text(k)} {_md(k["url"], "Count")}')
     if d["questions"]:
@@ -133,7 +141,7 @@ def to_markdown(d: dict) -> str:
         L.append(f'*{aeo_shortfall(d)}*\n')
     for i, a in enumerate(d["aeo"], 1):
         L.append(f'{i}. **{a["changed"]}**')
-        L.append(f'   - For our site: {a["for_us"]}')
+        L.append(f'   - For our site: {_no_action(a["for_us"])}')
         L.append(f'   - Source: {_md(a["url"], a["title"])} ({a["origin"]})')
     if d["site_facts"]:
         L.append("\nOur site today (checked " + d["site_facts"][0]["observed_at"][:10] + "): " +
@@ -292,7 +300,7 @@ def to_html(d: dict, fonts_dir: Path | None = None) -> str:
         a_html.append(
             f'<article class="card"><div class="top"><span class="num">{i:02d}</span><span class="meta">{esc(a["origin"])}</span></div>'
             f'<p class="hook">{esc(a["changed"])}</p>'
-            f'<p class="w"><b>For our site</b> {esc(a["for_us"])}</p>'
+            f'<p class="w"><b>For our site</b> {esc(_no_action(a["for_us"]))}</p>'
             f'<ul class="src"><li>{_src(a["url"], a["title"])}</li></ul></article>')
     if aeo_shortfall(d):
         a_html.append(f'<div class="site"><span class="label">Shortfall</span><br>{esc(aeo_shortfall(d))}</div>')

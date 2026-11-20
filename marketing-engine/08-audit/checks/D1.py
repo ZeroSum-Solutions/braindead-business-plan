@@ -8,6 +8,9 @@ from verify import checklib, daylib
 TESS = "/opt/homebrew/bin/tesseract"
 MARK = re.compile(r"\b(capcut|inshot|kinemaster|filmora|wondershare|veed|clipchamp|canva|splice|vllo|powerdirector|videoleap|"
                   r"tiktok|made with|watermark|shutterstock|getty ?images|istock|envato|storyblocks|pond5|adobe ?stock)\b", re.I)
+# P06-W10: a mark need not sit in a corner, so full frames are read at 7 times against the vendor-only list (captions hold
+# handles and .com text, which the corner list would wrongly flag).
+FULL_TIMES = (0.5, 3.0, 6.0, 9.0, 12.0, 15.0, 18.0)
 CORNERS = {"tl": "crop=540:320:0:0", "tr": "crop=540:320:540:0", "bl": "crop=540:320:0:1600", "br": "crop=540:320:540:1600"}
 
 
@@ -45,7 +48,18 @@ def watermark_part(ctx, v, tmp):
             m = MARK.search(o.out)
             if m:
                 hits.append(f"{k}@{t}:{m.group(0)}")
-    return (f"{v} no watermark: no editor or stock mark in the container tags or in OCR of the four corners at 3 sampled times (run here)",
+    for t in [x for x in FULL_TIMES if x < dur - 0.1]:
+        png = tmp / f"{v}-full-{t}.png"
+        c = ctx.sh(["ffmpeg", "-nostdin", "-loglevel", "error", "-y", "-ss", f"{t}", "-i", str(ctx.path(f)), "-frames:v", "1",
+                    "-vf", "scale=iw*2:-1,format=gray", str(png)], timeout=60, cache=False)
+        o = ctx.sh([TESS, str(png), "-", "--psm", "11"], timeout=90, cache=False) if c.ok and png.is_file() else None
+        if o is None or not o.ok:
+            fails.append(f"full@{t}")
+            continue
+        m = MARK.search(o.out)
+        if m:
+            hits.append(f"full@{t}:{m.group(0)}")
+    return (f"{v} no watermark: no editor or stock mark in the container tags, in OCR of the four corners at 3 sampled times, or in OCR of the whole frame at up to 7 sampled times (run here)",
             bool(pr) and dur > 0 and not tag_hits and not hits and not fails, f"tag hits {tag_hits}; corner hits {hits}; failed reads {fails}")
 
 

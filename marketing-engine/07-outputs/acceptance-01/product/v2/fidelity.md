@@ -20,8 +20,8 @@ Behaviours checked against captured text: **15 of 15** ok. Required states: agen
 
 | id | behaviour | evidence | result |
 |---|---|---|---|
-| B01 | Every request sits in one conversation list, one thread per customer | dom: `Conversations`; `Linnea Castellanos`; `Teo Lindqvist` | ok |
-| B02 | Each row carries status chips: who needs a reply, what is a draft | dom: `Needs reply`; `Needs review`; `Website visitor` | ok |
+| B01 | Every request sits in one conversation list, one thread per customer | dom: `Conversations`; `Linnea Castellanos`; `Teo Lindqvist`; `Noor Haddad` | ok |
+| B02 | Each row carries status chips: who needs a reply, what is a draft | dom: `Needs reply`; `Needs review`; `Website visitor`; `1 draft` | ok |
 | B03 | The page says what the inbox is | dom: `Website requests and your replies, one thread per customer.` | ok |
 
 Simplified: Sidebar, page header, search, transcripts tab and rows below the fourth are not drawn. Colours, type and corner radii use the engine's brand tokens, not the product's.
@@ -34,7 +34,7 @@ Simplified: Sidebar, page header, search, transcripts tab and rows below the fou
 
 | id | behaviour | evidence | result |
 |---|---|---|---|
-| B04 | The thread opens on the customer's own request, with their email | dom: `Linnea Castellanos`; `linnea.castellanos@example.com`; `Website request` | ok |
+| B04 | The thread opens on the customer's own request, with their email | dom: `Linnea Castellanos`; `linnea.castellanos@example.com`; `Website request`; `Looking at sapphire halos.` | ok |
 | B05 | The request carries the booked showroom visit | dom: `BOOKED SHOWROOM FOR`; `Fri, Nov 20, 3:00 PM` | ok |
 | B06 | A reply box and a Save draft action wait below the request | dom: `Save draft`; `Saved as a draft first. You approve it before it is queued to send.` | ok |
 
@@ -49,7 +49,7 @@ Simplified: Subject line, attachment controls and the thread header toolbar are 
 | id | behaviour | evidence | result |
 |---|---|---|---|
 | B07 | The saved reply shows as a draft, with who drafted it | dom: `Draft`; `Hi Linnea, we have three sapphire halos set aside for your visit this week.`; `Drafted by mara@haldenrowe.example` | ok |
-| B08 | Approving is a separate action and the screen says it queues delivery | dom: `Approving queues it for delivery by email.`; `Discard`; `Approve and queue` | ok |
+| B08 | Two choices wait on the saved draft, Discard and Approve and queue; approving is a separate action and the screen says it queues delivery | dom: `Approving queues it for delivery by email.`; `Discard`; `Approve and queue` | ok |
 | B09 | Saving shows a notice (transient; held by the product's own spec) | source: `Draft saved. Approve it to queue it for delivery.` | ok |
 
 Simplified: The full request bubble is kept at 16:9; the 9:16 and 1:1 cuts drop it to give the actions room. Subject field and sidebar are not drawn.
@@ -89,7 +89,7 @@ Simplified: Only the first helper is drawn in full; the run history and the othe
 
 | id | behaviour | evidence | result |
 |---|---|---|---|
-| B15 | The same inbox renders at phone width (390x844) | dom: `Inbox`; `Linnea Castellanos`; `Needs reply` | ok |
+| B15 | The same inbox renders at phone width (390x844) | dom: `Inbox`; `Website requests and your replies, one thread per customer.`; `Linnea Castellanos`; `Teo Lindqvist`; `Noor Haddad`; `Needs reply` | ok |
 
 Simplified: A drawn phone frame stands in for the real device; the navigation bar shows the product's tab names only.
 

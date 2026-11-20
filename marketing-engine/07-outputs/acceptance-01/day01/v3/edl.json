@@ -42,17 +42,17 @@
     },
     {
       "in_silence": true,
-      "level_after_db": -66.5,
+      "level_after_db": -66.6,
       "level_before_db": -67.2,
       "out_t": 19.733333,
-      "src_after": 190.9,
+      "src_after": 196.233333,
       "src_before": 186.066667
     }
   ],
-  "duration": 22.566666,
+  "duration": 22.566667,
   "first_word_s": 0.237,
   "fps": 30,
-  "last_word_e": 21.073,
+  "last_word_e": 21.1,
   "picked_takes": {
     "L1-t2": {
       "e": 27.991,
@@ -84,10 +84,10 @@
       "line": "L6",
       "s": 182.02
     },
-    "L7-t1": {
-      "e": 192.24,
+    "L7-t2": {
+      "e": 197.6,
       "line": "L7",
-      "s": 191.004
+      "s": 196.36
     }
   },
   "removed": [],
@@ -450,37 +450,37 @@
       "zoom": 1.08
     },
     {
-      "audio_until": 192.6,
+      "audio_until": 197.933333,
       "line": "L7",
       "out_in": 19.733333,
-      "out_out": 22.566666,
-      "src_in": 190.9,
-      "src_out": 193.733333,
-      "take": "L7-t1",
+      "out_out": 22.566667,
+      "src_in": 196.233333,
+      "src_out": 199.066667,
+      "take": "L7-t2",
       "words": [
         {
-          "src_e": 191.15,
-          "src_s": 191.004,
+          "src_e": 196.51,
+          "src_s": 196.36,
           "w": "What"
         },
         {
-          "src_e": 191.39,
-          "src_s": 191.23,
+          "src_e": 196.75,
+          "src_s": 196.57,
           "w": "should"
         },
         {
-          "src_e": 191.49,
-          "src_s": 191.43,
+          "src_e": 196.85,
+          "src_s": 196.79,
           "w": "we"
         },
         {
-          "src_e": 191.75,
-          "src_s": 191.57,
+          "src_e": 197.11,
+          "src_s": 196.93,
           "w": "build"
         },
         {
-          "src_e": 192.24,
-          "src_s": 191.83,
+          "src_e": 197.6,
+          "src_s": 197.19,
           "w": "next?"
         }
       ],
@@ -1141,58 +1141,58 @@
       "w": "breaks."
     },
     {
-      "e": 19.983,
+      "e": 20.01,
       "heard": "What",
       "kind": "equal",
       "line": "L7",
-      "s": 19.837,
-      "src_e": 191.15,
-      "src_s": 191.004,
-      "take": "L7-t1",
+      "s": 19.86,
+      "src_e": 196.51,
+      "src_s": 196.36,
+      "take": "L7-t2",
       "w": "What"
     },
     {
-      "e": 20.223,
+      "e": 20.25,
       "heard": "should",
       "kind": "equal",
       "line": "L7",
-      "s": 20.063,
-      "src_e": 191.39,
-      "src_s": 191.23,
-      "take": "L7-t1",
+      "s": 20.07,
+      "src_e": 196.75,
+      "src_s": 196.57,
+      "take": "L7-t2",
       "w": "should"
     },
     {
-      "e": 20.323,
+      "e": 20.35,
       "heard": "we",
       "kind": "equal",
       "line": "L7",
-      "s": 20.263,
-      "src_e": 191.49,
-      "src_s": 191.43,
-      "take": "L7-t1",
+      "s": 20.29,
+      "src_e": 196.85,
+      "src_s": 196.79,
+      "take": "L7-t2",
       "w": "we"
     },
     {
-      "e": 20.583,
+      "e": 20.61,
       "heard": "build",
       "kind": "equal",
       "line": "L7",
-      "s": 20.403,
-      "src_e": 191.75,
-      "src_s": 191.57,
-      "take": "L7-t1",
+      "s": 20.43,
+      "src_e": 197.11,
+      "src_s": 196.93,
+      "take": "L7-t2",
       "w": "build"
     },
     {
-      "e": 21.073,
+      "e": 21.1,
       "heard": "next?",
       "kind": "equal",
       "line": "L7",
-      "s": 20.663,
-      "src_e": 192.24,
-      "src_s": 191.83,
-      "take": "L7-t1",
+      "s": 20.69,
+      "src_e": 197.6,
+      "src_s": 197.19,
+      "take": "L7-t2",
       "w": "next?"
     }
   ]

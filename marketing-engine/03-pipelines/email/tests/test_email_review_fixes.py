@@ -315,13 +315,13 @@ class ClaimsAreBoundToTheMessage(unittest.TestCase):
         return p
 
     def test_an_edited_message_fails_until_its_claims_are_rechecked(self):
-        p = self.edited(b"I am not asking you for anything today.", b"I am not asking you for anything today. We manage 900 successful businesses.")
+        p = self.edited(b"I'm not selling you a thing in this note.", b"I'm not selling you a thing in this note. We manage 900 successful businesses.")
         res = review.bind_check(REAL_ROOT, [p], {"warm-referral-1": self.drafts["warm-referral-1"]})
         self.assertFalse(res["pass"])
         self.assertTrue(any("different bytes" in x["problem"] for x in res["problems"]))
 
     def test_a_new_factual_sentence_with_the_hash_updated_is_still_uncovered(self):
-        p = self.edited(b"I am not asking you for anything today.", b"I am not asking you for anything today. We manage 900 successful businesses.")
+        p = self.edited(b"I'm not selling you a thing in this note.", b"I'm not selling you a thing in this note. We manage 900 successful businesses.")
         d = copy.deepcopy(self.drafts["warm-referral-1"])
         d["eml_sha256"] = hashlib.sha256(p.read_bytes()).hexdigest()
         res = review.bind_check(REAL_ROOT, [p], {"warm-referral-1": d})

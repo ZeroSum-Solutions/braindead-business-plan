@@ -1,0 +1,1 @@
+A 20 to 30 second vertical video of one founder explaining, on camera and in plain speech, that the company is just starting: nothing works yet, three friends, one company, no name yet, and one honest question to the viewer at the end. It should make a stranger stay for the whole video and answer the question.

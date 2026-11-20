@@ -1,6 +1,7 @@
 """D4: the first seconds and the ending, read from the render with this check's own tools.
 ffmpeg pulls the frames, tesseract reads them (fuzzy word match: the type is a display serif over a busy terminal), ffmpeg silencedetect finds the first sound.
 The ending line and its type (question or stakes) come from the script the manifest binds; a fresh Jev call here judges frame 0.
+The day number (a slashed zero) is read from its own violet-binarised crop with a digit whitelist; the word DAY from the grey and negated crops.
 Then the pack's qc.json D4 entries must pass and describe the bytes on disk."""
 import difflib
 import re
@@ -60,12 +61,23 @@ def run(ctx):
                       has_audio and onset <= 0.4 and float(edl.get("first_word_s", 9)) <= 0.4,
                       f"audio decoded {has_audio}; sound from {onset:.3f} s; edl first word {edl.get('first_word_s')}"))
         crop = "crop=170:50:132:300,scale=1020:-1,format=gray"
-        day = {t: ocr(ctx, tmp, f, t, crop, 7, f"dc{t}") + " " + ocr(ctx, tmp, f, t, crop + ",negate", 7, f"dn{t}") for t in (2.5, 5.0, 10.0, 15.0)}
+        # The pill's day number is a slashed zero in brand violet, which tesseract reads as 6 or @ on a plain grey crop, so the number gets its own read:
+        # the violet digits are cut out, binarised (bright becomes black on white), padded and read with a digit whitelist. The label counts when the word
+        # DAY is read in the plain or negated crop and the digits read exactly as the zero-padded day number; a plain full-label read still counts too.
         n = int(re.search(r"day(\d+)", daylib.DAY).group(1))
         lab = re.compile(rf"\bDAY\s*[0Oo]*{n}\b", re.I)
-        got = [t for t, x in day.items() if lab.search(x)]
+        digits_vf = "crop=60:50:240:300,scale=iw*6:ih*6:flags=lanczos,format=gray,lut=y='if(gt(val,60),0,255)',pad=iw+80:ih+80:40:40:color=white"
+
+        def read_digits(at, tag):
+            png = tmp / f"{tag}.png"
+            ctx.sh(["ffmpeg", "-nostdin", "-loglevel", "error", "-y", "-ss", f"{at}", "-i", str(ctx.path(f)), "-frames:v", "1", "-vf", digits_vf, str(png)], timeout=60, cache=False)
+            c = ctx.sh([TESS, str(png), "-", "--psm", "7", "-c", "tessedit_char_whitelist=0123456789"], timeout=60, cache=False)
+            return re.sub(r"\s+", "", c.stdout if c.stdout is not None else c.out) if c.ok else ""
+        day = {t: ocr(ctx, tmp, f, t, crop, 7, f"dc{t}") + " " + ocr(ctx, tmp, f, t, crop + ",negate", 7, f"dn{t}") for t in (2.5, 5.0, 10.0, 15.0)}
+        nums = {t: read_digits(t, f"dd{t}") for t in day}
+        got = [t for t, x in day.items() if lab.search(x) or (re.search(r"\bDAY\b", x, re.I) and nums[t] == f"{n:02d}")]
         parts.append((f"the day label ('DAY {n:02d}', this day's number) is read on screen by OCR in at least 3 of 4 sampled frames (2.5, 5, 10, 15 s)", len(got) >= 3,
-                      f"read at {got}; texts {[x.strip()[:20] for x in day.values()]}"))
+                      f"read at {got}; texts {[x.strip()[:20] for x in day.values()]}; digit reads {nums}"))
         # ending
         lastv = []
         for t in (0.2, 0.4):
@@ -103,8 +115,8 @@ def run(ctx):
         parts.append(("the first frame is not black (mean luma 8 or more)", y >= 8, f"mean luma {y}"))
         ff = tmp / "jev-first.png"
         c = ctx.sh(["ffmpeg", "-nostdin", "-loglevel", "error", "-y", "-ss", "0.1", "-i", str(ctx.path(f)), "-frames:v", "1", "-vf", "scale=640:-1", str(ff)], timeout=60, cache=False)
-        ans = checklib.jev_noul({"d4-first-frame": ff}, {"subject": "Does the image in state key frame show a real subject: a human face, a person, a physical object or a real "
-                                                                    "screen recording of software working? Answer no when it is only text or shapes on a flat background."}) if c.ok and ff.is_file() else None
+        ans = checklib.jev_noul({"d4-first-frame": ff}, {"subject": {"type": "noul", "instructions": "Does the image in state key frame show a real subject: a human face, a person, a physical object or a real "
+                                                                                          "screen recording of software working? Answer no when it is only text or shapes on a flat background."}}) if c.ok and ff.is_file() else None
         parts.append(("a fresh Jev call here on frame 0 sees a face or the real object (p 0.5 or more)", bool(ans) and ans.get("subject", 0) >= 0.5,
                       f"p {ans.get('subject') if ans else None}" if ans else "Jev gave no answer"))
         cs = ctx.text(daylib.rel(v1, "cut-sheet.md")).lower()

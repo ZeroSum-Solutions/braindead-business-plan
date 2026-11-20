@@ -1,11 +1,11 @@
 {
   "channel": "agent-inbox",
   "command": "zs-slack inbox <card text>",
-  "digest_md_sha256": "db344a6261e9554e789e03ea3a7cb08f56b084ad611bbdaaa218e7e97f0452c3",
+  "digest_md_sha256": "f7e88c2735b88965536cd7bbd676fdde99ef786c52f05bcd8c0c40e675ece9cf",
   "ok": true,
-  "posted_at": "2026-11-19T12:41:01Z",
-  "response": "posted ts=1795092060.906559",
-  "text": "Weekly intel digest, week of 2026-11-16\nTop outlier: Kallaway, \"This is the AI Agent Audit Process every business should run to “agentify their workflow”\", 92.93x its median.\nTop idea: \"Does AI know we exist yet?\" (aeo). Footage needed: Screen capture of the same question typed into Perplexity, Gemini and one more engine, each full answer, our faces reacting, a note of what to fix.\nInside: 5 outliers, 5 signals, 5 rising keywords, 3 AEO changes, 10 ranked ideas.\nWaiting on a person: approve the creator watchlist (engine intel watchlist approve).\nOpen: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/intel/digest.html",
-  "text_sha256": "81c7393e53e9a4b1de524470b326690a30b1e34da5d6df952ab5d80ec35434d5",
-  "ts": "1795092060.906559"
+  "posted_at": "2026-11-20T03:38:00Z",
+  "response": "posted ts=1795145880.101999",
+  "text": "Weekly intel digest, week of 2026-11-16\nTop outlier: Starter Story, \"How I Made $1M Building 30 Micro-Apps\", 40.19x its median.\nTop idea: \"Does Perplexity even know we exist\" (aeo). Footage needed: Screen recording of five real queries in Perplexity and one other AI answer engine, with the cited sources visible, plus our reactions.\nInside: 5 outliers, 5 signals, 5 rising keywords, 3 AEO changes, 10 ranked ideas.\nWaiting on a person: approve the creator watchlist by replying 'approve <digest>' in the thread of the watchlist card in #agent-inbox.\nOpen: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/intel/digest.html",
+  "text_sha256": "a54249cb80ff4d280f1ddc9a42dfbbfad761c91eb095773aaefd17169751e3c3",
+  "ts": "1795145880.101999"
 }

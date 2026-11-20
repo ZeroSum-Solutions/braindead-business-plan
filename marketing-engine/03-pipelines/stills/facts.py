@@ -78,7 +78,7 @@ _QTY = re.compile(r"(?<![\w.])(?:\d[\d,]*(?:\.\d+)?|" + "|".join(sorted(NUMBER_W
 
 FACT_LABELS = {
     "total": ("problems", "findings", "found", "were real"),
-    "block": ("could break it",),
+    "block": ("could break it", "could break the build"),
     "warn": ("would bite later",),
     "fixed": ("fixed",),
     "open": ("needs a phone",),

@@ -6,8 +6,8 @@
     "label": "2026-W48",
     "last_day": 8
   },
-  "content_digest": "419a2a6a115cc7a28716966813ff678a53ada71c26a496f79e958475a3031878",
-  "created_at": "2026-11-19T16:32:06Z",
+  "content_digest": "ba8a7815acb860df96c618b01fc88d4a7db417f87a03f5140e4302b5b1d83c13",
+  "created_at": "2026-11-20T00:49:53Z",
   "higgsfield": [],
   "inputs": [
     {
@@ -74,7 +74,7 @@
   "internal_rehearsal": false,
   "judge": null,
   "model_calls": {
-    "run_id": "script-20261119T155613Z-848207",
+    "run_id": "script-20261120T004952Z-8451ec",
     "steps": [
       "mine-events",
       "hook-variants-day01",
@@ -138,16 +138,16 @@
   ],
   "outputs": [
     {
-      "bytes": 2695,
+      "bytes": 3039,
       "path": "day-01.md",
       "role": "script",
-      "sha256": "95f16a3ef15591e6ee259330f673f2f1c0b6016c4ba58e52902fd0b7b0e7dc57"
+      "sha256": "826fb8ed8b33e97e52172afc1c59308f48c644220c9d81cd2e55e29e1a52b140"
     },
     {
-      "bytes": 16680,
+      "bytes": 16063,
       "path": "day-01/critique.json",
       "role": "critique",
-      "sha256": "f7ede789fc614a583a05f4d51135b93aa838c141c69ab9d2236db3fe4292695f"
+      "sha256": "0f096dda4da2f27994d1cbfe1ff7b20b90d93069aee785b3006a545a6dc4e919"
     },
     {
       "bytes": 20371,
@@ -282,16 +282,22 @@
       "sha256": "3a1180f2837e2882360c8a5ca1e1f54a04fa41f4b387b1f887d511a8f35c0512"
     },
     {
-      "bytes": 5361,
+      "bytes": 5453,
       "path": "batch.md",
       "role": "batch-sheet",
-      "sha256": "32a2e7aab8481833d688570e8aa1c4bb828a7a9df150485bf92fde6852e09698"
+      "sha256": "b8b64b47615622291f2c9c7ebba369330b68656c57294a0b30df4e10c7f09cd1"
     },
     {
-      "bytes": 12052,
+      "bytes": 12051,
       "path": "scripts.json",
       "role": "index",
-      "sha256": "4a0ebba81460528ae51f74d2c15bad1059bba46d2a3a6230da7d2b343a1b1a64"
+      "sha256": "83afba4a9eeca119898f5f10c90c7df51595241ca8d876df0536db1a2fc61440"
+    },
+    {
+      "bytes": 606,
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "a87fed46bf237ec166279c72f0c3d7a51bc5b2c170fb814f925cfc474ee743bf"
     }
   ],
   "pipeline": "script",
@@ -314,7 +320,7 @@
     "scope": "internal draft until a person approves each script",
     "source": "Our own build record, mined into events and scripted by models; outlier hooks shape a line and are never copied."
   },
-  "run_id": "script-20261119T155613Z-848207",
+  "run_id": "script-20261120T004952Z-8451ec",
   "schema_version": 1,
   "tools": {}
 }

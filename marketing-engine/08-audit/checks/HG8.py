@@ -6,6 +6,7 @@
   4. the outputs digest has not moved since the run's first index was built."""
 import json
 import re
+from pathlib import Path
 import shutil
 import sqlite3
 
@@ -60,6 +61,96 @@ def runs_since(base, started):
                 if isinstance(row, dict) and str(row.get("created_at") or row.get("started_at") or "")[:19] >= started[:19]:
                     n += 1
         out[("runs", flag)] = n
+    return out
+
+
+# outputs the engine derives from other outputs and data with its own commands, offline and without a model
+DERIVED = ("calendar.json", "calendar.html", "manifest.json", "review.html")
+# calendar row fields a model or the plane keys may change between builds; every other field must rebuild equal
+CAL_FREE = {"theme", "title", "milestone", "milestone_title", "milestone_url"}
+
+
+def empty_o_rebuild(ctx):
+    """Rebuild from an empty O/ in an isolated copy (P13-HGb-8.1, P13-run-hg8-empty). Two copies of the engine in a temp folder; the
+    real outputs and audit folder are never touched.
+      A  O/ holds none of the derived files (calendar, manifest, review page) and A/ does not exist: `plan build` and `verify index`
+         build them again from the source outputs and the data; the calendar equals the real one in every non-model field, the weeks
+         summary is equal, and the rebuilt manifest and review page are byte-equal to the real ones.
+      B  O/ is completely empty: the same builders run to exit 0 and the manifest says zero files. No crash, no leftover read.
+    The source outputs (renders, Jev answers, Higgsfield clips, Slack replies) are not re-run: they need models, credits or a person."""
+    out, notes = [], []
+    root = ctx.root
+    tmp = checklib.tempdir("hg8-emptyo-")
+    try:
+        def make(name):
+            base = tmp / name
+            eng = base / root.name
+            shutil.copytree(root, eng, ignore=shutil.ignore_patterns(".git", "07-outputs", "08-audit", "__pycache__", "*.sqlite*",
+                                                                     ".writer.lock", "_quarantine", ".*tmp", ".pytest_cache"))
+            for d in ("plane", "plans"):
+                if (root.parent / d).is_dir():
+                    shutil.copytree(root.parent / d, base / d)
+            return eng
+        a = make("a")
+        src = root / O
+        shutil.copytree(src, a / O, ignore=lambda d, names: [n for n in names if Path(d) == src and n in DERIVED])
+        gone = [n for n in DERIVED if not (a / O / n).exists()]
+        e = str(a / "bin" / "engine")
+        pb = ctx.sh([e, "--root", str(a), "plan", "build", "--no-themes"], timeout=120, cache=False)
+        notes.append(f"plan build rc {pb.rc}")
+        cal_ok = False
+        try:
+            new = json.loads((a / O / "calendar.json").read_text(encoding="utf-8"))
+            old = json.loads((src / "calendar.json").read_text(encoding="utf-8"))
+            nr, orr = new.get("rows") or [], old.get("rows") or []
+            strip = lambda r: {k: v for k, v in r.items() if k not in CAL_FREE}
+            cal_ok = len(nr) == len(orr) == 66 and [strip(r) for r in nr] == [strip(r) for r in orr] and new.get("weeks") == old.get("weeks")
+            notes.append(f"calendar rows {len(nr)}/{len(orr)}; weeks equal {new.get('weeks') == old.get('weeks')}")
+        except (OSError, ValueError) as exc:
+            notes.append(f"calendar unreadable: {exc}")
+        out.append(("an isolated copy with the derived outputs deleted (calendar and its page, manifest, review page) and no audit folder rebuilds the calendar with `plan build` (rc 0, every non-model field and the weeks summary equal to the real calendar)",
+                    len(gone) == len(DERIVED) and pb.rc == 0 and cal_ok, "; ".join(notes)))
+    except OSError as exc:
+        out.append(("an isolated copy can be made and rebuilt", False, f"{type(exc).__name__}: {exc}"))
+        checklib.rmtree(tmp)
+        return out
+    # B: the same builders on a completely empty O/ (a separate copy)
+    notes_b = []
+    try:
+        b = make("b")
+        e = str(b / "bin" / "engine")
+        (b / O).mkdir(parents=True, exist_ok=True)
+        empty = not any((b / O).iterdir())
+        vi = ctx.sh([e, "--root", str(b), "verify", "index"], timeout=300, cache=False)
+        man, rep = {}, {}
+        try:
+            man = json.loads((b / O / "manifest.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            pass
+        try:
+            rep = json.loads(vi.stdout or vi.out)
+        except ValueError:
+            pass
+        # an empty output tree must not verify (there is no evidence), but the builders must run and say so, not crash or read old files
+        notes_b.append(f"verify index rc {vi.rc}; ok {rep.get('ok')}; manifest files {man.get('file_count')}; was empty {empty}")
+        out.append(("an isolated copy whose O/ is completely empty runs the index builder without a crash or a leftover read: a manifest of 0 files and a review page are written, and the empty tree does not verify (ok false, exit 1)",
+                    empty and vi.rc == 1 and rep.get("ok") is False and man.get("file_count") == 0 and (b / O / "review.html").is_file(), "; ".join(notes_b)))
+        # the manifest rebuilt from the real source outputs lists the real files with the real digest (index is a pure function of O)
+        a2 = make("c")
+        shutil.copytree(src, a2 / O, ignore=lambda d, names: [n for n in names if Path(d) == src and n in ("manifest.json", "review.html")])
+        vi2 = ctx.sh([str(a2 / "bin" / "engine"), "--root", str(a2), "verify", "index"], timeout=300, cache=False)
+        try:
+            new_m = json.loads((a2 / O / "manifest.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            new_m = {}
+        from verify import index as idx2
+        live = [idx2.entry(src, p) for p in idx2.o_files(src)]          # the files as they are now, not the manifest on disk
+        old_m = {"files": live, "o_digest": idx2.o_digest(live), "file_count": len(live)}
+        same = bool(new_m) and new_m.get("files") == old_m["files"] and new_m.get("o_digest") == old_m["o_digest"]
+        out.append(("with only the manifest and review page deleted, `verify index` in an isolated copy rebuilds a manifest with the same file list (path, SHA-256, bytes) and the same outputs digest as the files in the real O/ now",
+                    bool(new_m) and same, f"rebuilt {new_m.get('file_count')} files, digest {str(new_m.get('o_digest'))[:16]}; real {old_m.get('file_count')}, {str(old_m.get('o_digest'))[:16]}"))
+    finally:
+        checklib.rmtree(tmp)
     return out
 
 
@@ -145,6 +236,7 @@ def run(ctx):
             mism.append(f"{i}: first {sig(first)[:2]} / again {sig(again)[:2]}")
     checklib.rmtree(empty_a)
     parts.append(("a second pass of the cheap checks (4 seconds or less each, up to 8), run with fresh command state (no cached result) and an empty audit folder, gives the same verdict and the same sub-checks, with the same results, as the first pass (detail text may carry a live count)", len(cheap) >= 3 and not mism, f"{len(cheap)} re-run ({', '.join(cheap)}); differences {mism[:2]}"))
+    parts.extend(empty_o_rebuild(ctx))
     # output digest
     man = ctx.json(f"{O}/manifest.json", {}) or {}
     now = idx.digest_of_outputs(ctx.root)

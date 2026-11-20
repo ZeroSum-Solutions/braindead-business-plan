@@ -45,6 +45,11 @@ def probe(path: Path) -> dict:
 
 
 WATERMARK_RE = re.compile(r"capcut|tiktok|inshot|kinemaster|watermark|made with|instagram|reels|@\w{3,}|\.com\b|www\.", re.I)
+# Full-frame reads (P06-W10): a mark can sit anywhere, so the whole frame is read too, but only for named editor and stock
+# vendors: captions and the lower third legitimately hold handles and ".com" text, which the corner regex would flag.
+VENDOR_RE = re.compile(r"\b(capcut|inshot|kinemaster|filmora|wondershare|veed|clipchamp|splice|vllo|powerdirector|videoleap|tiktok|"
+                       r"made with|watermark|shutterstock|getty ?images|istock|envato|storyblocks|pond5|adobe ?stock)\b", re.I)
+FULL_TIMES = (0.5, 3.0, 6.0, 9.0, 12.0, 15.0, 18.0)
 CORNERS = {"top-left": (0, 0, 360, 260), "top-right": (720, 0, 1080, 260), "bottom-left": (0, 1660, 360, 1920), "bottom-right": (720, 1660, 1080, 1920)}
 
 
@@ -62,6 +67,14 @@ def corner_text(final: Path, work: Path, times: tuple[float, ...] = (0.5, 8.0, 1
                   f"crop={x1 - x0}:{y1 - y0}:{x0}:{y0},scale=iw*2:ih*2:flags=lanczos,format=gray", str(png)])
             out[f"{name}@{t:g}"] = re.sub(r"\s+", " ", _run(["tesseract", str(png), "-", "--psm", "11"]).stdout or "").strip()
             png.unlink(missing_ok=True)
+    for t in FULL_TIMES:
+        if t >= dur - 0.1:
+            continue
+        png = work / f"full-{t:.1f}.png"
+        _run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", f"{t:.3f}", "-i", str(final), "-frames:v", "1", "-vf",
+              "scale=iw*2:ih*2:flags=lanczos,format=gray", str(png)])
+        out[f"full@{t:g}"] = re.sub(r"\s+", " ", _run(["tesseract", str(png), "-", "--psm", "11"]).stdout or "").strip()
+        png.unlink(missing_ok=True)
     return out
 
 
@@ -93,10 +106,10 @@ def container_checks(info: dict, proxy: dict | None, proxy_size: int | None, *, 
                        f"{proxy_size} bytes, {pv.get('width')}x{pv.get('height')}", "4000000 bytes"))
     tags = json.dumps(info.get("format", {}).get("tags", {})).lower() + json.dumps(v.get("tags", {})).lower()
     tag_hit = bool(re.search(r"watermark|capcut|inshot|kinemaster", tags))
-    hits = {k: t for k, t in (corners or {}).items() if WATERMARK_RE.search(t)}
-    out.append(chk("container.watermark", "D1", "no watermark: no foreign encoder tag, no watermark text in the four corners",
+    hits = {k: t for k, t in (corners or {}).items() if (VENDOR_RE if k.startswith("full@") else WATERMARK_RE).search(t)}
+    out.append(chk("container.watermark", "D1", "no watermark: no foreign encoder tag, no watermark text in the four corners or anywhere in sampled full frames",
                    not tag_hit and not hits and corners is not None,
-                   "corners not read" if corners is None else (json.dumps(hits)[:120] if hits or tag_hit else f"{len(corners)} corner reads clean"), "none"))
+                   "corners not read" if corners is None else (json.dumps(hits)[:120] if hits or tag_hit else f"{len(corners)} corner and full-frame reads clean"), "none"))
     return out
 
 
@@ -450,12 +463,16 @@ def day_label_match(text: str, day: int) -> tuple[bool, bool]:
 
 def read_day_label(final: Path, day: int, work: Path) -> tuple[list[str], bool, bool]:
     reads, strict, loose = [], False, False
+    # The pill sits on busy footage and its day number is brand violet, so a plain grey read can turn the 0 into a 6 on one background
+    # and read right on another. The strict match stays exact: only the preprocessing varies (grey, negated, then violet-lifted
+    # binarised, whose threshold keeps the violet digit and drops the grey footage text behind the pill).
     for t in (2.0, 2.5, 3.0, 1.5):
-        for neg in (False, True):
+        for neg in (False, True, 2):
             png = work / f"label-{t:.2f}-{int(neg)}.png"
             x0, y0, x1, y1 = DAY_BOX
+            tail = ",negate" if neg is True else (",lut=y='if(gt(val,60),0,255)'" if neg == 2 else "")
             _run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", f"{t:.3f}", "-i", str(final), "-frames:v", "1", "-vf",
-                  f"crop={x1 - x0}:{y1 - y0}:{x0}:{y0},scale=iw*4:ih*4:flags=lanczos,format=gray" + (",negate" if neg else ""), str(png)])
+                  f"crop={x1 - x0}:{y1 - y0}:{x0}:{y0},scale=iw*4:ih*4:flags=lanczos,format=gray" + tail, str(png)])
             txt = re.sub(r"\s+", " ", _run(["tesseract", str(png), "-", "--psm", "7", "-c", "tessedit_char_whitelist=DAY0123456789 "]).stdout or "").strip()
             reads.append(txt)
             s, l = day_label_match(txt, day)

@@ -112,7 +112,10 @@ def run(ctx):
         if re.match(r"(?:tiktok|youtube|yt)", str(m.get("source", "")), re.I) and m.get("three_sec_hold") is not None:
             holdbad.append(m["id"])
     nh = sum(1 for m in reads if m.get("three_sec_hold") is not None)
-    parts.append(("hold is present only when its source field is a hold or skip-rate field; TikTok and YouTube rows have none", nh >= 1 and not holdbad, f"{nh} hold values; bad {holdbad[:3]}"))
+    # a source that has no hold field reads 'unavailable' with a reason: that is the honest read and counts as the hold being handled
+    nh_un = sum(1 for m in reads if (((m.get("data") or {}).get("metric_meta") or {}).get("three_sec_hold") or {}).get("status") == "unavailable"
+                and str((((m.get("data") or {}).get("metric_meta") or {}).get("three_sec_hold") or {}).get("reason") or "").strip() and m.get("three_sec_hold") is None)
+    parts.append(("hold is present only when its source field is a hold or skip-rate field; TikTok and YouTube rows have none", (nh >= 1 or nh_un >= 1) and not holdbad, f"{nh} hold values, {nh_un} unavailable with a reason; bad {holdbad[:3]}"))
     # duplicates and conflicts
     keys = [m.get("idempotency_key") for m in mets]
     dups = len(keys) - len(set(keys))

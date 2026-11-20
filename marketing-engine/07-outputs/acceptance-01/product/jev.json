@@ -1,6 +1,6 @@
 {
   "consistent": 24,
-  "created_at": "2026-11-19T16:56:09Z",
+  "created_at": "2026-11-19T22:55:49Z",
   "judge": "TypeSafe Jev (jev-latest) via jev-decide",
   "labels": {
     "opt1": "The same reply after approval: marked Approved and queued, and no approve button left to press.",
@@ -32,9 +32,9 @@
         "9x16": true
       },
       "films": {
-        "16x9": "9726fbcb319c3cd7111dc5a87d09030d138d368311d2b730e28011af32de93c4",
-        "1x1": "f00b6575d99bfd1ca5aefafd78f4073325b22ea1be41b72a6ab7d4650e441688",
-        "9x16": "a834be32e0c06e2e12aac975c9351bdfae5e63901df78b8b4890051ef898ce60"
+        "16x9": "29dfb511712df273a7b72f61db20c735df46ba739cf281b0405c17b1ef6b0a11",
+        "1x1": "f1d13dc2fdb9a24375e6ebc59f70ed2d911e7455f7cc9f6a2e168b7316766e7d",
+        "9x16": "0a528bac3ed9d5daa4a604fb64b7a30f4344328358a0b5d101929108d0e17a44"
       },
       "pairs": [
         {
@@ -97,14 +97,14 @@
           "film_file": "jev-frames/v1-16x9-s03-thread-film.png",
           "film_ok": true,
           "film_pick": "thread-open",
-          "film_prob": 0.95,
+          "film_prob": 0.94,
           "film_probabilities": {
-            "agents": 0.02,
+            "agents": 0.03,
             "approved-queued": 0.0,
             "draft-saved": 0.03,
             "inbox-list": 0.0,
             "phone-inbox": 0.0,
-            "thread-open": 0.95
+            "thread-open": 0.94
           },
           "film_prompt_sha256": "c76fc2bafba9a357254a0dcc05db59e6fb77e5fa1f095a2ea38c7a1ce7afa253",
           "film_sha256": "bebb66707e754607bb3777a812577b0884ccf4851f9e512302e29a6abb918523",
@@ -120,14 +120,14 @@
           "capture_file": "jev-frames/v1-16x9-s04-draft-capture.png",
           "capture_ok": true,
           "capture_pick": "draft-saved",
-          "capture_prob": 1.0,
+          "capture_prob": 0.99,
           "capture_probabilities": {
             "agents": 0.0,
             "approved-queued": 0.0,
-            "draft-saved": 1.0,
+            "draft-saved": 0.99,
             "inbox-list": 0.0,
             "phone-inbox": 0.0,
-            "thread-open": 0.0
+            "thread-open": 0.01
           },
           "capture_prompt_sha256": "4ede604691770ce41225bc8b90ca12b9447036271312670b956752721dccd5f9",
           "capture_screenshot_sha256": "3ea5d1c38caf993f505bc000587048db4780cf6ee86a6e747382e402a3b64162",
@@ -175,11 +175,11 @@
           "film_file": "jev-frames/v1-16x9-s05-approve-film.png",
           "film_ok": true,
           "film_pick": "approved-queued",
-          "film_prob": 0.97,
+          "film_prob": 0.96,
           "film_probabilities": {
             "agents": 0.02,
-            "approved-queued": 0.97,
-            "draft-saved": 0.0,
+            "approved-queued": 0.96,
+            "draft-saved": 0.01,
             "inbox-list": 0.0,
             "phone-inbox": 0.0,
             "thread-open": 0.01
@@ -237,13 +237,13 @@
           "capture_file": "jev-frames/v1-16x9-s07-phone-capture.png",
           "capture_ok": true,
           "capture_pick": "phone-inbox",
-          "capture_prob": 0.98,
+          "capture_prob": 0.97,
           "capture_probabilities": {
             "agents": 0.0,
             "approved-queued": 0.0,
             "draft-saved": 0.0,
-            "inbox-list": 0.02,
-            "phone-inbox": 0.98,
+            "inbox-list": 0.03,
+            "phone-inbox": 0.97,
             "thread-open": 0.0
           },
           "capture_prompt_sha256": "219cd4e78c53073d4ce8bab1f877ec26f3ea3b77e8be1eff0b323524c8c0fe07",
@@ -253,21 +253,21 @@
           "film_file": "jev-frames/v1-16x9-s07-phone-film.png",
           "film_ok": true,
           "film_pick": "phone-inbox",
-          "film_prob": 0.99,
+          "film_prob": 1.0,
           "film_probabilities": {
             "agents": 0.0,
             "approved-queued": 0.0,
             "draft-saved": 0.0,
-            "inbox-list": 0.01,
-            "phone-inbox": 0.99,
+            "inbox-list": 0.0,
+            "phone-inbox": 1.0,
             "thread-open": 0.0
           },
-          "film_prompt_sha256": "386722b6dd0f689389d5d4227ab0abb8b1c582e17b0c57d6ba0abca853774375",
-          "film_sha256": "81aa7370f377aa92ef57bbd1c5bcb96e881ceae5f03650e310fce0bf298cfb6b",
+          "film_prompt_sha256": "3cf319559aaaacbca897f091ad7893336bafe28306be7716033d0dfdc159a4a1",
+          "film_sha256": "6d37c5c261200eb1ff54b994a56ed946906077748c976cf8e80cf684a9772f04",
           "frame_time_s": 58.1,
           "scene": "s07-phone",
-          "scene_hash": "025fe2590c21694a642f3cb53e2b36355a231b9c66d5a532a6fbcb52a760f83d",
-          "segment_sha256": "6f3a307d16f54c61e516ebe1ec188726865e9ed91b53e1cd503cd5d4a5f46c69",
+          "scene_hash": "3a6a86adb0d12611a0d3b7ad5fb85d107ada9ef7f5cc1726059f3c3ae8385fe4",
+          "segment_sha256": "e18a08354653523e1169f81fce53c821506baa4f211d8cb04d9d77cf9f1ca454",
           "state": "phone-inbox",
           "true_option": "opt4"
         },
@@ -276,14 +276,14 @@
           "capture_file": "jev-frames/v1-1x1-c02-draft-capture.png",
           "capture_ok": true,
           "capture_pick": "draft-saved",
-          "capture_prob": 1.0,
+          "capture_prob": 0.99,
           "capture_probabilities": {
             "agents": 0.0,
             "approved-queued": 0.0,
-            "draft-saved": 1.0,
+            "draft-saved": 0.99,
             "inbox-list": 0.0,
             "phone-inbox": 0.0,
-            "thread-open": 0.0
+            "thread-open": 0.01
           },
           "capture_prompt_sha256": "4ede604691770ce41225bc8b90ca12b9447036271312670b956752721dccd5f9",
           "capture_screenshot_sha256": "3ea5d1c38caf993f505bc000587048db4780cf6ee86a6e747382e402a3b64162",
@@ -379,12 +379,12 @@
             "phone-inbox": 0.0,
             "thread-open": 0.0
           },
-          "film_prompt_sha256": "1e054668a5f434dae9162f202eb4594a51ed977f5739c3e8d5fe3c3bb5badca7",
-          "film_sha256": "d6810653aaaa4014a6192f30d6891d959543a6e39845aeb149f2c2109f240780",
+          "film_prompt_sha256": "129d5f5f825f2fedcd5e692f4ad834824c0be3e270d28ac35f6437da79069faa",
+          "film_sha256": "84bf4b6ac848e69c067008fea3260968f5895704fc1a87218d082f765ff4280b",
           "frame_time_s": 20.1,
           "scene": "c04-agents",
-          "scene_hash": "47dd57a1aa8919f0ce58923c56adbaea561f7c064aeb925b1ff4cb937abe7e49",
-          "segment_sha256": "5de80b6678f2a8cfa22f3d9ed167cf6e515c2a7011ee70c97b6308ba11d557f3",
+          "scene_hash": "04f0cc0920dad3d76310cd535340c6f56aa88ec2ebdec992cccda01f92a6151a",
+          "segment_sha256": "44adc6d676d4c285ae391d15e6d2fb6ac3e394a0023019416d59fd3caf4b233c",
           "state": "agents",
           "true_option": "opt5"
         },
@@ -393,14 +393,14 @@
           "capture_file": "jev-frames/v1-9x16-c02-draft-capture.png",
           "capture_ok": true,
           "capture_pick": "draft-saved",
-          "capture_prob": 1.0,
+          "capture_prob": 0.99,
           "capture_probabilities": {
             "agents": 0.0,
             "approved-queued": 0.0,
-            "draft-saved": 1.0,
+            "draft-saved": 0.99,
             "inbox-list": 0.0,
             "phone-inbox": 0.0,
-            "thread-open": 0.0
+            "thread-open": 0.01
           },
           "capture_prompt_sha256": "4ede604691770ce41225bc8b90ca12b9447036271312670b956752721dccd5f9",
           "capture_screenshot_sha256": "3ea5d1c38caf993f505bc000587048db4780cf6ee86a6e747382e402a3b64162",
@@ -496,17 +496,17 @@
             "phone-inbox": 0.0,
             "thread-open": 0.0
           },
-          "film_prompt_sha256": "0616bc54d7fe0a40b2bf6adb9292a1d966fff154df39043ac7cd3e9cd430a4d6",
-          "film_sha256": "ab94bd61de142efb3fcc986f21afce20d8c6b7d9f0998bfe45f77536d8ee69f7",
+          "film_prompt_sha256": "e4da7f72df2dd031fe2af57ca3ed8b9f16a8d9e36812ea75784b5ff3945b8c59",
+          "film_sha256": "0ba08dec0bcc258d0eb4b218c874c939e0f1a2f8b6fe2645ada5a437946ea3c0",
           "frame_time_s": 20.1,
           "scene": "c04-agents",
-          "scene_hash": "e56e8435b906ca63a619a768486cb6bf4a0f74e5ef196fecdbe65467f1ac93e0",
-          "segment_sha256": "d4f459bd2e1e2812b8307eab1b78fcd531d8f0189fa9695d6477267219430c1c",
+          "scene_hash": "f27100134c6d3d9efbe00bcab016df61a7bcfe7da84abea0a809d89193510204",
+          "segment_sha256": "b0f0a4eb1db3e472145a1e561b691f6e0957c6175c013c769b8fc304ed4c482c",
           "state": "agents",
           "true_option": "opt5"
         }
       ],
-      "scenes_sha256": "258bd18e1507075add7e6ed5ccc71fb05cc15d4085d340617d77c9a1cd55a443"
+      "scenes_sha256": "a78d51ce043cd89de6739d02949f05ed79bac89479fbca7e647860f3ebf06ddb"
     },
     "v2": {
       "distinct_film_picks": {
@@ -515,9 +515,9 @@
         "9x16": true
       },
       "films": {
-        "16x9": "62df367a85245dff0160fba10a6feeb09468aa38ea7f866caab840135d55143d",
-        "1x1": "5dba421f0d5d9889df6bd8f9ddc7b1872e25fd741e27db55abf0ded6cfc412bf",
-        "9x16": "5cb4f078a5b766f795237f3ebdb4a04b89f182cbfa55de2ac97134b883fae2bf"
+        "16x9": "b37833c7ee2748dd4914cf13fecd9afc7bcf5bf5653d506f95bdf8f7a08c36cc",
+        "1x1": "4c80463d2ba590fb41589d3d176df6af83c05f4ac384c4fcf27c87833b1e528b",
+        "9x16": "79e0bfab71fcef212b1d6d0aa9b4ff96b0bf48eb91abd1dcb73ded4157acf035"
       },
       "pairs": [
         {
@@ -580,14 +580,14 @@
           "film_file": "jev-frames/v2-16x9-s03-thread-film.png",
           "film_ok": true,
           "film_pick": "thread-open",
-          "film_prob": 0.95,
+          "film_prob": 0.94,
           "film_probabilities": {
-            "agents": 0.02,
+            "agents": 0.03,
             "approved-queued": 0.0,
             "draft-saved": 0.03,
             "inbox-list": 0.0,
             "phone-inbox": 0.0,
-            "thread-open": 0.95
+            "thread-open": 0.94
           },
           "film_prompt_sha256": "c76fc2bafba9a357254a0dcc05db59e6fb77e5fa1f095a2ea38c7a1ce7afa253",
           "film_sha256": "bebb66707e754607bb3777a812577b0884ccf4851f9e512302e29a6abb918523",
@@ -603,14 +603,14 @@
           "capture_file": "jev-frames/v2-16x9-s04-draft-capture.png",
           "capture_ok": true,
           "capture_pick": "draft-saved",
-          "capture_prob": 1.0,
+          "capture_prob": 0.99,
           "capture_probabilities": {
             "agents": 0.0,
             "approved-queued": 0.0,
-            "draft-saved": 1.0,
+            "draft-saved": 0.99,
             "inbox-list": 0.0,
             "phone-inbox": 0.0,
-            "thread-open": 0.0
+            "thread-open": 0.01
           },
           "capture_prompt_sha256": "4ede604691770ce41225bc8b90ca12b9447036271312670b956752721dccd5f9",
           "capture_screenshot_sha256": "3ea5d1c38caf993f505bc000587048db4780cf6ee86a6e747382e402a3b64162",
@@ -660,9 +660,9 @@
           "film_pick": "approved-queued",
           "film_prob": 0.96,
           "film_probabilities": {
-            "agents": 0.03,
+            "agents": 0.02,
             "approved-queued": 0.96,
-            "draft-saved": 0.0,
+            "draft-saved": 0.01,
             "inbox-list": 0.0,
             "phone-inbox": 0.0,
             "thread-open": 0.01
@@ -720,13 +720,13 @@
           "capture_file": "jev-frames/v2-16x9-s07-phone-capture.png",
           "capture_ok": true,
           "capture_pick": "phone-inbox",
-          "capture_prob": 0.98,
+          "capture_prob": 0.97,
           "capture_probabilities": {
             "agents": 0.0,
             "approved-queued": 0.0,
             "draft-saved": 0.0,
-            "inbox-list": 0.02,
-            "phone-inbox": 0.98,
+            "inbox-list": 0.03,
+            "phone-inbox": 0.97,
             "thread-open": 0.0
           },
           "capture_prompt_sha256": "219cd4e78c53073d4ce8bab1f877ec26f3ea3b77e8be1eff0b323524c8c0fe07",
@@ -736,21 +736,21 @@
           "film_file": "jev-frames/v2-16x9-s07-phone-film.png",
           "film_ok": true,
           "film_pick": "phone-inbox",
-          "film_prob": 0.99,
+          "film_prob": 1.0,
           "film_probabilities": {
             "agents": 0.0,
             "approved-queued": 0.0,
             "draft-saved": 0.0,
-            "inbox-list": 0.01,
-            "phone-inbox": 0.99,
+            "inbox-list": 0.0,
+            "phone-inbox": 1.0,
             "thread-open": 0.0
           },
-          "film_prompt_sha256": "386722b6dd0f689389d5d4227ab0abb8b1c582e17b0c57d6ba0abca853774375",
-          "film_sha256": "81aa7370f377aa92ef57bbd1c5bcb96e881ceae5f03650e310fce0bf298cfb6b",
+          "film_prompt_sha256": "3cf319559aaaacbca897f091ad7893336bafe28306be7716033d0dfdc159a4a1",
+          "film_sha256": "6d37c5c261200eb1ff54b994a56ed946906077748c976cf8e80cf684a9772f04",
           "frame_time_s": 58.1,
           "scene": "s07-phone",
-          "scene_hash": "025fe2590c21694a642f3cb53e2b36355a231b9c66d5a532a6fbcb52a760f83d",
-          "segment_sha256": "6f3a307d16f54c61e516ebe1ec188726865e9ed91b53e1cd503cd5d4a5f46c69",
+          "scene_hash": "3a6a86adb0d12611a0d3b7ad5fb85d107ada9ef7f5cc1726059f3c3ae8385fe4",
+          "segment_sha256": "e18a08354653523e1169f81fce53c821506baa4f211d8cb04d9d77cf9f1ca454",
           "state": "phone-inbox",
           "true_option": "opt4"
         },
@@ -759,14 +759,14 @@
           "capture_file": "jev-frames/v2-1x1-c02-draft-capture.png",
           "capture_ok": true,
           "capture_pick": "draft-saved",
-          "capture_prob": 1.0,
+          "capture_prob": 0.99,
           "capture_probabilities": {
             "agents": 0.0,
             "approved-queued": 0.0,
-            "draft-saved": 1.0,
+            "draft-saved": 0.99,
             "inbox-list": 0.0,
             "phone-inbox": 0.0,
-            "thread-open": 0.0
+            "thread-open": 0.01
           },
           "capture_prompt_sha256": "4ede604691770ce41225bc8b90ca12b9447036271312670b956752721dccd5f9",
           "capture_screenshot_sha256": "3ea5d1c38caf993f505bc000587048db4780cf6ee86a6e747382e402a3b64162",
@@ -862,12 +862,12 @@
             "phone-inbox": 0.0,
             "thread-open": 0.0
           },
-          "film_prompt_sha256": "1e054668a5f434dae9162f202eb4594a51ed977f5739c3e8d5fe3c3bb5badca7",
-          "film_sha256": "d6810653aaaa4014a6192f30d6891d959543a6e39845aeb149f2c2109f240780",
+          "film_prompt_sha256": "129d5f5f825f2fedcd5e692f4ad834824c0be3e270d28ac35f6437da79069faa",
+          "film_sha256": "84bf4b6ac848e69c067008fea3260968f5895704fc1a87218d082f765ff4280b",
           "frame_time_s": 20.1,
           "scene": "c04-agents",
-          "scene_hash": "47dd57a1aa8919f0ce58923c56adbaea561f7c064aeb925b1ff4cb937abe7e49",
-          "segment_sha256": "5de80b6678f2a8cfa22f3d9ed167cf6e515c2a7011ee70c97b6308ba11d557f3",
+          "scene_hash": "04f0cc0920dad3d76310cd535340c6f56aa88ec2ebdec992cccda01f92a6151a",
+          "segment_sha256": "44adc6d676d4c285ae391d15e6d2fb6ac3e394a0023019416d59fd3caf4b233c",
           "state": "agents",
           "true_option": "opt5"
         },
@@ -876,14 +876,14 @@
           "capture_file": "jev-frames/v2-9x16-c02-draft-capture.png",
           "capture_ok": true,
           "capture_pick": "draft-saved",
-          "capture_prob": 1.0,
+          "capture_prob": 0.99,
           "capture_probabilities": {
             "agents": 0.0,
             "approved-queued": 0.0,
-            "draft-saved": 1.0,
+            "draft-saved": 0.99,
             "inbox-list": 0.0,
             "phone-inbox": 0.0,
-            "thread-open": 0.0
+            "thread-open": 0.01
           },
           "capture_prompt_sha256": "4ede604691770ce41225bc8b90ca12b9447036271312670b956752721dccd5f9",
           "capture_screenshot_sha256": "3ea5d1c38caf993f505bc000587048db4780cf6ee86a6e747382e402a3b64162",
@@ -979,17 +979,17 @@
             "phone-inbox": 0.0,
             "thread-open": 0.0
           },
-          "film_prompt_sha256": "0616bc54d7fe0a40b2bf6adb9292a1d966fff154df39043ac7cd3e9cd430a4d6",
-          "film_sha256": "ab94bd61de142efb3fcc986f21afce20d8c6b7d9f0998bfe45f77536d8ee69f7",
+          "film_prompt_sha256": "e4da7f72df2dd031fe2af57ca3ed8b9f16a8d9e36812ea75784b5ff3945b8c59",
+          "film_sha256": "0ba08dec0bcc258d0eb4b218c874c939e0f1a2f8b6fe2645ada5a437946ea3c0",
           "frame_time_s": 20.1,
           "scene": "c04-agents",
-          "scene_hash": "e56e8435b906ca63a619a768486cb6bf4a0f74e5ef196fecdbe65467f1ac93e0",
-          "segment_sha256": "d4f459bd2e1e2812b8307eab1b78fcd531d8f0189fa9695d6477267219430c1c",
+          "scene_hash": "f27100134c6d3d9efbe00bcab016df61a7bcfe7da84abea0a809d89193510204",
+          "segment_sha256": "b0f0a4eb1db3e472145a1e561b691f6e0957c6175c013c769b8fc304ed4c482c",
           "state": "agents",
           "true_option": "opt5"
         }
       ],
-      "scenes_sha256": "1353eddedec48cf919820e2892717dc8a27feb87e421ffbf7720e9a2a526368b"
+      "scenes_sha256": "79b65c401cd324c318fadb30c1908b3febfbf92fe574a3b297182fb6273a0f7a"
     }
   }
 }

@@ -82,9 +82,16 @@ def run_h2(store: Store | None = None, out_dir=None, *, spot: bool = True, rebui
     win_h, lose_h = re.search(r"^## Winners \((\d+)\)", md, re.M), re.search(r"^## Losers \((\d+)\)", md, re.M)
     n_win, n_lose = (int(win_h.group(1)) if win_h else -1), (int(lose_h.group(1)) if lose_h else -1)
     sw, sl = facts["shared_winners"], facts["shared_losers"]
-    shared_ok = (n_win > 0 and bool(sw["all"] or sw["most"]) and "Shared by every winner" in md) and (n_lose > 0 and bool(sl["all"] or sl["most"]) and "Shared by every loser" in md)
-    checks.append(_check("monday.md has winners and losers with shared spec fields", shared_ok,
-                         f"{n_win} winners share {sw['all'] or sw['most']}; {n_lose} losers share {sl['all'] or sl['most']}"))
+    rehearsal = facts.get("store") == "rehearsal"
+    # Live invariants hold for every week: the headings agree with the facts, and a group with members names what they share
+    # (or says it is empty). The rehearsal demonstration needs more: both groups must exist, to prove the machine finds them.
+    counts_ok = n_win == len(facts["winners"]) and n_lose == len(facts["losers"])
+    group_ok = lambda n, g, who, empty: ((n > 0 and bool(g["all"] or g["most"] or g["n"]) and f"Shared by every {who}" in md) if n else f"No {empty} this week." in md)
+    live_ok = counts_ok and group_ok(n_win, sw, "winner", "winners") and group_ok(n_lose, sl, "loser", "losers")
+    demo_ok = n_win > 0 and n_lose > 0 and bool(sw["all"] or sw["most"]) and bool(sl["all"] or sl["most"])
+    checks.append(_check("monday.md has winners and losers with shared spec fields", live_ok and (demo_ok or not rehearsal),
+                         f"{n_win} winners share {sw['all'] or sw['most']}; {n_lose} losers share {sl['all'] or sl['most']}"
+                         + ("; rehearsal demonstration needs both groups" if rehearsal else "; a week with none is valid")))
     exp_sec = md.split("## One experiment", 1)[1].split("\n## ", 1)[0] if "## One experiment" in md else ""
     stops = re.findall(r"\*\*Stop rule:\*\* (.+)", exp_sec)
     vars_ = re.findall(r"\*\*Variable:\*\*", exp_sec)
@@ -93,14 +100,19 @@ def run_h2(store: Store | None = None, out_dir=None, *, spot: bool = True, rebui
     ch_sec = md.split("## Three proposed changes", 1)[1].split("\n## ", 1)[0] if "## Three proposed changes" in md else ""
     nums = re.findall(r"^(\d+)\. ", ch_sec, re.M)
     checks.append(_check("three proposed changes", nums == ["1", "2", "3"] and len(facts["changes"]) == 3, f"{len(nums)} numbered changes in monday.md, {len(facts['changes'])} in the facts"))
-    below = facts["calibration"]["tuned"] is False
-    checks.append(_check('"not tuned" below 30 posts', "not tuned" in md and below,
-                         facts["calibration"]["line"]))
+    cal = facts["calibration"]
+    eligible_ok = (cal["tuned"] == (cal["n_pairs"] >= cal["needed"] and cal["rho"] is not None)) and ("not tuned" in md) == (not cal["tuned"]) \
+        and all(j["tuned"] == (j["n_pairs"] >= j["needed"] and j["rho"] is not None) for j in (cal.get("by_judge") or {}).values())
+    checks.append(_check('calibration follows the eligible post count ("not tuned" below 30)', eligible_ok and (not rehearsal or not cal["tuned"]),
+                         cal["line"]))
 
     # 7 the review is recorded for a person to decide, not applied
     exps = [e for e in store.current("experiments", rehearsal=facts["store"] == "rehearsal") if e.get("week") == facts["week"]]
     revs = [r for r in store.current("reviews", rehearsal=facts["store"] == "rehearsal") if r.get("kind") == "monday" and r.get("week") == facts["week"]]
-    checks.append(_check("experiment and review rows stored, nothing applied", len(exps) >= 1 and len(revs) >= 1 and all(e["status"] == "proposed" for e in exps),
+    running = bool((facts.get("experiment") or {}).get("existing"))
+    exp_ok = (len(exps) >= 1 or running) and (all(e["status"] == "proposed" for e in exps) if rehearsal else
+                                              all(e["status"] in ("proposed", "running", "stopped", "done") for e in exps))
+    checks.append(_check("experiment and review rows stored, nothing applied", exp_ok and len(revs) >= 1,
                          f"{len(exps)} experiment row(s) status {sorted({e['status'] for e in exps})}; {len(revs)} review row(s), decided_by {[r.get('decided_by') for r in revs]}"))
 
     # 8 spot check against SQL

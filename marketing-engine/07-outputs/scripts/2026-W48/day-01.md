@@ -12,50 +12,53 @@ ending_known: false
 ---
 
 ## Hook
-Picture: Meagan and the team around one laptop at a table during the weekly meeting, with the hook line in the upper third of the frame.
+Picture: Meagan and the team around one laptop at a table when they meet, with the hook line in the upper third of the frame.
 On-screen text: "A daily record, not a launch."
 First line: "A daily record, not a launch."
 
 ## Script
 A daily record, not a launch.
-We decided to film the build in public.
-One short video a day, for 58 days.
-Most days you'll see the build itself.
-Once a week, when we meet, the team is in it too.
-We're building a company to help people start a business.
+We're building a company that helps people build a business from nothing.
+One short video every day, for 58 days.
+Every day, you'll see the build itself.
+Once a week, when we meet, there's a team video too.
+That's the plan.
+We'll show you the work.
 (Meagan in frame.) This is Day 1 of 58.
 
 ## Cuts
-0:00-0:03 Meagan with the team at the laptop, hook line; 0:03-0:10 close on one actual build task in progress, with no names or logos visible; 0:10-0:15 hands working; 0:15-0:20 team talking at the table; 0:20-0:26 hold on the actual work so the change is understandable; 0:26-0:30 Meagan with the team at the laptop, Day 1 of 58 on-screen text; 0:30-0:35 team stays in frame for the chosen ending.
+0:00-0:04 team at the laptop, hook line; 0:04-0:09 close on the notes page with 58 days marked; 0:09-0:13 tight shot of the build workspace on screen; 0:13-0:18 close on the screen as one real change goes from before to after; 0:18-0:23 team talking at the table; 0:23-0:30 wide of the team, Meagan in frame, Day 1 of 58; 0:30-0:35 team looks up for the ending.
 
 ## On-screen text
 0:00 A daily record, not a launch
 0:05 One short video a day
 0:07 58 days
-0:15 Once a week, the team
-0:26 Day 1 of 58
+0:17 A team video once a week
+0:24 Day 1 of 58
 
 ## Ending
-A (if Day 1 filming went as planned and the team got the footage it wanted.): "What do we build tomorrow?"
-B (if Something on Day 1 needed a redo or the plan had to change.): "Day 1 didn't go as planned, so what changes before tomorrow?"
+A (if Day 1 filming went as planned and the team got the footage it wanted.): "Which part of the build should we show next?"
+B (if Something on Day 1 needed a redo or the plan had to change.): "Do you want to see what we redo tomorrow?"
 
 ## Caption
-A daily record, not a launch. Day 1 of 58.
+A daily record, not a launch. We're building a company in public, one video a day. Day 1 of 58.
 
 ## Check before posting
-- Meagan agreed to appear in this video, and no other cut in the run uses her footage.
+- Meagan agreed to appear in this video. Use Meagan's footage in this Day 1 video only.
+- The notes page or calendar in shot really shows 58 days.
 - No product, company or client name or logo is visible on the laptop screen.
 - The spoken script matches what the team actually decided.
 - Pick ending A or B based on how Day 1 filming actually went.
 
 ## Shots
-Framing: Vertical, medium shot at table height on a tripod, plus a handheld close on the screen.
-Location: The room where the team meets once a week, at the laptop.
+Framing: Vertical wide on a tripod angled down the table at seated eye level so the team fits in 9:16 with the speaker closest to the phone mic, plus handheld close-ups of the notes page and the screen (or one close-phone voice track recorded in the same room).
+Location: The room where the team meets, at the laptop.
 Capture: vertical 9:16, 4K, 30 fps
 Shot list:
-1. Medium tripod shot of the team around the laptop, Meagan in frame, for the first frame.
-2. Close on one actual build task in progress. Show the change being made, clearly enough to understand it. Keep all names and logos out of frame.
-3. Handheld close-ups of hands working on the build, framed tight so no names or logos appear.
-4. The team talking at the table, no one looking at the camera.
-5. Meagan with the team at the laptop, held for the Day 1 of 58 line.
-6. The team stays in frame for the chosen ending.
+1. Wide of the team around the laptop, Meagan in frame, for the first frame.
+2. Close on a notes page or wall calendar with 58 days marked, readable and held for 4 seconds.
+3. Tight shot of the build workspace on screen, readable, with no names or logos visible.
+4. Film one real change from before to after in the same tight, steady crop. Hold both states long enough to read on a phone. Keep names and logos out of frame.
+5. The team talking at the table, no one looking at the camera.
+6. Wide of the team with Meagan in frame, held for the Day 1 of 58 line.
+7. The team looks up from the screen, for the ending.

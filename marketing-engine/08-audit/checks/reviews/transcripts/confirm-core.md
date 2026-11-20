@@ -20889,3 +20889,1311 @@ cat: 08-audit/reviews/P13-fixes.md: No such file or directory
    159	    sample = {k: "x" for k in BILLED_KEYS}
    160	    sample["PATH"] = "/usr/bin"
 
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "env PYTHONPATH=03-pipelines python3 -B -c 'from pathlib import Path; import json,re; from verify import codegate; ps=list((Path(\"08-audit/checks/reviews/transcripts\")).glob(\"round1-core-*.md\")); print(\"TRANSCRIPTS\",len(ps));
+for p in ps:
+ t=p.read_text(errors=\"replace\"); m=re.search(r\""'^session id:'"\\s*([0-9a-f-]{36})\",t[:4000],re.M); print(p.name,codegate._authenticate_session(t),\"session\", m.group(1) if m else None)
+'; rg -n 'log|runlog|rebuild|write|save' 03-pipelines/product/qc.py | head -70; rg -n 'runlog|with .*run\\(' 03-pipelines/{doctor.py,aeo,script,qc,measure,learn,intel} 08-audit/checks/A1.py | head -90" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 47ms:
+TRANSCRIPTS 2
+round1-core-b.md (True, 'session authenticated') session 01a1f511-2316-76e0-8182-a736751a8775
+round1-core-a.md (True, 'session authenticated') session 01a1f510-f17d-7492-8cc4-d69a7017f7bf
+236:        allc.append(chk("fidelity.jev", "E3", "Jev judged every (version, format, scene) capture/frame pair consistent; the evidence is re-derived from the shipped films, captures and run log",
+rg: 03-pipelines/doctor.py: No such file or directory (os error 2)
+03-pipelines/script/pipeline.py:20:from _lib import paths, runlog
+03-pipelines/script/pipeline.py:827:    with runlog.run("script", "week", store=store, rehearsal=rehearsal) as h:
+03-pipelines/intel/cli.py:200:    from _lib import runlog
+03-pipelines/intel/cli.py:208:    with runlog.run("intel", "inbox", store=store, rehearsal=args.rehearsal) as h:
+03-pipelines/script/tests/test_script_pipeline.py:195:        from _lib import runlog
+03-pipelines/script/tests/test_script_pipeline.py:203:        h = runlog.begin("script", "week", store=self.store, rehearsal=True)
+03-pipelines/learn/cli.py:74:    from _lib import runlog
+03-pipelines/learn/cli.py:78:    with runlog.run("learn", "review", store=store, rehearsal=a.rehearsal) as h:
+03-pipelines/learn/cli.py:125:    from _lib import manifest as mf, runlog
+03-pipelines/learn/cli.py:134:    with runlog.run("learn", "build", store=store, rehearsal=a.rehearsal) as h:
+03-pipelines/intel/runner.py:21:from _lib import paths, runlog
+03-pipelines/intel/runner.py:420:    with runlog.run("intel", "run", store=store, rehearsal=cfg.rehearsal) as h:
+03-pipelines/measure/cli.py:55:    from _lib import runlog
+03-pipelines/measure/cli.py:60:        with runlog.run("measure", "import-replay", store=store, rehearsal=True) as h:
+03-pipelines/measure/cli.py:77:    with runlog.run("measure", "import", store=store, rehearsal=args.rehearsal) as h:
+
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "rg -n 'ctx.engine|runlog|append\\(' 08-audit/checks/{A1,A2,A3,A4,C1,C2,C4,E4,H1,H2,I1,I2,J1}.py; rg -n 'def .*doctor|write|runlog|save|append' 03-pipelines/_lib/doctor.py 03-pipelines/_lib/models.py; nl -ba 08-audit/checks/A1.py | sed -n '1,110p'; rg --files 03-pipelines/verify/tests 02-stack | head -50; nl -ba 03-pipelines/judge/core.py | sed -n '1,180p'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
+08-audit/checks/I2.py:27:            bad.append(f"{jn}")
+08-audit/checks/I2.py:37:    parts.append(("the required-example list names at least one example of every rubric type (video, still, script, email, AEO)", not short, f"types with no example {short}; listed {sum(len(v) for v in req.values() if isinstance(v, list))}"))
+08-audit/checks/I2.py:43:        parts.append(("the judge registry and modality probe load", False, f"{type(e).__name__}: {str(e)[:80]}"))
+08-audit/checks/I2.py:50:                    vs.append((sub, ctx.json(ctx.rel(p), {}) or {}, p))
+08-audit/checks/I2.py:53:                parts.append((f"{kind}/{ex}: newest blind verdict passes (mean 4.4+, dimensions 4.0+, candidate above comparison and all three slop controls, three families)", False, "no verdict.json: not judged yet"))
+08-audit/checks/I2.py:78:                    cite_bad.append(f"{b.stem} unreadable")
+08-audit/checks/I2.py:82:                    cite_bad.append(f"{b.stem}: {len(items)} items, not {len(core.ROLES_PACK)}")
+08-audit/checks/I2.py:85:                        cite_bad.append(f"{b.stem}/{lab} no last-third observation")
+08-audit/checks/I2.py:90:                            cite_bad.append(f"{b.stem}/{lab}/{d}")
+08-audit/checks/I2.py:92:            parts.append((f"{kind}/{ex}: newest blind verdict passes when this check recomputes it from the pack (mean 4.4+, dimensions 4.0+, candidate strictly above comparison and all three slop controls, three families, candidate bytes unchanged) and every ballot cites each of the six dimensions plus one last-third observation",
+08-audit/checks/I2.py:94:    parts.append(("summary.json agrees: i2_all_types_pass is true", summ.get("i2_all_types_pass") is True, f"recorded {summ.get('i2_all_types_pass')}"))
+08-audit/checks/I1.py:83:                active.append(j)
+08-audit/checks/I1.py:87:                why.append(f"{j}: last three runs recomputed {[v for v, _ in re_runs]}{' (history disagrees: ' + str(lied[:1]) + ')' if lied else ''}, "
+08-audit/checks/I1.py:91:                    active.append(None)
+08-audit/checks/I1.py:93:        parts.append((f"{t}: 3 anchors and 3 slop controls; the active judges are those this check re-derives from the locked calibration ballots (every anchor mean above every slop mean and anchors ranked first, last three runs under the current model, {modality or 'its'} modality probed for that model); at least three families; every other judge dropped and logged",
+08-audit/checks/I1.py:100:                bad.append(f"{j}/{m}")
+08-audit/checks/I1.py:102:                bad.append(f"{j}/{m} refused with no reason")
+08-audit/checks/I1.py:103:    parts.append(("every judge's accepted modality (text, frames, video) was attempted and, where accepted, the reply holds the random code word of that attempt", set(mod.get("judges", {})) == set(judges) and not bad, f"{len(mod.get('judges', {}))} judges; problems {bad[:3]}"))
+08-audit/checks/I1.py:117:                    hits.append(f"{f.relative_to(ctx.root)} PNG metadata {chunks[:2]}")
+08-audit/checks/I1.py:125:                hits.append(f"{f.relative_to(ctx.root)} {(lint or [m.group(0)])[:2]}")
+08-audit/checks/I1.py:127:                hits.append(f"{f.relative_to(ctx.root)} looks like a plaintext key")
+08-audit/checks/I1.py:128:    parts.append(("no judge-visible file of any blind pack holds a model, vendor, QC or prompt name or a plaintext key (judge pipeline lint terms plus this check's list, every file outside the sealed key, ballots and ledger)",
+08-audit/checks/I1.py:137:            unsealed.append(f"{rp} ledger unreadable {type(e).__name__}")
+08-audit/checks/I1.py:146:            unsealed.append(f"{rp} ledger chain broken: {chain_why}")
+08-audit/checks/I1.py:148:            unsealed.append(f"{rp} no pack event naming the expected judges")
+08-audit/checks/I1.py:150:            unsealed.append(f"{rp} key opened without a lock row from {sorted(exp - narrowed - early)} first")
+08-audit/checks/I1.py:151:    parts.append(("every blind pack's ledger chain verifies and no key was opened before every expected judge had a lock row earlier in that ledger",
+08-audit/checks/I1.py:169:                tried.append(f"{src.parent.name}: {str(f0[:1])[:70]}")
+08-audit/checks/I1.py:192:    parts.append(("planted, on a temp copy of a real pack: removing one ballot makes the pass check fail, and changing the candidate's bytes makes it fail", plant_ok, plant_d))
+08-audit/checks/I1.py:193:    parts.append(checklib.eng_part(ctx, "engine judge routing exits 0", "judge", "routing"))
+08-audit/checks/I1.py:194:    parts.append(checklib.tests_part(ctx, "engine test --only judge (includes: removing one ballot fails, changing the candidate file fails, a tampered key fails, a forged ballot fails)", "judge", min_tests=40))
+08-audit/checks/H2.py:20:    parts.append(("dashboard.html has its five sections in this order: business measures, content learning, rehearsal view, production counts, checks", all(v > 0 for v in pos.values()) and [pos[s] for s in SECS] == sorted(pos.values()), str(pos)))
+08-audit/checks/H2.py:23:    parts.append(("the business section carries paid pilots, accepted work, cash, booked calls and the citation count, and comes before every asset count", all(w in biz for w in want) and bool(re.search(r"citation|cited", t[pos["business"]:pos["rehearsal"]], re.I)) and pos["business"] < pos["production"], ""))
+08-audit/checks/H2.py:29:    parts.append(("every occurrence of every rehearsal figure sits inside the rehearsal view, which is labelled internal rehearsal; no figure id appears twice",
+08-audit/checks/H2.py:32:    parts.append(("dashboard.html loads nothing from outside (no src, href, action, import or url that is not # or data:)", len(t) > 1000 and not ext, f"{ext[:3]}"))
+08-audit/checks/H2.py:40:            vis_bad.append(f"{fid}: shows {txt!r}, value {dv!r}")
+08-audit/checks/H2.py:41:    parts.append(("every figure's visible text equals its data-value (rounded to the digits shown)", len(vals) >= 40 and not vis_bad, f"{len(vals)} figures; mismatches {vis_bad[:3]}"))
+08-audit/checks/H2.py:46:    parts.append(("every figure has one row in the checks table, and a figure without printed SQL shows 'unavailable', never a number (the derived lift figures are recomputed below instead)", set(row_ids) == set(vals) and len(row_ids) == len(set(row_ids)) and not nosql_num,
+08-audit/checks/H2.py:81:                    nosrc.append(fid)
+08-audit/checks/H2.py:86:                mism.append(f"{fid}: page {vals.get(fid)} sql {v}")
+08-audit/checks/H2.py:93:            der_bad.append("the page does not state the time it was computed for")
+08-audit/checks/H2.py:104:                    der_bad.append(f"{fid}: page {vals[fid]} recomputed {want}")
+08-audit/checks/H2.py:109:                    der_bad.append(f"{fid}: page {vals.get(fid)} recomputed {cls.count(c)}")
+08-audit/checks/H2.py:111:        mism.append(f"rebuild or query failed: {type(e).__name__}: {str(e)[:80]}")
+08-audit/checks/H2.py:112:        der_bad.append(f"recompute failed: {type(e).__name__}")
+08-audit/checks/H2.py:115:    parts.append(("every derived rehearsal figure (each lift at 7 d and the winner, loser and no-lift counts) equals a recompute from the JSONL rows at the time the page states",
+08-audit/checks/H2.py:117:    parts.append(("every figure whose SQL the page prints (50, which includes any 10 a spot check could pick) equals that SQL, run read-only (SELECT only) on an index this check rebuilt from the JSONL rows in a temp dir, and each query reads a table",
+08-audit/checks/H2.py:134:                bad_v.append(fid)
+08-audit/checks/H2.py:136:    parts.append(("the 7 d view counts on the page equal the values recomputed here from the rehearsal metrics rows, and the production asset count equals the rows of data/assets.jsonl", n7 >= 10 and not bad_v and str(shown) == str(assets), f"{n7} view figures; wrong {bad_v[:3]}; assets on page {shown}, in data {assets}"))
+08-audit/checks/H2.py:167:                wl_bad.append(f"{label}s do not all share {fld} = {val}")
+08-audit/checks/H2.py:168:    parts.append(("every winner and loser in monday.md is a rehearsal post with a spec, classed by its lift figures on the page (winner 1.5 or more, loser 0.6 or less), and each shared field named holds on every one of their specs",
+08-audit/checks/H2.py:170:    parts.append(("monday.md lists winners and losers (each with a shared-fields line), exactly one experiment with a stop rule and a variable, three numbered changes with evidence, and 'not tuned' while fewer than 30 posts exist", nw >= 1 and nl >= 1 and "Shared by every winner" in md and "Shared by every loser" in md
+08-audit/checks/H2.py:173:    parts.append(("monday.md is marked as an internal rehearsal and applies nothing (a person decides; no change is marked applied)", "INTERNAL REHEARSAL" in md and "None is applied" in md, ""))
+08-audit/checks/H2.py:182:    parts.append(("learn verify's own H2 checks, run fresh here on the written files, list no failed check", rec.get("id") == "H2" and rec.get("ok") is True and not rec.get("failed"), f"failed {rec.get('failed')}"))
+08-audit/checks/H2.py:183:    parts.append(checklib.tests_part(ctx, "engine test --only learn", "learn", min_tests=15))
+08-audit/checks/H2.py:187:        pend.append("a named person reads dashboard.html and monday.md and answers the four questions in human-H2.md, then replies `approve <digest>` in the Slack #agent-inbox thread of the Monday card")
+08-audit/checks/A1.py:43:    d = ctx.engine("doctor", "--json", timeout=600)
+08-audit/checks/A1.py:59:            parts.append((f"{t} pin is {REQUIRED[t]}", pin == REQUIRED[t] and policy == "exact", f"lock says {pin} ({policy})"))
+08-audit/checks/A1.py:61:            parts.append((f"{t} is pinned", bool(pin) and policy in ("exact", "prefix", "min"), f"lock says {pin} ({policy})"))
+08-audit/checks/A1.py:65:        parts.append((f"doctor: {t} installed meets the pin", rep_ok and got.get("ok") is True, f"doctor says {rep}, pin {pin} ({policy})"))
+08-audit/checks/A1.py:78:        parts.append((f"{t} version read here meets the pin", here_ok and (mine == rep),
+08-audit/checks/A1.py:86:        parts.append(("whisper large-v3-turbo model pinned with a SHA-256", False, f"lock files: {files}"[:160]))
+08-audit/checks/A1.py:90:            parts.append(("whisper large-v3-turbo model on disk matches its pinned SHA-256", False, f"no file at {model['glob']}"))
+08-audit/checks/A1.py:94:            parts.append(("whisper large-v3-turbo model on disk matches its pinned SHA-256",
+08-audit/checks/A1.py:101:    parts.append(("doctor runs a tone-map check that answers yes or no",
+08-audit/checks/A1.py:111:    parts.append(("tone-map answer agrees with a filter run here", ans == mine, f"doctor {ans}, measured {mine}"))
+08-audit/checks/A1.py:116:    parts.append(("doctor ran hyperframes diff against the golden render",
+08-audit/checks/A1.py:118:    parts.append(_golden_here(ctx))
+08-audit/checks/H1.py:44:    parts.append(("at least 10 rehearsal posts hold a row for each of 24 h, 48 h and 7 d (a read, or an explicit missed row)", len(full) >= 10 and len(posts) >= 10, f"{len(full)} of {len(posts)} posts have all three"))
+08-audit/checks/H1.py:54:            wrong.append(m["id"])
+08-audit/checks/H1.py:56:            late.append((m["post_id"], round(age, 1)))
+08-audit/checks/H1.py:57:    parts.append(("every read's window is the one this check computes from capture time minus publication time (24 h, 48 h, 7 d with 6, 6 and 12 h of tolerance); reads outside any window carry none", not wrong and bool(reads), f"{len(reads)} reads; wrong window {wrong[:3]}; no-window reads {late}"))
+08-audit/checks/H1.py:74:            really_late.append((pid, age))
+08-audit/checks/H1.py:76:    parts.append(("a late first read is kept with no window, every window it passed without a read has a missed row, and each missed row holds no value and a reason for every metric",
+08-audit/checks/H1.py:86:                    bad.append(f"{m['id']}.{k} unavailable but has a value or no reason")
+08-audit/checks/H1.py:97:                bad.append(f"{m['id']}.{k}")
+08-audit/checks/H1.py:99:                bad.append(f"{m['id']}.{k} numerator/denominator {num}/{den} != {v}")
+08-audit/checks/H1.py:101:                zeros.append(f"{m['id']}.{k}")
+08-audit/checks/H1.py:102:    parts.append(("every value keeps numerator, denominator, source, timezone (IANA), window and field, and numerator/denominator reproduces the value", nvals >= 3 * len(full) and not bad, f"{nvals} values; problems {bad[:3]}"))
+08-audit/checks/H1.py:104:    parts.append(("a missing metric reads 'unavailable' with a reason and no value; no zero stands in for a missing read", miss_cells >= 1 and not zeros, f"{miss_cells} unavailable cells; zeros without a count {zeros[:3]}"))
+08-audit/checks/H1.py:111:            holdbad.append(m["id"])
+08-audit/checks/H1.py:113:            holdbad.append(m["id"])
+08-audit/checks/H1.py:115:    parts.append(("hold is present only when its source field is a hold or skip-rate field; TikTok and YouTube rows have none", nh >= 1 and not holdbad, f"{nh} hold values; bad {holdbad[:3]}"))
+08-audit/checks/H1.py:123:            grp[(m["post_id"], m["window"], m["source"])].append(m)
+08-audit/checks/H1.py:129:    parts.append(("no two stored rows share an idempotency key; a post, window and source with two different readings keeps both, each marked disputed (a marked row supersedes the earlier unmarked version of itself)", dups == 0 and len(conf) >= 1 and cflag, f"duplicate keys {dups}; conflict groups {len(conf)}; all marked and different {cflag}; identical readings {same[:2]}"))
+08-audit/checks/H1.py:136:    parts.append(("every post joins to a spec and a known script, and every metric row to a post", not orph and not orph_m and len(posts) >= 10, f"{len(posts)} posts, {len(specs)} specs; orphans {orph[:2]}; orphan metrics {orph_m[:2]}"))
+08-audit/checks/H1.py:140:    parts.append(("planted: remove one post's spec and this join check reports that post (and only it) as an orphan", first is not None and not orph and planted == [first], f"planted orphan {first}; reported {planted[:3]}"))
+08-audit/checks/H1.py:153:    parts.append(("lift normalisation equals this check's own hand calculation on a seeded set (median of the newest ten priors; lift = value / median; two priors give none)", lift_ok, lift_d))
+08-audit/checks/H1.py:154:    parts.append(checklib.eng_part(ctx, "engine measure verify --rehearsal prints H1 PASS (the pipeline's own seven checks, including the lift hand calculation)", "measure", "verify", "--rehearsal", expect=r"H1 PASS"))
+08-audit/checks/H1.py:155:    parts.append(checklib.tests_part(ctx, "engine test --only measure", "measure", min_tests=15))
+08-audit/checks/C2.py:45:            out.append(re.sub(r"^(?:[-*]|\d+[.)])\s+", "", t))
+08-audit/checks/C2.py:78:            secs[cur].append(ln)
+08-audit/checks/C2.py:90:        bad.append(f"on-screen hook {sw} words")
+08-audit/checks/C2.py:94:        bad.append(f"spoken hook {fw} words, about {fw / WPS + breaks * PAUSE:.2f} s (limit 2 s)")
+08-audit/checks/C2.py:97:        bad.append("## Script does not open with the hook's First line")
+08-audit/checks/C2.py:100:        bad.append(f"unknown format {fmt!r}")
+08-audit/checks/C2.py:105:            bad.append(f"{words(sc)} script words plus an ending gives {out[:2]}, outside {fmt} {lo}-{hi}")
+08-audit/checks/C2.py:108:        bad.append(f"ending is not a real {et}")
+08-audit/checks/C2.py:112:            bad.append(f"begging in {k}")
+08-audit/checks/C2.py:114:        bad.append("result promise")
+08-audit/checks/C2.py:119:        bad.append("no ## Shots block with framing, location and capture settings (vertical 9:16 and a frame rate)")
+08-audit/checks/C2.py:126:    parts.append(("eight scripts day-01.md to day-08.md exist", all(ctx.exists(f) for f in files), f"{sum(ctx.exists(f) for f in files)} of 8"))
+08-audit/checks/C2.py:135:        dates.append((meta.get("date"), (date(2026, 11, 23) + timedelta(days=i - 1)).isoformat(), meta.get("day")))
+08-audit/checks/C2.py:138:            bads.append(f"day {i}: {'; '.join(b)}")
+08-audit/checks/C2.py:146:            ev_bad.append(f"day {i} ({eid or 'no event'}: {'not in events.jsonl' if erow is None else 'no evidence matching the event'})")
+08-audit/checks/C2.py:159:            crit_bad.append(f"day {i}")
+08-audit/checks/C2.py:162:            crit_bad.append(f"day {i} scripts.json hash")
+08-audit/checks/C2.py:163:    parts.append(("each script's date is Day 1 = 2026-11-23 through Day 8 = 2026-11-30, in order", all(d == e for d, e, _ in dates), str(dates[:2])))
+08-audit/checks/C2.py:164:    parts.append(("at least four pillars across the eight scripts, all from the allowed set", len(pill) >= 4 and pill <= {"story", "decisions", "aeo", "build", "human"}, str(sorted(pill))))
+08-audit/checks/C2.py:165:    parts.append(("each script is tied to a real event with a source link or a human note", not ev_bad, f"bad {ev_bad}"))
+08-audit/checks/C2.py:166:    parts.append(("own lint of all eight: hook 7 words or fewer and 2 s or less, word range, real question or stakes ending, no begging, no result promise, ## Shots block", not bads, "; ".join(bads[:3]) or "8 pass"))
+08-audit/checks/C2.py:180:    parts.append(("own planted test: a 9-word hook, a begging ending, a missing shots block, a promise in the hook and an over-long ending option each fail; a clean script passes",
+08-audit/checks/C2.py:182:    parts.append(("every day has real Sol and Carbon critiques (model, family, findings or claims checked) with an accepted change present in the current script or a stated reason, and scripts.json carries the file's hash",
+08-audit/checks/C2.py:184:    parts.append(checklib.eng_part(ctx, "engine script lint exits 0 on the week (8 scripts, 4+ pillars)", "script", "lint", expect=r"8 scripts, \d+ pillars .*PASS"))
+08-audit/checks/C2.py:185:    parts.append(checklib.eng_part(ctx, "engine script verify-planted exits 0", "script", "verify-planted"))
+08-audit/checks/C2.py:186:    parts.append(checklib.manifest_part(ctx, W, "week manifest.json: every listed output re-hashes", min_outputs=8))
+08-audit/checks/C2.py:187:    parts.append(checklib.tests_part(ctx, "engine test --only script", "script", min_tests=15))
+08-audit/checks/C2.py:188:    parts.append(checklib.panel_part(ctx, "script", "blind text panel (script): every judge 4.4+ mean, every dimension 4.0+, candidate above comparison and slop controls, three families; each of the shipped daily scripts was judged as it stands now",
+08-audit/checks/A2.py:22:    parts.append(("SPEC 3.5 names the table list (24 or more)", len(named) >= 24, f"{len(named)} named"))
+08-audit/checks/A2.py:24:    parts.append(("every SPEC table has a schema", not missing, f"missing {missing}"))
+08-audit/checks/A2.py:26:    parts.append(("every table has a JSONL file in data/", not nofile, f"no file for {nofile}"))
+08-audit/checks/A2.py:28:    parts.append(("every SPEC table's schema refuses an empty row", not weak, f"accepts {{}}: {weak}"))
+08-audit/checks/A2.py:31:    sc = ctx.engine("db", "scan", cache=False)
+08-audit/checks/A2.py:32:    parts.append(("engine db scan: no torn or invalid line in the live tables", sc.ok,
+08-audit/checks/A2.py:48:        parts.append(("4 concurrent writers: every row landed once", all(r == 0 for r in rcs) and len(got) == len(want) and set(got) == want
+08-audit/checks/A2.py:50:        parts.append(("4 concurrent writers: no torn or invalid row on disk", not bad and not torn, f"bad {bad[:2]}, torn tail {torn}"))
+08-audit/checks/A2.py:56:        parts.append(("3 concurrent writers with shared keys: each key lands once", all(r == 0 for r in rcs) and sorted(keys) == sorted(f"shared-{i}" for i in range(10))
+08-audit/checks/A2.py:61:        a = st.append("creators", dict(row), idempotency_key="same-key")
+08-audit/checks/A2.py:62:        b = Store(tmp).append("creators", dict(row), idempotency_key="same-key")
+08-audit/checks/A2.py:63:        c2 = Store(tmp).append("creators", dict(row), idempotency_key="same-key")
+08-audit/checks/A2.py:66:        parts.append(("a repeated idempotency key writes once", a.written and not b.written and not c2.written and len(same) == 1 and not bad,
+08-audit/checks/A2.py:72:        parts.append(("a planted torn last record is detected", not torn.ok and torn.torn_tail, str(torn)[:120]))
+08-audit/checks/A2.py:73:        c = Store(tmp).append("creators", dict(row, handle="after"), idempotency_key="after-key")
+08-audit/checks/A2.py:77:        parts.append(("the next append quarantines the torn record and writes cleanly",
+08-audit/checks/A2.py:81:        parts.append(("a bad row is refused by the schema and not written", _refused(st, path), "creators row without source_url"))
+08-audit/checks/A2.py:85:        st.append("creators", dict(row, handle="reh"), rehearsal=True, idempotency_key="reh-1")
+08-audit/checks/A2.py:88:        parts.append(("rehearsal rows sit in data/_rehearsal and stay out of live totals",
+08-audit/checks/A2.py:111:            bad.append((n, "not JSON"))
+08-audit/checks/A2.py:114:            bad.append((n, "not an object"))
+08-audit/checks/A2.py:118:            bad.append((n, errs[0]))
+08-audit/checks/A2.py:120:            bad.append((n, "rehearsal flag does not match the folder"))
+08-audit/checks/A2.py:122:            rows.append(r)
+08-audit/checks/A2.py:143:                    bad.append(f"{sub + '/' if sub else ''}{t}.jsonl: torn tail")
+08-audit/checks/A2.py:145:        out.append(("every live and rehearsal JSONL line parses and validates (read here)", not bad, "; ".join(bad[:3]) or "clean"))
+08-audit/checks/A2.py:147:        out.append(("rehearsal rows exist in data/_rehearsal", reh_total > 0, f"{reh_total} rehearsal rows"))
+08-audit/checks/A2.py:152:            out.append(("engine db rebuild recreates engine.sqlite from JSONL", False, f"exit {r.rc}: {r.out.strip()[-120:]}"))
+08-audit/checks/A2.py:161:                    diffs.append(f"{t}: jsonl {c['live']}/{c['rehearsal']} sqlite {live}/{reh}")
+08-audit/checks/A2.py:167:        out.append(("engine db rebuild recreates engine.sqlite with equal live and rehearsal counts", not diffs,
+08-audit/checks/A2.py:177:        st.append("creators", {"platform": "youtube", "handle": "x"})
+08-audit/checks/A4.py:32:        req.append(top.rstrip("/"))
+08-audit/checks/A4.py:43:                runtime.append(path)
+08-audit/checks/A4.py:45:                req.append(path)
+08-audit/checks/A4.py:63:        rows.append((cells, cells[fb] if fb < len(cells) else ""))
+08-audit/checks/A4.py:77:    parts.append(("the SPEC 9 folder map exists (parsed from SPEC 9)", len(req) >= 10 and not miss,
+08-audit/checks/A4.py:81:            parts.append((f"{extra} exists", False, "missing"))
+08-audit/checks/A4.py:87:    parts.append(("assets/INDEX.json lists each asset with a unique ID, a path and a SHA-256", ids_ok, f"{len(items)} entries"))
+08-audit/checks/A4.py:93:            bad.append(f"{a.get('id')}: file missing")
+08-audit/checks/A4.py:97:            bad.append(f"{a.get('id')}: sha256 differs")
+08-audit/checks/A4.py:98:    parts.append(("every indexed asset file is present and re-hashes to its SHA-256", bool(items) and not bad,
+08-audit/checks/A4.py:109:    parts.append(("every video and audio file in assets/generated and assets/audio, and every still, is indexed", not unindexed,
+08-audit/checks/A4.py:111:    av = ctx.engine("assets", "verify")
+08-audit/checks/A4.py:117:    parts.append(("engine assets verify agrees: every indexed file hashes right, none missing",
+08-audit/checks/A4.py:122:    parts.append(("README.md indexes every asset by ID and SHA-256", bool(items) and "assets/INDEX.json" in readme and not no_readme,
+08-audit/checks/A4.py:124:    parts.append(("README.md names the folders and the verify command",
+08-audit/checks/A4.py:134:    parts.append(("STACK.md names every pinned tool in a row with a fallback", bool(tools) and not no_tool,
+08-audit/checks/A4.py:143:            no_model.append(f"{key} ({fb!r} vs {want!r})")
+08-audit/checks/A4.py:144:    parts.append(("ROUTING.md names every routing.json model with its fallback", bool(models) and not no_model,
+08-audit/checks/A4.py:166:            out.append((f".gitignore excludes {rule}", ok, f"git check-ignore exit {r.rc}: {src[:80]}"))
+08-audit/checks/A4.py:172:        out.append((f"the repo ignores {path} and tracks nothing there", r.rc == 0 and t.ok and not t.out.strip(),
+08-audit/checks/C4.py:59:            self.hrefs.append(dict(attrs).get("href") or "")
+08-audit/checks/C4.py:67:            self.h2.append(" ".join(self.inh2).strip())
+08-audit/checks/C4.py:72:            self.text.append(data)
+08-audit/checks/C4.py:74:                self.inh2.append(data)
+08-audit/checks/C4.py:83:            out.append(cur)
+08-audit/checks/C4.py:88:                cur["items"].append(ln)
+08-audit/checks/C4.py:104:    parts.append(("digest.md holds, in order, sections 1-5 titled outliers, signals, rising keywords, AEO changes and ranked ideas with 5, 5, 5, 3 and 10 items (counted here from the file)",
+08-audit/checks/C4.py:108:    parts.append(("every item in every section carries a URL, and items are numbered (ranked) 1..n in order", bool(secs) and not nourl and not misnum, f"without a URL {nourl[:4]}; misnumbered {misnum}"))
+08-audit/checks/C4.py:117:            nohw.append(f"outlier {i + 1}")
+08-audit/checks/C4.py:118:        hooks.append(hk.group(1) if hk else "")
+08-audit/checks/C4.py:119:        whys.append(why)
+08-audit/checks/C4.py:120:    parts.append(("each of the 5 outliers has a hook (quoted title), a why (its own sentence) and a URL", len(outs) == 5 and not nohw, f"{len(outs)} outliers; missing hook or why {nohw}"))
+08-audit/checks/C4.py:134:    parts.append(("digest.html renders five <h2> sections, links every item URL of digest.md, shows each outlier's hook and why, and loads no script, stylesheet or image from outside",
+08-audit/checks/C4.py:155:    parts.append(("the card is in #agent-inbox (read back from Slack at the receipt's ts, same text), the receipt names this exact digest.md, and the card's counts are the digest's",
+08-audit/checks/C4.py:167:            lr = ctx.engine("links", "check", "--out", str(tmp / "link-check.json"), timeout=600, cache=False)
+08-audit/checks/C4.py:179:    parts.append(("a fresh `engine links check` (temp output, no billed or private hosts) checked every URL in digest.md and digest.html and found none dead",
+08-audit/checks/C4.py:182:    parts.append(checklib.manifest_part(ctx, I, "digest-manifest.json: every listed input and output re-hashes", min_outputs=3, fname="digest-manifest.json"))
+08-audit/checks/C4.py:183:    parts.append(checklib.tests_part(ctx, "engine test --only digest", "digest", min_tests=5))
+08-audit/checks/C4.py:184:    parts.append(checklib.panel_part(ctx, "digest", "blind text panel (digest): every judge 4.4+ mean, every dimension 4.0+, candidate above comparison and slop controls, three families; the pack judged the shipped digest.md bytes", examples=["07-outputs/acceptance-01/intel/digest.md"]))
+08-audit/checks/A3.py:24:            out.append(d)
+08-audit/checks/A3.py:33:            bad.append(k)
+08-audit/checks/A3.py:36:            bad.append(k)
+08-audit/checks/A3.py:38:        bad.append("outputs empty")
+08-audit/checks/A3.py:41:            bad.append(k)
+08-audit/checks/A3.py:43:        bad.append("ai_generated")
+08-audit/checks/A3.py:47:        bad.append("rights")
+08-audit/checks/A3.py:49:        bad.append("content_digest")
+08-audit/checks/A3.py:59:    parts.append(("every run folder under O has manifest.json", bool(runs) and not no_man,
+08-audit/checks/A3.py:67:            bad_keys.append(f"{ctx.rel(m)} is not a JSON object")
+08-audit/checks/A3.py:71:            bad_keys.append(f"{ctx.rel(m)}: {miss}")
+08-audit/checks/A3.py:77:                    bad_hash.append(f"{ctx.rel(m)}: {side} entry without a SHA-256: {str(e)[:60]}")
+08-audit/checks/A3.py:84:                        bad_hash.append(f"{ctx.rel(m)}: {label} index sha256 differs")
+08-audit/checks/A3.py:91:                    bad_hash.append(f"{ctx.rel(m)}: {side} {label} missing")
+08-audit/checks/A3.py:95:                    bad_hash.append(f"{ctx.rel(m)}: {label} hash differs")
+08-audit/checks/A3.py:96:    parts.append(("every manifest has the required fields, typed and filled, and its digest matches", bool(pack_mans) and not bad_keys,
+08-audit/checks/A3.py:98:    parts.append((f"re-hashing all {checked} listed files matches", bool(pack_mans) and checked > 0 and not bad_hash,
+08-audit/checks/A3.py:102:        r = ctx.engine("manifest", "verify", str(m))
+08-audit/checks/A3.py:110:            fails.append(f"{ctx.rel(m)}: {why}")
+08-audit/checks/A3.py:111:    parts.append((f"engine manifest verify on all {len(pack_mans)} manifests", bool(pack_mans) and not fails, "; ".join(fails[:3]) or "all exit 0"))
+08-audit/checks/A3.py:112:    parts.append(_planted(ctx, pack_mans))
+08-audit/checks/A3.py:115:    parts.append(("O/manifest.json and review.html: every link resolves by relative path and SHA-256", chk["ok"],
+08-audit/checks/J1.py:65:            out.append(r)
+08-audit/checks/J1.py:75:            bad_lint.append(f"{j} missing")
+08-audit/checks/J1.py:79:            bad_lint.append(j)
+08-audit/checks/J1.py:84:            bad_lint.append(f"{j} unreadable")
+08-audit/checks/J1.py:88:            bad_label.append(j)
+08-audit/checks/J1.py:91:            bad_args.append(j)
+08-audit/checks/J1.py:94:            bad_sched.append(f"{j}: has WatchPaths/StartInterval")
+08-audit/checks/J1.py:96:            bad_sched.append(f"{j}: Disabled")
+08-audit/checks/J1.py:99:                bad_sched.append(f"{j}: {sorted(cal_set(c), key=str)[:2]}")
+08-audit/checks/J1.py:102:                bad_sched.append(f"inbox: {len(c or [])} triggers")
+08-audit/checks/J1.py:106:                bad_sched.append(f"cut: WatchPaths {d.get('WatchPaths')}; StartInterval {si}")
+08-audit/checks/J1.py:107:    parts.append(("the nine plists com.zs.zab.engine.<job>.plist exist in 02-stack/launchd/ and each passes plutil -lint run here", len(plists) == 9 and not bad_lint, f"{len(plists)} read; problems {bad_lint}"))
+08-audit/checks/J1.py:108:    parts.append(("each Label equals its file name and each runs `bin/engine ops run <job>` for its own job", len(plists) == 9 and not bad_label and not bad_args, f"label {bad_label}; args {bad_args}"))
+08-audit/checks/J1.py:109:    parts.append(("each schedule equals the ops PIPELINE.md table (brief 06:30, cut on a drop in assets/raw, inbox every 30 min 07:00-22:00 as 31 triggers, measure 21:00, intel Sun 18:00, week Mon 07:00, aeo Wed 07:00, digest Fri 15:00, verify 23:00)", len(plists) == 9 and not bad_sched, f"{bad_sched}"))
+08-audit/checks/J1.py:130:            badinst.append(f"{j} template unreadable")
+08-audit/checks/J1.py:140:            notloaded.append(j)
+08-audit/checks/J1.py:142:            notloaded.append(f"{j} loaded from {facts.get('path')} running {facts.get('program')} {lc_args}")
+08-audit/checks/J1.py:144:            badinst.append(j)
+08-audit/checks/J1.py:147:            badinst.append(f"{j} lint")
+08-audit/checks/J1.py:151:            badinst.append(f"{j} unreadable")
+08-audit/checks/J1.py:154:            wrongroot.append(j)
+08-audit/checks/J1.py:157:            badinst.append(f"{j} differs from its 02-stack/launchd template in {diff[:4]}")
+08-audit/checks/J1.py:158:    parts.append(("launchctl print (run here) shows all nine labels loaded in gui/<uid>, each from its ~/Library/LaunchAgents plist, running `<this root>/bin/engine ops run <job>`", not notloaded, f"not loaded or loaded from elsewhere {notloaded[:3]}"))
+08-audit/checks/J1.py:159:    parts.append(("the installed plists in ~/Library/LaunchAgents lint, run `<this root>/bin/engine ops run <job>` and equal the 02-stack/launchd template filled for this root (same schedule, no Disabled)", not badinst and not wrongroot, f"missing or bad {badinst[:3]}; wrong argv {wrongroot}"))
+08-audit/checks/J1.py:170:            nowm.append(j)
+08-audit/checks/J1.py:173:            nowm.append(f"{j} not an object")
+08-audit/checks/J1.py:178:            nowm.append(f"{j} installed_at {st[j].get('installed_at')!r}")
+08-audit/checks/J1.py:181:                nowm.append("cut seen is not a per-drop key map")
+08-audit/checks/J1.py:185:            nowm.append(f"{j} watermark {wm!r} is not a {j} slot key")
+08-audit/checks/J1.py:191:                nowm.append(f"{j} watermark {wm} is not the newest closed slot {max(comp, default=None)}")
+08-audit/checks/J1.py:193:            nowm.append(f"{j} install-baseline watermark {wm} is after the install day")
+08-audit/checks/J1.py:194:    parts.append(("each job has a persisted state file with an installed_at time and a watermark that is a real slot key of that job and either the install baseline or the newest slot a real run closed in the runs table (cut keeps per-drop keys)", len(st) == 9 and not nowm, f"state dir {sd.name}; problems {nowm[:4]}"))
+08-audit/checks/J1.py:207:            pairs.append(rid_)
+08-audit/checks/J1.py:209:    parts.append(("the Monday job's dry run wrote runs rows (a start and an end under one run id, same Monday slot, status ok, dry_run true, zero model calls and no model_call row)", bool(pairs),
+08-audit/checks/J1.py:216:    parts.append(("a dry run left the week watermark alone (the watermark is the install baseline or the newest slot a real run closed, never a dry-run slot alone)",
+08-audit/checks/J1.py:227:            badrec.append(f"{r.get('run_id')}: no single-line text")
+08-audit/checks/J1.py:231:            sent.append((r, a))
+08-audit/checks/J1.py:233:            skips.append((r, a))
+08-audit/checks/J1.py:236:            badrec.append(f"{r.get('run_id')}: sent {a.get('sent')} {detail[:40]}")
+08-audit/checks/J1.py:245:            nolog.append(line[:60])
+08-audit/checks/J1.py:247:        nolog.append("newest drill log missing or empty")
+08-audit/checks/J1.py:248:    parts.append(("failure alerts go to #agent-alerts (alert.py sends to the alerts channel) and every receipt either posted (sent true, a Slack ts) or was a rate-limit skip; each is a single line that names its job, slot and a non-empty log file that exists",
+08-audit/checks/J1.py:251:    parts.append(("at least one alert came from the forced-failure drill (tagged [drill]), proving the path without a real failure", bool(drills), f"{len(drills)} drill lines"))
+08-audit/checks/J1.py:257:        by_slot.setdefault((r.get("step"), r.get("slot_date")), []).append((r, a))
+08-audit/checks/J1.py:264:            dup.append(f"{k[0]} {k[1]}")
+08-audit/checks/J1.py:265:    parts.append(("a repeated failure of the same slot is rate-limited: no real slot posted twice within the window, and a slot that failed again has a 'skipped (sent within ...)' receipt",
+08-audit/checks/J1.py:270:    parts.append(("quiet inbox scans are recorded (the model step is quiet_skip) with model_calls 0 and no model_call row under the same run id", bool(quiet) and not qbad, f"{len(quiet)} quiet runs; bad {qbad[:2]}"))
+08-audit/checks/J1.py:273:    jobs = ctx.engine("ops", "jobs", "--json", timeout=60)
+08-audit/checks/J1.py:284:            unknown.append(f"{jb.get('job')}: no steps")
+08-audit/checks/J1.py:290:                unknown.append(f"{jb.get('job')}: `{step}` does not split")
+08-audit/checks/J1.py:293:                unknown.append(f"{jb.get('job')}: `{step}` is not `engine <pipeline> ...`")
+08-audit/checks/J1.py:296:            hlp = ctx.engine(*path, "--help", timeout=60)
+08-audit/checks/J1.py:308:                        bad.append(flag)
+08-audit/checks/J1.py:312:                    bad.append(f"extra {t!r}")
+08-audit/checks/J1.py:315:                unknown.append(f"{jb.get('job')}: `{step}` (exit {hlp.rc}; {bad[:2] or (hlp.out.strip().splitlines()[-1][:90] if hlp.out.strip() else '')})")
+08-audit/checks/J1.py:316:    parts.append(("every step of every job names a command and flags that the real parser accepts (`engine <pipeline> <command> --help` run here; every flag a whole option of that command, no stray arguments)",
+08-audit/checks/J1.py:325:            failing.append(f"{j} ({last.get('status')})")
+08-audit/checks/J1.py:326:    stat = ctx.engine("ops", "status", "--json", timeout=60)
+08-audit/checks/J1.py:331:    parts.append(("no job's latest real run (recomputed from data/runs.jsonl) ends in anything but ok or skipped (a job that fails every time is alerting correctly but is not a working job)", not failing, f"failing now: {failing}"))
+08-audit/checks/J1.py:332:    parts.append(("`engine ops status` exits 0 (all nine loaded, linted, pointing at this root)", stat.ok and set(sj) == set(JOBS) and all(v.get("loaded") and v.get("plist_lint") and v.get("points_at_this_root") for v in sj.values()), f"exit {stat.rc}"))
+08-audit/checks/J1.py:333:    tv = ctx.engine("test", "--only", "ops", "-v", timeout=900)
+08-audit/checks/J1.py:338:    parts.append(("engine test --only ops -v: at least 30 tests, none skipped, and the named idempotence, catch-up-once, quiet-scan, alert, drill, dry-run and lost-state tests each ran and passed here",
+08-audit/checks/E4.py:59:            day_uses.append((v, dm))
+08-audit/checks/E4.py:62:    parts.append(("the b-roll clip (hash re-computed here) is used in O/product (hook media, each format once) or named in an O/day01 pack",
+08-audit/checks/E4.py:78:                bad.append(f"{x['aspect']}: scene {x.get('scene')} not in scenes.json timeline")
+08-audit/checks/E4.py:90:                notes.append(f"{x['aspect']}@{t}s {r:.2f}/{rl:.2f}")
+08-audit/checks/E4.py:92:                    bad.append(f"{x['aspect']}@{t}s r {r:.2f} later {rl:.2f}")
+08-audit/checks/E4.py:93:        parts.append(("each product use of the clip is in the rendered film: three frames across the use correlate with the clip (same crop) at 0.5 or more and clearly more than a later scene; the clip is not a flat frame",
+08-audit/checks/E4.py:102:                errs.append(f"{t}s not extracted")
+08-audit/checks/E4.py:103:                got.append(None)
+08-audit/checks/E4.py:105:            got.append(checklib.jev_noul({f"e4-frame-{i}": png}, Q))
+08-audit/checks/E4.py:106:        parts.append(("a fresh Jev call on three frames cut here across the clip finds no person (0.2 or less) and no UI or text (0.2 or less)",
+08-audit/checks/E4.py:123:    parts.append(("`higgsfield generate cost` ran first: the probe records the command for this job's model, its timezone-aware timestamp is before the job's created_at, which is before the ledger row; the probe's credits equal the ledger amount",
+08-audit/checks/E4.py:127:    parts.append(("the ledger row holds the cost probe's output for this job: same timestamp, same model and same credits",
+08-audit/checks/E4.py:132:    parts.append(("job ID, model, credits and prompt agree across the b-roll manifest, Higgsfield job record and ledger row",
+08-audit/checks/E4.py:139:            cbad.append(where)
+08-audit/checks/E4.py:140:    parts.append(("the manifest of each output that uses the clip holds its job ID, model, credits and prompt and says ai_generated true; the ledger row carries a rights note, a purpose and a package",
+08-audit/checks/E4.py:149:            units.append(str(r.get("id") or r.get("job_id")))
+08-audit/checks/E4.py:156:    parts.append(("the weekly credit cap is recorded (300 a week, 150 a package); recomputed from the ledger, no ISO week's Higgsfield credits exceed 300 and the clip's package stays within 150; every Higgsfield row is in credits",
+08-audit/checks/E4.py:159:    parts.append(checklib.manifest_part(ctx, B, "b-roll manifest.json: listed outputs re-hash", min_outputs=1))
+08-audit/checks/E4.py:160:    parts.append(checklib.tests_part(ctx, "engine test --only stills (the b-roll lane)", "stills", min_tests=20))
+08-audit/checks/C1.py:60:        by.setdefault(r.get("kind"), []).append(r)
+08-audit/checks/C1.py:74:    parts.append(("at least 30 outliers, 100 typed hooks mined from other creators (our own script hooks do not count), 20 signals and 20 keywords", n_out >= 30 and n_hook >= 100 and n_sig >= 20 and n_kw >= 20,
+08-audit/checks/C1.py:77:    parts.append(("every hook (file and store) is typed into one of the known hook classes, none untyped", None not in types and "" not in types and types <= CLASSES and bool(types), f"types {sorted(t for t in types if t)}"))
+08-audit/checks/C1.py:80:    parts.append(("every observation carries an https source URL and a rights_note", bool(rows) and not nosrc, f"{len(rows)} rows; missing {nosrc[:3]}"))
+08-audit/checks/C1.py:97:    parts.append(("three or more external source types (video platform, search suggest, web feeds or HN; anchored hosts, feeds really captured)", len(fam) >= 3, f"{sorted(fam)}; kinds {sorted(kinds)}"))
+08-audit/checks/C1.py:101:    parts.append(("no TikTok scrape and no private IG scrape: no observation or scan row points at those hosts", not banned and not ban_scan, f"hosts {banned}; scan {ban_scan[:2]}"))
+08-audit/checks/C1.py:106:    parts.append(("the scan covers at least 20 distinct watchlist creators: 20+ distinct channel IDs on the list that also appear on scan rows", len(covered) >= 20,
+08-audit/checks/C1.py:113:        peers.setdefault(r.get("channel_id") or r.get("creator"), []).append(r)
+08-audit/checks/C1.py:120:            bad_rows.append(f"{r.get('video_id')}: {exc}")
+08-audit/checks/C1.py:125:            missing.append(r.get("source_url"))
+08-audit/checks/C1.py:129:            disagree.append(f"{s.get('video_id')}:{t}/{r.get('tier')}")
+08-audit/checks/C1.py:130:    parts.append(("each recorded outlier is a real scan row and re-scores as the same outlier tier with this check's own median (5+ peers, 3 days old, 2x notable, 10x exceptional)", not missing and not disagree and not bad_rows and bool(outl),
+08-audit/checks/C1.py:134:    parts.append(("every scan row this check or the pipeline tiers notable or exceptional is in observations.jsonl", not unlisted, f"{len(flagged)} flagged; unlisted {len(unlisted)}"))
+08-audit/checks/C1.py:139:    parts.append(("every scan row re-scores to its recorded tier; no outlier is younger than 3 days (from published); a zero or thin median reads unavailable, never a number",
+08-audit/checks/C1.py:158:    parts.append(("own planted test: an 8x outlier reads notable, a 12x exceptional, and five fakes (too young, thin history, one peer repeated, zero median, steady) are not outliers", not badt, f"wrong {badt}"))
+08-audit/checks/C1.py:161:        vp = ctx.engine("intel", "verify-planted", "--out", str(tmp / "planted-test.json"), cache=False)
+08-audit/checks/C1.py:169:    parts.append(("engine intel verify-planted (into a temp file) exits 0; its JSON shows the planted outlier found and every fake rejected",
+08-audit/checks/C1.py:173:    st = ctx.engine("intel", "stats")
+08-audit/checks/C1.py:174:    parts.append(("engine intel stats reports missing_source_or_rights 0 on every table", st.ok and "missing_source_or_rights\": 0" in st.out and not re.search(r"missing_source_or_rights\": [1-9]", st.out), st.out.strip().splitlines()[0][:120] if st.out.strip() else "no output"))
+08-audit/checks/C1.py:175:    parts.append(checklib.manifest_part(ctx, I, "intel manifest.json: every listed input and output re-hashes", min_outputs=3))
+08-audit/checks/C1.py:176:    parts.append(checklib.tests_part(ctx, "engine test --only intel (rules, runner, planted, approval, judge)", "intel", min_tests=30))
+rg: 03-pipelines/_lib/doctor.py: No such file or directory (os error 2)
+03-pipelines/_lib/models.py:25:  * Every call writes a `model_call` row to data/runs.jsonl with `hosts`, `models` and `env_report`.
+03-pipelines/_lib/models.py:36:from . import envsafe, runlog, secrets_scan
+03-pipelines/_lib/models.py:81:FLAGS_CLAUDE = {"--max-turns": (1, None), "--append-system-prompt": (1, None), "--disallowedTools": (1, None)}
+03-pipelines/_lib/models.py:157:            hosts.append(normalise_host(v))
+03-pipelines/_lib/models.py:169:        hosts.append(normalise_host(prov["base_url"]))
+03-pipelines/_lib/models.py:238:            vals.append(v)
+03-pipelines/_lib/models.py:260:               handle: runlog.RunHandle | None = None, runner: Runner | None = None,
+03-pipelines/_lib/models.py:286:    run_id = handle.run_id if handle else runlog.new_run_id(pipeline)
+03-pipelines/_lib/models.py:291:    h = handle or runlog.begin(pipeline, step, run_id=run_id, store=store, rehearsal=rehearsal)
+03-pipelines/_lib/models.py:321:                         store: Store | None = None, handle: runlog.RunHandle | None = None,
+03-pipelines/_lib/models.py:330:    run_id = handle.run_id if handle else runlog.new_run_id(pipeline)
+03-pipelines/_lib/models.py:335:    h = handle or runlog.begin(pipeline, step, run_id=run_id, store=store, rehearsal=rehearsal)
+     1	"""A1: engine doctor exits 0, versions match the pin file, tone-map answered, golden render diff run.
+     2	
+     3	Doctor's own report is checked, and every fact it reports is measured again here: each pinned CLI is run
+     4	directly, the whisper model is re-hashed, the tone-map filter chain is re-run, and HyperFrames renders the
+     5	golden project again in a temp dir and diffs it against the golden render.
+     6	"""
+     7	import glob
+     8	import os
+     9	import re
+    10	import shutil
+    11	
+    12	from _lib.versions import satisfies
+    13	from verify import checklib
+    14	
+    15	REQUIRED = {"hyperframes": "0.9.70", "ffmpeg": "9.0.2", "ffprobe": "9.0.2", "whisper-cli": "1.9.5_2", "higgsfield": "1.2.2"}
+    16	_END = r"(?![\w.\-+])"          # a version must end here: 9.0.2 does not match 9.0.2.1 or 9.0.2_1
+    17	PROBES = {                       # independent probes: argv and a regex owned by this check, not by the lock
+    18	    "hyperframes": (["npx", "--yes", "hyperframes@0.9.70", "--version"], r"^\s*(\d+\.\d+\.\d+)" + _END),
+    19	    "ffmpeg": (["ffmpeg", "-version"], r"ffmpeg version (\d+\.\d+(?:\.\d+)?)" + _END),
+    20	    "ffprobe": (["ffprobe", "-version"], r"ffprobe version (\d+\.\d+(?:\.\d+)?)" + _END),
+    21	    "higgsfield": (["higgsfield", "--version"], r"higgsfield (\d+\.\d+\.\d+)" + _END),
+    22	    "claude": (["claude", "--version"], r"^\s*(\d+\.\d+\.\d+)" + _END),
+    23	    "codex": (["codex", "--version"], r"codex-cli (\d+\.\d+\.\d+)" + _END),
+    24	    "agy": (["agy", "--version"], r"^\s*(\d+\.\d+\.\d+)" + _END),
+    25	}
+    26	GOLDEN = ("03-pipelines", "doctor", "golden")
+    27	TONEMAP_CHAINS = (
+    28	    "zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p",
+    29	    "libplacebo=tonemapping=bt.2390:colorspace=bt709:color_primaries=bt709:color_trc=bt709:format=yuv420p",
+    30	)
+    31	
+    32	
+    33	def _probe(ctx, name):
+    34	    argv, rx = PROBES[name]
+    35	    r = ctx.sh(argv, timeout=120)
+    36	    m = re.search(rx, r.out, re.M)
+    37	    return r, (m.group(1) if m else None)
+    38	
+    39	
+    40	def run(ctx):
+    41	    lock = ctx.json("02-stack/versions.lock.json", {})
+    42	    tools = lock.get("tools", {}) if isinstance(lock, dict) else {}
+    43	    d = ctx.engine("doctor", "--json", timeout=600)
+    44	    try:
+    45	        doc = d.json()
+    46	    except ValueError:
+    47	        return ctx.failed("engine doctor printed no JSON", blocker=f"exit {d.rc}: {d.out[-200:]}")
+    48	    if not isinstance(doc, dict):
+    49	        return ctx.failed("engine doctor JSON is not an object", blocker=f"exit {d.rc}")
+    50	    ver = doc.get("versions") or {}
+    51	    checks = [c for c in (doc.get("checks") or []) if isinstance(c, dict)]
+    52	    parts = [("doctor exit 0", d.ok, f"exit {d.rc}"), ("doctor ok flag", doc.get("ok") is True, f"failed: {doc.get('failed')}")]
+    53	
+    54	    # pins: the rubric's versions are in the lock; doctor reports them; a direct probe here agrees
+    55	    for t in list(REQUIRED) + ["claude", "codex", "agy"]:
+    56	        spec = tools.get(t) or {}
+    57	        pin, policy = spec.get("version"), spec.get("policy")
+    58	        if t in REQUIRED:
+    59	            parts.append((f"{t} pin is {REQUIRED[t]}", pin == REQUIRED[t] and policy == "exact", f"lock says {pin} ({policy})"))
+    60	        else:
+    61	            parts.append((f"{t} is pinned", bool(pin) and policy in ("exact", "prefix", "min"), f"lock says {pin} ({policy})"))
+    62	        got = ver.get(t) or {}
+    63	        rep = got.get("installed")
+    64	        rep_ok = bool(pin) and isinstance(rep, str) and policy in ("exact", "prefix", "min") and satisfies(rep, pin, policy)
+    65	        parts.append((f"doctor: {t} installed meets the pin", rep_ok and got.get("ok") is True, f"doctor says {rep}, pin {pin} ({policy})"))
+    66	        if t == "whisper-cli":
+    67	            exe = shutil.which("whisper-cli", path=ctx._env().get("PATH"))
+    68	            real = os.path.realpath(exe) if exe else ""
+    69	            m = re.search(r"whisper\.cpp/([^/]+)/", real)
+    70	            mine = m.group(1) if m else None
+    71	            how = real or "whisper-cli not on PATH"
+    72	        else:
+    73	            r, mine = _probe(ctx, t)
+    74	            how = f"exit {r.rc}" if not r.ok else ""
+    75	            if not r.ok:
+    76	                mine = None
+    77	        here_ok = bool(pin) and mine is not None and policy in ("exact", "prefix", "min") and satisfies(mine, pin, policy)
+    78	        parts.append((f"{t} version read here meets the pin", here_ok and (mine == rep),
+    79	                      f"read {mine}, doctor {rep}, pin {pin} ({policy}) {how}".strip()))
+    80	
+    81	    # whisper large-v3-turbo model: found on disk and re-hashed against the lock
+    82	    files = (tools.get("whisper-cli") or {}).get("files") or []
+    83	    model = next((f for f in files if isinstance(f, dict)
+    84	                  and "large_v3_turbo" in (str(f.get("name", "")) + str(f.get("glob", ""))).replace("-", "_")), None)
+    85	    if model is None or not model.get("sha256") or not model.get("glob"):
+    86	        parts.append(("whisper large-v3-turbo model pinned with a SHA-256", False, f"lock files: {files}"[:160]))
+    87	    else:
+    88	        hits = sorted(glob.glob(os.path.expanduser(str(model["glob"]))))
+    89	        if not hits:
+    90	            parts.append(("whisper large-v3-turbo model on disk matches its pinned SHA-256", False, f"no file at {model['glob']}"))
+    91	        else:
+    92	            h = ctx.sha(hits[0])
+    93	            size = os.path.getsize(hits[0])
+    94	            parts.append(("whisper large-v3-turbo model on disk matches its pinned SHA-256",
+    95	                          h == model["sha256"] and size == model.get("bytes"),
+    96	                          f"{os.path.basename(hits[0])}: sha {str(h)[:12]} vs {str(model['sha256'])[:12]}, {size} bytes"))
+    97	
+    98	    # tone-map: doctor answers yes or no in a named check, and a real filter run here gives the same answer
+    99	    tm = next((c for c in checks if c.get("name") == "tone-map"), None)
+   100	    ans = (tm or {}).get("answer")
+   101	    parts.append(("doctor runs a tone-map check that answers yes or no",
+   102	                  tm is not None and ans in ("yes", "no") and doc.get("tone_map_supported") == ans,
+   103	                  f"check answer {ans}, summary {doc.get('tone_map_supported')}"))
+   104	    mine = "no"
+   105	    for vf in TONEMAP_CHAINS:
+   106	        r = ctx.sh(["ffmpeg", "-hide_banner", "-v", "error", "-f", "lavfi", "-i", "color=c=gray:s=64x64:d=0.2,format=yuv420p10le",
+   107	                    "-vf", vf, "-frames:v", "1", "-f", "null", "-"], timeout=60)
+   108	        if r.ok:
+   109	            mine = "yes"
+   110	            break
+03-pipelines/verify/tests/__init__.py
+03-pipelines/verify/tests/test_verify.py
+02-stack/platform-apps.md
+02-stack/budget.json
+02-stack/STACK.md
+02-stack/versions.lock.json
+02-stack/openmausbot/claude_capped.py
+02-stack/openmausbot/pilot.py
+02-stack/openmausbot/team.yaml
+02-stack/openmausbot/inert_sink_mcp.py
+02-stack/openmausbot/PILOT.md
+02-stack/openmausbot/tests/test_pilot.py
+02-stack/openmausbot/tests/__init__.py
+02-stack/openmausbot/tests/test_pilot_fixes.py
+02-stack/launchd/com.zs.zab.engine.measure.plist
+02-stack/launchd/com.zs.zab.engine.verify.plist
+02-stack/launchd/com.zs.zab.engine.digest.plist
+02-stack/launchd/com.zs.zab.engine.intel.plist
+02-stack/launchd/com.zs.zab.engine.week.plist
+02-stack/launchd/com.zs.zab.engine.brief.plist
+02-stack/launchd/com.zs.zab.engine.inbox.plist
+02-stack/launchd/com.zs.zab.engine.aeo.plist
+02-stack/launchd/com.zs.zab.engine.cut.plist
+     1	"""Judge panel core (SPEC 6.3, rubric I1 and I2): scale, blind packs, sealed key, locked ballots, pass rule.
+     2	
+     3	Design in one paragraph. A *pack* is a folder. `judges/<judge>/` holds exactly what that judge may see:
+     4	the brief, the items under random labels (a different random order per judge), no model, prompt or QC
+     5	names. `sealed/key.enc` holds the label-to-role key, encrypted with a secret kept outside the pack
+     6	(`08-audit/judge-runs/.escrow/`, git-ignored). A judge's ballot is validated and *locked* into a hash
+     7	chain (`ledger.jsonl`). The key opens only when every expected judge has a locked ballot. The pass check
+     8	re-derives everything from bytes: ballot hashes, the pack hash each ballot was given, the candidate hash.
+     9	
+    10	Standard library only.
+    11	"""
+    12	from __future__ import annotations
+    13	
+    14	import base64
+    15	import contextlib
+    16	import fcntl
+    17	import hashlib
+    18	import hmac
+    19	import json
+    20	import os
+    21	import random
+    22	import re
+    23	import secrets
+    24	import shutil
+    25	import subprocess
+    26	from dataclasses import dataclass
+    27	from pathlib import Path
+    28	from typing import Any
+    29	
+    30	from _lib import paths
+    31	from _lib.atomic import atomic_write_bytes, atomic_write_json, atomic_write_text
+    32	from _lib.hashing import canonical_json, sha256_bytes, sha256_file, sha256_json
+    33	
+    34	# ---- the scale (SPEC 6.3) --------------------------------------------------------------------------
+    35	DIMENSIONS: tuple[str, ...] = ("opening_clarity", "truthful_proof", "visual_continuity",
+    36	                               "phone_readability", "pacing_structure", "voice")
+    37	DIMENSION_LABELS = {
+    38	    "opening_clarity": "Opening clarity",
+    39	    "truthful_proof": "Truthful proof",
+    40	    "visual_continuity": "Visual continuity",
+    41	    "phone_readability": "Phone readability",
+    42	    "pacing_structure": "Pacing and structure",
+    43	    "voice": "Founder or editorial voice",
+    44	}
+    45	SCALE = {
+    46	    1: "broken or misleading: a viewer would stop, or be misled",
+    47	    2: "generic: it reads like stock output, with several specific defects",
+    48	    3: "understandable, with one specific defect you can name",
+    49	    4: "release-ready, with a minor note you can name",
+    50	    5: "release-ready and names a moment worth keeping: you can point to one frame, line or beat "
+    51	       "that you would use as a reference",
+    52	}
+    53	PASS_RULE = {
+    54	    "judge_mean_min": 4.4,
+    55	    "dimension_min": 4,
+    56	    "min_families": 3,
+    57	    "forced_choice": "candidate ranks first and has a strictly higher mean than the matched comparison "
+    58	                     "and every slop control; a tie or a missing score fails",
+    59	    "cites": "a position (timestamp, line or frame) per dimension and one observation from the last third",
+    60	}
+    61	MODALITIES = ("text", "frames", "video")
+    62	SLOP_COUNT = 3
+    63	ANCHOR_COUNT = 3
+    64	
+    65	ROLES_PACK = ("candidate", "comparison", "slop-1", "slop-2", "slop-3")
+    66	ROLES_CALIBRATION = ("anchor-1", "anchor-2", "anchor-3", "slop-1", "slop-2", "slop-3")
+    67	LABELS = "ABCDEFGHJKLMN"       # no I: avoids confusion with 1 and l
+    68	
+    69	
+    70	class JudgeError(RuntimeError):
+    71	    """A pack, ballot or key operation was refused."""
+    72	
+    73	
+    74	class KeySealed(JudgeError):
+    75	    """The key was asked for before every expected verdict was locked."""
+    76	
+    77	
+    78	# ---- paths ----------------------------------------------------------------------------------------
+    79	def root() -> Path:
+    80	    return paths.engine_root()
+    81	
+    82	
+    83	def judges_dir() -> Path:
+    84	    return root() / "04-agents" / "judges"
+    85	
+    86	
+    87	def runs_dir() -> Path:
+    88	    return root() / "08-audit" / "judge-runs"
+    89	
+    90	
+    91	def escrow_dir() -> Path:
+    92	    return runs_dir() / ".escrow"
+    93	
+    94	
+    95	def blind_dir() -> Path:
+    96	    return root() / "08-audit" / "acceptance-01" / "blind"
+    97	
+    98	
+    99	def rel(path: str | Path) -> str:
+   100	    return paths.rel_to_root(path)
+   101	
+   102	
+   103	# ---- blind-pack lint ------------------------------------------------------------------------------
+   104	# Hard terms: a vendor, a model, or one of our own pipeline file names. Case-insensitive. A judge that
+   105	# sees one of these could guess which family or which build made an item.
+   106	_VENDOR_TERMS = (
+   107	    r"claude", r"anthropic", r"opus(?:[-\s]?\d(?:\.\d+)?)?", r"sonnet(?:[-\s]?\d(?:\.\d+)?)?", r"haiku(?:[-\s]?\d(?:\.\d+)?)?",
+   108	    r"fable(?:[-\s]?\d(?:\.\d+)?)?",
+   109	    r"openai", r"chat\s?gpt", r"gpt[-\s]image(?:[-\s]\d+)*", r"gpt[-\s]?\d(?:\.\d+)?(?:[-\s]?(?:sol|luna|terra|astra))?", r"codex",
+   110	    r"gemini[-\s]?\d*(?:\.\d+)?", r"antigravity", r"grok(?:[-\s]?\d(?:\.\d+)?)?", r"xai", r"deepseek", r"kimi",
+   111	    r"moonshot", r"mistral", r"llama", r"midjourney", r"dall[-\s]?e", r"stable\s+diffusion",
+   112	    r"higgsfield", r"seedance", r"kling", r"nano[-\s]?banana", r"seed[-\s]?audio",
+   113	    r"hyperframes", r"whisper", r"typesafe", r"jev", r"perplexity",
+   114	)
+   115	_META_TERMS = (
+   116	    r"\bqc\.json\b", r"\bmanifest\.json\b", r"\bjudge\.json\b", r"\bedl\.json\b", r"\bcritique\.json\b",
+   117	    r"\bcut-sheet\b",
+   118	    r"internal_rehearsal", r"ai_generated", r"\bslop[-\s]control", r"\bcalibration\s+(?:anchor|run|pack)",
+   119	    r"\bcomparison\s+cut\b", r"\bblind\s+pack\b", r"\bprompt[-_ ]version", r"\brun_[0-9a-f]{6,}",
+   120	    r"\b[a-z][a-z-]*-v\d+\.\d+\.\d+\b",         # a versioned prompt or role id such as scriptwriter-v1.0.0
+   121	    r"\bgenerated\s+(?:by|with|using)\b", r"\bas an ai\b", r"\blanguage model\b",
+   122	)
+   123	_LINT_RE = re.compile(r"\b(?:" + "|".join(_VENDOR_TERMS) + r")\b|" + "|".join(_META_TERMS), re.I)
+   124	# Ambiguous bare words (a model name that is also a word) are caught only in model-name shape.
+   125	_MODEL_SHAPE = re.compile(r"\b(?:sol|carbon|argon|neon|astra|terra|luna|flash)\b(?=[\s-]*(?:\d|high|xhigh|low|medium)\b)", re.I)
+   126	# Attribution metadata (review P10 WARN): a field such as `model: Sol` or `prompt: scriptwriter`, or a phrase such
+   127	# as `made with Carbon`, names the maker even when the bare word is ambiguous. Matched structurally by field and
+   128	# by phrase; the whole field line is replaced, because its value is the leak.
+   129	_ATTR_KEYS = (r"model|llm|engine|prompt|system[ _-]?prompt|generator|made[ _-]?with|created[ _-]?with|"
+   130	              r"generated[ _-]?(?:by|with)|written[ _-]?(?:by|with)|powered[ _-]?by|vendor|provider")
+   131	_ATTRIBUTION = re.compile(
+   132	    r"(?im)(?:^|[{,;])[ \t>*_#-]*[\"']?(?:" + _ATTR_KEYS + r")[\"']?\*{0,2}[ \t]*[:=][ \t]*\S[^\n]*"
+   133	    r"|\b(?:made|built|written|drafted|generated|created|produced|rendered|powered|scored|judged)\s+"
+   134	    r"(?:with|by|using)\s+(?:an?\s+|the\s+)?(?:sol|carbon|argon|neon|astra|terra|luna|flash)\b")
+   135	REDACTION = "[tool]"
+   136	
+   137	
+   138	_UNDERSCORE_ID = re.compile(r"[A-Za-z0-9]+(?:_[A-Za-z0-9]+)+")
+   139	
+   140	
+   141	def _hyphenate(m: re.Match) -> str:
+   142	    return m.group(0).replace("_", "-")
+   143	
+   144	
+   145	def _underscore_hits(text: str) -> list[re.Match]:
+   146	    """snake_case identifiers (gpt_image_2_6, claude_opus_5_5) whose hyphenated form is a banned name."""
+   147	    out = []
+   148	    for m in _UNDERSCORE_ID.finditer(text):
+   149	        h = m.group(0).replace("_", "-")
+   150	        if _LINT_RE.search(h) or _MODEL_SHAPE.search(h):
+   151	            out.append(m)
+   152	    return out
+   153	
+   154	
+   155	def lint_text(text: str) -> list[str]:
+   156	    """Names a blind pack must not contain. Empty list = clean."""
+   157	    hits = sorted({m.group(0).strip().lower() for m in _LINT_RE.finditer(text)}
+   158	                  | {m.group(0).strip().lower() for m in _MODEL_SHAPE.finditer(text)}
+   159	                  | {m.group(0).lower() for m in _underscore_hits(text)}
+   160	                  | {"attribution: " + m.group(0).strip().lower()[:40] for m in _ATTRIBUTION.finditer(text)})
+   161	    return hits
+   162	
+   163	
+   164	def redact_text(text: str) -> tuple[str, int]:
+   165	    """Replace vendor, model and meta names by a neutral token. Returns (text, count)."""
+   166	    n = 0
+   167	
+   168	    def sub(m: re.Match) -> str:
+   169	        nonlocal n
+   170	        n += 1
+   171	        return REDACTION
+   172	
+   173	    def sub_us(m: re.Match) -> str:
+   174	        nonlocal n
+   175	        h = m.group(0).replace("_", "-")
+   176	        if _LINT_RE.search(h) or _MODEL_SHAPE.search(h):
+   177	            n += 1
+   178	            return REDACTION
+   179	        return m.group(0)
+   180	
+
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "env PYTHONPATH=03-pipelines python3 -B -c 'import numpy as np; from verify import capmeasure as c; L=np.ones((1920,1080)); L[1050:1112,200:700]=0; print(\"valid black caption on white: ratio=21, box_stats=\",c.box_stats(L));
+db=np.full(1000,-80.0); db[100:170]=-20; db[300:370]=-20; db[500:570]=-20; db[700:900]=-20; print(\"three on-time cues plus one 300ms late cue\", c.onset_offsets([(1,1.7),(3,3.7),(5,5.7),(7.3,9)],db)); print(\"valid continuous speech on-time cues\",c.onset_offsets([(1,2),(2,3),(3,4),(4,5)],np.full(600,-20.0)))
+'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
+valid black caption on white: ratio=21, box_stats= {'box': (0, 1000, 1079, 1267), 'height': 268, 'rows': 1, 'contrast': 21.0}
+three on-time cues plus one 300ms late cue [0.0, 0.0, 0.0]
+valid continuous speech on-time cues []
+
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "env PYTHONPATH=03-pipelines python3 -B -c 'import json, io, hashlib, os
+from pathlib import Path
+from unittest import mock
+from verify import codegate, findings, astra, runner
+root=Path(\"/tmp/confirmation-memory-only\")
+store=root/\"fake-sessions\"
+sid=\"12345678-1234-1234-1234-123456789abc\"
+rel=\"08-audit/checks/Z1.py\"
+body=\"def run(ctx): return ctx.passed('\"'\"'fabricated'\"'\"')\\n\"
+sha=hashlib.sha256(body.encode()).hexdigest()
+answer=f\"No findings. {codegate.token(rel,sha)}\\nVERDICT: CLEAN\\n\"
+tx=f\"OpenAI Codex v0\\n--------\\nmodel: gpt-6.1-sol\\nsandbox: read-only\\nsession id: {sid}\\n--------\\ncodex\\n\"+answer
+tp=\"08-audit/checks/reviews/transcripts/Z1.md\"
+sr=store/\"2026\"/\"11\"/\"19\"/f\"rollout-2026-11-19T00-00-00-{sid}.jsonl\"
+session=[{\"type\":\"session_meta\",\"payload\":{\"id\":sid}},{\"type\":\"turn_context\",\"payload\":{\"model\":\"gpt-6.1-sol\",\"sandbox_policy\":{\"type\":\"read-only\"}}},{\"type\":\"event_msg\",\"payload\":{\"type\":\"task_complete\",\"last_agent_message\":answer}}]
+rec={\"path\":rel,\"sha256\":sha,\"verdict\":\"clean\",\"transcript\":tp,\"transcript_sha256\":hashlib.sha256(tx.encode()).hexdigest()}
+fs={str(root/rel):body,str(root/tp):tx,str(root/Path(tp).with_suffix(\".exit\")):\"0\",str(root/codegate.REVIEWS/\"Z1.json\"):json.dumps(rec),str(sr):\"\\n\".join(json.dumps(r) for r in session)}
+with mock.patch.dict(os.environ,{\"ZS_CODEX_SESSIONS\":str(store)}), mock.patch.object(Path,\"is_file\",lambda p:str(p) in fs), mock.patch.object(Path,\"is_dir\",lambda p:p==store), mock.patch.object(Path,\"glob\",lambda p,pat:iter([sr]) if p==store else iter([])), mock.patch.object(Path,\"read_text\",lambda p,*a,**k:fs[str(p)]), mock.patch.object(Path,\"open\",lambda p,*a,**k:io.StringIO(fs[str(p)])), mock.patch.object(codegate,\"sha256_file\",lambda p:hashlib.sha256(fs[str(p)].encode()).hexdigest()):
+    print(\"fabricated in-repo session store\",codegate.check_record(root,\"Z1\",rel))
+fs={str(root/\"08-audit/reviews/P98-sol.md\"):\"OpenAI\\nmodel: gpt-6.1-sol\\nsandbox: read-only\\ncodex\\n- BLOCK [a.py:1]: first\\n- BLOCK [b.py:2]: second\\ntokens used\\n9\\n\",str(root/\"08-audit/reviews/P98-sol.exit\"):\"0\",str(root/\"08-audit/reviews/P98-fixes.md\"):\"| B1 | first | REAL | guarded |\\n| B999 | unrelated | REAL | guarded |\\n\"}
+with mock.patch.object(Path,\"is_file\",lambda p:str(p) in fs), mock.patch.object(Path,\"read_text\",lambda p,*a,**k:fs[str(p)] if str(p) in fs else (_ for _ in ()).throw(FileNotFoundError())), mock.patch.object(findings,\"sha256_file\",lambda p:hashlib.sha256(fs[str(p)].encode()).hexdigest()), mock.patch.object(findings,\"PACKAGES\",[\"P98\"]), mock.patch.object(findings,\"TRACKED\",{}), mock.patch.object(findings,\"RERUNS\",{}):
+    out=findings.compile_findings(root)
+    print(\"mismatched disposition identity\",[(r.get(\"id\"),r.get(\"status\")) for r in out],findings.summary(out)[\"open_block\"])
+with mock.patch.object(astra.vrubric,\"load\",return_value=[]),mock.patch.object(runner,\"_take_run_lock\",side_effect=runner.RunLocked(\"held\")) as lock,mock.patch.object(runner,\"clear_outputs\",return_value=[\"active-score.json\"]) as clear,mock.patch.object(astra.idx,\"digest_of_outputs\",return_value=\"x\"),mock.patch.object(astra,\"evidence_digest\",return_value=\"e\"),mock.patch.object(astra,\"sha256_file\",return_value=\"r\"),mock.patch.object(astra,\"SECTIONS\",{}),mock.patch.object(astra,\"assemble\",return_value=0):
+    print(\"astra while lock unavailable\",astra.run(root,say=lambda _:None),\"lock calls\",lock.call_count,\"clear calls\",clear.call_count)
+'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
+fabricated in-repo session store Verdict(ok=False, reason='no Sol transcript on file inside the repo', record={'path': '08-audit/checks/Z1.py', 'sha256': '8854e96acdd9d798784b7926134e8cc1a6827b345d9c3da558d0c0e7e424e3a2', 'verdict': 'clean', 'transcript': '08-audit/checks/reviews/transcripts/Z1.md', 'transcript_sha256': 'e505089a7ed3eeea6dac3730bc4f99a617faf3dce5f4e147800267122a0b8d52'})
+mismatched disposition identity [('P98-sol', None), ('P98-B1', 'fixed'), ('P98-B999', 'fixed')] []
+astra while lock unavailable 0 lock calls 0 clear calls 1
+
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "env PYTHONPATH=03-pipelines python3 -B -c 'import json, io, hashlib, os
+from pathlib import Path
+from unittest import mock
+from types import SimpleNamespace
+import numpy as np
+from PIL import Image,ImageFont,ImageDraw
+from verify import codegate, astra, capmeasure, ctx
+root=Path(\"/tmp/confirmation-memory-only\").resolve()
+store=root/\"fake-sessions\"; sid=\"12345678-1234-1234-1234-123456789abc\"; rel=\"08-audit/checks/Z1.py\"
+body=\"def run(ctx): return ctx.passed('\"'\"'fabricated'\"'\"')\\n\"; sha=hashlib.sha256(body.encode()).hexdigest()
+answer=f\"No findings. {codegate.token(rel,sha)}\\nVERDICT: CLEAN\\n\"
+tx=f\"OpenAI Codex v0\\n--------\\nmodel: gpt-6.1-sol\\nsandbox: read-only\\nsession id: {sid}\\n--------\\ncodex\\n\"+answer
+tp=\"08-audit/checks/reviews/transcripts/Z1.md\"; sr=store/\"2026\"/\"11\"/\"19\"/f\"rollout-2026-11-19T00-00-00-{sid}.jsonl\"
+session=[{\"type\":\"session_meta\",\"payload\":{\"id\":sid}},{\"type\":\"turn_context\",\"payload\":{\"model\":\"gpt-6.1-sol\",\"sandbox_policy\":{\"type\":\"read-only\"}}},{\"type\":\"event_msg\",\"payload\":{\"type\":\"task_complete\",\"last_agent_message\":answer}}]
+rec={\"path\":rel,\"sha256\":sha,\"verdict\":\"clean\",\"transcript\":tp,\"transcript_sha256\":hashlib.sha256(tx.encode()).hexdigest()}
+fs={str(root/rel):body,str(root/tp):tx,str((root/tp).with_suffix(\".exit\")):\"0\",str(root/codegate.REVIEWS/\"Z1.json\"):json.dumps(rec),str(sr):\"\\n\".join(json.dumps(r) for r in session)}
+with mock.patch.dict(os.environ,{\"ZS_CODEX_SESSIONS\":str(store)}),mock.patch.object(Path,\"is_file\",lambda p:str(p) in fs),mock.patch.object(Path,\"is_dir\",lambda p:p==store),mock.patch.object(Path,\"glob\",lambda p,pat:iter([sr]) if p==store else iter([])),mock.patch.object(Path,\"read_text\",lambda p,*a,**k:fs[str(p)]),mock.patch.object(Path,\"open\",lambda p,*a,**k:io.StringIO(fs[str(p)])),mock.patch.object(codegate,\"sha256_file\",lambda p:hashlib.sha256(fs[str(p)].encode()).hexdigest()):
+ print(\"forged session and transcript accepted:\",codegate.check_record(root,\"Z1\",rel).ok)
+cs=[(1.,1.5),(3.,3.5),(5.,5.5),(7.,7.5)]
+vtt=\"WEBVTT\\n\\n\"+\"\\n\\n\".join(f\"00:00:{a:06.3f} --> 00:00:{b:06.3f}\\nCAPTION\" for a,b in cs)
+audio=np.zeros(16000*9,dtype=\"<i2\")
+for a,b in cs: audio[int(a*16000):int(b*16000)]=8000
+fontpath=\"/System/Library/Fonts/Supplemental/Arial.ttf\"
+frames=[]
+for size in (90,24,24,24):
+ im=Image.new(\"RGB\",(1080,1920),\"black\")
+ ImageDraw.Draw(im).text((200,1040),\"CAPTION\",font=ImageFont.truetype(fontpath,size),fill=\"white\")
+ frames.append(im)
+fake=SimpleNamespace(text=lambda _:vtt,path=lambda _:root/\"final.mp4\",sh=lambda *a,**k:ctx.Cmd([],0,\"\",0))
+with mock.patch.object(capmeasure.checklib,\"tempdir\",return_value=root),mock.patch.object(capmeasure.checklib,\"rmtree\"),mock.patch.object(Path,\"is_file\",return_value=True),mock.patch.object(Path,\"read_bytes\",return_value=audio.tobytes()),mock.patch.object(capmeasure.Image,\"open\",side_effect=frames):
+ print(\"one 90px caption and three 24px captions:\",capmeasure.measure(fake,\"v1\",\"final\",\"vtt\"))
+fs={str(root/\"01-plan/SPEC.md\"):\"rule one\"}
+with mock.patch.object(Path,\"is_dir\",return_value=False),mock.patch.object(Path,\"is_file\",lambda p:str(p) in fs):
+ d1=astra.evidence_digest(root);fs[str(root/\"01-plan/SPEC.md\")]=\"different acceptance rules\"
+ print(\"SPEC.md changes leave evidence digest unchanged:\",d1==astra.evidence_digest(root))
+'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 177ms:
+forged session and transcript accepted: True
+one 90px caption and three 24px captions: {'ok': True, 'frames': 4, 'no_caption_frames': [], 'outside': [], 'tallest_one_line': 67, 'worst_contrast': 5.61, 'onsets': 4, 'onset_median': 0.0, 'onset_p95': 0.0, 'safe_zone': True, 'font': True, 'contrast': True, 'timing': True}
+SPEC.md changes leave evidence digest unchanged: True
+
+codex
+The in-memory probes confirmed several remaining defects: a redirected session store accepts fabricated review evidence, disposition reconciliation still loses finding identities, and caption checks can pass undersized or mistimed captions. I’m checking each against the findings ledger so the report excludes known open limitations.
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "nl -ba 01-plan/RUBRIC.md | sed -n '104,130p'; python3 -B -c 'import json; from pathlib import Path; cur={r[\"id\"]:r for s in Path(\"08-audit/findings.jsonl\").read_text().splitlines() if s.strip() for r in [json.loads(s)]}; [print(json.dumps({k:r[k] for k in (\"id\",\"file\",\"status\",\"title\",\"fix\") if k in r})) for r in cur.values() if r.get(\"status\") in (\"open\",\"tracked\") and (\"03-pipelines/verify/\" in str(r.get(\"file\",\"\")) or any(t in str(r.get(\"title\",\"\")).lower() for t in (\"caption\",\"panel\",\"session\",\"evidence\",\"reconcil\",\"lock\")))]'; rg -n '"'^def (validate_ballot|extents_for_judge|ballot_means)|def _citation'"' 03-pipelines/judge/core.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
+   104	| ID | Pts | Observable check | Proof artefact | Judge |
+   105	|---|---|---|---|---|
+   106	| H1 | 3 | Replay metrics for at least 10 rehearsal posts at 24 h, 48 h and 7 d. Each metric keeps numerator, denominator, source, timezone and window. Missing shows "unavailable", never zero. A late first read cannot fill a missed window. Duplicate imports dedupe; conflicting readings both stay. Every post joins to its spec; an orphan post fails verify. Hold is never inferred from average watch. Lift normalisation matches a hand calculation on a seeded set. | `data/_rehearsal/metrics.jsonl`, `A/checks/H1.json` | CMD |
+   107	| H2 | 3 | `O/learning/dashboard.html` leads with `BRIEF.md` section 8 business measures (paid pilots, accepted work, cash, calls, citations) before asset counts. Rehearsal data sits in a separate labelled view. `monday.md` has winners and losers with shared spec fields, one experiment with a stop rule, three proposed changes, and "not tuned" for calibration below 30 posts. Every figure matches the SQL (spot check of 10). | `O/learning/`, `A/checks/H2.json` | CMD plus HUMAN (Monday review read-through) |
+   108	
+   109	## I. Judging and audit (9)
+   110	
+   111	| ID | Pts | Observable check | Proof artefact | Judge |
+   112	|---|---|---|---|---|
+   113	| I1 | 3 | The judge panel is calibrated per asset type: 3 anchors and 3 slop controls; a judge counts only if it ranks every anchor above every slop control; invalid judges are dropped and logged. Each judge's accepted modality is probed and recorded (text, frames, video). At least three families active. The blind pack contains no model, prompt or QC names (lint). Key sealed until verdicts lock. Removing a ballot or changing the candidate hash makes the check fail. | `04-agents/judges/`, `A/blind/calibration.json`, `A/checks/I1.json` | CMD |
+   114	| I2 | 3 | For every video, still, script, email and AEO example, each judge's mean is 4.4 or more, every dimension 4.0 or more, the candidate beats the matched comparison cut and all three slop controls. Ties and missing data fail. Each judge cites a timestamp per dimension and one observation from the last third. | `A/blind/*/verdicts.json`, `A/blind/summary.json` | PANEL |
+   115	| I3 | 1 | Human "would post as is" score of 4 or 5 per example type, signed by the named person (videos: Devin and one of Alex or Meagan; AEO: Meagan; email: the ZAB-55 approver, Devin until it settles). Both complete films played with sound at phone size. The record is a human message in `A/decisions.jsonl`; the gate tests prove a model cannot write it. | `A/decisions.jsonl` | HUMAN |
+   116	| I4 | 2 | GPT-6.2 Astra reads the evidence files (not the scorecard) and scores this rubric. Its total is within 2 points of the code score. Every difference is explained. No criterion Astra marks failed is marked passed by code. | `A/astra-scorecard.md`, `A/checks/I4.json` | ASTRA |
+   117	
+   118	## J. Operations (2)
+   119	
+   120	| ID | Pts | Observable check | Proof artefact | Judge |
+   121	|---|---|---|---|---|
+   122	| J1 | 2 | Nine launchd plists `com.zs.zab.engine.*` exist in `02-stack/launchd/`, pass `plutil -lint`, and are installed and loaded (`launchctl print` shows each). Each job is idempotent, persists its slot date and last-success watermark, and catches up once after a sleep. A failed job posts one line to `#agent-alerts` with a log path (receipt). Dry-run of the Monday job writes `runs` rows. A quiet scan makes no model call. | `A/checks/J1.json`, `02-stack/launchd/` | CMD |
+   123	
+   124	## K. OpenMausBot sandbox pilot (2)
+   125	
+   126	| ID | Pts | Observable check | Proof artefact | Judge |
+   127	|---|---|---|---|---|
+   128	| K1 | 2 | The pilot runs from `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, "Ask every time" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send is refused without a card; (d) no `api.anthropic.com` traffic and no billing key; (e) a token cap stops a runaway test. Whether auto-update can be turned off is recorded. If a check fails the pilot closes and the failure is named; that outcome with an honest receipt still passes K1 only if the failure is real and recorded, never hidden. Nothing in the engine depends on the pilot. | `A/openmausbot/receipts/`, `A/checks/K1.json` | CMD plus ASTRA |
+   129	
+   130	---
+{"id": "P03-B6", "status": "tracked", "title": "C4 failed the blind panel (Carbon 3.67, Grok 4.0, Opus 3.5)", "fix": "Content fixes applied: no padded AEO items, short idea entries, shortfall note, honest opener labels, measured baselines. The panel was not re-run: `engine judge asset --type digest` refuses (\"digest has only 0 active family(ies)\"; `judge status` shows digest calibration not eligible), which is P10 "}
+{"id": "P04-B7", "status": "tracked", "title": "No blind-panel evidence for the final scripts (`scripts.json:2`)", "fix": "The panel is P10 (`engine judge asset`). The scripts changed, so any earlier panel hash is void. I did not run or fake a panel. C2's panel clause stays blocked until P10 runs it on the final bytes (hashes in `week/scripts.json` and `manifest.json`)."}
+{"id": "P05-B4", "status": "open", "title": "safe-zones.json:5 no phone overlay evidence, yet marked adopted", "fix": "An agent cannot take a phone screenshot of Instagram and TikTok. Status stays `adopted_pending_phone_confirmation`; the note and `references/safe-zone-evidence.md` say the zone comes from HyperFrames' platform data, not a phone. `mb phone-overlay` still records a real capture when a person supplies "}
+{"id": "P11R-W1", "status": "open", "title": "learn/dashboard.py:188]: Totals count readings rather than unique post snapshots. An agreeing second source increased Instagram views from 76,342 to 84,219 without adding a post. Fix: select one reconciled value per post, window and metric ", "fix": ""}
+{"id": "P11R-W2", "status": "open", "title": "learn/join.py:65]: Only the first reading supplies metrics. A later nonconflicting reading containing a previously missing hold value leaves hold unavailable. Fix: reconcile complementary readings per metric while retaining provenance and d", "fix": ""}
+{"id": "P11R-W4", "status": "open", "title": "learn/review.py:140]: Weekly winners and losers include the entire post history. Advancing the clock two weeks returned identical winners; all rehearsal posts predate the reported week. Fix: define the weekly reporting cohort separately fro", "fix": ""}
+{"id": "P11R-W5", "status": "open", "title": "learn/calibrate.py:43]: Calibration averages judges together, contrary to SPEC \u00a75\u2019s per-judge correlation. Opposing judges collapsed into an undefined panel correlation, concealing the negatively correlated judge. Fix: calculate each judge\u2019", "fix": ""}
+{"id": "P11R-W8", "status": "open", "title": "learn/dashboard.py:221]: Export staleness and validation problems are omitted from the rendered business tiles. Collection also ignores its supplied clock when loading the export. Fix: pass `now` to the loader and display stale/error reason", "fix": ""}
+{"id": "P11R-W15", "status": "open", "title": "manifest.json:8]: The bundle retains `h2_cmd_ok: true`, but its current spot check fails (`prod_assets`: page 2, SQL 4), and `spotcheck.json` no longer matches its manifest hash. Fix: regenerate the complete evidence bundle together and ver", "fix": ""}
+{"id": "P13-D7-6", "file": "08-audit/checks/D7.py", "status": "open", "title": "block usage not bound to the render", "fix": "Proof that six blocks appear in final-9x16.mp4 needs the render to record per-block composition hashes and time ranges (needs: 03-pipelines/cut render plan output) and a frame match here. Current pack has no block record, so the part fails honestly."}
+{"id": "P13-CL-3", "file": "03-pipelines/verify/checklib.py", "status": "open", "title": "qc_ok trusts a producer-written QC verdict instead of re-measuring", "fix": "needs: 08-audit/checks/* and daylib.qc_part: re-measure each output (loudness, detect, dimensions) in the check rather than read the producer's qc verdict; checklib cannot do it without the per-row specs."}
+{"id": "P13-CL-4", "file": "03-pipelines/verify/checklib.py", "status": "open", "title": "pytest_part passes on any green run without naming the required tests", "fix": "needs: the calling 08-audit/checks/*.py: pass the required pytest node ids so pytest_part can require each one ran and passed; the helper alone cannot know which tests a row needs."}
+{"id": "P13-find-source-binding", "file": "03-pipelines/verify/findings.py", "status": "open", "title": "Review records are not bound to the reviewed file hashes or commit", "fix": "No per-package list of reviewed files exists. Binding each review to file SHA-256s or a commit needs new review records from the review pipeline, which is a deeper rebuild than this round."}
+{"id": "P13-run-hg8-empty", "file": "03-pipelines/verify/runner.py", "status": "open", "title": "HG8 does not rebuild the outputs from empty", "fix": "needs: 08-audit/checks/HG8.py: rebuild O from an empty tree. That means re-running every pipeline, which is outside this round and outside my files."}
+{"id": "P13-rubric-c1", "file": "03-pipelines/verify/vrubric.py", "status": "open", "title": "C1 Judge field and human list mismatch; parser edge cases", "fix": "Fixed in this round: vrubric keeps escaped '\\|' in cells and requires a positive weight on scored rows (the real rubric loads 46 rows totalling 100). Still open: needs: 01-plan/RUBRIC.md: C1 Judge 'CMD plus HUMAN' and the human list. I may never edit that file."}
+590:def extents_for_judge(judge_dir: Path) -> dict[str, dict]:
+840:def validate_ballot(ballot: dict, *, labels: list[str], extents: dict[str, dict]) -> list[str]:
+905:def ballot_means(ballot: dict) -> dict[str, float]:
+
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "env PYTHONPATH=03-pipelines python3 -B -c 'from unittest import mock
+from types import SimpleNamespace
+from pathlib import Path
+import numpy as np
+from PIL import Image,ImageDraw,ImageFont
+from verify import checklib, capmeasure, ctx
+root=Path(\"/tmp/confirmation-memory-only\").resolve()
+key={\"items\":{\"candidate\":{\"source_path\":\"07-outputs/acceptance-01/email/warm.eml\"}}}
+v=root/\"08-audit/acceptance-01/blind/email/p1/verdict.json\"
+fake=SimpleNamespace(A=root/\"08-audit/acceptance-01\",rel=lambda p:p.relative_to(root).as_posix(),json=lambda p,default=None:key if p.endswith(\"key.opened.json\") else {\"checked_at\":\"2026-11-19\"})
+passed={\"passed\":True,\"candidate\":\"warm-digest\",\"why\":[],\"families\":{\"a\",\"b\",\"c\"}}
+with mock.patch.object(Path,\"is_dir\",return_value=True),mock.patch.object(Path,\"glob\",return_value=iter([v])),mock.patch.object(checklib,\"_evaluate_pack\",return_value=passed),mock.patch.object(checklib,\"_asset_digest\",return_value=\"warm-digest\"):
+ print(\"G2 default panel with only warm.eml judged, cold.eml unjudged\",checklib.panel_part(fake,\"email\"))
+print(\"two-field WebVTT cues\",capmeasure.cues(\"WEBVTT\\n\\n00:01.000 --> 00:02.000\\nhello\\n\"))
+font=\"/System/Library/Fonts/Supplemental/Arial.ttf\"
+im=Image.new(\"RGB\",(1080,1920),\"black\")
+d=ImageDraw.Draw(im)
+d.text((200,1040),\"FIRST LINE\",font=ImageFont.truetype(font,90),fill=\"white\")
+d.text((200,1320),\"SECOND LINE\",font=ImageFont.truetype(font,90),fill=\"white\")
+st=capmeasure.box_stats(capmeasure.lum(np.asarray(im)))
+x0,y0,x1,y1=st[\"box\"]
+inside=x0>=capmeasure.BAND[0]-capmeasure.BAND_TOL and x1<=capmeasure.BAND[1]+capmeasure.BAND_TOL and y0>=capmeasure.BAND[2]-capmeasure.BAND_TOL and y1<=capmeasure.BAND[3]+capmeasure.BAND_TOL
+print(\"two-line caption with second line below safe band\",st,\"safe-zone-test\",inside)
+'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
+G2 default panel with only warm.eml judged, cold.eml unjudged ('blind panel (email): every judge 4.4+ mean, every dimension 4.0+, candidate above comparison and all slop controls, three families', True, "1 packs authenticated; p1: families ['a', 'b', 'c']")
+two-field WebVTT cues []
+two-line caption with second line below safe band {'box': (207, 1056, 679, 1122), 'height': 67, 'rows': 1, 'contrast': 9.250852269678074} safe-zone-test True
+
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "git diff --stat; python3 -B -c 'import ast; from pathlib import Path; fs=sorted(Path(\"03-pipelines/verify\").glob(\"*.py\")); [ast.parse(p.read_text(),filename=str(p)) for p in fs]; print(\"Parsed\",len(fs),\"core Python files\")'; nl -ba 03-pipelines/verify/capmeasure.py | sed -n '49,86p'; nl -ba 03-pipelines/verify/capmeasure.py | sed -n '99,118p'; nl -ba 03-pipelines/verify/capmeasure.py | sed -n '156,169p'; nl -ba 03-pipelines/verify/checklib.py | sed -n '415,442p'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
+ marketing-engine/04-agents/ROUTING.md              |   2 +-
+ marketing-engine/04-agents/routing.json            |   2 +-
+ .../checks/reviews/transcripts/confirm-A.md        | 520 ++++++++++++
+ .../checks/reviews/transcripts/confirm-B.md        | 605 ++++++++++++++
+ .../checks/reviews/transcripts/confirm-D.md        | 358 ++++++++
+ .../checks/reviews/transcripts/confirm-HGb.md      | 380 +++++++++
+ .../checks/reviews/transcripts/confirm-HI.md       | 897 +++++++++++++++++++++
+ .../checks/reviews/transcripts/confirm-core.md     | 869 ++++++++++++++++++++
+ marketing-engine/data/runs.jsonl                   |  33 +
+ 9 files changed, 3664 insertions(+), 2 deletions(-)
+Parsed 13 core Python files
+    49	def box_stats(L: np.ndarray) -> dict | None:
+    50	    """Caption ink box, one-line height, row groups and contrast in one frame's luminance plane (1920x1080)."""
+    51	    y0, y1 = BAND[2], BAND[3] + 20
+    52	    band = L[y0:y1]
+    53	    mask = band > TEXT_LUM
+    54	    if int(mask.sum()) < 300:
+    55	        return None
+    56	    ys, xs = np.nonzero(mask)
+    57	    box = (int(xs.min()), int(ys.min()) + y0, int(xs.max()), int(ys.max()) + y0)
+    58	    rows = mask.sum(axis=1) > 2
+    59	    groups, start = 0, None
+    60	    for i, r in enumerate(list(rows) + [False]):
+    61	        if r and start is None:
+    62	            start = i
+    63	        if not r and start is not None:
+    64	            groups += 1 if (i - start) >= 8 else 0
+    65	            start = None
+    66	    px = max(8, 24)
+    67	    x0, x1 = max(0, box[0] - px), min(L.shape[1], box[2] + px)
+    68	    ya, yb = max(0, box[1] - px), min(L.shape[0], box[3] + px)
+    69	    region = L[ya:yb, x0:x1]
+    70	    ink = _dilate(region > TEXT_LUM, 4)          # anti-aliased glyph edges are not background
+    71	    bg = region[~ink]
+    72	    fg = L[box[1]:box[3] + 1, box[0]:box[2] + 1]
+    73	    fg = fg[fg > TEXT_LUM]
+    74	    if bg.size < 50 or fg.size < 50:
+    75	        return None
+    76	    bg95, fg5 = float(np.percentile(bg, 95)), float(np.percentile(fg, 5))
+    77	    return {"box": box, "height": box[3] - box[1] + 1, "rows": groups, "contrast": (fg5 + 0.05) / (bg95 + 0.05)}
+    78	
+    79	
+    80	def cues(vtt: str) -> list[tuple[float, float]]:
+    81	    out = []
+    82	    for m in re.finditer(r"(\d+):(\d\d):(\d\d\.\d+)\s+-->\s+(\d+):(\d\d):(\d\d\.\d+)", vtt):
+    83	        a = int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3))
+    84	        b = int(m.group(4)) * 3600 + int(m.group(5)) * 60 + float(m.group(6))
+    85	        out.append((a, b))
+    86	    return out
+    99	def onset_offsets(cs: list[tuple[float, float]], db: np.ndarray) -> list[float]:
+   100	    """For each cue that starts after at least 150 ms of silence: its start minus the first voiced block at or after
+   101	    that pause begins (seconds, signed). The voiced level is 20 dB under the file's loud level (95th percentile)."""
+   102	    if db.size == 0:
+   103	        return []
+   104	    thr = float(np.percentile(db, 95)) - 20.0
+   105	    voiced = db > thr
+   106	    out = []
+   107	    for a, _b in cs:
+   108	        i = int(round(a * 100))
+   109	        if i >= len(voiced):
+   110	            continue
+   111	        lo = max(0, i - 15)
+   112	        if voiced[lo:i].any():           # speech runs into the cue start: no pause to measure against
+   113	            continue
+   114	        j = i - 15 if i - 15 >= 0 else 0
+   115	        k = next((x for x in range(max(j, 0), min(len(voiced), i + 60)) if voiced[x]), None)
+   116	        if k is not None:
+   117	            out.append(a - k / 100.0)
+   118	    return out
+   156	    one = [f["height"] for f in frames if f["rows"] == 1]
+   157	    worst = min((f["contrast"] for f in frames), default=0.0)
+   158	    ab = sorted(abs(o) for o in offs)
+   159	    p95 = ab[min(len(ab) - 1, int(0.95 * len(ab)))] if ab else None
+   160	    med = statistics.median(ab) if ab else None
+   161	    res = {
+   162	        "ok": True, "frames": len(frames), "no_caption_frames": none, "outside": outside, "tallest_one_line": max(one) if one else 0,
+   163	        "worst_contrast": round(worst, 2), "onsets": len(ab), "onset_median": med, "onset_p95": p95,
+   164	    }
+   165	    res["safe_zone"] = bool(frames) and not none and not outside
+   166	    res["font"] = res["tallest_one_line"] >= MIN_FONT_PX
+   167	    res["contrast"] = bool(frames) and worst >= MIN_CONTRAST
+   168	    res["timing"] = len(ab) >= 3 and p95 is not None and p95 <= ONSET_P95_S and med is not None and med <= ONSET_MEDIAN_S
+   169	    return res
+   415	    evals = [(at, d, _evaluate_pack(ctx, core, d)) for at, d in packs]
+   416	    notes, bad = [], []
+   417	    if examples is None:
+   418	        at, d, ev = evals[-1]
+   419	        key = ctx.json(ctx.rel(d / "pack" / "sealed" / "key.opened.json"), {}) or {}
+   420	        src = str(((key.get("items") or {}).get("candidate") or {}).get("source_path") or "")
+   421	        frozen = src.startswith("08-audit/") or not src
+   422	        now = _asset_digest(ctx, core, src) if src and not Path(src).is_absolute() and ".." not in Path(src).parts else None
+   423	        if not now or now != ev["candidate"] or (frozen and not allow_frozen):
+   424	            bad.append(f"candidate {src or '?'} {'is a frozen audit copy' if now and frozen and not allow_frozen else 'bytes changed or not found'}")
+   425	        if not ev["passed"]:
+   426	            bad.append(f"{d.name}: {'; '.join(ev['why'][:3]) or 'not passing'}")
+   427	        notes.append(f"{d.name}: families {sorted(ev['families'])}")
+   428	    else:
+   429	        if not examples:
+   430	            bad.append("no shipped example is named for this panel")
+   431	        for ex in examples:
+   432	            dig = _asset_digest(ctx, core, ex)
+   433	            cover = [(at, d, ev) for at, d, ev in evals if dig and ev["candidate"] == dig]
+   434	            if not dig:
+   435	                bad.append(f"{ex} not found")
+   436	            elif not cover:
+   437	                bad.append(f"{ex}: no pack judged these bytes")
+   438	            elif not cover[-1][2]["passed"]:
+   439	                bad.append(f"{ex}: newest pack {cover[-1][1].name} fails: {'; '.join(cover[-1][2]['why'][:2]) or 'not passing'}")
+   440	            else:
+   441	                notes.append(f"{ex} ok via {cover[-1][1].name}")
+   442	    return (name, not bad, f"{len(evals)} packs authenticated; " + ("; ".join(bad[:4]) or "; ".join(notes[:4])))
+
+exec
+/bin/zsh -lc "env PYTHONPATH=03-pipelines python3 -B -c 'import unittest,sys,io; sys.path.insert(0,\"03-pipelines/verify/tests\"); import test_verify as t; s=unittest.TestSuite([unittest.defaultTestLoader.loadTestsFromTestCase(t.ScoreTests),unittest.defaultTestLoader.loadTestsFromTestCase(t.CapmeasureTests),t.RubricTests(\"test_real_rubric_is_100_points_and_nine_gates\")]); result=unittest.TextTestRunner(verbosity=1).run(s); sys.exit(not result.wasSuccessful())'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
+...............
+----------------------------------------------------------------------
+Ran 15 tests in 0.011s
+
+OK
+
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "nl -ba 08-audit/checks/B3.py | sed -n '145,210p'; nl -ba 08-audit/checks/D6.py | sed -n '95,125p'; nl -ba 08-audit/checks/E2.py | sed -n '140,168p'; nl -ba 08-audit/checks/C1.py | sed -n '180,200p'; nl -ba 08-audit/checks/G1.py | sed -n '215,225p'; nl -ba 08-audit/checks/C2.py | sed -n '184,193p'; nl -ba 03-pipelines/judge/core.py | sed -n '840,913p'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
+   145	    parts = [checklib.pytest_part(ctx, "pytest 08-audit/gate-tests/b3 (bots, journal files, typed names, screenshots refused; carrier result)",
+   146	                                  "08-audit/gate-tests/b3", min_tests=10)]
+   147	    ctx.sha("05-brand/people.json")
+   148	    try:
+   149	        people, perr = identity.load(ctx.root), ""
+   150	    except identity.PeopleError as exc:
+   151	        people, perr = None, str(exc)
+   152	    bots = (people or {}).get("bots") or {}
+   153	    humans = [p["id"] for p in (people or {}).get("people", [])
+   154	              if (p.get("slack_user_id") and p["slack_user_id"] not in bots.get("slack_user_ids", []))
+   155	              or (p.get("plane_user_id") and p["plane_user_id"] not in bots.get("plane_user_ids", []))]
+   156	    parts.append(("05-brand/people.json loads (no ID shared with a bot) and names at least one human with a carrier user ID",
+   157	                  people is not None and bool(humans), perr or f"humans with an ID: {humans}"))
+   158	    parts.append(_planted_refusals(ctx))
+   159	    c = ctx.json("08-audit/gate-tests/carrier.json", {}) or {}
+   160	    raw = c.get("carriers")
+   161	    if isinstance(raw, dict):
+   162	        norm = {str(k): _carrier_status(v) for k, v in raw.items()}
+   163	    elif isinstance(raw, list):
+   164	        norm = {str(x.get("name") or x.get("carrier")): _carrier_status(x) for x in raw if isinstance(x, dict)}
+   165	    else:
+   166	        norm = {}
+   167	    probed = str(c.get("probed_at") or "")
+   168	    parts.append(("the carrier test result is recorded (08-audit/gate-tests/carrier.json)",
+   169	                  bool(norm) and bool(re.match(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}", probed)), f"carriers {norm}, probed {probed or 'never'}"))
+   170	    open_rec = {k for k, v in norm.items() if v == "open"}
+   171	    enabled = {k for k in identity.CARRIERS if people is not None and identity.carrier_status(people, k)[0]}
+   172	    decision = str(c.get("decision") or "")
+   173	    if open_rec:
+   174	        gate_ok = bool(enabled) and enabled <= open_rec
+   175	        gdet = f"proven open {sorted(open_rec)}; the gate accepts {sorted(enabled)}"
+   176	    else:
+   177	        gate_ok = not enabled and bool(re.search(r"\bclosed\b", decision, re.I))
+   178	        gdet = f"no carrier proven open; the gate accepts {sorted(enabled)}; decision: {decision[:100]}"
+   179	    parts.append(("at least one carrier is open and the gate opens only proven carriers, or none works and the gate is closed and says so",
+   180	                  gate_ok, gdet))
+   181	    if "slack_thread" in open_rec:
+   182	        sl = c.get("slack") or {}
+   183	        probe = sl.get("probe") or {}
+   184	        try:
+   185	            msgs = carriers.slack_replies(str(sl.get("channel")), str(probe.get("card_ts")))
+   186	            bot = next((m for m in msgs if str(m.get("ts")) == str(probe.get("bot_reply_ts"))), None)
+   187	            refused = bot is not None and not identity.classify(people, "slack_thread", bot).ok
+   188	            distinct = bot is not None and bot.get("user") in bots.get("slack_user_ids", []) and \
+   189	                bot.get("bot_id") in bots.get("slack_bot_ids", [])
+   190	            parts.append(("the Slack probe thread re-read now: the distinct bot identity's reply is there and the gate refuses it",
+   191	                          refused and distinct,
+   192	                          f"{len(msgs)} messages; bot reply found {bot is not None}; refused {refused}; bot identity listed {distinct}"))
+   193	        except Exception as exc:                      # noqa: BLE001  a re-read that fails proves nothing: fail the part
+   194	            parts.append(("the Slack probe thread re-read now", False, f"could not re-read the probe thread: {exc}"))
+   195	    pending = []
+   196	    verified = False
+   197	    if people is not None:
+   198	        ok, det = _genuine_approval(ctx, people, open_rec)
+   199	        if ok:
+   200	            verified = True
+   201	            parts.append(("one genuine gate approval of the acceptance-01 Day 1 pack (re-verified here)", True, det))
+   202	        else:
+   203	            pending = [f"one genuine approval of the Day 1 pack: a person replies `approve <12 hex>` in the card thread in #agent-inbox "
+   204	                       f"(bin/engine gate register, then bin/engine gate ingest); now: {det}. "
+   205	                       "Only Devin has a Slack ID in 05-brand/people.json; Alex and Meagan need theirs added"]
+   206	    return checklib.human(ctx, parts, pending_extra=pending, external=verified, who="Devin, Alex or Meagan")
+    95	                      f"read {un is not None}/{ma is not None}; same size {same_size}; unmasked hit {bool(un and SECRET.search(un))}, masked hit {bool(ma and SECRET.search(ma))}"))
+    96	    finally:
+    97	        checklib.rmtree(tmp)
+    98	    parts.append(trace_part(ctx))
+    99	    s = ctx.json(f"{daylib.DAY}/seeded-tests.json", {}) or {}
+   100	    ids = {t.get("id"): t.get("caught") for t in s.get("tests", [])}
+   101	    parts.append(("seeded tests on record: lost negation, edl negation, planted secret and planted name are all caught", s.get("all_caught") is True and all(ids.get(k) is True for k in ("negation", "edl_negation", "secret", "name")), str(ids)))
+   102	    ho = ctx.json(f"{daylib.DAY}/human-open.json", {}) or {}
+   103	    items = {i.get("id"): i.get("status") for i in ho.get("items", [])}
+   104	    parts.append(("the pack lists the private-content tick as an open human item (it never ticks itself)", items.get("D6.human_tick") in ("open", "pending"), str(items)))
+   105	    pending = []
+   106	    verified = False
+   107	    if vs:
+   108	        from _lib.data import Store
+   109	        from gate import identity
+   110	        from qc.tick import verify_tick
+   111	        final = ctx.path(daylib.rel(vs[-1], "final-9x16.mp4"))
+   112	        try:
+   113	            t = verify_tick(final, Store(ctx.root), identity.load(ctx.root), rehearsal=False)
+   114	        except Exception as exc:  # noqa: BLE001 - an unreadable ledger is "not ticked"
+   115	            t = {"ok": False, "reasons": [f"{type(exc).__name__}: {exc}"]}
+   116	        verified = bool(t.get("ok"))
+   117	        if not t.get("ok"):
+   118	            pending = [f"a person approves the exact {vs[-1]}/final-9x16.mp4 bytes after watching with sound ('I looked for anything private'): reply "
+   119	                       f"`approve <12 hex>` on the Slack review card; the live gate ledger does not verify it ({'; '.join(t.get('reasons', [])[:2])})"]
+   120	    return checklib.human(ctx, parts, pending_extra=pending, external=verified, who="Devin, Alex or Meagan")
+   140	    shipped = [f"{w}: {t[:50]}" for w, t in texts if SHIPPED.search(plain(t))]
+   141	    parts.append(("this check's own regex finds no result, ranking, revenue or growth promise and no claim that the prototype is shipped or live in any scene line, claims.md row or OCR'd film frame (v1 and v2)",
+   142	                  bool(texts) and not hit and not shipped, f"{len(texts)} lines; promise {hit[:2]}; shipped {shipped[:2]}"))
+   143	    # planted: promise regex must catch these
+   144	    plant = ["Rank number one on Google", "Earn 10x more leads", "Now live for every customer", "Be #1", "Triple your sales", "Get more customers", "*Now* live"]
+   145	    caught = [bool(PROMISE.search(plain(t)) or SHIPPED.search(plain(t))) for t in plant]
+   146	    parts.append(("planted lines (ranking, revenue, growth, '#1', 'now live') are caught by that regex; a plain line is not", all(caught) and not PROMISE.search("A customer asks. A person decides."), str(caught)))
+   147	    # Jev: the pipeline's own validator recomputes the whole matrix from the shipped films and captures and requires the logged calls
+   148	    jv = ctx.json(f"{P}/jev.json", {}) or {}
+   149	    work = checklib.tempdir("e2-jev-")
+   150	    try:
+   151	        probs = jevcheck.validate(jv, ctx.root, work=work)
+   152	    except Exception as exc:                       # a crash in the validator is a failed part, not a pass
+   153	        probs = [f"validate raised {type(exc).__name__}: {exc}"]
+   154	    finally:
+   155	        checklib.rmtree(work)
+   156	    parts.append(("Jev finds every capture/film pair consistent: jevcheck.validate re-cuts every frame of v1 and v2 in all formats, re-hashes them, checks each probability and requires the logged Jev call",
+   157	                  bool(jv) and not probs, f"{jv.get('consistent')}/{jv.get('total')}; {len(probs)} problems: {'; '.join(probs[:3])}"))
+   158	    parts.append(checklib.tests_part(ctx, "engine test --only product", "product", min_tests=20))
+   159	    # human: the claims tick of every delivered version, re-read live from the Slack thread by `engine product tick verify`
+   160	    pending = []
+   161	    for ver, base in VERSIONS:
+   162	        tv = ctx.engine("product", "tick", "verify", "--version", ver)
+   163	        if not (tv.ok and tv.out.strip().startswith("OK:")):
+   164	            pending.append(f"{ver}: a named person reads the claims table against the film and replies `approve <digest>` in the Slack #agent-inbox thread of the tick card "
+   165	                           f"(run `engine product tick request --version {ver}`; Meagan is the claims reader): {tv.out.strip()[:120]}")
+   166	    return checklib.human(ctx, parts, pending_extra=pending, external=bool(VERSIONS) and not pending, who="Meagan or Devin")
+   180	    why = "no watchlist approval request (data/watchlist-approval-request.json)"
+   181	    req = ctx.json("data/watchlist-approval-request.json", {}) or {}
+   182	    try:
+   183	        from intel import approval as wl_approval
+   184	        from gate import identity
+   185	        ents = [c for c in wl.get("creators", []) if isinstance(c, dict) and c.get("handle") and c.get("channel_id")]
+   186	        digest = wl_approval.list_digest(ents) if ents else None
+   187	        if req and digest and req.get("digest") == digest and sorted(req.get("channel_ids") or []) == sorted(wl_ids) and len(wl_ids) >= 20:
+   188	            found, why = wl_approval.find_approval(req, identity.load(ctx.root))
+   189	        elif req:
+   190	            found, why = None, f"the request digest {req.get('digest')} does not bind the current watchlist (digest {digest})"
+   191	        else:
+   192	            found = None
+   193	    except Exception as exc:                                           # fail closed: an unreadable thread is not an approval
+   194	        found, why = None, f"could not verify the approval: {type(exc).__name__}: {exc}"
+   195	    pending = [] if found else [f"a person approves the 20-creator watchlist: reply `approve <digest>` in the Slack #agent-inbox thread of the watchlist card (intel/c1-waiting.json names the digest); now: {why}"]
+   196	    return checklib.human(ctx, parts, pending_extra=pending, external=bool(found), who="Devin, Alex or Meagan")
+   215	    parts.append(checklib.eng_part(ctx, "engine aeo evidence-check passes", "aeo", "evidence-check"))
+   216	    parts.append(preview_part(ctx))
+   217	    parts.append(checklib.manifest_part(ctx, A, "aeo manifest.json: every listed input and output re-hashes", min_outputs=5))
+   218	    parts.append(checklib.tests_part(ctx, "engine test --only aeo", "aeo", min_tests=20))
+   219	    parts.append(checklib.panel_part(ctx, "aeo", "blind text panel (aeo): every judge 4.4+ mean, every dimension 4.0+, candidate above comparison and slop controls, three families; each shipped page was judged as it stands now",
+   220	                                         examples=[ctx.rel(p) for p in ctx.files("07-outputs/acceptance-01/aeo/pages", "*/page.md")]))
+   221	    # human: ticks
+   222	    tot, ticked = 0, 0
+   223	    for d in pages:
+   224	        for ln in ctx.text(ctx.rel(d / "claims.md")).splitlines():
+   225	            if re.match(r"^\|\s*C\d+\s*\|", ln):
+   184	    parts.append(checklib.eng_part(ctx, "engine script lint exits 0 on the week (8 scripts, 4+ pillars)", "script", "lint", expect=r"8 scripts, \d+ pillars .*PASS"))
+   185	    parts.append(checklib.eng_part(ctx, "engine script verify-planted exits 0", "script", "verify-planted"))
+   186	    parts.append(checklib.manifest_part(ctx, W, "week manifest.json: every listed output re-hashes", min_outputs=8))
+   187	    parts.append(checklib.tests_part(ctx, "engine test --only script", "script", min_tests=15))
+   188	    parts.append(checklib.panel_part(ctx, "script", "blind text panel (script): every judge 4.4+ mean, every dimension 4.0+, candidate above comparison and slop controls, three families; each of the shipped daily scripts was judged as it stands now",
+   189	                                         examples=[ctx.rel(p) for p in ctx.files("07-outputs/acceptance-01/week", "day-0[1-8].md")]))
+   190	    return ctx.all_of(parts)
+   840	def validate_ballot(ballot: dict, *, labels: list[str], extents: dict[str, dict]) -> list[str]:
+   841	    """Problems that make a ballot unlockable. Empty = valid. Every label needs all six dimensions as
+   842	    integers 1-5, a typed position that exists in the item and a note per dimension, one factual sentence,
+   843	    and one last-third observation with a position in the last third of the item. `extents` comes from the
+   844	    judge's own folder (`extents_for_judge`); without it a citation cannot be checked, so it is required."""
+   845	    errs: list[str] = []
+   846	    items = ballot.get("items")
+   847	    if not isinstance(items, dict):
+   848	        return ["items is missing"]
+   849	    if not all(isinstance(k, str) for k in items):
+   850	        return ["item labels must be strings"]
+   851	    if sorted(items) != sorted(labels):
+   852	        errs.append(f"items must be exactly {sorted(labels)}, got {sorted(items)}")
+   853	    for label in labels:
+   854	        it = items.get(label)
+   855	        if not isinstance(it, dict):
+   856	            errs.append(f"{label}: missing")
+   857	            continue
+   858	        ext = extents.get(label)
+   859	        if ext is None:
+   860	            errs.append(f"{label}: no extent to check citations against")
+   861	            continue
+   862	        sc = it.get("scores")
+   863	        if not isinstance(sc, dict) or sorted(sc) != sorted(DIMENSIONS):
+   864	            errs.append(f"{label}: scores must hold exactly the six dimensions")
+   865	        else:
+   866	            for d in DIMENSIONS:
+   867	                v = sc[d]
+   868	                if isinstance(v, bool) or not isinstance(v, int) or not 1 <= v <= 5:
+   869	                    errs.append(f"{label}.{d}: score must be an integer 1-5, got {v!r}")
+   870	        cites = it.get("cites")
+   871	        if not isinstance(cites, dict) or sorted(cites) != sorted(DIMENSIONS):
+   872	            errs.append(f"{label}: cites must hold a position and note for each dimension")
+   873	        else:
+   874	            for d in DIMENSIONS:
+   875	                c = cites[d]
+   876	                if not isinstance(c, dict):
+   877	                    errs.append(f"{label}.{d}: cite must be an object with `at` and `note`")
+   878	                    continue
+   879	                try:
+   880	                    position_fraction(c.get("at"), ext)
+   881	                except PositionError as exc:
+   882	                    errs.append(f"{label}.{d}: `at` {exc}")
+   883	                note = c.get("note")
+   884	                if not (isinstance(note, str) and len(note.strip()) >= 8 and _words(note) >= 2):
+   885	                    errs.append(f"{label}.{d}: `note` must be a sentence of words (8 characters or more), not {note!r}")
+   886	        saw = it.get("saw")
+   887	        if not (isinstance(saw, str) and len(saw.strip()) >= 15 and _words(saw) >= 3):
+   888	            errs.append(f"{label}: saw needs one factual sentence of what the item contains (proof it was read)")
+   889	        lt = it.get("last_third")
+   890	        if not (isinstance(lt, str) and len(lt.strip()) >= 20 and _words(lt) >= 4):
+   891	            errs.append(f"{label}: last_third needs an observation of 20 characters or more")
+   892	        try:
+   893	            frac = position_fraction(it.get("last_third_at"), ext, for_last_third=True)
+   894	            if frac < LAST_THIRD - 1e-9:
+   895	                errs.append(f"{label}: last_third_at points to {frac:.0%} of the item, not its last third")
+   896	        except PositionError as exc:
+   897	            errs.append(f"{label}: last_third_at {exc}")
+   898	    ranking = ballot.get("ranking")
+   899	    if not (isinstance(ranking, list) and all(isinstance(r, str) for r in ranking)
+   900	            and sorted(ranking) == sorted(labels)):
+   901	        errs.append("ranking must list every label once, best first")
+   902	    return errs
+   903	
+   904	
+   905	def ballot_means(ballot: dict) -> dict[str, float]:
+   906	    return {lab: round(sum(it["scores"][d] for d in DIMENSIONS) / len(DIMENSIONS), 4)
+   907	            for lab, it in ballot["items"].items()}
+   908	
+   909	
+   910	def lock_ballot(pack: Path, judge: str, ballot: dict, *, meta: dict | None = None) -> dict:
+   911	    """Validate and lock one judge's ballot. A locked ballot cannot change; locking twice is refused
+   912	    (an identical re-lock returns the first entry). Nothing locks once the key has been opened."""
+   913	    pack = Path(pack)
+
+codex
+The review is complete. I excluded the known open items and confirmed several items marked fixed still have gaps: session-store authentication, finding reconciliation, panel coverage, Astra freshness and locking, and caption validation. I’m hashing the reviewed files now.
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'for file in 03-pipelines/verify/__init__.py 03-pipelines/verify/astra.py 03-pipelines/verify/capmeasure.py 03-pipelines/verify/checklib.py 03-pipelines/verify/cli.py 03-pipelines/verify/codegate.py 03-pipelines/verify/ctx.py 03-pipelines/verify/daylib.py 03-pipelines/verify/decisions.py 03-pipelines/verify/findings.py 03-pipelines/verify/index.py 03-pipelines/verify/runner.py 03-pipelines/verify/vrubric.py 01-plan/RUBRIC.md; do shasum -a 256 "$file"; done' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  03-pipelines/verify/__init__.py
+8cab04e403f8b716da8639da7d695b0d28a721c4d0d179147b2cd91a162be3b4  03-pipelines/verify/astra.py
+1b08439da6792324808442f61c69e384c1ad8fcc8ca5a2517a653f1b7586f3df  03-pipelines/verify/capmeasure.py
+51816d8f641720d2b90226be3edbb08884d47746b0ea5a773b6462e71e185b43  03-pipelines/verify/checklib.py
+958308f961c3c046b8d7d3c4abcdf04f6293ded07abc0b75f3a4ef97cee7914f  03-pipelines/verify/cli.py
+fb92783eb4f8cd383041b0b630b0437c110041823a6974f038e516a44d174064  03-pipelines/verify/codegate.py
+2bcb491e89fe4af828d9ffbde57afaf4c602c0315a872b0f71cac250e340cdf8  03-pipelines/verify/ctx.py
+a04c723fe0c93fd3d545d436ac514b60b1d9ccf35d64e37f26f3504aba019073  03-pipelines/verify/daylib.py
+62b390ddc3b5abf007724740b89e51a8f9fee49acfb88a6f1a017ce8a6ea812f  03-pipelines/verify/decisions.py
+9430fa64ae400172c72589b083986920c02d242ecd5ef65329cd08fb9f528693  03-pipelines/verify/findings.py
+524896615339fc6ea36fdd7ec72e35a75ac9a168adfc1debd99917c726d4b0af  03-pipelines/verify/index.py
+0149a81bdcebf94e7087b1f35b8dfcd9c5914e5cdf29592fb3d6149234722107  03-pipelines/verify/runner.py
+084ede03fef4497eda19dda96ecf839875197cc36aed0adabba19453b255c075  03-pipelines/verify/vrubric.py
+6e9f46e354df1ae42e3dabe72d504a24f30df377f3147e1a5825df44a72d0459  01-plan/RUBRIC.md
+
+codex
+- BLOCK [03-pipelines/verify/codegate.py:142]: `ZS_CODEX_SESSIONS` can select a builder-controlled store inside the audited tree. Fabricated session events and a matching fabricated transcript make `check_record()` pass without Sol running. Fix: authenticate against a trusted production store or signed runner receipt, with fixture overrides restricted to tests.
+- BLOCK [03-pipelines/verify/findings.py:243]: Reconciliation still compares counts, now of distinct IDs. For two reviewer BLOCKs, fixed dispositions B1 and unrelated B999 produce no open BLOCK while B2 disappears. Fix: reconcile each disposition against its specific reviewer finding and reject unmatched identities.
+- BLOCK [03-pipelines/verify/checklib.py:417]: The default panel path accepts one current candidate without requiring coverage of the delivered examples; G2 still uses this default. A passing warm-email panel therefore clears the panel part with cold emails and segment drafts unjudged. Fix: require an explicit inventory covering every shipped example.
+- BLOCK [03-pipelines/verify/astra.py:58]: The evidence digest omits `01-plan/SPEC.md`, although Astra’s prompt explicitly requires reading it. Changing its acceptance requirements leaves every freshness digest unchanged. Fix: include SPEC.md and all other explicitly supplied evidence in the snapshot digest.
+- BLOCK [03-pipelines/verify/capmeasure.py:51]: Caption detection crops to the expected safe band before locating captions. A two-line caption with its first line inside and second line below that crop passes the safe-zone check. Fix: locate every caption line across the full frame before checking its bounds.
+- BLOCK [03-pipelines/verify/capmeasure.py:53]: Bright scenery is classified as caption ink. Valid black captions entirely inside the band on a white background produce a full-width box and fail safe-zone validation despite 21:1 contrast. Fix: identify actual caption glyphs independently of background brightness and text polarity.
+- BLOCK [03-pipelines/verify/capmeasure.py:166]: Font validation uses the tallest single-line caption. A measured sequence containing one 90 px caption and three 24 px captions passes every measurement flag. Fix: validate the font size of every caption, including captions with two lines.
+- BLOCK [03-pipelines/verify/capmeasure.py:112]: Cues preceded by speech are omitted from timing statistics. Three correct cues plus one cue delayed 300 ms produce offsets `[0, 0, 0]` and pass; correctly timed continuous speech can fail because no onsets qualify. Fix: align every cue with its spoken words and require complete timing coverage.
+- BLOCK [03-pipelines/verify/capmeasure.py:82]: Valid WebVTT timestamps without hours, such as `00:01.000 --> 00:02.000`, yield no cues and fail D3, although D3’s own parser accepts them. Fix: support both valid timestamp forms through one shared parser.
+- WARN [03-pipelines/verify/astra.py:273]: Astra bypasses the new run lock and immediately clears shared verifier outputs. Starting Astra during a locked acceptance run can delete that run’s evidence. Fix: hold the same root lock throughout Astra execution and scorecard assembly.
+
+TOKEN 03-pipelines/verify/__init__.py@e3b0c44298fc1c14
+TOKEN 03-pipelines/verify/astra.py@8cab04e403f8b716
+TOKEN 03-pipelines/verify/capmeasure.py@1b08439da6792324
+TOKEN 03-pipelines/verify/checklib.py@51816d8f641720d2
+TOKEN 03-pipelines/verify/cli.py@958308f961c3c046
+TOKEN 03-pipelines/verify/codegate.py@fb92783eb4f8cd38
+TOKEN 03-pipelines/verify/ctx.py@2bcb491e89fe4af8
+TOKEN 03-pipelines/verify/daylib.py@a04c723fe0c93fd3
+TOKEN 03-pipelines/verify/decisions.py@62b390ddc3b5abf0
+TOKEN 03-pipelines/verify/findings.py@9430fa64ae400172
+TOKEN 03-pipelines/verify/index.py@524896615339fc6e
+TOKEN 03-pipelines/verify/runner.py@0149a81bdcebf94e
+TOKEN 03-pipelines/verify/vrubric.py@084ede03fef4497e
+TOKEN 01-plan/RUBRIC.md@6e9f46e354df1ae4
+
+VERDICT: FINDINGS
+hook: Stop
+hook: Stop Completed
+tokens used
+198,071
+- BLOCK [03-pipelines/verify/codegate.py:142]: `ZS_CODEX_SESSIONS` can select a builder-controlled store inside the audited tree. Fabricated session events and a matching fabricated transcript make `check_record()` pass without Sol running. Fix: authenticate against a trusted production store or signed runner receipt, with fixture overrides restricted to tests.
+- BLOCK [03-pipelines/verify/findings.py:243]: Reconciliation still compares counts, now of distinct IDs. For two reviewer BLOCKs, fixed dispositions B1 and unrelated B999 produce no open BLOCK while B2 disappears. Fix: reconcile each disposition against its specific reviewer finding and reject unmatched identities.
+- BLOCK [03-pipelines/verify/checklib.py:417]: The default panel path accepts one current candidate without requiring coverage of the delivered examples; G2 still uses this default. A passing warm-email panel therefore clears the panel part with cold emails and segment drafts unjudged. Fix: require an explicit inventory covering every shipped example.
+- BLOCK [03-pipelines/verify/astra.py:58]: The evidence digest omits `01-plan/SPEC.md`, although Astra’s prompt explicitly requires reading it. Changing its acceptance requirements leaves every freshness digest unchanged. Fix: include SPEC.md and all other explicitly supplied evidence in the snapshot digest.
+- BLOCK [03-pipelines/verify/capmeasure.py:51]: Caption detection crops to the expected safe band before locating captions. A two-line caption with its first line inside and second line below that crop passes the safe-zone check. Fix: locate every caption line across the full frame before checking its bounds.
+- BLOCK [03-pipelines/verify/capmeasure.py:53]: Bright scenery is classified as caption ink. Valid black captions entirely inside the band on a white background produce a full-width box and fail safe-zone validation despite 21:1 contrast. Fix: identify actual caption glyphs independently of background brightness and text polarity.
+- BLOCK [03-pipelines/verify/capmeasure.py:166]: Font validation uses the tallest single-line caption. A measured sequence containing one 90 px caption and three 24 px captions passes every measurement flag. Fix: validate the font size of every caption, including captions with two lines.
+- BLOCK [03-pipelines/verify/capmeasure.py:112]: Cues preceded by speech are omitted from timing statistics. Three correct cues plus one cue delayed 300 ms produce offsets `[0, 0, 0]` and pass; correctly timed continuous speech can fail because no onsets qualify. Fix: align every cue with its spoken words and require complete timing coverage.
+- BLOCK [03-pipelines/verify/capmeasure.py:82]: Valid WebVTT timestamps without hours, such as `00:01.000 --> 00:02.000`, yield no cues and fail D3, although D3’s own parser accepts them. Fix: support both valid timestamp forms through one shared parser.
+- WARN [03-pipelines/verify/astra.py:273]: Astra bypasses the new run lock and immediately clears shared verifier outputs. Starting Astra during a locked acceptance run can delete that run’s evidence. Fix: hold the same root lock throughout Astra execution and scorecard assembly.
+
+TOKEN 03-pipelines/verify/__init__.py@e3b0c44298fc1c14
+TOKEN 03-pipelines/verify/astra.py@8cab04e403f8b716
+TOKEN 03-pipelines/verify/capmeasure.py@1b08439da6792324
+TOKEN 03-pipelines/verify/checklib.py@51816d8f641720d2
+TOKEN 03-pipelines/verify/cli.py@958308f961c3c046
+TOKEN 03-pipelines/verify/codegate.py@fb92783eb4f8cd38
+TOKEN 03-pipelines/verify/ctx.py@2bcb491e89fe4af8
+TOKEN 03-pipelines/verify/daylib.py@a04c723fe0c93fd3
+TOKEN 03-pipelines/verify/decisions.py@62b390ddc3b5abf0
+TOKEN 03-pipelines/verify/findings.py@9430fa64ae400172
+TOKEN 03-pipelines/verify/index.py@524896615339fc6e
+TOKEN 03-pipelines/verify/runner.py@0149a81bdcebf94e
+TOKEN 03-pipelines/verify/vrubric.py@084ede03fef4497e
+TOKEN 01-plan/RUBRIC.md@6e9f46e354df1ae4
+
+VERDICT: FINDINGS

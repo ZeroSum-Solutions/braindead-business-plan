@@ -158,6 +158,9 @@ def make(day: int, root: Path | None = None) -> dict:
         "consent": "none needed: no person is recorded",
         "capture_clock": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "postable": False,
+        # where the voice comes from: the master the `say` tool wrote. cut.provenance measures the source audio against it
+        "audio_master": {"file": audio.name, "sha256": sha256_file(audio), "generator": "macOS say",
+                         "voices": sorted({p["voice"] for shot in rs.SHOTS for p in shot["parts"]})},
         "needs_a_person": [
             "Film 3 minutes or more of a team member on a phone (9:16, 30 fps, retakes included) following the P3 shot list, with their consent written on the ticket.",
             "Swap it in with one command: bin/engine cut swap-footage <clip.mp4> --day 01 --script script.json",

@@ -154,6 +154,11 @@ class ContainerTests(unittest.TestCase):
         self.assertFalse(self.run_(ffprobe_doc(tags={"encoder": "InShot 1.2"}))["container.watermark"]["pass"])
         self.assertFalse(ck.container_checks(ffprobe_doc(), self.PROXY, 1, corners=None)[-1]["pass"])
 
+    def test_mid_frame_vendor_mark_fails_but_caption_handles_do_not(self):
+        """P06-W10: a mark away from the corners fails; a caption with a handle or .com in the full frame is not a watermark."""
+        self.assertFalse(self.run_(corners={"full@6": "Edited in CapCut"})["container.watermark"]["pass"])
+        self.assertTrue(self.run_(corners={"full@6": "email me @someone or visit example.com", "top-left@6": ""})["container.watermark"]["pass"])
+
 
 class RepeatTests(unittest.TestCase):
     def seg(self, take, line, text):
@@ -390,7 +395,37 @@ class ConfirmBannedFramesTests(unittest.TestCase):
         import re
         from qc import runner
         self.assertTrue(re.match(runner._FRAME_HIT, "frame at 22s: banned phrase 'results': 'x'"))
-        self.assertIsNone(re.match(runner._FRAME_HIT, "frame at 22s: price '$5'"))
+        self.assertTrue(re.match(runner._FRAME_HIT, "frame at 22s: shows a price (price_approved is false): '$5'"))
+        self.assertIsNone(re.match(runner._FRAME_HIT, "frame at 22s: shows the withheld product name (name_approved is false): 'x'"))
         self.assertIsNone(re.match(runner._FRAME_HIT, "hook: banned phrase 'best'"))
         kept, dropped = runner.confirm_banned_frames(Path("/nonexistent.mp4"), ["hook: banned phrase 'best'", "frame at 3s: price '$5'"], None, self.Hg7("zz"), Path(tempfile.mkdtemp()))
         self.assertEqual((len(kept), dropped), (2, []))
+
+    def test_a_price_hit_needs_a_second_read_and_a_real_price_stands(self):
+        """P13-D8-7: '€ 0' read from a dim cursor glyph failed one render of three identical edits. A price on screen reads again; noise does not."""
+        import shutil
+        import subprocess
+        from qc import runner
+
+        class PriceHg7:
+            def __init__(self, text):
+                self.text = text
+
+            def scan_text(self, t, pol, where):
+                return [f"{where}: shows a price (price_approved is false): {t[:6]!r}"] if self.text in t else []
+
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            from cut import seeded
+            png = seeded._plant_png(tmp / "p.png", "$49 per month", y=900, size=72)
+            vid = tmp / "v.mp4"
+            subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-loop", "1", "-i", str(png), "-t", "1", "-r", "5", "-pix_fmt", "yuv420p", str(vid)],
+                           capture_output=True)
+            self.assertTrue(vid.is_file())
+            f = ["frame at 0s: shows a price (price_approved is false): 'x'"]
+            kept, dropped = runner.confirm_banned_frames(vid, f, None, PriceHg7("49"), tmp)
+            self.assertEqual((kept, dropped), (f, []))
+            kept, dropped = runner.confirm_banned_frames(vid, f, None, PriceHg7("zzzz"), tmp)
+            self.assertEqual((kept, dropped), ([], f))
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)

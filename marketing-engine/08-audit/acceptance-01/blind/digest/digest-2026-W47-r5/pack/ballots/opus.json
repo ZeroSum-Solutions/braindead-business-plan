@@ -1,0 +1,222 @@
+{
+  "family": "anthropic",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "In today's fast-paced world, the creators who win",
+          "note": "This is a stock intro with no date and no finding for this week. The generic-intro cap applies."
+        },
+        "pacing_structure": {
+          "at": "Small edits to existing pages usually pay off before new pages do.",
+          "note": "Every section has the same advice rhythm. There is no strongest item and no lead, detail and so-what pattern."
+        },
+        "phone_readability": {
+          "at": "A signal is only worth acting on when several independent sources point the same way.",
+          "note": "Each numbered item is a dense paragraph of five or six sentences. On a phone this is a wall of text."
+        },
+        "truthful_proof": {
+          "at": "Save each link so the team can return to it when planning.",
+          "note": "It tells the reader to save links but gives none. No item has a source, a figure or a name."
+        },
+        "visual_continuity": {
+          "at": "Look at the videos in your space that did far better",
+          "note": "It follows the order in the brief, but each section is method advice. No thread runs through the issue."
+        },
+        "voice": {
+          "at": "Choose fewer topics, back each one with a source",
+          "note": "It has a stance, but the stance is generic process advice. It makes no call on anything that happened this week."
+        }
+      },
+      "last_third": "The editor's note sums up a theme of discipline but gives the team nothing concrete to film.",
+      "last_third_at": "The common thread is discipline",
+      "saw": "A generic essay that names the five required sections as advice paragraphs and ends with an editor's note; it has no videos, signals, terms, counts or links.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "The Most Game-Changing Edition Yet",
+          "note": "The title and intro are self-promotion and break the no-hype rule. They never say what happened this week."
+        },
+        "pacing_structure": {
+          "at": "The hook works because it is unbeatable.",
+          "note": "Every item uses the same superlative pattern. Nothing ranks one item above another, and the so-what is empty."
+        },
+        "phone_readability": {
+          "at": "A tiny demo with massive payoff.",
+          "note": "Each line is short and scans fast, but there is nothing in it to read."
+        },
+        "truthful_proof": {
+          "at": "The top term is exploding and is the biggest opportunity this week.",
+          "note": "It claims a rising term but names no term, gives no count and has no link. This misleads the reader."
+        },
+        "visual_continuity": {
+          "at": "Everyone is moving to AI-first workflows",
+          "note": "The sections are in order, but the ideas do not connect to the signals or terms above them."
+        },
+        "voice": {
+          "at": "Ours can be the best answer anywhere.",
+          "note": "This is hype, not editorial judgment, and it breaks the brief's tone rules."
+        }
+      },
+      "last_third": "The issue ends on an empty superlative about the strongest week of content ever planned.",
+      "last_third_at": "Every one of these ideas is built to win",
+      "saw": "A digest full of hype words that fills every required section with unsourced, unnamed claims; it has no links, counts or names.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "This week, titles built on a concrete result or a hands-on test won the views",
+          "note": "It is dated and names the week's findings and why they matter (we can act on our own site). The phrase 'keeps showing up' is a little soft."
+        },
+        "pacing_structure": {
+          "at": "Outlier 1 and outlier 2 won on a hands-on test with a clear result",
+          "note": "Each section opens with a so-what, which is good. But it refers to items by number before the reader has seen them, and the rhythm reads like machine output."
+        },
+        "phone_readability": {
+          "at": "Hook type: untyped.",
+          "note": "The bold leads help. But each item carries noise such as 'Hook type: untyped', long inline links and four-line idea blocks, which slow a phone read."
+        },
+        "truthful_proof": {
+          "at": "12 Hacker News stories this week against 15 in the 3 weeks before",
+          "note": "The counts are specific and linked, but the Jasper count link queries %22Perplexity%22. The Fern and Fern 5.2 links query 'Fable' and 'fable 5.2'. The named term does not match the evidence behind it."
+        },
+        "visual_continuity": {
+          "at": "Start with idea 1, because it tests Jasper, a rising term, and fits our AEO work",
+          "note": "The ideas point back to specific outliers, signals, terms and AEO findings, so the issue holds one thread."
+        },
+        "voice": {
+          "at": "AEO change 2 and AEO change 3 need no action yet.",
+          "note": "It makes clear calls: act on change 1, ignore 2 and 3, and start with idea 1."
+        }
+      },
+      "last_third": "The ranked ideas stay concrete to the end. The methods note honestly says the creator watchlist is still waiting for approval.",
+      "last_third_at": "26 of 26 creators wait for a person to approve them",
+      "saw": "A dated digest with five outliers that show view multiples and YouTube links, five signals with source counts and two links each, five HN-count keywords, three AEO changes tied to a check of our own site, ten ranked ideas with footage, a why-now line and links, and a methods note.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 3,
+        "phone_readability": 3,
+        "truthful_proof": 3,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "This issue says that videos opening on a real result are doing best in our space",
+          "note": "It says plainly what the issue claims and why it matters this week. The claim itself has no support."
+        },
+        "pacing_structure": {
+          "at": "Clips are getting shorter.",
+          "note": "The lines are short, but the signals have no so-what and nothing marks the strongest item first."
+        },
+        "phone_readability": {
+          "at": "[count] searches a month",
+          "note": "The lines are short and scan well, but the placeholders stop the reader."
+        },
+        "truthful_proof": {
+          "at": "https://example.com/v1",
+          "note": "Every source is an example.com placeholder and the hooks are unfilled. Nothing can be checked."
+        },
+        "visual_continuity": {
+          "at": "Fits signal 1.",
+          "note": "Each idea maps back to a named signal, outlier, term or AEO change, so the ordering is deliberate."
+        },
+        "voice": {
+          "at": "We should add bylines and update dates to our main pages.",
+          "note": "The AEO section gives direct calls. Other sections are bare assertions."
+        }
+      },
+      "last_third": "The idea list stays tied to earlier items, but its evidence links are still placeholders.",
+      "last_third_at": "A comment turned into a video. Capture the real comment.",
+      "saw": "A dated digest with a specific opening thesis and the required sections, but every hook, term and count is a bracketed placeholder and every link points to example.com.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 3,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "This week's digest brings together the most useful creator videos",
+          "note": "This is a generic intro that names no finding for this week."
+        },
+        "pacing_structure": {
+          "at": "Save time with curated research",
+          "note": "It adds padding bullets, and every item has the same empty shape."
+        },
+        "phone_readability": {
+          "at": "Footage to capture: [real footage]",
+          "note": "Ten repeated template lines make the reader scroll through nothing."
+        },
+        "truthful_proof": {
+          "at": "Why it worked: clear value and a strong opening for the viewer.",
+          "note": "The same stock reason repeats five times, and every source is a [link] placeholder."
+        },
+        "visual_continuity": {
+          "at": "For our site: update the relevant page.",
+          "note": "It is in brief order only. The items are identical, so no thread or grouping exists."
+        },
+        "voice": {
+          "at": "We remain committed to helping the team deliver",
+          "note": "This is corporate boilerplate with no editorial judgment."
+        }
+      },
+      "last_third": "It ends on a stock thank-you and a call to reply, after ten empty idea slots.",
+      "last_third_at": "Reply with your top pick today so we can start filming.",
+      "saw": "An unfilled template with a generic intro, marketing bullets and every section filled with bracketed placeholders and [link] stubs.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 1,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    }
+  },
+  "judge": "opus",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 48.774
+  },
+  "modality": "text",
+  "model": "claude-opus-5-5",
+  "pack_id": "run-digest-e55e130c",
+  "pack_sha256": "373efee2e431b844d872fd8a4792ba12603996c77d38c76d76f6c98c339848fd",
+  "ranking": [
+    "C",
+    "D",
+    "A",
+    "E",
+    "B"
+  ],
+  "run_id": "judge-20261120T020239Z-fed070"
+}

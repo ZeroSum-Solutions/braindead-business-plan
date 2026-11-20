@@ -43,9 +43,18 @@ State lives in `~/.local/state/zs-agent-business/openmausbot-pilot/` (data dir, 
    build counted 8000 real tokens as 19 and never fired; the real test caught it. The meter now reads the
    engine's `stream_event` lines (`--include-partial-messages`), so the cap can fire mid-message.
    The cap is per Claude process (one long-lived process per bot), not per thread.
-2. The claude CLI talks to api.anthropic.com directly with the Max subscription login (OAuth). There is no
-   API key anywhere, but the literal wording "no api.anthropic.com traffic" is not met (receipt d names it).
-   Routing the child through the loopback proxy `:11455` would meet it; the pilot does not do that.
+2. Proxy route (HG4, receipt d). The wrapper starts every print-turn child with `ANTHROPIC_BASE_URL=http://127.0.0.1:11455`
+   (the loopback Claude proxy, Max subscription) and the proxy's gate token in `ANTHROPIC_CUSTOM_HEADERS` (read from
+   ZS Vault `zs_proxy_key` or `ZS_PILOT_PROXY_KEY`; never logged). The child also gets `DISABLE_TELEMETRY`,
+   `DISABLE_ERROR_REPORTING`, `DISABLE_AUTOUPDATER`, `ENABLE_CLAUDEAI_MCP_SERVERS=false` and
+   `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC`: without them the CLI opened one direct connection to api.anthropic.com
+   next to the proxy one. A non-loopback URL or an unreadable token refuses the turn (fail closed, audit row `refused`);
+   settings that carry their own base URL or headers are refused. Receipt d now shows zero connections from the pilot's
+   process tree to api.anthropic.com or api.openai.com and the child on `127.0.0.1:11455`. Cost of the route: the
+   proxy bridges plain Messages calls only. It cannot hand the caller's tool definitions to its own CLI
+   (`services/zs-anthropic-proxy` README: tool use is not bridged), so behind it the model answers "no such tool" and
+   never calls `send_message`. Receipts b and c therefore FAIL on this route (no approval card is ever raised) and the
+   pilot closes. The pilot is a working trial only on a route that carries tools; the proxy would need a tool bridge for that.
 3. OpenMausBot's own `--tailscale` needs port 443, which another tailnet service on this Mac holds. The pilot
    uses `tailscale serve --https=18900` instead.
 4. The claude child needs `USER`, `LOGNAME`, `TMPDIR`, `SHELL` in an otherwise clean environment to reach the
@@ -68,16 +77,17 @@ State lives in `~/.local/state/zs-agent-business/openmausbot-pilot/` (data dir, 
 
 ## K1 outcome
 
-Receipt d fails the literal condition "no api.anthropic.com traffic": the claude CLI uses the subscription OAuth login
-and talks to api.anthropic.com directly (no API key). Per K1 a failed check closes the pilot and names the failure.
-`capture_pilot.py all` does this: it runs `pilot.py stop`, then reads back status, the tailnet route and the port, and
-writes `receipts/g-pilot-closed.txt`. To trial again, run `pilot.py apply` (the HG4 environment part passes; the traffic
-part needs a decision to route the child through `:11455`).
+Run `capture_pilot.py all` (2026-11-19 16:3x PST, route through `:11455`): a PASS, b FAIL, c FAIL, d PASS, e PASS. d now
+passes the literal "no api.anthropic.com traffic" condition. b and c fail because no tool call reaches the pilot's tools
+through the proxy (note 2), so no approval card exists to read on a phone or to Allow. Per K1 a failed check closes the
+pilot and names the failure: the run stops the pilot, reads back status, the tailnet route and the port, and writes
+`receipts/g-pilot-closed.txt`, which names b and c. To trial again with tools, the route must carry them (a tool bridge in
+the proxy); the direct route (unset the proxy route) would pass b and c and fail d.
 
-## Pending for a person (receipt b)
+## Pending for a person (receipt b, only on a route that carries tools)
 
-The approval card is proven over the private route with a paired test device (created, used, revoked). The
-physical phone is offline and pairing needs the person:
+The approval card was proven over the private route with a paired test device (created, used, revoked) on the direct
+route. The physical phone is offline and pairing needs the person:
 
 1. Join the phone to tailnet `tail908c18.ts.net`.
 2. Open `~/.local/state/zs-agent-business/openmausbot-pilot/phone-pairing.txt` (one-time code and QR, 24 h,

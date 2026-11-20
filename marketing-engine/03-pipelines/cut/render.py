@@ -15,6 +15,7 @@ import sys
 from pathlib import Path
 
 from _lib import atomic
+from _lib.hashing import sha256_file
 from _lib.paths import engine_root
 
 from . import common as cm
@@ -74,8 +75,8 @@ def assemble_audio(edl: dict, src: Path, dst: Path) -> Path:
 
 def loudnorm(src: Path, dst: Path, *, tp: float = LOUD_TP, i: float = LOUD_I) -> dict:
     """Two-pass linear loudnorm to `i` LUFS with a true-peak ceiling of `tp`. Returns the measurements."""
-    r = cm.sh(["ffmpeg", "-nostdin", "-hide_banner", "-i", str(src), "-af",
-               f"loudnorm=I={i}:TP={tp}:LRA=11:print_format=json", "-f", "null", "-"], timeout=600)
+    pass1 = f"loudnorm=I={i}:TP={tp}:LRA=11:print_format=json"
+    r = cm.sh(["ffmpeg", "-nostdin", "-hide_banner", "-i", str(src), "-af", pass1, "-f", "null", "-"], timeout=600)
     m = re.search(r"\{[^{}]*\"input_i\"[^{}]*\}", r.stderr or "", re.S)
     if not m:
         raise cm.CutError("loudnorm pass 1 gave no measurement")
@@ -84,7 +85,9 @@ def loudnorm(src: Path, dst: Path, *, tp: float = LOUD_TP, i: float = LOUD_I) ->
             f"measured_LRA={meas['input_lra']}:measured_thresh={meas['input_thresh']}:offset={meas['target_offset']}:"
             f"linear=true,aresample={cm.SR}")
     cm.ffmpeg(["-i", str(src), "-af", filt, "-ac", "1", "-c:a", "pcm_s16le", str(dst)], timeout=600)
-    return {"pass1": meas, "target_i": i, "target_tp": tp}
+    # pass 1 is what ffmpeg measured on the cut audio (input_i, input_tp, input_lra, input_thresh, target_offset); pass 2 is the filter
+    # string that was applied with those numbers. Both go to the pack (render.json) so a check can recompute them.
+    return {"pass1": meas, "pass1_filter": pass1, "pass2_filter": filt, "target_i": i, "target_tp": tp, "target_lra": 11.0}
 
 
 def measure_loudness(path: Path) -> dict:
@@ -103,22 +106,83 @@ def measure_loudness(path: Path) -> dict:
 
 
 # ---- HyperFrames project ---------------------------------------------------------------------
+# What the extra blocks say. The QC reads every pixel from y 850 down as caption (qc/checks.py, _pixels_by_zone), so a block
+# that draws below y 850 is measured as caption text. The timeline and checklist rows start at y 480 and 500 with 150 px
+# per row: two rows end at about y 800. The counter block (label at y 960, rule at y 1040) sits in the caption band, so the
+# daily plan does not mount it. The block stays in 06-templates/motion for other layouts.
+TIMELINE_STEPS = "Film|Cut"
+CHECKLIST_ITEMS = "Doctor|Secrets scan"     # two of the three commands in the terminal capture that exited 0
+
+
+def line_span(edl: dict, ln: str):
+    ws = [w for w in edl["words"] if w["line"] == ln]
+    return (ws[0]["s"], ws[-1]["e"]) if ws else None
+
+
 def make_plan(day: int, total: int, edl: dict, hook: str, question: str) -> dict:
+    """The blocks of one daily-v1 render. day-label, hook-title, word-caption and end-question run in every cut; the
+    timeline and checklist sit on the script lines they match (L3, L4 to L5), above y 850, and are left out when a
+    line is not in the cut."""
     import math
     dur = math.floor(edl["duration"] * 1000) / 1000
     from .edl import caption_cues
     cues = caption_cues(edl)
     last_cue = max(c["e"] for c in cues)
     l7_start = [w for w in edl["words"] if w["line"] == edl["words"][-1]["line"]][0]["s"]
+    q_start = round(max(3.0, l7_start - 0.1), 3)
     blocks = [
         {"block": "day-label", "start": 0, "dur": dur},
         {"block": "hook-title", "start": 0, "dur": 2.6},
         {"block": "word-caption", "start": 0, "dur": math.floor(min(dur, last_cue + 0.25) * 1000) / 1000},
-        {"block": "end-question", "start": round(max(3.0, l7_start - 0.1), 3),
-         "dur": math.floor((dur - max(3.0, l7_start - 0.1)) * 1000) / 1000, "vars": {"question": question}},
     ]
+
+    def slot(ln, hold, floor_s=2.0, end_cap=None):
+        sp = line_span(edl, ln)
+        if sp is None:
+            return None
+        st = max(2.7, round(sp[0], 3))                      # never under the hook title
+        en = min(sp[1] + hold, (end_cap if end_cap is not None else q_start - 0.1))
+        d = math.floor((en - st) * 1000) / 1000
+        return (st, d) if d >= floor_s else None
+
+    t = slot("L3", 0.3)
+    if t:
+        blocks.append({"block": "timeline", "start": t[0], "dur": t[1], "vars": {"title": "Our daily loop", "steps": TIMELINE_STEPS}})
+    t4, t5 = line_span(edl, "L4"), line_span(edl, "L5")
+    if t4 and t5:
+        st = round(t4[0], 3)
+        d = math.floor((min(t5[1] + 0.3, q_start - 0.1) - st) * 1000) / 1000
+        if d >= 2.0:
+            blocks.append({"block": "checklist-reveal", "start": st, "dur": d, "vars": {"title": "Checks we ran", "items": CHECKLIST_ITEMS}})
+    blocks.append({"block": "end-question", "start": q_start, "dur": math.floor((dur - q_start) * 1000) / 1000, "vars": {"question": question}})
     return {"template": "daily-v1", "day": day, "total": total, "duration": dur, "hook": hook, "captions": cues,
             "blocks": blocks}
+
+
+def block_record(plan: dict, project: Path) -> dict:
+    """What the render mounted: per block, its template, the composition file as built (sha256 of the bytes HyperFrames read)
+    and its time range in seconds and frames. Written from the built project, not from the plan."""
+    root = engine_root()
+    seen: dict[str, int] = {}
+    out = []
+    for i, s in enumerate(plan["blocks"]):
+        name = s["block"]
+        k = seen.get(name, 0)
+        seen[name] = k + 1
+        inst = name if k == 0 else f"{name}-{k}"
+        comp = project / "compositions" / f"{inst}.html"
+        tpl = root / "06-templates" / "motion" / name / "block.html"
+        if not comp.is_file():
+            raise cm.CutError(f"block {inst} was not written into the project")
+        e = {"block": name, "instance": inst, "composition": f"compositions/{inst}.html", "composition_sha256": sha256_file(comp),
+             "template": f"06-templates/motion/{name}/block.html", "template_sha256": sha256_file(tpl),
+             "start_s": s["start"], "end_s": round(s["start"] + s["dur"], 3), "dur_s": s["dur"],
+             "start_frame": int(round(s["start"] * cm.FPS)), "end_frame": int(round((s["start"] + s["dur"]) * cm.FPS))}
+        if s.get("vars"):
+            e["vars"] = s["vars"]
+        out.append(e)
+    return {"schema": "blocks-v1", "template": plan["template"], "duration": plan["duration"], "fps": cm.FPS,
+            "blocks": out, "distinct_blocks": sorted({e["block"] for e in out})}
 
 
 def build_project(plan: dict, footage: Path, workdir: Path) -> Path:
@@ -280,6 +344,7 @@ def render_final(edl: dict, plan: dict, src_video: Path, src_audio: Path, workdi
     for attempt in range(3):
         norm, ln = make_audio_tp(edl, src_audio, workdir, tp)
         project = build_project(plan, clip, workdir)
+        blocks = block_record(plan, project)
         rendered = hf_render(project, stage / "render.partial.mp4")
         staged = mux(rendered, norm, stage / "final.partial.mp4")
         m = measure_loudness(staged)
@@ -291,7 +356,7 @@ def render_final(edl: dict, plan: dict, src_video: Path, src_audio: Path, workdi
         break
     atomic.publish(staged, final, decode=decode_ok)
     shutil.rmtree(stage, ignore_errors=True)
-    return {"loudnorm": ln, "loudness": m, "target_tp": tp}
+    return {"loudnorm": ln, "loudness": m, "target_tp": tp, "blocks": blocks}
 
 
 def make_audio_tp(edl, src_audio, workdir, tp):

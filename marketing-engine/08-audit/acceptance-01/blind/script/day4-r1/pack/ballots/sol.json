@@ -1,0 +1,222 @@
+{
+  "family": "openai",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "No studio, just three builders.",
+          "note": "Immediately identifies the people and filming setup, but leaves a stranger unclear about what they are building."
+        },
+        "pacing_structure": {
+          "at": "0:06-0:10 hold on the laptop showing the script and calendar outline, the plan to film when we meet.",
+          "note": "The turn is the shared planning agreement. Its 15 spoken words get four seconds, followed by a seven-word question in two seconds, making the finish rushed."
+        },
+        "phone_readability": {
+          "at": "We agreed to build the scripts and the calendar together, and film when we meet.",
+          "note": "Plain, speakable language, though this sentence carries substantially more information than the preceding short lines."
+        },
+        "truthful_proof": {
+          "at": "We agreed to build the scripts and the calendar together, and film when we meet.",
+          "note": "Reports a specific agreement and names artifacts the shot plan would show. The linked decision record is not reproduced."
+        },
+        "visual_continuity": {
+          "at": "Nobody directs.\nWe joked Alex would.",
+          "note": "The joke follows directly from the missing director, and the shared planning explains how the team will proceed."
+        },
+        "voice": {
+          "at": "We joked Alex would.",
+          "note": "The dry aside supplies a particular team moment; the surrounding narration is more procedural."
+        }
+      },
+      "last_third": "The final desk hold carries a relevant question about filming without a director, though 'hold up' leaves the standard of success vague.",
+      "last_third_at": "Held shot of the desk for the ending question, 2 to 3 seconds.",
+      "saw": "The item contains a short script about three builders, an Alex directing joke, a shared filming plan, timed desk shots and an ending question.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "You don't need a film crew to show your work.",
+          "note": "A stock advice hook that identifies neither the speaker nor today's event."
+        },
+        "pacing_structure": {
+          "at": "Some of it went well, and some of it didn't.",
+          "note": "The apparent turn withholds what happened. The script substantially exceeds 12 seconds, supplies no shot plan and ends with a broad preference question."
+        },
+        "phone_readability": {
+          "at": "There's no director here. No fancy lighting. No script writer.",
+          "note": "Short, familiar phrases are easy to follow aloud; the repeated fragments make the delivery slightly list-like."
+        },
+        "truthful_proof": {
+          "at": "Today we worked on our product, the same way we did yesterday.",
+          "note": "Names no product, task, artifact or result that supports the account of today's work."
+        },
+        "visual_continuity": {
+          "at": "It's just us, a laptop, and a phone.",
+          "note": "Maintains the informal-filming thread, but repeats the opening setup without adding necessary information."
+        },
+        "voice": {
+          "at": "We're not going to dress it up. We'll just show it as it is.",
+          "note": "Interchangeable authenticity language supplies no distinctive observation from this speaker."
+        }
+      },
+      "last_third": "The closing asks viewers to choose between real work and polish after supplying no concrete example of the work.",
+      "last_third_at": "Does it help to see the real work, or would you rather see something more polished?",
+      "saw": "The item introduces a daily company-building series, describes an informal filming setup and unspecified product work, and asks whether viewers prefer polish.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Stop scrolling, because this might change how you build.",
+          "note": "Explicit stock interruption hook with an unsupported promise; a stranger still cannot identify the speaker or event."
+        },
+        "pacing_structure": {
+          "at": "What is one small thing you could share today?",
+          "note": "The actual scene arrives late, with no demonstrated outcome before the advice-based question. The script exceeds 12 seconds and has no shot plan."
+        },
+        "phone_readability": {
+          "at": "There is no director here and no fancy setup.",
+          "note": "Simple words and a short sentence work by ear, although the surrounding repeated advice creates a monotonous cadence."
+        },
+        "truthful_proof": {
+          "at": "Success takes consistency.",
+          "note": "Offers a broad success claim without an example or result from the team's work."
+        },
+        "visual_continuity": {
+          "at": "This is day four of our daily series.",
+          "note": "The actual series appears abruptly after several removable motivational statements."
+        },
+        "voice": {
+          "at": "Just start, keep going, and trust the process.",
+          "note": "Stock motivational phrasing offers no recognisable personal perspective."
+        }
+      },
+      "last_third": "The ending turns the filming setup into general encouragement and asks an answerable question, but never adds a specific event from today.",
+      "last_third_at": "What is one small thing you could share today?",
+      "saw": "The item delivers motivational advice before mentioning Day Four and builders at a computer, then asks what the viewer could share.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hey everyone, welcome back to Day 4 of our build in public series.",
+          "note": "Throat-clearing assumes an existing audience and delays the event a stranger needs."
+        },
+        "pacing_structure": {
+          "at": "If you like what you see, follow along for more.",
+          "note": "There is no meaningful turn, and thanks, a follow request and a question compete as endings. It exceeds 12 seconds and lacks a shot plan."
+        },
+        "phone_readability": {
+          "at": "Today there was no director and no glam, just builders at a computer sharing the work.",
+          "note": "The scene is easy to understand aloud; the later values list makes the delivery more formal."
+        },
+        "truthful_proof": {
+          "at": "It keeps us honest. It keeps us focused. It keeps us moving forward.",
+          "note": "Claims three benefits without showing any instance of honesty, focus or progress."
+        },
+        "visual_continuity": {
+          "at": "Every day, we are committed to building with transparency, quality and care.",
+          "note": "The concrete computer scene gives way to benefits, then values and gratitude; these statements add no necessary event detail."
+        },
+        "voice": {
+          "at": "Thank you for being part of the journey as we continue to grow together.",
+          "note": "The corporate closing and preceding benefit list trigger the voice cap; no personal detail distinguishes the speaker."
+        }
+      },
+      "last_third": "The closing fades into gratitude and a follow request before adding a general question about future content.",
+      "last_third_at": "What would you like to see us share next?",
+      "saw": "The item welcomes returning viewers, describes builders at a computer, lists benefits and company values, and closes with thanks, a follow request and a question.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "This is the most game-changing thing we have ever built.",
+          "note": "A stock superlative hook leaves both the speaker and the thing being built unidentified."
+        },
+        "pacing_structure": {
+          "at": "Stick around, because this is only the beginning.",
+          "note": "Repeated escalation replaces a setup, turn and payoff. The closing postpones substance, and the script exceeds 12 seconds without a shot plan."
+        },
+        "phone_readability": {
+          "at": "Teams everywhere already trust it, and once you see where it goes, you will never work the same way again.",
+          "note": "The long sentence stacks an adoption claim and a future promise, making it harder to absorb in one breath."
+        },
+        "truthful_proof": {
+          "at": "Honestly, this is the best solution on the market, and nothing else even comes close.",
+          "note": "Claims market superiority without naming the solution, competitors, measurements or evidence."
+        },
+        "visual_continuity": {
+          "at": "Today we shipped another huge piece of it, and it is incredible.",
+          "note": "A possible event finally appears, but remains unnamed and adds another interchangeable claim instead of developing the computer scene."
+        },
+        "voice": {
+          "at": "We are moving faster than anyone, and every single day it gets better.",
+          "note": "Unsupported promotional language supplies no individual observation or recognisable maker's voice."
+        }
+      },
+      "last_third": "The ending calls an unnamed shipment incredible, asks viewers to stay and then requests build ideas without explaining the product.",
+      "last_third_at": "So tell me: what should we build next?",
+      "saw": "The item makes repeated superiority and adoption claims about an unnamed product, mentions an unspecified shipment and asks what to build next.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    }
+  },
+  "judge": "sol",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 127.348
+  },
+  "modality": "text",
+  "model": "gpt-6.1-sol",
+  "pack_id": "run-script-27819131",
+  "pack_sha256": "a139b9923b8ad3b72a5de58add641f63bcfcbdb9a917f64b0584d5898147e990",
+  "ranking": [
+    "A",
+    "B",
+    "D",
+    "C",
+    "E"
+  ],
+  "run_id": "judge-20261120T032755Z-08d281"
+}

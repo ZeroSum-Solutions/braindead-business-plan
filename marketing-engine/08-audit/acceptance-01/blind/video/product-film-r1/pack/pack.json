@@ -1,0 +1,43 @@
+{
+  "brief_sha256": "660455f49be13fbf8e806b8be9db7a5a875166c1519106bea2cf6c3a9805ff9b",
+  "created_at": "2026-11-20T03:36:48.136Z",
+  "example_id": "product-film",
+  "expected_judges": [
+    {
+      "family": "google",
+      "judge": "carbon"
+    },
+    {
+      "family": "xai",
+      "judge": "grok"
+    },
+    {
+      "family": "anthropic",
+      "judge": "opus"
+    },
+    {
+      "family": "openai",
+      "judge": "sol"
+    }
+  ],
+  "item_count": 5,
+  "judge_pack_sha256": {
+    "carbon": "a2da3096a785d0736b1c14ae671c095e3edaf07ae2008554c1648f838b5b226b",
+    "grok": "5f802a3230162785307e2efc0ecd498891d34f35f8addf9f8b182ec3c553f780",
+    "opus": "9961654137aa83065e7e2c08b19a3dd5e8c459630613d7fe4618b20f55301b7a",
+    "sol": "ab25a07a7b8067a19e4040b85a3081dda453b5c1ec11c43d64a947c24b3f6ff3"
+  },
+  "key_commitment": "10371c59d36607d4d12366f1b458b721b44eb179de8726c0ae97d88e7b856713",
+  "kind": "run",
+  "lint": {
+    "findings": 0,
+    "ok": true,
+    "terms_checked": 52
+  },
+  "modality": "frames",
+  "pack_id": "run-video-435d0d20",
+  "redactions": 0,
+  "revision": 1,
+  "subject_id": "product-film-r1",
+  "type": "video"
+}

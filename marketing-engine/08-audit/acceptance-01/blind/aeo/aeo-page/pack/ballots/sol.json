@@ -1,0 +1,222 @@
+{
+  "family": "openai",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": 1,
+          "note": "The question heading is immediately answered by “A freelance consultant or small agency that works inside your existing tools can do it.” It identifies a provider type, but no actual company."
+        },
+        "pacing_structure": {
+          "at": "5. **Connect and test.** We make a test booking and check that the record appears and the calendar updates.",
+          "note": "The concrete acceptance check adds the most value. There is little padding, although repeated assurances about keeping existing tools could be tightened."
+        },
+        "phone_readability": {
+          "at": "4. **Build the booking page.** We set your available hours, call length and the questions a client answers when booking.",
+          "note": "Bold step labels and short explanations scan well. The cost paragraph could be split once."
+        },
+        "truthful_proof": {
+          "at": "You keep ownership of the accounts, and you can edit everything yourself afterwards.",
+          "note": "This categorical promise has no supporting example or terms. Definitions and a test procedure add substance, but no source or completed work establishes the promised capabilities."
+        },
+        "visual_continuity": {
+          "at": "## What does it cost in time and money?",
+          "note": "Costs follow the build steps, then suitability closes the page. Each heading has a relevant answer; the provider's identity remains unresolved."
+        },
+        "voice": {
+          "at": "Ask for the price and the hours in writing before work starts.",
+          "note": "This is useful, plain advice. The unexplained switch from describing consultants to speaking as “we” makes the editorial identity feel unfinished."
+        }
+      },
+      "last_third": "The ending completes the explanation with specific exclusions and a contingency for tools that cannot support bookings.",
+      "last_third_at": "It does not suit studios that need a custom-built system, or large teams with several sales staff and complex reporting.",
+      "saw": "The item contains a direct provider-type answer, definitions, six setup steps, cost caveats and suitability limits.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": 1,
+          "note": "The question heading receives the immediate answer “A specialist who works inside your existing tools can set up both.” The specialist remains unnamed."
+        },
+        "pacing_structure": {
+          "at": "We are committed to delivering solutions tailored to your needs. Contact us today to discuss your studio.",
+          "note": "The written-quote and plan-upgrade information adds practical value. This closing sentence adds no information and weakens an otherwise efficient progression."
+        },
+        "phone_readability": {
+          "at": "Setup includes contact fields, pipeline stages, a booking page linked to your calendar, and a confirmation message.",
+          "note": "This compact scope sentence and the numbered steps scan well. The preceding benefits list adds a second, less useful way of describing the scope."
+        },
+        "truthful_proof": {
+          "at": "You do not need to switch platforms or learn new software.",
+          "note": "This unconditional assurance has no tool-specific evidence or completed example. The later feature restrictions help, but do not substantiate the opening promise."
+        },
+        "visual_continuity": {
+          "at": "### What does it cost, and who is it for?",
+          "note": "The page moves coherently from scope to steps to costs and fit. Combining the final two topics slightly reduces their visibility."
+        },
+        "voice": {
+          "at": "We are committed to delivering solutions tailored to your needs.",
+          "note": "This interchangeable agency language, alongside “Streamlined” and “Simplified,” makes the voice feel templated despite the concrete setup details."
+        }
+      },
+      "last_third": "The final section provides useful cost and fit limits, then trails into a generic sales invitation.",
+      "last_third_at": "Contact us today to discuss your studio.",
+      "saw": "The item presents an unnamed specialist's service, a benefits list, six steps, combined cost and suitability information, and a contact pitch.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 4,
+        "voice": 2
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": 1,
+          "note": "The heading asks the required question, but “Ever wondered how some studios keep clients organised while you chase emails?” precedes the answer. That preamble triggers the cap."
+        },
+        "pacing_structure": {
+          "at": "Before you hire anyone, ask to see an earlier setup they built and what the client does with it today.",
+          "note": "This gives the reader a concrete next action and adds the most value at the close. Apart from the opening teaser, the page contains little padding."
+        },
+        "phone_readability": {
+          "at": "3. Connect the enquiry form to your contact list.",
+          "note": "Short numbered instructions make the process easy to scan. The final suitability paragraph could be split between suitable and unsuitable owners."
+        },
+        "truthful_proof": {
+          "at": "Most of the effort goes into the second one, because the setup can only track what you decide is worth tracking.",
+          "note": "The reasoning is understandable, but the comparative effort claim has no supporting project evidence. No named implementation or source verifies the described connections."
+        },
+        "visual_continuity": {
+          "at": "### How does it work, step by step?",
+          "note": "The steps follow the explanation of records and booking, then lead naturally into cost and suitability. The combined final heading is slightly broad."
+        },
+        "voice": {
+          "at": "A good provider also writes down what they built, so you or someone else can change it later.",
+          "note": "This explains a practical standard and its purpose in plain language. The teasing opener and unnamed provider keep the voice from feeling fully authoritative."
+        }
+      },
+      "last_third": "The ending finishes with realistic owner responsibilities, explicit exclusions and a useful evidence request rather than a sales pitch.",
+      "last_third_at": "Before you hire anyone, ask to see an earlier setup they built and what the client does with it today.",
+      "saw": "The item gives general hiring guidance, describes connected records and booking, lists six steps, and closes with costs, exclusions and a request for previous work.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": 1,
+          "note": "The question heading receives an immediate “We can.” The team is unidentified, and the opening quickly buries the useful answer beneath promotional claims."
+        },
+        "pacing_structure": {
+          "at": "Nothing gets lost, nothing gets forgotten, and your clients feel the difference from their very first click.",
+          "note": "The process bullets provide limited useful movement. Repeated promises about perfection, speed and transformation dominate the page without answering cost or fit."
+        },
+        "phone_readability": {
+          "at": "The process is simple:",
+          "note": "Four short bullets are easy to scan, but the later cost and suitability sections each become an uninterrupted promotional paragraph."
+        },
+        "truthful_proof": {
+          "at": "it is the best solution on the market",
+          "note": "This unsupported superlative triggers the cap. Claims that nothing gets lost and every hour pays back many times over make the page actively misleading."
+        },
+        "visual_continuity": {
+          "at": "### What does it cost in time and money?",
+          "note": "The heading promises cost information, but its section supplies only claims about tiny commitments and enormous returns. The suitability section likewise supplies no exclusions."
+        },
+        "voice": {
+          "at": "Our team has mastered this work, and the results speak for themselves.",
+          "note": "The sentence asserts authority while showing no results. Stock phrases such as “fits your studio like a glove” reinforce the promotional voice."
+        }
+      },
+      "last_third": "The ending becomes an escalating sales pitch, promises universal suitability and never explains who should avoid the service.",
+      "last_third_at": "Our approach is trusted across the creative world, and it is hard to imagine a studio that would not love it.",
+      "saw": "The item offers an unnamed team's CRM and booking service through broad performance promises, four process bullets and promotional cost and suitability sections.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 1,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "<h1>Setting up a CRM and booking page inside the tools you already use</h1>",
+          "note": "The first heading is a statement, followed by a date before the question appears. Its eventual answer starts with a broader workflow service rather than directly saying the company sets up both."
+        },
+        "pacing_structure": {
+          "at": "Its list of who it works with names jewelers, ceramics and craft studios, gyms and fitness studios and small agencies.",
+          "note": "This audience inventory pads an answer aimed at design studios. The enquiry-to-record mechanism adds value, but repeated software assurances displace a complete build sequence, owner effort and exclusions."
+        },
+        "phone_readability": {
+          "at": "h1{font-size:clamp(1.7rem,4.6vw,2.4rem);line-height:1.15;margin:1.6rem 0 .6rem;letter-spacing:-.01em}",
+          "note": "The supplied styles scale the heading, constrain the reading width and provide side padding. Short body paragraphs support scanning, though the final answer combines several distinct commitments."
+        },
+        "truthful_proof": {
+          "at": "Facts on this page are quoted from the studio's own public pages; the evidence file lists each source.",
+          "note": "The supplied page provides no source links or accessible evidence file. Its specific five-hour check, four-week aim and service claims therefore remain unsubstantiated here; structured data is not independent proof."
+        },
+        "visual_continuity": {
+          "at": "Do I have to change my software?",
+          "note": "This section adds access conditions, but repeats the existing-software assurance already given above. The sequence never supplies a clear suitability section."
+        },
+        "voice": {
+          "at": "Zero Sum says there is no new system for your team to learn first.",
+          "note": "The third-person reporting sounds like a summary of another page. Phrases about what “its page” and “its list” contain weaken the authority of an otherwise named provider."
+        }
+      },
+      "last_third": "The final section ends with concrete checking and approval responsibilities rather than a generic pitch, but leaves the paid check's price and unsuitable clients unexplained.",
+      "last_third_at": "AI agents do parts of the build; Devin checks the result before you see it, and you approve what ships.",
+      "saw": "The item contains a complete HTML page with metadata, structured data, responsive styles and four visible question sections about a named company's service.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    }
+  },
+  "judge": "sol",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 116.873
+  },
+  "modality": "text",
+  "model": "gpt-6.1-sol",
+  "pack_id": "run-aeo-4fb96eca",
+  "pack_sha256": "ed864da7eb96783a65abadff034fafb4555fe2d9065f19adac41037862146733",
+  "ranking": [
+    "A",
+    "C",
+    "B",
+    "E",
+    "D"
+  ],
+  "run_id": "judge-20261120T012431Z-f69a63"
+}

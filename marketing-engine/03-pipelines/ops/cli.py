@@ -147,6 +147,18 @@ def _alert_test(a) -> int:
     return 0 if res.get("sent") else 1
 
 
+def _readback_cmd(a) -> int:
+    from ops import slack_read
+    res = slack_read.readback(_root() / "data" / "runs.jsonl")
+    if a.json:
+        _out(res)
+    else:
+        print(f"{res['matched']} of {res['receipts']} sent alert receipts found in Slack #{res['channel']} with the same text")
+        for p in res["problems"]:
+            print("  problem:", p)
+    return 0 if res["verified"] else 1
+
+
 def register(parser) -> None:
     sub = parser.add_subparsers(dest="ops_cmd", metavar="<ops command>")
 
@@ -189,6 +201,10 @@ def register(parser) -> None:
     jobs_arg(p)
     p.add_argument("--json", action="store_true")
     p.set_defaults(func=_status_cmd)
+
+    p = sub.add_parser("readback", help="read every sent alert receipt back from #agent-alerts (Slack history, read only); exit 1 unless all match")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(func=_readback_cmd)
 
     p = sub.add_parser("alert-test", help="post one [drill] line to #agent-alerts")
     p.set_defaults(func=_alert_test)

@@ -1,8 +1,8 @@
 {
   "ai_generated": true,
   "approval_ref": null,
-  "content_digest": "fde3b48a4f0732b7df8abbf7986cd4025fcb6e37075e3ab7c304d45768b80c87",
-  "created_at": "2026-11-19T16:55:50Z",
+  "content_digest": "9456f23f5c13e900784306536e710173b1ea1f16827568e36b6e4f589e8a45dc",
+  "created_at": "2026-11-19T22:53:11Z",
   "footage": {
     "kind": "internal_rehearsal",
     "note": "hook is broll-01; all product screens are recreations of screen captures"
@@ -72,58 +72,58 @@
   ],
   "outputs": [
     {
-      "bytes": 73361422,
+      "bytes": 73389079,
       "path": "film-16x9.mp4",
       "role": "film-16x9",
-      "sha256": "62df367a85245dff0160fba10a6feeb09468aa38ea7f866caab840135d55143d"
+      "sha256": "b37833c7ee2748dd4914cf13fecd9afc7bcf5bf5653d506f95bdf8f7a08c36cc"
     },
     {
-      "bytes": 793487,
+      "bytes": 793317,
       "path": "proxy-16x9.mp4",
       "role": "proxy-16x9",
-      "sha256": "fe2000eedb4672561094fc674191b356983d63db73546973b32c514cdf9cd83f"
+      "sha256": "44c131247b1d3edad7a15b03eb2d9a7da94c3b7f42a27e8933cc3da7b2b38a68"
     },
     {
-      "bytes": 27805272,
+      "bytes": 27802131,
       "path": "film-1x1.mp4",
       "role": "film-1x1",
-      "sha256": "5dba421f0d5d9889df6bd8f9ddc7b1872e25fd741e27db55abf0ded6cfc412bf"
+      "sha256": "4c80463d2ba590fb41589d3d176df6af83c05f4ac384c4fcf27c87833b1e528b"
     },
     {
-      "bytes": 395287,
+      "bytes": 396664,
       "path": "proxy-1x1.mp4",
       "role": "proxy-1x1",
-      "sha256": "025e8244da596f47ddff5dfd65bce4ae3622e1ca0dfc4a770a1b7d1c5c70a3b4"
+      "sha256": "a2367e3243b95ad5b0e9f15e75346276aa8430936f43255d7cbf0bdcabd4f96a"
     },
     {
-      "bytes": 27944917,
+      "bytes": 27932344,
       "path": "vertical-9x16.mp4",
       "role": "film-9x16",
-      "sha256": "5cb4f078a5b766f795237f3ebdb4a04b89f182cbfa55de2ac97134b883fae2bf"
+      "sha256": "79e0bfab71fcef212b1d6d0aa9b4ff96b0bf48eb91abd1dcb73ded4157acf035"
     },
     {
-      "bytes": 405863,
+      "bytes": 408078,
       "path": "proxy-9x16.mp4",
       "role": "proxy-9x16",
-      "sha256": "5b30b418557a2b6385b0f1e897c37ad3c26c10cf81380ff3101a37a02ffc1a7b"
+      "sha256": "27c481134840595b2cde6d781789ea326d5ec43ebde6d360ec333e5e862a31ab"
     },
     {
-      "bytes": 15873,
+      "bytes": 15893,
       "path": "scenes.json",
       "role": "support",
-      "sha256": "1353eddedec48cf919820e2892717dc8a27feb87e421ffbf7720e9a2a526368b"
+      "sha256": "79b65c401cd324c318fadb30c1908b3febfbf92fe574a3b297182fb6273a0f7a"
     },
     {
-      "bytes": 7615,
+      "bytes": 7834,
       "path": "fidelity.md",
       "role": "support",
-      "sha256": "e32bf61cd987223996057eb7d9b4f41614d0132c6d478b6b04d75c4e9a1ba745"
+      "sha256": "500507cc489d2d637c5cfbb4b8e611ddeac07b449f3d82b886633d9373128477"
     },
     {
-      "bytes": 7167,
+      "bytes": 7359,
       "path": "claims.md",
       "role": "support",
-      "sha256": "b35f86b4993cf98fd29b440c8d7b0ea8e86513b65433c6311495a2b41e5d9bfc"
+      "sha256": "e9f9a246d99b5017ce59c401809040d09073751adb5c60f43aa59ba3bfca41c1"
     },
     {
       "bytes": 1331,
@@ -141,13 +141,13 @@
       "bytes": 5150,
       "path": "identity.json",
       "role": "support",
-      "sha256": "9d0bcbe1ca25a412d202249407a30438f91d8e57021fadf16ac307675e4f25d9"
+      "sha256": "8daa26e1e325bcb0efbe24e7b2de944babd2e78e369545aa98d3e03e8406f8ce"
     },
     {
       "bytes": 1162,
       "path": "diff.md",
       "role": "support",
-      "sha256": "849c2ecff54fe3603a52a369c393482d7244c1b24ecf3b14d5eda3e3b46473be"
+      "sha256": "0b8953133eb1c8a074baa3159f75dc627e7a965c19c07a6af7b2decd98b3cee0"
     },
     {
       "bytes": 666,
@@ -184,7 +184,7 @@
     "scope": "Internal acceptance example. A person approves claims.md and the film before any public post (BRIEF rule 6). Not for posting.",
     "source": "Own layout built from screen captures of the pilot build (invented business), one generated b-roll clip, and an original synthesised music bed"
   },
-  "run_id": "product-20261119T165550Z-1ff829",
+  "run_id": "product-20261119T225311Z-1bd7b3",
   "schema_version": 1,
   "tools": {
     "capture": "agent-browser + hyperframes capture",

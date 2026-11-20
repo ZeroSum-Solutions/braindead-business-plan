@@ -155,7 +155,15 @@ def _evidence_files(root: Path) -> list[Path]:
     return out
 
 
-def evidence_digest(root: Path) -> str:
+RUNLOG = "data/runs.jsonl"
+
+
+def runs_line_count(root: Path) -> int:
+    q = Path(root) / RUNLOG
+    return len(q.read_bytes().splitlines()) if q.is_file() else 0
+
+
+def evidence_digest(root: Path, runs_lines: int | None = None) -> str:
     """SHA-256 over all the evidence Astra is pointed at besides O and the rubric: every file under EVIDENCE_TREES (path and
     bytes, minus the defined generated outputs) and the signed `recorded` rows of decisions.jsonl (the outstanding rows are
     rewritten on every run). An absent tree is hashed as absent, so a tree that appears later changes the digest."""
@@ -165,7 +173,19 @@ def evidence_digest(root: Path) -> str:
     for tree in EVIDENCE_TREES:
         h.update(b"tree:" + tree.encode() + (b":1\n" if (root / tree).is_dir() else b":0\n"))
     for q in _evidence_files(root):
+        if q.relative_to(root).as_posix() == RUNLOG:
+            continue                       # an append-only log that scheduled jobs extend; bound below by its first N lines
         h.update(q.relative_to(root).as_posix().encode() + b"\0" + sha256_file(q).encode() + b"\n")
+    # data/runs.jsonl is append-only and the scheduled jobs (ops inbox, every 30 minutes) add lines while Astra reads. The digest binds
+    # its first N lines (N = the count at launch, kept in the receipts and the scorecard): a later run may add lines, but an edited,
+    # removed or reordered line, or a log shorter than N, changes the digest.
+    rp = root / RUNLOG
+    lines = rp.read_bytes().splitlines(keepends=True) if rp.is_file() else []
+    n = len(lines) if runs_lines is None else int(runs_lines)
+    if n > len(lines):
+        h.update(b"runs:short\n")
+    else:
+        h.update(f"runs:{n}:".encode() + hashlib.sha256(b"".join(lines[:n])).hexdigest().encode() + b"\n")
     dp = root / DECISIONS
     if dp.is_file():
         for ln in dp.read_text(encoding="utf-8", errors="replace").splitlines():
@@ -273,7 +293,9 @@ def run(root: Path, *, parallel: int = 4, only: list[str] | None = None, say: Ca
     gone = runner.clear_outputs(root)
     say(f"cleared {len(gone)} verifier outputs so Astra cannot read them")
     digest = idx.digest_of_outputs(root)
-    launch = {"o_digest": digest, "rubric_sha256": sha256_file(root / "01-plan" / "RUBRIC.md"), "evidence_digest": evidence_digest(root)}
+    n_runs = runs_line_count(root)
+    launch = {"o_digest": digest, "rubric_sha256": sha256_file(root / "01-plan" / "RUBRIC.md"), "runs_lines": n_runs,
+              "evidence_digest": evidence_digest(root, n_runs)}
     names = [n for n in SECTIONS if not only or n in only]
     running: dict[str, subprocess.Popen] = {}
     queue = list(names)
@@ -306,7 +328,12 @@ def assemble(root: Path, rows: list[vrubric.Row], digest: str, exits: dict[str, 
     tx: dict[str, dict] = {}
     problems: list[str] = []
     rubric_sha = sha256_file(root / "01-plan" / "RUBRIC.md")
-    ev_digest = evidence_digest(root)
+    launched = {_read_receipt(root, n).get("runs_lines") for n in SECTIONS}
+    if len(launched) > 1:
+        problems.append(f"the sections were launched on different run logs (lines {sorted(str(x) for x in launched)})")
+    n_runs = next(iter(launched)) if len(launched) == 1 else None
+    n_runs = n_runs if isinstance(n_runs, int) and not isinstance(n_runs, bool) else None
+    ev_digest = evidence_digest(root, n_runs)
     for name, ids in SECTIONS.items():
         p = root / TRANSCRIPTS / f"{name}.md"
         if not p.is_file():
@@ -350,7 +377,7 @@ def assemble(root: Path, rows: list[vrubric.Row], digest: str, exits: dict[str, 
         lines.append(f"| {r.id} | {r.weight or 'gate'} | {g['status']} ({pts}) | {_cell(g['reason'])} | "
                      f"{', '.join('`' + _cell(e) + '`' for e in g['evidence'][:4])} |")
     data = {"schema": "astra-v1", "model": MODEL, "made_at": utc(), "o_digest": digest,
-            "rubric_sha256": rubric_sha, "evidence_digest": ev_digest, "rows": got, "transcripts": tx, "missing": missing,
+            "rubric_sha256": rubric_sha, "evidence_digest": ev_digest, "runs_lines": n_runs, "rows": got, "transcripts": tx, "missing": missing,
             "problems": problems, "earned_excluding_I4": earned}
     md = [f"# Astra scorecard", "",
           f"Model `{MODEL}`, read-only, xhigh effort, made {data['made_at']} UTC. Outputs digest `{digest}`. Rubric SHA-256 `{data['rubric_sha256'][:16]}`.", "",
@@ -382,7 +409,7 @@ def read(root: Path) -> dict | None:
     if data is None:
         return None
     problems = list(data.get("problems") or [])
-    if data.get("evidence_digest") != evidence_digest(root):
+    if data.get("evidence_digest") != evidence_digest(root, data.get("runs_lines")):
         problems.append("stale: the evidence (rehearsal data, blind panels, judge runs, gate tests, signed records) changed since the scorecard")
     rebuilt: dict[str, dict] = {}
     sink: list[str] = []

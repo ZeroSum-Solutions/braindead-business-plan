@@ -7,6 +7,13 @@ import sys
 
 from verify import checklib, daylib
 
+
+# QC tests this row needs by name; pytest_part requires each to have run and passed.
+QC_REQUIRED = ("test_clean_passes_everything", "test_each_doctored_property_fails_its_own_check", "test_empty_frame_fails_safe_zone",
+               "test_outside_band_fails_inside_passes", "test_font_check", "test_late_caption_shows_up",
+               "test_overlapping_chunks_fail", "test_begging_in_any_part_fails", "test_lost_negation_is_caught",
+               "test_a_forged_approval_row_with_no_audit_record_is_not_ticked")
+
 O = "07-outputs/acceptance-01"
 PRICE = re.compile(r"[$€£]\s?\d|\b\d[\d,.]*\s?(?:usd|dollars?|eur|gbp)\b|\b\d[\d,.]*\s?/\s?(?:mo|month|yr|year|seat|user)\b|\bper\s+(?:month|seat|user|year)\b", re.I)
 CANVAS = re.compile(r"\b(?:made|built|designed|created|exported|generated|rendered|drawn)\s+(?:in|with|by|using)\s+(?:the\s+|our\s+)?canvas\b", re.I)
@@ -150,5 +157,5 @@ def run(ctx):
         final = ctx.sha(daylib.rel(v, "final-9x16.mp4"))
         parts.append((f"{v} qc.json rules.name and rules.price both present and passing, and the qc.json describes the final bytes on disk",
                       len(es) == 2 and all(e.get("pass") for e in es) and bool(final) and qc.get("sha256") == final, f"qc sha matches final {bool(final) and qc.get('sha256') == final}"))
-    parts.append(checklib.pytest_part(ctx, "pytest 03-pipelines/qc/tests", "03-pipelines/qc/tests", min_tests=10))
+    parts.append(checklib.pytest_part(ctx, "pytest 03-pipelines/qc/tests", "03-pipelines/qc/tests", min_tests=10, require=QC_REQUIRED))
     return ctx.all_of(parts)

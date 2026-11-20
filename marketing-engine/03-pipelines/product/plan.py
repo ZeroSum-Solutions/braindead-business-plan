@@ -22,7 +22,7 @@ BROLL_REL = "assets/generated/broll-01/clip.mp4"
 
 FILM = [  # 16:9, 45-75 s
     dict(id="s01-hook", kind="hook", dur=5, kicker="Product film", headline="A customer asks. A person *decides.*",
-         support="A look at the owner dashboard we are piloting, drawn from the real build.", step="01 / 08", claims=["C01"]),
+         support="Drawn from real captures of the pilot build.", step="01 / 08", claims=["C01"]),
     dict(id="s02-inbox", kind="inbox", dur=8, kicker="The inbox", headline="Every request, *one place.*",
          support="Website requests and replies sit in one thread per customer.", step="02 / 08", capture="inbox-list", claims=["C02"]),
     dict(id="s03-thread", kind="thread", dur=9, kicker="The thread", headline="The request arrives *with its context.*",
@@ -33,20 +33,20 @@ FILM = [  # 16:9, 45-75 s
          support="One tap on Approve and queue, and the reply is queued.", step="05 / 08", capture="approved-queued", claims=["C05"], ring="accent-alt"),
     dict(id="s06-agents", kind="agents", dur=9, kicker="The helpers", headline="Helpers draft. *Owners approve.*",
          support="Nothing they write reaches a customer until an owner approves it.", step="06 / 08", capture="agents", claims=["C06"]),
-    dict(id="s07-phone", kind="phone", dur=8, kicker="On a phone", headline="The same inbox, *in a pocket.*",
+    dict(id="s07-phone", kind="phone", dur=8, kicker="On a phone", headline="The same inbox, *at phone width.*",
          support="The same threads on a phone-width screen.", step="07 / 08", capture="phone-inbox", claims=["C07"]),
     dict(id="s08-close", kind="close", dur=6, kicker="Pilot build", headline="A *simplified* recreation of the real build.",
          support="Invented business, real captures. The name and the price are not shown yet.", step="08 / 08", claims=["C08"]),
 ]
 CUT = [  # 9:16 and 1:1, 15-30 s
     dict(id="c01-hook", kind="hook", dur=4, kicker="Product film", headline="A customer asks. A person *decides.*",
-         support="Drawn from the real pilot build.", claims=["C01"]),
+         support="Drawn from real captures of the pilot build.", claims=["C01"]),
     dict(id="c02-draft", kind="draft", dur=6, kicker="The draft", headline="A reply is written, then it *waits.*",
          support="Saved as a draft first.", capture="draft-saved", claims=["C04"]),
     dict(id="c03-approve", kind="approve", dur=7, kicker="The approval", headline="Nothing sends until a *person says yes.*",
          support="Approve and queue, and it is queued.", capture="approved-queued", claims=["C05"], ring="accent-alt"),
     dict(id="c04-agents", kind="agents", dur=4, kicker="The helpers", headline="Helpers draft. *Owners approve.*",
-         support="Owners approve every reply.", capture="agents", claims=["C06"]),
+         support="Owners approve what the helpers write.", capture="agents", claims=["C06"]),
     dict(id="c05-close", kind="close", dur=4, kicker="Pilot build", headline="A *simplified* recreation.",
          support="Invented business. Name and price not shown yet.", claims=["C08"]),
 ]

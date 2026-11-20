@@ -1,6 +1,7 @@
 {
   "analyst": "analyst-v1.0.0",
   "calibration": {
+    "by_judge": {},
     "line": "not tuned: 0 of 30 needed posts have both a judge score and a lift (24 posts exist). No judge threshold or weight was changed.",
     "n_pairs": 0,
     "needed": 30,
@@ -47,6 +48,37 @@
       "status": "proposed"
     }
   ],
+  "cohort": {
+    "basis": "rehearsal replay set: every rehearsal post, replayed together (the synthetic posts all predate the review week)",
+    "n": 24,
+    "post_ids": [
+      "pst_5fc055635a98c09d86c6",
+      "pst_9ba083a7dc24d216ddd8",
+      "pst_a1b590b9892c9802a468",
+      "pst_8d4bd24ff84e88a934e4",
+      "pst_bf8fcdf1a60004e35fc4",
+      "pst_5ed38b3939611749d0a8",
+      "pst_cdb4dcabe934af69037c",
+      "pst_4e57ad512cb11c2184c1",
+      "pst_f426bbf96525520ccd66",
+      "pst_4f58a412c85b43bf127a",
+      "pst_4c3219e2022cf5faba8c",
+      "pst_8f5c8daa516e874a6589",
+      "pst_c073e10fd5d8c6b2d45b",
+      "pst_4bc96c056d904336a6aa",
+      "pst_23a3e32755021fd4678f",
+      "pst_3dcd2aa41fdbfe1fc2ad",
+      "pst_cdcf72ee99b59b611847",
+      "pst_73663a1c486d990b69ae",
+      "pst_cc0fa92da6e1f3d07f0c",
+      "pst_d2d7a19f440f7c14b4c9",
+      "pst_1540efe99f5508073e89",
+      "pst_9d4fe4fe4f4fb74841db",
+      "pst_66f2c447016fea2df44d",
+      "pst_313ac4fec2d1cc79dc4b"
+    ],
+    "since": null
+  },
   "contrasts": [
     {
       "field": "ending_type",
@@ -95,6 +127,7 @@
         "three_sec_hold": []
       },
       "class": "unavailable",
+      "in_cohort": true,
       "label": "instagram day 01",
       "lift": {
         "avg_watch_s": null,
@@ -137,6 +170,7 @@
         "three_sec_hold": []
       },
       "class": "unavailable",
+      "in_cohort": true,
       "label": "tiktok day 01",
       "lift": {
         "avg_watch_s": null,
@@ -179,6 +213,7 @@
         "three_sec_hold": []
       },
       "class": "unavailable",
+      "in_cohort": true,
       "label": "youtube day 01",
       "lift": {
         "avg_watch_s": null,
@@ -225,6 +260,7 @@
         ]
       },
       "class": "unavailable",
+      "in_cohort": true,
       "label": "instagram day 02",
       "lift": {
         "avg_watch_s": null,
@@ -269,6 +305,7 @@
         "three_sec_hold": []
       },
       "class": "unavailable",
+      "in_cohort": true,
       "label": "tiktok day 02",
       "lift": {
         "avg_watch_s": null,
@@ -313,6 +350,7 @@
         "three_sec_hold": []
       },
       "class": "unavailable",
+      "in_cohort": true,
       "label": "youtube day 02",
       "lift": {
         "avg_watch_s": null,
@@ -361,6 +399,7 @@
         ]
       },
       "class": "unavailable",
+      "in_cohort": true,
       "label": "instagram day 03",
       "lift": {
         "avg_watch_s": null,
@@ -406,6 +445,7 @@
         "three_sec_hold": []
       },
       "class": "unavailable",
+      "in_cohort": true,
       "label": "tiktok day 03",
       "lift": {
         "avg_watch_s": null,
@@ -448,6 +488,7 @@
         "three_sec_hold": []
       },
       "class": "unavailable",
+      "in_cohort": true,
       "label": "instagram day 04",
       "lift": {
         "avg_watch_s": null,
@@ -489,6 +530,7 @@
         "three_sec_hold": []
       },
       "class": "unavailable",
+      "in_cohort": true,
       "label": "tiktok day 04",
       "lift": {
         "avg_watch_s": null,
@@ -538,6 +580,7 @@
         ]
       },
       "class": "winner",
+      "in_cohort": true,
       "label": "instagram day 05",
       "lift": {
         "avg_watch_s": 1.415980752184374,
@@ -581,6 +624,7 @@
         "three_sec_hold": []
       },
       "class": "none",
+      "in_cohort": true,
       "label": "tiktok day 05",
       "lift": {
         "avg_watch_s": 1.3648834019204388,
@@ -625,6 +669,7 @@
         "three_sec_hold": []
       },
       "class": "unavailable",
+      "in_cohort": true,
       "label": "youtube day 05",
       "lift": {
         "avg_watch_s": null,
@@ -677,6 +722,7 @@
         ]
       },
       "class": "winner",
+      "in_cohort": true,
       "label": "instagram day 06",
       "lift": {
         "avg_watch_s": 1.4062461424515493,
@@ -721,6 +767,7 @@
         "three_sec_hold": []
       },
       "class": "none",
+      "in_cohort": true,
       "label": "tiktok day 06",
       "lift": {
         "avg_watch_s": 1.435792349726776,
@@ -774,6 +821,7 @@
         ]
       },
       "class": "none",
+      "in_cohort": true,
       "label": "instagram day 07",
       "lift": {
         "avg_watch_s": 0.9195665261890428,
@@ -819,6 +867,7 @@
         "three_sec_hold": []
       },
       "class": "none",
+      "in_cohort": true,
       "label": "tiktok day 07",
       "lift": {
         "avg_watch_s": 0.9564625850340137,
@@ -860,6 +909,7 @@
         "three_sec_hold": []
       },
       "class": "unavailable",
+      "in_cohort": true,
       "label": "instagram day 08",
       "lift": {
         "avg_watch_s": null,
@@ -902,6 +952,7 @@
         "three_sec_hold": []
       },
       "class": "unavailable",
+      "in_cohort": true,
       "label": "tiktok day 08",
       "lift": {
         "avg_watch_s": null,
@@ -958,6 +1009,7 @@
         ]
       },
       "class": "loser",
+      "in_cohort": true,
       "label": "instagram day 09",
       "lift": {
         "avg_watch_s": 0.6284409332181213,
@@ -1004,6 +1056,7 @@
         "three_sec_hold": []
       },
       "class": "none",
+      "in_cohort": true,
       "label": "tiktok day 09",
       "lift": {
         "avg_watch_s": 0.6379781420765027,
@@ -1049,6 +1102,7 @@
         "three_sec_hold": []
       },
       "class": "none",
+      "in_cohort": true,
       "label": "youtube day 09",
       "lift": {
         "avg_watch_s": 0.6355932203389831,
@@ -1106,6 +1160,7 @@
         ]
       },
       "class": "loser",
+      "in_cohort": true,
       "label": "instagram day 10",
       "lift": {
         "avg_watch_s": 0.6830441939977207,
@@ -1153,6 +1208,7 @@
         "three_sec_hold": []
       },
       "class": "none",
+      "in_cohort": true,
       "label": "tiktok day 10",
       "lift": {
         "avg_watch_s": 0.6762688614540466,
@@ -1189,15 +1245,16 @@
     "arm_a": "stakes",
     "arm_b": "question",
     "basis": "every winner this week shows ending_type=stakes (2 posts) and every loser shows ending_type=question (2 posts)",
-    "ends_by": "2026-12-31",
+    "ends_by": "2027-01-01",
     "hypothesis": "Posts with ending_type=stakes get a higher average-watch lift than posts with ending_type=question, all else equal. Basis: every winner this week shows ending_type=stakes (2 posts) and every loser shows ending_type=question (2 posts). Organic posts, small numbers: a pointer, not proof of cause.",
     "metric": "avg_watch_s",
     "status": "proposed",
-    "stop_rule": "Post 6 per arm (12 posts), one arm per slot, alternating, every other spec field held the same. Stop at the first of: 12 posts read at 7d; 2026-12-31; an arm whose first 3 posts all have lift at or below 0.6 (drop that arm). Judge on average-watch lift only (posts on a platform that gives no avg watch s read are left out of the count and not replaced by another metric). Call a winner only if its median 7d average-watch lift is at least 0.3 higher AND it beats its paired post in at least 5 of 6 pairs; otherwise record 'no difference' and end it.",
+    "stop_rule": "Post 6 per arm (12 posts), one arm per slot, alternating, every other spec field held the same. Stop at the first of: 12 posts read at 7d; 2027-01-01; an arm whose first 3 posts all have lift at or below 0.6 (drop that arm). Judge on average-watch lift only (posts on a platform that gives no avg watch s read are left out of the count and not replaced by another metric). Call a winner only if its median 7d average-watch lift is at least 0.3 higher AND it beats its paired post in at least 5 of 6 pairs; otherwise record 'no difference' and end it.",
     "variable": "ending_type",
     "week": "2026-W47"
   },
-  "generated_for": "2026-11-19T16:00:30Z",
+  "experiments_progress": [],
+  "generated_for": "2026-11-20T03:31:13Z",
   "label": "internal_rehearsal",
   "losers": [
     {
@@ -1224,6 +1281,7 @@
         ]
       },
       "class": "loser",
+      "in_cohort": true,
       "label": "instagram day 09",
       "lift": {
         "avg_watch_s": 0.6284409332181213,
@@ -1279,6 +1337,7 @@
         ]
       },
       "class": "loser",
+      "in_cohort": true,
       "label": "instagram day 10",
       "lift": {
         "avg_watch_s": 0.6830441939977207,
@@ -1325,6 +1384,7 @@
         "three_sec_hold": []
       },
       "class": "none",
+      "in_cohort": true,
       "label": "tiktok day 05",
       "lift": {
         "avg_watch_s": 1.3648834019204388,
@@ -1371,6 +1431,7 @@
         "three_sec_hold": []
       },
       "class": "none",
+      "in_cohort": true,
       "label": "tiktok day 06",
       "lift": {
         "avg_watch_s": 1.435792349726776,
@@ -1424,6 +1485,7 @@
         ]
       },
       "class": "none",
+      "in_cohort": true,
       "label": "instagram day 07",
       "lift": {
         "avg_watch_s": 0.9195665261890428,
@@ -1469,6 +1531,7 @@
         "three_sec_hold": []
       },
       "class": "none",
+      "in_cohort": true,
       "label": "tiktok day 07",
       "lift": {
         "avg_watch_s": 0.9564625850340137,
@@ -1517,6 +1580,7 @@
         "three_sec_hold": []
       },
       "class": "none",
+      "in_cohort": true,
       "label": "tiktok day 09",
       "lift": {
         "avg_watch_s": 0.6379781420765027,
@@ -1562,6 +1626,7 @@
         "three_sec_hold": []
       },
       "class": "none",
+      "in_cohort": true,
       "label": "youtube day 09",
       "lift": {
         "avg_watch_s": 0.6355932203389831,
@@ -1611,6 +1676,7 @@
         "three_sec_hold": []
       },
       "class": "none",
+      "in_cohort": true,
       "label": "tiktok day 10",
       "lift": {
         "avg_watch_s": 0.6762688614540466,
@@ -1654,6 +1720,7 @@
         "three_sec_hold": []
       },
       "class": "unavailable",
+      "in_cohort": true,
       "label": "instagram day 01",
       "lift": {
         "avg_watch_s": null,
@@ -1696,6 +1763,7 @@
         "three_sec_hold": []
       },
       "class": "unavailable",
+      "in_cohort": true,
       "label": "tiktok day 01",
       "lift": {
         "avg_watch_s": null,
@@ -1738,6 +1806,7 @@
         "three_sec_hold": []
       },
       "class": "unavailable",
+      "in_cohort": true,
       "label": "youtube day 01",
       "lift": {
         "avg_watch_s": null,
@@ -1784,6 +1853,7 @@
         ]
       },
       "class": "unavailable",
+      "in_cohort": true,
       "label": "instagram day 02",
       "lift": {
         "avg_watch_s": null,
@@ -1828,6 +1898,7 @@
         "three_sec_hold": []
       },
       "class": "unavailable",
+      "in_cohort": true,
       "label": "tiktok day 02",
       "lift": {
         "avg_watch_s": null,
@@ -1872,6 +1943,7 @@
         "three_sec_hold": []
       },
       "class": "unavailable",
+      "in_cohort": true,
       "label": "youtube day 02",
       "lift": {
         "avg_watch_s": null,
@@ -1920,6 +1992,7 @@
         ]
       },
       "class": "unavailable",
+      "in_cohort": true,
       "label": "instagram day 03",
       "lift": {
         "avg_watch_s": null,
@@ -1965,6 +2038,7 @@
         "three_sec_hold": []
       },
       "class": "unavailable",
+      "in_cohort": true,
       "label": "tiktok day 03",
       "lift": {
         "avg_watch_s": null,
@@ -2007,6 +2081,7 @@
         "three_sec_hold": []
       },
       "class": "unavailable",
+      "in_cohort": true,
       "label": "instagram day 04",
       "lift": {
         "avg_watch_s": null,
@@ -2048,6 +2123,7 @@
         "three_sec_hold": []
       },
       "class": "unavailable",
+      "in_cohort": true,
       "label": "tiktok day 04",
       "lift": {
         "avg_watch_s": null,
@@ -2092,6 +2168,7 @@
         "three_sec_hold": []
       },
       "class": "unavailable",
+      "in_cohort": true,
       "label": "youtube day 05",
       "lift": {
         "avg_watch_s": null,
@@ -2134,6 +2211,7 @@
         "three_sec_hold": []
       },
       "class": "unavailable",
+      "in_cohort": true,
       "label": "instagram day 08",
       "lift": {
         "avg_watch_s": null,
@@ -2176,6 +2254,7 @@
         "three_sec_hold": []
       },
       "class": "unavailable",
+      "in_cohort": true,
       "label": "tiktok day 08",
       "lift": {
         "avg_watch_s": null,
@@ -2274,6 +2353,7 @@
         ]
       },
       "class": "winner",
+      "in_cohort": true,
       "label": "instagram day 05",
       "lift": {
         "avg_watch_s": 1.415980752184374,
@@ -2323,6 +2403,7 @@
         ]
       },
       "class": "winner",
+      "in_cohort": true,
       "label": "instagram day 06",
       "lift": {
         "avg_watch_s": 1.4062461424515493,

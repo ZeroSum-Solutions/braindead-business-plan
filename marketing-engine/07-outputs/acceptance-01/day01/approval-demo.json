@@ -1,9 +1,9 @@
 {
   "changed_fields": [
     "files[0].bytes",
-    "files[0].role",
     "files[0].sha256",
     "files[1].bytes",
+    "files[1].role",
     "files[1].sha256",
     "files[2].bytes",
     "files[2].role",
@@ -20,16 +20,16 @@
       "allowed": true,
       "changed": [],
       "reasons": [],
-      "short": "f324423a61f5",
+      "short": "a450534f048d",
       "step": "v1 registered and approved by a person (rehearsal Slack reply)"
     },
     {
       "allowed": false,
       "changed": [
         "files[0].bytes",
-        "files[0].role",
         "files[0].sha256",
         "files[1].bytes",
+        "files[1].role",
         "files[1].sha256",
         "files[2].bytes",
         "files[2].role",
@@ -38,28 +38,28 @@
         "payload.version"
       ],
       "reasons": [
-        "request differs from the approved version f324423a61f5 (changed: files[0].bytes, files[0].role, files[0].sha256, files[1].bytes, files[1].sha256, files[2].bytes, files[2].role, files[2].sha256, payload.final_sha256, payload.version); approvals bind to exact bytes, so a new approval is needed",
-        "no person has approved 0d633b996482"
+        "request differs from the approved version a450534f048d (changed: files[0].bytes, files[0].sha256, files[1].bytes, files[1].role, files[1].sha256, files[2].bytes, files[2].role, files[2].sha256, payload.final_sha256, payload.version); approvals bind to exact bytes, so a new approval is needed",
+        "no person has approved 73fd82443411"
       ],
-      "short": "0d633b996482",
+      "short": "73fd82443411",
       "step": "v2 presented before it is registered: refused, approvals bind to exact bytes"
     },
     {
       "allowed": false,
       "changed": [],
       "reasons": [
-        "no person has approved 0d633b996482"
+        "no person has approved 73fd82443411"
       ],
-      "short": "0d633b996482",
+      "short": "73fd82443411",
       "step": "v2 registered, nobody has approved it yet"
     },
     {
       "allowed": false,
       "changed": [
         "files[0].bytes",
-        "files[0].role",
         "files[0].sha256",
         "files[1].bytes",
+        "files[1].role",
         "files[1].sha256",
         "files[2].bytes",
         "files[2].role",
@@ -68,26 +68,26 @@
         "payload.version"
       ],
       "reasons": [
-        "f324423a61f5 is an old version: 0d633b996482 replaced it (changed: files[0].bytes, files[0].role, files[0].sha256, files[1].bytes, files[1].sha256, files[2].bytes, files[2].role, files[2].sha256, payload.final_sha256, payload.version)",
-        "approval apr_5e2f1004135c6aa14156 is void"
+        "a450534f048d is an old version: 73fd82443411 replaced it (changed: files[0].bytes, files[0].sha256, files[1].bytes, files[1].role, files[1].sha256, files[2].bytes, files[2].role, files[2].sha256, payload.final_sha256, payload.version)",
+        "approval apr_da7930f3cce4458d3141 is void"
       ],
-      "short": "f324423a61f5",
+      "short": "a450534f048d",
       "step": "v1's old approval used again after v2 exists"
     },
     {
       "allowed": true,
       "changed": [],
       "reasons": [],
-      "short": "0d633b996482",
+      "short": "73fd82443411",
       "step": "v2 approved by its own reply"
     },
     {
       "allowed": false,
       "changed": [
         "files[0].bytes",
-        "files[0].role",
         "files[0].sha256",
         "files[1].bytes",
+        "files[1].role",
         "files[1].sha256",
         "files[2].bytes",
         "files[2].role",
@@ -96,10 +96,10 @@
         "payload.version"
       ],
       "reasons": [
-        "f324423a61f5 is an old version: 0d633b996482 replaced it (changed: files[0].bytes, files[0].role, files[0].sha256, files[1].bytes, files[1].sha256, files[2].bytes, files[2].role, files[2].sha256, payload.final_sha256, payload.version)",
-        "approval apr_5e2f1004135c6aa14156 is void"
+        "a450534f048d is an old version: 73fd82443411 replaced it (changed: files[0].bytes, files[0].sha256, files[1].bytes, files[1].role, files[1].sha256, files[2].bytes, files[2].role, files[2].sha256, payload.final_sha256, payload.version)",
+        "approval apr_da7930f3cce4458d3141 is void"
       ],
-      "short": "f324423a61f5",
+      "short": "a450534f048d",
       "step": "v1 is still refused (replaced by v2)"
     }
   ],
@@ -134,14 +134,14 @@
         "tick_approver": null,
         "tick_ok": false,
         "tick_reasons": [
-          "f324423a61f5 is superseded by a newer registration of cut-day01"
+          "a450534f048d is superseded by a newer registration of cut-day01"
         ]
       },
       "v2": {
         "tick_approver": null,
         "tick_ok": false,
         "tick_reasons": [
-          "0d633b996482: no review card on slack_thread"
+          "73fd82443411: no review card on slack_thread"
         ]
       }
     },
@@ -151,7 +151,7 @@
         "tick_approver": null,
         "tick_ok": false,
         "tick_reasons": [
-          "f324423a61f5 is superseded by a newer registration of cut-day01"
+          "a450534f048d is superseded by a newer registration of cut-day01"
         ]
       },
       "v2": {
@@ -163,6 +163,6 @@
   ],
   "v1_approval_allows_v1": true,
   "v1_approval_fails_on_v2": true,
-  "v1_digest": "f324423a61f5d127eb666a7ab6bfb8fe016d9f8b80f3e1a1d7a564d7c275386e",
-  "v2_digest": "0d633b996482a008b8660a7b01ae0c70b3009692721ef9848f78365021899a8f"
+  "v1_digest": "a450534f048da7598d9b156c71d5eedb99baa291a292a960ff7034c148b0db74",
+  "v2_digest": "73fd82443411dc29e4b9ccb72709dc8ea294d95aebc039b763230750c23f2416"
 }

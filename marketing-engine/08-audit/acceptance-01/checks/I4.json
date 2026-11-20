@@ -1,24 +1,44 @@
 {
-  "actor": "engine verify (verify-20261119T204242Z-ad9d)",
-  "artefacts": [],
-  "blocker": "Astra's total is within 2 points of the code total over the same 98 points, with a code record for every row: code 0, Astra 25, gap 25, 45 rows; no code record for []; 0 code records read from disk",
+  "actor": "engine verify (verify-20261120T030230Z-dca9)",
+  "artefacts": [
+    "08-audit/acceptance-01/checks/I4-comparison.md"
+  ],
+  "blocker": "the scorecard is not stale: its outputs digest, rubric SHA-256 and evidence digest (rehearsal data, blind panels, judge runs, gate tests, signed records) equal the bytes on disk now (a scorecard made for other bytes fails): outputs digest equal; rubric equal; evidence DIFFERENT; the 8 Astra sections are exactly the section ids, each its own transcript file, and each transcript's own bytes show a complete gpt-6.2-astra session in the read-only sandbox, a recorded exit 0, no command or output that touched a verifier output, and an answer for every row of its section (the scorecard's flags are not trusted): keys ok; distinct 8/8; foundation: ['the receipt names other outputs, rubric or evidence bytes']; gates: ['the receipt names other outputs, rubric or evidence bytes']; intel: ['the receipt names other outputs, rubric or evidence bytes']; video-a: ['the receipt names other outputs, rubric or evidence bytes']; missing rows []; problems ['stale: the evidence (rehearsal data, blind panels, judge runs, gate tests, signed records) changed since the scorecard']; Astra's total is within 2 points of the code total over the same 98 points, with a code record for every row: code 0, Astra 27, gap 27, 45 rows; no usable code record for []; 0 fresh code records read from disk; stale []",
   "check_file": "08-audit/checks/I4.py",
-  "checked_at": "2026-11-19T20:51:25Z",
+  "checked_at": "2026-11-20T03:23:35Z",
   "code_gate": {
-    "check_sha256": "7c2501f49b75abf8c74a16365b691f3b17259a63aada48a40b407806d61ca2a8",
+    "check_sha256": "a9f3f09e9c9698ad86d74510be3949194ec56b4fce2faba4ca9a3815b3c5a154",
     "core_ok": false,
-    "core_reason": "BLOCK findings against this file are still open: ['P13-CL-3', 'P13-CL-4', 'P13-CG-3', 'P13-daylib-qc']",
+    "core_reason": "the verifier core changed since its Sol review: ['03-pipelines/verify/astra.py', '03-pipelines/verify/capmeasure.py', '03-pipelines/verify/checklib.py', '03-pipelines/verify/cli.py', '03-pipelines/verify/codegate.py', '03-pipelines/verify/ctx.py']",
     "ok": false,
-    "reason": "BLOCK findings against this file are still open: ['P13-I4-evidence-staleness']"
+    "reason": "08-audit/checks/I4.py changed since its Sol review (record 7c2501f49b75, now a9f3f09e9c96)"
   },
   "command": "bin/engine verify I4",
   "commands": [],
   "id": "I4",
-  "inputs": {},
-  "inputs_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+  "inputs": {
+    "08-audit/acceptance-01/astra-scorecard.md": "c403e96edf2fddc579900cf7e7caa08bceedffbc207934045c0258555979dd40",
+    "08-audit/verify/astra/aeo-email-measure.md": "3ca79cb3caa6c0e437a0f13ef3a6cca9956c203aeb769c25f241e7ff4f00566d",
+    "08-audit/verify/astra/aeo-email-measure.receipt.json": "fc8c83dbbe1ef08e36621c4083a55e89cc495c4426fd784b62dc9c08322e245a",
+    "08-audit/verify/astra/foundation.md": "56c50aac77d9ea46372fff88afdc3178e653ff4d7ab11b934411425cc4b8315b",
+    "08-audit/verify/astra/foundation.receipt.json": "65a7797fa31dcc92d0b10d16c2e0a2d49144841a8e1055ce6c364d5fec842f4a",
+    "08-audit/verify/astra/gates.md": "ce1d60d9173dcadb38cb2acc2435514a3975fddc0f8f58d1f942e0d6f3258d7d",
+    "08-audit/verify/astra/gates.receipt.json": "0d81b141821b27d35d3ed5ea61450f572e0cdc236c7ae9b7fb4240f294de9ba6",
+    "08-audit/verify/astra/intel.md": "6f4f2ca73417d41f8c63518ba4433397306937bbdfe33b0ed3f7f2f12af50c2c",
+    "08-audit/verify/astra/intel.receipt.json": "9aee78aa6c250e394b41a6a28896f2c13a98eb81206d5b4d19b06afdf6330235",
+    "08-audit/verify/astra/judging-ops.md": "d4fbba67bfcca1699d5684b155cf26b24153fa269e1b979e5a15c12744b54d90",
+    "08-audit/verify/astra/judging-ops.receipt.json": "e0e64822c528514433aad1cf001ad02c6df24c6c0e20b904c6b9e1af19e3509b",
+    "08-audit/verify/astra/product-stills.md": "1b82d4649205835524159d1f5153ca2265f1f90364daa8491454e71b7a0a3817",
+    "08-audit/verify/astra/product-stills.receipt.json": "7ff210de527a2d8846295ae012e7dd1206f54367b3ec2a99ec4fc04544096b7f",
+    "08-audit/verify/astra/video-a.md": "3a6e15e088cc97963fd127d0e9c378390bb7cd8c29122b803a3e00a9f84e4385",
+    "08-audit/verify/astra/video-a.receipt.json": "17b30131d8ea2c0b382afc62e713228976faa5524c67a0c2bc0604984c6d977c",
+    "08-audit/verify/astra/video-b.md": "816300a7ec7e0cc63b21c04c4a4bf3fc64d2dc1b5bfeb3e9e39647a208760854",
+    "08-audit/verify/astra/video-b.receipt.json": "41845cd7799a14c3207e6f152258736010ff20a474e8fc057febfb8b957907e8"
+  },
+  "inputs_sha256": "ff57e2075028114dbe1e0151edddc720ced12afa671cb444a10e1641863efdf8",
   "judge": "ASTRA",
   "kind": "row",
-  "observed": "ok 08-audit/acceptance-01/astra-scorecard.md exists and has a readable data block made by gpt-6.2-astra (the model RUBRIC I4 names; verify/astra.py runs gpt-6.2-astra) (scorecard model gpt-6.2-astra; astra.MODEL gpt-6.2-astra); ok the scorecard is not stale: its outputs digest, rubric SHA-256 and evidence digest (rehearsal data, blind panels, judge runs, gate tests, signed records) equal the bytes on disk now (a scorecard made for other bytes fails) (outputs digest equal; rubric equal; evidence equal); ok the 8 Astra sections are exactly the section ids, each its own transcript file, and each transcript's own bytes show a complete gpt-6.2-astra session in the read-only sandbox, a recorded exit 0, no command or output that touched a verifier output, and an answer for every row of its section (the scorecard's flags are not trusted) (keys ok; distinct 8/8; transcripts ok; missing rows []; problems []); ok Astra gave a judgment (pass, fail or waiting, with a reason) for every rubric row except I4, rebuilt from the transcripts (45 of 45 rows judged; none for []); FAIL Astra's total is within 2 points of the code total over the same 98 points, with a code record for every row (code 0, Astra 25, gap 25, 45 rows; no code record for []; 0 code records read from disk); ok every row where the two disagree carries a reason from the code record and Astra's own reason (written to checks/I4-comparison.md) (13 differences; unexplained []); ok no criterion Astra marks failed is marked passed by code ([]); ok Astra's stated total equals the sum of the weights of the rows it marked pass (this check's own sum) (sum 25; stated 25); ok planted: a code pass over an Astra fail is flagged as a violation, and the gap of 0 versus 5 shows as a difference (['Z1: code passed, Astra said fail']); ok planted: a code total 5 against an Astra total 2 gives a gap of 3, which the 2-point bar rejects (planted gap 3)",
+  "observed": "ok 08-audit/acceptance-01/astra-scorecard.md exists and has a readable data block made by gpt-6.2-astra (the model RUBRIC I4 names; verify/astra.py runs gpt-6.2-astra) (scorecard model gpt-6.2-astra; astra.MODEL gpt-6.2-astra); FAIL the scorecard is not stale: its outputs digest, rubric SHA-256 and evidence digest (rehearsal data, blind panels, judge runs, gate tests, signed records) equal the bytes on disk now (a scorecard made for other bytes fails) (outputs digest equal; rubric equal; evidence DIFFERENT); FAIL the 8 Astra sections are exactly the section ids, each its own transcript file, and each transcript's own bytes show a complete gpt-6.2-astra session in the read-only sandbox, a recorded exit 0, no command or output that touched a verifier output, and an answer for every row of its section (the scorecard's flags are not trusted) (keys ok; distinct 8/8; foundation: ['the receipt names other outputs, rubric or evidence bytes']; gates: ['the receipt names other outputs, rubric or evidence bytes']; intel: ['the receipt names other outputs, rubric or evidence bytes']; video-a: ['the receipt names other outputs, rubric or evidence bytes']; missing rows []; problems ['stale: the evidence (rehearsal data, blind panels, judge runs, gate tests, signed records) changed since the scorecard']); ok Astra gave a judgment (pass, fail or waiting, with a reason) for every rubric row except I4, rebuilt from the transcripts (45 of 45 rows judged; none for []); FAIL Astra's total is within 2 points of the code total over the same 98 points, with a code record for every row (code 0, Astra 27, gap 27, 45 rows; no usable code record for []; 0 fresh code records read from disk; stale []); ok every row where the two disagree carries a reason from the code record and Astra's own reason (written to checks/I4-comparison.md) (15 differences; unexplained []); ok no criterion Astra marks failed is marked passed by code ([]); ok Astra's stated total equals the sum of the weights of the rows it marked pass (this check's own sum) (sum 27; stated 27); ok planted: a code pass over an Astra fail is flagged as a violation, and the gap of 0 versus 5 shows as a difference (['Z1: code passed, Astra said fail']); ok planted: a code total 5 against an Astra total 2 gives a gap of 3, which the 2-point bar rejects (planted gap 3)",
   "parts": [
     {
       "detail": "scorecard model gpt-6.2-astra; astra.MODEL gpt-6.2-astra",
@@ -26,14 +46,14 @@
       "ok": true
     },
     {
-      "detail": "outputs digest equal; rubric equal; evidence equal",
+      "detail": "outputs digest equal; rubric equal; evidence DIFFERENT",
       "name": "the scorecard is not stale: its outputs digest, rubric SHA-256 and evidence digest (rehearsal data, blind panels, judge runs, gate tests, signed records) equal the bytes on disk now (a scorecard made for other bytes fails)",
-      "ok": true
+      "ok": false
     },
     {
-      "detail": "keys ok; distinct 8/8; transcripts ok; missing rows []; problems []",
+      "detail": "keys ok; distinct 8/8; foundation: ['the receipt names other outputs, rubric or evidence bytes']; gates: ['the receipt names other outputs, rubric or evidence bytes']; intel: ['the receipt names other outputs, rubric or evidence bytes']; video-a: ['the receipt names other outputs, rubric or evidence bytes']; missing rows []; problems ['stale: the evidence (rehearsal data, blind panels, judge runs, gate tests, signed records) changed since the scorecard']",
       "name": "the 8 Astra sections are exactly the section ids, each its own transcript file, and each transcript's own bytes show a complete gpt-6.2-astra session in the read-only sandbox, a recorded exit 0, no command or output that touched a verifier output, and an answer for every row of its section (the scorecard's flags are not trusted)",
-      "ok": true
+      "ok": false
     },
     {
       "detail": "45 of 45 rows judged; none for []",
@@ -41,12 +61,12 @@
       "ok": true
     },
     {
-      "detail": "code 0, Astra 25, gap 25, 45 rows; no code record for []; 0 code records read from disk",
+      "detail": "code 0, Astra 27, gap 27, 45 rows; no usable code record for []; 0 fresh code records read from disk; stale []",
       "name": "Astra's total is within 2 points of the code total over the same 98 points, with a code record for every row",
       "ok": false
     },
     {
-      "detail": "13 differences; unexplained []",
+      "detail": "15 differences; unexplained []",
       "name": "every row where the two disagree carries a reason from the code record and Astra's own reason (written to checks/I4-comparison.md)",
       "ok": true
     },
@@ -56,7 +76,7 @@
       "ok": true
     },
     {
-      "detail": "sum 25; stated 25",
+      "detail": "sum 27; stated 27",
       "name": "Astra's stated total equals the sum of the weights of the rows it marked pass (this check's own sum)",
       "ok": true
     },
@@ -75,8 +95,8 @@
   "points": 0,
   "proof": "`A/astra-scorecard.md`, `A/checks/I4.json`",
   "requirement": "GPT-6.2 Astra reads the evidence files (not the scorecard) and scores this rubric. Its total is within 2 points of the code score. Every difference is explained. No criterion Astra marks failed is marked passed by code.",
-  "run_id": "verify-20261119T204242Z-ad9d",
-  "seconds": 1.0,
+  "run_id": "verify-20261120T030230Z-dca9",
+  "seconds": 2.9,
   "status": "fail",
   "weight": 2,
   "would_pass_without_code_gate": false

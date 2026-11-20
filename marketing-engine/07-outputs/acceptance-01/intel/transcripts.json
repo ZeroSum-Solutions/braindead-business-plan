@@ -1,9 +1,9 @@
 {
  "by_status": {
   "ip_blocked": 3,
-  "skipped_after_block": 56
+  "skipped_after_block": 72
  },
- "checked": 59,
+ "checked": 75,
  "retrieved": 0,
  "videos": {
   "0vNyVMDFdkg": {
@@ -11,6 +11,14 @@
    "status": "skipped_after_block"
   },
   "1P5xtV-Kf0o": {
+   "chars": 0,
+   "status": "skipped_after_block"
+  },
+  "1aXBg-qQzgA": {
+   "chars": 0,
+   "status": "skipped_after_block"
+  },
+  "1xLYivLbdZ8": {
    "chars": 0,
    "status": "skipped_after_block"
   },
@@ -26,6 +34,10 @@
    "chars": 0,
    "status": "skipped_after_block"
   },
+  "4PaehE_7zsk": {
+   "chars": 0,
+   "status": "skipped_after_block"
+  },
   "4xEuDOEwy5U": {
    "chars": 0,
    "status": "skipped_after_block"
@@ -34,11 +46,23 @@
    "chars": 0,
    "status": "skipped_after_block"
   },
+  "8c6JZ18W0Bo": {
+   "chars": 0,
+   "status": "skipped_after_block"
+  },
   "9C5hLJ1bIzk": {
    "chars": 0,
    "status": "skipped_after_block"
   },
   "ABRbKc5WTE0": {
+   "chars": 0,
+   "status": "skipped_after_block"
+  },
+  "AGwNx57ABfM": {
+   "chars": 0,
+   "status": "skipped_after_block"
+  },
+  "AMZ0uEmXXAk": {
    "chars": 0,
    "status": "skipped_after_block"
   },
@@ -54,11 +78,19 @@
    "chars": 0,
    "status": "skipped_after_block"
   },
+  "DDB7E6aUJa8": {
+   "chars": 0,
+   "status": "skipped_after_block"
+  },
+  "DrZNvkOgZRE": {
+   "chars": 0,
+   "status": "skipped_after_block"
+  },
   "ExTEyfqzpMA": {
    "chars": 0,
    "status": "skipped_after_block"
   },
-  "FCmLuTENOp0": {
+  "G2tBWRHif6Q": {
    "chars": 0,
    "status": "skipped_after_block"
   },
@@ -78,7 +110,15 @@
    "chars": 0,
    "status": "skipped_after_block"
   },
+  "I7CGIlUVB4U": {
+   "chars": 0,
+   "status": "skipped_after_block"
+  },
   "IXDYEF22CG8": {
+   "chars": 0,
+   "status": "skipped_after_block"
+  },
+  "JpfLID19QnQ": {
    "chars": 0,
    "status": "skipped_after_block"
   },
@@ -118,11 +158,11 @@
    "chars": 0,
    "status": "skipped_after_block"
   },
-  "Sjdvu4nHfDk": {
+  "Shqtk_2Jd3c": {
    "chars": 0,
    "status": "skipped_after_block"
   },
-  "TJ2GD_w-bAY": {
+  "U0UFEpXBhiU": {
    "chars": 0,
    "status": "skipped_after_block"
   },
@@ -138,11 +178,19 @@
    "chars": 0,
    "status": "skipped_after_block"
   },
+  "XzjSx7u9mGw": {
+   "chars": 0,
+   "status": "skipped_after_block"
+  },
   "YTEwtezeKik": {
    "chars": 0,
    "status": "skipped_after_block"
   },
   "YupJhf2rRnM": {
+   "chars": 0,
+   "status": "skipped_after_block"
+  },
+  "_U-O5lYhJ7Q": {
    "chars": 0,
    "status": "skipped_after_block"
   },
@@ -162,11 +210,15 @@
    "chars": 0,
    "status": "skipped_after_block"
   },
+  "foCBPrpbO68": {
+   "chars": 0,
+   "status": "skipped_after_block"
+  },
   "gIc-J2jGP4A": {
    "chars": 0,
    "status": "skipped_after_block"
   },
-  "hu1YDJZYGTc": {
+  "gN6wl-OX8-Q": {
    "chars": 0,
    "status": "skipped_after_block"
   },
@@ -186,14 +238,6 @@
    "chars": 0,
    "status": "skipped_after_block"
   },
-  "lOCkO1THhH4": {
-   "chars": 0,
-   "status": "skipped_after_block"
-  },
-  "lVbQqjAJpkE": {
-   "chars": 0,
-   "status": "skipped_after_block"
-  },
   "o4Vi5uBZYH0": {
    "chars": 0,
    "status": "skipped_after_block"
@@ -206,11 +250,19 @@
    "chars": 0,
    "status": "skipped_after_block"
   },
+  "qF5il_9IwME": {
+   "chars": 0,
+   "status": "skipped_after_block"
+  },
   "s7KgTX6psWU": {
    "chars": 0,
    "status": "skipped_after_block"
   },
   "scmf3gd9ZjI": {
+   "chars": 0,
+   "status": "skipped_after_block"
+  },
+  "scvYQpu13Z8": {
    "chars": 0,
    "status": "skipped_after_block"
   },
@@ -222,7 +274,19 @@
    "chars": 0,
    "status": "skipped_after_block"
   },
+  "uRCskQbL1KY": {
+   "chars": 0,
+   "status": "skipped_after_block"
+  },
   "vl7HiMdGfjo": {
+   "chars": 0,
+   "status": "skipped_after_block"
+  },
+  "wajoP_5Cpw8": {
+   "chars": 0,
+   "status": "skipped_after_block"
+  },
+  "wk8pl7Iv6Do": {
    "chars": 0,
    "status": "skipped_after_block"
   },

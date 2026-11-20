@@ -58,7 +58,7 @@ def run(ctx):
         for f in ctx.path("data/_rehearsal").glob("*.jsonl"):
             shutil.copy(f, tmp / "data" / "_rehearsal" / f.name)
         db.rebuild(Store(tmp))
-        con = sqlite3.connect(f"file:{tmp / 'data' / db.DB_NAME}?mode=ro", uri=True)
+        con = sqlite3.connect(f"file:{tmp / 'data' / db.DB_NAME}?mode=ro", uri=True, cached_statements=0)   # no statement cache: the authorizer must see every query's reads
         reads = set()
 
         def auth(action, a1, a2, dbname, src):

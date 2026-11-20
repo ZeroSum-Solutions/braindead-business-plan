@@ -13,6 +13,14 @@ import re
 from verify import checklib
 
 
+# Identity tests this row needs by name; pytest_part requires each to have run and passed.
+B3_REQUIRED = ("test_message_with_bot_id_is_refused_even_from_a_listed_user", "test_bot_message_subtype_is_refused",
+               "test_message_with_bot_profile_is_refused", "test_message_with_app_id_is_refused", "test_the_bots_own_user_id_is_refused",
+               "test_unknown_user_is_refused", "test_edited_reply_is_refused", "test_typed_name_is_not_an_approval",
+               "test_journal_file_screenshot_and_email_are_not_carriers", "test_alex_and_meagan_cannot_approve_a_send",
+               "test_only_devin_may_approve_spend", "test_a_forged_row_is_named_by_the_cross_check")
+
+
 def _gate_case(ctx):
     spec = importlib.util.spec_from_file_location("b3_gatelib", ctx.root / "08-audit" / "gate-tests" / "gatelib.py")
     mod = importlib.util.module_from_spec(spec)
@@ -143,7 +151,7 @@ def _genuine_approval(ctx, people, open_rec):
 def run(ctx):
     from gate import carriers, identity
     parts = [checklib.pytest_part(ctx, "pytest 08-audit/gate-tests/b3 (bots, journal files, typed names, screenshots refused; carrier result)",
-                                  "08-audit/gate-tests/b3", min_tests=10)]
+                                  "08-audit/gate-tests/b3", min_tests=10, require=B3_REQUIRED)]
     ctx.sha("05-brand/people.json")
     try:
         people, perr = identity.load(ctx.root), ""

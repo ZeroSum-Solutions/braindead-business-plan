@@ -9,6 +9,13 @@ import re
 from verify import checklib
 
 
+# Mutation tests this row needs by name; pytest_part requires each to have run and passed.
+B2_REQUIRED = ("test_each_changed_value_is_refused_and_writes_nothing", "test_changed_media_byte_is_refused",
+               "test_changed_recipient_voids_a_send_approval", "test_swapped_cover_is_refused", "test_extra_file_is_refused",
+               "test_v1_approval_does_not_authorize_v2", "test_registering_v2_voids_the_v1_approval",
+               "test_a_typed_digest_is_never_trusted", "test_digest_is_computed_from_file_bytes_not_names")
+
+
 def _gate_case(ctx):
     """A throwaway engine root from the gate-test fixture (temp dir, test Slack IDs). Returns (gatelib module, case)."""
     spec = importlib.util.spec_from_file_location("b2_gatelib", ctx.root / "08-audit" / "gate-tests" / "gatelib.py")
@@ -122,5 +129,6 @@ def run(ctx):
     finally:
         checklib.rmtree(tmp)
     parts.extend(_lifecycle(ctx, E))
-    parts.append(checklib.pytest_part(ctx, "pytest 08-audit/gate-tests/b2 (mutations, v1 on v2, duplicate use)", "08-audit/gate-tests/b2", min_tests=15))
+    parts.append(checklib.pytest_part(ctx, "pytest 08-audit/gate-tests/b2 (mutations, v1 on v2, duplicate use)", "08-audit/gate-tests/b2", min_tests=15,
+                                      require=B2_REQUIRED))
     return ctx.all_of(parts)

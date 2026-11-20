@@ -20,12 +20,12 @@
         },
         {
           "check": "question headings (>=3, all end with ?)",
-          "detail": "4 headings; not questions: []",
+          "detail": "6 headings; not questions: []",
           "pass": true
         },
         {
           "check": "direct answer 40-60 words under every heading",
-          "detail": "44, 55, 50, 60",
+          "detail": "55, 53, 52, 43, 50, 48",
           "pass": true
         },
         {
@@ -60,7 +60,7 @@
         },
         {
           "check": "FAQPage lists every heading with the page's own answer text",
-          "detail": "FAQPage entries 4 vs headings 4",
+          "detail": "FAQPage entries 6 vs headings 6",
           "pass": true
         },
         {
@@ -105,14 +105,14 @@
         },
         {
           "check": "evidence quotes found in stored snapshots (sha256 verified)",
-          "detail": "35 entries",
+          "detail": "40 entries",
           "pass": true
         }
       ],
       "page": "crm-booking-inside-tools-you-already-use",
       "pass": true,
       "passed": 21,
-      "pending_ticks": 32,
+      "pending_ticks": 41,
       "total": 21
     },
     {
@@ -134,12 +134,12 @@
         },
         {
           "check": "question headings (>=3, all end with ?)",
-          "detail": "4 headings; not questions: []",
+          "detail": "6 headings; not questions: []",
           "pass": true
         },
         {
           "check": "direct answer 40-60 words under every heading",
-          "detail": "53, 56, 54, 50",
+          "detail": "54, 46, 53, 45, 54, 50",
           "pass": true
         },
         {
@@ -174,7 +174,7 @@
         },
         {
           "check": "FAQPage lists every heading with the page's own answer text",
-          "detail": "FAQPage entries 4 vs headings 4",
+          "detail": "FAQPage entries 6 vs headings 6",
           "pass": true
         },
         {
@@ -219,14 +219,14 @@
         },
         {
           "check": "evidence quotes found in stored snapshots (sha256 verified)",
-          "detail": "29 entries",
+          "detail": "38 entries",
           "pass": true
         }
       ],
       "page": "fix-costliest-workflow-with-software-you-pay-for",
       "pass": true,
       "passed": 21,
-      "pending_ticks": 27,
+      "pending_ticks": 39,
       "total": 21
     },
     {
@@ -248,12 +248,12 @@
         },
         {
           "check": "question headings (>=3, all end with ?)",
-          "detail": "4 headings; not questions: []",
+          "detail": "6 headings; not questions: []",
           "pass": true
         },
         {
           "check": "direct answer 40-60 words under every heading",
-          "detail": "55, 50, 44, 53",
+          "detail": "50, 51, 45, 52, 47, 48",
           "pass": true
         },
         {
@@ -288,7 +288,7 @@
         },
         {
           "check": "FAQPage lists every heading with the page's own answer text",
-          "detail": "FAQPage entries 4 vs headings 4",
+          "detail": "FAQPage entries 6 vs headings 6",
           "pass": true
         },
         {
@@ -333,14 +333,14 @@
         },
         {
           "check": "evidence quotes found in stored snapshots (sha256 verified)",
-          "detail": "28 entries",
+          "detail": "43 entries",
           "pass": true
         }
       ],
       "page": "jeweler-bridal-custom-enquiry-follow-up",
       "pass": true,
       "passed": 21,
-      "pending_ticks": 26,
+      "pending_ticks": 41,
       "total": 21
     }
   ]

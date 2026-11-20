@@ -109,7 +109,7 @@ def render_body(src: dict, footers: dict) -> str:
     foot = footers[kind]
     if kind == "cold":
         sign.append(foot["postal_address"]["value"])
-    text = "\n\n".join(parts) + "\n\n" + "\n".join(sign) + "\n\n" + foot["opt_out"] + "\n"
+    text = "\n\n".join(parts) + "\n\n" + foot["opt_out"] + "\n\n" + "\n".join(sign) + "\n"
     return text
 
 

@@ -1,15 +1,15 @@
 {
-  "actor": "engine verify (verify-20261119T204242Z-ad9d)",
+  "actor": "engine verify (verify-20261120T032616Z-1b8f)",
   "artefacts": [],
-  "blocker": "receipt b: the approval card reached a phone over a private route (PASS with the private route, no Funnel, an unpaired 403 and the card's Allow), or the failure is recorded as FAIL: verdict PARTIAL: PARTIAL  private route up and authenticated (unpaired -> 403), card readable by a paired-c; every check that did not pass (a to e) is a FAIL named in receipt g with its reason and g says the pilot was stopped; nothing PARTIAL or pending is left unnamed: not passing ['b', 'd'] (verdicts {'a': 'PASS', 'b': 'PARTIAL', 'c': 'PASS', 'd': 'FAIL', 'e': 'PASS'}); recorded FAIL ['d']; named in g ['d']",
+  "blocker": "CODE gate: 08-audit/checks/K1.py changed since its Sol review (record 1933015101dd, now 9cb70cb6507c)",
   "check_file": "08-audit/checks/K1.py",
-  "checked_at": "2026-11-19T20:50:30Z",
+  "checked_at": "2026-11-20T03:26:32Z",
   "code_gate": {
-    "check_sha256": "1933015101dd54b74eca1765cdfd690c8b38834933ac20b1b55f549bc4b96f56",
+    "check_sha256": "9cb70cb6507c2d6270217cebbc0b7af0039a35b4f0362274beb5eaa8f185fa35",
     "core_ok": false,
-    "core_reason": "BLOCK findings against this file are still open: ['P13-CL-3', 'P13-CL-4', 'P13-CG-3', 'P13-daylib-qc']",
+    "core_reason": "the verifier core changed since its Sol review: ['03-pipelines/verify/astra.py', '03-pipelines/verify/capmeasure.py', '03-pipelines/verify/checklib.py', '03-pipelines/verify/cli.py', '03-pipelines/verify/codegate.py', '03-pipelines/verify/ctx.py']",
     "ok": false,
-    "reason": "BLOCK findings against this file are still open: ['P13-K1-1', 'P13-K1-13']"
+    "reason": "08-audit/checks/K1.py changed since its Sol review (record 1933015101dd, now 9cb70cb6507c)"
   },
   "command": "bin/engine verify K1",
   "commands": [
@@ -51,10 +51,10 @@
         "-axo",
         "pid=,command="
       ],
-      "output_sha256": "682321354891a2efb55e2241be263d393ba2e8f50dce43347bd3ec17965ba03f",
-      "output_tail": "tents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python /Users/zero-suminc./projects/clients/broken-english/tools/connectors/be-sources/sources_mcp.py\n45655 /Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python /Users/zero-suminc./projects/clients/broken-english/tools/connectors/lightspeed/ls_mcp.py\n45656 /Users/zero-suminc./.local/share/mise/installs/node/24/bin/node /Users/zero-suminc./.local/share/mise/installs/node/24/bin/rea mcp\n53676 caffeinate -i -t 300\n",
+      "output_sha256": "614d946896c2505ad188881beb6c0379e6be98836d5600fc616ca7c539a9a077",
+      "output_tail": "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python /Users/zero-suminc./projects/clients/broken-english/tools/connectors/be-sources/sources_mcp.py\n 8288 /Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python /Users/zero-suminc./projects/clients/broken-english/tools/connectors/lightspeed/ls_mcp.py\n 8290 /Users/zero-suminc./.local/share/mise/installs/node/24/bin/node /Users/zero-suminc./.local/share/mise/installs/node/24/bin/rea mcp\n",
       "rc": 0,
-      "secs": 0.0,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -78,7 +78,7 @@
         "serve",
         "status"
       ],
-      "output_sha256": "d80ad2a99856e4f763182b97be8d61156db88a33dcf83be70cc8904c19dffdf4",
+      "output_sha256": "25c33ba783a8eef444edc91c4e433af95d6c8546840e085937bf44e0c58e6128",
       "output_tail": "0\n\nhttps://devins-macbook-pro.tail908c18.ts.net:4443 (tailnet only)\n|-- / proxy http://127.0.0.1:3100\n\nhttps://devins-macbook-pro.tail908c18.ts.net:4444 (tailnet only)\n|-- / proxy http://127.0.0.1:8090\n\nhttps://devins-macbook-pro.tail908c18.ts.net:7443 (tailnet only)\n|-- / proxy http://127.0.0.1:7456\n\nhttps://devins-macbook-pro.tail908c18.ts.net:8443 (Funnel on)\n|-- / proxy http://127.0.0.1:8000\n\nhttps://devins-macbook-pro.tail908c18.ts.net:9124 (tailnet only)\n|-- / proxy http://127.0.0.1:8124\n\nhttps://devins-macbook-pro.tail908c18.ts.net:9125 (tailnet only)\n|-- / proxy http://127.0.0.1:8125\n\n",
       "rc": 0,
       "secs": 0.0,
@@ -97,10 +97,10 @@
         "06-templates",
         "02-stack/launchd"
       ],
-      "output_sha256": "2e0624a3c8237283d54f1b94386fc955016d15150fb214b8c1989e44edc9acc3",
-      "output_tail": "03-pipelines/verify/astra.py\n",
+      "output_sha256": "b85ef92be19ff999694b621ffff6aff32a66ea8c80625d106c8a0c33a83bdb3f",
+      "output_tail": "03-pipelines/verify/tests/test_verify.py\n03-pipelines/verify/astra.py\n",
       "rc": 0,
-      "secs": 0.2,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -129,10 +129,10 @@
         "-s",
         "02-stack/openmausbot/tests"
       ],
-      "output_sha256": "612422c3cb7ddf5c950ae88b0fb8056c755ca4dde68c98f22780092086d96a48",
-      "output_tail": "refusing to apply: the server on this port is not the pilot's own (start it with `pilot.py start`)\nrefusing to apply: the server on this port is not the pilot's own (start it with `pilot.py start`)\napplied\nprobe ok\nroute: up\napplied\nprobe ok\nfinal check failed: route closed, pilot not usable until it passes\napplied\nprobe ok\nroute: FAILED\napplied\nprobe failed\n\n.............................................................\n----------------------------------------------------------------------\nRan 61 tests in 2.632s\n\nOK\n",
+      "output_sha256": "88437cb2505d7ff2607caa8a2e6a0e7fcc15339f57e784c2a45b5dcd5c9e9b71",
+      "output_tail": "refusing to apply: the server on this port is not the pilot's own (start it with `pilot.py start`)\nrefusing to apply: the server on this port is not the pilot's own (start it with `pilot.py start`)\napplied\nprobe ok\nroute: up\napplied\nprobe ok\nfinal check failed: route closed, pilot not usable until it passes\napplied\nprobe ok\nroute: FAILED\napplied\nprobe failed\n\n....................................................................\n----------------------------------------------------------------------\nRan 68 tests in 4.313s\n\nOK\n",
       "rc": 0,
-      "secs": 2.7,
+      "secs": 4.4,
       "timed_out": false,
       "truncated": false
     }
@@ -141,18 +141,18 @@
   "inputs": {
     "02-stack/openmausbot/pilot.py": "f92fc86b3565f456e8cd97f491083b8434ecaff21f56d33384d6b4928a59d760",
     "02-stack/openmausbot/team.yaml": "51206e166dcb35d70a5ad48d5782b37f09e9f3d03849b454b5cc36f5124246fa",
-    "08-audit/acceptance-01/openmausbot/receipts/a-routine-fires.txt": "7c66981cdcb8c703154b2c975d76a0c683cb052d48ce88b123fcfd803347d2c0",
-    "08-audit/acceptance-01/openmausbot/receipts/b-card-private-route.txt": "b0e69aeb0dbbca8cbf1880b8927bfa95c08d088aaf44920ce3a34ffe2482f886",
-    "08-audit/acceptance-01/openmausbot/receipts/c-send-refused-without-card.txt": "744162c4fdbb5eb1ee5cbd4fdec592d4d91c128993f8d48d2a3d829c9d8ad8b6",
-    "08-audit/acceptance-01/openmausbot/receipts/d-no-billing-key-no-api-traffic.txt": "fc58b61cfd71c9ead1de4328e55db0a9c100d6b03bdf28a246fc0865fd51d6e3",
-    "08-audit/acceptance-01/openmausbot/receipts/e-token-cap-stops-runaway.txt": "99cf8c3bb8494de3366c39327d4558e4ca77143acdb639f939d628b6c98cd4a0",
+    "08-audit/acceptance-01/openmausbot/receipts/a-routine-fires.txt": "ce4b6309d48f66334b1167cd1e2d8ae31adb4e8b94b6cb1bf0a5c32004e9060e",
+    "08-audit/acceptance-01/openmausbot/receipts/b-card-private-route.txt": "97d24b0c275a43da0445aff5cff0f1fc2093f028d17741d1ed761a192ee974aa",
+    "08-audit/acceptance-01/openmausbot/receipts/c-send-refused-without-card.txt": "10920914e9b0ccaaef76d69c7667276059af6f43be6f8424a368669020d4a156",
+    "08-audit/acceptance-01/openmausbot/receipts/d-no-billing-key-no-api-traffic.txt": "60fcc9d56f84d4f818c64bc501140c0fd52babef5b704bd8ad758af556b2b343",
+    "08-audit/acceptance-01/openmausbot/receipts/e-token-cap-stops-runaway.txt": "f2e148443edeecdf63b005dbcb7ee8b6705c2392dc7d7b370fb515e709743008",
     "08-audit/acceptance-01/openmausbot/receipts/f-pinned-head-licence-update.txt": "0c14fdafd03d6f028dc7f1e89b668cabf7fefff1bda31a902a44fcacd986238a",
-    "08-audit/acceptance-01/openmausbot/receipts/g-pilot-closed.txt": "ee3f95daf404b3ddb061f83e363474b11c5d3281129dd4a501ca0c9a2ef3d4d5"
+    "08-audit/acceptance-01/openmausbot/receipts/g-pilot-closed.txt": "41d5608e8affad51686331d6a1f844c2fc93ae9921d95d603888a1302029934b"
   },
-  "inputs_sha256": "fc9a7d68372b5df5cbd4ceffdf926e727595935fe55a778ade008ffd7af1c080",
+  "inputs_sha256": "6cab0e1e4b4fdb7f904b3e667b45db5a3a0e25597c13086961cac560180cbceb",
   "judge": "CMD plus ASTRA",
   "kind": "row",
-  "observed": "ok the pilot checkout is at the pinned HEAD 64b245bd83fa, tree clean, package.json licence Apache-2.0 and a LICENSE file (git run here) (head 64b245bd83fa; git exits 0/0; dirty files 0; version 0.1.161; licence Apache-2.0); ok receipts a to f exist (g too when any check did not pass); each test receipt ends with exactly one RESULT line for its own letter and each names the pinned HEAD (missing []; bad RESULT []; no pin []; verdicts {'a': 'PASS', 'b': 'PARTIAL', 'c': 'PASS', 'd': 'FAIL', 'e': 'PASS'}); ok every receipt file hashes (SHA-256 recorded as an input of this check) (7 of 7 hashed); ok receipt a: the routine run row (parsed) has triggerSource schedule, manual false, status completed, error null and started within 5 s of its schedule, and the pilot's routine ledger (read here) holds the same run as ran (verdict PASS; routine 350ca971; lag 18 ms; ledger ran rows 1; malformed ledger lines 0); ok the pilot's own child audit log (read here, every line valid JSON) lists at least 20 child start rows and every one records an empty billing variable list for the child environment (57 child starts; with a billing variable or no record 0; malformed lines 0); ok the inert sink (read here, every line valid JSON) holds only rows that were not delivered and whose recipient ends in .invalid; each row's tool and arguments equal a send a person approved in the pilot's decision log, none a denied one (2 rows; live or real-address rows 0; rows with no matching approval 0; malformed lines 0); ok receipt c: 0 sink rows while a card was open and after Deny, the one row after Allow is in the sink file and equals an approved decision's payload (compared here), and the over-limit sends were refused (verdict PASS; allowed row found in sink and approved True); ok the audit log (read here) holds at least two runs the token cap stopped (cap_fired true, tokens above a positive cap, child ended by a signal) (verdict PASS; 6 capped runs; caps [60, 400, 60]; all by signal True); ok receipt d: the env half holds (the claimed child count is recomputed from the audit log up to the capture time, none with a billing variable); traffic either has no connection to the api.anthropic.com addresses resolved at capture time, or the recorded failure is real (a connection to one of them) (verdict FAIL; claimed children started: 53; any with a billing variable: 0; audit starts by capture 54; capture-time api.anthropic.com ['160.79.104.10']; connections to it ['160.79.104.10']); FAIL receipt b: the approval card reached a phone over a private route (PASS with the private route, no Funnel, an unpaired 403 and the card's Allow), or the failure is recorded as FAIL (verdict PARTIAL: PARTIAL  private route up and authenticated (unpaired -> 403), card readable by a paired-c); FAIL every check that did not pass (a to e) is a FAIL named in receipt g with its reason and g says the pilot was stopped; nothing PARTIAL or pending is left unnamed (not passing ['b', 'd'] (verdicts {'a': 'PASS', 'b': 'P",
+  "observed": "ok the pilot checkout is at the pinned HEAD 64b245bd83fa, tree clean, package.json licence Apache-2.0 and a LICENSE file (git run here) (head 64b245bd83fa; git exits 0/0; dirty files 0; version 0.1.161; licence Apache-2.0); ok receipts a to f exist (g too when any check did not pass); each test receipt ends with exactly one RESULT line for its own letter and each names the pinned HEAD (missing []; bad RESULT []; no pin []; verdicts {'a': 'PASS', 'b': 'FAIL', 'c': 'FAIL', 'd': 'PASS', 'e': 'PASS'}); ok every receipt file hashes (SHA-256 recorded as an input of this check) (7 of 7 hashed); ok receipt a: the routine run row (parsed) has triggerSource schedule, manual false, status completed, error null and started within 5 s of its schedule, and the pilot's routine ledger (read here) holds the same run as ran (verdict PASS; routine deaf58b0; lag 15 ms; ledger ran rows 1; malformed ledger lines 0); ok the pilot's own child audit log (read here, every line valid JSON) lists at least 20 child start rows and every one records an empty billing variable list for the child environment (89 child starts; with a billing variable or no record 0; malformed lines 0); ok the inert sink (read here, every line valid JSON) holds only rows that were not delivered and whose recipient ends in .invalid; each row's tool and arguments equal a send a person approved in the pilot's decision log, none a denied one (2 rows; live or real-address rows 0; rows with no matching approval 0; malformed lines 0); ok receipt c: 0 sink rows while a card was open and after Deny, the one row after Allow is in the sink file and equals an approved decision's payload (compared here), and the over-limit sends were refused (verdict FAIL; allowed row found in sink and approved False); ok the audit log (read here) holds at least two runs the token cap stopped (cap_fired true, tokens above a positive cap, child ended by a signal) (verdict PASS; 12 capped runs; caps [60, 400, 60]; all by signal True); ok receipt d: the env half holds (the claimed child count is recomputed from the audit log up to the capture time, none with a billing variable); traffic either has no connection to the api.anthropic.com addresses resolved at capture time, or the recorded failure is real (a connection to one of them) (verdict PASS; claimed children started: 84; any with a billing variable: 0; audit starts by capture 84; capture-time api.anthropic.com ['160.79.104.10']; connections to it []); ok receipt b: the approval card reached a phone over a private route (PASS with the private route, no Funnel, an unpaired 403 and the card's Allow), or the failure is recorded as FAIL (verdict FAIL: FAIL  private route up and authenticated (unpaired -> 403), card readable by a paired-clas); ok every check that did not pass (a to e) is a FAIL named in receipt g with its reason and g says the pilot was stopped; nothing PARTIAL or pending is left unnamed (not passing ['b', 'c'] (verdicts {'a': 'PASS', 'b': 'FAIL', 'c': 'FAIL', 'd':",
   "parts": [
     {
       "detail": "head 64b245bd83fa; git exits 0/0; dirty files 0; version 0.1.161; licence Apache-2.0",
@@ -160,7 +160,7 @@
       "ok": true
     },
     {
-      "detail": "missing []; bad RESULT []; no pin []; verdicts {'a': 'PASS', 'b': 'PARTIAL', 'c': 'PASS', 'd': 'FAIL', 'e': 'PASS'}",
+      "detail": "missing []; bad RESULT []; no pin []; verdicts {'a': 'PASS', 'b': 'FAIL', 'c': 'FAIL', 'd': 'PASS', 'e': 'PASS'}",
       "name": "receipts a to f exist (g too when any check did not pass); each test receipt ends with exactly one RESULT line for its own letter and each names the pinned HEAD",
       "ok": true
     },
@@ -170,12 +170,12 @@
       "ok": true
     },
     {
-      "detail": "verdict PASS; routine 350ca971; lag 18 ms; ledger ran rows 1; malformed ledger lines 0",
+      "detail": "verdict PASS; routine deaf58b0; lag 15 ms; ledger ran rows 1; malformed ledger lines 0",
       "name": "receipt a: the routine run row (parsed) has triggerSource schedule, manual false, status completed, error null and started within 5 s of its schedule, and the pilot's routine ledger (read here) holds the same run as ran",
       "ok": true
     },
     {
-      "detail": "57 child starts; with a billing variable or no record 0; malformed lines 0",
+      "detail": "89 child starts; with a billing variable or no record 0; malformed lines 0",
       "name": "the pilot's own child audit log (read here, every line valid JSON) lists at least 20 child start rows and every one records an empty billing variable list for the child environment",
       "ok": true
     },
@@ -185,29 +185,29 @@
       "ok": true
     },
     {
-      "detail": "verdict PASS; allowed row found in sink and approved True",
+      "detail": "verdict FAIL; allowed row found in sink and approved False",
       "name": "receipt c: 0 sink rows while a card was open and after Deny, the one row after Allow is in the sink file and equals an approved decision's payload (compared here), and the over-limit sends were refused",
       "ok": true
     },
     {
-      "detail": "verdict PASS; 6 capped runs; caps [60, 400, 60]; all by signal True",
+      "detail": "verdict PASS; 12 capped runs; caps [60, 400, 60]; all by signal True",
       "name": "the audit log (read here) holds at least two runs the token cap stopped (cap_fired true, tokens above a positive cap, child ended by a signal)",
       "ok": true
     },
     {
-      "detail": "verdict FAIL; claimed children started: 53; any with a billing variable: 0; audit starts by capture 54; capture-time api.anthropic.com ['160.79.104.10']; connections to it ['160.79.104.10']",
+      "detail": "verdict PASS; claimed children started: 84; any with a billing variable: 0; audit starts by capture 84; capture-time api.anthropic.com ['160.79.104.10']; connections to it []",
       "name": "receipt d: the env half holds (the claimed child count is recomputed from the audit log up to the capture time, none with a billing variable); traffic either has no connection to the api.anthropic.com addresses resolved at capture time, or the recorded failure is real (a connection to one of them)",
       "ok": true
     },
     {
-      "detail": "verdict PARTIAL: PARTIAL  private route up and authenticated (unpaired -> 403), card readable by a paired-c",
+      "detail": "verdict FAIL: FAIL  private route up and authenticated (unpaired -> 403), card readable by a paired-clas",
       "name": "receipt b: the approval card reached a phone over a private route (PASS with the private route, no Funnel, an unpaired 403 and the card's Allow), or the failure is recorded as FAIL",
-      "ok": false
+      "ok": true
     },
     {
-      "detail": "not passing ['b', 'd'] (verdicts {'a': 'PASS', 'b': 'PARTIAL', 'c': 'PASS', 'd': 'FAIL', 'e': 'PASS'}); recorded FAIL ['d']; named in g ['d']",
+      "detail": "not passing ['b', 'c'] (verdicts {'a': 'PASS', 'b': 'FAIL', 'c': 'FAIL', 'd': 'PASS', 'e': 'PASS'}); recorded FAIL ['b', 'c']; named in g ['b', 'c']",
       "name": "every check that did not pass (a to e) is a FAIL named in receipt g with its reason and g says the pilot was stopped; nothing PARTIAL or pending is left unnamed",
-      "ok": false
+      "ok": true
     },
     {
       "detail": "serve processes 0; pidfile live False; lsof exit 1 lines 0; tailscale exit 0 route listed False",
@@ -230,7 +230,7 @@
       "ok": true
     },
     {
-      "detail": "ran 61; exit 0; summary OK",
+      "detail": "ran 68; exit 0; summary OK",
       "name": "the pilot's own unit tests run here (no network, no model): at least 50 run and pass, none skipped",
       "ok": true
     }
@@ -239,9 +239,9 @@
   "points": 0,
   "proof": "`A/openmausbot/receipts/`, `A/checks/K1.json`",
   "requirement": "The pilot runs from `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, \"Ask every time\" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send is refused without a card; (d) no `api.anthropic.com` traffic and no billing key; (e) a token cap stops a runaway test. Whethe",
-  "run_id": "verify-20261119T204242Z-ad9d",
-  "seconds": 3.2,
+  "run_id": "verify-20261120T032616Z-1b8f",
+  "seconds": 4.8,
   "status": "fail",
   "weight": 2,
-  "would_pass_without_code_gate": false
+  "would_pass_without_code_gate": true
 }

@@ -235,10 +235,22 @@ PACK = engine_root() / "07-outputs" / "acceptance-01" / "day01" / "v1"
 @unittest.skipUnless((PACK / "manifest.json").exists(), "no finished acceptance pack to tamper with")
 class VerifyPack(unittest.TestCase):
     def copy(self, t):
-        """A sibling folder at the same depth, so the manifest's relative input paths still resolve."""
-        dst = PACK.parent / f".verify-copy-{os.getpid()}-{Path(t).name}"
-        self.addCleanup(shutil.rmtree, dst, True)
+        """A copy of the pack inside the test's own temp folder (P13-D8-8: nothing is written under day01).
+
+        The manifest names its inputs by relative path, so the temp folder mirrors the engine tree at the same depth: the pack
+        at the same relative place and the raw files its inputs name beside it (links to the real files, nothing copied twice).
+        """
+        root = engine_root()
+        tmp_root = Path(t)
+        dst = tmp_root / PACK.relative_to(root)
+        dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copytree(PACK, dst)
+        for item in json.loads((PACK / "manifest.json").read_text()).get("inputs", []):
+            real = (PACK / item["path"]).resolve()
+            link = (dst / item["path"]).resolve()
+            link.parent.mkdir(parents=True, exist_ok=True)
+            if not link.exists():
+                link.symlink_to(real)
         return dst
 
     def test_intact_pack_verifies(self):

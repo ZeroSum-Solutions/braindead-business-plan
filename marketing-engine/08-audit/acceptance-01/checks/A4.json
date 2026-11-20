@@ -1,15 +1,15 @@
 {
-  "actor": "engine verify (verify-20261119T204242Z-ad9d)",
+  "actor": "engine verify (verify-20261120T032848Z-56d1)",
   "artefacts": [],
-  "blocker": "every video and audio file in assets/generated and assets/audio, and every still, is indexed: 2 not indexed: ['assets/generated/p05-daily-v1/footage/clip.mp4', 'assets/generated/p05-safe-zone-proof.mp4']; README.md indexes every asset by ID and SHA-256: 4 of 4 assets lack their ID or SHA-256 in README.md: ['ast_1c48c6995b277184b1f0', 'ast_5c64f958a3f0aaf5347f', 'ast_7501ab0efcc7ac80ed0b']",
+  "blocker": "CODE gate: confirmation review of the final bytes: no Sol transcript on file inside the repo",
   "check_file": "08-audit/checks/A4.py",
-  "checked_at": "2026-11-19T20:43:02Z",
+  "checked_at": "2026-11-20T03:28:49Z",
   "code_gate": {
     "check_sha256": "1266fb188c1e6c75a4d222105337d181fef0cf6d3b6528d563add60fce630ca9",
     "core_ok": false,
-    "core_reason": "BLOCK findings against this file are still open: ['P13-CL-3', 'P13-CL-4', 'P13-CG-3', 'P13-daylib-qc']",
-    "ok": true,
-    "reason": "all listed findings closed"
+    "core_reason": "the verifier core changed since its Sol review: ['03-pipelines/verify/astra.py', '03-pipelines/verify/capmeasure.py', '03-pipelines/verify/checklib.py', '03-pipelines/verify/cli.py', '03-pipelines/verify/codegate.py', '03-pipelines/verify/ctx.py']",
+    "ok": false,
+    "reason": "confirmation review of the final bytes: no Sol transcript on file inside the repo"
   },
   "command": "bin/engine verify A4",
   "commands": [
@@ -21,8 +21,8 @@
         "assets",
         "verify"
       ],
-      "output_sha256": "0d2b5afbd0a247f3404fd984e2dc2b1f4697dbfa9f55779415dae0dd20bc8f6a",
-      "output_tail": "{\n  \"indexed\": 4,\n  \"mismatched\": 0,\n  \"missing\": 0,\n  \"ok\": true,\n  \"problems\": [],\n  \"verified\": 4\n}\n",
+      "output_sha256": "63a274e6119dedccab0218f4fa3ca5aed32d1aeb36105d030d9b559c8421e892",
+      "output_tail": "{\n  \"indexed\": 6,\n  \"mismatched\": 0,\n  \"missing\": 0,\n  \"ok\": true,\n  \"problems\": [],\n  \"verified\": 6\n}\n",
       "rc": 0,
       "secs": 0.1,
       "timed_out": false,
@@ -35,7 +35,7 @@
         "init.defaultBranch=main",
         "init",
         "-q",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a4-git-zt6zu5vg"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a4-git-2g0h_o2q"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -48,7 +48,7 @@
       "argv": [
         "git",
         "-C",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a4-git-zt6zu5vg",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a4-git-2g0h_o2q",
         "-c",
         "core.excludesFile=/dev/null",
         "check-ignore",
@@ -56,8 +56,8 @@
         "--no-index",
         "data/engine.sqlite"
       ],
-      "output_sha256": "f08e619c4f883bd6b1d9c2e494b886ee183c27addd4c80903276af902e6553e3",
-      "output_tail": ".gitignore:14:data/engine.sqlite\tdata/engine.sqlite\n",
+      "output_sha256": "35776103a9649868865eeedaf77b701ad6e9718a05cdb08a8c3f34f05fdc6c6f",
+      "output_tail": ".gitignore:15:data/engine.sqlite\tdata/engine.sqlite\n",
       "rc": 0,
       "secs": 0.0,
       "timed_out": false,
@@ -67,7 +67,7 @@
       "argv": [
         "git",
         "-C",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a4-git-zt6zu5vg",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a4-git-2g0h_o2q",
         "-c",
         "core.excludesFile=/dev/null",
         "check-ignore",
@@ -86,7 +86,7 @@
       "argv": [
         "git",
         "-C",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a4-git-zt6zu5vg",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a4-git-2g0h_o2q",
         "-c",
         "core.excludesFile=/dev/null",
         "check-ignore",
@@ -105,7 +105,7 @@
       "argv": [
         "git",
         "-C",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a4-git-zt6zu5vg",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a4-git-2g0h_o2q",
         "-c",
         "core.excludesFile=/dev/null",
         "check-ignore",
@@ -113,8 +113,8 @@
         "--no-index",
         "04-agents/judges/script/anchors-private/a.json"
       ],
-      "output_sha256": "bdd6e30df9cbf8b1ddfa93048e466e4c6ad9cf772ff8f240ad1df7848ae099db",
-      "output_tail": ".gitignore:18:04-agents/judges/*/anchors-private/\t04-agents/judges/script/anchors-private/a.json\n",
+      "output_sha256": "098ef7ba66809402d622e0fa6ba79570229a24286f9f908cdea02f7458711ccd",
+      "output_tail": ".gitignore:19:04-agents/judges/*/anchors-private/\t04-agents/judges/script/anchors-private/a.json\n",
       "rc": 0,
       "secs": 0.0,
       "timed_out": false,
@@ -207,23 +207,25 @@
   ],
   "id": "A4",
   "inputs": {
-    ".gitignore": "04f033283463b9e9e6f578f5c17fbcfc365f1995f64febbdc99be3b85a1b3f66",
-    "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/assets/INDEX.json": "ce3aba988b8e9105eca8bfbe1f5d0560bdf9cf5b10bbb111febc1c8fab48c922",
+    ".gitignore": "0f7889cca49907dae29290265be89cc0a5df7ad6d52a218b1476ce5122cfe691",
+    "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/assets/INDEX.json": "e90e4f2702851a590fbf57143aedf132ed08991249a416659163551be3b47e3b",
     "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/audio/product-bed-25s.m4a": "c95e9ad903503256fdd82354aba9557af1f2b853f488bca4e54bf39ff295e09f",
     "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/audio/product-bed-65s.m4a": "0e2f4e07b94d813a976d97738d0ba00368258679cc874ce8f59de90691aca1bf",
     "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/broll-01/clip.mp4": "b692585003dea0588c0cae9a74127bf37fc40757b7c33f1b8375aa4b58f73b74",
+    "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-daily-v1/footage/clip.mp4": "b51e3a6cb33e5953c78ca6e91d9f89b415d05d7e4e643f6e0f70fc461a74dbf5",
+    "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-safe-zone-proof.mp4": "341ed7bef82ccf5ad79c251d03913143d3bcc5c9b7cebda2b628f8c0052d69e6",
     "01-plan/SPEC.md": "ccdfd882fd7ff8ca9a2bf54320b18676528492eb31e872f420facc55c6cce0f1",
     "02-stack/STACK.md": "b5fac8b049b6f7ebc49245bdd75b03f040ece1e1d791d26b81185292fe25dda3",
     "02-stack/versions.lock.json": "e6acefa34d5632b5b0004a097b92761f15876d0e6b49a9d758dac6ade826895e",
     "03-pipelines/doctor/golden/golden.mp4": "7a53bc47f26a96d48f1639d5bb09acf8a0c7ad7ea538e582156f6569f7b58abe",
-    "04-agents/ROUTING.md": "3978bc89e8e5710d855dcd93b8ef0717505e45b2c3cb8d56c4d1273303430c30",
-    "04-agents/routing.json": "982b5ffb8968c05765797d21f86f6819f8499a714bc4ae58862a717567679174",
-    "README.md": "440b67c75b52092ae9f27a7f11b042d729b8fe41bf3f5a55c3f33a7b83db128b"
+    "04-agents/ROUTING.md": "72434e2a8702ebde578535a0138cff2c2c4570a930344c34dc283d851fcaba99",
+    "04-agents/routing.json": "e176d9497d9cae4e18560fc5b91814b10a5094eb376f62db62ae2d3c374f479e",
+    "README.md": "cb04569bbdc65ea058b3df411034cb8813f0410f969a58d36eb580c2308345f6"
   },
-  "inputs_sha256": "bd13d86e44c2064d71c4994b0ef9405a4026c85f61154dc12fee4e0cf02b9a24",
+  "inputs_sha256": "cea79866cabc6abf845015802576dfa94058c103971887aa1ff0a54826398a08",
   "judge": "FILE",
   "kind": "row",
-  "observed": "ok the SPEC 9 folder map exists (parsed from SPEC 9) (65 paths, missing []; runtime-only, not required: ['07-outputs/daily', '07-outputs/digest', '07-outputs/calendar', '07-outputs/dashboard', 'data/inbox.txt']); ok assets/INDEX.json lists each asset with a unique ID, a path and a SHA-256 (4 entries); ok every indexed asset file is present and re-hashes to its SHA-256 (4 re-hashed); FAIL every video and audio file in assets/generated and assets/audio, and every still, is indexed (2 not indexed: ['assets/generated/p05-daily-v1/footage/clip.mp4', 'assets/generated/p05-safe-zone-proof.mp4']); ok engine assets verify agrees: every indexed file hashes right, none missing (verified 4 of 4, missing 0); FAIL README.md indexes every asset by ID and SHA-256 (4 of 4 assets lack their ID or SHA-256 in README.md: ['ast_1c48c6995b277184b1f0', 'ast_5c64f958a3f0aaf5347f', 'ast_7501ab0efcc7ac80ed0b']); ok README.md names the folders and the verify command (4704 chars); ok .gitignore excludes data/engine.sqlite (git check-ignore exit 0: .gitignore:14:data/engine.sqlite); ok .gitignore excludes assets/raw/ (git check-ignore exit 0: .gitignore:2:/assets); ok .gitignore excludes assets/renders/ (git check-ignore exit 0: .gitignore:2:/assets); ok .gitignore excludes 04-agents/judges/*/anchors-private/ (git check-ignore exit 0: .gitignore:18:04-agents/judges/*/anchors-private/); ok the repo ignores data/engine.sqlite and tracks nothing there (check-ignore exit 0; tracked ); ok the repo ignores 04-agents/judges/script/anchors-private/x.json and tracks nothing there (check-ignore exit 0; tracked ); ok the repo ignores assets and tracks nothing there (check-ignore exit 0; tracked ); ok STACK.md names every pinned tool in a row with a fallback (11 tools; no fallback row for []); ok ROUTING.md names every routing.json model with its fallback (17 models; wrong or missing: [])",
+  "observed": "ok the SPEC 9 folder map exists (parsed from SPEC 9) (65 paths, missing []; runtime-only, not required: ['07-outputs/daily', '07-outputs/digest', '07-outputs/calendar', '07-outputs/dashboard', 'data/inbox.txt']); ok assets/INDEX.json lists each asset with a unique ID, a path and a SHA-256 (6 entries); ok every indexed asset file is present and re-hashes to its SHA-256 (6 re-hashed); ok every video and audio file in assets/generated and assets/audio, and every still, is indexed (0 not indexed: []); ok engine assets verify agrees: every indexed file hashes right, none missing (verified 6 of 6, missing 0); ok README.md indexes every asset by ID and SHA-256 (0 of 6 assets lack their ID or SHA-256 in README.md: []); ok README.md names the folders and the verify command (5824 chars); ok .gitignore excludes data/engine.sqlite (git check-ignore exit 0: .gitignore:15:data/engine.sqlite); ok .gitignore excludes assets/raw/ (git check-ignore exit 0: .gitignore:2:/assets); ok .gitignore excludes assets/renders/ (git check-ignore exit 0: .gitignore:2:/assets); ok .gitignore excludes 04-agents/judges/*/anchors-private/ (git check-ignore exit 0: .gitignore:19:04-agents/judges/*/anchors-private/); ok the repo ignores data/engine.sqlite and tracks nothing there (check-ignore exit 0; tracked ); ok the repo ignores 04-agents/judges/script/anchors-private/x.json and tracks nothing there (check-ignore exit 0; tracked ); ok the repo ignores assets and tracks nothing there (check-ignore exit 0; tracked ); ok STACK.md names every pinned tool in a row with a fallback (11 tools; no fallback row for []); ok ROUTING.md names every routing.json model with its fallback (17 models; wrong or missing: [])",
   "parts": [
     {
       "detail": "65 paths, missing []; runtime-only, not required: ['07-outputs/daily', '07-outputs/digest', '07-outputs/calendar', '07-outputs/dashboard', 'data/inbox.txt']",
@@ -231,37 +233,37 @@
       "ok": true
     },
     {
-      "detail": "4 entries",
+      "detail": "6 entries",
       "name": "assets/INDEX.json lists each asset with a unique ID, a path and a SHA-256",
       "ok": true
     },
     {
-      "detail": "4 re-hashed",
+      "detail": "6 re-hashed",
       "name": "every indexed asset file is present and re-hashes to its SHA-256",
       "ok": true
     },
     {
-      "detail": "2 not indexed: ['assets/generated/p05-daily-v1/footage/clip.mp4', 'assets/generated/p05-safe-zone-proof.mp4']",
+      "detail": "0 not indexed: []",
       "name": "every video and audio file in assets/generated and assets/audio, and every still, is indexed",
-      "ok": false
+      "ok": true
     },
     {
-      "detail": "verified 4 of 4, missing 0",
+      "detail": "verified 6 of 6, missing 0",
       "name": "engine assets verify agrees: every indexed file hashes right, none missing",
       "ok": true
     },
     {
-      "detail": "4 of 4 assets lack their ID or SHA-256 in README.md: ['ast_1c48c6995b277184b1f0', 'ast_5c64f958a3f0aaf5347f', 'ast_7501ab0efcc7ac80ed0b']",
+      "detail": "0 of 6 assets lack their ID or SHA-256 in README.md: []",
       "name": "README.md indexes every asset by ID and SHA-256",
-      "ok": false
+      "ok": true
     },
     {
-      "detail": "4704 chars",
+      "detail": "5824 chars",
       "name": "README.md names the folders and the verify command",
       "ok": true
     },
     {
-      "detail": "git check-ignore exit 0: .gitignore:14:data/engine.sqlite",
+      "detail": "git check-ignore exit 0: .gitignore:15:data/engine.sqlite",
       "name": ".gitignore excludes data/engine.sqlite",
       "ok": true
     },
@@ -276,7 +278,7 @@
       "ok": true
     },
     {
-      "detail": "git check-ignore exit 0: .gitignore:18:04-agents/judges/*/anchors-private/",
+      "detail": "git check-ignore exit 0: .gitignore:19:04-agents/judges/*/anchors-private/",
       "name": ".gitignore excludes 04-agents/judges/*/anchors-private/",
       "ok": true
     },
@@ -310,9 +312,9 @@
   "points": 0,
   "proof": "`A/checks/A4.json`",
   "requirement": "The folder map of SPEC 9 exists. `README.md` and `assets/INDEX.json` index every asset by ID and SHA-256. `.gitignore` excludes `data/engine.sqlite`, `assets/raw/`, `assets/renders/` and the private anchors folder. `02-stack/STACK.md` and `04-agents/ROUTING.md` name every tool and model with its fallback.",
-  "run_id": "verify-20261119T204242Z-ad9d",
-  "seconds": 0.2,
+  "run_id": "verify-20261120T032848Z-56d1",
+  "seconds": 0.3,
   "status": "fail",
   "weight": 2,
-  "would_pass_without_code_gate": false
+  "would_pass_without_code_gate": true
 }

@@ -23,7 +23,11 @@ from _lib.hashing import sha256_json
 
 from judge import core, panel
 
-TYPES = ("script", "email", "aeo", "digest", "still", "video")
+TYPES = ("script", "email", "aeo", "digest", "still", "video", "motion")
+# Types the panel judges for another row, outside RUBRIC I2 (which names video, still, script, email and AEO): motion is
+# judged for D7 (the motion blocks' contact sheet). It is calibrated and judged like any type but does not gate
+# `i2_all_types_pass`.
+NON_I2_TYPES = ("motion",)
 RIGHTS = "internal study only: third-party anchors are kept as URL and notes (frames and text git-ignored); not redistributed"
 
 

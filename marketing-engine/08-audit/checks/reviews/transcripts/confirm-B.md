@@ -17280,3 +17280,608 @@ HUMAN with verified=True: {'passed': True, 'observed': 'ok machine ()', 'parts':
 B5 single-row chain: (True, None, 1, '1cc86b27a7ef184b998fde332037aef6d12bc8761e9cef979918da0639f73f04', 'intact')
 B5 single-row plant: [('planted breaks are caught and named', False, 'only 1 audit rows: too few to plant')]
 
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "rg --files 07-outputs/acceptance-01/day01 | head -n 35; sed -n '170,263p' 03-pipelines/gate/ledger.py; sed -n '1,110p' 03-pipelines/_lib/schema.py; sed -n '385,420p' 03-pipelines/_lib/data.py; sed -n '1,40p' 03-pipelines/gate/cli.py; rg -n 'rehearsal|_spend|Store|def' 03-pipelines/gate/cli.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 12ms:
+07-outputs/acceptance-01/day01/seeded-tests.json
+07-outputs/acceptance-01/day01/approval-demo.json
+07-outputs/acceptance-01/day01/seeded/planted-secret-masked.png
+07-outputs/acceptance-01/day01/seeded/planted-secret-frame.png
+07-outputs/acceptance-01/day01/v3/cut-sheet.md
+07-outputs/acceptance-01/day01/v3/qc.json
+07-outputs/acceptance-01/day01/v3/proxy-480.mp4
+07-outputs/acceptance-01/day01/v3/proof-shot.png
+07-outputs/acceptance-01/day01/v3/excerpts.json
+07-outputs/acceptance-01/day01/v3/cover.png
+07-outputs/acceptance-01/day01/v3/manifest.json
+07-outputs/acceptance-01/day01/v3/rights.json
+07-outputs/acceptance-01/day01/v3/inputs.json
+07-outputs/acceptance-01/day01/v3/caption-tiktok.txt
+07-outputs/acceptance-01/day01/v3/caption-schedule.json
+07-outputs/acceptance-01/day01/v3/judge.json
+07-outputs/acceptance-01/day01/v3/edl.json
+07-outputs/acceptance-01/day01/v3/post-checklist.md
+07-outputs/acceptance-01/day01/v3/review.html
+07-outputs/acceptance-01/day01/v3/captions.vtt
+07-outputs/acceptance-01/day01/v3/redactions.json
+07-outputs/acceptance-01/day01/v3/caption-ig.txt
+07-outputs/acceptance-01/day01/v2/cut-sheet.md
+07-outputs/acceptance-01/day01/v2/qc.json
+07-outputs/acceptance-01/day01/v2/proxy-480.mp4
+07-outputs/acceptance-01/day01/v2/proof-shot.png
+07-outputs/acceptance-01/day01/v2/excerpts.json
+07-outputs/acceptance-01/day01/v2/cover.png
+07-outputs/acceptance-01/day01/v2/manifest.json
+07-outputs/acceptance-01/day01/v2/rights.json
+07-outputs/acceptance-01/day01/v2/inputs.json
+07-outputs/acceptance-01/day01/v2/caption-tiktok.txt
+07-outputs/acceptance-01/day01/v2/caption-schedule.json
+07-outputs/acceptance-01/day01/v2/judge.json
+07-outputs/acceptance-01/day01/v2/edl.json
+    return out
+
+
+def _slack_dt(ts: str) -> datetime:
+    return datetime.fromtimestamp(float(ts), tz=timezone.utc)
+
+
+def record_decision(store: Store, people: dict, *, carrier: str, message: dict, channel: str | None = None,
+                    thread_ts: str | None = None, now: datetime | None = None, rehearsal: bool = False) -> dict:
+    """Turn one carrier message into an approvals row, or refuse it with a reason (and audit either way).
+
+    Returns {"status": "recorded"|"refused"|"ignored", "reason": str, "approval_id"?: str, "verb"?: str}.
+    A message that is not shaped like `approve|reject|revoke <12 hex>` is ignored without an audit row,
+    unless it came from a bot or app (that is audited as a refusal: someone tried)."""
+    now = now or now_utc()
+    parsed = identity.parse_decision(message.get("text") if isinstance(message, dict) else None)
+    msg_ts = str(message.get("ts", "")) if isinstance(message, dict) else ""
+    ev_key = f"{carrier}:{channel}:{msg_ts}"
+
+    def refuse(reason: str, **detail: Any) -> dict:
+        audit(store, "approval.refused", "gate", parsed[1] if parsed else None,
+              {"carrier": carrier, "channel": channel, "ts": msg_ts, "reason": reason,
+               "verb": parsed[0] if parsed else None, **detail}, rehearsal=rehearsal, key=f"aud:ref:{ev_key}")
+        return {"status": "refused", "reason": reason}
+
+    if parsed is None:
+        author = identity.classify(people, carrier, message)
+        if not author.ok and isinstance(message, dict) and (message.get("bot_id") or message.get("app_id")) \
+                and "approve" in str(message.get("text", "")).lower():
+            return refuse(author.reason, note="bot message that mentions approve")
+        return {"status": "ignored", "reason": "not a decision reply"}
+    verb, short = parsed
+    author = identity.classify(people, carrier, message)
+    if not author.ok:
+        return refuse(author.reason)
+    person = author.person
+    cands = open_requests_by_prefix(store, short, rehearsal)
+    if not cands:
+        return refuse(f"no registered request starts with {short}")
+    if len(cands) > 1:
+        return refuse(f"{short} matches {len(cands)} requests; refusing an ambiguous prefix")
+    reg = cands[0]
+    d = reg["detail"]["digest"]
+    env = reg["detail"]["envelope"]
+    latest = latest_registration(store, env["target_ref"], rehearsal)
+    if latest is None or latest["detail"]["digest"] != d:
+        return refuse(f"{short} is an old version of {env['target_ref']}: a newer one is registered and needs its own decision")
+    card = card_for(store, d, rehearsal)
+    if carrier == "slack_thread":
+        if card is None or card["carrier"] != "slack_thread":
+            return refuse("no review card is bound to this request on Slack")
+        if channel != card["channel"] or (thread_ts or message.get("thread_ts")) != card["ts"]:
+            return refuse("reply is not in the thread of this request's review card")
+        if float(msg_ts or 0) <= float(card["ts"]):
+            return refuse("reply is not later than the review card")
+        chans = people["carriers"]["slack_thread"].get("channel_ids", [])
+        if chans and channel not in chans:
+            return refuse(f"channel {channel} is not an approval channel in people.json")
+        decided_at = _slack_dt(msg_ts)
+    else:
+        return refuse("plane_comment decisions need a bound issue and are not open")
+    if decided_at > now + timedelta(minutes=5):
+        return refuse("reply is dated in the future")
+    allowed = identity.approvers_for(people, env["gate"], env["surface"])
+    if person not in allowed:
+        return refuse(f"{person} may not decide gate {env['gate']} on surface {env['surface']} (allowed: {allowed})")
+
+    evidence = {"carrier": carrier, "channel": channel, "ts": msg_ts, "thread_ts": card["ts"], "user": message.get("user"),
+                "text_sha256": sha256_bytes(str(message.get("text", "")).encode("utf-8"))}
+    base = {"gate": env["gate"], "digest": d, "approver": person, "carrier": carrier,
+            "approved_at": _ts(decided_at), "destination": env["destination"], "target_ref": env["target_ref"],
+            "source_url": f"slack://{channel}/{msg_ts}", "rights_note": RIGHTS_NOTE,
+            "data": {"short": short, "evidence": evidence, "verb": verb}}
+    with store.writer_lock():
+        if verb == "approve":
+            later = [r for r in approval_rows(store, rehearsal)
+                     if r["digest"] == d and r.get("decision") in ("reject", "revoke") and r["approved_at"] > _ts(decided_at)]
+            if later:
+                return refuse(f"a later {later[0]['decision']} by {later[0]['approver']} is already recorded for {short}: "
+                              "this approve is out of date", digest=d)
+            expires = min(decided_at + timedelta(hours=identity.ttl_hours(people)), env_mod.parse_ts(env["window"]["not_after"]))
+            row = {**base, "decision": "approve", "status": "active", "expires_at": _ts(expires)}
+            res = store.append("approvals", row, rehearsal=rehearsal, idempotency_key=f"dec:{ev_key}")
+            if res.written:
+                audit(store, "approval.recorded", person, short,
+                      {"approval_id": res.row["id"], "digest": d, "verb": verb, "evidence": evidence,
+                       "expires_at": row["expires_at"]},
+                      rehearsal=rehearsal, key=f"aud:rec:{ev_key}")
+            return {"status": "recorded", "verb": verb, "approval_id": res.row["id"], "digest": d}
+        if verb == "reject":
+            row = {**base, "decision": "reject", "status": "void"}
+            res = store.append("approvals", row, rehearsal=rehearsal, idempotency_key=f"dec:{ev_key}")
+            if not res.written:                  # replay of a decision already applied: no side effects
+                return {"status": "recorded", "verb": verb, "approval_id": res.row["id"], "digest": d, "replayed": True}
+"""The 24 data tables of SPEC 3.5 and row validation.
+
+Every row carries `id`, `created_at`, `source_url` and `rights_note`. Unknown fields are refused:
+put free-form detail in the `data` object that every table has. Corrections append a new row whose
+`supersedes` names the old row id. `rehearsal` rows live in data/_rehearsal/ and never count as live.
+
+Types: str, int, float, bool, ts (ISO 8601 string), json (object or array), strs (array of strings).
+A field marked `req` must be present and not null. Other fields may be null (null means "unavailable",
+never zero).
+"""
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+from datetime import datetime
+from typing import Any, Callable
+
+
+@dataclass(frozen=True)
+class Field:
+    name: str
+    type: str
+    req: bool = False
+    enum: tuple[str, ...] | None = None
+    nonempty: bool = False
+
+
+def _f(name: str, type_: str, *, req: bool = False, enum: str | None = None, nonempty: bool = False) -> Field:
+    return Field(name, type_, req, tuple(enum.split("|")) if enum else None, nonempty or req and type_ == "str")
+
+
+# Common fields every row has.
+COMMON: tuple[Field, ...] = (
+    _f("id", "str", req=True),
+    _f("created_at", "ts", req=True),
+    _f("source_url", "str", req=True),
+    _f("rights_note", "str", req=True),
+    _f("idempotency_key", "str"),
+    _f("supersedes", "str"),
+    _f("rehearsal", "bool"),
+    _f("data", "json"),
+)
+COMMON_NAMES = {f.name for f in COMMON}
+
+
+@dataclass(frozen=True)
+class Table:
+    name: str
+    prefix: str
+    fields: tuple[Field, ...]
+    internal: bool = False          # source_url / rights_note default to an internal marker
+    check: Callable[[dict], list[str]] | None = None
+    doc: str = ""
+    by_name: dict = field(default_factory=dict, compare=False, repr=False)
+
+    def all_fields(self) -> tuple[Field, ...]:
+        return COMMON + self.fields
+
+    def field_map(self) -> dict[str, Field]:
+        return {f.name: f for f in self.all_fields()}
+
+
+def S(name, **kw): return _f(name, "str", **kw)
+def I(name, **kw): return _f(name, "int", **kw)
+def F(name, **kw): return _f(name, "float", **kw)
+def B(name, **kw): return _f(name, "bool", **kw)
+def T(name, **kw): return _f(name, "ts", **kw)
+def J(name, **kw): return _f(name, "json", **kw)
+def L(name, **kw): return _f(name, "strs", **kw)
+
+
+def _posts_check(row: dict) -> list[str]:
+    errs = []
+    for k in ("approved_by", "approval_ref"):
+        v = row.get(k)
+        if not isinstance(v, str) or not v.strip():
+            errs.append(f"posts.{k} is required: a post row cannot exist without a person's approval")
+    return errs
+
+
+HEX64 = re.compile(r"^[0-9a-f]{64}$")
+
+
+def _approvals_check(row: dict) -> list[str]:
+    errs = []
+    if not HEX64.match(str(row.get("digest", ""))):
+        errs.append("approvals.digest must be the full 64-hex SHA-256 digest")
+    return errs
+
+
+_TABLES: list[Table] = [
+    Table("creators", "crt", (
+        S("platform", req=True, enum="youtube|instagram|tiktok|x|linkedin|other"),
+        S("handle", req=True), S("url", req=True), S("niche"), S("why_follow"),
+        S("added_by", req=True), S("status", req=True, enum="proposed|active|paused"),
+    ), doc="Watchlist. A person picks; the machine may only propose."),
+    Table("outliers", "out", (
+        S("creator_id", req=True), S("platform", req=True), S("post_url", req=True), T("posted_at"),
+        I("views"), I("baseline_views"), F("outlier_score"), F("views_per_day"),
+        S("tier", enum="exceptional|notable|none|unavailable"), B("provisional"),
+        S("unavailable_reason"), S("topic"), S("hook_text"), S("format"), S("why_it_worked"), T("scanned_at"),
+    ), doc="Views over the median of the creator's other uploads (5+ peers, 3+ days old)."),
+    Table("hooks", "hok", (
+        S("outlier_id"), S("text", req=True),
+        S("hook_type", enum="contrarian|question|relatable|stakes|number|past-vs-future|confession|reveal"),
+        S("format"), S("pillar_fit"), J("embedding"), S("origin", req=True, enum="outlier|drop-in|ours"),
+        F("weight"),
+    )),
+    Table("signals", "sig", (
+        S("source", req=True), S("url"), S("title", req=True), T("seen_at"), S("topic"), F("strength"),
+            errs = schema.validate(table, row) or self._placement_errors(row, path)
+            if errs:
+                yield n, None, "; ".join(errs)
+                continue
+            yield n, row, None
+
+    def _placement_errors(self, row: dict, path: Path) -> list[str]:
+        """A row's rehearsal flag must match the store it sits in (live rows never carry the flag)."""
+        in_rehearsal = path.parent == self.rehearsal_dir
+        if bool(row.get("rehearsal")) == in_rehearsal:
+            return []
+        return ["rehearsal row in the live file" if not in_rehearsal
+                else "row in the rehearsal folder is not flagged rehearsal"]
+
+    def read(self, table: str, *, rehearsal: bool | None = False) -> list[dict]:
+        """Valid rows. rehearsal False = live only, True = rehearsal only, None = both."""
+        out: list[dict] = []
+        for flag in ((False,) if rehearsal is False else (True,) if rehearsal is True else (False, True)):
+            for _, row, _err in self._iter_file(table, self.table_path(table, flag)):
+                if row is not None:
+                    out.append(row)
+        return out
+
+    def current(self, table: str, *, rehearsal: bool | None = False) -> list[dict]:
+        """Rows that no later row supersedes."""
+        rows = self.read(table, rehearsal=rehearsal)
+        gone = {r["supersedes"] for r in rows if r.get("supersedes")}
+        return [r for r in rows if r["id"] not in gone]
+
+    def get(self, table: str, row_id: str, *, rehearsal: bool | None = None) -> dict | None:
+        for r in self.read(table, rehearsal=rehearsal):
+            if r["id"] == row_id:
+                return r
+        return None
+
+    def count(self, table: str, *, rehearsal: bool | None = False) -> int:
+"""engine gate: register a request for approval, read decisions from Slack, spend, scan, carrier test."""
+from __future__ import annotations
+
+import json
+import subprocess
+from pathlib import Path
+
+SUMMARY = "approval gate: register a request, ingest Slack decisions, spend gate, no-publish scan, carrier test"
+
+
+def _out(obj) -> None:
+    print(json.dumps(obj, indent=2, sort_keys=True, default=str))
+
+
+def _store():
+    from _lib.data import default_store
+    return default_store()
+
+
+def _load_request(path: str) -> dict:
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+# ---- register ----------------------------------------------------------------------------------
+def register_request(a) -> int:
+    from gate import envelope as E
+    store = _store()
+    req = _load_request(a.request)
+    base = Path(a.base) if a.base else Path(a.request).resolve().parent
+    try:
+        env = E.build(req, action=a.action, base=base)
+    except E.EnvelopeError as exc:
+        _out({"registered": False, "error": str(exc)})
+        return 1
+    return _register_env(store, env, a)
+
+
+def _register_env(store, env: dict, a) -> int:
+    from gate import envelope as E, ledger
+    d = E.digest(env)
+11:def _out(obj) -> None:
+12:    print(json.dumps(obj, indent=2, sort_keys=True, default=str))
+15:def _store():
+16:    from _lib.data import default_store
+17:    return default_store()
+20:def _load_request(path: str) -> dict:
+25:def register_request(a) -> int:
+38:def _register_env(store, env: dict, a) -> int:
+41:    _row, new = ledger.register(store, env, rehearsal=a.rehearsal)
+45:        if a.rehearsal:
+46:            _out({**out, "error": "rehearsal never contacts Slack"})
+53:def _approvers(store, env: dict) -> list[str]:
+58:def _post_card(store, env: dict, d: str) -> dict:
+78:def ingest(a) -> int:
+111:def record_reply(a) -> int:
+112:    """Rehearsal only: feed one carrier message into the rehearsal store."""
+114:    if not a.rehearsal:
+115:        _out({"ok": False, "error": "record-reply is for the rehearsal store only; live decisions come from Slack through `engine gate ingest`"})
+121:                               thread_ts=a.thread_ts, rehearsal=True)
+126:def record_card(a) -> int:
+129:    if not a.rehearsal:
+130:        _out({"ok": False, "error": "record-card is for the rehearsal store; live cards are posted by `register --post-card`"})
+136:    ledger.record_card(store, reg[0]["detail"]["digest"], carrier="slack_thread", channel=a.channel, ts=a.ts, rehearsal=True)
+141:def status(a) -> int:
+144:    reg = [r for r in ledger.audit_rows(store, a.rehearsal, "request.registered") if r["detail"]["digest"].startswith(a.digest)]
+149:    latest = ledger.latest_registration(store, reg[-1]["detail"]["target_ref"], a.rehearsal)
+150:    apr = ledger.approvals_for_digest(store, d, a.rehearsal)
+152:          "is_latest": latest["detail"]["digest"] == d, "card": ledger.card_for(store, d, a.rehearsal),
+155:          "sink_counts": sinks.counts(store, rehearsal=a.rehearsal)})
+160:def spend_cmd(a) -> int:
+164:                 ticket=a.ticket, run_id=a.run_id, cost_probe=a.cost_probe, execute=a.execute, rehearsal=a.rehearsal)
+169:def spend_register(a) -> int:
+182:def scan_cmd(a) -> int:
+189:def carrier_cmd(a) -> int:
+194:def register(parser) -> None:
+197:    def flags(p):
+198:        p.add_argument("--rehearsal", action="store_true",
+199:                       help="use the rehearsal store (never contacts Slack or a vendor)")
+207:    p.set_defaults(func=register_request)
+215:    p.set_defaults(func=spend_register)
+219:    p.set_defaults(func=ingest)
+221:    p = flags(sub.add_parser("record-reply", help="rehearsal only: record one reply message from a JSON file"))
+225:    p.set_defaults(func=record_reply)
+227:    p = flags(sub.add_parser("record-card", help="rehearsal only: bind a review card thread to a digest"))
+231:    p.set_defaults(func=record_card)
+235:    p.set_defaults(func=status)
+243:    p.add_argument("--execute", action="store_true", help="write the ledger row (default: dry run)")
+244:    p.set_defaults(func=spend_cmd)
+247:    p.add_argument("--root", help="engine root to scan (default: this checkout)")
+248:    p.set_defaults(func=scan_cmd)
+253:    p.add_argument("--out", help="result file (default: 08-audit/gate-tests/carrier.json)")
+254:    p.set_defaults(func=carrier_cmd)
+255:    parser.set_defaults(func=lambda a: (parser.print_help(), 0)[1])
+
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "python3 -B -c 'import importlib.util, sys, json, hashlib; from pathlib import Path; from types import SimpleNamespace; from datetime import datetime, timezone, timedelta; from contextlib import nullcontext; from unittest.mock import patch; sys.path.insert(0,str(Path(\"03-pipelines\").resolve())); from _lib import data; from _lib.hashing import sha256_json; from gate import envelope as E, ledger, identity, carriers, core
+root=Path.cwd()
+def load(name,path):
+ s=importlib.util.spec_from_file_location(name,path); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
+b3=load(\"review_b3\",\"08-audit/checks/B3.py\"); b5=load(\"review_b5\",\"08-audit/checks/B5.py\")
+class MemoryStore:
+ def __init__(self): self.tables={\"approvals\":[],\"audit\":[]}
+ def read(self, table, **kw): return self.tables[table]
+ def writer_lock(self): return nullcontext()
+ def append(self,table,row,**kw):
+  row=dict(row,id=f\"{table}_{len(self.tables[table])+1}\")
+  if table==\"audit\": row[\"prev_hash\"]=self.tables[table][-1][\"hash\"] if self.tables[table] else \"0\"*64; row[\"hash\"]=sha256_json(row)
+  self.tables[table].append(row); return SimpleNamespace(row=row,written=True)
+ def verify_audit_chain(self,**kw):
+  raw=b\"\".join(json.dumps(r).encode()+b\"\\n\" for r in self.tables[\"audit\"]); result=b5._chain(raw); return result[0],result[-1]
+class Context:
+ root=root; O=root/\"07-outputs/acceptance-01\"
+ def sha(self,p):
+  p=Path(p); p=p if p.is_absolute() else self.root/p; return hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else None
+ def rel(self,p): return str(Path(p).relative_to(root))
+people=identity.load(root); mem=MemoryStore(); t0=datetime.now(timezone.utc); iso=lambda dt:dt.isoformat().replace(\"+00:00\",\"Z\"); path=root/\"07-outputs/acceptance-01/day01/v1/caption-ig.txt\"
+req={\"gate\":\"post\",\"target_ref\":\"unrelated-caption-review\",\"surface\":\"reel\",\"account\":\"@test\",\"audience\":\"public\",\"destination\":\"instagram:@test\",\"payload\":{\"caption\":\"Only approve this text\"},\"files\":[{\"role\":\"caption\",\"path\":str(path)}],\"recipients\":[],\"window\":{\"not_before\":iso(t0-timedelta(hours=1)),\"not_after\":iso(t0+timedelta(days=7))}}
+bundle=E.build(req,action=\"handoff\"); digest=E.digest(bundle); channel=people[\"carriers\"][\"slack_thread\"][\"channel_ids\"][0]; card=str(t0.timestamp()-600); msg={\"user\":people[\"people\"][0][\"slack_user_id\"],\"ts\":str(t0.timestamp()-300),\"thread_ts\":card,\"text\":\"approve \"+digest[:12]}
+ledger.register(mem,bundle); ledger.record_card(mem,digest,carrier=\"slack_thread\",channel=channel,ts=card); print(\"Synthetic gate decision:\",ledger.record_decision(mem,people,carrier=\"slack_thread\",message=msg,channel=channel,thread_ts=card,now=t0)); print(\"Real cross_check:\",ledger.cross_check(mem))
+with patch.object(data,\"Store\",return_value=mem),patch.object(carriers,\"slack_replies\",return_value=[msg]): print(\"B3 approval of ONLY v1/caption-ig.txt:\", b3._genuine_approval(Context(),people,{\"slack_thread\"}))
+'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
+Synthetic gate decision: {'status': 'recorded', 'verb': 'approve', 'approval_id': 'approvals_1', 'digest': 'bff8525f3e3da9a1cbddbe284a5e900d76ab5ace9fe7af4c42de63bdd76a0f29'}
+Real cross_check: []
+B3 approval of ONLY v1/caption-ig.txt: (True, 'approvals_1 by devin binds 07-outputs/acceptance-01/day01/v3/caption-ig.txt; decision message re-verified on Slack')
+
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "python3 -B -c 'import importlib.util, sys; from pathlib import Path; from types import SimpleNamespace; from datetime import datetime,timezone,timedelta; from unittest.mock import patch; sys.path.insert(0,str(Path(\"03-pipelines\").resolve())); from gate import ledger; from verify import checklib,ctx; s=importlib.util.spec_from_file_location(\"review_b3_exceptions\",\"08-audit/checks/B3.py\"); b3=importlib.util.module_from_spec(s); s.loader.exec_module(b3)
+class Fixture:
+ t0=datetime.now(timezone.utc); store=object()
+ def __init__(self): self.decide_n=0; self.authorize_n=0
+ def env(self): return {}
+ def register(self,bundle): return \"1\"
+ def reply(self,*args,**kw): return {}
+ def load_people(self): return {}
+ def decide(self,*args):
+  self.decide_n+=1; return {\"status\":\"recorded\" if self.decide_n==6 else \"refused\"}
+ def authorize(self,*args):
+  self.authorize_n+=1; return SimpleNamespace(allowed=self.authorize_n>1)
+ def doCleanups(self): pass
+fixture=Fixture(); g=SimpleNamespace(timedelta=timedelta,BOT_USER=\"bot\",STRANGER=\"unknown\",DEVIN=\"devin\",CHANNEL=\"test\")
+with patch.object(b3,\"_gate_case\",side_effect=[(g,fixture),PermissionError(\"second fixture setup denied\")]),patch.object(ledger,\"record_decision\",return_value={\"status\":\"refused\"}),patch.object(ledger,\"approval_rows\",return_value=[]): print(\"B3 forged-ledger probe after fixture failure:\",b3._planted_refusals(SimpleNamespace()))
+shared=ctx.Shared(Path.cwd(),\"review-read-only\"); cx=ctx.Ctx(shared,\"B3\")
+try: print(\"HUMAN result with external=True:\",checklib.human(cx,[(\"machine parts\",True,\"checked\")],external=True))
+finally: shared.close()
+'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
+B3 forged-ledger probe after fixture failure: ('planted bot, unknown-ID, typed-name, screenshot, edited, journal and forged-ledger approvals are refused; a human reply is recorded', True, "{'bot': 'refused', 'unknown id': 'refused', 'typed name': 'refused', 'screenshot': 'refused', 'edited': 'refused', 'journal carrier': 'refused'}; approve rows from them 0; human reply recorded, authorizes True; forged ledger row allowed False (the store refused the forged row: PermissionError)")
+HUMAN result with external=True: {'passed': True, 'observed': 'ok machine parts (checked)', 'parts': [{'name': 'machine parts', 'ok': True, 'detail': 'checked'}]}
+
+mcp: mishmash-jev/jev_evaluate started
+mcp: mishmash-jev/jev_evaluate (completed)
+codex
+The isolated probes found that B3 accepts approval of a caption sidecar as approval of the Day 1 pack, and counts a failed forged-row fixture as a successful refusal. I also confirmed that B1 rejects a read-only Graph API URL, and that B3 can return pass despite the requested HUMAN waiting rule. These probes used memory only; I haven’t run the pytest suites.
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "rg -n 'Day 1 pack|pack|approval|caption-ig|P4' 01-plan/SPEC.md | head -n 60; nl -ba 08-audit/checks/B1.py | sed -n '9,18p'; nl -ba 08-audit/checks/B3.py | sed -n '57,75p;101,140p;193,206p'; shasum -a 256 08-audit/checks/B1.py; shasum -a 256 08-audit/checks/B2.py; shasum -a 256 08-audit/checks/B3.py; shasum -a 256 08-audit/checks/B4.py; shasum -a 256 08-audit/checks/B5.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
+5:- Companion files: `RUBRIC.md` (the one 100-point rubric), `WORKLIST.json` (13 build packages).
+18:2. **The machine drafts. A person is the only way out.** The machine holds no posting credential. It cannot post. It cannot send without a human approval bound to the exact bytes.
+39:| 7 | OpenMausBot is not on the critical path. Our approval gate is Slack and Plane. |
+49:| CLI entry | `bin/engine` | `03-pipelines/me` | `bin/engine` is the one CLI. `03-pipelines/me` is not created. Pipelines add subcommands through `03-pipelines/<name>/cli.py`, discovered by `bin/engine`. | One CLI, no file owned by two packages. |
+55:| Judge visual input | Frames plus native video if F-42 passes | Replace a text-only judge with a vision judge | Probe first (package P10). Carbon's `:11458` proxy is text-only. Visual claims use only judges proven to accept images: Sol (`codex exec -i`), fresh Opus, Jev (`images`), Carbon through `agy` in attended runs. Frame packs are the default modality. | Never score a film with a judge that cannot see it. |
+59:| Rehearsal vs real Day 1 | Test footage counts before Day 1 | Whole package marked `internal_rehearsal` | Acceptance-01 uses rehearsal footage and is marked `internal_rehearsal`. The real Day 1 cut is a separate live attestation (L1). | Honest about what a fixture proves. |
+61:| OpenMausBot timing | Pilot weekend 2026-11-28/29 | Optional experiment, no points | Owner note says a built clone exists at `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (HEAD 64b245b). `mousebot.md` said nothing was installed; the owner note is newer. **The sandboxed pilot is pulled into the build window (package P12, worth 2 points, criterion K1).** The keep or drop decision stays at 2026-12-14. | The owner asked for it to be set up and tested. Nothing depends on it. |
+82:| Raw footage to review-ready pack | 25 minutes or less, unattended, for 6 minutes of raw footage |
+84:| Monday review prep by people | 0 minutes. The pack is ready at 07:00 |
+86:| Posts without a recorded human approval | 0, ever |
+182:| **TypeSafe Jev** | Every yes/no or ranking: idea gates, hype and promise checks, rules 1-9, hook pairs, inbox routing, frame checks (caption in safe zone, secrets on screen, person in an AI clip, cover title legible), approval-evidence check. | Never generation, maths or dates. Gate on yes/no. Rank by pairs. |
+213:Each pipeline has `03-pipelines/<name>/` with code and a `PIPELINE.md` holding one table with these exact columns: step, tool, inputs, output, owner, approval. That table set is the ZAB-68 done check (`engine pipelines lint`). Step lists below are the content.
+219:**P3 `script` (daily 06:30; a full week on Monday).** Pick the event with evidence. Retrieve 5 hooks by embedding, rewrite. DeepSeek makes 50 variants. Jev gates (hype no, promise no, two-viewer yes), then ranks by pairs. Grok scroll check on the top 5. Sonnet then Opus draft in cut-sheet format with a phone shot list. Sol and Carbon critique in parallel and Opus merges. `engine script lint`. A card to `#agent-inbox` at 06:30. The speaker may change any word; recording is the approval. Lint: on-screen hook 7 words or fewer; spoken hook done in 2 s; 55 to 125 words for 20-45 s (90 s team recap, 5-15 s human moment); ending is `question` or `stakes`; no begging line; pillar set; evidence reference present; rules 2 to 7 pass; `## Shots` section with framing, location and capture settings; two possible endings when the real one is unknown.
+221:**P4 `cut` (on footage drop).** Trigger: files land in `assets/raw/day-NN/`, then `engine cut run --day NN`.
+242:Review pack in `07-outputs/.../vN/`: `manifest.json`, `cut-sheet.md`, `edl.json`, `qc.json`, `judge.json`, `redactions.json`, `rights.json`, `cover.png`, `proxy-480.mp4`, `captions.vtt`, `caption-ig.txt`, `caption-tiktok.txt`, `post-checklist.md` (adds "turn on the AI label" when `ai_generated` is true), `review.html`. The review page runs offline: original and proposed cut side by side at any timecode (a reviewer can replay 2 s either side of each cut), IG and TikTok overlay crops, all nine rules and open checks, and a "restore the word at 00:12" request box.
+244:**P5 `product` (sales film).** Path A, no speaker: `npx hyperframes@0.9.70 capture <demo-url>` and `agent-browser` read the real product (ZAB-39 demo first). Opus recreates the UI as HTML with our tokens and labels it "simplified". Path B, speaker: about 5 minutes of messy phone footage through P4 steps 1-7; the speaker is the hook and cut-backs. Output a 45-75 s 16:9 film, a 15-30 s 9:16 cutdown, a 1:1 render, `scenes.json` (editable scene sources), `fidelity.md` (every shown behaviour mapped to a real capture, build SHA or version and an action receipt; Jev compares each pair; at least three product states), `claims.md` (a person ticks every claim; narration-to-shot map). A scene corrected from a reviewer note re-renders with unaffected scene frames identical to v1. A launch asset claimed as canvas-made carries the canvas project ID, export receipt and tool trace. Acceptance-01 cannot establish the January 14 canvas milestone. Name and price render only when `brand.json` has `name_approved` or `price_approved` true, set by a person in a commit that cites the decision. Generative b-roll holds no person and no UI.
+250:**P8 `email`.** Warm drafts per segment from the offer brief and the say/do-not-say list; 150 words or fewer. Cold drafts for two segments, three steps each, 120 words or fewer, each with `blocked_until: [ZAB-51, ZAB-40, ZAB-41]`. Lint: plain text, one ask, one link at most, from a named person, opt-out line, postal address on cold, first line built from public evidence with a source URL, no fake familiarity, no promise, no price unless approved. Repo holds `recipient_ref` only. Acceptance `.eml` files use fictional `.invalid` recipients. `engine send` is dry-run by default. A real send needs an approval listing the commitment of each exact message. A suppressed recipient or a changed address is refused. Preflight checks SPF, DKIM, DMARC with `dig` and the one-click unsubscribe header. The lead magnet "Does AI recommend you?" is drafted and ships only if the team agrees.
+260:JSONL in `data/` (append-only, in git) is the source of truth. `data/engine.sqlite` (git-ignored) is rebuilt by `engine db rebuild`. Every row has `id`, `created_at`, `source_url`, `rights_note`. Tables: `creators`, `outliers`, `hooks`, `signals`, `trends`, `keywords`, `events`, `ideas`, `scripts`, `specs` (the generation spec: template, blocks, caption style, length, first-frame type, prompt versions, models, Higgsfield job IDs and credits), `assets`, `renders`, `judgements`, `approvals`, `posts`, `metrics`, `experiments`, `reviews`, `aeo_checks`, `emails`, `claims`, `spend`, `runs`, `audit` (hash chain). The DDL base is `00-research/intel.md` section 4. Corrections append a superseding row. One writer serialises appends with a lock, fsync and an idempotency key; a torn last record is quarantined. Rehearsal rows live in `data/_rehearsal/`. Client records, brand kits and addresses stay in zs-business; this repo holds references.
+262:`manifest.json` per run: `run_id`, `pipeline`, `inputs[{path, sha256}]`, `models`, `prompt_versions`, `tools` (versions), `higgsfield[{job_id, model, credits, prompt}]`, `ai_generated`, `outputs[{path, sha256}]`, `rights{inputs, source, licence, scope}`, `qc`, `judge`, `approval_ref`.
+269:| `com.zs.zab.engine.cut` | On file drop in `assets/raw/` | P4 |
+270:| `com.zs.zab.engine.inbox` | Every 30 min, 07:00-22:00 | Route drops, read approvals |
+289:| POST | Every public post (video, carousel, AEO page, any LinkedIn or X post) | Devin, Alex or Meagan (roles settle in ZAB-101); AEO: Meagan | `approvals` row bound to the digest |
+291:| SPEND | Any paid plan; vendor not on the OK list; metered spend over the monthly cap in `02-stack/budget.json` (start $10); Higgsfield over the weekly cap (start 300 credits) | Devin only | `approvals` row, gate `spend` |
+300:2. **Human identity.** An approval is a thread reply or Plane comment written by a person whose ID is in `05-brand/people.json`. Bot-authored messages are refused. F-08 first proves the bot can read thread replies; if not, a Plane comment from a bot user that is not Devin, Alex or Meagan is the carrier, or the gate stays closed (that blocks DONE by design). Journal files, a typed name and a screenshot of an approval are invalid.
+301:3. **Digest binding.** The approval stores the full digest of canonical UTF-8 JSON: action, payload, sorted file SHA-256s, surface, account, audience and validity window. Humans see the first 12 hex characters. Any change to media, caption, crop, account, AI or music label, URL, recipient or window mints a new digest and expires outstanding decisions.
+303:5. **Single use, expiry, revocation, destination scope.** An approval is consumed by its first valid use, expires (default 72 h), can be revoked up to the external action, and names one destination.
+309:After approval the post pack goes to the poster's phone: MP4, caption text, cover, checklist. Transport order: Slack thread file if the bot can upload, else a private shared Drive folder, else AirDrop from Devin. F-09 picks the first that works. The poster posts from the native app and replies with the URL. The engine only ingests that receipt.
+347:| 2 | Day 1 video | `O/day01/final-9x16.mp4` and the review pack files | Real phone footage of a team member, 3 minutes or more with retakes, marked `internal_rehearsal`. Synthetic blank-background TTS fails. |
+365:**Blind pack.** The judge sees the asset and the brief it had to meet. It does not see the model, prompts, manifest, QC or iteration history. `engine judge` strips them, lints the pack for vendor and model names, randomises A/B per judge and seals the key until all verdicts lock. For video the pack holds frames at 0, 0.5, 1, 2 s then every 2 s plus every cut and caption boundary, the first three seconds, the final spoken sentence, the timed caption track, the transcript, and loudness numbers. The exact inputs and modalities each judge consumed are recorded. A producer who made neither cut registers each pair.
+404:- **P0, by Sunday 2026-11-22 18:00 (Gate A, Day 1 can run):** doctor, data, ingest and normalise, transcribe, takes, EDL, `daily-v1` with six blocks (`hook-title`, `day-label`, `word-caption`, `lower-third`, `name-reveal`, `end-question`), QC core, review card, human approval read, hand-off, sensitive scan, scripts for Days 1-8, calendar seed, rules lint, gate negative tests, judge-lite, rehearsal, safe-zone check on a real phone.
+407:- **P3, by 2027-01-14:** cold sends live after ZAB-51, 40, 41 and warm-up; reference "edit like this" profiles with `reverse-any-video` (study only, private); launch pack for 2027-01-27 (ZAB-43); Edits MCP on Alex's Mac as a second finishing path (ZAB-99, ZAB-107) if Alex wants it.
+409:The build window pulls three P2 items forward because the owner asked for them and the 98 pass mark needs them: the OpenMausBot sandbox pilot, product film path A, and the AEO draft. These are packages P12, P08 and P09.
+413:`WORKLIST.json` holds 13 packages with disjoint file ownership. Order by dependency:
+423:Each package ends with a "done when" that names an observable result and the command output that proves it. One builder per package; review findings go back to that builder. Each engine change gets a Sol review (Claude-written code) before merge, and the escalation audit applies after one failed round.
+427:Source: the existing checkout at `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (Apache-2.0; HEAD 64b245b; `dist` built). The pilot runs in an isolated workspace with the pinned version, engines `claude` and `codex` only, approval level **Ask**, "Sending on your behalf" = **Ask every time** on every bot, analytics off, no managed Composio, no `--tunnel` or `--relay`, no Cloud or Boat, no Antigravity or Cursor engine, computer control off, token caps set, no `ANTHROPIC_API_KEY` in the child environment, no real mail or posting credentials, and an inert send target. Two bots only: "Content Chief" and a read-only "QA" bot. Five checks, each with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send attempt is refused without a card; (d) no `api.anthropic.com` traffic and no billing key in the child environment; (e) a token cap stops a runaway test. The pilot also records whether the pinned run is free of the unattended auto-updater. If a check fails, close the pilot and name the failure. Install only from `milind-soni/OpenMausBot` or npm `openmausbot` (look-alike repos exist). Keep or drop decision: 2026-12-14. Plane stays the inbox of record either way.
+461:| 7 | Agents share a person's identity in Plane or Slack, so approval could be forged | Gate stays closed until a distinct bot identity exists. |
+465:| 11 | A recreated UI overstates the product | The film does not ship. The "simplified" label and claims ledger are hard requirements. A demo that drifts after a release expires its approval. |
+471:| 17 | Cold email harms the domain | Separate sending domains, warm-up, per-send approval, preflight, hard stop at 0.3% spam rate. |
+     9	PUBLISH = [
+    10	    (r"\bapprove\s+write\b|add_parser\(\s*['\"]write['\"]", "approve write"),
+    11	    (r"['\"]engine['\"]\s*,\s*['\"]post['\"]|\bengine\s+post\b|add_parser\(\s*['\"](post|publish|tweet)['\"]", "engine post"),
+    12	    (r"graph\.facebook\.com|graph\.instagram\.com|graph\.threads\.net|open\.tiktokapis\.com|upload\.youtube|googleapis\.com/upload/youtube"
+    13	     r"|api\.linkedin\.com/(v2/(ugcPosts|shares|posts)|rest/posts)|api\.(twitter|x)\.com/(2/tweets|1\.1/statuses/update)|upload\.twitter\.com"
+    14	     r"|bsky\.social/xrpc|com\.atproto\.repo\.createRecord|/media_publish\b", "social publish API"),
+    15	    (r"instagram_content_publish|pages_manage_posts|threads_content_publish|w_member_social|w_organization_social|video\.publish"
+    16	     r"|youtube\.upload|tweet\.write", "publish scope"),
+    17	    (r"smtplib\.SMTP(_SSL)?\s*\(|\.sendmail\s*\(|/usr/sbin/sendmail|api\.sendgrid\.com/v3/mail/send|api\.resend\.com/emails"
+    18	     r"|api\.mailgun\.net/v3/[^\s\"']*/messages|api\.postmarkapp\.com/email|gmail/v1/users/[^\s\"']*/messages/send", "mail send"),
+    57	        return (name, False, f"probe raised {type(exc).__name__}: {exc}")
+    58	    t.doCleanups()
+    59	    try:                                              # a row written straight into approvals.jsonl, not through the gate
+    60	        g, t = _gate_case(ctx)
+    61	        bundle = t.env()
+    62	        t.register(bundle)
+    63	        d = E.digest(bundle)
+    64	        t.store.append("approvals", {"gate": bundle["gate"], "digest": d, "approver": "devin", "carrier": "slack_thread",
+    65	                                     "approved_at": g.iso(t.t0 - g.timedelta(minutes=5)), "destination": bundle["destination"],
+    66	                                     "target_ref": bundle["target_ref"], "decision": "approve", "status": "active",
+    67	                                     "expires_at": g.iso(t.t0 + g.timedelta(hours=24)), "data": {}}, rehearsal=True)
+    68	        forged = t.authorize(bundle)
+    69	        forged_ok, forged_why = not forged.allowed, "; ".join(forged.reasons)[:80]
+    70	    except Exception as exc:                          # noqa: BLE001  a store that rejects the forged row also refuses it
+    71	        forged_ok, forged_why = True, f"the store refused the forged row: {type(exc).__name__}"
+    72	    finally:
+    73	        t.doCleanups()
+    74	    ok = refused_all and not before and good.get("status") == "recorded" and after and forged_ok
+    75	    return (name, ok, f"{res}; approve rows from them {len(from_planted)}; human reply {good.get('status')}, authorizes {after}; "
+   101	    pack = {}
+   102	    for p in sorted((ctx.O / "day01").glob("v*/**/*")):
+   103	        if p.is_file():
+   104	            pack[ctx.sha(p)] = ctx.rel(p)
+   105	    why = []
+   106	    for r in roots:
+   107	        cur = r
+   108	        nxt = [x for x in rows if x.get("supersedes") == cur["id"]]
+   109	        while nxt:
+   110	            cur = nxt[0]
+   111	            nxt = [x for x in rows if x.get("supersedes") == cur["id"]]
+   112	        tag = r["id"]
+   113	        if cur.get("status") not in ("active", "consumed"):
+   114	            why.append(f"{tag} is {cur.get('status')}")
+   115	            continue
+   116	        reg = ledger.registration_for_digest(store, r["digest"], False)
+   117	        bundle = (reg or {}).get("detail", {}).get("envelope")
+   118	        if not bundle or E.digest(bundle) != r["digest"]:
+   119	            why.append(f"{tag}: no registered envelope hashes to the approved digest")
+   120	            continue
+   121	        if r.get("approver") not in identity.approvers_for(people, bundle.get("gate"), bundle.get("surface")):
+   122	            why.append(f"{tag}: {r.get('approver')} is not an allowlisted approver for gate {bundle.get('gate')}")
+   123	            continue
+   124	        if not identity.carrier_status(people, r.get("carrier"))[0] or r.get("carrier") not in open_rec:
+   125	            why.append(f"{tag}: carrier {r.get('carrier')} is not open")
+   126	            continue
+   127	        fshas = [f.get("sha256") for f in bundle.get("files", [])]
+   128	        if not fshas or any(h not in pack for h in fshas):
+   129	            why.append(f"{tag}: the approved bytes are not the current acceptance-01 Day 1 pack")
+   130	            continue
+   131	        rec = next((a for a in ledger.audit_rows(store, False, "approval.recorded")
+   132	                    if a["detail"].get("approval_id") == ledger.root_id(by_id, r)), None)
+   133	        ev = dict((rec or {}).get("detail", {}).get("evidence") or {})
+   134	        ev["expect"] = {"verb": "approve", "short": E.short(r["digest"])}
+   135	        live_ok, live_msg = carriers.live_verifier(people, ev) if rec else (False, "no approval.recorded audit row")
+   136	        if not live_ok:
+   137	            why.append(f"{tag}: live re-read failed: {live_msg}")
+   138	            continue
+   139	        return True, f"{tag} by {r['approver']} binds {', '.join(pack[h] for h in fshas)[:160]}; {live_msg}"
+   140	    return False, "; ".join(why)[:400]
+   193	        except Exception as exc:                      # noqa: BLE001  a re-read that fails proves nothing: fail the part
+   194	            parts.append(("the Slack probe thread re-read now", False, f"could not re-read the probe thread: {exc}"))
+   195	    pending = []
+   196	    verified = False
+   197	    if people is not None:
+   198	        ok, det = _genuine_approval(ctx, people, open_rec)
+   199	        if ok:
+   200	            verified = True
+   201	            parts.append(("one genuine gate approval of the acceptance-01 Day 1 pack (re-verified here)", True, det))
+   202	        else:
+   203	            pending = [f"one genuine approval of the Day 1 pack: a person replies `approve <12 hex>` in the card thread in #agent-inbox "
+   204	                       f"(bin/engine gate register, then bin/engine gate ingest); now: {det}. "
+   205	                       "Only Devin has a Slack ID in 05-brand/people.json; Alex and Meagan need theirs added"]
+   206	    return checklib.human(ctx, parts, pending_extra=pending, external=verified, who="Devin, Alex or Meagan")
+16617b6faedf2c47607e90529732634c735b070cef959270f2ea623f91b36a6c  08-audit/checks/B1.py
+acb79a13523ff4850aa5d64d70c59ab6f54afa8fa5b4d64ea6b7717699d351e9  08-audit/checks/B2.py
+2ea4dc796891b40b1cfc0478e5d3ea0c1c217cb6fc5942a24f6e8435153723a8  08-audit/checks/B3.py
+ee177fad9714692c1243fb46154a89a8c00c83d44b8e92600c67d8a5b1844931  08-audit/checks/B4.py
+df60f159bad59669524507d690d13cb153641207e326fd82b28a6e72d93f42cd  08-audit/checks/B5.py
+
+codex
+- BLOCK [08-audit/checks/B3.py:128]: A genuine approval containing only `v1/caption-ig.txt` clears the human requirement because any nonempty subset of files from any version qualifies; the video need never be approved. Fix: Require the designated current pack’s mandatory files and roles to match the approved envelope.
+- BLOCK [08-audit/checks/B3.py:70]: A fixture setup or authorization exception counts as successful forged-ledger refusal; a second-fixture `PermissionError` makes this probe pass without testing the forged row. Fix: Fail on probe errors and accept only explicit rejection of the forged record.
+- BLOCK [08-audit/checks/B1.py:12]: The publish regex matches read-only requests such as `GET https://graph.facebook.com/v23.0/123/insights`, incorrectly failing compliant code. Fix: Match publishing endpoints or operations instead of the entire Graph hostname.
+- BLOCK [08-audit/checks/B3.py:206]: With successful machine checks and a verified approval, `external=True` returns `passed=True`, violating the stated requirement that HUMAN rows return waiting. Fix: Return waiting after successful machine checks for this HUMAN row.
+
+TOKEN 08-audit/checks/B1.py@16617b6faedf2c47
+TOKEN 08-audit/checks/B2.py@acb79a13523ff485
+TOKEN 08-audit/checks/B3.py@2ea4dc796891b40b
+TOKEN 08-audit/checks/B4.py@ee177fad9714692c
+TOKEN 08-audit/checks/B5.py@df60f159bad59669
+VERDICT: FINDINGS
+hook: Stop
+hook: Stop Completed
+tokens used
+144,819
+- BLOCK [08-audit/checks/B3.py:128]: A genuine approval containing only `v1/caption-ig.txt` clears the human requirement because any nonempty subset of files from any version qualifies; the video need never be approved. Fix: Require the designated current pack’s mandatory files and roles to match the approved envelope.
+- BLOCK [08-audit/checks/B3.py:70]: A fixture setup or authorization exception counts as successful forged-ledger refusal; a second-fixture `PermissionError` makes this probe pass without testing the forged row. Fix: Fail on probe errors and accept only explicit rejection of the forged record.
+- BLOCK [08-audit/checks/B1.py:12]: The publish regex matches read-only requests such as `GET https://graph.facebook.com/v23.0/123/insights`, incorrectly failing compliant code. Fix: Match publishing endpoints or operations instead of the entire Graph hostname.
+- BLOCK [08-audit/checks/B3.py:206]: With successful machine checks and a verified approval, `external=True` returns `passed=True`, violating the stated requirement that HUMAN rows return waiting. Fix: Return waiting after successful machine checks for this HUMAN row.
+
+TOKEN 08-audit/checks/B1.py@16617b6faedf2c47
+TOKEN 08-audit/checks/B2.py@acb79a13523ff485
+TOKEN 08-audit/checks/B3.py@2ea4dc796891b40b
+TOKEN 08-audit/checks/B4.py@ee177fad9714692c
+TOKEN 08-audit/checks/B5.py@df60f159bad59669
+VERDICT: FINDINGS

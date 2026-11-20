@@ -510,7 +510,7 @@ def run(cfg: RunConfig, store: Store | None = None, log=print) -> dict:
         outlier_rows: dict[str, dict] = {}
         for s in outs:
             lab_ = labels.get(s.vid, {})
-            r = _append(store, "outliers", {
+            r = _upsert(store, "outliers", {
                 "creator_id": crow[s.creator["handle"]], "platform": "youtube", "post_url": s.entry["url"],
                 "posted_at": s.entry["published"], "views": s.score.views, "baseline_views": s.score.baseline,
                 "outlier_score": s.score.ratio, "views_per_day": s.score.views_per_day, "tier": s.score.tier,
@@ -519,7 +519,8 @@ def run(cfg: RunConfig, store: Store | None = None, log=print) -> dict:
                 "source_url": s.entry["url"], "rights_note": PUBLIC_RIGHTS,
                 "data": {"video_id": s.vid, "creator": s.creator["name"], "pool": s.score.pool,
                          "peer_count": s.score.peer_count, "age_days": s.score.age_days, "flags": s.flags,
-                         "pool_note": s.score.reason}}, f"out:{s.vid}:{today}", cfg, written)
+                         "pool_note": s.score.reason}}, f"out:{s.vid}:{today}", cfg, written,
+                       ("tier", "outlier_score", "views", "baseline_views"))
             outlier_rows[s.vid] = r
             obs.append({"kind": "outlier", "id": r["id"], "source_url": r["source_url"], "rights_note": r["rights_note"],
                         "title": r["hook_text"], "creator": s.creator["name"], "outlier_score": r["outlier_score"],

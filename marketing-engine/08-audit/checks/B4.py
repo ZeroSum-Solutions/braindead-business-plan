@@ -12,6 +12,13 @@ from datetime import datetime
 
 from verify import checklib
 
+
+# Lifecycle tests this row needs by name; pytest_part requires each to have run and passed.
+B4_REQUIRED = ("test_an_expired_approval_writes_nothing", "test_valid_at_71_hours_and_refused_at_73",
+               "test_ttl_never_passes_168_hours_whatever_people_json_says", "test_second_use_of_one_approval_is_refused",
+               "test_revoked_before_use_is_refused", "test_wrong_destination_through_the_action_writes_nothing",
+               "test_concurrent_sends_give_exactly_one_receipt", "test_eight_concurrent_handoffs_give_exactly_one_receipt")
+
 CALLERS = 8
 
 
@@ -122,7 +129,7 @@ def _race(ctx):
 def run(ctx):
     from gate import identity
     parts = [checklib.pytest_part(ctx, "pytest 08-audit/gate-tests/b4 (expired, consumed, revoked, wrong destination, concurrent)",
-                                  "08-audit/gate-tests/b4", min_tests=10)]
+                                  "08-audit/gate-tests/b4", min_tests=10, require=B4_REQUIRED)]
     ctx.sha("05-brand/people.json")
     ctx.sha("03-pipelines/gate/identity.py")
     try:

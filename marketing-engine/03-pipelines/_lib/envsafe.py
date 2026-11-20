@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import os
 import re
+import tempfile
 from urllib.parse import urlparse
 
 HOST_DENY: frozenset[str] = frozenset({"api.anthropic.com", "api.openai.com"})
@@ -27,6 +28,59 @@ _BASE_URL_NAME = re.compile(r"(BASE[_-]?URL|API[_-]?URL|ENDPOINT|API[_-]?HOST)$"
 _PROXY_NAME = re.compile(r"^(?:ALL|HTTPS?|FTP|SOCKS\d?|GRPC)_PROXY$", re.I)
 _BILLED_KEY_NAMES = ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "OPENAI_API_KEY", "OPENAI_ORG_ID",
                      "OPENAI_ADMIN_KEY")
+
+
+def mail_binaries() -> tuple[str, ...]:
+    """Names of the system mail senders, read from gate/forbidden.json (the scan's own data file, the one place the engine
+    names them). Raises when the file is unreadable: a child must never run with the mail commands unguarded."""
+    import json
+    from pathlib import Path
+    names = json.loads((Path(__file__).resolve().parent.parent / "gate" / "forbidden.json").read_text(encoding="utf-8")).get("mail_binaries")
+    if not (isinstance(names, list) and names and all(isinstance(n, str) and re.fullmatch(r"[A-Za-z0-9_.-]+", n) for n in names)):
+        raise RuntimeError("gate/forbidden.json has no mail_binaries list")
+    return tuple(names)
+
+
+_NOMAIL_BODY = "#!/bin/sh\necho 'engine: no mail sender exists here (rubric B1); nothing was sent' >&2\nexit 77\n"
+
+
+def nomail_dir() -> str | None:
+    """A directory of shims that refuse to send. Put first on a child's PATH, the system mail commands (mail_binaries)
+    resolve to a refusal instead of the real sender (macOS ships one in /usr/sbin). None when it cannot be made."""
+    d = os.path.join(tempfile.gettempdir(), f"zs-engine-nomail-{os.getuid()}")
+    try:
+        os.makedirs(d, mode=0o755, exist_ok=True)
+        st = os.stat(d)
+        if st.st_uid != os.getuid() or st.st_mode & 0o022:        # never trust a directory another user can write
+            return None
+        for name in mail_binaries():
+            f = os.path.join(d, name)
+            try:
+                with open(f, encoding="utf-8") as fh:
+                    ok = fh.read() == _NOMAIL_BODY and os.access(f, os.X_OK)
+            except OSError:
+                ok = False
+            if not ok:
+                tmp = f"{f}.{os.getpid()}.tmp"
+                with open(tmp, "w", encoding="utf-8") as fh:
+                    fh.write(_NOMAIL_BODY)
+                os.chmod(tmp, 0o755)
+                os.replace(tmp, f)
+        return d
+    except OSError:
+        return None
+
+
+def _mail_safe_path(path: str) -> str:
+    """PATH with the refusing shims first. When the shims cannot be made, every directory that holds a mail command
+    is dropped instead (fail closed)."""
+    d = nomail_dir()
+    if d is not None:
+        return d + os.pathsep + os.pathsep.join(x for x in path.split(os.pathsep) if x and x != d)
+    return os.pathsep.join(x for x in path.split(os.pathsep)
+                           if x and not any(os.path.exists(os.path.join(x, b)) for b in mail_binaries()))
+
+
 def is_secret_name(name: str) -> bool:
     return bool(_SECRET_NAME.search(name.upper()))
 
@@ -86,6 +140,8 @@ def clean_env(parent: dict | None = None, *, keep: tuple[str, ...] = (), extra: 
     child.setdefault("NO_COLOR", "1")
     for k, v in (extra or {}).items():
         child[k] = v
+    if child.get("PATH"):
+        child["PATH"] = _mail_safe_path(child["PATH"])
     billed_present = any(child.get(n) for n in _BILLED_KEY_NAMES)
     report = {"billed_keys_present": billed_present, "parent_had_billed_key": parent_billed,
               "stripped_count": stripped, "kept_vendor_keys": sorted(k for k in keep if k in child),

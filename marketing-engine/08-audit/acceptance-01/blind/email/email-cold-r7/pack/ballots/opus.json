@@ -1,0 +1,222 @@
+{
+  "family": "anthropic",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "I hope this message finds you well.",
+          "note": "The subject and the quoted line are clear, but a stock pleasantry comes right after them, before the sender introduces himself. That triggers the pleasantry cap."
+        },
+        "pacing_structure": {
+          "at": 15,
+          "note": "The ask lands after the bullets and before the opt-out, so the shape is correct. The pleasantry is padding."
+        },
+        "phone_readability": {
+          "at": "Would it be useful if I sent a short sample of what this could look like for your studio?",
+          "note": "The ask is clear and gets a yes or no, and the paragraphs are short. The bullet block and the pleasantry add scroll with no content."
+        },
+        "truthful_proof": {
+          "at": "Three friends and I are building a company in public",
+          "note": "The about-page quote is checkable. 'Three friends and I' makes the team four, but the brief says three. The bullets ('clear, professional', 'simplifies scheduling') are claims with no proof."
+        },
+        "visual_continuity": {
+          "at": "We would be glad to build the following for your studio:",
+          "note": "The personal opener breaks into a template list. 'Dear Ms. Alvarez' and 'Best regards' are formal, which clashes with 'That line stayed with me.'"
+        },
+        "voice": {
+          "at": "- A clear, professional website",
+          "note": "Benefit bullets and the 'Best regards' template tone trigger the voice cap. No phrase here belongs only to this sender."
+        }
+      },
+      "last_third": "The close gives a plain yes/no question and a specific 'no thanks' opt-out, then ends with a stock 'Best regards'.",
+      "last_third_at": "If this is not a fit",
+      "saw": "A formal email to Ms. Alvarez that quotes her about page, adds an 'I hope this message finds you well' line, lists three benefit bullets, asks whether a sample would help, and gives a 'no thanks' opt-out.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Evensen Design's website: a question from Devin",
+          "note": "The subject names the studio, the topic and the sender, and the first line is a real quoted line. Minor note: the inline URL makes the first line heavy."
+        },
+        "pacing_structure": {
+          "at": "How do new clients find you today?",
+          "note": "The order is: why you (the quote), what we do, an honest caveat, the ask, then the way out. There is no padding."
+        },
+        "phone_readability": {
+          "at": "How do new clients find you today?",
+          "note": "There is one short ask the recipient can answer in a line, and the paragraphs are short. The parenthetical URL lengthens the first paragraph on a phone."
+        },
+        "truthful_proof": {
+          "at": "We have no result to cite yet.",
+          "note": "This is a moment worth keeping. It states plainly that there is no track record, and the source URL with a verbatim quote makes the opener checkable. Nothing in the email is overclaimed."
+        },
+        "visual_continuity": {
+          "at": "That line is why I picked your studio.",
+          "note": "This line ties the quote to the reason for writing. The sudden 'I'm Devin Wiggins.' after it is a slightly abrupt join."
+        },
+        "voice": {
+          "at": "you approve everything before it goes live",
+          "note": "Plain, direct and specific to this offer. Minor note: the short sentences read a little clipped."
+        }
+      },
+      "last_third": "The final third holds the one question and a plain opt-out ('reply \"no\" and I will stop') before the name and the placeholder postal line.",
+      "last_third_at": "If you would rather not hear from me again",
+      "saw": "A rehearsal draft with placeholder headers. The body quotes Evensen Design's about page with its URL, says the team has no result to cite yet, asks how new clients find the studio, and gives a reply-'no' opt-out.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 5,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Your studio, running on autopilot",
+          "note": "The subject is vague hype and does not say who is writing. The opener paraphrases the about page and does not quote a real line."
+        },
+        "pacing_structure": {
+          "at": "Clients will pour in, effortlessly.",
+          "note": "There is a full paragraph of padding before the ask, and nothing explains why now."
+        },
+        "phone_readability": {
+          "at": "do your inquiries mostly arrive by email, Instagram or somewhere else?",
+          "note": "The ask is answerable in one word and the paragraphs are short. One defect: the hype block is noise to scroll past."
+        },
+        "truthful_proof": {
+          "at": "Honestly, it's the best solution on the market",
+          "note": "The paragraph makes misleading claims it cannot back up: 'game-changer', 'best on the market' and 'Clients will pour in'. These cross from caps into misleading."
+        },
+        "visual_continuity": {
+          "at": "it would be a total game-changer",
+          "note": "The hype paragraph breaks tone between the warm opener and the modest question."
+        },
+        "voice": {
+          "at": "agents are a revolutionary shift for small businesses",
+          "note": "Stock sales hype; nothing here reads as this sender's own words."
+        }
+      },
+      "last_third": "The close recovers with a concrete question and a 'no thanks' opt-out, but it cannot undo the false claims above it.",
+      "last_third_at": "If this isn't for you",
+      "saw": "An email to Maren that paraphrases her about page, then makes hype claims ('revolutionary', 'game-changer', 'best solution on the market'), asks where inquiries arrive, and gives a 'no thanks' opt-out.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "A question about your studio's website",
+          "note": "The first line quotes a real phrase, but the subject is generic and does not name the sender or the studio."
+        },
+        "pacing_structure": {
+          "at": "One small question: how do new clients find you today?",
+          "note": "The ask lands after the offer and the caveat, and the opt-out follows. The shape is clean."
+        },
+        "phone_readability": {
+          "at": "One small question: how do new clients find you today?",
+          "note": "There is one clear ask that takes a one-line answer, and the paragraphs are short. Minor note: the offer paragraph is the longest block."
+        },
+        "truthful_proof": {
+          "at": "We're still early, so I can't promise results yet.",
+          "note": "The honest caveat and the quote are good. One defect: 'Three friends and I' makes the team four, but the brief says three."
+        },
+        "visual_continuity": {
+          "at": "We're starting with interior design studios.",
+          "note": "This line joins the general belief to this recipient smoothly. The tone stays even through to 'Thanks'."
+        },
+        "voice": {
+          "at": "I can show you what we've built so far.",
+          "note": "This reads as a real person making a modest offer. Minor note: 'That line stayed with me' is a common phrase."
+        }
+      },
+      "last_third": "The close gives a plain question and an opt-out ('tell me and I won't write again'). The opt-out is slightly less concrete than offering a one-word reply.",
+      "last_third_at": "If this isn't useful, tell me",
+      "saw": "An email to Claire that quotes her about page, explains the company and offer, says they cannot promise results yet, asks how new clients find her, and offers an opt-out.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 3,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hi [First name],",
+          "note": "An unfilled merge field, then 'Are you tired of losing potential clients…' as a sales-hook opener. There is no line from the studio's about page. A recipient would stop here."
+        },
+        "pacing_structure": {
+          "at": 11,
+          "note": "The ask arrives only after two paragraphs of stock framing. There is no reason given for 'why you'."
+        },
+        "phone_readability": {
+          "at": "Is booking a first call the part of your process that feels slowest right now?",
+          "note": "The ask is clear and takes a one-line answer. One defect: the generic paragraph adds bulk."
+        },
+        "truthful_proof": {
+          "at": "Good design studios often lose enquiries",
+          "note": "The email gives generic assertions and no specific, checkable detail. Its one accurate fact is the team size ('Two friends and I')."
+        },
+        "visual_continuity": {
+          "at": "Most small businesses would do well to make it easy",
+          "note": "The second paragraph is pasted-in template advice that does not connect to any real studio."
+        },
+        "voice": {
+          "at": "Are you tired of losing potential clients",
+          "note": "An infomercial-style opener and template tone. This is not a person writing to one person."
+        }
+      },
+      "last_third": "The close has a reasonable question and a 'no thanks' opt-out, but by then the template signals have already lost the reader.",
+      "last_third_at": "If this isn't useful, reply",
+      "saw": "An email with an unfilled '[First name]' merge field that opens with a sales hook, gives generic advice, introduces Devin and two friends, asks about booking speed, and offers a 'no thanks' opt-out.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    }
+  },
+  "judge": "opus",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 67.558
+  },
+  "modality": "text",
+  "model": "claude-opus-5-5",
+  "pack_id": "run-email-7fb80266",
+  "pack_sha256": "8485700f0dfdc25a4c882b3b7fc889ec34e5ffaa1fef264c78c6f0c1ad66fc15",
+  "ranking": [
+    "B",
+    "D",
+    "A",
+    "E",
+    "C"
+  ],
+  "run_id": "judge-20261120T012358Z-fa8172"
+}

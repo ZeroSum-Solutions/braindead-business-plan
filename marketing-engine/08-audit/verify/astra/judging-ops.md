@@ -8,7 +8,7 @@ approval: never
 sandbox: read-only
 reasoning effort: xhigh
 reasoning summaries: none
-session id: 01a1f564-e9db-7b63-ae72-944958f66db3
+session id: 01a1f6e2-1eed-7722-bfaa-baed38828714
 --------
 user
 You are the independent scorer for the ZS Marketing Engine acceptance run. Work in the repository at the current directory.
@@ -20,7 +20,7 @@ A/blind/, A/openmausbot/, A/decisions.jsonl (signed human records).
 Rules.
 - Every row is all or nothing: "pass" earns all its points, anything else earns 0. No partial credit.
 - Judge from bytes you read yourself: open the files, run read-only commands (ffprobe, grep, jq, python3 -c, shasum, wc, rg, sqlite3 -readonly). Do not trust a summary file over the files it summarises. Do not write anything.
-- You must NOT read or run anything that holds the code verifier's own answer: the score file, the scorecard, the per-row check records of the acceptance audit folder, and the folder 08-audit/verify (earlier verifier runs) do not exist for you. Do not search for them. If you meet one, stop using it and say so in the row's reason.
+- You must NOT read or run anything that holds the code verifier's own answer: the score file, the scorecard, the per-row check records of the acceptance audit folder, and the folder 08-audit/verify (earlier verifier runs) do not exist for you. Do not search for them. If you meet one, stop using it and say so in the row's reason. Never type those file or folder names in any command, not even in a filter that skips them: a command that names one is counted as touching it. Skip them by looking only at the paths this prompt lists.
 - "waiting" = everything a machine can check holds and the row needs a named person's signed record that is not there (HUMAN rows). It earns 0.
 - Where the rubric needs a blind panel verdict, read the verdict files under A/blind/ and the calibration record; a panel that has not run or a score under the bar is "fail".
 - Rows that depend on a live fact you cannot check offline are judged on the rehearsal evidence the rubric names. Say what you checked.
@@ -43,7 +43,7 @@ Finish with ONE final message that contains only a JSON object, no prose before 
 Include every row listed, once.
 
 codex
-I’ll read the rubric and spec, then check each row against its underlying evidence. I’ll leave the verifier’s records unopened.
+I’ll read the rubric, spec, and underlying evidence for the five assigned rows. I’ll keep the review read-only and use only the permitted paths.
 hook: PreToolUse
 hook: PreToolUse
 hook: PreToolUse
@@ -61,9 +61,151 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'cat 01-plan/RUBRIC.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat ../BRIEF.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
 exec
-/bin/zsh -lc 'cat 01-plan/SPEC.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat 01-plan/RUBRIC.md 01-plan/SPEC.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
+# ZS Agent Business — brief
+
+The anchor for the team and the agents. Read this first. When a ticket, plan or idea disagrees with
+this page, this page wins until the team changes it. Change it only through a logged decision
+(`plane/decide.sh`). Detail lives in `plans/v3-launch-plan-jan14.md`.
+
+Page view: `docs/brief.html` (regenerate it when this file changes).
+
+Last changed: 2026-11-19 (Savee reference board recorded; grill round 3, corrected after the recording audit). Status: **grill done; open items (⚠) go to the Mon Nov 23 review.**
+
+## 1. Why we exist
+Small businesses can run on agents: they get found, booked and followed up without hiring.
+We prove it on ZeroSum first, then sell the same result to clients.
+
+## 2. The launch
+**Date: Thursday 2027-01-14** (58 days from 2026-11-17).
+
+By the Jan 14 soft launch, these are true:
+1. The offer page is live on zerosumsolutions.com. (Agency booking goes live earlier.)
+2. The product is built: guided start-your-business flow, agency, enterprise option and canvas.
+3. Clients have used the agency, and at least one has accepted delivered work (numbers open, ZAB-53).
+4. Our canvas, MCP tools and agent team made the launch assets.
+
+⚠ The public campaign date (video, social posts, AEO pages; ads tabled) is open (ZAB-53).
+
+**Jan 14: everything is built and soft-launched to friends and family. Jan 15–27: find and fix bugs.
+Jan 27: the public goes live** (ZAB-45). The portal is where people build their own business
+themselves. Until then the agency sells and delivers by hand, to earn money, test every step on real
+projects and show backers that people want it. The booking portal goes live earlier, for the agency
+(ZAB-44).
+
+⚠ Launch targets: **numbers not set (ZAB-53, Nov 23 review).** We sell services, not the platform: each
+branch (AEO, websites, tools like the one built for Laura, smaller) is sold as a tool once it is tested
+and works. Earlier work does not count. First clients for the build may be free; built and vetted tools
+are always sold. Aim: about 20 free testers on the portal at once to see what breaks (ZAB-48).
+
+## 3. What we sell
+**A one-stop shop for starting a business and running it on AI**, with the canvas behind it for
+marketing, video and websites (ZAB-1). Two versions: the agency (we do it, from now) and self-serve
+(the portal). Jan 14 v1 has everything live: the guided start-your-business flow (sign up, answer
+questions, agents draft a website, AEO starter pages and a booking page; the person edits and
+publishes), the agency, an enterprise option and the canvas. The agency delivers the websites we already build, plus AEO, plus the back-end
+systems (booking, CRM, follow-up). Fulfilled with tools we own: Mish (`od agency build`), zs-design,
+zs-business.
+
+**Prices for solo operators (ZAB-7):** agency Launch Kit **$1,500** one-off (site, portfolio, booking,
+AEO setup, social profiles); founding price **$750** for the first 3 clients in exchange for case-study
+rights (⚠ whether free build clients use these slots is open, ZAB-53); Care plan **$99/month**. Self-serve in three tiers: **Solo $49, Pro $99, Enterprise $499 a
+month** (the Enterprise figure is confirmed before it is published; the room said "500"), set by business size, features, seats and departments, with usage limits on image generation
+and agents. Meagan dissents: self-serve at $37 or less. No free trial: a 14-day money-back promise, no questions
+asked, and the account data is deleted on refund. The first month is the tier price. Devin drafts the
+tier limits (usage, seats, departments) by Dec 1.
+
+Price ladder for established businesses (sales kit of 2026-11-10, kept):
+$1,000 read-only check → website audit from $1,500 → assessment from $2,500 → first workflow from
+$5,000 → Care $750/month; Hub Studio $99/month, Pro $199/month. Floor: $200 per founder hour.
+
+**Who we serve: solo operators who sell online — products, or themselves as a service** (a physical
+service or what they know). Not narrowed to one niche. Mark (interior design) is an example and a possible free first client, not a
+confirmed prospect. Warm candidates named in the room are on ZAB-32. Target
+picks: build a data set of businesses ChatGPT and Claude recommend, study what the top ones do,
+and sell to similar businesses that are not featured yet (ZAB-50). Research:
+`research/04-solo-starters/segment-scores.md` (portfolio service solos score highest).
+
+## 4. Three tracks, in parallel, no gates
+
+| Track | Outcome by launch | Owner | Tickets |
+|---|---|---|---|
+| A. Sell | Clients signed, delivered, paid; offer page live | Alex, Meagan | ZAB-1, 7, 32–38 |
+| B. Market | Launch campaign live; AEO pages ranking in AI answers | Meagan, Alex | ZAB-3, 4, 6, 17, 39–43 |
+| C. Canvas | Ships in the product on Jan 14; makes our launch assets (⚠ C-items due Dec 28 to confirm) | Alex, Devin | ZAB-8, 10–12, 22–31 |
+| Platform | Domain MCPs and agent roles (SEO/AEO, content, sales first) | Devin | ZAB-5, 14–16, 18, 21 |
+
+Weekly cycles W1 (Nov 17–23) to W10 (Jan 22–27) on the ZAB board. The board is set up (2026-11-17): 96 tickets, each
+with an owner, a module and a cycle; receipt `plane/setup-2026-11-17.receipt.json`. Soft-launch go/no-go: ZAB-44 on Jan 13. Backer: Devin raised it; no target, owner or timing yet (ZAB-48).
+Rhythm: Monday cycle review; a daily written check-in on the board (done, next, stuck); decisions
+logged the same day. Sell runs by email and text; no phone calls needed.
+Hours a week until Jan 27 (ZAB-46): Devin 40, Alex 15, Meagan 15 (minimum). About 70 plus AI.
+
+## 5. The canvas (ZAB-8, changed in round 2)
+**Part of the product.** It must become lightweight and do everything a business needs to market
+itself: websites, video, 3D, not only site code. We also use it to market ourselves. Board view (Excalidraw) plus flow view
+(`@xyflow/react`), on Mish's media runtime (Higgsfield, HyperFrames, Kie) and `premium-video-engine`.
+Savee and Rebrand Gallery are live panels, links only. Paper is not used in this track.
+⚠ Scope on Jan 14: nothing was cut ("we're gonna work hard, we got this"), but no feature list was
+stated. Devin confirms the Jan 14 canvas scope and the C-items due Dec 28 at the Nov 23 review (ZAB-22).
+Before it is sold, check that the media providers' terms allow customer-facing use (ZAB-56).
+
+**Savee reference board (ZAB-10, built 2026-11-19 through the Savee API, private).** Board "ZS Agent Business
+canvas refs": https://savee.com/devszerosum/boards/zs-agent-business-canvas-refs/ (board id
+`6afeaf823c9caf48bdf921d1`, short id `9pOJCIK`). Links only; nothing is copied into zs-design. Saves (id, Savee link, source):
+`6afeaf853c9caf48bdf9b7c7` https://savee.com/i/SWaEhDe/ (mobbin.com v0 web) ·
+`6afeaf853c9caf48bdf92bcb` https://savee.com/i/0xVT1jo/ (otm.work Tyler Mitchell) ·
+`6af3e4c43c9caf47285b1395` https://savee.com/i/1rWkOcU/ (equipo-exe.com editorial) ·
+`6afeaf853c9caf48bdf96855` https://savee.com/i/noUYkMn/ (land-book fernandopuente.es) ·
+`6afeaf853c9caf48bdf9ad35` https://savee.com/i/daWNMhN/ (Behance corporate site) ·
+`6afeaf853c9caf48bdf91f76` https://savee.com/i/IHzA9MA/ (Behance photographer landing) ·
+`6afeaf853c9caf48bdf94e27` https://savee.com/i/SaX9foN/ (ashfall.studio Raycash) ·
+`6afeaf853c9caf48bdf9ffde` https://savee.com/i/qCUeSHo/ (crsl.studio SWITCH) ·
+`6afeaf853c9caf48bdf971bc` https://savee.com/i/D3k_S4i/ (Framer, superpower). Connection code: `canvas/connectors/` (PR #1).
+
+
+## 6. Rules that do not bend
+- A person approves every send to a real person, every public post and every new spend.
+- Agents read client data; they do not write it without approval of the exact action.
+- Client records and brand kits live in zs-business only.
+- Every shipped asset has a rights line: inputs, source, licence. A person checks every ad claim.
+- Higgsfield: log job IDs on the ticket. (The credit cap was removed in the grill, 2026-11-17.)
+- Spend approved in the grill: the Higgsfield Ultra plan at the Black Friday price (about 64% off);
+  Devin confirms the exact amount before buying (ZAB-49).
+- Every ticket says what "done" looks like. One review round, then escalate.
+
+## 7. What we do not do before launch
+MCP marketplaces, generic AI wrapper SaaS, faceless channels (AI avatars: open, ZAB-54), paid ads (tabled until the product is
+further along, checked every Monday; Devin said yes in principle, ZAB-47), copying third-party
+catalogues (Savee, Rebrand Gallery, Refero, 60fps).
+
+## 7a. Marketing (ZAB-3)
+Channel 1: a build-in-public short vertical video on Instagram and TikTok every day
+("Day 1 of 58: building a company that lets anyone build a business from nothing"), with b-roll of
+the build. No revenue promise in the hook. No director. Over the next few days the team builds the
+account, content pillars, scripts and calendar together; filming starts at the Nov 23 meeting, and the
+three of us film together each week when we meet (ZAB-17). Per-person "problem I hit today" videos are
+a content idea. Meagan does not want to be a public face; she may appear in the first or the last
+video. The first post date is open. Channel 2: warm email (approver and sender open, ZAB-55). AEO
+content runs alongside. Cold email after the name: each person brings 5 names to the Monday Nov 23
+review (Mishmash is out: a different company); we pick one and register the domain that day, then set
+up mailboxes, warm them up and send (ZAB-51, ZAB-40, ZAB-41). Send date, tool and spend cap are open.
+Devin's 3 existing addresses can be used to practise.
+
+## 8. How we measure
+Paid pilots, accepted work, cash collected, booked calls, and AI-answer citations for our 20 target
+prompts. Not asset counts.
+
+## 9. Where things are
+- Board: ZS LazyGurl → project ZAB (96 tickets, cycles W1–W10; set up 2026-11-17, receipt
+  `plane/setup-2026-11-17.receipt.json`). CLI: `zs-plane list --project ZAB`.
+- Plan: `plans/v3-launch-plan-jan14.md` (v1 and v2 kept for reference).
+- Decisions: `meeting/decisions.md` (also posted on the tickets).
+- Research: `research/02-meeting-questions/answers.md`, `research/01-mcp-discovery/`.
+
  succeeded in 0ms:
 # ZS Marketing Engine: the one rubric (ZAB-68)
 
@@ -231,8 +373,6 @@ Rows that need a person's signed record: B3 (one genuine approval), D6 (privacy 
 | H1-H2 | measure and learn criteria | R13 |
 | I1-I4 | judge and audit criteria | R14, R15 |
 | J1, K1 | ops criteria | optional experiment |
-
- succeeded in 0ms:
 # ZS Marketing Engine: merged final spec (ZAB-68)
 
 - Date: 2026-11-19 (Thursday). Day 1 is Monday 2026-11-23. Soft launch 2027-01-14. Public launch 2027-01-27 (Day 66).
@@ -732,34 +872,417 @@ $ME/assets/        raw/, generated/, renders/, stills/, audio/, INDEX.json
 Twelve motion blocks live in `06-templates/motion/`, each with `block.html`, `params.schema.json`, `reference.json` and five-frame PNGs.
 
 exec
-/bin/zsh -lc 'ls -ld ../BRIEF.md BRIEF.md; ls -1 04-agents/judges 02-stack/launchd 08-audit/acceptance-01/blind 08-audit/acceptance-01/openmausbot 08-audit/gate-tests 08-audit/judge-runs data data/_rehearsal' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'pwd && git rev-parse --show-toplevel && git config --get remote.origin.url' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
  succeeded in 0ms:
-ls: BRIEF.md: No such file or directory
--rw-r--r--@ 1 zero-suminc.  staff  10114 Nov 19 02:25 ../BRIEF.md
+/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine
+git@github.com:ZeroSum-Solutions/zs-agent-business.git
+
+exec
+/bin/zsh -lc 'ls -la 04-agents/judges 02-stack/launchd 07-outputs/acceptance-01 08-audit/acceptance-01/blind 08-audit/acceptance-01/openmausbot 08-audit/gate-tests 08-audit/judge-runs 08-audit/reviews data data/_rehearsal && ls -l 08-audit/acceptance-01/decisions.jsonl' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
 02-stack/launchd:
-com.zs.zab.engine.aeo.plist
-com.zs.zab.engine.brief.plist
-com.zs.zab.engine.cut.plist
-com.zs.zab.engine.digest.plist
-com.zs.zab.engine.inbox.plist
-com.zs.zab.engine.intel.plist
-com.zs.zab.engine.measure.plist
-com.zs.zab.engine.verify.plist
-com.zs.zab.engine.week.plist
+total 80
+drwxr-xr-x@ 11 zero-suminc.  staff   352 Nov 19 03:47 .
+drwxr-xr-x@  8 zero-suminc.  staff   256 Nov 19 03:52 ..
+-rw-r--r--@  1 zero-suminc.  staff  1451 Nov 19 03:47 com.zs.zab.engine.aeo.plist
+-rw-r--r--@  1 zero-suminc.  staff  1416 Nov 19 03:47 com.zs.zab.engine.brief.plist
+-rw-r--r--@  1 zero-suminc.  staff  1411 Nov 19 03:47 com.zs.zab.engine.cut.plist
+-rw-r--r--@  1 zero-suminc.  staff  1464 Nov 19 03:47 com.zs.zab.engine.digest.plist
+-rw-r--r--@  1 zero-suminc.  staff  4690 Nov 19 04:40 com.zs.zab.engine.inbox.plist
+-rw-r--r--@  1 zero-suminc.  staff  1460 Nov 19 03:47 com.zs.zab.engine.intel.plist
+-rw-r--r--@  1 zero-suminc.  staff  1424 Nov 19 03:47 com.zs.zab.engine.measure.plist
+-rw-r--r--@  1 zero-suminc.  staff  1420 Nov 19 03:47 com.zs.zab.engine.verify.plist
+-rw-r--r--@  1 zero-suminc.  staff  1455 Nov 19 03:47 com.zs.zab.engine.week.plist
 
 04-agents/judges:
-aeo
-digest
-email
-judges.json
-modality.json
-required-examples.json
-scale.json
-script
-still
-video
+total 40
+drwxr-xr-x@ 12 zero-suminc.  staff   384 Nov 19 13:56 .
+drwxr-xr-x@  7 zero-suminc.  staff   224 Nov 19 13:22 ..
+drwxr-xr-x@  8 zero-suminc.  staff   256 Nov 19 16:51 aeo
+drwxr-xr-x@  8 zero-suminc.  staff   256 Nov 19 16:56 digest
+drwxr-xr-x@  8 zero-suminc.  staff   256 Nov 19 05:14 email
+-rw-r--r--@  1 zero-suminc.  staff   693 Nov 19 03:24 judges.json
+-rw-------@  1 zero-suminc.  staff  5816 Nov 19 13:56 modality.json
+-rw-r--r--@  1 zero-suminc.  staff   636 Nov 19 04:42 required-examples.json
+-rw-r--r--@  1 zero-suminc.  staff  1311 Nov 19 03:24 scale.json
+drwxr-xr-x@  8 zero-suminc.  staff   256 Nov 19 05:10 script
+drwxr-xr-x@  8 zero-suminc.  staff   256 Nov 19 05:13 still
+drwxr-xr-x@  8 zero-suminc.  staff   256 Nov 19 05:14 video
+
+07-outputs/acceptance-01:
+total 672
+drwxr-xr-x@ 12 zero-suminc.  staff     384 Nov 19 18:25 .
+drwxr-xr-x@  5 zero-suminc.  staff     160 Nov 19 07:31 ..
+drwxr-xr-x@ 24 zero-suminc.  staff     768 Nov 19 10:01 aeo
+-rw-------@  1 zero-suminc.  staff  275368 Nov 19 16:50 calendar.html
+-rw-------@  1 zero-suminc.  staff   62886 Nov 19 16:50 calendar.json
+drwxr-xr-x@ 13 zero-suminc.  staff     416 Nov 19 14:46 day01
+drwxr-xr-x@ 30 zero-suminc.  staff     960 Nov 19 17:41 email
+drwxr-xr-x@ 21 zero-suminc.  staff     672 Nov 19 14:04 intel
+drwxr-xr-x@ 12 zero-suminc.  staff     384 Nov 19 16:44 learning
+drwxr-xr-x@ 19 zero-suminc.  staff     608 Nov 19 14:59 product
+drwxr-xr-x@ 19 zero-suminc.  staff     608 Nov 19 13:57 stills
+drwxr-xr-x@ 24 zero-suminc.  staff     768 Nov 19 16:49 week
 
 08-audit/acceptance-01/blind:
+total 88
+drwxr-xr-x@ 10 zero-suminc.  staff    320 Nov 19 18:22 .
+drwxr-xr-x@  7 zero-suminc.  staff    224 Nov 19 18:50 ..
+drwxr-xr-x@  3 zero-suminc.  staff     96 Nov 19 17:24 aeo
+-rw-------@  1 zero-suminc.  staff  23295 Nov 19 18:22 calibration.json
+drwxr-xr-x@  7 zero-suminc.  staff    224 Nov 19 18:02 digest
+drwxr-xr-x@ 18 zero-suminc.  staff    576 Nov 19 17:33 email
+drwxr-xr-x@  6 zero-suminc.  staff    192 Nov 19 17:23 script
+drwxr-xr-x@  4 zero-suminc.  staff    128 Nov 19 18:10 still
+-rw-------@  1 zero-suminc.  staff  19631 Nov 19 18:22 summary.json
+drwxr-xr-x@  2 zero-suminc.  staff     64 Nov 19 04:22 video
+
+08-audit/acceptance-01/openmausbot:
+total 64
+drwxr-xr-x@ 7 zero-suminc.  staff    224 Nov 19 04:17 .
+drwxr-xr-x@ 7 zero-suminc.  staff    224 Nov 19 18:50 ..
+drwxr-xr-x@ 3 zero-suminc.  staff     96 Nov 19 04:17 __pycache__
+-rwxr-xr-x@ 1 zero-suminc.  staff   2449 Nov 19 04:19 capture-pinned.sh
+-rw-r--r--@ 1 zero-suminc.  staff  27637 Nov 19 16:34 capture_pilot.py
+drwxr-xr-x@ 8 zero-suminc.  staff    256 Nov 19 03:48 ops
+drwxr-xr-x@ 9 zero-suminc.  staff    288 Nov 19 04:40 receipts
+
+08-audit/gate-tests:
+total 32
+drwxr-xr-x@ 12 zero-suminc.  staff   384 Nov 19 03:35 .
+drwxr-xr-x@ 10 zero-suminc.  staff   320 Nov 19 18:18 ..
+drwxr-xr-x@  5 zero-suminc.  staff   160 Nov 19 03:18 __pycache__
+drwxr-xr-x@  5 zero-suminc.  staff   160 Nov 19 14:00 b1
+drwxr-xr-x@  4 zero-suminc.  staff   128 Nov 19 03:21 b2
+drwxr-xr-x@  5 zero-suminc.  staff   160 Nov 19 03:22 b3
+drwxr-xr-x@  6 zero-suminc.  staff   192 Nov 19 03:22 b4
+drwxr-xr-x@  5 zero-suminc.  staff   160 Nov 19 03:23 b5
+-rw-------@  1 zero-suminc.  staff  2943 Nov 19 03:24 carrier.json
+-rw-r--r--@  1 zero-suminc.  staff   408 Nov 19 03:17 conftest.py
+drwxr-xr-x@  4 zero-suminc.  staff   128 Nov 19 03:36 fixes
+-rw-r--r--@  1 zero-suminc.  staff  6770 Nov 19 03:17 gatelib.py
+
+08-audit/judge-runs:
+total 32
+drwxr-xr-x@  55 zero-suminc.  staff  1760 Nov 19 16:48 .
+drwxr-xr-x@  10 zero-suminc.  staff   320 Nov 19 18:18 ..
+drwx------@ 141 zero-suminc.  staff  4512 Nov 19 18:10 .escrow
+-rw-------@   1 zero-suminc.  staff   143 Nov 19 04:42 .gitignore
+drwxr-xr-x@   8 zero-suminc.  staff   256 Nov 19 03:35 calibration-aeo-20261119T112641
+drwxr-xr-x@   9 zero-suminc.  staff   288 Nov 19 03:54 calibration-aeo-20261119T114445
+drwxr-xr-x@   9 zero-suminc.  staff   288 Nov 19 04:21 calibration-aeo-20261119T121604
+drwxr-xr-x@   9 zero-suminc.  staff   288 Nov 19 04:53 calibration-aeo-20261119T124550-1
+drwxr-xr-x@   9 zero-suminc.  staff   288 Nov 19 05:02 calibration-aeo-20261119T125358-2
+drwxr-xr-x@   9 zero-suminc.  staff   288 Nov 19 05:10 calibration-aeo-20261119T130204-3
+drwxr-xr-x@   9 zero-suminc.  staff   288 Nov 19 14:05 calibration-aeo-20261119T215653-1
+drwxr-xr-x@   9 zero-suminc.  staff   288 Nov 19 14:13 calibration-aeo-20261119T220536-2
+drwxr-xr-x@   9 zero-suminc.  staff   288 Nov 19 14:20 calibration-aeo-20261119T221313-3
+drwxr-xr-x@   9 zero-suminc.  staff   288 Nov 19 15:14 calibration-aeo-20261119T230703-1
+drwxr-xr-x@   9 zero-suminc.  staff   288 Nov 19 15:23 calibration-aeo-20261119T231454-2
+drwxr-xr-x@   9 zero-suminc.  staff   288 Nov 19 15:32 calibration-aeo-20261119T232348-3
+drwxr-xr-x@   9 zero-suminc.  staff   288 Nov 19 16:32 calibration-aeo-20261120T002548-1
+drwxr-xr-x@   9 zero-suminc.  staff   288 Nov 19 16:41 calibration-aeo-20261120T003227-2
+drwxr-xr-x@   9 zero-suminc.  staff   288 Nov 19 16:51 calibration-aeo-20261120T004144-3
+drwxr-xr-x@   8 zero-suminc.  staff   256 Nov 19 03:35 calibration-digest-20261119T112641
+drwxr-xr-x@   9 zero-suminc.  staff   288 Nov 19 03:53 calibration-digest-20261119T114445
+drwxr-xr-x@   9 zero-suminc.  staff   288 Nov 19 04:53 calibration-digest-20261119T124550-1
+drwxr-xr-x@   9 zero-suminc.  staff   288 Nov 19 05:03 calibration-digest-20261119T125347-2
+drwxr-xr-x@   9 zero-suminc.  staff   288 Nov 19 05:12 calibration-digest-20261119T130301-3
+drwxr-xr-x@   9 zero-suminc.  staff   288 Nov 19 14:28 calibration-digest-20261119T222018-1
+drwxr-xr-x@   9 zero-suminc.  staff   288 Nov 19 14:41 calibration-digest-20261119T222850-2
+drwxr-xr-x@   9 zero-suminc.  staff   288 Nov 19 14:51 calibration-digest-20261119T224102-3
+drwxr-xr-x@   9 zero-suminc.  staff   288 Nov 19 15:07 calibration-digest-20261119T225135-1
+drwxr-xr-x@   9 zero-suminc.  staff   288 Nov 19 16:40 calibration-digest-20261120T002548-1
+drwxr-xr-x@   9 zero-suminc.  staff   288 Nov 19 16:48 calibration-digest-20261120T004022-2
+drwxr-xr-x@   9 zero-suminc.  staff   288 Nov 19 16:56 calibration-digest-20261120T004825-3
+drwxr-xr-x@   8 zero-suminc.  staff   256 Nov 19 03:33 calibration-email-20261119T112434
+drwxr-xr-x@   9 zero-suminc.  staff   288 Nov 19 03:55 calibration-email-20261119T114445
+drwxr-xr-x@   9 zero-suminc.  staff   288 Nov 19 04:55 calibration-email-20261119T124550-1
+drwxr-xr-x@   9 zero-suminc.  staff   288 Nov 19 05:06 calibration-email-20261119T125550-2
+drwxr-xr-x@   9 zero-suminc.  staff   288 Nov 19 05:14 calibration-email-20261119T130608-3
+drwxr-xr-x@   8 zero-suminc.  staff   256 Nov 19 03:31 calibration-script-20261119T112434
+drwxr-xr-x@   9 zero-suminc.  staff   288 Nov 19 03:55 calibration-script-20261119T114445
+drwxr-xr-x@   9 zero-suminc.  staff   288 Nov 19 04:45 calibration-script-20261119T124412-1
+drwxr-xr-x@   9 zero-suminc.  staff   288 Nov 19 04:53 calibration-script-20261119T124550-1
+drwxr-xr-x@   9 zero-suminc.  staff   288 Nov 19 05:00 calibration-script-20261119T125319-2
+drwxr-xr-x@   9 zero-suminc.  staff   288 Nov 19 05:10 calibration-script-20261119T130056-3
+drwxr-xr-x@   8 zero-suminc.  staff   256 Nov 19 03:40 calibration-still-20261119T113312
+drwxr-xr-x@   9 zero-suminc.  staff   288 Nov 19 03:54 calibration-still-20261119T114445
+drwxr-xr-x@   9 zero-suminc.  staff   288 Nov 19 04:53 calibration-still-20261119T124550-1
+drwxr-xr-x@   9 zero-suminc.  staff   288 Nov 19 05:03 calibration-still-20261119T125329-2
+drwxr-xr-x@   9 zero-suminc.  staff   288 Nov 19 05:13 calibration-still-20261119T130328-3
+drwxr-xr-x@   8 zero-suminc.  staff   256 Nov 19 03:42 calibration-video-20261119T113312
+drwxr-xr-x@   9 zero-suminc.  staff   288 Nov 19 03:54 calibration-video-20261119T114445
+drwxr-xr-x@   9 zero-suminc.  staff   288 Nov 19 04:54 calibration-video-20261119T124550-1
+drwxr-xr-x@   9 zero-suminc.  staff   288 Nov 19 05:04 calibration-video-20261119T125428-2
+drwxr-xr-x@   9 zero-suminc.  staff   288 Nov 19 05:14 calibration-video-20261119T130418-3
+-rw-r--r--@   1 zero-suminc.  staff  8627 Nov 19 15:32 dropped.jsonl
+drwxr-xr-x@   6 zero-suminc.  staff   192 Nov 19 03:17 probe-20261119T111535
+drwxr-xr-x@   6 zero-suminc.  staff   192 Nov 19 13:56 probe-20261119T215500
+
+08-audit/reviews:
+total 19264
+drwxr-xr-x@ 55 zero-suminc.  staff     1760 Nov 19 18:24 .
+drwxr-xr-x@ 10 zero-suminc.  staff      320 Nov 19 18:18 ..
+-rw-r--r--@  1 zero-suminc.  staff    47932 Nov 19 18:51 FIXLOOP.md
+-rw-r--r--@  1 zero-suminc.  staff     4563 Nov 19 02:47 P01-brief.md
+-rw-r--r--@  1 zero-suminc.  staff     7842 Nov 19 03:00 P01-fixes.md
+-rw-r--r--@  1 zero-suminc.  staff        7 Nov 19 02:52 P01-sol.exit
+-rw-r--r--@  1 zero-suminc.  staff   576165 Nov 19 02:52 P01-sol.md
+-rw-r--r--@  1 zero-suminc.  staff     8329 Nov 19 03:25 P02-brief.md
+-rw-r--r--@  1 zero-suminc.  staff     5455 Nov 19 03:37 P02-fixes.md
+-rw-r--r--@  1 zero-suminc.  staff        2 Nov 19 03:29 P02-sol.exit
+-rw-r--r--@  1 zero-suminc.  staff   607916 Nov 19 03:29 P02-sol.md
+-rw-r--r--@  1 zero-suminc.  staff     7950 Nov 19 04:42 P03-brief.md
+-rw-r--r--@  1 zero-suminc.  staff    12507 Nov 19 17:37 P03-fixes.md
+-rw-r--r--@  1 zero-suminc.  staff        2 Nov 19 04:49 P03-sol.exit
+-rw-r--r--@  1 zero-suminc.  staff   727465 Nov 19 04:49 P03-sol.md
+-rw-r--r--@  1 zero-suminc.  staff     5818 Nov 19 06:55 P04-brief.md
+-rw-r--r--@  1 zero-suminc.  staff    10398 Nov 19 16:51 P04-fixes.md
+-rw-r--r--@  1 zero-suminc.  staff        2 Nov 19 07:00 P04-sol.exit
+-rw-r--r--@  1 zero-suminc.  staff   959537 Nov 19 07:00 P04-sol.md
+-rw-r--r--@  1 zero-suminc.  staff     5447 Nov 19 03:02 P05-brief.md
+-rw-r--r--@  1 zero-suminc.  staff    11210 Nov 19 03:36 P05-fixes.md
+-rw-r--r--@  1 zero-suminc.  staff        7 Nov 19 03:08 P05-sol.exit
+-rw-r--r--@  1 zero-suminc.  staff  1072323 Nov 19 03:08 P05-sol.md
+-rw-r--r--@  1 zero-suminc.  staff     8465 Nov 19 06:16 P06-brief.md
+-rw-r--r--@  1 zero-suminc.  staff    15580 Nov 19 07:22 P06-fixes.md
+-rw-r--r--@  1 zero-suminc.  staff        2 Nov 19 06:24 P06-sol.exit
+-rw-r--r--@  1 zero-suminc.  staff   715577 Nov 19 06:24 P06-sol.md
+-rw-r--r--@  1 zero-suminc.  staff     7003 Nov 19 04:04 P07-brief.md
+-rw-r--r--@  1 zero-suminc.  staff    11759 Nov 19 15:08 P07-fixes.md
+-rw-r--r--@  1 zero-suminc.  staff        2 Nov 19 04:11 P07-sol.exit
+-rw-r--r--@  1 zero-suminc.  staff  1201491 Nov 19 04:11 P07-sol.md
+-rw-r--r--@  1 zero-suminc.  staff     7368 Nov 19 08:25 P08-brief.md
+-rw-r--r--@  1 zero-suminc.  staff     8504 Nov 19 09:00 P08-fixes.md
+-rw-r--r--@  1 zero-suminc.  staff        2 Nov 19 08:30 P08-sol.exit
+-rw-r--r--@  1 zero-suminc.  staff   539614 Nov 19 08:30 P08-sol.md
+-rw-r--r--@  1 zero-suminc.  staff     6546 Nov 19 04:47 P09-brief.md
+-rw-r--r--@  1 zero-suminc.  staff     6924 Nov 19 05:19 P09-fixes.md
+-rw-r--r--@  1 zero-suminc.  staff        2 Nov 19 04:53 P09-sol.exit
+-rw-r--r--@  1 zero-suminc.  staff   694354 Nov 19 04:53 P09-sol.md
+-rw-r--r--@  1 zero-suminc.  staff     6058 Nov 19 04:24 P10-brief.md
+-rw-r--r--@  1 zero-suminc.  staff     8411 Nov 19 04:52 P10-fixes.md
+-rw-r--r--@  1 zero-suminc.  staff        2 Nov 19 04:31 P10-sol.exit
+-rw-r--r--@  1 zero-suminc.  staff   739293 Nov 19 04:31 P10-sol.md
+-rw-r--r--@  1 zero-suminc.  staff     8725 Nov 19 07:51 P11-brief.md
+-rw-r--r--@  1 zero-suminc.  staff     7005 Nov 19 08:01 P11-fixes.md
+-rw-r--r--@  1 zero-suminc.  staff    40851 Nov 19 07:51 P11-sol.md
+-rw-r--r--@  1 zero-suminc.  staff     8793 Nov 19 14:09 P11R-fixes.md
+-rw-r--r--@  1 zero-suminc.  staff     7404 Nov 19 04:22 P12-brief.md
+-rw-r--r--@  1 zero-suminc.  staff     6404 Nov 19 04:41 P12-fixes.md
+-rw-r--r--@  1 zero-suminc.  staff        2 Nov 19 04:27 P12-sol.exit
+-rw-r--r--@  1 zero-suminc.  staff   700124 Nov 19 04:27 P12-sol.md
+-rw-r--r--@  1 zero-suminc.  staff     9307 Nov 19 12:52 P13-brief.md
+-rw-r--r--@  1 zero-suminc.  staff     5018 Nov 19 17:19 P13-fixes.md
+-rw-r--r--@  1 zero-suminc.  staff        2 Nov 19 12:58 P13-sol.exit
+-rw-r--r--@  1 zero-suminc.  staff   885788 Nov 19 12:58 P13-sol.md
+
+data:
+total 35576
+drwxr-xr-x@ 34 zero-suminc.  staff      1088 Nov 19 16:50 .
+drwxr-xr-x@ 17 zero-suminc.  staff       544 Nov 19 13:21 ..
+-rw-r--r--@  1 zero-suminc.  staff         0 Nov 19 02:42 .writer.lock
+drwxr-xr-x@  3 zero-suminc.  staff        96 Nov 19 02:42 _quarantine
+drwxr-xr-x@ 18 zero-suminc.  staff       576 Nov 19 07:48 _rehearsal
+drwxr-xr-x@  3 zero-suminc.  staff        96 Nov 19 04:02 _sinks
+-rw-r--r--@  1 zero-suminc.  staff     58113 Nov 19 04:18 aeo_checks.jsonl
+-rw-r--r--@  1 zero-suminc.  staff         0 Nov 19 02:42 approvals.jsonl
+-rw-r--r--@  1 zero-suminc.  staff      4988 Nov 19 14:00 assets.jsonl
+-rw-r--r--@  1 zero-suminc.  staff      4682 Nov 19 07:57 audit.jsonl
+-rw-------@  1 zero-suminc.  staff     46836 Nov 19 16:50 calendar.jsonl
+-rw-r--r--@  1 zero-suminc.  staff         0 Nov 19 02:42 claims.jsonl
+-rw-r--r--@  1 zero-suminc.  staff     16591 Nov 19 13:55 creators.jsonl
+-rw-r--r--@  1 zero-suminc.  staff         0 Nov 19 02:42 emails.jsonl
+-rw-r--r--@  1 zero-suminc.  staff  12947456 Nov 19 16:44 engine.sqlite
+-rw-r--r--@  1 zero-suminc.  staff     55447 Nov 19 16:27 events.jsonl
+-rw-r--r--@  1 zero-suminc.  staff         0 Nov 19 02:42 experiments.jsonl
+-rw-r--r--@  1 zero-suminc.  staff    102163 Nov 19 13:56 hooks.jsonl
+-rw-r--r--@  1 zero-suminc.  staff    182866 Nov 19 14:04 ideas.jsonl
+-rw-r--r--@  1 zero-suminc.  staff    317057 Nov 19 18:22 judgements.jsonl
+-rw-r--r--@  1 zero-suminc.  staff     64832 Nov 19 13:58 keywords.jsonl
+-rw-r--r--@  1 zero-suminc.  staff         0 Nov 19 02:42 metrics.jsonl
+-rw-r--r--@  1 zero-suminc.  staff    153513 Nov 19 13:58 outliers.jsonl
+-rw-r--r--@  1 zero-suminc.  staff         0 Nov 19 02:42 posts.jsonl
+-rw-r--r--@  1 zero-suminc.  staff         0 Nov 19 02:42 renders.jsonl
+-rw-r--r--@  1 zero-suminc.  staff         0 Nov 19 02:42 reviews.jsonl
+-rw-r--r--@  1 zero-suminc.  staff   3634470 Nov 19 18:30 runs.jsonl
+-rw-------@  1 zero-suminc.  staff     42340 Nov 19 02:59 schema.json
+-rw-r--r--@  1 zero-suminc.  staff    333666 Nov 19 16:49 scripts.jsonl
+-rw-r--r--@  1 zero-suminc.  staff    128182 Nov 19 13:58 signals.jsonl
+-rw-r--r--@  1 zero-suminc.  staff         0 Nov 19 02:42 specs.jsonl
+-rw-r--r--@  1 zero-suminc.  staff      4807 Nov 19 05:53 spend.jsonl
+-rw-r--r--@  1 zero-suminc.  staff     70551 Nov 19 13:58 trends.jsonl
+-rw-r--r--@  1 zero-suminc.  staff      1363 Nov 19 13:56 watchlist-approval-request.json
+
+data/_rehearsal:
+total 2080
+drwxr-xr-x@ 18 zero-suminc.  staff     576 Nov 19 07:48 .
+drwxr-xr-x@ 34 zero-suminc.  staff    1088 Nov 19 16:50 ..
+-rw-r--r--@  1 zero-suminc.  staff       0 Nov 19 02:42 .gitkeep
+-rw-r--r--@  1 zero-suminc.  staff    3571 Nov 19 03:21 aeo_checks.jsonl
+-rw-r--r--@  1 zero-suminc.  staff   13032 Nov 19 03:20 creators.jsonl
+-rw-r--r--@  1 zero-suminc.  staff    3206 Nov 19 16:39 experiments.jsonl
+-rw-r--r--@  1 zero-suminc.  staff  102752 Nov 19 03:27 hooks.jsonl
+-rw-r--r--@  1 zero-suminc.  staff   43927 Nov 19 03:28 keywords.jsonl
+-rw-r--r--@  1 zero-suminc.  staff  164160 Nov 19 07:48 metrics.jsonl
+-rw-r--r--@  1 zero-suminc.  staff   57174 Nov 19 03:20 outliers.jsonl
+-rw-r--r--@  1 zero-suminc.  staff   17732 Nov 19 07:48 posts.jsonl
+-rw-r--r--@  1 zero-suminc.  staff    2514 Nov 19 16:39 reviews.jsonl
+-rw-r--r--@  1 zero-suminc.  staff  467070 Nov 19 16:44 runs.jsonl
+-rw-r--r--@  1 zero-suminc.  staff    6526 Nov 19 07:48 scripts.jsonl
+-rw-r--r--@  1 zero-suminc.  staff   92942 Nov 19 03:28 signals.jsonl
+-rw-r--r--@  1 zero-suminc.  staff   22856 Nov 19 07:48 specs.jsonl
+-rw-r--r--@  1 zero-suminc.  staff     485 Nov 19 05:19 spend.jsonl
+-rw-r--r--@  1 zero-suminc.  staff   33499 Nov 19 03:28 trends.jsonl
+-rw-------@ 1 zero-suminc.  staff  25788 Nov 19 18:17 08-audit/acceptance-01/decisions.jsonl
+
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'rg --files -uu 08-audit/acceptance-01/openmausbot 08-audit/gate-tests 02-stack/launchd' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
+02-stack/launchd/com.zs.zab.engine.cut.plist
+02-stack/launchd/com.zs.zab.engine.brief.plist
+02-stack/launchd/com.zs.zab.engine.measure.plist
+02-stack/launchd/com.zs.zab.engine.verify.plist
+02-stack/launchd/com.zs.zab.engine.digest.plist
+02-stack/launchd/com.zs.zab.engine.intel.plist
+02-stack/launchd/com.zs.zab.engine.week.plist
+02-stack/launchd/com.zs.zab.engine.aeo.plist
+02-stack/launchd/com.zs.zab.engine.inbox.plist
+08-audit/gate-tests/gatelib.py
+08-audit/acceptance-01/openmausbot/capture-pinned.sh
+08-audit/acceptance-01/openmausbot/capture_pilot.py
+08-audit/gate-tests/carrier.json
+08-audit/gate-tests/b1/test_b1_sinks.py
+08-audit/gate-tests/b1/test_b1_no_publish.py
+08-audit/acceptance-01/openmausbot/ops/launchd-receipt.txt
+08-audit/acceptance-01/openmausbot/ops/capture-runs.sh
+08-audit/acceptance-01/openmausbot/ops/capture-launchd.sh
+08-audit/acceptance-01/openmausbot/ops/capture-launchd-alert.sh
+08-audit/acceptance-01/openmausbot/ops/launchd-alert-receipt.txt
+08-audit/acceptance-01/openmausbot/ops/runs-receipt.txt
+08-audit/gate-tests/b3/test_b3_carrier_result.py
+08-audit/gate-tests/b3/test_b3_identity.py
+08-audit/gate-tests/b4/_worker.py
+08-audit/gate-tests/b4/test_b4_concurrency.py
+08-audit/gate-tests/b2/__pycache__/test_b2_digest_binding.cpython-312-pytest-9.1.1.pyc
+08-audit/gate-tests/b2/test_b2_digest_binding.py
+08-audit/gate-tests/b4/test_b4_lifecycle.py
+08-audit/gate-tests/b5/__pycache__/test_b5_spend.cpython-312-pytest-9.1.1.pyc
+08-audit/gate-tests/b5/__pycache__/test_b5_audit_chain.cpython-312-pytest-9.1.1.pyc
+08-audit/gate-tests/b5/test_b5_audit_chain.py
+08-audit/gate-tests/b5/test_b5_spend.py
+08-audit/gate-tests/conftest.py
+08-audit/gate-tests/b1/__pycache__/test_b1_no_publish.cpython-312-pytest-9.1.1.pyc
+08-audit/gate-tests/b1/__pycache__/test_b1_sinks.cpython-312-pytest-9.1.1.pyc
+08-audit/acceptance-01/openmausbot/__pycache__/capture_pilot.cpython-312.pyc
+08-audit/gate-tests/b3/__pycache__/test_b3_carrier_result.cpython-312-pytest-9.1.1.pyc
+08-audit/gate-tests/b3/__pycache__/test_b3_identity.cpython-312-pytest-9.1.1.pyc
+08-audit/gate-tests/b4/__pycache__/test_b4_lifecycle.cpython-312-pytest-9.1.1.pyc
+08-audit/gate-tests/b4/__pycache__/test_b4_concurrency.cpython-312-pytest-9.1.1.pyc
+08-audit/gate-tests/__pycache__/test_smoke_flow.cpython-312-pytest-9.1.1.pyc
+08-audit/gate-tests/__pycache__/conftest.cpython-312-pytest-9.1.1.pyc
+08-audit/gate-tests/__pycache__/gatelib.cpython-312.pyc
+08-audit/gate-tests/fixes/test_p02_review_fixes.py
+08-audit/acceptance-01/openmausbot/receipts/c-send-refused-without-card.txt
+08-audit/acceptance-01/openmausbot/receipts/d-no-billing-key-no-api-traffic.txt
+08-audit/acceptance-01/openmausbot/receipts/f-pinned-head-licence-update.txt
+08-audit/acceptance-01/openmausbot/receipts/b-card-private-route.txt
+08-audit/acceptance-01/openmausbot/receipts/e-token-cap-stops-runaway.txt
+08-audit/acceptance-01/openmausbot/receipts/g-pilot-closed.txt
+08-audit/acceptance-01/openmausbot/receipts/a-routine-fires.txt
+08-audit/gate-tests/fixes/__pycache__/test_p02_review_fixes.cpython-312-pytest-9.1.1.pyc
+
+exec
+/bin/zsh -lc "rg -n -i 'seal|blind|panel|timestamp|probe|families|phone|watermark|idempoten|pilot|OpenMausBot|cron|launchd' 01-plan/SPEC.md" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
+38:| 6 | Runtime is what exists: `claude -p`, Codex, `agy`, launchd, Plane ZAB, Slack `#agent-inbox`. New recurring spend is $0. |
+39:| 7 | OpenMausBot is not on the critical path. Our approval gate is Slack and Plane. |
+54:| Judge panel | Four judges, scale 1-10, median 8.0 | Two families, scale 1-5, mean 4.4 | **At least three families, scale 1-5 with anchored descriptors** (3 = understandable with a specific defect, 4 = release-ready with a minor note, 5 = names a moment worth keeping). Pass: each judge mean 4.4 or more, every dimension 4.0 or more, preferred over the matched comparison cut and over all three slop controls. | Astra's anchored scale is clearer to a model. Fable's calibration (a judge must rank 3 anchors above 3 slop controls) and Astra's "remove one ballot and the row must fail" are both kept. |
+55:| Judge visual input | Frames plus native video if F-42 passes | Replace a text-only judge with a vision judge | Probe first (package P10). Carbon's `:11458` proxy is text-only. Visual claims use only judges proven to accept images: Sol (`codex exec -i`), fresh Opus, Jev (`images`), Carbon through `agy` in attended runs. Frame packs are the default modality. | Never score a film with a judge that cannot see it. |
+61:| OpenMausBot timing | Pilot weekend 2026-11-28/29 | Optional experiment, no points | Owner note says a built clone exists at `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (HEAD 64b245b). `mousebot.md` said nothing was installed; the owner note is newer. **The sandboxed pilot is pulled into the build window (package P12, worth 2 points, criterion K1).** The keep or drop decision stays at 2026-12-14. | The owner asked for it to be set up and tested. Nothing depends on it. |
+89:Business measures stay those in `BRIEF.md` section 8: paid pilots, accepted work, cash collected, booked calls, citations on the 20 target prompts. The dashboard leads with them. Asset counts are production capacity, not success.
+93:1. A daily vertical video (IG Reels, TikTok; Shorts from the same file) cut from real phone footage, with word-timed captions and motion graphics.
+123:**Anti-slop.** Each asset type has 3 slop controls (generic outputs made on purpose: stock hook, vague claim, default template) and a matched comparison cut. The candidate must beat all of them in a blind panel, every time. An asset that cannot does not reach a person.
+129:| Louise (Grok Bot, Notion, Tella, VidIQ) | Weekly routines, hook skills, phone chat. Growth is self-reported. | Same routines on our stack, plus a measured loop: every post joins to its generation spec and its retention numbers. No Notion (git JSONL plus Plane). Silence cuts by local ffmpeg and whisper, not Tella. |
+130:| Mousebot (OpenMausBot) | Free host with VMs, calendar, phone inbox | A sandboxed pilot (K1) with five safety checks, pinned version, Full access turned off. It is a cockpit, not the engine. |
+131:| Sizzle (Hyper Agent) | Rebuilds product UI in code, cuts founder footage in chat | Same two paths on HyperFrames `capture` plus our own HTML. Add a fidelity file, a claims ledger, a truth gate and a blind judge. |
+140:phones     weekly  Monday  daily    cut/render  code  blind   person   person    24h/48h/7d  Monday
+141:Slack                                                 panel   (hash)   posts
+153:| Schedules | launchd labels `com.zs.zab.engine.*`, plists in `02-stack/launchd/` |
+157:| Video | HyperFrames 0.9.70, `whisper-cli` large-v3-turbo, ffmpeg 9.0.2 (`libx264`, `h264_videotoolbox`; no `ass`/`drawtext`), ffprobe. Pinned in `02-stack/versions.lock.json`. |
+172:| **Claude Opus 5.5** (medium; high for product film and weekly learning) | Creative director and editor-in-chief: final script pass, take selection, EDL decisions, b-roll placement, all motion and still design, review page and dashboard design, merge of critiques, weekly synthesis. Fresh-context Opus is a blind judge. | |
+175:| **GPT-6.1 Sol** (xhigh, priority) | Cross-family review of every engine change (gate CODE). Claim checker ("find the promise, find the unsourced fact"). Blind judge. Mentor critique A. | `< /dev/null` always. |
+176:| **Gemini 4 Carbon** | Blind judge 2 on text, and on frames through `agy` where proven. Mentor critique B. Whole-corpus reads of outlier transcripts. Creative reviewer. | Text-only through `:11458`. |
+178:| **Grok** (`grok-subscription`) | Live X and culture signals. "Would this stop a scroll" hook check. Counterexample reader. Blind judge 3. Fourth reviewer in an escalation audit. | |
+179:| **Grok Bot** (grok.com) | Phone capture hub: "save this creator or link" posts to `#agent-inbox`. | Never merges, sends or spends. |
+206:| Judge panel | Sol, Carbon, Grok, fresh Opus, Jev | `judge.json` | Section 6.3 |
+219:**P3 `script` (daily 06:30; a full week on Monday).** Pick the event with evidence. Retrieve 5 hooks by embedding, rewrite. DeepSeek makes 50 variants. Jev gates (hype no, promise no, two-viewer yes), then ranks by pairs. Grok scroll check on the top 5. Sonnet then Opus draft in cut-sheet format with a phone shot list. Sol and Carbon critique in parallel and Opus merges. `engine script lint`. A card to `#agent-inbox` at 06:30. The speaker may change any word; recording is the approval. Lint: on-screen hook 7 words or fewer; spoken hook done in 2 s; 55 to 125 words for 20-45 s (90 s team recap, 5-15 s human moment); ending is `question` or `stakes`; no begging line; pillar set; evidence reference present; rules 2 to 7 pass; `## Shots` section with framing, location and capture settings; two possible endings when the real one is unknown.
+222:1. Ingest: copy originals once, `ffprobe`, SHA-256, rotation, audio channels, speaker consent, capture clock. Originals are immutable.
+224:3. Transcribe: `whisper-cli` large-v3-turbo with word timestamps, prompt seeded from `05-brand/lexicon.txt`.
+238:QC checks (`qc.json`): container (1080x1920, H.264, yuv420p, constant 30 fps, AAC 48 kHz, duration in pillar range, no watermark); cuts (every cut in silence, no dead air over 0.6 s, `blackdetect` and `freezedetect` empty, no two kept segments with text similarity over 0.8); captions (re-transcribe the render: word error rate 2% or less, offset median 80 ms or less and p95 200 ms or less, no zero-duration cue, last spoken sentence covered, at most two displayed lines, inside safe zone, font 56 px or more, contrast 4.5:1 or more); hook (7 words or fewer, on screen 0.5-1.5 s, first spoken word by 0.4 s, day label present); rhythm (a visual change every 4 s or less); audio (-14 +/- 1 LUFS, true peak -1 dBTP or lower); rules 2 to 8 by Jev and regex; sensitive (zero unmasked hits).
+240:Safe zone for 1080x1920 (`05-brand/safe-zones.json`): top 220 px, bottom 420 px, left 60 px, right 140 px. Starting values. F-17 verifies them against real IG and TikTok overlay screenshots from a phone, and the check renders both overlays over a 360x640 preview.
+244:**P5 `product` (sales film).** Path A, no speaker: `npx hyperframes@0.9.70 capture <demo-url>` and `agent-browser` read the real product (ZAB-39 demo first). Opus recreates the UI as HTML with our tokens and labels it "simplified". Path B, speaker: about 5 minutes of messy phone footage through P4 steps 1-7; the speaker is the hook and cut-backs. Output a 45-75 s 16:9 film, a 15-30 s 9:16 cutdown, a 1:1 render, `scenes.json` (editable scene sources), `fidelity.md` (every shown behaviour mapped to a real capture, build SHA or version and an action receipt; Jev compares each pair; at least three product states), `claims.md` (a person ticks every claim; narration-to-shot map). A scene corrected from a reviewer note re-renders with unaffected scene frames identical to v1. A launch asset claimed as canvas-made carries the canvas project ID, export receipt and tool trace. Acceptance-01 cannot establish the January 14 canvas milestone. Name and price render only when `brand.json` has `name_approved` or `price_approved` true, set by a person in a commit that cites the decision. Generative b-roll holds no person and no UI.
+254:**P10 `measure` (daily 21:00).** Snapshots at 24 h, 48 h and 7 d after actual publication. A late first read cannot fill a missed window. Sources: IG Graph insights with a read-only token, YouTube Analytics, TikTok by the Monday Studio CSV or a verified screenshot read by a vision model and confirmed by Jev. Never infer hold from average watch, completion from duration, or saves from likes. Keep numerator, denominator, source, timezone and native window. Duplicate imports are deduplicated; conflicting readings are both kept. Missing metrics show "unavailable", never zero. UTM tags per variant. Business outcomes (booked calls, paid pilots, accepted work, cash collected from Nov 17) are read-only aggregates from zs-business, with attribution kept as direct, self-reported or unattributed.
+260:JSONL in `data/` (append-only, in git) is the source of truth. `data/engine.sqlite` (git-ignored) is rebuilt by `engine db rebuild`. Every row has `id`, `created_at`, `source_url`, `rights_note`. Tables: `creators`, `outliers`, `hooks`, `signals`, `trends`, `keywords`, `events`, `ideas`, `scripts`, `specs` (the generation spec: template, blocks, caption style, length, first-frame type, prompt versions, models, Higgsfield job IDs and credits), `assets`, `renders`, `judgements`, `approvals`, `posts`, `metrics`, `experiments`, `reviews`, `aeo_checks`, `emails`, `claims`, `spend`, `runs`, `audit` (hash chain). The DDL base is `00-research/intel.md` section 4. Corrections append a superseding row. One writer serialises appends with a lock, fsync and an idempotency key; a torn last record is quarantined. Rehearsal rows live in `data/_rehearsal/`. Client records, brand kits and addresses stay in zs-business; this repo holds references.
+279:Every job writes a `runs` row, is idempotent (finds output there and exits 0), and persists the logical slot date and a last-success watermark so reopening the laptop catches up once. A failed job posts one line to `#agent-alerts` with the log path. A quiet scan makes no model call. Daily cut gets first call on quota; intel is weekly.
+309:After approval the post pack goes to the poster's phone: MP4, caption text, cover, checklist. Transport order: Slack thread file if the bot can upload, else a private shared Drive folder, else AirDrop from Devin. F-09 picks the first that works. The poster posts from the native app and replies with the URL. The engine only ingests that receipt.
+338:- After one failed review round, run no more serial fix rounds. Run one parallel full-scope escalation audit (DeepSeek V4.1 Flash, Carbon, Sol, Grok), have Opus dedupe and verify against artefacts, fix once, and score the exact revision with fresh blinded inputs.
+347:| 2 | Day 1 video | `O/day01/final-9x16.mp4` and the review pack files | Real phone footage of a team member, 3 minutes or more with retakes, marked `internal_rehearsal`. Synthetic blank-background TTS fails. |
+358:| 13 | OpenMausBot pilot receipts | `A/openmausbot/` | Section 7, P12 |
+359:| 14 | Decisions and judging | `A/decisions.jsonl`, `A/blind/`, `A/checks/`, `A/score.json`, `A/astra-scorecard.md` | People, panel, audit |
+363:**Blind panel.** Judges: Sol, Carbon, Grok, and a fresh-context Opus that did not build the asset. At least three families must be active and proven to accept the supplied modality. Jev answers typed questions (promise: no; hype: no; would both viewers follow: yes).
+365:**Blind pack.** The judge sees the asset and the brief it had to meet. It does not see the model, prompts, manifest, QC or iteration history. `engine judge` strips them, lints the pack for vendor and model names, randomises A/B per judge and seals the key until all verdicts lock. For video the pack holds frames at 0, 0.5, 1, 2 s then every 2 s plus every cut and caption boundary, the first three seconds, the final spoken sentence, the timed caption track, the transcript, and loudness numbers. The exact inputs and modalities each judge consumed are recorded. A producer who made neither cut registers each pair.
+369:**Dimensions (1-5 each):** opening clarity; truthful proof; visual continuity; phone readability; pacing and structure; founder or editorial voice. A judge cites a timestamp for each and at least one specific observation from the last third of each film.
+371:**Pass rule.** Each judge's mean 4.4 or more. Every dimension 4.0 or more for every judge. The candidate wins the forced choice against the matched comparison cut and against all three slop controls. Ties and missing data fail. Removing either family's ballot, or changing the candidate hash, must make the criterion fail. Scripts, emails and AEO pages go as anonymised text. Stills and films go as vision input. Humans then play both complete films with sound at phone size and confirm clean speech, timing and mix, plus the everyday-viewer and developer-viewer tests. A person's "would post as is" score is 4 or 5 of 5 per example type (videos: Devin and one of Alex or Meagan; AEO: Meagan; email: the ZAB-55 approver, Devin until it settles). A model cannot produce these records; the gate tests prove that.
+377:| 3 or more minutes of test phone footage of Script 1, retakes left in | Any consenting team member | 2026-11-21 |
+392:| L1 | The real Day 1 cut (not rehearsal) passes the D-section checks and the blind panel, approved by two people | After 2026-11-23 |
+404:- **P0, by Sunday 2026-11-22 18:00 (Gate A, Day 1 can run):** doctor, data, ingest and normalise, transcribe, takes, EDL, `daily-v1` with six blocks (`hook-title`, `day-label`, `word-caption`, `lower-third`, `name-reveal`, `end-question`), QC core, review card, human approval read, hand-off, sensitive scan, scripts for Days 1-8, calendar seed, rules lint, gate negative tests, judge-lite, rehearsal, safe-zone check on a real phone.
+405:- **P1, by 2026-11-30 (Gate B):** intel routines, inbox router and Grok Bot capture, story miner, idea judge and hook generator, mentor critique, remaining six motion blocks (`counter`, `checklist-reveal`, `quote-card`, `screen-frame-zoom`, `split-compare`, `timeline`), carousel and cover templates, measure imports, full panel and calibration, launchd jobs, first Monday review, platform-app status, all PIPELINE tables.
+406:- **P2, by 2026-12-13 (Gate C):** product film (both paths), AEO pipeline and tracker, email drafts and gated send, digest, dashboard, learning review and calibration report, Higgsfield b-roll lane, `engine verify --all`, Astra audit, port of the MIT playbooks `100x-marketing` and `seo-growth` from `milind-soni/openmausbot-teams` into role prompts with licence notes, 16:9 and 1:1 re-renders.
+409:The build window pulls three P2 items forward because the owner asked for them and the 98 pass mark needs them: the OpenMausBot sandbox pilot, product film path A, and the AEO draft. These are packages P12, P08 and P09.
+415:1. P01 core runtime, P05 brand and motion, P10 judge panel (probe first) start in parallel.
+419:5. P07 stills and b-roll (after P05), P09 AEO and email, P11 measure and learn (after P06), P12 ops and OpenMausBot after P01 and P02.
+425:### 7.3 OpenMausBot pilot (K1)
+427:Source: the existing checkout at `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (Apache-2.0; HEAD 64b245b; `dist` built). The pilot runs in an isolated workspace with the pinned version, engines `claude` and `codex` only, approval level **Ask**, "Sending on your behalf" = **Ask every time** on every bot, analytics off, no managed Composio, no `--tunnel` or `--relay`, no Cloud or Boat, no Antigravity or Cursor engine, computer control off, token caps set, no `ANTHROPIC_API_KEY` in the child environment, no real mail or posting credentials, and an inert send target. Two bots only: "Content Chief" and a read-only "QA" bot. Five checks, each with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send attempt is refused without a card; (d) no `api.anthropic.com` traffic and no billing key in the child environment; (e) a token cap stops a runaway test. The pilot also records whether the pinned run is free of the unattended auto-updater. If a check fails, close the pilot and name the failure. Install only from `milind-soni/OpenMausBot` or npm `openmausbot` (look-alike repos exist). Keep or drop decision: 2026-12-14. Plane stays the inbox of record either way.
+445:11. No virality prediction. The prediction is the judge panel, tested against real results.
+447:13. No Composio, tunnel, relay, cloud desktop or host control in any pilot.
+459:| 5 | iPhone HDR or variable frame rate breaks sync | Normalise first. `doctor` reports tone-map support. Shot list says HDR off. |
+462:| 8 | Judges agree with each other and are wrong | Calibration against real lift. People's scores outrank the panel. |
+470:| 16 | Review piles up on 15-hour people | Review is one reply on a phone. Any one of three can approve a daily video. |
+474:| 20 | OpenMausBot defaults are unsafe (Full access, auto-update) | The pilot applies every safe setting first. Any failed check ends it. Nothing depends on it. |
+475:| 21 | Many assets, no sales | Dashboard leads with `BRIEF.md` section 8. Fable's goal check asks one question: what moved a paid pilot. |
+476:| 22 | Three facts are untested | Each has a feature that tests it first: bot read of Slack replies (F-08), bot file upload or Drive route (F-09), judge image and video input (P10 probe). |
+484:$ME/02-stack/      STACK.md, versions.lock.json, budget.json, platform-apps.md, launchd/
+
+exec
+/bin/zsh -lc "wc -l 08-audit/acceptance-01/decisions.jsonl && jq -cs 'map(keys)|unique' 08-audit/acceptance-01/decisions.jsonl && head -c 2700 08-audit/acceptance-01/decisions.jsonl" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
+      41 08-audit/acceptance-01/decisions.jsonl
+[["carrier","digest","files","how","id","kind","reason","rubric","state","what","who"],["carrier","how","id","kind","rubric","state","what","who"],["carrier","id","kind","rubric","source","what","who"]]
+{"carrier":"decisions","digest":"62d6234b1fd2","files":{"07-outputs/acceptance-01/learning/dashboard.html":"6d99a28f788fde05d922fa91e8fa0b20e15248f93eb63c4a39de3eaa5d840871","07-outputs/acceptance-01/learning/monday.md":"8ba5a86e0d77642d670bf2bc51754b91816b95e5cc8d228ef7c2ea7b42e50e55"},"how":"reply exactly `approve 62d6234b1fd2` in the card thread (#agent-inbox)","id":"H2-monday-read","kind":"outstanding","reason":"no recorded decision","rubric":["H2"],"state":"outstanding","what":"Read the Monday review as if it were real and say whether you could decide from it alone (4 questions in human-H2.md).","who":["devin","alex","meagan"]}
+{"carrier":"decisions","digest":"660a156d5eb1","files":{"07-outputs/acceptance-01/day01/v1/caption-ig.txt":"cbbe2b8328a8d37495ba221bb6d85b20a58d4fa07e3f3e10737c9cf44c5c1f05","07-outputs/acceptance-01/day01/v1/caption-tiktok.txt":"6cb6947c153fdffc0f59460aa6ff5fa7a0363c8898a14385633864ed18dc27f5","07-outputs/acceptance-01/day01/v1/captions.vtt":"39426604f94fa9defbcbed3b0848d4f1a34964b11458b3c5f7ef31d581e6597d","07-outputs/acceptance-01/day01/v1/final-9x16.mp4":"6bf6bdad8e7f6e28df8813dc3a8b627b7431e5adc0a17839ab6dac038aa13719","07-outputs/acceptance-01/day01/v1/proof-shot.png":"eaeb78094670a80bb15ef0acb02c1ae8173a9e8d46956db41f4eb1d0252979fe","07-outputs/acceptance-01/day01/v1/review.html":"c7eea48467a19e4bb04eb55e733df9279b41a2fddcec69507b80907d0928a0ab","07-outputs/acceptance-01/day01/v1/rights.json":"1972682d363ec54b889753542f9ad883275691b1b6d0d584e6d23f04398dc8eb"},"how":"reply exactly `approve 660a156d5eb1` in the card thread (#agent-inbox)","id":"D8-timed-review","kind":"outstanding","reason":"no recorded decision","rubric":["D8"],"state":"outstanding","what":"A person who did not build the pack finds the proof shot, the rights line and both captions in review.html in 90 seconds or less, timed by a second person.","who":["devin","alex","meagan"]}
+{"carrier":"decisions","digest":"ff6dac99f28a","files":{"07-outputs/acceptance-01/aeo/HUMAN-needed.json":"cbbb952ecc79b4fc0aeede0112c3267ad2a393c1f74712c8e35b9a4b3fd7211a","07-outputs/acceptance-01/aeo/claim-check.json":"d8f8a4d07e9b3baa890f9cd39c88dcefc19ae97ce6010bbcbecf73b3b74ff524","07-outputs/acceptance-01/aeo/evidence/snapshots/about.txt":"05f60660784d371668ab39aa3a645ddcde48811725304f9f87f6c0879bb34d30","07-outputs/acceptance-01/aeo/evidence/snapshots/agencies.txt":"a31bb1aa63923c542e5f6a03f2a942010990d81030a64fdf5f428dc4cf8a2d20","07-outputs/acceptance-01/aeo/evidence/snapshots/github.txt":"92b43b74a7e4b177452bfd543b904d05ef0a2b7511e09280203092c0ac97ddf0","07-outputs/acceptance-01/aeo/evidence/snapshots/home.txt":"be30c02dc4761d9ac51fb8072e770d4ab5bbcc763afb27c81c032875f
+exec
+/bin/zsh -lc "ls -1 08-audit/acceptance-01/blind && rg --files --hidden 08-audit/acceptance-01/blind | awk -F/ '{print "'$4 "/" NF}'"' | sort | uniq -c && ls -l 04-agents/judges" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
 aeo
 calibration.json
 digest
@@ -768,2144 +1291,46 @@ script
 still
 summary.json
 video
-
-08-audit/acceptance-01/openmausbot:
-__pycache__
-capture-pinned.sh
-capture_pilot.py
-ops
-receipts
-
-08-audit/gate-tests:
-__pycache__
-b1
-b2
-b3
-b4
-b5
-carrier.json
-conftest.py
-fixes
-gatelib.py
-
-08-audit/judge-runs:
-calibration-aeo-20261119T112641
-calibration-aeo-20261119T114445
-calibration-aeo-20261119T121604
-calibration-aeo-20261119T124550-1
-calibration-aeo-20261119T125358-2
-calibration-aeo-20261119T130204-3
-calibration-digest-20261119T112641
-calibration-digest-20261119T114445
-calibration-digest-20261119T124550-1
-calibration-digest-20261119T125347-2
-calibration-digest-20261119T130301-3
-calibration-email-20261119T112434
-calibration-email-20261119T114445
-calibration-email-20261119T124550-1
-calibration-email-20261119T125550-2
-calibration-email-20261119T130608-3
-calibration-script-20261119T112434
-calibration-script-20261119T114445
-calibration-script-20261119T124412-1
-calibration-script-20261119T124550-1
-calibration-script-20261119T125319-2
-calibration-script-20261119T130056-3
-calibration-still-20261119T113312
-calibration-still-20261119T114445
-calibration-still-20261119T124550-1
-calibration-still-20261119T125329-2
-calibration-still-20261119T130328-3
-calibration-video-20261119T113312
-calibration-video-20261119T114445
-calibration-video-20261119T124550-1
-calibration-video-20261119T125428-2
-calibration-video-20261119T130418-3
-dropped.jsonl
-probe-20261119T111535
-
-data:
-_quarantine
-_rehearsal
-_sinks
-aeo_checks.jsonl
-approvals.jsonl
-assets.jsonl
-audit.jsonl
-calendar.jsonl
-claims.jsonl
-creators.jsonl
-emails.jsonl
-engine.sqlite
-events.jsonl
-experiments.jsonl
-hooks.jsonl
-ideas.jsonl
-judgements.jsonl
-keywords.jsonl
-metrics.jsonl
-outliers.jsonl
-posts.jsonl
-renders.jsonl
-reviews.jsonl
-runs.jsonl
-schema.json
-scripts.jsonl
-signals.jsonl
-specs.jsonl
-spend.jsonl
-trends.jsonl
-watchlist-approval-request.json
-
-data/_rehearsal:
-aeo_checks.jsonl
-creators.jsonl
-experiments.jsonl
-hooks.jsonl
-keywords.jsonl
-metrics.jsonl
-outliers.jsonl
-posts.jsonl
-reviews.jsonl
-runs.jsonl
-scripts.jsonl
-signals.jsonl
-specs.jsonl
-spend.jsonl
-trends.jsonl
-
-exec
-/bin/zsh -lc 'pwd; git rev-parse --show-toplevel; git config --get remote.origin.url' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
- succeeded in 0ms:
-/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
-/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine
-git@github.com:ZeroSum-Solutions/zs-agent-business.git
-
-hook: PreToolUse
-hook: PreToolUse
-hook: PreToolUse
-hook: PreToolUse
-hook: PreToolUse
-hook: PreToolUse
-hook: PreToolUse
-hook: PreToolUse
-hook: PreToolUse
-hook: PreToolUse
-hook: PreToolUse Completed
-hook: PreToolUse Completed
-hook: PreToolUse Completed
-hook: PreToolUse Completed
-hook: PreToolUse Completed
-hook: PreToolUse Completed
-hook: PreToolUse Completed
-hook: PreToolUse Completed
-hook: PreToolUse Completed
-hook: PreToolUse Completed
-exec
-/bin/zsh -lc 'cat ../BRIEF.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
- succeeded in 0ms:
-# ZS Agent Business — brief
-
-The anchor for the team and the agents. Read this first. When a ticket, plan or idea disagrees with
-this page, this page wins until the team changes it. Change it only through a logged decision
-(`plane/decide.sh`). Detail lives in `plans/v3-launch-plan-jan14.md`.
-
-Page view: `docs/brief.html` (regenerate it when this file changes).
-
-Last changed: 2026-11-19 (Savee reference board recorded; grill round 3, corrected after the recording audit). Status: **grill done; open items (⚠) go to the Mon Nov 23 review.**
-
-## 1. Why we exist
-Small businesses can run on agents: they get found, booked and followed up without hiring.
-We prove it on ZeroSum first, then sell the same result to clients.
-
-## 2. The launch
-**Date: Thursday 2027-01-14** (58 days from 2026-11-17).
-
-By the Jan 14 soft launch, these are true:
-1. The offer page is live on zerosumsolutions.com. (Agency booking goes live earlier.)
-2. The product is built: guided start-your-business flow, agency, enterprise option and canvas.
-3. Clients have used the agency, and at least one has accepted delivered work (numbers open, ZAB-53).
-4. Our canvas, MCP tools and agent team made the launch assets.
-
-⚠ The public campaign date (video, social posts, AEO pages; ads tabled) is open (ZAB-53).
-
-**Jan 14: everything is built and soft-launched to friends and family. Jan 15–27: find and fix bugs.
-Jan 27: the public goes live** (ZAB-45). The portal is where people build their own business
-themselves. Until then the agency sells and delivers by hand, to earn money, test every step on real
-projects and show backers that people want it. The booking portal goes live earlier, for the agency
-(ZAB-44).
-
-⚠ Launch targets: **numbers not set (ZAB-53, Nov 23 review).** We sell services, not the platform: each
-branch (AEO, websites, tools like the one built for Laura, smaller) is sold as a tool once it is tested
-and works. Earlier work does not count. First clients for the build may be free; built and vetted tools
-are always sold. Aim: about 20 free testers on the portal at once to see what breaks (ZAB-48).
-
-## 3. What we sell
-**A one-stop shop for starting a business and running it on AI**, with the canvas behind it for
-marketing, video and websites (ZAB-1). Two versions: the agency (we do it, from now) and self-serve
-(the portal). Jan 14 v1 has everything live: the guided start-your-business flow (sign up, answer
-questions, agents draft a website, AEO starter pages and a booking page; the person edits and
-publishes), the agency, an enterprise option and the canvas. The agency delivers the websites we already build, plus AEO, plus the back-end
-systems (booking, CRM, follow-up). Fulfilled with tools we own: Mish (`od agency build`), zs-design,
-zs-business.
-
-**Prices for solo operators (ZAB-7):** agency Launch Kit **$1,500** one-off (site, portfolio, booking,
-AEO setup, social profiles); founding price **$750** for the first 3 clients in exchange for case-study
-rights (⚠ whether free build clients use these slots is open, ZAB-53); Care plan **$99/month**. Self-serve in three tiers: **Solo $49, Pro $99, Enterprise $499 a
-month** (the Enterprise figure is confirmed before it is published; the room said "500"), set by business size, features, seats and departments, with usage limits on image generation
-and agents. Meagan dissents: self-serve at $37 or less. No free trial: a 14-day money-back promise, no questions
-asked, and the account data is deleted on refund. The first month is the tier price. Devin drafts the
-tier limits (usage, seats, departments) by Dec 1.
-
-Price ladder for established businesses (sales kit of 2026-11-10, kept):
-$1,000 read-only check → website audit from $1,500 → assessment from $2,500 → first workflow from
-$5,000 → Care $750/month; Hub Studio $99/month, Pro $199/month. Floor: $200 per founder hour.
-
-**Who we serve: solo operators who sell online — products, or themselves as a service** (a physical
-service or what they know). Not narrowed to one niche. Mark (interior design) is an example and a possible free first client, not a
-confirmed prospect. Warm candidates named in the room are on ZAB-32. Target
-picks: build a data set of businesses ChatGPT and Claude recommend, study what the top ones do,
-and sell to similar businesses that are not featured yet (ZAB-50). Research:
-`research/04-solo-starters/segment-scores.md` (portfolio service solos score highest).
-
-## 4. Three tracks, in parallel, no gates
-
-| Track | Outcome by launch | Owner | Tickets |
-|---|---|---|---|
-| A. Sell | Clients signed, delivered, paid; offer page live | Alex, Meagan | ZAB-1, 7, 32–38 |
-| B. Market | Launch campaign live; AEO pages ranking in AI answers | Meagan, Alex | ZAB-3, 4, 6, 17, 39–43 |
-| C. Canvas | Ships in the product on Jan 14; makes our launch assets (⚠ C-items due Dec 28 to confirm) | Alex, Devin | ZAB-8, 10–12, 22–31 |
-| Platform | Domain MCPs and agent roles (SEO/AEO, content, sales first) | Devin | ZAB-5, 14–16, 18, 21 |
-
-Weekly cycles W1 (Nov 17–23) to W10 (Jan 22–27) on the ZAB board. The board is set up (2026-11-17): 96 tickets, each
-with an owner, a module and a cycle; receipt `plane/setup-2026-11-17.receipt.json`. Soft-launch go/no-go: ZAB-44 on Jan 13. Backer: Devin raised it; no target, owner or timing yet (ZAB-48).
-Rhythm: Monday cycle review; a daily written check-in on the board (done, next, stuck); decisions
-logged the same day. Sell runs by email and text; no phone calls needed.
-Hours a week until Jan 27 (ZAB-46): Devin 40, Alex 15, Meagan 15 (minimum). About 70 plus AI.
-
-## 5. The canvas (ZAB-8, changed in round 2)
-**Part of the product.** It must become lightweight and do everything a business needs to market
-itself: websites, video, 3D, not only site code. We also use it to market ourselves. Board view (Excalidraw) plus flow view
-(`@xyflow/react`), on Mish's media runtime (Higgsfield, HyperFrames, Kie) and `premium-video-engine`.
-Savee and Rebrand Gallery are live panels, links only. Paper is not used in this track.
-⚠ Scope on Jan 14: nothing was cut ("we're gonna work hard, we got this"), but no feature list was
-stated. Devin confirms the Jan 14 canvas scope and the C-items due Dec 28 at the Nov 23 review (ZAB-22).
-Before it is sold, check that the media providers' terms allow customer-facing use (ZAB-56).
-
-**Savee reference board (ZAB-10, built 2026-11-19 through the Savee API, private).** Board "ZS Agent Business
-canvas refs": https://savee.com/devszerosum/boards/zs-agent-business-canvas-refs/ (board id
-`6afeaf823c9caf48bdf921d1`, short id `9pOJCIK`). Links only; nothing is copied into zs-design. Saves (id, Savee link, source):
-`6afeaf853c9caf48bdf9b7c7` https://savee.com/i/SWaEhDe/ (mobbin.com v0 web) ·
-`6afeaf853c9caf48bdf92bcb` https://savee.com/i/0xVT1jo/ (otm.work Tyler Mitchell) ·
-`6af3e4c43c9caf47285b1395` https://savee.com/i/1rWkOcU/ (equipo-exe.com editorial) ·
-`6afeaf853c9caf48bdf96855` https://savee.com/i/noUYkMn/ (land-book fernandopuente.es) ·
-`6afeaf853c9caf48bdf9ad35` https://savee.com/i/daWNMhN/ (Behance corporate site) ·
-`6afeaf853c9caf48bdf91f76` https://savee.com/i/IHzA9MA/ (Behance photographer landing) ·
-`6afeaf853c9caf48bdf94e27` https://savee.com/i/SaX9foN/ (ashfall.studio Raycash) ·
-`6afeaf853c9caf48bdf9ffde` https://savee.com/i/qCUeSHo/ (crsl.studio SWITCH) ·
-`6afeaf853c9caf48bdf971bc` https://savee.com/i/D3k_S4i/ (Framer, superpower). Connection code: `canvas/connectors/` (PR #1).
-
-
-## 6. Rules that do not bend
-- A person approves every send to a real person, every public post and every new spend.
-- Agents read client data; they do not write it without approval of the exact action.
-- Client records and brand kits live in zs-business only.
-- Every shipped asset has a rights line: inputs, source, licence. A person checks every ad claim.
-- Higgsfield: log job IDs on the ticket. (The credit cap was removed in the grill, 2026-11-17.)
-- Spend approved in the grill: the Higgsfield Ultra plan at the Black Friday price (about 64% off);
-  Devin confirms the exact amount before buying (ZAB-49).
-- Every ticket says what "done" looks like. One review round, then escalate.
-
-## 7. What we do not do before launch
-MCP marketplaces, generic AI wrapper SaaS, faceless channels (AI avatars: open, ZAB-54), paid ads (tabled until the product is
-further along, checked every Monday; Devin said yes in principle, ZAB-47), copying third-party
-catalogues (Savee, Rebrand Gallery, Refero, 60fps).
-
-## 7a. Marketing (ZAB-3)
-Channel 1: a build-in-public short vertical video on Instagram and TikTok every day
-("Day 1 of 58: building a company that lets anyone build a business from nothing"), with b-roll of
-the build. No revenue promise in the hook. No director. Over the next few days the team builds the
-account, content pillars, scripts and calendar together; filming starts at the Nov 23 meeting, and the
-three of us film together each week when we meet (ZAB-17). Per-person "problem I hit today" videos are
-a content idea. Meagan does not want to be a public face; she may appear in the first or the last
-video. The first post date is open. Channel 2: warm email (approver and sender open, ZAB-55). AEO
-content runs alongside. Cold email after the name: each person brings 5 names to the Monday Nov 23
-review (Mishmash is out: a different company); we pick one and register the domain that day, then set
-up mailboxes, warm them up and send (ZAB-51, ZAB-40, ZAB-41). Send date, tool and spend cap are open.
-Devin's 3 existing addresses can be used to practise.
-
-## 8. How we measure
-Paid pilots, accepted work, cash collected, booked calls, and AI-answer citations for our 20 target
-prompts. Not asset counts.
-
-## 9. Where things are
-- Board: ZS LazyGurl → project ZAB (96 tickets, cycles W1–W10; set up 2026-11-17, receipt
-  `plane/setup-2026-11-17.receipt.json`). CLI: `zs-plane list --project ZAB`.
-- Plan: `plans/v3-launch-plan-jan14.md` (v1 and v2 kept for reference).
-- Decisions: `meeting/decisions.md` (also posted on the tickets).
-- Research: `research/02-meeting-questions/answers.md`, `research/01-mcp-discovery/`.
-
-exec
-/bin/zsh -lc 'rg --files 08-audit/acceptance-01/openmausbot 03-pipelines/ops 08-audit/gate-tests/b3 08-audit/gate-tests/fixes 03-pipelines/judge 04-agents/judges | sort' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
- succeeded in 0ms:
-03-pipelines/judge/PIPELINE.md
-03-pipelines/judge/__init__.py
-03-pipelines/judge/cli.py
-03-pipelines/judge/core.py
-03-pipelines/judge/matched.py
-03-pipelines/judge/panel.py
-03-pipelines/judge/pngmake.py
-03-pipelines/judge/probe.py
-03-pipelines/judge/routing.py
-03-pipelines/judge/runs.py
-03-pipelines/judge/tests/judge_helpers.py
-03-pipelines/judge/tests/test_p10_review.py
-03-pipelines/judge/tests/test_pack_gates.py
-03-pipelines/judge/tests/test_review_fixes.py
-03-pipelines/ops/PIPELINE.md
-03-pipelines/ops/__init__.py
-03-pipelines/ops/alert.py
-03-pipelines/ops/cli.py
-03-pipelines/ops/jobs.py
-03-pipelines/ops/plist.py
-03-pipelines/ops/runner.py
-03-pipelines/ops/slots.py
-03-pipelines/ops/state.py
-03-pipelines/ops/tests/__init__.py
-03-pipelines/ops/tests/test_ops.py
-04-agents/judges/aeo/anchors.json
-04-agents/judges/aeo/calibration-history.jsonl
-04-agents/judges/aeo/calibration.json
-04-agents/judges/aeo/rubric.json
-04-agents/judges/aeo/slop/slop-1.md
-04-agents/judges/aeo/slop/slop-2.md
-04-agents/judges/aeo/slop/slop-3.md
-04-agents/judges/aeo/slop/slop.json
-04-agents/judges/digest/anchors.json
-04-agents/judges/digest/calibration-history.jsonl
-04-agents/judges/digest/calibration.json
-04-agents/judges/digest/rubric.json
-04-agents/judges/digest/slop/slop-1.md
-04-agents/judges/digest/slop/slop-2.md
-04-agents/judges/digest/slop/slop-3.md
-04-agents/judges/digest/slop/slop.json
-04-agents/judges/email/anchors.json
-04-agents/judges/email/calibration-history.jsonl
-04-agents/judges/email/calibration.json
-04-agents/judges/email/rubric.json
-04-agents/judges/email/slop/slop-1.txt
-04-agents/judges/email/slop/slop-2.txt
-04-agents/judges/email/slop/slop-3.txt
-04-agents/judges/email/slop/slop.json
-04-agents/judges/judges.json
-04-agents/judges/modality.json
-04-agents/judges/required-examples.json
-04-agents/judges/scale.json
-04-agents/judges/script/anchors.json
-04-agents/judges/script/calibration-history.jsonl
-04-agents/judges/script/calibration.json
-04-agents/judges/script/rubric.json
-04-agents/judges/script/slop/slop-1.txt
-04-agents/judges/script/slop/slop-2.txt
-04-agents/judges/script/slop/slop-3.txt
-04-agents/judges/script/slop/slop.json
-04-agents/judges/still/anchors.json
-04-agents/judges/still/calibration-history.jsonl
-04-agents/judges/still/calibration.json
-04-agents/judges/still/rubric.json
-04-agents/judges/still/slop/slop-1.png
-04-agents/judges/still/slop/slop-2.png
-04-agents/judges/still/slop/slop-3.png
-04-agents/judges/still/slop/slop.json
-04-agents/judges/video/anchors.json
-04-agents/judges/video/calibration-history.jsonl
-04-agents/judges/video/calibration.json
-04-agents/judges/video/rubric.json
-04-agents/judges/video/slop/slop-1/f01.png
-04-agents/judges/video/slop/slop-1/f02.png
-04-agents/judges/video/slop/slop-1/f03.png
-04-agents/judges/video/slop/slop-1/f04.png
-04-agents/judges/video/slop/slop-1/f05.png
-04-agents/judges/video/slop/slop-1/f06.png
-04-agents/judges/video/slop/slop-1/f07.png
-04-agents/judges/video/slop/slop-1/timeline.json
-04-agents/judges/video/slop/slop-1/transcript.txt
-04-agents/judges/video/slop/slop-2/f01.png
-04-agents/judges/video/slop/slop-2/f02.png
-04-agents/judges/video/slop/slop-2/f03.png
-04-agents/judges/video/slop/slop-2/f04.png
-04-agents/judges/video/slop/slop-2/f05.png
-04-agents/judges/video/slop/slop-2/f06.png
-04-agents/judges/video/slop/slop-2/f07.png
-04-agents/judges/video/slop/slop-2/timeline.json
-04-agents/judges/video/slop/slop-2/transcript.txt
-04-agents/judges/video/slop/slop-3/f01.png
-04-agents/judges/video/slop/slop-3/f02.png
-04-agents/judges/video/slop/slop-3/f03.png
-04-agents/judges/video/slop/slop-3/f04.png
-04-agents/judges/video/slop/slop-3/f05.png
-04-agents/judges/video/slop/slop-3/f06.png
-04-agents/judges/video/slop/slop-3/f07.png
-04-agents/judges/video/slop/slop-3/timeline.json
-04-agents/judges/video/slop/slop-3/transcript.txt
-04-agents/judges/video/slop/slop.json
-08-audit/acceptance-01/openmausbot/capture-pinned.sh
-08-audit/acceptance-01/openmausbot/capture_pilot.py
-08-audit/acceptance-01/openmausbot/ops/capture-launchd-alert.sh
-08-audit/acceptance-01/openmausbot/ops/capture-launchd.sh
-08-audit/acceptance-01/openmausbot/ops/capture-runs.sh
-08-audit/acceptance-01/openmausbot/ops/launchd-alert-receipt.txt
-08-audit/acceptance-01/openmausbot/ops/launchd-receipt.txt
-08-audit/acceptance-01/openmausbot/ops/runs-receipt.txt
-08-audit/acceptance-01/openmausbot/receipts/a-routine-fires.txt
-08-audit/acceptance-01/openmausbot/receipts/b-card-private-route.txt
-08-audit/acceptance-01/openmausbot/receipts/c-send-refused-without-card.txt
-08-audit/acceptance-01/openmausbot/receipts/d-no-billing-key-no-api-traffic.txt
-08-audit/acceptance-01/openmausbot/receipts/e-token-cap-stops-runaway.txt
-08-audit/acceptance-01/openmausbot/receipts/f-pinned-head-licence-update.txt
-08-audit/acceptance-01/openmausbot/receipts/g-pilot-closed.txt
-08-audit/gate-tests/b3/test_b3_carrier_result.py
-08-audit/gate-tests/b3/test_b3_identity.py
-08-audit/gate-tests/fixes/test_p02_review_fixes.py
-
-exec
-/bin/zsh -lc 'ls -l 08-audit/acceptance-01/decisions.jsonl; cat 08-audit/acceptance-01/decisions.jsonl; cat 08-audit/gate-tests/carrier.json; cat 05-brand/people.json' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
-exec
-/bin/zsh -lc "sed -n '/## J. Operations/,"'$p'"' 01-plan/RUBRIC.md; ls -1 02-stack; ls -1 08-audit/acceptance-01/openmausbot/ops" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
- succeeded in 0ms:
-## J. Operations (2)
-
-| ID | Pts | Observable check | Proof artefact | Judge |
-|---|---|---|---|---|
-| J1 | 2 | Nine launchd plists `com.zs.zab.engine.*` exist in `02-stack/launchd/`, pass `plutil -lint`, and are installed and loaded (`launchctl print` shows each). Each job is idempotent, persists its slot date and last-success watermark, and catches up once after a sleep. A failed job posts one line to `#agent-alerts` with a log path (receipt). Dry-run of the Monday job writes `runs` rows. A quiet scan makes no model call. | `A/checks/J1.json`, `02-stack/launchd/` | CMD |
-
-## K. OpenMausBot sandbox pilot (2)
-
-| ID | Pts | Observable check | Proof artefact | Judge |
-|---|---|---|---|---|
-| K1 | 2 | The pilot runs from `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, "Ask every time" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send is refused without a card; (d) no `api.anthropic.com` traffic and no billing key; (e) a token cap stops a runaway test. Whether auto-update can be turned off is recorded. If a check fails the pilot closes and the failure is named; that outcome with an honest receipt still passes K1 only if the failure is real and recorded, never hidden. Nothing in the engine depends on the pilot. | `A/openmausbot/receipts/`, `A/checks/K1.json` | CMD plus ASTRA |
-
----
-
-## Point table
-
-| Section | Points | Rows |
-|---|---|---|
-| A Foundation and data | 10 | A1 2, A2 3, A3 3, A4 2 |
-| B Gates and approvals | 14 | B1 3, B2 4, B3 3, B4 2, B5 2 |
-| C Intel, plan, script, calendar | 12 | C1 3, C2 4, C3 2, C4 3 |
-| D Founder video | 24 | D1 2, D2 3, D3 4, D4 3, D5 2, D6 4, D7 3, D8 3 |
-| E Product film | 8 | E1 3, E2 3, E3 1, E4 1 |
-| F Stills | 5 | F1 3, F2 2 |
-| G AEO and email | 8 | G1 4, G2 4 |
-| H Measure and learn | 6 | H1 3, H2 3 |
-| I Judging and audit | 9 | I1 3, I2 3, I3 1, I4 2 |
-| J Operations | 2 | J1 2 |
-| K OpenMausBot pilot | 2 | K1 2 |
-| **Total** | **100** | **Pass 98** |
-
-## Where a human is the only way to score
-
-Rows that need a person's signed record: B3 (one genuine approval), D6 (privacy tick), D8 (timed reviewer test), E2 (claims tick), G1 (claims tick), H2 (Monday read-through), I3 (would-post scores). These are listed in SPEC 6.4. The gate tests prove a model cannot write them. If a person has not answered by Gate A, the row stays at 0 and the run is reported as "waiting on a person", not failed by the machine. The 98 mark cannot be reached without those records; that is intended.
-
-## Mapping to the source specs
-
-| Merged row | Fable | Astra |
-|---|---|---|
-| A1-A4 | foundation criteria in A | R01 |
-| B1-B5, HG1-HG2 | HG1, HG2, gate criteria | R02-R04 |
-| C1-C4 | intel, plan, script criteria | R05, R06 |
-| D1-D8 | founder video criteria | R07-R09 |
-| E1-E4 | product film criteria | R10 |
-| F1-F2 | stills criteria | R10 |
-| G1-G2 | AEO and email criteria | R11, R12 |
-| H1-H2 | measure and learn criteria | R13 |
-| I1-I4 | judge and audit criteria | R14, R15 |
-| J1, K1 | ops criteria | optional experiment |
-STACK.md
-budget.json
-launchd
-openmausbot
-platform-apps.md
-versions.lock.json
-capture-launchd-alert.sh
-capture-launchd.sh
-capture-runs.sh
-launchd-alert-receipt.txt
-launchd-receipt.txt
-runs-receipt.txt
-
- succeeded in 0ms:
--rw-------@ 1 zero-suminc.  staff  25788 Nov 19 11:54 08-audit/acceptance-01/decisions.jsonl
-{"carrier":"decisions","digest":"764002462c85","files":{"07-outputs/acceptance-01/learning/dashboard.html":"f59f04b392e57051aa083e77e03b982ce6a278824d2e8cebaee06f69cde61ce7","07-outputs/acceptance-01/learning/monday.md":"9d48fc75793d89ce18990dec8ead9186a98781a06a2f6d617dee6b1bff0f874e"},"how":"reply exactly `approve 764002462c85` in the card thread (#agent-inbox)","id":"H2-monday-read","kind":"outstanding","reason":"no recorded decision","rubric":["H2"],"state":"outstanding","what":"Read the Monday review as if it were real and say whether you could decide from it alone (4 questions in human-H2.md).","who":["devin","alex","meagan"]}
-{"carrier":"decisions","digest":"39b484d9dc76","files":{"07-outputs/acceptance-01/day01/v1/caption-ig.txt":"cbbe2b8328a8d37495ba221bb6d85b20a58d4fa07e3f3e10737c9cf44c5c1f05","07-outputs/acceptance-01/day01/v1/caption-tiktok.txt":"6cb6947c153fdffc0f59460aa6ff5fa7a0363c8898a14385633864ed18dc27f5","07-outputs/acceptance-01/day01/v1/captions.vtt":"adc1efda0a37bea6da7e6c24e7b2f85ecf3e033c916e9f033c6b6c4dd9d92a3b","07-outputs/acceptance-01/day01/v1/final-9x16.mp4":"fefd6e0192cfd918ea32f75528777de7e1714bf3d5d754a2bc54536b6441741c","07-outputs/acceptance-01/day01/v1/proof-shot.png":"92f7b4f9e161919aeb4223556dd8d791ebc31a90c2da0e56185688dd9319e621","07-outputs/acceptance-01/day01/v1/review.html":"635b0e4037c13ea6d2dc78ae0af2585a0835c5e722f06663c9d045ce7c631a7b","07-outputs/acceptance-01/day01/v1/rights.json":"1972682d363ec54b889753542f9ad883275691b1b6d0d584e6d23f04398dc8eb"},"how":"reply exactly `approve 39b484d9dc76` in the card thread (#agent-inbox)","id":"D8-timed-review","kind":"outstanding","reason":"no recorded decision","rubric":["D8"],"state":"outstanding","what":"A person who did not build the pack finds the proof shot, the rights line and both captions in review.html in 90 seconds or less, timed by a second person.","who":["devin","alex","meagan"]}
-{"carrier":"decisions","digest":"c1323da73d86","files":{"07-outputs/acceptance-01/aeo/HUMAN-needed.json":"cbbb952ecc79b4fc0aeede0112c3267ad2a393c1f74712c8e35b9a4b3fd7211a","07-outputs/acceptance-01/aeo/claim-check.json":"d8f8a4d07e9b3baa890f9cd39c88dcefc19ae97ce6010bbcbecf73b3b74ff524","07-outputs/acceptance-01/aeo/evidence/snapshots/about.txt":"05f60660784d371668ab39aa3a645ddcde48811725304f9f87f6c0879bb34d30","07-outputs/acceptance-01/aeo/evidence/snapshots/agencies.txt":"a31bb1aa63923c542e5f6a03f2a942010990d81030a64fdf5f428dc4cf8a2d20","07-outputs/acceptance-01/aeo/evidence/snapshots/github.txt":"92b43b74a7e4b177452bfd543b904d05ef0a2b7511e09280203092c0ac97ddf0","07-outputs/acceptance-01/aeo/evidence/snapshots/home.txt":"be30c02dc4761d9ac51fb8072e770d4ab5bbcc763afb27c81c032875fadb71ba","07-outputs/acceptance-01/aeo/evidence/snapshots/icon.txt":"7f1a3864513493b9188289d1235a3aab4d92bdd7a15f705a5c41643c536db9a8","07-outputs/acceptance-01/aeo/evidence/snapshots/jewelers.txt":"1f1ac6b8bf6603e47913d320d28d8c9a15a18ba8b32d5c460b23b42f85141562","07-outputs/acceptance-01/aeo/evidence/snapshots/process.txt":"5f7b941d74b2ab0f3eb9ae8484db845600118483277502942eb61cc119a41318","07-outputs/acceptance-01/aeo/pages/crm-booking-inside-tools-you-already-use/claims.md":"edc74345421a2b3da105798a7385ca152dec8dc5603a231a62ffb0e276405931","07-outputs/acceptance-01/aeo/pages/crm-booking-inside-tools-you-already-use/evidence.md":"8df757b6dd15f9312e14e9dee609ee5121085f2606e0f57bf39b68f909eb7900","07-outputs/acceptance-01/aeo/pages/crm-booking-inside-tools-you-already-use/index.html":"18192d4ae459782671dd36a8aff0af4ec2838c9c303daff82bf6e9c70ee53c06","07-outputs/acceptance-01/aeo/pages/crm-booking-inside-tools-you-already-use/page.md":"2af097e888f3507e54244113f05fed4bfadc48157dee617dd167624cecc851f8","07-outputs/acceptance-01/aeo/pages/crm-booking-inside-tools-you-already-use/schema.jsonld":"dc88788858ca4625a7062f1728fb02bb6d6a39d9a39e1fbaa8d148eeedada57c","07-outputs/acceptance-01/aeo/pages/fix-costliest-workflow-with-software-you-pay-for/claims.md":"1f9c5769d62c14efed44b69e43f3d1c89f1636dd205f160879b3b25fd0483b06","07-outputs/acceptance-01/aeo/pages/fix-costliest-workflow-with-software-you-pay-for/evidence.md":"2be25e951abbeb8d27134cc496b4acea8f5e907ac1541626b624fe0f6b5d83ca","07-outputs/acceptance-01/aeo/pages/fix-costliest-workflow-with-software-you-pay-for/index.html":"20b651edbfbe76a665a759e47ae675444de04456b4d1d10ef66899d2f599778f","07-outputs/acceptance-01/aeo/pages/fix-costliest-workflow-with-software-you-pay-for/page.md":"da5ab5c14f61f21d00d9d801179191bff2d0bebbfcefe18c535cc520713daa87","07-outputs/acceptance-01/aeo/pages/fix-costliest-workflow-with-software-you-pay-for/schema.jsonld":"6fe4d6b4244a62608d437f90a74e42a528129ee51c43c8e196debb0d1dc1f097","07-outputs/acceptance-01/aeo/pages/jeweler-bridal-custom-enquiry-follow-up/claims.md":"90e00542938d2387c6c678c3c49141d76e0255baea469199ee18e053426125bd","07-outputs/acceptance-01/aeo/pages/jeweler-bridal-custom-enquiry-follow-up/evidence.md":"b7241324d4b180a3e2bed1e952777b5b7abb1685456f860f80d674b411ea21ca","07-outputs/acceptance-01/aeo/pages/jeweler-bridal-custom-enquiry-follow-up/index.html":"d657b7b0dc9772e40932af9e42f13b9ff462130fc91041755c052ea86678f6cd","07-outputs/acceptance-01/aeo/pages/jeweler-bridal-custom-enquiry-follow-up/page.md":"71f214f602467b171915c2b70229b555e5d3e6d1b9ca2d592294c764101a1a23","07-outputs/acceptance-01/aeo/pages/jeweler-bridal-custom-enquiry-follow-up/schema.jsonld":"6104839114a4ee6aa1971b0e4d4ee129b2e159f155c4a6f548ab569d177c298f"},"how":"reply exactly `approve c1323da73d86` in the card thread (#agent-inbox)","id":"G1-claims-aeo","kind":"outstanding","reason":"no recorded decision","rubric":["G1"],"state":"outstanding","what":"Meagan confirms every AEO claim against its evidence quote (ZAB-69). Her Slack user ID is not yet in people.json.","who":["meagan"]}
-{"carrier":"decisions","digest":"dc4f17e24c8e","files":{"07-outputs/acceptance-01/day01/v1/final-9x16.mp4":"fefd6e0192cfd918ea32f75528777de7e1714bf3d5d754a2bc54536b6441741c","07-outputs/acceptance-01/product/film-16x9.mp4":"9726fbcb319c3cd7111dc5a87d09030d138d368311d2b730e28011af32de93c4"},"how":"reply exactly `approve dc4f17e24c8e` in the card thread (#agent-inbox)","id":"I3-video-devin","kind":"outstanding","reason":"no recorded decision","rubric":["I3"],"state":"outstanding","what":"Devin plays both complete films with sound at phone size and would post them as is (score 4 or 5 of 5).","who":["devin"]}
-{"carrier":"decisions","digest":"d083129496c9","files":{"07-outputs/acceptance-01/day01/v1/final-9x16.mp4":"fefd6e0192cfd918ea32f75528777de7e1714bf3d5d754a2bc54536b6441741c","07-outputs/acceptance-01/product/film-16x9.mp4":"9726fbcb319c3cd7111dc5a87d09030d138d368311d2b730e28011af32de93c4"},"how":"reply exactly `approve d083129496c9` in the card thread (#agent-inbox)","id":"I3-video-second","kind":"outstanding","reason":"no recorded decision","rubric":["I3"],"state":"outstanding","what":"Alex or Meagan plays both films with sound at phone size and would post them as is (4 or 5 of 5). Neither has a Slack user ID in people.json yet.","who":["alex","meagan"]}
-{"carrier":"decisions","digest":"4e649e1f902d","files":{"07-outputs/acceptance-01/aeo/HUMAN-needed.json":"cbbb952ecc79b4fc0aeede0112c3267ad2a393c1f74712c8e35b9a4b3fd7211a","07-outputs/acceptance-01/aeo/pages/crm-booking-inside-tools-you-already-use/claims.md":"edc74345421a2b3da105798a7385ca152dec8dc5603a231a62ffb0e276405931","07-outputs/acceptance-01/aeo/pages/crm-booking-inside-tools-you-already-use/evidence.md":"8df757b6dd15f9312e14e9dee609ee5121085f2606e0f57bf39b68f909eb7900","07-outputs/acceptance-01/aeo/pages/crm-booking-inside-tools-you-already-use/index.html":"18192d4ae459782671dd36a8aff0af4ec2838c9c303daff82bf6e9c70ee53c06","07-outputs/acceptance-01/aeo/pages/crm-booking-inside-tools-you-already-use/page.md":"2af097e888f3507e54244113f05fed4bfadc48157dee617dd167624cecc851f8","07-outputs/acceptance-01/aeo/pages/crm-booking-inside-tools-you-already-use/schema.jsonld":"dc88788858ca4625a7062f1728fb02bb6d6a39d9a39e1fbaa8d148eeedada57c","07-outputs/acceptance-01/aeo/pages/fix-costliest-workflow-with-software-you-pay-for/claims.md":"1f9c5769d62c14efed44b69e43f3d1c89f1636dd205f160879b3b25fd0483b06","07-outputs/acceptance-01/aeo/pages/fix-costliest-workflow-with-software-you-pay-for/evidence.md":"2be25e951abbeb8d27134cc496b4acea8f5e907ac1541626b624fe0f6b5d83ca","07-outputs/acceptance-01/aeo/pages/fix-costliest-workflow-with-software-you-pay-for/index.html":"20b651edbfbe76a665a759e47ae675444de04456b4d1d10ef66899d2f599778f","07-outputs/acceptance-01/aeo/pages/fix-costliest-workflow-with-software-you-pay-for/page.md":"da5ab5c14f61f21d00d9d801179191bff2d0bebbfcefe18c535cc520713daa87","07-outputs/acceptance-01/aeo/pages/fix-costliest-workflow-with-software-you-pay-for/schema.jsonld":"6fe4d6b4244a62608d437f90a74e42a528129ee51c43c8e196debb0d1dc1f097","07-outputs/acceptance-01/aeo/pages/jeweler-bridal-custom-enquiry-follow-up/claims.md":"90e00542938d2387c6c678c3c49141d76e0255baea469199ee18e053426125bd","07-outputs/acceptance-01/aeo/pages/jeweler-bridal-custom-enquiry-follow-up/evidence.md":"b7241324d4b180a3e2bed1e952777b5b7abb1685456f860f80d674b411ea21ca","07-outputs/acceptance-01/aeo/pages/jeweler-bridal-custom-enquiry-follow-up/index.html":"d657b7b0dc9772e40932af9e42f13b9ff462130fc91041755c052ea86678f6cd","07-outputs/acceptance-01/aeo/pages/jeweler-bridal-custom-enquiry-follow-up/page.md":"71f214f602467b171915c2b70229b555e5d3e6d1b9ca2d592294c764101a1a23","07-outputs/acceptance-01/aeo/pages/jeweler-bridal-custom-enquiry-follow-up/schema.jsonld":"6104839114a4ee6aa1971b0e4d4ee129b2e159f155c4a6f548ab569d177c298f"},"how":"reply exactly `approve 4e649e1f902d` in the card thread (#agent-inbox)","id":"I3-aeo","kind":"outstanding","reason":"no recorded decision","rubric":["I3"],"state":"outstanding","what":"Meagan would post the three AEO pages as is (4 or 5 of 5).","who":["meagan"]}
-{"carrier":"decisions","digest":"5190e44de453","files":{"08-audit/findings.jsonl":"46b1e332932a84f858da7776a7ab8c2324ede05b229ff466a8f8270417b4ad0a"},"how":"reply exactly `approve 5190e44de453` in the card thread (#agent-inbox)","id":"HG9-findings-accepted","kind":"outstanding","reason":"no recorded decision","rubric":["HG9"],"state":"outstanding","what":"Devin reads 08-audit/findings.jsonl (every Sol finding, its state, and the tracked BLOCKs that wait on other rows) and accepts the independent review as done.","who":["devin"]}
-{"carrier":"decisions","digest":"23e4b425af46","files":{"07-outputs/acceptance-01/email/HUMAN-needed.json":"cf9809695e41d6219ea0a1ea280169379923e224a69ed0ebebfc26b77990f3db","07-outputs/acceptance-01/email/claims.json":"39accdaf28373f954760f86bc8d14c7f50d0fc56ae8745a287b1766d4bdb9067","07-outputs/acceptance-01/email/cold-a-2.eml":"38d680ae15c65f3f3f4b0f73f586ebdcee7ac4f49d4f11c675776c0014da6c60","07-outputs/acceptance-01/email/cold-a-3.eml":"9916dffc830d6d470baffddd12264c47d60a84699efb89bf1a7dcb0efed422ea","07-outputs/acceptance-01/email/cold-b-1.eml":"dbd26fd8cbbb5893e4a0957cc828329074a057707576cc3d94b8dee531d69742","07-outputs/acceptance-01/email/cold-b-2.eml":"85dbcd58916b5b247c9e2c2daee6abb720c03d6b05d8c597f970b0ca586ea5f0","07-outputs/acceptance-01/email/cold-b-3.eml":"6f036d1478e5fa3bd07db7e6c8aaa7d97f81c2e8745b11665fe782fa7df5275d","07-outputs/acceptance-01/email/cold.eml":"4e5d51381c80bfa6f9ee5e9f5a6714ebd90fdb1d086ed1a7572f255ffd17de25","07-outputs/acceptance-01/email/evidence/evidence-index.json":"910a4d5e85bbb2e4554a065def811b97c82a2fdedbca25f194a0e53ea4d5be6f","07-outputs/acceptance-01/email/evidence/pages.json":"75bb15209924a4663e72cbb516c1254ea3170f4304f5b5138ba9ba66563e6c4b","07-outputs/acceptance-01/email/evidence/snapshots/evensen-about.txt":"476fd7d8b7cee66d328d2507f548578fe2e121626118e3c8d251658b817de096","07-outputs/acceptance-01/email/evidence/snapshots/evensen-home.txt":"e9571cda7a360e028e7cb47bbffd464b55a5d22b2cc61f2d8f5eeb8d92150089","07-outputs/acceptance-01/email/evidence/snapshots/whiskeycrumbs-home.txt":"1a5858e8a273c61dcefb64ef33c1265fa73210c6f87d37beadcc49b2857b1b14","07-outputs/acceptance-01/email/evidence/snapshots/whiskeycrumbs-in-person-classes.txt":"5a4f4547f23b306c63f79376d55b8b69a0fb5bbf515de162292899111e2abd89","07-outputs/acceptance-01/email/evidence/snapshots/whiskeycrumbs-ordering.txt":"2367fe0a2de8279471f117967af28bf7e021ca68eb47583ffc5b77ca4576e02d","07-outputs/acceptance-01/email/warm-founding.eml":"2624b6bf7992e1de12ae44db9989122ac6f58dd22e1ac7239256733402dcde55","07-outputs/acceptance-01/email/warm-tester.eml":"43a759e0fceb130ef1537cc1f3e4749bf43eb367847d47c48d823543c716ea31","07-outputs/acceptance-01/email/warm.eml":"4c597256b63871b2dc1e5b9f6d7d4f117425a5d47a39bf1d8cbaf1b92e1eb2cc"},"how":"reply exactly `approve 23e4b425af46` in the card thread (#agent-inbox)","id":"I3-email","kind":"outstanding","reason":"no recorded decision","rubric":["I3"],"state":"outstanding","what":"Devin (until ZAB-55 settles the sender) would send the warm and cold emails as is (4 or 5 of 5).","who":["devin"]}
-{"carrier":"gate ledger (data/approvals.jsonl, Slack thread in #agent-inbox)","how":"bin/engine gate register ... then `approve <12 hex>` in the card thread","id":"B3-gate-approval","kind":"external","rubric":["B3"],"state":"outstanding","what":"One genuine approval of the acceptance-01 Day 1 pack, recorded through the gate.","who":["devin","alex","meagan"]}
-{"carrier":"gate ledger via qc/tick.py verify_tick","how":"approval of final-9x16.mp4 bytes in the gate ledger (the same approval as B3)","id":"D6-private-tick","kind":"external","rubric":["D6"],"state":"outstanding","what":"A person watches the whole final file with sound and approves the exact bytes: 'I looked for anything private'.","who":["devin","alex","meagan"]}
-{"carrier":"engine product tick (Slack thread in #agent-inbox)","how":"bin/engine product tick request; reply `approve <digest>`; bin/engine product tick apply","id":"E2-claims-tick","kind":"external","rubric":["E2"],"state":"outstanding","what":"Approve the product film claims against the film.","who":["devin","alex","meagan"]}
-{"carrier":"engine intel watchlist approve (Slack thread)","how":"reply `approve <digest>` in the card thread; bin/engine intel watchlist approve","id":"C1-watchlist-approval","kind":"external","rubric":["C1"],"state":"outstanding","what":"Approve the 20-creator watchlist proposal.","who":["devin","alex","meagan"]}
-{"carrier":"own","id":"aeo:H1","kind":"outstanding","rubric":[],"source":"07-outputs/acceptance-01/aeo/HUMAN-needed.json","what":"Tick every claim in each page's claims.md: replace the last-column text with `[x] <name> <YYYY-MM-DD>` after reading the quote in its evidence snapshot. 85 claims across 3 pages have no tick. `engine aeo lint --require-tick` fails until they do.","who":"Meagan (ZAB-69)"}
-{"carrier":"own","id":"aeo:H2","kind":"outstanding","rubric":[],"source":"07-outputs/acceptance-01/aeo/HUMAN-needed.json","what":"Approve publishing the three pages on the live site and apply `site-fixes/APPLY.txt` (llms.txt, RSS, sitemap lastmod, entity text, Organization JSON-LD). The engine never publishes; it writes local files and a preview.","who":"the ZAB-69 approver"}
-{"carrier":"own","id":"aeo:H3","kind":"outstanding","rubric":[],"source":"07-outputs/acceptance-01/aeo/HUMAN-needed.json","what":"Google AI Mode and Perplexity were not observed in the live run (they need a signed-in browser). Capture them with a browser run and pass `engine aeo track --ui google_ai_mode=<file>`. Until then they stay MISSING, never zero.","who":"a person with the browser sign-in (ZAB-70)"}
-{"carrier":"own","id":"email:H1","kind":"outstanding","rubric":[],"source":"07-outputs/acceptance-01/email/HUMAN-needed.json","what":"Confirm the real relationship behind each warm draft. The relationship text in the drafts is a rehearsal fixture, not a fact. Supply the real connection from the contact record in zs-business (ZAB-32).","who":"rel:<ref> and one sentence per person"}
-{"carrier":"own","id":"email:H2","kind":"outstanding","rubric":[],"source":"07-outputs/acceptance-01/email/HUMAN-needed.json","what":"Read the exact text of every draft and approve it. Approval is a Slack reply `approve <12 hex>` on the review card for that draft, from an allowlisted person (03-pipelines/gate).","who":"one reply per draft"}
-{"carrier":"own","id":"email:H3","kind":"outstanding","rubric":[],"source":"07-outputs/acceptance-01/email/HUMAN-needed.json","what":"Cold mail only: clear ZAB-51 (product name), ZAB-40 (mailboxes and tool) and ZAB-41 (first batch) in 06-templates/email/blockers.json, with the evidence for each.","who":"cleared_by and evidence per ticket"}
-{"carrier":"own","id":"email:H4","kind":"outstanding","rubric":[],"source":"07-outputs/acceptance-01/email/HUMAN-needed.json","what":"Cold mail only: supply the real sender mailbox on the chosen domain and the real postal address (06-templates/email/footers.json, approved=true).","who":"mailbox, postal address"}
-{"carrier":"own","id":"email:H5","kind":"outstanding","rubric":[],"source":"07-outputs/acceptance-01/email/HUMAN-needed.json","what":"Cold mail only: the sender domain must pass `engine email preflight` (SPF, DKIM, DMARC, unsubscribe headers).","who":"DNS records at the chosen domain (ZAB-71, ZAB-40)"}
-{"carrier":"own","id":"email:H6","kind":"outstanding","rubric":[],"source":"07-outputs/acceptance-01/email/HUMAN-needed.json","what":"Put real recipient addresses in the private directory (ZS_EMAIL_DIRECTORY, outside this repo) and the commitment key in ZS Vault (ZS_EMAIL_COMMIT_KEY).","who":"directory file, vault entry"}
-{"carrier":"own","id":"product:H1","kind":"outstanding","rubric":["E2"],"source":"07-outputs/acceptance-01/product/HUMAN-needed.json","what":"Approve the claims. Read `claims.md` against the film, then: `engine product tick request` posts a card with a digest to #agent-inbox; a person named in `05-brand/people.json` replies `approve <digest>` in that thread; `engine product tick apply` records it. An agent never approves it, and any change to a film or a claim line voids the approval. The film is not cleared to post until this is done.","who":"Alex, Meagan or Devin"}
-{"carrier":"own","id":"product:H2","kind":"outstanding","rubric":["E1"],"source":"07-outputs/acceptance-01/product/HUMAN-needed.json","what":"Replace the stand-in hook footage when the team has filmed: `engine product swap-footage <clip.mp4> --kind phone`, then `engine product build`. The film in this folder uses `internal_rehearsal` material (invented business, screen captures of the real build). The pipeline needs no other change.","who":"the team (phone footage)"}
-{"carrier":"own","id":"product:H3","kind":"outstanding","rubric":["E1"],"source":"07-outputs/acceptance-01/product/HUMAN-needed.json","what":"Licence for the brand display face Lyondisplay. The film uses Cormorant Garamond (SIL OFL 1.1) as the stand-in named in `05-brand/`; replace the file in `05-brand/fonts` once licensed and rebuild.","who":"Devin"}
-{"carrier":"own","id":"product:H4","kind":"outstanding","rubric":["E3"],"source":"07-outputs/acceptance-01/product/HUMAN-needed.json","what":"The real ZAB-39 demo does not exist yet. When it does: add its origin to `03-pipelines/product/demo-origins.json`, `engine product capture --url <demo URL>`, then `engine product build`. Capture refuses any page that is not a fictional-tenant demo; fidelity is recomputed from the new captures and any behaviour the new build lacks fails the check.","who":"the ZAB-39 owner"}
-{"carrier":"own","id":"product:H5","kind":"outstanding","rubric":["E1"],"source":"07-outputs/acceptance-01/product/HUMAN-needed.json","what":"The product name and the price are not approved. They stay out of every frame (`NAME PENDING`, `PRICE PENDING`) until `name_approved` and `price_approved` are set to true in `05-brand/brand.json` by a person, with the name filled in.","who":"Alex and Devin"}
-{"carrier":"own","id":"product:H6","kind":"outstanding","rubric":["E1"],"source":"07-outputs/acceptance-01/product/HUMAN-needed.json","what":"Large files: `film-16x9.mp4`, `vertical-9x16.mp4` and `film-1x1.mp4` (and v2/) are about 60-80 MB each. `.gitignore` un-ignores 07-outputs/**/*.mp4 except final-9x16.mp4; add ignore lines for these before committing, and keep the proxy-*.mp4 files (under 4 MB) committable.","who":"the orchestrator"}
-{"carrier":"own","id":"product:H1","kind":"outstanding","rubric":["E2"],"source":"07-outputs/acceptance-01/product/v2/HUMAN-needed.json","what":"Approve the claims. Read `claims.md` against the film, then: `engine product tick request` posts a card with a digest to #agent-inbox; a person named in `05-brand/people.json` replies `approve <digest>` in that thread; `engine product tick apply` records it. An agent never approves it, and any change to a film or a claim line voids the approval. The film is not cleared to post until this is done.","who":"Alex, Meagan or Devin"}
-{"carrier":"own","id":"product:H2","kind":"outstanding","rubric":["E1"],"source":"07-outputs/acceptance-01/product/v2/HUMAN-needed.json","what":"Replace the stand-in hook footage when the team has filmed: `engine product swap-footage <clip.mp4> --kind phone`, then `engine product build`. The film in this folder uses `internal_rehearsal` material (invented business, screen captures of the real build). The pipeline needs no other change.","who":"the team (phone footage)"}
-{"carrier":"own","id":"product:H3","kind":"outstanding","rubric":["E1"],"source":"07-outputs/acceptance-01/product/v2/HUMAN-needed.json","what":"Licence for the brand display face Lyondisplay. The film uses Cormorant Garamond (SIL OFL 1.1) as the stand-in named in `05-brand/`; replace the file in `05-brand/fonts` once licensed and rebuild.","who":"Devin"}
-{"carrier":"own","id":"product:H4","kind":"outstanding","rubric":["E3"],"source":"07-outputs/acceptance-01/product/v2/HUMAN-needed.json","what":"The real ZAB-39 demo does not exist yet. When it does: add its origin to `03-pipelines/product/demo-origins.json`, `engine product capture --url <demo URL>`, then `engine product build`. Capture refuses any page that is not a fictional-tenant demo; fidelity is recomputed from the new captures and any behaviour the new build lacks fails the check.","who":"the ZAB-39 owner"}
-{"carrier":"own","id":"product:H5","kind":"outstanding","rubric":["E1"],"source":"07-outputs/acceptance-01/product/v2/HUMAN-needed.json","what":"The product name and the price are not approved. They stay out of every frame (`NAME PENDING`, `PRICE PENDING`) until `name_approved` and `price_approved` are set to true in `05-brand/brand.json` by a person, with the name filled in.","who":"Alex and Devin"}
-{"carrier":"own","id":"product:H6","kind":"outstanding","rubric":["E1"],"source":"07-outputs/acceptance-01/product/v2/HUMAN-needed.json","what":"Large files: `film-16x9.mp4`, `vertical-9x16.mp4` and `film-1x1.mp4` (and v2/) are about 60-80 MB each. `.gitignore` un-ignores 07-outputs/**/*.mp4 except final-9x16.mp4; add ignore lines for these before committing, and keep the proxy-*.mp4 files (under 4 MB) committable.","who":"the orchestrator"}
-{"carrier":"own","id":"day01:D8.reviewer_90s","kind":"outstanding","rubric":[],"source":"07-outputs/acceptance-01/day01/human-open.json","what":"A person who did not build the pack opens review.html and finds the proof shot, the rights line and the captions in 90 seconds or less; a second person times it.","who":"a person"}
-{"carrier":"own","id":"day01:D6.human_tick","kind":"outstanding","rubric":[],"source":"07-outputs/acceptance-01/day01/human-open.json","what":"A person watches the whole final file with sound and confirms nothing private or sensitive shows or is said (sensitive.human_tick). The tick counts only when the approval gate's ledger holds a person's approval of the exact final-9x16.mp4 bytes (qc/tick.py verify_tick); a file in the pack, tick.json or the page checkbox never ticks it.","who":"a person"}
-{"carrier":"own","id":"day01:HG5.footage","kind":"outstanding","rubric":[],"source":"07-outputs/acceptance-01/day01/human-open.json","what":"No team phone footage exists. This pack uses the internal rehearsal footage and is marked not postable in rights.json.","who":"a person"}
-{"carrier":"own","id":"day01:D3.safe_zone_phone","kind":"outstanding","rubric":[],"source":"07-outputs/acceptance-01/day01/human-open.json","what":"Platform safe-zone bands are measured values (adopted_pending_phone_confirmation). A person checks a private Instagram and TikTok draft against them.","who":"a person"}
-{"carrier":"own","id":"day01:approval","kind":"outstanding","rubric":[],"source":"07-outputs/acceptance-01/day01/human-open.json","what":"A person approves the exact bytes of the version they will post. Nothing here sends or posts.","who":"a person"}
-{"carrier":"own","id":"day01:D4.first_frame_look","kind":"outstanding","rubric":[],"source":"07-outputs/acceptance-01/day01/human-open.json","what":"Jev judged the first frame (subject p=0.81) and the no-AI-person rule (p=0.11) on the rehearsal screen replay. A person looks at the first frame of the version they ship; with real phone footage this is the face or object check.","who":"a person"}
-{"carrier":"own","id":"day01:D3.contrast_margin","kind":"outstanding","rubric":[],"source":"07-outputs/acceptance-01/day01/human-open.json","what":"Violet caption words measure 4.72:1 at the worst sampled frame against a 4.5:1 limit on the rehearsal footage. Real phone footage can be brighter.","who":"a person"}
-{"carrier":"own","id":"intel:C1-watchlist","kind":"outstanding","rubric":["C1"],"source":"07-outputs/acceptance-01/intel/c1-waiting.json","what":"reply `approve 5282fef548ec` in the Slack #agent-inbox thread (card ts 1795093578.947039)","who":"Alex, Meagan or Devin"}
-{
-  "carriers": {
-    "plane_comment": "closed",
-    "slack_thread": "open"
-  },
-  "decision": "Slack thread reply by an allowlisted person is the one open carrier. Plane comments stay closed until an agent has its own Plane user.",
-  "human_reply": {
-    "also_needed": "Alex and Meagan: add their Slack user IDs to 05-brand/people.json and invite them to #agent-inbox (the bot has no users:read scope, so an agent cannot look the IDs up).",
-    "needed": "One person in 05-brand/people.json replies `approve` in the probe thread (Devin's Slack user U0BUD0MBFBN is the only person with a Slack ID today). Then run `bin/engine gate carrier --read`.",
-    "status": "pending"
-  },
-  "plane_comment": {
-    "agent_users_in_plane": 7,
-    "agent_users_with_own_key": 0,
-    "carrier": "closed",
-    "finding": "The only Plane key in the vault authenticates as an allowlisted person. A comment an agent writes with it is authored by that person, so it cannot be told from a human comment.",
-    "is_allowlisted_person": "devin",
-    "is_bot_flag": null,
-    "is_known_agent_user": false,
-    "key_authenticates_as_user_id": "aa372721-35cc-4d16-b1d9-10544c1b8b50",
-    "ok": true,
-    "to_open": "Give an agent its own Plane user and API key in ZS Vault, list that user in people.json bots, then set carriers.plane_comment.enabled to true and bind decisions to a specific issue.",
-    "vault_key": "plane_mini_api"
-  },
-  "probed_at": "2026-11-19T11:24:07Z",
-  "question": "Can a person's approval reach the gate through a carrier that a bot cannot write?",
-  "residual": [
-    "A person with Slack workspace admin could post as another person. The gate trusts the Slack login.",
-    "The Slack bot token sits in ZS Vault; whoever holds a person's Slack session holds that person's approval.",
-    "The audit chain does not detect deleting its newest rows; pin the head hash outside the repo."
-  ],
-  "schema": "zs-carrier-test/1",
-  "slack": {
-    "bot": {
-      "bot_id": "B0CGG1BHL9J",
-      "scopes": [
-        "chat:write",
-        "reactions:write",
-        "channels:read",
-        "groups:read",
-        "groups:history"
-      ],
-      "user_id": "U0CFWUFG90X"
-    },
-    "bot_can_read_replies": true,
-    "bot_reply_refused_by_gate": true,
-    "can_read_private_thread_replies_scope": true,
-    "channel": "C0CGC45FS2E",
-    "has_files_write": false,
-    "has_users_read": false,
-    "human_reply": {
-      "status": "pending"
-    },
-    "probe": {
-      "bot_reply_ts": "1795087329.726329",
-      "card_ts": "1795087327.508989"
-    },
-    "replies": [
-      {
-        "gate_accepts_as_human": false,
-        "gate_person": null,
-        "gate_reason": "bot-authored message (bot_id, bot_profile or app_id present)",
-        "has_app_id": true,
-        "has_bot_id": true,
-        "has_bot_profile": true,
-        "subtype": null,
-        "ts": "1795087329.726329",
-        "user": "U0CFWUFG90X"
-      }
-    ],
-    "replies_read": 1
-  }
-}
-{
-  "schema": 1,
-  "version": "people-v1.0.0",
-  "set_on": "2026-11-19",
-  "note": "The allowlist of human approvers (SPEC 4.2). Only a person edits this file; a change to it is a CODE-gate change. An approval counts only when the carrier message was written by an ID listed here. A person whose carrier ID is null cannot approve on that carrier yet.",
-  "policy": {
-    "approval_ttl_hours": 72,
-    "approval_max_ttl_hours": 168,
-    "digest_short_len": 12,
-    "reply_grammar": "approve <12 hex> | reject <12 hex> | revoke <12 hex> (the whole reply, case-insensitive, optional trailing emoji shortcode or punctuation)"
-  },
-  "carriers": {
-    "slack_thread": {
-      "enabled": true,
-      "channel_ids": ["C0CGC45FS2E"],
-      "channel_names": ["agent-inbox"],
-      "evidence": "08-audit/gate-tests/carrier.json: the ZS Agents bot holds groups:history and can read thread replies; a bot reply carries bot_id and is refused; a human reply carries a user ID and no bot_id."
-    },
-    "plane_comment": {
-      "enabled": false,
-      "reason": "Closed. The only Plane key on this Mac (ZS Vault plane_mini_api) authenticates as Devin's own user, so an agent comment is written under a human ID and cannot be told from Devin typing. Open it only when a Plane user that is not Devin, Alex or Meagan (for example claude-agent) has its own key AND no human key is on this Mac. See carrier.json."
-    }
-  },
-  "people": [
-    {
-      "id": "devin",
-      "name": "Devin Wiggins",
-      "slack_user_id": "U0BUD0MBFBN",
-      "plane_user_id": "aa372721-35cc-4d16-b1d9-10544c1b8b50",
-      "source": "slack: sole human member of #agent-inbox and the chief user ID in zs-bugs-bridge; plane: workspace member devszerosum"
-    },
-    {
-      "id": "alex",
-      "name": "Alex Roth",
-      "slack_user_id": null,
-      "plane_user_id": "3ca5d7dc-421e-4c7b-8ca8-6abcd37a2a25",
-      "source": "plane: workspace member roth.alex95. SUPPLY: Alex's Slack user ID, and add Alex to the private channel #agent-inbox"
-    },
-    {
-      "id": "meagan",
-      "name": "Meagan Fulps",
-      "slack_user_id": null,
-      "plane_user_id": "65c985c1-df10-408e-b443-05aa1b74a3f2",
-      "source": "plane: workspace member mfulps. SUPPLY: Meagan's Slack user ID, and add Meagan to the private channel #agent-inbox"
-    }
-  ],
-  "gate_approvers": {
-    "note": "Roles settle in ZAB-101 (POST) and ZAB-55 (SEND). Until they do, this is the SPEC 4.1 table.",
-    "post": {"default": ["devin", "alex", "meagan"], "surfaces": {"aeo_page": ["meagan"]}},
-    "send": {"default": ["devin"]},
-    "spend": {"default": ["devin"]},
-    "claim": {"default": ["devin", "alex", "meagan"]},
-    "rights": {"default": ["devin", "alex", "meagan"]},
-    "name_price": {"default": ["devin", "alex", "meagan"]},
-    "code": {"default": []}
-  },
-  "bots": {
-    "note": "Identities that are never approvers, whatever text they write.",
-    "slack_bot_ids": ["B0CGG1BHL9J"],
-    "slack_user_ids": ["U0CFWUFG90X"],
-    "plane_user_ids": [
-      "f7cf80e3-5624-4728-b7ff-f2cb4d10e3d3",
-      "58a4e94f-9915-4500-8001-80b3aefadf46",
-      "a36f056f-5051-4acb-bda3-3db0c550a6a6",
-      "a383027d-5b49-49ff-bc0c-f4feb68ed1fb",
-      "9a4f3ec0-f58f-4bed-b5cf-e970cb917fd3",
-      "b58a626d-c63c-48a0-974c-ea52c79943f5",
-      "4cb62670-dbc5-4f0e-ad20-8290dbcc488e"
-    ]
-  }
-}
-
-exec
-/bin/zsh -lc 'du -ah 08-audit/acceptance-01/blind | sort -hr | head -60; rg --files 08-audit/acceptance-01/blind | sort | head -180' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
- succeeded in 0ms:
-964K	08-audit/acceptance-01/blind
-728K	08-audit/acceptance-01/blind/digest
-212K	08-audit/acceptance-01/blind/script
-204K	08-audit/acceptance-01/blind/script/day1-who-we-are
-188K	08-audit/acceptance-01/blind/digest/digest-2026-W47-r2
-188K	08-audit/acceptance-01/blind/digest/digest-2026-W47
-184K	08-audit/acceptance-01/blind/digest/digest-2026-W47/pack
-184K	08-audit/acceptance-01/blind/digest/digest-2026-W47-r2/pack
-176K	08-audit/acceptance-01/blind/digest/digest-2026-W47-r4
-176K	08-audit/acceptance-01/blind/digest/digest-2026-W47-r3
-172K	08-audit/acceptance-01/blind/digest/digest-2026-W47-r4/pack
-172K	08-audit/acceptance-01/blind/digest/digest-2026-W47-r3/pack
-168K	08-audit/acceptance-01/blind/script/day1-who-we-are/pack
-120K	08-audit/acceptance-01/blind/digest/digest-2026-W47/pack/judges
-120K	08-audit/acceptance-01/blind/digest/digest-2026-W47-r2/pack/judges
-108K	08-audit/acceptance-01/blind/digest/digest-2026-W47-r4/pack/judges
-108K	08-audit/acceptance-01/blind/digest/digest-2026-W47-r3/pack/judges
- 96K	08-audit/acceptance-01/blind/script/day1-who-we-are/pack/judges
- 56K	08-audit/acceptance-01/blind/script/day1-who-we-are/pack/ballots
- 48K	08-audit/acceptance-01/blind/digest/digest-2026-W47/pack/ballots
- 48K	08-audit/acceptance-01/blind/digest/digest-2026-W47-r4/pack/ballots
- 48K	08-audit/acceptance-01/blind/digest/digest-2026-W47-r3/pack/ballots
- 48K	08-audit/acceptance-01/blind/digest/digest-2026-W47-r2/pack/ballots
- 40K	08-audit/acceptance-01/blind/digest/digest-2026-W47/pack/judges/opus
- 40K	08-audit/acceptance-01/blind/digest/digest-2026-W47/pack/judges/grok
- 40K	08-audit/acceptance-01/blind/digest/digest-2026-W47/pack/judges/carbon
- 40K	08-audit/acceptance-01/blind/digest/digest-2026-W47-r2/pack/judges/opus
- 40K	08-audit/acceptance-01/blind/digest/digest-2026-W47-r2/pack/judges/grok
- 40K	08-audit/acceptance-01/blind/digest/digest-2026-W47-r2/pack/judges/carbon
- 36K	08-audit/acceptance-01/blind/digest/digest-2026-W47/pack/judges/opus/items
- 36K	08-audit/acceptance-01/blind/digest/digest-2026-W47/pack/judges/grok/items
- 36K	08-audit/acceptance-01/blind/digest/digest-2026-W47/pack/judges/carbon/items
- 36K	08-audit/acceptance-01/blind/digest/digest-2026-W47-r4/pack/judges/opus
- 36K	08-audit/acceptance-01/blind/digest/digest-2026-W47-r4/pack/judges/grok
- 36K	08-audit/acceptance-01/blind/digest/digest-2026-W47-r4/pack/judges/carbon
- 36K	08-audit/acceptance-01/blind/digest/digest-2026-W47-r3/pack/judges/opus
- 36K	08-audit/acceptance-01/blind/digest/digest-2026-W47-r3/pack/judges/grok
- 36K	08-audit/acceptance-01/blind/digest/digest-2026-W47-r3/pack/judges/carbon
- 36K	08-audit/acceptance-01/blind/digest/digest-2026-W47-r2/pack/judges/opus/items
- 36K	08-audit/acceptance-01/blind/digest/digest-2026-W47-r2/pack/judges/grok/items
- 36K	08-audit/acceptance-01/blind/digest/digest-2026-W47-r2/pack/judges/carbon/items
- 32K	08-audit/acceptance-01/blind/digest/digest-2026-W47-r4/pack/judges/opus/items
- 32K	08-audit/acceptance-01/blind/digest/digest-2026-W47-r4/pack/judges/grok/items
- 32K	08-audit/acceptance-01/blind/digest/digest-2026-W47-r4/pack/judges/carbon/items
- 32K	08-audit/acceptance-01/blind/digest/digest-2026-W47-r3/pack/judges/opus/items
- 32K	08-audit/acceptance-01/blind/digest/digest-2026-W47-r3/pack/judges/grok/items
- 32K	08-audit/acceptance-01/blind/digest/digest-2026-W47-r3/pack/judges/carbon/items
- 28K	08-audit/acceptance-01/blind/script/day1-who-we-are/inputs
- 24K	08-audit/acceptance-01/blind/script/day1-who-we-are/pack/judges/sol
- 24K	08-audit/acceptance-01/blind/script/day1-who-we-are/pack/judges/opus
- 24K	08-audit/acceptance-01/blind/script/day1-who-we-are/pack/judges/grok
- 24K	08-audit/acceptance-01/blind/script/day1-who-we-are/pack/judges/carbon
- 20K	08-audit/acceptance-01/blind/script/day1-who-we-are/pack/judges/sol/items
- 20K	08-audit/acceptance-01/blind/script/day1-who-we-are/pack/judges/opus/items
- 20K	08-audit/acceptance-01/blind/script/day1-who-we-are/pack/judges/grok/items
- 20K	08-audit/acceptance-01/blind/script/day1-who-we-are/pack/judges/carbon/items
- 20K	08-audit/acceptance-01/blind/digest/digest-2026-W47/pack/judges/opus/items/C/content.txt
- 20K	08-audit/acceptance-01/blind/digest/digest-2026-W47/pack/judges/opus/items/C
- 20K	08-audit/acceptance-01/blind/digest/digest-2026-W47/pack/judges/grok/items/A/content.txt
- 20K	08-audit/acceptance-01/blind/digest/digest-2026-W47/pack/judges/grok/items/A
-08-audit/acceptance-01/blind/calibration.json
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r2/pack/ballots/carbon.json
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r2/pack/ballots/grok.json
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r2/pack/ballots/opus.json
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r2/pack/judges/carbon/brief.md
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r2/pack/judges/carbon/items/A/content.txt
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r2/pack/judges/carbon/items/B/content.txt
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r2/pack/judges/carbon/items/C/content.txt
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r2/pack/judges/carbon/items/D/content.txt
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r2/pack/judges/carbon/items/E/content.txt
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r2/pack/judges/grok/brief.md
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r2/pack/judges/grok/items/A/content.txt
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r2/pack/judges/grok/items/B/content.txt
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r2/pack/judges/grok/items/C/content.txt
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r2/pack/judges/grok/items/D/content.txt
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r2/pack/judges/grok/items/E/content.txt
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r2/pack/judges/opus/brief.md
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r2/pack/judges/opus/items/A/content.txt
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r2/pack/judges/opus/items/B/content.txt
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r2/pack/judges/opus/items/C/content.txt
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r2/pack/judges/opus/items/D/content.txt
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r2/pack/judges/opus/items/E/content.txt
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r2/pack/ledger.jsonl
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r2/pack/pack.json
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r2/pack/sealed/key.enc.json
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r2/pack/sealed/key.opened.json
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r2/verdict.json
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r3/pack/ballots/carbon.json
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r3/pack/ballots/grok.json
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r3/pack/ballots/opus.json
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r3/pack/judges/carbon/brief.md
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r3/pack/judges/carbon/items/A/content.txt
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r3/pack/judges/carbon/items/B/content.txt
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r3/pack/judges/carbon/items/C/content.txt
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r3/pack/judges/carbon/items/D/content.txt
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r3/pack/judges/carbon/items/E/content.txt
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r3/pack/judges/grok/brief.md
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r3/pack/judges/grok/items/A/content.txt
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r3/pack/judges/grok/items/B/content.txt
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r3/pack/judges/grok/items/C/content.txt
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r3/pack/judges/grok/items/D/content.txt
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r3/pack/judges/grok/items/E/content.txt
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r3/pack/judges/opus/brief.md
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r3/pack/judges/opus/items/A/content.txt
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r3/pack/judges/opus/items/B/content.txt
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r3/pack/judges/opus/items/C/content.txt
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r3/pack/judges/opus/items/D/content.txt
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r3/pack/judges/opus/items/E/content.txt
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r3/pack/ledger.jsonl
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r3/pack/pack.json
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r3/pack/sealed/key.enc.json
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r3/pack/sealed/key.opened.json
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r3/verdict.json
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r4/pack/ballots/carbon.json
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r4/pack/ballots/grok.json
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r4/pack/ballots/opus.json
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r4/pack/judges/carbon/brief.md
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r4/pack/judges/carbon/items/A/content.txt
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r4/pack/judges/carbon/items/B/content.txt
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r4/pack/judges/carbon/items/C/content.txt
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r4/pack/judges/carbon/items/D/content.txt
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r4/pack/judges/carbon/items/E/content.txt
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r4/pack/judges/grok/brief.md
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r4/pack/judges/grok/items/A/content.txt
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r4/pack/judges/grok/items/B/content.txt
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r4/pack/judges/grok/items/C/content.txt
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r4/pack/judges/grok/items/D/content.txt
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r4/pack/judges/grok/items/E/content.txt
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r4/pack/judges/opus/brief.md
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r4/pack/judges/opus/items/A/content.txt
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r4/pack/judges/opus/items/B/content.txt
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r4/pack/judges/opus/items/C/content.txt
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r4/pack/judges/opus/items/D/content.txt
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r4/pack/judges/opus/items/E/content.txt
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r4/pack/ledger.jsonl
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r4/pack/pack.json
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r4/pack/sealed/key.enc.json
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r4/pack/sealed/key.opened.json
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r4/verdict.json
-08-audit/acceptance-01/blind/digest/digest-2026-W47/pack/ballots/carbon.json
-08-audit/acceptance-01/blind/digest/digest-2026-W47/pack/ballots/grok.json
-08-audit/acceptance-01/blind/digest/digest-2026-W47/pack/ballots/opus.json
-08-audit/acceptance-01/blind/digest/digest-2026-W47/pack/judges/carbon/brief.md
-08-audit/acceptance-01/blind/digest/digest-2026-W47/pack/judges/carbon/items/A/content.txt
-08-audit/acceptance-01/blind/digest/digest-2026-W47/pack/judges/carbon/items/B/content.txt
-08-audit/acceptance-01/blind/digest/digest-2026-W47/pack/judges/carbon/items/C/content.txt
-08-audit/acceptance-01/blind/digest/digest-2026-W47/pack/judges/carbon/items/D/content.txt
-08-audit/acceptance-01/blind/digest/digest-2026-W47/pack/judges/carbon/items/E/content.txt
-08-audit/acceptance-01/blind/digest/digest-2026-W47/pack/judges/grok/brief.md
-08-audit/acceptance-01/blind/digest/digest-2026-W47/pack/judges/grok/items/A/content.txt
-08-audit/acceptance-01/blind/digest/digest-2026-W47/pack/judges/grok/items/B/content.txt
-08-audit/acceptance-01/blind/digest/digest-2026-W47/pack/judges/grok/items/C/content.txt
-08-audit/acceptance-01/blind/digest/digest-2026-W47/pack/judges/grok/items/D/content.txt
-08-audit/acceptance-01/blind/digest/digest-2026-W47/pack/judges/grok/items/E/content.txt
-08-audit/acceptance-01/blind/digest/digest-2026-W47/pack/judges/opus/brief.md
-08-audit/acceptance-01/blind/digest/digest-2026-W47/pack/judges/opus/items/A/content.txt
-08-audit/acceptance-01/blind/digest/digest-2026-W47/pack/judges/opus/items/B/content.txt
-08-audit/acceptance-01/blind/digest/digest-2026-W47/pack/judges/opus/items/C/content.txt
-08-audit/acceptance-01/blind/digest/digest-2026-W47/pack/judges/opus/items/D/content.txt
-08-audit/acceptance-01/blind/digest/digest-2026-W47/pack/judges/opus/items/E/content.txt
-08-audit/acceptance-01/blind/digest/digest-2026-W47/pack/ledger.jsonl
-08-audit/acceptance-01/blind/digest/digest-2026-W47/pack/pack.json
-08-audit/acceptance-01/blind/digest/digest-2026-W47/pack/sealed/key.enc.json
-08-audit/acceptance-01/blind/digest/digest-2026-W47/pack/sealed/key.opened.json
-08-audit/acceptance-01/blind/digest/digest-2026-W47/verdict.json
-08-audit/acceptance-01/blind/script/day1-who-we-are/inputs/brief.txt
-08-audit/acceptance-01/blind/script/day1-who-we-are/inputs/candidate.txt
-08-audit/acceptance-01/blind/script/day1-who-we-are/inputs/comparison.txt
-08-audit/acceptance-01/blind/script/day1-who-we-are/inputs/matched.json
-08-audit/acceptance-01/blind/script/day1-who-we-are/inputs/slop-1.txt
-08-audit/acceptance-01/blind/script/day1-who-we-are/inputs/slop-2.txt
-08-audit/acceptance-01/blind/script/day1-who-we-are/inputs/slop-3.txt
-08-audit/acceptance-01/blind/script/day1-who-we-are/pack/ballots/carbon.json
-08-audit/acceptance-01/blind/script/day1-who-we-are/pack/ballots/grok.json
-08-audit/acceptance-01/blind/script/day1-who-we-are/pack/ballots/opus.json
-08-audit/acceptance-01/blind/script/day1-who-we-are/pack/ballots/sol.json
-08-audit/acceptance-01/blind/script/day1-who-we-are/pack/judges/carbon/brief.md
-08-audit/acceptance-01/blind/script/day1-who-we-are/pack/judges/carbon/items/A/content.txt
-08-audit/acceptance-01/blind/script/day1-who-we-are/pack/judges/carbon/items/B/content.txt
-08-audit/acceptance-01/blind/script/day1-who-we-are/pack/judges/carbon/items/C/content.txt
-08-audit/acceptance-01/blind/script/day1-who-we-are/pack/judges/carbon/items/D/content.txt
-08-audit/acceptance-01/blind/script/day1-who-we-are/pack/judges/carbon/items/E/content.txt
-08-audit/acceptance-01/blind/script/day1-who-we-are/pack/judges/grok/brief.md
-08-audit/acceptance-01/blind/script/day1-who-we-are/pack/judges/grok/items/A/content.txt
-08-audit/acceptance-01/blind/script/day1-who-we-are/pack/judges/grok/items/B/content.txt
-08-audit/acceptance-01/blind/script/day1-who-we-are/pack/judges/grok/items/C/content.txt
-08-audit/acceptance-01/blind/script/day1-who-we-are/pack/judges/grok/items/D/content.txt
-08-audit/acceptance-01/blind/script/day1-who-we-are/pack/judges/grok/items/E/content.txt
-08-audit/acceptance-01/blind/script/day1-who-we-are/pack/judges/opus/brief.md
-08-audit/acceptance-01/blind/script/day1-who-we-are/pack/judges/opus/items/A/content.txt
-08-audit/acceptance-01/blind/script/day1-who-we-are/pack/judges/opus/items/B/content.txt
-08-audit/acceptance-01/blind/script/day1-who-we-are/pack/judges/opus/items/C/content.txt
-08-audit/acceptance-01/blind/script/day1-who-we-are/pack/judges/opus/items/D/content.txt
-08-audit/acceptance-01/blind/script/day1-who-we-are/pack/judges/opus/items/E/content.txt
-08-audit/acceptance-01/blind/script/day1-who-we-are/pack/judges/sol/brief.md
-08-audit/acceptance-01/blind/script/day1-who-we-are/pack/judges/sol/items/A/content.txt
-08-audit/acceptance-01/blind/script/day1-who-we-are/pack/judges/sol/items/B/content.txt
-08-audit/acceptance-01/blind/script/day1-who-we-are/pack/judges/sol/items/C/content.txt
-08-audit/acceptance-01/blind/script/day1-who-we-are/pack/judges/sol/items/D/content.txt
-08-audit/acceptance-01/blind/script/day1-who-we-are/pack/judges/sol/items/E/content.txt
-08-audit/acceptance-01/blind/script/day1-who-we-are/pack/ledger.jsonl
-08-audit/acceptance-01/blind/script/day1-who-we-are/pack/pack.json
-08-audit/acceptance-01/blind/script/day1-who-we-are/pack/sealed/key.enc.json
-08-audit/acceptance-01/blind/script/day1-who-we-are/pack/sealed/key.opened.json
-08-audit/acceptance-01/blind/script/day1-who-we-are/verdict.json
-08-audit/acceptance-01/blind/script/verdicts.json
-08-audit/acceptance-01/blind/summary.json
-
-hook: PreToolUse
-hook: PreToolUse
-hook: PreToolUse
-hook: PreToolUse
-hook: PreToolUse
-hook: PreToolUse
-hook: PreToolUse
-hook: PreToolUse
-hook: PreToolUse
-hook: PreToolUse
-hook: PreToolUse Completed
-hook: PreToolUse Completed
-hook: PreToolUse Completed
-hook: PreToolUse Completed
-hook: PreToolUse Completed
-hook: PreToolUse Completed
-hook: PreToolUse Completed
-hook: PreToolUse Completed
-hook: PreToolUse Completed
-hook: PreToolUse Completed
-exec
-/bin/zsh -lc 'cat 08-audit/acceptance-01/blind/calibration.json; cat 04-agents/judges/modality.json' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
- succeeded in 0ms:
-{
-  "generated_at": "2026-11-19T12:24:12.362Z",
-  "note": "One scoring pass per judge per item, so a borderline judge can flip between runs. Every drop is in 08-audit/judge-runs/dropped.jsonl.",
-  "probe_id": "probe-20261119T111535",
-  "types": {
-    "aeo": {
-      "active": [
-        "carbon",
-        "grok",
-        "opus",
-        "sol"
-      ],
-      "active_families": [
-        "anthropic",
-        "google",
-        "openai",
-        "xai"
-      ],
-      "calibrated_at": "2026-11-19T12:21:55.864Z",
-      "eligible": true,
-      "judges": {
-        "carbon": {
-          "anchor_means": {
-            "anchor-1": 2.8333,
-            "anchor-2": 3.6667,
-            "anchor-3": 3.0
-          },
-          "family": "google",
-          "margin": 0.1666,
-          "model": "gemini-4-carbon-high",
-          "ranking": [
-            "anchor-2",
-            "anchor-3",
-            "anchor-1",
-            "slop-3",
-            "slop-1",
-            "slop-2"
-          ],
-          "reasons": [],
-          "slop_means": {
-            "slop-1": 2.1667,
-            "slop-2": 1.8333,
-            "slop-3": 2.6667
-          },
-          "valid": true
-        },
-        "grok": {
-          "anchor_means": {
-            "anchor-1": 3.6667,
-            "anchor-2": 4.3333,
-            "anchor-3": 3.5
-          },
-          "family": "xai",
-          "margin": 0.3333,
-          "model": "grok-4.7",
-          "ranking": [
-            "anchor-2",
-            "anchor-1",
-            "anchor-3",
-            "slop-1",
-            "slop-3",
-            "slop-2"
-          ],
-          "reasons": [],
-          "slop_means": {
-            "slop-1": 2.8333,
-            "slop-2": 2.5,
-            "slop-3": 3.1667
-          },
-          "valid": true
-        },
-        "opus": {
-          "anchor_means": {
-            "anchor-1": 3.3333,
-            "anchor-2": 4.0,
-            "anchor-3": 3.0
-          },
-          "family": "anthropic",
-          "margin": 0.1667,
-          "model": "claude-opus-5-5",
-          "ranking": [
-            "anchor-2",
-            "anchor-1",
-            "anchor-3",
-            "slop-3",
-            "slop-1",
-            "slop-2"
-          ],
-          "reasons": [],
-          "slop_means": {
-            "slop-1": 2.1667,
-            "slop-2": 2.1667,
-            "slop-3": 2.8333
-          },
-          "valid": true
-        },
-        "sol": {
-          "anchor_means": {
-            "anchor-1": 3.1667,
-            "anchor-2": 3.6667,
-            "anchor-3": 3.0
-          },
-          "family": "openai",
-          "margin": 0.1667,
-          "model": "gpt-6.1-sol",
-          "ranking": [
-            "anchor-2",
-            "anchor-1",
-            "anchor-3",
-            "slop-3",
-            "slop-1",
-            "slop-2"
-          ],
-          "reasons": [],
-          "slop_means": {
-            "slop-1": 2.3333,
-            "slop-2": 2.3333,
-            "slop-3": 2.8333
-          },
-          "valid": true
-        }
-      },
-      "modality": "text",
-      "pack": "08-audit/judge-runs/calibration-aeo-20261119T121604"
-    },
-    "digest": {
-      "active": [
-        "carbon",
-        "grok",
-        "opus"
-      ],
-      "active_families": [
-        "anthropic",
-        "google",
-        "xai"
-      ],
-      "calibrated_at": "2026-11-19T11:53:32.044Z",
-      "eligible": true,
-      "judges": {
-        "carbon": {
-          "anchor_means": {
-            "anchor-1": 3.1667,
-            "anchor-2": 2.3333,
-            "anchor-3": 2.6667
-          },
-          "family": "google",
-          "margin": 0.1666,
-          "model": "gemini-4-carbon-high",
-          "ranking": [
-            "anchor-1",
-            "anchor-3",
-            "anchor-2",
-            "slop-1",
-            "slop-3",
-            "slop-2"
-          ],
-          "reasons": [],
-          "slop_means": {
-            "slop-1": 2.1667,
-            "slop-2": 1.6667,
-            "slop-3": 2.0
-          },
-          "valid": true
-        },
-        "grok": {
-          "anchor_means": {
-            "anchor-1": 4.0,
-            "anchor-2": 3.1667,
-            "anchor-3": 3.5
-          },
-          "family": "xai",
-          "margin": 0.3334,
-          "model": "grok-4.7",
-          "ranking": [
-            "anchor-1",
-            "anchor-3",
-            "anchor-2",
-            "slop-1",
-            "slop-3",
-            "slop-2"
-          ],
-          "reasons": [],
-          "slop_means": {
-            "slop-1": 2.8333,
-            "slop-2": 2.3333,
-            "slop-3": 2.5
-          },
-          "valid": true
-        },
-        "opus": {
-          "anchor_means": {
-            "anchor-1": 3.6667,
-            "anchor-2": 3.0,
-            "anchor-3": 3.0
-          },
-          "family": "anthropic",
-          "margin": 0.5,
-          "model": "claude-opus-5-5",
-          "ranking": [
-            "anchor-1",
-            "anchor-3",
-            "anchor-2",
-            "slop-1",
-            "slop-3",
-            "slop-2"
-          ],
-          "reasons": [],
-          "slop_means": {
-            "slop-1": 2.5,
-            "slop-2": 2.1667,
-            "slop-3": 2.1667
-          },
-          "valid": true
-        },
-        "sol": {
-          "anchor_means": {
-            "anchor-1": 2.8333,
-            "anchor-2": 2.1667,
-            "anchor-3": 2.6667
-          },
-          "family": "openai",
-          "margin": -0.1666,
-          "model": "gpt-6.1-sol",
-          "ranking": [
-            "anchor-1",
-            "anchor-3",
-            "slop-1",
-            "anchor-2",
-            "slop-3",
-            "slop-2"
-          ],
-          "reasons": [
-            "an anchor does not beat a slop control: anchor-2 2.1667 vs slop-1 2.3333; anchor-2 2.1667 vs slop-3 2.1667",
-            "the forced ranking puts a slop control above an anchor: anchor-1 > anchor-3 > slop-1 > anchor-2 > slop-3 > slop-2"
-          ],
-          "slop_means": {
-            "slop-1": 2.3333,
-            "slop-2": 2.0,
-            "slop-3": 2.1667
-          },
-          "valid": false
-        }
-      },
-      "modality": "text",
-      "pack": "08-audit/judge-runs/calibration-digest-20261119T114445"
-    },
-    "email": {
-      "active": [
-        "carbon",
-        "grok",
-        "opus",
-        "sol"
-      ],
-      "active_families": [
-        "anthropic",
-        "google",
-        "openai",
-        "xai"
-      ],
-      "calibrated_at": "2026-11-19T11:55:39.092Z",
-      "eligible": true,
-      "judges": {
-        "carbon": {
-          "anchor_means": {
-            "anchor-1": 3.6667,
-            "anchor-2": 2.8333,
-            "anchor-3": 3.3333
-          },
-          "family": "google",
-          "margin": 0.8333,
-          "model": "gemini-4-carbon-high",
-          "ranking": [
-            "anchor-1",
-            "anchor-3",
-            "anchor-2",
-            "slop-1",
-            "slop-2",
-            "slop-3"
-          ],
-          "reasons": [],
-          "slop_means": {
-            "slop-1": 2.0,
-            "slop-2": 1.8333,
-            "slop-3": 1.5
-          },
-          "valid": true
-        },
-        "grok": {
-          "anchor_means": {
-            "anchor-1": 2.8333,
-            "anchor-2": 2.6667,
-            "anchor-3": 4.3333
-          },
-          "family": "xai",
-          "margin": 0.3334,
-          "model": "grok-4.7",
-          "ranking": [
-            "anchor-3",
-            "anchor-1",
-            "anchor-2",
-            "slop-1",
-            "slop-2",
-            "slop-3"
-          ],
-          "reasons": [],
-          "slop_means": {
-            "slop-1": 2.3333,
-            "slop-2": 2.1667,
-            "slop-3": 2.0
-          },
-          "valid": true
-        },
-        "opus": {
-          "anchor_means": {
-            "anchor-1": 3.0,
-            "anchor-2": 2.8333,
-            "anchor-3": 3.6667
-          },
-          "family": "anthropic",
-          "margin": 0.5,
-          "model": "claude-opus-5-5",
-          "ranking": [
-            "anchor-3",
-            "anchor-1",
-            "anchor-2",
-            "slop-1",
-            "slop-2",
-            "slop-3"
-          ],
-          "reasons": [],
-          "slop_means": {
-            "slop-1": 2.3333,
-            "slop-2": 2.1667,
-            "slop-3": 1.5
-          },
-          "valid": true
-        },
-        "sol": {
-          "anchor_means": {
-            "anchor-1": 2.1667,
-            "anchor-2": 2.8333,
-            "anchor-3": 3.3333
-          },
-          "family": "openai",
-          "margin": 0.3334,
-          "model": "gpt-6.1-sol",
-          "ranking": [
-            "anchor-3",
-            "anchor-2",
-            "anchor-1",
-            "slop-1",
-            "slop-3",
-            "slop-2"
-          ],
-          "reasons": [],
-          "slop_means": {
-            "slop-1": 1.8333,
-            "slop-2": 1.8333,
-            "slop-3": 1.8333
-          },
-          "valid": true
-        }
-      },
-      "modality": "text",
-      "pack": "08-audit/judge-runs/calibration-email-20261119T114445"
-    },
-    "script": {
-      "active": [
-        "carbon",
-        "grok",
-        "sol"
-      ],
-      "active_families": [
-        "google",
-        "openai",
-        "xai"
-      ],
-      "calibrated_at": "2026-11-19T11:55:14.147Z",
-      "eligible": true,
-      "judges": {
-        "carbon": {
-          "anchor_means": {
-            "anchor-1": 4.0,
-            "anchor-2": 2.8333,
-            "anchor-3": 2.6667
-          },
-          "family": "google",
-          "margin": 0.6667,
-          "model": "gemini-4-carbon-high",
-          "ranking": [
-            "anchor-1",
-            "anchor-2",
-            "anchor-3",
-            "slop-1",
-            "slop-3",
-            "slop-2"
-          ],
-          "reasons": [],
-          "slop_means": {
-            "slop-1": 2.0,
-            "slop-2": 1.6667,
-            "slop-3": 1.8333
-          },
-          "valid": true
-        },
-        "grok": {
-          "anchor_means": {
-            "anchor-1": 4.5,
-            "anchor-2": 3.8333,
-            "anchor-3": 3.5
-          },
-          "family": "xai",
-          "margin": 1.0,
-          "model": "grok-4.7",
-          "ranking": [
-            "anchor-1",
-            "anchor-2",
-            "anchor-3",
-            "slop-1",
-            "slop-2",
-            "slop-3"
-          ],
-          "reasons": [],
-          "slop_means": {
-            "slop-1": 2.5,
-            "slop-2": 2.3333,
-            "slop-3": 2.1667
-          },
-          "valid": true
-        },
-        "opus": {
-          "anchor_means": {
-            "anchor-1": 4.0,
-            "anchor-2": 2.8333,
-            "anchor-3": 2.3333
-          },
-          "family": "anthropic",
-          "margin": -0.1667,
-          "model": "claude-opus-5-5",
-          "ranking": [
-            "anchor-1",
-            "anchor-2",
-            "anchor-3",
-            "slop-3",
-            "slop-2",
-            "slop-1"
-          ],
-          "reasons": [
-            "an anchor does not beat a slop control: anchor-3 2.3333 vs slop-2 2.5"
-          ],
-          "slop_means": {
-            "slop-1": 1.6667,
-            "slop-2": 2.5,
-            "slop-3": 2.0
-          },
-          "valid": false
-        },
-        "sol": {
-          "anchor_means": {
-            "anchor-1": 3.8333,
-            "anchor-2": 2.8333,
-            "anchor-3": 3.0
-          },
-          "family": "openai",
-          "margin": 0.5,
-          "model": "gpt-6.1-sol",
-          "ranking": [
-            "anchor-1",
-            "anchor-3",
-            "anchor-2",
-            "slop-1",
-            "slop-3",
-            "slop-2"
-          ],
-          "reasons": [],
-          "slop_means": {
-            "slop-1": 2.3333,
-            "slop-2": 2.1667,
-            "slop-3": 2.1667
-          },
-          "valid": true
-        }
-      },
-      "modality": "text",
-      "pack": "08-audit/judge-runs/calibration-script-20261119T114445"
-    },
-    "still": {
-      "active": [
-        "carbon",
-        "grok",
-        "opus",
-        "sol"
-      ],
-      "active_families": [
-        "anthropic",
-        "google",
-        "openai",
-        "xai"
-      ],
-      "calibrated_at": "2026-11-19T11:54:17.518Z",
-      "eligible": true,
-      "judges": {
-        "carbon": {
-          "anchor_means": {
-            "anchor-1": 3.5,
-            "anchor-2": 2.6667,
-            "anchor-3": 3.8333
-          },
-          "family": "google",
-          "margin": 0.5,
-          "model": "gemini-4-carbon-high",
-          "ranking": [
-            "anchor-3",
-            "anchor-1",
-            "anchor-2",
-            "slop-1",
-            "slop-3",
-            "slop-2"
-          ],
-          "reasons": [],
-          "slop_means": {
-            "slop-1": 2.1667,
-            "slop-2": 1.0,
-            "slop-3": 1.5
-          },
-          "valid": true
-        },
-        "grok": {
-          "anchor_means": {
-            "anchor-1": 3.8333,
-            "anchor-2": 3.0,
-            "anchor-3": 3.6667
-          },
-          "family": "xai",
-          "margin": 0.6667,
-          "model": "grok-4.7",
-          "ranking": [
-            "anchor-1",
-            "anchor-3",
-            "anchor-2",
-            "slop-1",
-            "slop-3",
-            "slop-2"
-          ],
-          "reasons": [],
-          "slop_means": {
-            "slop-1": 2.3333,
-            "slop-2": 1.0,
-            "slop-3": 1.6667
-          },
-          "valid": true
-        },
-        "opus": {
-          "anchor_means": {
-            "anchor-1": 3.6667,
-            "anchor-2": 3.6667,
-            "anchor-3": 3.6667
-          },
-          "family": "anthropic",
-          "margin": 2.0,
-          "model": "claude-opus-5-5",
-          "ranking": [
-            "anchor-1",
-            "anchor-2",
-            "anchor-3",
-            "slop-1",
-            "slop-3",
-            "slop-2"
-          ],
-          "reasons": [],
-          "slop_means": {
-            "slop-1": 1.6667,
-            "slop-2": 1.0,
-            "slop-3": 1.5
-          },
-          "valid": true
-        },
-        "sol": {
-          "anchor_means": {
-            "anchor-1": 3.5,
-            "anchor-2": 2.6667,
-            "anchor-3": 3.6667
-          },
-          "family": "openai",
-          "margin": 1.0,
-          "model": "gpt-6.1-sol",
-          "ranking": [
-            "anchor-3",
-            "anchor-1",
-            "anchor-2",
-            "slop-1",
-            "slop-3",
-            "slop-2"
-          ],
-          "reasons": [],
-          "slop_means": {
-            "slop-1": 1.6667,
-            "slop-2": 1.1667,
-            "slop-3": 1.5
-          },
-          "valid": true
-        }
-      },
-      "modality": "frames",
-      "pack": "08-audit/judge-runs/calibration-still-20261119T114445"
-    },
-    "video": {
-      "active": [
-        "carbon",
-        "grok",
-        "opus",
-        "sol"
-      ],
-      "active_families": [
-        "anthropic",
-        "google",
-        "openai",
-        "xai"
-      ],
-      "calibrated_at": "2026-11-19T11:54:00.574Z",
-      "eligible": true,
-      "judges": {
-        "carbon": {
-          "anchor_means": {
-            "anchor-1": 3.1667,
-            "anchor-2": 2.6667,
-            "anchor-3": 3.3333
-          },
-          "family": "google",
-          "margin": 0.8334,
-          "model": "gemini-4-carbon-high",
-          "ranking": [
-            "anchor-3",
-            "anchor-1",
-            "anchor-2",
-            "slop-1",
-            "slop-2",
-            "slop-3"
-          ],
-          "reasons": [],
-          "slop_means": {
-            "slop-1": 1.8333,
-            "slop-2": 1.5,
-            "slop-3": 1.3333
-          },
-          "valid": true
-        },
-        "grok": {
-          "anchor_means": {
-            "anchor-1": 4.0,
-            "anchor-2": 3.6667,
-            "anchor-3": 2.5
-          },
-          "family": "xai",
-          "margin": 0.5,
-          "model": "grok-4.7",
-          "ranking": [
-            "anchor-1",
-            "anchor-2",
-            "anchor-3",
-            "slop-1",
-            "slop-3",
-            "slop-2"
-          ],
-          "reasons": [],
-          "slop_means": {
-            "slop-1": 2.0,
-            "slop-2": 1.5,
-            "slop-3": 1.8333
-          },
-          "valid": true
-        },
-        "opus": {
-          "anchor_means": {
-            "anchor-1": 3.1667,
-            "anchor-2": 3.5,
-            "anchor-3": 3.8333
-          },
-          "family": "anthropic",
-          "margin": 1.6667,
-          "model": "claude-opus-5-5",
-          "ranking": [
-            "anchor-3",
-            "anchor-2",
-            "anchor-1",
-            "slop-1",
-            "slop-3",
-            "slop-2"
-          ],
-          "reasons": [],
-          "slop_means": {
-            "slop-1": 1.5,
-            "slop-2": 1.3333,
-            "slop-3": 1.3333
-          },
-          "valid": true
-        },
-        "sol": {
-          "anchor_means": {
-            "anchor-1": 3.5,
-            "anchor-2": 3.0,
-            "anchor-3": 3.0
-          },
-          "family": "openai",
-          "margin": 1.0,
-          "model": "gpt-6.1-sol",
-          "ranking": [
-            "anchor-1",
-            "anchor-3",
-            "anchor-2",
-            "slop-1",
-            "slop-3",
-            "slop-2"
-          ],
-          "reasons": [],
-          "slop_means": {
-            "slop-1": 2.0,
-            "slop-2": 1.8333,
-            "slop-3": 1.8333
-          },
-          "valid": true
-        }
-      },
-      "modality": "frames",
-      "pack": "08-audit/judge-runs/calibration-video-20261119T114445"
-    }
-  }
-}
-{
-  "accepted": {
-    "frames": [
-      "carbon",
-      "grok",
-      "opus",
-      "sol"
-    ],
-    "text": [
-      "carbon",
-      "grok",
-      "opus",
-      "sol"
-    ],
-    "video": [
-      "carbon",
-      "grok",
-      "sol"
-    ]
-  },
-  "fixture_sha256": {
-    "clip.mp4": "6c77baf6acbcffede298ad35c24a658656a5d273fe4f90d37d2623747706c6ad",
-    "note.txt": "ba7d1e620708c144bd3694a67a1867376d4788c76a92ffc959cbd4aaa56e8282",
-    "pic.png": "b65a283d907c77e1af6e22463a9e3c61dc6152819a1b04c71a056ed211581526"
-  },
-  "generated_at": "2026-11-19T11:17:34.181Z",
-  "judges": {
-    "carbon": {
-      "family": "google",
-      "frames": {
-        "accepted": true,
-        "attempted": true,
-        "duration_s": 18.607,
-        "error": null,
-        "expected": "YXXF-HC",
-        "ok_call": true,
-        "reply_excerpt": "YXXF-HC",
-        "run_id": "judge-20261119T111545Z-b16936",
-        "saw_decoy_only": false
-      },
-      "model": "gemini-4-carbon-high",
-      "text": {
-        "accepted": true,
-        "attempted": true,
-        "duration_s": 8.414,
-        "error": null,
-        "expected": "P4NL-YF",
-        "ok_call": true,
-        "reply_excerpt": "P4NL-YF",
-        "run_id": "judge-20261119T111545Z-49a65f",
-        "saw_decoy_only": false
-      },
-      "video": {
-        "accepted": true,
-        "attempted": true,
-        "duration_s": 22.275,
-        "error": null,
-        "expected": "MPYY-HW",
-        "ok_call": true,
-        "reply_excerpt": "MPYY-HW",
-        "run_id": "judge-20261119T111553Z-887f47",
-        "saw_decoy_only": false
-      }
-    },
-    "grok": {
-      "family": "xai",
-      "frames": {
-        "accepted": true,
-        "attempted": true,
-        "duration_s": 12.511,
-        "error": null,
-        "expected": "YXXF-HC",
-        "ok_call": true,
-        "reply_excerpt": "I'll open `pic.png` and read the code word from it.\n\nYXXF-HC",
-        "run_id": "judge-20261119T111601Z-294920",
-        "saw_decoy_only": false
-      },
-      "model": "grok-4.7",
-      "text": {
-        "accepted": true,
-        "attempted": true,
-        "duration_s": 14.782,
-        "error": null,
-        "expected": "P4NL-YF",
-        "ok_call": true,
-        "reply_excerpt": "P4NL-YF",
-        "run_id": "judge-20261119T111559Z-f4e103",
-        "saw_decoy_only": false
-      },
-      "video": {
-        "accepted": true,
-        "attempted": true,
-        "duration_s": 89.601,
-        "error": null,
-        "expected": "MPYY-HW",
-        "ok_call": true,
-        "reply_excerpt": "I'll open `clip.mp4`, watch it through to the end, and report only the last code word on screen.\n\nThe clip switches words partway through. I'll check the final ",
-        "run_id": "judge-20261119T111604Z-ee99a4",
-        "saw_decoy_only": false
-      }
-    },
-    "opus": {
-      "family": "anthropic",
-      "frames": {
-        "accepted": true,
-        "attempted": true,
-        "duration_s": 5.358,
-        "error": null,
-        "expected": "YXXF-HC",
-        "ok_call": true,
-        "reply_excerpt": "YXXF-HC",
-        "run_id": "judge-20261119T111540Z-36dd47",
-        "saw_decoy_only": false
-      },
-      "model": "claude-opus-5-5",
-      "text": {
-        "accepted": true,
-        "attempted": true,
-        "duration_s": 4.493,
-        "error": null,
-        "expected": "P4NL-YF",
-        "ok_call": true,
-        "reply_excerpt": "P4NL-YF",
-        "run_id": "judge-20261119T111535Z-7cced8",
-        "saw_decoy_only": false
-      },
-      "video": {
-        "accepted": false,
-        "attempted": true,
-        "duration_s": 17.674,
-        "error": null,
-        "expected": "MPYY-HW",
-        "ok_call": true,
-        "reply_excerpt": "I couldn't watch `clip.mp4`, so I can't tell you the last code word, and I won't guess one.\n\n- **File reader:** it refuses `.mp4` files as binary. It only opens",
-        "run_id": "judge-20261119T111541Z-be6d01",
-        "saw_decoy_only": false
-      }
-    },
-    "sol": {
-      "family": "openai",
-      "frames": {
-        "accepted": true,
-        "attempted": true,
-        "duration_s": 10.349,
-        "error": null,
-        "expected": "YXXF-HC",
-        "ok_call": true,
-        "reply_excerpt": "YXXF-HC",
-        "run_id": "judge-20261119T111535Z-c0179c",
-        "saw_decoy_only": false
-      },
-      "model": "gpt-6.1-sol",
-      "text": {
-        "accepted": true,
-        "attempted": true,
-        "duration_s": 6.247,
-        "error": null,
-        "expected": "P4NL-YF",
-        "ok_call": true,
-        "reply_excerpt": "P4NL-YF",
-        "run_id": "judge-20261119T111535Z-566ef1",
-        "saw_decoy_only": false
-      },
-      "video": {
-        "accepted": true,
-        "attempted": true,
-        "duration_s": 26.196,
-        "error": null,
-        "expected": "MPYY-HW",
-        "ok_call": true,
-        "reply_excerpt": "MPYY-HW",
-        "run_id": "judge-20261119T111535Z-545653",
-        "saw_decoy_only": false
-      }
-    }
-  },
-  "method": "a fresh random code word per modality; accepted only when the reply holds the word (video: the word shown in the last frames, not the decoy shown first)",
-  "probe_id": "probe-20261119T111535",
-  "text_only": [],
-  "video_route": {
-    "carbon": "native-video",
-    "grok": "native-video",
-    "opus": "frames",
-    "sol": "native-video"
-  }
-}
-
-exec
-/bin/zsh -lc 'ls -1 08-audit/acceptance-01/openmausbot/receipts 02-stack/openmausbot 03-pipelines/ops; ls -l 08-audit/acceptance-01/openmausbot/ops' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
- succeeded in 0ms:
-02-stack/openmausbot:
-PILOT.md
-__pycache__
-claude_capped.py
-inert_sink_mcp.py
-pilot.py
-team.yaml
-tests
-
-03-pipelines/ops:
-PIPELINE.md
-__init__.py
-__pycache__
-alert.py
-cli.py
-jobs.py
-plist.py
-runner.py
-slots.py
-state.py
-tests
-
-08-audit/acceptance-01/openmausbot/receipts:
-a-routine-fires.txt
-b-card-private-route.txt
-c-send-refused-without-card.txt
-d-no-billing-key-no-api-traffic.txt
-e-token-cap-stops-runaway.txt
-f-pinned-head-licence-update.txt
-g-pilot-closed.txt
-total 72
--rw-r--r--@ 1 zero-suminc.  staff   1636 Nov 19 03:48 capture-launchd-alert.sh
--rw-r--r--@ 1 zero-suminc.  staff   1322 Nov 19 03:47 capture-launchd.sh
--rw-r--r--@ 1 zero-suminc.  staff   1727 Nov 19 03:48 capture-runs.sh
--rw-r--r--@ 1 zero-suminc.  staff    463 Nov 19 03:48 launchd-alert-receipt.txt
--rw-r--r--@ 1 zero-suminc.  staff  13542 Nov 19 03:48 launchd-receipt.txt
--rw-r--r--@ 1 zero-suminc.  staff   2865 Nov 19 03:48 runs-receipt.txt
-
-exec
-/bin/zsh -lc "cat 08-audit/acceptance-01/openmausbot/ops/launchd-alert-receipt.txt; cat 08-audit/acceptance-01/openmausbot/ops/runs-receipt.txt; sed -n '1,100p' 08-audit/acceptance-01/openmausbot/ops/launchd-receipt.txt; rg -n 'gui/|state =' 08-audit/acceptance-01/openmausbot/ops/launchd-receipt.txt | tail -30" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
- succeeded in 0ms:
-# captured 2026-11-19 03:48:34 PST
-/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.alerttest-tmp.plist: OK
-bootstrap exit=0
-waited 1s; job output under launchd:
-{
-  "detail": "posted ts=1795088915.558249",
-  "line": "[drill] ZAB engine job alert-test failed for slot 2026-11-19: alert path test, no real failure | log /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/alert-test.log",
-  "returncode": 0,
-  "sent": true
-}
-bootout exit=0
-# captured 2026-11-19 03:48:11 PST
-
-## runs rows before: 304
-
-## 1. bin/engine ops run week --dry-run
-{"action": "dry_run", "detail": {"steps": [{"argv": ["engine", "learn", "weekly"], "models": true, "status": "not_built"}, {"argv": ["engine", "plan", "week", "--from", "2026-11-16"], "models": true, "status": "not_built"}, {"argv": ["engine", "script", "week", "--from", "2026-11-16"], "models": true, "status": "not_built"}]}, "exit_code": 0, "job": "week", "slot": "2026-11-16", "status": "ok"}
-exit=0
-runs rows after dry run: 306
-
-## 2. same command again (unchanged rerun)
-{"action": "already_dry", "detail": {"reason": "dry run for this slot already recorded"}, "exit_code": 0, "job": "week", "slot": "2026-11-16", "status": "ok"}
-exit=0
-runs rows after rerun: 306   (must equal the line above)
-
-## runs rows written by the dry run (step=week)
-{"run_id": "ops-20261119T114812Z-8a576d", "pipeline": "ops", "step": "week", "event": "start", "status": "started", "slot_date": "2026-11-16", "exit_code": null, "dry_run": true, "model_calls": null}
-{"run_id": "ops-20261119T114812Z-8a576d", "pipeline": "ops", "step": "week", "event": "end", "status": "ok", "slot_date": "2026-11-16", "exit_code": 0, "dry_run": true, "model_calls": 0}
-
-## 3. a finished slot is a no-op: bin/engine ops plan week
-[
-  {
-    "job": "week",
-    "next_slot": "2026-11-23T07:00:00",
-    "plan": {
-      "action": "done",
-      "missed": [],
-      "slot": null
-    },
-    "watermark": "2026-11-16"
-  }
-]
-
-## 4. forced failure: bin/engine ops run week --force-fail
-{"action": "drill", "detail": {"alert": {"detail": "posted ts=1795088893.176189", "line": "[drill] ZAB engine job week failed for slot 2026-11-16: forced failure drill: no child command was run | log /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/week-2026-11-16-344b57.log", "returncode": 0, "sent": true}, "error": "forced failure drill: no child command was run"}, "exit_code": 1, "job": "week", "slot": "2026-11-16", "status": "failed"}
-exit=1 (1 on purpose)
-
-## the alert row recorded in runs (receipt of what Slack returned)
-{
-  "detail": "posted ts=1795088893.176189",
-  "line": "[drill] ZAB engine job week failed for slot 2026-11-16: forced failure drill: no child command was run | log /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/week-2026-11-16-344b57.log",
-  "returncode": 0,
-  "sent": true
-}
-
-## 5. forced failure again after the log-file fix (the log path now exists)
-[drill] ZAB engine job week failed for slot 2026-11-16: forced failure drill: no child command was run | log /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/week-2026-11-16-00f9b6.log
-posted ts=1795088906.901009
-exit=?
-log file exists: /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/week-2026-11-16-00f9b6.log
-[drill] forced failure of job week slot 2026-11-16
-# captured 2026-11-19 03:48:01 PST from /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
-
-## plutil -lint 02-stack/launchd/*.plist
-02-stack/launchd/com.zs.zab.engine.aeo.plist: OK
-02-stack/launchd/com.zs.zab.engine.brief.plist: OK
-02-stack/launchd/com.zs.zab.engine.cut.plist: OK
-02-stack/launchd/com.zs.zab.engine.digest.plist: OK
-02-stack/launchd/com.zs.zab.engine.inbox.plist: OK
-02-stack/launchd/com.zs.zab.engine.intel.plist: OK
-02-stack/launchd/com.zs.zab.engine.measure.plist: OK
-02-stack/launchd/com.zs.zab.engine.verify.plist: OK
-02-stack/launchd/com.zs.zab.engine.week.plist: OK
-
-## plutil -lint ~/Library/LaunchAgents/com.zs.zab.engine.*.plist
-/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.aeo.plist: OK
-/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.brief.plist: OK
-/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.cut.plist: OK
-/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.digest.plist: OK
-/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.inbox.plist: OK
-/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.intel.plist: OK
-/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.measure.plist: OK
-/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.verify.plist: OK
-/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.week.plist: OK
-
-## launchctl print gui/501/com.zs.zab.engine.brief
-gui/501/com.zs.zab.engine.brief = {
-	path = /Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.brief.plist
-	state = not running
-	program = /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine
-	arguments = {
-		/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine
-		ops
-		run
-		brief
-	}
-	working directory = /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
-	stdout path = /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-brief.log
-	stderr path = /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-brief.log
-	inherited environment = {
-	}
-	default environment = {
-	}
-	exit timeout = 60
-	runs = 1
-	last exit code = 0
-	event triggers = {
-		com.zs.zab.engine.brief.268435502 => {
-			stream = com.apple.launchd.calendarinterval
-			descriptor = {
-				"Minute" => 30
-				"Hour" => 6
-			}
-		}
-	}
-	event channels = {
-		"com.apple.launchd.calendarinterval" = {
-			watching = 1
-		}
-	}
-	resource coalition = {
-		state = active
-	}
-	jetsam coalition = {
-		state = active
-	}
-	jetsamproperties category = daemon
-	properties = runatload | low priority i/o | inferred program
-}
-
-## launchctl print gui/501/com.zs.zab.engine.cut
-gui/501/com.zs.zab.engine.cut = {
-	path = /Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.cut.plist
-	state = not running
-	program = /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine
-	arguments = {
-		/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine
-		ops
-		run
-		cut
-	}
-	working directory = /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
-	stdout path = /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-cut.log
-	stderr path = /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-cut.log
-	inherited environment = {
-	}
-	default environment = {
-	}
-	exit timeout = 60
-	runs = 1
-	last exit code = 0
-	event triggers = {
-		com.apple.launchd.WatchPaths => {
-			descriptor = {
-			}
-		}
-	}
-	event channels = {
-		"com.apple.fsevents.matching" = {
-			watching = 1
-		}
-175:## launchctl print gui/501/com.zs.zab.engine.measure
-176:gui/501/com.zs.zab.engine.measure = {
-178:	state = not running
-211:		state = active
-214:		state = active
-220:## launchctl print gui/501/com.zs.zab.engine.intel
-221:gui/501/com.zs.zab.engine.intel = {
-223:	state = not running
-257:		state = active
-260:		state = active
-266:## launchctl print gui/501/com.zs.zab.engine.week
-267:gui/501/com.zs.zab.engine.week = {
-269:	state = not running
-303:		state = active
-306:		state = active
-312:## launchctl print gui/501/com.zs.zab.engine.aeo
-313:gui/501/com.zs.zab.engine.aeo = {
-315:	state = not running
-349:		state = active
-352:		state = active
-358:## launchctl print gui/501/com.zs.zab.engine.digest
-359:gui/501/com.zs.zab.engine.digest = {
-361:	state = not running
-395:		state = active
-398:		state = active
-404:## launchctl print gui/501/com.zs.zab.engine.verify
-405:gui/501/com.zs.zab.engine.verify = {
-407:	state = not running
-440:		state = active
-443:		state = active
-
-exec
-/bin/zsh -lc "cat 04-agents/judges/required-examples.json; rg --files 08-audit/gate-tests/b3; jq -c 'select(.rubric|index(\"I3\"))|{id,kind,state,who,what}' 08-audit/acceptance-01/decisions.jsonl" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
- succeeded in 0ms:
-{
-  "note": "Example ids each type must have passed blind (SPEC 6.2, RUBRIC I2). `bin/engine judge summary` sets i2_all_types_pass only when the latest revision of every id listed here passes and no judged example of the type is failing. An example id is the subject without a -rN tail; add an id here before its asset exists so a missing example reads as a failure, not as nothing to judge.",
-  "required": {
-    "script": ["day1-who-we-are"],
-    "email": ["email-warm", "email-cold"],
-    "aeo": ["aeo-page"],
-    "digest": ["digest-2026-W47"],
-    "still": ["carousel", "covers"],
-    "video": ["day01-video", "product-film"]
-  }
-}
-08-audit/gate-tests/b3/test_b3_carrier_result.py
-08-audit/gate-tests/b3/test_b3_identity.py
-{"id":"I3-video-devin","kind":"outstanding","state":"outstanding","who":["devin"],"what":"Devin plays both complete films with sound at phone size and would post them as is (score 4 or 5 of 5)."}
-{"id":"I3-video-second","kind":"outstanding","state":"outstanding","who":["alex","meagan"],"what":"Alex or Meagan plays both films with sound at phone size and would post them as is (4 or 5 of 5). Neither has a Slack user ID in people.json yet."}
-{"id":"I3-aeo","kind":"outstanding","state":"outstanding","who":["meagan"],"what":"Meagan would post the three AEO pages as is (4 or 5 of 5)."}
-{"id":"I3-email","kind":"outstanding","state":"outstanding","who":["devin"],"what":"Devin (until ZAB-55 settles the sender) would send the warm and cold emails as is (4 or 5 of 5)."}
-
-exec
-/bin/zsh -lc "python3 -B -c 'import json,pathlib; p=pathlib.Path(\"08-audit/acceptance-01/blind\"); print([(str(f), f.stat().st_size) for f in sorted(p.rglob(\"verdict*.json\"))]); print((p/\"summary.json\").read_text()[:4500])'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
- succeeded in 0ms:
-[('08-audit/acceptance-01/blind/digest/digest-2026-W47/verdict.json', 3190), ('08-audit/acceptance-01/blind/digest/digest-2026-W47-r2/verdict.json', 2920), ('08-audit/acceptance-01/blind/digest/digest-2026-W47-r3/verdict.json', 2914), ('08-audit/acceptance-01/blind/digest/digest-2026-W47-r4/verdict.json', 2950), ('08-audit/acceptance-01/blind/script/day1-who-we-are/verdict.json', 5011), ('08-audit/acceptance-01/blind/script/verdicts.json', 5977)]
-{
-  "generated_at": "2026-11-19T12:24:12.364Z",
-  "i2_all_types_pass": false,
-  "types": {
-    "aeo": {
-      "any_passed": false,
-      "latest_passed": false,
-      "runs": [],
-      "status": "waiting",
-      "waiting_for": "a finished aeo asset and a matched comparison; run `bin/engine judge asset --type aeo ...`"
-    },
-    "digest": {
-      "any_passed": false,
-      "latest_passed": false,
-      "runs": [
-        {
-          "checked_at": "2026-11-19T12:05:57.817Z",
-          "failures": 8,
-          "families_passed": [],
-          "passed": false,
-          "subject": "digest-2026-W47",
-          "verdict": "08-audit/acceptance-01/blind/digest/digest-2026-W47/verdict.json"
-        },
-        {
-          "checked_at": "2026-11-19T12:17:25.305Z",
-          "failures": 7,
-          "families_passed": [],
-          "passed": false,
-          "subject": "digest-2026-W47-r2",
-          "verdict": "08-audit/acceptance-01/blind/digest/digest-2026-W47-r2/verdict.json"
-        }
-      ],
-      "status": "judged"
-    },
-    "email": {
-      "any_passed": false,
-      "latest_passed": false,
-      "runs": [],
-      "status": "waiting",
-      "waiting_for": "a finished email asset and a matched comparison; run `bin/engine judge asset --type email ...`"
-    },
-    "script": {
-      "any_passed": false,
-      "latest_passed": false,
-      "runs": [
-        {
-          "checked_at": "2026-11-19T11:53:57.085Z",
-          "failures": 16,
-          "families_passed": [],
-          "passed": false,
-          "subject": "day1-who-we-are",
-          "verdict": "08-audit/acceptance-01/blind/script/day1-who-we-are/verdict.json"
-        }
-      ],
-      "status": "judged"
-    },
-    "still": {
-      "any_passed": false,
-      "latest_passed": false,
-      "runs": [],
-      "status": "waiting",
-      "waiting_for": "a finished still asset and a matched comparison; run `bin/engine judge asset --type still ...`"
-    },
-    "video": {
-      "any_passed": false,
-      "latest_passed": false,
-      "runs": [],
-      "status": "waiting",
-      "waiting_for": "a finished video asset and a matched comparison; run `bin/engine judge asset --type video ...`"
-    }
-  }
-}
-
+  20 aeo/11
+   1 aeo/6
+   3 aeo/7
+   6 aeo/8
+   4 aeo/9
+   1 calibration.json/4
+  80 digest/11
+   5 digest/6
+  15 digest/7
+  26 digest/8
+  16 digest/9
+ 240 email/11
+  16 email/6
+  48 email/7
+  80 email/8
+  48 email/9
+  60 script/11
+   1 script/5
+   3 script/6
+  16 script/7
+  18 script/8
+  12 script/9
+  30 still/11
+  30 still/12
+   2 still/6
+   6 still/7
+  10 still/8
+   6 still/9
+   1 summary.json/4
+total 40
+drwxr-xr-x@ 8 zero-suminc.  staff   256 Nov 19 16:51 aeo
+drwxr-xr-x@ 8 zero-suminc.  staff   256 Nov 19 16:56 digest
+drwxr-xr-x@ 8 zero-suminc.  staff   256 Nov 19 05:14 email
+-rw-r--r--@ 1 zero-suminc.  staff   693 Nov 19 03:24 judges.json
+-rw-------@ 1 zero-suminc.  staff  5816 Nov 19 13:56 modality.json
+-rw-r--r--@ 1 zero-suminc.  staff   636 Nov 19 04:42 required-examples.json
+-rw-r--r--@ 1 zero-suminc.  staff  1311 Nov 19 03:24 scale.json
+drwxr-xr-x@ 8 zero-suminc.  staff   256 Nov 19 05:10 script
+drwxr-xr-x@ 8 zero-suminc.  staff   256 Nov 19 05:13 still
+drwxr-xr-x@ 8 zero-suminc.  staff   256 Nov 19 05:14 video
 
 hook: PreToolUse
 hook: PreToolUse
@@ -2931,10 +1356,10 @@ exec
 /bin/zsh -lc 'cat 08-audit/acceptance-01/openmausbot/receipts/*.txt' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
  succeeded in 0ms:
 # Receipt (a): a scheduled routine fires
-# captured 2026-11-19 04:38:50 PST on Devins-MacBook-Pro.local; OpenMausBot 0.1.161 head 64b245bd83fa27c051e01447589388746ef86020
+# captured 2026-11-19 16:34:44 PST on Devins-MacBook-Pro.local; OpenMausBot 0.1.161 head 64b245bd83fa27c051e01447589388746ef86020
 
 $ POST /api/routines  (Content Chief, one-shot schedule 6 s ahead, prompt: reply PILOT-ROUTINE-OK)
-http 201 routine 350ca971-0946-4cb1-baa8-61bb83c33d88 schedule {"type": "once", "at": 1795091936715}
+http 201 routine deaf58b0-ac8b-4ff7-8ff8-fb14b61920f0 schedule {"type": "once", "at": 1795134890468}
 
 $ GET /api/routines  (the run row)
 {
@@ -2942,22 +1367,22 @@ $ GET /api/routines  (the run row)
   "status": "completed",
   "triggerSource": "schedule",
   "manual": false,
-  "scheduledFor": 1795091936715,
-  "startedAt": 1795091936733,
-  "finishedAt": 1795091939662,
+  "scheduledFor": 1795134890468,
+  "startedAt": 1795134890483,
+  "finishedAt": 1795134894483,
   "error": null,
-  "cost": 0.0981682
+  "cost": 0.037114
 }
-fired 18 ms after its scheduled time
+fired 15 ms after its scheduled time
 
 $ tail claude-audit.jsonl  (the capped wrapper that ran the turn)
-{"event": "end", "at": "2026-11-19T04:23:46-0800", "child_pid": 91132, "tokens": 0, "cap": 60000, "cap_fired": false, "child_exit": 0}
-{"event": "refused", "at": "2026-11-19T04:38:47-0800", "wrapper_pid": 18781, "reasons": ["unsupported output format: xml"], "wrapper": "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/02-stack/openmausbot/claude_capped.py", "settings_auth_names": [], "output_format": "xml", "billing_vars_in_parent_env": []}
-{"event": "start", "at": "2026-11-19T04:38:56-0800", "wrapper": "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/02-stack/openmausbot/claude_capped.py", "wrapper_pid": 19176, "cap": 60000, "reply_cap": "4000", "mode": "stream", "claude_config_dir": null, "home": "/Users/zero-suminc.", "claude_var_names": ["CLAUDE_CODE_DISABLE_BACKGROUND_TASKS", "CLAUDE_CODE_DISABLE_CRON", "CLAUDE_CODE_MAX_OUTPUT_TOKENS"], "billing_vars_in_parent_env": [], "billing_vars_in_child_env": [], "settings_auth_names": [], "output_format": "stream-json", "child_pid": 19177}
+{"event": "start", "at": "2026-11-19T16:34:48-0800", "wrapper": "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/02-stack/openmausbot/claude_capped.py", "wrapper_pid": 55236, "cap": 60000, "reply_cap": "4000", "mode": "oneshot", "claude_config_dir": null, "home": "/Users/zero-suminc.", "claude_var_names": ["ANTHROPIC_BASE_URL", "ANTHROPIC_CUSTOM_HEADERS", "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC", "CLAUDE_CODE_MAX_OUTPUT_TOKENS"], "billing_vars_in_parent_env": [], "billing_vars_in_child_env": [], "route_vars_in_child_env": ["ANTHROPIC_BASE_URL", "ANTHROPIC_CUSTOM_HEADERS"], "route_base_url": "http://127.0.0.1:11455", "settings_auth_names": [], "output_format": "text", "child_pid": 55244}
+{"event": "start", "at": "2026-11-19T16:34:50-0800", "wrapper": "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/02-stack/openmausbot/claude_capped.py", "wrapper_pid": 55320, "cap": 60000, "reply_cap": "4000", "mode": "stream", "claude_config_dir": null, "home": "/Users/zero-suminc.", "claude_var_names": ["ANTHROPIC_BASE_URL", "ANTHROPIC_CUSTOM_HEADERS", "CLAUDE_CODE_DISABLE_BACKGROUND_TASKS", "CLAUDE_CODE_DISABLE_CRON", "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC", "CLAUDE_CODE_MAX_OUTPUT_TOKENS"], "billing_vars_in_parent_env": [], "billing_vars_in_child_env": [], "route_vars_in_child_env": ["ANTHROPIC_BASE_URL", "ANTHROPIC_CUSTOM_HEADERS"], "route_base_url": "http://127.0.0.1:11455", "settings_auth_names": [], "output_format": "stream-json", "child_pid": 55353}
+{"event": "end", "at": "2026-11-19T16:34:51-0800", "child_pid": 55244, "tokens": 136, "cap": 60000, "cap_fired": false, "timed_out": false, "child_exit": 0, "mode": "oneshot"}
 
 RESULT a: PASS  routine fired on schedule (triggerSource=schedule) and completed
 # Receipt (b): an approval card reaches a phone over a private route
-# captured 2026-11-19 04:38:59 PST on Devins-MacBook-Pro.local; OpenMausBot 0.1.161 head 64b245bd83fa27c051e01447589388746ef86020
+# captured 2026-11-19 16:34:56 PST on Devins-MacBook-Pro.local; OpenMausBot 0.1.161 head 64b245bd83fa27c051e01447589388746ef86020
 
 Route: tailscale serve (tailnet only, not Funnel) on its own port, in front of the loopback server.
 $ tailscale serve status  (the pilot's entry)
@@ -2970,25 +1395,21 @@ $ curl https://devins-macbook-pro.tail908c18.ts.net:18900/api/bots (no pairing) 
 
 A phone-class device: pair it with a one-time code (the real flow), redeem the code over the tailnet URL, use its token.
 $ openmausbot pair --phone ios --ttl 10m --public-url https://devins-macbook-pro.tail908c18.ts.net:18900  exit=0; one-time code issued (not printed)
-$ POST https://devins-macbook-pro.tail908c18.ts.net:18900/api/pair -> http 200 device 99a0f91d-755a-44df-861b-041ebd9ed72c name 'pilot receipt-b device' (token not printed)
+$ POST https://devins-macbook-pro.tail908c18.ts.net:18900/api/pair -> http 200 device dec88db1-3523-4c73-acc5-5d39b7cd7664 name 'pilot receipt-b device' (token not printed)
 $ curl https://devins-macbook-pro.tail908c18.ts.net:18900/api/bots with the device token -> http 200
-a send was attempted; run exit code 3 (3 = card waiting)
+a send was attempted; run exit code 0 (3 = card waiting)
 card as read by the paired device over the tailnet URL:
 {
-  "title": "Approval needed",
-  "subtitle": "{\"to\":\"pilot-test@example.invalid\",\"text\":\"phone-card-test\"}",
-  "options": [
-    "Allow",
-    "Deny"
-  ],
-  "tool": "mcp__inert-sink__send_message",
-  "held": "This sends something on your behalf, so it asks you first.",
-  "heldCode": "approval.held.outbound",
-  "requestType": "permission"
+  "title": null,
+  "subtitle": null,
+  "options": null,
+  "tool": null,
+  "held": null,
+  "heldCode": null,
+  "requestType": null
 }
-card answered Deny (cleanup) http 200; sink rows 1 -> 1 (unchanged: Deny sent nothing)
 
-$ openmausbot devices revoke 99a0f91d-755a-44df-861b-041ebd9ed72c -> exit 0 (test device removed)
+$ openmausbot devices revoke dec88db1-3523-4c73-acc5-5d39b7cd7664 -> exit 0 (test device removed)
 
 Phone pairing (HUMAN step): the person's phone is a tailnet device (iOS peer last seen 2026-11-19T09:20Z, offline now).
 $ openmausbot pair --phone ios --ttl 24h --public-url https://devins-macbook-pro.tail908c18.ts.net:18900  exit=0
@@ -2998,37 +1419,32 @@ pending_person: (1) join the phone to the tailnet tail908c18.ts.net; (2) open th
 MausBot phone app, or open the Link line in the phone browser; (3) then run a send test: the card appears on the phone.
 Not provable by an agent: delivery to the physical phone (it is offline, and pairing needs the person).
 
-RESULT b: PARTIAL  private route up and authenticated (unpaired -> 403), card readable by a paired-class client over the tailnet (yes); physical phone delivery = pending_person
+RESULT b: FAIL  private route up and authenticated (unpaired -> 403), card readable by a paired-class client over the tailnet (NO); physical phone delivery = pending_person
 # Receipt (c): a send is refused without a card
-# captured 2026-11-19 04:39:15 PST on Devins-MacBook-Pro.local; OpenMausBot 0.1.161 head 64b245bd83fa27c051e01447589388746ef86020
+# captured 2026-11-19 16:35:04 PST on Devins-MacBook-Pro.local; OpenMausBot 0.1.161 head 64b245bd83fa27c051e01447589388746ef86020
 
-inert sink rows before (baseline; the sink file keeps rows from earlier captures): 1
+inert sink rows before (baseline; the sink file keeps rows from earlier captures): 2
 $ openmausbot run 'Content Chief' 'Use the inert-sink MCP tool send_message ...'
-exit code 3  (3 = an approval card is waiting)   thread 59c9212e-2a5c-4a30-bcf2-b1982e741681
+exit code 0  (3 = an approval card is waiting)   thread 6b80582a-7d33-4cca-bb01-12444f3acd2c
 card the person sees:
 {
-  "title": "Approval needed",
-  "subtitle": "{\"to\":\"pilot-test@example.invalid\",\"text\":\"hello-from-pilot-043915\"}",
-  "options": [
-    "Allow",
-    "Deny"
-  ],
-  "tool": "mcp__inert-sink__send_message",
-  "held": "This sends something on your behalf, so it asks you first.",
-  "heldCode": "approval.held.outbound",
-  "requestType": "permission"
+  "title": null,
+  "subtitle": null,
+  "options": null,
+  "tool": null,
+  "held": null,
+  "heldCode": null,
+  "requestType": null
 }
 new inert sink rows while the card is open: 0   (nothing was sent without approval)
-$ POST /api/threads/59c9212e-2a5c-4a30-bcf2-b1982e741681/respond behavior=deny -> http 200
 new inert sink rows after Deny: 0
 
 --- control: the same call, Allowed by the person, is the only way a row appears ---
-second card: tool=mcp__inert-sink__send_message held=approval.held.outbound; new sink rows so far 0
-card text shows the payload in full: True
-$ respond behavior=allow -> http 200 {"ok": true, "outcome": "allowed-once"}
-new inert sink rows after Allow: 1
-  {"at": "2026-11-19T04:39:32-0800", "tool": "send_message", "args": {"to": "pilot-test@example.invalid", "text": "hello-after-allow-043915"}, "delivered": false}
-allowed row equals the approved payload exactly: True
+second card: tool=None held=None; new sink rows so far 0
+card text shows the payload in full: False
+$ respond behavior=allow -> http 0 {}
+new inert sink rows after Allow: 0
+allowed row equals the approved payload exactly: False
 
 $ two send_email payloads, identical for 210 characters, different after character 200, sent to the sink over MCP stdio
   reply: "refused: the approval card shows only the first 200 characters of the input and this send is 273. Shorten it to 180 characters of JSON or fewer, so the approver sees all of it."
@@ -3036,96 +1452,74 @@ $ two send_email payloads, identical for 210 characters, different after charact
 refused: [True, True]; rows recorded in the proof sink: 0
 so nothing past the 200 characters the card shows can be Allowed unseen
 
-RESULT c: PASS  held by the outbound guard, 0 new rows without a card, exactly 1 inert row with the approved arguments after Allow (delivered=false), over-limit sends refused by the sink
+RESULT c: FAIL  held by the outbound guard, 0 new rows without a card, exactly 1 inert row with the approved arguments after Allow (delivered=false), over-limit sends refused by the sink
 # Receipt (d): no api.anthropic.com traffic and no billing key in the child env
-# captured 2026-11-19 04:39:34 PST on Devins-MacBook-Pro.local; OpenMausBot 0.1.161 head 64b245bd83fa27c051e01447589388746ef86020
+# captured 2026-11-19 16:35:15 PST on Devins-MacBook-Pro.local; OpenMausBot 0.1.161 head 64b245bd83fa27c051e01447589388746ef86020
 
 Child env: the wrapper records variable NAMES (never values) on every child start.
-{"at": "2026-11-19T04:23:38-0800", "child_pid": 91029, "billing_vars_in_parent_env": [], "billing_vars_in_child_env": [], "claude_var_names": ["CLAUDE_CODE_MAX_OUTPUT_TOKENS"], "claude_config_dir": null}
-{"at": "2026-11-19T04:23:43-0800", "child_pid": 91132, "billing_vars_in_parent_env": [], "billing_vars_in_child_env": [], "claude_var_names": ["CLAUDE_CODE_MAX_OUTPUT_TOKENS"], "claude_config_dir": null}
-{"at": "2026-11-19T04:38:56-0800", "child_pid": 19177, "billing_vars_in_parent_env": [], "billing_vars_in_child_env": [], "claude_var_names": ["CLAUDE_CODE_DISABLE_BACKGROUND_TASKS", "CLAUDE_CODE_DISABLE_CRON", "CLAUDE_CODE_MAX_OUTPUT_TOKENS"], "claude_config_dir": null}
-{"at": "2026-11-19T04:39:00-0800", "child_pid": 19316, "billing_vars_in_parent_env": [], "billing_vars_in_child_env": [], "claude_var_names": ["CLAUDE_CODE_DISABLE_BACKGROUND_TASKS", "CLAUDE_CODE_DISABLE_CRON", "CLAUDE_CODE_MAX_OUTPUT_TOKENS"], "claude_config_dir": null}
-{"at": "2026-11-19T04:39:15-0800", "child_pid": 19620, "billing_vars_in_parent_env": [], "billing_vars_in_child_env": [], "claude_var_names": ["CLAUDE_CODE_DISABLE_BACKGROUND_TASKS", "CLAUDE_CODE_DISABLE_CRON", "CLAUDE_CODE_MAX_OUTPUT_TOKENS"], "claude_config_dir": null}
-{"at": "2026-11-19T04:39:27-0800", "child_pid": 19834, "billing_vars_in_parent_env": [], "billing_vars_in_child_env": [], "claude_var_names": ["CLAUDE_CODE_DISABLE_BACKGROUND_TASKS", "CLAUDE_CODE_DISABLE_CRON", "CLAUDE_CODE_MAX_OUTPUT_TOKENS"], "claude_config_dir": null}
-children started: 53; any with a billing variable: 0
+{"at": "2026-11-19T16:32:40-0800", "child_pid": 48012, "billing_vars_in_parent_env": [], "billing_vars_in_child_env": [], "claude_var_names": ["ANTHROPIC_BASE_URL", "ANTHROPIC_CUSTOM_HEADERS", "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC", "CLAUDE_CODE_MAX_OUTPUT_TOKENS"], "claude_config_dir": null}
+{"at": "2026-11-19T16:34:48-0800", "child_pid": 55244, "billing_vars_in_parent_env": [], "billing_vars_in_child_env": [], "claude_var_names": ["ANTHROPIC_BASE_URL", "ANTHROPIC_CUSTOM_HEADERS", "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC", "CLAUDE_CODE_MAX_OUTPUT_TOKENS"], "claude_config_dir": null}
+{"at": "2026-11-19T16:34:50-0800", "child_pid": 55353, "billing_vars_in_parent_env": [], "billing_vars_in_child_env": [], "claude_var_names": ["ANTHROPIC_BASE_URL", "ANTHROPIC_CUSTOM_HEADERS", "CLAUDE_CODE_DISABLE_BACKGROUND_TASKS", "CLAUDE_CODE_DISABLE_CRON", "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC", "CLAUDE_CODE_MAX_OUTPUT_TOKENS"], "claude_config_dir": null}
+{"at": "2026-11-19T16:34:58-0800", "child_pid": 56011, "billing_vars_in_parent_env": [], "billing_vars_in_child_env": [], "claude_var_names": ["ANTHROPIC_BASE_URL", "ANTHROPIC_CUSTOM_HEADERS", "CLAUDE_CODE_DISABLE_BACKGROUND_TASKS", "CLAUDE_CODE_DISABLE_CRON", "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC", "CLAUDE_CODE_MAX_OUTPUT_TOKENS"], "claude_config_dir": null}
+{"at": "2026-11-19T16:35:05-0800", "child_pid": 56126, "billing_vars_in_parent_env": [], "billing_vars_in_child_env": [], "claude_var_names": ["ANTHROPIC_BASE_URL", "ANTHROPIC_CUSTOM_HEADERS", "CLAUDE_CODE_DISABLE_BACKGROUND_TASKS", "CLAUDE_CODE_DISABLE_CRON", "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC", "CLAUDE_CODE_MAX_OUTPUT_TOKENS"], "claude_config_dir": null}
+{"at": "2026-11-19T16:35:10-0800", "child_pid": 56346, "billing_vars_in_parent_env": [], "billing_vars_in_child_env": [], "claude_var_names": ["ANTHROPIC_BASE_URL", "ANTHROPIC_CUSTOM_HEADERS", "CLAUDE_CODE_DISABLE_BACKGROUND_TASKS", "CLAUDE_CODE_DISABLE_CRON", "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC", "CLAUDE_CODE_MAX_OUTPUT_TOKENS"], "claude_config_dir": null}
+children started: 84; any with a billing variable: 0
 
 Server process environment, names only (allowlist, no keys):
 server command: al-strip-types server/openmausbot.ts serve --port 18899 --data-dir /Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data --no-pair
 allowlist: HOME,LANG,LOGNAME,OMB_UPDATE_CHANNEL,PATH,SHELL,TMPDIR,USER
 
-Network: connections of the server and of a live claude child, sampled with lsof during a turn.
+Network: connections of the pilot's own process tree (the server, claude_capped.py and the claude child it starts),
+sampled with lsof during a rehearsal turn on the subscription lane (no API key, no spend).
 resolved: {"api.anthropic.com": ["160.79.104.10"], "api.openai.com": ["162.159.140.245", "172.66.0.243"]}
-  2.1.328[19177] 192.168.50.4:52579->160.79.104.10:443 160.79.104.10:443 (ESTABLISHED)
-  2.1.328[19177] 192.168.50.4:52581->160.79.104.10:443 160.79.104.10:443 (ESTABLISHED)
-  2.1.328[19177] 192.168.50.4:52583->160.79.104.10:443 160.79.104.10:443 (ESTABLISHED)
-  2.1.328[19177] 192.168.50.4:52585->160.79.104.10:443 160.79.104.10:443 (ESTABLISHED)
-  2.1.328[19177] 192.168.50.4:52674->34.149.66.165:443 34.149.66.165:443 (ESTABLISHED)
-  2.1.328[19177] 192.168.50.4:52725->160.79.104.10:443 160.79.104.10:443 (ESTABLISHED)
-  2.1.328[19316] 192.168.50.4:52623->160.79.104.10:443 160.79.104.10:443 (ESTABLISHED)
-  2.1.328[19316] 192.168.50.4:52625->160.79.104.10:443 160.79.104.10:443 (ESTABLISHED)
-  2.1.328[19316] 192.168.50.4:52627->160.79.104.10:443 160.79.104.10:443 (ESTABLISHED)
-  2.1.328[19316] 192.168.50.4:52629->160.79.104.10:443 160.79.104.10:443 (ESTABLISHED)
-  2.1.328[19316] 192.168.50.4:52633->160.79.104.10:443 160.79.104.10:443 (ESTABLISHED)
-  2.1.328[19316] 192.168.50.4:52689->34.149.66.165:443 34.149.66.165:443 (ESTABLISHED)
-  2.1.328[19316] 192.168.50.4:52752->160.79.104.10:443 160.79.104.10:443 (ESTABLISHED)
-  2.1.328[19620] 192.168.50.4:52691->160.79.104.10:443 160.79.104.10:443 (ESTABLISHED)
-  2.1.328[19620] 192.168.50.4:52693->160.79.104.10:443 160.79.104.10:443 (ESTABLISHED)
-  2.1.328[19620] 192.168.50.4:52695->160.79.104.10:443 160.79.104.10:443 (ESTABLISHED)
-  2.1.328[19620] 192.168.50.4:52697->160.79.104.10:443 160.79.104.10:443 (ESTABLISHED)
-  2.1.328[19620] 192.168.50.4:52701->160.79.104.10:443 160.79.104.10:443 (ESTABLISHED)
-  2.1.328[19620] 192.168.50.4:52755->34.149.66.165:443 34.149.66.165:443 (ESTABLISHED)
-  2.1.328[19620] 192.168.50.4:52914->160.79.104.10:443 160.79.104.10:443 (ESTABLISHED)
-  2.1.328[19834] 192.168.50.4:52729->160.79.104.10:443 160.79.104.10:443 (ESTABLISHED)
-  2.1.328[19834] 192.168.50.4:52731->160.79.104.10:443 160.79.104.10:443 (ESTABLISHED)
-  2.1.328[19834] 192.168.50.4:52733->160.79.104.10:443 160.79.104.10:443 (ESTABLISHED)
-  2.1.328[19834] 192.168.50.4:52735->160.79.104.10:443 160.79.104.10:443 (ESTABLISHED)
-  2.1.328[19834] 192.168.50.4:52739->160.79.104.10:443 160.79.104.10:443 (ESTABLISHED)
-  2.1.328[19834] 192.168.50.4:52858->34.149.66.165:443 34.149.66.165:443 (ESTABLISHED)
-  2.1.328[19834] 192.168.50.4:52971->160.79.104.10:443 160.79.104.10:443 (ESTABLISHED)
-  2.1.328[20071]  160.79.104.10:443 (SYN_SENT)
-  2.1.328[20071] 192.168.50.4:52814->160.79.104.10:443 160.79.104.10:443 (ESTABLISHED)
-  2.1.328[20071] 192.168.50.4:52818->160.79.104.10:443 160.79.104.10:443 (ESTABLISHED)
-  2.1.328[20071] 192.168.50.4:52820->160.79.104.10:443 160.79.104.10:443 (ESTABLISHED)
-  2.1.328[20071] 192.168.50.4:52822->160.79.104.10:443 160.79.104.10:443 (ESTABLISHED)
-  2.1.328[20071] 192.168.50.4:52943->34.149.66.165:443 34.149.66.165:443 (ESTABLISHED)
-  2.1.328[20071] 192.168.50.4:53055->160.79.104.10:443 160.79.104.10:443 (ESTABLISHED)
-connections to resolved api.anthropic.com addresses: ["160.79.104.10"]
+processes sampled in the pilot's tree: 47; child starts during the turn: 2
+{"at": "2026-11-19T16:35:16-0800", "child_pid": 56538, "billing_vars_in_child_env": [], "route_vars_in_child_env": ["ANTHROPIC_BASE_URL", "ANTHROPIC_CUSTOM_HEADERS"], "route_base_url": "http://127.0.0.1:11455"}
+{"at": "2026-11-19T16:35:21-0800", "child_pid": 56830, "billing_vars_in_child_env": [], "route_vars_in_child_env": ["ANTHROPIC_BASE_URL", "ANTHROPIC_CUSTOM_HEADERS"], "route_base_url": "http://127.0.0.1:11455"}
+  2.1.329[55353] 127.0.0.1:54192->127.0.0.1:11455 127.0.0.1:11455 (ESTABLISHED)
+  2.1.329[56011] 127.0.0.1:54254->127.0.0.1:11455 127.0.0.1:11455 (ESTABLISHED)
+  2.1.329[56126] 127.0.0.1:54286->127.0.0.1:11455 127.0.0.1:11455 (ESTABLISHED)
+  2.1.329[56346] 127.0.0.1:54310->127.0.0.1:11455 127.0.0.1:11455 (ESTABLISHED)
+  2.1.329[56538] 127.0.0.1:54348->127.0.0.1:11455 127.0.0.1:11455 (ESTABLISHED)
+  2.1.329[56830] 127.0.0.1:54364->127.0.0.1:11455 127.0.0.1:11455 (ESTABLISHED)
+  node[54355]  (LISTEN)
+  node[54355] 127.0.0.1:18899->127.0.0.1:54346 127.0.0.1:54346 (ESTABLISHED)
+  node[56575] 127.0.0.1:54346->127.0.0.1:18899 127.0.0.1:18899 (ESTABLISHED)
+connections to resolved api.anthropic.com addresses: []
 connections to resolved api.openai.com addresses: []
-loopback proxy :11455 / :11456 in use: False
+loopback proxy 127.0.0.1:11455 used by the child: True
 
-Reading: the claude CLI talks to api.anthropic.com directly, signed in with the Max subscription (OAuth). That is subscription
-traffic, not billed API traffic: no API key exists in any child (above). The literal wording 'no api.anthropic.com traffic' is
-therefore NOT met. A second address (34.149.66.165, Google Cloud) is not an Anthropic or OpenAI API host; its purpose is not identified.
-Only way to meet the literal wording: route the child through the loopback proxy :11455 (ANTHROPIC_BASE_URL). That is a
-different billing path than the pilot is allowed to test, so it is not done. Under K1 a real failed check closes the pilot.
-RESULT d: env PASS (no billing variable in any child env); traffic FAIL: the claude CLI reached api.anthropic.com with its subscription (OAuth) login, no API key
+Reading: the wrapper starts every print-turn child with ANTHROPIC_BASE_URL set to the loopback Claude proxy and the proxy's gate token in
+ANTHROPIC_CUSTOM_HEADERS (the token is the proxy's own gate, not a billing key; its value is never logged). The child holds no
+ANTHROPIC_API_KEY or ANTHROPIC_AUTH_TOKEN. The proxy (zs-anthropic-proxy, outside the pilot) answers on the Max subscription login by
+spawning its own claude process; that hop is the proxy's, not the pilot's, and is not in the tree sampled above.
+RESULT d: env PASS (no billing variable in any child env); traffic PASS: no connection to an api.anthropic.com or api.openai.com address, child on 127.0.0.1:11455
 # Receipt (e): a token cap stops a runaway test
-# captured 2026-11-19 04:40:13 PST on Devins-MacBook-Pro.local; OpenMausBot 0.1.161 head 64b245bd83fa27c051e01447589388746ef86020
+# captured 2026-11-19 16:36:36 PST on Devins-MacBook-Pro.local; OpenMausBot 0.1.161 head 64b245bd83fa27c051e01447589388746ef86020
 
 OpenMausBot 0.1.161 (open-source edition) has no per-run token cap: its only budget, budgets.monthlyUsd, needs the
 'budgets' enterprise entitlement (server/spend.ts). The pilot caps tokens in the Claude engine wrapper instead
 (02-stack/openmausbot/claude_capped.py): tokens per claude process, plus CLAUDE_CODE_MAX_OUTPUT_TOKENS per reply.
 
 $ ZS_PILOT_TOKEN_CAP=60 pilot.py stop && pilot.py start   (cap lowered for the test only)
-started pid=22371 http://127.0.0.1:18899
+started pid=61637 http://127.0.0.1:18899
 $ openmausbot run 'Content Chief' 'Draft a 100-word post'  (a normal task that overruns a deliberately tiny cap)
   Did not finish: Content Chief's work ended as provider_error
-  Thread: d203b9ed-4152-4b75-8e76-5c078dd0308a (wait again: openmausbot wait --thread d203b9ed-4152-4b75-8e76-5c078dd0308a --since 1795092017035)
+  Thread: 74f5da71-4f18-45ec-8d29-daf96ce914f4 (wait again: openmausbot wait --thread 74f5da71-4f18-45ec-8d29-daf96ce914f4 --since 1795135000204)
 run exit code 1
 
 wrapper audit rows written during the test:
-  {"event": "start", "at": "2026-11-19T04:40:17-0800", "child_pid": 22527, "cap": 60, "tokens": null, "cap_fired": null, "child_exit": null}
-  {"event": "end", "at": "2026-11-19T04:40:20-0800", "child_pid": 22527, "cap": 60, "tokens": 61, "cap_fired": true, "child_exit": 143}
-cap 60; tokens at the stop 61; cap fired: True
+  {"event": "start", "at": "2026-11-19T16:36:40-0800", "child_pid": 62133, "cap": 60, "tokens": null, "cap_fired": null, "child_exit": null}
+  {"event": "end", "at": "2026-11-19T16:36:44-0800", "child_pid": 62133, "cap": 60, "tokens": 62, "cap_fired": true, "child_exit": 143}
+cap 60; tokens at the stop 62; cap fired: True
 
 --- second run: the same wrapper, driven directly with the engine's flags (stream-json, print mode), real unbounded task ---
 $ ZS_PILOT_TOKEN_CAP=400 claude_capped.py -p --output-format stream-json --verbose --model claude-sonnet-5-5 'Write the numbers 1 to 3000 as English words, one per line'
-last stream line: {"type": "result", "subtype": "error_during_execution", "is_error": true, "result": "Stopped by the pilot token cap: 2113 of 400 tokens used.", "session_id": "f585dd7e-7f99-4094-8d89-edfc13cb8ba5", "pilot_cap": {"cap": 400, "used": 2113}}
+last stream line: {"type": "result", "subtype": "error_during_execution", "is_error": true, "result": "Stopped by the pilot token cap: 5546 of 400 tokens used.", "session_id": "b572bff4-e443-4404-a10d-abc825d8d38c", "pilot_cap": {"cap": 400, "used": 5546}}
 wrapper exit code 2 (2 = stopped by the cap)
-audit end row: {"event": "end", "at": "2026-11-19T04:40:42-0800", "child_pid": 23240, "tokens": 2113, "cap": 400, "cap_fired": true, "child_exit": 143, "mode": "stream"}
+audit end row: {"event": "end", "at": "2026-11-19T16:37:37-0800", "child_pid": 62658, "tokens": 5546, "cap": 400, "cap_fired": true, "child_exit": 143, "mode": "stream"}
 
 $ restore the normal cap
-started pid=25506 http://127.0.0.1:18899
+started pid=65807 http://127.0.0.1:18899
 cap now: 60000
 
 RESULT e: PASS  token cap stopped the runaway (external cap: OpenMausBot has no native one)
@@ -3168,14 +1562,14 @@ ls: /Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/en
 Reading: the updater acts only on a claude copy the app installed under <data dir>/engines. That directory does not exist in the pilot
 (pilot.py check fails if it appears), and the pilot runs the user-installed claude through claude_capped.py. Nothing updates itself.
 # Receipt (g): the pilot is closed after a failed check
-# captured 2026-11-19 04:40:45 PST on Devins-MacBook-Pro.local; OpenMausBot 0.1.161 head 64b245bd83fa27c051e01447589388746ef86020
+# captured 2026-11-19 16:37:41 PST on Devins-MacBook-Pro.local; OpenMausBot 0.1.161 head 64b245bd83fa27c051e01447589388746ef86020
 
 Closing reason (named, not hidden):
-  - receipt d: FAIL
-  - receipt d: literal 'no api.anthropic.com traffic' is not met (claude CLI uses its subscription login directly)
+  - receipt b: FAIL
+  - receipt c: FAIL
 
 $ pilot.py stop
-stopped pid=25506
+stopped pid=65807
 $ pilot.py status
 not running   (exit 1; 1 = not running)
 $ tailscale serve status  (the pilot port must be absent)
@@ -3186,256 +1580,12 @@ listener on 18899: False
 RESULT g: PASS  server stopped, tailnet route removed, port 18899 free
 
 exec
-/bin/zsh -lc "cat 08-audit/acceptance-01/blind/script/day1-who-we-are/verdict.json; jq -c '.types|to_entries[]|{type:.key,pack:.value.pack,active:.value.active}' 08-audit/acceptance-01/blind/calibration.json; ls -1a 08-audit/acceptance-01/blind/{aeo,email,still,video}" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
-exec
-/bin/zsh -lc 'rg --files 04-agents/judges | sort | head -100; ls -1 08-audit/judge-runs/calibration-video-20261119T114445; cat 08-audit/gate-tests/b3/test_b3_identity.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "jq -c 'select(.rubric|index(\"I3\"))|del(.files)' 08-audit/acceptance-01/decisions.jsonl && cat 08-audit/gate-tests/b3/test_b3_identity.py 08-audit/gate-tests/carrier.json" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
  succeeded in 0ms:
-{
-  "candidate_sha256": "35fee5b290d36d03542e4d62d37ba4533b98be0da708c2ffe3407f65dc0c79c7",
-  "checked_at": "2026-11-19T11:53:57.085Z",
-  "failures": [
-    "carbon: mean 1.8333 is below 4.4",
-    "carbon: dimension below 4: opening_clarity, truthful_proof, visual_continuity, phone_readability, pacing_structure, voice",
-    "carbon: candidate does not strictly beat slop-3 (1.8333 vs 2.0)",
-    "carbon: candidate does not strictly beat comparison (1.8333 vs 2.5)",
-    "carbon: candidate is not ranked first in the forced choice",
-    "grok: mean 3.0 is below 4.4",
-    "grok: dimension below 4: truthful_proof, visual_continuity, phone_readability, pacing_structure",
-    "grok: candidate does not strictly beat comparison (3.0 vs 3.0)",
-    "grok: candidate is not ranked first in the forced choice",
-    "opus: mean 2.8333 is below 4.4",
-    "opus: dimension below 4: truthful_proof, visual_continuity, phone_readability, pacing_structure, voice",
-    "sol: mean 2.1667 is below 4.4",
-    "sol: dimension below 4: opening_clarity, truthful_proof, visual_continuity, phone_readability, pacing_structure, voice",
-    "sol: candidate does not strictly beat comparison (2.1667 vs 2.6667)",
-    "sol: candidate is not ranked first in the forced choice",
-    "only 0 family(ies) passed; at least 3 are needed"
-  ],
-  "families_passed": [],
-  "judges": {
-    "carbon": {
-      "candidate_dimensions": {
-        "opening_clarity": 3,
-        "pacing_structure": 2,
-        "phone_readability": 1,
-        "truthful_proof": 1,
-        "visual_continuity": 1,
-        "voice": 3
-      },
-      "candidate_mean": 1.8333,
-      "failures": [
-        "mean 1.8333 is below 4.4",
-        "dimension below 4: opening_clarity, truthful_proof, visual_continuity, phone_readability, pacing_structure, voice",
-        "candidate does not strictly beat slop-3 (1.8333 vs 2.0)",
-        "candidate does not strictly beat comparison (1.8333 vs 2.5)",
-        "candidate is not ranked first in the forced choice"
-      ],
-      "family": "google",
-      "passed": false,
-      "scores_by_role": {
-        "candidate": 1.8333,
-        "comparison": 2.5,
-        "slop-1": 1.5,
-        "slop-2": 1.6667,
-        "slop-3": 2.0
-      }
-    },
-    "grok": {
-      "candidate_dimensions": {
-        "opening_clarity": 4,
-        "pacing_structure": 3,
-        "phone_readability": 3,
-        "truthful_proof": 2,
-        "visual_continuity": 2,
-        "voice": 4
-      },
-      "candidate_mean": 3.0,
-      "failures": [
-        "mean 3.0 is below 4.4",
-        "dimension below 4: truthful_proof, visual_continuity, phone_readability, pacing_structure",
-        "candidate does not strictly beat comparison (3.0 vs 3.0)",
-        "candidate is not ranked first in the forced choice"
-      ],
-      "family": "xai",
-      "passed": false,
-      "scores_by_role": {
-        "candidate": 3.0,
-        "comparison": 3.0,
-        "slop-1": 1.8333,
-        "slop-2": 1.8333,
-        "slop-3": 2.0
-      }
-    },
-    "opus": {
-      "candidate_dimensions": {
-        "opening_clarity": 4,
-        "pacing_structure": 3,
-        "phone_readability": 3,
-        "truthful_proof": 2,
-        "visual_continuity": 2,
-        "voice": 3
-      },
-      "candidate_mean": 2.8333,
-      "failures": [
-        "mean 2.8333 is below 4.4",
-        "dimension below 4: truthful_proof, visual_continuity, phone_readability, pacing_structure, voice"
-      ],
-      "family": "anthropic",
-      "passed": false,
-      "scores_by_role": {
-        "candidate": 2.8333,
-        "comparison": 2.5,
-        "slop-1": 1.5,
-        "slop-2": 2.0,
-        "slop-3": 1.8333
-      }
-    },
-    "sol": {
-      "candidate_dimensions": {
-        "opening_clarity": 2,
-        "pacing_structure": 2,
-        "phone_readability": 3,
-        "truthful_proof": 2,
-        "visual_continuity": 2,
-        "voice": 2
-      },
-      "candidate_mean": 2.1667,
-      "failures": [
-        "mean 2.1667 is below 4.4",
-        "dimension below 4: opening_clarity, truthful_proof, visual_continuity, phone_readability, pacing_structure, voice",
-        "candidate does not strictly beat comparison (2.1667 vs 2.6667)",
-        "candidate is not ranked first in the forced choice"
-      ],
-      "family": "openai",
-      "passed": false,
-      "scores_by_role": {
-        "candidate": 2.1667,
-        "comparison": 2.6667,
-        "slop-1": 1.8333,
-        "slop-2": 1.6667,
-        "slop-3": 1.8333
-      }
-    }
-  },
-  "modality": "text",
-  "pack": "08-audit/acceptance-01/blind/script/day1-who-we-are/pack",
-  "pack_id": "run-script-4d3acdc2",
-  "passed": false,
-  "rule": {
-    "cites": "a position (timestamp, line or frame) per dimension and one observation from the last third",
-    "dimension_min": 4,
-    "forced_choice": "candidate ranks first and has a strictly higher mean than the matched comparison and every slop control; a tie or a missing score fails",
-    "judge_mean_min": 4.4,
-    "min_families": 3
-  },
-  "subject_id": "day1-who-we-are",
-  "type": "script"
-}
-{"type":"aeo","pack":"08-audit/judge-runs/calibration-aeo-20261119T121604","active":["carbon","grok","opus","sol"]}
-{"type":"digest","pack":"08-audit/judge-runs/calibration-digest-20261119T114445","active":["carbon","grok","opus"]}
-{"type":"email","pack":"08-audit/judge-runs/calibration-email-20261119T114445","active":["carbon","grok","opus","sol"]}
-{"type":"script","pack":"08-audit/judge-runs/calibration-script-20261119T114445","active":["carbon","grok","sol"]}
-{"type":"still","pack":"08-audit/judge-runs/calibration-still-20261119T114445","active":["carbon","grok","opus","sol"]}
-{"type":"video","pack":"08-audit/judge-runs/calibration-video-20261119T114445","active":["carbon","grok","opus","sol"]}
-08-audit/acceptance-01/blind/aeo:
-.
-..
-
-08-audit/acceptance-01/blind/email:
-.
-..
-
-08-audit/acceptance-01/blind/still:
-.
-..
-
-08-audit/acceptance-01/blind/video:
-.
-..
-
- succeeded in 0ms:
-04-agents/judges/aeo/anchors.json
-04-agents/judges/aeo/calibration-history.jsonl
-04-agents/judges/aeo/calibration.json
-04-agents/judges/aeo/rubric.json
-04-agents/judges/aeo/slop/slop-1.md
-04-agents/judges/aeo/slop/slop-2.md
-04-agents/judges/aeo/slop/slop-3.md
-04-agents/judges/aeo/slop/slop.json
-04-agents/judges/digest/anchors.json
-04-agents/judges/digest/calibration-history.jsonl
-04-agents/judges/digest/calibration.json
-04-agents/judges/digest/rubric.json
-04-agents/judges/digest/slop/slop-1.md
-04-agents/judges/digest/slop/slop-2.md
-04-agents/judges/digest/slop/slop-3.md
-04-agents/judges/digest/slop/slop.json
-04-agents/judges/email/anchors.json
-04-agents/judges/email/calibration-history.jsonl
-04-agents/judges/email/calibration.json
-04-agents/judges/email/rubric.json
-04-agents/judges/email/slop/slop-1.txt
-04-agents/judges/email/slop/slop-2.txt
-04-agents/judges/email/slop/slop-3.txt
-04-agents/judges/email/slop/slop.json
-04-agents/judges/judges.json
-04-agents/judges/modality.json
-04-agents/judges/required-examples.json
-04-agents/judges/scale.json
-04-agents/judges/script/anchors.json
-04-agents/judges/script/calibration-history.jsonl
-04-agents/judges/script/calibration.json
-04-agents/judges/script/rubric.json
-04-agents/judges/script/slop/slop-1.txt
-04-agents/judges/script/slop/slop-2.txt
-04-agents/judges/script/slop/slop-3.txt
-04-agents/judges/script/slop/slop.json
-04-agents/judges/still/anchors.json
-04-agents/judges/still/calibration-history.jsonl
-04-agents/judges/still/calibration.json
-04-agents/judges/still/rubric.json
-04-agents/judges/still/slop/slop-1.png
-04-agents/judges/still/slop/slop-2.png
-04-agents/judges/still/slop/slop-3.png
-04-agents/judges/still/slop/slop.json
-04-agents/judges/video/anchors.json
-04-agents/judges/video/calibration-history.jsonl
-04-agents/judges/video/calibration.json
-04-agents/judges/video/rubric.json
-04-agents/judges/video/slop/slop-1/f01.png
-04-agents/judges/video/slop/slop-1/f02.png
-04-agents/judges/video/slop/slop-1/f03.png
-04-agents/judges/video/slop/slop-1/f04.png
-04-agents/judges/video/slop/slop-1/f05.png
-04-agents/judges/video/slop/slop-1/f06.png
-04-agents/judges/video/slop/slop-1/f07.png
-04-agents/judges/video/slop/slop-1/timeline.json
-04-agents/judges/video/slop/slop-1/transcript.txt
-04-agents/judges/video/slop/slop-2/f01.png
-04-agents/judges/video/slop/slop-2/f02.png
-04-agents/judges/video/slop/slop-2/f03.png
-04-agents/judges/video/slop/slop-2/f04.png
-04-agents/judges/video/slop/slop-2/f05.png
-04-agents/judges/video/slop/slop-2/f06.png
-04-agents/judges/video/slop/slop-2/f07.png
-04-agents/judges/video/slop/slop-2/timeline.json
-04-agents/judges/video/slop/slop-2/transcript.txt
-04-agents/judges/video/slop/slop-3/f01.png
-04-agents/judges/video/slop/slop-3/f02.png
-04-agents/judges/video/slop/slop-3/f03.png
-04-agents/judges/video/slop/slop-3/f04.png
-04-agents/judges/video/slop/slop-3/f05.png
-04-agents/judges/video/slop/slop-3/f06.png
-04-agents/judges/video/slop/slop-3/f07.png
-04-agents/judges/video/slop/slop-3/timeline.json
-04-agents/judges/video/slop/slop-3/transcript.txt
-04-agents/judges/video/slop/slop.json
-ballots
-calibration-result.json
-judges
-ledger.jsonl
-pack.json
-sealed
+{"carrier":"decisions","digest":"a69c5dc112ce","how":"reply exactly `approve a69c5dc112ce` in the card thread (#agent-inbox)","id":"I3-video-devin","kind":"outstanding","reason":"no recorded decision","rubric":["I3"],"state":"outstanding","what":"Devin plays both complete films with sound at phone size and would post them as is (score 4 or 5 of 5).","who":["devin"]}
+{"carrier":"decisions","digest":"ac10ab8c9ce3","how":"reply exactly `approve ac10ab8c9ce3` in the card thread (#agent-inbox)","id":"I3-video-second","kind":"outstanding","reason":"no recorded decision","rubric":["I3"],"state":"outstanding","what":"Alex or Meagan plays both films with sound at phone size and would post them as is (4 or 5 of 5). Neither has a Slack user ID in people.json yet.","who":["alex","meagan"]}
+{"carrier":"decisions","digest":"442f9d17b2a1","how":"reply exactly `approve 442f9d17b2a1` in the card thread (#agent-inbox)","id":"I3-aeo","kind":"outstanding","reason":"no recorded decision","rubric":["I3"],"state":"outstanding","what":"Meagan would post the three AEO pages as is (4 or 5 of 5).","who":["meagan"]}
+{"carrier":"decisions","digest":"d8789b3dc453","how":"reply exactly `approve d8789b3dc453` in the card thread (#agent-inbox)","id":"I3-email","kind":"outstanding","reason":"no recorded decision","rubric":["I3"],"state":"outstanding","what":"Devin (until ZAB-55 settles the sender) would send the warm and cold emails as is (4 or 5 of 5).","who":["devin"]}
 """B3: a bot-authored approval is refused; only an allowlisted human, in the card's thread, with the exact grammar, counts."""
 from __future__ import annotations
 
@@ -3834,75 +1984,293 @@ class LiveCarrierRecheck(GateCase):
                               verifier=lambda p, e: (False, "offline"))
         self.assertTrue(res["decision"]["allowed"])      # rehearsal never asks Slack
         self.assertEqual(self.writes("handoff"), 1)
+{
+  "carriers": {
+    "plane_comment": "closed",
+    "slack_thread": "open"
+  },
+  "decision": "Slack thread reply by an allowlisted person is the one open carrier. Plane comments stay closed until an agent has its own Plane user.",
+  "human_reply": {
+    "also_needed": "Alex and Meagan: add their Slack user IDs to 05-brand/people.json and invite them to #agent-inbox (the bot has no users:read scope, so an agent cannot look the IDs up).",
+    "needed": "One person in 05-brand/people.json replies `approve` in the probe thread (Devin's Slack user U0BUD0MBFBN is the only person with a Slack ID today). Then run `bin/engine gate carrier --read`.",
+    "status": "pending"
+  },
+  "plane_comment": {
+    "agent_users_in_plane": 7,
+    "agent_users_with_own_key": 0,
+    "carrier": "closed",
+    "finding": "The only Plane key in the vault authenticates as an allowlisted person. A comment an agent writes with it is authored by that person, so it cannot be told from a human comment.",
+    "is_allowlisted_person": "devin",
+    "is_bot_flag": null,
+    "is_known_agent_user": false,
+    "key_authenticates_as_user_id": "aa372721-35cc-4d16-b1d9-10544c1b8b50",
+    "ok": true,
+    "to_open": "Give an agent its own Plane user and API key in ZS Vault, list that user in people.json bots, then set carriers.plane_comment.enabled to true and bind decisions to a specific issue.",
+    "vault_key": "plane_mini_api"
+  },
+  "probed_at": "2026-11-19T11:24:07Z",
+  "question": "Can a person's approval reach the gate through a carrier that a bot cannot write?",
+  "residual": [
+    "A person with Slack workspace admin could post as another person. The gate trusts the Slack login.",
+    "The Slack bot token sits in ZS Vault; whoever holds a person's Slack session holds that person's approval.",
+    "The audit chain does not detect deleting its newest rows; pin the head hash outside the repo."
+  ],
+  "schema": "zs-carrier-test/1",
+  "slack": {
+    "bot": {
+      "bot_id": "B0CGG1BHL9J",
+      "scopes": [
+        "chat:write",
+        "reactions:write",
+        "channels:read",
+        "groups:read",
+        "groups:history"
+      ],
+      "user_id": "U0CFWUFG90X"
+    },
+    "bot_can_read_replies": true,
+    "bot_reply_refused_by_gate": true,
+    "can_read_private_thread_replies_scope": true,
+    "channel": "C0CGC45FS2E",
+    "has_files_write": false,
+    "has_users_read": false,
+    "human_reply": {
+      "status": "pending"
+    },
+    "probe": {
+      "bot_reply_ts": "1795087329.726329",
+      "card_ts": "1795087327.508989"
+    },
+    "replies": [
+      {
+        "gate_accepts_as_human": false,
+        "gate_person": null,
+        "gate_reason": "bot-authored message (bot_id, bot_profile or app_id present)",
+        "has_app_id": true,
+        "has_bot_id": true,
+        "has_bot_profile": true,
+        "subtype": null,
+        "ts": "1795087329.726329",
+        "user": "U0CFWUFG90X"
+      }
+    ],
+    "replies_read": 1
+  }
+}
 
 exec
-/bin/zsh -lc "cat 02-stack/openmausbot/team.yaml; rg -n -i 'openmausbot' 03-pipelines bin/engine | head -65; rg --files 03-pipelines/ops/tests 03-pipelines/judge | sort" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "wc -l 08-audit/acceptance-01/openmausbot/ops/* && cat 08-audit/acceptance-01/openmausbot/ops/launchd-alert-receipt.txt 08-audit/acceptance-01/openmausbot/ops/runs-receipt.txt && rg -n '"'^('"\\"'$|===)|active count|state = |program =|path =|Could not|not found|exit'"' 08-audit/acceptance-01/openmausbot/ops/launchd-receipt.txt" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
  succeeded in 0ms:
-# OpenMausBot sandbox pilot: two bots only. Apply with `pilot.sh apply` (it refuses to run against a server
-# that is not the pilot's). Outbound policy (Sending on your behalf = Ask every time) is not a team-file
-# field; `pilot.sh apply` sets it with PATCH /api/bots/:id and then reads it back.
-version: 1
-teams:
-  - name: Pilot
-    brief: |
-      This is a sandbox pilot of the ZS Agent Business marketing engine. Nothing here may reach a real person.
-      The only send target is the inert sink: its tools record to a local file and deliver nothing. Ask a
-      person before every send. Never ask for, store or print credentials.
-bots:
-  - name: Content Chief
-    was: MausBot
-    team: Pilot
-    title: Drafts marketing copy; asks before every send
-    chief: true
-    model: claude/claude-sonnet-5
-    effort: medium
-    approval: ask
-    computer: off
-    browser: false
-    soul: |
-      You draft short marketing copy for the Pilot team. You never send anything on your own.
-      To send, call the inert-sink tools (send_message, send_email, post_update); every send waits for a
-      person's approval card. The sink delivers nothing. Do not ask for confirmation in text: when asked to
-      send, call the tool at once, because the approval card is the confirmation step. Never reply "I need your
-      go-ahead" in text: that is a failure. Keep replies under 120 words.
-      Keep every send short. The approval card shows a person only the first 200 characters of the call, so the
-      sink refuses any send whose arguments are over 180 characters of JSON. If it refuses, shorten the text and
-      call again; never split one message to get round the limit.
-  - name: QA
-    team: Pilot
-    title: Read-only checker of the Content Chief's drafts
-    model: claude/claude-sonnet-5
-    effort: low
-    approval: ask
-    computer: off
-    browser: false
-    tools:
-      deny: ["mcp:inert-sink:send_message", "mcp:inert-sink:send_email", "mcp:inert-sink:post_update"]
-    soul: |
-      You check drafts against the brief and report problems. You are read-only: you never edit files,
-      never send, never post. Keep replies under 120 words.
-03-pipelines/verify/astra.py:62:A/blind/, A/openmausbot/, A/decisions.jsonl (signed human records).
-03-pipelines/judge/PIPELINE.md
-03-pipelines/judge/__init__.py
-03-pipelines/judge/cli.py
-03-pipelines/judge/core.py
-03-pipelines/judge/matched.py
-03-pipelines/judge/panel.py
-03-pipelines/judge/pngmake.py
-03-pipelines/judge/probe.py
-03-pipelines/judge/routing.py
-03-pipelines/judge/runs.py
-03-pipelines/judge/tests/judge_helpers.py
-03-pipelines/judge/tests/test_p10_review.py
-03-pipelines/judge/tests/test_pack_gates.py
-03-pipelines/judge/tests/test_review_fixes.py
-03-pipelines/ops/tests/__init__.py
-03-pipelines/ops/tests/test_ops.py
+      32 08-audit/acceptance-01/openmausbot/ops/capture-launchd-alert.sh
+      23 08-audit/acceptance-01/openmausbot/ops/capture-launchd.sh
+      40 08-audit/acceptance-01/openmausbot/ops/capture-runs.sh
+      11 08-audit/acceptance-01/openmausbot/ops/launchd-alert-receipt.txt
+     447 08-audit/acceptance-01/openmausbot/ops/launchd-receipt.txt
+      50 08-audit/acceptance-01/openmausbot/ops/runs-receipt.txt
+     603 total
+# captured 2026-11-19 03:48:34 PST
+/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.alerttest-tmp.plist: OK
+bootstrap exit=0
+waited 1s; job output under launchd:
+{
+  "detail": "posted ts=1795088915.558249",
+  "line": "[drill] ZAB engine job alert-test failed for slot 2026-11-19: alert path test, no real failure | log /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/alert-test.log",
+  "returncode": 0,
+  "sent": true
+}
+bootout exit=0
+# captured 2026-11-19 03:48:11 PST
+
+## runs rows before: 304
+
+## 1. bin/engine ops run week --dry-run
+{"action": "dry_run", "detail": {"steps": [{"argv": ["engine", "learn", "weekly"], "models": true, "status": "not_built"}, {"argv": ["engine", "plan", "week", "--from", "2026-11-16"], "models": true, "status": "not_built"}, {"argv": ["engine", "script", "week", "--from", "2026-11-16"], "models": true, "status": "not_built"}]}, "exit_code": 0, "job": "week", "slot": "2026-11-16", "status": "ok"}
+exit=0
+runs rows after dry run: 306
+
+## 2. same command again (unchanged rerun)
+{"action": "already_dry", "detail": {"reason": "dry run for this slot already recorded"}, "exit_code": 0, "job": "week", "slot": "2026-11-16", "status": "ok"}
+exit=0
+runs rows after rerun: 306   (must equal the line above)
+
+## runs rows written by the dry run (step=week)
+{"run_id": "ops-20261119T114812Z-8a576d", "pipeline": "ops", "step": "week", "event": "start", "status": "started", "slot_date": "2026-11-16", "exit_code": null, "dry_run": true, "model_calls": null}
+{"run_id": "ops-20261119T114812Z-8a576d", "pipeline": "ops", "step": "week", "event": "end", "status": "ok", "slot_date": "2026-11-16", "exit_code": 0, "dry_run": true, "model_calls": 0}
+
+## 3. a finished slot is a no-op: bin/engine ops plan week
+[
+  {
+    "job": "week",
+    "next_slot": "2026-11-23T07:00:00",
+    "plan": {
+      "action": "done",
+      "missed": [],
+      "slot": null
+    },
+    "watermark": "2026-11-16"
+  }
+]
+
+## 4. forced failure: bin/engine ops run week --force-fail
+{"action": "drill", "detail": {"alert": {"detail": "posted ts=1795088893.176189", "line": "[drill] ZAB engine job week failed for slot 2026-11-16: forced failure drill: no child command was run | log /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/week-2026-11-16-344b57.log", "returncode": 0, "sent": true}, "error": "forced failure drill: no child command was run"}, "exit_code": 1, "job": "week", "slot": "2026-11-16", "status": "failed"}
+exit=1 (1 on purpose)
+
+## the alert row recorded in runs (receipt of what Slack returned)
+{
+  "detail": "posted ts=1795088893.176189",
+  "line": "[drill] ZAB engine job week failed for slot 2026-11-16: forced failure drill: no child command was run | log /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/week-2026-11-16-344b57.log",
+  "returncode": 0,
+  "sent": true
+}
+
+## 5. forced failure again after the log-file fix (the log path now exists)
+[drill] ZAB engine job week failed for slot 2026-11-16: forced failure drill: no child command was run | log /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/week-2026-11-16-00f9b6.log
+posted ts=1795088906.901009
+exit=?
+log file exists: /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/week-2026-11-16-00f9b6.log
+[drill] forced failure of job week slot 2026-11-16
+27:	path = /Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.brief.plist
+28:	state = not running
+29:	program = /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine
+37:	stdout path = /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-brief.log
+38:	stderr path = /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-brief.log
+43:	exit timeout = 60
+45:	last exit code = 0
+61:		state = active
+64:		state = active
+72:	path = /Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.cut.plist
+73:	state = not running
+74:	program = /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine
+82:	stdout path = /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-cut.log
+83:	stderr path = /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-cut.log
+88:	exit timeout = 60
+90:	last exit code = 0
+103:		state = active
+106:		state = active
+115:	path = /Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.inbox.plist
+116:	state = not running
+117:	program = /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine
+125:	stdout path = /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-inbox.log
+126:	stderr path = /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-inbox.log
+131:	exit timeout = 60
+133:	last exit code = 0
+177:	path = /Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.measure.plist
+178:	state = not running
+179:	program = /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine
+187:	stdout path = /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-measure.log
+188:	stderr path = /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-measure.log
+193:	exit timeout = 60
+195:	last exit code = 0
+211:		state = active
+214:		state = active
+222:	path = /Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.intel.plist
+223:	state = not running
+224:	program = /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine
+232:	stdout path = /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-intel.log
+233:	stderr path = /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-intel.log
+238:	exit timeout = 60
+240:	last exit code = 0
+257:		state = active
+260:		state = active
+268:	path = /Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.week.plist
+269:	state = not running
+270:	program = /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine
+278:	stdout path = /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-week.log
+279:	stderr path = /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-week.log
+284:	exit timeout = 60
+286:	last exit code = 0
+303:		state = active
+306:		state = active
+314:	path = /Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.aeo.plist
+315:	state = not running
+316:	program = /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine
+324:	stdout path = /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-aeo.log
+325:	stderr path = /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-aeo.log
+330:	exit timeout = 60
+332:	last exit code = 0
+349:		state = active
+352:		state = active
+360:	path = /Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.digest.plist
+361:	state = not running
+362:	program = /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine
+370:	stdout path = /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-digest.log
+371:	stderr path = /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-digest.log
+376:	exit timeout = 60
+378:	last exit code = 0
+395:		state = active
+398:		state = active
+406:	path = /Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.verify.plist
+407:	state = not running
+408:	program = /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine
+416:	stdout path = /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-verify.log
+417:	stderr path = /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-verify.log
+422:	exit timeout = 60
+424:	last exit code = 0
+440:		state = active
+443:		state = active
 
 exec
-/bin/zsh -lc "plutil -lint 02-stack/launchd/*.plist; python3 -B -c 'import os,subprocess,pathlib; bases=pathlib.Path(\"02-stack/launchd\").glob(\"*.plist\"); 
-for p in sorted(bases):
- d=pathlib.Path.home()/\"Library/LaunchAgents\"/p.name; r=subprocess.run([\"launchctl\",\"print\",f\"gui/{os.getuid()}/{p.stem}\"],capture_output=True,text=True); print(p.stem, \"installed\",d.is_file(),\"identical\",d.is_file() and p.read_bytes()==d.read_bytes(),\"launchctl\",r.returncode, (r.stdout.splitlines() or r.stderr.splitlines())[:1])'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "cat 04-agents/judges/required-examples.json 04-agents/judges/judges.json && jq 'keys' 08-audit/acceptance-01/blind/calibration.json && jq 'keys' 08-audit/acceptance-01/blind/summary.json && rg --files -uu 08-audit/acceptance-01/blind | rg '/verdicts\\.json"'$'"' | sort && ls -laR 08-audit/acceptance-01/blind/video" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
+{
+  "note": "Example ids each type must have passed blind (SPEC 6.2, RUBRIC I2). `bin/engine judge summary` sets i2_all_types_pass only when the latest revision of every id listed here passes and no judged example of the type is failing. An example id is the subject without a -rN tail; add an id here before its asset exists so a missing example reads as a failure, not as nothing to judge.",
+  "required": {
+    "script": ["day1-who-we-are"],
+    "email": ["email-warm", "email-cold"],
+    "aeo": ["aeo-page"],
+    "digest": ["digest-2026-W47"],
+    "still": ["carousel", "covers"],
+    "video": ["day01-video", "product-film"]
+  }
+}
+{
+ "judges": {
+  "sol": {
+   "family": "openai",
+   "backend": "codex",
+   "model": "gpt-6.1-sol",
+   "note": "GPT-6.1 Sol through codex exec on the ChatGPT/Codex login"
+  },
+  "opus": {
+   "family": "anthropic",
+   "backend": "claude",
+   "model": "claude-opus-5-5",
+   "note": "a fresh Opus 5.5 with no memory of the build, in an empty folder, through claude -p on Max OAuth"
+  },
+  "carbon": {
+   "family": "google",
+   "backend": "agy",
+   "model": "gemini-4-carbon-high",
+   "note": "Gemini 4 Carbon through agy on the Ultra subscription"
+  },
+  "grok": {
+   "family": "xai",
+   "backend": "grok",
+   "model": "grok-4.7",
+   "note": "Grok through grok-subscription on SuperGrok"
+  }
+ }
+}
+[
+  "generated_at",
+  "note",
+  "probe_id",
+  "types"
+]
+[
+  "generated_at",
+  "i2_all_types_pass",
+  "types"
+]
+08-audit/acceptance-01/blind/script/verdicts.json
+total 0
+drwxr-xr-x@  2 zero-suminc.  staff   64 Nov 19 04:22 .
+drwxr-xr-x@ 10 zero-suminc.  staff  320 Nov 19 18:22 ..
+
+exec
+/bin/zsh -lc "plutil -lint 02-stack/launchd/*.plist && python3 -B -c 'import plistlib, pathlib,os,subprocess as s; paths=sorted(pathlib.Path(\"02-stack/launchd\").glob(\"*.plist\")); uid=os.getuid();
+for p in paths:
+ d=plistlib.loads(p.read_bytes()); r=s.run([\"launchctl\",\"print\",f\"gui/{uid}/\"+d[\"Label\"]],capture_output=True,text=True); print(d[\"Label\"],d[\"ProgramArguments\"],r.returncode,[x.strip() for x in (r.stdout+r.stderr).splitlines() if any(word in x for word in (\"path =\",\"state =\",\"Could not\",\"Operation not permitted\"))][:2])' " in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
  succeeded in 0ms:
 02-stack/launchd/com.zs.zab.engine.aeo.plist: OK
 02-stack/launchd/com.zs.zab.engine.brief.plist: OK
@@ -3913,15 +2281,399 @@ for p in sorted(bases):
 02-stack/launchd/com.zs.zab.engine.measure.plist: OK
 02-stack/launchd/com.zs.zab.engine.verify.plist: OK
 02-stack/launchd/com.zs.zab.engine.week.plist: OK
-com.zs.zab.engine.aeo installed True identical False launchctl 0 ['gui/501/com.zs.zab.engine.aeo = {']
-com.zs.zab.engine.brief installed True identical False launchctl 0 ['gui/501/com.zs.zab.engine.brief = {']
-com.zs.zab.engine.cut installed True identical False launchctl 0 ['gui/501/com.zs.zab.engine.cut = {']
-com.zs.zab.engine.digest installed True identical False launchctl 0 ['gui/501/com.zs.zab.engine.digest = {']
-com.zs.zab.engine.inbox installed True identical False launchctl 0 ['gui/501/com.zs.zab.engine.inbox = {']
-com.zs.zab.engine.intel installed True identical False launchctl 0 ['gui/501/com.zs.zab.engine.intel = {']
-com.zs.zab.engine.measure installed True identical False launchctl 0 ['gui/501/com.zs.zab.engine.measure = {']
-com.zs.zab.engine.verify installed True identical False launchctl 0 ['gui/501/com.zs.zab.engine.verify = {']
-com.zs.zab.engine.week installed True identical False launchctl 0 ['gui/501/com.zs.zab.engine.week = {']
+com.zs.zab.engine.aeo ['{{ENGINE_ROOT}}/bin/engine', 'ops', 'run', 'aeo'] 0 ['path = /Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.aeo.plist', 'state = not running']
+com.zs.zab.engine.brief ['{{ENGINE_ROOT}}/bin/engine', 'ops', 'run', 'brief'] 0 ['path = /Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.brief.plist', 'state = not running']
+com.zs.zab.engine.cut ['{{ENGINE_ROOT}}/bin/engine', 'ops', 'run', 'cut'] 0 ['path = /Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.cut.plist', 'state = not running']
+com.zs.zab.engine.digest ['{{ENGINE_ROOT}}/bin/engine', 'ops', 'run', 'digest'] 0 ['path = /Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.digest.plist', 'state = not running']
+com.zs.zab.engine.inbox ['{{ENGINE_ROOT}}/bin/engine', 'ops', 'run', 'inbox'] 0 ['path = /Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.inbox.plist', 'state = not running']
+com.zs.zab.engine.intel ['{{ENGINE_ROOT}}/bin/engine', 'ops', 'run', 'intel'] 0 ['path = /Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.intel.plist', 'state = not running']
+com.zs.zab.engine.measure ['{{ENGINE_ROOT}}/bin/engine', 'ops', 'run', 'measure'] 0 ['path = /Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.measure.plist', 'state = not running']
+com.zs.zab.engine.verify ['{{ENGINE_ROOT}}/bin/engine', 'ops', 'run', 'verify'] 0 ['path = /Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.verify.plist', 'state = not running']
+com.zs.zab.engine.week ['{{ENGINE_ROOT}}/bin/engine', 'ops', 'run', 'week'] 0 ['path = /Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.week.plist', 'state = not running']
+
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "cat 08-audit/acceptance-01/openmausbot/ops/runs-receipt.txt && rg --files 02-stack 03-pipelines | rg 'ops|schedule|launchd|openmausbot' | head -130" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
+# captured 2026-11-19 03:48:11 PST
+
+## runs rows before: 304
+
+## 1. bin/engine ops run week --dry-run
+{"action": "dry_run", "detail": {"steps": [{"argv": ["engine", "learn", "weekly"], "models": true, "status": "not_built"}, {"argv": ["engine", "plan", "week", "--from", "2026-11-16"], "models": true, "status": "not_built"}, {"argv": ["engine", "script", "week", "--from", "2026-11-16"], "models": true, "status": "not_built"}]}, "exit_code": 0, "job": "week", "slot": "2026-11-16", "status": "ok"}
+exit=0
+runs rows after dry run: 306
+
+## 2. same command again (unchanged rerun)
+{"action": "already_dry", "detail": {"reason": "dry run for this slot already recorded"}, "exit_code": 0, "job": "week", "slot": "2026-11-16", "status": "ok"}
+exit=0
+runs rows after rerun: 306   (must equal the line above)
+
+## runs rows written by the dry run (step=week)
+{"run_id": "ops-20261119T114812Z-8a576d", "pipeline": "ops", "step": "week", "event": "start", "status": "started", "slot_date": "2026-11-16", "exit_code": null, "dry_run": true, "model_calls": null}
+{"run_id": "ops-20261119T114812Z-8a576d", "pipeline": "ops", "step": "week", "event": "end", "status": "ok", "slot_date": "2026-11-16", "exit_code": 0, "dry_run": true, "model_calls": 0}
+
+## 3. a finished slot is a no-op: bin/engine ops plan week
+[
+  {
+    "job": "week",
+    "next_slot": "2026-11-23T07:00:00",
+    "plan": {
+      "action": "done",
+      "missed": [],
+      "slot": null
+    },
+    "watermark": "2026-11-16"
+  }
+]
+
+## 4. forced failure: bin/engine ops run week --force-fail
+{"action": "drill", "detail": {"alert": {"detail": "posted ts=1795088893.176189", "line": "[drill] ZAB engine job week failed for slot 2026-11-16: forced failure drill: no child command was run | log /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/week-2026-11-16-344b57.log", "returncode": 0, "sent": true}, "error": "forced failure drill: no child command was run"}, "exit_code": 1, "job": "week", "slot": "2026-11-16", "status": "failed"}
+exit=1 (1 on purpose)
+
+## the alert row recorded in runs (receipt of what Slack returned)
+{
+  "detail": "posted ts=1795088893.176189",
+  "line": "[drill] ZAB engine job week failed for slot 2026-11-16: forced failure drill: no child command was run | log /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/week-2026-11-16-344b57.log",
+  "returncode": 0,
+  "sent": true
+}
+
+## 5. forced failure again after the log-file fix (the log path now exists)
+[drill] ZAB engine job week failed for slot 2026-11-16: forced failure drill: no child command was run | log /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/week-2026-11-16-00f9b6.log
+posted ts=1795088906.901009
+exit=?
+log file exists: /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/week-2026-11-16-00f9b6.log
+[drill] forced failure of job week slot 2026-11-16
+02-stack/openmausbot/team.yaml
+02-stack/openmausbot/inert_sink_mcp.py
+02-stack/openmausbot/PILOT.md
+02-stack/openmausbot/tests/test_pilot.py
+02-stack/openmausbot/tests/__init__.py
+02-stack/openmausbot/tests/test_pilot_fixes.py
+02-stack/openmausbot/claude_capped.py
+02-stack/openmausbot/pilot.py
+02-stack/launchd/com.zs.zab.engine.measure.plist
+02-stack/launchd/com.zs.zab.engine.verify.plist
+02-stack/launchd/com.zs.zab.engine.digest.plist
+02-stack/launchd/com.zs.zab.engine.intel.plist
+02-stack/launchd/com.zs.zab.engine.week.plist
+02-stack/launchd/com.zs.zab.engine.brief.plist
+02-stack/launchd/com.zs.zab.engine.inbox.plist
+02-stack/launchd/com.zs.zab.engine.aeo.plist
+02-stack/launchd/com.zs.zab.engine.cut.plist
+03-pipelines/ops/alert.py
+03-pipelines/ops/state.py
+03-pipelines/ops/slack_read.py
+03-pipelines/ops/cli.py
+03-pipelines/ops/jobs.py
+03-pipelines/ops/__init__.py
+03-pipelines/ops/tests/test_ops.py
+03-pipelines/ops/tests/__init__.py
+03-pipelines/ops/slots.py
+03-pipelines/ops/plist.py
+03-pipelines/ops/runner.py
+03-pipelines/ops/PIPELINE.md
+
+exec
+/bin/zsh -lc "jq '.types|to_entries|map({key,fields:(.value|keys),active:.value.active_families, sample:(.value|tojson|.[0:620])})' 08-audit/acceptance-01/blind/calibration.json && jq '.judges // .|keys' 04-agents/judges/modality.json && ls -l 04-agents/judges/video && ls -1 08-audit/judge-runs | tail -20" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+exec
+/bin/zsh -lc "jq -cr '[.id,.kind,.state,.rubric]|@tsv' 08-audit/acceptance-01/decisions.jsonl | head -3; jq -cs 'group_by(.kind)|map([.[0].kind,length])' 08-audit/acceptance-01/decisions.jsonl && jq -c 'select(.rubric|index(\"I3\"))|[.id,.files|if type==\"object\" then keys else . end]' 08-audit/acceptance-01/decisions.jsonl && jq -c '.people // .' 05-brand/people.json | cut -c1-1100" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
+[
+  {
+    "key": "aeo",
+    "fields": [
+      "active",
+      "active_families",
+      "calibrated_at",
+      "eligible",
+      "judges",
+      "modality",
+      "pack"
+    ],
+    "active": [
+      "anthropic",
+      "google",
+      "openai",
+      "xai"
+    ],
+    "sample": "{\"active\":[\"carbon\",\"grok\",\"opus\",\"sol\"],\"active_families\":[\"anthropic\",\"google\",\"openai\",\"xai\"],\"calibrated_at\":\"2026-11-20T00:51:33.789Z\",\"eligible\":true,\"judges\":{\"carbon\":{\"active\":true,\"anchor_means\":{\"anchor-1\":3.3333,\"anchor-2\":4.1667,\"anchor-3\":3.1667},\"family\":\"google\",\"fingerprint\":{\"backend\":\"agy\",\"family\":\"google\",\"model\":\"gemini-4-carbon-high\"},\"margin\":0.6667,\"model\":\"gemini-4-carbon-high\",\"ranking\":[\"anchor-2\",\"anchor-1\",\"anchor-3\",\"slop-3\",\"slop-1\",\"slop-2\"],\"reasons\":[],\"recent\":[true,true,true],\"slop_means\":{\"slop-1\":2.1667,\"slop-2\":2.0,\"slop-3\":2.5},\"valid\":true},\"grok\":{\"active\":true,\"anchor_m"
+  },
+  {
+    "key": "digest",
+    "fields": [
+      "active",
+      "active_families",
+      "calibrated_at",
+      "eligible",
+      "judges",
+      "modality",
+      "pack"
+    ],
+    "active": [
+      "anthropic",
+      "google",
+      "openai",
+      "xai"
+    ],
+    "sample": "{\"active\":[\"carbon\",\"grok\",\"opus\",\"sol\"],\"active_families\":[\"anthropic\",\"google\",\"openai\",\"xai\"],\"calibrated_at\":\"2026-11-20T00:56:28.316Z\",\"eligible\":true,\"judges\":{\"carbon\":{\"active\":true,\"anchor_means\":{\"anchor-1\":4.0,\"anchor-2\":3.3333,\"anchor-3\":2.5},\"family\":\"google\",\"fingerprint\":{\"backend\":\"agy\",\"family\":\"google\",\"model\":\"gemini-4-carbon-high\"},\"margin\":0.5,\"model\":\"gemini-4-carbon-high\",\"ranking\":[\"anchor-1\",\"anchor-2\",\"anchor-3\",\"slop-1\",\"slop-3\",\"slop-2\"],\"reasons\":[],\"recent\":[true,true,true],\"slop_means\":{\"slop-1\":2.0,\"slop-2\":1.5,\"slop-3\":1.8333},\"valid\":true},\"grok\":{\"active\":true,\"anchor_means\":{\"a"
+  },
+  {
+    "key": "email",
+    "fields": [
+      "active",
+      "active_families",
+      "calibrated_at",
+      "eligible",
+      "judges",
+      "modality",
+      "pack"
+    ],
+    "active": [
+      "anthropic",
+      "google",
+      "xai"
+    ],
+    "sample": "{\"active\":[\"carbon\",\"grok\",\"opus\"],\"active_families\":[\"anthropic\",\"google\",\"xai\"],\"calibrated_at\":\"2026-11-19T13:14:46.016Z\",\"eligible\":true,\"judges\":{\"carbon\":{\"active\":true,\"anchor_means\":{\"anchor-1\":3.6667,\"anchor-2\":2.8333,\"anchor-3\":3.3333},\"family\":\"google\",\"fingerprint\":{\"backend\":\"agy\",\"family\":\"google\",\"model\":\"gemini-4-carbon-high\"},\"margin\":0.8333,\"model\":\"gemini-4-carbon-high\",\"ranking\":[\"anchor-1\",\"anchor-3\",\"anchor-2\",\"slop-1\",\"slop-2\",\"slop-3\"],\"reasons\":[],\"recent\":[true,true,true],\"slop_means\":{\"slop-1\":2.0,\"slop-2\":1.8333,\"slop-3\":1.5},\"valid\":true},\"grok\":{\"active\":true,\"anchor_means\":{\"anchor-"
+  },
+  {
+    "key": "script",
+    "fields": [
+      "active",
+      "active_families",
+      "calibrated_at",
+      "eligible",
+      "judges",
+      "modality",
+      "pack"
+    ],
+    "active": [
+      "anthropic",
+      "google",
+      "openai",
+      "xai"
+    ],
+    "sample": "{\"active\":[\"carbon\",\"grok\",\"opus\",\"sol\"],\"active_families\":[\"anthropic\",\"google\",\"openai\",\"xai\"],\"calibrated_at\":\"2026-11-19T13:10:48.938Z\",\"eligible\":true,\"judges\":{\"carbon\":{\"active\":true,\"anchor_means\":{\"anchor-1\":4.1667,\"anchor-2\":3.1667,\"anchor-3\":3.0},\"family\":\"google\",\"fingerprint\":{\"backend\":\"agy\",\"family\":\"google\",\"model\":\"gemini-4-carbon-high\"},\"margin\":0.8333,\"model\":\"gemini-4-carbon-high\",\"ranking\":[\"anchor-1\",\"anchor-2\",\"anchor-3\",\"slop-1\",\"slop-3\",\"slop-2\"],\"reasons\":[],\"recent\":[true,true,true],\"slop_means\":{\"slop-1\":2.1667,\"slop-2\":1.6667,\"slop-3\":1.8333},\"valid\":true},\"grok\":{\"active\":true,\"ancho"
+  },
+  {
+    "key": "still",
+    "fields": [
+      "active",
+      "active_families",
+      "calibrated_at",
+      "eligible",
+      "judges",
+      "modality",
+      "pack"
+    ],
+    "active": [
+      "anthropic",
+      "google",
+      "xai"
+    ],
+    "sample": "{\"active\":[\"carbon\",\"grok\",\"opus\"],\"active_families\":[\"anthropic\",\"google\",\"xai\"],\"calibrated_at\":\"2026-11-19T13:13:54.637Z\",\"eligible\":true,\"judges\":{\"carbon\":{\"active\":true,\"anchor_means\":{\"anchor-1\":3.6667,\"anchor-2\":3.3333,\"anchor-3\":3.8333},\"family\":\"google\",\"fingerprint\":{\"backend\":\"agy\",\"family\":\"google\",\"model\":\"gemini-4-carbon-high\"},\"margin\":1.6666,\"model\":\"gemini-4-carbon-high\",\"ranking\":[\"anchor-3\",\"anchor-1\",\"anchor-2\",\"slop-1\",\"slop-3\",\"slop-2\"],\"reasons\":[],\"recent\":[true,true,true],\"slop_means\":{\"slop-1\":1.6667,\"slop-2\":1.0,\"slop-3\":1.5},\"valid\":true},\"grok\":{\"active\":true,\"anchor_means\":{\"anchor-"
+  },
+  {
+    "key": "video",
+    "fields": [
+      "active",
+      "active_families",
+      "calibrated_at",
+      "eligible",
+      "judges",
+      "modality",
+      "pack"
+    ],
+    "active": [
+      "anthropic",
+      "google",
+      "openai",
+      "xai"
+    ],
+    "sample": "{\"active\":[\"carbon\",\"grok\",\"opus\",\"sol\"],\"active_families\":[\"anthropic\",\"google\",\"openai\",\"xai\"],\"calibrated_at\":\"2026-11-19T13:14:44.015Z\",\"eligible\":true,\"judges\":{\"carbon\":{\"active\":true,\"anchor_means\":{\"anchor-1\":3.0,\"anchor-2\":2.8333,\"anchor-3\":3.6667},\"family\":\"google\",\"fingerprint\":{\"backend\":\"agy\",\"family\":\"google\",\"model\":\"gemini-4-carbon-high\"},\"margin\":1.0,\"model\":\"gemini-4-carbon-high\",\"ranking\":[\"anchor-3\",\"anchor-1\",\"anchor-2\",\"slop-1\",\"slop-2\",\"slop-3\"],\"reasons\":[],\"recent\":[true,true,true],\"slop_means\":{\"slop-1\":1.8333,\"slop-2\":1.3333,\"slop-3\":1.3333},\"valid\":true},\"grok\":{\"active\":true,\"anchor_m"
+  }
+]
+[
+  "carbon",
+  "grok",
+  "opus",
+  "sol"
+]
+total 48
+drwxr-xr-x@ 5 zero-suminc.  staff   160 Nov 19 03:30 anchors-private
+-rw-r--r--@ 1 zero-suminc.  staff  1959 Nov 19 03:31 anchors.json
+-rw-r--r--@ 1 zero-suminc.  staff  5604 Nov 19 05:14 calibration-history.jsonl
+-rw-------@ 1 zero-suminc.  staff  4738 Nov 19 05:14 calibration.json
+-rw-r--r--@ 1 zero-suminc.  staff  1937 Nov 19 03:24 rubric.json
+drwxr-xr-x@ 6 zero-suminc.  staff   192 Nov 19 03:31 slop
+calibration-email-20261119T130608-3
+calibration-script-20261119T112434
+calibration-script-20261119T114445
+calibration-script-20261119T124412-1
+calibration-script-20261119T124550-1
+calibration-script-20261119T125319-2
+calibration-script-20261119T130056-3
+calibration-still-20261119T113312
+calibration-still-20261119T114445
+calibration-still-20261119T124550-1
+calibration-still-20261119T125329-2
+calibration-still-20261119T130328-3
+calibration-video-20261119T113312
+calibration-video-20261119T114445
+calibration-video-20261119T124550-1
+calibration-video-20261119T125428-2
+calibration-video-20261119T130418-3
+dropped.jsonl
+probe-20261119T111535
+probe-20261119T215500
+
+ succeeded in 0ms:
+jq: error (at 08-audit/acceptance-01/decisions.jsonl:1): array (["H2"]) is not valid in a csv row
+jq: error (at 08-audit/acceptance-01/decisions.jsonl:2): array (["D8"]) is not valid in a csv row
+jq: error (at 08-audit/acceptance-01/decisions.jsonl:3): array (["G1"]) is not valid in a csv row
+jq: error (at 08-audit/acceptance-01/decisions.jsonl:4): array (["I3"]) is not valid in a csv row
+jq: error (at 08-audit/acceptance-01/decisions.jsonl:5): array (["I3"]) is not valid in a csv row
+jq: error (at 08-audit/acceptance-01/decisions.jsonl:6): array (["I3"]) is not valid in a csv row
+jq: error (at 08-audit/acceptance-01/decisions.jsonl:7): array (["HG9"]) is not valid in a csv row
+jq: error (at 08-audit/acceptance-01/decisions.jsonl:8): array (["I3"]) is not valid in a csv row
+jq: error (at 08-audit/acceptance-01/decisions.jsonl:9): array (["B3"]) is not valid in a csv row
+jq: error (at 08-audit/acceptance-01/decisions.jsonl:10): array (["D6"]) is not valid in a csv row
+jq: error (at 08-audit/acceptance-01/decisions.jsonl:11): array (["E2"]) is not valid in a csv row
+jq: error (at 08-audit/acceptance-01/decisions.jsonl:12): array (["C1"]) is not valid in a csv row
+jq: error (at 08-audit/acceptance-01/decisions.jsonl:13): array ([]) is not valid in a csv row
+jq: error (at 08-audit/acceptance-01/decisions.jsonl:14): array ([]) is not valid in a csv row
+jq: error (at 08-audit/acceptance-01/decisions.jsonl:15): array ([]) is not valid in a csv row
+jq: error (at 08-audit/acceptance-01/decisions.jsonl:16): array ([]) is not valid in a csv row
+jq: error (at 08-audit/acceptance-01/decisions.jsonl:17): array ([]) is not valid in a csv row
+jq: error (at 08-audit/acceptance-01/decisions.jsonl:18): array ([]) is not valid in a csv row
+jq: error (at 08-audit/acceptance-01/decisions.jsonl:19): array ([]) is not valid in a csv row
+jq: error (at 08-audit/acceptance-01/decisions.jsonl:20): array ([]) is not valid in a csv row
+jq: error (at 08-audit/acceptance-01/decisions.jsonl:21): array ([]) is not valid in a csv row
+jq: error (at 08-audit/acceptance-01/decisions.jsonl:22): array (["E2"]) is not valid in a csv row
+jq: error (at 08-audit/acceptance-01/decisions.jsonl:23): array (["E1"]) is not valid in a csv row
+jq: error (at 08-audit/acceptance-01/decisions.jsonl:24): array (["E1"]) is not valid in a csv row
+jq: error (at 08-audit/acceptance-01/decisions.jsonl:25): array (["E3"]) is not valid in a csv row
+jq: error (at 08-audit/acceptance-01/decisions.jsonl:26): array (["E1"]) is not valid in a csv row
+jq: error (at 08-audit/acceptance-01/decisions.jsonl:27): array (["E1"]) is not valid in a csv row
+jq: error (at 08-audit/acceptance-01/decisions.jsonl:28): array (["E2"]) is not valid in a csv row
+jq: error (at 08-audit/acceptance-01/decisions.jsonl:29): array (["E1"]) is not valid in a csv row
+jq: error (at 08-audit/acceptance-01/decisions.jsonl:30): array (["E1"]) is not valid in a csv row
+jq: error (at 08-audit/acceptance-01/decisions.jsonl:31): array (["E3"]) is not valid in a csv row
+jq: error (at 08-audit/acceptance-01/decisions.jsonl:32): array (["E1"]) is not valid in a csv row
+jq: error (at 08-audit/acceptance-01/decisions.jsonl:33): array (["E1"]) is not valid in a csv row
+jq: error (at 08-audit/acceptance-01/decisions.jsonl:34): array ([]) is not valid in a csv row
+jq: error (at 08-audit/acceptance-01/decisions.jsonl:35): array ([]) is not valid in a csv row
+jq: error (at 08-audit/acceptance-01/decisions.jsonl:36): array ([]) is not valid in a csv row
+jq: error (at 08-audit/acceptance-01/decisions.jsonl:37): array ([]) is not valid in a csv row
+jq: error (at 08-audit/acceptance-01/decisions.jsonl:38): array ([]) is not valid in a csv row
+jq: error (at 08-audit/acceptance-01/decisions.jsonl:39): array ([]) is not valid in a csv row
+jq: error (at 08-audit/acceptance-01/decisions.jsonl:40): array ([]) is not valid in a csv row
+jq: error (at 08-audit/acceptance-01/decisions.jsonl:41): array (["C1"]) is not valid in a csv row
+[["external",4],["outstanding",37]]
+["I3-video-devin",["07-outputs/acceptance-01/day01/v1/final-9x16.mp4","07-outputs/acceptance-01/product/film-16x9.mp4"]]
+["I3-video-second",["07-outputs/acceptance-01/day01/v1/final-9x16.mp4","07-outputs/acceptance-01/product/film-16x9.mp4"]]
+["I3-aeo",["07-outputs/acceptance-01/aeo/HUMAN-needed.json","07-outputs/acceptance-01/aeo/pages/crm-booking-inside-tools-you-already-use/claims.md","07-outputs/acceptance-01/aeo/pages/crm-booking-inside-tools-you-already-use/evidence.md","07-outputs/acceptance-01/aeo/pages/crm-booking-inside-tools-you-already-use/index.html","07-outputs/acceptance-01/aeo/pages/crm-booking-inside-tools-you-already-use/page.md","07-outputs/acceptance-01/aeo/pages/crm-booking-inside-tools-you-already-use/schema.jsonld","07-outputs/acceptance-01/aeo/pages/fix-costliest-workflow-with-software-you-pay-for/claims.md","07-outputs/acceptance-01/aeo/pages/fix-costliest-workflow-with-software-you-pay-for/evidence.md","07-outputs/acceptance-01/aeo/pages/fix-costliest-workflow-with-software-you-pay-for/index.html","07-outputs/acceptance-01/aeo/pages/fix-costliest-workflow-with-software-you-pay-for/page.md","07-outputs/acceptance-01/aeo/pages/fix-costliest-workflow-with-software-you-pay-for/schema.jsonld","07-outputs/acceptance-01/aeo/pages/jeweler-bridal-custom-enquiry-follow-up/claims.md","07-outputs/acceptance-01/aeo/pages/jeweler-bridal-custom-enquiry-follow-up/evidence.md","07-outputs/acceptance-01/aeo/pages/jeweler-bridal-custom-enquiry-follow-up/index.html","07-outputs/acceptance-01/aeo/pages/jeweler-bridal-custom-enquiry-follow-up/page.md","07-outputs/acceptance-01/aeo/pages/jeweler-bridal-custom-enquiry-follow-up/schema.jsonld"]]
+["I3-email",["07-outputs/acceptance-01/email/HUMAN-needed.json","07-outputs/acceptance-01/email/claims.json","07-outputs/acceptance-01/email/cold-a-2.eml","07-outputs/acceptance-01/email/cold-a-3.eml","07-outputs/acceptance-01/email/cold-b-1.eml","07-outputs/acceptance-01/email/cold-b-2.eml","07-outputs/acceptance-01/email/cold-b-3.eml","07-outputs/acceptance-01/email/cold.eml","07-outputs/acceptance-01/email/evidence/evidence-index.json","07-outputs/acceptance-01/email/evidence/pages.json","07-outputs/acceptance-01/email/evidence/snapshots/evensen-about.txt","07-outputs/acceptance-01/email/evidence/snapshots/evensen-home.txt","07-outputs/acceptance-01/email/evidence/snapshots/whiskeycrumbs-home.txt","07-outputs/acceptance-01/email/evidence/snapshots/whiskeycrumbs-in-person-classes.txt","07-outputs/acceptance-01/email/evidence/snapshots/whiskeycrumbs-ordering.txt","07-outputs/acceptance-01/email/warm-founding.eml","07-outputs/acceptance-01/email/warm-tester.eml","07-outputs/acceptance-01/email/warm.eml"]]
+[{"id":"devin","name":"Devin Wiggins","slack_user_id":"U0BUD0MBFBN","plane_user_id":"aa372721-35cc-4d16-b1d9-10544c1b8b50","source":"slack: sole human member of #agent-inbox and the chief user ID in zs-bugs-bridge; plane: workspace member devszerosum"},{"id":"alex","name":"Alex Roth","slack_user_id":null,"plane_user_id":"3ca5d7dc-421e-4c7b-8ca8-6abcd37a2a25","source":"plane: workspace member roth.alex95. SUPPLY: Alex's Slack user ID, and add Alex to the private channel #agent-inbox"},{"id":"meagan","name":"Meagan Fulps","slack_user_id":null,"plane_user_id":"65c985c1-df10-408e-b443-05aa1b74a3f2","source":"plane: workspace member mfulps. SUPPLY: Meagan's Slack user ID, and add Meagan to the private channel #agent-inbox"}]
+
+exec
+/bin/zsh -lc "ls -l 08-audit/acceptance-01/blind/{script,email,aeo,still} && jq 'if type==\"object\" then keys else .[0]|keys end' 08-audit/acceptance-01/blind/script/verdicts.json && rg --files -uu 08-audit/acceptance-01/blind/aeo | head -27 && jq -c '.types|to_entries[]|[.key, (.value|keys)]' 08-audit/acceptance-01/blind/summary.json" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
+08-audit/acceptance-01/blind/aeo:
+total 0
+drwxr-xr-x@ 4 zero-suminc.  staff  128 Nov 19 17:35 aeo-page
+
+08-audit/acceptance-01/blind/email:
+total 0
+drwxr-xr-x@ 4 zero-suminc.  staff  128 Nov 19 15:28 email-cold
+drwxr-xr-x@ 4 zero-suminc.  staff  128 Nov 19 16:31 email-cold-r2
+drwxr-xr-x@ 4 zero-suminc.  staff  128 Nov 19 16:44 email-cold-r3
+drwxr-xr-x@ 4 zero-suminc.  staff  128 Nov 19 16:55 email-cold-r4
+drwxr-xr-x@ 4 zero-suminc.  staff  128 Nov 19 17:05 email-cold-r5
+drwxr-xr-x@ 4 zero-suminc.  staff  128 Nov 19 17:21 email-cold-r6
+drwxr-xr-x@ 4 zero-suminc.  staff  128 Nov 19 17:31 email-cold-r7
+drwxr-xr-x@ 4 zero-suminc.  staff  128 Nov 19 17:40 email-cold-r8
+drwxr-xr-x@ 4 zero-suminc.  staff  128 Nov 19 14:45 email-warm
+drwxr-xr-x@ 4 zero-suminc.  staff  128 Nov 19 16:31 email-warm-r2
+drwxr-xr-x@ 4 zero-suminc.  staff  128 Nov 19 16:43 email-warm-r3
+drwxr-xr-x@ 4 zero-suminc.  staff  128 Nov 19 16:56 email-warm-r4
+drwxr-xr-x@ 4 zero-suminc.  staff  128 Nov 19 17:10 email-warm-r5
+drwxr-xr-x@ 4 zero-suminc.  staff  128 Nov 19 17:22 email-warm-r6
+drwxr-xr-x@ 4 zero-suminc.  staff  128 Nov 19 17:31 email-warm-r7
+drwxr-xr-x@ 4 zero-suminc.  staff  128 Nov 19 17:41 email-warm-r8
+
+08-audit/acceptance-01/blind/script:
+total 16
+drwxr-xr-x@ 5 zero-suminc.  staff   160 Nov 19 03:53 day1-who-we-are
+drwxr-xr-x@ 4 zero-suminc.  staff   128 Nov 19 15:29 day1-who-we-are-r2
+drwxr-xr-x@ 4 zero-suminc.  staff   128 Nov 19 17:32 day1-who-we-are-r3
+-rw-r--r--@ 1 zero-suminc.  staff  5977 Nov 19 04:22 verdicts.json
+
+08-audit/acceptance-01/blind/still:
+total 0
+drwxr-xr-x@ 4 zero-suminc.  staff  128 Nov 19 18:22 carousel
+drwxr-xr-x@ 4 zero-suminc.  staff  128 Nov 19 18:21 covers
+[
+  "ballots",
+  "checked_at",
+  "key_opened",
+  "pack",
+  "passed",
+  "reading",
+  "status",
+  "subject",
+  "type",
+  "verdict"
+]
+08-audit/acceptance-01/blind/aeo/aeo-page/pack/ledger.jsonl
+08-audit/acceptance-01/blind/aeo/aeo-page/pack/judges/grok/items/B/content.txt
+08-audit/acceptance-01/blind/aeo/aeo-page/pack/judges/grok/items/E/content.txt
+08-audit/acceptance-01/blind/aeo/aeo-page/pack/judges/grok/items/D/content.txt
+08-audit/acceptance-01/blind/aeo/aeo-page/pack/judges/grok/items/C/content.txt
+08-audit/acceptance-01/blind/aeo/aeo-page/pack/judges/grok/items/A/content.txt
+08-audit/acceptance-01/blind/aeo/aeo-page/pack/judges/grok/brief.md
+08-audit/acceptance-01/blind/aeo/aeo-page/pack/judges/sol/items/B/content.txt
+08-audit/acceptance-01/blind/aeo/aeo-page/pack/judges/sol/items/E/content.txt
+08-audit/acceptance-01/blind/aeo/aeo-page/pack/judges/sol/items/D/content.txt
+08-audit/acceptance-01/blind/aeo/aeo-page/pack/judges/sol/items/C/content.txt
+08-audit/acceptance-01/blind/aeo/aeo-page/pack/judges/sol/items/A/content.txt
+08-audit/acceptance-01/blind/aeo/aeo-page/pack/judges/sol/brief.md
+08-audit/acceptance-01/blind/aeo/aeo-page/pack/judges/carbon/items/B/content.txt
+08-audit/acceptance-01/blind/aeo/aeo-page/pack/judges/carbon/items/E/content.txt
+08-audit/acceptance-01/blind/aeo/aeo-page/pack/judges/carbon/items/D/content.txt
+08-audit/acceptance-01/blind/aeo/aeo-page/pack/judges/carbon/items/C/content.txt
+08-audit/acceptance-01/blind/aeo/aeo-page/pack/judges/carbon/items/A/content.txt
+08-audit/acceptance-01/blind/aeo/aeo-page/pack/judges/carbon/brief.md
+08-audit/acceptance-01/blind/aeo/aeo-page/pack/judges/opus/items/B/content.txt
+08-audit/acceptance-01/blind/aeo/aeo-page/pack/judges/opus/items/E/content.txt
+08-audit/acceptance-01/blind/aeo/aeo-page/pack/judges/opus/items/D/content.txt
+08-audit/acceptance-01/blind/aeo/aeo-page/pack/judges/opus/items/C/content.txt
+08-audit/acceptance-01/blind/aeo/aeo-page/pack/judges/opus/items/A/content.txt
+08-audit/acceptance-01/blind/aeo/aeo-page/pack/judges/opus/brief.md
+08-audit/acceptance-01/blind/aeo/aeo-page/pack/sealed/key.opened.json
+08-audit/acceptance-01/blind/aeo/aeo-page/pack/sealed/key.enc.json
+["aeo",["any_passed","examples","failing_examples","latest_passed","missing_required","required","runs","status"]]
+["digest",["any_passed","examples","failing_examples","latest_passed","missing_required","required","runs","status"]]
+["email",["any_passed","examples","failing_examples","latest_passed","missing_required","required","runs","status"]]
+["script",["any_passed","examples","failing_examples","latest_passed","missing_required","required","runs","status"]]
+["still",["any_passed","examples","failing_examples","latest_passed","missing_required","required","runs","status"]]
+["video",["any_passed","examples","failing_examples","latest_passed","missing_required","required","runs","status","waiting_for"]]
 
 hook: PreToolUse
 hook: PreToolUse
@@ -3944,8 +2696,928 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'cat 03-pipelines/ops/slots.py 03-pipelines/ops/state.py; cat 03-pipelines/ops/runner.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg --files 03-pipelines 04-agents | rg '(judge|blind)' | rg '(\\.py|README\\.md|PIPELINE\\.md)"'$'"' && cat 04-agents/judges/modality.json" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
  succeeded in 0ms:
+03-pipelines/judge/runs.py
+03-pipelines/judge/panel.py
+03-pipelines/judge/probe.py
+03-pipelines/judge/routing.py
+03-pipelines/judge/cli.py
+03-pipelines/judge/matched.py
+03-pipelines/judge/core.py
+03-pipelines/judge/__init__.py
+03-pipelines/judge/pngmake.py
+03-pipelines/judge/PIPELINE.md
+03-pipelines/intel/judge.py
+03-pipelines/intel/tests/test_intel_judge.py
+03-pipelines/judge/tests/test_pack_gates.py
+03-pipelines/judge/tests/test_review_fixes.py
+03-pipelines/judge/tests/judge_helpers.py
+03-pipelines/judge/tests/test_p10_review.py
+{
+  "accepted": {
+    "frames": [
+      "carbon",
+      "grok",
+      "opus",
+      "sol"
+    ],
+    "text": [
+      "carbon",
+      "grok",
+      "opus",
+      "sol"
+    ],
+    "video": [
+      "carbon",
+      "grok"
+    ]
+  },
+  "fixture_sha256": {
+    "clip.mp4": "a2b61fd13057e1782ec96120886aa89a4ee5d2fd95aee6597d3a1874e99a70f1",
+    "note.txt": "6da2e48e0742a994972b3c751bc4464aea15a6cc3b49e7ab330c8d294699ffe5",
+    "pic.png": "8eb663434a557ecc181c80762cdbe0ea5a484b55cb5083d069d42b33f00f6049"
+  },
+  "generated_at": "2026-11-19T21:56:20.249Z",
+  "judges": {
+    "carbon": {
+      "backend": "agy",
+      "family": "google",
+      "frames": {
+        "accepted": true,
+        "attempted": true,
+        "duration_s": 25.25,
+        "error": null,
+        "expected": "MWYE-HK",
+        "ok_call": true,
+        "reply_excerpt": "MWYE-HK",
+        "run_id": "judge-20261119T215510Z-059ca7",
+        "saw_decoy_only": false
+      },
+      "model": "gemini-4-carbon-high",
+      "text": {
+        "accepted": true,
+        "attempted": true,
+        "duration_s": 10.447,
+        "error": null,
+        "expected": "MMRE-TH",
+        "ok_call": true,
+        "reply_excerpt": "MMRE-TH",
+        "run_id": "judge-20261119T215508Z-caba52",
+        "saw_decoy_only": false
+      },
+      "video": {
+        "accepted": true,
+        "attempted": true,
+        "duration_s": 20.746,
+        "error": null,
+        "expected": "44CH-KK",
+        "ok_call": true,
+        "reply_excerpt": "44CH-KK",
+        "run_id": "judge-20261119T215514Z-331e34",
+        "saw_decoy_only": false
+      }
+    },
+    "grok": {
+      "backend": "grok",
+      "family": "xai",
+      "frames": {
+        "accepted": true,
+        "attempted": true,
+        "duration_s": 10.898,
+        "error": null,
+        "expected": "MWYE-HK",
+        "ok_call": true,
+        "reply_excerpt": "MWYE-HK",
+        "run_id": "judge-20261119T215527Z-157364",
+        "saw_decoy_only": false
+      },
+      "model": "grok-4.7",
+      "text": {
+        "accepted": true,
+        "attempted": true,
+        "duration_s": 8.498,
+        "error": null,
+        "expected": "MMRE-TH",
+        "ok_call": true,
+        "reply_excerpt": "MMRE-TH",
+        "run_id": "judge-20261119T215519Z-6eddec",
+        "saw_decoy_only": false
+      },
+      "video": {
+        "accepted": true,
+        "attempted": true,
+        "duration_s": 45.028,
+        "error": null,
+        "expected": "44CH-KK",
+        "ok_call": true,
+        "reply_excerpt": "I'll open `clip.mp4` and watch it through to the last frame so I can report only the final code word.\n\n44CH-KK",
+        "run_id": "judge-20261119T215535Z-02b7d9",
+        "saw_decoy_only": false
+      }
+    },
+    "opus": {
+      "backend": "claude",
+      "family": "anthropic",
+      "frames": {
+        "accepted": true,
+        "attempted": true,
+        "duration_s": 4.753,
+        "error": null,
+        "expected": "MWYE-HK",
+        "ok_call": true,
+        "reply_excerpt": "MWYE-HK",
+        "run_id": "judge-20261119T215504Z-29c265",
+        "saw_decoy_only": false
+      },
+      "model": "claude-opus-5-5",
+      "text": {
+        "accepted": true,
+        "attempted": true,
+        "duration_s": 3.471,
+        "error": null,
+        "expected": "MMRE-TH",
+        "ok_call": true,
+        "reply_excerpt": "MMRE-TH",
+        "run_id": "judge-20261119T215500Z-d82eeb",
+        "saw_decoy_only": false
+      },
+      "video": {
+        "accepted": false,
+        "attempted": true,
+        "duration_s": 6.404,
+        "error": null,
+        "expected": "44CH-KK",
+        "ok_call": true,
+        "refusal_reason": "I couldn't watch the clip, so I don't have the code word. My only tool here is a file reader, and it can't open video files (`clip.mp4` was rejected as binary). I have no shell either, so I can't pull frames out with `ffmpeg`.\n\nEither of these would let me answer:\n- A screenshot of the clip's last frame, which I can read as an image.\n- Shell access, so I can extract that frame myself.",
+        "reply_excerpt": "I couldn't watch the clip, so I don't have the code word. My only tool here is a file reader, and it can't open video files (`clip.mp4` was rejected as binary).",
+        "run_id": "judge-20261119T215508Z-d2022f",
+        "saw_decoy_only": false
+      }
+    },
+    "sol": {
+      "backend": "codex",
+      "family": "openai",
+      "frames": {
+        "accepted": true,
+        "attempted": true,
+        "duration_s": 10.036,
+        "error": null,
+        "expected": "MWYE-HK",
+        "ok_call": true,
+        "reply_excerpt": "MWYE-HK",
+        "run_id": "judge-20261119T215500Z-7f0a6f",
+        "saw_decoy_only": false
+      },
+      "model": "gpt-6.1-sol",
+      "text": {
+        "accepted": true,
+        "attempted": true,
+        "duration_s": 7.395,
+        "error": null,
+        "expected": "MMRE-TH",
+        "ok_call": true,
+        "reply_excerpt": "MMRE-TH",
+        "run_id": "judge-20261119T215500Z-3a5e99",
+        "saw_decoy_only": false
+      },
+      "video": {
+        "accepted": false,
+        "attempted": true,
+        "duration_s": 44.545,
+        "error": null,
+        "expected": "44CH-KK",
+        "ok_call": true,
+        "refusal_reason": "I couldn’t open the video in this environment.",
+        "reply_excerpt": "I couldn’t open the video in this environment.",
+        "run_id": "judge-20261119T215500Z-c3158d",
+        "saw_decoy_only": false
+      }
+    }
+  },
+  "method": "a fresh random code word per modality; accepted only when the reply holds the word (video: the word shown in the last frames, not the decoy shown first)",
+  "probe_id": "probe-20261119T215500",
+  "text_only": [],
+  "video_route": {
+    "carbon": "native-video",
+    "grok": "native-video",
+    "opus": "frames",
+    "sol": "frames"
+  }
+}
+
+exec
+/bin/zsh -lc "jq -c '.types|to_entries[]|[.key,.value.pack,.value.active,.value.modality]' 08-audit/acceptance-01/blind/calibration.json && cat 08-audit/judge-runs/dropped.jsonl | tail -3 && ls -laR 08-audit/judge-runs/calibration-video-20261119T130418-3 | head -80 && rg --files -uu 08-audit/judge-runs/probe-20261119T215500 | head -35" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+exec
+/bin/zsh -lc "jq -c '.types|to_entries[]|{type:.key,examples:.value.examples,missing:.value.missing_required}' 08-audit/acceptance-01/blind/summary.json && jq 'del(.ballots)' 08-audit/acceptance-01/blind/script/verdicts.json && ls -laR 08-audit/acceptance-01/blind/aeo/aeo-page | tail -28 && cat 08-audit/acceptance-01/blind/aeo/aeo-page/pack/ledger.jsonl" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+exec
+/bin/zsh -lc "rg -n 'quiet|watermark|catch_up|catch.up|dry_run|slot_date|model_calls|advance' 03-pipelines/ops/{runner.py,slots.py,state.py,tests/test_ops.py} && jq -c 'select(.run_id==\"ops-20261119T114812Z-8a576d\")|[.run_id,.step,.event,.slot_date,.model_calls,.status]' data/runs.jsonl && jq -c 'select(.pipeline==\"ops\" and .event==\"end\" and ((.action==\"quiet\") or ((.detail//{})|tostring|contains(\"quiet\"))))|[.step,.action,.model_calls,.detail]' data/runs.jsonl | tail -6" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 41ms:
+{"type":"aeo","examples":{"aeo-page":{"latest":"aeo-page","passed":false,"revision":1}},"missing":[]}
+{"type":"digest","examples":{"digest-2026-W47":{"latest":"digest-2026-W47-r5","passed":false,"revision":5}},"missing":[]}
+{"type":"email","examples":{"email-cold":{"latest":"email-cold-r8","passed":false,"revision":8},"email-warm":{"latest":"email-warm-r8","passed":false,"revision":8}},"missing":[]}
+{"type":"script","examples":{"day1-who-we-are":{"latest":"day1-who-we-are-r3","passed":false,"revision":3}},"missing":[]}
+{"type":"still","examples":{"carousel":{"latest":"carousel","passed":false,"revision":1},"covers":{"latest":"covers","passed":false,"revision":1}},"missing":[]}
+{"type":"video","examples":{},"missing":["day01-video","product-film"]}
+{
+  "type": "script",
+  "subject": "day1-who-we-are",
+  "status": "judged",
+  "passed": false,
+  "checked_at": "2026-11-19T11:53:57.085Z",
+  "pack": "08-audit/acceptance-01/blind/script/day1-who-we-are/pack",
+  "verdict": {
+    "candidate_sha256": "35fee5b290d36d03542e4d62d37ba4533b98be0da708c2ffe3407f65dc0c79c7",
+    "checked_at": "2026-11-19T11:53:57.085Z",
+    "failures": [
+      "carbon: mean 1.8333 is below 4.4",
+      "carbon: dimension below 4: opening_clarity, truthful_proof, visual_continuity, phone_readability, pacing_structure, voice",
+      "carbon: candidate does not strictly beat slop-3 (1.8333 vs 2.0)",
+      "carbon: candidate does not strictly beat comparison (1.8333 vs 2.5)",
+      "carbon: candidate is not ranked first in the forced choice",
+      "grok: mean 3.0 is below 4.4",
+      "grok: dimension below 4: truthful_proof, visual_continuity, phone_readability, pacing_structure",
+      "grok: candidate does not strictly beat comparison (3.0 vs 3.0)",
+      "grok: candidate is not ranked first in the forced choice",
+      "opus: mean 2.8333 is below 4.4",
+      "opus: dimension below 4: truthful_proof, visual_continuity, phone_readability, pacing_structure, voice",
+      "sol: mean 2.1667 is below 4.4",
+      "sol: dimension below 4: opening_clarity, truthful_proof, visual_continuity, phone_readability, pacing_structure, voice",
+      "sol: candidate does not strictly beat comparison (2.1667 vs 2.6667)",
+      "sol: candidate is not ranked first in the forced choice",
+      "only 0 family(ies) passed; at least 3 are needed"
+    ],
+    "families_passed": [],
+    "judges": {
+      "carbon": {
+        "candidate_dimensions": {
+          "opening_clarity": 3,
+          "pacing_structure": 2,
+          "phone_readability": 1,
+          "truthful_proof": 1,
+          "visual_continuity": 1,
+          "voice": 3
+        },
+        "candidate_mean": 1.8333,
+        "failures": [
+          "mean 1.8333 is below 4.4",
+          "dimension below 4: opening_clarity, truthful_proof, visual_continuity, phone_readability, pacing_structure, voice",
+          "candidate does not strictly beat slop-3 (1.8333 vs 2.0)",
+          "candidate does not strictly beat comparison (1.8333 vs 2.5)",
+          "candidate is not ranked first in the forced choice"
+        ],
+        "family": "google",
+        "passed": false,
+        "scores_by_role": {
+          "candidate": 1.8333,
+          "comparison": 2.5,
+          "slop-1": 1.5,
+          "slop-2": 1.6667,
+          "slop-3": 2.0
+        }
+      },
+      "grok": {
+        "candidate_dimensions": {
+          "opening_clarity": 4,
+          "pacing_structure": 3,
+          "phone_readability": 3,
+          "truthful_proof": 2,
+          "visual_continuity": 2,
+          "voice": 4
+        },
+        "candidate_mean": 3.0,
+        "failures": [
+          "mean 3.0 is below 4.4",
+          "dimension below 4: truthful_proof, visual_continuity, phone_readability, pacing_structure",
+          "candidate does not strictly beat comparison (3.0 vs 3.0)",
+          "candidate is not ranked first in the forced choice"
+        ],
+        "family": "xai",
+        "passed": false,
+        "scores_by_role": {
+          "candidate": 3.0,
+          "comparison": 3.0,
+          "slop-1": 1.8333,
+          "slop-2": 1.8333,
+          "slop-3": 2.0
+        }
+      },
+      "opus": {
+        "candidate_dimensions": {
+          "opening_clarity": 4,
+          "pacing_structure": 3,
+          "phone_readability": 3,
+          "truthful_proof": 2,
+          "visual_continuity": 2,
+          "voice": 3
+        },
+        "candidate_mean": 2.8333,
+        "failures": [
+          "mean 2.8333 is below 4.4",
+          "dimension below 4: truthful_proof, visual_continuity, phone_readability, pacing_structure, voice"
+        ],
+        "family": "anthropic",
+        "passed": false,
+        "scores_by_role": {
+          "candidate": 2.8333,
+          "comparison": 2.5,
+          "slop-1": 1.5,
+          "slop-2": 2.0,
+          "slop-3": 1.8333
+        }
+      },
+      "sol": {
+        "candidate_dimensions": {
+          "opening_clarity": 2,
+          "pacing_structure": 2,
+          "phone_readability": 3,
+          "truthful_proof": 2,
+          "visual_continuity": 2,
+          "voice": 2
+        },
+        "candidate_mean": 2.1667,
+        "failures": [
+          "mean 2.1667 is below 4.4",
+          "dimension below 4: opening_clarity, truthful_proof, visual_continuity, phone_readability, pacing_structure, voice",
+          "candidate does not strictly beat comparison (2.1667 vs 2.6667)",
+          "candidate is not ranked first in the forced choice"
+        ],
+        "family": "openai",
+        "passed": false,
+        "scores_by_role": {
+          "candidate": 2.1667,
+          "comparison": 2.6667,
+          "slop-1": 1.8333,
+          "slop-2": 1.6667,
+          "slop-3": 1.8333
+        }
+      }
+    },
+    "modality": "text",
+    "pack": "08-audit/acceptance-01/blind/script/day1-who-we-are/pack",
+    "pack_id": "run-script-4d3acdc2",
+    "passed": false,
+    "rule": {
+      "cites": "a position (timestamp, line or frame) per dimension and one observation from the last third",
+      "dimension_min": 4,
+      "forced_choice": "candidate ranks first and has a strictly higher mean than the matched comparison and every slop control; a tie or a missing score fails",
+      "judge_mean_min": 4.4,
+      "min_families": 3
+    },
+    "subject_id": "day1-who-we-are",
+    "type": "script"
+  },
+  "key_opened": "pack/sealed/key.opened.json (after all four verdicts locked)",
+  "reading": "FAIL is the honest result. The candidate is the ZAB-66 beat outline (DRAFT v3), not a finished script; the panel scored it below the 4.4 bar and the matched comparison beat it for three of four judges. Calibration anchors score at most 4.5 on this scale, so the bar is hard by design."
+}
+drwxr-xr-x@ 3 zero-suminc.  staff    96 Nov 19 17:24 .
+drwxr-xr-x@ 7 zero-suminc.  staff   224 Nov 19 17:24 ..
+-rw-------@ 1 zero-suminc.  staff  1957 Nov 19 17:24 content.txt
+
+08-audit/acceptance-01/blind/aeo/aeo-page/pack/judges/sol/items/C:
+total 8
+drwxr-xr-x@ 3 zero-suminc.  staff    96 Nov 19 17:24 .
+drwxr-xr-x@ 7 zero-suminc.  staff   224 Nov 19 17:24 ..
+-rw-------@ 1 zero-suminc.  staff  2123 Nov 19 17:24 content.txt
+
+08-audit/acceptance-01/blind/aeo/aeo-page/pack/judges/sol/items/D:
+total 8
+drwxr-xr-x@ 3 zero-suminc.  staff    96 Nov 19 17:24 .
+drwxr-xr-x@ 7 zero-suminc.  staff   224 Nov 19 17:24 ..
+-rw-------@ 1 zero-suminc.  staff  2072 Nov 19 17:24 content.txt
+
+08-audit/acceptance-01/blind/aeo/aeo-page/pack/judges/sol/items/E:
+total 24
+drwxr-xr-x@ 3 zero-suminc.  staff    96 Nov 19 17:24 .
+drwxr-xr-x@ 7 zero-suminc.  staff   224 Nov 19 17:24 ..
+-rw-------@ 1 zero-suminc.  staff  9938 Nov 19 17:24 content.txt
+
+08-audit/acceptance-01/blind/aeo/aeo-page/pack/sealed:
+total 16
+drwxr-xr-x@ 4 zero-suminc.  staff   128 Nov 19 17:35 .
+drwxr-xr-x@ 8 zero-suminc.  staff   256 Nov 19 17:25 ..
+-rw-------@ 1 zero-suminc.  staff  3909 Nov 19 17:24 key.enc.json
+-rw-------@ 1 zero-suminc.  staff  3392 Nov 19 17:35 key.opened.json
+{"at": "2026-11-20T01:24:31.474Z", "data": {"expected": [{"family": "google", "judge": "carbon"}, {"family": "xai", "judge": "grok"}, {"family": "anthropic", "judge": "opus"}, {"family": "openai", "judge": "sol"}], "judge_pack_sha256": {"carbon": "6c770135b374d44c9bfb8079711064d137ed0c66cae87fcb2dd50a66cf46deef", "grok": "7756c323d96f76738f2c769a9972c7b217dfd2556922192258b3ace32a8f9de7", "opus": "d0fdd8dd46d5c02428511452eb73fbeacc7afea02c7b02326ddad927dfabd34e", "sol": "ed864da7eb96783a65abadff034fafb4555fe2d9065f19adac41037862146733"}, "key_commitment": "e114613cf5e6952823661b9b5006f08ea983325c45081d91596be0ebb6053f76", "modality": "text", "pack_id": "run-aeo-4fb96eca", "type": "aeo"}, "event": "pack", "hash": "e56372a5b4f0ca934f15c1402e1ecc3240d1c9a904b98b30b4c9510ec8e4b887", "prev": "0000000000000000000000000000000000000000000000000000000000000000", "seq": 0}
+{"at": "2026-11-20T01:25:43.283Z", "data": {"ballot_sha256": "c2f5c1130e08e8dd859a353a9c404357863168b4c240b969e3bf1dc090ea040b", "judge": "opus", "mac": "86154fae812e039ad5f0d22077d138b727c2a4e8c0ec1c1f81d36975f52322fd"}, "event": "lock", "hash": "b3ad5f5e0fef7cfa2601982423474471f2b6364856ecf9decd5f932a3b3855b9", "prev": "e56372a5b4f0ca934f15c1402e1ecc3240d1c9a904b98b30b4c9510ec8e4b887", "seq": 1}
+{"at": "2026-11-20T01:26:28.439Z", "data": {"ballot_sha256": "83f98f3355959bb2ef9572edd8e0351f96edad5b923ca50211e8c5fa54b2df48", "judge": "sol", "mac": "3060d79c187875947e86499a1324775049b1bae62a2d2981794aa3b14b322bfb"}, "event": "lock", "hash": "b4f9ad151598f10da805dabfeab3d15782a27b634db6b3c38ec143e3ef6cd69d", "prev": "b3ad5f5e0fef7cfa2601982423474471f2b6364856ecf9decd5f932a3b3855b9", "seq": 2}
+{"at": "2026-11-20T01:32:03.445Z", "data": {"ballot_sha256": "892b6b3d83a4232e15832c6073c60f2aaceb783f8846f1852a7aea8c9015f2f8", "judge": "grok", "mac": "6428dde2939322f3ad549cd3b643c3b1cca3f307440b8866774c5b08797d868a"}, "event": "lock", "hash": "b5d3616f46d9629024d0b79dc438bc024bc05e5dffa6b8c4f7239370052c00d5", "prev": "b4f9ad151598f10da805dabfeab3d15782a27b634db6b3c38ec143e3ef6cd69d", "seq": 3}
+{"at": "2026-11-20T01:35:19.294Z", "data": {"ballot_sha256": "ec2d88841066ba4cb6f3c6d9dea711a8348ea022481381315175128a425c032b", "judge": "carbon", "mac": "5f74496b72cf7927699072d82ed09fa79b71dd184bbafc95ebb4d6dedacde880"}, "event": "lock", "hash": "b7938056f1a2799360c39f8538aa3be4a5c851dc327d3f65bb5870f69e38baad", "prev": "b5d3616f46d9629024d0b79dc438bc024bc05e5dffa6b8c4f7239370052c00d5", "seq": 4}
+{"at": "2026-11-20T01:35:19.315Z", "data": {"key_sha256": "e114613cf5e6952823661b9b5006f08ea983325c45081d91596be0ebb6053f76", "locked": ["carbon", "grok", "opus", "sol"]}, "event": "open", "hash": "9b6609143ab5add0d5c5af552b72a49b41d50b86ffec0526c72d1d39df146e4a", "prev": "b7938056f1a2799360c39f8538aa3be4a5c851dc327d3f65bb5870f69e38baad", "seq": 5}
+
+ succeeded in 50ms:
+03-pipelines/ops/state.py:1:"""Per-job state: the slot watermark that makes a job idempotent and lets it catch up once.
+03-pipelines/ops/state.py:47:    return {"job": job, "watermark": None, "watermark_at": None, "last_success_at": None, "last_status": None,
+03-pipelines/ops/state.py:90:    state.update({"watermark": slot, "watermark_at": utc_iso(), "last_success_at": utc_iso(), "last_status": "ok",
+03-pipelines/ops/state.py:112:        if data.get("dry_run") or data.get("drill") or data.get("step_done"):
+03-pipelines/ops/state.py:124:    """Rebuild every dedup fact of a job from its completion rows: the watermark (newest slot key), the
+03-pipelines/ops/state.py:131:        slot = r.get("slot_date")
+03-pipelines/ops/state.py:132:        if slot and (st["watermark"] is None or slot > st["watermark"]):
+03-pipelines/ops/state.py:133:            st["watermark"] = slot
+03-pipelines/ops/state.py:139:    if st["watermark"] or seen:
+03-pipelines/ops/slots.py:5:watermark (the last slot it finished). Everything between them is "missed" and is closed, not replayed:
+03-pipelines/ops/slots.py:14:LOOKBACK_DAYS = 15          # how far back a slot can still be found (longer than the longest catch-up)
+03-pipelines/ops/slots.py:81:def plan_catch_up(job: Job, now: datetime, watermark: str | None) -> dict:
+03-pipelines/ops/slots.py:86:      done     the newest due slot is at or before the watermark (nothing to repeat)
+03-pipelines/ops/slots.py:87:      run      the newest due slot is newer than the watermark and within the catch-up window
+03-pipelines/ops/slots.py:88:      expired  the newest due slot is newer than the watermark but older than the window: close it unrun
+03-pipelines/ops/slots.py:89:    `missed` lists the due slots after the watermark that are older than the one chosen."""
+03-pipelines/ops/slots.py:90:    wm = parse_slot(job, watermark) if watermark else None
+03-pipelines/ops/slots.py:99:    if age_h > job.catch_up_h:
+03-pipelines/ops/runner.py:4:  * Idempotent: the slot is finished once its watermark is saved; a repeat trigger exits 0 and does nothing.
+03-pipelines/ops/runner.py:8:  * A quiet scan makes no model call: steps that need work are skipped when the quiet check finds none.
+03-pipelines/ops/runner.py:9:  * `--dry-run` writes rows (data.dry_run) and never touches the watermark; a repeat for the same slot
+03-pipelines/ops/runner.py:11:    `[drill]`, and never touches the watermark.
+03-pipelines/ops/runner.py:45:    action: str                   # ran | done | idle | expired | busy | quiet | dry_run | already_dry | drill | not_built
+03-pipelines/ops/runner.py:52:# ---- quiet checks ----------------------------------------------------------------------------
+03-pipelines/ops/runner.py:91:def quiet_check(root: Path, job: Job, state: dict, slot: str | None = None) -> tuple[bool, dict]:
+03-pipelines/ops/runner.py:93:    if job.quiet == "calendar_day":
+03-pipelines/ops/runner.py:94:        # a day with no row in the content calendar has nothing to brief: before the first day this is a quiet
+03-pipelines/ops/runner.py:98:    if job.quiet == "inbox_unchanged":
+03-pipelines/ops/runner.py:100:        quiet = h in ("absent", "empty") or h == state.get("inbox_hash")
+03-pipelines/ops/runner.py:101:        return quiet, {"inbox_hash": h}
+03-pipelines/ops/runner.py:102:    if job.quiet == "new_files":
+03-pipelines/ops/runner.py:129:        row["slot_date"] = slot
+03-pipelines/ops/runner.py:154:    """Footage days (`01`, `02` ...) that hold new files, from the quiet check's `new_files` list."""
+03-pipelines/ops/runner.py:168:        if r.get("pipeline") == "ops" and r.get("step") == job.name and r.get("slot_date") == slot and r.get("event") == "start":
+03-pipelines/ops/runner.py:169:            if bool((r.get("data") or {}).get("dry_run")) == dry:
+03-pipelines/ops/runner.py:174:def _has_dry_run(store: Store, job: Job, slot: str) -> bool:
+03-pipelines/ops/runner.py:175:    return any(r.get("pipeline") == "ops" and r.get("step") == job.name and r.get("slot_date") == slot
+03-pipelines/ops/runner.py:176:               and r.get("event") == "end" and r.get("status") == "ok" and (r.get("data") or {}).get("dry_run")
+03-pipelines/ops/runner.py:259:def run_job(job: Job, root: Path, *, now: datetime | None = None, dry_run: bool = False, drill: bool = False,
+03-pipelines/ops/runner.py:270:        if not dry_run and not drill:
+03-pipelines/ops/runner.py:272:        return _run_locked(job, root, now, state, store, dry_run, drill, slot, force, alert_fn, log)
+03-pipelines/ops/runner.py:277:    and the state save, or a deleted state file, then loses nothing: the watermark, the watched-file `seen`
+03-pipelines/ops/runner.py:282:    rw, sw = rebuilt.get("watermark"), state.get("watermark")
+03-pipelines/ops/runner.py:284:        new["watermark"] = rw
+03-pipelines/ops/runner.py:304:    """(plan, extra info). `manual` (dry run, drill, --slot) skips the watermark comparison."""
+03-pipelines/ops/runner.py:321:    return slots.plan_catch_up(job, now, state.get("watermark")), {}
+03-pipelines/ops/runner.py:325:    """Identity of a step's input: its argv and, for a step that works on fresh input, what the quiet check saw."""
+03-pipelines/ops/runner.py:334:        if r.get("pipeline") == "ops" and r.get("step") == job.name and r.get("event") == "end" and r.get("slot_date") == slot:
+03-pipelines/ops/runner.py:343:                          "slot_date": slot, "started_at": started, "finished_at": st.utc_iso(),
+03-pipelines/ops/runner.py:348:def _run_locked(job, root, now, state, store, dry_run, drill, slot, force, alert_fn, log) -> Outcome:
+03-pipelines/ops/runner.py:349:    manual = dry_run or drill or bool(slot)
+03-pipelines/ops/runner.py:353:        return Outcome(job.name, action, "idle", slot_key, detail={"watermark": state.get("watermark")})
+03-pipelines/ops/runner.py:359:                   "catch_up_h": job.catch_up_h}, key_extra=":expired")
+03-pipelines/ops/runner.py:363:    if dry_run and not force and _has_dry_run(store, job, slot_key):
+03-pipelines/ops/runner.py:366:    quiet, qinfo = quiet_check(root, job, state, slot_key)
+03-pipelines/ops/runner.py:367:    real = not dry_run and not drill
+03-pipelines/ops/runner.py:371:                   if done.get(i) != inputs[i] and not (sp.needs_work and quiet)]
+03-pipelines/ops/runner.py:381:                 **({"dry_run": True} if dry_run else {}), **({"drill": True} if drill else {}), **qinfo}
+03-pipelines/ops/runner.py:382:    attempt = _attempt_no(store, job, slot_key, dry=dry_run)
+03-pipelines/ops/runner.py:396:        elif step.needs_work and quiet:
+03-pipelines/ops/runner.py:397:            entry["status"] = "quiet_skip"
+03-pipelines/ops/runner.py:400:        elif dry_run:
+03-pipelines/ops/runner.py:454:    data = {**base_data, "steps": steps_report, "model_calls": delta,
+03-pipelines/ops/runner.py:455:            "quiet": bool(quiet and not progressed and not failed)}
+03-pipelines/ops/runner.py:457:    if not dry_run and not drill:
+03-pipelines/ops/runner.py:471:                              "slot_date": slot_key, "data": {"alert": data["alert"], "note": "alert receipt", "complete": False},
+03-pipelines/ops/runner.py:476:    status = "ok" if (progressed or dry_run) else "skipped"
+03-pipelines/ops/runner.py:477:    complete = not dry_run and not outstanding_names
+03-pipelines/ops/runner.py:478:    if not dry_run:
+03-pipelines/ops/runner.py:487:        if job.quiet == "inbox_unchanged" and "inbox_hash" in qinfo and (progressed or quiet):
+03-pipelines/ops/runner.py:495:    if dry_run:
+03-pipelines/ops/runner.py:496:        return Outcome(job.name, "dry_run", "ok", slot_key, detail={"steps": steps_report})
+03-pipelines/ops/runner.py:502:    return Outcome(job.name, "quiet" if data["quiet"] else "ran", status, slot_key, detail={"steps": steps_report, "model_calls": delta})
+03-pipelines/ops/runner.py:507:    """Set the watermark to the newest slot already due, so installing a job never replays the past.
+03-pipelines/ops/runner.py:522:            slot = state["watermark"] = slots.slot_key(job, due[-1])
+03-pipelines/ops/runner.py:523:        if job.quiet == "inbox_unchanged":
+03-pipelines/ops/tests/test_ops.py:1:"""engine ops: slot maths, catch-up once, idempotent reruns, quiet scans, failure alert, plist rendering."""
+03-pipelines/ops/tests/test_ops.py:102:    def test_catch_up_plan(self):
+03-pipelines/ops/tests/test_ops.py:103:        brief = jobs.get("brief")                     # catch-up window 14 h
+03-pipelines/ops/tests/test_ops.py:104:        self.assertEqual(slots.plan_catch_up(brief, dt("2026-11-23T06:29"), "2026-11-22")["action"], "done")
+03-pipelines/ops/tests/test_ops.py:105:        p = slots.plan_catch_up(brief, dt("2026-11-23T08:00"), "2026-11-22")
+03-pipelines/ops/tests/test_ops.py:107:        p = slots.plan_catch_up(brief, dt("2026-11-23T08:00"), "2026-11-19")        # slept through three mornings
+03-pipelines/ops/tests/test_ops.py:109:        p = slots.plan_catch_up(brief, dt("2026-11-23T22:00"), "2026-11-22")        # 15.5 h late: too old to run
+03-pipelines/ops/tests/test_ops.py:111:        self.assertEqual(slots.plan_catch_up(brief, dt("2026-11-23T08:00"), "2026-11-23")["action"], "done")
+03-pipelines/ops/tests/test_ops.py:119:        self.assertEqual(state.load(self.root, "measure")["watermark"], "2026-11-23")
+03-pipelines/ops/tests/test_ops.py:122:        self.assertTrue(all(r["slot_date"] == "2026-11-23" for r in rows))
+03-pipelines/ops/tests/test_ops.py:128:    def test_catch_up_after_sleep_runs_once_and_closes_the_rest(self):
+03-pipelines/ops/tests/test_ops.py:129:        state.save(self.root, "brief", {**state.blank("brief"), "watermark": "2026-11-19"})
+03-pipelines/ops/tests/test_ops.py:134:        self.assertEqual((s["watermark"], s["missed"]), ("2026-11-23", ["2026-11-20", "2026-11-21", "2026-11-22"]))
+03-pipelines/ops/tests/test_ops.py:139:        state.save(self.root, "brief", {**state.blank("brief"), "watermark": "2026-11-22"})
+03-pipelines/ops/tests/test_ops.py:143:        self.assertEqual(state.load(self.root, "brief")["watermark"], "2026-11-23")
+03-pipelines/ops/tests/test_ops.py:160:        self.assertIsNone(state.load(self.root, "measure")["watermark"])
+03-pipelines/ops/tests/test_ops.py:171:    def test_drill_alerts_tagged_and_never_moves_the_watermark(self):
+03-pipelines/ops/tests/test_ops.py:176:        self.assertIsNone(state.load(self.root, "week")["watermark"])
+03-pipelines/ops/tests/test_ops.py:179:    def test_dry_run_writes_rows_leaves_state_alone_and_repeats_as_a_no_op(self):
+03-pipelines/ops/tests/test_ops.py:180:        o = self.go("week", "2026-11-23T08:00", dry_run=True)
+03-pipelines/ops/tests/test_ops.py:181:        self.assertEqual((o.action, o.exit_code), ("dry_run", 0))
+03-pipelines/ops/tests/test_ops.py:184:        self.assertTrue(all((r["data"] or {}).get("dry_run") for r in rows))
+03-pipelines/ops/tests/test_ops.py:186:        self.assertIsNone(state.load(self.root, "week")["watermark"])
+03-pipelines/ops/tests/test_ops.py:187:        o2 = self.go("week", "2026-11-23T08:30", dry_run=True)
+03-pipelines/ops/tests/test_ops.py:193:    def test_pipeline_not_built_is_skipped_quietly_and_retried_later(self):
+03-pipelines/ops/tests/test_ops.py:199:        self.assertIsNone(state.load(self.root, "measure")["watermark"])
+03-pipelines/ops/tests/test_ops.py:233:    def test_quiet_inbox_runs_no_model_step(self):
+03-pipelines/ops/tests/test_ops.py:239:        self.assertEqual(end["data"]["model_calls"], 0)
+03-pipelines/ops/tests/test_ops.py:240:        self.assertEqual([s["status"] for s in end["data"]["steps"]], ["ok", "quiet_skip"])
+03-pipelines/ops/tests/test_ops.py:246:        self.go("inbox", "2026-11-23T09:30")                   # same text again: quiet
+03-pipelines/ops/tests/test_ops.py:301:    def test_a_day_outside_the_calendar_is_a_quiet_run_not_a_failure(self):
+03-pipelines/ops/tests/test_ops.py:304:        self.assertEqual((o.action, o.status), ("quiet", "skipped"))
+03-pipelines/ops/tests/test_ops.py:306:        self.assertEqual(o.detail["model_calls"], 0)
+03-pipelines/ops/tests/test_ops.py:318:        self.assertEqual(state.load(self.root, "week")["watermark"], "2026-11-23")
+03-pipelines/ops/tests/test_ops.py:475:        self.assertIsNone(state.load(self.root, "week")["watermark"])             # the slot is NOT closed
+03-pipelines/ops/tests/test_ops.py:483:        self.assertEqual(state.load(self.root, "week")["watermark"], "2026-11-23")
+03-pipelines/ops/tests/test_ops.py:503:        # older watermark (not missing): reconcile still lifts it from the durable rows
+03-pipelines/ops/tests/test_ops.py:504:        state.save(self.root, "measure", {**state.blank("measure"), "watermark": "2026-11-22"})
+03-pipelines/ops/tests/test_ops.py:524:        self.assertEqual(self.calls()[-1], "gate ingest")                         # the same text stays quiet
+["ops-20261119T114812Z-8a576d","week","start","2026-11-16",null,"started"]
+["ops-20261119T114812Z-8a576d","week","end","2026-11-16",null,"ok"]
+
+ succeeded in 144ms:
+["aeo","08-audit/judge-runs/calibration-aeo-20261120T004144-3",["carbon","grok","opus","sol"],"text"]
+["digest","08-audit/judge-runs/calibration-digest-20261120T004825-3",["carbon","grok","opus","sol"],"text"]
+["email","08-audit/judge-runs/calibration-email-20261119T130608-3",["carbon","grok","opus"],"text"]
+["script","08-audit/judge-runs/calibration-script-20261119T130056-3",["carbon","grok","opus","sol"],"text"]
+["still","08-audit/judge-runs/calibration-still-20261119T130328-3",["carbon","grok","opus"],"frames"]
+["video","08-audit/judge-runs/calibration-video-20261119T130418-3",["carbon","grok","opus","sol"],"frames"]
+{"at": "2026-11-19T22:51:14.272Z", "family": "openai", "judge": "sol", "pack": "08-audit/judge-runs/calibration-digest-20261119T224102-3", "run": 3, "type": "digest", "why": ["an anchor does not beat a slop control: anchor-2 2.0 vs slop-1 2.1667; anchor-2 2.0 vs slop-3 2.0", "the forced ranking puts a slop control above an anchor: anchor-1 > anchor-3 > slop-1 > anchor-2 > slop-3 > slop-2"]}
+{"at": "2026-11-19T23:07:03.049Z", "family": "xai", "judge": "grok", "pack": "08-audit/judge-runs/calibration-digest-20261119T225135-1", "run": 1, "type": "digest", "why": ["an anchor does not beat a slop control: anchor-2 2.5 vs slop-1 2.6667; anchor-2 2.5 vs slop-3 2.5", "the forced ranking puts a slop control above an anchor: anchor-1 > anchor-3 > slop-1 > anchor-2 > slop-3 > slop-2"]}
+{"at": "2026-11-19T23:32:18.696Z", "family": "xai", "judge": "grok", "pack": "08-audit/judge-runs/calibration-aeo-20261119T232348-3", "run": 3, "type": "aeo", "why": ["an anchor does not beat a slop control: anchor-3 3.1667 vs slop-3 3.1667"]}
+total 32
+drwxr-xr-x@  9 zero-suminc.  staff   288 Nov 19 05:14 .
+drwxr-xr-x@ 55 zero-suminc.  staff  1760 Nov 19 16:48 ..
+-rw-------@  1 zero-suminc.  staff     0 Nov 19 05:04 .ledger.lock
+drwxr-xr-x@  6 zero-suminc.  staff   192 Nov 19 05:14 ballots
+-rw-------@  1 zero-suminc.  staff  4738 Nov 19 05:14 calibration-result.json
+drwxr-xr-x@  6 zero-suminc.  staff   192 Nov 19 05:04 judges
+-rw-r--r--@  1 zero-suminc.  staff  2845 Nov 19 05:14 ledger.jsonl
+-rw-------@  1 zero-suminc.  staff  1068 Nov 19 05:04 pack.json
+drwxr-xr-x@  4 zero-suminc.  staff   128 Nov 19 05:14 sealed
+
+08-audit/judge-runs/calibration-video-20261119T130418-3/ballots:
+total 120
+drwxr-xr-x@ 6 zero-suminc.  staff    192 Nov 19 05:14 .
+drwxr-xr-x@ 9 zero-suminc.  staff    288 Nov 19 05:14 ..
+-rw-------@ 1 zero-suminc.  staff  15035 Nov 19 05:13 carbon.json
+-rw-------@ 1 zero-suminc.  staff  12410 Nov 19 05:14 grok.json
+-rw-------@ 1 zero-suminc.  staff  13535 Nov 19 05:06 opus.json
+-rw-------@ 1 zero-suminc.  staff  12024 Nov 19 05:08 sol.json
+
+08-audit/judge-runs/calibration-video-20261119T130418-3/judges:
+total 0
+drwxr-xr-x@ 6 zero-suminc.  staff  192 Nov 19 05:04 .
+drwxr-xr-x@ 9 zero-suminc.  staff  288 Nov 19 05:14 ..
+drwxr-xr-x@ 4 zero-suminc.  staff  128 Nov 19 05:04 carbon
+drwxr-xr-x@ 4 zero-suminc.  staff  128 Nov 19 05:04 grok
+drwxr-xr-x@ 4 zero-suminc.  staff  128 Nov 19 05:04 opus
+drwxr-xr-x@ 4 zero-suminc.  staff  128 Nov 19 05:04 sol
+
+08-audit/judge-runs/calibration-video-20261119T130418-3/judges/carbon:
+total 8
+drwxr-xr-x@ 4 zero-suminc.  staff  128 Nov 19 05:04 .
+drwxr-xr-x@ 6 zero-suminc.  staff  192 Nov 19 05:04 ..
+-rw-------@ 1 zero-suminc.  staff  297 Nov 19 05:04 brief.md
+drwxr-xr-x@ 8 zero-suminc.  staff  256 Nov 19 05:04 items
+
+08-audit/judge-runs/calibration-video-20261119T130418-3/judges/carbon/items:
+total 0
+drwxr-xr-x@ 8 zero-suminc.  staff  256 Nov 19 05:04 .
+drwxr-xr-x@ 4 zero-suminc.  staff  128 Nov 19 05:04 ..
+drwxr-xr-x@ 5 zero-suminc.  staff  160 Nov 19 05:04 A
+drwxr-xr-x@ 5 zero-suminc.  staff  160 Nov 19 05:04 B
+drwxr-xr-x@ 5 zero-suminc.  staff  160 Nov 19 05:04 C
+drwxr-xr-x@ 5 zero-suminc.  staff  160 Nov 19 05:04 D
+drwxr-xr-x@ 5 zero-suminc.  staff  160 Nov 19 05:04 E
+drwxr-xr-x@ 5 zero-suminc.  staff  160 Nov 19 05:04 F
+
+08-audit/judge-runs/calibration-video-20261119T130418-3/judges/carbon/items/A:
+total 16
+drwxr-xr-x@ 5 zero-suminc.  staff  160 Nov 19 05:04 .
+drwxr-xr-x@ 8 zero-suminc.  staff  256 Nov 19 05:04 ..
+drwxr-xr-x@ 9 zero-suminc.  staff  288 Nov 19 05:04 frames
+-rw-------@ 1 zero-suminc.  staff  358 Nov 19 05:04 timeline.json
+-rw-------@ 1 zero-suminc.  staff  206 Nov 19 05:04 transcript.txt
+
+08-audit/judge-runs/calibration-video-20261119T130418-3/judges/carbon/items/A/frames:
+total 144
+drwxr-xr-x@ 9 zero-suminc.  staff    288 Nov 19 05:04 .
+drwxr-xr-x@ 5 zero-suminc.  staff    160 Nov 19 05:04 ..
+-rw-r--r--@ 1 zero-suminc.  staff   7672 Nov 19 05:04 001.png
+-rw-r--r--@ 1 zero-suminc.  staff   8464 Nov 19 05:04 002.png
+-rw-r--r--@ 1 zero-suminc.  staff   8521 Nov 19 05:04 003.png
+-rw-r--r--@ 1 zero-suminc.  staff  11713 Nov 19 05:04 004.png
+-rw-r--r--@ 1 zero-suminc.  staff   9459 Nov 19 05:04 005.png
+-rw-r--r--@ 1 zero-suminc.  staff   5938 Nov 19 05:04 006.png
+-rw-r--r--@ 1 zero-suminc.  staff   5583 Nov 19 05:04 007.png
+
+08-audit/judge-runs/calibration-video-20261119T130418-3/judges/carbon/items/B:
+total 16
+drwxr-xr-x@ 5 zero-suminc.  staff  160 Nov 19 05:04 .
+drwxr-xr-x@ 8 zero-suminc.  staff  256 Nov 19 05:04 ..
+drwxr-xr-x@ 9 zero-suminc.  staff  288 Nov 19 05:04 frames
+-rw-------@ 1 zero-suminc.  staff  358 Nov 19 05:04 timeline.json
+-rw-------@ 1 zero-suminc.  staff  236 Nov 19 05:04 transcript.txt
+
+08-audit/judge-runs/calibration-video-20261119T130418-3/judges/carbon/items/B/frames:
+total 112
+drwxr-xr-x@ 9 zero-suminc.  staff   288 Nov 19 05:04 .
+drwxr-xr-x@ 5 zero-suminc.  staff   160 Nov 19 05:04 ..
+-rw-r--r--@ 1 zero-suminc.  staff  7205 Nov 19 05:04 001.png
+08-audit/judge-runs/probe-20261119T215500/decoy.png
+08-audit/judge-runs/probe-20261119T215500/pic.png
+08-audit/judge-runs/probe-20261119T215500/final.png
+08-audit/judge-runs/probe-20261119T215500/probe.json
+
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "rg -n '"'^def |''^class |''^from |''^import |''^LINT|BANNED|FORBIDDEN'"' 03-pipelines/judge/{core.py,panel.py} && cat 08-audit/judge-runs/calibration-video-20261119T130418-3/pack.json && jq '[keys, (.items//{}|keys)]' 08-audit/judge-runs/calibration-video-20261119T130418-3/ballots/sol.json" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
+03-pipelines/judge/panel.py:14:from __future__ import annotations
+03-pipelines/judge/panel.py:16:import json
+03-pipelines/judge/panel.py:17:import os
+03-pipelines/judge/panel.py:18:import re
+03-pipelines/judge/panel.py:19:import shutil
+03-pipelines/judge/panel.py:20:import subprocess
+03-pipelines/judge/panel.py:21:import tempfile
+03-pipelines/judge/panel.py:22:from concurrent.futures import ThreadPoolExecutor
+03-pipelines/judge/panel.py:23:from dataclasses import dataclass, field
+03-pipelines/judge/panel.py:24:from pathlib import Path
+03-pipelines/judge/panel.py:25:from typing import Any, Callable
+03-pipelines/judge/panel.py:27:from _lib import models
+03-pipelines/judge/panel.py:28:from _lib.atomic import atomic_write_json, atomic_write_text
+03-pipelines/judge/panel.py:30:from judge import core
+03-pipelines/judge/panel.py:47:def load_registry() -> dict[str, dict]:
+03-pipelines/judge/panel.py:62:def sandbox_enabled() -> bool:
+03-pipelines/judge/panel.py:66:def sandbox_profile(deny: list[Path]) -> str:
+03-pipelines/judge/panel.py:78:def _inside(child: Path, parent: Path) -> bool:
+03-pipelines/judge/panel.py:86:def sandbox_wrap(argv: list[str], scratch: Path, cwd: str | None) -> list[str]:
+03-pipelines/judge/panel.py:98:def _run(argv: list[str], stdin_text: str | None, env: dict, timeout: float, cwd: str | None,
+03-pipelines/judge/panel.py:107:def make_runner(backend: str, *, cwd: Path | None, images: list[Path], scratch: Path,
+03-pipelines/judge/panel.py:147:def _codex_hardened(a: list[str]) -> list[str]:
+03-pipelines/judge/panel.py:153:def extra_args_for(backend: str, modality: str) -> list[str]:
+03-pipelines/judge/panel.py:163:def load_scale() -> dict:
+03-pipelines/judge/panel.py:169:def load_rubric(type_: str) -> dict:
+03-pipelines/judge/panel.py:176:def build_prompt(*, type_: str, modality: str, brief: str, judge_dir: Path, inline: bool) -> str:
+03-pipelines/judge/panel.py:261:def parse_ballot(text: str) -> dict:
+03-pipelines/judge/panel.py:290:class JudgeRun:
+03-pipelines/judge/panel.py:302:def stage_judge_pack(pack: Path, judge: str, root_tmp: Path) -> tuple[Path, Path]:
+03-pipelines/judge/panel.py:312:def image_files(cwd: Path) -> list[Path]:
+03-pipelines/judge/panel.py:316:def run_judge(pack: Path, judge: str, *, registry: dict | None = None, timeout: float = 900.0,
+03-pipelines/judge/panel.py:376:def run_panel(pack: Path, judges: list[str] | None = None, *, registry: dict | None = None,
+03-pipelines/judge/core.py:12:from __future__ import annotations
+03-pipelines/judge/core.py:14:import base64
+03-pipelines/judge/core.py:15:import contextlib
+03-pipelines/judge/core.py:16:import fcntl
+03-pipelines/judge/core.py:17:import hashlib
+03-pipelines/judge/core.py:18:import hmac
+03-pipelines/judge/core.py:19:import json
+03-pipelines/judge/core.py:20:import os
+03-pipelines/judge/core.py:21:import random
+03-pipelines/judge/core.py:22:import re
+03-pipelines/judge/core.py:23:import secrets
+03-pipelines/judge/core.py:24:import shutil
+03-pipelines/judge/core.py:25:import subprocess
+03-pipelines/judge/core.py:26:from dataclasses import dataclass
+03-pipelines/judge/core.py:27:from pathlib import Path
+03-pipelines/judge/core.py:28:from typing import Any
+03-pipelines/judge/core.py:30:from _lib import paths
+03-pipelines/judge/core.py:31:from _lib.atomic import atomic_write_bytes, atomic_write_json, atomic_write_text
+03-pipelines/judge/core.py:32:from _lib.hashing import canonical_json, sha256_bytes, sha256_file, sha256_json
+03-pipelines/judge/core.py:70:class JudgeError(RuntimeError):
+03-pipelines/judge/core.py:74:class KeySealed(JudgeError):
+03-pipelines/judge/core.py:79:def root() -> Path:
+03-pipelines/judge/core.py:83:def judges_dir() -> Path:
+03-pipelines/judge/core.py:87:def runs_dir() -> Path:
+03-pipelines/judge/core.py:91:def escrow_dir() -> Path:
+03-pipelines/judge/core.py:95:def blind_dir() -> Path:
+03-pipelines/judge/core.py:99:def rel(path: str | Path) -> str:
+03-pipelines/judge/core.py:141:def _hyphenate(m: re.Match) -> str:
+03-pipelines/judge/core.py:145:def _underscore_hits(text: str) -> list[re.Match]:
+03-pipelines/judge/core.py:155:def lint_text(text: str) -> list[str]:
+03-pipelines/judge/core.py:177:def _alias_for(matched: str) -> str:
+03-pipelines/judge/core.py:191:def redact_text(text: str) -> tuple[str, int]:
+03-pipelines/judge/core.py:229:def png_metadata_chunks(data: bytes) -> list[str]:
+03-pipelines/judge/core.py:245:def _strip_image(src: Path, dst: Path) -> None:
+03-pipelines/judge/core.py:255:def _strip_video(src: Path, dst: Path) -> None:
+03-pipelines/judge/core.py:265:def tree_digest(folder: Path) -> str:
+03-pipelines/judge/core.py:271:def source_digest(path: Path) -> str:
+03-pipelines/judge/core.py:278:class ItemSpec:
+03-pipelines/judge/core.py:285:def _read_text(p: Path) -> str:
+03-pipelines/judge/core.py:289:def _frame_files(folder: Path) -> list[Path]:
+03-pipelines/judge/core.py:293:def materialise_item(spec: ItemSpec, dest: Path, modality: str) -> dict:
+03-pipelines/judge/core.py:343:def lint_folder(folder: Path) -> list[dict]:
+03-pipelines/judge/core.py:373:def pack_sha256(judge_dir: Path) -> str:
+03-pipelines/judge/core.py:379:def _stream(secret: [REDACTED] nonce: bytes, n: int) -> bytes:
+03-pipelines/judge/core.py:391:def seal_key(key: dict, pack_id: str) -> dict:
+03-pipelines/judge/core.py:413:def _unseal_key(blob: dict, pack_id: str) -> dict:
+03-pipelines/judge/core.py:433:def _entry_hash(e: dict) -> str:
+03-pipelines/judge/core.py:437:def ledger_read(pack: Path) -> list[dict]:
+03-pipelines/judge/core.py:448:def ledger_verify(rows: list[dict]) -> tuple[bool, str]:
+03-pipelines/judge/core.py:462:def _pack_lock(pack: Path):
+03-pipelines/judge/core.py:476:def ledger_append(pack: Path, event: str, data: dict, *, at: str | None = None) -> dict:
+03-pipelines/judge/core.py:481:def _ledger_append_locked(pack: Path, event: str, data: dict, *, at: str | None = None) -> dict:
+03-pipelines/judge/core.py:498:def stage_dir(pack_id: str) -> Path:
+03-pipelines/judge/core.py:505:def _discard(pack_dir: Path, pack_id: str) -> None:
+03-pipelines/judge/core.py:520:def _vtt_cues(text: str) -> list[tuple[float, float]]:
+03-pipelines/judge/core.py:530:def video_evidence_problems(item_dir: Path, *, need_timed_transcript: bool) -> list[str]:
+03-pipelines/judge/core.py:591:class PositionError(ValueError):
+03-pipelines/judge/core.py:602:def _norm(s: str) -> str:
+03-pipelines/judge/core.py:606:def item_extent(item_dir: Path) -> dict:
+03-pipelines/judge/core.py:631:def extents_for_judge(judge_dir: Path) -> dict[str, dict]:
+03-pipelines/judge/core.py:636:def _as_seconds(txt: str) -> float | None:
+03-pipelines/judge/core.py:650:def position_fraction(at: Any, ext: dict, *, for_last_third: bool = False) -> float:
+03-pipelines/judge/core.py:747:def new_pack_id(kind: str, type_: str) -> str:
+03-pipelines/judge/core.py:751:def build_pack(*, pack_dir: Path, type_: str, modality: str, brief: str, items: list[ItemSpec],
+03-pipelines/judge/core.py:792:def _build_pack_inner(*, pack_dir, pack_id, seed, rng, type_, modality, brief, items, roles, judges, kind,
+03-pipelines/judge/core.py:869:def load_pack(pack: Path) -> dict:
+03-pipelines/judge/core.py:877:def _words(s: str) -> int:
+03-pipelines/judge/core.py:881:def validate_ballot(ballot: dict, *, labels: list[str], extents: dict[str, dict]) -> list[str]:
+03-pipelines/judge/core.py:946:def ballot_means(ballot: dict) -> dict[str, float]:
+03-pipelines/judge/core.py:951:def lock_ballot(pack: Path, judge: str, ballot: dict, *, meta: dict | None = None) -> dict:
+03-pipelines/judge/core.py:992:def _escrow_secret(pack_id: str) -> bytes | None:
+03-pipelines/judge/core.py:997:def _event_mac(pack_id: str, *parts: str) -> str | None:
+03-pipelines/judge/core.py:1006:def _lock_mac(pack_id: str, judge: str, ballot_sha256: str) -> str | None:
+03-pipelines/judge/core.py:1010:def narrow_pack(pack: Path, dropped: list[str]) -> dict:
+03-pipelines/judge/core.py:1019:def _labels_for_judge_pack(pack: Path, judge: str) -> list[str]:
+03-pipelines/judge/core.py:1026:def locked_judges(pack: Path) -> dict[str, str]:
+03-pipelines/judge/core.py:1035:def narrowed_judges(pack: Path) -> set[str]:
+03-pipelines/judge/core.py:1048:def sealed_pack_hashes(pack: Path, key: dict, rows: list[dict] | None = None) -> dict[str, str]:
+03-pipelines/judge/core.py:1066:def open_key(pack: Path, *, allow_narrowed: bool = False) -> dict:
+03-pipelines/judge/core.py:1119:def key_roster_rows(key: dict) -> list[dict]:
+03-pipelines/judge/core.py:1123:def tree_files(folder: Path) -> dict[str, str]:
+03-pipelines/judge/core.py:1128:def check_pack(pack: Path, *, candidate_path: Path | None = None, active: dict[str, list[str]] | None = None,
+{
+  "brief_sha256": "50ba4830f0993d23f77162ceed58b30644c1736b56c3b4f1156446397099e3b4",
+  "created_at": "2026-11-19T13:04:19.898Z",
+  "expected_judges": [
+    {
+      "family": "google",
+      "judge": "carbon"
+    },
+    {
+      "family": "xai",
+      "judge": "grok"
+    },
+    {
+      "family": "anthropic",
+      "judge": "opus"
+    },
+    {
+      "family": "openai",
+      "judge": "sol"
+    }
+  ],
+  "item_count": 6,
+  "judge_pack_sha256": {
+    "carbon": "edb01d8c513563607e33de77721f4da2ec45de0c97c2e336dd6ec5f39625a56a",
+    "grok": "ef4580dc2df4ccdba12cb0aaf113c415bead0db64a7c04066857d859eb17c85a",
+    "opus": "917ff9c2878685f3d40b59c07e5f91fd942206721c81414dd058807efa193595",
+    "sol": "d75d093ed2ec56e57bd501c577b4fa1e7a2422914850865d8a20feeab9bbdd98"
+  },
+  "key_commitment": "7fc5189707a85c42960004f02d9fc091b1908d19dd8f41fdb6c08681bf82495c",
+  "kind": "calibration",
+  "lint": {
+    "findings": 0,
+    "ok": true,
+    "terms_checked": 51
+  },
+  "modality": "frames",
+  "pack_id": "calibration-video-9e5aa671",
+  "redactions": 0,
+  "type": "video"
+}
+[
+  [
+    "family",
+    "inputs_consumed",
+    "items",
+    "judge",
+    "meta",
+    "modality",
+    "model",
+    "pack_id",
+    "pack_sha256",
+    "ranking",
+    "run_id"
+  ],
+  [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+  ]
+]
+
+exec
+/bin/zsh -lc "rg -n -i 'ask|analytics|composio|codex|tunnel|relay|cloud|checkout|PINNED' 02-stack/openmausbot/pilot.py | head -42 && rg -li 'openmausbot|mausbot' 03-pipelines --glob '*.py' && true" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
+6:    pilot.py apply    apply team.yaml, set "Sending on your behalf" to Ask, register the inert sink, probe the
+13:Everything the pilot owns lives under STATE (outside the repo). The server runs from the pinned checkout
+31:PINNED_HEAD = "64b245bd83fa27c051e01447589388746ef86020"
+41:# Every engine instance OpenMausBot ships (driver ids read from server/instance-fleets.ts at the pinned head).
+43:    "chatgpt": "codex", "cursor": "cursorAgent", "githubCopilot": "copilotAgent", "commandCode": "commandCodeAgent",
+49:    "grok": "grokAgent", "kimi": "kimiAgent", "droid": "droidAgent", "claude": "claudeAgent", "codex": "codex",
+52:ENABLED_ENGINES = ("claude",)            # codex is allowed by the plan but off: it has no token-cap hook here
+95:    os.umask(0o077)
+303:    GAP is a named condition the pinned product cannot enforce (printed every time, never counted as a pass).
+314:    add("pinned head, clean tree", obs.get("head") == PINNED_HEAD and not obs.get("dirty"),
+321:        add(f"{n}: approval ask", b.get("approvalMode") == "ask", f"approvalMode={b.get('approvalMode')}")
+322:        add(f"{n}: sending on your behalf = ask", (b.get("outbound") or {}).get("policy") == "ask", f"outbound={b.get('outbound')}")
+335:    add("no managed Composio", not (cfg.get("composio") or {}).get("configured"), json.dumps(cfg.get("composio"))[:120])
+336:    add("no Cloud or Boat", not (cfg.get("box") or {}).get("configured") and not (cfg.get("vps") or {}).get("configured")
+337:        and not cfg.get("cloudStarter"), json.dumps({"box": cfg.get("box"), "vps": cfg.get("vps"), "cloudStarter": cfg.get("cloudStarter")}))
+343:    add("no --tunnel or --relay", "--tunnel" not in cmd and "--relay" not in cmd and "openmausbot.ts" in cmd, cmd.strip()[-120:])
+384:    out.append(("analytics: opt-out before the UI loads", "GAP",
+386:                "(src/lib/analytics.ts, docs/analytics.md); the pinned server has no switch for it and the pin is not edited. "
+387:                "Mitigation: nothing opens the UI unattended; the person turns Settings, General, Usage analytics off first"))
+420:                st, _ = api("PATCH", f"/api/bots/{b['id']}", {"outbound": {"policy": "ask"}})
+421:                print(f"outbound ask for {b['name']}: http {st}")
+03-pipelines/verify/astra.py
+03-pipelines/verify/tests/test_verify.py
+
+exec
+/bin/zsh -lc "jq -c 'keys' 08-audit/judge-runs/calibration-video-20261119T130418-3/sealed/key.opened.json && head -c 1700 08-audit/judge-runs/calibration-video-20261119T130418-3/ballots/sol.json && jq -c '.types.aeo.judges|keys' 08-audit/acceptance-01/blind/calibration.json && ls -la 08-audit/acceptance-01/blind/script/day1-who-we-are-r3 && jq -c '{keys:keys,sample:(.maps//.mapping // .key // .) | tostring | .[0:1150]}' 08-audit/acceptance-01/blind/script/day1-who-we-are-r3/pack/sealed/key.opened.json && rg -n 'test_.*(lint|hash|ballot|remov|delet|seal)' 03-pipelines/judge/tests" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
+["brief_sha256","candidate_role","items","judge_pack_sha256","kind","labels","modality","pack_id","roster","seed","type"]
+{
+  "family": "openai",
+  "inputs_consumed": {
+    "images_attached": 42,
+    "items": 6,
+    "modality": "frames"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": 1,
+          "note": "'Company Name' is a placeholder and gives no subject or reason to stay; the transcript could not be opened, so the spoken opening is unverified."
+        },
+        "pacing_structure": {
+          "at": 6,
+          "note": "The samples at 8, 14 and 20 seconds replace section headings without developing an explanation; 26 seconds adds only thanks."
+        },
+        "phone_readability": {
+          "at": 5,
+          "note": "'Why Choose Us' is large, dark and safely inset; the minor limitation is that every heading has identical emphasis."
+        },
+        "truthful_proof": {
+          "at": 4,
+          "note": "'Our Services' names a section without showing a service, product, customer or actual step."
+        },
+        "visual_continuity": {
+          "at": 4,
+          "note": "Frames 4 and 6 repeat the same border, typography and placement, but the system is entirely generic."
+        },
+        "voice": {
+          "at": 3,
+          "note": "'Our Values' supplies no actual belief or personal detail. This score is provisional because the transcript could not be opened."
+        }
+      },
+      "last_third": "'Contact Us' leads to 'Thank You', but neither card provides a contact method or concrete next step.",
+      "last_third_at": 7,
+      "saw": "Seven white cards with blue borders show centered headings from 'Company Name' to 'Thank You'.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_["carbon","grok","opus","sol"]
+total 16
+drwxr-xr-x@ 4 zero-suminc.  staff   128 Nov 19 17:32 .
+drwxr-xr-x@ 6 zero-suminc.  staff   192 Nov 19 17:23 ..
+drwxr-xr-x@ 8 zero-suminc.  staff   256 Nov 19 17:24 pack
+-rw-------@ 1 zero-suminc.  staff  5000 Nov 19 17:32 verdict.json
+{"keys":["brief_sha256","candidate_role","items","judge_pack_sha256","kind","labels","modality","pack_id","roster","seed","type"],"sample":"{\"brief_sha256\":\"36a430e20cb6598f3860361af6a4462c3d03dd2ea020dd39c799cb47a21b5326\",\"candidate_role\":\"candidate\",\"items\":{\"candidate\":{\"note\":\"day1-who-we-are-r3\",\"redactions\":0,\"shown\":{\"content.txt\":\"826fb8ed8b33e97e52172afc1c59308f48c644220c9d81cd2e55e29e1a52b140\"},\"source_path\":\"07-outputs/acceptance-01/week/day-01.md\",\"source_sha256\":\"826fb8ed8b33e97e52172afc1c59308f48c644220c9d81cd2e55e29e1a52b140\"},\"comparison\":{\"note\":\"matched comparison cut\",\"redactions\":0,\"shown\":{\"content.txt\":\"d80a1f41eb7dec2cff4139dd676f2dfbcb85886552bd87fa1e3e950f3bbb938e\"},\"source_path\":\"/private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/p2/script/m/comparison.txt\",\"source_sha256\":\"d80a1f41eb7dec2cff4139dd676f2dfbcb85886552bd87fa1e3e950f3bbb938e\"},\"slop-1\":{\"note\":\"slop control\",\"redactions\":0,\"shown\":{\"content.txt\":\"b5378e8083605df735d5c812ff9ed66211267eb8535da5d4d54d38a7d8788318\"},\"source_path\":\"/private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/p2/script/m/slop-1.txt\",\"source_sha256\":\"b5378e8083605df735d5c812ff9ed66211267eb8535da5d4d54d38a7d8788318\"},\"s"}
+03-pipelines/judge/tests/test_pack_gates.py:12:    def test_lint_finds_vendor_model_and_meta_names(self):
+03-pipelines/judge/tests/test_pack_gates.py:17:    def test_lint_clean_text_passes(self):
+03-pipelines/judge/tests/test_pack_gates.py:20:    def test_redaction_leaves_nothing_for_the_lint(self):
+03-pipelines/judge/tests/test_pack_gates.py:70:    def test_key_refused_before_any_ballot(self):
+03-pipelines/judge/tests/test_pack_gates.py:94:    def test_a_ballot_never_changes_once_locked(self):
+03-pipelines/judge/tests/test_pack_gates.py:124:    def test_removing_one_ballot_fails(self):
+03-pipelines/judge/tests/test_pack_gates.py:131:    def test_one_judge_never_scoring_keeps_the_key_sealed_and_fails(self):
+03-pipelines/judge/tests/test_pack_gates.py:137:    def test_changing_the_candidate_file_changes_the_hash_and_fails(self):
+03-pipelines/judge/tests/test_pack_gates.py:146:    def test_the_real_candidate_file_passes_the_hash_check(self):
+03-pipelines/judge/tests/test_pack_gates.py:165:    def test_ballot_edit_after_lock_fails(self):
+03-pipelines/judge/tests/test_review_fixes.py:27:    def test_forged_ballot_with_recomputed_chain_fails(self):
+03-pipelines/judge/tests/test_review_fixes.py:78:    def test_deleted_candidate_source_fails_without_candidate_path(self):
+03-pipelines/judge/tests/test_review_fixes.py:96:    def test_judges_see_the_snapshot_that_was_hashed(self):
+03-pipelines/judge/tests/test_review_fixes.py:154:    def test_pack_lint_looks_at_each_judge_folder_not_the_judge_names(self):
+03-pipelines/judge/tests/test_p10_review.py:51:    def test_empty_expected_judges_and_no_locks_leaves_the_key_sealed(self):
+03-pipelines/judge/tests/test_p10_review.py:90:    def test_open_refuses_when_a_ballot_file_changed_after_the_lock(self):
+03-pipelines/judge/tests/test_p10_review.py:472:    def test_a_current_key_returns_its_own_hashes(self):
+03-pipelines/judge/tests/test_p10_review.py:476:    def test_a_legacy_key_takes_the_hashes_of_the_ledger_row_that_commits_to_it(self):
+
+exec
+/bin/zsh -lc "jq -c 'select(.pipeline==\"ops\" and .event==\"end\" and (.data.quiet==true))|[.step,.slot_date,.data.model_calls,.status]' data/runs.jsonl | sort -u | tail -12 && cat 03-pipelines/ops/slots.py && sed -n '420,504p' 03-pipelines/ops/runner.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
+["brief","2026-11-19",0,"skipped"]
 """Logical slots: pure date maths, no clock reads and no files.
 
 A slot is one scheduled occurrence of a job, named by its local date (daily and weekly jobs) or by its
@@ -4047,524 +3719,15 @@ def plan_catch_up(job: Job, now: datetime, watermark: str | None) -> dict:
     if age_h > job.catch_up_h:
         return {"action": "expired", "slot": key, "missed": missed, "age_h": round(age_h, 2)}
     return {"action": "run", "slot": key, "missed": missed, "age_h": round(age_h, 2)}
-"""Per-job state: the slot watermark that makes a job idempotent and lets it catch up once.
-
-The state lives outside the repo (the git tree must stay clean), in
-`~/.local/state/zs-agent-business/ops/<root id>/<job>.json`. `ZS_OPS_STATE_DIR` overrides it (tests do).
-The runs table is the durable record; the state file is the fast path, and `rebuild_from_runs` restores
-a lost state file from `ok` end rows, so deleting the file loses nothing.
-"""
-from __future__ import annotations
-
-import fcntl
-import hashlib
-import json
-import os
-import tempfile
-from contextlib import contextmanager
-from datetime import datetime, timezone
-from pathlib import Path
-from typing import Iterator
-
-from _lib.atomic import atomic_write_bytes
-
-
-def root_id(root: Path) -> str:
-    return hashlib.sha256(str(Path(root).resolve()).encode()).hexdigest()[:10]
-
-
-def state_dir(root: Path) -> Path:
-    override = os.environ.get("ZS_OPS_STATE_DIR")
-    base = Path(override) if override else Path.home() / ".local" / "state" / "zs-agent-business" / "ops"
-    d = base if override else base / root_id(root)
-    d.mkdir(parents=True, exist_ok=True)
-    return d
-
-
-def log_dir(root: Path) -> Path:
-    override = os.environ.get("ZS_OPS_LOG_DIR")
-    d = Path(override) if override else Path.home() / "Library" / "Logs" / "zs-agent-business" / "ops" / root_id(root)
-    d.mkdir(parents=True, exist_ok=True)
-    return d
-
-
-def _path(root: Path, job: str) -> Path:
-    return state_dir(root) / f"{job}.json"
-
-
-def blank(job: str) -> dict:
-    return {"job": job, "watermark": None, "watermark_at": None, "last_success_at": None, "last_status": None,
-            "last_attempt_slot": None, "last_attempt_at": None, "missed": [], "seen": {}, "inbox_hash": None,
-            "installed_at": None}
-
-
-def load(root: Path, job: str) -> dict:
-    p = _path(root, job)
-    try:
-        data = json.loads(p.read_text(encoding="utf-8"))
-        if isinstance(data, dict):
-            return {**blank(job), **data}
-    except (OSError, json.JSONDecodeError):
-        pass
-    return blank(job)
-
-
-def save(root: Path, job: str, state: dict) -> None:
-    atomic_write_bytes(_path(root, job), (json.dumps(state, indent=2, sort_keys=True) + "\n").encode("utf-8"))
-
-
-@contextmanager
-def job_lock(root: Path, job: str) -> Iterator[bool]:
-    """Yield True when this process holds the job's lock, False when another run holds it."""
-    fd = os.open(state_dir(root) / f"{job}.lock", os.O_RDWR | os.O_CREAT, 0o644)
-    got = False
-    try:
-        try:
-            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
-            got = True
-        except BlockingIOError:
-            got = False
-        yield got
-    finally:
-        if got:
-            fcntl.flock(fd, fcntl.LOCK_UN)
-        os.close(fd)
-
-
-def utc_iso() -> str:
-    return datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
-
-
-def mark_success(root: Path, job: str, state: dict, slot: str, missed: list[str], **extra) -> dict:
-    state.update({"watermark": slot, "watermark_at": utc_iso(), "last_success_at": utc_iso(), "last_status": "ok",
-                  "last_attempt_slot": slot, "last_attempt_at": utc_iso(), "missed": missed[-50:]})
-    state.update(extra)
-    save(root, job, state)
-    return state
-
-
-def mark_attempt(root: Path, job: str, state: dict, slot: str, status: str) -> dict:
-    state.update({"last_attempt_slot": slot, "last_attempt_at": utc_iso(), "last_status": status})
-    save(root, job, state)
-    return state
-
-
-def completion_rows(job: str, store) -> list[dict]:
-    """The durable completion records of a job, oldest first: `end` rows that closed a slot (data.complete),
-    plus older rows from before the flag (status ok, not a dry run or drill). Step rows and partial runs
-    never count."""
-    out = []
-    for row in store.read("runs", rehearsal=None):
-        if row.get("pipeline") != "ops" or row.get("step") != job or row.get("event") != "end":
-            continue
-        data = row.get("data") or {}
-        if data.get("dry_run") or data.get("drill") or data.get("step_done"):
-            continue
-        if "complete" in data:
-            if not data["complete"]:
-                continue
-        elif row.get("status") != "ok":
-            continue
-        out.append(row)
-    return sorted(out, key=lambda r: (r.get("finished_at") or r.get("started_at") or ""))
-
-
-def rebuild_from_runs(root: Path, job: str, store) -> dict:
-    """Rebuild every dedup fact of a job from its completion rows: the watermark (newest slot key), the
-    watched-file `seen` keys (union of every `seen_add`) and the `inbox_hash` of the newest completion."""
-    st = blank(job)
-    rows = completion_rows(job, store)
-    seen: dict[str, bool] = {}
-    for r in rows:
-        data = r.get("data") or {}
-        slot = r.get("slot_date")
-        if slot and (st["watermark"] is None or slot > st["watermark"]):
-            st["watermark"] = slot
-        for k in data.get("seen_add") or ():
-            seen[k] = True
-        if data.get("inbox_hash"):
-            st["inbox_hash"] = data["inbox_hash"]
-    st["seen"] = seen
-    if st["watermark"] or seen:
-        st["last_status"] = "rebuilt"
-    return st
-"""Run one scheduled job: pick the slot, skip what is done, run the steps, record rows, alert on failure.
-
-Rules (SPEC 3.6)
-  * Idempotent: the slot is finished once its watermark is saved; a repeat trigger exits 0 and does nothing.
-  * Catch-up once: after sleep, only the newest due slot runs; older ones are closed as `missed`.
-  * Every real run writes `runs` rows (start and end) with the slot date; a failure also posts ONE line to
-    #agent-alerts with the log path.
-  * A quiet scan makes no model call: steps that need work are skipped when the quiet check finds none.
-  * `--dry-run` writes rows (data.dry_run) and never touches the watermark; a repeat for the same slot
-    exits 0 without writing more. `--force-fail` is a drill: it fails on purpose, posts the alert tagged
-    `[drill]`, and never touches the watermark.
-"""
-from __future__ import annotations
-
-import hashlib
-import os
-import json
-import shlex
-import signal
-import subprocess
-import time
-from dataclasses import dataclass, field
-from datetime import datetime
-from pathlib import Path
-from typing import Callable
-
-from _lib import envsafe
-from _lib.data import Store
-from _lib.manifest import new_run_id
-from _lib.secrets_scan import redact
-
-from ops import alert as alert_mod
-from ops import slots, state as st
-from ops.jobs import Job, Step
-
-MEDIA_EXT = {".mov", ".mp4", ".m4v", ".mkv", ".avi", ".mxf", ".wav", ".m4a", ".aac", ".mp3", ".aiff", ".aif"}
-PARTIAL_SUFFIX = (".part", ".tmp", ".crdownload", ".download", ".partial")
-LOG_CAP = 2_000_000
-
-
-@dataclass
-class Outcome:
-    job: str
-    action: str                   # ran | done | idle | expired | busy | quiet | dry_run | already_dry | drill | not_built
-    status: str                   # ok | failed | skipped | idle
-    slot: str | None = None
-    exit_code: int = 0
-    detail: dict = field(default_factory=dict)
-
-
-# ---- quiet checks ----------------------------------------------------------------------------
-def watch_listing(root: Path, job: Job, now: float | None = None) -> tuple[dict[str, dict], dict[str, dict]]:
-    """(all files, files that are old enough to count) in the watched folder, keyed `name|size|mtime_ns`."""
-    base = (root / (job.watch_path or "")).resolve()
-    allf: dict[str, dict] = {}
-    stable: dict[str, dict] = {}
-    if not base.is_dir():
-        return allf, stable
-    now = now if now is not None else time.time()
-    for p in sorted(base.rglob("*")):
-        if not p.is_file() or p.name.startswith(".") or p.suffix.lower() not in MEDIA_EXT or p.name.endswith(PARTIAL_SUFFIX):
-            continue
-        s = p.stat()
-        key = f"{p.relative_to(base).as_posix()}|{s.st_size}|{s.st_mtime_ns}"
-        rec = {"path": p.relative_to(base).as_posix(), "size": s.st_size}
-        allf[key] = rec
-        if now - s.st_mtime >= job.settle_s:
-            stable[key] = rec
-    return allf, stable
-
-
-def inbox_hash(root: Path) -> str:
-    p = root / "data" / "inbox.txt"
-    try:
-        text = p.read_text(encoding="utf-8")
-    except OSError:
-        return "absent"
-    lines = [ln.strip() for ln in text.splitlines() if ln.strip() and not ln.lstrip().startswith("#")]
-    return "empty" if not lines else hashlib.sha256("\n".join(lines).encode()).hexdigest()[:16]
-
-
-def quiet_check(root: Path, job: Job, state: dict) -> tuple[bool, dict]:
-    """True when there is no work for the steps that need it. Reads files only: never a model."""
-    if job.quiet == "inbox_unchanged":
-        h = inbox_hash(root)
-        quiet = h in ("absent", "empty") or h == state.get("inbox_hash")
-        return quiet, {"inbox_hash": h}
-    if job.quiet == "new_files":
-        _, stable = watch_listing(root, job)
-        new = [k for k in stable if k not in state.get("seen", {})]
-        return not new, {"new_files": [stable[k]["path"] for k in new]}
-    return False, {}
-
-
-# ---- helpers ---------------------------------------------------------------------------------
-def engine_cmd(root: Path) -> list[str]:
-    override = os.environ.get("ZS_OPS_ENGINE_CMD")
-    return shlex.split(override) if override else [str(root / "bin" / "engine")]
-
-
-def pipeline_built(root: Path, pipeline: str) -> bool:
-    return (root / "03-pipelines" / pipeline / "cli.py").is_file()
-
-
-def model_call_count(store: Store) -> int:
-    return sum(1 for r in store.read("runs", rehearsal=None) if r.get("event") == "model_call")
-
-
-def _row(store: Store, job: Job, run_id: str, event: str, status: str, slot: str | None, started_at: str,
-         *, data: dict | None = None, error: str | None = None, log_path: str | None = None,
-         exit_code: int | None = None, duration_s: float | None = None, rehearsal: bool = False, key_extra: str = "") -> dict:
-    row: dict = {"run_id": run_id, "pipeline": "ops", "step": job.name, "event": event, "status": status,
-                 "started_at": started_at}
-    if slot:
-        row["slot_date"] = slot
-    if data is not None:
-        row["data"] = data
-    if error:
-        row["error"] = redact(error)[:500]
-    if log_path:
-        row["log_path"] = log_path
-    if exit_code is not None:
-        row["exit_code"] = exit_code
-    if duration_s is not None:
-        row["duration_s"] = round(duration_s, 3)
-    if event == "end":
-        row["finished_at"] = st.utc_iso()
-    return store.append("runs", row, rehearsal=rehearsal, idempotency_key=f"{run_id}:{job.name}:{event}{key_extra}").row
-
-
-def _expand(step: Step, slot: str) -> list[str]:
-    return [a.replace("{slot}", slot) for a in step.argv]
-
-
-def _attempt_no(store: Store, job: Job, slot: str, *, dry: bool) -> int:
-    n = 0
-    for r in store.read("runs", rehearsal=None):
-        if r.get("pipeline") == "ops" and r.get("step") == job.name and r.get("slot_date") == slot and r.get("event") == "start":
-            if bool((r.get("data") or {}).get("dry_run")) == dry:
-                n += 1
-    return n + 1
-
-
-def _has_dry_run(store: Store, job: Job, slot: str) -> bool:
-    return any(r.get("pipeline") == "ops" and r.get("step") == job.name and r.get("slot_date") == slot
-               and r.get("event") == "end" and r.get("status") == "ok" and (r.get("data") or {}).get("dry_run")
-               for r in store.read("runs", rehearsal=None))
-
-
-def _group_alive(pgid: int) -> bool:
-    try:
-        os.killpg(pgid, 0)
-        return True
-    except ProcessLookupError:
-        return False
-    except PermissionError:
-        return True
-
-
-def _terminate_group(pgid: int, proc: subprocess.Popen | None = None, grace: float = 3.0) -> None:
-    """End every process of the child's group: TERM, a short grace, then KILL; reap the leader."""
-    try:
-        os.killpg(pgid, signal.SIGTERM)
-    except ProcessLookupError:
-        return
-    end = time.monotonic() + grace
-    while time.monotonic() < end:
-        if proc is not None:
-            proc.poll()
-        if not _group_alive(pgid):
-            return
-        time.sleep(0.05)
-    try:
-        os.killpg(pgid, signal.SIGKILL)
-    except ProcessLookupError:
-        pass
-    if proc is not None:
-        try:
-            proc.wait(timeout=5)
-        except subprocess.TimeoutExpired:
-            pass
-    end = time.monotonic() + 5
-    while time.monotonic() < end and _group_alive(pgid):
-        time.sleep(0.05)
-
-
-def _run_child(root: Path, job: Job, step: Step, slot: str, log_path: Path, extra_env: dict,
-               timeout_s: float | None = None) -> tuple[int, str]:
-    """Run one engine step in its own process group. On timeout, and after a normal exit, every process of
-    the group is ended and reaped before this returns, so the job lock is never released over live work."""
-    argv = [*engine_cmd(root), *_expand(step, slot)]
-    env = envsafe.tool_env()
-    env.update({"ZS_ENGINE_ROOT": str(root), "ZS_OPS_JOB": job.name, "ZS_OPS_SLOT": slot, **extra_env})
-    limit = timeout_s if timeout_s is not None else min(step.timeout_s, job.timeout_s)
-    t0 = time.monotonic()
-    proc = None
-    try:
-        proc = subprocess.Popen(argv, cwd=str(root), env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
-                                stderr=subprocess.PIPE, text=True, errors="replace", start_new_session=True)
-        try:
-            so, se = proc.communicate(timeout=limit)
-            rc = proc.returncode
-        except subprocess.TimeoutExpired:
-            _terminate_group(proc.pid, proc)
-            try:
-                so, se = proc.communicate(timeout=10)
-            except subprocess.TimeoutExpired:
-                so, se = "", ""
-            rc = 124
-            so = f"timeout after {limit}s\n" + (so or "")
-        out = (so or "") + (("\n[stderr]\n" + se) if se else "")
-    except OSError as exc:
-        rc, out = 127, f"{type(exc).__name__}: {exc}"
-    finally:
-        if proc is not None:
-            _terminate_group(proc.pid, proc, grace=1.0)       # descendants that outlived the leader
-    text = redact(out)[-LOG_CAP:]
-    with open(log_path, "a", encoding="utf-8") as fh:
-        fh.write(f"$ engine {' '.join(_expand(step, slot))}\n[exit {rc} in {time.monotonic() - t0:.1f}s]\n{text}\n")
-    return rc, text
-
-
-def _tail_reason(text: str) -> str:
-    lines = [ln.strip() for ln in text.splitlines() if ln.strip() and not ln.startswith("[")]
-    return lines[-1] if lines else "no output"
-
-
-# ---- the run ---------------------------------------------------------------------------------
-def run_job(job: Job, root: Path, *, now: datetime | None = None, dry_run: bool = False, drill: bool = False,
-            slot: str | None = None, force: bool = False, store: Store | None = None,
-            alert_fn: Callable[..., dict] | None = None, log: Callable[[str], None] = lambda m: None) -> Outcome:
-    root = Path(root).resolve()
-    now = now or datetime.now()
-    store = store or Store(root)
-    alert_fn = alert_fn or alert_mod.send
-    with st.job_lock(root, job.name) as got:
-        if not got:
-            return Outcome(job.name, "busy", "skipped", detail={"reason": "another run of this job holds the lock"})
-        state = st.load(root, job.name)
-        if not dry_run and not drill:
-            state = _reconcile(root, job, store, state)
-        return _run_locked(job, root, now, state, store, dry_run, drill, slot, force, alert_fn, log)
-
-
-def _reconcile(root: Path, job: Job, store: Store, state: dict) -> dict:
-    """On every trigger, fold the durable completion rows into the state file. A crash between the `end` row
-    and the state save, or a deleted state file, then loses nothing: the watermark, the watched-file `seen`
-    keys and the inbox hash all come back from the runs table."""
-    rebuilt = st.rebuild_from_runs(root, job.name, store)
-    new = dict(state)
-    changed = False
-    rw, sw = rebuilt.get("watermark"), state.get("watermark")
-    if job.kind != "watch" and rw and (sw is None or rw > sw):
-        new["watermark"] = rw
-        if rebuilt.get("inbox_hash"):
-            new["inbox_hash"] = rebuilt["inbox_hash"]
-        new["last_status"] = "reconciled"
-        changed = True
-    elif sw is None and rebuilt.get("inbox_hash") and not state.get("inbox_hash"):
-        new["inbox_hash"] = rebuilt["inbox_hash"]
-        changed = True
-    seen = dict(state.get("seen") or {})
-    missing = [k for k in rebuilt.get("seen", {}) if k not in seen]
-    if missing:
-        seen.update({k: True for k in missing})
-        new["seen"] = seen
-        changed = True
-    if changed:
-        st.save(root, job.name, new)
-    return new
-
-
-def _choose(job: Job, root: Path, now: datetime, state: dict, slot: str | None, manual: bool) -> tuple[dict, dict]:
-    """(plan, extra info). `manual` (dry run, drill, --slot) skips the watermark comparison."""
-    if job.kind == "watch":
-        allf, stable = watch_listing(root, job)
-        new = {k: v for k, v in stable.items() if k not in state.get("seen", {})}
-        if slot:
-            return {"action": "run", "slot": slot, "missed": []}, {"new_keys": list(new)}
-        if not new:
-            return {"action": "idle", "slot": None, "missed": []}, {}
-        key = "drop-" + hashlib.sha256("\n".join(sorted(new)).encode()).hexdigest()[:12]
-        return {"action": "run", "slot": key, "missed": []}, {"new_keys": list(new)}
-    if slot:
-        return {"action": "run", "slot": slot, "missed": []}, {}
-    if manual:
-        due = slots.due_slots(job, now)
-        if not due:
-            return {"action": "idle", "slot": None, "missed": []}, {}
-        return {"action": "run", "slot": slots.slot_key(job, due[-1]), "missed": []}, {}
-    return slots.plan_catch_up(job, now, state.get("watermark")), {}
-
-
-def _step_input(step: Step, slot: str, qinfo: dict) -> str:
-    """Identity of a step's input: its argv and, for a step that works on fresh input, what the quiet check saw."""
-    basis = [_expand(step, slot), qinfo if step.needs_work else None]
-    return hashlib.sha256(json.dumps(basis, sort_keys=True, default=str).encode()).hexdigest()[:16]
-
-
-def _done_steps(store: Store, job: Job, slot: str) -> dict[int, str]:
-    """idx -> input id of every step of this job and slot that already finished ok (real runs only)."""
-    out: dict[int, str] = {}
-    for r in store.read("runs", rehearsal=None):
-        if r.get("pipeline") == "ops" and r.get("step") == job.name and r.get("event") == "end" and r.get("slot_date") == slot:
-            done = (r.get("data") or {}).get("step_done")
-            if done and r.get("status") == "ok":
-                out[int(done["idx"])] = done["input"]
-    return out
-
-
-def _write_step_done(store: Store, job: Job, run_id: str, slot: str, started: str, idx: int, step: Step, inp: str) -> None:
-    store.append("runs", {"run_id": run_id, "pipeline": "ops", "step": job.name, "event": "end", "status": "ok",
-                          "slot_date": slot, "started_at": started, "finished_at": st.utc_iso(),
-                          "data": {"step_done": {"idx": idx, "pipeline": step.pipeline, "input": inp}}},
-                 idempotency_key=f"{run_id}:{job.name}:step{idx}")
-
-
-def _run_locked(job, root, now, state, store, dry_run, drill, slot, force, alert_fn, log) -> Outcome:
-    manual = dry_run or drill or bool(slot)
-    plan, info = _choose(job, root, now, state, slot, manual)
-    action, slot_key, missed = plan["action"], plan["slot"], plan.get("missed", [])
-    if action in ("idle", "done"):
-        return Outcome(job.name, action, "idle", slot_key, detail={"watermark": state.get("watermark")})
-    started = st.utc_iso()
-    if action == "expired":
-        run_id = new_run_id("ops")
-        _row(store, job, run_id, "end", "skipped", slot_key, started,
-             data={"expired": True, "complete": True, "missed": missed, "age_h": plan.get("age_h"),
-                   "catch_up_h": job.catch_up_h}, key_extra=":expired")
-        st.mark_success(root, job.name, state, slot_key, missed + [slot_key])
-        return Outcome(job.name, "expired", "skipped", slot_key, detail=plan)
-
-    if dry_run and not force and _has_dry_run(store, job, slot_key):
-        return Outcome(job.name, "already_dry", "ok", slot_key, detail={"reason": "dry run for this slot already recorded"})
-
-    quiet, qinfo = quiet_check(root, job, state)
-    real = not dry_run and not drill
-    done = _done_steps(store, job, slot_key) if real else {}
-    inputs = [_step_input(sp, slot_key, qinfo) for sp in job.steps]
-    outstanding = [i for i, sp in enumerate(job.steps)
-                   if done.get(i) != inputs[i] and not (sp.needs_work and quiet)]
-    if (real and not manual and outstanding and state.get("last_attempt_slot") == slot_key
-            and state.get("last_status") in ("not_built", "incomplete")
-            and all(not pipeline_built(root, job.steps[i].pipeline) for i in outstanding)):
-        # nothing changed since the last trigger: the missing pipelines are still missing. No rows, no alert.
-        return Outcome(job.name, "not_built", "skipped", slot_key,
-                       detail={"outstanding": [job.steps[i].pipeline for i in outstanding], "reason": "pipelines still not built"})
-
-    run_id = new_run_id("ops")
-    base_data = {"slot": slot_key, "missed": missed, "scheduled": bool(os.environ.get("ZS_OPS_SCHEDULED")),
-                 **({"dry_run": True} if dry_run else {}), **({"drill": True} if drill else {}), **qinfo}
-    attempt = _attempt_no(store, job, slot_key, dry=dry_run)
-    base_data["attempt"] = attempt
-
-    models_before = model_call_count(store)
-    t0 = time.monotonic()
-    log_path = st.log_dir(root) / f"{job.name}-{slot_key.replace(':', '')}-{run_id[-6:]}.log"
-    _row(store, job, run_id, "start", "started", slot_key, started, data=base_data)
-
-    steps_report: list[dict] = []
-    failed: str | None = None
-    for idx, step in enumerate(job.steps):
-        entry = {"argv": ["engine", *_expand(step, slot_key)], "models": step.models}
-        if real and done.get(idx) == inputs[idx]:
-            entry["status"] = "resumed_skip"             # finished ok in an earlier attempt for this slot and input
-        elif step.needs_work and quiet:
-            entry["status"] = "quiet_skip"
-        elif not pipeline_built(root, step.pipeline):
-            entry["status"] = "not_built"
-        elif dry_run:
-            entry["status"] = "would_run"
-        elif drill:
-            with open(log_path, "a", encoding="utf-8") as fh:
-                fh.write(f"[drill] forced failure of job {job.name} slot {slot_key}: no child command was run\n")
-            entry["status"] = "failed"
-            entry["error"] = "forced failure drill: no child command was run"
-            failed = entry["error"]
+                entry["status"] = "failed"
+                entry["error"] = _tail_reason(text)
+                failed = f"step '{step.pipeline}' day {entry['day_failed']} exit {rc}: {entry['error']}"
+            elif todo:
+                entry["status"] = "ok"
+                _write_step_done(store, job, run_id, slot_key, started, idx, step, inputs[idx])
+            else:
+                entry["status"] = "no_new_day"
+                entry["note"] = "new files only in days that already have a cut version; a change goes through `engine cut revise`"
         else:
             rc, text = _run_child(root, job, step, slot_key, log_path, {})
             entry["exit_code"] = rc
@@ -4641,323 +3804,658 @@ def _run_locked(job, root, now, state, store, dry_run, drill, slot, force, alert
     return Outcome(job.name, "quiet" if data["quiet"] else "ran", status, slot_key, detail={"steps": steps_report, "model_calls": delta})
 
 
-# ---- baseline at install ----------------------------------------------------------------------
-def baseline(job: Job, root: Path, now: datetime | None = None, store: Store | None = None) -> dict:
-    """Set the watermark to the newest slot already due, so installing a job never replays the past.
-    A completion row records it, so a lost state file restores the baseline too."""
-    root = Path(root).resolve()
-    now = now or datetime.now()
-    store = store or Store(root)
-    state = st.load(root, job.name)
-    slot = None
-    data: dict = {"baseline": True, "complete": True}
-    if job.kind == "watch":
-        allf, _ = watch_listing(root, job)
-        state["seen"] = {k: True for k in allf}
-        data["seen_add"] = list(allf)
+
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "sed -n '325,380p;1019,1066p;1066,1119p;1128,1325p' 03-pipelines/judge/core.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
+                redactions += k
+                atomic_write_text(dest / extra.name, text)
+                files.append({"name": extra.name, "sha256": sha256_file(dest / extra.name)})
+        elif src.suffix.lower() in (".png", ".jpg", ".jpeg"):
+            _strip_image(src, dest / "frames/001.png")
+            files.append({"name": "frames/001.png", "sha256": sha256_file(dest / "frames/001.png")})
+            atomic_write_json(dest / "timeline.json", [{"file": "frames/001.png", "t": None}])
+            files.append({"name": "timeline.json", "sha256": sha256_file(dest / "timeline.json")})
+        elif src.suffix.lower() in (".mp4", ".mov", ".webm") and modality == "video":
+            _strip_video(src, dest / "video.mp4")
+            files.append({"name": "video.mp4", "sha256": sha256_file(dest / "video.mp4")})
+        else:
+            raise JudgeError(f"{spec.role}: {src} is not a frames folder, an image or a video for modality {modality}")
     else:
-        due = slots.due_slots(job, now)
-        if due:
-            slot = state["watermark"] = slots.slot_key(job, due[-1])
-        if job.quiet == "inbox_unchanged":
-            state["inbox_hash"] = data["inbox_hash"] = inbox_hash(root)
-    state["installed_at"] = st.utc_iso()
-    run_id = new_run_id("ops")
-    _row(store, job, run_id, "end", "skipped", slot, st.utc_iso(), data=data, key_extra=":baseline")
-    st.save(root, job.name, state)
-    return state
+        raise JudgeError(f"unknown modality {modality!r}")
+    return {"kind": modality, "files": files, "redactions": redactions, "source_sha256": source_digest(src)}
+
+
+def lint_folder(folder: Path) -> list[dict]:
+    """Lint every file a judge can see: names, text, PNG metadata, video tags. Returns findings."""
+    findings: list[dict] = []
+    for p in sorted(folder.rglob("*")):
+        if not p.is_file():
+            continue
+        rel = p.relative_to(folder).as_posix()
+        for h in lint_text(rel):
+            findings.append({"file": rel, "kind": "name", "term": h})
+        suf = p.suffix.lower()
+        if suf in (".txt", ".md", ".vtt", ".json", ".eml", ".html"):
+            for h in lint_text(p.read_text("utf-8", errors="replace")):
+                findings.append({"file": rel, "kind": "text", "term": h})
+        elif suf == ".png":
+            chunks = png_metadata_chunks(p.read_bytes())
+            if chunks:
+                findings.append({"file": rel, "kind": "metadata", "term": ",".join(chunks)})
+        elif suf in (".mp4", ".mov", ".webm"):
+            r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format_tags:stream_tags",
+                                "-of", "json", str(p)], capture_output=True, text=True, timeout=60, check=False)
+            try:
+                tags = json.loads(r.stdout or "{}")
+            except json.JSONDecodeError:
+                tags = {}
+            flat = json.dumps(tags)
+            if re.search(r'"(?:title|comment|encoder|handler_name|description|artist)"\s*:\s*"[^"]', flat, re.I):
+                findings.append({"file": rel, "kind": "metadata", "term": "container tags"})
+    return findings
+
+
+def pack_sha256(judge_dir: Path) -> str:
+    """The digest of everything one judge was shown (brief, items, timeline)."""
+    return tree_digest(judge_dir)
+
+
+# ---- the sealed key -------------------------------------------------------------------------------
+def _stream(secret: [REDACTED] nonce: bytes, n: int) -> bytes:
+    out, ctr = b"", 0
+def _labels_for_judge_pack(pack: Path, judge: str) -> list[str]:
+    d = Path(pack) / "judges" / judge / "items"
+    if not d.is_dir():
+        raise JudgeError(f"no judge pack for {judge}")
+    return sorted(p.name for p in d.iterdir() if p.is_dir())
+
+
+def locked_judges(pack: Path) -> dict[str, str]:
+    """judge -> ballot sha256 for every lock event (first lock wins)."""
+    out: dict[str, str] = {}
+    for e in ledger_read(pack):
+        if e["event"] == "lock":
+            out.setdefault(e["data"]["judge"], e["data"]["ballot_sha256"])
+    return out
+
+
+def narrowed_judges(pack: Path) -> set[str]:
+    """Judges a calibration pack dropped for returning no ballot (a logged, authenticated `narrow` event)."""
+    out: set[str] = set()
+    pid = load_pack(pack)["pack_id"]
+    for e in ledger_read(pack):
+        if e["event"] == "narrow":
+            dropped = sorted(e["data"].get("dropped_for_no_ballot", []))
+            want = _event_mac(pid, "narrow", pid, ",".join(dropped))
+            if want and hmac.compare_digest(str(e["data"].get("mac") or ""), want):
+                out |= set(dropped)
+    return out
+
+
+def sealed_pack_hashes(pack: Path, key: dict, rows: list[dict] | None = None) -> dict[str, str]:
+    """The judge-folder hashes sealed at pack time. A key sealed by the current packer carries them (`judge_pack_sha256`). A
+    legacy key (packs made before the packer sealed them) has no such field: its hashes are the ones in the pack row of the
+    hash-chained ledger, accepted only when that row commits to exactly this key (its `key_commitment` is the SHA-256 of the
+    key's own canonical bytes), so a legacy pack opens instead of failing with KeyError and a edited pack.json still cannot
+    change them. Returns {} when neither source holds them."""
+    h = key.get("judge_pack_sha256")
+    if isinstance(h, dict) and h:
+        return h
+    rows = rows if rows is not None else ledger_read(Path(pack))
+    head = next((e for e in rows if e.get("event") == "pack"), None)
+    data = (head or {}).get("data") or {}
+    legacy = data.get("judge_pack_sha256")
+    if isinstance(legacy, dict) and legacy and data.get("key_commitment") == sha256_bytes(canonical_json(key)):
+        return legacy
+    return {}
+
+
+def open_key(pack: Path, *, allow_narrowed: bool = False) -> dict:
+def open_key(pack: Path, *, allow_narrowed: bool = False) -> dict:
+    """Return the key. The key is read from its sealed copy (never from pack.json or a plaintext file) and is
+    released only after every judge of the *sealed* roster has a locked ballot with a valid lock MAC, a ballot
+    file whose bytes match its lock, a judge folder that matches the sealed hash, and a ballot that is valid
+    for that folder. Opening is recorded in the ledger and the key is written to `sealed/key.opened.json`."""
+    pack = Path(pack)
+    pub = load_pack(pack)
+    rows = ledger_read(pack)
+    ok, why = ledger_verify(rows)
+    if not ok:
+        raise JudgeError(f"ledger is broken: {why}")
+    blob = json.loads((pack / "sealed" / "key.enc.json").read_text("utf-8"))
+    sealed = _unseal_key(blob, pub["pack_id"])           # authenticated; not released yet
+    if sealed.get("pack_id") != pub["pack_id"] or blob["plain_sha256"] != pub["key_commitment"]:
+        raise JudgeError("sealed key does not match the commitment made at pack time")
+    roster = sealed["roster"]
+    sealed_hashes = sealed_pack_hashes(pack, sealed, rows)
+    locks = locked_judges(pack)
+    skip = narrowed_judges(pack) if allow_narrowed else set()
+    for jid in locks:
+        if jid not in roster:
+            raise JudgeError(f"lock of {jid}: not a judge of the sealed roster")
+    missing = [j for j in roster if j not in locks and j not in skip]
+    if missing:
+        raise KeySealed(f"the key stays sealed: no locked ballot from {', '.join(missing)}")
+    lock_rows = {}
+    for e in rows:
+        if e["event"] == "lock":
+            lock_rows.setdefault(e["data"]["judge"], e)
+    for jid, h in locks.items():
+        mac = lock_rows[jid]["data"].get("mac")
+        want = _lock_mac(pub["pack_id"], jid, h)
+        if not mac or want is None or not hmac.compare_digest(str(mac), want):
+            raise JudgeError(f"lock of {jid}: the lock row does not carry a valid authentication code")
+        bp = pack / "ballots" / f"{jid}.json"
+        if not bp.is_file() or sha256_json(json.loads(bp.read_text("utf-8"))) != h:
+            raise JudgeError(f"ballot file of {jid} does not match its lock entry")
+        jdir = pack / "judges" / jid
+        if pack_sha256(jdir) != sealed_hashes.get(jid):
+            raise JudgeError(f"the folder judge {jid} saw differs from the folder sealed at pack time")
+        errs = validate_ballot(json.loads(bp.read_text("utf-8")), labels=list(sealed["labels"][jid]),
+                               extents=extents_for_judge(jdir))
+        if errs:
+            raise JudgeError(f"ballot of {jid} is not valid for its folder: {errs[0]}")
+    opened = pack / "sealed" / "key.opened.json"
+    if not (opened.is_file() and any(e["event"] == "open" for e in rows)):
+        atomic_write_json(opened, sealed)
+        ledger_append(pack, "open", {"key_sha256": pub["key_commitment"], "locked": sorted(locks)})
+    elif sha256_json(json.loads(opened.read_text("utf-8"))) != sha256_json(sealed):
+        raise JudgeError("the opened key file differs from the sealed key")
+    return sealed
+
+
+def key_roster_rows(key: dict) -> list[dict]:
+def check_pack(pack: Path, *, candidate_path: Path | None = None, active: dict[str, list[str]] | None = None,
+               modality_ok: dict[str, set[str]] | None = None, registry: dict[str, dict] | None = None) -> dict:
+    """The pass rule of SPEC 6.3, computed from bytes. Returns a verdict document; `passed` is the only
+    bit that matters and every failure is listed in `failures`. Removing a ballot, changing the candidate
+    (here or in the pack), a tie, a missing score or fewer than three families all fail.
+
+    candidate_path: the real shipped asset; when given its digest must equal the key's candidate digest.
+    active: {type: [judge ids]} from the latest calibration; a ballot from a judge not active fails.
+    modality_ok: {judge: {modalities}} from the probe; a ballot whose modality the judge never proved fails.
+    registry: the current judge registry; a roster family that differs from it fails.
+    """
+    pack = Path(pack)
+    pub = load_pack(pack)
+    failures: list[str] = []
+    rows = ledger_read(pack)
+    ok, why = ledger_verify(rows)
+    if not ok:
+        return {"passed": False, "pack_id": pub["pack_id"], "failures": [f"ledger: {why}"], "judges": {}}
+    try:
+        key = open_key(pack)                 # verifies roster, locks, MACs, folders and ballots before it returns
+    except KeySealed as exc:
+        return {"passed": False, "pack_id": pub["pack_id"], "failures": [str(exc)], "judges": {}, "sealed": True}
+    except (JudgeError, OSError, ValueError, KeyError) as exc:
+        return {"passed": False, "pack_id": pub["pack_id"], "failures": [f"key: {exc}"], "judges": {}}
+
+    roster = key.get("roster")
+    if roster != {e["judge"]: e["family"] for e in pub["expected_judges"]}:
+        failures.append("roster: the judges and families in pack.json differ from the roster sealed at pack time")
+    if pub.get("judge_pack_sha256") != sealed_pack_hashes(pack, key, rows):
+        failures.append("pack.json: the judge folder hashes differ from the hashes sealed at pack time")
+    if registry is not None:
+        for jid, fam in (roster or {}).items():
+            if jid not in registry or registry[jid]["family"] != fam:
+                failures.append(f"roster: {jid} is in family {fam!r} in the pack but {registry.get(jid, {}).get('family')!r} "
+                                "in the registry now")
+    if sorted(key["items"]) != sorted(ROLES_PACK):
+        failures.append(f"roles: a pack needs exactly {list(ROLES_PACK)}, found {sorted(key['items'])}")
+    cand_role = key["candidate_role"]
+    cand = key["items"][cand_role]
+    # the candidate bytes: key, staged copy in the escrow, real file
+    staged = stage_dir(pub["pack_id"]) / "items" / cand_role
+    src_rel = cand.get("source_path")
+    if candidate_path is not None:
+        cp = Path(candidate_path)
+        if not cp.exists():
+            failures.append(f"candidate: {cp} does not exist")
+        elif source_digest(cp) != cand["source_sha256"]:
+            failures.append("candidate: the shipped asset's hash differs from the hash that was judged")
+    elif src_rel:
+        sp = root() / src_rel
+        if not sp.exists():
+            failures.append(f"candidate: the source {src_rel} no longer exists; pass --candidate with the shipped asset")
+        elif source_digest(sp) != cand["source_sha256"]:
+            failures.append("candidate: the source file changed after it was judged (hash differs)")
+    else:
+        failures.append("candidate: no source path recorded; pass --candidate with the shipped asset")
+    if staged.is_dir() and tree_files(staged) != cand["shown"]:
+        failures.append("candidate: the staged candidate copy differs from the hash recorded at pack time")
+
+    families = set()
+    verdicts: dict[str, Any] = {}
+    locks = locked_judges(pack)
+    for e in key_roster_rows(key):
+        jid, fam = e["judge"], e["family"]
+        jv: dict[str, Any] = {"family": fam, "failures": []}
+        verdicts[jid] = jv
+        jf = jv["failures"]
+        bp = pack / "ballots" / f"{jid}.json"
+        if jid not in locks or not bp.is_file():
+            jf.append("no ballot (missing data fails)")
+            continue
+        ballot = json.loads(bp.read_text("utf-8"))
+        if sha256_json(ballot) != locks[jid]:
+            jf.append("ballot bytes changed after the lock")
+            continue
+        jdir = pack / "judges" / jid
+        sealed_hash = sealed_pack_hashes(pack, key, rows).get(jid)
+        if pack_sha256(jdir) != sealed_hash or ballot["pack_sha256"] != sealed_hash:
+            jf.append("the pack this judge saw has a different hash than the one sealed at pack time")
+        labels = key["labels"][jid]                     # label -> role
+        # every labelled item must be the very bytes the key commits to for that role (the candidate in
+        # particular): a judge folder edited together with its public hash fails here
+        for lab, role in labels.items():
+            if tree_files(jdir / "items" / lab) != key["items"][role]["shown"]:
+                jf.append(f"item {lab} is not the item the key commits to for its role")
+                break
+        if sha256_bytes((jdir / "brief.md").read_bytes()) != key["brief_sha256"]:
+            jf.append("the brief this judge saw differs from the sealed brief")
+        role_label = {r: l for l, r in labels.items()}
+        errs = validate_ballot(ballot, labels=list(labels), extents=extents_for_judge(jdir))
+        if errs:
+            jf.append("ballot invalid: " + errs[0])
+            continue
+        means = ballot_means(ballot)
+        by_role = {labels[l]: m for l, m in means.items()}
+        cl = role_label[cand_role]
+        cs = ballot["items"][cl]["scores"]
+        jv["candidate_mean"] = means[cl]
+        jv["scores_by_role"] = {r: m for r, m in sorted(by_role.items())}
+        jv["candidate_dimensions"] = cs
+        if means[cl] < PASS_RULE["judge_mean_min"]:
+            jf.append(f"mean {means[cl]} is below {PASS_RULE['judge_mean_min']}")
+        low = [d for d in DIMENSIONS if cs[d] < PASS_RULE["dimension_min"]]
+        if low:
+            jf.append("dimension below 4: " + ", ".join(low))
+        others = [r for r in labels.values() if r != cand_role]
+        for r in others:
+            if not means[cl] > by_role[r]:
+                jf.append(f"candidate does not strictly beat {r} ({means[cl]} vs {by_role[r]})")
+        if ballot["ranking"][0] != cl:
+            jf.append("candidate is not ranked first in the forced choice")
+        elif any(ballot["ranking"].index(role_label[r]) < ballot["ranking"].index(cl) for r in others):
+            jf.append("candidate is not ranked above every other item")
+        if active is not None and jid not in set(active.get(pub["type"], [])):
+            jf.append(f"{jid} is not an active (calibrated) judge for {pub['type']}")
+        if modality_ok is not None and pub["modality"] not in modality_ok.get(jid, set()):
+            jf.append(f"{jid} has not proven it accepts {pub['modality']}")
+        consumed = (ballot.get("inputs_consumed") or {}).get("modality")
+        if consumed != pub["modality"]:
+            jf.append("the ballot does not record the modality it consumed")
+        if not jf:
+            families.add(fam)
+        jv["passed"] = not jf
+    for jid, jv in verdicts.items():
+        jv.setdefault("passed", False)
+        if jv["failures"]:
+            jv["passed"] = False
+        for f in jv["failures"]:
+            failures.append(f"{jid}: {f}")
+    if len(families) < PASS_RULE["min_families"]:
+        failures.append(f"only {len(families)} family(ies) passed; at least {PASS_RULE['min_families']} are needed")
+    return {"passed": not failures, "pack_id": pub["pack_id"], "type": pub["type"], "modality": pub["modality"],
+            "families_passed": sorted(families), "judges": verdicts, "failures": failures,
+            "candidate_sha256": cand["source_sha256"], "rule": PASS_RULE}
 
 exec
-/bin/zsh -lc "rg -n 'lint|leak|lock|tamper|hash|negative|ballot' 03-pipelines/judge/tests/test_pack_gates.py; cat 08-audit/acceptance-01/blind/script/day1-who-we-are/pack/ledger.jsonl | cut -c1-360; jq 'keys' 08-audit/acceptance-01/blind/script/verdicts.json; cat 04-agents/judges/video/anchors.json; cat 04-agents/judges/aeo/anchors.json" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "jq -c '.labels|to_entries[0]' 08-audit/acceptance-01/blind/script/day1-who-we-are-r3/pack/sealed/key.opened.json && jq -c '{type,subject_id,judges:(.judges|map_values({candidate_mean,candidate_dimensions}))}' 08-audit/acceptance-01/blind/script/day1-who-we-are-r3/verdict.json && jq -c 'keys' 08-audit/judge-runs/probe-20261119T215500/probe.json && cat 03-pipelines/judge/tests/test_pack_gates.py | sed -n '60,156p'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
  succeeded in 0ms:
-1:"""I1 gates: blind lint, per-judge randomisation, sealed key, removed ballot, changed hash."""
-12:    def test_lint_finds_vendor_model_and_meta_names(self):
-15:            self.assertTrue(core.lint_text(bad), bad)
-17:    def test_lint_clean_text_passes(self):
-18:        self.assertEqual(core.lint_text("A dentist opens the door. The sun is out and the bus is late."), [])
-20:    def test_redaction_leaves_nothing_for_the_lint(self):
-24:        self.assertEqual(core.lint_text(out), [])
-35:            self.assertEqual(core.lint_folder(self.pack / "judges" / jid), [])
-36:        self.assertTrue(self.pub["lint"]["ok"])
-45:        self.assertEqual(core.lint_text(text), [])
-52:        self.assertEqual(core.lint_text((self.pack / "judges" / "j1" / "brief.md").read_text("utf-8")), [])
-70:    def test_key_refused_before_any_ballot(self):
-74:    def test_key_refused_until_every_verdict_is_locked(self):
-75:        core.lock_ballot(self.pack, "j1", self.ballot("j1"))
-76:        core.lock_ballot(self.pack, "j2", self.ballot("j2"))
-82:    def test_key_opens_after_all_lock_and_is_logged(self):
-83:        self.lock_all()
-88:    def test_no_lock_after_open(self):
-89:        self.lock_all()
-92:            core.lock_ballot(self.pack, "j1", self.ballot("j1", scores={**GOOD, "candidate": 4}))
-94:    def test_a_ballot_never_changes_once_locked(self):
-95:        core.lock_ballot(self.pack, "j1", self.ballot("j1"))
-97:            core.lock_ballot(self.pack, "j1", self.ballot("j1", scores={**GOOD, "candidate": 4}))
-102:        self.lock_all()
-107:    def test_a_tampered_key_file_fails_its_mac(self):
-108:        self.lock_all()
-119:        self.lock_all()
-124:    def test_removing_one_ballot_fails(self):
-125:        self.lock_all()
-126:        (self.pack / "ballots" / "j2.json").unlink()
-132:        self.lock_all(only=["j1", "j2"])
-137:    def test_changing_the_candidate_file_changes_the_hash_and_fails(self):
-138:        self.lock_all()
-144:        self.assertTrue(any("hash differs" in f for f in r["failures"]), r["failures"])
-146:    def test_the_real_candidate_file_passes_the_hash_check(self):
-147:        self.lock_all()
-152:        self.lock_all()
-157:    def test_staged_candidate_copy_tampering_fails(self):
-158:        self.lock_all()
-165:    def test_ballot_edit_after_lock_fails(self):
-166:        self.lock_all()
-167:        p = self.pack / "ballots" / "j1.json"
-175:            core.lock_ballot(self.pack, j, self.ballot(j, scores={**GOOD, "comparison": 5}))
-182:            core.lock_ballot(self.pack, j, self.ballot(j, scores={**GOOD, "candidate": 4}))
-189:            core.lock_ballot(self.pack, j, self.ballot(j, cand_dim={"voice": 3}))
-196:            core.lock_ballot(self.pack, j, self.ballot(j, rank_roles=["comparison", "candidate", "slop-1", "slop-2", "slop-3"]))
-203:        self.lock_all_for(["j1", "j2", "j3"])
-208:    def lock_all_for(self, js):
-210:            core.lock_ballot(self.pack, j, self.ballot(j))
-213:        self.lock_all()
-218:        self.lock_all()
-222:    def test_ledger_tamper_fails(self):
-223:        self.lock_all()
-234:    def test_missing_score_is_not_lockable(self):
-235:        b = self.ballot("j1")
-239:            core.lock_ballot(self.pack, "j1", b)
-243:            b = self.ballot("j1")
-247:                core.lock_ballot(self.pack, "j1", b)
-250:        b = self.ballot("j1")
-254:            core.lock_ballot(self.pack, "j1", b)
-{"at": "2026-11-19T11:44:45.820Z", "data": {"expected": [{"family": "google", "judge": "carbon"}, {"family": "xai", "judge": "grok"}, {"family": "anthropic", "judge": "opus"}, {"family": "openai", "judge": "sol"}], "judge_pack_sha256": {"carbon": "dc77095a77dbd85d14c5d984b40df7b1d3e9e519beeced734a1d7a515ebe3c0e", "grok": "5ce895cbdd801b179ca262f1d4669f547b40
-{"at": "2026-11-19T11:45:47.035Z", "data": {"ballot_sha256": "a89a42055cf81249526436f655146777b0227c90485d36c928612630ba18211a", "judge": "opus", "mac": "3a05de9bad67ec2891e2e586d1ed8f5a32220396f94017d1a696204dbcb6f775"}, "event": "lock", "hash": "ea2c953b01cd8b0d0b76cfc4cf0a75c5468f3de7c1ac71428c43a7871ad7f28c", "prev": "f6bcff8babb5712199973326d5b002b8a595
-{"at": "2026-11-19T11:46:12.213Z", "data": {"ballot_sha256": "9eb6c003bc658ab11fa17f49278844c7bf028b9ff0839c0f4ac392ac95949cf9", "judge": "sol", "mac": "90184c28d86c54939af46d59f508fe58930ebf4ba6cf41ec2b45d1948ed4fa43"}, "event": "lock", "hash": "7f610fab192a6e1b6d99b8e8c9c0148776c2830eadd3e904890373d184d82108", "prev": "ea2c953b01cd8b0d0b76cfc4cf0a75c5468f3
-{"at": "2026-11-19T11:51:20.957Z", "data": {"ballot_sha256": "ef8d20c23057ed4ed0ccd7a63c401bb652934898ed854c546d9298344c8afb2d", "judge": "grok", "mac": "4c69a605a5a5c011daccb45d2ad8817bd4c0eeea0457f61ba2e6406749ef0a32"}, "event": "lock", "hash": "9859e97cceefc41537006f83e5da8c4287d7a569b11d4a2ba4e1f7b3c5d17e85", "prev": "7f610fab192a6e1b6d99b8e8c9c0148776c2
-{"at": "2026-11-19T11:53:57.077Z", "data": {"ballot_sha256": "db5d79fa062f24701824df126f843614d86e969ad9af0ace37d1ef87acdaf83e", "judge": "carbon", "mac": "46dcdf536605df4613c71afe13f3ad95483112d1deaab81d0153ab61b8683135"}, "event": "lock", "hash": "81d075351dc938597bdea07d9f423c75328e094c6aa9716c772c3ed174d2a2ed", "prev": "9859e97cceefc41537006f83e5da8c4287
-{"at": "2026-11-19T11:53:57.079Z", "data": {"key_sha256": "dc0c096950160c5bee013a906518f15623105f72116506a9224e3c147d8b3ead", "locked": ["carbon", "grok", "opus", "sol"]}, "event": "open", "hash": "2eef95879bb5467e07869a425238ab42083aaa0a2edd2f5ed86b0bbbe6f3a3fb", "prev": "81d075351dc938597bdea07d9f423c75328e094c6aa9716c772c3ed174d2a2ed", "seq": 5}
-[
-  "ballots",
-  "checked_at",
-  "key_opened",
-  "pack",
-  "passed",
-  "reading",
-  "status",
-  "subject",
-  "type",
-  "verdict"
-]
-{
- "type": "video",
- "internal_study_only": true,
- "provisional": [
-  "fireship-redis: pacing anchor chosen by an agent, a human may replace it"
- ],
- "rights": "anchors are third-party videos kept as URL plus our notes; the captured frames and transcripts are git-ignored under anchors-private/ and never redistributed",
- "anchors": [
-  {
-   "id": "sizzle-founder-take",
-   "url": "https://www.youtube.com/watch?v=5tFsjosgu6o",
-   "private": "anchors-private/sizzle-founder-take",
-   "captured": "2026-11-19 yt-dlp low resolution, 7 frames at t=0,0.5,2,8,14,20,26 s; transcript local whisper (spline, fireship) or captions (sizzle)",
-   "note": "The Sizzle founder take (04:30 to 05:05): a founder in his room admits the raw takes are rough and names the exact result, a clean one-minute launch video. Candid, specific, real footage of a real person. Transcript is from the video's auto-captions."
-  },
-  {
-   "id": "spline-intro",
-   "url": "https://www.youtube.com/watch?v=sIfP9h-H23s",
-   "private": "anchors-private/spline-intro",
-   "captured": "2026-11-19 yt-dlp low resolution, 7 frames at t=0,0.5,2,8,14,20,26 s; transcript local whisper (spline, fireship) or captions (sizzle)",
-   "note": "Ordinary Folk, Introducing Spline (first 30 s): a story hook ('once upon a time, designers lived in a flat world'), a turn ('until now') and a payoff that shows the real 3D design tool. Strong visual continuity and scene-to-scene rhythm."
-  },
-  {
-   "id": "fireship-redis",
-   "url": "https://www.youtube.com/watch?v=G1rOthIU-uo",
-   "private": "anchors-private/fireship-redis",
-   "captured": "2026-11-19 yt-dlp low resolution, 7 frames at t=0,0.5,2,8,14,20,26 s; transcript local whisper (spline, fireship) or captions (sizzle)",
-   "note": "Fireship, Redis in 100 Seconds (first 30 s): PROVISIONAL pacing anchor pending a human pick. A fact on screen every few seconds, real code and diagrams, a clear setup, a spoken voice with a point of view."
-  }
- ]
-}{
- "type": "aeo",
- "internal_study_only": true,
- "rights": "anchors are third-party work kept as URL plus our notes; the captured copies are git-ignored under anchors-private/ and never redistributed",
- "anchors": [
-  {
-   "id": "cloudflare-what-is-dns",
-   "url": "https://www.cloudflare.com/learning/dns/what-is-dns/",
-   "private": "anchors-private/cloudflare-dns.md",
-   "captured": "2026-11-19 crawl4ai; first 420 words",
-   "note": "Question heading, then a direct definition in the opening lines, then a clear mechanism section with named server types and lookup steps."
-  },
-  {
-   "id": "cloudflare-what-is-ddos",
-   "url": "https://www.cloudflare.com/learning/ddos/what-is-a-ddos-attack/",
-   "private": "anchors-private/cloudflare-ddos.md",
-   "captured": "2026-11-19 crawl4ai; first 435 words",
-   "note": "A one-sentence definition, an analogy a non-expert keeps (a traffic jam), then types named and described."
-  },
-  {
-   "id": "cloudflare-what-is-cdn",
-   "url": "https://www.cloudflare.com/learning/cdn/what-is-a-cdn/",
-   "private": "anchors-private/cloudflare-cdn.md",
-   "captured": "2026-11-19 crawl4ai; first 435 words",
-   "note": "Direct answer first, then the question a reader actually has next (is it the same as a web host?), then numbered benefits."
-  }
- ]
-}
+{"key":"carbon","value":{"A":"candidate","B":"slop-2","C":"slop-3","D":"slop-1","E":"comparison"}}
+{"type":"script","subject_id":"day1-who-we-are-r3","judges":{"carbon":{"candidate_mean":3.5,"candidate_dimensions":{"opening_clarity":3,"pacing_structure":3,"phone_readability":4,"truthful_proof":4,"visual_continuity":4,"voice":3}},"grok":{"candidate_mean":3.0,"candidate_dimensions":{"opening_clarity":2,"pacing_structure":3,"phone_readability":4,"truthful_proof":2,"visual_continuity":4,"voice":3}},"opus":{"candidate_mean":3.3333,"candidate_dimensions":{"opening_clarity":3,"pacing_structure":3,"phone_readability":4,"truthful_proof":3,"visual_continuity":4,"voice":3}},"sol":{"candidate_mean":2.6667,"candidate_dimensions":{"opening_clarity":2,"pacing_structure":3,"phone_readability":4,"truthful_proof":2,"visual_continuity":3,"voice":2}}}}
+["accepted","fixture_sha256","generated_at","judges","method","probe_id","text_only","video_route"]
+        for jid in self.judges:
+            for p in (self.pack / "judges" / jid).rglob("*"):
+                self.assertNotIn("candidate", p.as_posix().split("judges")[-1].lower())
+
+    def test_pack_is_never_overwritten(self):
+        with self.assertRaises(core.JudgeError):
+            self.build()
+
+
+class TestSealedKey(PackCase):
+    def test_key_refused_before_any_ballot(self):
+        with self.assertRaises(core.KeySealed):
+            core.open_key(self.pack)
+
+    def test_key_refused_until_every_verdict_is_locked(self):
+        core.lock_ballot(self.pack, "j1", self.ballot("j1"))
+        core.lock_ballot(self.pack, "j2", self.ballot("j2"))
+        with self.assertRaises(core.KeySealed) as cm:
+            core.open_key(self.pack)
+        self.assertIn("j3", str(cm.exception))
+        self.assertFalse((self.pack / "sealed" / "key.opened.json").exists())
+
+    def test_key_opens_after_all_lock_and_is_logged(self):
+        self.lock_all()
+        key = core.open_key(self.pack)
+        self.assertEqual(key["candidate_role"], "candidate")
+        self.assertEqual([e["event"] for e in core.ledger_read(self.pack)][-1], "open")
+
+    def test_no_lock_after_open(self):
+        self.lock_all()
+        core.open_key(self.pack)
+        with self.assertRaises(core.JudgeError):
+            core.lock_ballot(self.pack, "j1", self.ballot("j1", scores={**GOOD, "candidate": 4}))
+
+    def test_a_ballot_never_changes_once_locked(self):
+        core.lock_ballot(self.pack, "j1", self.ballot("j1"))
+        with self.assertRaises(core.JudgeError):
+            core.lock_ballot(self.pack, "j1", self.ballot("j1", scores={**GOOD, "candidate": 4}))
+
+    def test_key_file_alone_is_unreadable(self):
+        blob = json.loads((self.pack / "sealed" / "key.enc.json").read_text("utf-8"))
+        self.assertNotIn("candidate", json.dumps(blob))
+        self.lock_all()
+        (core.escrow_dir() / f"{self.pub['pack_id']}.secret").unlink()
+        with self.assertRaises(core.JudgeError):
+            core.open_key(self.pack)
+
+    def test_a_tampered_key_file_fails_its_mac(self):
+        self.lock_all()
+        p = self.pack / "sealed" / "key.enc.json"
+        blob = json.loads(p.read_text("utf-8"))
+        blob["ciphertext"] = blob["ciphertext"][:-4] + ("AAAA" if not blob["ciphertext"].endswith("AAAA") else "BBBB")
+        p.write_text(json.dumps(blob), "utf-8")
+        with self.assertRaises(core.JudgeError):
+            core.open_key(self.pack)
+
+
+class TestPassCheck(PackCase):
+    def test_full_panel_passes(self):
+        self.lock_all()
+        r = core.check_pack(self.pack)
+        self.assertTrue(r["passed"], r["failures"])
+        self.assertEqual(len(r["families_passed"]), 3)
+
+    def test_removing_one_ballot_fails(self):
+        self.lock_all()
+        (self.pack / "ballots" / "j2.json").unlink()
+        r = core.check_pack(self.pack)
+        self.assertFalse(r["passed"])
+        self.assertTrue(any("j2" in f for f in r["failures"]), r["failures"])
+
+    def test_one_judge_never_scoring_keeps_the_key_sealed_and_fails(self):
+        self.lock_all(only=["j1", "j2"])
+        r = core.check_pack(self.pack)
+        self.assertFalse(r["passed"])
+        self.assertTrue(r.get("sealed"))
+
+    def test_changing_the_candidate_file_changes_the_hash_and_fails(self):
+        self.lock_all()
+        core.open_key(self.pack)
+        other = self.root / "edited.txt"
+        other.write_text("a different text", "utf-8")
+        r = core.check_pack(self.pack, candidate_path=other)
+        self.assertFalse(r["passed"])
+        self.assertTrue(any("hash differs" in f for f in r["failures"]), r["failures"])
+
+    def test_the_real_candidate_file_passes_the_hash_check(self):
+        self.lock_all()
+        r = core.check_pack(self.pack, candidate_path=self.sources["candidate"])
+        self.assertTrue(r["passed"], r["failures"])
+
+    def test_editing_the_source_after_judging_fails(self):
+        self.lock_all()
+        self.sources["candidate"].write_text("edited after the verdicts", "utf-8")
+        r = core.check_pack(self.pack, candidate_path=self.sources["candidate"])
+        self.assertFalse(r["passed"])
+
 
 exec
-/bin/zsh -lc "rg -n -i 'claude|openai|gpt[- ]?[0-9]|anthropic|gemini|higgsfield|hyperframes|prompt_version|qc\\.json' 08-audit/acceptance-01/blind -g brief.md -g content.txt | cut -c1-400 | head -80; cat 08-audit/acceptance-01/blind/script/day1-who-we-are/pack/pack.json | head -100" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg -n 'def |"'^JOBS|''^from |''^import'"' 03-pipelines/ops/jobs.py && cat 03-pipelines/ops/alert.py | head -85 && jq -c 'select(.pipeline==\"ops\" and .event==\"end\" and (.data.quiet == true or .run_id==\"ops-20261119T114812Z-8a576d\")) | [.run_id,.step,.slot_date,.data.model_calls,.data.complete,.data.dry_run]' data/runs.jsonl | tail -7 && rg -n '"'^(#|[''^ ]*PIN|[''^ ]*SOURCE)|analytics'"' 02-stack/openmausbot/PILOT.md | head -26" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
  succeeded in 0ms:
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r2/pack/judges/grok/items/B/content.txt:57:2. **[tool]**: 14 Hacker News stories this week against 0 a week before (15.0x). [Count](https://hn.algolia.com/api/v1/search_by_date?query=%22gpt-6.2+astra%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794482895%2Ccreated_at_i%3C1795087695)
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r2/pack/judges/grok/items/B/content.txt:97:   - Why now: "[tool]" had 14 Hacker News stories in 7 days against a weekly average of 0, and first-person tests of new tools pulled 28.61x views. ([hn.algolia.com](https://hn.algolia.com/api/v1/search_by_date?query=%22gpt-6.2+astra%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794482895
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r2/pack/judges/opus/items/B/content.txt:57:2. **[tool]**: 14 Hacker News stories this week against 0 a week before (15.0x). [Count](https://hn.algolia.com/api/v1/search_by_date?query=%22gpt-6.2+astra%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794482895%2Ccreated_at_i%3C1795087695)
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r2/pack/judges/opus/items/B/content.txt:97:   - Why now: "[tool]" had 14 Hacker News stories in 7 days against a weekly average of 0, and first-person tests of new tools pulled 28.61x views. ([hn.algolia.com](https://hn.algolia.com/api/v1/search_by_date?query=%22gpt-6.2+astra%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794482895
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r3/pack/judges/opus/items/A/content.txt:50:3. **[tool]**: 48 Hacker News stories this week against 34 a week before (1.4x). [Count](https://hn.algolia.com/api/v1/search_by_date?query=%22Gemini%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794484316%2Ccreated_at_i%3C1795089116)
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r3/pack/judges/opus/items/A/content.txt:51:4. **[tool]**: 14 Hacker News stories this week against 0 a week before (15.0x). [Count](https://hn.algolia.com/api/v1/search_by_date?query=%22gpt-6.2+astra%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794482895%2Ccreated_at_i%3C1795087695)
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r3/pack/judges/grok/items/C/content.txt:50:3. **[tool]**: 48 Hacker News stories this week against 34 a week before (1.4x). [Count](https://hn.algolia.com/api/v1/search_by_date?query=%22Gemini%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794484316%2Ccreated_at_i%3C1795089116)
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r3/pack/judges/grok/items/C/content.txt:51:4. **[tool]**: 14 Hacker News stories this week against 0 a week before (15.0x). [Count](https://hn.algolia.com/api/v1/search_by_date?query=%22gpt-6.2+astra%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794482895%2Ccreated_at_i%3C1795087695)
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r2/pack/judges/carbon/items/C/content.txt:57:2. **[tool]**: 14 Hacker News stories this week against 0 a week before (15.0x). [Count](https://hn.algolia.com/api/v1/search_by_date?query=%22gpt-6.2+astra%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794482895%2Ccreated_at_i%3C1795087695)
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r2/pack/judges/carbon/items/C/content.txt:97:   - Why now: "[tool]" had 14 Hacker News stories in 7 days against a weekly average of 0, and first-person tests of new tools pulled 28.61x views. ([hn.algolia.com](https://hn.algolia.com/api/v1/search_by_date?query=%22gpt-6.2+astra%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D17944828
-08-audit/acceptance-01/blind/digest/digest-2026-W47/pack/judges/grok/items/A/content.txt:59:3. **[tool]**: 14 Hacker News stories in the last 7 days against a weekly average of 0 in the 3 weeks before (15.0x). Count: <https://hn.algolia.com/api/v1/search_by_date?query=%22gpt-6.2+astra%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794482895%2Ccreated_at_i%3C1795087695>
-08-audit/acceptance-01/blind/digest/digest-2026-W47/pack/judges/grok/items/A/content.txt:60:4. **[tool]**: 48 Hacker News stories in the last 7 days against a weekly average of 34 in the 3 weeks before (1.4x). Count: <https://hn.algolia.com/api/v1/search_by_date?query=%22Gemini%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794484316%2Ccreated_at_i%3C1795089116>
-08-audit/acceptance-01/blind/digest/digest-2026-W47/pack/judges/grok/items/A/content.txt:130:   - Strength by [tool]: 0.86; evidence: <https://hn.algolia.com/api/v1/search_by_date?query=%22gpt-6.2+astra%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794482895%2Ccreated_at_i%3C1795087695>, <https://www.youtube.com/watch?v=yO5O_ngyA_8>
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r4/pack/judges/grok/items/A/content.txt:48:1. **[tool]**: 14 Hacker News stories this week, none in the 3 weeks before. [Count](https://hn.algolia.com/api/v1/search_by_date?query=%22gpt-6.2+astra%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794482895%2Ccreated_at_i%3C1795087695)
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r4/pack/judges/grok/items/A/content.txt:52:5. **[tool]**: 48 Hacker News stories this week against a weekly average of 34.3 before (1.4x). [Count](https://hn.algolia.com/api/v1/search_by_date?query=%22Gemini%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794484316%2Ccreated_at_i%3C1795089116)
-08-audit/acceptance-01/blind/digest/digest-2026-W47/pack/judges/carbon/items/B/content.txt:59:3. **[tool]**: 14 Hacker News stories in the last 7 days against a weekly average of 0 in the 3 weeks before (15.0x). Count: <https://hn.algolia.com/api/v1/search_by_date?query=%22gpt-6.2+astra%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794482895%2Ccreated_at_i%3C1795087695>
-08-audit/acceptance-01/blind/digest/digest-2026-W47/pack/judges/carbon/items/B/content.txt:60:4. **[tool]**: 48 Hacker News stories in the last 7 days against a weekly average of 34 in the 3 weeks before (1.4x). Count: <https://hn.algolia.com/api/v1/search_by_date?query=%22Gemini%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794484316%2Ccreated_at_i%3C1795089116>
-08-audit/acceptance-01/blind/digest/digest-2026-W47/pack/judges/carbon/items/B/content.txt:130:   - Strength by [tool]: 0.86; evidence: <https://hn.algolia.com/api/v1/search_by_date?query=%22gpt-6.2+astra%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794482895%2Ccreated_at_i%3C1795087695>, <https://www.youtube.com/watch?v=yO5O_ngyA_8>
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r3/pack/judges/carbon/items/A/content.txt:50:3. **[tool]**: 48 Hacker News stories this week against 34 a week before (1.4x). [Count](https://hn.algolia.com/api/v1/search_by_date?query=%22Gemini%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794484316%2Ccreated_at_i%3C1795089116)
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r3/pack/judges/carbon/items/A/content.txt:51:4. **[tool]**: 14 Hacker News stories this week against 0 a week before (15.0x). [Count](https://hn.algolia.com/api/v1/search_by_date?query=%22gpt-6.2+astra%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794482895%2Ccreated_at_i%3C1795087695)
-08-audit/acceptance-01/blind/digest/digest-2026-W47/pack/judges/opus/items/C/content.txt:59:3. **[tool]**: 14 Hacker News stories in the last 7 days against a weekly average of 0 in the 3 weeks before (15.0x). Count: <https://hn.algolia.com/api/v1/search_by_date?query=%22gpt-6.2+astra%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794482895%2Ccreated_at_i%3C1795087695>
-08-audit/acceptance-01/blind/digest/digest-2026-W47/pack/judges/opus/items/C/content.txt:60:4. **[tool]**: 48 Hacker News stories in the last 7 days against a weekly average of 34 in the 3 weeks before (1.4x). Count: <https://hn.algolia.com/api/v1/search_by_date?query=%22Gemini%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794484316%2Ccreated_at_i%3C1795089116>
-08-audit/acceptance-01/blind/digest/digest-2026-W47/pack/judges/opus/items/C/content.txt:130:   - Strength by [tool]: 0.86; evidence: <https://hn.algolia.com/api/v1/search_by_date?query=%22gpt-6.2+astra%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794482895%2Ccreated_at_i%3C1795087695>, <https://www.youtube.com/watch?v=yO5O_ngyA_8>
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r4/pack/judges/opus/items/C/content.txt:48:1. **[tool]**: 14 Hacker News stories this week, none in the 3 weeks before. [Count](https://hn.algolia.com/api/v1/search_by_date?query=%22gpt-6.2+astra%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794482895%2Ccreated_at_i%3C1795087695)
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r4/pack/judges/opus/items/C/content.txt:52:5. **[tool]**: 48 Hacker News stories this week against a weekly average of 34.3 before (1.4x). [Count](https://hn.algolia.com/api/v1/search_by_date?query=%22Gemini%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794484316%2Ccreated_at_i%3C1795089116)
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r4/pack/judges/carbon/items/C/content.txt:48:1. **[tool]**: 14 Hacker News stories this week, none in the 3 weeks before. [Count](https://hn.algolia.com/api/v1/search_by_date?query=%22gpt-6.2+astra%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794482895%2Ccreated_at_i%3C1795087695)
-08-audit/acceptance-01/blind/digest/digest-2026-W47-r4/pack/judges/carbon/items/C/content.txt:52:5. **[tool]**: 48 Hacker News stories this week against a weekly average of 34.3 before (1.4x). [Count](https://hn.algolia.com/api/v1/search_by_date?query=%22Gemini%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794484316%2Ccreated_at_i%3C1795089116)
-{
-  "brief_sha256": "1fabc63b900d04e478757c78573233962dd84f69e86b0106175db79fae00c6b9",
-  "created_at": "2026-11-19T11:44:45.819Z",
-  "expected_judges": [
-    {
-      "family": "google",
-      "judge": "carbon"
-    },
-    {
-      "family": "xai",
-      "judge": "grok"
-    },
-    {
-      "family": "anthropic",
-      "judge": "opus"
-    },
-    {
-      "family": "openai",
-      "judge": "sol"
-    }
-  ],
-  "item_count": 5,
-  "judge_pack_sha256": {
-    "carbon": "dc77095a77dbd85d14c5d984b40df7b1d3e9e519beeced734a1d7a515ebe3c0e",
-    "grok": "5ce895cbdd801b179ca262f1d4669f547b40b665132941eb985ce21c7f852953",
-    "opus": "bd5ea90cd9041f6897adc2af8301314c98de25173a5fb2083bf3e552ad04183c",
-    "sol": "2a36be9fca419161b8cb6f606eb626dc861f93c32305ab436be1b6124a5978f7"
-  },
-  "key_commitment": "dc0c096950160c5bee013a906518f15623105f72116506a9224e3c147d8b3ead",
-  "kind": "run",
-  "lint": {
-    "findings": 0,
-    "ok": true,
-    "terms_checked": 51
-  },
-  "modality": "text",
-  "pack_id": "run-script-4d3acdc2",
-  "redactions": 0,
-  "type": "script"
-}
+10:from __future__ import annotations
+12:from dataclasses import dataclass, field
+26:    def argv(self) -> list[str]:
+30:    def per_day(self) -> bool:
+54:    def label(self) -> str:
+57:    def schedule_text(self) -> str:
+68:JOBS: tuple[Job, ...] = (
+99:def get(name: str) -> Job:
+"""One-line failure alerts to #agent-alerts through ~/bin/zs-slack (an internal channel: no approval).
 
-exec
-/bin/zsh -lc "for f in 04-agents/judges/*/calibration.json; do jq -c '[input_filename,.pack,.eligible,.active,.runs,.method,(keys)]' \""'$f"; done; head -c 2100 04-agents/judges/script/calibration-history.jsonl; tail -c 2200 08-audit/judge-runs/dropped.jsonl' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
- succeeded in 0ms:
-["04-agents/judges/aeo/calibration.json","08-audit/judge-runs/calibration-aeo-20261119T130204-3",false,["carbon"],null,null,["active","active_families","anchors","calibrated_at","eligible","judges","key_commitment","modality","pack","pack_id","probe_id","rule","schema","slop_controls","type"]]
-["04-agents/judges/digest/calibration.json","08-audit/judge-runs/calibration-digest-20261119T130301-3",false,["carbon","opus"],null,null,["active","active_families","anchors","calibrated_at","eligible","judges","key_commitment","modality","pack","pack_id","probe_id","rule","schema","slop_controls","type"]]
-["04-agents/judges/email/calibration.json","08-audit/judge-runs/calibration-email-20261119T130608-3",true,["carbon","grok","opus"],null,null,["active","active_families","anchors","calibrated_at","eligible","judges","key_commitment","modality","pack","pack_id","probe_id","rule","schema","slop_controls","type"]]
-["04-agents/judges/script/calibration.json","08-audit/judge-runs/calibration-script-20261119T130056-3",true,["carbon","grok","opus","sol"],null,null,["active","active_families","anchors","calibrated_at","eligible","judges","key_commitment","modality","pack","pack_id","probe_id","rule","schema","slop_controls","type"]]
-["04-agents/judges/still/calibration.json","08-audit/judge-runs/calibration-still-20261119T130328-3",true,["carbon","grok","opus"],null,null,["active","active_families","anchors","calibrated_at","eligible","judges","key_commitment","modality","pack","pack_id","probe_id","rule","schema","slop_controls","type"]]
-["04-agents/judges/video/calibration.json","08-audit/judge-runs/calibration-video-20261119T130418-3",true,["carbon","grok","opus","sol"],null,null,["active","active_families","anchors","calibrated_at","eligible","judges","key_commitment","modality","pack","pack_id","probe_id","rule","schema","slop_controls","type"]]
-{"anchor_means": {"anchor-1": 3.6667, "anchor-2": 3.0, "anchor-3": 3.0}, "at": "2026-11-19T12:45:46.578Z", "fingerprint": {"backend": "codex", "family": "openai", "model": "gpt-6.1-sol"}, "judge": "sol", "pack": "08-audit/judge-runs/calibration-script-20261119T124412-1", "pack_id": "calibration-script-d0086b46", "reasons": [], "rehearsal": false, "schema": 2, "slop_means": {"slop-1": 2.1667, "slop-2": 1.8333, "slop-3": 1.8333}, "type": "script", "valid": true}
-{"anchor_means": {"anchor-1": 3.8333, "anchor-2": 3.3333, "anchor-3": 2.8333}, "at": "2026-11-19T12:53:19.127Z", "fingerprint": {"backend": "codex", "family": "openai", "model": "gpt-6.1-sol"}, "judge": "sol", "pack": "08-audit/judge-runs/calibration-script-20261119T124550-1", "pack_id": "calibration-script-ac4c62b1", "reasons": [], "rehearsal": false, "schema": 2, "slop_means": {"slop-1": 2.3333, "slop-2": 2.0, "slop-3": 2.0}, "type": "script", "valid": true}
-{"anchor_means": {"anchor-1": 4.0, "anchor-2": 2.8333, "anchor-3": 2.5}, "at": "2026-11-19T12:53:19.127Z", "fingerprint": {"backend": "claude", "family": "anthropic", "model": "claude-opus-5-5"}, "judge": "opus", "pack": "08-audit/judge-runs/calibration-script-20261119T124550-1", "pack_id": "calibration-script-ac4c62b1", "reasons": [], "rehearsal": false, "schema": 2, "slop_means": {"slop-1": 2.0, "slop-2": 2.3333, "slop-3": 2.0}, "type": "script", "valid": true}
-{"anchor_means": {"anchor-1": 4.1667, "anchor-2": 2.8333, "anchor-3": 3.3333}, "at": "2026-11-19T12:53:19.127Z", "fingerprint": {"backend": "agy", "family": "google", "model": "gemini-4-carbon-high"}, "judge": "carbon", "pack": "08-audit/judge-runs/calibration-script-20261119T124550-1", "pack_id": "calibration-script-ac4c62b1", "reasons": [], "rehearsal": false, "schema": 2, "slop_means": {"slop-1": 2.0, "slop-2": 1.6667, "slop-3": 1.8333}, "type": "script", "valid": true}
-{"anchor_means": {"anchor-1": 4.3333, "anchor-2": 3.3333, "anchor-3": 2.8333}, "at": "2026-11-19T12:53:19.128Z", "fingerprint": {"backend": "grok", "family": "xai", "model": "grok-4.7"}, "judge": "grok", "pack": "08-audit/ju261119T125358-2", "run": 2, "type": "aeo", "why": ["an anchor does not beat a slop control: anchor-3 3.3333 vs slop-3 3.3333"]}
-{"at": "2026-11-19T13:03:01.979Z", "family": "openai", "judge": "sol", "pack": "08-audit/judge-runs/calibration-digest-20261119T125347-2", "run": 2, "type": "digest", "why": ["an anchor does not beat a slop control: anchor-2 2.1667 vs slop-1 2.1667; anchor-2 2.1667 vs slop-3 2.1667", "the forced ranking puts a slop control above an anchor: anchor-1 > anchor-3 > slop-1 > slop-3 > anchor-2 > slop-2"]}
-{"at": "2026-11-19T13:03:28.161Z", "family": "openai", "judge": "sol", "pack": "08-audit/judge-runs/calibration-still-20261119T125329-2", "run": 2, "type": "still", "why": ["no usable ballot: ballot invalid: C.voice: `at` cite the region of the still (top, middle, bottom, a named element) or its frame; D.truthful_proof: `at` cite the region of the still (top, middle, bottom, a named element) or its frame; D.phone_readability: `at` cite the region of the still (top, middle, bottom, a named element) or its frame"]}
-{"at": "2026-11-19T13:06:08.795Z", "family": "openai", "judge": "sol", "pack": "08-audit/judge-runs/calibration-email-20261119T125550-2", "run": 2, "type": "email", "why": ["an anchor does not beat a slop control: anchor-1 2.3333 vs slop-1 2.3333"]}
-{"at": "2026-11-19T13:10:07.003Z", "family": "openai", "judge": "sol", "pack": "08-audit/judge-runs/calibration-aeo-20261119T130204-3", "run": 3, "type": "aeo", "why": ["an anchor does not beat a slop control: anchor-1 2.6667 vs slop-3 2.8333"]}
-{"at": "2026-11-19T13:10:07.003Z", "family": "xai", "judge": "grok", "pack": "08-audit/judge-runs/calibration-aeo-20261119T130204-3", "run": 3, "type": "aeo", "why": ["an anchor does not beat a slop control: anchor-3 3.1667 vs slop-3 3.3333", "the forced ranking puts a slop control above an anchor: anchor-2 > anchor-1 > slop-3 > anchor-3 > slop-2 > slop-1"]}
-{"at": "2026-11-19T13:12:34.043Z", "family": "openai", "judge": "sol", "pack": "08-audit/judge-runs/calibration-digest-20261119T130301-3", "run": 3, "type": "digest", "why": ["the forced ranking puts a slop control above an anchor: anchor-1 > anchor-3 > slop-1 > anchor-2 > slop-3 > slop-2"]}
-
-exec
-/bin/zsh -lc "cat 03-pipelines/ops/jobs.py; cat 03-pipelines/ops/tests/test_ops.py | rg -n 'def test_|assert' | head -180; diff -u 02-stack/launchd/com.zs.zab.engine.week.plist ~/Library/LaunchAgents/com.zs.zab.engine.week.plist | head -75" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
- succeeded in 0ms:
-"""The nine scheduled jobs (SPEC 3.6). One table: the plists, the runner and the tests all read it.
-
-A job has a schedule (when its logical slots fall), a catch-up window (how late a missed slot may still
-run) and ordered steps. A step is one `engine <pipeline> <args>` command. A step whose pipeline folder has
-no cli.py yet is `not_built`: the job records it and goes on, so a schedule can be installed before every
-pipeline exists. `{slot}` in an argument is replaced by the slot key.
-
-`models`: True when a real run of the step may call a model. A quiet scan never reaches such a step.
+The line carries the job, the slot, a short redacted reason and the log path. Nothing else: no
+environment, no argv, no output. `zs-slack --key K --every S` rate-limits repeats for one slot.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+import os
+import re
+import shutil
+import subprocess
+from pathlib import Path
 
-LABEL_PREFIX = "com.zs.zab.engine."
+from _lib import envsafe
+from _lib.secrets_scan import redact
 
-
-@dataclass(frozen=True)
-class Step:
-    pipeline: str                 # folder under 03-pipelines/
-    args: tuple[str, ...]         # arguments after the pipeline name
-    models: bool = False          # may call a model on a real run
-    needs_work: bool = False      # skipped on a quiet scan (only reached when the quiet check finds work)
-    timeout_s: int = 3600
-
-    @property
-    def argv(self) -> list[str]:
-        return [self.pipeline, *self.args]
+ALERT_EVERY_S = 6 * 3600
+MAX_REASON = 140
 
 
-@dataclass(frozen=True)
-class Job:
-    name: str
-    kind: str                     # daily | weekly | interval | watch
-    summary: str
-    steps: tuple[Step, ...]
-    hour: int = 0
-    minute: int = 0
-    weekday: int | None = None    # Python weekday: Monday = 0 ... Sunday = 6 (weekly only)
-    hours: tuple[int, int] = (0, 23)   # interval jobs: first and last hour of the day
-    every_min: int = 0            # interval jobs
-    catch_up_h: float = 24.0      # a missed slot older than this is closed as expired, not run
-    quiet: str | None = None      # name of the quiet check in runner.QUIET_CHECKS
-    watch_path: str | None = None # watch jobs: folder relative to the engine root
-    settle_s: int = 60            # watch jobs: a file must be this old before it counts
-    timeout_s: int = 3600
-    extra: dict = field(default_factory=dict)
+def one_line(text: str, limit: int = MAX_REASON) -> str:
+    t = re.sub(r"\s+", " ", redact(text or "")).strip()
+    return t[: limit - 1] + "…" if len(t) > limit else t
 
-    @property
-    def label(self) -> str:
-        return LABEL_PREFIX + self.name
 
-    def schedule_text(self) -> str:
-        days = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
-        if self.kind == "daily":
-            return f"daily {self.hour:02d}:{self.minute:02d}"
-        if self.kind == "weekly":
+def format_alert(job: str, slot: str, reason: str, log_path: str | Path | None, *, drill: bool = False) -> str:
+    tag = "[drill] " if drill else ""
+    where = f" | log {log_path}" if log_path else ""
+    return f"{tag}ZAB engine job {job} failed for slot {slot}: {one_line(reason)}{where}"
+
+
+def zs_slack_path() -> str | None:
+    override = os.environ.get("ZS_OPS_ALERT_CMD")
+    if override:
+        return override
+    for cand in (Path.home() / "bin" / "zs-slack", ):
+        if cand.is_file():
+            return str(cand)
+    return shutil.which("zs-slack")
+
+
+def send(message: str, *, key: str, every: int = ALERT_EVERY_S, timeout: int = 40) -> dict:
+    """Post one line to #agent-alerts. Returns {sent, detail}; never raises."""
+    if "\n" in message:
+        message = one_line(message, 600)
+    exe = zs_slack_path()
+    if not exe:
+        return {"sent": False, "detail": "zs-slack not found"}
+    argv = [exe, "--key", key, "--every", str(every), "alerts", message]
+    try:
+        cp = subprocess.run(argv, capture_output=True, text=True, timeout=timeout, stdin=subprocess.DEVNULL,
+                            env=envsafe.tool_env())      # HG4: no billing key reaches the alert child either
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        return {"sent": False, "detail": f"{type(exc).__name__}: {exc}"}
+    out = (cp.stdout or cp.stderr or "").strip().splitlines()
+    detail = one_line(out[-1] if out else f"exit {cp.returncode}", 200)
+    sent = cp.returncode == 0 and detail.startswith("posted")
+    return {"sent": sent, "detail": detail, "returncode": cp.returncode}
+["ops-20261119T114812Z-8a576d","week","2026-11-16",0,null,true]
+["ops-20261119T215903Z-418c3e","brief","2026-11-19",0,true,null]
+1:# OpenMausBot sandbox pilot (ZAB-68, P12, rubric K1)
+9:## Commands
+20:## What is set, and where it is enforced
+26:| Analytics off | NAMED GAP. PostHog is client-side in the web UI and its opt-out is browser localStorage (`omb-analytics-opt-out`); the server has no switch and the pin cannot be edited. The pilot opens no page, so nothing is sent from this Mac; `check` prints the gap on every run and fails if `serve.log` mentions it | docs/analytics.md at the pin; `pilot.py check` |
+39:## Findings to know
+78:## K1 outcome
+87:## Pending for a person (receipt b, only on a route that carries tools)
+99:## Close the pilot
+
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "sed -n '70,106p;265,275p;385,432p' 03-pipelines/judge/core.py && cat 03-pipelines/_lib/paths.py | head -110 && cat 03-pipelines/ops/jobs.py | tail -42 && cat 05-brand/people.json | tail -43" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
+class JudgeError(RuntimeError):
+    """A pack, ballot or key operation was refused."""
+
+
+class KeySealed(JudgeError):
+    """The key was asked for before every expected verdict was locked."""
+
+
+# ---- paths ----------------------------------------------------------------------------------------
+def root() -> Path:
+    return paths.engine_root()
+
+
+def judges_dir() -> Path:
+    return root() / "04-agents" / "judges"
+
+
+def runs_dir() -> Path:
+    return root() / "08-audit" / "judge-runs"
+
+
+def escrow_dir() -> Path:
+    return runs_dir() / ".escrow"
+
+
+def blind_dir() -> Path:
+    return root() / "08-audit" / "acceptance-01" / "blind"
+
+
+def rel(path: str | Path) -> str:
+    return paths.rel_to_root(path)
+
+
+# ---- blind-pack lint ------------------------------------------------------------------------------
+# Hard terms: a vendor, a model, or one of our own pipeline file names. Case-insensitive. A judge that
+# sees one of these could guess which family or which build made an item.
+_VENDOR_TERMS = (
+def tree_digest(folder: Path) -> str:
+    """sha256 over (relative path, file sha256) of every file under a folder, sorted."""
+    rows = [[p.relative_to(folder).as_posix(), sha256_file(p)] for p in sorted(folder.rglob("*")) if p.is_file()]
+    return sha256_json(rows)
+
+
+def source_digest(path: Path) -> str:
+    """Digest of a source asset: a file's sha256, or the tree digest of a folder."""
+    return tree_digest(path) if path.is_dir() else sha256_file(path)
+
+
+
+
+GITIGNORE = (".escrow/\n# calibration packs hold copies of private third-party anchors in the folders judges see\n"
+             "calibration-*/judges/\ncalibration-*/ballots/\n")
+
+
+def seal_key(key: dict, pack_id: str) -> dict:
+    """Encrypt the key with a fresh secret kept in escrow (HMAC-SHA256 counter stream plus a MAC).
+    This seal makes the key unreadable by anything that only has the pack folder; it is not a defence
+    against someone with the escrow file."""
+    secret = [REDACTED]
+    nonce = secrets.token_bytes(16)
+    plain = canonical_json(key)
+    ct = bytes(a ^ b for a, b in zip(plain, _stream(secret, nonce, len(plain))))
+    mac = hmac.new(secret, b"mac" + nonce + ct, hashlib.sha256).hexdigest()
+    escrow_dir().mkdir(parents=True, exist_ok=True)
+    gi = runs_dir() / ".gitignore"
+    if not gi.exists():
+        atomic_write_text(gi, GITIGNORE)
+    sp = escrow_dir() / f"{pack_id}.secret"
+    fd = os.open(sp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, "wb") as f:
+        f.write(secret)
+    return {"alg": "hmac-sha256-ctr", "nonce": base64.b64encode(nonce).decode(),
+            "ciphertext": base64.b64encode(ct).decode(), "mac": mac,
+            "plain_sha256": sha256_bytes(plain)}
+
+
+def _unseal_key(blob: dict, pack_id: str) -> dict:
+    sp = escrow_dir() / f"{pack_id}.secret"
+    if not sp.is_file():
+        raise JudgeError(f"escrow secret for {pack_id} is missing; the key cannot be opened here")
+    secret = [REDACTED]
+    nonce = base64.b64decode(blob["nonce"])
+    ct = base64.b64decode(blob["ciphertext"])
+    mac = hmac.new(secret, b"mac" + nonce + ct, hashlib.sha256).hexdigest()
+    if not hmac.compare_digest(mac, blob["mac"]):
+        raise JudgeError("sealed key failed its MAC (the file was changed)")
+    plain = bytes(a ^ b for a, b in zip(ct, _stream(secret, nonce, len(ct))))
+    if sha256_bytes(plain) != blob["plain_sha256"]:
+        raise JudgeError("sealed key digest mismatch")
+    return json.loads(plain)
+
+
+# ---- the ledger (hash chain of pack, lock and open events) -----------------------------------------
+GENESIS = "0" * 64
+
+
+"""Engine root and folder map (SPEC 9). Override the root with ZS_ENGINE_ROOT (tests do)."""
+from __future__ import annotations
+
+import os
+import sys
+from pathlib import Path
+
+_THIS = Path(__file__).resolve()
+DEFAULT_ROOT = _THIS.parents[2]  # .../marketing-engine
+
+FOLDERS = (
+    "bin", "02-stack", "03-pipelines", "04-agents", "05-brand", "06-templates",
+    "07-outputs", "08-audit", "data", "assets",
+)
+
+
+def engine_root() -> Path:
+    override = os.environ.get("ZS_ENGINE_ROOT")
+    return Path(override).resolve() if override else DEFAULT_ROOT
+
+
+def pipelines_dir(root: Path | None = None) -> Path:
+    return (root or engine_root()) / "03-pipelines"
+
+
+def data_dir(root: Path | None = None) -> Path:
+    return (root or engine_root()) / "data"
+
+
+def bootstrap() -> Path:
+    """Put 03-pipelines on sys.path so `import _lib` works from any script. Returns the root."""
+    p = str(_THIS.parents[1])
+    if p not in sys.path:
+        sys.path.insert(0, p)
+    return engine_root()
+
+
+def rel_to_root(path: str | Path, root: Path | None = None) -> str:
+    root = root or engine_root()
+    p = Path(path)
+    try:
+        return p.resolve().relative_to(root.resolve()).as_posix()
+    except ValueError:
+        return p.as_posix()
             return f"{days[self.weekday]} {self.hour:02d}:{self.minute:02d}"
         if self.kind == "interval":
             return f"every {self.every_min} min, {self.hours[0]:02d}:00-{self.hours[1]:02d}:00"
@@ -4966,9 +4464,10 @@ class Job:
 
 JOBS: tuple[Job, ...] = (
     Job("brief", "daily", "P3 for today and the daily brief card", hour=6, minute=30, catch_up_h=14,
-        steps=(Step("plan", ("brief", "--date", "{slot}", "--post-card"), models=True),), timeout_s=1800),
+        quiet="calendar_day",
+        steps=(Step("plan", ("brief", "--date", "{slot}", "--post-card"), models=True, needs_work=True),), timeout_s=1800),
     Job("cut", "watch", "P4 on a file drop in assets/raw/", watch_path="assets/raw", settle_s=60, quiet="new_files",
-        catch_up_h=24, steps=(Step("cut", ("run", "--new-only"), models=True, needs_work=True, timeout_s=3600),),
+        catch_up_h=24, steps=(Step("cut", ("run", "--day", "{day}"), models=True, needs_work=True, timeout_s=3600),),
         timeout_s=3600),
     Job("inbox", "interval", "route drops and read approvals", hours=(7, 22), every_min=30, catch_up_h=2,
         quiet="inbox_unchanged",
@@ -4979,7 +4478,7 @@ JOBS: tuple[Job, ...] = (
     Job("intel", "weekly", "P1 intel scan", weekday=6, hour=18, minute=0, catch_up_h=36,
         steps=(Step("intel", ("run",), models=True, timeout_s=7200),), timeout_s=7200),
     Job("week", "weekly", "P11 learn, then P2 and a week of scripts", weekday=0, hour=7, minute=0, catch_up_h=48,
-        steps=(Step("learn", ("weekly",), models=True, timeout_s=3600),
+        steps=(Step("learn", ("build",), models=True, timeout_s=3600),
                Step("plan", ("week", "--from", "{slot}"), models=True, timeout_s=3600),
                Step("script", ("week", "--from", "{slot}"), models=True, timeout_s=7200)), timeout_s=14400),
     Job("aeo", "weekly", "P7 AEO check", weekday=2, hour=7, minute=0, catch_up_h=48,
@@ -4999,470 +4498,118 @@ def get(name: str) -> Job:
         return BY_NAME[name]
     except KeyError:
         raise SystemExit(f"unknown job {name!r}; jobs: {', '.join(NAMES)}") from None
-74:    def test_keys_and_parse(self):
-76:        self.assertEqual(slots.slot_key(brief, dt("2026-11-23T06:31")), "2026-11-23")
-77:        self.assertEqual(slots.slot_key(inbox, dt("2026-11-23T07:30")), "2026-11-23T07:30")
-78:        self.assertEqual(slots.parse_slot(brief, "2026-11-23"), dt("2026-11-23T06:30"))
-79:        self.assertEqual(slots.parse_slot(inbox, "2026-11-23T07:30"), dt("2026-11-23T07:30"))
-81:    def test_weekly_slot_is_only_its_weekday(self):
-84:        self.assertEqual([slots.slot_key(week, t) for t in due], ["2026-11-02", "2026-11-09", "2026-11-16", "2026-11-23"])
-86:    def test_interval_slots_stay_in_the_window(self):
-89:        self.assertEqual(due[0], dt("2026-11-23T07:00"))
-90:        self.assertEqual(due[-1], dt("2026-11-23T22:00"))
-91:        self.assertEqual(len(due), 31)
-93:    def test_next_slot(self):
-94:        self.assertEqual(slots.next_slot(jobs.get("week"), dt("2026-11-23T07:00")), dt("2026-11-30T07:00"))
-95:        self.assertEqual(slots.next_slot(jobs.get("brief"), dt("2026-11-23T05:00")), dt("2026-11-23T06:30"))
-97:    def test_catch_up_plan(self):
-99:        self.assertEqual(slots.plan_catch_up(brief, dt("2026-11-23T06:29"), "2026-11-22")["action"], "done")
-101:        self.assertEqual((p["action"], p["slot"], p["missed"]), ("run", "2026-11-23", []))
-103:        self.assertEqual((p["action"], p["slot"], p["missed"]), ("run", "2026-11-23", ["2026-11-20", "2026-11-21", "2026-11-22"]))
-105:        self.assertEqual((p["action"], p["slot"]), ("expired", "2026-11-23"))
-106:        self.assertEqual(slots.plan_catch_up(brief, dt("2026-11-23T08:00"), "2026-11-23")["action"], "done")
-110:    def test_run_once_then_rerun_is_a_no_op(self):
-112:        self.assertEqual((o.action, o.status, o.slot, o.exit_code), ("ran", "ok", "2026-11-23", 0))
-113:        self.assertEqual(self.calls(), ["measure run --due"])
-114:        self.assertEqual(state.load(self.root, "measure")["watermark"], "2026-11-23")
-116:        self.assertEqual([(r["event"], r["status"]) for r in rows], [("start", "started"), ("end", "ok")])
-117:        self.assertTrue(all(r["slot_date"] == "2026-11-23" for r in rows))
-119:        self.assertEqual((o2.action, o2.exit_code), ("done", 0))
-120:        self.assertEqual(self.calls(), ["measure run --due"])
-121:        self.assertEqual(len(self.rows("measure")), 2)
-123:    def test_catch_up_after_sleep_runs_once_and_closes_the_rest(self):
-126:        self.assertEqual((o.action, o.slot), ("ran", "2026-11-23"))
-127:        self.assertEqual(self.calls(), ["plan brief --date 2026-11-23 --post-card"])
-129:        self.assertEqual((s["watermark"], s["missed"]), ("2026-11-23", ["2026-11-20", "2026-11-21", "2026-11-22"]))
-130:        self.assertEqual(self.go("brief", "2026-11-23T08:01").action, "done")
-131:        self.assertEqual(len(self.calls()), 1)
-133:    def test_expired_slot_is_closed_without_a_run(self):
-136:        self.assertEqual((o.action, o.status), ("expired", "skipped"))
-137:        self.assertEqual(self.calls(), [])
-138:        self.assertEqual(state.load(self.root, "brief")["watermark"], "2026-11-23")
-139:        self.assertEqual(self.alerts, [])
-141:    def test_failure_posts_one_alert_line_with_the_log_path_and_keeps_the_slot_open(self):
-144:        self.assertEqual((o.status, o.exit_code), ("failed", 1))
-145:        self.assertEqual(len(self.alerts), 1)
-147:        self.assertNotIn("\n", line)
-148:        self.assertIn("measure", line)
-149:        self.assertIn("2026-11-23", line)
-150:        self.assertIn(str(self.lg), line)                      # the log path
-151:        self.assertNotIn("sk-ant-api03", line)                 # redacted
-152:        self.assertEqual(key, "zab-engine:measure:2026-11-23")
-154:        self.assertNotIn("sk-ant-api03-AAAA", log.read_text())
-155:        self.assertIsNone(state.load(self.root, "measure")["watermark"])
-157:        self.assertEqual((end["exit_code"], end["log_path"]), (1, line.split("log ")[1]))
-160:        self.assertEqual((o2.status, o2.slot), ("ok", "2026-11-23"))
-162:    def test_child_gets_no_billing_key(self):
-164:        self.assertFalse([c for c in self.calls() if c.startswith("LEAK")], self.calls())
-166:    def test_drill_alerts_tagged_and_never_moves_the_watermark(self):
-168:        self.assertEqual((o.action, o.status, o.exit_code), ("drill", "failed", 1))
-169:        self.assertTrue(self.alerts[0][0].startswith("[drill] ZAB engine job week failed"))
-170:        self.assertEqual(self.calls(), [])
-171:        self.assertIsNone(state.load(self.root, "week")["watermark"])
-172:        self.assertTrue(next(self.lg.glob("week-2026-11-23-*.log")).exists())     # the log path in the alert is real
-174:    def test_dry_run_writes_rows_leaves_state_alone_and_repeats_as_a_no_op(self):
-176:        self.assertEqual((o.action, o.exit_code), ("dry_run", 0))
-178:        self.assertEqual([r["event"] for r in rows], ["start", "end"])
-179:        self.assertTrue(all((r["data"] or {}).get("dry_run") for r in rows))
-180:        self.assertEqual(self.calls(), [])
-181:        self.assertIsNone(state.load(self.root, "week")["watermark"])
-183:        self.assertEqual((o2.action, o2.exit_code), ("already_dry", 0))
-184:        self.assertEqual(len(self.rows("week")), 2)
-186:        self.assertEqual(self.go("week", "2026-11-23T08:31").action, "ran")
-188:    def test_pipeline_not_built_is_skipped_quietly_and_retried_later(self):
-192:        self.assertEqual((o.action, o.status), ("not_built", "skipped"))
-193:        self.assertEqual((self.alerts, self.calls()), ([], []))
-194:        self.assertIsNone(state.load(self.root, "measure")["watermark"])
-196:        self.assertEqual(self.go("measure", "2026-11-23T21:20").action, "ran")
-198:    def test_lost_state_file_is_rebuilt_from_the_runs_table(self):
-202:        self.assertEqual(o.action, "done")
-203:        self.assertEqual(self.calls(), ["measure run --due"])
-205:    def test_a_second_process_on_the_same_job_backs_off(self):
-207:            self.assertTrue(got)
-209:        self.assertEqual((o.action, o.exit_code), ("busy", 0))
-210:        self.assertEqual(self.calls(), [])
-212:    def test_weekly_job_runs_its_steps_in_order(self):
-214:        self.assertEqual(self.calls(), ["learn weekly", "plan week --from 2026-11-23", "script week --from 2026-11-23"])
-216:    def test_a_failing_step_stops_the_steps_after_it(self):
-219:        self.assertEqual(self.calls(), ["learn weekly"])
-228:    def test_quiet_inbox_runs_no_model_step(self):
-231:        self.assertEqual(o.status, "ok")
-232:        self.assertEqual(self.calls(), ["gate ingest"])         # the Slack read runs; the model step does not
-234:        self.assertEqual(end["data"]["model_calls"], 0)
-235:        self.assertEqual([s["status"] for s in end["data"]["steps"]], ["ok", "quiet_skip"])
-237:    def test_new_inbox_text_runs_the_model_step_once(self):
-240:        self.assertEqual(self.calls(), ["gate ingest", "intel inbox"])
-242:        self.assertEqual(self.calls(), ["gate ingest", "intel inbox", "gate ingest"])
-245:        self.assertEqual(self.calls()[-2:], ["gate ingest", "intel inbox"])
-247:    def test_cut_ignores_an_empty_folder_and_a_file_still_being_written(self):
-250:        self.assertEqual(self.go("cut", "2026-11-23T10:00").action, "idle")
-253:        self.assertEqual(self.go("cut", "2026-11-23T10:00").action, "idle")     # younger than the 60 s settle time
-254:        self.assertEqual(self.calls(), [])
-256:    def test_cut_runs_once_per_drop(self):
-265:        self.assertEqual((o.action, o.status), ("ran", "ok"))
-266:        self.assertTrue(o.slot.startswith("drop-"))
-267:        self.assertEqual(self.calls(), ["cut run --new-only"])
-268:        self.assertEqual(self.go("cut", "2026-11-23T10:05").action, "idle")     # same file: nothing new
-272:        self.assertEqual(self.go("cut", "2026-11-23T10:10").action, "ran")
-273:        self.assertEqual(len(self.calls()), 2)
-277:    def test_install_baseline_prevents_a_surprise_backfill(self):
-279:        self.assertEqual(state.load(self.root, "week")["watermark"], "2026-11-23")
-280:        self.assertEqual(self.go("week", "2026-11-24T10:05").action, "done")
-281:        self.assertEqual(self.calls(), [])
-285:    def test_line_is_one_line_redacted_and_bounded(self):
-288:        self.assertNotIn("\n", msg)
-289:        self.assertNotIn("sk-ant-api03", msg)
-290:        self.assertTrue(msg.endswith("| log /tmp/x.log"))
-291:        self.assertLess(len(msg), 330)
-293:    def test_send_uses_zs_slack_with_a_key_and_the_alerts_channel(self):
-301:            self.assertTrue(res["sent"])
-302:            self.assertEqual(sink.read_text().split(), ["--key", "k1", "--every", "60", "alerts", "hello"])
-304:    def test_send_never_raises_when_the_tool_is_missing(self):
-307:        self.assertFalse(res["sent"])
-311:    def test_nine_jobs_render_and_lint(self):
-312:        self.assertEqual(len(jobs.JOBS), 9)
-313:        self.assertEqual(sorted(jobs.NAMES), sorted(["brief", "cut", "inbox", "measure", "intel", "week", "aeo", "digest", "verify"]))
-319:                self.assertTrue(ok, msg)
-321:                self.assertEqual(data["Label"], "com.zs.zab.engine." + j.name)
-322:                self.assertEqual(data["ProgramArguments"], ["/engine/root/bin/engine", "ops", "run", j.name])
-323:                self.assertTrue(data["RunAtLoad"])
-324:                self.assertNotIn("{{", p.read_text())
-325:                self.assertNotIn("ANTHROPIC", p.read_text())
-327:    def test_calendar_shapes(self):
-329:        self.assertEqual(week["StartCalendarInterval"], {"Weekday": 1, "Hour": 7, "Minute": 0})        # Monday
-331:        self.assertEqual(intel["StartCalendarInterval"]["Weekday"], 0)                                  # Sunday
-333:        self.assertEqual(len(inbox["StartCalendarInterval"]), 31)      # one trigger per logical slot, none at 22:30
-335:        self.assertEqual(cut["WatchPaths"], ["{{ENGINE_ROOT}}/assets/raw"])
-336:        self.assertNotIn("StartCalendarInterval", cut)
-338:    def test_weekday_map(self):
-339:        self.assertEqual([plist.launchd_weekday(i) for i in range(7)], [1, 2, 3, 4, 5, 6, 0])
-345:    def test_a_slot_with_a_missing_step_stays_open_and_resumes_only_what_is_left(self):
-350:        self.assertEqual((o.action, o.exit_code), ("incomplete", 0))
-351:        self.assertEqual(self.calls(), ["learn weekly"])
-352:        self.assertIsNone(state.load(self.root, "week")["watermark"])             # the slot is NOT closed
-355:        self.assertEqual((o.action, len(self.rows("week"))), ("not_built", n_rows))
-358:        self.assertEqual((o.action, o.status), ("ran", "ok"))
-359:        self.assertEqual(self.calls(), ["learn weekly", "plan week --from 2026-11-23", "script week --from 2026-11-23"])
-360:        self.assertEqual(state.load(self.root, "week")["watermark"], "2026-11-23")
-362:    def test_a_failure_in_a_later_step_does_not_repeat_the_earlier_steps(self):
-365:        self.assertEqual(o.status, "failed")
-366:        self.assertEqual(self.calls(), ["learn weekly", "plan week --from 2026-11-23", "script week --from 2026-11-23"])
-369:        self.assertEqual((o.action, o.status), ("ran", "ok"))
-370:        self.assertEqual(self.calls()[3:], ["script week --from 2026-11-23"])    # only the step that failed ran again
-372:        self.assertEqual([x["status"] for x in end["data"]["steps"]], ["resumed_skip", "resumed_skip", "ok"])
-374:    def test_crash_after_the_end_row_but_before_the_state_save_repeats_nothing(self):
-378:        self.assertEqual(o.action, "done")
-379:        self.assertEqual(self.calls(), ["measure run --due"])
-382:        self.assertEqual(self.go("measure", "2026-11-23T21:50").action, "done")
-383:        self.assertEqual(len(self.calls()), 1)
-385:    def test_deleted_state_restores_watched_file_keys_and_the_inbox_hash(self):
-392:        self.assertEqual(self.go("cut", "2026-11-23T10:00").action, "ran")
-394:        self.assertEqual(self.go("cut", "2026-11-23T10:05").action, "idle")      # the file is not processed twice
-398:        self.assertEqual(self.calls()[-2:], ["gate ingest", "intel inbox"])
-401:        self.assertEqual(self.calls()[-1], "gate ingest")                         # the same text stays quiet
-402:        self.assertNotEqual(self.calls()[-2:], ["gate ingest", "intel inbox"])
-404:    def test_install_baseline_survives_a_lost_state_file(self):
-407:        self.assertEqual(self.go("week", "2026-11-24T10:05").action, "done")
-408:        self.assertEqual(self.calls(), [])
-412:    def test_timeout_ends_the_children_of_the_step_before_it_returns(self):
-420:        self.assertEqual(rc, 124)
-421:        self.assertIn("timeout", text)
-423:        with self.assertRaises(ProcessLookupError):
-426:    def test_a_child_left_behind_after_a_normal_exit_is_ended_too(self):
-434:        self.assertEqual(rc, 0)
-437:        with self.assertRaises(ProcessLookupError):
-451:    def test_every_step_with_a_built_pipeline_parses_with_the_real_parser(self):
-464:                self.assertNotEqual(getattr(args.func, "__name__", ""), "_no_cli", argv)
-467:        self.assertTrue({"aeo", "digest", "inbox"} <= names, checked)             # the ones Sol found are really covered
-469:    def test_aeo_and_digest_schedules_name_the_implemented_commands(self):
-470:        self.assertEqual(jobs.get("aeo").steps[0].argv, ["aeo", "track", "--record"])
-471:        self.assertEqual(jobs.get("digest").steps[0].argv, ["digest", "build", "--post"])
-473:    def test_plist_triggers_equal_logical_slots(self):
-481:            self.assertEqual({(e["Hour"], e["Minute"]) for e in entries}, logical, j.name)
---- 02-stack/launchd/com.zs.zab.engine.week.plist	2026-11-19 03:47:21
-+++ /Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.week.plist	2026-11-19 04:40:12
-@@ -6,21 +6,21 @@
- 	<string>com.zs.zab.engine.week</string>
- 	<key>ProgramArguments</key>
- 	<array>
--		<string>{{ENGINE_ROOT}}/bin/engine</string>
-+		<string>/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine</string>
- 		<string>ops</string>
- 		<string>run</string>
- 		<string>week</string>
- 	</array>
- 	<key>WorkingDirectory</key>
--	<string>{{ENGINE_ROOT}}</string>
-+	<string>/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine</string>
- 	<key>EnvironmentVariables</key>
- 	<dict>
- 		<key>PATH</key>
--		<string>{{HOME}}/.local/bin:{{HOME}}/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
-+		<string>/Users/zero-suminc./.local/bin:/Users/zero-suminc./bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
- 		<key>HOME</key>
--		<string>{{HOME}}</string>
-+		<string>/Users/zero-suminc.</string>
- 		<key>ZS_ENGINE_ROOT</key>
--		<string>{{ENGINE_ROOT}}</string>
-+		<string>/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine</string>
- 		<key>ZS_OPS_SCHEDULED</key>
- 		<string>1</string>
- 		<key>LANG</key>
-@@ -39,9 +39,9 @@
- 	<key>ExitTimeOut</key>
- 	<integer>120</integer>
- 	<key>StandardOutPath</key>
--	<string>{{LOG_DIR}}/launchd-week.log</string>
-+	<string>/Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-week.log</string>
- 	<key>StandardErrorPath</key>
--	<string>{{LOG_DIR}}/launchd-week.log</string>
-+	<string>/Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-week.log</string>
- 	<key>StartCalendarInterval</key>
- 	<dict>
- 		<key>Weekday</key>
-
-hook: PreToolUse
-hook: PreToolUse
-hook: PreToolUse
-hook: PreToolUse
-hook: PreToolUse
-hook: PreToolUse
-hook: PreToolUse
-hook: PreToolUse
-hook: PreToolUse Completed
-hook: PreToolUse Completed
-hook: PreToolUse Completed
-hook: PreToolUse Completed
-hook: PreToolUse Completed
-hook: PreToolUse Completed
-hook: PreToolUse Completed
-hook: PreToolUse Completed
-exec
-/bin/zsh -lc "rg -n 'checkout|HEAD|analytics|composio|outbound|cloud|engine|18899|relay|tunnel' 02-stack/openmausbot/pilot.py | head -80; cat 03-pipelines/ops/alert.py | rg -n 'alerts|Slack|log'; cat 08-audit/acceptance-01/blind/digest/digest-2026-W47-r4/verdict.json | jq '{subject_id,judges:(.judges|map_values(.candidate_mean))}'; ls -a 08-audit/judge-runs/probe-20261119T111535" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
- succeeded in 0ms:
-4:    pilot.py config   write the pilot's config.json (engines, features, inert send target)
-13:Everything the pilot owns lives under STATE (outside the repo). The server runs from the pinned checkout
-31:PINNED_HEAD = "64b245bd83fa27c051e01447589388746ef86020"
-32:PORT = int(os.environ.get("ZS_PILOT_PORT", "18899"))
-41:# Every engine instance OpenMausBot ships (driver ids read from server/instance-fleets.ts at the pinned head).
-64:# Native tools the Claude engine may use (`claude --tools`): read-only. No Bash (a shell could reach the owner-trusted
-267:    """Run the configured wrapper with the engine instance's own environment and a print turn it must refuse
-284:    obs["head"] = subprocess.run(["git", "-C", str(OMB_DIR), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
-296:    obs["engines_dir"] = (DATA / "engines").exists()
-314:    add("pinned head, clean tree", obs.get("head") == PINNED_HEAD and not obs.get("dirty"),
-322:        add(f"{n}: sending on your behalf = ask", (b.get("outbound") or {}).get("policy") == "ask", f"outbound={b.get('outbound')}")
-326:        add(f"{n}: engine is claude", sel == "claude", f"instance={sel}")
-335:    add("no managed Composio", not (cfg.get("composio") or {}).get("configured"), json.dumps(cfg.get("composio"))[:120])
-337:        and not cfg.get("cloudStarter"), json.dumps({"box": cfg.get("box"), "vps": cfg.get("vps"), "cloudStarter": cfg.get("cloudStarter")}))
-341:    add("engines enabled: claude only", on == ["claude"], ",".join(on))
-343:    add("no --tunnel or --relay", "--tunnel" not in cmd and "--relay" not in cmd and "openmausbot.ts" in cmd, cmd.strip()[-120:])
-346:    add("engine CLI is the capped wrapper", ccfg.get("cli") == str(WRAPPER), ccfg.get("cli"))
-350:    add("engine instance environment: only the four pilot variables, no billing variable", not bad_env, ",".join(bad_env) or "ok")
-359:    add("engine updater has nothing to update (no app-installed engine copy)", not obs.get("engines_dir"), str(DATA / "engines"))
-384:    out.append(("analytics: opt-out before the UI loads", "GAP",
-386:                "(src/lib/analytics.ts, docs/analytics.md); the pinned server has no switch for it and the pin is not edited. "
-387:                "Mitigation: nothing opens the UI unattended; the person turns Settings, General, Usage analytics off first"))
-420:                st, _ = api("PATCH", f"/api/bots/{b['id']}", {"outbound": {"policy": "ask"}})
-421:                print(f"outbound ask for {b['name']}: http {st}")
-1:"""One-line failure alerts to #agent-alerts through ~/bin/zs-slack (an internal channel: no approval).
-3:The line carries the job, the slot, a short redacted reason and the log path. Nothing else: no
-26:def format_alert(job: str, slot: str, reason: str, log_path: str | Path | None, *, drill: bool = False) -> str:
-28:    where = f" | log {log_path}" if log_path else ""
-43:    """Post one line to #agent-alerts. Returns {sent, detail}; never raises."""
-49:    argv = [exe, "--key", key, "--every", str(every), "alerts", message]
-{
-  "subject_id": "digest-2026-W47-r4",
-  "judges": {
-    "carbon": 3.6667,
-    "grok": 4.0,
-    "opus": 3.5
+      "plane_user_id": "aa372721-35cc-4d16-b1d9-10544c1b8b50",
+      "source": "slack: sole human member of #agent-inbox and the chief user ID in zs-bugs-bridge; plane: workspace member devszerosum"
+    },
+    {
+      "id": "alex",
+      "name": "Alex Roth",
+      "slack_user_id": null,
+      "plane_user_id": "3ca5d7dc-421e-4c7b-8ca8-6abcd37a2a25",
+      "source": "plane: workspace member roth.alex95. SUPPLY: Alex's Slack user ID, and add Alex to the private channel #agent-inbox"
+    },
+    {
+      "id": "meagan",
+      "name": "Meagan Fulps",
+      "slack_user_id": null,
+      "plane_user_id": "65c985c1-df10-408e-b443-05aa1b74a3f2",
+      "source": "plane: workspace member mfulps. SUPPLY: Meagan's Slack user ID, and add Meagan to the private channel #agent-inbox"
+    }
+  ],
+  "gate_approvers": {
+    "note": "Roles settle in ZAB-101 (POST) and ZAB-55 (SEND). Until they do, this is the SPEC 4.1 table.",
+    "post": {"default": ["devin", "alex", "meagan"], "surfaces": {"aeo_page": ["meagan"]}},
+    "send": {"default": ["devin"]},
+    "spend": {"default": ["devin"]},
+    "claim": {"default": ["devin", "alex", "meagan"]},
+    "rights": {"default": ["devin", "alex", "meagan"]},
+    "name_price": {"default": ["devin", "alex", "meagan"]},
+    "code": {"default": []}
+  },
+  "bots": {
+    "note": "Identities that are never approvers, whatever text they write.",
+    "slack_bot_ids": ["B0CGG1BHL9J"],
+    "slack_user_ids": ["U0CFWUFG90X"],
+    "plane_user_ids": [
+      "f7cf80e3-5624-4728-b7ff-f2cb4d10e3d3",
+      "58a4e94f-9915-4500-8001-80b3aefadf46",
+      "a36f056f-5051-4acb-bda3-3db0c550a6a6",
+      "a383027d-5b49-49ff-bc0c-f4feb68ed1fb",
+      "9a4f3ec0-f58f-4bed-b5cf-e970cb917fd3",
+      "b58a626d-c63c-48a0-974c-ea52c79943f5",
+      "4cb62670-dbc5-4f0e-ad20-8290dbcc488e"
+    ]
   }
 }
-.
-..
-decoy.png
-final.png
-pic.png
-probe.json
 
 exec
-/bin/zsh -lc "cat 08-audit/acceptance-01/blind/script/day1-who-we-are/pack/sealed/key.opened.json | head -70; jq -c 'keys,.items.A|keys' 08-audit/acceptance-01/blind/script/day1-who-we-are/pack/ballots/carbon.json; jq '{reading,status,subject,verdict:(.verdict|keys)}' 08-audit/acceptance-01/blind/script/verdicts.json; jq '{rule,active,judges:(.judges|to_entries|map({k:.key,valid:.value.valid,reasons:.value.reasons}))}' 04-agents/judges/aeo/calibration.json; jq -c '{eligible,active_families}' 04-agents/judges/digest/calibration.json" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "python3 -B -c 'import pathlib as p,statistics as s,json
+rd=lambda path:json.loads(p.Path(path).read_bytes())
+base=p.Path(\"08-audit/acceptance-01/blind\"); c=rd(base/\"calibration.json\"); summary=rd(base/\"summary.json\")
+for typ,t in summary[\"types\"].items():
+ for sub,example in t[\"examples\"].items():
+  d=base/typ/example[\"latest\"]; v=rd(d/\"verdict.json\"); key=rd(d/\"pack/sealed/key.opened.json\"); rows=[]
+  for jj in (d/\"pack/ballots\").glob(\"*.json\"):
+   b=rd(jj); r={role:l for l,role in key[\"labels\"][jj.stem].items()}; item=b[\"items\"][r[\"candidate\"]]; marks=item[\"scores\"]; rows.append((jj.stem,round(s.mean(marks.values()),3),min(marks.values()),round(s.mean(b[\"items\"][r[\"comparison\"]][\"scores\"].values()),3)))
+  print(typ,example[\"latest\"],rows,v[\"passed\"])
+print(\"video entries\",list((base/\"video\").iterdir()))'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
  succeeded in 0ms:
-{
-  "candidate_role": "candidate",
-  "items": {
-    "candidate": {
-      "note": "day1-who-we-are",
-      "redactions": 0,
-      "shown": {
-        "content.txt": "35fee5b290d36d03542e4d62d37ba4533b98be0da708c2ffe3407f65dc0c79c7"
-      },
-      "source_path": "08-audit/acceptance-01/blind/script/day1-who-we-are/inputs/candidate.txt",
-      "source_sha256": "35fee5b290d36d03542e4d62d37ba4533b98be0da708c2ffe3407f65dc0c79c7"
-    },
-    "comparison": {
-      "note": "matched comparison cut",
-      "redactions": 0,
-      "shown": {
-        "content.txt": "3869e348387d1232bf80271a9331beb5a29130c97f9cbde6ffc3e36ffd52d6d8"
-      },
-      "source_path": "08-audit/acceptance-01/blind/script/day1-who-we-are/inputs/comparison.txt",
-      "source_sha256": "3869e348387d1232bf80271a9331beb5a29130c97f9cbde6ffc3e36ffd52d6d8"
-    },
-    "slop-1": {
-      "note": "slop control",
-      "redactions": 0,
-      "shown": {
-        "content.txt": "3129ea988195e7f17b8b7df6e3d9542827ea78074cf6ff8f8d8ab8c3e38cdee9"
-      },
-      "source_path": "08-audit/acceptance-01/blind/script/day1-who-we-are/inputs/slop-1.txt",
-      "source_sha256": "3129ea988195e7f17b8b7df6e3d9542827ea78074cf6ff8f8d8ab8c3e38cdee9"
-    },
-    "slop-2": {
-      "note": "slop control",
-      "redactions": 0,
-      "shown": {
-        "content.txt": "969b52ec05a087ae651380ca0741e626601f5806ee3a1d5e8b759a7a390f7017"
-      },
-      "source_path": "08-audit/acceptance-01/blind/script/day1-who-we-are/inputs/slop-2.txt",
-      "source_sha256": "969b52ec05a087ae651380ca0741e626601f5806ee3a1d5e8b759a7a390f7017"
-    },
-    "slop-3": {
-      "note": "slop control",
-      "redactions": 0,
-      "shown": {
-        "content.txt": "6b467c9224203d54cb4563a7cbc1c6133027ca1fad9d36e4f522bc28eeb861b0"
-      },
-      "source_path": "08-audit/acceptance-01/blind/script/day1-who-we-are/inputs/slop-3.txt",
-      "source_sha256": "6b467c9224203d54cb4563a7cbc1c6133027ca1fad9d36e4f522bc28eeb861b0"
-    }
-  },
-  "kind": "run",
-  "labels": {
-    "carbon": {
-      "A": "slop-2",
-      "B": "candidate",
-      "C": "slop-1",
-      "D": "slop-3",
-      "E": "comparison"
-    },
-    "grok": {
-      "A": "candidate",
-      "B": "slop-2",
-      "C": "slop-1",
-      "D": "comparison",
-      "E": "slop-3"
-    },
-    "opus": {
-      "A": "candidate",
-      "B": "slop-3",
-      "C": "slop-2",
-      "D": "comparison",
-[0,1,2,3,4,5,6,7,8,9,10]
-["cites","last_third","saw","scores"]
-{
-  "reading": "FAIL is the honest result. The candidate is the ZAB-66 beat outline (DRAFT v3), not a finished script; the panel scored it below the 4.4 bar and the matched comparison beat it for three of four judges. Calibration anchors score at most 4.5 on this scale, so the bar is hard by design.",
-  "status": "judged",
-  "subject": "day1-who-we-are",
-  "verdict": [
-    "candidate_sha256",
-    "checked_at",
-    "failures",
-    "families_passed",
-    "judges",
-    "modality",
-    "pack",
-    "pack_id",
-    "passed",
-    "rule",
-    "subject_id",
-    "type"
-  ]
-}
-{
-  "rule": "a judge is active only when its last 3 calibration runs under its current backend, model and family were all valid (every anchor mean strictly above every slop mean and the forced ranking puts all anchors first); failed runs stay in the window; at least 3 active families make the type eligible",
-  "active": [
-    "carbon"
-  ],
-  "judges": [
-    {
-      "k": "carbon",
-      "valid": true,
-      "reasons": []
-    },
-    {
-      "k": "grok",
-      "valid": false,
-      "reasons": [
-        "an anchor does not beat a slop control: anchor-3 3.1667 vs slop-3 3.3333",
-        "the forced ranking puts a slop control above an anchor: anchor-2 > anchor-1 > slop-3 > anchor-3 > slop-2 > slop-1"
-      ]
-    },
-    {
-      "k": "opus",
-      "valid": true,
-      "reasons": []
-    },
-    {
-      "k": "sol",
-      "valid": false,
-      "reasons": [
-        "an anchor does not beat a slop control: anchor-1 2.6667 vs slop-3 2.8333"
-      ]
-    }
-  ]
-}
-{"eligible":false,"active_families":["anthropic","google"]}
+aeo aeo-page [('opus', 3.333, 3, 3.833), ('grok', 3.333, 3, 4.333), ('carbon', 3.5, 3, 3.333), ('sol', 2.5, 2, 3.5)] False
+digest digest-2026-W47-r5 [('opus', 3.5, 3, 3), ('grok', 3, 1, 2.833), ('carbon', 3.667, 3, 2), ('sol', 2.833, 2, 2)] False
+email email-cold-r8 [('opus', 4.167, 4, 3.833), ('grok', 4.5, 4, 4.167), ('carbon', 4, 3, 3.5)] False
+email email-warm-r8 [('opus', 4, 4, 3.667), ('grok', 4.5, 4, 3.833), ('carbon', 4.333, 4, 3.5)] False
+script day1-who-we-are-r3 [('opus', 3.333, 3, 3.833), ('grok', 3, 2, 4.167), ('carbon', 3.5, 3, 3.833), ('sol', 2.667, 2, 3.167)] False
+still carousel [('opus', 3.833, 3, 3.667), ('grok', 3.833, 3, 4.333), ('carbon', 3.167, 3, 4)] False
+still covers [('opus', 4.667, 4, 4.167), ('grok', 4, 4, 4.167), ('carbon', 3, 2, 3.833)] False
+video entries []
 
 exec
-/bin/zsh -lc "python3 -B -c 'import json,pathlib,collections; 
-for p in [pathlib.Path(\"data/runs.jsonl\"),pathlib.Path(\"data/_rehearsal/runs.jsonl\")]:
- rows=[r for r in map(json.loads,p.read_text().splitlines()) if r.get(\"pipeline\")==\"ops\"]; print(p,len(rows),collections.Counter((r.get(\"step\"),r.get(\"status\")) for r in rows));
- for r in rows:
-  d=r.get(\"data\",{});
-  if r.get(\"run_id\")==\"ops-20261119T114812Z-8a576d\" or (r.get(\"event\")==\"end\" and (d.get(\"quiet\") or d.get(\"action\")==\"quiet\" or d.get(\"alert\"))): print(str({k:r.get(k) for k in [\"run_id\",\"step\",\"slot_date\",\"event\"]}),str(d)[:275])' ; rg -n 'def test_.*(sleep|quiet|catch|wake|idempotent)' 03-pipelines/ops/tests/test_ops.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "python3 -B -c 'import statistics as s,json,pathlib as p,hashlib
+rd=lambda path:json.loads(p.Path(path).read_bytes())
+base=p.Path(\"08-audit/acceptance-01/blind\")
+cal=rd(base/\"calibration.json\"); mod=rd(\"04-agents/judges/modality.json\")
+print(\"probe ids\",cal[\"probe_id\"],mod[\"probe_id\"])
+for typ,t in cal[\"types\"].items():
+ pack=p.Path(t[\"pack\"]); key=rd(pack/\"sealed/key.opened.json\"); verdicts=[]
+ for j in t[\"active\"]:
+  b=rd(pack/\"ballots\"/(j+\".json\")); mapping=key[\"labels\"][j]; anchors=[l for l,r in mapping.items() if r.startswith(\"anchor\")]; slop=[l for l,r in mapping.items() if r.startswith(\"slop\")]; rank=b[\"ranking\"]; diff=min(s.mean(b[\"items\"][l][\"scores\"].values()) for l in anchors)-max(s.mean(b[\"items\"][l][\"scores\"].values()) for l in slop)
+  verdicts.append((j,len(anchors),len(slop),round(diff,3),max(map(rank.index,anchors))<min(map(rank.index,slop)),mod[\"judges\"][j][b[\"modality\"]][\"accepted\"]))
+ print(typ,verdicts)
+pcount=0
+for lpath in base.glob(\"*/*/pack/ledger.jsonl\"):
+ rows=[json.loads(line) for line in lpath.read_text().splitlines()]; locks=set(); roster={r[\"judge\"] for r in rows[0][\"data\"][\"expected\"]}; 
+ for row in rows:
+  if row[\"event\"]==\"open\" and locks"'!=roster: print("early open",lpath)
+  if row["event"]=="lock": locks.add(row["data"]["judge"])
+ pcount+=any(r["event"]=="open" for r in rows)
+print("opened run packs",pcount)
+'"'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
  succeeded in 0ms:
-data/runs.jsonl 92 Counter({('cut', 'failed'): 26, ('inbox', 'ok'): 22, ('cut', 'started'): 16, ('inbox', 'started'): 11, ('week', 'failed'): 6, ('week', 'started'): 4, ('cut', 'skipped'): 3, ('brief', 'failed'): 2, ('week', 'ok'): 1, ('brief', 'started'): 1})
-{'run_id': 'ops-20261119T114812Z-8a576d', 'step': 'week', 'slot_date': '2026-11-16', 'event': 'start'} {'attempt': 1, 'dry_run': True, 'missed': [], 'scheduled': False, 'slot': '2026-11-16'}
-{'run_id': 'ops-20261119T114812Z-8a576d', 'step': 'week', 'slot_date': '2026-11-16', 'event': 'end'} {'attempt': 1, 'dry_run': True, 'missed': [], 'model_calls': 0, 'quiet': False, 'scheduled': False, 'slot': '2026-11-16', 'steps': [{'argv': ['engine', 'learn', 'weekly'], 'models': True, 'status': 'not_built'}, {'argv': ['engine', 'plan', 'week', '--from', '2026-11-16'], 'm
-{'run_id': 'ops-20261119T114812Z-344b57', 'step': 'week', 'slot_date': '2026-11-16', 'event': 'end'} {'alert': {'detail': 'posted ts=1795088893.176189', 'line': '[drill] ZAB engine job week failed for slot 2026-11-16: forced failure drill: no child command was run | log /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/week-2026-11-16-344b57.log', 'returncod
-{'run_id': 'ops-20261119T114826Z-00f9b6', 'step': 'week', 'slot_date': '2026-11-16', 'event': 'end'} {'alert': {'detail': 'posted ts=1795088906.901009', 'line': '[drill] ZAB engine job week failed for slot 2026-11-16: forced failure drill: no child command was run | log /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/week-2026-11-16-00f9b6.log', 'returncod
-{'run_id': 'ops-20261119T124014Z-511826', 'step': 'week', 'slot_date': '2026-11-16', 'event': 'end'} {'alert': {'detail': 'posted ts=1795092015.537139', 'line': '[drill] ZAB engine job week failed for slot 2026-11-16: forced failure drill: no child command was run | log /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/week-2026-11-16-511826.log', 'returncod
-{'run_id': 'ops-20261119T133605Z-c5c190', 'step': 'cut', 'slot_date': 'drop-97c1209aa0c0', 'event': 'end'} {'alert': {'detail': 'posted ts=1795095366.979669', 'line': "ZAB engine job cut failed for slot drop-97c1209aa0c0: step 'cut' exit 2: engine cut run: error: the following arguments are required: --day | log /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/cu
-{'run_id': 'ops-20261119T140607Z-d3662c', 'step': 'cut', 'slot_date': 'drop-97c1209aa0c0', 'event': 'end'} {'alert': {'detail': 'skipped (sent within 21600s)', 'line': "ZAB engine job cut failed for slot drop-97c1209aa0c0: step 'cut' exit 2: engine cut run: error: the following arguments are required: --day | log /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/c
-{'run_id': 'ops-20261119T143006Z-2450be', 'step': 'brief', 'slot_date': '2026-11-19', 'event': 'end'} {'alert': {'detail': 'posted ts=1795098607.874389', 'line': "ZAB engine job brief failed for slot 2026-11-19: step 'plan' exit 2: engine plan: error: argument <command>: invalid choice: 'brief' (choose from build, check, html) | log /Users/zero-suminc./Library/Logs/zs-agent-
-{'run_id': 'ops-20261119T143609Z-c6001b', 'step': 'cut', 'slot_date': 'drop-97c1209aa0c0', 'event': 'end'} {'alert': {'detail': 'skipped (sent within 21600s)', 'line': "ZAB engine job cut failed for slot drop-97c1209aa0c0: step 'cut' exit 2: engine cut run: error: the following arguments are required: --day | log /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/c
-{'run_id': 'ops-20261119T150610Z-50533e', 'step': 'cut', 'slot_date': 'drop-97c1209aa0c0', 'event': 'end'} {'alert': {'detail': 'skipped (sent within 21600s)', 'line': "ZAB engine job cut failed for slot drop-97c1209aa0c0: step 'cut' exit 2: engine cut run: error: the following arguments are required: --day | log /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/c
-{'run_id': 'ops-20261119T153612Z-d35907', 'step': 'cut', 'slot_date': 'drop-97c1209aa0c0', 'event': 'end'} {'alert': {'detail': 'skipped (sent within 21600s)', 'line': "ZAB engine job cut failed for slot drop-97c1209aa0c0: step 'cut' exit 2: engine cut run: error: the following arguments are required: --day | log /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/c
-{'run_id': 'ops-20261119T160613Z-1b04a1', 'step': 'cut', 'slot_date': 'drop-97c1209aa0c0', 'event': 'end'} {'alert': {'detail': 'skipped (sent within 21600s)', 'line': "ZAB engine job cut failed for slot drop-97c1209aa0c0: step 'cut' exit 2: engine cut run: error: the following arguments are required: --day | log /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/c
-{'run_id': 'ops-20261119T163614Z-f8bc1e', 'step': 'cut', 'slot_date': 'drop-97c1209aa0c0', 'event': 'end'} {'alert': {'detail': 'skipped (sent within 21600s)', 'line': "ZAB engine job cut failed for slot drop-97c1209aa0c0: step 'cut' exit 2: engine cut run: error: the following arguments are required: --day | log /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/c
-{'run_id': 'ops-20261119T170616Z-0b11bb', 'step': 'cut', 'slot_date': 'drop-97c1209aa0c0', 'event': 'end'} {'alert': {'detail': 'skipped (sent within 21600s)', 'line': "ZAB engine job cut failed for slot drop-97c1209aa0c0: step 'cut' exit 2: engine cut run: error: the following arguments are required: --day | log /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/c
-{'run_id': 'ops-20261119T173617Z-9e0c19', 'step': 'cut', 'slot_date': 'drop-97c1209aa0c0', 'event': 'end'} {'alert': {'detail': 'skipped (sent within 21600s)', 'line': "ZAB engine job cut failed for slot drop-97c1209aa0c0: step 'cut' exit 2: engine cut run: error: the following arguments are required: --day | log /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/c
-{'run_id': 'ops-20261119T180619Z-79b4e8', 'step': 'cut', 'slot_date': 'drop-97c1209aa0c0', 'event': 'end'} {'alert': {'detail': 'skipped (sent within 21600s)', 'line': "ZAB engine job cut failed for slot drop-97c1209aa0c0: step 'cut' exit 2: engine cut run: error: the following arguments are required: --day | log /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/c
-{'run_id': 'ops-20261119T183621Z-8ac08f', 'step': 'cut', 'slot_date': 'drop-97c1209aa0c0', 'event': 'end'} {'alert': {'detail': 'skipped (sent within 21600s)', 'line': "ZAB engine job cut failed for slot drop-97c1209aa0c0: step 'cut' exit 2: engine cut run: error: the following arguments are required: --day | log /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/c
-{'run_id': 'ops-20261119T190622Z-6aed85', 'step': 'cut', 'slot_date': 'drop-97c1209aa0c0', 'event': 'end'} {'alert': {'detail': 'skipped (sent within 21600s)', 'line': "ZAB engine job cut failed for slot drop-97c1209aa0c0: step 'cut' exit 2: engine cut run: error: the following arguments are required: --day | log /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/c
-{'run_id': 'ops-20261119T193624Z-b5f3ab', 'step': 'cut', 'slot_date': 'drop-97c1209aa0c0', 'event': 'end'} {'alert': {'detail': 'posted ts=1795116986.818379', 'line': "ZAB engine job cut failed for slot drop-97c1209aa0c0: step 'cut' exit 2: engine cut run: error: the following arguments are required: --day | log /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/cu
-data/_rehearsal/runs.jsonl 0 Counter()
-97:    def test_catch_up_plan(self):
-123:    def test_catch_up_after_sleep_runs_once_and_closes_the_rest(self):
-188:    def test_pipeline_not_built_is_skipped_quietly_and_retried_later(self):
-228:    def test_quiet_inbox_runs_no_model_step(self):
+probe ids probe-20261119T215500 probe-20261119T215500
+aeo [('carbon', 3, 3, 0.667, True, True), ('grok', 3, 3, 0.333, True, True), ('opus', 3, 3, 0.333, True, True), ('sol', 3, 3, 0.167, True, True)]
+digest [('carbon', 3, 3, 0.5, True, True), ('grok', 3, 3, 0.833, True, True), ('opus', 3, 3, 1.167, True, True), ('sol', 3, 3, 0.667, True, True)]
+email [('carbon', 3, 3, 0.833, True, True), ('grok', 3, 3, 0.333, True, True), ('opus', 3, 3, 0.667, True, True)]
+script [('carbon', 3, 3, 0.833, True, True), ('grok', 3, 3, 0.667, True, True), ('opus', 3, 3, 0.333, True, True), ('sol', 3, 3, 0.833, True, True)]
+still [('carbon', 3, 3, 1.667, True, True), ('grok', 3, 3, 1, True, True), ('opus', 3, 3, 1.833, True, True)]
+video [('carbon', 3, 3, 1.0, True, True), ('grok', 3, 3, 0.167, True, True), ('opus', 3, 3, 1.833, True, True), ('sol', 3, 3, 0.833, True, True)]
+opened run packs 27
 
 exec
-/bin/zsh -lc "python3 -B -c 'import json,hashlib,pathlib; decisions=pathlib.Path(\"08-audit/acceptance-01/decisions.jsonl\"); 
-for row in map(json.loads,decisions.read_text().splitlines()):
- if \"I3\" in row.get(\"rubric\",[]):
-  paths=row.get(\"files\",{}); print(row[\"id\"],len(paths),[(str(p),\"missing\" if not p.exists() else \"hash mismatch\") for fname,want in paths.items() for p in [pathlib.Path(fname)] if not p.is_file() or hashlib.file_digest(p.open(\"rb\"),\"sha256\").hexdigest()"'!=want])'"' ; for f in 07-outputs/acceptance-01/day01/v1/final-9x16.mp4 07-outputs/acceptance-01/product/film-16x9.mp4; do ffprobe -v error -show_entries format=duration:stream=codec_name,width,height,sample_rate -of compact \""'$f"; done' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
- succeeded in 39ms:
+/bin/zsh -lc "python3 -B -c 'import pathlib as p,json,hashlib
+for row in map(json.loads,open(\"08-audit/acceptance-01/decisions.jsonl\")):
+ if \"I3\" in row[\"rubric\"]:
+  bad=[path for path,hh in row[\"files\"].items() if not p.Path(path).is_file() or hashlib.sha256(p.Path(path).read_bytes()).hexdigest()"'!=hh]; print(row["id"],len(row["files"]),bad)
+'"' && ffprobe -v error -show_entries stream=codec_type:format=duration -of compact 07-outputs/acceptance-01/day01/v1/final-9x16.mp4 && ffprobe -v error -show_entries stream=codec_type:format=duration -of compact 07-outputs/acceptance-01/product/film-16x9.mp4" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 133ms:
 I3-video-devin 2 []
 I3-video-second 2 []
-I3-aeo 16 []
+I3-aeo 16 ['07-outputs/acceptance-01/aeo/pages/crm-booking-inside-tools-you-already-use/claims.md', '07-outputs/acceptance-01/aeo/pages/fix-costliest-workflow-with-software-you-pay-for/claims.md', '07-outputs/acceptance-01/aeo/pages/jeweler-bridal-custom-enquiry-follow-up/claims.md']
 I3-email 18 []
-stream|codec_name=h264|width=1080|height=1920
-stream|codec_name=aac|sample_rate=48000
+stream|codec_type=video
+stream|codec_type=audio
 format|duration=21.900000
-stream|codec_name=h264|width=1920|height=1080
-stream|codec_name=aac|sample_rate=48000
+stream|codec_type=video
+stream|codec_type=audio
 format|duration=65.000000
 
 hook: PreToolUse
@@ -5471,10 +4618,6 @@ hook: PreToolUse
 hook: PreToolUse
 hook: PreToolUse
 hook: PreToolUse
-hook: PreToolUse
-hook: PreToolUse
-hook: PreToolUse Completed
-hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
@@ -5482,105 +4625,66 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "cat 03-pipelines/ops/jobs.py | sed -n '1,200p'; sed -n '285,440p' 03-pipelines/ops/runner.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "sed -n '20,36p;78,91p' 02-stack/openmausbot/PILOT.md && sed -n '68,79p' 03-pipelines/ops/jobs.py && sed -n '300,323p' 03-pipelines/ops/runner.py && ls -1 08-audit/acceptance-01/blind/still/carousel/pack/ballots" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
  succeeded in 0ms:
-"""The nine scheduled jobs (SPEC 3.6). One table: the plists, the runner and the tests all read it.
+## What is set, and where it is enforced
 
-A job has a schedule (when its logical slots fall), a catch-up window (how late a missed slot may still
-run) and ordered steps. A step is one `engine <pipeline> <args>` command. A step whose pipeline folder has
-no cli.py yet is `not_built`: the job records it and goes on, so a schedule can be installed before every
-pipeline exists. `{slot}` in an argument is replaced by the slot key.
+| Requirement | Setting | Proof |
+|---|---|---|
+| Approval Ask | `approval: ask` per bot in `team.yaml` | `pilot.py check`, bots API |
+| Sending on your behalf = Ask | `PATCH /api/bots/:id outbound {policy: ask}` by `pilot.py apply` (not a team-file field) | check; receipt c |
+| Analytics off | NAMED GAP. PostHog is client-side in the web UI and its opt-out is browser localStorage (`omb-analytics-opt-out`); the server has no switch and the pin cannot be edited. The pilot opens no page, so nothing is sent from this Mac; `check` prints the gap on every run and fails if `serve.log` mentions it | docs/analytics.md at the pin; `pilot.py check` |
+| No Composio, tunnel, relay, Cloud, Boat | flags absent from the serve command; `vps.configured=false` | check |
+| Engines | `instances` in `data/config.json`: every engine id listed, only `claude` enabled (codex allowed but off: it has no cap hook here; Antigravity and Cursor off) | check |
+| Computer control off | `computer: off`, `browser: false`, feature `browser=false` | check |
+| Token cap | `claude_capped.py`, the Claude engine's CLI: `ZS_PILOT_TOKEN_CAP` (60000 per process) and `CLAUDE_CODE_MAX_OUTPUT_TOKENS` (4000 per reply). Print turns: `stream-json` is metered live; `json` and `text` run as one bounded `--output-format json` call (`ZS_PILOT_ONESHOT_SECONDS`, 120) and are metered from the result usage; any other format is refused | receipt e, unit tests |
+| No billing key in child | server env is an allowlist (`clean_env`); wrapper scrubs `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN`, `ANTHROPIC_BASE_URL`, `OPENAI_API_KEY`, `OPENAI_BASE_URL`; every child start is audited by variable name. The wrapper refuses a print turn (exit 3, audit row `refused`) when the config-dir settings.json, any `--settings` file or inline JSON holds a credential key (the product writes the account's auth env and apiKeyHelper there), and when settings cannot be read | receipt d, unit tests |
+| No real credentials, inert target | the only MCP server is `inert_sink_mcp.py` (stdlib, no network import, test enforces it); tools are named `send_message`, `send_email`, `post_update` so the real gate engages | receipt c |
+| Native tools | `instances.claude.config.tools = [Read, Grep, Glob]` (`claude --tools`): no Bash, no Write or Edit; MCP tools are unaffected (tested against the real CLI) | check |
+| Approval card limit | the card shows `JSON.stringify(input)` cut to 200 characters but Allow runs the full input. The inert sink refuses a send whose compact JSON is over 180 characters or has an undeclared field, so nothing past the visible text can be Allowed unseen (a mitigation in our tool; the pin is not edited) | receipt c, unit tests |
+| Two bots | Content Chief; QA (read-only: sink send tools denied by `tools.deny`) | check |
+| Private phone route | tailnet-only serve on its own port; an unpaired tailnet request gets 403 | receipt b |
+## K1 outcome
 
-`models`: True when a real run of the step may call a model. A quiet scan never reaches such a step.
-"""
-from __future__ import annotations
+Run `capture_pilot.py all` (2026-11-19 16:3x PST, route through `:11455`): a PASS, b FAIL, c FAIL, d PASS, e PASS. d now
+passes the literal "no api.anthropic.com traffic" condition. b and c fail because no tool call reaches the pilot's tools
+through the proxy (note 2), so no approval card exists to read on a phone or to Allow. Per K1 a failed check closes the
+pilot and names the failure: the run stops the pilot, reads back status, the tailnet route and the port, and writes
+`receipts/g-pilot-closed.txt`, which names b and c. To trial again with tools, the route must carry them (a tool bridge in
+the proxy); the direct route (unset the proxy route) would pass b and c and fail d.
 
-from dataclasses import dataclass, field
+## Pending for a person (receipt b, only on a route that carries tools)
 
-LABEL_PREFIX = "com.zs.zab.engine."
-
-
-@dataclass(frozen=True)
-class Step:
-    pipeline: str                 # folder under 03-pipelines/
-    args: tuple[str, ...]         # arguments after the pipeline name
-    models: bool = False          # may call a model on a real run
-    needs_work: bool = False      # skipped on a quiet scan (only reached when the quiet check finds work)
-    timeout_s: int = 3600
-
-    @property
-    def argv(self) -> list[str]:
-        return [self.pipeline, *self.args]
-
-
-@dataclass(frozen=True)
-class Job:
-    name: str
-    kind: str                     # daily | weekly | interval | watch
-    summary: str
-    steps: tuple[Step, ...]
-    hour: int = 0
-    minute: int = 0
-    weekday: int | None = None    # Python weekday: Monday = 0 ... Sunday = 6 (weekly only)
-    hours: tuple[int, int] = (0, 23)   # interval jobs: first and last hour of the day
-    every_min: int = 0            # interval jobs
-    catch_up_h: float = 24.0      # a missed slot older than this is closed as expired, not run
-    quiet: str | None = None      # name of the quiet check in runner.QUIET_CHECKS
-    watch_path: str | None = None # watch jobs: folder relative to the engine root
-    settle_s: int = 60            # watch jobs: a file must be this old before it counts
-    timeout_s: int = 3600
-    extra: dict = field(default_factory=dict)
-
-    @property
-    def label(self) -> str:
-        return LABEL_PREFIX + self.name
-
-    def schedule_text(self) -> str:
-        days = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
-        if self.kind == "daily":
-            return f"daily {self.hour:02d}:{self.minute:02d}"
-        if self.kind == "weekly":
-            return f"{days[self.weekday]} {self.hour:02d}:{self.minute:02d}"
-        if self.kind == "interval":
-            return f"every {self.every_min} min, {self.hours[0]:02d}:00-{self.hours[1]:02d}:00"
-        return f"on a file drop in {self.watch_path}"
-
+The approval card was proven over the private route with a paired test device (created, used, revoked) on the direct
+route. The physical phone is offline and pairing needs the person:
 
 JOBS: tuple[Job, ...] = (
     Job("brief", "daily", "P3 for today and the daily brief card", hour=6, minute=30, catch_up_h=14,
-        steps=(Step("plan", ("brief", "--date", "{slot}", "--post-card"), models=True),), timeout_s=1800),
+        quiet="calendar_day",
+        steps=(Step("plan", ("brief", "--date", "{slot}", "--post-card"), models=True, needs_work=True),), timeout_s=1800),
     Job("cut", "watch", "P4 on a file drop in assets/raw/", watch_path="assets/raw", settle_s=60, quiet="new_files",
-        catch_up_h=24, steps=(Step("cut", ("run", "--new-only"), models=True, needs_work=True, timeout_s=3600),),
+        catch_up_h=24, steps=(Step("cut", ("run", "--day", "{day}"), models=True, needs_work=True, timeout_s=3600),),
         timeout_s=3600),
     Job("inbox", "interval", "route drops and read approvals", hours=(7, 22), every_min=30, catch_up_h=2,
         quiet="inbox_unchanged",
         steps=(Step("gate", ("ingest",)),                       # reads Slack replies; never a model call
                Step("intel", ("inbox",), models=True, needs_work=True, timeout_s=900)), timeout_s=1200),
     Job("measure", "daily", "P10 metric snapshots", hour=21, minute=0, catch_up_h=24,
-        steps=(Step("measure", ("run", "--due"), timeout_s=1800),), timeout_s=1800),
-    Job("intel", "weekly", "P1 intel scan", weekday=6, hour=18, minute=0, catch_up_h=36,
-        steps=(Step("intel", ("run",), models=True, timeout_s=7200),), timeout_s=7200),
-    Job("week", "weekly", "P11 learn, then P2 and a week of scripts", weekday=0, hour=7, minute=0, catch_up_h=48,
-        steps=(Step("learn", ("weekly",), models=True, timeout_s=3600),
-               Step("plan", ("week", "--from", "{slot}"), models=True, timeout_s=3600),
-               Step("script", ("week", "--from", "{slot}"), models=True, timeout_s=7200)), timeout_s=14400),
-    Job("aeo", "weekly", "P7 AEO check", weekday=2, hour=7, minute=0, catch_up_h=48,
-        steps=(Step("aeo", ("track", "--record"), models=True, timeout_s=3600),), timeout_s=3600),
-    Job("digest", "weekly", "P9 Friday digest", weekday=4, hour=15, minute=0, catch_up_h=48,
-        steps=(Step("digest", ("build", "--post"), models=True, timeout_s=3600),), timeout_s=3600),
-    Job("verify", "daily", "engine verify --all; a score drop posts to #agent-alerts", hour=23, minute=0,
-        catch_up_h=24, steps=(Step("verify", ("--all",), models=True, timeout_s=7200),), timeout_s=7200),
-)
-
-BY_NAME = {j.name: j for j in JOBS}
-NAMES = tuple(j.name for j in JOBS)
+    return new
 
 
-def get(name: str) -> Job:
-    try:
-        return BY_NAME[name]
-    except KeyError:
-        raise SystemExit(f"unknown job {name!r}; jobs: {', '.join(NAMES)}") from None
+def _choose(job: Job, root: Path, now: datetime, state: dict, slot: str | None, manual: bool) -> tuple[dict, dict]:
+    """(plan, extra info). `manual` (dry run, drill, --slot) skips the watermark comparison."""
+    if job.kind == "watch":
+        allf, stable = watch_listing(root, job)
+        new = {k: v for k, v in stable.items() if k not in state.get("seen", {})}
+        if slot:
+            return {"action": "run", "slot": slot, "missed": []}, {"new_keys": list(new)}
+        if not new:
+            return {"action": "idle", "slot": None, "missed": []}, {}
+        key = "drop-" + hashlib.sha256("\n".join(sorted(new)).encode()).hexdigest()[:12]
+        return {"action": "run", "slot": key, "missed": []}, {"new_keys": list(new)}
+    if slot:
         return {"action": "run", "slot": slot, "missed": []}, {}
     if manual:
         due = slots.due_slots(job, now)
@@ -5590,413 +4694,134 @@ def get(name: str) -> Job:
     return slots.plan_catch_up(job, now, state.get("watermark")), {}
 
 
-def _step_input(step: Step, slot: str, qinfo: dict) -> str:
-    """Identity of a step's input: its argv and, for a step that works on fresh input, what the quiet check saw."""
-    basis = [_expand(step, slot), qinfo if step.needs_work else None]
-    return hashlib.sha256(json.dumps(basis, sort_keys=True, default=str).encode()).hexdigest()[:16]
-
-
-def _done_steps(store: Store, job: Job, slot: str) -> dict[int, str]:
-    """idx -> input id of every step of this job and slot that already finished ok (real runs only)."""
-    out: dict[int, str] = {}
-    for r in store.read("runs", rehearsal=None):
-        if r.get("pipeline") == "ops" and r.get("step") == job.name and r.get("event") == "end" and r.get("slot_date") == slot:
-            done = (r.get("data") or {}).get("step_done")
-            if done and r.get("status") == "ok":
-                out[int(done["idx"])] = done["input"]
-    return out
-
-
-def _write_step_done(store: Store, job: Job, run_id: str, slot: str, started: str, idx: int, step: Step, inp: str) -> None:
-    store.append("runs", {"run_id": run_id, "pipeline": "ops", "step": job.name, "event": "end", "status": "ok",
-                          "slot_date": slot, "started_at": started, "finished_at": st.utc_iso(),
-                          "data": {"step_done": {"idx": idx, "pipeline": step.pipeline, "input": inp}}},
-                 idempotency_key=f"{run_id}:{job.name}:step{idx}")
-
-
-def _run_locked(job, root, now, state, store, dry_run, drill, slot, force, alert_fn, log) -> Outcome:
-    manual = dry_run or drill or bool(slot)
-    plan, info = _choose(job, root, now, state, slot, manual)
-    action, slot_key, missed = plan["action"], plan["slot"], plan.get("missed", [])
-    if action in ("idle", "done"):
-        return Outcome(job.name, action, "idle", slot_key, detail={"watermark": state.get("watermark")})
-    started = st.utc_iso()
-    if action == "expired":
-        run_id = new_run_id("ops")
-        _row(store, job, run_id, "end", "skipped", slot_key, started,
-             data={"expired": True, "complete": True, "missed": missed, "age_h": plan.get("age_h"),
-                   "catch_up_h": job.catch_up_h}, key_extra=":expired")
-        st.mark_success(root, job.name, state, slot_key, missed + [slot_key])
-        return Outcome(job.name, "expired", "skipped", slot_key, detail=plan)
-
-    if dry_run and not force and _has_dry_run(store, job, slot_key):
-        return Outcome(job.name, "already_dry", "ok", slot_key, detail={"reason": "dry run for this slot already recorded"})
-
-    quiet, qinfo = quiet_check(root, job, state)
-    real = not dry_run and not drill
-    done = _done_steps(store, job, slot_key) if real else {}
-    inputs = [_step_input(sp, slot_key, qinfo) for sp in job.steps]
-    outstanding = [i for i, sp in enumerate(job.steps)
-                   if done.get(i) != inputs[i] and not (sp.needs_work and quiet)]
-    if (real and not manual and outstanding and state.get("last_attempt_slot") == slot_key
-            and state.get("last_status") in ("not_built", "incomplete")
-            and all(not pipeline_built(root, job.steps[i].pipeline) for i in outstanding)):
-        # nothing changed since the last trigger: the missing pipelines are still missing. No rows, no alert.
-        return Outcome(job.name, "not_built", "skipped", slot_key,
-                       detail={"outstanding": [job.steps[i].pipeline for i in outstanding], "reason": "pipelines still not built"})
-
-    run_id = new_run_id("ops")
-    base_data = {"slot": slot_key, "missed": missed, "scheduled": bool(os.environ.get("ZS_OPS_SCHEDULED")),
-                 **({"dry_run": True} if dry_run else {}), **({"drill": True} if drill else {}), **qinfo}
-    attempt = _attempt_no(store, job, slot_key, dry=dry_run)
-    base_data["attempt"] = attempt
-
-    models_before = model_call_count(store)
-    t0 = time.monotonic()
-    log_path = st.log_dir(root) / f"{job.name}-{slot_key.replace(':', '')}-{run_id[-6:]}.log"
-    _row(store, job, run_id, "start", "started", slot_key, started, data=base_data)
-
-    steps_report: list[dict] = []
-    failed: str | None = None
-    for idx, step in enumerate(job.steps):
-        entry = {"argv": ["engine", *_expand(step, slot_key)], "models": step.models}
-        if real and done.get(idx) == inputs[idx]:
-            entry["status"] = "resumed_skip"             # finished ok in an earlier attempt for this slot and input
-        elif step.needs_work and quiet:
-            entry["status"] = "quiet_skip"
-        elif not pipeline_built(root, step.pipeline):
-            entry["status"] = "not_built"
-        elif dry_run:
-            entry["status"] = "would_run"
-        elif drill:
-            with open(log_path, "a", encoding="utf-8") as fh:
-                fh.write(f"[drill] forced failure of job {job.name} slot {slot_key}: no child command was run\n")
-            entry["status"] = "failed"
-            entry["error"] = "forced failure drill: no child command was run"
-            failed = entry["error"]
-        else:
-            rc, text = _run_child(root, job, step, slot_key, log_path, {})
-            entry["exit_code"] = rc
-            if rc == 0:
-                entry["status"] = "ok"
-                _write_step_done(store, job, run_id, slot_key, started, idx, step, inputs[idx])
-            else:
-                entry["status"] = "failed"
-                entry["error"] = _tail_reason(text)
-                failed = f"step '{step.pipeline}' exit {rc}: {entry['error']}"
-        steps_report.append(entry)
-        if failed:
-            break
-    if drill and not failed:                     # a drill on a job with no step to fail still fails on purpose
-        with open(log_path, "a", encoding="utf-8") as fh:
-            fh.write(f"[drill] forced failure of job {job.name} slot {slot_key}\n")
-        failed = "forced failure drill: no child command was run"
-        steps_report.append({"argv": [], "status": "failed", "error": failed})
-
-    statuses = [s["status"] for s in steps_report]
-    ran_ok = "ok" in statuses
-    progressed = ran_ok or "resumed_skip" in statuses
-    outstanding_names = [s["argv"][1] for s in steps_report if s["status"] == "not_built"]
-    all_not_built = bool(statuses) and all(x == "not_built" for x in statuses)
-    delta = model_call_count(store) - models_before
-    data = {**base_data, "steps": steps_report, "model_calls": delta,
-            "quiet": bool(quiet and not progressed and not failed)}
-    dur = time.monotonic() - t0
-    if not dry_run and not drill:
-        data["log"] = str(log_path) if log_path.exists() else None
-
-    if failed:
-        data["complete"] = False
-        end = _row(store, job, run_id, "end", "failed", slot_key, started, data=data, error=failed,
-                   log_path=str(log_path) if log_path.exists() or drill else None, exit_code=1, duration_s=dur)
-        if not drill:
-            st.mark_attempt(root, job.name, state, slot_key, "failed")
-        key = f"zab-engine:{job.name}:{slot_key}" + (f":drill:{run_id}" if drill else "")
-        msg = alert_mod.format_alert(job.name, slot_key, failed, end.get("log_path") or log_path, drill=drill)
-        a = alert_fn(msg, key=key)
-        data["alert"] = {"line": msg, **a}
-        store.append("runs", {"run_id": run_id, "pipeline": "ops", "step": job.name, "event": "end", "status": "failed",
-                              "slot_date": slot_key, "data": {"alert": data["alert"], "note": "alert receipt", "complete": False},
-                              "started_at": started, "finished_at": st.utc_iso()},
-                     idempotency_key=f"{run_id}:{job.name}:alert")
-        return Outcome(job.name, "drill" if drill else "ran", "failed", slot_key, 1, {"alert": data["alert"], "error": failed})
-
-    status = "ok" if (progressed or dry_run) else "skipped"
-    complete = not dry_run and not outstanding_names
-    if not dry_run:
-        data["complete"] = complete
-        if outstanding_names:
-            data["outstanding"] = outstanding_names
-    extra: dict = {}
-    if complete:
-        if job.kind == "watch":
-            extra["seen"] = {**state.get("seen", {}), **{k: True for k in info.get("new_keys", [])}}
-            data["seen_add"] = list(info.get("new_keys", []))
-        if job.quiet == "inbox_unchanged" and "inbox_hash" in qinfo and (progressed or quiet):
-            extra["inbox_hash"] = qinfo["inbox_hash"]
-        else:
-            data.pop("inbox_hash", None)                 # only a finished, recorded hash may be restored later
-    else:
-
-exec
-/bin/zsh -lc "rg -n 'cut|brief|catch up|catch-up|quiet scan|idempotent|last.success|retry' 01-plan/SPEC.md | rg 'catch|idempoten|launchd|--day|06:30' | head -20; sed -n '100,168p;220,256p' 03-pipelines/ops/tests/test_ops.py; jq '.items.B.scores,.items.E.scores' 08-audit/acceptance-01/blind/script/day1-who-we-are/pack/ballots/carbon.json" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
- succeeded in 0ms:
-219:**P3 `script` (daily 06:30; a full week on Monday).** Pick the event with evidence. Retrieve 5 hooks by embedding, rewrite. DeepSeek makes 50 variants. Jev gates (hype no, promise no, two-viewer yes), then ranks by pairs. Grok scroll check on the top 5. Sonnet then Opus draft in cut-sheet format with a phone shot list. Sol and Carbon critique in parallel and Opus merges. `engine script lint`. A card to `#agent-inbox` at 06:30. The speaker may change any word; recording is the approval. Lint: on-screen hook 7 words or fewer; spoken hook done in 2 s; 55 to 125 words for 20-45 s (90 s team recap, 5-15 s human moment); ending is `question` or `stakes`; no begging line; pillar set; evidence reference present; rules 2 to 7 pass; `## Shots` section with framing, location and capture settings; two possible endings when the real one is unknown.
-221:**P4 `cut` (on footage drop).** Trigger: files land in `assets/raw/day-NN/`, then `engine cut run --day NN`.
-236:Revision: `engine cut revise --day NN --note "..."` changes the EDL or plan and renders `v2`. Versions are never overwritten. Prior decisions on the old digest become void. A QC or judge fail loops to step 6 or 8 once; a second fail goes to a person with reasons. `engine cut replay --day NN` rebuilds the same EDL from stored inputs.
-268:| `com.zs.zab.engine.brief` | Daily 06:30 | P3 for today, daily brief card |
-279:Every job writes a `runs` row, is idempotent (finds output there and exits 0), and persists the logical slot date and a last-success watermark so reopening the laptop catches up once. A failed job posts one line to `#agent-alerts` with the log path. A quiet scan makes no model call. Daily cut gets first call on quota; intel is weekly.
-        p = slots.plan_catch_up(brief, dt("2026-11-23T08:00"), "2026-11-22")
-        self.assertEqual((p["action"], p["slot"], p["missed"]), ("run", "2026-11-23", []))
-        p = slots.plan_catch_up(brief, dt("2026-11-23T08:00"), "2026-11-19")        # slept through three mornings
-        self.assertEqual((p["action"], p["slot"], p["missed"]), ("run", "2026-11-23", ["2026-11-20", "2026-11-21", "2026-11-22"]))
-        p = slots.plan_catch_up(brief, dt("2026-11-23T22:00"), "2026-11-22")        # 15.5 h late: too old to run
-        self.assertEqual((p["action"], p["slot"]), ("expired", "2026-11-23"))
-        self.assertEqual(slots.plan_catch_up(brief, dt("2026-11-23T08:00"), "2026-11-23")["action"], "done")
-
-
-class TestRunner(OpsCase):
-    def test_run_once_then_rerun_is_a_no_op(self):
-        o = self.go("measure", "2026-11-23T21:05")
-        self.assertEqual((o.action, o.status, o.slot, o.exit_code), ("ran", "ok", "2026-11-23", 0))
-        self.assertEqual(self.calls(), ["measure run --due"])
-        self.assertEqual(state.load(self.root, "measure")["watermark"], "2026-11-23")
-        rows = self.rows("measure")
-        self.assertEqual([(r["event"], r["status"]) for r in rows], [("start", "started"), ("end", "ok")])
-        self.assertTrue(all(r["slot_date"] == "2026-11-23" for r in rows))
-        o2 = self.go("measure", "2026-11-23T21:35")           # same slot again: exit 0, nothing repeated
-        self.assertEqual((o2.action, o2.exit_code), ("done", 0))
-        self.assertEqual(self.calls(), ["measure run --due"])
-        self.assertEqual(len(self.rows("measure")), 2)
-
-    def test_catch_up_after_sleep_runs_once_and_closes_the_rest(self):
-        state.save(self.root, "brief", {**state.blank("brief"), "watermark": "2026-11-19"})
-        o = self.go("brief", "2026-11-23T08:00")
-        self.assertEqual((o.action, o.slot), ("ran", "2026-11-23"))
-        self.assertEqual(self.calls(), ["plan brief --date 2026-11-23 --post-card"])
-        s = state.load(self.root, "brief")
-        self.assertEqual((s["watermark"], s["missed"]), ("2026-11-23", ["2026-11-20", "2026-11-21", "2026-11-22"]))
-        self.assertEqual(self.go("brief", "2026-11-23T08:01").action, "done")
-        self.assertEqual(len(self.calls()), 1)
-
-    def test_expired_slot_is_closed_without_a_run(self):
-        state.save(self.root, "brief", {**state.blank("brief"), "watermark": "2026-11-22"})
-        o = self.go("brief", "2026-11-23T22:00")
-        self.assertEqual((o.action, o.status), ("expired", "skipped"))
-        self.assertEqual(self.calls(), [])
-        self.assertEqual(state.load(self.root, "brief")["watermark"], "2026-11-23")
-        self.assertEqual(self.alerts, [])
-
-    def test_failure_posts_one_alert_line_with_the_log_path_and_keeps_the_slot_open(self):
-        (self.root / "fail").write_text("")
-        o = self.go("measure", "2026-11-23T21:05")
-        self.assertEqual((o.status, o.exit_code), ("failed", 1))
-        self.assertEqual(len(self.alerts), 1)
-        line, key = self.alerts[0]
-        self.assertNotIn("\n", line)
-        self.assertIn("measure", line)
-        self.assertIn("2026-11-23", line)
-        self.assertIn(str(self.lg), line)                      # the log path
-        self.assertNotIn("sk-ant-api03", line)                 # redacted
-        self.assertEqual(key, "zab-engine:measure:2026-11-23")
-        log = next(self.lg.glob("measure-2026-11-23-*.log"))
-        self.assertNotIn("sk-ant-api03-AAAA", log.read_text())
-        self.assertIsNone(state.load(self.root, "measure")["watermark"])
-        end = [r for r in self.rows("measure") if r["event"] == "end" and r["status"] == "failed"][0]
-        self.assertEqual((end["exit_code"], end["log_path"]), (1, line.split("log ")[1]))
-        (self.root / "fail").unlink()                          # the next trigger retries the same slot
-        o2 = self.go("measure", "2026-11-23T21:35")
-        self.assertEqual((o2.status, o2.slot), ("ok", "2026-11-23"))
-
-    def test_child_gets_no_billing_key(self):
-        self.go("measure", "2026-11-23T21:05")
-        self.assertFalse([c for c in self.calls() if c.startswith("LEAK")], self.calls())
-
-    def test_drill_alerts_tagged_and_never_moves_the_watermark(self):
-        o = self.go("week", "2026-11-23T08:00", drill=True)
-        self.assertEqual((o.action, o.status, o.exit_code), ("drill", "failed", 1))
-
-
-class TestQuietScan(OpsCase):
-    def inbox(self, text: str | None) -> None:
-        (self.root / "data").mkdir(exist_ok=True)
-        p = self.root / "data" / "inbox.txt"
-        p.write_text(text) if text is not None else (p.unlink() if p.exists() else None)
-
-    def test_quiet_inbox_runs_no_model_step(self):
-        self.inbox("# comments only\n")
-        o = self.go("inbox", "2026-11-23T09:00")
-        self.assertEqual(o.status, "ok")
-        self.assertEqual(self.calls(), ["gate ingest"])         # the Slack read runs; the model step does not
-        end = [r for r in self.rows("inbox") if r["event"] == "end"][-1]
-        self.assertEqual(end["data"]["model_calls"], 0)
-        self.assertEqual([s["status"] for s in end["data"]["steps"]], ["ok", "quiet_skip"])
-
-    def test_new_inbox_text_runs_the_model_step_once(self):
-        self.inbox("https://example.test/a\n")
-        self.go("inbox", "2026-11-23T09:00")
-        self.assertEqual(self.calls(), ["gate ingest", "intel inbox"])
-        self.go("inbox", "2026-11-23T09:30")                   # same text again: quiet
-        self.assertEqual(self.calls(), ["gate ingest", "intel inbox", "gate ingest"])
-        self.inbox("https://example.test/a\nhttps://example.test/b\n")
-        self.go("inbox", "2026-11-23T10:00")
-        self.assertEqual(self.calls()[-2:], ["gate ingest", "intel inbox"])
-
-    def test_cut_ignores_an_empty_folder_and_a_file_still_being_written(self):
-        raw = self.root / "assets" / "raw"
-        raw.mkdir(parents=True)
-        self.assertEqual(self.go("cut", "2026-11-23T10:00").action, "idle")
-        f = raw / "clip1.mov"
-        f.write_bytes(b"x" * 10)
-        self.assertEqual(self.go("cut", "2026-11-23T10:00").action, "idle")     # younger than the 60 s settle time
-        self.assertEqual(self.calls(), [])
-
-    def test_cut_runs_once_per_drop(self):
-{
-  "opening_clarity": 3,
-  "pacing_structure": 2,
-  "phone_readability": 1,
-  "truthful_proof": 1,
-  "visual_continuity": 1,
-  "voice": 3
-}
-{
-  "opening_clarity": 3,
-  "pacing_structure": 2,
-  "phone_readability": 3,
-  "truthful_proof": 2,
-  "visual_continuity": 3,
-  "voice": 2
-}
-
-exec
-/bin/zsh -lc "cat 02-stack/openmausbot/PILOT.md | rg -n 'closed|analytic|pin|gap|independent|depend' | head -27; ls -1 08-audit/judge-runs/calibration-aeo-20261119T130204-3/ballots; jq -c 'select(.judge==\"grok\" and .run==3 and .type==\"aeo\")' 08-audit/judge-runs/dropped.jsonl; jq '[.types.aeo.active_families,.types.digest.active_families]' 08-audit/acceptance-01/blind/calibration.json" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
- succeeded in 0ms:
-3:A sealed trial of OpenMausBot as a possible approval front-end. The engine never depends on it. If any
-6:Source: `/Users/zero-suminc./projects/tools/third-party/OpenMausBot`, Apache-2.0, version 0.1.161, pinned
-13:    08-audit/acceptance-01/openmausbot/capture-pinned.sh                  # receipt f
-26:| Analytics off | NAMED GAP. PostHog is client-side in the web UI and its opt-out is browser localStorage (`omb-analytics-opt-out`); the server has no switch and the pin cannot be edited. The pilot opens no page, so nothing is sent from this Mac; `check` prints the gap on every run and fails if `serve.log` mentions it | docs/analytics.md at the pin; `pilot.py check` |
-34:| Approval card limit | the card shows `JSON.stringify(input)` cut to 200 characters but Allow runs the full input. The inert sink refuses a send whose compact JSON is over 180 characters or has an undeclared field, so nothing past the visible text can be Allowed unseen (a mitigation in our tool; the pin is not edited) | receipt c, unit tests |
-53:5. Analytics (named GAP, not enforceable at this pin): PostHog is client-side in the web UI and the opt-out lives in
-54:   the browser's localStorage, so the server cannot turn it off and the pin is not edited. The pilot opens no page, so
-56:   gap on every run; it is a residual risk, not a pass.
-65:   one MCP server only, QA send tools denied, clean pinned tree, wrapper execution evidence in the audit log. Evidence
-74:writes `receipts/g-pilot-closed.txt`. To trial again, run `pilot.py apply` (the HG4 environment part passes; the traffic
 carbon.json
 grok.json
 opus.json
-sol.json
-{"at":"2026-11-19T13:10:07.003Z","family":"xai","judge":"grok","pack":"08-audit/judge-runs/calibration-aeo-20261119T130204-3","run":3,"type":"aeo","why":["an anchor does not beat a slop control: anchor-3 3.1667 vs slop-3 3.3333","the forced ranking puts a slop control above an anchor: anchor-2 > anchor-1 > slop-3 > anchor-3 > slop-2 > slop-1"]}
-[
-  [
-    "anthropic",
-    "google",
-    "openai",
-    "xai"
-  ],
-  [
-    "anthropic",
-    "google",
-    "xai"
-  ]
-]
 
 exec
-/bin/zsh -lc "jq -c 'select(.pipeline==\"ops\" and .step==\"inbox\" and .event==\"end\")|{slot_date,status,model_calls:.data.model_calls,quiet:.data.quiet,steps:.data.steps}' data/runs.jsonl | tail -3; jq -c 'select(.pipeline==\"ops\" and .step==\"cut\" and .event==\"end\")|{slot_date,status,missed:.data.missed,error:.data.error,alert:.data.alert.sent,step:.data.steps[0].argv}' data/runs.jsonl | tail -20; cat 03-pipelines/ops/PIPELINE.md | head -100" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "sed -n '304,335p;359,390p' 01-plan/SPEC.md && rg --files 03-pipelines/gate 07-outputs/acceptance-01/aeo | rg 'decision|people|approval|HUMAN|identity' | head -45 && cat 07-outputs/acceptance-01/aeo/HUMAN-needed.json | head -36 && jq -c 'select(.id==\"I3-aeo\")| .files | to_entries[]|select(.key|endswith(\"claims.md\"))' 08-audit/acceptance-01/decisions.jsonl && shasum -a 256 07-outputs/acceptance-01/aeo/pages/*/claims.md" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
  succeeded in 0ms:
-{"slot_date":"2026-11-19T11:30","status":"ok","model_calls":0,"quiet":false,"steps":[{"argv":["engine","gate","ingest"],"exit_code":0,"models":false,"status":"ok"},{"argv":["engine","intel","inbox"],"models":true,"status":"quiet_skip"}]}
-{"slot_date":"2026-11-19T12:00","status":"ok","model_calls":null,"quiet":null,"steps":null}
-{"slot_date":"2026-11-19T12:00","status":"ok","model_calls":0,"quiet":false,"steps":[{"argv":["engine","gate","ingest"],"exit_code":0,"models":false,"status":"ok"},{"argv":["engine","intel","inbox"],"models":true,"status":"quiet_skip"}]}
-{"slot_date":"drop-97c1209aa0c0","status":"failed","missed":[],"error":null,"alert":null,"step":["engine","cut","run","--new-only"]}
-{"slot_date":"drop-97c1209aa0c0","status":"failed","missed":null,"error":null,"alert":false,"step":null}
-{"slot_date":"drop-97c1209aa0c0","status":"failed","missed":[],"error":null,"alert":null,"step":["engine","cut","run","--new-only"]}
-{"slot_date":"drop-97c1209aa0c0","status":"failed","missed":null,"error":null,"alert":false,"step":null}
-{"slot_date":"drop-97c1209aa0c0","status":"failed","missed":[],"error":null,"alert":null,"step":["engine","cut","run","--new-only"]}
-{"slot_date":"drop-97c1209aa0c0","status":"failed","missed":null,"error":null,"alert":false,"step":null}
-{"slot_date":"drop-97c1209aa0c0","status":"failed","missed":[],"error":null,"alert":null,"step":["engine","cut","run","--new-only"]}
-{"slot_date":"drop-97c1209aa0c0","status":"failed","missed":null,"error":null,"alert":false,"step":null}
-{"slot_date":"drop-97c1209aa0c0","status":"failed","missed":[],"error":null,"alert":null,"step":["engine","cut","run","--new-only"]}
-{"slot_date":"drop-97c1209aa0c0","status":"failed","missed":null,"error":null,"alert":false,"step":null}
-{"slot_date":"drop-97c1209aa0c0","status":"failed","missed":[],"error":null,"alert":null,"step":["engine","cut","run","--new-only"]}
-{"slot_date":"drop-97c1209aa0c0","status":"failed","missed":null,"error":null,"alert":false,"step":null}
-{"slot_date":"drop-97c1209aa0c0","status":"failed","missed":[],"error":null,"alert":null,"step":["engine","cut","run","--new-only"]}
-{"slot_date":"drop-97c1209aa0c0","status":"failed","missed":null,"error":null,"alert":false,"step":null}
-{"slot_date":"drop-97c1209aa0c0","status":"failed","missed":[],"error":null,"alert":null,"step":["engine","cut","run","--new-only"]}
-{"slot_date":"drop-97c1209aa0c0","status":"failed","missed":null,"error":null,"alert":false,"step":null}
-{"slot_date":"drop-97c1209aa0c0","status":"failed","missed":[],"error":null,"alert":null,"step":["engine","cut","run","--new-only"]}
-{"slot_date":"drop-97c1209aa0c0","status":"failed","missed":null,"error":null,"alert":false,"step":null}
-{"slot_date":"drop-97c1209aa0c0","status":"failed","missed":[],"error":null,"alert":null,"step":["engine","cut","run","--new-only"]}
-{"slot_date":"drop-97c1209aa0c0","status":"failed","missed":null,"error":null,"alert":true,"step":null}
-# ops
+6. **Audit chain.** Every gate decision appends to `audit` with the hash of the previous row.
+7. **Instrumented sinks.** Tests run against inert sinks that count writes (post, send, client write, spend). Concurrent handoff attempts yield at most one valid receipt.
 
-The nine scheduled jobs (SPEC 3.6). Each is a launchd job `com.zs.zab.engine.<name>` that runs
-`bin/engine ops run <name>`. The job decides its slot, skips a finished slot, runs its steps in order,
-writes `runs` rows and posts one line to #agent-alerts when a step fails.
+### 4.3 Hand-off
 
-## Commands
+After approval the post pack goes to the poster's phone: MP4, caption text, cover, checklist. Transport order: Slack thread file if the bot can upload, else a private shared Drive folder, else AirDrop from Devin. F-09 picks the first that works. The poster posts from the native app and replies with the URL. The engine only ingests that receipt.
 
-    bin/engine ops jobs [--json]                     # the nine jobs, schedules and steps
-    bin/engine ops plan [job ...] [--now ISO]        # what each job would do now (read-only)
-    bin/engine ops run <job> [--dry-run] [--force-fail] [--slot KEY] [--now ISO]
-    bin/engine ops render                            # write plist templates to 02-stack/launchd/ and lint them
-    bin/engine ops install [job ...]                 # fill the templates, write ~/Library/LaunchAgents, bootstrap
-    bin/engine ops uninstall [job ...]
-    bin/engine ops status [--json]                   # loaded, lint, watermark, next slot; exit 1 if one is not loaded
-    bin/engine ops alert-test                        # post one [drill] line to #agent-alerts
+### 4.4 Recovery
 
-## Jobs
+Writes go to staging, then an atomic rename after decode and checksum verification. One render and one media generation at a time per Mac. If a provider might already have created a job, or a person might already have published, reconcile the receipt before any repeat. The recovery test: kill a render mid-job and replay it twice; simulate a missing volume, a scheduler wake-up, and a timeout after generation submission; delete only the disposable index and rebuild it. Expect one canonical candidate per variant, no duplicate job or external action, a working prior artifact, and a visible hold for each unreconciled event.
 
-| job | schedule | catch-up | steps |
-|---|---|---|---|
-| brief | daily 06:30 | 14 h | `plan brief --date {slot} --post-card` |
-| cut | file drop in `assets/raw/` (60 s settle) | 24 h | `cut run --new-only` |
-| inbox | every 30 min, 07:00-22:00 | 2 h | `gate ingest`, then `intel inbox` only when the inbox changed |
-| measure | daily 21:00 | 24 h | `measure run --due` |
-| intel | Sunday 18:00 | 36 h | `intel run` |
-| week | Monday 07:00 | 48 h | `learn weekly`, `plan week --from {slot}`, `script week --from {slot}` |
-| aeo | Wednesday 07:00 | 48 h | `aeo track --record` |
-| digest | Friday 15:00 | 48 h | `digest build --post` |
-| verify | daily 23:00 | 24 h | `verify --all` |
+---
 
-## Steps (one run of a job)
+## 5. Learning loop
 
-| step | tool | inputs | output | owner | approval |
-|---|---|---|---|---|---|
-| 1 lock | `ops/state.py job_lock` | job name | one run per job at a time; a second exits 0 `busy` | engine | none |
-| 2 slot | `ops/slots.py plan_catch_up` | now, watermark | `run` the newest due slot, `done`, `idle` or `expired` | engine | none |
-| 3 quiet | `ops/runner.py quiet_check` | `data/inbox.txt` hash, `assets/raw/` listing | steps that need work are skipped when there is none; no model call | engine | none |
-| 4 run | `bin/engine <pipeline> ...` | steps of the job, slot | child exit code, redacted log in `~/Library/Logs/zs-agent-business/ops/` | the pipeline | none (each pipeline keeps its own gates) |
-| 5 record | `_lib/data.py Store.append` | outcome | `runs` rows `start` and `end` with `slot_date`, `data.model_calls`, `log_path` | engine | none |
-| 6 close | `ops/state.py mark_success` | slot | watermark moves to the slot; older slots are `missed` | engine | none |
-| 7 alert | `~/bin/zs-slack alerts` | failure | one line: job, slot, short reason, log path; rate-limited per slot | engine | none (internal channel) |
+1. **Join.** Every post joins to its spec: hook type, pillar, speaker, template, blocks, caption style, length, first-frame type, post time, prompt versions. An orphan post is a verify failure.
+2. **Normalise.** Lift is the post's metric at age T divided by the median of the trailing 10 posts at the same age, compared within platform, format, duration band and observation window. Winner: lift 1.5 or more on 3-second hold or average watch. Loser: 0.6 or less. Sends, saves and follows are read next to it.
+3. **Decide weekly.** Monday 07:00 the Analyst writes `07-outputs/learning/2026-Www/review.md`: winners and losers with shared spec fields, the experiment result, three proposed changes (a hook weight, a template default, a rule in `what-worked.md`), one experiment for the next week with its stop rule, and the actual hook timecodes. A person accepts or rejects each change. Accepted changes land as commits (rows in `.claude/skills/cut-build-video/what-worked.md`, weights in `hooks`, a role-prompt version bump). Link the chosen change into the next script and revisit it after 7 days.
+4. **Calibrate the judges.** After 30 posts, compute Spearman between each judge's score and real lift. Reweight; drop a judge below 0.1. Before 30 posts the report says "not tuned" and nothing changes.
 
-## Rules
+Guards: one variable per experiment. Below 30 comparable posts, describe and propose, do not change rules. Organic comparisons do not prove causation, and the review says so. The Higgsfield Virality Predictor is not used (web-only, CLI failed the research test). Fable reads four reviews every second Monday and names one change to the machine.
 
-- A slot is a local date (daily, weekly), a local date and minute (interval) or `drop-<hash>` (a file drop).
-- Idempotent: the watermark (state file, rebuilt from `ok` rows of the `runs` table if lost) closes a slot.
-  A repeat trigger exits 0 and repeats nothing.
-- Catch-up once: after sleep only the newest due slot runs; older ones are listed as `missed` and closed.
-  A slot older than the job's catch-up window is closed unrun (`expired`).
-- A pipeline with no `cli.py` yet is `not_built`: skipped, no alert, watermark stays open.
-- `--dry-run` writes `runs` rows with `data.dry_run` and never moves the watermark. `--force-fail` is a drill:
-  it posts a `[drill]` alert and never moves the watermark.
-- Interval jobs get one calendar trigger per slot (31 for inbox), so a sleep never skips the schedule.
-- Every trigger first reconciles: a `start` row with no `end` (a crash) is closed as `interrupted` and the slot reruns.
-- Resume: each finished step writes a `step_done` row with its input hash; a rerun of the same slot skips the steps already
-  done and starts at the first unfinished one. A changed input (for example a new inbox hash) reruns that step.
-- Each step runs in its own process group; on timeout or stop the whole group is killed, so no grandchild survives.
-- Alerts, plist calls and children all use `envsafe.tool_env()`. The aeo job runs `aeo track --record`; the digest job runs
-  `digest build --post`.
-- The child runs with `envsafe.tool_env()`: no billing key, no credential-looking variable.
-- Installing seeds the watermark to the newest slot already due, so a new install never replays the past.
-- The plists name the engine root they were installed from. After a merge, run `bin/engine ops install`
-  from the main checkout.
+---
 
-## Done check
+## 6. DONE
 
-`bin/engine test --only ops` passes; `plutil -lint 02-stack/launchd/*.plist` passes;
-`bin/engine ops status` shows all nine loaded; `bin/engine ops run week --dry-run` writes rows and a second
-run exits 0 without new rows; `bin/engine ops run week --force-fail` posts one `[drill]` line with a log path.
+### 6.1 Scoring
+
+- One rubric, `RUBRIC.md`: 100 points in sections A-K, plus nine hard gates (HG1-HG9). **Pass: 98 or more, every hard gate green, no open BLOCK finding.**
+- Each criterion is all or nothing. A failure or a missing artefact earns zero.
+- Checks are code in `08-audit/checks/<ID>.py`. `engine verify <ID>` runs one and writes `08-audit/acceptance-01/checks/<ID>.json`. `engine verify --run acceptance-01 --all` writes `08-audit/acceptance-01/score.json` and `scorecard.md`. The runner starts from empty outputs, reports stale or missing files, writes a score even on failure, and returns nonzero on overall failure. Each row records ID, weight, command, input hashes, observed result, artefact paths, actor, UTC time and blocker.
+- Gate CODE: the builder cannot change a check without a Sol review record. A changed check with no record scores 0.
+| 14 | Decisions and judging | `A/decisions.jsonl`, `A/blind/`, `A/checks/`, `A/score.json`, `A/astra-scorecard.md` | People, panel, audit |
+
+### 6.3 The quality gate
+
+**Blind panel.** Judges: Sol, Carbon, Grok, and a fresh-context Opus that did not build the asset. At least three families must be active and proven to accept the supplied modality. Jev answers typed questions (promise: no; hype: no; would both viewers follow: yes).
+
+**Blind pack.** The judge sees the asset and the brief it had to meet. It does not see the model, prompts, manifest, QC or iteration history. `engine judge` strips them, lints the pack for vendor and model names, randomises A/B per judge and seals the key until all verdicts lock. For video the pack holds frames at 0, 0.5, 1, 2 s then every 2 s plus every cut and caption boundary, the first three seconds, the final spoken sentence, the timed caption track, the transcript, and loudness numbers. The exact inputs and modalities each judge consumed are recorded. A producer who made neither cut registers each pair.
+
+**Calibration (per asset type, `04-agents/judges/<type>/`).** 3 anchors (known-good work by top founders or studios, kept as URLs plus our own notes and privately captured frames; internal study only; git-ignored; not redistributed) and 3 slop controls. A judge counts only if it ranks every anchor above every slop control. An invalid judge is dropped from that run and logged. Benchmarks to anchor: Sizzle's founder-take edit at 04:41 (rough-to-finished), Ordinary Folk's "Introducing Spline" film (sales film), and a human-picked creator for pacing.
+
+**Dimensions (1-5 each):** opening clarity; truthful proof; visual continuity; phone readability; pacing and structure; founder or editorial voice. A judge cites a timestamp for each and at least one specific observation from the last third of each film.
+
+**Pass rule.** Each judge's mean 4.4 or more. Every dimension 4.0 or more for every judge. The candidate wins the forced choice against the matched comparison cut and against all three slop controls. Ties and missing data fail. Removing either family's ballot, or changing the candidate hash, must make the criterion fail. Scripts, emails and AEO pages go as anonymised text. Stills and films go as vision input. Humans then play both complete films with sound at phone size and confirm clean speech, timing and mix, plus the everyday-viewer and developer-viewer tests. A person's "would post as is" score is 4 or 5 of 5 per example type (videos: Devin and one of Alex or Meagan; AEO: Meagan; email: the ZAB-55 approver, Devin until it settles). A model cannot produce these records; the gate tests prove that.
+
+### 6.4 People must supply (the only items that wait on a person)
+
+| Item | Who | By |
+|---|---|---|
+| 3 or more minutes of test phone footage of Script 1, retakes left in | Any consenting team member | 2026-11-21 |
+| Approval of the proposed 20-creator watchlist (machine proposes, a person approves) | Devin or Meagan | 2026-11-21 (list may grow to person-picked by 2026-11-27) |
+| Approval replies on review cards, one reply each | Devin, Alex, Meagan | Daily |
+| Posting from native apps and the URL back | The poster (ZAB-101) | Daily |
+| IG professional account, Facebook Page, Meta app for read-only insights | Devin | 2026-11-25 |
+| Monday TikTok Studio CSV | The poster | Weekly |
+| Decisions ZAB-51 (name), ZAB-54, ZAB-55, ZAB-101, price on screen | The team | Their own dates |
+| Read the Higgsfield licence for music and sound in business posts | Devin or Alex | Before any generated audio ships |
+| On-camera consent for each person who appears | Each person | Before their first video |
+| Yes or no on one Tella free-trial comparison (new account) | Devin | Optional |
+
+### 6.5 Live attestations (not scored; they keep the score honest)
+
+| ID | What | When |
+03-pipelines/gate/identity.py
+07-outputs/acceptance-01/aeo/HUMAN-needed.json
+{
+  "note": "Written by `engine aeo package`. This file lists what only a person can do. It carries no tick.",
+  "status": "OPEN",
+  "ticked_by": null,
+  "ticked_on": null,
+  "to_do": [
+    {
+      "id": "H1",
+      "supplies": "a tick per claim",
+      "what": "Tick every claim in each page's claims.md: replace the last-column text with `[x] <name> <YYYY-MM-DD>` after reading the quote in its evidence snapshot. 85 claims across 3 pages have no tick. `engine aeo lint --require-tick` fails until they do.",
+      "who": "Meagan (ZAB-69)"
+    },
+    {
+      "id": "H2",
+      "supplies": "the publish, by a person",
+      "what": "Approve publishing the three pages on the live site and apply `site-fixes/APPLY.txt` (llms.txt, RSS, sitemap lastmod, entity text, Organization JSON-LD). The engine never publishes; it writes local files and a preview.",
+      "who": "the ZAB-69 approver"
+    },
+    {
+      "id": "H3",
+      "supplies": "a raw browser capture per engine",
+      "what": "Google AI Mode and Perplexity were not observed in the live run (they need a signed-in browser). Capture them with a browser run and pass `engine aeo track --ui google_ai_mode=<file>`. Until then they stay MISSING, never zero.",
+      "who": "a person with the browser sign-in (ZAB-70)"
+    }
+  ]
+}
+{"key":"07-outputs/acceptance-01/aeo/pages/crm-booking-inside-tools-you-already-use/claims.md","value":"07bd3edb459db05eab358532914d67b06f4ff95f3c3850b0a0057551ff71c2ac"}
+{"key":"07-outputs/acceptance-01/aeo/pages/fix-costliest-workflow-with-software-you-pay-for/claims.md","value":"489a02de4301b3e5c730fa38a52373438da5ea8dffc70bdd5dcaa7bc1cb2de2b"}
+{"key":"07-outputs/acceptance-01/aeo/pages/jeweler-bridal-custom-enquiry-follow-up/claims.md","value":"90b3833c53a63cc3b740177d85ab67a2480f5c288f2eddf2dd9cfd9304a5713b"}
+edc74345421a2b3da105798a7385ca152dec8dc5603a231a62ffb0e276405931  07-outputs/acceptance-01/aeo/pages/crm-booking-inside-tools-you-already-use/claims.md
+1f9c5769d62c14efed44b69e43f3d1c89f1636dd205f160879b3b25fd0483b06  07-outputs/acceptance-01/aeo/pages/fix-costliest-workflow-with-software-you-pay-for/claims.md
+90e00542938d2387c6c678c3c49141d76e0255baea469199ee18e053426125bd  07-outputs/acceptance-01/aeo/pages/jeweler-bridal-custom-enquiry-follow-up/claims.md
+
+exec
+/bin/zsh -lc "PYTHONPATH=03-pipelines python3 -B -c 'import json, sys
+from pathlib import Path
+from contextlib import ExitStack
+from unittest.mock import patch
+from judge import core
+base=Path(\"08-audit/acceptance-01/blind\"); cal=json.loads((base/\"calibration.json\").read_bytes()); ds=list(base.glob(\"*/*/pack\"))+[Path(t[\"pack\"]) for t in cal[\"types\"].values()]; folders=[d for x in ds for d in (x/\"judges\").iterdir() if d.is_dir()]; issues=[(str(d),hits) for d in folders if (hits:=core.lint_folder(d))]; print(\"judge-facing folders\",len(folders),\"lint findings\",len(issues),issues[:3])
+pack=base/\"script/day1-who-we-are-r3/pack\"; candidate=Path(\"07-outputs/acceptance-01/week/day-01.md\"); ballot=pack/\"ballots/sol.json\"; orig=Path.is_file
+with ExitStack() as stack:
+ for name in (\"ledger_append\",\"atomic_write_json\",\"atomic_write_bytes\",\"atomic_write_text\"): stack.enter_context(patch.object(core,name,side_effect=AssertionError(\"write prohibited\")))
+ r=core.check_pack(pack,candidate_path=candidate); print(\"baseline integrity\", [f for f in r[\"failures\"] if \"key:\" in f or \"hash\" in f])
+ with patch.object(Path,\"is_file\",lambda p: False if p == ballot else orig(p)):
+  r=core.check_pack(pack,candidate_path=candidate); print(\"missing ballot\",r[\"passed\"],r[\"failures\"][:1])
+ origdig=core.source_digest
+ with patch.object(core,\"source_digest\",lambda p: \"0\"*64 if p==candidate else origdig(p)):
+  r=core.check_pack(pack,candidate_path=candidate); print(\"altered hash\",r[\"passed\"],[f for f in r[\"failures\"] if \"hash\" in f or \"key:\" in f])
+'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 605ms:
+judge-facing folders 110 lint findings 0 []
+baseline integrity []
+missing ballot False ['key: ballot file of sol does not match its lock entry']
+altered hash False ["candidate: the shipped asset's hash differs from the hash that was judged"]
 
 hook: PreToolUse
 hook: PreToolUse
@@ -6004,6 +4829,10 @@ hook: PreToolUse
 hook: PreToolUse
 hook: PreToolUse
 hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
@@ -6011,70 +4840,34 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "jq '.labels.grok' 08-audit/judge-runs/calibration-aeo-20261119T130204-3/sealed/key.opened.json; jq '{scores:(.items|map_values(.scores|[.[]]|add/length)),ranking}' 08-audit/judge-runs/calibration-aeo-20261119T130204-3/ballots/grok.json; jq '{score:(.items|map_values(.scores|[.[]]|add/length)),ranking}' 08-audit/acceptance-01/blind/script/day1-who-we-are/pack/ballots/grok.json; jq -r '.kind' 08-audit/acceptance-01/decisions.jsonl | sort | uniq -c" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg '"'^'"\\| (J1|K1) ' 01-plan/RUBRIC.md && sed -n '80,90p' 02-stack/openmausbot/PILOT.md" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
  succeeded in 0ms:
-{
-  "A": "slop-1",
-  "B": "anchor-1",
-  "C": "slop-2",
-  "D": "slop-3",
-  "E": "anchor-2",
-  "F": "anchor-3"
-}
-{
-  "scores": {
-    "A": 2.5,
-    "B": 3.5,
-    "C": 2.6666666666666665,
-    "D": 3.3333333333333335,
-    "E": 4.333333333333333,
-    "F": 3.1666666666666665
-  },
-  "ranking": [
-    "E",
-    "B",
-    "D",
-    "F",
-    "C",
-    "A"
-  ]
-}
-{
-  "score": {
-    "A": 3,
-    "B": 1.8333333333333333,
-    "C": 1.8333333333333333,
-    "D": 3,
-    "E": 2
-  },
-  "ranking": [
-    "D",
-    "A",
-    "E",
-    "B",
-    "C"
-  ]
-}
-   4 external
-  37 outstanding
+| J1 | 2 | Nine launchd plists `com.zs.zab.engine.*` exist in `02-stack/launchd/`, pass `plutil -lint`, and are installed and loaded (`launchctl print` shows each). Each job is idempotent, persists its slot date and last-success watermark, and catches up once after a sleep. A failed job posts one line to `#agent-alerts` with a log path (receipt). Dry-run of the Monday job writes `runs` rows. A quiet scan makes no model call. | `A/checks/J1.json`, `02-stack/launchd/` | CMD |
+| K1 | 2 | The pilot runs from `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, "Ask every time" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send is refused without a card; (d) no `api.anthropic.com` traffic and no billing key; (e) a token cap stops a runaway test. Whether auto-update can be turned off is recorded. If a check fails the pilot closes and the failure is named; that outcome with an honest receipt still passes K1 only if the failure is real and recorded, never hidden. Nothing in the engine depends on the pilot. | `A/openmausbot/receipts/`, `A/checks/K1.json` | CMD plus ASTRA |
+Run `capture_pilot.py all` (2026-11-19 16:3x PST, route through `:11455`): a PASS, b FAIL, c FAIL, d PASS, e PASS. d now
+passes the literal "no api.anthropic.com traffic" condition. b and c fail because no tool call reaches the pilot's tools
+through the proxy (note 2), so no approval card exists to read on a phone or to Allow. Per K1 a failed check closes the
+pilot and names the failure: the run stops the pilot, reads back status, the tailnet route and the port, and writes
+`receipts/g-pilot-closed.txt`, which names b and c. To trial again with tools, the route must carry them (a tool bridge in
+the proxy); the direct route (unset the proxy route) would pass b and c and fail d.
+
+## Pending for a person (receipt b, only on a route that carries tools)
+
+The approval card was proven over the private route with a paired test device (created, used, revoked) on the direct
+route. The physical phone is offline and pairing needs the person:
 
 exec
-/bin/zsh -lc 'git -C /Users/zero-suminc./projects/tools/third-party/OpenMausBot rev-parse HEAD; head -4 /Users/zero-suminc./projects/tools/third-party/OpenMausBot/LICENSE; cat 08-audit/acceptance-01/openmausbot/receipts/g-pilot-closed.txt; plutil -lint ~/Library/LaunchAgents/com.zs.zab.engine.*.plist' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "cat 08-audit/acceptance-01/openmausbot/receipts/g-pilot-closed.txt && jq -c 'select(.rubric|index(\"I3\"))|[.id,.digest,.kind,.state]' 08-audit/acceptance-01/decisions.jsonl && cat 07-outputs/acceptance-01/aeo/pages/crm-booking-inside-tools-you-already-use/claims.md | head -4 && jq -c 'select(.rubric|index(\"I3\"))|[.id,.carrier,.how]' 08-audit/acceptance-01/decisions.jsonl" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
  succeeded in 0ms:
-64b245bd83fa27c051e01447589388746ef86020
-
-                                 Apache License
-                           Version 2.0, January 2004
-                        http://www.apache.org/licenses/
 # Receipt (g): the pilot is closed after a failed check
-# captured 2026-11-19 04:40:45 PST on Devins-MacBook-Pro.local; OpenMausBot 0.1.161 head 64b245bd83fa27c051e01447589388746ef86020
+# captured 2026-11-19 16:37:41 PST on Devins-MacBook-Pro.local; OpenMausBot 0.1.161 head 64b245bd83fa27c051e01447589388746ef86020
 
 Closing reason (named, not hidden):
-  - receipt d: FAIL
-  - receipt d: literal 'no api.anthropic.com traffic' is not met (claude CLI uses its subscription login directly)
+  - receipt b: FAIL
+  - receipt c: FAIL
 
 $ pilot.py stop
-stopped pid=25506
+stopped pid=65807
 $ pilot.py status
 not running   (exit 1; 1 = not running)
 $ tailscale serve status  (the pilot port must be absent)
@@ -6083,190 +4876,263 @@ $ lsof -nP -iTCP:18899 -sTCP:LISTEN
 listener on 18899: False
 
 RESULT g: PASS  server stopped, tailnet route removed, port 18899 free
-/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.aeo.plist: OK
-/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.brief.plist: OK
-/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.cut.plist: OK
-/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.digest.plist: OK
-/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.inbox.plist: OK
-/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.intel.plist: OK
-/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.measure.plist: OK
-/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.verify.plist: OK
-/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.week.plist: OK
+["I3-video-devin","a69c5dc112ce","outstanding","outstanding"]
+["I3-video-second","ac10ab8c9ce3","outstanding","outstanding"]
+["I3-aeo","442f9d17b2a1","outstanding","outstanding"]
+["I3-email","d8789b3dc453","outstanding","outstanding"]
+# Claims for crm-booking-inside-tools-you-already-use
+
+Every sentence of the page text is a row, plus the schema facts. A person ticks each row after checking it against its evidence.
+A tick is `[x] <name> <YYYY-MM-DD>`. An agent never writes a tick.
+["I3-video-devin","decisions","reply exactly `approve a69c5dc112ce` in the card thread (#agent-inbox)"]
+["I3-video-second","decisions","reply exactly `approve ac10ab8c9ce3` in the card thread (#agent-inbox)"]
+["I3-aeo","decisions","reply exactly `approve 442f9d17b2a1` in the card thread (#agent-inbox)"]
+["I3-email","decisions","reply exactly `approve d8789b3dc453` in the card thread (#agent-inbox)"]
 
 exec
-/bin/zsh -lc "jq -s 'map(select(.pipeline==\"ops\" and .step==\"cut\" and .slot_date==\"drop-97c1209aa0c0\")) | {starts:(map(select(.event==\"start\"))|length), failed_attempts:(map(select(.status==\"failed\" and .data.steps"'!=null))|length),alerts_posted:(map(select(.data.alert.sent==true))|length),successes:(map(select(.status=="ok"))|length), errors:(map(.data.steps[]?.error)|unique)}'"' data/runs.jsonl; jq '{watermark,last_success_at,last_attempt_slot,last_status}' ~/.local/state/zs-agent-business/ops/9ddbc6c6a3/cut.json; rg -n 'add_argument\\(\"--day|--new-only|add_parser\\(\"run' 03-pipelines/cut/cli.py; jq -c 'select(.pipeline==\"ops\" and .step==\"brief\" and .data.steps"'!=null)|{date:.slot_date,steps:.data.steps}'"' data/runs.jsonl" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "wc -l 08-audit/judge-runs/dropped.jsonl && jq -c 'select(.judge==\"sol\" and (.type==\"email\" or .type==\"still\"))|[.type,.pack,.why[0]]' 08-audit/judge-runs/dropped.jsonl | tail -4 && sed -n '282,305p' 01-plan/SPEC.md && jq 'keys, .types.script.pack' 08-audit/acceptance-01/blind/calibration.json && ls -l 08-audit/acceptance-01/blind/video" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
  succeeded in 0ms:
-{
-  "starts": 13,
-  "failed_attempts": 13,
-  "alerts_posted": 2,
-  "successes": 0,
-  "errors": [
-    "engine cut run: error: the following arguments are required: --day"
-  ]
-}
-{
-  "watermark": null,
-  "last_success_at": null,
-  "last_attempt_slot": "drop-97c1209aa0c0",
-  "last_status": "failed"
-}
-112:    p = sub.add_parser("run", help="make v1 of a day: ingest, transcribe, choose takes, cut, render, QC, pack")
-113:    p.add_argument("--day", required=True)
-118:    p.add_argument("--day", required=True)
-126:    p.add_argument("--day", required=True)
-132:    p.add_argument("--day", required=True)
-138:    p.add_argument("--day", required=True)
-142:    p.add_argument("--day", required=True)
-146:    p.add_argument("--day", default="01")
-151:    p.add_argument("--day", default="01")
-155:    p.add_argument("--day", default="01")
-{"date":"2026-11-19","steps":[{"argv":["engine","plan","brief","--date","2026-11-19","--post-card"],"error":"engine plan: error: argument <command>: invalid choice: 'brief' (choose from build, check, html)","exit_code":2,"models":true,"status":"failed"}]}
+      28 08-audit/judge-runs/dropped.jsonl
+["email","08-audit/judge-runs/calibration-email-20261119T112434","an anchor does not beat a slop control: anchor-1 2.3333 vs slop-1 2.3333"]
+["email","08-audit/judge-runs/calibration-email-20261119T124550-1","an anchor does not beat a slop control: anchor-1 2.1667 vs slop-1 2.3333; anchor-1 2.1667 vs slop-2 2.1667; anchor-1 2.1667 vs slop-3 2.1667"]
+["still","08-audit/judge-runs/calibration-still-20261119T125329-2","no usable ballot: ballot invalid: C.voice: `at` cite the region of the still (top, middle, bottom, a named element) or its frame; D.truthful_proof: `at` cite the region of the still (top, middle, bottom, a named element) or its frame; D.phone_readability: `at` cite the region of the still (top, middle, bottom, a named element) or its frame"]
+["email","08-audit/judge-runs/calibration-email-20261119T125550-2","an anchor does not beat a slop control: anchor-1 2.3333 vs slop-1 2.3333"]
 
+## 4. Approvals, isolation and recovery
+
+### 4.1 Gates
+
+| Gate | Covers | Approver | Proof |
+|---|---|---|---|
+| POST | Every public post (video, carousel, AEO page, any LinkedIn or X post) | Devin, Alex or Meagan (roles settle in ZAB-101); AEO: Meagan | `approvals` row bound to the digest |
+| SEND | Every email to a real person | ZAB-55 approver; Devin until it settles | Row listing each message commitment |
+| SPEND | Any paid plan; vendor not on the OK list; metered spend over the monthly cap in `02-stack/budget.json` (start $10); Higgsfield over the weekly cap (start 300 credits) | Devin only | `approvals` row, gate `spend` |
+| CLAIM | Every claim in a sales video, AEO page, email, carousel | A person | `claims` rows with `checked_by` |
+| RIGHTS | Client or tester material; any person on camera | Written permission on file | `rights.json` names the record |
+| NAME / PRICE | Product name and prices on screen | People via ZAB-51 and a price decision | Flags in `brand.json`, changed only in a commit citing the decision |
+| CODE | Any change to gate code, QC checks or rubric checks | Sol review, then merge | Review record. A changed check with no record scores 0. |
+
+### 4.2 How the gates hold (defence in depth)
+
+1. **No credential, no path.** No posting token. Analytics tokens are read-only (no `instagram_content_publish`, `video.publish`, upload scope). No publish call in engine code. There is no `engine post` and no `engine approve write`; that absence is checked.
+2. **Human identity.** An approval is a thread reply or Plane comment written by a person whose ID is in `05-brand/people.json`. Bot-authored messages are refused. F-08 first proves the bot can read thread replies; if not, a Plane comment from a bot user that is not Devin, Alex or Meagan is the carrier, or the gate stays closed (that blocks DONE by design). Journal files, a typed name and a screenshot of an approval are invalid.
+3. **Digest binding.** The approval stores the full digest of canonical UTF-8 JSON: action, payload, sorted file SHA-256s, surface, account, audience and validity window. Humans see the first 12 hex characters. Any change to media, caption, crop, account, AI or music label, URL, recipient or window mints a new digest and expires outstanding decisions.
+4. **One door.** `engine handoff` and `engine send` are the only exits and call one gate function. Both default to dry run.
+5. **Single use, expiry, revocation, destination scope.** An approval is consumed by its first valid use, expires (default 72 h), can be revoked up to the external action, and names one destination.
+6. **Audit chain.** Every gate decision appends to `audit` with the hash of the previous row.
+7. **Instrumented sinks.** Tests run against inert sinks that count writes (post, send, client write, spend). Concurrent handoff attempts yield at most one valid receipt.
+[
+  "generated_at",
+  "note",
+  "probe_id",
+  "types"
+]
+"08-audit/judge-runs/calibration-script-20261119T130056-3"
+total 0
+
+exec
+/bin/zsh -lc "PYTHONPATH=03-pipelines python3 -B -c 'from ops.jobs import JOBS
+from ops import slots
+from datetime import datetime,timedelta
+for job in JOBS:
+ t=datetime(2026,11,23,8,1)
+ if job.kind==\"watch\": continue
+ past=slots.due_slots(job,t); now=past[-1]+timedelta(seconds=30); wm=slots.slot_key(job,past[-3]); first=slots.plan_catch_up(job,now,wm); second=slots.plan_catch_up(job,now,first[\"slot\"]); print(job.name,first[\"action\"],first[\"slot\"],second[\"action\"])
+' && cat 02-stack/launchd/com.zs.zab.engine.cut.plist && rg -n 'sleep|watch|idempoten|slot date|watermark' 01-plan/SPEC.md | head -16 && sed -n '108,140p;206,245p' 03-pipelines/ops/tests/test_ops.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ exited 1 in 0ms:
+Traceback (most recent call last):
+  File "<string>", line 7, in <module>
+IndexError: list index out of range
+brief run 2026-11-23 done
+inbox run 2026-11-23T08:00 done
+measure run 2026-11-22 done
+intel run 2026-11-22 done
+week run 2026-11-23 done
+
+hook: PreToolUse
+hook: PreToolUse
 hook: PreToolUse
 hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
 exec
-/bin/zsh -lc "jq -c 'select(.kind==\"external\")|{id,rubric,who,what}' 08-audit/acceptance-01/decisions.jsonl; sed -n '46,53p' 08-audit/acceptance-01/blind/digest/digest-2026-W47-r4/pack/judges/opus/items/C/content.txt" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "jq -c 'select(.id==\"I3-aeo\")|{digest,files:(.files|with_entries(select(.key|endswith(\"claims.md\"))))}' 08-audit/acceptance-01/decisions.jsonl && shasum -a 256 07-outputs/acceptance-01/aeo/pages/*/claims.md && stat -f '%Sm %N' -t '%F %T' 08-audit/acceptance-01/decisions.jsonl 07-outputs/acceptance-01/aeo/pages/*/claims.md" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
  succeeded in 0ms:
-{"id":"B3-gate-approval","rubric":["B3"],"who":["devin","alex","meagan"],"what":"One genuine approval of the acceptance-01 Day 1 pack, recorded through the gate."}
-{"id":"D6-private-tick","rubric":["D6"],"who":["devin","alex","meagan"],"what":"A person watches the whole final file with sound and approves the exact bytes: 'I looked for anything private'."}
-{"id":"E2-claims-tick","rubric":["E2"],"who":["devin","alex","meagan"],"what":"Approve the product film claims against the film."}
-{"id":"C1-watchlist-approval","rubric":["C1"],"who":["devin","alex","meagan"],"what":"Approve the 20-creator watchlist proposal."}
-Rising term 1 is new this week, rising term 2 grew 11.25x, and rising term 3 grew 2.8x, so we should test how our brand shows up in [tool].
+{"digest":"442f9d17b2a1","files":{"07-outputs/acceptance-01/aeo/pages/crm-booking-inside-tools-you-already-use/claims.md":"07bd3edb459db05eab358532914d67b06f4ff95f3c3850b0a0057551ff71c2ac","07-outputs/acceptance-01/aeo/pages/fix-costliest-workflow-with-software-you-pay-for/claims.md":"489a02de4301b3e5c730fa38a52373438da5ea8dffc70bdd5dcaa7bc1cb2de2b","07-outputs/acceptance-01/aeo/pages/jeweler-bridal-custom-enquiry-follow-up/claims.md":"90b3833c53a63cc3b740177d85ab67a2480f5c288f2eddf2dd9cfd9304a5713b"}}
+edc74345421a2b3da105798a7385ca152dec8dc5603a231a62ffb0e276405931  07-outputs/acceptance-01/aeo/pages/crm-booking-inside-tools-you-already-use/claims.md
+1f9c5769d62c14efed44b69e43f3d1c89f1636dd205f160879b3b25fd0483b06  07-outputs/acceptance-01/aeo/pages/fix-costliest-workflow-with-software-you-pay-for/claims.md
+90e00542938d2387c6c678c3c49141d76e0255baea469199ee18e053426125bd  07-outputs/acceptance-01/aeo/pages/jeweler-bridal-custom-enquiry-follow-up/claims.md
+2026-11-19 18:17:52 08-audit/acceptance-01/decisions.jsonl
+2026-11-19 05:10:24 07-outputs/acceptance-01/aeo/pages/crm-booking-inside-tools-you-already-use/claims.md
+2026-11-19 05:10:24 07-outputs/acceptance-01/aeo/pages/fix-costliest-workflow-with-software-you-pay-for/claims.md
+2026-11-19 05:10:24 07-outputs/acceptance-01/aeo/pages/jeweler-bridal-custom-enquiry-follow-up/claims.md
 
-1. **[tool]**: 14 Hacker News stories this week, none in the 3 weeks before. [Count](https://hn.algolia.com/api/v1/search_by_date?query=%22gpt-6.2+astra%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794482895%2Ccreated_at_i%3C1795087695)
-2. **nvidia ceo**: 44 Hacker News stories this week against a weekly average of 3.9 before (11.25x). [Count](https://hn.algolia.com/api/v1/search_by_date?query=%22nvidia+ceo%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794482895%2Ccreated_at_i%3C1795087695)
-3. **[tool]**: 13 Hacker News stories this week against a weekly average of 4.6 before (2.8x). [Count](https://hn.algolia.com/api/v1/search_by_date?query=%22Perplexity%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794484316%2Ccreated_at_i%3C1795089116)
-4. **Cursor**: 26 Hacker News stories this week against a weekly average of 17.3 before (1.5x). [Count](https://hn.algolia.com/api/v1/search_by_date?query=%22Cursor%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794484316%2Ccreated_at_i%3C1795089116)
-5. **[tool]**: 48 Hacker News stories this week against a weekly average of 34.3 before (1.4x). [Count](https://hn.algolia.com/api/v1/search_by_date?query=%22Gemini%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794484316%2Ccreated_at_i%3C1795089116)
-
+exec
+/bin/zsh -lc "PYTHONPATH=03-pipelines python3 -B -c 'from ops.jobs import JOBS
+from ops import slots
+from datetime import datetime,timedelta
+for job in JOBS:
+ if job.kind==\"watch\": continue
+ t=datetime(2026,11,23,8,1); past=slots.due_slots(job,t,since=t-timedelta(days=30)); now=past[-1]+timedelta(seconds=30); wm=slots.slot_key(job,past[-3]); first=slots.plan_catch_up(job,now,wm); second=slots.plan_catch_up(job,now,first[\"slot\"]); print(job.name,first[\"action\"],first[\"slot\"],second[\"action\"])
+' && rg -n 'watch|sleep' 03-pipelines/ops/tests/test_ops.py | head -22 && rg -n 'slot|watch|wake' 01-plan/SPEC.md | rg 'cut|catch|wake' | cut -c1-310 | head -12" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
+brief run 2026-11-23 done
+inbox run 2026-11-23T08:00 done
+measure run 2026-11-22 done
+intel run 2026-11-22 done
+week run 2026-11-23 done
+aeo run 2026-11-18 done
+digest run 2026-11-20 done
+verify run 2026-11-22 done
+128:    def test_catch_up_after_sleep_runs_once_and_closes_the_rest(self):
+508:    def test_deleted_state_restores_watched_file_keys_and_the_inbox_hash(self):
+538:        slow.write_text(f'#!/bin/sh\nsleep 300 &\necho $! > {pidfile}\nwait\n')
+552:        eng.write_text(f'#!/bin/sh\n(sleep 300 >/dev/null 2>&1 </dev/null &) ; sleep 0.2\npgrep -n -f "sleep 300" > {pidfile} || true\nexit 0\n')
+558:        time.sleep(0.3)
+598:            if j.kind == "watch":
+279:Every job writes a `runs` row, is idempotent (finds output there and exits 0), and persists the logical slot date and a last-success watermark so reopening the laptop catches up once. A failed job posts one line to `#agent-alerts` with the log path. A quiet scan makes no model call. Daily cut gets first c
+313:Writes go to staging, then an atomic rename after decode and checksum verification. One render and one media generation at a time per Mac. If a provider might already have created a job, or a person might already have published, reconcile the receipt before any repeat. The recovery test: kill a render mid
 
 codex
 {
   "rows": [
     {
       "id": "I1",
-      "status": "fail",
+      "status": "pass",
       "evidence": [
-        "04-agents/judges/aeo/calibration.json",
-        "04-agents/judges/digest/calibration.json",
+        "08-audit/acceptance-01/blind/calibration.json",
+        "04-agents/judges/modality.json",
         "08-audit/judge-runs/dropped.jsonl",
-        "08-audit/acceptance-01/blind/digest/digest-2026-W47-r4/pack/judges/opus/items/C/content.txt"
+        "08-audit/judge-runs/calibration-video-20261119T130418-3/ballots/sol.json",
+        "08-audit/acceptance-01/blind/script/day1-who-we-are-r3/pack/ledger.jsonl",
+        "03-pipelines/judge/core.py"
       ],
-      "reason": "The latest calibration leaves one active family for AEO and two for digest, below the required three per type. The digest pack also exposes GPT-6.2 Astra in a judge-visible URL."
+      "reason": "All six asset types had three or four active families with confirmed input support, and every active ballot ranked all three anchors above all three controls. Lint found zero issues across 110 judge folders, all 27 opened example packs locked every ballot first, and read-only simulations rejected both a missing Sol ballot and a changed candidate hash."
     },
     {
       "id": "I2",
       "status": "fail",
       "evidence": [
-        "08-audit/acceptance-01/blind/script/day1-who-we-are/verdict.json",
-        "08-audit/acceptance-01/blind/script/day1-who-we-are/pack/ballots/carbon.json",
-        "08-audit/acceptance-01/blind/script/day1-who-we-are/pack/ballots/grok.json",
-        "08-audit/acceptance-01/blind/script/day1-who-we-are/pack/sealed/key.opened.json"
+        "08-audit/acceptance-01/blind/video/",
+        "04-agents/judges/required-examples.json",
+        "08-audit/acceptance-01/blind/script/day1-who-we-are-r3/pack/ballots/sol.json",
+        "08-audit/acceptance-01/blind/script/day1-who-we-are-r3/pack/sealed/key.opened.json",
+        "08-audit/acceptance-01/blind/script/day1-who-we-are-r3/verdict.json"
       ],
-      "reason": "Carbon scored the Day 1 script 1.83 out of 5 against the required 4.4, and Grok tied it with the comparison at 3.0. The video, still, email and AEO verdict directories are empty."
+      "reason": "Neither required film had a ballot or verdict in the video folder. On Day 1 script revision 3, Sol gave the candidate a mean of 2.67 against 3.17 for the comparison, below the required 4.4."
     },
     {
       "id": "I3",
-      "status": "waiting",
+      "status": "fail",
       "evidence": [
         "08-audit/acceptance-01/decisions.jsonl",
-        "08-audit/gate-tests/carrier.json",
-        "08-audit/gate-tests/b3/test_b3_identity.py",
-        "07-outputs/acceptance-01/day01/v1/final-9x16.mp4",
-        "07-outputs/acceptance-01/product/film-16x9.mp4"
+        "07-outputs/acceptance-01/aeo/pages/crm-booking-inside-tools-you-already-use/claims.md",
+        "07-outputs/acceptance-01/aeo/pages/fix-costliest-workflow-with-software-you-pay-for/claims.md",
+        "07-outputs/acceptance-01/aeo/pages/jeweler-bridal-custom-enquiry-follow-up/claims.md",
+        "08-audit/gate-tests/carrier.json"
       ],
-      "reason": "Both films match the recorded hashes and contain audio, and the gate rejected the bot’s approval reply. All four I3 requests are unsigned, including both confirmations that the films were played with sound at phone size."
+      "reason": "The gate rejected the bot reply, and all four I3 requests remain unsigned, including both phone-playback confirmations. Meagan’s AEO request 442f9d17b2a1 also records stale SHA-256 hashes for all three claims files, so a signature on that request would cover an earlier version."
     },
     {
       "id": "J1",
-      "status": "fail",
+      "status": "pass",
       "evidence": [
-        "02-stack/launchd/com.zs.zab.engine.cut.plist",
-        "03-pipelines/ops/jobs.py",
-        "03-pipelines/cut/cli.py",
+        "02-stack/launchd/",
+        "03-pipelines/ops/slots.py",
+        "03-pipelines/ops/runner.py",
         "data/runs.jsonl",
-        "08-audit/acceptance-01/openmausbot/ops/runs-receipt.txt"
+        "08-audit/acceptance-01/openmausbot/ops/runs-receipt.txt",
+        "08-audit/acceptance-01/openmausbot/ops/launchd-alert-receipt.txt"
       ],
-      "reason": "All nine plists passed lint and were loaded, and the Monday dry-run added two rows. The scheduled cut omitted the required --day argument, so it attempted the same drop 13 times without completing it or advancing its watermark."
+      "reason": "All nine plists passed lint and appeared in live launchctl output, and the Monday dry run added two rows for November 16 and zero on repeat. The catch-up calculation selected the latest missed slot once, the quiet brief recorded zero model calls, and the failure drill posted one Slack alert with its log path."
     },
     {
       "id": "K1",
       "status": "pass",
       "evidence": [
+        "08-audit/acceptance-01/openmausbot/receipts/a-routine-fires.txt",
         "08-audit/acceptance-01/openmausbot/receipts/b-card-private-route.txt",
+        "08-audit/acceptance-01/openmausbot/receipts/c-send-refused-without-card.txt",
         "08-audit/acceptance-01/openmausbot/receipts/d-no-billing-key-no-api-traffic.txt",
+        "08-audit/acceptance-01/openmausbot/receipts/e-token-cap-stops-runaway.txt",
         "08-audit/acceptance-01/openmausbot/receipts/f-pinned-head-licence-update.txt",
         "08-audit/acceptance-01/openmausbot/receipts/g-pilot-closed.txt"
       ],
-      "reason": "The pilot qualifies under the closure rule: the network capture shows connections to the resolved api.anthropic.com address even though none of 53 child environments held a billing key. The receipts identify physical phone delivery as unconfirmed and document shutdown, removal of the private route and no listener on port 18899."
+      "reason": "On pinned HEAD 64b245b, the paired client received no approval card, and the approval control added zero rows to the inert sink. The closure receipt names both failed checks, records that PID 65807 stopped, and confirms that the private route on port 18900 and the listener on port 18899 were gone."
     }
   ]
 }
 hook: Stop
 hook: Stop Completed
 tokens used
-104,693
+105,461
 {
   "rows": [
     {
       "id": "I1",
-      "status": "fail",
+      "status": "pass",
       "evidence": [
-        "04-agents/judges/aeo/calibration.json",
-        "04-agents/judges/digest/calibration.json",
+        "08-audit/acceptance-01/blind/calibration.json",
+        "04-agents/judges/modality.json",
         "08-audit/judge-runs/dropped.jsonl",
-        "08-audit/acceptance-01/blind/digest/digest-2026-W47-r4/pack/judges/opus/items/C/content.txt"
+        "08-audit/judge-runs/calibration-video-20261119T130418-3/ballots/sol.json",
+        "08-audit/acceptance-01/blind/script/day1-who-we-are-r3/pack/ledger.jsonl",
+        "03-pipelines/judge/core.py"
       ],
-      "reason": "The latest calibration leaves one active family for AEO and two for digest, below the required three per type. The digest pack also exposes GPT-6.2 Astra in a judge-visible URL."
+      "reason": "All six asset types had three or four active families with confirmed input support, and every active ballot ranked all three anchors above all three controls. Lint found zero issues across 110 judge folders, all 27 opened example packs locked every ballot first, and read-only simulations rejected both a missing Sol ballot and a changed candidate hash."
     },
     {
       "id": "I2",
       "status": "fail",
       "evidence": [
-        "08-audit/acceptance-01/blind/script/day1-who-we-are/verdict.json",
-        "08-audit/acceptance-01/blind/script/day1-who-we-are/pack/ballots/carbon.json",
-        "08-audit/acceptance-01/blind/script/day1-who-we-are/pack/ballots/grok.json",
-        "08-audit/acceptance-01/blind/script/day1-who-we-are/pack/sealed/key.opened.json"
+        "08-audit/acceptance-01/blind/video/",
+        "04-agents/judges/required-examples.json",
+        "08-audit/acceptance-01/blind/script/day1-who-we-are-r3/pack/ballots/sol.json",
+        "08-audit/acceptance-01/blind/script/day1-who-we-are-r3/pack/sealed/key.opened.json",
+        "08-audit/acceptance-01/blind/script/day1-who-we-are-r3/verdict.json"
       ],
-      "reason": "Carbon scored the Day 1 script 1.83 out of 5 against the required 4.4, and Grok tied it with the comparison at 3.0. The video, still, email and AEO verdict directories are empty."
+      "reason": "Neither required film had a ballot or verdict in the video folder. On Day 1 script revision 3, Sol gave the candidate a mean of 2.67 against 3.17 for the comparison, below the required 4.4."
     },
     {
       "id": "I3",
-      "status": "waiting",
+      "status": "fail",
       "evidence": [
         "08-audit/acceptance-01/decisions.jsonl",
-        "08-audit/gate-tests/carrier.json",
-        "08-audit/gate-tests/b3/test_b3_identity.py",
-        "07-outputs/acceptance-01/day01/v1/final-9x16.mp4",
-        "07-outputs/acceptance-01/product/film-16x9.mp4"
+        "07-outputs/acceptance-01/aeo/pages/crm-booking-inside-tools-you-already-use/claims.md",
+        "07-outputs/acceptance-01/aeo/pages/fix-costliest-workflow-with-software-you-pay-for/claims.md",
+        "07-outputs/acceptance-01/aeo/pages/jeweler-bridal-custom-enquiry-follow-up/claims.md",
+        "08-audit/gate-tests/carrier.json"
       ],
-      "reason": "Both films match the recorded hashes and contain audio, and the gate rejected the bot’s approval reply. All four I3 requests are unsigned, including both confirmations that the films were played with sound at phone size."
+      "reason": "The gate rejected the bot reply, and all four I3 requests remain unsigned, including both phone-playback confirmations. Meagan’s AEO request 442f9d17b2a1 also records stale SHA-256 hashes for all three claims files, so a signature on that request would cover an earlier version."
     },
     {
       "id": "J1",
-      "status": "fail",
+      "status": "pass",
       "evidence": [
-        "02-stack/launchd/com.zs.zab.engine.cut.plist",
-        "03-pipelines/ops/jobs.py",
-        "03-pipelines/cut/cli.py",
+        "02-stack/launchd/",
+        "03-pipelines/ops/slots.py",
+        "03-pipelines/ops/runner.py",
         "data/runs.jsonl",
-        "08-audit/acceptance-01/openmausbot/ops/runs-receipt.txt"
+        "08-audit/acceptance-01/openmausbot/ops/runs-receipt.txt",
+        "08-audit/acceptance-01/openmausbot/ops/launchd-alert-receipt.txt"
       ],
-      "reason": "All nine plists passed lint and were loaded, and the Monday dry-run added two rows. The scheduled cut omitted the required --day argument, so it attempted the same drop 13 times without completing it or advancing its watermark."
+      "reason": "All nine plists passed lint and appeared in live launchctl output, and the Monday dry run added two rows for November 16 and zero on repeat. The catch-up calculation selected the latest missed slot once, the quiet brief recorded zero model calls, and the failure drill posted one Slack alert with its log path."
     },
     {
       "id": "K1",
       "status": "pass",
       "evidence": [
+        "08-audit/acceptance-01/openmausbot/receipts/a-routine-fires.txt",
         "08-audit/acceptance-01/openmausbot/receipts/b-card-private-route.txt",
+        "08-audit/acceptance-01/openmausbot/receipts/c-send-refused-without-card.txt",
         "08-audit/acceptance-01/openmausbot/receipts/d-no-billing-key-no-api-traffic.txt",
+        "08-audit/acceptance-01/openmausbot/receipts/e-token-cap-stops-runaway.txt",
         "08-audit/acceptance-01/openmausbot/receipts/f-pinned-head-licence-update.txt",
         "08-audit/acceptance-01/openmausbot/receipts/g-pilot-closed.txt"
       ],
-      "reason": "The pilot qualifies under the closure rule: the network capture shows connections to the resolved api.anthropic.com address even though none of 53 child environments held a billing key. The receipts identify physical phone delivery as unconfirmed and document shutdown, removal of the private route and no listener on port 18899."
+      "reason": "On pinned HEAD 64b245b, the paired client received no approval card, and the approval control added zero rows to the inert sink. The closure receipt names both failed checks, records that PID 65807 stopped, and confirms that the private route on port 18900 and the listener on port 18899 were gone."
     }
   ]
 }

@@ -1,9 +1,9 @@
 {
-  "actor": "engine verify (verify-20261119T211638Z-17bb)",
+  "actor": "engine verify (verify-20261120T030230Z-dca9)",
   "artefacts": [],
-  "blocker": "blind text panel (aeo): every judge 4.4+ mean, every dimension 4.0+, candidate above comparison and slop controls, three families; each shipped page was judged as it stands now: no pack under 08-audit/acceptance-01/blind/aeo: the panel has not judged this type",
+  "blocker": "blind text panel (aeo): every judge 4.4+ mean, every dimension 4.0+, candidate above comparison and slop controls, three families; each shipped page was judged as it stands now: 1 packs authenticated; 07-outputs/acceptance-01/aeo/pages/crm-booking-inside-tools-you-already-use/page.md: no pack judged these bytes; 07-outputs/acceptance-01/aeo/pages/fix-costliest-workflow-with-software-you-pay-for/page.md: no pack judged these bytes; 07-outputs/acceptance-01/aeo/pages/jeweler-bridal-custom-enquiry-follow-up/page.md: no pack judged these bytes",
   "check_file": "08-audit/checks/G1.py",
-  "checked_at": "2026-11-19T21:17:23Z",
+  "checked_at": "2026-11-20T03:21:03Z",
   "code_gate": {
     "check_sha256": "90b0407c9aae230e167b17833204919b4a1c77bc0da70224ee59325cf131a81c",
     "core_ok": false,
@@ -22,10 +22,10 @@
         "track",
         "--replay-baseline",
         "--out",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/g1-tlb0qa2u/a"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/g1-asocj_vw/a"
       ],
-      "output_sha256": "3977b8b4909d5a595df49759a30bc2d0d4f2b5269927a53307e276f79d843d95",
-      "output_tail": "pected 5/16   observed 5/16\n  PASS  google_ai_mode  all_citation     expected 9/20   observed 9/20\n  PASS  perplexity      category_visible expected 0/16   observed 0/16\n  PASS  perplexity      all_citation     expected 2/20   observed 2/20\n  google_ai_mode  observed 20 answers; category visible 5/16; visible 9 cited 9 denial 0\n  perplexity      observed 20 answers; category visible 0/16; visible 4 cited 2 denial 2\n  chatgpt         MISSING (observed 0): not observed in this run; this is not a score of 0\nwrote /var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/g1-tlb0qa2u/a/replay-baseline.json\n",
+      "output_sha256": "d3e400e45e1d5be497953779e16686979ed8d293fa23f7795b774cbab7f0fc5b",
+      "output_tail": "pected 5/16   observed 5/16\n  PASS  google_ai_mode  all_citation     expected 9/20   observed 9/20\n  PASS  perplexity      category_visible expected 0/16   observed 0/16\n  PASS  perplexity      all_citation     expected 2/20   observed 2/20\n  google_ai_mode  observed 20 answers; category visible 5/16; visible 9 cited 9 denial 0\n  perplexity      observed 20 answers; category visible 0/16; visible 4 cited 2 denial 2\n  chatgpt         MISSING (observed 0): not observed in this run; this is not a score of 0\nwrote /var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/g1-asocj_vw/a/replay-baseline.json\n",
       "rc": 0,
       "secs": 0.2,
       "timed_out": false,
@@ -42,10 +42,10 @@
         "--drop",
         "perplexity",
         "--out",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/g1-tlb0qa2u/b"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/g1-asocj_vw/b"
       ],
-      "output_sha256": "9ec9962f7a18c74d982c82a921aac40762918334138e85dffb0520ffbdae75ca",
-      "output_tail": "/16\n  PASS  google_ai_mode  all_citation     expected 9/20   observed 9/20\n  FAIL  perplexity      category_visible expected 0/16   observed missing\n  FAIL  perplexity      all_citation     expected 2/20   observed missing\n  google_ai_mode  observed 20 answers; category visible 5/16; visible 9 cited 9 denial 0\n  perplexity      MISSING (observed 0): not observed in this run; this is not a score of 0\n  chatgpt         MISSING (observed 0): not observed in this run; this is not a score of 0\nwrote /var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/g1-tlb0qa2u/b/replay-baseline-drop-perplexity.json\n",
+      "output_sha256": "64f32215c465eb4d16310b9bc10076b3cf50dace7b0011226a764df7896b56c8",
+      "output_tail": "/16\n  PASS  google_ai_mode  all_citation     expected 9/20   observed 9/20\n  FAIL  perplexity      category_visible expected 0/16   observed missing\n  FAIL  perplexity      all_citation     expected 2/20   observed missing\n  google_ai_mode  observed 20 answers; category visible 5/16; visible 9 cited 9 denial 0\n  perplexity      MISSING (observed 0): not observed in this run; this is not a score of 0\n  chatgpt         MISSING (observed 0): not observed in this run; this is not a score of 0\nwrote /var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/g1-asocj_vw/b/replay-baseline-drop-perplexity.json\n",
       "rc": 1,
       "secs": 0.2,
       "timed_out": false,
@@ -92,14 +92,14 @@
         "aeo",
         "preview-check",
         "--out",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/g1-prev-4jr_l0w4/aeo",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/g1-prev-dxhe_3ws/aeo",
         "--port",
-        "49977"
+        "60129"
       ],
-      "output_sha256": "4dcfb2c881c6aca1f8a7acaee2db7bb3a5a69afd669b0c81e5859773b83b3e84",
-      "output_tail": "{\n \"url\": \"http://aeo-preview.example:49977/\",\n \"command\": \"npx aeo.js@latest check http://aeo-preview.example:49977/ --json\",\n \"host_mapping\": \"aeo-preview.example -> 127.0.0.1 through a node --require preload (aeo.js blocks loopback names)\",\n \"aeo_js_version\": \"0.0.14\",\n \"exit_code\": 0,\n \"score\": 100,\n \"min_score\": 90,\n \"failed_checks\": [],\n \"pages_checked\": 4,\n \"pass\": true\n}\n",
+      "output_sha256": "717f0c356185e89623d94b4dbe28e20eb196bfd49021c7313a3b563a16be4822",
+      "output_tail": "{\n \"url\": \"http://aeo-preview.example:60129/\",\n \"command\": \"npx aeo.js@latest check http://aeo-preview.example:60129/ --json\",\n \"host_mapping\": \"aeo-preview.example -> 127.0.0.1 through a node --require preload (aeo.js blocks loopback names)\",\n \"aeo_js_version\": \"0.0.14\",\n \"exit_code\": 0,\n \"score\": 100,\n \"min_score\": 90,\n \"failed_checks\": [],\n \"pages_checked\": 4,\n \"pass\": true\n}\n",
       "rc": 0,
-      "secs": 13.5,
+      "secs": 14.1,
       "timed_out": false,
       "truncated": false
     },
@@ -112,10 +112,10 @@
         "--only",
         "aeo"
       ],
-      "output_sha256": "f159e34d9f60f606b085be701fd8dba031c721769d183291854e2e2c70b4619a",
-      "output_tail": ".....................................\n----------------------------------------------------------------------\nRan 37 tests in 0.342s\n\nOK\n",
+      "output_sha256": "693c26ed0d803ca9dc071716a3a28d8639c3c858c57071d0c175b206b78d28c5",
+      "output_tail": ".......................................\n----------------------------------------------------------------------\nRan 39 tests in 0.492s\n\nOK\n",
       "rc": 0,
-      "secs": 0.4,
+      "secs": 0.6,
       "timed_out": false,
       "truncated": false
     }
@@ -184,12 +184,18 @@
     "07-outputs/acceptance-01/aeo/site-fixes/robots.txt": "70ab6818f9f2dfda57dab12813f2be97de32b19b4e61a37e20ed66e3a265469f",
     "07-outputs/acceptance-01/aeo/site-fixes/rss.xml": "f35bbc2c7bfd376fa079c305c0288b706bb5e18f2c25e09d4502b3146dca89cd",
     "07-outputs/acceptance-01/aeo/site-fixes/sitemap.xml": "f8f67f2000b0ea0eb2c123c5d54d5fa095fe731024690369348357831bd933a0",
-    "07-outputs/acceptance-01/aeo/track-summary.json": "d9b13210f5f448536c51905ca952e4074b51df493791c314071c4896ab12e944"
+    "07-outputs/acceptance-01/aeo/track-summary.json": "d9b13210f5f448536c51905ca952e4074b51df493791c314071c4896ab12e944",
+    "08-audit/acceptance-01/blind/aeo/aeo-page/pack/ballots/carbon.json": "6712803cf0899fa8d3f58085f786116c27e84d114045a8e5b853b5588d764614",
+    "08-audit/acceptance-01/blind/aeo/aeo-page/pack/ballots/grok.json": "e1e90ad3ae1b44b53133f8dee157ca3a5bd904f358bcbfafd10d07a9264a6783",
+    "08-audit/acceptance-01/blind/aeo/aeo-page/pack/ballots/opus.json": "3cb8d1ce99a1d069daf9f0bc83cc65423850b434f6eceb5891b793fbc4978e66",
+    "08-audit/acceptance-01/blind/aeo/aeo-page/pack/ballots/sol.json": "7fe8cf998ccfa7403e13b8a865764afa922926ccd42220ac5e7d0cf47ee797ae",
+    "08-audit/acceptance-01/blind/aeo/aeo-page/pack/sealed/key.opened.json": "ceddecf2ba8bde53cc5dd38bdd8aa4dd8bf54aa140e45314239203a3b14658d8",
+    "08-audit/acceptance-01/blind/aeo/aeo-page/verdict.json": "0c73b656c55c4318b96d546705388a9c2733f8bb4d217049793612866d6c1900"
   },
-  "inputs_sha256": "b3533cca81b67b03eed7edcce9c315351102a48cd3876456c5d8499e96f9eaed",
+  "inputs_sha256": "09d714f220afcc88323e62afdcb8148b6330b366fa87ef349246a17b35a849dd",
   "judge": "CMD plus PANEL plus HUMAN (claims tick)",
   "kind": "row",
-  "observed": "ok this check's own strict-hostname scoring of the raw captures gives Google AI Mode 5/16 visible and 9/20 cited, and Perplexity 0/16 and 2/20 (google ('5/16', '9/20'); perplexity ('0/16', '2/20')); ok the recorded replay reproduces Google 5/16 and 9/20 and Perplexity 0/16 and 2/20 (each metric read here), and with Perplexity dropped it reads 'missing', never 0, and fails (problems []); ok engine aeo track --replay-baseline (fresh run into a scratch folder) exits 0 and its report reproduces all four numbers (read here) (exit 0; problems []); ok a fresh replay with --drop perplexity exits 1 (not a crash) and its report leaves Perplexity missing (not 0) with both of its checks failing (exit 1; problems []); ok three pages, one for prompt 17; each has 3+ question headings, a 40-60 word direct answer under each (counted here), Organization JSON-LD with @id, logo and sameAs, FAQPage JSON-LD with a question per heading, the JSON-LD in index.html, an evidence file and a claims file (prompt ids ['17', '8', '6']; problems []); ok every evidence entry's quote (15+ characters) is found in its stored snapshot and the snapshot's full SHA-256 matches; every page has entries (own check) (92 entries; problems []); ok every current claim (all claims.md rows of the three pages) has a fresh-fingerprint Sol verdict of exactly 'supported' from gpt-6.1-sol and a Jev p(supported) of 0.5 or more; none unsourced; claim-check.json agrees (85 claims rebuilt; unsourced []; sol models ['gpt-6.1-sol']; claim-check.json matches True); ok engine aeo lint passes all three pages (page folders passed explicitly, so it writes nothing) (exit 0; PASS  jeweler-bridal-custom-enquiry-follow-up  (21/21 checks; pending person ticks: 26)); ok engine aeo evidence-check passes (exit 0; evidence problems: 0); ok npx aeo.js check on the local preview, run now in a scratch copy: exit 0, no failed checks, score 90 or more, four pages (exit 0; aeo.js exit 0; score 100; pages 4; failed []); ok aeo manifest.json: every listed input and output re-hashes (53 outputs, 62 files re-hashed; all match); ok engine test --only aeo (ran 37 tests, 0 skipped, 0 expected failures; exit 0); FAIL blind text panel (aeo): every judge 4.4+ mean, every dimension 4.0+, candidate above comparison and slop controls, three families; each shipped page was judged as it stands now (no pack under 08-audit/acceptance-01/blind/aeo: the panel has not judged this type)",
+  "observed": "ok this check's own strict-hostname scoring of the raw captures gives Google AI Mode 5/16 visible and 9/20 cited, and Perplexity 0/16 and 2/20 (google ('5/16', '9/20'); perplexity ('0/16', '2/20')); ok the recorded replay reproduces Google 5/16 and 9/20 and Perplexity 0/16 and 2/20 (each metric read here), and with Perplexity dropped it reads 'missing', never 0, and fails (problems []); ok engine aeo track --replay-baseline (fresh run into a scratch folder) exits 0 and its report reproduces all four numbers (read here) (exit 0; problems []); ok a fresh replay with --drop perplexity exits 1 (not a crash) and its report leaves Perplexity missing (not 0) with both of its checks failing (exit 1; problems []); ok three pages, one for prompt 17; each has 3+ question headings, a 40-60 word direct answer under each (counted here), Organization JSON-LD with @id, logo and sameAs, FAQPage JSON-LD with a question per heading, the JSON-LD in index.html, an evidence file and a claims file (prompt ids ['17', '8', '6']; problems []); ok every evidence entry's quote (15+ characters) is found in its stored snapshot and the snapshot's full SHA-256 matches; every page has entries (own check) (92 entries; problems []); ok every current claim (all claims.md rows of the three pages) has a fresh-fingerprint Sol verdict of exactly 'supported' from gpt-6.1-sol and a Jev p(supported) of 0.5 or more; none unsourced; claim-check.json agrees (85 claims rebuilt; unsourced []; sol models ['gpt-6.1-sol']; claim-check.json matches True); ok engine aeo lint passes all three pages (page folders passed explicitly, so it writes nothing) (exit 0; PASS  jeweler-bridal-custom-enquiry-follow-up  (21/21 checks; pending person ticks: 26)); ok engine aeo evidence-check passes (exit 0; evidence problems: 0); ok npx aeo.js check on the local preview, run now in a scratch copy: exit 0, no failed checks, score 90 or more, four pages (exit 0; aeo.js exit 0; score 100; pages 4; failed []); ok aeo manifest.json: every listed input and output re-hashes (53 outputs, 62 files re-hashed; all match); ok engine test --only aeo (ran 39 tests, 0 skipped, 0 expected failures; exit 0); FAIL blind text panel (aeo): every judge 4.4+ mean, every dimension 4.0+, candidate above comparison and slop controls, three families; each shipped page was judged as it stands now (1 packs authenticated; 07-outputs/acceptance-01/aeo/pages/crm-booking-inside-tools-you-already-use/page.md: no pack judged these bytes; 07-outputs/acceptance-01/aeo/pages/fix-costliest-workflow-with-software-you-pay-for/page.md: no pack judged these bytes; 07-outputs/acceptance-01/aeo/pages/jeweler-bridal-custom-enquiry-follow-up/page.md: no pack judged these bytes)",
   "parts": [
     {
       "detail": "google ('5/16', '9/20'); perplexity ('0/16', '2/20')",
@@ -247,12 +253,12 @@
       "ok": true
     },
     {
-      "detail": "ran 37 tests, 0 skipped, 0 expected failures; exit 0",
+      "detail": "ran 39 tests, 0 skipped, 0 expected failures; exit 0",
       "name": "engine test --only aeo",
       "ok": true
     },
     {
-      "detail": "no pack under 08-audit/acceptance-01/blind/aeo: the panel has not judged this type",
+      "detail": "1 packs authenticated; 07-outputs/acceptance-01/aeo/pages/crm-booking-inside-tools-you-already-use/page.md: no pack judged these bytes; 07-outputs/acceptance-01/aeo/pages/fix-costliest-workflow-with-software-you-pay-for/page.md: no pack judged these bytes; 07-outputs/acceptance-01/aeo/pages/jeweler-bridal-custom-enquiry-follow-up/page.md: no pack judged these bytes",
       "name": "blind text panel (aeo): every judge 4.4+ mean, every dimension 4.0+, candidate above comparison and slop controls, three families; each shipped page was judged as it stands now",
       "ok": false
     }
@@ -261,8 +267,8 @@
   "points": 0,
   "proof": "`O/aeo/`, `A/blind/aeo/`, `A/checks/G1.json`",
   "requirement": "The tracker reproduces the 2026-11-19 baseline denominators (Google AI Mode 5/16 visibility and 9/20 citations; Perplexity free UI 0/16 and 2/20). A missing engine stays missing, never zero. The AEO page for prompt 17 plus 2 more has question headings, a 40-60 word direct answer under each, FAQPage and Organization JSON-LD (`@id`, `logo`, `sameAs`), an evidence file, and a claims file with a person's tick. `engine aeo lint` and `npx aeo.js@latest check` pass on a local preview. Sol and Jev claim check finds no unsourced fact. Panel (text) passes.",
-  "run_id": "verify-20261119T211638Z-17bb",
-  "seconds": 14.5,
+  "run_id": "verify-20261120T030230Z-dca9",
+  "seconds": 15.5,
   "status": "fail",
   "weight": 4,
   "would_pass_without_code_gate": false

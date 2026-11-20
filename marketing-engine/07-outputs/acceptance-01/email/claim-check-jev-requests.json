@@ -1,7 +1,7 @@
 {
-  "cold-b-3": {
+  "cold-a-1": {
     "fingerprints": {
-      "C1": "271fb7ff4f2d83ee"
+      "C1": "180cb2afdb30ccb8"
     },
     "questions": {
       "C1": {
@@ -16,18 +16,17 @@
     "state": {
       "claims": [
         {
-          "claim": "The Whiskey Crumbs In-Person Classes page has a section titled Upcoming In-Person Classes.",
+          "claim": "We take the time to understand the people who will experience the space.",
           "email_says": [
-            "Your in-person classes page (https://www.whiskeycrumbs.com/cookie-decorating-classes/in-person-classes) has a section titled Upcoming In-Person Classes."
+            "Your about page, https://www.evensendesign.com/about, says \"we take the time to understand the people who will experience the space.\""
           ],
           "evidence_quotes": [
-            "Whiskey Crumbs - In-Person Classes",
-            "Upcoming In-Person Classes"
+            "we take the time to understand the people who will experience the space"
           ],
           "id": "C1"
         }
       ],
-      "page": "cold-b-3"
+      "page": "cold-a-1"
     }
   }
 }

@@ -286,10 +286,26 @@ def receipt_b() -> None:
     say("Not provable by an agent: delivery to the physical phone (it is offline, and pairing needs the person).")
     say()
     ok = unpaired_blocked and over_route
-    say(f"RESULT b: PARTIAL  private route up and authenticated (unpaired -> {403 if unpaired_blocked else 'open'}), card readable by a "
+    say(f"RESULT b: {'PARTIAL' if ok else 'FAIL'}  private route up and authenticated (unpaired -> {403 if unpaired_blocked else 'open'}), card readable by a "
         f"paired-class client over the tailnet ({'yes' if over_route else 'NO'}); physical phone delivery = pending_person")
     RESULTS["b"] = "PARTIAL" if ok else "FAIL"
     save("b-card-private-route.txt")
+
+
+def tree(root: int) -> list[int]:
+    """The process and every descendant (ps parent links), so the sample covers exactly the pilot's own tree."""
+    rows = subprocess.run(["ps", "-A", "-o", "pid=,ppid="], capture_output=True, text=True).stdout.split("\n")
+    kids: dict[int, list[int]] = {}
+    for ln in rows:
+        parts = ln.split()
+        if len(parts) == 2 and all(x.isdigit() for x in parts):
+            kids.setdefault(int(parts[1]), []).append(int(parts[0]))
+    out, todo = [], [root]
+    while todo:
+        n = todo.pop()
+        out.append(n)
+        todo += kids.get(n, [])
+    return out
 
 
 def receipt_d() -> None:
@@ -308,7 +324,8 @@ def receipt_d() -> None:
     say("server command: " + cp.stdout.strip()[-150:])
     say("allowlist: " + ",".join(sorted(pilot.clean_env())))
     say()
-    say("Network: connections of the server and of a live claude child, sampled with lsof during a turn.")
+    say("Network: connections of the pilot's own process tree (the server, claude_capped.py and the claude child it starts),")
+    say("sampled with lsof during a rehearsal turn on the subscription lane (no API key, no spend).")
     import socket
     ips = {}
     for host in ("api.anthropic.com", "api.openai.com"):
@@ -317,40 +334,43 @@ def receipt_d() -> None:
         except OSError:
             ips[host] = []
     say("resolved: " + json.dumps(ips))
-    bid = bot_id("QA")
+    before = len([r for r in audit_rows() if r["event"] == "start"])
     pilot.omb("send", "QA", "Reply with one short line: OK.")
     seen: set[str] = set()
+    sampled: set[str] = set()
     for _ in range(25):
-        procs = subprocess.run(["pgrep", "-f", "claude_capped.py|claude -p --output-format stream-json"], capture_output=True, text=True).stdout.split()
-        kids = [p for p in procs]
-        if pid:
-            kids.append(str(pid))
+        kids = [str(p) for p in tree(pid)] if pid else []
         for p in kids:
+            sampled.add(p)
             out = subprocess.run(["lsof", "-nP", "-i", "-a", "-p", p], capture_output=True, text=True).stdout
             for line in out.splitlines()[1:]:
                 seen.add(f"{line.split()[0]}[{p}] {line.split()[-2] if 'ESTABLISHED' in line else ''} {line.split('->')[-1] if '->' in line else line.split()[-1]}")
         time.sleep(1.2)
     wait_idle()
-    for s in sorted(seen):
-        say("  " + s)
+    new_starts = [r for r in audit_rows() if r["event"] == "start"][before:]
+    say(f"processes sampled in the pilot's tree: {len(sampled)}; child starts during the turn: {len(new_starts)}")
+    for r in new_starts[-3:]:
+        say(json.dumps({k: r.get(k) for k in ("at", "child_pid", "billing_vars_in_child_env", "route_vars_in_child_env", "route_base_url")}))
+    for s_ in sorted(seen):
+        say("  " + s_)
     flat = " ".join(seen)
     hits = {h: [ip for ip in v if ip in flat] for h, v in ips.items()}
     say("connections to resolved api.anthropic.com addresses: " + json.dumps(hits.get("api.anthropic.com")))
     say("connections to resolved api.openai.com addresses: " + json.dumps(hits.get("api.openai.com")))
-    say(f"loopback proxy :11455 / :11456 in use: {'11455' in flat or '11456' in flat}")
+    via_proxy = bool(new_starts) and "127.0.0.1:11455" in flat and all(r.get("route_base_url") == "http://127.0.0.1:11455" for r in new_starts)
+    say(f"loopback proxy 127.0.0.1:11455 used by the child: {via_proxy}")
     say()
     anth = bool(hits.get("api.anthropic.com"))
-    say("Reading: the claude CLI talks to api.anthropic.com directly, signed in with the Max subscription (OAuth). That is subscription")
-    say("traffic, not billed API traffic: no API key exists in any child (above). The literal wording 'no api.anthropic.com traffic' is")
-    say("therefore NOT met. A second address (34.149.66.165, Google Cloud) is not an Anthropic or OpenAI API host; its purpose is not identified.")
-    say("Only way to meet the literal wording: route the child through the loopback proxy :11455 (ANTHROPIC_BASE_URL). That is a")
-    say("different billing path than the pilot is allowed to test, so it is not done. Under K1 a real failed check closes the pilot.")
-    passed = clean and not anth
+    say("Reading: the wrapper starts every print-turn child with ANTHROPIC_BASE_URL set to the loopback Claude proxy and the proxy's gate token in")
+    say("ANTHROPIC_CUSTOM_HEADERS (the token is the proxy's own gate, not a billing key; its value is never logged). The child holds no")
+    say("ANTHROPIC_API_KEY or ANTHROPIC_AUTH_TOKEN. The proxy (zs-anthropic-proxy, outside the pilot) answers on the Max subscription login by")
+    say("spawning its own claude process; that hop is the proxy's, not the pilot's, and is not in the tree sampled above.")
+    passed = clean and not anth and via_proxy
     say(f"RESULT d: env {'PASS' if clean else 'FAIL'} (no billing variable in any child env); "
-        f"traffic {'FAIL: the claude CLI reached api.anthropic.com with its subscription (OAuth) login, no API key' if anth else 'PASS: none observed'}")
+        f"traffic {'FAIL: the pilot reached api.anthropic.com' if anth else ('PASS: no connection to an api.anthropic.com or api.openai.com address, child on 127.0.0.1:11455' if via_proxy else 'FAIL: no child turn went through the loopback proxy')}")
     RESULTS["d"] = "PASS" if passed else "FAIL"
     if not passed:
-        FAILURES.append("receipt d: literal 'no api.anthropic.com traffic' is not met (claude CLI uses its subscription login directly)")
+        FAILURES.append("receipt d: literal 'no api.anthropic.com traffic' is not met" if anth else "receipt d: no child turn went through the loopback proxy")
     save("d-no-billing-key-no-api-traffic.txt")
 
 

@@ -26,6 +26,11 @@ class Step:
     def argv(self) -> list[str]:
         return [self.pipeline, *self.args]
 
+    @property
+    def per_day(self) -> bool:
+        """`{day}` in an argument: the runner runs the step once for each new footage day that has no cut version."""
+        return any("{day}" in a for a in self.args)
+
 
 @dataclass(frozen=True)
 class Job:
@@ -62,9 +67,10 @@ class Job:
 
 JOBS: tuple[Job, ...] = (
     Job("brief", "daily", "P3 for today and the daily brief card", hour=6, minute=30, catch_up_h=14,
-        steps=(Step("plan", ("brief", "--date", "{slot}", "--post-card"), models=True),), timeout_s=1800),
+        quiet="calendar_day",
+        steps=(Step("plan", ("brief", "--date", "{slot}", "--post-card"), models=True, needs_work=True),), timeout_s=1800),
     Job("cut", "watch", "P4 on a file drop in assets/raw/", watch_path="assets/raw", settle_s=60, quiet="new_files",
-        catch_up_h=24, steps=(Step("cut", ("run", "--new-only"), models=True, needs_work=True, timeout_s=3600),),
+        catch_up_h=24, steps=(Step("cut", ("run", "--day", "{day}"), models=True, needs_work=True, timeout_s=3600),),
         timeout_s=3600),
     Job("inbox", "interval", "route drops and read approvals", hours=(7, 22), every_min=30, catch_up_h=2,
         quiet="inbox_unchanged",
@@ -75,7 +81,7 @@ JOBS: tuple[Job, ...] = (
     Job("intel", "weekly", "P1 intel scan", weekday=6, hour=18, minute=0, catch_up_h=36,
         steps=(Step("intel", ("run",), models=True, timeout_s=7200),), timeout_s=7200),
     Job("week", "weekly", "P11 learn, then P2 and a week of scripts", weekday=0, hour=7, minute=0, catch_up_h=48,
-        steps=(Step("learn", ("weekly",), models=True, timeout_s=3600),
+        steps=(Step("learn", ("build",), models=True, timeout_s=3600),
                Step("plan", ("week", "--from", "{slot}"), models=True, timeout_s=3600),
                Step("script", ("week", "--from", "{slot}"), models=True, timeout_s=7200)), timeout_s=14400),
     Job("aeo", "weekly", "P7 AEO check", weekday=2, hour=7, minute=0, catch_up_h=48,

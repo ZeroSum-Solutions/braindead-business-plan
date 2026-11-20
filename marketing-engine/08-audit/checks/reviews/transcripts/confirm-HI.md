@@ -16531,3 +16531,1241 @@ pack {'brief_sha256': '21dffe8605fc924a98a02697f57adaafe270be5eea5366d8f054ec6b8
 key fields ['brief_sha256', 'candidate_role', 'items', 'judge_pack_sha256', 'kind', 'labels', 'modality', 'pack_id', 'roster', 'seed', 'type']
 anchor {'id': 'jobs-calligraphy', 'url': 'https://news.stanford.edu/stories/2005/06/youve-got-find-love-jobs-says', 'private': 'anchors-private/jobs-calligraphy.txt', 'captured': '2026-11-19 crawl4ai', 'note': 'A founder tells one specific story (a calligraphy class, a dropped-out student, the first Macintosh) and the turn is the whole point: the opening sets a thing, the middle pays it off, the last line is a belief. Every claim is a fact you can check.'}
 
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "nl -ba 03-pipelines/_lib/data.py | sed -n '1,160p'; nl -ba 03-pipelines/verify/index.py | sed -n '1,110p'; sed -n '1,85p' 03-pipelines/_lib/paths.py; nl -ba 03-pipelines/verify/vrubric.py | sed -n '1,60p'; python3 -B --version" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
+     1	"""JSONL store: the durable record (SPEC 3.5). SQLite is a disposable index built from these files.
+     2	
+     3	Guarantees
+     4	  * One writer at a time: an exclusive `flock` on data/.writer.lock covers check, repair and append.
+     5	  * Each row is one `write()` of a full line to an O_APPEND file, then `fsync`. A crash leaves at most
+     6	    one unterminated tail.
+     7	  * A torn tail (bytes after the last newline) is quarantined before the next append. If the tail is a
+     8	    complete valid row, only the missing newline is repaired.
+     9	  * An idempotency key writes once per table. A repeat returns the first row and writes nothing.
+    10	  * Rehearsal rows go to data/_rehearsal/ and never count as live.
+    11	  * Corrections append a superseding row. Rows are never edited in place.
+    12	  * `audit` rows form a hash chain computed under the same lock.
+    13	"""
+    14	from __future__ import annotations
+    15	
+    16	import base64
+    17	import fcntl
+    18	import json
+    19	import os
+    20	import secrets
+    21	import time
+    22	from contextlib import contextmanager
+    23	from dataclasses import dataclass
+    24	from datetime import datetime, timezone
+    25	from pathlib import Path
+    26	from typing import Any, Iterator
+    27	
+    28	from . import paths, schema
+    29	from .atomic import atomic_write_bytes, fsync_dir
+    30	from .hashing import sha256_bytes, sha256_json
+    31	
+    32	LOCK_TIMEOUT_S = 60.0
+    33	GENESIS_HASH = "0" * 64
+    34	
+    35	
+    36	class LockTimeout(RuntimeError):
+    37	    pass
+    38	
+    39	
+    40	class StaleCorrection(RuntimeError):
+    41	    """The row to correct was already superseded (two writers corrected the same predecessor)."""
+    42	
+    43	
+    44	def utc_now() -> str:
+    45	    return datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
+    46	
+    47	
+    48	def new_id(prefix: str, idem: str | None = None, table: str = "", rehearsal: bool = False) -> str:
+    49	    """Row id. A key-derived id is namespaced by table and by store (live or rehearsal), so the same key
+    50	    written to both stores gives two different ids."""
+    51	    if idem is not None:
+    52	        ns = table + (":rehearsal" if rehearsal else "")
+    53	        return f"{prefix}_{sha256_bytes((ns + ':' + idem).encode())[:20]}"
+    54	    return f"{prefix}_{time.time_ns():x}{secrets.token_hex(3)}"
+    55	
+    56	
+    57	@dataclass
+    58	class AppendResult:
+    59	    row: dict
+    60	    written: bool            # False when an idempotency key already existed
+    61	    repaired: str | None = None   # "quarantined" | "newline_added" when a torn tail was handled
+    62	
+    63	
+    64	@dataclass
+    65	class ScanReport:
+    66	    table: str
+    67	    path: str
+    68	    rows: int
+    69	    bad_lines: list[tuple[int, str]]      # (line number, reason)
+    70	    torn_tail: bool
+    71	
+    72	    @property
+    73	    def ok(self) -> bool:
+    74	        return not self.bad_lines and not self.torn_tail
+    75	
+    76	
+    77	class _Index:
+    78	    """Incremental id and idempotency-key index for one JSONL file (valid while the file only grows)."""
+    79	    __slots__ = ("inode", "offset", "ids", "idem")
+    80	
+    81	    def __init__(self) -> None:
+    82	        self.inode = -1
+    83	        self.offset = 0
+    84	        self.ids: set[str] = set()
+    85	        self.idem: dict[str, dict] = {}
+    86	
+    87	
+    88	class Store:
+    89	    def __init__(self, root: str | Path | None = None):
+    90	        self.root = Path(root).resolve() if root else paths.engine_root()
+    91	        self.dir = paths.data_dir(self.root)
+    92	        self.rehearsal_dir = self.dir / "_rehearsal"
+    93	        self.quarantine_dir = self.dir / "_quarantine"
+    94	        self.lock_path = self.dir / ".writer.lock"
+    95	        self._indexes: dict[str, _Index] = {}
+    96	        self._lock_depth = 0
+    97	        self._lock_fd: int | None = None
+    98	
+    99	    # ---- paths ----------------------------------------------------------------------------
+   100	    def table_path(self, table: str, rehearsal: bool = False) -> Path:
+   101	        if table not in schema.TABLES:
+   102	            raise KeyError(f"unknown table {table!r}")
+   103	        return (self.rehearsal_dir if rehearsal else self.dir) / f"{table}.jsonl"
+   104	
+   105	    def ensure_files(self) -> None:
+   106	        """Create an empty JSONL file for every table (live) and the rehearsal folder."""
+   107	        self.dir.mkdir(parents=True, exist_ok=True)
+   108	        self.rehearsal_dir.mkdir(parents=True, exist_ok=True)
+   109	        with self.writer_lock():
+   110	            for t in schema.TABLE_NAMES:
+   111	                p = self.table_path(t)
+   112	                if not p.exists():
+   113	                    p.touch()
+   114	
+   115	    # ---- the one writer lock --------------------------------------------------------------
+   116	    @contextmanager
+   117	    def writer_lock(self, timeout: float = LOCK_TIMEOUT_S) -> Iterator[None]:
+   118	        if self._lock_depth:                       # re-entrant inside one process
+   119	            self._lock_depth += 1
+   120	            try:
+   121	                yield
+   122	            finally:
+   123	                self._lock_depth -= 1
+   124	            return
+   125	        self.dir.mkdir(parents=True, exist_ok=True)
+   126	        fd = os.open(self.lock_path, os.O_RDWR | os.O_CREAT, 0o644)
+   127	        deadline = time.monotonic() + timeout
+   128	        try:
+   129	            while True:
+   130	                try:
+   131	                    fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+   132	                    break
+   133	                except BlockingIOError:
+   134	                    if time.monotonic() > deadline:
+   135	                        raise LockTimeout(f"could not take {self.lock_path} in {timeout}s") from None
+   136	                    time.sleep(0.005)
+   137	            self._lock_fd, self._lock_depth = fd, 1
+   138	            try:
+   139	                yield
+   140	            finally:
+   141	                self._lock_depth, self._lock_fd = 0, None
+   142	                fcntl.flock(fd, fcntl.LOCK_UN)
+   143	        finally:
+   144	            os.close(fd)
+   145	
+   146	    # ---- quarantine -----------------------------------------------------------------------
+   147	    def _quarantine(self, table: str, raw: bytes, reason: str, source: Path, line_no: int | None = None) -> None:
+   148	        self.quarantine_dir.mkdir(parents=True, exist_ok=True)
+   149	        entry = {
+   150	            "table": table, "quarantined_at": utc_now(), "reason": reason, "source": source.name,
+   151	            "line": line_no, "bytes": len(raw), "sha256": sha256_bytes(raw),
+   152	            "raw_b64": base64.b64encode(raw).decode("ascii"),
+   153	            "raw_text": raw.decode("utf-8", errors="replace")[:2000],
+   154	        }
+   155	        qp = self.quarantine_dir / f"{table}.quarantine.jsonl"
+   156	        with open(qp, "ab") as f:
+   157	            f.write((json.dumps(entry, ensure_ascii=False, sort_keys=True) + "\n").encode("utf-8"))
+   158	            f.flush()
+   159	            os.fsync(f.fileno())
+   160	        fsync_dir(self.quarantine_dir)
+     1	"""The offline review index: `O/review.html` and `O/manifest.json`.
+     2	
+     3	One page that lists every example output of acceptance-01 and the evidence behind the score, each by its relative path
+     4	and SHA-256, so a reviewer can open it with no network and no server. The page uses no script and no outside file.
+     5	`check` reads the page back and proves three things from the bytes: every link resolves to a file, every link's
+     6	SHA-256 equals the file's, and every manifest entry is linked.
+     7	
+     8	Phase 1 runs before the checks and lists O only. Phase 2 runs after the score is written and adds the evidence files.
+     9	`score.json` is not linked (it holds this index's result); `manifest.json` carries `o_digest`, the digest of O.
+    10	"""
+    11	from __future__ import annotations
+    12	
+    13	import html
+    14	import json
+    15	import os
+    16	import posixpath
+    17	import re
+    18	from html.parser import HTMLParser
+    19	from urllib.parse import quote, unquote, urlsplit
+    20	from pathlib import Path
+    21	
+    22	from _lib.atomic import atomic_write_bytes, atomic_write_json
+    23	from _lib.hashing import sha256_bytes, sha256_file, sha256_json
+    24	
+    25	ACCEPT = "acceptance-01"
+    26	SKIP_NAMES = {"review.html", "manifest.json", ".DS_Store"}
+    27	SKIP_DIRS = {"__pycache__"}
+    28	KINDS = {".mp4": "video", ".png": "image", ".jpg": "image", ".html": "page", ".md": "text", ".txt": "text", ".json": "data",
+    29	         ".jsonl": "data", ".vtt": "captions", ".eml": "email", ".jsonld": "data", ".xml": "data", ".fp": "data"}
+    30	GROUP_ORDER = ["day01", "product", "stills", "week", "calendar", "intel", "aeo", "email", "learning"]
+    31	
+    32	
+    33	def o_files(O: Path) -> list[Path]:
+    34	    out = []
+    35	    for dp, dn, fn in os.walk(O):
+    36	        dn[:] = sorted(d for d in dn if d not in SKIP_DIRS)
+    37	        for f in sorted(fn):
+    38	            if f in SKIP_NAMES and Path(dp) == O:
+    39	                continue
+    40	            if f == ".DS_Store":
+    41	                continue
+    42	            out.append(Path(dp) / f)
+    43	    return out
+    44	
+    45	
+    46	def a_files(root: Path) -> list[Path]:
+    47	    A = root / "08-audit" / ACCEPT
+    48	    out = []
+    49	    for name in ("scorecard.md", "astra-scorecard.md", "decisions.jsonl"):
+    50	        if (A / name).is_file():
+    51	            out.append(A / name)
+    52	    if (A / "checks").is_dir():
+    53	        out += sorted((A / "checks").glob("*.json"))
+    54	        out += sorted((A / "checks").glob("*.md"))          # I4-comparison.md: the code score against Astra, row by row
+    55	    for extra in (root / "08-audit" / "findings.jsonl",):
+    56	        if extra.is_file():
+    57	            out.append(extra)
+    58	    return out
+    59	
+    60	
+    61	def rel_to(O: Path, p: Path) -> str:
+    62	    """The path of p relative to O, without following symlinks inside O (a link is listed where it sits)."""
+    63	    return posixpath.relpath(Path(os.path.abspath(p)).as_posix(), Path(os.path.abspath(O)).as_posix())
+    64	
+    65	
+    66	def entry(O: Path, p: Path) -> dict:
+    67	    return {"path": rel_to(O, p), "sha256": sha256_file(p), "bytes": p.stat().st_size,
+    68	            "kind": KINDS.get(p.suffix.lower(), "file")}
+    69	
+    70	
+    71	def o_digest(entries: list[dict]) -> str:
+    72	    return sha256_json(sorted((e["path"], e["sha256"]) for e in entries))
+    73	
+    74	
+    75	def digest_of_outputs(root: Path) -> str:
+    76	    """The digest the Astra scorecard and the HG8 second pass compare: O without the index files."""
+    77	    O = Path(root) / "07-outputs" / ACCEPT
+    78	    return o_digest([entry(O, p) for p in o_files(O)])
+    79	
+    80	
+    81	def group(path: str) -> str:
+    82	    head = path.split("/", 1)[0]
+    83	    if head.startswith(".."):
+    84	        return "evidence"
+    85	    return head if "/" in path else "top level"
+    86	
+    87	
+    88	def _fmt(n: int) -> str:
+    89	    for u in ("B", "KB", "MB", "GB"):
+    90	        if n < 1024 or u == "GB":
+    91	            return f"{n:.0f} {u}" if u == "B" else f"{n:.1f} {u}"
+    92	        n /= 1024
+    93	    return f"{n} B"
+    94	
+    95	
+    96	CSS = """
+    97	:root{--canvas:#050505;--card:#0f0f0f;--edge:#191919;--rule:#282828;--muted:#7a7a7a;--support:#9b9b9b;--heading:#fafafa;--accent:#847dff;--ok:#9bd7b0;--bad:#ff8c8c;--wait:#f3c969}
+    98	@media (prefers-color-scheme:light){:root{--canvas:#fafafa;--card:#fff;--edge:#ececec;--rule:#d8d8d8;--muted:#6b6b6b;--support:#4a4a4a;--heading:#0a0a0a;--accent:#4f46e5;--ok:#1d6b3a;--bad:#a31515;--wait:#8a6100}}
+    99	*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+   100	body{margin:0;background:var(--canvas);color:var(--support);font:15px/1.55 -apple-system,"Helvetica Neue",Arial,sans-serif}
+   101	main{max-width:1100px;margin:0 auto;padding:40px 16px 96px}
+   102	h1{font:300 clamp(34px,6vw,56px)/1.05 "Cormorant Garamond",Georgia,serif;color:var(--heading);margin:0 0 8px;letter-spacing:-.01em}
+   103	h2{font:400 22px/1.2 "Cormorant Garamond",Georgia,serif;color:var(--heading);margin:44px 0 12px}
+   104	p{margin:6px 0}.lede{max-width:70ch}
+   105	.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:24px 0}
+   106	.tile{background:var(--card);border:1px solid var(--edge);border-radius:14px;padding:14px 16px}
+   107	.tile b{display:block;font:300 34px/1 "Cormorant Garamond",Georgia,serif;color:var(--heading)}
+   108	.tile span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+   109	details{background:var(--card);border:1px solid var(--edge);border-radius:14px;margin:10px 0;padding:0 16px}
+   110	summary{cursor:pointer;padding:14px 0;color:var(--heading);font-weight:500;list-style:none}
+"""Engine root and folder map (SPEC 9). Override the root with ZS_ENGINE_ROOT (tests do)."""
+from __future__ import annotations
+
+import os
+import sys
+from pathlib import Path
+
+_THIS = Path(__file__).resolve()
+DEFAULT_ROOT = _THIS.parents[2]  # .../marketing-engine
+
+FOLDERS = (
+    "bin", "02-stack", "03-pipelines", "04-agents", "05-brand", "06-templates",
+    "07-outputs", "08-audit", "data", "assets",
+)
+
+
+def engine_root() -> Path:
+    override = os.environ.get("ZS_ENGINE_ROOT")
+    return Path(override).resolve() if override else DEFAULT_ROOT
+
+
+def pipelines_dir(root: Path | None = None) -> Path:
+    return (root or engine_root()) / "03-pipelines"
+
+
+def data_dir(root: Path | None = None) -> Path:
+    return (root or engine_root()) / "data"
+
+
+def bootstrap() -> Path:
+    """Put 03-pipelines on sys.path so `import _lib` works from any script. Returns the root."""
+    p = str(_THIS.parents[1])
+    if p not in sys.path:
+        sys.path.insert(0, p)
+    return engine_root()
+
+
+def rel_to_root(path: str | Path, root: Path | None = None) -> str:
+    root = root or engine_root()
+    p = Path(path)
+    try:
+        return p.resolve().relative_to(root.resolve()).as_posix()
+    except ValueError:
+        return p.as_posix()
+     1	"""The rubric as data: IDs, weights and judge methods parsed from 01-plan/RUBRIC.md.
+     2	
+     3	RUBRIC.md is the single source. The runner refuses to score if the parse does not give 100 points of
+     4	scored rows and the nine hard gates HG1 to HG9, so a edit that drops a row cannot raise a score.
+     5	"""
+     6	from __future__ import annotations
+     7	
+     8	import re
+     9	from dataclasses import dataclass
+    10	from pathlib import Path
+    11	
+    12	PASS_MARK = 98
+    13	GATE_IDS = tuple(f"HG{n}" for n in range(1, 10))
+    14	# The point table of 01-plan/RUBRIC.md, pinned: a RUBRIC.md that drops a row, adds one or moves points between rows (and
+    15	# still adds up to 100) does not load. Change this only together with an approved rubric change.
+    16	WEIGHTS: dict[str, int] = {
+    17	    "A1": 2, "A2": 3, "A3": 3, "A4": 2, "B1": 3, "B2": 4, "B3": 3, "B4": 2, "B5": 2, "C1": 3, "C2": 4, "C3": 2, "C4": 3,
+    18	    "D1": 2, "D2": 3, "D3": 4, "D4": 3, "D5": 2, "D6": 4, "D7": 3, "D8": 3, "E1": 3, "E2": 3, "E3": 1, "E4": 1, "F1": 3,
+    19	    "F2": 2, "G1": 4, "G2": 4, "H1": 3, "H2": 3, "I1": 3, "I2": 3, "I3": 1, "I4": 2, "J1": 2, "K1": 2,
+    20	}
+    21	_ROW = re.compile(r"^\|\s*((?:[A-K]\d)|(?:HG\d))\s*\|(.*)\|\s*$")
+    22	
+    23	
+    24	@dataclass(frozen=True)
+    25	class Row:
+    26	    id: str
+    27	    weight: int            # 0 for a hard gate
+    28	    kind: str              # "row" | "gate"
+    29	    section: str           # "A".."K" or "HG"
+    30	    judge: str             # the Judge column text, e.g. "CMD plus PANEL plus HUMAN"
+    31	    proof: str
+    32	    text: str
+    33	
+    34	    @property
+    35	    def methods(self) -> tuple[str, ...]:
+    36	        return tuple(m for m in ("CMD", "FILE", "PANEL", "HUMAN", "ASTRA", "Jev") if m.lower() in self.judge.lower())
+    37	
+    38	
+    39	class RubricError(ValueError):
+    40	    pass
+    41	
+    42	
+    43	def load(root: Path) -> list[Row]:
+    44	    p = Path(root) / "01-plan" / "RUBRIC.md"
+    45	    try:
+    46	        lines = p.read_text(encoding="utf-8").splitlines()
+    47	    except OSError as exc:
+    48	        raise RubricError(f"cannot read {p}: {exc}") from exc
+    49	    rows: list[Row] = []
+    50	    seen: set[str] = set()
+    51	    for ln in lines:
+    52	        m = _ROW.match(ln)
+    53	        if not m:
+    54	            continue
+    55	        rid = m.group(1)
+    56	        rest = [c.replace("\x00", "|").strip() for c in m.group(2).replace("\\|", "\x00").split("|")]   # `\|` is text
+    57	        if rid in seen:
+    58	            raise RubricError(f"duplicate rubric id {rid}")
+    59	        seen.add(rid)
+    60	        if rid.startswith("HG"):
+Python 3.12.13
+
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "sed -n '396,421p' 03-pipelines/judge/core.py; rg -n -A 17 '"'^def bound_files'"' 03-pipelines/verify/decisions.py; sed -n '1,90p' 03-pipelines/measure/cli.py; sed -n '216,255p' 03-pipelines/measure/verify.py; tail -n 25 01-plan/SPEC.md" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
+def ledger_read(pack: Path) -> list[dict]:
+    p = pack / "ledger.jsonl"
+    if not p.is_file():
+        return []
+    rows = []
+    for line in p.read_text("utf-8").splitlines():
+        if line.strip():
+            rows.append(json.loads(line))
+    return rows
+
+
+def ledger_verify(rows: list[dict]) -> tuple[bool, str]:
+    prev = GENESIS
+    for i, e in enumerate(rows):
+        if e.get("seq") != i:
+            return False, f"ledger row {i}: seq is {e.get('seq')}"
+        if e.get("prev") != prev:
+            return False, f"ledger row {i}: prev hash does not match"
+        if e.get("hash") != _entry_hash(e):
+            return False, f"ledger row {i}: hash does not match its content"
+        prev = e["hash"]
+    return True, "ok"
+
+
+@contextlib.contextmanager
+def _pack_lock(pack: Path):
+97:def bound_files(root: Path, rec: dict) -> list[str]:
+98-    """Every file a record binds: its named files plus every file its globs match now (a glob that matches nothing is
+99-    reported as the glob itself, which is missing, so the record fails closed)."""
+100-    root = Path(root)
+101-    out = list(rec.get("files", []))
+102-    for g in rec.get("globs", []):
+103-        hits = sorted(q.relative_to(root).as_posix() for q in root.glob(g) if q.is_file() and q.name != ".DS_Store")
+104-        out += hits or [g]
+105-    return sorted(set(out))
+106-
+107-
+108-def missing_files(root: Path, rec: dict) -> list[str]:
+109-    return [rel for rel in bound_files(root, rec) if not (Path(root) / rel).is_file()]
+110-
+111-
+112-def digest_for(root: Path, rec: dict) -> str:
+113-    files = {}
+114-    for rel in bound_files(root, rec):
+"""engine measure: import platform numbers, close the windows, check the data. See PIPELINE.md."""
+from __future__ import annotations
+
+import json
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+SUMMARY = "import post metrics at 24h, 48h and 7d, keep every reading's source, window and timezone; replay rehearsal data"
+
+
+def register(parser) -> None:
+    sub = parser.add_subparsers(dest="measure_cmd", metavar="<command>")
+
+    p = sub.add_parser("import", help="import a platform export, or replay the rehearsal set")
+    g = p.add_mutually_exclusive_group(required=True)
+    g.add_argument("--replay", action="store_true", help="load the rehearsal replay (24 posts, three snapshots each) into the rehearsal tables")
+    g.add_argument("--file", help="a platform export file (needs --kind)")
+    p.add_argument("--kind", choices=["ig_graph_insights", "youtube_analytics", "tiktok_studio_csv", "manual_screenshot"], help="export format of --file")
+    p.add_argument("--captured-at", help="ISO time the export was taken (CSV exports carry none)")
+    p.add_argument("--timezone", help="timezone of the numbers (IANA name or UTC)")
+    p.add_argument("--rehearsal", action="store_true", help="write rehearsal rows (always on with --replay)")
+    p.set_defaults(func=cmd_import)
+
+    p = sub.add_parser("close-windows", help="write a missed-window row for every closed window with no in-window read")
+    p.add_argument("--rehearsal", action="store_true")
+    p.add_argument("--now", help="ISO time to use as now (default: the clock)")
+    p.set_defaults(func=cmd_close)
+
+    p = sub.add_parser("status", help="per post and window: ok, missed, disputed or open")
+    p.add_argument("--rehearsal", action="store_true")
+    p.add_argument("--now")
+    p.set_defaults(func=cmd_status)
+
+    p = sub.add_parser("verify", help="the H1 checks on the stored data (exit 1 on any failure)")
+    p.add_argument("--rehearsal", action="store_true", help="check the rehearsal tables (the only data before launch)")
+    p.add_argument("--now")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(func=cmd_verify)
+
+    parser.set_defaults(func=lambda a: (parser.print_help(), 2)[1])
+
+
+def _now(args) -> datetime:
+    if getattr(args, "now", None):
+        from measure.windows import parse_ts
+        try:
+            return parse_ts(args.now)
+        except ValueError as e:
+            raise SystemExit(f"--now: {e} (write it as 2026-11-19T09:00:00Z)")
+    return datetime.now(timezone.utc)
+
+
+def cmd_import(args) -> int:
+    from _lib import runlog
+    from _lib.data import default_store
+    store = default_store()
+    if args.replay:
+        from measure import replay
+        with runlog.run("measure", "import-replay", store=store, rehearsal=True) as h:
+            t = replay.run(store, run_id=h.run_id, log=lambda m: print(m, flush=True))
+        print(json.dumps({"label": t["label"], "files": t["files"], "readings": t["readings"], "written": t["written"],
+                          "deduped": t["deduped"], "disputed": t["disputed"], "stray": t["stray"], "missed_rows": t["placeholders"],
+                          "by_window": t["by_window"], "orphans": t["orphans"], "parse_errors": t["errors"]}, indent=1))
+        for k in ("dedupe_examples", "dispute_examples", "stray_examples", "placeholder_examples"):
+            for e in t.get(k, [])[:2]:
+                print(f"  {k[:-9]}: {json.dumps(e)}")
+        return 0 if not t["orphans"] and not t["errors"] else 1
+    if not args.kind:
+        print("--file needs --kind", file=sys.stderr)
+        return 2
+    from measure import store as mstore
+    from measure.parsers import parse_file
+    text = Path(args.file).read_text(encoding="utf-8")
+    readings, errs = parse_file(args.kind, text, captured_at=args.captured_at, timezone=args.timezone, origin=Path(args.file).name,
+                                allow_fixture=args.rehearsal)
+    with runlog.run("measure", "import", store=store, rehearsal=args.rehearsal) as h:
+        rep = mstore.ingest(store, readings, rehearsal=args.rehearsal, run_id=h.run_id)
+    print(json.dumps({k: rep[k] for k in ("readings", "written", "deduped", "disputed", "stray", "by_window", "orphans")}
+                     | {"parse_errors": errs}, indent=1))
+    return 0 if not errs and not rep["orphans"] else 1
+
+
+def cmd_close(args) -> int:
+    from _lib.data import default_store
+    from measure import store as mstore
+    r = mstore.close_windows(default_store(), rehearsal=args.rehearsal, now=_now(args))
+    print(json.dumps({"missed_rows_written": r["placeholders"], "examples": r["examples"][:3]}, indent=1))
+    return 0
+
+def run_h1(store: Store | None = None, *, rehearsal: bool = True, now: datetime | None = None) -> dict:
+    """The H1 report. `rehearsal=True` checks the replay data (the only data before launch)."""
+    store = store or Store()
+    if now is None:                       # the replay's own clock: every window of every post is over
+        now = parse_ts("2026-11-19T12:00:00Z") if rehearsal else datetime.now(timezone.utc)
+    checks = [check_joins(store, rehearsal), check_coverage(store, rehearsal), check_metric_fields(store, rehearsal),
+              check_unavailable(store, rehearsal), check_windows(store, rehearsal, now),
+              check_dedupe_and_conflicts(store, rehearsal), check_hold_provenance(store, rehearsal)]
+    try:
+        from learn import lift
+        checks.append(lift.seeded_check())
+    except ImportError as e:             # learn is a sibling package; its absence is a failure, not a skip
+        checks.append(_c("lift normalisation equals a hand calculation", False, f"learn.lift not importable: {e}"))
+    return {"id": "H1", "ok": all(c["ok"] for c in checks), "store": "rehearsal" if rehearsal else "live",
+            "checks": checks, "failed": [c["name"] for c in checks if not c["ok"]]}
+| 19 | The builder games the rubric | Checks are code under gate CODE. Astra audits evidence, not the scorecard. |
+| 20 | OpenMausBot defaults are unsafe (Full access, auto-update) | The pilot applies every safe setting first. Any failed check ends it. Nothing depends on it. |
+| 21 | Many assets, no sales | Dashboard leads with `BRIEF.md` section 8. Fable's goal check asks one question: what moved a paid pilot. |
+| 22 | Three facts are untested | Each has a feature that tests it first: bot read of Slack replies (F-08), bot file upload or Drive route (F-09), judge image and video input (P10 probe). |
+
+---
+
+## 9. Folder map
+
+```
+$ME/bin/engine
+$ME/02-stack/      STACK.md, versions.lock.json, budget.json, platform-apps.md, launchd/
+$ME/03-pipelines/  _lib/, intel/, plan/, script/, cut/, qc/, product/, stills/, aeo/, email/, digest/, measure/, learn/, judge/, gate/, ops/
+$ME/04-agents/     routing.json, ROUTING.md, niche.md, roles/, judges/ (rubrics, anchors index, slop controls)
+$ME/05-brand/      brand.json, voice.md, claims.md, lexicon.txt, people.json, safe-zones.json, references/
+$ME/06-templates/  video/daily-v1/, video/product-v1/, motion/<block>/, stills/carousel-v1/, stills/cover-v1/, email/, aeo/, review/, dashboard/
+$ME/07-outputs/    acceptance-01/, daily/day-NN/vN/, scripts/2026-Www/, digest/, calendar/, dashboard/, learning/
+$ME/08-audit/      checks/, verify/YYYY-MM-DD/, gate-tests/, judge-runs/, acceptance-01/
+$ME/data/          *.jsonl, _rehearsal/, engine.sqlite (ignored), inbox.txt
+$ME/assets/        raw/, generated/, renders/, stills/, audio/, INDEX.json
+```
+
+`05-brand/references/` holds URLs and our notes, never third-party media. `.gitignore` adds `data/engine.sqlite`, `assets/raw/`, `assets/renders/` and the private anchors folder.
+
+Twelve motion blocks live in `06-templates/motion/`, each with `block.html`, `params.schema.json`, `reference.json` and five-frame PNGs.
+
+codex
+I’ve found new cases to verify: repeated SQL can be rejected because of SQLite statement caching, I2 does not bind a pack to the required example, and I1 still accepts calibration metadata without checking the underlying assets. I’m testing these in memory without running pipeline commands.
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "python3 -B -c 'import ast, copy, importlib.util, json, os, sqlite3, sys
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
+root = Path.cwd()
+os.environ[\"ZS_ENGINE_ROOT\"] = str(root)
+sys.path.insert(0, str(root/\"03-pipelines\"))
+def load(name):
+    s=importlib.util.spec_from_file_location(\"review_\"+name,root/\"08-audit/checks\"/(name+\".py\"))
+    m=importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
+from verify import checklib
+from verify.ctx import Ctx, Shared
+from measure import verify as mv
+from _lib.data import Store
+h1=load(\"H1\")
+base_store=Store(root)
+raw=[json.loads(l) for l in (root/\"data/_rehearsal/metrics.jsonl\").read_text().splitlines() if l.strip()]
+changed=copy.deepcopy(raw)
+for m in changed:
+    m[\"three_sec_hold\"]=None
+    m.setdefault(\"data\",{}).setdefault(\"metric_meta\",{})[\"three_sec_hold\"]={\"status\":\"unavailable\",\"reason\":\"source does not expose hold\"}
+class HC(Ctx):
+    def __init__(self,rows):
+        self.rows=rows; super().__init__(Shared(root,\"review-in-memory\"),\"H1\")
+    def jsonl(self,path,**kw):
+        return self.rows if str(path).endswith(\"/metrics.jsonl\") else super().jsonl(path,**kw)
+with patch.object(checklib,\"eng_part\",return_value=(\"subprocess omitted\",True,\"in-memory test\")), patch.object(checklib,\"tests_part\",return_value=(\"subprocess omitted\",True,\"in-memory test\")):
+    for name,rows in [(\"baseline\",raw),(\"all hold unavailable\",changed)]:
+        ctx=HC(rows)
+        r=h1.run(ctx)
+        print(\"H1\",name,\"failed parts:\",[(p[\"name\"],p[\"detail\"]) for p in r[\"parts\"] if not p[\"ok\"]])
+        ctx.shared.close()
+# Execute the actual H2 authorizer definition, using a RAM database.
+tree=ast.parse((root/\"08-audit/checks/H2.py\").read_text())
+auth=next(n for n in ast.walk(tree) if isinstance(n,ast.FunctionDef) and n.name==\"auth\")
+ns={\"sqlite3\":sqlite3,\"reads\":set()}
+exec(compile(ast.fix_missing_locations(ast.Module(body=[auth],type_ignores=[])),\"H2-auth\",\"exec\"),ns)
+db=sqlite3.connect(\":memory:\")
+db.execute(\"create table assets(id text)\")
+db.execute(\"insert into assets values ('\\''a'\\'')\")
+db.set_authorizer(ns[\"auth\"])
+for i in range(2):
+    ns[\"reads\"].clear()
+    value=db.execute(\"select count(*) from assets\").fetchall()[0][0]
+    print(\"H2 repeated SQL\",i+1,\"value\",value,\"tables recorded\",sorted(ns[\"reads\"]))
+db.close()
+# Exercise the imported H2 verifier with a correctly tuned review (30+ posts).
+from learn.verify import run_h2
+facts_path=root/\"07-outputs/acceptance-01/learning/review.facts.json\"
+facts=json.loads(facts_path.read_text())
+facts[\"calibration\"][\"tuned\"]=True
+original=Path.read_text
+def read_text(p,*a,**kw):
+    if p==facts_path: return json.dumps(facts)
+    return original(p,*a,**kw)
+with patch.object(Path,\"read_text\",read_text):
+    r=run_h2(Store(root),root/\"07-outputs/acceptance-01/learning\",spot=False)
+    print(\"H2 tuned review imported check:\",[c for c in r[\"checks\"] if \"below 30\" in c[\"name\"]])
+# Actual HUMAN helper return path after every named record is reverified.
+shared=Shared(root,\"review-in-memory\")
+shared.dec={\"H2-monday-read\":{\"state\":\"recorded\"}, **{k:{\"state\":\"recorded\"} for k in (\"I3-video-devin\",\"I3-video-second\",\"I3-aeo\",\"I3-email\")}}
+for name,ids in [(\"H2\",(\"H2-monday-read\",)),(\"I3\",(\"I3-video-devin\",\"I3-video-second\",\"I3-aeo\",\"I3-email\"))]:
+    r=checklib.human(Ctx(shared,name),[(\"machine checks\",True,\"control\")],record_ids=ids)
+    print(name,\"recorded HUMAN result:\",{k:v for k,v in r.items() if k in (\"passed\",\"waiting_on_person\")})
+shared.close()
+'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
+H1 baseline failed parts: []
+H1 all hold unavailable failed parts: [('hold is present only when its source field is a hold or skip-rate field; TikTok and YouTube rows have none', '0 hold values; bad []')]
+H2 repeated SQL 1 value 1 tables recorded ['assets']
+H2 repeated SQL 2 value 1 tables recorded []
+H2 tuned review imported check: [{'name': '"not tuned" below 30 posts', 'ok': False, 'detail': 'not tuned: 0 of 30 needed posts have both a judge score and a lift (24 posts exist). No judge threshold or weight was changed.'}]
+H2 recorded HUMAN result: {'passed': True}
+I3 recorded HUMAN result: {'passed': True}
+
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "python3 -B -c 'import importlib.util,json,os,sys
+from pathlib import Path, PurePosixPath
+from types import SimpleNamespace
+root=Path.cwd(); os.environ[\"ZS_ENGINE_ROOT\"]=str(root); sys.path.insert(0,str(root/\"03-pipelines\"))
+from judge import core
+from _lib.hashing import sha256_json
+s=importlib.util.spec_from_file_location(\"i1\",root/\"08-audit/checks/I1.py\")
+i1=importlib.util.module_from_spec(s);s.loader.exec_module(i1)
+roles=list(core.ROLES_CALIBRATION)
+labels={chr(65+i):r for i,r in enumerate(roles)}
+key={\"pack_id\":\"forged\",\"items\":{r:{\"note\":r+\" | no asset exists\"} for r in roles},\"labels\":{\"sol\":labels}}
+pub={\"key_commitment\":sha256_json(key)}
+ballot={\"items\":{lab:{\"scores\":{d:(5 if role.startswith(\"anchor\") else 1) for d in core.DIMENSIONS}} for lab,role in labels.items()},\"ranking\":[]}
+ledger=[];prev=core.GENESIS
+for n,(event,data) in enumerate([(\"pack\",{\"expected\":[{\"judge\":\"sol\"}]}),(\"lock\",{\"judge\":\"sol\",\"ballot_sha256\":sha256_json(ballot)}),(\"open\",{})]):
+    row={\"seq\":n,\"prev\":prev,\"event\":event,\"data\":data};row[\"hash\"]=core._entry_hash(row);ledger.append(row);prev=row[\"hash\"]
+files={\"pack/pack.json\":json.dumps(pub),\"pack/sealed/key.opened.json\":json.dumps(key),\"pack/ballots/sol.json\":json.dumps(ballot),\"pack/ledger.jsonl\":\"\\n\".join(json.dumps(r) for r in ledger)}
+class MemPath:
+    def __init__(self,p):self.p=str(p)
+    def __truediv__(self,p):return MemPath(str(PurePosixPath(self.p)/p))
+    def is_file(self):return self.p in files
+    def read_text(self,*a,**kw):
+        if self.p not in files:raise FileNotFoundError(self.p)
+        return files[self.p]
+ctx=SimpleNamespace(path=lambda p:MemPath(p))
+print(\"I1 forged metadata, no assets/escrow, empty ranking:\",i1.recompute_run(ctx,core,sha256_json,{\"pack\":\"pack\",\"pack_id\":\"forged\"},\"sol\",{r for r in roles if r.startswith(\"anchor\")},{r for r in roles if r.startswith(\"slop\")}))
+# Read and recompute already-opened real packs only, a branch that cannot open or write a key.
+for verdict in sorted((root/\"08-audit/acceptance-01/blind/script\").glob(\"*/verdict.json\")):
+    pack=verdict.parent/\"pack\"
+    if not (pack/\"sealed/key.opened.json\").is_file():continue
+    if not any(r.get(\"event\")==\"open\" for r in core.ledger_read(pack)):continue
+    res=core.check_pack(pack)
+    print(\"real script pack\",verdict.parent.name,\"passed\",res.get(\"passed\"),\"failure count\",len(res.get(\"failures\",[])),\"first failure\",res.get(\"failures\",[])[:1])
+'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
+I1 forged metadata, no assets/escrow, empty ranking: (True, 'anchors [5.0, 5.0, 5.0] slop [1.0, 1.0, 1.0]')
+real script pack day1-who-we-are passed False failure count 1 first failure ["key: 'judge_pack_sha256'"]
+
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "nl -ba 03-pipelines/judge/core.py | sed -n '969,1007p'; nl -ba 03-pipelines/verify/decisions.py | sed -n '95,127p'; shasum -a 256 08-audit/checks/H1.py 08-audit/checks/H2.py 08-audit/checks/I1.py 08-audit/checks/I2.py 08-audit/checks/I3.py 08-audit/checks/I4.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
+   969	def narrow_pack(pack: Path, dropped: list[str]) -> dict:
+   970	    """Narrow a calibration pack to the judges that returned a ballot. The row carries a MAC, so the
+   971	    narrowing cannot be added by someone who can only write the pack folder."""
+   972	    pub = load_pack(pack)
+   973	    dropped = sorted(dropped)
+   974	    return ledger_append(pack, "narrow", {"dropped_for_no_ballot": dropped,
+   975	                                          "mac": _event_mac(pub["pack_id"], "narrow", pub["pack_id"], ",".join(dropped))})
+   976	
+   977	
+   978	def _labels_for_judge_pack(pack: Path, judge: str) -> list[str]:
+   979	    d = Path(pack) / "judges" / judge / "items"
+   980	    if not d.is_dir():
+   981	        raise JudgeError(f"no judge pack for {judge}")
+   982	    return sorted(p.name for p in d.iterdir() if p.is_dir())
+   983	
+   984	
+   985	def locked_judges(pack: Path) -> dict[str, str]:
+   986	    """judge -> ballot sha256 for every lock event (first lock wins)."""
+   987	    out: dict[str, str] = {}
+   988	    for e in ledger_read(pack):
+   989	        if e["event"] == "lock":
+   990	            out.setdefault(e["data"]["judge"], e["data"]["ballot_sha256"])
+   991	    return out
+   992	
+   993	
+   994	def narrowed_judges(pack: Path) -> set[str]:
+   995	    """Judges a calibration pack dropped for returning no ballot (a logged, authenticated `narrow` event)."""
+   996	    out: set[str] = set()
+   997	    pid = load_pack(pack)["pack_id"]
+   998	    for e in ledger_read(pack):
+   999	        if e["event"] == "narrow":
+  1000	            dropped = sorted(e["data"].get("dropped_for_no_ballot", []))
+  1001	            want = _event_mac(pid, "narrow", pid, ",".join(dropped))
+  1002	            if want and hmac.compare_digest(str(e["data"].get("mac") or ""), want):
+  1003	                out |= set(dropped)
+  1004	    return out
+  1005	
+  1006	
+  1007	def open_key(pack: Path, *, allow_narrowed: bool = False) -> dict:
+    95	
+    96	
+    97	def bound_files(root: Path, rec: dict) -> list[str]:
+    98	    """Every file a record binds: its named files plus every file its globs match now (a glob that matches nothing is
+    99	    reported as the glob itself, which is missing, so the record fails closed)."""
+   100	    root = Path(root)
+   101	    out = list(rec.get("files", []))
+   102	    for g in rec.get("globs", []):
+   103	        hits = sorted(q.relative_to(root).as_posix() for q in root.glob(g) if q.is_file() and q.name != ".DS_Store")
+   104	        out += hits or [g]
+   105	    return sorted(set(out))
+   106	
+   107	
+   108	def missing_files(root: Path, rec: dict) -> list[str]:
+   109	    return [rel for rel in bound_files(root, rec) if not (Path(root) / rel).is_file()]
+   110	
+   111	
+   112	def digest_for(root: Path, rec: dict) -> str:
+   113	    files = {}
+   114	    for rel in bound_files(root, rec):
+   115	        p = Path(root) / rel
+   116	        files[rel] = sha256_file(p) if p.is_file() else "missing"
+   117	    # the statement a person approves (`what`) and who may approve it are part of the digest: reword either and every earlier
+   118	    # reply stops matching, so a reply approves exactly the text shown on the card
+   119	    return sha256_json({"id": rec["id"], "rubric": rec["rubric"], "what": rec.get("what", ""), "who": sorted(rec.get("who", [])),
+   120	                        "files": dict(sorted(files.items()))})[:12]
+   121	
+   122	
+   123	def read_log(root: Path) -> list[dict]:
+   124	    p = Path(root) / LOG
+   125	    out = []
+   126	    try:
+   127	        for ln in p.read_text(encoding="utf-8").splitlines():
+60cf488ef684e0793efeffa16ba3238cc1600a6fa65d421c38772e709920c40f  08-audit/checks/H1.py
+144d8701e720f58164e013ba40a5b9abd47cb26127e576f2ed08c46515e50b21  08-audit/checks/H2.py
+3b3dd7454be6f983c1b6c4a9835cfa6d745f703168438e1604066a3cfdeb0635  08-audit/checks/I1.py
+ab346694943c26d08ccbb4333c67000a5bd70cca26c482a95a6e8db7c4d160c7  08-audit/checks/I2.py
+49aef4dc95c8d74121dc11e932a32973fabdfe8334a510974f1632292c6a764b  08-audit/checks/I3.py
+7030318fd0b030bb3e23443631832fc5db3b17a00f51fa91378fd8ba87a62fdf  08-audit/checks/I4.py
+
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "python3 -B -c 'import ast, importlib.util, json, os, sys
+from pathlib import Path
+from unittest.mock import patch
+root=Path.cwd(); os.environ[\"ZS_ENGINE_ROOT\"]=str(root);sys.path.insert(0,str(root/\"03-pipelines\"))
+def load(name):
+    s=importlib.util.spec_from_file_location(\"review_\"+name,root/\"08-audit/checks\"/(name+\".py\"))
+    m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m
+i4=load(\"I4\")
+name,ids=next(iter(i4.astra.SECTIONS.items()))
+p=root/i4.astra.TRANSCRIPTS/(name+\".md\")
+assert p.is_file()
+fake=\"OpenAI Codex\\n--------\\nmodel: gpt-6.2-astra\\nsandbox: read-only\\n--------\\nuser\\nScore from evidence.\\ncodex\\n\"+json.dumps({\"rows\":[{\"id\":rid,\"status\":\"fail\",\"reason\":\"Invented without reading evidence\",\"evidence\":[\"01-plan/RUBRIC.md\",\"01-plan/SPEC.md\"]} for rid in ids]})+\"\\ntokens used\\n100\\n\"
+orig=Path.read_text
+def read(pth,*a,**kw):
+    return fake if pth.resolve()==p.resolve() else orig(pth,*a,**kw)
+now=(\"outputs\",\"rubric\",\"evidence\")
+receipt={\"exit\":0,\"model\":i4.MODEL,\"o_digest\":now[0],\"rubric_sha256\":now[1],\"evidence_digest\":now[2]}
+with patch.object(Path,\"read_text\",read),patch.object(i4,\"sha256_file\",return_value=\"fabricated-sha\"),patch.object(i4.astra,\"_read_receipt\",return_value=receipt):
+    print(\"I4 no-exec fabricated transcript problems:\",i4.transcript_problems(root,name,ids,{\"path\":f\"{i4.astra.TRANSCRIPTS}/{name}.md\",\"sha256\":\"fabricated-sha\"},now))
+# Extract I1'\\''s seal-order code verbatim and run it on a hash-valid sequence whose narrow was added after open.
+i1tree=ast.parse((root/\"08-audit/checks/I1.py\").read_text())
+fn=next(n for n in i1tree.body if isinstance(n,ast.FunctionDef) and n.name==\"run\")
+start=next(i for i,n in enumerate(fn.body) if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id==\"unsealed\" for t in n.targets))
+end=next(i for i,n in enumerate(fn.body) if isinstance(n,ast.Assign) and any(isinstance(t,ast.Tuple) and any(isinstance(e,ast.Name) and e.id==\"plant_ok\" for e in t.elts) for t in n.targets))
+from judge import core
+from types import SimpleNamespace
+rows=[];prev=core.GENESIS
+for event,data in [(\"pack\",{\"expected\":[{\"judge\":j} for j in (\"a\",\"b\",\"c\")]}),(\"lock\",{\"judge\":\"a\"}),(\"lock\",{\"judge\":\"b\"}),(\"open\",{}),(\"narrow\",{\"dropped_for_no_ballot\":[\"c\"]})]:
+    e={\"seq\":len(rows),\"prev\":prev,\"event\":event,\"data\":data};e[\"hash\"]=core._entry_hash(e);rows.append(e);prev=e[\"hash\"]
+class F:
+    def __truediv__(self,x):return self
+    def relative_to(self,x):return \"fake/pack\"
+    def exists(self):return True
+ns={\"ctx\":SimpleNamespace(root=root),\"packs\":[F()],\"parts\":[],\"core\":core}
+with patch.object(core,\"ledger_read\",return_value=rows):
+    exec(compile(ast.fix_missing_locations(ast.Module(body=fn.body[start:end],type_ignores=[])),\"I1-seal\",\"exec\"),ns)
+print(\"I1 post-open unauthenticated narrow:\",ns[\"parts\"])
+'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
+I4 no-exec fabricated transcript problems: []
+I1 post-open unauthenticated narrow: [("every blind pack's ledger chain verifies and no key was opened before every expected judge had a lock row earlier in that ledger", True, '1 packs; problems []')]
+
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "rg -n '_session|session|authentic|record|transcript' 03-pipelines/verify/codegate.py | head -n 55; git status --short" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
+1:"""Gate CODE (SPEC 4.1, 6.1): a changed check with no Sol review record scores 0.
+3:A record lives at 08-audit/checks/reviews/<ID>.json (one per check) and _core.json (the runner, the helpers
+4:and RUBRIC.md). It names the file, its SHA-256, the Sol transcript, and a token `<path>@<sha256[:16]>`. The
+5:runner accepts a record only when
+6:  * the file's current bytes hash to the recorded SHA-256,
+7:  * the transcript exists and hashes to the recorded transcript SHA-256,
+8:  * the transcript lies inside the repo, its `.exit` file next to it reads 0, and its header says `model: gpt-6.1-sol` and
+10:  * either the record is `clean`: Sol's final message holds the token of the current bytes (Sol read exactly these
+11:    bytes), lists no BLOCK or WARN, and the transcript ends with `VERDICT: CLEAN`; or the record is
+12:    `fixed-after-escalation`: Sol's output names this file, every finding the record lists names this file and is closed
+14:A forged record needs a forged transcript; the transcript is a Codex session log kept next to the record.
+17:  * the transcript's `session id:` must name a real session in the Codex session store (`~/.codex/sessions`, outside every
+18:    audited file; `ZS_CODEX_SESSIONS` overrides it): the stored session's model is Sol, its sandbox read-only, it
+19:    completed, and its final message is the final message in the transcript;
+20:  * a `fixed-after-escalation` record needs, besides the escalation transcript that closed the findings, a
+21:    `confirm_transcript` of a Sol session whose final message names the token of the FINAL bytes and ends
+22:    `VERDICT: CLEAN`. A later edit changes the token; the old transcript cannot cover it.
+64:    record: dict | None = None
+122:def _transcript_path(root: Path, rec: dict, field: str = "transcript") -> Path | None:
+141:def _sessions_dir() -> Path:
+142:    return Path(os.environ.get("ZS_CODEX_SESSIONS") or (Path.home() / ".codex" / "sessions"))
+149:def _authenticate_session(txt: str) -> tuple[bool, str]:
+150:    """The transcript is the record of a real Sol session: its session id exists in the Codex session store, the stored session
+151:    ran gpt-6.1-sol in a read-only sandbox and completed, and the stored final message is the transcript's final message."""
+152:    m = re.search(r"^session id:\s*([0-9a-f-]{36})\s*$", txt[:4000], re.M)
+154:        return False, "the transcript header has no session id"
+156:    base = _sessions_dir()
+159:        return False, f"session {sid[:8]} is not in the Codex session store ({base}): the review cannot be authenticated"
+171:                if r.get("type") == "session_meta":
+180:        return False, f"the stored session cannot be read: {exc}"
+182:        return False, "the stored session id does not match the transcript"
+184:        return False, f"the stored session ran {model!r} in {sandbox!r}, not {SOL_MODEL} read-only"
+186:        return False, "the stored session never completed with a final message"
+192:        return False, "the transcript's final message is not exactly the final message of the stored session"
+193:    return True, "session authenticated"
+195:def _check_transcript(root: Path, rec: dict, need_token: str | None, field: str = "transcript") -> tuple[bool, str]:
+196:    tp = _transcript_path(root, rec, field)
+198:        return False, "no Sol transcript on file inside the repo"
+200:        return False, "the Sol transcript changed after the record was made"
+211:        return False, f"the transcript header is not a {SOL_MODEL} session"
+213:        return False, "the transcript is not from a read-only review session"
+214:    ok, why = _authenticate_session(txt)
+222:            return False, "Sol's final message lists BLOCK or WARN findings: the record cannot be clean"
+225:            return False, f"the transcript does not end with `VERDICT: CLEAN` (last line {last[0][:40]!r})"
+226:    return True, "transcript ok"
+231:    tp = _transcript_path(root, rec)
+238:def check_record(root: Path, rid: str, rel_file: str) -> Verdict:
+239:    """Is the file at `rel_file` covered by a valid Sol review record for `rid`?"""
+246:        return Verdict(False, f"no Sol review record for {rid}")
+249:        return Verdict(False, f"{rel_file} changed since its Sol review (record {str(rec.get('sha256'))[:12]}, now {sha[:12]})", rec)
+251:        return Verdict(False, "the record names a different file", rec)
+254:        ok, why = _check_transcript(root, rec, token(rel_file, sha))
+256:        ok, why = _check_transcript(root, rec, None)
+258:            ok, why = _check_transcript(root, rec, token(rel_file, sha), "confirm_transcript")
+261:            ok, why = False, f"the Sol transcript never names {rel_file}: it did not review this file"
+ M 04-agents/ROUTING.md
+ M 04-agents/routing.json
+ M 08-audit/checks/reviews/transcripts/confirm-A.md
+ M 08-audit/checks/reviews/transcripts/confirm-B.md
+ M 08-audit/checks/reviews/transcripts/confirm-D.md
+ M 08-audit/checks/reviews/transcripts/confirm-HGb.md
+ M 08-audit/checks/reviews/transcripts/confirm-HI.md
+ M 08-audit/checks/reviews/transcripts/confirm-core.md
+ M data/runs.jsonl
+?? 08-audit/checks/reviews/transcripts/confirm-B.exit
+?? 08-audit/checks/reviews/transcripts/confirm-C.md
+
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "python3 -B -c 'import importlib.util, json, os, sys
+from pathlib import Path
+from unittest.mock import patch
+from types import SimpleNamespace
+root=Path.cwd(); os.environ[\"ZS_ENGINE_ROOT\"]=str(root);sys.path.insert(0,str(root/\"03-pipelines\"))
+s=importlib.util.spec_from_file_location(\"review_i2\",root/\"08-audit/checks/I2.py\")
+i2=importlib.util.module_from_spec(s);s.loader.exec_module(i2)
+from judge import core, panel, runs
+from verify.ctx import Ctx, Shared
+scriptdir=root/\"08-audit/acceptance-01/blind/script\"
+vp=scriptdir/\"day1-who-we-are/verdict.json\"
+v=json.loads(vp.read_text())
+dims={d:5 for d in core.DIMENSIONS}
+res={\"passed\":True,\"type\":\"script\",\"modality\":\"text\",\"pack_id\":v[\"pack_id\"],\"candidate_sha256\":v[\"candidate_sha256\"],\"failures\":[],\"judges\":{}}
+for j,f in [(\"a\",\"anthropic\"),(\"b\",\"google\"),(\"c\",\"openai\")]:
+    res[\"judges\"][j]={\"candidate_mean\":5,\"candidate_dimensions\":dims,\"scores_by_role\":{\"candidate\":5,\"comparison\":4,\"slop-1\":1,\"slop-2\":1,\"slop-3\":1},\"family\":f}
+class IC(Ctx):
+    def path(self,rel):
+        text=str(rel)
+        if text in [f\"{i2.B}/{k}\" for k in i2.RUBRIC_TYPES]: return scriptdir
+        return super().path(rel)
+    def json(self,rel,default=None):
+        if str(rel)==\"04-agents/judges/required-examples.json\":
+            return {\"required\":{k:[\"day1-who-we-are\"] for k in i2.RUBRIC_TYPES}}
+        if str(rel)==f\"{i2.B}/summary.json\":return {\"i2_all_types_pass\":True}
+        return super().json(rel,default)
+orig=Path.read_text
+def read(path,*a,**kw):
+    text=orig(path,*a,**kw)
+    if path.parent.name==\"ballots\":
+        doc=json.loads(text)
+        for it in doc[\"items\"].values():
+            it[\"last_third_at\"]=\"line 5\";it[\"last_third\"]=\"An observation in the final third.\"
+            it[\"cites\"]={d:{\"at\":\"line 1\",\"note\":\"An opening detail.\"} for d in core.DIMENSIONS}
+        return json.dumps(doc)
+    return text
+cx=IC(Shared(root,\"review-in-memory\"),\"I2\")
+# Stipulate a genuinely passing dependency result, testing only I2'\\''s association of that result with the requested type/example.
+with patch.object(core,\"check_pack\",return_value=res),patch.object(Path,\"read_text\",read):
+    answer=i2.run(cx)
+print(\"I2 with a passing SCRIPT result reused for VIDEO/STILL/EMAIL/AEO:\",answer[\"passed\"])
+print(\"I2 wrapper failing parts:\",[p for p in answer[\"parts\"] if not p[\"ok\"]])
+cx.shared.close()
+'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
+I2 with a passing SCRIPT result reused for VIDEO/STILL/EMAIL/AEO: True
+I2 wrapper failing parts: []
+
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "python3 -B -c 'import json; from pathlib import Path; ids={\"H1.py\",\"H2.py\",\"I1.py\",\"I2.py\",\"I3.py\",\"I4.py\"}; rows={r.get(\"id\"):r for l in Path(\"08-audit/findings.jsonl\").read_text().splitlines() if (r:=json.loads(l))}; [(print(r.get(\"file\"),r.get(\"id\"),r.get(\"status\"),r.get(\"title\"))) for r in rows.values() if r.get(\"status\") in (\"open\",\"tracked\") and any(x in r.get(\"file\",\"\") for x in ids)]'; for f in 08-audit/checks/H1.py 08-audit/checks/H2.py 08-audit/checks/I1.py 08-audit/checks/I2.py 08-audit/checks/I3.py 08-audit/checks/I4.py; do shasum -a 256 \""'$f"; done' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
+08-audit/checks/I3.py P13-I3-score-and-coverage open Signed records do not prove a 4-or-5 score or phone-with-sound playback
+60cf488ef684e0793efeffa16ba3238cc1600a6fa65d421c38772e709920c40f  08-audit/checks/H1.py
+144d8701e720f58164e013ba40a5b9abd47cb26127e576f2ed08c46515e50b21  08-audit/checks/H2.py
+3b3dd7454be6f983c1b6c4a9835cfa6d745f703168438e1604066a3cfdeb0635  08-audit/checks/I1.py
+ab346694943c26d08ccbb4333c67000a5bd70cca26c482a95a6e8db7c4d160c7  08-audit/checks/I2.py
+49aef4dc95c8d74121dc11e932a32973fabdfe8334a510974f1632292c6a764b  08-audit/checks/I3.py
+7030318fd0b030bb3e23443631832fc5db3b17a00f51fa91378fd8ba87a62fdf  08-audit/checks/I4.py
+
+codex
+The in-memory probes confirmed the SQL cache failure, acceptance of forged calibration metadata, a narrowing event added after key opening, and reuse of a script verdict for other asset types. The six file hashes are stable. I’m checking the remaining findings against the exclusions before returning the verdict.
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'for f in 08-audit/checks/H1.py 08-audit/checks/H2.py 08-audit/checks/I1.py 08-audit/checks/I2.py 08-audit/checks/I3.py 08-audit/checks/I4.py; do shasum -a 256 "$f"; done' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
+60cf488ef684e0793efeffa16ba3238cc1600a6fa65d421c38772e709920c40f  08-audit/checks/H1.py
+144d8701e720f58164e013ba40a5b9abd47cb26127e576f2ed08c46515e50b21  08-audit/checks/H2.py
+3b3dd7454be6f983c1b6c4a9835cfa6d745f703168438e1604066a3cfdeb0635  08-audit/checks/I1.py
+ab346694943c26d08ccbb4333c67000a5bd70cca26c482a95a6e8db7c4d160c7  08-audit/checks/I2.py
+a343ef4e59faa52eb0987d08913e1e66e72d57a83ee4b85a861458dcae8b0738  08-audit/checks/I3.py
+7030318fd0b030bb3e23443631832fc5db3b17a00f51fa91378fd8ba87a62fdf  08-audit/checks/I4.py
+
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'nl -ba 08-audit/checks/I3.py; tail -n 4 08-audit/findings.jsonl; shasum -a 256 08-audit/checks/I3.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
+     1	"""I3 (HUMAN): a person's 'would post as is' record for each example type. The machine half checks that the four records exist with the right people and
+     2	bytes, that the film, pages and emails the person must judge exist, and runs a forgery test on the record verifier: a genuine-shaped reply is accepted
+     3	(control) and a bot reply, an unknown user, the wrong person, a wrong digest, an edited message and changed bytes are each refused. The records themselves are the human half."""
+     4	from verify import checklib, decisions
+     5	from _lib.hashing import sha256_bytes
+     6	
+     7	
+     8	# Identity tests that show a model cannot write a human record, by name; pytest_part requires each to have run and passed.
+     9	B3_IDENTITY_REQUIRED = ("test_bot_message_subtype_is_refused", "test_message_with_bot_id_is_refused_even_from_a_listed_user",
+    10	                        "test_the_bots_own_user_id_is_refused", "test_typed_name_is_not_an_approval",
+    11	                        "test_journal_file_screenshot_and_email_are_not_carriers", "test_unknown_user_is_refused",
+    12	                        "test_bot_reply_cannot_be_replayed_as_a_human_one", "test_a_row_written_outside_the_gate_is_refused")
+    13	
+    14	O = "07-outputs/acceptance-01"
+    15	
+    16	
+    17	def run(ctx):
+    18	    parts = []
+    19	    recs = {r["id"]: r for r in decisions.RECORDS}
+    20	    # the email signer is the ZAB-55 SEND approver from people.json (Devin until it settles); AEO is the aeo_page POST approver
+    21	    ga = (ctx.json("05-brand/people.json", {}) or {}).get("gate_approvers") or {}
+    22	    send = set(((ga.get("send") or {}).get("default")) or ["devin"])
+    23	    aeo = set((((ga.get("post") or {}).get("surfaces") or {}).get("aeo_page")) or ["meagan"])
+    24	    need = {"I3-video-devin": {"devin"}, "I3-video-second": {"alex", "meagan"}, "I3-aeo": aeo, "I3-email": send}
+    25	    miss = [i for i, w in need.items() if i not in recs or set(recs[i].get("who") or []) != w]
+    26	    parts.append((f"the four I3 records exist for the right people: video by Devin and one of Alex or Meagan, AEO by {sorted(aeo)}, email by the ZAB-55 send approver {sorted(send)}", not miss, f"missing or wrong people {miss}"))
+    27	    # what each person signs says the score (4 or 5) and, for the films, play with sound at phone size
+    28	    words = [i for i in need if i in recs and not ("4 or 5" in recs[i].get("what", "") and (not i.startswith("I3-video") or ("sound" in recs[i]["what"] and "phone" in recs[i]["what"])))]
+    29	    parts.append(("each record's statement, which the person approves, says 'would post as is' with a score of 4 or 5, and for the films 'with sound at phone size'", not words, f"statements without it {words}"))
+    30	    # every bound file (named files and every file each glob matches) exists and is not empty
+    31	    gone, nbound = [], 0
+    32	    for i in need:
+    33	        if i not in recs:
+    34	            continue
+    35	        bf = decisions.bound_files(ctx.root, recs[i])
+    36	        nbound += len(bf)
+    37	        gone += [f for f in bf if not ctx.path(f).is_file() or ctx.path(f).stat().st_size == 0]
+    38	        if not bf:
+    39	            gone.append(f"{i}: binds no file")
+    40	    parts.append(("every file a person must judge exists and is not empty: both films, the AEO pages, the emails and their notes (each glob matches at least one file)", nbound > 0 and not gone, f"{nbound} bound files; missing or empty {sorted(set(gone))[:4]}"))
+    41	    root = ctx.root
+    42	    if "I3-video-devin" not in recs or "I3-aeo" not in recs:
+    43	        parts.append(("forgery test on the record verifier", False, "the I3 records it needs are missing"))
+    44	        return checklib.human(ctx, parts, record_ids=tuple(need), who="Devin and Alex or Meagan; Meagan for AEO")
+    45	    spec = recs["I3-video-devin"]
+    46	    digest = decisions.digest_for(root, spec)
+    47	    from gate import identity
+    48	    people = identity.load(root)
+    49	    devin = next(p for p in people["people"] if p["id"] == "devin")["slack_user_id"]
+    50	    ts = "1700000001.000100"
+    51	
+    52	    def row(rec_id, rec, **ev):
+    53	        d = decisions.digest_for(root, rec)
+    54	        return {"kind": "recorded", "id": rec_id, "rubric": rec["rubric"], "digest": d, "person": ev.pop("person", "devin"),
+    55	                "evidence": {"carrier": "slack_thread", "channel": decisions.CHANNEL, "thread_ts": "1700000000.000100", "ts": ts, "user": ev.pop("uid", devin),
+    56	                             "text_sha256": sha256_bytes(ev.pop("signed", f"approve {d}").encode())}}
+    57	
+    58	    def reader(**over):
+    59	        msg = {"ts": ts, "user": devin, "text": f"approve {digest}", "type": "message"}
+    60	        msg.update(over)
+    61	        return lambda ch, th: [msg]
+    62	
+    63	    cases = {
+    64	        "control: a genuine-shaped human reply from Devin is accepted": (decisions.verify_row(root, row("I3-video-devin", spec), reader(), people)[0] is True),
+    65	        "a bot reply (bot_id set) is refused": (decisions.verify_row(root, row("I3-video-devin", spec), reader(bot_id="B0X", subtype="bot_message"), people)[0] is False),
+    66	        "an unknown user is refused": (decisions.verify_row(root, row("I3-video-devin", spec, uid="U0FORGED00"), reader(user="U0FORGED00"), people)[0] is False),
+    67	        "a wrong digest is refused": (decisions.verify_row(root, row("I3-video-devin", spec), reader(text="approve 000000000000"), people)[0] is False),
+    68	        "an edited message is refused": (decisions.verify_row(root, row("I3-video-devin", spec), reader(edited={"user": devin, "ts": ts}), people)[0] is False),
+    69	        "Devin cannot sign a record only Meagan may make": (decisions.verify_row(root, row("I3-aeo", recs["I3-aeo"], person="devin"), reader(text=f"approve {decisions.digest_for(root, recs['I3-aeo'])}"), people)[0] is False),
+    70	        "a record with the wrong bytes (stale digest) is refused": (decisions.verify_row(root, dict(row("I3-video-devin", spec), digest="deadbeef0000"), reader(), people)[0] is False),
+    71	        "an empty thread (message deleted) is refused": (decisions.verify_row(root, row("I3-video-devin", spec), lambda ch, th: [], people)[0] is False),
+    72	    }
+    73	    parts.append(("forgery test on the record verifier: " + "; ".join(cases), all(cases.values()), "; ".join(f"{k.split(':')[0][:30]}={v}" for k, v in cases.items() if not v) or "all eight behave as required"))
+    74	    parts.append(checklib.pytest_part(ctx, "pytest 08-audit/gate-tests/b3 (a model cannot write a human record: bots, typed names, screenshots refused)", "08-audit/gate-tests/b3", min_tests=10,
+    75	                                      require=B3_IDENTITY_REQUIRED))
+    76	    return checklib.human(ctx, parts, record_ids=tuple(need), who="Devin and Alex or Meagan; Meagan for AEO")
+{"file":"03-pipelines/verify/runner.py","fix":"flock on 08-audit/verify/run.lock; the CLI exits 2.","id":"P13S-W1","package":"P13S","severity":"WARN","source":"08-audit/reviews/P13-sol.md; 08-audit/reviews/P13-fixes.md","status":"fixed","title":"No run-wide lock","verdict":"Real"}
+{"file":"03-pipelines/verify/decisions.py","fix":"post_card passes envsafe.tool_env().","id":"P13S-W2","package":"P13S","severity":"WARN","source":"08-audit/reviews/P13-sol.md; 08-audit/reviews/P13-fixes.md","status":"fixed","title":"post_card inherits the environment","verdict":"Real"}
+{"file":"08-audit/checks/I4.py","fix":"ctx.sha on scorecard, transcripts, receipts; ctx.art on the comparison; index lists A/checks/*.md.","id":"P13S-W3","package":"P13S","severity":"WARN","source":"08-audit/reviews/P13-sol.md; 08-audit/reviews/P13-fixes.md","status":"fixed","title":"I4 reads evidence outside tracking","verdict":"Real"}
+{"file":"03-pipelines/verify/tests/test_verify.py","fix":"89 tests: run_all on an isolated root, run lock, CLI exit codes, external approvals.","id":"P13S-W4","package":"P13S","severity":"WARN","source":"08-audit/reviews/P13-sol.md; 08-audit/reviews/P13-fixes.md","status":"fixed","title":"No run_all or CLI tests","verdict":"Real"}
+a343ef4e59faa52eb0987d08913e1e66e72d57a83ee4b85a861458dcae8b0738  08-audit/checks/I3.py
+
+codex
+I3 changed during the final hash check. I’ve reread the new bytes and am checking its added test requirement before issuing the token for that version.
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "sed -n '134,185p' 03-pipelines/verify/checklib.py; rg -n '"'^def test_|''^    def test_'"' 08-audit/gate-tests/b3/test_b3_identity.py 08-audit/gate-tests/b3/test_b3_carrier_result.py; shasum -a 256 08-audit/checks/H1.py 08-audit/checks/H2.py 08-audit/checks/I1.py 08-audit/checks/I2.py 08-audit/checks/I3.py 08-audit/checks/I4.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ succeeded in 0ms:
+    return len(re.findall(r"[A-Za-z0-9'’\-]+", s))
+
+
+def pytest_part(ctx, name: str, *paths: str, min_tests: int = 1, extra: tuple = (), require: tuple = ()) -> tuple[str, bool, str]:
+    """Run pytest over `paths` (uv, python 3.12) and return a part. It passes only when pytest exits 0, at least `min_tests`
+    passed, NO test was skipped, expected-failed, deselected or errored (a green run that did not run a test proves nothing
+    about it), and every name in `require` is the name of a test that PASSED in this run. A `require` entry is a test
+    function name, or a node-id fragment such as `test_b2.py::VersionTwo::test_x`. A caller that knows which tests its row
+    needs names them: fifteen unrelated passing tests cannot stand in for the planted-mutation tests (RUBRIC B1 to B5)."""
+    argv = ["uv", "run", "--no-project", "--python", "3.12", "--with", "pytest", "python", "-m", "pytest", "-q", "-p", "no:cacheprovider",
+            "-rA", *extra, *paths]
+    c = ctx.sh(argv, timeout=900)
+    m = re.search(r"(\d+) passed", c.out)
+    f = re.search(r"(\d+) failed", c.out)
+    n = int(m.group(1)) if m else 0
+    failed = re.findall(r"^FAILED (\S+)", c.out, re.M)
+    passed_ids = re.findall(r"^PASSED (\S+)", c.out, re.M)
+    passed_names = {i.split("::")[-1].split("[")[0] for i in passed_ids}
+    not_run = {k: int(v) for v, k in re.findall(r"(\d+) (skipped|xfailed|xpassed|deselected|errors?)\b", c.out)}
+    missing = [r for r in require if r not in passed_names and not any(r in i for i in passed_ids)]
+    ok = c.rc == 0 and n >= min_tests and not f and not not_run and not missing
+    detail = f"{n} passed" + (f", {f.group(1)} failed: {', '.join(x.split('::')[-1] for x in failed[:3])}" if f else "")
+    if not_run:
+        detail += f"; not run or not clean: {not_run}"
+    if require:
+        detail += f"; named tests passed {len(require) - len(missing)}/{len(require)}" + (f", missing {missing[:4]}" if missing else "")
+    return (name, ok, detail + f"; exit {c.rc}")
+
+
+def cmd_json(cmd):
+    """The first JSON object in a command's output, or {}."""
+    out = cmd.out
+    i = out.find("{")
+    if i < 0:
+        return {}
+    try:
+        return json.loads(out[i:])
+    except ValueError:
+        dec = json.JSONDecoder()
+        try:
+            return dec.raw_decode(out[i:])[0]
+        except ValueError:
+            return {}
+
+
+def part_from(name: str, ok: bool, detail: str = "") -> tuple[str, bool, str]:
+    return (name, bool(ok), detail[:240])
+
+
+def human(ctx, parts, *, record_ids=(), pending_extra=(), external: bool = False, who: str = "a named person"):
+    """A row with a HUMAN half. Machine parts fail the row when they fail; when they all hold and a person's signed
+    record is missing the row is `waiting on a person` (earns 0, says exactly what is missing).
+08-audit/gate-tests/b3/test_b3_carrier_result.py:21:    def test_the_file_answers_the_two_questions(self):
+08-audit/gate-tests/b3/test_b3_carrier_result.py:28:    def test_the_bot_can_read_thread_replies(self):
+08-audit/gate-tests/b3/test_b3_carrier_result.py:34:    def test_the_bots_own_reply_carries_markers_and_the_gate_refuses_it(self):
+08-audit/gate-tests/b3/test_b3_carrier_result.py:43:    def test_the_bot_cannot_post_files_or_look_up_users(self):
+08-audit/gate-tests/b3/test_b3_carrier_result.py:47:    def test_plane_comment_is_closed_because_the_only_key_is_a_persons(self):
+08-audit/gate-tests/b3/test_b3_carrier_result.py:54:    def test_people_json_matches_the_finding(self):
+08-audit/gate-tests/b3/test_b3_carrier_result.py:63:    def test_the_human_part_is_a_clear_placeholder_or_received(self):
+08-audit/gate-tests/b3/test_b3_carrier_result.py:70:    def test_the_file_holds_no_secret(self):
+08-audit/gate-tests/b3/test_b3_identity.py:30:    def test_message_with_bot_id_is_refused_even_from_a_listed_user(self):
+08-audit/gate-tests/b3/test_b3_identity.py:33:    def test_message_with_app_id_is_refused(self):
+08-audit/gate-tests/b3/test_b3_identity.py:36:    def test_message_with_bot_profile_is_refused(self):
+08-audit/gate-tests/b3/test_b3_identity.py:39:    def test_the_bots_own_user_id_is_refused(self):
+08-audit/gate-tests/b3/test_b3_identity.py:42:    def test_bot_message_subtype_is_refused(self):
+08-audit/gate-tests/b3/test_b3_identity.py:45:    def test_any_subtype_is_refused(self):
+08-audit/gate-tests/b3/test_b3_identity.py:50:    def test_thread_broadcast_from_a_listed_human_is_a_plain_reply(self):
+08-audit/gate-tests/b3/test_b3_identity.py:54:    def test_edited_reply_is_refused(self):
+08-audit/gate-tests/b3/test_b3_identity.py:57:    def test_unknown_user_is_refused(self):
+08-audit/gate-tests/b3/test_b3_identity.py:60:    def test_message_without_user_is_refused(self):
+08-audit/gate-tests/b3/test_b3_identity.py:65:    def test_bot_reply_is_audited_as_a_refusal(self):
+08-audit/gate-tests/b3/test_b3_identity.py:71:    def test_bot_message_that_only_mentions_approve_is_audited_not_recorded(self):
+08-audit/gate-tests/b3/test_b3_identity.py:77:    def test_bot_reply_cannot_be_replayed_as_a_human_one(self):
+08-audit/gate-tests/b3/test_b3_identity.py:92:    def test_typed_name_is_not_an_approval(self):
+08-audit/gate-tests/b3/test_b3_identity.py:101:    def test_grammar_accepts_case_and_trailing_emoji_shortcode(self):
+08-audit/gate-tests/b3/test_b3_identity.py:107:    def test_plane_comment_carrier_is_closed(self):
+08-audit/gate-tests/b3/test_b3_identity.py:119:    def test_journal_file_screenshot_and_email_are_not_carriers(self):
+08-audit/gate-tests/b3/test_b3_identity.py:132:    def test_wrong_thread_wrong_channel_and_early_reply_are_refused(self):
+08-audit/gate-tests/b3/test_b3_identity.py:145:    def test_reply_dated_in_the_future_is_refused(self):
+08-audit/gate-tests/b3/test_b3_identity.py:150:    def test_no_card_means_no_approval(self):
+08-audit/gate-tests/b3/test_b3_identity.py:158:    def test_the_same_message_is_recorded_once(self):
+08-audit/gate-tests/b3/test_b3_identity.py:168:    def test_alex_may_approve_a_post(self):
+08-audit/gate-tests/b3/test_b3_identity.py:174:    def test_alex_and_meagan_cannot_approve_a_send(self):
+08-audit/gate-tests/b3/test_b3_identity.py:185:    def test_only_devin_may_approve_spend(self):
+08-audit/gate-tests/b3/test_b3_identity.py:196:    def test_aeo_page_is_meagan_only(self):
+08-audit/gate-tests/b3/test_b3_identity.py:208:    def test_code_gate_has_no_human_approver(self):
+08-audit/gate-tests/b3/test_b3_identity.py:211:    def test_a_person_removed_from_the_gate_loses_their_standing_approval(self):
+08-audit/gate-tests/b3/test_b3_identity.py:220:    def test_a_person_who_loses_their_slack_id_cannot_decide(self):
+08-audit/gate-tests/b3/test_b3_identity.py:230:    def test_a_bot_id_listed_as_a_person_is_a_config_error(self):
+08-audit/gate-tests/b3/test_b3_identity.py:236:    def test_a_closed_carrier_voids_standing_approvals(self):
+08-audit/gate-tests/b3/test_b3_identity.py:254:    def test_a_row_written_outside_the_gate_is_refused(self):
+08-audit/gate-tests/b3/test_b3_identity.py:265:    def test_a_forged_row_is_named_by_the_cross_check(self):
+08-audit/gate-tests/b3/test_b3_identity.py:272:    def test_a_forged_row_for_an_unregistered_digest_is_refused(self):
+08-audit/gate-tests/b3/test_b3_identity.py:278:    def test_a_forged_row_cannot_use_a_real_audit_row_of_another_digest(self):
+08-audit/gate-tests/b3/test_b3_identity.py:296:    def test_an_edited_expiry_in_the_approvals_file_is_named(self):
+08-audit/gate-tests/b3/test_b3_identity.py:305:    def test_a_consumed_row_flipped_back_to_active_cannot_be_used_twice(self):
+08-audit/gate-tests/b3/test_b3_identity.py:338:    def test_unchanged_message_passes(self):
+08-audit/gate-tests/b3/test_b3_identity.py:342:    def test_missing_message_is_refused(self):
+08-audit/gate-tests/b3/test_b3_identity.py:347:    def test_edited_message_is_refused(self):
+08-audit/gate-tests/b3/test_b3_identity.py:352:    def test_changed_text_is_refused(self):
+08-audit/gate-tests/b3/test_b3_identity.py:357:    def test_changed_author_is_refused(self):
+08-audit/gate-tests/b3/test_b3_identity.py:362:    def test_message_now_carrying_bot_markers_is_refused(self):
+08-audit/gate-tests/b3/test_b3_identity.py:366:    def test_reader_error_is_refused(self):
+08-audit/gate-tests/b3/test_b3_identity.py:373:    def test_verifier_exception_is_refused(self):
+08-audit/gate-tests/b3/test_b3_identity.py:380:    def test_no_verifier_is_refused_fail_closed(self):
+08-audit/gate-tests/b3/test_b3_identity.py:385:    def test_a_failed_live_check_consumes_nothing(self):
+08-audit/gate-tests/b3/test_b3_identity.py:393:    def test_rehearsal_never_asks_slack(self):
+60cf488ef684e0793efeffa16ba3238cc1600a6fa65d421c38772e709920c40f  08-audit/checks/H1.py
+144d8701e720f58164e013ba40a5b9abd47cb26127e576f2ed08c46515e50b21  08-audit/checks/H2.py
+3b3dd7454be6f983c1b6c4a9835cfa6d745f703168438e1604066a3cfdeb0635  08-audit/checks/I1.py
+ab346694943c26d08ccbb4333c67000a5bd70cca26c482a95a6e8db7c4d160c7  08-audit/checks/I2.py
+a343ef4e59faa52eb0987d08913e1e66e72d57a83ee4b85a861458dcae8b0738  08-audit/checks/I3.py
+7030318fd0b030bb3e23443631832fc5db3b17a00f51fa91378fd8ba87a62fdf  08-audit/checks/I4.py
+
+codex
+- BLOCK [08-audit/checks/H1.py:115]: Valid replay data with hold unavailable for every post fails because `nh >= 1` requires a measured hold value. Fix: accept documented unavailable hold values and test hold provenance separately.
+- BLOCK [08-audit/checks/H2.py:75]: Two figures using identical valid SQL cause the second query to fail: SQLite caches the statement, so its authorizer does not repopulate `reads` after clearing. Fix: disable statement caching or retain verified table dependencies per query.
+- BLOCK [08-audit/checks/H2.py:179]: A correct review with 30 calibrated posts and `tuned=true` fails because imported `run_h2` still unconditionally requires “not tuned” and `tuned=false`. Fix: apply the same conditional calibration rule throughout both verifiers.
+- BLOCK [08-audit/checks/H2.py:188]: With passing machine parts, a completed form and a recorded decision, this HUMAN row returns pass despite the required waiting-only contract. Fix: return waiting after successful machine checks.
+- BLOCK [08-audit/checks/I1.py:29]: Fabricated calibration metadata with recomputed public hashes, unauthenticated locks, no underlying assets and an empty ranking returns valid; three such histories can activate a judge. Fix: authenticate the sealed key and locks, verify asset hashes, and validate complete ballots before counting calibration runs.
+- BLOCK [08-audit/checks/I1.py:143]: A hash-valid ledger containing `open` before the final judge locks passes when an unauthenticated `narrow` event dropping that judge is appended afterward. Fix: authenticate narrowing events and accept only those preceding key opening.
+- BLOCK [08-audit/checks/I2.py:36]: Removing individual examples such as `product-film` or `email-cold` from the manifest still permits passing with those shipped examples unjudged, provided each type retains one entry. Fix: require complete coverage of the rubric’s shipped examples independently of the editable manifest.
+- BLOCK [08-audit/checks/I2.py:65]: A passing script pack relabeled under a required video example can satisfy the video check because neither its type nor its candidate source is bound to that example. Fix: verify the pack type and candidate digest against the required example’s actual deliverable.
+- BLOCK [08-audit/checks/I3.py:76]: With passing machine parts and all four decisions recorded, this HUMAN row returns pass instead of the required waiting status. Fix: return waiting after successful machine checks.
+- BLOCK [08-audit/checks/I4.py:41]: Fabricated transcripts containing the expected header, answer rows and token footer pass with matching receipts, without any actual Astra session or evidence reads. Fix: authenticate transcripts against stored Codex sessions and verify evidence access.
+- BLOCK [08-audit/checks/I4.py:105]: Standalone I4 accepts persisted code records without checking freshness; changing another check and invalidating its CODE review still allows comparison against its old passing record. Fix: rerun dependent checks or validate their current source hashes, inputs and CODE gates before comparison.
+- WARN [08-audit/checks/I4.py:140]: Every invocation directly overwrites `I4-comparison.md` in the acceptance tree, outside a temporary directory. Fix: return the comparison content for the runner to persist.
+
+TOKEN 08-audit/checks/H1.py@60cf488ef684e079
+TOKEN 08-audit/checks/H2.py@144d8701e720f581
+TOKEN 08-audit/checks/I1.py@3b3dd7454be6f983
+TOKEN 08-audit/checks/I2.py@ab346694943c26d0
+TOKEN 08-audit/checks/I3.py@a343ef4e59faa52e
+TOKEN 08-audit/checks/I4.py@7030318fd0b030bb
+VERDICT: FINDINGS
+hook: Stop
+hook: Stop Completed
+tokens used
+185,172
+- BLOCK [08-audit/checks/H1.py:115]: Valid replay data with hold unavailable for every post fails because `nh >= 1` requires a measured hold value. Fix: accept documented unavailable hold values and test hold provenance separately.
+- BLOCK [08-audit/checks/H2.py:75]: Two figures using identical valid SQL cause the second query to fail: SQLite caches the statement, so its authorizer does not repopulate `reads` after clearing. Fix: disable statement caching or retain verified table dependencies per query.
+- BLOCK [08-audit/checks/H2.py:179]: A correct review with 30 calibrated posts and `tuned=true` fails because imported `run_h2` still unconditionally requires “not tuned” and `tuned=false`. Fix: apply the same conditional calibration rule throughout both verifiers.
+- BLOCK [08-audit/checks/H2.py:188]: With passing machine parts, a completed form and a recorded decision, this HUMAN row returns pass despite the required waiting-only contract. Fix: return waiting after successful machine checks.
+- BLOCK [08-audit/checks/I1.py:29]: Fabricated calibration metadata with recomputed public hashes, unauthenticated locks, no underlying assets and an empty ranking returns valid; three such histories can activate a judge. Fix: authenticate the sealed key and locks, verify asset hashes, and validate complete ballots before counting calibration runs.
+- BLOCK [08-audit/checks/I1.py:143]: A hash-valid ledger containing `open` before the final judge locks passes when an unauthenticated `narrow` event dropping that judge is appended afterward. Fix: authenticate narrowing events and accept only those preceding key opening.
+- BLOCK [08-audit/checks/I2.py:36]: Removing individual examples such as `product-film` or `email-cold` from the manifest still permits passing with those shipped examples unjudged, provided each type retains one entry. Fix: require complete coverage of the rubric’s shipped examples independently of the editable manifest.
+- BLOCK [08-audit/checks/I2.py:65]: A passing script pack relabeled under a required video example can satisfy the video check because neither its type nor its candidate source is bound to that example. Fix: verify the pack type and candidate digest against the required example’s actual deliverable.
+- BLOCK [08-audit/checks/I3.py:76]: With passing machine parts and all four decisions recorded, this HUMAN row returns pass instead of the required waiting status. Fix: return waiting after successful machine checks.
+- BLOCK [08-audit/checks/I4.py:41]: Fabricated transcripts containing the expected header, answer rows and token footer pass with matching receipts, without any actual Astra session or evidence reads. Fix: authenticate transcripts against stored Codex sessions and verify evidence access.
+- BLOCK [08-audit/checks/I4.py:105]: Standalone I4 accepts persisted code records without checking freshness; changing another check and invalidating its CODE review still allows comparison against its old passing record. Fix: rerun dependent checks or validate their current source hashes, inputs and CODE gates before comparison.
+- WARN [08-audit/checks/I4.py:140]: Every invocation directly overwrites `I4-comparison.md` in the acceptance tree, outside a temporary directory. Fix: return the comparison content for the runner to persist.
+
+TOKEN 08-audit/checks/H1.py@60cf488ef684e079
+TOKEN 08-audit/checks/H2.py@144d8701e720f581
+TOKEN 08-audit/checks/I1.py@3b3dd7454be6f983
+TOKEN 08-audit/checks/I2.py@ab346694943c26d0
+TOKEN 08-audit/checks/I3.py@a343ef4e59faa52e
+TOKEN 08-audit/checks/I4.py@7030318fd0b030bb
+VERDICT: FINDINGS

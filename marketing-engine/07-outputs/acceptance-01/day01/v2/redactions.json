@@ -12,7 +12,7 @@
     "residual_hits": 0,
     "scanned": "full size (1080x1920) before the reduction to 360x640",
     "video": "original-excerpts-360.mp4",
-    "video_sha256": "967b4d1cd21b85f14e987b5986dcff24d610f75b830c8041c1908f9a7b639543"
+    "video_sha256": "bd01b34200ee8768437357c295b6329cefa0ec0fb0c6c11626aa837ef2d795cb"
   },
   "first_pass": {
     "frames": 44,
@@ -27,17 +27,17 @@
   "human_tick_text": "I looked for anything private",
   "jev_expected": 8,
   "jev_frames": 8,
-  "jev_note": "8 frames, highest p(secret) 0.27",
+  "jev_note": "8 frames, highest p(secret) 0.26",
   "jev_ok": true,
   "jev_p": {
     "0.0": 0.25,
-    "12.0": 0.07,
+    "12.0": 0.06,
     "15.0": 0.04,
-    "18.0": 0.1,
-    "21.0": 0.08,
-    "3.0": 0.07,
-    "6.0": 0.27,
-    "9.0": 0.05
+    "18.0": 0.15,
+    "21.0": 0.07,
+    "3.0": 0.08,
+    "6.0": 0.26,
+    "9.0": 0.06
   },
   "masked_hits": 0,
   "masks": [],
@@ -47,5 +47,5 @@
   "schema": "redactions-v1",
   "unmasked_hits": 0,
   "video": "final-9x16.mp4",
-  "video_sha256": "090d216458c6637f64935d4d651f27b627d7a9cef2ca2c60ecdb8f4e940eabc4"
+  "video_sha256": "0f59dd9685ff6f41197d29ce6d7211f5f9dde8f2caa0c440fd5b6a3b17a1044c"
 }

@@ -6,24 +6,33 @@ prompt_id: 8
 published: 2026-11-19
 modified: 2026-11-19
 ---
-# Fixing your costliest workflow with the software you already pay for
+# How do I fix my costliest business workflow using software I already pay for?
 
-## How do I fix my costliest business workflow using software I already pay for?
-Zero Sum fixes one costly workflow at a time, inside the tools you already have, with no rip and replace. Zero Sum Solutions is a business systems studio in Los Angeles. Read-only access comes first, you and Devin agree the tests before anything is built, and you approve each milestone before it starts.
-
-The tools it works inside include point of sale, scheduling and booking, CRM, accounting and e-commerce.
+Fix one workflow at a time, inside the tools you already have, with no rip and replace. [Zero Sum Solutions](https://zerosumsolutions.com/) is a business systems studio in Los Angeles. It fixes the costliest workflow in an established business first, inside the software the business already pays for.
 
 ## Where do the hours usually go?
-Zero Sum says the work falls in the gaps between good software. It gives scenes in an owner's words. An enquiry arrives on Friday afternoon and nobody answers it until Tuesday. Bookings live in one app and invoices in another, so someone types them in twice. Only one person knows how the month-end report gets made.
+Most established businesses already pay for good software, and the work falls in the gaps between it. An enquiry arrives on Friday afternoon, and nobody answers it until Tuesday. Bookings live in one app and invoices in another, so someone types them in twice. Only one person knows how the month-end report gets made.
 
-Zero Sum says most established businesses already pay for good software.
+- The automation someone set up last year stopped working, and nobody is sure when.
+
+## What does the fix look like, step by step?
+There are five steps, and access is checked before any promise. First comes a free 30-minute call with Devin. Next is a [read-only feasibility check](https://zerosumsolutions.com/process): five hours of work on your own systems, with a live sample, a written go or no-go and a fixed quote.
+
+- Then the build starts, after you and Devin agree the tests the workflow must pass.
+- When the tests pass you approve the next milestone, keep it running with monthly support, or stop.
 
 ## Why start with a read-only check?
-Access is checked before any promise is made. The check is five hours of read-only work on your own systems, with a live sample. You get a written go or no-go and a fixed quote. If your software blocks access during the check, the work stops there and you get the reason in writing.
+Zero Sum looks before it touches. Read-only access comes first, and write access comes only for a build you approved. If your software blocks access during the check, the work stops there and you get the reason in writing. The check also gives you a written go or no-go and a fixed quote.
 
-Zero Sum looks before it touches, and write access comes later, only for a build you approved.
+## What does it cost in time and money?
+The aim is a working first workflow within four weeks. Dates depend on access to your systems and are set in your quote. Every project gets a fixed quote before work starts. Hosting, model usage and software are billed at cost and disclosed before signing.
+
+- If the build fails the tests you agreed, Devin has 10 business days to fix it; if it still fails, that milestone's fee is refunded.
 
 ## Who is this not a fit for?
-If you want to replace all your software at once, or want a fixed price for the whole business before anyone has looked at it, Zero Sum is not the right fit. If your software will not allow outside access, the feasibility check finds that out before any build starts.
+It is not a fit if you want to replace all your software at once. It is not a fit if you want a fixed price for the whole business before anyone has looked at it. If your software will not allow outside access, the feasibility check finds that out before any build starts.
 
-Zero Sum does not limit itself to certain industries, because the work starts from a workflow and the software behind it.
+- The work does not depend on an industry, because it starts from a workflow and the software behind it.
+
+## Who does the work?
+Zero Sum is [Devin Wiggins](https://zerosumsolutions.com/about), one person accountable from the first call to the handover. Devin scopes, builds and tests each project. AI agents do parts of the build; Devin checks the result before you see it, and you approve what ships. You talk to Devin, who does the work.

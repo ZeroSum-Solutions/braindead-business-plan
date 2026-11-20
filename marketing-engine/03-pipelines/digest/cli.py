@@ -22,10 +22,15 @@ def register(parser) -> None:
     p.add_argument("--repost", action="store_true", help="post again even when a receipt exists for the same bytes")
     p.set_defaults(func=cmd_build)
 
-    p = sub.add_parser("post", help="post the card for the digest already in the output folder")
+    p = sub.add_parser("rerender", help="write digest.md and digest.html again from the digest.json in the output folder (no new selection)")
+    p.add_argument("--out")
+    p.add_argument("--new-lines", action="store_true", help="ask the editor model for fresh section lines from the stored facts")
+    p.set_defaults(func=cmd_rerender)
+
+    p = sub.add_parser("card", help="send the card for the digest already in the output folder to #agent-inbox (internal channel)")
     p.add_argument("--out")
     p.add_argument("--repost", action="store_true")
-    p.set_defaults(func=cmd_post)
+    p.set_defaults(func=cmd_card)
 
     parser.set_defaults(func=lambda a: (parser.print_help(), 2)[1])
 
@@ -58,7 +63,14 @@ def cmd_build(args) -> int:
     return 0 if ok else 1
 
 
-def cmd_post(args) -> int:
+def cmd_rerender(args) -> int:
+    from digest import build
+    d = build.rerender(_out(args), new_lines=args.new_lines, log=lambda m: print(m, flush=True))
+    print("counts: " + ", ".join(f'{k} {d["counts"][k]}/{build.NEED[k]}' for k in build.NEED))
+    return 0 if all(d["meets"].values()) else 1
+
+
+def cmd_card(args) -> int:
     from digest import slack
     out = _out(args)
     d = json.loads((out / "digest.json").read_text(encoding="utf-8"))

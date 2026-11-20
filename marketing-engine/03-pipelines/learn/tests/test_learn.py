@@ -265,7 +265,7 @@ class Pipeline(unittest.TestCase):
         (out / "dashboard.html").write_text(page)
         sc = spotcheck.run(self.store, out, rebuild=False)
         self.assertFalse(sc["ok"])
-        self.assertEqual([m["id"] for m in sc["mismatches"]], ["reh_posts"])
+        self.assertEqual(sorted(m["id"] for m in sc["mismatches"]), ["json:reh_posts", "reh_posts"])
 
     def test_h2_passes_and_fails_when_production_leads(self):
         rep = run_h2(self.store, self.out)
@@ -297,6 +297,224 @@ class Pipeline(unittest.TestCase):
         _, orphans = join_posts(s, rehearsal=True, now=NOW)
         self.assertEqual(len(orphans), 1)
         self.assertIn("no spec", orphans[0])
+
+
+def _fresh(prefix: str):
+    t = tempfile.TemporaryDirectory(prefix=prefix)
+    st = Store(Path(t.name) / "root")
+    st.ensure_files()
+    replay.run(st, log=lambda m: None)
+    return t, st
+
+
+def _jpost(pid, at, hold, *, platform="instagram", state="ok"):
+    from learn.join import JPost
+    return JPost({"id": pid, "platform": platform, "posted_at": at}, {"data": {"format": "f"}, "length_s": 30}, {},
+                 {"7d": {"state": state, "rows": [{"three_sec_hold": hold, "avg_watch_s": None, "views": 10}]}})
+
+
+class P11RFixes(unittest.TestCase):
+    """The P11R findings that live in learn: one test each, written to fail on the old code."""
+
+    def test_complementary_readings_fill_a_metric_one_reading_lacks(self):
+        from learn.join import JPost
+        p = JPost({"id": "p", "platform": "instagram", "posted_at": "2026-11-01T00:00:00Z"}, {}, {},
+                  {"7d": {"state": "ok", "rows": [{"views": 5, "three_sec_hold": None}, {"views": 5, "three_sec_hold": 0.4}]}})
+        self.assertEqual(p.metric("7d", "three_sec_hold")[:2], (0.4, "ok"))
+        self.assertEqual(p.metric("7d", "avg_watch_s")[1], "unavailable")
+
+    def test_lift_baseline_orders_by_utc_not_by_timestamp_text(self):
+        # text order of the first two is the reverse of their UTC order
+        later_text_earlier_utc = _jpost("b", "2026-11-02T01:00:00+00:00", 0.2)
+        earlier_text_later_utc = _jpost("a", "2026-11-01T23:00:00-08:00", 0.4)
+        others = [earlier_text_later_utc, later_text_earlier_utc, _jpost("c", "2026-11-03T00:00:00Z", 0.3), _jpost("d", "2026-11-04T00:00:00Z", 0.5)]
+        me = _jpost("z", "2026-11-05T00:00:00Z", 0.6)
+        r = lift.lift_for(me, others + [me], "7d", "three_sec_hold")
+        self.assertEqual(r["baseline_posts"], ["b", "a", "c", "d"])
+
+    def test_per_judge_correlation_shows_a_judge_the_panel_mean_hides(self):
+        from types import SimpleNamespace as NS
+
+        class FakeStore:
+            def current(self, table, rehearsal):
+                rows = []
+                for i in range(30):
+                    rows.append({"mean": float(i), "subject_id": f"p{i}", "judge": "up"})
+                    rows.append({"mean": float(29 - i), "subject_id": f"p{i}", "judge": "down"})
+                return rows
+        posts = [NS(id=f"p{i}", spec={}, post={}) for i in range(30)]
+        lifts = {f"p{i}": {"metrics": {"three_sec_hold": {"lift": 0.5 + i / 20}}} for i in range(30)}
+        r = calibrate.status(FakeStore(), posts, lifts, rehearsal=True)
+        self.assertIsNone(r["rho"])                                           # the panel mean has no spread: undefined
+        self.assertAlmostEqual(r["by_judge"]["up"]["rho"], 1.0)
+        self.assertAlmostEqual(r["by_judge"]["down"]["rho"], -1.0)
+        few = calibrate.status(FakeStore(), posts[:10], lifts, rehearsal=True)
+        self.assertEqual(few["by_judge"]["up"]["n_pairs"], 10)
+        self.assertIsNone(few["by_judge"]["up"]["rho"])
+        self.assertIn("not tuned", few["by_judge"]["up"]["line"])
+
+    def test_a_decided_week_keeps_its_bytes_and_a_changed_review_is_versioned(self):
+        t, st = _fresh("learn-decided-")
+        self.addCleanup(t.cleanup)
+        out = Path(t.name) / "o"
+        kw = dict(rehearsal=True, now=NOW, source_url="engine:test", rights_note="internal_rehearsal: test")
+        r1 = review.write(st, out, **kw)
+        row = st.current("reviews", rehearsal=True)[0]
+        st.append("reviews", {**{k: v for k, v in row.items() if k not in ("id", "created_at", "idempotency_key", "rehearsal")},
+                              "decided_by": "devin", "accepted_changes": [1, 2, 3], "supersedes": row["id"]}, rehearsal=True, idempotency_key="decide")
+        approved = (out / "monday.md").read_bytes()
+        approved_facts = (out / "review.facts.json").read_bytes()
+        (out / "monday.md").write_bytes(approved)
+        r2 = review.write(st, out, **dict(kw, now=NOW.replace(minute=7)))
+        self.assertFalse(r2["written"])                                       # unchanged content: no file is touched
+        self.assertEqual((out / "monday.md").read_bytes(), approved)
+        self.assertEqual((out / "review.facts.json").read_bytes(), approved_facts)
+        self.assertEqual(len(st.current("reviews", rehearsal=True)), 1)
+        # new rows change the review: the approved files stay, a versioned pair is written, a new undecided row asks again
+        before = (out / "monday.md").read_bytes()
+        mid = st.current("posts", rehearsal=True)
+        st.append("posts", {**{k: v for k, v in mid[0].items() if k not in ("id", "created_at", "idempotency_key", "rehearsal")},
+                            "posted_at": "2026-11-20T00:00:00Z", "data": {"native_id": "extra"}}, rehearsal=True, idempotency_key="extra-post")
+        r3 = review.write(st, out, **kw)
+        self.assertTrue(r3["written"])
+        self.assertTrue(r3["path"].endswith(".md") and "monday." in Path(r3["path"]).name)
+        self.assertEqual((out / "monday.md").read_bytes(), before)
+        revs = st.current("reviews", rehearsal=True)
+        self.assertEqual(sorted(bool(r.get("decided_by")) for r in revs), [False, True])
+        self.assertTrue(r1["written"])
+
+    def test_the_weekly_cohort_is_not_the_whole_history(self):
+        t, st = _fresh("learn-cohort-")
+        self.addCleanup(t.cleanup)
+        later = NOW.replace(day=19) + (datetime(2026, 12, 3, tzinfo=timezone.utc) - NOW)
+        live = review.build_facts(st, rehearsal=True, now=later)
+        self.assertEqual(live["cohort"]["n"], live["posts"])                  # the rehearsal replay set is labelled as the cohort
+        self.assertIn("rehearsal replay set", live["cohort"]["basis"])
+        # a live cohort takes only posts whose 7d read arrived in the 7 days before the review
+        posts, _ = join_posts(st, rehearsal=True, now=later)
+        c = review.cohort(posts, "7d", later, rehearsal=False)
+        self.assertEqual(c["post_ids"], [])
+        c2 = review.cohort(posts, "7d", datetime(2026, 11, 12, tzinfo=timezone.utc), rehearsal=False)
+        self.assertGreater(len(c2["post_ids"]), 0)
+        self.assertLess(len(c2["post_ids"]), len(posts))
+
+    def test_an_agreeing_second_source_does_not_change_a_total(self):
+        t, st = _fresh("learn-total-")
+        self.addCleanup(t.cleanup)
+        out = Path(t.name) / "o"
+        review.write(st, out, rehearsal=True, now=NOW, source_url="engine:test", rights_note="internal_rehearsal: test")
+        base = {f["id"]: f["value"] for f in dashboard.collect(st, CODE_ROOT, NOW)[0].items}
+        row = next(r for r in st.current("metrics", rehearsal=True) if r.get("window") == "7d" and (r.get("data") or {}).get("status") == "ok"
+                   and r.get("views") is not None)
+        dup = {k: v for k, v in row.items() if k not in ("id", "created_at", "idempotency_key", "rehearsal", "supersedes")}
+        dup.update(source="manual", captured_at=row["captured_at"].replace("Z", "Z"))
+        st.append("metrics", dup, rehearsal=True, idempotency_key="agree-2")
+        after = {f["id"]: f["value"] for f in dashboard.collect(st, CODE_ROOT, NOW)[0].items}
+        for k in base:
+            if k.startswith("reh_views7d_") or k == "reh_hold7d_instagram_mean":
+                self.assertEqual(base[k], after[k], k)
+        dashboard.build(st, CODE_ROOT, out, now=NOW)
+        self.assertTrue(spotcheck.run(st, out)["ok"])
+
+    def test_spotcheck_compares_json_and_monday_figures_not_only_the_page(self):
+        t, st = _fresh("learn-spot-")
+        self.addCleanup(t.cleanup)
+        out = Path(t.name) / "o"
+        review.write(st, out, rehearsal=True, now=NOW, source_url="engine:test", rights_note="internal_rehearsal: test")
+        dashboard.build(st, CODE_ROOT, out, now=NOW)
+        self.assertTrue(spotcheck.run(st, out)["ok"])
+        # a changed dashboard.json value fails
+        doc = json.loads((out / "dashboard.json").read_text())
+        for f in doc["figures"]:
+            if f["id"] == "reh_posts":
+                f["value"] = 999
+        (out / "dashboard.json").write_text(json.dumps(doc))
+        self.assertIn("json:reh_posts", [m["id"] for m in spotcheck.run(st, out, rebuild=False)["mismatches"]])
+        dashboard.build(st, CODE_ROOT, out, now=NOW)
+        # a Monday lift changed to 99.99 fails
+        md = (out / "monday.md").read_text()
+        m = re.search(r"\| (\d\.\d\d) \|", md)
+        (out / "monday.md").write_text(md.replace(m.group(0), "| 99.99 |", 1))
+        ids = [x["id"] for x in spotcheck.run(st, out, rebuild=False)["mismatches"]]
+        self.assertTrue(any(i.startswith("monday:") and ":three_sec_hold:" in i or ":avg_watch_s:" in i for i in ids), ids)
+
+    def test_spotcheck_survives_a_malformed_export(self):
+        t, st = _fresh("learn-export-")
+        self.addCleanup(t.cleanup)
+        out = Path(t.name) / "o"
+        review.write(st, out, rehearsal=True, now=NOW, source_url="engine:test", rights_note="internal_rehearsal: test")
+        for body in ("not json {", "[1, 2]", '{"as_of": "2026-11-19T00:00:00Z", "paid_pilots": -3, "booked_calls": 2}'):
+            (st.root / "data" / "business_export.json").write_text(body)
+            dashboard.build(st, CODE_ROOT, out, now=NOW)
+            sc = spotcheck.run(st, out)
+            self.assertTrue(sc["ok"], (body, sc["mismatches"]))
+        f = {x["id"]: x for x in json.loads((out / "dashboard.json").read_text())["figures"]}
+        self.assertEqual(f["biz_paid_pilots"]["display"], "unavailable")
+        self.assertEqual(f["biz_booked_calls"]["display"], "2")
+
+    def test_a_stale_export_and_its_problems_are_shown_beside_the_tiles(self):
+        t, st = _fresh("learn-stale-")
+        self.addCleanup(t.cleanup)
+        out = Path(t.name) / "o"
+        (st.root / "data" / "business_export.json").write_text(json.dumps({"as_of": "2026-10-01T00:00:00Z", "source": "test", "paid_pilots": 1, "booked_calls": "x"}))
+        review.write(st, out, rehearsal=True, now=NOW, source_url="engine:test", rights_note="internal_rehearsal: test")
+        dashboard.build(st, CODE_ROOT, out, now=NOW)
+        page = (out / "dashboard.html").read_text()
+        self.assertIn("STALE", page)
+        self.assertIn("booked_calls", page)                                   # the validation reason sits on the page
+        # the loader got the page's clock: the same file is fresh on 2026-10-02
+        dashboard.build(st, CODE_ROOT, out, now=datetime(2026, 10, 2, tzinfo=timezone.utc))
+        self.assertNotIn("STALE", (out / "dashboard.html").read_text())
+
+    def test_with_no_citation_observed_the_headline_is_unavailable_not_zero(self):
+        t, st = _fresh("learn-cite-")
+        self.addCleanup(t.cleanup)
+        f = {x["id"]: x for x in dashboard.collect(st, CODE_ROOT, NOW)[0].items}
+        self.assertIsNone(f["cite_prompts_cited"]["value"])
+        self.assertEqual(f["cite_prompts_cited"]["display"], "unavailable")
+        self.assertEqual(f["cite_prompts_observed"]["display"], "0")          # coverage is its own figure
+
+    def test_a_registered_experiment_is_reported_against_its_stop_rule_not_replaced(self):
+        t, st = _fresh("learn-exp-")
+        self.addCleanup(t.cleanup)
+        facts = review.build_facts(st, rehearsal=True, now=NOW)
+        e = facts["experiment"]
+        review.write(st, Path(t.name) / "o", rehearsal=True, now=NOW, source_url="engine:test", rights_note="internal_rehearsal: test")
+        row = st.current("experiments", rehearsal=True)[0]
+        st.append("experiments", {**{k: v for k, v in row.items() if k not in ("id", "created_at", "idempotency_key", "rehearsal")},
+                                  "status": "running", "started_at": "2026-10-20T00:00:00Z", "supersedes": row["id"]}, rehearsal=True, idempotency_key="start")
+        f2 = review.build_facts(st, rehearsal=True, now=NOW)
+        self.assertTrue(f2["experiment"].get("existing"))                    # nothing new is proposed over a running one
+        self.assertEqual(f2["experiment"]["variable"], e["variable"])
+        self.assertEqual(len(f2["experiments_progress"]), 1)
+        self.assertIn("status running", f2["experiments_progress"][0]["line"])
+        self.assertIn("running", review.render_md(f2))
+
+    def test_hostile_text_is_inert_in_the_review(self):
+        for bad in ('<img src=x onerror=alert(1)>', "[click](http://evil.example)", "# heading", "*bold* `code` ~~x~~", "a|b\nc"):
+            out = review._md(bad)
+            self.assertNotIn("<", out)
+            self.assertNotRegex(out, r"(?<!\\)[\[\]`*~|]")
+            self.assertNotIn("\n", out)
+        self.assertEqual(review._md("pst_ab12_cd"), "pst_ab12_cd")           # an identifier keeps its underscores
+        g = {"n": 2, "all": {"ending_type": "<b>x</b>"}, "most": {}, "blocks_all": ["[a](b)"]}
+        line = review._shared_line(g, "winners")
+        self.assertNotIn("<b>", line)
+        self.assertIn("&lt;b&gt;", line)
+
+    def test_h2_accepts_an_empty_live_week(self):
+        t = tempfile.TemporaryDirectory(prefix="learn-live-")
+        self.addCleanup(t.cleanup)
+        st = Store(Path(t.name) / "root")
+        st.ensure_files()
+        out = Path(t.name) / "o"
+        review.write(st, out, rehearsal=False, now=NOW, source_url="engine:test", rights_note="derived from the engine's own rows")
+        dashboard.build(st, CODE_ROOT, out, now=NOW)
+        rep = run_h2(st, out, spot=False)
+        bad = [c for c in rep["checks"] if not c["ok"]]
+        self.assertEqual(bad, [], bad)
+        f = json.loads((out / "review.facts.json").read_text())
+        self.assertEqual((f["store"], f["winners"], f["losers"]), ("live", [], []))
 
 
 if __name__ == "__main__":

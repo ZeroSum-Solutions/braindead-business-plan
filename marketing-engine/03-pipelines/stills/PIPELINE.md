@@ -38,7 +38,7 @@ from the handoff folder (BRIEF rule 6).
 
 | Gate | Rule |
 |---|---|
-| files | nine PNGs at the stated size; sha256 equals `audit.json` and `alt.json`; any change after the audit fails |
+| files | nine PNGs at the stated size; sha256 equals `audit.json` and `alt.json`; any change after the audit fails. A bad file is recorded and the other gates still run on every readable slide, so one broken cover cannot hide a slide's failure |
 | beat is clean | the beat passes HG7 and every cover layout variable is a plain value (no CSS, no `$`, no pseudo-element text); `build` refuses a bad beat before it writes a file |
 | words | 30 words or fewer on each slide (kicker and slide number count) |
 | text size | every text run is 40 px or more and sits inside a `data-role` block |

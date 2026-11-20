@@ -1,7 +1,10 @@
 """One experiment per Monday review, with a stop rule (SPEC 5). Organic posts: the comparison is a pointer, not a proof."""
 from __future__ import annotations
 
+import statistics
 from datetime import timedelta
+
+from measure.windows import parse_ts, valid_ts
 
 from _lib.data import Store
 
@@ -53,6 +56,8 @@ def record(store: Store, exp: dict, *, rehearsal: bool, source_url: str, rights_
     supersedes the earlier undecided one (an append-only store keeps the old row). A week whose experiment a person has
     already decided is left alone: nothing is proposed over a decision."""
     from _lib import hashing
+    if exp.get("existing"):                       # a registered experiment is already running: nothing new is proposed over it
+        return {"id": exp["id"]}
     week_rows = [r for r in store.current("experiments", rehearsal=rehearsal) if r.get("week") == exp["week"]]
     decided = [r for r in week_rows if r.get("status") != "proposed"]
     if decided:
@@ -66,3 +71,72 @@ def record(store: Store, exp: dict, *, rehearsal: bool, source_url: str, rights_
     if week_rows and store.find_idem("experiments", key, rehearsal=rehearsal) is None:
         row["supersedes"] = week_rows[-1]["id"]
     return store.append("experiments", row, rehearsal=rehearsal, idempotency_key=key).row
+
+
+# ---- registered experiments: progress against the stop rule ------------------------------------------------------
+def running(store: Store, *, rehearsal: bool) -> list[dict]:
+    """Experiments a person has started and not stopped. A new one is not proposed while one runs."""
+    return [r for r in store.current("experiments", rehearsal=rehearsal) if r.get("status") == "running"]
+
+
+def as_facts(row: dict) -> dict:
+    d = row.get("data") or {}
+    return {"existing": True, "id": row["id"], "variable": row["variable"], "arm_a": d.get("arm_a"), "arm_b": d.get("arm_b"),
+            "hypothesis": row.get("hypothesis") or "", "stop_rule": row.get("stop_rule") or "", "status": row["status"], "week": row.get("week"),
+            "ends_by": d.get("ends_by"), "basis": d.get("basis") or "", "metric": d.get("metric") or METRIC_FOR.get(row["variable"], "three_sec_hold")}
+
+
+def progress(row: dict, posts: list, lifts: dict, now) -> dict:
+    """Where one registered experiment stands against its own stop rule, computed from the posts' lifts."""
+    d = row.get("data") or {}
+    var, a, b = row["variable"], d.get("arm_a"), d.get("arm_b")
+    if row.get("status") == "proposed":
+        return {"id": row["id"], "variable": var, "arm_a": a, "arm_b": b, "status": "proposed", "week": row.get("week"), "n_a": 0, "n_b": 0,
+                "stop_met": False, "stops": [], "result": None,
+                "line": f"Experiment {row['id']} ({var}: {a} against {b}) was proposed for week {row.get('week')} and no person has started it. Nothing is counted against its stop rule."}
+    metric = d.get("metric") or METRIC_FOR.get(var, "three_sec_hold")
+    started = parse_ts(row["started_at"]) if valid_ts(row.get("started_at")) else None
+    arms: dict[str, list[float]] = {a: [], b: []}
+    for p in sorted(posts, key=lambda p: (p.dt, p.id)):
+        if started and p.dt < started:
+            continue
+        tok = p.tokens().get(var)
+        lf = ((lifts.get(p.id) or {}).get("metrics", {}).get(metric) or {}).get("lift")
+        if tok in arms and lf is not None:
+            arms[tok].append(lf)
+    na, nb = len(arms[a]), len(arms[b])
+    ends = d.get("ends_by")
+    stops = []
+    if min(na, nb) >= ARM_POSTS:
+        stops.append(f"{ARM_POSTS} posts per arm read at 7d")
+    if ends and now.date().isoformat() >= ends:
+        stops.append(f"end date {ends} reached")
+    dropped = [arm for arm, v in arms.items() if len(v) >= EARLY_STOP_POSTS and all(x <= LOSE_AT for x in v[:EARLY_STOP_POSTS])]
+    for arm in dropped:
+        stops.append(f"arm {arm} dropped (first {EARLY_STOP_POSTS} posts all at lift {LOSE_AT} or below)")
+    result = None
+    if stops and row.get("status") == "running":
+        ma = statistics.median(arms[a][:ARM_POSTS]) if arms[a] else None
+        mb = statistics.median(arms[b][:ARM_POSTS]) if arms[b] else None
+        pairs = list(zip(arms[a][:ARM_POSTS], arms[b][:ARM_POSTS]))
+        if ma is None or mb is None or not pairs:
+            result = "no difference: an arm has no read"
+        else:
+            lead, trail = (a, b) if ma >= mb else (b, a)
+            wins = sum(1 for x, y in pairs if (x > y if lead == a else y > x))
+            result = (f"{lead} wins: median lift {max(ma, mb):.2f} against {min(ma, mb):.2f}, ahead in {wins} of {len(pairs)} pairs"
+                      if abs(ma - mb) >= MIN_GAP and wins >= ARM_POSTS - 1 else
+                      f"no difference: median lift {ma:.2f} against {mb:.2f}, the first arm ahead in {sum(1 for x, y in pairs if x > y)} of {len(pairs)} pairs")
+    line = (f"Experiment {row['id']} ({var}: {a} against {b}), status {row.get('status')}: {na} of {ARM_POSTS} posts read in arm {a}, {nb} of {ARM_POSTS} in arm {b}. "
+            + (("Stop rule met: " + "; ".join(stops) + ". Result: " + (result or "a person records it") + ". A person ends it and records the result.") if stops else "Stop rule not met yet."))
+    return {"id": row["id"], "variable": var, "arm_a": a, "arm_b": b, "status": row.get("status"), "week": row.get("week"), "n_a": na, "n_b": nb,
+            "stop_met": bool(stops), "stops": stops, "result": result, "line": line}
+
+
+def progress_all(store: Store, posts: list, lifts: dict, now, *, week: str, rehearsal: bool) -> list[dict]:
+    """Every experiment row from an earlier week, and every started one: a stop rule is checked, not just written down."""
+    out = []
+    for r in store.current("experiments", rehearsal=rehearsal):
+        if r.get("status") in ("running", "stopped", "done") or r.get("week") != week:
+            out.append(progress(r, posts, lifts, now))
+    return out

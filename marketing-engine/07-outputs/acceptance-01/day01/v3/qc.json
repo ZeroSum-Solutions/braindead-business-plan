@@ -8,13 +8,13 @@
         1209
       ],
       "bg_lum_p95": 0.004,
-      "contrast": 4.91,
+      "contrast": 4.93,
       "contrast_white": 19.45,
-      "fg_lum_p5": 0.2151,
+      "fg_lum_p5": 0.2163,
       "rows": 2,
       "t": 1.512,
-      "text_px": 9854,
-      "violet_px": 1940
+      "text_px": 9845,
+      "violet_px": 1936
     },
     {
       "bbox": [
@@ -24,13 +24,13 @@
         1198
       ],
       "bg_lum_p95": 0.0015,
-      "contrast": 4.66,
+      "contrast": 4.69,
       "contrast_white": 20.38,
-      "fg_lum_p5": 0.1902,
+      "fg_lum_p5": 0.1914,
       "rows": 1,
       "t": 2.697,
-      "text_px": 6988,
-      "violet_px": 2514
+      "text_px": 6994,
+      "violet_px": 2510
     },
     {
       "bbox": [
@@ -40,13 +40,13 @@
         1210
       ],
       "bg_lum_p95": 0.0015,
-      "contrast": 4.91,
+      "contrast": 4.89,
       "contrast_white": 20.38,
-      "fg_lum_p5": 0.2029,
+      "fg_lum_p5": 0.2021,
       "rows": 1,
       "t": 3.687,
       "text_px": 7691,
-      "violet_px": 2053
+      "violet_px": 2057
     },
     {
       "bbox": [
@@ -56,13 +56,13 @@
         1198
       ],
       "bg_lum_p95": 0.0012,
-      "contrast": 5.08,
+      "contrast": 5.05,
       "contrast_white": 20.5,
-      "fg_lum_p5": 0.2099,
+      "fg_lum_p5": 0.2086,
       "rows": 1,
       "t": 4.72,
-      "text_px": 8291,
-      "violet_px": 1849
+      "text_px": 8295,
+      "violet_px": 1852
     },
     {
       "bbox": [
@@ -72,13 +72,13 @@
         1209
       ],
       "bg_lum_p95": 0.0012,
-      "contrast": 4.94,
+      "contrast": 4.95,
       "contrast_white": 20.5,
-      "fg_lum_p5": 0.2029,
+      "fg_lum_p5": 0.2038,
       "rows": 1,
       "t": 6.037,
-      "text_px": 5660,
-      "violet_px": 2849
+      "text_px": 5659,
+      "violet_px": 2850
     },
     {
       "bbox": [
@@ -87,14 +87,14 @@
         659,
         1211
       ],
-      "bg_lum_p95": 0.0012,
-      "contrast": 5.07,
-      "contrast_white": 20.5,
-      "fg_lum_p5": 0.2096,
+      "bg_lum_p95": 0.004,
+      "contrast": 4.53,
+      "contrast_white": 19.45,
+      "fg_lum_p5": 0.1944,
       "rows": 1,
       "t": 6.725,
       "text_px": 10015,
-      "violet_px": 1798
+      "violet_px": 1799
     },
     {
       "bbox": [
@@ -103,14 +103,14 @@
         400,
         1208
       ],
-      "bg_lum_p95": 0.0012,
-      "contrast": 5.67,
-      "contrast_white": 20.5,
-      "fg_lum_p5": 0.2402,
+      "bg_lum_p95": 0.0014,
+      "contrast": 5.64,
+      "contrast_white": 20.43,
+      "fg_lum_p5": 0.2396,
       "rows": 1,
       "t": 7.713,
-      "text_px": 4958,
-      "violet_px": 3816
+      "text_px": 4955,
+      "violet_px": 3817
     },
     {
       "bbox": [
@@ -119,13 +119,13 @@
         707,
         1197
       ],
-      "bg_lum_p95": 0.0012,
-      "contrast": 5.34,
-      "contrast_white": 20.5,
-      "fg_lum_p5": 0.2237,
+      "bg_lum_p95": 0.0127,
+      "contrast": 4.1,
+      "contrast_white": 16.75,
+      "fg_lum_p5": 0.2068,
       "rows": 1,
       "t": 8.613,
-      "text_px": 10182,
+      "text_px": 10186,
       "violet_px": 1567
     },
     {
@@ -135,14 +135,14 @@
         441,
         1210
       ],
-      "bg_lum_p95": 0.0012,
-      "contrast": 4.46,
-      "contrast_white": 20.5,
-      "fg_lum_p5": 0.1785,
+      "bg_lum_p95": 0.0018,
+      "contrast": 4.41,
+      "contrast_white": 20.29,
+      "fg_lum_p5": 0.1781,
       "rows": 1,
       "t": 10.033,
-      "text_px": 4857,
-      "violet_px": 2412
+      "text_px": 4852,
+      "violet_px": 2408
     },
     {
       "bbox": [
@@ -151,14 +151,14 @@
         673,
         1197
       ],
-      "bg_lum_p95": 0.0015,
-      "contrast": 4.97,
-      "contrast_white": 20.38,
-      "fg_lum_p5": 0.2061,
+      "bg_lum_p95": 0.0034,
+      "contrast": 4.69,
+      "contrast_white": 19.66,
+      "fg_lum_p5": 0.2007,
       "rows": 1,
       "t": 10.772,
-      "text_px": 9072,
-      "violet_px": 2287
+      "text_px": 9059,
+      "violet_px": 2279
     },
     {
       "bbox": [
@@ -167,14 +167,14 @@
         633,
         1198
       ],
-      "bg_lum_p95": 0.0012,
-      "contrast": 4.87,
-      "contrast_white": 20.5,
-      "fg_lum_p5": 0.1995,
+      "bg_lum_p95": 0.0051,
+      "contrast": 4.44,
+      "contrast_white": 19.07,
+      "fg_lum_p5": 0.1946,
       "rows": 2,
       "t": 11.76,
-      "text_px": 12459,
-      "violet_px": 3339
+      "text_px": 12465,
+      "violet_px": 3336
     },
     {
       "bbox": [
@@ -183,14 +183,14 @@
         684,
         1209
       ],
-      "bg_lum_p95": 0.0015,
-      "contrast": 4.95,
-      "contrast_white": 20.38,
-      "fg_lum_p5": 0.2052,
+      "bg_lum_p95": 0.0089,
+      "contrast": 4.16,
+      "contrast_white": 17.82,
+      "fg_lum_p5": 0.1954,
       "rows": 1,
       "t": 12.979,
-      "text_px": 9473,
-      "violet_px": 2883
+      "text_px": 9483,
+      "violet_px": 2890
     },
     {
       "bbox": [
@@ -199,14 +199,14 @@
         686,
         1209
       ],
-      "bg_lum_p95": 0.0015,
-      "contrast": 5.15,
-      "contrast_white": 20.38,
-      "fg_lum_p5": 0.2153,
+      "bg_lum_p95": 0.0095,
+      "contrast": 4.13,
+      "contrast_white": 17.65,
+      "fg_lum_p5": 0.1955,
       "rows": 1,
       "t": 13.983,
-      "text_px": 9819,
-      "violet_px": 1904
+      "text_px": 9821,
+      "violet_px": 1903
     },
     {
       "bbox": [
@@ -215,14 +215,14 @@
         536,
         1197
       ],
-      "bg_lum_p95": 0.0012,
-      "contrast": 4.38,
-      "contrast_white": 20.5,
-      "fg_lum_p5": 0.1741,
+      "bg_lum_p95": 0.0027,
+      "contrast": 4.27,
+      "contrast_white": 19.93,
+      "fg_lum_p5": 0.1752,
       "rows": 1,
       "t": 14.983,
-      "text_px": 6690,
-      "violet_px": 4319
+      "text_px": 6693,
+      "violet_px": 4322
     },
     {
       "bbox": [
@@ -237,8 +237,8 @@
       "fg_lum_p5": 0.1885,
       "rows": 1,
       "t": 15.787,
-      "text_px": 9053,
-      "violet_px": 3112
+      "text_px": 9062,
+      "violet_px": 3114
     },
     {
       "bbox": [
@@ -250,11 +250,11 @@
       "bg_lum_p95": 0.0015,
       "contrast": 5.72,
       "contrast_white": 20.38,
-      "fg_lum_p5": 0.2448,
+      "fg_lum_p5": 0.2444,
       "rows": 1,
       "t": 16.857,
-      "text_px": 4011,
-      "violet_px": 3986
+      "text_px": 4008,
+      "violet_px": 3981
     },
     {
       "bbox": [
@@ -269,7 +269,7 @@
       "fg_lum_p5": 0.2187,
       "rows": 2,
       "t": 17.277,
-      "text_px": 11955,
+      "text_px": 11951,
       "violet_px": 2182
     },
     {
@@ -280,29 +280,29 @@
         1198
       ],
       "bg_lum_p95": 0.0015,
-      "contrast": 5.25,
+      "contrast": 5.27,
       "contrast_white": 20.38,
-      "fg_lum_p5": 0.2207,
+      "fg_lum_p5": 0.2212,
       "rows": 1,
       "t": 18.69,
-      "text_px": 11071,
-      "violet_px": 1230
+      "text_px": 11070,
+      "violet_px": 1220
     },
     {
       "bbox": [
-        122,
-        1078,
+        123,
+        1079,
         619,
-        1196
+        1197
       ],
-      "bg_lum_p95": 0.007,
-      "contrast": 4.62,
-      "contrast_white": 18.42,
-      "fg_lum_p5": 0.2135,
+      "bg_lum_p95": 0.0068,
+      "contrast": 4.26,
+      "contrast_white": 18.49,
+      "fg_lum_p5": 0.1922,
       "rows": 2,
-      "t": 19.937,
-      "text_px": 12564,
-      "violet_px": 3152
+      "t": 19.96,
+      "text_px": 12163,
+      "violet_px": 2850
     },
     {
       "bbox": [
@@ -311,14 +311,14 @@
         290,
         1196
       ],
-      "bg_lum_p95": 0.0083,
-      "contrast": 4.2,
-      "contrast_white": 18.01,
-      "fg_lum_p5": 0.1948,
+      "bg_lum_p95": 0.0082,
+      "contrast": 4.41,
+      "contrast_white": 18.03,
+      "fg_lum_p5": 0.207,
       "rows": 1,
-      "t": 20.823,
-      "text_px": 2705,
-      "violet_px": 2705
+      "t": 20.85,
+      "text_px": 2774,
+      "violet_px": 2774
     }
   ],
   "caption_frames": [
@@ -330,13 +330,13 @@
         1209
       ],
       "bg_lum_p95": 0.0034,
-      "contrast": 5.71,
+      "contrast": 5.72,
       "contrast_white": 19.66,
-      "fg_lum_p5": 0.2549,
+      "fg_lum_p5": 0.2555,
       "rows": 2,
       "t": 0.794,
-      "text_px": 11304,
-      "violet_px": 3385
+      "text_px": 11290,
+      "violet_px": 3370
     },
     {
       "bbox": [
@@ -346,13 +346,13 @@
         1208
       ],
       "bg_lum_p95": 0.0046,
-      "contrast": 6.2,
+      "contrast": 6.21,
       "contrast_white": 19.23,
-      "fg_lum_p5": 0.2888,
+      "fg_lum_p5": 0.2889,
       "rows": 2,
       "t": 1.974,
-      "text_px": 9936,
-      "violet_px": 4509
+      "text_px": 9939,
+      "violet_px": 4510
     },
     {
       "bbox": [
@@ -362,13 +362,13 @@
         1196
       ],
       "bg_lum_p95": 0.0015,
-      "contrast": 5.9,
+      "contrast": 5.89,
       "contrast_white": 20.38,
-      "fg_lum_p5": 0.2539,
+      "fg_lum_p5": 0.2533,
       "rows": 1,
       "t": 3.062,
-      "text_px": 7597,
-      "violet_px": 4183
+      "text_px": 7596,
+      "violet_px": 4182
     },
     {
       "bbox": [
@@ -378,13 +378,13 @@
         1208
       ],
       "bg_lum_p95": 0.0015,
-      "contrast": 5.87,
+      "contrast": 5.88,
       "contrast_white": 20.38,
-      "fg_lum_p5": 0.2526,
+      "fg_lum_p5": 0.253,
       "rows": 1,
       "t": 4.074,
-      "text_px": 7817,
-      "violet_px": 5262
+      "text_px": 7815,
+      "violet_px": 5258
     },
     {
       "bbox": [
@@ -396,11 +396,11 @@
       "bg_lum_p95": 0.0012,
       "contrast": 6.04,
       "contrast_white": 20.5,
-      "fg_lum_p5": 0.2592,
+      "fg_lum_p5": 0.2595,
       "rows": 1,
       "t": 5.248,
-      "text_px": 8692,
-      "violet_px": 1827
+      "text_px": 8693,
+      "violet_px": 1828
     },
     {
       "bbox": [
@@ -410,13 +410,13 @@
         1208
       ],
       "bg_lum_p95": 0.0012,
-      "contrast": 5.97,
+      "contrast": 5.98,
       "contrast_white": 20.5,
-      "fg_lum_p5": 0.2558,
+      "fg_lum_p5": 0.2564,
       "rows": 1,
       "t": 6.251,
-      "text_px": 6032,
-      "violet_px": 1957
+      "text_px": 6033,
+      "violet_px": 1958
     },
     {
       "bbox": [
@@ -425,30 +425,30 @@
         659,
         1208
       ],
-      "bg_lum_p95": 0.0012,
-      "contrast": 5.98,
-      "contrast_white": 20.5,
-      "fg_lum_p5": 0.2562,
+      "bg_lum_p95": 0.0081,
+      "contrast": 5.25,
+      "contrast_white": 18.07,
+      "fg_lum_p5": 0.2552,
       "rows": 1,
       "t": 7.089,
-      "text_px": 10282,
-      "violet_px": 5149
+      "text_px": 10296,
+      "violet_px": 5159
     },
     {
       "bbox": [
         124,
         1146,
-        400,
+        401,
         1208
       ],
-      "bg_lum_p95": 0.0012,
-      "contrast": 5.9,
-      "contrast_white": 20.5,
-      "fg_lum_p5": 0.252,
+      "bg_lum_p95": 0.0014,
+      "contrast": 5.87,
+      "contrast_white": 20.43,
+      "fg_lum_p5": 0.2517,
       "rows": 1,
       "t": 8.033,
-      "text_px": 4971,
-      "violet_px": 3831
+      "text_px": 4967,
+      "violet_px": 3829
     },
     {
       "bbox": [
@@ -457,13 +457,13 @@
         707,
         1196
       ],
-      "bg_lum_p95": 0.0012,
-      "contrast": 6.03,
-      "contrast_white": 20.5,
-      "fg_lum_p5": 0.2587,
+      "bg_lum_p95": 0.0126,
+      "contrast": 4.91,
+      "contrast_white": 16.77,
+      "fg_lum_p5": 0.2575,
       "rows": 1,
       "t": 9.193,
-      "text_px": 10428,
+      "text_px": 10435,
       "violet_px": 2045
     },
     {
@@ -473,14 +473,14 @@
         441,
         1208
       ],
-      "bg_lum_p95": 0.0012,
-      "contrast": 5.99,
-      "contrast_white": 20.5,
-      "fg_lum_p5": 0.257,
+      "bg_lum_p95": 0.0018,
+      "contrast": 5.92,
+      "contrast_white": 20.29,
+      "fg_lum_p5": 0.2564,
       "rows": 1,
       "t": 10.272,
       "text_px": 5585,
-      "violet_px": 2311
+      "violet_px": 2312
     },
     {
       "bbox": [
@@ -489,14 +489,14 @@
         673,
         1196
       ],
-      "bg_lum_p95": 0.0012,
-      "contrast": 5.95,
-      "contrast_white": 20.5,
+      "bg_lum_p95": 0.0061,
+      "contrast": 5.43,
+      "contrast_white": 18.72,
       "fg_lum_p5": 0.2546,
       "rows": 1,
       "t": 11.136,
-      "text_px": 9094,
-      "violet_px": 3572
+      "text_px": 9096,
+      "violet_px": 3575
     },
     {
       "bbox": [
@@ -505,14 +505,14 @@
         633,
         1195
       ],
-      "bg_lum_p95": 0.0012,
-      "contrast": 8.82,
-      "contrast_white": 20.5,
-      "fg_lum_p5": 0.4018,
+      "bg_lum_p95": 0.0048,
+      "contrast": 8.17,
+      "contrast_white": 19.16,
+      "fg_lum_p5": 0.3978,
       "rows": 2,
       "t": 12.239,
-      "text_px": 13205,
-      "violet_px": 3196
+      "text_px": 13209,
+      "violet_px": 3440
     },
     {
       "bbox": [
@@ -521,13 +521,13 @@
         684,
         1208
       ],
-      "bg_lum_p95": 0.0015,
-      "contrast": 5.98,
-      "contrast_white": 20.38,
-      "fg_lum_p5": 0.258,
+      "bg_lum_p95": 0.0089,
+      "contrast": 5.22,
+      "contrast_white": 17.82,
+      "fg_lum_p5": 0.2575,
       "rows": 1,
       "t": 13.351,
-      "text_px": 9948,
+      "text_px": 9958,
       "violet_px": 2130
     },
     {
@@ -537,14 +537,14 @@
         686,
         1208
       ],
-      "bg_lum_p95": 0.0012,
-      "contrast": 5.99,
-      "contrast_white": 20.5,
-      "fg_lum_p5": 0.2567,
+      "bg_lum_p95": 0.0089,
+      "contrast": 5.18,
+      "contrast_white": 17.81,
+      "fg_lum_p5": 0.2552,
       "rows": 1,
       "t": 14.353,
-      "text_px": 10051,
-      "violet_px": 3858
+      "text_px": 10063,
+      "violet_px": 3868
     },
     {
       "bbox": [
@@ -553,14 +553,14 @@
         536,
         1196
       ],
-      "bg_lum_p95": 0.0012,
-      "contrast": 5.9,
-      "contrast_white": 20.5,
-      "fg_lum_p5": 0.252,
+      "bg_lum_p95": 0.0027,
+      "contrast": 5.72,
+      "contrast_white": 19.93,
+      "fg_lum_p5": 0.2515,
       "rows": 1,
       "t": 15.255,
-      "text_px": 7290,
-      "violet_px": 4846
+      "text_px": 7267,
+      "violet_px": 4833
     },
     {
       "bbox": [
@@ -575,8 +575,8 @@
       "fg_lum_p5": 0.3009,
       "rows": 1,
       "t": 16.192,
-      "text_px": 9512,
-      "violet_px": 2626
+      "text_px": 9509,
+      "violet_px": 2625
     },
     {
       "bbox": [
@@ -586,13 +586,13 @@
         1208
       ],
       "bg_lum_p95": 0.0015,
-      "contrast": 5.78,
+      "contrast": 5.76,
       "contrast_white": 20.38,
-      "fg_lum_p5": 0.248,
+      "fg_lum_p5": 0.2468,
       "rows": 1,
       "t": 16.937,
-      "text_px": 4013,
-      "violet_px": 3989
+      "text_px": 4011,
+      "violet_px": 3985
     },
     {
       "bbox": [
@@ -607,8 +607,8 @@
       "fg_lum_p5": 0.258,
       "rows": 2,
       "t": 17.854,
-      "text_px": 12116,
-      "violet_px": 3432
+      "text_px": 12112,
+      "violet_px": 3425
     },
     {
       "bbox": [
@@ -618,13 +618,13 @@
         1196
       ],
       "bg_lum_p95": 0.0015,
-      "contrast": 7.34,
+      "contrast": 7.28,
       "contrast_white": 20.38,
-      "fg_lum_p5": 0.3281,
+      "fg_lum_p5": 0.325,
       "rows": 1,
-      "t": 19.184,
-      "text_px": 11197,
-      "violet_px": 4119
+      "t": 19.195,
+      "text_px": 11200,
+      "violet_px": 4103
     },
     {
       "bbox": [
@@ -634,13 +634,13 @@
         1196
       ],
       "bg_lum_p95": 0.007,
-      "contrast": 5.9,
+      "contrast": 6.89,
       "contrast_white": 18.42,
-      "fg_lum_p5": 0.2864,
+      "fg_lum_p5": 0.3429,
       "rows": 2,
-      "t": 20.25,
-      "text_px": 12811,
-      "violet_px": 3944
+      "t": 20.275,
+      "text_px": 12840,
+      "violet_px": 3969
     },
     {
       "bbox": [
@@ -650,13 +650,13 @@
         1195
       ],
       "bg_lum_p95": 0.0083,
-      "contrast": 4.73,
+      "contrast": 4.76,
       "contrast_white": 18.01,
-      "fg_lum_p5": 0.2257,
+      "fg_lum_p5": 0.2275,
       "rows": 1,
-      "t": 21.068,
-      "text_px": 2962,
-      "violet_px": 2943
+      "t": 21.095,
+      "text_px": 2965,
+      "violet_px": 2948
     }
   ],
   "caption_ocr": [
@@ -703,7 +703,7 @@
       "want": "We are building it"
     },
     {
-      "got": "in public,",
+      "got": "In public,",
       "i": 7,
       "score": 1.0,
       "want": "in public,"
@@ -739,7 +739,7 @@
       "want": "Every line you see"
     },
     {
-      "got": "Is real output from",
+      "got": "is real output from",
       "i": 13,
       "score": 1.0,
       "want": "is real output from"
@@ -787,7 +787,7 @@
       "want": "next?"
     }
   ],
-  "checked_at": "2026-11-19T15:16:14Z",
+  "checked_at": "2026-11-19T22:44:47Z",
   "checks": [
     {
       "detail": "",
@@ -857,7 +857,7 @@
       "name": "video 8-12 Mbps (SPEC step 12)",
       "pass": true,
       "rubric": "D1",
-      "value": 9242398
+      "value": 8994355
     },
     {
       "detail": "",
@@ -867,7 +867,7 @@
       "name": "proxy 4 MB or less, 480 wide",
       "pass": true,
       "rubric": "D1",
-      "value": "1758422 bytes, 480x854"
+      "value": "1765978 bytes, 480x854"
     },
     {
       "detail": "",
@@ -907,7 +907,7 @@
       "name": "no dead air of 0.6 s or more (-50 dB) between the start and the last word",
       "pass": true,
       "rubric": "D2",
-      "value": "longest 0.04 s"
+      "value": "longest 0.07 s"
     },
     {
       "detail": "the question card holds on screen while the voice stops; it is not dead air in the talk",
@@ -917,7 +917,7 @@
       "name": "end card hold after the last word",
       "pass": true,
       "rubric": "D2",
-      "value": 1.49
+      "value": 1.47
     },
     {
       "detail": "[]",
@@ -947,7 +947,7 @@
       "name": "a visible change at least every 4 s",
       "pass": true,
       "rubric": "D2",
-      "value": "longest still stretch 4.00 s over 60 changes"
+      "value": "longest still stretch 3.83 s over 65 changes"
     },
     {
       "detail": "",
@@ -977,7 +977,7 @@
       "name": "caption offset against re-timed words (median, p95)",
       "pass": true,
       "rubric": "D3",
-      "value": "median 3 ms, p95 20 ms over 63 words"
+      "value": "median 7 ms, p95 20 ms over 63 words"
     },
     {
       "detail": "",
@@ -1077,7 +1077,7 @@
       "name": "caption text (white and brand violet, each at its own luminance) against the 95th-percentile background",
       "pass": true,
       "rubric": "D3",
-      "value": "worst 4.73:1 at t=21.068"
+      "value": "worst 4.76:1 at t=21.095"
     },
     {
       "detail": "[]",
@@ -1087,7 +1087,7 @@
       "name": "frames taken as each chunk arrives show one chunk (rows and text size)",
       "pass": true,
       "rubric": "D3",
-      "value": "20/20 clean (median text 9512 px)"
+      "value": "20/20 clean (median text 9509 px)"
     },
     {
       "detail": "",
@@ -1261,7 +1261,7 @@
       "name": "rule 1: no module in cut/ or qc/ imports a network client or names a posting host",
       "pass": true,
       "rubric": "D6",
-      "value": "25 files scanned, 0 hits"
+      "value": "26 files scanned, 0 hits"
     },
     {
       "detail": "[]",
@@ -1321,7 +1321,7 @@
       "name": "rule 9: nothing staged, nothing out of order",
       "pass": true,
       "rubric": "D6",
-      "value": "a rehearsal is staged by design and is marked not postable; 0/7 script lines carry an evidence_ref"
+      "value": "a rehearsal is staged by design and is marked not postable; 7/7 script lines carry an evidence_ref"
     },
     {
       "detail": "",
@@ -1331,7 +1331,7 @@
       "name": "rule 7: no AI avatar or AI-generated person on screen (Jev image judgment)",
       "pass": true,
       "rubric": "D6",
-      "value": "p=0.09"
+      "value": "p=0.10"
     },
     {
       "detail": "",
@@ -1347,11 +1347,11 @@
       "detail": "",
       "id": "sensitive.file",
       "level": "required",
-      "limit": "0554c7898c64",
+      "limit": "e9253548cf8a",
       "name": "the scan read this exact file (SHA-256)",
       "pass": true,
       "rubric": "D6",
-      "value": "0554c7898c64"
+      "value": "e9253548cf8a"
     },
     {
       "detail": "",
@@ -1371,7 +1371,7 @@
       "name": "Jev image check ran on every frame it was asked to",
       "pass": true,
       "rubric": "D6",
-      "value": "8 of 8 frames; 8 frames, highest p(secret) 0.29"
+      "value": "8 of 8 frames; 8 frames, highest p(secret) 0.34"
     },
     {
       "detail": "",
@@ -1422,7 +1422,7 @@
     },
     {
       "chunk": 0,
-      "e": 1.8,
+      "e": 1.82,
       "s": 1.58,
       "w": "start"
     },
@@ -1506,7 +1506,7 @@
     },
     {
       "chunk": 0,
-      "e": 6.9,
+      "e": 6.88,
       "s": 6.8,
       "w": "are"
     },
@@ -1536,7 +1536,7 @@
     },
     {
       "chunk": 0,
-      "e": 8.64,
+      "e": 8.639,
       "s": 8.52,
       "w": "Ah."
     },
@@ -1573,7 +1573,7 @@
     {
       "chunk": 0,
       "e": 10.9,
-      "s": 10.671,
+      "s": 10.67,
       "w": "This"
     },
     {
@@ -1735,7 +1735,7 @@
     {
       "chunk": 0,
       "e": 19.08,
-      "s": 18.76,
+      "s": 18.78,
       "w": "whatever"
     },
     {
@@ -1746,32 +1746,32 @@
     },
     {
       "chunk": 0,
-      "e": 19.98,
-      "s": 19.834,
+      "e": 20.0,
+      "s": 19.86,
       "w": "What"
     },
     {
       "chunk": 0,
-      "e": 20.22,
-      "s": 20.06,
+      "e": 20.24,
+      "s": 20.08,
       "w": "should"
     },
     {
       "chunk": 0,
-      "e": 20.32,
-      "s": 20.26,
+      "e": 20.36,
+      "s": 20.28,
       "w": "we"
     },
     {
       "chunk": 0,
-      "e": 20.58,
-      "s": 20.4,
+      "e": 20.6,
+      "s": 20.42,
       "w": "build"
     },
     {
       "chunk": 0,
-      "e": 21.08,
-      "s": 20.66,
+      "e": 21.11,
+      "s": 20.68,
       "w": "next?"
     }
   ],
@@ -1802,7 +1802,7 @@
   "required_passed": 57,
   "rules": [
     {
-      "how": "static scan of 25 pipeline modules for network clients and posting hosts; the pack ends at a handoff request",
+      "how": "static scan of 26 pipeline modules for network clients and posting hosts; the pack ends at a handoff request",
       "n": 1,
       "rule": "A person reviews and posts. Agents never publish.",
       "status": "pass"
@@ -1863,8 +1863,8 @@
     }
   ],
   "schema": "qc-v2",
-  "seconds": 44.2,
-  "sha256": "0554c7898c64a92e56b80fe3688a3f18638a93b844f68824898e6b490cba5286",
+  "seconds": 37.4,
+  "sha256": "e9253548cf8aa63ba240a30cbfa6c59087902c614cb327912e02acb29ccd6a62",
   "tick": null,
   "warnings": []
 }

@@ -10,6 +10,12 @@ from concurrent.futures import ThreadPoolExecutor
 
 from verify import checklib, daylib
 
+
+# Name, price and withheld-name rule tests by name; pytest_part requires each to have run and passed.
+QC_NAME_REQUIRED = ("test_network_import_and_posting_host_are_found", "test_real_code_is_clean", "test_begging_in_any_part_fails",
+                    "test_only_banned_phrase_frame_hits_are_second_read_and_non_frame_findings_stay", "test_each_doctored_property_fails_its_own_check",
+                    "test_a_forged_approval_row_with_no_audit_record_is_not_ticked", "test_changed_bytes_after_approval_are_not_ticked")
+
 TESS = "/opt/homebrew/bin/tesseract"
 # a price is money: a currency sign or word next to a number, or a number over a billing period ("29/mo"); a bare "per month" is not
 PRICE = re.compile(r"[$€£]\s?\d|\b\d[\d,.]*\s?(?:usd|dollars?|eur|euros?|gbp)\b|\b\d[\d,.]*\s?/\s?(?:mo|month|yr|year|seat|user)\b", re.I)
@@ -186,5 +192,6 @@ def run(ctx):
                       f"{len(ents)} entries; qc sha matches final {same}"))
     c = ctx.sh([str(ctx.path("06-templates/motion/_tools/mb")), "lint-copy"], timeout=120)
     parts.append(("motion block defaults hold no banned claim and no price (mb lint-copy)", c.ok and "PASS" in c.out, c.out.strip()[-80:]))
-    parts.append(checklib.pytest_part(ctx, "pytest 03-pipelines/qc/tests (name and price rules, withheld names)", "03-pipelines/qc/tests", min_tests=10))
+    parts.append(checklib.pytest_part(ctx, "pytest 03-pipelines/qc/tests (name and price rules, withheld names)", "03-pipelines/qc/tests", min_tests=10,
+                                      require=QC_NAME_REQUIRED))
     return ctx.all_of(parts)

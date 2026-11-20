@@ -131,9 +131,12 @@ class Cmd:
 class Shared:
     """State shared by every check of one run: the command cache, the file hash cache, the prefetch pool."""
 
-    def __init__(self, root: Path, run_id: str):
+    def __init__(self, root: Path, run_id: str, acceptance: str = ACCEPT):
+        if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,63}", str(acceptance)):
+            raise ValueError(f"bad run name {acceptance!r}: lower-case letters, digits and dashes only")
         self.root = root
         self.run_id = run_id
+        self.acceptance = acceptance              # the --run name: A and O are derived from it, not fixed to acceptance-01
         self._cmds: dict[tuple, Future] = {}
         self._lock = threading.Lock()
         self._shas: dict[tuple, str] = {}         # (path, inode, size, mtime_ns) -> sha256: a changed file is hashed again
@@ -149,8 +152,8 @@ class Ctx:
         self.shared = shared
         self.rid = rid
         self.root = shared.root
-        self.O = self.root / "07-outputs" / ACCEPT
-        self.A = self.root / "08-audit" / ACCEPT
+        self.O = self.root / "07-outputs" / shared.acceptance
+        self.A = self.root / "08-audit" / shared.acceptance
         self.commands: list[dict] = []
         self.inputs: dict[str, str] = {}
         self.artefacts: list[str] = []

@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -78,8 +79,10 @@ def _nightly(root: Path, doc: dict, offline: bool = False) -> None:
 def _run(args, root: Path) -> int:
     from verify import runner
     only = [i.upper() for i in args.ids] or None
-    if args.run and args.run != "acceptance-01":
-        print(f"engine verify: unknown run {args.run!r}; the only run is acceptance-01", file=sys.stderr)
+    name = args.run or "acceptance-01"
+    if name != "acceptance-01" and (not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,63}", name) or not (
+            (root / "08-audit" / name).is_dir() or (root / "07-outputs" / name).is_dir())):
+        print(f"engine verify: unknown run {name!r}; a run is a folder under 08-audit/ or 07-outputs/ (acceptance-01)", file=sys.stderr)
         return 2
     if not args.all and not only:
         print(__doc__)
@@ -87,7 +90,7 @@ def _run(args, root: Path) -> int:
     if args.all and only:
         only = None
     try:
-        doc, rc = runner.run_all(root, only=only, offline=args.offline, reader=None, rebuild_db=not args.no_rebuild)
+        doc, rc = runner.run_all(root, only=only, offline=args.offline, reader=None, rebuild_db=not args.no_rebuild, name=name)
     except runner.RunLocked as exc:
         print(f"engine verify: {exc}", file=sys.stderr)
         return 2

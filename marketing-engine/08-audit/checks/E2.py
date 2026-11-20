@@ -1,7 +1,7 @@
 """E2 (CMD plus HUMAN): the product film is honest. Re-hashes every capture file against its receipt, reads the DOM text for each expected
 phrase, maps every scene line to a claim id of claims.md, scans all on-screen text for result/ranking/revenue promises with its own
 regex, reads the "simplified" label from film frames by OCR (every format, v1 and v2), re-validates the Jev matrix from the shipped films with
-product.jevcheck.validate, and waits for a person's claims tick of each version (re-read live from Slack by `engine product tick verify`)."""
+product.jevcheck.validate, re-validates the Sol and Jev claim check (claimcheck.json of v1 and v2) with product.claimcheck.validate, and waits for a person's claims tick of each version (re-read live from Slack by `engine product tick verify`)."""
 import json
 import re
 
@@ -23,7 +23,7 @@ def plain(t: str) -> str:
 
 
 def run(ctx):
-    from product import jevcheck
+    from product import claimcheck, jevcheck
     parts = []
     rec = ctx.json(f"{P}/capture/receipts.json", {}) or {}
     rs = [r for r in rec.get("receipts", []) if isinstance(r, dict)]
@@ -155,6 +155,18 @@ def run(ctx):
         checklib.rmtree(work)
     parts.append(("Jev finds every capture/film pair consistent: jevcheck.validate re-cuts every frame of v1 and v2 in all formats, re-hashes them, checks each probability and requires the logged Jev call",
                   bool(jv) and not probs, f"{jv.get('consistent')}/{jv.get('total')}; {len(probs)} problems: {'; '.join(probs[:3])}"))
+    # Sol and Jev: the pipeline's claim check, re-validated from the shipped files (bundle and prompt hashes recomputed, both calls required in the run log)
+    cprobs, cdocs = [], 0
+    for ver, base in VERSIONS:
+        cj = ctx.json(f"{base}/claimcheck.json", {}) or {}
+        cdocs += 1 if cj else 0
+        try:
+            cprobs += claimcheck.validate(cj, ctx.root, ver)
+        except Exception as exc:                   # a crash in the validator is a failed part, not a pass
+            cprobs.append(f"{ver}: validate raised {type(exc).__name__}: {exc}")
+    parts.append(("Sol (GPT-6.1 Sol) and Jev both find every claim of claims.md supported by its evidence in v1 and v2, and both reject a planted false claim: "
+                  "claimcheck.validate recomputes the claim bundle and both prompt hashes from the shipped files, re-parses Sol's logged output and requires both calls in the run log",
+                  cdocs == len(VERSIONS) and not cprobs, f"{cdocs} claimcheck.json files; {len(cprobs)} problems: {'; '.join(cprobs[:3])}"))
     parts.append(checklib.tests_part(ctx, "engine test --only product", "product", min_tests=20))
     # human: the claims tick of every delivered version, re-read live from the Slack thread by `engine product tick verify`
     pending = []

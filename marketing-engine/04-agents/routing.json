@@ -23,7 +23,7 @@
       "fallback": ["opus-5.5"]
     },
     "astra-6.2": {
-      "name": "GPT-6.2 Astra", "model_id": "gpt-6-astra", "effort": "xhigh", "backend": "codex",
+      "name": "GPT-6.2 Astra", "model_id": "gpt-6.2-astra", "effort": "xhigh", "backend": "codex",
       "host": "codex-cli-oauth", "status": "on_request", "billing": "ChatGPT/Codex OAuth subscription",
       "jobs": ["Co-planner", "Independent audit of evidence files at the gates and at acceptance-01 (criterion I4)", "Launch-narrative review"],
       "limits": "On request only. `< /dev/null` always.",

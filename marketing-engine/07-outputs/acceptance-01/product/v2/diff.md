@@ -4,9 +4,9 @@ Only the scenes below changed. Every other scene is the same encoded segment, so
 
 Film digests this page describes (sha256, first 16):
 
-- 16x9: v1 `9726fbcb319c3cd7`, v2 `62df367a85245dff`
-- 1x1: v1 `f00b6575d99bfd1c`, v2 `5dba421f0d5d9889`
-- 9x16: v1 `a834be32e0c06e2e`, v2 `5cb4f078a5b766f7`
+- 16x9: v1 `29dfb511712df273`, v2 `b37833c7ee2748dd`
+- 1x1: v1 `f1d13dc2fdb9a243`, v2 `4c80463d2ba590fb`
+- 9x16: v1 `0a528bac3ed9d5da`, v2 `79e0bfab71fcef21`
 
 ## 16x9 / s05-approve
 - headline: `Nothing sends until a *person says yes.*` -> `Nothing goes out until a *person approves.*`

@@ -428,29 +428,35 @@ def run_check(root: Path | None = None, *, jev: bool = True, measure: bool = Tru
     computed = facts.compute(beat["beat"]["sources"], root)
 
     p: list[str] = []
+    bad: set[str] = set()      # files that are missing, changed after the audit or the wrong size
     for name in SLIDES + COVERS:
         f = files.get(name)
         if f is None:
             p.append(f"{name}: missing from audit.json")
+            bad.add(name)
             continue
         png = out / name
         if not png.is_file():
             p.append(f"{name}: file is missing")
+            bad.add(name)
             continue
+        found = []
         if sha256_file(png) != f["sha256"]:
-            p.append(f"{name}: the PNG changed after the audit (hash differs); run `engine stills build`")
-        p += check_sizes(name, f)
+            found.append(f"{name}: the PNG changed after the audit (hash differs); run `engine stills build`")
+        found += check_sizes(name, f)
+        p += found
+        if found:
+            bad.add(name)
     gate("files (9 PNGs, sizes, hashes)", p)
-    if p:   # nothing else means anything on files that are not the audited ones
-        return _summary(results)
-
-    slides = [(n, files[n]) for n in SLIDES if n in files]
-    covers = [(n, files[n]) for n in COVERS if n in files]
+    # A broken file never stops the other gates (F1 and F2 are scored apart: a bad cover must not hide the slide gates).
+    # Every later gate skips only the files that failed here, and the files gate has already failed.
+    slides = [(n, files[n]) for n in SLIDES if n in files and n not in bad]
+    covers = [(n, files[n]) for n in COVERS if n in files and n not in bad]
     gate("beat is clean (copy gate and layout variables)", build_mod.beat_problems(beat, policy))
     gate(f"words (<= {MAX_WORDS} per slide)", [x for n, f in slides for x in check_words(n, f["audit"])])
     gate(f"text size (>= {MIN_PX} px)", [x for n, f in slides + covers for x in check_text_size(n, f["audit"])])
-    gate(f"slide 1 headline (<= {MAX_HOOK_WORDS} words)", check_hook(SLIDES[0], files[SLIDES[0]]["audit"]) if SLIDES[0] in files else ["slide 1 missing"])
-    gate("last slide is a question", check_question(SLIDES[-1], files[SLIDES[-1]]["audit"]) if SLIDES[-1] in files else ["slide 6 missing"])
+    gate(f"slide 1 headline (<= {MAX_HOOK_WORDS} words)", check_hook(SLIDES[0], files[SLIDES[0]]["audit"]) if SLIDES[0] in files and SLIDES[0] not in bad else ["slide 1 missing or failed the files gate"])
+    gate("last slide is a question", check_question(SLIDES[-1], files[SLIDES[-1]]["audit"]) if SLIDES[-1] in files and SLIDES[-1] not in bad else ["slide 6 missing or failed the files gate"])
     gate("cover title (block and every run) inside the centre zone", [x for n, f in covers for x in check_title_zone(n, f["audit"])])
     gate("text inside the canvas, no overflow, no generated text",
          [x for n, f in slides + covers for x in check_bounds(n, f["audit"], (f["width"], f["height"]))])
@@ -468,8 +474,8 @@ def run_check(root: Path | None = None, *, jev: bool = True, measure: bool = Tru
     gate("copy gate HG7 (price, name, banned phrases)",
          [x for n, f in slides + covers for x in check_copy(n, f["audit"], policy, alt_by.get(n, ""))])
     specs = beat["carousel"]["slides"]
-    allspec = ([(n, f, specs[i]) for i, (n, f) in enumerate(slides)]
-               + [(n, f, beat["covers"][i]) for i, (n, f) in enumerate(covers)])
+    allspec = ([(n, f, specs[SLIDES.index(n)]) for n, f in slides]
+               + [(n, f, beat["covers"][COVERS.index(n)]) for n, f in covers])
     gate("numbers bound to a fact and its label (slides, covers, alt text)",
          [x for n, f, sp in allspec for x in check_numbers(n, sp, f["audit"], computed, alt_by.get(n, ""))])
     if measure:

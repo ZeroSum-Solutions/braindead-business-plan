@@ -751,6 +751,7 @@ def write_week(ctx: Ctx, plan_items: list[dict], finals: dict[int, dict], hooks_
                                 else "Claude Sonnet 5.5 (DeepSeek was not approved for this batch)")
                             + ", reviewed by GPT-6.1 Sol and Gemini 4 Carbon.",
                             internal_rehearsal=ctx.rehearsal)
+    mf.write_rights_json(wd / "rights.json", rights)             # HG5: every postable file has a rights.json at or above its folder
     models_used = [lanes.SONNET, lanes.OPUS, lanes.SOL_MODEL, lanes.CARBON_MODEL, lanes.GROK_MODEL, ijudge.JEV_MODEL]
     if any((h.get("generator") or {}).get("lane") == "deepseek" for h in hooks_docs.values()):
         models_used.append(lanes.DEEPSEEK_MODEL)
@@ -777,6 +778,7 @@ def write_week(ctx: Ctx, plan_items: list[dict], finals: dict[int, dict], hooks_
             mb.add_output(hj, "hooks")
     mb.add_output(wd / "batch.md", "batch-sheet")
     mb.add_output(wd / "scripts.json", "index")
+    mb.add_output(wd / "rights.json", "rights")
     mb.write("manifest.json")
     return doc
 

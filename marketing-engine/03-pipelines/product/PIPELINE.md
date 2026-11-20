@@ -10,6 +10,7 @@ a person ticks `claims.md`, approves the name and the price, and posts by hand (
     bin/engine product capture               drive the dashboard (agent-browser), screenshot + receipt each state, run `hyperframes capture`
     bin/engine product build [--force]       gate the plan, render 3 formats from cached per-scene segments, write scenes.json, fidelity.md, claims.md, manifest
     bin/engine product jev                   Jev judges each capture against the rendered frame of its scene (12 calls)
+    bin/engine product claimcheck [--version v1|v2]   Sol (GPT-6.1 Sol) and Jev each judge every claim of claims.md against its evidence; a planted false claim (X99) must be rejected by both
     bin/engine product revise [--note F]     apply a reviewer note to one scene; build v2/ with every other scene frame-identical
     bin/engine product swap-footage CLIP [--kind phone|screen_recording|internal_rehearsal]   Path B, one command, rebuilds
     bin/engine product check [--skip-planted] [--no-jev] [--json]   the acceptance gates; exit 1 names the check that failed
@@ -28,6 +29,7 @@ a person ticks `claims.md`, approves the name and the price, and posts by hand (
 | 8 fidelity | `product/fidelity.py` | `receipts.json`, captured DOM text, dashboard source | `fidelity.md`: 6 states, 15 behaviours, each mapped to a capture, build ID and receipt | engine | none |
 | 9 Jev | `product/jevcheck.py` over `stills/jevlib` (`jev-decide`) | capture screenshot, rendered frame per state | `jev.json`, `jev-frames/`; every pair consistent or the check fails | engine (Jev) | none |
 | 10 claims | `product/claims.py` | scene claim ids, `05-brand/claims.md` | `claims.md`: every on-screen line mapped to a claim and its proof | engine | a person ticks (reviewed by, date) |
+| 10b claim check | `product/claimcheck.py` (one Sol call, one Jev call per claim) | `claims.md` rows with the on-screen lines, the behaviours and receipts they rest on | `claimcheck.json`: every claim `supported` by Sol and p >= 0.5 by Jev, the control `unsupported` and p < 0.5; `validate` recomputes both prompts from the shipped files and needs both calls in `data/runs.jsonl` | engine (Sol, Jev) | none (the tick stays a person's) |
 | 11 revise | `product/revise.py` | v1 `scenes.json`, a reviewer note with a json changes block | `v2/` (3 films, proxies, `identity.json`, `diff.md`) | engine | the note comes from a person |
 | 12 check | `product/qc.py`, `product/checks.py` | the shipped files | container, loudness, label, safe zone, HG7 on frames, v2 identity, planted name and price, fidelity, Jev, E4 job | engine | none |
 | 13 package | `product/build.py write_manifest` | everything above | `manifest.json`, `rights.json`, `HUMAN-needed.json` | engine | a person closes each HUMAN item |
@@ -44,3 +46,7 @@ a person ticks `claims.md`, approves the name and the price, and posts by hand (
 
 `HUMAN-needed.json` lists them: the claims tick, phone footage, the Lyondisplay licence, the product name, the price,
 and the real ZAB-39 demo. Everything up to each one is built and checked.
+
+Order after any change to a film, a plan line or a claim: `engine product build`, `engine product revise`, `engine product jev` (it rewrites
+`fidelity.md`, which holds the Jev probabilities), then `engine product claimcheck` (it binds the final `scenes.json` and `fidelity.md`), then
+`engine product check`. Any new claims digest voids an earlier tick.

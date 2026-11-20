@@ -2,8 +2,16 @@
 coverage (bound to the final's SHA-256, frame count recomputed from ffprobe at 2 fps) and Jev scan, this check's own 2 fps OCR over every
 version's final with its own secret patterns (a failed extract or OCR fails the part), a replay of the planted secret frame (caught unmasked,
 clean masked), and every script line traced to an event in the day log (data/events.jsonl).
+P13-D6-5: the seeded proofs are re-run here, not read from seeded-tests.json: a scratch engine root links the latest version's pack and work folder and the
+real code, and the check calls the production seeded tests (lost negation in the audio, spoken negation in the edit list, planted product name) and requires each to
+report caught. A transcript diff compares what the footage said inside the kept ranges (the cached transcript of the original) with a fresh transcription of the
+final's audio: every negation spoken in the kept ranges must be heard in the final, and the word sequences must match at a difflib ratio of at least 0.85; a
+negative control (a negation dropped from the heard words, and an unrelated range of the original) must be flagged.
 Human half: a person's approval of the exact final bytes ("I looked for anything private") verified through the gate ledger (qc/tick.py verify_tick)."""
+import difflib
+import os
 import re
+import sys
 from concurrent.futures import ThreadPoolExecutor
 
 from verify import checklib, daylib
@@ -62,6 +70,95 @@ def trace_part(ctx):
             bool(lines) and not untraced, f"{len(lines)} lines; untraced {untraced}; {len(events)} events")
 
 
+def scratch_root(ctx, tmp, n):
+    """Scratch engine root: the real code and brand, plus the latest version's work and pack folders, linked in. Seeded runs write only under tmp."""
+    for d in ("bin", "00-research", "01-plan", "02-stack", "03-pipelines", "04-agents", "05-brand", "06-templates", "08-audit", "data"):
+        if ctx.path(d).exists():
+            os.symlink(ctx.path(d), tmp / d)
+    (tmp / "assets" / "renders" / "day-01").mkdir(parents=True)
+    os.symlink(ctx.path("assets/raw"), tmp / "assets" / "raw")
+    os.symlink(ctx.path(f"assets/renders/day-01/v{n}"), tmp / "assets" / "renders" / "day-01" / f"v{n}")
+    (tmp / daylib.DAY).mkdir(parents=True)
+    os.symlink(ctx.path(daylib.rel(f"v{n}")), tmp / daylib.DAY / f"v{n}")
+    return tmp
+
+
+def rerun_parts(ctx, vs):
+    """Re-run the production seeded tests against the latest pack; each must come back caught (P13-D6-5)."""
+    if not vs:
+        return [("seeded proofs re-run here", False, "no version")]
+    n = int(vs[-1][1:])
+    tmp = checklib.tempdir("d6-seeded-")
+    parts = []
+    try:
+        scratch_root(ctx, tmp, n)
+        pipe = str(ctx.path("03-pipelines"))
+        if pipe not in sys.path:
+            sys.path.insert(0, pipe)
+        from cut import seeded
+        for name, fn in (("lost negation in the audio (noise gate)", seeded.seeded_negation), ("spoken negation outside the script stops the edit list", seeded.seeded_edl),
+                         ("planted product name in a caption and on a frame", seeded.seeded_name)):
+            try:
+                r = fn("01", tmp)
+                ok, why = r.get("caught") is True, f"caught {r.get('caught')}"
+            except Exception as exc:  # noqa: BLE001 - a seeded run that cannot run is a failure of the gate, not a pass
+                ok, why = False, f"{type(exc).__name__}: {str(exc)[:160]}"
+            parts.append((f"seeded proof re-run by this check against {vs[-1]}: {name} is caught (not read from seeded-tests.json)", ok, why))
+    finally:
+        checklib.rmtree(tmp)
+    return parts
+
+
+DIFF_MIN = 0.85
+
+
+def diff_verdict(expected, heard):
+    """(ok, ratio, lost negations): every negation in the expected words is heard, and the sequences are alike."""
+    from qc import checks as ck
+    neg = ck.NEGATIONS
+    lost = [w for w in expected if w in neg and heard.count(w) < expected.count(w)]
+    ratio = difflib.SequenceMatcher(None, expected, heard).ratio() if expected else 0.0
+    return (bool(expected) and not lost and ratio >= DIFF_MIN), round(ratio, 3), sorted(set(lost))
+
+
+def transcript_diff_parts(ctx, v, tmp):
+    """The original transcript inside the kept ranges against a fresh transcript of the final's audio."""
+    pipe = str(ctx.path("03-pipelines"))
+    if pipe not in sys.path:
+        sys.path.insert(0, pipe)
+    from cut import common as cm, timing
+    from qc import checks as ck
+    src = ctx.json("assets/raw/day-01/source.json", {}) or {}
+    cache = ctx.path(f"assets/renders/day-01/_cache/transcript-{str(src.get('sha256', ''))[:8]}.json")
+    edl = ctx.json(daylib.rel(v, "edl.json"), {}) or {}
+    orig = ctx.json(cache, []) if cache.is_file() else []
+    segs = [(s.get("src_in"), s.get("src_out")) for s in edl.get("segments", []) if isinstance(s, dict) and s.get("src_in") is not None]
+    if not orig or not segs:
+        return [(f"{v} transcript diff: original transcript and kept ranges found", False, f"orig words {len(orig)}; ranges {len(segs)}")]
+    kept = [w for w in orig if any(a - 0.05 <= (w["s"] + w["e"]) / 2 <= b + 0.05 for a, b in segs)]
+    exp = [ck.squash(w["w"]) for w in kept if ck.squash(w["w"])]
+    try:
+        wav = cm.to_wav16(ctx.path(daylib.rel(v, "final-9x16.mp4")), tmp / f"{v}-final16.wav")
+        hyp = timing.transcribe_timed(wav, prompt=cm.lexicon_prompt(), workdir=tmp, min_pause=0.35)
+        heard = [ck.squash(h["w"]) for h in hyp if ck.squash(h["w"])]
+    except Exception as exc:  # noqa: BLE001 - no transcript of the final = the diff cannot pass
+        return [(f"{v} transcript diff: the final's audio was transcribed", False, f"{type(exc).__name__}: {str(exc)[:160]}")]
+    ok, ratio, lost = diff_verdict(exp, heard)
+    parts = [(f"{v} what the footage said inside the kept ranges matches a fresh transcript of the final (every negation heard, difflib ratio >= {DIFF_MIN})",
+              ok, f"{len(exp)} expected words, {len(heard)} heard; ratio {ratio}; negations lost {lost}")]
+    negs = [w for w in heard if w in ck.NEGATIONS]
+    dropped = heard[:]
+    if negs:
+        dropped.remove(negs[0])
+    c1 = diff_verdict(exp, dropped)
+    unrelated = [ck.squash(w["w"]) for w in orig if not any(a - 0.05 <= (w["s"] + w["e"]) / 2 <= b + 0.05 for a, b in segs) and ck.squash(w["w"])]
+    c2 = diff_verdict(unrelated[:len(exp)] or ["x"], heard)
+    parts.append((f"{v} transcript diff negative control: dropping one negation from the heard words is flagged, and words from outside the kept ranges are not accepted",
+                  bool(negs) and not c1[0] and bool(c1[2]) and (not unrelated or not c2[0]),
+                  f"negation dropped: verdict ok {c1[0]}, lost {c1[2]}; unrelated words ({len(unrelated)}): ok {c2[0]}, ratio {c2[1]}"))
+    return parts
+
+
 def run(ctx):
     parts = []
     vs = daylib.versions(ctx)
@@ -77,6 +174,7 @@ def run(ctx):
             parts.append((f"{v} every qc.json D6 entry passes except the human tick, and qc.json describes the final bytes on disk", bool(ents) and not bad and same, f"{len(ents)} entries; failing {bad}; sha match {same}"))
             scan, dur = scan_version(ctx, v, tmp)
             parts.append(scan)
+            parts.extend(transcript_diff_parts(ctx, v, tmp))
             r = ctx.json(daylib.rel(v, "redactions.json"), {}) or {}
             need = max(1, int(dur * 2) - 1)
             fe = r.get("frames_expected") if isinstance(r.get("frames_expected"), int) else 0
@@ -96,6 +194,7 @@ def run(ctx):
     finally:
         checklib.rmtree(tmp)
     parts.append(trace_part(ctx))
+    parts.extend(rerun_parts(ctx, vs))
     s = ctx.json(f"{daylib.DAY}/seeded-tests.json", {}) or {}
     ids = {t.get("id"): t.get("caught") for t in s.get("tests", [])}
     parts.append(("seeded tests on record: lost negation, edl negation, planted secret and planted name are all caught", s.get("all_caught") is True and all(ids.get(k) is True for k in ("negation", "edl_negation", "secret", "name")), str(ids)))

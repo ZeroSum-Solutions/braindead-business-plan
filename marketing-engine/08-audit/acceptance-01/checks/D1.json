@@ -1,15 +1,15 @@
 {
-  "actor": "engine verify (verify-20261119T204242Z-ad9d)",
+  "actor": "engine verify (verify-20261120T032859Z-870e)",
   "artefacts": [],
-  "blocker": "CODE gate: BLOCK findings against this file are still open: ['P13-CL-3', 'P13-CL-4', 'P13-CG-3', 'P13-daylib-qc']",
+  "blocker": "CODE gate: confirmation review of the final bytes: no Sol transcript on file inside the repo",
   "check_file": "08-audit/checks/D1.py",
-  "checked_at": "2026-11-19T20:43:39Z",
+  "checked_at": "2026-11-20T03:29:14Z",
   "code_gate": {
     "check_sha256": "23a5258ee3bc9f86c3ee89a0139e0ebc60d10ddd0e644091dcd32d92ab16a0c4",
     "core_ok": false,
-    "core_reason": "BLOCK findings against this file are still open: ['P13-CL-3', 'P13-CL-4', 'P13-CG-3', 'P13-daylib-qc']",
-    "ok": true,
-    "reason": "all listed findings closed"
+    "core_reason": "the verifier core changed since its Sol review: ['03-pipelines/verify/astra.py', '03-pipelines/verify/capmeasure.py', '03-pipelines/verify/checklib.py', '03-pipelines/verify/cli.py', '03-pipelines/verify/codegate.py', '03-pipelines/verify/ctx.py']",
+    "ok": false,
+    "reason": "confirmation review of the final bytes: no Sol transcript on file inside the repo"
   },
   "command": "bin/engine verify D1",
   "commands": [
@@ -24,8 +24,8 @@
         "-show_streams",
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4"
       ],
-      "output_sha256": "63e11c02ca651f874c56def27d212491d875ff1113064cc58613cb9abf1d0c34",
-      "output_tail": "/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4\",\n        \"nb_streams\": 2,\n        \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"21.900000\",\n        \"size\": \"25266885\",\n        \"bit_rate\": \"9229912\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"isom\",\n            \"minor_version\": \"512\",\n            \"compatible_brands\": \"isomiso2avc1mp41\",\n            \"encoder\": \"Lavf63.1.102\"\n        }\n    }\n}\n",
+      "output_sha256": "a8d2daa8df727c21f49064a2728c131b12ba09ad7479b36d489f440869cdc8ee",
+      "output_tail": "/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4\",\n        \"nb_streams\": 2,\n        \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"21.900000\",\n        \"size\": \"24786580\",\n        \"bit_rate\": \"9054458\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"isom\",\n            \"minor_version\": \"512\",\n            \"compatible_brands\": \"isomiso2avc1mp41\",\n            \"encoder\": \"Lavf63.1.102\"\n        }\n    }\n}\n",
       "rc": 0,
       "secs": 0.0,
       "timed_out": false,
@@ -42,8 +42,8 @@
         "-show_streams",
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v1/proxy-480.mp4"
       ],
-      "output_sha256": "c208f2531c34db095d0856f999c0f2aab4e8be83664b75f4ec88bb3119be7c48",
-      "output_tail": "ine/marketing-engine/07-outputs/acceptance-01/day01/v1/proxy-480.mp4\",\n        \"nb_streams\": 2,\n        \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"21.900000\",\n        \"size\": \"1680538\",\n        \"bit_rate\": \"613895\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"isom\",\n            \"minor_version\": \"512\",\n            \"compatible_brands\": \"isomiso2avc1mp41\",\n            \"encoder\": \"Lavf63.1.102\"\n        }\n    }\n}\n",
+      "output_sha256": "abdfd284c712d3dce75d056fa5463ae6f5141ba7ba77bb91040122be9ab515fa",
+      "output_tail": "ine/marketing-engine/07-outputs/acceptance-01/day01/v1/proxy-480.mp4\",\n        \"nb_streams\": 2,\n        \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"21.900000\",\n        \"size\": \"1696912\",\n        \"bit_rate\": \"619876\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"isom\",\n            \"minor_version\": \"512\",\n            \"compatible_brands\": \"isomiso2avc1mp41\",\n            \"encoder\": \"Lavf63.1.102\"\n        }\n    }\n}\n",
       "rc": 0,
       "secs": 0.0,
       "timed_out": false,
@@ -78,8 +78,8 @@
         "-show_streams",
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4"
       ],
-      "output_sha256": "63e11c02ca651f874c56def27d212491d875ff1113064cc58613cb9abf1d0c34",
-      "output_tail": "/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4\",\n        \"nb_streams\": 2,\n        \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"21.900000\",\n        \"size\": \"25266885\",\n        \"bit_rate\": \"9229912\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"isom\",\n            \"minor_version\": \"512\",\n            \"compatible_brands\": \"isomiso2avc1mp41\",\n            \"encoder\": \"Lavf63.1.102\"\n        }\n    }\n}\n",
+      "output_sha256": "a8d2daa8df727c21f49064a2728c131b12ba09ad7479b36d489f440869cdc8ee",
+      "output_tail": "/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4\",\n        \"nb_streams\": 2,\n        \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"21.900000\",\n        \"size\": \"24786580\",\n        \"bit_rate\": \"9054458\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"isom\",\n            \"minor_version\": \"512\",\n            \"compatible_brands\": \"isomiso2avc1mp41\",\n            \"encoder\": \"Lavf63.1.102\"\n        }\n    }\n}\n",
       "rc": 0,
       "secs": 0.0,
       "timed_out": false,
@@ -100,7 +100,7 @@
         "1",
         "-vf",
         "crop=540:320:0:0,scale=iw*2:-1,format=gray",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v1-tl-1.0.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v1-tl-1.0.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -112,15 +112,15 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v1-tl-1.0.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v1-tl-1.0.png",
         "-",
         "--psm",
         "11"
       ],
-      "output_sha256": "2b253e7a4ffbfdc983670dd50d2ad9fa900e6707b86bb30b545dff65e1d90fd2",
-      "output_tail": "REC 00:25.8\n\ninternal_re\n\n]; no denied host,\n\nIe)\n\n] child-env\n\ner\n\n(dren get a cleaned\n\ncon\n\nEstimating resolution as 688\n",
+      "output_sha256": "ee9aa5178da431f36d1846bdabc4faa7037927c5ce16eb8ed61f8774798b4f8e",
+      "output_tail": "REC 00:25.8\n\ninternal_re\n\n]; no denied host,\n\nIe)\n\n] child-env\n\ner\n\ntdren get a cleaned\n\n—\n\nJn\n\nEstimating resolution as 688\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -139,7 +139,7 @@
         "1",
         "-vf",
         "crop=540:320:540:0,scale=iw*2:-1,format=gray",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v1-tr-1.0.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v1-tr-1.0.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -151,7 +151,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v1-tr-1.0.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v1-tr-1.0.png",
         "-",
         "--psm",
         "11"
@@ -178,7 +178,7 @@
         "1",
         "-vf",
         "crop=540:320:0:1600,scale=iw*2:-1,format=gray",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v1-bl-1.0.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v1-bl-1.0.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -190,13 +190,13 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v1-bl-1.0.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v1-bl-1.0.png",
         "-",
         "--psm",
         "11"
       ],
-      "output_sha256": "91cbf672cba1f83aa796285d5eb4a9050d973a5a1478b5ef6f385c0030a4d18a",
-      "output_tail": "AB-\n\nran\n\nex\n\nEstimating resolution as 547\n",
+      "output_sha256": "ae784ceacf5793403354be66c53073b9f593fad172c8cdfba2f767e1ca84f9f6",
+      "output_tail": "AB-\n\nrank\n\neX |\n\nEstimating resolution as 559\n",
       "rc": 0,
       "secs": 0.1,
       "timed_out": false,
@@ -217,7 +217,7 @@
         "1",
         "-vf",
         "crop=540:320:540:1600,scale=iw*2:-1,format=gray",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v1-br-1.0.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v1-br-1.0.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -229,13 +229,13 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v1-br-1.0.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v1-br-1.0.png",
         "-",
         "--psm",
         "11"
       ],
-      "output_sha256": "6cab2b54ef97e92c58bb6ac79f1071fd4a819fd1d35e6f0c9392e7ad55b83a7b",
-      "output_tail": ")\n\nAI—recommendation\n\nd targets (#4)\n\nEstimating resolution as 731\nDetected 20 diacritics\n",
+      "output_sha256": "b5e2eb0ca5552ce7f6f0d336e1196fff9719cd34e918934532468ee21386ffd5",
+      "output_tail": ")\n\nAl-—recommendation\n\nd targets (#4)\n\nEstimating resolution as 733\n",
       "rc": 0,
       "secs": 0.1,
       "timed_out": false,
@@ -256,7 +256,7 @@
         "1",
         "-vf",
         "crop=540:320:0:0,scale=iw*2:-1,format=gray",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v1-tl-10.95.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v1-tl-10.95.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -268,7 +268,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v1-tl-10.95.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v1-tl-10.95.png",
         "-",
         "--psm",
         "11"
@@ -276,7 +276,7 @@
       "output_sha256": "ffd8fe361f5ee95831e71996ae72a97c6238cb525ded847a880c6583a03e95f6",
       "output_tail": "drafts,\n\ncheck the\n\nnder preflight, al\n\nmessage to an inel\n\ngate—\n\n—~\n\n)\n\nEstimating resolution as 806\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -295,7 +295,7 @@
         "1",
         "-vf",
         "crop=540:320:540:0,scale=iw*2:-1,format=gray",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v1-tr-10.95.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v1-tr-10.95.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -307,15 +307,15 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v1-tr-10.95.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v1-tr-10.95.png",
         "-",
         "--psm",
         "11"
       ],
-      "output_sha256": "609299df939f0b1e5199d525311e12f3b63cd723b3bb6010d595e4230865fe53",
-      "output_tail": "2>ir evidence,\n\nrun the\n\n1d release one appro\\\n\nrt outbox\n\napproval gate:\n\nre\n\nEstimating resolution as 766\n",
+      "output_sha256": "9b5ac49f2038863d11dd74382a3c0bfe9f25818113c335b539858e87b40e38b9",
+      "output_tail": ">ir evidence,\n\nrun the\n\n1d release one appro\\\n\nrt outbox\n\napproval gate:\n\nre\n\nEstimating resolution as 776\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -334,7 +334,7 @@
         "1",
         "-vf",
         "crop=540:320:0:1600,scale=iw*2:-1,format=gray",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v1-bl-10.95.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v1-bl-10.95.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -346,15 +346,15 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v1-bl-10.95.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v1-bl-10.95.png",
         "-",
         "--psm",
         "11"
       ],
-      "output_sha256": "a95b2513df59eee05051368787151d9ae4c30c48c66020b213675064d8b1d755",
-      "output_tail": "Se an approved ma:\n\nnert; nothing is :\n\nstills\n\ntills: build, che\n\ne HiggsTfield b-ro\n\nEstimating resolution as 859\n",
+      "output_sha256": "565c93db928f9de94df5201fde520c53234c5a54535250db657dfa6ca26d5a8d",
+      "output_tail": "Se an approved ma:\n\nnert; nothing is :\n\nstills\n\ntills: build, che\n\ne Higgsfield b-ro\n\nEstimating resolution as 854\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -373,7 +373,7 @@
         "1",
         "-vf",
         "crop=540:320:540:1600,scale=iw*2:-1,format=gray",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v1-br-10.95.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v1-br-10.95.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -385,15 +385,15 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v1-br-10.95.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v1-br-10.95.png",
         "-",
         "--psm",
         "11"
       ],
-      "output_sha256": "41462dd0abd09e741700d69c5f29e6fba2fce749fab36fef567a68faed23ed05",
-      "output_tail": "il pack to the outbo>\n\nsent)\n\ncarousel and cove\n\nck, Jev readback, anc\n\nLL Lane\n\nEstimating resolution as 834\n",
+      "output_sha256": "45117294a7f206ef5d3d500ada39a40bd391d3f8cbbd981e913373902ef4dae4",
+      "output_tail": "ime\n\nbod\n\nsent)\n\ncarousel and cove\n\nck, Jev readback, anc\n\nLL Lane\n\nEstimating resolution as 653\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -412,25 +412,25 @@
         "1",
         "-vf",
         "crop=540:320:0:0,scale=iw*2:-1,format=gray",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v1-tl-21.4.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v1-tl-21.4.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 0.2,
+      "secs": 0.3,
       "timed_out": false,
       "truncated": false
     },
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v1-tl-21.4.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v1-tl-21.4.png",
         "-",
         "--psm",
         "11"
       ],
-      "output_sha256": "c8e1df475779f42bd68c309663efe20ff064b4b71a7937aaa80425372743cb24",
-      "output_tail": "@ REC 03:07.0\n\ninterna\n\nlden sha256 7a53\n\nee ee es\n\n( _\n\nEstimating resolution as 818\n",
+      "output_sha256": "996ead9432c83a80ef386d8da7504b334dee6430b2676c5e675406625f35cd02",
+      "output_tail": "@ REC 0321271\n\ninterna\n\n\"verified\":\n\n2\n\neen (i\n\n-_ ot |\n\nmwevweaitkt\n\nEstimating resolution as 620\n",
       "rc": 0,
       "secs": 0.1,
       "timed_out": false,
@@ -451,7 +451,7 @@
         "1",
         "-vf",
         "crop=540:320:540:0,scale=iw*2:-1,format=gray",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v1-tr-21.4.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v1-tr-21.4.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -463,13 +463,13 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v1-tr-21.4.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v1-tr-21.4.png",
         "-",
         "--psm",
         "11"
       ],
-      "output_sha256": "be4954127fcbed7da52756672dbaa2d127c4344a658229baf90f15fc64ecbb73",
-      "output_tail": "L_rehearsal\n\nbc47f26a\n\nee es ee ee\n\nEstimating resolution as 822\n",
+      "output_sha256": "3c25103e5bd2e2cac9133ef7e99ad8d74836747f0a0ecaba2115d31c591b2710",
+      "output_tail": "l_rehearsal\n\nEstimating resolution as 626\n",
       "rc": 0,
       "secs": 0.1,
       "timed_out": false,
@@ -490,25 +490,25 @@
         "1",
         "-vf",
         "crop=540:320:0:1600,scale=iw*2:-1,format=gray",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v1-bl-21.4.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v1-bl-21.4.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 0.2,
+      "secs": 0.3,
       "timed_out": false,
       "truncated": false
     },
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v1-bl-21.4.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v1-bl-21.4.png",
         "-",
         "--psm",
         "11"
       ],
-      "output_sha256": "8c66ee424475cfccecc9137725d1c8f7a097f4e15084edb892a8e3affe4684b3",
-      "output_tail": "4\n\nue,\n\n\"problens'\n\nEstimating resolution as 558\nDetected 45 diacritics\n",
+      "output_sha256": "7adc90a52541e28045061c64dcd17bed7889ee624084adad9e019d71f33e785c",
+      "output_tail": "0.1\n\nEstimating resolution as 377\n",
       "rc": 0,
       "secs": 0.1,
       "timed_out": false,
@@ -529,7 +529,7 @@
         "1",
         "-vf",
         "crop=540:320:540:1600,scale=iw*2:-1,format=gray",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v1-br-21.4.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v1-br-21.4.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -541,13 +541,13 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v1-br-21.4.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v1-br-21.4.png",
         "-",
         "--psm",
         "11"
       ],
-      "output_sha256": "a2b2f38f772cb7275d7cf923a36e78f2645897605e0d75c965439ec640e22b4a",
-      "output_tail": "rot\n\nEstimating resolution as 188\n",
+      "output_sha256": "85c66b593dfcb7fa5af2a97d8e8990a062e3c48c8838b31fcecb48a6027a8199",
+      "output_tail": "a\n\n|\n\noan\n\n1,\n\nuth\": 128,\n\nEstimating resolution as 841\n",
       "rc": 0,
       "secs": 0.1,
       "timed_out": false,
@@ -564,8 +564,8 @@
         "-show_streams",
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v2/final-9x16.mp4"
       ],
-      "output_sha256": "1dc23f58b7574d6bb7df02d10e6d816022b204e422026e393aba0841b518fd31",
-      "output_tail": "/marketing-engine/07-outputs/acceptance-01/day01/v2/final-9x16.mp4\",\n        \"nb_streams\": 2,\n        \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"21.800000\",\n        \"size\": \"25364143\",\n        \"bit_rate\": \"9307942\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"isom\",\n            \"minor_version\": \"512\",\n            \"compatible_brands\": \"isomiso2avc1mp41\",\n            \"encoder\": \"Lavf63.1.102\"\n        }\n    }\n}\n",
+      "output_sha256": "3f09f4956c2129de7e9665a8dd8b692490d0ce69ead751f612be85135b4dd10a",
+      "output_tail": "/marketing-engine/07-outputs/acceptance-01/day01/v2/final-9x16.mp4\",\n        \"nb_streams\": 2,\n        \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"21.800000\",\n        \"size\": \"24909902\",\n        \"bit_rate\": \"9141248\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"isom\",\n            \"minor_version\": \"512\",\n            \"compatible_brands\": \"isomiso2avc1mp41\",\n            \"encoder\": \"Lavf63.1.102\"\n        }\n    }\n}\n",
       "rc": 0,
       "secs": 0.0,
       "timed_out": false,
@@ -582,8 +582,8 @@
         "-show_streams",
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v2/proxy-480.mp4"
       ],
-      "output_sha256": "d4e1b4488ff370ebeecb451d307aa04589232799559680c25841a9828667416d",
-      "output_tail": "ine/marketing-engine/07-outputs/acceptance-01/day01/v2/proxy-480.mp4\",\n        \"nb_streams\": 2,\n        \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"21.800000\",\n        \"size\": \"1685566\",\n        \"bit_rate\": \"618556\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"isom\",\n            \"minor_version\": \"512\",\n            \"compatible_brands\": \"isomiso2avc1mp41\",\n            \"encoder\": \"Lavf63.1.102\"\n        }\n    }\n}\n",
+      "output_sha256": "31950b40e59844bfd850b6ab79ec8e10933ff2a7dee1300198490e69ff0a4aef",
+      "output_tail": "ine/marketing-engine/07-outputs/acceptance-01/day01/v2/proxy-480.mp4\",\n        \"nb_streams\": 2,\n        \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"21.800000\",\n        \"size\": \"1701397\",\n        \"bit_rate\": \"624365\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"isom\",\n            \"minor_version\": \"512\",\n            \"compatible_brands\": \"isomiso2avc1mp41\",\n            \"encoder\": \"Lavf63.1.102\"\n        }\n    }\n}\n",
       "rc": 0,
       "secs": 0.0,
       "timed_out": false,
@@ -618,8 +618,8 @@
         "-show_streams",
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v2/final-9x16.mp4"
       ],
-      "output_sha256": "1dc23f58b7574d6bb7df02d10e6d816022b204e422026e393aba0841b518fd31",
-      "output_tail": "/marketing-engine/07-outputs/acceptance-01/day01/v2/final-9x16.mp4\",\n        \"nb_streams\": 2,\n        \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"21.800000\",\n        \"size\": \"25364143\",\n        \"bit_rate\": \"9307942\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"isom\",\n            \"minor_version\": \"512\",\n            \"compatible_brands\": \"isomiso2avc1mp41\",\n            \"encoder\": \"Lavf63.1.102\"\n        }\n    }\n}\n",
+      "output_sha256": "3f09f4956c2129de7e9665a8dd8b692490d0ce69ead751f612be85135b4dd10a",
+      "output_tail": "/marketing-engine/07-outputs/acceptance-01/day01/v2/final-9x16.mp4\",\n        \"nb_streams\": 2,\n        \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"21.800000\",\n        \"size\": \"24909902\",\n        \"bit_rate\": \"9141248\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"isom\",\n            \"minor_version\": \"512\",\n            \"compatible_brands\": \"isomiso2avc1mp41\",\n            \"encoder\": \"Lavf63.1.102\"\n        }\n    }\n}\n",
       "rc": 0,
       "secs": 0.0,
       "timed_out": false,
@@ -640,7 +640,7 @@
         "1",
         "-vf",
         "crop=540:320:0:0,scale=iw*2:-1,format=gray",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v2-tl-1.0.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v2-tl-1.0.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -652,15 +652,15 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v2-tl-1.0.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v2-tl-1.0.png",
         "-",
         "--psm",
         "11"
       ],
-      "output_sha256": "8bc8da641c39a7501f8f345e12c4404be4df4bad4c9df69e80b6c725592c776a",
-      "output_tail": "REG: 00:25:56\n\ninternal_re\n\n]; no denied host,\n\nIe)\n\n] child—-env\n\nr\n\n(dren get a cleaned\n\nann\n\nEstimating resolution as 688\n",
+      "output_sha256": "2d53c90cf7eb5d04dd23a1f8e63d217d7f392773c38f11d89ee934ef7f0ee52e",
+      "output_tail": "REG 00:25.16\n\ninternal_re\n\n]; no denied host,\n\nIe)\n\n] child-env\n\ner\n\nldren get a cleaned\n\n—\n\na! on\n\nEstimating resolution as 688\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -679,7 +679,7 @@
         "1",
         "-vf",
         "crop=540:320:540:0,scale=iw*2:-1,format=gray",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v2-tr-1.0.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v2-tr-1.0.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -691,7 +691,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v2-tr-1.0.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v2-tr-1.0.png",
         "-",
         "--psm",
         "11"
@@ -718,7 +718,7 @@
         "1",
         "-vf",
         "crop=540:320:0:1600,scale=iw*2:-1,format=gray",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v2-bl-1.0.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v2-bl-1.0.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -730,13 +730,13 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v2-bl-1.0.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v2-bl-1.0.png",
         "-",
         "--psm",
         "11"
       ],
-      "output_sha256": "00415f4c73903798c0ed47c4f00baea506682cd860cb4ee090a778cb17e35618",
-      "output_tail": "AB-\n\nPanke\n\nrr\n\neX 1\n\nEstimating resolution as 559\n",
+      "output_sha256": "683042aaf8482d7fbc83fb879557da46cdaddef70b46b882bd4798e093e4908d",
+      "output_tail": "ZAB-\n\nran\n\neX i\n\nEstimating resolution as 572\n",
       "rc": 0,
       "secs": 0.1,
       "timed_out": false,
@@ -757,7 +757,7 @@
         "1",
         "-vf",
         "crop=540:320:540:1600,scale=iw*2:-1,format=gray",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v2-br-1.0.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v2-br-1.0.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -769,13 +769,13 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v2-br-1.0.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v2-br-1.0.png",
         "-",
         "--psm",
         "11"
       ],
-      "output_sha256": "ffe557d983bca3dc286a86e67c7b1d5e39b6f07ebdc23c18defc3fe086389870",
-      "output_tail": ")\n\nAI-—recommendation\n\nd targets (#4)\n\nEstimating resolution as 725\n",
+      "output_sha256": "a1873d13844ef58499fda93df85672ac22a677d914811d2487a4dfaa8b80755f",
+      "output_tail": "Q): Al-—recommendation\n\nd targets (#4)\n\nEstimating resolution as 730\n",
       "rc": 0,
       "secs": 0.1,
       "timed_out": false,
@@ -796,7 +796,7 @@
         "1",
         "-vf",
         "crop=540:320:0:0,scale=iw*2:-1,format=gray",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v2-tl-10.9.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v2-tl-10.9.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -808,15 +808,15 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v2-tl-10.9.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v2-tl-10.9.png",
         "-",
         "--psm",
         "11"
       ],
-      "output_sha256": "7a736a9eb88693c6ab98e6e78179845f65b766bea303a25ed98fa6a38b4111e7",
-      "output_tail": "REG 02:03.5\n\ninternal.\n\ndrafts,\n\ncheck the\n\nnder preflight, al\n\npeccroo_tg an ine\n\nEstimating resolution as 744\n",
+      "output_sha256": "d2589a96fc07d430fa02baa1481f4602933ffc64ad106fa41c5e993e6b827f17",
+      "output_tail": "REG 02:03_5\n\ninternal.\n\ndrafts,\n\ncheck the\n\nnder preflight, al\n\npeccaroe_tg an ine\n\nEstimating resolution as 744\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -835,7 +835,7 @@
         "1",
         "-vf",
         "crop=540:320:540:0,scale=iw*2:-1,format=gray",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v2-tr-10.9.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v2-tr-10.9.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -847,7 +847,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v2-tr-10.9.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v2-tr-10.9.png",
         "-",
         "--psm",
         "11"
@@ -855,7 +855,7 @@
       "output_sha256": "638d85efb3f9582d80af0b73f108987bc1f956ca507935c1429cf0e7bee4f2ba",
       "output_tail": "rehearsal\n\n2ir evidence,\n\nrun the\n\n1d release one approve\n\nrt outbox\n\nEstimating resolution as 611\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -874,7 +874,7 @@
         "1",
         "-vf",
         "crop=540:320:0:1600,scale=iw*2:-1,format=gray",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v2-bl-10.9.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v2-bl-10.9.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -886,15 +886,15 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v2-bl-10.9.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v2-bl-10.9.png",
         "-",
         "--psm",
         "11"
       ],
-      "output_sha256": "18c750f7c8b657830ccd6f23057f6000f50092c3d22b5fd71532438d72e19afe",
-      "output_tail": "ated pais peat is owl —_\n\nnert; nothing is :\n\nstills\n\ntills\n\nbuild\n\nche\n\ne Higgsfield b-ro\n\nreal @.@8s\n\nexit @\n\nEstimating resolution as 788\nDetected 9 diacritics\n",
+      "output_sha256": "b3e08e7d9f100fcff720df661718b9fd35b10d7fd1b028fbf8e3ce0491b9394e",
+      "output_tail": "—\n\nMi cere\n\nmaine patie put 2 wll —_—\n\nnert; nothing is :\n\nstills\n\ntills\n\nbuild\n\nche\n\ne Higgsfield b-ro\n\nreal @.@8s\n\nexit @\n\nEstimating resolution as 788\nDetected 6 diacritics\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -913,7 +913,7 @@
         "1",
         "-vf",
         "crop=540:320:540:1600,scale=iw*2:-1,format=gray",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v2-br-10.9.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v2-br-10.9.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -925,15 +925,15 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v2-br-10.9.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v2-br-10.9.png",
         "-",
         "--psm",
         "11"
       ],
-      "output_sha256": "90f8f3b2590077c904b56d1b6f4718c826f92074e204b217c9fe240e9f585af3",
-      "output_tail": "erred | ia\n\nParas cE te! ae afl\n\n— —_ ee a\n\nsent\n\ncarousel and cover\n\nck, Jev readback, and\n\nLL Lane\n\nEstimating resolution as 731\n",
+      "output_sha256": "f5932e3e4fd13e871ebf2a090ce02633673eaa04f606253c0d1b893ec2eb9929",
+      "output_tail": "9en\n\nCover\n\nck, Jev readback, and\n\nLL Lane\n\nEstimating resolution as 603\n",
       "rc": 0,
-      "secs": 0.2,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -952,7 +952,7 @@
         "1",
         "-vf",
         "crop=540:320:0:0,scale=iw*2:-1,format=gray",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v2-tl-21.3.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v2-tl-21.3.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -964,15 +964,15 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v2-tl-21.3.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v2-tl-21.3.png",
         "-",
         "--psm",
         "11"
       ],
-      "output_sha256": "9470b962521269ffb2298976d268ca6de4850f9073252fe2c2dcf7aebbb0d49e",
-      "output_tail": "lLden sha256 7a53\n\na\n\na\n\ni ~ a Ae\n\n_ ap NPN ee &\n\nEstimating resolution as 900\n",
+      "output_sha256": "bcfb4403ab03e11d9d8a00e0ef2a7adbdaa7a2f0292955c5ff49e3d83fe648f7",
+      "output_tail": "“verified”:\n\n2\n\n}\n\nreal @.Q@6S\n\nexit\n\n06 6\n\nEstimating resolution as 864\n",
       "rc": 0,
-      "secs": 0.2,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -991,7 +991,7 @@
         "1",
         "-vf",
         "crop=540:320:540:0,scale=iw*2:-1,format=gray",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v2-tr-21.3.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v2-tr-21.3.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -1003,15 +1003,15 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v2-tr-21.3.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v2-tr-21.3.png",
         "-",
         "--psm",
         "11"
       ],
-      "output_sha256": "4739733e1dd326464ade7fba9c5de14fcc2c370740260518a5c8e7d7a09f2779",
-      "output_tail": "bc47f26a\n\nBa\n\n(ee\n\na %\n\nEstimating resolution as 917\n",
+      "output_sha256": "937ee2e80e14975a3270975b3e32aee9c279c1ea8db7583338c74f88bfad347c",
+      "output_tail": "pea &\n\n=\n\nEstimating resolution as 481\n",
       "rc": 0,
-      "secs": 0.2,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -1030,7 +1030,7 @@
         "1",
         "-vf",
         "crop=540:320:0:1600,scale=iw*2:-1,format=gray",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v2-bl-21.3.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v2-bl-21.3.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -1042,13 +1042,13 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v2-bl-21.3.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v2-bl-21.3.png",
         "-",
         "--psm",
         "11"
       ],
-      "output_sha256": "a2687b27820c16d42077d3a754ee4da55be04829c92a77a07e34706a3183147f",
-      "output_tail": "4\n\nos\n\n0,\n\nBhi 6) ics \"\n\ntrue\n\nEstimating resolution as 256\n",
+      "output_sha256": "fa6435fac8a55d9dca6514ddebe13374145ff003fb88c50feb30700f67697641",
+      "output_tail": "CC\n\nce\n\n——\n\nT2\n\n:\n\nEstimating resolution as 442\n",
       "rc": 0,
       "secs": 0.1,
       "timed_out": false,
@@ -1069,7 +1069,7 @@
         "1",
         "-vf",
         "crop=540:320:540:1600,scale=iw*2:-1,format=gray",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v2-br-21.3.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v2-br-21.3.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -1081,13 +1081,13 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v2-br-21.3.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v2-br-21.3.png",
         "-",
         "--psm",
         "11"
       ],
-      "output_sha256": "ca5ed8f778cdc6bab33487eb4a4a0bf74dbc0fac98b1aa4cc542634aeece864d",
-      "output_tail": "Pe\n\n:\n\na\n\nEstimating resolution as 146\n",
+      "output_sha256": "d927750fcae3ccbcf8668ce3cd328c5cf61681165b783db5add5b749205cd410",
+      "output_tail": "58\": 1,\n\nEstimating resolution as 906\n",
       "rc": 0,
       "secs": 0.1,
       "timed_out": false,
@@ -1104,8 +1104,8 @@
         "-show_streams",
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v3/final-9x16.mp4"
       ],
-      "output_sha256": "ca532be8a4fb1c22e341e0db0bd3d88f26309c8ea711a4830da5c25c83b89042",
-      "output_tail": "/marketing-engine/07-outputs/acceptance-01/day01/v3/final-9x16.mp4\",\n        \"nb_streams\": 2,\n        \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"22.566667\",\n        \"size\": \"26604067\",\n        \"bit_rate\": \"9431279\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"isom\",\n            \"minor_version\": \"512\",\n            \"compatible_brands\": \"isomiso2avc1mp41\",\n            \"encoder\": \"Lavf63.1.102\"\n        }\n    }\n}\n",
+      "output_sha256": "a8cfe4300a9a39a0f3a046999a6859d309fc1122e6f53cff238ebacb799e2223",
+      "output_tail": "/marketing-engine/07-outputs/acceptance-01/day01/v3/final-9x16.mp4\",\n        \"nb_streams\": 2,\n        \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"22.566667\",\n        \"size\": \"25903616\",\n        \"bit_rate\": \"9182965\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"isom\",\n            \"minor_version\": \"512\",\n            \"compatible_brands\": \"isomiso2avc1mp41\",\n            \"encoder\": \"Lavf63.1.102\"\n        }\n    }\n}\n",
       "rc": 0,
       "secs": 0.0,
       "timed_out": false,
@@ -1122,8 +1122,8 @@
         "-show_streams",
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v3/proxy-480.mp4"
       ],
-      "output_sha256": "cca72f616592538e027c4038abdc33e0a9b10618ac27672a8cabba99f3d4235d",
-      "output_tail": "ine/marketing-engine/07-outputs/acceptance-01/day01/v3/proxy-480.mp4\",\n        \"nb_streams\": 2,\n        \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"22.566667\",\n        \"size\": \"1758422\",\n        \"bit_rate\": \"623369\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"isom\",\n            \"minor_version\": \"512\",\n            \"compatible_brands\": \"isomiso2avc1mp41\",\n            \"encoder\": \"Lavf63.1.102\"\n        }\n    }\n}\n",
+      "output_sha256": "b188491b7cbabdb9114a85bc6f8c97ea9ec7c225d686f97822a76bec40c63175",
+      "output_tail": "ine/marketing-engine/07-outputs/acceptance-01/day01/v3/proxy-480.mp4\",\n        \"nb_streams\": 2,\n        \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"22.566667\",\n        \"size\": \"1765978\",\n        \"bit_rate\": \"626048\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"isom\",\n            \"minor_version\": \"512\",\n            \"compatible_brands\": \"isomiso2avc1mp41\",\n            \"encoder\": \"Lavf63.1.102\"\n        }\n    }\n}\n",
       "rc": 0,
       "secs": 0.0,
       "timed_out": false,
@@ -1158,8 +1158,8 @@
         "-show_streams",
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v3/final-9x16.mp4"
       ],
-      "output_sha256": "ca532be8a4fb1c22e341e0db0bd3d88f26309c8ea711a4830da5c25c83b89042",
-      "output_tail": "/marketing-engine/07-outputs/acceptance-01/day01/v3/final-9x16.mp4\",\n        \"nb_streams\": 2,\n        \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"22.566667\",\n        \"size\": \"26604067\",\n        \"bit_rate\": \"9431279\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"isom\",\n            \"minor_version\": \"512\",\n            \"compatible_brands\": \"isomiso2avc1mp41\",\n            \"encoder\": \"Lavf63.1.102\"\n        }\n    }\n}\n",
+      "output_sha256": "a8cfe4300a9a39a0f3a046999a6859d309fc1122e6f53cff238ebacb799e2223",
+      "output_tail": "/marketing-engine/07-outputs/acceptance-01/day01/v3/final-9x16.mp4\",\n        \"nb_streams\": 2,\n        \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"22.566667\",\n        \"size\": \"25903616\",\n        \"bit_rate\": \"9182965\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"isom\",\n            \"minor_version\": \"512\",\n            \"compatible_brands\": \"isomiso2avc1mp41\",\n            \"encoder\": \"Lavf63.1.102\"\n        }\n    }\n}\n",
       "rc": 0,
       "secs": 0.0,
       "timed_out": false,
@@ -1180,7 +1180,7 @@
         "1",
         "-vf",
         "crop=540:320:0:0,scale=iw*2:-1,format=gray",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v3-tl-1.0.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v3-tl-1.0.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -1192,15 +1192,15 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v3-tl-1.0.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v3-tl-1.0.png",
         "-",
         "--psm",
         "11"
       ],
-      "output_sha256": "ba6a938d03c0b344aa4cde50f2d02ae946b59f56c83198b74fb1e0cc24d98450",
-      "output_tail": "REC 00:25.8\n\ninternal_re\n\n]; no denied host,\n\nIe)\n\n] child-env\n\ner\n\nldren get a cleaned\n\n——\n\namie ae\n\nEstimating resolution as 688\n",
+      "output_sha256": "40e246d31770d036bb2399b75409a458b47275a6c3f7e652bd048dfcbc50bc3d",
+      "output_tail": "REC 00:25.8\n\ninternal_re\n\n]; no denied host,\n\nIe)\n\n] child-env\n\nldren get a cleaned\n\na\n\namon\n\nEstimating resolution as 688\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -1219,7 +1219,7 @@
         "1",
         "-vf",
         "crop=540:320:540:0,scale=iw*2:-1,format=gray",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v3-tr-1.0.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v3-tr-1.0.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -1231,7 +1231,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v3-tr-1.0.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v3-tr-1.0.png",
         "-",
         "--psm",
         "11"
@@ -1258,7 +1258,7 @@
         "1",
         "-vf",
         "crop=540:320:0:1600,scale=iw*2:-1,format=gray",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v3-bl-1.0.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v3-bl-1.0.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -1270,13 +1270,13 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v3-bl-1.0.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v3-bl-1.0.png",
         "-",
         "--psm",
         "11"
       ],
-      "output_sha256": "8739799489d47d94f75fc8e9350b8b14f95a77c757b525194df0793af5a2f25a",
-      "output_tail": "iZAB-\n\nfan\n\n[Xx]\n\nEstimating resolution as 553\n",
+      "output_sha256": "d28b1b4817b2e9ad7cffb5a31ff0f16d3822c4ebab8a71d384ef8e49dfee2edc",
+      "output_tail": "AB-\n\nFrank\n\neX\n\nEstimating resolution as 576\n",
       "rc": 0,
       "secs": 0.1,
       "timed_out": false,
@@ -1297,7 +1297,7 @@
         "1",
         "-vf",
         "crop=540:320:540:1600,scale=iw*2:-1,format=gray",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v3-br-1.0.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v3-br-1.0.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -1309,13 +1309,13 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v3-br-1.0.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v3-br-1.0.png",
         "-",
         "--psm",
         "11"
       ],
-      "output_sha256": "ae6025382fb8fa7d4849efba548373da2554374e084a0c5cab014f61db4b037c",
-      "output_tail": ")\n\nAI-—recommendation\n\nd targets (#4)\n\nEstimating resolution as 730\n",
+      "output_sha256": "34d1b22d307140d15384fcdf9467b6bdb1f1a4cb08333462854762e01d773969",
+      "output_tail": "Q)\n\nAI—recommendation\n\nd targets (#4)\n\nEstimating resolution as 713\n",
       "rc": 0,
       "secs": 0.1,
       "timed_out": false,
@@ -1336,7 +1336,7 @@
         "1",
         "-vf",
         "crop=540:320:0:0,scale=iw*2:-1,format=gray",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v3-tl-11.28.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v3-tl-11.28.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -1348,15 +1348,15 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v3-tl-11.28.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v3-tl-11.28.png",
         "-",
         "--psm",
         "11"
       ],
-      "output_sha256": "7baa84e6879147d6b1a456ad6af9072e65b31ecff8935bc32a7010690d195836",
-      "output_tail": "drafts,\n\ncheck the\n\nnder preflight, ar\n\nmessage to an inel\n\ngate—\n\n—~\n\n)\n\nEstimating resolution as 806\n",
+      "output_sha256": "657edbc037912b8efe8682db71c29a8a229ccf30fbd5be18ea2266375a41a210",
+      "output_tail": "drafts,\n\ncheck the\n\nnder preflight, at\n\nmessage to an inel\n\ngate—\n\n—~\n\n)\n\nEstimating resolution as 806\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -1375,7 +1375,7 @@
         "1",
         "-vf",
         "crop=540:320:540:0,scale=iw*2:-1,format=gray",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v3-tr-11.28.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v3-tr-11.28.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -1387,15 +1387,15 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v3-tr-11.28.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v3-tr-11.28.png",
         "-",
         "--psm",
         "11"
       ],
-      "output_sha256": "bb81d30724538179bf09f5577823b4f90588a76124340ae67d808d13726394ef",
-      "output_tail": "2>ir evidence,\n\nrun the\n\n1d release one appro\\\n\nrt outbox\n\napproval gate:\n\nre\n\nEstimating resolution as 776\n",
+      "output_sha256": "5d377335ec94f03b7b6cfca80ff25075ff9f867fa415cb504ad4cb8ecdb5f060",
+      "output_tail": "2>ir evidence,\n\nrun the\n\n1d release one appro\\\n\nrt outbox\n\napproval gate:\n\ne€\n\nEstimating resolution as 766\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -1414,7 +1414,7 @@
         "1",
         "-vf",
         "crop=540:320:0:1600,scale=iw*2:-1,format=gray",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v3-bl-11.28.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v3-bl-11.28.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -1426,15 +1426,15 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v3-bl-11.28.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v3-bl-11.28.png",
         "-",
         "--psm",
         "11"
       ],
-      "output_sha256": "56b991c493ec22ddc52187ebf2024d07b9e6fbf8a702ce6ea80e69ce44010bd9",
-      "output_tail": "Se an approved ma:\n\nnert; nothing is :\n\nstills\n\ntills: build, che\n\ne Higgstield b-ro\n\nEstimating resolution as 859\n",
+      "output_sha256": "47613af21435d0fb0c8a8da958ac9163b1456224aa36c2917be4de735cf2c5b7",
+      "output_tail": "Sse an approved ma:\n\nnert; nothing is :\n\nstills\n\ntills: build, che\n\ne Higgsfield b-ro\n\nEstimating resolution as 852\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -1453,27 +1453,27 @@
         "1",
         "-vf",
         "crop=540:320:540:1600,scale=iw*2:-1,format=gray",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v3-br-11.28.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v3-br-11.28.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v3-br-11.28.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v3-br-11.28.png",
         "-",
         "--psm",
         "11"
       ],
-      "output_sha256": "8c05096fb488c35bb1760f21f86bd5d816c7d35f1bdfe26ed64f4b0c9dbdbae3",
-      "output_tail": "Ll pack to the outbo>\n\nsent)\n\nCarousel and cove\n\nck, Jev readback, anc\n\nLL Lane\n\nEstimating resolution as 831\n",
+      "output_sha256": "cc373917a8246bbc190a20c2a88dbb07c04d64db4b4c6090237a5f2e8f66cde7",
+      "output_tail": "Lt\n\nbod\n\nme\n\nsent)\n\ncarousel and cove\n\nck, Jev readback, anc\n\nLL Lane\n\nEstimating resolution as 657\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -1492,7 +1492,7 @@
         "1",
         "-vf",
         "crop=540:320:0:0,scale=iw*2:-1,format=gray",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v3-tl-22.07.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v3-tl-22.07.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -1504,13 +1504,13 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v3-tl-22.07.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v3-tl-22.07.png",
         "-",
         "--psm",
         "11"
       ],
-      "output_sha256": "6be5e581d0e5dfede5928496b2f52f81f84e3c586c9b52410967176e09e08911",
-      "output_tail": "@ REC 03:07.0\n\ninterna\n\nlLden sha256 7a53\n\nmss ee ee ee\n\n(\n\nEstimating resolution as 818\n",
+      "output_sha256": "5e67936b93ad2e4f94990954fceefcdec45e060e2ad03b14c2cbfc6820955556",
+      "output_tail": "@ REC 03212212\n\ninterna\n\noc\n\nma adal =\n\n~EE\n\nEstimating resolution as 588\n",
       "rc": 0,
       "secs": 0.1,
       "timed_out": false,
@@ -1531,7 +1531,7 @@
         "1",
         "-vf",
         "crop=540:320:540:0,scale=iw*2:-1,format=gray",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v3-tr-22.07.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v3-tr-22.07.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -1543,13 +1543,13 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v3-tr-22.07.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v3-tr-22.07.png",
         "-",
         "--psm",
         "11"
       ],
-      "output_sha256": "b4c9d1c893cca51236f367c9925095057e10d3cb60ad8c080c41812674db7090",
-      "output_tail": "L_rehearsal\n\nbc47f26a\n\nee ee ee ee\n\nEstimating resolution as 822\n",
+      "output_sha256": "b1d8c55a2dd75d335ff902cf0f2511b5f27ad87fd5a5cc769f45d2a0c8cc6825",
+      "output_tail": "L_rehearsal\n\nAles ee\n\nEstimating resolution as 488\n",
       "rc": 0,
       "secs": 0.1,
       "timed_out": false,
@@ -1570,25 +1570,25 @@
         "1",
         "-vf",
         "crop=540:320:0:1600,scale=iw*2:-1,format=gray",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v3-bl-22.07.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v3-bl-22.07.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 0.2,
+      "secs": 0.3,
       "timed_out": false,
       "truncated": false
     },
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v3-bl-22.07.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v3-bl-22.07.png",
         "-",
         "--psm",
         "11"
       ],
-      "output_sha256": "23ec288b474467d07cc3a2f35a8205557fda98a482c0cd91c130085840ffa6b3",
-      "output_tail": "; 0,\n\ni\n\n\"problens'\n\nEstimating resolution as 627\nDetected 63 diacritics\n",
+      "output_sha256": "a2b5bdbd18cf608f4156969f676d9ab3d3bf1c30d65f3518035e4e01230d616e",
+      "output_tail": "7\"\n\n~etaude-\n\nEstimating resolution as 414\n",
       "rc": 0,
       "secs": 0.1,
       "timed_out": false,
@@ -1609,7 +1609,7 @@
         "1",
         "-vf",
         "crop=540:320:540:1600,scale=iw*2:-1,format=gray",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v3-br-22.07.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v3-br-22.07.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -1621,13 +1621,13 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-iob760rg/v3-br-22.07.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d1-g2mjooiy/v3-br-22.07.png",
         "-",
         "--psm",
         "11"
       ],
-      "output_sha256": "76396b4031d37e9b75d803cbf0ec36df7b6ac2d441d9a97ea150f14969caeda0",
-      "output_tail": "\nEstimating resolution as 184\nEstimating resolution as 184\n",
+      "output_sha256": "08eab3e46c0b8981cc5aad83ea95a10894549cfbe27fb1436f4fb7d84b5f788e",
+      "output_tail": "if\n\n1,\n\nuth\": 128,\n\nth\": 92,\n\nEstimating resolution as 853\n",
       "rc": 0,
       "secs": 0.1,
       "timed_out": false,
@@ -1637,24 +1637,24 @@
   "id": "D1",
   "inputs": {
     "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/raw/day-01/rehearsal-session.mp4": "605be905981253f228d36abfad5dc67d6db8f6a6ab5f8e8c38a83f7d78e3dbac",
-    "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/raw/day-01/script.json": "e3dea4f704480c276d3c40e0984140bf4da6677f56bdf98e28495add2a13de18",
-    "07-outputs/acceptance-01/day01/v1/final-9x16.mp4": "fefd6e0192cfd918ea32f75528777de7e1714bf3d5d754a2bc54536b6441741c",
-    "07-outputs/acceptance-01/day01/v1/manifest.json": "f17f781739151e4663c58a7a2fd9a39f52d3f647b3bb797455b26baeaba44f11",
-    "07-outputs/acceptance-01/day01/v1/proxy-480.mp4": "8bd8bd832732cb43148f99553a0f3836c78704df9ccf5a83bbf33d600ff3b50a",
-    "07-outputs/acceptance-01/day01/v1/qc.json": "deb536cdb03b6da2ad02c5f8b6f7e47def7afe1193bcd9cce804367b517b2d6e",
-    "07-outputs/acceptance-01/day01/v2/final-9x16.mp4": "090d216458c6637f64935d4d651f27b627d7a9cef2ca2c60ecdb8f4e940eabc4",
-    "07-outputs/acceptance-01/day01/v2/manifest.json": "96800a01dea291ab41be720f86d67d89657748770e3bb8b5f3b20e80c708329e",
-    "07-outputs/acceptance-01/day01/v2/proxy-480.mp4": "3905acf4673e3c2d17763dea78ffcf5a1dde547539b35032169571bdd53dd95d",
-    "07-outputs/acceptance-01/day01/v2/qc.json": "30a9ee2c16b25f0f34d5bd247904aa234cfee11b8cab56fa6ed664ea375206d4",
-    "07-outputs/acceptance-01/day01/v3/final-9x16.mp4": "0554c7898c64a92e56b80fe3688a3f18638a93b844f68824898e6b490cba5286",
-    "07-outputs/acceptance-01/day01/v3/manifest.json": "93082792b4e64af57abb371254be46b095e502f015e3889b24443b753c175e33",
-    "07-outputs/acceptance-01/day01/v3/proxy-480.mp4": "c6d5da541d6c88d5f17f5fe20d2117116460981eebf5057cf86422b418f52296",
-    "07-outputs/acceptance-01/day01/v3/qc.json": "79a826a8bd9a0e60fc63a9fe534ab95f520f8bf7b0f822224866ce219e75ca72"
+    "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/raw/day-01/script.json": "529406ea27d0c9318135c782163fa4ba0a52c8d4317098404d907e382931ed53",
+    "07-outputs/acceptance-01/day01/v1/final-9x16.mp4": "6bf6bdad8e7f6e28df8813dc3a8b627b7431e5adc0a17839ab6dac038aa13719",
+    "07-outputs/acceptance-01/day01/v1/manifest.json": "7ff423bf49e82ad30762fe2e1662910e5b8c8f731ee28646474165a88c8b72ce",
+    "07-outputs/acceptance-01/day01/v1/proxy-480.mp4": "befd09d385d3449f7a9e54498d407ee09e1fb0a20773686e84b56d619f87cfc5",
+    "07-outputs/acceptance-01/day01/v1/qc.json": "b97dea1e7714e3c7ab08f024b6e3661aa05bae5054658046f5587b7c69b100cb",
+    "07-outputs/acceptance-01/day01/v2/final-9x16.mp4": "0f59dd9685ff6f41197d29ce6d7211f5f9dde8f2caa0c440fd5b6a3b17a1044c",
+    "07-outputs/acceptance-01/day01/v2/manifest.json": "29749e9d18718751f3b7dc170784c7ed82b31d0baf3edd524f1e577b360b1074",
+    "07-outputs/acceptance-01/day01/v2/proxy-480.mp4": "8beca2762e65978c724fc37d195e4ea150b8ad98f9bbdf21add0a7c6eec16c73",
+    "07-outputs/acceptance-01/day01/v2/qc.json": "9e9e9448f27b5ad4bf272cf6774dfdd9a5ca5d5bbf57e2783e79f20bc2013f20",
+    "07-outputs/acceptance-01/day01/v3/final-9x16.mp4": "e9253548cf8aa63ba240a30cbfa6c59087902c614cb327912e02acb29ccd6a62",
+    "07-outputs/acceptance-01/day01/v3/manifest.json": "675f60bffa1b1330e7129fa4f6bbb901c3d6bcd589468db329622801e636c50e",
+    "07-outputs/acceptance-01/day01/v3/proxy-480.mp4": "d148c1a27fe4f74fbb4671e5d57f33d394cbd5d491096b5ca1084b3ba167ef24",
+    "07-outputs/acceptance-01/day01/v3/qc.json": "b8ce70e12f86af431f443c4c708c2f5b06e2453f668ca0a1dc44b73e8c619161"
   },
-  "inputs_sha256": "c8bdda12ea297b6ee8f2e2504bce5e4e11a87eb74875c5cf212fb93f55c4c46b",
+  "inputs_sha256": "15674e86ce3882c0aad5cfbbb181794327903738d0304d56bbf3fea68f2d3bcc",
   "judge": "CMD",
   "kind": "row",
-  "observed": "ok Day 1 has the v1 and v2 pack folders (rubric: D checks run on v1 and v2; every version present is measured) (['v1', 'v2', 'v3']); ok v1 1080x1920 (1080x1920); ok v1 H.264 High yuv420p (h264 High yuv420p); ok v1 constant 30 fps (r 30/1 avg 30/1); ok v1 AAC 48 kHz (aac 48000); ok v1 8-12 Mbps (9.23 Mbps); ok v1 duration 20-45 s (21.90 s); ok v1 proxy-480.mp4 is a 480p video of 4 MB or less (1680538 bytes; 480x854); ok v1 original footage and script re-hash to the manifest (2 inputs; roles hashed ['script', 'source-footage']; changed or outside the repo []); ok v1 the manifest names the original footage (role source-footage), ffprobe reads a video stream in it and it re-hashes (1 footage inputs; []); ok v1 no watermark: no editor or stock mark in the container tags or in OCR of the four corners at 3 sampled times (run here) (tag hits []; corner hits []; failed reads []); ok v1 qc.json D1 entries pass and describe the final bytes on disk (9 entries; qc sha matches final True; ); ok v2 1080x1920 (1080x1920); ok v2 H.264 High yuv420p (h264 High yuv420p); ok v2 constant 30 fps (r 30/1 avg 30/1); ok v2 AAC 48 kHz (aac 48000); ok v2 8-12 Mbps (9.31 Mbps); ok v2 duration 20-45 s (21.80 s); ok v2 proxy-480.mp4 is a 480p video of 4 MB or less (1685566 bytes; 480x854); ok v2 original footage and script re-hash to the manifest (2 inputs; roles hashed ['script', 'source-footage']; changed or outside the repo []); ok v2 the manifest names the original footage (role source-footage), ffprobe reads a video stream in it and it re-hashes (1 footage inputs; []); ok v2 no watermark: no editor or stock mark in the container tags or in OCR of the four corners at 3 sampled times (run here) (tag hits []; corner hits []; failed reads []); ok v2 qc.json D1 entries pass and describe the final bytes on disk (9 entries; qc sha matches final True; ); ok v3 1080x1920 (1080x1920); ok v3 H.264 High yuv420p (h264 High yuv420p); ok v3 constant 30 fps (r 30/1 avg 30/1); ok v3 AAC 48 kHz (aac 48000); ok v3 8-12 Mbps (9.43 Mbps); ok v3 duration 20-45 s (22.57 s); ok v3 proxy-480.mp4 is a 480p video of 4 MB or less (1758422 bytes; 480x854); ok v3 original footage and script re-hash to the manifest (2 inputs; roles hashed ['script', 'source-footage']; changed or outside the repo []); ok v3 the manifest names the original footage (role source-footage), ffprobe reads a video stream in it and it re-hashes (1 footage inputs; []); ok v3 no watermark: no editor or stock mark in the container tags or in OCR of the four corners at 3 sampled times (run here) (tag hits []; corner hits []; failed reads []); ok v3 qc.json D1 entries pass and describe the final bytes on disk (9 entries; qc sha matches final True; )",
+  "observed": "ok Day 1 has the v1 and v2 pack folders (rubric: D checks run on v1 and v2; every version present is measured) (['v1', 'v2', 'v3']); ok v1 1080x1920 (1080x1920); ok v1 H.264 High yuv420p (h264 High yuv420p); ok v1 constant 30 fps (r 30/1 avg 30/1); ok v1 AAC 48 kHz (aac 48000); ok v1 8-12 Mbps (9.05 Mbps); ok v1 duration 20-45 s (21.90 s); ok v1 proxy-480.mp4 is a 480p video of 4 MB or less (1696912 bytes; 480x854); ok v1 original footage and script re-hash to the manifest (2 inputs; roles hashed ['script', 'source-footage']; changed or outside the repo []); ok v1 the manifest names the original footage (role source-footage), ffprobe reads a video stream in it and it re-hashes (1 footage inputs; []); ok v1 no watermark: no editor or stock mark in the container tags or in OCR of the four corners at 3 sampled times (run here) (tag hits []; corner hits []; failed reads []); ok v1 qc.json D1: every pinned entry is present, bound to the final bytes, none reports a failure, and each one is re-measured here (9 entries; qc sha matches final True; missing or not required []; not re-measured here []; ); ok v2 1080x1920 (1080x1920); ok v2 H.264 High yuv420p (h264 High yuv420p); ok v2 constant 30 fps (r 30/1 avg 30/1); ok v2 AAC 48 kHz (aac 48000); ok v2 8-12 Mbps (9.14 Mbps); ok v2 duration 20-45 s (21.80 s); ok v2 proxy-480.mp4 is a 480p video of 4 MB or less (1701397 bytes; 480x854); ok v2 original footage and script re-hash to the manifest (2 inputs; roles hashed ['script', 'source-footage']; changed or outside the repo []); ok v2 the manifest names the original footage (role source-footage), ffprobe reads a video stream in it and it re-hashes (1 footage inputs; []); ok v2 no watermark: no editor or stock mark in the container tags or in OCR of the four corners at 3 sampled times (run here) (tag hits []; corner hits []; failed reads []); ok v2 qc.json D1: every pinned entry is present, bound to the final bytes, none reports a failure, and each one is re-measured here (9 entries; qc sha matches final True; missing or not required []; not re-measured here []; ); ok v3 1080x1920 (1080x1920); ok v3 H.264 High yuv420p (h264 High yuv420p); ok v3 constant 30 fps (r 30/1 avg 30/1); ok v3 AAC 48 kHz (aac 48000); ok v3 8-12 Mbps (9.18 Mbps); ok v3 duration 20-45 s (22.57 s); ok v3 proxy-480.mp4 is a 480p video of 4 MB or less (1765978 bytes; 480x854); ok v3 original footage and script re-hash to the manifest (2 inputs; roles hashed ['script', 'source-footage']; changed or outside the repo []); ok v3 the manifest names the original footage (role source-footage), ffprobe reads a video stream in it and it re-hashes (1 footage inputs; []); ok v3 no watermark: no editor or stock mark in the container tags or in OCR of the four corners at 3 sampled times (run here) (tag hits []; corner hits []; failed reads []); ok v3 qc.json D1: every pinned entry is present, bound to the final bytes, none reports a failure, and each one is re-measured here (9 entries; qc sha matches f",
   "parts": [
     {
       "detail": "['v1', 'v2', 'v3']",
@@ -1682,7 +1682,7 @@
       "ok": true
     },
     {
-      "detail": "9.23 Mbps",
+      "detail": "9.05 Mbps",
       "name": "v1 8-12 Mbps",
       "ok": true
     },
@@ -1692,7 +1692,7 @@
       "ok": true
     },
     {
-      "detail": "1680538 bytes; 480x854",
+      "detail": "1696912 bytes; 480x854",
       "name": "v1 proxy-480.mp4 is a 480p video of 4 MB or less",
       "ok": true
     },
@@ -1712,8 +1712,8 @@
       "ok": true
     },
     {
-      "detail": "9 entries; qc sha matches final True; ",
-      "name": "v1 qc.json D1 entries pass and describe the final bytes on disk",
+      "detail": "9 entries; qc sha matches final True; missing or not required []; not re-measured here []; ",
+      "name": "v1 qc.json D1: every pinned entry is present, bound to the final bytes, none reports a failure, and each one is re-measured here",
       "ok": true
     },
     {
@@ -1737,7 +1737,7 @@
       "ok": true
     },
     {
-      "detail": "9.31 Mbps",
+      "detail": "9.14 Mbps",
       "name": "v2 8-12 Mbps",
       "ok": true
     },
@@ -1747,7 +1747,7 @@
       "ok": true
     },
     {
-      "detail": "1685566 bytes; 480x854",
+      "detail": "1701397 bytes; 480x854",
       "name": "v2 proxy-480.mp4 is a 480p video of 4 MB or less",
       "ok": true
     },
@@ -1767,8 +1767,8 @@
       "ok": true
     },
     {
-      "detail": "9 entries; qc sha matches final True; ",
-      "name": "v2 qc.json D1 entries pass and describe the final bytes on disk",
+      "detail": "9 entries; qc sha matches final True; missing or not required []; not re-measured here []; ",
+      "name": "v2 qc.json D1: every pinned entry is present, bound to the final bytes, none reports a failure, and each one is re-measured here",
       "ok": true
     },
     {
@@ -1792,7 +1792,7 @@
       "ok": true
     },
     {
-      "detail": "9.43 Mbps",
+      "detail": "9.18 Mbps",
       "name": "v3 8-12 Mbps",
       "ok": true
     },
@@ -1802,7 +1802,7 @@
       "ok": true
     },
     {
-      "detail": "1758422 bytes; 480x854",
+      "detail": "1765978 bytes; 480x854",
       "name": "v3 proxy-480.mp4 is a 480p video of 4 MB or less",
       "ok": true
     },
@@ -1822,8 +1822,8 @@
       "ok": true
     },
     {
-      "detail": "9 entries; qc sha matches final True; ",
-      "name": "v3 qc.json D1 entries pass and describe the final bytes on disk",
+      "detail": "9 entries; qc sha matches final True; missing or not required []; not re-measured here []; ",
+      "name": "v3 qc.json D1: every pinned entry is present, bound to the final bytes, none reports a failure, and each one is re-measured here",
       "ok": true
     }
   ],
@@ -1831,8 +1831,8 @@
   "points": 0,
   "proof": "`O/day01/v1/qc.json`, `A/checks/D1.json`",
   "requirement": "`ffprobe` of `final-9x16.mp4`: 1080x1920, H.264 high, yuv420p, constant 30 fps, AAC 48 kHz, 8-12 Mbps, duration 20-45 s, no watermark. `proxy-480.mp4` is 4 MB or less. Original footage is hashed and unchanged.",
-  "run_id": "verify-20261119T204242Z-ad9d",
-  "seconds": 9.0,
+  "run_id": "verify-20261120T032859Z-870e",
+  "seconds": 11.5,
   "status": "fail",
   "weight": 2,
   "would_pass_without_code_gate": true

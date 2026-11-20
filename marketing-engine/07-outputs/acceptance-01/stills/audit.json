@@ -1,5 +1,5 @@
 {
-  "built_at": "2026-11-19T12:25:15Z",
+  "built_at": "2026-11-19T21:57:32Z",
   "facts": {
     "block": 20,
     "false_alarms": 0,
@@ -203,13 +203,13 @@
             "overflow": false,
             "rect": [
               90,
-              520,
+              592,
               990,
-              1420
+              1348
             ],
             "role": "title",
             "size": 32,
-            "text": "20 could break it"
+            "text": "20 of 45 problems could break the build"
           },
           {
             "group": null,
@@ -257,12 +257,12 @@
             "family": "Lyondisplay App",
             "rect": [
               90,
-              403,
-              504,
-              1057
+              501,
+              412,
+              1010
             ],
             "role": "title",
-            "size": 540,
+            "size": 420,
             "text": "20",
             "visible": true,
             "weight": "300"
@@ -273,13 +273,13 @@
             "family": "Lyondisplay App",
             "rect": [
               90,
-              969,
-              555,
-              1235
+              941,
+              855,
+              1105
             ],
             "role": "title",
-            "size": 220,
-            "text": "could",
+            "size": 135,
+            "text": "of 45 problems",
             "visible": true,
             "weight": "300"
           },
@@ -289,13 +289,29 @@
             "family": "Lyondisplay App",
             "rect": [
               90,
-              1181,
-              745,
-              1447
+              1071,
+              692,
+              1235
             ],
             "role": "title",
-            "size": 220,
-            "text": "break it",
+            "size": 135,
+            "text": "could break",
+            "visible": true,
+            "weight": "300"
+          },
+          {
+            "alpha": 1,
+            "color": "rgb(250, 250, 250)",
+            "family": "Lyondisplay App",
+            "rect": [
+              90,
+              1201,
+              556,
+              1365
+            ],
+            "role": "title",
+            "size": 135,
+            "text": "the build",
             "visible": true,
             "weight": "300"
           },
@@ -321,7 +337,7 @@
       "height": 1920,
       "index": 2,
       "kind": "cover",
-      "sha256": "99155337ce3d2fd848a2dd1200d464ff1758381324a4f729515fe092393e014c",
+      "sha256": "b4e75839d0d3373c9c220ebd70ddae8e6bd625e8e1da12a5e1db31b160f238f9",
       "source": "source/cover-02.html",
       "width": 1080
     },
@@ -475,7 +491,7 @@
       "height": 1920,
       "index": 3,
       "kind": "cover",
-      "sha256": "4392b29077a114e69ef3d5c9a7cc48cb9cd0bf1d2244e06ccd2253f3e9d7a929",
+      "sha256": "c40049e92df0ff1ea3a75b4bc6d5d643af29e443c4446b1c9da73e66ce2b9c24",
       "source": "source/cover-03.html",
       "width": 1080
     },
