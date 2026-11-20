@@ -1,13 +1,13 @@
 {
-  "actor": "engine verify (verify-20261120T052309Z-5c22)",
+  "actor": "engine verify (verify-20261120T070014Z-f16d)",
   "artefacts": [],
-  "blocker": "blind text panel (digest): every judge 4.4+ mean, every dimension 4.0+, candidate above comparison and slop controls, three families; the pack judged the shipped digest.md bytes: 8 packs authenticated; 07-outputs/acceptance-01/intel/digest.md: newest pack digest-2026-W47-r8 fails: carbon: mean 3.8333; dimensions under 4: ['pacing_structure']; grok: mean 4.0; dimensions under 4: ['phone_readability']",
+  "blocker": "blind text panel (digest): every judge 4.4+ mean, every dimension 4.0+, candidate above comparison and slop controls, three families; the pack judged the shipped digest.md bytes: 8 packs authenticated; 07-outputs/acceptance-01/intel/digest.md: no pack judged these bytes",
   "check_file": "08-audit/checks/C4.py",
-  "checked_at": "2026-11-20T05:25:04Z",
+  "checked_at": "2026-11-20T07:20:53Z",
   "code_gate": {
     "check_sha256": "050748d8520d003298d3b677f4cf739936f9c058e94e9ca0592bf49d1f36bee1",
     "core_ok": false,
-    "core_reason": "the verifier core changed since its Sol review: ['03-pipelines/verify/astra.py', '03-pipelines/verify/capmeasure.py', '03-pipelines/verify/checklib.py', '03-pipelines/verify/cli.py', '03-pipelines/verify/codegate.py', '03-pipelines/verify/ctx.py']",
+    "core_reason": "the verifier core changed since its Sol review: ['01-plan/RUBRIC.md', '03-pipelines/verify/astra.py', '03-pipelines/verify/capmeasure.py', '03-pipelines/verify/checklib.py', '03-pipelines/verify/cli.py', '03-pipelines/verify/codegate.py']",
     "ok": false,
     "reason": "08-audit/checks/C4.py changed since its Sol review (record dfa1bd96240b, now 050748d8520d)"
   },
@@ -21,12 +21,12 @@
         "links",
         "check",
         "--out",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/verify-c4-g30m051t/link-check.json"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/verify-c4-87l2kst5/link-check.json"
       ],
-      "output_sha256": "bf4a3ee4a293bfb396df8f771cb51d39eff8d8a5e4bad36badbe22827ea9007d",
-      "output_tail": "links checked: 33  ok: 33  walled: 0  dead: 0\nresult file: /var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/verify-c4-g30m051t/link-check.json\n",
+      "output_sha256": "755984c42fab47a33e3ae1a1f1903cd008f24f45d9099af03844546913d6d45f",
+      "output_tail": "links checked: 33  ok: 33  walled: 0  dead: 0\nresult file: /var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/verify-c4-87l2kst5/link-check.json\n",
       "rc": 0,
-      "secs": 1.7,
+      "secs": 2.2,
       "timed_out": false,
       "truncated": false
     },
@@ -39,26 +39,26 @@
         "--only",
         "digest"
       ],
-      "output_sha256": "21dba71fde2b2f30d8623498ece80727b12cb4bd1575a9ae78bff38e6aad5f63",
-      "output_tail": "...............................\n----------------------------------------------------------------------\nRan 31 tests in 0.636s\n\nOK\n",
+      "output_sha256": "b77763433f7f11c5b73350d39398af80e580d7abb8caceda340f502133d55703",
+      "output_tail": ".................................\n----------------------------------------------------------------------\nRan 33 tests in 1.154s\n\nOK\n",
       "rc": 0,
-      "secs": 0.9,
+      "secs": 2.0,
       "timed_out": false,
       "truncated": false
     }
   ],
   "id": "C4",
   "inputs": {
-    "07-outputs/acceptance-01/intel/digest-manifest.json": "201af7b8eec4fa37c5bd5dc75a89e4892fa8a7608a83d9f59a011e5f33d0fe00",
+    "07-outputs/acceptance-01/intel/digest-manifest.json": "df5d40b27866155aa65c6fc69ff6cfdd13c2bc62beb24049c247c61511c55268",
     "07-outputs/acceptance-01/intel/digest-rights.json": "5cec275a15dc9ced0f077d86b63f5deee31c95f96cb62e7cb146c6d8c4af8d6c",
-    "07-outputs/acceptance-01/intel/digest.html": "3ae65d5ecd0b72998b9efd1c998304c36259f10d4a9db05726f4b4d19b4647c1",
-    "07-outputs/acceptance-01/intel/digest.json": "2943c0a6a36937089020e02b583c43c79b611a0d33a73e4c68dd0ddff8429aa1",
-    "07-outputs/acceptance-01/intel/digest.md": "a4113e502587b08953a28e09db63fb2a7801decc278916355ab0cbf8e64683c1",
+    "07-outputs/acceptance-01/intel/digest.html": "d13d17b9e04cd3aacdac3b4ee46c06e641f66c2f6319769a53a4d003222d4167",
+    "07-outputs/acceptance-01/intel/digest.json": "8d4b33e31b2182877f082b535cc41d4a837e3509bd2c241ef69ab40c782938f3",
+    "07-outputs/acceptance-01/intel/digest.md": "86359e60982c9e8fcdf6ad76b1237e486179d96716c2b26867089be0d7f56c9d",
     "07-outputs/acceptance-01/intel/inputs/selection.json": "cd5df659ae13b1554092648f2dabe95a3675822de2238be44a301ce6f4daabbf",
     "07-outputs/acceptance-01/intel/manifest.json": "299843d9053c9221a2c489a10f02e33c7a2f3e059edcb742be9b4dea5bbefa97",
     "07-outputs/acceptance-01/intel/observations.jsonl": "63f2dc39e8ea3f84dfe321a821f36ffd3158d5e617634913b6d613343c1a24ad",
     "07-outputs/acceptance-01/intel/rights.json": "3fdc95f47bfadea22f97efa8258946a32b65913d1ca9441b9bcc784ecf25cd9a",
-    "07-outputs/acceptance-01/intel/slack-receipt.json": "292be87ce07822c8d465a35dc3d050ede0d16a344af4d58ebb09fccf3ae363c8",
+    "07-outputs/acceptance-01/intel/slack-receipt.json": "395d1915190b5f86b353ded51079affc695515b966c088bfdd921bf5db25e066",
     "08-audit/acceptance-01/blind/digest/digest-2026-W47-r2/pack/ballots/carbon.json": "ce3519dd12566bd9aac45c69b4cc6ee532c1993f1e09c77b4466b09ff01fdd57",
     "08-audit/acceptance-01/blind/digest/digest-2026-W47-r2/pack/ballots/grok.json": "782c92964aaaf422d26d378a37d5db063a3bf73540a87c5bd95c8589f15b8884",
     "08-audit/acceptance-01/blind/digest/digest-2026-W47-r2/pack/ballots/opus.json": "96cfe5eb92c7fa57334e7af25d08d7dbe92847bc7d4ddd274180a420130c49ed",
@@ -104,10 +104,10 @@
     "08-audit/acceptance-01/blind/digest/digest-2026-W47/pack/sealed/key.opened.json": "43ce8d7ed8f54585c2dd4ad472e7d8c05bf551daf77f4adc70c1ea8893735065",
     "08-audit/acceptance-01/blind/digest/digest-2026-W47/verdict.json": "27c413e2c0315087461c0bdbcb70793c3ec00259bc7b9ce8f3e2553dc0b58e0b"
   },
-  "inputs_sha256": "65c9f342a59d56dceecaa2e24e401e0aa8812b523e925a623f2a2a7344867b99",
+  "inputs_sha256": "ae42af3e5f8bf0d9b3ec9a0a5befc717a7570a61d6007a16257aff7e55442a96",
   "judge": "CMD plus PANEL",
   "kind": "row",
-  "observed": "ok digest.md holds, in order, sections 1-5 titled outliers, signals, rising keywords, AEO changes and ranked ideas with 5, 5, 5, 3 and 10 items (counted here from the file) (counted [5, 5, 5, 3, 10] against [5, 5, 5, 3, 10]; wrong headings []); ok every item in every section carries a URL, and items are numbered (ranked) 1..n in order (without a URL []; misnumbered []); ok each of the 5 outliers has a hook (quoted title), a why (its own sentence) and a URL (5 outliers; missing hook or why []); ok digest.html renders five <h2> sections, links every item URL of digest.md, shows each outlier's hook and why, and loads no script, stylesheet or image from outside (5 h2 sections; 26 item URLs, not linked []; hook/why not shown []; external 0); ok the card is in #agent-inbox (read back from Slack at the receipt's ts, same text), the receipt names this exact digest.md, and the card's counts are the digest's (message read back, text matches; receipt digest matches file True; card counts [5, 5, 5, 3, 10] vs [5, 5, 5, 3, 10]); ok a fresh `engine links check` (temp output, no billed or private hosts) checked every URL in digest.md and digest.html and found none dead (forbidden hosts []; exit 0; 33 URLs, 33 checked; unchecked []; not live []; walled 0); ok digest-manifest.json: every listed input and output re-hashes (4 outputs, 8 files re-hashed; all match); ok engine test --only digest (ran 31 tests, 0 skipped, 0 expected failures; exit 0); FAIL blind text panel (digest): every judge 4.4+ mean, every dimension 4.0+, candidate above comparison and slop controls, three families; the pack judged the shipped digest.md bytes (8 packs authenticated; 07-outputs/acceptance-01/intel/digest.md: newest pack digest-2026-W47-r8 fails: carbon: mean 3.8333; dimensions under 4: ['pacing_structure']; grok: mean 4.0; dimensions under 4: ['phone_readability'])",
+  "observed": "ok digest.md holds, in order, sections 1-5 titled outliers, signals, rising keywords, AEO changes and ranked ideas with 5, 5, 5, 3 and 10 items (counted here from the file) (counted [5, 5, 5, 3, 10] against [5, 5, 5, 3, 10]; wrong headings []); ok every item in every section carries a URL, and items are numbered (ranked) 1..n in order (without a URL []; misnumbered []); ok each of the 5 outliers has a hook (quoted title), a why (its own sentence) and a URL (5 outliers; missing hook or why []); ok digest.html renders five <h2> sections, links every item URL of digest.md, shows each outlier's hook and why, and loads no script, stylesheet or image from outside (5 h2 sections; 26 item URLs, not linked []; hook/why not shown []; external 0); ok the card is in #agent-inbox (read back from Slack at the receipt's ts, same text), the receipt names this exact digest.md, and the card's counts are the digest's (message read back, text matches; receipt digest matches file True; card counts [5, 5, 5, 3, 10] vs [5, 5, 5, 3, 10]); ok a fresh `engine links check` (temp output, no billed or private hosts) checked every URL in digest.md and digest.html and found none dead (forbidden hosts []; exit 0; 33 URLs, 33 checked; unchecked []; not live []; walled 0); ok digest-manifest.json: every listed input and output re-hashes (4 outputs, 8 files re-hashed; all match); ok engine test --only digest (ran 33 tests, 0 skipped, 0 expected failures; exit 0); FAIL blind text panel (digest): every judge 4.4+ mean, every dimension 4.0+, candidate above comparison and slop controls, three families; the pack judged the shipped digest.md bytes (8 packs authenticated; 07-outputs/acceptance-01/intel/digest.md: no pack judged these bytes)",
   "parts": [
     {
       "detail": "counted [5, 5, 5, 3, 10] against [5, 5, 5, 3, 10]; wrong headings []",
@@ -145,12 +145,12 @@
       "ok": true
     },
     {
-      "detail": "ran 31 tests, 0 skipped, 0 expected failures; exit 0",
+      "detail": "ran 33 tests, 0 skipped, 0 expected failures; exit 0",
       "name": "engine test --only digest",
       "ok": true
     },
     {
-      "detail": "8 packs authenticated; 07-outputs/acceptance-01/intel/digest.md: newest pack digest-2026-W47-r8 fails: carbon: mean 3.8333; dimensions under 4: ['pacing_structure']; grok: mean 4.0; dimensions under 4: ['phone_readability']",
+      "detail": "8 packs authenticated; 07-outputs/acceptance-01/intel/digest.md: no pack judged these bytes",
       "name": "blind text panel (digest): every judge 4.4+ mean, every dimension 4.0+, candidate above comparison and slop controls, three families; the pack judged the shipped digest.md bytes",
       "ok": false
     }
@@ -159,8 +159,8 @@
   "points": 0,
   "proof": "`O/intel/digest.md`, `A/blind/digest/`",
   "requirement": "`O/intel/digest.md` and `digest.html` hold 5 outliers with hook and why, 5 signals, 5 rising keywords, 3 AEO changes, 10 ranked ideas. Every item has a URL; `engine links check` finds zero dead links. Posted as a card to `#agent-inbox` (receipt recorded). Panel (text) passes the section 6.3 rule.",
-  "run_id": "verify-20261120T052309Z-5c22",
-  "seconds": 4.1,
+  "run_id": "verify-20261120T070014Z-f16d",
+  "seconds": 7.6,
   "status": "fail",
   "weight": 3,
   "would_pass_without_code_gate": false

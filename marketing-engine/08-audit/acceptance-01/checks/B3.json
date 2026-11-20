@@ -1,15 +1,15 @@
 {
-  "actor": "engine verify (verify-20261120T052309Z-5c22)",
+  "actor": "engine verify (verify-20261120T070014Z-f16d)",
   "artefacts": [],
-  "blocker": "CODE gate: 08-audit/checks/B3.py changed since its Sol review (record b4b1df51f545, now 88d5870e8604)",
+  "blocker": "CODE gate: 08-audit/checks/B3.py changed since its Sol review (record b4b1df51f545, now 9ba26c53fe0d)",
   "check_file": "08-audit/checks/B3.py",
-  "checked_at": "2026-11-20T05:24:42Z",
+  "checked_at": "2026-11-20T07:19:49Z",
   "code_gate": {
-    "check_sha256": "88d5870e8604cbec07f58b1c29c822c5d837fcca306a14eba8d028a147886311",
+    "check_sha256": "9ba26c53fe0d406c50af6721e200f2ae8968a282b1a2b9acb198bbd75710fcde",
     "core_ok": false,
-    "core_reason": "the verifier core changed since its Sol review: ['03-pipelines/verify/astra.py', '03-pipelines/verify/capmeasure.py', '03-pipelines/verify/checklib.py', '03-pipelines/verify/cli.py', '03-pipelines/verify/codegate.py', '03-pipelines/verify/ctx.py']",
+    "core_reason": "the verifier core changed since its Sol review: ['01-plan/RUBRIC.md', '03-pipelines/verify/astra.py', '03-pipelines/verify/capmeasure.py', '03-pipelines/verify/checklib.py', '03-pipelines/verify/cli.py', '03-pipelines/verify/codegate.py']",
     "ok": false,
-    "reason": "08-audit/checks/B3.py changed since its Sol review (record b4b1df51f545, now 88d5870e8604)"
+    "reason": "08-audit/checks/B3.py changed since its Sol review (record b4b1df51f545, now 9ba26c53fe0d)"
   },
   "command": "bin/engine verify B3",
   "commands": [
@@ -31,10 +31,10 @@
         "-rA",
         "08-audit/gate-tests/b3"
       ],
-      "output_sha256": "9d6347dfdb7efce2a623eff10251fb22092287f64f3f6de954ff4e9abf6adfb5",
-      "output_tail": "echeck::test_missing_message_is_refused\nPASSED 08-audit/gate-tests/b3/test_b3_identity.py::LiveCarrierRecheck::test_no_verifier_is_refused_fail_closed\nPASSED 08-audit/gate-tests/b3/test_b3_identity.py::LiveCarrierRecheck::test_reader_error_is_refused\nPASSED 08-audit/gate-tests/b3/test_b3_identity.py::LiveCarrierRecheck::test_rehearsal_never_asks_slack\nPASSED 08-audit/gate-tests/b3/test_b3_identity.py::LiveCarrierRecheck::test_unchanged_message_passes\nPASSED 08-audit/gate-tests/b3/test_b3_identity.py::LiveCarrierRecheck::test_verifier_exception_is_refused\n55 passed, 19 subtests passed in 0.78s\n",
+      "output_sha256": "0d64a34a078a04520165efc6dac28feb19bfdfe2d6c057b69c65aef95b1639b1",
+      "output_tail": "echeck::test_missing_message_is_refused\nPASSED 08-audit/gate-tests/b3/test_b3_identity.py::LiveCarrierRecheck::test_no_verifier_is_refused_fail_closed\nPASSED 08-audit/gate-tests/b3/test_b3_identity.py::LiveCarrierRecheck::test_reader_error_is_refused\nPASSED 08-audit/gate-tests/b3/test_b3_identity.py::LiveCarrierRecheck::test_rehearsal_never_asks_slack\nPASSED 08-audit/gate-tests/b3/test_b3_identity.py::LiveCarrierRecheck::test_unchanged_message_passes\nPASSED 08-audit/gate-tests/b3/test_b3_identity.py::LiveCarrierRecheck::test_verifier_exception_is_refused\n55 passed, 19 subtests passed in 1.85s\n",
       "rc": 0,
-      "secs": 1.0,
+      "secs": 3.1,
       "timed_out": false,
       "truncated": false
     }
@@ -86,8 +86,8 @@
   "points": 0,
   "proof": "`A/checks/B3.json`, `A/decisions.jsonl`",
   "requirement": "Approval comes only from an allowlisted human ID in `05-brand/people.json`. Bot-authored replies, journal files, typed names and screenshots are refused. The carrier test (Slack thread reply or Plane comment from a distinct bot identity) is run and its result recorded; if no carrier works the gate stays closed and the check says so.",
-  "run_id": "verify-20261120T052309Z-5c22",
-  "seconds": 1.8,
+  "run_id": "verify-20261120T070014Z-f16d",
+  "seconds": 4.9,
   "status": "fail",
   "waiting_for": "Devin, Alex or Meagan: one genuine approval of the Day 1 pack: a person replies `approve <12 hex>` in the card thread in #agent-inbox (bin/engine gate register, then bin/engine gate ingest); now: data/approvals.jsonl holds 0 gate approvals. Only Devin has a Slack ID in 05-brand/people.json; Alex and Meagan need theirs added (see 08-audit/acceptance-01/decisions.jsonl)",
   "waiting_on_person": true,

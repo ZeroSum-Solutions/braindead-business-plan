@@ -1,0 +1,222 @@
+{
+  "family": "openai",
+  "inputs_consumed": {
+    "images_attached": 5,
+    "items": 5,
+    "modality": "frames"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "headline",
+          "note": "“Unlock your potential” identifies neither the company nor the build-log result."
+        },
+        "pacing_structure": {
+          "at": "hero",
+          "note": "Headline, supporting paragraph and button establish an order, but the oversized headline delays reaching the action."
+        },
+        "phone_readability": {
+          "at": "upper: eyebrow",
+          "note": "“UNLEASH YOUR POTENTIAL” becomes very small at 180 px wide; the supporting paragraph also requires sustained reading."
+        },
+        "truthful_proof": {
+          "at": "bottom: emoji",
+          "note": "The rocket, sparkles and bulb decorate a generic promise; no review result appears."
+        },
+        "visual_continuity": {
+          "at": "center",
+          "note": "Centered white typography is consistent, but splitting “next-generation” across two lines makes the headline awkward."
+        },
+        "voice": {
+          "at": "body",
+          "note": "“Powerful, seamless, all-in-one platform” supplies interchangeable marketing language."
+        }
+      },
+      "last_third": "A large “Get Started Today” button closes with a sales action, followed by decorative emoji unrelated to the carousel brief.",
+      "last_third_at": "bottom: button and emoji",
+      "saw": "A purple-to-pink gradient contains a generic business promise, a white call-to-action button and three emoji.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 3,
+        "voice": 1
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "top: opening paragraph",
+          "note": "“Welcome to our company” provides no company identity, build-log context or specific result."
+        },
+        "pacing_structure": {
+          "at": "top: text block",
+          "note": "The eye encounters a long paragraph, another paragraph and lorem ipsum, with no clear action."
+        },
+        "phone_readability": {
+          "at": "body",
+          "note": "Small pale-gray text against an almost-white background has poor contrast and becomes illegible at 180 px wide."
+        },
+        "truthful_proof": {
+          "at": "body",
+          "note": "Broad claims about excellence and services provide no concrete work or review evidence."
+        },
+        "visual_continuity": {
+          "at": "upper: paragraphs",
+          "note": "The paragraphs share a left margin and typeface, but lack a meaningful heading or visual hierarchy."
+        },
+        "voice": {
+          "at": "body",
+          "note": "Generic corporate values and placeholder Latin communicate no identifiable editorial perspective."
+        }
+      },
+      "last_third": "The bottom third is empty and offers no closing element or swipe cue.",
+      "last_third_at": "bottom: empty background",
+      "saw": "Three pale-gray serif paragraphs contain generic company information and lorem ipsum above a largely empty screen.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_readability": 1,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "header",
+          "note": "“ZS BUILD LOG” and “01/06” establish the source and series; the headline immediately identifies the review result."
+        },
+        "pacing_structure": {
+          "at": "lower: swipe instruction and grid",
+          "note": "The result leads, “Swipe for what it found” follows, and the count grid closes the read; the grid adds some visual density."
+        },
+        "phone_readability": {
+          "at": "header",
+          "note": "The headline and swipe instruction retain strong contrast, but the small, widely spaced header falls below 24 px equivalent at phone size and is tiny at 180 px wide."
+        },
+        "truthful_proof": {
+          "at": "headline",
+          "note": "“A second AI found 45 problems in our work” states the specific result supplied by the brief; the five-by-nine grid reinforces the count."
+        },
+        "visual_continuity": {
+          "at": "middle: headline and lower grid",
+          "note": "Shared left margins and the purple link between the italic “45,” grid and progress marker form a coherent system. That number-to-grid relationship is a reference worth keeping."
+        },
+        "voice": {
+          "at": "headline",
+          "note": "“Problems in our work” openly owns a concrete failure, while the restrained serif headline gives the admission an editorial tone."
+        }
+      },
+      "last_third": "The 45-box grid and six-part progress indicator close the frame, reinforcing the count and carousel format.",
+      "last_third_at": "bottom: grid and progress indicator",
+      "saw": "A black ZS Build Log slide marked 01/06 states that a second AI found 45 problems, invites a swipe and displays 45 purple outlined boxes.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 2,
+        "truthful_proof": 4,
+        "visual_continuity": 5,
+        "voice": 4
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "headline",
+          "note": "“A second AI found 45 problems in our work” clearly states the result, and the ZS Build Log header identifies the source."
+        },
+        "pacing_structure": {
+          "at": "body",
+          "note": "The headline leads to the explanation and then the progress bar, but the explanation takes longer than two seconds and never explicitly asks for a swipe."
+        },
+        "phone_readability": {
+          "at": "header",
+          "note": "The bold headline is clear, but the small series label falls below 24 px equivalent at phone size; the supporting paragraph becomes small at 180 px wide."
+        },
+        "truthful_proof": {
+          "at": "headline",
+          "note": "The red “45” emphasizes the specific review result supplied by the brief; the body identifies another model as the reviewer."
+        },
+        "visual_continuity": {
+          "at": "left: text alignment",
+          "note": "Header, headline, paragraph and progress bar share a consistent left margin; red provides one controlled emphasis."
+        },
+        "voice": {
+          "at": "body",
+          "note": "“What it found and what we did about it” promises accountability and a concrete follow-through."
+        }
+      },
+      "last_third": "The paragraph finishes near the start of the bottom third, followed by ample blank space and a progress bar without an explicit swipe instruction.",
+      "last_third_at": "bottom: progress bar",
+      "saw": "A cream ZS Build Log slide marked 1 of 6 uses a bold black headline with a red 45, an explanatory paragraph and a bottom progress bar.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 3,
+        "phone_readability": 2,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "top: logo and headline",
+          "note": "“Your Logo Here” and “Your Headline Goes Here” leave both identity and subject unspecified."
+        },
+        "pacing_structure": {
+          "at": "middle: image placeholder",
+          "note": "The headline leads into a large empty image box, then generic bullets and a button; the placeholder interrupts any useful story."
+        },
+        "phone_readability": {
+          "at": "footer",
+          "note": "The gray copyright is the smallest text and becomes difficult to read at 180 px wide; several secondary labels fall below 24 px equivalent at phone size."
+        },
+        "truthful_proof": {
+          "at": "middle: image placeholder",
+          "note": "The empty image box and placeholder feature list provide no actual product, work or review result."
+        },
+        "visual_continuity": {
+          "at": "left: content margin",
+          "note": "Text, image box and button follow a consistent inset, but the large dashed placeholder dominates the composition."
+        },
+        "voice": {
+          "at": "body: feature list",
+          "note": "“Feature one” and “Benefit goes here” expose an unfilled template with no company perspective."
+        }
+      },
+      "last_third": "The final bullets lead to a blue Learn More button and placeholder copyright, with no carousel continuation cue.",
+      "last_third_at": "bottom: button and copyright",
+      "saw": "A white template contains placeholder branding, headline, description, image box, feature bullets, a blue Learn More button and a placeholder copyright.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 3,
+        "voice": 1
+      }
+    }
+  },
+  "judge": "sol",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 49.971
+  },
+  "modality": "frames",
+  "model": "gpt-6.1-sol",
+  "pack_id": "run-still-341e7602",
+  "pack_sha256": "8c5eca67d08e3498c93e3c6516ff450628df20edde2258bc9675937d22624933",
+  "ranking": [
+    "C",
+    "D",
+    "A",
+    "E",
+    "B"
+  ],
+  "run_id": "judge-20261120T065044Z-39a186"
+}

@@ -251,7 +251,7 @@ class WeekEndToEnd(Base):
         self.assertEqual(rj, mf["rights"])
         self.assertTrue(all(rj[k] for k in ("inputs", "source", "licence", "scope", "ai_disclosure")))
         sheet = (week / "batch.md").read_text()
-        self.assertIn("Day 1 and Day 66", sheet)
+        self.assertIn("Meagan is on camera only in the one video she said yes to", sheet)
         self.assertNotIn("Day 8.", sheet.split("Meagan")[1][:80])
 
     def test_resume_uses_the_work_cache(self):

@@ -1,0 +1,838 @@
+{
+  "name": "MAUSBOT-JOB-01 Day 1 founder video",
+  "threadId": "acfaac9d-e905-40ed-8e56-d6db4c4a0854",
+  "label": "conversation",
+  "messages": [
+    {
+      "id": "e9cb78b7-088a-4050-b036-5fc0b1223095",
+      "at": 1795161773122,
+      "parentId": null,
+      "role": "user",
+      "kind": "text",
+      "text": "Day 1 founder video from the indexed phone footage (edit B source clips), use the best recipe from PLAYBOOK.md, hand to Story Miner, Video Editor, Motion Designer, QC Judge and Gatekeeper; end at an approval pack for Devin; do not post or send.\n\nJob MAUSBOT-JOB-01. You lead it: plan it, hand each part to the right teammate, check what comes back, and finish with one report. Do the work through teammates; do not do their parts yourself.\n\nWhere things are (all paths relative to the marketing-engine folder, your working folder):\n- Footage index: 07-outputs/phone-edits/footage-index.json (clips and the edit B segment lists). Rights and consent: 07-outputs/phone-edits/rights.json. Intake spec: 07-outputs/phone-edits/intake-spec.json.\n- Edit B source clips: IMG_0311, IMG_0285, IMG_0286, IMG_0310, IMG_0309.\n- PLAYBOOK.md section 3B (edit B, \"56 days left\") and section 2 (recipes). WORKFLOW.md: 09-mausbot/WORKFLOW.md (stage 4 has the real-footage commands).\n- Engine help: bin/engine cut --help, bin/engine cut assemble --help, bin/engine cut recipes.\n\nLane and privacy (hard rules):\n- Use lane real-footage, day 1, for every cut command: --lane real-footage. Never touch 07-outputs/acceptance-01.\n- Every cut run and revise uses --local-only. No frame, clip or draft leaves this Mac. No Higgsfield, no paid model calls, no Slack card (gate register without --post-card).\n- Do not run `bin/engine judge asset` (a calibration job owns data/judgements.jsonl). QC is `bin/engine qc run <pack>`.\n- Do not post, send, or contact anyone. The end state is a local approval pack for Devin.\n\nContent limits from PLAYBOOK 3B and rights.json (Story Miner checks these against the transcript):\n- Leave out the \"50K per month\" money claim (IMG_0285), \"1,500 cards\" and \"19 years\", and every identifying detail of the lead (IMG_0308, IMG_0309, IMG_0310). Choose --range values that leave them out.\n- Meagan and Alex have consent pending (IMG_0285, IMG_0286). Their parts may be cut in for review, but the pack must say posting is blocked until both give a written yes.\n\nSteps (who does what is your call; this is the order the engine needs):\n1. Assemble: bin/engine cut assemble --day 1 --lane real-footage --clips <clips> --range <STEM=start-end> ... --transcript. It converts the HDR originals to SDR on this Mac, keeps recorded order, and writes assets/raw/real-footage/day-01/transcript.txt.\n2. Script: a script-v1 file whose lines are verbatim words from transcript.txt (no invented words), hook of 7 words or fewer, ending {type: question, line: <the question line>}. Put it in with bin/engine cut script <file> --day 1 --lane real-footage. Shape: assets/raw/day-01/script.json.\n3. Recipe: PLAYBOOK 3B names R1 verdict-first, which is not selectable yet (bin/engine cut recipes). Pick the best selectable format and layers and write down why.\n4. Cut v1: bin/engine cut run --day 1 --lane real-footage --local-only [--recipe ...]. Pack: 07-outputs/real-footage/day01/v1.\n5. Motion check: the hook is up by 0.5 s and still there at 1.5 s; captions sentence case, 56 px or more, 2 lines at most, contrast 4.5:1 or more; the end question card shows.\n6. QC: bin/engine qc run 07-outputs/real-footage/day01/v1 [--recipe ...]. Record every failed check with its reason.\n7. Gate: build the approval request for the v1 pack and run bin/engine gate register <request.json> --action handoff (no --post-card). Record what blocks posting (consent, the sensitive human tick).\n\nDone when: 07-outputs/real-footage/day01/v1 holds the pack (final-9x16.mp4, review.html, qc.json, rights.json, manifest.json), the gate request is registered locally, and your report lists each teammate's result, any failure with its reason, and what Devin must do before anything is posted. If a step fails, say which, why and what you tried. Do not hide a failure.",
+      "sendId": "cli-nUSRQ4I2gityQOox",
+      "requestPending": false
+    },
+    {
+      "id": "3ef0b169-2110-4be4-ace0-a080bf1df79a",
+      "at": 1795161781681,
+      "parentId": "e9cb78b7-088a-4050-b036-5fc0b1223095",
+      "role": "bot",
+      "kind": "text",
+      "text": "Planning Day 1: reading the playbook, footage index and rights first, then handing each step to the teammate who owns it.",
+      "turnId": "6071dc52-4568-491f-bcb6-87eee4f94948",
+      "itemId": "text-54e2947d-6f3e-4fb6-806b-9b6030c10d1f",
+      "requestMessageId": "e9cb78b7-088a-4050-b036-5fc0b1223095"
+    },
+    {
+      "id": "7a65d80a-7b0d-454d-a062-26df5aadbc85",
+      "at": 1795161783288,
+      "parentId": "3ef0b169-2110-4be4-ace0-a080bf1df79a",
+      "role": "bot",
+      "kind": "activity",
+      "tool": {
+        "name": "Bash",
+        "spoken": "running a command",
+        "step": {
+          "activity": "command",
+          "target": "PLAYBOOK.md PLAYBOOK.md",
+          "detail": "cd \"/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine\"; ls; ls 07-outputs/phone-edits; f=… PLAYBOOK.md 07-outputs/phone-edits/PLAYBOOK.md 2>/dev/null | head"
+        },
+        "summary": "cd \"/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine\"; ls; ls 07-outputs/phone-edits; f=$(ls PLAYBOOK.md 07-outputs/phone-edits/PLAYBOOK.md 2>/dev/null | head ",
+        "input": "{\n  \"command\": \"cd \\\"/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine\\\"; ls; ls 07-outputs/phone-edits; f=$(ls PLAYBOOK.md 07-outputs/phone-edits/PLAYBOOK.md 2>/dev/null | head -1); echo \\\"PB=$f\\\"; grep -n \\\"^#\\\" $f | head -40; ls 07-outputs/real-footage 2>/dev/null; ls assets/raw/real-footage 2>/dev/null\"\n}",
+        "itemId": "toolu_01Xk5ywFckc1zbkiPQxUzDoY",
+        "ok": false,
+        "output": "Exit code 1\n00-research\n01-plan\n02-stack\n03-pipelines\n04-agents\n05-brand\n06-templates\n07-outputs\n08-audit\n09-mausbot\nassets\nbin\ndata\nREADME.md\nA-take-5.mp4\nB-56-days-left-v2.mp4\nB-56-days-left-v3.mp4\nB-56-days-left.mp4\nC-hook-15s.mp4\nfootage-index.json\nintake-spec.json\nrights.json\nPB="
+      },
+      "turnId": "6071dc52-4568-491f-bcb6-87eee4f94948",
+      "requestMessageId": "e9cb78b7-088a-4050-b036-5fc0b1223095"
+    },
+    {
+      "id": "ecfe3f24-e986-4670-8a38-36d0330a5a1e",
+      "at": 1795161788888,
+      "parentId": "7a65d80a-7b0d-454d-a062-26df5aadbc85",
+      "role": "bot",
+      "kind": "activity",
+      "tool": {
+        "name": "Bash",
+        "spoken": "running a command",
+        "step": {
+          "activity": "command",
+          "target": "mdfind ..",
+          "detail": "cd \"/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine\"; ls -d ../PLAYBOOK.md ../*/PLAYBOOK.md 2>/dev/null; mdfind -onlyin .. -name PLAYBOOK.md 2>/dev/null | hea"
+        },
+        "summary": "cd \"/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine\"; ls -d ../PLAYBOOK.md ../*/PLAYBOOK.md 2>/dev/null; mdfind -onlyin .. -name PLAYBOOK.md 2>/dev/null | hea",
+        "input": "{\n  \"command\": \"cd \\\"/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine\\\"; ls -d ../PLAYBOOK.md ../*/PLAYBOOK.md 2>/dev/null; mdfind -onlyin .. -name PLAYBOOK.md 2>/dev/null | head; python3 -c \\\"\\nimport json;d=json.load(open('07-outputs/phone-edits/footage-index.json'));print(list(d.keys()) if isinstance(d,dict) else type(d))\\nprint(json.dumps(d,indent=1)[:4000])\\\"\"\n}",
+        "itemId": "toolu_01VumYd5774sQXei7jc7UBLS",
+        "fullResult": true,
+        "ok": true,
+        "output": "['clips', 'edits', 'indexed_at', 'owner', 'schema', 'schema_version', 'timezone']\n{\n \"clips\": [\n  {\n   \"alias\": \"clip-IMG_0284\",\n   \"bytes\": 57674312,\n   \"captured_utc\": \"2026-11-18T03:30:09.000000Z\",\n   \"derived_edit_aliases\": [\n    \"edit-C-hook-15s\"\n   ],\n   \"file\": \"IMG_0284.MOV\",\n   \"id\": \"ast_c33d681eb6701fa0b0e1\",\n   \"kind\": \"original\",\n   \"path\": \"../../../zs-agent-business/marketing-engine/assets/raw/2026-11-17/IMG_0284.MOV\",\n   \"probe\": {\n    \"audio_codec\": \"aac\",\n    \"color_transfer\": \"arib-std-b67\",\n    \"container_creation_time\": \"2026-11-18T03:30:09.000000Z\",\n    \"duration_s\": 27.738,\n    \"fps\": 30.0,\n    \"height\": 1920,\n    \"video_codec\": \"hevc\",\n    \"width\": 1080\n   },\n   \"sha256\": \"89cb8fa5b3ac1cb92afc8e5e175886722d3389dc31fcde3b3ca47ccb0ba127be\",\n   \"source_date\": \"2026-11-17\",\n   \"source_file\": \"/Users/zero-suminc./Downloads/IMG_0284.MOV\",\n   \"stem\": \"IMG_0284\",\n   \"summary\": \"Nov 17 kickoff, 28 s portrait: Devin alone says the 58-day goal and plans b-roll cuts.\"\n  },\n  {\n   \"alias\": \"clip-IMG_0285\",\n   \"bytes\": 82211724,\n   \"captured_utc\": \"2026-11-18T03:31:11.000000Z\",\n   \"derived_edit_aliases\": [\n    \"edit-B-v1\",\n    \"edit-B-v2\",\n    \"edit-B-v3\",\n    \"edit-C-hook-15s\"\n   ],\n   \"file\": \"IMG_0285.MOV\",\n   \"id\": \"ast_9471a7329c6d29c3ad8d\",\n   \"kind\": \"original\",\n   \"path\": \"../../../zs-agent-business/marketing-engine/assets/raw/2026-11-17/IMG_0285.MOV\",\n   \"probe\": {\n    \"audio_codec\": \"aac\",\n    \"color_transfer\": \"arib-std-b67\",\n    \"container_creation_time\": \"2026-11-18T03:31:11.000000Z\",\n    \"duration_s\": 39.542,\n    \"fps\": 30.0,\n    \"height\": 1920,\n    \"video_codec\": \"hevc\",\n    \"width\": 1080\n   },\n   \"sha256\": \"62fa5ac4c88ed153fa0e6f529a98bd95361bd8c2e8a1a1149713443ef8d9483b\",\n   \"source_date\": \"2026-11-17\",\n   \"source_file\": \"/Users/zero-suminc./Downloads/IMG_0285.MOV\",\n   \"stem\": \"IMG_0285\",\n   \"summary\": \"Nov 17 kickoff at the table, 40 s portrait: Devin introduces Meagan and Alex and says the 58-day goal.\"\n  },\n  {\n   \"alias\": \"clip-IMG_0286\",\n   \"bytes\": 29549573,\n   \"captured_utc\": \"2026-11-18T03:32:43.000000Z\",\n   \"derived_edit_aliases\": [\n    \"edit-B-v1\",\n    \"edit-B-v2\",\n    \"edit-B-v3\"\n   ],\n   \"file\": \"IMG_0286.MOV\",\n   \"id\": \"ast_90227728ba11b4910660\",\n   \"kind\": \"original\",\n   \"path\": \"../../../zs-agent-business/marketing-engine/assets/raw/2026-11-17/IMG_0286.MOV\",\n   \"probe\": {\n    \"audio_codec\": \"aac\",\n    \"color_transfer\": \"arib-std-b67\",\n    \"container_creation_time\": \"2026-11-18T03:32:43.000000Z\",\n    \"duration_s\": 20.925,\n    \"fps\": 120.0,\n    \"height\": 1080,\n    \"video_codec\": \"hevc\",\n    \"width\": 1920\n   },\n   \"sha256\": \"7596312c8395a72f498e0dc5ca35a7bf8ad4f371517c9fa745b24be4984e0329\",\n   \"source_date\": \"2026-11-17\",\n   \"source_file\": \"/Users/zero-suminc./Downloads/IMG_0286.MOV\",\n   \"stem\": \"IMG_0286\",\n   \"summary\": \"Nov 17 kickoff, 21 s landscape at 120 fps: 'You want to direct our social media campaign?' and 'I'm caught off guard'.\"\n  },\n  {\n   \"alias\": \"clip-IMG_0306\",\n   \"bytes\": 65023005,\n   \"captured_utc\": \"2026-11-19T18:05:13.000000Z\",\n   \"derived_edit_aliases\": [\n    \"edit-A-take-5\"\n   ],\n   \"file\": \"IMG_0306.MOV\",\n   \"id\": \"ast_f3dd7cbab35e9d4d174f\",\n   \"kind\": \"original\",\n   \"path\": \"../../../zs-agent-business/marketing-engine/assets/raw/2026-11-19/IMG_0306.MOV\",\n   \"probe\": {\n    \"audio_codec\": \"aac\",\n    \"color_transfer\": \"arib-std-b67\",\n    \"container_creation_time\": \"2026-11-19T18:05:13.000000Z\",\n    \"duration_s\": 28.84,\n    \"fps\": 30.0,\n    \"height\": 1920,\n    \"video_codec\": \"hevc\",\n    \"width\": 1080\n   },\n   \"sha256\": \"105fd0e8cb8571fd242c24a8bdaf37f7c89562670acb32eedb80ec842e3e1906\",\n   \"source_date\": \"2026-11-19\",\n   \"source_file\": \"/Users/zero-suminc./Downloads/IMG_0306.MOV\",\n   \"stem\": \"IMG_0306\",\n   \"summary\": \"Nov 19 pre-call take 1, 29 s: Devin says he has a call with a warm lead who owns a greeting card company.\"\n  },\n  {\n   \"alias\": \"clip-IMG_0307\",\n   \"bytes\": 40929949,\n   \"captured_utc\": \"2026-11-19T18:05:44.000000Z\",\n   \"derived_edit_aliases\": [\n    \"edit-A-take-5\"\n   ],\n   \"file\": \"IMG_0307.MOV\",\n   \"id\": \"ast_e7b48c9613a0b900a391\","
+      },
+      "turnId": "6071dc52-4568-491f-bcb6-87eee4f94948",
+      "requestMessageId": "e9cb78b7-088a-4050-b036-5fc0b1223095"
+    },
+    {
+      "id": "4e9fb260-5d1a-4409-9ae0-b0e29b1a5e9c",
+      "at": 1795161793729,
+      "parentId": "ecfe3f24-e986-4670-8a38-36d0330a5a1e",
+      "role": "bot",
+      "kind": "activity",
+      "tool": {
+        "name": "Bash",
+        "spoken": "running a command",
+        "step": {
+          "activity": "command",
+          "target": "find .",
+          "detail": "cd \"/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine\"; find . .. -maxdepth 4 -iname \"PLAYBOOK*\" 2>/dev/null | head; python3 -c \" import json;d=…"
+        },
+        "summary": "cd \"/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine\"; find . .. -maxdepth 4 -iname \"PLAYBOOK*\" 2>/dev/null | head; python3 -c \" import json;d=json.load(open('",
+        "input": "{\n  \"command\": \"cd \\\"/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine\\\"; find . .. -maxdepth 4 -iname \\\"PLAYBOOK*\\\" 2>/dev/null | head; python3 -c \\\"\\nimport json;d=json.load(open('07-outputs/phone-edits/footage-index.json'));print(json.dumps(d['edits'],indent=1)[:5000])\\\"\"\n}",
+        "itemId": "toolu_01SJJrVpvq7W9YhT2A7WG7BW",
+        "fullResult": true,
+        "ok": true,
+        "output": "./00-research/reference-videos/PLAYBOOK.md\n../marketing-engine/00-research/reference-videos/PLAYBOOK.md\n[\n {\n  \"alias\": \"edit-A-take-5\",\n  \"build_script\": \"/private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/phone/edit.py\",\n  \"build_script_sha256\": \"0e8fa90b5c74c80843cebb2fb9df55901586ccae79742cea331190b2b36ec434\",\n  \"built_at\": \"2026-11-20T02:40:49+00:00\",\n  \"bytes\": 47765864,\n  \"current\": true,\n  \"family\": \"A\",\n  \"file\": \"A-take-5.mp4\",\n  \"id\": \"ast_77e029a8a95cd43e45de\",\n  \"kind\": \"edit\",\n  \"note\": \"Five takes of the same intro, then the verdict. Cards: AFTER THE CALL, 56 DAYS LEFT.\",\n  \"path\": \"07-outputs/phone-edits/A-take-5.mp4\",\n  \"probe\": {\n   \"audio_codec\": \"aac\",\n   \"color_transfer\": \"arib-std-b67\",\n   \"container_creation_time\": null,\n   \"duration_s\": 45.7,\n   \"fps\": 30.0,\n   \"height\": 1920,\n   \"video_codec\": \"h264\",\n   \"width\": 1080\n  },\n  \"segments\": [\n   {\n    \"clip_id\": \"ast_f3dd7cbab35e9d4d174f\",\n    \"clip_stem\": \"IMG_0306\",\n    \"end_s\": 4.8,\n    \"start_s\": 0.9\n   },\n   {\n    \"clip_id\": \"ast_e7b48c9613a0b900a391\",\n    \"clip_stem\": \"IMG_0307\",\n    \"end_s\": 10.3,\n    \"start_s\": 3.6\n   },\n   {\n    \"clip_id\": \"ast_2f240fe9d2a0c9bd0508\",\n    \"clip_stem\": \"IMG_0308\",\n    \"end_s\": 9.4,\n    \"start_s\": 3.1\n   },\n   {\n    \"clip_id\": \"ast_f2b939e5e11293ec5977\",\n    \"clip_stem\": \"IMG_0310\",\n    \"end_s\": 7.8,\n    \"start_s\": 3.3\n   },\n   {\n    \"clip_id\": \"ast_d0d84c9c64b27eabd82b\",\n    \"clip_stem\": \"IMG_0309\",\n    \"end_s\": 8.9,\n    \"start_s\": 1.4\n   },\n   {\n    \"clip_id\": \"ast_d0d84c9c64b27eabd82b\",\n    \"clip_stem\": \"IMG_0309\",\n    \"end_s\": 110.8,\n    \"start_s\": 106.0\n   },\n   {\n    \"clip_id\": \"ast_ce90a145de313775db18\",\n    \"clip_stem\": \"IMG_0311\",\n    \"end_s\": 4.7,\n    \"start_s\": 0.0\n   },\n   {\n    \"clip_id\": \"ast_ce90a145de313775db18\",\n    \"clip_stem\": \"IMG_0311\",\n    \"end_s\": 10.4,\n    \"start_s\": 6.7\n   }\n  ],\n  \"sha256\": \"fc4b2328160a6815f8e2cc514d0e3cc793a42605fa40da583a411e551d3b8375\",\n  \"source_clip_ids\": [\n   \"ast_f3dd7cbab35e9d4d174f\",\n   \"ast_e7b48c9613a0b900a391\",\n   \"ast_2f240fe9d2a0c9bd0508\",\n   \"ast_d0d84c9c64b27eabd82b\",\n   \"ast_f2b939e5e11293ec5977\",\n   \"ast_ce90a145de313775db18\"\n  ],\n  \"superseded_by\": null,\n  \"title\": \"A, comedy: Take 5\",\n  \"version\": 1\n },\n {\n  \"alias\": \"edit-B-v1\",\n  \"build_script\": \"/private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/phone/edit.py\",\n  \"build_script_sha256\": \"0e8fa90b5c74c80843cebb2fb9df55901586ccae79742cea331190b2b36ec434\",\n  \"built_at\": \"2026-11-20T02:42:06+00:00\",\n  \"bytes\": 72079385,\n  \"current\": false,\n  \"family\": \"B\",\n  \"file\": \"B-56-days-left.mp4\",\n  \"id\": \"ast_fe8a20379facb52537c8\",\n  \"kind\": \"edit\",\n  \"note\": \"First cut of the story. Same segments in v1, v2 and v3; v2 and v3 only change the caption and grade treatment.\",\n  \"path\": \"07-outputs/phone-edits/B-56-days-left.mp4\",\n  \"probe\": {\n   \"audio_codec\": \"aac\",\n   \"color_transfer\": \"arib-std-b67\",\n   \"container_creation_time\": null,\n   \"duration_s\": 67.3,\n   \"fps\": 30.0,\n   \"height\": 1920,\n   \"video_codec\": \"h264\",\n   \"width\": 1080\n  },\n  \"segments\": [\n   {\n    \"clip_id\": \"ast_ce90a145de313775db18\",\n    \"clip_stem\": \"IMG_0311\",\n    \"end_s\": 4.7,\n    \"start_s\": 0.0\n   },\n   {\n    \"clip_id\": \"ast_9471a7329c6d29c3ad8d\",\n    \"clip_stem\": \"IMG_0285\",\n    \"end_s\": 7.9,\n    \"start_s\": 2.8\n   },\n   {\n    \"clip_id\": \"ast_9471a7329c6d29c3ad8d\",\n    \"clip_stem\": \"IMG_0285\",\n    \"end_s\": 10.3,\n    \"start_s\": 8.0\n   },\n   {\n    \"clip_id\": \"ast_9471a7329c6d29c3ad8d\",\n    \"clip_stem\": \"IMG_0285\",\n    \"end_s\": 25.3,\n    \"start_s\": 17.6\n   },\n   {\n    \"clip_id\": \"ast_9471a7329c6d29c3ad8d\",\n    \"clip_stem\": \"IMG_0285\",\n    \"end_s\": 30.5,\n    \"start_s\": 27.9\n   },\n   {\n    \"clip_id\": \"ast_90227728ba11b4910660\",\n    \"clip_stem\": \"IMG_0286\",\n    \"end_s\": 18.8,\n    \"start_s\": 8.2\n   },\n   {\n    \"clip_id\": \"ast_f2b939e5e11293ec5977\",\n    \"clip_stem\": \"IMG_0310\",\n    \"end_s\": 7.8,\n    \"start_s\": 3.3\n   },\n   {\n    \"clip_id\": \"ast_f2b939e5e11293ec5977\",\n    \"clip_stem\": \"IMG_0310\",\n    \"end_s\": 16.7,\n    \"start_s\": 10.4\n   },\n   {\n    \"clip_id\": \"ast_d0d84c9c64b27eabd82b\",\n    \"clip_stem\": \"IMG_0309\",\n    \"end_s\": 8.9,\n    \"start_s\": 4.6\n   },\n   {\n    \"clip_id\": \"ast_d0d84c9c64b27eabd82b\",\n    \"clip_stem\": \"IMG_0309\",\n    \"end_s\": 110.8,\n    \"start_s\": 106.0\n   },\n   {\n    \"clip_id\": \"ast_ce90a145de313775db18\",\n    \"clip_stem\": \"IMG_0311\",\n    \"end_s\": 10.4,\n    \"start_s\": 6.7\n   },\n   {\n    \"clip_id\": \"ast_ce90a145de313775db18\",\n    \"clip_stem\": \"IMG_0311\",\n    \"end_s\": 19.0,\n    \"start_s\": 16.9\n   },\n   {\n    \"clip_id\": \"ast_ce90a145de313775db18\",\n    \"clip_stem\": \"IMG_0311\",\n    \"end_s\": 23.3,\n    \"start_s\": 20.3\n   }\n  ],\n  \"sha256\": \"42a1fc0fd6c18f504be3a0f6faab4ab2ba7288ba232ab9f7b35bcd083bd024b2\",\n  \"source_clip_ids\": [\n   \"ast_9471a7329c6d29c3ad8d\",\n   \"ast_90227728ba11b4910660\",\n   \"ast_d0d84c9c64b27eabd82b\",\n   \"ast_f2b939e5e11293ec5977\",\n   \"ast_ce90a145de313775db18\"\n  ],\n  \"superseded_by\": \"ast_ad59885952d0febbe949\",\n  \"title\": \"B, story: 56 days left, v1\",\n  \"version\": 1\n },\n {\n  \"alias\": \"edit-B-v2\",\n  \"build_script\": \"/Users"
+      },
+      "turnId": "6071dc52-4568-491f-bcb6-87eee4f94948",
+      "requestMessageId": "e9cb78b7-088a-4050-b036-5fc0b1223095"
+    },
+    {
+      "id": "4210e66a-5fc8-40c4-bfe1-76b38433d010",
+      "at": 1795161796863,
+      "parentId": "4e9fb260-5d1a-4409-9ae0-b0e29b1a5e9c",
+      "role": "bot",
+      "kind": "activity",
+      "tool": {
+        "name": "Bash",
+        "spoken": "running a command",
+        "step": {
+          "activity": "command",
+          "target": "grep ^#",
+          "detail": "cd \"/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine\"; P=…; grep -n \"^#\" $P | head -40; awk '/^## *2/{f=1} /^## *4/{f=0}"
+        },
+        "summary": "cd \"/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine\"; P=00-research/reference-videos/PLAYBOOK.md; grep -n \"^#\" $P | head -40; awk '/^## *2/{f=1} /^## *4/{f=0}",
+        "input": "{\n  \"command\": \"cd \\\"/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine\\\"; P=00-research/reference-videos/PLAYBOOK.md; grep -n \\\"^#\\\" $P | head -40; awk '/^## *2/{f=1} /^## *4/{f=0} f' $P | head -200\"\n}",
+        "itemId": "toolu_01JkKz1gYtX4B6pHhx53v8Dz",
+        "fullResult": true,
+        "ok": true,
+        "output": "1:# Reference-video style playbook\n46:## 1. Patterns that recur in the outliers\n48:### P1. Frame 0 is already the story\n62:### P2. The premise is readable with sound off by about 2-3 s\n71:### P3. Hard cuts dominate, and the energy comes from captions or performance\n81:### P4. Rhythm is cut fast, hold the payoff\n94:### P5. Quiet beats, used once or twice, each with a job\n109:### P6. No music is normal\n121:### P7. Captions are a design system, chosen per format\n149:### P8. A visible series device makes daily posts read as one show\n159:### P9. Real proof beats claims\n168:### P10. No CTA in the video, and the end loops\n184:### P11. A locked camera is a signature, not a limit\n196:## 2. Edit recipes\n210:### R1. Verdict first, then rewind\n229:### R2. Retake ladder\n250:### R3. One take, captions as the editor\n267:### R4. Split stack: face below, proof above\n287:### R5. Day-label spine\n307:### R6. Silence before the verdict\n322:### R7. Premise label, then contradiction\n341:### R8. Speaker colours: three friends, one cut\n362:### R9. Pop-out proof card\n377:### R10. Calm, then impact\n394:### R11. Typed truth card\n405:### R12. Loop end\n418:### R13. Plant and pay off\n434:## 3. Our three edits: which recipes, what to change\n439:### A. Take 5 (comedy, 45.7 s)\n455:### B. 56 days left (story, 68.7 s, v3)\n476:### C. 15 s hook test (15.7 s)\n492:## 4. What not to copy\n## 2. Edit recipes\n\nEach recipe lists the settings the bots need. \"Length\" is the target for the platform named.\nEvery recipe also passes the house gate, whatever the reference did:\n- Hook: 7 words or fewer, on screen by 0.5 s, held to at least 1.5 s. A reference that shows its\n  first text later (D'Avella at 1.5 s) is adapted, not copied.\n- Captions: sentence case, 56 px or more, 2 lines max, contrast 4.5:1 or more (measure the text\n  against its box or the frame, not only the shadow), inside `safe-zones.json`, no emoji, no\n  exclamation marks. Where a reference uses ALL CAPS, we use sentence case at heavier weight;\n  small mono uppercase is only for labels like `DAY 54`.\n- Day label: small, corner, never the first words, so it enters after the hook.\n- Ending: a real question or tomorrow's stakes, on screen or in the post text that ships with it.\n- Timings marked \"ZAB\" are our adaptation, not a measured value from a reference.\n\n### R1. Verdict first, then rewind\n- From: [Polsia](field-founder/24h-inside-30m-ai-startup-no-employees.md) (confession voice-over\n  from frame 0 over calm frames; founder visible at the desk at 2.3 s, first on-camera words at\n  6.8 s), [Cognition](field-ai-demo/cognition-devin-launch.md) (wordless 2 s preview of the\n  finished state), [CBCB](field-founder/cbcb-saas-10-days-FWkVBjcVw18.md) (six-cut flash-forward\n  with day pills at 4.0-7.2 s). The labelled chronological rewind and the earlier face are ZAB.\n- Hook: the real reaction line from later in the day, in Devin's voice, by 0.3 s. Picture can be\n  his face, or quiet establishing phone shots under the line (Polsia) with the face by 2-5 s (ZAB).\n- Structure: verdict (2-4 s), a time card (\"Two days earlier\"), the build-up in order, the moment,\n  back to the verdict line or the aftermath, a real question.\n- Rhythm: 2-3 s shots in the build-up, a 1-2 s burst right before the moment, a 3-5 s hold on the\n  aftermath face.\n- Captions: phrase cards, one accent word per card. A time card in the series style.\n- Motion: time card only, plus the day label in a corner.\n- Sound: room tone throughout. A 0.5-1 s drop to silence on the cut to \"After the call\".\n- Length: 45-70 s. Platform: Reels, TikTok, Shorts.\n- Honesty check: the verdict shown first must be the real verdict of the event shown later. The\n  rewind is labelled. That keeps rule 9 (nothing out of order that changes what happened).\n\n### R2. Retake ladder\n- From: [ClickUp](other-comedy-story/clickup-money-talks.md) (five rungs of 2.1, 1.9, 2.6, 5.3 and\n  2.2 s, label hard-swaps in one frame, payoff rung, 1.3 s empty tail),\n  [RyanGeorge](other-comedy-story/ryan-george-guys-who-named-the-saw-UKVRaUDFN2Q.md) (rising\n  absurdity across dialogue turns, after a slower setup),\n  [Nick](other-series-docu/nick-digiovanni-1s-vs-1hr-chicken-wfTISOEGVqQ.md) (same four-shot\n  grammar each step, so later steps pay off faster). Hard audio cuts and room tone are ZAB choices.\n- Hook: take 1 already running at frame 0, with a small label (\"Take 1\") hard-swapping at each cut.\n- Structure: 4-5 rungs of the same line. Short rungs of 2-3 s, one long rung of about 5 s where it\n  goes off the rails, a payoff rung, then the verdict.\n- Rhythm: cut on the restart, not mid-word. Same framing every rung. No zooms except one punch-in\n  on the honest line (optional).\n- Captions: phrase cards on the spoken words; the take label is a separate small label above the\n  head, no animation.\n- Motion: the take label swap only.\n- Sound: hard audio cuts between takes, room tone, no music. Loudest moment at the payoff.\n- Length: 25-45 s. Platform: Shorts, TikTok, Reels.\n- Honesty check: real takes, numbered in the order they were recorded (check file creation\n  times). A line pulled from later in a take, or from another take, is not a new take number; if\n  the order cannot be kept, drop the ordinals and call it \"Rehearsals\".\n\n### R3. One take, captions as the editor\n- From: [Akana](other-comedy-story/anna-akana-hearing-voices-1fg_b-cun3Y.md) (0 cuts, 17 cards in\n  28 s, punchline word held 4.5 s), [Gibberlink](field-ai-demo/gibberlink-two-ai-agents-phone-call.md)\n  (one locked take, mode switch at about 40 %), [Dropout](other-comedy-story/everyone-works-here-like-a-family-GPHeGt-Vn28.md)\n  (a blank caption during a 0.67 s silence).\n- Hook: first caption is a full first-person line by 0.3 s.\n- Structure: setup, turn, a held punchline card.\n- Rhythm: one shot, or 2-3 at most. One card every 1-1.6 s (minimum 0.5 s). Trim dead air over 1.2 s,\n  keep pauses of 0.5-1 s.\n- Captions: phrase cards of 1-4 words. The punchline card is about 1.5x larger and held 3-4.5 s.\n[… preview shortened]"
+      },
+      "turnId": "6071dc52-4568-491f-bcb6-87eee4f94948",
+      "requestMessageId": "e9cb78b7-088a-4050-b036-5fc0b1223095"
+    },
+    {
+      "id": "7690b89c-6bbd-42d8-ad96-092a16e9cf94",
+      "at": 1795161801413,
+      "parentId": "4210e66a-5fc8-40c4-bfe1-76b38433d010",
+      "role": "bot",
+      "kind": "activity",
+      "tool": {
+        "name": "Bash",
+        "spoken": "running a command",
+        "step": {
+          "activity": "command",
+          "target": "engine cut",
+          "detail": "cd \"/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine\"; sed -n 434,492p 00-research/reference-videos/PLAYBOOK.md; bin/engine cut recipes; bin/engine cut assembl"
+        },
+        "summary": "cd \"/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine\"; sed -n 434,492p 00-research/reference-videos/PLAYBOOK.md; bin/engine cut recipes; bin/engine cut assembl",
+        "input": "{\n  \"command\": \"cd \\\"/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine\\\"; sed -n 434,492p 00-research/reference-videos/PLAYBOOK.md; bin/engine cut recipes; bin/engine cut assemble --help; cat 07-outputs/phone-edits/rights.json | head -120\"\n}",
+        "itemId": "toolu_01WpBikjmtaX4giZiG3ps3PG",
+        "fullResult": true,
+        "ok": true,
+        "output": "## 3. Our three edits: which recipes, what to change\n\nEdits are described in\n`/Users/zero-suminc./Inbox/html/zs-agent-business/2026-11/2026-11-19-zs-agent-business-phone-edits.html`.\n\n### A. Take 5 (comedy, 45.7 s)\nRecipes: R2 retake ladder, R6 silence, R12 loop end, R5 day label.\n- Fix the take order first. File creation times put IMG_0309 (18:07:02Z) before IMG_0310\n  (18:09:39Z), but the edit labels 0310 \"Take 4\" and 0309 \"Take 5\". Either renumber in recorded\n  order or drop the ordinals and label them \"Rehearsals\". Using 0309 twice as \"Take 5\" must not\n  read as two takes.\n- Real takes 1-4 run 3.9, 6.7, 6.3 and 4.5 s. Trim the duplicated setup in takes 2 and 3 so the\n  rungs shorten toward the honest take, with one longer rung (R2, ClickUp: 2.1-5.3 s).\n- Swap the label in one frame on the cut. Drop the per-take zoom; test one punch-in only, on the\n  admission line.\n- About 0.95 s of silence already follows the \"After the call\" card. Keep it as the R6 beat; do not\n  add a second one.\n- End on the held reaction for about 1.5 s. Put \"How do you get better at sales calls?\" on a short\n  card or in the post text. Test both.\n- Aim for 30-40 s.\n\n### B. 56 days left (story, 68.7 s, v3)\nRecipes: R1 verdict first, R5 day label, R8 speaker colours, R9 pop-out proof card, R6 silence,\nR13 plant and pay off.\n- Fix the gate failures first: the \"conv\" caption style is uppercase (use sentence case), and white\n  on the `#847dff` box is 3.30:1 (needs 4.5:1; darken the box or use violet as text on dark).\n- The first caption appears at about 1.0 s; the hook must be up by 0.5 s and held 1.5 s.\n- R1 is already the spine. Tighten the cold open to the line plus the face in 2-4 s, then the\n  \"Two days earlier\" card.\n- v3 changes caption style with the mood (three styles). The references mostly keep one family per\n  video, but that alone is a weak case for flattening. Run v3 against a one-family version and\n  let the result decide.\n- A 1.50 s silence already precedes \"I need help\". Keep that as the one R6 beat; do not add another\n  before \"that was terrible\".\n- R13: plant the pre-call prep (the real screen or notes) early, pay it off after the call.\n- R8 for the table scene with Meagan and Alex. Their yes to being posted is recorded on the ticket\n  before approval, for both B and C.\n- Cut the lead's business details (1,500 cards, 19 years) unless she gives written permission\n  (claims 5). R9 only for a real screen, blurred.\n- Shrink shots in the 5 s before the call (P4), then hold the aftermath face 3-5 s.\n- The \"STRESS shakes\" effect has no reference; test it on its own against a plain version.\n\n### C. 15 s hook test (15.7 s)\nRecipes: R7 premise label, R1 verdict first, R12 loop end. (Not R3: the cut uses 4 segments.)\n- Run a controlled test: same body, same runtime, same ending, only the first 2 s change.\n  1. Stakes first (current), with the day label moved out of frame 0.\n  2. Verdict first (R1): \"Oh my gosh, that was terrible\" at 0.0 s, then the stakes line.\n  3. Premise label (R7): a static top-band label from frame 0, 7 words or fewer, taken from the\n     recording (for example \"My first sales call, three friends\"; check the words against the\n     audio).\n- Today `58 DAYS LEFT` is on screen at frame 0, which breaks the day-label rule. Bring it in after\n  the hook, small, in a corner.\n- Keep captions as phrase cards in sentence case.\n- End: hold the \"miracle\" line's face 1.5 s and cut hard; the question or stakes go in the post\n  text. Compare 3 s hold across the three variants only.\n\n---\n\n## 4. What not to copy\nedit recipes (recipes-v1.0.0 (2026-11-19)); source: 00-research/reference-videos/PLAYBOOK.md section 2\n  R0   daily             format selectable Daily cut (the default)  (20-45 s)\n  R1   verdict-first     format not yet    Verdict first, then rewind  (45-70 s)\n         why not: needs a time-card block ('Two days earlier') so the rewind is labelled (honesty check); the motion catalog has none yet\n  R2   retake-ladder     format selectable Retake ladder  (25-45 s)\n         replaces cuts.repeat: recipe.ladder_order: the same line on purpose, so the rungs are checked for recorded order instead\n         replaces cuts.dead_air: recipe.silence_beats: at most one held silence of 0.6-1.5 s (R6), nothing longer\n         replaces container.duration: recipe.duration: 25-45 s\n         replaces hook.day_label: recipe.day_label: read after the hook (R5)\n         replaces hook.day_label_loose: folded into recipe.day_label\n  R3   one-take          format selectable One take, captions as the editor  (15-30 s)\n         replaces cuts.dead_air: recipe.silence_beats: pauses of 0.5-1.2 s are kept on purpose; nothing over 1.25 s\n         replaces rhythm.visual: recipe.caption_rate: one locked take, so a new caption card at least every 4.5 s carries the pace\n         replaces container.duration: recipe.duration: 15-30 s\n         replaces hook.day_label: recipe.day_label: read after the hook (R5)\n         replaces hook.day_label_loose: folded into recipe.day_label\n  R4   split-stack       format not yet    Split stack: face below, proof above  (45-90 s)\n         why not: needs a two-panel 60/40 layout with a second (screen-recording) video layer; the render has one footage layer\n  R5   day-label-spine   layer  selectable Day-label spine\n  R6   silence-beat      layer  selectable Silence before the verdict\n  R7   premise-label     format not yet    Premise label, then contradiction  (13-20 s)\n         why not: needs a held top-band premise label with two whole-phrase captions and a dip-to-white transition; the render has word captions only\n  R8   speaker-colours   format not yet    Speaker colours: three friends, one cut  (20-55 s)\n         why not: needs speaker turns (diarisation) and one caption colour per person, plus Meagan's and Alex's recorded yes; none is in the cut\n  R9   pop-out-proof     layer  not yet    Pop-out proof card\n         why not: the screen-frame-zoom block exists, but the cut does not mount a screen\n[… preview shortened]"
+      },
+      "turnId": "6071dc52-4568-491f-bcb6-87eee4f94948",
+      "requestMessageId": "e9cb78b7-088a-4050-b036-5fc0b1223095"
+    },
+    {
+      "id": "da1548bf-b595-4889-b94f-8a28516369c7",
+      "at": 1795161808215,
+      "parentId": "7690b89c-6bbd-42d8-ad96-092a16e9cf94",
+      "role": "bot",
+      "kind": "activity",
+      "tool": {
+        "name": "Bash",
+        "spoken": "running a command",
+        "step": {
+          "activity": "command",
+          "target": "engine cut",
+          "detail": "cd \"/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine\"; bin/engine cut run --help; bin/engine cut script --help; bin/engine gate register --help | head -30; gre"
+        },
+        "summary": "cd \"/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine\"; bin/engine cut run --help; bin/engine cut script --help; bin/engine gate register --help | head -30; gre",
+        "input": "{\n  \"command\": \"cd \\\"/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine\\\"; bin/engine cut run --help; bin/engine cut script --help; bin/engine gate register --help | head -30; grep -n -i \\\"real-footage\\\\|stage 4\\\\|## 4\\\" 09-mausbot/WORKFLOW.md | head -30; ls assets/raw/real-footage 07-outputs/real-footage 2>&1\"\n}",
+        "itemId": "toolu_01RhaGCjN5Bh3TdfuVbcyC3x",
+        "ok": false,
+        "output": "Exit code 1\nusage: engine cut run [-h] --day DAY [--no-model] [--recipe RECIPE]\n                      [--ladder-line LADDER_LINE] [--lane LANE] [--local-only]\n\noptions:\n  -h, --help            show this help message and exit\n  --day DAY\n  --no-model            choose takes by score only (no Opus call)\n  --recipe RECIPE       edit recipe (format) from the playbook, e.g. one-take,\n                        retake-ladder; default daily. See `engine cut recipes`\n  --ladder-line LADDER_LINE\n                        retake-ladder: the script line whose takes form the\n                        ladder (default: the line with the most complete\n                        takes)\n  --lane LANE           keep this day apart from the acceptance rehearsal:\n                        raw, renders and packs under their own folder, e.g.\n                        --lane real-footage writes 07-outputs/real-\n                        footage/dayNN (env ZS_CUT_LANE)\n  --local-only          no frame leaves this Mac: the Jev image check is not\n                        asked (a person still looks at every frame); use for\n                        real phone footage\nusage: engine cut script [-h] --day DAY [--lane LANE] script\n\npositional arguments:\n  script\n\noptions:\n  -h, --help   show this help message and exit\n  --day DAY\n  --lane LANE  keep this day apart from the acceptance rehearsal: raw, renders\n               and packs under their own folder, e.g. --lane real-footage\n               writes 07-outputs/real-footage/dayNN (env ZS_CUT_LANE)\nusage: engine gate register [-h] [--rehearsal] --action {handoff,send}\n                            [--base BASE] [--post-card]\n                            [--carrier {slack,mausbot}]\n                            request\n\npositional arguments:\n  request               request JSON (see 03-pipelines/gate/PIPELINE.md)\n\noptions:\n  -h, --help            show this help message and exit\n  --rehearsal           use the rehearsal store (never contacts Slack or a\n                        vendor)\n  --action {handoff,send}\n  --base BASE           folder that relative file paths in the request resolve\n                        against\n  --post-card           post the card to #agent-inbox (or MausBot) and bind\n                        the thread\n  --carrier {slack,mausbot}\n                        where the card goes: a Slack thread (default) or a\n                        MausBot card raised by the Gatekeeper bot\n65:| 4 | Cut | Video Editor | put the chosen clip in: `bin/engine cut swap-footage <clip> --day N --script <script.json> --consent <ticket-ref>`; then `bin/engine cut run --day N`; several real phone clips: `bin/engine cut assemble --day N --lane real-footage --clips A,B --range A=s-e --transcript`, then `bin/engine cut script <script.json> --day N --lane real-footage`, then `bin/engine cut run --day N --lane real-footage --local-only` (frames stay on this Mac); revision: `bin/engine cut revise --day N --note \"<plain note>\"`; state: `bin/engine cut status --day N` | the day's `source.json` and `script.json` (written by swap-footage), accepted feedback rules for `cut` | review pack `.../day-NN/vN/` (EDL, captions, `review.html`, proxy) | a missing day file or source hash: hold the cut. Missing written consent: no `--consent`, no release |\n82:## 4. The daily loop\n140:  Until he decides, real-footage packs are reviewed on this Mac and the Chief names this in the report.\n170:- Acceptance (separate, not nightly): `bin/engine verify --all`, plus one complete real-footage MausBot\nls: 07-outputs/real-footage: No such file or directory\nls: assets/raw/real-footage: No such file or directory"
+      },
+      "turnId": "6071dc52-4568-491f-bcb6-87eee4f94948",
+      "requestMessageId": "e9cb78b7-088a-4050-b036-5fc0b1223095"
+    },
+    {
+      "id": "dc30723d-1db2-41c4-8e87-40dd9f9f5033",
+      "at": 1795161819178,
+      "parentId": "da1548bf-b595-4889-b94f-8a28516369c7",
+      "role": "bot",
+      "kind": "text",
+      "text": "Plan is set; now loading the hand-off tool to brief Story Miner first (ranges, assemble, transcript check, script).",
+      "turnId": "6071dc52-4568-491f-bcb6-87eee4f94948",
+      "itemId": "text-1e66bfbd-c7e3-4c71-8111-dc9ed0af9b62",
+      "requestMessageId": "e9cb78b7-088a-4050-b036-5fc0b1223095"
+    },
+    {
+      "id": "5c39b74e-38c6-4d3a-840f-e6a273476af0",
+      "at": 1795161819580,
+      "parentId": "dc30723d-1db2-41c4-8e87-40dd9f9f5033",
+      "role": "bot",
+      "kind": "activity",
+      "tool": {
+        "name": "ToolSearch",
+        "spoken": "running ToolSearch",
+        "input": "{\n  \"query\": \"select:mcp__agents__coordinate_bots\",\n  \"max_results\": 1\n}",
+        "itemId": "toolu_012dQPfgMZUwmRvkXx6o3Fo6",
+        "fullResult": true,
+        "ok": true,
+        "output": "[\n  {\n    \"type\": \"tool_reference\",\n    \"tool_name\": \"mcp__agents__coordinate_bots\"\n  }\n]"
+      },
+      "turnId": "6071dc52-4568-491f-bcb6-87eee4f94948",
+      "requestMessageId": "e9cb78b7-088a-4050-b036-5fc0b1223095"
+    },
+    {
+      "id": "38cd9a2d-39ca-45dc-acdf-d4e692dc1d48",
+      "at": 1795161835049,
+      "parentId": "5c39b74e-38c6-4d3a-840f-e6a273476af0",
+      "role": "bot",
+      "kind": "activity",
+      "tool": {
+        "name": "mcp__agents__coordinate_bots",
+        "spoken": "running coordinate_bots",
+        "input": "{\n  \"bot_ids\": [\n    \"8e2f60de-c777-4bc6-9963-dd651897900c\"\n  ],\n  \"thread\": \"new\",\n  \"title\": \"MAUSBOT-JOB-01 · Day 1 ranges, assemble, script\",\n  \"reason\": \"Day 1 founder video, step 1-2 of 7\",\n  \"message\": \"Story Miner: Job MAUSBOT-JOB-01, steps 1 and 2 (assemble + script) for the Day 1 founder video from real phone footage. Working folder: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine (all paths relative to it).\\n\\nInputs:\\n- Footage index: 07-outputs/phone-edits/footage-index.json. Use the edit-B segment list (alias edit-B-v1; v2/v3 have the same segments). Source clips: IMG_0311, IMG_0285, IMG_0286, IMG_0310, IMG_0309.\\n- Rights/consent: 07-outputs/phone-edits/rights.json. Intake spec: 07-outputs/phone-edits/intake-spec.json.\\n- Story notes: 00-research/reference-videos/PLAYBOOK.md section 3B (\\\"56 days left\\\") and section 2 (R1, R5, R6, R13).\\n\\nStep 1, assemble:\\n  bin/engine cut assemble --day 1 --lane real-footage --clips IMG_0311,IMG_0285,IMG_0286,IMG_0310,IMG_0309 --range <STEM=start-end> ... --transcript\\nStart from the edit-B segments as --range values (check with `bin/engine cut assemble --help` whether a stem can take several --range flags; if not, pick the one span per stem that best keeps the story and still leaves out the forbidden content). It converts HDR to SDR locally, keeps recorded order, and writes assets/raw/real-footage/day-01/transcript.txt.\\n\\nContent limits (you check them against transcript.txt, word by word):\\n- Leave out the \\\"50K per month\\\" / \\\"earns at least like 50K per month\\\" money claim (IMG_0285), \\\"1,500 cards\\\", \\\"19 years\\\", and every identifying detail of the lead (IMG_0308, IMG_0309, IMG_0310: business type/name such as the greeting card company, numbers, years). If any of it is in transcript.txt, change the --range values and re-run assemble until it is gone.\\n- Meagan and Alex (IMG_0285, IMG_0286) have consent pending: their parts may stay in for review; just list which ranges they appear in.\\n\\nStep 2, script: write a script-v1 file whose lines are verbatim words from transcript.txt (no invented words, no reworded lines; trimming and reordering by line is fine only if it does not change meaning). Hook 7 words or fewer (PLAYBOOK 3B wants the verdict line first if it is in the footage, e.g. the real reaction after the call). Ending: {type: question, line: <a question line that is in the transcript>}; if no spoken question exists, tell me and propose the closest verbatim line rather than inventing one. Match the shape of assets/raw/day-01/script.json. Save it as assets/raw/real-footage/day-01/script-v1.json (or the lane folder assemble used) and load it with:\\n  bin/engine cut script <file> --day 1 --lane real-footage\\n\\nHard rules: lane real-footage only; never touch 07-outputs/acceptance-01; nothing leaves this Mac; no Higgsfield, no paid/billed model calls, no Slack, no posting or contacting anyone; do not run `bin/engine judge asset`; no git push/reset/stash.\\n\\nReport back: each command with its exit code, the final --range list, the output folder, the path of transcript.txt and the script file, the hook line, the ending line, a line-by-line confirmation that every forbidden phrase is absent from the transcript, and which ranges contain Meagan or Alex.\",\n  \"done_when\": \"transcript.txt exists under the real-footage day-01 lane folder with none of the forbidden content, the script file is loaded by `bin/engine cut script ... --lane real-footage` with exit 0, and the report lists commands, exit codes, ranges, hook, ending and the exclusion check.\"\n}",
+        "itemId": "toolu_01VvRXWBnkFqBd4qk9ow84EH",
+        "fullResult": true,
+        "ok": true,
+        "output": "[\n  {\n    \"type\": \"text\",\n    \"text\": {\n      \"receipts\": [\n        {\n          \"botId\": \"8e2f60de-c777-4bc6-9963-dd651897900c\",\n          \"botName\": \"Story Miner\",\n          \"outcome\": \"queued\",\n          \"detail\": \"sent to \\\"MAUSBOT-JOB-01 · Day 1 ranges, assemble, script\\\"; it runs after anything still running there\",\n          \"requestId\": \"5871f891-e6fd-45fe-b3f8-5d82bff4bbbc\",\n          \"threadId\": \"c922bdca-2827-4128-ac9d-6bafc610cd5e\"\n        }\n      ],\n      \"message\": \"End your turn after sending all work. These actual teammates will reply and resume you automatically. Do not poll or wait.\"\n    }\n  }\n]"
+      },
+      "turnId": "6071dc52-4568-491f-bcb6-87eee4f94948",
+      "requestMessageId": "e9cb78b7-088a-4050-b036-5fc0b1223095"
+    },
+    {
+      "id": "3ae7e728-67e1-4b8d-8941-229ec87f5225",
+      "at": 1795161835066,
+      "parentId": "38cd9a2d-39ca-45dc-acdf-d4e692dc1d48",
+      "role": "bot",
+      "kind": "activity",
+      "from": {
+        "botId": "17131a3d-28a2-4f80-b308-99707a3f2b4f",
+        "name": "Marketing Chief",
+        "color": "green"
+      },
+      "tool": {
+        "name": "Sent to Story Miner",
+        "ok": true,
+        "output": "Day 1 founder video, step 1-2 of 7"
+      },
+      "doneWhen": "transcript.txt exists under the real-footage day-01 lane folder with none of the forbidden content, the script file is loaded by `bin/engine cut script ... --lane real-footage` with exit 0, and the report lists commands, exit codes, ranges, hook, ending and the exclusion check.",
+      "threadRef": {
+        "botId": "8e2f60de-c777-4bc6-9963-dd651897900c",
+        "threadId": "c922bdca-2827-4128-ac9d-6bafc610cd5e",
+        "title": "MAUSBOT-JOB-01 · Day 1 ranges, assemble, script"
+      }
+    },
+    {
+      "id": "bd611921-3f07-4d2c-9355-57427fbb5d97",
+      "at": 1795161844295,
+      "parentId": "3ae7e728-67e1-4b8d-8941-229ec87f5225",
+      "role": "bot",
+      "kind": "text",
+      "text": "Nothing is cut yet. I've handed the first two steps to Story Miner, in its own thread #MAUSBOT-JOB-01 · Day 1 ranges, assemble, script. Those steps are:\n\n- **Assemble:** join the five edit B clips into the Day 1 source. It starts from the edit B segment list and changes the time ranges if needed so these stay out: the \"50K per month\" claim, \"1,500 cards\", \"19 years\" and anything that identifies the lead.\n- **Check:** confirm against the transcript, word by word, that none of that made it in.\n- **Script:** use only words from the transcript, with a hook of 7 words or fewer, and end on a question that was actually said. Then load the script into the Day 1 folder.\n\nThe rest goes out one step at a time, each only after I've checked the files from the step before:\n\n1. **Video Editor** cuts v1, on this Mac only.\n2. **Motion Designer** checks the hook timing, the captions and the end card.\n3. **QC Judge** runs QC on the v1 pack.\n4. **Gatekeeper** registers the approval request on this Mac only, with no Slack card.\n\n**Recipe:** PLAYBOOK names R1 verdict-first for this edit, but the engine can't use it yet because it has no \"Two days earlier\" time card. I'm using the default daily format instead, and I'll check with Video Editor that it handles a story this long. I'm adding the corner day label (R5) and keeping the one existing silence before \"I need help\" (R6). I'm leaving out the loop ending, because this video ends on a question.\n\n**Before anything is posted:** Meagan and Alex appear in clips IMG_0285 and IMG_0286, and both still need to give a written yes. A person also has to tick the sensitive-content check by eye, because no frames leave this Mac for the automatic one. I'll put both in the final report with the approval details.",
+      "turnId": "6071dc52-4568-491f-bcb6-87eee4f94948",
+      "itemId": "text-1ca80e76-52aa-4672-9b01-4d3830ca398c",
+      "requestMessageId": "e9cb78b7-088a-4050-b036-5fc0b1223095",
+      "turnTerminal": true,
+      "turnCompletedAt": 1795161844403,
+      "turnSucceeded": true
+    },
+    {
+      "id": "0703a471-801a-4b08-acff-74827525a3e7",
+      "at": 1795161844405,
+      "parentId": "bd611921-3f07-4d2c-9355-57427fbb5d97",
+      "role": "bot",
+      "kind": "digest",
+      "text": "[digest] · tools: Bash ×6 (2 failed), ToolSearch ×1, mcp__agents__coordinate_bots ×1 (from tool previews) · files: none changed · reply: Nothing is cut yet.",
+      "digest": {
+        "turnId": "6071dc52-4568-491f-bcb6-87eee4f94948",
+        "botId": "17131a3d-28a2-4f80-b308-99707a3f2b4f",
+        "threadId": "acfaac9d-e905-40ed-8e56-d6db4c4a0854",
+        "at": 1795161844405,
+        "durationMs": 68659,
+        "tools": [
+          {
+            "name": "Bash",
+            "count": 6,
+            "failed": 2,
+            "sample": "cd \"/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine\"; ls; ls 07-outputs/phone-edits; f=$(ls PLAYBOOK.md 07-outputs/phone-edits/PLAYBOOK.md 2>/dev/null | head "
+          },
+          {
+            "name": "ToolSearch",
+            "count": 1,
+            "failed": 0
+          },
+          {
+            "name": "mcp__agents__coordinate_bots",
+            "count": 1,
+            "failed": 0
+          }
+        ],
+        "toolCalls": 8,
+        "files": {
+          "changed": [],
+          "added": [],
+          "deleted": []
+        },
+        "memory": [],
+        "reply": "Nothing is cut yet.",
+        "usage": {
+          "input": 403110,
+          "output": 4596,
+          "cachedInput": 355020,
+          "costUsd": 0.547564
+        },
+        "hookCoverage": "preview"
+      },
+      "turnId": "6071dc52-4568-491f-bcb6-87eee4f94948",
+      "requestMessageId": "e9cb78b7-088a-4050-b036-5fc0b1223095",
+      "turnSucceeded": true
+    },
+    {
+      "id": "c91877d6-9a85-44cd-bc11-d06f9f9e44cc",
+      "at": 1795162109724,
+      "parentId": "0703a471-801a-4b08-acff-74827525a3e7",
+      "role": "bot",
+      "kind": "activity",
+      "roomRequest": {
+        "id": "5871f891-e6fd-45fe-b3f8-5d82bff4bbbc",
+        "phase": "result"
+      },
+      "from": {
+        "botId": "8e2f60de-c777-4bc6-9963-dd651897900c",
+        "name": "Story Miner",
+        "color": "pink"
+      },
+      "tool": {
+        "name": "Story Miner replied",
+        "ok": true,
+        "output": "**Steps 1 and 2 of MAUSBOT-JOB-01 are done.** `transcript.txt` has none of the forbidden content, and the script loads with exit 0.\n\n**Commands and exit codes**\n| Command | Exit |\n|---|---|\n| `bin/engine cut assemble --day 1 --lane real-footage --clips IMG_0311,IMG_0285,IMG_0286,IMG_0310,IMG_0309 …` (your spec, all 13 edit-B ranges) | failed |\n| Same, after two fixes (below): first run with IMG_0310 included | 0, but the transcript had forbidden content |\n| `bin/engine cut assemble --day 1 --lane real-footage --clips IMG_0311,IMG_0285,IMG_0286,IMG_0309 <11 ranges> --transcript` | 0 |\n| `bin/engine cut script assets/raw/real-footage/day-01/script-v1.json --day 1 --lane real-footage` | 0 |\n\n**Two problems I worked around** (no engine code changed)\n- **HDR conversion failed:** `avconvert` failed on IMG_0309, IMG_0310 and IMG_0311 with exit 205. I remuxed each to its first video and audio track with ffmpeg, converted that with the same `avconvert` preset, and put the result in the engine's SDR cache (`assets/renders/real-footage/_sdr/`). It is still local AVFoundation HDR→SDR.\n- **Missing work folder:** the transcript step crashed because `assets/renders/real-footage/day-01/v1` didn't exist. I created it. This looks like an engine bug for named lanes.\n\n**Final range list.** A repeated `--range` per stem works. The IMG_0310 spans I dropped were `IMG_0310=3.3-7.8` and `IMG_0310=10.4-16.7`.\n- `IMG_0311=0.0-4.7`\n- `IMG_0285=2.8-7.9`\n- `IMG_0285=8.0-10.3`\n- `IMG_0285=17.6-25.3`\n- `IMG_0285=27.9-30.5`\n- `IMG_0286=8.2-18.8`\n- `IMG_0309=4.6-8.9`\n- `IMG_0309=106.0-110.8`\n- `IMG_0311=6.7-10.4`\n- `IMG_0311=16.9-19.0`\n- `IMG_0311=20.3-23.3`\n\n**Why IMG_0310 is out:** the first assemble, with IMG_0310 in, put the greeting card business, \"1,500 cards\" and \"19 years\" at output 38–48 s, which is the IMG_0310 spans. Without IMG_0310 the output runs 50.9 s. The assembler keeps recorded order, so the 0311 \"terrible\" reaction stays at the end of the assembled video.\n\n**Output folder:** `ass"
+      },
+      "threadRef": {
+        "botId": "8e2f60de-c777-4bc6-9963-dd651897900c",
+        "threadId": "c922bdca-2827-4128-ac9d-6bafc610cd5e",
+        "title": "MAUSBOT-JOB-01 · Day 1 ranges, assemble, script"
+      }
+    },
+    {
+      "id": "3c42cd7e-8ff6-4840-bdd5-ae8e479f6f15",
+      "at": 1795162109914,
+      "parentId": "c91877d6-9a85-44cd-bc11-d06f9f9e44cc",
+      "role": "bot",
+      "kind": "activity",
+      "tool": {
+        "name": "Resumed with Story Miner results, reviewing",
+        "ok": true
+      }
+    },
+    {
+      "id": "71f88ded-f4d5-4399-9186-5910b2725b3e",
+      "at": 1795162116444,
+      "parentId": "3c42cd7e-8ff6-4840-bdd5-ae8e479f6f15",
+      "role": "bot",
+      "kind": "activity",
+      "tool": {
+        "name": "Bash",
+        "spoken": "running a command",
+        "step": {
+          "activity": "command",
+          "target": "ls day-01",
+          "detail": "cd \"/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine\"; ls -la assets/raw/real-footage/day-01/; grep -inE \"50k|1,?500|19 years|greeting|card\" assets/raw/real-fo"
+        },
+        "summary": "cd \"/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine\"; ls -la assets/raw/real-footage/day-01/; grep -inE \"50k|1,?500|19 years|greeting|card\" assets/raw/real-fo",
+        "input": "{\n  \"command\": \"cd \\\"/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine\\\"; ls -la assets/raw/real-footage/day-01/; grep -inE \\\"50k|1,?500|19 years|greeting|card\\\" assets/raw/real-footage/day-01/transcript.txt; echo \\\"grep=$?\\\"; python3 -c \\\"import json;d=json.load(open('assets/raw/real-footage/day-01/script.json'));print(json.dumps(d,indent=1)[:1500])\\\"; bin/engine cut status --day 1 --lane real-footage 2>&1 | tail -15\"\n}",
+        "itemId": "toolu_01DBSMvbTMZbHkeERbqTMM6T",
+        "fullResult": true,
+        "ok": true,
+        "output": "total 176384\ndrwxr-xr-x@ 8 zero-suminc.  staff       256 Nov 20 00:08 .\ndrwxr-xr-x@ 3 zero-suminc.  staff        96 Nov 20 00:06 ..\n-rw-------@ 1 zero-suminc.  staff      5930 Nov 20 00:07 assembly.json\n-rw-r--r--@ 1 zero-suminc.  staff  90277468 Nov 20 00:07 phone-assembled-day01.mp4\n-rw-r--r--@ 1 zero-suminc.  staff      2216 Nov 20 00:08 script-v1.json\n-rw-------@ 1 zero-suminc.  staff      2217 Nov 20 00:08 script.json\n-rw-------@ 1 zero-suminc.  staff      7566 Nov 20 00:07 source.json\n-rw-r--r--@ 1 zero-suminc.  staff      1089 Nov 20 00:07 transcript.txt\ngrep=1\n{\n \"day\": 1,\n \"ending\": {\n  \"line\": \"L9\",\n  \"type\": \"question\"\n },\n \"evidence_ref\": \"assets/raw/real-footage/day-01/transcript.txt (Devin's own phone footage, local)\",\n \"hook\": \"Oh my gosh, that was... Terrible.\",\n \"lines\": [\n  {\n   \"evidence_ref\": \"assets/raw/real-footage/day-01/transcript.txt\",\n   \"id\": \"L1\",\n   \"role\": \"hook\",\n   \"text\": \"Oh my gosh, that was... Terrible.\"\n  },\n  {\n   \"evidence_ref\": \"assets/raw/real-footage/day-01/transcript.txt\",\n   \"id\": \"L2\",\n   \"role\": \"beat\",\n   \"text\": \"Yo, what's up? So, I have a plan here. Don't know if it's gonna work.\"\n  },\n  {\n   \"evidence_ref\": \"assets/raw/real-footage/day-01/transcript.txt\",\n   \"id\": \"L3\",\n   \"role\": \"beat\",\n   \"text\": \"Well, we have 58 days.\"\n  },\n  {\n   \"evidence_ref\": \"assets/raw/real-footage/day-01/transcript.txt\",\n   \"id\": \"L4\",\n   \"role\": \"beat\",\n   \"text\": \"58 days to build a company that lets anyone build a business from nothing.\"\n  },\n  {\n   \"evidence_ref\": \"assets/raw/real-footage/day-01/transcript.txt\",\n   \"id\": \"L5\",\n   \"role\": \"beat\",\n   \"text\": \"I'm not really good at calls. I'm worse in person.\"\n  },\n  {\n   \"evidence_ref\": \"assets/raw/real-footage/day-01/transcript.txt\",\n   \"id\": \"L6\",\n   \"role\": \"beat\",\n   \"text\": \"Man, wish me luck.\"\n  },\n  {\n   \"evidence_ref\": \"assets/raw/real-footage/day-01/transcript.txt\",\n   \"id\": \"L7\",\n   \"role\": \"beat\",\n   \"text\": \"Oh, man, I need help. I need some professional help, probably.\"\n  },\n  {\n   \"evidence_ref\": \"assets/raw/real-footage/day-01/transcript.txt\",\nday 01: no finished version"
+      },
+      "turnId": "cd4bc4ad-32e9-4755-93e4-bee851e550d1",
+      "requestMessageId": "e9cb78b7-088a-4050-b036-5fc0b1223095"
+    },
+    {
+      "id": "313a3338-cd02-407c-b00b-8b643bb6a90b",
+      "at": 1795162128856,
+      "parentId": "71f88ded-f4d5-4399-9186-5910b2725b3e",
+      "role": "bot",
+      "kind": "text",
+      "text": "Story Miner's files are confirmed: the transcript has none of the forbidden words, and the script is loaded into the Day 1 folder. Handing the v1 cut to Video Editor now.",
+      "turnId": "cd4bc4ad-32e9-4755-93e4-bee851e550d1",
+      "itemId": "text-0e2bd9a1-cda1-4d85-905e-fc4bf225fe02",
+      "requestMessageId": "e9cb78b7-088a-4050-b036-5fc0b1223095"
+    },
+    {
+      "id": "3eaad2a2-f4a3-4d26-8d99-3b22534add81",
+      "at": 1795162141570,
+      "parentId": "313a3338-cd02-407c-b00b-8b643bb6a90b",
+      "role": "bot",
+      "kind": "activity",
+      "tool": {
+        "name": "mcp__agents__coordinate_bots",
+        "spoken": "running coordinate_bots",
+        "input": "{\n  \"bot_ids\": [\n    \"848d9587-cb0a-419a-87a8-ce6c9ccdfdfc\"\n  ],\n  \"thread\": \"new\",\n  \"title\": \"MAUSBOT-JOB-01 · Day 1 cut v1\",\n  \"reason\": \"Day 1 founder video, step 4 of 7\",\n  \"message\": \"Video Editor: Job MAUSBOT-JOB-01, step 4, cut v1 of the Day 1 founder video from real phone footage. Working folder: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine.\\n\\nReady inputs (Story Miner, verified by me): assets/raw/real-footage/day-01/ holds phone-assembled-day01.mp4 (50.9 s, SDR), assembly.json, source.json, transcript.txt and script.json (loaded with `bin/engine cut script ... --lane real-footage`, exit 0). Script: hook L1 \\\"Oh my gosh, that was... Terrible.\\\", lines L2-L8, ending {type: question, line: L9} \\\"You want to direct our social media campaign?\\\". Content limits already applied: IMG_0310 is out entirely; no money claim, no lead details.\\n\\nRecipe (my call): R1 verdict-first is not selectable (`bin/engine cut recipes`), so use the default format `daily` (R0) with layers R5 day-label-spine and R6 silence-beat (keep the existing ~1.5 s silence before \\\"I need help\\\" as the one silence beat; add none). No R12 loop end, because the video ends on a question. If `cut run` cannot take layers, run the daily format and tell me how layers are applied. Write down in your report why daily fits and what it gives up compared with R1.\\n\\nCommand:\\n  bin/engine cut run --day 1 --lane real-footage --local-only [--recipe daily]\\nExpected pack: 07-outputs/real-footage/day01/v1 (final-9x16.mp4, review.html, qc.json, rights.json, manifest.json). Then `bin/engine cut status --day 1 --lane real-footage`.\\n\\nWatch and report (do not fix these by inventing words):\\n- Honesty: the engine's rule is that takes keep their recorded order. The hook (L1, Nov 19 reaction) and the ending (L9, Nov 17 table) are not in recorded order. If the cut puts the verdict first with no \\\"Two days earlier\\\" style label, or the run refuses because of order, report exactly what it did or said. Do not re-stage anything.\\n- Hook timing: the house gate is 7 words or fewer, on screen by 0.5 s and still up at 1.5 s. Story Miner noted the spoken hook runs about 3 s; if the run flags it, a verbatim trim is allowed, with no change to the meaning.\\n- Story Miner hit two engine problems: avconvert exit 205 on IMG_0309/0310/0311 (worked around via an ffmpeg remux into assets/renders/real-footage/_sdr/), and a missing assets/renders/real-footage/day-01/v1 folder for named lanes. Say whether either bites cut run.\\n\\nHard rules: --lane real-footage and --local-only on every cut command; never touch 07-outputs/acceptance-01; nothing leaves this Mac; no Higgsfield, no billed api.anthropic.com/api.openai.com calls (the subscription route the engine already uses is fine; use --no-model if the take-choice call would be billed); no Slack, no posting or contacting anyone; do not run `bin/engine judge asset`; no git push/reset/stash.\\n\\nReport: each command with its exit code, the pack folder and the list of its files, the recipe and why, the cut's runtime, where the hook starts and ends, any check the run flagged, and the next step.\",\n  \"done_when\": \"07-outputs/real-footage/day01/v1 exists with final-9x16.mp4, review.html, qc.json, rights.json and manifest.json from a `cut run ... --lane real-footage --local-only` with exit 0, or a report of the exact failing command, its exit code and error and what was tried.\"\n}",
+        "itemId": "toolu_01MYVzK2scWcTAfnugj846t2",
+        "fullResult": true,
+        "ok": true,
+        "output": "[\n  {\n    \"type\": \"text\",\n    \"text\": {\n      \"receipts\": [\n        {\n          \"botId\": \"848d9587-cb0a-419a-87a8-ce6c9ccdfdfc\",\n          \"botName\": \"Video Editor\",\n          \"outcome\": \"queued\",\n          \"detail\": \"sent to \\\"MAUSBOT-JOB-01 · Day 1 cut v1\\\"; it runs after anything still running there\",\n          \"requestId\": \"aad2236b-e5db-45d0-8c20-0a3617245844\",\n          \"threadId\": \"84dee1e4-07e7-484d-a112-676e1431d581\"\n        }\n      ],\n      \"message\": \"End your turn after sending all work. These actual teammates will reply and resume you automatically. Do not poll or wait.\"\n    }\n  }\n]"
+      },
+      "turnId": "cd4bc4ad-32e9-4755-93e4-bee851e550d1",
+      "requestMessageId": "e9cb78b7-088a-4050-b036-5fc0b1223095"
+    },
+    {
+      "id": "bba36aa8-aeff-41f5-83e5-d0d450d68420",
+      "at": 1795162141583,
+      "parentId": "3eaad2a2-f4a3-4d26-8d99-3b22534add81",
+      "role": "bot",
+      "kind": "activity",
+      "from": {
+        "botId": "17131a3d-28a2-4f80-b308-99707a3f2b4f",
+        "name": "Marketing Chief",
+        "color": "green"
+      },
+      "tool": {
+        "name": "Sent to Video Editor",
+        "ok": true,
+        "output": "Day 1 founder video, step 4 of 7"
+      },
+      "doneWhen": "07-outputs/real-footage/day01/v1 exists with final-9x16.mp4, review.html, qc.json, rights.json and manifest.json from a `cut run ... --lane real-footage --local-only` with exit 0, or a report of the exact failing command, its exit code and error and what was tried.",
+      "threadRef": {
+        "botId": "848d9587-cb0a-419a-87a8-ce6c9ccdfdfc",
+        "threadId": "84dee1e4-07e7-484d-a112-676e1431d581",
+        "title": "MAUSBOT-JOB-01 · Day 1 cut v1"
+      }
+    },
+    {
+      "id": "4300249d-f56b-4098-acc7-8f25370cb18a",
+      "at": 1795162141966,
+      "parentId": "bba36aa8-aeff-41f5-83e5-d0d450d68420",
+      "role": "bot",
+      "kind": "activity",
+      "roomRequest": {
+        "id": "aad2236b-e5db-45d0-8c20-0a3617245844",
+        "phase": "result"
+      },
+      "from": {
+        "botId": "848d9587-cb0a-419a-87a8-ce6c9ccdfdfc",
+        "name": "Video Editor",
+        "color": "teal"
+      },
+      "tool": {
+        "name": "Video Editor — failed: Only the OpenMausBot app on this computer can let a bot use it. Open the app here, or let the bot work in its own browser or on a cloud desktop instead. Check it in the Screen pane",
+        "ok": false
+      },
+      "threadRef": {
+        "botId": "848d9587-cb0a-419a-87a8-ce6c9ccdfdfc",
+        "threadId": "84dee1e4-07e7-484d-a112-676e1431d581",
+        "title": "MAUSBOT-JOB-01 · Day 1 cut v1"
+      }
+    },
+    {
+      "id": "03c2c1d7-6c5f-4a2a-a7d3-635206f4faef",
+      "at": 1795162151017,
+      "parentId": "4300249d-f56b-4098-acc7-8f25370cb18a",
+      "role": "bot",
+      "kind": "text",
+      "text": "Steps 1 and 2 are done and I checked the files: a search of the transcript finds none of the forbidden words. The v1 cut is now with Video Editor, in #MAUSBOT-JOB-01 · Day 1 cut v1. Nothing has been posted or sent.\n\n**What Story Miner did:**\n- **Assembled the Day 1 source** from 11 time ranges in four clips: IMG_0311, IMG_0285, IMG_0286 and IMG_0309. It runs 50.9 s.\n- **Dropped IMG_0310 entirely.** Both of its edit B spans carried \"1,500 cards\", \"19 years\" and the lead's business, so it was the only way to keep them out. That leaves out about 11 s of the original edit B.\n- **Wrote and loaded the script**, using only words from the transcript:\n  - Hook: \"Oh my gosh, that was... Terrible.\" (the real reaction after the call).\n  - Ending question: \"You want to direct our social media campaign?\", the only question spoken in the footage.\n\n**Engine problems it worked around:**\n- **HDR conversion failed** on IMG_0309, IMG_0310 and IMG_0311. Story Miner repackaged each clip and converted it again with the same Mac tool, so nothing left this Mac.\n- **A working folder the engine expected was missing** for this lane, so it created it.\n\nBoth are engine bugs, and I'll include them in the final report.\n\n**Risks I've asked Video Editor and QC to watch:**\n- **Order:** the hook is from Nov 19 and the ending question is from Nov 17, so neither is in recorded order. PLAYBOOK's verdict-first recipe allows that only with a labelled rewind (\"Two days earlier\"), which the engine can't add yet. QC may fail the cut on this.\n- **Hook length:** the spoken hook runs about 3 s and may need a word-for-word trim.\n- **Day count:** Devin says \"58 days\" on camera, but PLAYBOOK labels this video \"56 days left\". Motion Designer will settle the day label.\n\n**Consent:** Meagan and Alex are in the first 28.3 s of the cut, and the engine has already marked it as not postable. Posting stays blocked until both give a written yes.\n\nStill to run, in order: the motion check (Motion Designer), QC (QC Judge), then registering the approval on this Mac with no Slack card (Gatekeeper).",
+      "turnId": "cd4bc4ad-32e9-4755-93e4-bee851e550d1",
+      "itemId": "text-d108a53a-2f56-441f-8296-7cca9896f0a7",
+      "requestMessageId": "e9cb78b7-088a-4050-b036-5fc0b1223095",
+      "turnTerminal": true,
+      "turnCompletedAt": 1795162151120,
+      "turnSucceeded": true
+    },
+    {
+      "id": "39a2c73c-3771-4484-912a-bc39e3738878",
+      "at": 1795162151123,
+      "parentId": "03c2c1d7-6c5f-4a2a-a7d3-635206f4faef",
+      "role": "bot",
+      "kind": "digest",
+      "text": "[digest] · tools: Bash ×1, mcp__agents__coordinate_bots ×1 · files: none changed · reply: Steps 1 and 2 are done and I checked the files: a search of the transcript finds none of the forbidden words.",
+      "digest": {
+        "turnId": "cd4bc4ad-32e9-4755-93e4-bee851e550d1",
+        "botId": "17131a3d-28a2-4f80-b308-99707a3f2b4f",
+        "threadId": "acfaac9d-e905-40ed-8e56-d6db4c4a0854",
+        "at": 1795162151123,
+        "durationMs": 40341,
+        "tools": [
+          {
+            "name": "Bash",
+            "count": 1,
+            "failed": 0,
+            "sample": "cd \"/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine\"; ls -la assets/raw/real-footage/day-01/; grep -inE \"50k|1,?500|19 years|greeting|card\" assets/raw/real-fo"
+          },
+          {
+            "name": "mcp__agents__coordinate_bots",
+            "count": 1,
+            "failed": 0
+          }
+        ],
+        "toolCalls": 2,
+        "files": {
+          "changed": [],
+          "added": [],
+          "deleted": []
+        },
+        "memory": [],
+        "reply": "Steps 1 and 2 are done and I checked the files: a search of the transcript finds none of the forbidden words.",
+        "usage": {
+          "input": 194509,
+          "output": 3376,
+          "cachedInput": 183669,
+          "costUsd": 0.1909418
+        },
+        "hookCoverage": "full"
+      },
+      "turnId": "cd4bc4ad-32e9-4755-93e4-bee851e550d1",
+      "requestMessageId": "e9cb78b7-088a-4050-b036-5fc0b1223095",
+      "turnSucceeded": true
+    },
+    {
+      "id": "fbb34cdf-b24a-411b-865f-2c653d12b573",
+      "at": 1795162151671,
+      "parentId": "39a2c73c-3771-4484-912a-bc39e3738878",
+      "role": "bot",
+      "kind": "activity",
+      "tool": {
+        "name": "Resumed with Story Miner, Video Editor results, reviewing",
+        "ok": true
+      }
+    },
+    {
+      "id": "03ead13a-5fe2-49da-bf49-af550f87c903",
+      "at": 1795162157771,
+      "parentId": "fbb34cdf-b24a-411b-865f-2c653d12b573",
+      "role": "bot",
+      "kind": "text",
+      "text": "Video Editor's run failed before it did anything: no commands ran, so there is no cut. It's the same error that stopped Gatekeeper's runs last night. Retrying once.",
+      "turnId": "a1b84309-1b42-4a13-8b46-9e45671f4800",
+      "itemId": "text-7b98cdb2-3f1f-4b30-8c57-1f4bddb52088",
+      "requestMessageId": "e9cb78b7-088a-4050-b036-5fc0b1223095"
+    },
+    {
+      "id": "e74d3ed0-4df0-49f4-ab9f-1fb7b1c0e9a5",
+      "at": 1795162157773,
+      "parentId": "03ead13a-5fe2-49da-bf49-af550f87c903",
+      "role": "bot",
+      "kind": "activity",
+      "tool": {
+        "name": "ToolSearch",
+        "spoken": "running ToolSearch",
+        "input": "{\n  \"query\": \"select:mcp__agents__retry_thread\",\n  \"max_results\": 1\n}",
+        "itemId": "toolu_013GtiAyERRwRythtfZi1W9s",
+        "fullResult": true,
+        "ok": true,
+        "output": "[\n  {\n    \"type\": \"tool_reference\",\n    \"tool_name\": \"mcp__agents__retry_thread\"\n  }\n]"
+      },
+      "turnId": "a1b84309-1b42-4a13-8b46-9e45671f4800",
+      "requestMessageId": "e9cb78b7-088a-4050-b036-5fc0b1223095"
+    },
+    {
+      "id": "e1515836-70c3-4a7b-9a5d-87dd201badaa",
+      "at": 1795162163021,
+      "parentId": "e74d3ed0-4df0-49f4-ab9f-1fb7b1c0e9a5",
+      "role": "bot",
+      "kind": "activity",
+      "tool": {
+        "name": "mcp__agents__retry_thread",
+        "spoken": "running retry_thread",
+        "input": "{\n  \"bot_id\": \"848d9587-cb0a-419a-87a8-ce6c9ccdfdfc\",\n  \"thread_id\": \"84dee1e4-07e7-484d-a112-676e1431d581\",\n  \"note\": \"The job is shell-only (bin/engine in the engine folder); no screen, browser or computer control is needed.\"\n}",
+        "itemId": "toolu_018gPfywyujYKR8Xhioi8oNC",
+        "fullResult": true,
+        "ok": true,
+        "output": "[\n  {\n    \"type\": \"text\",\n    \"text\": \"Video Editor's thread #MAUSBOT-JOB-01 · Day 1 cut v1 is running again. Its result stays in that thread; you are not woken for it — check later with list_threads or session_search if you need to.\"\n  }\n]"
+      },
+      "turnId": "a1b84309-1b42-4a13-8b46-9e45671f4800",
+      "requestMessageId": "e9cb78b7-088a-4050-b036-5fc0b1223095"
+    },
+    {
+      "id": "0386d0f7-1f4f-4815-8be9-10867459853d",
+      "at": 1795162163037,
+      "parentId": "e1515836-70c3-4a7b-9a5d-87dd201badaa",
+      "role": "bot",
+      "kind": "activity",
+      "tool": {
+        "name": "Retried Video Editor's thread #MAUSBOT-JOB-01 · Day 1 cut v1",
+        "ok": true
+      },
+      "threadRef": {
+        "botId": "848d9587-cb0a-419a-87a8-ce6c9ccdfdfc",
+        "threadId": "84dee1e4-07e7-484d-a112-676e1431d581",
+        "title": "MAUSBOT-JOB-01 · Day 1 cut v1"
+      }
+    },
+    {
+      "id": "e0bfba5d-5c68-49d8-a453-63584b41f8be",
+      "at": 1795162168616,
+      "parentId": "0386d0f7-1f4f-4815-8be9-10867459853d",
+      "role": "bot",
+      "kind": "activity",
+      "tool": {
+        "name": "ToolSearch",
+        "spoken": "running ToolSearch",
+        "input": "{\n  \"query\": \"select:mcp__agents__wait_until\",\n  \"max_results\": 1\n}",
+        "itemId": "toolu_01DjtMQ2ZYs5uAkeH253xF8k",
+        "fullResult": true,
+        "ok": true,
+        "output": "[\n  {\n    \"type\": \"tool_reference\",\n    \"tool_name\": \"mcp__agents__wait_until\"\n  }\n]"
+      },
+      "turnId": "a1b84309-1b42-4a13-8b46-9e45671f4800",
+      "requestMessageId": "e9cb78b7-088a-4050-b036-5fc0b1223095"
+    },
+    {
+      "id": "76ade6dc-5f21-4622-b819-9917c7ebf198",
+      "at": 1795162178464,
+      "parentId": "e0bfba5d-5c68-49d8-a453-63584b41f8be",
+      "role": "bot",
+      "kind": "activity",
+      "tool": {
+        "name": "mcp__agents__wait_until",
+        "spoken": "running wait_until",
+        "input": "{\n  \"label\": \"Video Editor finishing the Day 1 v1 cut\",\n  \"kind\": \"bot_idle\",\n  \"bot\": \"848d9587-cb0a-419a-87a8-ce6c9ccdfdfc\",\n  \"hours\": 6,\n  \"follow_up\": \"Continue job MAUSBOT-JOB-01 (Day 1 founder video, real-footage lane). Read Video Editor's result in thread #MAUSBOT-JOB-01 · Day 1 cut v1 (thread 84dee1e4-07e7-484d-a112-676e1431d581). Check that 07-outputs/real-footage/day01/v1 holds final-9x16.mp4, review.html, qc.json, rights.json and manifest.json, and run bin/engine cut status --day 1 --lane real-footage. If the cut is there: hand the motion check to Motion Designer (hook up by 0.5 s and still there at 1.5 s; captions sentence case, 56 px or more, 2 lines max, contrast 4.5:1 or more; end question card shows; day label after the hook, and settle 58 vs 56 days), then QC Judge (bin/engine qc run 07-outputs/real-footage/day01/v1, record every failed check and its reason), then Gatekeeper (build the approval request for the v1 pack and run bin/engine gate register <request.json> --action handoff with no --post-card; record what blocks posting: Meagan's and Alex's written yes, the sensitive human tick). Lane real-footage and --local-only everywhere, never touch 07-outputs/acceptance-01, no posting, sending, Slack card, Higgsfield, paid calls or judge asset. If Video Editor failed again with the \\\"only the OpenMausBot app on this computer can let a bot use it\\\" error, retry the thread once more at most, then tell Devin plainly that the app setting is blocking the bots and stop. Finish with one report: each teammate's result with commands and exit codes, every failure with its reason, the gate digest, and what Devin must do before anything is posted.\"\n}",
+        "itemId": "toolu_01Adnoa1kK4itLCYW8oaFbo8",
+        "ok": false,
+        "output": "Only the person can set up or stop a wait, in their own chat with you; a routine or an outside event cannot, and work a bot handed you can set one only when the person's own request started it."
+      },
+      "turnId": "a1b84309-1b42-4a13-8b46-9e45671f4800",
+      "requestMessageId": "e9cb78b7-088a-4050-b036-5fc0b1223095"
+    },
+    {
+      "id": "7ed2b009-0199-4719-83cf-8f46a926f0c1",
+      "at": 1795162191509,
+      "parentId": "76ade6dc-5f21-4622-b819-9917c7ebf198",
+      "role": "bot",
+      "kind": "text",
+      "text": "The job is stuck at the cut. Nothing has been posted or sent, and there's no approval pack yet.\n\n**Done (step 1, assemble; step 2, script).** Story Miner built the Day 1 source and loaded the script. I checked the files: the transcript, the 50.9 s assembled video and the script are all in `assets/raw/real-footage/day-01/`. A search of the transcript finds none of \"50K\", \"1,500\", \"19 years\", \"greeting\" or \"card\".\n- Clip IMG_0310 was dropped entirely, because both of its spans carry the lead's business details.\n- Hook: \"Oh my gosh, that was... Terrible.\" Ending question: \"You want to direct our social media campaign?\"\n- Story Miner hit two engine bugs and worked around both. The HDR-to-SDR conversion failed on IMG_0309, IMG_0310 and IMG_0311; it repackaged them with ffmpeg and converted them again on this Mac. A work folder for this lane was missing; it created it.\n\n**Failed (step 4, cut v1).** Video Editor's run stopped before it did anything: no commands ran and no pack exists. The error was that only the OpenMausBot app on this computer can let a bot use it, the same error that stopped Gatekeeper's two approval cards last night. I restarted the run once, telling it the job is commands only and needs no screen. It is running now, but I won't get its result automatically.\n\n**Not started, in order:** Motion Designer's motion check, QC Judge's QC run and Gatekeeper's local gate register. Each waits on the v1 pack.\n\n**Decisions I made:**\n- **Format:** the default daily format, plus the corner day label and the one existing silence before \"I need help\". PLAYBOOK's verdict-first recipe can't be used yet because the engine has no \"Two days earlier\" time card. No loop ending, because the video ends on a question.\n- **Risk QC may flag:** the hook (Nov 19) and the ending (Nov 17) are out of recorded order, and the hook runs about 3 s against a 1.5 s hold.\n- **Day count:** you say \"58 days\" in the footage, but PLAYBOOK labels this video \"56 days left\". Motion Designer will pick the day label.\n\n**What you need to do:**\n1. Check that the OpenMausBot app on this Mac lets bots run. If Video Editor fails again with the same error, that setting is the cause and only you can change it.\n2. Message me here once Video Editor's thread #MAUSBOT-JOB-01 · Day 1 cut v1 finishes, and I'll take it through the motion check, QC and the local gate register to the approval pack.\n3. Before anything is posted: Meagan and Alex each give a written yes (they're in the first 28.3 s), someone ticks the sensitive-content check by eye after watching every frame on this Mac, and you approve on the gate card.",
+      "turnId": "a1b84309-1b42-4a13-8b46-9e45671f4800",
+      "itemId": "text-8656dc52-f948-4d37-8333-50a18aac5fd1",
+      "requestMessageId": "e9cb78b7-088a-4050-b036-5fc0b1223095",
+      "turnTerminal": true,
+      "turnCompletedAt": 1795162191622,
+      "turnSucceeded": true
+    },
+    {
+      "id": "56f52c80-3680-4ffa-9022-96a93f7334d2",
+      "at": 1795162191624,
+      "parentId": "7ed2b009-0199-4719-83cf-8f46a926f0c1",
+      "role": "bot",
+      "kind": "digest",
+      "text": "[digest] · tools: ToolSearch ×2, mcp__agents__retry_thread ×1, mcp__agents__wait_until ×1 (1 failed) (from tool previews) · files: changed 09-mausbot/zs-marketing-team.yaml, data/runs.jsonl · reply: The job is stuck at the cut.",
+      "digest": {
+        "turnId": "a1b84309-1b42-4a13-8b46-9e45671f4800",
+        "botId": "17131a3d-28a2-4f80-b308-99707a3f2b4f",
+        "threadId": "acfaac9d-e905-40ed-8e56-d6db4c4a0854",
+        "at": 1795162191624,
+        "durationMs": 39449,
+        "tools": [
+          {
+            "name": "ToolSearch",
+            "count": 2,
+            "failed": 0
+          },
+          {
+            "name": "mcp__agents__retry_thread",
+            "count": 1,
+            "failed": 0
+          },
+          {
+            "name": "mcp__agents__wait_until",
+            "count": 1,
+            "failed": 1
+          }
+        ],
+        "toolCalls": 4,
+        "files": {
+          "changed": [
+            "09-mausbot/zs-marketing-team.yaml",
+            "data/runs.jsonl"
+          ],
+          "added": [],
+          "deleted": []
+        },
+        "memory": [],
+        "reply": "The job is stuck at the cut.",
+        "usage": {
+          "input": 376951,
+          "output": 2520,
+          "cachedInput": 367149,
+          "costUsd": 0.2021818
+        },
+        "hookCoverage": "preview"
+      },
+      "turnId": "a1b84309-1b42-4a13-8b46-9e45671f4800",
+      "requestMessageId": "e9cb78b7-088a-4050-b036-5fc0b1223095",
+      "turnSucceeded": true
+    },
+    {
+      "id": "2100faef-9374-4545-a013-a88e1632d9b8",
+      "at": 1795162287188,
+      "parentId": "56f52c80-3680-4ffa-9022-96a93f7334d2",
+      "role": "user",
+      "kind": "text",
+      "text": "MAUSBOT-JOB-01, rerun (one rerun only). The setup cause is fixed:\n- Video Editor and Motion Designer now run with computer control off (team file 09-mausbot/zs-marketing-team.yaml, applied; `team apply --check` reports no changes). The \"Only the OpenMausBot app on this computer can let a bot use it\" error came from computer: local. Their work is bin/engine only.\n- Engine: `cut assemble` now falls back to copying the first video and audio track before avconvert when the direct conversion fails, and the transcript step no longer needs a v1 work folder. Story Miner's day 1 source stays as it is; do not assemble again.\n\nContinue the same job from step 4 (cut v1) through step 7 (local gate register), with the same brief and hard rules as above: --lane real-footage and --local-only on every cut command, no judge asset, no --post-card, nothing posted or sent. Hand the cut to Video Editor in a new thread, then Motion Designer, QC Judge and Gatekeeper. End with the same report: each teammate's result, every failure with its reason, and what Devin must do before anything is posted.",
+      "sendId": "cli-5SlJhWQg4rxMO0NY",
+      "requestPending": true
+    },
+    {
+      "id": "6743b4ee-9e10-4d79-832d-35e6ac89cdf0",
+      "at": 1795162293319,
+      "parentId": "2100faef-9374-4545-a013-a88e1632d9b8",
+      "role": "bot",
+      "kind": "text",
+      "text": "Checking whether the earlier retry left a partial cut before I hand step 4 to Video Editor in a new thread.",
+      "turnId": "158ab0dc-d073-4ab6-9e87-3c23c8ffce7f",
+      "itemId": "text-4a84e0b5-4de6-4cde-8346-47417a8adabe",
+      "requestMessageId": "2100faef-9374-4545-a013-a88e1632d9b8"
+    },
+    {
+      "id": "fbf3f21a-1682-4bc1-96d4-e4e8c30472cc",
+      "at": 1795162294219,
+      "parentId": "6743b4ee-9e10-4d79-832d-35e6ac89cdf0",
+      "role": "bot",
+      "kind": "activity",
+      "tool": {
+        "name": "Bash",
+        "spoken": "running a command",
+        "step": {
+          "activity": "command",
+          "target": "engine cut",
+          "detail": "cd \"/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine\"; ls -la 07-outputs/real-footage 2>&1; ls -R 07-outputs/real-footage 2>/dev/null | head; bin/engine cut st"
+        },
+        "summary": "cd \"/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine\"; ls -la 07-outputs/real-footage 2>&1; ls -R 07-outputs/real-footage 2>/dev/null | head; bin/engine cut st",
+        "input": "{\n  \"command\": \"cd \\\"/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine\\\"; ls -la 07-outputs/real-footage 2>&1; ls -R 07-outputs/real-footage 2>/dev/null | head; bin/engine cut status --day 1 --lane real-footage 2>&1 | tail -5\"\n}",
+        "itemId": "toolu_01CKhWctbxYfrG73nAh3q2T9",
+        "fullResult": true,
+        "ok": true,
+        "output": "ls: 07-outputs/real-footage: No such file or directory\nday 01: no finished version"
+      },
+      "turnId": "158ab0dc-d073-4ab6-9e87-3c23c8ffce7f",
+      "requestMessageId": "2100faef-9374-4545-a013-a88e1632d9b8"
+    },
+    {
+      "id": "a7f7813e-6305-4a8c-b83d-f774b9255cb5",
+      "at": 1795162307975,
+      "parentId": "fbf3f21a-1682-4bc1-96d4-e4e8c30472cc",
+      "role": "bot",
+      "kind": "activity",
+      "tool": {
+        "name": "mcp__agents__coordinate_bots",
+        "spoken": "running coordinate_bots",
+        "input": "{\n  \"bot_ids\": [\n    \"848d9587-cb0a-419a-87a8-ce6c9ccdfdfc\"\n  ],\n  \"thread\": \"new\",\n  \"title\": \"MAUSBOT-JOB-01 rerun · Day 1 cut v1\",\n  \"reason\": \"Day 1 founder video, step 4 of 7 (rerun)\",\n  \"message\": \"Video Editor: Job MAUSBOT-JOB-01 rerun, step 4, cut v1 of the Day 1 founder video from real phone footage. Your earlier run failed at start-up because computer control was on; it is now off. This job is shell only: bin/engine in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine. No screen, browser or app control needed.\\n\\nReady inputs (Story Miner, verified by me; do NOT assemble again): assets/raw/real-footage/day-01/ holds phone-assembled-day01.mp4 (50.9 s, SDR), assembly.json, source.json, transcript.txt and script.json (loaded, exit 0). Script: hook L1 \\\"Oh my gosh, that was... Terrible.\\\", lines L2-L8, ending {type: question, line: L9} \\\"You want to direct our social media campaign?\\\". Content limits are already applied: IMG_0310 is out, with no money claim and no lead details. Nothing exists yet under 07-outputs/real-footage.\\n\\nRecipe (my call): R1 verdict-first is not selectable (`bin/engine cut recipes`), so use the default format `daily` (R0) with layers R5 day-label-spine and R6 silence-beat. Keep the existing ~1.5 s silence before \\\"I need help\\\" as the one silence beat and add none. No R12 loop end, because the video ends on a question. If cut run takes no layer flags, run daily and tell me how the layers get applied. In the report, say in one or two lines why daily fits and what it gives up compared with R1.\\n\\nCommand:\\n  bin/engine cut run --day 1 --lane real-footage --local-only --recipe daily\\nthen `bin/engine cut status --day 1 --lane real-footage`.\\nExpected pack: 07-outputs/real-footage/day01/v1 (final-9x16.mp4, review.html, qc.json, rights.json, manifest.json).\\n\\nWatch and report, without inventing words or re-staging anything:\\n- Honesty: takes keep their recorded order. The hook (L1, Nov 19 reaction) and the ending (L9, Nov 17 table) are not in recorded order. Report exactly what the cut did with them, or what the run said if it refused.\\n- Hook gate: 7 words or fewer, on screen by 0.5 s and still up at 1.5 s. The spoken hook runs about 3 s. A verbatim trim is allowed if it keeps the meaning.\\n- Model use: no billed api.anthropic.com or api.openai.com calls. The subscription route the engine already uses is fine. If the take-choice call would be billed, add --no-model.\\n\\nHard rules: --lane real-footage and --local-only on every cut command; never touch 07-outputs/acceptance-01; nothing leaves this Mac; no Higgsfield; no Slack, posting or contacting anyone; do not run `bin/engine judge asset`; no git push, reset or stash.\\n\\nReport: each command with its exit code, the pack folder and its file list, the recipe and why, the runtime, where the hook starts and ends, any check the run flagged, and the next step.\",\n  \"done_when\": \"07-outputs/real-footage/day01/v1 exists with final-9x16.mp4, review.html, qc.json, rights.json and manifest.json from `cut run --day 1 --lane real-footage --local-only` with exit 0; or the report gives the exact failing command, its exit code and error, and what was tried.\"\n}",
+        "itemId": "toolu_01Rd491uYFSSFn8HhM6hSTyD",
+        "fullResult": true,
+        "ok": true,
+        "output": "[\n  {\n    \"type\": \"text\",\n    \"text\": {\n      \"receipts\": [\n        {\n          \"botId\": \"848d9587-cb0a-419a-87a8-ce6c9ccdfdfc\",\n          \"botName\": \"Video Editor\",\n          \"outcome\": \"queued\",\n          \"detail\": \"sent to \\\"MAUSBOT-JOB-01 rerun · Day 1 cut v1\\\"; it runs after anything still running there\",\n          \"requestId\": \"bcdebe27-58c0-40b2-a65f-6ec5f5440b74\",\n          \"threadId\": \"5f11a1a5-3f11-44f0-a709-e5b97d361c54\"\n        }\n      ],\n      \"message\": \"End your turn after sending all work. These actual teammates will reply and resume you automatically. Do not poll or wait.\"\n    }\n  }\n]"
+      },
+      "turnId": "158ab0dc-d073-4ab6-9e87-3c23c8ffce7f",
+      "requestMessageId": "2100faef-9374-4545-a013-a88e1632d9b8"
+    },
+    {
+      "id": "886d62e7-afed-473d-9d4f-ab274a53f5ed",
+      "at": 1795162307990,
+      "parentId": "a7f7813e-6305-4a8c-b83d-f774b9255cb5",
+      "role": "bot",
+      "kind": "activity",
+      "from": {
+        "botId": "17131a3d-28a2-4f80-b308-99707a3f2b4f",
+        "name": "Marketing Chief",
+        "color": "green"
+      },
+      "tool": {
+        "name": "Sent to Video Editor",
+        "ok": true,
+        "output": "Day 1 founder video, step 4 of 7 (rerun)"
+      },
+      "doneWhen": "07-outputs/real-footage/day01/v1 exists with final-9x16.mp4, review.html, qc.json, rights.json and manifest.json from `cut run --day 1 --lane real-footage --local-only` with exit 0; or the report gives the exact failing command, its exit code and error, and what was tried.",
+      "threadRef": {
+        "botId": "848d9587-cb0a-419a-87a8-ce6c9ccdfdfc",
+        "threadId": "5f11a1a5-3f11-44f0-a709-e5b97d361c54",
+        "title": "MAUSBOT-JOB-01 rerun · Day 1 cut v1"
+      }
+    },
+    {
+      "id": "2b2ef1de-869d-432d-a6d1-bdd323e2076f",
+      "at": 1795162314003,
+      "parentId": "886d62e7-afed-473d-9d4f-ab274a53f5ed",
+      "role": "bot",
+      "kind": "text",
+      "text": "I've restarted the job at step 4. Video Editor has the v1 cut in a new thread, #MAUSBOT-JOB-01 rerun · Day 1 cut v1, which reports back to me when it finishes.\n\n- **Nothing from the failed run is left.** I checked before handing it over: there's no real-footage output folder and no finished Day 1 version.\n- **Story Miner's Day 1 source is unchanged and won't be assembled again.** That covers the 50.9 s video, the transcript and the loaded script.\n- **The brief and the rules are the same as before.** It's the daily format with the corner day label and the existing silence before \"I need help\", run with `--lane real-footage --local-only`. No judge asset, no Slack card, nothing posted or sent.\n\nNext, in order: Motion Designer checks the hook, captions and end card; QC Judge runs QC on the pack; Gatekeeper registers the approval request on this Mac with no Slack card. Each starts only after I've checked the previous step's files.",
+      "turnId": "158ab0dc-d073-4ab6-9e87-3c23c8ffce7f",
+      "itemId": "text-c4c7f05a-3a61-47ab-993d-f2a2ca5bbd85",
+      "requestMessageId": "2100faef-9374-4545-a013-a88e1632d9b8",
+      "turnTerminal": true,
+      "turnCompletedAt": 1795162314095,
+      "turnSucceeded": true
+    },
+    {
+      "id": "cc00f2b0-440b-4caa-8747-b2bf194009b6",
+      "at": 1795162314097,
+      "parentId": "2b2ef1de-869d-432d-a6d1-bdd323e2076f",
+      "role": "bot",
+      "kind": "digest",
+      "text": "[digest] · tools: Bash ×1, mcp__agents__coordinate_bots ×1 · files: added 08-audit/acceptance-01/checks/E2.json · reply: I've restarted the job at step 4.",
+      "digest": {
+        "turnId": "158ab0dc-d073-4ab6-9e87-3c23c8ffce7f",
+        "botId": "17131a3d-28a2-4f80-b308-99707a3f2b4f",
+        "threadId": "acfaac9d-e905-40ed-8e56-d6db4c4a0854",
+        "at": 1795162314097,
+        "durationMs": 25681,
+        "tools": [
+          {
+            "name": "Bash",
+            "count": 1,
+            "failed": 0,
+            "sample": "cd \"/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine\"; ls -la 07-outputs/real-footage 2>&1; ls -R 07-outputs/real-footage 2>/dev/null | head; bin/engine cut st"
+          },
+          {
+            "name": "mcp__agents__coordinate_bots",
+            "count": 1,
+            "failed": 0
+          }
+        ],
+        "toolCalls": 2,
+        "files": {
+          "changed": [],
+          "added": [
+            "08-audit/acceptance-01/checks/E2.json"
+          ],
+          "deleted": []
+        },
+        "memory": [],
+        "reply": "I've restarted the job at step 4.",
+        "usage": {
+          "input": 247414,
+          "output": 1960,
+          "cachedInput": 240516,
+          "costUsd": 0.1424552
+        },
+        "hookCoverage": "full"
+      },
+      "turnId": "158ab0dc-d073-4ab6-9e87-3c23c8ffce7f",
+      "requestMessageId": "2100faef-9374-4545-a013-a88e1632d9b8",
+      "turnSucceeded": true
+    },
+    {
+      "id": "9eff00b4-a00b-4bcc-be1f-d160a4e19802",
+      "at": 1795162406957,
+      "parentId": "cc00f2b0-440b-4caa-8747-b2bf194009b6",
+      "role": "bot",
+      "kind": "activity",
+      "tool": {
+        "name": "Resumed with a question from Video Editor, reviewing",
+        "ok": true
+      }
+    }
+  ]
+}

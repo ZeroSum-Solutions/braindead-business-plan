@@ -313,6 +313,37 @@ def _jpost(pid, at, hold, *, platform="instagram", state="ok"):
                  {"7d": {"state": state, "rows": [{"three_sec_hold": hold, "avg_watch_s": None, "views": 10}]}})
 
 
+class FixtureWall(unittest.TestCase):
+    """ZAB-68: a fixture or synthetic row that sits in a LIVE table can never enter a live total, join or dashboard figure."""
+
+    def test_live_dashboard_totals_and_the_join_leave_fixture_rows_out(self):
+        from measure import fixtures
+        t = tempfile.TemporaryDirectory(prefix="learn-fixture-wall-")
+        self.addCleanup(t.cleanup)
+        st = Store(Path(t.name) / "root")
+        st.ensure_files()
+        replay.run(st, log=lambda m: None)
+        real = st.append("posts", {"platform": "youtube", "url": "https://www.youtube.com/shorts/9FDVvWR91ww", "posted_at": "2026-11-10T18:00:00Z",
+                                   "approved_by": "devin", "approval_ref": "apr_real", "poster": "devin", "source_url": "https://www.youtube.com/shorts/9FDVvWR91ww",
+                                   "rights_note": "published by hand", "data": {"native_id": "9FDVvWR91ww"}}, idempotency_key="wall-real").row
+        fake = st.append("posts", {"platform": "youtube", "url": "https://example.test/fixture", "posted_at": "2026-11-10T18:00:00Z",
+                                   "approved_by": "internal_rehearsal", "approval_ref": "rehearsal:fixture", "poster": "rehearsal-fixture",
+                                   "source_url": "internal:rehearsal", "rights_note": "rehearsal", "data": {"native_id": "fixtureAAAA"}},
+                         idempotency_key="wall-fake").row
+        fm = st.append("metrics", {"post_id": fake["id"], "captured_at": "2026-11-11T18:00:00Z", "window": "24h", "views": 999999, "source": "manual_screenshot",
+                                   "source_url": "internal:rehearsal", "rights_note": "rehearsal", "data": {}}, idempotency_key="wall-fm").row
+        self.assertEqual([p["id"] for p in fixtures.live_posts(st)], [real["id"]])
+        self.assertEqual(fixtures.live_metrics(st), [])
+        posts, orphans = join_posts(st, rehearsal=False, now=NOW)
+        self.assertNotIn(fake["id"], [p.id for p in posts] + orphans)
+        out = Path(t.name) / "out"
+        dashboard.build(st, CODE_ROOT, out, now=NOW)
+        f = {x["id"]: x for x in json.loads((out / "dashboard.json").read_text())["figures"]}
+        self.assertEqual((f["live_posts"]["display"], f["live_metric_rows"]["display"]), ("1", "0"))
+        self.assertEqual(spotcheck.run(st, out)["ok"], True)               # the SQL on a rebuilt SQLite gives the same totals
+        self.assertIn(fm["id"], [m["id"] for m in fixtures.excluded(st)["metrics"]])
+
+
 class P11RFixes(unittest.TestCase):
     """The P11R findings that live in learn: one test each, written to fail on the old code."""
 

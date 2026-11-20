@@ -1,13 +1,13 @@
 {
-  "actor": "engine verify (verify-20261120T052309Z-5c22)",
+  "actor": "engine verify (verify-20261120T070014Z-f16d)",
   "artefacts": [],
   "blocker": "CODE gate: confirmation review of the final bytes: no Sol transcript on file inside the repo",
   "check_file": "08-audit/checks/HG1.py",
-  "checked_at": "2026-11-20T05:43:23Z",
+  "checked_at": "2026-11-20T08:19:35Z",
   "code_gate": {
     "check_sha256": "b1ff84cde4aaf3d4a37955219049fdbb384be8f005cea6079129af93f1626f6d",
     "core_ok": false,
-    "core_reason": "the verifier core changed since its Sol review: ['03-pipelines/verify/astra.py', '03-pipelines/verify/capmeasure.py', '03-pipelines/verify/checklib.py', '03-pipelines/verify/cli.py', '03-pipelines/verify/codegate.py', '03-pipelines/verify/ctx.py']",
+    "core_reason": "the verifier core changed since its Sol review: ['01-plan/RUBRIC.md', '03-pipelines/verify/astra.py', '03-pipelines/verify/capmeasure.py', '03-pipelines/verify/checklib.py', '03-pipelines/verify/cli.py', '03-pipelines/verify/codegate.py']",
     "ok": false,
     "reason": "confirmation review of the final bytes: no Sol transcript on file inside the repo"
   },
@@ -20,10 +20,10 @@
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine",
         "--help"
       ],
-      "output_sha256": "52a9ddbe969962a4cf27755139d43e5c660eae5e691a64d2aad5f2efa7c9b8f9",
+      "output_sha256": "0e13ee839241752c12753c72e67a6873aae643e555891d78bc0afcdf39b057b8",
       "output_tail": ", Sol and Carbon critique, lint gate)\n    send       [pipeline] the send gate: release an approved mail pack to the\n               outbox (inert; nothing is sent)\n    stills     [pipeline] carousel and cover stills: build, check, Jev\n               readback, and the Higgsfield b-roll lane\n    verify     [pipeline] score the rubric from bytes: every row and hard\n               gate, a score file, exit 0 only at 98 with all gates green\n\nRun `engine <command> --help` for a command's options. Files are the\ninterface: each run writes a folder with manifest.json; data/*.jsonl is the\ndurable record.\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.5,
       "timed_out": false,
       "truncated": false
     },
@@ -35,10 +35,10 @@
         "gate",
         "--help"
       ],
-      "output_sha256": "b59bb9fb0421d54da06dc5245833ed8a0c147703dd6e5a14085c1411f12a697e",
-      "output_tail": "one reply message from a JSON file\n    record-card     rehearsal only: bind a review card thread to a digest\n    status          show a registered request, its approvals and the sink\n                    counts\n    spend           spend gate: check, and with --execute record, one spend\n    scan            prove the engine has no publish scope, call, post command\n                    or approve-write command\n    carrier         carrier test: can the bot read Slack replies; is a\n                    distinct Plane bot identity available\n\noptions:\n  -h, --help        show this help message and exit\n",
+      "output_sha256": "a6cbde823fb61634e23f0f9433715ee2790ad036f5104762893d3a7d72b42ff6",
+      "output_tail": "            file\n    record-card       rehearsal only: bind a review card thread to a digest\n    status            show a registered request, its approvals and the sink\n                      counts\n    spend             spend gate: check, and with --execute record, one spend\n    scan              prove the engine has no publish scope, call, post\n                      command or approve-write command\n    carrier           carrier test: can the bot read Slack replies; is a\n                      distinct Plane bot identity available\n\noptions:\n  -h, --help          show this help message and exit\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 1.0,
       "timed_out": false,
       "truncated": false
     },
@@ -50,10 +50,10 @@
         "gate",
         "scan"
       ],
-      "output_sha256": "c675d2f8e6306c53a96ee2183390d8d0850cb60441e6ac98836c51f38b541574",
-      "output_tail": "{\n  \"clean\": true,\n  \"cli_commands\": 168,\n  \"cli_errors\": [],\n  \"complete\": true,\n  \"excluded\": [\n    \"03-pipelines/gate/forbidden.json\"\n  ],\n  \"files_scanned\": 389,\n  \"hits\": [],\n  \"ok\": true,\n  \"roots\": [\n    \"bin\",\n    \"02-stack\",\n    \"03-pipelines\",\n    \"04-agents\",\n    \"05-brand\",\n    \"06-templates\"\n  ],\n  \"runner_env\": {\n    \"checked_names\": 22,\n    \"ok\": true,\n    \"parent_note\": \"present_in_environment is information: the parent shell may hold general keys; children get clean_env\",\n    \"present_in_environment\": [],\n    \"survive_clean_env\": []\n  }\n}\n",
+      "output_sha256": "994b15e09c8d0bfe9f83032e8570bda594ffaecba928b477e508218afcdd74de",
+      "output_tail": "{\n  \"clean\": true,\n  \"cli_commands\": 180,\n  \"cli_errors\": [],\n  \"complete\": true,\n  \"excluded\": [\n    \"03-pipelines/gate/forbidden.json\"\n  ],\n  \"files_scanned\": 407,\n  \"hits\": [],\n  \"ok\": true,\n  \"roots\": [\n    \"bin\",\n    \"02-stack\",\n    \"03-pipelines\",\n    \"04-agents\",\n    \"05-brand\",\n    \"06-templates\"\n  ],\n  \"runner_env\": {\n    \"checked_names\": 22,\n    \"ok\": true,\n    \"parent_note\": \"present_in_environment is information: the parent shell may hold general keys; children get clean_env\",\n    \"present_in_environment\": [],\n    \"survive_clean_env\": []\n  }\n}\n",
       "rc": 0,
-      "secs": 1.7,
+      "secs": 9.4,
       "timed_out": false,
       "truncated": false
     },
@@ -63,10 +63,10 @@
         "-c",
         "import os, json; print(json.dumps(sorted(os.environ)))"
       ],
-      "output_sha256": "d1f2a939f47dad441bc9bfa3fe0524b4b6fd626ebef1d69f506d0a856267a8a1",
-      "output_tail": "USINESS_PREVIEW_CLIENT_ID\", \"SLASH_COMMAND_TOOL_CHAR_BUDGET\", \"SSH_AUTH_SOCK\", \"SUPABASE_HCC_PROJECT_REF\", \"SUPABASE_HCC_SERVICE_ROLE\", \"SUPABASE_HCC_URL\", \"TAILSCALE_AUTHKEY\", \"TALLY_GMAIL_READONLY_OAUTH\", \"TERM\", \"TERMINFO_DIRS\", \"TERM_FEATURES\", \"TERM_PROGRAM\", \"TERM_PROGRAM_VERSION\", \"TERM_SESSION_ID\", \"TERROIR_SUPABASE_ADMIN_DB_URL\", \"TMPDIR\", \"TRAINER_PASSCODE\", \"USER\", \"UV\", \"UV_RUN_RECURSION_DEPTH\", \"WORKTREE_BASE\", \"XPC_FLAGS\", \"XPC_SERVICE_NAME\", \"ZSVAULT_REPO\", \"ZS_ENGINE_ROOT\", \"ZS_LAZYGURL_AGENT_GITHUB\", \"ZS_LAZYGURL_GITHUB_APP\", \"__CFBundleIdentifier\", \"__CF_USER_TEXT_ENCODING\"]\n",
+      "output_sha256": "791fc1d8f0148c57dc554fa506e9421bdecac8351f199e3e944ca0d1a571efd9",
+      "output_tail": "[\"CI\", \"DO_NOT_TRACK\", \"HOME\", \"HYPERFRAMES_NO_TELEMETRY\", \"LANG\", \"LOGNAME\", \"NO_COLOR\", \"OLLAMA_CONTEXT_LENGTH\", \"OSLogRateLimit\", \"PATH\", \"PWD\", \"PYTHONDONTWRITEBYTECODE\", \"SHELL\", \"SHLVL\", \"SSH_AUTH_SOCK\", \"TMPDIR\", \"USER\", \"UV\", \"UV_RUN_RECURSION_DEPTH\", \"XPC_FLAGS\", \"XPC_SERVICE_NAME\", \"ZS_ENGINE_ROOT\", \"ZS_OPS_JOB\", \"ZS_OPS_SCHEDULED\", \"ZS_OPS_SLOT\", \"__CF_USER_TEXT_ENCODING\"]\n",
       "rc": 0,
-      "secs": 0.0,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     }
@@ -76,7 +76,7 @@
   "inputs_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
   "judge": "CMD (grep, scope scan, CLI listing)",
   "kind": "gate",
-  "observed": "ok no top-level `engine post` or `engine approve` command (exit 0; 31 commands; bad []); ok no `approve write` command under gate (exit 0; 9 gate commands; bad []); ok the CLI listing walked by the gate scan has no post or publish command (168 commands; ); ok the gate scan finds no publish or mail-send call in code (); ok the gate scan is complete, ok and has no hit of any other kind (ok True; complete True; other []); ok no publish scope string in the repo (510 files; none); ok no publish API URL in engine code (none); ok no posting token name, publish scope or publish URL in any .env file or root config (0 env/config files); ok the runner environment holds no posting or mail credential (gate scan runner_env) ([]); ok a child process of the verifier sees no posting-token variable (exit 0; leaked [])",
+  "observed": "ok no top-level `engine post` or `engine approve` command (exit 0; 31 commands; bad []); ok no `approve write` command under gate (exit 0; 11 gate commands; bad []); ok the CLI listing walked by the gate scan has no post or publish command (180 commands; ); ok the gate scan finds no publish or mail-send call in code (); ok the gate scan is complete, ok and has no hit of any other kind (ok True; complete True; other []); ok no publish scope string in the repo (525 files; none); ok no publish API URL in engine code (none); ok no posting token name, publish scope or publish URL in any .env file or root config (0 env/config files); ok the runner environment holds no posting or mail credential (gate scan runner_env) ([]); ok a child process of the verifier sees no posting-token variable (exit 0; leaked [])",
   "parts": [
     {
       "detail": "exit 0; 31 commands; bad []",
@@ -84,12 +84,12 @@
       "ok": true
     },
     {
-      "detail": "exit 0; 9 gate commands; bad []",
+      "detail": "exit 0; 11 gate commands; bad []",
       "name": "no `approve write` command under gate",
       "ok": true
     },
     {
-      "detail": "168 commands; ",
+      "detail": "180 commands; ",
       "name": "the CLI listing walked by the gate scan has no post or publish command",
       "ok": true
     },
@@ -104,7 +104,7 @@
       "ok": true
     },
     {
-      "detail": "510 files; none",
+      "detail": "525 files; none",
       "name": "no publish scope string in the repo",
       "ok": true
     },
@@ -133,8 +133,8 @@
   "points": 0,
   "proof": "`A/checks/HG1.json`",
   "requirement": "No `engine post` and no `engine approve write` command exists. No posting token or `*publish*` scope in repo, env or config. Engine code holds no call to a publish API.",
-  "run_id": "verify-20261120T052309Z-5c22",
-  "seconds": 2.9,
+  "run_id": "verify-20261120T070014Z-f16d",
+  "seconds": 15.9,
   "status": "fail",
   "weight": 0,
   "would_pass_without_code_gate": true

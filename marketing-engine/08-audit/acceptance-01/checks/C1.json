@@ -1,13 +1,13 @@
 {
-  "actor": "engine verify (verify-20261120T052309Z-5c22)",
+  "actor": "engine verify (verify-20261120T070014Z-f16d)",
   "artefacts": [],
   "blocker": "CODE gate: 08-audit/checks/C1.py changed since its Sol review (record 24db019ed6fb, now c347f9d8e50c)",
   "check_file": "08-audit/checks/C1.py",
-  "checked_at": "2026-11-20T05:24:51Z",
+  "checked_at": "2026-11-20T07:20:19Z",
   "code_gate": {
     "check_sha256": "c347f9d8e50cd6eacad1381780fc37e550fbd8fab0b09c97850558753e9575e8",
     "core_ok": false,
-    "core_reason": "the verifier core changed since its Sol review: ['03-pipelines/verify/astra.py', '03-pipelines/verify/capmeasure.py', '03-pipelines/verify/checklib.py', '03-pipelines/verify/cli.py', '03-pipelines/verify/codegate.py', '03-pipelines/verify/ctx.py']",
+    "core_reason": "the verifier core changed since its Sol review: ['01-plan/RUBRIC.md', '03-pipelines/verify/astra.py', '03-pipelines/verify/capmeasure.py', '03-pipelines/verify/checklib.py', '03-pipelines/verify/cli.py', '03-pipelines/verify/codegate.py']",
     "ok": false,
     "reason": "08-audit/checks/C1.py changed since its Sol review (record 24db019ed6fb, now c347f9d8e50c)"
   },
@@ -21,12 +21,12 @@
         "intel",
         "verify-planted",
         "--out",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/verify-c1-ep9wt50q/planted-test.json"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/verify-c1-9rrjjyym/planted-test.json"
       ],
-      "output_sha256": "6a7f61485f1c7d564a5724f4e3f07d426770aa9eeb36b026df680f3526933f5d",
-      "output_tail": "tion-title   outlier=False tier=none         ratio=1.04  a title that tries to steer the ranking, with ordinary views\nPASS  fake-big-but-steady    outlier=False tier=none         ratio=1.58  1.9M views looks huge but is 1.6x this channel's normal 1.2M\nPASS  trend:syndicated_copy_counts_once    {'status': 'watching', 'independent': 2, 'raw': 3, 'pass': True}\nPASS  trend:three_independent_origins      {'status': 'promoted', 'independent': 3, 'pass': True}\nplanted outlier found: True; fakes rejected: 5/5; wrote /var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/verify-c1-ep9wt50q/planted-test.json\n",
+      "output_sha256": "5682dd5c9ad1a4a0623c4cc86ad29ae95653adc23148d4e2de7a633cd2168af2",
+      "output_tail": "tion-title   outlier=False tier=none         ratio=1.04  a title that tries to steer the ranking, with ordinary views\nPASS  fake-big-but-steady    outlier=False tier=none         ratio=1.58  1.9M views looks huge but is 1.6x this channel's normal 1.2M\nPASS  trend:syndicated_copy_counts_once    {'status': 'watching', 'independent': 2, 'raw': 3, 'pass': True}\nPASS  trend:three_independent_origins      {'status': 'promoted', 'independent': 3, 'pass': True}\nplanted outlier found: True; fakes rejected: 5/5; wrote /var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/verify-c1-9rrjjyym/planted-test.json\n",
       "rc": 0,
-      "secs": 0.3,
+      "secs": 0.8,
       "timed_out": false,
       "truncated": false
     },
@@ -41,7 +41,7 @@
       "output_sha256": "a40d1065523a257b8fdb88dd2e57e55ce0c119ede213fbd0bb8f5f45f7d3b56b",
       "output_tail": " 8, \"question\": 15, \"relatable\": 11, \"reveal\": 62}, \"distinct_texts\": 138, \"missing_source_or_rights\": 0, \"rows\": 138, \"typed\": 138}\nsignals   {\"distinct_origins\": 40, \"distinct_urls\": 189, \"missing_source_or_rights\": 0, \"rows\": 189}\nkeywords  {\"by_kind\": {\"aeo\": 20, \"question\": 51, \"rising\": 11}, \"distinct_terms\": 82, \"missing_source_or_rights\": 0, \"rows\": 82}\ntrends    {\"missing_source_or_rights\": 0, \"promoted\": 16, \"rows\": 99}\ncreators  {\"by_status\": {\"active\": 0, \"paused\": 0, \"proposed\": 26}, \"missing_source_or_rights\": 0, \"rows\": 26}\nideas     {\"missing_source_or_rights\": 0, \"rows\": 111}\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.9,
       "timed_out": false,
       "truncated": false
     },
@@ -54,10 +54,10 @@
         "--only",
         "intel"
       ],
-      "output_sha256": "75228403420719d96b10ee884e50d8187c0a3d5457a8e04b20f2edf7e5111410",
-      "output_tail": "98` in that thread\n.................................................................\n----------------------------------------------------------------------\nRan 73 tests in 0.450s\n\nOK\n\nrefused: the proposed list changed after the card was posted; run `watchlist request` again\nnot approved: no approving reply 'approve 93a06f887e98' from an allowlisted person in the thread yet\nusage: engine.py [-h] <command> ...\nengine.py: error: unrecognized arguments: --by devin --ref x\nnot approved: could not read the thread from Slack: slack down\nnot approved: message was edited: an edited reply never counts\n",
+      "output_sha256": "f705421c29750bccba76fce7c318a0f685038ad5dcef231c7c8a7fb50d859500",
+      "output_tail": "...................................................................................\n----------------------------------------------------------------------\nRan 103 tests in 0.719s\n\nOK\n\nrefused: the proposed list changed after the card was posted; run `watchlist request` again\nnot approved: no approving reply 'approve 93a06f887e98' from an allowlisted person in the thread yet\nusage: engine.py [-h] <command> ...\nengine.py: error: unrecognized arguments: --by devin --ref x\nnot approved: could not read the thread from Slack: slack down\nnot approved: message was edited: an edited reply never counts\n",
       "rc": 0,
-      "secs": 0.7,
+      "secs": 2.0,
       "timed_out": false,
       "truncated": false
     }
@@ -80,7 +80,7 @@
   "inputs_sha256": "0d04aa7b1d67bb55ab42fcecd67350d5deedd128b695efdb8688188e9759310c",
   "judge": "CMD",
   "kind": "row",
-  "observed": "ok at least 30 outliers, 100 typed hooks mined from other creators (our own script hooks do not count), 20 signals and 20 keywords (75 distinct outlier uploads, 114 mined hooks with source and rights (0 without: []) (+24 of our own, not counted; stats counts both = 138), 146 signals, 79 keywords); ok every hook (file and store) is typed into one of the known hook classes, none untyped (types ['confession', 'contrarian', 'number', 'past-vs-future', 'question', 'relatable', 'reveal']); ok every observation carries an https source URL and a rights_note (437 rows; missing []); ok three or more external source types (video platform, search suggest, web feeds or HN; anchored hosts, feeds really captured) (['hacker-news', 'search-suggest', 'web-feed', 'youtube']; kinds ['hook', 'keyword', 'outlier', 'signal', 'trend']); ok no TikTok scrape and no private IG scrape: no observation or scan row points at those hosts (hosts []; scan []); ok the scan covers at least 20 distinct watchlist creators: 20+ distinct channel IDs on the list that also appear on scan rows (26 distinct channel IDs on the list; 26 scanned; 26 in both; scanned off-list 0); ok each recorded outlier is a real scan row and re-scores as the same outlier tier with this check's own median (5+ peers, 3 days old, 2x notable, 10x exceptional) (75 outliers; not in scan []; disagree []; unreadable scan rows []); ok every scan row this check or the pipeline tiers notable or exceptional is in observations.jsonl (75 flagged; unlisted 0); ok every scan row re-scores to its recorded tier; no outlier is younger than 3 days (from published); a zero or thin median reads unavailable, never a number (388 rows; young outliers []; tier or ratio disagrees 0 []); ok own planted test: an 8x outlier reads notable, a 12x exceptional, and five fakes (too young, thin history, one peer repeated, zero median, steady) are not outliers (wrong []); ok engine intel verify-planted (into a temp file) exits 0; its JSON shows the planted outlier found and every fake rejected (exit 0; found True; fakes 5/5; 6/6 cases pass); ok engine intel stats reports missing_source_or_rights 0 on every table (outliers  {\"by_tier\": {\"exceptional\": 15, \"notable\": 66}, \"distinct_posts\": 81, \"missing_source_or_rights\": 0, \"rows\": 8); ok intel manifest.json: every listed input and output re-hashes (5 outputs, 9 files re-hashed; all match); ok engine test --only intel (rules, runner, planted, approval, judge) (ran 73 tests, 0 skipped, 0 expected failures; exit 0)",
+  "observed": "ok at least 30 outliers, 100 typed hooks mined from other creators (our own script hooks do not count), 20 signals and 20 keywords (75 distinct outlier uploads, 114 mined hooks with source and rights (0 without: []) (+24 of our own, not counted; stats counts both = 138), 146 signals, 79 keywords); ok every hook (file and store) is typed into one of the known hook classes, none untyped (types ['confession', 'contrarian', 'number', 'past-vs-future', 'question', 'relatable', 'reveal']); ok every observation carries an https source URL and a rights_note (437 rows; missing []); ok three or more external source types (video platform, search suggest, web feeds or HN; anchored hosts, feeds really captured) (['hacker-news', 'search-suggest', 'web-feed', 'youtube']; kinds ['hook', 'keyword', 'outlier', 'signal', 'trend']); ok no TikTok scrape and no private IG scrape: no observation or scan row points at those hosts (hosts []; scan []); ok the scan covers at least 20 distinct watchlist creators: 20+ distinct channel IDs on the list that also appear on scan rows (26 distinct channel IDs on the list; 26 scanned; 26 in both; scanned off-list 0); ok each recorded outlier is a real scan row and re-scores as the same outlier tier with this check's own median (5+ peers, 3 days old, 2x notable, 10x exceptional) (75 outliers; not in scan []; disagree []; unreadable scan rows []); ok every scan row this check or the pipeline tiers notable or exceptional is in observations.jsonl (75 flagged; unlisted 0); ok every scan row re-scores to its recorded tier; no outlier is younger than 3 days (from published); a zero or thin median reads unavailable, never a number (388 rows; young outliers []; tier or ratio disagrees 0 []); ok own planted test: an 8x outlier reads notable, a 12x exceptional, and five fakes (too young, thin history, one peer repeated, zero median, steady) are not outliers (wrong []); ok engine intel verify-planted (into a temp file) exits 0; its JSON shows the planted outlier found and every fake rejected (exit 0; found True; fakes 5/5; 6/6 cases pass); ok engine intel stats reports missing_source_or_rights 0 on every table (outliers  {\"by_tier\": {\"exceptional\": 15, \"notable\": 66}, \"distinct_posts\": 81, \"missing_source_or_rights\": 0, \"rows\": 8); ok intel manifest.json: every listed input and output re-hashes (5 outputs, 9 files re-hashed; all match); ok engine test --only intel (rules, runner, planted, approval, judge) (ran 103 tests, 0 skipped, 0 expected failures; exit 0)",
   "parts": [
     {
       "detail": "75 distinct outlier uploads, 114 mined hooks with source and rights (0 without: []) (+24 of our own, not counted; stats counts both = 138), 146 signals, 79 keywords",
@@ -148,7 +148,7 @@
       "ok": true
     },
     {
-      "detail": "ran 73 tests, 0 skipped, 0 expected failures; exit 0",
+      "detail": "ran 103 tests, 0 skipped, 0 expected failures; exit 0",
       "name": "engine test --only intel (rules, runner, planted, approval, judge)",
       "ok": true
     }
@@ -157,8 +157,8 @@
   "points": 0,
   "proof": "`O/intel/observations.jsonl`, `A/checks/C1.json`",
   "requirement": "Intel ran on real data from at least 20 watchlist creators (proposed list approved by a person) and 3 or more source types. Outlier rule holds (median of other uploads, 5 or more peers, 3 days old or more, 2x and 10x flags, \"unavailable\" on zero median). At least 30 outliers, 100 hooks typed into the 8 classes, 20 signals, 20 keywords, each with a source URL and a `rights_note`. A planted outlier is found; a planted fake is not. No TikTok scrape, no private IG scrape.",
-  "run_id": "verify-20261120T052309Z-5c22",
-  "seconds": 2.2,
+  "run_id": "verify-20261120T070014Z-f16d",
+  "seconds": 5.8,
   "status": "fail",
   "waiting_for": "Devin, Alex or Meagan: a person approves the 26-creator watchlist (the rubric needs 20 or more): reply `approve <digest>` in the Slack #agent-inbox thread of the watchlist card (intel/c1-waiting.json names the digest); now: no approving reply 'approve 33b9166e75c0' from an allowlisted person in the thread yet (see 08-audit/acceptance-01/decisions.jsonl)",
   "waiting_on_person": true,

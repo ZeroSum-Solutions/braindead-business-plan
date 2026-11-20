@@ -46,7 +46,9 @@
   "opener_patterns": ["^(hi|hey|hello|welcome|today|so|ok|okay|alright|what'?s up|good (morning|evening))\\b", "^in this (video|clip)\\b", "^(let me|let'?s|i want to|i wanted to)\\b", "^(my name|i'?m)\\b"],
   "stakes_markers": ["tomorrow", "next (week|time|session|monday|up)", "by (monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|jan|december|dec|the end)", "on (january|jan|monday|friday)\\b", "friends and family", "in \\d+ days", "\\bwe('ll| will) (find out|see|know|show|film|try|ship|fix|vote|know)\\b", "\\buntil\\b", "\\bdeadline\\b", "\\bor (we|it) (don'?t|doesn'?t|fail|break|miss)\\b", "\\bif (we|it) (don'?t|doesn'?t|fail|miss|break)\\b", "\\bday \\d+\\b"],
   "name_placeholder": "[NAME]",
-  "meagan_on_camera_days": [1, 66],
+  "meagan_on_camera_days": [],
+  "meagan_on_camera_may_be": [1, 66],
+  "meagan_on_camera_note": "Corrected decision (ZAB-3, 2026-11-17 20:28): Meagan does not want to be a public face; she MAY appear in the first OR the last video, and only after she says yes for that video. A person adds the one consented day (1 or 66) to meagan_on_camera_days with her yes on record. Until then she is in no video's picture, cuts or shot list (she may be named in speech).",
   "reviewers": {
     "sol": {"family": "openai", "models": ["gpt-6.1-sol"]},
     "carbon": {"family": "google", "models": ["gemini-4-neon-medium"]}

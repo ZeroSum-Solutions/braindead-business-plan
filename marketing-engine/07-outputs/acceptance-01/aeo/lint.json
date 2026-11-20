@@ -25,7 +25,7 @@
         },
         {
           "check": "direct answer 40-60 words under every heading",
-          "detail": "51, 44, 52, 43, 50, 48",
+          "detail": "46, 46, 46, 43, 42, 48",
           "pass": true
         },
         {
@@ -105,14 +105,14 @@
         },
         {
           "check": "evidence quotes found in stored snapshots (sha256 verified)",
-          "detail": "44 entries",
+          "detail": "50 entries",
           "pass": true
         }
       ],
       "page": "crm-booking-inside-tools-you-already-use",
       "pass": true,
       "passed": 21,
-      "pending_ticks": 39,
+      "pending_ticks": 44,
       "total": 21
     },
     {
@@ -139,7 +139,7 @@
         },
         {
           "check": "direct answer 40-60 words under every heading",
-          "detail": "43, 52, 47, 44, 55, 50",
+          "detail": "43, 46, 46, 55, 42, 48",
           "pass": true
         },
         {
@@ -219,14 +219,14 @@
         },
         {
           "check": "evidence quotes found in stored snapshots (sha256 verified)",
-          "detail": "43 entries",
+          "detail": "48 entries",
           "pass": true
         }
       ],
       "page": "fix-costliest-workflow-with-software-you-pay-for",
       "pass": true,
       "passed": 21,
-      "pending_ticks": 42,
+      "pending_ticks": 46,
       "total": 21
     },
     {
@@ -248,12 +248,12 @@
         },
         {
           "check": "question headings (>=3, all end with ?)",
-          "detail": "6 headings; not questions: []",
+          "detail": "7 headings; not questions: []",
           "pass": true
         },
         {
           "check": "direct answer 40-60 words under every heading",
-          "detail": "50, 51, 44, 45, 47, 48",
+          "detail": "50, 46, 46, 46, 47, 42, 48",
           "pass": true
         },
         {
@@ -288,7 +288,7 @@
         },
         {
           "check": "FAQPage lists every heading with the page's own answer text",
-          "detail": "FAQPage entries 6 vs headings 6",
+          "detail": "FAQPage entries 7 vs headings 7",
           "pass": true
         },
         {
@@ -333,14 +333,14 @@
         },
         {
           "check": "evidence quotes found in stored snapshots (sha256 verified)",
-          "detail": "49 entries",
+          "detail": "57 entries",
           "pass": true
         }
       ],
       "page": "jeweler-bridal-custom-enquiry-follow-up",
       "pass": true,
       "passed": 21,
-      "pending_ticks": 42,
+      "pending_ticks": 51,
       "total": 21
     }
   ]

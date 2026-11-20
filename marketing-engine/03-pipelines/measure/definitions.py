@@ -54,7 +54,9 @@ METRIC_NAMES: tuple[str, ...] = tuple(METRICS)
 #: the two metrics the learning loop ranks on (SPEC 5)
 LIFT_METRICS: tuple[str, ...] = ("three_sec_hold", "avg_watch_s")
 
-SOURCES = ("ig_graph_insights", "youtube_analytics", "tiktok_studio_csv", "manual_screenshot")
+SOURCES = ("ig_graph_insights", "youtube_analytics", "tiktok_studio_csv", "manual_screenshot", "public_ytdlp")
+#: sources that read a public page; they never carry hold, watch time, saves or follows, and never dispute an official reading
+PUBLIC_SOURCES = ("public_ytdlp",)
 SOURCE_PLATFORM = {"ig_graph_insights": "instagram", "youtube_analytics": "youtube",
                    "tiktok_studio_csv": "tiktok"}
 

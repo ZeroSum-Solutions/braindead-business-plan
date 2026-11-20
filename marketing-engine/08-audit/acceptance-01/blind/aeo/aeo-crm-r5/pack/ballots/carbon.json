@@ -1,0 +1,222 @@
+{
+  "family": "google",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Welcome! We can. Our team sets up a CRM and a booking page inside the tools your design studio already uses, so you do not need to switch platforms.",
+          "note": "The heading asks the exact question and the first lines answer directly, but opening with 'Welcome! We can.' without naming the company weakens its value as a quotable answer."
+        },
+        "pacing_structure": {
+          "at": "We are committed to helping your studio run smoothly. Contact us today to get started.",
+          "note": "The body moves cleanly through the brief's points, but the closing two sentences add stock promotional padding."
+        },
+        "phone_readability": {
+          "at": "1. We review the tools you already use, such as your calendar, email and forms.",
+          "note": "Short paragraphs, a six-step numbered list, and bold-lead labels scan easily on a phone."
+        },
+        "truthful_proof": {
+          "at": "- **Looks professional:** clients book from a clear page that suits your studio.",
+          "note": "No company name, traceable source, concrete mechanism, or checkable terms appear anywhere; benefits like 'Looks professional' are generic template claims."
+        },
+        "visual_continuity": {
+          "at": "### What does it cost, and who is it for?",
+          "note": "Headings progress logically from answer to scope, steps, and cost/fit without repetition, though combining cost and audience into one section is slightly compressed."
+        },
+        "voice": {
+          "at": "We are committed to helping your studio run smoothly. Contact us today to get started.",
+          "note": "Reads like polite agency boilerplate rather than an authoritative named editorial source."
+        }
+      },
+      "last_third": "The final section covers time, money, and fit concisely, then trails into a generic sales pitch.",
+      "last_third_at": "We are committed to helping your studio run smoothly. Contact us today to get started.",
+      "saw": "A short Q&A web page for an unnamed service provider covering scope, a six-step process, time and money disclosures, fit criteria, and a generic contact CTA.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 4,
+        "voice": 2
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "We can. We build a game-changing CRM and a revolutionary booking page right inside the tools your studio already runs on",
+          "note": "Although it begins with 'We can.', it never names who 'we' are and immediately buries the answer in hype words."
+        },
+        "pacing_structure": {
+          "at": "This is the smartest move a studio owner can make, and the results speak for themselves.",
+          "note": "Padded throughout with repetitive promotional claims instead of concrete steps, costs, or constraints."
+        },
+        "phone_readability": {
+          "at": "- First, we study the tools you already use and keep every one of them, so your team feels at home from day one.",
+          "note": "Subheadings and a bulleted list break up the middle, though the final two sections are denser paragraphs of sales copy."
+        },
+        "truthful_proof": {
+          "at": "Every minute and every penny you spend comes back to you many times over, guaranteed.",
+          "note": "Packed with unsupported superlatives ('best solution on the market', 'unbeatable') and an unverified financial guarantee with no mechanism or proof."
+        },
+        "visual_continuity": {
+          "at": "Almost nothing, compared with what you will gain. Your time investment is tiny, and your return is enormous.",
+          "note": "The headings follow the brief's sequence superficially, but the cost and non-fit sections dodge their own questions with hype instead of answers."
+        },
+        "voice": {
+          "at": "Finally, we hand it over and your studio runs like a flawless, perfectly oiled machine.",
+          "note": "Reads like an infomercial template ('client-winning engine', 'truly unstoppable') with no editorial authority."
+        }
+      },
+      "last_third": "The final section replaces real non-fit criteria with a mocking strawman and ends in a hard sales pitch.",
+      "last_third_at": "It is not for anyone who enjoys missing clients, losing leads or working harder than they need to.",
+      "saw": "A hype-heavy promotional Q&A page for an unnamed provider filled with superlatives, unverified guarantees, and a sales-pitch closing.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Are you tired of juggling client details and bookings by hand?",
+          "note": "Opens with a rhetorical preamble before answering the question, which caps opening clarity at 2."
+        },
+        "pacing_structure": {
+          "at": "Good setups also link the two parts. A booking creates a client record, and the record shows where each client stands.",
+          "note": "Moves efficiently from scope to steps to cost and fit with almost no filler beyond the opening rhetorical question."
+        },
+        "phone_readability": {
+          "at": "1. Review how you take enquiries and bookings today.",
+          "note": "Short paragraphs and a concise five-step numbered list scan cleanly on a phone."
+        },
+        "truthful_proof": {
+          "at": "This page states no price, because a fair figure depends on your studio and on the tools you use.",
+          "note": "Avoids invented figures and hype, but names no actual provider, real source, or verifiable terms."
+        },
+        "visual_continuity": {
+          "at": "## What does it cost, and who is it for?",
+          "note": "Sections follow a sensible progression without repetition, though every subheading uses the same ## level as the main question heading and cost/fit are merged."
+        },
+        "voice": {
+          "at": "Keep your own login as the owner of every account, so you can change or end the arrangement at any time.",
+          "note": "Calm, practical, buyer-advocate tone with useful operational advice, though it stays generic and unnamed."
+        }
+      },
+      "last_third": "The final section finishes the explanation cleanly with realistic fit and non-fit conditions and no sales pitch.",
+      "last_third_at": "It also does not suit owners who cannot spare time for the first review, since the setup depends on your answers about how you work.",
+      "saw": "A third-person buyer's guide Q&A page explaining how an unnamed studio partner sets up a CRM and booking page, with practical advice on ownership, steps, costs, and fit.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 3
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "A consultant who works inside your existing tools can set up both.",
+          "note": "Answers the question directly in the first sentence with no preamble, though answering 'A consultant' without naming a provider is vague for an AI quote."
+        },
+        "pacing_structure": {
+          "at": "We give a quote in writing after the review step, before any work begins, so you know the cost in advance.",
+          "note": "Moves directly from answer to deliverables, process, cost, and fit with no filler or sales CTA."
+        },
+        "phone_readability": {
+          "at": "1. **Review.** We look at the tools you already use and how enquiries reach you today.",
+          "note": "Short paragraphs, clear subheadings, and bold-lead numbered steps make the entire page easy to scan on mobile."
+        },
+        "truthful_proof": {
+          "at": "We add the fields your studio needs, such as project type, source of the enquiry and stage.",
+          "note": "Names concrete CRM fields, pipeline stages, and honest billing boundaries without hype, though it lacks a named company, timelines, or traceable links."
+        },
+        "visual_continuity": {
+          "at": "### Who is it for, and who is it not for?",
+          "note": "Clean heading hierarchy with separate, well-ordered sections for scope, steps, cost, and fit; only minor slip is shifting from third-person 'A consultant' to first-person 'we'."
+        },
+        "voice": {
+          "at": "We do not add new software to your bill unless you ask us to.",
+          "note": "Plain, grounded, hype-free voice, though the unnamed provider and third-to-first-person shift keep it slightly template-like."
+        }
+      },
+      "last_third": "The final section gives straightforward fit and non-fit criteria and stops cleanly without a sales pitch.",
+      "last_third_at": "It also does not suit a studio that would rather learn to build everything on its own.",
+      "saw": "A clean, hype-free Q&A page that introduces an unnamed consultant and then explains in first person what is built, five numbered steps, cost disclosures, and who it suits.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 3,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "[Zero Sum Solutions](https://zerosumsolutions.com/), a business systems studio in Los Angeles, sets up one intake for enquiries, a discovery-call booking link and proposal reminders.",
+          "note": "Reference-grade answer-first opening: names the studio, location, URL, and exact deliverables in one quotable sentence with zero preamble."
+        },
+        "pacing_structure": {
+          "at": "Zero Sum looks before it touches. Read-only access comes first, and write access comes only for a build you approved.",
+          "note": "Zero filler from start to finish; every section adds concrete operational detail and advances the reader's decision."
+        },
+        "phone_readability": {
+          "at": "Every project gets a fixed quote before work starts. The read-only check is paid at signing and counts toward the fee.",
+          "note": "Short paragraphs, scannable question headings, and a clean five-item list read well on a phone, though the five-sentence payment paragraph could be broken up slightly."
+        },
+        "truthful_proof": {
+          "at": "2. A [read-only check](https://zerosumsolutions.com/process) follows: five hours on your own systems, with a live sample, a written go or no-go and a fixed quote.",
+          "note": "Every claim is concrete, checkable, and linked to real pages: 30-minute call, five-hour check, 50/50 payment split, 30-day defect window, and 10-business-day fix-or-refund rule."
+        },
+        "visual_continuity": {
+          "at": "## What if it does not work?",
+          "note": "Clear heading hierarchy progressing from answer to scope, process, cost, fit, accountability, and exits; minor note is slight repetition of the 30-minute call and milestones between process and cost."
+        },
+        "voice": {
+          "at": "There are two exits. If your software blocks access during the check, the work stops there and you get the reason in writing.",
+          "note": "Unmistakable, plain, authoritative principal voice that reads like a real source of record rather than marketing copy."
+        }
+      },
+      "last_third": "The final third names who is accountable for the work, clarifies how AI is reviewed, and closes with concrete failure and refund terms rather than a sales pitch.",
+      "last_third_at": "If the build fails the tests you agreed, Devin has 10 business days to fix it; if it still fails, that milestone's fee is refunded.",
+      "saw": "A complete Q&A web page with frontmatter naming Zero Sum Solutions and Devin Wiggins, detailing exact intake/booking mechanics, a five-step read-only-first process, commercial terms, fit, accountability, and exit clauses.",
+      "scores": {
+        "opening_clarity": 5,
+        "pacing_structure": 5,
+        "phone_readability": 4,
+        "truthful_proof": 5,
+        "visual_continuity": 4,
+        "voice": 5
+      }
+    }
+  },
+  "judge": "carbon",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 92.864
+  },
+  "modality": "text",
+  "model": "gemini-4-neon-medium",
+  "pack_id": "run-aeo-31aa9637",
+  "pack_sha256": "f3c2bd0a1db4f0ece502696628c300e6f84a5c9d9943adf6004e20df823773dc",
+  "ranking": [
+    "E",
+    "D",
+    "C",
+    "A",
+    "B"
+  ],
+  "run_id": "judge-20261120T070110Z-984722"
+}

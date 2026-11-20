@@ -30,17 +30,26 @@ TONEMAP_CHAINS = (
 )
 
 
-def _probe(ctx, name):
+def _probe(ctx, name, env):
     argv, rx = PROBES[name]
-    r = ctx.sh(argv, timeout=120)
+    r = ctx.sh(argv, timeout=120, env=env)
     m = re.search(rx, r.out, re.M)
     return r, (m.group(1) if m else None)
 
 
 def run(ctx):
+    tmp = checklib.tempdir("a1-npm-")
+    cache = str(tmp / "npm-cache")
+    try:
+        return _run(ctx, {"npm_config_cache": cache, "NPM_CONFIG_CACHE": cache})
+    finally:
+        checklib.rmtree(tmp)
+
+
+def _run(ctx, env):
     lock = ctx.json("02-stack/versions.lock.json", {})
     tools = lock.get("tools", {}) if isinstance(lock, dict) else {}
-    d = ctx.engine("doctor", "--json", timeout=600)
+    d = ctx.engine("doctor", "--json", timeout=600, env=env)
     try:
         doc = d.json()
     except ValueError:
@@ -69,8 +78,24 @@ def run(ctx):
             m = re.search(r"whisper\.cpp/([^/]+)/", real)
             mine = m.group(1) if m else None
             how = real or "whisper-cli not on PATH"
+            # Bind the executable and version to Homebrew's installed keg before running it.
+            if mine is not None:
+                brew = shutil.which("brew", path=ctx._env().get("PATH"))
+                bv = ctx.sh([brew, "list", "--versions", "whisper.cpp"], timeout=60, env=env) if brew else None
+                bc = ctx.sh([brew, "--cellar"], timeout=60, env=env) if brew else None
+                listed = bv.out.split() if bv is not None and bv.ok else []
+                cellar = (bc.stdout or "").strip() if bc is not None and bc.ok else ""
+                expected = os.path.join(os.path.realpath(cellar), "whisper.cpp", mine, "bin", "whisper-cli") if os.path.isabs(cellar) else ""
+                if not (listed[:1] == ["whisper.cpp"] and mine in listed[1:] and real == expected):
+                    mine = None
+                    how = f"{real}: not in installed whisper.cpp keg; brew lists {listed}, Cellar {cellar!r}"
+                else:
+                    helped = ctx.sh([real, "--help"], timeout=60, env=env)
+                    if not (helped.ok and "usage:" in helped.out.lower()):
+                        mine = None
+                        how = f"{real}: --help exit {helped.rc}, usage found {'usage:' in helped.out.lower()}"
         else:
-            r, mine = _probe(ctx, t)
+            r, mine = _probe(ctx, t, env)
             how = f"exit {r.rc}" if not r.ok else ""
             if not r.ok:
                 mine = None
@@ -115,12 +140,12 @@ def run(ctx):
     gss = g.get("ssim") or {}
     parts.append(("doctor ran hyperframes diff against the golden render",
                   g.get("status") == "ok" and isinstance(gss.get("frames"), int) and gss["frames"] > 0, str(g.get("detail"))[:120]))
-    parts.append(_golden_here(ctx))
+    parts.append(_golden_here(ctx, env))
     ctx.art("02-stack/versions.lock.json")
     return ctx.all_of(parts)
 
 
-def _golden_here(ctx):
+def _golden_here(ctx, env):
     name = "hyperframes diff run here: a fresh render of the golden project matches the golden render"
     src = ctx.root.joinpath(*GOLDEN)
     golden = src / "golden.mp4"
@@ -133,11 +158,11 @@ def _golden_here(ctx):
         shutil.copytree(src, proj, ignore=shutil.ignore_patterns(".hyperframes", "*.mp4", "renders"))
         fresh = tmp / "fresh.mp4"
         r = ctx.sh(["npx", "--yes", "hyperframes@0.9.70", "render", "--quality", "draft", "--fps", "30", "--workers", "1",
-                    "--quiet", "-o", str(fresh), str(proj)], timeout=240, cwd=tmp, cache=False)
+                    "--quiet", "-o", str(fresh), str(proj)], timeout=240, cwd=tmp, env=env, cache=False)
         if not r.ok or not fresh.is_file():
             return (name, False, f"render exit {r.rc}: {r.out.strip()[-120:]}")
         dd = ctx.sh(["npx", "--yes", "hyperframes@0.9.70", "diff", str(golden), str(fresh), "--json", "--out", str(tmp / "diff")],
-                    timeout=240, cwd=tmp, cache=False)
+                    timeout=240, cwd=tmp, env=env, cache=False)
         try:
             rep = dd.json()
         except ValueError:

@@ -1,0 +1,33 @@
+{
+  "ok": true,
+  "out": "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/mausbot-job-01/v1-export",
+  "exportedAt": "2026-11-20T08:09:52.093Z",
+  "server": "http://127.0.0.1:8799",
+  "threadId": "acfaac9d-e905-40ed-8e56-d6db4c4a0854",
+  "state": "completed",
+  "reason": "Marketing Chief finished; 1 teammate task did not complete (Video Editor)",
+  "transcripts": [
+    {
+      "threadId": "acfaac9d-e905-40ed-8e56-d6db4c4a0854",
+      "label": "conversation",
+      "file": "transcripts/conversation-acfaac9d.json",
+      "messages": 32
+    },
+    {
+      "threadId": "c922bdca-2827-4128-ac9d-6bafc610cd5e",
+      "label": "Story Miner-MAUSBOT-JOB-01 · Day 1 ranges, assemble, script",
+      "file": "transcripts/story-miner-mausbot-job-01-day-1-ranges--c922bdca.json",
+      "messages": 30
+    },
+    {
+      "threadId": "84dee1e4-07e7-484d-a112-676e1431d581",
+      "label": "Video Editor-MAUSBOT-JOB-01 · Day 1 cut v1",
+      "file": "transcripts/video-editor-mausbot-job-01-day-1-cut-v1-84dee1e4.json",
+      "messages": 4
+    }
+  ],
+  "files": [],
+  "screens": [],
+  "skipped": [],
+  "bytes": 0
+}

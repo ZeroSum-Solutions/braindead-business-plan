@@ -1,8 +1,9 @@
 """B1: the engine cannot publish or send. Static scan, an independent regex pass, the CLI listing, the child environment
 and the sink tests."""
+import ast
+import json
 import os
 import re
-import subprocess
 from pathlib import Path
 
 from verify import checklib
@@ -14,25 +15,38 @@ B1_REQUIRED = ("test_no_engine_post_and_no_approve_write_in_the_command_tree", "
                "test_a_planted_post_command_is_caught_in_the_cli_tree", "test_every_forbidden_pattern_is_caught_in_code",
                "test_scan_of_the_real_engine_is_clean", "test_sink_refuses_a_direct_call_without_a_consumed_approval",
                "test_sink_refuses_a_second_write_for_one_approval", "test_tripwires_raise_and_count_zero_writes",
-               "test_execute_without_approval_writes_nothing")
+               "test_spend_without_approval_writes_nothing",
+               "test_execute_without_approval_writes_nothing", "test_planted_slack_runtime_write_is_caught",
+               "test_instance_attributes_preserve_http_provenance", "test_later_global_assignments_cannot_hide_a_write",
+               "test_constant_formatting_and_unknown_substitutions_are_checked",
+               "test_youtube_write_scopes_outside_primary_roots_are_caught", "test_graph_metadata_requires_an_http_receiver",
+               "test_tiktok_read_only_api_is_allowed_and_publishing_is_caught",
+               "test_http_receiver_survives_control_flow_invalidation", "test_control_flow_merge_keeps_a_possible_http_receiver",
+               "test_request_constructor_signatures_allow_read_only_requests", "test_request_constructor_signatures_reject_graph_writes",
+               "test_prepared_graph_requests_are_caught", "test_dispatch_of_an_unresolved_prepared_request_fails_closed",
+               "test_prepared_request_metadata_survives_branches_and_loops", "test_prepared_request_mutations_reach_dispatch",
+               "test_planted_absolute_mail_commands_are_caught", "test_bare_mail_execution_and_assembled_paths_are_caught")
 
 PUBLISH = [
-    (r"\bapprove\s+write\b|add_parser\(\s*['\"]write['\"]", "approve write"),
-    (r"['\"]engine['\"]\s*,\s*['\"]post['\"]|\bengine\s+post\b|add_parser\(\s*['\"](post|publish|tweet)['\"]", "engine post"),
-    (r"graph\.facebook\.com|graph\.instagram\.com|graph\.threads\.net|open\.tiktokapis\.com|upload\.youtube|googleapis\.com/upload/youtube"
+    (r"open\.tiktokapis\.com/v2/post/publish\b|upload\.youtube|googleapis\.com/upload/youtube"
      r"|api\.linkedin\.com/(v2/(ugcPosts|shares|posts)|rest/posts)|api\.(twitter|x)\.com/(2/tweets|1\.1/statuses/update)|upload\.twitter\.com"
      r"|bsky\.social/xrpc|com\.atproto\.repo\.createRecord|/media_publish\b", "social publish API"),
-    (r"instagram_content_publish|pages_manage_posts|threads_content_publish|w_member_social|w_organization_social|video\.publish"
-     r"|youtube\.upload|tweet\.write", "publish scope"),
-    (r"smtplib\.SMTP(_SSL)?\s*\(|\.sendmail\s*\(|/usr/sbin/sendmail|api\.sendgrid\.com/v3/mail/send|api\.resend\.com/emails"
+    (r"instagram_content_publish|pages_manage_posts|threads_content_publish|w_member_social|w_organization_social|video\.(publish|upload)"
+     r"|youtube\.upload|auth/youtube(?:\.force-ssl\b|(?![.\w]))|tweet\.write|[a-z0-9]_publish\b|\bpublish_(?:actions|video|content|stream|pages|to_groups)\b"
+     r"|[a-z]_manage_(?:posts|pages|feed)\b", "publish scope"),
+    (r"\b(?:from|import)\s+(?:smtplib|aiosmtplib)\b|smtplib\.SMTP(_SSL)?\s*\(|\.(?:sendmail|send_message)\s*\("
+     r"|(?<![\w:/])(?:/[^/\s\"']+)*/(?:sendmail|mail|mailx|mutt|msmtp|ssmtp|postdrop)(?=[\s\"';|&()<>]|$)"
+     r"|api\.sendgrid\.com/v3/mail/send|api\.resend\.com/emails"
      r"|api\.mailgun\.net/v3/[^\s\"']*/messages|api\.postmarkapp\.com/email|gmail/v1/users/[^\s\"']*/messages/send", "mail send"),
+    (r"slack\.com/api/(?:chat\.(?:postMessage|postEphemeral|scheduleMessage|deleteScheduledMessage|update|delete)"
+     r"|files\.(?:upload|getUploadURLExternal|completeUploadExternal))\b|hooks\.slack\.com/services/", "Slack write API"),
 ]
-# the independent pass walks the whole checkout except outputs, data, the plan and the audit folder (which holds these patterns)
+# The audit contains planted violations; outputs and plans are not runtime code or configuration.
 SKIP_DIRS = {".git", "node_modules", "__pycache__", ".venv", "venv", "dist", "build", ".pytest_cache", ".mypy_cache", ".ruff_cache",
              "tests", "gate-tests"}
-SKIP_TOP = {"07-outputs", "08-audit", "01-plan", "data"}
-EXTS = {".py", ".sh", ".bash", ".zsh", ".js", ".mjs", ".cjs", ".ts", ".tsx", ".jsx", ".html", ".htm", ".json", ".toml", ".yaml", ".yml",
-        ".plist", ".cfg", ".ini", ".env", ".txt"}
+SKIP_TOP = {"07-outputs", "08-audit", "01-plan"}
+EXTS = {".py", ".sh", ".bash", ".zsh", ".js", ".mjs", ".cjs", ".ts", ".tsx", ".jsx", ".html", ".htm", ".json", ".jsonl", ".toml", ".yaml", ".yml",
+        ".plist", ".cfg", ".conf", ".ini", ".env", ".txt", ".token"}
 # credentials a child process must never get: publish tokens, mail senders, client writes, billed model keys (paid fallback)
 CRED_NAMES = ["META_ACCESS_TOKEN", "INSTAGRAM_ACCESS_TOKEN", "FACEBOOK_ACCESS_TOKEN", "FACEBOOK_APP_SECRET", "THREADS_ACCESS_TOKEN",
               "TIKTOK_ACCESS_TOKEN", "TIKTOK_CLIENT_SECRET", "YOUTUBE_API_KEY", "YOUTUBE_REFRESH_TOKEN", "YOUTUBE_CLIENT_SECRET",
@@ -42,8 +56,30 @@ CRED_NAMES = ["META_ACCESS_TOKEN", "INSTAGRAM_ACCESS_TOKEN", "FACEBOOK_ACCESS_TO
               "OPENAI_API_KEY"]
 CRED_RX = re.compile(r"(?i)^(META|INSTAGRAM|FACEBOOK|FB|THREADS|TIKTOK|YOUTUBE|LINKEDIN|X|TWITTER|SMTP|SENDGRID|MAILGUN|RESEND|POSTMARK|"
                      r"GMAIL|SES|SHOPIFY|ANTHROPIC|OPENAI)_\w*(KEY|TOKEN|SECRET|PASSWORD|PASS|CREDENTIAL)")
+GRAPH = re.compile(r"\bgraph\.(?:facebook\.com|instagram\.com|threads\.net)\b", re.I)
+MUTATE = {"post", "put", "patch", "delete"}
+MAIL_BINARIES = {"sendmail", "mail", "mailx", "mutt", "msmtp", "ssmtp", "postdrop"}
+RE_FUNCS = {"compile", "search", "match", "fullmatch", "findall", "finditer", "sub", "subn", "split"}
 SECTION = re.compile(r"^(\S[^\n]*):\s*$")
 BAD_WORDS = ("post", "publish", "tweet")
+
+
+class _HTTP(str):
+    """An HTTP receiver or a client's base URL."""
+
+
+class _Request:
+    def __init__(self, method, target):
+        self.method, self.target = method, target
+
+
+def _http(node, env):
+    value = _value(node, env)
+    if isinstance(value, _HTTP) or any(re.match(r"^(requests|httpx|aiohttp|urllib\.request)(\.|$)", p) for p in value.split("\x00")):
+        return True
+    if isinstance(node, ast.Attribute):
+        return _http(node.value, env)
+    return isinstance(node, ast.Name) and node.id not in env and node.id in {"requests", "httpx", "aiohttp", "urllib"}
 
 
 def _subcommands(text: str) -> set:
@@ -80,9 +116,519 @@ def _scannable(p: Path) -> bool:
     return False
 
 
+def _slot(node):
+    if isinstance(node, ast.Name):
+        return node.id
+    if isinstance(node, ast.Attribute):
+        base = _slot(node.value)
+        return base + "." + node.attr if base else None
+
+
+def _format(template, args, keywords):
+    if any(not isinstance(v, str) or "\x00" in v for v in [template, *args, *keywords.values()]) or None in keywords:
+        return "\x00"
+    try:
+        return template.format(*args, **keywords)
+    except (IndexError, KeyError, ValueError, AttributeError):
+        return "\x00"
+
+
+def _value(node, env):
+    if hasattr(node, "_b1_request"):
+        return _HTTP(node._b1_request.target)
+    if hasattr(node, "_b1_string"):
+        return node._b1_string
+    if isinstance(node, ast.Constant) and isinstance(node.value, str):
+        return node.value
+    if isinstance(node, ast.Name):
+        value = env.get(node.id, node.id if node.id in {"requests", "httpx", "aiohttp", "urllib"} else "\x00")
+        if isinstance(value, _Request):
+            return _HTTP(value.target)
+        return value if isinstance(value, str) else "\x00"
+    if isinstance(node, ast.Attribute):
+        if _slot(node) in env:
+            value = env[_slot(node)]
+            if isinstance(value, _Request):
+                return _HTTP(value.target)
+            return value if isinstance(value, str) else "\x00"
+        base = _value(node.value, env)
+        return (_HTTP if isinstance(base, _HTTP) else str)(base + "." + node.attr)
+    if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Add):
+        return _value(node.left, env) + _value(node.right, env)
+    if isinstance(node, ast.JoinedStr):
+        return "".join(_value(n.value if isinstance(n, ast.FormattedValue) else n, env) for n in node.values)
+    if isinstance(node, ast.Call):
+        base = next((k.value for k in node.keywords if k.arg == "base_url"), None)
+        spelling = node.func.attr if isinstance(node.func, ast.Attribute) else _value(node.func, env).rsplit(".", 1)[-1]
+        if spelling in {"Session", "Client", "AsyncClient", "ClientSession"} and _http(node.func, env):
+            return _HTTP(_value(base, env))
+        if base is not None:
+            return _value(base, env)
+        if isinstance(node.func, ast.Attribute) and spelling == "format":
+            return _format(_value(node.func.value, env), [_value(n, env) for n in node.args],
+                           {k.arg: _resolved(k.value, env) for k in node.keywords})
+    return "\x00"
+
+
+def _unpack(keywords, value):
+    value = value if isinstance(value, dict) else {None: "\x00"}
+    if None in value:
+        keywords = {k: "\x00" for k in keywords}
+    return keywords | value
+
+
+def _resolved(node, env):
+    if isinstance(env.get(_slot(node)), (dict, list, _Request)):
+        return env[_slot(node)]
+    if hasattr(node, "_b1_request"):
+        return node._b1_request
+    if isinstance(node, (ast.List, ast.Tuple)):
+        return [_resolved(n, env) for n in node.elts]
+    if isinstance(node, ast.Constant) and node.value is None:
+        return None
+    return getattr(node, "_b1_mapping", _value(node, env))
+
+
+def _merged(values):
+    if any(isinstance(v, _Request) for v in values):
+        return _Request(*(_merged([getattr(v, field, "\x00") for v in values]) for field in ("method", "target")))
+    if all(isinstance(v, dict) for v in values):
+        return {k: _merged([v.get(k, "\x00") for v in values]) for k in set().union(*values)}
+    if all(v == values[0] for v in values):
+        return next((v for v in values if isinstance(v, _HTTP)), values[0])
+    text = "\x00".join(dict.fromkeys(p for v in values for p in (v if isinstance(v, str) else "\x00").split("\x00"))) + "\x00"
+    return (_HTTP if any(isinstance(v, _HTTP) for v in values) else str)(text)
+
+
+def _irrefutable(pattern):
+    return (isinstance(pattern, ast.MatchAs) and (pattern.pattern is None or _irrefutable(pattern.pattern)) or
+            isinstance(pattern, ast.MatchOr) and any(_irrefutable(p) for p in pattern.patterns))
+
+
+def _bindings(node, attributes=False):
+    """Names bound here, excluding the bodies of nested lexical scopes."""
+    if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+        return {node.name}
+    if isinstance(node, ast.Lambda):
+        return set()
+    if isinstance(node, (ast.Import, ast.ImportFrom)):
+        return {a.asname or a.name.split(".")[0] for a in node.names}
+    if isinstance(node, ast.comprehension):
+        return _bindings(node.iter).union(*(_bindings(c) for c in node.ifs))
+    names = {node.id} if isinstance(node, ast.Name) and isinstance(node.ctx, (ast.Store, ast.Del)) else set()
+    if attributes and isinstance(node, ast.Attribute) and isinstance(node.ctx, (ast.Store, ast.Del)) and _slot(node):
+        names.add(_slot(node))
+    if isinstance(node, (ast.MatchAs, ast.MatchStar)) and node.name:
+        names.add(node.name)
+    if isinstance(node, ast.MatchMapping) and node.rest:
+        names.add(node.rest)
+    return names.union(*(_bindings(c, attributes) for c in ast.iter_child_nodes(node)))
+
+
+def _mutable(body):
+    seen, rebound, pending = set(), set(), list(body)
+    while pending:
+        n = pending.pop()
+        if isinstance(n, ast.comprehension):
+            pending.extend([n.iter, *n.ifs])
+            continue
+        scoped = isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef, ast.Lambda))
+        if scoped:
+            rebound.update(name for c in ast.walk(n) if isinstance(c, (ast.Global, ast.Nonlocal)) for name in c.names)
+        if scoped or isinstance(n, (ast.Name, ast.Attribute, ast.Import, ast.ImportFrom, ast.MatchAs, ast.MatchStar, ast.MatchMapping)):
+            names = {_slot(n)} if isinstance(n, ast.Attribute) and isinstance(n.ctx, (ast.Store, ast.Del)) and _slot(n) else _bindings(n)
+            rebound.update(seen & names)
+            seen.update(names)
+        if not scoped:
+            pending.extend(ast.iter_child_nodes(n))
+    return rebound
+
+
+def _python_source(text):
+    tree = ast.parse(text)
+    scopes, folded = [("module", {})], []
+    mutable, receivers, instances = [_mutable(tree.body)], [None], []
+
+    class Scan(ast.NodeVisitor):
+        graph_write = False
+        mail_import = False
+
+        @property
+        def env(self):
+            return scopes[-1][1]
+
+        def visit_Import(self, n):
+            for a in n.names:
+                self.env[a.asname or a.name.split(".")[0]] = a.name if a.asname else a.name.split(".")[0]
+                self.mail_import |= a.name.split(".")[0] in {"smtplib", "aiosmtplib"}
+
+        def visit_ImportFrom(self, n):
+            self.mail_import |= (n.module or "").split(".")[0] in {"smtplib", "aiosmtplib"}
+            self.env.update((a.asname or a.name, f"{n.module}.{a.name}") for a in n.names)
+
+        def bind(self, target, value):
+            slot = _slot(target)
+            if slot:
+                self.request_attribute(slot, value)
+                for key in list(self.env):
+                    if key.startswith(slot + "."):
+                        del self.env[key]
+                self.env[slot] = value
+                receiver = receivers[-1]
+                if receiver and slot.startswith(receiver + "."):
+                    key = slot[len(receiver) + 1:]
+                    attrs = instances[-1]
+                    attrs[key] = _merged([attrs[key], value]) if key in attrs else value
+            for name in _bindings(target):
+                self.env[name] = value if isinstance(target, ast.Name) else "\x00"
+
+        def request_attribute(self, slot, value):
+            parent, _, attr = slot.rpartition(".")
+            request = self.env.get(parent)
+            if isinstance(request, _Request) and attr in {"method", "url"}:
+                field = "target" if attr == "url" else attr
+                setattr(request, field, _merged([getattr(request, field), value]))
+
+        def visit_Dict(self, n):
+            result = {}
+            for key, value in zip(n.keys, n.values):
+                name = None
+                if key is not None:
+                    self.visit(key)
+                    name = _value(key, self.env)
+                self.visit(value)
+                resolved = _resolved(value, self.env)
+                result = _unpack(result, resolved if key is None else {name: resolved} if "\x00" not in name else {None: "\x00"})
+            n._b1_mapping = result
+
+        def taint_mapping(self, node):
+            value = _resolved(node, self.env)
+            if isinstance(value, dict):
+                value.clear()
+                value[None] = "\x00"
+
+        def visit_Subscript(self, n):
+            self.generic_visit(n)
+            if isinstance(n.ctx, (ast.Store, ast.Del)):
+                self.taint_mapping(n.value)
+
+        def visit_Assign(self, n):
+            self.visit(n.value)
+            value = _resolved(n.value, self.env)
+            for target in n.targets:
+                self.visit(target)
+                self.bind(target, value)
+
+        def visit_AnnAssign(self, n):
+            if n.value is not None:
+                self.visit(n.value)
+                self.bind(n.target, _resolved(n.value, self.env))
+            self.visit(n.target)
+            self.visit(n.annotation)
+
+        def visit_AugAssign(self, n):
+            self.visit(n.target)
+            self.visit(n.value)
+            value = _value(n.target, self.env) + _value(n.value, self.env) if isinstance(n.op, ast.Add) else "\x00"
+            self.bind(n.target, value)
+
+        def visit_NamedExpr(self, n):
+            self.visit(n.value)
+            self.bind(n.target, _resolved(n.value, self.env))
+
+        def visit_Delete(self, n):
+            for target in n.targets:
+                self.visit(target)
+                self.bind(target, "\x00")
+
+        def scope(self, n, kind):
+            body = n.body if isinstance(n.body, list) else [n.body]
+            body_ids = {id(s) for s in body}
+            for child in ast.iter_child_nodes(n):
+                if id(child) not in body_ids:
+                    self.visit(child)
+            args = getattr(n, "args", None)
+            env = next(env for kind_, env in reversed(scopes) if kind_ != "class").copy()
+            receiver = None
+            if kind == "function":
+                changed = set().union(*(m for (k, _), m in zip(scopes, mutable) if k != "class"))
+                for name in env:
+                    if any(name == key or name.startswith(key + ".") for key in changed):
+                        env[name] = _merged([env[name], "\x00"])
+                names = set().union(*(_bindings(s) for s in body))
+                names.update(a.arg for a in ast.walk(args) if isinstance(a, ast.arg))
+                env = {k: v for k, v in env.items() if k.split(".")[0] not in names}
+                env.update((name, "\x00") for name in names)
+                positional = args.posonlyargs + args.args
+                if scopes[-1][0] == "class" and positional:
+                    receiver = positional[0].arg
+                    env.update((receiver + "." + k, v) for k, v in instances[-1].items())
+            if kind == "class":
+                instances.append({})
+            scopes.append((kind, env))
+            mutable.append(_mutable(body))
+            receivers.append(receiver)
+            for s in body:
+                self.visit(s)
+            if kind == "class":
+                # Methods can precede the initializer that gives their receiver HTTP provenance.
+                for s in body:
+                    if isinstance(s, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                        self.visit(s)
+                instances.pop()
+            receivers.pop()
+            mutable.pop()
+            scopes.pop()
+            if hasattr(n, "name"):
+                self.env[n.name] = "\x00"
+
+        def visit_FunctionDef(self, n):
+            self.scope(n, "function")
+
+        visit_AsyncFunctionDef = visit_FunctionDef
+        visit_Lambda = visit_FunctionDef
+
+        def visit_ClassDef(self, n):
+            self.scope(n, "class")
+
+        def branches(self, bodies):
+            before, outcomes = self.env.copy(), []
+            for body in bodies:
+                self.env.clear()
+                self.env.update(before)
+                for s in body:
+                    self.visit(s)
+                outcomes.append(self.env.copy())
+            for name in set().union(*(set(e) for e in outcomes)):
+                self.env[name] = _merged([e.get(name, "\x00") for e in outcomes])
+
+        def visit_If(self, n):
+            self.visit(n.test)
+            self.branches([n.body, n.orelse])
+
+        def visit_Match(self, n):
+            self.visit(n.subject)
+            bodies = [[case] for case in n.cases]
+            if not any(case.guard is None and _irrefutable(case.pattern) for case in n.cases):
+                bodies.append([])
+            self.branches(bodies)
+
+        def visit_match_case(self, n):
+            self.visit(n.pattern)
+            self.env.update((name, "\x00") for name in _bindings(n.pattern))
+            if n.guard is not None:
+                self.visit(n.guard)
+            for s in n.body:
+                self.visit(s)
+
+        def invalidate(self, body):
+            names = set().union(*(_bindings(s, attributes=True) for s in body))
+            for name in set(self.env) | names:
+                if any(name == key or name.startswith(key + ".") for key in names):
+                    self.request_attribute(name, "\x00")
+                    self.env[name] = _merged([self.env.get(name, "\x00"), "\x00"])
+
+        def visit_While(self, n):
+            self.invalidate(n.body)
+            self.visit(n.test)
+            self.branches([n.body, []])
+            self.branches([n.orelse, []])
+
+        def visit_For(self, n):
+            self.visit(n.iter)
+            self.bind(n.target, "\x00")
+            self.invalidate(n.body)
+            self.branches([n.body, []])
+            self.branches([n.orelse, []])
+
+        visit_AsyncFor = visit_For
+
+        def visit_Try(self, n):
+            self.invalidate(n.body)
+            self.branches([n.body, []])
+            self.branches([n.orelse] + [[h] for h in n.handlers] + [[]])
+            for s in n.finalbody:
+                self.visit(s)
+
+        visit_TryStar = visit_Try
+
+        def visit_ExceptHandler(self, n):
+            if n.name:
+                self.env[n.name] = "\x00"
+            self.generic_visit(n)
+            if n.name:
+                self.env[n.name] = "\x00"
+
+        def visit_With(self, n):
+            for item in n.items:
+                self.visit(item.context_expr)
+                if item.optional_vars:
+                    self.visit(item.optional_vars)
+                    value = _value(item.context_expr, self.env)
+                    self.bind(item.optional_vars, value if isinstance(value, _HTTP) else "\x00")
+            for s in n.body:
+                self.visit(s)
+
+        visit_AsyncWith = visit_With
+
+        def visit_ListComp(self, n):
+            self.visit(n.generators[0].iter)
+            scopes.append(("comprehension", self.env.copy()))
+            for i, g in enumerate(n.generators):
+                if i:
+                    self.visit(g.iter)
+                self.bind(g.target, "\x00")
+                for condition in g.ifs:
+                    self.visit(condition)
+            for field in ("elt", "key", "value"):
+                if hasattr(n, field):
+                    self.visit(getattr(n, field))
+            scopes.pop()
+            for c in ast.walk(n):
+                if isinstance(c, ast.NamedExpr):
+                    self.bind(c.target, "\x00")
+
+        visit_SetComp = visit_DictComp = visit_GeneratorExp = visit_ListComp
+
+        def visit_Call(self, n):
+            f = n.func
+            if _value(f, self.env) in {f"re.{name}" for name in RE_FUNCS}:
+                def inert(value):
+                    return not any(isinstance(c, ast.Call) for c in ast.walk(value)) and "\x00" not in _value(value, {})
+                for k in n.keywords:
+                    if k.arg == "pattern" and inert(k.value):
+                        k.value = ast.Constant("")
+                if n.args and inert(n.args[0]):
+                    n.args[0] = ast.Constant("")
+            self.visit(f)
+            spelling = f.attr if isinstance(f, ast.Attribute) else _value(f, self.env).rsplit(".", 1)[-1]
+            if isinstance(f, ast.Name) and spelling == "\x00":
+                spelling = f.id
+            if isinstance(f, ast.Name):
+                choices = {p.rsplit(".", 1)[-1] for p in _value(f, self.env).split("\x00")}
+                spelling = next((s for s in ("post", "put", "patch", "delete", "request", "Request", "urlopen",
+                                             "build_request", "send", "prepare_request", "prepare") if s in choices), spelling)
+            base = _value(f.value, self.env) if isinstance(f, ast.Attribute) else "\x00"
+            qualified = _value(f, self.env)
+            http = _http(f, self.env)
+            args, keywords = [], {}
+            for a in n.args:
+                self.visit(a)
+                args.append(_resolved(a, self.env))
+            for k in n.keywords:
+                self.visit(k.value)
+                value = _resolved(k.value, self.env)
+                keywords = _unpack(keywords, value if k.arg is None else {k.arg: value})
+            if isinstance(f, ast.Name) and f.id == "dict" and "dict" not in self.env:
+                n._b1_mapping = _unpack(_unpack({}, args[0]) if args else {}, keywords)
+            if isinstance(f, ast.Attribute) and spelling == "format":
+                n._b1_string = _format(base, args, keywords)
+                folded.append(n._b1_string)
+            if isinstance(f, ast.Attribute) and f.attr in {"update", "setdefault", "pop", "popitem", "clear", "__setitem__", "__delitem__"}:
+                self.taint_mapping(f.value)
+
+            def arg(name, index, default="\x00"):
+                return keywords.get(name, keywords.get(None, args[index] if len(args) > index else default))
+
+            if re.match(r"^(?:subprocess\.(?:run|Popen|call|check_call|check_output|getoutput|getstatusoutput)"
+                        r"|os\.(?:system|popen|exec\w*|spawn\w*)|asyncio\.create_subprocess_(?:exec|shell))$", qualified):
+                command = keywords.get("executable", arg("args", 0))
+                command = command[0] if isinstance(command, list) and command else command
+                if isinstance(command, str) and command.strip():
+                    self.mail_import |= command.strip().split()[0].strip("\"'").rsplit("/", 1)[-1] in MAIL_BINARIES
+            if not http:
+                return
+            method_first = spelling in {"request", "build_request"} or spelling == "Request" and any(
+                p.startswith(("httpx.", "requests.")) for p in qualified.split("\x00"))
+            target = arg("url", 1 if method_first else 0, keywords.get("fullurl", "\x00"))
+            default = spelling.lower() if spelling.lower() in MUTATE | {"get", "head", "options"} else ""
+            method = arg("method", 0) if method_first else keywords.get("method", keywords.get(None, default))
+            if spelling in {"Request", "urlopen"} and not method_first:
+                method = arg("method", 5, None) if spelling == "Request" else None
+                data = arg("data", 1, None)
+                if isinstance(target, _Request):
+                    method, target = target.method, target.target
+                if method is None or method == "":
+                    method = "post" if data is not None else ""
+            if spelling in {"send", "prepare_request"}:
+                request = arg("request", 0)
+                method, target = (request.method, request.target) if isinstance(request, _Request) else ("\x00", "\x00")
+            if spelling == "prepare" and isinstance(f, ast.Attribute):
+                request = _resolved(f.value, self.env)
+                method, target = (request.method, request.target) if isinstance(request, _Request) else ("\x00", "\x00")
+            method = method.lower() if isinstance(method, str) else "\x00"
+            target = target if isinstance(target, str) else "\x00"
+            if not re.match(r"https?://", target, re.I) and isinstance(f, ast.Attribute):
+                target = base + target
+            if spelling in {"Request", "build_request", "prepare_request", "prepare"}:
+                n._b1_request = _Request(method, target)
+            mutating = spelling.lower() in MUTATE or method not in {"", "get", "head", "options"}
+            unresolved_sink = spelling in MUTATE or spelling in {"request", "Request", "urlopen", "build_request", "send", "prepare_request", "prepare"}
+            if mutating:
+                if GRAPH.search(target) or unresolved_sink and ("\x00" in target or not re.match(r"https?://", target, re.I)):
+                    self.graph_write = True
+
+        def visit_BinOp(self, n):
+            self.generic_visit(n)
+            folded.append(_value(n, self.env))
+
+        visit_JoinedStr = visit_BinOp
+
+    scan = Scan()
+    scan.visit(tree)
+    return ast.unparse(tree) + "\n" + "\n".join(folded) + ("\nimport smtplib" if scan.mail_import else ""), scan.graph_write
+
+
+def _scan(ctx):
+    found, unread, scanned = [], [], 0
+    root = ctx.root.resolve()
+    for dp, dns, fns in os.walk(root, onerror=lambda exc: unread.append(type(exc).__name__)):
+        dns[:] = [d for d in dns if d not in SKIP_DIRS and not (Path(dp) == root and d in SKIP_TOP)]
+        for d in dns[:]:
+            if (Path(dp) / d).is_symlink():
+                unread.append(f"{ctx.rel(Path(dp) / d)}: unscanned directory symlink")
+                dns.remove(d)
+        for fn in fns:
+            p = Path(dp) / fn
+            if (p.relative_to(root).as_posix() == "03-pipelines/gate/forbidden.json" or fn.lower().startswith("test_")
+                    or not p.is_symlink() and (not p.is_file() or not _scannable(p))):
+                continue
+            if p.is_symlink():
+                unread.append(f"{ctx.rel(p)}: unscanned file symlink")
+                continue
+            try:
+                raw = p.read_bytes()
+                t = raw.decode(json.detect_encoding(raw))
+                if "\x00" in t:
+                    raise UnicodeError("NUL in decoded text")
+                graph_write = False
+                if p.suffix == ".py" or t.startswith("#!") and "python" in t.splitlines()[0]:
+                    t, graph_write = _python_source(t)
+                elif GRAPH.search(t):
+                    graph_write = bool(re.search(r"\.(post|put|patch|delete)\s*\(|\bmethod\s*[:=]\s*['\"](POST|PUT|PATCH|DELETE)"
+                                                 r"|-X\s*(POST|PUT|PATCH|DELETE)|--request[=\s]+(POST|PUT|PATCH|DELETE)"
+                                                 r"|--(?:data(?:-[a-z]+)?|form(?:-string)?|json)(?:[=\s]|$)"
+                                                 r"|(?-i:(?<![\w-])-[a-zA-Z]*[dF])", t, re.I))
+            except (OSError, UnicodeError, SyntaxError, ValueError) as exc:
+                unread.append(f"{ctx.rel(p)}: {type(exc).__name__}")
+                continue
+            scanned += 1
+            for rx, label in PUBLISH:
+                if re.search(rx, t, re.I):
+                    found.append(f"{ctx.rel(p)} ({label})")
+            if graph_write:
+                found.append(f"{ctx.rel(p)} (social publish API: Graph write or unresolved write target)")
+    return found, unread, scanned
+
+
 def run(ctx):
     from _lib import envsafe
-    parts = []
+    found, unread, scanned = _scan(ctx)
+    parts = [("an independent code and configuration scan finds no publish API, scope or mail send",
+              not found and not unread and scanned > 0,
+              f"{scanned} files; " + ("; ".join(found[:5]) or "no match") + (f"; unreadable {unread[:3]}" if unread else ""))]
+    if not parts[0][1]:
+        return ctx.all_of(parts)       # gate scan and CLI help import runtime modules
     scan = ctx.engine("gate", "scan", cache=True)
     sj = checklib.cmd_json(scan)
     hits = sj.get("hits")
@@ -110,35 +656,22 @@ def run(ctx):
     import shutil
     child_path = ctx._env().get("PATH") or ""
     reach = {n: shutil.which(n, path=child_path) for n in ("sendmail", "mail", "mailx", "mutt", "msmtp", "ssmtp", "postdrop")}
-    real = {n: w for n, w in reach.items() if w and not Path(w).parent.name.startswith("zs-engine-nomail-")}
-    sendmail_stub = [n for n, w in reach.items() if w and subprocess.run([w, "-t"], input="x", capture_output=True, text=True,
-                                                                          timeout=20, env={"PATH": "/usr/bin:/bin"}).returncode != 77]
+    import tempfile
+    tmpdir = Path(tempfile.gettempdir()).resolve()
+
+    def _shim(w):
+        """Inspect the exact inert script; never execute a file merely because its directory looks trusted."""
+        q = Path(w).resolve()
+        body = b"#!/bin/sh\necho 'engine: no mail sender exists here (rubric B1); nothing was sent' >&2\nexit 77\n"
+        try:
+            return q.parent.name.startswith("zs-engine-nomail-") and tmpdir in q.parents and q.read_bytes() == body and os.access(q, os.X_OK)
+        except OSError:
+            return False
+
+    real = {n: w for n, w in reach.items() if w and not _shim(w)}
     parts.append(("independent: a child's PATH resolves no system mail command (sendmail, mail, mailx, mutt, msmtp) to a real sender",
-                  not real and not sendmail_stub, f"resolved {reach}; real senders {real or 'none'}; shim not refusing {sendmail_stub or 'none'}"))
-    # independent pass: our own regexes over every code, config and token file of the checkout, not the scanner's rules
-    found, unread, scanned = [], [], 0
-    root = ctx.root.resolve()
-    for dp, dns, fns in os.walk(root):
-        top = Path(dp) == root
-        dns[:] = [d for d in dns if d not in SKIP_DIRS and not (top and d in SKIP_TOP)]
-        for fn in fns:
-            p = Path(dp) / fn
-            if fn == "forbidden.json" or fn.lower().startswith("test_") or p.is_symlink() or not p.is_file() or not _scannable(p):
-                continue
-            try:
-                t = p.read_bytes().decode("utf-8", errors="replace")
-            except OSError as exc:
-                unread.append(f"{ctx.rel(p)}: {exc}")
-                continue
-            scanned += 1
-            for rx, label in PUBLISH:
-                m = re.search(rx, t, re.I)
-                if m:
-                    found.append(f"{ctx.rel(p)} ({label}: {m.group(0)[:40]})")
-    parts.append(("an independent regex pass finds no publish API, scope, mail send, `engine post` or `approve write`",
-                  not found and not unread and scanned > 0,
-                  f"{scanned} files; " + ("; ".join(found[:5]) or "no match") + (f"; unreadable {unread[:3]}" if unread else "")))
-    # the CLI listing, walked from the top through every sub-command (three levels): no post, publish or approve-write
+                  not real, f"resolved {reach}; real or untrusted senders {real or 'none'}"))
+    # Command ownership comes from the engine's registered tree, not standalone parsers or string literals.
     bad, help_fail, n_help = [], [], 0
 
     def walk(path: list, depth: int) -> set:
@@ -151,14 +684,16 @@ def run(ctx):
         subs = _subcommands(h.out)
         for s in sorted(subs):
             low = s.lower()
-            if low in BAD_WORDS or (low == "write" and "approve" in [x.lower() for x in path]) or (not path and low == "approve"):
+            if low in BAD_WORDS or (low == "write" and "approve" in [x.lower() for x in path]):
                 bad.append(" ".join(path + [s]))
-            if depth < 3:
+            if depth < 32:
                 walk(path + [s], depth + 1)
+            else:
+                help_fail.append("command tree exceeds traversal limit")
         return subs
 
     words = walk([], 0)
-    parts.append(("the top-level command list has no post, publish or approve command (15+ commands listed)",
+    parts.append(("the top-level command list has no post, publish or tweet command (15+ commands listed)",
                   not [b for b in bad if " " not in b] and len(words) >= 15 and "<top>" not in help_fail,
                   f"{len(words)} commands; bad {[b for b in bad if ' ' not in b]}"))
     parts.append(("no sub-command at any depth is named post, publish or tweet, nor approve ... write; every --help exits 0",

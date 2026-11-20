@@ -5,70 +5,55 @@
     "ending_known": true,
     "ending_type": "question",
     "event": "evt_53c54a3a3f88714dc1c1",
-    "evidence": [],
+    "evidence": [
+      "human: build record `marketing-engine/07-outputs/acceptance-01/intel/digest.json` and `data/hooks.jsonl` in the working tree"
+    ],
     "format": "short",
     "pillar": "build",
     "target_seconds": 38
   },
   "lint_rounds": [
     {
-      "errors": [
-        "S01: front matter is missing `evidence`",
-        "S11.2: rule 2: banned phrase 'results'"
-      ],
+      "errors": [],
       "round": 0
-    },
-    {
-      "errors": [
-        "S01: front matter is missing `evidence`"
-      ],
-      "round": 1
-    },
-    {
-      "errors": [
-        "S01: front matter is missing `evidence`"
-      ],
-      "round": 2
     }
   ],
   "sections": {
-    "caption": "We scanned public short-video channels for outliers and saved 81 lines to study, not to copy.",
+    "caption": "We scanned public short-video channels for outliers and saved 81 lines as shapes to study, never to copy.",
     "check_before_posting": [
-      "The numbers on screen match the run output: 59 outliers, 81 lines, 59 titles and 22 first description lines.",
-      "No channel name, creator name or video title from the scan is readable in the screen capture.",
-      "No product name, company name or person outside the three builders appears in any shot, and Meagan is not in any shot."
+      "The numbers on screen match the intel run output: 59 outliers, 81 saved lines, 59 titles and 22 first description lines.",
+      "The final spoken question matches the last on-screen text word for word.",
+      "No channel name, creator name or product name is readable in the screen capture.",
+      "Nobody is on camera except the builder at the laptop."
     ],
-    "cuts": "0:00 screen capture of the output list, hook on screen. 0:03 cut to a builder at the laptop, saying who we are. 0:08 back to the screen for what an outlier is. 0:15 scroll the saved lines while the numbers are said. 0:26 builder to camera for the doubt. 0:33 hold on the builder for the closing question. 0:38 end.",
+    "cuts": "0:00-0:06 close-up of the laptop screen showing the intel run output: the list of outliers and the saved lines (under 'Saving 81 lines, copying zero' and 'We're three friends building a company in public'). 0:06-0:16 screen capture of the outlier list scrolling, count of 59 visible (under 'Our intel step scanned' through 'The first run found 59'). 0:16-0:25 screen capture of the saved lines list (under 'We kept their lines' through 'We haven't checked what anyone says out loud'). 0:25-0:33 over-the-shoulder of a builder scrolling the results at the laptop (under 'So we doubt a title' and 'You can still study what works'). 0:33-0:38 back to the screen capture of the saved lines (under the closing question).",
     "endings": [
       {
         "label": "",
-        "text": "When you study another channel, where do you draw the line between learning from it and copying it?",
+        "text": "On another channel, what do you check first: the title or the first description line?",
         "when": ""
       }
     ],
     "first_line": "Saving 81 lines, copying zero",
     "onscreen_hook": "Saving 81 lines, copying zero",
     "onscreen_text": [
-      "0:00 Saving 81 lines, copying zero",
-      "0:08 Outlier: a video that beat its own channel's median",
-      "0:15 59 outliers found",
-      "0:19 59 titles and 22 first description lines",
-      "0:23 Shapes to study, never to copy",
-      "0:28 Titles and description lines, not spoken openings"
+      "0:04 Day 5",
+      "0:16 59 titles + 22 first description lines",
+      "0:33 On another channel, what do you check first: the title or the first description line?"
     ],
-    "picture": "Close shot of a laptop screen showing the scan output list, with a hand scrolling through the saved lines.",
-    "script": "Saving 81 lines, copying zero. (to camera) We're three friends building an AI business in public. We scanned public short-video channels for outliers. That's a video that beat its own channel's median upload. Our first run found 59 of them. From those, we saved 81 lines: 59 titles and 22 first description lines. They're shapes to study, never to copy. (beat) Here's what made us doubt it a bit. These are titles and description lines. They're not spoken openings we checked.",
+    "picture": "Close-up of the laptop screen showing the intel run output: the list of outliers and the saved lines.",
+    "script": "Saving 81 lines, copying zero. We're three friends building a company in public, one video a day. Our intel step scanned public short-video channels for outliers. An outlier is a video that beat its own channel's median upload. The first run found 59. We kept their lines as shapes to study, never to copy. They're titles and description lines. We haven't checked what anyone says out loud. So we doubt a title tells the whole story. You can still study what works on other channels without copying anyone.",
     "shots": {
       "capture": "vertical 9:16, 4K, 30 fps",
-      "framing": "Vertical 9:16. Screen capture fills the frame for the scan output shots. Builder shots are medium close-up at the laptop, eye level.",
+      "framing": "Vertical 9:16. Laptop screen fills the frame for the screen captures. Over-the-shoulder of the builder for the scrolling shot.",
       "list": [
-        "Screen capture of the intel run output listing the outliers and the saved lines, with the counts visible.",
-        "Builder scrolling the scan output at the laptop, over the shoulder, with channel names blurred or cropped out.",
-        "Builder to camera saying the line about who we are.",
-        "Builder to camera for the doubt about titles and description lines.",
-        "Builder to camera for the closing question, held a beat after the last word."
+        "Close-up of the laptop screen showing the intel run output: the list of outliers and the saved lines (first frame, hold about 6 seconds).",
+        "Screen capture of the outlier list scrolling slowly, with the count of 59 visible.",
+        "Screen capture of the saved lines list, with the 59 titles and 22 first description lines visible.",
+        "Over-the-shoulder of a builder scrolling the results at the laptop.",
+        "Return to the saved lines screen capture for the closing question."
       ],
-      "location": "The team's usual desk with the laptop, no logos or other screens visible."
+      "location": "The builder's desk, with the laptop showing the intel run output."
     }
   }
 }

@@ -17,7 +17,7 @@ from datetime import datetime
 from pathlib import Path
 
 from _lib.data import Store
-from measure import business, store as mstore
+from measure import business, fixtures, store as mstore
 from measure.definitions import UNAVAILABLE
 
 from . import VERSION, review
@@ -185,8 +185,8 @@ def collect(store: Store, root: Path, now: datetime) -> tuple[Figs, dict]:
                                            note="not observed: this is not a score of 0")
 
     # 2 content learning (live) -----------------------------------------------------------------------
-    spans["live_posts"] = F.add("live_posts", "Posts published", "content", len(store.current("posts", rehearsal=False)), "int", sql="SELECT COUNT(*) FROM live_posts")
-    spans["live_metrics"] = F.add("live_metric_rows", "Metric rows read", "content", len(store.current("metrics", rehearsal=False)), "int", sql="SELECT COUNT(*) FROM live_metrics")
+    spans["live_posts"] = F.add("live_posts", "Posts published", "content", len(fixtures.live_posts(store)), "int", sql=f"SELECT COUNT(*) FROM live_posts WHERE NOT {fixtures.sql_post_is_fixture()}")
+    spans["live_metrics"] = F.add("live_metric_rows", "Metric rows read", "content", len(fixtures.live_metrics(store)), "int", sql=f"SELECT COUNT(*) FROM live_metrics WHERE NOT {fixtures.sql_metric_is_fixture()}")
 
     # 3 rehearsal view ---------------------------------------------------------------------------------
     def rc(id, label, value, where, note=None):
@@ -371,7 +371,7 @@ def build(store: Store, root: Path, out_dir: Path, *, now: datetime) -> dict:
     page = (tpl.replace("/*__FONTS__*/", _font_css(root)).replace("__TITLE__", "Weekly measures")
             .replace("__EYEBROW__", "Marketing engine, weekly measures, " + now.strftime("%Y-%m-%d"))
             .replace("__LEDE__", "Business measures first. Production counts last, because making assets is capacity, not success. A number the engine does not know reads unavailable, never 0.")
-            .replace("__STAMP__", "rehearsal data labelled; live: " + str(len(store.current("posts", rehearsal=False))) + " posts")
+            .replace("__STAMP__", "rehearsal data labelled; live: " + str(len(fixtures.live_posts(store))) + " posts")
             .replace("<!--__BODY__-->", body))
     if network_refs(page) or "/*__" in page or "__BODY__" in page:
         raise ValueError(f"dashboard.html must load nothing from the network, hold no script and have no unfilled placeholder: {network_refs(page)[:3]}")

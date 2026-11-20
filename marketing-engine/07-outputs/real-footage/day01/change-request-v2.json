@@ -1,0 +1,13 @@
+{
+  "from_version": 1,
+  "limit_s": 600,
+  "note": "tighten the opening to under 3 s and end on the question card",
+  "resolved": [],
+  "schema": "change-request-v1",
+  "to_version": 2,
+  "v1_manifest_sha256": "2d289b800dd89ca40911c678111bdcfe4ed3ad75753a3c5c1e7f7d88ee4ff1ee",
+  "v1_unchanged": true,
+  "v2_manifest_sha256": "d0df9faf698581dfa6969830f37cea3f97f9d8cb01e7f228bbabbe0f588cfec4",
+  "wall_s": 724.1,
+  "within_limit": false
+}

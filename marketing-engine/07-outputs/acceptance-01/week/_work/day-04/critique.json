@@ -4,32 +4,42 @@
     "merged": {
       "accepted": [
         {
-          "applied_text": "What part of the build would you want to see?",
-          "finding": "f6",
+          "applied_text": "0:11 Filming was planned for Monday, November 23",
+          "finding": "f3",
           "from": "sol"
         },
         {
-          "applied_text": "No director, no glam. Three friends building an AI business in public.",
-          "finding": "f3",
-          "from": "carbon"
+          "applied_text": "\"Alex directs\" was a joke. The plan was to film together, with no director and no glam.",
+          "finding": "f4",
+          "from": "sol"
         },
         {
-          "applied_text": "Over-the-shoulder shot of the laptop screen showing a plain-text script outline or content calendar with no product, company, client or tester names.",
+          "applied_text": "\"Alex directs\" was a joke. The plan was to film together, with no director and no glam.",
           "finding": "f5",
           "from": "carbon"
         },
         {
-          "applied_text": "0:00 wide handheld shot of the builder at the laptop, hook on screen. 0:03 same shot, slow push in. 0:06 over-the-shoulder shot of the laptop screen showing script notes. 0:09 back to wide, hold for the closing question. 0:12 end.",
+          "applied_text": "How would you film with no director?",
           "finding": "f6",
+          "from": "sol"
+        },
+        {
+          "applied_text": "How would you film with no director?",
+          "finding": "f3",
           "from": "carbon"
+        },
+        {
+          "applied_text": "We planned to film together.",
+          "finding": "f7",
+          "from": "sol"
         }
       ],
       "hook_change_refused": {
-        "text": "We joked Alex would direct, but nobody does.",
-        "why": "8 words (need 2 to 6)"
+        "text": "No glam, just three builders.",
+        "why": "Jev: not clear to two viewers"
       },
       "merged_by": "claude-opus-5-5",
-      "reason": "Both reviewers showed that 'no studio' and 'a laptop felt like enough' have no support in the facts, so the hook moves to the director joke, the banned 'share' ending is replaced with a real question, and the cut is tightened to 12 seconds while the required introduction stays.",
+      "reason": "Both reviewers showed the hook's \"no studio\" claim is not in the facts, so the hook now uses the supported \"no glam\" wording everywhere, the studio-themed ending and caption follow it, and changes that would add facts, break the required identity line or risk private data on screen are rejected.",
       "rejected": [
         {
           "finding": "f1",
@@ -42,44 +52,29 @@
           "reason": "the merge editor named this change but its words are not in the final script"
         },
         {
-          "finding": "f4",
-          "from": "carbon",
-          "reason": "the merge editor named this change but its words are not in the final script"
-        },
-        {
           "finding": "f2",
           "from": "sol",
-          "reason": "The house rules require the line 'three friends building an AI business in public' within the first two spoken lines, and the reviewer's fix leaves that rule broken."
-        },
-        {
-          "finding": "f3",
-          "from": "sol",
-          "reason": "The line states how the team works, and this video is the team filming at a meeting, so it is true when spoken; the other reviewer checked the same facts and kept it."
-        },
-        {
-          "finding": "f4",
-          "from": "sol",
-          "reason": "The unsupported laptop line is removed under carbon f1; the fix adds 'calendar' to the spoken script, a detail the sheet does not hold, and film-only details belong in the shots."
+          "reason": "The house rules require the line \"we're three friends building a company in public, one video a day\" within the first two spoken lines on this day, so it stays."
         },
         {
           "finding": "f5",
           "from": "sol",
-          "reason": "The trimmed 37-word script fits the 12-second target in four 3-second beats under carbon f6, so stretching the cut to 15 seconds is not needed."
-        },
-        {
-          "finding": "f7",
-          "from": "sol",
-          "reason": "Carbon f5 applies the same fix (real script work on screen, no names) in words that match the house rule, so one shot change covers both."
+          "reason": "The sheet has no target_seconds key and its keys must stay the same; the cuts and shot list already agree on 15 seconds, and the script got shorter by dropping \"So\"."
         },
         {
           "finding": "f8",
           "from": "sol",
-          "reason": "'Weekly meetings' is not in the sheet, and the caption should keep the required thread of three friends building an AI business in public, which carbon f3 does."
+          "reason": "A readable script or calendar risks showing a product, client or private data, which the house rules and the check before posting forbid; the unreadable screen stays."
         },
         {
           "finding": "f2",
           "from": "carbon",
-          "reason": "The problem is valid and fixed by sol f6, but this fix adds 'raw weekly filming', a detail the sheet does not hold."
+          "reason": "Batch filming, a weekly meeting and \"under an hour\" are not in the sheet, and no new fact may be added; the causal \"So\" was removed under sol f7 instead."
+        },
+        {
+          "finding": "f4",
+          "from": "carbon",
+          "reason": "The sheet has no target_seconds field, the 15-second cuts match the shot list, and a tight speaker shot would break the agreed shot list for a nit."
         }
       ]
     },
@@ -87,201 +82,194 @@
       "carbon": {
         "claims_checked": [
           {
-            "claim": "No studio (Hook, Script, On-screen text, Caption)",
+            "claim": "No studio / We decided there's no studio",
             "supported_by": "none"
           },
           {
-            "claim": "Three builders making the videos without a glam setup",
-            "supported_by": "D18"
+            "claim": "Three builders at a computer/laptop",
+            "supported_by": "D18, D27"
           },
           {
-            "claim": "We're three friends building an AI business in public (mandated by house rules, not in FACTS)",
+            "claim": "We're three friends building a company in public, one video a day",
             "supported_by": "none"
           },
           {
-            "claim": "We joked Alex would direct",
+            "claim": "We decided there's no director",
+            "supported_by": "D18, D27"
+          },
+          {
+            "claim": "\"Alex directs\" was a joke that got written down",
+            "supported_by": "D18, D27"
+          },
+          {
+            "claim": "So we planned to film together",
             "supported_by": "D27"
           },
           {
-            "claim": "Nobody directs / no director",
+            "claim": "Decided November 17",
+            "supported_by": "D18, D27"
+          },
+          {
+            "claim": "First shoot: Monday, November 23",
             "supported_by": "D27"
-          },
-          {
-            "claim": "We write the scripts together",
-            "supported_by": "D18"
-          },
-          {
-            "claim": "We film when we meet",
-            "supported_by": "D27"
-          },
-          {
-            "claim": "A laptop felt like enough",
-            "supported_by": "none"
-          },
-          {
-            "claim": "Three friends at a laptop (Caption)",
-            "supported_by": "none"
           }
         ],
         "family": "google",
         "findings": [
           {
-            "fix": "We write the scripts together and film when we meet.",
+            "fix": "Our notes said \"Alex directs,\" except it was a joke.",
             "id": "f1",
-            "problem": "\"A laptop felt like enough.\" has no support in FACTS (D18 only says \"No glam; builders at a computer\"), breaking the house rule that every fact comes from FACTS and film-only details stay in Shots. A speaker also could not say it as true here: they are shooting on a handheld phone and talking about skipping a director, which a laptop does not replace.",
-            "quote": "We write the scripts together and film when we meet.\nA laptop felt like enough.",
-            "severity": "block"
+            "problem": "Flat opening that fails the 3-second stranger test and clashes with the visual of a single builder at a desk; the real human moment in the script is the \"Alex directs\" joke.",
+            "quote": "No studio, just three builders.",
+            "severity": "warn"
           },
           {
-            "fix": "Does raw weekly filming beat having a director?",
+            "fix": "So the three of us batch-film a week of videos together at our weekly meeting, in under an hour.",
             "id": "f2",
-            "problem": "Uses the banned CTA verb \"share\" in a viewer prompt (house rule: never ask people to like, follow, share, comment or subscribe), repeats the unsupported \"laptop was enough\" claim, and asks hollow engagement bait (viewers already have phones or laptops) instead of a real question grounded in the no-director decision.",
-            "quote": "What would you share if a laptop was enough?",
-            "severity": "block"
+            "problem": "Vague and past-tense for a Day 4 video (Nov 26, after the Nov 23 first shoot), and it leaves out the concrete process detail from D18/D27 that would show a developer viewer real discipline.",
+            "quote": "So we planned to film together.",
+            "severity": "warn"
           },
           {
-            "fix": "No director, no glam. Three friends building an AI business in public.",
+            "fix": "Would you film your own work with no director, or hand the camera to a friend?",
             "id": "f3",
-            "problem": "\"No studio\" and \"Three friends at a laptop\" are not in FACTS (D18 says \"No glam; builders at a computer\"), leaking the laptop prop out of Shots against house rules and picturing three people at one laptop when only one builder is in frame and Meagan is off camera on Day 4.",
-            "quote": "No director, no studio. Three friends at a laptop, building an AI business in public.",
-            "severity": "block"
+            "problem": "Sounds like a generic ad tagline rather than a real person speaking, disconnects from the \"no director\" thread, and is inaccurate since they film on a phone, not a laptop.",
+            "quote": "Could a laptop be your studio?",
+            "severity": "warn"
           },
           {
-            "fix": "We joked Alex would direct, but nobody does.\nWe're three friends building an AI business in public.",
+            "fix": "0:00-0:02 handheld tight shot of the speaker at a plain desk, under the hook. 0:02-0:05 cut to a wide shot of the desk and computer setup, under 'We're three friends building a company in public, one video a day'.",
             "id": "f4",
-            "problem": "\"No studio\" is not in FACTS, and opening on \"just three builders\" over a shot of one builder alone at a desk confuses a stranger in the first 3 seconds while burying the real D27 moment (\"We joked Alex would direct\"). Lead on the director joke (and sync Hook and 0:00 on-screen text to the new first line) so the plain handheld shot pays off the joke immediately.",
-            "quote": "No studio, just three builders.\nWe're three friends building an AI business in public.\nWe joked Alex would direct.\nNobody does.",
-            "severity": "warn"
+            "problem": "Holds one static wide shot for the first 6 seconds (and 10 of 15 total seconds), pushing the cut to 15 seconds against target_seconds: 12 and losing momentum early.",
+            "quote": "0:00-0:02 handheld wide shot of a builder at a laptop on a plain desk, under 'No studio, just three builders'. 0:02-0:06 same wide shot, held, under 'We're three friends building a company in public, one video a day'.",
+            "severity": "nit"
           },
           {
-            "fix": "3. Over-the-shoulder shot of the laptop screen showing a plain-text script outline or content calendar with no product, company, client or tester names.",
+            "fix": "We decided there's no director and no glam. Just three builders at a computer.",
             "id": "f5",
-            "problem": "Holding for 4 seconds on a laptop screen with \"nothing identifiable on it\" right after a typing shot looks staged and fails a developer viewer who must see real work. House rules only forbid showing product, company, client, tester or other-business names, so show the real plain-text script list or content calendar from D18/D27 with no names visible.",
-            "quote": "3. Over-the-shoulder shot of the laptop screen with nothing identifiable on it.",
-            "severity": "warn"
-          },
-          {
-            "fix": "0:00 wide handheld shot of the builder at the laptop, hook on screen. 0:03 same shot, slow push in. 0:06 over-the-shoulder shot of the laptop screen showing script notes. 0:09 back to wide, hold for the closing question. 0:12 end.",
-            "id": "f6",
-            "problem": "Cuts runs to 0:14 despite target_seconds: 12, and 45 spoken words across 7 sentences (including 15 words jammed between 0:07 and 0:10 before the closing question text at 0:11) forces a rushed read with no pause for \"Nobody does.\" With the trimmed ~35-word script, four 3-second beats land cleanly in 12 seconds.",
-            "quote": "0:00 wide handheld shot of the builder at the laptop, hook on screen. 0:03 same shot, slow push in. 0:06 over-the-shoulder shot of the laptop screen. 0:10 back to wide, hold for the closing question. 0:14 end.",
-            "severity": "warn"
+            "problem": "D18 records \"no director needed\" and \"No glam; builders at a computer,\" not an explicit decision of \"no studio\" or \"laptop.\"",
+            "quote": "We decided there's no director and no studio. Three builders at a laptop.",
+            "severity": "nit"
           }
         ],
-        "model": "gemini-4-carbon-high",
+        "model": "gemini-4-neon-medium",
         "verdict": "revise"
       },
       "sol": {
         "claims_checked": [
           {
-            "claim": "No studio.",
+            "claim": "There is no studio.",
             "supported_by": "none"
           },
           {
             "claim": "There are three builders.",
+            "supported_by": "D18, D27"
+          },
+          {
+            "claim": "The three people are friends.",
+            "supported_by": "none"
+          },
+          {
+            "claim": "They are building a company in public.",
+            "supported_by": "none"
+          },
+          {
+            "claim": "They publish one video a day.",
+            "supported_by": "none"
+          },
+          {
+            "claim": "The team decided there is no director.",
             "supported_by": "D27"
           },
           {
-            "claim": "The three are friends.",
-            "supported_by": "none"
+            "claim": "\"Alex directs\" was a joke that was recorded in the notes.",
+            "supported_by": "D18, D27"
           },
           {
-            "claim": "They are building an AI business in public.",
-            "supported_by": "none"
-          },
-          {
-            "claim": "Alex directing was a joke.",
+            "claim": "The team planned to film together.",
             "supported_by": "D27"
           },
           {
-            "claim": "There is no director.",
+            "claim": "The no-director decision was recorded on November 17.",
             "supported_by": "D27"
           },
           {
-            "claim": "They already write scripts together and film when they meet.",
+            "claim": "The first shoot occurred on Monday, November 23.",
             "supported_by": "none"
           },
           {
-            "claim": "The plan is to develop scripts together and film together at weekly meetings.",
+            "claim": "Filming was scheduled to start at the Monday, November 23 meeting.",
             "supported_by": "D27"
           },
           {
-            "claim": "A laptop felt like enough.",
+            "claim": "The team decided there would be no studio.",
             "supported_by": "none"
           },
           {
-            "claim": "The spoken script and ending total 45 words.",
+            "claim": "Three builders are together at one laptop.",
             "supported_by": "none"
           },
           {
-            "claim": "The cut fits the 12-second target.",
-            "supported_by": "none"
-          },
-          {
-            "claim": "There are no price, ranking, income, result or guarantee claims.",
-            "supported_by": "none"
-          },
-          {
-            "claim": "The shots can be filmed on a phone in one session.",
+            "claim": "The cut targets 12 seconds.",
             "supported_by": "none"
           }
         ],
         "family": "openai",
         "findings": [
           {
-            "fix": "We joked Alex would direct.",
+            "fix": "“Alex directs” started as a joke.",
             "id": "f1",
-            "problem": "This announces a setup instead of starting on a moment. The facts support an unglamorous computer setting, but do not establish that there is no studio. Use the documented director joke as the hook and match the opening text.",
+            "problem": "The facts specify no glam, not no studio. The opening shows routine laptop work rather than the moment of disagreement or decision. It gives a stranger little reason to stay.",
             "quote": "No studio, just three builders.",
             "severity": "warn"
           },
           {
-            "fix": "We're three people planning our videos together.",
+            "fix": "We're three people planning and filming these videos together.",
             "id": "f2",
-            "problem": "The house rules require this introduction, but neither fact establishes friendship, an AI business or building publicly. Keeping this exact introduction requires additional factual evidence. The replacement below uses the supplied evidence but leaves that house requirement unresolved.",
-            "quote": "We're three friends building an AI business in public.",
-            "severity": "warn"
+            "problem": "The house rules require this identity, but the facts do not establish friendship, the company or daily publishing. Daily publishing is also an ongoing commitment that the speaker cannot substantiate here. The evidence and required wording must be reconciled before shipping.",
+            "quote": "We're three friends building a company in public, one video a day.",
+            "severity": "block"
           },
           {
-            "fix": "The plan is to write and film together.",
+            "fix": "Filming was planned for Monday, November 23",
             "id": "f3",
-            "problem": "The evidence records a plan, not confirmation that writing and filming have happened. The later script date does not prove execution.",
-            "quote": "We write the scripts together and film when we meet.",
+            "problem": "For a November 26 post, this reads as a completed event. D27 establishes a schedule, not that the shoot happened.",
+            "quote": "First shoot: Monday, November 23",
             "severity": "warn"
           },
           {
-            "fix": "We're planning the scripts and calendar together.",
+            "fix": "“Alex directs” was a joke. The plan was to film together, with no director.",
             "id": "f4",
-            "problem": "This gives the speaker an undocumented personal judgment. It also supplies no concrete work for a developer to see.",
-            "quote": "A laptop felt like enough.",
+            "problem": "The caption repeats the unsupported studio decision and suggests three people at one laptop, while the shots show one person.",
+            "quote": "We decided there's no director and no studio. Three builders at a laptop.",
             "severity": "warn"
           },
           {
-            "fix": "0:00 medium-wide, opening line. 0:03 push in, introduction. 0:06 over the shoulder, script and calendar planning. 0:09 wide hold, closing question. 0:15 end. Target: 15 seconds.",
+            "fix": "target_seconds: 15",
             "id": "f5",
-            "problem": "The cut runs 14 seconds against a 12-second target. The original spoken copy is exactly 45 words, requiring 225 words per minute at 12 seconds. The question alone gets four seconds in the listed cuts, leaving the preceding 36 words rushed.",
-            "quote": "0:14 end.",
+            "problem": "The cuts and shot durations total 15 seconds. The spoken script plus ending contains about 50 words, requiring roughly 200 words per minute even at 15 seconds. That leaves little room for the joke or a natural pause.",
+            "quote": "target_seconds: 12",
             "severity": "warn"
           },
           {
-            "fix": "What part of the build would you want to see?",
+            "fix": "How would you film with no director?",
             "id": "f6",
-            "problem": "This is a real question, but it shifts from the team's concrete work to a generic motivational prompt. It does not pay off the director joke or invite a useful developer response.",
-            "quote": "What would you share if a laptop was enough?",
+            "problem": "The question switches from shared filming and directing to equipment. The preceding shots do not establish why a laptop would function as a studio.",
+            "quote": "Could a laptop be your studio?",
             "severity": "warn"
           },
           {
-            "fix": "Over-the-shoulder shot of a local script and filming calendar, with names, browser tabs, notifications and account details out of frame.",
+            "fix": "The plan: film together, with no director.",
             "id": "f7",
-            "problem": "The shots are feasible in one phone session, but a blank or obscured screen gives developers no evidence of work. A local script and calendar can show the documented activity without exposing names.",
-            "quote": "Over-the-shoulder shot of the laptop screen with nothing identifiable on it.",
+            "problem": "After the revised hook, these lines would repeat the joke and remain too long for comfortable delivery. The current causal wording also implies the joke caused the shared-filming plan, which the facts do not establish.",
+            "quote": "We decided there's no director.\n\"Alex directs\" was a joke that got written down.\nSo we planned to film together.",
             "severity": "warn"
           },
           {
-            "fix": "No director. The plan is to write scripts together and film at weekly meetings.",
+            "fix": "Over-the-shoulder phone shot of a builder editing a real, sanitized video script or content calendar; keep only nonprivate text readable.",
             "id": "f8",
-            "problem": "The caption repeats unsupported claims and describes three people at the laptop when the shot list shows one. Keep the caption within the documented plan.",
-            "quote": "No director, no studio. Three friends at a laptop, building an AI business in public.",
+            "problem": "The setup is filmable on a phone in one session, but generic typing and an unreadable screen give developers no evidence of actual work. The facts support showing script or calendar preparation.",
+            "quote": "over-the-shoulder shot of the laptop screen with nothing readable on it",
             "severity": "warn"
           }
         ],
@@ -306,41 +294,41 @@
   },
   "hook_change": null,
   "sections": {
-    "caption": "No director, no glam. Three friends building an AI business in public.",
+    "caption": "\"Alex directs\" was a joke. The plan was to film together, with no director and no glam.",
     "check_before_posting": [
-      "Meagan does not appear in any shot, cut or line.",
-      "No brand name, product name, client or other business is visible on the laptop screen or desk.",
-      "Alex is fine with the director joke being named on camera.",
-      "The spoken script plus the ending is 45 words or fewer and starts with the hook words."
+      "Meagan is not in any shot or cut.",
+      "The laptop screen and desk show no product name, client name or private data.",
+      "The dates on screen, November 17 and Monday, November 23, match the facts.",
+      "The \"Alex directs\" line sounds like the joke it was, not a dig at Alex."
     ],
-    "cuts": "0:00 wide handheld shot of the builder at the laptop, hook on screen. 0:03 same shot, slow push in. 0:06 over-the-shoulder shot of the laptop screen showing script notes. 0:09 back to wide, hold for the closing question. 0:12 end.",
+    "cuts": "0:00-0:02 handheld wide shot of a builder at a laptop on a plain desk, under 'No studio, just three builders'. 0:02-0:06 same wide shot, held, under 'We're three friends building a company in public, one video a day'. 0:06-0:08 close shot of hands typing on the laptop, under 'We decided there's no director'. 0:08-0:11 over-the-shoulder shot of the laptop screen with nothing readable on it, under '\"Alex directs\" was a joke that got written down'. 0:11-0:13 back to the wide desk shot, under 'We planned to film together'. 0:13-0:15 same wide shot, held, under the closing question.",
     "endings": [
       {
         "label": "",
-        "text": "What part of the build would you want to see?",
-        "when": "The ending is known."
+        "text": "How would you film with no director?",
+        "when": ""
       }
     ],
     "first_line": "No studio, just three builders.",
     "onscreen_hook": "No studio, just three builders.",
     "onscreen_text": [
-      "0:00 No studio, just three builders",
-      "0:03 Three friends building an AI business in public",
-      "0:06 We write together, film when we meet",
-      "0:09 What part of the build would you want to see?"
+      "0:00 No studio, just three builders.",
+      "0:06 Decided November 17",
+      "0:11 Filming was planned for Monday, November 23",
+      "0:13 How would you film with no director?"
     ],
-    "picture": "A handheld phone shot of one builder at a laptop on a plain desk, wide enough to show the whole setup.",
-    "script": "No studio, just three builders. We're three friends building an AI business in public. We write the scripts together and film when we meet. What part of the build would you want to see?",
+    "picture": "Handheld phone shot, wide enough to show a plain desk, of a builder at a laptop.",
+    "script": "No studio, just three builders. We're three friends building a company in public, one video a day. We decided there's no director. \"Alex directs\" was a joke that got written down. We planned to film together.",
     "shots": {
       "capture": "vertical 9:16, 4K, 30 fps",
-      "framing": "Handheld phone, medium-wide, so the plain desk and laptop show. No lighting setup and no backdrop.",
+      "framing": "Handheld phone, vertical, wide enough to show the plain desk setup, no glam lighting.",
       "list": [
-        "Wide handheld shot of a builder at a laptop, plain desk setup in frame.",
-        "Slow push in on the same builder typing.",
-        "Over-the-shoulder shot of the laptop screen showing a plain-text script outline or content calendar with no product, company, client or tester names.",
-        "Wide hold for the closing question."
+        "Shot 1: handheld wide shot of a builder at a laptop on a plain desk, 6 seconds.",
+        "Shot 2: close shot of hands typing on the laptop, 2 seconds.",
+        "Shot 3: over-the-shoulder shot of the laptop screen with nothing readable on it, 3 seconds.",
+        "Shot 4: the wide desk shot again for the last line and the closing question, 4 seconds."
       ],
-      "location": "Wherever the team meets, at a desk with a laptop."
+      "location": "A plain desk where one of the builders works on a laptop."
     }
   }
 }

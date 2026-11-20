@@ -1,12 +1,12 @@
 # Weekly intel, week of 2026-11-16: what to study, what to watch, what to film
 
-Videos that promise a concrete, hands-on result beat their channels' usual views this week, and AI search keeps drawing attention. That matters because we need to be findable in answer engines and show real work on camera.
+Viewers rewarded concrete, hands-on results this week, and AI search drew 8 independent sources. We should build our videos around what we actually did and fix our AI search basics first.
 
 *5 outliers, 5 signals, 5 rising keywords, 3 AEO changes, 10 ranked ideas. Every item links to its source.*
 
 ## 1. Five outliers
 
-Starter Story and Codie Sanchez won on hands-on results, Matthew Berman on packed news, Think Media and Dave Ebbelaar on concrete how-tos, so we should show real work.
+Starter Story, Codie Sanchez, Matthew Berman, Think Media and Dave Ebbelaar all promised one concrete thing; our titles should name what we actually built or tested.
 
 1. **"How I Made $1M Building 30 Micro-Apps"**, Starter Story. 40.2x its median (mixed pool): 168,372 views against 4,189. [Watch](https://www.youtube.com/watch?v=X2T92MVx7xs)
    - Likely won on a specific result, $1M from 30 micro-apps, a first-person claim with a number that is concrete and easy to picture.
@@ -23,29 +23,34 @@ Starter Story and Codie Sanchez won on hands-on results, Matthew Berman on packe
 
 ## 2. Five signals
 
-Watch AI in developer workflows first, since 13 independent sources point to it, more than any other signal, and it matches the work we already film.
+Developer workflow with AI leads with 13 independent sources, yet AI search and AEO, with 8, is the one to watch; we can act on it through our site.
 
 1. **developer workflow with ai**: 13 independent sources in 14 days, two shown.
+   - So what: Thirteen sources in 14 days cover AI in developer work, with Snapchat opening Lens building to Claude Code and Cursor; we could film one build using an AI assistant.
    - [llm-gemini 0.38](https://simonwillison.net/2026/Nov/18/llm-gemini/) (simonwillison.net)
    - [Snapchat now lets developers build AR Lenses with AI assistants like Claude Code and Cursor](https://techcrunch.com/2026/11/18/snapchat-now-lets-developers-build-ar-lenses-with-ai-coding-assistants-like-claude-code-and-cursor/) (techcrunch.com)
 2. **ai search and aeo**: 8 independent sources in 14 days, two shown.
+   - So what: Eight sources cover AI search, including a robots.txt guide for search and AI crawlers; we could check our own site's robots.txt on camera.
    - [The nation’s largest school districts consider ditching Google Search](https://www.theverge.com/ai-artificial-intelligence/1037151/school-districts-ditching-google) (theverge.com)
    - [Robots.txt Guide – Best Practices For Search & AI Crawlers via @sejournal, @vahandev](https://www.searchenginejournal.com/technical-seo/robots-txt-guide-best-practices-for-search-ai-crawlers/) (searchenginejournal.com)
 3. **ai agents in industry**: 4 independent sources in 14 days, two shown.
+   - So what: Four sources show AI agents in audit work and a Fed worry about bank runs; we could film what our own agents do and check.
    - [AI agents ask better questions than KPMG accountants in audit trial](https://europeanbusinessmagazine.com/ai-agents-better-questions-kpmg/) (europeanbusinessmagazine.com)
    - [The Fed Is Worried AI Agents Could Trigger a Bank Run](https://gizmodo.com/the-fed-is-worried-ai-agents-could-trigger-a-bank-run-2000840566) (gizmodo.com)
 4. **indie saas building**: 4 independent sources in 14 days, two shown.
+   - So what: Four sources include a solo founder's token fraud story and a Show HN on learning from data; we could show how we guard our own tokens.
    - [How I fight token fraud as a solo founder](https://www.lennysnewsletter.com/p/how-i-fight-token-fraud-as-a-solo) (lennysnewsletter.com)
    - [Show HN: Kapso – Iterative learning from enterprise data](https://news.ycombinator.com/item?id=50471281) (ycombinator.com)
 5. **agent tooling and protocols**: 3 independent sources in 14 days, two shown.
+   - So what: Three sources cover managed cloud and external sandboxes for agents; we could show on camera where our own coding agents run.
    - [Launch HN: Maritime (YC F26) – A managed cloud for production AI agents](https://news.ycombinator.com/item?id=50549188) (ycombinator.com)
    - [External sandboxes for coding agents](https://simonwillison.net/2026/Nov/17/external-sandboxes-for-coding-agents/) (simonwillison.net)
 
 ## 3. Five rising keywords
 
-Perplexity rose fastest with a rise score of 2.17x, and Cursor, Fable 5.2, AI coding and Fable also climbed, so AI search and coding tools are timely subjects.
+Perplexity leads with a rise score of 2.17x, then Cursor 1.71x, fable 5.2 1.57x, ai coding 1.34x and Fable 1.32x; Perplexity is the one to act on.
 
-*Counts are Hacker News stories, not search volume. Rise score = (stories this week + 1) / (weekly average before + 1). The Count link opens that exact Hacker News search.*
+*Counts are Hacker News stories: news mentions, not search demand. Where a line gives Google Trends, that is relative search interest (not a search count); where it says unavailable, the source did not answer. Rise score = (stories this week + 1) / (weekly average before + 1). The Count link opens that exact Hacker News search.*
 
 1. **Perplexity**: 12 Hacker News stories this week against 15 in the 3 weeks before (a weekly average of 5.0). Rise score 2.17x. [Count](https://hn.algolia.com/api/v1/search_by_date?query=%22Perplexity%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794520657%2Ccreated_at_i%3C1795125457)
 2. **Cursor**: 27 Hacker News stories this week against 46 in the 3 weeks before (a weekly average of 15.3). Rise score 1.71x. [Count](https://hn.algolia.com/api/v1/search_by_date?query=%22Cursor%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794520657%2Ccreated_at_i%3C1795125457)
@@ -63,7 +68,7 @@ Questions strangers type into YouTube search:
 
 ## 4. Three AEO changes
 
-Add Organization JSON-LD to our home page this week so answer engines know who we are, since 6.9% of ChatGPT conversations showed purchase intent.
+Add Organization JSON-LD to our home page this week, and leave robots.txt, sitemap.xml and our markup as they are.
 
 1. **A U.S. panel study found 6.9% of ChatGPT conversations showed purchase intent.**
    - For our site: Some ChatGPT users are looking to buy, and we have no Organization JSON-LD, so this week we could add it to our home page to state clearly who we are.
@@ -79,7 +84,7 @@ Our site today (checked 2026-11-19): no ai.txt; no llms-full.txt; no llms.txt; r
 
 ## 5. Ten ranked ideas
 
-Start with idea 1, the Perplexity check, because it ties our own site to the fastest-rising term; then pick the idea whose footage we can film soonest.
+Pick idea 1 first: it is an AEO idea we can film as five real queries, with the cited sources visible.
 
 1. **"Does Perplexity even know we exist"** (aeo)
    - Angle: We ask Perplexity and another AI the questions our audience asks and record whether our site appears.

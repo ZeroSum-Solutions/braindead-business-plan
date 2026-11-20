@@ -27,7 +27,7 @@ body{font-variant-numeric:lining-nums;font-family:var(--font-body);font-weight:v
 
 .top{position:absolute;left:90px;right:90px;top:84px;height:60px;display:flex;justify-content:space-between;align-items:center}
 .rule{position:absolute;left:90px;right:90px;top:172px;height:2px;background:var(--rule)}
-.mono{font-family:var(--font-mono);font-weight:500;font-size:40px;line-height:1;letter-spacing:var(--mono-track);text-transform:uppercase;color:var(--support)}
+.mono{font-family:var(--font-mono);font-weight:500;font-size:48px;line-height:1;letter-spacing:var(--mono-track);text-transform:uppercase;color:var(--heading)}
 .mono.live{color:var(--accent)}
 
 .stage{position:absolute;left:90px;right:90px;top:232px;bottom:196px}
@@ -36,15 +36,17 @@ body{font-variant-numeric:lining-nums;font-family:var(--font-body);font-weight:v
 .body{font-size:46px;line-height:1.28;font-weight:var(--body-weight);color:var(--support);max-width:860px}
 .body strong{color:var(--heading);font-weight:var(--body-strong)}
 
-.progress{position:absolute;left:90px;right:90px;bottom:96px;height:4px;display:flex;gap:16px}
-.progress i{flex:1;height:4px;background:var(--rule)}
-.progress i.done{background:var(--muted)}
+.progress{position:absolute;left:90px;right:90px;bottom:96px;height:6px;display:flex;gap:16px}
+.progress i{flex:1;height:6px;background:var(--muted)}
+.progress i.done{background:var(--support)}
 .progress i.now{background:var(--accent)}
 
 /* hook */
-.h-hook{font-size:148px;line-height:.98;max-width:900px;text-wrap:balance}
+.h-hook{font-size:128px;line-height:.98;max-width:900px;text-wrap:balance}
+.hook-sub{position:absolute;left:0;right:0;bottom:322px;font-size:56px;line-height:1.1;font-weight:var(--body-strong);color:var(--heading);max-width:none}
+.s-hook ~ .stage .cells .cell,.slide[data-layout=hook] .cell{height:44px;background:color-mix(in srgb,var(--accent) 34%,transparent);border-color:var(--accent)}
 .cells{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(9,1fr);gap:12px}
-.cell{display:block;height:48px;border:2px solid var(--muted);border-radius:var(--r-action)}
+.cell{display:block;height:48px;border:2px solid var(--support);border-radius:var(--r-action)}
 .cell.full{background:var(--accent);border-color:var(--accent)}
 .cell.open{border-color:var(--accent);box-shadow:0 0 36px color-mix(in srgb,var(--accent) 55%,transparent)}
 

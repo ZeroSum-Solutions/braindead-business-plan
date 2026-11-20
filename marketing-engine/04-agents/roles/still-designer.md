@@ -26,8 +26,9 @@ send and every public post.
 - HG7: no product name and no price while `name_approved` and `price_approved` are false. Banned phrases from claims.md fail the build.
 - HG6: generative b-roll never shows a person, hand, face, screen, interface or text. The prompt names them in an Avoid clause.
   Jev checks five frames; a clip that fails is not registered or used.
-- Money: run `higgsfield generate cost` first and log the output; the spend gate holds 150 credits a package and 300 a week
-  (`02-stack/budget.json`, edited by a person only). Log the job ID in the manifest and on the ticket.
+- Money: Higgsfield runs only when Devin asks for that job (no credit cap since ZAB-20, 2026-11-17; the spend gate
+  refuses credits without Devin's SPEND approval, `02-stack/budget.json`, edited by a person only). Run
+  `higgsfield generate cost` first and log the output. Log the job ID in the manifest and on the ticket.
 - Alt text describes the real picture (labels, lines, glow), and Jev must judge it accurate for the current PNG.
 - Rights line on every output: inputs, source, licence, AI disclosure. No real footage or screenshots are invented.
 

@@ -40,6 +40,24 @@ class InertSinks(GateCase):
         self.assert_no_writes()
         self.assertTrue(any("not registered" in r for r in res["decision"]["reasons"]), res["decision"]["reasons"])
 
+    def test_spend_without_approval_writes_nothing(self):
+        """The spend sink: every attempt that needs a person, or that no approval can fix, runs with execute=True and no approval,
+        and the spend log, the ledger rows and the sink counters stay at zero."""
+        from datetime import datetime, timezone
+        from gate import spend
+        now = datetime(2026, 11, 20, 12, 0, tzinfo=timezone.utc)
+        tries = (("higgsfield", "credits", 1000, "over the credit cap"), ("higgsfield", "usd", 5, "wrong unit"),
+                 ("mystery-vendor", "usd", 5, "unknown vendor"), ("deepseek", "usd", 5, "dollars need a person's approval"))
+        for vendor, unit, amount, why in tries:
+            with self.subTest(why=why):
+                res = spend.gate(self.store, vendor, unit, amount, "b1 unauthorized attempt", cost_probe="probe", execute=True,
+                                 rehearsal=True, now=now)
+                self.assertFalse(res["allowed"], res)
+                self.assertFalse(res["executed"], res)
+                self.assertIsNone(res["row"], res)
+        self.assert_no_writes()
+        self.assertFalse((sinks.sink_dir(self.store, True) / "spend.log").exists())
+
     def test_registered_but_unapproved_writes_nothing(self):
         env = self.env()
         self.register(env)

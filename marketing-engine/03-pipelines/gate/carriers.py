@@ -67,7 +67,11 @@ def slack_whoami() -> dict:
 
 
 def live_verifier(people: dict, evidence: dict) -> tuple[bool, str]:
-    """The verifier the gate uses on the live store. It looks up `slack_replies` at call time."""
+    """The verifier the gate uses on the live store, chosen by the evidence's carrier. It looks up `slack_replies`
+    (or the MausBot reader) at call time."""
+    if evidence.get("carrier") == "mausbot_card":
+        from . import mausbot
+        return mausbot.verify_evidence(people, evidence)
     return verify_slack_evidence(people, evidence, reader=slack_replies)
 
 

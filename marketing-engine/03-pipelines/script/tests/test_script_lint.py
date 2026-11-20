@@ -65,8 +65,8 @@ def good(**subs) -> str:
     return t
 
 
-def run(text: str, events: set | None = None):
-    return lint.lint_text(text, rules=RULES, claims=CLAIMS, brand=BRAND, known_events=events)
+def run(text: str, events: set | None = None, rules: dict | None = None):
+    return lint.lint_text(text, rules=rules or RULES, claims=CLAIMS, brand=BRAND, known_events=events)
 
 
 def ids(rep) -> set:
@@ -255,11 +255,16 @@ def as_day(n: int, text: str = GOOD) -> str:
 
 
 class MeaganAndWeek(unittest.TestCase):
-    def test_meagan_only_on_day_1_and_66(self):
+    def test_meagan_only_in_the_video_she_said_yes_to(self):
         with_meagan = GOOD.replace("Framing: waist up, window light on the left.", "Framing: Meagan at the desk, window light on the left.")
-        self.assertNotIn("S15", ids(run(with_meagan)))                                  # Day 1: allowed
-        self.assertIn("S15", ids(run(as_day(2, with_meagan))))                          # Day 2: not allowed
-        self.assertIn("S15", ids(run(as_day(8, with_meagan))))                          # Day 8: not allowed either
+        self.assertEqual(lint.meagan_days(RULES), set(), "no yes on record yet: she is in no video")
+        self.assertIn("S15", ids(run(with_meagan)))                                     # Day 1 without her yes: refused
+        said_yes_first = dict(RULES, meagan_on_camera_days=[1])
+        self.assertNotIn("S15", ids(run(with_meagan, rules=said_yes_first)))           # Day 1 with her yes: allowed
+        self.assertIn("S15", ids(run(as_day(2, with_meagan), rules=said_yes_first)))   # Day 2: never
+        self.assertEqual(lint.meagan_days(dict(said_yes_first, meagan_on_camera_days=[1, 66])), {1},
+                         "the first OR the last: at most one video")
+        self.assertEqual(lint.meagan_days(dict(said_yes_first, meagan_on_camera_days=[8])), set(), "Day 8 is neither")
 
     def test_date_must_be_real(self):
         self.assertIn("S01", ids(run(GOOD.replace("date: 2026-11-23", "date: 2026-13-45"))))

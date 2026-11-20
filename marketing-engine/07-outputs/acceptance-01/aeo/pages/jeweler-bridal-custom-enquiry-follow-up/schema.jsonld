@@ -72,10 +72,18 @@
         },
         {
           "@type": "Question",
-          "name": "What does it set up, step by step?",
+          "name": "What does the setup cover?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It starts with three things. DMs, email and the website form land in one place, with who answered and when. A booking page for consults comes with a confirmation and a reminder before the visit. An open quote that goes quiet comes back to your list on a date you set."
+            "text": "DMs, email and the website form land in one place, with who answered and when. A booking page for consults comes with a confirmation and a reminder before the visit. An open quote that goes quiet comes back to your list on a date you set."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does the work run, step by step?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There are five steps, and access is checked before any promise. Zero Sum looks before it touches. Read-only access comes first, and write access comes only for a build you approved. You approve each milestone before it starts. The proposal says what Zero Sum can see."
           }
         },
         {
@@ -83,15 +91,7 @@
           "name": "What does it cost in time and money?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The aim is a working first workflow within four weeks. Dates depend on access to your systems and are set in your quote. Every project gets a fixed quote before work starts. The read-only check is paid at signing and counts toward the fee."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Do I have to change my software?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "You do not have to change software. There is no new system for your staff to learn first. If one of the tools will not allow outside access, the read-only check finds that out before any build starts. Nothing chases a client without your say."
+            "text": "You spend 30 minutes on the first call, then give read-only access, agree the tests the workflow must pass, and approve each milestone. The aim is a working first workflow within four weeks. Dates depend on access to your systems and are set in your quote."
           }
         },
         {
@@ -100,6 +100,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "It is for owner-led jewelers who do bridal and custom work. It is not for a business that wants to replace all its software at once. It is not for a business that wants a fixed price for the whole business before anyone has looked at it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who does the work, and who checks it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Zero Sum is Devin Wiggins, one person accountable from the first call to the handover. Devin scopes, builds and tests each project. AI agents do parts of the build; Devin checks the result before you see it, and you approve what ships."
           }
         },
         {

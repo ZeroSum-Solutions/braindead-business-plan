@@ -1,0 +1,20 @@
+From: Devin Wiggins <devin@sender.invalid>
+To: [Owner Name] <owner@studio.invalid>
+X-Draft-Status: rehearsal
+X-Placeholders: replace addresses and postal line before sending
+Subject: Your studio deserves the best website on the market
+
+Hi [Owner first name],
+
+You wrote on your about page, "[one line from the studio's own about page]". That is exactly the kind of studio we love.
+
+A few friends and I are building a company in public, and we are changing how small businesses work. Our agents find your clients, book them and follow up for you, with no new hires. It is game-changing, and it is revolutionary for studios like yours.
+
+We will build you a stunning website, a portfolio that wins work and a booking page that fills your calendar. It is the best solution you will find anywhere, and it works for everyone.
+
+Small question: do clients book you straight from your site today?
+
+Reply "no thanks" and I will never write again.
+
+Devin Wiggins
+[postal address line]

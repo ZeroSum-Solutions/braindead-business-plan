@@ -1,18 +1,14 @@
 {
-  "closed_findings": [
-    "P13-F2-title-source",
-    "P13-F2-jev-spend",
-    "P13-F2-event"
-  ],
+  "closed_findings": [],
   "effort": "xhigh",
   "id": "F2",
-  "note": "Sol round 1 not clean; one parallel four-reviewer audit (Sol, DeepSeek V4.1 Flash, Gemini 4 Carbon, Grok); one Opus fix round; dispositions in 08-audit/findings.jsonl (P13 rows)",
+  "note": "Sol xhigh read-only review of the final bytes, no findings (transcript t5-F2)",
   "path": "08-audit/checks/F2.py",
-  "review_token": "08-audit/checks/F2.py@534ad32b6e32b161",
-  "reviewed_at": "2026-11-19T18:28:10Z",
+  "review_token": "08-audit/checks/F2.py@f03e5394667c130e",
+  "reviewed_at": "2026-11-20T10:27:22Z",
   "reviewer": "gpt-6.1-sol",
-  "sha256": "534ad32b6e32b161789b8287d3f3c32d76f58abdf351d21e47dea21240de575d",
-  "transcript": "08-audit/checks/reviews/transcripts/round1-FG.md",
-  "transcript_sha256": "f0d0650cc27fae393610b802d55b1deed29b60f0d0dc7cfa7227eca286eb9418",
-  "verdict": "fixed-after-escalation"
+  "sha256": "f03e5394667c130ec10f4cdb85cdeb378512755731989408243f19f110fada23",
+  "transcript": "08-audit/checks/reviews/transcripts/t5-F2.md",
+  "transcript_sha256": "05b6bea1bd60905f0e7fa9c49877569defaff6b5baec919d7206edff98c9aa24",
+  "verdict": "clean"
 }

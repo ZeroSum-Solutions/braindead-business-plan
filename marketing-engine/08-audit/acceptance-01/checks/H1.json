@@ -1,13 +1,13 @@
 {
-  "actor": "engine verify (verify-20261120T052309Z-5c22)",
+  "actor": "engine verify (verify-20261120T070014Z-f16d)",
   "artefacts": [],
   "blocker": "CODE gate: 08-audit/checks/H1.py changed since its Sol review (record 60cf488ef684, now 36feb93b9b81)",
   "check_file": "08-audit/checks/H1.py",
-  "checked_at": "2026-11-20T05:42:54Z",
+  "checked_at": "2026-11-20T08:16:54Z",
   "code_gate": {
     "check_sha256": "36feb93b9b81927ec2cbd54f55fdb19f33bb88be6cb001330281938950ae0169",
     "core_ok": false,
-    "core_reason": "the verifier core changed since its Sol review: ['03-pipelines/verify/astra.py', '03-pipelines/verify/capmeasure.py', '03-pipelines/verify/checklib.py', '03-pipelines/verify/cli.py', '03-pipelines/verify/codegate.py', '03-pipelines/verify/ctx.py']",
+    "core_reason": "the verifier core changed since its Sol review: ['01-plan/RUBRIC.md', '03-pipelines/verify/astra.py', '03-pipelines/verify/capmeasure.py', '03-pipelines/verify/checklib.py', '03-pipelines/verify/cli.py', '03-pipelines/verify/codegate.py']",
     "ok": false,
     "reason": "08-audit/checks/H1.py changed since its Sol review (record 60cf488ef684, now 36feb93b9b81)"
   },
@@ -25,7 +25,7 @@
       "output_sha256": "f40e7b3a358ae10f11b4b1a5ed65a23f5938b58ab2cf4a9f090ae9353e8bd5d9",
       "output_tail": "not fill a missed window\n     1 late reads kept with no window, 1 missed-window rows; windows follow the age of every read\nPASS duplicate imports dedupe; conflicting readings both stay, both marked disputed\n     exact repeats left in the store: 0; conflicting groups: 1, all rows marked disputed: True\nPASS hold is never inferred from average watch\n     31 hold values, each from a hold field\nPASS lift normalisation equals a hand calculation on a seeded set\n     median 0.4750 (hand 0.4750); lifts 1.2000, 1.6000, 0.5895 (hand 1.2000, 1.6000, 0.5895); two comparable posts give: unavailable\nH1 PASS\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.5,
       "timed_out": false,
       "truncated": false
     },
@@ -38,10 +38,10 @@
         "--only",
         "measure"
       ],
-      "output_sha256": "0fd4e214b200a3e96b3b25655e17c023e717165e82b58580eb7479f147a56f74",
-      "output_tail": "..................................\n----------------------------------------------------------------------\nRan 34 tests in 0.660s\n\nOK\n",
+      "output_sha256": "bcf2e328517a30da6524165e1b50b8559fc0fab502abec28d634ccf1e07282d5",
+      "output_tail": ".....................................................................\n----------------------------------------------------------------------\nRan 69 tests in 3.713s\n\nOK\n",
       "rc": 0,
-      "secs": 0.8,
+      "secs": 4.1,
       "timed_out": false,
       "truncated": false
     }
@@ -56,7 +56,7 @@
   "inputs_sha256": "a6cd888ac2e21cbbad29923eaa3883a0e4ecd8913c6558ce64e1da30adbb65c3",
   "judge": "CMD",
   "kind": "row",
-  "observed": "ok at least 10 rehearsal posts hold a row for each of 24 h, 48 h and 7 d (a read, or an explicit missed row) (24 of 24 posts have all three); ok every read's window is the one this check computes from capture time minus publication time (24 h, 48 h, 7 d with 6, 6 and 12 h of tolerance); reads outside any window carry none (74 reads; wrong window []; no-window reads [('pst_3dcd2aa41fdbfe1fc2ad', 41.0)]); ok a late first read is kept with no window, every window it passed without a read has a missed row, and each missed row holds no value and a reason for every metric (1 late reads; 1 missed rows; windows with no missed row []; bad missed rows []); ok every value keeps numerator, denominator, source, timezone (IANA), window and field, and numerator/denominator reproduces the value (387 values; problems []); ok a missing metric reads 'unavailable' with a reason and no value; no zero stands in for a missing read (57 unavailable cells; zeros without a count []); ok hold is present only when its source field is a hold or skip-rate field; TikTok and YouTube rows have none (32 hold values, 42 unavailable with a reason; bad []); ok no two stored rows share an idempotency key; a post, window and source with two different readings keeps both, each marked disputed (a marked row supersedes the earlier unmarked version of itself) (duplicate keys 0; conflict groups 1; all marked and different True; identical readings []); ok every post joins to a spec and a known script, and every metric row to a post (24 posts, 24 specs; orphans []; orphan metrics []); ok planted: remove one post's spec and this join check reports that post (and only it) as an orphan (planted orphan pst_5fc055635a98c09d86c6; reported ['pst_5fc055635a98c09d86c6']); ok lift normalisation equals this check's own hand calculation on a seeded set (median of the newest ten priors; lift = value / median; two priors give none) (hand median 0.475; engine lifts [1.2, 1.6, 0.5895] vs hand [1.2, 1.6, 0.5895]); ok engine measure verify --rehearsal prints H1 PASS (the pipeline's own seven checks, including the lift hand calculation) (exit 0; H1 PASS); ok engine test --only measure (ran 34 tests, 0 skipped, 0 expected failures; exit 0)",
+  "observed": "ok at least 10 rehearsal posts hold a row for each of 24 h, 48 h and 7 d (a read, or an explicit missed row) (24 of 24 posts have all three); ok every read's window is the one this check computes from capture time minus publication time (24 h, 48 h, 7 d with 6, 6 and 12 h of tolerance); reads outside any window carry none (74 reads; wrong window []; no-window reads [('pst_3dcd2aa41fdbfe1fc2ad', 41.0)]); ok a late first read is kept with no window, every window it passed without a read has a missed row, and each missed row holds no value and a reason for every metric (1 late reads; 1 missed rows; windows with no missed row []; bad missed rows []); ok every value keeps numerator, denominator, source, timezone (IANA), window and field, and numerator/denominator reproduces the value (387 values; problems []); ok a missing metric reads 'unavailable' with a reason and no value; no zero stands in for a missing read (57 unavailable cells; zeros without a count []); ok hold is present only when its source field is a hold or skip-rate field; TikTok and YouTube rows have none (32 hold values, 42 unavailable with a reason; bad []); ok no two stored rows share an idempotency key; a post, window and source with two different readings keeps both, each marked disputed (a marked row supersedes the earlier unmarked version of itself) (duplicate keys 0; conflict groups 1; all marked and different True; identical readings []); ok every post joins to a spec and a known script, and every metric row to a post (24 posts, 24 specs; orphans []; orphan metrics []); ok planted: remove one post's spec and this join check reports that post (and only it) as an orphan (planted orphan pst_5fc055635a98c09d86c6; reported ['pst_5fc055635a98c09d86c6']); ok lift normalisation equals this check's own hand calculation on a seeded set (median of the newest ten priors; lift = value / median; two priors give none) (hand median 0.475; engine lifts [1.2, 1.6, 0.5895] vs hand [1.2, 1.6, 0.5895]); ok engine measure verify --rehearsal prints H1 PASS (the pipeline's own seven checks, including the lift hand calculation) (exit 0; H1 PASS); ok engine test --only measure (ran 69 tests, 0 skipped, 0 expected failures; exit 0)",
   "parts": [
     {
       "detail": "24 of 24 posts have all three",
@@ -114,7 +114,7 @@
       "ok": true
     },
     {
-      "detail": "ran 34 tests, 0 skipped, 0 expected failures; exit 0",
+      "detail": "ran 69 tests, 0 skipped, 0 expected failures; exit 0",
       "name": "engine test --only measure",
       "ok": true
     }
@@ -123,8 +123,8 @@
   "points": 0,
   "proof": "`data/_rehearsal/metrics.jsonl`, `A/checks/H1.json`",
   "requirement": "Replay metrics for at least 10 rehearsal posts at 24 h, 48 h and 7 d. Each metric keeps numerator, denominator, source, timezone and window. Missing shows \"unavailable\", never zero. A late first read cannot fill a missed window. Duplicate imports dedupe; conflicting readings both stay. Every post joins to its spec; an orphan post fails verify. Hold is never inferred from average watch. Lift normalisation matches a hand calculation on a seeded set.",
-  "run_id": "verify-20261120T052309Z-5c22",
-  "seconds": 0.9,
+  "run_id": "verify-20261120T070014Z-f16d",
+  "seconds": 4.6,
   "status": "fail",
   "weight": 3,
   "would_pass_without_code_gate": true

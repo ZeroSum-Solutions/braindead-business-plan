@@ -6,7 +6,8 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-SUMMARY = "import post metrics at 24h, 48h and 7d, keep every reading's source, window and timezone; replay rehearsal data"
+SUMMARY = ("collect free public post numbers at 24h, 48h and 7d, import platform exports, record a hand-published post, "
+           "keep every reading's source, window and timezone; replay rehearsal data")
 
 
 def register(parser) -> None:
@@ -27,11 +28,31 @@ def register(parser) -> None:
     p.add_argument("--now", help="ISO time to use as now (default: the clock)")
     p.set_defaults(func=cmd_close)
 
-    p = sub.add_parser("run", help="the scheduled daily step: close every window that is now due, then report what still needs a platform export")
-    p.add_argument("--due", action="store_true", help="only windows that have closed by now (the default and only mode)")
-    p.add_argument("--rehearsal", action="store_true")
+    p = sub.add_parser("run", help="the scheduled step: read the free public numbers of every post with a window open now, "
+                                   "write a capture request where a platform blocks the read, close the windows that passed")
+    p.add_argument("--due", action="store_true", help="only windows that are open or have closed by now (the default and only mode)")
+    p.add_argument("--rehearsal", action="store_true", help="work on the rehearsal tables (never fetches anything)")
+    p.add_argument("--no-fetch", action="store_true", help="do not read public pages; only close windows and settle requests")
+    p.add_argument("--notify", action="store_true", help="post each new capture request to the internal #agent-inbox channel (zs-slack)")
     p.add_argument("--now", help="ISO time to use as now (default: the clock)")
     p.set_defaults(func=cmd_run)
+
+    p = sub.add_parser("fetch", help="read-only probe: print the public numbers of one post URL, store nothing")
+    p.add_argument("url")
+    p.set_defaults(func=cmd_fetch)
+
+    p = sub.add_parser("post-receipt", help="record that an approved, handed-off post was published by hand: join it to its approval, "
+                                            "files, asset versions, account, URL, time and creative fields")
+    p.add_argument("--approval", required=True, help="the consumed approval id (apr_...) or the first 12+ hex of its digest")
+    p.add_argument("--url", required=True, help="the public URL of the post (canonical post URL, not a short link)")
+    p.add_argument("--posted-at", required=True, help="when it went public, timezone-aware (2026-11-20T18:00:00Z)")
+    p.add_argument("--posted-by", required=True, help="the person who published it")
+    p.add_argument("--spec-id", help="fallback when the approved bytes do not join to a spec on their own (recorded as person-supplied)")
+    p.add_argument("--native-id", action="append", default=[], help="another platform id the post is known by (repeatable)")
+    p.add_argument("--rehearsal", action="store_true", help="write to the rehearsal tables")
+    p.add_argument("--dry-run", action="store_true", help="check and print the joined record, write nothing")
+    p.add_argument("--now", help="ISO time to use as now (default: the clock)")
+    p.set_defaults(func=cmd_post_receipt)
 
     p = sub.add_parser("status", help="per post and window: ok, missed, disputed or open")
     p.add_argument("--rehearsal", action="store_true")
@@ -97,23 +118,78 @@ def cmd_close(args) -> int:
 
 
 def cmd_run(args) -> int:
-    """Platforms give no numbers to a script (no API key before launch): a person drops an export and runs `measure import`.
-    This step does the part a schedule can do: write the missed-window row for every window that closed with no
-    in-window reading, and say which windows are open or missed so the Monday review knows what it can trust."""
+    """The scheduled step. Run it at least every 4 hours: the 24h and 48h windows accept a reading only 6h wide and the 7d window 12h.
+    1. read the free public numbers (yt-dlp metadata) of every live post whose window is open and holds no reading yet;
+    2. write ONE capture request for Devin where the platform blocks a script (TikTok, Instagram);
+    3. write the missed-window row for every window that closed with no in-window reading, and settle the requests."""
     from _lib import runlog
     from _lib.data import default_store
-    from measure import store as mstore
+    from measure import collect, fixtures, store as mstore
     store, now = default_store(), _now(args)
-    with runlog.run("measure", "run-due", store=store, rehearsal=args.rehearsal):
+    fetch = not args.no_fetch and not args.rehearsal
+    notify = collect.slack_notifier() if args.notify else None
+    with runlog.run("measure", "run-due", store=store, rehearsal=args.rehearsal) as h:
+        col = (collect.collect_due(store, now, run_id=h.run_id, notify=notify) if fetch
+               else {"attempted": 0, "stored": 0, "blocked": [], "failed": [], "capture_requests": [], "skipped": [],
+                     "settled_requests": []})
         r = mstore.close_windows(store, rehearsal=args.rehearsal, now=now)
+        if not args.rehearsal:
+            col["settled_requests"] = col["settled_requests"] + collect.settle_requests(store, now)
         s = mstore.snapshots(store, rehearsal=args.rehearsal, now=now)
     counts: dict[str, int] = {}
     for wins in s.values():
         for w in wins.values():
             counts[w["state"]] = counts.get(w["state"], 0) + 1
-    print(json.dumps({"missed_rows_written": r["placeholders"], "windows_by_state": counts, "posts": len(s),
-                      "needs_export": counts.get("missed", 0) + counts.get("open", 0),
-                      "invalid_publication_times": r["invalid_posts"]}, indent=1, sort_keys=True))
+    out = {"fetched": fetch, "attempted": col["attempted"], "stored": col["stored"], "blocked": col["blocked"],
+           "failed": col["failed"], "skipped": col["skipped"], "settled_requests": col["settled_requests"],
+           "capture_requests": [{k: c[k] for k in ("post", "window", "closes_at", "path")} for c in col["capture_requests"]],
+           "missed_rows_written": r["placeholders"], "windows_by_state": counts, "posts": len(s),
+           "needs_export": counts.get("missed", 0) + counts.get("open", 0),
+           "invalid_publication_times": r["invalid_posts"], "cadence": "run every 4 hours or less"}
+    if not args.rehearsal:
+        out["fixture_rows_left_out"] = {k: len(v) for k, v in fixtures.excluded(store).items()}
+    print(json.dumps(out, indent=1, sort_keys=True))
+    for c in col["capture_requests"]:
+        print("\n" + c["ask"])
+    return 0
+
+
+def cmd_fetch(args) -> int:
+    from measure import collect
+    from measure.windows import iso
+    try:
+        parsed = collect.parse_post_url(args.url)
+        if parsed is None:
+            print(f"{args.url!r} names no single public post", file=sys.stderr)
+            return 2
+        meta = collect.fetch_metadata(args.url)
+    except collect.FetchError as e:
+        print(json.dumps({"ok": False, "kind": e.kind, "message": e.message}, indent=1))
+        return 1
+    r = collect.reading_from_metadata(meta, platform=parsed[0], native_id=parsed[1], captured_at=iso(datetime.now(timezone.utc)))
+    print(json.dumps({"ok": True, "platform": r.platform, "native_id": r.native_id, "captured_at": r.captured_at, "source": r.source,
+                      "values": r.values, "extra": r.extra, "unavailable": r.unavailable}, indent=1, sort_keys=True, default=str))
+    return 0
+
+
+def cmd_post_receipt(args) -> int:
+    from _lib import runlog
+    from _lib.data import default_store
+    from measure import receipt
+    store = default_store()
+    kw = dict(approval=args.approval, url=args.url, posted_at=args.posted_at, posted_by=args.posted_by, rehearsal=args.rehearsal,
+              spec_id=args.spec_id, extra_native_ids=args.native_id, now=_now(args))
+    try:
+        if args.dry_run:
+            b = receipt.build(store, **kw)
+            print(json.dumps({"dry_run": True, "would_write": b["row"], "spec": b["spec"]["id"], "warnings": b["warnings"]}, indent=1, sort_keys=True))
+            return 0
+        with runlog.run("measure", "post-receipt", store=store, rehearsal=args.rehearsal):
+            out = receipt.record(store, **kw)
+    except receipt.ReceiptRefused as e:
+        print(f"REFUSED: {e}", file=sys.stderr)
+        return 1
+    print(json.dumps(out, indent=1, sort_keys=True))
     return 0
 
 

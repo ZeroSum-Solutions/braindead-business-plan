@@ -2,11 +2,16 @@
 table in the ops PIPELINE.md, asks launchctl whether each label is loaded, reads the persisted state files, reads the `runs` rows of the
 Monday dry run, the alert receipts and the quiet inbox runs, and runs every job's steps through the real parser (`--help`) so a job that
 names a command that does not exist is found here, not at 06:30."""
+import html
 import json
 import os
 import plistlib
 import re
 import shlex
+import subprocess
+import sys
+import urllib.parse
+import urllib.request
 from datetime import date, datetime
 from pathlib import Path
 
@@ -33,11 +38,56 @@ def cal_set(d):
             else ("bad entry", json.dumps(i, sort_keys=True, default=str)) for i in items}
 
 
+def _live_schedule(text, expected):
+    """Compare launchd's registered triggers, not the plist currently on disk."""
+    block = re.search(r"^\tevent triggers = \{\n(.*?)^\t\}", text, re.M | re.S)
+    if not block or expected is None:
+        return False
+    events = re.findall(r"^\t\t[^\n]+ => \{\n(.*?)^\t\t\}", block.group(1), re.M | re.S)
+    calendars, watches = [], []
+    for event in events:
+        stream = re.search(r"^\t\t\tstream = (.+)$", event, re.M)
+        desc = re.search(r"^\t\t\tdescriptor = \{\n(.*?)^\t\t\t\}", event, re.M | re.S)
+        if not stream or not desc:
+            return False
+        body = desc.group(1)
+        if stream.group(1) == "com.apple.launchd.calendarinterval":
+            fields = re.findall(r'^\t{4}"(Weekday|Hour|Minute)" => (\d+)$', body, re.M)
+            if len(fields) != len(body.splitlines()) or len(dict(fields)) != len(fields):
+                return False
+            calendars.append({k: int(v) for k, v in fields})
+        elif stream.group(1) == "com.apple.fsevents.matching":
+            paths = re.fullmatch(r'\t{4}"WatchPaths" => \[\n(.*?)\t{4}\]\n', body, re.S)
+            if not paths:
+                return False
+            entries = re.findall(r'^\t{5}\d+ = "([^"\n]+)"$', paths.group(1), re.M)
+            if len(entries) != len(paths.group(1).splitlines()):
+                return False
+            watches.extend(entries)
+        else:
+            return False
+    want = expected.get("StartCalendarInterval", [])
+    want = want if isinstance(want, list) else [want]
+    interval = re.findall(r"^\trun interval = (.+)$", text, re.M)
+    si = expected.get("StartInterval")
+    return (bool(events) and len(calendars) == len(want) and cal_set(calendars) == cal_set(want)
+            and watches == expected.get("WatchPaths", []) and interval == ([f"{si} seconds"] if si is not None else []))
+
+
 def _iso(s):
     try:
         return datetime.fromisoformat(str(s).replace("Z", "+00:00"))
     except ValueError:
         return None
+
+
+def _when(row):
+    dt = _iso(row.get("finished_at") or row.get("started_at"))
+    return dt.timestamp() if dt and dt.tzinfo else None
+
+
+def _run_key(row):
+    return row.get("run_id"), row.get("step"), row.get("slot_date")
 
 
 def _slot_ok(job, slot, installed):
@@ -64,6 +114,101 @@ def _completion(rows, job):
         if ("complete" in data and data["complete"]) or ("complete" not in data and r.get("status") == "ok"):
             out.append(r)
     return out
+
+
+def _slack_history(oldest, latest):
+    """Fetch raw #agent-alerts messages independently of ops readback; keep the credential in memory."""
+    env = {k: v for k, v in os.environ.items() if k in ("HOME", "PATH", "USER", "LOGNAME", "TMPDIR", "SHELL")}
+    env["PYTHONDONTWRITEBYTECODE"] = "1"
+    try:
+        cp = subprocess.run(["zsvault", "get", "slack_zs_agents_bot"], capture_output=True, text=True,
+                            timeout=30, stdin=subprocess.DEVNULL, env=env)
+    except (OSError, subprocess.SubprocessError):
+        return {}, "Slack credential unavailable"
+    token = cp.stdout.strip() if cp.returncode == 0 else ""
+    if not token or "\n" in token or "\r" in token:
+        return {}, "Slack credential unavailable"
+    found, cursor = {}, ""
+    for _ in range(50):
+        params = {"channel": "C0CGG0R476G", "oldest": oldest, "latest": latest, "inclusive": "true", "limit": "200"}
+        if cursor:
+            params["cursor"] = cursor
+        req = urllib.request.Request("https://slack.com/api/conversations.history?" + urllib.parse.urlencode(params),
+                                     headers={"Authorization": "Bearer " + token}, method="GET")
+        try:
+            with urllib.request.urlopen(req, timeout=20) as response:
+                doc = json.load(response)
+        except (OSError, ValueError):
+            return {}, "Slack history request failed"
+        if not isinstance(doc, dict) or doc.get("ok") is not True or not isinstance(doc.get("messages"), list):
+            return {}, "Slack history did not return messages"
+        for message in doc["messages"]:
+            if not isinstance(message, dict) or not isinstance(message.get("ts"), str) or not isinstance(message.get("text"), str):
+                return {}, "Slack history contains a malformed message"
+            found[message["ts"]] = message["text"]
+        if doc.get("has_more") is not True:
+            return found, None
+        meta = doc.get("response_metadata")
+        next_cursor = meta.get("next_cursor") if isinstance(meta, dict) else None
+        if not isinstance(next_cursor, str) or not next_cursor or next_cursor == cursor:
+            return {}, "Slack history pagination incomplete"
+        cursor = next_cursor
+    return {}, "Slack history pagination limit reached"
+
+
+def _slack_text(text):
+    return re.sub(r"<([a-z][a-z0-9+.-]*://[^|>]+)(\|[^>]*)?>", r"\1", html.unescape(text))
+
+
+def _model_calls(rows, parent):
+    """Count explicit descendants; an overlapping call without ancestry cannot prove zero."""
+    start, end = _iso(parent.get("started_at")), _iso(parent.get("finished_at"))
+    if not parent.get("run_id") or not start or not end or not start.tzinfo or not end.tzinfo or start > end:
+        return None
+    starts = [i for i, r in enumerate(rows) if r.get("pipeline") == "ops" and r.get("event") == "start"
+              and _run_key(r) == _run_key(parent)]
+    stop = next(i for i, r in enumerate(rows) if r is parent)
+    if len(starts) > 1 or (starts and starts[0] >= stop):
+        return None
+    ops_ids = {r.get("run_id") for r in rows if r.get("pipeline") == "ops" and r.get("step") in JOBS
+               and r.get("event") in ("start", "end")}
+    parents = {}
+    for r in rows:
+        for source in (r, r.get("data") or {}):
+            if "parent_run_id" in source:
+                parents.setdefault(r.get("run_id"), []).append(source["parent_run_id"])
+    count = 0
+    for i, r in enumerate(rows):
+        if r.get("event") != "model_call":
+            continue
+        rid, visited, related = r.get("run_id"), set(), None
+        while isinstance(rid, str) and rid and rid not in visited:
+            if rid == parent["run_id"]:
+                related = True
+                break
+            visited.add(rid)
+            refs = parents.get(rid, [])
+            if not refs:
+                if rid in ops_ids:
+                    related = False
+                break
+            if any(ref != refs[0] for ref in refs):
+                break
+            rid = refs[0]
+            if rid is None:                    # explicitly recorded standalone root
+                related = False
+                break
+        if related is True:
+            count += 1
+        elif related is None:
+            if starts and starts[0] < i < stop:
+                return None
+            at = _iso(r.get("created_at") or r.get("finished_at") or r.get("started_at"))
+            if not at or not at.tzinfo:
+                return None
+            if start <= at <= end:
+                return None
+    return count
 
 
 def run(ctx):
@@ -140,6 +285,8 @@ def run(ctx):
             notloaded.append(j)
         elif facts.get("path") != str(inst) or facts.get("program") != engine_bin or lc_args != [engine_bin, "ops", "run", j]:
             notloaded.append(f"{j} loaded from {facts.get('path')} running {facts.get('program')} {lc_args}")
+        elif not _live_schedule(lc.out, expected):
+            notloaded.append(f"{j} live triggers differ from its expected schedule")
         if not inst.is_file():
             badinst.append(j)
             continue
@@ -155,12 +302,13 @@ def run(ctx):
         elif expected is not None and d != expected:
             diff = sorted(k for k in set(d) | set(expected) if d.get(k) != expected.get(k))
             badinst.append(f"{j} differs from its 02-stack/launchd template in {diff[:4]}")
-    parts.append(("launchctl print (run here) shows all nine labels loaded in gui/<uid>, each from its ~/Library/LaunchAgents plist, running `<this root>/bin/engine ops run <job>`", not notloaded, f"not loaded or loaded from elsewhere {notloaded[:3]}"))
+    parts.append(("launchctl print (run here) shows all nine labels loaded in gui/<uid>, each from its ~/Library/LaunchAgents plist, running `<this root>/bin/engine ops run <job>` with the expected live calendar, watch and interval triggers", not notloaded, f"not loaded, wrong root or wrong live schedule {notloaded[:3]}"))
     parts.append(("the installed plists in ~/Library/LaunchAgents lint, run `<this root>/bin/engine ops run <job>` and equal the 02-stack/launchd template filled for this root (same schedule, no Disabled)", not badinst and not wrongroot, f"missing or bad {badinst[:3]}; wrong argv {wrongroot}"))
 
     # persisted state (path derived here without creating it)
     sd = Path(os.environ["ZS_OPS_STATE_DIR"]) if os.environ.get("ZS_OPS_STATE_DIR") else home / ".local" / "state" / "zs-agent-business" / "ops" / rid
-    runs = [r for r in ctx.jsonl("data/runs.jsonl") if r.get("pipeline") == "ops"]
+    all_runs = ctx.jsonl("data/runs.jsonl")
+    runs = [r for r in all_runs if r.get("pipeline") == "ops"]
     st, nowm = {}, []
     for j in JOBS:
         p = sd / f"{j}.json"
@@ -174,27 +322,31 @@ def run(ctx):
             st.pop(j)
             continue
         inst_at = _iso(st[j].get("installed_at"))
+        closed = _completion(runs, j)
         if not inst_at:
-            nowm.append(f"{j} installed_at {st[j].get('installed_at')!r}")
+            durable = [r for r in closed if r.get("run_id") and r.get("status") in ("ok", "skipped") and _when(r) is not None]
+            backed = (bool(durable) and st[j].get("seen") == {k: True for r in durable for k in (r.get("data") or {}).get("seen_add", [])}
+                      if j == "cut" else any(r.get("slot_date") == st[j].get("watermark") for r in durable))
+            if st[j].get("installed_at") is not None or not backed:
+                nowm.append(f"{j} has no install time or durable recovery evidence")
         if j == "cut":
             if not isinstance(st[j].get("seen", {}), dict):
                 nowm.append("cut seen is not a per-drop key map")
+            elif st[j].get("seen", {}) != {k: True for r in closed for k in (r.get("data") or {}).get("seen_add", [])}:
+                nowm.append("cut seen differs from durable completion keys")
             continue
         wm = st[j].get("watermark")
         if not wm or not _slot_ok(j, wm, inst_at):
             nowm.append(f"{j} watermark {wm!r} is not a {j} slot key")
             continue
-        comp = {r.get("slot_date") for r in _completion(runs, j) if r.get("slot_date")}
-        if st[j].get("watermark_at") or st[j].get("last_success_at"):
-            # a run moved the watermark: it must be the newest slot a real (not dry, not drill) run closed
-            if wm != max(comp, default=None):
-                nowm.append(f"{j} watermark {wm} is not the newest closed slot {max(comp, default=None)}")
-        elif inst_at and str(wm)[:10] > inst_at.date().isoformat():
+        comp = {r.get("slot_date") for r in closed if r.get("slot_date")}
+        if wm != max(comp, default=None):
+            nowm.append(f"{j} watermark {wm} is not the newest durable baseline/completion slot {max(comp, default=None)}")
+        elif not (st[j].get("watermark_at") or st[j].get("last_success_at")) and inst_at and str(wm)[:10] > inst_at.date().isoformat():
             nowm.append(f"{j} install-baseline watermark {wm} is after the install day")
-    parts.append(("each job has a persisted state file with an installed_at time and a watermark that is a real slot key of that job and either the install baseline or the newest slot a real run closed in the runs table (cut keeps per-drop keys)", len(st) == 9 and not nowm, f"state dir {sd.name}; problems {nowm[:4]}"))
+    parts.append(("each job has a persisted state file with an installed_at time or durable recovery evidence, and a watermark that is a real slot key of that job and either the install baseline or the newest slot a real run closed in the runs table (cut keeps per-drop keys)", len(st) == 9 and not nowm, f"state dir {sd.name}; problems {nowm[:4]}"))
 
     # runs rows
-    mcalls = {r.get("run_id") for r in ctx.jsonl("data/runs.jsonl") if r.get("event") == "model_call"}
     wk = [r for r in runs if r.get("step") == "week" and (r.get("data") or {}).get("dry_run") and not (r.get("data") or {}).get("note")]
     pairs = []
     for r in wk:
@@ -202,64 +354,76 @@ def run(ctx):
             continue
         rid_ = r.get("run_id")
         s0 = [x for x in wk if x.get("event") == "start" and x.get("run_id") == rid_ and x.get("slot_date") == r.get("slot_date")]
-        if (rid_ and s0 and r.get("status") == "ok" and (r.get("data") or {}).get("model_calls") == 0 and rid_ not in mcalls
+        if (rid_ and s0 and r.get("status") == "ok" and (r.get("data") or {}).get("model_calls") == 0 and _model_calls(all_runs, r) == 0
                 and _slot_ok("week", r.get("slot_date"), None)):
             pairs.append(rid_)
     wm = (st.get("week") or {}).get("watermark")
     parts.append(("the Monday job's dry run wrote runs rows (a start and an end under one run id, same Monday slot, status ok, dry_run true, zero model calls and no model_call row)", bool(pairs),
                   f"{len(pairs)} complete dry runs of {len([r for r in wk if r.get('event') == 'end'])} dry end rows; slots {sorted({r.get('slot_date') for r in wk})}"))
-    # the dry run must not have moved the watermark: the week watermark is either the install baseline (no run wrote it)
-    # or the newest slot a real run closed (checked above); a later real success may move it
-    wkst = st.get("week") or {}
-    wm_by_run = bool(wkst.get("watermark_at") or wkst.get("last_success_at"))
+    # Baselines are durable completion rows too; state timestamps cannot excuse an unrecorded advance.
     week_comp = {r.get("slot_date") for r in _completion(runs, "week") if r.get("slot_date")}
     parts.append(("a dry run left the week watermark alone (the watermark is the install baseline or the newest slot a real run closed, never a dry-run slot alone)",
-                  bool(wm) and _slot_ok("week", wm, None) and (not wm_by_run or wm == max(week_comp, default=None)),
-                  f"week watermark {wm}; written by a run {wm_by_run}; real closed slots {sorted(week_comp)[-2:]}"))
+                  bool(wm) and _slot_ok("week", wm, None) and wm == max(week_comp, default=None),
+                  f"week watermark {wm}; durable baseline/completion slots {sorted(week_comp)[-2:]}"))
     receipts = [(r, (r.get("data") or {}).get("alert")) for r in runs if (r.get("data") or {}).get("note") == "alert receipt"]
     alert_src = ctx.text("03-pipelines/ops/alert.py")
     to_alerts = bool(re.search(r'"--every", str\(every\), "alerts", message\]', alert_src))
-    badrec, nolog, sent, skips = [], [], [], []
-    newest_drill = None
+    failures = {_run_key(r): r for r in runs if r.get("event") == "end" and r.get("status") == "failed"
+                and not any((r.get("data") or {}).get(k) for k in ("dry_run", "step_done", "note", "baseline"))}
+    badrec, nolog, sent, skips, covered = [], [], [], [], set()
     for r, a in receipts:
         line = a.get("line") if isinstance(a, dict) else None
         if not isinstance(line, str) or not line.strip() or "\n" in line or "\r" in line:
             badrec.append(f"{r.get('run_id')}: no single-line text")
             continue
         detail = str(a.get("detail", ""))
-        if a.get("sent") is True and re.fullmatch(r"posted ts=\d+\.\d+", detail.strip()):
-            sent.append((r, a))
-        elif a.get("sent") is False and re.fullmatch(r"skipped \(sent within \d+s\)", detail.strip()):
-            skips.append((r, a))
-            continue
-        else:
+        posted = a.get("sent") is True and re.fullmatch(r"posted ts=\d+\.\d+", detail.strip())
+        suppressed = a.get("sent") is False and detail.strip() == "skipped (sent within 21600s)"
+        if not posted and not suppressed:
             badrec.append(f"{r.get('run_id')}: sent {a.get('sent')} {detail[:40]}")
             continue
-        m = re.search(r"\| log (/\S+\.log)$", line)
-        lp = Path(m.group(1)) if m else None
+        _, delimiter, log_path = line.rpartition(" | log ")
+        lp = Path(log_path) if delimiter and log_path.startswith("/") and log_path.endswith(".log") else None
         gone = not lp or not lp.is_file() or lp.stat().st_size == 0
-        names_job = f"job {r.get('step')} failed for slot {r.get('slot_date')}:" in line
-        if line.startswith("[drill]"):
-            newest_drill = (r, gone or not names_job)    # rows are in time order: the last one wins
-        elif gone or not names_job:
-            nolog.append(line[:60])
-    if newest_drill and newest_drill[1]:
-        nolog.append("newest drill log missing or empty")
-    parts.append(("failure alerts go to #agent-alerts (alert.py sends to the alerts channel) and every receipt either posted (sent true, a Slack ts) or was a rate-limit skip; each is a single line that names its job, slot and a non-empty log file that exists",
-                  to_alerts and bool(sent) and not nolog and not badrec, f"{len(receipts)} receipts, {len(sent)} sent with ts, {len(skips)} rate-limit skips; bad receipts {badrec[:2]}; missing logs {nolog[:2]}; alerts channel in alert.py {to_alerts}"))
-    # P13-J1-7: a receipt is a claim; Slack is the proof. `ops readback` asks conversations.history (read only) for each sent ts.
+        key, when = _run_key(r), _when(r)
+        failure = failures.get(key)
+        drill = bool(((failure or {}).get("data") or {}).get("drill"))
+        prefix = ("[drill] " if drill else "") + f"ZAB engine job {r.get('step')} failed for slot {r.get('slot_date')}: "
+        if gone:
+            nolog.append(f"{r.get('run_id')}: log missing or empty")
+        if (not all(key) or not failure or key in covered or not line.startswith(prefix) or gone
+                or str(lp) != failure.get("log_path") or when is None):
+            badrec.append(f"{r.get('run_id')}: receipt does not validate a unique failed run and its log")
+            continue
+        if suppressed and (drill or not any(
+                _run_key(prev)[1:] == key[1:] and not a0["line"].startswith("[drill]")
+                and 0 <= when - _when(prev) < 21600 for prev, a0 in sent)):
+            badrec.append(f"{r.get('run_id')}: suppression has no prior same-slot post within the window")
+            continue
+        (sent if posted else skips).append((r, a))
+        covered.add(key)
+    missing_alerts = sorted(str(k[0]) for k in failures.keys() - covered)
+    parts.append(("failure alerts go to #agent-alerts (alert.py sends to the alerts channel) and every failed run has a matching validated posted receipt or a suppression justified by a prior same-slot post; every receipt is a single line naming its job, slot and matching non-empty log file",
+                  to_alerts and bool(sent) and not nolog and not badrec and not missing_alerts,
+                  f"{len(receipts)} receipts, {len(sent)} sent with ts, {len(skips)} justified skips; bad receipts {badrec[:2]}; missing logs {nolog[:2]}; failures without receipts {missing_alerts[:3]}; alerts channel in alert.py {to_alerts}"))
+    # P13-J1-7: both the CLI and its receipt summaries need independent Slack evidence.
     rb = ctx.engine("ops", "readback", "--json", timeout=120, cache=False)
     try:
         rbd = json.loads(rb.stdout)
         rbd = rbd if isinstance(rbd, dict) else {}
     except ValueError:
         rbd = {}
+    stamps = [a["detail"].strip().removeprefix("posted ts=") for _, a in sent]
+    messages, slack_error = _slack_history(min(stamps), max(stamps)) if stamps else ({}, "no sent receipts")
+    matched = sum(_slack_text(messages[ts]) == a["line"]
+                  for ts, (_, a) in zip(stamps, sent) if ts in messages)
     parts.append(("every sent alert receipt is read back from Slack #agent-alerts (conversations.history by ts, run here with the bot token from ZS Vault): the message exists and carries the receipt's line",
-                  rbd.get("verified") is True and rbd.get("matched") == len(sent) and len(sent) > 0,
-                  f"readback rc {rb.rc}; {rbd.get('matched')} of {rbd.get('receipts')} receipts matched in Slack; receipts here {len(sent)}; problems {str(rbd.get('problems'))[:160]}"))
+                  rb.ok and rbd.get("verified") is True and rbd.get("matched") == rbd.get("receipts") == len(sent)
+                  and rbd.get("problems") == [] and len(sent) > 0 and not slack_error and matched == len(sent),
+                  f"readback rc {rb.rc}; independent Slack matches {matched}/{len(sent)}; problems {slack_error or 'none'}"))
     drills = [a for _, a in sent if a.get("line", "").startswith("[drill]")]
     parts.append(("at least one alert came from the forced-failure drill (tagged [drill]), proving the path without a real failure", bool(drills), f"{len(drills)} drill lines"))
-    # one alert per slot: a real slot that failed more than once posted once and then was skipped within the window
+    # Retries inside the window of the last post must be suppressed; later failures may post again.
     by_slot = {}
     for r, a in sent + skips:
         if a.get("line", "").startswith("[drill]"):
@@ -267,17 +431,26 @@ def run(ctx):
         by_slot.setdefault((r.get("step"), r.get("slot_date")), []).append((r, a))
     dup, repeated = [], 0
     for k, rows in by_slot.items():
-        if len(rows) > 1:
-            repeated += 1
-        posted = sorted(_iso(r.get("finished_at") or r.get("started_at")) or datetime.min for r, a in rows if a.get("sent") is True)
-        if any((b - a_).total_seconds() < 21600 for a_, b in zip(posted, posted[1:])):
-            dup.append(f"{k[0]} {k[1]}")
-    parts.append(("a repeated failure of the same slot is rate-limited: no real slot posted twice within the window, and a slot that failed again has a 'skipped (sent within ...)' receipt",
-                  not dup and (bool(skips) or repeated == 0), f"{len(skips)} suppressed; {repeated} real slots failed more than once; posted twice {dup[:3]}"))
+        last_post = None
+        for r, a in sorted(rows, key=lambda pair: _when(pair[0])):
+            when = _when(r)
+            if last_post is not None and when - last_post < 21600:
+                repeated += 1
+                if a.get("sent") is not False:
+                    dup.append(f"{k[0]} {k[1]}")
+            if a.get("sent") is True:
+                last_post = when
+    parts.append(("a repeated failure of the same slot is rate-limited: no real slot posted twice within six hours, and every retry within that window has a justified 'skipped (sent within ...)' receipt",
+                  not dup and repeated == len(skips), f"{len(skips)} suppressed; {repeated} retries within the window; posted twice {dup[:3]}"))
     quiet = [r for r in runs if r.get("step") == "inbox" and r.get("event") == "end"
              and any(s.get("status") == "quiet_skip" for s in (r.get("data") or {}).get("steps", []))]
-    qbad = [r.get("run_id") for r in quiet if (r.get("data") or {}).get("model_calls") != 0 or r.get("run_id") in mcalls]
-    parts.append(("quiet inbox scans are recorded (the model step is quiet_skip) with model_calls 0 and no model_call row under the same run id", bool(quiet) and not qbad, f"{len(quiet)} quiet runs; bad {qbad[:2]}"))
+    qbad = []
+    for r in quiet:
+        calls = _model_calls(all_runs, r)
+        recorded = (r.get("data") or {}).get("model_calls")
+        if recorded != 0 or calls != 0:
+            qbad.append(f"{r.get('run_id')}: recorded {recorded}, recounted {calls if calls is not None else 'unresolved ancestry/interval'}")
+    parts.append(("quiet inbox scans are recorded (the model step is quiet_skip) with model_calls 0 and zero model_call rows recounted across parent and child run IDs during each scan", bool(quiet) and not qbad, f"{len(quiet)} quiet runs; bad {qbad[:2]}"))
 
     # steps resolve against the real parser
     jobs = ctx.engine("ops", "jobs", "--json", timeout=60)
@@ -333,13 +506,22 @@ def run(ctx):
         last = ends[-1] if ends else None
         if last and last.get("status") not in ("ok", "skipped"):
             failing.append(f"{j} ({last.get('status')})")
-    stat = ctx.engine("ops", "status", "--json", timeout=60)
+    # The status CLI's state.load normally mkdirs via _path; substitute a read-only path before calling it.
+    status_code = """import sys
+from pathlib import Path
+from types import SimpleNamespace
+sys.path.insert(0, str(Path(sys.argv[1]) / "03-pipelines"))
+from ops import cli, state
+state._path = lambda root, job: Path(sys.argv[2]) / (job + ".json")
+raise SystemExit(cli._status_cmd(SimpleNamespace(jobs=[], now=None, json=True)))
+"""
+    stat = ctx.sh([sys.executable, "-B", "-c", status_code, str(root), str(sd)], timeout=60, cache=False)
     try:
         sj = {j["job"]: j for j in json.loads(stat.out).get("jobs", []) if isinstance(j, dict)}
     except (ValueError, KeyError, AttributeError):
         sj = {}
     parts.append(("no job's latest real run (recomputed from data/runs.jsonl) ends in anything but ok or skipped (a job that fails every time is alerting correctly but is not a working job)", not failing, f"failing now: {failing}"))
-    parts.append(("`engine ops status` exits 0 (all nine loaded, linted, pointing at this root)", stat.ok and set(sj) == set(JOBS) and all(v.get("loaded") and v.get("plist_lint") and v.get("points_at_this_root") for v in sj.values()), f"exit {stat.rc}"))
+    parts.append(("`engine ops status` with read-only state paths exits 0 (all nine loaded, linted, pointing at this root)", stat.ok and set(sj) == set(JOBS) and all(v.get("loaded") and v.get("plist_lint") and v.get("points_at_this_root") for v in sj.values()), f"exit {stat.rc}"))
     tv = ctx.engine("test", "--only", "ops", "-v", timeout=900)
     mt = re.search(r"Ran (\d+) tests?", tv.out)
     nt = int(mt.group(1)) if mt else 0
@@ -347,4 +529,13 @@ def run(ctx):
     skipped = re.search(r"skipped=(\d+)", tv.out)
     parts.append(("engine test --only ops -v: at least 30 tests, none skipped, and the named idempotence, catch-up-once, quiet-scan, alert, drill, dry-run and lost-state tests each ran and passed here",
                   tv.ok and nt >= 30 and not skipped and not missing, f"ran {nt} tests; exit {tv.rc}; skipped {skipped.group(1) if skipped else 0}; named tests not passing {missing[:3]}"))
+    probe = Path(__file__).resolve().parents[1] / "gate-tests/fixes/test_j1_sol_findings.py"
+    ctx.sha(probe)
+    catchup = ctx.sh([sys.executable, "-B", "-c",
+                     "import runpy, sys; p = sys.argv.pop(1); runpy.run_path(p, run_name='__main__')",
+                     str(probe), "JobCatchUp", "-v"], timeout=120, cache=False)
+    missing = [j for j in JOBS if not re.search(rf"^test_{j}_catches_up_once \(.*\) \.\.\. ok$", catchup.out, re.M)]
+    parts.append(("each of the nine jobs catches up once within its configured window (cut consumes settled drops), persists its completion and repeats without steps or rows in an isolated temporary root; no child, alert or network call is allowed",
+                  catchup.ok and not missing and not re.search(r"skipped=|\.\.\. skipped", catchup.out),
+                  f"exit {catchup.rc}; per-job tests not passing {missing}"))
     return ctx.all_of(parts)

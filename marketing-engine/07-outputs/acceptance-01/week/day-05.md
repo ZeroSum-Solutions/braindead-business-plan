@@ -12,51 +12,48 @@ ending_known: true
 ---
 
 ## Hook
-Picture: Close shot of a laptop screen showing the scan output list, with a hand scrolling through the saved lines.
+Picture: Close-up of the laptop screen showing the intel run output: the list of outliers and the saved lines.
 On-screen text: "Saving 81 lines, copying zero"
 First line: "Saving 81 lines, copying zero"
 
 ## Script
 Saving 81 lines, copying zero.
-(to camera) We're three friends building an AI business in public.
+We're three friends building a company in public, one video a day.
 We scanned public short-video channels for outliers.
-That's a video that beat its own channel's median upload.
-Our first run found 59 of them.
-From those, we saved 81 lines: 59 titles and 22 first description lines.
-They're shapes to study, never to copy.
-(beat) Here's what made us doubt it a bit.
-These are titles and description lines.
-They're not spoken openings we checked.
+An outlier is a video that beat its own channel's median upload.
+The first run found 59.
+We kept their lines as shapes to study, never to copy.
+They're titles and description lines.
+We haven't checked what anyone says out loud.
+So we doubt a title tells the whole story.
 
 ## Cuts
-0:00 screen capture of the output list, hook on screen. 0:03 cut to a builder at the laptop, saying who we are. 0:08 back to the screen for what an outlier is. 0:15 scroll the saved lines while the numbers are said. 0:26 builder to camera for the doubt. 0:33 hold on the builder for the closing question. 0:38 end.
+0:00-0:06 close-up of the laptop screen showing the intel run output: the list of outliers and the saved lines (under 'Saving 81 lines, copying zero' and 'We're three friends building a company in public'). 0:06-0:16 phone close-up of the laptop screen scrolling the outlier list slowly, count of 59 visible (under 'We scanned public short-video channels' through 'The first run found 59'). 0:16-0:25 phone close-up of the saved lines: the totals first, then a few readable lines with creator, channel and product names hidden (under 'We kept their lines' through 'We haven't checked what anyone says out loud'). 0:25-0:33 face-to-camera of a builder at the desk, scrolling the results on the laptop (under 'So we doubt a title tells the whole story'). 0:33-0:38 back to the phone close-up of the saved lines (under the closing question).
 
 ## On-screen text
-0:00 Saving 81 lines, copying zero
-0:08 Outlier: a video that beat its own channel's median
-0:15 59 outliers found
-0:19 59 titles and 22 first description lines
-0:23 Shapes to study, never to copy
-0:28 Titles and description lines, not spoken openings
+0:04 Day 5
+0:16 59 titles + 22 first description lines
+0:33 When you tap a short video, what pulls you in first: the title or the first words out loud?
 
 ## Ending
-Line: "When you study another channel, where do you draw the line between learning from it and copying it?"
+Line: "When you tap a short video, what pulls you in first: the title or the first words out loud?"
 
 ## Caption
-We scanned public short-video channels for outliers and saved 81 lines to study, not to copy.
+We scanned public short-video channels for outliers and saved 81 lines as shapes to study, never to copy.
 
 ## Check before posting
-- The numbers on screen match the run output: 59 outliers, 81 lines, 59 titles and 22 first description lines.
-- No channel name, creator name or video title from the scan is readable in the screen capture.
-- No product name, company name or person outside the three builders appears in any shot, and Meagan is not in any shot.
+- The numbers on screen match the intel run output: 59 outliers, 81 saved lines, 59 titles and 22 first description lines.
+- The final spoken question matches the last on-screen text word for word.
+- No channel name, creator name or product name is readable in the screen capture.
+- Nobody is on camera except the builder at the laptop.
 
 ## Shots
-Framing: Vertical 9:16. Screen capture fills the frame for the scan output shots. Builder shots are medium close-up at the laptop, eye level.
-Location: The team's usual desk with the laptop, no logos or other screens visible.
+Framing: Vertical 9:16. Laptop screen fills the frame for the phone close-ups. Face-to-camera of the builder at the desk for the scrolling shot.
+Location: The builder's desk, with the laptop showing the intel run output.
 Capture: vertical 9:16, 4K, 30 fps
 Shot list:
-1. Screen capture of the intel run output listing the outliers and the saved lines, with the counts visible.
-2. Builder scrolling the scan output at the laptop, over the shoulder, with channel names blurred or cropped out.
-3. Builder to camera saying the line about who we are.
-4. Builder to camera for the doubt about titles and description lines.
-5. Builder to camera for the closing question, held a beat after the last word.
+1. Close-up of the laptop screen showing the intel run output: the list of outliers and the saved lines (first frame, hold about 6 seconds).
+2. Phone close-up of the laptop screen scrolling the outlier list slowly, with the count of 59 visible.
+3. Phone close-up of the saved lines: show the totals of 59 titles and 22 first description lines, then scroll through a few readable lines with creator, channel and product names hidden.
+4. Face-to-camera of a builder at the desk, scrolling the results on the laptop.
+5. Return to the phone close-up of the saved lines for the closing question.

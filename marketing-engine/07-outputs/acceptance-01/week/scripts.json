@@ -3,10 +3,10 @@
   "days": [
     {
       "critique": {
-        "accepted": 6,
-        "carbon_findings": 8,
-        "rejected": 9,
-        "sol_findings": 7
+        "accepted": 0,
+        "carbon_findings": 6,
+        "rejected": 14,
+        "sol_findings": 8
       },
       "day": 1,
       "event_id": "evt_73cc1d1c898db01a450e",
@@ -15,8 +15,8 @@
       "hook": "A daily record, not a launch.",
       "lint_ok": true,
       "pillar": "story",
-      "script_id": "scr_25b1646d22cf6cc18437",
-      "sha256": "be8c7767b6c2d480199a9cb480748dcad12bc82ce69f930baa8800d3d6b0b425",
+      "script_id": "scr_5fd73f72bd77b13f3c1f",
+      "sha256": "3050aa0067ab137ceab7dd71c3a2ef3e4b91f3e4d9ec8d2a05b5517d44935a7a",
       "stats": {
         "day": 1,
         "ending_known": false,
@@ -30,19 +30,19 @@
         "hook_words": 6,
         "pillar": "story",
         "words": {
-          "body": 62,
-          "max_total": 73,
-          "min_total": 72
+          "body": 85,
+          "max_total": 103,
+          "min_total": 96
         }
       },
       "title": "Day 1 of 58 Starts Now",
-      "version": 6
+      "version": 8
     },
     {
       "critique": {
-        "accepted": 0,
-        "carbon_findings": 7,
-        "rejected": 15,
+        "accepted": 5,
+        "carbon_findings": 4,
+        "rejected": 7,
         "sol_findings": 8
       },
       "day": 2,
@@ -52,8 +52,8 @@
       "hook": "A second AI found 14 problems.",
       "lint_ok": true,
       "pillar": "build",
-      "script_id": "scr_edd72db4091afa1cefee",
-      "sha256": "31df8cdc0b100e800a71ac7a3dc5f439d8112e53e6f2fd2eeb25e30a46e8962a",
+      "script_id": "scr_e747e2dd95ad761836f8",
+      "sha256": "7bb9e801527899fb495ecdbbcf3d5de3ea0829c137e3b5589f8ff7e5a574153a",
       "stats": {
         "day": 2,
         "ending_known": true,
@@ -67,20 +67,20 @@
         "hook_words": 6,
         "pillar": "build",
         "words": {
-          "body": 81,
-          "max_total": 99,
-          "min_total": 99
+          "body": 82,
+          "max_total": 95,
+          "min_total": 95
         }
       },
       "title": "A Second AI Found 14 Problems",
-      "version": 4
+      "version": 6
     },
     {
       "critique": {
-        "accepted": 9,
-        "carbon_findings": 7,
-        "rejected": 5,
-        "sol_findings": 7
+        "accepted": 5,
+        "carbon_findings": 5,
+        "rejected": 8,
+        "sol_findings": 8
       },
       "day": 3,
       "event_id": "evt_8ec1d87f2667228d0b21",
@@ -89,8 +89,8 @@
       "hook": "Our test app became the product.",
       "lint_ok": true,
       "pillar": "decisions",
-      "script_id": "scr_4752e8b1c325aa98564f",
-      "sha256": "7b19c866feb946c240f656bad68ad383e2c554b661c09e2c4ec8c6f0996040b9",
+      "script_id": "scr_6f26ed9a4c7f1b1192d7",
+      "sha256": "2c92a83ecb48842ddc0bca11023b44bebbddfa7fe7f4bc54e180a371e57132d1",
       "stats": {
         "day": 3,
         "ending_known": true,
@@ -105,18 +105,18 @@
         "pillar": "decisions",
         "words": {
           "body": 85,
-          "max_total": 98,
-          "min_total": 98
+          "max_total": 100,
+          "min_total": 100
         }
       },
       "title": "We Reversed Our Canvas Decision",
-      "version": 3
+      "version": 5
     },
     {
       "critique": {
-        "accepted": 4,
-        "carbon_findings": 6,
-        "rejected": 10,
+        "accepted": 6,
+        "carbon_findings": 5,
+        "rejected": 7,
         "sol_findings": 8
       },
       "day": 4,
@@ -126,8 +126,8 @@
       "hook": "No studio, just three builders.",
       "lint_ok": true,
       "pillar": "human",
-      "script_id": "scr_15cefdd5aa4326aa7e44",
-      "sha256": "c880d0d7213dbd7d3be2db63417793839727da809e81ee8402e641dd4708e20c",
+      "script_id": "scr_b9f4609d973a58cb4f0b",
+      "sha256": "7c7540ce0e8354495609a236c030c68f3935ed81391cf02b34f37ca2163aa251",
       "stats": {
         "day": 4,
         "ending_known": true,
@@ -141,20 +141,20 @@
         "hook_words": 5,
         "pillar": "human",
         "words": {
-          "body": 34,
-          "max_total": 44,
-          "min_total": 44
+          "body": 36,
+          "max_total": 43,
+          "min_total": 43
         }
       },
       "title": "No Studio, Just Builders",
-      "version": 3
+      "version": 5
     },
     {
       "critique": {
-        "accepted": 0,
-        "carbon_findings": 5,
-        "rejected": 11,
-        "sol_findings": 6
+        "accepted": 5,
+        "carbon_findings": 4,
+        "rejected": 4,
+        "sol_findings": 5
       },
       "day": 5,
       "event_id": "evt_53c54a3a3f88714dc1c1",
@@ -163,8 +163,8 @@
       "hook": "Saving 81 lines, copying zero",
       "lint_ok": true,
       "pillar": "build",
-      "script_id": "scr_c9fb2a1450d365215941",
-      "sha256": "e02ed53afc57a1c7d9faac2ab82270ed164ec9440334e15b602ad3369b98324c",
+      "script_id": "scr_83c0fe03b5a1c34b67f9",
+      "sha256": "7b24f21214caf319286e2d8229ee252ff00eb751fb25e065f31df1b44a5455ee",
       "stats": {
         "day": 5,
         "ending_known": true,
@@ -178,20 +178,20 @@
         "hook_words": 5,
         "pillar": "build",
         "words": {
-          "body": 78,
-          "max_total": 96,
-          "min_total": 96
+          "body": 74,
+          "max_total": 93,
+          "min_total": 93
         }
       },
       "title": "59 Outliers, Zero Copying",
-      "version": 4
+      "version": 6
     },
     {
       "critique": {
-        "accepted": 7,
-        "carbon_findings": 5,
-        "rejected": 4,
-        "sol_findings": 6
+        "accepted": 5,
+        "carbon_findings": 3,
+        "rejected": 5,
+        "sol_findings": 7
       },
       "day": 6,
       "event_id": "evt_265aa43562923246f2a7",
@@ -200,8 +200,8 @@
       "hook": "Our refund has one catch.",
       "lint_ok": true,
       "pillar": "decisions",
-      "script_id": "scr_9b10f8a1dae67b6d55e0",
-      "sha256": "dd1bc60965f62fea4e861882b55a645e57ce8ef8a9d0ea4f0a61302e4b0fb424",
+      "script_id": "scr_238a0ad07bd0657334ad",
+      "sha256": "9f88db16124624599f6b8375c2358a979154bcbd7b3a23963147a5998b156edb",
       "stats": {
         "day": 6,
         "ending_known": true,
@@ -215,20 +215,20 @@
         "hook_words": 5,
         "pillar": "decisions",
         "words": {
-          "body": 54,
-          "max_total": 70,
-          "min_total": 70
+          "body": 56,
+          "max_total": 65,
+          "min_total": 65
         }
       },
       "title": "No Free Trial, Here's Why",
-      "version": 3
+      "version": 5
     },
     {
       "critique": {
         "accepted": 0,
-        "carbon_findings": 7,
-        "rejected": 12,
-        "sol_findings": 5
+        "carbon_findings": 5,
+        "rejected": 13,
+        "sol_findings": 8
       },
       "day": 7,
       "event_id": "evt_4f6f9ff1e60372842f82",
@@ -237,8 +237,8 @@
       "hook": "Soft launch first, public later.",
       "lint_ok": true,
       "pillar": "story",
-      "script_id": "scr_1a67f5b3681fba7dd98d",
-      "sha256": "09fdad6390d03cad5db91d30fecae6dfaa4274d8d0bce88646c10ab5af61bab8",
+      "script_id": "scr_b7e3aee8b08ebf72ab4a",
+      "sha256": "99420c4bda3ad702c13e709464224388d47e318d272662a8131aca8aa7767972",
       "stats": {
         "day": 7,
         "ending_known": false,
@@ -252,20 +252,20 @@
         "hook_words": 5,
         "pillar": "story",
         "words": {
-          "body": 83,
-          "max_total": 100,
-          "min_total": 98
+          "body": 76,
+          "max_total": 97,
+          "min_total": 96
         }
       },
       "title": "Three Stages to Jan 27",
-      "version": 3
+      "version": 5
     },
     {
       "critique": {
-        "accepted": 0,
+        "accepted": 12,
         "carbon_findings": 8,
-        "rejected": 19,
-        "sol_findings": 11
+        "rejected": 8,
+        "sol_findings": 12
       },
       "day": 8,
       "event_id": "evt_080adf69b3f62bb79744",
@@ -274,8 +274,8 @@
       "hook": "How do three people stay aligned?",
       "lint_ok": true,
       "pillar": "human",
-      "script_id": "scr_84e5239b06d220c326aa",
-      "sha256": "40b7da2669963c19214db10d9eccb93b22b19f62da821b2d6ec63a6b3e9a738e",
+      "script_id": "scr_cef6599b44850105de4d",
+      "sha256": "23abf95928fbb421a144857d25b214c18c084c9dce0845b8fcdbf4f2b644313a",
       "stats": {
         "day": 8,
         "ending_known": false,
@@ -289,13 +289,13 @@
         "hook_words": 6,
         "pillar": "human",
         "words": {
-          "body": 171,
-          "max_total": 194,
-          "min_total": 190
+          "body": 161,
+          "max_total": 179,
+          "min_total": 178
         }
       },
       "title": "Week One Recap: Our Rhythm",
-      "version": 3
+      "version": 5
     }
   ],
   "first_day": 1,

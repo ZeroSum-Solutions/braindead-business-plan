@@ -3,49 +3,29 @@
   "merged": {
     "accepted": [
       {
-        "applied_text": "So it has to become lightweight.",
-        "finding": "f2",
-        "from": "sol"
-      },
-      {
-        "applied_text": "We wrote that rule and reversed it the same day, in the same decision log.",
-        "finding": "f3",
-        "from": "sol"
-      },
-      {
-        "applied_text": "We wrote that rule and reversed it the same day, in the same decision log.",
-        "finding": "f6",
-        "from": "carbon"
-      },
-      {
-        "applied_text": "Tomorrow it matters more, because we use this canvas to market ourselves too.",
-        "finding": "f2",
-        "from": "carbon"
-      },
-      {
-        "applied_text": "The decision log shot frames only D11 (dated 2026-11-17, showing both the reversal and 'private prototype, never sold') with surrounding rows cropped out and no names of products, companies, tools or testers visible.",
+        "applied_text": "Both notes carry the same date.",
         "finding": "f3",
         "from": "carbon"
       },
       {
-        "applied_text": "Phone close-up of one existing canvas interaction, from the builder's input to the visible response, at normal speed.",
-        "finding": "f6",
-        "from": "sol"
-      },
-      {
-        "applied_text": "Tight phone shot of decision log entry D11 on the laptop screen showing the reversal, held steady for two seconds.",
+        "applied_text": "It has to become lightweight.",
         "finding": "f4",
         "from": "carbon"
       },
       {
-        "applied_text": "0:17 canvas prototype on laptop screen while listing what it now has to do. 0:24 builder at the laptop, same-day reversal.",
+        "applied_text": "Tomorrow, a Thanksgiving look at how we film. What do you think we film with?",
+        "finding": "f1",
+        "from": "carbon"
+      },
+      {
+        "applied_text": "Close shot of a cropped or filtered view showing only the 2026-11-17 dates and non-naming lines from both entries",
         "finding": "f5",
         "from": "carbon"
       },
       {
-        "applied_text": "The laptop screen shot of the canvas shows no product, company, tool or client names, no ticket numbers and no prices.",
+        "applied_text": "Screen capture of one working canvas action from start to finish, steady pace",
         "finding": "f7",
-        "from": "carbon"
+        "from": "sol"
       }
     ],
     "hook_change_refused": {
@@ -53,32 +33,47 @@
       "why": "8 words (need 2 to 6)"
     },
     "merged_by": "claude-opus-5-5",
-    "reason": "Both reviewers showed the hook overstated the fact (the sheet says 'part of the product'), so the hook is corrected everywhere, the unsupported expectation line and the filming tease are removed, and the tomorrow's-stakes ending is kept using only words already in the sheet.",
+    "reason": "The hook, the unsupported reaction, the vague 'get light' and the name-exposing log shot are fixed, while the day's tomorrow ending is kept with its unsupported claims trimmed.",
     "rejected": [
       {
-        "finding": "f1",
-        "from": "sol",
-        "reason": "the merge editor named this change but its words are not in the final script"
-      },
-      {
-        "finding": "f1",
+        "finding": "f2",
         "from": "carbon",
         "reason": "the merge editor named this change but its words are not in the final script"
       },
       {
+        "finding": "f1",
+        "from": "sol",
+        "reason": "The overstatement is real and is fixed with carbon f2's wording, which keeps the hook's shape and matches the script line 'Now the canvas is part of the product'."
+      },
+      {
+        "finding": "f2",
+        "from": "sol",
+        "reason": "The house rules require this introduction on every day other than Day 1, and the editor may not add new evidence; the line stays unchanged."
+      },
+      {
+        "finding": "f3",
+        "from": "sol",
+        "reason": "The unsupported line is removed per carbon f3; the replacement 'That changed what we had to build' adds a claim of its own that the sheet does not state."
+      },
+      {
         "finding": "f4",
         "from": "sol",
-        "reason": "The day's ending type is tomorrow's stakes, and a closing question would change it; the unsupported Thanksgiving and filming tease is removed under carbon f2 instead."
+        "reason": "Same problem as carbon f4, which is applied; 'become lightweight' keeps the sense of a change that 'get light' carried."
       },
       {
         "finding": "f5",
         "from": "sol",
-        "reason": "A question on screen would clash with the kept tomorrow's-stakes ending; the 0:30 text now reads 'Used to market ourselves too' under carbon f2."
+        "reason": "The day's ending type is a tomorrow ending for a known next topic and must be kept; the unsupported 'No studio, no director' is cut instead, which also shortens the ending to fit."
       },
       {
-        "finding": "f7",
+        "finding": "f6",
         "from": "sol",
-        "reason": "D01 names tools and companies, so showing two excerpts breaks the no-names rule; D11 alone carries the date and the reversal, per carbon f3, and the hold is two seconds to fit the 0:28 to 0:30 cut."
+        "reason": "The date line is the spoken proof that matches the 0:13 on-screen text and the shared-date shot, and the fix asks for a canvas action the sheet does not name."
+      },
+      {
+        "finding": "f8",
+        "from": "sol",
+        "reason": "The ending keeps its question, so the last on-screen text 'What do you think we film with?' already matches the spoken ending."
       }
     ]
   },
@@ -90,127 +85,101 @@
           "supported_by": "none"
         },
         {
-          "claim": "We're three friends building an AI business in public.",
+          "claim": "We're three friends building a company in public, one video a day.",
           "supported_by": "none"
         },
         {
-          "claim": "Our canvas started as a private test app.",
+          "claim": "Our canvas started as a private app.",
           "supported_by": "D01"
         },
         {
-          "claim": "Never to be sold.",
+          "claim": "Study and testing only, never sold.",
           "supported_by": "D01"
         },
         {
-          "claim": "Just for study and testing.",
-          "supported_by": "D01"
+          "claim": "Then, the same day, we reversed that.",
+          "supported_by": "D01, D11"
         },
         {
-          "claim": "That same day, we reversed it.",
-          "supported_by": "D11"
+          "claim": "Both notes carry the same date.",
+          "supported_by": "D01, D11"
         },
         {
-          "claim": "Now it's part of the product.",
-          "supported_by": "D11"
+          "claim": "Decision log, 2026-11-17",
+          "supported_by": "D01, D11"
         },
         {
-          "claim": "So it has to get light.",
-          "supported_by": "D11"
-        },
-        {
-          "claim": "And it has to do everything a business needs to market itself.",
-          "supported_by": "D11"
-        },
-        {
-          "claim": "Websites, video, 3D.",
-          "supported_by": "D11"
-        },
-        {
-          "claim": "Not only code for sites.",
-          "supported_by": "D11"
-        },
-        {
-          "claim": "Honestly, we didn't expect to flip that fast.",
+          "claim": "Honestly, that surprised us.",
           "supported_by": "none"
         },
         {
-          "claim": "Same day, same log.",
+          "claim": "Now the canvas is part of the product.",
           "supported_by": "D11"
         },
         {
-          "claim": "Tomorrow, a quick Thanksgiving look at how we film.",
-          "supported_by": "none"
-        },
-        {
-          "claim": "No studio, no director.",
-          "supported_by": "none"
-        },
-        {
-          "claim": "we use this canvas to market ourselves too.",
+          "claim": "It has to get light.",
           "supported_by": "D11"
         },
         {
-          "claim": "Screen capture of the canvas in use, light and responsive.",
+          "claim": "And it has to do what a business needs to market itself.",
+          "supported_by": "D11"
+        },
+        {
+          "claim": "Websites, video and 3D, not only code for sites.",
+          "supported_by": "D11"
+        },
+        {
+          "claim": "We use it to market ourselves too.",
+          "supported_by": "D11"
+        },
+        {
+          "claim": "Tomorrow, a Thanksgiving look at how we film. No studio, no director.",
           "supported_by": "none"
         },
         {
-          "claim": "The decision log entry on screen shows both notes with the same date and no names of products, companies, tools or testers.",
-          "supported_by": "none"
+          "claim": "We wrote down that our canvas would never be sold. The same day, we reversed it.",
+          "supported_by": "D01, D11"
         }
       ],
       "family": "google",
       "findings": [
         {
-          "fix": "Our test app became part of the product",
+          "fix": "Have you ever reversed a call the same day you wrote it down?",
           "id": "f1",
-          "problem": "Overstates D11 and gives the speaker an untrue first line: D11 says the canvas 'IS part of the product', not the whole product, and this contradicts line 7 ('Now it's part of the product.') and the caption.",
-          "quote": "Our test app became the product",
+          "problem": "Violates two house rules: it is an unrelated tease at the end that breaks the single thread about the canvas decision, and it introduces claims not in FACTS ('how we film', 'No studio, no director'). Update the 0:33 on-screen text to match.",
+          "quote": "Tomorrow, a Thanksgiving look at how we film. No studio, no director. What do you think we film with?",
           "severity": "block"
         },
         {
-          "fix": "0:30 Used to market ourselves too\n\n## Ending\nLine: \"We use this canvas to market ourselves too, so our own marketing depends on it.\"",
+          "fix": "Our test app became part of the product.",
           "id": "f2",
-          "problem": "Violates house rules and pacing: 'Thanksgiving', 'how we film', 'no studio', and 'no director' are absent from FACTS (moving a film-only location note into speech and inventing details), 'how we film' is an unrelated tease poorly glued onto D11, and 24 words across three sentences cannot be spoken naturally in the 5-second 0:30-0:35 window.",
-          "quote": "0:30 Tomorrow, how we film\n\n## Ending\nLine: \"Tomorrow, a quick Thanksgiving look at how we film. No studio, no director. It matters, because we use this canvas to market ourselves too.\"",
-          "severity": "block"
+          "problem": "Overstates D11, which says the canvas is part of the product rather than the entire product, and contradicts line 8 ('Now the canvas is part of the product.').",
+          "quote": "Our test app became the product.",
+          "severity": "warn"
         },
         {
-          "fix": "- The decision log shot frames only D11 (dated 2026-11-17, showing both the reversal and 'private prototype, never sold') with surrounding rows cropped out and no names of products, companies, tools or testers visible.",
+          "fix": "Both notes carry the same date.",
           "id": "f3",
-          "problem": "Impossible without either violating the no-product/company-names rule or doctoring the log: D01 and D11 are ten rows apart and D01 names Excalidraw, Higgsfield, HyperFrames, Kie, Savee, Rebrand, and Paper. D11 alone has the date, the reversal, and 'private prototype, never sold' with zero forbidden names.",
-          "quote": "- The decision log entry on screen shows both notes with the same date and no names of products, companies, tools or testers.",
-          "severity": "block"
+          "problem": "'Honestly, that surprised us.' is not supported by FACTS and reads as filler the speaker may not be able to say as true about a decision they made themselves.",
+          "quote": "Both notes carry the same date.\nHonestly, that surprised us.",
+          "severity": "warn"
         },
         {
-          "fix": "1. Phone shot over the builder's hands onto the laptop screen showing the early canvas prototype in use.\n2. Builder at the laptop, looking at the screen.\n3. Tight phone shot of decision log entry D11 on the laptop screen showing the reversal, held steady for two seconds.\n4. Builder at the laptop for the same-day reversal line, one take.\n5. Laptop and hands for the closing stakes line.",
+          "fix": "It has to become lightweight.",
           "id": "f4",
-          "problem": "Shot 1 requires a desktop screen capture rather than filming on a phone in one session (conflicting with the 9:16 phone framing) and assumes the canvas is already 'light and responsive' when D11 only says it must become lightweight; Shot 3's 3-second hold conflicts with the 2-second 0:28-0:30 cut; Shot 5 references the unsupported tomorrow tease.",
-          "quote": "1. Screen capture of the canvas in use, light and responsive.\n2. Builder at the laptop, looking at the screen.\n3. Decision log entry showing the reversal, held steady for three seconds.\n4. Builder at the laptop for the didn't-expect-it line, one take.\n5. Laptop and hands for the closing line about t",
+          "problem": "'Get light' is vague to an everyday stranger (sounds like brightness or physical weight) and obscures D11's actual term ('lightweight').",
+          "quote": "It has to get light.",
           "severity": "warn"
         },
         {
-          "fix": "0:17 early canvas prototype on laptop screen while listing what it now has to do. 0:24 builder at the laptop, same-day reversal.",
+          "fix": "3. Close shot of a cropped or filtered view showing only the 2026-11-17 dates and non-naming lines from both entries",
           "id": "f5",
-          "problem": "D11 states that lightweight performance and websites, video, and 3D are what the canvas must become, not features already built and filmable in use.",
-          "quote": "0:17 canvas in use, light, websites, video, 3D. 0:24 builder at the laptop, didn't expect it.",
+          "problem": "D01 and D11 are ten entries apart, and D01 contains multiple person and product names (Devin, Mish, Excalidraw, Higgsfield, HyperFrames, Kie, Savee, Rebrand, Paper), so filming both raw entries in one readable phone shot conflicts with the rule against showing product or person names.",
+          "quote": "3. Close shot of both log entries, the shared date 2026-11-17 in frame",
           "severity": "warn"
-        },
-        {
-          "fix": "We wrote that rule and reversed it the same day, in the same decision log.",
-          "id": "f6",
-          "problem": "'Didn't expect to flip that fast' is not in FACTS, saying 'same log' out loud without introducing a decision log confuses an everyday stranger, and '(Hold on the decision log entry.)' puts an edit direction inside the spoken Script section.",
-          "quote": "Honestly, we didn't expect to flip that fast.\nSame day, same log.\n(Hold on the decision log entry.)",
-          "severity": "warn"
-        },
-        {
-          "fix": "- The laptop screen shot of the canvas shows no product, company, tool or client names, no ticket numbers and no prices.",
-          "id": "f7",
-          "problem": "Refers to a desktop screen capture rather than a phone-filmed laptop shot.",
-          "quote": "- The canvas screen capture shows no product, company, tool or client names, no ticket numbers and no prices.",
-          "severity": "nit"
         }
       ],
-      "model": "gemini-4-carbon-high",
+      "model": "gemini-4-neon-medium",
       "verdict": "block"
     },
     "sol": {
@@ -220,23 +189,31 @@
           "supported_by": "none"
         },
         {
-          "claim": "We're three friends building an AI business in public.",
+          "claim": "We're three friends building a company in public, one video a day.",
           "supported_by": "none"
         },
         {
-          "claim": "Our canvas started as a private test app.",
+          "claim": "Our canvas started as a private app.",
           "supported_by": "D01"
         },
         {
-          "claim": "Never to be sold. Just for study and testing.",
+          "claim": "Study and testing only, never sold.",
           "supported_by": "D01"
         },
         {
-          "claim": "That same day, we reversed it.",
+          "claim": "Then, the same day, we reversed that.",
           "supported_by": "D01, D11"
         },
         {
-          "claim": "Now it's part of the product.",
+          "claim": "Both notes carry the same date.",
+          "supported_by": "D01, D11"
+        },
+        {
+          "claim": "Honestly, that surprised us.",
+          "supported_by": "none"
+        },
+        {
+          "claim": "Now the canvas is part of the product.",
           "supported_by": "D11"
         },
         {
@@ -244,83 +221,90 @@
           "supported_by": "D11"
         },
         {
-          "claim": "It has to do everything a business needs to market itself: websites, video, 3D, not only code for sites.",
+          "claim": "And it has to do what a business needs to market itself.",
           "supported_by": "D11"
         },
         {
-          "claim": "We didn't expect to flip that fast.",
-          "supported_by": "none"
+          "claim": "Websites, video and 3D, not only code for sites.",
+          "supported_by": "D11"
         },
         {
-          "claim": "Same day, same log.",
+          "claim": "We use it to market ourselves too.",
+          "supported_by": "D11"
+        },
+        {
+          "claim": "We wrote down that our canvas would never be sold. The same day, we reversed it.",
           "supported_by": "D01, D11"
         },
         {
-          "claim": "Tomorrow, a quick Thanksgiving look at how we film.",
+          "claim": "Decision log, 2026-11-17",
+          "supported_by": "D01, D11"
+        },
+        {
+          "claim": "Tomorrow, a Thanksgiving look at how we film.",
           "supported_by": "none"
         },
         {
           "claim": "No studio, no director.",
-          "supported_by": "none"
-        },
-        {
-          "claim": "We use this canvas to market ourselves too.",
-          "supported_by": "D11"
-        },
-        {
-          "claim": "The canvas is light and responsive.",
           "supported_by": "none"
         }
       ],
       "family": "openai",
       "findings": [
         {
-          "fix": "Our test app became part of the product.",
+          "fix": "We wrote “never sold.” Then reversed it that day.",
           "id": "f1",
-          "problem": "The hook overstates the decision: the canvas became part of the product. A generic canvas shot also gives a stranger little immediate evidence of the reversal.",
+          "problem": "The hook skips the actual decision moment and overstates it. D11 makes the canvas part of the product; it does not establish that the app became the whole product or that implementation is complete. The on-screen hook repeats this overstatement.",
           "quote": "Our test app became the product.",
           "severity": "warn"
         },
         {
-          "fix": "The decision: make it lightweight, with websites, video and 3D.",
+          "fix": "We're three friends building a company in public, one video a day.",
           "id": "f2",
-          "problem": "A stranger may read 'light' as brightness. The following exhaustive feature list sounds like a broad delivery promise unless clearly framed as the decision's scope.",
-          "quote": "So it has to get light.",
+          "problem": "This supplies the required early introduction, but neither fact verifies the people, relationship or posting schedule. The house rules require this introduction while also requiring every factual detail to come from the facts. Retain it only after adding supporting evidence.",
+          "quote": "We're three friends building a company in public, one video a day.",
           "severity": "warn"
         },
         {
-          "fix": "Both decisions have the same date.",
+          "fix": "That changed what we had to build.",
           "id": "f3",
-          "problem": "The facts establish the reversal, not anyone's expectations. The speaker cannot claim this shared reaction from the supplied evidence.",
-          "quote": "Honestly, we didn't expect to flip that fast.",
+          "problem": "Neither fact records anyone's reaction. The speaker cannot claim a shared feeling from this evidence.",
+          "quote": "Honestly, that surprised us.",
           "severity": "warn"
         },
         {
-          "fix": "We use this canvas to market ourselves too. What does that mean it needs first?",
+          "fix": "It has to be lightweight.",
           "id": "f4",
-          "problem": "The filming episode, holiday timing and absence of a director are unsupported. The tease changes the subject, and this 30-word ending cannot land naturally in its five-second slot.",
-          "quote": "Tomorrow, a quick Thanksgiving look at how we film. No studio, no director. It matters, because we use this canvas to market ourselves too.",
+          "problem": "A stranger may hear lighting or visual appearance. The developer needs the actual requirement: lightweight software.",
+          "quote": "It has to get light.",
           "severity": "warn"
         },
         {
-          "fix": "What does it need first?",
+          "fix": "How do we keep it lightweight with all that in it?",
           "id": "f5",
-          "problem": "This repeats the unsupported, unrelated tease and would conflict with the revised spoken ending.",
-          "quote": "Tomorrow, how we film",
+          "problem": "The facts support neither the filming setup nor the promised next episode. The tease leaves the decision thread, and guessing equipment supplies little stake. The existing script plus ending is roughly 145 words, requiring about 250 words per minute in 35 seconds; the ending alone cannot fit naturally into the final five seconds.",
+          "quote": "Tomorrow, a Thanksgiving look at how we film. No studio, no director. What do you think we film with?",
           "severity": "warn"
         },
         {
-          "fix": "Phone close-up of one existing canvas interaction, from the builder's input to the visible response, at normal speed.",
+          "fix": "The same day's second note reverses the first.",
           "id": "f6",
-          "problem": "Lightweight operation is a requirement, not a verified result. The shot list is otherwise achievable in one phone session, but it should specify an actual interaction so developers can see work.",
-          "quote": "Screen capture of the canvas in use, light and responsive.",
+          "problem": "These lines repeat the same proof. The developer sees requirements but no concrete work beyond an unspecified canvas recording. Use the saved time to show one identifiable action already available in the app.",
+          "quote": "Then, the same day, we reversed that.\nBoth notes carry the same date.",
           "severity": "warn"
         },
         {
-          "fix": "Phone close-up of the two dated decision excerpts, with names covered. Hold each excerpt legibly for three seconds.",
+          "fix": "Phone screen recording: show one working canvas action from start to finish. Before filming the laptop, prepare excerpts of both decision entries with names redacted and their shared date visible.",
           "id": "f7",
-          "problem": "A phone shot of two full notes is unlikely to be readable in three seconds. Named tools and companies in the source also require careful framing.",
-          "quote": "Decision log entry showing the reversal, held steady for three seconds.",
+          "problem": "This is phone-filmable in one desk session, but too vague to demonstrate real work. The log shots also risk exposing names present in D01. Specify the action and prepare a truthful, redacted excerpt before filming.",
+          "quote": "Screen capture of the canvas in use, steady pace",
+          "severity": "warn"
+        },
+        {
+          "fix": "0:30 How do we keep it lightweight with all that in it?",
+          "id": "f8",
+          "problem": "This must change with the revised ending. The posting checklist also demands that the last on-screen text match the spoken ending, which it currently does not do in full.",
+          "quote": "0:33 What do you think we film with?",
           "severity": "nit"
         }
       ],

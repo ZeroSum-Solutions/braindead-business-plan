@@ -8,7 +8,7 @@
     "value": {
       "type": "number",
       "title": "Final count (a real number from a log or the repo)",
-      "default": 41,
+      "default": 30,
       "minimum": 0,
       "maximum": 99999,
       "multipleOf": 1
@@ -16,7 +16,7 @@
     "label": {
       "type": "string",
       "title": "What was counted (no currency, no percentages, no results)",
-      "default": "checks run",
+      "default": "checks passed",
       "maxLength": 32
     },
     "from": {

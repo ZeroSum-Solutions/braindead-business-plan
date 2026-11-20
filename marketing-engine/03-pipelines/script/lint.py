@@ -10,7 +10,7 @@ layout). The checks, each with a stable id so a failure can be fixed and tested 
   S05 hook starts on the moment (no hello, no label) S12 `## Shots` has framing, location and capture settings
   S06 word count is inside the format's range        S13 two possible endings when the real one is unknown
   S07 on-screen text is plain (no emoji, no shout)   S14 critique.json from Sol and Carbon, every finding decided
-  S15 Meagan is on camera only on Day 1 and Day 66   (cuts and shots name nobody else's camera rule)
+  S15 Meagan is on camera only in the one consented video (first or last)   (cuts and shots name nobody else's camera rule)
 
 `lint_text` is the whole gate for one file's text. `lint_file` adds the event check (S10 against data/events.jsonl)
 and the critique check (S14, `week/day-NN/critique.json`).
@@ -65,6 +65,14 @@ class Report:
 # ---- config ------------------------------------------------------------------------------------------------
 def load_rules() -> dict:
     return json.loads((HERE / "rules.json").read_text("utf-8"))
+
+
+def meagan_days(rules: dict) -> set[int]:
+    """The days Meagan may be on camera: those a person recorded her yes for, inside the first or the last video,
+    at most one of them (ZAB-3 correction). Empty, so fail closed, until she says yes."""
+    may = set(rules.get("meagan_on_camera_may_be", [1, 66]))
+    days = [d for d in rules.get("meagan_on_camera_days", []) if d in may]
+    return set(days[:1])
 
 
 def load_claims(root: Path | None = None) -> dict:
@@ -440,13 +448,15 @@ def lint_text(text: str, *, rules: dict | None = None, claims: dict | None = Non
         if len(ends) > 1:
             F.append(Finding("S13", "ending_known is true but there are several endings; keep one `Line:`"))
 
-    # S15 Meagan is on camera only on the days the people policy names (Day 1 and Day 66)
-    allowed_days = set(rules.get("meagan_on_camera_days", [1, 66]))
+    # S15 Meagan is on camera only in the one video she said yes to (the first or the last; rules.json)
+    allowed_days = meagan_days(rules)
     if stats.get("day") not in allowed_days:
         for sec_name in ("cuts", "shots"):
             if re.search(r"\bmeagan\b", p.sections.get(sec_name, ""), re.I):
+                where = (f"Day {' and Day '.join(str(d) for d in sorted(allowed_days))}" if allowed_days
+                         else "no video until she says yes to the first or the last one")
                 F.append(Finding("S15", f"`## {sec_name.title()}` puts Meagan in the picture on Day {stats.get('day')}; she is on camera only on "
-                                        f"Day {' and Day '.join(str(d) for d in sorted(allowed_days))}"))
+                                        f"{where}"))
     return Report(path, F, stats)
 
 

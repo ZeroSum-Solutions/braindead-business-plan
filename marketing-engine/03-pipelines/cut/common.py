@@ -35,20 +35,75 @@ def day_tag(day: int | str) -> str:
     return f"{int(day):02d}"
 
 
+LANE_ENV = "ZS_CUT_LANE"
+DEFAULT_OUT = "acceptance-01"
+
+
+def lane() -> str | None:
+    """The cut lane (`engine cut --lane NAME`, env ZS_CUT_LANE). None is the acceptance lane (the paths below as they
+    always were). A named lane keeps real footage apart from the acceptance rehearsal: its raw files, renders and packs
+    live under their own folder, so a real Day 1 never touches the rehearsal Day 1."""
+    v = os.environ.get(LANE_ENV, "").strip()
+    if not v or v == DEFAULT_OUT:
+        return None
+    if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,39}", v):
+        raise CutError(f"lane {v!r}: use lower-case letters, digits and dashes (at most 40)")
+    return v
+
+
+PRIVATE_LANE = re.compile(r"real-footage(-[a-z0-9-]+)?")
+LOCAL_ONLY_ENV = "ZS_CUT_LOCAL_ONLY"
+
+
+def is_private_source(src_doc: dict) -> bool:
+    """Every source that is not the synthetic rehearsal (phone footage, an assembly of phone clips, anything unknown) is a
+    person's real recording: it never leaves this computer and never lands in a git-eligible lane."""
+    return (src_doc or {}).get("kind") != "internal_rehearsal"
+
+
+def require_private_lane(what: str) -> str:
+    """Real footage lives only in a `real-footage` lane, whose media .gitignore keeps out of git (proxies included)."""
+    ln = lane()
+    if not ln or not PRIVATE_LANE.fullmatch(ln):
+        raise CutError(f"{what}: real footage goes only in a private lane: pass --lane real-footage (or real-footage-<name>); "
+                       f"lane {ln or DEFAULT_OUT!r} is git-eligible")
+    return ln
+
+
+class force_local_only:
+    """Inside this block the cut sends nothing off this computer (no Jev frame check, no model take choice)."""
+
+    def __enter__(self):
+        self._old = os.environ.get(LOCAL_ONLY_ENV)
+        os.environ[LOCAL_ONLY_ENV] = "1"
+        return self
+
+    def __exit__(self, *exc):
+        if self._old is None:
+            os.environ.pop(LOCAL_ONLY_ENV, None)
+        else:
+            os.environ[LOCAL_ONLY_ENV] = self._old
+        return False
+
+
 def raw_dir(day, root: Path | None = None) -> Path:
-    return (root or engine_root()) / "assets" / "raw" / f"day-{day_tag(day)}"
+    base = (root or engine_root()) / "assets" / "raw"
+    ln = lane()
+    return (base / ln if ln else base) / f"day-{day_tag(day)}"
 
 
 def work_dir(day, version: int, root: Path | None = None) -> Path:
-    return (root or engine_root()) / "assets" / "renders" / f"day-{day_tag(day)}" / f"v{version}"
+    base = (root or engine_root()) / "assets" / "renders"
+    ln = lane()
+    return (base / ln if ln else base) / f"day-{day_tag(day)}" / f"v{version}"
 
 
 def pack_dir(day, version: int, root: Path | None = None) -> Path:
-    return (root or engine_root()) / "07-outputs" / "acceptance-01" / f"day{day_tag(day)}" / f"v{version}"
+    return day_out_dir(day, root) / f"v{version}"
 
 
 def day_out_dir(day, root: Path | None = None) -> Path:
-    return (root or engine_root()) / "07-outputs" / "acceptance-01" / f"day{day_tag(day)}"
+    return (root or engine_root()) / "07-outputs" / (lane() or DEFAULT_OUT) / f"day{day_tag(day)}"
 
 
 def sh(argv: list[str], *, timeout: float | None = None, check: bool = False, **kw) -> subprocess.CompletedProcess:

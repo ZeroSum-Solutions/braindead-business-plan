@@ -26,7 +26,8 @@ Soft launch to friends and family is Thursday 2027-01-14 (Day 53). The go/no-go 
 
 - Days 1 to 8 take pillar, format and title from the linted scripts. Days 9 to 66 follow a weekday pillar rotation, at most 2 days of one pillar per week.
 - Hours per full week: Devin 40, Alex 15, Meagan 15 (ZAB-46 minimums). The final partial week (Mon to Wed) must be at least the prorated share and not above the target.
-- Meagan is on camera only on Day 1 and Day 66. Alex's other business never appears.
+- Meagan is on camera only in the first or the last video, and only the one she said yes to (`script/rules.json`
+  `meagan_on_camera_days`, empty until a person records her yes). Alex's other business never appears.
 - Every row names a known ZAB ticket (from `plane/zab-keys.json` plus ZAB-45, ZAB-51, ZAB-53). Links point at the team's private Plane.
 - Plan only: nothing here posts, sends or spends.
 

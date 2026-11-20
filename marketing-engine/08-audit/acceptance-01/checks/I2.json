@@ -1,13 +1,13 @@
 {
-  "actor": "engine verify (verify-20261120T052309Z-5c22)",
+  "actor": "engine verify (verify-20261120T070014Z-f16d)",
   "artefacts": [],
-  "blocker": "script/day1-who-we-are: newest blind verdict passes when this check recomputes it from the pack (mean 4.4+, dimensions 4.0+, candidate strictly above comparison and all three slop controls, three families, candidate bytes unchanged) and every ballot cites each of the six dimensions plus one last-third observation: day1-who-we-are-r4: recomputed; failures ['carbon: mean 3.3333 is below 4.4', 'carbon: dimension below 4: opening_clarity, visual_continuity, phone_readability, pacing_structure']; judges failing ['carbon', 'grok', 'opus', 'sol']; families passing []; citation gaps []; ballots 4; the pack was judged by ['carbon', 'grok', 'opus', 'sol'], not every active judge ['grok', 'opus', 'sol']; email/email-warm: newest blind verdict passes when this check recomputes it from the pack (mean 4.4+, dimensions 4.0+, candidate strictly above comparison and all three slop controls, three families, candidate bytes unchanged) and every ballot cites each of the six dimensions plus one last-third observation: email-warm-r13: cannot recompute: JudgeError: email has only 2 active family(ies); at least 3 are needed; failures []; judges failing []; families passing []; citation gaps []; ballots 3; the shipped bytes of 07-outputs/acceptance-01/email/warm.eml changed since the panel judged them; email/email-cold: newest blind verdict passes when this check recomputes it from the pack (mean 4.4+, dimensions 4.0+, candidate strictly above comparison and all three slop controls, three families, c",
+  "blocker": "script/day1-who-we-are: newest blind verdict passes when this check recomputes it from the pack (mean 4.4+, dimensions 4.0+, candidate strictly above comparison and all three slop controls, three families, candidate bytes unchanged) and every ballot cites each of the six dimensions plus one last-third observation: day1-who-we-are-r5: the key of this pack is not opened (verdicts not locked); failures []; judges failing []; families passing []; citation gaps []; ballots 3; candidate ? is not the shipped week/day-01\\.md; email/email-warm: newest blind verdict passes when this check recomputes it from the pack (mean 4.4+, dimensions 4.0+, candidate strictly above comparison and all three slop controls, three families, candidate bytes unchanged) and every ballot cites each of the six dimensions plus one last-third observation: email-warm-r14: the key of this pack is not opened (verdicts not locked); failures []; judges failing []; families passing []; citation gaps []; ballots 3; candidate ? is not the shipped email/warm\\.eml; email/email-cold: newest blind verdict passes when this check recomputes it from the pack (mean 4.4+, dimensions 4.0+, candidate strictly above comparison and all three slop controls, three families, candidate bytes unchanged) and every ballot cites each of the six dimensions plus one last-third observation: email-cold-r14: the key of this pack is not opened (verdicts not locked); failures []; judges failing []; families passing []; citation gaps []; ballots",
   "check_file": "08-audit/checks/I2.py",
-  "checked_at": "2026-11-20T05:43:08Z",
+  "checked_at": "2026-11-20T08:18:33Z",
   "code_gate": {
     "check_sha256": "ae954c5b0f964f923b61f69e9a5913ca8493a7ddb00c4b7d031748a886000c2f",
     "core_ok": false,
-    "core_reason": "the verifier core changed since its Sol review: ['03-pipelines/verify/astra.py', '03-pipelines/verify/capmeasure.py', '03-pipelines/verify/checklib.py', '03-pipelines/verify/cli.py', '03-pipelines/verify/codegate.py', '03-pipelines/verify/ctx.py']",
+    "core_reason": "the verifier core changed since its Sol review: ['01-plan/RUBRIC.md', '03-pipelines/verify/astra.py', '03-pipelines/verify/capmeasure.py', '03-pipelines/verify/checklib.py', '03-pipelines/verify/cli.py', '03-pipelines/verify/codegate.py']",
     "ok": false,
     "reason": "08-audit/checks/I2.py changed since its Sol review (record ab346694943c, now ae954c5b0f96)"
   },
@@ -16,10 +16,10 @@
   "id": "I2",
   "inputs": {
     "04-agents/judges/required-examples.json": "63588a9b9e19b9524eb2dd56631538d1b1482ba1c7b8a7b942dd342b6ed1ec63",
-    "07-outputs/acceptance-01/email/cold.eml": "e2521b745f871849f542926480454340ec329018641b4bab8cf923d02a37a835",
-    "07-outputs/acceptance-01/email/warm.eml": "80f46de6b6facc8358f5e443b27cd2464c6ba0e667419172d69e68bd681bd4fa",
-    "07-outputs/acceptance-01/stills/cover-01.png": "b8e65dac291b5e51f19cd533ee3aef37e8498187195ea9c5fcdb20d88ccf5a62",
-    "07-outputs/acceptance-01/stills/slide-01.png": "d16998e7da84737a2d65c587190562bbd34f9311a02fd11a77806b260c0eb164",
+    "07-outputs/acceptance-01/aeo/pages/crm-booking-inside-tools-you-already-use/index.html": "faced0996b82ba9e3954eaed33b37cd8ffebce8a62cb4d8a9b170bd2c57d0727",
+    "07-outputs/acceptance-01/day01/v3/final-9x16.mp4": "e9253548cf8aa63ba240a30cbfa6c59087902c614cb327912e02acb29ccd6a62",
+    "07-outputs/acceptance-01/intel/digest.md": "86359e60982c9e8fcdf6ad76b1237e486179d96716c2b26867089be0d7f56c9d",
+    "07-outputs/acceptance-01/product/film-16x9.mp4": "29dfb511712df273a7b72f61db20c735df46ba739cf281b0405c17b1ef6b0a11",
     "08-audit/acceptance-01/blind/aeo/aeo-page/pack/sealed/key.opened.json": "ceddecf2ba8bde53cc5dd38bdd8aa4dd8bf54aa140e45314239203a3b14658d8",
     "08-audit/acceptance-01/blind/aeo/aeo-page/verdict.json": "0c73b656c55c4318b96d546705388a9c2733f8bb4d217049793612866d6c1900",
     "08-audit/acceptance-01/blind/digest/digest-2026-W47-r2/verdict.json": "ca7c6de4666b55acbcf9c21031ba9c06c0913ecdd68cdae62905fb3cdbba7872",
@@ -34,8 +34,8 @@
     "08-audit/acceptance-01/blind/email/email-cold-r10/verdict.json": "046b2d02d7c8496009fb6ef79dedcc94f74d5b799990ac1d9e01d04b00e36e01",
     "08-audit/acceptance-01/blind/email/email-cold-r11/verdict.json": "f373e994cb33ca4cdbb2a065d5eaf752c60272a57df3fd8f5f2792a0d60c3b75",
     "08-audit/acceptance-01/blind/email/email-cold-r12/verdict.json": "f8c384aacdf995a9195b0f2bae3314e49e96c86b3ecfc2fa62c800c646d2c7cf",
-    "08-audit/acceptance-01/blind/email/email-cold-r13/pack/sealed/key.opened.json": "7e0105bd402f02bdb55ada8b4a32146b2e55e827b5f2e5f944fd394a243cd203",
     "08-audit/acceptance-01/blind/email/email-cold-r13/verdict.json": "ebfbb6c3b5bffc0ac09cd4ad25993f3bab4dbeb36959e5bde9a0a58d37f2ff27",
+    "08-audit/acceptance-01/blind/email/email-cold-r14/verdict.json": "1a255b7aba539a7d3e77d42f8bc26501eacba068a16daab346e3412b659eaa51",
     "08-audit/acceptance-01/blind/email/email-cold-r2/verdict.json": "5cf7a5def8861507dc7667220d3c07847d3e7c46cf911a8bbe7b09ec06c30b1c",
     "08-audit/acceptance-01/blind/email/email-cold-r3/verdict.json": "80b392b13e75fb9a80e1658043ee6acda4ba732d3ce2c1774eef8a84155c73a3",
     "08-audit/acceptance-01/blind/email/email-cold-r4/verdict.json": "76c4c6f0799c91a446d7ed1a0c64d764864f546c32f70718ce431a6fd92f260f",
@@ -48,8 +48,8 @@
     "08-audit/acceptance-01/blind/email/email-warm-r10/verdict.json": "99316af018522f7b6ad3365663d3f6c65eb793124842d6a86ae54785c629000e",
     "08-audit/acceptance-01/blind/email/email-warm-r11/verdict.json": "5800e6c9476a31a50494e08409352c7e72b0cf5bf148c5bc517bcb380d01e00c",
     "08-audit/acceptance-01/blind/email/email-warm-r12/verdict.json": "145623a60d916a1aecb4fa86875192cf11a67b5bad4ee31f2037d017dd33f95c",
-    "08-audit/acceptance-01/blind/email/email-warm-r13/pack/sealed/key.opened.json": "26dc39e1d1b0cfba194044dff0ace4ff43b19ba3b09c1766050ecc18534100bc",
     "08-audit/acceptance-01/blind/email/email-warm-r13/verdict.json": "0291de40b17cbb018f31c56ec593bda465350c45c0e9633571df4bde2848bb57",
+    "08-audit/acceptance-01/blind/email/email-warm-r14/verdict.json": "2758e57a2c2e6a00175bfecc1dd7f05fd039e77a57a1470f8b484cb0d49d4c8b",
     "08-audit/acceptance-01/blind/email/email-warm-r2/verdict.json": "df0ed55611709b8e6d7fcfd9f720b71e185c584ae42cbd545c299eb285100c89",
     "08-audit/acceptance-01/blind/email/email-warm-r3/verdict.json": "d6442b9559d7b85e28db9fc68851f9dc64fabf37af013f6930858e7dfa1a3802",
     "08-audit/acceptance-01/blind/email/email-warm-r4/verdict.json": "9d46a8a85c45e7fb4c01a9635e652b1a544c9b4a740d33f65478127cee5c74eb",
@@ -61,14 +61,14 @@
     "08-audit/acceptance-01/blind/email/email-warm/verdict.json": "05b6a1dd141858fc9fab308876cfca50ed580a9cf9a34626c41a12682a6073a7",
     "08-audit/acceptance-01/blind/script/day1-who-we-are-r2/verdict.json": "6fb2c98e2ad5224c4293aed9dd46f132a8b56d573f9723e8ea6ca4b39372142c",
     "08-audit/acceptance-01/blind/script/day1-who-we-are-r3/verdict.json": "1e0bcf04a6dab7906866f7aee5a9b1479f64fe91a4a459eb646d5f25967addb2",
-    "08-audit/acceptance-01/blind/script/day1-who-we-are-r4/pack/sealed/key.opened.json": "afcedd45267d1ab1a84ac9f98c03224de6d5822cbb3d0d82097f900de39ef3d2",
     "08-audit/acceptance-01/blind/script/day1-who-we-are-r4/verdict.json": "9a893034bc072d7df1f3a418e4dfb61089906028b5934940c37065ff7d019e67",
+    "08-audit/acceptance-01/blind/script/day1-who-we-are-r5/verdict.json": "77c56db4e2ca86b7447491f3d6bfb59f3ca17945968e37a2e77e1b55dd852671",
     "08-audit/acceptance-01/blind/script/day1-who-we-are/verdict.json": "50c46175192356efdecd858e32a4e896a338b4da25416ba8cbe60db9ef329d88",
-    "08-audit/acceptance-01/blind/still/carousel-r2/pack/sealed/key.opened.json": "109883478402c653c3417ab8848d6ce02b10d8a496df5598a0e969eaf79c5da1",
     "08-audit/acceptance-01/blind/still/carousel-r2/verdict.json": "9d4bc8b7888af9ea0790ddfd70a931bdc1668bfd480329eb480939485ba412f9",
+    "08-audit/acceptance-01/blind/still/carousel-r3/verdict.json": "e6e334245baa09c0cf522ae6994e8f8c6257a8af46c68586035c9044d649f8c7",
     "08-audit/acceptance-01/blind/still/carousel/verdict.json": "439766976ba77535608a7c59a62955bfc7f787fbb8a6f17fcb829edb4182bcb6",
-    "08-audit/acceptance-01/blind/still/covers-r2/pack/sealed/key.opened.json": "e771f3627da3f62298b56f53acdde502740bb472ce7e5b0ae3322476ddc865f6",
     "08-audit/acceptance-01/blind/still/covers-r2/verdict.json": "7f2ee02d2303fcfccc699a8322dbd3e77a2ec945b9fc3a19eee1683f710ce928",
+    "08-audit/acceptance-01/blind/still/covers-r3/verdict.json": "9621b6d873f3f0e94b2fec67651733f2f0779b316f0e37dd9f1de0069e5742c6",
     "08-audit/acceptance-01/blind/still/covers/verdict.json": "9b664729a25dba73a91519c5370977bbe82c0abb52f6b1ae06f1799027d27b3e",
     "08-audit/acceptance-01/blind/summary.json": "095707ff572feb0e091417ff8f692d86a4d4157a3e95dce5dc01082ebb58b6f4",
     "08-audit/acceptance-01/blind/video/day01-video-r1/pack/sealed/key.opened.json": "6da963e3e403c8f8a5bdbaeed17947b2f7b5b04ca8baed6e39cf3d432ee7981c",
@@ -77,10 +77,10 @@
     "08-audit/acceptance-01/blind/video/product-film-r1/pack/sealed/key.opened.json": "065fe21183916cb1de5c32d55af18eddb3e9561b374eac944caae772cb9dc6c0",
     "08-audit/acceptance-01/blind/video/product-film-r1/verdict.json": "6d6e4e941eaa6d2177567849d6da02de6ce24974768b7a3b0c14cf9a6054d75d"
   },
-  "inputs_sha256": "1fbb3539a130a30aaff68ef1d85c6c84272f368743dd99865645855736f4dd4d",
+  "inputs_sha256": "78c690e7443246c61c23af6e5fd7ed04540b3f287d2071e019f4f058e0168b00",
   "judge": "PANEL",
   "kind": "row",
-  "observed": "ok the required-example list names at least one example of every rubric type (video, still, script, email, AEO) (types with no example []; listed 9); FAIL script/day1-who-we-are: newest blind verdict passes when this check recomputes it from the pack (mean 4.4+, dimensions 4.0+, candidate strictly above comparison and all three slop controls, three families, candidate bytes unchanged) and every ballot cites each of the six dimensions plus one last-third observation (day1-who-we-are-r4: recomputed; failures ['carbon: mean 3.3333 is below 4.4', 'carbon: dimension below 4: opening_clarity, visual_continuity, phone_readability, pacing_structure']; judges failing ['carbon', 'grok', 'opus', 'sol']; families passing []; citation gaps []; ballots 4; the pack was judged by ['carbon', 'grok', 'opus', 'sol'], not every active judge ['grok', 'opus', 'sol']); FAIL email/email-warm: newest blind verdict passes when this check recomputes it from the pack (mean 4.4+, dimensions 4.0+, candidate strictly above comparison and all three slop controls, three families, candidate bytes unchanged) and every ballot cites each of the six dimensions plus one last-third observation (email-warm-r13: cannot recompute: JudgeError: email has only 2 active family(ies); at least 3 are needed; failures []; judges failing []; families passing []; citation gaps []; ballots 3; the shipped bytes of 07-outputs/acceptance-01/email/warm.eml changed since the panel judged them); FAIL email/email-cold: newest blind verdict passes when this check recomputes it from the pack (mean 4.4+, dimensions 4.0+, candidate strictly above comparison and all three slop controls, three families, candidate bytes unchanged) and every ballot cites each of the six dimensions plus one last-third observation (email-cold-r13: cannot recompute: JudgeError: email has only 2 active family(ies); at least 3 are needed; failures []; judges failing []; families passing []; citation gaps []; ballots 3; the shipped bytes of 07-outputs/acceptance-01/email/cold.eml changed since the panel judged them); FAIL aeo/aeo-page: newest blind verdict passes when this check recomputes it from the pack (mean 4.4+, dimensions 4.0+, candidate strictly above comparison and all three slop controls, three families, candidate bytes unchanged) and every ballot cites each of the six dimensions plus one last-third observation (aeo-page: recomputed; failures ['candidate: the source file changed after it was judged (hash differs)', 'carbon: mean 3.5 is below 4.4']; judges failing ['carbon', 'grok', 'opus', 'sol']; families passing []; citation gaps []; ballots 4; the pack was judged by ['carbon', 'grok', 'opus', 'sol'], not every active judge ['grok', 'opus', 'sol']); FAIL digest/digest-2026-W47: newest blind verdict passes when this check recomputes it from the pack (mean 4.4+, dimensions 4.0+, candidate strictly above comparison and all three slop controls, three families, candidate bytes unchanged) and every ballot cites each of the six dim",
+  "observed": "ok the required-example list names at least one example of every rubric type (video, still, script, email, AEO) (types with no example []; listed 9); FAIL script/day1-who-we-are: newest blind verdict passes when this check recomputes it from the pack (mean 4.4+, dimensions 4.0+, candidate strictly above comparison and all three slop controls, three families, candidate bytes unchanged) and every ballot cites each of the six dimensions plus one last-third observation (day1-who-we-are-r5: the key of this pack is not opened (verdicts not locked); failures []; judges failing []; families passing []; citation gaps []; ballots 3; candidate ? is not the shipped week/day-01\\.md); FAIL email/email-warm: newest blind verdict passes when this check recomputes it from the pack (mean 4.4+, dimensions 4.0+, candidate strictly above comparison and all three slop controls, three families, candidate bytes unchanged) and every ballot cites each of the six dimensions plus one last-third observation (email-warm-r14: the key of this pack is not opened (verdicts not locked); failures []; judges failing []; families passing []; citation gaps []; ballots 3; candidate ? is not the shipped email/warm\\.eml); FAIL email/email-cold: newest blind verdict passes when this check recomputes it from the pack (mean 4.4+, dimensions 4.0+, candidate strictly above comparison and all three slop controls, three families, candidate bytes unchanged) and every ballot cites each of the six dimensions plus one last-third observation (email-cold-r14: the key of this pack is not opened (verdicts not locked); failures []; judges failing []; families passing []; citation gaps []; ballots 3; candidate ? is not the shipped email/cold\\.eml); FAIL aeo/aeo-page: newest blind verdict passes when this check recomputes it from the pack (mean 4.4+, dimensions 4.0+, candidate strictly above comparison and all three slop controls, three families, candidate bytes unchanged) and every ballot cites each of the six dimensions plus one last-third observation (aeo-page: recomputed; failures ['candidate: the source file changed after it was judged (hash differs)', 'carbon: mean 3.5 is below 4.4']; judges failing ['carbon', 'grok', 'opus', 'sol']; families passing []; citation gaps []; ballots 4; the shipped bytes of 07-outputs/acceptance-01/aeo/pages/crm-booking-inside-tools-you-already-use/index.html changed since the panel judged them); FAIL digest/digest-2026-W47: newest blind verdict passes when this check recomputes it from the pack (mean 4.4+, dimensions 4.0+, candidate strictly above comparison and all three slop controls, three families, candidate bytes unchanged) and every ballot cites each of the six dimensions plus one last-third observation (digest-2026-W47-r8: recomputed; failures ['candidate: the source file changed after it was judged (hash differs)', 'carbon: mean 3.8333 is below 4.4']; judges failing ['carbon', 'grok', 'opus', 'sol']; families passing []; citation gaps []; ballots 4; the shipped",
   "parts": [
     {
       "detail": "types with no example []; listed 9",
@@ -88,47 +88,47 @@
       "ok": true
     },
     {
-      "detail": "day1-who-we-are-r4: recomputed; failures ['carbon: mean 3.3333 is below 4.4', 'carbon: dimension below 4: opening_clarity, visual_continuity, phone_readability, pacing_structure']; judges failing ['carbon', 'grok', 'opus', 'sol']; families passing []; citation gaps []; ballots 4; the pack was judged by ['carbon', 'grok', 'opus', 'sol'], not every active judge ['grok', 'opus', 'sol']",
+      "detail": "day1-who-we-are-r5: the key of this pack is not opened (verdicts not locked); failures []; judges failing []; families passing []; citation gaps []; ballots 3; candidate ? is not the shipped week/day-01\\.md",
       "name": "script/day1-who-we-are: newest blind verdict passes when this check recomputes it from the pack (mean 4.4+, dimensions 4.0+, candidate strictly above comparison and all three slop controls, three families, candidate bytes unchanged) and every ballot cites each of the six dimensions plus one last-third observation",
       "ok": false
     },
     {
-      "detail": "email-warm-r13: cannot recompute: JudgeError: email has only 2 active family(ies); at least 3 are needed; failures []; judges failing []; families passing []; citation gaps []; ballots 3; the shipped bytes of 07-outputs/acceptance-01/email/warm.eml changed since the panel judged them",
+      "detail": "email-warm-r14: the key of this pack is not opened (verdicts not locked); failures []; judges failing []; families passing []; citation gaps []; ballots 3; candidate ? is not the shipped email/warm\\.eml",
       "name": "email/email-warm: newest blind verdict passes when this check recomputes it from the pack (mean 4.4+, dimensions 4.0+, candidate strictly above comparison and all three slop controls, three families, candidate bytes unchanged) and every ballot cites each of the six dimensions plus one last-third observation",
       "ok": false
     },
     {
-      "detail": "email-cold-r13: cannot recompute: JudgeError: email has only 2 active family(ies); at least 3 are needed; failures []; judges failing []; families passing []; citation gaps []; ballots 3; the shipped bytes of 07-outputs/acceptance-01/email/cold.eml changed since the panel judged them",
+      "detail": "email-cold-r14: the key of this pack is not opened (verdicts not locked); failures []; judges failing []; families passing []; citation gaps []; ballots 3; candidate ? is not the shipped email/cold\\.eml",
       "name": "email/email-cold: newest blind verdict passes when this check recomputes it from the pack (mean 4.4+, dimensions 4.0+, candidate strictly above comparison and all three slop controls, three families, candidate bytes unchanged) and every ballot cites each of the six dimensions plus one last-third observation",
       "ok": false
     },
     {
-      "detail": "aeo-page: recomputed; failures ['candidate: the source file changed after it was judged (hash differs)', 'carbon: mean 3.5 is below 4.4']; judges failing ['carbon', 'grok', 'opus', 'sol']; families passing []; citation gaps []; ballots 4; the pack was judged by ['carbon', 'grok', 'opus', 'sol'], not every active judge ['grok', 'opus', 'sol']",
+      "detail": "aeo-page: recomputed; failures ['candidate: the source file changed after it was judged (hash differs)', 'carbon: mean 3.5 is below 4.4']; judges failing ['carbon', 'grok', 'opus', 'sol']; families passing []; citation gaps []; ballots 4; the shipped bytes of 07-outputs/acceptance-01/aeo/pages/crm-booking-inside-tools-you-already-use/index.html changed since the panel judged them",
       "name": "aeo/aeo-page: newest blind verdict passes when this check recomputes it from the pack (mean 4.4+, dimensions 4.0+, candidate strictly above comparison and all three slop controls, three families, candidate bytes unchanged) and every ballot cites each of the six dimensions plus one last-third observation",
       "ok": false
     },
     {
-      "detail": "digest-2026-W47-r8: recomputed; failures ['carbon: mean 3.8333 is below 4.4', 'carbon: dimension below 4: pacing_structure']; judges failing ['carbon', 'grok', 'opus', 'sol']; families passing []; citation gaps []; ballots 4; the pack was judged by ['carbon', 'grok', 'opus', 'sol'], not every active judge ['grok', 'opus', 'sol']",
+      "detail": "digest-2026-W47-r8: recomputed; failures ['candidate: the source file changed after it was judged (hash differs)', 'carbon: mean 3.8333 is below 4.4']; judges failing ['carbon', 'grok', 'opus', 'sol']; families passing []; citation gaps []; ballots 4; the shipped bytes of 07-outputs/acceptance-01/intel/digest.md changed since the panel judged them",
       "name": "digest/digest-2026-W47: newest blind verdict passes when this check recomputes it from the pack (mean 4.4+, dimensions 4.0+, candidate strictly above comparison and all three slop controls, three families, candidate bytes unchanged) and every ballot cites each of the six dimensions plus one last-third observation",
       "ok": false
     },
     {
-      "detail": "carousel-r2: cannot recompute: JudgeError: still has only 2 active family(ies); at least 3 are needed; failures []; judges failing []; families passing []; citation gaps []; ballots 3; the shipped bytes of 07-outputs/acceptance-01/stills/slide-01.png changed since the panel judged them",
+      "detail": "carousel-r3: the key of this pack is not opened (verdicts not locked); failures []; judges failing []; families passing []; citation gaps []; ballots 3; candidate ? is not the shipped stills/slide-0[1-6]\\.png",
       "name": "still/carousel: newest blind verdict passes when this check recomputes it from the pack (mean 4.4+, dimensions 4.0+, candidate strictly above comparison and all three slop controls, three families, candidate bytes unchanged) and every ballot cites each of the six dimensions plus one last-third observation",
       "ok": false
     },
     {
-      "detail": "covers-r2: cannot recompute: JudgeError: still has only 2 active family(ies); at least 3 are needed; failures []; judges failing []; families passing []; citation gaps []; ballots 3; the shipped bytes of 07-outputs/acceptance-01/stills/cover-01.png changed since the panel judged them",
+      "detail": "covers-r3: the key of this pack is not opened (verdicts not locked); failures []; judges failing []; families passing []; citation gaps []; ballots 3; candidate ? is not the shipped stills/cover-0[1-3]\\.png",
       "name": "still/covers: newest blind verdict passes when this check recomputes it from the pack (mean 4.4+, dimensions 4.0+, candidate strictly above comparison and all three slop controls, three families, candidate bytes unchanged) and every ballot cites each of the six dimensions plus one last-third observation",
       "ok": false
     },
     {
-      "detail": "day01-video-r1: recomputed; failures ['carbon: mean 3.5 is below 4.4', 'carbon: dimension below 4: truthful_proof, phone_readability, voice']; judges failing ['carbon', 'grok', 'opus', 'sol']; families passing []; citation gaps []; ballots 4; the pack was judged by ['carbon', 'grok', 'opus', 'sol'], not every active judge ['grok', 'opus', 'sol']",
+      "detail": "day01-video-r1: recomputed; failures ['carbon: mean 3.5 is below 4.4', 'carbon: dimension below 4: truthful_proof, phone_readability, voice']; judges failing ['carbon', 'grok', 'opus', 'sol']; families passing []; citation gaps []; ballots 4",
       "name": "video/day01-video: newest blind verdict passes when this check recomputes it from the pack (mean 4.4+, dimensions 4.0+, candidate strictly above comparison and all three slop controls, three families, candidate bytes unchanged) and every ballot cites each of the six dimensions plus one last-third observation",
       "ok": false
     },
     {
-      "detail": "product-film-r1: recomputed; failures ['carbon: mean 3.1667 is below 4.4', 'carbon: dimension below 4: opening_clarity, truthful_proof, visual_continuity, pacing_structure, voice']; judges failing ['carbon', 'grok', 'opus', 'sol']; families passing []; citation gaps []; ballots 4; the pack was judged by ['carbon', 'grok', 'opus', 'sol'], not every active judge ['grok', 'opus', 'sol']",
+      "detail": "product-film-r1: recomputed; failures ['carbon: mean 3.1667 is below 4.4', 'carbon: dimension below 4: opening_clarity, truthful_proof, visual_continuity, pacing_structure, voice']; judges failing ['carbon', 'grok', 'opus', 'sol']; families passing []; citation gaps []; ballots 4",
       "name": "video/product-film: newest blind verdict passes when this check recomputes it from the pack (mean 4.4+, dimensions 4.0+, candidate strictly above comparison and all three slop controls, three families, candidate bytes unchanged) and every ballot cites each of the six dimensions plus one last-third observation",
       "ok": false
     },
@@ -142,8 +142,8 @@
   "points": 0,
   "proof": "`A/blind/*/verdicts.json`, `A/blind/summary.json`",
   "requirement": "For every video, still, script, email and AEO example, each judge's mean is 4.4 or more, every dimension 4.0 or more, the candidate beats the matched comparison cut and all three slop controls. Ties and missing data fail. Each judge cites a timestamp per dimension and one observation from the last third.",
-  "run_id": "verify-20261120T052309Z-5c22",
-  "seconds": 0.4,
+  "run_id": "verify-20261120T070014Z-f16d",
+  "seconds": 4.4,
   "status": "fail",
   "weight": 3,
   "would_pass_without_code_gate": false

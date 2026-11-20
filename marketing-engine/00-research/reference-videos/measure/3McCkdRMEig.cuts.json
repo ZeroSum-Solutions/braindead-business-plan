@@ -1,0 +1,32 @@
+{
+ "ok": true,
+ "video": "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/00-research/reference-videos/media/3McCkdRMEig.mp4",
+ "start": 0,
+ "end": 59.154,
+ "fps": 30,
+ "cuts": [
+  { "t": 5.733, "frame": 172, "change": 20.8 },
+  { "t": 11.067, "frame": 332, "change": 20.4 },
+  { "t": 20.7, "frame": 621, "change": 23.1 },
+  { "t": 28.767, "frame": 863, "change": 15.4 },
+  { "t": 28.933, "frame": 868, "change": 17 },
+  { "t": 32.567, "frame": 977, "change": 23.7 },
+  { "t": 34.5, "frame": 1035, "change": 19.4 },
+  { "t": 43.8, "frame": 1314, "change": 19.5 },
+  { "t": 53.833, "frame": 1615, "change": 14 }
+ ],
+ "not_cuts": [],
+ "shots": [
+  { "start": 0, "end": 5.733, "seconds": 5.73 },
+  { "start": 5.733, "end": 11.067, "seconds": 5.33 },
+  { "start": 11.067, "end": 20.7, "seconds": 9.63 },
+  { "start": 20.7, "end": 28.767, "seconds": 8.07 },
+  { "start": 28.767, "end": 28.933, "seconds": 0.17 },
+  { "start": 28.933, "end": 32.567, "seconds": 3.63 },
+  { "start": 32.567, "end": 34.5, "seconds": 1.93 },
+  { "start": 34.5, "end": 43.8, "seconds": 9.3, "continues": 4 },
+  { "start": 43.8, "end": 53.833, "seconds": 10.03, "continues": 4 },
+  { "start": 53.833, "end": 59.154, "seconds": 5.32 }
+ ],
+ "_meta": { "version": "0.9.72", "latestVersion": "0.9.72", "updateAvailable": false, "checkedAt": "2026-11-20T08:55:19.192Z", "skillsOutdated": 2, "skillsMissing": 0 }
+}

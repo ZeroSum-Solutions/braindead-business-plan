@@ -25,11 +25,11 @@ const MB = (() => {
         { opacity: 1, y: 0, scale: 1, duration: o.d || B.motion.enter_s, ease: o.ease || B.motion.ease_arrive, stagger: o.stagger === undefined ? 0 : o.stagger },
         at);
     },
-    /* focus pull: already on screen at frame 0 (thumbnail-safe), then resolves. Long-tail ease-out, no scale(0). */
+    /* focus pull: already on screen and readable at frame 0 (thumbnail-safe: opacity 0.9, blur 3px), then resolves. Long-tail ease-out, no scale(0). */
     focus(tl, targets, at, o){
       o = o || {};
       tl.fromTo(targets,
-        { opacity: o.from === undefined ? 0.4 : o.from, y: o.y === undefined ? B.motion.enter_distance_px : o.y, filter: "blur(" + (o.blur || 14) + "px)" },
+        { opacity: o.from === undefined ? 0.9 : o.from, y: o.y === undefined ? B.motion.enter_distance_px : o.y, filter: "blur(" + (o.blur || 3) + "px)" },
         { opacity: 1, y: 0, filter: "blur(0px)", duration: o.d || B.motion.enter_s, ease: o.ease || B.motion.ease_arrive, stagger: o.stagger || 0 },
         at);
     },

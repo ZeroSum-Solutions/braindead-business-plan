@@ -1,11 +1,12 @@
 # ZS Marketing team for OpenMausBot (ZAB-68).
 # Apply: cd ~/projects/tools/third-party/OpenMausBot && pnpm omb team apply <this file> [--dry-run]
 # Every bot runs on Full access (Devin, 2026-11-19): no approval prompts. The team brief rules still bind.
+# Operating contract (stages, owners, commands, failure paths): WORKFLOW.md in this folder.
 version: 1
 
 defaults:
   approval: full
-  computer: local
+  computer: off   # computer control off for every bot (SPEC 7.3); the editors work through bin/engine
   cwd: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
   browser: false
 
@@ -18,10 +19,10 @@ bots:
     team: ZS Marketing
     chief: true
     title: Runs the daily marketing loop
-    description: Plans the day, hands work to the team, collects results and brings Devin what needs his yes.
+    description: Runs the daily loop in WORKFLOW.md, hands each job to a teammate by name, checks the output, and raises only approvals, consent, connections and money.
     model: claude/claude-opus-5-5
     effort: medium
-    soul: { file: ../04-agents/roles/planner.md }
+    soul: { file: ../04-agents/roles/marketing-chief.md }
 
   - name: Intel Scout
     team: ZS Marketing
@@ -38,7 +39,7 @@ bots:
 
   - name: Scriptwriter
     team: ZS Marketing
-    title: Daily scripts and hooks
+    title: Daily scripts, hooks, the daily brief and the calendar
     model: claude/claude-opus-5-5
     effort: medium
     soul: { file: ../04-agents/roles/scriptwriter.md }
@@ -49,6 +50,7 @@ bots:
     model: claude/claude-opus-5-5
     effort: medium
     soul: { file: ../04-agents/roles/editor.md }
+    computer: off     # the cut is CLI only (bin/engine cut); `local` needs the desktop app's Screen grant and failed MAUSBOT-JOB-01 before any command ran
 
   - name: Motion Designer
     team: ZS Marketing
@@ -56,12 +58,13 @@ bots:
     model: claude/claude-opus-5-5
     effort: medium
     soul: { file: ../04-agents/roles/motion-designer.md }
+    computer: off     # the cut is CLI only (bin/engine cut); `local` needs the desktop app's Screen grant and failed MAUSBOT-JOB-01 before any command ran
 
   - name: Writer
     team: ZS Marketing
-    title: Email drafts and answer pages
+    title: Email drafts and answer (AEO) pages
     model: claude/claude-sonnet-5-5
-    soul: { file: ../04-agents/roles/email-writer.md }
+    soul: { file: ../04-agents/roles/writer.md }
 
   - name: QC Judge
     team: ZS Marketing

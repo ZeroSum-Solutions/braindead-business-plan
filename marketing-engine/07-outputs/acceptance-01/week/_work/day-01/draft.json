@@ -14,53 +14,69 @@
   },
   "lint_rounds": [
     {
-      "errors": [],
+      "errors": [
+        "S15: `## Cuts` puts Meagan in the picture on Day 1; she is on camera only on no video until she says yes to the first or the last one",
+        "S15: `## Shots` puts Meagan in the picture on Day 1; she is on camera only on no video until she says yes to the first or the last one"
+      ],
       "round": 0
+    },
+    {
+      "errors": [
+        "S15: `## Cuts` puts Meagan in the picture on Day 1; she is on camera only on no video until she says yes to the first or the last one",
+        "S15: `## Shots` puts Meagan in the picture on Day 1; she is on camera only on no video until she says yes to the first or the last one"
+      ],
+      "round": 1
+    },
+    {
+      "errors": [
+        "S15: `## Cuts` puts Meagan in the picture on Day 1; she is on camera only on no video until she says yes to the first or the last one"
+      ],
+      "round": 2
     }
   ],
   "sections": {
-    "caption": "Three friends building an AI business in public, one short video a day for 58 days.",
+    "caption": "Three friends building a company in public, one video a day. Day 1 of 58.",
     "check_before_posting": [
-      "Meagan has agreed to be on camera for this first video, and no other video in the run shows Meagan until the last one.",
-      "The close shot of the screen shows only the Day 1 of 58 line, with no product name, price or client name visible.",
-      "The spoken numbers and on-screen text match the plan: one video a day, 58 days, a team video once a week, no money promise.",
-      "Pick ending A or B based on where and when the video actually posted, and use only that one."
+      "No person appears in any shot or cut: no face, hands, voice clip or reflection; Meagan is only named in speech.",
+      "No product, company, client or tester name is visible on the laptop screen, in the notebook or heard in the audio.",
+      "The screen line reads exactly 'Day 1 of 58: building a company that lets anyone build a business from nothing.' and no money promise appears anywhere.",
+      "Use ending A if the video posts on Monday 2026-11-23, ending B if it posts late or was reshot, and make the last on-screen text match the spoken question word for word."
     ],
-    "cuts": "0:00-0:04 close on the laptop screen, hook on screen; 0:04-0:12 medium shot of the team at the laptop; 0:12-0:22 back to the screen, slow push in on the Day 1 of 58 line; 0:22-0:30 team at the laptop, unposed reactions; 0:30-0:35 hold on the team for the ending question.",
+    "cuts": "0:00-0:07 close shot of the laptop screen showing the Day 1 of 58 line, under 'A daily record, not a launch.' and 'We're three friends building a company...'. 0:07-0:16 wide shot of the desk with the open laptop and a notebook, no people in frame, under 'We decided to build it in public...' and 'Fifty-eight sounded long...'. 0:16-0:24 close shot of the notebook page beside the laptop, no people in frame, under the two spoken lines about who is on camera. 0:24-0:33 close b-roll of the build code scrolling on the laptop screen, no people in frame, under 'For you, that means the whole build...' and 'For us, it means a video every day...'. 0:33-0:37 close shot of the laptop screen, under the ending question.",
     "endings": [
       {
         "label": "A",
-        "text": "Can the three of us really show the whole build, every day, for 58 days?",
-        "when": "The Day 1 video goes up on both Instagram and TikTok on Monday."
+        "text": "Which part of the build do you most want to see?",
+        "when": "The first video goes out on Monday 2026-11-23 as planned."
       },
       {
         "label": "B",
-        "text": "Does a daily record still count if day one slips?",
-        "when": "The Day 1 video does not go up on both Instagram and TikTok on Monday."
+        "text": "We were late on day one, so which part of the build do you most want to see?",
+        "when": "The first video goes out late or has to be reshot."
       }
     ],
     "first_line": "A daily record, not a launch.",
     "onscreen_hook": "A daily record, not a launch.",
     "onscreen_text": [
       "0:00 A daily record, not a launch",
-      "0:05 Three friends building an AI business in public",
-      "0:10 One short video a day for 58 days",
-      "0:18 A company that lets anyone build a business from nothing",
-      "0:22 No money promise"
+      "0:07 Day 1 of 58",
+      "0:16 First video and last video only",
+      "0:24 Plus a team video once a week",
+      "0:33 Which part of the build do you most want to see?"
     ],
-    "picture": "A close shot of a laptop screen showing the line 'Day 1 of 58', with the team's hands and shoulders at the edge of the frame.",
-    "script": "A daily record, not a launch. We're three friends building an AI business in public. We decided to post one short video every day for 58 days. Most days it's just the build, plus a team video once a week when we meet. Our first line says we're building a company that lets anyone build a business from nothing. No money promise in it. One of us doesn't want to be on camera, so that person is only in the first video and the last. (beat) Honestly, the every-single-day part is what we doubt most.",
+    "picture": "Close shot of a laptop screen showing the line 'Day 1 of 58: building a company that lets anyone build a business from nothing.'",
+    "script": "A daily record, not a launch. We're three friends building a company that lets anyone build a business from nothing. We decided to build it in public, one video a day, for 58 days. Fifty-eight sounded long when we said it out loud. Meagan doesn't want to be on camera. So she's only in the first video and the last. (beat) For you, that means the whole build, not just the good days. For us, it means a video every day, whatever the day looks like.",
     "shots": {
       "capture": "vertical 9:16, 4K, 30 fps",
-      "framing": "Vertical medium shot of the team at the laptop, then a tight close shot of the screen. Leave space at the top for the on-screen hook.",
+      "framing": "Vertical 9:16, steady, desk height, laptop screen readable; no people in frame.",
       "list": [
-        "Close shot of the laptop screen showing the Day 1 of 58 line, steady, readable text.",
-        "Medium shot of the team at the laptop during the review, faces and screen both in frame.",
-        "Slow push in on the screen as the line is read.",
-        "Reaction shot of the team at the laptop, unposed.",
-        "Final hold on the team for the ending question."
+        "Close shot of the laptop screen showing the Day 1 of 58 line",
+        "Wide shot of the desk with the open laptop and a notebook, no people in frame",
+        "Close shot of the notebook page beside the laptop, no people in frame",
+        "Close b-roll of the build code scrolling on the laptop screen, no people in frame",
+        "Close shot of the laptop screen to hold under the ending question"
       ],
-      "location": "Where the team meets for Monday's review, at the laptop."
+      "location": "Wherever the team holds Monday's review, at the laptop."
     }
   }
 }

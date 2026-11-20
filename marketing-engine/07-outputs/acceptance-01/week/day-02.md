@@ -12,55 +12,53 @@ ending_known: true
 ---
 
 ## Hook
-Picture: Close shot of a laptop screen showing a list of 14 review findings, with one blocker highlighted.
+Picture: Laptop screen showing the review findings list, filmed over the shoulder of a builder.
 On-screen text: "A second AI found 14 problems."
 First line: "A second AI found 14 problems."
 
 ## Script
 A second AI found 14 problems.
-We're three friends building an AI business in public.
-(cut to friend to camera) It was reviewing the first code for our engine.
-Eight of the 14 were blockers.
-Honestly, that number surprised us.
-So we didn't take its word for it.
-(cut to laptop) We checked each one against the code.
+We're three friends building a company in public, one video a day.
+That AI read the first code for our engine.
+Eight of the problems were blockers.
+We didn't just take its word.
+We checked each one against the code ourselves.
+We checked for false alarms.
+There were none.
 All 14 were real.
-All 14 got fixed.
-And the engine's tests went to 95 passing.
-A second reviewer caught what we missed.
-And we still checked every claim it made.
+So we fixed every one.
+Then the engine's tests went to 95 passing.
+For us, that meant checking every finding against the code.
 
 ## Cuts
-0:00 findings list, hard open on the hook. 0:03 friend to camera for who we are. 0:09 findings list, scroll to the blockers. 0:15 builder at the laptop checking a finding against the code. 0:21 quick cuts through three more checks. 0:26 test run finishing at 95 passing. 0:31 same friend to camera for the last line and the ending.
+0:00 Laptop screen showing the review findings list, filmed over the shoulder of a builder (lines 1-2). 0:07 Close shot of the blocker items in the findings list (lines 3-4). 0:12 Close shot of one actual finding beside the matching code, with the builder pointing to the relevant lines. Hide product, company, client and tester names (lines 5-6). 0:17 Findings list with each item marked as checked (lines 7-9). 0:24 Close phone shot of the laptop screen showing the test run ending at 95 passing (lines 10-11). 0:28 Wide over-the-shoulder shot of the findings list (line 12). 0:34 Plain end card with the closing line (ending).
 
 ## On-screen text
-0:00 A second AI found 14 problems
-0:09 8 were blockers
-0:15 We checked each one against the code
-0:22 All 14 real, all 14 fixed
-0:26 95 tests passing
+0:07 Reviewed 2026-11-19
+0:17 False alarms: 0
+0:34 Tomorrow, we explain why we reversed our call to never sell the canvas.
 
 ## Ending
-Line: "Tomorrow we explain why we reversed our call to never sell the canvas. Would you have reversed it?"
+Line: "Tomorrow, we explain why we reversed our call to never sell the canvas."
 
 ## Caption
-A second AI reviewed our first engine code and found 14 problems. We checked every one before we fixed it.
+A second AI reviewed our first engine code and found 14 problems. We checked every one against the code before we fixed it.
 
 ## Check before posting
-- Evidence E01 (2026-11-19) matches every number spoken and on screen: 14 problems, 8 blockers, 95 tests passing.
-- The findings list on screen shows 14 problems and 8 blockers, matching the script.
-- The test run on screen shows 95 passing.
-- No model, product or company name is visible in any screen capture.
+- The numbers match the review list and the test run: 14 problems, 8 blockers, 95 passing.
+- No model, product or company name is visible on any screen in shot.
+- Only the builder at the laptop appears on camera; Meagan does not appear in this video.
+- The closing line is spoken and shown on the end card exactly as written.
 
 ## Shots
-Framing: Screen capture for the findings and the test run; one of the builders chest-up at eye level for the intro and ending.
-Location: The team's usual workspace, at the laptop.
+Framing: Vertical, over the builder's shoulder for the laptop shots, screen fills most of the frame and text is readable.
+Location: The team's usual desk or workspace, with a laptop.
 Capture: vertical 9:16, 4K, 30 fps
 Shot list:
-1. Screen capture of the review findings list, one blocker highlighted
-2. Builder to camera saying who we are
-3. Screen capture scrolling to the 8 blockers
-4. Builder at the laptop checking a finding against the code
-5. Quick cuts of three more findings being checked
-6. Screen capture of the test run finishing at 95 passing
-7. Same builder to camera for the last line and the closing question
+1. Over-the-shoulder shot of the laptop showing the review findings list
+2. Close shot of the blocker items in the findings list
+3. Close shot of one actual finding beside the matching code, with the builder pointing to the relevant lines. Hide product, company, client and tester names.
+4. Findings list with each item marked as checked
+5. Close phone shot of the laptop screen showing the test run ending at 95 passing
+6. Wide over-the-shoulder shot of the findings list
+7. Plain end card for the closing line

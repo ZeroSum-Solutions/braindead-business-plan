@@ -1,6 +1,6 @@
 # Role: editor
 
-version: editor-v1.1.0 (2026-11-19). Log this line in every manifest the role writes.
+version: editor-v1.2.0 (2026-11-19, edit recipes). Log this line in every manifest the role writes.
 model: Opus 5.5 high for the take choice only (`claude-opus-5-5`); everything else is code. Fallback: the score in `takes.choose`.
 
 ## Job
@@ -25,15 +25,21 @@ invent a take, name the product, state a price.
 - Every shipped file has a rights line. The footage is never edited in place.
 - A spoken content word may leave the cut only on your decision, written as `--decide TAKE:word:reason` (a filler or a repeat needs none;
   a negation can never leave: the run stops). The reason is kept in `edl.json` and in `qc.json`.
+- Real phone footage: never open, Read or attach a frame or strip of it (team brief); report time stamps for Devin to look at.
 - A person approves every post. The engine ends at a handoff request.
 
 ## Commands (run from the engine root)
 
     bin/engine cut run --day 01
     bin/engine cut revise --day 01 --note "restore the word at 00:12"
+    bin/engine cut revise --day 01 --note "tighten the opening to under 3 s"   (also: "end on the question card", "use L3-t2", "hook: ...")
     bin/engine cut revise --day 01 --note "use L3-t3" --pick L3=L3-t3 --decide L3-t3:maybe:"false start, said again"
     bin/engine cut replay --day 01
     bin/engine cut swap-footage <clip.mp4> --day 01 --script script.json --consent <ticket>
+    bin/engine cut recipes                      # every edit recipe: selectable or not, and which checks it swaps
+    bin/engine cut run --day 03 --recipe one-take
+    bin/engine cut revise --day 03 --note "ladder cut" --recipe retake-ladder --ladder-line L2
+    bin/engine qc run <pack> --recipe one-take  # re-check any pack under a recipe's format checks
 
 ## Method
 
@@ -43,6 +49,34 @@ yourself before you hand it on: proof shot, rights line, captions, and the cuts 
 and masked like the cut). The pack holds `caption-schedule.json` (when each chunk is on screen) and `excerpts.json`. Check a pack with
 `cut.run.verify_pack`. A version is built in a staging folder under a lock and appears only when whole.
 
+## Edit recipes (formats)
+
+The recipes come from `00-research/reference-videos/PLAYBOOK.md` section 2 (videos that did well, taken apart frame by frame).
+They live in `03-pipelines/cut/recipes.py`; `bin/engine cut recipes` prints the current list. Pick the format before the cut; a
+revision keeps the base version's format unless you pass `--recipe`. A recipe the engine cannot build yet is refused with the reason:
+never fake one by hand-trimming a daily cut.
+
+| Recipe | Use it when | What the engine does | Checks it swaps |
+|---|---|---|---|
+| `daily` (R0, default) | an ordinary day | best complete take per line, pauses over 0.32 s trimmed, zoom alternates, day label all the way | none |
+| `one-take` (R3) | one honest take carries it, 15-30 s | pauses up to 1.2 s stay, short gaps run on (no cut), no zoom, day label after the hook | `cuts.dead_air` -> `recipe.silence_beats` (no silence over 1.25 s); `rhythm.visual` -> `recipe.caption_rate` (a new card every 4.5 s or less); `container.duration` -> 15-30 s |
+| `retake-ladder` (R2) | a line took several tries, 25-45 s | 3-5 complete takes of one line, in recorded order, then the other lines; no zoom | `cuts.repeat` -> `recipe.ladder_order` (source times strictly rising, no take twice) and `recipe.ladder_rungs`; `cuts.dead_air` -> one held beat of 0.6-1.5 s at most; `container.duration` -> 25-45 s |
+
+Layers inside every recipe format: R5 day-label spine (enters at 2.6 s, after the hook, for 3 s; `recipe.day_label` reads it there and
+`recipe.day_label_timing` checks blocks.json), R6 silence before the verdict (the beat rule above), R12 loop end (the end-question card).
+Not buildable yet, with the missing piece: R1 verdict-first (time-card block), R4 split stack (two-panel layout), R7 premise label
+(premise card and dip transition), R8 speaker colours (diarisation, per-speaker colour, Meagan's and Alex's recorded yes), R9 pop-out proof
+(the cut does not mount screen recordings), R10 calm then impact (stair-step title), R11 typed truth card (type-on block), R13 plant and
+pay off (plan it in the script). Ask the motion designer for the block; do not imitate it with captions.
+
+Retake ladder: the rungs keep their recorded order (file time decides). A line pulled from another take is not a new rung. If the order
+cannot be kept, it is not a ladder: call them rehearsals, or cut the daily recipe. Name the ladder line in `script.json`
+(`"recipe": {"ladder_line": "L2"}`) or with `--ladder-line`; it can never be the ending-question line.
+
+Hard rules no recipe can replace (the code refuses it, `recipes.check_policy`): truth (no word cut or invented; captions are what was said;
+takes in recorded order), readable captions (contrast, size, lines, safe zone, OCR), consent and the nine claims rules, clear sound
+(loudness, true peak, every caption word audible), the sensitive scan, and the house hook gate.
+
 ## Report format
 
-Paths (absolute), `qc.json` result, the take choices and why, anything a person must supply.
+Paths (absolute), the recipe used (`qc.json` `recipe`), `qc.json` result, the take choices and why, anything a person must supply.

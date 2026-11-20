@@ -102,16 +102,21 @@ def check(vendor: str, unit: str, amount: float, *, approved_ref: str | None = N
         if t["month_usd"] + amount > cap:
             reasons.append(f"monthly metered cap ${cap} would be passed ({t['month_usd']} + {amount})")
     elif unit == "credits":
-        wcap = b["caps"]["higgsfield_weekly_credits"]
-        if t["week_credits"] + amount > wcap:
+        # BRIEF section 6 removed the Higgsfield credit cap (ZAB-20, 2026-11-17). A cap is enforced only when a
+        # person writes one back into budget.json. `higgsfield_needs_owner_request` holds every credit spend
+        # until Devin asks for that job (a SPEND approval), which `approved_ref` carries.
+        wcap = b["caps"].get("higgsfield_weekly_credits")
+        if wcap is not None and t["week_credits"] + amount > wcap:
             reasons.append(f"Higgsfield weekly cap {wcap} credits would be passed ({t['week_credits']} + {amount})")
         pcap = b["caps"].get("higgsfield_package_credits", wcap)
         if not package:
-            reasons.append("credit spend needs a `package` id (for example P01) so the package cap can be checked")
+            reasons.append("credit spend needs a `package` id (for example P01) so the job is traced to its work package")
         else:
             used = package_credits(package, store)
-            if used + amount > pcap:
+            if pcap is not None and used + amount > pcap:
                 reasons.append(f"package {package} cap {pcap} credits would be passed ({used} + {amount})")
+        if b["caps"].get("higgsfield_needs_owner_request") and not approved_ref:
+            reasons.append("Higgsfield runs only when Devin asks: this job needs Devin's SPEND approval (approved_ref)")
     else:
         reasons.append(f"unknown unit {unit!r}")
     if amount > b["caps"].get("single_spend_needs_approval_above_usd", 0) and unit == "usd" and not approved_ref:
@@ -153,5 +158,6 @@ def summary(store: Store | None = None, root: Path | None = None) -> dict:
     t = totals(store)
     return {"caps": b["caps"], "used": t,
             "headroom": {"month_usd": round(b["caps"]["monthly_metered_usd"] - t["month_usd"], 4),
-                         "week_credits": round(b["caps"]["higgsfield_weekly_credits"] - t["week_credits"], 4)},
+                         "week_credits": (None if b["caps"].get("higgsfield_weekly_credits") is None
+                                          else round(b["caps"]["higgsfield_weekly_credits"] - t["week_credits"], 4))},
             "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}

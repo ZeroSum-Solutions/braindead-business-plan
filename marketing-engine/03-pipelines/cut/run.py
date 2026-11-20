@@ -33,6 +33,7 @@ from . import edl as edlmod
 from . import ingest as ing
 from . import pack as pk
 from . import provenance as prov
+from . import recipes as rcp
 from . import render as rnd
 from . import review as rv
 from . import sensitive as sens
@@ -125,15 +126,21 @@ def take_choice(words: list[dict], script: dict, samples, sr: int, *, ask=None) 
 # ---- change requests -------------------------------------------------------------------------------
 def parse_note(note: str) -> dict:
     """A plain request to overrides. Understood: 'restore the word at MM:SS' (the removed word or pause nearest that output
-    time), 'hook: <text>', 'use L3-t2' (take swap)."""
+    time), 'hook: <text>', 'use L3-t2' (take swap), 'tighten the opening to under N s' (the opening lines keep less air;
+    refused when it cannot get there in silence), 'end on the question card' (checked, never assumed)."""
     o: dict = {"restore_at": [], "picks": {}, "decisions": []}
+    m = re.search(r"tighten\s+the\s+(?:opening|open|hook|start)\s+to\s+(?:under|below|less\s+than)\s+(\d+(?:\.\d+)?)\s*s", note, re.I)
+    if m:
+        o["tight_opening_s"] = float(m.group(1))
+    if re.search(r"\bend\s+on\s+the\s+question(?:\s+card)?\b", note, re.I):
+        o["end_on_question"] = True
     for m in re.finditer(r"restore[^0-9]{0,40}(\d{1,2}):(\d{2})", note, re.I):
         o["restore_at"].append(int(m.group(1)) * 60 + int(m.group(2)))
     for m in re.finditer(r"\buse\s+(L\d+)-(t\d+)", note, re.I):
         o["picks"][m.group(1).upper()] = f"{m.group(1).upper()}-{m.group(2).lower()}"
     for m in re.finditer(r"\bdecide\s+(L\d+-t\d+)\s*:\s*(\w[\w'-]*)\s*:\s*([^;\n]+)", note, re.I):
         o["decisions"].append({"take": m.group(1), "word": m.group(2).lower(), "reason": m.group(3).strip()})
-    m = re.search(r"hook\s*:\s*(.+)$", note, re.I)
+    m = re.search(r"\bhook\s*:\s*(.+)$", note, re.I)
     if m:
         o["hook"] = m.group(1).strip()
     return o
@@ -148,6 +155,82 @@ def parse_decide(items: list[str] | None) -> list[dict]:
             raise cm.CutError(f"--decide wants TAKE:WORD:REASON (for example L3-t2:basically:an unscripted aside), got {it!r}")
         out.append({"take": parts[0].strip().upper().replace("-T", "-t"), "word": tk.squash(parts[1]), "reason": parts[2].strip()})
     return out
+
+
+def opening_lines(base_edl: dict, under_s: float) -> list[str]:
+    """The lines a "tighten the opening to under N s" note is about: in play order, every line that starts before N s in the base
+    cut, never the last line (the ending). Empty when N is 0 or less."""
+    seen: list[str] = []
+    for sg in base_edl["segments"]:
+        if sg["line"] not in seen:
+            seen.append(sg["line"])
+    starts = {}
+    for sg in base_edl["segments"]:
+        starts.setdefault(sg["line"], sg["out_in"])
+    return [ln for ln in seen[:-1] if starts[ln] < under_s]
+
+
+def check_tight_opening(edl: dict, ov: dict) -> dict | None:
+    """After the EDL: the first word after the opening lines starts before N s, and every cut at an opening line is in silence.
+    Refused otherwise, with the measured value: a tighter opening than the footage allows needs a new take, not a looser check."""
+    n = ov.get("tight_opening_s")
+    if n is None:
+        return None
+    lines = set(ov.get("tight_lines") or [])
+    after = next((w for w in edl["words"] if w["line"] not in lines), None)
+    if not lines or after is None:
+        raise cm.CutError(f"'tighten the opening to under {n:g} s': no opening line starts before {n:g} s in the base cut")
+    if after["s"] >= n:
+        raise cm.CutError(f"'tighten the opening to under {n:g} s': with the tightest air the opening still runs to {after['s']:.2f} s "
+                          f"(first word after {sorted(lines)}). Film the opening again or ask for a looser target.")
+    seg_lines = [sg["line"] for sg in edl["segments"]]
+    loud = [c for k, c in enumerate(edl["cuts"]) if (seg_lines[k] in lines or seg_lines[k + 1] in lines) and not c["in_silence"]]
+    if loud:
+        raise cm.CutError(f"'tighten the opening': cut(s) at {[c['out_t'] for c in loud]} s would not be in silence; refused")
+    return {"under_s": n, "lines": sorted(lines), "opening_ends_s": after["s"]}
+
+
+def cut_feedback_rules(root: Path) -> dict:
+    """The accepted editorial rules for the cut stage, cited in inputs.json. The cut is deterministic code and does not
+    read free text: an editor applies a rule through a change request ('use L3-t2', 'tighten the opening ...')."""
+    from intel import feedback as ifeedback
+    try:
+        rules = [{"id": r["id"], "rule": r["rule"]} for r in ifeedback.active_rules("cut", root)]
+    except (OSError, ValueError) as exc:
+        return {"skill": "feedback-v1.0.0", "rules": [], "problem": f"could not read the rules: {type(exc).__name__}"}
+    return {"skill": "feedback-v1.0.0", "rules": rules, "applied_by": "editor change request; the cut does not parse rule text"}
+
+
+def check_end_on_question_final(blocks_rec: dict, final_duration_s: float) -> dict:
+    """The same request checked on what was rendered, not on the plan: the mounted end-question block (from the built
+    project) covers the last frame of the final, and the final's measured length is the mounted length to within a frame."""
+    fps = blocks_rec.get("fps") or cm.FPS
+    total = int(round(float(final_duration_s) * fps))
+    if abs(float(final_duration_s) - float(blocks_rec["duration"])) > 1.0 / fps + 1e-6:
+        raise cm.CutError(f"'end on the question card': the final runs {final_duration_s:.3f} s but the render mounted "
+                          f"{blocks_rec['duration']:.3f} s; the last frame is not the one the card was placed on")
+    q = [b for b in blocks_rec["blocks"] if b["block"] == "end-question"]
+    if not q:
+        raise cm.CutError("'end on the question card': the rendered project mounted no end-question card")
+    if max(b["end_frame"] for b in q) < total - 1:
+        raise cm.CutError(f"'end on the question card': the mounted card ends at frame {max(b['end_frame'] for b in q)}, "
+                          f"before the final's last frame ({total - 1})")
+    return {"card_end_frame": max(b["end_frame"] for b in q), "final_frames": total, "final_duration_s": round(float(final_duration_s), 3)}
+
+
+def check_end_on_question(plan: dict) -> dict:
+    """'end on the question card': the last block is the end-question card and it is on screen through the last frame."""
+    q = next((b for b in plan["blocks"] if b["block"] == "end-question"), None)
+    if q is None:
+        raise cm.CutError("'end on the question card': the plan has no end-question card")
+    q_end = q["start"] + q["dur"]
+    if q_end < plan["duration"] - 1.0 / cm.FPS:
+        raise cm.CutError(f"'end on the question card': the card ends at {q_end:.3f} s, before the last frame ({plan['duration']:.3f} s)")
+    # A block that runs the whole cut (the day label) may end with the card; a block that ends after it may not.
+    later = [b["block"] for b in plan["blocks"] if b is not q and b["start"] + b["dur"] > q_end + 0.5 / cm.FPS]
+    if later:
+        raise cm.CutError(f"'end on the question card': {', '.join(later)} ends after the card")
+    return {"card_start_s": q["start"], "card_end_s": round(q["start"] + q["dur"], 3), "duration_s": plan["duration"]}
 
 
 def resolve_restore(base_edl: dict, at_s: list[float]) -> list[dict]:
@@ -215,7 +298,7 @@ def excerpt_time(intervals: list[dict], t: float) -> float:
     raise cm.CutError(f"source time {t:.2f} s is not in the excerpts")
 
 
-def make_excerpts(video: Path, edl: dict, src_dur: float, work: Path, dst_video: Path, *, handle=None, use_jev: bool = True) -> dict:
+def make_excerpts(video: Path, edl: dict, src_dur: float, work: Path, dst_video: Path, *, handle=None, use_jev: bool | None = None) -> dict:
     """The only original footage the pack carries: a few seconds each side of every cut, scanned and masked at full size like
     the shipped file, then reduced to 360x640. Returns the `excerpts.json` document."""
     ivs, wins = excerpt_intervals(edl, src_dur)
@@ -277,7 +360,14 @@ def produce(day, version: int, *, root: Path | None = None, base: dict | None = 
         shutil.rmtree(stage, ignore_errors=True)
         stage.mkdir(parents=True)
         try:
-            out = _produce(day, version, root, stage, base, note, overrides, ask)
+            src_path = cm.raw_dir(day, root) / "source.json"
+            private = cm.is_private_source(json.loads(src_path.read_text())) if src_path.exists() else False
+            if private:
+                cm.require_private_lane("cut of real footage")
+                with cm.force_local_only():      # no frame to Jev, no transcript to a model: the deterministic take score
+                    out = _produce(day, version, root, stage, base, note, overrides, False)
+            else:
+                out = _produce(day, version, root, stage, base, note, overrides, ask)
             if final_dir.exists():
                 raise cm.CutError(f"{final_dir} appeared while the version was being built")
             os.rename(stage, final_dir)
@@ -330,22 +420,40 @@ def _produce(day, version: int, root: Path, pack_dir: Path, base: dict | None, n
         pick_ids = {ln: (ov["picks"].get(ln) or picks[ln]["pick"]) for ln in line_order}
         restore_src = list(ov.get("restore_src", []))
         decisions = tuple(ov.get("decisions", []))
-        edl = edlmod.build_edl(by_id, pick_ids, line_order, lv, i["duration_s"], restore=tuple(restore_src), decisions=decisions)
+        # the edit recipe (cut/recipes.py, PLAYBOOK.md section 2): daily unless the run or a revision named another format
+        rov = ov.get("recipe") or {}
+        rec = rcp.selectable_format(rov.get("id"))
+        ladder_line, seq = None, None
+        if rec["edl"].get("ladder"):
+            ladder_line, seq = rcp.ladder_sequence(cand["candidates"], line_order, pick_ids,
+                                                   ladder_line=rov.get("ladder_line") or (script.get("recipe") or {}).get("ladder_line"),
+                                                   ending_line=script["ending"]["line"])
+            say(f"recipe {rec['id']}: ladder line {ladder_line}, rungs {[t for t in seq if by_id[t]['line'] == ladder_line]}")
+        edl = edlmod.build_edl(by_id, pick_ids, line_order, lv, i["duration_s"], restore=tuple(restore_src), decisions=decisions,
+                               tight_lines=tuple(ov.get("tight_lines") or ()), **rcp.edl_kwargs(rec, seq))
+        tight = check_tight_opening(edl, ov)
+        if tight:
+            say(f"opening tightened: {tight['lines']} end at {tight['opening_ends_s']:.2f} s (asked: under {tight['under_s']:g} s)")
         edl["settings"]["restore_src"] = restore_src
         edl["settings"]["decisions"] = list(decisions)
         hook = ov.get("hook") or script["hook"]
         q_line = next(l for l in script["lines"] if l["id"] == script["ending"]["line"])
-        plan = rnd.make_plan(int(day), int(script.get("total", 66)), edl, hook, display_question(q_line["text"]))
+        plan = rnd.make_plan(int(day), int(script.get("total", 66)), edl, hook, display_question(q_line["text"]), recipe=rec,
+                             boxes=bool(script.get("boxes", cm.lane() is None)))
+        if ov.get("end_on_question"):
+            ov["end_on_question_check"] = check_end_on_question(plan)
         cache = work.parent / "_cache" / f"transcript-{i['sha256'][:8]}.json"
         inputs = {"schema": "cut-inputs-v2", "day": int(day), "version": version, "total": int(script.get("total", 66)),
                   "source": {"file": i["file"], "sha256": i["sha256"], "duration_s": i["duration_s"], "kind": i["kind"]},
                   "script": script, "hook": hook, "question": q_line["text"], "ai_generated": internal,
-                  "picked_takes": {tid: by_id[tid] for tid in sorted(set(pick_ids.values()))},
+                  "picked_takes": {tid: by_id[tid] for tid in sorted(set(pick_ids.values()) | set(seq or []))},
+                  "recipe": rcp.record(rec, ladder_line=ladder_line, sequence=seq),
                   "transcript_ref": {"source_sha256": i["sha256"], "words": len(words), "cache": os.path.relpath(cache, root).replace(os.sep, "/"),
                                      "cache_sha256": sha256_file(cache),
                                      "why_not_stored": "the full transcript names every aside the speaker said and is kept out of the review pack"},
                   "picks": picks, "overrides": ov, "note": note, "settings": edl["settings"], "source_changed": source_changed,
-                  "take_stats": {"chatter_utterances": cand["chatter"], "takes": len(tks)}}
+                  "take_stats": {"chatter_utterances": cand["chatter"], "takes": len(tks)},
+                  "feedback_rules": cut_feedback_rules(root)}
         atomic.atomic_write_json(pack_dir / "inputs.json", inputs)
         atomic.atomic_write_json(pack_dir / "edl.json", edl)
 
@@ -365,12 +473,14 @@ def _produce(day, version: int, root: Path, pack_dir: Path, base: dict | None, n
         say(f"render {edl['duration']:.2f} s (HyperFrames daily-v1)")
         r = rnd.render_final(edl, plan, Path(i["video"]), Path(i["audio48"]), work, final, masker=masker)
         say(f"loudness {r['loudness']['integrated_lufs']} LUFS, true peak {r['loudness']['true_peak_dbtp']} dBTP")
+        end_q_final = check_end_on_question_final(r["blocks"], cm.duration(final)) if ov.get("end_on_question") else None
         shutil.copyfile(work / "caption-schedule.json", pack_dir / "caption-schedule.json")
         # what the render mounted and measured, written from the built project and the measured audio (D2, D5, D7, HG6 re-check it)
         atomic.atomic_write_json(pack_dir / "blocks.json", {**r["blocks"], "final_sha256": sha256_file(final)})
         atomic.atomic_write_json(pack_dir / "render.json", {
             "schema": "render-v1", "final_sha256": sha256_file(final), "hyperframes": cm.HF, "duration_s": edl["duration"],
             "loudnorm": r["loudnorm"], "loudness": r["loudness"], "target_tp": r["target_tp"],
+            **({"end_on_question_final": end_q_final} if end_q_final else {}),
             "audio_provenance": prov.audio_provenance(cm.raw_dir(day, root), src_doc, tmp=work / "provenance")})
 
         # the second scan runs on the shipped file, densely around every mask
@@ -449,16 +559,22 @@ def latest_version(day, root: Path | None = None) -> int:
     return max(vs) if vs else 0
 
 
-def run_day(day, *, root: Path | None = None, ask: bool = True) -> dict:
+def run_day(day, *, root: Path | None = None, ask: bool = True, recipe: str | None = None, ladder_line: str | None = None,
+            decide: list[str] | None = None) -> dict:
+    rec = rcp.selectable_format(recipe)                      # an unknown or unbuilt recipe stops before any work
+    ov = {"recipe": {"id": rec["id"], **({"ladder_line": ladder_line.upper()} if ladder_line else {})}} if rec["id"] != rcp.DEFAULT else None
+    decisions = parse_decide(decide)                         # same editor say-so as `revise --decide`; each needs a reason
+    if decisions:
+        ov = {**(ov or {}), "decisions": decisions}
     with day_lock(day, root):
         n = latest_version(day, root)
         if n:
             raise cm.CutError(f"day {cm.day_tag(day)} already has v{n}. A new version comes from a change request: engine cut revise.")
-        return produce(day, 1, root=root, ask=ask)
+        return produce(day, 1, root=root, ask=ask, overrides=ov)
 
 
 def revise(day, note: str, *, root: Path | None = None, pick: list[str] | None = None, hook: str | None = None,
-           decide: list[str] | None = None) -> dict:
+           decide: list[str] | None = None, recipe: str | None = None, ladder_line: str | None = None) -> dict:
     root = root or engine_root()
     with day_lock(day, root):
         n = latest_version(day, root)
@@ -477,13 +593,27 @@ def revise(day, note: str, *, root: Path | None = None, pick: list[str] | None =
         resolved = resolve_restore(base_edl, ov.pop("restore_at"))
         ov["restore_src"] = [r["src_s"] for r in resolved] + list(base.get("overrides", {}).get("restore_src", []))
         ov["restored"] = resolved
-        for k in ("hook",):
+        for k in ("hook", "tight_opening_s", "tight_lines"):
             if k not in ov and base.get("overrides", {}).get(k):
                 ov[k] = base["overrides"][k]
+        new_tight = "tight_opening_s" in ov and ov.get("tight_opening_s") != base.get("overrides", {}).get("tight_opening_s")
+        if new_tight:
+            ov["tight_lines"] = opening_lines(base_edl, ov["tight_opening_s"])
         ov["picks"] = {**base.get("overrides", {}).get("picks", {}), **ov["picks"]}
-        changed = resolved or ov["picks"] != base.get("overrides", {}).get("picks", {}) or "hook" in ov or ov["decisions"] != base.get("overrides", {}).get("decisions", [])
+        base_rec = base.get("overrides", {}).get("recipe")
+        if recipe or ladder_line:
+            rid = rcp.selectable_format(recipe or (base_rec or {}).get("id"))["id"]
+            ll = ladder_line.upper() if ladder_line else ((base_rec or {}).get("ladder_line") if (base_rec or {}).get("id") == rid else None)
+            ov["recipe"] = {"id": rid, **({"ladder_line": ll} if ll else {})}
+        elif base_rec:
+            ov["recipe"] = base_rec                          # a revision keeps the base version's format
+        recipe_changed = (ov.get("recipe") or {"id": "daily"}) != (base_rec or {"id": "daily"})
+        changed = (resolved or ov["picks"] != base.get("overrides", {}).get("picks", {}) or "hook" in ov
+                   or ov["decisions"] != base.get("overrides", {}).get("decisions", []) or recipe_changed or new_tight
+                   or bool(ov.get("end_on_question")))       # a standalone "end on the question card" is a checked request
         if not changed:
-            raise cm.CutError("the note changes nothing the engine understands. Try: 'restore the word at 00:12', 'use L3-t2', 'hook: ...'.")
+            raise cm.CutError("the note changes nothing the engine understands. Try: 'restore the word at 00:12', 'use L3-t2', 'hook: ...', "
+                              "'tighten the opening to under 3 s'.")
         out = produce(day, n + 1, root=root, base=base, note=note, overrides=ov)
         new_dir = cm.pack_dir(day, n + 1, root)
         atomic.atomic_write_json(cm.day_out_dir(day, root) / f"change-request-v{n + 1}.json", {
@@ -556,8 +686,11 @@ def replay(day, version: int | None = None, *, root: Path | None = None) -> dict
     lv = timing.loudness(samples16, sr16)
     ov = inp.get("overrides", {})
     pick_ids = {l["id"]: (ov.get("picks", {}).get(l["id"]) or inp["picks"][l["id"]]["pick"]) for l in inp["script"]["lines"]}
+    rdoc = inp.get("recipe") or {}
     edl = edlmod.build_edl(inp["picked_takes"], pick_ids, [l["id"] for l in inp["script"]["lines"]], lv, i["duration_s"],
-                           restore=tuple(ov.get("restore_src", [])), decisions=tuple(ov.get("decisions", [])))
+                           restore=tuple(ov.get("restore_src", [])), decisions=tuple(ov.get("decisions", [])),
+                           tight_lines=tuple(ov.get("tight_lines") or ()),
+                           **rcp.edl_kwargs({"edl": rdoc.get("edl") or {}}, rdoc.get("sequence")))   # the stored settings, not today's registry
     edl["settings"]["restore_src"] = list(ov.get("restore_src", []))
     edl["settings"]["decisions"] = list(ov.get("decisions", []))
     same = json.dumps(edl, sort_keys=True) == json.dumps(stored, sort_keys=True)

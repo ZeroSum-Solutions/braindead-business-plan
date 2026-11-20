@@ -205,7 +205,7 @@ def deepseek_approval(scope: str, *, store=None, rehearsal: bool = False, decide
     store = store or Store()
     purpose = f"script:hook-variants:{scope}"
     res = (decide or gspend.gate)(store, "deepseek", "usd", DEEPSEEK_BATCH_USD, purpose, package=DEEPSEEK_PACKAGE,
-                                  execute=False, rehearsal=rehearsal)
+                                  execute=False, rehearsal=rehearsal, live=True)
     appr = res.get("approval_id")
     if not res.get("allowed") or not appr:
         raise NotApproved("DeepSeek needs a person's SPEND approval of "
@@ -221,12 +221,19 @@ def deepseek_used(approval_id: str, *, store=None, rehearsal: bool = False) -> f
 
 
 def deepseek_json(prompt: str, *, step: str, handle, approval_id: str | None = None, runner: Runner | None = None,
-                  rehearsal: bool = False, timeout: float = 300, store=None):
+                  rehearsal: bool = False, timeout: float = 300, store=None, scope: str | None = None, decide=None):
     """DeepSeek V4.1 Flash. The parent process must hold DEEPSEEK_API_KEY (`zsvault run --env DEEPSEEK_API_KEY=... --`).
-    `approval_id` comes from `deepseek_approval`; without one the call is refused before any request leaves the machine."""
+    `approval_id` comes from `deepseek_approval`; without one the call is refused before any request leaves the machine.
+    Every call re-reads the approval for `scope` from the gate (live carrier included) under the lock: a revoke, a later
+    reject or an expired window stops the very next call, not only the next run."""
     if not approval_id:
         raise NotApproved("DeepSeek call refused: no approval id (see lanes.deepseek_approval)")
+    if not scope:
+        raise NotApproved("DeepSeek call refused: no approval scope to re-check before the call")
     with _DS_LOCK:                                                  # check the batch cap and record the spend as one step
+        now_id = deepseek_approval(scope, store=store, rehearsal=rehearsal, decide=decide)
+        if now_id != approval_id:
+            raise NotApproved(f"DeepSeek approval {approval_id} is no longer the live approval for {scope} (now {now_id})")
         spent = deepseek_used(approval_id, store=store, rehearsal=rehearsal)
         if spent + DEEPSEEK_EST_USD > DEEPSEEK_BATCH_USD + 1e-9:
             raise NotApproved(f"DeepSeek approval {approval_id} covers ${DEEPSEEK_BATCH_USD}; ${spent} is already used")

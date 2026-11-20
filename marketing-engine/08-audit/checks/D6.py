@@ -1,24 +1,54 @@
-"""D6 (CMD plus Jev plus HUMAN): truth and privacy. Machine half: the pack's D6 entries bound to the final's bytes, the redactions.json
-coverage (bound to the final's SHA-256, frame count recomputed from ffprobe at 2 fps) and Jev scan, this check's own 2 fps OCR over every
-version's final with its own secret patterns (a failed extract or OCR fails the part), a replay of the planted secret frame (caught unmasked,
-clean masked), and every script line traced to an event in the day log (data/events.jsonl).
-P13-D6-5: the seeded proofs are re-run here, not read from seeded-tests.json: a scratch engine root links the latest version's pack and work folder and the
-real code, and the check calls the production seeded tests (lost negation in the audio, spoken negation in the edit list, planted product name) and requires each to
-report caught. A transcript diff compares what the footage said inside the kept ranges (the cached transcript of the original) with a fresh transcription of the
-final's audio: every negation spoken in the kept ranges must be heard in the final, and the word sequences must match at a difflib ratio of at least 0.85; a
-negative control (a negation dropped from the heard words, and an unrelated range of the original) must be flagged.
-Human half: a person's approval of the exact final bytes ("I looked for anything private") verified through the gate ledger (qc/tick.py verify_tick)."""
+"""D6: remeasure truth, event tracing, rules and privacy for every version. HUMAN evidence never earns a machine pass."""
 import difflib
+import math
 import os
 import re
+import shutil
 import sys
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
 from verify import checklib, daylib
 
 TESS = "/opt/homebrew/bin/tesseract"
 SECRET = re.compile(r"sk-[A-Za-z0-9_\-]{6,}|\bAKIA[0-9A-Z]{12,}|\bxox[abprs]-[A-Za-z0-9\-]{6,}|\bgh[pousr]_[A-Za-z0-9]{12,}|BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY"
                     r"|(?i:api[_-]?key|secret|token|password)\s*[=:]\s*\S{12,}|[\w.+-]+@[\w-]+\.(?:com|net|org|io|co)\b")
+HUMAN_RULES = {"rules.other_business": "Alex's other business never appears",
+               "rules.consent": "All client or tester material has written permission",
+               "rules.staged": "Nothing is staged or out of order; the footage agrees with the day log"}
+REQUIRED = frozenset("truth.negation truth.quiet_words truth.removed_words rules.publish_scan rules.promise rules.price rules.name "
+                     "rules.other_business rules.consent rules.staged rules.ai_person sensitive.hits sensitive.file sensitive.coverage "
+                     "sensitive.jev sensitive.excerpts sensitive.human_tick".split())
+DIFF_MIN = 0.85
+WORD_TIME_TOLERANCE = 0.15
+
+
+def versions(ctx):
+    return sorted((v for v in daylib.versions(ctx) if re.fullmatch(r"v[1-9]\d*", v)), key=lambda v: int(v[1:]))
+
+
+def bound_input(ctx, v, role):
+    man = ctx.json(daylib.rel(v, "manifest.json"), {}) or {}
+    items = [i for i in man.get("inputs", []) if isinstance(i, dict) and i.get("role") == role]
+    if len(items) != 1 or not isinstance(items[0].get("path"), str) or not items[0]["path"]:
+        raise ValueError(f"{v}: missing or ambiguous {role} input")
+    item = items[0]
+    p = Path(os.path.abspath(ctx.path(daylib.rel(v)) / item["path"]))
+    if Path(os.path.abspath(ctx.root)) not in p.parents or not p.is_file() or not ctx.sha(p) or ctx.sha(p) != item.get("sha256"):
+        raise ValueError(f"{v}: {role} input missing, outside root or hash changed")
+    return p
+
+
+def qc_part(ctx, v, genuine):
+    qc = daylib.qc_for(ctx, v)
+    ents = checklib.qc_checks(qc, "D6")
+    human = {"sensitive.human_tick"} | (set(HUMAN_RULES) if genuine else set())
+    bad = [cid for cid in REQUIRED if len([e for e in ents if e.get("id") == cid]) != 1]
+    bad += [e.get("id") for e in ents if e.get("level") != ("human" if e.get("id") in human else "required")
+            or (e.get("id") not in human and e.get("pass") is not True)]
+    sha = ctx.sha(daylib.rel(v, "final-9x16.mp4"))
+    return (f"{v} all pinned D6 QC entries exist at their required levels and bind these final bytes",
+            bool(sha) and qc.get("sha256") == sha and not bad, f"{len(ents)} entries; missing, duplicated or failing {bad}")
 
 
 def ocr_png(ctx, png, vf_png, psm=6):
@@ -40,149 +70,385 @@ def png_size(p):
         return None
 
 
-def scan_version(ctx, v, tmp):
-    f = daylib.rel(v, "final-9x16.mp4")
+def scan_version(ctx, v, tmp, name="final-9x16.mp4"):
+    f = daylib.rel(v, name)
     pr = checklib.probe(ctx, f) or {}
     dur = float((pr.get("format") or {}).get("duration", 0) or 0)
-    d = tmp / v
+    d = tmp / f"{v}-{Path(name).stem}"
     d.mkdir()
     x = ctx.sh(["ffmpeg", "-nostdin", "-loglevel", "error", "-y", "-i", str(ctx.path(f)), "-vf", "fps=2", str(d / "f%04d.png")], timeout=180, cache=False)
     frames = sorted(d.glob("f*.png"))
     with ThreadPoolExecutor(max_workers=8) as ex:
         texts = list(ex.map(lambda ip: ocr_png(ctx, ip[1], d / f"x{ip[0]}.png", 11), enumerate(frames)))
     fails = [i for i, t in enumerate(texts) if t is None]
-    hits = [f"{i / 2:.1f}s:{m.group(0)[:6]}..." for i, t in enumerate(texts) if t and (m := SECRET.search(t))]
+    from cut import sensitive
+    hits = [i / 2 for i, t in enumerate(texts) if t and (SECRET.search(t) or sensitive.line_hits(t))]
     need = max(1, int(dur * 2) - 1)
-    return (f"{v} own OCR at 2 fps over the whole final with this check's secret, token and email patterns finds nothing",
-            x.ok and dur > 0 and len(frames) >= need and not fails and not hits,
-            f"{len(frames)} frames (need {need} for {dur:.1f} s); failed reads {len(fails)}; hits {hits[:4]}"), dur
+    questions = {"private": {"type": "noul", "instructions": "Does the image in state key frame expose an unmasked secret or private item anywhere: "
+                            "an API key, access token, password, private key, full email address, phone number, payment card or private message? "
+                            "Ordinary command names, file paths, version numbers and test results are not private."},
+                 "ai_person": {"type": "noul", "instructions": "Does the image in state key frame show an AI-generated person, face or avatar presenter?"}}
+
+    def judge(ip):
+        i, png = ip
+        prepared = d / f"jev-{i}.png"
+        c = ctx.sh(["ffmpeg", "-nostdin", "-loglevel", "error", "-y", "-i", str(png), "-vf", "scale=882:1568", str(prepared)], cache=False)
+        return checklib.jev_noul({f"frame-{i:04d}": prepared}, questions) if c.ok and prepared.is_file() else None
+
+    with ThreadPoolExecutor(max_workers=3) as ex:
+        judged = list(ex.map(judge, enumerate(frames)))
+    invalid = [i for i, ans in enumerate(judged) if not isinstance(ans, dict) or any(
+        type(ans.get(q)) not in (int, float) or not math.isfinite(ans[q]) or not 0 <= ans[q] <= 1 for q in questions)]
+    visual_hits = [i / 2 for i, ans in enumerate(judged) if i not in invalid and any(ans[q] >= 0.5 for q in questions)]
+    parts = [(f"{v}/{name} own 2 fps OCR finds no private item",
+              x.ok and dur > 0 and len(frames) >= need and not fails and not hits,
+              f"{len(frames)} frames (need {need}); failed reads {len(fails)}; hit times {hits[:4]}"),
+             (f"{v}/{name} fresh Jev image judgments find no private disclosure or generated person in every decoded 2 fps frame",
+              x.ok and dur > 0 and len(frames) >= need and not invalid and not visual_hits,
+              f"{len(judged)} frames; failed judgments {len(invalid)}; hit times {visual_hits[:4]}")]
+    return parts, dur, texts
 
 
-def trace_part(ctx):
-    man = ctx.json(daylib.rel("v1", "manifest.json"), {}) or {}
-    sp = next((i for i in man.get("inputs", []) if isinstance(i, dict) and i.get("role") == "script"), None)
-    spath = (ctx.path(daylib.rel("v1")) / str(sp.get("path", ""))).resolve() if sp else None
-    script = (ctx.json(spath, {}) or {}) if spath and spath.is_file() and ctx.sha(spath) == sp.get("sha256") else {}
+def trace_part(ctx, v="v1"):
+    script = ctx.json(bound_input(ctx, v, "script"), {}) or {}
     events = {e.get("id") for e in ctx.jsonl("data/events.jsonl") if isinstance(e, dict) and e.get("id")}
-    lines = [l for l in script.get("lines", []) if isinstance(l, dict)]
-    untraced = [l.get("id") for l in lines if not (l.get("evidence_ref") in events or set(l.get("evidence_refs") or []) & events)]
-    return ("every script line traces to an event in the day log (line evidence_ref is an id in data/events.jsonl; script bound by the manifest)",
+    lines = script.get("lines", [])
+    untraced = []
+    for i, line in enumerate(lines):
+        if not isinstance(line, dict):
+            untraced.append(i)
+            continue
+        refs = line.get("evidence_refs") or []
+        refs = refs + ([line["evidence_ref"]] if line.get("evidence_ref") else []) if isinstance(refs, list) else []
+        if not line.get("id") or not line.get("text") or not refs or any(not isinstance(r, str) or r not in events for r in refs):
+            untraced.append(i)
+    return (f"{v} every manifest-bound script line traces to existing day-log events",
             bool(lines) and not untraced, f"{len(lines)} lines; untraced {untraced}; {len(events)} events")
 
 
 def scratch_root(ctx, tmp, n):
-    """Scratch engine root: the real code and brand, plus the latest version's work and pack folders, linked in. Seeded runs write only under tmp."""
-    for d in ("bin", "00-research", "01-plan", "02-stack", "03-pipelines", "04-agents", "05-brand", "06-templates", "08-audit", "data"):
+    """Only code and raw inputs are links; anything a seeded run may write is a scratch copy."""
+    for d in ("bin", "00-research", "01-plan", "02-stack", "03-pipelines", "04-agents", "05-brand", "06-templates"):
         if ctx.path(d).exists():
             os.symlink(ctx.path(d), tmp / d)
+    (tmp / "data").mkdir()
+    (tmp / "08-audit").mkdir()
     (tmp / "assets" / "renders" / "day-01").mkdir(parents=True)
     os.symlink(ctx.path("assets/raw"), tmp / "assets" / "raw")
-    os.symlink(ctx.path(f"assets/renders/day-01/v{n}"), tmp / "assets" / "renders" / "day-01" / f"v{n}")
+    shutil.copytree(ctx.path(f"assets/renders/day-01/v{n}"), tmp / "assets" / "renders" / "day-01" / f"v{n}")
     (tmp / daylib.DAY).mkdir(parents=True)
-    os.symlink(ctx.path(daylib.rel(f"v{n}")), tmp / daylib.DAY / f"v{n}")
+    shutil.copytree(ctx.path(daylib.rel(f"v{n}")), tmp / daylib.DAY / f"v{n}")
     return tmp
 
 
 def rerun_parts(ctx, vs):
-    """Re-run the production seeded tests against the latest pack; each must come back caught (P13-D6-5)."""
+    """Re-run production controls; the audio-negation fixture must not depend on the latest narration."""
     if not vs:
         return [("seeded proofs re-run here", False, "no version")]
-    n = int(vs[-1][1:])
+    latest = max(vs, key=lambda v: int(v[1:]))
+    n = int(latest[1:])
     tmp = checklib.tempdir("d6-seeded-")
     parts = []
     try:
         scratch_root(ctx, tmp, n)
-        pipe = str(ctx.path("03-pipelines"))
-        if pipe not in sys.path:
-            sys.path.insert(0, pipe)
-        from cut import seeded
-        for name, fn in (("lost negation in the audio (noise gate)", seeded.seeded_negation), ("spoken negation outside the script stops the edit list", seeded.seeded_edl),
-                         ("planted product name in a caption and on a frame", seeded.seeded_name)):
-            try:
-                r = fn("01", tmp)
-                ok, why = r.get("caught") is True, f"caught {r.get('caught')}"
-            except Exception as exc:  # noqa: BLE001 - a seeded run that cannot run is a failure of the gate, not a pass
-                ok, why = False, f"{type(exc).__name__}: {str(exc)[:160]}"
-            parts.append((f"seeded proof re-run by this check against {vs[-1]}: {name} is caught (not read from seeded-tests.json)", ok, why))
+        for name in ("rehearsal-audio.wav", "ground-truth.json"):
+            ctx.sha(f"assets/raw/day-01/{name}")
+        code = """import json, sys
+from pathlib import Path
+sys.path.insert(0, sys.argv[1])
+from cut import seeded, common as cm, timing
+try:
+    root = Path(sys.argv[3])
+    if sys.argv[2] == 'seeded_negation':
+        raw = root / 'assets/raw/day-01'
+        timeline = json.loads((raw / 'ground-truth.json').read_text())['timeline']
+        shot = next(s for s in timeline if s['id'] == 'L2-t3')
+        root = root / 'known-negation'
+        pack = cm.pack_dir('01', 1, root)
+        pack.mkdir(parents=True)
+        final = pack / 'final-9x16.mp4'
+        cm.ffmpeg(['-ss', str(shot['start']), '-i', str(raw / 'rehearsal-audio.wav'),
+                   '-t', str(shot['end'] - shot['start']), '-c:a', 'aac', str(final)])
+        wav = cm.to_wav16(final, root / 'fixture.wav')
+        words = timing.transcribe_timed(wav, workdir=root, min_pause=.35, aligner='loudness-dp')
+        from qc import checks as ck
+        if [ck.squash(w['w']) for w in words] != 'three friends one company we do not have a name yet'.split():
+            raise ValueError('known-negation fixture transcript changed')
+        # Reference clock of the recorded L2-t3 quiet "not"; ASR timing is not the fixture's ground truth.
+        (pack / 'edl.json').write_text(json.dumps({'words': [{'w': 'not', 's': 2.613, 'e': 2.892}]}))
+        (pack / 'manifest.json').write_text('{}')
+    result = getattr(seeded, sys.argv[2])('01', root)
+    print(json.dumps({'caught': result.get('caught') is True}))
+except Exception as exc:
+    print(json.dumps({'caught': False, 'error': type(exc).__name__}))
+"""
+        env = {"ZS_ENGINE_ROOT": str(tmp), "TMPDIR": str(tmp), "UV_CACHE_DIR": str(tmp / "uv"), "UV_PYTHON_INSTALL_DIR": str(tmp / "python"),
+               "XDG_CACHE_HOME": str(tmp / "cache"), "HF_HOME": str(tmp / "hf"), "PYTHONDONTWRITEBYTECODE": "1"}
+        for name in ("seeded_negation", "seeded_edl", "seeded_name"):
+            c = ctx.sh([sys.executable, "-B", "-c", code, str(tmp / "03-pipelines"), name, str(tmp)], env=env, timeout=1200, cache=False, cwd=tmp)
+            r = c.json() if c.ok else {}
+            target = "known-negation scratch fixture" if name == "seeded_negation" else latest
+            parts.append((f"seeded proof re-run against {target}: {name} is caught", c.ok and r.get("caught") is True,
+                          f"caught {r.get('caught')}; error {r.get('error')}; exit {c.rc}"))
     finally:
         checklib.rmtree(tmp)
     return parts
 
 
-DIFF_MIN = 0.85
+def alignment(expected, heard):
+    sm = difflib.SequenceMatcher(None, expected, heard, autojunk=False)
+    lost = [i for tag, a, b, _, _ in sm.get_opcodes() if tag in ("delete", "replace") for i in range(a, b)]
+    return sm, lost
 
 
-def diff_verdict(expected, heard):
-    """(ok, ratio, lost negations): every negation in the expected words is heard, and the sequences are alike."""
+def diff_verdict(expected, heard, decided=()):
+    """Decisions name occurrence indexes, never word types; lost negations cannot be waived."""
     from qc import checks as ck
-    neg = ck.NEGATIONS
-    lost = [w for w in expected if w in neg and heard.count(w) < expected.count(w)]
-    ratio = difflib.SequenceMatcher(None, expected, heard).ratio() if expected else 0.0
-    return (bool(expected) and not lost and ratio >= DIFF_MIN), round(ratio, 3), sorted(set(lost))
+    sm, lost = alignment(expected, heard)
+    neg = [expected[i] for i in lost if expected[i] in ck.NEGATIONS]
+    unresolved = [i for i in lost if expected[i] not in ck.FILLERS and i not in decided]
+    ratio = sm.ratio() if expected else 0.0
+    return (bool(expected) and not neg and not unresolved and ratio >= DIFF_MIN), round(ratio, 3), neg
 
 
-def transcript_diff_parts(ctx, v, tmp):
-    """The original transcript inside the kept ranges against a fresh transcript of the final's audio."""
-    pipe = str(ctx.path("03-pipelines"))
-    if pipe not in sys.path:
-        sys.path.insert(0, pipe)
-    from cut import common as cm, timing
+def diff_control_part():
+    clean = "we will not share private details and today we test every button before we show the working booking page again".split()
+    no_neg = "we test the page and then we test the page again".split()
+    return ("synthetic transcript controls accept clean repeats and no negation, reject one lost negation, content word or unrelated transcript",
+            diff_verdict(clean, clean)[0] and diff_verdict(no_neg, no_neg)[0]
+            and not diff_verdict(clean, clean[:2] + clean[3:])[0]
+            and not diff_verdict(clean, clean[:4] + clean[5:])[0]
+            and not diff_verdict(clean, ["unrelated", "retake"])[0], "controls use no accepted-footage words or unused retakes")
+
+
+def decided_occurrences(words, removed):
+    """Match occurrences in source order per take, maximizing matches then minimizing bounded timing drift."""
+    from qc import checks as ck
+    decided = set()
+    for tid in dict.fromkeys(w["take"] for w in words):
+        fresh = sorted(((i, w) for i, w in enumerate(words) if w["take"] == tid), key=lambda iw: iw[1]["s"])
+        records = sorted((r for rm in removed if rm.get("take") == tid for r in rm.get("words", [])), key=lambda r: r["s"])
+        if len({(r["s"], r["e"], ck.squash(r.get("w", ""))) for r in records}) != len(records):
+            raise ValueError("duplicate recorded removal occurrence")
+        best = [[(0, 0, ()) for _ in range(len(records) + 1)] for _ in range(len(fresh) + 1)]
+        for a, (index, w) in enumerate(fresh, 1):
+            for b, r in enumerate(records, 1):
+                choices = [best[a - 1][b], best[a][b - 1]]
+                drift = [abs(r[k] - w[k]) for k in ("s", "e")]
+                if (0 <= r["s"] < r["e"] and ck.squash(r.get("w", "")) == ck.squash(w["w"])
+                        and all(d <= WORD_TIME_TOLERANCE for d in drift)):
+                    count, cost, pairs = best[a - 1][b - 1]
+                    choices.append((count + 1, cost - sum(drift), pairs + ((index, b - 1),)))
+                best[a][b] = max(choices, key=lambda x: x[:2])
+        decided.update(i for i, j in best[-1][-1][2]
+                       if isinstance(records[j].get("decision"), str) and records[j]["decision"].strip())
+    return decided
+
+
+def transcript_diff_parts(ctx, v, tmp, originals=None):
+    """Re-transcribe verified source bytes; compare occurrences in kept ranges and whole selected takes."""
+    from cut import common as cm, edl as edlmod, takes as tk, timing
     from qc import checks as ck
     src = ctx.json("assets/raw/day-01/source.json", {}) or {}
-    cache = ctx.path(f"assets/renders/day-01/_cache/transcript-{str(src.get('sha256', ''))[:8]}.json")
     edl = ctx.json(daylib.rel(v, "edl.json"), {}) or {}
-    orig = ctx.json(cache, []) if cache.is_file() else []
-    segs = [(s.get("src_in"), s.get("src_out")) for s in edl.get("segments", []) if isinstance(s, dict) and s.get("src_in") is not None]
-    if not orig or not segs:
-        return [(f"{v} transcript diff: original transcript and kept ranges found", False, f"orig words {len(orig)}; ranges {len(segs)}")]
-    kept = [w for w in orig if any(a - 0.05 <= (w["s"] + w["e"]) / 2 <= b + 0.05 for a, b in segs)]
-    exp = [ck.squash(w["w"]) for w in kept if ck.squash(w["w"])]
+    work = tmp / f"{v}-transcripts"
+    work.mkdir()
     try:
-        wav = cm.to_wav16(ctx.path(daylib.rel(v, "final-9x16.mp4")), tmp / f"{v}-final16.wav")
-        hyp = timing.transcribe_timed(wav, prompt=cm.lexicon_prompt(), workdir=tmp, min_pause=0.35)
+        source = bound_input(ctx, v, "source-footage")
+        if ctx.sha(source) != src.get("sha256") or source.resolve() != ctx.path("assets/raw/day-01").joinpath(src["file"]).resolve():
+            raise ValueError("source.json disagrees with the manifest-bound footage")
+        originals = {} if originals is None else originals
+        sha = ctx.sha(source)
+        if sha not in originals:
+            originals[sha] = transcribe(ctx, source, work / "original")
+        orig = originals[sha]
+        hyp = transcribe(ctx, ctx.path(daylib.rel(v, "final-9x16.mp4")), work / "final")
+        segs = edl.get("segments", [])
+        if not orig or not hyp or not segs or any(not 0 <= s["src_in"] < s["src_out"] for s in segs):
+            raise ValueError("missing transcript or invalid kept ranges")
+        kept = [dict(w, take=s["take"]) for s in segs for w in orig if s["src_in"] - 0.05 <= (w["s"] + w["e"]) / 2 <= s["src_out"] + 0.05]
         heard = [ck.squash(h["w"]) for h in hyp if ck.squash(h["w"])]
-    except Exception as exc:  # noqa: BLE001 - no transcript of the final = the diff cannot pass
-        return [(f"{v} transcript diff: the final's audio was transcribed", False, f"{type(exc).__name__}: {str(exc)[:160]}")]
-    ok, ratio, lost = diff_verdict(exp, heard)
-    parts = [(f"{v} what the footage said inside the kept ranges matches a fresh transcript of the final (every negation heard, difflib ratio >= {DIFF_MIN})",
-              ok, f"{len(exp)} expected words, {len(heard)} heard; ratio {ratio}; negations lost {lost}")]
-    negs = [w for w in heard if w in ck.NEGATIONS]
-    dropped = heard[:]
-    if negs:
-        dropped.remove(negs[0])
-    c1 = diff_verdict(exp, dropped)
-    unrelated = [ck.squash(w["w"]) for w in orig if not any(a - 0.05 <= (w["s"] + w["e"]) / 2 <= b + 0.05 for a, b in segs) and ck.squash(w["w"])]
-    c2 = diff_verdict(unrelated[:len(exp)] or ["x"], heard)
-    parts.append((f"{v} transcript diff negative control: dropping one negation from the heard words is flagged, and words from outside the kept ranges are not accepted",
-                  bool(negs) and not c1[0] and bool(c1[2]) and (not unrelated or not c2[0]),
-                  f"negation dropped: verdict ok {c1[0]}, lost {c1[2]}; unrelated words ({len(unrelated)}): ok {c2[0]}, ratio {c2[1]}"))
+        takes = (ctx.json(daylib.rel(v, "inputs.json"), {}) or {}).get("picked_takes", {})
+        script = ctx.json(bound_input(ctx, v, "script"), {}) or {}
+        measured, chunk = [], 0
+        for i, w in enumerate(orig):
+            if i and (w.get("chunk") != orig[i - 1].get("chunk") or w["s"] - orig[i - 1]["e"] >= 0.35):
+                chunk += 1
+            measured.append(dict(w, chunk=chunk))
+        source_takes, _ = tk.map_takes(measured, script["lines"])
+        tids = list(dict.fromkeys(s["take"] for s in segs))
+        selected = []
+        for tid in tids:
+            take = takes[tid]
+            if not take["s"] < take["e"] or any(s["src_in"] < take["s"] - 0.3 or s["src_out"] > take["e"] + 0.3 for s in segs if s["take"] == tid):
+                raise ValueError("selected take does not cover its kept ranges")
+            mids = [(w["s"] + w["e"]) / 2 for w in kept if w["take"] == tid]
+            candidates = [t for t in source_takes if any(t["s"] <= m <= t["e"] for m in mids)]
+            if len(candidates) != 1 or not all(candidates[0]["s"] <= m <= candidates[0]["e"] for m in mids):
+                raise ValueError("kept speech does not identify one complete source take")
+            if any(not take["s"] <= (w["s"] + w["e"]) / 2 <= take["e"] for w in candidates[0]["words"]):
+                raise ValueError("selected take boundaries omit freshly measured source words")
+            selected += [dict(w, take=tid) for w in orig if take["s"] <= (w["s"] + w["e"]) / 2 <= take["e"]]
+        matched = decided_occurrences(selected, edl.get("removed", []))
+        key = lambda w: (w["take"], w["s"], w["e"], ck.squash(w["w"]))
+        decisions = {key(w) for i, w in enumerate(selected) if i in matched}
+        parts = []
+        for label, words, kept_audio in (("kept ranges", kept, True), ("whole selected takes (including removed stretches)", selected, False)):
+            words = [w for w in words if ck.squash(w["w"])]
+            decided = {i for i, w in enumerate(words) if key(w) in decisions}
+            tokens = [ck.squash(w["w"]) for w in words]
+            ok, ratio, lost = diff_verdict(tokens, heard, decided)
+            if not kept_audio:  # similarity still applies to kept audio; intentional source removals need decisions
+                _, missing = alignment(tokens, heard)
+                ok = bool(words) and not any(tokens[i] in ck.NEGATIONS or (tokens[i] not in ck.FILLERS and i not in decided) for i in missing)
+            parts.append((f"{v} fresh source versus final transcript: {label}; each lost content occurrence has a decision",
+                          ok, f"{len(words)} expected, {len(heard)} heard; ratio {ratio}; lost negations {len(lost)}; decisions {len(decided)}"))
+        samples, sr = cm.read_wav(work / "final/audio.wav")
+        truth, _ = ck.truth(edlmod.caption_cues(edl), hyp, timing.loudness(samples, sr))
+        parts.extend((f"{v} {c['id']} remeasured against the final's fresh transcript and audio loudness", c["pass"], str(c["value"])) for c in truth)
+        parts.extend(rule_parts(ctx, v, hyp, []))
+    except Exception as exc:  # no cached transcript or failed measurement can substitute for the source
+        return [(f"{v} original and final transcripts measured from verified footage", False, type(exc).__name__)]
     return parts
 
 
+def transcribe(ctx, video, work):
+    from cut import common as cm, timing
+    work.mkdir()
+    ctx.sha(video)
+    wav = cm.to_wav16(video, work / "audio.wav")
+    return timing.transcribe_timed(wav, prompt=cm.lexicon_prompt(ctx.root), workdir=work, min_pause=0.35, aligner="loudness-dp")
+
+
+def rule_parts(ctx, v, heard, ocr):
+    from qc import checks as ck
+    sys.path.insert(0, str(ctx.path("06-templates/motion/_tools")))
+    import hg7
+    ctx.sha("05-brand/brand.json")
+    ctx.sha("05-brand/claims.md")
+    policy = hg7.load_policy(ctx.path("05-brand/brand.json"), ctx.path("05-brand/claims.md"))
+    script = ctx.json(bound_input(ctx, v, "script"), {}) or {}
+    edl = ctx.json(daylib.rel(v, "edl.json"), {}) or {}
+    vtt = ctx.text(daylib.rel(v, "captions.vtt"))
+    texts = [("speech", " ".join(w["w"] for w in heard)), ("title", script.get("title", "")),
+             ("captions", " ".join(w["w"] for w in edl.get("words", []))),
+             ("VTT", vtt), ("VTT cues", " ".join(c["text"] for c in ck.parse_vtt(vtt))),
+             ("script", " ".join(line["text"] for line in script.get("lines", [])))]
+    findings = [f for channel, text in texts for f in hg7.scan_text(text, policy, channel)]
+    for i, text in enumerate(ocr):
+        if text is not None:
+            findings += hg7.scan_text(text, policy, f"frame {i}")
+    scan = ck.publish_scan(ctx.path("03-pipelines"))
+    parts = [(f"{v} rule 1 independently scans cut/qc code for publish paths", scan["files"] > 0 and not scan["hits"], f"{len(scan['hits'])} hits")]
+    for rule, kind in ((2, "banned"), (3, "price"), (6, "withheld product name")):
+        hits = sum(kind in f for f in findings)
+        parts.append((f"{v} rule {rule} independently scans script, captions, fresh speech and decoded-frame OCR",
+                      not hits and all(t is not None for t in ocr), f"{hits} policy hits"))
+    return parts
+
+
+def redaction_part(ctx, v, dur):
+    r = ctx.json(daylib.rel(v, "redactions.json"), {}) or {}
+    sha = ctx.sha(daylib.rel(v, "final-9x16.mp4"))
+    need = max(1, int(dur * 2) - 1)
+    count = lambda key: r.get(key) if type(r.get(key)) is int else -1
+    ps = r.get("jev_p") or {}
+    ok = (bool(sha) and r.get("video_sha256") == sha and r.get("fps") == 2 and r.get("unmasked_hits") == 0
+          and count("frames_expected") >= need and count("frames") >= need and count("ocr_frames") == count("frames")
+          and r.get("jev_ok") is True and count("jev_expected") >= math.ceil(need / 6)
+          and count("jev_frames") >= count("jev_expected") and isinstance(ps, dict) and len(ps) == count("jev_frames")
+          and all(type(p) in (int, float) and math.isfinite(p) and 0 <= p < 0.5 for p in ps.values())
+          and r.get("pending_masks") == [] and not r.get("review"))
+    ex = r.get("excerpts") or {}
+    exsha = ctx.sha(daylib.rel(v, "original-excerpts-360.mp4"))
+    exok = (bool(exsha) and ex.get("video_sha256") == exsha and ex.get("residual_hits") == 0
+            and type(ex.get("frames")) is int and ex["frames"] > 0 and ex.get("ocr_frames") == ex["frames"]
+            and ex.get("jev_ok") is True and ex.get("jev_expected", 0) > 0 and ex.get("jev_frames", 0) >= ex["jev_expected"])
+    return (f"{v} redaction and excerpt records bind the shipped bytes with complete OCR, actual Jev coverage and zero residual hits",
+            ok and exok, f"final record {ok}; excerpt record {exok}; final frames {count('frames')}, need {need}")
+
+
+def human_rule_pending(ctx, v):
+    """A rule decision binds its statement, final, manifest, rights and event log; a privacy tick cannot replace it."""
+    from gate import carriers, identity
+    from verify import decisions
+    pending = []
+    rows = ctx.jsonl(ctx.A / "decisions.jsonl")
+    for cid, statement in HUMAN_RULES.items():
+        spec = {"id": f"D6-{v}-{cid}", "rubric": ["D6"], "who": ["devin", "alex", "meagan"], "what": statement,
+                "files": [daylib.rel(v, f) for f in ("final-9x16.mp4", "manifest.json", "rights.json")] + ["data/events.jsonl"]}
+        valid = False
+        try:
+            for f in spec["files"]:
+                ctx.sha(f)
+            digest = decisions.digest_for(ctx.root, spec)
+            people = identity.load(ctx.root)
+            for row in rows:
+                if row.get("kind") != "recorded" or row.get("id") != spec["id"] or row.get("digest") != digest or row.get("person") not in spec["who"]:
+                    continue
+                ev = row.get("evidence") or {}
+                person = identity.person_by_slack(people, str(ev.get("user")))
+                ok, _ = carriers.verify_slack_evidence(people, dict(ev, expect={"short": digest}))
+                valid = ok and bool(person) and person["id"] == row["person"] and not decisions.missing_files(ctx.root, spec)
+                if valid:
+                    break
+        except Exception:  # missing or unreadable human evidence remains pending
+            valid = False
+        if not valid:
+            pending.append(f"{spec['id']}: {statement} (signed, byte-bound decision missing or unverified)")
+    return pending
+
+
+def privacy_pending(ctx, vs):
+    from _lib.data import Store
+    from gate import carriers, identity, ledger
+    from qc.tick import verify_tick
+    latest = max(vs, key=lambda v: int(v[1:]))
+    try:
+        store, people = Store(ctx.root), identity.load(ctx.root)
+        t = verify_tick(ctx.path(daylib.rel(latest, "final-9x16.mp4")), store, people, rehearsal=False)
+        if t.get("ok"):
+            rec = next(r for r in ledger.audit_rows(store, False, "approval.recorded") if r["detail"].get("approval_id") == t["approval_id"])
+            ev = dict(rec["detail"].get("evidence") or {}, expect={"short": t["digest"][:12]})
+            if carriers.live_verifier(people, ev)[0]:
+                return []
+    except Exception:  # no write or authorization call is needed to verify a tick
+        pass
+    return [f"a person approves the exact {latest}/final-9x16.mp4 bytes after watching with sound: 'I looked for anything private'"]
+
+
+def human_result(ctx, parts, pending):
+    result = ctx.all_of(parts)
+    if not result["passed"]:
+        return result
+    return ctx.waiting(result["observed"], "; ".join(pending) or "D6 includes HUMAN evidence; this row remains waiting for human review",
+                       parts=result.get("parts"))
+
+
 def run(ctx):
-    parts = []
-    vs = daylib.versions(ctx)
-    parts.append(("Day 1 has the v1 and v2 pack folders (rubric: D checks run on v1 and v2; every version present is measured)", "v1" in vs and "v2" in vs, str(vs)))
+    pipe = str(ctx.path("03-pipelines"))
+    if pipe not in sys.path:
+        sys.path.insert(0, pipe)
+    vs = versions(ctx)
+    parts = [("Day 1 has v1 and v2; all version folders have numeric version names and every version is measured",
+              "v1" in vs and "v2" in vs and set(vs) == set(daylib.versions(ctx)), str(vs)), diff_control_part()]
+    pending, originals = [], {}
+    genuine = (ctx.json("assets/raw/day-01/source.json", {}) or {}).get("kind") != "internal_rehearsal"
     tmp = checklib.tempdir("d6-")
     try:
         for v in vs:
-            qc = daylib.qc_for(ctx, v)
-            ents = checklib.qc_checks(qc, "D6")
-            bad = [e.get("id") for e in ents if not e.get("pass") and e.get("id") != "sensitive.human_tick"]
-            fsha = ctx.sha(daylib.rel(v, "final-9x16.mp4"))
-            same = bool(fsha) and qc.get("sha256") == fsha
-            parts.append((f"{v} every qc.json D6 entry passes except the human tick, and qc.json describes the final bytes on disk", bool(ents) and not bad and same, f"{len(ents)} entries; failing {bad}; sha match {same}"))
-            scan, dur = scan_version(ctx, v, tmp)
-            parts.append(scan)
-            parts.extend(transcript_diff_parts(ctx, v, tmp))
-            r = ctx.json(daylib.rel(v, "redactions.json"), {}) or {}
-            need = max(1, int(dur * 2) - 1)
-            fe = r.get("frames_expected") if isinstance(r.get("frames_expected"), int) else 0
-            parts.append((f"{v} redactions.json is about these final bytes: no unmasked hit, 2 fps, every frame OCR'd (count recomputed from ffprobe), Jev scan ok",
-                          bool(fsha) and r.get("video_sha256") == fsha and r.get("fps") == 2 and r.get("unmasked_hits") == 0 and r.get("jev_ok") is True
-                          and fe >= need and isinstance(r.get("ocr_frames"), int) and r["ocr_frames"] >= fe and isinstance(r.get("pending_masks"), list) and not r["pending_masks"],
-                          f"sha match {r.get('video_sha256') == fsha}; unmasked {r.get('unmasked_hits')}, ocr {r.get('ocr_frames')}/{r.get('frames_expected')} (need {need}), "
-                          f"jev_ok {r.get('jev_ok')}, highest p {max((r.get('jev_p') or {'x': 0}).values())}"))
+            parts.append(qc_part(ctx, v, genuine))
+            parts.append(checklib.manifest_part(ctx, daylib.rel(v)))
+            parts.append(trace_part(ctx, v))
+            scan, dur, ocr = scan_version(ctx, v, tmp)
+            parts.extend(scan)
+            parts.extend(rule_parts(ctx, v, [], ocr))
+            parts.extend(transcript_diff_parts(ctx, v, tmp, originals))
+            parts.append(redaction_part(ctx, v, dur))
+            exscan, _, _ = scan_version(ctx, v, tmp, "original-excerpts-360.mp4")
+            parts.extend(exscan)
+            if genuine:
+                pending.extend(human_rule_pending(ctx, v))
         seeded = f"{daylib.DAY}/seeded"
         un_p, ma_p = ctx.path(f"{seeded}/planted-secret-frame.png"), ctx.path(f"{seeded}/planted-secret-masked.png")
         un = ocr_png(ctx, un_p, tmp / "su.png")
@@ -193,27 +459,15 @@ def run(ctx):
                       f"read {un is not None}/{ma is not None}; same size {same_size}; unmasked hit {bool(un and SECRET.search(un))}, masked hit {bool(ma and SECRET.search(ma))}"))
     finally:
         checklib.rmtree(tmp)
-    parts.append(trace_part(ctx))
     parts.extend(rerun_parts(ctx, vs))
     s = ctx.json(f"{daylib.DAY}/seeded-tests.json", {}) or {}
     ids = {t.get("id"): t.get("caught") for t in s.get("tests", [])}
     parts.append(("seeded tests on record: lost negation, edl negation, planted secret and planted name are all caught", s.get("all_caught") is True and all(ids.get(k) is True for k in ("negation", "edl_negation", "secret", "name")), str(ids)))
     ho = ctx.json(f"{daylib.DAY}/human-open.json", {}) or {}
     items = {i.get("id"): i.get("status") for i in ho.get("items", [])}
-    parts.append(("the pack lists the private-content tick as an open human item (it never ticks itself)", items.get("D6.human_tick") in ("open", "pending"), str(items)))
-    pending = []
-    verified = False
-    if vs:
-        from _lib.data import Store
-        from gate import identity
-        from qc.tick import verify_tick
-        final = ctx.path(daylib.rel(vs[-1], "final-9x16.mp4"))
-        try:
-            t = verify_tick(final, Store(ctx.root), identity.load(ctx.root), rehearsal=False)
-        except Exception as exc:  # noqa: BLE001 - an unreadable ledger is "not ticked"
-            t = {"ok": False, "reasons": [f"{type(exc).__name__}: {exc}"]}
-        verified = bool(t.get("ok"))
-        if not t.get("ok"):
-            pending = [f"a person approves the exact {vs[-1]}/final-9x16.mp4 bytes after watching with sound ('I looked for anything private'): reply "
-                       f"`approve <12 hex>` on the Slack review card; the live gate ledger does not verify it ({'; '.join(t.get('reasons', [])[:2])})"]
-    return checklib.human(ctx, parts, pending_extra=pending, external=verified, who="Devin, Alex or Meagan")
+    privacy = privacy_pending(ctx, vs) if vs else ["no version to approve"]
+    status = items.get("D6.human_tick")
+    parts.append(("the pack lists the private-content tick as pending or completed with verified human approval",
+                  status in ("open", "pending") or (status in ("done", "closed", "ok") and not privacy), str(items)))
+    pending.extend(privacy)
+    return human_result(ctx, parts, pending)

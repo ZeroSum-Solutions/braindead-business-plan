@@ -19,42 +19,42 @@
     }
   ],
   "sections": {
-    "caption": "We picked a 14-day money-back promise over a free trial, and a refund deletes the account data.",
+    "caption": "We said no to a free trial and chose a 14-day refund promise instead.",
     "check_before_posting": [
-      "The refund wording on screen matches the decision log: no free trial, 14 days, no questions asked, data deleted on refund.",
-      "No price, product name or tier limits are visible in any shot of the log.",
-      "Only the three friends appear on camera, and Meagan is not in any shot."
+      "The decision log on screen shows Nov 17, 7:47 pm.",
+      "The refund wording on screen says 14 days, no questions asked, and account data deleted on refund.",
+      "No product name, price, tool name or client name is visible in any shot, and Meagan is not in any shot.",
+      "The spoken ending matches the last on-screen text word for word."
     ],
-    "cuts": "0:00 medium on the builder at the laptop, hook line | 0:03 same shot, who we are | 0:07 close on the no-free-trial line in the log | 0:10 close on the 14-day refund wording | 0:16 close on the data-deleted line | 0:21 back to the builder for the late-evening detail and the doubt | 0:28 hold on the builder for the question",
+    "cuts": "0:00-0:06 A builder at a laptop, the decision log entry on screen (lines 1-2); 0:06-0:11 close on the decision log entry, date and time readable (line 3); 0:11-0:20 close shot of the 14-day refund wording on screen (lines 4-6); 0:20-0:29 back to the builder at the laptop, decision log entry on screen (lines 7-9); 0:29-0:35 builder looks up from the laptop toward the camera (ending question).",
     "endings": [
       {
         "label": "",
-        "text": "Would a 14-day refund make you trust a new product more than a free trial would?",
-        "when": "The ending is known."
+        "text": "Would a clear refund promise make you sign up faster than a free trial?",
+        "when": ""
       }
     ],
     "first_line": "Our refund has one catch.",
     "onscreen_hook": "Our refund has one catch.",
     "onscreen_text": [
       "0:00 Our refund has one catch",
-      "0:07 No free trial",
-      "0:10 14 days, no questions asked",
-      "0:16 A refund deletes your account data",
-      "0:28 Would a refund beat a free trial?"
+      "0:06 Logged 7:47 pm",
+      "0:11 14-day money-back promise",
+      "0:29 Would a clear refund promise make you sign up faster than a free trial?"
     ],
-    "picture": "A builder at a laptop with the decision log entry open on screen, the words 'Our refund has one catch' over the frame.",
-    "script": "Our refund has one catch. We're three friends building an AI business in public. We decided not to offer a free trial. Instead, you get 14 days to ask for your money back, no questions asked. The catch is that if you take the refund, we delete your account data. We settled it talking out loud, just before eight at night. Honestly, dropping the trial felt risky to us. (Beat, look at the screen.)",
+    "picture": "A builder at a laptop, the decision log entry on screen.",
+    "script": "Our refund has one catch. We're three friends building a company in public, one video a day. On the evening of November 17, we decided on no free trial. Instead, you get 14 days to ask for your money back. No questions asked. But if you take the refund, we delete your account data. That felt simpler to us than a trial. A clean promise, and a clean exit. We think a clear promise can replace a free trial.",
     "shots": {
       "capture": "vertical 9:16, 4K, 30 fps",
-      "framing": "Medium shot of the builder at the laptop, then close shots of the screen. Keep the face and the screen text readable in vertical.",
+      "framing": "Vertical, builder at the laptop from over the shoulder, then tight close-ups on the screen.",
       "list": [
-        "Builder at the laptop with the decision log entry on screen, speaking to camera.",
-        "Close shot of the no-free-trial line in the log.",
-        "Close shot of the 14-day refund wording.",
-        "Close shot of the line that says account data is deleted on refund.",
-        "Builder back at the laptop for the doubt and the closing question."
+        "A builder at a laptop, the decision log entry on screen (about 6 seconds, lines 1-2).",
+        "Close on the decision log entry, date and time readable (about 5 seconds, line 3).",
+        "Close shot of the 14-day refund wording on screen, steady, text readable (about 9 seconds, lines 4-6).",
+        "A builder at a laptop, the decision log entry on screen (about 9 seconds, lines 7-9).",
+        "Builder looks up from the laptop toward the camera for the ending question (about 6 seconds)."
       ],
-      "location": "The team's usual workspace with the laptop on a desk."
+      "location": "The builder's desk, with the laptop showing the decision log."
     }
   }
 }

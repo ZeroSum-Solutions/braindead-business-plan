@@ -21,6 +21,7 @@ def register(parser) -> None:
     p.add_argument("--skip-transcripts", action="store_true")
     p.add_argument("--skip-models", action="store_true", help="no Jev or Claude calls; heuristic hook types only")
     p.add_argument("--skip-web", action="store_true", help="creators only: no signals, trends or keywords")
+    p.add_argument("--skip-demand", action="store_true", help="no Google Trends call; search demand is marked not_requested")
     p.add_argument("--limit-creators", type=int)
     p.add_argument("--max-transcripts", type=int, default=90)
     p.add_argument("--feeds-dir", help="read <channel_id>.xml from this folder instead of YouTube (fixtures)")
@@ -49,6 +50,33 @@ def register(parser) -> None:
     p.add_argument("--rehearsal", action="store_true")
     p.set_defaults(func=cmd_inbox)
 
+    p = sub.add_parser("intake", help="file public video links (Reel, TikTok, Short) shared from a phone as sourced ideas")
+    p.add_argument("urls", nargs="*", help="one or more public video links (or text that holds them)")
+    p.add_argument("--note", help="why this reference matters, in the sender's words")
+    p.add_argument("--dir", help="a shared folder; every .txt .url .webloc .md file inside is read for links")
+    p.add_argument("--via", default="phone-chat", choices=("phone-chat", "shared-folder", "slack", "cli"))
+    p.add_argument("--by", default="intake", help="who shared it (a name for the record)")
+    p.add_argument("--skip-transcript", action="store_true", help="metadata only; no captions or local Whisper")
+    p.add_argument("--skip-models", action="store_true", help="heuristic hook type; no Jev call")
+    p.add_argument("--rehearsal", action="store_true")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(func=cmd_intake)
+
+    p = sub.add_parser("feedback", help="store an accepted editorial note as a reusable rule; print the rules a script or cut job must apply")
+    p.add_argument("action", choices=("add", "accept", "retire", "list", "rules"))
+    p.add_argument("--rule", help="add: the rule, in plain words (what to do or not do)")
+    p.add_argument("--for", dest="stage", help="add: comma list of stages (script,cut,caption,motion,thumbnail,email,all); rules: one stage")
+    p.add_argument("--source-kind", choices=("person", "reviewer"), default="person")
+    p.add_argument("--source-name", help="add: who said it (a person id from 05-brand/people.json, or the reviewer's name)")
+    p.add_argument("--source-ref", help="add: where it was said (Slack permalink, MausBot message id, file path, job id)")
+    p.add_argument("--noted-on", help="add: YYYY-MM-DD the note was given (default today)")
+    p.add_argument("--accepted-by", help="add or accept: the person id who accepted the note")
+    p.add_argument("--why", help="add: the reason behind the rule, or retire: why it is retired")
+    p.add_argument("--example", help="add: one line showing the rule applied")
+    p.add_argument("--id", help="accept or retire: the rule id (fb_...)")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(func=cmd_feedback)
+
     parser.set_defaults(func=lambda a: (parser.print_help(), 2)[1])
 
 
@@ -65,7 +93,7 @@ def cmd_run(args) -> int:
     from intel import runner
     now = datetime.fromisoformat(args.now.replace("Z", "+00:00")) if args.now else datetime.now(timezone.utc)
     cfg = runner.RunConfig(out_dir=_out(args), now=now, include_proposed=args.include_proposed, rehearsal=args.rehearsal,
-                           skip_transcripts=args.skip_transcripts, skip_models=args.skip_models, skip_web=args.skip_web,
+                           skip_transcripts=args.skip_transcripts, skip_models=args.skip_models, skip_web=args.skip_web, skip_demand=args.skip_demand,
                            max_transcripts=args.max_transcripts, limit_creators=args.limit_creators,
                            feeds_dir=Path(args.feeds_dir) if args.feeds_dir else None)
     res = runner.run(cfg, log=lambda m: print(m, flush=True))
@@ -210,3 +238,75 @@ def cmd_inbox(args) -> int:
         res = inbox.route(f.read_text(encoding="utf-8").splitlines(), store, handle=h, rehearsal=args.rehearsal, fetch=sources.http_get)
     print(json.dumps(res, indent=1))
     return 0
+
+
+def cmd_intake(args) -> int:
+    from _lib import runlog
+    from _lib.data import default_store
+    from intel import intake
+    todo: list[tuple[str, str | None]] = []          # (link, note)
+    for a in args.urls:
+        links = intake.links_in_text(a) or ([a] if a.startswith("https://") else [])
+        if not links:
+            print(f"skipped (no video link found): {a[:80]}", file=sys.stderr)
+        todo += [(u, args.note) for u in links]
+    if args.dir:
+        d = Path(args.dir).expanduser()
+        if not d.is_dir():
+            print(f"refused: {d} is not a folder", file=sys.stderr)
+            return 2
+        todo += [(u, args.note or f"from shared file {fn}") for u, fn in intake.links_in_folder(d)]
+    if not todo:
+        print("nothing to file: pass a link, or --dir with files that hold links", file=sys.stderr)
+        return 2
+    store = default_store()
+    results = []
+    with runlog.run("intel", "intake", store=store, rehearsal=args.rehearsal) as h:
+        for u, note in todo:
+            results.append(intake.add_reference(u, store, note=note, via=("shared-folder" if args.dir and not args.urls else args.via),
+                                                person=args.by, handle=h, rehearsal=args.rehearsal,
+                                                with_transcript=not args.skip_transcript, skip_models=args.skip_models))
+    if args.json:
+        print(json.dumps(results, indent=1))
+    else:
+        for r in results:
+            ref = r.get("reference") or {}
+            nums = (f"views={ref.get('views')} likes={ref.get('likes')} comments={ref.get('comments')} dur={ref.get('duration_s')}s"
+                    if ref else "(numbers are on the idea row)")
+            print(f"{r['status']:<24} {r.get('idea_id') or '-':<28} {nums}  {r['url']}" + (f"\n    {'; '.join(r['notes'])}" if r.get("notes") else ""))
+    return 0 if all(r["status"] != "refused" for r in results) else 1
+
+
+def cmd_feedback(args) -> int:
+    from intel import feedback as fb
+    try:
+        if args.action == "add":
+            if not (args.rule and args.stage and args.source_name and args.source_ref):
+                print("refused: add needs --rule, --for, --source-name and --source-ref", file=sys.stderr)
+                return 2
+            r = fb.add(args.rule, applies_to=[x.strip() for x in args.stage.split(",") if x.strip()], source_kind=args.source_kind,
+                       source_name=args.source_name, source_ref=args.source_ref, noted_on=args.noted_on, accepted_by=args.accepted_by,
+                       why=args.why, example=args.example)
+            print(json.dumps(r, indent=1) if args.json else f"{'already recorded' if r.get('duplicate') else 'recorded'} {r['id']} ({r['status']}): {r['rule']}")
+            return 0
+        if args.action in ("accept", "retire"):
+            if not args.id:
+                print("refused: --id is required", file=sys.stderr)
+                return 2
+            r = fb.accept(args.id, args.accepted_by or "") if args.action == "accept" else fb.retire(args.id, args.why or "")
+            print(f"{r['id']} is now {r['status']}")
+            return 0
+        if args.action == "rules":
+            if not args.stage:
+                print("refused: rules needs --for <stage>", file=sys.stderr)
+                return 2
+            print(json.dumps(fb.active_rules(args.stage), indent=1) if args.json else fb.prompt_block(args.stage))
+            return 0
+        rs = fb.state()
+        for r in rs:
+            print(f"{r['status']:<9} {r['id']}  [{','.join(r['applies_to'])}] {r['rule']}  ({r['source_name']}, {r['noted_on']})")
+        print(f"{len(rs)} rules; active {sum(1 for r in rs if r['status'] == 'active')}")
+        return 0
+    except fb.FeedbackError as exc:
+        print(f"refused: {exc}", file=sys.stderr)
+        return 2

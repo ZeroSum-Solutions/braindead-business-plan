@@ -1,5 +1,5 @@
 {
-  "built_at": "2026-11-20T05:07:06Z",
+  "built_at": "2026-11-20T06:49:48Z",
   "facts": {
     "block": 20,
     "false_alarms": 0,
@@ -47,12 +47,12 @@
             "overflow": false,
             "rect": [
               90,
-              345,
-              611,
-              389
+              340,
+              706,
+              392
             ],
             "role": "kicker",
-            "size": 44,
+            "size": 52,
             "text": "SECOND AI REVIEW"
           },
           {
@@ -60,9 +60,9 @@
             "overflow": false,
             "rect": [
               90,
-              520,
+              494,
               990,
-              1420
+              1446
             ],
             "role": "title",
             "size": 32,
@@ -73,12 +73,12 @@
             "overflow": false,
             "rect": [
               90,
-              1528,
-              481,
-              1572
+              1540,
+              552,
+              1592
             ],
             "role": "footer",
-            "size": 44,
+            "size": 52,
             "text": "ZS BUILD LOG"
           }
         ],
@@ -94,16 +94,16 @@
         "runs": [
           {
             "alpha": 1,
-            "color": "rgb(155, 155, 155)",
+            "color": "rgb(250, 250, 250)",
             "family": "Roboto Mono",
             "rect": [
               90,
-              338,
-              611,
-              396
+              332,
+              706,
+              400
             ],
             "role": "kicker",
-            "size": 44,
+            "size": 52,
             "text": "Second AI review",
             "visible": true,
             "weight": "500"
@@ -114,9 +114,9 @@
             "family": "Lyondisplay App",
             "rect": [
               90,
-              403,
+              377,
               488,
-              1057
+              1031
             ],
             "role": "title",
             "size": 540,
@@ -130,9 +130,9 @@
             "family": "Lyondisplay App",
             "rect": [
               90,
-              969,
+              956,
               875,
-              1235
+              1222
             ],
             "role": "title",
             "size": 220,
@@ -146,9 +146,9 @@
             "family": "Lyondisplay App",
             "rect": [
               90,
-              1181,
+              1194,
               591,
-              1447
+              1460
             ],
             "role": "title",
             "size": 220,
@@ -162,12 +162,12 @@
             "family": "Roboto Mono",
             "rect": [
               90,
-              1521,
-              481,
-              1579
+              1532,
+              552,
+              1600
             ],
             "role": "footer",
-            "size": 44,
+            "size": 52,
             "text": "ZS build log",
             "visible": true,
             "weight": "500"
@@ -178,7 +178,7 @@
       "height": 1920,
       "index": 1,
       "kind": "cover",
-      "sha256": "b8e65dac291b5e51f19cd533ee3aef37e8498187195ea9c5fcdb20d88ccf5a62",
+      "sha256": "bd75b6ac2515ede33720a3b7a70f48f35578f3a72aa64dd939212dfe46a1e8fa",
       "source": "source/cover-01.html",
       "width": 1080
     },
@@ -190,12 +190,12 @@
             "overflow": false,
             "rect": [
               90,
-              345,
-              611,
-              389
+              340,
+              706,
+              392
             ],
             "role": "kicker",
-            "size": 44,
+            "size": 52,
             "text": "SECOND AI REVIEW"
           },
           {
@@ -203,9 +203,9 @@
             "overflow": false,
             "rect": [
               90,
-              592,
+              568,
               990,
-              1348
+              1372
             ],
             "role": "title",
             "size": 32,
@@ -216,12 +216,12 @@
             "overflow": false,
             "rect": [
               90,
-              1528,
-              481,
-              1572
+              1540,
+              552,
+              1592
             ],
             "role": "footer",
-            "size": 44,
+            "size": 52,
             "text": "ZS BUILD LOG"
           }
         ],
@@ -237,16 +237,16 @@
         "runs": [
           {
             "alpha": 1,
-            "color": "rgb(155, 155, 155)",
+            "color": "rgb(250, 250, 250)",
             "family": "Roboto Mono",
             "rect": [
               90,
-              338,
-              611,
-              396
+              332,
+              706,
+              400
             ],
             "role": "kicker",
-            "size": 44,
+            "size": 52,
             "text": "Second AI review",
             "visible": true,
             "weight": "500"
@@ -257,9 +257,9 @@
             "family": "Lyondisplay App",
             "rect": [
               90,
-              501,
+              477,
               412,
-              1010
+              986
             ],
             "role": "title",
             "size": 420,
@@ -273,9 +273,9 @@
             "family": "Lyondisplay App",
             "rect": [
               90,
-              941,
+              925,
               855,
-              1105
+              1089
             ],
             "role": "title",
             "size": 135,
@@ -305,9 +305,9 @@
             "family": "Lyondisplay App",
             "rect": [
               90,
-              1201,
+              1217,
               556,
-              1365
+              1381
             ],
             "role": "title",
             "size": 135,
@@ -321,12 +321,12 @@
             "family": "Roboto Mono",
             "rect": [
               90,
-              1521,
-              481,
-              1579
+              1532,
+              552,
+              1600
             ],
             "role": "footer",
-            "size": 44,
+            "size": 52,
             "text": "ZS build log",
             "visible": true,
             "weight": "500"
@@ -337,7 +337,7 @@
       "height": 1920,
       "index": 2,
       "kind": "cover",
-      "sha256": "1790fd508f5ecd5fe03953d16be1c259d5a8258b50b02dc446bb9b77f099e35f",
+      "sha256": "72222dd26d14291cfcca8e00fc144be2aa061e42ed854bba8c90773348de5e26",
       "source": "source/cover-02.html",
       "width": 1080
     },
@@ -349,12 +349,12 @@
             "overflow": false,
             "rect": [
               90,
-              345,
-              611,
-              389
+              340,
+              706,
+              392
             ],
             "role": "kicker",
-            "size": 44,
+            "size": 52,
             "text": "SECOND AI REVIEW"
           },
           {
@@ -362,9 +362,9 @@
             "overflow": false,
             "rect": [
               90,
-              653,
+              614,
               990,
-              1287
+              1326
             ],
             "role": "title",
             "size": 32,
@@ -375,12 +375,12 @@
             "overflow": false,
             "rect": [
               90,
-              1528,
-              481,
-              1572
+              1540,
+              552,
+              1592
             ],
             "role": "footer",
-            "size": 44,
+            "size": 52,
             "text": "ZS BUILD LOG"
           }
         ],
@@ -407,16 +407,16 @@
         "runs": [
           {
             "alpha": 1,
-            "color": "rgb(155, 155, 155)",
+            "color": "rgb(250, 250, 250)",
             "family": "Roboto Mono",
             "rect": [
               90,
-              338,
-              611,
-              396
+              332,
+              706,
+              400
             ],
             "role": "kicker",
-            "size": 44,
+            "size": 52,
             "text": "Second AI review",
             "visible": true,
             "weight": "500"
@@ -427,9 +427,9 @@
             "family": "Lyondisplay App",
             "rect": [
               90,
-              625,
+              599,
               730,
-              891
+              865
             ],
             "role": "title",
             "size": 220,
@@ -459,9 +459,9 @@
             "family": "Lyondisplay App",
             "rect": [
               90,
-              1048,
+              1074,
               538,
-              1314
+              1340
             ],
             "role": "title",
             "size": 220,
@@ -475,12 +475,12 @@
             "family": "Roboto Mono",
             "rect": [
               90,
-              1521,
-              481,
-              1579
+              1532,
+              552,
+              1600
             ],
             "role": "footer",
-            "size": 44,
+            "size": 52,
             "text": "ZS build log",
             "visible": true,
             "weight": "500"
@@ -491,7 +491,7 @@
       "height": 1920,
       "index": 3,
       "kind": "cover",
-      "sha256": "ea6a9d92213086b6dc6a239198b172da3acaaef3d6bb15e5edf825a0c6277947",
+      "sha256": "b7156d85af0893f6396c5706fe81d3009f13d9fb4a5e9ce444f739558a28d2ec",
       "source": "source/cover-03.html",
       "width": 1080
     },
@@ -505,10 +505,10 @@
               90,
               232,
               990,
-              812
+              608
             ],
             "role": "headline",
-            "size": 148,
+            "size": 128,
             "text": "A second AI found 45 problems in our work."
           },
           {
@@ -516,25 +516,38 @@
             "overflow": false,
             "rect": [
               90,
-              94,
-              445,
-              134
+              770,
+              990,
+              832
+            ],
+            "role": "body",
+            "size": 56,
+            "text": "Swipe for what it found."
+          },
+          {
+            "group": null,
+            "overflow": false,
+            "rect": [
+              90,
+              90,
+              516,
+              138
             ],
             "role": "kicker",
-            "size": 40,
+            "size": 48,
             "text": "ZS BUILD LOG"
           },
           {
             "group": null,
             "overflow": false,
             "rect": [
-              842,
-              94,
+              812,
+              90,
               990,
-              134
+              138
             ],
             "role": "index",
-            "size": 40,
+            "size": 48,
             "text": "01/06"
           }
         ],
@@ -542,6 +555,7 @@
         "fonts_loaded": [
           "Lyondisplay App normal",
           "Lyondisplay App italic",
+          "Inter normal",
           "Roboto Mono normal"
         ],
         "fonts_ok": true,
@@ -554,12 +568,12 @@
             "family": "Lyondisplay App",
             "rect": [
               90,
-              215,
-              625,
-              539
+              217,
+              681,
+              497
             ],
             "role": "headline",
-            "size": 148,
+            "size": 128,
             "text": "A second AI found",
             "visible": true,
             "weight": "300"
@@ -569,13 +583,13 @@
             "color": "rgb(132, 125, 255)",
             "family": "Lyondisplay App",
             "rect": [
-              625,
-              360,
-              743,
-              539
+              399,
+              342,
+              501,
+              497
             ],
             "role": "headline",
-            "size": 148,
+            "size": 128,
             "text": "45",
             "visible": true,
             "weight": "300"
@@ -586,28 +600,44 @@
             "family": "Lyondisplay App",
             "rect": [
               90,
-              505,
-              742,
-              829
+              342,
+              969,
+              623
             ],
             "role": "headline",
-            "size": 148,
+            "size": 128,
             "text": "problems in our work.",
             "visible": true,
             "weight": "300"
           },
           {
             "alpha": 1,
-            "color": "rgb(155, 155, 155)",
+            "color": "rgb(250, 250, 250)",
+            "family": "Inter",
+            "rect": [
+              90,
+              766,
+              740,
+              834
+            ],
+            "role": "body",
+            "size": 56,
+            "text": "Swipe for what it found.",
+            "visible": true,
+            "weight": "700"
+          },
+          {
+            "alpha": 1,
+            "color": "rgb(250, 250, 250)",
             "family": "Roboto Mono",
             "rect": [
               90,
-              87,
-              445,
-              140
+              82,
+              516,
+              145
             ],
             "role": "kicker",
-            "size": 40,
+            "size": 48,
             "text": "ZS build log",
             "visible": true,
             "weight": "500"
@@ -617,13 +647,13 @@
             "color": "rgb(132, 125, 255)",
             "family": "Roboto Mono",
             "rect": [
-              842,
-              87,
+              812,
+              82,
               990,
-              140
+              145
             ],
             "role": "index",
-            "size": 40,
+            "size": 48,
             "text": "01/06",
             "visible": true,
             "weight": "500"
@@ -634,7 +664,7 @@
       "height": 1350,
       "index": 1,
       "kind": "slide",
-      "sha256": "d16998e7da84737a2d65c587190562bbd34f9311a02fd11a77806b260c0eb164",
+      "sha256": "faea900fface6d6fa23ee3c58f44804f18764bde286bd17e41bcb5a92a560592",
       "source": "source/slide-01.html",
       "width": 1080
     },
@@ -737,25 +767,25 @@
             "overflow": false,
             "rect": [
               90,
-              94,
-              445,
-              134
+              90,
+              516,
+              138
             ],
             "role": "kicker",
-            "size": 40,
+            "size": 48,
             "text": "ZS BUILD LOG"
           },
           {
             "group": null,
             "overflow": false,
             "rect": [
-              842,
-              94,
+              812,
+              90,
               990,
-              134
+              138
             ],
             "role": "index",
-            "size": 40,
+            "size": 48,
             "text": "02/06"
           }
         ],
@@ -916,16 +946,16 @@
           },
           {
             "alpha": 1,
-            "color": "rgb(155, 155, 155)",
+            "color": "rgb(250, 250, 250)",
             "family": "Roboto Mono",
             "rect": [
               90,
-              87,
-              445,
-              140
+              82,
+              516,
+              145
             ],
             "role": "kicker",
-            "size": 40,
+            "size": 48,
             "text": "ZS build log",
             "visible": true,
             "weight": "500"
@@ -935,13 +965,13 @@
             "color": "rgb(132, 125, 255)",
             "family": "Roboto Mono",
             "rect": [
-              842,
-              87,
+              812,
+              82,
               990,
-              140
+              145
             ],
             "role": "index",
-            "size": 40,
+            "size": 48,
             "text": "02/06",
             "visible": true,
             "weight": "500"
@@ -952,7 +982,7 @@
       "height": 1350,
       "index": 2,
       "kind": "slide",
-      "sha256": "88432bf8eaaea3d122aa3ab0e65b17cb2849f87ec883b23415f1398d9fa644a8",
+      "sha256": "27baf7dbf7162a88e8a1e9ee55921f960f4af67d8aa9811baa9e90c4da22929b",
       "source": "source/slide-02.html",
       "width": 1080
     },
@@ -1029,25 +1059,25 @@
             "overflow": false,
             "rect": [
               90,
-              94,
-              445,
-              134
+              90,
+              516,
+              138
             ],
             "role": "kicker",
-            "size": 40,
+            "size": 48,
             "text": "ZS BUILD LOG"
           },
           {
             "group": null,
             "overflow": false,
             "rect": [
-              842,
-              94,
+              812,
+              90,
               990,
-              134
+              138
             ],
             "role": "index",
-            "size": 40,
+            "size": 48,
             "text": "03/06"
           }
         ],
@@ -1143,16 +1173,16 @@
           },
           {
             "alpha": 1,
-            "color": "rgb(155, 155, 155)",
+            "color": "rgb(250, 250, 250)",
             "family": "Roboto Mono",
             "rect": [
               90,
-              87,
-              445,
-              140
+              82,
+              516,
+              145
             ],
             "role": "kicker",
-            "size": 40,
+            "size": 48,
             "text": "ZS build log",
             "visible": true,
             "weight": "500"
@@ -1162,13 +1192,13 @@
             "color": "rgb(132, 125, 255)",
             "family": "Roboto Mono",
             "rect": [
-              842,
-              87,
+              812,
+              82,
               990,
-              140
+              145
             ],
             "role": "index",
-            "size": 40,
+            "size": 48,
             "text": "03/06",
             "visible": true,
             "weight": "500"
@@ -1179,7 +1209,7 @@
       "height": 1350,
       "index": 3,
       "kind": "slide",
-      "sha256": "6fe0f9fe82df183b94f24ec88ddacbbe92e03678d6cf70aae9cd61f5817bc329",
+      "sha256": "c07b70ee7c5d37e3eb3615bbf8aef94654a48701a6d240b7f0f1ae0309400509",
       "source": "source/slide-03.html",
       "width": 1080
     },
@@ -1230,25 +1260,25 @@
             "overflow": false,
             "rect": [
               90,
-              94,
-              445,
-              134
+              90,
+              516,
+              138
             ],
             "role": "kicker",
-            "size": 40,
+            "size": 48,
             "text": "ZS BUILD LOG"
           },
           {
             "group": null,
             "overflow": false,
             "rect": [
-              842,
-              94,
+              812,
+              90,
               990,
-              134
+              138
             ],
             "role": "index",
-            "size": 40,
+            "size": 48,
             "text": "04/06"
           }
         ],
@@ -1329,16 +1359,16 @@
           },
           {
             "alpha": 1,
-            "color": "rgb(155, 155, 155)",
+            "color": "rgb(250, 250, 250)",
             "family": "Roboto Mono",
             "rect": [
               90,
-              87,
-              445,
-              140
+              82,
+              516,
+              145
             ],
             "role": "kicker",
-            "size": 40,
+            "size": 48,
             "text": "ZS build log",
             "visible": true,
             "weight": "500"
@@ -1348,13 +1378,13 @@
             "color": "rgb(132, 125, 255)",
             "family": "Roboto Mono",
             "rect": [
-              842,
-              87,
+              812,
+              82,
               990,
-              140
+              145
             ],
             "role": "index",
-            "size": 40,
+            "size": 48,
             "text": "04/06",
             "visible": true,
             "weight": "500"
@@ -1365,7 +1395,7 @@
       "height": 1350,
       "index": 4,
       "kind": "slide",
-      "sha256": "369a734b83f4a06e0cacb0eea63b8fddb2a9d97c994f1c800b5137372c0f77cc",
+      "sha256": "d8ce1609c1ebad657001e993c62039f138083954635d9b1c78f8bdd42c33436d",
       "source": "source/slide-04.html",
       "width": 1080
     },
@@ -1403,25 +1433,25 @@
             "overflow": false,
             "rect": [
               90,
-              94,
-              445,
-              134
+              90,
+              516,
+              138
             ],
             "role": "kicker",
-            "size": 40,
+            "size": 48,
             "text": "ZS BUILD LOG"
           },
           {
             "group": null,
             "overflow": false,
             "rect": [
-              842,
-              94,
+              812,
+              90,
               990,
-              134
+              138
             ],
             "role": "index",
-            "size": 40,
+            "size": 48,
             "text": "05/06"
           }
         ],
@@ -1486,16 +1516,16 @@
           },
           {
             "alpha": 1,
-            "color": "rgb(155, 155, 155)",
+            "color": "rgb(250, 250, 250)",
             "family": "Roboto Mono",
             "rect": [
               90,
-              87,
-              445,
-              140
+              82,
+              516,
+              145
             ],
             "role": "kicker",
-            "size": 40,
+            "size": 48,
             "text": "ZS build log",
             "visible": true,
             "weight": "500"
@@ -1505,13 +1535,13 @@
             "color": "rgb(132, 125, 255)",
             "family": "Roboto Mono",
             "rect": [
-              842,
-              87,
+              812,
+              82,
               990,
-              140
+              145
             ],
             "role": "index",
-            "size": 40,
+            "size": 48,
             "text": "05/06",
             "visible": true,
             "weight": "500"
@@ -1522,7 +1552,7 @@
       "height": 1350,
       "index": 5,
       "kind": "slide",
-      "sha256": "51f41d306f75eb7a646041214926de667acb64bee60e49f417f4ae66f8444eec",
+      "sha256": "008d9c1da2653978f0d709cb3219f61fc109d5c35681e02e6e69dbaec40c3e4b",
       "source": "source/slide-05.html",
       "width": 1080
     },
@@ -1547,25 +1577,25 @@
             "overflow": false,
             "rect": [
               90,
-              94,
-              445,
-              134
+              90,
+              516,
+              138
             ],
             "role": "kicker",
-            "size": 40,
+            "size": 48,
             "text": "ZS BUILD LOG"
           },
           {
             "group": null,
             "overflow": false,
             "rect": [
-              842,
-              94,
+              812,
+              90,
               990,
-              134
+              138
             ],
             "role": "index",
-            "size": 40,
+            "size": 48,
             "text": "06/06"
           }
         ],
@@ -1629,16 +1659,16 @@
           },
           {
             "alpha": 1,
-            "color": "rgb(155, 155, 155)",
+            "color": "rgb(250, 250, 250)",
             "family": "Roboto Mono",
             "rect": [
               90,
-              87,
-              445,
-              140
+              82,
+              516,
+              145
             ],
             "role": "kicker",
-            "size": 40,
+            "size": 48,
             "text": "ZS build log",
             "visible": true,
             "weight": "500"
@@ -1648,13 +1678,13 @@
             "color": "rgb(132, 125, 255)",
             "family": "Roboto Mono",
             "rect": [
-              842,
-              87,
+              812,
+              82,
               990,
-              140
+              145
             ],
             "role": "index",
-            "size": 40,
+            "size": 48,
             "text": "06/06",
             "visible": true,
             "weight": "500"
@@ -1665,7 +1695,7 @@
       "height": 1350,
       "index": 6,
       "kind": "slide",
-      "sha256": "b92783598882a26089f44eabfb21b1c7fb9a842c3466ca67d625bdb46b034e2d",
+      "sha256": "b72a340df3025f855aeaa97bbe0399146eb44a7565e4fee0aaae32490338575f",
       "source": "source/slide-06.html",
       "width": 1080
     }

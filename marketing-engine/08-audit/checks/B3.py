@@ -1,14 +1,7 @@
-"""B3 (CMD plus HUMAN): approval only from an allowlisted human ID; the carrier is tested. Waits for one genuine approval.
-
-Machine half: people.json loads and names a human with a carrier ID; planted bot, unknown-ID, typed-name, screenshot, edited,
-journal-carrier and forged-ledger approvals are refused by the gate in a temporary root (a real human reply is the control);
-the carrier record agrees with the gate (every carrier people.json opens was proven open; with none open the gate is closed
-and the record says so); the Slack probe thread is re-read and the bot's own reply is still refused.
-Human half: a gate approval of the acceptance-01 Day 1 pack that passes the gate's tests again here (allowlisted approver,
-open carrier, audit row, the pack's current bytes, live Slack re-read). A bare ledger row never clears the wait.
-"""
+"""B3: prove human-only approval identity, carrier state and Day 1 approval provenance. HUMAN stays waiting."""
 import importlib.util
 import re
+from decimal import Decimal, InvalidOperation
 
 from verify import checklib
 
@@ -30,6 +23,14 @@ def _gate_case(ctx):
     return mod, t
 
 
+def _human_user(t):
+    from gate import identity
+    people = t.load_people()
+    allowed = identity.approvers_for(people, "post", "reel")
+    return next(p["slack_user_id"] for p in people["people"] if p["id"] in allowed and p.get("slack_user_id")
+                and p["slack_user_id"] not in people["bots"].get("slack_user_ids", []))
+
+
 def _planted_refusals(ctx):
     from gate import envelope as E, ledger
     name = ("planted bot, unknown-ID, typed-name, screenshot, edited, journal and forged-ledger approvals are refused; "
@@ -39,6 +40,7 @@ def _planted_refusals(ctx):
     except Exception as exc:                          # noqa: BLE001
         return (name, False, f"fixture failed: {exc}")
     try:
+        user = _human_user(t)
         bundle = t.env()
         card = t.register(bundle)
         sh = E.short(E.digest(bundle))
@@ -46,19 +48,19 @@ def _planted_refusals(ctx):
         cases = {
             "bot": t.reply(card, f"approve {sh}", user=g.BOT_USER, at=at, bot_id="B0CGG1BHL9J"),
             "unknown id": t.reply(card, f"approve {sh}", user=g.STRANGER, at=at + g.timedelta(seconds=1)),
-            "typed name": t.reply(card, "Approved. Devin Wiggins", at=at + g.timedelta(seconds=2)),
-            "screenshot": t.reply(card, f"approve {sh}", at=at + g.timedelta(seconds=3), subtype="file_share",
+            "typed name": t.reply(card, "Approved. Devin Wiggins", user=user, at=at + g.timedelta(seconds=2)),
+            "screenshot": t.reply(card, f"approve {sh}", user=user, at=at + g.timedelta(seconds=3), subtype="file_share",
                                   files=[{"mimetype": "image/png", "name": "approval.png"}]),
-            "edited": t.reply(card, f"approve {sh}", at=at + g.timedelta(seconds=4), edited={"user": g.DEVIN, "ts": "1"}),
+            "edited": t.reply(card, f"approve {sh}", user=user, at=at + g.timedelta(seconds=4), edited={"user": user, "ts": "1"}),
         }
         res = {k: t.decide(card, m).get("status") for k, m in cases.items()}
-        msg = t.reply(card, f"approve {sh}", at=at + g.timedelta(seconds=5))
+        msg = t.reply(card, f"approve {sh}", user=user, at=at + g.timedelta(seconds=5))
         res["journal carrier"] = ledger.record_decision(t.store, t.load_people(), carrier="journal_file", message=msg,
                                                         channel=g.CHANNEL, thread_ts=card, rehearsal=True, now=t.t0).get("status")
         from_planted = [r for r in ledger.approval_rows(t.store, True) if r.get("decision") == "approve"]
         refused_all = all(v in ("refused", "ignored") for v in res.values()) and not from_planted
         before = t.authorize(bundle).allowed
-        good = t.decide(card, t.reply(card, f"approve {sh}", at=at + g.timedelta(seconds=6)))
+        good = t.decide(card, t.reply(card, f"approve {sh}", user=user, at=at + g.timedelta(seconds=6)))
         after = t.authorize(bundle).allowed
     except Exception as exc:                          # noqa: BLE001
         t.doCleanups()
@@ -84,10 +86,177 @@ def _planted_refusals(ctx):
                       f"forged ledger row allowed {not forged_ok} ({forged_why})")
 
 
+def _reread_probe(carriers, channel, card_ts, attempts=3, pause=2.0):
+    """Re-read the probe thread. A transient network or Slack error (URLError, timeout, rate limit) is tried again with a short
+    pause; an answer that arrives and is wrong still fails the part, and an error that persists through every attempt raises.
+    Without this a one-off error in one of two passes made the part differ between the first pass and HG8's second pass (HG8)."""
+    import time
+    last = None
+    for n in range(attempts):
+        try:
+            return carriers.slack_replies(channel, card_ts)
+        except Exception as exc:                      # noqa: BLE001
+            last = exc
+            if n + 1 < attempts:
+                time.sleep(pause * (n + 1))
+    raise last
+
+
 def _carrier_status(v):
     if isinstance(v, dict):
         v = v.get("status") or v.get("carrier") or v.get("state")
     return str(v).strip().lower() if v is not None else ""
+
+
+def _probe_reply(msgs, probe):
+    card, reply = (str(probe.get(k)) for k in ("card_ts", "bot_reply_ts"))
+    try:
+        posted, replied = Decimal(card), Decimal(reply)
+        if not (posted.is_finite() and replied.is_finite() and 0 < posted < replied):
+            return None
+    except (InvalidOperation, TypeError, ValueError):
+        return None
+    return next((m for m in msgs if str(m.get("ts")) == reply and str(m.get("thread_ts")) == card), None)
+
+
+def _approval_time_problem(row, bundle):
+    from gate import envelope as E, ledger
+    try:
+        win = bundle["window"]
+        start, end = (E.parse_ts(E.utc(win[k], k)) for k in ("not_before", "not_after"))
+        approved, expires = (E.parse_ts(E.utc(row[k], k)) for k in ("approved_at", "expires_at"))
+        now = ledger.now_utc()
+        at = now if row["status"] == "active" else E.parse_ts(E.utc(row["consumed_at"], "consumed_at"))
+        if not (start <= at <= end and approved <= at < expires <= end and at <= now):
+            return "approval is expired, outside its envelope window, or has invalid approval/use times"
+    except (KeyError, TypeError, ValueError, OverflowError):
+        return "approval has an unreadable expiry, window or use time"
+    return ""
+
+
+def _card_problem(store, row, evidence, people):
+    from gate import identity, ledger
+    card = ledger.card_for(store, row["digest"], False)
+    if not card or card.get("carrier") != row.get("carrier") or evidence.get("carrier") != row.get("carrier"):
+        return "no review card and evidence bound to this digest's approval carrier"
+    if not card.get("channel") or not card.get("ts") or evidence.get("channel") != card["channel"] \
+            or evidence.get("thread_ts") != card["ts"]:
+        return "approval evidence is not from this digest's review card channel and thread"
+    try:
+        reply, posted = (Decimal(str(v)) for v in (evidence.get("ts"), card["ts"]))
+        if not (reply.is_finite() and posted.is_finite() and 0 < posted < reply):
+            return "approval reply is not later than its review card"
+    except (InvalidOperation, TypeError, ValueError):
+        return "approval or review card has no usable timestamp"
+    if row["carrier"] == "slack_thread":
+        chans = people["carriers"]["slack_thread"].get("channel_ids", [])
+        author = identity.person_by_slack(people, evidence.get("user"))
+        if (chans and card["channel"] not in chans) or not author or author["id"] != row["approver"]:
+            return "approval channel or evidence author is not allowlisted for this approval"
+    elif row["carrier"] == "mausbot_card" and evidence.get("person_key") != row["approver"]:
+        return "the card answerer differs from the recorded approver"
+    return ""
+
+
+def _carrier_tests(ctx, open_rec):
+    base = "08-audit/gate-tests/b3"
+    paths = [base] if "slack_thread" in open_rec else [
+        f"{base}/test_b3_identity.py",
+        *(f"{base}/test_b3_carrier_result.py::CarrierResult::{name}" for name in (
+            "test_the_file_answers_the_two_questions", "test_the_human_part_is_a_clear_placeholder_or_received",
+            "test_the_file_holds_no_secret"))]
+    return checklib.pytest_part(ctx, "B3 identity refusals and carrier record (Slack success assertions only when open)",
+                                *paths, min_tests=10, require=B3_REQUIRED)
+
+
+def _closed_record(c, norm, people, open_rec):
+    from gate import carrier_probe, carriers, identity
+    sl, pl = c.get("slack") or {}, c.get("plane_comment") or {}
+    scope_fields = ("has_files_write", "has_users_read")
+    scopes_ok = (all(sl.get(k) is False for k in scope_fields) or
+                 (bool(sl.get("error")) and all(k not in sl or sl[k] is False for k in scope_fields)))
+    slack_closed = (bool(sl.get("error") or sl.get("reason") or sl.get("finding")) or
+                    any(sl.get(k) is False for k in ("can_read_private_thread_replies_scope", "bot_can_read_replies",
+                                                   "bot_reply_refused_by_gate")))
+    ids = {p["id"] for p in (people or {}).get("people", [])}
+    plane_ok = (_carrier_status(pl) == norm.get("plane_comment") and
+                ((pl.get("is_allowlisted_person") is None and pl.get("agent_users_with_own_key", 0) >= 1)
+                 if "plane_comment" in open_rec else
+                 (pl.get("is_allowlisted_person") in ids or pl.get("agent_users_with_own_key") == 0 or bool(pl.get("error")))))
+    recorded = plane_ok and ("slack_thread" in open_rec or (scopes_ok and slack_closed))
+    live = []
+    try:
+        if "slack_thread" not in open_rec:
+            who = carriers.slack_whoami()
+            scopes = who.get("scopes")
+            if not isinstance(scopes, list) or not scopes or not all(isinstance(s, str) for s in scopes):
+                raise ValueError("Slack returned no scope list")
+            bots = people["bots"]
+            known = (who.get("user_id") in bots.get("slack_user_ids", []) and
+                     who.get("bot_id") in bots.get("slack_bot_ids", []))
+            flags = {"has_files_write": "files:write" in scopes, "has_users_read": "users:read" in scopes,
+                     "can_read_private_thread_replies_scope": "groups:history" in scopes}
+            matches = all(sl.get(k) is v for k, v in flags.items())
+            slack_open = flags["can_read_private_thread_replies_scope"]
+            if slack_open:
+                probe = sl.get("probe") or {}
+                channel = sl.get("channel")
+                if channel not in people["carriers"]["slack_thread"].get("channel_ids", []) or not probe.get("card_ts"):
+                    raise ValueError("no allowlisted Slack probe thread")
+                msgs = _reread_probe(carriers, channel, probe["card_ts"])
+                bot = _probe_reply(msgs, probe)
+                if not bot or bot.get("user") != who.get("user_id") or bot.get("bot_id") != who.get("bot_id"):
+                    raise ValueError("no distinct bot reply in the Slack probe thread")
+                # Classify independently of the disabled carrier switch.
+                slack_open = not identity.classify_slack(people, bot).ok
+            live.append(("Slack closed", known and matches and not slack_open and
+                         not flags["has_files_write"] and not flags["has_users_read"]))
+        if "plane_comment" not in open_rec:
+            probe = carrier_probe.plane_probe(people)
+            uid = probe.get("key_authenticates_as_user_id")
+            person = identity.person_by_plane(people, uid)
+            closed_reason = person is not None or probe.get("agent_users_with_own_key") == 0
+            live.append(("Plane closed", probe.get("ok") is True and _carrier_status(probe) == norm.get("plane_comment")
+                         and closed_reason and isinstance(uid, str) and bool(uid)
+                         and uid not in people["bots"].get("plane_user_ids", [])
+                         and pl.get("ok") is True and pl.get("key_authenticates_as_user_id") == uid
+                         and pl.get("is_allowlisted_person") == (person["id"] if person else None)
+                         and pl.get("agent_users_with_own_key") == probe.get("agent_users_with_own_key")))
+    except Exception as exc:                          # a failed read proves no closed-carrier claim
+        live.append((f"probe failed ({type(exc).__name__})", False))
+    return ("closed carrier results agree with independent read-only capability probes",
+            recorded and bool(live) and all(ok for _, ok in live),
+            f"recorded evidence {recorded}; " + "; ".join(f"{name}: {ok}" for name, ok in live))
+
+
+def _closed_fallback(ctx, people, closed):
+    from gate import core, identity, ledger
+    name = "closed carriers refuse human-shaped decisions; with none open, an existing approval cannot authorize"
+    t = None
+    try:
+        g, t = _gate_case(ctx)
+        bundle, card, short = t.approved(user=_human_user(t))
+        control = t.authorize(bundle).allowed
+        refused = []
+        for carrier in closed:
+            message = t.reply(card, f"approve {short}", user=_human_user(t))
+            result = ledger.record_decision(t.store, people, carrier=carrier, message=message,
+                                            channel=g.CHANNEL, thread_ts=card, rehearsal=True, now=t.t0)
+            refused.append(result.get("status") == "refused" and "closed" in result.get("reason", "").lower())
+        all_closed = not any(identity.carrier_status(people, c)[0] for c in identity.CARRIERS)
+        decision = (core.authorize(t.store, bundle, destination=bundle["destination"], now=t.t0,
+                                   consume=True, rehearsal=True, people=people) if all_closed else None)
+        ok = (bool(closed) and control and all(refused) and len(ledger.approval_rows(t.store, True)) == 1
+              and (not all_closed or (not decision.allowed and not decision.consumed
+                                     and any("closed" in w.lower() for w in decision.reasons)))
+              and not t.writes("handoff") and not t.writes("send"))
+        return name, ok, (f"control {control}; {len(refused)} closed carriers refused {all(refused)}; "
+                          f"all closed {all_closed}; allowed {decision.allowed if decision else 'not attempted with an open carrier'}")
+    except Exception as exc:                          # a failed probe proves nothing
+        return name, False, f"closed-carrier probe raised {type(exc).__name__}"
+    finally:
+        if t is not None:
+            t.doCleanups()
 
 
 def _genuine_approval(ctx, people, open_rec):
@@ -126,6 +295,10 @@ def _genuine_approval(ctx, people, open_rec):
         if not bundle or E.digest(bundle) != r["digest"]:
             why.append(f"{tag}: no registered envelope hashes to the approved digest")
             continue
+        problem = _approval_time_problem(cur, bundle)
+        if problem:
+            why.append(f"{tag}: {problem}")
+            continue
         if r.get("approver") not in identity.approvers_for(people, bundle.get("gate"), bundle.get("surface")):
             why.append(f"{tag}: {r.get('approver')} is not an allowlisted approver for gate {bundle.get('gate')}")
             continue
@@ -136,13 +309,35 @@ def _genuine_approval(ctx, people, open_rec):
         if not fshas or any(h not in pack for h in fshas):
             why.append(f"{tag}: the approved bytes are not the current acceptance-01 Day 1 pack")
             continue
+        # the intended Day 1 envelope: a post approval for cut-day01 whose payload and video, cover and caption files are
+        # one pack version's current bytes (an approval for another target that only repeats Day 1 hashes does not count)
+        pay = bundle.get("payload") if isinstance(bundle.get("payload"), dict) else {}
+        pdir = ctx.O / "day01" / str(pay.get("version"))
+        roles = {f.get("role"): f.get("sha256") for f in bundle.get("files", []) if isinstance(f, dict)}
+        if not (re.fullmatch(r"v\d+", str(pay.get("version"))) and pdir.is_dir()):
+            why.append(f"{tag}: the payload names no Day 1 pack version")
+            continue
+        want = {"video": pdir / "final-9x16.mp4", "cover": pdir / "cover.png", "caption": pdir / "caption-ig.txt"}
+        if (bundle.get("gate") != "post" or bundle.get("target_ref") != "cut-day01" or pay.get("day") != 1
+                or not all(p.is_file() and roles.get(k) == ctx.sha(p) for k, p in want.items())
+                or pay.get("final_sha256") != roles.get("video") or pay.get("caption_sha256") != roles.get("caption")):
+            why.append(f"{tag}: the approved envelope is not the Day 1 post for {pdir.name} (gate, target, payload and files)")
+            continue
         rec = next((a for a in ledger.audit_rows(store, False, "approval.recorded")
                     if a["detail"].get("approval_id") == ledger.root_id(by_id, r)), None)
         ev = dict((rec or {}).get("detail", {}).get("evidence") or {})
+        problem = _card_problem(store, r, ev, people)
+        if problem:
+            why.append(f"{tag}: {problem}")
+            continue
         ev["expect"] = {"verb": "approve", "short": E.short(r["digest"])}
         live_ok, live_msg = carriers.live_verifier(people, ev) if rec else (False, "no approval.recorded audit row")
         if not live_ok:
             why.append(f"{tag}: live re-read failed: {live_msg}")
+            continue
+        problem = _approval_time_problem(cur, bundle)
+        if problem:
+            why.append(f"{tag}: {problem}")
             continue
         return True, f"{tag} by {r['approver']} binds {', '.join(pack[h] for h in fshas)[:160]}; {live_msg}"
     return False, "; ".join(why)[:400]
@@ -150,8 +345,7 @@ def _genuine_approval(ctx, people, open_rec):
 
 def run(ctx):
     from gate import carriers, identity
-    parts = [checklib.pytest_part(ctx, "pytest 08-audit/gate-tests/b3 (bots, journal files, typed names, screenshots refused; carrier result)",
-                                  "08-audit/gate-tests/b3", min_tests=10, require=B3_REQUIRED)]
+    parts = []
     ctx.sha("05-brand/people.json")
     try:
         people, perr = identity.load(ctx.root), ""
@@ -176,6 +370,7 @@ def run(ctx):
     parts.append(("the carrier test result is recorded (08-audit/gate-tests/carrier.json)",
                   bool(norm) and bool(re.match(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}", probed)), f"carriers {norm}, probed {probed or 'never'}"))
     open_rec = {k for k, v in norm.items() if v == "open"}
+    parts.append(_carrier_tests(ctx, open_rec))
     enabled = {k for k in identity.CARRIERS if people is not None and identity.carrier_status(people, k)[0]}
     decision = str(c.get("decision") or "")
     if open_rec:
@@ -186,29 +381,43 @@ def run(ctx):
         gdet = f"no carrier proven open; the gate accepts {sorted(enabled)}; decision: {decision[:100]}"
     parts.append(("at least one carrier is open and the gate opens only proven carriers, or none works and the gate is closed and says so",
                   gate_ok, gdet))
+    if people is not None:
+        closed = set(identity.CARRIERS) - enabled
+        states_ok = (set(norm) <= set(identity.CARRIERS) and {"slack_thread", "plane_comment"} <= set(norm)
+                     and all(v in ("open", "closed", "unproven", "unknown") for v in norm.values())
+                     and all((norm[k] == "open") == (k in enabled) for k in norm)
+                     and all(people["carriers"][k].get("reason") for k in closed))
+        parts.append(("recorded carrier states agree with the gate; every closed carrier gives a reason", states_ok,
+                      f"recorded {norm}; enabled {sorted(enabled)}; closed {sorted(closed)}"))
+        if closed:
+            parts.append(_closed_fallback(ctx, people, closed))
+    if {"slack_thread", "plane_comment"} - open_rec:
+        parts.append(_closed_record(c, norm, people, open_rec))
     if "slack_thread" in open_rec:
         sl = c.get("slack") or {}
         probe = sl.get("probe") or {}
         try:
-            msgs = carriers.slack_replies(str(sl.get("channel")), str(probe.get("card_ts")))
-            bot = next((m for m in msgs if str(m.get("ts")) == str(probe.get("bot_reply_ts"))), None)
+            who = carriers.slack_whoami()
+            msgs = _reread_probe(carriers, str(sl.get("channel")), str(probe.get("card_ts")))
+            bot = _probe_reply(msgs, probe)
             refused = bot is not None and not identity.classify(people, "slack_thread", bot).ok
-            distinct = bot is not None and bot.get("user") in bots.get("slack_user_ids", []) and \
-                bot.get("bot_id") in bots.get("slack_bot_ids", [])
-            parts.append(("the Slack probe thread re-read now: the distinct bot identity's reply is there and the gate refuses it",
+            distinct = (bot is not None and who.get("ok") is True
+                        and who.get("user_id") in bots.get("slack_user_ids", [])
+                        and who.get("bot_id") in bots.get("slack_bot_ids", [])
+                        and bot.get("user") == who.get("user_id") and bot.get("bot_id") == who.get("bot_id"))
+            parts.append(("the Slack probe thread re-read now: the current credential matches the distinct bot reply and the gate refuses it",
                           refused and distinct,
-                          f"{len(msgs)} messages; bot reply found {bot is not None}; refused {refused}; bot identity listed {distinct}"))
+                          f"{len(msgs)} messages; bot reply found {bot is not None}; refused {refused}; authenticated bot identity matches {distinct}"))
         except Exception as exc:                      # noqa: BLE001  a re-read that fails proves nothing: fail the part
             parts.append(("the Slack probe thread re-read now", False, f"could not re-read the probe thread: {exc}"))
     pending = []
-    verified = False
     if people is not None:
         ok, det = _genuine_approval(ctx, people, open_rec)
         if ok:
-            verified = True
             parts.append(("one genuine gate approval of the acceptance-01 Day 1 pack (re-verified here)", True, det))
         else:
             pending = [f"one genuine approval of the Day 1 pack: a person replies `approve <12 hex>` in the card thread in #agent-inbox "
                        f"(bin/engine gate register, then bin/engine gate ingest); now: {det}. "
                        "Only Devin has a Slack ID in 05-brand/people.json; Alex and Meagan need theirs added"]
-    return checklib.human(ctx, parts, pending_extra=pending, external=verified, who="Devin, Alex or Meagan")
+    pending.append("B3 HUMAN acceptance remains waiting on Devin, Alex or Meagan")
+    return checklib.human(ctx, parts, pending_extra=pending, who="Devin, Alex or Meagan")

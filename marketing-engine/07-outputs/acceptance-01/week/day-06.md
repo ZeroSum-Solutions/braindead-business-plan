@@ -12,47 +12,46 @@ ending_known: true
 ---
 
 ## Hook
-Picture: A builder at a laptop with the decision log entry open on screen, the words 'Our refund has one catch' over the frame.
+Picture: A builder at a laptop, the decision log entry on screen.
 On-screen text: "Our refund has one catch."
 First line: "Our refund has one catch."
 
 ## Script
 Our refund has one catch.
-We're three friends building an AI business in public.
-We decided not to offer a free trial.
-Instead, we chose a 14-day refund window, no questions asked.
-The catch is that if you take the refund, we delete your account data.
-We logged it just before eight at night.
-(Beat, look at the camera.)
+We're three friends building a company in public, one video a day.
+On November 17, we decided against a free trial.
+Instead, we chose a 14-day refund policy, with no questions asked.
+Under that policy, a refund means deleting the account data.
+Would you choose a refund over a free trial?
 
 ## Cuts
-0:00 medium on the builder at the laptop, hook line | 0:03 same shot, who we are | 0:07 close on the no-free-trial line in the log | 0:10 close on the 14-day refund wording | 0:16 close on the data-deleted line | 0:21 back to the builder for the late-evening log detail | 0:27 slight punch-in on the builder for the closing question
+0:00-0:08 Tight phone shot of the builder speaking the hook and introduction (lines 1-2); 0:08-0:20 Two locked phone close-ups: the November 17 decision (line 3), then the refund and deletion wording (lines 4-5). Frame only the relevant text and check screen flicker before recording; 0:20-0:26 Front-facing shot across the desk: builder looks up from the laptop toward the camera for the ending question, then holds a beat.
 
 ## On-screen text
 0:00 Our refund has one catch
-0:07 No free trial
-0:10 14 days, no questions asked
-0:16 A refund deletes your account data
-0:28 Would a refund beat a free trial?
+0:08 Decision: November 17
+0:12 14-day refund policy
+0:20 Would you choose a refund over a free trial?
 
 ## Ending
-Line: "Would a 14-day refund make you trust a new product more than a free trial would?"
+Line: "Would you choose a refund over a free trial?"
 
 ## Caption
-We picked a 14-day refund over a free trial, and a refund deletes the account data.
+We said no to a free trial and chose a 14-day refund policy instead.
 
 ## Check before posting
-- The refund wording on screen matches the decision log: no free trial, 14 days, no questions asked, data deleted on refund.
-- No price, product name, company name, tier limits or web address is visible in any shot of the log.
-- Only the three friends appear on camera, and Meagan is not in any shot.
+- The decision log on screen shows Nov 17.
+- The refund wording on screen says 14 days, no questions asked, and account data deleted on refund.
+- Each close-up frames only the relevant text, with no screen flicker.
+- No product name, price, tool name or client name is visible in any shot, and Meagan is not in any shot.
+- The spoken ending matches the last on-screen text word for word.
 
 ## Shots
-Framing: Medium shot of the builder at the laptop speaking to camera, then tight vertical close-ups of the screen. Frame the face clearly in the medium shot. Film each relevant log line separately in a tight close-up.
-Location: The team's usual workspace with the laptop on a desk.
+Framing: Vertical phone capture from the front of the desk: the builder faces the camera for the opening and the ending, with locked close-ups on the screen in between.
+Location: The builder's desk, with the laptop showing the decision log.
 Capture: vertical 9:16, 4K, 30 fps
 Shot list:
-1. Medium shot of the builder at the desk with the open laptop angled aside, speaking directly to camera.
-2. Tight close-up of the decision log open locally in large wrapped text on the no-free-trial line.
-3. Tight close-up of the 14-day refund wording.
-4. Tight close-up of the line that says account data is deleted on refund, framed so the next words in that entry stay out of shot.
-5. Medium shot of the builder back at the laptop for the late-evening detail and the closing question.
+1. Tight phone shot from the front of the desk: the builder speaks the hook and introduction to the camera (about 8 seconds, lines 1-2).
+2. Locked phone close-up on the decision log entry, November 17 readable (about 4 seconds, line 3).
+3. Locked phone close-up on the refund and deletion wording, steady, text readable (about 8 seconds, lines 4-5).
+4. Front-facing shot across the desk: builder looks up from the laptop toward the camera for the ending question (about 6 seconds).

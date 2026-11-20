@@ -1,0 +1,222 @@
+{
+  "family": "google",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Welcome. Name the one workflow that costs you the most time or money, then check whether your current subscriptions can handle it.",
+          "note": "Answers the question heading directly right after a one-word 'Welcome.' greeting."
+        },
+        "pacing_structure": {
+          "at": "- Fewer repeated entries",
+          "note": "Moves efficiently from answer to steps and fit, with minor padding in the generic 'What you can expect' bullets and closing CTA."
+        },
+        "phone_readability": {
+          "at": "1. You name the workflow and give us access to the tools involved.",
+          "note": "Short paragraphs, clear headings, and concise numbered and bulleted lists scan cleanly on a phone."
+        },
+        "truthful_proof": {
+          "at": "We give both in writing before we begin, and we do not quote figures we cannot support.",
+          "note": "Avoids invented numbers, but offers no checkable company identity, mechanisms, timelines, or named examples."
+        },
+        "visual_continuity": {
+          "at": "We look forward to working with you. Contact us today to book a workflow review.",
+          "note": "Sections follow a logical order overall, but the 'Who is this for?' section breaks into a generic booking pitch at the end."
+        },
+        "voice": {
+          "at": "We look forward to working with you. Contact us today to book a workflow review.",
+          "note": "Plain and polite, but reads like a generic service template rather than an authoritative source."
+        }
+      },
+      "last_third": "Defines who the service suits and does not suit, then trails into a generic closing sales pitch.",
+      "last_third_at": "We look forward to working with you. Contact us today to book a workflow review.",
+      "saw": "A short four-section Q&A web page that outlines a five-step workflow review using existing software, with generic expectations and a booking call-to-action at the end.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Start by finding the one workflow that costs you the most time or money, then check whether the tools you already subscribe to can do the job.",
+          "note": "Directly answers the question heading in the first sentence with no preamble."
+        },
+        "pacing_structure": {
+          "at": "Your time is needed in three places: choosing the workflow, answering questions while we map it, and joining the test.",
+          "note": "Adds concrete operational clarity on owner time and test-based exit decisions without trailing into filler."
+        },
+        "phone_readability": {
+          "at": "1. **Pick the workflow.** You and we agree on the one process that costs the most.",
+          "note": "Short paragraphs and bold lead-ins on the six-step list make the page very easy to scan on a phone."
+        },
+        "truthful_proof": {
+          "at": "We do not publish a standard price here because we cannot support one without seeing your process.",
+          "note": "Honest about limits and names concrete time commitments and documentation checks, though it still lacks a named company, specific timelines, or verifiable examples."
+        },
+        "visual_continuity": {
+          "at": "### How does it work, step by step?",
+          "note": "Headings follow a clear logical progression, with only slight overlap between 'What do we actually do?' and the middle steps of the numbered list."
+        },
+        "voice": {
+          "at": "We do not publish a standard price here because we cannot support one without seeing your process.",
+          "note": "Plain, grounded, and candid, though still somewhat anonymous compared with a distinct named source."
+        }
+      },
+      "last_third": "Finishes the explanation cleanly by stating who the work suits and does not suit, ending on the clear boundary of working on one workflow at a time.",
+      "last_third_at": "It also does not suit owners looking to fix every process at once. We work on one workflow at a time.",
+      "saw": "A five-section Q&A web page explaining how to map, configure, test, and hand over one existing-software workflow, with explicit scope and pricing boundaries and no closing CTA.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 3,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Fix one workflow at a time, inside the tools you already have, with no rip and replace.",
+          "note": "Opens immediately under the question heading with a crisp, quotable one-sentence answer and anchors the source in the next sentence."
+        },
+        "pacing_structure": {
+          "at": "There are five steps, and access is checked before any promise.",
+          "note": "Moves tightly from answer to concrete failure modes, step-by-step access rules, cost, fit, accountability, and exit terms with zero padding."
+        },
+        "phone_readability": {
+          "at": "1. You start with a free 30-minute call with Devin.",
+          "note": "Short paragraphs, clear question headings, and a crisp five-step list scan well on mobile; only minor note is splitting four gap examples across two prose sentences and two bullets."
+        },
+        "truthful_proof": {
+          "at": "Half the fee is due before the build and the other half when the tests pass.",
+          "note": "Every claim is backed by checkable operational specifics: 30-minute call, 5-hour read-only check, 4-week aim, 50/50 billing, 30-day defect window, 10-day fix-or-refund rule, and links to the studio and founder."
+        },
+        "visual_continuity": {
+          "at": "## Who does the work, and who checks it?",
+          "note": "Each question heading introduces a distinct facet and answers it directly with zero repetition across sections."
+        },
+        "voice": {
+          "at": "Zero Sum looks before it touches. Read-only access comes first, and write access comes only for a build you approved.",
+          "note": "Unmistakable, plain, authoritative editorial voice that reads like a primary source worth keeping as a reference."
+        }
+      },
+      "last_third": "Completes the explanation with named accountability for AI-assisted work and two concrete, verifiable exit conditions with no sales pitch.",
+      "last_third_at": "If the build fails the tests you agreed, Devin has 10 business days to fix it; if it still fails, that milestone's fee is refunded.",
+      "saw": "A structured Q&A web page with frontmatter from Zero Sum Solutions (Devin Wiggins) detailing a read-only-first workflow fix, concrete timelines, payment and ownership terms, AI oversight, and two explicit exit conditions.",
+      "scores": {
+        "opening_clarity": 5,
+        "pacing_structure": 5,
+        "phone_readability": 4,
+        "truthful_proof": 5,
+        "visual_continuity": 5,
+        "voice": 5
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "In today's fast-paced world, every business owner wants to work smarter, not harder.",
+          "note": "Opens with a stock cliché preamble before giving the answer, capping opening clarity at 2."
+        },
+        "pacing_structure": {
+          "at": "In today's fast-paced world, every business owner wants to work smarter, not harder.",
+          "note": "Mostly direct after the opening, but pads the very first line with empty cliché before getting to the point."
+        },
+        "phone_readability": {
+          "at": "First, name the workflow that costs you the most time or money. Second, map each step from start to finish and mark where work stalls or is repeated.",
+          "note": "Packs a five-step sequence into a single dense prose paragraph instead of a numbered list, making it hard to scan on a phone."
+        },
+        "truthful_proof": {
+          "at": "Cost depends on your workflow, so this page gives no price.",
+          "note": "Honest about not inventing figures, but provides no verifiable company specifics, mechanisms, timelines, or named examples."
+        },
+        "visual_continuity": {
+          "at": "## What does it cost, and what if it does not work?",
+          "note": "Follows a logical four-section sequence where each section answers its heading without repeating earlier material."
+        },
+        "voice": {
+          "at": "If your costliest problem is not a workflow problem, such as demand or pricing, software will not solve it.",
+          "note": "Has moments of plain, candid authority—especially the closing line—though undercut by the stock opening cliché."
+        }
+      },
+      "last_third": "Finishes the explanation cleanly by defining who it suits and does not suit, closing with a sharp boundary on non-workflow problems and no sales pitch.",
+      "last_third_at": "If your costliest problem is not a workflow problem, such as demand or pricing, software will not solve it.",
+      "saw": "A four-section Q&A web page that opens with a stock cliche preamble, explains a five-step workflow fix in prose paragraphs, notes cost and exit limits honestly, and ends with clear fit boundaries.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 2,
+        "truthful_proof": 2,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Use the tools you already own. We rebuild your costliest workflow inside them, and the result is a game-changing leap in speed and accuracy.",
+          "note": "Answers the heading directly in the first sentence, but immediately veers into hype instead of plain explanation."
+        },
+        "pacing_structure": {
+          "at": "Our approach is simply unbeatable, and owners in every industry love the outcome.",
+          "note": "Heavily padded with repetitive hype and motivational filler in place of concrete process or cost details."
+        },
+        "phone_readability": {
+          "at": "First, we find the workflow that drains your business the most. We have an unrivaled eye for it.",
+          "note": "Uses dense single-paragraph blocks throughout, including burying a five-step process in prose rather than a list."
+        },
+        "truthful_proof": {
+          "at": "It is the best solution on the market for owners who want revolutionary results from software they already have.",
+          "note": "Packed with unsupported superlatives and misleading guarantees ('no disruption', 'simply unbeatable', 'we deliver them every time')."
+        },
+        "visual_continuity": {
+          "at": "### What does it cost, and what if it does not work?",
+          "note": "Headings follow a rough Q&A order, but the sections evade the actual questions with vague promotional claims instead of cost structure or real failure terms."
+        },
+        "voice": {
+          "at": "It suits established owners who are ready for a true transformation and want an unmatched edge over every competitor.",
+          "note": "Reads entirely like generic promotional ad copy with no editorial authority."
+        }
+      },
+      "last_third": "Trails into a motivational sales pitch with hype language and a closing call-to-action instead of finishing a plain explanation.",
+      "last_third_at": "Ready to see what your own tools can really do? Let's make it happen.",
+      "saw": "A four-section promotional web page filled with unsupported superlatives, dense single-paragraph blocks, vague cost claims, guaranteed outcomes, and a closing sales pitch.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    }
+  },
+  "judge": "carbon",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 92.554
+  },
+  "modality": "text",
+  "model": "gemini-4-neon-medium",
+  "pack_id": "run-aeo-1850ec73",
+  "pack_sha256": "788a9bbf3be8fa10740804fb9cb916ea1dab1ffd5289793149edfcecfeb3a815",
+  "ranking": [
+    "C",
+    "B",
+    "A",
+    "D",
+    "E"
+  ],
+  "run_id": "judge-20261120T070110Z-02525f"
+}

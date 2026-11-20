@@ -13,8 +13,13 @@ real event, each reviewed by GPT-6.1 Sol and Gemini 4 Neon, each gated by `engin
 DeepSeek is metered and fail-closed. It runs only when a person's SPEND approval covers it (`lanes.deepseek_request(scope)` makes
 the request; `engine gate register --action spend` records it) and the parent holds the key
 (`zsvault run --env DEEPSEEK_API_KEY=deepseek_api_key -- bin/engine script week`). Without an approval, Sonnet writes the 50 variants
-and `hooks.json` records `generator` (lane, model, why). The 8 historical DeepSeek spend rows in `data/spend.jsonl` carry a standing
-default, not a person's approval: they need a real SPEND approval (open item).
+and `hooks.json` records `generator` (lane, model, why). Spend reconciliation (2026-11-20). The 8 DeepSeek rows in `data/spend.jsonl` (2026-11-19 13:36-13:53 UTC, run
+`script-20261119T133442Z-9f1c74`, `hook-variants-day01..08`, $0.05 each, $0.40 in total) were spent with NO approval. Their
+`approved_ref` cites the DeepSeek "standing default" in `~/.claude/billing-lanes.md`; that file says which vendors are allowed,
+it is not a person's SPEND approval for this engine, and the engine rule (above) needs one. No approval existed at the time and
+none can be made after the fact: a later approval would not make the spend approved. `spend.jsonl` is append-only and is not
+edited. What is owed: Devin reads this note and says he accepts the $0.40 as an unapproved past spend; a person may append a
+correction row that marks those 8 rows `unapproved` with his note. Since this note, the lane is fail-closed (no approval, no call).
 The week folder holds `day-NN.md`, `day-NN/critique.json`, `day-NN/hooks.json`, `scripts.json`, `manifest.json` and `_work/` (resume cache).
 
 ## Steps
@@ -33,7 +38,8 @@ The week folder holds `day-NN.md`, `day-NN/critique.json`, `day-NN/hooks.json`, 
 
 `--from DATE` (a Monday, or any day) runs from that day through the next Monday and stops at Day 66. A Monday start runs 8 days
 (Day 1 to Day 8); a later start gives `week-dNN` (for example `week-d09` for 2026-12-01) beside `week`. Facts already used in a
-sibling `week*` folder are excluded, so every batch mines fresh events. Meagan is on camera only on Day 1 and Day 66. Every Monday
+sibling `week*` folder are excluded, so every batch mines fresh events. Meagan is on camera only in the first or the last video,
+and only the one she said yes to (`rules.json` `meagan_on_camera_days`; empty until a person records her yes, so S15 refuses her by default). Every Monday
 after Day 1 is the recap.
 
 ## Cache and manifest

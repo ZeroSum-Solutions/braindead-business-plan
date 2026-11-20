@@ -81,8 +81,11 @@ def ingest(day, work: Path, root: Path | None = None) -> dict:
     return doc
 
 
-def swap_footage(clip: Path, day, script: Path | None, root: Path | None = None, consent: str | None = None) -> dict:
-    """`engine cut swap-footage`: put phone footage in as the day's source. The old rehearsal files stay beside it."""
+def swap_footage(clip: Path, day, script: Path | None, root: Path | None = None, consent: str | None = None,
+                 consent_verified: bool = False) -> dict:
+    """`engine cut swap-footage`: put phone footage in as the day's source. The old rehearsal files stay beside it.
+    `consent` is a reference only: free text on the command line never makes footage postable. Only a caller that checked
+    each person's recorded consent (assemble, against rights.json) passes consent_verified=True."""
     raw = cm.raw_dir(day, root)
     if not clip.exists():
         raise cm.CutError(f"{clip} does not exist")
@@ -92,6 +95,8 @@ def swap_footage(clip: Path, day, script: Path | None, root: Path | None = None,
     why = hdr_reason(info)
     if why:
         raise cm.CutError(HDR_HELP.format(why=why))
+    cm.require_private_lane("swap-footage")
+    raw.mkdir(parents=True, exist_ok=True)
     dst = raw / f"phone-{clip.stem}{clip.suffix}"
     if dst.resolve() != clip.resolve():
         shutil.copyfile(clip, dst)
@@ -99,9 +104,11 @@ def swap_footage(clip: Path, day, script: Path | None, root: Path | None = None,
         shutil.copyfile(raw / "source.json", raw / "source.rehearsal.json")
     doc = {"schema": "raw-source-v1", "day": int(day), "kind": "phone_footage", "file": dst.name, "sha256": sha256_file(dst),
            "duration_s": round(cm.duration(dst), 3), "consent": consent or "MISSING: write the speaker's consent on the ticket and pass --consent '<ticket ref>'",
-           "capture_clock": None, "postable": bool(consent),
-           "consent_source": consent or "consent not recorded", "needs_a_person": [] if consent else
-           ["Write the speaker's consent on the ticket, then re-run swap-footage with --consent <ticket ref>."]}
+           "capture_clock": None, "postable": bool(consent and consent_verified),
+           "consent_source": (consent if consent and consent_verified else "consent not recorded"),
+           "needs_a_person": [] if consent and consent_verified else
+           ["Record each speaker's written consent in 07-outputs/phone-edits/rights.json and build the day with "
+            "`engine cut assemble`; a --consent reference alone is not checked and never makes footage postable."]}
     atomic.atomic_write_json(raw / "source.json", doc)
     if script:
         shutil.copyfile(script, raw / "script.json")

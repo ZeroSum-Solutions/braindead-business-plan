@@ -1,13 +1,13 @@
 {
-  "actor": "engine verify (verify-20261120T052309Z-5c22)",
+  "actor": "engine verify (verify-20261120T070014Z-f16d)",
   "artefacts": [],
-  "blocker": "CODE gate: 08-audit/checks/D8.py changed since its Sol review (record 65a1bacdbb3f, now e785ab8c2aca)",
+  "blocker": "v2 made by `engine cut revise` in a scratch root in 600 s or less, timed by this check (limit 600 s): the L3 take in edl.json is the one asked for (L3-t3) and the take list differs from the base; new pack verifies, v1 untouched, a new file: exit 1; wall 2.4 s (pipeline says None); new final False; change shown False; pack verifies False; base intact None; v3 made by `engine cut revise` in a scratch root in 300 s or less, timed by this check (limit 300 s): the restore point was added to edl.json settings.restore_src; new pack verifies, v2 untouched, a new file: exit 2; wall 0.5 s (pipeline says None); new final False; change shown False; pack verifies False; base intact None; kill-and-replay re-run here in a scratch root: a render killed with SIGKILL leaves no final, the replay gives one canonical file that decodes, same EDL, no model call (recovery-test.json written by this run): exit 2; wall 0.9 s; killed after None s, final after kill None; replay files None; edl identical None; pytest 03-pipelines/cut/tests (revise, replay, pack, review page): 51 passed, 2 failed: test_a_short_chunk_finishes_arriving_before_its_exit_starts, test_block_patch_applies_exactly_once_and_twice_fails; named tests passed 7/8, missing ['test_block_patch_applies_exactly_once_and_twice_fails']; exit 1",
   "check_file": "08-audit/checks/D8.py",
-  "checked_at": "2026-11-20T05:36:50Z",
+  "checked_at": "2026-11-20T07:41:00Z",
   "code_gate": {
     "check_sha256": "e785ab8c2acadb2893e79c8d6c32ad0c47e935eea9f4274363bc71481420dca0",
     "core_ok": false,
-    "core_reason": "the verifier core changed since its Sol review: ['03-pipelines/verify/astra.py', '03-pipelines/verify/capmeasure.py', '03-pipelines/verify/checklib.py', '03-pipelines/verify/cli.py', '03-pipelines/verify/codegate.py', '03-pipelines/verify/ctx.py']",
+    "core_reason": "the verifier core changed since its Sol review: ['01-plan/RUBRIC.md', '03-pipelines/verify/astra.py', '03-pipelines/verify/capmeasure.py', '03-pipelines/verify/checklib.py', '03-pipelines/verify/cli.py', '03-pipelines/verify/codegate.py']",
     "ok": false,
     "reason": "08-audit/checks/D8.py changed since its Sol review (record 65a1bacdbb3f, now e785ab8c2aca)"
   },
@@ -17,7 +17,7 @@
       "argv": [
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
         "--root",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d8-retime-zey5sjjz",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d8-retime-r61ujvg4",
         "cut",
         "revise",
         "--day",
@@ -25,10 +25,10 @@
         "--note",
         "use L3-t3"
       ],
-      "output_sha256": "7d5dda068387dd0ded68a4886be759ee16a0071c6b2058dae0b141415f9c5e05",
-      "output_tail": "son\n  ok   rules.staged           a rehearsal is staged by design and is marked not postable; 7/7 script\n  ok   rules.ai_person        p=0.10\n  ok   sensitive.hits         0 unmasked, 0 masked over 44 frames (44 OCR'd, 8 Jev-checked)\n  ok   sensitive.file         907732d8ecd3\n  ok   sensitive.coverage     44 of 44 frames OCR'd; at least 41 needed\n  ok   sensitive.jev          8 of 8 frames; 8 frames, highest p(secret) 0.33\n  ok   sensitive.excerpts     0 residual hits over 43 frames (43 OCR'd, 8 Jev)\n  HUM  sensitive.human_tick   pending: no ledger given\n  needs a person: sensitive.human_tick\n",
-      "rc": 0,
-      "secs": 138.6,
+      "output_sha256": "7844d49960186e109ae3e2a61a1d909d6504a2d14d90e514000b6a5da108011a",
+      "output_tail": "   raise cm.CutError(\"the note changes nothing the engine understands. Try: 'restore the word at 00:12', 'use L3-t2', 'hook: ...'.\")\n      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/cut/run.py\", line 280, in produce\n    try:\n         \n  File \"/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/cut/run.py\", line 335, in _produce\n    rov = ov.get(\"recipe\") or {}\n          ^^^\nNameError: name 'rcp' is not defined\n",
+      "rc": 1,
+      "secs": 2.4,
       "timed_out": false,
       "truncated": false
     },
@@ -36,7 +36,7 @@
       "argv": [
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
         "--root",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d8-retime-zey5sjjz",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d8-retime-r61ujvg4",
         "cut",
         "revise",
         "--day",
@@ -44,10 +44,10 @@
         "--note",
         "restore the word at 00:08"
       ],
-      "output_sha256": "8c441381839ab2c029b52a35cf3d827d096039d4ea33093eb359641126636e39",
-      "output_tail": "son\n  ok   rules.staged           a rehearsal is staged by design and is marked not postable; 7/7 script\n  ok   rules.ai_person        p=0.08\n  ok   sensitive.hits         0 unmasked, 0 masked over 45 frames (45 OCR'd, 8 Jev-checked)\n  ok   sensitive.file         3ccbe84a3e19\n  ok   sensitive.coverage     45 of 45 frames OCR'd; at least 43 needed\n  ok   sensitive.jev          8 of 8 frames; 8 frames, highest p(secret) 0.35\n  ok   sensitive.excerpts     0 residual hits over 42 frames (42 OCR'd, 7 Jev)\n  HUM  sensitive.human_tick   pending: no ledger given\n  needs a person: sensitive.human_tick\n",
-      "rc": 0,
-      "secs": 138.2,
+      "output_sha256": "8c8bae976a57d260c21032e7747e27f442199a76df93f7e41c80cd1c0d0cd322",
+      "output_tail": "cut: the cut has no removed stretch to restore\n",
+      "rc": 2,
+      "secs": 0.5,
       "timed_out": false,
       "truncated": false
     },
@@ -55,16 +55,16 @@
       "argv": [
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
         "--root",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d8-retime-zey5sjjz",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d8-retime-r61ujvg4",
         "cut",
         "recover",
         "--day",
         "01"
       ],
-      "output_sha256": "f70be43ce964be590317ba6d3ad8350051a092eeafbcdf48b168a42a21b7b264",
-      "output_tail": " file reads only\",\n    \"schema\": \"replay-v1\",\n    \"stored_edl_sha256\": \"71e7acc68edcd89fd714462f13a4cf5e59de1a2488916d3ab33ffa974191b3b6\",\n    \"version\": 3\n  },\n  \"ok\": true,\n  \"replay\": {\n    \"decodes\": true,\n    \"duration_s\": 22.566667,\n    \"exit\": 0,\n    \"files_in_out_dir\": [\n      \"final-9x16.mp4\"\n    ],\n    \"partials_left\": [],\n    \"reference_duration_s\": 22.566667,\n    \"same_bytes_as_pack_final\": false,\n    \"seconds\": 34.9,\n    \"sha256\": \"a999a1fb009b48bcc7f4e3fd6bf9610da6a8bb587b30a4d70cfb583e4c862c86\",\n    \"staging_dir_left\": false\n  },\n  \"schema\": \"recovery-test-v1\",\n  \"version\": 3\n}\n",
-      "rc": 0,
-      "secs": 55.8,
+      "output_sha256": "8d8f71d2f6ac1c225bd8029925c74f0ad2eb2db3589ca794b5f47b5896e07339",
+      "output_tail": "cut: the render finished before it could be killed: n io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d8-retime-r61ujvg4/assets/renders/day-01/v1/ingest.json'\n\n",
+      "rc": 2,
+      "secs": 0.9,
       "timed_out": false,
       "truncated": false
     },
@@ -86,10 +86,10 @@
         "-rA",
         "03-pipelines/cut/tests"
       ],
-      "output_sha256": "69401fffcbb9beefc2a72622d5fd6a1732ee3a18c2ed66de36d0aa41de195bb2",
-      "output_tail": "ipelines/cut/tests/test_review_fixes.py::HdrRefusal::test_swap_footage_refuses_hdr\nPASSED 03-pipelines/cut/tests/test_review_fixes.py::MaskExtent::test_mask_covers_the_hit_in_time_and_space\nPASSED 03-pipelines/cut/tests/test_review_fixes.py::VerifyPack::test_a_missing_file_fails\nPASSED 03-pipelines/cut/tests/test_review_fixes.py::VerifyPack::test_a_tick_written_into_redactions_is_refused\nPASSED 03-pipelines/cut/tests/test_review_fixes.py::VerifyPack::test_changed_byte_in_any_file_fails\nPASSED 03-pipelines/cut/tests/test_review_fixes.py::VerifyPack::test_intact_pack_verifies\n53 passed in 2.70s\n",
-      "rc": 0,
-      "secs": 3.0,
+      "output_sha256": "b0a2f7d561aa028a7d774fa1c71038b42bc26fa0d3854ac14ac61fd6c777e455",
+      "output_tail": "fies\nFAILED 03-pipelines/cut/tests/test_review_fixes.py::CaptionOverlap::test_a_short_chunk_finishes_arriving_before_its_exit_starts - cut.common.CutError: the word-caption block changed: cannot apply the no-overlap patch ('MB.focus(tl, el, t0, { y: 24, blur: 10, d: 0.45, f' found 0 times)\nFAILED 03-pipelines/cut/tests/test_review_fixes.py::CaptionOverlap::test_block_patch_applies_exactly_once_and_twice_fails - cut.common.CutError: the word-caption block changed: cannot apply the no-overlap patch ('MB.focus(tl, el, t0, { y: 24, blur: 10, d: 0.45, f' found 0 times)\n2 failed, 51 passed in 5.52s\n",
+      "rc": 1,
+      "secs": 7.2,
       "timed_out": false,
       "truncated": false
     }
@@ -307,35 +307,33 @@
       "ok": true
     },
     {
-      "detail": "exit 0; wall 138.6 s (pipeline says 138.3); new final True; change shown True; pack verifies True; base intact True",
+      "detail": "exit 1; wall 2.4 s (pipeline says None); new final False; change shown False; pack verifies False; base intact None",
       "name": "v2 made by `engine cut revise` in a scratch root in 600 s or less, timed by this check (limit 600 s): the L3 take in edl.json is the one asked for (L3-t3) and the take list differs from the base; new pack verifies, v1 untouched, a new file",
-      "ok": true
+      "ok": false
     },
     {
-      "detail": "exit 0; wall 138.1 s (pipeline says 137.9); new final True; change shown True; pack verifies True; base intact True",
+      "detail": "exit 2; wall 0.5 s (pipeline says None); new final False; change shown False; pack verifies False; base intact None",
       "name": "v3 made by `engine cut revise` in a scratch root in 300 s or less, timed by this check (limit 300 s): the restore point was added to edl.json settings.restore_src; new pack verifies, v2 untouched, a new file",
-      "ok": true
+      "ok": false
     },
     {
-      "detail": "exit 0; wall 55.8 s; killed after 19.2 s, final after kill False; replay files ['final-9x16.mp4']; edl identical True",
+      "detail": "exit 2; wall 0.9 s; killed after None s, final after kill None; replay files None; edl identical None",
       "name": "kill-and-replay re-run here in a scratch root: a render killed with SIGKILL leaves no final, the replay gives one canonical file that decodes, same EDL, no model call (recovery-test.json written by this run)",
-      "ok": true
+      "ok": false
     },
     {
-      "detail": "53 passed; named tests passed 8/8; exit 0",
+      "detail": "51 passed, 2 failed: test_a_short_chunk_finishes_arriving_before_its_exit_starts, test_block_patch_applies_exactly_once_and_twice_fails; named tests passed 7/8, missing ['test_block_patch_applies_exactly_once_and_twice_fails']; exit 1",
       "name": "pytest 03-pipelines/cut/tests (revise, replay, pack, review page)",
-      "ok": true
+      "ok": false
     }
   ],
   "passed": false,
   "points": 0,
   "proof": "`O/day01/v1/`, `O/day01/v2/`, `A/checks/D8.json`",
   "requirement": "Review pack complete: all files in SPEC 3.4 P4. `review.html` runs offline and lets a reviewer replay 2 s either side of each cut, see IG and TikTok overlay crops, read the nine rules, and enter \"restore the word at 00:12\". A change request produces `v2` in 10 minutes or less (a one-caption change in 5 or less), v1 stays intact, and the v1 approval fails on v2. Unfamiliar-reviewer test: proof shot, rights line and both captions found in 90 s or less (timed record). A killed render replays to one canonical file.",
-  "run_id": "verify-20261120T052309Z-5c22",
-  "seconds": 336.0,
+  "run_id": "verify-20261120T070014Z-f16d",
+  "seconds": 12.0,
   "status": "fail",
-  "waiting_for": "a reviewer who did not build the pack, plus a second person with a stopwatch: D8-timed-review (see 08-audit/acceptance-01/decisions.jsonl)",
-  "waiting_on_person": true,
   "weight": 3,
   "would_pass_without_code_gate": false
 }

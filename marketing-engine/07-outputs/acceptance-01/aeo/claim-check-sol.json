@@ -1,243 +1,273 @@
 {
   "crm-booking-inside-tools-you-already-use": {
     "fingerprints": {
-      "C1": "6cbdc0df13f74a81ae1e84a2",
-      "C10": "1d49952ef061ea696753d459",
-      "C11": "4bd55b77b8d7f8a0f7afbe3a",
-      "C12": "6c4a51c59028a0594150f2ce",
-      "C13": "26eed2354bde5baa8177e70e",
-      "C14": "6804d6f2965226c5f54b265e",
-      "C15": "9a0cf58c435dc1284df87c4d",
-      "C16": "4d57c54193e7bab333f99435",
-      "C17": "fb0172a988762cc6dab6ddfe",
-      "C18": "0bbbb02167400b30d5b0e38a",
-      "C19": "52e7c9ed834679c99a1148eb",
-      "C2": "f034f70237836929e160ef37",
-      "C20": "a75a1c4badec6f061a1d3502",
-      "C21": "b703163c19933a00a8a1caf5",
-      "C22": "57c1da24222d3962d6b8e74d",
-      "C23": "44e3575cdc0adbb1d6e6d0b1",
-      "C24": "0552bc66a8f0dd6675a0dadd",
-      "C25": "a5978088bd5af223e7a537f6",
-      "C26": "f907900d5663d0f3f88d5eb1",
-      "C27": "374b608431454725dde51500",
-      "C28": "c35034d3232f11c1676c368e",
-      "C29": "8a09d47cf961f5a018c454bb",
-      "C3": "148405cec5a5444e2f6f30c8",
-      "C30": "c845c6dbeafee75a12e2b302",
-      "C31": "ee02d889b56570d63d1c7a91",
-      "C32": "9ad1d7d0daab69d99e47f6f3",
-      "C33": "38a4254c334ef880369742f8",
-      "C34": "720afc85a5a400fe51d522db",
-      "C35": "3086b2bcbd5feb8129299cd4",
-      "C36": "846f29e157fe25b7c20d0781",
-      "C37": "8661083786e97fdf040fb257",
-      "C38": "8384c3737ae3daec696fce3d",
-      "C39": "5c43df2d232e1eea822856ec",
-      "C4": "85220541a46835a530cfbf7b",
-      "C5": "c9b98a6ccc2fd83a02094221",
-      "C6": "edb213fb25d7f71f16c7f737",
-      "C7": "91a0782a16f6be60549bd39e",
-      "C8": "4e1ce54bb5d296cd70e6492d",
-      "C9": "cc5eb4ed984090f4c39cea8d"
+      "C1": "c3f31354df432ed957f11868",
+      "C10": "e2d9a6d12dbe8d2816981edf",
+      "C11": "7e351a1094198fce9d86f477",
+      "C12": "3c40ecc2747b1cb67cb30a39",
+      "C13": "4867005e8d27887121eb2ddb",
+      "C14": "ae0ad43009e08de446dedf33",
+      "C15": "43cb26112df651ff2c40824b",
+      "C16": "654abaefaba462838f0c294a",
+      "C17": "8b738ffc4403d5064c6b7d96",
+      "C18": "3714f4ac8acb5ae40f0fb49e",
+      "C19": "0b422340709ac9de1e2fda29",
+      "C2": "b124ca39cf21a1f3cba5a48c",
+      "C20": "e8be6376ade4002138093b60",
+      "C21": "e7d8f48d261cab328fd5d0fa",
+      "C22": "83b279e21f0e59780c03a9ec",
+      "C23": "93a1d59da1e6960d958b0de2",
+      "C24": "3b81fcc92eac6ec83e234694",
+      "C25": "21c1286d6d59e60a7bfee0a6",
+      "C26": "7048126695df267461950202",
+      "C27": "eb9bd4829593dc2a181386d0",
+      "C28": "a220678e2892dff751afc335",
+      "C29": "ec9a3b5d200fc9bbe6797545",
+      "C3": "a62bea503aac02caeb458efb",
+      "C30": "308af7c160394cbf0308eef2",
+      "C31": "c5934299317053c64a8cf509",
+      "C32": "c040a4faa8ddf1c14006515d",
+      "C33": "d86f4cb8124f37d72d7168c4",
+      "C34": "3ecb5f4f7d31e3898053baf7",
+      "C35": "609df3fa2a994aab286378cb",
+      "C36": "9a6ddeae55750513d047dbb2",
+      "C37": "9ad1d7d0daab69d99e47f6f3",
+      "C38": "14c050e2a4e25ffdb5192710",
+      "C39": "9b8415edcfc53818b1f17952",
+      "C4": "d49a03ba34ee35e7e29a995c",
+      "C40": "8319d529ae1430c084abbbc8",
+      "C41": "7b1c282af4d5dd5481940cac",
+      "C42": "93a6361e7115890ec42ce4e0",
+      "C43": "3c28d44ae851bfb337c0318a",
+      "C44": "b33bc1e0d1f4c63fd7eb2bf0",
+      "C5": "e4142c1459db3d217c6e3ceb",
+      "C6": "c30d919069f9d28228f780b6",
+      "C7": "231fd666626490fedfaf1749",
+      "C8": "85cb822971bde83a28cc3a75",
+      "C9": "bbf001eafda3c8d6aac1fb74"
     },
     "model": "gpt-6.1-sol",
     "ok": true,
-    "run_id": "aeo-20261120T050150Z-dad270",
+    "run_id": "aeo-20261120T065638Z-70476b",
     "verdicts": {
       "C1": {
         "id": "C1",
-        "reason": "The quotes establish the studio's name, Los Angeles location and all three services.",
+        "reason": "Quotes establish the studio's full name, Los Angeles location, business systems focus and all three services.",
         "verdict": "supported"
       },
       "C10": {
         "id": "C10",
-        "reason": "Step 4 is acceptance, followed by 30 days of defect correction.",
+        "reason": "The claim matches the quote exactly.",
         "verdict": "supported"
       },
       "C11": {
         "id": "C11",
-        "reason": "Step 5 explicitly lists approving the next milestone, monthly support or stopping.",
+        "reason": "The claim matches the quote exactly.",
         "verdict": "supported"
       },
       "C12": {
         "id": "C12",
-        "reason": "The quote states the same four-week aim without guaranteeing it.",
+        "reason": "Step 1 explicitly offers a free, 30-minute call with Devin.",
         "verdict": "supported"
       },
       "C13": {
         "id": "C13",
-        "reason": "The quote explicitly ties dates to system access and the quote.",
+        "reason": "Step 2 confirms five read-only hours on the client's systems, a live sample, written go/no-go and fixed quote.",
         "verdict": "supported"
       },
       "C14": {
         "id": "C14",
-        "reason": "The quote states that every project receives a fixed quote before work starts.",
+        "reason": "Step 3 is the build; the quotes require agreeing workflow tests with Devin before building.",
         "verdict": "supported"
       },
       "C15": {
         "id": "C15",
-        "reason": "The quotes establish payment at signing for the read-only check and credit toward the fee.",
+        "reason": "The quotes identify acceptance as Step 4 and specify 30 days of defect correction afterwards.",
         "verdict": "supported"
       },
       "C16": {
         "id": "C16",
-        "reason": "The quote confirms all three costs are billed at cost and disclosed before signing.",
+        "reason": "Step 5 explicitly provides all three options.",
         "verdict": "supported"
       },
       "C17": {
         "id": "C17",
-        "reason": "The quote explicitly answers that changing software is unnecessary.",
+        "reason": "The quotes establish the first call's duration, read-only access, agreed workflow tests and approval of each milestone.",
         "verdict": "supported"
       },
       "C18": {
         "id": "C18",
-        "reason": "The quote states the same absence of a new system to learn first.",
+        "reason": "The quote states the same four-week aim without guaranteeing delivery.",
         "verdict": "supported"
       },
       "C19": {
         "id": "C19",
-        "reason": "The quote explicitly says the read-only check detects blocked outside access before building.",
+        "reason": "The claim matches the quote exactly.",
         "verdict": "supported"
       },
       "C2": {
         "id": "C2",
-        "reason": "The quote names the existing CRM, email, calendar and website forms.",
+        "reason": "The quote lists the same existing tools.",
         "verdict": "supported"
       },
       "C20": {
         "id": "C20",
-        "reason": "The quote confirms read-only access first and write access only for an approved build.",
+        "reason": "The claim matches the quote exactly.",
         "verdict": "supported"
       },
       "C21": {
         "id": "C21",
-        "reason": "The quote lists owner-led agencies and studios among the intended audiences.",
+        "reason": "The quotes establish payment at signing for the read-only check and credit toward the fee.",
         "verdict": "supported"
       },
       "C22": {
         "id": "C22",
-        "reason": "The quote explicitly excludes businesses wanting to replace all their software at once.",
+        "reason": "The quote specifies half before building and the remainder when tests pass.",
         "verdict": "supported"
       },
       "C23": {
         "id": "C23",
-        "reason": "The quote explicitly excludes wanting a whole-business fixed price before inspection.",
+        "reason": "The claim matches the quote exactly.",
         "verdict": "supported"
       },
       "C24": {
         "id": "C24",
-        "reason": "The quote names Devin Wiggins and states his accountability from first call through handover.",
+        "reason": "The claim matches the quote exactly.",
         "verdict": "supported"
       },
       "C25": {
         "id": "C25",
-        "reason": "The quote explicitly says Devin scopes, builds and tests each project.",
+        "reason": "The quote explicitly includes owner-led agencies and studios among the intended customers.",
         "verdict": "supported"
       },
       "C26": {
         "id": "C26",
-        "reason": "The quote confirms agent involvement, Devin's checks before client viewing and client approval of what ships.",
+        "reason": "The quote explicitly excludes businesses wanting to replace all their software at once.",
         "verdict": "supported"
       },
       "C27": {
         "id": "C27",
-        "reason": "The quote explicitly says clients talk to Devin, who does the work.",
+        "reason": "The quote explicitly excludes businesses wanting a whole-business fixed price before inspection.",
         "verdict": "supported"
       },
       "C28": {
         "id": "C28",
-        "reason": "The quote explicitly states there are two exits.",
+        "reason": "The quote explicitly identifies Devin Wiggins and his accountability from first call to handover.",
         "verdict": "supported"
       },
       "C29": {
         "id": "C29",
-        "reason": "The quote confirms work stops if access is blocked during the check, with the reason provided in writing.",
+        "reason": "The claim matches the quote exactly.",
         "verdict": "supported"
       },
       "C3": {
         "id": "C3",
-        "reason": "The quote lists three starting items.",
+        "reason": "The quote explicitly states all three enquiry sources, one record and an owner for each.",
         "verdict": "supported"
       },
       "C30": {
         "id": "C30",
-        "reason": "The quote confirms the agreed tests, 10-business-day correction period and milestone-fee refund if failure persists.",
+        "reason": "The quote explicitly confirms agents' build role, Devin's review and client approval of what ships.",
         "verdict": "supported"
       },
       "C31": {
         "id": "C31",
-        "reason": "The quoted structured data provides both the name and alternate name.",
+        "reason": "The quoted answer explicitly limits customer-facing AI to where the client decides.",
         "verdict": "supported"
       },
       "C32": {
         "id": "C32",
-        "reason": "The quote states the location, business type, workflow priority and use of existing paid software.",
+        "reason": "The quote explicitly allows replies to remain drafts pending team approval.",
         "verdict": "supported"
       },
       "C33": {
         "id": "C33",
-        "reason": "The quoted address fields explicitly list Los Angeles and CA.",
+        "reason": "The quote explicitly states there are two exits.",
         "verdict": "supported"
       },
       "C34": {
         "id": "C34",
-        "reason": "The quoted founder field explicitly names Devin Wiggins.",
+        "reason": "The claim matches the quote exactly.",
         "verdict": "supported"
       },
       "C35": {
         "id": "C35",
-        "reason": "The quote states in-person service across Southern California and remote service everywhere else.",
+        "reason": "The quote confirms the agreed-test condition, 10 business days to fix and refund of that milestone's fee if failure persists.",
         "verdict": "supported"
       },
       "C36": {
         "id": "C36",
-        "reason": "The quoted areaServed field explicitly names the United States.",
+        "reason": "The quoted structured data explicitly supplies both name and alternateName.",
         "verdict": "supported"
       },
       "C37": {
         "id": "C37",
-        "reason": "The quote offers a website audit identifying obstacles and their order of correction.",
+        "reason": "Every descriptive fact appears explicitly in the quote.",
         "verdict": "supported"
       },
       "C38": {
         "id": "C38",
-        "reason": "The evidence confirms the URL, HTTP status and PNG content type. A person must confirm the image is the studio's logo.",
+        "reason": "The quoted structured data explicitly lists Los Angeles and CA.",
         "verdict": "supported"
       },
       "C39": {
         "id": "C39",
-        "reason": "The evidence confirms the GitHub page lists the studio website. A person must confirm organizational identity before using sameAs.",
+        "reason": "The quoted founder field explicitly names Devin Wiggins as a Person.",
         "verdict": "supported"
       },
       "C4": {
         "id": "C4",
-        "reason": "The quote states the same enquiry sources, shared record and ownership.",
+        "reason": "The quote states that the discovery-call booking link writes the call to the same record.",
+        "verdict": "supported"
+      },
+      "C40": {
+        "id": "C40",
+        "reason": "The quote explicitly states in-person service across Southern California and remote service everywhere else.",
+        "verdict": "supported"
+      },
+      "C41": {
+        "id": "C41",
+        "reason": "The quoted areaServed field explicitly names the United States.",
+        "verdict": "supported"
+      },
+      "C42": {
+        "id": "C42",
+        "reason": "The quote explicitly offers a website audit identifying obstacles and the order to fix them.",
+        "verdict": "supported"
+      },
+      "C43": {
+        "id": "C43",
+        "reason": "Quotes confirm the URL, HTTP status and PNG content type. A person must confirm the image is the studio's logo.",
+        "verdict": "supported"
+      },
+      "C44": {
+        "id": "C44",
+        "reason": "Quotes confirm the GitHub organization URL and website listing. A person must confirm organizational identity before using sameAs.",
         "verdict": "supported"
       },
       "C5": {
         "id": "C5",
-        "reason": "The quote says the discovery-call booking link writes the call to the same record.",
+        "reason": "The quote confirms each open proposal's next step, date and owner reminder.",
         "verdict": "supported"
       },
       "C6": {
         "id": "C6",
-        "reason": "The quote confirms each open proposal's next step, date and owner reminder.",
+        "reason": "Both assurances appear explicitly in the quotes.",
         "verdict": "supported"
       },
       "C7": {
         "id": "C7",
-        "reason": "Step 1 explicitly offers a free, 30-minute call with Devin.",
+        "reason": "The quote explicitly states five steps and access checks before any promise.",
         "verdict": "supported"
       },
       "C8": {
         "id": "C8",
-        "reason": "Step 2 confirms five read-only hours on the client's systems, a live sample, written decision and fixed quote.",
+        "reason": "The claim matches the quote exactly.",
         "verdict": "supported"
       },
       "C9": {
         "id": "C9",
-        "reason": "Step 3 is the build; the quote requires agreeing workflow tests with Devin beforehand.",
+        "reason": "The quote explicitly requires read-only access first and approval before build write access.",
         "verdict": "supported"
       }
     }
@@ -245,42 +275,46 @@
   "fix-costliest-workflow-with-software-you-pay-for": {
     "fingerprints": {
       "C1": "a982c22896c3863dc87d339f",
-      "C10": "32cb0b7e024fa5dbec840a63",
-      "C11": "051f59ce7d42fbbad9dfc529",
-      "C12": "817c8b7795c6e7c0aa3d5935",
-      "C13": "3c40ecc2747b1cb67cb30a39",
-      "C14": "e1779a6ce34226ff19e631f7",
-      "C15": "8716dc4004505ae7d95fcc22",
-      "C16": "88f4513a8e05be6b74765486",
-      "C17": "b717e0472eab186985a46067",
-      "C18": "485a168dd432ad81af0f0e36",
-      "C19": "9848b20c2dffb0d151a0f30b",
+      "C10": "85cb822971bde83a28cc3a75",
+      "C11": "bbf001eafda3c8d6aac1fb74",
+      "C12": "07879e1d847907dfb58b5bb5",
+      "C13": "03ccdaeb3d864776ed36f8a1",
+      "C14": "3c40ecc2747b1cb67cb30a39",
+      "C15": "4867005e8d27887121eb2ddb",
+      "C16": "ae0ad43009e08de446dedf33",
+      "C17": "43cb26112df651ff2c40824b",
+      "C18": "654abaefaba462838f0c294a",
+      "C19": "0c439e0844a27639a08c2bc0",
       "C2": "f3f47832a72bf604a06b1cd5",
-      "C20": "39ad2e46d8fbbf5cd46c4891",
-      "C21": "1b9502b14ea24dad5d067352",
-      "C22": "7cf47411fbac2d1020156153",
-      "C23": "873fab19988358193f5f7de9",
-      "C24": "ee4c038e62a1bac410f106bc",
-      "C25": "e7d8f48d261cab328fd5d0fa",
-      "C26": "65938b3279457ccff30a8ff3",
+      "C20": "3714f4ac8acb5ae40f0fb49e",
+      "C21": "0b422340709ac9de1e2fda29",
+      "C22": "e8be6376ade4002138093b60",
+      "C23": "e7d8f48d261cab328fd5d0fa",
+      "C24": "83b279e21f0e59780c03a9ec",
+      "C25": "93a1d59da1e6960d958b0de2",
+      "C26": "3b81fcc92eac6ec83e234694",
       "C27": "5735a04d392835ce6cde443d",
-      "C28": "e6be4448ae85bc2405a3c256",
-      "C29": "cdfde079d1ee7b6169c8afb2",
+      "C28": "063e96f72b57c823fadae824",
+      "C29": "4e227bebe73d9d84af6c177b",
       "C3": "5f33b8126b82eecd3de34e93",
-      "C30": "5f9fb7f7d3264ccb5025625c",
-      "C31": "49756d9d27e520fa66b2c2ec",
-      "C32": "c7cfda166086996beb6f4485",
-      "C33": "e9f3b74d74fd1eee20bffa24",
-      "C34": "25429dd73d04d189c62884d0",
-      "C35": "c60515813c45828833125c21",
-      "C36": "e42b1cbe9d5cf7d73ca98d2c",
-      "C37": "e54d48cc93bb801a3abbd7eb",
-      "C38": "f422dde924c8f13757eb55dd",
-      "C39": "8af4c0bffd0ddea2eabe03ec",
+      "C30": "db3c598e1d9e56a89cce2c25",
+      "C31": "421dc5f61c7150edb2dfa344",
+      "C32": "d089a923e752a89f05127bf7",
+      "C33": "85d48de5d949a9c1a33d4a9e",
+      "C34": "a8557a9ae64faa4e6391b7d7",
+      "C35": "22de11b0f4f952eb05e599d4",
+      "C36": "d1275527c7f22841f93505ad",
+      "C37": "632ba0ea3354460ae3791c5b",
+      "C38": "25429dd73d04d189c62884d0",
+      "C39": "c60515813c45828833125c21",
       "C4": "2426a180dbdebf6371e6b4df",
-      "C40": "a1dca61ce8539965dc9840a6",
-      "C41": "9651fdbba32c0c5c9abbe6e7",
-      "C42": "cd1afb639e23a3adb2e67e6e",
+      "C40": "39ed062e4232bfb3cb6a11a3",
+      "C41": "44e6369785ab198d86e842ff",
+      "C42": "f659082a5ab8bb8b09950166",
+      "C43": "d513442b74ab3cdffb60fea2",
+      "C44": "4cdd368bd430a13207f0156a",
+      "C45": "2da566f974eb857d1eaa43b5",
+      "C46": "5cd345d7b4b45d42e2a99ba3",
       "C5": "bc21a590b0503b22e30b2ffe",
       "C6": "e05efeb36ab304cc1e285612",
       "C7": "abc930ad8124f3f989ea2d12",
@@ -289,477 +323,551 @@
     },
     "model": "gpt-6.1-sol",
     "ok": true,
-    "run_id": "aeo-20261120T050150Z-54ae96",
+    "run_id": "aeo-20261120T065638Z-0f72a1",
     "verdicts": {
       "C1": {
         "id": "C1",
-        "reason": "E1 explicitly supports one workflow at a time, existing tools, and no rip and replace.",
+        "reason": "The quote explicitly states one workflow at a time, existing tools and no rip and replace.",
         "verdict": "supported"
       },
       "C10": {
         "id": "C10",
-        "reason": "E11 supports the fixed quote before work; E10 supports the written go or no-go from read-only work.",
+        "reason": "The claim repeats the quote exactly.",
         "verdict": "supported"
       },
       "C11": {
         "id": "C11",
-        "reason": "E12 explicitly supports agreeing the tests with Devin before building.",
+        "reason": "The quote states read-only access first and write access only for an approved build.",
         "verdict": "supported"
       },
       "C12": {
         "id": "C12",
-        "reason": "E13 states this verbatim.",
+        "reason": "The claim repeats the quote exactly.",
         "verdict": "supported"
       },
       "C13": {
         "id": "C13",
-        "reason": "E14 identifies the first step as a free, 30-minute call with Devin.",
+        "reason": "The claim repeats the quote exactly.",
         "verdict": "supported"
       },
       "C14": {
         "id": "C14",
-        "reason": "E15 identifies the second step; E10 supports its duration, access, live sample, written decision, and fixed quote.",
+        "reason": "Step 1 explicitly specifies a free, 30-minute call with Devin.",
         "verdict": "supported"
       },
       "C15": {
         "id": "C15",
-        "reason": "E16 identifies build as step three; E12 states tests are agreed before building.",
+        "reason": "Step 2 and its description establish the sequence, read-only work, five hours, live sample, written decision and fixed quote.",
         "verdict": "supported"
       },
       "C16": {
         "id": "C16",
-        "reason": "E17 identifies acceptance as step four; E18 explicitly supports the refund condition and 10-business-day period.",
+        "reason": "Step 3 is the build, and the quote requires agreement with Devin on the workflow tests before building.",
         "verdict": "supported"
       },
       "C17": {
         "id": "C17",
-        "reason": "E19 identifies the next step; E20 explicitly supports all three choices.",
+        "reason": "The quotes identify acceptance as Step 4 and specify 30 days of defect correction afterwards.",
         "verdict": "supported"
       },
       "C18": {
         "id": "C18",
-        "reason": "E21 states this verbatim.",
+        "reason": "Step 5 explicitly offers the next milestone, monthly support or stopping.",
         "verdict": "supported"
       },
       "C19": {
         "id": "C19",
-        "reason": "E22 explicitly supports read-only access first and write access only for an approved build.",
+        "reason": "The quotes establish the 30-minute first call, subsequent read-only feasibility access, agreed workflow tests and milestone approvals.",
         "verdict": "supported"
       },
       "C2": {
         "id": "C2",
-        "reason": "E2 states the studio type and location; E3 establishes both names.",
+        "reason": "The quotes establish the studio description, Los Angeles location and Zero Sum Solutions name.",
         "verdict": "supported"
       },
       "C20": {
         "id": "C20",
-        "reason": "E23 states the condition, stopping point, and written explanation verbatim.",
+        "reason": "The claim repeats the stated aim without converting it into a guarantee.",
         "verdict": "supported"
       },
       "C21": {
         "id": "C21",
-        "reason": "E24 states this verbatim.",
+        "reason": "The claim repeats the quote exactly.",
         "verdict": "supported"
       },
       "C22": {
         "id": "C22",
-        "reason": "E25 states the same aim and four-week timeframe.",
+        "reason": "The claim repeats the quote exactly.",
         "verdict": "supported"
       },
       "C23": {
         "id": "C23",
-        "reason": "E26 states this verbatim.",
+        "reason": "The quotes establish payment at signing for the read-only check and credit toward the fee.",
         "verdict": "supported"
       },
       "C24": {
         "id": "C24",
-        "reason": "E11 states this verbatim.",
+        "reason": "The quote specifies half before building and the remainder when tests pass.",
         "verdict": "supported"
       },
       "C25": {
         "id": "C25",
-        "reason": "E27 supports payment at signing; E28 explicitly says the read-only check counts toward the fee.",
+        "reason": "The claim repeats the quote exactly.",
         "verdict": "supported"
       },
       "C26": {
         "id": "C26",
-        "reason": "E29 states the listed costs, at-cost billing, and disclosure timing verbatim.",
+        "reason": "The claim repeats the quote exactly.",
         "verdict": "supported"
       },
       "C27": {
         "id": "C27",
-        "reason": "E2 explicitly supports every stated fact.",
+        "reason": "The quote explicitly states the same workflow priority, business type and use of existing paid software.",
         "verdict": "supported"
       },
       "C28": {
         "id": "C28",
-        "reason": "E30 explicitly identifies replacing all software at once as unsuitable.",
+        "reason": "The quote explicitly excludes businesses seeking to replace all their software at once.",
         "verdict": "supported"
       },
       "C29": {
         "id": "C29",
-        "reason": "E30 explicitly identifies this pricing expectation before inspection as unsuitable.",
+        "reason": "The quote explicitly excludes businesses seeking a whole-business fixed price before inspection.",
         "verdict": "supported"
       },
       "C3": {
         "id": "C3",
-        "reason": "E4 explicitly states both facts.",
+        "reason": "Both statements appear explicitly in the quote.",
         "verdict": "supported"
       },
       "C30": {
         "id": "C30",
-        "reason": "E31 explicitly supports Devin's identity and accountability from first call to handover.",
+        "reason": "The quote names Devin Wiggins and states one person's accountability from first call to handover.",
         "verdict": "supported"
       },
       "C31": {
         "id": "C31",
-        "reason": "E32 states this verbatim.",
+        "reason": "The claim repeats the quote exactly.",
         "verdict": "supported"
       },
       "C32": {
         "id": "C32",
-        "reason": "E33 explicitly supports agent involvement, Devin's review, and customer approval of what ships.",
+        "reason": "The quote explicitly states the agents' role, Devin's review and the customer's shipping approval.",
         "verdict": "supported"
       },
       "C33": {
         "id": "C33",
-        "reason": "E34 explicitly supports speaking with Devin and his doing the work.",
+        "reason": "The quoted answer explicitly limits AI customer communication to where the customer decides.",
         "verdict": "supported"
       },
       "C34": {
         "id": "C34",
-        "reason": "E3 explicitly provides Zero Sum Solutions as name and Zero Sum as alternateName.",
+        "reason": "The claim repeats the quoted draft approval option.",
         "verdict": "supported"
       },
       "C35": {
         "id": "C35",
-        "reason": "E2 explicitly supports the entire description.",
+        "reason": "The quote explicitly states there are two exits.",
         "verdict": "supported"
       },
       "C36": {
         "id": "C36",
-        "reason": "E35 explicitly lists Los Angeles as addressLocality and CA as addressRegion.",
+        "reason": "The claim repeats the quoted access-blocking condition, stop and written explanation.",
         "verdict": "supported"
       },
       "C37": {
         "id": "C37",
-        "reason": "E36 explicitly names Devin Wiggins in the founder field.",
+        "reason": "The quote explicitly states the agreed tests, 10 business days and milestone fee refund if failure persists.",
         "verdict": "supported"
       },
       "C38": {
         "id": "C38",
-        "reason": "E37 explicitly supports in-person service across Southern California and remote service everywhere else.",
+        "reason": "The structured data explicitly provides Zero Sum Solutions as name and Zero Sum as alternateName.",
         "verdict": "supported"
       },
       "C39": {
         "id": "C39",
-        "reason": "E38 explicitly names United States in the areaServed field.",
+        "reason": "Every fact in the description appears explicitly in the quote.",
         "verdict": "supported"
       },
       "C4": {
         "id": "C4",
-        "reason": "E5 states the same arrival and response timing.",
+        "reason": "The quote gives the same Friday arrival and Tuesday response.",
         "verdict": "supported"
       },
       "C40": {
         "id": "C40",
-        "reason": "E39 explicitly describes the website audit and its prioritized findings.",
+        "reason": "The structured data explicitly lists Los Angeles as locality and CA as region.",
         "verdict": "supported"
       },
       "C41": {
         "id": "C41",
-        "reason": "E40 and E41 support the URL, HTTP status, and content type. A person must confirm the image is the studio's logo.",
+        "reason": "The quoted founder field explicitly names Devin Wiggins.",
         "verdict": "supported"
       },
       "C42": {
         "id": "C42",
-        "reason": "E42 and E43 support the GitHub URL and website listing. A person must confirm organizational identity before using sameAs.",
+        "reason": "The quote explicitly states in-person service across Southern California and remote service everywhere else.",
+        "verdict": "supported"
+      },
+      "C43": {
+        "id": "C43",
+        "reason": "The quoted areaServed field explicitly names the United States.",
+        "verdict": "supported"
+      },
+      "C44": {
+        "id": "C44",
+        "reason": "The quote explicitly offers a website audit identifying what holds the site back and the order of fixes.",
+        "verdict": "supported"
+      },
+      "C45": {
+        "id": "C45",
+        "reason": "The quotes support the URL, HTTP status and PNG content type. A person must confirm the image is the studio's logo.",
+        "verdict": "supported"
+      },
+      "C46": {
+        "id": "C46",
+        "reason": "The quotes support the GitHub URL and listed website. A person must confirm organizational identity before using sameAs.",
         "verdict": "supported"
       },
       "C5": {
         "id": "C5",
-        "reason": "E6 explicitly places bookings and invoices in different apps.",
+        "reason": "The quote explicitly places bookings and invoices in separate apps.",
         "verdict": "supported"
       },
       "C6": {
         "id": "C6",
-        "reason": "E6 states this verbatim.",
+        "reason": "The claim repeats the quote exactly.",
         "verdict": "supported"
       },
       "C7": {
         "id": "C7",
-        "reason": "E7 states this verbatim.",
+        "reason": "The claim repeats the quote exactly.",
         "verdict": "supported"
       },
       "C8": {
         "id": "C8",
-        "reason": "E8 supports the setup timing, failure, and uncertainty about when it stopped.",
+        "reason": "The quote states both the failed automation and uncertainty about when it stopped.",
         "verdict": "supported"
       },
       "C9": {
         "id": "C9",
-        "reason": "E9 explicitly states five steps and access checked before any promise.",
+        "reason": "The quote states five steps and access checked before any promise.",
         "verdict": "supported"
       }
     }
   },
   "jeweler-bridal-custom-enquiry-follow-up": {
     "fingerprints": {
-      "C1": "5790ed2155edb6ccd72f1364",
-      "C10": "c463e09bb2d118cc4af9cafa",
-      "C11": "06d78ead5c709dbb91935962",
-      "C12": "1cb3c92a554e88e02c4792f3",
-      "C13": "ef29d4e1ebc53907f902b0c9",
-      "C14": "984127d8d3f4e7995b02c5c1",
-      "C15": "733c8950999ca8bdce37025a",
-      "C16": "934d0778d9ce6f4264dfca18",
-      "C17": "ffa3910fac6562d8bb2fd114",
-      "C18": "6adf379f55c8779fae264f5b",
-      "C19": "0cd3607b5cfd6386a208756b",
-      "C2": "f64fd5f30cd220d1b7652aec",
-      "C20": "8bfecaae3be963360fa6c513",
-      "C21": "e7d8f48d261cab328fd5d0fa",
-      "C22": "e827feeb509c047ea68c014f",
-      "C23": "9f287f3793ae7ce7714d0694",
-      "C24": "83f9f22c99881d708cb92ece",
-      "C25": "1bee623d30ffad304c9a31ac",
-      "C26": "8c06609940639f8afc7b3337",
-      "C27": "59eaedde5c138a1088c18c4f",
-      "C28": "6fa258fae1c2ab6e965838a3",
-      "C29": "210f92ceea45d8258aae4593",
-      "C3": "8e353833753f175572781b6c",
-      "C30": "72290f475807b3125a9691e6",
-      "C31": "22de11b0f4f952eb05e599d4",
-      "C32": "d1275527c7f22841f93505ad",
-      "C33": "632ba0ea3354460ae3791c5b",
-      "C34": "25429dd73d04d189c62884d0",
-      "C35": "c60515813c45828833125c21",
-      "C36": "39ed062e4232bfb3cb6a11a3",
-      "C37": "d32e3fd17fc88649a49c7837",
-      "C38": "6b5bf823f72abb2b4b2c2ce1",
-      "C39": "be136298f86a93390c817d0e",
-      "C4": "dce2a17f5b9b57da243dd6cb",
-      "C40": "8ae6535458a59353af482a9e",
-      "C41": "6e9d4a512faf649ad69f1383",
-      "C42": "3f88b47321c4e62c1f5ef9c6",
-      "C5": "7a2eb7de22aaeef9a97024ad",
-      "C6": "d948a4dc539278d7b0eb734b",
-      "C7": "338ab75de14914500387186a",
-      "C8": "3da173a08ce66863fb08005b",
-      "C9": "0bb793bfa4fd94370f88801e"
+      "C1": "360280a80d68b76253d1655f",
+      "C10": "71333f1f0bb1cf5d5cb422a6",
+      "C11": "8aab9c675440feca221b4431",
+      "C12": "1bfe32f78f49d8e452a93f68",
+      "C13": "a9ee9d2b97b49c6df695399e",
+      "C14": "79a1ee5d323d754331abbe47",
+      "C15": "14d15f636049eed9fe8378da",
+      "C16": "0d31c2f09060d7b5fb609c32",
+      "C17": "c9a6eb255a1315219394fe47",
+      "C18": "d798ff633613401c45ea8c05",
+      "C19": "4dabeeb8823599b55b2499b8",
+      "C2": "4f8e554fdd3c145937efa505",
+      "C20": "778bc4de0da21fb13f1fb80d",
+      "C21": "ca84033543e4bc5684d7f690",
+      "C22": "e29d012988945cff1e6904e5",
+      "C23": "c34f62d5874421b120d5423f",
+      "C24": "7c9089ba137cd396dba90889",
+      "C25": "b868d9b07ea28b7ca86d5866",
+      "C26": "58be469a5a9f293f04cf1c51",
+      "C27": "0e2d7cef3231e6388d74f704",
+      "C28": "0d3f8a7e6eb05fde6a73f652",
+      "C29": "01f6498d077d9299b9051b75",
+      "C3": "1cca0454517c1ed63939c095",
+      "C30": "232698e6183f2f1ab83b952c",
+      "C31": "5f2afa89bfe9ff1a123b8f89",
+      "C32": "2c88e1bd47a4b8b0be88bafb",
+      "C33": "83e8674415c8d9fd09f806e8",
+      "C34": "682850eea448702c199219ff",
+      "C35": "38dbe6cd77def30368517fc0",
+      "C36": "9d5eefc19d0d90ecbc34118c",
+      "C37": "e04fa8bded35d682b89e0b3e",
+      "C38": "fe4e94f2374c31c8882fe3e9",
+      "C39": "7d3dc8c7863a75ad89efd5a0",
+      "C4": "2a47c7e147a8f524f70717d1",
+      "C40": "9bd785cf65a9f7f42dcb5e03",
+      "C41": "8f97236481145c3e34ca0927",
+      "C42": "b72708486041498c59344225",
+      "C43": "421247a9166ef35730bcf0bc",
+      "C44": "9ad1d7d0daab69d99e47f6f3",
+      "C45": "4db9b6ce93c4fdef9adc9515",
+      "C46": "cb168aade408136f620f31d7",
+      "C47": "d8cfe2658ede4ed2362f79db",
+      "C48": "145a41941e188f91f99fb305",
+      "C49": "59c38294a41c6dad030c518e",
+      "C5": "ca2278d4f3cf6ce935bd12ee",
+      "C50": "07620a516d6d6586e95b253f",
+      "C51": "410f32591937908d109ed046",
+      "C6": "dfd90c6dbbc2305db86d0385",
+      "C7": "194046e97adee375b45ad6b6",
+      "C8": "824d8fe9215cda9b60118dea",
+      "C9": "9067884df3ca837f3605fa83"
     },
     "model": "gpt-6.1-sol",
     "ok": true,
-    "run_id": "aeo-20261120T050150Z-296340",
+    "run_id": "aeo-20261120T065638Z-31400e",
     "verdicts": {
       "C1": {
         "id": "C1",
-        "reason": "The quotes establish the studio’s name, location, business type and every listed service.",
+        "reason": "E1 establishes the studio and location; E2 lists the three services.",
         "verdict": "supported"
       },
       "C10": {
         "id": "C10",
-        "reason": "The quote includes all channels, one destination and response tracking.",
+        "reason": "E11 specifies consult booking, confirmation and a reminder before the visit.",
         "verdict": "supported"
       },
       "C11": {
         "id": "C11",
-        "reason": "The quote specifies a consult booking page, confirmation and reminder before the visit.",
+        "reason": "E12 states the same quote reminder and user-set date.",
         "verdict": "supported"
       },
       "C12": {
         "id": "C12",
-        "reason": "The quote states the same return to the list on a customer-set date.",
+        "reason": "E13 states the claim verbatim.",
         "verdict": "supported"
       },
       "C13": {
         "id": "C13",
-        "reason": "The quote identifies the first step as a free, 30-minute call with Devin.",
+        "reason": "E14 rules out changing software; E15 states no new system must be learned first.",
         "verdict": "supported"
       },
       "C14": {
         "id": "C14",
-        "reason": "The quotes identify the second step and all stated check deliverables.",
+        "reason": "E16 explicitly states five steps and access checks before any promise.",
         "verdict": "supported"
       },
       "C15": {
         "id": "C15",
-        "reason": "The quotes identify the build as step three and require agreeing workflow tests beforehand.",
+        "reason": "E17 states the claim verbatim.",
         "verdict": "supported"
       },
       "C16": {
         "id": "C16",
-        "reason": "The quotes identify acceptance as step four, followed by 30 days of defect correction.",
+        "reason": "E18 states the same access sequence and approval condition.",
         "verdict": "supported"
       },
       "C17": {
         "id": "C17",
-        "reason": "The quotes identify the next step and all three options.",
+        "reason": "E19 states the claim verbatim.",
         "verdict": "supported"
       },
       "C18": {
         "id": "C18",
-        "reason": "The quote states the same aim and four-week timeframe.",
+        "reason": "E20 states the claim verbatim.",
         "verdict": "supported"
       },
       "C19": {
         "id": "C19",
-        "reason": "The quote states both the access dependency and where dates are set.",
+        "reason": "E21 identifies the first step as a free, 30-minute call with Devin.",
         "verdict": "supported"
       },
       "C2": {
         "id": "C2",
-        "reason": "The quote lists the same existing tools and payment context.",
+        "reason": "E3 states the same tools and existing-payment condition.",
         "verdict": "supported"
       },
       "C20": {
         "id": "C20",
-        "reason": "The quote states this exactly.",
+        "reason": "E22 identifies step two; E23 specifies duration, read-only access, live sample, written decision and fixed quote.",
         "verdict": "supported"
       },
       "C21": {
         "id": "C21",
-        "reason": "The quotes establish payment at signing and that the read-only feasibility check counts toward the fee.",
+        "reason": "E24 identifies the build as step three; E25 requires agreement on workflow tests before building.",
         "verdict": "supported"
       },
       "C22": {
         "id": "C22",
-        "reason": "The quote states all three costs, at-cost billing and disclosure before signing.",
+        "reason": "E26 identifies acceptance as step four; E27 specifies 30 days of defect correction afterwards.",
         "verdict": "supported"
       },
       "C23": {
         "id": "C23",
-        "reason": "The quote states this exactly.",
+        "reason": "E28 and E29 give the same next-step options.",
         "verdict": "supported"
       },
       "C24": {
         "id": "C24",
-        "reason": "The quote explicitly says changing software is unnecessary.",
+        "reason": "E21, E30, E25 and E19 support the call duration, access sequence, agreed tests and milestone approvals.",
         "verdict": "supported"
       },
       "C25": {
         "id": "C25",
-        "reason": "The quote states this exactly.",
+        "reason": "E31 states the same four-week aim without guaranteeing delivery.",
         "verdict": "supported"
       },
       "C26": {
         "id": "C26",
-        "reason": "The quote states the access restriction is discovered during the read-only check before building.",
+        "reason": "E32 states the same access dependency and quote-defined dates.",
         "verdict": "supported"
       },
       "C27": {
         "id": "C27",
-        "reason": "The quote states this exactly.",
+        "reason": "E33 states the claim verbatim.",
         "verdict": "supported"
       },
       "C28": {
         "id": "C28",
-        "reason": "The quote identifies owner-led jewelers and bridal and custom work.",
+        "reason": "E34 establishes payment at signing for read-only work; E35 says the feasibility check counts toward the fee.",
         "verdict": "supported"
       },
       "C29": {
         "id": "C29",
-        "reason": "The quote explicitly excludes businesses seeking to replace all software at once.",
+        "reason": "E36 states half before building and the remainder when tests pass.",
         "verdict": "supported"
       },
       "C3": {
         "id": "C3",
-        "reason": "The quote states this exactly.",
+        "reason": "E4 states the claim verbatim.",
         "verdict": "supported"
       },
       "C30": {
         "id": "C30",
-        "reason": "The quote explicitly excludes businesses seeking a whole-business fixed price before inspection.",
+        "reason": "E37 states the same cost categories, billing basis and disclosure timing.",
         "verdict": "supported"
       },
       "C31": {
         "id": "C31",
-        "reason": "The quote explicitly states there are two exits.",
+        "reason": "E38 states the claim verbatim.",
         "verdict": "supported"
       },
       "C32": {
         "id": "C32",
-        "reason": "The quote states the same stopping condition and written explanation.",
+        "reason": "E39 identifies owner-led jewelers and bridal and custom work.",
         "verdict": "supported"
       },
       "C33": {
         "id": "C33",
-        "reason": "The quote includes the agreed tests, 10 business days and conditional milestone fee refund.",
+        "reason": "E40 explicitly excludes businesses seeking to replace all software at once.",
         "verdict": "supported"
       },
       "C34": {
         "id": "C34",
-        "reason": "The structured-data quote supplies both the name and alternate name.",
+        "reason": "E40 explicitly excludes seeking a whole-business fixed price before inspection.",
         "verdict": "supported"
       },
       "C35": {
         "id": "C35",
-        "reason": "The quote establishes every element of the description.",
+        "reason": "E41 names Devin Wiggins and states accountability from first call to handover.",
         "verdict": "supported"
       },
       "C36": {
         "id": "C36",
-        "reason": "The structured-data quote lists Los Angeles and region CA.",
+        "reason": "E42 states the claim verbatim.",
         "verdict": "supported"
       },
       "C37": {
         "id": "C37",
-        "reason": "The structured-data quote explicitly names Devin Wiggins as founder.",
+        "reason": "E43 states the same agent role, Devin review and customer shipping approval.",
         "verdict": "supported"
       },
       "C38": {
         "id": "C38",
-        "reason": "The quote specifies in-person service across Southern California and remote service everywhere else.",
+        "reason": "E44 explicitly limits AI customer conversations to where the customer decides.",
         "verdict": "supported"
       },
       "C39": {
         "id": "C39",
-        "reason": "The structured-data quote explicitly names the United States as an area served.",
+        "reason": "E44 states the same draft and team-approval option.",
         "verdict": "supported"
       },
       "C4": {
         "id": "C4",
-        "reason": "The quote names all three enquiry channels.",
+        "reason": "E5 lists the same three enquiry channels.",
         "verdict": "supported"
       },
       "C40": {
         "id": "C40",
-        "reason": "The quote describes a website audit identifying obstacles and their repair order.",
+        "reason": "E45 explicitly states there are two exits.",
         "verdict": "supported"
       },
       "C41": {
         "id": "C41",
-        "reason": "The quotes establish the URL, HTTP status and image type. A person must confirm the image is the studio’s logo.",
+        "reason": "E46 states the same access-block condition, work stoppage and written explanation.",
         "verdict": "supported"
       },
       "C42": {
         "id": "C42",
-        "reason": "The quotes establish the GitHub URL and website listing. A person must confirm the organization’s identity before using sameAs.",
+        "reason": "E47 states the same agreed-test condition, 10-business-day correction period and milestone refund.",
+        "verdict": "supported"
+      },
+      "C43": {
+        "id": "C43",
+        "reason": "E48 explicitly supplies Zero Sum Solutions as name and Zero Sum as alternateName.",
+        "verdict": "supported"
+      },
+      "C44": {
+        "id": "C44",
+        "reason": "E1 supplies every fact in the structured-data description.",
+        "verdict": "supported"
+      },
+      "C45": {
+        "id": "C45",
+        "reason": "E49 explicitly lists Los Angeles as addressLocality and CA as addressRegion.",
+        "verdict": "supported"
+      },
+      "C46": {
+        "id": "C46",
+        "reason": "E50 explicitly names Devin Wiggins as founder; E41 corroborates his connection to Zero Sum.",
+        "verdict": "supported"
+      },
+      "C47": {
+        "id": "C47",
+        "reason": "E51 explicitly states in-person service across Southern California and remote service everywhere else.",
+        "verdict": "supported"
+      },
+      "C48": {
+        "id": "C48",
+        "reason": "E52 explicitly names the United States as an areaServed country.",
+        "verdict": "supported"
+      },
+      "C49": {
+        "id": "C49",
+        "reason": "E53 explicitly describes the website audit and ordered fixes.",
         "verdict": "supported"
       },
       "C5": {
         "id": "C5",
-        "reason": "The quote states the same dependence on someone remembering.",
+        "reason": "E6 states the same dependence on someone remembering.",
+        "verdict": "supported"
+      },
+      "C50": {
+        "id": "C50",
+        "reason": "E54 and E55 support the URL, HTTP status and image type. A person must confirm the image is the studio’s logo.",
+        "verdict": "supported"
+      },
+      "C51": {
+        "id": "C51",
+        "reason": "E56 and E57 support the GitHub URL and website listing. A person must confirm the organization represents the same studio.",
         "verdict": "supported"
       },
       "C6": {
         "id": "C6",
-        "reason": "The quote states this exactly.",
+        "reason": "E7 states the claim verbatim.",
         "verdict": "supported"
       },
       "C7": {
         "id": "C7",
-        "reason": "The quote includes the couple, custom ring, DM and both named days.",
+        "reason": "E8 gives the same couple, custom ring, DM and Saturday-to-Tuesday scenario.",
         "verdict": "supported"
       },
       "C8": {
         "id": "C8",
-        "reason": "The quote includes the unanswered quote and lack of ownership.",
+        "reason": "E9 states the same sequence and lack of ownership.",
         "verdict": "supported"
       },
       "C9": {
         "id": "C9",
-        "reason": "The quote lists exactly three starting components.",
+        "reason": "E10 states the same consolidation and response tracking.",
         "verdict": "supported"
       }
     }

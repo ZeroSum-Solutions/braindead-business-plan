@@ -291,6 +291,29 @@ class HookEndingTests(unittest.TestCase):
         self.assertEqual((r["hook.first_frame"]["level"], r["hook.first_frame"]["pass"]), ("human", False))
         self.assertEqual((r["rules.ai_person"]["level"], r["rules.ai_person"]["pass"]), ("human", False))
 
+    def test_local_only_first_frame_never_asks_jev(self):
+        """MAUSBOT-JOB-01: a --local-only real-footage cut sent its first frame to Jev from QC. A local pack goes to a person."""
+        def boom(*a, **k):
+            raise AssertionError("Jev was asked about a local-only frame")
+        with tempfile.TemporaryDirectory() as t:
+            vid = Path(t) / "v.mp4"
+            __import__("subprocess").run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "lavfi", "-i", "testsrc=s=270x480:d=1:r=30", str(vid)], check=True)
+            r = by_id(ck.first_frame_checks(vid, Path(t), ask=boom, local=True))
+            self.assertFalse((Path(t) / "first-frame.png").exists())
+        for cid in ("hook.first_frame", "rules.ai_person"):
+            self.assertEqual((r[cid]["level"], r[cid]["pass"]), ("human", False))
+            self.assertIn("local-only", r[cid]["value"])
+
+    def test_jev_ask_refuses_images_when_local_only(self):
+        import os
+        from unittest import mock
+        from cut import jev
+        sent = []
+        with mock.patch.dict(os.environ, {jev.LOCAL_ONLY_ENV: "1"}):
+            with self.assertRaises(jev.LocalOnlyRefused):
+                jev.ask({"x": 1}, {"q": jev.yes_no("q?")}, {"img": Path("/nope.png")}, step="t", runner=sent.append)
+        self.assertEqual(sent, [])
+
 
 class RemovedWordsTests(unittest.TestCase):
     def take(self):

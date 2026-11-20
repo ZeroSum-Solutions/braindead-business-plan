@@ -1,8 +1,15 @@
 """C2 (CMD plus PANEL): eight daily scripts, Day 1 on 2026-11-23 to Day 8 on 2026-11-30. This check parses each day-NN.md itself (front matter, hook,
 word counts, ending, begging, shots block, evidence), then also runs the pipeline's lint and planted test, reads the Sol and Carbon critiques,
 and reads the blind text panel from the raw ballots."""
+import copy
+import json
 import re
+import shlex
+import shutil
+import sys
+import tempfile
 from datetime import date, timedelta
+from pathlib import Path
 
 from verify import checklib
 
@@ -15,12 +22,20 @@ STAKES = re.compile(r"tomorrow|next (?:week|time|session|monday|up)|\bby (?:mond
 # rule 2 (no revenue, ranking or result promises), the same terms the production rules ban, with `#1` matched after any non-word
 PROMISE = re.compile(r"\byou(?:'ll|’ll| will) (?:make|earn|get|grow|win|rank|be (?:rich|recommended|found))\b|\bwill (?:make|earn|grow|rank|get) (?:you|your)\b"
                      r"|\b(?:in|within) \d+ (?:minutes?|hours?|days?|weeks?),? (?:you|anyone|your|a business|a company)\b|\banyone can (?:start|build|launch|run)\b"
-                     r"|\b(?:top|best|number one)\b|(?<!\w)#1\b|\bguarantee", re.I)
+                     r"|\b(?:we|it) (?:will|guarantee|promise)s? (?:get|make|put|rank) you\b"
+                     r"|\b(?:top|best|number one|guaranteed)\b|(?<!\w)#1\b", re.I)
+CAMERA_RULES = {
+    4: re.compile(r"\b(?:other business|side business|his studio|alex['’]s (?:studio|company)|his other company)", re.I),
+    7: re.compile(r"\b(?:ai avatar|ai-generated (?:person|people|face|presenter|host|actor)|digital (?:human|twin|clone)"
+                  r"|voice clone|cloned voice|synthetic (?:person|presenter|host)|virtual (?:influencer|presenter|host))", re.I),
+}
 WPS, PAUSE = 3.0, 0.25          # house speech rate: 3 words a second plus a quarter second per sentence break
 
 
-def words(s):
-    return len(re.findall(r"[A-Za-z0-9][A-Za-z0-9'’\-]*", re.sub(r"\{\{[^}]*\}\}", " ", re.sub(r"\([^)]*\)", " ", s or ""))))
+def words(s, *, strip_stage=True):
+    if strip_stage:
+        s = re.sub(r"\{\{[^}]*\}\}", " ", re.sub(r"\([^)]*\)", " ", s or ""))
+    return len(re.findall(r"[A-Za-z0-9][A-Za-z0-9'’\-]*", s or ""))
 
 
 def unq(s):
@@ -32,7 +47,7 @@ def unq(s):
 
 
 def field(sec, key):
-    m = re.search(rf"^\s*{key}\s*:\s*(.*?)\s*$", sec or "", re.I | re.M)
+    m = re.search(rf"^\s*(?:[-*]\s*)?{key}\s*:\s*(.*?)\s*$", sec or "", re.I | re.M)
     return unq(m.group(1)) if m else ""
 
 
@@ -59,43 +74,76 @@ def norm(s):
     return re.sub(r"[^a-z0-9]+", " ", (s or "").lower().replace("’", "'")).strip()
 
 
+def spoken_tokens(s):
+    return re.findall(r"[a-z0-9]+(?:['-][a-z0-9]+)*", spoken(s).lower().replace("’", "'"))
+
+
 def parse(text):
-    m = re.match(r"---\n(.*?)\n---\n(.*)", text, re.S)
+    m = re.match(r"[^\S\r\n]*---[^\S\r\n]*\r?\n(.*?)\r?\n[^\S\r\n]*---[^\S\r\n]*(?:\r?\n|$)(.*)", text, re.S)
     fm, body = (m.group(1), m.group(2)) if m else ("", text)
-    meta = {}
+    meta, evidence, cur = {}, [], None
     for ln in fm.splitlines():
-        if ":" in ln and not ln.startswith((" ", "-")):
+        if ":" in ln and not ln.startswith((" ", "\t", "-")):
             k, _, v = ln.partition(":")
-            meta[k.strip()] = v.strip()
-    meta["evidence"] = [ln.strip()[2:] for ln in fm.splitlines() if ln.startswith("  - ")]
+            cur = k.strip().lower()
+            meta[cur] = v.strip()
+        elif cur == "evidence" and ln.strip().startswith("-"):
+            evidence.append(ln.strip()[1:].strip())
+    meta["evidence"] = ([meta["evidence"]] if meta.get("evidence") else []) + evidence
     secs = {}
     cur = None
     for ln in body.splitlines():
-        if ln.startswith("## "):
-            cur = ln[3:].strip()
+        m = re.match(r"^##[ \t]+(.+?)\s*$", ln)
+        if m:
+            cur = m.group(1).strip().lower()
             secs[cur] = []
         elif cur:
             secs[cur].append(ln)
     return meta, {k: "\n".join(v).strip() for k, v in secs.items()}
 
 
+def camera_prohibition(text, match):
+    """Recognise direct prohibitions, scoped to this mention in a production direction."""
+    clause = (re.split(r"[.;!?\n]", text[:match.start()])[-1] + match.group()
+              + re.split(r"[.;!?\n]", text[match.end():], 1)[0]).strip()
+    clause = re.sub(r"^(?:[-*]|\d{1,2}:\d{2}(?:-\d{1,2}:\d{2})?)\s*", "", clause)
+    if re.search(r"\b(?:unless|except|until|if|but|however|(?:and|then)\s+(?:show|use|include|display|record|feature|add|film|generate))\b", clause, re.I):
+        return False
+    for pattern in CAMERA_RULES.values():
+        clause = pattern.sub("SUBJECT", clause)
+    item = r"(?:(?:an?|any|the)\s+)?SUBJECTs?"
+    items = rf"{item}(?:\s*(?:,?\s*(?:and|or)|,)\s*{item})*"
+    action = r"(?:appear|be (?:shown|used|visible|included|featured|displayed|generated|filmed|recorded))"
+    where = r"(?:\s+(?:in|on|at|during|from)\s+(?:(?!SUBJECT)[^,\"“”])+)?"
+    prohibitions = (
+        rf"(?:no|without)\s+{items}(?:\s+(?:may|must|can|should|will|shall)\s+{action})?{where}",
+        rf"(?:(?:do not|don't|don’t|must not|never)\s+(?:show|use|include|film|record|display|feature|generate|add)"
+        rf"|avoid|exclude|omit)\s+{items}{where}",
+        rf"{items}\s+(?:(?:may|must|can|should|will|shall)\s+(?:not|never)\s+{action}"
+        rf"|(?:is|are)\s+(?:forbidden|prohibited|banned|not allowed)){where}",
+    )
+    return any(re.fullmatch(p, clause, re.I) for p in prohibitions)
+
+
 def judge_script(meta, secs):
     """Own lint. Returns a list of problems (empty when the script passes)."""
     bad = []
-    fmt = meta.get("format", "")
-    hook_sec = secs.get("Hook", "")
+    secs = {k.lower(): v for k, v in secs.items()}
+    fmt = str(meta.get("format", "")).strip().lower()
+    hook_sec = secs.get("hook", "")
     screen, first = field(hook_sec, "on-screen text") or field(hook_sec, "on screen text"), field(hook_sec, "first line")
-    sw, fw = words(screen), words(first)
+    sw, fw = words(screen, strip_stage=False), words(first)
     if not (1 <= sw <= 7):
         bad.append(f"on-screen hook {sw} words")
-    first_spoken = re.sub(r"\([^)]*\)", " ", first).strip()
+    first_spoken = re.sub(r"\{\{[^}]*\}\}", " ", re.sub(r"\([^)]*\)", " ", first)).strip()
     breaks = max(0, len([x for x in re.split(r"(?<=[.!?…])\s+", first_spoken) if x.strip()]) - 1)
     if fw < 1 or fw / WPS + breaks * PAUSE > 2.0 + 1e-9:
         bad.append(f"spoken hook {fw} words, about {fw / WPS + breaks * PAUSE:.2f} s (limit 2 s)")
-    sc = spoken(secs.get("Script", ""))
-    if first and not norm(sc).startswith(norm(first)):
+    sc = spoken(secs.get("script", ""))
+    hook_tokens = spoken_tokens(first)
+    if first and spoken_tokens(sc)[:len(hook_tokens)] != hook_tokens:
         bad.append("## Script does not open with the hook's First line")
-    end_opts = endings(secs.get("Ending", ""))
+    end_opts = endings(secs.get("ending", ""))
     if fmt not in RANGE:
         bad.append(f"unknown format {fmt!r}")
     else:
@@ -103,21 +151,121 @@ def judge_script(meta, secs):
         out = [words(sc) + words(e) for e in end_opts or [""] if not (lo <= words(sc) + words(e) <= hi)]
         if out:
             bad.append(f"{words(sc)} script words plus an ending gives {out[:2]}, outside {fmt} {lo}-{hi}")
-    et = meta.get("ending_type")
-    if not end_opts or not (all(e.rstrip().endswith("?") for e in end_opts) if et == "question" else all(STAKES.search(e) for e in end_opts) if et == "stakes" else False):
+    et = str(meta.get("ending_type", "")).strip().lower()
+    if not end_opts or not (all(e.rstrip().endswith("?") and re.search(r"[a-z]", spoken(e), re.I) for e in end_opts) if et == "question" else all(STAKES.search(e) for e in end_opts) if et == "stakes" else False):
         bad.append(f"ending is not a real {et}")
-    viewer = {k: secs.get(k, "") for k in ("Hook", "Script", "On-screen text", "Ending", "Caption")}
-    for k, v in viewer.items():
-        if BEG.search(v):
+    viewer = {k: secs.get(k, "") for k in ("hook", "script", "on-screen text", "ending", "caption")}
+    for k in (*viewer, "cuts", "shots"):
+        if BEG.search(secs.get(k, "")):
             bad.append(f"begging in {k}")
     if PROMISE.search(" \n ".join(viewer.values())):
         bad.append("result promise")
-    shots = secs.get("Shots", "")
+    for k in (*viewer, "cuts", "shots"):
+        for rule, pattern in CAMERA_RULES.items():
+            text = secs.get(k, "")
+            if any(k not in ("cuts", "shots") or not camera_prohibition(text, m) for m in pattern.finditer(text)):
+                bad.append(f"cut rule {rule} in {k}")
+    shots = secs.get("shots", "")
     cap = field(shots, "capture")
-    if "Shots" not in secs or not (field(shots, "framing") and field(shots, "location") and cap
+    if "shots" not in secs or not (field(shots, "framing") and field(shots, "location") and cap
                                    and re.search(r"\b\d{2,3}\s?fps\b", cap, re.I) and re.search(r"9\s?:\s?16|vertical", cap, re.I)):
         bad.append("no ## Shots block with framing, location and capture settings (vertical 9:16 and a frame rate)")
     return bad
+
+
+def content_problems(secs, claims, brand, rules):
+    def term(s):
+        return r"(?<!\w)" + re.escape(s) + r"(?!\w)"
+
+    withheld = [brand.get(k) for k in ("name", "product_name")] + (brand.get("name_candidates") or [])
+    patterns = {
+        2: [PROMISE.pattern, *map(term, claims.get("banned_phrases", [])),
+            *claims.get("banned_patterns", []), *rules.get("result_promise_patterns", [])],
+        3: claims.get("price_patterns", []) if brand.get("price_approved") is not True else [],
+        5: [term(n) for n in rules.get("private_names", [])],
+        6: [term(n) for n in withheld if n] if brand.get("name_approved") is not True else [],
+    }
+    return [f"cut rule {rule} in {section}" for section in ("hook", "script", "on-screen text", "ending", "caption", "cuts", "shots")
+            for rule, pats in patterns.items()
+            if any(re.search(p, secs.get(section, "").replace(rules.get("name_placeholder", "[NAME]"), " "), re.I) for p in pats)]
+
+
+def nonblank(s):
+    return isinstance(s, str) and any(c.isalnum() for c in s)
+
+
+def human_evidence(evidence, event):
+    if not evidence.lower().startswith("human:") or not isinstance(event, dict):
+        return False
+    note = evidence[6:].strip()
+    recorded = event.get("human_note")
+    if not isinstance(recorded, str) or len(note) < 8 or len(set(re.findall(r"[a-z]{2,}", note.lower()))) < 2:
+        return False
+    if re.search(r"\b(?:todo|tbd|placeholder|lorem ipsum|note goes here|add (?:a )?note|not (?:available|applicable))\b", note, re.I):
+        return False
+    if re.fullmatch(r"(?:test|sample|dummy|pending|some|human) (?:human )?(?:note|text|evidence)(?: here)?", norm(note)):
+        return False
+    recorded = re.sub(r"^human:\s*", "", recorded.strip(), flags=re.I)
+    return " ".join(note.casefold().split()) == " ".join(recorded.casefold().split())
+
+
+def real_review(review):
+    if not isinstance(review, dict) or not all(nonblank(review.get(k)) for k in ("model", "family")) or review.get("error"):
+        return False
+    findings = review.get("findings")
+    if not isinstance(findings, list):
+        return False
+    if findings:
+        if not all(isinstance(f, dict) and nonblank(f.get("id"))
+                   and any(nonblank(f.get(k)) for k in ("problem", "text", "fix")) for f in findings):
+            return False
+        ids = [f["id"].strip() for f in findings]
+        return len(ids) == len(set(ids))
+    checked = review.get("claims_checked")
+    return isinstance(checked, list) and bool(checked) and all(
+        nonblank(c) or (isinstance(c, dict) and all(nonblank(c.get(k)) for k in ("claim", "supported_by"))) for c in checked)
+
+
+def reasoned_rejections(reviewers, rejected):
+    expected = []
+    for name in ("sol", "carbon"):
+        review = reviewers.get(name)
+        if not isinstance(review, dict) or not isinstance(review.get("findings"), list):
+            return False
+        for finding in review["findings"]:
+            if not isinstance(finding, dict) or not isinstance(finding.get("id"), str) or not finding["id"].strip():
+                return False
+            expected.append((name, finding["id"].strip()))
+    if not expected or not isinstance(rejected, list):
+        return False
+    decided = []
+    for rejection in rejected:
+        if not isinstance(rejection, dict) or not all(isinstance(rejection.get(k), str) and rejection[k].strip()
+                                                     for k in ("from", "finding", "reason")):
+            return False
+        decided.append((rejection["from"].strip(), rejection["finding"].strip()))
+    return len(expected) == len(set(expected)) and sorted(expected) == sorted(decided)
+
+
+def script_tests(ctx):
+    def ignore(directory, names):
+        return [n for n in names if n == "__pycache__" or
+                (n == "tests" and Path(directory) != ctx.path("03-pipelines/script"))]
+
+    with tempfile.TemporaryDirectory(prefix="verify-c2-") as tmp:
+        root = Path(tmp)
+        for rel in ("bin", "03-pipelines", "04-agents/roles", "05-brand"):
+            source = ctx.path(rel)
+            if source.is_dir():
+                shutil.copytree(source, root / rel, ignore=ignore)
+        (root / "bin").mkdir(exist_ok=True)
+        launcher = root / "bin/engine"
+        launcher.write_text(f'#!/bin/sh\nexec {shlex.quote(sys.executable)} -X utf8 '
+                            f'{shlex.quote(str(root / "bin/engine.py"))} "$@"\n')
+        launcher.chmod(0o700)
+        isolated = copy.copy(ctx)
+        isolated.root = root
+        return checklib.tests_part(isolated, "engine test --only script (temporary root)", "script", min_tests=15)
 
 
 def run(ctx):
@@ -128,20 +276,24 @@ def run(ctx):
     events = {e.get("id"): e for e in ctx.jsonl("data/events.jsonl")}
     sj = ctx.json(f"{W}/scripts.json", {}) or {}
     sj_by = {d.get("day"): d for d in sj.get("days", [])}
+    brand = ctx.json("05-brand/brand.json", {}) or {}
+    rules = ctx.json("03-pipelines/script/rules.json", {}) or {}
+    blocks = re.findall(r"```json\s*(\{.*?\})\s*```", ctx.text("05-brand/claims.md"), re.S)
+    claims = json.loads(blocks[-1]) if blocks else {}
     for i, f in enumerate(files, 1):
         meta, secs = parse(ctx.text(f))
         metas[i] = meta
-        pill.add(meta.get("pillar"))
+        pill.add(str(meta.get("pillar", "")).strip().lower())
         dates.append((meta.get("date"), (date(2026, 11, 23) + timedelta(days=i - 1)).isoformat(), meta.get("day")))
-        b = judge_script(meta, secs)
+        b = judge_script(meta, secs) + content_problems(secs, claims, brand, rules)
         if b:
             bads.append(f"day {i}: {'; '.join(b)}")
         ev = [e.strip() for e in meta.get("evidence", [])]
         eid = meta.get("event", "").strip()
         erow = events.get(eid) if eid else None
         links = {str(u).rstrip("/") for u in ((erow or {}).get("evidence_links") or [])}
-        # the event must be a row in data/events.jsonl, and the evidence must be one of that event's own links or a real human note
-        good = [e for e in ev if (re.match(r"https://[^/\s]+\.[^/\s]+/?\S*$", e) and e.rstrip("/") in links) or (e.lower().startswith("human:") and len(e[6:].strip()) >= 8)]
+        # Evidence must belong to this event: its own source link or a substantive recorded human note.
+        good = [e for e in ev if (re.match(r"https://[^/\s]+\.[^/\s]+/?\S*$", e) and e.rstrip("/") in links) or human_evidence(e, erow)]
         if erow is None or not good:
             ev_bad.append(f"day {i} ({eid or 'no event'}: {'not in events.jsonl' if erow is None else 'no evidence matching the event'})")
         c = ctx.json(f"{W}/day-{i:02d}/critique.json", {}) or {}
@@ -149,42 +301,64 @@ def run(ctx):
         mg = c.get("merged") or {}
         cur = norm(ctx.text(f))
 
-        def real_review(x):
-            return isinstance(x, dict) and bool(str(x.get("model", "")).strip()) and bool(str(x.get("family", "")).strip()) and isinstance(x.get("findings"), list) \
-                and bool(x.get("findings") or x.get("claims_checked")) and not x.get("error")
         acc = [a for a in (mg.get("accepted") or []) if isinstance(a, dict)]
         stale = [a for a in acc if not norm(str(a.get("applied_text", ""))) or norm(str(a.get("applied_text", ""))) not in cur]
-        if not (real_review(rv.get("sol")) and real_review(rv.get("carbon"))) or not (acc or str(mg.get("reason", "")).strip()) or stale \
+        reason = mg.get("reason")
+        stated_reason = isinstance(reason, str) and bool(reason.strip())
+        if not (real_review(rv.get("sol")) and real_review(rv.get("carbon"))) or not (acc or stated_reason or reasoned_rejections(rv, mg.get("rejected"))) or stale \
                 or str(c.get("day", i)) != str(i):
             crit_bad.append(f"day {i}")
+        digest = ctx.sha(f)
+        if not digest or c.get("script_sha256") != digest:
+            crit_bad.append(f"day {i} critique script hash")
         d = sj_by.get(i, {})
-        if d.get("sha256") != ctx.sha(f):
+        if d.get("sha256") != digest:
             crit_bad.append(f"day {i} scripts.json hash")
     parts.append(("each script's date is Day 1 = 2026-11-23 through Day 8 = 2026-11-30, in order", all(d == e for d, e, _ in dates), str(dates[:2])))
     parts.append(("at least four pillars across the eight scripts, all from the allowed set", len(pill) >= 4 and pill <= {"story", "decisions", "aeo", "build", "human"}, str(sorted(pill))))
     parts.append(("each script is tied to a real event with a source link or a human note", not ev_bad, f"bad {ev_bad}"))
-    parts.append(("own lint of all eight: hook 7 words or fewer and 2 s or less, word range, real question or stakes ending, no begging, no result promise, ## Shots block", not bads, "; ".join(bads[:3]) or "8 pass"))
-    # planted: a 9-word hook and a begging ending must fail this check's own lint; a clean one must pass
+    parts.append(("own lint of all eight: hook 7 words or fewer and 2 s or less, word range, real question or stakes ending, no begging, rules 2 to 7 in viewer text, Cuts and Shots, ## Shots block", not bads, "; ".join(bads[:3]) or "8 pass"))
+    # Each plant must trigger its intended rule; a clean script must pass.
     clean_meta = {"format": "short", "ending_type": "question"}
     clean = {"Hook": 'On-screen text: "We start Monday"\nFirst line: "We start Monday, publicly."', "Script": "We start Monday, publicly. " + "We write down what we build each day and why. " * 6,
              "Ending": 'Line: "What should we build tomorrow?"', "Caption": "Day one.", "On-screen text": "Day one",
              "Shots": "Framing: medium, tripod\nLocation: the table\nCapture: vertical 9:16, 4K, 30 fps\nShot list:\n1. wide"}
+    long_hook = "One two three four five six seven eight nine"
     planted = {
-        "9-word hook": {**clean, "Hook": 'On-screen text: "One two three four five six seven eight nine"\nFirst line: "One two three four five six seven eight nine"'},
-        "begging ending": {**clean, "Ending": 'Line: "Please follow and subscribe for more?"'},
-        "no shots block": {**clean, "Shots": ""},
-        "promise in the hook": {**clean, "Hook": 'On-screen text: "You will make $10k"\nFirst line: "We start Monday, publicly."'},
-        "over-long ending option": {**clean, "Ending": 'A (if yes): "Why?"\nB (if no): "' + "and then what " * 30 + 'next?"'},
+        "9-word on-screen hook": ({**clean, "Hook": f'On-screen text: "{long_hook}"\nFirst line: "We start Monday, publicly."'}, "on-screen hook 9 words"),
+        "over-long spoken hook": ({**clean, "Hook": f'On-screen text: "We start Monday"\nFirst line: "{long_hook}."',
+                                   "Script": clean["Script"].replace("We start Monday, publicly.", long_hook + ".", 1)}, "spoken hook 9 words"),
+        "begging ending": ({**clean, "Ending": 'Line: "Please follow and subscribe for more?"'}, "begging in ending"),
+        "no shots block": ({**clean, "Shots": ""}, "no ## Shots block"),
+        "promise in the hook": ({**clean, "Hook": 'On-screen text: "You will make $10k"\nFirst line: "We start Monday, publicly."'}, "result promise"),
+        "over-long ending option": ({**clean, "Ending": 'A (if yes): "Why?"\nB (if no): "' + "and then what " * 30 + 'next?"'}, "outside short 55-125"),
+        "partial hook token": ({**clean, "Hook": 'On-screen text: "We start Monday"\nFirst line: "We can."',
+                                "Script": clean["Script"].replace("We start Monday, publicly.", "We cannot start Monday.", 1)}, "## Script does not open"),
+        "punctuation-only question": ({**clean, "Ending": 'Line: "?"'}, "ending is not a real question"),
     }
-    missed = [k for k, v in planted.items() if not judge_script(clean_meta, v)]
-    parts.append(("own planted test: a 9-word hook, a begging ending, a missing shots block, a promise in the hook and an over-long ending option each fail; a clean script passes",
-                  not judge_script(clean_meta, clean) and not missed, f"clean {judge_script(clean_meta, clean)}; not caught {missed}"))
-    parts.append(("every day has real Sol and Carbon critiques (model, family, findings or claims checked) with an accepted change present in the current script or a stated reason, and scripts.json carries the file's hash",
+    plant_claims = {"price_patterns": [r"[$€£¥]\s?\d"]}
+    plant_brand = {"name": "Hidden Product"}
+    plant_rules = {"private_names": ["Laura"]}
+    for section in ("Cuts", "Shots"):
+        planted[f"begging in {section}"] = ({**clean, section: clean.get(section, "") + '\nShow the text "Please follow us".'}, f"begging in {section.lower()}")
+        for rule, direction in ((2, 'Display "You will earn money".'), (3, "Display $49 per month."),
+                                (4, "Alex’s studio is in the background."), (5, "Display Laura's testimonial."),
+                                (6, "Display Hidden Product."), (7, "An AI avatar presents the build.")):
+            planted[f"cut rule {rule} in {section}"] = ({**clean, section: clean.get(section, "") + "\n" + direction}, f"cut rule {rule} in {section.lower()}")
+    def plant_errors(v):
+        return judge_script(clean_meta, v) + content_problems({k.lower(): s for k, s in v.items()}, plant_claims, plant_brand, plant_rules)
+    missed = [k for k, (v, expected) in planted.items() if not any(expected in e for e in plant_errors(v))]
+    clean_bad = plant_errors(clean)
+    for section in ("Cuts", "Shots"):
+        clean_bad += plant_errors({**clean, section: clean.get(section, "") + "\nNo AI avatar may appear; record only the real desk."})
+    parts.append(("own planted test: hook limits and tokens, spoken question, begging in viewer text, Cuts and Shots, shots block, result promise, ending length and rules 2 to 7 each fail independently; clean scripts and explicit camera prohibitions pass",
+                  not clean_bad and not missed, f"clean {clean_bad}; not caught {missed}"))
+    parts.append(("every day has real Sol and Carbon critiques (model, family, findings or claims checked) with an accepted change present in the current script or a stated reason, and both critique.json script_sha256 and scripts.json carry the current file's hash",
                   not crit_bad, f"bad {sorted(set(crit_bad))}"))
     parts.append(checklib.eng_part(ctx, "engine script lint exits 0 on the week (8 scripts, 4+ pillars)", "script", "lint", expect=r"8 scripts, \d+ pillars .*PASS"))
     parts.append(checklib.eng_part(ctx, "engine script verify-planted exits 0", "script", "verify-planted"))
     parts.append(checklib.manifest_part(ctx, W, "week manifest.json: every listed output re-hashes", min_outputs=8))
-    parts.append(checklib.tests_part(ctx, "engine test --only script", "script", min_tests=15))
+    parts.append(script_tests(ctx))
     parts.append(checklib.panel_part(ctx, "script", "blind text panel (script): every judge 4.4+ mean, every dimension 4.0+, candidate above comparison and slop controls, three families; each of the shipped daily scripts was judged as it stands now",
                                          examples=[ctx.rel(p) for p in ctx.files("07-outputs/acceptance-01/week", "day-0[1-8].md")]))
     return ctx.all_of(parts)

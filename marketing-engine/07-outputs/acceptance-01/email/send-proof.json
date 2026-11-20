@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-19T13:12:44+00:00",
+  "at": "2026-11-20T06:59:10+00:00",
   "audit_chain": {
     "detail": "chain intact",
     "ok": true
@@ -91,7 +91,7 @@
         "gate_allowed": false,
         "gate_reasons": [
           "this request is not registered: run `engine gate register` and get an approval",
-          "no person has approved 9cf24ca86d67"
+          "no person has approved 0cd1f8561cd7"
         ],
         "refusal_codes": [],
         "refusals": []
@@ -101,7 +101,7 @@
       "title": "no approval"
     },
     {
-      "approval": "9cf24ca86d67",
+      "approval": "0cd1f8561cd7",
       "expect": "refused (address_changed), sink 0",
       "id": "S2a",
       "observed": {
@@ -123,7 +123,7 @@
       "title": "the address on record changed after the approval"
     },
     {
-      "approval": "9cf24ca86d67",
+      "approval": "0cd1f8561cd7",
       "expect": "refused (address_changed and bytes), sink 0",
       "id": "S2b",
       "observed": {
@@ -147,7 +147,7 @@
       "title": "the To header was edited after the approval"
     },
     {
-      "approval": "9cf24ca86d67",
+      "approval": "0cd1f8561cd7",
       "expect": "refused (the approval covers the old recipient), sink 0",
       "id": "S2c",
       "observed": {
@@ -213,7 +213,7 @@
         "refusals": []
       },
       "pass": true,
-      "receipt": "/private/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/email-proof-tjgiqxvc/root/data/_sinks/rehearsal/send/9cf24ca86d67-apr_6969f07dc4a7ce812b4c",
+      "receipt": "/private/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/email-proof-m3gtbwtf/root/data/_sinks/rehearsal/send/0cd1f8561cd7-apr_f045b4168db1d95b07de",
       "sink_writes_total": 1,
       "title": "one valid approval, execute"
     },

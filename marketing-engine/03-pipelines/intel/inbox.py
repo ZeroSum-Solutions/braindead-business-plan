@@ -3,6 +3,8 @@
 A line is a YouTube channel link or @handle, a link to read, a hook line, or an idea. Jev classifies it; a
 low-confidence answer is held for a person, never guessed. Public data only: no TikTok or Instagram scraping.
 Slack #agent-inbox is read by a person (or a later package); this router reads the text file.
+A single public video link (TikTok, Instagram Reel, YouTube Short or video) goes to `intake.add_reference` (free public
+metadata, local transcript) instead of being held. Profiles and channels of TikTok and Instagram are still never crawled.
 """
 from __future__ import annotations
 
@@ -10,7 +12,7 @@ import hashlib
 import re
 from datetime import datetime, timezone
 
-from . import judge, rules, sanitize, sources
+from . import intake, judge, rules, sanitize, social, sources
 
 KINDS = {"creator": "A YouTube channel link or a creator handle to follow.",
          "link": "A link to an article, post or tool to read as research.",
@@ -36,12 +38,24 @@ def is_blocked_platform(url: str) -> bool:
     return d in ("tiktok.com", "instagram.com")
 
 
-def route(lines: list[str], store, *, handle, runner=None, rehearsal: bool = False, person: str = "inbox", fetch=None) -> dict:
-    items = [p for p in (parse_line(l) for l in lines) if p]
+def route(lines: list[str], store, *, handle, runner=None, rehearsal: bool = False, person: str = "inbox", fetch=None,
+          meta_runner=None, text_runner=None, skip_models: bool = False) -> dict:
+    parsed = [p for p in (parse_line(l) for l in lines) if p]
+    out = {"filed": [], "held": []}
+    items = []
+    for it in parsed:
+        # a TikTok, Instagram or YouTube video link is read with free public-metadata tools, never held for a person
+        vid = next((u for u in it["urls"] if social.classify_url(u) and (it["raw"].strip() == u or is_blocked_platform(u) or social.is_short_form(u))), None)
+        if vid and not (it["handle"]):
+            r = intake.add_reference(vid, store, note=None, via="inbox-file", person=person, handle=handle, runner=runner,
+                                     rehearsal=rehearsal, meta_runner=meta_runner, text_runner=text_runner, skip_models=skip_models)
+            out["filed"].append({"table": "ideas", "id": r.get("idea_id"), "text": it["raw"], "reference_status": r["status"],
+                                 **({"note": "; ".join(r["notes"])} if r.get("notes") else {})})
+            continue
+        items.append(it)
     texts = {f"i{i:03d}": it["raw"] for i, it in enumerate(items)}
     got = judge.jev_choose(texts, KINDS, "What kind of item did a teammate drop into the inbox?", handle=handle,
                            step="inbox-route", runner=runner) if texts else {}
-    out = {"filed": [], "held": []}
     for i, it in enumerate(items):
         k = f"i{i:03d}"
         a = got.get(k)
@@ -53,7 +67,7 @@ def route(lines: list[str], store, *, handle, runner=None, rehearsal: bool = Fal
         url = it["urls"][0] if it["urls"] else None
         if kind == "creator":
             if url and is_blocked_platform(url):
-                out["held"].append({"text": it["raw"], "why": "TikTok and Instagram are not scraped; a person adds these by hand"})
+                out["held"].append({"text": it["raw"], "why": "TikTok and Instagram profiles are not crawled; share a single video link instead"})
                 continue
             h = it["handle"] or (re.search(r"youtube\.com/(?:@|channel/|c/)([\w.-]+)", url or "") or [None, None])[1]
             if not h:

@@ -7,42 +7,47 @@ HUMAN step (ZAB-69, Meagan): check each row against its evidence entry, then rep
 
 | id | claim | evidence | agent check | person tick |
 |---|---|---|---|---|
-| C1 | Zero Sum Solutions, a business systems studio in Los Angeles, sets up one intake for enquiries, a discovery-call booking link and proposal reminders. | E1, E2, E3 | supported (Sol supported; Jev 0.86) | [ ] |
-| C2 | The work happens inside the tools you already pay for: your CRM, your email and calendar, and the forms on your website. | E4 | supported (Sol supported; Jev 0.94) | [ ] |
-| C3 | It starts with three things. | E3 | supported (Sol supported; Jev 0.65) | [ ] |
-| C4 | Form, email and LinkedIn enquiries land in one record, with an owner for each. | E5 | supported (Sol supported; Jev 0.94) | [ ] |
-| C5 | A booking link for discovery calls writes each call to the same record. | E6 | supported (Sol supported; Jev 0.74) | [ ] |
-| C6 | Each open proposal has a next step and a date, and its owner is reminded when it comes due. | E7 | supported (Sol supported; Jev 0.85) | [ ] |
-| C7 | You start with a free 30-minute call with Devin. | E8 | supported (Sol supported; Jev 0.97) | [ ] |
-| C8 | A read-only check follows: five hours on your own systems, with a live sample, a written go or no-go and a fixed quote. | E9, E10 | supported (Sol supported; Jev 0.78) | [ ] |
-| C9 | Next comes the build, after you and Devin agree the tests the workflow must pass. | E11, E12 | supported (Sol supported; Jev 0.73) | [ ] |
-| C10 | Then comes acceptance, with 30 days of defect correction afterwards. | E13, E14 | supported (Sol supported; Jev 0.76) | [ ] |
-| C11 | You then approve the next milestone, keep it running with monthly support, or stop. | E15, E16 | supported (Sol supported; Jev 0.57) | [ ] |
-| C12 | The aim is a working first workflow within four weeks. | E17 | supported (Sol supported; Jev 0.91) | [ ] |
-| C13 | Dates depend on access to your systems and are set in your quote. | E18 | supported (Sol supported; Jev 0.95) | [ ] |
-| C14 | Every project gets a fixed quote before work starts. | E19 | supported (Sol supported; Jev 0.92) | [ ] |
-| C15 | The read-only check is paid at signing and counts toward the fee. | E20, E21 | supported (Sol supported; Jev 0.86) | [ ] |
-| C16 | Hosting, model usage and software are billed at cost and disclosed before signing. | E22 | supported (Sol supported; Jev 0.97) | [ ] |
-| C17 | You do not have to change software. | E23 | supported (Sol supported; Jev 0.87) | [ ] |
-| C18 | There is no new system for your team to learn first. | E24 | supported (Sol supported; Jev 0.97) | [ ] |
-| C19 | If one of the tools will not allow outside access, the read-only check finds that out before any build starts. | E25 | supported (Sol supported; Jev 0.90) | [ ] |
-| C20 | Read-only access comes first, and write access comes only for a build you approved. | E26 | supported (Sol supported; Jev 0.96) | [ ] |
-| C21 | It is for owner-led agencies and studios. | E27 | supported (Sol supported; Jev 0.68) | [ ] |
-| C22 | It is not for a business that wants to replace all its software at once. | E28 | supported (Sol supported; Jev 0.94) | [ ] |
-| C23 | It is not for a business that wants a fixed price for the whole business before anyone has looked at it. | E28 | supported (Sol supported; Jev 0.98) | [ ] |
-| C24 | Zero Sum is Devin Wiggins, one person accountable from the first call to the handover. | E29 | supported (Sol supported; Jev 0.64) | [ ] |
-| C25 | Devin scopes, builds and tests each project. | E30 | supported (Sol supported; Jev 0.98) | [ ] |
-| C26 | AI agents do parts of the build; Devin checks the result before you see it, and you approve what ships. | E31 | supported (Sol supported; Jev 0.96) | [ ] |
-| C27 | You talk to Devin, who does the work. | E32 | supported (Sol supported; Jev 0.96) | [ ] |
-| C28 | There are two exits. | E33 | supported (Sol supported; Jev 0.97) | [ ] |
-| C29 | If your software blocks access during the check, the work stops there and you get the reason in writing. | E34 | supported (Sol supported; Jev 0.94) | [ ] |
-| C30 | If the build fails the tests you agreed, Devin has 10 business days to fix it; if it still fails, that milestone's fee is refunded. | E35 | supported (Sol supported; Jev 0.97) | [ ] |
-| C31 | [schema] name: the studio's own structured data names it Zero Sum Solutions, also called Zero Sum. | E2 | supported (Sol supported; Jev 0.59) | [ ] |
-| C32 | [schema] description: Zero Sum is a business systems studio in Los Angeles that fixes the costliest workflow in an established business first, inside the software the business already pays for. | E1 | supported (Sol supported; Jev 0.88) | [ ] |
-| C33 | [schema] address: the studio's own structured data lists Los Angeles, region CA. | E36 | supported (Sol supported; Jev 0.86) | [ ] |
-| C34 | [schema] founder: the studio's own page data names Devin Wiggins as its founder. | E37, E29 | supported (Sol supported; Jev 0.82) | [ ] |
-| C35 | [schema] areaServed: the studio works in person across Southern California and remotely everywhere else. | E38 | supported (Sol supported; Jev 0.80) | [ ] |
-| C36 | [schema] areaServed: the studio's own structured data names the United States as an area served. | E39 | supported (Sol supported; Jev 0.57) | [ ] |
-| C37 | [schema] offer: Zero Sum offers a website audit that says what holds the site back, in the order to fix it. | E40 | supported (Sol supported; Jev 0.68) | [ ] |
-| C38 | [schema] logo: https://zerosumsolutions.com/apple-icon.png returns HTTP 200 with content-type image/png. | E41, E42 | supported (Sol supported; Jev 0.83) | [ ] |
-| C39 | [schema] sameAs: the GitHub organization page at https://github.com/ZeroSum-Solutions lists Website: https://zerosumsolutions.com. | E43, E44 | supported (Sol supported; Jev 0.68) | [ ] |
+| C1 | Zero Sum Solutions, a business systems studio in Los Angeles, sets up one intake for enquiries, a discovery-call booking link and proposal reminders. | E1, E2, E41 | supported (Sol supported; Jev 0.84) | [ ] |
+| C2 | It works inside the tools you already pay for: your CRM, your email and calendar, and the forms on your website. | E3 | supported (Sol supported; Jev 0.98) | [ ] |
+| C3 | Form, email and LinkedIn enquiries land in one record, with an owner for each. | E4 | supported (Sol supported; Jev 0.94) | [ ] |
+| C4 | A booking link for discovery calls writes each call to the same record. | E5 | supported (Sol supported; Jev 0.74) | [ ] |
+| C5 | Each open proposal has a next step and a date, and its owner is reminded when it comes due. | E6 | supported (Sol supported; Jev 0.85) | [ ] |
+| C6 | You do not have to change software, and there is no new system for your team to learn first. | E7, E8 | supported (Sol supported; Jev 0.91) | [ ] |
+| C7 | There are five steps, and access is checked before any promise. | E9 | supported (Sol supported; Jev 0.62) | [ ] |
+| C8 | Zero Sum looks before it touches. | E10 | supported (Sol supported; Jev 0.98) | [ ] |
+| C9 | Read-only access comes first, and write access comes only for a build you approved. | E11 | supported (Sol supported; Jev 0.96) | [ ] |
+| C10 | You approve each milestone before it starts. | E12 | supported (Sol supported; Jev 0.99) | [ ] |
+| C11 | The proposal says what Zero Sum can see. | E13 | supported (Sol supported; Jev 0.95) | [ ] |
+| C12 | You start with a free 30-minute call with Devin. | E14 | supported (Sol supported; Jev 0.97) | [ ] |
+| C13 | A read-only check follows: five hours on your own systems, with a live sample, a written go or no-go and a fixed quote. | E15, E16 | supported (Sol supported; Jev 0.78) | [ ] |
+| C14 | Next comes the build, after you and Devin agree the tests the workflow must pass. | E17, E18 | supported (Sol supported; Jev 0.73) | [ ] |
+| C15 | Then comes acceptance, with 30 days of defect correction afterwards. | E19, E20 | supported (Sol supported; Jev 0.76) | [ ] |
+| C16 | You then approve the next milestone, keep it running with monthly support, or stop. | E21, E22 | supported (Sol supported; Jev 0.57) | [ ] |
+| C17 | You spend 30 minutes on the first call, then give read-only access, agree the tests the workflow must pass, and approve each milestone. | E14, E23, E18, E12 | supported (Sol supported; Jev 0.75) | [ ] |
+| C18 | The aim is a working first workflow within four weeks. | E24 | supported (Sol supported; Jev 0.91) | [ ] |
+| C19 | Dates depend on access to your systems and are set in your quote. | E25 | supported (Sol supported; Jev 0.95) | [ ] |
+| C20 | Every project gets a fixed quote before work starts. | E26 | supported (Sol supported; Jev 0.92) | [ ] |
+| C21 | The read-only check is paid at signing and counts toward the fee. | E27, E28 | supported (Sol supported; Jev 0.86) | [ ] |
+| C22 | Half the fee is due before the build and the other half when the tests pass. | E29 | supported (Sol supported; Jev 0.95) | [ ] |
+| C23 | Hosting, model usage and software are billed at cost and disclosed before signing. | E30 | supported (Sol supported; Jev 0.97) | [ ] |
+| C24 | Every proposal states who owns the work and how you export it, before you sign. | E31 | supported (Sol supported; Jev 0.97) | [ ] |
+| C25 | It is for owner-led agencies and studios. | E32 | supported (Sol supported; Jev 0.68) | [ ] |
+| C26 | It is not for a business that wants to replace all its software at once. | E33 | supported (Sol supported; Jev 0.94) | [ ] |
+| C27 | It is not for a business that wants a fixed price for the whole business before anyone has looked at it. | E33 | supported (Sol supported; Jev 0.98) | [ ] |
+| C28 | Zero Sum is Devin Wiggins, one person accountable from the first call to the handover. | E34 | supported (Sol supported; Jev 0.64) | [ ] |
+| C29 | Devin scopes, builds and tests each project. | E35 | supported (Sol supported; Jev 0.98) | [ ] |
+| C30 | AI agents do parts of the build; Devin checks the result before you see it, and you approve what ships. | E36 | supported (Sol supported; Jev 0.96) | [ ] |
+| C31 | AI talks to your customers only where you decide it should. | E37 | supported (Sol supported; Jev 0.96) | [ ] |
+| C32 | A reply can wait as a draft until someone on your team approves it. | E37 | supported (Sol supported; Jev 0.99) | [ ] |
+| C33 | There are two exits. | E38 | supported (Sol supported; Jev 0.97) | [ ] |
+| C34 | If your software blocks access during the check, the work stops there and you get the reason in writing. | E39 | supported (Sol supported; Jev 0.94) | [ ] |
+| C35 | If the build fails the tests you agreed, Devin has 10 business days to fix it; if it still fails, that milestone's fee is refunded. | E40 | supported (Sol supported; Jev 0.97) | [ ] |
+| C36 | [schema] name: the studio's own structured data names it Zero Sum Solutions, also called Zero Sum. | E41 | supported (Sol supported; Jev 0.59) | [ ] |
+| C37 | [schema] description: Zero Sum is a business systems studio in Los Angeles that fixes the costliest workflow in an established business first, inside the software the business already pays for. | E1 | supported (Sol supported; Jev 0.88) | [ ] |
+| C38 | [schema] address: the studio's own structured data lists Los Angeles, region CA. | E42 | supported (Sol supported; Jev 0.86) | [ ] |
+| C39 | [schema] founder: the studio's own page data names Devin Wiggins as its founder. | E43, E34 | supported (Sol supported; Jev 0.82) | [ ] |
+| C40 | [schema] areaServed: the studio works in person across Southern California and remotely everywhere else. | E44 | supported (Sol supported; Jev 0.80) | [ ] |
+| C41 | [schema] areaServed: the studio's own structured data names the United States as an area served. | E45 | supported (Sol supported; Jev 0.57) | [ ] |
+| C42 | [schema] offer: Zero Sum offers a website audit that says what holds the site back, in the order to fix it. | E46 | supported (Sol supported; Jev 0.68) | [ ] |
+| C43 | [schema] logo: https://zerosumsolutions.com/apple-icon.png returns HTTP 200 with content-type image/png. | E47, E48 | supported (Sol supported; Jev 0.83) | [ ] |
+| C44 | [schema] sameAs: the GitHub organization page at https://github.com/ZeroSum-Solutions lists Website: https://zerosumsolutions.com. | E49, E50 | supported (Sol supported; Jev 0.68) | [ ] |

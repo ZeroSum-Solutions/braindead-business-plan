@@ -1,0 +1,222 @@
+{
+  "family": "openai",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hey everyone, welcome to Day 4 of 58.",
+          "note": "The greeting delays the hook and leaves the speaker and subject unidentified until the next sentence."
+        },
+        "pacing_structure": {
+          "at": "What do you want to see next?",
+          "note": "There is an ending question, but the roughly hundred-word script cannot fit 12 seconds naturally, and no timed cuts are supplied."
+        },
+        "phone_readability": {
+          "at": "No glam, just builders at a computer.",
+          "note": "This is short, concrete and easy to understand by ear; the calendar sentence is heavier."
+        },
+        "truthful_proof": {
+          "at": "we plan to start filming together on Monday, 23 November.",
+          "note": "The specific date matches the supplied facts, and filming remains explicitly a plan."
+        },
+        "visual_continuity": {
+          "at": "Thanks so much for being part of the journey.",
+          "note": "The production thread flows into the next topic, but this removable thank-you interrupts the ending."
+        },
+        "voice": {
+          "at": "Thanks so much for being part of the journey.",
+          "note": "This stock closing makes the speaker interchangeable and triggers the corporate-closing cap."
+        }
+      },
+      "last_third": "The ending supplies the next topic, then fades into a generic thank-you and broad viewer question.",
+      "last_third_at": "What do you want to see next?",
+      "saw": "A contains a spoken introduction, the shared work and filming plan, a next-topic teaser and a closing question, without a cut sheet or shot plan.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "No studio, just three builders.",
+          "note": "The concrete image establishes the look, but the first sentence does not identify the speaker or explain the company-building series."
+        },
+        "pacing_structure": {
+          "at": "0:13-0:15 same wide shot, held, under the closing question.",
+          "note": "The cut sheet explicitly exceeds 12 seconds, and the spoken material is too dense even for the listed 15 seconds."
+        },
+        "phone_readability": {
+          "at": "We planned to film together.",
+          "note": "The sentences are short and easy to say aloud, though that does not make the full script fit its allotted time."
+        },
+        "truthful_proof": {
+          "at": "Decided November 17",
+          "note": "The supplied facts establish no decision date. The named friend and claim that the joke was written down are also unsupported; a linked file is not supplied proof of its contents."
+        },
+        "visual_continuity": {
+          "at": "How would you film with no director?",
+          "note": "The ending follows the no-director premise and returns to the desk shot, although the joke detour can be removed without losing the thread."
+        },
+        "voice": {
+          "at": "\"Alex directs\" was a joke that got written down.",
+          "note": "The correction suggests a particular group dynamic, but its unsupported specifics prevent it from serving as a trustworthy reference moment."
+        }
+      },
+      "last_third": "The closing shot instructions return to the wide desk view for the last line and question.",
+      "last_third_at": "the wide desk shot again for the last line and the closing question",
+      "saw": "B contains a script, a timed cut sheet, overlays, a closing question and a vertical shot plan that runs to 15 seconds.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 3
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "We don't have a director.",
+          "note": "The first sentence gives a concrete limitation but does not establish who is talking or what they are making."
+        },
+        "pacing_structure": {
+          "at": "So, what would you want to see us build first?",
+          "note": "The question closes the script, but it shifts away from production, and the full script is far too long for 12 seconds."
+        },
+        "phone_readability": {
+          "at": "It's just builders at a computer.",
+          "note": "Plain words and a short sentence make the visual easy to follow by ear."
+        },
+        "truthful_proof": {
+          "at": "We start filming together on Monday, 23 November.",
+          "note": "The date matches the brief, but the sentence presents planned filming as settled fact. The later plan language does not clearly qualify this claim when heard."
+        },
+        "visual_continuity": {
+          "at": "Here is the true part.",
+          "note": "This unnecessary reset interrupts the move from introduction to shared work and oddly separates other factual statements from the 'true part.'"
+        },
+        "voice": {
+          "at": "That's the plan, and we'll show you how it goes.",
+          "note": "This is conversational but generic; it supplies little individual perspective."
+        }
+      },
+      "last_third": "The script moves from a next-topic teaser to a broad question about what to build, weakening the connection to today's production topic.",
+      "last_third_at": "So, what would you want to see us build first?",
+      "saw": "C contains a spoken no-director opening, a Day 4 introduction, shared production work, a filming date and a closing question, without production instructions.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "No director. No studio.",
+          "note": "The opening names limitations but gives no speaker identity or company-building context."
+        },
+        "pacing_structure": {
+          "at": "Here's the one true thing today: nobody is in charge of the camera.",
+          "note": "The purported turn depends on an unsupported claim, and the long script cannot deliver its setup, turn and ending within 12 seconds."
+        },
+        "phone_readability": {
+          "at": "And honestly, this might be the most revolutionary way to build a company, out loud, on your phone.",
+          "note": "The stacked qualifiers and trailing phrases make this sentence cumbersome aloud."
+        },
+        "truthful_proof": {
+          "at": "it's going to be game-changing to watch.",
+          "note": "This unsupported promise violates the brief. Having no director also does not prove that nobody is in charge of the camera."
+        },
+        "visual_continuity": {
+          "at": "this might be the most revolutionary way to build a company",
+          "note": "The inflated claim breaks the grounded no-studio thread and clashes with the later zero-glam description."
+        },
+        "voice": {
+          "at": "it's going to be game-changing to watch.",
+          "note": "Stock promotional language overwhelms the potential personality of three friends at a computer."
+        }
+      },
+      "last_third": "The closing section repeats an unsupported promotional promise, teases the next topic and ends with a broad building question.",
+      "last_third_at": "So, what would you want to see us build first?",
+      "saw": "D contains a spoken Day 4 introduction, shared production plans, promotional claims and a closing question, without a cut sheet or shot plan.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 1,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Stop scrolling, because this is important.",
+          "note": "This explicitly stock hook gives neither identity nor subject and asserts importance without a reason."
+        },
+        "pacing_structure": {
+          "at": "What is one thing you keep putting off starting?",
+          "note": "The ending returns to the motivational opening, but asks about an assumed viewer problem; the lengthy setup also prevents a natural 12-second delivery."
+        },
+        "phone_readability": {
+          "at": "One true thing: we have no director and no studio.",
+          "note": "This sentence is plain, compact and easy to follow aloud."
+        },
+        "truthful_proof": {
+          "at": "Here is the truth nobody tells you:",
+          "note": "The universal claim has no support in the supplied facts. Planned filming is also presented as definite."
+        },
+        "visual_continuity": {
+          "at": "I'm one of three friends building a company in public.",
+          "note": "The script pivots from generic motivational advice to the actual production story without connecting them through an observed event."
+        },
+        "voice": {
+          "at": "you have to start before you feel ready, keep showing up, and keep learning as you go.",
+          "note": "The advice could come from any motivational account and reveals no particular founder perspective."
+        }
+      },
+      "last_third": "The close names the next topic, then leaves the specific team story for a generic procrastination question.",
+      "last_third_at": "What is one thing you keep putting off starting?",
+      "saw": "E contains a motivational opening, a company-building introduction, production details and a question about procrastination, without a cut sheet or shot plan.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    }
+  },
+  "judge": "sol",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 65.225
+  },
+  "modality": "text",
+  "model": "gpt-6.1-sol",
+  "pack_id": "run-script-9e194d05",
+  "pack_sha256": "2c4067ea93a2299c49d83921a23b56aaf174f09d823b51b47faa3f8cc68f5625",
+  "ranking": [
+    "A",
+    "C",
+    "B",
+    "E",
+    "D"
+  ],
+  "run_id": "judge-20261120T071612Z-b3383f"
+}

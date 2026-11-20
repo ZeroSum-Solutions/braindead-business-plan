@@ -244,7 +244,10 @@ def build_prompt(*, type_: str, modality: str, brief: str, judge_dir: Path, inli
     if "frames" in kinds:
         lines.append("  Frames: a frame number (an integer from 1, in time order), a frame file name such as 004.png, "
                      "or a time in seconds such as \"t=12s\" when the item lists times. A single still has no time: "
-                     "name its region (top, middle, bottom, or a named element such as the headline or the button).")
+                     "name its region and use one of these words in `at`: top, upper, header, nav, middle, center, hero, "
+                     "headline, body, left, right, bottom, lower, footer, cta, button, closing. You may add the "
+                     "element after the word, for example \"bottom: the price line\". An element name with no "
+                     "region word is rejected.")
     if "video" in kinds:
         lines.append("  Video: a time in seconds such as \"12.5s\" or \"0:12\", inside the clip.")
     lines.append("  `at` must exist in the item. `last_third_at` must point into the final third of that item "

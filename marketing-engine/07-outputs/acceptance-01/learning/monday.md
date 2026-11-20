@@ -2,7 +2,7 @@
 
 > Internal rehearsal. These readings are synthetic replays of 24 rehearsal posts, planted to exercise the machine. They say nothing about how real posts perform. Do not act on them outside the machine.
 
-Computed by `analyst-v1.0.0` from the rehearsal tables at 2026-11-20T03:31:13Z, window 7d. Reporting cohort: rehearsal replay set: every rehearsal post, replayed together (the synthetic posts all predate the review week) (24 of 24 posts). Every figure below was computed by code from stored rows; no model wrote a number. Lift = a post's value divided by the median of the trailing 10 earlier comparable posts (same platform, format and length band, same window), and needs at least 3 of them. Winner: lift 1.5 or more on 3-second hold or average watch. Loser: 0.6 or less.
+Computed by `analyst-v1.0.0` from the rehearsal tables at 2026-11-20T11:05:32Z, window 7d. Reporting cohort: rehearsal replay set: every rehearsal post, replayed together (the synthetic posts all predate the review week) (24 of 24 posts). Every figure below was computed by code from stored rows; no model wrote a number. Lift = a post's value divided by the median of the trailing 10 earlier comparable posts (same platform, format and length band, same window), and needs at least 3 of them. Winner: lift 1.5 or more on 3-second hold or average watch. Loser: 0.6 or less.
 
 ## Decide this Monday
 

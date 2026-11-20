@@ -3,63 +3,58 @@
   "merged": {
     "accepted": [
       {
-        "applied_text": "Instead, we chose a 14-day refund window, no questions asked.",
-        "finding": "f1",
+        "applied_text": "On November 17, we decided against a free trial.",
+        "finding": "f3",
         "from": "sol"
       },
       {
-        "applied_text": "We logged it just before eight at night.",
-        "finding": "f2",
+        "applied_text": "0:08 Decision: November 17",
+        "finding": "f4",
         "from": "sol"
       },
       {
-        "applied_text": "Frame the face clearly in the medium shot. Film each relevant log line separately in a tight close-up.",
+        "applied_text": "Would you choose a refund over a free trial?",
         "finding": "f6",
         "from": "sol"
       },
       {
-        "applied_text": "(Beat, look at the camera.)",
-        "finding": "f1",
-        "from": "carbon"
+        "applied_text": "0:00-0:08 Tight phone shot of the builder speaking the hook and introduction (lines 1-2); 0:08-0:20 Two locked phone close-ups: the November 17 decision (line 3), then the refund and deletion wording (lines 4-5). Frame only the relevant text and check screen flicker before recording;",
+        "finding": "f7",
+        "from": "sol"
       },
       {
-        "applied_text": "We logged it just before eight at night.",
-        "finding": "f2",
-        "from": "carbon"
-      },
-      {
-        "applied_text": "We picked a 14-day refund over a free trial, and a refund deletes the account data.",
+        "applied_text": "Front-facing shot across the desk: builder looks up from the laptop toward the camera for the ending question (about 6 seconds).",
         "finding": "f3",
-        "from": "carbon"
-      },
-      {
-        "applied_text": "0:21 back to the builder for the late-evening log detail | 0:27 slight punch-in on the builder for the closing question",
-        "finding": "f4",
         "from": "carbon"
       }
     ],
     "merged_by": "claude-opus-5-5",
-    "reason": "Both reviewers correctly flagged the guarantee wording, the unsupported feeling and settling detail, and the framing risks, so those changes are applied with only facts already in the sheet (the date from carbon's fix was left out because the sheet does not hold it). The hook stays because no review",
+    "reason": "I reframed the refund as a decision, not a guarantee. I removed the unsupported time, feelings and promise lines, simplified the ending question, and retimed the cut to the shorter script with front-facing opening and ending shots.",
     "rejected": [
       {
-        "finding": "f3",
+        "finding": "f2",
         "from": "sol",
         "reason": "the merge editor named this change but its words are not in the final script"
       },
       {
         "finding": "f5",
+        "from": "sol",
+        "reason": "the merge editor named this change but its words are not in the final script"
+      },
+      {
+        "finding": "f1",
+        "from": "sol",
+        "reason": "The hook is supported by the facts: the refund has one condition, account data deletion. The finding is about tone, not support, so the hook words stay."
+      },
+      {
+        "finding": "f1",
         "from": "carbon",
-        "reason": "the merge editor named this change but its words are not in the final script"
+        "reason": "The invented motive line is already cut under sol f5. The proposed fix adds a first-month pricing detail that is not in the sheet and touches the no-price rule."
       },
       {
-        "finding": "f4",
-        "from": "sol",
-        "reason": "The house rule requires this introduction within the first two spoken lines, and the fix is the same sentence, so there is nothing to change."
-      },
-      {
-        "finding": "f5",
-        "from": "sol",
-        "reason": "The 19-word question fits about six seconds of normal speech, names both options from the facts and is already a real question, so the ending stays."
+        "finding": "f2",
+        "from": "carbon",
+        "reason": "The fix keeps 'A clean promise, and a clean exit.' That line has no fact behind it and glosses over data deletion, so it was cut under sol f5."
       }
     ]
   },
@@ -67,169 +62,166 @@
     "carbon": {
       "claims_checked": [
         {
-          "claim": "Our refund has one catch.",
+          "claim": "On the evening of November 17, we decided on no free trial.",
           "supported_by": "D24"
         },
         {
-          "claim": "We're three friends building an AI business in public.",
+          "claim": "Logged 7:47 pm",
+          "supported_by": "D24"
+        },
+        {
+          "claim": "Instead, you get 14 days to ask for your money back.",
+          "supported_by": "D24"
+        },
+        {
+          "claim": "No questions asked.",
+          "supported_by": "D24"
+        },
+        {
+          "claim": "But if you take the refund, we delete your account data.",
+          "supported_by": "D24"
+        },
+        {
+          "claim": "That felt simpler to us than a trial.",
           "supported_by": "none"
         },
         {
-          "claim": "We decided not to offer a free trial.",
-          "supported_by": "D24"
-        },
-        {
-          "claim": "Instead, you get 14 days to ask for your money back, no questions asked.",
-          "supported_by": "D24"
-        },
-        {
-          "claim": "The catch is that if you take the refund, we delete your account data.",
-          "supported_by": "D24"
-        },
-        {
-          "claim": "We settled it talking out loud",
+          "claim": "We think a clear promise can replace a free trial.",
           "supported_by": "none"
-        },
-        {
-          "claim": "just before eight at night",
-          "supported_by": "D24"
-        },
-        {
-          "claim": "Honestly, dropping the trial felt risky to us.",
-          "supported_by": "none"
-        },
-        {
-          "claim": "The refund wording on screen matches the decision log: no free trial, 14 days, no questions asked, data deleted on refund.",
-          "supported_by": "D24"
         }
       ],
       "family": "google",
       "findings": [
         {
-          "fix": "Would a 14-day refund make you trust a new product more than a free trial would?",
+          "fix": "We also ruled out a cheaper or higher first month.",
           "id": "f1",
-          "problem": "D24 records only the decision and rejected options, not any hesitation or perceived risk. This invents a detail absent from FACTS, puts an unverified feeling in the speaker's mouth that they may not be able to say as true, and ends the Script block looking away from the camera instead of delivering the closing question.",
-          "quote": "Honestly, dropping the trial felt risky to us.\n(Beat, look at the screen.)",
-          "severity": "block"
+          "problem": "D24 records what was decided and rejected, not that it felt simpler. Inventing a motive adds an unsupported detail the speaker cannot verify from the facts, and misses a concrete detail developers care about.",
+          "quote": "That felt simpler to us than a trial.",
+          "severity": "warn"
         },
         {
-          "fix": "We logged that decision on November 17, just before eight at night.",
+          "fix": "A clean promise, and a clean exit.",
           "id": "f2",
-          "problem": "D24 cites 'grill round 3, Fluid Voice 2026-11-17 7:47 PM' with an empty participant column. That supports the date and the 7:47 PM timestamp, but voice-dictation metadata does not establish that all three friends settled the decision together talking out loud.",
-          "quote": "We settled it talking out loud, just before eight at night.",
-          "severity": "block"
+          "problem": "The closing stretch repeats the promise-versus-trial point twice right before the ending question repeats 'clear refund promise' and 'free trial' again, stalling pacing over a nine-second repeat shot.",
+          "quote": "A clean promise, and a clean exit.\nWe think a clear promise can replace a free trial.",
+          "severity": "warn"
         },
         {
-          "fix": "We picked a 14-day refund over a free trial, and a refund deletes the account data.",
+          "fix": "5. Front-facing shot across the desk: builder looks up from the laptop toward the camera for the ending question (about 6 seconds).",
           "id": "f3",
-          "problem": "Even though D24 uses the phrase internally, publishing 'money-back promise' in the caption uses explicit promise/guarantee language flagged by Check 3 and the house rule against guarantees. Use plain refund wording like the Ending line does.",
-          "quote": "We picked a 14-day money-back promise over a free trial, and a refund deletes the account data.",
-          "severity": "warn"
-        },
-        {
-          "fix": "0:22 back to the builder for the November 17 log detail | 0:27 slight punch-in on the builder for the closing question",
-          "id": "f4",
-          "problem": "Directs the builder to play 'the doubt' (unsupported by D24) and leaves the final 14 seconds of a 35-second short on one unchanged static shot.",
-          "quote": "0:21 back to the builder for the late-evening detail and the doubt | 0:28 hold on the builder for the question",
-          "severity": "warn"
-        },
-        {
-          "fix": "Framing: Medium shot of the builder at the laptop speaking to camera, then tight vertical close-ups of the screen so the face is clear in medium shots and the text is readable in close-ups.\nLocation: The team's usual workspace with the laptop on a desk.\nCapture: vertical 9:16, 4K, 30 fps\nShot list:\n1. Medium shot of the builder at the desk with the open laptop angled aside, speaking directly to camera.\n2. Tight close-up of the decision log open locally in large wrapped text on \"no free trial\", w",
-          "id": "f5",
-          "problem": "Two phone-shoot issues plus the unsupported 'doubt' cue: (1) at a desk in 9:16 vertical, a builder speaking to camera has the laptop lid facing away from the lens, and laptop text cannot be readable in the same medium frame as the face; (2) in decisions.md, D24 is one table cell where 'tier price' and 'tier limits' immediately follow 'account data is deleted', and opening the GitHub URL in evidence exposes the company name 'ZeroSum-Solutions' on screen.",
-          "quote": "Framing: Medium shot of the builder at the laptop, then close shots of the screen. Keep the face and the screen text readable in vertical.\nLocation: The team's usual workspace with the laptop on a desk.\nCapture: vertical 9:16, 4K, 30 fps\nShot list:\n1. Builder at the laptop with the decision log entr",
-          "severity": "warn"
+          "problem": "The Framing note sets the camera over the builder's shoulder; looking up toward a camera behind them is awkward. Moving the phone to the front of the desk for the last shot keeps it natural in the same single session.",
+          "quote": "5. Builder looks up from the laptop toward the camera for the ending question (about 6 seconds).",
+          "severity": "nit"
         }
       ],
-      "model": "gemini-4-carbon-high",
-      "verdict": "block"
+      "model": "gemini-4-neon-medium",
+      "verdict": "revise"
     },
     "sol": {
       "claims_checked": [
         {
-          "claim": "The refund has one catch: account data is deleted.",
+          "claim": "Our refund has one catch.",
           "supported_by": "D24"
         },
         {
-          "claim": "The speakers are three friends building an AI business in public.",
+          "claim": "We're three friends building a company in public, one video a day.",
           "supported_by": "none"
         },
         {
-          "claim": "The team decided against a free trial.",
+          "claim": "On the evening of November 17, we decided on no free trial.",
+          "supported_by": "D24 supports the date and decision; its timestamp identifies the source session, not the decision time"
+        },
+        {
+          "claim": "Instead, you get 14 days to ask for your money back.",
+          "supported_by": "D24 supports the agreed policy, not current availability"
+        },
+        {
+          "claim": "No questions asked.",
           "supported_by": "D24"
         },
         {
-          "claim": "The team chose a 14-day money-back promise, no questions asked.",
-          "supported_by": "D24"
+          "claim": "But if you take the refund, we delete your account data.",
+          "supported_by": "D24 supports the agreed policy, not implemented deletion"
         },
         {
-          "claim": "Customers can currently request that refund.",
+          "claim": "That felt simpler to us than a trial.",
           "supported_by": "none"
         },
         {
-          "claim": "Account data is deleted on refund.",
-          "supported_by": "D24"
-        },
-        {
-          "claim": "The decision was settled by talking out loud.",
+          "claim": "A clean promise, and a clean exit.",
           "supported_by": "none"
         },
         {
-          "claim": "The source session was just before eight at night.",
-          "supported_by": "D24"
-        },
-        {
-          "claim": "Dropping the trial felt risky to the team.",
+          "claim": "We think a clear promise can replace a free trial.",
           "supported_by": "none"
         },
         {
-          "claim": "A refund builds more trust than a free trial.",
+          "claim": "Logged 7:47 pm",
+          "supported_by": "none"
+        },
+        {
+          "claim": "14-day money-back promise",
+          "supported_by": "D24"
+        },
+        {
+          "claim": "We said no to a free trial and chose a 14-day refund promise instead.",
+          "supported_by": "D24"
+        },
+        {
+          "claim": "The decision log on screen shows Nov 17, 7:47 pm.",
           "supported_by": "none"
         }
       ],
       "family": "openai",
       "findings": [
         {
-          "fix": "We chose a 14-day refund window.",
+          "fix": "Get a refund, lose your account data. That's the policy we chose.",
           "id": "f1",
-          "problem": "D24 records a decision, not an available customer policy. This wording makes a direct guarantee, which the house rules prohibit.",
-          "quote": "Instead, you get 14 days to ask for your money back, no questions asked.",
+          "problem": "It creates curiosity immediately, but a stranger has no purchase context. 'Catch' also makes the friends sound evasive about deleting customer data.",
+          "quote": "Our refund has one catch.",
           "severity": "warn"
         },
         {
-          "fix": "The decision log records both parts together.",
+          "fix": "We chose a 14-day refund policy, with no questions asked. Under that policy, a refund means deleting the account data.",
           "id": "f2",
-          "problem": "The source timestamp supports the evening detail, but does not establish when or how the decision was settled. This detour also slows the central thread.",
-          "quote": "We settled it talking out loud, just before eight at night.",
-          "severity": "warn"
+          "problem": "The fact establishes a decision, not a live offer or working deletion process. These lines make a direct customer guarantee, which the house rules prohibit.",
+          "quote": "Instead, you get 14 days to ask for your money back.\nNo questions asked.\nBut if you take the refund, we delete your account data.",
+          "severity": "block"
         },
         {
-          "fix": "That means paying before trying it.",
+          "fix": "On November 17, we decided against a free trial.",
           "id": "f3",
-          "problem": "The facts do not establish anyone's feelings. The speaker cannot attribute this reaction to the team from the supplied evidence.",
-          "quote": "Honestly, dropping the trial felt risky to us.",
+          "problem": "The source session has an evening timestamp. That does not establish when the decision occurred.",
+          "quote": "On the evening of November 17, we decided on no free trial.",
           "severity": "warn"
         },
         {
-          "fix": "We're three friends building an AI business in public.",
+          "fix": "Decision: November 17",
           "id": "f4",
-          "problem": "This satisfies the required introduction, but none of its biographical claims appear in D24. The supplied facts and house rules conflict here; retain the required wording only with factual support added to the evidence.",
-          "quote": "We're three friends building an AI business in public.",
+          "problem": "7:47 pm is the cited source session time. The supplied fact does not establish a log-entry timestamp or that the log displays it. The close-up and posting check repeat this unsupported requirement.",
+          "quote": "Logged 7:47 pm",
           "severity": "warn"
         },
         {
-          "fix": "Would you choose that refund over a free trial?",
+          "fix": "We rejected a free trial. We chose refunds with account data deleted.",
           "id": "f5",
-          "problem": "This is a real question, not a claimed result, but its 19 words crowd the final seven seconds. Including the account-data tradeoff makes the ending more specific.",
-          "quote": "Would a 14-day refund make you trust a new product more than a free trial would?",
-          "severity": "nit"
+          "problem": "The fact records no shared feeling or belief. 'Clean exit' glosses over data loss, and the repeated promise language adds sales polish without showing more work.",
+          "quote": "That felt simpler to us than a trial.\nA clean promise, and a clean exit.\nWe think a clear promise can replace a free trial.",
+          "severity": "warn"
         },
         {
-          "fix": "Frame the face clearly in the medium shot. Film each relevant log line separately in a tight close-up.",
+          "fix": "Would you choose a refund over a free trial?",
           "id": "f6",
-          "problem": "The five shots are filmable on a phone in one session, but readable laptop text and a readable face are difficult to achieve together in a vertical medium shot. Separate coverage will show the actual decision clearly.",
-          "quote": "Keep the face and the screen text readable in vertical.",
-          "severity": "nit"
+          "problem": "It is a real question, but asks strangers to predict signup speed for an unexplained offering. It also takes roughly six seconds at a brisk pace, leaving no room for the closing look.",
+          "quote": "Would a clear refund promise make you sign up faster than a free trial?",
+          "severity": "warn"
+        },
+        {
+          "fix": "0:00-0:09 Tight phone shot of the builder speaking the hook and introduction. 0:09-0:24 Two locked phone close-ups: the November 17 decision, then the refund and deletion wording. Frame only the relevant text and check screen flicker before recording. 0:24-0:35 Builder faces the camera for the final statement and question. Use the revised dialogue and leave a beat after the question.",
+          "id": "f7",
+          "problem": "The opening contains 22 spoken words in six seconds before any pause. Across the cut, repeated laptop shots feel static. Phone capture is feasible in one session, but full-screen text readability and hiding all prohibited names need a prepared crop.",
+          "quote": "0:00-0:06 A builder at a laptop, the decision log entry on screen (lines 1-2)",
+          "severity": "warn"
         }
       ],
       "model": "gpt-6.1-sol",

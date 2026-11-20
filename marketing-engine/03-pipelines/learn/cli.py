@@ -43,6 +43,12 @@ def register(parser) -> None:
     p.add_argument("--rehearsal", action="store_true")
     common(p)
     p.set_defaults(func=cmd_build)
+
+    p = sub.add_parser("snapshot-check", help="is the package's frozen input snapshot intact, and still a prefix of the append-only live store?")
+    p.add_argument("--rehearsal", action="store_true")
+    p.add_argument("--json", action="store_true")
+    common(p)
+    p.set_defaults(func=cmd_snapshot_check)
     parser.set_defaults(func=lambda a: (parser.print_help(), 2)[1])
 
 
@@ -125,6 +131,7 @@ def cmd_verify(a) -> int:
 # reads the rehearsal tables for its rehearsal view and the live tables for the business, content and production sections.
 REVIEW_TABLES = ("metrics", "posts", "specs", "scripts", "judgements", "experiments", "reviews")
 DASH_LIVE_TABLES = ("posts", "metrics", "scripts", "renders", "assets", "judgements", "aeo_checks")
+EXTRA_TABLES = ("approvals",)      # read by measure's receipt join; frozen too so H1 sees the same rows
 
 
 def input_files(store, rehearsal: bool) -> list[Path]:
@@ -134,6 +141,7 @@ def input_files(store, rehearsal: bool) -> list[Path]:
     cands = [store.table_path(t, rehearsal=rehearsal) for t in REVIEW_TABLES]
     cands += [store.table_path(t, rehearsal=True) for t in ("metrics", "posts", "specs", "scripts")]      # the dashboard's rehearsal view
     cands += [store.table_path(t, rehearsal=False) for t in DASH_LIVE_TABLES]
+    cands += [store.table_path(t, rehearsal=flag) for t in EXTRA_TABLES for flag in (False, True)]
     cands.append(business.export_path(store.root))
     for c in cands:
         if c not in seen and c.is_file():
@@ -145,23 +153,32 @@ def input_files(store, rehearsal: bool) -> list[Path]:
 def cmd_build(a) -> int:
     from _lib import manifest as mf, runlog
     from _lib.data import default_store
-    from learn import VERSION, dashboard, review
+    from learn import VERSION, dashboard, review, snapshot
     from learn.verify import run_h2
     from measure.verify import run_h1
     from _lib.atomic import atomic_write_json
     store, now = default_store(), _now(a)
-    out = _out(a, store, now)
+    final = _out(a, store, now)
     rights_note = REH_RIGHTS if a.rehearsal else "derived from the engine's own rows; no third-party material"
-    with runlog.run("learn", "build", store=store, rehearsal=a.rehearsal) as h:
+    # the whole package is built in a staging folder and renamed into place at the end (ZAB-68 review)
+    with runlog.run("learn", "build", store=store, rehearsal=a.rehearsal) as h, snapshot.staged_package(final) as out:
+        # 1. the review records its experiments and reviews rows in the live store (the durable record)
         review.write(store, out, rehearsal=a.rehearsal, now=now, source_url="engine:learn.build", rights_note=rights_note)
-        dashboard.build(store, _code_root(), out, now=now)
-        h2 = run_h2(store, out)
-        h1 = run_h1(store, rehearsal=a.rehearsal, now=now)
+        # 2. freeze every input under one writer lock (audit 2026-11-19 action 12); from here on nothing reads live data
+        inputs = input_files(store, a.rehearsal)
+        snap = snapshot.take(store, inputs, out, now=datetime.now(timezone.utc))
+        fs = snapshot.frozen_store(out)
+        # 3. every file in the package is computed from the frozen rows: the review is re-rendered without recording
+        review.write(fs, out, rehearsal=a.rehearsal, now=now, source_url="engine:learn.build", rights_note=rights_note, record=False)
+        dashboard.build(fs, _code_root(), out, now=now)
+        h2 = run_h2(fs, out)
+        h1 = run_h1(fs, rehearsal=a.rehearsal, now=now)
+        snapshot.drop_index(out)
         (out / "checks").mkdir(exist_ok=True)
         atomic_write_json(out / "checks" / "H1.json", h1)
         atomic_write_json(out / "checks" / "H2.json", h2)
-        inputs = input_files(store, a.rehearsal)
-        rel = [str(x.resolve().relative_to(store.root.resolve())) for x in inputs]
+        snapshot.name_final_folder(out, final)       # a written path names the published folder, not the staging one
+        rel = [e["source"] for e in snap["files"]]
         rights = mf.rights_line(inputs=rel,
                                 source="the engine's own rehearsal rows (review and rehearsal view) and its live counts (dashboard)" if a.rehearsal
                                 else "the engine's own live rows, the zs-business read-only export and AEO observations (no third-party material)",
@@ -169,15 +186,38 @@ def cmd_build(a) -> int:
                                 ai_disclosure="none: every figure is computed by code; no model wrote a number", internal_rehearsal=a.rehearsal)
         mf.write_rights_json(out / "rights.json", rights)
         mb = mf.ManifestBuilder("learn", out, run_id=h.run_id, rights=rights, internal_rehearsal=a.rehearsal)
-        for x in inputs:          # a change to any source row or the export changes a hash here, so the manifest stops verifying
-            mb.add_input(x, "business-export" if x.name == "business_export.json" else "source-rows")
-        names = ["dashboard.html", "dashboard.json", "monday.md", "review.facts.json", "spotcheck.json", "rights.json", "checks/H1.json", "checks/H2.json"]
+        for e in snap["files"]:   # the frozen copies, not the live files: later appends to data/ do not break this package
+            mb.add_input(out / e["snapshot"], "business-export" if e["source"].endswith("business_export.json") else "source-rows")
+        names = ["dashboard.html", "dashboard.json", "monday.md", "review.facts.json", "spotcheck.json", "rights.json", "checks/H1.json", "checks/H2.json", snapshot.RECORD]
         names += sorted(x.name for x in out.glob("monday.*.md")) + sorted(x.name for x in out.glob("review.facts.*.json"))      # versioned reviews
         for n in names:
             if (out / n).exists():
                 mb.add_output(out / n, "learning-file")
         mb.prompt_versions = {"analyst": VERSION}
-        mb.extra = {"h1_ok": h1["ok"], "h2_cmd_ok": h2["ok"], "analyst": VERSION}
+        mb.extra = {"h1_ok": h1["ok"], "h2_cmd_ok": h2["ok"], "analyst": VERSION,
+                    "input_snapshot": {"cutoff_at": snap["cutoff_at"], "dir": snap["dir"], "record": snapshot.RECORD, "files": len(snap["files"])}}
         mb.write()
-    print(json.dumps({"out": str(out), "H1": h1["ok"], "H2_cmd": h2["ok"], "failed": h1["failed"] + h2["failed"]}, indent=1))
+    print(json.dumps({"out": str(final), "H1": h1["ok"], "H2_cmd": h2["ok"], "failed": h1["failed"] + h2["failed"]}, indent=1))
     return 0 if h1["ok"] and h2["ok"] else 1
+
+
+def cmd_snapshot_check(a) -> int:
+    from _lib import manifest as mf
+    from _lib.data import default_store
+    from learn import snapshot
+    store, now = default_store(), _now(a)
+    out = _out(a, store, now)
+    rep = snapshot.check_live(out, store.root)
+    man = out / mf.MANIFEST_NAME
+    v = mf.verify(man).as_dict() if man.is_file() else {"ok": False, "checked": 0, "problems": [{"kind": "manifest", "problem": "manifest.json missing"}]}
+    rep = {"ok": rep["ok"] and v["ok"], "manifest": v, **{k: rep[k] for k in ("cutoff_at", "files", "problems")}}
+    if a.json:
+        print(json.dumps(rep, indent=1))
+    else:
+        print(f"cutoff {rep['cutoff_at']}; manifest {'verifies' if v['ok'] else 'FAILS'} ({v['checked']} files)")
+        for f in rep["files"]:
+            print(f"  {f['state']:<17} {f['source']}  frozen {f['frozen_bytes']} B" + (f", live {f['live_bytes']} B" if "live_bytes" in f else ""))
+        for p in rep["problems"] + [str(x) for x in v["problems"]]:
+            print("  PROBLEM", p)
+        print("SNAPSHOT", "PASS" if rep["ok"] else "FAIL")
+    return 0 if rep["ok"] else 1

@@ -349,7 +349,11 @@ def _evaluate_pack(ctx, core, vdir: Path) -> dict:
             why.append("no pack row, no open row or no opened key")
             return out
         ctx.sha(keyf)
-        key = json.loads(keyf.read_text("utf-8"))
+        # The plaintext key and ledger hashes can both be rewritten. With the opened-file/open-event
+        # precondition above, open_key only reads: it authenticates the sealed key and every lock MAC.
+        for f in (pack / "pack.json", pack / "ledger.jsonl", pack / "sealed" / "key.enc.json"):
+            ctx.sha(f)
+        key = core.open_key(pack)
         kh = sha256_bytes(canonical_json(key))
         if kh != head["data"].get("key_commitment") or kh != opened["data"].get("key_sha256"):
             why.append("the opened key does not match the commitment in the hash-chained ledger")
@@ -368,7 +372,7 @@ def _evaluate_pack(ctx, core, vdir: Path) -> dict:
             return out
         cand = key["items"]["candidate"]
         out["candidate"] = cand.get("source_sha256")
-        pack_hashes = head["data"].get("judge_pack_sha256") or {}
+        pack_hashes = core.sealed_pack_hashes(pack, key, rows)
         for judge, family in sorted(roster.items()):
             bp = pack / "ballots" / f"{judge}.json"
             if judge not in locks or not bp.is_file():
@@ -393,7 +397,7 @@ def _evaluate_pack(ctx, core, vdir: Path) -> dict:
                 out["families"].add(family)
             else:
                 why.append(msg)
-    except (OSError, ValueError, KeyError, TypeError, StopIteration) as exc:
+    except (core.JudgeError, OSError, ValueError, KeyError, TypeError, StopIteration) as exc:
         why.append(f"pack unreadable ({type(exc).__name__}: {str(exc)[:80]})")
         return out
     out["passed"] = not why and len(out["families"]) >= 3

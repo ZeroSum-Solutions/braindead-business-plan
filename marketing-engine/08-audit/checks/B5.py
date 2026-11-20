@@ -4,14 +4,19 @@ The check recomputes both audit chains from the raw bytes itself (canonical-JSON
 no blank or unterminated line) and requires `engine audit verify --both` to agree. On a temporary copy of data/ it plants an
 edit at the first, middle and last row, a deleted row and a row re-hashed alone, and requires the CLI to fail and name the
 first broken row that its own recompute names. In temporary roots it drives one refused and one allowed gate decision and
-requires a gate.decision audit row for each, and asks the spend gate for 1000 USD (over the 10 USD monthly cap): exit nonzero,
+requires a gate.decision audit row for each, and asks the spend gate for an amount over the configured monthly cap: exit nonzero,
 refused on the cap so no approval can unlock it, nothing recorded, a refused spend.decision row. The control: a 0.01 USD dry
-run is held for approval, not refused on the cap.
+run (reduced to the cap when smaller) is held for approval. At a zero cap, that positive control must also be cap-refused.
 """
+import fcntl
 import importlib.util
 import json
+import math
+import os
 import re
 import shutil
+from contextlib import nullcontext
+from pathlib import Path
 
 from verify import checklib
 
@@ -62,18 +67,58 @@ def _gate_case(ctx):
     return mod, t
 
 
+def _copy_data(ctx, target):
+    """Take a shared lock, or validate an unchanged snapshot when no runtime lock exists."""
+    from _lib.hashing import sha256_file
+    source, dest = ctx.root / "data", target / "data"
+    lock_path = source / ".writer.lock"
+    ignore = shutil.ignore_patterns("*.sqlite", "*.sqlite-*", ".writer.lock", "_quarantine")
+
+    def hashes(root):
+        out = {}
+        for base, dirs, files in os.walk(root):
+            dirs[:] = sorted(set(dirs) - ignore(base, dirs))
+            for name in sorted(set(files) - ignore(base, files)):
+                p = Path(base) / name
+                out[p.relative_to(root)] = sha256_file(p)
+        return out
+
+    try:
+        lock = lock_path.open("rb")
+    except FileNotFoundError:
+        lock = None
+    with lock if lock is not None else nullcontext():
+        if lock is not None:
+            fcntl.flock(lock, fcntl.LOCK_SH)
+        before = hashes(source) if lock is None else None
+        shutil.copytree(source, dest, ignore=ignore)
+        if lock is None and (hashes(source) != before or hashes(dest) != before or lock_path.exists()):
+            raise RuntimeError("data changed while taking the lock-free snapshot")
+
+
+FIXTURE_ROWS = 5
+
+
 def _plants(ctx, eng):
     """Plant breaks in a temporary copy of data/ and compare the CLI's verdict with the recompute."""
-    src = ctx.path("data/audit.jsonl").read_bytes()
-    lines = src.split(b"\n")[:-1]
-    if len(lines) < 2:
-        return [("planted breaks are caught and named", False, f"only {len(lines)} audit rows: too few to plant")]
     tmp = checklib.tempdir("b5-")
     out = []
     try:
-        shutil.copytree(ctx.root / "data", tmp / "data",
-                        ignore=shutil.ignore_patterns("*.sqlite", "*.sqlite-*", ".writer.lock", "_quarantine"))
+        _copy_data(ctx, tmp)
         audit = tmp / "data" / "audit.jsonl"
+        # the probes (a deleted row, a re-linked row, first/middle/last edits) need a chain of at least FIXTURE_ROWS rows: a short
+        # real chain is padded in the temporary copy through the engine's own writer, so a one-row live chain still gets every probe
+        from _lib.data import Store
+        from gate import ledger
+        tstore, pad = Store(tmp), 0
+        while audit.read_bytes().count(b"\n") < FIXTURE_ROWS and pad < FIXTURE_ROWS:
+            ledger.audit(tstore, "b5.pad", "b5-check", f"pad-{pad}", {"note": "padding for the planted-break probes"},
+                         rehearsal=False, key=f"b5-pad-{pad}")
+            pad += 1
+        src = audit.read_bytes()
+        lines = src.split(b"\n")[:-1]
+        if len(lines) < FIXTURE_ROWS:
+            return [("planted breaks are caught and named", False, f"only {len(lines)} audit rows in the fixture: too few to plant")]
         c0 = ctx.sh([eng, "--root", str(tmp), "audit", "verify"], cache=False)
         out.append(("the untouched copy of data/ verifies through the CLI (exit 0)", c0.rc == 0 and checklib.cmd_json(c0).get("ok") is True,
                     f"exit {c0.rc}; {str((checklib.cmd_json(c0).get('live') or {}).get('chain'))[:120]}"))
@@ -144,17 +189,24 @@ def _decisions_logged(ctx):
 
 
 def _spend(ctx, eng):
-    name = "spend over the cap is refused before any approval: 1000 USD to deepseek exits nonzero, records nothing and logs a refused spend.decision"
+    name = "spend over the configured cap is refused before any approval: deepseek exits nonzero, records nothing and logs a refused spend.decision"
     budget = ctx.json("02-stack/budget.json", {}) or {}
     tmp = checklib.tempdir("b5-spend-")
     try:
+        cap = (budget.get("caps") or {}).get("monthly_metered_usd")
+        if isinstance(cap, bool) or not isinstance(cap, (int, float)) or not math.isfinite(cap) or cap < 0:
+            return (name, False, "monthly_metered_usd must be a finite non-negative number")
+        small_amount = min(0.01, cap) if cap > 0 else 0.01
+        big_amount = max(1.0, math.nextafter(cap, math.inf))
+        if not math.isfinite(big_amount):
+            return (name, False, "no finite CLI amount can exceed the configured cap")
         (tmp / "02-stack").mkdir()
         (tmp / "05-brand").mkdir()
         shutil.copy(ctx.root / "02-stack" / "budget.json", tmp / "02-stack" / "budget.json")
         shutil.copy(ctx.root / "05-brand" / "people.json", tmp / "05-brand" / "people.json")
         base = [eng, "--root", str(tmp), "gate", "spend", "--vendor", "deepseek", "--unit", "usd"]
-        small = ctx.sh(base + ["--amount", "0.01", "--purpose", "b5 in-cap control (dry run)"], cache=False)
-        big = ctx.sh(base + ["--amount", "1000", "--purpose", "b5 over-cap probe", "--execute"], cache=False)
+        small = ctx.sh(base + ["--amount", str(small_amount), "--purpose", "b5 positive control (dry run)"], cache=False)
+        big = ctx.sh(base + ["--amount", str(big_amount), "--purpose", "b5 over-cap probe", "--execute"], cache=False)
         bj, sj = checklib.cmd_json(big), checklib.cmd_json(small)
         data = tmp / "data"
         spend_rows = [ln for ln in (data / "spend.jsonl").read_text(encoding="utf-8").splitlines() if ln.strip()] \
@@ -162,16 +214,18 @@ def _spend(ctx, eng):
         sink_files = [p for p in (data / "_sinks").rglob("*") if p.is_file() and p.stat().st_size] if (data / "_sinks").exists() else []
         audit = [json.loads(ln) for ln in (data / "audit.jsonl").read_text(encoding="utf-8").splitlines() if ln.strip()] \
             if (data / "audit.jsonl").exists() else []
-        refused_rows = [a for a in audit if a.get("action") == "spend.decision" and a["detail"].get("amount") == 1000
+        refused_rows = [a for a in audit if a.get("action") == "spend.decision" and a["detail"].get("amount") == big_amount
                         and a["detail"].get("allowed") is False and a["detail"].get("executed") is False]
         receipts = [a for a in audit if a.get("action") == "spend.receipt"]
-        cap = (budget.get("caps") or {}).get("monthly_metered_usd")
-        capped = any("cap" in str(r) for r in bj.get("reasons") or [])
-        ok = (sj.get("needs_approval") is True and not any("cap" in str(r) for r in sj.get("reasons") or [])
+        capped = any("monthly metered cap" in str(r) for r in bj.get("reasons") or [])
+        control_capped = any("monthly metered cap" in str(r) for r in sj.get("reasons") or [])
+        ok = (small.rc != 0 and sj.get("allowed") is False and sj.get("executed") is False
+              and sj.get("needs_approval") is (cap > 0) and control_capped == (cap == 0)
               and big.rc != 0 and bj.get("allowed") is False and bj.get("needs_approval") is False and capped
-              and not bj.get("executed")
+              and bj.get("executed") is False
               and not spend_rows and not sink_files and not receipts and len(refused_rows) == 1)
-        det = (f"cap {cap} USD; 0.01 USD dry run asks for approval {sj.get('needs_approval')}; 1000 USD exit {big.rc}, "
+        det = (f"cap {cap} USD; {small_amount} USD dry run asks for approval {sj.get('needs_approval')}, cap-refused {control_capped}; "
+               f"{big_amount} USD exit {big.rc}, "
                f"allowed {bj.get('allowed')}, an approval could fix it {bj.get('needs_approval')}, "
                f"reasons {str(bj.get('reasons'))[:120]}; spend rows {len(spend_rows)}, sink files {len(sink_files)}, "
                f"receipts {len(receipts)}, refused spend.decision rows {len(refused_rows)}")
@@ -182,12 +236,49 @@ def _spend(ctx, eng):
     return (name, ok, det)
 
 
+def _suite(ctx):
+    tmp = checklib.tempdir("b5-suite-")
+    try:
+        tests = ctx.root / "08-audit" / "gate-tests"
+        shutil.copytree(tests / "b5", tmp / "b5", ignore=shutil.ignore_patterns("__pycache__"))
+        shutil.copy(tests / "gatelib.py", tmp / "gatelib.py")
+        # Keep every test unchanged; only synthetic budgets get the $10 cap their dollar amounts exercise.
+        (tmp / "b5" / "conftest.py").write_text(
+            "import os, sys\n"
+            f"sys.path[:0] = {[str(ctx.root / '03-pipelines'), str(tmp)]!r}\n"
+            "os.environ.pop('ZS_ENGINE_ROOT', None)\n"
+            "import gatelib\n"
+            "gatelib.TEST_CREDIT_CAPS = {**gatelib.TEST_CREDIT_CAPS, 'monthly_metered_usd': 10}\n",
+            encoding="utf-8")
+        return checklib.pytest_part(ctx, "pytest 08-audit/gate-tests/b5 (chain, every decision logged, spend cap)",
+                                   str(tmp / "b5"), min_tests=10, require=B5_REQUIRED)
+    finally:
+        checklib.rmtree(tmp)
+
+
 def run(ctx):
     from _lib.data import Store
     parts = []
     eng = str(ctx.root / "bin" / "engine")
-    store = Store(ctx.root)
-    both = ctx.engine("audit", "verify", "--both", cache=False)
+    # one consistent snapshot: the CLI and the byte recompute read the same copy of data/, so a valid append between the two
+    # reads (another run writes audit rows) cannot make a sound chain look broken
+    snap = checklib.tempdir("b5-snap-")
+    try:
+        _copy_data(ctx, snap)
+        store = Store(snap)
+        both = ctx.sh([eng, "--root", str(snap), "audit", "verify", "--both"], cache=False)
+        parts += _chain_parts(ctx, store, both)
+    finally:
+        checklib.rmtree(snap)
+    parts.extend(_plants(ctx, eng))
+    parts.append(_decisions_logged(ctx))
+    parts.append(_spend(ctx, eng))
+    parts.append(_suite(ctx))
+    return ctx.all_of(parts)
+
+
+def _chain_parts(ctx, store, both):
+    parts = []
     bj = checklib.cmd_json(both)
     for flag, key in ((False, "live"), (True, "rehearsal")):
         p = store.table_path("audit", flag)
@@ -199,16 +290,11 @@ def run(ctx):
         parts.append((f"the {key} audit chain recomputed from its bytes is intact"
                       + (" and holds rows" if key == "live" else "") + ", and engine audit verify agrees",
                       ok and need_rows and agree and cli.get("cross_check") == [],
-                      f"{ctx.rel(p)}: {n} rows, {msg}; CLI chain_ok {cli.get('chain_ok')}, rows {cli.get('audit_rows')}, "
+                      f"data/{'_rehearsal/' if flag else ''}audit.jsonl: {n} rows, {msg}; CLI chain_ok {cli.get('chain_ok')}, rows {cli.get('audit_rows')}, "
                       f"cross_check {str(cli.get('cross_check'))[:80]}"))
         if key == "live":
             live_head = head
     parts.append(("engine audit verify --both exits 0 and reports ok, with the head hash the recompute gives",
                   both.rc == 0 and bj.get("ok") is True and bj.get("head_hash") == live_head,
                   f"exit {both.rc}; ok {bj.get('ok')}; head {str(bj.get('head_hash'))[:12]} vs recompute {str(live_head)[:12]}"))
-    parts.extend(_plants(ctx, eng))
-    parts.append(_decisions_logged(ctx))
-    parts.append(_spend(ctx, eng))
-    parts.append(checklib.pytest_part(ctx, "pytest 08-audit/gate-tests/b5 (chain, every decision logged, spend cap)",
-                                      "08-audit/gate-tests/b5", min_tests=10, require=B5_REQUIRED))
-    return ctx.all_of(parts)
+    return parts

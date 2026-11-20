@@ -9,11 +9,21 @@ from datetime import datetime, timezone
 
 from _lib.data import Store
 
+from . import fixtures
 from .definitions import METRIC_NAMES, METRICS, WINDOWS
-from .store import is_missed
+from .store import is_missed, tier
 from .windows import age_hours, classify, closed_windows, parse_ts
 
 MIN_POSTS = 10
+
+
+def _posts(store: Store, rehearsal: bool) -> list[dict]:
+    """Rows the checks look at. In the live store a fixture-marked row is not live data: `check_no_fixture_in_live` reports it."""
+    return store.current("posts", rehearsal=True) if rehearsal else fixtures.live_posts(store)
+
+
+def _metrics(store: Store, rehearsal: bool) -> list[dict]:
+    return store.current("metrics", rehearsal=True) if rehearsal else fixtures.live_metrics(store)
 
 
 def _c(name: str, ok: bool, detail: str, **extra) -> dict:
@@ -22,7 +32,7 @@ def _c(name: str, ok: bool, detail: str, **extra) -> dict:
 
 def check_joins(store: Store, rehearsal: bool) -> dict:
     """Every post joins to a spec and its script; every metric row joins to a post. An orphan fails."""
-    posts = store.current("posts", rehearsal=rehearsal)
+    posts = _posts(store, rehearsal)
     specs = store.current("specs", rehearsal=rehearsal)
     scripts = {s["id"] for s in store.current("scripts", rehearsal=rehearsal)}
     if rehearsal is False:
@@ -38,7 +48,7 @@ def check_joins(store: Store, rehearsal: bool) -> dict:
             bad.append(f"post {p['id']}: its spec {sp['id']} names no known script")
         elif p.get("script_id") and p["script_id"] != sp["script_id"]:
             bad.append(f"post {p['id']}: post.script_id and spec.script_id disagree")
-    for m in store.current("metrics", rehearsal=rehearsal):
+    for m in _metrics(store, rehearsal):
         if m["post_id"] not in pids:
             bad.append(f"metrics row {m['id']} names post {m['post_id']}, which does not exist (orphan metric)")
     return _c("posts join to their spec and script; no orphan post or metric", not bad,
@@ -51,12 +61,12 @@ def check_coverage(store: Store, rehearsal: bool, min_posts: int = MIN_POSTS, *,
     demo = rehearsal if demo is None else demo
     full = set()
     by: dict[str, set] = {}
-    for m in store.current("metrics", rehearsal=rehearsal):
+    for m in _metrics(store, rehearsal):
         if m.get("window") and not is_missed(m):
             by.setdefault(m["post_id"], set()).add(m["window"])
     # a "snapshot" is a row for the window: a real read or an explicit missed row; 'three snapshots' needs all three
     rows: dict[str, set] = {}
-    for m in store.current("metrics", rehearsal=rehearsal):
+    for m in _metrics(store, rehearsal):
         if m.get("window"):
             rows.setdefault(m["post_id"], set()).add(m["window"])
     full = {p for p, w in rows.items() if w >= set(WINDOWS)}
@@ -70,7 +80,7 @@ def check_metric_fields(store: Store, rehearsal: bool, *, demo: bool | None = No
     """Every metric that holds a value also holds numerator, denominator, source, timezone and window. The replay must hold some."""
     demo = rehearsal if demo is None else demo
     bad, cells = [], 0
-    for m in store.current("metrics", rehearsal=rehearsal):
+    for m in _metrics(store, rehearsal):
         d = m.get("data") or {}
         if is_missed(m):
             if any(m.get(k) is not None for k in METRIC_NAMES):
@@ -118,7 +128,7 @@ def check_unavailable(store: Store, rehearsal: bool, *, demo: bool | None = None
     need not contain one."""
     demo = rehearsal if demo is None else demo
     n_un, zeros = 0, []
-    for m in store.current("metrics", rehearsal=rehearsal):
+    for m in _metrics(store, rehearsal):
         meta = (m.get("data") or {}).get("metric_meta") or {}
         for k in METRIC_NAMES:
             if is_missed(m):
@@ -135,8 +145,8 @@ def check_windows(store: Store, rehearsal: bool, now: datetime | None = None, *,
     """The window of every row follows from its age; a late read never sits in a window; a closed window with no read has a missed row."""
     demo = rehearsal if demo is None else demo
     now = now or datetime.now(timezone.utc)
-    posts = {p["id"]: p for p in store.current("posts", rehearsal=rehearsal) if p.get("posted_at")}
-    rows = store.current("metrics", rehearsal=rehearsal)
+    posts = {p["id"]: p for p in _posts(store, rehearsal) if p.get("posted_at")}
+    rows = _metrics(store, rehearsal)
     bad, strays, filled = [], 0, {}
     for m in rows:
         p = posts.get(m["post_id"])
@@ -171,7 +181,7 @@ def check_windows(store: Store, rehearsal: bool, now: datetime | None = None, *,
 
 def check_dedupe_and_conflicts(store: Store, rehearsal: bool, *, demo: bool | None = None) -> dict:
     demo = rehearsal if demo is None else demo
-    rows = [m for m in store.current("metrics", rehearsal=rehearsal) if m.get("window") and not is_missed(m)]
+    rows = [m for m in _metrics(store, rehearsal) if m.get("window") and not is_missed(m)]
     seen: dict[tuple, str] = {}
     dups = []
     groups: dict[tuple, list[dict]] = {}
@@ -185,7 +195,7 @@ def check_dedupe_and_conflicts(store: Store, rehearsal: bool, *, demo: bool | No
     for g, rs in groups.items():
         if len(rs) < 2:
             continue
-        differ = any(a.get(k) is not None and b.get(k) is not None and a[k] != b[k]
+        differ = any(a.get(k) is not None and b.get(k) is not None and a[k] != b[k] and tier(a["source"]) == tier(b["source"])
                      for i, a in enumerate(rs) for b in rs[i + 1:] for k in METRIC_NAMES)
         if differ:
             conflicts += 1
@@ -200,16 +210,25 @@ def check_hold_provenance(store: Store, rehearsal: bool) -> dict:
     """3-second hold comes from a hold field only; never from average watch time."""
     ok_fields = set(METRICS["three_sec_hold"].fields)
     bad, n = [], 0
-    for m in store.current("metrics", rehearsal=rehearsal):
+    for m in _metrics(store, rehearsal):
         if is_missed(m) or m.get("three_sec_hold") is None:
             continue
         n += 1
         f = (((m.get("data") or {}).get("metric_meta") or {}).get("three_sec_hold") or {}).get("field")
         if f not in ok_fields:
             bad.append(f"{m['id']}: hold filled from {f!r}")
-        if m["source"] in ("tiktok_studio_csv", "youtube_analytics"):
+        if m["source"] in ("tiktok_studio_csv", "youtube_analytics", "public_ytdlp"):
             bad.append(f"{m['id']}: {m['source']} has no hold field yet holds a hold")
     return _c("hold is never inferred from average watch", not bad, f"{n} hold values, each from a hold field" if not bad else "; ".join(bad[:4]),
+              problems=bad)
+
+
+def check_no_fixture_in_live(store: Store) -> dict:
+    """No fixture or synthetic row sits in a live table, and none is counted. A row that does is named, never silently dropped."""
+    ex = fixtures.excluded(store)
+    bad = [f"post {x['id']}: {x['reason']}" for x in ex["posts"]] + [f"metric {x['id']}: {x['reason']}" for x in ex["metrics"]]
+    return _c("no fixture or synthetic row sits in the live store", not bad,
+              "no live row carries a fixture mark" if not bad else f"{len(bad)} fixture-marked live rows (left out of every total): " + "; ".join(bad[:4]),
               problems=bad)
 
 
@@ -221,6 +240,8 @@ def run_h1(store: Store | None = None, *, rehearsal: bool = True, now: datetime 
     checks = [check_joins(store, rehearsal), check_coverage(store, rehearsal), check_metric_fields(store, rehearsal),
               check_unavailable(store, rehearsal), check_windows(store, rehearsal, now),
               check_dedupe_and_conflicts(store, rehearsal), check_hold_provenance(store, rehearsal)]
+    if not rehearsal:
+        checks.append(check_no_fixture_in_live(store))
     try:
         from learn import lift
         checks.append(lift.seeded_check())

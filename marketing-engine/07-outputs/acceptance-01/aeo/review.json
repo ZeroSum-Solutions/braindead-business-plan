@@ -5,7 +5,7 @@
     "score": 100
   },
   "claim_check": {
-    "claims": 123,
+    "claims": 141,
     "pass": true,
     "unsourced": 0
   },
@@ -13,7 +13,7 @@
     {
       "id": "H1",
       "supplies": "a tick per claim",
-      "what": "Tick every claim in each page's claims.md: replace the last-column text with `[x] <name> <YYYY-MM-DD>` after reading the quote in its evidence snapshot. 123 claims across 3 pages have no tick. `engine aeo lint --require-tick` fails until they do.",
+      "what": "Tick every claim in each page's claims.md: replace the last-column text with `[x] <name> <YYYY-MM-DD>` after reading the quote in its evidence snapshot. 141 claims across 3 pages have no tick. `engine aeo lint --require-tick` fails until they do.",
       "who": "Meagan (ZAB-69)"
     },
     {
@@ -31,7 +31,7 @@
   ],
   "lint": {
     "all_pass": true,
-    "pending_ticks": 123
+    "pending_ticks": 141
   },
   "live_tracker": {
     "chatgpt": {

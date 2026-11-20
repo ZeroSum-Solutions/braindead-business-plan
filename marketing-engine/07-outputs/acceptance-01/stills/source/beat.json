@@ -27,7 +27,8 @@
             "label": "problems"
           }
         ],
-        "alt": "Near-black slide. Top left, a small grey monospace label in capitals reads ZS BUILD LOG; top right, 01/06 in violet. A large pale serif headline reads: A second AI found 45 problems in our work, with the 45 in violet italic. Below it, a grid of 45 empty outlined cells, nine across and five down, with a soft violet glow behind its right side. A thin progress bar of six segments runs along the very bottom, the first segment in violet."
+        "alt": "Near-black slide. Top left, a white monospace label in capitals reads ZS BUILD LOG; top right, 01/06 in violet. A large pale serif headline reads: A second AI found 45 problems in our work, with the 45 in violet italic. Below it, bold white text reads: Swipe for what it found. Under that, a grid of 45 solid violet cells, nine across and five down, over a soft violet glow. A progress bar of six segments runs along the very bottom, the first segment in violet.",
+        "body": "Swipe for what it found."
       },
       {
         "layout": "rows",

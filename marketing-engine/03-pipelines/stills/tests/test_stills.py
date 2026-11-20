@@ -445,6 +445,39 @@ class BrollRuns(RootCase):
         self.assertEqual(json.loads((d / "intent.json").read_text())["state"], "registered")
         self.assertEqual(json.loads((d / "create.json").read_text())["job_id"], FakeHF.JID)
 
+    def test_a_reserved_intent_without_a_ledger_row_never_creates(self):
+        # ZAB-68 Sol: the intent file alone is not proof of booked credits; the ledger is re-read before create
+        hf = FakeHF()
+        orig = broll.reserve
+        broll.reserve = lambda store, intent, prompt: {"id": "spend_not_in_the_ledger"}
+        self.addCleanup(setattr, broll, "reserve", orig)
+        with self.assertRaises(broll.BrollError) as cm:
+            self.go(hf)
+        self.assertIn("no reservation row", str(cm.exception))
+        self.assertEqual(hf.count("create"), 0)
+
+    def test_owner_request_budget_needs_an_approved_reservation_before_create(self):
+        hf = FakeHF()
+        orig = broll.verify_reservation
+        rows = []
+
+        def once(store, intent):
+            rows.append(intent)
+            raise broll.BrollError("stop before create")
+        broll.verify_reservation = once
+        self.addCleanup(setattr, broll, "verify_reservation", orig)
+        with self.assertRaises(broll.BrollError):
+            self.go(hf)
+        broll.verify_reservation = orig
+        bp = self.root / "02-stack" / "budget.json"
+        b = json.loads(bp.read_text())
+        b["caps"]["higgsfield_needs_owner_request"] = True
+        bp.write_text(json.dumps(b))
+        with self.assertRaises(broll.BrollError) as cm:
+            broll.verify_reservation(self.store, rows[0])
+        self.assertIn("no SPEND approval", str(cm.exception))
+        self.assertEqual(hf.count("create"), 0)
+
     def test_rerun_after_success_spends_nothing_and_creates_nothing(self):
         hf = FakeHF()
         self.go(hf)

@@ -293,7 +293,9 @@ def collect_keywords(seeds: dict, fetch, now: datetime, titles: list[str] | None
                 continue
             seen.add(s.lower())
             rows.append({"term": s, "kind": "question", "source": "youtube-suggest", "url": sources.suggest_url(q),
-                         "pillar": pillar_for(s), "rights": KEYWORD_RIGHTS, "data": {"seed": q}})
+                         "pillar": pillar_for(s), "rights": KEYWORD_RIGHTS,
+                         "data": {"seed": q, "signal_kind": "search-autocomplete",
+                                  "signal_note": "A phrase people type into YouTube search (autocomplete). It shows the question exists; it is not a search count."}})
     # Rising: a phrase whose Hacker News story count this week is well above its weekly average over the 3 weeks
     # before. Candidates are our seed terms plus phrases mined from this week's headlines.
     terms = list(dict.fromkeys(list(seeds["rising_terms"]) + mine_terms(titles or [])))
@@ -310,7 +312,9 @@ def collect_keywords(seeds: dict, fetch, now: datetime, titles: list[str] | None
             ratio = rules.rising_ratio(recent, weekly)
             if ratio is not None and ratio >= 1.3:
                 rows.append({"term": term, "kind": "rising", "source": "hn-algolia", "url": url, "pillar": pillar_for(term),
-                             "rights": KEYWORD_RIGHTS, "data": {"recent_7d": recent, "prior_21d": prior,
+                             "rights": KEYWORD_RIGHTS, "data": {"signal_kind": "news-mentions",
+                                                                "signal_note": "Hacker News stories naming the phrase: news attention, not search demand.",
+                                                                "recent_7d": recent, "prior_21d": prior,
                                                                 "prior_weekly_avg": round(weekly, 1), "ratio": ratio,
                                                                 "method": "Hacker News stories naming the phrase; 7 days vs the weekly average of the 21 days before",
                                                                 "smoothing": "rise score = (recent + 1) / (weekly average + 1)",
@@ -319,6 +323,32 @@ def collect_keywords(seeds: dict, fetch, now: datetime, titles: list[str] | None
         rows.append({"term": p, "kind": "aeo", "source": "aeo-baseline", "url": seeds["aeo_site"] + "/",
                      "pillar": "aeo", "rights": INTERNAL_PROMPT_RIGHTS, "data": {"prompt_set": seeds["aeo_prompts_source"]}})
     return rows
+
+
+DEMAND_MAX_TERMS = 15
+
+
+def attach_demand(kws: list[dict], cfg) -> dict:
+    """Add `data.search_demand` (Google Trends relative interest) to the strongest rising keywords. Every row it
+    skips, and every term the source cannot answer, says `unavailable` or `not_requested` with the reason."""
+    from . import demand
+    rising = sorted((k for k in kws if k["kind"] == "rising"), key=lambda k: -(k["data"].get("ratio") or 0))
+    chosen = rising[:DEMAND_MAX_TERMS]
+    if cfg.skip_demand:
+        got = {}
+        why = "not_requested"
+    else:
+        got = (cfg.demand or demand.fetch_demand)([k["term"] for k in chosen])
+        why = "not_in_top_terms"
+    for k in rising:
+        d = got.get(k["term"])
+        if d is None:
+            k["data"]["search_demand"] = {"status": "unavailable", "reason": why}
+        elif d.get("status") == "ok":
+            k["data"]["search_demand"] = d
+        else:
+            k["data"]["search_demand"] = {"status": "unavailable", "reason": d.get("status"), "source": d.get("source")}
+    return {"requested": len(chosen), "ok": sum(1 for k in rising if k["data"]["search_demand"]["status"] == "ok")}
 
 
 def site_snapshot(seeds: dict, fetch) -> list[dict]:
@@ -348,6 +378,8 @@ class RunConfig:
     skip_transcripts: bool = False
     skip_models: bool = False
     skip_web: bool = False
+    skip_demand: bool = False          # no Google Trends call; search_demand says "not_requested"
+    demand: Callable | None = None     # terms -> {term: {...}}; default demand.fetch_demand
     max_transcripts: int = 90
     limit_creators: int | None = None
     fetch: Callable = sources.http_get
@@ -595,6 +627,7 @@ def run(cfg: RunConfig, store: Store | None = None, log=print) -> dict:
 
             # 7. keywords and our own AEO surface --------------------------------------------
             kws = collect_keywords(seeds, fetch, now, [x["title"] for x in signals] + [s_.entry["title"] for s_ in outs if not s_.flags])
+            attach_demand(kws, cfg)
             for k in kws:
                 r = _upsert(store, "keywords", {
                     "term": k["term"], "source": k["source"], "kind": k["kind"], "seen_at": rules.iso(now), "pillar": k["pillar"],

@@ -49,8 +49,11 @@ def request_for_approval(vendor: str, unit: str, amount: float, purpose: str, *,
 def gate(store: Store, vendor: str, unit: str, amount: float, purpose: str, *, package: str | None = None,
          job_id: str | None = None, model: str | None = None, ticket: str | None = None, run_id: str | None = None,
          cost_probe: str | None = None, execute: bool = False, rehearsal: bool = False, now: datetime | None = None,
-         request: dict | None = None, people: dict | None = None, verifier: core.Verifier | None = None) -> dict:
-    """Decide and, with execute, record one spend. Returns {"allowed", "needs_approval", "reasons", "row"?}."""
+         request: dict | None = None, people: dict | None = None, verifier: core.Verifier | None = None,
+         live: bool = False) -> dict:
+    """Decide and, with execute, record one spend. Returns {"allowed", "needs_approval", "reasons", "row"?}.
+    `live=True` makes a dry run re-read the approval from its carrier too (a revoke or a later reject counts), for a
+    caller that spends on the strength of a dry run."""
     now = now or ledger.now_utc()
     out: dict = {"allowed": False, "needs_approval": False, "reasons": [], "executed": False, "row": None,
                  "vendor": vendor, "unit": unit, "amount": amount}
@@ -111,7 +114,7 @@ def gate(store: Store, vendor: str, unit: str, amount: float, purpose: str, *, p
             out["reasons"].append("the approved request is for a different vendor, unit, amount, package or purpose")
             return _finish(store, out, rehearsal, now)
         dec = core.authorize(store, env, destination=env["destination"], now=now, consume=execute, rehearsal=rehearsal,
-                             people=people, verifier=verifier, require_live=execute and not rehearsal)
+                             people=people, verifier=verifier, require_live=(execute or live) and not rehearsal)
         out["decision"] = dec.as_dict()
         out["digest"] = dec.digest
         if not dec.allowed:

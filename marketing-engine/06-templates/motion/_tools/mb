@@ -13,6 +13,7 @@ Usage (from anywhere):
   mb phone-overlay --image shot.png --platform instagram   record a REAL phone screenshot as safe-zone evidence
   mb pack          contact sheet of all blocks x five frames
   mb rebrand-test  change one token in a COPY of brand.json, re-render, prove every block changed
+  mb judgepack     cut five frames across each block's entrance and write the blind-panel sheets (_reports/judge-pack)
   mb all           sync, validate, lint-*, stage, check, snap, pack
 Options: --root DIR (motion dir)  --brand FILE  --stage DIR  --only a,b
 """
@@ -615,13 +616,67 @@ def cmd_rebrand(a):
     if failed:
         sys.exit(1)
 
+# ---------- judge pack ----------
+# Seconds at which each block's entrance has settled (its last entrance tween ends). The judge pack cuts five frames across the entrance, at
+# 0, 25, 50, 75 and 100 percent of this time, so the sheet shows the motion itself and not a long static hold.
+SETTLE_S = {"checklist-reveal": 2.1, "counter": 1.2, "day-label": 0.4, "end-question": 1.9, "hook-title": 0.8, "lower-third": 0.9,
+            "name-reveal": 1.1, "quote-card": 2.0, "screen-frame-zoom": 3.0, "split-compare": 2.0, "timeline": 2.5, "word-caption": 2.9}
+# Where an entrance front-loads (expo.out), even spacing shows four near-identical end frames. Each block therefore lists the five seconds
+# at which its motion actually changes: the first frame, three steps along the move, and the fully settled end frame.
+JP_TIMES = {"hook-title": [0, 0.15, 0.4, 1.0, 1.9], "lower-third": [0, 0.15, 0.4, 0.75, 1.4], "name-reveal": [0, 0.2, 0.5, 0.95, 1.6],
+            "day-label": [0, 0.5, 1.1, 1.8, 2.8], "end-question": [0, 0.3, 0.8, 1.5, 2.4], "screen-frame-zoom": [0, 0.6, 1.4, 2.2, 3.3]}
+JP_FRAME, JP_GAP, JP_ROWS = (250, 444), 6, 4
+
+def cmd_judgepack(a):
+    """Cut five frames across each block's entrance with `hyperframes snapshot` and write the blind-panel contact sheets
+    (`_reports/judge-pack/sheet-N.png`, four blocks per sheet, one row per block) and `_reports/judge-pack-times.json`."""
+    from PIL import Image
+    names = blocks(a.root, a.only)
+    if a.only:
+        raise SystemExit("judgepack builds the whole pack: run it without --only")
+    rep = Path(a.root) / "_reports"
+    out = rep / "judge-pack"
+    out.mkdir(parents=True, exist_ok=True)
+    times, rows = {}, {}
+    for n in names:
+        sd = stage_one(a, n)
+        cid, dur = block_meta(a.root, n)
+        settle = SETTLE_S[n]
+        ts = JP_TIMES.get(n) or [round(settle * p / 100, 3) for p in FRAME_PCT]
+        tmp = Path(a.stage) / f"_jp_{n}"
+        if tmp.exists():
+            shutil.rmtree(tmp)
+        r = run(["npx", "--yes", HF, "snapshot", str(sd), "--at", ",".join(map(str, ts)), "--no-end", "-o", str(tmp), "--json"], timeout=300)
+        if r.returncode != 0:
+            raise SystemExit(f"snapshot failed for {n}:\n{r.stdout}\n{r.stderr}")
+        pngs = sorted((p for p in tmp.glob("*.png") if not p.name.startswith("contact")),
+                      key=lambda p: float(re.search(r"([\d.]+)s", p.name).group(1)) if re.search(r"([\d.]+)s", p.name) else 0)
+        if len(pngs) != 5:
+            raise SystemExit(f"{n}: expected 5 frames, got {[p.name for p in pngs]}")
+        rows[n] = [Image.open(p).convert("RGB").resize(JP_FRAME, Image.LANCZOS) for p in pngs]
+        times[n] = {"duration": dur, "entrance_settles_s": settle, "frames_at_s": ts}
+        shutil.rmtree(tmp)
+        print(f"judgepack {n}: frames at {ts}")
+    w = 5 * JP_FRAME[0] + 4 * JP_GAP
+    h = JP_ROWS * JP_FRAME[1] + (JP_ROWS - 1) * JP_GAP
+    for i in range(0, len(names), JP_ROWS):
+        grp = names[i:i + JP_ROWS]
+        s = Image.new("RGB", (w, h), (30, 30, 30))
+        for r_, n in enumerate(grp):
+            for c, im in enumerate(rows[n]):
+                s.paste(im, (c * (JP_FRAME[0] + JP_GAP), r_ * (JP_FRAME[1] + JP_GAP)))
+        dest = out / f"sheet-{i // JP_ROWS + 1}.png"
+        s.save(dest)
+        print(f"judgepack: {dest} ({', '.join(grp)})")
+    (rep / "judge-pack-times.json").write_text(json.dumps(times, indent=1) + "\n")
+
 def cmd_all(a):
     for f in (cmd_sync, cmd_validate, cmd_lint_motion, cmd_lint_copy, cmd_check, cmd_snap, cmd_overlay, cmd_pack):
         f(a)
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["sync", "stage", "check", "snap", "lint-motion", "lint-copy", "validate", "overlay", "pack", "rebrand-test", "phone-overlay", "all"])
+    ap.add_argument("cmd", choices=["sync", "stage", "check", "snap", "lint-motion", "lint-copy", "validate", "overlay", "pack", "rebrand-test", "phone-overlay", "judgepack", "all"])
     ap.add_argument("--root", default=str(ROOT_DEFAULT))
     ap.add_argument("--brand", default=str(BRAND_DEFAULT))
     ap.add_argument("--stage", default=str(STAGE_DEFAULT))
@@ -635,7 +690,7 @@ def main():
     a.root, a.brand, a.stage = str(Path(a.root).resolve()), str(Path(a.brand).resolve()), str(Path(a.stage).resolve())
     {"sync": cmd_sync, "stage": cmd_stage, "check": cmd_check, "snap": cmd_snap, "lint-motion": cmd_lint_motion,
      "lint-copy": cmd_lint_copy, "validate": cmd_validate, "overlay": cmd_overlay, "pack": cmd_pack,
-     "rebrand-test": cmd_rebrand, "phone-overlay": cmd_phone_overlay, "all": cmd_all}[a.cmd](a)
+     "rebrand-test": cmd_rebrand, "phone-overlay": cmd_phone_overlay, "judgepack": cmd_judgepack, "all": cmd_all}[a.cmd](a)
 
 if __name__ == "__main__":
     main()

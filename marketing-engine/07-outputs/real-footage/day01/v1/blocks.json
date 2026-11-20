@@ -1,0 +1,70 @@
+{
+  "blocks": [
+    {
+      "block": "day-label",
+      "composition": "compositions/day-label.html",
+      "composition_sha256": "02a86da9275a9571bf4dddba7bd7aae50f4a6f06ad67b887d83ae2fb9eef920b",
+      "dur_s": 27.166,
+      "end_frame": 815,
+      "end_s": 27.166,
+      "instance": "day-label",
+      "start_frame": 0,
+      "start_s": 0,
+      "template": "06-templates/motion/day-label/block.html",
+      "template_sha256": "da537683b7e67e577c66f544bf60aaa2fa170038c185f341a0acd13f719459cc"
+    },
+    {
+      "block": "hook-title",
+      "composition": "compositions/hook-title.html",
+      "composition_sha256": "51b284f44839c1bb3532e4f6543415f31caa9a6c13bd9d78bb49b0697746627a",
+      "dur_s": 2.6,
+      "end_frame": 78,
+      "end_s": 2.6,
+      "instance": "hook-title",
+      "start_frame": 0,
+      "start_s": 0,
+      "template": "06-templates/motion/hook-title/block.html",
+      "template_sha256": "220898729688801df7472db066a4dd88581902d901b634f5bf6533db92ef082f"
+    },
+    {
+      "block": "word-caption",
+      "composition": "compositions/word-caption.html",
+      "composition_sha256": "28343bf8993bfc1deb50fde6cb13c0c0261fb30cc98fc40cc09733330618733c",
+      "dur_s": 25.883,
+      "end_frame": 776,
+      "end_s": 25.883,
+      "instance": "word-caption",
+      "start_frame": 0,
+      "start_s": 0,
+      "template": "06-templates/motion/word-caption/block.html",
+      "template_sha256": "4a4ad7ec790e52e06b7213a7b16d8f1671014aa36d98252f3c1f972be0942955"
+    },
+    {
+      "block": "end-question",
+      "composition": "compositions/end-question.html",
+      "composition_sha256": "5a60bf105bdf21811d50f69536eec42ced4c147a38b473c33dea6687cd9fe5b6",
+      "dur_s": 4.893,
+      "end_frame": 815,
+      "end_s": 27.166,
+      "instance": "end-question",
+      "start_frame": 668,
+      "start_s": 22.273,
+      "template": "06-templates/motion/end-question/block.html",
+      "template_sha256": "78296774c3aa559711c2fb65bb5f88c7cc69598f3e1abcfeccad682b14e0e66d",
+      "vars": {
+        "question": "You want to direct our social media campaign? Yeah."
+      }
+    }
+  ],
+  "distinct_blocks": [
+    "day-label",
+    "end-question",
+    "hook-title",
+    "word-caption"
+  ],
+  "duration": 27.166,
+  "final_sha256": "320af22b45483b713f73bfbd5afa7453b934b20d0229fd7a2e89e5db8cc3fd77",
+  "fps": 30,
+  "schema": "blocks-v1",
+  "template": "daily-v1"
+}

@@ -211,6 +211,7 @@ def editor_lines(sel: dict, ideas: list[dict], *, handle, runner=None) -> tuple[
         "creator, topic, term or subject and never write 'outlier 1', 'signal 2' or 'rising term 3'; the lists are "
         "already ordered, so never describe a range ('from X to Y') or say 'top'. Ideas are the one exception: write 'idea 1' "
         "when you point at an idea, and point at idea 1 unless you say why another goes first. "
+        "Never join two facts with 'because', 'since' or 'so' unless one of the facts itself states that link: a statistic about other people is not a reason for a change on our own site. "
         "Each sentence is 30 words or fewer and does not repeat an item's own text word for word; say nothing "
         "about an item that is weak, only what to act on.\n"
         'Reply as JSON: {"intro":"two sentences: what this week shows and why it matters to us","outliers":"one sentence '
@@ -227,6 +228,40 @@ def editor_lines(sel: dict, ideas: list[dict], *, handle, runner=None) -> tuple[
     except judge.JudgeError:
         pass
     return plain_lines(sel), True
+
+
+def signal_reads(signals: list[dict], *, handle, runner=None) -> tuple[list[dict], bool]:
+    """One plain sentence per signal on what it tells a three-person team that builds an AI business in public and films one
+    video a day. Written from the topic, the source count and the two headlines shown; a sentence that fails a check is left out
+    (the page then shows the signal without it). Returns (signals, how many reads were left out)."""
+    if not signals:
+        return signals, 0
+    lines = []
+    for n, s in enumerate(signals, 1):
+        heads = "; ".join(f'"{x["title"]}" ({x["origin"]})' for x in s["items"][:2])
+        lines.append(f'S{n} | topic: {s["topic"]} | {s["independent"]} independent sources in 14 days | headlines shown: {heads}')
+    prompt = (
+        "You write one line per signal for a weekly intel note that a three-person team reads on a phone. The team builds an AI business in "
+        "public and films one short video a day. For each signal write ONE plain sentence of 25 words or fewer on what the signal tells "
+        "us and what we could do with it on camera or on our site. Use only the topic, the source count and the headlines given; say what the "
+        "headlines show, not what they might mean for the market. Do not add a number, name, claim or event that is not in the line. "
+        "No hype words, no exclamation marks, no emoji, no price or income claims.\n"
+        'Reply as JSON: {"reads":[{"key":"S1","read":"..."}]}\n\n' + sanitize.fence("signals", [sanitize.prompt_text(x, 600) for x in lines]))
+    left_out = 0
+    try:
+        val = judge.claude_json(prompt, model=judge.SONNET, handle=handle, step="signal-reads", runner=runner, pipeline=PIPE)
+    except judge.JudgeError:
+        return signals, len(signals)
+    got = {r.get("key"): sanitize.clean(r.get("read"), 260) for r in ((val.get("reads") if isinstance(val, dict) else val) or []) if isinstance(r, dict)}
+    for n, s in enumerate(signals, 1):
+        t = got.get(f"S{n}")
+        src = lines[n - 1]
+        if t and "!" not in t and not sanitize.flags(t) and not choose.prose_problems(t) and numbers_grounded(t, src):
+            s["read"] = t
+        else:
+            s.pop("read", None)
+            left_out += 1
+    return signals, left_out
 
 
 def plain_lines(sel: dict) -> dict[str, str]:

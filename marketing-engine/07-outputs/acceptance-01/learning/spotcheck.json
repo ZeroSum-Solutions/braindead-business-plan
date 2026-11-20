@@ -2,7 +2,7 @@
  "ok": true,
  "seed": "zab68-h2",
  "sqlite_rebuilt": true,
- "sqlite": "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/data/engine.sqlite",
+ "sqlite": "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/learning/input-snapshot/data/engine.sqlite",
  "figures_on_page": 109,
  "figures_checked": 218,
  "by_kind": {
@@ -29,8 +29,8 @@
   },
   {
    "id": "prod_judgements",
-   "page": 303.0,
-   "sql": 303,
+   "page": 644.0,
+   "sql": 644,
    "match": true
   },
   {
@@ -41,8 +41,8 @@
   },
   {
    "id": "prod_assets",
-   "page": 6.0,
-   "sql": 6,
+   "page": 20.0,
+   "sql": 20,
    "match": true
   },
   {

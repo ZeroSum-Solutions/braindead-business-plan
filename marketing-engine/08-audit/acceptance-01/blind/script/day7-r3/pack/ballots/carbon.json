@@ -1,0 +1,222 @@
+{
+  "family": "google",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Something game-changing is coming, and I'm going to show you every step.",
+          "note": "Opens with a stock hype hook that hides who is speaking and what the video is about until the second sentence."
+        },
+        "pacing_structure": {
+          "at": "That's the plan, not a promise.",
+          "note": "Has a clear turn from stages to caveat and ends on a concrete viewer question, though missing dates soften the middle."
+        },
+        "phone_readability": {
+          "at": "If it's a go, we soft launch to friends and family.",
+          "note": "Short, natural spoken clauses that are easy to say in one breath and follow by ear."
+        },
+        "truthful_proof": {
+          "at": "Then we go public with something truly revolutionary.",
+          "note": "Uses unsupported superlatives ('game-changing', 'truly revolutionary') while stripping out every specific date and day count from the brief."
+        },
+        "visual_continuity": {
+          "at": "Then we go public with something truly revolutionary. That's the plan, not a promise.",
+          "note": "The tone jolts awkwardly from grand hype straight into a cautious disclaimer."
+        },
+        "voice": {
+          "at": "Something game-changing is coming",
+          "note": "Relies on generic launch-hype phrases that any interchangeable account would say."
+        }
+      },
+      "last_third": "Lands on the open public date, tomorrow's weekly recap, and a specific closing question rather than a generic CTA.",
+      "last_third_at": "Tomorrow: our weekly recap. What would you check before you let people use something you built?",
+      "saw": "A single-paragraph spoken script with no cut sheet or shot plan that summarizes the launch stages without dates, adds hype superlatives, notes the public date is open, and ends with a weekly recap tease and viewer question.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hey everyone, welcome back!",
+          "note": "Throat-clearing stock greeting gives a scrolling stranger no hook, identity, or topic in the first sentence."
+        },
+        "pacing_structure": {
+          "at": "Third, on 27 January, we plan to go public.",
+          "note": "Reads like a flat bulleted checklist with no real turn or payoff before a boilerplate sign-off."
+        },
+        "phone_readability": {
+          "at": "Second, from 15 to 27 January, we plan to find and fix bugs.",
+          "note": "Easy enough to read aloud in one breath, though formal phrasing like 'I am one of three friends' sounds stiff."
+        },
+        "truthful_proof": {
+          "at": "First, on 14 January, we plan to have everything built and soft launched to friends and family.",
+          "note": "Accurately includes every date and fact from the brief and properly frames planned milestones as plans."
+        },
+        "visual_continuity": {
+          "at": "A go or no-go check on 13 January decides whether the soft launch is ready.",
+          "note": "Drops the 13 January gate after 27 January, breaking the chronological thread established by 'First, Second, Third'."
+        },
+        "voice": {
+          "at": "Thanks for following along.",
+          "note": "Interchangeable creator-template phrasing with no distinctive personality or point of view."
+        }
+      },
+      "last_third": "Fades through a stock sign-off ('Thanks for following along.') before delivering the weekly recap tease and a serviceable closing question.",
+      "last_third_at": "Thanks for following along. Tomorrow is our weekly recap. What is one thing you check before you launch?",
+      "saw": "A spoken script with no cut sheet or shot plan that opens with a generic greeting, lists all brief dates and planned stages in order, appends the 13 January check, and closes with a thank-you and question.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 4,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Here is our launch plan, and one date in it is still open.",
+          "note": "Gives the topic and tension immediately in the first sentence, with speaker identity following cleanly in the second."
+        },
+        "pacing_structure": {
+          "at": "Whether our public campaign date holds? We don't know yet.",
+          "note": "Sets up the open date, lays out the stages, turns back to the uncertainty, and lands on a concrete viewer question."
+        },
+        "phone_readability": {
+          "at": "Whether our public campaign date holds? We don't know yet.",
+          "note": "Short, conversational sentences with natural contractions that are easy to follow by ear, with only a slight fragment feel in the self-question."
+        },
+        "truthful_proof": {
+          "at": "On 14 January, the plan is to have everything built and soft launch to friends and family.",
+          "note": "Sticks strictly to the brief's dates and facts, with only a minor slip into present tense on the bug-fix and 13 January lines."
+        },
+        "visual_continuity": {
+          "at": "On 13 January, we run a go or no-go check to decide whether the soft launch is ready.",
+          "note": "Holds a steady thread back to the open-date hook, though jumping from 27 January back to 13 January creates a small chronological hitch."
+        },
+        "voice": {
+          "at": "Whether our public campaign date holds? We don't know yet.",
+          "note": "Candid and unpretentious, though most of the script still mirrors the brief's wording rather than a distinct personal voice."
+        }
+      },
+      "last_third": "Lands cleanly on the weekly recap tease and a specific, answerable question tied directly to the three stages.",
+      "last_third_at": "Next up is our weekly recap. If you were launching, which stage would worry you most?",
+      "saw": "A concise spoken script with no cut sheet or shot plan that opens on the launch plan and its open date, states all brief dates and the 13 January check, and closes with the weekly recap and a question.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 3,
+        "voice": 3
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Stop scrolling, because here is the truth nobody tells you.",
+          "note": "Uses a stock 'stop scrolling' hook followed by generic motivational cliches that hide who is speaking and what this is about."
+        },
+        "pacing_structure": {
+          "at": "So tell me: when you build something, do you release it early to people you trust, or wait until it feels finished?",
+          "note": "Wastes the opening on filler and rushes the middle without dates, leaving only the closing question to do real work."
+        },
+        "phone_readability": {
+          "at": "Here is one true thing from our build: our plan is to soft launch to friends and family first, then find and fix bugs, and only then go public.",
+          "note": "Long, clunky sentence that reads like a prompt requirement rather than natural speech."
+        },
+        "truthful_proof": {
+          "at": "Success is all about consistency. Believe in yourself, take small steps every day, and never give up on your dreams.",
+          "note": "Leads with unsupported platitudes and drops every concrete date, day number, open-date caveat, and recap detail from the brief."
+        },
+        "visual_continuity": {
+          "at": "Hi, I'm one of three friends building a company in public, with one short video every day.",
+          "note": "Hard reset after paragraph one; the motivational opener could be deleted entirely with no gap."
+        },
+        "voice": {
+          "at": "This is one of those videos.",
+          "note": "Blends generic hustle-reel cliches with robotic brief-parroting ('one true thing from our build')."
+        }
+      },
+      "last_third": "Skips the weekly recap and open-date status but ends on a clear, specific binary question to builders.",
+      "last_third_at": "So tell me: when you build something, do you release it early to people you trust, or wait until it feels finished?",
+      "saw": "A spoken script with no cut sheet or shot plan that opens with a motivational 'stop scrolling' paragraph, resets into a vague summary of the launch plan without dates, and ends with a release-timing question.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 1,
+        "voice": 1
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Soft launch first, public later.",
+          "note": "Opens directly on a sharp, concrete hook paired with a calendar visual, with who is talking in line 2 (minor note: omits Day 7 of 58 in speech)."
+        },
+        "pacing_structure": {
+          "at": "We doubted that, so we changed it.",
+          "note": "Delivers a tight 40-second arc with a clear turn, timed visual beats, a payoff line, and conditional A/B endings that protect accuracy if a date moves."
+        },
+        "phone_readability": {
+          "at": "So you wait longer, and we fix things first.",
+          "note": "Crisp, plain, one-breath spoken lines reinforced by matching on-screen text make it effortless to follow by ear on a phone."
+        },
+        "truthful_proof": {
+          "at": "Our first plan opened to the public on Jan 14.",
+          "note": "Introduces an unsupported backstory ('Our first plan opened to the public on Jan 14. We doubted that, so we changed it.') not in the brief's facts, and states Jan 27 as settled rather than planned/open."
+        },
+        "visual_continuity": {
+          "at": "Strangers get in on Jan 27.",
+          "note": "Each line flows tightly into the next and locks to a timed calendar cut, culminating in the reference-worthy beat 'Strangers get in on Jan 27. / So you wait longer, and we fix things first.'"
+        },
+        "voice": {
+          "at": "So you wait longer, and we fix things first.",
+          "note": "Blunt, plainspoken founder point of view that sounds like one real builder rather than a brand template."
+        }
+      },
+      "last_third": "Closes with concrete pre-post verification checks (date accuracy, calendar privacy, exact question match) and a 7-shot list ending on a still frame to camera for the closing question.",
+      "last_third_at": "7. Builder to camera, holding still for the closing question",
+      "saw": "A full production sheet containing frontmatter, hook, 9-line spoken script, timed cut sheet, on-screen text, two conditional endings, caption, pre-post checklist, and a 7-shot vertical filming plan.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 5,
+        "phone_readability": 5,
+        "truthful_proof": 2,
+        "visual_continuity": 5,
+        "voice": 5
+      }
+    }
+  },
+  "judge": "carbon",
+  "meta": {
+    "attempts": 2,
+    "duration_s": 116.362
+  },
+  "modality": "text",
+  "model": "gemini-4-neon-medium",
+  "pack_id": "run-script-ec162223",
+  "pack_sha256": "4f8ced38350ad49106932f622954c4790832e95c30b50622ab187605ac425682",
+  "ranking": [
+    "E",
+    "C",
+    "B",
+    "A",
+    "D"
+  ],
+  "run_id": "judge-20261120T071702Z-f2b5d2"
+}

@@ -31,7 +31,7 @@ def final_transcript(final: Path, work: Path) -> tuple[list[dict], list[float]]:
 
 def qc_pack(pack: Path, work: Path, *, root: Path | None = None, hyp: list[dict] | None = None, loud: list[float] | None = None,
             final_name: str = "final-9x16.mp4", write: bool = True, decisions: list[dict] | None = None, store=None,
-            rehearsal_ledger: bool = True, ask=None) -> dict:
+            rehearsal_ledger: bool = True, ask=None, recipe: str | None = None) -> dict:
     """Every check on a pack folder. `store` is a gate ledger (`_lib.data.Store`): only a person's approval recorded there for the exact
     bytes of the final video turns the privacy tick on. Without it the tick stays a human item. Nothing in the pack can set it."""
     root = root or engine_root()
@@ -63,7 +63,8 @@ def qc_pack(pack: Path, work: Path, *, root: Path | None = None, hyp: list[dict]
     ending_line = next(l for l in script["lines"] if l["id"] == script["ending"]["line"])
     checks += ck.hook_and_ending(final, hook=inputs["hook"], day=inputs["day"], question=ending_line["text"],
                                  first_word_s=hyp[0]["s"] if hyp else 9.9, last_word_e=edl["last_word_e"], dur=dur, work=work, brand=brand,
-                                 spoken=" ".join(h["w"] for h in hyp), ask=ask)
+                                 spoken=" ".join(h["w"] for h in hyp), ask=ask,
+                                 local=bool(red.get("local_only")))   # a pack cut local-only stays local-only in a later `qc run`
     ai_person = next(c for c in checks if c["id"] == "rules.ai_person")
     checks = [c for c in checks if c["id"] != "rules.ai_person"]
     meas = rnd.measure_loudness(final)
@@ -94,8 +95,19 @@ def qc_pack(pack: Path, work: Path, *, root: Path | None = None, hyp: list[dict]
         from .tick import verify_tick
         tick = verify_tick(final, store, identity.load(root), rehearsal=rehearsal_ledger)
     checks += ck.sensitive(red, video_sha=sha, duration=dur, tick=tick)
+    # an edit recipe (cut/recipes.py) swaps the universal checks its format breaks for its own; hard rules stay as they are
+    from cut import recipes as rcp
+    rdoc = inputs.get("recipe") or {}
+    rec = rcp.get(recipe or rdoc.get("id"))
+    blocks_p = pack / "blocks.json"
+    checks = rcp.apply_qc(checks, rec, {
+        "edl": edl, "dur": dur, "day": int(inputs["day"]), "schedule": schedule,
+        "blocks": json.loads(blocks_p.read_text()) if blocks_p.exists() else None,
+        "ladder_line": rdoc.get("ladder_line") or (rcp.ladder_line_of(edl) if rec["edl"].get("ladder") else None),
+        "silences": lambda: ck.silences(final, -50.0, 0.3),
+        "read_day_label": lambda times: ck.read_day_label(final, int(inputs["day"]), work, times=times)})
     summary = ck.summarize(checks)
-    doc = {"schema": "qc-v2", "file": final_name, "sha256": sha, "checked_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+    doc = {"schema": "qc-v2", "file": final_name, "sha256": sha, "recipe": {"id": rec["id"], "code": rec["code"], "replaced": sorted(rec["replaces"])}, "checked_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
            "seconds": round(time.monotonic() - t0, 1), **summary, "loudness": meas, "checks": checks, "rules": table,
            "quiet_words": quiet, "caption_frames": cap_extra["frames"], "caption_arrival_frames": cap_extra["arrival_frames"],
            "caption_ocr": cap_extra["ocr_reads"], "final_words": hyp, "tick": tick, "ocr_unconfirmed": unconfirmed,

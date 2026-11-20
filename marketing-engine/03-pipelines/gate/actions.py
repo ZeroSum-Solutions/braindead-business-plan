@@ -16,7 +16,7 @@ from pathlib import Path
 
 from _lib.data import Store
 
-from . import core, envelope as env_mod, identity, ledger, sinks
+from . import core, envelope as env_mod, identity, ledger, release, sinks
 
 ACTIONS = {"handoff": "handoff", "send": "send"}
 
@@ -55,6 +55,13 @@ def run(store: Store, request: dict, *, action: str, base: Path | None = None, e
         except env_mod.EnvelopeError as exc:
             dec = core.Decision(False, action, [f"request cannot be bound: {exc}"], dry_run=not execute)
             ledger.audit(store, "gate.decision", "gate", None,
+                         {"allowed": False, "action": action, "reasons": dec.reasons, "dry_run": not execute},
+                         rehearsal=rehearsal)
+            return {"decision": dec.as_dict(), "receipt": None}
+        blocked = release.check(request, action=action, base=base, staged=pairs, rehearsal=rehearsal)
+        if blocked:
+            dec = core.Decision(False, action, [f"not releasable: {r}" for r in blocked], dry_run=not execute)
+            ledger.audit(store, "gate.decision", "gate", env_mod.short(env_mod.digest(env)),
                          {"allowed": False, "action": action, "reasons": dec.reasons, "dry_run": not execute},
                          rehearsal=rehearsal)
             return {"decision": dec.as_dict(), "receipt": None}

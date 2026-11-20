@@ -1,0 +1,134 @@
+{
+  "cutoff_at": "2026-11-20T11:05:32Z",
+  "dir": "input-snapshot",
+  "files": [
+    {
+      "append_only": true,
+      "bytes": 164160,
+      "rows": 75,
+      "sha256": "27f9da451f9ad978ea35112325243ecc33c7725b0fcd3084e1e8df2d89599db9",
+      "snapshot": "input-snapshot/data/_rehearsal/metrics.jsonl",
+      "source": "data/_rehearsal/metrics.jsonl",
+      "torn_tail_bytes": 0
+    },
+    {
+      "append_only": true,
+      "bytes": 17732,
+      "rows": 24,
+      "sha256": "aefc1f4dfd580b42b1c9072569f3d7f7478ad722c558193dfaf94aa7a2262bec",
+      "snapshot": "input-snapshot/data/_rehearsal/posts.jsonl",
+      "source": "data/_rehearsal/posts.jsonl",
+      "torn_tail_bytes": 0
+    },
+    {
+      "append_only": true,
+      "bytes": 22856,
+      "rows": 24,
+      "sha256": "f7bc9adbe1dca1ee55777d3ac294275553e5af3743e18ef675a05d0b30fec49c",
+      "snapshot": "input-snapshot/data/_rehearsal/specs.jsonl",
+      "source": "data/_rehearsal/specs.jsonl",
+      "torn_tail_bytes": 0
+    },
+    {
+      "append_only": true,
+      "bytes": 6526,
+      "rows": 10,
+      "sha256": "a904e47fcc12cfdc2765d51cf3bac31932186f357775d7df32b65de96170ff16",
+      "snapshot": "input-snapshot/data/_rehearsal/scripts.jsonl",
+      "source": "data/_rehearsal/scripts.jsonl",
+      "torn_tail_bytes": 0
+    },
+    {
+      "append_only": true,
+      "bytes": 3206,
+      "rows": 2,
+      "sha256": "bbca4fed40504c825912633589edb294f2d15fec881040796fc9606b20d8c012",
+      "snapshot": "input-snapshot/data/_rehearsal/experiments.jsonl",
+      "source": "data/_rehearsal/experiments.jsonl",
+      "torn_tail_bytes": 0
+    },
+    {
+      "append_only": true,
+      "bytes": 2514,
+      "rows": 3,
+      "sha256": "5ad22f1da65793d71c1350c73a9c5c1b913136bc6c43051564810684325728bf",
+      "snapshot": "input-snapshot/data/_rehearsal/reviews.jsonl",
+      "source": "data/_rehearsal/reviews.jsonl",
+      "torn_tail_bytes": 0
+    },
+    {
+      "append_only": true,
+      "bytes": 0,
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "snapshot": "input-snapshot/data/posts.jsonl",
+      "source": "data/posts.jsonl",
+      "torn_tail_bytes": 0
+    },
+    {
+      "append_only": true,
+      "bytes": 0,
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "snapshot": "input-snapshot/data/metrics.jsonl",
+      "source": "data/metrics.jsonl",
+      "torn_tail_bytes": 0
+    },
+    {
+      "append_only": true,
+      "bytes": 732640,
+      "rows": 45,
+      "sha256": "b285651f84ef58d35b9dff695582c888caf0d33022a330a125b0b1fb12820810",
+      "snapshot": "input-snapshot/data/scripts.jsonl",
+      "source": "data/scripts.jsonl",
+      "torn_tail_bytes": 0
+    },
+    {
+      "append_only": true,
+      "bytes": 0,
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "snapshot": "input-snapshot/data/renders.jsonl",
+      "source": "data/renders.jsonl",
+      "torn_tail_bytes": 0
+    },
+    {
+      "append_only": true,
+      "bytes": 17022,
+      "rows": 20,
+      "sha256": "44d203ef3b0b72554ecbc8cb72f46e4929b3f54ae6e8b4217b55e838326fce1f",
+      "snapshot": "input-snapshot/data/assets.jsonl",
+      "source": "data/assets.jsonl",
+      "torn_tail_bytes": 0
+    },
+    {
+      "append_only": true,
+      "bytes": 670236,
+      "rows": 644,
+      "sha256": "bc13516a84155eb5b925c226099e17416430cafaa6eaca40723d0faba3572dcc",
+      "snapshot": "input-snapshot/data/judgements.jsonl",
+      "source": "data/judgements.jsonl",
+      "torn_tail_bytes": 0
+    },
+    {
+      "append_only": true,
+      "bytes": 58113,
+      "rows": 88,
+      "sha256": "f09372b22fcfa4e7d2805e29282e896d5f7d6c5056b8bd0df61d0eea0d2e1c21",
+      "snapshot": "input-snapshot/data/aeo_checks.jsonl",
+      "source": "data/aeo_checks.jsonl",
+      "torn_tail_bytes": 0
+    },
+    {
+      "append_only": true,
+      "bytes": 0,
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "snapshot": "input-snapshot/data/approvals.jsonl",
+      "source": "data/approvals.jsonl",
+      "torn_tail_bytes": 0
+    }
+  ],
+  "method": "copied under the store writer lock; JSONL cut after the last complete row; every learning figure is computed from these copies",
+  "schema": "learn-input-snapshot-v1"
+}

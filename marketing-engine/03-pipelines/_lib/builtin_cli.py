@@ -13,6 +13,7 @@ import unittest
 from pathlib import Path
 
 from . import assets as assets_mod
+from . import footage as footage_mod
 from . import budget as budget_mod
 from . import db as db_mod
 from . import manifest as manifest_mod
@@ -175,6 +176,38 @@ def _assets_find(a) -> int:
     return 0 if rec else 1
 
 
+def _assets_show(a) -> int:
+    try:
+        if a.paths:
+            print("\n".join(footage_mod.paths_for(a.id)))
+        else:
+            _out(footage_mod.show(a.id))
+    except footage_mod.FootageError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 1
+    return 0
+
+
+def _assets_intake(a) -> int:
+    try:
+        spec = Path(a.spec) if a.spec else footage_mod.out_dir() / footage_mod.SPEC_NAME
+        _out(footage_mod.intake(spec, store=_store()))
+    except (footage_mod.FootageError, FileNotFoundError) as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 1
+    return 0
+
+
+def _assets_footage_verify(a) -> int:
+    try:
+        rep = footage_mod.verify()
+    except footage_mod.FootageError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 1
+    _out(rep)
+    return 0 if rep["ok"] else 1
+
+
 # ---- budget ------------------------------------------------------------------------------------
 def _budget_show(a) -> int:
     _out(budget_mod.summary(_store()))
@@ -316,7 +349,7 @@ def register_all(sub) -> None:
     c.add_argument("--rehearsal", action="store_true")
     c.set_defaults(func=_models_call)
 
-    p = add("assets", "asset index: register, rebuild assets/INDEX.json, verify, find")
+    p = add("assets", "asset index: register, rebuild assets/INDEX.json, verify, find, show, intake, footage-verify")
     s = p.add_subparsers(dest="sub", required=True)
     g = s.add_parser("register", help="index one file with its rights line")
     g.add_argument("path")
@@ -335,6 +368,15 @@ def register_all(sub) -> None:
     f.add_argument("--id")
     f.add_argument("--sha256")
     f.set_defaults(func=_assets_find)
+    w = s.add_parser("show", help="one footage record: an original with its current edit, or an edit with its originals")
+    w.add_argument("id", help="asset id, alias (clip-IMG_0285, edit-B-v3), file stem or SHA-256 prefix")
+    w.add_argument("--paths", action="store_true", help="print only the absolute file paths")
+    w.set_defaults(func=_assets_show)
+    w = s.add_parser("intake", help="copy phone footage and edits in, register them, write the footage index and rights")
+    w.add_argument("--spec", help="intake spec (default 07-outputs/phone-edits/intake-spec.json)")
+    w.set_defaults(func=_assets_intake)
+    s.add_parser("footage-verify", help="re-hash every footage original and edit against the footage index").set_defaults(
+        func=_assets_footage_verify)
 
     p = add("budget", "spend caps and ledger (02-stack/budget.json, data/spend.jsonl)")
     s = p.add_subparsers(dest="sub", required=True)

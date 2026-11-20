@@ -40,6 +40,10 @@ class Tmp(unittest.TestCase):
         patch = mock.patch.dict(os.environ, {"ZS_CODEX_SESSIONS": str(self.store)})
         patch.start()
         self.addCleanup(patch.stop)
+        # The CLI's unittest argv varies by launcher; opt fixtures into the existing test-only store hook.
+        patch = mock.patch.object(codegate, "_under_tests", return_value=True)
+        patch.start()
+        self.addCleanup(patch.stop)
 
     def session(self, out, model="gpt-6.1-sol", sandbox="read-only", complete=True, sid=None):
         """A fake Codex session store entry for a Sol review whose final message is `out` (the text after the `codex` marker).
@@ -1015,6 +1019,12 @@ class DaylibQcTests(Tmp):
 
 class PytestPartTests(Tmp):
     """P13-CL-4: a green pytest run is not proof that the tests a row needs ran."""
+    def setUp(self):
+        super().setUp()
+        patch = mock.patch.dict(os.environ, {"UV_CACHE_DIR": str(self.root / "uv-cache")})
+        patch.start()
+        self.addCleanup(patch.stop)
+
     def ctx(self):
         sh = ctxmod.Shared(self.root, "tpy")
         self.addCleanup(sh.close)

@@ -176,7 +176,8 @@ def pick_rising(keywords: list[dict], n: int = 5, relevance: dict | None = None)
             "recent": k["data"]["recent_7d"], "prior": k["data"].get("prior_21d"),
             "avg": k["data"]["prior_weekly_avg"], "url": k["source_url"],
             "rights": k["rights_note"], "mined": bool(k["data"].get("mined")),
-            "relevance": rel.get(k["id"])} for k in ranked[:n]]
+            "relevance": rel.get(k["id"]), "signal_kind": k["data"].get("signal_kind") or "news-mentions",
+            "demand": k["data"].get("search_demand")} for k in ranked[:n]]
     out.sort(key=lambda r: (-r["ratio"], r["term"]))      # chosen by fit, listed by size of the rise
     return out
 

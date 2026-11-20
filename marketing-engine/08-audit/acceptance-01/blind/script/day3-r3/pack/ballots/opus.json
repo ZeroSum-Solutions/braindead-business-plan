@@ -1,0 +1,222 @@
+{
+  "family": "anthropic",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "We just changed our minds about something big.",
+          "note": "It is a direct hook, not a rhetorical question, and the next lines say who is talking and which day this is. The first sentence alone does not say what changed."
+        },
+        "pacing_structure": {
+          "at": "Have you ever changed your mind on something you were sure about?",
+          "note": "The turn comes at 'Now we've reversed that.' The ending question is generic and does not tie to the canvas or to filming."
+        },
+        "phone_readability": {
+          "at": "It has to stay lightweight.",
+          "note": "The sentences are short and each fits one breath. The list 'websites, video and 3D, not only code for sites' is the longest unit and still easy to say."
+        },
+        "truthful_proof": {
+          "at": "The reversal is written down in our decisions file.",
+          "note": "Every claim maps to the given facts. The lightweight need is stated as a requirement and the marketing scope as a plan, and the decisions file is the named proof."
+        },
+        "visual_continuity": {
+          "at": "Now we've reversed that. It's part of the product.",
+          "note": "The join from 'we said we would never sell it' to the reversal is clean, and each paragraph follows from the last. No shots are planned, so the visual thread exists only in the words."
+        },
+        "voice": {
+          "at": "and we said we would never sell it",
+          "note": "The plain, candid admission gives a person, but most lines restate the facts with little point of view."
+        }
+      },
+      "last_third": "The closing lines name the decisions file as proof and preview the filming topic. They then end on a broad personal question instead of something specific to this build.",
+      "last_third_at": "Tomorrow, how we film these videos.",
+      "saw": "A spoken-only script of four short paragraphs that opens on a reversed decision, names the speaker as one of three friends on day three of 58, restates the canvas facts, names the decisions file, previews filming and ends with a question; it has no cut sheet or shot plan.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Welcome to day 3 of our build in public series!",
+          "note": "This is a throat-clearing welcome. It gives the viewer no reason to keep listening, which caps the score at 2."
+        },
+        "pacing_structure": {
+          "at": "Here is our plan.",
+          "note": "The turn is buried in the middle. The ending stacks a thank-you, a preview and a question, so it trails off."
+        },
+        "phone_readability": {
+          "at": "We want it lightweight.",
+          "note": "The sentences are short and easy to say. The repeated 'We want' pattern is easy to follow by ear."
+        },
+        "truthful_proof": {
+          "at": "Today we changed our minds about our canvas",
+          "note": "'Today' is not in the facts. The rest is accurate, and the decisions file is named as the record."
+        },
+        "visual_continuity": {
+          "at": "Thanks for being part of our journey.",
+          "note": "This line jumps from the plan into stock sign-off tone and breaks the thread."
+        },
+        "voice": {
+          "at": "Thanks for being part of our journey.",
+          "note": "This is a corporate closing line, and the plan reads as benefit bullets, which caps voice at 2."
+        }
+      },
+      "last_third": "The last third fades into a stock thank-you and a generic question about what the tool should do for the viewer.",
+      "last_third_at": "What should a tool like this do for you?",
+      "saw": "A spoken-only script that opens with a welcome to day 3, introduces the three friends, states the canvas reversal and the decisions file, lists the plan as three 'We want' lines, thanks the viewer and asks what a tool like this should do.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 4,
+        "truthful_proof": 3,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Stop scrolling. Here is the truth nobody tells you",
+          "note": "A stock hook plus a cliché caps the score at 2. The topic and the speaker arrive only later."
+        },
+        "pacing_structure": {
+          "at": "Here is one true thing. We reversed a decision.",
+          "note": "There is a clear setup and turn. The ending is a moral and a question rather than a payoff."
+        },
+        "phone_readability": {
+          "at": "A tool we made only for ourselves, a drawing and planning canvas that we said we would never sell, is now part of the product.",
+          "note": "Most lines are short, but this sentence nests two clauses and is hard to say in one breath."
+        },
+        "truthful_proof": {
+          "at": "We wrote the change down in our decisions file.",
+          "note": "The facts are accurate, and the plan is stated as a plan. It omits that the team uses the canvas to market itself, and the day count and series length are missing."
+        },
+        "visual_continuity": {
+          "at": "Whatever you are building, say so when you were wrong.",
+          "note": "The tone jumps between a motivational maxim and a factual report. The opening moral and this closing moral could both be removed without leaving a gap."
+        },
+        "voice": {
+          "at": "changing your mind is not failure. It is the work.",
+          "note": "This is interchangeable self-help phrasing, not one founder's view."
+        }
+      },
+      "last_third": "The last third moves from the plan into generic advice and a broad question. It does not land on the specific reversal or the next topic.",
+      "last_third_at": "What have you changed your mind about?",
+      "saw": "A spoken-only script that opens with 'Stop scrolling' and a maxim about changing your mind, introduces the three friends, states the canvas reversal, the decisions file and the plan, and ends with advice and a question.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 3,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Our test app became the product.",
+          "note": "The first line states the one true thing, over a close shot of the log. The speaker is named in line two, and 'Day 3' is only on screen, not spoken."
+        },
+        "pacing_structure": {
+          "at": "Tomorrow, a Thanksgiving look at how we film. What do you think we film with?",
+          "note": "The turn comes at 'Then, the same day, we reversed that.' The ending question ties directly to the next topic."
+        },
+        "phone_readability": {
+          "at": "Study and testing only, never sold.",
+          "note": "The short fragments are easy to say and to follow by ear. A few are clipped enough to feel slightly telegraphic."
+        },
+        "truthful_proof": {
+          "at": "Then, the same day, we reversed that.",
+          "note": "The log on screen is concrete proof. However, 'the same day', the 2026-11-17 dates and 'Thanksgiving' go beyond the given facts, and 'become lightweight' changes the fact 'stay lightweight'."
+        },
+        "visual_continuity": {
+          "at": "close shot of the two log entries with the same date in frame",
+          "note": "This is a reference beat to keep: the spoken claim is proved by the frame under it. Every cut maps to the line it sits under."
+        },
+        "voice": {
+          "at": "Both notes carry the same date.",
+          "note": "The dry, evidence-first detail has some character, but the fragment style stays fairly neutral."
+        }
+      },
+      "last_third": "The last third is the shot plan, which closes on the builder turning to camera for the ending question. It is specific and filmable.",
+      "last_third_at": "Builder at the laptop turning to the camera for the ending",
+      "saw": "A full production sheet with metadata, a hook frame, an 11-line script, a timed cut sheet, on-screen text, an ending line, a caption, a pre-post checklist and a six-shot plan built around the decision log on a laptop screen.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 3,
+        "visual_continuity": 5,
+        "voice": 3
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "it's a game-changer for us.",
+          "note": "Hype in the first sentence works as a stock hook, and the opening does not say what the decision is."
+        },
+        "pacing_structure": {
+          "at": "Now it's part of the product.",
+          "note": "The turn is clear here. The ending question ties back to the reversal, which works."
+        },
+        "phone_readability": {
+          "at": "Would you have kept it private?",
+          "note": "The sentences are short and conversational and easy to say aloud."
+        },
+        "truthful_proof": {
+          "at": "it's a game-changer for us",
+          "note": "An unsupported superlative caps the score at 2. 'Any business' also overreaches the facts."
+        },
+        "visual_continuity": {
+          "at": "This is where we show the real work.",
+          "note": "This line promises real work, but no work is shown, so the thread from promise to content is thin."
+        },
+        "voice": {
+          "at": "we swore we'd never sell",
+          "note": "This is casual and personal, but the hype line pulls it toward a brand voice."
+        }
+      },
+      "last_third": "The last third names the decisions file and previews filming. It then asks a question tied to the actual reversal, which is the strongest part of this item.",
+      "last_third_at": "Would you have kept it private?",
+      "saw": "A spoken-only script that opens on a 'huge decision' called a game-changer, introduces the friends without a day count or series length, states the canvas reversal, the plan and the decisions file, previews filming and ends with a question.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 3
+      }
+    }
+  },
+  "judge": "opus",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 76.404
+  },
+  "modality": "text",
+  "model": "claude-opus-5-5",
+  "pack_id": "run-script-84563f16",
+  "pack_sha256": "61956a25f3e371b28891835c8692016b9815868feabeb87ea333fade615f58cf",
+  "ranking": [
+    "D",
+    "A",
+    "E",
+    "B",
+    "C"
+  ],
+  "run_id": "judge-20261120T071611Z-7c158b"
+}

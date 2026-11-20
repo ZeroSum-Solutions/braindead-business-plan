@@ -1,7 +1,7 @@
 {
   "ai_generated": false,
   "approval_ref": null,
-  "content_digest": "7b34d526295d53761c4e8537d84baa2a4e5371ad625a35cbf55bce50e797c8bc",
+  "content_digest": "a361606efa3bc2833840daa6744266e4f93960344c1fd9b8987e512ab8e81f03",
   "counts": {
     "aeo": 3,
     "ideas": 10,
@@ -9,7 +9,7 @@
     "rising": 5,
     "signals": 5
   },
-  "created_at": "2026-11-20T04:09:09Z",
+  "created_at": "2026-11-20T07:17:37Z",
   "digest_version": "digest-v1.0.0",
   "higgsfield": [],
   "idea_rejects": 0,
@@ -57,19 +57,19 @@
   "notes": [],
   "outputs": [
     {
-      "bytes": 45143,
+      "bytes": 45787,
       "path": "digest.json",
-      "sha256": "2943c0a6a36937089020e02b583c43c79b611a0d33a73e4c68dd0ddff8429aa1"
+      "sha256": "8d4b33e31b2182877f082b535cc41d4a837e3509bd2c241ef69ab40c782938f3"
     },
     {
-      "bytes": 15519,
+      "bytes": 16306,
       "path": "digest.md",
-      "sha256": "a4113e502587b08953a28e09db63fb2a7801decc278916355ab0cbf8e64683c1"
+      "sha256": "86359e60982c9e8fcdf6ad76b1237e486179d96716c2b26867089be0d7f56c9d"
     },
     {
-      "bytes": 244412,
+      "bytes": 245294,
       "path": "digest.html",
-      "sha256": "3ae65d5ecd0b72998b9efd1c998304c36259f10d4a9db05726f4b4d19b4647c1"
+      "sha256": "d13d17b9e04cd3aacdac3b4ee46c06e641f66c2f6319769a53a4d003222d4167"
     },
     {
       "bytes": 715,
@@ -99,7 +99,7 @@
     "scope": "internal note to the team. Never posted.",
     "source": "Rows written by `engine intel run` from public YouTube feeds, Hacker News counts, public blog feeds and our own site files"
   },
-  "run_id": "digest-20261120T040909Z-d5d2b7",
+  "run_id": "digest-20261120T071633Z-6eb409",
   "schema_version": 1,
   "tools": {},
   "week_of": "2026-11-16"

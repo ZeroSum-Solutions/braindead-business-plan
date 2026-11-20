@@ -119,10 +119,12 @@ def line_span(edl: dict, ln: str):
     return (ws[0]["s"], ws[-1]["e"]) if ws else None
 
 
-def make_plan(day: int, total: int, edl: dict, hook: str, question: str) -> dict:
+def make_plan(day: int, total: int, edl: dict, hook: str, question: str, recipe: dict | None = None,
+              boxes: bool = True) -> dict:
     """The blocks of one daily-v1 render. day-label, hook-title, word-caption and end-question run in every cut; the
     timeline and checklist sit on the script lines they match (L3, L4 to L5), above y 850, and are left out when a
-    line is not in the cut."""
+    line is not in the cut. Their text is fixed ("Our daily loop", "Checks we ran"), so they go in only when `boxes`
+    is true: the acceptance script by default, another lane only when its script says `"boxes": true`."""
     import math
     dur = math.floor(edl["duration"] * 1000) / 1000
     from .edl import caption_cues
@@ -130,6 +132,10 @@ def make_plan(day: int, total: int, edl: dict, hook: str, question: str) -> dict
     last_cue = max(c["e"] for c in cues)
     l7_start = [w for w in edl["words"] if w["line"] == edl["words"][-1]["line"]][0]["s"]
     q_start = round(max(3.0, l7_start - 0.1), 3)
+    if recipe and recipe["id"] != "daily":
+        from . import recipes as rcp
+        return {"template": "daily-v1", "day": day, "total": total, "duration": dur, "hook": hook, "captions": cues,
+                "recipe": recipe["id"], "blocks": rcp.plan_blocks(recipe, dur=dur, last_cue_e=last_cue, q_start=q_start, question=question)}
     blocks = [
         {"block": "day-label", "start": 0, "dur": dur},
         {"block": "hook-title", "start": 0, "dur": 2.6},
@@ -145,11 +151,11 @@ def make_plan(day: int, total: int, edl: dict, hook: str, question: str) -> dict
         d = math.floor((en - st) * 1000) / 1000
         return (st, d) if d >= floor_s else None
 
-    t = slot("L3", 0.3)
+    t = slot("L3", 0.3) if boxes else None
     if t:
         blocks.append({"block": "timeline", "start": t[0], "dur": t[1], "vars": {"title": "Our daily loop", "steps": TIMELINE_STEPS}})
     t4, t5 = line_span(edl, "L4"), line_span(edl, "L5")
-    if t4 and t5:
+    if boxes and t4 and t5:
         st = round(t4[0], 3)
         d = math.floor((min(t5[1] + 0.3, q_start - 0.1) - st) * 1000) / 1000
         if d >= 2.0:
@@ -240,8 +246,8 @@ def trim_chunk_ends(html_text: str) -> str:
 BLOCK_PATCHES = (
     ("chunks.forEach((ch, ci) => {", "let prevEnd = 0;\nchunks.forEach((ch, ci) => {"),
     ("const t0 = Math.max(0, ch[0].s - GAP);", "const t0 = Math.max(0, ch[0].s - GAP, prevEnd);"),
-    ("MB.focus(tl, el, t0, { y: 24, blur: 10, d: 0.45, from: ci === 0 ? 0.5 : 0 });",
-     "const ed = Math.min(0.45, Math.max(0.1, t1 - t0)); MB.focus(tl, el, t0, { y: 24, blur: 10, d: ed, from: ci === 0 ? 0.5 : 0 });"),
+    ("MB.focus(tl, el, t0, { y: 24, blur: 3, d: 0.45, from: ci === 0 ? 0.9 : 0 });",
+     "const ed = Math.min(0.45, Math.max(0.1, t1 - t0)); MB.focus(tl, el, t0, { y: 24, blur: 3, d: ed, from: ci === 0 ? 0.9 : 0 });"),
     ("if (nextStart !== null) tl.to(el, { opacity: 0, y: -12, duration: 0.14, ease: BRAND.motion.ease_exit /*exit*/ }, Math.max(t1, nextStart - 0.14));",
      "if (nextStart !== null) { const exitAt = Math.max(t1, nextStart - 0.14, t0 + ed); tl.to(el, { opacity: 0, y: -12, duration: 0.14, ease: BRAND.motion.ease_exit /*exit*/ }, exitAt); prevEnd = exitAt + 0.14; }"),
 )

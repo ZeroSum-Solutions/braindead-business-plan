@@ -43,8 +43,8 @@ def o_files(O: Path) -> list[Path]:
     return out
 
 
-def a_files(root: Path) -> list[Path]:
-    A = root / "08-audit" / ACCEPT
+def a_files(root: Path, name: str = ACCEPT) -> list[Path]:
+    A = root / "08-audit" / name
     out = []
     for name in ("scorecard.md", "astra-scorecard.md", "decisions.jsonl"):
         if (A / name).is_file():
@@ -131,9 +131,10 @@ def render(O: Path, files: list[dict], evidence: list[dict], digest: str, summar
     for e in files:
         groups.setdefault(group(e["path"]), []).append(e)
     names = [g for g in GROUP_ORDER if g in groups] + sorted(g for g in groups if g not in GROUP_ORDER)
+    title = html.escape(O.name.replace("-", " ").title()) + " review"
     parts = [f"<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content=\"width=device-width,initial-scale=1\">"
-             f"<title>Acceptance 01 review</title><style>{CSS}</style></head><body><main>",
-             "<h1>Acceptance 01 review</h1>",
+             f"<title>{title}</title><style>{CSS}</style></head><body><main>",
+             f"<h1>{title}</h1>",
              "<p class=lede>Every example output, by relative path and SHA-256. Open this page from the folder it sits in. "
              "It needs no network, no script and no server. Footage is rehearsal footage, labelled internal rehearsal.</p>"]
     tiles = [(str(len(files)), "output files"), (_fmt(sum(e["bytes"] for e in files)), "total size"), (digest[:12], "outputs digest")]
@@ -168,15 +169,16 @@ def render(O: Path, files: list[dict], evidence: list[dict], digest: str, summar
     return "".join(parts)
 
 
-def build(root: Path, phase: int = 1, summary: dict | None = None, waiting: list[dict] | None = None) -> dict:
+def build(root: Path, phase: int = 1, summary: dict | None = None, waiting: list[dict] | None = None,
+          *, name: str = ACCEPT) -> dict:
     root = Path(root)
-    O = root / "07-outputs" / ACCEPT
+    O = root / "07-outputs" / name
     O.mkdir(parents=True, exist_ok=True)
     files = [entry(O, p) for p in o_files(O)]
     digest = o_digest(files)
-    evidence = [entry(O, p) for p in a_files(root)] if phase >= 2 else []
+    evidence = [entry(O, p) for p in a_files(root, name)] if phase >= 2 else []
     if summary is None and phase >= 2:
-        sp = root / "08-audit" / ACCEPT / "score.json"
+        sp = root / "08-audit" / name / "score.json"
         if sp.is_file():
             try:
                 summary = json.loads(sp.read_text(encoding="utf-8"))
@@ -184,7 +186,7 @@ def build(root: Path, phase: int = 1, summary: dict | None = None, waiting: list
                 summary = None
     if waiting is None:
         waiting = []
-        dp = root / "08-audit" / ACCEPT / "decisions.jsonl"
+        dp = root / "08-audit" / name / "decisions.jsonl"
         if dp.is_file():
             for ln in dp.read_text(encoding="utf-8").splitlines():
                 try:
@@ -193,12 +195,12 @@ def build(root: Path, phase: int = 1, summary: dict | None = None, waiting: list
                     continue
                 if r.get("kind") in ("outstanding", "external"):
                     waiting.append(r)
-    manifest = {"schema": "review-manifest-v1", "acceptance": ACCEPT, "base": f"07-outputs/{ACCEPT}", "phase": phase,
+    manifest = {"schema": "review-manifest-v1", "acceptance": name, "base": f"07-outputs/{name}", "phase": phase,
                 "o_digest": digest, "file_count": len(files), "files": files, "evidence": evidence,
                 "note": "paths are relative to the folder holding review.html; ../../ reaches the repo root evidence"}
     atomic_write_json(O / "manifest.json", manifest)
     atomic_write_bytes(O / "review.html", render(O, files, evidence, digest, summary, waiting).encode("utf-8"))
-    return check(root)
+    return check(root, name)
 
 
 _CSS_LOAD = re.compile(r"""url\(\s*['"]?\s*([^'")\s]+)|@import\s+['"]([^'"]+)""", re.I)
@@ -263,10 +265,10 @@ class _Links(HTMLParser):
             self._css(data)
 
 
-def check(root: Path) -> dict:
-    """Read the page and the manifest back from disk and prove every link."""
+def check(root: Path, name: str = ACCEPT) -> dict:
+    """Read the page and the manifest back from disk and prove every link. `name` is the --run name (default acceptance-01)."""
     root = Path(root)
-    O = root / "07-outputs" / ACCEPT
+    O = root / "07-outputs" / name
     page, man = O / "review.html", O / "manifest.json"
     res = {"page": rel_to(root, page) if page.exists() else None, "ok": False, "links": 0, "resolved": 0, "hash_ok": 0,
            "bad": [], "unlinked": [], "external": [], "scripts": 0}
@@ -309,7 +311,7 @@ def check(root: Path) -> dict:
         linked.add(href)
     res["unlinked"] = sorted(set(by_path) - linked)[:20]
     if int(manifest.get("phase") or 0) >= 2:                 # phase 2 must list every evidence file the run wrote
-        need = {rel_to(O, q) for q in a_files(root)}
+        need = {rel_to(O, q) for q in a_files(root, name)}
         ev = {e.get("path") for e in manifest.get("evidence", [])}
         if not need or need - ev:
             res["bad"].append(f"evidence files missing from the phase-2 index: {sorted(need - ev)[:3] or 'none listed'}")

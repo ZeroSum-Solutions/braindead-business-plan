@@ -151,7 +151,7 @@ _TABLES: list[Table] = [
     Table("approvals", "apr", (
         S("gate", req=True, enum="post|send|spend|claim|rights|name_price|code"),
         S("digest", req=True), S("approver", req=True),
-        S("carrier", req=True, enum="slack_thread|plane_comment"),
+        S("carrier", req=True, enum="slack_thread|plane_comment|mausbot_card"),
         S("decision", req=True, enum="approve|reject|revoke"),
         T("approved_at", req=True), T("expires_at"), T("consumed_at"), S("destination"),
         S("status", enum="active|consumed|expired|revoked|void"), S("target_ref"),

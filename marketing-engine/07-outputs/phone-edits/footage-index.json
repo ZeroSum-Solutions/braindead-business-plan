@@ -1,0 +1,759 @@
+{
+  "clips": [
+    {
+      "alias": "clip-IMG_0284",
+      "bytes": 57674312,
+      "captured_utc": "2026-11-18T03:30:09.000000Z",
+      "derived_edit_aliases": [
+        "edit-C-hook-15s"
+      ],
+      "file": "IMG_0284.MOV",
+      "id": "ast_c33d681eb6701fa0b0e1",
+      "kind": "original",
+      "path": "../../../zs-agent-business/marketing-engine/assets/raw/2026-11-17/IMG_0284.MOV",
+      "probe": {
+        "audio_codec": "aac",
+        "color_transfer": "arib-std-b67",
+        "container_creation_time": "2026-11-18T03:30:09.000000Z",
+        "duration_s": 27.738,
+        "fps": 30.0,
+        "height": 1920,
+        "video_codec": "hevc",
+        "width": 1080
+      },
+      "sha256": "89cb8fa5b3ac1cb92afc8e5e175886722d3389dc31fcde3b3ca47ccb0ba127be",
+      "source_date": "2026-11-17",
+      "source_file": "/Users/zero-suminc./Downloads/IMG_0284.MOV",
+      "stem": "IMG_0284",
+      "summary": "Nov 17 kickoff, 28 s portrait: Devin alone says the 58-day goal and plans b-roll cuts."
+    },
+    {
+      "alias": "clip-IMG_0285",
+      "bytes": 82211724,
+      "captured_utc": "2026-11-18T03:31:11.000000Z",
+      "derived_edit_aliases": [
+        "edit-B-v1",
+        "edit-B-v2",
+        "edit-B-v3",
+        "edit-C-hook-15s"
+      ],
+      "file": "IMG_0285.MOV",
+      "id": "ast_9471a7329c6d29c3ad8d",
+      "kind": "original",
+      "path": "../../../zs-agent-business/marketing-engine/assets/raw/2026-11-17/IMG_0285.MOV",
+      "probe": {
+        "audio_codec": "aac",
+        "color_transfer": "arib-std-b67",
+        "container_creation_time": "2026-11-18T03:31:11.000000Z",
+        "duration_s": 39.542,
+        "fps": 30.0,
+        "height": 1920,
+        "video_codec": "hevc",
+        "width": 1080
+      },
+      "sha256": "62fa5ac4c88ed153fa0e6f529a98bd95361bd8c2e8a1a1149713443ef8d9483b",
+      "source_date": "2026-11-17",
+      "source_file": "/Users/zero-suminc./Downloads/IMG_0285.MOV",
+      "stem": "IMG_0285",
+      "summary": "Nov 17 kickoff at the table, 40 s portrait: Devin introduces Meagan and Alex and says the 58-day goal."
+    },
+    {
+      "alias": "clip-IMG_0286",
+      "bytes": 29549573,
+      "captured_utc": "2026-11-18T03:32:43.000000Z",
+      "derived_edit_aliases": [
+        "edit-B-v1",
+        "edit-B-v2",
+        "edit-B-v3"
+      ],
+      "file": "IMG_0286.MOV",
+      "id": "ast_90227728ba11b4910660",
+      "kind": "original",
+      "path": "../../../zs-agent-business/marketing-engine/assets/raw/2026-11-17/IMG_0286.MOV",
+      "probe": {
+        "audio_codec": "aac",
+        "color_transfer": "arib-std-b67",
+        "container_creation_time": "2026-11-18T03:32:43.000000Z",
+        "duration_s": 20.925,
+        "fps": 120.0,
+        "height": 1080,
+        "video_codec": "hevc",
+        "width": 1920
+      },
+      "sha256": "7596312c8395a72f498e0dc5ca35a7bf8ad4f371517c9fa745b24be4984e0329",
+      "source_date": "2026-11-17",
+      "source_file": "/Users/zero-suminc./Downloads/IMG_0286.MOV",
+      "stem": "IMG_0286",
+      "summary": "Nov 17 kickoff, 21 s landscape at 120 fps: 'You want to direct our social media campaign?' and 'I'm caught off guard'."
+    },
+    {
+      "alias": "clip-IMG_0306",
+      "bytes": 65023005,
+      "captured_utc": "2026-11-19T18:05:13.000000Z",
+      "derived_edit_aliases": [
+        "edit-A-take-5"
+      ],
+      "file": "IMG_0306.MOV",
+      "id": "ast_f3dd7cbab35e9d4d174f",
+      "kind": "original",
+      "path": "../../../zs-agent-business/marketing-engine/assets/raw/2026-11-19/IMG_0306.MOV",
+      "probe": {
+        "audio_codec": "aac",
+        "color_transfer": "arib-std-b67",
+        "container_creation_time": "2026-11-19T18:05:13.000000Z",
+        "duration_s": 28.84,
+        "fps": 30.0,
+        "height": 1920,
+        "video_codec": "hevc",
+        "width": 1080
+      },
+      "sha256": "105fd0e8cb8571fd242c24a8bdaf37f7c89562670acb32eedb80ec842e3e1906",
+      "source_date": "2026-11-19",
+      "source_file": "/Users/zero-suminc./Downloads/IMG_0306.MOV",
+      "stem": "IMG_0306",
+      "summary": "Nov 19 pre-call take 1, 29 s: Devin says he has a call with a warm lead who owns a greeting card company."
+    },
+    {
+      "alias": "clip-IMG_0307",
+      "bytes": 40929949,
+      "captured_utc": "2026-11-19T18:05:44.000000Z",
+      "derived_edit_aliases": [
+        "edit-A-take-5"
+      ],
+      "file": "IMG_0307.MOV",
+      "id": "ast_e7b48c9613a0b900a391",
+      "kind": "original",
+      "path": "../../../zs-agent-business/marketing-engine/assets/raw/2026-11-19/IMG_0307.MOV",
+      "probe": {
+        "audio_codec": "aac",
+        "color_transfer": "arib-std-b67",
+        "container_creation_time": "2026-11-19T18:05:44.000000Z",
+        "duration_s": 18.203,
+        "fps": 30.0,
+        "height": 1920,
+        "video_codec": "hevc",
+        "width": 1080
+      },
+      "sha256": "62a8e1f3decac8031a0ea218cc677caee2c87f5b3e4cac237e099efd1d20ac18",
+      "source_date": "2026-11-19",
+      "source_file": "/Users/zero-suminc./Downloads/IMG_0307.MOV",
+      "stem": "IMG_0307",
+      "summary": "Nov 19 pre-call take 2, 18 s."
+    },
+    {
+      "alias": "clip-IMG_0308",
+      "bytes": 56587286,
+      "captured_utc": "2026-11-19T18:06:33.000000Z",
+      "derived_edit_aliases": [
+        "edit-A-take-5"
+      ],
+      "file": "IMG_0308.MOV",
+      "id": "ast_2f240fe9d2a0c9bd0508",
+      "kind": "original",
+      "path": "../../../zs-agent-business/marketing-engine/assets/raw/2026-11-19/IMG_0308.MOV",
+      "probe": {
+        "audio_codec": "aac",
+        "color_transfer": "arib-std-b67",
+        "container_creation_time": "2026-11-19T18:06:33.000000Z",
+        "duration_s": 28.172,
+        "fps": 30.0,
+        "height": 1920,
+        "video_codec": "hevc",
+        "width": 1080
+      },
+      "sha256": "32cf4dbcce78a56fbea70d53e7e2532736698134103136020c428e15c0ecf67c",
+      "source_date": "2026-11-19",
+      "source_file": "/Users/zero-suminc./Downloads/IMG_0308.MOV",
+      "stem": "IMG_0308",
+      "summary": "Nov 19 pre-call take 3, 28 s: adds 1,500 cards, 19 years and the Publisher format problem."
+    },
+    {
+      "alias": "clip-IMG_0309",
+      "bytes": 224222659,
+      "captured_utc": "2026-11-19T18:07:02.000000Z",
+      "derived_edit_aliases": [
+        "edit-A-take-5",
+        "edit-B-v1",
+        "edit-B-v2",
+        "edit-B-v3"
+      ],
+      "file": "IMG_0309.MOV",
+      "id": "ast_d0d84c9c64b27eabd82b",
+      "kind": "original",
+      "path": "../../../zs-agent-business/marketing-engine/assets/raw/2026-11-19/IMG_0309.MOV",
+      "probe": {
+        "audio_codec": "aac",
+        "color_transfer": "arib-std-b67",
+        "container_creation_time": "2026-11-19T18:07:02.000000Z",
+        "duration_s": 112.527,
+        "fps": 30.0,
+        "height": 1920,
+        "video_codec": "hevc",
+        "width": 1080
+      },
+      "sha256": "05c96ea8bc532c1dcc50ef9bc68d23ea25099ed463c6f5f2ee7dafb70b2a438c",
+      "source_date": "2026-11-19",
+      "source_file": "/Users/zero-suminc./Downloads/IMG_0309.MOV",
+      "stem": "IMG_0309",
+      "summary": "Nov 19 pre-call take 5, 113 s: the long take, including 'I'm worse in person' and 'wish me luck'."
+    },
+    {
+      "alias": "clip-IMG_0310",
+      "bytes": 221675790,
+      "captured_utc": "2026-11-19T18:09:39.000000Z",
+      "derived_edit_aliases": [
+        "edit-A-take-5",
+        "edit-B-v1",
+        "edit-B-v2",
+        "edit-B-v3"
+      ],
+      "file": "IMG_0310.MOV",
+      "id": "ast_f2b939e5e11293ec5977",
+      "kind": "original",
+      "path": "../../../zs-agent-business/marketing-engine/assets/raw/2026-11-19/IMG_0310.MOV",
+      "probe": {
+        "audio_codec": "aac",
+        "color_transfer": "arib-std-b67",
+        "container_creation_time": "2026-11-19T18:09:39.000000Z",
+        "duration_s": 111.193,
+        "fps": 30.0,
+        "height": 1920,
+        "video_codec": "hevc",
+        "width": 1080
+      },
+      "sha256": "d83376466bbac70cf0e634865e05561991317c92be90227a5b641ba278d85643",
+      "source_date": "2026-11-19",
+      "source_file": "/Users/zero-suminc./Downloads/IMG_0310.MOV",
+      "stem": "IMG_0310",
+      "summary": "Nov 19 pre-call take 4, 111 s: four minutes before the call."
+    },
+    {
+      "alias": "clip-IMG_0311",
+      "bytes": 53008949,
+      "captured_utc": "2026-11-19T19:03:11.000000Z",
+      "derived_edit_aliases": [
+        "edit-A-take-5",
+        "edit-B-v1",
+        "edit-B-v2",
+        "edit-B-v3",
+        "edit-C-hook-15s"
+      ],
+      "file": "IMG_0311.MOV",
+      "id": "ast_ce90a145de313775db18",
+      "kind": "original",
+      "path": "../../../zs-agent-business/marketing-engine/assets/raw/2026-11-19/IMG_0311.MOV",
+      "probe": {
+        "audio_codec": "aac",
+        "color_transfer": "arib-std-b67",
+        "container_creation_time": "2026-11-19T19:03:11.000000Z",
+        "duration_s": 25.972,
+        "fps": 30.0,
+        "height": 1920,
+        "video_codec": "hevc",
+        "width": 1080
+      },
+      "sha256": "4f06afa0ada330c36fa922f85d5a02e9658d8cec7a4178a24de47a34c8635178",
+      "source_date": "2026-11-19",
+      "source_file": "/Users/zero-suminc./Downloads/IMG_0311.MOV",
+      "stem": "IMG_0311",
+      "summary": "Nov 19 after the call, 26 s: 'Oh my gosh, that was terrible. I need some professional help.' The call itself is not recorded."
+    }
+  ],
+  "edits": [
+    {
+      "alias": "edit-A-take-5",
+      "build_script": "/private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/phone/edit.py",
+      "build_script_sha256": "0e8fa90b5c74c80843cebb2fb9df55901586ccae79742cea331190b2b36ec434",
+      "built_at": "2026-11-20T02:40:49+00:00",
+      "bytes": 47765864,
+      "current": true,
+      "family": "A",
+      "file": "A-take-5.mp4",
+      "id": "ast_77e029a8a95cd43e45de",
+      "kind": "edit",
+      "note": "Five takes of the same intro, then the verdict. Cards: AFTER THE CALL, 56 DAYS LEFT.",
+      "path": "07-outputs/phone-edits/A-take-5.mp4",
+      "probe": {
+        "audio_codec": "aac",
+        "color_transfer": "arib-std-b67",
+        "container_creation_time": null,
+        "duration_s": 45.7,
+        "fps": 30.0,
+        "height": 1920,
+        "video_codec": "h264",
+        "width": 1080
+      },
+      "segments": [
+        {
+          "clip_id": "ast_f3dd7cbab35e9d4d174f",
+          "clip_stem": "IMG_0306",
+          "end_s": 4.8,
+          "start_s": 0.9
+        },
+        {
+          "clip_id": "ast_e7b48c9613a0b900a391",
+          "clip_stem": "IMG_0307",
+          "end_s": 10.3,
+          "start_s": 3.6
+        },
+        {
+          "clip_id": "ast_2f240fe9d2a0c9bd0508",
+          "clip_stem": "IMG_0308",
+          "end_s": 9.4,
+          "start_s": 3.1
+        },
+        {
+          "clip_id": "ast_f2b939e5e11293ec5977",
+          "clip_stem": "IMG_0310",
+          "end_s": 7.8,
+          "start_s": 3.3
+        },
+        {
+          "clip_id": "ast_d0d84c9c64b27eabd82b",
+          "clip_stem": "IMG_0309",
+          "end_s": 8.9,
+          "start_s": 1.4
+        },
+        {
+          "clip_id": "ast_d0d84c9c64b27eabd82b",
+          "clip_stem": "IMG_0309",
+          "end_s": 110.8,
+          "start_s": 106.0
+        },
+        {
+          "clip_id": "ast_ce90a145de313775db18",
+          "clip_stem": "IMG_0311",
+          "end_s": 4.7,
+          "start_s": 0.0
+        },
+        {
+          "clip_id": "ast_ce90a145de313775db18",
+          "clip_stem": "IMG_0311",
+          "end_s": 10.4,
+          "start_s": 6.7
+        }
+      ],
+      "sha256": "fc4b2328160a6815f8e2cc514d0e3cc793a42605fa40da583a411e551d3b8375",
+      "source_clip_ids": [
+        "ast_f3dd7cbab35e9d4d174f",
+        "ast_e7b48c9613a0b900a391",
+        "ast_2f240fe9d2a0c9bd0508",
+        "ast_d0d84c9c64b27eabd82b",
+        "ast_f2b939e5e11293ec5977",
+        "ast_ce90a145de313775db18"
+      ],
+      "superseded_by": null,
+      "title": "A, comedy: Take 5",
+      "version": 1
+    },
+    {
+      "alias": "edit-B-v1",
+      "build_script": "/private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/phone/edit.py",
+      "build_script_sha256": "0e8fa90b5c74c80843cebb2fb9df55901586ccae79742cea331190b2b36ec434",
+      "built_at": "2026-11-20T02:42:06+00:00",
+      "bytes": 72079385,
+      "current": false,
+      "family": "B",
+      "file": "B-56-days-left.mp4",
+      "id": "ast_fe8a20379facb52537c8",
+      "kind": "edit",
+      "note": "First cut of the story. Same segments in v1, v2 and v3; v2 and v3 only change the caption and grade treatment.",
+      "path": "07-outputs/phone-edits/B-56-days-left.mp4",
+      "probe": {
+        "audio_codec": "aac",
+        "color_transfer": "arib-std-b67",
+        "container_creation_time": null,
+        "duration_s": 67.3,
+        "fps": 30.0,
+        "height": 1920,
+        "video_codec": "h264",
+        "width": 1080
+      },
+      "segments": [
+        {
+          "clip_id": "ast_ce90a145de313775db18",
+          "clip_stem": "IMG_0311",
+          "end_s": 4.7,
+          "start_s": 0.0
+        },
+        {
+          "clip_id": "ast_9471a7329c6d29c3ad8d",
+          "clip_stem": "IMG_0285",
+          "end_s": 7.9,
+          "start_s": 2.8
+        },
+        {
+          "clip_id": "ast_9471a7329c6d29c3ad8d",
+          "clip_stem": "IMG_0285",
+          "end_s": 10.3,
+          "start_s": 8.0
+        },
+        {
+          "clip_id": "ast_9471a7329c6d29c3ad8d",
+          "clip_stem": "IMG_0285",
+          "end_s": 25.3,
+          "start_s": 17.6
+        },
+        {
+          "clip_id": "ast_9471a7329c6d29c3ad8d",
+          "clip_stem": "IMG_0285",
+          "end_s": 30.5,
+          "start_s": 27.9
+        },
+        {
+          "clip_id": "ast_90227728ba11b4910660",
+          "clip_stem": "IMG_0286",
+          "end_s": 18.8,
+          "start_s": 8.2
+        },
+        {
+          "clip_id": "ast_f2b939e5e11293ec5977",
+          "clip_stem": "IMG_0310",
+          "end_s": 7.8,
+          "start_s": 3.3
+        },
+        {
+          "clip_id": "ast_f2b939e5e11293ec5977",
+          "clip_stem": "IMG_0310",
+          "end_s": 16.7,
+          "start_s": 10.4
+        },
+        {
+          "clip_id": "ast_d0d84c9c64b27eabd82b",
+          "clip_stem": "IMG_0309",
+          "end_s": 8.9,
+          "start_s": 4.6
+        },
+        {
+          "clip_id": "ast_d0d84c9c64b27eabd82b",
+          "clip_stem": "IMG_0309",
+          "end_s": 110.8,
+          "start_s": 106.0
+        },
+        {
+          "clip_id": "ast_ce90a145de313775db18",
+          "clip_stem": "IMG_0311",
+          "end_s": 10.4,
+          "start_s": 6.7
+        },
+        {
+          "clip_id": "ast_ce90a145de313775db18",
+          "clip_stem": "IMG_0311",
+          "end_s": 19.0,
+          "start_s": 16.9
+        },
+        {
+          "clip_id": "ast_ce90a145de313775db18",
+          "clip_stem": "IMG_0311",
+          "end_s": 23.3,
+          "start_s": 20.3
+        }
+      ],
+      "sha256": "42a1fc0fd6c18f504be3a0f6faab4ab2ba7288ba232ab9f7b35bcd083bd024b2",
+      "source_clip_ids": [
+        "ast_9471a7329c6d29c3ad8d",
+        "ast_90227728ba11b4910660",
+        "ast_d0d84c9c64b27eabd82b",
+        "ast_f2b939e5e11293ec5977",
+        "ast_ce90a145de313775db18"
+      ],
+      "superseded_by": "ast_ad59885952d0febbe949",
+      "title": "B, story: 56 days left, v1",
+      "version": 1
+    },
+    {
+      "alias": "edit-B-v2",
+      "build_script": "/Users/zero-suminc./Inbox/misc/zs-agent-business/2026-11/2026-11-19-phone-edits/build-src/editB.py",
+      "build_script_sha256": "0b3303aaf5c73eedb9b63ff16cd1c3795685896638c1688acf1807fb9ca6f6ee",
+      "built_at": "2026-11-20T03:11:47+00:00",
+      "bytes": 72970959,
+      "current": false,
+      "family": "B",
+      "file": "B-56-days-left-v2.mp4",
+      "id": "ast_207a75b8f21e019de3d1",
+      "kind": "edit",
+      "note": "Word-by-word captions on forced-aligned timings. Same cut as v1.",
+      "path": "07-outputs/phone-edits/B-56-days-left-v2.mp4",
+      "probe": {
+        "audio_codec": "aac",
+        "color_transfer": "arib-std-b67",
+        "container_creation_time": null,
+        "duration_s": 67.4,
+        "fps": 30.0,
+        "height": 1920,
+        "video_codec": "h264",
+        "width": 1080
+      },
+      "segments": [
+        {
+          "clip_id": "ast_ce90a145de313775db18",
+          "clip_stem": "IMG_0311",
+          "end_s": 4.7,
+          "start_s": 0.0
+        },
+        {
+          "clip_id": "ast_9471a7329c6d29c3ad8d",
+          "clip_stem": "IMG_0285",
+          "end_s": 7.9,
+          "start_s": 2.8
+        },
+        {
+          "clip_id": "ast_9471a7329c6d29c3ad8d",
+          "clip_stem": "IMG_0285",
+          "end_s": 10.3,
+          "start_s": 8.0
+        },
+        {
+          "clip_id": "ast_9471a7329c6d29c3ad8d",
+          "clip_stem": "IMG_0285",
+          "end_s": 25.3,
+          "start_s": 17.6
+        },
+        {
+          "clip_id": "ast_9471a7329c6d29c3ad8d",
+          "clip_stem": "IMG_0285",
+          "end_s": 30.5,
+          "start_s": 27.9
+        },
+        {
+          "clip_id": "ast_90227728ba11b4910660",
+          "clip_stem": "IMG_0286",
+          "end_s": 18.8,
+          "start_s": 8.2
+        },
+        {
+          "clip_id": "ast_f2b939e5e11293ec5977",
+          "clip_stem": "IMG_0310",
+          "end_s": 7.8,
+          "start_s": 3.3
+        },
+        {
+          "clip_id": "ast_f2b939e5e11293ec5977",
+          "clip_stem": "IMG_0310",
+          "end_s": 16.7,
+          "start_s": 10.4
+        },
+        {
+          "clip_id": "ast_d0d84c9c64b27eabd82b",
+          "clip_stem": "IMG_0309",
+          "end_s": 8.9,
+          "start_s": 4.6
+        },
+        {
+          "clip_id": "ast_d0d84c9c64b27eabd82b",
+          "clip_stem": "IMG_0309",
+          "end_s": 110.8,
+          "start_s": 106.0
+        },
+        {
+          "clip_id": "ast_ce90a145de313775db18",
+          "clip_stem": "IMG_0311",
+          "end_s": 10.4,
+          "start_s": 6.7
+        },
+        {
+          "clip_id": "ast_ce90a145de313775db18",
+          "clip_stem": "IMG_0311",
+          "end_s": 19.0,
+          "start_s": 16.9
+        },
+        {
+          "clip_id": "ast_ce90a145de313775db18",
+          "clip_stem": "IMG_0311",
+          "end_s": 23.3,
+          "start_s": 20.3
+        }
+      ],
+      "sha256": "c1b63d0a9def38d9ea7c8e72d484d7a04cf81e3d58cd354a58c94905bb677542",
+      "source_clip_ids": [
+        "ast_9471a7329c6d29c3ad8d",
+        "ast_90227728ba11b4910660",
+        "ast_d0d84c9c64b27eabd82b",
+        "ast_f2b939e5e11293ec5977",
+        "ast_ce90a145de313775db18"
+      ],
+      "superseded_by": "ast_ad59885952d0febbe949",
+      "title": "B, story: 56 days left, v2",
+      "version": 2
+    },
+    {
+      "alias": "edit-B-v3",
+      "build_script": "/Users/zero-suminc./Inbox/misc/zs-agent-business/2026-11/2026-11-19-phone-edits/build-src/editB3.py",
+      "build_script_sha256": "ac67880fa8ef66543744691da7ea99621f8ec714e6be6147844afa59268768e8",
+      "built_at": "2026-11-20T04:10:20+00:00",
+      "bytes": 73871455,
+      "current": true,
+      "family": "B",
+      "file": "B-56-days-left-v3.mp4",
+      "id": "ast_ad59885952d0febbe949",
+      "kind": "edit",
+      "note": "Captions kept off faces, mood-driven type and grade, day-count plate. Same cut as v1.",
+      "path": "07-outputs/phone-edits/B-56-days-left-v3.mp4",
+      "probe": {
+        "audio_codec": "aac",
+        "color_transfer": "arib-std-b67",
+        "container_creation_time": null,
+        "duration_s": 68.7,
+        "fps": 30.0,
+        "height": 1920,
+        "video_codec": "h264",
+        "width": 1080
+      },
+      "segments": [
+        {
+          "clip_id": "ast_ce90a145de313775db18",
+          "clip_stem": "IMG_0311",
+          "end_s": 4.7,
+          "start_s": 0.0
+        },
+        {
+          "clip_id": "ast_9471a7329c6d29c3ad8d",
+          "clip_stem": "IMG_0285",
+          "end_s": 7.9,
+          "start_s": 2.8
+        },
+        {
+          "clip_id": "ast_9471a7329c6d29c3ad8d",
+          "clip_stem": "IMG_0285",
+          "end_s": 10.3,
+          "start_s": 8.0
+        },
+        {
+          "clip_id": "ast_9471a7329c6d29c3ad8d",
+          "clip_stem": "IMG_0285",
+          "end_s": 25.3,
+          "start_s": 17.6
+        },
+        {
+          "clip_id": "ast_9471a7329c6d29c3ad8d",
+          "clip_stem": "IMG_0285",
+          "end_s": 30.5,
+          "start_s": 27.9
+        },
+        {
+          "clip_id": "ast_90227728ba11b4910660",
+          "clip_stem": "IMG_0286",
+          "end_s": 18.8,
+          "start_s": 8.2
+        },
+        {
+          "clip_id": "ast_f2b939e5e11293ec5977",
+          "clip_stem": "IMG_0310",
+          "end_s": 7.8,
+          "start_s": 3.3
+        },
+        {
+          "clip_id": "ast_f2b939e5e11293ec5977",
+          "clip_stem": "IMG_0310",
+          "end_s": 16.7,
+          "start_s": 10.4
+        },
+        {
+          "clip_id": "ast_d0d84c9c64b27eabd82b",
+          "clip_stem": "IMG_0309",
+          "end_s": 8.9,
+          "start_s": 4.6
+        },
+        {
+          "clip_id": "ast_d0d84c9c64b27eabd82b",
+          "clip_stem": "IMG_0309",
+          "end_s": 110.8,
+          "start_s": 106.0
+        },
+        {
+          "clip_id": "ast_ce90a145de313775db18",
+          "clip_stem": "IMG_0311",
+          "end_s": 10.4,
+          "start_s": 6.7
+        },
+        {
+          "clip_id": "ast_ce90a145de313775db18",
+          "clip_stem": "IMG_0311",
+          "end_s": 19.0,
+          "start_s": 16.9
+        },
+        {
+          "clip_id": "ast_ce90a145de313775db18",
+          "clip_stem": "IMG_0311",
+          "end_s": 23.3,
+          "start_s": 20.3
+        }
+      ],
+      "sha256": "f3c206814066edc234b0fca70488cfffacc3a327b5625e9504661a33577630e9",
+      "source_clip_ids": [
+        "ast_9471a7329c6d29c3ad8d",
+        "ast_90227728ba11b4910660",
+        "ast_d0d84c9c64b27eabd82b",
+        "ast_f2b939e5e11293ec5977",
+        "ast_ce90a145de313775db18"
+      ],
+      "superseded_by": null,
+      "title": "B, story: 56 days left, v3 (current)",
+      "version": 3
+    },
+    {
+      "alias": "edit-C-hook-15s",
+      "build_script": "/private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/phone/edit.py",
+      "build_script_sha256": "0e8fa90b5c74c80843cebb2fb9df55901586ccae79742cea331190b2b36ec434",
+      "built_at": "2026-11-20T02:42:23+00:00",
+      "bytes": 15559050,
+      "current": true,
+      "family": "C",
+      "file": "C-hook-15s.mp4",
+      "id": "ast_5f2b41f30070d8ec146e",
+      "kind": "edit",
+      "note": "Stakes, reality, hope in 15 s. Card: DAY 03, 'Would you take the next call?'.",
+      "path": "07-outputs/phone-edits/C-hook-15s.mp4",
+      "probe": {
+        "audio_codec": "aac",
+        "color_transfer": "arib-std-b67",
+        "container_creation_time": null,
+        "duration_s": 15.7,
+        "fps": 30.0,
+        "height": 1920,
+        "video_codec": "h264",
+        "width": 1080
+      },
+      "segments": [
+        {
+          "clip_id": "ast_c33d681eb6701fa0b0e1",
+          "clip_stem": "IMG_0284",
+          "end_s": 3.8,
+          "start_s": 1.3
+        },
+        {
+          "clip_id": "ast_9471a7329c6d29c3ad8d",
+          "clip_stem": "IMG_0285",
+          "end_s": 25.3,
+          "start_s": 20.7
+        },
+        {
+          "clip_id": "ast_ce90a145de313775db18",
+          "clip_stem": "IMG_0311",
+          "end_s": 4.7,
+          "start_s": 0.0
+        },
+        {
+          "clip_id": "ast_ce90a145de313775db18",
+          "clip_stem": "IMG_0311",
+          "end_s": 19.0,
+          "start_s": 16.9
+        }
+      ],
+      "sha256": "aa6ee8a1e7cacf9154cb1ebb0b996e9c1185a16685173f7ac66190836eac51a9",
+      "source_clip_ids": [
+        "ast_c33d681eb6701fa0b0e1",
+        "ast_9471a7329c6d29c3ad8d",
+        "ast_ce90a145de313775db18"
+      ],
+      "superseded_by": null,
+      "title": "C, hook test: 15 seconds",
+      "version": 1
+    }
+  ],
+  "indexed_at": "2026-11-20T06:49:48.988Z",
+  "owner": "ZS Agent Business",
+  "schema": "footage-index-v1",
+  "schema_version": 1,
+  "timezone": "America/Los_Angeles"
+}

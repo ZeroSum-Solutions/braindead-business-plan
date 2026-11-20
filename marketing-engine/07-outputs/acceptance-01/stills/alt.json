@@ -2,14 +2,15 @@
   "beat": "second-reader-45",
   "items": [
     {
-      "alt": "Near-black slide. Top left, a small grey monospace label in capitals reads ZS BUILD LOG; top right, 01/06 in violet. A large pale serif headline reads: A second AI found 45 problems in our work, with the 45 in violet italic. Below it, a grid of 45 empty outlined cells, nine across and five down, with a soft violet glow behind its right side. A thin progress bar of six segments runs along the very bottom, the first segment in violet.",
+      "alt": "Near-black slide. Top left, a white monospace label in capitals reads ZS BUILD LOG; top right, 01/06 in violet. A large pale serif headline reads: A second AI found 45 problems in our work, with the 45 in violet italic. Below it, bold white text reads: Swipe for what it found. Under that, a grid of 45 solid violet cells, nine across and five down, over a soft violet glow. A progress bar of six segments runs along the very bottom, the first segment in violet.",
       "file": "slide-01.png",
       "height": 1350,
       "index": 1,
       "kind": "slide",
-      "png_sha256": "d16998e7da84737a2d65c587190562bbd34f9311a02fd11a77806b260c0eb164",
+      "png_sha256": "faea900fface6d6fa23ee3c58f44804f18764bde286bd17e41bcb5a92a560592",
       "reading_order": [
         "A second AI found 45 problems in our work.",
+        "Swipe for what it found.",
         "ZS BUILD LOG",
         "01/06"
       ],
@@ -21,7 +22,7 @@
       "height": 1350,
       "index": 2,
       "kind": "slide",
-      "png_sha256": "88432bf8eaaea3d122aa3ab0e65b17cb2849f87ec883b23415f1398d9fa644a8",
+      "png_sha256": "27baf7dbf7162a88e8a1e9ee55921f960f4af67d8aa9811baa9e90c4da22929b",
       "reading_order": [
         "Three builds. One tough reader.",
         "Data and manifests",
@@ -41,7 +42,7 @@
       "height": 1350,
       "index": 3,
       "kind": "slide",
-      "png_sha256": "6fe0f9fe82df183b94f24ec88ddacbbe92e03678d6cf70aae9cd61f5817bc329",
+      "png_sha256": "c07b70ee7c5d37e3eb3615bbf8aef94654a48701a6d240b7f0f1ae0309400509",
       "reading_order": [
         "20",
         "could break it",
@@ -59,7 +60,7 @@
       "height": 1350,
       "index": 4,
       "kind": "slide",
-      "png_sha256": "369a734b83f4a06e0cacb0eea63b8fddb2a9d97c994f1c800b5137372c0f77cc",
+      "png_sha256": "d8ce1609c1ebad657001e993c62039f138083954635d9b1c78f8bdd42c33436d",
       "reading_order": [
         "0",
         "false alarms",
@@ -75,7 +76,7 @@
       "height": 1350,
       "index": 5,
       "kind": "slide",
-      "png_sha256": "51f41d306f75eb7a646041214926de667acb64bee60e49f417f4ae66f8444eec",
+      "png_sha256": "008d9c1da2653978f0d709cb3219f61fc109d5c35681e02e6e69dbaec40c3e4b",
       "reading_order": [
         "44 fixed. One needs a phone.",
         "It needs a real phone screenshot. We cannot fake that one.",
@@ -90,7 +91,7 @@
       "height": 1350,
       "index": 6,
       "kind": "slide",
-      "png_sha256": "b92783598882a26089f44eabfb21b1c7fb9a842c3466ca67d625bdb46b034e2d",
+      "png_sha256": "b72a340df3025f855aeaa97bbe0399146eb44a7565e4fee0aaae32490338575f",
       "reading_order": [
         "What would you ask a second AI to check in your work?",
         "ZS BUILD LOG",
@@ -104,7 +105,7 @@
       "height": 1920,
       "index": 1,
       "kind": "cover",
-      "png_sha256": "b8e65dac291b5e51f19cd533ee3aef37e8498187195ea9c5fcdb20d88ccf5a62",
+      "png_sha256": "bd75b6ac2515ede33720a3b7a70f48f35578f3a72aa64dd939212dfe46a1e8fa",
       "reading_order": [
         "SECOND AI REVIEW",
         "45 problems found",
@@ -118,7 +119,7 @@
       "height": 1920,
       "index": 2,
       "kind": "cover",
-      "png_sha256": "1790fd508f5ecd5fe03953d16be1c259d5a8258b50b02dc446bb9b77f099e35f",
+      "png_sha256": "72222dd26d14291cfcca8e00fc144be2aa061e42ed854bba8c90773348de5e26",
       "reading_order": [
         "SECOND AI REVIEW",
         "20 of 45 problems could break the build",
@@ -132,7 +133,7 @@
       "height": 1920,
       "index": 3,
       "kind": "cover",
-      "png_sha256": "ea6a9d92213086b6dc6a239198b172da3acaaef3d6bb15e5edf825a0c6277947",
+      "png_sha256": "b7156d85af0893f6396c5706fe81d3009f13d9fb4a5e9ce444f739558a28d2ec",
       "reading_order": [
         "SECOND AI REVIEW",
         "One fix needs a phone",

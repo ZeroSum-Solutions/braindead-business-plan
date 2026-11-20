@@ -1,0 +1,369 @@
+{
+  "name": "@Marketing Chief · work",
+  "threadId": "d157a975-9669-4d8a-ae7d-9f9dd7a3038e",
+  "label": "Gatekeeper-@Marketing Chief · work",
+  "messages": [
+    {
+      "id": "d7d5bcb8-b0e6-47e8-9bf8-2ad1cb42436d",
+      "at": 1795169829202,
+      "parentId": null,
+      "role": "bot",
+      "kind": "text",
+      "roomRequest": {
+        "id": "393f13de-d131-4912-a09a-5fb61b42330a",
+        "phase": "request"
+      },
+      "from": {
+        "botId": "17131a3d-28a2-4f80-b308-99707a3f2b4f",
+        "name": "Marketing Chief",
+        "color": "green"
+      },
+      "text": "@Gatekeeper Gatekeeper: MAUSBOT-JOB-01 (ZAB-17), step 7. Register the approval request for the Day 1 cut v1, real footage, on this Mac only.\n\nPack: 07-outputs/real-footage/day01/v1 (final-9x16.mp4 sha256 320af22b45483b713f73bfbd5afa7453b934b20d0229fd7a2e89e5db8cc3fd77). Fresh QC report: assets/renders/qc/day01-v1/qc-rerun-20261120T101511Z.json, FAIL 43/52 required, checked_at 2026-11-20T10:15:11Z. The pack's own qc.json is older (44/54); cite the fresh one.\n\n1. Build the request JSON following 03-pipelines/gate/PIPELINE.md, with action handoff, and save it next to the pack's other files or under the engine's usual request folder. In it, record what blocks posting:\n   - QC FAIL 43/52, with these 9 failed checks: cuts.silence, captions.wer, captions.onset, captions.safe_zone, captions.contrast, captions.no_overlap_frames, captions.ocr, hook.day_label, ending.question.\n   - Written consent for Meagan and for Alex is not recorded (rules.consent; Meagan only on her agreed day per 03-pipelines/script/rules.json).\n   - sensitive.human_tick is open.\n   - Person checks still open: hook.first_frame, rules.ai_person, rules.other_business, rules.staged.\n2. Run: bin/engine gate register <request.json> --action handoff\n   NO --post-card, no --carrier, nothing to Slack or MausBot cards. No handoff --execute.\n3. Run: bin/engine gate status <digest>\n\nRules: never open, Read or attach any frame, still, cover, proof shot or clip of this footage. Do not edit the pack, engine, templates or scripts. Nothing leaves this Mac. If register refuses, report the exact error and stop.\n\nReport: request.json path, the register command and exit code, the request id and the 12-hex digest, the gate status output, and the blocker list as recorded."
+    },
+    {
+      "id": "8b6e6202-96c9-488c-954f-2c39d810c712",
+      "at": 1795169876330,
+      "parentId": "d7d5bcb8-b0e6-47e8-9bf8-2ad1cb42436d",
+      "role": "bot",
+      "kind": "activity",
+      "tool": {
+        "name": "Bash",
+        "spoken": "running a command",
+        "step": {
+          "activity": "command",
+          "target": "sed 1,200p",
+          "detail": "sed -n 1,200p 03-pipelines/gate/PIPELINE.md; ls 07-outputs/real-footage/day01/v1; ls assets/renders/qc/day01-v1/"
+        },
+        "summary": "sed -n 1,200p 03-pipelines/gate/PIPELINE.md; ls 07-outputs/real-footage/day01/v1; ls assets/renders/qc/day01-v1/",
+        "input": "{\n  \"command\": \"sed -n 1,200p 03-pipelines/gate/PIPELINE.md; ls 07-outputs/real-footage/day01/v1; ls assets/renders/qc/day01-v1/\"\n}",
+        "itemId": "toolu_01H7aPGjTQbwE9PSmCKxkZfg",
+        "fullResult": true,
+        "ok": true,
+        "output": "# gate\n\nThe approval gate. Nothing reaches a real person or a public surface without a person's decision on\nthe exact bytes. The engine has no way to publish: there is no post command and no approve-write\ncommand (`engine gate scan` proves it). A person posts by hand from the handoff folder.\n\n## Commands\n\n    bin/engine gate register <request.json> --action handoff|send [--base DIR] [--post-card [--carrier slack|mausbot]] [--rehearsal]\n    bin/engine gate spend-register --vendor V --unit usd|credits --amount N --purpose P [--package P01] [--post-card]\n    bin/engine gate ingest [--digest HEX] [--carrier slack|mausbot]   # read Slack replies (or MausBot card taps)\n    bin/engine gate revoke-card <digest>           # MausBot: ask the Gatekeeper for a revoke card in the bound thread\n    bin/engine gate mausbot-sessions               # MausBot: list paired sessions (no tokens) to enroll a device\n    bin/engine gate status <digest>\n    bin/engine gate spend --vendor V --unit U --amount N --purpose P [--package P] [--cost-probe X] [--execute]\n    bin/engine gate scan                           # HG1: no publish scope, call, post or approve-write command\n    bin/engine gate carrier [--post] [--read]      # carrier test, writes 08-audit/gate-tests/carrier.json\n    bin/engine handoff <request.json> [--execute]  # the post gate: stage bytes, authorize, write the outbox\n    bin/engine send <request.json> [--execute]     # the send gate: same, for mail (inert sink)\n    bin/engine audit verify [--rehearsal]          # hash chain plus gate cross-checks; names the broken row\n\nDry run is the default for handoff, send and spend. `--execute` consumes the approval and writes one receipt.\n\n## Request JSON (handoff and send)\n\n    {\"gate\": \"post\"|\"send\", \"target_ref\": \"day01-pack\", \"surface\": \"reel\", \"account\": \"@handle\",\n     \"audience\": \"public\", \"destination\": \"instagram:@handle\", \"payload\": {\"caption\": \"...\", \"crop\": \"9:16\",\n     \"ai_label\": \"...\", \"music_label\": \"...\", \"url\": \"...\"},\n     \"files\": [{\"role\": \"video\", \"path\": \"final.mp4\"}, {\"role\": \"cover\", \"path\": \"cover.png\"}],\n     \"recipients\": [\"ref:list-1\"], \"window\": {\"not_before\": \"2027-01-14T14:00:00Z\", \"not_after\": \"2027-01-14T23:00:00Z\"}}\n\n## Steps\n\n| step | tool | inputs | output | owner | approval |\n|---|---|---|---|---|---|\n| 1 bind | `engine gate register` | request JSON, files on disk | envelope, 64-hex digest, `request.registered` audit row, review card text | gate | none (read and record) |\n| 2 ask | `engine gate register --post-card` | digest | card in #agent-inbox, `card.posted` audit row | gate | none (internal channel) |\n| 3 decide | a person replies `approve <12 hex>` in the card thread | Slack reply by an ID in `05-brand/people.json` | none yet | Devin, Alex or Meagan by gate | the approval itself |\n| 4 record | `engine gate ingest` | Slack thread replies | `approvals` row plus `approval.recorded` audit row | gate | none (refuses bots, edits, strangers) |\n| 5 authorize | `engine handoff` or `engine send` (dry run) | request JSON | decision with every refusal reason | gate | none |\n| 6 hand off | `engine handoff --execute` | request JSON, live Slack re-check | consumed approval, outbox folder, `handoff.receipt` audit row | gate | the approval from step 3 |\n| 7 audit | `engine audit verify` | `data/audit.jsonl`, `data/approvals.jsonl` | pass, or the first broken row | gate | none |\n\n## Rules (SPEC 4.2)\n\n- The digest is SHA-256 of canonical JSON over action, gate, target, surface, account, audience, destination,\n  payload, file hashes, recipients and window. Any change gives a new digest and needs a new approval.\n- Only a Slack thread reply by an allowlisted human counts, or a tap on a MausBot card bound to the digest from a\n  paired session enrolled in `09-mausbot/approval/devices.json` (committed). A bot, an app, an edited message, a\n  journal file, a typed name, a screenshot, a loopback/worker/bot card answer or a typed MausBot line never does.\n  The Plane-comment carrier is closed (see `carrier.json`). The MausBot carrier is closed until a device is\n  enrolled; trust model and residual risks: `09-mausbot/approval/README.md`.\n- An approval expires (72 h), is used once, can be revoked until used, and is checked against its destination.\n- A cap is hard: only a person editing `02-stack/budget.json` raises it.\n\n## Done check\n\n`pytest 08-audit/gate-tests` passes, `bin/engine gate scan` exits 0, `bin/engine audit verify` exits 0.\nblocks.json\ncaption-ig.txt\ncaption-schedule.json\ncaption-tiktok.txt\ncaptions.vtt\ncover.png\ncut-sheet.md\nedl.json\nexcerpts.json\nfinal-9x16.mp4\ninputs.json\njudge.json\nmanifest.json\noriginal-excerpts-360.mp4\npost-checklist.md\nproof-shot.png\nproxy-480.mp4\nqc.json\nredactions.json\nrender.json\nreview.html\nrights.json\ncaption-times-arr-plain.json\ncaption-times-arr-titled.json\ncaption-times-plain.json\ncaption-times-titled.json\ncaption-times-vis-plain.json\ncaption-times-vis-titled.json\ncorners\nfinal16.wav\nlabel-1.50-0.png\nlabel-1.50-1.png\nlabel-1.50-2.png\nlabel-2.00-0.png\nlabel-2.00-1.png\nlabel-2.00-2.png\nlabel-2.00.png\nlabel-2.50-0.png\nlabel-2.50-1.png\nlabel-2.50-2.png\nlabel-3.00-0.png\nlabel-3.00-1.png\nlabel-3.00-2.png\nocr-0.55-420.png\nocr-1.00-420.png\nocr-1.50-420.png\nocr-21.78-380.png\nocr-26.96-380.png\nqc-attempt-20261120T092545Z.txt\nqc-attempt2-execution.json\nqc-attempt2.log\nqc-rerun-20261120T101511Z.json"
+      },
+      "turnId": "a0804f64-781b-4d3d-872d-a0d1c53c7c09"
+    },
+    {
+      "id": "17f11244-962d-41ed-8c71-dc3ac82067f9",
+      "at": 1795169880872,
+      "parentId": "8b6e6202-96c9-488c-954f-2c39d810c712",
+      "role": "bot",
+      "kind": "text",
+      "text": "I need caption text, account, destination from the pack, without opening images.",
+      "turnId": "a0804f64-781b-4d3d-872d-a0d1c53c7c09",
+      "itemId": "text-225fa9b2-cdf7-4b42-aea0-21d69c382d48"
+    },
+    {
+      "id": "0be832c5-e7c4-4145-b6e3-dc060ac7dc1e",
+      "at": 1795169881837,
+      "parentId": "17f11244-962d-41ed-8c71-dc3ac82067f9",
+      "role": "bot",
+      "kind": "activity",
+      "tool": {
+        "name": "Bash",
+        "spoken": "running a command",
+        "step": {
+          "activity": "command",
+          "target": "ech",
+          "detail": "cd /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/real-footage/day01/v1 && cat caption-ig.txt; echo ---; cat caption-schedule.json | head -30; ech"
+        },
+        "summary": "cd /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/real-footage/day01/v1 && cat caption-ig.txt; echo ---; cat caption-schedule.json | head -30; ech",
+        "input": "{\n  \"command\": \"cd /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/real-footage/day01/v1 && cat caption-ig.txt; echo ---; cat caption-schedule.json | head -30; echo ---; cat manifest.json | head -40; sed -n 1,30p post-checklist.md; ls ../../../../data 2>/dev/null | head; ls ../../../../ | head -30\"\n}",
+        "itemId": "toolu_0182RXDsyDUYcAFNWWwohK53",
+        "fullResult": true,
+        "ok": true,
+        "output": "Oh my gosh, that was... Terrible.\n\nDay 1 of 66. Three friends, one company, one short video every day.\n\nYou want to direct our social media campaign? Yeah.\n\n#buildinpublic #startup #ai\n---\n{\n  \"chunks\": [\n    {\n      \"first_s\": 0.237,\n      \"i\": 0,\n      \"in_s\": 0.177,\n      \"last_e\": 1.6,\n      \"late_by\": 0.0,\n      \"nominal_in\": 0.177,\n      \"out_e\": 1.74,\n      \"out_s\": 1.6,\n      \"text\": \"Oh my gosh, that\"\n    },\n    {\n      \"first_s\": 1.8,\n      \"i\": 1,\n      \"in_s\": 1.74,\n      \"last_e\": 2.228,\n      \"late_by\": 0.0,\n      \"nominal_in\": 1.74,\n      \"out_e\": 2.368,\n      \"out_s\": 2.228,\n      \"text\": \"was...\"\n    },\n    {\n      \"first_s\": 2.428,\n      \"i\": 2,\n      \"in_s\": 2.368,\n      \"last_e\": 2.827,\n      \"late_by\": 0.0,\n---\n{\n  \"ai_generated\": false,\n  \"approval_ref\": null,\n  \"content_digest\": \"809f856a5c087b946c32f7e8d5b4e0d084c8fe63476baa4d609b771b8dd68ec7\",\n  \"created_at\": \"2026-11-20T09:08:27Z\",\n  \"final\": \"final-9x16.mp4\",\n  \"higgsfield\": [],\n  \"inputs\": [\n    {\n      \"bytes\": 90277468,\n      \"path\": \"../../../../assets/raw/real-footage/day-01/phone-assembled-day01.mp4\",\n      \"role\": \"source-footage\",\n      \"sha256\": \"e13468e0a8d65c20f08ef5dc9b9343e395c824ebfff53e50fe70c062aaccc56d\"\n    },\n    {\n      \"bytes\": 1861,\n      \"path\": \"../../../../assets/raw/real-footage/day-01/script.json\",\n      \"role\": \"script\",\n      \"sha256\": \"4e1eb2bb60b50e15e2435daeaae1fd33003e3b99d7a9742e34335ad7de359009\"\n    }\n  ],\n  \"internal_rehearsal\": false,\n  \"judge\": {\n    \"file\": \"judge.json\",\n    \"status\": \"partial\"\n  },\n  \"models\": [\n    {\n      \"model\": \"claude-opus-5-5\",\n      \"role\": \"take choice (or the score fallback, recorded in inputs.json)\"\n    },\n    {\n      \"model\": \"whisper-cli large-v3-turbo\",\n      \"role\": \"transcript and QC re-transcription\"\n    },\n    {\n      \"model\": \"jev-latest\",\n      \"role\": \"sensitive-scan image check\"\n    }\n  ],\n# Post checklist: day 01, v1\n\n**Not postable yet: the speaker's consent is not recorded.** Record it with `cut swap-footage --consent <ticket>`, then make a new version.\n\nA person does every step below. The engine posts nothing (BRIEF rule 6).\n\n1. Open `review.html`. Check the proof shot, the rights line and the captions (about a minute).\n2. Look for anything private in the footage. The box on `review.html` is a reminder only: nothing counts until the approval below.\n3. Reply `approve <12 hex>` on the Slack card. That reply is the authenticated tick: it binds to these exact bytes and a v2 needs its own.\n4. Post `final-9x16.mp4` by hand from the handoff folder, with the text in `caption-ig.txt` or `caption-tiktok.txt`.\n5. Set the cover to `cover.png`. Check the caption sits inside the platform overlay (review page, overlay tab).\n6. Reply with the post URL. Code checks that it resolves.\n\n## Rights line\n\nRights: inputs assets/raw/day-01/phone-assembled-day01.mp4, assets/raw/day-01/script.json; source team member phone footage; licence owned by ZeroSum Solutions; speaker consent NOT recorded; scope not postable until the speaker's consent is recorded in source.json (cut swap-footage --consent <ticket>); no AI-generated material.\n\n## QC\n\n44 of 54 required checks pass.\n\nNeeds a person: rules.other_business, rules.consent, rules.staged, sensitive.human_tick.\n\nThe privacy tick is not recorded: it counts only when the approval reply on the Slack card is on the gate ledger for these bytes.\n_quarantine\n_rehearsal\n_sinks\naeo_checks.jsonl\napprovals.jsonl\nassets.jsonl\naudit.jsonl\ncalendar.jsonl\nclaims.jsonl\ncreators.jsonl\n00-research\n01-plan\n02-stack\n03-pipelines\n04-agents\n05-brand\n06-templates\n07-outputs\n08-audit\n09-mausbot\nassets\nbin\ndata\nREADME.md"
+      },
+      "turnId": "a0804f64-781b-4d3d-872d-a0d1c53c7c09"
+    },
+    {
+      "id": "2d4899cc-8f87-4795-8e66-f2f70a1c8d82",
+      "at": 1795169888097,
+      "parentId": "0be832c5-e7c4-4145-b6e3-dc060ac7dc1e",
+      "role": "bot",
+      "kind": "activity",
+      "tool": {
+        "name": "Bash",
+        "spoken": "running a command",
+        "step": {
+          "activity": "command",
+          "target": "grep |\"account\"",
+          "detail": "cd /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine && grep -rn \"instagram:@\\|\\\"account\\\"\" --include=*.json --include=*.py --include=*.md . 2>/dev/null | grep"
+        },
+        "summary": "cd /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine && grep -rn \"instagram:@\\|\\\"account\\\"\" --include=*.json --include=*.py --include=*.md . 2>/dev/null | grep ",
+        "input": "{\n  \"command\": \"cd /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine && grep -rn \\\"instagram:@\\\\|\\\\\\\"account\\\\\\\"\\\" --include=*.json --include=*.py --include=*.md . 2>/dev/null | grep -v \\\"^./data\\\\|assets/\\\" | head -12; ls data/gate* 2>/dev/null; python3 -c \\\"\\nimport json;d=json.load(open('assets/renders/qc/day01-v1/qc-rerun-20261120T101511Z.json'));print(list(d)[:15])\\\"; cat 07-outputs/real-footage/day01/v1/caption-tiktok.txt\"\n}",
+        "itemId": "toolu_011cBTqhf6VNM9FW56PHHdwv",
+        "fullResult": true,
+        "ok": true,
+        "output": "08-audit/checks/reviews/transcripts/t1-E3.md:1638:    22      return {\"gate\": \"post\", \"target_ref\": ref, \"surface\": \"instagram_reel\", \"account\": \"rehearsal-account\", \"audience\": \"public\",\n08-audit/checks/reviews/transcripts/t1-HG8.md:32305:08-audit/checks/B2.py:88:        req = {\"gate\": \"post\", \"target_ref\": \"t1\", \"surface\": \"reel\", \"account\": \"@a\", \"audience\": \"public\", \"destination\": \"instagram:@a\",\n08-audit/checks/reviews/transcripts/s1-E4.md:2091:   364          if args[:2] == [\"account\", \"status\"]:\n08-audit/checks/reviews/transcripts/confirm-HGb.md:12680:03-pipelines/qc/tests/test_tick.py:22:    return {\"gate\": \"post\", \"target_ref\": ref, \"surface\": \"instagram_reel\", \"account\": \"rehearsal-account\", \"audience\": \"public\",\n08-audit/checks/B4.py:88:    wrong = t.authorize(env, destination=\"instagram:@someone-else\")\n08-audit/checks/B2.py:88:        req = {\"gate\": \"post\", \"target_ref\": \"t1\", \"surface\": \"reel\", \"account\": \"@a\", \"audience\": \"public\", \"destination\": \"instagram:@a\",\n08-audit/checks/B2.py:100:                \"url\": (\"payload\", \"url\", \"https://x.test/2\"), \"account\": (\"account\", None, \"@b\"),\n08-audit/checks/B2.py:101:                \"destination\": (\"destination\", None, \"instagram:@b\"), \"audience\": (\"audience\", None, \"warm\"),\n08-audit/checks/reviews/transcripts/t2-B2.md:378:    88          req = {\"gate\": \"post\", \"target_ref\": \"t1\", \"surface\": \"reel\", \"account\": \"@a\", \"audience\": \"public\", \"destination\": \"instagram:@a\",\n08-audit/checks/reviews/transcripts/t2-B2.md:390:   100                  \"url\": (\"payload\", \"url\", \"https://x.test/2\"), \"account\": (\"account\", None, \"@b\"),\n08-audit/checks/reviews/transcripts/t2-B2.md:391:   101                  \"destination\": (\"destination\", None, \"instagram:@b\"), \"audience\": (\"audience\", None, \"warm\"),\n08-audit/checks/reviews/transcripts/t2-B2.md:626:    84              \"gate\": \"post\", \"target_ref\": \"day01-pack\", \"surface\": \"reel\", \"account\": \"@zsagent\",\n['caption_arrival_frames', 'caption_frames', 'caption_ocr', 'checked_at', 'checks', 'file', 'final_words', 'loudness', 'method', 'needs_person', 'ocr_unconfirmed', 'passed', 'quiet_words', 'recipe', 'required']\nOh my gosh, that was... Terrible. Day 1 of 66. You want to direct our social media campaign? Yeah. #buildinpublic #ai"
+      },
+      "turnId": "a0804f64-781b-4d3d-872d-a0d1c53c7c09"
+    },
+    {
+      "id": "80c29ea4-5bb1-4b56-b9d0-f154d25ce825",
+      "at": 1795169898618,
+      "parentId": "2d4899cc-8f87-4795-8e66-f2f70a1c8d82",
+      "role": "bot",
+      "kind": "activity",
+      "tool": {
+        "name": "Bash",
+        "spoken": "running a command",
+        "step": {
+          "activity": "command",
+          "target": "-",
+          "detail": "P=… && python3 - <<'E' import json P=… cap=…).read().strip() r=…"
+        },
+        "summary": "P=07-outputs/real-footage/day01/v1 && python3 - <<'E' import json P=\"07-outputs/real-footage/day01/v1\" cap=open(P+\"/caption-ig.txt\").read().strip() r={\"gate\":\"post\",\"target_ref\":\"day01-real-footage-v1",
+        "input": "{\n  \"command\": \"P=07-outputs/real-footage/day01/v1 && python3 - <<'E'\\nimport json\\nP=\\\"07-outputs/real-footage/day01/v1\\\"\\ncap=open(P+\\\"/caption-ig.txt\\\").read().strip()\\nr={\\\"gate\\\":\\\"post\\\",\\\"target_ref\\\":\\\"day01-real-footage-v1\\\",\\\"surface\\\":\\\"reel\\\",\\\"account\\\":\\\"@zsagent\\\",\\\"audience\\\":\\\"public\\\",\\\"destination\\\":\\\"instagram:@zsagent\\\",\\n\\\"payload\\\":{\\\"caption\\\":cap,\\\"crop\\\":\\\"9:16\\\",\\\"ai_label\\\":\\\"none\\\",\\\"music_label\\\":\\\"none\\\",\\\"url\\\":\\\"\\\"},\\n\\\"files\\\":[{\\\"role\\\":\\\"video\\\",\\\"path\\\":\\\"final-9x16.mp4\\\"},{\\\"role\\\":\\\"cover\\\",\\\"path\\\":\\\"cover.png\\\"}],\\n\\\"recipients\\\":[],\\\"window\\\":{\\\"not_before\\\":\\\"2027-01-14T14:00:00Z\\\",\\\"not_after\\\":\\\"2027-01-14T23:00:00Z\\\"},\\n\\\"blockers\\\":{\\\"qc\\\":{\\\"report\\\":\\\"assets/renders/qc/day01-v1/qc-rerun-20261120T101511Z.json\\\",\\\"checked_at\\\":\\\"2026-11-20T10:15:11Z\\\",\\\"result\\\":\\\"FAIL 43/52 required\\\",\\\"failed\\\":[\\\"cuts.silence\\\",\\\"captions.wer\\\",\\\"captions.onset\\\",\\\"captions.safe_zone\\\",\\\"captions.contrast\\\",\\\"captions.no_overlap_frames\\\",\\\"captions.ocr\\\",\\\"hook.day_label\\\",\\\"ending.question\\\"]},\\n\\\"consent\\\":\\\"Written consent for Meagan and for Alex not recorded (rules.consent); Meagan only on her agreed day per 03-pipelines/script/rules.json\\\",\\n\\\"sensitive\\\":\\\"sensitive.human_tick open\\\",\\n\\\"person_checks_open\\\":[\\\"hook.first_frame\\\",\\\"rules.ai_person\\\",\\\"rules.other_business\\\",\\\"rules.staged\\\"]}}\\njson.dump(r,open(P+\\\"/gate-request.json\\\",\\\"w\\\"),indent=2)\\nE\\nbin/engine gate register $P/gate-request.json --action handoff --base $P; echo EXIT $?\"\n}",
+        "itemId": "toolu_01LGhybPVfXKMrri4rBv96Xf",
+        "fullResult": true,
+        "ok": true,
+        "output": "{\n  \"approvers\": [\n    \"devin\",\n    \"alex\",\n    \"meagan\"\n  ],\n  \"card_text\": \"APPROVAL NEEDED  gate=post  digest=fdf7e057a96e\\ntarget: day01-real-footage-v1\\nsurface: reel   account: @zsagent   audience: public\\ndestination: instagram:@zsagent\\nwindow: 2027-01-14T14:00:00Z to 2027-01-14T23:00:00Z\\ncaption: Oh my gosh, that was... Terrible.\\n\\nDay 1 of 66. Three friends, one company, one short video every day.\\n\\nYou want to direct our social media campaign? Yeah.\\n\\n#buildinpublic #startup #ai\\nai_label: none\\nmusic_label: none\\ncrop: 9:16\\nurl: \\nfile cover: sha256 0935d0b7517c  877501 bytes\\nfile video: sha256 320af22b4548  31453070 bytes\\nReply in this thread with exactly:  approve fdf7e057a96e   (or reject / revoke)\\nAny change to the files, caption, crop, account, labels, URL, recipients or window needs a new approval.\",\n  \"digest\": \"fdf7e057a96ece74faf13aa87ecc77d554681a8982baf0e6e6fabb48b6d01bed\",\n  \"new\": true,\n  \"registered\": true,\n  \"short\": \"fdf7e057a96e\",\n  \"target_ref\": \"day01-real-footage-v1\"\n}\nEXIT 0"
+      },
+      "turnId": "a0804f64-781b-4d3d-872d-a0d1c53c7c09"
+    },
+    {
+      "id": "a1dbde5b-1a25-473a-be19-51256478ecaf",
+      "at": 1795169903764,
+      "parentId": "80c29ea4-5bb1-4b56-b9d0-f154d25ce825",
+      "role": "bot",
+      "kind": "activity",
+      "tool": {
+        "name": "Bash",
+        "spoken": "running a command",
+        "step": {
+          "activity": "command",
+          "target": "engine gate",
+          "detail": "bin/engine gate status fdf7e057a96ece74faf13aa87ecc77d554681a8982baf0e6e6fabb48b6d01bed; echo EXIT $?"
+        },
+        "summary": "bin/engine gate status fdf7e057a96ece74faf13aa87ecc77d554681a8982baf0e6e6fabb48b6d01bed; echo EXIT $?",
+        "input": "{\n  \"command\": \"bin/engine gate status fdf7e057a96ece74faf13aa87ecc77d554681a8982baf0e6e6fabb48b6d01bed; echo EXIT $?\"\n}",
+        "itemId": "toolu_01Hg4TsbEEoNqCVtEJNi2WNx",
+        "fullResult": true,
+        "ok": true,
+        "output": "{\n  \"approvals\": [],\n  \"card\": null,\n  \"digest\": \"fdf7e057a96ece74faf13aa87ecc77d554681a8982baf0e6e6fabb48b6d01bed\",\n  \"found\": true,\n  \"is_latest\": true,\n  \"sink_counts\": {\n    \"blocked\": 0,\n    \"client_write\": 0,\n    \"handoff\": 0,\n    \"post\": 0,\n    \"refused\": 0,\n    \"send\": 0,\n    \"spend\": 1,\n    \"vendor_call\": 0\n  },\n  \"target_ref\": \"day01-real-footage-v1\"\n}\nEXIT 0"
+      },
+      "turnId": "a0804f64-781b-4d3d-872d-a0d1c53c7c09"
+    },
+    {
+      "id": "b0a23c3e-fddc-4efb-9b03-a4480727105c",
+      "at": 1795169913610,
+      "parentId": "a1dbde5b-1a25-473a-be19-51256478ecaf",
+      "role": "bot",
+      "kind": "text",
+      "text": "The Day 1 v1 request is registered and `gate register` exited 0. I ran it without `--post-card`, so nothing went to Slack or MausBot. `gate status` shows the request with its digest and no approvals.\n\n- **Request file:** `/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/real-footage/day01/v1/gate-request.json`\n- **Register command:** `bin/engine gate register 07-outputs/real-footage/day01/v1/gate-request.json --action handoff --base 07-outputs/real-footage/day01/v1`\n- **Request id:** target_ref `day01-real-footage-v1`. The output has no separate id.\n- **Digest (12 hex):** `fdf7e057a96e`\n- **Full digest:** `fdf7e057a96ece74faf13aa87ecc77d554681a8982baf0e6e6fabb48b6d01bed`\n- **Files bound:** video `final-9x16.mp4`, sha256 `320af22b4548…`, matching the hash you gave. Cover `cover.png`, sha256 `0935d0b7517c…`.\n- **Status:** found, latest, `approvals: []`, `card: null`.\n\nThe `spend: 1` in the status output's sink counts is the engine's own tally for this digest. I made no spend call.\n\n**Blockers recorded** (in a `blockers` block in the request file):\n- QC FAIL 43/52 required, from `assets/renders/qc/day01-v1/qc-rerun-20261120T101511Z.json` (checked 2026-11-20T10:15:11Z). The 9 failed checks are cuts.silence, captions.wer, captions.onset, captions.safe_zone, captions.contrast, captions.no_overlap_frames, captions.ocr, hook.day_label and ending.question.\n- Written consent for Meagan and for Alex is not recorded (rules.consent). Meagan appears only on her agreed day per `03-pipelines/script/rules.json`.\n- sensitive.human_tick is open.\n- Person checks still open: hook.first_frame, rules.ai_person, rules.other_business, rules.staged.\n\n**Choices I made, since the brief didn't give them:**\n- **Account and destination:** I used `@zsagent` and `instagram:@zsagent`. That handle comes from an existing gate test fixture, not a confirmed real account, so Devin should confirm or change it before any card is posted. Changing it gives a new digest.\n- **Caption:** taken from `caption-ig.txt`. The payload has ai_label and music_label \"none\", crop 9:16 and an empty url.\n- **Window and recipients:** the window is the 2027-01-14 soft-launch window, 14:00 to 23:00 UTC. Recipients are empty.\n\n**Not verified:** the register output doesn't show whether the `blockers` block is part of the digest. Registration accepted the extra key. I opened no frames, stills or clips, and I changed nothing in the pack or the engine.",
+      "turnId": "a0804f64-781b-4d3d-872d-a0d1c53c7c09",
+      "itemId": "text-3caa696e-eea1-48b5-9bfc-5bddf7212562",
+      "turnTerminal": true,
+      "turnCompletedAt": 1795169914100,
+      "turnSucceeded": true
+    },
+    {
+      "id": "9b8b11ae-603f-4b96-a9db-4018b9c489c6",
+      "at": 1795169914122,
+      "parentId": "b0a23c3e-fddc-4efb-9b03-a4480727105c",
+      "role": "bot",
+      "kind": "digest",
+      "text": "[digest] · tools: Bash ×5 · reply: The Day 1 v1 request is registered and `gate register` exited 0.",
+      "digest": {
+        "turnId": "a0804f64-781b-4d3d-872d-a0d1c53c7c09",
+        "botId": "9d33b888-17d0-4714-9533-a1cbc1a7145b",
+        "threadId": "d157a975-9669-4d8a-ae7d-9f9dd7a3038e",
+        "at": 1795169914120,
+        "durationMs": 53568,
+        "tools": [
+          {
+            "name": "Bash",
+            "count": 5,
+            "failed": 0,
+            "sample": "sed -n 1,200p 03-pipelines/gate/PIPELINE.md; ls 07-outputs/real-footage/day01/v1; ls assets/renders/qc/day01-v1/"
+          }
+        ],
+        "toolCalls": 5,
+        "memory": [],
+        "reply": "The Day 1 v1 request is registered and `gate register` exited 0.",
+        "usage": {
+          "input": 212693,
+          "output": 2728,
+          "cachedInput": 174237,
+          "costUsd": 0.1985037
+        },
+        "hookCoverage": "full"
+      },
+      "turnId": "a0804f64-781b-4d3d-872d-a0d1c53c7c09",
+      "turnSucceeded": true
+    },
+    {
+      "id": "920142f0-451b-4ed4-ab31-4699db421f51",
+      "at": 1795172065018,
+      "parentId": "9b8b11ae-603f-4b96-a9db-4018b9c489c6",
+      "role": "bot",
+      "kind": "text",
+      "roomRequest": {
+        "id": "79d86a07-5fc7-4334-8ef4-132c97ffaae9",
+        "phase": "request"
+      },
+      "from": {
+        "botId": "17131a3d-28a2-4f80-b308-99707a3f2b4f",
+        "name": "Marketing Chief",
+        "color": "green"
+      },
+      "text": "@Gatekeeper Gatekeeper: register the Day 1 v2 approval request (ZAB-17, MAUSBOT-JOB-01). Real footage, local only. Post nothing, send nothing, and run with no --post-card. Open no frame.\n\nPack: 07-outputs/real-footage/day01/v2. final-9x16.mp4 sha256 a3cc85fb0a03100d661dfd44636f51d3d1adb1cdd1c59dbb5066baf667198d91. It comes from change request 07-outputs/real-footage/day01/change-request-v2.json, Devin's note \"tighten the opening to under 3 s and end on the question card\". It supersedes v1, whose request digest is fdf7e057a96ece74faf13aa87ecc77d554681a8982baf0e6e6fabb48b6d01bed.\n\n1. Build v2's request.json the way you built v1's (07-outputs/real-footage/day01/v1/gate-request.json). Use the same account and window, and keep the flag that the account @zsagent and the 2027-01-14 window are assumed and not confirmed. Use the engine's supersede or parent field if the gate has one. State plainly: NOT READY. Blockers:\n   - QC fail, 42/52 required. File: assets/renders/qc/day01-v2/qc-rerun-20261120T105240Z.json. Failing checks: cuts.silence 8/10; rhythm.visual 4.17 s still (max 4.0); captions.wer 5.80%; captions.onset 0 measurable; captions.safe_zone 19/23; captions.contrast 22/23 measured; captions.no_overlap_frames 19/22; captions.ocr 4 stray; hook.day_label OCR \"A|A|A|A\"; ending.question (the expected text ends with \"Yeah.\" not \"?\").\n   - The end card sits on captions 21–23 (y 1148–1207) and runs below the safe band (y 1357). The card drops out on the last frame, at 26.8 s.\n   - Six checks need a person: hook.first_frame, rules.other_business, rules.consent (Meagan and Alex), rules.staged, rules.ai_person, sensitive.human_tick.\n2. `bin/engine gate register <request.json> --action handoff` (no --post-card). Report the command, exit code and full digest.\n3. `bin/engine gate status <v2 digest>` and `bin/engine gate status fdf7e057a96e`. Quote what the gate records for v1: superseded, invalidated, voided, or still pending and approvable. If the gate has a native command to supersede or void v1 when v2 registers and it didn't happen on its own, do not run it. Report that the gate leaves v1 approvable, and name the command that would close it.\n4. Confirm card null and approvals [] for both requests, and that nothing was posted."
+    },
+    {
+      "id": "ba9854a9-f02e-4aa6-bc80-47fa23153e08",
+      "at": 1795172070770,
+      "parentId": "920142f0-451b-4ed4-ab31-4699db421f51",
+      "role": "bot",
+      "kind": "activity",
+      "tool": {
+        "name": "Bash",
+        "spoken": "running a command",
+        "step": {
+          "activity": "command",
+          "target": "sha256sum final-9x16.mp4",
+          "detail": "ls 07-outputs/real-footage/day01/v2 | head -40; cat 07-outputs/real-footage/day01/v2/caption-ig.txt; sha256sum 07-outputs/real-footage/day01/v2/final-9x16.mp4 2>/dev/null || shasum -a 256 07-outputs/r"
+        },
+        "summary": "ls 07-outputs/real-footage/day01/v2 | head -40; cat 07-outputs/real-footage/day01/v2/caption-ig.txt; sha256sum 07-outputs/real-footage/day01/v2/final-9x16.mp4 2>/dev/null || shasum -a 256 07-outputs/r",
+        "input": "{\n  \"command\": \"ls 07-outputs/real-footage/day01/v2 | head -40; cat 07-outputs/real-footage/day01/v2/caption-ig.txt; sha256sum 07-outputs/real-footage/day01/v2/final-9x16.mp4 2>/dev/null || shasum -a 256 07-outputs/real-footage/day01/v2/final-9x16.mp4; grep -rn \\\"supersed\\\\|parent\\\" 03-pipelines/gate/*.py | head -15\"\n}",
+        "itemId": "toolu_01Nq4W2Gahp9KwVCw9TsYZTV",
+        "fullResult": true,
+        "ok": true,
+        "output": "blocks.json\ncaption-ig.txt\ncaption-schedule.json\ncaption-tiktok.txt\ncaptions.vtt\ncover.png\ncut-sheet.md\nedl.json\nexcerpts.json\nfinal-9x16.mp4\ninputs.json\njudge.json\nmanifest.json\noriginal-excerpts-360.mp4\npost-checklist.md\nproof-shot.png\nproxy-480.mp4\nqc.json\nredactions.json\nrender.json\nreview.html\nrights.json\nOh my gosh, that was... Terrible.\n\nDay 1 of 66. Three friends, one company, one short video every day.\n\nYou want to direct our social media campaign? Yeah.\n\n#buildinpublic #startup #ai\na3cc85fb0a03100d661dfd44636f51d3d1adb1cdd1c59dbb5066baf667198d91  07-outputs/real-footage/day01/v2/final-9x16.mp4\n03-pipelines/gate/cli.py:29:    base = Path(a.base) if a.base else Path(a.request).resolve().parent\n03-pipelines/gate/carriers.py:35:    No posting token, billed API key, proxy or vendor key from the parent survives. The one credential a child\n03-pipelines/gate/carriers.py:37:    parent = {k: v for k, v in os.environ.items() if k in _CHILD_KEEP}\n03-pipelines/gate/carriers.py:38:    parent[\"PATH\"] = f\"{Path.home()}/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin\"\n03-pipelines/gate/carriers.py:39:    parent.update(envsafe.QUIET_ENV)\n03-pipelines/gate/carriers.py:40:    clean, _report = envsafe.clean_env(parent)       # belt and braces: the sanitiser sees the result too\n03-pipelines/gate/ledger.py:7:Approval rows are append-only. A change of state (consumed, revoked, void) appends a superseding row, so\n03-pipelines/gate/ledger.py:12:  request.registered, request.superseded, card.posted,\n03-pipelines/gate/ledger.py:90:    A different digest for the same target supersedes the old one: outstanding approvals of the old\n03-pipelines/gate/ledger.py:97:        superseded = None\n03-pipelines/gate/ledger.py:99:            superseded = prev[\"detail\"][\"digest\"]\n03-pipelines/gate/ledger.py:100:            voided = void_approvals(store, superseded, reason=f\"target {envelope['target_ref']} re-registered as {env_mod.short(d)}\",\n03-pipelines/gate/ledger.py:102:            audit(store, \"request.superseded\", actor, env_mod.short(superseded),\n03-pipelines/gate/ledger.py:103:                  {\"old_digest\": superseded, \"new_digest\": d, \"target_ref\": envelope[\"target_ref\"],\n03-pipelines/gate/ledger.py:109:                     \"supersedes_digest\": superseded}, rehearsal=rehearsal)"
+      },
+      "turnId": "dafbe132-adf7-4417-9faa-96c89d4a0101"
+    },
+    {
+      "id": "ad22bb62-f571-4575-95df-adff977a7428",
+      "at": 1795172074055,
+      "parentId": "ba9854a9-f02e-4aa6-bc80-47fa23153e08",
+      "role": "bot",
+      "kind": "activity",
+      "tool": {
+        "name": "Bash",
+        "spoken": "running a command",
+        "step": {
+          "activity": "command",
+          "target": "python3",
+          "detail": "sed -n 84,112p 03-pipelines/gate/ledger.py; python3 -c \" import json;d=…));print(d['checked_at'],d['passed'],d['required'])\""
+        },
+        "summary": "sed -n 84,112p 03-pipelines/gate/ledger.py; python3 -c \" import json;d=json.load(open('assets/renders/qc/day01-v2/qc-rerun-20261120T105240Z.json'));print(d['checked_at'],d['passed'],d['required'])\"",
+        "input": "{\n  \"command\": \"sed -n 84,112p 03-pipelines/gate/ledger.py; python3 -c \\\"\\nimport json;d=json.load(open('assets/renders/qc/day01-v2/qc-rerun-20261120T105240Z.json'));print(d['checked_at'],d['passed'],d['required'])\\\"\"\n}",
+        "itemId": "toolu_01VPuKtY9KLkLN6nLRxAfT4j",
+        "fullResult": true,
+        "ok": true,
+        "output": "    return card\n\n\ndef register(store: Store, envelope: dict, *, actor: str = \"gate\", rehearsal: bool = False) -> tuple[dict, bool]:\n    \"\"\"Record that people are asked to approve this envelope. Returns (registration row, newly written).\n\n    A different digest for the same target supersedes the old one: outstanding approvals of the old\n    digest are voided in the same step (SPEC 4.2: a changed byte expires outstanding decisions).\"\"\"\n    d = env_mod.digest(envelope)\n    with store.writer_lock():\n        prev = latest_registration(store, envelope[\"target_ref\"], rehearsal)\n        if prev is not None and prev[\"detail\"][\"digest\"] == d:\n            return prev, False\n        superseded = None\n        if prev is not None:\n            superseded = prev[\"detail\"][\"digest\"]\n            voided = void_approvals(store, superseded, reason=f\"target {envelope['target_ref']} re-registered as {env_mod.short(d)}\",\n                                    rehearsal=rehearsal)\n            audit(store, \"request.superseded\", actor, env_mod.short(superseded),\n                  {\"old_digest\": superseded, \"new_digest\": d, \"target_ref\": envelope[\"target_ref\"],\n                   \"changed\": env_mod.changed_fields(prev[\"detail\"][\"envelope\"], envelope), \"voided\": voided},\n                  rehearsal=rehearsal)\n        row = audit(store, \"request.registered\", actor, env_mod.short(d),\n                    {\"digest\": d, \"short\": env_mod.short(d), \"target_ref\": envelope[\"target_ref\"],\n                     \"gate\": envelope[\"gate\"], \"action\": envelope[\"action\"], \"envelope\": envelope,\n                     \"supersedes_digest\": superseded}, rehearsal=rehearsal)\n        return row, True\n\n\n2026-11-20T10:52:40Z False 52"
+      },
+      "turnId": "dafbe132-adf7-4417-9faa-96c89d4a0101"
+    },
+    {
+      "id": "a9660bdf-3364-4bdb-acd0-ffa454112fce",
+      "at": 1795172080250,
+      "parentId": "ad22bb62-f571-4575-95df-adff977a7428",
+      "role": "bot",
+      "kind": "activity",
+      "tool": {
+        "name": "Bash",
+        "spoken": "running a command",
+        "step": {
+          "activity": "command",
+          "target": "-",
+          "detail": "P=… && python3 - <<'E' import json P=… r=…)) r[\"payload\"][\"caption\"]=o"
+        },
+        "summary": "P=07-outputs/real-footage/day01/v2 && python3 - <<'E' import json P=\"07-outputs/real-footage/day01/v2\" r=json.load(open(\"07-outputs/real-footage/day01/v1/gate-request.json\")) r[\"payload\"][\"caption\"]=o",
+        "input": "{\n  \"command\": \"P=07-outputs/real-footage/day01/v2 && python3 - <<'E'\\nimport json\\nP=\\\"07-outputs/real-footage/day01/v2\\\"\\nr=json.load(open(\\\"07-outputs/real-footage/day01/v1/gate-request.json\\\"))\\nr[\\\"payload\\\"][\\\"caption\\\"]=open(P+\\\"/caption-ig.txt\\\").read().strip()\\nr[\\\"blockers\\\"]={\\\"status\\\":\\\"NOT READY\\\",\\n\\\"assumed_not_confirmed\\\":\\\"account @zsagent and the 2027-01-14 window are assumed, not confirmed\\\",\\n\\\"supersedes\\\":\\\"v1 digest fdf7e057a96ece74faf13aa87ecc77d554681a8982baf0e6e6fabb48b6d01bed (same target_ref); change request 07-outputs/real-footage/day01/change-request-v2.json\\\",\\n\\\"qc\\\":{\\\"report\\\":\\\"assets/renders/qc/day01-v2/qc-rerun-20261120T105240Z.json\\\",\\\"checked_at\\\":\\\"2026-11-20T10:52:40Z\\\",\\\"result\\\":\\\"FAIL 42/52 required\\\",\\n\\\"failed\\\":[\\\"cuts.silence 8/10\\\",\\\"rhythm.visual 4.17 s still (max 4.0)\\\",\\\"captions.wer 5.80%\\\",\\\"captions.onset 0 measurable\\\",\\\"captions.safe_zone 19/23\\\",\\\"captions.contrast 22/23 measured\\\",\\\"captions.no_overlap_frames 19/22\\\",\\\"captions.ocr 4 stray\\\",\\\"hook.day_label OCR 'A|A|A|A'\\\",\\\"ending.question expected text ends with 'Yeah.' not '?'\\\"]},\\n\\\"end_card\\\":\\\"sits on captions 21-23 (y 1148-1207) and runs below the safe band (y 1357); drops out on the last frame at 26.8 s\\\",\\n\\\"person_checks_open\\\":[\\\"hook.first_frame\\\",\\\"rules.other_business\\\",\\\"rules.consent (Meagan and Alex)\\\",\\\"rules.staged\\\",\\\"rules.ai_person\\\",\\\"sensitive.human_tick\\\"]}\\njson.dump(r,open(P+\\\"/gate-request.json\\\",\\\"w\\\"),indent=2)\\nE\\nbin/engine gate register $P/gate-request.json --action handoff --base $P | grep -v card_text; echo EXIT ${pipestatus[1]}\"\n}",
+        "itemId": "toolu_019SdmeQ4z9NiJqPzjKCuNx4",
+        "fullResult": true,
+        "ok": true,
+        "output": "{\n  \"approvers\": [\n    \"devin\",\n    \"alex\",\n    \"meagan\"\n  ],\n  \"digest\": \"9e672a6a83ac3805671c326fb018d297e135125d3d026546db683cf6062537f0\",\n  \"new\": true,\n  \"registered\": true,\n  \"short\": \"9e672a6a83ac\",\n  \"target_ref\": \"day01-real-footage-v1\"\n}\nEXIT 0"
+      },
+      "turnId": "dafbe132-adf7-4417-9faa-96c89d4a0101"
+    },
+    {
+      "id": "1a501139-0d15-47cb-88a2-5da0ce6c22fb",
+      "at": 1795172082597,
+      "parentId": "a9660bdf-3364-4bdb-acd0-ffa454112fce",
+      "role": "bot",
+      "kind": "activity",
+      "tool": {
+        "name": "Bash",
+        "spoken": "running a command",
+        "step": {
+          "activity": "command",
+          "target": "engine gate",
+          "detail": "bin/engine gate status 9e672a6a83ac3805671c326fb018d297e135125d3d026546db683cf6062537f0; bin/engine gate status fdf7e057a96e; grep -h \"request.superseded\" data/audit.jsonl | tail -1 | cut -c1-600; gre"
+        },
+        "summary": "bin/engine gate status 9e672a6a83ac3805671c326fb018d297e135125d3d026546db683cf6062537f0; bin/engine gate status fdf7e057a96e; grep -h \"request.superseded\" data/audit.jsonl | tail -1 | cut -c1-600; gre",
+        "input": "{\n  \"command\": \"bin/engine gate status 9e672a6a83ac3805671c326fb018d297e135125d3d026546db683cf6062537f0; bin/engine gate status fdf7e057a96e; grep -h \\\"request.superseded\\\" data/audit.jsonl | tail -1 | cut -c1-600; grep -c card.posted data/audit.jsonl\"\n}",
+        "itemId": "toolu_01DDCc7vE9dk7Nh9kJSH1HhS",
+        "fullResult": true,
+        "ok": true,
+        "output": "{\n  \"approvals\": [],\n  \"card\": null,\n  \"digest\": \"9e672a6a83ac3805671c326fb018d297e135125d3d026546db683cf6062537f0\",\n  \"found\": true,\n  \"is_latest\": true,\n  \"sink_counts\": {\n    \"blocked\": 0,\n    \"client_write\": 0,\n    \"handoff\": 0,\n    \"post\": 0,\n    \"refused\": 0,\n    \"send\": 0,\n    \"spend\": 1,\n    \"vendor_call\": 0\n  },\n  \"target_ref\": \"day01-real-footage-v1\"\n}\n{\n  \"approvals\": [],\n  \"card\": null,\n  \"digest\": \"fdf7e057a96ece74faf13aa87ecc77d554681a8982baf0e6e6fabb48b6d01bed\",\n  \"found\": true,\n  \"is_latest\": false,\n  \"sink_counts\": {\n    \"blocked\": 0,\n    \"client_write\": 0,\n    \"handoff\": 0,\n    \"post\": 0,\n    \"refused\": 0,\n    \"send\": 0,\n    \"spend\": 1,\n    \"vendor_call\": 0\n  },\n  \"target_ref\": \"day01-real-footage-v1\"\n}\n{\"action\": \"request.superseded\", \"actor\": \"gate\", \"created_at\": \"2026-11-20T10:54:40.486Z\", \"detail\": {\"changed\": [\"files[0].bytes\", \"files[0].role\", \"files[0].sha256\", \"files[1].bytes\", \"files[1].role\", \"files[1].sha256\"], \"new_digest\": \"9e672a6a83ac3805671c326fb018d297e135125d3d026546db683cf6062537f0\", \"old_digest\": \"fdf7e057a96ece74faf13aa87ecc77d554681a8982baf0e6e6fabb48b6d01bed\", \"target_ref\": \"day01-real-footage-v1\", \"voided\": []}, \"hash\": \"2fbe5e51b9fa97f57e2e769b38c127fd51fb725f2a2b5fd947630f65527876fd\", \"id\": \"aud_18e9bb7ef81dcbc8c93572\", \"prev_hash\": \"edf64f66bb02ed90e81cfc2707283d72\n0"
+      },
+      "turnId": "dafbe132-adf7-4417-9faa-96c89d4a0101"
+    },
+    {
+      "id": "3a47fa4f-6fbc-41dc-a452-8bae33f65d2a",
+      "at": 1795172090306,
+      "parentId": "1a501139-0d15-47cb-88a2-5da0ce6c22fb",
+      "role": "bot",
+      "kind": "text",
+      "text": "The v2 request is registered and **NOT READY**. `gate register` exited 0 without `--post-card`. v2 supersedes v1: the gate did it on its own during registration.\n\n- **Request file:** `/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/real-footage/day01/v2/gate-request.json`\n- **Command:** `bin/engine gate register 07-outputs/real-footage/day01/v2/gate-request.json --action handoff --base 07-outputs/real-footage/day01/v2`\n- **Full digest:** `9e672a6a83ac3805671c326fb018d297e135125d3d026546db683cf6062537f0` (short `9e672a6a83ac`)\n- **Same target and settings:** v2 uses the same `target_ref` (`day01-real-footage-v1`), account and window as v1. The gate has no separate parent field. It supersedes by matching `target_ref`, so I kept the v1 name on purpose.\n- **Assumptions:** the file says `@zsagent` and the 2027-01-14 window are assumed, not confirmed.\n\n**Gate status**\n- **v2 (`9e672a6a83ac`):** `approvals: []`, `card: null`, `is_latest: true`.\n- **v1 (`fdf7e057a96e`):** `approvals: []`, `card: null`, `is_latest: false`.\n- **Audit log:** a `request.superseded` row records old v1 → new v2, with `voided: []`. v1 had no approvals to void.\n- **Sink counts:** `post: 0`, `handoff: 0`, `send: 0`, `blocked: 0` for both digests. The `spend: 1` in each is the engine's own tally, as in the v1 run. I made no spend call.\n- **Nothing posted:** the audit log has 0 `card.posted` rows, so no card was posted and nothing was posted or sent.\n\nI did not need to run any separate supersede or void command. The status output has no explicit \"superseded\" label for v1, only `is_latest: false`. The audit row is the proof.\n\n**Blockers recorded in the file**\n- **QC:** FAIL 42/52 required, from `assets/renders/qc/day01-v2/qc-rerun-20261120T105240Z.json` (checked 2026-11-20T10:52:40Z). The failing checks are:\n  - cuts.silence 8/10\n  - rhythm.visual: 4.17 s still (max 4.0)\n  - captions.wer 5.80%\n  - captions.onset: 0 measurable\n  - captions.safe_zone 19/23\n  - captions.contrast 22/23 measured\n  - captions.no_overlap_frames 19/22\n  - captions.ocr: 4 stray\n  - hook.day_label: OCR \"A|A|A|A\"\n  - ending.question: expected text ends with \"Yeah.\" not \"?\"\n- **End card:** it sits on captions 21–23 (y 1148–1207) and runs below the safe band (y 1357). It drops out on the last frame, at 26.8 s.\n- **Person checks open:** hook.first_frame, rules.other_business, rules.consent (Meagan and Alex), rules.staged, rules.ai_person, sensitive.human_tick.\n\n**Not verified:** whether the `blockers` block affects the digest, same as for v1. The caption in the v2 request comes from the v2 `caption-ig.txt`, which is identical to v1's text. I opened no frame, still or clip.",
+      "turnId": "dafbe132-adf7-4417-9faa-96c89d4a0101",
+      "itemId": "text-a5877297-d079-43f4-8862-4a9ed22b1965",
+      "turnTerminal": true,
+      "turnCompletedAt": 1795172090499,
+      "turnSucceeded": true
+    },
+    {
+      "id": "695adf9a-06a6-4788-b3f4-ebf0c56f2300",
+      "at": 1795172090502,
+      "parentId": "3a47fa4f-6fbc-41dc-a452-8bae33f65d2a",
+      "role": "bot",
+      "kind": "digest",
+      "text": "[digest] · tools: Bash ×4 · files: changed 08-audit/checks/I4.py, 08-audit/checks/reviews/transcripts/t2-HG6.md, 08-audit/checks/reviews/transcripts/t5-G1.md, 08-audit/checks/reviews/transcripts/t6-HG5.md, 08-audit/gate-tests/fixes/test_i4_sol_findings.py, data/audit.jsonl; added 07-outputs/real-footage/day01/v2/gate-request.json, 08-audit/gate-tests/fixes/test_d7_sol_findings.py · reply: The v2 request is registered and **NOT READY**.",
+      "digest": {
+        "turnId": "dafbe132-adf7-4417-9faa-96c89d4a0101",
+        "botId": "9d33b888-17d0-4714-9533-a1cbc1a7145b",
+        "threadId": "d157a975-9669-4d8a-ae7d-9f9dd7a3038e",
+        "at": 1795172090502,
+        "durationMs": 23989,
+        "tools": [
+          {
+            "name": "Bash",
+            "count": 4,
+            "failed": 0,
+            "sample": "ls 07-outputs/real-footage/day01/v2 | head -40; cat 07-outputs/real-footage/day01/v2/caption-ig.txt; sha256sum 07-outputs/real-footage/day01/v2/final-9x16.mp4 2>/dev/null || shasum -a 256 07-outputs/r"
+          }
+        ],
+        "toolCalls": 4,
+        "files": {
+          "changed": [
+            "08-audit/checks/I4.py",
+            "08-audit/checks/reviews/transcripts/t2-HG6.md",
+            "08-audit/checks/reviews/transcripts/t5-G1.md",
+            "08-audit/checks/reviews/transcripts/t6-HG5.md",
+            "08-audit/gate-tests/fixes/test_i4_sol_findings.py",
+            "data/audit.jsonl"
+          ],
+          "added": [
+            "07-outputs/real-footage/day01/v2/gate-request.json",
+            "08-audit/gate-tests/fixes/test_d7_sol_findings.py"
+          ],
+          "deleted": []
+        },
+        "memory": [],
+        "reply": "The v2 request is registered and **NOT READY**.",
+        "usage": {
+          "input": 233502,
+          "output": 2854,
+          "cachedInput": 223238,
+          "costUsd": 0.0918958
+        },
+        "hookCoverage": "full"
+      },
+      "turnId": "dafbe132-adf7-4417-9faa-96c89d4a0101",
+      "turnSucceeded": true
+    }
+  ]
+}

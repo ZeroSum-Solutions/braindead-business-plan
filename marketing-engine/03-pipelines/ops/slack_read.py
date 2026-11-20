@@ -16,6 +16,7 @@ import json
 import os
 import re
 import subprocess
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -24,9 +25,11 @@ from typing import Callable
 
 API = "https://slack.com/api/conversations.history"
 TOKEN_VAULT_ID = "slack_zs_agents_bot"
-CHANNELS = {"alerts": "C0CGG0R476G"}          # same id as ~/bin/zs-slack
+CHANNELS = {"alerts": "C0CGG0R476G", "inbox": "C0CGC45FS2E"}   # same ids as ~/bin/zs-slack
 TS_RE = re.compile(r"posted ts=(\d{9,}\.\d{3,})")
 PAGE = 200
+RETRIES = 1
+RETRY_WAIT_S = 2.0
 
 Fetch = Callable[[dict], dict]
 
@@ -47,12 +50,19 @@ def _http_fetch(token: str) -> Fetch:
     def fetch(params: dict) -> dict:
         req = urllib.request.Request(API + "?" + urllib.parse.urlencode(params),
                                      headers={"Authorization": f"Bearer {token}"}, method="GET")
-        try:
-            with urllib.request.urlopen(req, timeout=20) as resp:
-                data = json.load(resp)
-        except (OSError, ValueError, urllib.error.URLError) as exc:
-            return {"ok": False, "error": f"{type(exc).__name__}"}
-        return data if isinstance(data, dict) else {"ok": False, "error": "unreadable response"}
+        err = "slack error"
+        for attempt in range(RETRIES + 1):   # one retry: the 2026-11-19 audit saw a one-off URLError
+            try:
+                with urllib.request.urlopen(req, timeout=20) as resp:
+                    data = json.load(resp)
+            except (OSError, ValueError, urllib.error.URLError) as exc:
+                reason = getattr(exc, "reason", None)
+                err = f"{type(exc).__name__}: {reason}" if reason is not None else type(exc).__name__
+                if attempt < RETRIES:
+                    time.sleep(RETRY_WAIT_S)
+                continue
+            return data if isinstance(data, dict) else {"ok": False, "error": "unreadable response"}
+        return {"ok": False, "error": err}
     return fetch
 
 
@@ -79,7 +89,7 @@ def history(channel: str, oldest: str, latest: str, *, fetch: Fetch) -> tuple[di
 def _norm(text: str) -> str:
     """Slack stores `&`, `<`, `>` as entities and may add link markup; compare on plain text."""
     t = html.unescape(text)
-    t = re.sub(r"<(https?://[^|>]+)(\|[^>]*)?>", r"\1", t)
+    t = re.sub(r"<([a-z][a-z0-9+.-]*://[^|>]+)(\|[^>]*)?>", r"\1", t)   # any scheme: app links too
     return re.sub(r"\s+", " ", t).strip()
 
 

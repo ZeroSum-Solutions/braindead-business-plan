@@ -1,0 +1,93 @@
+{
+  "_doc": "MausBot routines for the ZS marketing loop (audit 2026-11-19, action 6). register.py creates or updates each one by name through the local MausBot API. All times America/Los_Angeles. {JOB_START}/{JOB_WAIT}/{BRIDGE} are filled in by register.py. A routine that runs an engine job calls the same `bin/engine ops run <job>` as the launchd timer, so the two share one lock and one watermark and never run one slot twice.",
+  "timeZone": "America/Los_Angeles",
+  "common_rules": "Work in the engine folder (your working directory). Shell only; no connected-app tools. Do not post publicly, send to a real person, spend money or use Higgsfield. Keep secrets out of chat. Long engine jobs: start them with {JOB_START} <job>, then call {JOB_WAIT} <job> again and again while it exits 4 (still running); exit 0 is ok, 1 is failed. When the job result shows detail.alert.sent true, the engine already posted the alert: do not post it again. Any other failure of this run: post one alert with {BRIDGE} post --channel alerts --bot \"{BOT}\" --text \"<one plain line: routine, job, what failed, log path>\" and say in chat what you posted and the readback result.",
+  "routines": [
+    {
+      "name": "ZAB · Sunday intel refresh",
+      "bot": "Intel Scout",
+      "schedule": {
+        "type": "cron",
+        "expression": "0 18 * * SUN"
+      },
+      "timeoutMinutes": 150,
+      "engine_job": "intel",
+      "supersedes_timer": "com.zs.zab.engine.intel (kept as fallback)",
+      "prompt": "Sunday intel refresh.\n1. Run {JOB_START} intel, then {JOB_WAIT} intel until it finishes.\n2. When it is ok, read 07-outputs/acceptance-01/intel/observations.jsonl and scan.jsonl and pick up to five ideas for next week that fit 01-plan/. Each idea: one line, the source URL, and the format or cut it borrows.\n3. Hand that list to the Marketing Chief in the Marketing Room. Write nothing else.\n{COMMON}"
+    },
+    {
+      "name": "ZAB · Monday review and plan",
+      "bot": "Marketing Chief",
+      "schedule": {
+        "type": "cron",
+        "expression": "0 6 * * MON"
+      },
+      "timeoutMinutes": 300,
+      "engine_job": "week",
+      "supersedes_timer": "com.zs.zab.engine.week (kept as fallback; the routine runs at 06:00 so the week is built before the 06:30 brief)",
+      "prompt": "Monday review and plan.\n1. Run {JOB_START} week --slot today, then {JOB_WAIT} week until it finishes. It builds the lessons (learn build), the week plan and the week's scripts.\n2. When it is ok: ask the Analyst to read the newest monday.md and reply with the winners, losers and the one experiment in five lines; ask the Scriptwriter to run bin/engine script lint on this week's day files and list any failing line.\n3. Summarise both answers in this chat in under ten lines. The three proposed changes in monday.md wait for Devin: list them, do not apply them.\n{COMMON}"
+    },
+    {
+      "name": "ZAB · Daily brief",
+      "bot": "Marketing Chief",
+      "schedule": {
+        "type": "cron",
+        "expression": "30 6 * * *"
+      },
+      "timeoutMinutes": 60,
+      "engine_job": "brief",
+      "supersedes_timer": "com.zs.zab.engine.brief (kept as fallback)",
+      "prompt": "Daily 06:30 brief.\n1. Run {JOB_START} brief, then {JOB_WAIT} brief until it finishes. The job writes 07-outputs/briefs/<date>.md and posts the card to #agent-inbox itself.\n2. Read the ZAB board: ~/bin/zs-plane list, then ~/bin/zs-plane show for each open marketing ticket (ZAB-17, 38, 51, 53, 2, 4, 68 and any new video/post/offer/launch ticket). Add a 'Board' section to your reply: what changed since yesterday and which ticket blocks today's video.\n3. Reply here with the brief's first ten lines and the job status. Do not post the card again.\n{COMMON}"
+    },
+    {
+      "name": "ZAB · AEO check",
+      "bot": "Writer",
+      "schedule": {
+        "type": "cron",
+        "expression": "0 7 * * WED"
+      },
+      "timeoutMinutes": 75,
+      "engine_job": "aeo",
+      "supersedes_timer": "com.zs.zab.engine.aeo (kept as fallback)",
+      "prompt": "Wednesday AEO check.\n1. Run {JOB_START} aeo, then {JOB_WAIT} aeo until it finishes (aeo track --record).\n2. Ask the Analyst to compare this week's answer rows with last week's in 07-outputs/acceptance-01/aeo/ and reply with what moved.\n3. Reply here with the job status and the Analyst's lines. Draft no new answer page without the Chief.\n{COMMON}"
+    },
+    {
+      "name": "ZAB · Weekly digest",
+      "bot": "Marketing Chief",
+      "schedule": {
+        "type": "cron",
+        "expression": "0 15 * * FRI"
+      },
+      "timeoutMinutes": 75,
+      "engine_job": "digest",
+      "supersedes_timer": "com.zs.zab.engine.digest (kept as fallback)",
+      "prompt": "Friday internal digest.\n1. Run {JOB_START} digest, then {JOB_WAIT} digest until it finishes. The job builds the digest and posts its card to #agent-inbox (internal) itself.\n2. Reply here with the top three ideas from 07-outputs/acceptance-01/intel/ideas.json and the job status. Do not post again.\n{COMMON}"
+    },
+    {
+      "name": "ZAB · Day-end report",
+      "bot": "Marketing Chief",
+      "schedule": {
+        "type": "cron",
+        "expression": "30 21 * * *"
+      },
+      "timeoutMinutes": 20,
+      "engine_job": null,
+      "supersedes_timer": null,
+      "prompt": "Day-end report. Read only: change no file and run no model-backed engine command.\n1. Run: bin/engine ops status; bin/engine measure status; bin/engine ops readback; python3 09-mausbot/routines/metric_due_check.py check --dry-run.\n2. Write at most eight lines: what shipped today, any failed or missed job, metric windows due or missed, and whether tomorrow's brief and footage are ready.\n3. Post those lines with {BRIDGE} post --channel inbox --bot \"Marketing Chief\" --text \"<the lines>\" and reply here with the bridge result (job link and readback).\n{COMMON}"
+    },
+    {
+      "name": "ZAB · Metric capture",
+      "bot": "Analyst",
+      "schedule": {
+        "type": "cron",
+        "expression": "0 4 1 1 *"
+      },
+      "enabled": false,
+      "timeoutMinutes": 30,
+      "engine_job": null,
+      "supersedes_timer": "com.zs.zab.engine.measure (kept as the 21:00 fallback)",
+      "trigger": "off by schedule; started only by 09-mausbot/routines/metric_due_check.py (launchd com.zs.zab.mausbot.metric-due, every 30 min, plain code) when a window is due",
+      "prompt": "A metric window is due (the plain-code due-check started you).\n1. Run bin/engine measure status and list the windows that are open.\n2. Run bin/engine measure run --due --notify (plain code, idempotent; the same step the 21:00 ops timer runs). Do not use ops run --slot here: a second slot run on one day resumes and skips the step.\n3. For each window still open after that, say which post, which window, when it closes and what reading is missing. A reading that needs Devin's phone or a platform login: say exactly that and stop.\n{COMMON}"
+    }
+  ]
+}

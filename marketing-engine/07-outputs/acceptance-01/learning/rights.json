@@ -13,7 +13,8 @@
     "data/renders.jsonl",
     "data/assets.jsonl",
     "data/judgements.jsonl",
-    "data/aeo_checks.jsonl"
+    "data/aeo_checks.jsonl",
+    "data/approvals.jsonl"
   ],
   "internal_rehearsal": true,
   "licence": "owned by ZeroSum Solutions",

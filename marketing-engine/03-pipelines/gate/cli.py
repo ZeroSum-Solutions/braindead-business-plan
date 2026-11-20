@@ -5,7 +5,7 @@ import json
 import subprocess
 from pathlib import Path
 
-SUMMARY = "approval gate: register a request, ingest Slack decisions, spend gate, no-publish scan, carrier test"
+SUMMARY = "approval gate: register a request, ingest Slack or MausBot decisions, spend gate, no-publish scan, carrier test"
 
 
 def _out(obj) -> None:
@@ -32,6 +32,12 @@ def register_request(a) -> int:
     except E.EnvelopeError as exc:
         _out({"registered": False, "error": str(exc)})
         return 1
+    from gate import release
+    files = [(f["role"], Path(f["path"]) if Path(f["path"]).is_absolute() else base / f["path"]) for f in req.get("files") or []]
+    blocked = release.check(req, action=a.action, base=base, staged=files, rehearsal=a.rehearsal)
+    if blocked:
+        _out({"registered": False, "error": "not releasable: " + "; ".join(blocked)})
+        return 1
     return _register_env(store, env, a)
 
 
@@ -43,9 +49,9 @@ def _register_env(store, env: dict, a) -> int:
            "approvers": _approvers(store, env), "card_text": E.card_text(env, d)}
     if a.post_card:
         if a.rehearsal:
-            _out({**out, "error": "rehearsal never contacts Slack"})
+            _out({**out, "error": "rehearsal never contacts Slack or MausBot"})
             return 1
-        out.update(_post_card(store, env, d))
+        out.update(_mausbot_card(store, env, d) if getattr(a, "carrier", "slack") == "mausbot" else _post_card(store, env, d))
     _out(out)
     return 0 if "error" not in out else 1
 
@@ -74,11 +80,102 @@ def _post_card(store, env: dict, d: str) -> dict:
     return {"card": {"channel": chan, "ts": ts}}
 
 
+def _mausbot_card(store, env: dict, d: str, verb: str = "approve", task: str | None = None) -> dict:
+    """Bind a MausBot thread to the digest and ask the Gatekeeper bot to raise the card in it. The bind time is taken
+    before the request goes out, so only a card raised after it can count."""
+    from gate import identity, ledger, mausbot
+    people = identity.load(store.root)
+    ok, why = identity.carrier_status(people, mausbot.CARRIER)
+    if not ok:
+        return {"error": why}
+    ts = mausbot.bind_ts()
+    try:
+        tid = mausbot.ask_gatekeeper(people, env, d, verb=verb, task=task or "new")["thread_id"]
+    except mausbot.MausbotError as exc:
+        return {"error": str(exc)}
+    if task is None:
+        ledger.record_card(store, d, carrier=mausbot.CARRIER, channel=tid, ts=ts)
+    return {"card": {"carrier": mausbot.CARRIER, "thread_id": tid, "ts": ts, "verb": verb,
+                     "binding": mausbot.binding_line(env, d)}}
+
+
+def revoke_card(a) -> int:
+    """Ask the Gatekeeper to raise a revoke card in the request's bound MausBot thread."""
+    from gate import ledger
+    store = _store()
+    reg = [r for r in ledger.audit_rows(store, False, "request.registered") if r["detail"]["digest"].startswith(a.digest)]
+    digests = {r["detail"]["digest"] for r in reg}
+    if len(digests) != 1:
+        _out({"ok": False, "error": f"{len(digests)} registered requests start with {a.digest}"})
+        return 1
+    d = digests.pop()
+    card = ledger.card_for(store, d, False)
+    if not card or card["carrier"] != "mausbot_card":
+        _out({"ok": False, "error": "this request has no MausBot card thread"})
+        return 1
+    out = _mausbot_card(store, reg[-1]["detail"]["envelope"], d, verb="revoke", task=card["channel"])
+    _out({"ok": "error" not in out, **out})
+    return 0 if "error" not in out else 1
+
+
+def mausbot_sessions(a) -> int:
+    """List MausBot's paired sessions (id, label, person key; never a token) to enroll one in devices.json."""
+    from gate import identity, mausbot
+    people = identity.load(_store().root)
+    try:
+        rows = mausbot.sessions(people=people)
+    except mausbot.MausbotError as exc:
+        _out({"ok": False, "error": str(exc)})
+        return 1
+    _out({"ok": True, "devices_file": mausbot.DEVICES_REL,
+          "sessions": [{"session_id": s.get("id"), "label": s.get("label"), "person_key": mausbot.person_key(s),
+                        "scopes": s.get("scopes"), "access_token": bool(s.get("token")), "email": s.get("email"),
+                        "created_at": s.get("createdAt")} for s in rows],
+          "enrolled": people["carriers"][mausbot.CARRIER].get("devices", [])})
+    return 0
+
+
+def _ingest_mausbot(store, people, a) -> int:
+    from gate import identity, ledger, mausbot
+    ok, why = identity.carrier_status(people, mausbot.CARRIER)
+    if not ok:
+        _out({"ok": False, "error": why})
+        return 1
+    try:
+        sess = mausbot.sessions(people=people)
+    except mausbot.MausbotError as exc:
+        _out({"ok": False, "error": str(exc)})
+        return 1
+    results, seen = [], set()
+    for c in ledger.audit_rows(store, False, "card.posted"):
+        d = c["detail"]
+        if d["carrier"] != mausbot.CARRIER or (a.digest and not d["digest"].startswith(a.digest)) or d["digest"] in seen:
+            continue
+        seen.add(d["digest"])
+        try:
+            msgs = mausbot.thread_messages(d["channel"], people=people)
+        except mausbot.MausbotError as exc:
+            results.append({"digest": d["digest"][:12], "error": str(exc)})
+            continue
+        for raw in msgs:
+            m = mausbot.normalize(raw, thread_id=d["channel"], thread_ts=d["ts"], sessions=sess, people=people)
+            if m is None:
+                continue
+            r = ledger.record_decision(store, people, carrier=mausbot.CARRIER, message=m, channel=d["channel"],
+                                       thread_ts=d["ts"])
+            if r["status"] != "ignored":
+                results.append({"digest": d["digest"][:12], "message_id": raw.get("id"), **r})
+    _out({"ok": True, "carrier": mausbot.CARRIER, "decisions": results})
+    return 0
+
+
 # ---- ingest ------------------------------------------------------------------------------------
 def ingest(a) -> int:
     from gate import carriers, identity, ledger
     store = _store()
     people = identity.load(store.root)
+    if getattr(a, "carrier", "slack") == "mausbot":
+        return _ingest_mausbot(store, people, a)
     ok, why = identity.carrier_status(people, "slack_thread")
     if not ok:
         _out({"ok": False, "error": why})
@@ -203,7 +300,9 @@ def register(parser) -> None:
     p.add_argument("request", help="request JSON (see 03-pipelines/gate/PIPELINE.md)")
     p.add_argument("--action", required=True, choices=["handoff", "send"])
     p.add_argument("--base", help="folder that relative file paths in the request resolve against")
-    p.add_argument("--post-card", action="store_true", help="post the card to #agent-inbox and bind the thread")
+    p.add_argument("--post-card", action="store_true", help="post the card to #agent-inbox (or MausBot) and bind the thread")
+    p.add_argument("--carrier", choices=["slack", "mausbot"], default="slack",
+                   help="where the card goes: a Slack thread (default) or a MausBot card raised by the Gatekeeper bot")
     p.set_defaults(func=register_request)
 
     p = flags(sub.add_parser("spend-register", help="register a spend request that needs a person's approval"))
@@ -212,11 +311,20 @@ def register(parser) -> None:
                   ("--package", {}), ("--job-id", {})):
         p.add_argument(n, **kw)
     p.add_argument("--post-card", action="store_true")
+    p.add_argument("--carrier", choices=["slack", "mausbot"], default="slack")
     p.set_defaults(func=spend_register)
 
-    p = sub.add_parser("ingest", help="read Slack thread replies on every review card and record decisions")
+    p = sub.add_parser("ingest", help="read Slack thread replies (or MausBot card taps) on every review card and record decisions")
     p.add_argument("--digest", help="only cards whose digest starts with this")
+    p.add_argument("--carrier", choices=["slack", "mausbot"], default="slack")
     p.set_defaults(func=ingest)
+
+    p = sub.add_parser("revoke-card", help="ask the Gatekeeper to raise a revoke card in a request's MausBot thread")
+    p.add_argument("digest", help="12 or more leading hex characters")
+    p.set_defaults(func=revoke_card)
+
+    p = sub.add_parser("mausbot-sessions", help="list MausBot paired sessions (no tokens) for 09-mausbot/approval/devices.json")
+    p.set_defaults(func=mausbot_sessions)
 
     p = flags(sub.add_parser("record-reply", help="rehearsal only: record one reply message from a JSON file"))
     p.add_argument("--message", required=True)

@@ -1,20 +1,20 @@
-"""D8 (CMD plus HUMAN): the review pack. Machine half, for every version: every pack file present, every file in the pack named in the manifest
-and re-hashed to it; review.html is offline (parsed: no external src, link, poster, srcset, CSS url or @import, no network call in its scripts)
-and complete (sections, nine named rules, every edl cut at the same time with a defined and called replayCut, IG and TikTok overlays, restore
-box, local links resolve). v2 and v3 are real new versions with the earlier ones intact (change requests mapped by from and to version), the
-v1 approval cannot carry to v2 (the approval demo is re-run here against copies in a scratch root), a killed render replays to one file, and
-the cut pipeline tests pass. Human half: the timed 90 s test by a person who did not build the pack.
-P13-D8-7: the timing claims are measured here, not read from change-request-v*.json or recovery-test.json. The check builds a scratch engine root
-(the real code, brand, templates and raw footage linked in; a copy of the v1 pack, the data folder and the transcript cache), runs the real
-`engine cut revise` twice ("use L3-t3" for v2, "restore the word at 00:08" for v3) and `engine cut recover`, and times each with its own clock
-against the rubric limits (v2 600 s, v3 300 s). The scratch packs must verify, differ from their base, keep v1 intact and show the requested
-change in the edit list; the kill-and-replay must leave no final after the kill and one canonical file after the replay."""
+"""D8: hash the packs, exercise the offline review UI, time revisions and supervise render recovery.
+All execution uses scratch files with external network and writes outside scratch denied. The human test stays waiting.
+"""
+import hashlib
 import json
+import math
 import os
 import re
 import shutil
+import signal
+import subprocess
+import sys
 import time
 from html.parser import HTMLParser
+from pathlib import Path
+from types import SimpleNamespace
+from urllib.parse import unquote, urlsplit
 
 from verify import checklib, daylib
 
@@ -30,9 +30,29 @@ SECTIONS = ["rights", "proof", "captions", "compare", "overlay", "rules", "priva
 ABS = re.compile(r"^\s*(?:[a-z][a-z0-9+.\-]*:)?//", re.I)
 NONLOCAL = re.compile(r"^\s*(?:data|blob|javascript|mailto|tel|about):", re.I)
 CSS_EXT = re.compile(r"url\(\s*['\"]?\s*(?:[a-z][a-z0-9+.\-]*:)?//|@import\b", re.I)
-JS_NET = re.compile(r"\bfetch\s*\(\s*['\"`](?:[a-z][a-z0-9+.\-]*:)?//|\bimport\s*\(?\s*['\"`](?:[a-z][a-z0-9+.\-]*:)?//|\bfrom\s+['\"`](?:[a-z][a-z0-9+.\-]*:)?//"
-                    r"|\.open\s*\(\s*['\"`]\w+['\"`]\s*,\s*['\"`](?:[a-z][a-z0-9+.\-]*:)?//|\bnew\s+(?:WebSocket|EventSource)\s*\(|\bsendBeacon\s*\(|\bimportScripts\s*\(", re.I)
 URL_ATTRS = ("src", "href", "poster", "data", "srcset", "background", "action", "formaction")
+# Verifier-owned specification, from 05-brand/claims.md, 'The nine rules'.
+RULES = (
+    "A person reviews and posts. Agents never publish, schedule or upload.",
+    "No revenue, ranking or result promises, in words or on screen.",
+    "No prices on screen until the team approves them (price_approved in brand.json). Saying we disagreed on price is fine.",
+    "Alex's other business never appears: no name, studio, products, or anything in the background.",
+    "No client or tester material without their written permission on the ticket.",
+    "No product name until it is picked (ZAB-51; name_approved in brand.json).",
+    "No AI avatars and no AI-generated people (ZAB-54 is open).",
+    "Blur or cut anything sensitive on screen.",
+    "Nothing staged, and nothing out of order that changes what happened.",
+)
+
+
+def rule_text(t):
+    return re.findall(r"\w+", t.casefold())
+
+
+def rules_ok(rows):
+    return (len(rows) == len(RULES) and all(isinstance(r, dict) and r.get("n") == i + 1
+            and isinstance(r.get("rule"), str) and rule_text(r["rule"]) == rule_text(want)
+            for i, (r, want) in enumerate(zip(rows, RULES))))
 
 
 class Page(HTMLParser):
@@ -40,7 +60,8 @@ class Page(HTMLParser):
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.urls, self.styles, self.scripts, self.ids, self._in = [], [], [], set(), None
+        self.urls, self.styles, self.scripts, self.ids = [], [], [], set()
+        self._in, self.data, self._json_count = None, "", 0
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -48,6 +69,7 @@ class Page(HTMLParser):
             self.ids.add(a["id"])
         if a.get("style"):
             self.styles.append(a["style"])
+        self.scripts.extend(val for key, val in attrs if key.startswith("on") and val)
         for k in URL_ATTRS:
             val = a.get(k)
             if val is None:
@@ -55,26 +77,516 @@ class Page(HTMLParser):
             vals = [s.strip().split(" ")[0] for s in val.split(",")] if k == "srcset" else [val]
             for u in vals:
                 self.urls.append((tag, k, u.strip()))
-        self._in = tag if tag in ("script", "style") else None
+                if u.strip().lower().startswith("javascript:"):
+                    self.scripts.append(u.split(":", 1)[1])
+        if tag == "script":
+            is_json = a.get("id") == "data" and (a.get("type") or "").strip().lower() == "application/json"
+            self._json_count += int(is_json)
+            executable = (a.get("type") or "").strip().lower() in ("", "module", "text/javascript", "application/javascript", "text/ecmascript", "application/ecmascript")
+            self._in = "json" if is_json else ("script" if executable else None)
+        elif tag == "style":
+            self._in = "style"
 
     def handle_endtag(self, tag):
-        self._in = None
+        if tag in ("script", "style"):
+            self._in = None
 
     def handle_data(self, d):
         if self._in == "script":
             self.scripts.append(d)
         elif self._in == "style":
             self.styles.append(d)
+        elif self._in == "json":
+            self.data += d
 
 
-def strip_js_comments(t):
-    t = re.sub(r"<!--.*?-->", "", t, flags=re.S)
-    t = re.sub(r"/\*.*?\*/", "", t, flags=re.S)
-    return re.sub(r"(?m)(^|[^:\\'\"])//[^\n]*", r"\1", t)
+JS_SCAN = r'''
+const fs = require('fs'), acorn = require('internal/deps/acorn/acorn/dist/acorn');
+const apis = new Set(['fetch','XMLHttpRequest','WebSocket','EventSource','importScripts','Worker','SharedWorker']);
+const scopes = new WeakMap(), root = {parent:null, fn:true, defs:new Map()};
+const trees = JSON.parse(fs.readFileSync(process.argv[1], 'utf8')).map(code =>
+  acorn.parse(code, {ecmaVersion:'latest', sourceType:'module', allowReturnOutsideFunction:true}));
+const children = n => Object.values(n).flatMap(v => Array.isArray(v) ? v : [v]).filter(v => v && typeof v.type === 'string');
+const key = n => n.computed ? (n.property.type === 'Literal' ? n.property.value : null) : n.property.name;
+function bind(p, init, s) {
+  if (!p) return;
+  if (p.type === 'Identifier') {
+    if (!s.defs.has(p.name)) s.defs.set(p.name, []);
+    if (init) s.defs.get(p.name).push(init);
+  } else if (p.type === 'ObjectPattern') {
+    for (const v of p.properties) if (v.type === 'Property') bind(v.value, init ?
+      {type:'MemberExpression',object:init,property:v.key,computed:v.computed || v.key.type === 'Literal'} : null, s);
+  } else if (p.type === 'AssignmentPattern') bind(p.left, init || p.right, s);
+  else for (const c of children(p)) bind(c, null, s);
+}
+function build(n, s) {
+  if (n.type === 'FunctionDeclaration' || n.type === 'ClassDeclaration') bind(n.id, n, s);
+  if (/^(?:Function|ArrowFunction)/.test(n.type)) {
+    s = {parent:s, fn:true, defs:new Map()};
+    if (n.id) bind(n.id, null, s);
+    n.params.forEach(p => bind(p, null, s));
+  } else if (['BlockStatement','CatchClause','ForStatement','ForInStatement','ForOfStatement','SwitchStatement'].includes(n.type)) {
+    s = {parent:s, fn:false, defs:new Map()};
+    if (n.param) bind(n.param, null, s);
+  }
+  scopes.set(n, s);
+  if (n.type === 'VariableDeclaration') {
+    let target = s;
+    if (n.kind === 'var') while (!target.fn) target = target.parent;
+    for (const d of n.declarations) bind(d.id, d.init, target);
+  }
+  if (n.type === 'ImportDeclaration') n.specifiers.forEach(p => bind(p.local, null, s));
+  children(n).forEach(c => build(c, s));
+}
+function value(n, s, seen = new Set()) {
+  if (!n || seen.has(n)) return [];
+  seen = new Set(seen); seen.add(n); s = scopes.get(n) || s;
+  if (n.type === 'Identifier') {
+    let owner = s;
+    while (owner && !owner.defs.has(n.name)) owner = owner.parent;
+    if (owner) return owner.defs.get(n.name).flatMap(v => value(v, owner, seen));
+    return apis.has(n.name) ? ['network'] : ['window','globalThis','self'].includes(n.name) ? ['global'] :
+      n.name === 'navigator' ? ['navigator'] : [];
+  }
+  if (n.type === 'ChainExpression') return value(n.expression, s, seen);
+  if (n.type === 'CallExpression') return value(n.callee, s, seen).flatMap(o => o && o.bindTarget ? [o.bindTarget] : []);
+  if (n.type === 'ObjectExpression') return [n];
+  if (n.type === 'MemberExpression') return value(n.object, s, seen).flatMap(o => {
+    const k = key(n);
+    if (o === 'network' || o.bindTarget) return ['call','apply'].includes(k) ? [o] : k === 'bind' ? [{bindTarget:o}] : [];
+    if (o === 'global') return apis.has(k) ? ['network'] : ['window','globalThis','self'].includes(k) ? ['global'] :
+      k === 'navigator' ? ['navigator'] : [];
+    if (o === 'navigator') return k === 'sendBeacon' ? ['network'] : k === 'serviceWorker' ? ['serviceWorker'] : [];
+    if (o === 'serviceWorker') return k === 'register' ? ['network'] : [];
+    if (typeof o === 'object') return o.properties.filter(p => p.type === 'Property' &&
+      (p.computed || p.key.type === 'Literal' ? p.key.value : p.key.name) === k).flatMap(p => value(p.value, scopes.get(p), seen));
+    return [];
+  });
+  if (n.type === 'ConditionalExpression') return [...value(n.consequent,s,seen),...value(n.alternate,s,seen)];
+  if (n.type === 'LogicalExpression') return [...value(n.left,s,seen),...value(n.right,s,seen)];
+  if (n.type === 'SequenceExpression') return value(n.expressions.at(-1),s,seen);
+  return [];
+}
+trees.forEach(t => build(t, root));
+let hits = 0;
+function walk(n) {
+  if (['CallExpression','NewExpression'].includes(n.type) && value(n.callee,scopes.get(n)).includes('network')) hits++;
+  if (['ImportExpression','ImportDeclaration','ExportNamedDeclaration','ExportAllDeclaration'].includes(n.type) && n.source) {
+    if (typeof n.source.value !== 'string' || /^(?:[a-z][a-z0-9+.\-]*:)?\/\//i.test(n.source.value)) hits++;
+  }
+  children(n).forEach(walk);
+}
+trees.forEach(walk);
+console.log(JSON.stringify({hits}));
+'''
+
+
+def script_network(ctx, scripts):
+    """Parse without executing; literal text is ignored but template expressions are visited."""
+    tmp = checklib.tempdir("d8-js-")
+    try:
+        source = tmp / "scripts.json"
+        source.write_text(json.dumps(scripts))
+        argv, env = isolated(tmp, ["node", "--expose-internals", "-e", JS_SCAN, source])
+        c = ctx.sh(argv, env=env, cwd=tmp, timeout=30, cache=False)
+        return [] if c.ok and c.json().get("hits") == 0 else ["script network API or JavaScript parse failure"]
+    except Exception:
+        return ["JavaScript scan unavailable"]
+    finally:
+        checklib.rmtree(tmp)
 
 
 def num(x):
-    return x if isinstance(x, (int, float)) and not isinstance(x, bool) else None
+    return x if isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x) else None
+
+
+def local_file(base, name):
+    p = (base / unquote(urlsplit(name).path)).resolve()
+    return p if p.is_relative_to(base.resolve()) and p.is_file() else None
+
+
+def isolated(tmp, argv, *, render_server=False):
+    """OS enforcement also covers nested render tools and computed browser requests."""
+    if not shutil.which("sandbox-exec"):
+        raise RuntimeError("sandbox-exec is required to deny network and writes outside scratch")
+    tmp = tmp.resolve()
+    profile = tmp / "sandbox.sb"
+    local = ""
+    if render_server:
+        # HyperFrames serves its own assets to Chromium; subscription/model proxies remain denied.
+        deny = ''.join(f'(require-not (remote ip "localhost:{port}"))' for port in (8000, 8765, 11434, 11455, 11456, 11458))
+        local = ('(allow network-bind network-inbound (local ip "localhost:*"))'
+                 f'(allow network-outbound (require-all (remote ip "localhost:*"){deny}))')
+    profile.write_text('(version 1)(allow default)(deny network*)(deny file-write*)' + local +
+                       f'(allow file-write* (subpath {json.dumps(str(tmp))}) (literal "/dev/null"))')
+    env = {k: str(tmp) for k in ("HOME", "TMPDIR", "XDG_CACHE_HOME", "XDG_CONFIG_HOME", "UV_CACHE_DIR", "npm_config_cache")}
+    env.update(PYTHONDONTWRITEBYTECODE="1", UV_OFFLINE="1", UV_PYTHON_DOWNLOADS="never", npm_config_offline="true",
+               ZS_ENGINE_ROOT=str(tmp), ZS_CUT_LANE="acceptance-01")
+    browser_cache = Path.home() / "Library/Caches/ms-playwright"
+    if browser_cache.is_dir():
+        env["PLAYWRIGHT_BROWSERS_PATH"] = str(browser_cache)
+    python_install = Path.home() / ".local/share/uv/python"
+    if python_install.is_dir():
+        env["UV_PYTHON_INSTALL_DIR"] = str(python_install)
+    if render_server:
+        # Clone installed caches into scratch: offline tools may update locks and metadata there.
+        uv = next((p for p in (Path(os.environ.get("UV_CACHE_DIR", Path.home()/".cache/uv")),
+                               Path.home()/"Library/Caches/uv") if p.is_dir()), None)
+        for source, name in ((uv, "uv-cache"), (Path.home()/".npm", "npm-cache")):
+            dest = tmp / name
+            if source is None or not source.is_dir():
+                raise RuntimeError(f"installed {name} is required for offline execution")
+            if not dest.exists():
+                from _lib import envsafe
+                c = subprocess.run(["/bin/cp", "-cR", str(source), str(dest)], env=envsafe.tool_env(),
+                                   stdin=subprocess.DEVNULL, capture_output=True, timeout=300)
+                if c.returncode:
+                    raise RuntimeError(f"cannot clone {name} into scratch")
+            env["UV_CACHE_DIR" if name == "uv-cache" else "npm_config_cache"] = str(dest)
+    return ["sandbox-exec", "-f", str(profile), *map(str, argv)], env
+
+
+BROWSER = r'''
+import json, sys
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+from playwright.sync_api import sync_playwright
+pack, expected, cache = Path(sys.argv[1]).resolve(), json.loads(sys.argv[2]), sys.argv[3]
+attempts, errors, results = [], [], {}
+with sync_playwright() as pw:
+    browser = pw.chromium.launch(headless=True, downloads_path=cache, args=["--disable-background-networking", "--no-proxy-server"])
+    cx = browser.new_context(accept_downloads=False, service_workers="block", viewport={"width":1280,"height":1000})
+    cx.expose_binding("__d8net", lambda source, kind: attempts.append(str(kind)))
+    cx.add_init_script(r"""(() => {
+      const deny = kind => { window.__d8net(kind); throw Error('D8 blocked network'); };
+      window.fetch = () => { deny('fetch'); };
+      for (const k of ['XMLHttpRequest','WebSocket','EventSource','Worker','SharedWorker']) window[k] = function(){deny(k)};
+      navigator.sendBeacon = () => { deny('beacon'); };
+      if(navigator.serviceWorker) navigator.serviceWorker.register = () => { deny('service worker'); };
+      window.__d8media = [];
+      for (const kind of ['play','pause','seeking','seeked']) document.addEventListener(kind, e => {
+        if(e.target instanceof HTMLMediaElement) window.__d8media.push({id:e.target.id,kind,src:e.target.currentSrc,t:e.target.currentTime,clock:performance.now()});
+      }, true);
+    })()""")
+    def route(r):
+        u = urlsplit(r.request.url)
+        if u.scheme == 'file' and Path(unquote(u.path)).resolve().is_relative_to(pack):
+            r.continue_()
+        elif u.scheme in ('data','blob'):
+            r.continue_()
+        else:
+            attempts.append('request'); r.abort()
+    cx.route('**/*', route)
+    p = cx.new_page()
+    p.on('pageerror', lambda e: errors.append('page script error'))
+    p.on('download', lambda d: d.cancel())
+    p.set_default_timeout(5000)
+    def test(name, fn):
+        try:
+            fn(); results[name] = True
+        except Exception as exc:
+            results[name] = False; errors.append(name + ': ' + type(exc).__name__)
+    def require(b):
+        if not b: raise AssertionError()
+    def media_url(url, names):
+        u=urlsplit(url)
+        require(u.scheme=='file' and not u.query and not u.fragment and
+                Path(unquote(u.path)).resolve() in [(pack/n).resolve() for n in names])
+    def binding(video, names):
+        media_url(video.evaluate('(v)=>v.currentSrc'), names)
+    p.goto((pack/'review.html').as_uri(), wait_until='load', timeout=20000)
+    def sections():
+        for s in expected['sections']:
+            e=p.locator('#'+s); require(e.is_visible() and bool(e.inner_text().strip()))
+        require(p.locator('#rightsDl').inner_text().strip())
+        require(p.locator('#proofImg').evaluate('(e)=>e.complete && e.naturalWidth>0'))
+        require(p.locator('#words').inner_text().strip())
+    test('sections', sections)
+    def replay():
+        cuts=expected['edl']['cuts']; require(len(cuts)>0)
+        rows=p.locator('#cutRows tr'); require(rows.count()==len(cuts))
+        rules=p.locator('#ruleRows tr'); require(rules.count()==9)
+        for i,r in enumerate(expected['rules']):
+            row=rules.nth(i); require(row.is_visible())
+            cells=row.locator('td'); require(cells.count()>=2 and cells.nth(1).is_visible())
+            norm=lambda t: __import__('re').findall(r'\w+',t.casefold())
+            require(cells.nth(0).inner_text().strip()==str(i+1) and norm(cells.nth(1).inner_text())==norm(r['rule']))
+        p.wait_for_function("['vCut','vOrig'].every(id=>{let v=document.getElementById(id);return v&&v.readyState>=2&&v.videoWidth>0})")
+        binding(p.locator('#vCut'), ['proxy-480.mp4','final-9x16.mp4'])
+        binding(p.locator('#vOrig'), ['original-excerpts-360.mp4'])
+        duration=p.locator('#vCut').evaluate('(v)=>v.duration')
+        require(abs(duration-expected['edl']['duration'])<=0.1)
+        for i,c in enumerate(cuts):
+            row=rows.nth(i); require(row.is_visible())
+            tc=row.locator('td').nth(1).inner_text().strip().split(':')
+            require(abs(float(tc[-1])+60*float(tc[-2])-c['out_t'])<=0.05)
+            a,b=max(0,c['out_t']-2),min(duration,c['out_t']+2)
+            ex=expected['excerpts']['cuts'][i]
+            require(abs(ex['before']['src_e']-c['src_before'])<0.05 and abs(ex['after']['src_s']-c['src_after'])<0.05)
+            origin=ex['before']['x_s']+max(0,ex['before']['src_e']-ex['before']['src_s']-(c['out_t']-a))
+            p.evaluate("document.querySelectorAll('video').forEach(v=>{v.pause();v.muted=true;v.currentTime=0});window.__d8media=[]")
+            row.locator('button').click()
+            binding(p.locator('#vCut'), ['proxy-480.mp4','final-9x16.mp4'])
+            binding(p.locator('#vOrig'), ['original-excerpts-360.mp4'])
+            p.wait_for_function('(b)=>{let v=document.getElementById("vCut");return v.paused&&v.currentTime>=b-0.05}', arg=b, timeout=8500)
+            events=p.evaluate('window.__d8media')
+            for e in events:
+                if e['id'] in ('vCut','vOrig'):
+                    media_url(e['src'], ['proxy-480.mp4','final-9x16.mp4'] if e['id']=='vCut' else ['original-excerpts-360.mp4'])
+            cp=[e for e in events if e['id']=='vCut' and e['kind']=='play']
+            op=[e for e in events if e['id']=='vOrig' and e['kind']=='play']
+            require(cp and abs(cp[0]['t']-a)<0.15 and op and abs(op[0]['t']-origin)<0.15)
+            end=p.locator('#vCut').evaluate('(v)=>v.currentTime')
+            require(b-0.05<=end<=b+0.35 and events[-1]['clock']-cp[0]['clock']>=(b-a-0.4)*1000)
+            require(any(e['id']=='vOrig' and e['kind']=='seeked' and abs(e['t']-ex['after']['x_s'])<0.35 for e in events))
+            binding(p.locator('#vCut'), ['proxy-480.mp4','final-9x16.mp4'])
+            binding(p.locator('#vOrig'), ['original-excerpts-360.mp4'])
+    test('replay', replay)
+    def overlays():
+        for label,kind in (('TikTok','tiktok'),('Instagram','reels')):
+            phone=p.locator('#overlay .phone').filter(has=p.get_by_role('heading', name=__import__('re').compile(label)))
+            require(phone.count()==1 and phone.is_visible())
+            require(phone.locator('video').evaluate('(v)=>v.videoWidth>0 && v.getBoundingClientRect().width>0'))
+            binding(phone.locator('video'), ['proxy-480.mp4','final-9x16.mp4'])
+            svg=phone.locator('svg'); require(svg.is_visible() and svg.get_attribute('viewBox')=='0 0 1080 1920')
+            rects=phone.locator('svg rect').evaluate_all("""(rs)=>rs.map(r=>{
+              let b=r.getBoundingClientRect(),s=getComputedStyle(r),opacity=1,shown=true;
+              for(let e=r;e;e=e.parentElement){let c=getComputedStyle(e);opacity*=+c.opacity;shown&&=c.display!=='none'}
+              const ctx=document.createElement('canvas').getContext('2d',{willReadFrequently:true});
+              const paint=(color,alpha)=>{
+                if(color==='none'||color.startsWith('url('))return false;
+                ctx.clearRect(0,0,1,1);ctx.fillStyle='transparent';ctx.fillStyle=color;ctx.fillRect(0,0,1,1);
+                return ctx.getImageData(0,0,1,1).data[3]/255*alpha*opacity>=0.05;
+              };
+              return {x:+r.getAttribute('x'),y:+r.getAttribute('y'),w:+r.getAttribute('width'),h:+r.getAttribute('height'),
+                fill:paint(s.fill,+s.fillOpacity),stroke:+parseFloat(s.strokeWidth)>0&&paint(s.stroke,+s.strokeOpacity),
+                visible:shown&&b.width>0&&b.height>0&&s.visibility==='visible'};
+            })""")
+            zones=expected['zones']; bands=zones['platform_clear_bands'][kind]['bands_px']
+            for band in bands+[zones['adopted']['caption_band']]:
+                require(any(r['visible'] and abs(r['x']-band['x'][0])<1 and abs(r['y']-band['y'][0])<1
+                            and abs(r['w']-(band['x'][1]-band['x'][0]))<1 and abs(r['h']-(band['y'][1]-band['y'][0]))<1
+                            and (r['fill'] or r['stroke']) for r in rects))
+            require(any(r['visible'] and r['fill'] and r['w']>=1000 and r['h']>=200 for r in rects))
+    test('overlays', overlays)
+    def request():
+        note=p.locator('#request textarea'); require(note.is_visible())
+        for value in ('restore the word at 00:12','restore the word at 00:08'):
+            note.fill(value); p.locator('#mkCmd').click()
+            cmd=p.locator('#cmd'); require(cmd.is_visible() and 'cut revise' in cmd.inner_text() and value in cmd.inner_text())
+    test('request', request)
+    def links_and_events():
+        for value in p.locator('[src],[href],[poster],[action],[formaction]').evaluate_all('(es)=>es.flatMap(e=>["src","href","poster","action","formaction"].filter(k=>e.hasAttribute(k)).map(k=>({tag:e.tagName,k,v:e.getAttribute(k)})))'):
+            u=urlsplit(value['v'])
+            if u.scheme in ('http','https') and value['tag']=='A' and value['k']=='href': continue
+            if u.scheme in ('data','blob') or not u.path: continue
+            require(not u.scheme and (pack/unquote(u.path)).resolve().is_relative_to(pack) and (pack/unquote(u.path)).is_file())
+        controls=p.locator('button,input,textarea,select,[onclick],[onmouseover],[onfocus],[role=button],a[href^="#"]')
+        for i in range(controls.count()):
+            e=controls.nth(i)
+            if not e.is_visible() or not e.is_enabled(): continue
+            e.hover(); e.focus()
+            tag=e.evaluate('(e)=>e.tagName')
+            if tag in ('TEXTAREA','INPUT') and e.get_attribute('type') not in ('checkbox','radio','button','submit'):
+                e.fill('restore the word at 00:12')
+            elif tag=='SELECT':
+                e.select_option(index=0)
+            else: e.click()
+            if tag in ('BUTTON','TEXTAREA','INPUT') or e.get_attribute('role')=='button':
+                e.press('Enter'); e.press('Space')
+        p.wait_for_timeout(300)
+        p.evaluate("document.querySelectorAll('video').forEach(v=>v.pause())")
+    test('links_events', links_and_events)
+    results['offline']=not attempts
+    print(json.dumps({'checks':results,'attempts':len(attempts),'errors':errors}))
+    browser.close()
+'''
+
+
+def media_snapshot(ctx, tmp, path, stem):
+    """Decode every preview frame and audio sample at a common comparison size."""
+    import numpy as np
+    rgb, pcm = tmp / (stem + ".rgb"), tmp / (stem + ".pcm")
+    c = scratch_sh(ctx, tmp, ["ffmpeg", "-nostdin", "-v", "error", "-xerror", "-y", "-i", path,
+                            "-map", "0:v:0", "-vf", "scale=108:192:flags=area,fps=30,format=rgb24", "-f", "rawvideo", rgb,
+                            "-map", "0:a:0", "-ac", "1", "-ar", "16000", "-f", "f32le", pcm], timeout=180, cache=False)
+    if not c.ok:
+        raise ValueError("reference/preview media did not decode")
+    frames = np.fromfile(rgb, dtype=np.uint8).reshape(-1, 192 * 108 * 3)
+    audio = np.fromfile(pcm, dtype="<f4")
+    if not len(frames) or not len(audio) or not np.isfinite(audio).all():
+        raise ValueError("empty or nonfinite decoded media")
+    return frames, audio
+
+
+def same_media(expected, actual):
+    import numpy as np
+    ev, ea = expected
+    av, aa = actual
+    if ev.shape != av.shape or abs(len(ea)-len(aa)) > 512:
+        return False, "decoded video/audio lengths differ"
+    worst, least = 0.0, 1.0
+    for start in range(0, len(ev), 30):
+        a, b = ev[start:start+30].astype(float), av[start:start+30].astype(float)
+        worst = max(worst, float(np.abs(a-b).mean(axis=1).max()))
+        a -= a.mean(axis=1, keepdims=True)
+        b -= b.mean(axis=1, keepdims=True)
+        norm = np.linalg.norm(a, axis=1)*np.linalg.norm(b, axis=1)
+        detailed = np.std(a, axis=1) > 2
+        if detailed.any():
+            least = min(least, float(((a*b).sum(axis=1)/np.maximum(1e-12, norm))[detailed].min()))
+    audio_score = 1.0
+    for start in range(0, min(len(ea), len(aa)), 8000):
+        end = min(start+8000, len(ea), len(aa))
+        a = ea[start:end].astype(float)
+        # AAC delay and trim rounding may move samples by up to 40 ms, not change their content.
+        region = aa[max(0, start-640):min(len(aa), end+640)].astype(float)
+        energy = np.r_[0.0, np.cumsum(region*region)]
+        power, windows = np.dot(a, a), np.maximum(0, energy[len(a):]-energy[:-len(a)])
+        if power/len(a) <= 1e-8:
+            score = 1.0 if windows.min()/len(a) <= 1e-8 else -1.0
+        else:
+            scores = np.correlate(region, a, "valid")/np.sqrt(np.maximum(1e-12, power*windows))
+            scores[np.abs(np.sqrt(windows/power)-1) > 0.15] = -1
+            score = float(scores.max())
+        audio_score = min(audio_score, score)
+    ok = worst <= 5 and least >= 0.97 and audio_score >= 0.97
+    return bool(ok), f"frame error {worst:.3f}, correlation {least:.3f}, audio correlation {audio_score:.3f}"
+
+
+def media_fingerprint(ctx, tmp, path, stem):
+    """Full-resolution decoded stream hashes, held in memory across the killed render."""
+    dst = tmp / (stem + ".streamhash")
+    c = scratch_sh(ctx, tmp, ["ffmpeg", "-nostdin", "-v", "error", "-xerror", "-y", "-i", path,
+                            "-map", "0:v:0", "-map", "0:a:0", "-c:v", "rawvideo", "-pix_fmt", "rgb24",
+                            "-c:a", "pcm_s32le", "-f", "streamhash", "-hash", "sha256", dst], timeout=300, cache=False)
+    rows = tuple(dst.read_text().splitlines()) if c.ok and dst.is_file() else ()
+    if len(rows) != 2 or any(not re.fullmatch(rf"{i},{kind},SHA256=[0-9a-f]{{64}}", row)
+                             for i, (kind, row) in enumerate(zip(("v", "a"), rows))):
+        raise ValueError("decoded canonical/recovered stream fingerprints unavailable")
+    return rows
+
+
+MASK_REPLAY = '''
+def replay_masks(clip, expected, work, *, keep_audio=False):
+    from cut import sensitive as sens
+    scan = sens.scan
+    def checked_scan(*args, **kw):
+        result = scan(*args, **kw)
+        if result['frames'] <= 0 or result['ocr_frames'] != result['frames']:
+            raise ValueError('mask validation requires complete local OCR')
+        return result
+    sens.scan = checked_scan
+    try:
+        out, _, actual, _ = sens.mask_loop(clip, work, work / 'validated.mp4', use_jev=False, keep_audio=keep_audio)
+    finally:
+        sens.scan = scan
+    if actual != expected:
+        raise ValueError('recorded masks differ from independently derived source masks')
+    return out
+'''
+
+
+def preview_media(ctx, tmp, pack, edl, excerpts):
+    """Compare the bound previews to the final and source windows, never to their own receipts."""
+    try:
+        inputs = json.loads((pack / "inputs.json").read_text())
+        src = inputs["source"]
+        source = local_file(ctx.path("assets/raw/day-01"), src["file"])
+        if not source or ctx.sha(source) != src["sha256"] or excerpts["source_sha256"] != src["sha256"]:
+            raise ValueError("original source binding failed")
+        work = tmp / "preview-media"
+        work.mkdir()
+        pctx = SimpleNamespace(path=ctx.path, sha=ctx.sha, sh=lambda argv, **kw: scratch_sh(ctx, tmp, argv, **kw))
+        duration = float(checklib.probe(pctx, source)["format"]["duration"])
+        windows = []
+        if not edl["cuts"] or len(excerpts["cuts"]) != len(edl["cuts"]):
+            raise ValueError("missing source windows")
+        for cut, ex in zip(edl["cuts"], excerpts["cuts"]):
+            for side, a, b in (("before", max(0, cut["src_before"]-2), cut["src_before"]),
+                               ("after", cut["src_after"], min(duration, cut["src_after"]+2))):
+                a, b = round(a*30)/30, round(b*30)/30
+                if not 0 <= a < b <= duration+1/30 or abs(ex[side]["src_s"]-a) > 0.001 or abs(ex[side]["src_e"]-b) > 0.001:
+                    raise ValueError("excerpt window is not two seconds beside the canonical cut")
+                windows.append((a, b))
+        merged = []
+        for a, b in sorted(set(windows)):
+            if merged and a <= merged[-1][1]+1e-6:
+                merged[-1][1] = max(merged[-1][1], b)
+            else:
+                merged.append([a, b])
+        intervals, offset = [], 0.0
+        for a, b in merged:
+            intervals.append({"src_s": a, "src_e": b, "x_s": offset})
+            offset += b-a
+        if len(intervals) != len(excerpts["intervals"]) or any(abs(iv[k]-got[k]) > 0.001
+                for iv, got in zip(intervals, excerpts["intervals"]) for k in iv):
+            raise ValueError("excerpt timeline differs from independently merged source windows")
+        for ex in excerpts["cuts"]:
+            for side in ("before", "after"):
+                w = ex[side]
+                if not any(iv["src_s"]-1e-6 <= w["src_s"] < iv["src_e"] and
+                           abs(w["x_s"]-(iv["x_s"]+w["src_s"]-iv["src_s"])) <= 0.001 for iv in intervals):
+                    raise ValueError("replay offset does not map to its source window")
+        masks = (excerpts.get("scan") or {}).get("masks", [])
+        if not isinstance(masks, list):
+            raise ValueError("excerpt masks must be a list")
+        graph = []
+        for i, (a, b) in enumerate(merged):
+            scale = "" if masks else ",scale=108:192:flags=area"
+            graph += [f"[0:v]trim=start={a:.6f}:end={b:.6f},setpts=PTS-STARTPTS{scale}[v{i}]",
+                      f"[0:a]atrim=start={a:.6f}:end={b:.6f},asetpts=PTS-STARTPTS[a{i}]"]
+        graph.append("".join(f"[v{i}][a{i}]" for i in range(len(merged))) + f"concat=n={len(merged)}:v=1:a=1[v][a]")
+        reference = work / ("source-excerpts.mp4" if masks else "source-excerpts.mkv")
+        codecs = (["-c:v", "libx264", "-preset", "fast", "-crf", "16", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "96k"]
+                  if masks else ["-c:v", "ffv1", "-c:a", "pcm_s16le"])
+        c = scratch_sh(ctx, tmp, ["ffmpeg", "-nostdin", "-v", "error", "-xerror", "-y", "-i", source,
+                                "-filter_complex", ";".join(graph), "-map", "[v]", "-map", "[a]", "-r", "30",
+                                *codecs, reference], timeout=180, cache=False)
+        if not c.ok:
+            raise ValueError("canonical source excerpts did not decode")
+        if masks:
+            child = MASK_REPLAY + '''
+import json, sys
+from pathlib import Path
+sys.path.insert(0, sys.argv[1])
+replay_masks(Path(sys.argv[2]), json.loads(sys.argv[3]), Path(sys.argv[4]), keep_audio=True)
+'''
+            masked = work / "mask-replay"
+            c = scratch_sh(ctx, tmp, [sys.executable, "-c", child, ctx.path("03-pipelines"), reference, json.dumps(masks), masked],
+                           timeout=900, cache=False)
+            if not c.ok:
+                raise ValueError("excerpt masks could not be independently validated")
+            reference = masked / "validated.mp4"
+        final = pack / "final-9x16.mp4"
+        ctx.sha(final)
+        proposed, pd = same_media(media_snapshot(ctx, tmp, final, "final"),
+                                 media_snapshot(ctx, tmp, pack / "proxy-480.mp4", "proxy"))
+        original, od = same_media(media_snapshot(ctx, tmp, reference, "source-excerpts"),
+                                 media_snapshot(ctx, tmp, pack / "original-excerpts-360.mp4", "excerpts"))
+        return proposed and original, f"proposed {proposed}: {pd}; original {original}: {od}"
+    except Exception as exc:
+        return False, f"preview comparison failed: {type(exc).__name__}: {str(exc)[:140]}"
+
+
+def browser_probe(ctx, v, edl):
+    tmp = checklib.tempdir("d8-browser-")
+    try:
+        pack = tmp / "pack"
+        shutil.copytree(ctx.path(daylib.rel(v)), pack)
+        expected = {"sections": SECTIONS, "edl": edl, "rules": [{"rule": r} for r in RULES], "excerpts": ctx.json(daylib.rel(v, "excerpts.json"), {}),
+                    "zones": ctx.json("05-brand/safe-zones.json", {})}
+        argv, env = isolated(tmp, ["python3", "-c", BROWSER, str(pack), json.dumps(expected), str(tmp)])
+        c = ctx.sh(argv, timeout=60 + 10 * len(edl.get("cuts", [])), env=env, cwd=tmp, cache=False)
+        result = c.json() if c.ok else {"errors": [f"browser exit {c.rc}"]}
+        media_ok, detail = preview_media(ctx, tmp, pack, edl, expected["excerpts"])
+        result.setdefault("checks", {})["media"] = media_ok
+        result["media_detail"] = detail
+        return result
+    except Exception as exc:  # a missing browser or incomplete exercise is a failure
+        return {"errors": [type(exc).__name__]}
+    finally:
+        checklib.rmtree(tmp)
 
 
 def review_parts(ctx, v):
@@ -88,18 +600,19 @@ def review_parts(ctx, v):
     except Exception:  # noqa: BLE001 - an unparsable page is not offline-proven
         parsed = False
     ext = [f"<{tag} {k}={u[:40]}>" for tag, k, u in pg.urls if ABS.match(u) and not (tag == "a" and k == "href")]
+    base = ctx.path(daylib.rel(v))
+    for tag, key, url in pg.urls:
+        f = local_file(base, url) if url and not urlsplit(url).scheme and not ABS.match(url) else None
+        if f and ((tag == "script" and key == "src") or f.suffix.lower() == ".js"):
+            pg.scripts.append(ctx.text(f))
+        if f and f.suffix.lower() == ".css":
+            pg.styles.append(ctx.text(f))
     ext += [f"css: {m.group(0)[:30]}" for s in pg.styles for m in CSS_EXT.finditer(s)]
-    js = strip_js_comments("\n".join(pg.scripts))
-    ext += [f"js: {m.group(0)[:30]}" for m in JS_NET.finditer(js)]
+    ext += script_network(ctx, pg.scripts)
     loc = sorted({re.split(r"[?#]", u)[0] for _tag, _k, u in pg.urls if u and not ABS.match(u) and not NONLOCAL.match(u) and re.split(r"[?#]", u)[0]})
-    gone = [u for u in loc if not ctx.exists(daylib.rel(v, u))]
-    parts.append((f"{v} review.html is offline (parsed: no external src, link, poster, srcset, CSS url or @import, no network call in scripts) and every local link resolves",
-                  bool(t) and parsed and not ext and not gone, f"external {ext[:3]}; unresolved {gone}; local links {loc}"))
-    parts.append((f"{v} review.html has every section (rights, proof, captions, compare, overlay, rules, privacy, QC, request, files)",
-                  parsed and not (set(SECTIONS) - pg.ids), f"missing {sorted(set(SECTIONS) - pg.ids)}"))
-    mm = re.search(r'<script id="data" type="application/json">(.*?)</script>', t or "", re.S)
+    gone = [u for u in loc if not local_file(base, u)]
     try:
-        data = json.loads(mm.group(1)) if mm else {}
+        data = json.loads(pg.data) if pg._json_count == 1 else {}
     except ValueError:
         data = {}
     data = data if isinstance(data, dict) else {}
@@ -108,15 +621,18 @@ def review_parts(ctx, v):
     dc = [c for c in (data.get("cuts") or []) if isinstance(c, dict)]
     off = [i for i, (a, b) in enumerate(zip(dc, ec)) if num(a.get("out_t")) is None or num(b.get("out_t")) is None or abs(a["out_t"] - b["out_t"]) > 0.05]
     rules = data.get("rules") if isinstance(data.get("rules"), list) else []
-    named = [r for r in rules if isinstance(r, dict) and isinstance(r.get("rule"), str) and r["rule"].strip()]
-    defined = bool(re.search(r"\bfunction\s+replayCut\s*\(|\breplayCut\s*=\s*(?:function|\()", js))
-    calls = len(re.findall(r"\breplayCut\s*\(", js)) - len(re.findall(r"\bfunction\s+replayCut\s*\(", js))
-    parts.append((f"{v} review.html lists nine named rules and every cut of edl.json at the same time (0.05 s), each replayable 2 s either side (replayCut defined and called)",
-                  len(rules) == 9 and len(named) == 9 and len(dc) == len(ec) > 0 and not off and "replay 2 s either side" in t and defined and calls >= 1,
-                  f"{len(named)}/{len(rules)} named rules; {len(dc)} cuts vs edl {len(ec)}; cuts off time {off}; replayCut defined {defined}, calls {calls}"))
+    browser = browser_probe(ctx, v, edl) if bool(t) and parsed and not ext and not gone else {}
+    checks = browser.get("checks") or {}
+    detail = f"canonical rules {rules_ok(rules)}; browser checks {checks}; media {browser.get('media_detail')}; errors {browser.get('errors', [])[:3]}"
+    parts.append((f"{v} review.html is offline (all scripts and handlers scanned, network blocked and observed during interactions) and every local link resolves",
+                  bool(t) and parsed and not ext and not gone and checks.get("offline") is True and checks.get("links_events") is True,
+                  f"external {ext[:3]}; unresolved {gone[:3]}; {detail}"))
+    parts.append((f"{v} review.html has every visible section (rights, proof, captions, compare, overlay, rules, privacy, QC, request, files)",
+                  parsed and not (set(SECTIONS) - pg.ids) and checks.get("sections") is True, detail))
+    parts.append((f"{v} review.html displays nine named rules and every cut of edl.json at the same time (0.05 s), each replayed in the browser 2 s either side",
+                  rules_ok(rules) and len(dc) == len(ec) > 0 and not off and checks.get("replay") is True and checks.get("media") is True, detail))
     parts.append((f"{v} review.html has the IG and TikTok overlay crops and the 'restore the word at 00:12' request box",
-                  "restore the word at 00:12" in t and bool(re.search(r"instagram|\bIG\b", t, re.I)) and "tiktok" in t.lower() and bool(data.get("zones")),
-                  f"zones {list((data.get('zones') or {}))}"))
+                  bool(data.get("zones")) and checks.get("overlays") is True and checks.get("request") is True and checks.get("media") is True, detail))
     fsha = ctx.sha(daylib.rel(v, "final-9x16.mp4"))
     parts.append((f"{v} review.html names the digest of the final it describes, and it matches the bytes on disk",
                   bool(fsha) and data.get("final_sha256") == fsha, str(data.get("final_sha256"))[:16]))
@@ -125,16 +641,30 @@ def review_parts(ctx, v):
 
 def pack_parts(ctx, v):
     d = ctx.path(daylib.rel(v))
-    miss = [n for n in PACK if not ctx.exists(daylib.rel(v, n)) or ctx.path(daylib.rel(v, n)).stat().st_size == 0]
+    miss = [n for n in PACK if not local_file(d, n) or ctx.path(daylib.rel(v, n)).stat().st_size == 0]
     man = ctx.json(daylib.rel(v, "manifest.json"), {}) or {}
-    outs = [o for o in (man.get("outputs") or []) if isinstance(o, dict) and isinstance(o.get("path"), str)]
-    drift = [o["path"] for o in outs if ctx.sha(daylib.rel(v, o["path"])) != o.get("sha256")]
-    named = {o["path"] for o in outs}
+    outs = man.get("outputs")
+    outs = outs if isinstance(outs, list) else []
+    invalid, drift, named = [], [], set()
+    for o in outs:
+        if not isinstance(o, dict) or not isinstance(o.get("path"), str) or not o["path"]:
+            invalid.append("malformed output")
+            continue
+        name = o["path"]
+        p = d / name
+        if (name in named or Path(name).is_absolute() or ".." in Path(name).parts or urlsplit(name).scheme
+                or not p.resolve().is_relative_to(d.resolve()) or not p.is_file() or p.is_symlink()
+                or not isinstance(o.get("sha256"), str) or not re.fullmatch(r"[0-9a-f]{64}", o["sha256"])):
+            invalid.append(name)
+        elif ctx.sha(p) != o["sha256"]:
+            drift.append(name)
+        named.add(name)
     on_disk = sorted(str(p.relative_to(d)) for p in d.rglob("*") if p.is_file()) if d.is_dir() else []
     unlisted = [p for p in on_disk if p != "manifest.json" and p not in named]
     ai = bool(man.get("ai_generated"))
     return [(f"{v} pack holds every SPEC 3.4 P4 file, every file in the pack is a manifest output, and every manifest output re-hashes",
-             not miss and bool(outs) and not drift and not unlisted, f"missing {miss}; changed since manifest {drift}; not in manifest {unlisted[:4]}; {len(outs)} outputs"),
+             not miss and bool(outs) and not invalid and not drift and not unlisted,
+             f"missing {miss}; invalid outputs {invalid[:4]}; changed since manifest {drift}; not in manifest {unlisted[:4]}; {len(outs)} outputs"),
             (f"{v} post-checklist.md carries the AI label step when ai_generated is true", (not ai) or "AI label" in ctx.text(daylib.rel(v, "post-checklist.md")), f"ai_generated {ai}")]
 
 
@@ -189,77 +719,349 @@ def scratch_root(ctx, tmp):
     for d in ("bin", "00-research", "01-plan", "02-stack", "03-pipelines", "04-agents", "05-brand", "06-templates", "08-audit"):
         if ctx.path(d).exists():
             os.symlink(ctx.path(d), tmp / d)
-    shutil.copytree(ctx.path("data"), tmp / "data", symlinks=True)
+    shutil.copytree(ctx.path("data"), tmp / "data")
     (tmp / "assets" / "renders" / "day-01").mkdir(parents=True)
     os.symlink(ctx.path("assets/raw"), tmp / "assets" / "raw")
     for extra in ("INDEX.json",):
         if ctx.path(f"assets/{extra}").is_file():
             shutil.copy(ctx.path(f"assets/{extra}"), tmp / "assets" / extra)
     shutil.copytree(ctx.path("assets/renders/day-01/_cache"), tmp / "assets" / "renders" / "day-01" / "_cache")
-    shutil.copytree(ctx.path(daylib.rel("v1")), tmp / daylib.DAY / "v1", symlinks=True)
+    work = tmp / "assets/renders/day-01/v1"
+    work.mkdir()
+    for name in ("plan.json", "ingest.json"):
+        shutil.copy(ctx.path(f"assets/renders/day-01/v1/{name}"), work / name)
+    shutil.copytree(ctx.path(daylib.rel("v1")), tmp / daylib.DAY / "v1")
     return tmp
+
+
+def pack_snapshot(day):
+    packs = {}
+    for pack in sorted(day.glob("v*")):
+        if not re.fullmatch(r"v\d+", pack.name) or not pack.is_dir():
+            continue
+        files = {}
+        for p in sorted(pack.rglob("*")):
+            if p.is_symlink():
+                raise ValueError("pack contains a symlink")
+            if p.is_file():
+                files[p.relative_to(pack).as_posix()] = ctx_sha(p)
+        packs[pack.name] = files
+    return packs
+
+
+def restoration_target(base):
+    candidates = [(abs(c["out_t"] - 8), r) for c in base.get("cuts", []) for r in base.get("removed", [])
+                  if r.get("words") and abs(c["src_before"] - r["src_s"]) <= 0.001]
+    return min(candidates, key=lambda c: c[0])[1] if candidates else None
+
+
+def restoration_ok(base, new, vtt):
+    """Resolve the nearest removed spoken stretch to 00:08 from the pre-revision edit, not its receipt."""
+    target = restoration_target(base)
+    if target is None:
+        return False
+    old, added = (base.get("settings") or {}).get("restore_src", []), (new.get("settings") or {}).get("restore_src", [])
+    if (not any(num(x) is not None and abs(x-target["src_s"]) <= 0.001 for x in added)
+            or any(num(x) is not None and abs(x-target["src_s"]) <= 0.001 for x in old)):
+        return False
+    def tokens(t):
+        return re.findall(r"\w+", t.casefold())
+    def seconds(t):
+        h, m, s = t.split(":")
+        return 3600 * int(h) + 60 * int(m) + float(s)
+    cues = [(seconds(s), seconds(e), tokens(text)) for s, e, text in re.findall(
+        r"(\d+:\d{2}:\d{2}\.\d+) --> (\d+:\d{2}:\d{2}\.\d+)[^\n]*\n(.*?)(?=\n\s*\n|\Z)", vtt, re.S)]
+    for w in target["words"]:
+        if any(r["src_s"] < w["e"] and r["src_e"] > w["s"] for r in new.get("removed", [])):
+            return False
+        matches = [n for n in new.get("words", []) if tokens(n["w"]) == tokens(w["w"])
+                   and abs(n["src_s"]-w["s"]) <= 0.005 and abs(n["src_e"]-w["e"]) <= 0.005]
+        if len(matches) != 1:
+            return False
+        n = matches[0]
+        segments = [s for s in new.get("segments", []) if s["src_in"] <= w["s"] and s["src_out"] >= w["e"]
+                    and abs(n["s"] - (s["out_in"] + w["s"] - s["src_in"])) <= 0.005
+                    and abs(n["e"] - (s["out_in"] + w["e"] - s["src_in"])) <= 0.005]
+        if not segments or not any(s-0.005 <= n["s"] < e and any(ts[i:i+len(tokens(w["w"]))] == tokens(w["w"])
+                                   for i in range(len(ts))) for s, e, ts in cues):
+            return False
+    return True
+
+
+def revision_reference(ctx, base, edl, ver):
+    """Freeze the requested source words before running the producer; never learn them from its revised EDL."""
+    try:
+        inputs = ctx.json(base / "inputs.json", {})
+        src, tr = inputs["source"], inputs["transcript_ref"]
+        source = local_file(ctx.path("assets/raw/day-01"), src["file"])
+        cache = local_file(ctx.root, tr["cache"])
+        if not source or ctx.sha(source) != src["sha256"] or not cache or ctx.sha(cache) != tr["cache_sha256"]:
+            return None
+        if ver == 2:
+            from cut import takes
+            mapped, _ = takes.map_takes(ctx.json(cache), inputs["script"]["lines"])
+            take = next(t for t in mapped if t["id"] == "L3-t3")
+            words = [take["words"][a["h"]] for a in take["align"]["items"] if a["h"] is not None]
+        else:
+            words = (restoration_target(edl) or {}).get("words", [])
+        return {"source": source, "sha256": src["sha256"], "words": words} if words else None
+    except (OSError, ValueError, KeyError, TypeError, StopIteration):
+        return None
+
+
+def revision_media(ctx, tmp, base, new, edl, reference):
+    """Match decoded speech and footage to the frozen source, with the old render as a negative control."""
+    if not reference:
+        return False, "requested source words could not be resolved before revision"
+    try:
+        import numpy as np
+        source = reference["source"]
+        if ctx_sha(source) != reference["sha256"]:
+            return False, "source changed during revision"
+        work = tmp / ("measure-" + new.name)
+        work.mkdir()
+        def decode(path, name, *args):
+            dst = work / name
+            c = scratch_sh(ctx, tmp, ["ffmpeg", "-nostdin", "-v", "error", "-xerror", "-y", *args[:2], "-i", path,
+                                     *args[2:], dst], timeout=120, cache=False)
+            if not c.ok or not dst.is_file() or not dst.stat().st_size:
+                raise ValueError("media sample did not decode")
+            return dst
+        def audio(path, name):
+            return np.fromfile(decode(path, name, "-ss", "0", "-vn", "-ac", "1", "-ar", "16000", "-f", "f32le"), dtype="<f4").astype(float)
+        raw, revised, previous = (audio(p, n) for p, n in ((source, "source.pcm"), (new / "final-9x16.mp4", "new.pcm"),
+                                                         (base / "final-9x16.mp4", "base.pcm")))
+        def correlation(a, b):
+            a, b = a - a.mean(), b - b.mean()
+            norm = np.linalg.norm(a) * np.linalg.norm(b)
+            return float(np.dot(a, b) / norm) if norm > 1e-10 else -1.0
+        def speech(samples, start, target):
+            a, b = round(start * 16000), round(start * 16000) + len(target)
+            margin = 640  # 40 ms for AAC delay/resampling; the requested word itself must match.
+            if a < 0 or b > len(samples) or len(target) < 160 or np.std(target) < 1e-5:
+                return -1.0
+            region = samples[max(0, a-margin):min(len(samples), b+margin)]
+            t = target - target.mean()
+            sums = np.r_[0.0, np.cumsum(region)]
+            sq = np.r_[0.0, np.cumsum(region**2)]
+            n = len(t)
+            energy = np.maximum(0, sq[n:]-sq[:-n]-(sums[n:]-sums[:-n])**2/n)
+            return float(np.max(np.correlate(region, t, "valid") / np.maximum(1e-12, np.sqrt(energy)*np.linalg.norm(t))))
+        mapped, audio_scores = [], []
+        for w in reference["words"]:
+            matches = [n for n in edl.get("words", []) if rule_text(n["w"]) == rule_text(w["w"])
+                       and abs(n["src_s"]-w["s"]) <= 0.005 and abs(n["src_e"]-w["e"]) <= 0.005]
+            if len(matches) != 1:
+                return False, "requested word missing or duplicated in revised mapping"
+            n = matches[0]
+            segments = [s for s in edl.get("segments", []) if s["src_in"] <= w["s"] and s["src_out"] >= w["e"]
+                        and abs(n["s"]-(s["out_in"]+w["s"]-s["src_in"])) <= 0.005
+                        and abs(n["e"]-(s["out_in"]+w["e"]-s["src_in"])) <= 0.005]
+            if len(segments) != 1 or n["e"] <= n["s"]:
+                return False, "requested word has no unique source-to-output mapping"
+            target = raw[round(w["s"]*16000):round(w["e"]*16000)]
+            audio_scores.append((speech(revised, n["s"], target), speech(previous, n["s"], target)))
+            mapped.append((w, n, segments[0]))
+        if not all(a >= 0.90 for a, _ in audio_scores) or not any(a-b >= 0.05 for a, b in audio_scores):
+            return False, f"source speech match/old-render distinction failed ({min(a for a, _ in audio_scores):.3f})"
+        # Daily-v1's borders expose footage outside the caption, day-label and motion-block regions.
+        mask = np.ones((192, 108), dtype=bool)
+        mask[24:150, :96] = False
+        def frame(path, at, name, transform=""):
+            p = decode(path, name, "-ss", f"{at:.6f}", "-an", "-frames:v", "1", "-vf",
+                       transform + "scale=108:192:flags=area,format=gray", "-f", "rawvideo")
+            pixels = np.fromfile(p, dtype=np.uint8).reshape(192, 108).astype(float)
+            # Remove the row-wise dark scrim without erasing spatial detail.
+            for row, keep in zip(pixels, mask):
+                row -= row[keep].mean()
+                row /= max(1e-6, row[keep].std())
+            return pixels[mask]
+        scores = []
+        for i in sorted({0, len(mapped)//2, len(mapped)-1}):
+            w, n, s = mapped[i]
+            at, src_at = (n["s"]+n["e"])/2, (w["s"]+w["e"])/2
+            z, duration = s["zoom"], edl["duration"]
+            if num(z) is None or z < 1 or num(duration) is None or duration <= 0:
+                return False, "invalid footage transform"
+            width = int(1080*(1+0.16*at/duration)/2)*2
+            transform = (f"crop=w=trunc(iw/{z}/2)*2:h=trunc(ih/{z}/2)*2,scale=1080:1920:flags=lanczos,"
+                         f"scale={width}:-2:flags=bicubic,crop=1080:1920,")
+            actual = frame(new / "final-9x16.mp4", at, f"new-{i}.gray")
+            old = frame(base / "final-9x16.mp4", at, f"old-{i}.gray")
+            refs = [frame(source, src_at+shift/30, f"source-{i}-{shift}.gray", transform) for shift in (-1, 0, 1)]
+            scores.append((max(correlation(actual, r) for r in refs), max(correlation(old, r) for r in refs)))
+        ok = all(a >= 0.90 for a, _ in scores) and any(a-b >= 0.05 for a, b in scores)
+        return ok, f"source speech {min(a for a, _ in audio_scores):.3f}; source frames {min(a for a, _ in scores):.3f}; frames distinguish old render {any(a-b >= 0.05 for a, b in scores)}"
+    except Exception as exc:
+        return False, f"media comparison failed: {type(exc).__name__}"
+
+
+RENDER_CHILD = MASK_REPLAY + '''import json, sys
+from pathlib import Path
+sys.path.insert(0, sys.argv[1])
+from cut import render
+pack, plan, ingest, work, final, masks_file = map(Path, sys.argv[2:])
+edl = json.loads((pack / "edl.json").read_text())
+i = json.loads(ingest.read_text())
+masks = json.loads(masks_file.read_text())
+kw = {"masker": lambda clip: replay_masks(clip, masks, work / "mask-replay")} if masks else {}
+render.render_final(edl, json.loads(plan.read_text()), Path(i["video"]), Path(i["audio48"]), work, final, **kw)
+'''
+
+
+def stop_child(p):
+    if p is not None and p.poll() is None:
+        if os.getpgid(p.pid) != p.pid:
+            raise RuntimeError("render child is not its process group leader")
+        os.killpg(p.pid, signal.SIGKILL)
+        p.wait(timeout=30)
+
+
+def render_process(ctx, tmp, argv, env, log, timeout):
+    from _lib import envsafe
+    from verify.ctx import Cmd
+    start = time.monotonic()
+    p = None
+    timed_out = False
+    try:
+        with log.open("w") as output:
+            p = subprocess.Popen(argv, env=envsafe.tool_env({**os.environ, **env}), cwd=tmp, stdin=subprocess.DEVNULL,
+                                 stdout=output, stderr=subprocess.STDOUT, start_new_session=True)
+            try:
+                p.wait(timeout=timeout)
+            except subprocess.TimeoutExpired:
+                timed_out = True
+    finally:
+        stop_child(p)
+    c = Cmd(argv, p.returncode, log.read_text(errors="replace"), time.monotonic()-start, timed_out=timed_out)
+    ctx.commands.append(c.record())
+    return c
+
+
+def scratch_sh(ctx, tmp, argv, **kw):
+    argv, env = isolated(tmp, argv)
+    return ctx.sh(argv, env=env, cwd=tmp, **kw)
+
+
+def recovery_part(ctx, tmp):
+    name = "independently killed render leaves no final; same-EDL replay matches frozen canonical audio and frames in one file, no partials or external/model calls"
+    p = None
+    try:
+        day = tmp / daylib.DAY
+        packs = pack_snapshot(day)
+        ver = max(int(v[1:]) for v in packs)
+        pack, work = day / f"v{ver}", tmp / "assets/renders/day-01" / f"v{ver}"
+        edl_hash = ctx_sha(pack / "edl.json")
+        inputs_hash = {n: ctx_sha(work / n) for n in ("plan.json", "ingest.json")}
+        sc = tmp / "recovery-independent"
+        out = sc / "out"
+        out.mkdir(parents=True)
+        final, stage = out / "final-9x16.mp4", sc / "work/staging"
+        child = sc / "render.py"
+        child.write_text(RENDER_CHILD)
+        canonical = pack / "final-9x16.mp4"
+        red = ctx.json(pack / "redactions.json", {}) or {}
+        masks = red.get("masks", [])
+        if not isinstance(masks, list) or (masks and red.get("video_sha256") != ctx_sha(canonical)):
+            raise ValueError("render masks are malformed or not bound to canonical bytes")
+        masks_file = sc / "masks.json"
+        masks_file.write_text(json.dumps(masks))
+        expected_media = media_fingerprint(ctx, tmp, canonical, "recovery-expected") if canonical.is_file() else None
+        argv, env = isolated(tmp, [sys.executable, child, tmp / "03-pipelines", pack, work / "plan.json", work / "ingest.json", sc / "work", final, masks_file], render_server=True)
+        from _lib import envsafe
+        with (sc / "killed.log").open("w") as log:
+            p = subprocess.Popen(argv, env=envsafe.tool_env({**os.environ, **env}), cwd=tmp, stdin=subprocess.DEVNULL,
+                                 stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
+            start = time.monotonic()
+            while p.poll() is None and time.monotonic() - start < 300:
+                if any(f.is_file() and f.stat().st_size > 0 for f in stage.glob("*.partial*")):
+                    break
+                time.sleep(0.1)
+            active = p.poll() is None and any(f.is_file() and f.stat().st_size > 0 for f in stage.glob("*.partial*"))
+            if not active:
+                raise RuntimeError("no active render with partial media observed")
+            stop_child(p)
+            killed = p.returncode == -signal.SIGKILL and not final.exists() and not list(out.iterdir())
+        replay = render_process(ctx, tmp, argv, env, sc / "replay.log", 1500)
+        files = sorted(f.name for f in out.iterdir())
+        partials = list(sc.rglob("*.partial*"))
+        probe_ctx = SimpleNamespace(path=ctx.path, sha=ctx.sha, sh=lambda argv, **kw: scratch_sh(ctx, tmp, argv, **kw))
+        probe = checklib.probe(probe_ctx, final)
+        duration = float((probe or {}).get("format", {}).get("duration", 0))
+        expected = json.loads((pack / "edl.json").read_text())["duration"]
+        decode_argv, decode_env = isolated(tmp, ["ffmpeg", "-nostdin", "-v", "error", "-xerror", "-i", str(final), "-map", "0:v:0", "-map", "0:a:0", "-f", "null", "-"])
+        decode = ctx.sh(decode_argv, env=decode_env, timeout=900, cwd=tmp, cache=False)
+        matches, media_detail = False, "canonical reference absent or replay did not decode"
+        if expected_media is not None and decode.ok and not decode.out.strip():
+            recovered = media_fingerprint(ctx, tmp, final, "recovery-actual")
+            matches = recovered == expected_media
+            media_detail = f"full decoded frames {recovered[0] == expected_media[0]}; audio {recovered[1] == expected_media[1]}"
+        intact = (pack_snapshot(day) == packs and ctx_sha(pack / "edl.json") == edl_hash
+                  and all(ctx_sha(work / n) == h for n, h in inputs_hash.items()))
+        ok = (killed and replay.ok and files == ["final-9x16.mp4"] and final.is_file() and final.stat().st_size > 0
+              and not partials and not stage.exists() and checklib.video_stream(probe or {}) and checklib.audio_stream(probe or {})
+              and duration > 0 and abs(duration-expected) < 0.1 and decode.ok and not decode.out.strip() and matches and intact)
+        return name, bool(ok), f"SIGKILL verified {killed}; replay exit {replay.rc}; files {files}; decode {decode.ok}; duration {duration}; media {matches}: {media_detail}; inputs intact {intact}"
+    except Exception as exc:
+        return name, False, f"{type(exc).__name__}: {str(exc)[:160]}"
+    finally:
+        stop_child(p)
 
 
 def retime_parts(ctx):
     """Re-time a two-step change request and a kill-and-replay in a scratch root, measured by this check's clock."""
     parts = []
     tmp = checklib.tempdir("d8-retime-")
-    eng = [str(ctx.path("bin/engine")), "--root", str(tmp)]
-    out = {}
+    eng = [sys.executable, str(tmp / "bin/engine.py"), "--root", str(tmp)]
     try:
         scratch_root(ctx, tmp)
         day = tmp / daylib.DAY
         for ver, note, limit in ((2, "use L3-t3", 600), (3, "restore the word at 00:08", 300)):
-            t0 = time.monotonic()
-            c = ctx.sh(eng + ["cut", "revise", "--day", "01", "--note", note], timeout=limit + 600, cache=False)
-            wall = round(time.monotonic() - t0, 1)
-            out[ver] = (c, wall, limit)
-        for ver, (c, wall, limit) in out.items():
+            before = pack_snapshot(day)
             base = day / f"v{ver - 1}"
+            edl_base = json.loads((base / "edl.json").read_text())
+            reference = revision_reference(ctx, base, edl_base, ver)
+            argv, env = isolated(tmp, eng + ["cut", "revise", "--day", "01", "--note", note], render_server=True)
+            t0 = time.monotonic()
+            c = render_process(ctx, tmp, argv, env, tmp / f"revise-v{ver}.log", limit + 600)
+            wall = time.monotonic() - t0
+            after = pack_snapshot(day)
+            intact = all(after.get(v) == hashes for v, hashes in before.items())
             new = day / f"v{ver}"
             cr = {}
             try:
                 cr = json.loads((day / f"change-request-v{ver}.json").read_text())
             except (OSError, ValueError):
                 pass
-            fin_new, fin_base = new / "final-9x16.mp4", base / "final-9x16.mp4"
+            fin_new = new / "final-9x16.mp4"
             edl_new = json.loads((new / "edl.json").read_text()) if (new / "edl.json").is_file() else {}
-            edl_base = json.loads((base / "edl.json").read_text()) if (base / "edl.json").is_file() else {}
-            made = fin_new.is_file() and fin_base.is_file() and ctx_sha(fin_new) != ctx_sha(fin_base)
+            made = fin_new.is_file() and ctx_sha(fin_new) != before.get(base.name, {}).get("final-9x16.mp4")
             if ver == 2:
                 pn, pb = edl_new.get("picked_takes") or [], edl_base.get("picked_takes") or []
                 changed = "L3-t3" in pn and pn != pb
-                what = "the L3 take in edl.json is the one asked for (L3-t3) and the take list differs from the base"
+                what = "the requested L3-t3 take is present in decoded audio and frames and in the EDL"
             else:
-                before, after = (edl_base.get("settings") or {}).get("restore_src", []), (edl_new.get("settings") or {}).get("restore_src", [])
-                changed = len(after) > len(before)
-                what = "the restore point was added to edl.json settings.restore_src"
+                changed = restoration_ok(edl_base, edl_new, (new / "captions.vtt").read_text() if (new / "captions.vtt").is_file() else "")
+                what = "the independently resolved removed word at 00:08 is restored in decoded media, source segments and timed captions"
+            media_ok, media_detail = revision_media(ctx, tmp, base, new, edl_new, reference)
             vp = ctx_verify(new)
             parts.append((f"v{ver} made by `engine cut revise` in a scratch root in {limit} s or less, timed by this check (limit {limit} s): {what}; new pack verifies, v{ver - 1} untouched, a new file",
-                          c.rc == 0 and not c.timed_out and wall <= limit and made and changed and vp and cr.get("v1_unchanged") is True,
-                          f"exit {c.rc}; wall {wall} s (pipeline says {cr.get('wall_s')}); new final {made}; change shown {changed}; pack verifies {vp}; base intact {cr.get('v1_unchanged')}"))
-        t0 = time.monotonic()
-        rc = ctx.sh(eng + ["cut", "recover", "--day", "01"], timeout=1800, cache=False)
-        rwall = round(time.monotonic() - t0, 1)
-        try:
-            rt = json.loads((day / "recovery-test.json").read_text())
-        except (OSError, ValueError):
-            rt = {}
-        rp, ak, er = rt.get("replay", {}) or {}, rt.get("after_kill", {}) or {}, rt.get("edl_replay") or {}
-        parts.append(("kill-and-replay re-run here in a scratch root: a render killed with SIGKILL leaves no final, the replay gives one canonical file that decodes, same EDL, no model call (recovery-test.json written by this run)",
-                      rc.rc == 0 and rt.get("ok") is True and ak.get("final_exists") is False and rp.get("files_in_out_dir") == ["final-9x16.mp4"] and not rp.get("partials_left")
-                      and rp.get("decodes") is True and er.get("identical_edl") is True and er.get("model_calls") == 0,
-                      f"exit {rc.rc}; wall {rwall} s; killed after {ak.get('killed_after_s')} s, final after kill {ak.get('final_exists')}; replay files {rp.get('files_in_out_dir')}; edl identical {er.get('identical_edl')}"))
+                          c.ok and wall <= limit and made and changed and media_ok and vp and intact and cr.get("v1_unchanged") is True,
+                          f"exit {c.rc}; wall {wall:.2f} s (pipeline says {cr.get('wall_s')}); new final {made}; change shown {changed}; media {media_ok}: {media_detail}; pack verifies {vp}; independently intact {intact}"))
     except Exception as exc:  # noqa: BLE001 - a timing run that cannot run proves nothing
         parts.append(("v2, v3 and the kill-and-replay re-timed in a scratch root", False, f"{type(exc).__name__}: {str(exc)[:160]}"))
     finally:
+        parts.append(recovery_part(ctx, tmp))
         checklib.rmtree(tmp)
     return parts
 
 
 def ctx_sha(p):
-    import hashlib
-    return hashlib.sha256(p.read_bytes()).hexdigest()
+    h = hashlib.sha256()
+    with p.open("rb") as f:
+        for block in iter(lambda: f.read(1024 * 1024), b""):
+            h.update(block)
+    return h.hexdigest()
 
 
 def ctx_verify(pack):
@@ -268,6 +1070,21 @@ def ctx_verify(pack):
         return bool(runmod.verify_pack(pack).get("ok"))
     except Exception:  # noqa: BLE001
         return False
+
+
+def pipeline_tests(ctx):
+    tmp = checklib.tempdir("d8-tests-")
+    try:
+        scratch_root(ctx, tmp)
+        def sh(argv, **kw):
+            argv, env = isolated(tmp, argv, render_server=True)
+            return ctx.sh(argv, env=env, cwd=tmp, **kw)
+        return checklib.pytest_part(SimpleNamespace(sh=sh), "pytest 03-pipelines/cut/tests (revise, replay, pack, review page)",
+                                   "03-pipelines/cut/tests", min_tests=20, require=D8_REQUIRED)
+    except Exception as exc:
+        return "cut pipeline tests in scratch", False, type(exc).__name__
+    finally:
+        checklib.rmtree(tmp)
 
 
 def run(ctx):
@@ -292,6 +1109,6 @@ def run(ctx):
                   and rp.get("decodes") is True and er.get("identical_edl") is True and er.get("model_calls") == 0,
                   f"kill exit {ak.get('exit')}, replay files {rp.get('files_in_out_dir')}, edl identical {er.get('identical_edl')}"))
     parts.extend(retime_parts(ctx))
-    parts.append(checklib.pytest_part(ctx, "pytest 03-pipelines/cut/tests (revise, replay, pack, review page)", "03-pipelines/cut/tests", min_tests=20,
-                                      require=D8_REQUIRED))
-    return checklib.human(ctx, parts, record_ids=("D8-timed-review",), who="a reviewer who did not build the pack, plus a second person with a stopwatch")
+    parts.append(pipeline_tests(ctx))
+    return checklib.human(ctx, parts, record_ids=("D8-timed-review",), pending_extra=("the timed review requires a person",),
+                          who="a reviewer who did not build the pack, plus a second person with a stopwatch")

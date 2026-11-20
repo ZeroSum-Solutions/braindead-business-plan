@@ -11,7 +11,7 @@ DAY = "07-outputs/acceptance-01/day01"
 
 
 def versions(ctx) -> list[str]:
-    base = ctx.path(DAY)
+    base = ctx.O / "day01"
     return sorted(p.name for p in base.iterdir() if p.is_dir() and p.name.startswith("v")) if base.is_dir() else []
 
 

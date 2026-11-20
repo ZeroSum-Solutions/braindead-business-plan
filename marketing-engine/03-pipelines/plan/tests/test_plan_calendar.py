@@ -41,9 +41,13 @@ class Structure(unittest.TestCase):
         self.assertEqual(prob, [])
         self.assertGreaterEqual(len(ok), 6)
 
-    def test_meagan_only_first_and_last(self):
+    def test_meagan_only_in_the_video_she_said_yes_to(self):
+        allowed = B.meagan_days()
+        self.assertLessEqual(allowed, {1, 66})
+        self.assertLessEqual(len(allowed), 1, "the first OR the last video, not both by default")
         for r in doc()["rows"]:
-            self.assertEqual("meagan" in r["on_camera"], r["day"] in (1, 66), r["day"])
+            self.assertEqual("meagan" in r["on_camera"], r["day"] in allowed, r["day"])
+
 
     def test_full_weeks_exactly_40_15_15(self):
         for w in doc()["weeks"]:
@@ -96,6 +100,10 @@ class Gates(unittest.TestCase):
 
     def test_meagan_on_camera_mid_run(self):
         self.fail(lambda d: d["rows"][30].update(on_camera=["meagan"]), "Meagan on camera outside")
+
+    def test_meagan_on_camera_day_1_without_her_yes(self):
+        if 1 not in B.meagan_days():
+            self.fail(lambda d: d["rows"][0].update(on_camera=["devin", "meagan"]), "Meagan on camera outside")
 
     def test_missing_status(self):
         self.fail(lambda d: d["rows"][5].update(status="maybe"), "unknown status")

@@ -4,9 +4,9 @@
   "entrance_settles_s": 2.1,
   "frames_at_s": [
    0.0,
-   0.5,
-   1.0,
-   1.6,
+   0.525,
+   1.05,
+   1.575,
    2.1
   ]
  },
@@ -25,55 +25,55 @@
   "duration": 3.0,
   "entrance_settles_s": 0.4,
   "frames_at_s": [
-   0.0,
-   0.1,
-   0.2,
-   0.3,
-   0.4
+   0,
+   0.5,
+   1.1,
+   1.8,
+   2.8
   ]
  },
  "end-question": {
   "duration": 4.0,
   "entrance_settles_s": 1.9,
   "frames_at_s": [
-   0.0,
-   0.5,
-   0.9,
-   1.4,
-   1.9
+   0,
+   0.3,
+   0.8,
+   1.5,
+   2.4
   ]
  },
  "hook-title": {
   "duration": 3.0,
   "entrance_settles_s": 0.8,
   "frames_at_s": [
-   0.0,
-   0.2,
+   0,
+   0.15,
    0.4,
-   0.6,
-   0.8
+   1.0,
+   1.9
   ]
  },
  "lower-third": {
   "duration": 3.5,
   "entrance_settles_s": 0.9,
   "frames_at_s": [
-   0.0,
-   0.2,
+   0,
+   0.15,
    0.4,
-   0.7,
-   0.9
+   0.75,
+   1.4
   ]
  },
  "name-reveal": {
   "duration": 4.5,
   "entrance_settles_s": 1.1,
   "frames_at_s": [
-   0.0,
-   0.3,
-   0.6,
-   0.8,
-   1.1
+   0,
+   0.2,
+   0.5,
+   0.95,
+   1.6
   ]
  },
  "quote-card": {
@@ -91,11 +91,11 @@
   "duration": 4.5,
   "entrance_settles_s": 3.0,
   "frames_at_s": [
-   0.0,
-   0.7,
-   1.5,
+   0,
+   0.6,
+   1.4,
    2.2,
-   3.0
+   3.3
   ]
  },
  "split-compare": {
@@ -114,9 +114,9 @@
   "entrance_settles_s": 2.5,
   "frames_at_s": [
    0.0,
-   0.6,
-   1.2,
-   1.9,
+   0.625,
+   1.25,
+   1.875,
    2.5
   ]
  },
@@ -125,9 +125,9 @@
   "entrance_settles_s": 2.9,
   "frames_at_s": [
    0.0,
-   0.7,
-   1.4,
-   2.2,
+   0.725,
+   1.45,
+   2.175,
    2.9
   ]
  }

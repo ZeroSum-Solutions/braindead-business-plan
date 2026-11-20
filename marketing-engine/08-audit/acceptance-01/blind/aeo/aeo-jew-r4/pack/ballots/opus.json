@@ -1,0 +1,222 @@
+{
+  "family": "anthropic",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Record every enquiry in one shared list the moment it arrives, give each one a named next step and a date, and check that list every day.",
+          "note": "The first sentence answers the heading directly. A complete method comes before any support."
+        },
+        "pacing_structure": {
+          "at": "Over time those notes show you which kinds of enquiry turn into sales.",
+          "note": "The page moves from answer to mechanism to cost to fit with no filler. The Close step adds a useful payoff. One minor note: the cost section is thin."
+        },
+        "phone_readability": {
+          "at": "1. **Collect.** Every channel feeds the one list.",
+          "note": "Steps are bolded one-line verbs with short support. A list is the right form here. No paragraph is dense."
+        },
+        "truthful_proof": {
+          "at": "We cannot give a price here, because it depends on the tools you already use",
+          "note": "The page invents no figures, and each claim is a mechanism the reader can check. One minor note: 'Most lost enquiries...' is a generalisation with no source."
+        },
+        "visual_continuity": {
+          "at": "We do not make the jewelry, and we do not talk to your customers for you unless you ask us to.",
+          "note": "Each section answers its own heading in order: what, how, cost, fit. This line sets a clear scope boundary and repeats nothing."
+        },
+        "voice": {
+          "at": "Most lost enquiries are not refused; they are forgotten between busy days.",
+          "note": "A plain, quotable line that names the real failure. I would keep it as a reference."
+        }
+      },
+      "last_third": "The fit section finishes the explanation honestly and even tells low-volume stores that a notebook may be enough. It does not end in a pitch.",
+      "last_third_at": "In those cases a simple notebook or spreadsheet may serve you well enough.",
+      "saw": "A five-section page with the question as the H2, a three-sentence answer, a description of the service, five numbered steps, a cost section that gives no price, and a fit and no-fit section.",
+      "scores": {
+        "opening_clarity": 5,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 5
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "sets up one inbox for enquiries, a consult booking page and follow-up on open quotes",
+          "note": "The first lines name the company before they answer how a store should do it. The answer is present but vendor-framed. The general method only becomes clear in later sections."
+        },
+        "pacing_structure": {
+          "at": "Read-only access comes first, and write access comes only for a build you approved. You approve each milestone before it starts. The proposal says what Zero Sum can see.",
+          "note": "The process steps describe the vendor's sales process, not the follow-up mechanism. This paragraph repeats the approval point that the steps make again."
+        },
+        "phone_readability": {
+          "at": "- A couple asks about a custom ring by DM on Saturday, and on Tuesday nobody is sure who answered.",
+          "note": "Short paragraphs and concrete bullets scan well on a phone. The YAML front matter would be noise if rendered."
+        },
+        "truthful_proof": {
+          "at": "If the build fails the tests you agreed, Devin has 10 business days to fix it; if it still fails, that milestone's fee is refunded.",
+          "note": "Terms are specific and checkable: a five-hour read-only check, a 50/50 payment split, 30 days of defect correction, a 10-day fix window and a refund, with linked sources. I would keep this as a reference for proof."
+        },
+        "visual_continuity": {
+          "at": "There are five steps, and access is checked before any promise. Zero Sum looks before it touches.",
+          "note": "The how-it-works heading opens with access and approval statements before the steps. 'Who does the work' comes after fit and breaks the order slightly."
+        },
+        "voice": {
+          "at": "The ones that slip are the ones you never hear about.",
+          "note": "A plain line with authority. Elsewhere the voice is commercial rather than editorial."
+        }
+      },
+      "last_third": "The last section finishes with concrete exit terms: work stops if access is blocked, there is a 10-day fix window, and the milestone fee is refunded. These are specifics, not a generic pitch.",
+      "last_third_at": "that milestone's fee is refunded",
+      "saw": "A page with front matter and the question as the H1. It opens with a named studio's offer, then covers where enquiries get lost, the setup, a five-step process with a five-hour read-only check, a payment structure, fit, who does the work, and a refund exit.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 5,
+        "visual_continuity": 3,
+        "voice": 4
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Use a revolutionary follow-up system that answers every bridal and custom enquiry the moment it lands",
+          "note": "The answer is a product pitch, not a method, and the hype continues immediately."
+        },
+        "pacing_structure": {
+          "at": "It is effortless, it is seamless, and it runs without you lifting a finger.",
+          "note": "Hype filler takes the place of mechanism in every section."
+        },
+        "phone_readability": {
+          "at": "This is the smartest, most powerful way to protect your best leads",
+          "note": "The steps are written as dense prose paragraphs with no list."
+        },
+        "truthful_proof": {
+          "at": "It is the best solution on the market, it is completely game-changing, and it guarantees",
+          "note": "Unsupported superlatives and a guarantee with no proof. This is misleading."
+        },
+        "visual_continuity": {
+          "at": "### What does it cost, and who is it for?",
+          "note": "Cost and fit are merged, and the cost section gives no cost, only claims of return."
+        },
+        "voice": {
+          "at": "the return is simply unbeatable",
+          "note": "Sales-template voice with no authority."
+        }
+      },
+      "last_third": "It trails into a sales pitch that mocks the reader as someone who 'enjoys losing sales' and ends with 'it will change everything'.",
+      "last_third_at": "It does not suit anyone who enjoys losing sales.",
+      "saw": "A four-section page that answers the question with a 'revolutionary' system and is filled with superlatives, guarantees and claims of unbeatable return, with no figures or mechanism details.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 1,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Have you ever wondered why some jewelry stores seem to keep every bridal and custom enquiry",
+          "note": "A rhetorical-question preamble comes before the answer, which caps this at 2."
+        },
+        "pacing_structure": {
+          "at": "Bridal customers often plan around a date, so match your reminders to their timeline.",
+          "note": "This useful specific adds the most. The repeated involve-and-steps content pads the page."
+        },
+        "phone_readability": {
+          "at": "Gather every enquiry into one list. Reply as soon as you can",
+          "note": "Eight sequential steps are written as one block of prose where a numbered list is the right form."
+        },
+        "truthful_proof": {
+          "at": "This page gives no price, because it has no verified figure to share.",
+          "note": "Honest, with no invented numbers and a sound mechanism. However, there is no named example or specific proof."
+        },
+        "visual_continuity": {
+          "at": "### What does good follow-up involve?",
+          "note": "This section and the steps section largely cover the same ground: list, reply, next date."
+        },
+        "voice": {
+          "at": "Without a record, a promising enquiry depends on memory, and memory fails on busy days.",
+          "note": "A plain, sound line, but the overall tone is generic advice."
+        }
+      },
+      "last_third": "The final section finishes the explanation with honest cost and fit statements and has no pitch, but it is one dense paragraph.",
+      "last_third_at": "It suits less well a store that rarely receives such enquiries",
+      "saw": "A three-section page that opens with a rhetorical question before giving a list-reply-reminder answer, then covers what good follow-up involves in a dense paragraph, a step-by-step section written as prose, and a merged cost-and-fit paragraph with no price.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 2,
+        "truthful_proof": 3,
+        "visual_continuity": 3,
+        "voice": 3
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "A jewelry store can follow up on every bridal and custom enquiry by sending all of them to one place",
+          "note": "A direct answer in the first sentence. One minor note: it restates the question's wording."
+        },
+        "pacing_structure": {
+          "at": "We are committed to helping your business grow and to delivering quality service you can rely on.",
+          "note": "The steps add the most, especially Record. The closing stock line pads the page."
+        },
+        "phone_readability": {
+          "at": "3. **Record.** You note the occasion, the piece, the budget range and the date the customer needs it.",
+          "note": "Numbered bold steps scan well, and the paragraphs are short."
+        },
+        "truthful_proof": {
+          "at": "We do not state a time or price figure here, because both depend on how many enquiries you receive",
+          "note": "No invented numbers and a clear mechanism, but there are no named examples. 'The benefits are clear' is an unsupported assertion."
+        },
+        "visual_continuity": {
+          "at": "The benefits are clear:",
+          "note": "The benefits bullets repeat the paragraph just above them, and the steps then repeat them a third time."
+        },
+        "voice": {
+          "at": "Contact us today to get started.",
+          "note": "The template call to action and the 'benefits are clear' framing make the page sound like stock marketing, not a source."
+        }
+      },
+      "last_third": "After a sound fit statement, it trails into a generic sales close ('committed to helping your business grow... Contact us today').",
+      "last_third_at": "We are committed to helping your business grow",
+      "saw": "A four-section page with a direct answer, a service description followed by a 'benefits' bullet list, five numbered steps, a cost-and-fit section with no figures, and a closing line with a generic call to action.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 3,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    }
+  },
+  "judge": "opus",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 51.508
+  },
+  "modality": "text",
+  "model": "claude-opus-5-5",
+  "pack_id": "run-aeo-bac62d1a",
+  "pack_sha256": "4deaf242341087590cdedd927d40977940c6116531981230f6d5ebe6ad97c2e0",
+  "ranking": [
+    "A",
+    "B",
+    "E",
+    "D",
+    "C"
+  ],
+  "run_id": "judge-20261120T070110Z-460a7e"
+}

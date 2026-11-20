@@ -57,6 +57,14 @@ MODULE_PILLARS = {"Creative canvas": ("build",), "Domain MCPs": ("build", "aeo")
 PLANE = "https://devdevs-mac-mini-worker.tail908c18.ts.net:8443/zerosum/browse/{key}/"
 
 
+def meagan_days() -> set[int]:
+    """Days Meagan may be on camera: the first or the last video, only the one a person recorded her yes for
+    (script/rules.json, ZAB-3 correction of 2026-11-17). Empty until she says yes."""
+    rules = json.loads((Path(__file__).resolve().parents[1] / "script" / "rules.json").read_text("utf-8"))
+    may = {d for d in rules.get("meagan_on_camera_may_be", [1, DAYS]) if d in (1, DAYS)}
+    return set([d for d in rules.get("meagan_on_camera_days", []) if d in may][:1])
+
+
 def day_date(day: int) -> date:
     return DAY1 + timedelta(days=day - 1)
 
@@ -151,7 +159,8 @@ def build(root: Path | None = None, *, themes: dict[int, str] | None = None, wee
         notes: list[str] = []
         if n == 1:
             key, extra = "ZAB-51", ["ZAB-20"]
-            notes += ["Monday review: pick the name from the 15 ideas, start filming", "Meagan may appear on camera (first video)"]
+            notes += ["Monday review: pick the name from the 15 ideas, start filming",
+                      "Meagan may appear on camera (first video) only if she says yes to this one"]
         elif s and s.get("event_id"):
             z = event_zab(root, s["event_id"], dz)
             if z and z in keys:
@@ -164,7 +173,7 @@ def build(root: Path | None = None, *, themes: dict[int, str] | None = None, wee
             notes.append("Soft launch to friends and family: everything built")
         if d == GO_LIVE:
             key, extra = "ZAB-45", ["ZAB-43", "ZAB-53"]
-            notes.append("Public go-live. Meagan may appear on camera (last video)")
+            notes.append("Public go-live. Meagan may appear on camera (last video) only if she says yes to this one")
         if d == date(2026, 11, 26):
             notes.append("Thanksgiving: shortest honest format, optional filming")
         if d == date(2026, 12, 1):
@@ -177,7 +186,7 @@ def build(root: Path | None = None, *, themes: dict[int, str] | None = None, wee
         if fmt == "recap":
             on_cam = ["devin", "alex"]
         if n in (1, DAYS):
-            on_cam = ["devin", "alex", "meagan"]
+            on_cam = ["devin", "alex"] + (["meagan"] if n in meagan_days() else [])
         title = s["title"] if s else ((themes or {}).get(n) or keys[key]["title"].split(": ", 1)[-1])
         rows.append({
             "day": n, "label": f"Day {n} of {DAYS}", "date": d.isoformat(), "weekday": d.strftime("%A"), "plan_week": wk, "phase": PHASES[wk],
@@ -264,10 +273,10 @@ def check(doc: dict, keys: dict[str, dict] | None = None) -> tuple[list[str], li
             prob.append(f"Day {n}: unknown status {r.get('status')!r}")
         if not KEY_RE.match(str(r.get("milestone", ""))) or (keyset and r.get("milestone") not in keyset):
             prob.append(f"Day {n}: milestone {r.get('milestone')!r} is not a known ZAB ticket")
-        if "meagan" in (r.get("on_camera") or []) and n not in (1, DAYS):
-            prob.append(f"Day {n}: Meagan on camera outside the first and last video")
+        if "meagan" in (r.get("on_camera") or []) and n not in meagan_days():
+            prob.append(f"Day {n}: Meagan on camera outside the one video she said yes to (first or last)")
     if not any(p.startswith(("Day ", "missing")) for p in prob):
-        ok.append("every row has pillar, milestone link, owner, status; Meagan on camera only in Day 1 and Day 66")
+        ok.append("every row has pillar, milestone link, owner, status; Meagan on camera only in the one video she said yes to")
     wprob = []
     for r in rows:
         try:

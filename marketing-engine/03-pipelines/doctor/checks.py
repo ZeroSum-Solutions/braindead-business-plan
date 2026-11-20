@@ -156,7 +156,7 @@ def check_policy(root: Path) -> list[dict]:
     try:
         b = budget.load(root)
         out.append(_res("budget", "ok", f"caps: ${b['caps']['monthly_metered_usd']}/month metered, "
-                        f"{b['caps']['higgsfield_weekly_credits']} Higgsfield credits/week, "
+                        f"Higgsfield: {'no credit cap, only when Devin asks' if b['caps'].get('higgsfield_needs_owner_request') else str(b['caps'].get('higgsfield_weekly_credits', 'no')) + ' credits/week cap'}, "
                         f"new recurring ${b['caps']['new_recurring_usd']}"))
     except (OSError, KeyError, json.JSONDecodeError) as exc:
         out.append(_res("budget", "fail", f"02-stack/budget.json unreadable: {exc}"))

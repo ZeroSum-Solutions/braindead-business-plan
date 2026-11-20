@@ -10,7 +10,7 @@ from dataclasses import dataclass, field
 from datetime import datetime
 
 from _lib.data import Store
-from measure import store as mstore
+from measure import fixtures, store as mstore
 from measure.definitions import WINDOWS, duration_band
 from measure.windows import parse_ts, valid_ts
 
@@ -100,7 +100,8 @@ def join_posts(store: Store, *, rehearsal: bool, now: datetime) -> tuple[list[JP
         t = parse_ts(r["posted_at"]) if valid_ts(r.get("posted_at")) else None
         return (t is None, t.timestamp() if t else 0.0, r["id"])     # by UTC time, not by the text of the timestamp
 
-    for p in sorted(store.current("posts", rehearsal=rehearsal), key=_order):
+    live_ok = store.current("posts", rehearsal=True) if rehearsal else fixtures.live_posts(store)    # a fixture mark never counts as live
+    for p in sorted(live_ok, key=_order):
         spec = spec_by_post.get(p["id"])
         script = scripts.get((spec or {}).get("script_id") or p.get("script_id"))
         if spec is None or script is None or not valid_ts(p.get("posted_at")):

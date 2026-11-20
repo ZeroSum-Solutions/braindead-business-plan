@@ -17,7 +17,10 @@ def cmd_run(a) -> int:
     finished = (pack / "manifest.json").exists()
     # A finished version is immutable: its qc.json is hashed in manifest.json. A re-run of the checks never touches it; it writes a
     # separate dated file next to the work folder (W16).
-    doc = runner.qc_pack(pack, work, write=False)
+    if a.recipe:
+        from cut import recipes as rcp
+        rcp.get(a.recipe)                                   # an unknown name stops here, before any measuring
+    doc = runner.qc_pack(pack, work, write=False, recipe=a.recipe)
     if not a.no_write:
         from _lib import atomic
         import time
@@ -36,4 +39,5 @@ def register(parser) -> None:
     p.add_argument("pack")
     p.add_argument("--no-write", action="store_true")
     p.add_argument("--json", action="store_true")
+    p.add_argument("--recipe", help="check under an edit recipe's format checks (default: the recipe in the pack's inputs.json); see `engine cut recipes`")
     p.set_defaults(func=cmd_run)

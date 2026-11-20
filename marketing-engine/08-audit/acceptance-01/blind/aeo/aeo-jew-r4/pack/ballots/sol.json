@@ -1,0 +1,222 @@
+{
+  "family": "openai",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "How can a jewelry store follow up on bridal and custom enquiries without losing any?",
+          "note": "The heading asks the right question, but the answer, 'Use a revolutionary follow-up system', substitutes a product promise for a clear method."
+        },
+        "pacing_structure": {
+          "at": "It is effortless, it is seamless, and it runs without you lifting a finger.",
+          "note": "The process section adds a basic sequence, then pads it with the same effortless-results promise repeated elsewhere."
+        },
+        "phone_readability": {
+          "at": "We take over the part of your day that quietly costs you the most: chasing enquiries.",
+          "note": "The paragraph continues through several promotional assertions without a useful scanning break."
+        },
+        "truthful_proof": {
+          "at": "It is the best solution on the market",
+          "note": "This unsupported superlative accompanies an absolute guarantee that no enquiry will be lost."
+        },
+        "visual_continuity": {
+          "at": "### What does it cost, and who is it for?",
+          "note": "The heading follows the service and process sections logically, but the section never supplies a usable account of cost."
+        },
+        "voice": {
+          "at": "It does not suit anyone who enjoys losing sales.",
+          "note": "This dismissive sales line replaces an honest explanation of unsuitable customers."
+        }
+      },
+      "last_third": "The ending escalates into a sales pitch and treats poor fit as a character flaw instead of explaining practical limits.",
+      "last_third_at": "For everyone else, this is the upgrade your store has been waiting for, and it will change everything.",
+      "saw": "The page describes automated enquiry replies and follow-up through promotional claims, then discusses cost and suitability without figures or evidence.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 3,
+        "voice": 1
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "How can a jewelry store follow up on bridal and custom enquiries without losing any?",
+          "note": "The answer immediately gives a method: 'sending all of them to one place, replying promptly, and tracking each one'. The universal coverage remains unqualified."
+        },
+        "pacing_structure": {
+          "at": "We are committed to helping your business grow and to delivering quality service you can rely on.",
+          "note": "The numbered routine adds the most practical value; this closing pledge adds no explanation."
+        },
+        "phone_readability": {
+          "at": "1. **Collect.** Enquiries from each channel are added to one shared list.",
+          "note": "Short, labeled steps make the routine easy to scan on a phone."
+        },
+        "truthful_proof": {
+          "at": "whether it comes from your website, email, social messages or a phone call",
+          "note": "The service promises collection across these channels without showing integrations, manual responsibilities or an example that supports complete coverage."
+        },
+        "visual_continuity": {
+          "at": "The benefits are clear:",
+          "note": "The benefits list repeats the preceding description and anticipates the numbered process, creating avoidable duplication within an otherwise logical order."
+        },
+        "voice": {
+          "at": "We do not state a time or price figure here, because both depend on how many enquiries you receive and which channels you use.",
+          "note": "The explanation of pricing uncertainty is plain and responsible, although the closing service pledge sounds templated."
+        }
+      },
+      "last_third": "The final section explains cost uncertainty and fit, then trails into a generic sales invitation.",
+      "last_third_at": "Contact us today to get started.",
+      "saw": "The page proposes a shared enquiry list, five operating steps, an unpriced setup and routine, and suitability criteria followed by a generic contact invitation.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 3
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "How can a jewelry store follow up on bridal and custom enquiries without losing any?",
+          "note": "The opening sentence directly answers with a shared list, a named next step, a date and a daily check. The next sentence adds an unsupported generalization about why enquiries are lost."
+        },
+        "pacing_structure": {
+          "at": "Nothing stays in the list without one.",
+          "note": "This is the reference-worthy beat: a concrete rule that makes the system actionable. The steps add the most value, and the final exclusions finish the explanation without a padded summary."
+        },
+        "phone_readability": {
+          "at": "3. **Set the next step.** Give each enquiry a date for its next contact. Nothing stays in the list without one.",
+          "note": "A short labeled step makes the central operating rule easy to find and understand."
+        },
+        "truthful_proof": {
+          "at": "expect an hour or two at the start",
+          "note": "This owner-time estimate has no supporting example or basis. 'Most lost enquiries are not refused' is also an unsupported empirical claim."
+        },
+        "visual_continuity": {
+          "at": "## What does it cost in time and money?",
+          "note": "Cost follows the operating steps and precedes suitability, so each section advances the explanation."
+        },
+        "voice": {
+          "at": "We do not make the jewelry, and we do not talk to your customers for you unless you ask us to.",
+          "note": "The service boundary is direct and useful, though the unsupported opening generalization weakens the authority."
+        }
+      },
+      "last_third": "The ending finishes with practical fit criteria and admits that a notebook or spreadsheet may already be sufficient.",
+      "last_third_at": "In those cases a simple notebook or spreadsheet may serve you well enough.",
+      "saw": "The page describes a tracker, reply templates, a daily follow-up routine, setup expectations and practical exclusions.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 5,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Have you ever wondered why some jewelry stores seem to keep every bridal and custom enquiry while others let them slip away?",
+          "note": "The correct question heading is followed by another rhetorical question before the answer, triggering the preamble cap."
+        },
+        "pacing_structure": {
+          "at": "Bridal customers often plan around a date, so match your reminders to their timeline.",
+          "note": "Matching reminders to the customer's timeline adds useful bridal context. The repeated collection-and-reply explanation slows the page."
+        },
+        "phone_readability": {
+          "at": "Gather every enquiry into one list. Reply as soon as you can, even if only to confirm that you received the message.",
+          "note": "Eight sequential instructions are packed into one paragraph despite a step-by-step heading."
+        },
+        "truthful_proof": {
+          "at": "A notebook, a spreadsheet or a simple customer tool can all hold the list",
+          "note": "The mechanism is checkable and the page avoids invented prices. It supplies no example or evidence establishing the approach's effectiveness."
+        },
+        "visual_continuity": {
+          "at": "### How does it work, step by step?",
+          "note": "This follows the definition logically, but repeats collecting, replying and scheduling from the preceding section."
+        },
+        "voice": {
+          "at": "This page gives no price, because it has no verified figure to share.",
+          "note": "The sentence is candid, but sounds like commentary on the writing task rather than a business explaining its service."
+        }
+      },
+      "last_third": "The final section closes with costs and suitability rather than a sales pitch, but combines all of them into one dense paragraph.",
+      "last_third_at": "It suits less well a store that rarely receives such enquiries, or an owner who does not want to reply to customers regularly.",
+      "saw": "The page explains a manual follow-up habit, describes its steps in prose and discusses variable tool costs and owner involvement.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 2,
+        "truthful_proof": 3,
+        "visual_continuity": 3,
+        "voice": 3
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "How can a jewelry store follow up on bridal and custom enquiries without losing any?",
+          "note": "The first paragraph directly identifies one inbox, consult booking and follow-up on open quotes. Leading with the company description slightly delays the actionable method."
+        },
+        "pacing_structure": {
+          "at": "You approve each milestone before it starts.",
+          "note": "The concrete delivery and remedy terms add substantial value. Repeated statements about approval and access slow the middle slightly."
+        },
+        "phone_readability": {
+          "at": "A quote goes out, the couple goes quiet, and nobody follows up, because nobody owns it.",
+          "note": "The short scenario is easy to scan and makes a specific failure recognizable. The delivery introduction is denser than the surrounding blocks."
+        },
+        "truthful_proof": {
+          "at": "You do not have to change software, and there is no new system for your staff to learn first.",
+          "note": "This unconditional compatibility and training promise has no proof in the item and conflicts with the later need to check access. Company links and explicit terms improve traceability but do not establish this claim."
+        },
+        "visual_continuity": {
+          "at": "## What does the setup cover?",
+          "note": "The page moves logically from missed-enquiry examples to scope, delivery, costs, fit, accountability and remedies."
+        },
+        "voice": {
+          "at": "A reply can wait as a draft until someone on your team approves it.",
+          "note": "This is a reference-worthy line: it turns customer control over AI into a concrete, understandable operating choice."
+        }
+      },
+      "last_third": "The ending completes the explanation with named accountability, control over customer replies and explicit remedies when access or acceptance fails.",
+      "last_third_at": "if it still fails, that milestone's fee is refunded.",
+      "saw": "The page names Zero Sum Solutions, describes an enquiry and consultation setup, links company pages and sets out delivery stages, payment terms, oversight and failure remedies.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 4,
+        "voice": 5
+      }
+    }
+  },
+  "judge": "sol",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 54.811
+  },
+  "modality": "text",
+  "model": "gpt-6.1-sol",
+  "pack_id": "run-aeo-bac62d1a",
+  "pack_sha256": "ffac80f28815b3c5d27116cdbc49c197960ba71d4ac045d22dba44354fd01073",
+  "ranking": [
+    "E",
+    "C",
+    "B",
+    "D",
+    "A"
+  ],
+  "run_id": "judge-20261120T070110Z-aa3d76"
+}

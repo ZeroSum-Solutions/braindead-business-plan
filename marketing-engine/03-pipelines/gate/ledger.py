@@ -226,6 +226,21 @@ def record_decision(store: Store, people: dict, *, carrier: str, message: dict, 
         if chans and channel not in chans:
             return refuse(f"channel {channel} is not an approval channel in people.json")
         decided_at = _slack_dt(msg_ts)
+    elif carrier == "mausbot_card":
+        from . import mausbot
+        if card is None or card["carrier"] != "mausbot_card":
+            return refuse("no MausBot card thread is bound to this request")
+        if channel != card["channel"] or (thread_ts or message.get("thread_ts")) != card["ts"]:
+            return refuse("card is not in the MausBot thread bound to this request")
+        try:
+            if float(msg_ts or 0) <= float(card["ts"]):
+                return refuse("card was raised before this request was bound (an older card)")
+        except ValueError:
+            return refuse("card has no usable time")
+        bound, why_card = mausbot.check_card(message, env, d, verb)
+        if not bound:
+            return refuse(why_card)
+        decided_at = _slack_dt(msg_ts)
     else:
         return refuse("plane_comment decisions need a bound issue and are not open")
     if decided_at > now + timedelta(minutes=5):
@@ -236,9 +251,13 @@ def record_decision(store: Store, people: dict, *, carrier: str, message: dict, 
 
     evidence = {"carrier": carrier, "channel": channel, "ts": msg_ts, "thread_ts": card["ts"], "user": message.get("user"),
                 "text_sha256": sha256_bytes(str(message.get("text", "")).encode("utf-8"))}
+    source_url = f"slack://{channel}/{msg_ts}"
+    if carrier == "mausbot_card":
+        evidence.update({"digest": d, **mausbot.evidence_extra(message)})
+        source_url = f"mausbot://{channel}/{evidence['message_id']}"
     base = {"gate": env["gate"], "digest": d, "approver": person, "carrier": carrier,
             "approved_at": _ts(decided_at), "destination": env["destination"], "target_ref": env["target_ref"],
-            "source_url": f"slack://{channel}/{msg_ts}", "rights_note": RIGHTS_NOTE,
+            "source_url": source_url, "rights_note": RIGHTS_NOTE,
             "data": {"short": short, "evidence": evidence, "verb": verb}}
     with store.writer_lock():
         if verb == "approve":

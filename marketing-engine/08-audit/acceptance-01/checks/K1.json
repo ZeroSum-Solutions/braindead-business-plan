@@ -1,13 +1,13 @@
 {
-  "actor": "engine verify (verify-20261120T052309Z-5c22)",
+  "actor": "engine verify (verify-20261120T070014Z-f16d)",
   "artefacts": [],
-  "blocker": "CODE gate: 08-audit/checks/K1.py changed since its Sol review (record 1933015101dd, now 2906dd153c93)",
+  "blocker": "the pilot is closed now (checked here, read-only): no openmausbot serve process and no live server.pid, lsof ran and finds nothing listening on 18899, and tailscale serve status ran and lists no 18900 route or 18899 backend: serve processes 2; pidfile live False; lsof exit 1 lines 0; tailscale exit 0 route listed False; nothing in the engine (bin, pipelines, agents, brand, templates, launchd) mentions the pilot except the verifier (grep ran: exit 0 or 1): grep exit 0; files naming it: ['03-pipelines/gate/mausbot.py']",
   "check_file": "08-audit/checks/K1.py",
-  "checked_at": "2026-11-20T05:43:20Z",
+  "checked_at": "2026-11-20T08:19:19Z",
   "code_gate": {
     "check_sha256": "2906dd153c93f1a9161d5a40ee86c8644bfbc80621504ed3e5dc2b99d806f1c8",
     "core_ok": false,
-    "core_reason": "the verifier core changed since its Sol review: ['03-pipelines/verify/astra.py', '03-pipelines/verify/capmeasure.py', '03-pipelines/verify/checklib.py', '03-pipelines/verify/cli.py', '03-pipelines/verify/codegate.py', '03-pipelines/verify/ctx.py']",
+    "core_reason": "the verifier core changed since its Sol review: ['01-plan/RUBRIC.md', '03-pipelines/verify/astra.py', '03-pipelines/verify/capmeasure.py', '03-pipelines/verify/checklib.py', '03-pipelines/verify/cli.py', '03-pipelines/verify/codegate.py']",
     "ok": false,
     "reason": "08-audit/checks/K1.py changed since its Sol review (record 1933015101dd, now 2906dd153c93)"
   },
@@ -41,7 +41,7 @@
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 0.0,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -51,10 +51,10 @@
         "-axo",
         "pid=,command="
       ],
-      "output_sha256": "8223383958b95a552cb4104afef82a1095889430e4e9bbcb78e1a6ad2e01c3b6",
-      "output_tail": "ro-suminc./projects/clients/broken-english/tools/connectors/be-sources/sources_mcp.py\n44029 /Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python /Users/zero-suminc./projects/clients/broken-english/tools/connectors/lightspeed/ls_mcp.py\n44030 /Users/zero-suminc./.local/share/mise/installs/node/24/bin/node /Users/zero-suminc./.local/share/mise/installs/node/24/bin/rea mcp\n45540 /usr/bin/login -fpl zero-suminc. /Applications/iTerm.app/Contents/MacOS/ShellLauncher --launch_shell\n45541 -zsh\n94876 caffeinate -i -t 300\n",
+      "output_sha256": "41e1fd6a4e45f104bdca0764e70eebff95bf1f12fdf9d12661b9c7439ef8a59e",
+      "output_tail": "tents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python /Users/zero-suminc./projects/clients/broken-english/tools/connectors/be-sources/sources_mcp.py\n55349 /Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python /Users/zero-suminc./projects/clients/broken-english/tools/connectors/lightspeed/ls_mcp.py\n55350 /Users/zero-suminc./.local/share/mise/installs/node/24/bin/node /Users/zero-suminc./.local/share/mise/installs/node/24/bin/rea mcp\n93559 caffeinate -i -t 300\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -68,7 +68,7 @@
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 1,
-      "secs": 0.1,
+      "secs": 0.3,
       "timed_out": false,
       "truncated": false
     },
@@ -78,10 +78,10 @@
         "serve",
         "status"
       ],
-      "output_sha256": "25c33ba783a8eef444edc91c4e433af95d6c8546840e085937bf44e0c58e6128",
-      "output_tail": "0\n\nhttps://devins-macbook-pro.tail908c18.ts.net:4443 (tailnet only)\n|-- / proxy http://127.0.0.1:3100\n\nhttps://devins-macbook-pro.tail908c18.ts.net:4444 (tailnet only)\n|-- / proxy http://127.0.0.1:8090\n\nhttps://devins-macbook-pro.tail908c18.ts.net:7443 (tailnet only)\n|-- / proxy http://127.0.0.1:7456\n\nhttps://devins-macbook-pro.tail908c18.ts.net:8443 (Funnel on)\n|-- / proxy http://127.0.0.1:8000\n\nhttps://devins-macbook-pro.tail908c18.ts.net:9124 (tailnet only)\n|-- / proxy http://127.0.0.1:8124\n\nhttps://devins-macbook-pro.tail908c18.ts.net:9125 (tailnet only)\n|-- / proxy http://127.0.0.1:8125\n\n",
+      "output_sha256": "947b3cf77f9dca6e5e9459f46ce8715f1ecd13cab2592c19a46ce04c5c486759",
+      "output_tail": "0\n\nhttps://devins-macbook-pro.tail908c18.ts.net:4444 (tailnet only)\n|-- / proxy http://127.0.0.1:8090\n\nhttps://devins-macbook-pro.tail908c18.ts.net:7443 (tailnet only)\n|-- / proxy http://127.0.0.1:7456\n\nhttps://devins-macbook-pro.tail908c18.ts.net:8443 (Funnel on)\n|-- / proxy http://127.0.0.1:8000\n\nhttps://devins-macbook-pro.tail908c18.ts.net:8799 (tailnet only)\n|-- / proxy http://127.0.0.1:8799\n\nhttps://devins-macbook-pro.tail908c18.ts.net:9124 (tailnet only)\n|-- / proxy http://127.0.0.1:8124\n\nhttps://devins-macbook-pro.tail908c18.ts.net:9125 (tailnet only)\n|-- / proxy http://127.0.0.1:8125\n\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -97,10 +97,10 @@
         "06-templates",
         "02-stack/launchd"
       ],
-      "output_sha256": "b85ef92be19ff999694b621ffff6aff32a66ea8c80625d106c8a0c33a83bdb3f",
-      "output_tail": "03-pipelines/verify/tests/test_verify.py\n03-pipelines/verify/astra.py\n",
+      "output_sha256": "5a432c67069f1f5779bbdf5ab03931d578708bf0d4788d734fe4b529f5af0372",
+      "output_tail": "03-pipelines/verify/tests/test_verify.py\n03-pipelines/verify/astra.py\n03-pipelines/gate/mausbot.py\n",
       "rc": 0,
-      "secs": 0.2,
+      "secs": 0.6,
       "timed_out": false,
       "truncated": false
     },
@@ -112,8 +112,8 @@
         "--offline",
         "3.12"
       ],
-      "output_sha256": "a8a90770db4951d15ecc74fc980dc8ab880396a82fe5811918bbeac8913067e2",
-      "output_tail": "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/bin/python3.12\n",
+      "output_sha256": "eda9a7720acb9c1410436c365dda37441f21b0531fc1b50b13ee7955557a3a4b",
+      "output_tail": "/opt/homebrew/opt/python@3.12/bin/python3.12\n",
       "rc": 0,
       "secs": 0.0,
       "timed_out": false,
@@ -121,7 +121,7 @@
     },
     {
       "argv": [
-        "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/bin/python3.12",
+        "/opt/homebrew/opt/python@3.12/bin/python3.12",
         "-B",
         "-m",
         "unittest",
@@ -129,10 +129,10 @@
         "-s",
         "02-stack/openmausbot/tests"
       ],
-      "output_sha256": "92b7aba60e506786bca78889dfc6b8529b749dd7a17924d4c6bf7b8fd71f0104",
-      "output_tail": "refusing to apply: the server on this port is not the pilot's own (start it with `pilot.py start`)\nrefusing to apply: the server on this port is not the pilot's own (start it with `pilot.py start`)\napplied\nprobe ok\nroute: up\napplied\nprobe ok\nfinal check failed: route closed, pilot not usable until it passes\napplied\nprobe ok\nroute: FAILED\napplied\nprobe failed\n\n....................................................................\n----------------------------------------------------------------------\nRan 68 tests in 3.696s\n\nOK\n",
+      "output_sha256": "58545c245f30a7e5ea7082550799a096ab0947165c346db3d837e385a6eb8efb",
+      "output_tail": "refusing to apply: the server on this port is not the pilot's own (start it with `pilot.py start`)\nrefusing to apply: the server on this port is not the pilot's own (start it with `pilot.py start`)\napplied\nprobe ok\nroute: up\napplied\nprobe ok\nfinal check failed: route closed, pilot not usable until it passes\napplied\nprobe ok\nroute: FAILED\napplied\nprobe failed\n\n....................................................................\n----------------------------------------------------------------------\nRan 68 tests in 13.452s\n\nOK\n",
       "rc": 0,
-      "secs": 3.8,
+      "secs": 13.9,
       "timed_out": false,
       "truncated": false
     }
@@ -211,9 +211,9 @@
       "ok": true
     },
     {
-      "detail": "serve processes 0; pidfile live False; lsof exit 1 lines 0; tailscale exit 0 route listed False",
+      "detail": "serve processes 2; pidfile live False; lsof exit 1 lines 0; tailscale exit 0 route listed False",
       "name": "the pilot is closed now (checked here, read-only): no openmausbot serve process and no live server.pid, lsof ran and finds nothing listening on 18899, and tailscale serve status ran and lists no 18900 route or 18899 backend",
-      "ok": true
+      "ok": false
     },
     {
       "detail": "bots ['Content Chief', 'QA']; approval ['ask', 'ask']; bots.json outbound/approval [('ask', 'ask'), ('ask', 'ask')]; engines on ['claude']; billing names []; caps ok True; mcp ['inert-sink']; features on []; forbidden on []; serve flags bad []",
@@ -226,9 +226,9 @@
       "ok": true
     },
     {
-      "detail": "grep exit 0; files naming it: []",
+      "detail": "grep exit 0; files naming it: ['03-pipelines/gate/mausbot.py']",
       "name": "nothing in the engine (bin, pipelines, agents, brand, templates, launchd) mentions the pilot except the verifier (grep ran: exit 0 or 1)",
-      "ok": true
+      "ok": false
     },
     {
       "detail": "engines dir absent",
@@ -244,10 +244,10 @@
   "passed": false,
   "points": 0,
   "proof": "`A/openmausbot/receipts/`, `A/checks/K1.json`",
-  "requirement": "The pilot runs from `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, \"Ask every time\" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send is refused without a card; (d) no `api.anthropic.com` traffic and no billing key; (e) a token cap stops a runaway test. Whethe",
-  "run_id": "verify-20261120T052309Z-5c22",
-  "seconds": 5.0,
+  "requirement": "The pilot runs from `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, \"Ask every time\" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send is refused without a card; (d) no billed `api.anthropic.com`/`api.openai.com` use and no billing key (subscription CLI traffic",
+  "run_id": "verify-20261120T070014Z-f16d",
+  "seconds": 18.0,
   "status": "fail",
   "weight": 2,
-  "would_pass_without_code_gate": true
+  "would_pass_without_code_gate": false
 }

@@ -20,6 +20,7 @@ from _lib import manifest as mf
 from _lib import paths, runlog
 from _lib.atomic import atomic_write_json, atomic_write_text
 from _lib.data import Store
+from intel import feedback as ifeedback
 from intel import judge as ijudge
 
 from . import corpus, cutsheet, hooks as H, lanes, lint
@@ -304,8 +305,8 @@ def validate_plan(items, events: list[dict], rules: dict, days: list[int] | None
                 p.append(f"day {d}: missing {k}")
         if len(str(it.get("hook_seed", "")).split()) > 8:
             p.append(f"day {d}: hook_seed is longer than 8 words")
-        if re.search(r"\bmeagan\b", str(it.get("needs_footage", "")), re.I) and d not in rules.get("meagan_on_camera_days", [1, 66]):
-            p.append(f"day {d}: Meagan is on camera only on Day 1 and Day 66; remove her from needs_footage")
+        if re.search(r"\bmeagan\b", str(it.get("needs_footage", "")), re.I) and d not in lint.meagan_days(rules):
+            p.append(f"day {d}: Meagan is on camera only in the one video she said yes to (first or last); remove her from needs_footage")
     if any(c > 2 for c in per.values()):
         p.append(f"more than 2 days on one pillar: {per}")
     if len(per) < min(4, len(days)):
@@ -332,7 +333,8 @@ def plan(ctx: Ctx, events: list[dict]) -> list[dict]:
                          for d in days_)
         rules_txt = (("Day 1 is a story event about who we are, with ending_known false. " if 1 in days_ else "")
                      + "Every Monday after Day 1 is the weekly recap: format recap, ending_known false. "
-                     "Meagan is on camera only on Day 1 and Day 66: never put her in another day's needs_footage.")
+                     "Meagan is on camera only in the one video she said yes to (the first or the last video; rules.json "
+                     "meagan_on_camera_days, empty until she says yes): never put her in any other day's needs_footage.")
         base = (role_prompt("planner", ctx.root).replace("{n_days}", str(len(days_))).replace("{first_day}", str(days_[0]))
                 .replace("{last_day}", str(days_[-1])).replace("{window}", ctx.batch.window).replace("{rules}", rules_txt)
                 + "\n\n" + lanes.fence("CANDIDATE EVENTS", cand) + "\n" + lanes.fence("DAYS", days))
@@ -443,11 +445,11 @@ def day_hooks(ctx: Ctx, item: dict, event: dict, outliers: list[dict], emb_cache
 # ---- 4. draft ----------------------------------------------------------------------------------------------
 HOUSE_RULES = """- Sentence case. No emoji. No exclamation marks. No hype words. No price, income, ranking, result or guarantee.
 - Never name a product, a company, a client or a tester. The product name is unset: say "we" or [NAME] only when a plan says so.
-- Alex's other business never appears. Meagan appears on camera only on Day 1 and Day 66 of the whole run: no shot, cut or line puts her in any other video.
+- Alex's other business never appears. Meagan may appear on camera only in the first or the last video, and only the one she said yes to: no shot, cut or line puts her in any other video. She may be named in speech.
 - The first spoken words are the HOOK. Never open with a greeting, "today", a day count or "in this video".
 - The ending is a real question or tomorrow's stakes. Never ask people to like, follow, share, comment or subscribe.
 - Every fact and number comes from the FACTS block. Do not add a detail that is not there; film-only details go in the shots.
-- Within the first two spoken lines, say who is talking and what this is (three friends building an AI business in public). Keep one thread; leave out facts that do not serve it.
+- Within the first two spoken lines, say who is talking and what this is: three friends building a company in public, in the FACTS' own words for what the company does when a fact says it (Day 1: "a company that lets anyone build a business from nothing"); on every other day say "we're three friends building a company in public, one video a day" in your own plain words; never the vague phrase "an AI business". Keep one thread; leave out facts that do not serve it.
 - Speak like a person: no spoken labels ("The catch:"), no internal jargon or status words, no unrelated tease at the end."""
 
 
@@ -457,6 +459,11 @@ def front_for(ctx: Ctx, item: dict, event: dict) -> dict:
     return {"day": item["day"], "date": cutsheet.day_date(item["day"]).isoformat(), "pillar": item["pillar"],
             "format": item["format"], "target_seconds": int(float(item["target_seconds"])), "event": event["event_id"],
             "evidence": links + humans, "ending_type": item["ending_type"], "ending_known": bool(item["ending_known"])}
+
+
+def feedback_rules(ctx: Ctx) -> list[dict]:
+    """The accepted editorial rules for the script stage (04-agents/skills/feedback). A proposed rule never reaches a job."""
+    return ifeedback.active_rules("script", ctx.root)
 
 
 def brief(ctx: Ctx, item: dict, event: dict, hook: str, findings: list[str] | None = None) -> str:
@@ -477,6 +484,8 @@ def brief(ctx: Ctx, item: dict, event: dict, hook: str, findings: list[str] | No
         ("HOOK", f"Use these exact words as the first line and the on-screen hook: {hook}"),
         ("ENDING RULES", f"{ending} {ENDING_STAKES_HINT if item['ending_type'] == 'stakes' else ''}"),
         ("HOUSE RULES", HOUSE_RULES)]
+    if feedback_rules(ctx):
+        parts.append(("EDITORIAL FEEDBACK", ifeedback.prompt_block("script", ctx.root)))
     if findings:
         parts.append(("LINT FINDINGS", "Fix these and keep everything else:\n- " + "\n- ".join(findings)))
     return "\n\n".join(lanes.fence(lab, body) for lab, body in parts)
@@ -537,9 +546,14 @@ def draft_day(ctx: Ctx, item: dict, event: dict, hook: str, known: set[str]) -> 
             fix_p = (sw + "\n\nREPAIR. The cut sheet below failed the lint. Fix every finding and return the full JSON again.\n\n"
                      + lanes.fence("CURRENT", json.dumps(sec, ensure_ascii=False)) + "\n\n" + brief(ctx, item, event, hook, errs))
             sec = ensure_hook(cutsheet.normalize_sections(retry(lambda: ctx.lanes.opus(fix_p, f"repair-day{day:02d}-{r}"))), hook)
-        return {"front": front, "sections": sec, "lint_rounds": rounds}
+        out = {"front": front, "sections": sec, "lint_rounds": rounds}
+        if fb:
+            out["feedback_rules"] = fb      # the accepted rules this draft was briefed with, by id (skill feedback-v1)
+        return out
+    fb = [{"id": r["id"], "rule": r["rule"]} for r in feedback_rules(ctx)]
     return ctx.cache(f"day-{day:02d}/draft.json", make,
-                     deps=["draft", sha(role_prompt("scriptwriter", ctx.root)), sha(HOUSE_RULES), item, event["summary"], event["fact_ids"], hook])
+                     deps=["draft", sha(role_prompt("scriptwriter", ctx.root)), sha(HOUSE_RULES), item, event["summary"], event["fact_ids"], hook]
+                     + ([fb] if fb else []))
 
 
 # ---- 5. critique -------------------------------------------------------------------------------------------
@@ -717,8 +731,8 @@ def batch_sheet(plan_items: list[dict], finals: dict[int, dict], batch: Batch | 
     """One shot list for the whole batch, grouped by location so the team films in one session."""
     batch = batch or Batch(plan_items[0]["day"], plan_items[-1]["day"])
     lines = [f"# Batch shot list: Days {batch.first} to {batch.last} ({batch.label})", "",
-             "Film by location, not by day. Every shot is vertical 9:16, 4K, 30 fps. Meagan is on camera only for Day 1 and Day 66 of the run; "
-             "no other day's shot list has her in it.", ""]
+             "Film by location, not by day. Every shot is vertical 9:16, 4K, 30 fps. Meagan is on camera only in the one video she said yes to "
+             "(the first or the last); no other day's shot list has her in it.", ""]
     by_loc: dict[str, list[str]] = {}
     for it in plan_items:
         d = it["day"]

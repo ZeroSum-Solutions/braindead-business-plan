@@ -210,6 +210,9 @@ def build(cfg: BuildConfig, store: Store | None = None, log=print) -> dict:
             lines, fallback = compose.plain_lines(sel), True
         else:
             lines, fallback = compose.editor_lines(sel, ideas, handle=h, runner=cfg.claude_runner)
+            sel["signals"], left_out = compose.signal_reads(sel["signals"], handle=h, runner=cfg.claude_runner)
+            if left_out:
+                notes.append(f"signal reads: {left_out} sentence(s) failed a check and are not shown")
         if fallback:
             notes.append("editor lines: model text failed a check or was skipped; plain lines used")
         creators = store.current("creators", rehearsal=cfg.from_rehearsal)
@@ -277,6 +280,9 @@ def rerender(out_dir: Path, *, now: datetime | None = None, new_lines: bool = Fa
             d["lines"], d["editor_lines_fallback"] = lines, fallback
             if fallback:
                 d["notes"] = list(d.get("notes", [])) + ["editor lines: model text failed a check on the re-render; plain lines used"]
+            d["signals"], left_out = compose.signal_reads(d["signals"], handle=h, runner=claude_runner)
+            if left_out:
+                d["notes"] = list(d.get("notes", [])) + [f"signal reads: {left_out} sentence(s) failed a check on the re-render and are not shown"]
         if aeo_notes:
             d["aeo"] = compose.explain_no_action(d["aeo"], d["site_facts"], handle=h, runner=claude_runner)
         d["links"] = collect_links(d)

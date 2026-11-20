@@ -1,0 +1,2015 @@
+{
+  "caption_arrival_frames": [
+    {
+      "bbox": [
+        122,
+        1162,
+        306,
+        1197
+      ],
+      "bg_lum_p95": 0.005,
+      "contrast": 4.7,
+      "contrast_white": 19.09,
+      "fg_lum_p5": 0.2085,
+      "rows": 1,
+      "t": 1.9,
+      "text_px": 2381,
+      "violet_px": 2372
+    },
+    {
+      "bbox": [
+        123,
+        1148,
+        378,
+        1197
+      ],
+      "bg_lum_p95": 0.0031,
+      "contrast": 4.91,
+      "contrast_white": 19.78,
+      "fg_lum_p5": 0.2107,
+      "rows": 1,
+      "t": 2.528,
+      "text_px": 4424,
+      "violet_px": 4417
+    },
+    {
+      "bbox": [
+        124,
+        1149,
+        442,
+        1209
+      ],
+      "bg_lum_p95": 0.0018,
+      "contrast": 5.28,
+      "contrast_white": 20.26,
+      "fg_lum_p5": 0.2237,
+      "rows": 1,
+      "t": 3.313,
+      "text_px": 6020,
+      "violet_px": 1720
+    },
+    {
+      "bbox": [
+        124,
+        1148,
+        771,
+        1210
+      ],
+      "bg_lum_p95": 0.0018,
+      "contrast": 5.24,
+      "contrast_white": 20.28,
+      "fg_lum_p5": 0.2215,
+      "rows": 1,
+      "t": 5.087,
+      "text_px": 11948,
+      "violet_px": 3035
+    },
+    {
+      "bbox": [
+        124,
+        1147,
+        699,
+        1209
+      ],
+      "bg_lum_p95": 0.0018,
+      "contrast": 6.29,
+      "contrast_white": 20.26,
+      "fg_lum_p5": 0.2761,
+      "rows": 1,
+      "t": 6.207,
+      "text_px": 10692,
+      "violet_px": 2166
+    },
+    {
+      "bbox": [
+        124,
+        1076,
+        562,
+        1210
+      ],
+      "bg_lum_p95": 0.0018,
+      "contrast": 5.42,
+      "contrast_white": 20.26,
+      "fg_lum_p5": 0.2309,
+      "rows": 2,
+      "t": 7.467,
+      "text_px": 12845,
+      "violet_px": 5001
+    },
+    {
+      "bbox": [
+        125,
+        1150,
+        696,
+        1211
+      ],
+      "bg_lum_p95": 0.0012,
+      "contrast": 5.34,
+      "contrast_white": 20.5,
+      "fg_lum_p5": 0.2237,
+      "rows": 1,
+      "t": 8.52,
+      "text_px": 10377,
+      "violet_px": 1479
+    },
+    {
+      "bbox": [
+        122,
+        1150,
+        357,
+        1197
+      ],
+      "bg_lum_p95": 0.0012,
+      "contrast": 5.57,
+      "contrast_white": 20.5,
+      "fg_lum_p5": 0.235,
+      "rows": 1,
+      "t": 9.38,
+      "text_px": 3948,
+      "violet_px": 2693
+    },
+    {
+      "bbox": [
+        125,
+        1148,
+        749,
+        1210
+      ],
+      "bg_lum_p95": 0.0012,
+      "contrast": 5.13,
+      "contrast_white": 20.5,
+      "fg_lum_p5": 0.2129,
+      "rows": 1,
+      "t": 10.3,
+      "text_px": 10339,
+      "violet_px": 1470
+    },
+    {
+      "bbox": [
+        125,
+        1148,
+        716,
+        1209
+      ],
+      "bg_lum_p95": 0.0015,
+      "contrast": 5.3,
+      "contrast_white": 20.38,
+      "fg_lum_p5": 0.2231,
+      "rows": 1,
+      "t": 12.553,
+      "text_px": 10260,
+      "violet_px": 2835
+    },
+    {
+      "bbox": [
+        123,
+        1149,
+        603,
+        1208
+      ],
+      "bg_lum_p95": 0.0015,
+      "contrast": 5.42,
+      "contrast_white": 20.38,
+      "fg_lum_p5": 0.2292,
+      "rows": 1,
+      "t": 14.34,
+      "text_px": 8053,
+      "violet_px": 1835
+    },
+    {
+      "bbox": [
+        124,
+        1148,
+        271,
+        1207
+      ],
+      "bg_lum_p95": 0.0018,
+      "contrast": 5.3,
+      "contrast_white": 20.26,
+      "fg_lum_p5": 0.2249,
+      "rows": 1,
+      "t": 15.36,
+      "text_px": 2750,
+      "violet_px": 2727
+    },
+    {
+      "bbox": [
+        124,
+        1080,
+        505,
+        1210
+      ],
+      "bg_lum_p95": 0.0018,
+      "contrast": 7.96,
+      "contrast_white": 20.26,
+      "fg_lum_p5": 0.3625,
+      "rows": 2,
+      "t": 15.6,
+      "text_px": 14249,
+      "violet_px": 2824
+    },
+    {
+      "bbox": [
+        124,
+        1149,
+        585,
+        1209
+      ],
+      "bg_lum_p95": 0.0018,
+      "contrast": 5.28,
+      "contrast_white": 20.26,
+      "fg_lum_p5": 0.2237,
+      "rows": 1,
+      "t": 16.68,
+      "text_px": 8651,
+      "violet_px": 2756
+    },
+    {
+      "bbox": [
+        125,
+        1148,
+        714,
+        1210
+      ],
+      "bg_lum_p95": 0.0018,
+      "contrast": 5.07,
+      "contrast_white": 20.26,
+      "fg_lum_p5": 0.2129,
+      "rows": 1,
+      "t": 17.6,
+      "text_px": 10687,
+      "violet_px": 904
+    },
+    {
+      "bbox": [
+        123,
+        1146,
+        725,
+        1209
+      ],
+      "bg_lum_p95": 0.0018,
+      "contrast": 6.56,
+      "contrast_white": 20.26,
+      "fg_lum_p5": 0.2898,
+      "rows": 1,
+      "t": 18.62,
+      "text_px": 10753,
+      "violet_px": 683
+    },
+    {
+      "bbox": [
+        124,
+        1147,
+        414,
+        1209
+      ],
+      "bg_lum_p95": 0.0018,
+      "contrast": 5.18,
+      "contrast_white": 20.26,
+      "fg_lum_p5": 0.2183,
+      "rows": 1,
+      "t": 19.08,
+      "text_px": 5286,
+      "violet_px": 5268
+    },
+    {
+      "bbox": [
+        124,
+        1149,
+        742,
+        1209
+      ],
+      "bg_lum_p95": 0.0018,
+      "contrast": 5.39,
+      "contrast_white": 20.26,
+      "fg_lum_p5": 0.2292,
+      "rows": 1,
+      "t": 19.873,
+      "text_px": 10503,
+      "violet_px": 2308
+    },
+    {
+      "bbox": [
+        122,
+        1151,
+        420,
+        1198
+      ],
+      "bg_lum_p95": 0.0018,
+      "contrast": 5.11,
+      "contrast_white": 20.26,
+      "fg_lum_p5": 0.2149,
+      "rows": 1,
+      "t": 21.693,
+      "text_px": 5123,
+      "violet_px": 2918
+    },
+    {
+      "bbox": [
+        123,
+        1040,
+        755,
+        1400
+      ],
+      "bg_lum_p95": 0.0076,
+      "contrast": 4.92,
+      "contrast_white": 18.23,
+      "fg_lum_p5": 0.2336,
+      "rows": 2,
+      "t": 22.473,
+      "text_px": 33525,
+      "violet_px": 1532
+    },
+    {
+      "bbox": [
+        123,
+        1063,
+        756,
+        1387
+      ],
+      "bg_lum_p95": 0.012,
+      "contrast": 4.5,
+      "contrast_white": 16.92,
+      "fg_lum_p5": 0.2292,
+      "rows": 2,
+      "t": 23.313,
+      "text_px": 39902,
+      "violet_px": 1581
+    },
+    {
+      "bbox": [
+        119,
+        1044,
+        756,
+        1358
+      ],
+      "bg_lum_p95": 0.0096,
+      "contrast": 4.71,
+      "contrast_white": 17.63,
+      "fg_lum_p5": 0.2304,
+      "rows": 1,
+      "t": 25.113,
+      "text_px": 31018,
+      "violet_px": 1952
+    }
+  ],
+  "caption_frames": [
+    {
+      "bbox": [
+        123,
+        1148,
+        650,
+        1208
+      ],
+      "bg_lum_p95": 0.0034,
+      "contrast": 5.74,
+      "contrast_white": 19.66,
+      "fg_lum_p5": 0.2567,
+      "rows": 1,
+      "t": 0.989,
+      "text_px": 9566,
+      "violet_px": 3141
+    },
+    {
+      "bbox": [
+        122,
+        1160,
+        306,
+        1195
+      ],
+      "bg_lum_p95": 0.0051,
+      "contrast": 5.17,
+      "contrast_white": 19.06,
+      "fg_lum_p5": 0.2349,
+      "rows": 1,
+      "t": 2.084,
+      "text_px": 2470,
+      "violet_px": 2462
+    },
+    {
+      "bbox": [
+        123,
+        1146,
+        378,
+        1195
+      ],
+      "bg_lum_p95": 0.0012,
+      "contrast": 5.63,
+      "contrast_white": 20.5,
+      "fg_lum_p5": 0.2382,
+      "rows": 1,
+      "t": 2.79,
+      "text_px": 4497,
+      "violet_px": 4483
+    },
+    {
+      "bbox": [
+        123,
+        1148,
+        442,
+        1208
+      ],
+      "bg_lum_p95": 0.0018,
+      "contrast": 9.22,
+      "contrast_white": 20.26,
+      "fg_lum_p5": 0.4279,
+      "rows": 1,
+      "t": 4.07,
+      "text_px": 6094,
+      "violet_px": 1234
+    },
+    {
+      "bbox": [
+        124,
+        1146,
+        771,
+        1208
+      ],
+      "bg_lum_p95": 0.0018,
+      "contrast": 5.88,
+      "contrast_white": 20.26,
+      "fg_lum_p5": 0.2547,
+      "rows": 1,
+      "t": 5.517,
+      "text_px": 12016,
+      "violet_px": 5210
+    },
+    {
+      "bbox": [
+        124,
+        1146,
+        699,
+        1208
+      ],
+      "bg_lum_p95": 0.0018,
+      "contrast": 5.88,
+      "contrast_white": 20.26,
+      "fg_lum_p5": 0.2546,
+      "rows": 1,
+      "t": 6.707,
+      "text_px": 10597,
+      "violet_px": 4086
+    },
+    {
+      "bbox": [
+        124,
+        1075,
+        562,
+        1209
+      ],
+      "bg_lum_p95": 0.0018,
+      "contrast": 9.15,
+      "contrast_white": 20.26,
+      "fg_lum_p5": 0.4241,
+      "rows": 2,
+      "t": 7.864,
+      "text_px": 13081,
+      "violet_px": 2747
+    },
+    {
+      "bbox": [
+        124,
+        1148,
+        696,
+        1209
+      ],
+      "bg_lum_p95": 0.0012,
+      "contrast": 6.0,
+      "contrast_white": 20.5,
+      "fg_lum_p5": 0.2571,
+      "rows": 1,
+      "t": 8.82,
+      "text_px": 10375,
+      "violet_px": 3254
+    },
+    {
+      "bbox": [
+        122,
+        1149,
+        358,
+        1196
+      ],
+      "bg_lum_p95": 0.0012,
+      "contrast": 5.84,
+      "contrast_white": 20.5,
+      "fg_lum_p5": 0.2489,
+      "rows": 1,
+      "t": 9.71,
+      "text_px": 3969,
+      "violet_px": 2702
+    },
+    {
+      "bbox": [
+        124,
+        1146,
+        749,
+        1208
+      ],
+      "bg_lum_p95": 0.0012,
+      "contrast": 6.01,
+      "contrast_white": 20.5,
+      "fg_lum_p5": 0.258,
+      "rows": 1,
+      "t": 11.296,
+      "text_px": 10582,
+      "violet_px": 1591
+    },
+    {
+      "bbox": [
+        124,
+        1146,
+        716,
+        1207
+      ],
+      "bg_lum_p95": 0.0015,
+      "contrast": 5.96,
+      "contrast_white": 20.38,
+      "fg_lum_p5": 0.2571,
+      "rows": 1,
+      "t": 13.316,
+      "text_px": 10469,
+      "violet_px": 2660
+    },
+    {
+      "bbox": [
+        123,
+        1148,
+        603,
+        1207
+      ],
+      "bg_lum_p95": 0.0015,
+      "contrast": 5.96,
+      "contrast_white": 20.38,
+      "fg_lum_p5": 0.2571,
+      "rows": 1,
+      "t": 14.72,
+      "text_px": 8127,
+      "violet_px": 2495
+    },
+    {
+      "bbox": null,
+      "bg_lum_p95": null,
+      "contrast": null,
+      "contrast_white": null,
+      "fg_lum_p5": null,
+      "rows": 0,
+      "t": 15.425,
+      "text_px": 0,
+      "violet_px": 0
+    },
+    {
+      "bbox": [
+        124,
+        1077,
+        505,
+        1208
+      ],
+      "bg_lum_p95": 0.0018,
+      "contrast": 8.24,
+      "contrast_white": 20.26,
+      "fg_lum_p5": 0.3772,
+      "rows": 2,
+      "t": 16.01,
+      "text_px": 14092,
+      "violet_px": 7299
+    },
+    {
+      "bbox": [
+        124,
+        1148,
+        584,
+        1208
+      ],
+      "bg_lum_p95": 0.0018,
+      "contrast": 5.85,
+      "contrast_white": 20.26,
+      "fg_lum_p5": 0.2529,
+      "rows": 1,
+      "t": 17.01,
+      "text_px": 8615,
+      "violet_px": 5495
+    },
+    {
+      "bbox": [
+        124,
+        1146,
+        714,
+        1208
+      ],
+      "bg_lum_p95": 0.0018,
+      "contrast": 5.87,
+      "contrast_white": 20.26,
+      "fg_lum_p5": 0.254,
+      "rows": 1,
+      "t": 17.98,
+      "text_px": 10530,
+      "violet_px": 5278
+    },
+    {
+      "bbox": [
+        123,
+        1146,
+        724,
+        1209
+      ],
+      "bg_lum_p95": 0.0018,
+      "contrast": 5.88,
+      "contrast_white": 20.26,
+      "fg_lum_p5": 0.2546,
+      "rows": 1,
+      "t": 18.72,
+      "text_px": 10518,
+      "violet_px": 4190
+    },
+    {
+      "bbox": [
+        124,
+        1146,
+        414,
+        1208
+      ],
+      "bg_lum_p95": 0.0018,
+      "contrast": 5.7,
+      "contrast_white": 20.26,
+      "fg_lum_p5": 0.2451,
+      "rows": 1,
+      "t": 19.346,
+      "text_px": 5392,
+      "violet_px": 5371
+    },
+    {
+      "bbox": [
+        124,
+        1148,
+        742,
+        1208
+      ],
+      "bg_lum_p95": 0.0018,
+      "contrast": 5.93,
+      "contrast_white": 20.26,
+      "fg_lum_p5": 0.2571,
+      "rows": 1,
+      "t": 20.653,
+      "text_px": 10570,
+      "violet_px": 2950
+    },
+    {
+      "bbox": [
+        122,
+        1149,
+        420,
+        1195
+      ],
+      "bg_lum_p95": 0.0012,
+      "contrast": 7.36,
+      "contrast_white": 20.5,
+      "fg_lum_p5": 0.3268,
+      "rows": 1,
+      "t": 21.953,
+      "text_px": 5274,
+      "violet_px": 2117
+    },
+    {
+      "bbox": [
+        122,
+        1040,
+        755,
+        1400
+      ],
+      "bg_lum_p95": 0.0102,
+      "contrast": 6.72,
+      "contrast_white": 17.44,
+      "fg_lum_p5": 0.3549,
+      "rows": 2,
+      "t": 22.763,
+      "text_px": 33769,
+      "violet_px": 557
+    },
+    {
+      "bbox": [
+        119,
+        1045,
+        756,
+        1358
+      ],
+      "bg_lum_p95": 0.0108,
+      "contrast": 5.09,
+      "contrast_white": 17.26,
+      "fg_lum_p5": 0.2598,
+      "rows": 1,
+      "t": 24.083,
+      "text_px": 42507,
+      "violet_px": 4429
+    },
+    {
+      "bbox": [
+        119,
+        1044,
+        756,
+        1358
+      ],
+      "bg_lum_p95": 0.0098,
+      "contrast": 5.2,
+      "contrast_white": 17.55,
+      "fg_lum_p5": 0.2611,
+      "rows": 1,
+      "t": 25.493,
+      "text_px": 31134,
+      "violet_px": 2048
+    }
+  ],
+  "caption_ocr": [
+    {
+      "got": "Oh my gosh, that",
+      "i": 0,
+      "score": 1.0,
+      "want": "Oh my gosh, that"
+    },
+    {
+      "got": "Was...",
+      "i": 1,
+      "score": 1.0,
+      "want": "was..."
+    },
+    {
+      "got": "Terrible.",
+      "i": 2,
+      "score": 1.0,
+      "want": "Terrible."
+    },
+    {
+      "got": "58 days to",
+      "i": 3,
+      "score": 1.0,
+      "want": "58 days to"
+    },
+    {
+      "got": "build a company that",
+      "i": 4,
+      "score": 1.0,
+      "want": "build a company that"
+    },
+    {
+      "got": "lets anyone builda",
+      "i": 5,
+      "score": 0.972972972972973,
+      "want": "lets anyone build a"
+    },
+    {
+      "got": "business from nothing.",
+      "i": 6,
+      "score": 1.0,
+      "want": "business from nothing."
+    },
+    {
+      "got": "I'm not really good",
+      "i": 7,
+      "score": 1.0,
+      "want": "I'm not really good"
+    },
+    {
+      "got": "at calls.",
+      "i": 8,
+      "score": 1.0,
+      "want": "at calls."
+    },
+    {
+      "got": "|'m worse in person.",
+      "i": 9,
+      "score": 0.9714285714285714,
+      "want": "I'm worse in person."
+    },
+    {
+      "got": "Man, wish me luck.",
+      "i": 10,
+      "score": 1.0,
+      "want": "Man, wish me luck."
+    },
+    {
+      "got": "Oh, man, I need",
+      "i": 11,
+      "score": 1.0,
+      "want": "Oh, man, I need"
+    },
+    {
+      "got": "help.",
+      "i": 12,
+      "score": 1.0,
+      "want": "help."
+    },
+    {
+      "got": "Ineed some professional",
+      "i": 13,
+      "score": 0.9787234042553191,
+      "want": "I need some professional"
+    },
+    {
+      "got": "help, probably.",
+      "i": 14,
+      "score": 1.0,
+      "want": "help, probably."
+    },
+    {
+      "got": "If this happens, it's",
+      "i": 15,
+      "score": 1.0,
+      "want": "If this happens, it's"
+    },
+    {
+      "got": "gonna be a miracle,",
+      "i": 16,
+      "score": 1.0,
+      "want": "gonna be a miracle,"
+    },
+    {
+      "got": "basically.",
+      "i": 17,
+      "score": 1.0,
+      "want": "basically."
+    },
+    {
+      "got": "But, yeah, we'll see.",
+      "i": 18,
+      "score": 1.0,
+      "want": "But, yeah, we'll see."
+    },
+    {
+      "got": "We'll see.",
+      "i": 19,
+      "score": 1.0,
+      "want": "We'll see."
+    },
+    {
+      "got": "*“OxY* THO. Yo feo Yeah.",
+      "i": 20,
+      "score": 0.32432432432432434,
+      "want": "You want to direct"
+    },
+    {
+      "got": "aR ERE ? Yeah.",
+      "i": 21,
+      "score": 0.2702702702702703,
+      "want": "our social media campaign?"
+    },
+    {
+      "got": "— DAY TWO. GAA EDRESEN ? Yeah.",
+      "i": 22,
+      "score": 0.26666666666666666,
+      "want": "Yeah."
+    }
+  ],
+  "checked_at": "2026-11-20T10:15:11Z",
+  "checks": [
+    {
+      "detail": "",
+      "id": "container.size",
+      "level": "required",
+      "limit": "1080x1920",
+      "name": "1080x1920, square pixels",
+      "pass": true,
+      "rubric": "D1",
+      "value": "1080x1920"
+    },
+    {
+      "detail": "",
+      "id": "container.codec",
+      "level": "required",
+      "limit": "h264 yuv420p",
+      "name": "H.264, yuv420p",
+      "pass": true,
+      "rubric": "D1",
+      "value": "h264 yuv420p"
+    },
+    {
+      "detail": "",
+      "id": "container.profile",
+      "level": "required",
+      "limit": "High",
+      "name": "H.264 High profile",
+      "pass": true,
+      "rubric": "D1",
+      "value": "High"
+    },
+    {
+      "detail": "",
+      "id": "container.fps",
+      "level": "required",
+      "limit": "30/1",
+      "name": "constant 30 fps",
+      "pass": true,
+      "rubric": "D1",
+      "value": "r=30/1 avg=30/1"
+    },
+    {
+      "detail": "",
+      "id": "container.audio",
+      "level": "required",
+      "limit": "aac 48000",
+      "name": "AAC 48 kHz",
+      "pass": true,
+      "rubric": "D1",
+      "value": "aac 48000 Hz 1 ch"
+    },
+    {
+      "detail": "",
+      "id": "container.duration",
+      "level": "required",
+      "limit": "20-45 s",
+      "name": "duration in pillar range",
+      "pass": true,
+      "rubric": "D1",
+      "value": 27.11
+    },
+    {
+      "detail": "",
+      "id": "container.bitrate",
+      "level": "required",
+      "limit": "8-12 Mbps",
+      "name": "video 8-12 Mbps (SPEC step 12)",
+      "pass": true,
+      "rubric": "D1",
+      "value": 9089755
+    },
+    {
+      "detail": "",
+      "id": "container.proxy",
+      "level": "required",
+      "limit": "4000000 bytes",
+      "name": "proxy 4 MB or less, 480 wide",
+      "pass": true,
+      "rubric": "D1",
+      "value": "2204156 bytes, 480x854"
+    },
+    {
+      "detail": "",
+      "id": "container.watermark",
+      "level": "required",
+      "limit": "none",
+      "name": "no watermark: no foreign encoder tag, no watermark text in the four corners or anywhere in sampled full frames",
+      "pass": true,
+      "rubric": "D1",
+      "value": "19 corner and full-frame reads clean"
+    },
+    {
+      "detail": "[{\"in_silence\": false, \"level_after_db\": -32.3, \"level_before_db\": -52.2, \"out_t\": 8.299999, \"src_after\": 28.7, \"src_before\": 15.133333}, {\"in_silence\": false, \"level_after_db\": -50.4, \"level_before_d",
+      "id": "cuts.silence",
+      "level": "required",
+      "limit": "all",
+      "name": "every cut sits in silence (source below -48 dB on both sides)",
+      "pass": false,
+      "rubric": "D2",
+      "value": "8/10 in silence"
+    },
+    {
+      "detail": "[]",
+      "id": "cuts.word",
+      "level": "required",
+      "limit": "0",
+      "name": "no cut inside a spoken word (re-transcribed words)",
+      "pass": true,
+      "rubric": "D2",
+      "value": "0 cuts inside a word"
+    },
+    {
+      "detail": "[]",
+      "id": "cuts.dead_air",
+      "level": "required",
+      "limit": "< 0.6 s",
+      "name": "no dead air of 0.6 s or more (-50 dB) between the start and the last word",
+      "pass": true,
+      "rubric": "D2",
+      "value": "longest 0.09 s"
+    },
+    {
+      "detail": "the question card holds on screen while the voice stops; it is not dead air in the talk",
+      "id": "cuts.end_hold",
+      "level": "required",
+      "limit": "<= 2.0 s",
+      "name": "end card hold after the last word",
+      "pass": true,
+      "rubric": "D2",
+      "value": 1.48
+    },
+    {
+      "detail": "[]",
+      "id": "cuts.black",
+      "level": "required",
+      "limit": "0",
+      "name": "blackdetect empty",
+      "pass": true,
+      "rubric": "D2",
+      "value": "0 black runs"
+    },
+    {
+      "detail": "[]",
+      "id": "cuts.freeze",
+      "level": "required",
+      "limit": "0",
+      "name": "freezedetect empty (no frame held 0.6 s or more)",
+      "pass": true,
+      "rubric": "D2",
+      "value": "0 freezes"
+    },
+    {
+      "detail": "",
+      "id": "rhythm.visual",
+      "level": "required",
+      "limit": "<= 4.0 s",
+      "name": "a visible change at least every 4 s",
+      "pass": true,
+      "rubric": "D2",
+      "value": "longest still stretch 3.00 s over 58 changes"
+    },
+    {
+      "detail": "",
+      "id": "cuts.repeat",
+      "level": "required",
+      "limit": "<= 0.80, one take per line",
+      "name": "no repeated take (kept segments differ, one take per line)",
+      "pass": true,
+      "rubric": "D2",
+      "value": "max segment text similarity 0.34; lines with more than one take: none"
+    },
+    {
+      "detail": "[[\"replace\", [\"gonna\"], [\"going\", \"to\"]], [\"delete\", [\"we'll\", \"see.\"], []]]",
+      "id": "captions.wer",
+      "level": "required",
+      "limit": "<= 2%",
+      "name": "word error rate against an independent re-transcription of the final audio",
+      "pass": false,
+      "rubric": "D3",
+      "value": "5.80% (4 of 69 words)"
+    },
+    {
+      "detail": "same loudness method as the caption timing: see captions.onset for the independent check",
+      "id": "captions.offset",
+      "level": "required",
+      "limit": "median <= 80 ms, p95 <= 200 ms",
+      "name": "caption offset against re-timed words (median, p95)",
+      "pass": true,
+      "rubric": "D3",
+      "value": "median 9 ms, p95 87 ms over 66 words"
+    },
+    {
+      "detail": "",
+      "id": "captions.onset",
+      "level": "required",
+      "limit": "median <= 80 ms, p95 <= 200 ms",
+      "name": "independent onset check: cue start against the first voiced frame after a pause",
+      "pass": false,
+      "rubric": "D3",
+      "value": "median 9900 ms, p95 0 ms over 0 onsets"
+    },
+    {
+      "detail": "",
+      "id": "captions.cues",
+      "level": "required",
+      "limit": "0",
+      "name": "every cue has positive duration and increasing time",
+      "pass": true,
+      "rubric": "D3",
+      "value": "69 cues, 0 zero-length, 0 out of order"
+    },
+    {
+      "detail": "",
+      "id": "captions.last_sentence",
+      "level": "required",
+      "limit": "you want to direct our social media campaign yeah",
+      "name": "last spoken sentence is captioned",
+      "pass": true,
+      "rubric": "D3",
+      "value": "you want to direct our social media campaign yeah"
+    },
+    {
+      "detail": "[]",
+      "id": "captions.vtt",
+      "level": "required",
+      "limit": "same as the cues",
+      "name": "captions.vtt matches the shipped cues (text and times)",
+      "pass": true,
+      "rubric": "D3",
+      "value": "23 blocks, 0 differ"
+    },
+    {
+      "detail": "",
+      "id": "captions.schedule",
+      "level": "required",
+      "limit": "69 words",
+      "name": "the render's caption chunks hold exactly the cue words, in order",
+      "pass": true,
+      "rubric": "D3",
+      "value": "23 chunks, 69 words"
+    },
+    {
+      "detail": "[]",
+      "id": "captions.no_overlap",
+      "level": "required",
+      "limit": "0 overlaps",
+      "name": "no two caption chunks on screen at once (a chunk arrives after the last one has gone)",
+      "pass": true,
+      "rubric": "D3",
+      "value": "0 overlaps; latest arrival 200 ms after its first word"
+    },
+    {
+      "detail": "",
+      "id": "captions.late",
+      "level": "warn",
+      "limit": "<= 250 ms",
+      "name": "a chunk is never later than 0.25 s behind its first word",
+      "pass": true,
+      "rubric": "D3",
+      "value": "200 ms"
+    },
+    {
+      "detail": "{\"empty\": [15.425], \"outside\": [[122, 1040, 755, 1400], [119, 1045, 756, 1358], [119, 1044, 756, 1358]]}",
+      "id": "captions.safe_zone",
+      "level": "required",
+      "limit": "all",
+      "name": "a caption box inside the caption band in every sampled frame",
+      "pass": false,
+      "rubric": "D3",
+      "value": "19/23 frames inside x[120, 780] y[1000, 1248]; 1 with no caption"
+    },
+    {
+      "detail": "",
+      "id": "captions.lines",
+      "level": "required",
+      "limit": "<= 2",
+      "name": "at most two displayed lines",
+      "pass": true,
+      "rubric": "D3",
+      "value": "max 2 rows"
+    },
+    {
+      "detail": "",
+      "id": "captions.contrast",
+      "level": "required",
+      "limit": ">= 4.5:1",
+      "name": "caption text (white and brand violet, each at its own luminance) against the 95th-percentile background",
+      "pass": false,
+      "rubric": "D3",
+      "value": "worst 5.09:1 at t=24.083"
+    },
+    {
+      "detail": "[{\"t\": 22.473, \"rows\": 2, \"text_px\": 33525}, {\"t\": 23.313, \"rows\": 2, \"text_px\": 39902}, {\"t\": 25.113, \"rows\": 1, \"text_px\": 31018}]",
+      "id": "captions.no_overlap_frames",
+      "level": "required",
+      "limit": "all",
+      "name": "frames taken as each chunk arrives show one chunk (rows and text size)",
+      "pass": false,
+      "rubric": "D3",
+      "value": "19/22 clean (median text 10494 px)"
+    },
+    {
+      "detail": "",
+      "id": "captions.font",
+      "level": "required",
+      "limit": ">= 56 px",
+      "name": "caption font 56 px or more at 1080 wide",
+      "pass": true,
+      "rubric": "D3",
+      "value": "brand 64 px, tallest one-line text 314 px"
+    },
+    {
+      "detail": "[{\"i\": 20, \"want\": \"You want to direct\", \"got\": \"*\\u201cOxY* THO. Yo feo Yeah.\", \"score\": 0.32}, {\"i\": 21, \"want\": \"our social media campaign?\", \"got\": \"aR ERE ? Yeah.\", \"score\": 0.27}, {\"i\": 22, \"want\": \"Yeah.\", \"got\": \"\\u2014 DAY TWO. GAA EDRESEN ? Yeah.\", \"score\": 0.27}]",
+      "id": "captions.ocr",
+      "level": "required",
+      "limit": ">= 85% of chunks, 0 with stray text",
+      "name": "the words on screen mid-chunk are the words of the chunk, and no other chunk's text (OCR of the frames)",
+      "pass": false,
+      "rubric": "D3",
+      "value": "20/23 chunks read back at 70% or better; 3 with stray text"
+    },
+    {
+      "detail": "",
+      "id": "hook.words",
+      "level": "required",
+      "limit": "<= 7",
+      "name": "on-screen hook of 7 words or fewer",
+      "pass": true,
+      "rubric": "D4",
+      "value": 6
+    },
+    {
+      "detail": "{\"0.55\": \"Oh my gosh, that VAS... Terrible.\", \"1.0\": \"Of Aa\\u2019 gosh, that was... Terrible.\", \"1.5\": \"Oh my gosh, that was... Terrible.\"}",
+      "id": "hook.visible",
+      "level": "required",
+      "limit": "match >= 0.70",
+      "name": "hook on screen at 0.5 s and still at 1.5 s (OCR of the frames)",
+      "pass": true,
+      "rubric": "D4",
+      "value": {
+        "0.55": 0.96,
+        "1.0": 0.89,
+        "1.5": 1.0
+      }
+    },
+    {
+      "detail": "",
+      "id": "hook.first_word",
+      "level": "required",
+      "limit": "<= 0.4 s",
+      "name": "first spoken word by 0.4 s",
+      "pass": true,
+      "rubric": "D4",
+      "value": 0.36
+    },
+    {
+      "detail": "",
+      "id": "hook.day_label",
+      "level": "required",
+      "limit": "DAY 01",
+      "name": "day label reads exactly DAY 01 (OCR, digits only)",
+      "pass": false,
+      "rubric": "D4",
+      "value": "A | A | A | A"
+    },
+    {
+      "detail": "",
+      "id": "hook.day_label_loose",
+      "level": "warn",
+      "limit": "DAY 01",
+      "name": "the strict day-label read failed: look at the frame",
+      "pass": false,
+      "rubric": "D4",
+      "value": "no read finds the label"
+    },
+    {
+      "detail": "",
+      "id": "hook.first_frame_content",
+      "level": "required",
+      "limit": ">= 8",
+      "name": "first frame is not blank (pixel spread)",
+      "pass": true,
+      "rubric": "D4",
+      "value": 22.6
+    },
+    {
+      "detail": "",
+      "id": "hook.first_frame",
+      "level": "human",
+      "limit": "a person looks at the first frame",
+      "name": "first frame shows a face or a real object",
+      "pass": false,
+      "rubric": "D4",
+      "value": "not asked: local-only pack, no frame left this Mac"
+    },
+    {
+      "detail": "",
+      "id": "ending.question",
+      "level": "required",
+      "limit": "You want to direct our social media campaign? Yeah.",
+      "name": "the video ends on a real question (OCR of the last frame)",
+      "pass": false,
+      "rubric": "D4",
+      "value": "“ VAN T Ul You want to direct our social 5 tal get ll"
+    },
+    {
+      "detail": "",
+      "id": "ending.no_begging",
+      "level": "required",
+      "limit": "none",
+      "name": "no follow, subscribe or like request in the speech, the hook, the question or the last frame",
+      "pass": true,
+      "rubric": "D4",
+      "value": "clean"
+    },
+    {
+      "detail": "",
+      "id": "audio.loudness",
+      "level": "required",
+      "limit": "-14 +/- 1",
+      "name": "integrated loudness -14 LUFS +/- 1",
+      "pass": true,
+      "rubric": "D5",
+      "value": "-15.0 LUFS"
+    },
+    {
+      "detail": "",
+      "id": "audio.true_peak",
+      "level": "required",
+      "limit": "<= -1.0",
+      "name": "true peak -1 dBTP or lower",
+      "pass": true,
+      "rubric": "D5",
+      "value": "-1.4 dBTP"
+    },
+    {
+      "detail": "",
+      "id": "audio.lra",
+      "level": "info",
+      "limit": "reported",
+      "name": "loudness range reported",
+      "pass": true,
+      "rubric": "D5",
+      "value": 3.1
+    },
+    {
+      "detail": "[]",
+      "id": "truth.negation",
+      "level": "required",
+      "limit": "0",
+      "name": "no negation lost from the speech (quiet-word check)",
+      "pass": true,
+      "rubric": "D6",
+      "value": "0 lost"
+    },
+    {
+      "detail": "[]",
+      "id": "truth.quiet_words",
+      "level": "required",
+      "limit": "0 unresolved",
+      "name": "every caption word is audible; every lost content word has an editor decision",
+      "pass": true,
+      "rubric": "D6",
+      "value": "0 lost, 3 misheard by the transcript only"
+    },
+    {
+      "detail": "[]",
+      "id": "truth.removed_words",
+      "level": "required",
+      "limit": "0",
+      "name": "every spoken word that is not on screen is recorded; none is a negation or an undecided content word",
+      "pass": true,
+      "rubric": "D6",
+      "value": "70 spoken words examined, 0 problems"
+    },
+    {
+      "detail": "[]",
+      "id": "rules.publish_scan",
+      "level": "required",
+      "limit": "0",
+      "name": "rule 1: no module in cut/ or qc/ imports a network client or names a posting host",
+      "pass": true,
+      "rubric": "D6",
+      "value": "28 files scanned, 0 hits"
+    },
+    {
+      "detail": "[]",
+      "id": "rules.promise",
+      "level": "required",
+      "limit": "0",
+      "name": "rule 2: no promise or banned phrase",
+      "pass": true,
+      "rubric": "D6",
+      "value": "0 hits"
+    },
+    {
+      "detail": "[]",
+      "id": "rules.price",
+      "level": "required",
+      "limit": "0",
+      "name": "rule 3: no price shown",
+      "pass": true,
+      "rubric": "D6",
+      "value": "0 hits"
+    },
+    {
+      "detail": "[]",
+      "id": "rules.name",
+      "level": "required",
+      "limit": "0",
+      "name": "rule 6: no withheld product name",
+      "pass": true,
+      "rubric": "D6",
+      "value": "0 hits"
+    },
+    {
+      "detail": "",
+      "id": "rules.other_business",
+      "level": "human",
+      "limit": "no such name",
+      "name": "rule 4: Alex's other business never appears (name gate over text and frames; a person checks phone footage)",
+      "pass": false,
+      "rubric": "D6",
+      "value": "real footage: a person checks"
+    },
+    {
+      "detail": "",
+      "id": "rules.consent",
+      "level": "human",
+      "limit": "written permission on the ticket",
+      "name": "rule 5: no client or tester material without written permission",
+      "pass": false,
+      "rubric": "D6",
+      "value": "consent not recorded"
+    },
+    {
+      "detail": "",
+      "id": "rules.staged",
+      "level": "human",
+      "limit": "day log traced by a person",
+      "name": "rule 9: nothing staged, nothing out of order",
+      "pass": false,
+      "rubric": "D6",
+      "value": "7/7 script lines carry an evidence_ref; a person checks the day log"
+    },
+    {
+      "detail": "",
+      "id": "rules.ai_person",
+      "level": "human",
+      "limit": "a person looks at the cut",
+      "name": "rule 7: no AI avatar or AI-generated person on screen",
+      "pass": false,
+      "rubric": "D6",
+      "value": "not asked: local-only pack, no frame left this Mac"
+    },
+    {
+      "detail": "",
+      "id": "sensitive.hits",
+      "level": "required",
+      "limit": "0",
+      "name": "sensitive scan: zero unmasked hits",
+      "pass": true,
+      "rubric": "D6",
+      "value": "0 unmasked, 0 masked over 54 frames (54 OCR'd, 0 Jev-checked)"
+    },
+    {
+      "detail": "",
+      "id": "sensitive.file",
+      "level": "required",
+      "limit": "320af22b4548",
+      "name": "the scan read this exact file (SHA-256)",
+      "pass": true,
+      "rubric": "D6",
+      "value": "320af22b4548"
+    },
+    {
+      "detail": "",
+      "id": "sensitive.coverage",
+      "level": "required",
+      "limit": "all frames",
+      "name": "every sampled frame was read by OCR (a failed read is a gap, not a pass)",
+      "pass": true,
+      "rubric": "D6",
+      "value": "54 of 54 frames OCR'd; at least 52 needed"
+    },
+    {
+      "detail": "",
+      "id": "sensitive.jev",
+      "level": "required",
+      "limit": "ran on all",
+      "name": "Jev image check ran on every frame it was asked to",
+      "pass": true,
+      "rubric": "D6",
+      "value": "0 of 0 frames; not asked: local-only run, no frame left this Mac; a person looks at every frame"
+    },
+    {
+      "detail": "",
+      "id": "sensitive.excerpts",
+      "level": "required",
+      "limit": "0 residual, full coverage",
+      "name": "the original-footage excerpts in the pack were scanned (full size, OCR and Jev) with no residual hit",
+      "pass": true,
+      "rubric": "D6",
+      "value": "0 residual hits over 52 frames (52 OCR'd, 0 Jev)"
+    },
+    {
+      "detail": "HUMAN: a person replies on the Slack card; a file cannot tick it",
+      "id": "sensitive.human_tick",
+      "level": "human",
+      "limit": "approval in the gate ledger for this exact video",
+      "name": "person ticked 'I looked for anything private' (verified through the gate ledger)",
+      "pass": false,
+      "rubric": "D6",
+      "value": "pending: no ledger given"
+    }
+  ],
+  "file": "final-9x16.mp4",
+  "final_words": [
+    {
+      "chunk": 0,
+      "e": 0.48,
+      "s": 0.36,
+      "w": "Oh"
+    },
+    {
+      "chunk": 0,
+      "e": 0.74,
+      "s": 0.62,
+      "w": "my"
+    },
+    {
+      "chunk": 0,
+      "e": 1.1,
+      "s": 0.82,
+      "w": "gosh,"
+    },
+    {
+      "chunk": 0,
+      "e": 1.62,
+      "s": 1.44,
+      "w": "that"
+    },
+    {
+      "chunk": 0,
+      "e": 2.12,
+      "s": 1.86,
+      "w": "was"
+    },
+    {
+      "chunk": 0,
+      "e": 2.88,
+      "s": 2.42,
+      "w": "terrible."
+    },
+    {
+      "chunk": 0,
+      "e": 3.62,
+      "s": 3.22,
+      "w": "58"
+    },
+    {
+      "chunk": 0,
+      "e": 3.96,
+      "s": 3.66,
+      "w": "days"
+    },
+    {
+      "chunk": 0,
+      "e": 4.28,
+      "s": 4.08,
+      "w": "to"
+    },
+    {
+      "chunk": 0,
+      "e": 5.16,
+      "s": 5.0,
+      "w": "build"
+    },
+    {
+      "chunk": 0,
+      "e": 5.26,
+      "s": 5.24,
+      "w": "a"
+    },
+    {
+      "chunk": 0,
+      "e": 5.66,
+      "s": 5.32,
+      "w": "company"
+    },
+    {
+      "chunk": 0,
+      "e": 5.9,
+      "s": 5.8,
+      "w": "that"
+    },
+    {
+      "chunk": 0,
+      "e": 6.18,
+      "s": 5.98,
+      "w": "lets"
+    },
+    {
+      "chunk": 0,
+      "e": 6.54,
+      "s": 6.22,
+      "w": "anyone"
+    },
+    {
+      "chunk": 0,
+      "e": 6.98,
+      "s": 6.78,
+      "w": "build"
+    },
+    {
+      "chunk": 0,
+      "e": 7.08,
+      "s": 7.06,
+      "w": "a"
+    },
+    {
+      "chunk": 0,
+      "e": 7.54,
+      "s": 7.16,
+      "w": "business"
+    },
+    {
+      "chunk": 0,
+      "e": 7.74,
+      "s": 7.62,
+      "w": "from"
+    },
+    {
+      "chunk": 0,
+      "e": 8.18,
+      "s": 7.86,
+      "w": "nothing."
+    },
+    {
+      "chunk": 0,
+      "e": 8.52,
+      "s": 8.4,
+      "w": "I'm"
+    },
+    {
+      "chunk": 0,
+      "e": 8.68,
+      "s": 8.56,
+      "w": "not"
+    },
+    {
+      "chunk": 0,
+      "e": 8.9,
+      "s": 8.72,
+      "w": "really"
+    },
+    {
+      "chunk": 0,
+      "e": 9.08,
+      "s": 8.96,
+      "w": "good"
+    },
+    {
+      "chunk": 0,
+      "e": 9.18,
+      "s": 9.14,
+      "w": "at"
+    },
+    {
+      "chunk": 0,
+      "e": 9.6,
+      "s": 9.24,
+      "w": "calls."
+    },
+    {
+      "chunk": 0,
+      "e": 11.26,
+      "s": 10.2,
+      "w": "I'm"
+    },
+    {
+      "chunk": 0,
+      "e": 11.52,
+      "s": 11.34,
+      "w": "worse"
+    },
+    {
+      "chunk": 0,
+      "e": 11.6,
+      "s": 11.56,
+      "w": "in"
+    },
+    {
+      "chunk": 0,
+      "e": 12.0,
+      "s": 11.7,
+      "w": "person."
+    },
+    {
+      "chunk": 0,
+      "e": 12.84,
+      "s": 12.56,
+      "w": "Man,"
+    },
+    {
+      "chunk": 0,
+      "e": 13.3,
+      "s": 13.01,
+      "w": "wish"
+    },
+    {
+      "chunk": 0,
+      "e": 13.46,
+      "s": 13.36,
+      "w": "me"
+    },
+    {
+      "chunk": 0,
+      "e": 13.78,
+      "s": 13.54,
+      "w": "luck."
+    },
+    {
+      "chunk": 0,
+      "e": 14.34,
+      "s": 14.2,
+      "w": "Oh"
+    },
+    {
+      "chunk": 0,
+      "e": 14.78,
+      "s": 14.58,
+      "w": "man,"
+    },
+    {
+      "chunk": 0,
+      "e": 14.88,
+      "s": 14.86,
+      "w": "I"
+    },
+    {
+      "chunk": 0,
+      "e": 15.08,
+      "s": 14.94,
+      "w": "need"
+    },
+    {
+      "chunk": 0,
+      "e": 15.26,
+      "s": 15.12,
+      "w": "help."
+    },
+    {
+      "chunk": 0,
+      "e": 15.52,
+      "s": 15.5,
+      "w": "I"
+    },
+    {
+      "chunk": 0,
+      "e": 15.74,
+      "s": 15.58,
+      "w": "need"
+    },
+    {
+      "chunk": 0,
+      "e": 15.96,
+      "s": 15.82,
+      "w": "some"
+    },
+    {
+      "chunk": 0,
+      "e": 16.52,
+      "s": 16.0,
+      "w": "professional"
+    },
+    {
+      "chunk": 0,
+      "e": 16.7,
+      "s": 16.58,
+      "w": "help"
+    },
+    {
+      "chunk": 0,
+      "e": 17.35,
+      "s": 16.8,
+      "w": "probably."
+    },
+    {
+      "chunk": 0,
+      "e": 17.62,
+      "s": 17.58,
+      "w": "If"
+    },
+    {
+      "chunk": 0,
+      "e": 17.82,
+      "s": 17.7,
+      "w": "this"
+    },
+    {
+      "chunk": 0,
+      "e": 18.18,
+      "s": 17.88,
+      "w": "happens,"
+    },
+    {
+      "chunk": 0,
+      "e": 18.3,
+      "s": 18.2,
+      "w": "it's"
+    },
+    {
+      "chunk": 0,
+      "e": 18.44,
+      "s": 18.34,
+      "w": "going"
+    },
+    {
+      "chunk": 0,
+      "e": 18.5,
+      "s": 18.46,
+      "w": "to"
+    },
+    {
+      "chunk": 0,
+      "e": 18.56,
+      "s": 18.52,
+      "w": "be"
+    },
+    {
+      "chunk": 0,
+      "e": 18.6,
+      "s": 18.58,
+      "w": "a"
+    },
+    {
+      "chunk": 0,
+      "e": 18.92,
+      "s": 18.64,
+      "w": "miracle"
+    },
+    {
+      "chunk": 0,
+      "e": 19.36,
+      "s": 18.98,
+      "w": "basically."
+    },
+    {
+      "chunk": 0,
+      "e": 20.06,
+      "s": 19.76,
+      "w": "But"
+    },
+    {
+      "chunk": 0,
+      "e": 21.42,
+      "s": 20.44,
+      "w": "yeah,"
+    },
+    {
+      "chunk": 0,
+      "e": 21.8,
+      "s": 21.58,
+      "w": "we'll"
+    },
+    {
+      "chunk": 0,
+      "e": 22.12,
+      "s": 21.94,
+      "w": "see."
+    },
+    {
+      "chunk": 0,
+      "e": 22.42,
+      "s": 22.34,
+      "w": "You"
+    },
+    {
+      "chunk": 0,
+      "e": 22.6,
+      "s": 22.44,
+      "w": "want"
+    },
+    {
+      "chunk": 0,
+      "e": 22.66,
+      "s": 22.62,
+      "w": "to"
+    },
+    {
+      "chunk": 0,
+      "e": 23.06,
+      "s": 22.74,
+      "w": "direct"
+    },
+    {
+      "chunk": 0,
+      "e": 23.18,
+      "s": 23.12,
+      "w": "our"
+    },
+    {
+      "chunk": 0,
+      "e": 23.58,
+      "s": 23.3,
+      "w": "social"
+    },
+    {
+      "chunk": 0,
+      "e": 23.84,
+      "s": 23.62,
+      "w": "media"
+    },
+    {
+      "chunk": 0,
+      "e": 24.26,
+      "s": 23.92,
+      "w": "campaign?"
+    },
+    {
+      "chunk": 0,
+      "e": 25.54,
+      "s": 25.1,
+      "w": "Yeah."
+    }
+  ],
+  "loudness": {
+    "integrated_lufs": -15.0,
+    "lra_lu": 3.1,
+    "true_peak_dbtp": -1.4
+  },
+  "method": {
+    "limits": "contrast uses the 95th-percentile background luminance around the caption box, each sampled frame, at the text's own luminance",
+    "offset": "cue start against re-timed word start (same method) plus an independent onset check",
+    "transcriber": "whisper-cli large-v3-turbo, lexicon prompt only, one run per utterance, words laid on the 10 ms loudness curve"
+  },
+  "needs_person": [
+    "hook.first_frame",
+    "rules.other_business",
+    "rules.consent",
+    "rules.staged",
+    "rules.ai_person",
+    "sensitive.human_tick"
+  ],
+  "ocr_unconfirmed": [],
+  "passed": false,
+  "quiet_words": {
+    "lost": [],
+    "lost_negations": [],
+    "misheard": [
+      {
+        "e": 18.479,
+        "negation": false,
+        "relative_db": -0.7,
+        "s": 18.34,
+        "word": "gonna"
+      },
+      {
+        "e": 20.952,
+        "negation": false,
+        "relative_db": -0.8,
+        "s": 20.713,
+        "word": "we'll"
+      },
+      {
+        "e": 21.592,
+        "negation": false,
+        "relative_db": 0.8,
+        "s": 20.953,
+        "word": "see."
+      }
+    ],
+    "removed_problems": [],
+    "speech_ref_db": -7.3,
+    "unresolved": []
+  },
+  "recipe": {
+    "code": "R0",
+    "id": "daily",
+    "replaced": []
+  },
+  "required": 52,
+  "required_passed": 43,
+  "rules": [
+    {
+      "how": "static scan of 28 pipeline modules for network clients and posting hosts; the pack ends at a handoff request",
+      "n": 1,
+      "rule": "A person reviews and posts. Agents never publish.",
+      "status": "pass"
+    },
+    {
+      "hits": [],
+      "how": "regex over spoken text, hook, question and 27 OCR'd frames",
+      "n": 2,
+      "rule": "No revenue, ranking or result promises",
+      "status": "pass"
+    },
+    {
+      "hits": [],
+      "how": "price patterns over text and OCR'd frames",
+      "n": 3,
+      "rule": "No prices on screen until approved",
+      "status": "pass"
+    },
+    {
+      "how": "name gate over text and frames; a person checks phone footage",
+      "human": true,
+      "n": 4,
+      "rule": "Alex's other business never appears",
+      "status": "needs_person"
+    },
+    {
+      "how": "rehearsal footage holds no person and no client; phone footage needs consent on the ticket",
+      "human": true,
+      "n": 5,
+      "rule": "No client or tester material without written permission",
+      "status": "needs_person"
+    },
+    {
+      "hits": [],
+      "how": "withheld-name gate over text and OCR'd frames",
+      "n": 6,
+      "rule": "No product name until it is picked",
+      "status": "pass"
+    },
+    {
+      "how": "Jev image judgment of the first frame",
+      "n": 7,
+      "rule": "No AI avatars and no AI-generated people",
+      "status": "needs_person"
+    },
+    {
+      "how": "54 frames at 2 fps: OCR plus patterns plus Jev image check; 0 unmasked hits",
+      "n": 8,
+      "rule": "Blur or cut anything sensitive on screen",
+      "status": "pass"
+    },
+    {
+      "how": "a rehearsal is staged by design and is never postable; real footage needs the day log check by a person",
+      "human": true,
+      "n": 9,
+      "rule": "Nothing staged, nothing out of order",
+      "status": "needs_person"
+    }
+  ],
+  "schema": "qc-v2",
+  "seconds": 797.2,
+  "sha256": "320af22b45483b713f73bfbd5afa7453b934b20d0229fd7a2e89e5db8cc3fd77",
+  "tick": null,
+  "warnings": [
+    "hook.day_label_loose"
+  ]
+}

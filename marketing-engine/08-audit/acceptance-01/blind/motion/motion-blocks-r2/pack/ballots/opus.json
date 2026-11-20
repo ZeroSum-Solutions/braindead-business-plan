@@ -1,0 +1,222 @@
+{
+  "family": "anthropic",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "frames"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "left: first column of the top row",
+          "note": "In the first frame, 'Unlock your' and 'Learn more' are nearly invisible against the gradient, so the start is an empty-looking frame, not a deliberate pose."
+        },
+        "pacing_structure": {
+          "at": "bottom: the 'Be unstoppable' row",
+          "note": "This is a plain fade of text on a gradient with no other change, which is the named cap. Frames 2 to 5 differ only in opacity."
+        },
+        "phone_readability": {
+          "at": "upper: the 'Learn more' link under each line",
+          "note": "'Learn more' is small, under 24 px at phone size, and it is low contrast on the gradient in frames 1 to 3. That caps this dimension."
+        },
+        "truthful_proof": {
+          "at": "middle: the 'Level up' row",
+          "note": "Only text opacity changes. No product state, number, step or record appears anywhere. This is a decorative effect with no product meaning."
+        },
+        "visual_continuity": {
+          "at": "center: gradient and text position in every row",
+          "note": "The gradient, serif type and text position hold across all frames, but it is one default template repeated four times, and it does not include the twelve blocks the brief asks for."
+        },
+        "voice": {
+          "at": "headline: 'Unlock your' row",
+          "note": "Stock motivational copy, a default serif and a default fade. Nothing here belongs to a specific product."
+        }
+      },
+      "last_third": "In the bottom row the end frame settles on white 'Be unstoppable' with 'Learn more'. It is readable, but it is generic, and there is no real next action beyond a stock link.",
+      "last_third_at": "bottom: the 'Be unstoppable' row, final column",
+      "saw": "A single contact-sheet still with four rows of a purple-to-pink gradient card where serif lines ('Unlock your', 'full potential', 'Level up', 'Be unstoppable') and a small 'Learn more' link fade from near-invisible to white across five frames.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "top: first cell of the first row",
+          "note": "The first frame is a wall of faint placeholder text with no focal point and no sign of what is about to happen."
+        },
+        "pacing_structure": {
+          "at": "middle: third row",
+          "note": "All five frames are near-identical, so no motion is visible."
+        },
+        "phone_readability": {
+          "at": "body: the lorem ipsum lines",
+          "note": "The text is tiny, light grey on off-white, far under 24 px, and it runs off the right edge of every cell."
+        },
+        "truthful_proof": {
+          "at": "middle: second row",
+          "note": "Only lorem ipsum filler appears. There is no product content and no state change."
+        },
+        "visual_continuity": {
+          "at": "center: every cell",
+          "note": "Every cell is the same, so nothing reads as a designed system. None of the twelve requested blocks is present."
+        },
+        "voice": {
+          "at": "body: filler text",
+          "note": "Placeholder filler with no point of view and no motion."
+        }
+      },
+      "last_third": "The final frames of the bottom row are the same lorem ipsum wall as the first frames. Nothing settles and no next action appears.",
+      "last_third_at": "bottom: the last row, final two columns",
+      "saw": "A single contact-sheet still of twenty light-grey cells filled edge to edge with faint repeated 'lorem ipsum' text, with no visible change across any row or column.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_readability": 1,
+        "truthful_proof": 1,
+        "visual_continuity": 1,
+        "voice": 1
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "001.png",
+          "note": "The checklist and counter rows open on a deliberate pose (four unchecked items; a large '0'). But the end-question row in 001.png and the hook row in 002.png open on fully empty frames."
+        },
+        "pacing_structure": {
+          "at": "003.png",
+          "note": "The timeline row has a clear arc: one dot lit, then the rail fills step by step, then all five steps are lit and settled."
+        },
+        "phone_readability": {
+          "at": "003.png",
+          "note": "The caption 'Check output from the real log' and the 'ON SCREEN' / 'BEFORE' labels are under 24 px. Faded early frames are low contrast, which caps this dimension."
+        },
+        "truthful_proof": {
+          "at": "001.png",
+          "note": "In the counter row, the number climbs 0, 6, 20, 35, 41 'CHECKS RUN' while a blue bar grows. In the checklist row, items flip from [ ] to [x] one at a time. Both are real state changes."
+        },
+        "visual_continuity": {
+          "at": "003.png",
+          "note": "The off-white ground, sans-serif type and blue accent hold across all rows. In the timeline row only the blue rail and dot advance through Idea, Build, Break, Fix and Ship."
+        },
+        "voice": {
+          "at": "001.png",
+          "note": "The day-label pill wipes open behind the text, which is a small considered touch. Most other rows are default opacity fades on a plain sans."
+        }
+      },
+      "last_third": "In the word-caption row the final two frames read 'Three friends. No na…', with the line clipped off the right edge. The caption ends cut off and unreadable.",
+      "last_third_at": "003.png",
+      "saw": "Three light-theme contact sheets with twelve rows: checklist, counter 0 to 41 'CHECKS RUN', 'DAY 01' pill wipe, 'What should we build next?', hook line, 'ON SCREEN' lower third, 'No name yet.', quote card, dark log-frame zoom, before/after cards, Idea-to-Ship timeline and a word caption.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 4,
+        "phone_readability": 2,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "left: first column of the top row",
+          "note": "The first frame shows only the LOGO box and 'Click here', so it gives no clue where the incoming content will land."
+        },
+        "pacing_structure": {
+          "at": "upper: heading in frames 3 to 5",
+          "note": "A plain slide-in of text, and frames 1 and 2 are identical, so the change happens late and in one move."
+        },
+        "phone_readability": {
+          "at": "bottom: the 'Click here' button and bullets",
+          "note": "The button label and the 'Point' bullets are about 12 px, well under 24 px at phone size."
+        },
+        "truthful_proof": {
+          "at": "middle: 'Our Company' and the 'Point 1-3' bullets",
+          "note": "These are placeholder labels with no real product state. The bullets read literally 'Point 1'."
+        },
+        "visual_continuity": {
+          "at": "center: the four rows",
+          "note": "The LOGO and button hold steady, but all four rows are the same block, so the twelve distinct blocks are missing. The heading is cut off mid-slide in frames 3 and 4."
+        },
+        "voice": {
+          "at": "header: 'LOGO' placeholder",
+          "note": "An unbranded wireframe template with a default slide."
+        }
+      },
+      "last_third": "The bottom row ends on the wireframe 'Our Company' with placeholder bullets and a 'Click here' button. The end state is readable but has no real content.",
+      "last_third_at": "bottom: the last row, final column with the 'Click here' button",
+      "saw": "A single contact-sheet still where four identical rows show a wireframe page with a 'LOGO' box, an 'Our Company' heading and 'Point 1-3' bullets sliding in from the left, and a fixed 'Click here' button.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "001.png",
+          "note": "The checklist row opens with the 'HOW WE WORK' header and one unchecked 'Write it down' row in place. The viewer knows a list will build down from there."
+        },
+        "pacing_structure": {
+          "at": "003.png",
+          "note": "'THE LOOP' timeline adds one numbered step per frame (01 Idea through 05 Ship) and settles on a violet italic 'Ship'. However, the day-label row in 001.png barely changes."
+        },
+        "phone_readability": {
+          "at": "003.png",
+          "note": "The terminal log text and mono labels ('TOMORROW: DAY TWO. SAME DESK.', 'PRODUCT NAME: PENDING') are well under 24 px. The thin serif on the dark ground is low contrast in the blurred start frames."
+        },
+        "truthful_proof": {
+          "at": "003.png",
+          "note": "The screen-frame row zooms into actual check output ('0 errors, 0 warnings', '30/30 text checks pass WCAG AA'). The counter row climbs 0, 17, 26, 29, 30 'CHECKS PASSED'. Both are real records changing."
+        },
+        "visual_continuity": {
+          "at": "002.png",
+          "note": "The black ground, Cormorant-style serif, mono labels and violet italic accent hold across every row. In the name-reveal row only the rule and a slight rise of 'No name yet.' change."
+        },
+        "voice": {
+          "at": "003.png",
+          "note": "'THE LOOP' ends on 'Ship' switched to violet italic, the same accent as 'yet.' and 'next?'. This deliberate signature, one italic violet word per block, is worth keeping as a reference."
+        }
+      },
+      "last_third": "In the word-caption row the last frames settle cleanly on 'No name yet.' with 'yet.' in violet. But the screen-frame row's final frames crop the zoomed log at the left edge mid-line.",
+      "last_third_at": "003.png",
+      "saw": "Three dark-theme contact sheets with twelve rows in a serif plus monospace system with a violet accent and drifting glow: 'HOW WE WORK' checklist, counter 0 to 30 'CHECKS PASSED', 'DAY 01' tick bar, end question, hook line, lower third, name reveal, quote card, real terminal log zoom, before/after, 'THE LOOP' timeline and word caption.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 2,
+        "truthful_proof": 5,
+        "visual_continuity": 4,
+        "voice": 5
+      }
+    }
+  },
+  "judge": "opus",
+  "meta": {
+    "attempts": 2,
+    "duration_s": 75.219
+  },
+  "modality": "frames",
+  "model": "claude-opus-5-5",
+  "pack_id": "run-motion-32995be3",
+  "pack_sha256": "6e5bada1a50297696408e5749b5b89ce006449d9fede8fa2fdb618e048eb2ac9",
+  "ranking": [
+    "E",
+    "C",
+    "A",
+    "D",
+    "B"
+  ],
+  "run_id": "judge-20261120T071644Z-3361de"
+}

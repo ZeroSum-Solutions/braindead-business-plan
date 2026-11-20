@@ -65,7 +65,7 @@ def _rows(rows: list[dict]) -> str:
 def carousel_body(slide: dict) -> dict:
     lay = slide["layout"]
     if lay == "hook":
-        return {"headline": inline(slide["headline"]), "cells": _cells(45)}
+        return {"headline": inline(slide["headline"]), "body": inline(slide["body"]), "cells": _cells(45, full=45)}
     if lay == "rows":
         return {"headline": inline(slide["headline"]), "rows": _rows(slide["rows"])}
     if lay == "stats":

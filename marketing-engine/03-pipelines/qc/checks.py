@@ -461,12 +461,14 @@ def day_label_match(text: str, day: int) -> tuple[bool, bool]:
     return strict, loose
 
 
-def read_day_label(final: Path, day: int, work: Path) -> tuple[list[str], bool, bool]:
+def read_day_label(final: Path, day: int, work: Path, times: tuple[float, ...] = (2.0, 2.5, 3.0, 1.5)) -> tuple[list[str], bool, bool]:
+    """OCR of the day-label pill at `times` (seconds). The daily cut shows the label from frame 0; an edit recipe (R5) that
+    brings it in after the hook passes later times."""
     reads, strict, loose = [], False, False
     # The pill sits on busy footage and its day number is brand violet, so a plain grey read can turn the 0 into a 6 on one background
     # and read right on another. The strict match stays exact: only the preprocessing varies (grey, negated, then violet-lifted
     # binarised, whose threshold keeps the violet digit and drops the grey footage text behind the pill).
-    for t in (2.0, 2.5, 3.0, 1.5):
+    for t in times:
         for neg in (False, True, 2):
             png = work / f"label-{t:.2f}-{int(neg)}.png"
             x0, y0, x1, y1 = DAY_BOX
@@ -488,15 +490,21 @@ def frame_stdev(video: Path, t: float) -> float:
     return statistics.pstdev(list(r.stdout)) if len(r.stdout) > 100 else 0.0
 
 
-def first_frame_checks(final: Path, work: Path, ask=None) -> list[dict]:
+def first_frame_checks(final: Path, work: Path, ask=None, local: bool = False) -> list[dict]:
     """D4: the first frame shows a face or a real object, not an empty card. The pixel check proves it is not blank; Jev judges what it shows.
-    When Jev cannot be reached the judgment goes to a person (level human): it is never a silent pass."""
+    When Jev cannot be reached, or the pack is local-only (real phone footage: no frame leaves this Mac), the judgment goes to a
+    person (level human): it is never a silent pass."""
+    from cut import jev
     sd = frame_stdev(final, 0.1)
     out = [chk("hook.first_frame_content", "D4", "first frame is not blank (pixel spread)", sd >= 8.0, round(sd, 1), ">= 8")]
+    if local or jev.local_only():
+        why = "not asked: local-only pack, no frame left this Mac"
+        out.append(chk("hook.first_frame", "D4", "first frame shows a face or a real object", False, why, "a person looks at the first frame", level="human"))
+        out.append(chk("rules.ai_person", "D6", "rule 7: no AI avatar or AI-generated person on screen", False, why, "a person looks at the cut", level="human"))
+        return out
     png = work / "first-frame.png"
     _run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", "0.1", "-i", str(final), "-frames:v", "1", str(png)])
     try:
-        from cut import jev
         prepared = jev.prep_image(png, work / "first-frame-jev.png")
         doc = (ask or jev.ask)({"video": "first frame of a vertical social video", "image": "first_frame"},
                                {"subject": jev.yes_no("Does this picture show a real subject: a human face, a person, a physical object or a real screen recording "
@@ -520,7 +528,7 @@ def no_begging_check(parts: dict[str, str]) -> dict:
 
 
 def hook_and_ending(final: Path, *, hook: str, day: int, question: str, first_word_s: float, last_word_e: float, dur: float,
-                    work: Path, brand: dict, spoken: str = "", ask=None) -> list[dict]:
+                    work: Path, brand: dict, spoken: str = "", ask=None, local: bool = False) -> list[dict]:
     v = brand["video"]
     out = []
     hook_clean = hook.replace("*", "")
@@ -537,7 +545,7 @@ def hook_and_ending(final: Path, *, hook: str, day: int, question: str, first_wo
     if not strict:
         out.append(chk("hook.day_label_loose", "D4", "the strict day-label read failed: look at the frame", False,
                        "a loose read finds the label" if loose else "no read finds the label", f"DAY {day:02d}", level="warn"))
-    out += first_frame_checks(final, work, ask)
+    out += first_frame_checks(final, work, ask, local=local)
     end = ocr_frame(final, max(0.0, dur - 0.15), (60, 380, 1020, 1000), work)
     out.append(chk("ending.question", "D4", "the video ends on a real question (OCR of the last frame)", _fuzzy(end, question) >= 0.7 and question.endswith("?"),
                    end, question))

@@ -19,6 +19,7 @@ NEGATIONS = {"not", "no", "never", "cannot", "dont", "doesnt", "isnt", "arent", 
              "without", "nothing", "nobody", "none", "neither", "nor"}
 MERGE_GAP_S = 1.6      # utterances of one line closer than this are one take
 MIN_LINE_MATCH = 0.5   # share of a script line's words an utterance must hit to count as reading it
+SPLIT_GAP_S = 0.4      # a pause this long inside one ASR chunk may separate two script lines (see split_multi_line)
 
 
 def squash(w: str) -> str:
@@ -84,21 +85,70 @@ def align(script: list[dict], hyp: list[dict]) -> dict:
             "unheard": sum(1 for x in items if x["kind"] == "unheard")}
 
 
+def best_line(ws: list[dict], script_lines: list[dict]) -> str | None:
+    """The script line these words read best, or None under MIN_LINE_MATCH."""
+    best, best_r = None, 0.0
+    hyp = [squash(w["w"]) for w in ws]
+    for ln in script_lines:
+        sw = [x["n"] for x in script_words(ln["text"])]
+        sm = difflib.SequenceMatcher(None, sw, hyp, autojunk=False)
+        hit = sum(b.size for b in sm.get_matching_blocks())
+        r = hit / max(1, len(sw))
+        if r > best_r:
+            best, best_r = ln["id"], r
+    return best if best_r >= MIN_LINE_MATCH else None
+
+
+def split_multi_line(u: dict, script_lines: list[dict]) -> list[tuple[dict, str | None]]:
+    """One ASR chunk that holds several script lines (real phone footage: whisper keeps a whole clip as one chunk)
+    is split at its pauses. The split is kept only when the pieces read two or more different lines. A piece that reads
+    no line joins the line before or after it when most of its words are that line's words (a pause inside a line);
+    otherwise it is chatter (someone else talking). A chunk that reads one line is returned whole, exactly as before."""
+    ws = u["words"]
+    pieces, cur = [], [ws[0]] if ws else []
+    for a, b in zip(ws, ws[1:]):
+        if b["s"] - a["e"] >= SPLIT_GAP_S:
+            pieces.append(cur)
+            cur = []
+        cur.append(b)
+    if cur:
+        pieces.append(cur)
+    whole = [(u, best_line(ws, script_lines))]
+    if len(pieces) < 2:
+        return whole
+    lines = [best_line(p, script_lines) for p in pieces]
+    if len({ln for ln in lines if ln}) < 2:
+        return whole
+    sl = {ln["id"]: {x["n"] for x in script_words(ln["text"])} for ln in script_lines}
+
+    def part_of(p: list[dict], ln: str | None) -> bool:      # most of the piece's words are words of that line
+        return bool(ln) and sum(squash(w["w"]) in sl[ln] for w in p) * 2 >= len(p)
+
+    out: list[list] = []                        # [words, line]; line None is chatter
+    for i, (p, ln) in enumerate(zip(pieces, lines)):
+        if ln is None:
+            nxt = lines[i + 1] if i + 1 < len(lines) else None
+            if out and out[-1][1] and part_of(p, out[-1][1]):
+                out[-1][0] = out[-1][0] + p
+                continue
+            if nxt and part_of(p, nxt):
+                out.append([list(p), nxt])      # the start of the next line, said before a pause
+                continue
+            out.append([list(p), None])
+        elif out and out[-1][1] == ln:
+            out[-1][0] = out[-1][0] + p
+        else:
+            out.append([list(p), ln])
+    merged = out
+    return [({"chunk": u["chunk"], "words": m, "s": m[0]["s"], "e": m[-1]["e"]}, ln) for m, ln in merged]
+
+
 def map_takes(words: list[dict], script_lines: list[dict]) -> tuple[list[dict], list[dict]]:
     """(takes, chatter). A take: {id, line, words, s, e, align...}."""
     uts = utterances(words)
     assigned: list[tuple[dict, str | None]] = []
     for u in uts:
-        best, best_r = None, 0.0
-        hyp = [squash(w["w"]) for w in u["words"]]
-        for ln in script_lines:
-            sw = [x["n"] for x in script_words(ln["text"])]
-            sm = difflib.SequenceMatcher(None, sw, hyp, autojunk=False)
-            hit = sum(b.size for b in sm.get_matching_blocks())
-            r = hit / max(1, len(sw))
-            if r > best_r:
-                best, best_r = ln["id"], r
-        assigned.append((u, best if best_r >= MIN_LINE_MATCH else None))
+        assigned += split_multi_line(u, script_lines)
     groups: list[dict] = []
     chatter: list[dict] = []
     for u, line in assigned:

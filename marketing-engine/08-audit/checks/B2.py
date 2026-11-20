@@ -42,7 +42,8 @@ def _lifecycle(ctx, E):
         stored = [r.get("digest") for r in rows]
         text = E.card_text(env1, d1)
         out.append(("the stored approval holds the full 64-hex digest and the review card shows exactly its 12-hex short",
-                    stored == [d1] and bool(re.fullmatch(r"[0-9a-f]{64}", d1)) and f"approve {d1[:12]}" in text and d1 not in text,
+                    stored == [d1] and bool(re.fullmatch(r"[0-9a-f]{64}", d1)) and re.findall(r"(?<![0-9a-f])approve\s+([0-9a-f]+)(?![0-9a-f])", text) == [d1[:12]]
+                    and not re.search(r"(?<![0-9a-f])[0-9a-f]{13,}(?![0-9a-f])", text) and d1 not in text,
                     f"stored {[str(x)[:16] for x in stored]}; card shows {d1[:12]}"))
         v1_before = t.authorize(env1)
         req2 = t.request(payload={"caption": "Day 1: a different caption."})

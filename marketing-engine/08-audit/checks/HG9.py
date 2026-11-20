@@ -6,7 +6,132 @@ import json
 import re
 
 from verify import codegate, findings
-from _lib.hashing import sha256_file
+
+CLOSED = frozenset(codegate.CLOSED) | {"closed-after-escalation"}
+STATUSES = CLOSED | {"tracked", "open", "partial"}
+
+
+def _compile(ctx):
+    root = ctx.root.resolve()
+    managed = set(findings.PACKAGES) | {f"{pk}R" for pk in findings.RERUNS}
+    # The core independently compiles packages, but carries other rounds over from the ledger.
+    rows = [r for r in findings.compile_findings(root) if r.get("package") in managed
+            and str(r.get("id", "")).startswith(r["package"] + "-")]
+    sources = {p: p.stem.removesuffix("-sol") for p in (root / findings.REVIEWS).glob("*-sol.md")
+               if p.stem.removesuffix("-sol") not in findings.PACKAGES}
+    reruns = {root / rel for rel in findings.RERUNS.values()}
+    archives = {p for p in (root / codegate.REVIEWS / "transcripts").glob("*.md") if p not in reruns}
+    sources.update({p: p.stem for p in archives})
+    ledger = findings.read(root)
+    registered = {p for r in ledger for rel in str(r.get("source") or "").split(";")
+                  if (p := codegate._transcript_path(root, {"transcript": rel.strip()}))}
+    registered_rounds = {r.get("package") for r in ledger if isinstance(r.get("package"), str)}
+    confirmations = {}
+    for rp in (root / codegate.REVIEWS).glob("*.json"):
+        rec = ctx.json(rp, {})
+        if not isinstance(rec, dict):
+            continue
+        for field in ("transcript", "confirm_transcript"):
+            p = codegate._transcript_path(root, rec, field)
+            if p and p.is_file() and p not in reruns and p.stem.removesuffix("-sol") not in findings.PACKAGES:
+                registered.add(p)
+                sources.setdefault(p, p.stem.removesuffix("-sol"))
+                if field == "confirm_transcript" or rec.get("verdict") == "clean":
+                    members = rec.get("files") if rp.stem == "_core" else {rec.get("path"): rec.get("sha256")}
+                    valid = isinstance(members, dict) and all(isinstance(k, str) and isinstance(v, str)
+                            and re.fullmatch(r"[0-9a-f]{64}", v) for k, v in members.items())
+                    tokens = [codegate.token(k, v) for k, v in members.items()] if valid else []
+                    confirmations.setdefault(p, []).append((rec, field, tokens))
+    fixes = {p.stem.removesuffix("-fixes"): p for p in (root / findings.REVIEWS).glob("*-fixes.md")
+             if p.stem.removesuffix("-fixes") not in managed}
+    errors, seen = [], set()
+    bound = all(r.get("source_bound") for r in rows if r.get("kind") == "review")
+    for p, pk in sorted(sources.items()):
+        if p in archives and p.resolve() not in registered and pk not in registered_rounds and pk not in fixes \
+                and ctx.text(p.with_suffix(".exit")).strip() != "0":
+            continue
+        if pk in seen:
+            errors.append(f"duplicate review round {pk}")
+        seen.add(pk)
+        rel = p.relative_to(root).as_posix()
+        text = ctx.text(rel)
+        body = findings.final_answer(text)
+        if p.name.endswith("-sol.md") or re.search(r"^model: gpt-6\.1-sol\s*$", text[:4000], re.M):
+            ok, why = codegate._check_transcript(root, {"transcript": rel, "transcript_sha256": ctx.sha(rel)}, None)
+            if not ok:
+                errors.append(f"{rel}: {why}")
+        elif "\ncodex\n" in text:
+            model = re.search(r"^model:\s*(\S+)\s*$", text[:4000], re.M)
+            ok, why = codegate._authenticate_session(text, root, model_expected=model.group(1) if model else "")
+            if not ok or ctx.text(p.with_suffix(".exit")).strip() != "0":
+                errors.append(f"{rel}: {why}; requires exit 0")
+        else:
+            try:
+                doc = json.loads(text)
+                body = doc.get("text", "") if isinstance(doc, dict) else ""
+            except ValueError:
+                body = text
+        bullets = list(findings._BULLET.finditer(body))
+        if not bullets and not findings._NONE.search(body):
+            fingerprints = re.findall(r"[\w./-]+@[0-9a-f]{16}\b", body)
+            rec = {"transcript": rel, "transcript_sha256": ctx.sha(rel)}
+            proofs = confirmations.get(p.resolve(), [(rec, "transcript", fingerprints[:1])])
+            if not any(tokens and all(codegate._check_transcript(root, rec, token, field)[0] for token in tokens)
+                       for rec, field, tokens in proofs):
+                errors.append(f"{rel}: no review findings or authenticated clean answer")
+        fp = fixes.get(pk)
+        dispositions = findings.parse_fixes(ctx.text(fp), pk) if fp else []
+        by_id, duplicates = {}, set()
+        for r in dispositions:
+            if r["id"] in by_id:
+                errors.append(f"{pk}: duplicate disposition {r['id']}")
+                duplicates.add(r["id"])
+            by_id[r["id"]] = r
+        matches = [[rid for rid, r in by_id.items() if r["severity"] == m.group(1)
+                    and findings._same_finding(r["title"], m.group(2))] for m in bullets]
+        uses = {rid: sum(rid in candidates for candidates in matches) for rid in by_id}
+        counts, used = {"BLOCK": 0, "WARN": 0, "NIT": 0}, set()
+        for m, candidates in zip(bullets, matches):
+            sev = m.group(1)
+            counts[sev] += 1
+            fix = by_id[candidates[0]] if len(candidates) == 1 and uses[candidates[0]] == 1 \
+                and candidates[0] not in duplicates else None
+            if candidates and fix is None:
+                errors.append(f"{pk}: ambiguous disposition for {sev} finding {counts[sev]}")
+            rid = fix["id"] if fix else f"{pk}-{sev[0]}{counts[sev]}"
+            # Unmatched dispositions are retained below; they must not overwrite an open reviewer finding.
+            while fix is None and rid in by_id:
+                rid += "-unaccounted"
+            row = {"id": rid, "package": pk, "severity": sev, "title": m.group(2)[:240],
+                   "status": "open", "verdict": "no disposition recorded", "fix": "", "source": rel}
+            if fix:
+                used.add(rid)
+                row.update({k: fix[k] for k in ("status", "verdict", "fix")})
+                closure = fix["verdict"].strip().lower()
+                if closure in CLOSED and fix["fix"].strip():
+                    row["status"] = closure
+                row["source"] = fp.relative_to(root).as_posix()
+            rows.append(row)
+        unmatched = sorted(set(by_id) - used)
+        if unmatched:
+            errors.append(f"{pk}: dispositions without matching reviewer findings {unmatched[:3]}")
+            rows.extend(dict(by_id[rid], source=fp.relative_to(root).as_posix()) for rid in unmatched)
+    for pk in sorted(set(fixes) - seen):
+        errors.append(f"{pk}: dispositions have no review transcript")
+        fp = fixes[pk]
+        rows.extend(dict(r, source=fp.relative_to(root).as_posix()) for r in findings.parse_fixes(ctx.text(fp), pk))
+    for row in rows:
+        if row.get("id") in findings.SOURCE_BINDING and row.get("status") in CLOSED and not bound:
+            row["status"] = "open"
+            row["verdict"] = "needs a valid confirmation record for every package"
+    return rows, errors
+
+
+def _summary(rows):
+    s = findings.summary(rows)
+    s["open_block"] = [i for i, r in findings.current(rows).items() if r.get("severity") == "BLOCK"
+                       and r.get("status") not in CLOSED | {"tracked"}]
+    return s
 
 
 def run(ctx):
@@ -17,24 +142,28 @@ def run(ctx):
     # every non-empty line of the file on disk is a JSON object (a torn or malformed line fails here, it is not skipped)
     raw = [ln for ln in ctx.text(findings.FINDINGS).splitlines() if ln.strip()]
     strict = ctx.jsonl(findings.FINDINGS, strict=False)
-    fresh = findings.compile_findings(root)
+    fresh, round_errors = _compile(ctx)
     key = lambda rows: sorted(json.dumps({k: v for k, v in r.items()}, sort_keys=True) for r in rows)
     parts.append(("08-audit/findings.jsonl equals what the review files compile to now (nothing edited by hand, nothing stale), and every line parses",
                   bool(disk) and len(raw) == len(strict) == len(disk) and key(disk) == key(fresh),
                   f"{len(raw)} lines, {len(strict)} parse, {len(disk)} rows read, {len(fresh)} compiled"))
-    sev_ok, st_ok = {"BLOCK", "WARN", "NIT"}, {"fixed", "false", "tracked", "open", "partial", "no_change_needed"}
-    odd = [str(r.get("id")) for r in fresh + disk if r.get("kind") != "review" and (r.get("severity") not in sev_ok or r.get("status") not in st_ok)]
-    parts.append(("every finding row has a known severity (BLOCK, WARN, NIT) and a known status, spelled exactly", not odd, f"unknown {odd[:3]}"))
-    s = findings.summary(fresh)
+    parts.append(("every review round is reconstructed from its transcript and dispositions independently of findings.jsonl",
+                  not round_errors, f"source errors {round_errors[:3]}"))
+    sev_ok = {"BLOCK", "WARN", "NIT"}
+    odd = [str(r.get("id")) for r in fresh + disk if r.get("kind") != "review" and
+           (not isinstance(r.get("id"), str) or not r["id"].strip() or
+            r.get("severity") not in sev_ok or r.get("status") not in STATUSES)]
+    parts.append(("every finding row has a nonempty string ID, a known severity (BLOCK, WARN, NIT) and a known status, spelled exactly", not odd, f"invalid {odd[:3]}"))
+    s = _summary(fresh)
     reviews = [r for r in fresh if r.get("kind") == "review"]
     bad = []
     for r in reviews:
-        p = root / str(r.get("transcript") or "")
+        ok, why = codegate._check_transcript(root, r, None)
         if not (r.get("complete") and r.get("model_ok") and r.get("read_only") and r.get("exit") == 0 and r.get("final_answer")) \
-                or not r.get("transcript") or not p.is_file() or sha256_file(p) != r.get("transcript_sha256"):
-            bad.append(r.get("package"))
+                or not ok:
+            bad.append(f"{r.get('package')}: {why}")
     pk = sorted(str(r.get("package")) for r in reviews)
-    parts.append(("P01 to P12 each have a Sol review that is a complete session: model gpt-6.1-sol, read-only sandbox, exit 0, a final answer, and the transcript hashes as recorded",
+    parts.append(("P01 to P12 each have a Sol review that is a complete session: model gpt-6.1-sol, read-only sandbox, exit 0, a final answer, transcript hashes as recorded, and authentication against the trusted Codex session store",
                   pk == [f"P{i:02d}" for i in range(1, 13)] and not bad, f"{len(reviews)} reviews ({', '.join(pk[:3])}...); incomplete {bad}"))
     parts.append(("no BLOCK finding is open or partial in findings.jsonl (read here)", not s["open_block"], f"open BLOCKs {s['open_block']}; fixed {s['by_severity']['BLOCK']['fixed']}, false {s['by_severity']['BLOCK']['false']}, tracked {len(s['tracked_block'])}"))
     rub = ctx.text("01-plan/RUBRIC.md")
@@ -66,11 +195,14 @@ def run(ctx):
                   f"{len(ids)} rubric rows, {len(on_disk)} check files; without a valid record {len(miss)} {miss[:2]}; clean with a BLOCK {blocked[:3]}; core: {core.reason[:60]}"))
     # planted: an open BLOCK must be seen as open
     plant = [{"id": "X-B1", "severity": "BLOCK", "status": "open", "package": "X"}, {"id": "X-B2", "severity": "BLOCK", "status": "fixed", "package": "X"}]
-    ps = findings.summary(plant)
+    ps = _summary(plant)
     parts.append(("planted: one open and one fixed BLOCK are told apart by this check's summary", ps["open_block"] == ["X-B1"], str(ps["open_block"])))
     return checklib_human(ctx, parts)
 
 
 def checklib_human(ctx, parts):
     from verify import checklib
-    return checklib.human(ctx, parts, record_ids=("HG9-findings-accepted",), who="Devin")
+    result = checklib.human(ctx, parts, record_ids=("HG9-findings-accepted",), who="Devin")
+    if result.get("passed"):
+        return ctx.waiting(result["observed"], "Devin: HG9-findings-accepted", parts=result.get("parts"))
+    return result

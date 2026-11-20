@@ -1,13 +1,13 @@
 {
-  "actor": "engine verify (verify-20261120T052309Z-5c22)",
+  "actor": "engine verify (verify-20261120T070014Z-f16d)",
   "artefacts": [],
   "blocker": "CODE gate: 08-audit/checks/B2.py changed since its Sol review (record acb79a13523f, now 60d00674f5d5)",
   "check_file": "08-audit/checks/B2.py",
-  "checked_at": "2026-11-20T05:24:40Z",
+  "checked_at": "2026-11-20T07:19:44Z",
   "code_gate": {
     "check_sha256": "60d00674f5d503a850ab026711339c4c5bd7ad16d3e37a2bd5607e35b59b350c",
     "core_ok": false,
-    "core_reason": "the verifier core changed since its Sol review: ['03-pipelines/verify/astra.py', '03-pipelines/verify/capmeasure.py', '03-pipelines/verify/checklib.py', '03-pipelines/verify/cli.py', '03-pipelines/verify/codegate.py', '03-pipelines/verify/ctx.py']",
+    "core_reason": "the verifier core changed since its Sol review: ['01-plan/RUBRIC.md', '03-pipelines/verify/astra.py', '03-pipelines/verify/capmeasure.py', '03-pipelines/verify/checklib.py', '03-pipelines/verify/cli.py', '03-pipelines/verify/codegate.py']",
     "ok": false,
     "reason": "08-audit/checks/B2.py changed since its Sol review (record acb79a13523f, now 60d00674f5d5)"
   },
@@ -31,10 +31,10 @@
         "-rA",
         "08-audit/gate-tests/b2"
       ],
-      "output_sha256": "dffd3ffd03ba5d0d515a52a151173ac8bbccbbd543b8428220ebe21734486511",
-      "output_tail": " 08-audit/gate-tests/b2/test_b2_digest_binding.py::VersionTwo::test_reject_voids_every_approval_of_that_digest\nPASSED 08-audit/gate-tests/b2/test_b2_digest_binding.py::VersionTwo::test_v1_approval_does_not_authorize_v2\nPASSED 08-audit/gate-tests/b2/test_b2_digest_binding.py::VersionTwo::test_v1_short_in_its_own_thread_after_v2_is_refused\nPASSED 08-audit/gate-tests/b2/test_b2_digest_binding.py::VersionTwo::test_v1_short_in_the_v2_thread_is_refused\nPASSED 08-audit/gate-tests/b2/test_b2_digest_binding.py::VersionTwo::test_v2_short_in_the_v1_thread_is_refused\n18 passed, 9 subtests passed in 0.66s\n",
+      "output_sha256": "cb924ccc4a3589a257ded945b17ebf5f72e237025a525fcfddfe721dd9646bf8",
+      "output_tail": " 08-audit/gate-tests/b2/test_b2_digest_binding.py::VersionTwo::test_reject_voids_every_approval_of_that_digest\nPASSED 08-audit/gate-tests/b2/test_b2_digest_binding.py::VersionTwo::test_v1_approval_does_not_authorize_v2\nPASSED 08-audit/gate-tests/b2/test_b2_digest_binding.py::VersionTwo::test_v1_short_in_its_own_thread_after_v2_is_refused\nPASSED 08-audit/gate-tests/b2/test_b2_digest_binding.py::VersionTwo::test_v1_short_in_the_v2_thread_is_refused\nPASSED 08-audit/gate-tests/b2/test_b2_digest_binding.py::VersionTwo::test_v2_short_in_the_v1_thread_is_refused\n18 passed, 9 subtests passed in 2.10s\n",
       "rc": 0,
-      "secs": 1.1,
+      "secs": 3.7,
       "timed_out": false,
       "truncated": false
     }
@@ -44,7 +44,7 @@
   "inputs_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
   "judge": "CMD",
   "kind": "row",
-  "observed": "ok the digest is SHA-256 of sorted compact UTF-8 JSON (recomputed here), 64 hex, 12 shown (9e63ffc9ad36); ok changing any one of 14 bound values (media, cover, caption, crop, labels, URL, account, destination, audience, recipients, window) gives a new digest (14 of 14 differ); ok key order and file order do not change the digest (); ok the stored approval holds the full 64-hex digest and the review card shows exactly its 12-hex short (stored ['98390932740dbaa0']; card shows 98390932740d); ok a v1 approval fails on v2: v2 is refused, the replaced v1 is refused, a late approve of v1 is refused (v1 allowed before v2 True; v2 allowed False (no person has approved 15abc7c89f80); v1 allowed False; late v1 approve refused); ok a duplicate valid use is refused: first handoff gives one receipt, the second is refused and writes nothing (first receipt True; second allowed False (approval apr_af0ae8eb593295b8dede is consumed at 2026-11-20T05:24:39Z); handoff sink writes 1); ok pytest 08-audit/gate-tests/b2 (mutations, v1 on v2, duplicate use) (18 passed; named tests passed 9/9; exit 0)",
+  "observed": "ok the digest is SHA-256 of sorted compact UTF-8 JSON (recomputed here), 64 hex, 12 shown (9e63ffc9ad36); ok changing any one of 14 bound values (media, cover, caption, crop, labels, URL, account, destination, audience, recipients, window) gives a new digest (14 of 14 differ); ok key order and file order do not change the digest (); ok the stored approval holds the full 64-hex digest and the review card shows exactly its 12-hex short (stored ['1b41cb96811863c8']; card shows 1b41cb968118); ok a v1 approval fails on v2: v2 is refused, the replaced v1 is refused, a late approve of v1 is refused (v1 allowed before v2 True; v2 allowed False (no person has approved ef2d7882b4e5); v1 allowed False; late v1 approve refused); ok a duplicate valid use is refused: first handoff gives one receipt, the second is refused and writes nothing (first receipt True; second allowed False (approval apr_64fe6b26c0cafe9aa1fc is consumed at 2026-11-20T07:19:40Z); handoff sink writes 1); ok pytest 08-audit/gate-tests/b2 (mutations, v1 on v2, duplicate use) (18 passed; named tests passed 9/9; exit 0)",
   "parts": [
     {
       "detail": "9e63ffc9ad36",
@@ -62,17 +62,17 @@
       "ok": true
     },
     {
-      "detail": "stored ['98390932740dbaa0']; card shows 98390932740d",
+      "detail": "stored ['1b41cb96811863c8']; card shows 1b41cb968118",
       "name": "the stored approval holds the full 64-hex digest and the review card shows exactly its 12-hex short",
       "ok": true
     },
     {
-      "detail": "v1 allowed before v2 True; v2 allowed False (no person has approved 15abc7c89f80); v1 allowed False; late v1 approve refused",
+      "detail": "v1 allowed before v2 True; v2 allowed False (no person has approved ef2d7882b4e5); v1 allowed False; late v1 approve refused",
       "name": "a v1 approval fails on v2: v2 is refused, the replaced v1 is refused, a late approve of v1 is refused",
       "ok": true
     },
     {
-      "detail": "first receipt True; second allowed False (approval apr_af0ae8eb593295b8dede is consumed at 2026-11-20T05:24:39Z); handoff sink writes 1",
+      "detail": "first receipt True; second allowed False (approval apr_64fe6b26c0cafe9aa1fc is consumed at 2026-11-20T07:19:40Z); handoff sink writes 1",
       "name": "a duplicate valid use is refused: first handoff gives one receipt, the second is refused and writes nothing",
       "ok": true
     },
@@ -86,8 +86,8 @@
   "points": 0,
   "proof": "`A/checks/B2.json`, `08-audit/gate-tests/b2/`",
   "requirement": "Negative tests all pass: change media byte, caption, crop, account, AI or music label, URL, recipient or window and the old approval fails with a new digest. A v1 approval fails on v2. The digest is canonical JSON, sorted, with the full value stored and 12 hex shown. A duplicate valid use is refused.",
-  "run_id": "verify-20261120T052309Z-5c22",
-  "seconds": 1.1,
+  "run_id": "verify-20261120T070014Z-f16d",
+  "seconds": 4.0,
   "status": "fail",
   "weight": 4,
   "would_pass_without_code_gate": true

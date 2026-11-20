@@ -19,42 +19,41 @@
     }
   ],
   "sections": {
-    "caption": "No director, no studio. Three friends at a laptop, building an AI business in public.",
+    "caption": "We decided there's no director and no studio. Three builders at a laptop.",
     "check_before_posting": [
-      "Meagan does not appear in any shot, cut or line.",
-      "No brand name, product name, client or other business is visible on the laptop screen or desk.",
-      "Alex is fine with the director joke being named on camera.",
-      "The spoken script plus the ending is 45 words or fewer and starts with the hook words."
+      "Meagan is not in any shot or cut.",
+      "The laptop screen and desk show no product name, client name or private data.",
+      "The dates on screen, November 17 and Monday, November 23, match the facts.",
+      "The \"Alex directs\" line sounds like the joke it was, not a dig at Alex."
     ],
-    "cuts": "0:00 wide handheld shot of the builder at the laptop, hook on screen. 0:03 same shot, slow push in. 0:06 over-the-shoulder shot of the laptop screen. 0:10 back to wide, hold for the closing question. 0:14 end.",
+    "cuts": "0:00-0:02 handheld wide shot of a builder at a laptop on a plain desk, under 'No studio, just three builders'. 0:02-0:06 same wide shot, held, under 'We're three friends building a company in public, one video a day'. 0:06-0:08 close shot of hands typing on the laptop, under 'We decided there's no director'. 0:08-0:11 over-the-shoulder shot of the laptop screen with nothing readable on it, under '\"Alex directs\" was a joke that got written down'. 0:11-0:13 back to the wide desk shot, under 'So we planned to film together'. 0:13-0:15 same wide shot, held, under the closing question.",
     "endings": [
       {
         "label": "",
-        "text": "What would you share if a laptop was enough?",
-        "when": "The ending is known."
+        "text": "Could a laptop be your studio?",
+        "when": ""
       }
     ],
     "first_line": "No studio, just three builders.",
     "onscreen_hook": "No studio, just three builders.",
     "onscreen_text": [
-      "0:00 No studio, just three builders",
-      "0:02 Three friends building an AI business in public",
-      "0:05 We joked Alex would direct",
-      "0:07 We write together, film when we meet",
-      "0:11 What would you share if a laptop was enough?"
+      "0:00 No studio, just three builders.",
+      "0:06 Decided November 17",
+      "0:11 First shoot: Monday, November 23",
+      "0:13 Could a laptop be your studio?"
     ],
-    "picture": "A handheld phone shot of one builder at a laptop on a plain desk, wide enough to show the whole setup.",
-    "script": "No studio, just three builders. We're three friends building an AI business in public. We joked Alex would direct. Nobody does. We write the scripts together and film when we meet. A laptop felt like enough.",
+    "picture": "Handheld phone shot, wide enough to show a plain desk, of a builder at a laptop.",
+    "script": "No studio, just three builders. We're three friends building a company in public, one video a day. We decided there's no director. \"Alex directs\" was a joke that got written down. So we planned to film together.",
     "shots": {
       "capture": "vertical 9:16, 4K, 30 fps",
-      "framing": "Handheld phone, medium-wide, so the plain desk and laptop show. No lighting setup and no backdrop.",
+      "framing": "Handheld phone, vertical, wide enough to show the plain desk setup, no glam lighting.",
       "list": [
-        "Wide handheld shot of a builder at a laptop, plain desk setup in frame.",
-        "Slow push in on the same builder typing.",
-        "Over-the-shoulder shot of the laptop screen with nothing identifiable on it.",
-        "Wide hold for the closing question."
+        "Shot 1: handheld wide shot of a builder at a laptop on a plain desk, 6 seconds.",
+        "Shot 2: close shot of hands typing on the laptop, 2 seconds.",
+        "Shot 3: over-the-shoulder shot of the laptop screen with nothing readable on it, 3 seconds.",
+        "Shot 4: the wide desk shot again for the last line and the closing question, 4 seconds."
       ],
-      "location": "Wherever the team meets, at a desk with a laptop."
+      "location": "A plain desk where one of the builders works on a laptop."
     }
   }
 }

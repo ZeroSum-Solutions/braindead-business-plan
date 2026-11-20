@@ -1,0 +1,7 @@
+Hey everyone, welcome to Day 6 of our 58-day build in public series. I'm one of three friends building a company, one short video a day.
+
+Today we decided there will be no free trial. Customers will get a 14-day money-back promise. No questions asked. And if they take the refund, their account data is deleted.
+
+The first month is charged at the normal tier rate. We rejected a free trial, a cheaper first month, and a higher first month.
+
+Next, the launch plan. Thanks for watching, and follow along for more. Would you rather have a free trial or a 14-day refund?

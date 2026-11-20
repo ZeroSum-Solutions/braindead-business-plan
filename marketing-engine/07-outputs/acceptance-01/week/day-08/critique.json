@@ -1,104 +1,110 @@
 {
   "day": 8,
   "merged": {
-    "accepted": [],
+    "accepted": [
+      {
+        "applied_text": "We sat down and set the rules for how we work together.",
+        "finding": "f2",
+        "from": "carbon"
+      },
+      {
+        "applied_text": "We kept the schedule simple.",
+        "finding": "f3",
+        "from": "sol"
+      },
+      {
+        "applied_text": "We kept the schedule simple.",
+        "finding": "f3",
+        "from": "carbon"
+      },
+      {
+        "applied_text": "The rest of the week, we use a daily note instead of more meetings.",
+        "finding": "f4",
+        "from": "carbon"
+      },
+      {
+        "applied_text": "We agreed to write a short check-in on our board every day.",
+        "finding": "f5",
+        "from": "sol"
+      },
+      {
+        "applied_text": "The goal is to log calls while they're fresh, instead of waiting a week for Monday.",
+        "finding": "f5",
+        "from": "carbon"
+      },
+      {
+        "applied_text": "That's how we set it up for a team of three.",
+        "finding": "f8",
+        "from": "sol"
+      },
+      {
+        "applied_text": "0:21 Close on the board's done, next and stuck notes (lines 7-11) | 0:31 Close on an existing entry in the decision log (lines 12-13) | 0:42 Two of us at the laptop, one shaking their head at a calendar (lines 14-15) | 0:46 Close on a stuck note on the board (lines 16-17) | 0:58 Close shot of the board, slow push in (line 18)",
+        "finding": "f10",
+        "from": "sol"
+      },
+      {
+        "applied_text": "0:21 Close on the board's done, next and stuck notes (lines 7-11) | 0:31 Close on an existing entry in the decision log (lines 12-13) | 0:42 Two of us at the laptop, one shaking their head at a calendar (lines 14-15) | 0:46 Close on a stuck note on the board (lines 16-17) | 0:58 Close shot of the board, slow push in (line 18)",
+        "finding": "f7",
+        "from": "carbon"
+      },
+      {
+        "applied_text": "1:02 Two of us to camera for the question (ending)",
+        "finding": "f11",
+        "from": "sol"
+      },
+      {
+        "applied_text": "Close on an existing entry in the decision log",
+        "finding": "f12",
+        "from": "sol"
+      },
+      {
+        "applied_text": "Over-the-shoulder on the laptop, scrolling the Monday review notes on the board",
+        "finding": "f8",
+        "from": "carbon"
+      }
+    ],
     "merged_by": "claude-opus-5-5",
-    "reason": "Kept the hook and the A/B ending type, and removed every unsupported feeling, in-person detail, 'every Monday' claim, staged evidence and present-tense compliance claim so the sheet states only the November 17th plan in a tighter 58-second cut.",
+    "reason": "We kept the hook and both endings, cut every invented result, guarantee and expectation down to the agreed rhythm, and rebuilt the cuts and timings to match the shorter script.",
     "rejected": [
       {
-        "finding": "f2",
-        "from": "sol",
-        "reason": "the merged text failed `engine script lint` (S06; S15), so the linted draft stands"
-      },
-      {
         "finding": "f4",
-        "from": "carbon",
-        "reason": "the merged text failed `engine script lint` (S06; S15), so the linted draft stands"
-      },
-      {
-        "finding": "f3",
         "from": "sol",
-        "reason": "the merged text failed `engine script lint` (S06; S15), so the linted draft stands"
-      },
-      {
-        "finding": "f1",
-        "from": "carbon",
-        "reason": "the merged text failed `engine script lint` (S06; S15), so the linted draft stands"
-      },
-      {
-        "finding": "f2",
-        "from": "carbon",
-        "reason": "the merged text failed `engine script lint` (S06; S15), so the linted draft stands"
-      },
-      {
-        "finding": "f5",
-        "from": "sol",
-        "reason": "the merged text failed `engine script lint` (S06; S15), so the linted draft stands"
+        "reason": "the merge editor named this change but its words are not in the final script"
       },
       {
         "finding": "f6",
         "from": "sol",
-        "reason": "the merged text failed `engine script lint` (S06; S15), so the linted draft stands"
+        "reason": "the merge editor named this change but its words are not in the final script"
       },
       {
-        "finding": "f3",
-        "from": "carbon",
-        "reason": "the merged text failed `engine script lint` (S06; S15), so the linted draft stands"
-      },
-      {
-        "finding": "f8",
+        "finding": "f7",
         "from": "sol",
-        "reason": "the merged text failed `engine script lint` (S06; S15), so the linted draft stands"
+        "reason": "the merge editor named this change but its words are not in the final script"
+      },
+      {
+        "finding": "f6",
+        "from": "carbon",
+        "reason": "the merge editor named this change but its words are not in the final script"
+      },
+      {
+        "finding": "f1",
+        "from": "sol",
+        "reason": "The hook is a question and claims nothing the facts do not support, so the rule says keep the hook words."
+      },
+      {
+        "finding": "f1",
+        "from": "carbon",
+        "reason": "The hook claims nothing unsupported, so it stays; the fix 'cut our whole week down to one meeting' adds a reduction that is not in the sheet."
+      },
+      {
+        "finding": "f2",
+        "from": "sol",
+        "reason": "The house rules require this introduction in the first two lines on every day after Day 1, and the fix is the same text."
       },
       {
         "finding": "f9",
         "from": "sol",
-        "reason": "the merged text failed `engine script lint` (S06; S15), so the linted draft stands"
-      },
-      {
-        "finding": "f10",
-        "from": "sol",
-        "reason": "the merged text failed `engine script lint` (S06; S15), so the linted draft stands"
-      },
-      {
-        "finding": "f7",
-        "from": "carbon",
-        "reason": "the merged text failed `engine script lint` (S06; S15), so the linted draft stands"
-      },
-      {
-        "finding": "f6",
-        "from": "carbon",
-        "reason": "the merged text failed `engine script lint` (S06; S15), so the linted draft stands"
-      },
-      {
-        "finding": "f11",
-        "from": "sol",
-        "reason": "the merged text failed `engine script lint` (S06; S15), so the linted draft stands"
-      },
-      {
-        "finding": "f1",
-        "from": "sol",
-        "reason": "The hook is a question and asserts nothing the FACTS do not support; the hook rule allows a change only for an unsupported claim, not for style."
-      },
-      {
-        "finding": "f5",
-        "from": "carbon",
-        "reason": "The hook makes no claim beyond the FACTS, so the hook rule keeps it; the proposed new hook is a style change, not a factual correction."
-      },
-      {
-        "finding": "f4",
-        "from": "sol",
-        "reason": "Carbon f2 already recasts these lines as the plan's intent in past conditional ('nobody would wait', 'could see'), which claims no result and keeps the sheet's past-tense check."
-      },
-      {
-        "finding": "f7",
-        "from": "sol",
-        "reason": "The day's ending type must be kept; the A/B endings are both real questions and the check line already requires picking the one that matches what happened."
-      },
-      {
-        "finding": "f8",
-        "from": "carbon",
-        "reason": "The sheet has no target_seconds key; the shorter length is set through the 0:58 cuts accepted under carbon f6."
+        "reason": "The rule says keep the day's ending type; the pre-posting board check picks A or B, so the ending states only what the board shows."
       }
     ]
   },
@@ -106,212 +112,216 @@
     "carbon": {
       "claims_checked": [
         {
-          "claim": "Three people work together on the team.",
+          "claim": "We sat down for a grill session and set how we work together.",
           "supported_by": "D04"
         },
         {
-          "claim": "We're three friends building an AI business in public.",
-          "supported_by": "none"
-        },
-        {
-          "claim": "On November 17th the team set how they would work together.",
+          "claim": "Set on Nov 17",
           "supported_by": "D04"
         },
         {
-          "claim": "The three team members physically sat down together on November 17th.",
+          "claim": "It came out smaller than we expected. Honestly, we thought we'd need more meetings than that.",
           "supported_by": "none"
         },
         {
-          "claim": "The meeting rhythm includes a Monday review.",
+          "claim": "One meeting a week, on Monday. We call it our Monday review.",
           "supported_by": "D04"
         },
         {
-          "claim": "The Monday review runs every Monday / once a week.",
+          "claim": "The rest of the week, we write instead of talk.",
           "supported_by": "none"
         },
         {
-          "claim": "A Tuesday meeting was considered and rejected.",
+          "claim": "Every day, a short check-in goes on our board. It has three parts. What got done. What comes next. Where we're stuck.",
           "supported_by": "D04"
         },
         {
-          "claim": "The team doubted one meeting a week would be enough.",
-          "supported_by": "none"
-        },
-        {
-          "claim": "The daily note was added because the team doubted one meeting a week would be enough.",
-          "supported_by": "none"
-        },
-        {
-          "claim": "Each team member writes a daily written check-in on the team board.",
+          "claim": "And when we decide something, it goes in the log that same day.",
           "supported_by": "D04"
         },
         {
-          "claim": "The daily check-in has three parts: done, next and stuck.",
-          "supported_by": "D04"
-        },
-        {
-          "claim": "Nobody has to wait for a meeting to know where the others are, and the other two see stuck items that same day.",
+          "claim": "So a decision never waits a week for Monday. Nothing gets decided at the table and then forgotten.",
           "supported_by": "none"
         },
         {
-          "claim": "The agreed rule is to log decisions the same day they are made.",
+          "claim": "We also looked at adding Tuesday meetings. (beat) We said no.",
           "supported_by": "D04"
         },
         {
-          "claim": "In ongoing practice, whenever the team decides something, they actually write it in the log that same day.",
+          "claim": "Tuesday meetings: rejected",
+          "supported_by": "D04"
+        },
+        {
+          "claim": "The stuck part does the work a second meeting would do. If one of us is blocked midweek, the other two see it that day. Nobody has to wait for a meeting to ask. They can jump in the same afternoon.",
           "supported_by": "none"
         },
         {
-          "claim": "The team was surprised by how little there is to the setup.",
+          "claim": "So far, it has held. / So far, part of it slipped.",
           "supported_by": "none"
         }
       ],
       "family": "google",
       "findings": [
         {
-          "fix": "Alongside the Monday review, each of us would write a short note on our board every day.",
+          "fix": "We cut our whole week down to one meeting.",
           "id": "f1",
-          "problem": "D04 records neither internal doubt ('We doubted...') nor that the daily check-in was added because of that doubt ('So we added...'), and it specifies 'Monday cycle review' rather than weekly meetings ('one meeting a week', 'Between Mondays'). A speaker cannot truthfully state unrecorded doubt, and '(beat)' puts a film cue inside spoken copy.",
-          "quote": "(beat) We doubted one meeting a week would be enough.\nSo we added something lighter.\nBetween Mondays, each of us would write a short note on our board every day.",
-          "severity": "block"
+          "problem": "The hook is a generic rhetorical question with corporate phrasing ('aligned') rather than starting on the concrete moment. A stranger scrolling past has little reason to stop in the first 3 seconds.",
+          "quote": "How do three people stay aligned?",
+          "severity": "warn"
         },
         {
-          "fix": "That way nobody would wait for a meeting to see where the others were.\nIf one of us got stuck, the other two could see it that same day.\nAnd when we decided something, we'd write it in the log that same day.",
+          "fix": "We sat down and set the rules for how we work together.",
           "id": "f2",
-          "problem": "Switches from the November 17th plan into present-tense claims of ongoing compliance ('we write it in the log that same day', 'nobody has to wait', 'can see it that same day'), violating the sheet's past-tense check and forcing an untrue statement under Ending B if a daily note was missed or a decision was not logged the same day. Also embeds '(cut to the log)' in spoken text.",
-          "quote": "That way nobody has to wait for a meeting to know where the others are.\nIf one of us is stuck, the other two can see it that same day.\n(cut to the log) And when we decide something, we write it in the log that same day.",
-          "severity": "block"
+          "problem": "'Grill session' is internal jargon from the notes (D04) that an everyday stranger will not understand in context.",
+          "quote": "We sat down for a grill session and set how we work together.",
+          "severity": "warn"
         },
         {
-          "fix": "That was the whole setup.\nOne Monday review.\nOne short note a day.\nEvery decision logged the same day.",
+          "fix": "We kept the schedule simple.",
           "id": "f3",
-          "problem": "'What surprised us was how little there is to it.' invents a reaction and effortless-outcome claim absent from D04 that the speaker cannot say as true if they were not surprised or if Ending B applies. 'One review a week.' also assumes weekly cycles not supported by D04 ('Monday cycle review', paired with '100 credits a day and 750 a cycle').",
-          "quote": "What surprised us was how little there is to it.\nOne review a week.\nOne short note a day.\nEvery decision written down while it's fresh.",
-          "severity": "block"
+          "problem": "Not in D04. This invents an expectation and feeling that the facts do not support, and repeats the same beat across two lines.",
+          "quote": "It came out smaller than we expected.\nHonestly, we thought we'd need more meetings than that.",
+          "severity": "warn"
         },
         {
-          "fix": "On November 17th we set how we'd work together.\nWe kept it small.\nOne Monday review.",
+          "fix": "The rest of the week, we use a daily note instead of more meetings.",
           "id": "f4",
-          "problem": "D04 says 'Monday cycle review' (and cites '100 credits a day and 750 a cycle', indicating a cycle longer than seven days) without stating 'every Monday', and records '(grill 2026-11-17)' without stating all three met in person ('sat down').",
-          "quote": "On November 17th we sat down and set how we'd work together.\nWe kept it small.\nOne review, every Monday.",
-          "severity": "block"
+          "problem": "Overstates what D04 says and is not literally true for three friends building a company together; the point is replacing status meetings with a daily written note, not going silent all week.",
+          "quote": "The rest of the week, we write instead of talk.",
+          "severity": "warn"
         },
         {
-          "fix": "## Hook\nPicture: Close shot of a laptop screen showing the team board with short notes under done, next and stuck.\nOn-screen text: \"One board instead of a second meeting\"\nFirst line: \"Three of us turned down a second meeting and put our work on one board.\"\n\n## Script\nThree of us turned down a second meeting and put our work on one board.",
+          "fix": "The goal is to log calls while they're fresh, instead of waiting a week for Monday.",
           "id": "f5",
-          "problem": "'How do three people stay aligned?' opens on abstract management jargon ('stay aligned') rather than the concrete November 17th decision, giving neither an everyday stranger in 3 seconds nor a developer a reason to stay. The 4-second hook shot also scrolls from the team board straight down into the decision log, which lives in a separate GitHub file.",
-          "quote": "## Hook\nPicture: Close shot of a laptop screen showing the team board with short notes under done, next and stuck, and a hand scrolling down to the decision log.\nOn-screen text: \"How do three people stay aligned?\"\nFirst line: \"How do three people stay aligned?\"\n\n## Script\nHow do three people stay al",
+          "problem": "States an absolute result/guarantee ('never waits', 'Nothing gets... forgotten') that is not in D04, breaks the no-result/guarantee rule, and contradicts Ending B if anything slipped.",
+          "quote": "So a decision never waits a week for Monday.\nNothing gets decided at the table and then forgotten.",
           "severity": "warn"
         },
         {
-          "fix": "## Cuts\n0:00 hook on laptop screen, 0:04 to camera, 0:11 laptop board B-roll for Monday review, 0:15 to camera for the Tuesday no, 0:20 board close-up, 0:25 done, next, stuck headings, 0:31 to camera for the stuck point, 0:38 decision log close-up, 0:45 to camera for the recap, 0:51 closing question to camera, 0:58 end.\n\n## On-screen text\n0:00 One board instead of a second meeting\n0:04 Three friends building an AI business in public\n0:11 One Monday review\n0:15 No Tuesday meeting\n0:20 A short not",
+          "fix": "We're betting that writing down where we're stuck replaces a second meeting.\nIf someone hits a wall midweek, the other two can see it and jump in without waiting.",
           "id": "f6",
-          "problem": "Stretching roughly 185 words and three simple facts to 1:25 leaves dead air (6 seconds for 4 words at 0:12–0:18 and 13 seconds for one ~20-word question at 1:12–1:25), while Cuts and On-screen text repeat the invented 'doubt', the corporate hook and the unsupported 'every Monday' claim.",
-          "quote": "## Cuts\n0:00 hook on laptop screen, 0:04 to camera, 0:12 Monday review at the laptop, 0:18 to camera for the Tuesday no and the doubt, 0:26 board close-up, 0:32 done, next, stuck headings, 0:40 to camera for the stuck point, 0:48 decision log close-up with a same-day entry, 1:00 to camera for the re",
+          "problem": "Asserts an unproven result ('does the work', 'see it that day') not in D04 and pads the middle pacing by repeating the same idea four times.",
+          "quote": "The stuck part does the work a second meeting would do.\nIf one of us is blocked midweek, the other two see it that day.\nNobody has to wait for a meeting to ask.\nThey can jump in the same afternoon.",
           "severity": "warn"
         },
         {
-          "fix": "Shot list:\n1. Full A-roll pass: Devin or Alex to camera on a phone stand for the full script and chosen ending\n2. Opening screen B-roll: tight crop of the board's done, next and stuck notes with no product, company or Meagan names visible, slow one-hand scroll\n3. Desk B-roll: speaker reviewing the board at the laptop from a side angle on the stand\n4. Screen B-roll: tight crop of the done, next and stuck column headings\n5. Screen B-roll: tight crop of a redacted same-day decision row in the log w",
+          "fix": "0:20 Close on the board's done, next and stuck notes (lines 8-13) | 0:34 Close on the decision log with an entry being typed (lines 14-16) | 0:44 Two of us at the laptop, one shaking their head at a calendar (lines 17-18) | 0:48 Close on a stuck note on the board (lines 19-22) | 1:01 Close shot of the board, slow push in (lines 23-26)",
           "id": "f7",
-          "problem": "Shot 2 assumes a single speaker ('Devin or Alex only') while Shot 3 requires both Devin and Alex together at the desk; middle to-camera cuts (0:18, 0:40) have no shot in the list; Shot 5 cannot be typed two-handed while holding a tight phone close-up; and uncropped 4K shots of the live ZAB board and D04 log risk showing 'ZAB', 'Higgsfield' and Meagan's name against House Rules.",
-          "quote": "Shot list:\n1. Opening: laptop screen with the board's done, next and stuck notes, slow scroll\n2. Speaker to camera for the intro lines, Devin or Alex only\n3. Monday review: Devin and Alex at the laptop talking through the board\n4. Close-up of the board's three headings, done, next, stuck\n5. Close-up",
+          "problem": "The cut sheet line numbers drift off by two lines starting at 0:20: the decision log shot lands on 'What comes next / Where we're stuck', the calendar head-shake lands on the decision log lines instead of Tuesday meetings, and lines 25-26 are missing from the cuts entirely.",
+          "quote": "0:20 Close on the board's done, next and stuck notes (lines 8-11) | 0:32 Close on the decision log with an entry being typed (lines 12-14) | 0:43 Two of us at the laptop, one shaking their head at a calendar (lines 15-16) | 0:46 Close on a stuck note on the board (lines 17-20) | 1:01 Close shot of t",
           "severity": "warn"
         },
         {
-          "fix": "target_seconds: 58",
+          "fix": "Over-the-shoulder on the laptop, scrolling the Monday review notes on the board",
           "id": "f8",
-          "problem": "An 85-second target pads a ~165-word single-decision recap with repetition and silence; ~58 seconds fits natural speaking pace.",
-          "quote": "target_seconds: 85",
+          "problem": "Specifying 'during the Monday review' ties a single b-roll shot to a live weekly meeting rather than keeping the full shot list filmable in one phone session.",
+          "quote": "Over-the-shoulder on the laptop during the Monday review, scrolling the board",
           "severity": "nit"
         }
       ],
-      "model": "gemini-4-carbon-high",
-      "verdict": "block"
+      "model": "gemini-4-neon-medium",
+      "verdict": "revise"
     },
     "sol": {
       "claims_checked": [
         {
-          "claim": "Three people are involved.",
+          "claim": "The team has three people.",
           "supported_by": "D04"
         },
         {
-          "claim": "They are friends building an AI business in public.",
+          "claim": "We're three friends building a company in public, one video a day.",
           "supported_by": "none"
         },
         {
-          "claim": "They sat down together on November 17th.",
-          "supported_by": "none"
-        },
-        {
-          "claim": "They established their working arrangements on November 17th.",
+          "claim": "We sat down for a grill session and set how we work together.",
           "supported_by": "D04"
         },
         {
-          "claim": "They kept the arrangements small.",
+          "claim": "It came out smaller than we expected.",
           "supported_by": "none"
         },
         {
-          "claim": "They agreed to one review every Monday.",
+          "claim": "Honestly, we thought we'd need more meetings than that.",
+          "supported_by": "none"
+        },
+        {
+          "claim": "One meeting a week, on Monday.",
+          "supported_by": "none"
+        },
+        {
+          "claim": "The agreed rhythm includes a Monday review.",
           "supported_by": "D04"
+        },
+        {
+          "claim": "We call it our Monday review.",
+          "supported_by": "none"
+        },
+        {
+          "claim": "The rest of the week, we write instead of talk.",
+          "supported_by": "none"
+        },
+        {
+          "claim": "The agreed rhythm includes a daily written board check-in.",
+          "supported_by": "D04"
+        },
+        {
+          "claim": "Every day, a short check-in goes on our board.",
+          "supported_by": "none"
+        },
+        {
+          "claim": "The check-in has three parts: done, next and stuck.",
+          "supported_by": "D04"
+        },
+        {
+          "claim": "The agreement requires decisions to be logged the same day.",
+          "supported_by": "D04"
+        },
+        {
+          "claim": "When we decide something, it actually goes in the log that same day.",
+          "supported_by": "none"
+        },
+        {
+          "claim": "So a decision never waits a week for Monday.",
+          "supported_by": "none"
+        },
+        {
+          "claim": "Nothing gets decided at the table and then forgotten.",
+          "supported_by": "none"
         },
         {
           "claim": "Tuesday meetings were considered and rejected.",
           "supported_by": "D04"
         },
         {
-          "claim": "They doubted one meeting a week would be enough.",
+          "claim": "The stuck part does the work a second meeting would do.",
           "supported_by": "none"
         },
         {
-          "claim": "That doubt led them to add daily written notes.",
+          "claim": "If one person is blocked midweek, the other two see it that day.",
           "supported_by": "none"
         },
         {
-          "claim": "They agreed to daily written check-ins on their board.",
+          "claim": "Nobody has to wait for a meeting to ask.",
+          "supported_by": "none"
+        },
+        {
+          "claim": "They can jump in the same afternoon.",
+          "supported_by": "none"
+        },
+        {
+          "claim": "That's our bet for a team of three.",
+          "supported_by": "none"
+        },
+        {
+          "claim": "The agreement was set on November 17.",
           "supported_by": "D04"
         },
         {
-          "claim": "The check-ins cover done, next and stuck.",
-          "supported_by": "D04"
-        },
-        {
-          "claim": "Nobody has to wait for a meeting to know what the others are doing.",
+          "claim": "The Monday review and daily check-ins have held since the agreement.",
           "supported_by": "none"
         },
         {
-          "claim": "The other two can see a teammate's blocker that same day.",
-          "supported_by": "none"
-        },
-        {
-          "claim": "They agreed to log decisions the same day.",
-          "supported_by": "D04"
-        },
-        {
-          "claim": "They currently log every decision the same day.",
-          "supported_by": "none"
-        },
-        {
-          "claim": "They were surprised by how little the arrangement involved.",
-          "supported_by": "none"
-        },
-        {
-          "claim": "The weekly review and daily notes actually ran as planned.",
-          "supported_by": "none"
-        },
-        {
-          "claim": "The decision log stayed up to date.",
-          "supported_by": "none"
-        },
-        {
-          "claim": "A daily note was missed or a decision was logged late.",
-          "supported_by": "none"
-        },
-        {
-          "claim": "The caption describes an established, consistently followed routine.",
-          "supported_by": "none"
-        },
-        {
-          "claim": "The required introduction describes three friends building an AI business in public; the house rules supply this wording, but D04 does not establish it.",
+          "claim": "A daily check-in or Monday review has slipped since the agreement.",
           "supported_by": "none"
         }
       ],
@@ -320,79 +330,86 @@
         {
           "fix": "We said no to Tuesday meetings.",
           "id": "f1",
-          "problem": "This opens on a generic management question. The actual moment is the decision to reject another meeting. Use that concrete choice in both the spoken hook and opening text.",
+          "problem": "This opens on an abstract management question. A stranger gets no immediate decision or tension, and 'aligned' sounds like office language.",
           "quote": "How do three people stay aligned?",
           "severity": "warn"
         },
         {
-          "fix": "On November 17th, we agreed on how we'd work together.",
+          "fix": "We're three friends building a company in public, one video a day.",
           "id": "f2",
-          "problem": "D04 establishes the date and decisions, but not an in-person gathering.",
-          "quote": "On November 17th we sat down and set how we'd work together.",
+          "problem": "This satisfies the required introduction, but D04 does not establish friendship, public building or daily videos. The supplied rules require claims that the supplied facts do not support.",
+          "quote": "We're three friends building a company in public, one video a day.",
           "severity": "warn"
         },
         {
-          "fix": "We also agreed on a daily written check-in.",
+          "fix": "We agreed on a Monday review and a daily written check-in.",
           "id": "f3",
-          "problem": "Neither the shared doubt nor the causal sequence is documented. The speaker cannot report these feelings as established facts.",
-          "quote": "(beat) We doubted one meeting a week would be enough.\nSo we added something lighter.",
+          "problem": "The speaker cannot attribute these expectations to the group from D04. The lines also delay the concrete decision.",
+          "quote": "It came out smaller than we expected.\nHonestly, we thought we'd need more meetings than that.",
           "severity": "warn"
         },
         {
-          "fix": "The daily check-in would go on the board.",
+          "fix": "The Monday review is on the calendar.\nThe daily check-in is written on the board.",
           "id": "f4",
-          "problem": "These lines turn an agreed process into a guaranteed result. D04 does not establish that notes were posted or read. Replace them with the supported arrangement.",
-          "quote": "That way nobody has to wait for a meeting to know where the others are.\nIf one of us is stuck, the other two can see it that same day.",
-          "severity": "warn"
+          "problem": "D04 establishes a Monday review and rejects Tuesday meetings. It does not establish a limit of one meeting, an adopted nickname or a ban on talking during the week.",
+          "quote": "One meeting a week, on Monday.\nWe call it our Monday review.\nThe rest of the week, we write instead of talk.",
+          "severity": "block"
         },
         {
-          "fix": "And we agreed to log decisions the same day.",
+          "fix": "The agreement is to write a daily check-in on our board.",
           "id": "f5",
-          "problem": "The opening sentence claims ongoing compliance. Only the rule is supported. Repeating the deadline three times also slows a simple explanation.",
-          "quote": "And when we decide something, we write it in the log that same day.\nNot at the end of the week.\nThe same day.\nThat's the rule we agreed on.",
-          "severity": "warn"
+          "problem": "This presents an agreed practice as verified daily behavior. D04 records the agreement, with no attendance or completion evidence.",
+          "quote": "Every day, a short check-in goes on our board.",
+          "severity": "block"
         },
         {
-          "fix": "That was the plan.",
+          "fix": "We also agreed to log decisions the same day we make them.",
           "id": "f6",
-          "problem": "This invents a shared reaction and implies experience with the routine. The following recap repeats information already delivered.",
-          "quote": "What surprised us was how little there is to it.",
-          "severity": "warn"
+          "problem": "The same-day logging rule is supported. Actual compliance, immediate decision-making and zero forgotten decisions are not. Logging a decision also does not prove that making it was never delayed.",
+          "quote": "And when we decide something, it goes in the log that same day.\nSo a decision never waits a week for Monday.\nNothing gets decided at the table and then forgotten.",
+          "severity": "block"
         },
         {
-          "fix": "Use this closing question: \"For your team, what would go under 'stuck'?\"",
+          "fix": "The check-in includes where we're stuck.\nThat was part of the rhythm we agreed on when we rejected Tuesday meetings.",
           "id": "f7",
-          "problem": "Neither branch condition is established by D04. Ending B also introduces a missed-note scenario without evidence. A question about the documented plan works without additional facts.",
-          "quote": "Pick ending A or B based on how the weeks since November 17th actually went, and drop the other.",
-          "severity": "warn"
+          "problem": "These lines invent effectiveness, readership, response timing and collective intent. A daily note does not establish that anyone reads it or acts that afternoon.",
+          "quote": "The stuck part does the work a second meeting would do.\nIf one of us is blocked midweek, the other two see it that day.\nNobody has to wait for a meeting to ask.\nThey can jump in the same afternoon.\nThat's our bet for a team of three.",
+          "severity": "block"
         },
         {
-          "fix": "What we agreed on November 17th: a Monday review, daily written check-ins, and decisions logged the same day.",
+          "fix": "Would you rather write down where you're stuck each day, or talk it through in a meeting?",
           "id": "f8",
-          "problem": "The caption presents the plan as a consistently achieved routine.",
-          "quote": "Three of us, one Monday review, one short note a day, and every decision logged the same day.",
+          "problem": "This turns an untested agreement into advice. D04 neither validates the approach nor reserves meetings for major decisions. The instructional ending also weakens the human recap.",
+          "quote": "If your team is small, try that part first.\nWrite the blocker down where everyone can see it.\nKeep the one meeting for the big calls.",
           "severity": "warn"
         },
         {
-          "fix": "3. Devin and Alex at the laptop pointing to the agreed Monday review in the decision log.",
+          "fix": "That's the rhythm we agreed on. How does your team handle getting stuck between meetings?",
           "id": "f9",
-          "problem": "This is filmable in one phone session, but presenting a staged discussion as an actual Monday review would imply undocumented activity.",
-          "quote": "3. Monday review: Devin and Alex at the laptop talking through the board",
-          "severity": "warn"
+          "problem": "Neither this result nor ending B's 'part of it slipped' is supported by D04. A future board check is not evidence supplied for this review. Even completed entries would not establish that the whole system worked.",
+          "quote": "So far, it has held.",
+          "severity": "block"
         },
         {
-          "fix": "5. Close-up of the November 17 decision log showing the same-day logging rule, with private details out of frame.",
+          "fix": "Daily check-in section: close on the board while saying 'What got done. What comes next. Where we're stuck.' Decision section: cut to the log. Tuesday section: return to the two speakers. End on the spoken question.",
           "id": "f10",
-          "problem": "Typing a new entry for the camera could manufacture evidence of compliance. D04 supports the rule, not a particular same-day entry.",
-          "quote": "5. Close-up of the decision log with a same-day entry being typed",
+          "problem": "The cut references drift from the spoken script here onward. Lines 8-11 omit 'What comes next' and 'Where we're stuck'; later references likewise miss their intended beats. This makes the sheet unreliable during filming and editing.",
+          "quote": "0:20 Close on the board's done, next and stuck notes (lines 8-11)",
           "severity": "warn"
         },
         {
-          "fix": "Closing question to camera immediately after \"That was the plan.\" End after a brief pause; time the cuts to the recorded read.",
+          "fix": "0:00 Two of us at the laptop: 'We said no to Tuesday meetings.' | 0:03 Stay on the speakers for the introduction. | Cut to the board for the shorter explanation. | End when the question lands; rebuild timings from a read-through.",
           "id": "f11",
-          "problem": "The fixed 85-second schedule leaves this modest process explanation stretched across repeated recaps. After the unsupported lines are removed, the timestamps need to follow the actual delivery.",
-          "quote": "1:12 closing question to camera, 1:25 end.",
-          "severity": "nit"
+          "problem": "The opening question is too long for a comfortable two-second delivery. Across the sheet, roughly 300 spoken words must fit into 85 seconds with pauses and screen-reading time. The repeated explanations make this feel rushed.",
+          "quote": "0:00 Close shot of the board on a laptop screen showing a daily check-in with done, next and stuck (line 1) | 0:02 Two of us at the laptop, talking to camera (lines 2-3)",
+          "severity": "warn"
+        },
+        {
+          "fix": "Over-the-shoulder on the laptop, reviewing existing board notes. Use a fixed phone support for both-speaker shots. Only the two permitted speakers appear; keep the third person off camera. Show an existing decision entry without creating or changing one for the shot.",
+          "id": "f12",
+          "problem": "The other shots are practical with a phone and support, but this requires a real meeting to coincide with filming. Typing a decision entry also risks staging new work as evidence. A third person must remain out of frame.",
+          "quote": "Over-the-shoulder on the laptop during the Monday review, scrolling the board",
+          "severity": "warn"
         }
       ],
       "model": "gpt-6.1-sol",

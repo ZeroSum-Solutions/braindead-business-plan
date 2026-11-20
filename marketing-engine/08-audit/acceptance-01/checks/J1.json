@@ -1,13 +1,13 @@
 {
-  "actor": "engine verify (verify-20261120T054607Z-ed7e)",
+  "actor": "engine verify (verify-20261120T070014Z-f16d)",
   "artefacts": [],
-  "blocker": "CODE gate: 08-audit/checks/J1.py changed since its Sol review (record 399005ea115a, now 18e247c45880)",
+  "blocker": "quiet inbox scans are recorded (the model step is quiet_skip) with model_calls 0 and no model_call row under the same run id: 31 quiet runs; bad ['ops-20261120T060008Z-2dcf7e']",
   "check_file": "08-audit/checks/J1.py",
-  "checked_at": "2026-11-20T05:46:15Z",
+  "checked_at": "2026-11-20T08:19:01Z",
   "code_gate": {
     "check_sha256": "18e247c458806b27819cc781c56b9b043736871ae7985859b031eeac40f241d7",
     "core_ok": false,
-    "core_reason": "the verifier core changed since its Sol review: ['03-pipelines/verify/astra.py', '03-pipelines/verify/capmeasure.py', '03-pipelines/verify/checklib.py', '03-pipelines/verify/cli.py', '03-pipelines/verify/codegate.py', '03-pipelines/verify/ctx.py']",
+    "core_reason": "the verifier core changed since its Sol review: ['01-plan/RUBRIC.md', '03-pipelines/verify/astra.py', '03-pipelines/verify/capmeasure.py', '03-pipelines/verify/checklib.py', '03-pipelines/verify/cli.py', '03-pipelines/verify/codegate.py']",
     "ok": false,
     "reason": "08-audit/checks/J1.py changed since its Sol review (record 399005ea115a, now 18e247c45880)"
   },
@@ -306,7 +306,7 @@
         "print",
         "gui/501/com.zs.zab.engine.cut"
       ],
-      "output_sha256": "37d4a6963de21311cb8b1cab201e4e23f84e9ac220e8d925512fe33150eddfa1",
+      "output_sha256": "066150c8acbd454eb3f16df36d78e7405f9e91984ae91094a6b30f99cc88c09c",
       "output_tail": "\n\t\t\thide = 0\n\t\t\twatching = 1\n\t\t}\n\t}\n\n\tresource coalition = {\n\t\tID = 21239\n\t\ttype = resource\n\t\tstate = active\n\t\tactive count = 1\n\t\tname = com.zs.zab.engine.cut\n\t}\n\n\tjetsam coalition = {\n\t\tID = 21240\n\t\ttype = jetsam\n\t\tstate = active\n\t\tactive count = 1\n\t\tname = com.zs.zab.engine.cut\n\t}\n\n\tspawn type = background (5)\n\tjetsam priority = 40\n\tjetsam memory limit (active) = (unlimited)\n\tjetsam memory limit (inactive) = (unlimited)\n\tjetsamproperties category = daemon\n\tjetsam thread limit = 32\n\tcpumon = default\n\trun interval = 1800 seconds\n\n\tproperties = runatload | low priority i/o | inferred program\n}\n",
       "rc": 0,
       "secs": 0.0,
@@ -332,7 +332,7 @@
         "print",
         "gui/501/com.zs.zab.engine.inbox"
       ],
-      "output_sha256": "434fa693642da3b22a0e3cfee09f192b1bb6b8395c60bbb78e4544ff4211a8c1",
+      "output_sha256": "8bd6960a1e51a1272f99f2cb7efb1707634e085d3c6495d203279dae830fe6e6",
       "output_tail": "\tmanaged = 1\n\t\t\treset = 0\n\t\t\thide = 0\n\t\t\twatching = 1\n\t\t}\n\t}\n\n\tresource coalition = {\n\t\tID = 21241\n\t\ttype = resource\n\t\tstate = active\n\t\tactive count = 1\n\t\tname = com.zs.zab.engine.inbox\n\t}\n\n\tjetsam coalition = {\n\t\tID = 21242\n\t\ttype = jetsam\n\t\tstate = active\n\t\tactive count = 1\n\t\tname = com.zs.zab.engine.inbox\n\t}\n\n\tspawn type = background (5)\n\tjetsam priority = 40\n\tjetsam memory limit (active) = (unlimited)\n\tjetsam memory limit (inactive) = (unlimited)\n\tjetsamproperties category = daemon\n\tjetsam thread limit = 32\n\tcpumon = default\n\n\tproperties = runatload | low priority i/o | inferred program\n}\n",
       "rc": 0,
       "secs": 0.0,
@@ -488,8 +488,8 @@
         "print",
         "gui/501/com.zs.zab.engine.verify"
       ],
-      "output_sha256": "9e716d851c8893894086213792567c96c915e7577ab775c59eacb761da44fc8d",
-      "output_tail": "anaged = 1\n\t\t\treset = 0\n\t\t\thide = 0\n\t\t\twatching = 1\n\t\t}\n\t}\n\n\tresource coalition = {\n\t\tID = 21253\n\t\ttype = resource\n\t\tstate = active\n\t\tactive count = 1\n\t\tname = com.zs.zab.engine.verify\n\t}\n\n\tjetsam coalition = {\n\t\tID = 21254\n\t\ttype = jetsam\n\t\tstate = active\n\t\tactive count = 1\n\t\tname = com.zs.zab.engine.verify\n\t}\n\n\tspawn type = background (5)\n\tjetsam priority = 40\n\tjetsam memory limit (active) = (unlimited)\n\tjetsam memory limit (inactive) = (unlimited)\n\tjetsamproperties category = daemon\n\tjetsam thread limit = 32\n\tcpumon = default\n\n\tproperties = runatload | low priority i/o | inferred program\n}\n",
+      "output_sha256": "d5fe7f7cf18b0127ce3d6384ad81076eb00986f364acf815486986e5807dbecf",
+      "output_tail": "anaged = 1\n\t\t\treset = 0\n\t\t\thide = 0\n\t\t\twatching = 0\n\t\t}\n\t}\n\n\tresource coalition = {\n\t\tID = 21253\n\t\ttype = resource\n\t\tstate = active\n\t\tactive count = 1\n\t\tname = com.zs.zab.engine.verify\n\t}\n\n\tjetsam coalition = {\n\t\tID = 21254\n\t\ttype = jetsam\n\t\tstate = active\n\t\tactive count = 1\n\t\tname = com.zs.zab.engine.verify\n\t}\n\n\tspawn type = background (5)\n\tjetsam priority = 40\n\tjetsam memory limit (active) = (unlimited)\n\tjetsam memory limit (inactive) = (unlimited)\n\tjetsamproperties category = daemon\n\tjetsam thread limit = 32\n\tcpumon = default\n\n\tproperties = runatload | low priority i/o | inferred program\n}\n",
       "rc": 0,
       "secs": 0.0,
       "timed_out": false,
@@ -520,7 +520,7 @@
       "output_sha256": "e26dbe513107217ccd1417e348d91050074eab2ea302485e3619c2da24b1f280",
       "output_tail": "{\n  \"channel\": \"alerts\",\n  \"matched\": 7,\n  \"problems\": [],\n  \"receipts\": 7,\n  \"verified\": true\n}\n",
       "rc": 0,
-      "secs": 0.6,
+      "secs": 2.8,
       "timed_out": false,
       "truncated": false
     },
@@ -536,7 +536,7 @@
       "output_sha256": "c9771217503c87d842bc1ca1b5cef10997c6dead68b0a942cf0d81bd6da7d758",
       "output_tail": "teps\": [\n      \"engine aeo track --record\"\n    ],\n    \"summary\": \"P7 AEO check\"\n  },\n  {\n    \"catch_up_h\": 48,\n    \"job\": \"digest\",\n    \"label\": \"com.zs.zab.engine.digest\",\n    \"quiet_check\": null,\n    \"schedule\": \"Friday 15:00\",\n    \"steps\": [\n      \"engine digest build --post\"\n    ],\n    \"summary\": \"P9 Friday digest\"\n  },\n  {\n    \"catch_up_h\": 24,\n    \"job\": \"verify\",\n    \"label\": \"com.zs.zab.engine.verify\",\n    \"quiet_check\": null,\n    \"schedule\": \"daily 23:00\",\n    \"steps\": [\n      \"engine verify --all\"\n    ],\n    \"summary\": \"engine verify --all; a score drop posts to #agent-alerts\"\n  }\n]\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.6,
       "timed_out": false,
       "truncated": false
     },
@@ -552,7 +552,7 @@
       "output_sha256": "c3395e94de7561e5e6a4307d2bd8d392b93490117471b42eec0da2c477c322f9",
       "output_tail": "usage: engine plan brief [-h] [--date DATE] [--out OUT] [--post-card]\n\noptions:\n  -h, --help   show this help message and exit\n  --date DATE  YYYY-MM-DD (default today)\n  --out OUT    output file (default 07-outputs/briefs/<date>.md)\n  --post-card  post the brief to the internal #agent-inbox channel\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.4,
       "timed_out": false,
       "truncated": false
     },
@@ -568,7 +568,7 @@
       "output_sha256": "882cfc41972cea55aea2d358d8154ded9eb79e68ae360b9d4ddd8da0f9f1eb9b",
       "output_tail": "usage: engine cut run [-h] --day DAY [--no-model]\n\noptions:\n  -h, --help  show this help message and exit\n  --day DAY\n  --no-model  choose takes by score only (no Opus call)\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 1.7,
       "timed_out": false,
       "truncated": false
     },
@@ -581,10 +581,10 @@
         "ingest",
         "--help"
       ],
-      "output_sha256": "08c339d16a276b588cbd5b748acdbe5cd8dcc4f77f60957ee128a7e3e71e805f",
-      "output_tail": "usage: engine gate ingest [-h] [--digest DIGEST]\n\noptions:\n  -h, --help       show this help message and exit\n  --digest DIGEST  only cards whose digest starts with this\n",
+      "output_sha256": "341bedd82741087e0ca397b7a9c06a5d0b8a7b70e370b3d86dc2f34251de2e50",
+      "output_tail": "usage: engine gate ingest [-h] [--digest DIGEST] [--carrier {slack,mausbot}]\n\noptions:\n  -h, --help            show this help message and exit\n  --digest DIGEST       only cards whose digest starts with this\n  --carrier {slack,mausbot}\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.7,
       "timed_out": false,
       "truncated": false
     },
@@ -600,7 +600,7 @@
       "output_sha256": "b1e04b767112a0c2ef601076672c96df45a10606c5d7f5d1bcd1b701e9fdf1fd",
       "output_tail": "usage: engine intel inbox [-h] [--file FILE] [--rehearsal]\n\noptions:\n  -h, --help   show this help message and exit\n  --file FILE\n  --rehearsal\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.4,
       "timed_out": false,
       "truncated": false
     },
@@ -613,10 +613,10 @@
         "run",
         "--help"
       ],
-      "output_sha256": "f3e22181d5194aa56e1eb433e5495302ee14939630158f83f6c6475dce6a916d",
-      "output_tail": "usage: engine measure run [-h] [--due] [--rehearsal] [--now NOW]\n\noptions:\n  -h, --help   show this help message and exit\n  --due        only windows that have closed by now (the default and only\n               mode)\n  --rehearsal\n  --now NOW    ISO time to use as now (default: the clock)\n",
+      "output_sha256": "0fdcd2911a606e7bb6d1c9136182be0c5c5155bbb03ccf0ddf629779933eb564",
+      "output_tail": "ine measure run [-h] [--due] [--rehearsal] [--no-fetch] [--notify]\n                          [--now NOW]\n\noptions:\n  -h, --help   show this help message and exit\n  --due        only windows that are open or have closed by now (the default\n               and only mode)\n  --rehearsal  work on the rehearsal tables (never fetches anything)\n  --no-fetch   do not read public pages; only close windows and settle\n               requests\n  --notify     post each new capture request to the internal #agent-inbox\n               channel (zs-slack)\n  --now NOW    ISO time to use as now (default: the clock)\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.8,
       "timed_out": false,
       "truncated": false
     },
@@ -629,10 +629,10 @@
         "run",
         "--help"
       ],
-      "output_sha256": "f5d7882b6ae01c11c75d15bf6aaa887503d53c3be113a64c968b76155bb71933",
-      "output_tail": "so scan creators a person has not approved yet (the\n                        manifest says so)\n  --rehearsal           write rehearsal rows, never live rows\n  --now NOW             ISO time to use as now (default: the clock)\n  --skip-transcripts\n  --skip-models         no Jev or Claude calls; heuristic hook types only\n  --skip-web            creators only: no signals, trends or keywords\n  --limit-creators LIMIT_CREATORS\n  --max-transcripts MAX_TRANSCRIPTS\n  --feeds-dir FEEDS_DIR\n                        read <channel_id>.xml from this folder instead of\n                        YouTube (fixtures)\n",
+      "output_sha256": "84ded58edf187d1c9c290928c2de7a5668bd4e6336d6289b16b3c5bab0246246",
+      "output_tail": "         write rehearsal rows, never live rows\n  --now NOW             ISO time to use as now (default: the clock)\n  --skip-transcripts\n  --skip-models         no Jev or Claude calls; heuristic hook types only\n  --skip-web            creators only: no signals, trends or keywords\n  --skip-demand         no Google Trends call; search demand is marked\n                        not_requested\n  --limit-creators LIMIT_CREATORS\n  --max-transcripts MAX_TRANSCRIPTS\n  --feeds-dir FEEDS_DIR\n                        read <channel_id>.xml from this folder instead of\n                        YouTube (fixtures)\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.4,
       "timed_out": false,
       "truncated": false
     },
@@ -648,7 +648,7 @@
       "output_sha256": "01cbf186bc213f8cbafbea8cce23fcf8b0989d4cf305afcf91a97c7d044c9296",
       "output_tail": "usage: engine learn build [-h] [--rehearsal] [--now NOW] [--out OUT]\n\noptions:\n  -h, --help   show this help message and exit\n  --rehearsal\n  --now NOW    ISO time to use as now (default: the clock)\n  --out OUT    output folder (default: 07-outputs/acceptance-01/learning with\n               --rehearsal, else 07-outputs/learning/<week>)\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.7,
       "timed_out": false,
       "truncated": false
     },
@@ -664,7 +664,7 @@
       "output_sha256": "c08e3d9a87b6b0e46721f6a8ef0a80bf5df46d5d2e5c95f8cc42ccd1c61c7081",
       "output_tail": "usage: engine plan week [-h] --from FROM_DATE [--out OUT]\n\noptions:\n  -h, --help        show this help message and exit\n  --from FROM_DATE  YYYY-MM-DD, usually a Monday\n  --out OUT         output folder (default 07-outputs/plans/<date>)\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.7,
       "timed_out": false,
       "truncated": false
     },
@@ -680,7 +680,7 @@
       "output_sha256": "62d525c9534084a12a288f849df2c1025a45ab00426b25a9ee201fa7f673b2cd",
       "output_tail": "al]\n                          [--from FROM_DATE]\n\noptions:\n  -h, --help        show this help message and exit\n  --out OUT         week folder (default 07-outputs/acceptance-01/week)\n  --fresh           ignore the _work cache and call the models again\n  --rehearsal       write rehearsal rows, never live rows\n  --from FROM_DATE  batch start date (default 2026-11-23: Days 1 to 8). A\n                    later date builds from that day to the next Monday into\n                    07-outputs/acceptance-01/week-dNN, using events no earlier\n                    week used; the last batch ends at Day 66\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.4,
       "timed_out": false,
       "truncated": false
     },
@@ -696,7 +696,7 @@
       "output_sha256": "2590e2bd6e3fac21ea2dc90323501bf5fea8c6f69d3be9c8f3752df7f8e1e769",
       "output_tail": "ni,google_ai_mode,perplexity\n  --ui ENGINE=FILE   browser capture (raw JSON like the baseline) for a UI\n                     engine; without one the engine is recorded missing\n  --prompts PROMPTS  comma list of prompt ids (default all 20)\n  --workers WORKERS\n  --record           append rows to the aeo_checks table (idempotent)\n  --rehearsal        record to the rehearsal store only\n  --out OUT          output folder (default 07-outputs/acceptance-01/aeo)\n  --now NOW          ISO time to stamp the run (default: the clock)\n  --run-id RUN_ID    stable id for the live run (default: from the time)\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 1.3,
       "timed_out": false,
       "truncated": false
     },
@@ -712,7 +712,7 @@
       "output_sha256": "505e44fe5227d9af1f18d1d7eff61b1ae734909005a80ce274bc63c9f13255b7",
       "output_tail": "tel)\n  --now NOW         ISO time to use as now (default: the clock)\n  --rehearsal       write rehearsal idea rows, never live rows\n  --from-rehearsal  read the rehearsal tables instead of the live ones\n  --skip-models     no model calls: plain editor lines, no ideas (dry run of\n                    layout)\n  --reuse-ideas     reuse ideas.json from the output folder instead of\n                    generating\n  --post            post the card to #agent-inbox after a clean build and\n                    record the receipt\n  --repost          post again even when a receipt exists for the same bytes\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.7,
       "timed_out": false,
       "truncated": false
     },
@@ -727,7 +727,7 @@
       "output_sha256": "71b8a698febee17228efc8125b5ae274686446eb5136b00edbad0abda940f6ba",
       "output_tail": "ne.sqlite as it is (tests)\n\ndecisions:\n  --ingest              record valid human replies from the card thread\n  --post-card           post one card to #agent-inbox\n  --record ID           record one reply (needs --channel --thread-ts --ts)\n  --channel CHANNEL\n  --thread-ts THREAD_TS\n  --ts TS\n\nfindings / index / astra:\n  --compile             findings: rebuild findings.jsonl from the review files\n  --check               index: only check, do not rebuild\n  --only [ONLY ...]     astra: section names\n  --assemble            astra: rebuild the scorecard from the transcripts\n  --parallel PARALLEL\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.7,
       "timed_out": false,
       "truncated": false
     },
@@ -740,10 +740,10 @@
         "status",
         "--json"
       ],
-      "output_sha256": "1a998f5bf37a4d3d9eb0f8711d7d5146ce66b8dce7c20acf25d007e943cb896a",
-      "output_tail": "chd\": {\n        \"last_exit_code\": \"0\",\n        \"path\": \"/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.verify.plist\",\n        \"program\": \"/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine\",\n        \"runs\": \"1\",\n        \"state\": \"not running\"\n      },\n      \"loaded\": true,\n      \"next_slot\": \"2026-11-19T23:00:00\",\n      \"plist_lint\": true,\n      \"plist_lint_msg\": \"/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.verify.plist: OK\",\n      \"points_at_this_root\": true,\n      \"watermark\": \"2026-11-18\"\n    }\n  ],\n  \"ok\": true\n}\n",
+      "output_sha256": "fedb2c686a49f11409488ffb089f17e00fb8f70226fd7583dc55725f51e7fee9",
+      "output_tail": "launchd\": {\n        \"last_exit_code\": \"0\",\n        \"path\": \"/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.verify.plist\",\n        \"program\": \"/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine\",\n        \"runs\": \"2\",\n        \"state\": \"running\"\n      },\n      \"loaded\": true,\n      \"next_slot\": \"2026-11-20T23:00:00\",\n      \"plist_lint\": true,\n      \"plist_lint_msg\": \"/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.verify.plist: OK\",\n      \"points_at_this_root\": true,\n      \"watermark\": \"2026-11-18\"\n    }\n  ],\n  \"ok\": true\n}\n",
       "rc": 0,
-      "secs": 0.2,
+      "secs": 1.5,
       "timed_out": false,
       "truncated": false
     },
@@ -757,10 +757,10 @@
         "ops",
         "-v"
       ],
-      "output_sha256": "30cb6c8c2a520743da0eb52dd519321e3b3a43a72eedc5c817547b6f0bd37ae6",
-      "output_tail": "es_are_followed_and_only_history_is_called) ... ok\ntest_catch_up_plan (ops.tests.test_ops.TestSlots.test_catch_up_plan) ... ok\ntest_interval_slots_stay_in_the_window (ops.tests.test_ops.TestSlots.test_interval_slots_stay_in_the_window) ... ok\ntest_keys_and_parse (ops.tests.test_ops.TestSlots.test_keys_and_parse) ... ok\ntest_next_slot (ops.tests.test_ops.TestSlots.test_next_slot) ... ok\ntest_weekly_slot_is_only_its_weekday (ops.tests.test_ops.TestSlots.test_weekly_slot_is_only_its_weekday) ... ok\n\n----------------------------------------------------------------------\nRan 48 tests in 6.071s\n\nOK\n",
+      "output_sha256": "3232948a3b3a601344201875a82820eb0827660f98e2710059aaf619170bd893",
+      "output_tail": "s_are_followed_and_only_history_is_called) ... ok\ntest_catch_up_plan (ops.tests.test_ops.TestSlots.test_catch_up_plan) ... ok\ntest_interval_slots_stay_in_the_window (ops.tests.test_ops.TestSlots.test_interval_slots_stay_in_the_window) ... ok\ntest_keys_and_parse (ops.tests.test_ops.TestSlots.test_keys_and_parse) ... ok\ntest_next_slot (ops.tests.test_ops.TestSlots.test_next_slot) ... ok\ntest_weekly_slot_is_only_its_weekday (ops.tests.test_ops.TestSlots.test_weekly_slot_is_only_its_weekday) ... ok\n\n----------------------------------------------------------------------\nRan 48 tests in 14.343s\n\nOK\n",
       "rc": 0,
-      "secs": 6.2,
+      "secs": 15.3,
       "timed_out": false,
       "truncated": false
     }
@@ -768,12 +768,12 @@
   "id": "J1",
   "inputs": {
     "03-pipelines/ops/alert.py": "b5b2be9e8481e0c395ea8fa9d85716ec56cda6de937fc44d8d4d19a10d1bcec0",
-    "data/runs.jsonl": "91ba788efa3387c8f048a2d8f896dd613a07e252ea14f9e71dd35e6f650c722b"
+    "data/runs.jsonl": "3a556bdf20bb27b616dc93085a4fa4f77ec36352fb7ad6e76d823f5f4bd0390a"
   },
-  "inputs_sha256": "74ae47cb3019e5120e8ae3b2bc4b16c6f4cc4cd033536bf08b7eb8331dbd55a5",
+  "inputs_sha256": "1cc47fd37c3bd7f5c138a9db1a73f66ce8c16221f9b4efda7543e203a097373b",
   "judge": "CMD",
   "kind": "row",
-  "observed": "ok the nine plists com.zs.zab.engine.<job>.plist exist in 02-stack/launchd/ and each passes plutil -lint run here (9 read; problems []); ok each Label equals its file name and each runs `bin/engine ops run <job>` for its own job (label []; args []); ok each schedule equals the ops PIPELINE.md table (brief 06:30, cut on a drop in assets/raw, inbox every 30 min 07:00-22:00 as 31 triggers, measure 21:00, intel Sun 18:00, week Mon 07:00, aeo Wed 07:00, digest Fri 15:00, verify 23:00) ([]); ok launchctl print (run here) shows all nine labels loaded in gui/<uid>, each from its ~/Library/LaunchAgents plist, running `<this root>/bin/engine ops run <job>` (not loaded or loaded from elsewhere []); ok the installed plists in ~/Library/LaunchAgents lint, run `<this root>/bin/engine ops run <job>` and equal the 02-stack/launchd template filled for this root (same schedule, no Disabled) (missing or bad []; wrong argv []); ok each job has a persisted state file with an installed_at time and a watermark that is a real slot key of that job and either the install baseline or the newest slot a real run closed in the runs table (cut keeps per-drop keys) (state dir 9ddbc6c6a3; problems []); ok the Monday job's dry run wrote runs rows (a start and an end under one run id, same Monday slot, status ok, dry_run true, zero model calls and no model_call row) (1 complete dry runs of 1 dry end rows; slots ['2026-11-16']); ok a dry run left the week watermark alone (the watermark is the install baseline or the newest slot a real run closed, never a dry-run slot alone) (week watermark 2026-11-16; written by a run False; real closed slots []); ok failure alerts go to #agent-alerts (alert.py sends to the alerts channel) and every receipt either posted (sent true, a Slack ts) or was a rate-limit skip; each is a single line that names its job, slot and a non-empty log file that exists (22 receipts, 7 sent with ts, 15 rate-limit skips; bad receipts []; missing logs []; alerts channel in alert.py True); ok every sent alert receipt is read back from Slack #agent-alerts (conversations.history by ts, run here with the bot token from ZS Vault): the message exists and carries the receipt's line (readback rc 0; 7 of 7 receipts matched in Slack; receipts here 7; problems []); ok at least one alert came from the forced-failure drill (tagged [drill]), proving the path without a real failure (3 drill lines); ok a repeated failure of the same slot is rate-limited: no real slot posted twice within the window, and a slot that failed again has a 'skipped (sent within ...)' receipt (15 suppressed; 2 real slots failed more than once; posted twice []); ok quiet inbox scans are recorded (the model step is quiet_skip) with model_calls 0 and no model_call row under the same run id (30 quiet runs; bad []); ok every step of every job names a command and flags that the real parser accepts (`engine <pipeline> <command> --help` run here; every flag a whole option of that command, no stray arguments) (9 jobs",
+  "observed": "ok the nine plists com.zs.zab.engine.<job>.plist exist in 02-stack/launchd/ and each passes plutil -lint run here (9 read; problems []); ok each Label equals its file name and each runs `bin/engine ops run <job>` for its own job (label []; args []); ok each schedule equals the ops PIPELINE.md table (brief 06:30, cut on a drop in assets/raw, inbox every 30 min 07:00-22:00 as 31 triggers, measure 21:00, intel Sun 18:00, week Mon 07:00, aeo Wed 07:00, digest Fri 15:00, verify 23:00) ([]); ok launchctl print (run here) shows all nine labels loaded in gui/<uid>, each from its ~/Library/LaunchAgents plist, running `<this root>/bin/engine ops run <job>` (not loaded or loaded from elsewhere []); ok the installed plists in ~/Library/LaunchAgents lint, run `<this root>/bin/engine ops run <job>` and equal the 02-stack/launchd template filled for this root (same schedule, no Disabled) (missing or bad []; wrong argv []); ok each job has a persisted state file with an installed_at time and a watermark that is a real slot key of that job and either the install baseline or the newest slot a real run closed in the runs table (cut keeps per-drop keys) (state dir 9ddbc6c6a3; problems []); ok the Monday job's dry run wrote runs rows (a start and an end under one run id, same Monday slot, status ok, dry_run true, zero model calls and no model_call row) (1 complete dry runs of 1 dry end rows; slots ['2026-11-16']); ok a dry run left the week watermark alone (the watermark is the install baseline or the newest slot a real run closed, never a dry-run slot alone) (week watermark 2026-11-16; written by a run False; real closed slots []); ok failure alerts go to #agent-alerts (alert.py sends to the alerts channel) and every receipt either posted (sent true, a Slack ts) or was a rate-limit skip; each is a single line that names its job, slot and a non-empty log file that exists (22 receipts, 7 sent with ts, 15 rate-limit skips; bad receipts []; missing logs []; alerts channel in alert.py True); ok every sent alert receipt is read back from Slack #agent-alerts (conversations.history by ts, run here with the bot token from ZS Vault): the message exists and carries the receipt's line (readback rc 0; 7 of 7 receipts matched in Slack; receipts here 7; problems []); ok at least one alert came from the forced-failure drill (tagged [drill]), proving the path without a real failure (3 drill lines); ok a repeated failure of the same slot is rate-limited: no real slot posted twice within the window, and a slot that failed again has a 'skipped (sent within ...)' receipt (15 suppressed; 2 real slots failed more than once; posted twice []); FAIL quiet inbox scans are recorded (the model step is quiet_skip) with model_calls 0 and no model_call row under the same run id (31 quiet runs; bad ['ops-20261120T060008Z-2dcf7e']); ok every step of every job names a command and flags that the real parser accepts (`engine <pipeline> <command> --help` run here; every flag a whole option of that comma",
   "parts": [
     {
       "detail": "9 read; problems []",
@@ -836,9 +836,9 @@
       "ok": true
     },
     {
-      "detail": "30 quiet runs; bad []",
+      "detail": "31 quiet runs; bad ['ops-20261120T060008Z-2dcf7e']",
       "name": "quiet inbox scans are recorded (the model step is quiet_skip) with model_calls 0 and no model_call row under the same run id",
-      "ok": true
+      "ok": false
     },
     {
       "detail": "9 jobs; []",
@@ -865,9 +865,9 @@
   "points": 0,
   "proof": "`A/checks/J1.json`, `02-stack/launchd/`",
   "requirement": "Nine launchd plists `com.zs.zab.engine.*` exist in `02-stack/launchd/`, pass `plutil -lint`, and are installed and loaded (`launchctl print` shows each). Each job is idempotent, persists its slot date and last-success watermark, and catches up once after a sleep. A failed job posts one line to `#agent-alerts` with a log path (receipt). Dry-run of the Monday job writes `runs` rows. A quiet scan makes no model call.",
-  "run_id": "verify-20261120T054607Z-ed7e",
-  "seconds": 8.6,
+  "run_id": "verify-20261120T070014Z-f16d",
+  "seconds": 21.3,
   "status": "fail",
   "weight": 2,
-  "would_pass_without_code_gate": true
+  "would_pass_without_code_gate": false
 }

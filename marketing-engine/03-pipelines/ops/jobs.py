@@ -92,6 +92,23 @@ JOBS: tuple[Job, ...] = (
         catch_up_h=24, steps=(Step("verify", ("--all",), models=True, timeout_s=7200),), timeout_s=7200),
 )
 
+# Who drives each job now (audit 2026-11-19, action 6). "mausbot" = a MausBot routine in
+# 09-mausbot/routines/spec.json runs `bin/engine ops run <job>`; the launchd timer stays as the
+# fallback. Both share this job's lock and watermark, so a slot never runs twice. "engine" = the
+# timer alone still owns it. Remove a superseded timer only after a clean week of routine runs.
+OWNERSHIP = {
+    "intel": "mausbot: ZAB · Sunday intel refresh (Intel Scout); timer kept as fallback",
+    "week": "mausbot: ZAB · Monday review and plan (Marketing Chief, 06:00); timer kept as fallback",
+    "brief": "mausbot: ZAB · Daily brief (Marketing Chief); timer kept as fallback",
+    "aeo": "mausbot: ZAB · AEO check (Writer); timer kept as fallback",
+    "digest": "mausbot: ZAB · Weekly digest (Marketing Chief); timer kept as fallback",
+    "measure": "mausbot: metric due-check every 30 min (plain code) starts ZAB · Metric capture (Analyst); "
+               "21:00 timer kept as fallback",
+    "inbox": "engine",
+    "cut": "engine",
+    "verify": "engine",
+}
+
 BY_NAME = {j.name: j for j in JOBS}
 NAMES = tuple(j.name for j in JOBS)
 

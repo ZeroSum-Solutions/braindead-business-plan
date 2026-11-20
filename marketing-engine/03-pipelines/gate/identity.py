@@ -15,7 +15,7 @@ from typing import Any
 
 from _lib import paths
 
-CARRIERS = ("slack_thread", "plane_comment")
+CARRIERS = ("slack_thread", "plane_comment", "mausbot_card")
 GATES = ("post", "send", "spend", "claim", "rights", "name_price", "code")
 VERBS = ("approve", "reject", "revoke")
 _DECISION = re.compile(r"^\s*(approve|reject|revoke)\s+([0-9a-f]{12})(?:\s|[.!]|:[a-z0-9_+\-]+:)*$", re.I)
@@ -57,12 +57,16 @@ def load(root: Path | None = None) -> dict:
         if person.get("slack_user_id") in bots.get("slack_user_ids", []) or \
            person.get("plane_user_id") in bots.get("plane_user_ids", []):
             raise PeopleError(f"people.json: {person['id']} shares an ID with a bot")
+    # The MausBot card carrier opens only from 09-mausbot/approval/devices.json (enrolled sessions), never from
+    # people.json, and is re-read with people.json on every decision.
+    from . import mausbot
+    doc["carriers"] = {**doc["carriers"], mausbot.CARRIER: mausbot.carrier_entry(p.parent.parent, doc)}
     return doc
 
 
 def carrier_status(people: dict, carrier: str) -> tuple[bool, str]:
     if carrier not in CARRIERS:
-        return False, f"{carrier!r} is not an approval carrier (only thread replies and Plane comments by an allowlisted human count)"
+        return False, f"{carrier!r} is not an approval carrier (only thread replies, Plane comments and MausBot card taps by an allowlisted human count)"
     c = people["carriers"].get(carrier) or {}
     if not c.get("enabled"):
         return False, f"carrier {carrier} is closed: {c.get('reason', 'not enabled in people.json')}"
@@ -122,6 +126,9 @@ def classify(people: dict, carrier: str, msg: dict) -> Author:
     ok, why = carrier_status(people, carrier)
     if not ok:
         return Author(False, None, why)
+    if carrier == "mausbot_card":
+        from . import mausbot
+        return mausbot.classify_answer(people, msg)
     return classify_slack(people, msg) if carrier == "slack_thread" else classify_plane(people, msg)
 
 

@@ -14,7 +14,7 @@
 #root{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:var(--canvas);color:var(--heading);font-family:var(--font-body);-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
 #root *{box-sizing:border-box;margin:0;padding:0}
 .stage{position:absolute;left:0;top:0;width:1080px;height:1920px}
-.mono{font-family:var(--font-mono);font-weight:500;font-size:28px;letter-spacing:var(--mono-track);text-transform:uppercase;color:var(--support);line-height:1.3}
+.mono{font-family:var(--font-mono);font-weight:500;font-size:66px;letter-spacing:var(--mono-track);text-transform:uppercase;color:var(--heading);line-height:1.18}
 .serif{font-family:var(--font-display);font-weight:300;letter-spacing:-0.01em}
 .serif i,.serif em{font-style:italic;font-weight:300}
 .hair{position:absolute;height:2px;background:var(--rule)}
@@ -24,14 +24,14 @@
 .accent{color:var(--accent)}
 .w{display:inline-block;will-change:transform,opacity}
 /*brand:end*/
-#root .ttl{position:absolute;left:120px;top:420px}
-#root .list{position:absolute;left:120px;top:500px;width:660px}
-#root .row{display:flex;align-items:center;gap:30px;height:150px;border-top:1px solid var(--edge)}
+#root .ttl{position:absolute;left:120px;top:330px}
+#root .list{position:absolute;left:120px;top:430px;width:660px}
+#root .row{display:flex;align-items:center;gap:28px;height:168px;border-top:1px solid var(--edge)}
 #root .row:last-child{border-bottom:1px solid var(--edge)}
-#root .row .tx{font-family:var(--font-display);font-weight:var(--display-weight);font-size:68px;line-height:1.04;letter-spacing:-0.01em;color:var(--heading)}
+#root .row .tx{font-family:var(--font-display);font-weight:var(--display-weight);font-size:78px;line-height:1.04;letter-spacing:-0.01em;color:var(--heading)}
 #root .row.last .tx{font-style:italic;color:var(--accent)}
-#root .ck{flex:none;width:64px;height:64px}
-#root .ck circle{fill:none;stroke:var(--rule);stroke-width:2}
+#root .ck{flex:none;width:60px;height:60px}
+#root .ck circle{fill:none;stroke:var(--support);stroke-width:2.5}
 #root .ck path{fill:none;stroke:var(--accent);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
 #root .seam{left:420px;top:1000px;width:760px;height:760px;opacity:.4}
 </style>
@@ -72,11 +72,11 @@ const MB = (() => {
         { opacity: 1, y: 0, scale: 1, duration: o.d || B.motion.enter_s, ease: o.ease || B.motion.ease_arrive, stagger: o.stagger === undefined ? 0 : o.stagger },
         at);
     },
-    /* focus pull: already on screen at frame 0 (thumbnail-safe), then resolves. Long-tail ease-out, no scale(0). */
+    /* focus pull: already on screen and readable at frame 0 (thumbnail-safe: opacity 0.9, blur 3px), then resolves. Long-tail ease-out, no scale(0). */
     focus(tl, targets, at, o){
       o = o || {};
       tl.fromTo(targets,
-        { opacity: o.from === undefined ? 0.4 : o.from, y: o.y === undefined ? B.motion.enter_distance_px : o.y, filter: "blur(" + (o.blur || 14) + "px)" },
+        { opacity: o.from === undefined ? 0.9 : o.from, y: o.y === undefined ? B.motion.enter_distance_px : o.y, filter: "blur(" + (o.blur || 3) + "px)" },
         { opacity: 1, y: 0, filter: "blur(0px)", duration: o.d || B.motion.enter_s, ease: o.ease || B.motion.ease_arrive, stagger: o.stagger || 0 },
         at);
     },
@@ -109,10 +109,10 @@ const rows = items.map((t, i) => {
 window.__timelines = window.__timelines || {};
 const tl = gsap.timeline({ paused: true });
 tl.fromTo("#seam", { opacity: 0.2 }, { opacity: 0.8, duration: 2.4, ease: BRAND.motion.ease_arrive }, 0);
-MB.focus(tl, "#ttl", 0, { y: 12, blur: 6, d: 0.6 });
+MB.focus(tl, "#ttl", 0, { y: 12, blur: 3, d: 0.6 });
 rows.forEach((r, i) => {
   const at = 0.15 + i * 0.5;
-  MB.focus(tl, r, at, { y: 28, blur: 10, d: 0.7, from: i === 0 ? 0.5 : 0 });
+  MB.focus(tl, r, at, { y: 28, blur: 3, d: 0.7, from: i === 0 ? 0.9 : 0 });
   tl.fromTo(r.querySelector("path"), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.55, ease: BRAND.motion.ease_draw }, at + 0.35);
 });
 window.__timelines["mb-checklist-reveal"] = tl;

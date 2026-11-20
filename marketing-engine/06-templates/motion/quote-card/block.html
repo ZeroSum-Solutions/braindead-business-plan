@@ -14,7 +14,7 @@
 #root{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:var(--canvas);color:var(--heading);font-family:var(--font-body);-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
 #root *{box-sizing:border-box;margin:0;padding:0}
 .stage{position:absolute;left:0;top:0;width:1080px;height:1920px}
-.mono{font-family:var(--font-mono);font-weight:500;font-size:28px;letter-spacing:var(--mono-track);text-transform:uppercase;color:var(--support);line-height:1.3}
+.mono{font-family:var(--font-mono);font-weight:500;font-size:66px;letter-spacing:var(--mono-track);text-transform:uppercase;color:var(--heading);line-height:1.18}
 .serif{font-family:var(--font-display);font-weight:300;letter-spacing:-0.01em}
 .serif i,.serif em{font-style:italic;font-weight:300}
 .hair{position:absolute;height:2px;background:var(--rule)}
@@ -24,11 +24,12 @@
 .accent{color:var(--accent)}
 .w{display:inline-block;will-change:transform,opacity}
 /*brand:end*/
-#root .qc{position:absolute;left:120px;top:480px;width:660px;padding:60px 52px 56px;overflow:hidden}
+#root .qc{position:absolute;left:120px;top:380px;width:660px;padding:56px 44px 52px;overflow:hidden}
 #root .qc .mark{font-family:var(--font-display);font-style:italic;font-weight:var(--display-weight);font-size:240px;line-height:.6;height:110px;color:var(--accent)}
-#root .qc .qt{font-family:var(--font-display);font-style:italic;font-weight:var(--display-weight);font-size:92px;line-height:1.02;letter-spacing:-0.01em;color:var(--heading)}
-#root .qc .by{display:flex;align-items:center;gap:16px;margin-top:56px}
+#root .qc .qt{font-family:var(--font-display);font-style:italic;font-weight:var(--display-weight);font-size:90px;line-height:1.02;letter-spacing:-0.01em;color:var(--heading)}
+#root .qc .by{display:flex;align-items:center;gap:16px;margin-top:48px}
 #root .qc .by .hair{position:relative;width:48px;flex:none}
+#root .qc .by .mono{letter-spacing:.06em;color:var(--heading)}
 #root .seam{left:240px;top:1000px;width:900px;height:760px;opacity:.4}
 </style>
 <div id="root" data-composition-id="mb-quote-card" data-width="1080" data-height="1920" data-mb-duration="4">
@@ -71,11 +72,11 @@ const MB = (() => {
         { opacity: 1, y: 0, scale: 1, duration: o.d || B.motion.enter_s, ease: o.ease || B.motion.ease_arrive, stagger: o.stagger === undefined ? 0 : o.stagger },
         at);
     },
-    /* focus pull: already on screen at frame 0 (thumbnail-safe), then resolves. Long-tail ease-out, no scale(0). */
+    /* focus pull: already on screen and readable at frame 0 (thumbnail-safe: opacity 0.9, blur 3px), then resolves. Long-tail ease-out, no scale(0). */
     focus(tl, targets, at, o){
       o = o || {};
       tl.fromTo(targets,
-        { opacity: o.from === undefined ? 0.4 : o.from, y: o.y === undefined ? B.motion.enter_distance_px : o.y, filter: "blur(" + (o.blur || 14) + "px)" },
+        { opacity: o.from === undefined ? 0.9 : o.from, y: o.y === undefined ? B.motion.enter_distance_px : o.y, filter: "blur(" + (o.blur || 3) + "px)" },
         { opacity: 1, y: 0, filter: "blur(0px)", duration: o.d || B.motion.enter_s, ease: o.ease || B.motion.ease_arrive, stagger: o.stagger || 0 },
         at);
     },
@@ -100,11 +101,11 @@ const ws = MB.words(document.getElementById("qt"), P.quote);
 window.__timelines = window.__timelines || {};
 const tl = gsap.timeline({ paused: true });
 tl.fromTo("#seam", { opacity: 0.2 }, { opacity: 0.8, duration: 2.2, ease: BRAND.motion.ease_arrive }, 0);
-MB.focus(tl, "#qc", 0, { y: 32, blur: 14, d: 0.8, from: 0.5 });
-MB.focus(tl, "#mark", 0.1, { y: 10, blur: 8, d: 0.7 });
+MB.focus(tl, "#qc", 0, { y: 32, blur: 3, d: 0.8, from: 0.9 });
+MB.focus(tl, "#mark", 0.1, { y: 10, blur: 3, d: 0.7, from: 0.9 });
 MB.enter(tl, ws, 0.3, { stagger: 0.09, d: 0.75, y: 24, scale: 0.97 });
 MB.draw(tl, "#bh", 1.6, { d: 0.6 });
-MB.focus(tl, "#by", 1.7, { y: 10, blur: 4, d: 0.6 });
+MB.focus(tl, "#by", 1.7, { y: 10, blur: 3, d: 0.6, from: 0.9 });
 window.__timelines["mb-quote-card"] = tl;
 </script>
 </template>

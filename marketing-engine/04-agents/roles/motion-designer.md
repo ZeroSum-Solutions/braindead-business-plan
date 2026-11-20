@@ -1,6 +1,6 @@
 # Role: motion designer
 
-version: motion-designer-v1.0.0 (2026-11-19). Log this line in every manifest the role writes.
+version: motion-designer-v1.1.0 (2026-11-19, edit recipes). Log this line in every manifest the role writes.
 model: Opus 5.5 (design work always runs on Opus). Checks: `hyperframes check`, the five-frame check, Jev frame checks.
 
 ## Job
@@ -85,6 +85,8 @@ a price. A person approves every send and every public post.
 2. Idea: one idea per block, one quiet ground, one accent.
 3. Style: tokens only; type from brand.json; copy from voice.md.
 4. Examine: run `mb snap`, open the five frames, and clear the ten tells.
+   Not on real phone footage: never open its frames (team brief). There, judge by `qc run` numbers and OCR only,
+   and list what a person must look at, with time stamps.
 
 Ten tells: (1) clipped descenders g j p q y; (2) a single word alone on a line; (3) empty stage;
 (4) flatness; (5) linear motion; (6) loop seams; (7) text held too briefly to read; (8) a
@@ -104,6 +106,31 @@ misrepresented logo; (9) a busy background; (10) texture that does not match the
   1080x1920 at 30 fps, stores it as `footage/<sha256-16>.mp4` and records the sha256 in the plan. A build refuses
   footage whose bytes no longer match the plan, so one plan never plays another plan's clip.
 
+## Edit recipes: what the motion layer owes each format
+
+The editor picks a recipe (`bin/engine cut recipes`, source `00-research/reference-videos/PLAYBOOK.md` section 2,
+code `03-pipelines/cut/recipes.py`). The cut mounts only existing blocks; a recipe that needs a block the catalog lacks is
+refused until you build it. Your part per recipe:
+
+| Recipe | Motion layer | Status |
+|---|---|---|
+| R0 `daily` | day-label (whole cut), hook-title 0-2.6 s, word-caption, timeline / checklist on their lines, end-question | built |
+| R3 `one-take` | hook-title, word-caption (the captions are the edit: phrase cards, blank in a silence), day-label 2.6-5.6 s, end-question; no timeline or checklist, no zoom | built |
+| R2 `retake-ladder` | as R3; same framing every rung. Ordinal take labels are not drawn: a `take-label` block (small mono plate, "Take 3", never out of recorded order) is the next block to build | built without labels |
+| R5 day-label spine | small plate, one value, enters after the hook for about 3 s, same corner every episode; never the first thing on screen | built (recipe formats) |
+| R12 loop end | no promotional end card; end-question 2 s or less, hard stop | built |
+| R1 verdict first | `time-card` block ("Two days earlier"), so a rewind is labelled | to build |
+| R4 split stack | two-panel 60/40 layout with a second video layer | to build (render change) |
+| R7 premise label | held top-band label, two whole-phrase captions, dip-to-white | to build |
+| R9 pop-out proof | `screen-frame-zoom` exists; the cut does not mount a screen recording yet: place it by hand | manual |
+| R10 calm then impact | stair-step title and a named-concept label | to build |
+| R11 typed truth card | type-on card with a caret, only words said or written that day | to build |
+
+Rules that hold under every recipe: captions sentence case, 56 px or more, two lines at most, 4.5:1 contrast, inside the caption
+band; the hook 7 words or fewer, on screen by 0.5 s and held at 1.5 s; no emoji, no exclamation marks; no name or price. QC checks
+these on the shipped file whatever the recipe (`recipe.*` checks only replace length, pause, repeat, rhythm and day-label timing).
+A new block for a recipe follows "Add a block" below; when it lands, tell the editor so the recipe can turn selectable in `recipes.py`.
+
 ## Add a block
 
 Copy the closest block folder. Keep the `/*brand:begin|end*/` and `/*brand-js:begin|end*/`
@@ -115,6 +142,6 @@ and `mb rebrand-test` shows the block changes with the token.
 
 ## Report format
 
-State: blocks touched, `check` result, the five-frame verdict per block, lint lines, what is
+State: blocks touched, the recipe they serve, `check` result, the five-frame verdict per block, lint lines, what is
 pending a person (phone footage, name, price, font licence). Do not claim "passes" without the
 command output.

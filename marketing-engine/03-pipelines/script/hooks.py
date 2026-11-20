@@ -399,19 +399,12 @@ class Lanes:
 
     @classmethod
     def live(cls, handle, rehearsal: bool = False, scope: str = "2026-W48") -> "Lanes":
-        """Live lanes. DeepSeek is metered: it runs only when a person's SPEND approval for `scope` is live (checked once,
-        when the first call is made); otherwise `lanes.NotApproved` is raised and `run_day` uses Sonnet."""
-        state: dict = {}
+        """Live lanes. DeepSeek is metered: it runs only while a person's SPEND approval for `scope` is live, re-checked
+        before every call (never cached); otherwise `lanes.NotApproved` is raised and `run_day` uses Sonnet."""
 
         def deepseek(p, step):
-            if "approval" not in state:
-                try:
-                    state["approval"] = lanes.deepseek_approval(scope, rehearsal=rehearsal)
-                except lanes.NotApproved as exc:
-                    state["approval"] = exc
-            if isinstance(state["approval"], Exception):
-                raise state["approval"]
-            return lanes.deepseek_json(p, step=step, handle=handle, approval_id=state["approval"], rehearsal=rehearsal)
+            approval = lanes.deepseek_approval(scope, rehearsal=rehearsal)
+            return lanes.deepseek_json(p, step=step, handle=handle, approval_id=approval, rehearsal=rehearsal, scope=scope)
 
         return cls(
             sonnet=lambda p, step: lanes.sonnet_json(p, step=step, handle=handle),

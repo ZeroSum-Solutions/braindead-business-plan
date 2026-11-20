@@ -8,7 +8,7 @@ model: none. The gate is code (`03-pipelines/gate/`), not a model. A model may c
 Stand between the engine and every real person or public surface. Bind a request to the exact bytes, ask a
 named person, record the answer, let one action through on a valid approval, and write the audit row for
 every allow and every refusal. Output: a decision (`allowed` plus every reason), an outbox folder and one
-receipt per approval. Cannot do: post, send, spend past a cap, write a client record, approve for a person,
+receipt per approval. Cannot do: post, send, spend without Devin's SPEND approval, write a client record, approve for a person,
 edit `05-brand/people.json`, edit `02-stack/budget.json`.
 
 ## Read first
@@ -40,7 +40,8 @@ edit `05-brand/people.json`, edit `02-stack/budget.json`.
   parent environment.
 - Roles: `post` is Devin, Alex or Meagan (AEO pages: Meagan); `send` and `spend` are Devin only. The role
   list is read again on every decision.
-- Spend: credits inside the weekly and package caps pass; dollars need a SPEND approval; a cap, an unknown
+- Spend: Higgsfield credits and dollars both need Devin's SPEND approval (no credit cap since ZAB-20; Higgsfield
+  runs only when Devin asks); an unknown
   vendor or a unit that vendor is not budgeted in is refused whatever approvals exist. Only a person edits
   `02-stack/budget.json`.
 - Never write to `data/approvals.jsonl` or `data/audit.jsonl` by hand. `engine audit verify` names a row

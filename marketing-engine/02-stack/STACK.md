@@ -5,9 +5,10 @@ Model routing per step is in `04-agents/ROUTING.md` (package P10). A person chan
 Agents do not.
 
 Rule for every row: the first lane is a subscription or a local tool. A metered lane is a fallback
-and needs `budget.json` to list it. `api.anthropic.com` and `api.openai.com` are never used; the
-adapter `03-pipelines/_lib/models.py` refuses both hosts and strips billed keys from the child
-environment.
+and needs `budget.json` to list it. There is no BILLED use of `api.anthropic.com` or `api.openai.com`
+(no API key, no metered call). The subscription CLI routes (`claude -p`, `codex exec`, the :11455 and
+:11456 proxies) are allowed. The adapter `03-pipelines/_lib/models.py` refuses direct calls to both hosts
+and strips billed keys from the child environment.
 
 ## Runtime
 

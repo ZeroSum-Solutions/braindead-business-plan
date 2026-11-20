@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import concurrent.futures as cf
 import json
+import os
 import re
 import shutil
 from pathlib import Path
@@ -18,6 +19,8 @@ from _lib.hashing import sha256_file
 from . import common as cm
 from . import jev
 
+LOCAL_ONLY_ENV = jev.LOCAL_ONLY_ENV    # `engine cut --local-only`: no frame goes to the Jev API (real phone footage)
+LOCAL_ONLY_NOTE = "not asked: local-only run, no frame left this Mac; a person looks at every frame"
 FPS = 2
 JEV_EVERY = 6           # one frame in six (every 3 s) goes to Jev
 DENSE_FPS = 10          # a rescan around a mask looks at this rate, so a mask that is a frame short shows up
@@ -94,10 +97,19 @@ def line_hits(text: str) -> list[tuple[str, str]]:
     return out
 
 
-def scan(video: Path, work: Path, *, use_jev: bool = True, handle=None, runner=None, masks: list[dict] | None = None,
+def local_only() -> bool:
+    return os.environ.get(LOCAL_ONLY_ENV, "").strip() == "1"
+
+
+def scan(video: Path, work: Path, *, use_jev: bool | None = None, handle=None, runner=None, masks: list[dict] | None = None,
          dense: list[tuple[float, float]] | None = None) -> dict:
     """Scan one video. `masks` (from an earlier pass) are recorded as the reason a repeat scan is clean. `dense` is a list of
     (t0, t1) windows that are also scanned at 10 fps (the rescan around masks)."""
+    lo = local_only()
+    if use_jev is None:
+        use_jev = not lo
+    elif use_jev and lo:
+        raise cm.CutError("local-only run: the Jev image check would send frames off this Mac")
     work.mkdir(parents=True, exist_ok=True)
     frames = extract_frames(video, work / "scan-frames")
     dframes: list[tuple[float, Path]] = []
@@ -123,7 +135,7 @@ def scan(video: Path, work: Path, *, use_jev: bool = True, handle=None, runner=N
     with cf.ThreadPoolExecutor(max_workers=4) as ex:
         for r in ex.map(one, [(t, p, 1.0 / FPS) for t, p in frames] + [(t, p, 1.0 / DENSE_FPS) for t, p in dframes]):
             hits += r
-    jev_frames, jev_ok, jev_note, ps = 0, not use_jev, "not asked" if not use_jev else "", []
+    jev_frames, jev_ok, jev_note, ps = 0, not use_jev, (LOCAL_ONLY_NOTE if lo else "not asked") if not use_jev else "", []
     jev_expected = len(frames[::JEV_EVERY]) if use_jev else 0
     if use_jev:
         sample = frames[::JEV_EVERY]
@@ -159,7 +171,7 @@ def scan(video: Path, work: Path, *, use_jev: bool = True, handle=None, runner=N
     base_failed = [t for t in ocr_failed if t in ft]
     return {"schema": "redactions-v1", "video": video.name, "video_sha256": sha256_file(video), "duration_s": round(dur, 3), "fps": FPS,
             "frames": len(frames), "frames_expected": int(dur * FPS), "ocr_frames": len(frames) - len(base_failed),
-            "dense_frames": len(dframes), "jev_frames": jev_frames, "jev_expected": jev_expected, "jev_ok": jev_ok, "jev_note": jev_note,
+            "dense_frames": len(dframes), "jev_frames": jev_frames, "jev_expected": jev_expected, "jev_ok": jev_ok, "jev_note": jev_note, "local_only": lo,
             "jev_p": {f"{t:.1f}": round(p, 3) for t, p in ps},
             "hits": hits, "review": review, "masks": masks or [], "pending_masks": mask_plan(hits),
             "unmasked_hits": len(hits), "masked_hits": 0}
@@ -220,7 +232,7 @@ def dense_windows(masks: list[dict], margin: float = 0.5) -> list[tuple[float, f
     return [(a, b) for a, b in out]
 
 
-def mask_loop(clip: Path, work: Path, dst: Path, *, handle=None, runner=None, rounds: int = 3, use_jev: bool = True,
+def mask_loop(clip: Path, work: Path, dst: Path, *, handle=None, runner=None, rounds: int = 3, use_jev: bool | None = None,
               keep_audio: bool = False) -> tuple[Path, dict, list[dict], dict]:
     """Scan, mask, rescan the masked footage, and go again while the rescan still finds something (OCR can miss a frame
     of a stretch it read in the frames around it). Returns (footage to use, first scan, every mask used, last scan)."""

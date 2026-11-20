@@ -1,16 +1,20 @@
-"""I4 (ASTRA): an independent scorer read the evidence and scored the rubric. This check reads Astra's scorecard data block and
-its transcripts, tests that the scorecard is not stale (the outputs digest and the rubric SHA-256 equal what is on disk now),
-that each of its eight sections was a complete read-only gpt-6.2-astra session (RUBRIC I4; `astra.MODEL`) that never touched a verifier output, then
-compares Astra's total with the code's total over the other 98 points, row by row. It runs after every other check and writes
-the comparison with a reason for every difference to checks/I4-comparison.md."""
+"""I4: authenticated independent evidence reads, fresh all-or-nothing scores, and explained row-by-row comparisons."""
+import hashlib
 import json
 import re
+import shlex
+import shutil
+import subprocess
+import tempfile
 from pathlib import Path
 
-from verify import astra, codegate, index as idx, runner, vrubric
+from verify import astra, codegate, ctx as ctxmod, index as idx, runner, vrubric
 from _lib.hashing import sha256_file
 
 MODEL = "gpt-6.2-astra"       # RUBRIC I4 names GPT-6.2 Astra
+# Codex 0.170.0's Astra instructions_template, independently checked against its model catalogue.
+BUILTIN_SHA256 = "b311e82e86c45fc267d48e27e0fd14917be2ed01b4a7d1ce36bc16e69df80be9"
+TOOL_PATH = "/opt/homebrew/bin:/usr/bin:/bin"
 
 
 def _header(text):
@@ -19,47 +23,259 @@ def _header(text):
     return parts[1] if len(parts) == 3 else ""
 
 
-def _session_problems(root, txt):
-    """The stored Codex session is the trusted record (the repo transcript file is typed text a builder could edit): it ran in this
-    repository, and none of its own tool calls named or printed a verifier output."""
+def _evidence_path(value):
+    p = re.sub(r"(:\d+(?:-\d+)?|#.*)$", "", str(value).strip().strip("`"))
+    for alias, prefix in (("O/", "07-outputs/acceptance-01/"), ("A/", "08-audit/acceptance-01/")):
+        if p.startswith(alias):
+            p = prefix + p[2:]
+    if not p or Path(p).is_absolute() or ".." in Path(p).parts or Path(p).as_posix() != p:
+        raise ValueError("evidence must name a relative file")
+    return p
+
+
+def _snapshot(root, cwd):
+    """The launcher must retain a separate, link-free snapshot plus its path/SHA manifest for authentication."""
+    root, base = Path(root).resolve(), Path(cwd).resolve()
+    if base.is_relative_to(root) or root.is_relative_to(base):
+        raise ValueError("session needs a separate allowlisted evidence snapshot")
+    mp = base / "evidence-snapshot.json"
+    if not mp.is_file() or mp.is_symlink():
+        raise ValueError("no evidence snapshot manifest")
+    manifest = json.loads(mp.read_text(encoding="utf-8"))
+    files = manifest.get("files")
+    if manifest.get("schema") != "astra-evidence-v1" or not isinstance(files, dict) or "01-plan/RUBRIC.md" not in files:
+        raise ValueError("invalid evidence snapshot manifest")
+    actual = set()
+    for p in base.rglob("*"):
+        if p.is_symlink() or (p.is_file() and p.stat().st_nlink != 1):
+            raise ValueError("evidence snapshot contains a link")
+        if p.is_file() and p != mp:
+            actual.add(p.relative_to(base).as_posix())
+    if actual != set(files):
+        raise ValueError("evidence snapshot has missing or unlisted files")
+    for rel, sha in files.items():
+        if _evidence_path(rel) != rel:
+            raise ValueError("noncanonical snapshot path")
+        allowed = rel in ("01-plan/RUBRIC.md", "01-plan/SPEC.md", "README.md", ".gitignore", "assets/INDEX.json", astra.DECISIONS)
+        allowed |= any(rel.startswith(tree + "/") for tree in (*astra.EVIDENCE_TREES, "07-outputs/acceptance-01"))
+        denied = bool(set(Path(rel).parts) & (astra.GENERATED_DIRS | {"score.json", "scorecard.md", "astra-scorecard.md"}))
+        denied |= rel in ("07-outputs/acceptance-01/review.html", "07-outputs/acceptance-01/manifest.json")
+        if not allowed or denied or rel.startswith(astra.GENERATED_PREFIX) or rel.endswith(astra.GENERATED_SUFFIX):
+            raise ValueError("snapshot contains evidence outside the allowlist")
+        src, copy = root / rel, base / rel
+        if src.resolve() != src or not src.is_file() or sha256_file(copy) != sha:
+            raise ValueError("snapshot evidence is linked, missing or changed")
+        if rel == astra.RUNLOG:
+            raw = copy.read_bytes()
+            current = b"".join(src.read_bytes().splitlines(keepends=True)[:len(raw.splitlines())])
+            equal = raw == current
+        else:
+            equal = sha256_file(src) == sha
+        if not equal:
+            raise ValueError("snapshot evidence differs from the repository bytes")
+    return base, files
+
+
+def _read_args(pl, base):
+    """One literal command, without shell composition, expansion, or a cwd override."""
+    if pl.get("type") == "function_call" and pl.get("name") in ("exec_command", "functions.exec_command"):
+        raw = pl.get("arguments")
+    elif pl.get("type") == "custom_tool_call" and pl.get("name") == "exec":
+        m = re.fullmatch(r"text\(\(await tools\.exec_command\((\{.*\})\)\)\.output\);?", pl.get("input", "").strip(), re.S)
+        raw = m.group(1) if m else ""
+    else:
+        raise ValueError("session used a tool outside the evidence reader")
+    args = json.loads(raw)
+    if not isinstance(args, dict) or set(args) - {"cmd", "workdir", "shell", "login", "yield_time_ms", "max_output_tokens"}:
+        raise ValueError("unsupported evidence reader arguments")
+    if args.get("login") is not False or args.get("shell") != "/bin/sh" or Path(args.get("workdir", "")).resolve() != base:
+        raise ValueError("evidence reader must use a non-login shell in the snapshot")
+    cmd = args.get("cmd", "")
+    argv = shlex.split(cmd)
+    token = r'''(?:[A-Za-z0-9_./:=,+%@-]+|'[^']*'|"[^"$`\\]*")'''
+    if not argv or not re.fullmatch(token + r"(?:[ \t]+" + token + r")*", cmd):
+        raise ValueError("evidence command is not literal")
+    return argv
+
+
+def _read_call(pl, base, files):
+    """Supported protocol: cat, wc counts, jq field inspection, and offline ffprobe metadata."""
+    argv = _read_args(pl, base)
+    tool, args = Path(argv[0]).name, argv[1:]
+    executable = shutil.which(tool, path=TOOL_PATH)
+    if not executable or argv[0] not in (tool, executable, "/bin/cat", "/usr/bin/wc"):
+        raise ValueError("untrusted evidence reader executable")
+    if tool == "cat":
+        paths = args[1:] if args[:1] == ["--"] else args
+    elif tool == "wc":
+        while args and re.fullmatch(r"-[lcmw]+", args[0]):
+            args = args[1:]
+        paths = args[1:] if args[:1] == ["--"] else args
+    elif tool == "jq":
+        while args and args[0] in ("-c", "-r", "-e"):
+            args = args[1:]
+        if not args or not re.fullmatch(r"\.(?:[A-Za-z_]\w*)?(?:\.[A-Za-z_]\w*|\[\d*\])*(?:\s*\|\s*(?:length|keys|type))?", args[0]):
+            raise ValueError("unsupported jq inspection filter")
+        paths = args[1:]
+    elif tool == "ffprobe":
+        while len(args) > 1:
+            flag = args[0]
+            if flag in ("-show_format", "-show_streams", "-count_frames", "-count_packets"):
+                args = args[1:]
+            elif len(args) > 2 and ((flag in ("-v", "-loglevel") and args[1] == "error")
+                    or (flag in ("-of", "-print_format") and args[1] == "json")
+                    or (flag in ("-select_streams", "-show_entries") and re.fullmatch(r"[A-Za-z0-9_=,:]+", args[1]))):
+                args = args[2:]
+            else:
+                raise ValueError("unsupported ffprobe inspection option")
+        paths = args
+    else:
+        raise ValueError("unsupported evidence reader")
+    if not paths or any(p not in files for p in paths):
+        raise ValueError("command is not an allowlisted snapshot read")
+    return paths
+
+
+def _inspection(pl, base, paths):
+    """Reproduce bounded reads in a temporary copy. Counts/projections do not prove complete supporting reads."""
+    argv = _read_args(pl, base)
+    tool = Path(argv[0]).name
+    if tool == "cat":
+        return "".join((base / p).read_bytes().decode("utf-8") for p in paths), paths
+    argv[0] = shutil.which(tool, path=TOOL_PATH)
+    if tool == "ffprobe":
+        # No playlists, devices, nested protocols, external references, or report-file switches.
+        argv[1:1] = ["-protocol_whitelist", "file", "-format_whitelist",
+                     "mov,matroska,avi,wav,mp3,flac,ogg,png_pipe,jpeg_pipe,webp_pipe"]
+    with tempfile.TemporaryDirectory(prefix="i4-inspect-") as tmp:
+        for rel in paths:
+            dest = Path(tmp) / rel
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(base / rel, dest)
+        proc = subprocess.run(argv, cwd=tmp, env={"PATH": TOOL_PATH, "HOME": tmp, "TMPDIR": tmp, "LC_ALL": "C"},
+                              stdin=subprocess.DEVNULL, capture_output=True, timeout=120)
+    if proc.returncode or proc.stderr:
+        raise ValueError("evidence inspection could not be reproduced")
+    complete = ((tool == "ffprobe" and {"-show_format", "-show_streams"} <= set(argv)
+                 and not {"-show_entries", "-select_streams"} & set(argv)) or (tool == "jq" and "." in argv[1:]))
+    return proc.stdout.decode("utf-8"), paths if complete else []
+
+
+def _read_output(value):
+    if isinstance(value, list):                 # the exact exec wrapper above prints only Cmd.output
+        if (not value or any(not isinstance(v, dict) or v.get("type") != "input_text" or not isinstance(v.get("text"), str) for v in value)
+                or not re.fullmatch(r"Script completed\nWall time [\d.]+ seconds\nOutput:\n", value[0]["text"])):
+            raise ValueError("evidence read did not complete")
+        return "".join(v["text"] for v in value[1:])
+    if isinstance(value, str):
+        try:
+            value = json.loads(value)
+        except ValueError:
+            header, sep, body = value.partition("\nFinal output:\n")
+            if sep and "Process exited with code 0" in header and not re.search(r"truncat|running", header, re.I):
+                return body
+            raise ValueError("evidence read has no successful result")
+    if isinstance(value, dict) and type(value.get("exit_code")) is int and value["exit_code"] == 0 and not value.get("truncated"):
+        return value.get("output")
+    raise ValueError("evidence read failed or was truncated")
+
+
+def _session_records(txt):
     m = re.search(r"^session id:\s*([0-9a-f-]{36})\s*$", txt[:4000], re.M)
     if not m:
-        return ["no session id"]
+        raise ValueError("no session id")
     base = codegate._sessions_dir()
     hits = sorted(base.glob(f"*/*/*/rollout-*-{m.group(1)}.jsonl")) if base.is_dir() else []
     if len(hits) != 1:
-        return ["session not in the store"]
-    cwd, bad, calls = None, [], 0
+        raise ValueError("session not in the store")
+    with hits[0].open(encoding="utf-8") as fh:
+        for ln in fh:
+            yield json.loads(ln)
+
+
+def _extra_instructions(value):
+    if isinstance(value, dict):
+        return any(((key == "instructions" or key.endswith("_instructions")) and item not in (None, ""))
+                   or _extra_instructions(item) for key, item in value.items())
+    return isinstance(value, list) and any(_extra_instructions(item) for item in value)
+
+
+def _prompt_problems(root, txt, ids):
+    """Only the canonical section prompt is approved; metadata and resumed history cannot supply instructions."""
     try:
-        with hits[0].open(encoding="utf-8") as fh:
-            for ln in fh:
-                try:
-                    r = json.loads(ln)
-                except ValueError:
-                    continue
-                pl = r.get("payload") or {}
-                if r.get("type") == "session_meta":
-                    cwd = pl.get("cwd")
-                elif r.get("type") == "response_item" and pl.get("type") in ("custom_tool_call", "function_call", "local_shell_call"):
-                    calls += 1
-                    body = json.dumps(pl, ensure_ascii=False)
-                    if astra._FORBID_CMD.search(body) or any(f in body for f in astra.FORBIDDEN):
-                        bad.append(body[:140])
-                elif r.get("type") == "response_item" and str(pl.get("type") or "").endswith("_output"):
-                    out = pl.get("output")                              # what a tool printed back: a verifier output that reached the session through a search
-                    out = out if isinstance(out, str) else json.dumps(out, ensure_ascii=False)
-                    if any(astra._FORBID_OUT.search(ln) for ln in out.replace("\\n", "\n").splitlines()):
-                        bad.append("tool output: " + out[:120])
-    except OSError as exc:
-        return [f"session unreadable: {exc}"]
-    out = []
-    if not cwd or Path(cwd).resolve() != Path(root).resolve():
-        out.append(f"the session ran in {cwd!r}, not this repository")
-    if calls == 0:
-        out.append("the session made no tool calls: nothing was read from the evidence")
-    if bad:
-        out.append(f"the stored session's own tool calls touched a verifier output: {bad[:1]}")
-    return out
+        prompt = astra.PROMPT.format(rows=astra._rows_text(vrubric.load(root), ids))
+        messages, events, reading = 0, 0, False
+        for r in _session_records(txt):
+            pl = r.get("payload") or {}
+            if r.get("type") in ("session_meta", "turn_context"):
+                if r.get("type") == "session_meta" and pl.get("base_instructions") not in (None, ""):
+                    builtin = pl["base_instructions"]
+                    if (not isinstance(builtin, dict) or set(builtin) != {"text"} or not isinstance(builtin["text"], str)
+                            or pl.get("cli_version") != "0.170.0"
+                            or hashlib.sha256(builtin["text"].encode()).hexdigest() != BUILTIN_SHA256):
+                        raise ValueError("unrecognised Codex built-in instructions")
+                    pl = {k: v for k, v in pl.items() if k != "base_instructions"}
+                if _extra_instructions(pl):
+                    raise ValueError("unapproved instruction metadata")
+            elif r.get("type") == "compacted":
+                raise ValueError("compacted instruction history cannot be authenticated")
+            elif r.get("type") == "response_item":
+                if pl.get("type") == "message":
+                    if pl.get("role") not in ("user", "assistant"):
+                        raise ValueError("unapproved instruction role")
+                    if pl.get("role") == "user":
+                        if reading or pl.get("content") != [{"type": "input_text", "text": prompt}]:
+                            raise ValueError("noncanonical user input")
+                        messages += 1
+                elif str(pl.get("type", "")).endswith("_call"):
+                    if messages != 1:
+                        raise ValueError("read without the canonical scoring prompt")
+                    reading = True
+            elif r.get("type") == "event_msg" and pl.get("type") == "user_message":
+                if reading or pl.get("message") != prompt or any(pl.get(k) for k in ("images", "local_images", "text_elements")):
+                    raise ValueError("additional user input")
+                events += 1
+        if messages != 1 or events > 1:
+            raise ValueError("scoring needs exactly one canonical user prompt")
+    except (OSError, ValueError, TypeError, KeyError, AttributeError):
+        return ["session lacks a single authenticated canonical scoring prompt without supplemental instructions or compacted history"]
+    return []
+
+
+def _session_problems(root, txt):
+    """Validate reads in the authenticated session store, never the editable transcript's claimed tool history."""
+    base, files, pending, read = None, {}, {}, set()
+    try:
+        for r in _session_records(txt):
+            pl = r.get("payload") or {}
+            if r.get("type") == "session_meta":
+                base, files = _snapshot(root, pl.get("cwd"))
+            elif r.get("type") == "turn_context":
+                if pl.get("model") != MODEL or (pl.get("sandbox_policy") or {}).get("type") != "read-only":
+                    raise ValueError("every scorer turn must use Astra read-only")
+            elif r.get("type") == "response_item" and str(pl.get("type", "")).endswith("_call"):
+                cid = pl.get("call_id")
+                if base is None or not cid or cid in pending:
+                    raise ValueError("unbound evidence read")
+                pending[cid] = (pl, _read_call(pl, base, files))
+            elif r.get("type") == "response_item" and str(pl.get("type", "")).endswith("_output"):
+                call = pending.pop(pl.get("call_id"), None)
+                if call is None:
+                    raise ValueError("unbound evidence output")
+                expected, complete = _inspection(call[0], base, call[1])
+                if _read_output(pl.get("output")) != expected:
+                    raise ValueError("stored output does not prove a complete snapshot read")
+                read.update(complete)
+        if base is None or pending or "01-plan/RUBRIC.md" not in read:
+            raise ValueError("no completed stored read of the rubric")
+        answer = astra.parse_answer(astra.final_answer(txt)) or {}
+        for row in answer.get("rows", []):
+            cited = {_evidence_path(p) for p in row.get("evidence", [])}
+            if len(cited) < 2 or not cited <= read:
+                raise ValueError("a row cites supporting evidence without completed stored reads")
+    except (OSError, ValueError, TypeError, KeyError, AttributeError, subprocess.SubprocessError):
+        return ["session lacks verified rubric/supporting reads confined to an allowlisted evidence snapshot"]
+    return []
 
 
 _EV = {}
@@ -101,6 +317,7 @@ def transcript_problems(root, name, ids, t, now):
     if not ok_s:
         why.append(f"not an authenticated {MODEL} session: {why_s}")
     if ok_s:
+        why += _prompt_problems(root, text, ids)
         why += _session_problems(root, text)
     bad = astra.independence(text)
     if bad:
@@ -109,9 +326,12 @@ def transcript_problems(root, name, ids, t, now):
     if "tokens used" not in tail:
         why.append("the session did not finish (no `tokens used` after the last message)")
     ans = astra.parse_answer(tail)
-    got = {str(r.get("id")) for r in (ans or {}).get("rows") or [] if isinstance(r, dict)}
-    if not ans or set(ids) - got:
-        why.append(f"the final answer lacks rows {sorted(set(ids) - got)[:6] if ans else 'all (no JSON answer)'}")
+    answer_rows = (ans or {}).get("rows") or []
+    got = [r.get("id") for r in answer_rows if isinstance(r, dict) and isinstance(r.get("id"), str)]
+    if len(got) != len(answer_rows) or len(got) != len(set(got)) or set(got) - set(ids):
+        why.append("the final answer has duplicate, unexpected or malformed row IDs")
+    if not ans or set(ids) - set(got):
+        why.append(f"the final answer lacks rows {sorted(set(ids) - set(got))[:6] if ans else 'all (no JSON answer)'}")
     rc = astra._read_receipt(root, name)
     if rc.get("exit") != 0:
         why.append(f"runner receipt exit {rc.get('exit')!r} (needs a recorded 0)")
@@ -122,25 +342,36 @@ def transcript_problems(root, name, ids, t, now):
     return why
 
 
-def _record_stale(root, rid, rec):
-    """A persisted code record is usable only when it was made from today's check file and today's input bytes."""
-    try:
-        cf = Path(root) / f"08-audit/checks/{rid}.py"
-        if (rec.get("code_gate") or {}).get("check_sha256") != sha256_file(cf):
-            return True
-        if rec.get("passed") is True:                  # a cached pass is read only while the live CODE gate of its check file and the core are valid now
-            if not codegate.check_record(root, rid, f"08-audit/checks/{rid}.py").ok or not codegate.check_core(root).ok:
-                return True
-        inputs = rec.get("inputs")
-        if not isinstance(inputs, dict) or not inputs:          # a record that names no input bytes cannot be tied to today's files
-            return True
-        for path, sha in inputs.items():
-            p = Path(path) if Path(path).is_absolute() else Path(root) / path
-            if not p.is_file() or sha256_file(p) != sha:
-                return True
-    except (OSError, TypeError, ValueError):
-        return True
-    return False
+def _code_results(ctx, rows):
+    """Trust only this runner's in-memory results. Re-run missing checks in an isolated copy; never load saved points."""
+    results = {r.id: rec for r in rows if r.id != astra.SELF and isinstance(rec := ctx.shared.results.get(r.id), dict)
+               and rec.get("id") == r.id and rec.get("run_id") == ctx.shared.run_id}
+    missing = [r for r in runner.order(rows, None) if r.id != astra.SELF and r.id not in results]
+    rerun = []
+    if missing:
+        core = codegate.check_core(ctx.root)
+        for row in missing:
+            gate = codegate.check_record(ctx.root, row.id, f"08-audit/checks/{row.id}.py")
+            if core.ok and gate.ok:
+                rerun.append(row)
+            else:
+                results[row.id] = {"passed": False, "blocker": f"CODE gate: {core.reason if not core.ok else gate.reason}"}
+    if rerun:
+        with tempfile.TemporaryDirectory(prefix="i4-code-") as tmp:
+            root = Path(tmp) / "engine"
+            shutil.copytree(ctx.root, root, ignore=shutil.ignore_patterns(".git", "__pycache__", "*.pyc", ".pytest_cache", ".venv", "node_modules"))
+            shared = ctxmod.Shared(root, ctx.shared.run_id + "-i4", ctx.shared.acceptance)
+            shared.rows, shared.write, shared.results = rows, False, dict(results)
+            shared.dec = {}                     # a standalone comparison cannot inherit unverified human approvals
+            try:
+                for row in rerun:
+                    rec = runner.run_check(shared, row, core_ok=core.ok, core_reason=core.reason, started=runner.utc(), write=False)
+                    shared.results[row.id] = results[row.id] = rec
+            finally:
+                shared.close()
+    return {r.id: dict(results[r.id], passed=(passed := results[r.id].get("passed") is True and not results[r.id].get("waiting_on_person")),
+                       points=r.weight if passed and r.kind == "row" else 0)
+            for r in rows if r.id != astra.SELF and r.id in results}, len(rerun)
 
 
 def run(ctx):
@@ -169,36 +400,26 @@ def run(ctx):
     tbad = {k: v for k, v in tbad.items() if v}
     shas = [(tx.get(k) or {}).get("sha256") for k in astra.SECTIONS]
     parts.append((f"the 8 Astra sections are exactly the section ids, each its own transcript file, and each transcript's own bytes show a complete {MODEL} session in the read-only sandbox, "
-                  "a recorded exit 0, no command or output that touched a verifier output, and an answer for every row of its section (the scorecard's flags are not trusted)",
+                  "a recorded exit 0, stored reads of the rubric and every cited supporting file confined to an allowlisted snapshot, and an answer for every row of its section (the scorecard's flags are not trusted)",
                   set(tx) == set(astra.SECTIONS) and len(set(shas)) == len(shas) and not tbad and not data.get("missing") and not data.get("problems"),
                   f"keys {sorted(set(tx) ^ set(astra.SECTIONS)) or 'ok'}; distinct {len(set(shas))}/{len(shas)}; "
                   f"{'; '.join(f'{k}: {v[:3]}' for k, v in list(tbad.items())[:4]) or 'transcripts ok'}; missing rows {data.get('missing')}; problems {(data.get('problems') or [])[:3]}"))
+    if tbad:
+        return ctx.all_of(parts)
     rows = list(getattr(ctx.shared, "rows", None) or vrubric.load(root))
     expected = [r.id for r in rows if r.id != astra.SELF]
     arows = data.get("rows") or {}
     nojudge = [i for i in expected if not (isinstance(arows.get(i), dict) and arows[i].get("status") in astra.STATUSES and str(arows[i].get("reason") or "").strip())]
     parts.append(("Astra gave a judgment (pass, fail or waiting, with a reason) for every rubric row except I4, rebuilt from the transcripts",
                   bool(expected) and not nojudge, f"{len(expected) - len(nojudge)} of {len(expected)} rows judged; none for {nojudge[:8]}"))
-    results = dict(getattr(ctx.shared, "results", None) or {})
-    loaded = []
-    for i in expected:
-        if i not in results:            # a standalone `engine verify I4` has no other records in memory: use the persisted ones
-            f = ctx.A / "checks" / f"{i}.json"
-            try:
-                results[i] = json.loads(f.read_text(encoding="utf-8"))
-                loaded.append(i)
-            except (OSError, ValueError):
-                pass
-    stale = [i for i in loaded if _record_stale(root, i, results[i])]     # a record read from disk must belong to today's check file and inputs
-    for i in stale:
-        results.pop(i, None)
+    results, reran = _code_results(ctx, rows)
     nocode = [i for i in expected if i not in results]
     cmp = astra.compare({k: v for k, v in results.items() if k in expected}, data, rows)
     gap = abs(cmp["code"] - cmp["astra"])
     parts.append(("Astra's total is within 2 points of the code total over the same 98 points, with a code record for every row",
                   cmp["rows"] == len(expected) and not nocode and not nojudge and gap <= 2,
-                  f"code {cmp['code']}, Astra {cmp['astra']}, gap {gap}, {cmp['rows']} rows; no usable code record for {nocode[:6]}; {len(loaded) - len(stale)} fresh code records read from disk; stale {stale[:6]}"))
-    parts.append(("every row where the two disagree carries a reason from the code record and Astra's own reason (written to checks/I4-comparison.md)", not cmp["unexplained"], f"{len(cmp['differences'])} differences; unexplained {cmp['unexplained']}"))
+                  f"code {cmp['code']}, Astra {cmp['astra']}, gap {gap}, {cmp['rows']} rows; no usable code record for {nocode[:6]}; {reran} missing checks rerun in a temp copy"))
+    parts.append(("every row where the two disagree carries a reason from the code record and Astra's own reason (included in this check's comparison record)", not cmp["unexplained"], f"{len(cmp['differences'])} differences; unexplained {cmp['unexplained']}"))
     parts.append(("no criterion Astra marks failed is marked passed by code", not cmp["violations"], f"{cmp['violations'][:4]}"))
     # the Astra total in the scorecard equals the sum of its own row statuses
     sum_rows = sum(r.weight for r in rows if r.kind == "row" and r.id != astra.SELF and (data.get("rows", {}).get(r.id) or {}).get("status") == "pass")
@@ -212,15 +433,4 @@ def run(ctx):
                        {"rows": {"Z3": {"status": "fail", "reason": "r"}, "Z4": {"status": "pass", "reason": "r"}}}, fake3)
     g3 = abs(p3["code"] - p3["astra"])
     parts.append(("planted: a code total 5 against an Astra total 2 gives a gap of 3, which the 2-point bar rejects", g3 == 3 and not g3 <= 2, f"planted gap {g3}"))
-    # write the comparison (not on a dry run: the runner passes write=False and the acceptance tree stays untouched)
-    lines = ["# Code score against Astra", "", f"Code {cmp['code']}, Astra {cmp['astra']} (over the 98 points that exclude I4). Gap {gap}.", "",
-             "| ID | Code pts | Astra pts | Why the code row is not the same | Astra's reason |", "|---|---|---|---|---|"]
-    for d in cmp["differences"]:
-        lines.append(f"| {d['id']} | {d['code_points']} | {d['astra_points']} | {d['why_code'].replace('|', '/')} | {d['why_astra'].replace('|', '/')} |")
-    if not cmp["differences"]:
-        lines.append("| none | | | | |")
-    if getattr(ctx.shared, "write", False):
-        (ctx.A / "checks").mkdir(parents=True, exist_ok=True)
-        (ctx.A / "checks" / "I4-comparison.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-        ctx.art(ctx.A / "checks" / "I4-comparison.md")       # an artefact of this check, listed in the review index
-    return ctx.all_of(parts)
+    return ctx.all_of(parts, comparison=cmp)

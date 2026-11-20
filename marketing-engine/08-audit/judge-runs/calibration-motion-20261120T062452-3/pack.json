@@ -1,0 +1,25 @@
+{
+  "brief_sha256": "a3c0ec38f301e778bc26f5dc682eb8cace53ebc1da51c033627921744c60de6a",
+  "created_at": "2026-11-20T06:24:52.809Z",
+  "expected_judges": [
+    {
+      "family": "openai",
+      "judge": "sol"
+    }
+  ],
+  "item_count": 6,
+  "judge_pack_sha256": {
+    "sol": "26aad2156915f124748468f3c12a8b4043b7fb5914a36a4416dde147dcbedec8"
+  },
+  "key_commitment": "17fb15fe4ea68a9bec5a44519faeb58e0574861be6b760272af747e69cf8a8be",
+  "kind": "calibration",
+  "lint": {
+    "findings": 0,
+    "ok": true,
+    "terms_checked": 52
+  },
+  "modality": "frames",
+  "pack_id": "calibration-motion-32bf97fd",
+  "redactions": 0,
+  "type": "motion"
+}

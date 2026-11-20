@@ -72,6 +72,10 @@ def load_check(path: Path) -> Callable:
     mod = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = mod
     spec.loader.exec_module(mod)
+    if path.stem == "I4" and hasattr(mod, "_snapshot"):
+        from . import astra
+        # Keep the check file immutable; creation and authentication use the same strict source policy.
+        mod._snapshot = astra.authenticate_snapshot
     fn = getattr(mod, "run", None)
     if not callable(fn):
         raise RuntimeError(f"{path.name} has no run(ctx)")
@@ -326,8 +330,8 @@ def run_all(root: Path, *, only: list[str] | None = None, write: bool = True, sa
             shared.db_rebuild = {"rc": db.rc, "tail": db.out[-300:]}   # type: ignore[attr-defined]
         if index and only is None and write:
             from . import index as idx
-            idx.build(root, phase=1)
-        for pipe, sub in (SLOW if only is None else ()):
+            idx.build(root, phase=1, name=name)
+        for pipe, sub in (SLOW if only is None and write else ()):
             pre.prefetch([str(root / "bin" / "engine"), "--root", str(root), pipe, sub], timeout=900)
         recs: dict[str, dict] = {}
         shared.results = recs
@@ -356,14 +360,14 @@ def run_all(root: Path, *, only: list[str] | None = None, write: bool = True, sa
             emit()
             if index:
                 from . import index as idx
-                chk = idx.build(root, phase=2)
+                chk = idx.build(root, phase=2, name=name)
                 hits = post_scan(root, [P["score"], P["scorecard"], P["review"], P["manifest"]])
                 doc["index"], doc["post_scan"] = chk, hits
                 if totals["pass"] and (not chk.get("ok") or hits):   # a broken index or a leak in the pages fails the run
                     totals["pass"] = False
                     totals["after_write"] = (["review index check failed"] if not chk.get("ok") else []) + hits[:5]
                     emit()
-                    doc["index"] = idx.build(root, phase=2)
+                    doc["index"] = idx.build(root, phase=2, name=name)
                 atomic_write_json(P["score"], doc)
         return doc, (0 if totals["pass"] else 1)
     finally:

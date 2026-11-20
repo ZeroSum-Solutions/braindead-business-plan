@@ -31,6 +31,8 @@ from pathlib import Path
 from _lib.atomic import atomic_write_bytes
 from _lib.hashing import canonical_json, sha256_file, sha256_json
 
+from .disposition_migrations import MIGRATED_DISPOSITIONS
+
 REVIEWS = "08-audit/reviews"
 CONFIRM = "08-audit/reviews/confirm"
 # review rounds outside P01..P12 whose rows live in the ledger; `<round>-fixes.md` updates them by id
@@ -130,13 +132,15 @@ def parse_fixes(text: str, package: str) -> list[dict]:
             else:
                 seq += 1
                 rid = f"{package}-{(sev or 'X')[0]}{raw_id}" if raw_id.isdigit() else f"{package}-{raw_id}"
-            rows.append({"id": rid, "package": package, "severity": sev or "WARN", "title": title[:240],
-                         "status": _status(verdict), "verdict": verdict[:60], "fix": (row.get("fix") or "")[:300]})
+            rows.append({"id": rid, "package": package, "severity": sev or "WARN", "title": title,
+                         "status": _status(verdict), "verdict": verdict[:60], "fix": (row.get("fix") or "")[:300],
+                         "disposition_sha256": sha256_json(row),
+                         **({"fingerprint": row["fingerprint"]} if "fingerprint" in row else {})})
             continue
         m = re.match(r"^([BWN])(\d+)\s+(.+?)\s+((?:CONFIRMED|PARTLY|PARTIAL|FALSE|REAL|FIXED)\b.*?)\.?\s*$", ln)
         if m:
             last_para = {"id": f"{package}-{m.group(1)}{int(m.group(2))}", "package": package, "severity": _SEV[m.group(1)],
-                         "title": m.group(3)[:240], "status": _status(m.group(4)), "verdict": m.group(4)[:60], "fix": ""}
+                         "title": m.group(3), "status": _status(m.group(4)), "verdict": m.group(4)[:60], "fix": ""}
             rows.append(last_para)
     # A table with no header row whose rows start with a finding id (`| B1 | text | VERDICT |`) is read as
     # id | finding | verdict | fix. A verdict that reads as fixed but records no fix stays open: the fix is the proof.
@@ -175,6 +179,43 @@ def sol_counts(root: Path, package: str) -> dict[str, int]:
         for m in _BULLET.finditer(final_answer(p.read_text(encoding="utf-8", errors="replace"))):
             n[m.group(1)] += 1
     return n
+
+
+_LOCATION = re.compile(r"([\w./-]+\.[\w-]+):(\d+)")
+
+
+def finding_fingerprint(severity: str, title: str) -> str:
+    """Stable identity from the reviewer's full finding, including locations and cause, without Markdown links."""
+    plain = re.sub(r"\[([^]]+)\]\([^)]*\)", r"\1", title)
+    return sha256_json({"severity": severity, "finding": re.sub(r"\s+", " ", plain).strip()})
+
+
+def _disposition_matches(row: dict, severity: str, title: str) -> bool:
+    fingerprint = finding_fingerprint(severity, title)
+    if "fingerprint" in row:
+        return row["fingerprint"] == fingerprint
+    migrated = MIGRATED_DISPOSITIONS.get(row["id"])
+    if migrated is not None:
+        return migrated == (fingerprint, row.get("disposition_sha256"))
+    return _same_finding(row["title"], title)
+
+
+def _same_finding(disposition: str, finding: str) -> bool:
+    """Require the same cause as well as matching primary locations when both are supplied.
+    Numbering and a shared file:line alone are not finding identity."""
+    a, b = _LOCATION.search(disposition), _LOCATION.search(finding)
+    if a and b:
+        ap, bp = a.group(1), b.group(1)
+        if a.group(2) != b.group(2) or not (ap == bp or ap.endswith("/" + bp) or bp.endswith("/" + ap)):
+            return False
+
+    def title(text):
+        text = re.sub(r"\[([^]]+)\]\([^)]*\)", r"\1", text)
+        text = _LOCATION.sub("", text, count=1)
+        text = re.sub(r"^[BWN]-?\d+\s+", "", text)
+        return re.sub(r"\s+", " ", text).strip(" .:*`[]").casefold()
+
+    return bool(title(disposition)) and title(disposition) == title(finding)
 
 
 def manifest_for(root: Path, rels: list[str]) -> tuple[dict[str, str], str]:
@@ -269,8 +310,9 @@ def parse_rerun(root: Path, package: str) -> list[dict]:
     for m in _BULLET.finditer(body):
         sev = m.group(1)
         n[sev] += 1
-        txt = re.sub(r"\]\([^)]*\)", "]", m.group(2)).replace("[", "", 1)
-        rows.append({"id": f"{package}R-{sev[0]}{n[sev]}", "package": package, "severity": sev, "title": txt[:240],
+        txt = re.sub(r"\[([^]]+)\]\([^)]*\)", r"\1", m.group(2))
+        rows.append({"id": f"{package}R-{sev[0]}{n[sev]}", "package": package, "severity": sev, "title": txt,
+                     "fingerprint": finding_fingerprint(sev, txt),
                      "status": "open", "verdict": "rerun finding, no fix recorded", "fix": "", "source": RERUNS[package]})
     return rows
 
@@ -293,9 +335,11 @@ def compile_findings(root: Path) -> list[dict]:
             out.extend(rr)
             rfx = root / REVIEWS / f"{pk}R-fixes.md"
             if rfx.is_file():
-                rids = {r["id"] for r in rr}
-                for r in parse_fixes(rfx.read_text(encoding="utf-8"), f"{pk}R"):
-                    if r["id"] in rids:
+                fixes = parse_fixes(rfx.read_text(encoding="utf-8"), f"{pk}R")
+                for r in fixes:
+                    candidates = [f for f in rr if f["severity"] == r["severity"] and _disposition_matches(r, f["severity"], f["title"])]
+                    if len(candidates) == 1 and candidates[0]["id"] == r["id"] and sum(f["id"] == r["id"] for f in fixes) == 1:
+                        r["fingerprint"] = candidates[0]["fingerprint"]
                         r["source"] = f"{REVIEWS}/{pk}R-fixes.md"
                         out.append(r)
         fx = root / REVIEWS / f"{pk}-fixes.md"
@@ -308,17 +352,34 @@ def compile_findings(root: Path) -> list[dict]:
             out.append({"id": f"{pk}-duplicate-{i.split('-', 1)[-1]}", "package": pk, "severity": "BLOCK", "status": "open",
                         "title": f"{pk}-fixes.md has {ids.count(i)} rows with the id {i}", "verdict": "duplicate disposition id",
                         "fix": "", "source": f"{REVIEWS}/{pk}-fixes.md"})
-        if pk not in RERUNS:                         # the builders number rows per severity or across all rows: count DISTINCT ids
-            for sev, n in sol_counts(root, pk).items():
-                have = len({r["id"] for r in got if r["severity"] == sev})
-                for k in range(have + 1, n + 1):
-                    out.append(_unaccounted(pk, sev, k, f"Sol listed {n} {sev}; {pk}-fixes.md has rows for {have} distinct ids"))
+        unaccounted = []
+        if pk not in RERUNS:
+            sol = root / REVIEWS / f"{pk}-sol.md"
+            bullets = list(_BULLET.finditer(final_answer(sol.read_text(encoding="utf-8", errors="replace")))) if sol.is_file() else []
+            matches: dict[int, list[str]] = {}
+            for r in got:
+                if r["id"] in dup:
+                    continue
+                candidates = [i for i, b in enumerate(bullets)
+                              if b.group(1) == r["severity"] and _disposition_matches(r, b.group(1), b.group(2))]
+                if len(candidates) == 1:
+                    matches.setdefault(candidates[0], []).append(r["id"])
+                    b = bullets[candidates[0]]
+                    r["fingerprint"] = finding_fingerprint(b.group(1), b.group(2))
+            matched = {i for i, ids in matches.items() if len(ids) == 1}
+            counts = {"BLOCK": 0, "WARN": 0, "NIT": 0}
+            for i, b in enumerate(bullets):
+                sev = b.group(1)
+                counts[sev] += 1
+                if i not in matched:
+                    unaccounted.append(_unaccounted(pk, sev, counts[sev], f"No disposition matches Sol's {sev} finding: {b.group(2)[:200]}"))
         for r in got:
             r["source"] = f"{REVIEWS}/{pk}-fixes.md"
             if r["id"] in TRACKED and r["severity"] == "BLOCK" and r["status"] in ("partial", "open"):
                 r["status"] = "tracked"
                 r["tracked_by"] = TRACKED[r["id"]]
             out.append(r)
+        out.extend(unaccounted)                      # a disposition cannot overwrite a synthetic open finding by reusing its id
     old = read(root)
     # a bad confirmation record is an open BLOCK; a missing one binds nothing and adds no row (the SOURCE_BINDING findings stay open)
     reviews = {r["package"]: r for r in out if r.get("kind") == "review"}

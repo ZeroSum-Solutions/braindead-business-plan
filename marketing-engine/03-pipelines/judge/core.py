@@ -784,7 +784,7 @@ def position_fraction(at: Any, ext: dict, *, for_last_third: bool = False) -> fl
                     low = txt.casefold()
                     hits = [f for w, f in _REGIONS if re.search(r"\b" + w, low)]
                     if not hits:
-                        raise PositionError("cite the region of the still (top, middle, bottom, a named element) or its frame")
+                        raise PositionError("cite the region of the still with one of these words in `at`: " + ", ".join(w for w, _ in _REGIONS) + " (you may add the element after it, e.g. \"bottom: the price line\"), or its frame")
                     if for_last_third and max(hits) < LAST_THIRD:
                         raise PositionError("a last-third citation on a still must point to its bottom third")
                     return max(hits) if for_last_third else hits[0]

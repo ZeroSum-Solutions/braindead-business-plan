@@ -15,6 +15,21 @@ from _lib.data import Store
 from gate import actions, core, envelope as E, identity, ledger, sinks
 
 REAL = paths.DEFAULT_ROOT
+
+
+# The real budget.json has no Higgsfield credit cap (BRIEF section 6) and holds every credit spend until Devin asks
+# (`higgsfield_needs_owner_request`). The cap and package mechanism tests still need caps to test, so a test root
+# writes them in explicitly and turns the owner-request hold off. The production rule itself is tested on the real
+# file in `_lib/tests/test_budget_policy.py` and `b5/test_b5_spend.py`.
+TEST_CREDIT_CAPS = {"higgsfield_weekly_credits": 300, "higgsfield_package_credits": 150,
+                    "higgsfield_needs_owner_request": False}
+
+
+def write_test_budget(src: Path, dest: Path) -> None:
+    import json as _json
+    b = _json.loads(src.read_text(encoding="utf-8"))
+    b["caps"].update(TEST_CREDIT_CAPS)
+    dest.write_text(_json.dumps(b, indent=2) + "\n", encoding="utf-8")
 CHANNEL = "C0CGC45FS2E"
 DEVIN, ALEX, MEAGAN, STRANGER, BOT_USER = "U0BUD0MBFBN", "U_ALEX_TEST", "U_MEAGAN_TEST", "U_STRANGER", "U0CFWUFG90X"
 
@@ -32,7 +47,7 @@ def slack_ts(dt: datetime, n: int = 0) -> str:
 
 
 class GateCase(unittest.TestCase):
-    """Each test gets an empty engine root with the real budget.json and a people.json that has test Slack IDs."""
+    """Each test gets an empty engine root with the real budget.json plus test credit caps and a people.json that has test Slack IDs."""
 
     def setUp(self) -> None:
         self._tmp = tempfile.TemporaryDirectory(prefix="gate-test-")
@@ -40,13 +55,16 @@ class GateCase(unittest.TestCase):
         self.root = Path(self._tmp.name).resolve()
         (self.root / "02-stack").mkdir()
         (self.root / "05-brand").mkdir()
-        shutil.copy(REAL / "02-stack" / "budget.json", self.root / "02-stack" / "budget.json")
+        write_test_budget(REAL / "02-stack" / "budget.json", self.root / "02-stack" / "budget.json")
         self.people = json.loads((REAL / "05-brand" / "people.json").read_text())
         for p in self.people["people"]:
             if p["id"] == "alex":
                 p["slack_user_id"] = ALEX
             if p["id"] == "meagan":
                 p["slack_user_id"] = MEAGAN
+        # the identity tests plant their own Slack replies, so the temp root always has the Slack carrier on: whether the real
+        # carrier is open today (carrier.json) is checked by the row itself, not by these fixtures
+        self.people["carriers"]["slack_thread"]["enabled"] = True
         self.write_people()
         self.store = Store(self.root)
         self.store.ensure_files()
@@ -54,10 +72,21 @@ class GateCase(unittest.TestCase):
         self.media.mkdir()
         (self.media / "video.mp4").write_bytes(b"VIDEO-BYTES-" + bytes(range(256)) * 8)
         (self.media / "cover.png").write_bytes(b"COVER-BYTES-" + bytes(range(100)))
+        self.write_release(self.media)
         self.t0 = now()
         self.card_n = 0
 
     # ---- files ----
+    @staticmethod
+    def write_release(folder: Path, *, video: str = "video.mp4", passed: bool = True, postable: bool = True) -> None:
+        """The finished-pack records gate/release.py reads beside a handed-off video: qc.json and manifest.json."""
+        from _lib.hashing import sha256_file
+        vsha = sha256_file(folder / video)
+        (folder / "qc.json").write_text(json.dumps({"passed": passed, "sha256": vsha}), encoding="utf-8")
+        (folder / "manifest.json").write_text(json.dumps({
+            "qc": {"passed": passed, "file": "qc.json", "sha256": sha256_file(folder / "qc.json"), "final_sha256": vsha},
+            "postable": postable, "postable_why": "test fixture"}), encoding="utf-8")
+
     def write_people(self) -> None:
         (self.root / "05-brand" / "people.json").write_text(json.dumps(self.people, indent=2), encoding="utf-8")
 

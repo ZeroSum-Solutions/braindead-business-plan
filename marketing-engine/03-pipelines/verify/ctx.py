@@ -129,7 +129,7 @@ class Cmd:
 
 
 class Shared:
-    """State shared by every check of one run: the command cache, the file hash cache, the prefetch pool."""
+    """State shared by every check of one run: the command cache and the prefetch pool."""
 
     def __init__(self, root: Path, run_id: str, acceptance: str = ACCEPT):
         if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,63}", str(acceptance)):
@@ -139,7 +139,6 @@ class Shared:
         self.acceptance = acceptance              # the --run name: A and O are derived from it, not fixed to acceptance-01
         self._cmds: dict[tuple, Future] = {}
         self._lock = threading.Lock()
-        self._shas: dict[tuple, str] = {}         # (path, inode, size, mtime_ns) -> sha256: a changed file is hashed again
         self.pool = ThreadPoolExecutor(max_workers=3, thread_name_prefix="verify-prefetch")
         self.results: dict[str, dict] = {}        # check id -> record, filled by the runner as checks finish
 
@@ -165,6 +164,11 @@ class Ctx:
     # ---- files -------------------------------------------------------------------------------------------
     def path(self, rel: str | Path) -> Path:
         p = Path(rel)
+        # Existing Day 1 checks call daylib.rel(v, name) without a context. Resolve that legacy prefix
+        # against this context's output folder, so a selected run never borrows acceptance-01 evidence.
+        legacy_day = Path("07-outputs/acceptance-01/day01")
+        if not p.is_absolute() and p.is_relative_to(legacy_day):
+            return self.O / "day01" / p.relative_to(legacy_day)
         return p if p.is_absolute() else self.root / p
 
     def rel(self, p: str | Path) -> str:
@@ -180,19 +184,8 @@ class Ctx:
         p = self.path(rel)
         if not p.is_file():
             return None
-        try:
-            st = p.stat()
-        except OSError:
-            return None
-        key = (str(p.resolve()), st.st_ino, st.st_size, st.st_mtime_ns)
-        with self.shared._lock:
-            if key in self.shared._shas:
-                h = self.shared._shas[key]
-                self.inputs[self.rel(p)] = h
-                return h
+        # Metadata can be restored after a same-size edit. Only the current bytes prove a manifest.
         h = sha256_file(p)
-        with self.shared._lock:
-            self.shared._shas[key] = h
         self.inputs[self.rel(p)] = h
         return h
 

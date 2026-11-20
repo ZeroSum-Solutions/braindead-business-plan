@@ -1,5 +1,6 @@
 """B5: the spend gate. A spend over a cap, to an unknown vendor, or in the wrong unit is refused whatever approvals
-exist; dollars need a Devin-only approval bound to the exact amount; credits inside the caps pass."""
+exist; dollars need a Devin-only approval bound to the exact amount. The real budget has no credit cap and holds Higgsfield
+for Devin's ask; the cap mechanism tests run on the test caps from gatelib."""
 from __future__ import annotations
 
 from datetime import timedelta
@@ -111,6 +112,38 @@ class SpendGate(GateCase):
         self.assertFalse(res["needs_approval"])
         self.assertEqual(len(self.spend_rows()), 1)
         self.assertEqual(self.writes("spend"), 1)
+
+    def use_real_budget(self):
+        import shutil
+        from gatelib import REAL
+        shutil.copy(REAL / "02-stack" / "budget.json", self.root / "02-stack" / "budget.json")
+
+    def test_real_budget_higgsfield_waits_for_devins_ask(self):
+        """BRIEF removed the credit cap; Higgsfield runs only when Devin asks (a Devin SPEND approval per job)."""
+        self.use_real_budget()
+        res = self.spend("higgsfield", "credits", 40, "cover set", package="P02", job_id="job1", cost_probe="cost 40",
+                         execute=True)
+        self.assertFalse(res["allowed"], res)
+        self.assertTrue(res["needs_approval"], res)
+        self.assertIn("only when Devin asks", " ".join(res["reasons"]))
+        self.assertEqual(len(self.spend_rows()), 0)
+        self.approve_spend("higgsfield", "credits", 40, "cover set", user=ALEX, package="P02", job_id="job1")
+        res = self.spend("higgsfield", "credits", 40, "cover set", package="P02", job_id="job1", cost_probe="cost 40",
+                         execute=True)
+        self.assertFalse(res["allowed"], "an approval from anyone but Devin does not count for spend")
+        self.assertEqual(self.approve_spend("higgsfield", "credits", 40, "cover set", package="P02",
+                                            job_id="job1")["status"], "recorded")
+        res = self.spend("higgsfield", "credits", 40, "cover set", package="P02", job_id="job1", cost_probe="cost 40",
+                         execute=True)
+        self.assertTrue(res["allowed"], res)
+        self.assertEqual(len(self.spend_rows()), 1)
+
+    def test_real_budget_has_no_numeric_credit_cap(self):
+        self.use_real_budget()
+        self.approve_spend("higgsfield", "credits", 400, "big b-roll batch", package="P02", job_id="jbig")
+        res = self.spend("higgsfield", "credits", 400, "big b-roll batch", package="P02", job_id="jbig",
+                         cost_probe="cost 400", execute=True)
+        self.assertTrue(res["allowed"], res)
 
     def test_credits_need_a_cost_probe_and_a_package(self):
         res = self.spend("higgsfield", "credits", 10, "x", package="P02", execute=True)

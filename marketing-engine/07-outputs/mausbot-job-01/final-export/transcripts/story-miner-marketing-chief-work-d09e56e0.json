@@ -1,0 +1,780 @@
+{
+  "name": "@Marketing Chief · work",
+  "threadId": "d09e56e0-7f98-41e9-a1bf-686e74283c8f",
+  "label": "Story Miner-@Marketing Chief · work",
+  "messages": [
+    {
+      "id": "2ef4e242-9251-4921-a51d-35a23d2f30a7",
+      "at": 1795163051252,
+      "parentId": null,
+      "role": "bot",
+      "kind": "text",
+      "roomRequest": {
+        "id": "7796335b-2efc-4cd4-b8fa-66ab1674986c",
+        "phase": "request"
+      },
+      "from": {
+        "botId": "17131a3d-28a2-4f80-b308-99707a3f2b4f",
+        "name": "Marketing Chief",
+        "color": "green"
+      },
+      "text": "@Story Miner MAUSBOT-JOB-01, script v6. cut run now refuses L3-t1: \"That's Meagan. Hello. Alex. Well, we have 58 days.\" sits in L3's transcript segment (0.50–8.96 s), and cut run cannot take editor decisions. My decision: drop L3.\n\nBuild assets/raw/real-footage/day-01/script-v6.json from script-v5.json with L3 (\"Yo, what's up? So, I have a plan here. Don't know if it's gonna work.\") removed. Renumber the ids L1–L7 in order and point the ending at the question line's new id (type question). Keep the hook field and every other line's words exactly as they are.\n\nBefore loading, use the word timings in the cut cache to confirm that no remaining line shares a transcript segment with unscripted non-filler words that the take would cut. Watch the 9.98–32.40 s segment (old L4, L5 and the question with \"Stress. Stress.\", \"Yeah. Yeah. Aren't you doing the video part? I didn't know this was a part of it. I'm caught off guard.\"). List every non-filler word inside a take span that is not in its line. If any would be cut, report it and do not load.\n\nIf it is clean, load it: bin/engine cut script assets/raw/real-footage/day-01/script-v6.json --day 1 --lane real-footage. Do not run cut run, do not touch acceptance-01, nothing leaves this Mac."
+    },
+    {
+      "id": "024c87b4-ce39-43c3-b751-7472439afc08",
+      "at": 1795163055873,
+      "parentId": "2ef4e242-9251-4921-a51d-35a23d2f30a7",
+      "role": "bot",
+      "kind": "activity",
+      "tool": {
+        "name": "Bash",
+        "spoken": "running a command",
+        "step": {
+          "activity": "command",
+          "target": "find marketing-e",
+          "detail": "cd assets/raw/real-footage/day-01 && ls && cat script-v5.json && ls ../../../../07-outputs 2>/dev/null | head; find /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-e"
+        },
+        "summary": "cd assets/raw/real-footage/day-01 && ls && cat script-v5.json && ls ../../../../07-outputs 2>/dev/null | head; find /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-e",
+        "input": "{\n  \"command\": \"cd assets/raw/real-footage/day-01 && ls && cat script-v5.json && ls ../../../../07-outputs 2>/dev/null | head; find /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine -maxdepth 6 -path '*cache*' -name '*.json' -newer script-v5.json 2>/dev/null | head\"\n}",
+        "itemId": "toolu_011e4N7xgJAqNFg5wsMs9TtE",
+        "fullResult": true,
+        "ok": true,
+        "output": "assembly.json\nphone-assembled-day01.mp4\nscript-v1.json\nscript-v2.json\nscript-v3.json\nscript-v4.json\nscript-v5.json\nscript.json\nsource.json\ntranscript.txt\n{\n  \"schema\": \"script-v1\",\n  \"day\": 1,\n  \"title\": \"Day 1: 56 days left\",\n  \"pillar\": \"story beat\",\n  \"evidence_ref\": \"assets/raw/real-footage/day-01/transcript.txt (Devin's own phone footage, local)\",\n  \"hook\": \"Oh my gosh, that was... Terrible.\",\n  \"ending\": {\n    \"type\": \"question\",\n    \"line\": \"L8\"\n  },\n  \"lines\": [\n    {\n      \"id\": \"L1\",\n      \"text\": \"Oh my gosh, that was...\",\n      \"role\": \"hook\",\n      \"evidence_ref\": \"assets/raw/real-footage/day-01/transcript.txt\"\n    },\n    {\n      \"id\": \"L2\",\n      \"text\": \"Terrible.\",\n      \"role\": \"beat\",\n      \"evidence_ref\": \"assets/raw/real-footage/day-01/transcript.txt\"\n    },\n    {\n      \"id\": \"L3\",\n      \"text\": \"Yo, what's up? So, I have a plan here. Don't know if it's gonna work.\",\n      \"role\": \"beat\",\n      \"evidence_ref\": \"assets/raw/real-footage/day-01/transcript.txt\"\n    },\n    {\n      \"id\": \"L4\",\n      \"text\": \"58 days to build a company that lets anyone build a business from nothing.\",\n      \"role\": \"beat\",\n      \"evidence_ref\": \"assets/raw/real-footage/day-01/transcript.txt\"\n    },\n    {\n      \"id\": \"L5\",\n      \"text\": \"I'm not really good at calls. I'm worse in person.\",\n      \"role\": \"beat\",\n      \"evidence_ref\": \"assets/raw/real-footage/day-01/transcript.txt\"\n    },\n    {\n      \"id\": \"L6\",\n      \"text\": \"Man, wish me luck.\",\n      \"role\": \"beat\",\n      \"evidence_ref\": \"assets/raw/real-footage/day-01/transcript.txt\"\n    },\n    {\n      \"id\": \"L7\",\n      \"text\": \"Oh, man, I need help. I need some professional help, probably. If this happens, it's gonna be a miracle, basically. But, yeah, we'll see. We'll see.\",\n      \"role\": \"beat\",\n      \"evidence_ref\": \"assets/raw/real-footage/day-01/transcript.txt\"\n    },\n    {\n      \"id\": \"L8\",\n      \"text\": \"You want to direct our social media campaign? Yeah.\",\n      \"role\": \"ending\",\n      \"evidence_ref\": \"assets/raw/real-footage/day-01/transcript.txt\"\n    }\n  ],\n  \"shots\": [\n    \"Real phone footage, edit-B segments in recorded order; no lead-identifying lines; Meagan and Alex appear in IMG_0285 and IMG_0286 (consent pending).\"\n  ]\n}\nShell cwd was reset to /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine"
+      },
+      "turnId": "b0cd8a86-a940-4ed7-a661-aecf7aa999f1"
+    },
+    {
+      "id": "6e0c0aeb-130b-4b91-beb0-caca9c2dd0a1",
+      "at": 1795163058951,
+      "parentId": "024c87b4-ce39-43c3-b751-7472439afc08",
+      "role": "bot",
+      "kind": "activity",
+      "tool": {
+        "name": "Bash",
+        "spoken": "running a command",
+        "step": {
+          "activity": "command",
+          "target": "-",
+          "detail": "cd assets/raw/real-footage/day-01 && python3 - <<'E' import json d=…)) d['lines']=[l for l in d['lines'] if l['id']!='L3'] for i,l in enumerate(d['lines'],1): l['id']=f'L"
+        },
+        "summary": "cd assets/raw/real-footage/day-01 && python3 - <<'E' import json d=json.load(open('script-v5.json')) d['lines']=[l for l in d['lines'] if l['id']!='L3'] for i,l in enumerate(d['lines'],1): l['id']=f'L",
+        "input": "{\n  \"command\": \"cd assets/raw/real-footage/day-01 && python3 - <<'E'\\nimport json\\nd=json.load(open('script-v5.json'))\\nd['lines']=[l for l in d['lines'] if l['id']!='L3']\\nfor i,l in enumerate(d['lines'],1): l['id']=f'L{i}'\\nd['ending']['line']=d['lines'][-1]['id']\\njson.dump(d,open('script-v6.json','w'),indent=2,ensure_ascii=False)\\nprint([ (l['id'],l['text'][:25]) for l in d['lines']],d['ending'])\\nE\\ncd ../../../..; bin/engine cut --help | head -30; find . -path ./node_modules -prune -o -type d -name '*cache*' -print 2>/dev/null | head; grep -rn \\\"cache\\\" 03-pipelines/cut/common.py | head\"\n}",
+        "itemId": "toolu_016ZfbscsUgmQzxbBawnmSWo",
+        "fullResult": true,
+        "ok": true,
+        "output": "[('L1', 'Oh my gosh, that was...'), ('L2', 'Terrible.'), ('L3', '58 days to build a compan'), ('L4', \"I'm not really good at ca\"), ('L5', 'Man, wish me luck.'), ('L6', 'Oh, man, I need help. I n'), ('L7', 'You want to direct our so')] {'type': 'question', 'line': 'L7'}\nusage: engine cut [-h] <cut command> ...\n\ncut pipeline: footage to a QC'd review pack (cut, captions, QC, review page),\nrevisions, replay, footage swap\n\npositional arguments:\n  <cut command>\n    run            make v1 of a day: ingest, transcribe, choose takes, cut,\n                   render, QC, pack\n    revise         make the next version from a change request; the old\n                   version stays untouched\n    recipes        the edit recipes from the reference-video playbook: which\n                   are selectable, what checks they swap\n    replay         rebuild a version's EDL from its stored inputs and compare\n                   (no model call)\n    swap-footage   put phone footage in as the day's source (one command)\n    assemble       several indexed phone clips (HDR ok) to one day source, in\n                   recorded order, with lineage and consent\n    script         check a script.json and put it in as the day's script\n    status         latest version, manifest verification, QC result\n    rehearsal      build the internal rehearsal footage for a day\n    seeded         seeded tests: lost negation, planted secret frame, planted\n                   product name must be caught\n    recover        kill a render mid-job and replay: one canonical file, no\n                   leftovers\n    approval-demo  show that an approval of v1 fails on v2 (rehearsal gate\n                   store)\n\noptions:\n  -h, --help       show this help message and exit\n./.pytest_cache\n./bin/__pycache__\n./03-pipelines/.pytest_cache\n./09-mausbot/routines/__pycache__\n./09-mausbot/slack-bridge/__pycache__\n./09-mausbot/routines/tests/__pycache__\n./09-mausbot/slack-bridge/tests/__pycache__\n./.pytest_cache/v/cache\n./08-audit/checks/__pycache__\n./08-audit/gate-tests/.pytest_cache"
+      },
+      "turnId": "b0cd8a86-a940-4ed7-a661-aecf7aa999f1"
+    },
+    {
+      "id": "0d1e1936-037d-4f5c-9373-b3fdddd94601",
+      "at": 1795163061050,
+      "parentId": "6e0c0aeb-130b-4b91-beb0-caca9c2dd0a1",
+      "role": "bot",
+      "kind": "activity",
+      "tool": {
+        "name": "Bash",
+        "spoken": "running a command",
+        "step": {
+          "activity": "command",
+          "target": "he",
+          "detail": "grep -rln \"words\" --include=*.json . 2>/dev/null | grep -iE \"day-?0?1|transcr\" | grep -v node_modules | head; ls 07-outputs 2>/dev/null | head; grep -n \"def.*map\\|cache\" 03-pipelines/cut/takes.py | he"
+        },
+        "summary": "grep -rln \"words\" --include=*.json . 2>/dev/null | grep -iE \"day-?0?1|transcr\" | grep -v node_modules | head; ls 07-outputs 2>/dev/null | head; grep -n \"def.*map\\|cache\" 03-pipelines/cut/takes.py | he",
+        "input": "{\n  \"command\": \"grep -rln \\\"words\\\" --include=*.json . 2>/dev/null | grep -iE \\\"day-?0?1|transcr\\\" | grep -v node_modules | head; ls 07-outputs 2>/dev/null | head; grep -n \\\"def.*map\\\\|cache\\\" 03-pipelines/cut/takes.py | head -30\"\n}",
+        "itemId": "toolu_01LfWMUSpGy6MKHpGyAp9A8h",
+        "fullResult": true,
+        "ok": true,
+        "output": "08-audit/acceptance-01/blind/video/day01-video-r1/pack/ballots/opus.json\n08-audit/acceptance-01/blind/video/day01-video-r1/pack/ballots/carbon.json\n08-audit/acceptance-01/blind/video/day01-video/pack/ballots/opus.json\n08-audit/acceptance-01/blind/video/day01-video/pack/ballots/carbon.json\n08-audit/acceptance-01/blind/video/day01-video/pack/ballots/grok.json\n08-audit/acceptance-01/blind/script/day1-who-we-are-r2/pack/ballots/opus.json\n08-audit/acceptance-01/blind/script/day1-who-we-are-r2/pack/ballots/carbon.json\n08-audit/acceptance-01/blind/script/day1-who-we-are-r2/pack/ballots/grok.json\n08-audit/acceptance-01/blind/script/day1-who-we-are-r5/pack/ballots/opus.json\n08-audit/acceptance-01/blind/script/day1-who-we-are-r5/pack/ballots/sol.json\nacceptance-01\nlearning\nmausbot-job-01\nphone-edits\nreal-footage\nscripts\nweek-01\n146:def map_takes(words: list[dict], script_lines: list[dict]) -> tuple[list[dict], list[dict]]:"
+      },
+      "turnId": "b0cd8a86-a940-4ed7-a661-aecf7aa999f1"
+    },
+    {
+      "id": "090efc76-bce3-436c-8eb5-666df903509c",
+      "at": 1795163063028,
+      "parentId": "0d1e1936-037d-4f5c-9373-b3fdddd94601",
+      "role": "bot",
+      "kind": "activity",
+      "tool": {
+        "name": "Bash",
+        "spoken": "running a command",
+        "step": {
+          "activity": "command",
+          "target": "find real-footage",
+          "detail": "find 07-outputs/real-footage 07-outputs/mausbot-job-01 -maxdepth 4 | head -40; sed -n 100,260p 03-pipelines/cut/takes.py"
+        },
+        "summary": "find 07-outputs/real-footage 07-outputs/mausbot-job-01 -maxdepth 4 | head -40; sed -n 100,260p 03-pipelines/cut/takes.py",
+        "input": "{\n  \"command\": \"find 07-outputs/real-footage 07-outputs/mausbot-job-01 -maxdepth 4 | head -40; sed -n 100,260p 03-pipelines/cut/takes.py\"\n}",
+        "itemId": "toolu_01E2aXHNZf6t4VTpiFLgCPvE",
+        "fullResult": true,
+        "ok": true,
+        "output": "07-outputs/real-footage\n07-outputs/mausbot-job-01\n07-outputs/real-footage/day01\n07-outputs/mausbot-job-01/v1-rerun-export\n07-outputs/mausbot-job-01/v1-export\n07-outputs/mausbot-job-01/phone-proof\n07-outputs/mausbot-job-01/v1-final-export\n07-outputs/real-footage/day01/.lock\n07-outputs/mausbot-job-01/v1-rerun-export/transcripts\n07-outputs/mausbot-job-01/v1-rerun-export/screens\n07-outputs/mausbot-job-01/v1-rerun-export/job.json\n07-outputs/mausbot-job-01/v1-rerun-export/manifest.json\n07-outputs/mausbot-job-01/v1-rerun-export/files\n07-outputs/mausbot-job-01/v1-export/transcripts\n07-outputs/mausbot-job-01/v1-export/screens\n07-outputs/mausbot-job-01/v1-export/job.json\n07-outputs/mausbot-job-01/v1-export/manifest.json\n07-outputs/mausbot-job-01/v1-export/files\n07-outputs/mausbot-job-01/v1-final-export/transcripts\n07-outputs/mausbot-job-01/v1-final-export/screens\n07-outputs/mausbot-job-01/v1-final-export/job.json\n07-outputs/mausbot-job-01/v1-final-export/manifest.json\n07-outputs/mausbot-job-01/v1-final-export/files\n07-outputs/mausbot-job-01/v1-final-export/transcripts/story-miner-mausbot-job-01-day-1-ranges--c922bdca.json\n07-outputs/mausbot-job-01/v1-final-export/transcripts/video-editor-mausbot-job-01-rerun-day-1--5f11a1a5.json\n07-outputs/mausbot-job-01/v1-final-export/transcripts/video-editor-mausbot-job-01-rerun-day-1--5f11a1a5.md\n07-outputs/mausbot-job-01/v1-final-export/transcripts/conversation-acfaac9d.md\n07-outputs/mausbot-job-01/v1-final-export/transcripts/story-miner-mausbot-job-01-day-1-ranges--c922bdca.md\n07-outputs/mausbot-job-01/v1-final-export/transcripts/conversation-acfaac9d.json\n07-outputs/mausbot-job-01/v1-final-export/files/story-miner-mausbot-job-01-day-1-ranges--c922bdca\n07-outputs/mausbot-job-01/v1-final-export/files/story-miner-mausbot-job-01-day-1-ranges--c922bdca/b14afe58-7b52-4b4a-829c-eaca76e819a0.jpg\n07-outputs/mausbot-job-01/v1-rerun-export/transcripts/video-editor-mausbot-job-01-rerun-day-1--5f11a1a5.json\n07-outputs/mausbot-job-01/v1-rerun-export/transcripts/video-editor-mausbot-job-01-rerun-day-1--5f11a1a5.md\n07-outputs/mausbot-job-01/v1-rerun-export/transcripts/conversation-acfaac9d.md\n07-outputs/mausbot-job-01/v1-rerun-export/transcripts/conversation-acfaac9d.json\n07-outputs/mausbot-job-01/v1-export/transcripts/video-editor-mausbot-job-01-day-1-cut-v1-84dee1e4.md\n07-outputs/mausbot-job-01/v1-export/transcripts/story-miner-mausbot-job-01-day-1-ranges--c922bdca.json\n07-outputs/mausbot-job-01/v1-export/transcripts/conversation-acfaac9d.md\n07-outputs/mausbot-job-01/v1-export/transcripts/video-editor-mausbot-job-01-day-1-cut-v1-84dee1e4.json\n07-outputs/mausbot-job-01/v1-export/transcripts/story-miner-mausbot-job-01-day-1-ranges--c922bdca.md\n\n\ndef split_multi_line(u: dict, script_lines: list[dict]) -> list[tuple[dict, str | None]]:\n    \"\"\"One ASR chunk that holds several script lines (real phone footage: whisper keeps a whole clip as one chunk)\n    is split at its pauses. The split is kept only when the pieces read two or more different lines. A piece that reads\n    no line joins the line before or after it when most of its words are that line's words (a pause inside a line);\n    otherwise it is chatter (someone else talking). A chunk that reads one line is returned whole, exactly as before.\"\"\"\n    ws = u[\"words\"]\n    pieces, cur = [], [ws[0]] if ws else []\n    for a, b in zip(ws, ws[1:]):\n        if b[\"s\"] - a[\"e\"] >= SPLIT_GAP_S:\n            pieces.append(cur)\n            cur = []\n        cur.append(b)\n    if cur:\n        pieces.append(cur)\n    whole = [(u, best_line(ws, script_lines))]\n    if len(pieces) < 2:\n        return whole\n    lines = [best_line(p, script_lines) for p in pieces]\n    if len({ln for ln in lines if ln}) < 2:\n        return whole\n    sl = {ln[\"id\"]: {x[\"n\"] for x in script_words(ln[\"text\"])} for ln in script_lines}\n\n    def part_of(p: list[dict], ln: str | None) -> bool:      # most of the piece's words are words of that line\n        return bool(ln) and sum(squash(w[\"w\"]) in sl[ln] for w in p) * 2 >= len(p)\n\n    out: list[list] = []                        # [words, line]; line None is chatter\n    for i, (p, ln) in enumerate(zip(pieces, lines)):\n        if ln is None:\n            nxt = lines[i + 1] if i + 1 < len(lines) else None\n            if out and out[-1][1] and part_of(p, out[-1][1]):\n                out[-1][0] = out[-1][0] + p\n                continue\n            if nxt and part_of(p, nxt):\n                out.append([list(p), nxt])      # the start of the next line, said before a pause\n                continue\n            out.append([list(p), None])\n        elif out and out[-1][1] == ln:\n            out[-1][0] = out[-1][0] + p\n        else:\n            out.append([list(p), ln])\n    merged = out\n    return [({\"chunk\": u[\"chunk\"], \"words\": m, \"s\": m[0][\"s\"], \"e\": m[-1][\"e\"]}, ln) for m, ln in merged]\n\n\ndef map_takes(words: list[dict], script_lines: list[dict]) -> tuple[list[dict], list[dict]]:\n    \"\"\"(takes, chatter). A take: {id, line, words, s, e, align...}.\"\"\"\n    uts = utterances(words)\n    assigned: list[tuple[dict, str | None]] = []\n    for u in uts:\n        assigned += split_multi_line(u, script_lines)\n    groups: list[dict] = []\n    chatter: list[dict] = []\n    for u, line in assigned:\n        if line is None:\n            chatter.append({\"s\": u[\"s\"], \"e\": u[\"e\"], \"text\": cm.lines_to_text(u[\"words\"])})\n            continue\n        if groups and groups[-1][\"line\"] == line and u[\"s\"] - groups[-1][\"e\"] < MERGE_GAP_S:\n            groups[-1][\"words\"] += u[\"words\"]\n            groups[-1][\"e\"] = u[\"e\"]\n        else:\n            groups.append({\"line\": line, \"words\": list(u[\"words\"]), \"s\": u[\"s\"], \"e\": u[\"e\"]})\n    by_line: dict[str, int] = {}\n    sl = {ln[\"id\"]: ln for ln in script_lines}\n    takes = []\n    for g in groups:\n        by_line[g[\"line\"]] = by_line.get(g[\"line\"], 0) + 1\n        sc = script_words(sl[g[\"line\"]][\"text\"])\n        al = align(sc, g[\"words\"])\n        takes.append({\"id\": f\"{g['line']}-t{by_line[g['line']]}\", \"line\": g[\"line\n[… preview shortened]"
+      },
+      "turnId": "b0cd8a86-a940-4ed7-a661-aecf7aa999f1"
+    },
+    {
+      "id": "afa8d79e-0bd5-4805-88cc-7f77561aaa8b",
+      "at": 1795163064193,
+      "parentId": "090efc76-bce3-436c-8eb5-666df903509c",
+      "role": "bot",
+      "kind": "text",
+      "text": "Need the word-timing source (transcription cache) and how run.py loads it.",
+      "turnId": "b0cd8a86-a940-4ed7-a661-aecf7aa999f1",
+      "itemId": "text-59028aa7-540b-486c-a0dd-eb5a427781a5"
+    },
+    {
+      "id": "e5d19062-a24e-432f-95b5-bb4c3596bff9",
+      "at": 1795163065122,
+      "parentId": "afa8d79e-0bd5-4805-88cc-7f77561aaa8b",
+      "role": "bot",
+      "kind": "activity",
+      "tool": {
+        "name": "Bash",
+        "spoken": "running a command",
+        "step": {
+          "activity": "command",
+          "target": "find .",
+          "detail": "grep -n \"map_takes\\|words\\b.*=\\|load_words\\|transcri\\|\\.json\" 03-pipelines/cut/run.py | head -40; ls -R 07-outputs/real-footage 2>/dev/null | head; find . -name '*.words.json' -o -name 'words*.json' -"
+        },
+        "summary": "grep -n \"map_takes\\|words\\b.*=\\|load_words\\|transcri\\|\\.json\" 03-pipelines/cut/run.py | head -40; ls -R 07-outputs/real-footage 2>/dev/null | head; find . -name '*.words.json' -o -name 'words*.json' -",
+        "input": "{\n  \"command\": \"grep -n \\\"map_takes\\\\|words\\\\b.*=\\\\|load_words\\\\|transcri\\\\|\\\\.json\\\" 03-pipelines/cut/run.py | head -40; ls -R 07-outputs/real-footage 2>/dev/null | head; find . -name '*.words.json' -o -name 'words*.json' -not -path './node_modules/*' 2>/dev/null | head\"\n}",
+        "itemId": "toolu_011Qj8BGyJoEiamKCAKCG2Sk",
+        "fullResult": true,
+        "ok": true,
+        "output": "7:  * a version folder is never overwritten: a finished one (it has manifest.json) is refused;\n10:  * the take choice is a decision stored in `inputs.json`; a revision and a replay read it, they never ask again;\n12:  * `inputs.json` holds only the picked takes, never the whole transcript or the unmasked original footage: the pack goes to\n43:PACK_FILES = [\"manifest.json\", \"cut-sheet.md\", \"edl.json\", \"qc.json\", \"judge.json\", \"redactions.json\", \"rights.json\",\n45:              \"review.html\", \"final-9x16.mp4\", \"original-excerpts-360.mp4\", \"excerpts.json\", \"caption-schedule.json\",\n46:              \"blocks.json\", \"render.json\"]\n47:EXTRA_FILES = [\"inputs.json\", \"proof-shot.png\"]\n89:# ---- transcript and take choice ------------------------------------------------------------------\n90:def transcript(i: dict, work: Path) -> list[dict]:\n91:    cache = work.parent / \"_cache\" / f\"transcript-{i['sha256'][:8]}.json\"\n95:    say(\"transcribing the footage (whisper large-v3-turbo, one run per utterance)\")\n96:    words = timing.transcribe_timed(Path(i[\"wav16\"]), prompt=cm.lexicon_prompt(), workdir=work,\n113:def take_choice(words: list[dict], script: dict, samples, sr: int, *, ask=None) -> tuple[list[dict], dict, dict]:\n114:    tks, chatter = tk.map_takes(words, script[\"lines\"])\n221:    the shipped file, then reduced to 360x640. Returns the `excerpts.json` document.\"\"\"\n244:    return (pack_dir / \"manifest.json\").exists()\n297:    script = json.loads((cm.raw_dir(day, root) / \"script.json\").read_text())\n298:    src_doc = json.loads((cm.raw_dir(day, root) / \"source.json\").read_text())\n313:            say(\"the footage changed since the base version: new transcript and take choice, restore requests dropped\")\n318:        words = transcript(i, work)\n319:        tks, new_picks, cand = take_choice(words, script, samples16, sr16, ask=(ask_opus(h, internal) if (ask and not base) else None))\n325:                    raise cm.CutError(f\"the transcript cache no longer matches the stored take {ln}; revise from a new run instead\")\n350:        cache = work.parent / \"_cache\" / f\"transcript-{i['sha256'][:8]}.json\"\n356:                  \"transcript_ref\": {\"source_sha256\": i[\"sha256\"], \"words\": len(words), \"cache\": os.path.relpath(cache, root).replace(os.sep, \"/\"),\n358:                                     \"why_not_stored\": \"the full transcript names every aside the speaker said and is kept out of the review pack\"},\n361:        atomic.atomic_write_json(pack_dir / \"inputs.json\", inputs)\n362:        atomic.atomic_write_json(pack_dir / \"edl.json\", edl)\n380:        shutil.copyfile(work / \"caption-schedule.json\", pack_dir / \"caption-schedule.json\")\n382:        atomic.atomic_write_json(pack_dir / \"blocks.json\", {**r[\"blocks\"], \"final_sha256\": sha256_file(final)})\n383:        atomic.atomic_write_json(pack_dir / \"render.json\", {\n397:        atomic.atomic_write_json(pack_dir / \"excerpts.json\", ex)\n399:        atomic.atomic_write_json(pack_dir / \"redactions.json\", red)\n405:        l5 = [w for w in edl[\"words\"] if w[\"line\"] == \"L5\"]\n413:        rights = pk.rights_for(int(day), src_doc, \"script.json\", FINAL)\n414:        mf.write_rights_json(pack_dir / \"rights.json\", rights)\n415:        atomic.atomic_write_json(pack_dir / \"judge.json\", pk.judge_doc(inputs, None))\n428:    atomic.atomic_write_json(work / \"timing.json\", {\"wall_s\": wall, \"version\": version, \"note\": note})\n435:    raw = cm.raw_dir(json.loads((pack_dir / \"inputs.json\").read_text())[\"day\"], root)\n436:    for f, role in ((raw / i[\"file\"], \"source-footage\"), (raw / \"script.json\", \"script\")):\n441:        if name != \"manifest.json\" and (pack_dir / name).exists():\nday01\n\n07-outputs/real-footage/day01:"
+      },
+      "turnId": "b0cd8a86-a940-4ed7-a661-aecf7aa999f1"
+    },
+    {
+      "id": "e7ba505d-ab4b-4aa9-aa8b-9a3da7290ea9",
+      "at": 1795163066695,
+      "parentId": "e5d19062-a24e-432f-95b5-bb4c3596bff9",
+      "role": "bot",
+      "kind": "activity",
+      "tool": {
+        "name": "Bash",
+        "spoken": "running a command",
+        "step": {
+          "activity": "command",
+          "target": "find 07-outputs",
+          "detail": "sed -n 88,112p 03-pipelines/cut/run.py; find 07-outputs -name 'transcript-*.json' | head; ls -la 07-outputs/real-footage/day01"
+        },
+        "summary": "sed -n 88,112p 03-pipelines/cut/run.py; find 07-outputs -name 'transcript-*.json' | head; ls -la 07-outputs/real-footage/day01",
+        "input": "{\n  \"command\": \"sed -n 88,112p 03-pipelines/cut/run.py; find 07-outputs -name 'transcript-*.json' | head; ls -la 07-outputs/real-footage/day01\"\n}",
+        "itemId": "toolu_01VKxxNRjbfqt3mzQopbZrmF",
+        "fullResult": true,
+        "ok": true,
+        "output": "# ---- transcript and take choice ------------------------------------------------------------------\ndef transcript(i: dict, work: Path) -> list[dict]:\n    cache = work.parent / \"_cache\" / f\"transcript-{i['sha256'][:8]}.json\"\n    if cache.exists():\n        return json.loads(cache.read_text())\n    cache.parent.mkdir(parents=True, exist_ok=True)\n    say(\"transcribing the footage (whisper large-v3-turbo, one run per utterance)\")\n    words = timing.transcribe_timed(Path(i[\"wav16\"]), prompt=cm.lexicon_prompt(), workdir=work,\n                                    progress=lambda a, b: print(f\"\\r[cut]   utterance {a}/{b}\", end=\"\", flush=True))\n    print()\n    atomic.atomic_write_json(cache, words)\n    return words\n\n\ndef ask_opus(handle=None, rehearsal: bool = False):\n    def ask(prompt: str) -> str:\n        r = models.call_model(\"claude\", prompt, model=\"claude-opus-5-5\", pipeline=\"cut\", step=\"pick-takes\", timeout=300,\n                              rehearsal=rehearsal, handle=handle)\n        if not r.ok:\n            raise cm.CutError(f\"model call failed: {(getattr(r, 'error', '') or '')[:120]}\")\n        return r.text\n    return ask\n\n\ntotal 0\ndrwxr-xr-x@ 3 zero-suminc.  staff  96 Nov 20 00:23 .\ndrwxr-xr-x@ 3 zero-suminc.  staff  96 Nov 20 00:12 ..\n-rw-r--r--@ 1 zero-suminc.  staff   0 Nov 20 00:12 .lock"
+      },
+      "turnId": "b0cd8a86-a940-4ed7-a661-aecf7aa999f1"
+    },
+    {
+      "id": "bbf8f166-9456-4e88-90c8-ff4ad8969bd1",
+      "at": 1795163069040,
+      "parentId": "e7ba505d-ab4b-4aa9-aa8b-9a3da7290ea9",
+      "role": "bot",
+      "kind": "activity",
+      "tool": {
+        "name": "Bash",
+        "spoken": "running a command",
+        "step": {
+          "activity": "command",
+          "target": "find",
+          "detail": "find / -maxdepth 8 -name '_cache' -path '*day01*' 2>/dev/null | head; find /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine -name 'transcript-*.json' -not -path '*/node_modules"
+        },
+        "summary": "find / -maxdepth 8 -name '_cache' -path '*day01*' 2>/dev/null | head; find /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine -name 'transcript-*.json' -not -path '*/node_modules",
+        "input": "{\n  \"command\": \"find / -maxdepth 8 -name '_cache' -path '*day01*' 2>/dev/null | head; find /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine -name 'transcript-*.json' -not -path '*/node_modules/*' 2>/dev/null | head; grep -n \\\"_cache\\\\|work =\\\" 03-pipelines/cut/run.py | head; grep -n \\\"def work_dir\\\\|work_dir\\\\|WORK\\\" 03-pipelines/cut/common.py | head\"\n}",
+        "itemId": "toolu_017EWFqarekVo9TavPee2H7T",
+        "fullResult": true,
+        "ok": true,
+        "output": "91:    cache = work.parent / \"_cache\" / f\"transcript-{i['sha256'][:8]}.json\"\n295:    work = cm.work_dir(day, version, root)\n350:        cache = work.parent / \"_cache\" / f\"transcript-{i['sha256'][:8]}.json\"\n60:def work_dir(day, version: int, root: Path | None = None) -> Path:"
+      },
+      "turnId": "b0cd8a86-a940-4ed7-a661-aecf7aa999f1"
+    },
+    {
+      "id": "c5ecf119-6a3e-48c9-b08e-c8baf565780c",
+      "at": 1795163165549,
+      "parentId": "bbf8f166-9456-4e88-90c8-ff4ad8969bd1",
+      "role": "bot",
+      "kind": "activity",
+      "tool": {
+        "name": "Bash",
+        "spoken": "running a command",
+        "step": {
+          "activity": "command",
+          "target": "sed 50,75p",
+          "detail": "sed -n 50,75p 03-pipelines/cut/common.py; ls -a /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/.work* 2>/dev/null | head"
+        },
+        "summary": "sed -n 50,75p 03-pipelines/cut/common.py; ls -a /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/.work* 2>/dev/null | head",
+        "input": "{\n  \"command\": \"sed -n 50,75p 03-pipelines/cut/common.py; ls -a /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/.work* 2>/dev/null | head\"\n}",
+        "itemId": "toolu_01WcRsaojk12NrbPsuzPwmnD",
+        "fullResult": true,
+        "ok": true,
+        "output": "        raise CutError(f\"lane {v!r}: use lower-case letters, digits and dashes (at most 40)\")\n    return v\n\n\ndef raw_dir(day, root: Path | None = None) -> Path:\n    base = (root or engine_root()) / \"assets\" / \"raw\"\n    ln = lane()\n    return (base / ln if ln else base) / f\"day-{day_tag(day)}\"\n\n\ndef work_dir(day, version: int, root: Path | None = None) -> Path:\n    base = (root or engine_root()) / \"assets\" / \"renders\"\n    ln = lane()\n    return (base / ln if ln else base) / f\"day-{day_tag(day)}\" / f\"v{version}\"\n\n\ndef pack_dir(day, version: int, root: Path | None = None) -> Path:\n    return day_out_dir(day, root) / f\"v{version}\"\n\n\ndef day_out_dir(day, root: Path | None = None) -> Path:\n    return (root or engine_root()) / \"07-outputs\" / (lane() or DEFAULT_OUT) / f\"day{day_tag(day)}\"\n\n\ndef sh(argv: list[str], *, timeout: float | None = None, check: bool = False, **kw) -> subprocess.CompletedProcess:\n    kw.setdefault(\"capture_output\", True)"
+      },
+      "turnId": "b0cd8a86-a940-4ed7-a661-aecf7aa999f1"
+    },
+    {
+      "id": "6c977812-8d13-4ef0-8310-ec333f6aac78",
+      "at": 1795163167648,
+      "parentId": "c5ecf119-6a3e-48c9-b08e-c8baf565780c",
+      "role": "bot",
+      "kind": "activity",
+      "tool": {
+        "name": "Bash",
+        "spoken": "running a command",
+        "step": {
+          "activity": "command",
+          "target": "python3",
+          "detail": "ls assets/renders/real-footage/day-01/_cache; cd assets/renders/real-footage/day-01/_cache && python3 -c \" import json,glob for f in glob.glob('transcript-*.json'): w=…)); print(f,len(w"
+        },
+        "summary": "ls assets/renders/real-footage/day-01/_cache; cd assets/renders/real-footage/day-01/_cache && python3 -c \" import json,glob for f in glob.glob('transcript-*.json'): w=json.load(open(f)); print(f,len(w",
+        "input": "{\n  \"command\": \"ls assets/renders/real-footage/day-01/_cache; cd assets/renders/real-footage/day-01/_cache && python3 -c \\\"\\nimport json,glob\\nfor f in glob.glob('transcript-*.json'):\\n    w=json.load(open(f)); print(f,len(w)); print(w[0])\\n\\\"\"\n}",
+        "itemId": "toolu_013ZWsPipxLAtATCoEsQmyJC",
+        "fullResult": true,
+        "ok": true,
+        "output": "transcript-8196a31f.json\ntranscript-e13468e0.json\ntranscript-e13468e0.json 115\n{'chunk': 0, 'e': 0.6, 's': 0.5, 'w': 'Yo,'}\ntranscript-8196a31f.json 153\n{'chunk': 0, 'e': 0.6, 's': 0.5, 'w': 'Yo,'}\nShell cwd was reset to /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine"
+      },
+      "turnId": "b0cd8a86-a940-4ed7-a661-aecf7aa999f1"
+    },
+    {
+      "id": "ae99700d-6478-4484-9179-522d3733b0f6",
+      "at": 1795163169547,
+      "parentId": "6c977812-8d13-4ef0-8310-ec333f6aac78",
+      "role": "bot",
+      "kind": "activity",
+      "tool": {
+        "name": "Bash",
+        "spoken": "running a command",
+        "step": {
+          "activity": "command",
+          "target": "shasum phone-assembled-day01.mp4",
+          "detail": "cat assets/raw/real-footage/day-01/source.json | head -30; shasum -a 256 assets/raw/real-footage/day-01/phone-assembled-day01.mp4; ls -la assets/renders/real-footage/day-01/_cache"
+        },
+        "summary": "cat assets/raw/real-footage/day-01/source.json | head -30; shasum -a 256 assets/raw/real-footage/day-01/phone-assembled-day01.mp4; ls -la assets/renders/real-footage/day-01/_cache",
+        "input": "{\n  \"command\": \"cat assets/raw/real-footage/day-01/source.json | head -30; shasum -a 256 assets/raw/real-footage/day-01/phone-assembled-day01.mp4; ls -la assets/renders/real-footage/day-01/_cache\"\n}",
+        "itemId": "toolu_01D5jvw1EnincsKcN6DaAh7S",
+        "fullResult": true,
+        "ok": true,
+        "output": "{\n  \"assembly\": {\n    \"consent\": {\n      \"blocked\": [\n        \"Meagan\",\n        \"Alex\",\n        \"greeting-card lead (unnamed)\"\n      ],\n      \"claim_flags\": [\n        \"IMG_0285: says 'earns at least like 50K per month': conflicts with the voice and claims rules; left out of every edit\"\n      ],\n      \"identifying_details\": [\n        \"IMG_0309: greeting card company\",\n        \"IMG_0309: 1,500 cards\",\n        \"IMG_0309: 19 years in business\",\n        \"IMG_0309: hand-created designs\",\n        \"IMG_0309: files stuck in Publisher\"\n      ],\n      \"people\": [\n        {\n          \"clips\": [\n            \"IMG_0285\",\n            \"IMG_0286\",\n            \"IMG_0309\",\n            \"IMG_0311\"\n          ],\n          \"consent\": \"owner\",\n          \"name\": \"Devin\",\n          \"notes\": [\n            \"IMG_0285: own recording\",\ne13468e0a8d65c20f08ef5dc9b9343e395c824ebfff53e50fe70c062aaccc56d  assets/raw/real-footage/day-01/phone-assembled-day01.mp4\ntotal 48\ndrwxr-xr-x@ 4 zero-suminc.  staff    128 Nov 20 00:07 .\ndrwxr-xr-x@ 4 zero-suminc.  staff    128 Nov 20 00:12 ..\n-rw-------@ 1 zero-suminc.  staff  11126 Nov 20 00:07 transcript-8196a31f.json\n-rw-------@ 1 zero-suminc.  staff   8342 Nov 20 00:07 transcript-e13468e0.json"
+      },
+      "turnId": "b0cd8a86-a940-4ed7-a661-aecf7aa999f1"
+    },
+    {
+      "id": "84bed8c5-418d-4a97-a6a3-1ce72de71297",
+      "at": 1795163171502,
+      "parentId": "ae99700d-6478-4484-9179-522d3733b0f6",
+      "role": "bot",
+      "kind": "text",
+      "text": "Checking the take spans against the cache that matches the current source (e13468e0).",
+      "turnId": "b0cd8a86-a940-4ed7-a661-aecf7aa999f1",
+      "itemId": "text-55048e2b-20e4-40d4-a8ec-e6f468d58b4b"
+    },
+    {
+      "id": "88db8e0b-ef05-4cd3-bb84-0574ca0e0b19",
+      "at": 1795163173197,
+      "parentId": "84bed8c5-418d-4a97-a6a3-1ce72de71297",
+      "role": "bot",
+      "kind": "activity",
+      "tool": {
+        "name": "Bash",
+        "spoken": "running a command",
+        "step": {
+          "activity": "command",
+          "target": "-",
+          "detail": "cd 03-pipelines && python3 - <<'E' import json,sys sys.path.insert(0,'.') from cut import takes as tk words=…)) sc=…"
+        },
+        "summary": "cd 03-pipelines && python3 - <<'E' import json,sys sys.path.insert(0,'.') from cut import takes as tk words=json.load(open('../assets/renders/real-footage/day-01/_cache/transcript-e13468e0.json')) sc=",
+        "input": "{\n  \"command\": \"cd 03-pipelines && python3 - <<'E'\\nimport json,sys\\nsys.path.insert(0,'.')\\nfrom cut import takes as tk\\nwords=json.load(open('../assets/renders/real-footage/day-01/_cache/transcript-e13468e0.json'))\\nsc=json.load(open('../assets/raw/real-footage/day-01/script-v6.json'))\\nlines=sc['lines']\\ntakes,chat=tk.map_takes(words,lines)\\nfor t in takes:\\n    al=t['align']\\n    print(t['id'],round(t['s'],2),round(t['e'],2),'cov',al['coverage'],'unheard',al['unheard'])\\n    print('  heard:',' '.join(w['w'] for w in t['words']))\\n    print('  fillers:',al['fillers'])\\n    print('  other_extra:',al['other_extra'])\\nprint('CHATTER');[print(' ',round(c['s'],2),round(c['e'],2),c['text']) for c in chat]\\nE\"\n}",
+        "itemId": "toolu_01QnaU3m6rFiGuL7ysxWoMzA",
+        "fullResult": true,
+        "ok": true,
+        "output": "L3-t1 9.98 15.01 cov 1.0 unheard 0\n  heard: 58 days to build a company that lets anyone build a business from nothing.\n  fillers: []\n  other_extra: []\nL7-t1 18.44 22.38 cov 1.0 unheard 0\n  heard: You want to direct our social media campaign? Yeah. Yeah.\n  fillers: []\n  other_extra: [{'h': 9, 'w': 'Yeah.'}]\nL4-t1 28.82 32.4 cov 1.0 unheard 0\n  heard: I'm not really good at calls. I'm worse in person.\n  fillers: []\n  other_extra: []\nL5-t1 35.82 37.33 cov 1.0 unheard 0\n  heard: Man, wish me luck.\n  fillers: []\n  other_extra: []\nL1-t1 38.5 40.82 cov 1.0 unheard 0\n  heard: Oh my gosh, that was...\n  fillers: []\n  other_extra: []\nL2-t1 41.86 42.26 cov 1.0 unheard 0\n  heard: Terrible.\n  fillers: []\n  other_extra: []\nL6-t1 42.94 51.16 cov 1.0 unheard 0\n  heard: Oh, man, I need help. I need some professional help, probably. If this happens, it's gonna be a miracle, basically. But, yeah, we'll see. We'll see.\n  fillers: []\n  other_extra: []\nCHATTER\n  0.5 8.96 Yo, what's up? So, I have a plan here. Don't know if it's gonna work. That's Meagan. Hello. Alex. Well, we have 58 days.\n  15.62 15.98 Stress.\n  16.62 17.81 Stress.\n  22.9 25.74 Aren't you doing the video part? I didn't know this was a part of it.\n  27.11 28.26 I'm caught off guard."
+      },
+      "turnId": "b0cd8a86-a940-4ed7-a661-aecf7aa999f1"
+    },
+    {
+      "id": "9e8f39ef-f5c2-4a7d-8a26-4096c15d7a7d",
+      "at": 1795163180268,
+      "parentId": "88db8e0b-ef05-4cd3-bb84-0574ca0e0b19",
+      "role": "bot",
+      "kind": "activity",
+      "tool": {
+        "name": "Bash",
+        "spoken": "running a command",
+        "step": {
+          "activity": "command",
+          "target": "-",
+          "detail": "python3 - <<'E' import json,sys sys.path.insert(0,'.') from cut import takes as tk words=…)) sc=…"
+        },
+        "summary": "python3 - <<'E' import json,sys sys.path.insert(0,'.') from cut import takes as tk words=json.load(open('../assets/renders/real-footage/day-01/_cache/transcript-e13468e0.json')) sc=json.load(open('../",
+        "input": "{\n  \"command\": \"python3 - <<'E'\\nimport json,sys\\nsys.path.insert(0,'.')\\nfrom cut import takes as tk\\nwords=json.load(open('../assets/renders/real-footage/day-01/_cache/transcript-e13468e0.json'))\\nsc=json.load(open('../assets/raw/real-footage/day-01/script-v6.json'))\\ntakes,_=tk.map_takes(words,sc['lines'])\\nt=[x for x in takes if x['line']=='L7'][0]\\nfor i,w in enumerate(t['words']): print(i,w['w'],w['s'],w['e'])\\nprint('removable',[tk.removable(t,r) for r in tk.extra_runs(t)])\\nprint(tk.FILLERS if hasattr(tk,'FILLERS') else '')\\nE\"\n}",
+        "itemId": "toolu_019uTR5FSpYqRB1dQ3g22xxx",
+        "fullResult": true,
+        "ok": true,
+        "output": "0 You 18.44 18.52\n1 want 18.58 18.7\n2 to 18.72 18.78\n3 direct 18.86 19.18\n4 our 19.28 19.38\n5 social 19.44 19.7\n6 media 19.74 19.96\n7 campaign? 20.02 20.92\n8 Yeah. 21.08 21.7\n9 Yeah. 22.14 22.38\nremovable [True]\n{'erm', 'hmm', 'uh-huh', 'mm', 'uhh', 'ah', 'uh', 'er', 'umm', 'eh', 'um'}"
+      },
+      "turnId": "b0cd8a86-a940-4ed7-a661-aecf7aa999f1"
+    },
+    {
+      "id": "d20dd61a-1488-4825-bd66-11d241fa5148",
+      "at": 1795163189653,
+      "parentId": "9e8f39ef-f5c2-4a7d-8a26-4096c15d7a7d",
+      "role": "bot",
+      "kind": "text",
+      "text": "The check found one non-filler word that a take would cut, so I did not load script-v6.json. Nothing was loaded and `cut run` was not run.\n\nI built `assets/raw/real-footage/day-01/script-v6.json` from v5. It has 7 lines, L1–L7, with L3 removed and ids renumbered. The ending is `question` on L7, \"You want to direct our social media campaign? Yeah.\" The hook and the other lines are unchanged.\n\nI ran `map_takes` on the cache that matches the current source, `transcript-e13468e0.json`. The other cache, `8196a31f`, does not match the source.\n\nThe mapper gives each of the 7 lines one take, with coverage 1.0 and 0 unheard words:\n\n| Take | Span (s) | Heard |\n|---|---|---|\n| L3-t1 | 9.98–15.01 | \"58 days…from nothing.\" |\n| L7-t1 | 18.44–22.38 | \"You want to direct our social media campaign? Yeah. **Yeah.**\" |\n| L4-t1 | 28.82–32.40 | \"I'm not really good at calls. I'm worse in person.\" |\n| L5-t1 | 35.82–37.33 | \"Man, wish me luck.\" |\n| L1-t1 | 38.50–40.82 | \"Oh my gosh, that was...\" |\n| L2-t1 | 41.86–42.26 | \"Terrible.\" |\n| L6-t1 | 42.94–51.16 | the full line, ending \"we'll see. We'll see.\" |\n\n- **Words that would be cut:** only one, a second \"Yeah.\" in L7-t1 at 22.14–22.38 s. The script has one \"Yeah.\" and the take has two. It is removable, since the pauses on both sides are at least 0.16 s. It is a repeat of a scripted word, not someone else speaking.\n- **No other unscripted words:** no fillers or extra words in any other take.\n- **Chatter is outside every take:** these segments stay out of the cut.\n  - 0.50–8.96 s: the old L3 words, \"That's Meagan. Hello. Alex…\".\n  - 15.62–15.98 s and 16.62–17.81 s: \"Stress.\" and \"Stress.\"\n  - 22.90–25.74 s: \"Aren't you doing the video part?…\"\n  - 27.11–28.26 s: \"I'm caught off guard.\"\n- **The 9.98–32.40 s segment:** it splits at its pauses, so none of that chatter lands inside L3, L4 or L7.\n\n**NEEDS INPUT:** is the cut of the trailing \"Yeah.\" acceptable?\nDefault: yes. It is a repeat of the line's own word, so I would load v6 and `cut run` would trim it. That needs your go, because the done-condition says to hold when any non-filler word would be cut. The alternative is to change the L7 text to \"…campaign? Yeah. Yeah.\" so nothing is cut, then load.\n\nSay which and I'll run `bin/engine cut script assets/raw/real-footage/day-01/script-v6.json --day 1 --lane real-footage`.",
+      "turnId": "b0cd8a86-a940-4ed7-a661-aecf7aa999f1",
+      "itemId": "text-e56ac77f-e962-4946-926b-6eed01616fc1",
+      "turnTerminal": true,
+      "turnCompletedAt": 1795163189859,
+      "turnSucceeded": true
+    },
+    {
+      "id": "53b37da5-7d85-4390-8580-80370c198db8",
+      "at": 1795163189862,
+      "parentId": "d20dd61a-1488-4825-bd66-11d241fa5148",
+      "role": "bot",
+      "kind": "digest",
+      "text": "[digest] · tools: Bash ×12 · files: changed 03-pipelines/cut/cli.py, 03-pipelines/cut/run.py, 03-pipelines/cut/tests/test_assemble.py, 08-audit/checks/B1.py, 08-audit/checks/B2.py, 08-audit/checks/B3.py, 08-audit/checks/reviews/transcripts/t1-C1.md, 08-audit/checks/reviews/transcripts/t1-D4.md, 08-audit/checks/reviews/transcripts/t1-D6.md, 08-audit/checks/reviews/transcripts/t1-D7.md, 08-audit/checks/reviews/transcripts/t1-D8.md, 08-audit/checks/reviews/transcripts/t1-E1.md, 08-audit/checks/reviews/transcripts/t1-E2.md, 08-audit/checks/reviews/transcripts/t1-E3.md, 08-audit/checks/reviews/transcripts/t2-A3.md, 08-audit/checks/reviews/transcripts/t2-A4.md, 08-audit/gate-tests/b1/test_b1_sinks.py, 08-audit/gate-tests/gatelib.py; added 08-audit/acceptance-01/checks/HG7.json, 08-audit/checks/reviews/transcripts/t1-C1.exit; +10 more paths · reply: The check found one non-filler word that a take would cut, so I did not load script-v6.json.",
+      "digest": {
+        "turnId": "b0cd8a86-a940-4ed7-a661-aecf7aa999f1",
+        "botId": "8e2f60de-c777-4bc6-9963-dd651897900c",
+        "threadId": "d09e56e0-7f98-41e9-a1bf-686e74283c8f",
+        "at": 1795163189862,
+        "durationMs": 137842,
+        "tools": [
+          {
+            "name": "Bash",
+            "count": 12,
+            "failed": 0,
+            "sample": "cd assets/raw/real-footage/day-01 && ls && cat script-v5.json && ls ../../../../07-outputs 2>/dev/null | head; find /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-e"
+          }
+        ],
+        "toolCalls": 12,
+        "files": {
+          "changed": [
+            "03-pipelines/cut/cli.py",
+            "03-pipelines/cut/run.py",
+            "03-pipelines/cut/tests/test_assemble.py",
+            "08-audit/checks/B1.py",
+            "08-audit/checks/B2.py",
+            "08-audit/checks/B3.py",
+            "08-audit/checks/reviews/transcripts/t1-C1.md",
+            "08-audit/checks/reviews/transcripts/t1-D4.md",
+            "08-audit/checks/reviews/transcripts/t1-D6.md",
+            "08-audit/checks/reviews/transcripts/t1-D7.md",
+            "08-audit/checks/reviews/transcripts/t1-D8.md",
+            "08-audit/checks/reviews/transcripts/t1-E1.md",
+            "08-audit/checks/reviews/transcripts/t1-E2.md",
+            "08-audit/checks/reviews/transcripts/t1-E3.md",
+            "08-audit/checks/reviews/transcripts/t2-A3.md",
+            "08-audit/checks/reviews/transcripts/t2-A4.md",
+            "08-audit/gate-tests/b1/test_b1_sinks.py",
+            "08-audit/gate-tests/gatelib.py"
+          ],
+          "added": [
+            "08-audit/acceptance-01/checks/HG7.json",
+            "08-audit/checks/reviews/transcripts/t1-C1.exit"
+          ],
+          "deleted": [],
+          "truncated": 10
+        },
+        "memory": [],
+        "reply": "The check found one non-filler word that a take would cut, so I did not load script-v6.json.",
+        "usage": {
+          "input": 500724,
+          "output": 4350,
+          "cachedInput": 474268,
+          "costUsd": 0.1966988
+        },
+        "hookCoverage": "full"
+      },
+      "turnId": "b0cd8a86-a940-4ed7-a661-aecf7aa999f1",
+      "turnSucceeded": true
+    },
+    {
+      "id": "876a3c57-b3fb-482e-8016-e8aa53b8b46e",
+      "at": 1795163202437,
+      "parentId": "53b37da5-7d85-4390-8580-80370c198db8",
+      "role": "bot",
+      "kind": "text",
+      "roomRequest": {
+        "id": "2acf72cd-ef09-4509-9a9d-0e48ff18f3bc",
+        "phase": "request"
+      },
+      "from": {
+        "botId": "17131a3d-28a2-4f80-b308-99707a3f2b4f",
+        "name": "Marketing Chief",
+        "color": "green"
+      },
+      "text": "@Story Miner MAUSBOT-JOB-01: your default is approved. The trailing second \"Yeah.\" (22.14–22.38 s) may be cut. edl.classify_dropped classes a word that repeats the adjacent kept word as \"repeat\", which needs no decision, and it repeats the scripted word, so the meaning does not change. Load script-v6.json exactly as built, with no edits: bin/engine cut script assets/raw/real-footage/day-01/script-v6.json --day 1 --lane real-footage. Do not run cut run. Report the exit code and the line count and ending of the loaded script.json."
+    },
+    {
+      "id": "4da053ef-31ca-4157-aeb6-a39a0ca99ada",
+      "at": 1795163206527,
+      "parentId": "876a3c57-b3fb-482e-8016-e8aa53b8b46e",
+      "role": "bot",
+      "kind": "activity",
+      "tool": {
+        "name": "Bash",
+        "spoken": "running a command",
+        "step": {
+          "activity": "command",
+          "target": "engine cut",
+          "detail": "cd /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine && bin/engine cut script assets/raw/real-footage/day-01/script-v6.json --day 1 --lane real-footage; echo EX"
+        },
+        "summary": "cd /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine && bin/engine cut script assets/raw/real-footage/day-01/script-v6.json --day 1 --lane real-footage; echo EX",
+        "input": "{\n  \"command\": \"cd /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine && bin/engine cut script assets/raw/real-footage/day-01/script-v6.json --day 1 --lane real-footage; echo EXIT=$?; python3 -c \\\"\\nimport json;d=json.load(open('assets/raw/real-footage/day-01/script.json'));print(len(d['lines']),d['ending'],[l['id'] for l in d['lines']])\\\"; cmp assets/raw/real-footage/day-01/script.json assets/raw/real-footage/day-01/script-v6.json && echo identical\"\n}",
+        "itemId": "toolu_01FSD3FV4YxCZE5uyABUGBBu",
+        "ok": false,
+        "output": "Exit code 1\n{\n  \"day\": \"01\",\n  \"lane\": \"real-footage\",\n  \"lines\": 7,\n  \"script\": \"/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/assets/raw/real-footage/day-01/script.json\",\n  \"sha256\": \"4e1eb2bb60b50e15e2435daeaae1fd33003e3b99d7a9742e34335ad7de359009\"\n}\nEXIT=0\n7 {'line': 'L7', 'type': 'question'} ['L1', 'L2', 'L3', 'L4', 'L5', 'L6', 'L7']\nassets/raw/real-footage/day-01/script.json assets/raw/real-footage/day-01/script-v6.json differ: char 6, line 2"
+      },
+      "turnId": "076459ac-833a-4108-8091-5224a116740c"
+    },
+    {
+      "id": "13401f5a-8985-4609-99bd-5b9735e24f84",
+      "at": 1795163210302,
+      "parentId": "4da053ef-31ca-4157-aeb6-a39a0ca99ada",
+      "role": "bot",
+      "kind": "text",
+      "text": "`script-v6.json` is loaded and `bin/engine cut script` exited 0. The Bash call's own exit 1 came from my last check, a byte comparison of the loaded file against v6, which differs.\n\nThe loaded `assets/raw/real-footage/day-01/script.json` has 7 lines, L1–L7. The ending is `{\"line\": \"L7\", \"type\": \"question\"}`. Its sha256 is `4e1eb2bb60b50e15e2435daeaae1fd33003e3b99d7a9742e34335ad7de359009`.\n\nThe load command rewrites `script.json`, so it is not a byte copy of v6. I did not diff the content against v6. I made no edits to v6. I did not run `cut run`. I did not touch acceptance-01.\n\nThe trailing \"Yeah.\" cut is not tested. It is unverified until `cut run` classes it as a \"repeat\".",
+      "turnId": "076459ac-833a-4108-8091-5224a116740c",
+      "itemId": "text-7c076c50-45ff-4d9a-a671-aeb0c8df1167",
+      "turnTerminal": true,
+      "turnCompletedAt": 1795163210434,
+      "turnSucceeded": true
+    },
+    {
+      "id": "dc577356-2277-4e44-be37-8d3df7fd9fda",
+      "at": 1795163210435,
+      "parentId": "13401f5a-8985-4609-99bd-5b9735e24f84",
+      "role": "bot",
+      "kind": "digest",
+      "text": "[digest] · tools: Bash ×1 (1 failed) (from tool previews) · files: changed 08-audit/checks/reviews/transcripts/t1-E2.md, 08-audit/checks/reviews/transcripts/t1-E3.md, 08-audit/checks/reviews/transcripts/t1-F1.md, 08-audit/checks/reviews/transcripts/t1-G1.md, 08-audit/checks/reviews/transcripts/t2-A3.md, 08-audit/checks/reviews/transcripts/t2-A4.md, 08-audit/checks/reviews/transcripts/t2-B3.md; added 08-audit/checks/reviews/transcripts/t2-A3.exit, 08-audit/checks/reviews/transcripts/t2-B5.md · reply: `script-v6.json` is loaded and `bin/engine cut script` exited 0.",
+      "digest": {
+        "turnId": "076459ac-833a-4108-8091-5224a116740c",
+        "botId": "8e2f60de-c777-4bc6-9963-dd651897900c",
+        "threadId": "d09e56e0-7f98-41e9-a1bf-686e74283c8f",
+        "at": 1795163210435,
+        "durationMs": 6174,
+        "tools": [
+          {
+            "name": "Bash",
+            "count": 1,
+            "failed": 1,
+            "sample": "cd /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine && bin/engine cut script assets/raw/real-footage/day-01/script-v6.json --day 1 --lane real-footage; echo EX"
+          }
+        ],
+        "toolCalls": 1,
+        "files": {
+          "changed": [
+            "08-audit/checks/reviews/transcripts/t1-E2.md",
+            "08-audit/checks/reviews/transcripts/t1-E3.md",
+            "08-audit/checks/reviews/transcripts/t1-F1.md",
+            "08-audit/checks/reviews/transcripts/t1-G1.md",
+            "08-audit/checks/reviews/transcripts/t2-A3.md",
+            "08-audit/checks/reviews/transcripts/t2-A4.md",
+            "08-audit/checks/reviews/transcripts/t2-B3.md"
+          ],
+          "added": [
+            "08-audit/checks/reviews/transcripts/t2-A3.exit",
+            "08-audit/checks/reviews/transcripts/t2-B5.md"
+          ],
+          "deleted": []
+        },
+        "memory": [],
+        "reply": "`script-v6.json` is loaded and `bin/engine cut script` exited 0.",
+        "usage": {
+          "input": 99704,
+          "output": 550,
+          "cachedInput": 94320,
+          "costUsd": 0.036456
+        },
+        "hookCoverage": "preview"
+      },
+      "turnId": "076459ac-833a-4108-8091-5224a116740c",
+      "turnSucceeded": true
+    },
+    {
+      "id": "187de4ce-069f-47d8-923f-a69e2ba562c6",
+      "at": 1795170404872,
+      "parentId": "dc577356-2277-4e44-be37-8d3df7fd9fda",
+      "role": "bot",
+      "kind": "text",
+      "roomRequest": {
+        "id": "6546641b-657a-41e8-b43b-f145d7222bcb",
+        "phase": "request"
+      },
+      "from": {
+        "botId": "17131a3d-28a2-4f80-b308-99707a3f2b4f",
+        "name": "Marketing Chief",
+        "color": "green"
+      },
+      "text": "@Story Miner Story Miner: MAUSBOT-JOB-01 (ZAB-17), script v7 for Day 1 v2. Devin's revision note: \"tighten the opening to under 3 s and end on the question card\". My editorial decision: drop the exclamation \"Oh my gosh,\" from the opening. Trimming an exclamation doesn't change the meaning; it is still the reaction to the call. `cut revise --decide` only removes unscripted words, so the script must change.\n\nBuild assets/raw/real-footage/day-01/script-v7.json from the loaded script (v6, sha256 4e1eb2bb…). Make exactly two changes:\n- L1 text \"Oh my gosh, that was...\" becomes \"that was...\"\n- hook becomes \"That was... Terrible.\"\nKeep every other line, id, evidence_ref and the ending {L7, question} exactly as they are.\n\nBefore loading, check with map_takes on transcript-e13468e0.json: L1 still maps to one take with coverage 1.0, and the words that would now leave L1-t1 are only \"Oh\", \"my\", \"gosh,\" (38.50–39.36 s). If anything else would be cut, do not load; report it.\nIf it is clean, load it: bin/engine cut script assets/raw/real-footage/day-01/script-v7.json --day 1 --lane real-footage\nDo not run cut run or cut revise. Do not touch v1 or acceptance-01. Open no frame. Nothing leaves this Mac.\n\nReport: exit code; loaded script.json line count, L1 text, hook, ending; sha256; the dropped-word list from your check."
+    },
+    {
+      "id": "68de4972-6be7-4be5-8fa3-3add43128adf",
+      "at": 1795170444914,
+      "parentId": "187de4ce-069f-47d8-923f-a69e2ba562c6",
+      "role": "bot",
+      "kind": "activity",
+      "tool": {
+        "name": "Bash",
+        "spoken": "running a command",
+        "step": {
+          "activity": "command",
+          "target": "shasum script.json",
+          "detail": "D=… && shasum -a 256 $D/script.json && python3 - <<'E' import json,sys D=… d=…)) assert d['lines'][0]['text']="
+        },
+        "summary": "D=assets/raw/real-footage/day-01 && shasum -a 256 $D/script.json && python3 - <<'E' import json,sys D='assets/raw/real-footage/day-01/' d=json.load(open(D+'script.json')) assert d['lines'][0]['text']=",
+        "input": "{\n  \"command\": \"D=assets/raw/real-footage/day-01 && shasum -a 256 $D/script.json && python3 - <<'E'\\nimport json,sys\\nD='assets/raw/real-footage/day-01/'\\nd=json.load(open(D+'script.json'))\\nassert d['lines'][0]['text']==\\\"Oh my gosh, that was...\\\" and len(d['lines'])==7\\nd['lines'][0]['text']=\\\"that was...\\\"\\nd['hook']=\\\"That was... Terrible.\\\"\\njson.dump(d,open(D+'script-v7.json','w'),indent=2,ensure_ascii=False)\\nsys.path.insert(0,'03-pipelines')\\nfrom cut import takes as tk\\nw=json.load(open('assets/renders/real-footage/day-01/_cache/transcript-e13468e0.json'))\\nt,_=tk.map_takes(w,d['lines'])\\nl1=[x for x in t if x['line']=='L1']\\nprint('L1 takes',len(l1))\\nfor x in t:\\n    a=x['align']; print(x['id'],x['s'],x['e'],'cov',a['coverage'],'unheard',a['unheard'],'extra',[(e['w'],x['words'][e['h']]['s'],x['words'][e['h']]['e']) for e in a['extra']],'fill',a['fillers'])\\nE\"\n}",
+        "itemId": "toolu_01CFMUninB9AtRyhKqHWhWsJ",
+        "fullResult": true,
+        "ok": true,
+        "output": "4e1eb2bb60b50e15e2435daeaae1fd33003e3b99d7a9742e34335ad7de359009  assets/raw/real-footage/day-01/script.json\nL1 takes 2\nL3-t1 9.98 15.01 cov 1.0 unheard 0 extra [] fill []\nL7-t1 18.44 22.38 cov 1.0 unheard 0 extra [('Yeah.', 22.14, 22.38)] fill []\nL1-t1 22.9 25.74 cov 0.5 unheard 1 extra [(\"Aren't\", 22.9, 23.04), ('you', 23.06, 23.16), ('doing', 23.2, 23.32), ('the', 23.36, 23.52), ('video', 23.54, 23.7), ('part?', 23.86, 23.98), ('I', 24.1, 24.12), (\"didn't\", 24.22, 24.38), ('know', 24.52, 24.64), ('this', 24.72, 24.84), ('a', 25.06, 25.08), ('part', 25.14, 25.4), ('of', 25.46, 25.5), ('it.', 25.7, 25.74)] fill []\nL4-t1 28.82 32.4 cov 1.0 unheard 0 extra [] fill []\nL5-t1 35.82 37.33 cov 1.0 unheard 0 extra [] fill []\nL1-t2 38.504 40.82 cov 1.0 unheard 0 extra [('Oh', 38.504, 38.7), ('my', 38.9, 39.0), ('gosh,', 39.1, 39.36)] fill []\nL2-t1 41.861 42.26 cov 1.0 unheard 0 extra [] fill []\nL6-t1 42.94 51.16 cov 1.0 unheard 0 extra [] fill []"
+      },
+      "turnId": "52b0c894-721f-4a9b-9628-c8316759cde3"
+    },
+    {
+      "id": "a9432d5c-5095-4c46-ae5f-d623fcefa997",
+      "at": 1795170456724,
+      "parentId": "68de4972-6be7-4be5-8fa3-3add43128adf",
+      "role": "bot",
+      "kind": "text",
+      "text": "I did not load script v7. The check failed on one of your conditions: L1 does not map to one take, so `script.json` is unchanged.\n\nI built `assets/raw/real-footage/day-01/script-v7.json` with exactly the two changes. L1 is \"that was...\" and the hook is \"That was... Terrible.\" The other lines and the ending {L7, question} are as in v6. The loaded `script.json` is still v6, sha256 `4e1eb2bb…`.\n\nI ran `map_takes` on `transcript-e13468e0.json`. L1 now maps to two takes:\n\n| Take | Span (s) | Coverage | What it holds |\n|---|---|---|---|\n| L1-t2 | 38.50–40.82 | 1.0, 0 unheard | Only \"Oh\", \"my\", \"gosh,\" (38.504–39.36 s) would leave it. This is the intended result. |\n| L1-t1 | 22.90–25.74 | 0.5, 1 unheard | A false match: \"Aren't you doing the video part? I didn't know this was a part of it.\" |\n\n- **Why the false match:** with \"Oh my gosh,\" gone, L1 is only \"that was...\", and the mapper matches that against the unscripted \"this was a part of it\" chatter. In v6 that segment fell outside every take.\n- **Likely harmless but unproven:** L1-t1 is incomplete (coverage 0.5, 1 unheard). I expect the take choice to skip it, since only complete takes can be picked. I did not run the choice or `cut run`, so this is unproven.\n- **Why I held:** that segment is the unscripted talk you told me to keep out, and a wrong pick would put it in the cut.\n- **Other lines:** L3, L4, L5, L6, L2 and L7 map exactly as in v6. Only L7-t1's trailing \"Yeah.\" (22.14–22.38 s) would be cut, which you already approved.\n\n**NEEDS INPUT:** may I load v7 despite the spurious L1-t1?\nDefault: load v7 as built, and confirm that `cut run` picks L1-t2. The alternative is a longer L1 text, but that changes words you chose.",
+      "turnId": "52b0c894-721f-4a9b-9628-c8316759cde3",
+      "itemId": "text-c39246b6-bcaa-409b-9638-c27975e1f56d",
+      "turnTerminal": true,
+      "turnCompletedAt": 1795170457629,
+      "turnSucceeded": true
+    },
+    {
+      "id": "fc889e77-f44a-4b0f-a7a5-6f114b9aa2c3",
+      "at": 1795170457632,
+      "parentId": "a9432d5c-5095-4c46-ae5f-d623fcefa997",
+      "role": "bot",
+      "kind": "digest",
+      "text": "[digest] · tools: Bash ×1 · reply: I did not load script v7.",
+      "digest": {
+        "turnId": "52b0c894-721f-4a9b-9628-c8316759cde3",
+        "botId": "8e2f60de-c777-4bc6-9963-dd651897900c",
+        "threadId": "d09e56e0-7f98-41e9-a1bf-686e74283c8f",
+        "at": 1795170457631,
+        "durationMs": 37307,
+        "tools": [
+          {
+            "name": "Bash",
+            "count": 1,
+            "failed": 0,
+            "sample": "D=assets/raw/real-footage/day-01 && shasum -a 256 $D/script.json && python3 - <<'E' import json,sys D='assets/raw/real-footage/day-01/' d=json.load(open(D+'script.json')) assert d['lines'][0]['text']="
+          }
+        ],
+        "toolCalls": 1,
+        "memory": [],
+        "reply": "I did not load script v7.",
+        "usage": {
+          "input": 108740,
+          "output": 1605,
+          "cachedInput": 61970,
+          "costUsd": 0.209319
+        },
+        "hookCoverage": "full"
+      },
+      "turnId": "52b0c894-721f-4a9b-9628-c8316759cde3",
+      "turnSucceeded": true
+    },
+    {
+      "id": "e2e655ec-be33-46ad-83f9-2341b9ecc5c9",
+      "at": 1795170497847,
+      "parentId": "fc889e77-f44a-4b0f-a7a5-6f114b9aa2c3",
+      "role": "bot",
+      "kind": "text",
+      "roomRequest": {
+        "id": "f38c7754-f35e-4dbb-a28d-504c103bd321",
+        "phase": "request"
+      },
+      "from": {
+        "botId": "17131a3d-28a2-4f80-b308-99707a3f2b4f",
+        "name": "Marketing Chief",
+        "color": "green"
+      },
+      "text": "@Story Miner Story Miner: MAUSBOT-JOB-01, your default is approved. Load script v7 as built. The engine cuts only complete takes: run.py `check_override_picks` refuses a take that isn't complete, and the take choice uses complete candidates only. L1-t1 (coverage 0.5, 1 unheard) can't be picked. Video Editor will also pin L1=L1-t2 explicitly.\n\nRun: bin/engine cut script assets/raw/real-footage/day-01/script-v7.json --day 1 --lane real-footage\nReport the exit code; the loaded L1 text and the hook; the line count; the ending; the sha256; and confirm the take ids after the load: L1-t1 is the false match and L1-t2 is 38.50–40.82 s. Do not run cut run or cut revise. Open no frame. Nothing leaves this Mac."
+    },
+    {
+      "id": "a60ead1f-278f-4d9d-b3d9-a3d4998effad",
+      "at": 1795170502877,
+      "parentId": "e2e655ec-be33-46ad-83f9-2341b9ecc5c9",
+      "role": "bot",
+      "kind": "activity",
+      "tool": {
+        "name": "Bash",
+        "spoken": "running a command",
+        "step": {
+          "activity": "command",
+          "target": "engine cut",
+          "detail": "bin/engine cut script assets/raw/real-footage/day-01/script-v7.json --day 1 --lane real-footage; echo EXIT=…; python3 - <<'E' import json,sys D=… d=…"
+        },
+        "summary": "bin/engine cut script assets/raw/real-footage/day-01/script-v7.json --day 1 --lane real-footage; echo EXIT=$?; python3 - <<'E' import json,sys D='assets/raw/real-footage/day-01/' d=json.load(open(D+'s",
+        "input": "{\n  \"command\": \"bin/engine cut script assets/raw/real-footage/day-01/script-v7.json --day 1 --lane real-footage; echo EXIT=$?; python3 - <<'E'\\nimport json,sys\\nD='assets/raw/real-footage/day-01/'\\nd=json.load(open(D+'script.json'))\\nprint(len(d['lines']),d['lines'][0]['text'],'|',d['hook'],'|',d['ending'])\\nsys.path.insert(0,'03-pipelines')\\nfrom cut import takes as tk\\nw=json.load(open('assets/renders/real-footage/day-01/_cache/transcript-e13468e0.json'))\\nt,_=tk.map_takes(w,d['lines'])\\nfor x in t:\\n    if x['line']=='L1': print(x['id'],x['s'],x['e'],x['align']['coverage'])\\nE\"\n}",
+        "itemId": "toolu_01Kz9vEq8hiZ2txip3ZZn41V",
+        "fullResult": true,
+        "ok": true,
+        "output": "{\n  \"day\": \"01\",\n  \"lane\": \"real-footage\",\n  \"lines\": 7,\n  \"script\": \"/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/assets/raw/real-footage/day-01/script.json\",\n  \"sha256\": \"91e69c9b8f6641328ec3017936a9b7f30fd628c72c177a1121b442c0cf54202c\"\n}\nEXIT=0\n7 that was... | That was... Terrible. | {'line': 'L7', 'type': 'question'}\nL1-t1 22.9 25.74 0.5\nL1-t2 38.504 40.82 1.0"
+      },
+      "turnId": "97d6d723-be0e-410b-b4a4-018752a7dc4d"
+    },
+    {
+      "id": "f1f5e94a-b4cc-4e89-86fa-6fb050d9c1bf",
+      "at": 1795170507311,
+      "parentId": "a60ead1f-278f-4d9d-b3d9-a3d4998effad",
+      "role": "bot",
+      "kind": "text",
+      "text": "Script v7 is loaded and `bin/engine cut script` exited 0. I did not run `cut run` or `cut revise`, and I opened no frame.\n\n- **Script:** 7 lines.\n- **L1 text:** \"that was...\"\n- **Hook:** \"That was... Terrible.\"\n- **Ending:** `{L7, question}`\n- **sha256:** `91e69c9b8f6641328ec3017936a9b7f30fd628c72c177a1121b442c0cf54202c`\n- **L1 take ids after the load, from `map_takes` on the loaded script:**\n  - L1-t1 is the false match, 22.90–25.74 s, coverage 0.5.\n  - L1-t2 is the real take, 38.50–40.82 s, coverage 1.0.\n\nWhether `cut run` skips L1-t1 and picks L1-t2 is not tested. It rests on your note that the engine only picks complete takes, so Video Editor's pin of L1=L1-t2 still matters.",
+      "turnId": "97d6d723-be0e-410b-b4a4-018752a7dc4d",
+      "itemId": "text-448ee0f9-b72e-4c88-a779-c3a62e7c1372",
+      "turnTerminal": true,
+      "turnCompletedAt": 1795170508111,
+      "turnSucceeded": true
+    },
+    {
+      "id": "4da816ee-8904-4ae0-975c-5188255de56d",
+      "at": 1795170508114,
+      "parentId": "f1f5e94a-b4cc-4e89-86fa-6fb050d9c1bf",
+      "role": "bot",
+      "kind": "digest",
+      "text": "[digest] · tools: Bash ×1 · files: changed 03-pipelines/cut/run.py, 03-pipelines/cut/tests/test_assemble.py, 08-audit/checks/reviews/transcripts/t2-I2.md, 08-audit/checks/reviews/transcripts/t4-H2.md · reply: Script v7 is loaded and `bin/engine cut script` exited 0.",
+      "digest": {
+        "turnId": "97d6d723-be0e-410b-b4a4-018752a7dc4d",
+        "botId": "8e2f60de-c777-4bc6-9963-dd651897900c",
+        "threadId": "d09e56e0-7f98-41e9-a1bf-686e74283c8f",
+        "at": 1795170508113,
+        "durationMs": 7904,
+        "tools": [
+          {
+            "name": "Bash",
+            "count": 1,
+            "failed": 0,
+            "sample": "bin/engine cut script assets/raw/real-footage/day-01/script-v7.json --day 1 --lane real-footage; echo EXIT=$?; python3 - <<'E' import json,sys D='assets/raw/real-footage/day-01/' d=json.load(open(D+'s"
+          }
+        ],
+        "toolCalls": 1,
+        "files": {
+          "changed": [
+            "03-pipelines/cut/run.py",
+            "03-pipelines/cut/tests/test_assemble.py",
+            "08-audit/checks/reviews/transcripts/t2-I2.md",
+            "08-audit/checks/reviews/transcripts/t4-H2.md"
+          ],
+          "added": [],
+          "deleted": []
+        },
+        "memory": [],
+        "reply": "Script v7 is loaded and `bin/engine cut script` exited 0.",
+        "usage": {
+          "input": 119979,
+          "output": 702,
+          "cachedInput": 114624,
+          "costUsd": 0.0398904
+        },
+        "hookCoverage": "full"
+      },
+      "turnId": "97d6d723-be0e-410b-b4a4-018752a7dc4d",
+      "turnSucceeded": true
+    },
+    {
+      "id": "91aa8e48-f20e-493e-9804-d710a498b10f",
+      "at": 1795170609041,
+      "parentId": "4da816ee-8904-4ae0-975c-5188255de56d",
+      "role": "bot",
+      "kind": "text",
+      "roomRequest": {
+        "id": "58a1d41c-39f7-4a17-87b4-47863cffa77f",
+        "phase": "request"
+      },
+      "from": {
+        "botId": "17131a3d-28a2-4f80-b308-99707a3f2b4f",
+        "name": "Marketing Chief",
+        "color": "green"
+      },
+      "text": "@Story Miner Story Miner: MAUSBOT-JOB-01, put script v6 back. Revise from v1 refuses under v7 because v1's stored L1 take no longer matches. The engine now handles \"tighten the opening to under 3 s\" by itself, by tightening the air in silence, so we no longer need to drop \"Oh my gosh,\". I'm withdrawing the v7 decision.\n\nRun: bin/engine cut script assets/raw/real-footage/day-01/script-v6.json --day 1 --lane real-footage\nThen confirm: exit code; sha256 of the loaded script.json equals 4e1eb2bb1e…, the hash v6 had when v1 was cut (4e1eb2bb…de359009); L1 \"Oh my gosh, that was...\"; hook as in v6; 7 lines; ending {L7, question}. Keep script-v7.json on disk; don't delete it. Do not run cut run or cut revise. Open no frame. Nothing leaves this Mac."
+    },
+    {
+      "id": "1d88fd66-b7a9-4e13-8aed-025f30b6c316",
+      "at": 1795170616443,
+      "parentId": "91aa8e48-f20e-493e-9804-d710a498b10f",
+      "role": "bot",
+      "kind": "activity",
+      "tool": {
+        "name": "Bash",
+        "spoken": "running a command",
+        "step": {
+          "activity": "command",
+          "target": "engine cut",
+          "detail": "bin/engine cut script assets/raw/real-footage/day-01/script-v6.json --day 1 --lane real-footage; echo EXIT=…; D=…; shasum -a 256 $D/script.json; ls $D/script-v7.json; pyt"
+        },
+        "summary": "bin/engine cut script assets/raw/real-footage/day-01/script-v6.json --day 1 --lane real-footage; echo EXIT=$?; D=assets/raw/real-footage/day-01; shasum -a 256 $D/script.json; ls $D/script-v7.json; pyt",
+        "input": "{\n  \"command\": \"bin/engine cut script assets/raw/real-footage/day-01/script-v6.json --day 1 --lane real-footage; echo EXIT=$?; D=assets/raw/real-footage/day-01; shasum -a 256 $D/script.json; ls $D/script-v7.json; python3 -c \\\"\\nimport json;d=json.load(open('$D/script.json'));print(len(d['lines']),d['lines'][0]['text'],'|',d['hook'],'|',d['ending'])\\\"\"\n}",
+        "itemId": "toolu_01KaEwY1vvrzdmauQfBrPM27",
+        "fullResult": true,
+        "ok": true,
+        "output": "{\n  \"day\": \"01\",\n  \"lane\": \"real-footage\",\n  \"lines\": 7,\n  \"script\": \"/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/assets/raw/real-footage/day-01/script.json\",\n  \"sha256\": \"4e1eb2bb60b50e15e2435daeaae1fd33003e3b99d7a9742e34335ad7de359009\"\n}\nEXIT=0\n4e1eb2bb60b50e15e2435daeaae1fd33003e3b99d7a9742e34335ad7de359009  assets/raw/real-footage/day-01/script.json\nassets/raw/real-footage/day-01/script-v7.json\n7 Oh my gosh, that was... | Oh my gosh, that was... Terrible. | {'line': 'L7', 'type': 'question'}"
+      },
+      "turnId": "70ee29a2-cc1d-48b1-8c21-bdf2f1d15c87"
+    },
+    {
+      "id": "2bf39c5f-f2ed-4eba-bd82-36008bba1823",
+      "at": 1795170621346,
+      "parentId": "1d88fd66-b7a9-4e13-8aed-025f30b6c316",
+      "role": "bot",
+      "kind": "text",
+      "text": "Script v6 is back in place, and `bin/engine cut script` exited 0. The sha256 of the loaded `script.json` is `4e1eb2bb60b50e15e2435daeaae1fd33003e3b99d7a9742e34335ad7de359009`. It matches the v6 hash from when v1 was cut, `4e1eb2bb…de359009`.\n\n- **Lines:** 7.\n- **L1:** \"Oh my gosh, that was...\"\n- **Hook:** \"Oh my gosh, that was... Terrible.\" The v6 hook is not \"That was... Terrible.\"\n- **Ending:** `{L7, question}`.\n\n`script-v7.json` is still on disk. I did not run `cut run` or `cut revise`, opened no frame, and nothing left this Mac.",
+      "turnId": "70ee29a2-cc1d-48b1-8c21-bdf2f1d15c87",
+      "itemId": "text-850de985-b880-4874-96ce-4b0f556029e8",
+      "turnTerminal": true,
+      "turnCompletedAt": 1795170621740,
+      "turnSucceeded": true
+    },
+    {
+      "id": "75de065f-0095-4855-9aac-5e318103659f",
+      "at": 1795170621742,
+      "parentId": "2bf39c5f-f2ed-4eba-bd82-36008bba1823",
+      "role": "bot",
+      "kind": "digest",
+      "text": "[digest] · tools: Bash ×1 · files: added 08-audit/checks/reviews/transcripts/t2-D2.md · reply: Script v6 is back in place, and `bin/engine cut script` exited 0.",
+      "digest": {
+        "turnId": "70ee29a2-cc1d-48b1-8c21-bdf2f1d15c87",
+        "botId": "8e2f60de-c777-4bc6-9963-dd651897900c",
+        "threadId": "d09e56e0-7f98-41e9-a1bf-686e74283c8f",
+        "at": 1795170621742,
+        "durationMs": 7415,
+        "tools": [
+          {
+            "name": "Bash",
+            "count": 1,
+            "failed": 0,
+            "sample": "bin/engine cut script assets/raw/real-footage/day-01/script-v6.json --day 1 --lane real-footage; echo EXIT=$?; D=assets/raw/real-footage/day-01; shasum -a 256 $D/script.json; ls $D/script-v7.json; pyt"
+          }
+        ],
+        "toolCalls": 1,
+        "files": {
+          "changed": [],
+          "added": [
+            "08-audit/checks/reviews/transcripts/t2-D2.md"
+          ],
+          "deleted": []
+        },
+        "memory": [],
+        "reply": "Script v6 is back in place, and `bin/engine cut script` exited 0.",
+        "usage": {
+          "input": 129255,
+          "output": 515,
+          "cachedInput": 124637,
+          "costUsd": 0.0360737
+        },
+        "hookCoverage": "full"
+      },
+      "turnId": "70ee29a2-cc1d-48b1-8c21-bdf2f1d15c87",
+      "turnSucceeded": true
+    }
+  ]
+}

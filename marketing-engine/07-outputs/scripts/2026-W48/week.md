@@ -1,71 +1,78 @@
 # Batch shot list: Days 1 to 8 (2026-W48)
 
-Film by location, not by day. Every shot is vertical 9:16, 4K, 30 fps. Meagan is on camera only for Day 1 and Day 66 of the run; no other day's shot list has her in it.
+Film by location, not by day. Every shot is vertical 9:16, 4K, 30 fps. Meagan is on camera only in the one video she said yes to (the first or the last); no other day's shot list has her in it.
 
-## Where the team meets once a week, at the laptop.
+## Wherever the team holds Monday's review, at the laptop.
 
-- Day 1. Propped medium shot of all three friends together at the table, faces clearly in 9:16 frame with space at the top for the hook.
-- Day 1. Handheld close shot of the laptop screen showing only the Day 1 of 58 line, steady, readable text.
-- Day 1. Handheld close b-roll of real build work in a code editor or terminal, with no product, company, price, client or tester name visible.
-- Day 1. Propped medium reaction shot of the team at the table, unposed.
-- Day 1. Final hold on the team for the ending question.
+- Day 1. Close shot of the laptop screen showing the Day 1 of 58 line
+- Day 1. Wide shot of the desk with the open laptop and a notebook, no people in frame
+- Day 1. Close shot of the notebook page beside the laptop, no people in frame
+- Day 1. Close b-roll of the build code scrolling on the laptop screen, no people in frame
+- Day 1. Close shot of the laptop screen to hold under the ending question
 
-## The team's usual workspace, at the laptop.
+## The team's usual desk or workspace, with a laptop.
 
-- Day 2. Screen capture of the review findings list, one blocker highlighted
-- Day 2. Builder to camera saying who we are
-- Day 2. Screen capture scrolling to the 8 blockers
-- Day 2. Builder at the laptop checking a finding against the code
-- Day 2. Quick cuts of three more findings being checked
-- Day 2. Screen capture of the test run finishing at 95 passing
-- Day 2. Same builder to camera for the last line and the closing question
+- Day 2. Over-the-shoulder shot of the laptop showing the review findings list
+- Day 2. Close shot of the blocker items in the findings list
+- Day 2. Close shot of one actual finding beside the matching code, with the builder pointing to the relevant lines. Hide product, company, client and tester names.
+- Day 2. Findings list with each item marked as checked
+- Day 2. Close phone shot of the laptop screen showing the test run ending at 95 passing
+- Day 2. Wide over-the-shoulder shot of the findings list
+- Day 2. Plain end card for the closing line
 
-## The builder's usual workspace, natural light, no studio setup.
+## The team's usual work desk, indoors, natural light.
 
-- Day 3. Phone close-up of one existing canvas interaction, from the builder's input to the visible response, at normal speed.
-- Day 3. Builder at the laptop, looking at the screen.
-- Day 3. Tight phone shot of decision log entry D11 on the laptop screen showing the reversal, held steady for two seconds.
-- Day 3. Builder at the laptop for the same-day reversal line, one take.
-- Day 3. Laptop and hands for the closing stakes line.
+- Day 3. Close shot of the decision log entry on a laptop screen, the reversal line readable
+- Day 3. Builder at the laptop, canvas open on the screen
+- Day 3. Close shot of a cropped or filtered view showing only the 2026-11-17 dates and non-naming lines from both entries
+- Day 3. Screen capture of one working canvas action from start to finish, steady pace
+- Day 3. Screen capture of the canvas in use, slower pace, no product names visible
+- Day 3. Builder at the laptop turning to the camera for the ending
 
-## Wherever the team meets, at a desk with a laptop.
+## A plain desk where one of the builders works on a laptop.
 
-- Day 4. Wide handheld shot of a builder at a laptop, plain desk setup in frame.
-- Day 4. Slow push in on the same builder typing.
-- Day 4. Over-the-shoulder shot of the laptop screen showing a plain-text script outline or content calendar with no product, company, client or tester names.
-- Day 4. Wide hold for the closing question.
+- Day 4. Shot 1: handheld wide shot of a builder at a laptop on a plain desk, 6 seconds.
+- Day 4. Shot 2: close shot of hands typing on the laptop, 2 seconds.
+- Day 4. Shot 3: over-the-shoulder shot of the laptop screen with nothing readable on it, 3 seconds.
+- Day 4. Shot 4: the wide desk shot again for the last line and the closing question, 4 seconds.
 
-## The team's usual desk with the laptop, no logos or other screens visible.
+## The builder's desk, with the laptop showing the intel run output.
 
-- Day 5. Screen capture of the intel run output listing the outliers and the saved lines, with the counts visible.
-- Day 5. Builder scrolling the scan output at the laptop, over the shoulder, with channel names blurred or cropped out.
-- Day 5. Builder to camera saying the line about who we are.
-- Day 5. Builder to camera for the doubt about titles and description lines.
-- Day 5. Builder to camera for the closing question, held a beat after the last word.
+- Day 5. Close-up of the laptop screen showing the intel run output: the list of outliers and the saved lines (first frame, hold about 6 seconds).
+- Day 5. Phone close-up of the laptop screen scrolling the outlier list slowly, with the count of 59 visible.
+- Day 5. Phone close-up of the saved lines: show the totals of 59 titles and 22 first description lines, then scroll through a few readable lines with creator, channel and product names hidden.
+- Day 5. Face-to-camera of a builder at the desk, scrolling the results on the laptop.
+- Day 5. Return to the phone close-up of the saved lines for the closing question.
 
-## The team's usual workspace with the laptop on a desk.
+## The builder's desk, with the laptop showing the decision log.
 
-- Day 6. Medium shot of the builder at the desk with the open laptop angled aside, speaking directly to camera.
-- Day 6. Tight close-up of the decision log open locally in large wrapped text on the no-free-trial line.
-- Day 6. Tight close-up of the 14-day refund wording.
-- Day 6. Tight close-up of the line that says account data is deleted on refund, framed so the next words in that entry stay out of shot.
-- Day 6. Medium shot of the builder back at the laptop for the late-evening detail and the closing question.
-- Day 7. Laptop screen showing a calendar with Jan 14, Jan 15 to 27 and Jan 27 marked, hook line spoken over it
-- Day 7. Wide shot of the three friends together at the desk for the 'three friends' line
-- Day 7. Builder at the laptop for the first plan line
-- Day 7. Builder points at Jan 14 on the screen
-- Day 7. Builder points along Jan 15 to 27
-- Day 7. Builder points at Jan 27
-- Day 7. Face to camera for the reaction line and the ending
+- Day 6. Tight phone shot from the front of the desk: the builder speaks the hook and introduction to the camera (about 8 seconds, lines 1-2).
+- Day 6. Locked phone close-up on the decision log entry, November 17 readable (about 4 seconds, line 3).
+- Day 6. Locked phone close-up on the refund and deletion wording, steady, text readable (about 8 seconds, lines 4-5).
+- Day 6. Front-facing shot across the desk: builder looks up from the laptop toward the camera for the ending question (about 6 seconds).
 
-## The team's usual desk with a laptop, natural light, tidy background with no logos or client material.
+## The team's usual workspace, at the laptop, with the calendar open.
 
-- Day 8. Opening: laptop screen with the board's done, next and stuck notes, slow scroll
-- Day 8. Speaker to camera for the intro lines, Devin or Alex only
-- Day 8. Monday review: Devin and Alex at the laptop talking through the board
-- Day 8. Close-up of the board's three headings, done, next, stuck
-- Day 8. Close-up of the decision log with a same-day entry being typed
-- Day 8. Speaker to camera for the recap and the closing question
+- Day 7. A builder at the laptop, pointing at a calendar on the screen
+- Day 7. Builder talking to camera at the laptop
+- Day 7. Close on the calendar with Jan 14 marked
+- Day 7. Close on the calendar with Jan 13 marked
+- Day 7. Close on the calendar with Jan 15 to 27 marked
+- Day 7. Close on the calendar with Jan 27 marked
+- Day 7. Builder to camera, holding still for the closing question
+
+## Where we work, at the laptop with the board open.
+
+- Day 8. Close shot of the board on a laptop screen showing a daily check-in with done, next and stuck
+- Day 8. Two of us at the laptop, talking to camera
+- Day 8. Wide on the two of us at the table, laptop open between us
+- Day 8. Over-the-shoulder on the laptop, scrolling the Monday review notes on the board
+- Day 8. Close on the board's done, next and stuck notes
+- Day 8. Close on an existing entry in the decision log
+- Day 8. Two of us at the laptop, one shaking their head at a calendar
+- Day 8. Close on a stuck note on the board
+- Day 8. Close shot of the board, slow push in
+- Day 8. Two of us to camera for the closing question
 
 ## Per day
 

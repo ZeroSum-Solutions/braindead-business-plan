@@ -65,8 +65,9 @@ from the handoff folder (BRIEF rule 6).
   id is saved the moment it exists. A re-run reads `intent.json`, finds the job (also by listing, bound to the
   prompt) and continues from the saved state. `reconcile --retry-create` is the only way to create again, and only
   when no job exists for the intent.
-- Package cap 150 credits, weekly cap 300, set by a person in `02-stack/budget.json`. `weekly-cap.json` records the
-  caps, the ledger before and after, and the CLI balance drop (the measured price).
+- No credit cap (removed in ZAB-20, 2026-11-17). Higgsfield runs only when Devin asks: `02-stack/budget.json`
+  `higgsfield_needs_owner_request` makes the spend gate refuse credits without his SPEND approval. `weekly-cap.json` records
+  that rule, the ledger before and after, and the CLI balance drop (the measured price).
 - A clip with an audio stream fails HG6 (the verdict), not just registration. A clip is registered as an asset,
   and listed as usable, only after Jev finds no person and no UI in five frames with finite probabilities.
 - `USE.md` is written once and never overwritten on a re-run. It states honestly whether a film uses the clip.

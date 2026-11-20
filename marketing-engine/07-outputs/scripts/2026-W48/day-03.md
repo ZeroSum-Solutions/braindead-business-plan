@@ -12,53 +12,51 @@ ending_known: true
 ---
 
 ## Hook
-Picture: Close shot of a laptop screen showing the canvas, with a builder's hands at the keyboard.
+Picture: Close shot of the decision log entry on a laptop screen.
 On-screen text: "Our test app became the product."
 First line: "Our test app became the product."
 
 ## Script
 Our test app became the product.
-We're three friends building an AI business in public.
-Our canvas started as a private test app.
-Never to be sold.
-Just for study and testing.
-That same day, we reversed it.
-Now it's part of the product.
-So it has to become lightweight.
-And it has to do everything a business needs to market itself.
-Websites, video, 3D.
-Not only code for sites.
-We wrote that rule and reversed it the same day, in the same decision log.
+We're three friends building a company in public, one video a day.
+Our canvas started as a private app.
+Study and testing only, never sold.
+Then, the same day, we reversed that.
+Both notes carry the same date.
+Now the canvas is part of the product.
+It has to become lightweight.
+And it has to do what a business needs to market itself.
+Websites, video and 3D, not only code for sites.
+We use it to market ourselves too.
 
 ## Cuts
-0:00 canvas on screen, hook line. 0:03 builder at the laptop, who we are. 0:07 canvas in use, private test app. 0:12 decision log entry, the reversal. 0:17 canvas prototype on laptop screen while listing what it now has to do. 0:24 builder at the laptop, same-day reversal. 0:28 hold on decision log entry. 0:30 ending over laptop and hands, hard cut out at 0:35.
+0:00 close shot of the decision log entry on a laptop screen, under 'Our test app became the product' and 'We're three friends building a company in public' | 0:07 builder at the laptop, canvas open on the screen, under 'Our canvas started as a private app' and 'Study and testing only, never sold' | 0:12 close shot of the two log entries with the same date in frame, under 'Then, the same day, we reversed that' and 'Both notes carry the same date' | 0:19 screen capture of the canvas in use, under 'Now the canvas is part of the product' and 'It has to become lightweight' | 0:23 screen capture of the canvas in use, slower pace, under 'And it has to do what a business needs' to 'We use it to market ourselves too' | 0:30 builder at the laptop, turning to the camera, under the ending
 
 ## On-screen text
-0:00 Our test app became the product
-0:07 Never sold, study and testing only
-0:12 Reversed the same day
-0:19 Websites, video, 3D
-0:30 Used to market ourselves too
+0:03 Day 3
+0:13 Decision log, 2026-11-17
+0:33 What do you think we film with?
 
 ## Ending
-Line: "Tomorrow it matters more, because we use this canvas to market ourselves too."
+Line: "Tomorrow, a Thanksgiving look at how we film. What do you think we film with?"
 
 ## Caption
-Our private test app became part of the product, and we reversed the call the same day.
+We wrote down that our canvas would never be sold. The same day, we reversed it.
 
 ## Check before posting
-- The decision log shot frames only D11 (dated 2026-11-17, showing both the reversal and 'private prototype, never sold') with surrounding rows cropped out and no names of products, companies, tools or testers visible.
-- The laptop screen shot of the canvas shows no product, company, tool or client names, no ticket numbers and no prices.
-- No one appears on camera other than the three friends, and no shot or line includes Meagan.
-- The spoken script and ending together run 55 to 125 words and fit inside 35 seconds.
+- The log entries on screen show no product, company or person names.
+- Both log dates on screen read 2026-11-17.
+- No shot or cut shows Meagan.
+- The spoken ending and the last on-screen text match the Ending wording.
 
 ## Shots
-Framing: Vertical, tight on the laptop screen with the builder's hands and shoulder in frame.
-Location: The builder's usual workspace, natural light, no studio setup.
+Framing: Vertical 9:16. Close on the laptop screen, then a medium shot of the builder at the laptop. Keep faces and names out of the log text.
+Location: The team's usual work desk, indoors, natural light.
 Capture: vertical 9:16, 4K, 30 fps
 Shot list:
-1. Phone close-up of one existing canvas interaction, from the builder's input to the visible response, at normal speed.
-2. Builder at the laptop, looking at the screen.
-3. Tight phone shot of decision log entry D11 on the laptop screen showing the reversal, held steady for two seconds.
-4. Builder at the laptop for the same-day reversal line, one take.
-5. Laptop and hands for the closing stakes line.
+1. Close shot of the decision log entry on a laptop screen, the reversal line readable
+2. Builder at the laptop, canvas open on the screen
+3. Close shot of a cropped or filtered view showing only the 2026-11-17 dates and non-naming lines from both entries
+4. Screen capture of one working canvas action from start to finish, steady pace
+5. Screen capture of the canvas in use, slower pace, no product names visible
+6. Builder at the laptop turning to the camera for the ending

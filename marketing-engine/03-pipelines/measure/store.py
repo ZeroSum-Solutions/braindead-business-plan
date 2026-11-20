@@ -14,7 +14,8 @@ from datetime import datetime, timezone
 from _lib import hashing
 from _lib.data import Store
 
-from .definitions import METRIC_NAMES, UNAVAILABLE, WINDOWS
+from . import fixtures
+from .definitions import METRIC_NAMES, PUBLIC_SOURCES, UNAVAILABLE, WINDOWS
 from .normalise import Reading
 from .windows import age_hours, classify, closed_windows, iso, valid_ts, why_not
 
@@ -23,13 +24,34 @@ REH_SOURCE_URL = "internal:rehearsal-fixture"
 REH_RIGHTS = "synthetic rehearsal reading of a rehearsal post; not a real post's performance and never counted as live"
 
 
+def tier(source: str | None) -> str:
+    """"public" for a count read off a public page, "official" for the platform's own analytics. Two readings are compared
+    for a conflict only inside one tier: a public page count at hour 24.5 and a Studio export taken later are different
+    measurements, and the public one must never make the official one (the only one with hold) disputed."""
+    return "public" if source in PUBLIC_SOURCES else "official"
+
+
+def _live_scope(store: Store, rehearsal: bool) -> list[dict]:
+    """The current posts of one store. In the live store a post that carries a fixture mark is not a post (see fixtures.py)."""
+    rows = store.current("posts", rehearsal=rehearsal)
+    return rows if rehearsal else [p for p in rows if not fixtures.post_fixture_reason(p)]
+
+
+def _live_metrics(store: Store, rehearsal: bool) -> list[dict]:
+    """The current metrics rows of one store. In the live store a fixture-marked metric (a fixture reading, or any row on a
+    fixture post) is never a reading: it cannot fill a window, block a missed row, dispute a real import or reach learning."""
+    return store.current("metrics", rehearsal=True) if rehearsal else fixtures.live_metrics(store)
+
+
 def post_index(store: Store, rehearsal: bool) -> dict[tuple[str, str], dict]:
-    """(platform, native id) -> current posts row. The native id sits in posts.data.native_id."""
+    """(platform, native id) -> current posts row. The native id sits in posts.data.native_id; `data.alt_native_ids` lists other
+    ids of the same post (an Instagram Graph media id next to the URL shortcode)."""
     idx = {}
-    for p in store.current("posts", rehearsal=rehearsal):
-        nid = (p.get("data") or {}).get("native_id")
-        if nid:
-            idx[(p["platform"], str(nid))] = p
+    for p in _live_scope(store, rehearsal):
+        d = p.get("data") or {}
+        for nid in [d.get("native_id"), *(d.get("alt_native_ids") or [])]:
+            if nid:
+                idx[(p["platform"], str(nid))] = p
     return idx
 
 
@@ -77,7 +99,9 @@ def _row(r: Reading, post: dict, window: str | None, age_h: float, rehearsal: bo
 
 
 def _differs(a: dict, b: dict) -> bool:
-    """Do two rows disagree on any metric both of them hold?"""
+    """Do two rows of one tier disagree on any metric both of them hold?"""
+    if tier(a.get("source")) != tier(b.get("source")):
+        return False
     return any(a.get(m) is not None and b.get(m) is not None and a[m] != b[m] for m in METRIC_NAMES)
 
 
@@ -89,8 +113,20 @@ def ingest(store: Store, readings: list[Reading], *, rehearsal: bool, run_id: st
     rep = {"readings": len(readings), "written": 0, "deduped": 0, "disputed": 0, "stray": 0, "orphans": [],
            "by_window": {w: 0 for w in WINDOWS}, "dedupe_examples": [], "dispute_examples": [], "stray_examples": []}
     idx = post_index(store, rehearsal)
+    fixture_ids = set() if rehearsal else fixtures.fixture_post_ids(store)
     for r in readings:
+        if not rehearsal and (r.confirmation or {}).get("mode") == "fixture":
+            rep["orphans"].append({"native_id": r.native_id, "platform": r.platform, "origin": r.origin,
+                                   "reason": "a fixture reading can never enter the live store: not stored"})
+            continue
         post = idx.get((r.platform, r.native_id))
+        if post is None and not rehearsal:
+            hit = next((p for p in store.current("posts", rehearsal=False) if p["id"] in fixture_ids
+                        and p["platform"] == r.platform and str((p.get("data") or {}).get("native_id")) == r.native_id), None)
+            if hit:
+                rep["orphans"].append({"native_id": r.native_id, "platform": r.platform, "origin": r.origin,
+                                       "reason": f"post {hit['id']} is a fixture ({fixtures.post_fixture_reason(hit)}): a reading never counts as live"})
+                continue
         if post is None:
             rep["orphans"].append({"native_id": r.native_id, "platform": r.platform, "origin": r.origin,
                                    "reason": "no post row with this native id: the reading is not stored"})
@@ -111,7 +147,7 @@ def ingest(store: Store, readings: list[Reading], *, rehearsal: bool, run_id: st
         key = f"met:{post['id']}:{window or 'stray'}:{r.source}:{payload}"
         older = []
         if window:
-            older = [x for x in store.current("metrics", rehearsal=rehearsal)
+            older = [x for x in _live_metrics(store, rehearsal)
                      if x["post_id"] == post["id"] and x.get("window") == window and not is_missed(x)
                      and (x.get("data") or {}).get("status") == "ok" and _differs(x, row)]
             if older and store.find_idem("metrics", key, rehearsal=rehearsal) is None:
@@ -147,7 +183,7 @@ def ingest(store: Store, readings: list[Reading], *, rehearsal: bool, run_id: st
 
 def close_windows(store: Store, *, rehearsal: bool, now: datetime, run_id: str | None = None) -> dict:
     """Write a 'missed' row for every closed window that holds no in-window read. A later read never fills it."""
-    rows = store.current("metrics", rehearsal=rehearsal)
+    rows = _live_metrics(store, rehearsal)
     have: dict[tuple[str, str], bool] = {}
     strays: dict[str, list[dict]] = {}
     for x in rows:
@@ -158,7 +194,7 @@ def close_windows(store: Store, *, rehearsal: bool, now: datetime, run_id: str |
             strays.setdefault(x["post_id"], []).append(x)
     made = []
     invalid = []
-    for p in store.current("posts", rehearsal=rehearsal):
+    for p in _live_scope(store, rehearsal):
         if not p.get("posted_at"):
             continue
         if not valid_ts(p["posted_at"]):               # a naive or malformed time: no window can be known, report it
@@ -188,16 +224,16 @@ def snapshots(store: Store, *, rehearsal: bool, now: datetime | None = None) -> 
     """post id -> window -> {"state", "rows"}. state: ok | disputed | missed | open (window not over yet)."""
     now = now or datetime.now(timezone.utc)
     by: dict[tuple[str, str], list[dict]] = {}
-    for x in store.current("metrics", rehearsal=rehearsal):
+    for x in _live_metrics(store, rehearsal):
         if x.get("window"):
             by.setdefault((x["post_id"], x["window"]), []).append(x)
     out: dict[str, dict[str, dict]] = {}
-    for p in store.current("posts", rehearsal=rehearsal):
+    for p in _live_scope(store, rehearsal):
         wins = {}
         closed = closed_windows(p["posted_at"], now) if valid_ts(p.get("posted_at")) else []
         for w in WINDOWS:
             rows = by.get((p["id"], w), [])
-            real = sorted((r for r in rows if not is_missed(r)), key=lambda r: r["captured_at"])
+            real = sorted((r for r in rows if not is_missed(r)), key=lambda r: (tier(r.get("source")) == "public", r["captured_at"]))
             if real:
                 dis = any((r.get("data") or {}).get("disputed") for r in real)
                 wins[w] = {"state": "disputed" if dis else "ok", "rows": real}

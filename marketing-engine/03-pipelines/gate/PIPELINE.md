@@ -6,9 +6,11 @@ command (`engine gate scan` proves it). A person posts by hand from the handoff 
 
 ## Commands
 
-    bin/engine gate register <request.json> --action handoff|send [--base DIR] [--post-card] [--rehearsal]
+    bin/engine gate register <request.json> --action handoff|send [--base DIR] [--post-card [--carrier slack|mausbot]] [--rehearsal]
     bin/engine gate spend-register --vendor V --unit usd|credits --amount N --purpose P [--package P01] [--post-card]
-    bin/engine gate ingest [--digest HEX]          # read Slack replies on every review card
+    bin/engine gate ingest [--digest HEX] [--carrier slack|mausbot]   # read Slack replies (or MausBot card taps)
+    bin/engine gate revoke-card <digest>           # MausBot: ask the Gatekeeper for a revoke card in the bound thread
+    bin/engine gate mausbot-sessions               # MausBot: list paired sessions (no tokens) to enroll a device
     bin/engine gate status <digest>
     bin/engine gate spend --vendor V --unit U --amount N --purpose P [--package P] [--cost-probe X] [--execute]
     bin/engine gate scan                           # HG1: no publish scope, call, post or approve-write command
@@ -43,8 +45,11 @@ Dry run is the default for handoff, send and spend. `--execute` consumes the app
 
 - The digest is SHA-256 of canonical JSON over action, gate, target, surface, account, audience, destination,
   payload, file hashes, recipients and window. Any change gives a new digest and needs a new approval.
-- Only a Slack thread reply by an allowlisted human counts. A bot, an app, an edited message, a journal file, a
-  typed name or a screenshot never does. The Plane-comment carrier is closed (see `carrier.json`).
+- Only a Slack thread reply by an allowlisted human counts, or a tap on a MausBot card bound to the digest from a
+  paired session enrolled in `09-mausbot/approval/devices.json` (committed). A bot, an app, an edited message, a
+  journal file, a typed name, a screenshot, a loopback/worker/bot card answer or a typed MausBot line never does.
+  The Plane-comment carrier is closed (see `carrier.json`). The MausBot carrier is closed until a device is
+  enrolled; trust model and residual risks: `09-mausbot/approval/README.md`.
 - An approval expires (72 h), is used once, can be revoked until used, and is checked against its destination.
 - A cap is hard: only a person editing `02-stack/budget.json` raises it.
 

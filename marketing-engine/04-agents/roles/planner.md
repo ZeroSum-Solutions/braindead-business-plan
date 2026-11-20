@@ -20,7 +20,8 @@ until then it is a proposal. Cannot do: change a date in the launch plan, move a
 
 - Day 1 is Monday 2026-11-23, Day 8 is Monday 2026-11-30, Day 66 is 2027-01-27. Thanksgiving is Thursday 2026-11-26.
 - At least four pillars across the eight days; no pillar more than twice. Day 1 is the story of who we are and the name.
-- Meagan appears on camera only on Day 1 and Day 66 of the run, in no other video and in no clip. Alex's other business never appears.
+- Meagan may appear on camera in the first or the last video only, and only in the one she said yes to (`script/rules.json`
+  `meagan_on_camera_days`, empty until a person records her yes). No other video, no clip. Alex's other business never appears.
 - Every Monday after Day 1 is the weekly team recap. The hook seed claims no more than the event's facts say.
 - An ending is a real question or tomorrow's stakes. When the real ending depends on something that has not happened,
   say so (`ending_known: false`) and the scriptwriter writes two endings.

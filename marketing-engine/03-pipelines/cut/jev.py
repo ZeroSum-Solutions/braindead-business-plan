@@ -6,6 +6,7 @@ Images must be PNG or JPEG, 280-1568 px a side, no EXIF: `prep_image` makes one.
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 from pathlib import Path
 
@@ -20,8 +21,21 @@ class JevUnavailable(RuntimeError):
     pass
 
 
+class LocalOnlyRefused(JevUnavailable):
+    """A local-only run (`--local-only`, real phone footage) asked Jev about an image. Nothing was sent."""
+
+
+LOCAL_ONLY_ENV = "ZS_CUT_LOCAL_ONLY"                     # the same switch as `sensitive.LOCAL_ONLY_ENV`
+
+
+def local_only() -> bool:
+    return os.environ.get(LOCAL_ONLY_ENV, "").strip() == "1"
+
+
 def ask(state: dict, questions: dict, images: dict[str, Path] | None = None, *, step: str, handle=None, timeout: float = 90.0,
         runner=None) -> dict:
+    if images and local_only():
+        raise LocalOnlyRefused(f"step {step}: local-only run, no image leaves this Mac")
     payload = json.dumps({"state": state, "questions": questions, "timeout": timeout,
                           "images": {k: str(v) for k, v in (images or {}).items()}})
     ok, err, doc = True, None, {}

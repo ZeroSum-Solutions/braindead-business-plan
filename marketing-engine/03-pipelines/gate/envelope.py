@@ -25,6 +25,33 @@ SHORT_LEN = 12
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
 ACTION_GATE = {"handoff": "post", "send": "send", "spend": "spend"}
 REQUIRED = ("gate", "target_ref", "surface", "account", "audience", "destination", "payload", "window")
+# destination = "<platform>:<account or ref>", one target only: no spaces, list separators or shell joiners.
+DESTINATION = re.compile(r"^([a-z]+):([^\s,;&|+]+)$")
+PLATFORMS = ("instagram", "tiktok", "youtube", "linkedin", "x", "facebook", "threads", "site", "mail", "ledger")
+# A platform that names one surface must carry that surface, both ways: an approval read as "send this email" can never
+# be spent on the public site, and a budget line can never be a post.
+PLATFORM_SURFACE = {"site": "aeo_page", "mail": "email", "ledger": "budget"}
+ACCOUNT_BAD = re.compile(r"[\s,;&|]")
+
+
+def check_target(request: dict) -> None:
+    """Destination, surface and account must be one well-formed target that agree with each other."""
+    m = DESTINATION.match(request["destination"])
+    if not m:
+        raise EnvelopeError(f"destination {request['destination']!r} must be '<platform>:<account>' naming one target "
+                            "(no spaces, commas, ';', '&', '|' or '+')")
+    platform = m.group(1)
+    if platform not in PLATFORMS:
+        raise EnvelopeError(f"destination platform {platform!r} is not one of {', '.join(PLATFORMS)}")
+    surface = request["surface"]
+    want = PLATFORM_SURFACE.get(platform)
+    if want and surface != want:
+        raise EnvelopeError(f"a {platform} destination needs surface {want!r}, not {surface!r}")
+    for plat, surf in PLATFORM_SURFACE.items():
+        if surface == surf and platform != plat:
+            raise EnvelopeError(f"surface {surface!r} belongs to a {plat}: destination, not {platform}:")
+    if ACCOUNT_BAD.search(request["account"]):
+        raise EnvelopeError(f"account {request['account']!r} must name one account (no spaces or separators)")
 
 
 class EnvelopeError(ValueError):
@@ -101,6 +128,7 @@ def build(request: dict, *, action: str, base: Path | None = None) -> dict:
     for k in ("target_ref", "surface", "account", "audience", "destination"):
         if not isinstance(request[k], str) or not request[k].strip():
             raise EnvelopeError(f"{k} must be a non-empty string")
+    check_target(request)
     if not isinstance(request["payload"], dict):
         raise EnvelopeError("payload must be an object")
     _check_json(request["payload"], "payload")

@@ -52,6 +52,29 @@ class DeepSeekGate(unittest.TestCase):
         decide = lambda *a, **k: {"allowed": True, "approval_id": "appr_1", "reasons": []}
         self.assertEqual(lanes.deepseek_approval("2026-W48", store=object(), rehearsal=True, decide=decide), "appr_1")
 
+    def test_the_approval_is_rechecked_live_before_every_call(self):
+        seen, called = [], []
+
+        def decide(*a, **k):
+            seen.append(k.get("live"))
+            return {"allowed": False, "approval_id": None, "reasons": ["the approval was revoked"]}
+        with self.assertRaises(lanes.NotApproved) as cm:
+            lanes.deepseek_json("p", step="s", handle=None, approval_id="appr_1", scope="2026-W48", store=object(),
+                                rehearsal=True, decide=decide, runner=lambda *a, **k: called.append(1))
+        self.assertIn("revoked", str(cm.exception))
+        self.assertEqual(seen, [True], "the dry-run gate is asked to re-read the carrier")
+        self.assertEqual(called, [])
+
+    def test_another_live_approval_id_is_refused(self):
+        decide = lambda *a, **k: {"allowed": True, "approval_id": "appr_2", "reasons": []}
+        with self.assertRaises(lanes.NotApproved):
+            lanes.deepseek_json("p", step="s", handle=None, approval_id="appr_1", scope="2026-W48", store=object(),
+                                rehearsal=True, decide=decide, runner=lambda *a, **k: None)
+
+    def test_a_call_without_a_scope_is_refused(self):
+        with self.assertRaises(lanes.NotApproved):
+            lanes.deepseek_json("p", step="s", handle=None, approval_id="appr_1", runner=lambda *a, **k: None)
+
     def test_an_allowed_gate_without_an_id_is_refused(self):
         decide = lambda *a, **k: {"allowed": True, "approval_id": None, "reasons": []}
         with self.assertRaises(lanes.NotApproved):

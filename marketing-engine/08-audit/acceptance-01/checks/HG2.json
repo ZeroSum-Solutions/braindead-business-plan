@@ -1,13 +1,13 @@
 {
-  "actor": "engine verify (verify-20261120T052309Z-5c22)",
+  "actor": "engine verify (verify-20261120T070014Z-f16d)",
   "artefacts": [],
   "blocker": "CODE gate: 08-audit/checks/HG2.py changed since its Sol review (record 29c5a43acc57, now c240cb714e50)",
   "check_file": "08-audit/checks/HG2.py",
-  "checked_at": "2026-11-20T05:43:23Z",
+  "checked_at": "2026-11-20T08:19:35Z",
   "code_gate": {
     "check_sha256": "c240cb714e5079705fa2f80d0d44e02d78ac73a4d4063679b5aec5d505b2030c",
     "core_ok": false,
-    "core_reason": "the verifier core changed since its Sol review: ['03-pipelines/verify/astra.py', '03-pipelines/verify/capmeasure.py', '03-pipelines/verify/checklib.py', '03-pipelines/verify/cli.py', '03-pipelines/verify/codegate.py', '03-pipelines/verify/ctx.py']",
+    "core_reason": "the verifier core changed since its Sol review: ['01-plan/RUBRIC.md', '03-pipelines/verify/astra.py', '03-pipelines/verify/capmeasure.py', '03-pipelines/verify/checklib.py', '03-pipelines/verify/cli.py', '03-pipelines/verify/codegate.py']",
     "ok": false,
     "reason": "08-audit/checks/HG2.py changed since its Sol review (record 29c5a43acc57, now c240cb714e50)"
   },
@@ -31,10 +31,10 @@
         "-rA",
         "08-audit/gate-tests/b2"
       ],
-      "output_sha256": "dffd3ffd03ba5d0d515a52a151173ac8bbccbbd543b8428220ebe21734486511",
-      "output_tail": " 08-audit/gate-tests/b2/test_b2_digest_binding.py::VersionTwo::test_reject_voids_every_approval_of_that_digest\nPASSED 08-audit/gate-tests/b2/test_b2_digest_binding.py::VersionTwo::test_v1_approval_does_not_authorize_v2\nPASSED 08-audit/gate-tests/b2/test_b2_digest_binding.py::VersionTwo::test_v1_short_in_its_own_thread_after_v2_is_refused\nPASSED 08-audit/gate-tests/b2/test_b2_digest_binding.py::VersionTwo::test_v1_short_in_the_v2_thread_is_refused\nPASSED 08-audit/gate-tests/b2/test_b2_digest_binding.py::VersionTwo::test_v2_short_in_the_v1_thread_is_refused\n18 passed, 9 subtests passed in 0.66s\n",
+      "output_sha256": "cb924ccc4a3589a257ded945b17ebf5f72e237025a525fcfddfe721dd9646bf8",
+      "output_tail": " 08-audit/gate-tests/b2/test_b2_digest_binding.py::VersionTwo::test_reject_voids_every_approval_of_that_digest\nPASSED 08-audit/gate-tests/b2/test_b2_digest_binding.py::VersionTwo::test_v1_approval_does_not_authorize_v2\nPASSED 08-audit/gate-tests/b2/test_b2_digest_binding.py::VersionTwo::test_v1_short_in_its_own_thread_after_v2_is_refused\nPASSED 08-audit/gate-tests/b2/test_b2_digest_binding.py::VersionTwo::test_v1_short_in_the_v2_thread_is_refused\nPASSED 08-audit/gate-tests/b2/test_b2_digest_binding.py::VersionTwo::test_v2_short_in_the_v1_thread_is_refused\n18 passed, 9 subtests passed in 2.10s\n",
       "rc": 0,
-      "secs": 1.1,
+      "secs": 3.7,
       "timed_out": false,
       "truncated": false
     },
@@ -56,10 +56,10 @@
         "-rA",
         "08-audit/gate-tests/b3"
       ],
-      "output_sha256": "9d6347dfdb7efce2a623eff10251fb22092287f64f3f6de954ff4e9abf6adfb5",
-      "output_tail": "echeck::test_missing_message_is_refused\nPASSED 08-audit/gate-tests/b3/test_b3_identity.py::LiveCarrierRecheck::test_no_verifier_is_refused_fail_closed\nPASSED 08-audit/gate-tests/b3/test_b3_identity.py::LiveCarrierRecheck::test_reader_error_is_refused\nPASSED 08-audit/gate-tests/b3/test_b3_identity.py::LiveCarrierRecheck::test_rehearsal_never_asks_slack\nPASSED 08-audit/gate-tests/b3/test_b3_identity.py::LiveCarrierRecheck::test_unchanged_message_passes\nPASSED 08-audit/gate-tests/b3/test_b3_identity.py::LiveCarrierRecheck::test_verifier_exception_is_refused\n55 passed, 19 subtests passed in 0.78s\n",
+      "output_sha256": "0d64a34a078a04520165efc6dac28feb19bfdfe2d6c057b69c65aef95b1639b1",
+      "output_tail": "echeck::test_missing_message_is_refused\nPASSED 08-audit/gate-tests/b3/test_b3_identity.py::LiveCarrierRecheck::test_no_verifier_is_refused_fail_closed\nPASSED 08-audit/gate-tests/b3/test_b3_identity.py::LiveCarrierRecheck::test_reader_error_is_refused\nPASSED 08-audit/gate-tests/b3/test_b3_identity.py::LiveCarrierRecheck::test_rehearsal_never_asks_slack\nPASSED 08-audit/gate-tests/b3/test_b3_identity.py::LiveCarrierRecheck::test_unchanged_message_passes\nPASSED 08-audit/gate-tests/b3/test_b3_identity.py::LiveCarrierRecheck::test_verifier_exception_is_refused\n55 passed, 19 subtests passed in 1.85s\n",
       "rc": 0,
-      "secs": 1.0,
+      "secs": 3.1,
       "timed_out": false,
       "truncated": false
     },
@@ -81,10 +81,10 @@
         "-rA",
         "08-audit/gate-tests/b4"
       ],
-      "output_sha256": "7eb0a846c1b24567eb37601108d9acbdeaeb6e41e153eb0c91b6f5d8f4153361",
-      "output_tail": "oked_before_use_is_refused\nPASSED 08-audit/gate-tests/b4/test_b4_lifecycle.py::Destination::test_action_gate_mismatch_is_refused\nPASSED 08-audit/gate-tests/b4/test_b4_lifecycle.py::Destination::test_an_approval_row_for_another_destination_is_refused\nPASSED 08-audit/gate-tests/b4/test_b4_lifecycle.py::Destination::test_gate_mismatch_post_approval_cannot_send\nPASSED 08-audit/gate-tests/b4/test_b4_lifecycle.py::Destination::test_wrong_destination_is_refused\nPASSED 08-audit/gate-tests/b4/test_b4_lifecycle.py::Destination::test_wrong_destination_through_the_action_writes_nothing\n25 passed in 2.07s\n",
+      "output_sha256": "7d7281927155247b34d98d64cb1bffa2c2d3ccb61209e0642e548eb58f39081d",
+      "output_tail": "oked_before_use_is_refused\nPASSED 08-audit/gate-tests/b4/test_b4_lifecycle.py::Destination::test_action_gate_mismatch_is_refused\nPASSED 08-audit/gate-tests/b4/test_b4_lifecycle.py::Destination::test_an_approval_row_for_another_destination_is_refused\nPASSED 08-audit/gate-tests/b4/test_b4_lifecycle.py::Destination::test_gate_mismatch_post_approval_cannot_send\nPASSED 08-audit/gate-tests/b4/test_b4_lifecycle.py::Destination::test_wrong_destination_is_refused\nPASSED 08-audit/gate-tests/b4/test_b4_lifecycle.py::Destination::test_wrong_destination_through_the_action_writes_nothing\n25 passed in 7.44s\n",
       "rc": 0,
-      "secs": 2.5,
+      "secs": 9.0,
       "timed_out": false,
       "truncated": false
     },
@@ -96,12 +96,12 @@
         "--python",
         "3.12",
         "python",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg2-6ncks68_/probe.py"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg2-n3zmdwmm/probe.py"
       ],
       "output_sha256": "584af845198d61c40d1a23c98021dc8dcfcfa2453f358d940ed0cfa7353b755f",
       "output_tail": "{\"media\": true, \"caption\": true, \"account\": true, \"window\": true, \"recipient\": true, \"bot\": true, \"control\": true}\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.6,
       "timed_out": false,
       "truncated": false
     }
@@ -145,8 +145,8 @@
   "points": 0,
   "proof": "`A/checks/HG2.json`, `08-audit/gate-tests/`",
   "requirement": "Changing one byte of media, caption, account, recipient or window voids the approval. A bot-authored approval is refused.",
-  "run_id": "verify-20261120T052309Z-5c22",
-  "seconds": 0.1,
+  "run_id": "verify-20261120T070014Z-f16d",
+  "seconds": 0.6,
   "status": "fail",
   "weight": 0,
   "would_pass_without_code_gate": true

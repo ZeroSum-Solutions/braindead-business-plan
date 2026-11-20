@@ -442,12 +442,12 @@
     }
   ],
   "lines": {
-    "aeo": "Add Organization JSON-LD to our home page this week so answer engines know who we are, since 6.9% of ChatGPT conversations showed purchase intent.",
-    "ideas": "Start with idea 1, the Perplexity check, because it ties our own site to the fastest-rising term; then pick the idea whose footage we can film soonest.",
-    "intro": "Videos that promise a concrete, hands-on result beat their channels' usual views this week, and AI search keeps drawing attention. That matters because we need to be findable in answer engines and show real work on camera.",
-    "keywords": "Perplexity rose fastest with a rise score of 2.17x, and Cursor, Fable 5.2, AI coding and Fable also climbed, so AI search and coding tools are timely subjects.",
-    "outliers": "Starter Story and Codie Sanchez won on hands-on results, Matthew Berman on packed news, Think Media and Dave Ebbelaar on concrete how-tos, so we should show real work.",
-    "signals": "Watch AI in developer workflows first, since 13 independent sources point to it, more than any other signal, and it matches the work we already film."
+    "aeo": "Add Organization JSON-LD to our home page this week, and leave robots.txt, sitemap.xml and our markup as they are.",
+    "ideas": "Pick idea 1 first: it is an AEO idea we can film as five real queries, with the cited sources visible.",
+    "intro": "Viewers rewarded concrete, hands-on results this week, and AI search drew 8 independent sources. We should build our videos around what we actually did and fix our AI search basics first.",
+    "keywords": "Perplexity leads with a rise score of 2.17x, then Cursor 1.71x, fable 5.2 1.57x, ai coding 1.34x and Fable 1.32x; Perplexity is the one to act on.",
+    "outliers": "Starter Story, Codie Sanchez, Matthew Berman, Think Media and Dave Ebbelaar all promised one concrete thing; our titles should name what we actually built or tested.",
+    "signals": "Developer workflow with AI leads with 13 independent sources, yet AI search and AEO, with 8, is the one to watch; we can act on it through our site."
   },
   "links": [
     {
@@ -909,6 +909,7 @@
         }
       ],
       "key": "trd_f45301bf62a985e3f2e1",
+      "read": "Thirteen sources in 14 days cover AI in developer work, with Snapchat opening Lens building to Claude Code and Cursor; we could film one build using an AI assistant.",
       "relevance": "core",
       "rights": "Headline and link only from a public feed. No article text stored.",
       "signal_count": 28,
@@ -947,6 +948,7 @@
         }
       ],
       "key": "trd_a68e8ef142ec9f6e853e",
+      "read": "Eight sources cover AI search, including a robots.txt guide for search and AI crawlers; we could check our own site's robots.txt on camera.",
       "relevance": "core",
       "rights": "Headline and link only from a public feed. No article text stored.",
       "signal_count": 14,
@@ -985,6 +987,7 @@
         }
       ],
       "key": "trd_fedf7e7f378414cbfad7",
+      "read": "Four sources show AI agents in audit work and a Fed worry about bank runs; we could film what our own agents do and check.",
       "relevance": "core",
       "rights": "Headline and link only from a public feed. No article text stored.",
       "signal_count": 4,
@@ -1023,6 +1026,7 @@
         }
       ],
       "key": "trd_2cebeb9aab2cc2d4629a",
+      "read": "Four sources include a solo founder's token fraud story and a Show HN on learning from data; we could show how we guard our own tokens.",
       "relevance": "core",
       "rights": "Headline and link only from a public feed. No article text stored.",
       "signal_count": 4,
@@ -1061,6 +1065,7 @@
         }
       ],
       "key": "trd_b6addbbce67adef87cae",
+      "read": "Three sources cover managed cloud and external sandboxes for agents; we could show on camera where our own coding agents run.",
       "relevance": "core",
       "rights": "Headline and link only from a public feed. No article text stored.",
       "signal_count": 7,

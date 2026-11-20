@@ -1,13 +1,13 @@
 {
-  "actor": "engine verify (verify-20261120T052309Z-5c22)",
+  "actor": "engine verify (verify-20261120T070014Z-f16d)",
   "artefacts": [],
-  "blocker": "CODE gate: confirmation review of the final bytes: no Sol transcript on file inside the repo",
+  "blocker": "Days 1 to 8 carry the same script ID and pillar as week/scripts.json, and no other row names a script that is not there: 8 scripts; mismatched [1, 2, 3, 4, 5, 6, 7, 8]; stray [1, 2, 3]",
   "check_file": "08-audit/checks/C3.py",
-  "checked_at": "2026-11-20T05:25:00Z",
+  "checked_at": "2026-11-20T07:20:45Z",
   "code_gate": {
     "check_sha256": "582e75b96f601fc92cdc026e430c1ad21c764a33c8229a4ceefb0c34321df5b4",
     "core_ok": false,
-    "core_reason": "the verifier core changed since its Sol review: ['03-pipelines/verify/astra.py', '03-pipelines/verify/capmeasure.py', '03-pipelines/verify/checklib.py', '03-pipelines/verify/cli.py', '03-pipelines/verify/codegate.py', '03-pipelines/verify/ctx.py']",
+    "core_reason": "the verifier core changed since its Sol review: ['01-plan/RUBRIC.md', '03-pipelines/verify/astra.py', '03-pipelines/verify/capmeasure.py', '03-pipelines/verify/checklib.py', '03-pipelines/verify/cli.py', '03-pipelines/verify/codegate.py']",
     "ok": false,
     "reason": "confirmation review of the final bytes: no Sol transcript on file inside the repo"
   },
@@ -21,10 +21,10 @@
         "plan",
         "check"
       ],
-      "output_sha256": "64136947f9d5e081ff93f16b0c6b2f5ec837ad56bfb08c23da8bc19d0b66ecd8",
-      "output_tail": "027-01-27\nPASS Day 1 row correct: 2026-11-23 Monday, milestone ZAB-51, owner devin\nPASS Day 53 row correct: 2027-01-14 Thursday, milestone ZAB-45, owner devin\nPASS Day 66 row correct: 2027-01-27 Wednesday, milestone ZAB-45, owner devin\nPASS every row has pillar, milestone link, owner, status; Meagan on camera only in Day 1 and Day 66\nPASS weekly hours within 40/15/15: 9 full weeks exactly 40/15/15, final partial week (3 days) 18/7/7\ncalendar check: PASS (66 rows in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/calendar.json)\n",
-      "rc": 0,
-      "secs": 0.2,
+      "output_sha256": "eb984caafd488b0a06df2f084d46f9a760e664c66504ae0601cb7bf4e641b9a1",
+      "output_tail": "51, owner devin\nPASS Day 53 row correct: 2027-01-14 Thursday, milestone ZAB-45, owner devin\nPASS Day 66 row correct: 2027-01-27 Wednesday, milestone ZAB-45, owner devin\nPASS weekly hours within 40/15/15: 9 full weeks exactly 40/15/15, final partial week (3 days) 18/7/7\nFAIL Day 1: Meagan on camera outside the one video she said yes to (first or last)\nFAIL Day 66: Meagan on camera outside the one video she said yes to (first or last)\ncalendar check: FAIL (66 rows in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/calendar.json)\n",
+      "rc": 1,
+      "secs": 0.4,
       "timed_out": false,
       "truncated": false
     },
@@ -37,10 +37,10 @@
         "--only",
         "plan"
       ],
-      "output_sha256": "106f2fdaaed79edf75570edf621cab840e1beeb11f315edbf4a97ff320c4c0fa",
-      "output_tail": "..................................\n----------------------------------------------------------------------\nRan 34 tests in 0.096s\n\nOK\n",
+      "output_sha256": "99e78198177d00a87fda5b083d63b41401fcddd64470cb146334ac5b502ac285",
+      "output_tail": "...................................\n----------------------------------------------------------------------\nRan 35 tests in 0.335s\n\nOK\n",
       "rc": 0,
-      "secs": 0.3,
+      "secs": 1.0,
       "timed_out": false,
       "truncated": false
     }
@@ -49,12 +49,12 @@
   "inputs": {
     "07-outputs/acceptance-01/calendar.html": "96a11507ae519505b5a9272131c2fda7061227ee81407c8df54bceaa9c1f1953",
     "07-outputs/acceptance-01/calendar.json": "67eacbb8d4e6c0d83e0343faac9e8d433261f5e9b0b9c537c269d94f020da0ab",
-    "07-outputs/acceptance-01/week/scripts.json": "63632e43539987525aeae6d118ca37eb69ac01a86d61490260ab702faca706c9"
+    "07-outputs/acceptance-01/week/scripts.json": "fe54e3a3da5729a4081836a943f097351d4cf2eb314fd538259c3d8e9f16bb16"
   },
-  "inputs_sha256": "830be09c9e7ad66f0205e508efd6731783a8191ff610b038a1be8f1b931aabb1",
+  "inputs_sha256": "480bb64daab9a929d125068409a250223c6f55ca806485bd806af94eebfa5d04",
   "judge": "CMD",
   "kind": "row",
-  "observed": "ok exactly 66 rows, one per date from 2026-11-23 to 2027-01-27, no gaps or repeats (66 rows; first 2026-11-23, last 2027-01-27); ok the rows are numbered Day 1 to Day 66 in order (days [1, 2, 3]...[65, 66]); ok every row has a pillar, a ZAB milestone with a link that opens exactly that ticket, an owner and a status (incomplete []; Plane pattern known); ok Day 1 is Monday 2026-11-23, soft launch 2027-01-14 is Day 53, public launch 2027-01-27 is Day 66 (Day 1 of 66; Day 53 of 66; Day 66 of 66); ok hours per person per week stay within 40 (Devin), 15 (Alex) and 15 (Meagan), recomputed from the rows (every row has finite hours of 0 or more) (10 weeks; over []; bad hours []); ok Days 1 to 8 carry the same script ID and pillar as week/scripts.json, and no other row names a script that is not there (8 scripts; mismatched []; stray []); ok Meagan is on camera only on Day 1 and Day 66 (rule from the brief) (owners {'devin': 38, 'alex': 28}; other on-camera days []); ok calendar.html renders all 66 rows as table rows with the date, pillar, milestone ticket link, owner and status, and loads no script, style or image from outside (66 rendered rows, 66 with a date; problems []; external False); ok engine plan check runs (exit and output recorded; scoring uses this check's own recompute of the rubric limits) (exit 0; calendar check: PASS (66 rows in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/ca); ok engine test --only plan (ran 34 tests, 0 skipped, 0 expected failures; exit 0)",
+  "observed": "ok exactly 66 rows, one per date from 2026-11-23 to 2027-01-27, no gaps or repeats (66 rows; first 2026-11-23, last 2027-01-27); ok the rows are numbered Day 1 to Day 66 in order (days [1, 2, 3]...[65, 66]); ok every row has a pillar, a ZAB milestone with a link that opens exactly that ticket, an owner and a status (incomplete []; Plane pattern known); ok Day 1 is Monday 2026-11-23, soft launch 2027-01-14 is Day 53, public launch 2027-01-27 is Day 66 (Day 1 of 66; Day 53 of 66; Day 66 of 66); ok hours per person per week stay within 40 (Devin), 15 (Alex) and 15 (Meagan), recomputed from the rows (every row has finite hours of 0 or more) (10 weeks; over []; bad hours []); FAIL Days 1 to 8 carry the same script ID and pillar as week/scripts.json, and no other row names a script that is not there (8 scripts; mismatched [1, 2, 3, 4, 5, 6, 7, 8]; stray [1, 2, 3]); ok Meagan is on camera only on Day 1 and Day 66 (rule from the brief) (owners {'devin': 38, 'alex': 28}; other on-camera days []); ok calendar.html renders all 66 rows as table rows with the date, pillar, milestone ticket link, owner and status, and loads no script, style or image from outside (66 rendered rows, 66 with a date; problems []; external False); ok engine plan check runs (exit and output recorded; scoring uses this check's own recompute of the rubric limits) (exit 1; calendar check: FAIL (66 rows in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/ca); ok engine test --only plan (ran 35 tests, 0 skipped, 0 expected failures; exit 0)",
   "parts": [
     {
       "detail": "66 rows; first 2026-11-23, last 2027-01-27",
@@ -82,9 +82,9 @@
       "ok": true
     },
     {
-      "detail": "8 scripts; mismatched []; stray []",
+      "detail": "8 scripts; mismatched [1, 2, 3, 4, 5, 6, 7, 8]; stray [1, 2, 3]",
       "name": "Days 1 to 8 carry the same script ID and pillar as week/scripts.json, and no other row names a script that is not there",
-      "ok": true
+      "ok": false
     },
     {
       "detail": "owners {'devin': 38, 'alex': 28}; other on-camera days []",
@@ -97,12 +97,12 @@
       "ok": true
     },
     {
-      "detail": "exit 0; calendar check: PASS (66 rows in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/ca",
+      "detail": "exit 1; calendar check: FAIL (66 rows in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/ca",
       "name": "engine plan check runs (exit and output recorded; scoring uses this check's own recompute of the rubric limits)",
       "ok": true
     },
     {
-      "detail": "ran 34 tests, 0 skipped, 0 expected failures; exit 0",
+      "detail": "ran 35 tests, 0 skipped, 0 expected failures; exit 0",
       "name": "engine test --only plan",
       "ok": true
     }
@@ -111,9 +111,9 @@
   "points": 0,
   "proof": "`O/calendar.json`, `O/calendar.html`, `A/checks/C3.json`",
   "requirement": "Calendar has exactly 66 rows from 2026-11-23 to 2027-01-27 with pillar, milestone link (ZAB ticket), owner and status, in JSON and HTML. Day 1, soft launch (2027-01-14) and public launch (2027-01-27) rows are correct. Hours per person stay within 40, 15, 15 per week.",
-  "run_id": "verify-20261120T052309Z-5c22",
-  "seconds": 0.6,
+  "run_id": "verify-20261120T070014Z-f16d",
+  "seconds": 1.5,
   "status": "fail",
   "weight": 2,
-  "would_pass_without_code_gate": true
+  "would_pass_without_code_gate": false
 }

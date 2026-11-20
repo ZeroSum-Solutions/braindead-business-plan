@@ -1,0 +1,222 @@
+{
+  "family": "anthropic",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "frames"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "top: the 'Welcome to our company' paragraph",
+          "note": "The slide opens on a dense paragraph with no headline. There is no build-log label and no mention of 45 problems, so a viewer cannot tell what this is."
+        },
+        "pacing_structure": {
+          "at": "top: the first paragraph",
+          "note": "No eye path. There is no first thing to look at, no second thing and no action."
+        },
+        "phone_readability": {
+          "at": "upper: the paler 'Our values' paragraph",
+          "note": "The grey text sits on a near-white background with very low contrast. It cannot be read at phone size."
+        },
+        "truthful_proof": {
+          "at": "middle: the lorem ipsum paragraph",
+          "note": "It shows placeholder lorem ipsum and generic values copy. Nothing on the slide is specific or true about the company's work."
+        },
+        "visual_continuity": {
+          "at": "upper: the second paragraph in a lighter grey",
+          "note": "There is no hierarchy: three blocks of the same serif size, in shades of grey. Nothing is set up as a system."
+        },
+        "voice": {
+          "at": "top: 'leading provider of innovative solutions'",
+          "note": "Stock corporate filler. No company point of view is visible."
+        }
+      },
+      "last_third": "The bottom third is a blank grey field: no action and no closing element.",
+      "last_third_at": "bottom: the empty grey area",
+      "saw": "A light grey phone screen filled with three paragraphs of faint grey boilerplate company copy and lorem ipsum, with the lower half empty.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_readability": 1,
+        "truthful_proof": 1,
+        "visual_continuity": 1,
+        "voice": 1
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "headline: 'Unlock your potential with next-generation solutions'",
+          "note": "The headline is large but says nothing. A viewer cannot tell it is a build log, who made it or what the result was."
+        },
+        "pacing_structure": {
+          "at": "cta: 'Get Started Today' button",
+          "note": "The eye goes kicker → headline → button, but the action points to a signup, not to a swipe through the carousel."
+        },
+        "phone_readability": {
+          "at": "body: the subline paragraph",
+          "note": "The white text is large enough, but white on the light pink-to-orange gradient loses contrast toward the bottom."
+        },
+        "truthful_proof": {
+          "at": "body: 'Revolutionize the way you work…'",
+          "note": "A gradient hero with a generic promise and emoji decoration. There is no 45 and no real result, which is a known defect."
+        },
+        "visual_continuity": {
+          "at": "hero: 'next-' hyphen break",
+          "note": "The awkward 'next- / generation' break and the clip-art emoji row look pasted on, and they weaken the centred system."
+        },
+        "voice": {
+          "at": "header: 'UNLEASH YOUR POTENTIAL'",
+          "note": "Stock marketing phrases. Any company could have written them."
+        }
+      },
+      "last_third": "The bottom third holds a 'Get Started Today' button and a row of rocket, sparkle and lightbulb emoji. The action does not fit the brief and the emoji are clutter.",
+      "last_third_at": "bottom: the emoji row and button",
+      "saw": "A purple-to-pink gradient screen with 'Unlock your potential with next-generation solutions', a generic subline, a white 'Get Started Today' button and rocket, sparkle and lightbulb emoji.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "header: 'ZS BUILD LOG · 1 OF 6'",
+          "note": "The label names the series, the company and the position. The headline below gives the result. There is one focal point."
+        },
+        "pacing_structure": {
+          "at": "body: 'Here is what it found and what we did about it.'",
+          "note": "First the 45 headline, second the explainer, third the progress bar. There is no explicit swipe cue, and the progress bar has to stand in for one."
+        },
+        "phone_readability": {
+          "at": "header: the 'ZS BUILD LOG' label",
+          "note": "The smallest text is the grey label at about 28 px on a 1080 canvas. It is readable but light in contrast. The body copy is large and dark."
+        },
+        "truthful_proof": {
+          "at": "headline: red '45'",
+          "note": "It states a specific number from the team's own work. The proof is the stated figure only; nothing visual backs it up."
+        },
+        "visual_continuity": {
+          "at": "left: shared left edge of label, headline, body and bar",
+          "note": "Every element hangs on one left margin. Weight and size set a clear three-step hierarchy, and the only accent is the red."
+        },
+        "voice": {
+          "at": "body: 'We asked another model to review what we built.'",
+          "note": "Plain, first-person and self-critical. A company admitting its own faults is a real point of view."
+        }
+      },
+      "last_third": "The bottom third holds only a thin progress bar at one-sixth filled, under a lot of empty cream space. It closes the read quietly but gives no explicit swipe action.",
+      "last_third_at": "bottom: the progress bar",
+      "saw": "A cream slide with the label 'ZS BUILD LOG · 1 OF 6', a heavy black headline 'A second AI found 45 problems in our work.' with 45 in red, a two-line explainer and a progress bar.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "headline: 'Your Headline Goes Here'",
+          "note": "It is literal placeholder text. A viewer would stop and read it as broken."
+        },
+        "pacing_structure": {
+          "at": "cta: 'Learn More' button",
+          "note": "The eye goes headline → empty image box → generic button. The structure has no content behind it."
+        },
+        "phone_readability": {
+          "at": "footer: '© 2026 Company Name' line",
+          "note": "The smallest text is the grey footer at about 24 px, which is borderline. The rest is legible."
+        },
+        "truthful_proof": {
+          "at": "center: '[ Image placeholder ]' box",
+          "note": "There is no content at all, so there is nothing true or specific."
+        },
+        "visual_continuity": {
+          "at": "left: left-aligned logo, headline and bullets",
+          "note": "The margins are consistent, but it is a bare default template with no system of its own."
+        },
+        "voice": {
+          "at": "lower: 'Feature one / Feature two'",
+          "note": "Placeholder copy, so there is no voice."
+        }
+      },
+      "last_third": "The bottom third holds a generic blue 'Learn More' button, a grey copyright line and empty white space. The action is placeholder, not a swipe.",
+      "last_third_at": "bottom: the 'Learn More' button and copyright line",
+      "saw": "An unfilled white web template with 'Your Logo Here', 'Your Headline Goes Here', a grey image placeholder box, four placeholder bullets, a blue 'Learn More' button and a copyright line.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "header: 'ZS BUILD LOG' with '01/06' at right",
+          "note": "Series, company and position are clear at once, and the serif headline is the dominant element. The tile grid is a second visual mass, but it supports the headline rather than competing with it."
+        },
+        "pacing_structure": {
+          "at": "middle: 'Swipe for what it found.'",
+          "note": "First the 45 headline, second the explicit swipe line, third the grid and progress bar. The action is named directly."
+        },
+        "phone_readability": {
+          "at": "header: the 'ZS BUILD LOG' monospace label",
+          "note": "The smallest text is the label at about 40 px, white on black, which is easy to read. The thin serif strokes stay legible at this size."
+        },
+        "truthful_proof": {
+          "at": "headline: italic violet '45'",
+          "note": "The specific count is stated, and the grid below has exactly 45 tiles (9×5). That makes the number concrete, but it is a picture of the claim, not evidence of it."
+        },
+        "visual_continuity": {
+          "at": "lower: 45-tile grid aligned to the header rule",
+          "note": "The grid, header rule, headline and progress bar share the same left and right margins. One violet accent ties the 45, '01/06', the tiles and the active progress segment together. The 45-tile grid is a frame worth keeping as a reference."
+        },
+        "voice": {
+          "at": "headline: the editorial serif paired with monospace '01/06'",
+          "note": "The editorial serif with an engineering monospace, plus the admission 'in our work', reads as a specific builder's voice."
+        }
+      },
+      "last_third": "The bottom third closes with the 45-tile grid and a six-segment progress bar with the first segment lit. It gives a clear final element under the swipe prompt.",
+      "last_third_at": "bottom: the 45-tile grid and progress bar",
+      "saw": "A black slide with the monospace label 'ZS BUILD LOG' and '01/06', a large serif headline 'A second AI found 45 problems in our work.' with an italic violet 45, a bold line 'Swipe for what it found.', a 9×5 grid of 45 violet tiles and a six-segment progress bar.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 5,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 5,
+        "voice": 4
+      }
+    }
+  },
+  "judge": "opus",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 46.533
+  },
+  "modality": "frames",
+  "model": "claude-opus-5-5",
+  "pack_id": "run-still-341e7602",
+  "pack_sha256": "737cc0e6fd4386b44a49a04eb0adf6ff70dae68ab227895bd9957fc6c5311a06",
+  "ranking": [
+    "E",
+    "C",
+    "B",
+    "D",
+    "A"
+  ],
+  "run_id": "judge-20261120T065044Z-5e9be5"
+}

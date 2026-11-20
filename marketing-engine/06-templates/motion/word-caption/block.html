@@ -14,7 +14,7 @@
 #root{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:var(--canvas);color:var(--heading);font-family:var(--font-body);-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
 #root *{box-sizing:border-box;margin:0;padding:0}
 .stage{position:absolute;left:0;top:0;width:1080px;height:1920px}
-.mono{font-family:var(--font-mono);font-weight:500;font-size:28px;letter-spacing:var(--mono-track);text-transform:uppercase;color:var(--support);line-height:1.3}
+.mono{font-family:var(--font-mono);font-weight:500;font-size:66px;letter-spacing:var(--mono-track);text-transform:uppercase;color:var(--heading);line-height:1.18}
 .serif{font-family:var(--font-display);font-weight:300;letter-spacing:-0.01em}
 .serif i,.serif em{font-style:italic;font-weight:300}
 .hair{position:absolute;height:2px;background:var(--rule)}
@@ -65,11 +65,11 @@ const MB = (() => {
         { opacity: 1, y: 0, scale: 1, duration: o.d || B.motion.enter_s, ease: o.ease || B.motion.ease_arrive, stagger: o.stagger === undefined ? 0 : o.stagger },
         at);
     },
-    /* focus pull: already on screen at frame 0 (thumbnail-safe), then resolves. Long-tail ease-out, no scale(0). */
+    /* focus pull: already on screen and readable at frame 0 (thumbnail-safe: opacity 0.9, blur 3px), then resolves. Long-tail ease-out, no scale(0). */
     focus(tl, targets, at, o){
       o = o || {};
       tl.fromTo(targets,
-        { opacity: o.from === undefined ? 0.4 : o.from, y: o.y === undefined ? B.motion.enter_distance_px : o.y, filter: "blur(" + (o.blur || 14) + "px)" },
+        { opacity: o.from === undefined ? 0.9 : o.from, y: o.y === undefined ? B.motion.enter_distance_px : o.y, filter: "blur(" + (o.blur || 3) + "px)" },
         { opacity: 1, y: 0, filter: "blur(0px)", duration: o.d || B.motion.enter_s, ease: o.ease || B.motion.ease_arrive, stagger: o.stagger || 0 },
         at);
     },
@@ -118,7 +118,7 @@ chunks.forEach((ch, ci) => {
   band.appendChild(el);
   const t0 = Math.max(0, ch[0].s - GAP);
   const t1 = ch[ch.length - 1].e;
-  MB.focus(tl, el, t0, { y: 24, blur: 10, d: 0.45, from: ci === 0 ? 0.5 : 0 });
+  MB.focus(tl, el, t0, { y: 24, blur: 3, d: 0.45, from: ci === 0 ? 0.9 : 0 });
   ws.forEach((w, i) => {
     tl.to(w, { color: BRAND.color.accent, duration: 0.12, ease: BRAND.motion.ease_draw }, ch[i].s);
     if (i < ws.length - 1) tl.to(w, { color: BRAND.color.white, duration: 0.2, ease: BRAND.motion.ease_draw }, ch[i + 1].s);

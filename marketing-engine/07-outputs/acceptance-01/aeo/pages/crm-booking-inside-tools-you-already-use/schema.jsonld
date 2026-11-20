@@ -64,10 +64,18 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What does the setup involve, step by step?",
+          "name": "What does the setup cover?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It starts with three things. Form, email and LinkedIn enquiries land in one record, with an owner for each. A booking link for discovery calls writes each call to the same record. Each open proposal has a next step and a date, and its owner is reminded when it comes due."
+            "text": "Form, email and LinkedIn enquiries land in one record, with an owner for each. A booking link for discovery calls writes each call to the same record. Each open proposal has a next step and a date, and its owner is reminded when it comes due."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does the work run, step by step?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There are five steps, and access is checked before any promise. Zero Sum looks before it touches. Read-only access comes first, and write access comes only for a build you approved. You approve each milestone before it starts. The proposal says what Zero Sum can see."
           }
         },
         {
@@ -75,15 +83,7 @@
           "name": "What does it cost in time and money?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The aim is a working first workflow within four weeks. Dates depend on access to your systems and are set in your quote. Every project gets a fixed quote before work starts. The read-only check is paid at signing and counts toward the fee."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Do I have to change my software?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "You do not have to change software. There is no new system for your team to learn first. If one of the tools will not allow outside access, the read-only check finds that out before any build starts. Read-only access comes first, and write access comes only for a build you approved."
+            "text": "You spend 30 minutes on the first call, then give read-only access, agree the tests the workflow must pass, and approve each milestone. The aim is a working first workflow within four weeks. Dates depend on access to your systems and are set in your quote."
           }
         },
         {
@@ -99,7 +99,7 @@
           "name": "Who does the work, and who checks it?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Zero Sum is Devin Wiggins, one person accountable from the first call to the handover. Devin scopes, builds and tests each project. AI agents do parts of the build; Devin checks the result before you see it, and you approve what ships. You talk to Devin, who does the work."
+            "text": "Zero Sum is Devin Wiggins, one person accountable from the first call to the handover. Devin scopes, builds and tests each project. AI agents do parts of the build; Devin checks the result before you see it, and you approve what ships."
           }
         },
         {

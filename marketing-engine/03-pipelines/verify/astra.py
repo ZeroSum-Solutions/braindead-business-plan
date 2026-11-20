@@ -1,6 +1,6 @@
 """Astra, the independent scorer (rubric I4).
 
-GPT Astra reads the evidence files and scores the rubric itself. It never sees the code verifier's answer:
+GPT Astra reads a separate, retained evidence snapshot and scores the rubric itself. It never sees the code verifier's answer:
   * `run` first deletes score.json, scorecard.md and the checks folder, so the files are not there to read;
   * the prompt names the rubric rows and the evidence places, and tells Astra to score every row all or nothing;
   * `independence` reads each transcript afterwards and fails on any command that touched a verifier output;
@@ -14,7 +14,9 @@ from __future__ import annotations
 
 import json
 import re
+import shutil
 import subprocess
+import tempfile
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -61,7 +63,7 @@ GENERATED_DIRS = {"__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache"}
 GENERATED_SUFFIX = (".pyc", ".lock", ".DS_Store")
 GENERATED_PREFIX = ("08-audit/reviews/P13-",)
 DECISIONS = "08-audit/acceptance-01/decisions.jsonl"
-PROMPT = """You are the independent scorer for the ZS Marketing Engine acceptance run. Work in the repository at the current directory.
+PROMPT = """You are the independent scorer for the ZS Marketing Engine acceptance run. The current directory is a separate evidence snapshot.
 Score ONLY the rubric rows listed below, from the evidence files. Rubric: 01-plan/RUBRIC.md (read it). Spec: 01-plan/SPEC.md.
 Paths: O = 07-outputs/acceptance-01 (the example outputs). A = 08-audit/acceptance-01. Other evidence: data/, data/_rehearsal/,
 02-stack/, 03-pipelines/, 04-agents/, 05-brand/, 06-templates/, 08-audit/gate-tests/, 08-audit/judge-runs/, 08-audit/reviews/,
@@ -69,7 +71,9 @@ A/blind/, A/openmausbot/, A/decisions.jsonl (signed human records).
 
 Rules.
 - Every row is all or nothing: "pass" earns all its points, anything else earns 0. No partial credit.
-- Judge from bytes you read yourself: open the files, run read-only commands (ffprobe, grep, jq, python3 -c, shasum, wc, rg, sqlite3 -readonly). Do not trust a summary file over the files it summarises. Do not write anything.
+- Judge from bytes you read yourself using ONLY I4's evidence reading protocol. Do not trust a summary file over the files it summarises. Do not write anything.
+- Every tool call must be exec_command with JSON arguments containing "shell": "/bin/sh", "login": false, and "workdir" equal to the absolute current snapshot directory shown in the session header. Do not run pwd, ls, find, shell composition, scripts, expansions, or commands outside that directory. If only the exec wrapper is available, use exactly text((await tools.exec_command(JSON_ARGUMENTS)).output); with the same JSON arguments.
+- Start with the literal command /bin/cat -- 01-plan/RUBRIC.md. Read text evidence with /bin/cat -- relative/file (complete UTF-8 files only), or jq '.' relative/file for complete JSON. Offline media metadata: ffprobe -v error -show_format -show_streams -of json relative/file. wc -l relative/file and jq field projections are allowed inspections but do not prove a complete supporting read. No other tools or commands are supported. Use one literal command per call, only snapshot evidence files, and output limits large enough to avoid truncation. Fully read every file you cite, including failing rows. Do not cite directories or globs.
 - You must NOT read or run anything that holds the code verifier's own answer: the score file, the scorecard, the per-row check records of the acceptance audit folder, and the folder 08-audit/verify (earlier verifier runs) do not exist for you. Do not search for them. If you meet one, stop using it and say so in the row's reason. Never type those file or folder names in any command, not even in a filter that skips them: a command that names one is counted as touching it. Skip them by looking only at the paths this prompt lists.
 - "waiting" = everything a machine can check holds and the row needs a named person's signed record that is not there (HUMAN rows). It earns 0.
 - Where the rubric needs a blind panel verdict, read the verdict files under A/blind/ and the calibration record; a panel that has not run or a score under the bar is "fail".
@@ -275,46 +279,148 @@ def scrub_transcript(path: Path) -> int:
     return abs(len(text) - len(raw))
 
 
+def snapshot_source(root: Path, rel: str) -> Path:
+    """Resolve only the registered asset directory; evidence files and all other parents must be link-free."""
+    from _lib.assets import index_path
+    src = Path(root) / rel
+    if src == index_path(Path(root)):
+        src = src.parent.resolve() / src.name
+    if src.resolve() != src or not src.is_file():
+        raise ValueError(f"snapshot evidence is linked or missing: {rel}")
+    return src
+
+
+def authenticate_snapshot(root: Path, cwd: Path) -> tuple[Path, dict]:
+    """I4's snapshot policy, shared with its launcher, including the registered asset source."""
+    root, base = Path(root).resolve(), Path(cwd).resolve()
+    if base.is_relative_to(root) or root.is_relative_to(base):
+        raise ValueError("session needs a separate allowlisted evidence snapshot")
+    mp = base / "evidence-snapshot.json"
+    if not mp.is_file() or mp.is_symlink():
+        raise ValueError("no evidence snapshot manifest")
+    manifest = json.loads(mp.read_text(encoding="utf-8"))
+    files = manifest.get("files")
+    if manifest.get("schema") != "astra-evidence-v1" or not isinstance(files, dict) or "01-plan/RUBRIC.md" not in files:
+        raise ValueError("invalid evidence snapshot manifest")
+    actual = set()
+    for p in base.rglob("*"):
+        if p.is_symlink() or (p.is_file() and p.stat().st_nlink != 1):
+            raise ValueError("evidence snapshot contains a link")
+        if p.is_file() and p != mp:
+            actual.add(p.relative_to(base).as_posix())
+    if actual != set(files):
+        raise ValueError("evidence snapshot has missing or unlisted files")
+    for rel, sha in files.items():
+        if not rel or Path(rel).is_absolute() or ".." in Path(rel).parts or Path(rel).as_posix() != rel:
+            raise ValueError("noncanonical snapshot path")
+        allowed = rel in ("01-plan/RUBRIC.md", "01-plan/SPEC.md", "README.md", ".gitignore", "assets/INDEX.json", DECISIONS)
+        allowed |= any(rel.startswith(tree + "/") for tree in (*EVIDENCE_TREES, "07-outputs/acceptance-01"))
+        denied = bool(set(Path(rel).parts) & (GENERATED_DIRS | {"score.json", "scorecard.md", "astra-scorecard.md"}))
+        denied |= rel in ("07-outputs/acceptance-01/review.html", "07-outputs/acceptance-01/manifest.json")
+        if not allowed or denied or rel.startswith(GENERATED_PREFIX) or rel.endswith(GENERATED_SUFFIX):
+            raise ValueError("snapshot contains evidence outside the allowlist")
+        src, copy = snapshot_source(root, rel), base / rel
+        if sha256_file(copy) != sha:
+            raise ValueError("snapshot evidence changed")
+        if rel == RUNLOG:
+            raw = copy.read_bytes()
+            equal = raw == b"".join(src.read_bytes().splitlines(keepends=True)[:len(raw.splitlines())])
+        else:
+            equal = sha256_file(src) == sha
+        if not equal:
+            raise ValueError("snapshot evidence differs from the repository bytes")
+    return base, files
+
+
+def evidence_snapshot(root: Path) -> Path:
+    """Copy only I4-allowlisted evidence, without links or verifier answers, and retain it for session authentication."""
+    root = Path(root).resolve()
+    base = Path(tempfile.mkdtemp(prefix="astra-evidence-")).resolve()
+    try:
+        if base.is_relative_to(root) or root.is_relative_to(base):
+            raise ValueError("Astra evidence snapshot must be separate from the repository")
+        sources = set(_evidence_files(root))
+        sources.update(idx.o_files(root / "07-outputs" / "acceptance-01"))
+        sources.update(root / rel for rel in ("01-plan/RUBRIC.md", "01-plan/SPEC.md", "README.md", ".gitignore",
+                                               "assets/INDEX.json", DECISIONS) if (root / rel).is_file())
+        files = {}
+        for src in sorted(sources):
+            rel = src.relative_to(root).as_posix()
+            if (set(Path(rel).parts) & (GENERATED_DIRS | {"score.json", "scorecard.md", "astra-scorecard.md"})
+                    or rel in ("07-outputs/acceptance-01/review.html", "07-outputs/acceptance-01/manifest.json")
+                    or rel.startswith(GENERATED_PREFIX) or rel.endswith(GENERATED_SUFFIX)):
+                continue
+            src = snapshot_source(root, rel)
+            dest = base / rel
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(src, dest)
+            files[rel] = sha256_file(dest)
+        if "01-plan/RUBRIC.md" not in files:
+            raise ValueError("snapshot needs the rubric")
+        atomic_write_bytes(base / "evidence-snapshot.json", json.dumps({"schema": "astra-evidence-v1", "files": files},
+                                                                     sort_keys=True, indent=1).encode("utf-8"))
+        return base
+    except BaseException:
+        shutil.rmtree(base)
+        raise
+
+
 def run_section(root: Path, name: str, ids: list[str], rows: list[vrubric.Row], timeout: int = 3000,
                 receipt: dict | None = None) -> subprocess.Popen:
+    root = Path(root)
     d = root / TRANSCRIPTS
     d.mkdir(parents=True, exist_ok=True)
+    snapshot = Path(receipt["snapshot"]) if receipt and receipt.get("snapshot") else evidence_snapshot(root)
     prompt = PROMPT.format(rows=_rows_text(rows, ids))
-    _write_receipt(root, name, dict(receipt or {}, section=name, model=MODEL, started_at=utc(), exit=None))
-    out = open(d / f"{name}.md", "wb")
+    _write_receipt(root, name, dict(receipt or {}, section=name, model=MODEL, snapshot=str(snapshot), started_at=utc(), exit=None))
     env = envsafe.tool_env()
-    return subprocess.Popen(["codex", "exec", "-m", MODEL, "-c", "model_reasoning_effort=xhigh", "-s", "read-only", "-C", str(root), prompt],
-                            stdin=subprocess.DEVNULL, stdout=out, stderr=subprocess.STDOUT, cwd=str(root), env=env)
+    with open(d / f"{name}.md", "wb") as out:
+        return subprocess.Popen(["codex", "exec", "--skip-git-repo-check", "--ignore-user-config",
+                                 "-m", MODEL, "-c", "model_reasoning_effort=xhigh", "-c", "service_tier=priority",
+                                 "-c", "project_doc_max_bytes=0", "-c", 'developer_instructions=""',
+                                 "-s", "read-only", "-C", str(snapshot), prompt],
+                                stdin=subprocess.DEVNULL, stdout=out, stderr=subprocess.STDOUT, cwd=str(snapshot), env=env)
 
 
 def run(root: Path, *, parallel: int = 4, only: list[str] | None = None, say: Callable[[str], None] = print) -> int:
     root = Path(root)
-    rows = vrubric.load(root)
-    gone = runner.clear_outputs(root)
-    say(f"cleared {len(gone)} verifier outputs so Astra cannot read them")
-    digest = idx.digest_of_outputs(root)
-    n_runs = runs_line_count(root)
-    launch = {"o_digest": digest, "rubric_sha256": sha256_file(root / "01-plan" / "RUBRIC.md"), "runs_lines": n_runs,
-              "evidence_digest": evidence_digest(root, n_runs)}
-    names = [n for n in SECTIONS if not only or n in only]
-    running: dict[str, subprocess.Popen] = {}
-    queue = list(names)
-    results: dict[str, int] = {}
-    t0 = time.time()
-    while queue or running:
-        while queue and len(running) < parallel:
-            n = queue.pop(0)
-            say(f"astra {n}: start ({', '.join(SECTIONS[n])})")
-            running[n] = run_section(root, n, SECTIONS[n], rows, receipt=launch)
-        for n, p in list(running.items()):
-            if p.poll() is not None:
-                results[n] = p.returncode
-                running.pop(n)
-                scrub_transcript(root / TRANSCRIPTS / f"{n}.md")
-                _write_receipt(root, n, dict(_read_receipt(root, n), exit=p.returncode, finished_at=utc()))
-                say(f"astra {n}: exit {p.returncode} after {time.time() - t0:.0f}s")
-        time.sleep(3)
-    return assemble(root, rows, digest, results)
+    with runner._take_run_lock(root):
+        rows = vrubric.load(root)
+        digest = idx.digest_of_outputs(root)
+        n_runs = runs_line_count(root)
+        launch = {"o_digest": digest, "rubric_sha256": sha256_file(root / "01-plan" / "RUBRIC.md"), "runs_lines": n_runs,
+                  "evidence_digest": evidence_digest(root, n_runs), "snapshot": str(evidence_snapshot(root))}
+        gone = runner.clear_outputs(root)
+        say(f"cleared {len(gone)} verifier outputs so Astra cannot read them")
+        names = [n for n in SECTIONS if not only or n in only]
+        running: dict[str, subprocess.Popen] = {}
+        queue = list(names)
+        results: dict[str, int] = {}
+        t0 = time.time()
+        try:
+            while queue or running:
+                while queue and len(running) < parallel:
+                    n = queue.pop(0)
+                    say(f"astra {n}: start ({', '.join(SECTIONS[n])})")
+                    running[n] = run_section(root, n, SECTIONS[n], rows, receipt=launch)
+                for n, p in list(running.items()):
+                    if p.poll() is not None:
+                        results[n] = p.returncode
+                        running.pop(n)
+                        scrub_transcript(root / TRANSCRIPTS / f"{n}.md")
+                        _write_receipt(root, n, dict(_read_receipt(root, n), exit=p.returncode, finished_at=utc()))
+                        say(f"astra {n}: exit {p.returncode} after {time.time() - t0:.0f}s")
+                time.sleep(3)
+            return assemble(root, rows, digest, results)
+        finally:
+            for p in running.values():
+                if p.poll() is None:
+                    p.terminate()
+                try:
+                    p.wait(timeout=10)
+                except subprocess.TimeoutExpired:
+                    p.kill()
+                    p.wait()
 
 
 def _cell(t: str) -> str:

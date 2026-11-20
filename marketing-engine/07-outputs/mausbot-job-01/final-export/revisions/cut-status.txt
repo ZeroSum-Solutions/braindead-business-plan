@@ -1,0 +1,23 @@
+{
+  "day": "01",
+  "final_absent": false,
+  "latest": "v2",
+  "manifest_verify": {
+    "checked": 23,
+    "final_absent": false,
+    "missing": [],
+    "ok": true,
+    "problems": []
+  },
+  "needs_person": [
+    "hook.first_frame",
+    "rules.other_business",
+    "rules.consent",
+    "rules.staged",
+    "rules.ai_person",
+    "sensitive.human_tick"
+  ],
+  "pack": "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/real-footage/day01/v2",
+  "qc_passed": false,
+  "required": "42/52"
+}

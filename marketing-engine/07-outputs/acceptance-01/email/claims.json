@@ -2,7 +2,7 @@
  "note": "Every checkable fact stated in a draft, with the quote that supports it. Public quotes are in evidence/snapshots (dated). Internal quotes are in this repo. The sender's relationship to a warm recipient is a rehearsal fixture, not a fact: a person confirms the real one (see HUMAN-needed.json). Each entry is bound to the exact bytes of its message (eml_sha256). `covers` lists the message statements (subject and sentences) a claim supports; `not_claims` lists statements that are not facts about the world (with the reason). `engine email review` fails when a statement is in neither list, when a listed text is not in the message, or when the bytes changed.",
  "drafts": {
   "warm-referral-1": {
-   "eml_sha256": "80f46de6b6facc8358f5e443b27cd2464c6ba0e667419172d69e68bd681bd4fa",
+   "eml_sha256": "377bb0519f70f3c94249e40c9dd5375d9d81a393a9d680ad810e327832c7c1be",
    "claims": [
     {
      "id": "C1",
@@ -24,7 +24,35 @@
      ]
     },
     {
+     "id": "C2",
+     "claim": "Small businesses can run on agents: they get found, booked and followed up without hiring.",
+     "evidence": [
+      {
+       "kind": "internal",
+       "ref": "BRIEF.md",
+       "quote": "Small businesses can run on agents: they get found, booked and followed up without hiring."
+      }
+     ],
+     "covers": [
+      "We think small businesses can run on agents, so they get found, booked and followed up without hiring anyone."
+     ]
+    },
+    {
      "id": "C3",
+     "claim": "We build your site, portfolio and booking, and set you up to be found by AI assistants.",
+     "evidence": [
+      {
+       "kind": "internal",
+       "ref": "sell/offer-brief.md",
+       "quote": "We build your site, portfolio and booking, and set you up to be found by AI assistants."
+      }
+     ],
+     "covers": [
+      "We build your site, portfolio and booking, and set you up to be found by AI assistants."
+     ]
+    },
+    {
+     "id": "C4",
      "claim": "We have no result to cite yet.",
      "evidence": [
       {
@@ -34,7 +62,7 @@
       }
      ],
      "covers": [
-      "There is no result to cite yet."
+      "We have no result to cite yet."
      ]
     }
    ],
@@ -127,7 +155,7 @@
    ]
   },
   "cold-a-1": {
-   "eml_sha256": "e2521b745f871849f542926480454340ec329018641b4bab8cf923d02a37a835",
+   "eml_sha256": "aba8431090bac0362d0666f8c06ee55a5dfda116f548614cecfa23977093f317",
    "claims": [
     {
      "id": "C1",
@@ -160,6 +188,20 @@
      ],
      "covers": [
       "We're three friends building a company in public."
+     ]
+    },
+    {
+     "id": "C5",
+     "claim": "Small businesses can run on agents: they get found, booked and followed up without hiring.",
+     "evidence": [
+      {
+       "kind": "internal",
+       "ref": "BRIEF.md",
+       "quote": "Small businesses can run on agents: they get found, booked and followed up without hiring."
+      }
+     ],
+     "covers": [
+      "We think small businesses can run on agents, so they get found, booked and followed up without hiring."
      ]
     },
     {
@@ -202,16 +244,12 @@
      "why": "Subject line names the topic; it states no fact."
     },
     {
-     "text": "That line is why I picked your studio.",
-     "why": "Connective; states a reason for writing, no fact about the world."
-    },
-    {
      "text": "I'm Devin Wiggins.",
      "why": "The sender names himself; the name is the From name of this message."
     },
     {
-     "text": "I read your about page at https://www.evensendesign.com/about.",
-     "why": "Names the public page the quote comes from; the link is the source URL of this message."
+     "text": "I read your about page at https://www.evensendesign.com/about, and one line is why I picked your studio.",
+     "why": "Names the public page the quote comes from and the reason for writing; the link is the source URL of this message. It states no other fact."
     }
    ]
   },

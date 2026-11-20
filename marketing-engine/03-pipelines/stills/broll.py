@@ -420,6 +420,37 @@ def reserve(store, intent: dict, prompt: str) -> dict:
     return res["row"]
 
 
+def verify_reservation(store, intent: dict) -> dict:
+    """Re-read the ledger before any `generate create`: the intent file on disk is not proof that credits are booked.
+    The reservation row must exist with this intent's id, amount, vendor and package, and while budget.json holds every
+    Higgsfield job for Devin's ask it must carry an approval whose spend receipt names this very row."""
+    from gate import ledger  # noqa: PLC0415
+    rid = intent.get("reservation_row_id")
+    row = next((r for r in store.current("spend") if r.get("id") == rid), None) if rid else None
+    if row is None:
+        raise BrollError(f"no reservation row {rid!r} in the ledger: nothing is booked, so nothing is created")
+    want = {"vendor": "higgsfield", "unit": "credits", "job_id": f"reserve-{intent['intent_id']}", "package": PACKAGE}
+    bad = [k for k, v in want.items() if row.get(k) != v]
+    try:
+        if float(row.get("amount", -1)) != float(intent["credits"]):
+            bad.append("amount")
+    except (TypeError, ValueError):
+        bad.append("amount")
+    if bad:
+        raise BrollError(f"reservation row {rid} does not match this clip's intent ({', '.join(bad)}): nothing is created")
+    if (budget_mod.load(store.root).get("caps") or {}).get("higgsfield_needs_owner_request"):
+        appr = row.get("approved_ref")
+        if not appr:
+            raise BrollError(f"reservation row {rid} carries no SPEND approval, and Higgsfield runs only when Devin asks")
+        ok = [a for a in ledger.audit_rows(store, False, "spend.receipt")
+              if (a.get("detail") or {}).get("approval_id") == appr and (a.get("detail") or {}).get("spend_id") == rid
+              and (a.get("detail") or {}).get("vendor") == "higgsfield"
+              and float((a.get("detail") or {}).get("amount", -1)) == float(intent["credits"])]
+        if not ok:
+            raise BrollError(f"reservation row {rid}: no gate spend receipt binds approval {appr} to it")
+    return row
+
+
 # ---- reconcile ----------------------------------------------------------------------------------------------
 def find_orphan(store, intent: dict, prompt: str, runner=None) -> str | None:
     """After a crash inside `generate create`: the job at Higgsfield that matches this intent, or None.
@@ -550,6 +581,7 @@ def run(root: Path | None = None, *, name: str = DEFAULT_NAME, prompt: str = PRO
             _bind_created(d, store, intent, prompt, json.loads(hf(["generate", "get", jid, "--json"], runner=runner)))
         if intent["state"] == "reserved":
             # 3. one create call, no --wait: it returns the job record with its id at once
+            verify_reservation(store, intent)
             intent.update(state="creating", creating_at=now_z())
             save_intent(d, intent)
             raw = hf(["generate", "create", MODEL, "--json", "--prompt", prompt, *param_args()], timeout=300, runner=runner)
@@ -647,8 +679,9 @@ def _weekly(d: Path, store, intent: dict, job_id: str) -> dict:
 def write_weekly_cap(d: Path, store, before, after, est: float, t_before: dict, t_after: dict, job_id: str) -> dict:
     caps = budget_mod.load(store.root)["caps"]
     rec = {"schema": "broll-weekly-cap-v1", "job_id": job_id, "recorded_at": now_z(),
-           "caps": {"higgsfield_weekly_credits": caps["higgsfield_weekly_credits"],
-                    "higgsfield_package_credits": caps["higgsfield_package_credits"]},
+           "caps": {"higgsfield_weekly_credits": caps.get("higgsfield_weekly_credits"),
+                    "higgsfield_package_credits": caps.get("higgsfield_package_credits"),
+                    "higgsfield_needs_owner_request": bool(caps.get("higgsfield_needs_owner_request"))},
            "ledger_week_credits_before": t_before.get("week_credits"), "ledger_week_credits_after": t_after["week_credits"],
            "package_credits_used": budget_mod.package_credits(PACKAGE, store),
            "estimate_credits": est, "cli_balance_before": before, "cli_balance_after": after,

@@ -25,7 +25,7 @@
     "focus_x": {
       "type": "number",
       "title": "Zoom target x, 0-1 of the image",
-      "default": 0.2,
+      "default": 0.15,
       "minimum": 0,
       "maximum": 1,
       "multipleOf": 0.01
@@ -33,7 +33,7 @@
     "focus_y": {
       "type": "number",
       "title": "Zoom target y, 0-1 of the image",
-      "default": 0.85,
+      "default": 0.89,
       "minimum": 0,
       "maximum": 1,
       "multipleOf": 0.01
@@ -41,9 +41,9 @@
     "zoom": {
       "type": "number",
       "title": "Zoom factor",
-      "default": 2.1,
+      "default": 3.9,
       "minimum": 1,
-      "maximum": 3,
+      "maximum": 4,
       "multipleOf": 0.1
     }
   },

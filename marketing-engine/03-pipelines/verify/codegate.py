@@ -184,6 +184,7 @@ def _authenticate_session(txt: str, root: Path | None = None, model_expected: st
     if _inside(hits[0], root):
         return False, f"session {sid[:8]} resolves to a file inside the audited repo (a link out of the store): refused"
     model = sandbox = last = None
+    turn_id = None
     done = False
     meta_id = None
     try:
@@ -199,9 +200,16 @@ def _authenticate_session(txt: str, root: Path | None = None, model_expected: st
                 elif r.get("type") == "turn_context":
                     model = pl.get("model")
                     sandbox = (pl.get("sandbox_policy") or {}).get("type")
+                    turn_id = pl.get("turn_id")
+                    done, last = False, None     # a resumed turn cannot supply context for an earlier verdict
                 elif r.get("type") == "event_msg" and pl.get("type") == "task_complete":
+                    if pl.get("turn_id") is not None and pl["turn_id"] != turn_id:
+                        return False, "the stored completion does not belong to its review turn"
                     done = True
                     last = pl.get("last_agent_message")
+                elif r.get("type") == "event_msg" and pl.get("type") in ("task_started", "turn_aborted"):
+                    model = sandbox = turn_id = last = None
+                    done = False
     except OSError as exc:
         return False, f"the stored session cannot be read: {exc}"
     if meta_id != sid:

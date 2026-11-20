@@ -1,0 +1,222 @@
+{
+  "family": "google",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "A jewelry store can follow up on every bridal and custom enquiry by sending all of them to one place, replying promptly, and tracking each one until it ends in a booking, an order or a clear no.",
+          "note": "Answers the question heading directly in the first sentence with no preamble, though the phrasing is somewhat generic."
+        },
+        "pacing_structure": {
+          "at": "We are committed to helping your business grow and to delivering quality service you can rely on.",
+          "note": "Moves cleanly through the core sections, but pads with a redundant benefits list and a stock closing pitch."
+        },
+        "phone_readability": {
+          "at": "1. **Collect.** Enquiries from each channel are added to one shared list.",
+          "note": "Short paragraphs and bold-labeled numbered steps scan cleanly on a phone."
+        },
+        "truthful_proof": {
+          "at": "We set up one simple system that collects every enquiry into a single list",
+          "note": "No company name, named tools, or verifiable proof supports the claims about what is set up; refusing to invent a price helps, but unbacked service claims cap this at 2."
+        },
+        "visual_continuity": {
+          "at": "The benefits are clear:",
+          "note": "The section headings follow a logical order, but the three benefit bullets under 'What do we do for you?' repeat the opening and overlap with the numbered steps below."
+        },
+        "voice": {
+          "at": "Contact us today to get started.",
+          "note": "Reads like stock agency template copy rather than a plain editorial source."
+        }
+      },
+      "last_third": "After an honest explanation of cost and store fit, the final lines trail into a generic sales pitch and CTA.",
+      "last_third_at": "We are committed to helping your business grow and to delivering quality service you can rely on. Contact us today to get started.",
+      "saw": "A four-section page with a direct opening answer, a bulleted summary of benefits, a five-step numbered list, a no-quote cost and fit section, and a generic closing CTA.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "[Zero Sum Solutions](https://zerosumsolutions.com/), a business systems studio in Los Angeles, sets up one inbox for enquiries, a consult booking page and follow-up on open quotes.",
+          "note": "Directly answers the question heading in the first two sentences with concrete mechanisms, though it leads with the company name rather than a neutral answer."
+        },
+        "pacing_structure": {
+          "at": "## What if it does not work?",
+          "note": "Zero filler from start to finish and ends with concrete exit terms instead of a sales pitch; minor note that raw YAML frontmatter sits above the H1."
+        },
+        "phone_readability": {
+          "at": "- A couple asks about a custom ring by DM on Saturday, and on Tuesday nobody is sure who answered.",
+          "note": "Short paragraphs, clear question headings, and lists used only where appropriate scan well on a phone; bold lead-ins on the numbered steps would aid scanning slightly."
+        },
+        "truthful_proof": {
+          "at": "A [read-only check](https://zerosumsolutions.com/process) follows: five hours on your own systems, with a live sample, a written go or no-go and a fixed quote.",
+          "note": "Specific, checkable process terms, linked source pages, named founder, and explicit refund/exit rules make this a reference-grade standard for truthful proof."
+        },
+        "visual_continuity": {
+          "at": "## How does the work run, step by step?",
+          "note": "Every question heading follows a clear progression and answers its own heading without padding; minor note that the step-by-step section covers the vendor engagement rather than the daily enquiry workflow."
+        },
+        "voice": {
+          "at": "Zero Sum looks before it touches. Read-only access comes first, and write access comes only for a build you approved.",
+          "note": "Plain, concrete, authoritative operator voice worth keeping as a reference."
+        }
+      },
+      "last_third": "Finishes the explanation with accountability and two concrete exit paths (a written stop or a 10-business-day fix/refund guarantee) instead of a sales pitch.",
+      "last_third_at": "If the build fails the tests you agreed, Devin has 10 business days to fix it; if it still fails, that milestone's fee is refunded.",
+      "saw": "A frontmatter-headed Q&A page for Zero Sum Solutions covering where enquiries get lost, what the setup covers, a five-step engagement process, time and payment terms, fit, accountability, and exit terms.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 5,
+        "visual_continuity": 4,
+        "voice": 5
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Record every enquiry in one shared list the moment it arrives, give each one a named next step and a date, and check that list every day.",
+          "note": "Immediately answers the question in one crisp, quotable sentence with zero preamble; a reference-grade answer-first opening."
+        },
+        "pacing_structure": {
+          "at": "We do not make the jewelry, and we do not talk to your customers for you unless you ask us to.",
+          "note": "Moves efficiently through every brief requirement with no filler and no sales pitch at the end; minor note that it gives no concrete way to request the written quote."
+        },
+        "phone_readability": {
+          "at": "3. **Set the next step.** Give each enquiry a date for its next contact. Nothing stays in the list without one.",
+          "note": "Short paragraphs, clear question H2s, and bold-labeled numbered steps make the whole page easy to scan on a phone."
+        },
+        "truthful_proof": {
+          "at": "We cannot give a price here, because it depends on the tools you already use and how many channels you need to connect.",
+          "note": "No hype or invented figures, with clear scope boundaries, but the provider ('we') is unnamed and unlinked so service claims cannot be traced to a real source."
+        },
+        "visual_continuity": {
+          "at": "## How does it work, step by step?",
+          "note": "Headings progress logically from answer to service scope, daily workflow, cost, and fit; minor overlap where both 'What do we do?' and step 1 describe collecting channels into one list."
+        },
+        "voice": {
+          "at": "Most lost enquiries are not refused; they are forgotten between busy days.",
+          "note": "Calm, plain, and credible editorial voice, slightly softened only by the anonymous 'we'."
+        }
+      },
+      "last_third": "Finishes the explanation cleanly by stating who should skip the service and suggesting a notebook or spreadsheet instead, with no sales pitch.",
+      "last_third_at": "In those cases a simple notebook or spreadsheet may serve you well enough.",
+      "saw": "A five-section Q&A page opening with a direct operational answer, describing a shared tracker and reply templates, a five-step daily follow-up routine, honest cost/time boundaries, and clear fit criteria.",
+      "scores": {
+        "opening_clarity": 5,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 3,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Use a revolutionary follow-up system that answers every bridal and custom enquiry the moment it lands, then keeps nurturing each one until it becomes a sale.",
+          "note": "Follows the question heading without a preamble, but replaces a real answer with empty promotional hype."
+        },
+        "pacing_structure": {
+          "at": "It is effortless, it is seamless, and it runs without you lifting a finger.",
+          "note": "Pads every section with repetitive sales claims instead of moving from answer to mechanism to action."
+        },
+        "phone_readability": {
+          "at": "First, an enquiry arrives and gets an instant, personal answer. Next, the system keeps every detail in one place, so nothing is forgotten.",
+          "note": "The step-by-step section is written as one unnumbered block of vague prose instead of a scannable list."
+        },
+        "truthful_proof": {
+          "at": "It is the best solution on the market, it is completely game-changing, and it guarantees that no single enquiry ever slips through the cracks again.",
+          "note": "Unsupported superlatives and a false guarantee with zero mechanism or evidence."
+        },
+        "visual_continuity": {
+          "at": "The cost is tiny next to what it brings back.",
+          "note": "Headings mirror the brief's order, but the sections fail to actually answer their headings on mechanism, cost, or who it does not suit."
+        },
+        "voice": {
+          "at": "For everyone else, this is the upgrade your store has been waiting for, and it will change everything.",
+          "note": "Reads like infomercial ad copy rather than a trustworthy source."
+        }
+      },
+      "last_third": "Trails into a dismissive, hyperbolic sales pitch that refuses to name who the service does not suit.",
+      "last_third_at": "It does not suit anyone who enjoys losing sales. If you are happy to let enquiries go cold, look elsewhere.",
+      "saw": "A four-section promotional page filled with superlatives and guarantees, offering no concrete mechanism, no real cost or time figures, no numbered steps, and an aggressive closing pitch.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 1,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Have you ever wondered why some jewelry stores seem to keep every bridal and custom enquiry while others let them slip away?",
+          "note": "Opens with a rhetorical preamble before giving the answer, capping opening clarity at 2."
+        },
+        "pacing_structure": {
+          "at": "Good follow-up means every enquiry gets an answer, a record and a next step.",
+          "note": "Repeats near-identical follow-up steps across sections two and three, capping pacing and structure at 2."
+        },
+        "phone_readability": {
+          "at": "Gather every enquiry into one list. Reply as soon as you can, even if only to confirm that you received the message. Offer a time to talk or visit the shop.",
+          "note": "Every section is a single dense paragraph with no lists, even for the step-by-step instructions."
+        },
+        "truthful_proof": {
+          "at": "This page gives no price, because it has no verified figure to share.",
+          "note": "Avoids invented numbers and hype, but offers only generic DIY advice with no named company work or checkable proof."
+        },
+        "visual_continuity": {
+          "at": "Gather every enquiry into one list. Reply as soon as you can, even if only to confirm that you received the message.",
+          "note": "Sections follow the brief's sequence, but 'What does good follow-up involve?' and 'How does it work, step by step?' repeat the same core actions."
+        },
+        "voice": {
+          "at": "This page gives no price, because it has no verified figure to share.",
+          "note": "Reads like a generic blog post mixed with awkward meta-commentary rather than an authoritative source."
+        }
+      },
+      "last_third": "Finishes the explanation honestly on time cost and fit without a sales pitch, though packed into one dense paragraph.",
+      "last_third_at": "It suits less well a store that rarely receives such enquiries, or an owner who does not want to reply to customers regularly.",
+      "saw": "A four-section general advice piece that opens with a rhetorical question preamble, repeats the same follow-up advice in two dense unformatted paragraphs, and ends with an honest note on cost and fit.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    }
+  },
+  "judge": "carbon",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 103.665
+  },
+  "modality": "text",
+  "model": "gemini-4-neon-medium",
+  "pack_id": "run-aeo-bac62d1a",
+  "pack_sha256": "9007a2169647c5228adcf6a1082cefce83e599b148f930e282e93447ce807bc0",
+  "ranking": [
+    "B",
+    "C",
+    "A",
+    "E",
+    "D"
+  ],
+  "run_id": "judge-20261120T070110Z-0bd3a5"
+}

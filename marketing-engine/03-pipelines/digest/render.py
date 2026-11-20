@@ -76,8 +76,23 @@ def _short(text: str, n: int = 70) -> str:
     return text[:n].rsplit(" ", 1)[0].rstrip(",:;-") + "..."
 
 
+def _demand_text(k: dict) -> str:
+    """Search demand is a separate signal from the Hacker News count. Say what the source gave, or that it gave nothing."""
+    d = k.get("demand")
+    if not d:
+        return ""
+    if d.get("status") == "ok":
+        return (f' Search demand (Google Trends, relative index): {d["recent_avg"]} over the last 4 weeks against '
+                f'{d["prior_avg"]} over the 8 before, {d["ratio"]}x.')
+    return " Search demand: unavailable this week."
+
+
 def _rise_text(k: dict) -> str:
     """Counts as measured, then the multiple; the formula is stated once above the list, so each line stays short."""
+    return _rise_core(k) + _demand_text(k)
+
+
+def _rise_core(k: dict) -> str:
     if not k.get("avg"):
         return f'{k["recent"]} Hacker News stories this week, none in the 3 weeks before.'
     before = (f'{k["prior"]} in the 3 weeks before (a weekly average of {k["avg"]:.1f})' if k.get("prior") is not None
@@ -131,13 +146,15 @@ def to_markdown(d: dict) -> str:
     L.append(f'{d["lines"]["signals"]}\n')
     for i, s in enumerate(d["signals"], 1):
         L.append(f'{i}. **{s["topic"]}**: {s["independent"]} independent sources in 14 days, two shown.')
+        if s.get("read"):
+            L.append(f'   - So what: {s["read"]}')
         for it in s["items"][:2]:
             L.append(f'   - {_md(it["url"], it["title"])} ({it["origin"]})')
     L.append("")
 
     L.append(f'## 3. {NUM_WORD.get(len(d["rising"]), len(d["rising"]))} rising keywords\n')
     L.append(f'{d["lines"]["keywords"]}\n')
-    L.append("*Counts are Hacker News stories, not search volume. Rise score = (stories this week + 1) / (weekly average before + 1). The Count link opens that exact Hacker News search.*\n")
+    L.append("*Counts are Hacker News stories: news mentions, not search demand. Where a line gives Google Trends, that is relative search interest (not a search count); where it says unavailable, the source did not answer. Rise score = (stories this week + 1) / (weekly average before + 1). The Count link opens that exact Hacker News search.*\n")
     for i, k in enumerate(d["rising"], 1):
         L.append(f'{i}. **{k["term"]}**: {_rise_text(k)} {_md(k["url"], "Count")}')
     if d["questions"]:
@@ -291,6 +308,7 @@ def to_html(d: dict, fonts_dir: Path | None = None) -> str:
             f'<article class="card"><div class="top"><span class="num">{i:02d}</span>{tag}</div>'
             f'<p class="hook">{esc(s["topic"])}</p>'
             f'<p class="meta" style="margin-top:10px">{esc(s["independent"])} independent sources in 14 days &middot; {esc(s["signal_count"])} headlines</p>'
+            + (f'<p class="w"><b>So what</b> {esc(s["read"])}</p>' if s.get("read") else "") +
             f'<ul class="src">{items}</ul></article>')
     k_html = []
     for i, k in enumerate(d["rising"], 1):
@@ -301,11 +319,12 @@ def to_html(d: dict, fonts_dir: Path | None = None) -> str:
             f'<article class="card"><div class="top"><span class="num">{i:02d}</span>'
             f'{ratio_chip}</div>'
             f'<p class="hook">{esc(k["term"])}</p>'
-            f'<p class="meta" style="margin-top:10px">{esc(k["recent"])} stories in 7 days &middot; {esc(_before_html(k))}</p>'
+            f'<p class="meta" style="margin-top:10px">{esc(k["recent"])} Hacker News stories in 7 days (news mentions) &middot; {esc(_before_html(k))}</p>'
+            + (f'<p class="meta" style="margin-top:6px">{esc(_demand_text(k).strip())}</p>' if _demand_text(k) else "") +
             f'<p style="margin-top:10px">{pill}</p><ul class="src"><li>{_src(k["url"], "Hacker News count for this phrase")}</li></ul></article>')
     if d["questions"]:
         qs = "".join(f'<li>{_src(q["url"], q["term"])}</li>' for q in d["questions"])
-        k_html.append(f'<div class="card"><div class="label">Questions strangers type into YouTube</div><ul class="src q">{qs}</ul></div>')
+        k_html.append(f'<div class="card"><div class="label">Questions strangers type into YouTube search (autocomplete, not search counts)</div><ul class="src q">{qs}</ul></div>')
     a_html = []
     for i, a in enumerate(d["aeo"], 1):
         a_html.append(

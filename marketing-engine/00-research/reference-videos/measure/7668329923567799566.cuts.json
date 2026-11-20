@@ -1,0 +1,40 @@
+{
+ "ok": true,
+ "video": "media/7668329923567799566.mp4",
+ "start": 0,
+ "end": 37.87,
+ "fps": 30,
+ "cuts": [
+  { "t": 5, "frame": 150, "change": 65 },
+  { "t": 6.033, "frame": 181, "change": 64.5 },
+  { "t": 8.567, "frame": 257, "change": 65 },
+  { "t": 8.9, "frame": 267, "change": 64.7 },
+  { "t": 13.2, "frame": 396, "change": 65.1 },
+  { "t": 14.6, "frame": 438, "change": 69.7 },
+  { "t": 18.8, "frame": 564, "change": 65.8 },
+  { "t": 19.933, "frame": 598, "change": 66.1 },
+  { "t": 24.8, "frame": 744, "change": 63.9 },
+  { "t": 25.7, "frame": 771, "change": 63 },
+  { "t": 33.833, "frame": 1015, "change": 66.8 },
+  { "t": 34.667, "frame": 1040, "change": 66.6 },
+  { "t": 36.833, "frame": 1105, "change": 66.2 }
+ ],
+ "not_cuts": [],
+ "shots": [
+  { "start": 0, "end": 5, "seconds": 5 },
+  { "start": 5, "end": 6.033, "seconds": 1.03 },
+  { "start": 6.033, "end": 8.567, "seconds": 2.53, "continues": 0 },
+  { "start": 8.567, "end": 8.9, "seconds": 0.33, "continues": 1 },
+  { "start": 8.9, "end": 13.2, "seconds": 4.3, "continues": 2 },
+  { "start": 13.2, "end": 14.6, "seconds": 1.4, "continues": 3 },
+  { "start": 14.6, "end": 18.8, "seconds": 4.2, "continues": 4 },
+  { "start": 18.8, "end": 19.933, "seconds": 1.13, "continues": 3 },
+  { "start": 19.933, "end": 24.8, "seconds": 4.87, "continues": 6 },
+  { "start": 24.8, "end": 25.7, "seconds": 0.9, "continues": 7 },
+  { "start": 25.7, "end": 33.833, "seconds": 8.13, "continues": 8 },
+  { "start": 33.833, "end": 34.667, "seconds": 0.83, "continues": 9 },
+  { "start": 34.667, "end": 36.833, "seconds": 2.17, "continues": 10 },
+  { "start": 36.833, "end": 37.87, "seconds": 1.04 }
+ ],
+ "_meta": { "version": "0.9.72", "latestVersion": "0.9.72", "updateAvailable": false, "checkedAt": "2026-11-20T08:55:19.192Z", "skillsOutdated": 2, "skillsMissing": 0 }
+}

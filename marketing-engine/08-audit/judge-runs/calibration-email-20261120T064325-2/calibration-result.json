@@ -1,0 +1,96 @@
+{
+  "active": [
+    "carbon",
+    "grok",
+    "opus",
+    "sol"
+  ],
+  "active_families": [
+    "anthropic",
+    "google",
+    "openai",
+    "xai"
+  ],
+  "anchors": [
+    {
+      "id": "notesnook-founder-welcome",
+      "role": "anchor-1",
+      "url": "https://www.sequenzy.com/email-examples/brands/notesnook/emails/hello-i-am-the-founder-of-notesnook"
+    },
+    {
+      "id": "speechling-ceo-intro",
+      "role": "anchor-2",
+      "url": "https://www.sequenzy.com/email-examples/brands/speechling/emails/hello-and-thank-you"
+    },
+    {
+      "id": "sila-feedback-bump",
+      "role": "anchor-3",
+      "url": "https://www.sequenzy.com/email-examples/brands/sila/emails/re-sila-feedback"
+    }
+  ],
+  "calibrated_at": "2026-11-20T06:44:12.485Z",
+  "eligible": true,
+  "judges": {
+    "sol": {
+      "active": true,
+      "anchor_means": {
+        "anchor-1": 2.8333,
+        "anchor-2": 2.8333,
+        "anchor-3": 3.5
+      },
+      "family": "openai",
+      "fingerprint": {
+        "backend": "codex",
+        "family": "openai",
+        "model": "gpt-6.1-sol"
+      },
+      "margin": 0.5,
+      "model": "gpt-6.1-sol",
+      "ranking": [
+        "anchor-3",
+        "anchor-2",
+        "anchor-1",
+        "slop-1",
+        "slop-2",
+        "slop-3"
+      ],
+      "reasons": [],
+      "recent": [
+        true,
+        true,
+        true
+      ],
+      "slop_means": {
+        "slop-1": 2.3333,
+        "slop-2": 2.1667,
+        "slop-3": 1.8333
+      },
+      "valid": true
+    }
+  },
+  "key_commitment": "9628f748bc834c5a3f129ab20358ac274072d7c54a21c8f4fcd60e4e02843ba9",
+  "modality": "text",
+  "pack": "08-audit/judge-runs/calibration-email-20261120T064325-2",
+  "pack_id": "calibration-email-b931cb45",
+  "probe_id": "probe-20261119T215500",
+  "rule": "a judge is active only when its last 3 calibration runs under its current backend, model and family were all valid (every anchor mean strictly above every slop mean and the forced ranking puts all anchors first); failed runs stay in the window; at least 3 active families make the type eligible",
+  "schema": 2,
+  "slop_controls": [
+    {
+      "id": "email-slop-1-stock-hook",
+      "recipe": "stock-hook: a stock hook, then generic advice with no specific detail; written by claude -p (sonnet) from the brief alone",
+      "role": "slop-1"
+    },
+    {
+      "id": "email-slop-2-vague-claim",
+      "recipe": "vague-claim: big unverifiable claims, superlatives and no proof; written by claude -p (sonnet) from the brief alone",
+      "role": "slop-2"
+    },
+    {
+      "id": "email-slop-3-default-template",
+      "recipe": "default-template: the mechanical default template: benefit bullets, corporate closing, generic call to action; written by claude -p (sonnet) from the brief alone",
+      "role": "slop-3"
+    }
+  ],
+  "type": "email"
+}

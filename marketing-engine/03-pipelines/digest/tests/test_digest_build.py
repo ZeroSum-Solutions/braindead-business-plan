@@ -224,6 +224,28 @@ if __name__ == "__main__":
     unittest.main()
 
 
+class SignalReads(unittest.TestCase):
+    """Each signal gets one checked sentence on what it tells the team; a sentence with an invented number is left out (fixloop2, script-digest)."""
+
+    def sigs(self):
+        return [{"topic": "agent tooling", "independent": 3, "items": [{"title": "Sandboxes for coding agents", "origin": "a.com", "url": "https://a.com/x"}]},
+                {"topic": "ai search", "independent": 8, "items": [{"title": "Robots.txt guide", "origin": "b.com", "url": "https://b.com/x"}]}]
+
+    def runner(self, argv, prompt, env, timeout):
+        return 0, json.dumps({"reads": [{"key": "S1", "read": "Three outlets cover sandboxes for coding agents, so we could film ours."},
+                                        {"key": "S2", "read": "Eight sources and 99 percent of sites changed, so we check our robots.txt."}]}), ""
+
+    def test_reads_kept_only_when_numbers_are_grounded(self):
+        sigs, left_out = compose.signal_reads(self.sigs(), handle=None, runner=self.runner)
+        self.assertIn("read", sigs[0])
+        self.assertNotIn("read", sigs[1])
+        self.assertEqual(left_out, 1)
+
+    def test_read_is_rendered_under_its_signal(self):
+        sigs, _ = compose.signal_reads(self.sigs(), handle=None, runner=self.runner)
+        self.assertTrue(sigs[0]["read"].startswith("Three outlets"))
+
+
 class ValidatedAeoOnly(unittest.TestCase):
     """A reported AEO change is counted only when the model check passed; other headlines never fill the list (review B4)."""
 

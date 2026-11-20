@@ -1,16 +1,394 @@
 {
   "crm-booking-inside-tools-you-already-use": {
     "fingerprints": {
-      "C11": "2f1b1549a3ea5d1e",
-      "C9": "69e2da7934b0be8b"
+      "C1": "1d31be0ccf0cb1fc",
+      "C10": "6e9112075134d6e3",
+      "C11": "80f0af5abc2feab6",
+      "C12": "00a881b45af72b5d",
+      "C13": "b0ccb3ba691f82a4",
+      "C14": "69e2da7934b0be8b",
+      "C15": "adddd34dd07cbcc1",
+      "C16": "2f1b1549a3ea5d1e",
+      "C17": "b9720f84010c5df6",
+      "C18": "056a551dd5ceab28",
+      "C19": "65aae5609e42bbb5",
+      "C2": "a6f5926a11a4171c",
+      "C20": "30be4642d1eecece",
+      "C21": "0ffcec5ac59a82eb",
+      "C22": "efeedb2579a1b377",
+      "C23": "684a8c03d1bb9f53",
+      "C24": "fed1e9f0eaa9710a",
+      "C25": "4e7317b486a9454b",
+      "C26": "8c5531abb9411fce",
+      "C27": "4031f0e15128d45d",
+      "C28": "66937c8e66d86613",
+      "C29": "01709386d047a4a1",
+      "C3": "13e7dac81404fd0f",
+      "C30": "61f4da2a09b423a8",
+      "C31": "70f0d7af1d7cde47",
+      "C32": "0d86da3003de77ea",
+      "C33": "3f027eb4b14ce745",
+      "C34": "3d91a90706e9b151",
+      "C35": "a97625e82eb55ba3",
+      "C36": "a96dbd38ccd60ea3",
+      "C37": "57f08b9472349981",
+      "C38": "d5ecca60c993621f",
+      "C39": "e1fdd51f32f454d4",
+      "C4": "369790959962628e",
+      "C40": "3a6d4a264a0e6515",
+      "C41": "d002644738f2f9f7",
+      "C42": "0710e057edf740af",
+      "C43": "b9cfc3024872e2bf",
+      "C44": "1e033e18d55de7c0",
+      "C5": "eb6894fc40d9580e",
+      "C6": "889e52087da414b9",
+      "C7": "1aaba73ee1e8915a",
+      "C8": "2348623fdae20de9",
+      "C9": "905725be4db7c3c6"
     },
     "questions": {
+      "C1": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C1.",
+        "type": "noul"
+      },
+      "C10": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C10.",
+        "type": "noul"
+      },
       "C11": {
         "criteria": {
           "false": "The claim adds or changes a fact the quotes do not contain.",
           "true": "Every fact in the claim is in the evidence quotes."
         },
         "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C11.",
+        "type": "noul"
+      },
+      "C12": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C12.",
+        "type": "noul"
+      },
+      "C13": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C13.",
+        "type": "noul"
+      },
+      "C14": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C14.",
+        "type": "noul"
+      },
+      "C15": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C15.",
+        "type": "noul"
+      },
+      "C16": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C16.",
+        "type": "noul"
+      },
+      "C17": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C17.",
+        "type": "noul"
+      },
+      "C18": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C18.",
+        "type": "noul"
+      },
+      "C19": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C19.",
+        "type": "noul"
+      },
+      "C2": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C2.",
+        "type": "noul"
+      },
+      "C20": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C20.",
+        "type": "noul"
+      },
+      "C21": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C21.",
+        "type": "noul"
+      },
+      "C22": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C22.",
+        "type": "noul"
+      },
+      "C23": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C23.",
+        "type": "noul"
+      },
+      "C24": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C24.",
+        "type": "noul"
+      },
+      "C25": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C25.",
+        "type": "noul"
+      },
+      "C26": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C26.",
+        "type": "noul"
+      },
+      "C27": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C27.",
+        "type": "noul"
+      },
+      "C28": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C28.",
+        "type": "noul"
+      },
+      "C29": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C29.",
+        "type": "noul"
+      },
+      "C3": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C3.",
+        "type": "noul"
+      },
+      "C30": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C30.",
+        "type": "noul"
+      },
+      "C31": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C31.",
+        "type": "noul"
+      },
+      "C32": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C32.",
+        "type": "noul"
+      },
+      "C33": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C33.",
+        "type": "noul"
+      },
+      "C34": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C34.",
+        "type": "noul"
+      },
+      "C35": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C35.",
+        "type": "noul"
+      },
+      "C36": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C36.",
+        "type": "noul"
+      },
+      "C37": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C37.",
+        "type": "noul"
+      },
+      "C38": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C38.",
+        "type": "noul"
+      },
+      "C39": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C39.",
+        "type": "noul"
+      },
+      "C4": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C4.",
+        "type": "noul"
+      },
+      "C40": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C40.",
+        "type": "noul"
+      },
+      "C41": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C41.",
+        "type": "noul"
+      },
+      "C42": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C42.",
+        "type": "noul"
+      },
+      "C43": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C43.",
+        "type": "noul"
+      },
+      "C44": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C44.",
+        "type": "noul"
+      },
+      "C5": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C5.",
+        "type": "noul"
+      },
+      "C6": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C6.",
+        "type": "noul"
+      },
+      "C7": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C7.",
+        "type": "noul"
+      },
+      "C8": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C8.",
         "type": "noul"
       },
       "C9": {
@@ -25,12 +403,115 @@
     "state": {
       "claims": [
         {
+          "claim": "Zero Sum Solutions, a business systems studio in Los Angeles, sets up one intake for enquiries, a discovery-call booking link and proposal reminders.",
+          "evidence_quotes": [
+            "Zero Sum is a business systems studio in Los Angeles. It fixes the costliest workflow in an established business first, inside the software the business already pays for",
+            "Starts with One intake for enquiries A discovery-call booking link Proposal reminders",
+            "\"name\":\"Zero Sum Solutions\",\"alternateName\":\"Zero Sum\""
+          ],
+          "id": "C1"
+        },
+        {
+          "claim": "It works inside the tools you already pay for: your CRM, your email and calendar, and the forms on your website.",
+          "evidence_quotes": [
+            "Inside the tools you already pay for: your CRM, your email and calendar, and the forms on your website."
+          ],
+          "id": "C2"
+        },
+        {
+          "claim": "Form, email and LinkedIn enquiries land in one record, with an owner for each.",
+          "evidence_quotes": [
+            "Form, email and LinkedIn enquiries land in one record, with an owner for each."
+          ],
+          "id": "C3"
+        },
+        {
+          "claim": "A booking link for discovery calls writes each call to the same record.",
+          "evidence_quotes": [
+            "A booking link for discovery calls that writes the call to the same record."
+          ],
+          "id": "C4"
+        },
+        {
+          "claim": "Each open proposal has a next step and a date, and its owner is reminded when it comes due.",
+          "evidence_quotes": [
+            "Each open proposal has a next step and a date. The owner is reminded when it comes due."
+          ],
+          "id": "C5"
+        },
+        {
+          "claim": "You do not have to change software, and there is no new system for your team to learn first.",
+          "evidence_quotes": [
+            "Do I have to change software? No. The work happens inside the tools you already pay for.",
+            "No new system for your team to learn first."
+          ],
+          "id": "C6"
+        },
+        {
+          "claim": "There are five steps, and access is checked before any promise.",
+          "evidence_quotes": [
+            "The five steps Access checked before any promise."
+          ],
+          "id": "C7"
+        },
+        {
+          "claim": "Zero Sum looks before it touches.",
+          "evidence_quotes": [
+            "Zero Sum looks before it touches."
+          ],
+          "id": "C8"
+        },
+        {
+          "claim": "Read-only access comes first, and write access comes only for a build you approved.",
+          "evidence_quotes": [
+            "Read-only access comes first; write access only for a build you approved."
+          ],
+          "id": "C9"
+        },
+        {
+          "claim": "You approve each milestone before it starts.",
+          "evidence_quotes": [
+            "You approve each milestone before it starts."
+          ],
+          "id": "C10"
+        },
+        {
+          "claim": "The proposal says what Zero Sum can see.",
+          "evidence_quotes": [
+            "The proposal says what Zero Sum can see."
+          ],
+          "id": "C11"
+        },
+        {
+          "claim": "You start with a free 30-minute call with Devin.",
+          "evidence_quotes": [
+            "Step 1 : Call Free, 30 minutes, with Devin."
+          ],
+          "id": "C12"
+        },
+        {
+          "claim": "A read-only check follows: five hours on your own systems, with a live sample, a written go or no-go and a fixed quote.",
+          "evidence_quotes": [
+            "Step 2 : Feasibility check",
+            "Five hours of read-only work on your own systems, with a live sample. You get a written go or no-go and a fixed quote."
+          ],
+          "id": "C13"
+        },
+        {
           "claim": "Next comes the build, after you and Devin agree the tests the workflow must pass.",
           "evidence_quotes": [
             "Step 3 : Build Before building, you and Devin agree the tests",
             "Before building, you and Devin agree the tests the workflow must pass."
           ],
-          "id": "C9"
+          "id": "C14"
+        },
+        {
+          "claim": "Then comes acceptance, with 30 days of defect correction afterwards.",
+          "evidence_quotes": [
+            "Step 4 : Acceptance",
+            "Then 30 days of defect correction."
+          ],
+          "id": "C15"
         },
         {
           "claim": "You then approve the next milestone, keep it running with monthly support, or stop.",
@@ -38,7 +519,210 @@
             "Step 5 : Next Approve the next milestone on its own",
             "Approve the next milestone on its own, keep it running with monthly support, or stop."
           ],
-          "id": "C11"
+          "id": "C16"
+        },
+        {
+          "claim": "You spend 30 minutes on the first call, then give read-only access, agree the tests the workflow must pass, and approve each milestone.",
+          "evidence_quotes": [
+            "Step 1 : Call Free, 30 minutes, with Devin.",
+            "Read-only access first, for the feasibility check. Write access only when a build needs it, and only after you approve it.",
+            "Before building, you and Devin agree the tests the workflow must pass.",
+            "You approve each milestone before it starts."
+          ],
+          "id": "C17"
+        },
+        {
+          "claim": "The aim is a working first workflow within four weeks.",
+          "evidence_quotes": [
+            "The aim is a working first workflow within four weeks."
+          ],
+          "id": "C18"
+        },
+        {
+          "claim": "Dates depend on access to your systems and are set in your quote.",
+          "evidence_quotes": [
+            "Dates depend on access to your systems and are set in your quote."
+          ],
+          "id": "C19"
+        },
+        {
+          "claim": "Every project gets a fixed quote before work starts.",
+          "evidence_quotes": [
+            "Every project gets a fixed quote before work starts."
+          ],
+          "id": "C20"
+        },
+        {
+          "claim": "The read-only check is paid at signing and counts toward the fee.",
+          "evidence_quotes": [
+            "$1,000 at signing. Five hours of read-only work on your own systems",
+            "read-only feasibility check (5 hours, written go/no-go, counts toward the fee)"
+          ],
+          "id": "C21"
+        },
+        {
+          "claim": "Half the fee is due before the build and the other half when the tests pass.",
+          "evidence_quotes": [
+            "Half the fee before building, the rest when the tests pass."
+          ],
+          "id": "C22"
+        },
+        {
+          "claim": "Hosting, model usage and software are billed at cost and disclosed before signing.",
+          "evidence_quotes": [
+            "Hosting, model usage and software are billed at cost and disclosed before signing."
+          ],
+          "id": "C23"
+        },
+        {
+          "claim": "Every proposal states who owns the work and how you export it, before you sign.",
+          "evidence_quotes": [
+            "Every proposal states who owns the work and how you export it, before you sign."
+          ],
+          "id": "C24"
+        },
+        {
+          "claim": "It is for owner-led agencies and studios.",
+          "evidence_quotes": [
+            "For Owner-led agencies Studios and consultancies"
+          ],
+          "id": "C25"
+        },
+        {
+          "claim": "It is not for a business that wants to replace all its software at once.",
+          "evidence_quotes": [
+            "If you want to replace all your software at once, or want a fixed price for the whole business before anyone has looked at it, Zero Sum is not the right fit."
+          ],
+          "id": "C26"
+        },
+        {
+          "claim": "It is not for a business that wants a fixed price for the whole business before anyone has looked at it.",
+          "evidence_quotes": [
+            "If you want to replace all your software at once, or want a fixed price for the whole business before anyone has looked at it, Zero Sum is not the right fit."
+          ],
+          "id": "C27"
+        },
+        {
+          "claim": "Zero Sum is Devin Wiggins, one person accountable from the first call to the handover.",
+          "evidence_quotes": [
+            "Zero Sum is Devin Wiggins. One person accountable, from the first call to the handover."
+          ],
+          "id": "C28"
+        },
+        {
+          "claim": "Devin scopes, builds and tests each project.",
+          "evidence_quotes": [
+            "Devin scopes, builds and tests each project."
+          ],
+          "id": "C29"
+        },
+        {
+          "claim": "AI agents do parts of the build; Devin checks the result before you see it, and you approve what ships.",
+          "evidence_quotes": [
+            "AI agents do parts of the build. Devin checks the result before you see it, and you approve what ships."
+          ],
+          "id": "C30"
+        },
+        {
+          "claim": "AI talks to your customers only where you decide it should.",
+          "evidence_quotes": [
+            "Will AI talk to my customers? Only where you decide it should. A reply can wait as a draft until someone on your team approves it."
+          ],
+          "id": "C31"
+        },
+        {
+          "claim": "A reply can wait as a draft until someone on your team approves it.",
+          "evidence_quotes": [
+            "Will AI talk to my customers? Only where you decide it should. A reply can wait as a draft until someone on your team approves it."
+          ],
+          "id": "C32"
+        },
+        {
+          "claim": "There are two exits.",
+          "evidence_quotes": [
+            "What if it doesn't work? There are two exits."
+          ],
+          "id": "C33"
+        },
+        {
+          "claim": "If your software blocks access during the check, the work stops there and you get the reason in writing.",
+          "evidence_quotes": [
+            "If your software blocks access during the check, the work stops there and you get the reason in writing."
+          ],
+          "id": "C34"
+        },
+        {
+          "claim": "If the build fails the tests you agreed, Devin has 10 business days to fix it; if it still fails, that milestone's fee is refunded.",
+          "evidence_quotes": [
+            "If the build fails the tests you agreed, Devin has 10 business days to fix it; if it still fails, that milestone's fee is refunded."
+          ],
+          "id": "C35"
+        },
+        {
+          "claim": "[schema] name: the studio's own structured data names it Zero Sum Solutions, also called Zero Sum.",
+          "evidence_quotes": [
+            "\"name\":\"Zero Sum Solutions\",\"alternateName\":\"Zero Sum\""
+          ],
+          "id": "C36"
+        },
+        {
+          "claim": "[schema] description: Zero Sum is a business systems studio in Los Angeles that fixes the costliest workflow in an established business first, inside the software the business already pays for.",
+          "evidence_quotes": [
+            "Zero Sum is a business systems studio in Los Angeles. It fixes the costliest workflow in an established business first, inside the software the business already pays for"
+          ],
+          "id": "C37"
+        },
+        {
+          "claim": "[schema] address: the studio's own structured data lists Los Angeles, region CA.",
+          "evidence_quotes": [
+            "\"addressLocality\":\"Los Angeles\",\"addressRegion\":\"CA\""
+          ],
+          "id": "C38"
+        },
+        {
+          "claim": "[schema] founder: the studio's own page data names Devin Wiggins as its founder.",
+          "evidence_quotes": [
+            "\"founder\":{\"@type\":\"Person\",\"name\":\"Devin Wiggins\"}",
+            "Zero Sum is Devin Wiggins. One person accountable, from the first call to the handover."
+          ],
+          "id": "C39"
+        },
+        {
+          "claim": "[schema] areaServed: the studio works in person across Southern California and remotely everywhere else.",
+          "evidence_quotes": [
+            "In person across Southern California Remote everywhere else"
+          ],
+          "id": "C40"
+        },
+        {
+          "claim": "[schema] areaServed: the studio's own structured data names the United States as an area served.",
+          "evidence_quotes": [
+            "\"areaServed\":{\"@type\":\"Country\",\"name\":\"United States\"}"
+          ],
+          "id": "C41"
+        },
+        {
+          "claim": "[schema] offer: Zero Sum offers a website audit that says what holds the site back, in the order to fix it.",
+          "evidence_quotes": [
+            "Websites: an audit that says what holds the site back, in the order to fix it."
+          ],
+          "id": "C42"
+        },
+        {
+          "claim": "[schema] logo: https://zerosumsolutions.com/apple-icon.png returns HTTP 200 with content-type image/png.",
+          "evidence_quotes": [
+            "Url: https://zerosumsolutions.com/apple-icon.png",
+            "HTTP 200 content-type image/png"
+          ],
+          "id": "C43"
+        },
+        {
+          "claim": "[schema] sameAs: the GitHub organization page at https://github.com/ZeroSum-Solutions lists Website: https://zerosumsolutions.com.",
+          "evidence_quotes": [
+            "Url: https://github.com/ZeroSum-Solutions",
+            "Website: https://zerosumsolutions.com"
+          ],
+          "id": "C44"
         }
       ],
       "page": "crm-booking-inside-tools-you-already-use"
@@ -46,16 +730,116 @@
   },
   "fix-costliest-workflow-with-software-you-pay-for": {
     "fingerprints": {
-      "C15": "69e2da7934b0be8b",
-      "C17": "2f1b1549a3ea5d1e"
+      "C1": "255c5204802caf0b",
+      "C10": "2348623fdae20de9",
+      "C11": "905725be4db7c3c6",
+      "C12": "80f0af5abc2feab6",
+      "C13": "6e9112075134d6e3",
+      "C14": "00a881b45af72b5d",
+      "C15": "b0ccb3ba691f82a4",
+      "C16": "69e2da7934b0be8b",
+      "C17": "adddd34dd07cbcc1",
+      "C18": "2f1b1549a3ea5d1e",
+      "C19": "b9720f84010c5df6",
+      "C2": "630787f1d3c6765c",
+      "C20": "056a551dd5ceab28",
+      "C21": "65aae5609e42bbb5",
+      "C22": "30be4642d1eecece",
+      "C23": "0ffcec5ac59a82eb",
+      "C24": "efeedb2579a1b377",
+      "C25": "684a8c03d1bb9f53",
+      "C26": "fed1e9f0eaa9710a",
+      "C27": "b4c9c9325b555d73",
+      "C28": "8c5531abb9411fce",
+      "C29": "4031f0e15128d45d",
+      "C3": "bb5664f7744330e8",
+      "C30": "66937c8e66d86613",
+      "C31": "01709386d047a4a1",
+      "C32": "61f4da2a09b423a8",
+      "C33": "70f0d7af1d7cde47",
+      "C34": "0d86da3003de77ea",
+      "C35": "3f027eb4b14ce745",
+      "C36": "3d91a90706e9b151",
+      "C37": "a97625e82eb55ba3",
+      "C38": "a96dbd38ccd60ea3",
+      "C39": "57f08b9472349981",
+      "C4": "15198e74d4b84ee5",
+      "C40": "d5ecca60c993621f",
+      "C41": "e1fdd51f32f454d4",
+      "C42": "3a6d4a264a0e6515",
+      "C43": "d002644738f2f9f7",
+      "C44": "0710e057edf740af",
+      "C45": "b9cfc3024872e2bf",
+      "C46": "1e033e18d55de7c0",
+      "C5": "c1f0cd7acce234c0",
+      "C6": "c0a046302e75f4af",
+      "C7": "ca11a7d2f9e19e3e",
+      "C8": "f02fed21e23d2f9e",
+      "C9": "1aaba73ee1e8915a"
     },
     "questions": {
+      "C1": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C1.",
+        "type": "noul"
+      },
+      "C10": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C10.",
+        "type": "noul"
+      },
+      "C11": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C11.",
+        "type": "noul"
+      },
+      "C12": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C12.",
+        "type": "noul"
+      },
+      "C13": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C13.",
+        "type": "noul"
+      },
+      "C14": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C14.",
+        "type": "noul"
+      },
       "C15": {
         "criteria": {
           "false": "The claim adds or changes a fact the quotes do not contain.",
           "true": "Every fact in the claim is in the evidence quotes."
         },
         "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C15.",
+        "type": "noul"
+      },
+      "C16": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C16.",
         "type": "noul"
       },
       "C17": {
@@ -65,17 +849,428 @@
         },
         "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C17.",
         "type": "noul"
+      },
+      "C18": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C18.",
+        "type": "noul"
+      },
+      "C19": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C19.",
+        "type": "noul"
+      },
+      "C2": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C2.",
+        "type": "noul"
+      },
+      "C20": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C20.",
+        "type": "noul"
+      },
+      "C21": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C21.",
+        "type": "noul"
+      },
+      "C22": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C22.",
+        "type": "noul"
+      },
+      "C23": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C23.",
+        "type": "noul"
+      },
+      "C24": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C24.",
+        "type": "noul"
+      },
+      "C25": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C25.",
+        "type": "noul"
+      },
+      "C26": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C26.",
+        "type": "noul"
+      },
+      "C27": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C27.",
+        "type": "noul"
+      },
+      "C28": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C28.",
+        "type": "noul"
+      },
+      "C29": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C29.",
+        "type": "noul"
+      },
+      "C3": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C3.",
+        "type": "noul"
+      },
+      "C30": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C30.",
+        "type": "noul"
+      },
+      "C31": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C31.",
+        "type": "noul"
+      },
+      "C32": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C32.",
+        "type": "noul"
+      },
+      "C33": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C33.",
+        "type": "noul"
+      },
+      "C34": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C34.",
+        "type": "noul"
+      },
+      "C35": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C35.",
+        "type": "noul"
+      },
+      "C36": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C36.",
+        "type": "noul"
+      },
+      "C37": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C37.",
+        "type": "noul"
+      },
+      "C38": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C38.",
+        "type": "noul"
+      },
+      "C39": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C39.",
+        "type": "noul"
+      },
+      "C4": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C4.",
+        "type": "noul"
+      },
+      "C40": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C40.",
+        "type": "noul"
+      },
+      "C41": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C41.",
+        "type": "noul"
+      },
+      "C42": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C42.",
+        "type": "noul"
+      },
+      "C43": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C43.",
+        "type": "noul"
+      },
+      "C44": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C44.",
+        "type": "noul"
+      },
+      "C45": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C45.",
+        "type": "noul"
+      },
+      "C46": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C46.",
+        "type": "noul"
+      },
+      "C5": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C5.",
+        "type": "noul"
+      },
+      "C6": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C6.",
+        "type": "noul"
+      },
+      "C7": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C7.",
+        "type": "noul"
+      },
+      "C8": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C8.",
+        "type": "noul"
+      },
+      "C9": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C9.",
+        "type": "noul"
       }
     },
     "state": {
       "claims": [
+        {
+          "claim": "Fix one workflow at a time, inside the tools you already have, with no rip and replace.",
+          "evidence_quotes": [
+            "Zero Sum fixes one costly workflow at a time, inside the tools you already have. No rip and replace."
+          ],
+          "id": "C1"
+        },
+        {
+          "claim": "Zero Sum Solutions is a business systems studio in Los Angeles.",
+          "evidence_quotes": [
+            "Zero Sum is a business systems studio in Los Angeles. It fixes the costliest workflow in an established business first, inside the software the business already pays for",
+            "\"name\":\"Zero Sum Solutions\",\"alternateName\":\"Zero Sum\""
+          ],
+          "id": "C2"
+        },
+        {
+          "claim": "Most established businesses already pay for good software, and the work falls in the gaps between it.",
+          "evidence_quotes": [
+            "Good software. The work falls in the gaps between it. Most established businesses already pay for good software."
+          ],
+          "id": "C3"
+        },
+        {
+          "claim": "An enquiry arrives on Friday afternoon, and nobody answers it until Tuesday.",
+          "evidence_quotes": [
+            "An enquiry arrives on Friday afternoon. Nobody answers it until Tuesday."
+          ],
+          "id": "C4"
+        },
+        {
+          "claim": "Bookings live in one app and invoices in another.",
+          "evidence_quotes": [
+            "Bookings live in one app and invoices in another. Someone types them in twice."
+          ],
+          "id": "C5"
+        },
+        {
+          "claim": "Someone types them in twice.",
+          "evidence_quotes": [
+            "Bookings live in one app and invoices in another. Someone types them in twice."
+          ],
+          "id": "C6"
+        },
+        {
+          "claim": "Only one person knows how the month-end report gets made.",
+          "evidence_quotes": [
+            "Only one person knows how the month-end report gets made."
+          ],
+          "id": "C7"
+        },
+        {
+          "claim": "The automation someone set up last year stopped working, and nobody is sure when.",
+          "evidence_quotes": [
+            "The automation someone set up last year stopped working. Nobody is sure when."
+          ],
+          "id": "C8"
+        },
+        {
+          "claim": "There are five steps, and access is checked before any promise.",
+          "evidence_quotes": [
+            "The five steps Access checked before any promise."
+          ],
+          "id": "C9"
+        },
+        {
+          "claim": "Zero Sum looks before it touches.",
+          "evidence_quotes": [
+            "Zero Sum looks before it touches."
+          ],
+          "id": "C10"
+        },
+        {
+          "claim": "Read-only access comes first, and write access comes only for a build you approved.",
+          "evidence_quotes": [
+            "Read-only access comes first; write access only for a build you approved."
+          ],
+          "id": "C11"
+        },
+        {
+          "claim": "The proposal says what Zero Sum can see.",
+          "evidence_quotes": [
+            "The proposal says what Zero Sum can see."
+          ],
+          "id": "C12"
+        },
+        {
+          "claim": "You approve each milestone before it starts.",
+          "evidence_quotes": [
+            "You approve each milestone before it starts."
+          ],
+          "id": "C13"
+        },
+        {
+          "claim": "You start with a free 30-minute call with Devin.",
+          "evidence_quotes": [
+            "Step 1 : Call Free, 30 minutes, with Devin."
+          ],
+          "id": "C14"
+        },
+        {
+          "claim": "A read-only check follows: five hours on your own systems, with a live sample, a written go or no-go and a fixed quote.",
+          "evidence_quotes": [
+            "Step 2 : Feasibility check",
+            "Five hours of read-only work on your own systems, with a live sample. You get a written go or no-go and a fixed quote."
+          ],
+          "id": "C15"
+        },
         {
           "claim": "Next comes the build, after you and Devin agree the tests the workflow must pass.",
           "evidence_quotes": [
             "Step 3 : Build Before building, you and Devin agree the tests",
             "Before building, you and Devin agree the tests the workflow must pass."
           ],
-          "id": "C15"
+          "id": "C16"
+        },
+        {
+          "claim": "Then comes acceptance, with 30 days of defect correction afterwards.",
+          "evidence_quotes": [
+            "Step 4 : Acceptance",
+            "Then 30 days of defect correction."
+          ],
+          "id": "C17"
         },
         {
           "claim": "You then approve the next milestone, keep it running with monthly support, or stop.",
@@ -83,7 +1278,210 @@
             "Step 5 : Next Approve the next milestone on its own",
             "Approve the next milestone on its own, keep it running with monthly support, or stop."
           ],
-          "id": "C17"
+          "id": "C18"
+        },
+        {
+          "claim": "You spend 30 minutes on the first call, then give read-only access, agree the tests the workflow must pass, and approve each milestone.",
+          "evidence_quotes": [
+            "Step 1 : Call Free, 30 minutes, with Devin.",
+            "Read-only access first, for the feasibility check. Write access only when a build needs it, and only after you approve it.",
+            "Before building, you and Devin agree the tests the workflow must pass.",
+            "You approve each milestone before it starts."
+          ],
+          "id": "C19"
+        },
+        {
+          "claim": "The aim is a working first workflow within four weeks.",
+          "evidence_quotes": [
+            "The aim is a working first workflow within four weeks."
+          ],
+          "id": "C20"
+        },
+        {
+          "claim": "Dates depend on access to your systems and are set in your quote.",
+          "evidence_quotes": [
+            "Dates depend on access to your systems and are set in your quote."
+          ],
+          "id": "C21"
+        },
+        {
+          "claim": "Every project gets a fixed quote before work starts.",
+          "evidence_quotes": [
+            "Every project gets a fixed quote before work starts."
+          ],
+          "id": "C22"
+        },
+        {
+          "claim": "The read-only check is paid at signing and counts toward the fee.",
+          "evidence_quotes": [
+            "$1,000 at signing. Five hours of read-only work on your own systems",
+            "read-only feasibility check (5 hours, written go/no-go, counts toward the fee)"
+          ],
+          "id": "C23"
+        },
+        {
+          "claim": "Half the fee is due before the build and the other half when the tests pass.",
+          "evidence_quotes": [
+            "Half the fee before building, the rest when the tests pass."
+          ],
+          "id": "C24"
+        },
+        {
+          "claim": "Hosting, model usage and software are billed at cost and disclosed before signing.",
+          "evidence_quotes": [
+            "Hosting, model usage and software are billed at cost and disclosed before signing."
+          ],
+          "id": "C25"
+        },
+        {
+          "claim": "Every proposal states who owns the work and how you export it, before you sign.",
+          "evidence_quotes": [
+            "Every proposal states who owns the work and how you export it, before you sign."
+          ],
+          "id": "C26"
+        },
+        {
+          "claim": "Zero Sum fixes the costliest workflow in an established business first, inside the software the business already pays for.",
+          "evidence_quotes": [
+            "Zero Sum is a business systems studio in Los Angeles. It fixes the costliest workflow in an established business first, inside the software the business already pays for"
+          ],
+          "id": "C27"
+        },
+        {
+          "claim": "It is not for a business that wants to replace all its software at once.",
+          "evidence_quotes": [
+            "If you want to replace all your software at once, or want a fixed price for the whole business before anyone has looked at it, Zero Sum is not the right fit."
+          ],
+          "id": "C28"
+        },
+        {
+          "claim": "It is not for a business that wants a fixed price for the whole business before anyone has looked at it.",
+          "evidence_quotes": [
+            "If you want to replace all your software at once, or want a fixed price for the whole business before anyone has looked at it, Zero Sum is not the right fit."
+          ],
+          "id": "C29"
+        },
+        {
+          "claim": "Zero Sum is Devin Wiggins, one person accountable from the first call to the handover.",
+          "evidence_quotes": [
+            "Zero Sum is Devin Wiggins. One person accountable, from the first call to the handover."
+          ],
+          "id": "C30"
+        },
+        {
+          "claim": "Devin scopes, builds and tests each project.",
+          "evidence_quotes": [
+            "Devin scopes, builds and tests each project."
+          ],
+          "id": "C31"
+        },
+        {
+          "claim": "AI agents do parts of the build; Devin checks the result before you see it, and you approve what ships.",
+          "evidence_quotes": [
+            "AI agents do parts of the build. Devin checks the result before you see it, and you approve what ships."
+          ],
+          "id": "C32"
+        },
+        {
+          "claim": "AI talks to your customers only where you decide it should.",
+          "evidence_quotes": [
+            "Will AI talk to my customers? Only where you decide it should. A reply can wait as a draft until someone on your team approves it."
+          ],
+          "id": "C33"
+        },
+        {
+          "claim": "A reply can wait as a draft until someone on your team approves it.",
+          "evidence_quotes": [
+            "Will AI talk to my customers? Only where you decide it should. A reply can wait as a draft until someone on your team approves it."
+          ],
+          "id": "C34"
+        },
+        {
+          "claim": "There are two exits.",
+          "evidence_quotes": [
+            "What if it doesn't work? There are two exits."
+          ],
+          "id": "C35"
+        },
+        {
+          "claim": "If your software blocks access during the check, the work stops there and you get the reason in writing.",
+          "evidence_quotes": [
+            "If your software blocks access during the check, the work stops there and you get the reason in writing."
+          ],
+          "id": "C36"
+        },
+        {
+          "claim": "If the build fails the tests you agreed, Devin has 10 business days to fix it; if it still fails, that milestone's fee is refunded.",
+          "evidence_quotes": [
+            "If the build fails the tests you agreed, Devin has 10 business days to fix it; if it still fails, that milestone's fee is refunded."
+          ],
+          "id": "C37"
+        },
+        {
+          "claim": "[schema] name: the studio's own structured data names it Zero Sum Solutions, also called Zero Sum.",
+          "evidence_quotes": [
+            "\"name\":\"Zero Sum Solutions\",\"alternateName\":\"Zero Sum\""
+          ],
+          "id": "C38"
+        },
+        {
+          "claim": "[schema] description: Zero Sum is a business systems studio in Los Angeles that fixes the costliest workflow in an established business first, inside the software the business already pays for.",
+          "evidence_quotes": [
+            "Zero Sum is a business systems studio in Los Angeles. It fixes the costliest workflow in an established business first, inside the software the business already pays for"
+          ],
+          "id": "C39"
+        },
+        {
+          "claim": "[schema] address: the studio's own structured data lists Los Angeles, region CA.",
+          "evidence_quotes": [
+            "\"addressLocality\":\"Los Angeles\",\"addressRegion\":\"CA\""
+          ],
+          "id": "C40"
+        },
+        {
+          "claim": "[schema] founder: the studio's own page data names Devin Wiggins as its founder.",
+          "evidence_quotes": [
+            "\"founder\":{\"@type\":\"Person\",\"name\":\"Devin Wiggins\"}",
+            "Zero Sum is Devin Wiggins. One person accountable, from the first call to the handover."
+          ],
+          "id": "C41"
+        },
+        {
+          "claim": "[schema] areaServed: the studio works in person across Southern California and remotely everywhere else.",
+          "evidence_quotes": [
+            "In person across Southern California Remote everywhere else"
+          ],
+          "id": "C42"
+        },
+        {
+          "claim": "[schema] areaServed: the studio's own structured data names the United States as an area served.",
+          "evidence_quotes": [
+            "\"areaServed\":{\"@type\":\"Country\",\"name\":\"United States\"}"
+          ],
+          "id": "C43"
+        },
+        {
+          "claim": "[schema] offer: Zero Sum offers a website audit that says what holds the site back, in the order to fix it.",
+          "evidence_quotes": [
+            "Websites: an audit that says what holds the site back, in the order to fix it."
+          ],
+          "id": "C44"
+        },
+        {
+          "claim": "[schema] logo: https://zerosumsolutions.com/apple-icon.png returns HTTP 200 with content-type image/png.",
+          "evidence_quotes": [
+            "Url: https://zerosumsolutions.com/apple-icon.png",
+            "HTTP 200 content-type image/png"
+          ],
+          "id": "C45"
+        },
+        {
+          "claim": "[schema] sameAs: the GitHub organization page at https://github.com/ZeroSum-Solutions lists Website: https://zerosumsolutions.com.",
+          "evidence_quotes": [
+            "Url: https://github.com/ZeroSum-Solutions",
+            "Website: https://zerosumsolutions.com"
+          ],
+          "id": "C46"
         }
       ],
       "page": "fix-costliest-workflow-with-software-you-pay-for"
@@ -91,16 +1489,121 @@
   },
   "jeweler-bridal-custom-enquiry-follow-up": {
     "fingerprints": {
-      "C15": "69e2da7934b0be8b",
-      "C17": "2f1b1549a3ea5d1e"
+      "C1": "3a88d73cc888bd86",
+      "C10": "9c0f5e796971611b",
+      "C11": "5a5b0357813aee0f",
+      "C12": "5b7d2e48351066d5",
+      "C13": "318bcf458d66dadc",
+      "C14": "1aaba73ee1e8915a",
+      "C15": "2348623fdae20de9",
+      "C16": "905725be4db7c3c6",
+      "C17": "6e9112075134d6e3",
+      "C18": "80f0af5abc2feab6",
+      "C19": "00a881b45af72b5d",
+      "C2": "0b1a09b7a6f978f6",
+      "C20": "b0ccb3ba691f82a4",
+      "C21": "69e2da7934b0be8b",
+      "C22": "adddd34dd07cbcc1",
+      "C23": "2f1b1549a3ea5d1e",
+      "C24": "b9720f84010c5df6",
+      "C25": "056a551dd5ceab28",
+      "C26": "65aae5609e42bbb5",
+      "C27": "30be4642d1eecece",
+      "C28": "0ffcec5ac59a82eb",
+      "C29": "efeedb2579a1b377",
+      "C3": "a6482772052552d7",
+      "C30": "684a8c03d1bb9f53",
+      "C31": "fed1e9f0eaa9710a",
+      "C32": "871c59b38ee946b0",
+      "C33": "8c5531abb9411fce",
+      "C34": "4031f0e15128d45d",
+      "C35": "66937c8e66d86613",
+      "C36": "01709386d047a4a1",
+      "C37": "61f4da2a09b423a8",
+      "C38": "70f0d7af1d7cde47",
+      "C39": "0d86da3003de77ea",
+      "C4": "f3224c98d57ae61c",
+      "C40": "3f027eb4b14ce745",
+      "C41": "3d91a90706e9b151",
+      "C42": "a97625e82eb55ba3",
+      "C43": "a96dbd38ccd60ea3",
+      "C44": "57f08b9472349981",
+      "C45": "d5ecca60c993621f",
+      "C46": "e1fdd51f32f454d4",
+      "C47": "3a6d4a264a0e6515",
+      "C48": "d002644738f2f9f7",
+      "C49": "0710e057edf740af",
+      "C5": "97c1a3e15520951b",
+      "C50": "b9cfc3024872e2bf",
+      "C51": "1e033e18d55de7c0",
+      "C6": "02d5475befd765ef",
+      "C7": "97d5e92034d139a6",
+      "C8": "28277c2541d3c1db",
+      "C9": "ba335bf6bba9d744"
     },
     "questions": {
+      "C1": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C1.",
+        "type": "noul"
+      },
+      "C10": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C10.",
+        "type": "noul"
+      },
+      "C11": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C11.",
+        "type": "noul"
+      },
+      "C12": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C12.",
+        "type": "noul"
+      },
+      "C13": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C13.",
+        "type": "noul"
+      },
+      "C14": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C14.",
+        "type": "noul"
+      },
       "C15": {
         "criteria": {
           "false": "The claim adds or changes a fact the quotes do not contain.",
           "true": "Every fact in the claim is in the evidence quotes."
         },
         "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C15.",
+        "type": "noul"
+      },
+      "C16": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C16.",
         "type": "noul"
       },
       "C17": {
@@ -110,17 +1613,504 @@
         },
         "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C17.",
         "type": "noul"
+      },
+      "C18": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C18.",
+        "type": "noul"
+      },
+      "C19": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C19.",
+        "type": "noul"
+      },
+      "C2": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C2.",
+        "type": "noul"
+      },
+      "C20": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C20.",
+        "type": "noul"
+      },
+      "C21": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C21.",
+        "type": "noul"
+      },
+      "C22": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C22.",
+        "type": "noul"
+      },
+      "C23": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C23.",
+        "type": "noul"
+      },
+      "C24": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C24.",
+        "type": "noul"
+      },
+      "C25": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C25.",
+        "type": "noul"
+      },
+      "C26": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C26.",
+        "type": "noul"
+      },
+      "C27": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C27.",
+        "type": "noul"
+      },
+      "C28": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C28.",
+        "type": "noul"
+      },
+      "C29": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C29.",
+        "type": "noul"
+      },
+      "C3": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C3.",
+        "type": "noul"
+      },
+      "C30": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C30.",
+        "type": "noul"
+      },
+      "C31": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C31.",
+        "type": "noul"
+      },
+      "C32": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C32.",
+        "type": "noul"
+      },
+      "C33": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C33.",
+        "type": "noul"
+      },
+      "C34": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C34.",
+        "type": "noul"
+      },
+      "C35": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C35.",
+        "type": "noul"
+      },
+      "C36": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C36.",
+        "type": "noul"
+      },
+      "C37": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C37.",
+        "type": "noul"
+      },
+      "C38": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C38.",
+        "type": "noul"
+      },
+      "C39": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C39.",
+        "type": "noul"
+      },
+      "C4": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C4.",
+        "type": "noul"
+      },
+      "C40": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C40.",
+        "type": "noul"
+      },
+      "C41": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C41.",
+        "type": "noul"
+      },
+      "C42": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C42.",
+        "type": "noul"
+      },
+      "C43": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C43.",
+        "type": "noul"
+      },
+      "C44": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C44.",
+        "type": "noul"
+      },
+      "C45": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C45.",
+        "type": "noul"
+      },
+      "C46": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C46.",
+        "type": "noul"
+      },
+      "C47": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C47.",
+        "type": "noul"
+      },
+      "C48": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C48.",
+        "type": "noul"
+      },
+      "C49": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C49.",
+        "type": "noul"
+      },
+      "C5": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C5.",
+        "type": "noul"
+      },
+      "C50": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C50.",
+        "type": "noul"
+      },
+      "C51": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C51.",
+        "type": "noul"
+      },
+      "C6": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C6.",
+        "type": "noul"
+      },
+      "C7": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C7.",
+        "type": "noul"
+      },
+      "C8": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C8.",
+        "type": "noul"
+      },
+      "C9": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C9.",
+        "type": "noul"
       }
     },
     "state": {
       "claims": [
+        {
+          "claim": "Zero Sum Solutions, a business systems studio in Los Angeles, sets up one inbox for enquiries, a consult booking page and follow-up on open quotes.",
+          "evidence_quotes": [
+            "Zero Sum is a business systems studio in Los Angeles. It fixes the costliest workflow in an established business first, inside the software the business already pays for",
+            "Starts with One inbox for enquiries A consult booking page Follow-up on open quotes"
+          ],
+          "id": "C1"
+        },
+        {
+          "claim": "It works inside the tools you already pay for: your online store, your point of sale, email and the social accounts your enquiries come from.",
+          "evidence_quotes": [
+            "Inside the tools you already pay for: your online store, your point of sale, email and the social accounts your enquiries come from."
+          ],
+          "id": "C2"
+        },
+        {
+          "claim": "A bridal or custom piece starts with one message.",
+          "evidence_quotes": [
+            "A bridal or custom piece starts with one message."
+          ],
+          "id": "C3"
+        },
+        {
+          "claim": "It can arrive as an Instagram DM, an email or the form on your website.",
+          "evidence_quotes": [
+            "It can arrive as an Instagram DM, an email or the form on your website."
+          ],
+          "id": "C4"
+        },
+        {
+          "claim": "Following each one to a consult and then to a quote depends on someone remembering.",
+          "evidence_quotes": [
+            "Following each one to a consult and then to a quote depends on someone remembering."
+          ],
+          "id": "C5"
+        },
+        {
+          "claim": "The ones that slip are the ones you never hear about.",
+          "evidence_quotes": [
+            "The ones that slip are the ones you never hear about."
+          ],
+          "id": "C6"
+        },
+        {
+          "claim": "A couple asks about a custom ring by DM on Saturday, and on Tuesday nobody is sure who answered.",
+          "evidence_quotes": [
+            "A couple asks about a custom ring by DM on Saturday. On Tuesday nobody is sure who answered."
+          ],
+          "id": "C7"
+        },
+        {
+          "claim": "A quote goes out, the couple goes quiet, and nobody follows up, because nobody owns it.",
+          "evidence_quotes": [
+            "A quote goes out. The couple goes quiet. Nobody follows up, because nobody owns it."
+          ],
+          "id": "C8"
+        },
+        {
+          "claim": "DMs, email and the website form land in one place, with who answered and when.",
+          "evidence_quotes": [
+            "DMs, email and the website form land in one place, with who answered and when."
+          ],
+          "id": "C9"
+        },
+        {
+          "claim": "A booking page for consults comes with a confirmation and a reminder before the visit.",
+          "evidence_quotes": [
+            "A booking page for consults, with a confirmation and a reminder before the visit."
+          ],
+          "id": "C10"
+        },
+        {
+          "claim": "An open quote that goes quiet comes back to your list on a date you set.",
+          "evidence_quotes": [
+            "An open quote that goes quiet comes back to your list on a date you set."
+          ],
+          "id": "C11"
+        },
+        {
+          "claim": "Nothing chases a client without your say.",
+          "evidence_quotes": [
+            "Nothing chases a client without your say."
+          ],
+          "id": "C12"
+        },
+        {
+          "claim": "You do not have to change software, and there is no new system for your staff to learn first.",
+          "evidence_quotes": [
+            "Do I have to change software? No. The work happens inside the tools you already pay for.",
+            "No new system for your staff to learn first."
+          ],
+          "id": "C13"
+        },
+        {
+          "claim": "There are five steps, and access is checked before any promise.",
+          "evidence_quotes": [
+            "The five steps Access checked before any promise."
+          ],
+          "id": "C14"
+        },
+        {
+          "claim": "Zero Sum looks before it touches.",
+          "evidence_quotes": [
+            "Zero Sum looks before it touches."
+          ],
+          "id": "C15"
+        },
+        {
+          "claim": "Read-only access comes first, and write access comes only for a build you approved.",
+          "evidence_quotes": [
+            "Read-only access comes first; write access only for a build you approved."
+          ],
+          "id": "C16"
+        },
+        {
+          "claim": "You approve each milestone before it starts.",
+          "evidence_quotes": [
+            "You approve each milestone before it starts."
+          ],
+          "id": "C17"
+        },
+        {
+          "claim": "The proposal says what Zero Sum can see.",
+          "evidence_quotes": [
+            "The proposal says what Zero Sum can see."
+          ],
+          "id": "C18"
+        },
+        {
+          "claim": "You start with a free 30-minute call with Devin.",
+          "evidence_quotes": [
+            "Step 1 : Call Free, 30 minutes, with Devin."
+          ],
+          "id": "C19"
+        },
+        {
+          "claim": "A read-only check follows: five hours on your own systems, with a live sample, a written go or no-go and a fixed quote.",
+          "evidence_quotes": [
+            "Step 2 : Feasibility check",
+            "Five hours of read-only work on your own systems, with a live sample. You get a written go or no-go and a fixed quote."
+          ],
+          "id": "C20"
+        },
         {
           "claim": "Next comes the build, after you and Devin agree the tests the workflow must pass.",
           "evidence_quotes": [
             "Step 3 : Build Before building, you and Devin agree the tests",
             "Before building, you and Devin agree the tests the workflow must pass."
           ],
-          "id": "C15"
+          "id": "C21"
+        },
+        {
+          "claim": "Then comes acceptance, with 30 days of defect correction afterwards.",
+          "evidence_quotes": [
+            "Step 4 : Acceptance",
+            "Then 30 days of defect correction."
+          ],
+          "id": "C22"
         },
         {
           "claim": "You then approve the next milestone, keep it running with monthly support, or stop.",
@@ -128,7 +2118,210 @@
             "Step 5 : Next Approve the next milestone on its own",
             "Approve the next milestone on its own, keep it running with monthly support, or stop."
           ],
-          "id": "C17"
+          "id": "C23"
+        },
+        {
+          "claim": "You spend 30 minutes on the first call, then give read-only access, agree the tests the workflow must pass, and approve each milestone.",
+          "evidence_quotes": [
+            "Step 1 : Call Free, 30 minutes, with Devin.",
+            "Read-only access first, for the feasibility check. Write access only when a build needs it, and only after you approve it.",
+            "Before building, you and Devin agree the tests the workflow must pass.",
+            "You approve each milestone before it starts."
+          ],
+          "id": "C24"
+        },
+        {
+          "claim": "The aim is a working first workflow within four weeks.",
+          "evidence_quotes": [
+            "The aim is a working first workflow within four weeks."
+          ],
+          "id": "C25"
+        },
+        {
+          "claim": "Dates depend on access to your systems and are set in your quote.",
+          "evidence_quotes": [
+            "Dates depend on access to your systems and are set in your quote."
+          ],
+          "id": "C26"
+        },
+        {
+          "claim": "Every project gets a fixed quote before work starts.",
+          "evidence_quotes": [
+            "Every project gets a fixed quote before work starts."
+          ],
+          "id": "C27"
+        },
+        {
+          "claim": "The read-only check is paid at signing and counts toward the fee.",
+          "evidence_quotes": [
+            "$1,000 at signing. Five hours of read-only work on your own systems",
+            "read-only feasibility check (5 hours, written go/no-go, counts toward the fee)"
+          ],
+          "id": "C28"
+        },
+        {
+          "claim": "Half the fee is due before the build and the other half when the tests pass.",
+          "evidence_quotes": [
+            "Half the fee before building, the rest when the tests pass."
+          ],
+          "id": "C29"
+        },
+        {
+          "claim": "Hosting, model usage and software are billed at cost and disclosed before signing.",
+          "evidence_quotes": [
+            "Hosting, model usage and software are billed at cost and disclosed before signing."
+          ],
+          "id": "C30"
+        },
+        {
+          "claim": "Every proposal states who owns the work and how you export it, before you sign.",
+          "evidence_quotes": [
+            "Every proposal states who owns the work and how you export it, before you sign."
+          ],
+          "id": "C31"
+        },
+        {
+          "claim": "It is for owner-led jewelers who do bridal and custom work.",
+          "evidence_quotes": [
+            "For Owner-led jewelers Bridal and custom work"
+          ],
+          "id": "C32"
+        },
+        {
+          "claim": "It is not for a business that wants to replace all its software at once.",
+          "evidence_quotes": [
+            "If you want to replace all your software at once, or want a fixed price for the whole business before anyone has looked at it, Zero Sum is not the right fit."
+          ],
+          "id": "C33"
+        },
+        {
+          "claim": "It is not for a business that wants a fixed price for the whole business before anyone has looked at it.",
+          "evidence_quotes": [
+            "If you want to replace all your software at once, or want a fixed price for the whole business before anyone has looked at it, Zero Sum is not the right fit."
+          ],
+          "id": "C34"
+        },
+        {
+          "claim": "Zero Sum is Devin Wiggins, one person accountable from the first call to the handover.",
+          "evidence_quotes": [
+            "Zero Sum is Devin Wiggins. One person accountable, from the first call to the handover."
+          ],
+          "id": "C35"
+        },
+        {
+          "claim": "Devin scopes, builds and tests each project.",
+          "evidence_quotes": [
+            "Devin scopes, builds and tests each project."
+          ],
+          "id": "C36"
+        },
+        {
+          "claim": "AI agents do parts of the build; Devin checks the result before you see it, and you approve what ships.",
+          "evidence_quotes": [
+            "AI agents do parts of the build. Devin checks the result before you see it, and you approve what ships."
+          ],
+          "id": "C37"
+        },
+        {
+          "claim": "AI talks to your customers only where you decide it should.",
+          "evidence_quotes": [
+            "Will AI talk to my customers? Only where you decide it should. A reply can wait as a draft until someone on your team approves it."
+          ],
+          "id": "C38"
+        },
+        {
+          "claim": "A reply can wait as a draft until someone on your team approves it.",
+          "evidence_quotes": [
+            "Will AI talk to my customers? Only where you decide it should. A reply can wait as a draft until someone on your team approves it."
+          ],
+          "id": "C39"
+        },
+        {
+          "claim": "There are two exits.",
+          "evidence_quotes": [
+            "What if it doesn't work? There are two exits."
+          ],
+          "id": "C40"
+        },
+        {
+          "claim": "If your software blocks access during the check, the work stops there and you get the reason in writing.",
+          "evidence_quotes": [
+            "If your software blocks access during the check, the work stops there and you get the reason in writing."
+          ],
+          "id": "C41"
+        },
+        {
+          "claim": "If the build fails the tests you agreed, Devin has 10 business days to fix it; if it still fails, that milestone's fee is refunded.",
+          "evidence_quotes": [
+            "If the build fails the tests you agreed, Devin has 10 business days to fix it; if it still fails, that milestone's fee is refunded."
+          ],
+          "id": "C42"
+        },
+        {
+          "claim": "[schema] name: the studio's own structured data names it Zero Sum Solutions, also called Zero Sum.",
+          "evidence_quotes": [
+            "\"name\":\"Zero Sum Solutions\",\"alternateName\":\"Zero Sum\""
+          ],
+          "id": "C43"
+        },
+        {
+          "claim": "[schema] description: Zero Sum is a business systems studio in Los Angeles that fixes the costliest workflow in an established business first, inside the software the business already pays for.",
+          "evidence_quotes": [
+            "Zero Sum is a business systems studio in Los Angeles. It fixes the costliest workflow in an established business first, inside the software the business already pays for"
+          ],
+          "id": "C44"
+        },
+        {
+          "claim": "[schema] address: the studio's own structured data lists Los Angeles, region CA.",
+          "evidence_quotes": [
+            "\"addressLocality\":\"Los Angeles\",\"addressRegion\":\"CA\""
+          ],
+          "id": "C45"
+        },
+        {
+          "claim": "[schema] founder: the studio's own page data names Devin Wiggins as its founder.",
+          "evidence_quotes": [
+            "\"founder\":{\"@type\":\"Person\",\"name\":\"Devin Wiggins\"}",
+            "Zero Sum is Devin Wiggins. One person accountable, from the first call to the handover."
+          ],
+          "id": "C46"
+        },
+        {
+          "claim": "[schema] areaServed: the studio works in person across Southern California and remotely everywhere else.",
+          "evidence_quotes": [
+            "In person across Southern California Remote everywhere else"
+          ],
+          "id": "C47"
+        },
+        {
+          "claim": "[schema] areaServed: the studio's own structured data names the United States as an area served.",
+          "evidence_quotes": [
+            "\"areaServed\":{\"@type\":\"Country\",\"name\":\"United States\"}"
+          ],
+          "id": "C48"
+        },
+        {
+          "claim": "[schema] offer: Zero Sum offers a website audit that says what holds the site back, in the order to fix it.",
+          "evidence_quotes": [
+            "Websites: an audit that says what holds the site back, in the order to fix it."
+          ],
+          "id": "C49"
+        },
+        {
+          "claim": "[schema] logo: https://zerosumsolutions.com/apple-icon.png returns HTTP 200 with content-type image/png.",
+          "evidence_quotes": [
+            "Url: https://zerosumsolutions.com/apple-icon.png",
+            "HTTP 200 content-type image/png"
+          ],
+          "id": "C50"
+        },
+        {
+          "claim": "[schema] sameAs: the GitHub organization page at https://github.com/ZeroSum-Solutions lists Website: https://zerosumsolutions.com.",
+          "evidence_quotes": [
+            "Url: https://github.com/ZeroSum-Solutions",
+            "Website: https://zerosumsolutions.com"
+          ],
+          "id": "C51"
         }
       ],
       "page": "jeweler-bridal-custom-enquiry-follow-up"

@@ -28,27 +28,27 @@
       "url": "https://www.youtube.com/watch?v=G1rOthIU-uo"
     }
   ],
-  "calibrated_at": "2026-11-19T13:14:44.015Z",
+  "calibrated_at": "2026-11-20T06:18:17.586Z",
   "eligible": true,
   "judges": {
     "carbon": {
       "active": true,
       "anchor_means": {
-        "anchor-1": 3.0,
+        "anchor-1": 3.6667,
         "anchor-2": 2.8333,
-        "anchor-3": 3.6667
+        "anchor-3": 3.1667
       },
       "family": "google",
       "fingerprint": {
         "backend": "agy",
         "family": "google",
-        "model": "gemini-4-carbon-high"
+        "model": "gemini-4-neon-medium"
       },
-      "margin": 1.0,
-      "model": "gemini-4-carbon-high",
+      "margin": 1.1666,
+      "model": "gemini-4-neon-medium",
       "ranking": [
-        "anchor-3",
         "anchor-1",
+        "anchor-3",
         "anchor-2",
         "slop-1",
         "slop-2",
@@ -61,18 +61,18 @@
         true
       ],
       "slop_means": {
-        "slop-1": 1.8333,
-        "slop-2": 1.3333,
-        "slop-3": 1.3333
+        "slop-1": 1.6667,
+        "slop-2": 1.5,
+        "slop-3": 1.5
       },
       "valid": true
     },
     "grok": {
       "active": true,
       "anchor_means": {
-        "anchor-1": 4.0,
-        "anchor-2": 3.5,
-        "anchor-3": 2.8333
+        "anchor-1": 3.6667,
+        "anchor-2": 3.6667,
+        "anchor-3": 2.6667
       },
       "family": "xai",
       "fingerprint": {
@@ -80,15 +80,15 @@
         "family": "xai",
         "model": "grok-4.7"
       },
-      "margin": 0.1666,
+      "margin": 0.1667,
       "model": "grok-4.7",
       "ranking": [
         "anchor-1",
         "anchor-2",
         "anchor-3",
         "slop-1",
-        "slop-3",
-        "slop-2"
+        "slop-2",
+        "slop-3"
       ],
       "reasons": [],
       "recent": [
@@ -97,18 +97,18 @@
         true
       ],
       "slop_means": {
-        "slop-1": 2.6667,
+        "slop-1": 2.5,
         "slop-2": 2.1667,
-        "slop-3": 2.3333
+        "slop-3": 2.1667
       },
       "valid": true
     },
     "opus": {
       "active": true,
       "anchor_means": {
-        "anchor-1": 3.5,
-        "anchor-2": 3.1667,
-        "anchor-3": 4.0
+        "anchor-1": 3.3333,
+        "anchor-2": 2.8333,
+        "anchor-3": 3.1667
       },
       "family": "anthropic",
       "fingerprint": {
@@ -116,11 +116,11 @@
         "family": "anthropic",
         "model": "claude-opus-5-5"
       },
-      "margin": 1.8334,
+      "margin": 1.1666,
       "model": "claude-opus-5-5",
       "ranking": [
-        "anchor-3",
         "anchor-1",
+        "anchor-3",
         "anchor-2",
         "slop-1",
         "slop-3",
@@ -133,7 +133,7 @@
         true
       ],
       "slop_means": {
-        "slop-1": 1.3333,
+        "slop-1": 1.6667,
         "slop-2": 1.3333,
         "slop-3": 1.3333
       },
@@ -142,9 +142,9 @@
     "sol": {
       "active": true,
       "anchor_means": {
-        "anchor-1": 3.1667,
+        "anchor-1": 3.0,
         "anchor-2": 3.0,
-        "anchor-3": 3.0
+        "anchor-3": 2.8333
       },
       "family": "openai",
       "fingerprint": {
@@ -155,8 +155,8 @@
       "margin": 0.8333,
       "model": "gpt-6.1-sol",
       "ranking": [
-        "anchor-1",
         "anchor-3",
+        "anchor-1",
         "anchor-2",
         "slop-1",
         "slop-3",
@@ -169,18 +169,18 @@
         true
       ],
       "slop_means": {
-        "slop-1": 2.1667,
+        "slop-1": 2.0,
         "slop-2": 1.8333,
         "slop-3": 1.8333
       },
       "valid": true
     }
   },
-  "key_commitment": "7fc5189707a85c42960004f02d9fc091b1908d19dd8f41fdb6c08681bf82495c",
+  "key_commitment": "4347f2ea9bbd6e09c3ebe69c924285486c4559033ff8c61957908422e7c6b300",
   "modality": "frames",
-  "pack": "08-audit/judge-runs/calibration-video-20261119T130418-3",
-  "pack_id": "calibration-video-9e5aa671",
-  "probe_id": "probe-20261119T111535",
+  "pack": "08-audit/judge-runs/calibration-video-20261120T060948-3",
+  "pack_id": "calibration-video-551db53c",
+  "probe_id": "probe-20261119T215500",
   "rule": "a judge is active only when its last 3 calibration runs under its current backend, model and family were all valid (every anchor mean strictly above every slop mean and the forced ranking puts all anchors first); failed runs stay in the window; at least 3 active families make the type eligible",
   "schema": 2,
   "slop_controls": [

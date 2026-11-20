@@ -269,7 +269,7 @@
       "label": "Posts published",
       "note": null,
       "section": "content",
-      "sql": "SELECT COUNT(*) FROM live_posts",
+      "sql": "SELECT COUNT(*) FROM live_posts WHERE NOT (COALESCE(rehearsal,0)=1 OR COALESCE(approved_by,'')='internal_rehearsal' OR COALESCE(approval_ref,'') LIKE 'rehearsal:%' OR COALESCE(poster,'')='rehearsal-fixture' OR COALESCE(source_url,'') LIKE 'internal:rehearsal%' OR LOWER(COALESCE(url,'')) LIKE 'rehearsal:%' OR instr(LOWER(COALESCE(url,'')), '//example.') > 0 OR instr(LOWER(COALESCE(url,'')), '//localhost') > 0 OR instr(LOWER(COALESCE(url,'')), '//127.0.0.1') > 0 OR LOWER(COALESCE(url,'')) LIKE 'file:%' OR COALESCE(json_extract(data,'$.label'),'')='internal_rehearsal' OR COALESCE(json_extract(data,'$.synthetic'),0) IN (1,'true'))",
       "store": "live",
       "value": 0
     },
@@ -282,7 +282,7 @@
       "label": "Metric rows read",
       "note": null,
       "section": "content",
-      "sql": "SELECT COUNT(*) FROM live_metrics",
+      "sql": "SELECT COUNT(*) FROM live_metrics WHERE NOT (COALESCE(rehearsal,0)=1 OR COALESCE(source_url,'') LIKE 'internal:rehearsal%' OR COALESCE(json_extract(data,'$.confirmation.mode'),'')='fixture' OR post_id IN (SELECT id FROM posts WHERE rehearsal=0 AND (COALESCE(rehearsal,0)=1 OR COALESCE(approved_by,'')='internal_rehearsal' OR COALESCE(approval_ref,'') LIKE 'rehearsal:%' OR COALESCE(poster,'')='rehearsal-fixture' OR COALESCE(source_url,'') LIKE 'internal:rehearsal%' OR LOWER(COALESCE(url,'')) LIKE 'rehearsal:%' OR instr(LOWER(COALESCE(url,'')), '//example.') > 0 OR instr(LOWER(COALESCE(url,'')), '//localhost') > 0 OR instr(LOWER(COALESCE(url,'')), '//127.0.0.1') > 0 OR LOWER(COALESCE(url,'')) LIKE 'file:%' OR COALESCE(json_extract(data,'$.label'),'')='internal_rehearsal' OR COALESCE(json_extract(data,'$.synthetic'),0) IN (1,'true'))))",
       "store": "live",
       "value": 0
     },
@@ -457,7 +457,7 @@
     },
     {
       "check": null,
-      "display": "6",
+      "display": "20",
       "fmt": "int",
       "id": "prod_assets",
       "kind": "sql",
@@ -466,11 +466,11 @@
       "section": "production",
       "sql": "SELECT COUNT(*) FROM live_assets",
       "store": "live",
-      "value": 6
+      "value": 20
     },
     {
       "check": null,
-      "display": "303",
+      "display": "644",
       "fmt": "int",
       "id": "prod_judgements",
       "kind": "sql",
@@ -479,7 +479,7 @@
       "section": "production",
       "sql": "SELECT COUNT(*) FROM live_judgements",
       "store": "live",
-      "value": 303
+      "value": 644
     },
     {
       "check": null,
@@ -1457,7 +1457,7 @@
       "value": 13
     }
   ],
-  "generated_for": "2026-11-20T03:31:13Z",
+  "generated_for": "2026-11-20T11:05:32Z",
   "order": [
     "business",
     "content",

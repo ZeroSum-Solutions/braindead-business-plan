@@ -1,1 +1,490 @@
-{}
+{
+  "cold-a-1": {
+    "fingerprints": {
+      "C1": "90acd8a9ad60044b",
+      "C2": "bf16b90c53b921c4",
+      "C3": "71b1e7d7629ae379",
+      "C4": "45ba06ae714098d9",
+      "C5": "7b5a397d06dbfbe6"
+    },
+    "questions": {
+      "C1": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C1. The email sentences this claim covers are in state.claims[].email_says: every fact in those sentences must be in the quotes.",
+        "type": "noul"
+      },
+      "C2": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C2. The email sentences this claim covers are in state.claims[].email_says: every fact in those sentences must be in the quotes.",
+        "type": "noul"
+      },
+      "C3": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C3. The email sentences this claim covers are in state.claims[].email_says: every fact in those sentences must be in the quotes.",
+        "type": "noul"
+      },
+      "C4": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C4. The email sentences this claim covers are in state.claims[].email_says: every fact in those sentences must be in the quotes.",
+        "type": "noul"
+      },
+      "C5": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C5. The email sentences this claim covers are in state.claims[].email_says: every fact in those sentences must be in the quotes.",
+        "type": "noul"
+      }
+    },
+    "state": {
+      "claims": [
+        {
+          "claim": "We take the time to understand the people who will experience the space.",
+          "email_says": [
+            "It says \"we take the time to understand the people who will experience the space.\""
+          ],
+          "evidence_quotes": [
+            "we take the time to understand the people who will experience the space"
+          ],
+          "id": "C1"
+        },
+        {
+          "claim": "We are three friends building a company in public.",
+          "email_says": [
+            "We're three friends building a company in public."
+          ],
+          "evidence_quotes": [
+            "We are three friends building",
+            "company in public"
+          ],
+          "id": "C2"
+        },
+        {
+          "claim": "Small businesses can run on agents: they get found, booked and followed up without hiring.",
+          "email_says": [
+            "We think small businesses can run on agents, so they get found, booked and followed up without hiring."
+          ],
+          "evidence_quotes": [
+            "Small businesses can run on agents: they get found, booked and followed up without hiring."
+          ],
+          "id": "C5"
+        },
+        {
+          "claim": "We build your site, portfolio and booking, and you approve everything before it goes live.",
+          "email_says": [
+            "We'd build your site, portfolio and booking, and you'd approve everything before it goes live."
+          ],
+          "evidence_quotes": [
+            "We build your site, portfolio and booking",
+            "You approve everything before it goes live."
+          ],
+          "id": "C3"
+        },
+        {
+          "claim": "We have no result to cite yet.",
+          "email_says": [
+            "We have no result to cite yet."
+          ],
+          "evidence_quotes": [
+            "We have no result to cite yet"
+          ],
+          "id": "C4"
+        }
+      ],
+      "page": "cold-a-1"
+    }
+  },
+  "cold-a-2": {
+    "fingerprints": {
+      "C1": "add0696437289602",
+      "C2": "ab9a90ba1ca9957d"
+    },
+    "questions": {
+      "C1": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C1. The email sentences this claim covers are in state.claims[].email_says: every fact in those sentences must be in the quotes.",
+        "type": "noul"
+      },
+      "C2": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C2. The email sentences this claim covers are in state.claims[].email_says: every fact in those sentences must be in the quotes.",
+        "type": "noul"
+      }
+    },
+    "state": {
+      "claims": [
+        {
+          "claim": "Establishing priorities, budgets, and expectations early creates clarity.",
+          "email_says": [
+            "Your about page (https://www.evensendesign.com/about) says establishing priorities, budgets and expectations early creates clarity."
+          ],
+          "evidence_quotes": [
+            "Establishing priorities, budgets, and expectations early creates clarity"
+          ],
+          "id": "C1"
+        },
+        {
+          "claim": "We build your site, portfolio and booking, and you approve everything before it goes live.",
+          "email_says": [
+            "We build your site, portfolio and booking, and you approve everything before it goes live."
+          ],
+          "evidence_quotes": [
+            "We build your site, portfolio and booking",
+            "You approve everything before it goes live."
+          ],
+          "id": "C2"
+        }
+      ],
+      "page": "cold-a-2"
+    }
+  },
+  "cold-a-3": {
+    "fingerprints": {
+      "C1": "148d48e3f22c9421"
+    },
+    "questions": {
+      "C1": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C1. The email sentences this claim covers are in state.claims[].email_says: every fact in those sentences must be in the quotes.",
+        "type": "noul"
+      }
+    },
+    "state": {
+      "claims": [
+        {
+          "claim": "The featured project is the Austonian Penthouse.",
+          "email_says": [
+            "Your home page (https://www.evensendesign.com/) features the Austonian Penthouse project."
+          ],
+          "evidence_quotes": [
+            "Featured Project Austonian Penthouse"
+          ],
+          "id": "C1"
+        }
+      ],
+      "page": "cold-a-3"
+    }
+  },
+  "cold-b-1": {
+    "fingerprints": {
+      "C1": "d9273381a660811d",
+      "C2": "0989c3bee58a6720"
+    },
+    "questions": {
+      "C1": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C1. The email sentences this claim covers are in state.claims[].email_says: every fact in those sentences must be in the quotes.",
+        "type": "noul"
+      },
+      "C2": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C2. The email sentences this claim covers are in state.claims[].email_says: every fact in those sentences must be in the quotes.",
+        "type": "noul"
+      }
+    },
+    "state": {
+      "claims": [
+        {
+          "claim": "The bakery says a single cookie can take up to an hour to decorate, and hand-painted designs can take several hours.",
+          "email_says": [
+            "Subject: Up to an hour per cookie",
+            "Your home page (https://www.whiskeycrumbs.com/) says a single cookie can take up to an hour to decorate, and hand-painted designs can take several hours."
+          ],
+          "evidence_quotes": [
+            "A single cookie can take up to an hour to decorate, depending on the intricacy of the design. Hand-painted designs can take several hours."
+          ],
+          "id": "C1"
+        },
+        {
+          "claim": "We build your site, portfolio and booking.",
+          "email_says": [
+            "We build your site, portfolio and booking."
+          ],
+          "evidence_quotes": [
+            "We build your site, portfolio and booking"
+          ],
+          "id": "C2"
+        }
+      ],
+      "page": "cold-b-1"
+    }
+  },
+  "cold-b-2": {
+    "fingerprints": {
+      "C1": "ef9a191b7230661e",
+      "C2": "ab9a90ba1ca9957d"
+    },
+    "questions": {
+      "C1": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C1. The email sentences this claim covers are in state.claims[].email_says: every fact in those sentences must be in the quotes.",
+        "type": "noul"
+      },
+      "C2": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C2. The email sentences this claim covers are in state.claims[].email_says: every fact in those sentences must be in the quotes.",
+        "type": "noul"
+      }
+    },
+    "state": {
+      "claims": [
+        {
+          "claim": "The bakery's ordering page asks buyers to email the event's theme, must-have designs, preferred colors and inspiration, and says photos would be helpful.",
+          "email_says": [
+            "Your ordering page (https://www.whiskeycrumbs.com/custom-sugar-cookies/ordering) asks buyers to email their event's theme, must-have designs, preferred colors and inspiration, and says photos would be helpful."
+          ],
+          "evidence_quotes": [
+            "Orders need to be placed via email",
+            "tell me your event's theme, must-have designs, preferred colors, and inspiration (photos would be helpful)"
+          ],
+          "id": "C1"
+        },
+        {
+          "claim": "We build your site, portfolio and booking, and you approve everything before it goes live.",
+          "email_says": [
+            "We build your site, portfolio and booking, and you approve everything before it goes live."
+          ],
+          "evidence_quotes": [
+            "We build your site, portfolio and booking",
+            "You approve everything before it goes live."
+          ],
+          "id": "C2"
+        }
+      ],
+      "page": "cold-b-2"
+    }
+  },
+  "cold-b-3": {
+    "fingerprints": {
+      "C1": "271fb7ff4f2d83ee"
+    },
+    "questions": {
+      "C1": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C1. The email sentences this claim covers are in state.claims[].email_says: every fact in those sentences must be in the quotes.",
+        "type": "noul"
+      }
+    },
+    "state": {
+      "claims": [
+        {
+          "claim": "The Whiskey Crumbs In-Person Classes page has a section titled Upcoming In-Person Classes.",
+          "email_says": [
+            "Your in-person classes page (https://www.whiskeycrumbs.com/cookie-decorating-classes/in-person-classes) has a section titled Upcoming In-Person Classes."
+          ],
+          "evidence_quotes": [
+            "Whiskey Crumbs - In-Person Classes",
+            "Upcoming In-Person Classes"
+          ],
+          "id": "C1"
+        }
+      ],
+      "page": "cold-b-3"
+    }
+  },
+  "warm-founding-1": {
+    "fingerprints": {
+      "C1": "0989c3bee58a6720",
+      "C2": "4d460aa058f319e9"
+    },
+    "questions": {
+      "C1": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C1. The email sentences this claim covers are in state.claims[].email_says: every fact in those sentences must be in the quotes.",
+        "type": "noul"
+      },
+      "C2": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C2. The email sentences this claim covers are in state.claims[].email_says: every fact in those sentences must be in the quotes.",
+        "type": "noul"
+      }
+    },
+    "state": {
+      "claims": [
+        {
+          "claim": "We build your site, portfolio and booking.",
+          "email_says": [
+            "We build your site, portfolio and booking."
+          ],
+          "evidence_quotes": [
+            "We build your site, portfolio and booking"
+          ],
+          "id": "C1"
+        },
+        {
+          "claim": "The founding offer is for our first three clients, in exchange for a case study.",
+          "email_says": [
+            "Subject: Three founding spots",
+            "The founding offer is for our first three clients, in exchange for a case study."
+          ],
+          "evidence_quotes": [
+            "Founding price for our first three clients, in exchange for a case study."
+          ],
+          "id": "C2"
+        }
+      ],
+      "page": "warm-founding-1"
+    }
+  },
+  "warm-referral-1": {
+    "fingerprints": {
+      "C1": "bf16b90c53b921c4",
+      "C2": "d78c5154651f350b",
+      "C3": "1084ea0b1a16bc73",
+      "C4": "45ba06ae714098d9"
+    },
+    "questions": {
+      "C1": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C1. The email sentences this claim covers are in state.claims[].email_says: every fact in those sentences must be in the quotes.",
+        "type": "noul"
+      },
+      "C2": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C2. The email sentences this claim covers are in state.claims[].email_says: every fact in those sentences must be in the quotes.",
+        "type": "noul"
+      },
+      "C3": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C3. The email sentences this claim covers are in state.claims[].email_says: every fact in those sentences must be in the quotes.",
+        "type": "noul"
+      },
+      "C4": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C4. The email sentences this claim covers are in state.claims[].email_says: every fact in those sentences must be in the quotes.",
+        "type": "noul"
+      }
+    },
+    "state": {
+      "claims": [
+        {
+          "claim": "We are three friends building a company in public.",
+          "email_says": [
+            "We're three friends building a company in public."
+          ],
+          "evidence_quotes": [
+            "We are three friends building",
+            "company in public"
+          ],
+          "id": "C1"
+        },
+        {
+          "claim": "Small businesses can run on agents: they get found, booked and followed up without hiring.",
+          "email_says": [
+            "We think small businesses can run on agents, so they get found, booked and followed up without hiring anyone."
+          ],
+          "evidence_quotes": [
+            "Small businesses can run on agents: they get found, booked and followed up without hiring."
+          ],
+          "id": "C2"
+        },
+        {
+          "claim": "We build your site, portfolio and booking, and set you up to be found by AI assistants.",
+          "email_says": [
+            "We build your site, portfolio and booking, and set you up to be found by AI assistants."
+          ],
+          "evidence_quotes": [
+            "We build your site, portfolio and booking, and set you up to be found by AI assistants."
+          ],
+          "id": "C3"
+        },
+        {
+          "claim": "We have no result to cite yet.",
+          "email_says": [
+            "We have no result to cite yet."
+          ],
+          "evidence_quotes": [
+            "We have no result to cite yet"
+          ],
+          "id": "C4"
+        }
+      ],
+      "page": "warm-referral-1"
+    }
+  },
+  "warm-tester-1": {
+    "fingerprints": {
+      "C1": "191d87fccaf990ed"
+    },
+    "questions": {
+      "C1": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C1. The email sentences this claim covers are in state.claims[].email_says: every fact in those sentences must be in the quotes.",
+        "type": "noul"
+      }
+    },
+    "state": {
+      "claims": [
+        {
+          "claim": "At the January soft launch we open about twenty free tester places on the portal.",
+          "email_says": [
+            "At our January soft launch we open about twenty free tester places on the portal."
+          ],
+          "evidence_quotes": [
+            "free tester places on the portal, about 20, for the Jan 14 soft launch"
+          ],
+          "id": "C1"
+        }
+      ],
+      "page": "warm-tester-1"
+    }
+  }
+}

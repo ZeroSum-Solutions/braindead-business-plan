@@ -12,10 +12,10 @@
       "block": "checklist-reveal",
       "pct_pixels_changed_vs_fresh_baseline": {
         "0": 1.982590663580247,
-        "25": 6.709249614197531,
-        "50": 6.829137731481481,
-        "75": 6.8292824074074066,
-        "100": 6.8292824074074066
+        "25": 6.70679012345679,
+        "50": 6.868055555555555,
+        "75": 6.868055555555555,
+        "100": 6.868055555555555
       },
       "control_pct_vs_fresh_baseline": {
         "0": 0.0,
@@ -26,18 +26,18 @@
       },
       "changed": true,
       "inputs": {
-        "block_html": "18452832e4d960dc",
-        "block_html_changed": "f842b54e1b9fefd7"
+        "block_html": "d0220652e9f1179d",
+        "block_html_changed": "5ed8fa1bc0ad87e2"
       }
     },
     {
       "block": "counter",
       "pct_pixels_changed_vs_fresh_baseline": {
         "0": 1.0909047067901234,
-        "25": 6.5338059413580245,
-        "50": 6.687548225308642,
-        "75": 6.687644675925926,
-        "100": 6.687644675925926
+        "25": 6.650511188271604,
+        "50": 6.614438657407408,
+        "75": 6.614728009259259,
+        "100": 6.614728009259259
       },
       "control_pct_vs_fresh_baseline": {
         "0": 0.0,
@@ -48,18 +48,18 @@
       },
       "changed": true,
       "inputs": {
-        "block_html": "5096bf638c44b00c",
-        "block_html_changed": "7868025c22bd7fc4"
+        "block_html": "2c5bc30d1d4581d8",
+        "block_html_changed": "500b5831a0a25749"
       }
     },
     {
       "block": "day-label",
       "pct_pixels_changed_vs_fresh_baseline": {
-        "0": 0.04480131172839506,
-        "25": 0.04456018518518519,
-        "50": 0.045717592592592594,
-        "75": 0.045717592592592594,
-        "100": 0.045717592592592594
+        "0": 0.9869791666666667,
+        "25": 0.3410011574074074,
+        "50": 0.3410011574074074,
+        "75": 0.34534143518518523,
+        "100": 0.35836226851851855
       },
       "control_pct_vs_fresh_baseline": {
         "0": 0.0,
@@ -70,18 +70,18 @@
       },
       "changed": true,
       "inputs": {
-        "block_html": "59aad73e0f44d46f",
-        "block_html_changed": "81277cc62b95ba34"
+        "block_html": "da537683b7e67e57",
+        "block_html_changed": "852fcbc0adc335ea"
       }
     },
     {
       "block": "end-question",
       "pct_pixels_changed_vs_fresh_baseline": {
-        "0": 4.931712962962963,
-        "25": 8.1430362654321,
-        "50": 8.119936342592593,
-        "75": 8.116898148148149,
-        "100": 8.116898148148149
+        "0": 4.676793981481482,
+        "25": 8.217351466049383,
+        "50": 8.190489969135802,
+        "75": 8.190489969135802,
+        "100": 8.190489969135802
       },
       "control_pct_vs_fresh_baseline": {
         "0": 0.0,
@@ -92,14 +92,14 @@
       },
       "changed": true,
       "inputs": {
-        "block_html": "34fc742a94ad3ca7",
-        "block_html_changed": "497db14f5bfc931d"
+        "block_html": "78296774c3aa5597",
+        "block_html_changed": "d7b31734d4e63019"
       }
     },
     {
       "block": "hook-title",
       "pct_pixels_changed_vs_fresh_baseline": {
-        "0": 6.399209104938272,
+        "0": 6.163194444444445,
         "25": 9.004774305555555,
         "50": 9.359905478395062,
         "75": 9.388069058641975,
@@ -114,18 +114,18 @@
       },
       "changed": true,
       "inputs": {
-        "block_html": "d4a4b25dd0118437",
-        "block_html_changed": "c09466aa09b8ee38"
+        "block_html": "220898729688801d",
+        "block_html_changed": "95871ce00ef69cbd"
       }
     },
     {
       "block": "lower-third",
       "pct_pixels_changed_vs_fresh_baseline": {
-        "0": 0.0,
-        "25": 3.0473090277777777,
-        "50": 3.0473572530864197,
-        "75": 3.0473572530864197,
-        "100": 3.0473572530864197
+        "0": 0.9083719135802468,
+        "25": 3.2603202160493825,
+        "50": 3.2603202160493825,
+        "75": 3.2603202160493825,
+        "100": 3.2603202160493825
       },
       "control_pct_vs_fresh_baseline": {
         "0": 0.0,
@@ -136,18 +136,18 @@
       },
       "changed": true,
       "inputs": {
-        "block_html": "a6b758e09f8f21ec",
-        "block_html_changed": "139b7157fb2cc66d"
+        "block_html": "d94e9bb9656219ea",
+        "block_html_changed": "882548b704823253"
       }
     },
     {
       "block": "name-reveal",
       "pct_pixels_changed_vs_fresh_baseline": {
-        "0": 3.728877314814815,
-        "25": 8.140769675925926,
-        "50": 8.131172839506174,
-        "75": 8.131172839506174,
-        "100": 8.131172839506174
+        "0": 4.6247588734567895,
+        "25": 8.780140817901234,
+        "50": 8.770543981481481,
+        "75": 8.770543981481481,
+        "100": 8.770543981481481
       },
       "control_pct_vs_fresh_baseline": {
         "0": 0.0,
@@ -158,14 +158,14 @@
       },
       "changed": true,
       "inputs": {
-        "block_html": "0d9e5a332d3c6dbe",
-        "block_html_changed": "f6118a6d45f2046d"
+        "block_html": "c5ac26490310c289",
+        "block_html_changed": "4c8c118c3eec4fb6"
       }
     },
     {
       "block": "quote-card",
       "pct_pixels_changed_vs_fresh_baseline": {
-        "0": 2.5868055555555554,
+        "0": 2.631269290123457,
         "25": 7.832851080246914,
         "50": 7.8124517746913575,
         "75": 7.8124517746913575,
@@ -180,18 +180,18 @@
       },
       "changed": true,
       "inputs": {
-        "block_html": "74e1c0b8908e04e3",
-        "block_html_changed": "5de720aecc617c43"
+        "block_html": "d202d78178ba51d5",
+        "block_html_changed": "790dc23ad8baa4dd"
       }
     },
     {
       "block": "screen-frame-zoom",
       "pct_pixels_changed_vs_fresh_baseline": {
-        "0": 1.9949363425925923,
-        "25": 6.6380690586419755,
-        "50": 6.631317515432099,
-        "75": 6.631317515432099,
-        "100": 6.631317515432099
+        "0": 3.517457561728395,
+        "25": 7.319299768518518,
+        "50": 7.324122299382715,
+        "75": 7.324122299382715,
+        "100": 7.324122299382715
       },
       "control_pct_vs_fresh_baseline": {
         "0": 0.0,
@@ -202,8 +202,8 @@
       },
       "changed": true,
       "inputs": {
-        "block_html": "1fd1662790650c8b",
-        "block_html_changed": "d26365b6faaef428"
+        "block_html": "da8cf08cc1679c96",
+        "block_html_changed": "d5b1fd2908ca3651"
       }
     },
     {
@@ -211,9 +211,9 @@
       "pct_pixels_changed_vs_fresh_baseline": {
         "0": 1.0861304012345678,
         "25": 6.573543595679013,
-        "50": 6.0456211419753085,
-        "75": 6.061005015432099,
-        "100": 6.061005015432099
+        "50": 6.433304398148149,
+        "75": 6.44994212962963,
+        "100": 6.44994212962963
       },
       "control_pct_vs_fresh_baseline": {
         "0": 0.0,
@@ -224,18 +224,18 @@
       },
       "changed": true,
       "inputs": {
-        "block_html": "839976cb7db0ef5b",
-        "block_html_changed": "a761743fd3694a34"
+        "block_html": "5bfe876e81bb69fc",
+        "block_html_changed": "6b46d5bf4c66eca0"
       }
     },
     {
       "block": "timeline",
       "pct_pixels_changed_vs_fresh_baseline": {
         "0": 1.9639274691358024,
-        "25": 6.674864969135802,
-        "50": 6.806423611111111,
-        "75": 6.805748456790124,
-        "100": 6.805748456790124
+        "25": 6.675347222222222,
+        "50": 6.835069444444445,
+        "75": 6.8343942901234565,
+        "100": 6.8343942901234565
       },
       "control_pct_vs_fresh_baseline": {
         "0": 0.0,
@@ -246,8 +246,8 @@
       },
       "changed": true,
       "inputs": {
-        "block_html": "1f3a5d4ebae0f98f",
-        "block_html_changed": "47f3af4cf32e311b"
+        "block_html": "8e312cfd43d4d5eb",
+        "block_html_changed": "ee640a413fd138a8"
       }
     },
     {
@@ -268,8 +268,8 @@
       },
       "changed": true,
       "inputs": {
-        "block_html": "aa5ce18507fa43d2",
-        "block_html_changed": "a780b38159b4e884"
+        "block_html": "4a4ad7ec790e52e0",
+        "block_html_changed": "2b3fbeddc524e772"
       }
     }
   ],

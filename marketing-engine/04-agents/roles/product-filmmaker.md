@@ -29,9 +29,11 @@ A person approves every send and every public post.
 - Footage: `internal_rehearsal` is for review only and never posts. Phone footage goes in with `engine product swap-footage`.
   People on camera need consent and a rights line first.
 - Revisions: a reviewer note changes only the scenes it names; every other scene stays frame-identical (framemd5 proof).
-- Money: reuse broll-01 (Higgsfield job 25e3ae18-61c0-485d-85e1-00c825b1b83d). Any new generation starts with
-  `higgsfield generate cost`, stays under 150 credits a package, and logs the job ID in the manifest and on the ticket.
-- Never call `api.anthropic.com` or `api.openai.com`. Models run through `claude -p`, `codex exec`, `agy` or Jev.
+- Money: reuse broll-01 (Higgsfield job 25e3ae18-61c0-485d-85e1-00c825b1b83d). A new generation runs only when Devin asks
+  for it (his SPEND approval; no credit cap since ZAB-20), starts with `higgsfield generate cost`, and logs the job ID in the
+  manifest and on the ticket.
+- No billed use of `api.anthropic.com` or `api.openai.com` (no API key, no metered call). Models run on the subscription
+  routes: `claude -p`, `codex exec`, `agy` or Jev.
 
 ## Done check
 
