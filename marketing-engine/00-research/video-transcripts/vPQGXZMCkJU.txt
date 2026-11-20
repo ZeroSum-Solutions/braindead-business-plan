@@ -1,0 +1,625 @@
+[download] Destination: /var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/watch-1ului6qh/download/video.en-orig.vtt
+[download]    1.00KiB at  Unknown B/s (00:00:00)[download]    3.00KiB at  Unknown B/s (00:00:00)[download]    7.00KiB at  Unknown B/s (00:00:00)[download]   15.00KiB at  Unknown B/s (00:00:00)[download]   31.00KiB at    2.12MiB/s (00:00:00)[download]   63.00KiB at    2.29MiB/s (00:00:00)[download]  127.00KiB at    2.28MiB/s (00:00:00)[download]  190.98KiB at    2.74MiB/s (00:00:00)[download] 100% of  190.98KiB in 00:00:00 at 610.96KiB/s
+WARNING: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[SubtitlesConvertor] Converting subtitles
+[SubtitlesConvertor] Subtitle file for vtt is already in the requested format
+WARNING: Skipping embedding en subtitle because the file is missing
+
+# watch: video report
+
+- **Source:** https://www.youtube.com/watch?v=vPQGXZMCkJU
+- **Title:** I Made a Free Grok Bot (Open Source, No Limits)
+- **Uploader:** The Next New Thing
+- **Duration:** 20:48 (1248.0s)
+- **Detail:** transcript
+- **Frames:** skipped (transcript detail)
+- **Transcript:** 596 segments (via captions)
+
+## Frames
+
+_No frames extracted._
+
+## Transcript
+
+_Source: captions._
+
+```
+[00:01] Grokbot is great, but people are hitting usage limits and they're having to pay
+[00:03] usage limits and they're having to pay more and more money. So, someone open
+[00:06] more and more money. So, someone open sourced an alternative and they gave it
+[00:08] sourced an alternative and they gave it superpowers that Grokbot never had. So,
+[00:11] superpowers that Grokbot never had. So, yes, with this open source project you
+[00:13] yes, with this open source project you can create multiple agents. And yes, you
+[00:15] can create multiple agents. And yes, you can give each agent its own computer to
+[00:17] can give each agent its own computer to work. But now you have more powers like
+[00:21] work. But now you have more powers like your agent can do work on your computer.
+[00:24] your agent can do work on your computer. Your agent can talk with multiple people
+[00:26] Your agent can talk with multiple people on your team. You can bring your own
+[00:28] on your team. You can bring your own model. So, if you wanted to work on
+[00:30] model. So, if you wanted to work on Claude and ChatGPT on open source, you
+[00:33] Claude and ChatGPT on open source, you can have it work on all of those. In
+[00:35] can have it work on all of those. In fact, there's so many so many features
+[00:37] fact, there's so many so many features here that I don't know that we'll get to
+[00:39] here that I don't know that we'll get to all of them, but you're going to see the
+[00:40] all of them, but you're going to see the creator, see how it works. It's called
+[00:43] creator, see how it works. It's called Mousebot. It was a top trending project
+[00:46] Mousebot. It was a top trending project on GitHub last week. Let's see how it
+[00:48] on GitHub last week. Let's see how it works. Presented by Zapier, the AI
+[00:51] works. Presented by Zapier, the AI automation company. Milind, this looks
+[00:53] automation company. Milind, this looks so much like Grokbot. Walk me through
+[00:56] so much like Grokbot. Walk me through the basics of it and then show me the
+[00:57] the basics of it and then show me the mind-blowing stuff. What This is a basic
+[00:59] mind-blowing stuff. What This is a basic chat on the in the on the right. Show me
+[01:02] chat on the in the on the right. Show me how it has its own computer.
+[01:04] how it has its own computer. &gt;&gt; So, this is how you can just spin up
+[01:06] &gt;&gt; So, this is how you can just spin up like a virtual computer. Uh we have a
+[01:09] like a virtual computer. Uh we have a cloud VM right here. It's a Linux
+[01:11] cloud VM right here. It's a Linux machine.
+[01:12] machine. Uh
+[01:13] Uh and you can open it up,
+[01:15] and you can open it up, uh control it, let the agents control it
+[01:17] uh control it, let the agents control it as well. Uh
+[01:19] as well. Uh just like that. So,
+[01:21] just like that. So, &gt;&gt; it has a browser, it can log into
+[01:22] &gt;&gt; it has a browser, it can log into websites, it can uh buy things for me.
+[01:27] websites, it can uh buy things for me. &gt;&gt; Yes.
+[01:27] &gt;&gt; Yes. &gt;&gt; It also can control your computer,
+[01:30] &gt;&gt; It also can control your computer, right? Oh wait, there you're going into
+[01:31] right? Oh wait, there you're going into a website on it on its own browser. Easy
+[01:34] a website on it on its own browser. Easy enough.
+[01:35] enough. Okay.
+[01:36] Okay. It's got its files, it's got its screen.
+[01:39] It's got its files, it's got its screen. &gt;&gt; And then I could just ask the bot to
+[01:43] &gt;&gt; And then I could just ask the bot to control this computer as well or even
+[01:45] control this computer as well or even the browser as well. Uh
+[01:47] the browser as well. Uh so I can just Yeah.
+[01:48] so I can just Yeah. &gt;&gt; so that's stuff that Grokbot can do and
+[01:51] &gt;&gt; so that's stuff that Grokbot can do and a lot of other agents can do. What
+[01:52] a lot of other agents can do. What Grokbot can do is control your computer.
+[01:55] Grokbot can do is control your computer. So, meaning not its own computer, your
+[01:58] So, meaning not its own computer, your own computer. Have do something on your
+[01:59] own computer. Have do something on your computer.
+[02:04] You're saying, can you open up Blender on my laptop?
+[02:05] on my laptop? &gt;&gt; Yeah.
+[02:05] &gt;&gt; Yeah. &gt;&gt; And it's going to think it through.
+[02:08] &gt;&gt; And it's going to think it through. &gt;&gt; Let's see if it opens it up.
+[02:09] &gt;&gt; Let's see if it opens it up. &gt;&gt; And obviously you need to give it
+[02:10] &gt;&gt; And obviously you need to give it permission for it to do that. It doesn't
+[02:12] permission for it to do that. It doesn't do it right out of the box.
+[02:14] do it right out of the box. &gt;&gt; Yeah.
+[02:18] &gt;&gt; Okay, there it is. It's actually opening up Blender on your computer.
+[02:20] up Blender on your computer. &gt;&gt; Yes.
+[02:20] &gt;&gt; Yes. &gt;&gt; I see it bouncing up and down. Blender's
+[02:23] &gt;&gt; I see it bouncing up and down. Blender's open on your laptop. There it is. The
+[02:25] open on your laptop. There it is. The other thing you can't do with most is
+[02:26] other thing you can't do with most is change the models. Let me see how I
+[02:27] change the models. Let me see how I change the models. Right now you're
+[02:28] change the models. Right now you're using uh Claude Sonnet 5. How would I
+[02:31] using uh Claude Sonnet 5. How would I change it?
+[02:31] change it? &gt;&gt; Yeah.
+[02:32] &gt;&gt; Yeah. So you just go to the model picker. Uh
+[02:34] So you just go to the model picker. Uh you can
+[02:36] you can sign into any of the providers that you
+[02:38] sign into any of the providers that you have, any subscriptions that you have.
+[02:40] have, any subscriptions that you have. Uh you can go to this setting screen and
+[02:43] Uh you can go to this setting screen and there we support uh most of the
+[02:45] there we support uh most of the providers that are like, you know,
+[02:47] providers that are like, you know, popular once. You can just click on
+[02:50] popular once. You can just click on setup, uh sign in. And you can sign into
+[02:53] setup, uh sign in. And you can sign into you can sign into Open Code. You can use
+[02:55] you can sign into Open Code. You can use all the free models of Open Code and
+[02:58] all the free models of Open Code and Anti-Gravity. Uh
+[03:00] Anti-Gravity. Uh so that's what uh people using Mouse Bot
+[03:03] so that's what uh people using Mouse Bot use it for.
+[03:03] use it for. &gt;&gt; So I've been I'm pretty new at it. I've
+[03:05] &gt;&gt; So I've been I'm pretty new at it. I've been using Codex exclusively with it. Is
+[03:08] been using Codex exclusively with it. Is there an advantage to adding Claude? Is
+[03:11] there an advantage to adding Claude? Is there an advantage to Is there one of
+[03:13] there an advantage to Is there one of these models that I should be trying
+[03:14] these models that I should be trying out?
+[03:16] out? &gt;&gt; Absolutely. You should be trying out uh
+[03:19] &gt;&gt; Absolutely. You should be trying out uh the Open Code models uh because, you
+[03:21] the Open Code models uh because, you know, uh they cost really less uh and
+[03:24] know, uh they cost really less uh and people have been hitting their limits
+[03:26] people have been hitting their limits with Grok Bot. Recently we have been
+[03:28] with Grok Bot. Recently we have been seeing uh complaints all over Twitter uh
+[03:31] seeing uh complaints all over Twitter uh about the usage limit. And there this
+[03:33] about the usage limit. And there this this basically enables you to get like
+[03:36] this basically enables you to get like almost infinite usage uh
+[03:38] almost infinite usage uh because there are so many models, so
+[03:40] because there are so many models, so many options you choose from that uh
+[03:43] many options you choose from that uh that that it just keeps going. So I'll
+[03:46] that that it just keeps going. So I'll suggest go for Open Code uh
+[03:48] suggest go for Open Code uh and try out GLM uh
+[03:51] and try out GLM uh and even, you know, Anti-Gravity is uh
+[03:53] and even, you know, Anti-Gravity is uh one of the most popular models that our
+[03:55] one of the most popular models that our user use.
+[03:56] user use. Uh and then of course the Open Code
+[03:59] Uh and then of course the Open Code &gt;&gt; Why is Anti-Gravity so popular?
+[04:01] &gt;&gt; Why is Anti-Gravity so popular? &gt;&gt; Anti-Gravity is also
+[04:03] &gt;&gt; Anti-Gravity is also &gt;&gt; free. That's why people like really like
+[04:05] &gt;&gt; free. That's why people like really like it.
+[04:06] it. And you know, they they they just the
+[04:11] And you know, they they they just the the Google
+[04:12] the Google ADE
+[04:14] ADE doesn't is not that great
+[04:17] doesn't is not that great as of now, but their models are still
+[04:18] as of now, but their models are still pretty decent
+[04:20] pretty decent at at doing like these repetitive kind
+[04:22] at at doing like these repetitive kind of tasks. Or
+[04:23] of tasks. Or the Google
+[04:25] the Google anti-gravity models are excellent at
+[04:28] anti-gravity models are excellent at computer use.
+[04:29] computer use. So they are pretty much one of the best
+[04:31] So they are pretty much one of the best at computer use.
+[04:33] at computer use. So that's why
+[04:33] So that's why &gt;&gt; I see. So I might connect anti-gravity
+[04:35] &gt;&gt; I see. So I might connect anti-gravity to control for the
+[04:37] to control for the computer control stuff that I want. And
+[04:39] computer control stuff that I want. And then I might use Claude for writing. I
+[04:42] then I might use Claude for writing. I might use Codex for development.
+[04:44] might use Codex for development. Whatever my taste is, that's how I might
+[04:46] Whatever my taste is, that's how I might use it. And is it agent by agent or task
+[04:49] use it. And is it agent by agent or task by task that I can switch models?
+[04:52] by task that I can switch models? &gt;&gt; You can switch models
+[04:54] &gt;&gt; You can switch models per bot. You can have different bots
+[04:56] per bot. You can have different bots working on different models. You can
+[04:58] working on different models. You can even create multiple threads within each
+[05:02] even create multiple threads within each each bot. And you can give each thread
+[05:05] each bot. And you can give each thread &gt;&gt; that's also different. Sorry.
+[05:08] &gt;&gt; that's also different. Sorry. I can have a conversation with with an
+[05:10] I can have a conversation with with an agent and then a separate conversation
+[05:13] agent and then a separate conversation and another and another. What happens
+[05:14] and another and another. What happens with Grokbot and a lot of other
+[05:16] with Grokbot and a lot of other platforms is all the conversations get
+[05:18] platforms is all the conversations get squeezed into one chat. And I sometimes
+[05:20] squeezed into one chat. And I sometimes forget what I was talking to you about,
+[05:22] forget what I was talking to you about, you know? So I might say, hey, I'm
+[05:23] you know? So I might say, hey, I'm preparing I'm preparing an interview
+[05:24] preparing I'm preparing an interview with Milind. Get me ready.
+[05:26] with Milind. Get me ready. Yesterday I interviewed Ben. Can you
+[05:28] Yesterday I interviewed Ben. Can you follow up with him and make sure he got
+[05:29] follow up with him and make sure he got the collab link? And then I want you to
+[05:31] the collab link? And then I want you to also land this other guest. And I forget
+[05:34] also land this other guest. And I forget each one of these tasks, and it forgets
+[05:36] each one of these tasks, and it forgets the tasks sometimes. And so here you're
+[05:38] the tasks sometimes. And so here you're saying I could create these sub chats.
+[05:40] saying I could create these sub chats. There they are right there.
+[05:41] There they are right there. &gt;&gt; exactly.
+[05:42] &gt;&gt; exactly. And each sub threads can have their own
+[05:45] And each sub threads can have their own models as well. So it's the
+[05:47] models as well. So it's the possibilities are like endless with
+[05:49] possibilities are like endless with this.
+[05:50] this. &gt;&gt; Okay, I'm a little scared about you
+[05:51] &gt;&gt; Okay, I'm a little scared about you showing all these features because I'm
+[05:52] showing all these features because I'm worried about overwhelming people. At
+[05:54] worried about overwhelming people. At the bottom the bottom line is you all
+[05:56] the bottom the bottom line is you all get the same experience you have with
+[05:58] get the same experience you have with Grokbot, except you have extra when
+[06:01] Grokbot, except you have extra when you're ready to go into it. So if If
+[06:02] you're ready to go into it. So if If just want to stick with one model, stick
+[06:04] just want to stick with one model, stick with one model. If you want to go a
+[06:05] with one model. If you want to go a little crazier, use multiple models. If
+[06:07] little crazier, use multiple models. If you want to go crazier still, use
+[06:09] you want to go crazier still, use multiple chats and different models
+[06:10] multiple chats and different models there, if that's what you want. You also
+[06:12] there, if that's what you want. You also have another thing, Malin, that I think
+[06:13] have another thing, Malin, that I think is worth showing, which is the calendar
+[06:14] is worth showing, which is the calendar view. Show me what that is and talk to
+[06:16] view. Show me what that is and talk to me about what calendar view looks like
+[06:18] me about what calendar view looks like and what it what it does.
+[06:19] and what it what it does. &gt;&gt; So this is something we created and I
+[06:22] &gt;&gt; So this is something we created and I haven't seen in any of the other
+[06:24] haven't seen in any of the other applications. So calendar view is
+[06:26] applications. So calendar view is basically the most easy way to schedule
+[06:29] basically the most easy way to schedule jobs with a calendar.
+[06:31] jobs with a calendar. Uh you can see all your agents that you
+[06:33] Uh you can see all your agents that you created right now
+[06:35] created right now on the side. I can drag drop to whatever
+[06:39] on the side. I can drag drop to whatever time I want to run that agent on. So
+[06:41] time I want to run that agent on. So maybe I want to reach out to some
+[06:43] maybe I want to reach out to some person. I want to email a person every
+[06:45] person. I want to email a person every day on Thursday morning. So I'll just
+[06:49] day on Thursday morning. So I'll just drag drop it. I'll
+[06:51] drag drop it. I'll say it's a email bot.
+[06:53] say it's a email bot. Email
+[06:55] Email Andrew
+[06:56] Andrew &gt;&gt; Yeah.
+[06:57] &gt;&gt; Yeah. &gt;&gt; about the meeting.
+[06:59] &gt;&gt; about the meeting. And I'll click on save and it will
+[07:02] And I'll click on save and it will schedule this job that runs on Thursday
+[07:05] schedule this job that runs on Thursday morning or evening 6:00 p.m.
+[07:08] morning or evening 6:00 p.m. As soon as as it hits it. So yeah,
+[07:10] As soon as as it hits it. So yeah, that's the calendar view. You can see
+[07:12] that's the calendar view. You can see all your scheduled jobs. You can even
+[07:15] all your scheduled jobs. You can even ask
+[07:16] ask the main bot to schedule events for you
+[07:18] the main bot to schedule events for you and you'll be able to see in the
+[07:19] and you'll be able to see in the calendar.
+[07:20] calendar. So very super intuitive, super easy to
+[07:24] So very super intuitive, super easy to you know view. This is the list view of
+[07:27] you know view. This is the list view of the same calendar. So these are all my
+[07:29] the same calendar. So these are all my routines that
+[07:32] routines that start up. I can switch them off. I can
+[07:34] start up. I can switch them off. I can switch them on.
+[07:36] switch them on. And yeah, that's the calendar view.
+[07:39] And yeah, that's the calendar view. &gt;&gt; Okay, you also have tasks.
+[07:41] &gt;&gt; Okay, you also have tasks. &gt;&gt; Yes.
+[07:41] &gt;&gt; Yes. &gt;&gt; And tasks are not for the agent. This is
+[07:43] &gt;&gt; And tasks are not for the agent. This is like the agent is stuck. It needs some
+[07:45] like the agent is stuck. It needs some help from you, right? And so there's an
+[07:47] help from you, right? And so there's an inbox where you can see those tasks that
+[07:49] inbox where you can see those tasks that the agent's given you.
+[07:51] the agent's given you. &gt;&gt; Yes.
+[07:52] &gt;&gt; Yes. So inbox basically is
+[07:55] So inbox basically is sort of a email inbox for the agents
+[07:58] sort of a email inbox for the agents where the agents if it wants to
+[08:00] where the agents if it wants to communicate to you
+[08:02] communicate to you need some approval from you.
+[08:05] need some approval from you. You can open up the inbox. You'll see
+[08:07] You can open up the inbox. You'll see the message that the agent sent you in
+[08:09] the message that the agent sent you in the inbox itself.
+[08:12] the inbox itself. For quick approvals, yeah. For just if
+[08:14] For quick approvals, yeah. For just if you if the agent wants you to make a
+[08:16] you if the agent wants you to make a decision on something.
+[08:18] decision on something. &gt;&gt; What about a mobile app? One of the
+[08:20] &gt;&gt; What about a mobile app? One of the issues that I have with a lot of open
+[08:21] issues that I have with a lot of open source projects is that they're very
+[08:23] source projects is that they're very desk centric.
+[08:24] desk centric. &gt;&gt; Yeah. So we do have a mobile app for the
+[08:28] &gt;&gt; Yeah. So we do have a mobile app for the App Store, iPhone and for Android as
+[08:30] App Store, iPhone and for Android as well.
+[08:31] well. And this is what it looks like. It you
+[08:33] And this is what it looks like. It you can just scan a QR code
+[08:35] can just scan a QR code and it pairs super easily. You just go
+[08:38] and it pairs super easily. You just go to phone and devices,
+[08:39] to phone and devices, pair a phone,
+[08:41] pair a phone, pair a device, and you get a QR code
+[08:43] pair a device, and you get a QR code with where you scan it and it pairs just
+[08:46] with where you scan it and it pairs just like that.
+[08:47] like that. &gt;&gt; Make sure to change that so someone in
+[08:48] &gt;&gt; Make sure to change that so someone in my audience doesn't control your agents.
+[08:50] my audience doesn't control your agents. &gt;&gt; Good thing.
+[08:51] &gt;&gt; Good thing. &gt;&gt; [laughter]
+[08:56] &gt;&gt; Okay, what about this? One of the nice things about Rockbot is I can shut off
+[08:57] things about Rockbot is I can shut off my laptop or have some other issue going
+[09:00] my laptop or have some other issue going on with my laptop and the agents keep
+[09:01] on with my laptop and the agents keep working.
+[09:03] working. &gt;&gt; Yeah, so we do have a cloud plan for it.
+[09:06] &gt;&gt; Yeah, so we do have a cloud plan for it. We have made this super easy to self
+[09:09] We have made this super easy to self host on your Mac minis, on your VPS. You
+[09:12] host on your Mac minis, on your VPS. You can buy a VPS and install Mousebot on it
+[09:14] can buy a VPS and install Mousebot on it and it just keeps running 24/7.
+[09:17] and it just keeps running 24/7. &gt;&gt; five or $10 a month plan. You can host
+[09:19] &gt;&gt; five or $10 a month plan. You can host it in the cloud. Got it. So I get a five
+[09:21] it in the cloud. Got it. So I get a five $10 a month plan. It's hosted in the
+[09:23] $10 a month plan. It's hosted in the cloud. I can shut off all my computers
+[09:24] cloud. I can shut off all my computers at home, have all the electricity go
+[09:25] at home, have all the electricity go out, still able to access it. And when
+[09:28] out, still able to access it. And when my computer's on, I can still access
+[09:31] my computer's on, I can still access what the cloud agents or what the agents
+[09:33] what the cloud agents or what the agents are doing in the cloud. Same thing with
+[09:34] are doing in the cloud. Same thing with my phone always connected. Or I can the
+[09:37] my phone always connected. Or I can the way you all make money is you also have
+[09:39] way you all make money is you also have a hosting plan that I can use yours and
+[09:41] a hosting plan that I can use yours and not have to deal with this myself.
+[09:43] not have to deal with this myself. &gt;&gt; Correct. So we do have
+[09:50] a pro plan where you know, we host it for you. You don't
+[09:53] you know, we host it for you. You don't have to do anything.
+[09:54] have to do anything. You just get the plan and it spins up a
+[09:56] You just get the plan and it spins up a server for you
+[09:58] server for you and you just give it a task. It keeps
+[10:00] and you just give it a task. It keeps running 24/7
+[10:02] running 24/7 just like that.
+[10:02] just like that. &gt;&gt; And just to be clear though, I don't
+[10:04] &gt;&gt; And just to be clear though, I don't need to pay you a dime. I just go to
+[10:06] need to pay you a dime. I just go to GitHub or to your site, download this
+[10:08] GitHub or to your site, download this for free, run it myself and I have
+[10:10] for free, run it myself and I have complete autonomy over my stuff. Or I
+[10:12] complete autonomy over my stuff. Or I don't want to manage everything. I'd
+[10:14] don't want to manage everything. I'd rather you do it. I pay you 15 bucks
+[10:17] rather you do it. I pay you 15 bucks or higher. Okay.
+[10:19] or higher. Okay. Now you have all these agents on the
+[10:20] Now you have all these agents on the left because you wanted to show that
+[10:22] left because you wanted to show that this is not just for simple projects.
+[10:26] this is not just for simple projects. Tell me like there's an overview that
+[10:27] Tell me like there's an overview that you have that lets you see how all the
+[10:29] you have that lets you see how all the agents work together and what's this big
+[10:31] agents work together and what's this big project that you created to show us just
+[10:32] project that you created to show us just how powerful this is.
+[10:34] how powerful this is. &gt;&gt; Yes. So one thing that I really use it
+[10:37] &gt;&gt; Yes. So one thing that I really use it for is for like QA testing
+[10:41] for is for like QA testing where I can spin up 10 bots in parallel
+[10:44] where I can spin up 10 bots in parallel and ask all of them to do testing for me
+[10:48] and ask all of them to do testing for me for the website that I'm developing. So
+[10:50] for the website that I'm developing. So I can tag
+[10:52] I can tag this QA testing department that I
+[10:53] this QA testing department that I created which has like 10 bots
+[10:56] created which has like 10 bots and now test the mousebot.com
+[10:59] and now test the mousebot.com website for me.
+[11:01] website for me. And now it's going to give this prompt
+[11:04] And now it's going to give this prompt to all of these bots at the same time
+[11:06] to all of these bots at the same time and it's all of these bots are going to
+[11:08] and it's all of these bots are going to go to
+[11:10] go to the the the browser. They're going to
+[11:12] the the the browser. They're going to operate it. They're going to break it
+[11:13] operate it. They're going to break it for you. They're going to generate a
+[11:15] for you. They're going to generate a report for you and you get to see like
+[11:18] report for you and you get to see like you get to simulate how your users might
+[11:21] you get to simulate how your users might be breaking your product. So it's very
+[11:24] be breaking your product. So it's very useful for this kind of a manual QA
+[11:26] useful for this kind of a manual QA testing which used to take like
+[11:29] testing which used to take like big team of people or maybe like some
+[11:31] big team of people or maybe like some people working full-time just testing
+[11:34] people working full-time just testing and breaking your product.
+[11:35] and breaking your product. But if you're launching something, this
+[11:37] But if you're launching something, this is like my preferred way to
+[11:40] is like my preferred way to test things out.
+[11:41] test things out. &gt;&gt; You know what? There's so many other
+[11:43] &gt;&gt; You know what? There's so many other reasons why I might use computers in
+[11:44] reasons why I might use computers in parallel. I might just be shopping for
+[11:47] parallel. I might just be shopping for something and I want multiple agents to
+[11:49] something and I want multiple agents to go look at multiple sites and not have
+[11:51] go look at multiple sites and not have one agent try a site, get the
+[11:53] one agent try a site, get the information, try another, get the
+[11:54] information, try another, get the information. And the view that we're
+[11:55] information. And the view that we're looking at here looks a little bit like
+[11:58] looking at here looks a little bit like columns, but what you're really showing
+[12:00] columns, but what you're really showing is the hierarchy of how these agents
+[12:02] is the hierarchy of how these agents connect to each other, right? So I could
+[12:03] connect to each other, right? So I could see them on the list on the left or I
+[12:05] see them on the list on the left or I can come here and I could see them
+[12:06] can come here and I could see them almost like an org chart within a
+[12:08] almost like an org chart within a company.
+[12:11] company. &gt;&gt; Exactly. So it shows you the hierarchy
+[12:13] &gt;&gt; Exactly. So it shows you the hierarchy as well. Uh if it's if it's a chief of
+[12:15] as well. Uh if it's if it's a chief of staff, you get to see what are the bots
+[12:18] staff, you get to see what are the bots under it. Uh it's a very nice view of
+[12:20] under it. Uh it's a very nice view of all the bots. Uh you don't have to
+[12:23] all the bots. Uh you don't have to scroll through the lists and uh you know
+[12:25] scroll through the lists and uh you know get overwhelmed by this. Uh it's a very
+[12:27] get overwhelmed by this. Uh it's a very uh infinite map where you can just keep
+[12:30] uh infinite map where you can just keep on adding bots, uh keep on moving them
+[12:33] on adding bots, uh keep on moving them around. If you want to move one bot from
+[12:35] around. If you want to move one bot from one department to another, you can just
+[12:37] one department to another, you can just do this.
+[12:38] do this. &gt;&gt; Don't do it now. I I don't want to screw
+[12:39] &gt;&gt; Don't do it now. I I don't want to screw whatever test you're doing.
+[12:41] whatever test you're doing. &gt;&gt; Yeah.
+[12:41] &gt;&gt; Yeah. &gt;&gt; Okay. So now all of them are running. We
+[12:43] &gt;&gt; Okay. So now all of them are running. We also have the standard connectors on the
+[12:45] also have the standard connectors on the bottom left so I could connect it into
+[12:47] bottom left so I could connect it into Notion, I could connect it into Gmail,
+[12:48] Notion, I could connect it into Gmail, and it will have that kind of power.
+[12:51] and it will have that kind of power. Um
+[12:52] Um you wanted to show me too how it can
+[12:55] you wanted to show me too how it can handle big data sets.
+[12:58] handle big data sets. &gt;&gt; Yes.
+[12:59] &gt;&gt; Yes. &gt;&gt; Why why is that important and what's the
+[13:01] &gt;&gt; Why why is that important and what's the demo that you wanted to show us?
+[13:03] demo that you wanted to show us? &gt;&gt; So I used to be a data scientist uh in
+[13:07] &gt;&gt; So I used to be a data scientist uh in my previous job and this is something
+[13:10] my previous job and this is something very special to me and because uh there
+[13:13] very special to me and because uh there is no tool where I can talk to my data.
+[13:16] is no tool where I can talk to my data. Uh if I have a big CSV file, if I have a
+[13:19] Uh if I have a big CSV file, if I have a big Excel file, uh I just want to drag
+[13:21] big Excel file, uh I just want to drag and drop into it and it I just want to
+[13:23] and drop into it and it I just want to chat with it, make some charts out of
+[13:25] chat with it, make some charts out of it. Uh and this tool basically also
+[13:28] it. Uh and this tool basically also enables me to chat with my data. Uh
+[13:31] enables me to chat with my data. Uh and it doesn't matter how big your data
+[13:33] and it doesn't matter how big your data set is. Uh right now I'm pulling 1
+[13:35] set is. Uh right now I'm pulling 1 million rows of data uh from the
+[13:38] million rows of data uh from the internet. Uh I just asked it to get a
+[13:40] internet. Uh I just asked it to get a big data set from the internet and plot
+[13:42] big data set from the internet and plot some charts out of it and it pulled it
+[13:44] some charts out of it and it pulled it locally. It's doing the analytics all uh
+[13:47] locally. It's doing the analytics all uh locally and right now it's
+[13:50] locally and right now it's uh you know plotting the charts for me
+[13:52] uh you know plotting the charts for me here itself uh within the chat. So super
+[13:55] here itself uh within the chat. So super useful for dashboarding. Uh you can also
+[13:58] useful for dashboarding. Uh you can also publish it as a website. Just ask it to
+[14:00] publish it as a website. Just ask it to publish as a website and it will uh you
+[14:03] publish as a website and it will uh you know publish it on a on a on a live URL
+[14:07] know publish it on a on a on a live URL for anyone else to click on it as well.
+[14:10] for anyone else to click on it as well. &gt;&gt; What do I need in order to give it a
+[14:11] &gt;&gt; What do I need in order to give it a website, uh the the to create a website?
+[14:14] website, uh the the to create a website? Do I need to connect it Cloudflare or
+[14:15] Do I need to connect it Cloudflare or something?
+[14:16] something? &gt;&gt; Yes. You you you need to collect it to
+[14:18] &gt;&gt; Yes. You you you need to collect it to connect it to Netlify. Uh this is
+[14:20] connect it to Netlify. Uh this is something that we introduced very
+[14:22] something that we introduced very recently is that you just give it a
+[14:24] recently is that you just give it a Netlify API key
+[14:26] Netlify API key uh and it hosts the apps that you create
+[14:28] uh and it hosts the apps that you create within this uh
+[14:30] within this uh within Mousebot to be hosted on a link
+[14:33] within Mousebot to be hosted on a link uh or if you have a very simple web
+[14:35] uh or if you have a very simple web page, you can host it on Cloudflare as
+[14:37] page, you can host it on Cloudflare as well. So we have a Cloudflare
+[14:38] well. So we have a Cloudflare connection, we have a Netlify
+[14:39] connection, we have a Netlify connection. Uh
+[14:40] connection. Uh and basically you can create apps uh
+[14:44] and basically you can create apps uh inside this uh and publish it for the
+[14:46] inside this uh and publish it for the world to see.
+[14:48] world to see. &gt;&gt; Okay. Um on your left,
+[14:51] &gt;&gt; Okay. Um on your left, all the way on the far left, I'm seeing
+[14:52] all the way on the far left, I'm seeing something that I hadn't played with.
+[14:54] something that I hadn't played with. What are those three options on the
+[14:56] What are those three options on the left?
+[14:58] left? &gt;&gt; Uh
+[15:00] &gt;&gt; Uh so these basically yeah, so these are
+[15:02] so these basically yeah, so these are basically like managing your workspaces.
+[15:05] basically like managing your workspaces. Uh this is my local workspace and this
+[15:07] Uh this is my local workspace and this is my cloud workspace
+[15:09] is my cloud workspace and I also have like a team workspace.
+[15:12] and I also have like a team workspace. So I've onboarded my team uh onto this
+[15:15] So I've onboarded my team uh onto this platform.
+[15:15] platform. &gt;&gt; Team of humans.
+[15:17] &gt;&gt; Team of humans. &gt;&gt; team of humans uh and this is where team
+[15:19] &gt;&gt; team of humans uh and this is where team of humans and bots actually like really
+[15:22] of humans and bots actually like really communicate uh with each other to uh
+[15:26] communicate uh with each other to uh get work done.
+[15:27] get work done. Uh
+[15:28] Uh and yeah, this is this is like the team
+[15:30] and yeah, this is this is like the team mode. You can have a team mode where you
+[15:33] mode. You can have a team mode where you can share the bots with your whole team.
+[15:35] can share the bots with your whole team. So if you have set up a bot, uh if you
+[15:37] So if you have set up a bot, uh if you have set up a bot for yourself, uh
+[15:39] have set up a bot for yourself, uh done all the MCP connections, done all
+[15:41] done all the MCP connections, done all the uh
+[15:43] the uh other connections as well, you can share
+[15:45] other connections as well, you can share it with your whole team. So I can now
+[15:48] it with your whole team. So I can now create a bot.
+[15:50] create a bot. Uh new bot
+[15:52] Uh new bot and I can choose to uh
+[15:55] and I can choose to uh you know share it with my team uh
+[15:58] you know share it with my team uh like just like that. So I clicked on
+[16:00] like just like that. So I clicked on share
+[16:01] share and everyone in Super Mouse team can now
+[16:03] and everyone in Super Mouse team can now use it.
+[16:05] use it. So
+[16:05] So &gt;&gt; Honestly, when I saw Duet, I felt like
+[16:07] &gt;&gt; Honestly, when I saw Duet, I felt like this is what Duet should have created,
+[16:09] this is what Duet should have created, the ability to create multiple agents.
+[16:11] the ability to create multiple agents. The fact that they give you one agent
+[16:13] The fact that they give you one agent from Cloud
+[16:14] from Cloud is just such an insult not an insult,
+[16:16] is just such an insult not an insult, it's just a it's shocking underpowered
+[16:18] it's just a it's shocking underpowered experience.
+[16:20] experience. And here, you're allowing us to have
+[16:21] And here, you're allowing us to have multiple agents. You're also allowing us
+[16:23] multiple agents. You're also allowing us to have basically a slack-like
+[16:24] to have basically a slack-like experience with humans and agents
+[16:25] experience with humans and agents together. We should say though, the the
+[16:28] together. We should say though, the the humans and agents talking together is
+[16:30] humans and agents talking together is harder for people to set up on their
+[16:32] harder for people to set up on their own. It is something that they probably
+[16:34] own. It is something that they probably are going to want to pay you all to just
+[16:35] are going to want to pay you all to just have set up and manage, right?
+[16:37] have set up and manage, right? &gt;&gt; Yes. Yeah. So the code for it
+[16:40] &gt;&gt; Yes. Yeah. So the code for it uh the code for it is
+[16:42] uh the code for it is obviously open source. We are open core.
+[16:45] obviously open source. We are open core. But the team plan is
+[16:47] But the team plan is where we have a paid plan for the team.
+[16:50] where we have a paid plan for the team. And you can onboard your whole team.
+[16:53] And you can onboard your whole team. It's $20 per
+[16:55] It's $20 per new member that you add
+[16:57] new member that you add in the team on the base price of $40
+[16:59] in the team on the base price of $40 which already includes like two people.
+[17:02] which already includes like two people. So yeah.
+[17:04] So yeah. &gt;&gt; Okay.
+[17:06] &gt;&gt; Okay. I think we've got that.
+[17:08] I think we've got that. Let me see. There are a few other things
+[17:09] Let me see. There are a few other things that you wanted to talk about, remote
+[17:10] that you wanted to talk about, remote hosting, Tailscale, Discord. Give me
+[17:12] hosting, Tailscale, Discord. Give me like throw out all the geeky things that
+[17:14] like throw out all the geeky things that I told you are going to shock people who
+[17:16] I told you are going to shock people who just want to come in here and have a
+[17:18] just want to come in here and have a plain, simple, Grokbot-like experience,
+[17:21] plain, simple, Grokbot-like experience, but open source that they control. What
+[17:22] but open source that they control. What are some of the extra things that they
+[17:24] are some of the extra things that they could do?
+[17:25] could do? &gt;&gt; Extra things is like you click on this
+[17:27] &gt;&gt; Extra things is like you click on this plus and you connect it to your own
+[17:29] plus and you connect it to your own server.
+[17:30] server. That is one more thing. There is also
+[17:34] That is one more thing. There is also you go to the settings.
+[17:35] you go to the settings. You go to devices.
+[17:38] You go to devices. And there you see like a Tailscale
+[17:40] And there you see like a Tailscale connection right here. So
+[17:44] connection right here. So Tailscale is basically your own private
+[17:46] Tailscale is basically your own private network of all the devices that you own.
+[17:49] network of all the devices that you own. You can have multiple devices sitting in
+[17:52] You can have multiple devices sitting in your in your home, in your room. You can
+[17:54] your in your home, in your room. You can have your Mac minis gathering dust.
+[17:57] have your Mac minis gathering dust. But this is how you finally get to use
+[17:59] But this is how you finally get to use it. You install Tailscale. You create a
+[18:02] it. You install Tailscale. You create a private network which no one else can
+[18:04] private network which no one else can tap into.
+[18:06] tap into. And
+[18:07] And then you install Mousebot on all of your
+[18:09] then you install Mousebot on all of your devices and everyone is now connected.
+[18:12] devices and everyone is now connected. All your devices, you can see it here.
+[18:15] All your devices, you can see it here. You can control your devices using
+[18:16] You can control your devices using agents.
+[18:17] agents. You can sign in to all your
+[18:20] You can sign in to all your subscriptions all the devices and
+[18:22] subscriptions all the devices and everyone just every, every device just
+[18:24] everyone just every, every device just syncs
+[18:27] just like that. &gt;&gt; Okay.
+[18:28] &gt;&gt; Okay. All right. I'll throw something out and
+[18:30] All right. I'll throw something out and that is you also have an easy onboarding
+[18:33] that is you also have an easy onboarding from Grogbot. You basically say here
+[18:35] from Grogbot. You basically say here copy this, give it to Grogbot. It'll
+[18:37] copy this, give it to Grogbot. It'll give us all the information we need and
+[18:39] give us all the information we need and your whole experience from Grogbot will
+[18:41] your whole experience from Grogbot will continue over here as closely as we can
+[18:43] continue over here as closely as we can possibly match it. Anything else?
+[18:45] possibly match it. Anything else? &gt;&gt; Uh so move from Grogbot is
+[18:48] &gt;&gt; Uh so move from Grogbot is something this is
+[18:50] something this is allows you. So when you hit your resets
+[18:52] allows you. So when you hit your resets on Grogbot you just do a move from move
+[18:56] on Grogbot you just do a move from move from Grogbot.
+[18:57] from Grogbot. You either connect the Grogbot directly
+[18:59] You either connect the Grogbot directly from here you or you copy the message
+[19:02] from here you or you copy the message that you paste it in Grogbot and you get
+[19:05] that you paste it in Grogbot and you get a file
+[19:06] a file which you upload here and all your bots
+[19:09] which you upload here and all your bots are basically now moved
+[19:11] are basically now moved to Mousebot.
+[19:13] to Mousebot. &gt;&gt; And I should say I talked to the Grogbot
+[19:14] &gt;&gt; And I should say I talked to the Grogbot team. They're very proud of the fact
+[19:15] team. They're very proud of the fact that they will give you a zip file with
+[19:17] that they will give you a zip file with all your data. So if you do want to move
+[19:18] all your data. So if you do want to move over to some other platform you can or
+[19:21] over to some other platform you can or if you want to make it easier for others
+[19:22] if you want to make it easier for others to
+[19:24] to to have a bot agent that's similar to
+[19:26] to have a bot agent that's similar to yours you have a way to do that. So they
+[19:28] yours you have a way to do that. So they have that export. You're very good about
+[19:30] have that export. You're very good about as soon as I started using the software
+[19:32] as soon as I started using the software saying hey if you have a Grogbot and you
+[19:34] saying hey if you have a Grogbot and you want to start over easily this is the
+[19:36] want to start over easily this is the way to do it. What else? We got
+[19:38] way to do it. What else? We got templates here. What's this?
+[19:40] templates here. What's this? &gt;&gt; So templates are basically open source
+[19:42] &gt;&gt; So templates are basically open source templates which people can create their
+[19:45] templates which people can create their own bots and publish
+[19:47] own bots and publish on the GitHub as well.
+[19:49] on the GitHub as well. We have a separate repo for this
+[19:51] We have a separate repo for this where
+[19:52] where people can just share their bots with
+[19:54] people can just share their bots with other people in in in the community. So
+[19:58] other people in in in the community. So people have like social media manager
+[20:00] people have like social media manager bots. They have you know QA tester bots.
+[20:03] bots. They have you know QA tester bots. They have all sorts of bots that they
+[20:05] They have all sorts of bots that they can you know just publish it here in
+[20:07] can you know just publish it here in this GitHub repo which is like for
+[20:09] this GitHub repo which is like for everyone to see and they can just import
+[20:12] everyone to see and they can just import it as well from the GitHub itself.
+[20:14] it as well from the GitHub itself. So yeah.
+[20:16] So yeah. &gt;&gt; Okay.
+[20:17] &gt;&gt; Okay. We got everything here for you below.
+[20:19] We got everything here for you below. One thing that Melinda asked me before I
+[20:21] One thing that Melinda asked me before I said what's a win for you? He said you
+[20:22] said what's a win for you? He said you know I want more people paying attention
+[20:23] know I want more people paying attention to this repo on GitHub. So, I'm going to
+[20:25] to this repo on GitHub. So, I'm going to have a link to it below for you all to
+[20:27] have a link to it below for you all to just hit the star on it on the GitHub
+[20:29] just hit the star on it on the GitHub repo. And, of course, we'll have a link
+[20:31] repo. And, of course, we'll have a link over to his site if you want to download
+[20:33] over to his site if you want to download it from his site instead of from GitHub,
+[20:34] it from his site instead of from GitHub, you can. If you want to sign up and get
+[20:36] you can. If you want to sign up and get all those extra features that you can
+[20:38] all those extra features that you can get by having him hosted for you, get
+[20:40] get by having him hosted for you, get that. But, of course, you want to take
+[20:41] that. But, of course, you want to take it from GitHub, you want to take it from
+[20:42] it from GitHub, you want to take it from the site, run it on your own, you got
+[20:43] the site, run it on your own, you got the ability to do it. And if you like
+[20:45] the ability to do it. And if you like this, I have a whole other video right
+[20:46] this, I have a whole other video right here on the screen that you're going to
+[20:47] here on the screen that you're going to love.
+```
+
+---

@@ -1,10 +1,10 @@
 # ZS Marketing team for OpenMausBot (ZAB-68).
 # Apply: cd ~/projects/tools/third-party/OpenMausBot && pnpm omb team apply <this file> [--dry-run]
-# Every bot starts on "ask": it asks Devin before commands and file changes. Raise one only on purpose.
+# Every bot runs on Full access (Devin, 2026-11-19): no approval prompts. The team brief rules still bind.
 version: 1
 
 defaults:
-  approval: ask
+  approval: full
   computer: local
   cwd: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
   browser: false
