@@ -28,6 +28,8 @@ class Resp:
     body: str = ""
     headers: dict = field(default_factory=dict)
     nbytes: int = 0  # bytes read from the wire (before decoding)
+    url: str = ""  # final URL after redirects ("" = the requested URL)
+    redirects: list = field(default_factory=list)  # [(status, location)] per hop
 
 
 def _origin(url: str):
@@ -115,6 +117,7 @@ class Fetcher:
 
     def get(self, url: str, ua: str = "Mozilla/5.0 (compatible; zs-aeo/0.2)", accept: str = "*/*") -> Resp:
         headers = {"User-Agent": ua, "Accept": accept, "Accept-Encoding": "identity"}
+        hops = []
         for _ in range(MAX_REDIRECTS + 1):
             ok = resolve(url, self.allow_private_origin)
             if not ok:
@@ -125,7 +128,8 @@ class Fetcher:
                 return Resp(0, "", {"error": type(e).__name__})
             if status in (301, 302, 303, 307, 308) and hdrs.get("location"):
                 url = urljoin(url, hdrs["location"])
+                hops.append((status, url))
                 continue
             body = raw.decode("utf-8", "replace") if status < 400 else ""
-            return Resp(status, body, hdrs, len(raw) if status < 400 else 0)
-        return Resp(0, "", {"error": "too many redirects"})
+            return Resp(status, body, hdrs, len(raw) if status < 400 else 0, url, hops)
+        return Resp(0, "", {"error": "too many redirects"}, 0, url, hops)

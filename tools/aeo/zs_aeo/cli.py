@@ -51,6 +51,8 @@ def main(argv=None):
         with open(args.out, "w") as f:
             json.dump(res, f, indent=1)
         print(f"{res['base']}: {res['score']}/100 ({res['grade']}); " + ", ".join(f"{k} {v['earned']}/{v['points']}" for k, v in res["categories"].items()))
+        for w in res.get("warnings", []):
+            print(f"  WARNING: {w}")
         for fx in res["top_fixes"][:5]:
             print(f"  fix (-{fx['points_lost']}): {fx['fix']}")
         if not res.get("pages_ok"):

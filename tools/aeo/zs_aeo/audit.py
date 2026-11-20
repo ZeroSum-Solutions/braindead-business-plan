@@ -223,28 +223,127 @@ def bot_matrix(fetch: Fetcher, base: str):
     return robots, matrix
 
 
+# Not-live pages. A site in a launch, drop or maintenance mode often keeps its sitemap to the live pages
+# and sends the rest to the home page, so the audit also probes the home page's own links and common paths.
+COMMON_PATHS = ("/about", "/faq", "/contact", "/shop", "/store", "/products", "/collections", "/services",
+                "/pricing", "/studio", "/work", "/portfolio", "/gallery", "/blog", "/journal", "/news",
+                "/events", "/classes", "/wholesale", "/menu", "/book", "/team")
+ASSET = re.compile(r"\.(?:css|js|mjs|png|jpe?g|gif|webp|avif|svg|ico|pdf|zip|mp3|mp4|mov|webm|woff2?|ttf|xml|txt|json|rss)$", re.I)
+ANCHOR = re.compile(r"<a\b[^>]*?\bhref\s*=\s*(?:\"([^\"]*)\"|'([^']*)'|([^\s>]+))", re.I | re.S)
+UTILITY = re.compile(r"/(?:cart|checkout|basket|bag|login|logout|signin|sign-in|signup|account|my-account|admin|api|search|wp-admin|wp-login)(?:[-/.?]|$)", re.I)
+CATCH_ALL_PROBE = "/zs-aeo-no-such-page-7f3a"
+NOINDEX_META = re.compile(r"<meta\b[^>]*\bname\s*=\s*[\"']?(?:robots|googlebot)[\"']?[^>]*>", re.I)
+
+
+def _norm(u):
+    """Compare key for two URLs on one site: (site key, path without trailing slash or index file, query)."""
+    p = urlsplit(u)
+    path = re.sub(r"/(?:index\.html?)?$", "", p.path or "/") or "/"
+    return _site_key(u), path, p.query
+
+
+def home_links(base: str, home_html: str, limit: int = 40):
+    """Same-site page links on the home page, in order, one per path, without assets, fragments, utility pages
+    (cart, login, account, api and similar) or the home page itself."""
+    key, home, out = _site_key(base), _norm(base + "/"), []
+    for m in ANCHOR.finditer(home_html):
+        href = html.unescape(next(g for g in m.groups() if g is not None)).strip()
+        if not href or href.startswith(("#", "mailto:", "tel:", "javascript:", "data:")):
+            continue
+        u = urljoin(base + "/", href).split("#", 1)[0]
+        path = urlsplit(u).path
+        if _site_key(u) != key or ASSET.search(path) or UTILITY.search(path) or _norm(u) == home:
+            continue
+        if all(_norm(u)[:2] != _norm(o)[:2] for o in out):
+            out.append(u)
+    return out[:limit]
+
+
+def _noindex(r) -> bool:
+    if "noindex" in r.headers.get("x-robots-tag", "").lower():
+        return True
+    return any("noindex" in m.group(0).lower() for m in NOINDEX_META.finditer(r.body[:200_000]))
+
+
+def page_state(base: str, requested: str, r) -> str:
+    """live, hidden (redirects to the home page), moved (redirects elsewhere), missing (4xx/5xx), noindex, error."""
+    if r.status == 0:
+        return "error"
+    if r.status >= 400:
+        return "missing"
+    final = r.url or requested
+    if _norm(final) != _norm(requested):
+        return "hidden" if _norm(final) == _norm(base + "/") else "moved"
+    return "noindex" if _noindex(r) else "live"
+
+
+def coverage(fetch: Fetcher, base: str, home_html: str, sitemap: list, sitemap_states: dict, max_probe: int = 30):
+    """Find pages that exist in name but are not live: sitemap entries, home-page links and common paths that
+    redirect to the home page, are noindex, or fail. Common paths only count when they redirect to the home
+    page or are noindex (a 404 there just means the site has no such page), and not at all when a made-up
+    address also redirects home (a catch-all redirect says nothing about whether a page exists)."""
+    seen = {_norm(u) for u in sitemap}
+    found = [{"url": u, "found_in": "sitemap", **s} for u, s in sitemap_states.items() if s["state"] != "live"]
+    unlisted = []
+    catch_all = page_state(base, base + CATCH_ALL_PROBE, fetch.get(base + CATCH_ALL_PROBE)) == "hidden"
+    probes = [(u, "home link") for u in home_links(base, home_html)]
+    if not catch_all:
+        probes += [(base + p, "common path") for p in COMMON_PATHS]
+    checked = 0
+    for u, source in probes:
+        if _norm(u) in seen or checked >= max_probe:
+            continue
+        seen.add(_norm(u))
+        checked += 1
+        r = fetch.get(u)
+        state = page_state(base, u, r)
+        if source == "home link" and state == "live" and sitemap:
+            unlisted.append(u)
+        if state in ("hidden", "noindex") or (source == "home link" and state in ("missing", "error")):
+            found.append({"url": u, "found_in": source, "state": state, "status": r.status, "final_url": r.url or u})
+    hidden = [f for f in found if f["state"] == "hidden"]
+    warnings = []
+    if hidden:
+        paths = ", ".join(urlsplit(f["url"]).path or "/" for f in hidden[:10]) + (", ..." if len(hidden) > 10 else "")
+        warnings.append(f"{len(hidden)} page(s) redirect to the home page ({paths}). Part of the site looks unpublished "
+                        "(launch, drop or maintenance mode). The score covers only the live part; rerun once those pages are live.")
+    other = [f for f in found if f["state"] != "hidden"]
+    if other:
+        warnings.append("Not live: " + ", ".join(f"{urlsplit(f['url']).path or '/'} ({f['state']}, {f['found_in']})" for f in other[:8]) + ".")
+    if unlisted:
+        warnings.append(f"{len(unlisted)} live page(s) linked from the home page are missing from sitemap.xml: "
+                        + ", ".join(urlsplit(u).path for u in unlisted[:8]) + ".")
+    if catch_all:
+        warnings.append("Every unknown address redirects to the home page, so only sitemap and home-page links were checked.")
+    return {"not_live": found, "unlisted": unlisted, "probed": checked, "catch_all_redirect": catch_all, "warnings": warnings}
+
+
 def audit_site(base: str, fetch: Fetcher = None, max_pages: int = 30) -> dict:
     fetch = fetch or Fetcher()
     base = base.rstrip("/")
     robots, matrix = bot_matrix(fetch, base)
     sm_report = {}
     urls, lastmod, sm_status = sitemap_urls(fetch, base, max_pages, sm_report)
-    pages = {}
+    pages, states = {}, {}
     home_html = ""
     for u in urls or [base + "/"]:
         r = fetch.get(u)
-        pages[u] = {"status": r.status, **analyze_page(r.body)}
-        if u.rstrip("/") == base:
+        state = page_state(base, u, r)
+        pages[u] = {"status": r.status, "state": state, **analyze_page(r.body)}
+        states[u] = {"state": state, "status": r.status, "final_url": r.url or u}
+        if _norm(u) == _norm(base + "/"):
             home_html = r.body
     if not home_html:
         home_html = fetch.get(base + "/").body
+    cov = coverage(fetch, base, home_html, urls, states if urls else {})
     llms = llms_txt(fetch, base)
     rss = rss_found(fetch, base, home_html)
     md = markdown_negotiation(fetch, base)
-    ok_pages = [p for p in pages.values() if p["status"] == 200]
+    # A sitemap entry that lands on another page (often the home page) or is noindex is not a page of its own.
+    ok_pages = [p for p in pages.values() if p["status"] == 200 and p["state"] == "live"]
     n = len(ok_pages) or 1  # no 200 page: every page check earns 0 (shares divide 0 by 1)
     # Answer readiness is judged on content pages; privacy, terms and similar legal pages do not count.
-    content = [p for u, p in pages.items() if p["status"] == 200 and not LEGAL.search(urlsplit(u).path or "/")]
+    content = [p for u, p in pages.items() if p["status"] == 200 and p["state"] == "live" and not LEGAL.search(urlsplit(u).path or "/")]
     nc = len(content) or 1
 
     def share(key):
@@ -321,5 +420,6 @@ def audit_site(base: str, fetch: Fetcher = None, max_pages: int = 30) -> dict:
         "checks": checks, "bots": matrix, "llms_txt": llms, "rss": rss, "markdown": md,
         "sitemap": {"urls": len(urls), "lastmod": lastmod, "skipped_locations": sm_report.get("skipped", [])}, "pages": pages,
         "pages_ok": len(ok_pages), "content_pages": len(content),
+        "coverage": cov, "warnings": cov["warnings"],
         "top_fixes": [{"fix": c["fix"], "points_lost": round(c["points"] - c["earned"], 1), "check": c["id"]} for c in fixes[:8]],
     }
