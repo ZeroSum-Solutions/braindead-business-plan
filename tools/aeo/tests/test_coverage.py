@@ -77,6 +77,14 @@ class Coverage(unittest.TestCase):
         self.assertIn("Every unknown address redirects", r["warnings"][-1])
         self.assertEqual([u.replace(B, "") for u in r["coverage"]["unlisted"]], ["/press"])
 
+    def test_alias_with_canonical_elsewhere_is_not_unlisted(self):
+        # /editions.html serves the home page and says so with rel=canonical: not a page missing from the sitemap.
+        home = HOME.replace("</body>", '<a href="/editions.html">Editions</a></body>')
+        alias = '<html><head><link rel="canonical" href="https://z.example/"></head><body><h1>Editions</h1></body></html>'
+        f = Fake({"/": home, "/contact.html": PAGE, "/press": PAGE, "/editions.html": alias})
+        r = audit_site(B, f)
+        self.assertEqual([u.replace(B, "") for u in r["coverage"]["unlisted"]], ["/press"])
+
     def test_sitemap_entry_sent_home_is_not_a_page(self):
         f = Fake({"/": HOME, "/contact.html": PAGE}, hidden={"/faq"}, sitemap=("/", "/contact.html", "/faq"))
         r = audit_site(B, f)

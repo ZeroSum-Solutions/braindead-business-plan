@@ -232,6 +232,8 @@ ASSET = re.compile(r"\.(?:css|js|mjs|png|jpe?g|gif|webp|avif|svg|ico|pdf|zip|mp3
 ANCHOR = re.compile(r"<a\b[^>]*?\bhref\s*=\s*(?:\"([^\"]*)\"|'([^']*)'|([^\s>]+))", re.I | re.S)
 UTILITY = re.compile(r"/(?:cart|checkout|basket|bag|login|logout|signin|sign-in|signup|account|my-account|admin|api|search|wp-admin|wp-login)(?:[-/.?]|$)", re.I)
 CATCH_ALL_PROBE = "/zs-aeo-no-such-page-7f3a"
+CANONICAL = re.compile(r"<link\b[^>]*\brel\s*=\s*[\"']?canonical[\"']?[^>]*>", re.I)
+HREF = re.compile(r"\bhref\s*=\s*(?:\"([^\"]*)\"|'([^']*)'|([^\s>]+))", re.I)
 NOINDEX_META = re.compile(r"<meta\b[^>]*\bname\s*=\s*[\"']?(?:robots|googlebot)[\"']?[^>]*>", re.I)
 
 
@@ -263,6 +265,15 @@ def _noindex(r) -> bool:
     if "noindex" in r.headers.get("x-robots-tag", "").lower():
         return True
     return any("noindex" in m.group(0).lower() for m in NOINDEX_META.finditer(r.body[:200_000]))
+
+
+def canonical_url(url: str, body: str):
+    """The page's rel=canonical target as an absolute URL, or None."""
+    m = CANONICAL.search(body[:200_000])
+    h = HREF.search(m.group(0)) if m else None
+    if not h:
+        return None
+    return urljoin(url, html.unescape(next(g for g in h.groups() if g is not None)).strip())
 
 
 def page_state(base: str, requested: str, r) -> str:
@@ -297,7 +308,9 @@ def coverage(fetch: Fetcher, base: str, home_html: str, sitemap: list, sitemap_s
         checked += 1
         r = fetch.get(u)
         state = page_state(base, u, r)
-        if source == "home link" and state == "live" and sitemap:
+        canon = canonical_url(r.url or u, r.body) if state == "live" else None
+        alias = canon is not None and _norm(canon)[:2] != _norm(r.url or u)[:2]   # another address for a page
+        if source == "home link" and state == "live" and sitemap and not alias:
             unlisted.append(u)
         if state in ("hidden", "noindex") or (source == "home link" and state in ("missing", "error")):
             found.append({"url": u, "found_in": source, "state": state, "status": r.status, "final_url": r.url or u})
