@@ -1,0 +1,90 @@
+# ZS Marketing team for OpenMausBot (ZAB-68).
+# Apply: cd ~/projects/tools/third-party/OpenMausBot && pnpm omb team apply <this file> [--dry-run]
+# Every bot starts on "ask": it asks Devin before commands and file changes. Raise one only on purpose.
+version: 1
+
+defaults:
+  approval: ask
+  computer: local
+  cwd: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+  browser: false
+
+teams:
+  - name: ZS Marketing
+    brief: { file: team-brief.md }
+
+bots:
+  - name: Marketing Chief
+    team: ZS Marketing
+    chief: true
+    title: Runs the daily marketing loop
+    description: Plans the day, hands work to the team, collects results and brings Devin what needs his yes.
+    model: claude/claude-opus-5-5
+    effort: medium
+    soul: { file: ../04-agents/roles/planner.md }
+
+  - name: Intel Scout
+    team: ZS Marketing
+    title: Competitors, trends and ideas
+    model: claude/claude-sonnet-5-5
+    browser: true
+    soul: { file: ../04-agents/roles/intel-scout.md }
+
+  - name: Story Miner
+    team: ZS Marketing
+    title: Finds the story in each day's footage and notes
+    model: claude/claude-sonnet-5-5
+    soul: { file: ../04-agents/roles/story-miner.md }
+
+  - name: Scriptwriter
+    team: ZS Marketing
+    title: Daily scripts and hooks
+    model: claude/claude-opus-5-5
+    effort: medium
+    soul: { file: ../04-agents/roles/scriptwriter.md }
+
+  - name: Video Editor
+    team: ZS Marketing
+    title: Cuts phone footage into vertical videos
+    model: claude/claude-opus-5-5
+    effort: medium
+    soul: { file: ../04-agents/roles/editor.md }
+
+  - name: Motion Designer
+    team: ZS Marketing
+    title: Motion blocks, title cards and stills
+    model: claude/claude-opus-5-5
+    effort: medium
+    soul: { file: ../04-agents/roles/motion-designer.md }
+
+  - name: Writer
+    team: ZS Marketing
+    title: Email drafts and answer pages
+    model: claude/claude-sonnet-5-5
+    soul: { file: ../04-agents/roles/email-writer.md }
+
+  - name: QC Judge
+    team: ZS Marketing
+    title: Checks every output against the quality bar
+    model: codex/gpt-6.1-sol+priority
+    effort: xhigh
+    soul: { file: ../04-agents/roles/qc-inspector.md }
+
+  - name: Gatekeeper
+    team: ZS Marketing
+    title: Prepares approval packs; never posts or sends
+    model: claude/claude-sonnet-5-5
+    soul: { file: ../04-agents/roles/gatekeeper.md }
+
+  - name: Analyst
+    team: ZS Marketing
+    title: Results and lessons
+    model: claude/claude-sonnet-5-5
+    soul: { file: ../04-agents/roles/analyst.md }
+
+rooms:
+  - name: Marketing Room
+    team: ZS Marketing
+    members: [Marketing Chief, Intel Scout, Story Miner, Scriptwriter, Video Editor, Motion Designer, Writer, QC Judge, Gatekeeper, Analyst]
+    brief: Daily stand-up for the ZS Marketing team. The Marketing Chief answers first and hands work out.
+    responder: Marketing Chief
