@@ -1,9 +1,9 @@
 {
-  "actor": "engine verify (verify-20261120T032859Z-870e)",
+  "actor": "engine verify (verify-20261120T052309Z-5c22)",
   "artefacts": [],
   "blocker": "CODE gate: 08-audit/checks/D4.py changed since its Sol review (record 5b74bf73c127, now db0be911fd40)",
   "check_file": "08-audit/checks/D4.py",
-  "checked_at": "2026-11-20T03:30:26Z",
+  "checked_at": "2026-11-20T05:27:02Z",
   "code_gate": {
     "check_sha256": "db0be911fd40b089fd11d0515e835349c7c6ac2ed4f53b153719cafc08124404",
     "core_ok": false,
@@ -28,7 +28,7 @@
         "1",
         "-vf",
         "crop=1080:1000:0:480,format=gray,negate",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-kbgdvp6t/h0.5.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-osc5x3bt/h0.5.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -40,7 +40,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-kbgdvp6t/h0.5.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-osc5x3bt/h0.5.png",
         "-",
         "--psm",
         "6"
@@ -67,7 +67,7 @@
         "1",
         "-vf",
         "crop=1080:1000:0:480,format=gray,negate",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-kbgdvp6t/h1.0.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-osc5x3bt/h1.0.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -79,7 +79,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-kbgdvp6t/h1.0.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-osc5x3bt/h1.0.png",
         "-",
         "--psm",
         "6"
@@ -106,7 +106,7 @@
         "1",
         "-vf",
         "crop=1080:1000:0:480,format=gray,negate",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-kbgdvp6t/h1.5.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-osc5x3bt/h1.5.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -118,7 +118,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-kbgdvp6t/h1.5.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-osc5x3bt/h1.5.png",
         "-",
         "--psm",
         "6"
@@ -146,8 +146,8 @@
         "null",
         "-"
       ],
-      "output_sha256": "b83806e72da3b47876e14a745683c9154b7157b66fd856efc822cbcfb9caebec",
-      "output_tail": "t)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_silencedetect_0 @ 0x7a1044a80] silence_start: 0\n[Parsed_silencedetect_0 @ 0x7a1044a80] silence_end: 0.237 | silence_duration: 0.237\n[Parsed_silencedetect_0 @ 0x7a1044a80] silence_start: 1.178042\n[Parsed_silencedetect_0 @ 0x7a1044a80] silence_end: 1.412875 | silence_duration: 0.234833\n[out#0/null @ 0x7a1044300] video:0KiB audio:141KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:01.50 bitrate=N/A speed=1.01e+03x elapsed=0:00:00.00    \n",
+      "output_sha256": "1afebcceb02b8f4689794fc42955c23057561e65ccc4b62c3248f1d0b7e617db",
+      "output_tail": "fault)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_silencedetect_0 @ 0xad5009080] silence_start: 0\n[Parsed_silencedetect_0 @ 0xad5009080] silence_end: 0.237 | silence_duration: 0.237\n[Parsed_silencedetect_0 @ 0xad5009080] silence_start: 1.178042\n[Parsed_silencedetect_0 @ 0xad5009080] silence_end: 1.412875 | silence_duration: 0.234833\n[out#0/null @ 0xad5008900] video:0KiB audio:141KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:01.50 bitrate=N/A speed= 902x elapsed=0:00:00.00    \n",
       "rc": 0,
       "secs": 0.0,
       "timed_out": false,
@@ -168,7 +168,7 @@
         "1",
         "-vf",
         "crop=170:50:132:300,scale=1020:-1,format=gray",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-kbgdvp6t/dc2.5.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-osc5x3bt/dc2.5.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -180,7 +180,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-kbgdvp6t/dc2.5.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-osc5x3bt/dc2.5.png",
         "-",
         "--psm",
         "7"
@@ -207,7 +207,7 @@
         "1",
         "-vf",
         "crop=170:50:132:300,scale=1020:-1,format=gray,negate",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-kbgdvp6t/dn2.5.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-osc5x3bt/dn2.5.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -219,7 +219,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-kbgdvp6t/dn2.5.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-osc5x3bt/dn2.5.png",
         "-",
         "--psm",
         "7"
@@ -246,7 +246,7 @@
         "1",
         "-vf",
         "crop=170:50:132:300,scale=1020:-1,format=gray",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-kbgdvp6t/dc5.0.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-osc5x3bt/dc5.0.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -258,7 +258,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-kbgdvp6t/dc5.0.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-osc5x3bt/dc5.0.png",
         "-",
         "--psm",
         "7"
@@ -285,7 +285,7 @@
         "1",
         "-vf",
         "crop=170:50:132:300,scale=1020:-1,format=gray,negate",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-kbgdvp6t/dn5.0.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-osc5x3bt/dn5.0.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -297,7 +297,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-kbgdvp6t/dn5.0.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-osc5x3bt/dn5.0.png",
         "-",
         "--psm",
         "7"
@@ -324,7 +324,7 @@
         "1",
         "-vf",
         "crop=170:50:132:300,scale=1020:-1,format=gray",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-kbgdvp6t/dc10.0.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-osc5x3bt/dc10.0.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -336,7 +336,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-kbgdvp6t/dc10.0.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-osc5x3bt/dc10.0.png",
         "-",
         "--psm",
         "7"
@@ -363,7 +363,7 @@
         "1",
         "-vf",
         "crop=170:50:132:300,scale=1020:-1,format=gray,negate",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-kbgdvp6t/dn10.0.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-osc5x3bt/dn10.0.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -375,7 +375,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-kbgdvp6t/dn10.0.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-osc5x3bt/dn10.0.png",
         "-",
         "--psm",
         "7"
@@ -402,7 +402,7 @@
         "1",
         "-vf",
         "crop=170:50:132:300,scale=1020:-1,format=gray",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-kbgdvp6t/dc15.0.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-osc5x3bt/dc15.0.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -414,7 +414,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-kbgdvp6t/dc15.0.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-osc5x3bt/dc15.0.png",
         "-",
         "--psm",
         "7"
@@ -441,7 +441,7 @@
         "1",
         "-vf",
         "crop=170:50:132:300,scale=1020:-1,format=gray,negate",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-kbgdvp6t/dn15.0.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-osc5x3bt/dn15.0.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -453,7 +453,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-kbgdvp6t/dn15.0.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-osc5x3bt/dn15.0.png",
         "-",
         "--psm",
         "7"
@@ -480,7 +480,7 @@
         "1",
         "-vf",
         "crop=60:50:240:300,scale=iw*6:ih*6:flags=lanczos,format=gray,lut=y='if(gt(val,60),0,255)',pad=iw+80:ih+80:40:40:color=white",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-kbgdvp6t/dd2.5.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-osc5x3bt/dd2.5.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -492,7 +492,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-kbgdvp6t/dd2.5.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-osc5x3bt/dd2.5.png",
         "-",
         "--psm",
         "7",
@@ -521,7 +521,7 @@
         "1",
         "-vf",
         "crop=60:50:240:300,scale=iw*6:ih*6:flags=lanczos,format=gray,lut=y='if(gt(val,60),0,255)',pad=iw+80:ih+80:40:40:color=white",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-kbgdvp6t/dd5.0.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-osc5x3bt/dd5.0.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -533,7 +533,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-kbgdvp6t/dd5.0.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-osc5x3bt/dd5.0.png",
         "-",
         "--psm",
         "7",
@@ -562,7 +562,7 @@
         "1",
         "-vf",
         "crop=60:50:240:300,scale=iw*6:ih*6:flags=lanczos,format=gray,lut=y='if(gt(val,60),0,255)',pad=iw+80:ih+80:40:40:color=white",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-kbgdvp6t/dd10.0.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-osc5x3bt/dd10.0.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -574,7 +574,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-kbgdvp6t/dd10.0.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-osc5x3bt/dd10.0.png",
         "-",
         "--psm",
         "7",
@@ -603,7 +603,7 @@
         "1",
         "-vf",
         "crop=60:50:240:300,scale=iw*6:ih*6:flags=lanczos,format=gray,lut=y='if(gt(val,60),0,255)',pad=iw+80:ih+80:40:40:color=white",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-kbgdvp6t/dd15.0.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-osc5x3bt/dd15.0.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -615,7 +615,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-kbgdvp6t/dd15.0.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-osc5x3bt/dd15.0.png",
         "-",
         "--psm",
         "7",
@@ -644,19 +644,19 @@
         "1",
         "-vf",
         "crop=1080:1000:0:480,format=gray,negate",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-kbgdvp6t/e0.2.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-osc5x3bt/e0.2.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 0.4,
+      "secs": 0.3,
       "timed_out": false,
       "truncated": false
     },
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-kbgdvp6t/e0.2.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-osc5x3bt/e0.2.png",
         "-",
         "--psm",
         "6"
@@ -664,7 +664,7 @@
       "output_sha256": "bfb4b532db60012a57681646b8c5979f844b0018646d65a2e28046efd9b45c77",
       "output_tail": "What\nshould we\nbuild next?\n",
       "rc": 0,
-      "secs": 0.2,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -683,19 +683,19 @@
         "1",
         "-vf",
         "crop=1080:1000:0:480,format=gray,negate",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-kbgdvp6t/e0.4.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-osc5x3bt/e0.4.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 0.6,
+      "secs": 0.3,
       "timed_out": false,
       "truncated": false
     },
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-kbgdvp6t/e0.4.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-osc5x3bt/e0.4.png",
         "-",
         "--psm",
         "6"
@@ -703,7 +703,7 @@
       "output_sha256": "bfb4b532db60012a57681646b8c5979f844b0018646d65a2e28046efd9b45c77",
       "output_tail": "What\nshould we\nbuild next?\n",
       "rc": 0,
-      "secs": 0.2,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -722,8 +722,8 @@
         "null",
         "-"
       ],
-      "output_sha256": "edc3cec0331798035166e3adc334a34a10d7fe33085a41c09972d8146aa802f3",
-      "output_tail": " wrapped_avframe\n      handler_name    : VideoHandler\n  Stream #0:1(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_metadata_1 @ 0xc15046640] frame:1    pts:512     pts_time:0.0333333\n[Parsed_metadata_1 @ 0xc15046640] lavfi.signalstats.YAVG=25.7076\n[out#0/null @ 0xc15044300] video:0KiB audio:2KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nframe=    1 fps=0.0 q=-0.0 Lsize=N/A time=00:00:00.03 bitrate=N/A speed=0.662x elapsed=0:00:00.05    \n",
+      "output_sha256": "ac8adc8acc887c221daa47b46576e8c0a73d566225e72714f06cacc7a817ab46",
+      "output_tail": "2 wrapped_avframe\n      handler_name    : VideoHandler\n  Stream #0:1(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_metadata_1 @ 0x867042940] frame:1    pts:512     pts_time:0.0333333\n[Parsed_metadata_1 @ 0x867042940] lavfi.signalstats.YAVG=25.7076\n[out#0/null @ 0x867040300] video:0KiB audio:2KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nframe=    1 fps=0.0 q=-0.0 Lsize=N/A time=00:00:00.03 bitrate=N/A speed=1.12x elapsed=0:00:00.02    \n",
       "rc": 0,
       "secs": 0.1,
       "timed_out": false,
@@ -744,12 +744,12 @@
         "1",
         "-vf",
         "scale=640:-1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-kbgdvp6t/jev-first.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-osc5x3bt/jev-first.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 0.2,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     }
@@ -774,7 +774,7 @@
   "inputs_sha256": "3cee13f87cfaf703506f5670213a7b5f8446cd85b6ab9dfd425eaa79a05e11c9",
   "judge": "CMD plus Jev",
   "kind": "row",
-  "observed": "ok hook text is 7 words or fewer (6 words: 'Nothing works yet. We start anyway.'); ok hook is read on screen by OCR at 0.5 s, 1.0 s and 1.5 s (4 of 6 words each) (words matched {0.5: 6, 1.0: 6, 1.5: 6}); ok first sound in the render starts by 0.4 s (silencedetect -35 dB) and the edl first word is at 0.4 s or earlier (audio decoded True; sound from 0.237 s; edl first word 0.237); ok the day label ('DAY 01', this day's number) is read on screen by OCR in at least 3 of 4 sampled frames (2.5, 5, 10, 15 s) (read at [2.5, 5.0, 10.0, 15.0]; texts ['° DAY 601\\n ° DAY 61', '° DAY 01\\n °e DAY 61', '° DAY 61\\n ° DAY 601', '° DAY 61\\n ° DAY 601']; digit reads {2.5: '01', 5.0: '01', 10.0: '01', 15.0: '01'}); ok the script (bound by the manifest hash) ends on a real question or a stakes line, never a follow request (question: 'What should we build next?'); ok the closing frames show the ending line (OCR matches 4 of 5 words) (5 of 5 words in the last 0.4 s); ok the last caption cue carries the ending (a question ends with a question mark) (What should we build next?); ok no follow, like, subscribe or share request in the captions or post text (); ok the first frame is not black (mean luma 8 or more) (mean luma 25.2207); ok a fresh Jev call here on frame 0 sees a face or the real object (p 0.5 or more) (p 0.81); ok cut-sheet.md exists and quotes the hook and the ending (7173 chars); ok v1 qc.json D4: every pinned entry is present, bound to the final bytes, none reports a failure, and each one is re-measured here (8 entries; qc sha matches final True; missing or not required []; not re-measured here []; ); ok v2 qc.json D4: every pinned entry is present, bound to the final bytes, none reports a failure, and each one is re-measured here (8 entries; qc sha matches final True; missing or not required []; not re-measured here []; ); ok v3 qc.json D4: every pinned entry is present, bound to the final bytes, none reports a failure, and each one is re-measured here (8 entries; qc sha matches final True; missing or not required []; not re-measured here []; )",
+  "observed": "ok hook text is 7 words or fewer (6 words: 'Nothing works yet. We start anyway.'); ok hook is read on screen by OCR at 0.5 s, 1.0 s and 1.5 s (4 of 6 words each) (words matched {0.5: 6, 1.0: 6, 1.5: 6}); ok first sound in the render starts by 0.4 s (silencedetect -35 dB) and the edl first word is at 0.4 s or earlier (audio decoded True; sound from 0.237 s; edl first word 0.237); ok the day label ('DAY 01', this day's number) is read on screen by OCR in at least 3 of 4 sampled frames (2.5, 5, 10, 15 s) (read at [2.5, 5.0, 10.0, 15.0]; texts ['° DAY 601\\n ° DAY 61', '° DAY 01\\n °e DAY 61', '° DAY 61\\n ° DAY 601', '° DAY 61\\n ° DAY 601']; digit reads {2.5: '01', 5.0: '01', 10.0: '01', 15.0: '01'}); ok the script (bound by the manifest hash) ends on a real question or a stakes line, never a follow request (question: 'What should we build next?'); ok the closing frames show the ending line (OCR matches 4 of 5 words) (5 of 5 words in the last 0.4 s); ok the last caption cue carries the ending (a question ends with a question mark) (What should we build next?); ok no follow, like, subscribe or share request in the captions or post text (); ok the first frame is not black (mean luma 8 or more) (mean luma 25.2207); ok a fresh Jev call here on frame 0 sees a face or the real object (p 0.5 or more) (p 0.82); ok cut-sheet.md exists and quotes the hook and the ending (7173 chars); ok v1 qc.json D4: every pinned entry is present, bound to the final bytes, none reports a failure, and each one is re-measured here (8 entries; qc sha matches final True; missing or not required []; not re-measured here []; ); ok v2 qc.json D4: every pinned entry is present, bound to the final bytes, none reports a failure, and each one is re-measured here (8 entries; qc sha matches final True; missing or not required []; not re-measured here []; ); ok v3 qc.json D4: every pinned entry is present, bound to the final bytes, none reports a failure, and each one is re-measured here (8 entries; qc sha matches final True; missing or not required []; not re-measured here []; )",
   "parts": [
     {
       "detail": "6 words: 'Nothing works yet. We start anyway.'",
@@ -822,7 +822,7 @@
       "ok": true
     },
     {
-      "detail": "p 0.81",
+      "detail": "p 0.82",
       "name": "a fresh Jev call here on frame 0 sees a face or the real object (p 0.5 or more)",
       "ok": true
     },
@@ -851,8 +851,8 @@
   "points": 0,
   "proof": "`O/day01/v1/qc.json`, `cut-sheet.md`",
   "requirement": "First frame shows a face or the real object. On-screen hook 7 words or fewer, on screen by 0.5 s and until 1.5 s or later. First spoken word by 0.4 s. Day label present. Ending is a real question or stakes, never a follow request.",
-  "run_id": "verify-20261120T032859Z-870e",
-  "seconds": 5.9,
+  "run_id": "verify-20261120T052309Z-5c22",
+  "seconds": 5.3,
   "status": "fail",
   "weight": 3,
   "would_pass_without_code_gate": true

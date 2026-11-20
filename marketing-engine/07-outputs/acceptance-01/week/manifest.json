@@ -6,8 +6,8 @@
     "label": "2026-W48",
     "last_day": 8
   },
-  "content_digest": "ba8a7815acb860df96c618b01fc88d4a7db417f87a03f5140e4302b5b1d83c13",
-  "created_at": "2026-11-20T00:49:53Z",
+  "content_digest": "77c8ad460b3ac414938d349f7060de1893842ba631b52aa8a904210dfa5c1a85",
+  "created_at": "2026-11-20T05:21:06Z",
   "higgsfield": [],
   "inputs": [
     {
@@ -35,10 +35,10 @@
       "sha256": "d19f216e272c37dd78eda6ba8b41daf6567f449bfa60e1a2fdd9a703a14b619b"
     },
     {
-      "bytes": 3624,
+      "bytes": 4471,
       "path": "../../../04-agents/roles/scriptwriter.md",
       "role": "prompt",
-      "sha256": "93f573979add86fde52f66f1a1d9a8c732f2252d229a629dd61ae4fadf105d3f"
+      "sha256": "7b2cc93219c21e9d205ac16a0777ca7b3be84a2637c6119a1fb435503a5bd6a7"
     },
     {
       "bytes": 2696,
@@ -74,7 +74,7 @@
   "internal_rehearsal": false,
   "judge": null,
   "model_calls": {
-    "run_id": "script-20261120T004952Z-8451ec",
+    "run_id": "script-20261120T052106Z-59bb3f",
     "steps": [
       "mine-events",
       "hook-variants-day01",
@@ -138,16 +138,16 @@
   ],
   "outputs": [
     {
-      "bytes": 3039,
+      "bytes": 3041,
       "path": "day-01.md",
       "role": "script",
-      "sha256": "826fb8ed8b33e97e52172afc1c59308f48c644220c9d81cd2e55e29e1a52b140"
+      "sha256": "be8c7767b6c2d480199a9cb480748dcad12bc82ce69f930baa8800d3d6b0b425"
     },
     {
-      "bytes": 16063,
+      "bytes": 17957,
       "path": "day-01/critique.json",
       "role": "critique",
-      "sha256": "0f096dda4da2f27994d1cbfe1ff7b20b90d93069aee785b3006a545a6dc4e919"
+      "sha256": "fc3c9f627fde84ed52f5e343a916bd5eead56e522c959c35db112342c19fb151"
     },
     {
       "bytes": 20371,
@@ -156,16 +156,16 @@
       "sha256": "9a69e95c979501782bbb4b0336bd5352f9b90c6f1bdcd812fdad13a14cd6801c"
     },
     {
-      "bytes": 2535,
+      "bytes": 2685,
       "path": "day-02.md",
       "role": "script",
-      "sha256": "895765bc90fa5bd9b1cbe0b127c16997a2bb80d3b1ae210d5a3d7494015cf932"
+      "sha256": "31df8cdc0b100e800a71ac7a3dc5f439d8112e53e6f2fd2eeb25e30a46e8962a"
     },
     {
-      "bytes": 16863,
+      "bytes": 15171,
       "path": "day-02/critique.json",
       "role": "critique",
-      "sha256": "23e41200b50bf35b94d0585e233275b9f352dd444e8b567e2fe80b8d84abb6df"
+      "sha256": "0cc85917798bd59d6c792bc721cb73836dbb413d25a476663838cf27b350153e"
     },
     {
       "bytes": 19678,
@@ -174,16 +174,16 @@
       "sha256": "625216eedfe5337d7d5b3d9dc6ed9dbd79d19f6a72de300ecec84286842e3d1b"
     },
     {
-      "bytes": 2511,
+      "bytes": 2850,
       "path": "day-03.md",
       "role": "script",
-      "sha256": "cca14fc671f55fc20b484148547d668b527b0d910898a0ed465771ee2867d340"
+      "sha256": "7b19c866feb946c240f656bad68ad383e2c554b661c09e2c4ec8c6f0996040b9"
     },
     {
-      "bytes": 19607,
+      "bytes": 15168,
       "path": "day-03/critique.json",
       "role": "critique",
-      "sha256": "426b2819eba57ac8d291927938e68cd17115887e34d7da1b255867334b78bb38"
+      "sha256": "b4662905d909992824030f9a8374310488dd878034e5a6c153c7f70b4b6fb942"
     },
     {
       "bytes": 18340,
@@ -192,16 +192,16 @@
       "sha256": "756bb8d4c46fa545a8e3294642d08d9c674c421dd7c5072d258fb305329c1485"
     },
     {
-      "bytes": 2124,
+      "bytes": 2114,
       "path": "day-04.md",
       "role": "script",
-      "sha256": "797527a66d0ab5410d04b426c9e28ff84377ba2b5bf276ffcdb383b1c1416c14"
+      "sha256": "c880d0d7213dbd7d3be2db63417793839727da809e81ee8402e641dd4708e20c"
     },
     {
-      "bytes": 13357,
+      "bytes": 14255,
       "path": "day-04/critique.json",
       "role": "critique",
-      "sha256": "79eb110f6d109e213e4c654b792df16e8f4e358d4873ea500de581341eba3c23"
+      "sha256": "a5675cbb52b0cb529fed8d12a3323668b86d63f53cee6b6cf3ffa472413fd16e"
     },
     {
       "bytes": 19679,
@@ -210,34 +210,34 @@
       "sha256": "e13104d062172567befd6985601d1635c12175c4870e058adf8e5f7aab129ddc"
     },
     {
-      "bytes": 3383,
+      "bytes": 2880,
       "path": "day-05.md",
       "role": "script",
-      "sha256": "3646c863f385dee1d01df63ad69d9e000ad273da2956f85c49f2e657ba244450"
+      "sha256": "e02ed53afc57a1c7d9faac2ab82270ed164ec9440334e15b602ad3369b98324c"
     },
     {
-      "bytes": 13291,
+      "bytes": 13565,
       "path": "day-05/critique.json",
       "role": "critique",
-      "sha256": "50bea9de05c2a2fcc4e8f26c2d50e83b8d996e587f0129b0bdff1c7d5f4bf28b"
+      "sha256": "75088de00a861b7221042a78ee31d3abc706099d0f8e391f8738b1bd7a030921"
     },
     {
-      "bytes": 20696,
+      "bytes": 21222,
       "path": "day-05/hooks.json",
       "role": "hooks",
-      "sha256": "a30c8d81534313e9aeada4f8b3599e52eacf5a202bd9235a01458d4bb7eac853"
+      "sha256": "59346979a1631c92cccda4e79af8364db5ddbac39c0a780adb83cdda3f2dbcfc"
     },
     {
-      "bytes": 3224,
+      "bytes": 2680,
       "path": "day-06.md",
       "role": "script",
-      "sha256": "84bb80856b8ac674fb5ceef22ee5c6abc45282ab6ac2a709cf1844b870ea8762"
+      "sha256": "dd1bc60965f62fea4e861882b55a645e57ce8ef8a9d0ea4f0a61302e4b0fb424"
     },
     {
-      "bytes": 16252,
+      "bytes": 11296,
       "path": "day-06/critique.json",
       "role": "critique",
-      "sha256": "6f2ebd606a244897f8f9f4d72118ee8f8199cc02ee70b72c56672b50fa54bcf4"
+      "sha256": "bca8371cbe6925d004a7af35ce379f9f57db805b2517f9df12983f3627b12d60"
     },
     {
       "bytes": 19071,
@@ -246,16 +246,16 @@
       "sha256": "a1ae0103c4041da6f3634d0184de30aae623e9bbc5a6a282e1461b967b406142"
     },
     {
-      "bytes": 3316,
+      "bytes": 2932,
       "path": "day-07.md",
       "role": "script",
-      "sha256": "0a12ccb40a42e3f2dd4b4e2b20d4098f79a55f698ed43822662fc3d8e0988ccd"
+      "sha256": "09fdad6390d03cad5db91d30fecae6dfaa4274d8d0bce88646c10ab5af61bab8"
     },
     {
-      "bytes": 18187,
+      "bytes": 13824,
       "path": "day-07/critique.json",
       "role": "critique",
-      "sha256": "3b3d983cc9f53772a252cca67e8dc9f84c877b9873c982bad6582c49e063f0c7"
+      "sha256": "d83e772eaf847219fd463bed72ebdaf76e603ac3e5be9abbbbcb044212686ebd"
     },
     {
       "bytes": 18262,
@@ -264,34 +264,34 @@
       "sha256": "cde4f08cb90d3e78a4f75e3c009ee7011ec2ce6c682d058921962a49dc7bc23c"
     },
     {
-      "bytes": 3881,
+      "bytes": 3631,
       "path": "day-08.md",
       "role": "script",
-      "sha256": "de20288d23585e63f2d2751b3d872a5005a896536bdd46f05aa37c8268f3abed"
+      "sha256": "40b7da2669963c19214db10d9eccb93b22b19f62da821b2d6ec63a6b3e9a738e"
     },
     {
-      "bytes": 17682,
+      "bytes": 20816,
       "path": "day-08/critique.json",
       "role": "critique",
-      "sha256": "b8e02acafb0ddf2e0c103bf134688e7b8eff6483d3d4f08e61cdb615b1d0a833"
+      "sha256": "48ed49777ef5aabb2cb6d94ec828b138d60b79a178d867b170e3635d89d2996b"
     },
     {
-      "bytes": 19226,
+      "bytes": 19506,
       "path": "day-08/hooks.json",
       "role": "hooks",
-      "sha256": "3a1180f2837e2882360c8a5ca1e1f54a04fa41f4b387b1f887d511a8f35c0512"
+      "sha256": "8cb5497d276d1488e92407e9fca51b424490094b812760d9db7d4adaa5b6eda0"
     },
     {
-      "bytes": 5453,
+      "bytes": 4715,
       "path": "batch.md",
       "role": "batch-sheet",
-      "sha256": "b8b64b47615622291f2c9c7ebba369330b68656c57294a0b30df4e10c7f09cd1"
+      "sha256": "ac74b0e6deade47488d434ad84185d0c843ab54fb52a6ec294d8a2abce957871"
     },
     {
-      "bytes": 12051,
+      "bytes": 12076,
       "path": "scripts.json",
       "role": "index",
-      "sha256": "83afba4a9eeca119898f5f10c90c7df51595241ca8d876df0536db1a2fc61440"
+      "sha256": "63632e43539987525aeae6d118ca37eb69ac01a86d61490260ab702faca706c9"
     },
     {
       "bytes": 606,
@@ -306,7 +306,7 @@
     "idea-judge": "idea-judge-v1.1.0 (2026-11-19). Log this line in every manifest the role writes.",
     "mentor": "mentor-v1.1.0 (2026-11-19). Log this line in every manifest the role writes.",
     "planner": "planner-v1.1.0 (2026-11-19). Log this line in every manifest the role writes.",
-    "scriptwriter": "scriptwriter-v1.1.0 (2026-11-19). Log this line in every manifest the role writes.",
+    "scriptwriter": "scriptwriter-v1.2.0 (2026-11-20). Log this line in every manifest the role writes.",
     "story-miner": "story-miner-v1.1.0 (2026-11-19). Log this line in every manifest the role writes."
   },
   "qc": null,
@@ -320,7 +320,7 @@
     "scope": "internal draft until a person approves each script",
     "source": "Our own build record, mined into events and scripted by models; outlier hooks shape a line and are never copied."
   },
-  "run_id": "script-20261120T004952Z-8451ec",
+  "run_id": "script-20261120T052106Z-59bb3f",
   "schema_version": 1,
   "tools": {}
 }

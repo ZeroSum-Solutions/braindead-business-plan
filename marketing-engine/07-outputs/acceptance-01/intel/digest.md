@@ -13,11 +13,11 @@ Starter Story and Codie Sanchez won on hands-on results, Matthew Berman on packe
 2. **"I Tried The “Easiest” Ways To Make Money With AI"**, Codie Sanchez. 32.1x its median (mixed pool): 737,456 views against 22,986. [Watch](https://www.youtube.com/watch?v=yO5O_ngyA_8)
    - Probably won by pairing a hands-on test ('I Tried') with the 'easiest' ways to make money with AI, a broad, high-interest promise; 32x median in 8 days.
 3. **"Gemini Carbon, NVIDIA CEO AFFAIR, Fable 5.2, Meta Muse Ember, GPT..."**, Matthew Berman. 13.8x its median (mixed pool): 112,514 views against 8,176. [Watch](https://www.youtube.com/watch?v=FCmLuTENOp0)
-   - Likely beat the usual views by packing many named, new items (Gemini Carbon, Fable 5.2, GPT Image 2.6) and a gossip hook, an NVIDIA CEO affair, into one title. Hook type: reveal.
+   - Likely beat the usual views by packing many named, new items (Gemini Carbon, Fable 5.2, GPT Image 2.6) and a gossip hook, an NVIDIA CEO affair, into one title.
 4. **"How to Film Yourself With Your Phone (Like a Pro)"**, Think Media. 11.6x its median: 355,146 views against 30,556. [Watch](https://www.youtube.com/watch?v=4PaehE_7zsk)
    - Likely won because it promises a pro-looking result with gear viewers already own (a phone), a low-barrier how-to; 11.6x median in 17 days.
 5. **"AI Engineering Full Course - Build and Deploy a Real AI App"**, Dave Ebbelaar. 6.5x its median: 145,417 views against 22,470. [Watch](https://www.youtube.com/watch?v=XzjSx7u9mGw)
-   - Likely gained views from a full-course format promising to build and deploy a real app, a concrete end-to-end outcome rather than theory. Hook type: reveal.
+   - Likely gained views from a full-course format promising to build and deploy a real app, a concrete end-to-end outcome rather than theory.
 
 *Mixed pool: the creator's other uploads differ in format, so treat that multiple as a guide.*
 
@@ -45,13 +45,13 @@ Watch AI in developer workflows first, since 13 independent sources point to it,
 
 Perplexity rose fastest with a rise score of 2.17x, and Cursor, Fable 5.2, AI coding and Fable also climbed, so AI search and coding tools are timely subjects.
 
-*Counts are Hacker News stories, not search volume. The Count link opens that exact Hacker News search.*
+*Counts are Hacker News stories, not search volume. Rise score = (stories this week + 1) / (weekly average before + 1). The Count link opens that exact Hacker News search.*
 
-1. **Perplexity**: 12 Hacker News stories this week against 15 in the 3 weeks before (a weekly average of 5.0). Rise score 2.17x, which is (12 + 1) / (5.0 + 1). [Count](https://hn.algolia.com/api/v1/search_by_date?query=%22Perplexity%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794520657%2Ccreated_at_i%3C1795125457)
-2. **Cursor**: 27 Hacker News stories this week against 46 in the 3 weeks before (a weekly average of 15.3). Rise score 1.71x, which is (27 + 1) / (15.3 + 1). [Count](https://hn.algolia.com/api/v1/search_by_date?query=%22Cursor%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794520657%2Ccreated_at_i%3C1795125457)
-3. **fable 5.2**: 21 Hacker News stories this week against 39 in the 3 weeks before (a weekly average of 13.0). Rise score 1.57x, which is (21 + 1) / (13.0 + 1). [Count](https://hn.algolia.com/api/v1/search_by_date?query=%22fable+5.2%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794520657%2Ccreated_at_i%3C1795125457)
-4. **ai coding**: 32 Hacker News stories this week against 71 in the 3 weeks before (a weekly average of 23.7). Rise score 1.34x, which is (32 + 1) / (23.7 + 1). [Count](https://hn.algolia.com/api/v1/search_by_date?query=%22ai+coding%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794520657%2Ccreated_at_i%3C1795125457)
-5. **Fable**: 29 Hacker News stories this week against 65 in the 3 weeks before (a weekly average of 21.7). Rise score 1.32x, which is (29 + 1) / (21.7 + 1). [Count](https://hn.algolia.com/api/v1/search_by_date?query=%22Fable%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794520657%2Ccreated_at_i%3C1795125457)
+1. **Perplexity**: 12 Hacker News stories this week against 15 in the 3 weeks before (a weekly average of 5.0). Rise score 2.17x. [Count](https://hn.algolia.com/api/v1/search_by_date?query=%22Perplexity%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794520657%2Ccreated_at_i%3C1795125457)
+2. **Cursor**: 27 Hacker News stories this week against 46 in the 3 weeks before (a weekly average of 15.3). Rise score 1.71x. [Count](https://hn.algolia.com/api/v1/search_by_date?query=%22Cursor%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794520657%2Ccreated_at_i%3C1795125457)
+3. **fable 5.2**: 21 Hacker News stories this week against 39 in the 3 weeks before (a weekly average of 13.0). Rise score 1.57x. [Count](https://hn.algolia.com/api/v1/search_by_date?query=%22fable+5.2%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794520657%2Ccreated_at_i%3C1795125457)
+4. **ai coding**: 32 Hacker News stories this week against 71 in the 3 weeks before (a weekly average of 23.7). Rise score 1.34x. [Count](https://hn.algolia.com/api/v1/search_by_date?query=%22ai+coding%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794520657%2Ccreated_at_i%3C1795125457)
+5. **Fable**: 29 Hacker News stories this week against 65 in the 3 weeks before (a weekly average of 21.7). Rise score 1.32x. [Count](https://hn.algolia.com/api/v1/search_by_date?query=%22Fable%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794520657%2Ccreated_at_i%3C1795125457)
 
 Questions strangers type into YouTube search:
 
@@ -69,10 +69,10 @@ Add Organization JSON-LD to our home page this week so answer engines know who w
    - For our site: Some ChatGPT users are looking to buy, and we have no Organization JSON-LD, so this week we could add it to our home page to state clearly who we are.
    - Source: [6.9% Of ChatGPT Conversations Showed Purchase Intent In U.S. Panel via @sejournal, @MattGSouthern](https://www.searchenginejournal.com/chatgpt-purchase-intent-us-panel/597857/) (searchenginejournal.com)
 2. **Google added temporary threads to AI Mode in Search.**
-   - For our site: No action for us yet: none of our site checks relates to this.
+   - For our site: Temporary threads in Google's AI Mode change how Google handles a user's session inside AI Mode, and nothing in that touches our robots.txt, sitemap.xml or ProfessionalService markup, so we leave the site as it is this week.
    - Source: [Temporary threads are now available in AI Mode in Search.](https://blog.google/products-and-platforms/products/search/temporary-threads-ai-mode/) (blog.google)
 3. **A report says Google's AI answers are reducing search traffic by 40%.**
-   - For our site: No action for us yet: none of our site checks relates to this.
+   - For our site: A report of a 40% traffic drop from Google's AI answers is a claim about the wider market, not a change to anything we control, so we keep our robots.txt, sitemap.xml and markup as they are.
    - Source: [Google's AI answers reducing search traffic by 40%](https://revscope.co/blog/search-seo-geo-2026/) (revscope.co)
 
 Our site today (checked 2026-11-19): no ai.txt; no llms-full.txt; no llms.txt; robots.txt present; sitemap.xml present; no FAQPage JSON-LD; no Organization JSON-LD; ProfessionalService JSON-LD present.

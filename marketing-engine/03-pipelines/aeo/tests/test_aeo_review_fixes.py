@@ -124,9 +124,12 @@ class CrmPageSeparatesTheCallFromTheCheck(unittest.TestCase):
         d = paths.DEFAULT_ROOT / "07-outputs" / "acceptance-01" / "aeo" / "pages" / "crm-booking-inside-tools-you-already-use"
         text = (d / "page.md").read_text(encoding="utf-8")
         self.assertNotIn("It includes five hours", text)
-        self.assertIn("Step 1 of the work is a paid read-only check", text)
-        self.assertIn("Step 1 of the work is a paid read-only check", (d / "claims.md").read_text(encoding="utf-8"))
-        self.assertIn("Step 1 of the work is a paid read-only check", (d / "index.html").read_text(encoding="utf-8"))
+        # The page now lists the steps as a numbered list: step 1 is the free call, step 2 the read-only
+        # check, and the page says the check is paid (so the free call does not include it).
+        for name in ("page.md", "claims.md", "index.html"):
+            got = (d / name).read_text(encoding="utf-8")
+            self.assertIn("free 30-minute call with Devin", got, name)
+            self.assertIn("The read-only check is paid at signing and counts toward the fee", got, name)
 
 
 if __name__ == "__main__":

@@ -25,6 +25,7 @@ def register(parser) -> None:
     p = sub.add_parser("rerender", help="write digest.md and digest.html again from the digest.json in the output folder (no new selection)")
     p.add_argument("--out")
     p.add_argument("--new-lines", action="store_true", help="ask the editor model for fresh section lines from the stored facts")
+    p.add_argument("--aeo-notes", action="store_true", help="rewrite a bare 'No action for us yet.' as one sentence on what the change means for us")
     p.set_defaults(func=cmd_rerender)
 
     p = sub.add_parser("card", help="send the card for the digest already in the output folder to #agent-inbox (internal channel)")
@@ -65,7 +66,7 @@ def cmd_build(args) -> int:
 
 def cmd_rerender(args) -> int:
     from digest import build
-    d = build.rerender(_out(args), new_lines=args.new_lines, log=lambda m: print(m, flush=True))
+    d = build.rerender(_out(args), new_lines=args.new_lines, aeo_notes=args.aeo_notes, log=lambda m: print(m, flush=True))
     print("counts: " + ", ".join(f'{k} {d["counts"][k]}/{build.NEED[k]}' for k in build.NEED))
     return 0 if all(d["meets"].values()) else 1
 

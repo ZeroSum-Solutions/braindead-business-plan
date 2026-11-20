@@ -210,9 +210,18 @@ def passes_gates(g: dict) -> str | None:
     return None
 
 
+def is_question(c: dict) -> bool:
+    """A question opener: the judges' rubric caps opening_clarity at 2 for one, so a statement wins when one passes."""
+    return c.get("type") == "question" or c["text"].rstrip().endswith("?")
+
+
 def feedback_for(doc: dict) -> str:
     """One plain paragraph for a second variant round: how many lines each check held out, and what to change."""
     from collections import Counter
+    if str(doc.get("error", "")).startswith("only question hooks"):
+        return ("Only questions passed the checks, and a question is a weak opening. Write 50 new lines that are all statements: "
+                "no question mark, no line that starts with why, what, how, can, do or would. State one concrete thing that happened, "
+                "using only words and numbers the facts give, so a stranger understands it without context.")
     why = Counter(d.get("reason", "") for d in doc.get("filter_dropped", []))
     why.update(g["held_out"] for g in doc.get("gates", []) if g.get("held_out"))
     top = "; ".join(f"{n} lines: {r}" for r, n in why.most_common(4) if r)
@@ -307,8 +316,9 @@ def generate_variants(*, day: int, idea: dict, allowed_numbers: set[str], outlie
 
 def run_day(*, day: int, idea: dict, facts_text: str, allowed_numbers: set[str], outliers: list[dict], role_prompt: str,
             lanes_: "Lanes", handle, rules: dict, claims: dict, brand: dict, n_variants: int = 50, cache: dict | None = None,
-            variants: dict | None = None) -> dict:
-    """`variants` is a saved `{"structures", "candidates", "generator"}` from an earlier run of this step: the model call is
+            variants: dict | None = None, allow_questions: bool = False) -> dict:
+    """`allow_questions` keeps a question hook when it is the only kind that passed (the last resort after a statements-only round).
+    `variants` is a saved `{"structures", "candidates", "generator"}` from an earlier run of this step: the model call is
     skipped and the filters and gates run again on it (they depend on the facts and the rules, the model call does not)."""
     variants = variants or generate_variants(day=day, idea=idea, allowed_numbers=allowed_numbers, outliers=outliers,
                                              role_prompt=role_prompt, lanes_=lanes_, n_variants=n_variants, cache=cache)
@@ -348,7 +358,23 @@ def run_day(*, day: int, idea: dict, facts_text: str, allowed_numbers: set[str],
         doc["scroll_error"] = str(exc)[:200]
     doc["scroll_check"] = scroll
     final = finalists[scroll["pick"]] if scroll else finalists[0]
-    doc["final"] = {"text": final["text"], "type": final["type"], "chosen_by": "grok" if scroll else "jev-pairs",
+    chosen_by = "grok" if scroll else "jev-pairs"
+    if is_question(final) and not (allow_questions and not any(not is_question(passed[k]) for k in order)):
+        # the script judges' rubric caps opening_clarity at 2 for a question opener: take the best statement that passed
+        # every gate (same pair order, a second scroll check among them); if none passed, the day gets a feedback round
+        statements = [{"key": k, "text": passed[k]["text"], "type": passed[k]["type"]} for k in order if not is_question(passed[k])][:5]
+        if not statements:
+            doc["error"] = "only question hooks passed the gates"
+            return doc
+        scroll2 = None
+        try:
+            scroll2 = parse_scroll(lanes_.grok(scroll_prompt(idea, statements), f"hook-scroll-statements-day{day:02d}"), len(statements))
+        except lanes.LaneError as exc:
+            doc["scroll_error"] = str(exc)[:200]
+        doc["question_skipped"] = {"question": final["text"], "statements": statements, "scroll_check": scroll2}
+        final = statements[scroll2["pick"]] if scroll2 else statements[0]
+        chosen_by = ("grok" if scroll2 else "jev-pairs") + " (statement hooks only)"
+    doc["final"] = {"text": final["text"], "type": final["type"], "chosen_by": chosen_by,
                     "jev_rank": order.index(final["key"]) + 1}
     return doc
 

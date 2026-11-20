@@ -1,8 +1,8 @@
 {
   "ai_generated": false,
   "approval_ref": null,
-  "content_digest": "8de2a5efcd446a042ff516435c2070e34a2711950954350d875a5720b48619b0",
-  "created_at": "2026-11-19T13:17:47Z",
+  "content_digest": "3e979f82b2702c3ecda0b62096c86a71da202884bea12676c1b4bd81470e06ad",
+  "created_at": "2026-11-20T05:02:35Z",
   "higgsfield": [],
   "inputs": [
     {
@@ -69,22 +69,22 @@
   ],
   "outputs": [
     {
-      "bytes": 1289,
+      "bytes": 1290,
       "path": "HUMAN-needed.json",
       "role": "output",
-      "sha256": "cbbb952ecc79b4fc0aeede0112c3267ad2a393c1f74712c8e35b9a4b3fd7211a"
+      "sha256": "d52b2a17a4cceedd6771e0ef1b6fffbd9af91050194bbee83f19b265f158109d"
     },
     {
-      "bytes": 49456,
+      "bytes": 54701,
       "path": "aeojs-check.json",
       "role": "output",
-      "sha256": "73d54472ed9f053b60956a52f7c9ac0a88e2c666e9d5cde998175ee79b2220cb"
+      "sha256": "7fd7ed00ee9cd850968c9fedc1a240f51a9b8ddd8550af8f2c9624f9d8b636f5"
     },
     {
-      "bytes": 1258,
+      "bytes": 6454,
       "path": "claim-check-jev-requests.json",
       "role": "output",
-      "sha256": "97838fc46ba006662c5cf047d7db3fbc90df74107223bc4757c3e34b98ae4abc"
+      "sha256": "d166ed951e9e62e664f5b8d1c51b36c5e8542db85a492e58ad2e1fe5ed634e00"
     },
     {
       "bytes": 13042,
@@ -93,16 +93,16 @@
       "sha256": "5087b03daee00afaaf44dfa3f01f2cc1deaebb5f5ef8f544b0dc06032451d9d2"
     },
     {
-      "bytes": 18512,
+      "bytes": 26433,
       "path": "claim-check-sol.json",
       "role": "output",
-      "sha256": "37b22da6911662c2677b477af274df3d7ea3a761affb4c3791ee9de19dc7e99e"
+      "sha256": "6d193b0115532026888692eb7c24dc865115832333322c09316d05b0b3daa924"
     },
     {
-      "bytes": 38307,
+      "bytes": 53788,
       "path": "claim-check.json",
       "role": "output",
-      "sha256": "d8f8a4d07e9b3baa890f9cd39c88dcefc19ae97ce6010bbcbecf73b3b74ff524"
+      "sha256": "23b98328b1ef2d6a1ab41910e16e855bc8603682216b0498c1660786199bdbad"
     },
     {
       "bytes": 2444,
@@ -159,16 +159,16 @@
       "sha256": "c5e2e7f682f5bc67a9a68a605189bdce6ff1c8d6470e1e18207a5098ab10247c"
     },
     {
-      "bytes": 3494,
+      "bytes": 5801,
       "path": "jev-answers.json",
       "role": "output",
-      "sha256": "3e550c226f4e1c739ba8f954f311e4d67dbf26f187bcaf0cc5f3f4f3fad9e91e"
+      "sha256": "f56cd526e411bccaf1f8dd0574ecb6926e7a6367b997fa5bc6f3203a10aeb820"
     },
     {
-      "bytes": 10667,
+      "bytes": 10691,
       "path": "lint.json",
       "role": "output",
-      "sha256": "7029102f57ba3ed36c0f8c8da82f3fd3fcde5efb00cbb6ae7cefe8d3b821ad2d"
+      "sha256": "46a1ac7e4795cbdcea257c3366286064442c1bb71e787b84d9920eb47d839e44"
     },
     {
       "bytes": 32542,
@@ -183,112 +183,112 @@
       "sha256": "5929ad477110164afe9c85748a4ae69bbceed133b74764a24cb11c993c258481"
     },
     {
-      "bytes": 5500,
+      "bytes": 6355,
       "path": "pages/crm-booking-inside-tools-you-already-use/claims.md",
       "role": "output",
-      "sha256": "edc74345421a2b3da105798a7385ca152dec8dc5603a231a62ffb0e276405931"
+      "sha256": "7c4499ce5b993075a65a0438bb7ea391331dcf736279fcbf6b66e2823ee5a36c"
     },
     {
-      "bytes": 9835,
+      "bytes": 12293,
       "path": "pages/crm-booking-inside-tools-you-already-use/evidence.md",
       "role": "output",
-      "sha256": "8df757b6dd15f9312e14e9dee609ee5121085f2606e0f57bf39b68f909eb7900"
+      "sha256": "f8394007659a21ea762d27b02c60eebb6b935a690c67742b811b1279ef6e9d0e"
     },
     {
-      "bytes": 9938,
+      "bytes": 11335,
       "path": "pages/crm-booking-inside-tools-you-already-use/index.html",
       "role": "output",
-      "sha256": "18192d4ae459782671dd36a8aff0af4ec2838c9c303daff82bf6e9c70ee53c06"
+      "sha256": "23f37b7917dbac87bb4f19199d23000c48a4d0f5cc843a1e4e598ea4102c4973"
     },
     {
-      "bytes": 2511,
+      "bytes": 3089,
       "path": "pages/crm-booking-inside-tools-you-already-use/page.md",
       "role": "output",
-      "sha256": "2af097e888f3507e54244113f05fed4bfadc48157dee617dd167624cecc851f8"
+      "sha256": "720db52a73ed26474b81c5a8d04e3037e1952da70244842a4a8b959b5de5f1f8"
     },
     {
-      "bytes": 4578,
+      "bytes": 5316,
       "path": "pages/crm-booking-inside-tools-you-already-use/schema.jsonld",
       "role": "output",
-      "sha256": "dc88788858ca4625a7062f1728fb02bb6d6a39d9a39e1fbaa8d148eeedada57c"
+      "sha256": "b342130a99bbffd4232cd5608d39c57ac85f32e47b1d86c09869c3d56292360a"
     },
     {
-      "bytes": 4876,
+      "bytes": 6669,
       "path": "pages/fix-costliest-workflow-with-software-you-pay-for/claims.md",
       "role": "output",
-      "sha256": "1f9c5769d62c14efed44b69e43f3d1c89f1636dd205f160879b3b25fd0483b06"
+      "sha256": "0806de0c78fea3617150f2fccebc595bddbdfc3191129d03e07f4039ea4abbd1"
     },
     {
-      "bytes": 8232,
+      "bytes": 11882,
       "path": "pages/fix-costliest-workflow-with-software-you-pay-for/evidence.md",
       "role": "output",
-      "sha256": "2be25e951abbeb8d27134cc496b4acea8f5e907ac1541626b624fe0f6b5d83ca"
+      "sha256": "93bc2b19af9a7c0de0bfff853e365dac2e0d32d392631d268a8509eeee6beb1d"
     },
     {
-      "bytes": 9610,
+      "bytes": 11582,
       "path": "pages/fix-costliest-workflow-with-software-you-pay-for/index.html",
       "role": "output",
-      "sha256": "20b651edbfbe76a665a759e47ae675444de04456b4d1d10ef66899d2f599778f"
+      "sha256": "aefc922a9d0c7506f6cb9bf6480197afec06783cef35059267a45b8275d58d46"
     },
     {
-      "bytes": 2168,
+      "bytes": 3214,
       "path": "pages/fix-costliest-workflow-with-software-you-pay-for/page.md",
       "role": "output",
-      "sha256": "da5ab5c14f61f21d00d9d801179191bff2d0bebbfcefe18c535cc520713daa87"
+      "sha256": "4cd4b35cfed9080a49e352a5750417f0db0b064f07fc3081f4672bec594e5df5"
     },
     {
-      "bytes": 4596,
+      "bytes": 5402,
       "path": "pages/fix-costliest-workflow-with-software-you-pay-for/schema.jsonld",
       "role": "output",
-      "sha256": "6fe4d6b4244a62608d437f90a74e42a528129ee51c43c8e196debb0d1dc1f097"
+      "sha256": "ffcb2275a694315e8a6a4453f85c7f56eef348cdbb9c77f4014d9756943e5e01"
     },
     {
-      "bytes": 4688,
+      "bytes": 6817,
       "path": "pages/jeweler-bridal-custom-enquiry-follow-up/claims.md",
       "role": "output",
-      "sha256": "90e00542938d2387c6c678c3c49141d76e0255baea469199ee18e053426125bd"
+      "sha256": "c7c5697021d1b2778e02f43eb783116c95717f497a65480a0bb8a35241acae39"
     },
     {
-      "bytes": 8005,
+      "bytes": 13840,
       "path": "pages/jeweler-bridal-custom-enquiry-follow-up/evidence.md",
       "role": "output",
-      "sha256": "b7241324d4b180a3e2bed1e952777b5b7abb1685456f860f80d674b411ea21ca"
+      "sha256": "3ff7eab52f412dab2ee11e6a02604a26ea8065c6c6e44af4315d95b7165829eb"
     },
     {
-      "bytes": 9463,
+      "bytes": 11543,
       "path": "pages/jeweler-bridal-custom-enquiry-follow-up/index.html",
       "role": "output",
-      "sha256": "d657b7b0dc9772e40932af9e42f13b9ff462130fc91041755c052ea86678f6cd"
+      "sha256": "fe1ad682f731a9bb130aba93f89552a795dc447378837efb4601924069500c15"
     },
     {
-      "bytes": 2084,
+      "bytes": 3335,
       "path": "pages/jeweler-bridal-custom-enquiry-follow-up/page.md",
       "role": "output",
-      "sha256": "71f214f602467b171915c2b70229b555e5d3e6d1b9ca2d592294c764101a1a23"
+      "sha256": "2811b55b53698badba6f54e7aaaa9ea7fe0294f1013095950ccb58a5ebfb725c"
     },
     {
-      "bytes": 4550,
+      "bytes": 5270,
       "path": "pages/jeweler-bridal-custom-enquiry-follow-up/schema.jsonld",
       "role": "output",
-      "sha256": "6104839114a4ee6aa1971b0e4d4ee129b2e159f155c4a6f548ab569d177c298f"
+      "sha256": "e857fb76a54317f70958b9a4012901c1e824fd704c0ac9e95992ddd5b9c122ce"
     },
     {
-      "bytes": 9956,
+      "bytes": 11353,
       "path": "preview/answers/crm-booking-inside-tools-you-already-use/index.html",
       "role": "output",
-      "sha256": "3af15365f697a9a4adbedbe9dbce1d1e66989ac382f4f3e8b7064559eb19a566"
+      "sha256": "e5bb458a78e1d4082ddec3604145d762447a79728519f67d81b0d09da7a7edc8"
     },
     {
-      "bytes": 9628,
+      "bytes": 11600,
       "path": "preview/answers/fix-costliest-workflow-with-software-you-pay-for/index.html",
       "role": "output",
-      "sha256": "b2a6d58c7124aea4eb5fc2961560f143da8ffcc3e542c70224af664342ae161b"
+      "sha256": "4696ef07f210984697b1d8b2383d8f398b92b34e68dc9b8b7f53e7ebff6a5439"
     },
     {
-      "bytes": 9481,
+      "bytes": 11561,
       "path": "preview/answers/jeweler-bridal-custom-enquiry-follow-up/index.html",
       "role": "output",
-      "sha256": "2a34e7162a8d67b6012847c447868cd9da7c529b5eafc47d68868076eac456a9"
+      "sha256": "17f58abccb18b9a436946101c64bfead903f0787b78d8efa4af843ce9b02b1c1"
     },
     {
       "bytes": 5188,
@@ -333,10 +333,10 @@
       "sha256": "2b996134a4a3c8e29d0e66bd778e135d4797d85a1877587bf78e7eb802104dad"
     },
     {
-      "bytes": 5230,
+      "bytes": 5233,
       "path": "review.json",
       "role": "output",
-      "sha256": "94f2a7fe46bdb8ee5ef3a314858bf312b9eb40a00a165785c74a7cb62f858889"
+      "sha256": "b1743caf1db8b2d677899af17d7ca7cef9b7a62f48b9c260c20d8864a1468e60"
     },
     {
       "bytes": 809,
@@ -409,7 +409,7 @@
     "scope": "Internal acceptance example and a local preview. A person ticks every claim and approves publishing (ZAB-69); the engine publishes nothing.",
     "source": "Own text. Evidence is quoted from public pages with the URL, the quote and a dated snapshot for each."
   },
-  "run_id": "aeo-20261119T131747Z-115b6b",
+  "run_id": "aeo-20261120T050235Z-d4858d",
   "schema_version": 1,
   "tools": {
     "aeo.js": "npx aeo.js@latest check (0.0.14) on a local preview",

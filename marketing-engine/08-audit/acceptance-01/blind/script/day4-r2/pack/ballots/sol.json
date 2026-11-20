@@ -1,0 +1,222 @@
+{
+  "family": "openai",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "No studio, just three builders.",
+          "note": "The opening gives a concrete team and setting, but the business being built becomes clear only in the next sentence."
+        },
+        "pacing_structure": {
+          "at": "What part of the build would you want to see?",
+          "note": "The script moves from the simple setup to the team's practice and a relevant question, but roughly 40 spoken words crowd a 12-second video."
+        },
+        "phone_readability": {
+          "at": "We're three friends building an AI business in public.",
+          "note": "A short, plain sentence establishes the people and purpose without requiring visual context."
+        },
+        "truthful_proof": {
+          "at": "We write the scripts together and film when we meet.",
+          "note": "This names a specific working practice, and the planned script-notes shot supports the subject. The supplied item does not establish the claimed collaboration."
+        },
+        "visual_continuity": {
+          "at": "0:06 over-the-shoulder shot of the laptop screen showing script notes.",
+          "note": "The screen shot follows naturally from the spoken line about writing scripts together and keeps the same desk-based thread."
+        },
+        "voice": {
+          "at": "We write the scripts together and film when we meet.",
+          "note": "The shared writing and meeting routine adds some personal character, though the language remains broadly interchangeable."
+        }
+      },
+      "last_third": "The final shot instructions return to a wide hold for the viewer question, giving the ending a clear visual landing.",
+      "last_third_at": "4. Wide hold for the closing question.",
+      "saw": "The item contains a four-line script, timed cuts, screen text, posting checks and a phone shot plan.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 3,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "You don't need a film crew to show your work.",
+          "note": "This is a stock advice hook; it does not identify the speaker or company-building activity in the first sentence."
+        },
+        "pacing_structure": {
+          "at": "Does it help to see the real work, or would you rather see something more polished?",
+          "note": "The question follows the subject, but repeated setup and unspecified outcomes leave little turn or payoff; the script substantially exceeds 12 seconds."
+        },
+        "phone_readability": {
+          "at": "It's just us, a laptop, and a phone.",
+          "note": "This is short, concrete and easy to follow aloud."
+        },
+        "truthful_proof": {
+          "at": "Some of it went well, and some of it didn't.",
+          "note": "Neither outcome is supported by a named task, result or visible example."
+        },
+        "visual_continuity": {
+          "at": "Today we worked on our product, the same way we did yesterday.",
+          "note": "The shift from filming equipment to product work is understandable, but no concrete task connects the two."
+        },
+        "voice": {
+          "at": "We're not going to dress it up.",
+          "note": "The casual phrasing is speakable, but the authenticity claim could belong to almost any build-in-public account."
+        }
+      },
+      "last_third": "The closing offers a relevant preference question, but 'the real work' remains unspecified and the polished-versus-real choice is broad.",
+      "last_third_at": "Does it help to see the real work, or would you rather see something more polished?",
+      "saw": "The item contains a spoken script about a small team's informal filming setup and unspecified product work, without a shot plan.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Stop scrolling, because this might change how you build.",
+          "note": "The explicit stock hook gives neither the speaker's identity nor the actual event and makes an unsupported impact tease."
+        },
+        "pacing_structure": {
+          "at": "There is no director here and no fancy setup.",
+          "note": "The relevant turn arrives very late. The long advice section prevents a workable 12-second setup, turn and ending."
+        },
+        "phone_readability": {
+          "at": "Every big thing begins small, and every small step adds up over time.",
+          "note": "The sentence is easy to pronounce, but its repeated abstractions add listening time without clarifying the day's work."
+        },
+        "truthful_proof": {
+          "at": "Success takes consistency.",
+          "note": "The item asserts general lessons without showing an outcome or incident that supports them."
+        },
+        "visual_continuity": {
+          "at": "This is day four of our daily series.",
+          "note": "The actual series arrives after an extended motivational introduction, creating a late shift from general advice to the team's situation."
+        },
+        "voice": {
+          "at": "Just start, keep going, and trust the process.",
+          "note": "This familiar motivational language supplies no recognisable founder perspective."
+        }
+      },
+      "last_third": "The ending finally connects sharing to the computer setup, then shifts the question toward what the viewer could share rather than the team's specific work.",
+      "last_third_at": "What is one small thing you could share today?",
+      "saw": "The item contains motivational advice followed by a Day Four computer-building description and a viewer question, without a shot plan.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hey everyone, welcome back to Day 4 of our build in public series.",
+          "note": "The greeting is throat-clearing and assumes a returning audience; a stranger still does not know what company or work is involved."
+        },
+        "pacing_structure": {
+          "at": "If you like what you see, follow along for more.",
+          "note": "A follow request competes with the final question, while benefits and thanks consume time without a meaningful turn."
+        },
+        "phone_readability": {
+          "at": "Today there was no director and no glam, just builders at a computer sharing the work.",
+          "note": "The sentence uses familiar words and gives an image that is easy to understand by ear."
+        },
+        "truthful_proof": {
+          "at": "It keeps us honest. It keeps us focused. It keeps us moving forward.",
+          "note": "These claimed benefits have no supporting example from the day's work."
+        },
+        "visual_continuity": {
+          "at": "Sharing the work helps us in three ways.",
+          "note": "The text leaves the concrete computer scene for a removable benefits list and then corporate values."
+        },
+        "voice": {
+          "at": "Every day, we are committed to building with transparency, quality and care.",
+          "note": "The benefits list and corporate commitment produce an interchangeable company voice."
+        }
+      },
+      "last_third": "The closing fades into journey language, thanks and a follow request before adding a broad question.",
+      "last_third_at": "Thank you for being part of the journey as we continue to grow together.",
+      "saw": "The item contains a Day Four greeting, a computer-building description, three claimed benefits, corporate thanks and two audience requests, without a shot plan.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "This is the most game-changing thing we have ever built.",
+          "note": "The stock superlative withholds what was built and offers hype instead of clear context."
+        },
+        "pacing_structure": {
+          "at": "Today we shipped another huge piece of it, and it is incredible.",
+          "note": "The potential turn names no actual shipped piece, so it supplies no payoff; the script also far exceeds 12 seconds."
+        },
+        "phone_readability": {
+          "at": "No director, no fancy lights, no studio.",
+          "note": "This fragment is easy to say and hear, but the surrounding longer claims make the full delivery repetitive."
+        },
+        "truthful_proof": {
+          "at": "Honestly, this is the best solution on the market, and nothing else even comes close.",
+          "note": "No comparison, product detail or evidence supports the market-leadership claim."
+        },
+        "visual_continuity": {
+          "at": "Teams everywhere already trust it, and once you see where it goes, you will never work the same way again.",
+          "note": "The script jumps from claimed adoption to a sweeping future promise without developing the computer scene or a specific event."
+        },
+        "voice": {
+          "at": "Stick around, because this is only the beginning.",
+          "note": "The promotional closing repeats a familiar teaser rather than expressing a particular maker's perspective."
+        }
+      },
+      "last_third": "The closing calls an unnamed shipment incredible, asks viewers to stay and ends with a build-next question unsupported by product context.",
+      "last_third_at": "Today we shipped another huge piece of it, and it is incredible.",
+      "saw": "The item contains repeated superiority and future-impact claims around a computer-building setup, followed by a build-next question, without a shot plan.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    }
+  },
+  "judge": "sol",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 49.196
+  },
+  "modality": "text",
+  "model": "gpt-6.1-sol",
+  "pack_id": "run-script-a76ce257",
+  "pack_sha256": "544a3236faaae47401aca6a22c06389bb8801cd31d5337ed20df34b529a41d5b",
+  "ranking": [
+    "A",
+    "B",
+    "D",
+    "C",
+    "E"
+  ],
+  "run_id": "judge-20261120T044214Z-4aed09"
+}

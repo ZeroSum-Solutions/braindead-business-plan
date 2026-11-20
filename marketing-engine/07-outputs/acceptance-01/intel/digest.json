@@ -15,7 +15,7 @@
     },
     {
       "changed": "Google added temporary threads to AI Mode in Search.",
-      "for_us": "No action for us yet.",
+      "for_us": "Temporary threads in Google's AI Mode change how Google handles a user's session inside AI Mode, and nothing in that touches our robots.txt, sitemap.xml or ProfessionalService markup, so we leave the site as it is this week.",
       "key": "A15",
       "origin": "blog.google",
       "rights": "Headline and link only from a public feed. No article text stored.",
@@ -28,7 +28,7 @@
     },
     {
       "changed": "A report says Google's AI answers are reducing search traffic by 40%.",
-      "for_us": "No action for us yet.",
+      "for_us": "A report of a 40% traffic drop from Google's AI answers is a claim about the wider market, not a change to anything we control, so we keep our robots.txt, sitemap.xml and markup as they are.",
       "key": "A13",
       "origin": "revscope.co",
       "rights": "Headline and link only from a public feed. No article text stored.",

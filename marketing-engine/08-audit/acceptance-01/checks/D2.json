@@ -1,9 +1,9 @@
 {
-  "actor": "engine verify (verify-20261120T032859Z-870e)",
+  "actor": "engine verify (verify-20261120T052309Z-5c22)",
   "artefacts": [],
   "blocker": "CODE gate: 08-audit/checks/D2.py changed since its Sol review (record 69886220f587, now 85da5ecd6d0f)",
   "check_file": "08-audit/checks/D2.py",
-  "checked_at": "2026-11-20T03:29:31Z",
+  "checked_at": "2026-11-20T05:26:06Z",
   "code_gate": {
     "check_sha256": "85da5ecd6d0f12c0cbaeb555eb12cbb4cc291f17c3a41d7c03deec66bda92fae",
     "core_ok": false,
@@ -27,7 +27,7 @@
       "output_sha256": "a8d2daa8df727c21f49064a2728c131b12ba09ad7479b36d489f440869cdc8ee",
       "output_tail": "/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4\",\n        \"nb_streams\": 2,\n        \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"21.900000\",\n        \"size\": \"24786580\",\n        \"bit_rate\": \"9054458\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"isom\",\n            \"minor_version\": \"512\",\n            \"compatible_brands\": \"isomiso2avc1mp41\",\n            \"encoder\": \"Lavf63.1.102\"\n        }\n    }\n}\n",
       "rc": 0,
-      "secs": 0.0,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -44,10 +44,10 @@
         "null",
         "-"
       ],
-      "output_sha256": "13426c1448784b482bd46b05e104f811a235db174a3ae0fcbfa0df0dd3ddede0",
-      "output_tail": "b9041ec0] silence_end: 16.505875 | silence_duration: 0.219646\n[Parsed_silencedetect_0 @ 0xab9041ec0] silence_start: 17.386583\n[Parsed_silencedetect_0 @ 0xab9041ec0] silence_end: 17.601354 | silence_duration: 0.214771\n[Parsed_silencedetect_0 @ 0xab9041ec0] silence_start: 20.757958\n[Parsed_silencedetect_0 @ 0xab9041ec0] silence_end: 21.9 | silence_duration: 1.142042\n[out#0/null @ 0xab9040300] video:272KiB audio:2053KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nframe=  657 fps=0.0 q=-0.0 Lsize=N/A time=00:00:21.90 bitrate=N/A speed=44.4x elapsed=0:00:00.49    \n",
+      "output_sha256": "aee21247818f77abbe5e065f837d63bf5066b6ec52e77479214eb007956a6cda",
+      "output_tail": "c300a400] silence_end: 16.505875 | silence_duration: 0.219646\n[Parsed_silencedetect_0 @ 0x8c300a400] silence_start: 17.386583\n[Parsed_silencedetect_0 @ 0x8c300a400] silence_end: 17.601354 | silence_duration: 0.214771\n[Parsed_silencedetect_0 @ 0x8c300a400] silence_start: 20.757958\n[Parsed_silencedetect_0 @ 0x8c300a400] silence_end: 21.9 | silence_duration: 1.142042\n[out#0/null @ 0x8c3008a80] video:272KiB audio:2053KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nframe=  657 fps=0.0 q=-0.0 Lsize=N/A time=00:00:21.90 bitrate=N/A speed=25.9x elapsed=0:00:00.84    \n",
       "rc": 0,
-      "secs": 0.5,
+      "secs": 0.9,
       "timed_out": false,
       "truncated": false
     },
@@ -65,8 +65,8 @@
         "null",
         "-"
       ],
-      "output_sha256": "91794fa01fd63a8747b61cc893ce0533a36512d8499cb9d1e92d35bf5915a39f",
-      "output_tail": "efault)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x79f024a80] n_samples: 1051200\n[Parsed_volumedetect_0 @ 0x79f024a80] mean_volume: -13.8 dB\n[Parsed_volumedetect_0 @ 0x79f024a80] max_volume: -1.4 dB\n[Parsed_volumedetect_0 @ 0x79f024a80] histogram_1db: 828\n[Parsed_volumedetect_0 @ 0x79f024a80] histogram_2db: 3538\n[out#0/null @ 0x79f024300] video:0KiB audio:2053KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:21.90 bitrate=N/A speed=1e+03x elapsed=0:00:00.02    \n",
+      "output_sha256": "664b65fc065e734ca661edfee7a9f60a1dd4bf8d92945bfca7d5917743936e61",
+      "output_tail": "ult)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x831044a80] n_samples: 1051200\n[Parsed_volumedetect_0 @ 0x831044a80] mean_volume: -13.8 dB\n[Parsed_volumedetect_0 @ 0x831044a80] max_volume: -1.4 dB\n[Parsed_volumedetect_0 @ 0x831044a80] histogram_1db: 828\n[Parsed_volumedetect_0 @ 0x831044a80] histogram_2db: 3538\n[out#0/null @ 0x831044300] video:0KiB audio:2053KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:21.90 bitrate=N/A speed=1.05e+03x elapsed=0:00:00.02    \n",
       "rc": 0,
       "secs": 0.1,
       "timed_out": false,
@@ -90,10 +90,10 @@
         "null",
         "-"
       ],
-      "output_sha256": "3287843da51f8b2a09b36504ea686c2c1c8735b631630c28522ce006b97f27df",
-      "output_tail": "eam #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x96b418a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x96b418a80] mean_volume: -54.5 dB\n[Parsed_volumedetect_0 @ 0x96b418a80] max_volume: -42.4 dB\n[Parsed_volumedetect_0 @ 0x96b418a80] histogram_42db: 3\n[out#0/null @ 0x96b418300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=33.6x elapsed=0:00:00.00    \n",
+      "output_sha256": "5b0314f2e48fae6b71e01794acb996622b1d5ed681e4bf86ddef2ea0befaf07a",
+      "output_tail": "eam #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0xb31024a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0xb31024a80] mean_volume: -54.5 dB\n[Parsed_volumedetect_0 @ 0xb31024a80] max_volume: -42.4 dB\n[Parsed_volumedetect_0 @ 0xb31024a80] histogram_42db: 3\n[out#0/null @ 0xb31024300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=26.6x elapsed=0:00:00.00    \n",
       "rc": 0,
-      "secs": 0.0,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -115,10 +115,10 @@
         "null",
         "-"
       ],
-      "output_sha256": "b5fcda7f4633a9868118b418eb0aac6b8a74175906161d49cec6defa843797aa",
-      "output_tail": "eam #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x809040a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x809040a80] mean_volume: -55.9 dB\n[Parsed_volumedetect_0 @ 0x809040a80] max_volume: -43.4 dB\n[Parsed_volumedetect_0 @ 0x809040a80] histogram_43db: 4\n[out#0/null @ 0x809040300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=37.6x elapsed=0:00:00.00    \n",
+      "output_sha256": "858cc1fb030f92007de09fbb234c28e487fd9206f79ac1a453ce240c2de2d42c",
+      "output_tail": "eam #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0xa01040a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0xa01040a80] mean_volume: -55.9 dB\n[Parsed_volumedetect_0 @ 0xa01040a80] max_volume: -43.4 dB\n[Parsed_volumedetect_0 @ 0xa01040a80] histogram_43db: 4\n[out#0/null @ 0xa01040300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=26.1x elapsed=0:00:00.00    \n",
       "rc": 0,
-      "secs": 0.0,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -140,10 +140,10 @@
         "null",
         "-"
       ],
-      "output_sha256": "1e1702a2d44725e962697e2ef8bda81a3c265c52d7e4d21999597668be3c974d",
-      "output_tail": "am #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0xcbf040a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0xcbf040a80] mean_volume: -54.5 dB\n[Parsed_volumedetect_0 @ 0xcbf040a80] max_volume: -43.0 dB\n[Parsed_volumedetect_0 @ 0xcbf040a80] histogram_43db: 10\n[out#0/null @ 0xcbf040300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=17.2x elapsed=0:00:00.00    \n",
+      "output_sha256": "6bd83b883ac4070424f4dd2956c4b7d1c812df71c47da0d3f3bafa72aac94f35",
+      "output_tail": "am #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0xb7d009080] n_samples: 3840\n[Parsed_volumedetect_0 @ 0xb7d009080] mean_volume: -54.5 dB\n[Parsed_volumedetect_0 @ 0xb7d009080] max_volume: -43.0 dB\n[Parsed_volumedetect_0 @ 0xb7d009080] histogram_43db: 10\n[out#0/null @ 0xb7d008900] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=12.3x elapsed=0:00:00.00    \n",
       "rc": 0,
-      "secs": 0.0,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -165,10 +165,10 @@
         "null",
         "-"
       ],
-      "output_sha256": "2b06f405b87840cac2ae8a9be5bab8d2c2d03b40cd49a9dab5d221a356b480d1",
-      "output_tail": "8 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0xab9040a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0xab9040a80] mean_volume: -52.4 dB\n[Parsed_volumedetect_0 @ 0xab9040a80] max_volume: -38.9 dB\n[Parsed_volumedetect_0 @ 0xab9040a80] histogram_38db: 2\n[Parsed_volumedetect_0 @ 0xab9040a80] histogram_39db: 6\n[out#0/null @ 0xab9040300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=35.9x elapsed=0:00:00.00    \n",
+      "output_sha256": "24d8199ebcd3829c8c4bf8acb03e6affbca9a1e2beef056b8beed00730cccc79",
+      "output_tail": "8 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x7c1009080] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x7c1009080] mean_volume: -52.4 dB\n[Parsed_volumedetect_0 @ 0x7c1009080] max_volume: -38.9 dB\n[Parsed_volumedetect_0 @ 0x7c1009080] histogram_38db: 2\n[Parsed_volumedetect_0 @ 0x7c1009080] histogram_39db: 6\n[out#0/null @ 0x7c1008900] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=  26x elapsed=0:00:00.00    \n",
       "rc": 0,
-      "secs": 0.0,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -190,10 +190,10 @@
         "null",
         "-"
       ],
-      "output_sha256": "aac0025ce1ca51c32b342fd6645e1180ea95f383ca532258c996fd04255657c2",
-      "output_tail": "eam #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x7d3040a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x7d3040a80] mean_volume: -54.6 dB\n[Parsed_volumedetect_0 @ 0x7d3040a80] max_volume: -43.9 dB\n[Parsed_volumedetect_0 @ 0x7d3040a80] histogram_43db: 3\n[out#0/null @ 0x7d3040300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=20.6x elapsed=0:00:00.00    \n",
+      "output_sha256": "b144a62f37da144a181140f626eeeaaed2fca8bfc613c0930a19e87e55d85cd4",
+      "output_tail": "eam #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0xb63040a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0xb63040a80] mean_volume: -54.6 dB\n[Parsed_volumedetect_0 @ 0xb63040a80] max_volume: -43.9 dB\n[Parsed_volumedetect_0 @ 0xb63040a80] histogram_43db: 3\n[out#0/null @ 0xb63040300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=14.5x elapsed=0:00:00.00    \n",
       "rc": 0,
-      "secs": 0.0,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -215,10 +215,10 @@
         "null",
         "-"
       ],
-      "output_sha256": "d5fff4c08910565eb55d9835a8115ddd45f007eded8b53d2201443295afc271c",
-      "output_tail": "8 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x93f040a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x93f040a80] mean_volume: -54.6 dB\n[Parsed_volumedetect_0 @ 0x93f040a80] max_volume: -42.9 dB\n[Parsed_volumedetect_0 @ 0x93f040a80] histogram_42db: 1\n[Parsed_volumedetect_0 @ 0x93f040a80] histogram_43db: 3\n[out#0/null @ 0x93f040300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=25.2x elapsed=0:00:00.00    \n",
+      "output_sha256": "38058c304d7bf3eaf377d668f1e75a48574a4b18db239e609f7df10d4696e4e9",
+      "output_tail": "8 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0xb41020a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0xb41020a80] mean_volume: -54.6 dB\n[Parsed_volumedetect_0 @ 0xb41020a80] max_volume: -42.9 dB\n[Parsed_volumedetect_0 @ 0xb41020a80] histogram_42db: 1\n[Parsed_volumedetect_0 @ 0xb41020a80] histogram_43db: 3\n[out#0/null @ 0xb41020300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=15.2x elapsed=0:00:00.00    \n",
       "rc": 0,
-      "secs": 0.0,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -241,7 +241,7 @@
       "output_sha256": "06af0be75b245d6205793e825bc755ef906a350ab88fe785c5c9133193abe7d6",
       "output_tail": "alstats.YAVG=0.0973187\nframe:648  pts:649     pts_time:21.633333\nlavfi.signalstats.YAVG=0.0591242\nframe:649  pts:650     pts_time:21.666667\nlavfi.signalstats.YAVG=1.16416\nframe:650  pts:651     pts_time:21.7\nlavfi.signalstats.YAVG=0.206501\nframe:651  pts:652     pts_time:21.733333\nlavfi.signalstats.YAVG=0.35735\nframe:652  pts:653     pts_time:21.766667\nlavfi.signalstats.YAVG=1.34896\nframe:653  pts:654     pts_time:21.8\nlavfi.signalstats.YAVG=1.01283\nframe:654  pts:655     pts_time:21.833333\nlavfi.signalstats.YAVG=1.33179\nframe:655  pts:656     pts_time:21.866667\nlavfi.signalstats.YAVG=2.39009\n",
       "rc": 0,
-      "secs": 0.6,
+      "secs": 2.1,
       "timed_out": false,
       "truncated": false
     },
@@ -263,10 +263,10 @@
         "null",
         "-"
       ],
-      "output_sha256": "760456db3e9790357f9d4399c436a9bbf1f13fe2344dcdbdae5bad1d92cd0ca2",
-      "output_tail": "eam #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0xbe1040a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0xbe1040a80] mean_volume: -54.5 dB\n[Parsed_volumedetect_0 @ 0xbe1040a80] max_volume: -42.4 dB\n[Parsed_volumedetect_0 @ 0xbe1040a80] histogram_42db: 3\n[out#0/null @ 0xbe1040300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=35.8x elapsed=0:00:00.00    \n",
+      "output_sha256": "cf517220eae65ca9698d175a2f75c9e88ca4c614553acf0eda8679fc264f970e",
+      "output_tail": "eam #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x9c5009080] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x9c5009080] mean_volume: -54.5 dB\n[Parsed_volumedetect_0 @ 0x9c5009080] max_volume: -42.4 dB\n[Parsed_volumedetect_0 @ 0x9c5009080] histogram_42db: 3\n[out#0/null @ 0x9c5008900] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=17.8x elapsed=0:00:00.00    \n",
       "rc": 0,
-      "secs": 0.0,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -288,8 +288,8 @@
         "null",
         "-"
       ],
-      "output_sha256": "6d278627ef29dec93228bdba8f126260bedc876df329bd2251824a9a57e020de",
-      "output_tail": "eam #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x745044a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x745044a80] mean_volume: -55.9 dB\n[Parsed_volumedetect_0 @ 0x745044a80] max_volume: -43.4 dB\n[Parsed_volumedetect_0 @ 0x745044a80] histogram_43db: 4\n[out#0/null @ 0x745044300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=2.44x elapsed=0:00:00.03    \n",
+      "output_sha256": "698681b24c3f620258877ad70af5a04594f59225f5df26f321d9ecceea19e7c1",
+      "output_tail": "eam #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0xc3b009080] n_samples: 3840\n[Parsed_volumedetect_0 @ 0xc3b009080] mean_volume: -55.9 dB\n[Parsed_volumedetect_0 @ 0xc3b009080] max_volume: -43.4 dB\n[Parsed_volumedetect_0 @ 0xc3b009080] histogram_43db: 4\n[out#0/null @ 0xc3b008900] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=21.1x elapsed=0:00:00.00    \n",
       "rc": 0,
       "secs": 0.1,
       "timed_out": false,
@@ -313,8 +313,8 @@
         "null",
         "-"
       ],
-      "output_sha256": "64c53f44b0f3286a348e75c1b69dcee13363b7b1d5aa5f2ff3460174100c417d",
-      "output_tail": "am #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0xc89040a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0xc89040a80] mean_volume: -54.5 dB\n[Parsed_volumedetect_0 @ 0xc89040a80] max_volume: -43.0 dB\n[Parsed_volumedetect_0 @ 0xc89040a80] histogram_43db: 10\n[out#0/null @ 0xc89040300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=2.23x elapsed=0:00:00.03    \n",
+      "output_sha256": "552bf5c3b6bbf1e8c3e9807d729de17f17de099a1de9c87f644fa1b392e21750",
+      "output_tail": "am #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x739434a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x739434a80] mean_volume: -54.5 dB\n[Parsed_volumedetect_0 @ 0x739434a80] max_volume: -43.0 dB\n[Parsed_volumedetect_0 @ 0x739434a80] histogram_43db: 10\n[out#0/null @ 0x739434300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed= 9.8x elapsed=0:00:00.00    \n",
       "rc": 0,
       "secs": 0.1,
       "timed_out": false,
@@ -338,8 +338,8 @@
         "null",
         "-"
       ],
-      "output_sha256": "d2f569c1e524f42f379215185a34ba59fe88e04d6c3e46d26ae465493c1d969d",
-      "output_tail": "8 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0xa33040a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0xa33040a80] mean_volume: -52.4 dB\n[Parsed_volumedetect_0 @ 0xa33040a80] max_volume: -38.9 dB\n[Parsed_volumedetect_0 @ 0xa33040a80] histogram_38db: 2\n[Parsed_volumedetect_0 @ 0xa33040a80] histogram_39db: 6\n[out#0/null @ 0xa33040300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=22.7x elapsed=0:00:00.00    \n",
+      "output_sha256": "85cecb0041be3f5a568e9b575e060178d937d41920c7a301003db88a2cd205c1",
+      "output_tail": "8 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0xbb7044a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0xbb7044a80] mean_volume: -52.4 dB\n[Parsed_volumedetect_0 @ 0xbb7044a80] max_volume: -38.9 dB\n[Parsed_volumedetect_0 @ 0xbb7044a80] histogram_38db: 2\n[Parsed_volumedetect_0 @ 0xbb7044a80] histogram_39db: 6\n[out#0/null @ 0xbb7044300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=22.3x elapsed=0:00:00.00    \n",
       "rc": 0,
       "secs": 0.1,
       "timed_out": false,
@@ -363,8 +363,8 @@
         "null",
         "-"
       ],
-      "output_sha256": "489bea428307a29b5c40b34069d33b23e67479e2060ae150858ab29d9249dd11",
-      "output_tail": "eam #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x9c3020a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x9c3020a80] mean_volume: -54.6 dB\n[Parsed_volumedetect_0 @ 0x9c3020a80] max_volume: -43.9 dB\n[Parsed_volumedetect_0 @ 0x9c3020a80] histogram_43db: 3\n[out#0/null @ 0x9c3020300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=11.3x elapsed=0:00:00.00    \n",
+      "output_sha256": "a8567be6e6e0ca5c26ecbde8081ff703cb377f4111be6376c054d54fc18d3a7d",
+      "output_tail": "eam #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x741020a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x741020a80] mean_volume: -54.6 dB\n[Parsed_volumedetect_0 @ 0x741020a80] max_volume: -43.9 dB\n[Parsed_volumedetect_0 @ 0x741020a80] histogram_43db: 3\n[out#0/null @ 0x741020300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=  12x elapsed=0:00:00.00    \n",
       "rc": 0,
       "secs": 0.1,
       "timed_out": false,
@@ -388,10 +388,10 @@
         "null",
         "-"
       ],
-      "output_sha256": "1f1e825844c2daed5c75f279e343fda34cdc01607e492a4591858086caa57ce8",
-      "output_tail": "8 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0xb2f040a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0xb2f040a80] mean_volume: -54.6 dB\n[Parsed_volumedetect_0 @ 0xb2f040a80] max_volume: -42.9 dB\n[Parsed_volumedetect_0 @ 0xb2f040a80] histogram_42db: 1\n[Parsed_volumedetect_0 @ 0xb2f040a80] histogram_43db: 3\n[out#0/null @ 0xb2f040300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=12.6x elapsed=0:00:00.00    \n",
+      "output_sha256": "8879a308369cb51f41bf41fd23db86a53aeb1a5052c5d33a04c7a0ab46c9913d",
+      "output_tail": "8 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x7bb020a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x7bb020a80] mean_volume: -54.6 dB\n[Parsed_volumedetect_0 @ 0x7bb020a80] max_volume: -42.9 dB\n[Parsed_volumedetect_0 @ 0x7bb020a80] histogram_42db: 1\n[Parsed_volumedetect_0 @ 0x7bb020a80] histogram_43db: 3\n[out#0/null @ 0x7bb020300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=18.6x elapsed=0:00:00.00    \n",
       "rc": 0,
-      "secs": 0.2,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -408,10 +408,10 @@
         "null",
         "-"
       ],
-      "output_sha256": "787b76dccc59ec3000778cbc1712f042f061d442a9130fc4792ac7d60df8da63",
-      "output_tail": "progressive), 1080x1920 [SAR 1:1 DAR 9:16], q=2-31, 200 kb/s, 30 fps, 30 tbn (default)\n    Metadata:\n      encoder         : Lavc63.1.102 wrapped_avframe\n      handler_name    : VideoHandler\n  Stream #0:1(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[out#0/null @ 0xa09020300] video:272KiB audio:2053KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nframe=  657 fps=610 q=-0.0 Lsize=N/A time=00:00:21.90 bitrate=N/A speed=20.3x elapsed=0:00:01.07    \n",
+      "output_sha256": "5c08728e2b26fad6086e85ab0f08ac0dc73131c383fca6bdaf589829a3fe4a7b",
+      "output_tail": "progressive), 1080x1920 [SAR 1:1 DAR 9:16], q=2-31, 200 kb/s, 30 fps, 30 tbn (default)\n    Metadata:\n      encoder         : Lavc63.1.102 wrapped_avframe\n      handler_name    : VideoHandler\n  Stream #0:1(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[out#0/null @ 0xbab040300] video:272KiB audio:2053KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nframe=  657 fps=0.0 q=-0.0 Lsize=N/A time=00:00:21.90 bitrate=N/A speed=25.5x elapsed=0:00:00.85    \n",
       "rc": 0,
-      "secs": 1.2,
+      "secs": 0.9,
       "timed_out": false,
       "truncated": false
     },
@@ -428,10 +428,10 @@
         "null",
         "-"
       ],
-      "output_sha256": "2c034205ed6bd875695bc7bfde6cd0224f04e453522509ec350d2a4a3b32b776",
-      "output_tail": "progressive), 1080x1920 [SAR 1:1 DAR 9:16], q=2-31, 200 kb/s, 30 fps, 30 tbn (default)\n    Metadata:\n      encoder         : Lavc63.1.102 wrapped_avframe\n      handler_name    : VideoHandler\n  Stream #0:1(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[out#0/null @ 0xb05040300] video:272KiB audio:2053KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nframe=  657 fps=346 q=-0.0 Lsize=N/A time=00:00:21.90 bitrate=N/A speed=11.5x elapsed=0:00:01.89    \n",
+      "output_sha256": "bcd72e690cc6db8799741998731a70129f27d1b1ec1a5eda6044b2d4ab73cfc3",
+      "output_tail": "progressive), 1080x1920 [SAR 1:1 DAR 9:16], q=2-31, 200 kb/s, 30 fps, 30 tbn (default)\n    Metadata:\n      encoder         : Lavc63.1.102 wrapped_avframe\n      handler_name    : VideoHandler\n  Stream #0:1(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[out#0/null @ 0x9a7020300] video:272KiB audio:2053KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nframe=  657 fps=466 q=-0.0 Lsize=N/A time=00:00:21.90 bitrate=N/A speed=15.5x elapsed=0:00:01.41    \n",
       "rc": 0,
-      "secs": 2.0,
+      "secs": 1.5,
       "timed_out": false,
       "truncated": false
     },
@@ -467,7 +467,7 @@
       "output_sha256": "3f09f4956c2129de7e9665a8dd8b692490d0ce69ead751f612be85135b4dd10a",
       "output_tail": "/marketing-engine/07-outputs/acceptance-01/day01/v2/final-9x16.mp4\",\n        \"nb_streams\": 2,\n        \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"21.800000\",\n        \"size\": \"24909902\",\n        \"bit_rate\": \"9141248\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"isom\",\n            \"minor_version\": \"512\",\n            \"compatible_brands\": \"isomiso2avc1mp41\",\n            \"encoder\": \"Lavf63.1.102\"\n        }\n    }\n}\n",
       "rc": 0,
-      "secs": 0.0,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -484,10 +484,10 @@
         "null",
         "-"
       ],
-      "output_sha256": "e4f89cb71479d1e73c7c325715783639bf04c35316b63ea0fba67a12dcccee04",
-      "output_tail": "4500a640] silence_end: 16.405875 | silence_duration: 0.219708\n[Parsed_silencedetect_0 @ 0x94500a640] silence_start: 17.286583\n[Parsed_silencedetect_0 @ 0x94500a640] silence_end: 17.501354 | silence_duration: 0.214771\n[Parsed_silencedetect_0 @ 0x94500a640] silence_start: 20.657958\n[Parsed_silencedetect_0 @ 0x94500a640] silence_end: 21.8 | silence_duration: 1.142042\n[out#0/null @ 0x945008a80] video:271KiB audio:2044KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nframe=  654 fps=0.0 q=-0.0 Lsize=N/A time=00:00:21.80 bitrate=N/A speed=27.9x elapsed=0:00:00.78    \n",
+      "output_sha256": "37d3f3c91867120e7a823b8e8e2a8bf62a5395cab3e80abbfc1971b5062405eb",
+      "output_tail": "a700a640] silence_end: 16.405875 | silence_duration: 0.219708\n[Parsed_silencedetect_0 @ 0x7a700a640] silence_start: 17.286583\n[Parsed_silencedetect_0 @ 0x7a700a640] silence_end: 17.501354 | silence_duration: 0.214771\n[Parsed_silencedetect_0 @ 0x7a700a640] silence_start: 20.657958\n[Parsed_silencedetect_0 @ 0x7a700a640] silence_end: 21.8 | silence_duration: 1.142042\n[out#0/null @ 0x7a7008a80] video:271KiB audio:2044KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nframe=  654 fps=466 q=-0.0 Lsize=N/A time=00:00:21.80 bitrate=N/A speed=15.5x elapsed=0:00:01.40    \n",
       "rc": 0,
-      "secs": 0.8,
+      "secs": 1.5,
       "timed_out": false,
       "truncated": false
     },
@@ -505,8 +505,8 @@
         "null",
         "-"
       ],
-      "output_sha256": "edc7393907d36355b4a6d2c356569745d1c986326173df804127aa5d3a080ab9",
-      "output_tail": "ult)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0xa95040a80] n_samples: 1046400\n[Parsed_volumedetect_0 @ 0xa95040a80] mean_volume: -13.8 dB\n[Parsed_volumedetect_0 @ 0xa95040a80] max_volume: -1.5 dB\n[Parsed_volumedetect_0 @ 0xa95040a80] histogram_1db: 785\n[Parsed_volumedetect_0 @ 0xa95040a80] histogram_2db: 3478\n[out#0/null @ 0xa95040300] video:0KiB audio:2044KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:21.80 bitrate=N/A speed=1.21e+03x elapsed=0:00:00.01    \n",
+      "output_sha256": "a02f5877047d54192630038a6858e47eedc3e033462dffc3a7fe76695d56c0ca",
+      "output_tail": "default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x96f009080] n_samples: 1046400\n[Parsed_volumedetect_0 @ 0x96f009080] mean_volume: -13.8 dB\n[Parsed_volumedetect_0 @ 0x96f009080] max_volume: -1.5 dB\n[Parsed_volumedetect_0 @ 0x96f009080] histogram_1db: 785\n[Parsed_volumedetect_0 @ 0x96f009080] histogram_2db: 3478\n[out#0/null @ 0x96f008900] video:0KiB audio:2044KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:21.80 bitrate=N/A speed= 688x elapsed=0:00:00.03    \n",
       "rc": 0,
       "secs": 0.1,
       "timed_out": false,
@@ -530,10 +530,10 @@
         "null",
         "-"
       ],
-      "output_sha256": "36698f8e8d8b7cc2799c37ab80a32da21fd740a65ced404b66bf3aa1fb12fa88",
-      "output_tail": "eam #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0xa15040a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0xa15040a80] mean_volume: -54.6 dB\n[Parsed_volumedetect_0 @ 0xa15040a80] max_volume: -42.3 dB\n[Parsed_volumedetect_0 @ 0xa15040a80] histogram_42db: 3\n[out#0/null @ 0xa15040300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=34.6x elapsed=0:00:00.00    \n",
+      "output_sha256": "9a72dcc8dd843779f0700a66c04519b49c994b242e31cab39873b1894b875160",
+      "output_tail": "eam #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0xa41040a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0xa41040a80] mean_volume: -54.6 dB\n[Parsed_volumedetect_0 @ 0xa41040a80] max_volume: -42.3 dB\n[Parsed_volumedetect_0 @ 0xa41040a80] histogram_42db: 3\n[out#0/null @ 0xa41040300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=16.3x elapsed=0:00:00.00    \n",
       "rc": 0,
-      "secs": 0.0,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -555,10 +555,10 @@
         "null",
         "-"
       ],
-      "output_sha256": "b33889c9ea044f5edb6d40d2652f0d7b141f533b98b249511dee5fe7f8258e67",
-      "output_tail": "8 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x8b5009080] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x8b5009080] mean_volume: -55.8 dB\n[Parsed_volumedetect_0 @ 0x8b5009080] max_volume: -42.6 dB\n[Parsed_volumedetect_0 @ 0x8b5009080] histogram_42db: 2\n[Parsed_volumedetect_0 @ 0x8b5009080] histogram_43db: 5\n[out#0/null @ 0x8b5008900] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=39.9x elapsed=0:00:00.00    \n",
+      "output_sha256": "79dbe9339f645c8ce99f8dcf1854d42c041cbc904e67358c18aa85f46e1aa744",
+      "output_tail": "8 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x721009080] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x721009080] mean_volume: -55.8 dB\n[Parsed_volumedetect_0 @ 0x721009080] max_volume: -42.6 dB\n[Parsed_volumedetect_0 @ 0x721009080] histogram_42db: 2\n[Parsed_volumedetect_0 @ 0x721009080] histogram_43db: 5\n[out#0/null @ 0x721008900] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=  10x elapsed=0:00:00.00    \n",
       "rc": 0,
-      "secs": 0.0,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -580,10 +580,10 @@
         "null",
         "-"
       ],
-      "output_sha256": "bbdbb33d0906bf5fa0bc549a1e35acf22c845880ac43595212390def38179809",
-      "output_tail": "eam #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0xc27438a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0xc27438a80] mean_volume: -54.4 dB\n[Parsed_volumedetect_0 @ 0xc27438a80] max_volume: -42.1 dB\n[Parsed_volumedetect_0 @ 0xc27438a80] histogram_42db: 4\n[out#0/null @ 0xc27438300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=  28x elapsed=0:00:00.00    \n",
+      "output_sha256": "70a0e84bef5a961b8d5958936abff75b4a79f20e083ee53b3795c8f870b69010",
+      "output_tail": "eam #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0xc21010a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0xc21010a80] mean_volume: -54.4 dB\n[Parsed_volumedetect_0 @ 0xc21010a80] max_volume: -42.1 dB\n[Parsed_volumedetect_0 @ 0xc21010a80] histogram_42db: 4\n[out#0/null @ 0xc21010300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=2.56x elapsed=0:00:00.03    \n",
       "rc": 0,
-      "secs": 0.0,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -605,10 +605,10 @@
         "null",
         "-"
       ],
-      "output_sha256": "3e6246777fe813e876797e45a7208259628ace1970b1d9f942d2e8f895170ce3",
-      "output_tail": "eam #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0xbd5020a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0xbd5020a80] mean_volume: -54.4 dB\n[Parsed_volumedetect_0 @ 0xbd5020a80] max_volume: -42.7 dB\n[Parsed_volumedetect_0 @ 0xbd5020a80] histogram_42db: 3\n[out#0/null @ 0xbd5020300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=20.4x elapsed=0:00:00.00    \n",
+      "output_sha256": "56d0cfbf8ecfaba0b0c5a7b7ce6eeb62dd2c1cdbd9c83ea9478b27a4fc224cb9",
+      "output_tail": "eam #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x84f009080] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x84f009080] mean_volume: -54.4 dB\n[Parsed_volumedetect_0 @ 0x84f009080] max_volume: -42.7 dB\n[Parsed_volumedetect_0 @ 0x84f009080] histogram_42db: 3\n[out#0/null @ 0x84f008900] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=10.8x elapsed=0:00:00.00    \n",
       "rc": 0,
-      "secs": 0.0,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -630,10 +630,10 @@
         "null",
         "-"
       ],
-      "output_sha256": "affd1aad4c32c805495b5d26b611bcea62355ff68d75a421ea4cbba4de8ceab6",
-      "output_tail": "8 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0xadb009080] n_samples: 3840\n[Parsed_volumedetect_0 @ 0xadb009080] mean_volume: -52.3 dB\n[Parsed_volumedetect_0 @ 0xadb009080] max_volume: -38.8 dB\n[Parsed_volumedetect_0 @ 0xadb009080] histogram_38db: 2\n[Parsed_volumedetect_0 @ 0xadb009080] histogram_39db: 5\n[out#0/null @ 0xadb008900] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=36.1x elapsed=0:00:00.00    \n",
+      "output_sha256": "6d02a02a00f74e36d4325e7eda2df78e54514a96a32221a7ea97c8b98d0e1a46",
+      "output_tail": "8 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0xc67024a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0xc67024a80] mean_volume: -52.3 dB\n[Parsed_volumedetect_0 @ 0xc67024a80] max_volume: -38.8 dB\n[Parsed_volumedetect_0 @ 0xc67024a80] histogram_38db: 2\n[Parsed_volumedetect_0 @ 0xc67024a80] histogram_39db: 5\n[out#0/null @ 0xc67024300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed= 9.9x elapsed=0:00:00.00    \n",
       "rc": 0,
-      "secs": 0.0,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -655,10 +655,10 @@
         "null",
         "-"
       ],
-      "output_sha256": "29486237b45c839e8d8ffa623d2f99852f29d3de018e5ce080ae602c912da02b",
-      "output_tail": " kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x991024a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x991024a80] mean_volume: -54.7 dB\n[Parsed_volumedetect_0 @ 0x991024a80] max_volume: -44.0 dB\n[Parsed_volumedetect_0 @ 0x991024a80] histogram_43db: 1\n[Parsed_volumedetect_0 @ 0x991024a80] histogram_44db: 10\n[out#0/null @ 0x991024300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=17.3x elapsed=0:00:00.00    \n",
+      "output_sha256": "d991e2d1ed044b8f9833e019b2f75fe0f67edbfff7933654ef27478c283a9a90",
+      "output_tail": " kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x7e9040a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x7e9040a80] mean_volume: -54.7 dB\n[Parsed_volumedetect_0 @ 0x7e9040a80] max_volume: -44.0 dB\n[Parsed_volumedetect_0 @ 0x7e9040a80] histogram_43db: 1\n[Parsed_volumedetect_0 @ 0x7e9040a80] histogram_44db: 10\n[out#0/null @ 0x7e9040300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=6.13x elapsed=0:00:00.01    \n",
       "rc": 0,
-      "secs": 0.0,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -680,10 +680,10 @@
         "null",
         "-"
       ],
-      "output_sha256": "1e9b2d04e8b1ba4dd6b2001d0a781c65cd1a6168837a3026294f0e8848d27811",
-      "output_tail": "8 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x7b1040a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x7b1040a80] mean_volume: -54.7 dB\n[Parsed_volumedetect_0 @ 0x7b1040a80] max_volume: -42.8 dB\n[Parsed_volumedetect_0 @ 0x7b1040a80] histogram_42db: 1\n[Parsed_volumedetect_0 @ 0x7b1040a80] histogram_43db: 3\n[out#0/null @ 0x7b1040300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=33.8x elapsed=0:00:00.00    \n",
+      "output_sha256": "ab421150c6ff27a4043868c3ced87fcc71943155cdb23e0ea1c890e52027f51f",
+      "output_tail": "8 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x77b040a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x77b040a80] mean_volume: -54.7 dB\n[Parsed_volumedetect_0 @ 0x77b040a80] max_volume: -42.8 dB\n[Parsed_volumedetect_0 @ 0x77b040a80] histogram_42db: 1\n[Parsed_volumedetect_0 @ 0x77b040a80] histogram_43db: 3\n[out#0/null @ 0x77b040300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=7.33x elapsed=0:00:00.01    \n",
       "rc": 0,
-      "secs": 0.0,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -706,7 +706,7 @@
       "output_sha256": "7f1d600964882d8bde779bffa7296677002ba94d6558f4257da540312c4f0def",
       "output_tail": "lstats.YAVG=0.0949074\nframe:645  pts:646     pts_time:21.533333\nlavfi.signalstats.YAVG=0.0585938\nframe:646  pts:647     pts_time:21.566667\nlavfi.signalstats.YAVG=1.39689\nframe:647  pts:648     pts_time:21.6\nlavfi.signalstats.YAVG=0.184028\nframe:648  pts:649     pts_time:21.633333\nlavfi.signalstats.YAVG=0.353347\nframe:649  pts:650     pts_time:21.666667\nlavfi.signalstats.YAVG=1.57079\nframe:650  pts:651     pts_time:21.7\nlavfi.signalstats.YAVG=1.03009\nframe:651  pts:652     pts_time:21.733333\nlavfi.signalstats.YAVG=1.28858\nframe:652  pts:653     pts_time:21.766667\nlavfi.signalstats.YAVG=2.54668\n",
       "rc": 0,
-      "secs": 1.1,
+      "secs": 2.1,
       "timed_out": false,
       "truncated": false
     },
@@ -728,8 +728,8 @@
         "null",
         "-"
       ],
-      "output_sha256": "e4879b1aa0b7332457b4a4f9727eba69ea26300445ca57262a97f82aba07c12e",
-      "output_tail": "eam #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0xc45024a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0xc45024a80] mean_volume: -54.6 dB\n[Parsed_volumedetect_0 @ 0xc45024a80] max_volume: -42.3 dB\n[Parsed_volumedetect_0 @ 0xc45024a80] histogram_42db: 3\n[out#0/null @ 0xc45024300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=  32x elapsed=0:00:00.00    \n",
+      "output_sha256": "fe928d8fa707e25258a8f91d1e7cd69c19eb99730ce64d823ed56bf5ccb3f316",
+      "output_tail": "eam #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0xbb3040a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0xbb3040a80] mean_volume: -54.6 dB\n[Parsed_volumedetect_0 @ 0xbb3040a80] max_volume: -42.3 dB\n[Parsed_volumedetect_0 @ 0xbb3040a80] histogram_42db: 3\n[out#0/null @ 0xbb3040300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=14.2x elapsed=0:00:00.00    \n",
       "rc": 0,
       "secs": 0.1,
       "timed_out": false,
@@ -753,10 +753,10 @@
         "null",
         "-"
       ],
-      "output_sha256": "991a3735b50fbf14fd4fddd9b28832fa4ab23f8c55cbeca560923523f2c30155",
-      "output_tail": "8 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x78b009080] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x78b009080] mean_volume: -55.8 dB\n[Parsed_volumedetect_0 @ 0x78b009080] max_volume: -42.6 dB\n[Parsed_volumedetect_0 @ 0x78b009080] histogram_42db: 2\n[Parsed_volumedetect_0 @ 0x78b009080] histogram_43db: 5\n[out#0/null @ 0x78b008900] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=38.3x elapsed=0:00:00.00    \n",
+      "output_sha256": "aa2c0a5c167451c27da0d6819c20637d01e64824cb64c63dc8a6be1e94b6a4bf",
+      "output_tail": "8 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x951009080] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x951009080] mean_volume: -55.8 dB\n[Parsed_volumedetect_0 @ 0x951009080] max_volume: -42.6 dB\n[Parsed_volumedetect_0 @ 0x951009080] histogram_42db: 2\n[Parsed_volumedetect_0 @ 0x951009080] histogram_43db: 5\n[out#0/null @ 0x951008900] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=12.6x elapsed=0:00:00.00    \n",
       "rc": 0,
-      "secs": 0.0,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -778,10 +778,10 @@
         "null",
         "-"
       ],
-      "output_sha256": "a17de9a5209672ca1a4a378289ac110e473d2ef8d1aa90d347ec6104f50993e9",
-      "output_tail": "eam #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0xc2f009080] n_samples: 3840\n[Parsed_volumedetect_0 @ 0xc2f009080] mean_volume: -54.4 dB\n[Parsed_volumedetect_0 @ 0xc2f009080] max_volume: -42.1 dB\n[Parsed_volumedetect_0 @ 0xc2f009080] histogram_42db: 4\n[out#0/null @ 0xc2f008900] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=26.8x elapsed=0:00:00.00    \n",
+      "output_sha256": "407a6e05b645ed7b9a324241db76617f3661b0f33e4c3f01365e32db1fe7eb51",
+      "output_tail": "eam #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x97d009080] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x97d009080] mean_volume: -54.4 dB\n[Parsed_volumedetect_0 @ 0x97d009080] max_volume: -42.1 dB\n[Parsed_volumedetect_0 @ 0x97d009080] histogram_42db: 4\n[out#0/null @ 0x97d008900] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=14.3x elapsed=0:00:00.00    \n",
       "rc": 0,
-      "secs": 0.0,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -803,10 +803,10 @@
         "null",
         "-"
       ],
-      "output_sha256": "26e14d6c87bc95690b52acf40da035873a45f251d604b4f0d3bd0ee522508b97",
-      "output_tail": "eam #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x8db040a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x8db040a80] mean_volume: -54.4 dB\n[Parsed_volumedetect_0 @ 0x8db040a80] max_volume: -42.7 dB\n[Parsed_volumedetect_0 @ 0x8db040a80] histogram_42db: 3\n[out#0/null @ 0x8db040300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=20.2x elapsed=0:00:00.00    \n",
+      "output_sha256": "4e63355a7060f261843b5e1b110a148cbd8b9fceae07c1df86ed4e0efcb0cb1e",
+      "output_tail": "eam #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x937009080] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x937009080] mean_volume: -54.4 dB\n[Parsed_volumedetect_0 @ 0x937009080] max_volume: -42.7 dB\n[Parsed_volumedetect_0 @ 0x937009080] histogram_42db: 3\n[out#0/null @ 0x937008900] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=11.5x elapsed=0:00:00.00    \n",
       "rc": 0,
-      "secs": 0.0,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -828,10 +828,10 @@
         "null",
         "-"
       ],
-      "output_sha256": "9965f07f22dcc8174be3e584dc50db50823ab190473f8e55736d49de28c43fed",
-      "output_tail": "8 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0xbdf009080] n_samples: 3840\n[Parsed_volumedetect_0 @ 0xbdf009080] mean_volume: -52.3 dB\n[Parsed_volumedetect_0 @ 0xbdf009080] max_volume: -38.8 dB\n[Parsed_volumedetect_0 @ 0xbdf009080] histogram_38db: 2\n[Parsed_volumedetect_0 @ 0xbdf009080] histogram_39db: 5\n[out#0/null @ 0xbdf008900] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=35.2x elapsed=0:00:00.00    \n",
+      "output_sha256": "226b368b47859447426cbd740d33d2456aa5c678489d9f77e15fcd3667b6398d",
+      "output_tail": "8 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x80f009080] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x80f009080] mean_volume: -52.3 dB\n[Parsed_volumedetect_0 @ 0x80f009080] max_volume: -38.8 dB\n[Parsed_volumedetect_0 @ 0x80f009080] histogram_38db: 2\n[Parsed_volumedetect_0 @ 0x80f009080] histogram_39db: 5\n[out#0/null @ 0x80f008900] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=19.3x elapsed=0:00:00.00    \n",
       "rc": 0,
-      "secs": 0.0,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -853,10 +853,10 @@
         "null",
         "-"
       ],
-      "output_sha256": "40786d3c74f547b3b989c148b940a388c4abdb8663e6bda34aa888f10b1b4a42",
-      "output_tail": " kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0xb33040a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0xb33040a80] mean_volume: -54.7 dB\n[Parsed_volumedetect_0 @ 0xb33040a80] max_volume: -44.0 dB\n[Parsed_volumedetect_0 @ 0xb33040a80] histogram_43db: 1\n[Parsed_volumedetect_0 @ 0xb33040a80] histogram_44db: 10\n[out#0/null @ 0xb33040300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=21.7x elapsed=0:00:00.00    \n",
+      "output_sha256": "af44bd21d89f27188dd767b7d15f2c4527c89fe8aef24df24137b93cf3a985cf",
+      "output_tail": " kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x947024a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x947024a80] mean_volume: -54.7 dB\n[Parsed_volumedetect_0 @ 0x947024a80] max_volume: -44.0 dB\n[Parsed_volumedetect_0 @ 0x947024a80] histogram_43db: 1\n[Parsed_volumedetect_0 @ 0x947024a80] histogram_44db: 10\n[out#0/null @ 0x947024300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=12.3x elapsed=0:00:00.00    \n",
       "rc": 0,
-      "secs": 0.0,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -878,10 +878,10 @@
         "null",
         "-"
       ],
-      "output_sha256": "50a0606e009bdcd6db22ebb8437a19493fec86273b9469881e36fd08c4e5c195",
-      "output_tail": "8 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0xae3044a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0xae3044a80] mean_volume: -54.7 dB\n[Parsed_volumedetect_0 @ 0xae3044a80] max_volume: -42.8 dB\n[Parsed_volumedetect_0 @ 0xae3044a80] histogram_42db: 1\n[Parsed_volumedetect_0 @ 0xae3044a80] histogram_43db: 3\n[out#0/null @ 0xae3044300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=30.7x elapsed=0:00:00.00    \n",
+      "output_sha256": "a63277ffbe65c5d24dab2d73051a42b630eb425d0160ef02a67a1605901cf72e",
+      "output_tail": "8 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0xc5d040a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0xc5d040a80] mean_volume: -54.7 dB\n[Parsed_volumedetect_0 @ 0xc5d040a80] max_volume: -42.8 dB\n[Parsed_volumedetect_0 @ 0xc5d040a80] histogram_42db: 1\n[Parsed_volumedetect_0 @ 0xc5d040a80] histogram_43db: 3\n[out#0/null @ 0xc5d040300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=  18x elapsed=0:00:00.00    \n",
       "rc": 0,
-      "secs": 0.0,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -898,10 +898,10 @@
         "null",
         "-"
       ],
-      "output_sha256": "ea09052aaeb310bfd1529484a66c4390a018fe4176990f87fa68a54c8e4011a0",
-      "output_tail": "progressive), 1080x1920 [SAR 1:1 DAR 9:16], q=2-31, 200 kb/s, 30 fps, 30 tbn (default)\n    Metadata:\n      encoder         : Lavc63.1.102 wrapped_avframe\n      handler_name    : VideoHandler\n  Stream #0:1(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[out#0/null @ 0x833040300] video:271KiB audio:2044KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nframe=  654 fps=0.0 q=-0.0 Lsize=N/A time=00:00:21.80 bitrate=N/A speed=32.9x elapsed=0:00:00.66    \n",
+      "output_sha256": "829003083e651ca1aafef1188b202c04d98e864d8c1066f169e8efc80c18814a",
+      "output_tail": "progressive), 1080x1920 [SAR 1:1 DAR 9:16], q=2-31, 200 kb/s, 30 fps, 30 tbn (default)\n    Metadata:\n      encoder         : Lavc63.1.102 wrapped_avframe\n      handler_name    : VideoHandler\n  Stream #0:1(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[out#0/null @ 0xa17404300] video:271KiB audio:2044KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nframe=  654 fps=523 q=-0.0 Lsize=N/A time=00:00:21.80 bitrate=N/A speed=17.4x elapsed=0:00:01.25    \n",
       "rc": 0,
-      "secs": 0.7,
+      "secs": 1.3,
       "timed_out": false,
       "truncated": false
     },
@@ -918,10 +918,10 @@
         "null",
         "-"
       ],
-      "output_sha256": "92bc588d6c145547c5d28164f9555af3825640643325d4f245d532ac07ac6e07",
-      "output_tail": "progressive), 1080x1920 [SAR 1:1 DAR 9:16], q=2-31, 200 kb/s, 30 fps, 30 tbn (default)\n    Metadata:\n      encoder         : Lavc63.1.102 wrapped_avframe\n      handler_name    : VideoHandler\n  Stream #0:1(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[out#0/null @ 0xbbb044300] video:271KiB audio:2044KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nframe=  654 fps=580 q=-0.0 Lsize=N/A time=00:00:21.80 bitrate=N/A speed=19.3x elapsed=0:00:01.12    \n",
+      "output_sha256": "2234926703b9ce944ebf65ef1d60e84e4cb157fdceaf6f94768f96996e6d6565",
+      "output_tail": "progressive), 1080x1920 [SAR 1:1 DAR 9:16], q=2-31, 200 kb/s, 30 fps, 30 tbn (default)\n    Metadata:\n      encoder         : Lavc63.1.102 wrapped_avframe\n      handler_name    : VideoHandler\n  Stream #0:1(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[out#0/null @ 0x733040300] video:271KiB audio:2044KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nframe=  654 fps=390 q=-0.0 Lsize=N/A time=00:00:21.80 bitrate=N/A speed=  13x elapsed=0:00:01.67    \n",
       "rc": 0,
-      "secs": 1.2,
+      "secs": 1.7,
       "timed_out": false,
       "truncated": false
     },
@@ -939,7 +939,7 @@
       "output_sha256": "3f09f4956c2129de7e9665a8dd8b692490d0ce69ead751f612be85135b4dd10a",
       "output_tail": "/marketing-engine/07-outputs/acceptance-01/day01/v2/final-9x16.mp4\",\n        \"nb_streams\": 2,\n        \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"21.800000\",\n        \"size\": \"24909902\",\n        \"bit_rate\": \"9141248\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"isom\",\n            \"minor_version\": \"512\",\n            \"compatible_brands\": \"isomiso2avc1mp41\",\n            \"encoder\": \"Lavf63.1.102\"\n        }\n    }\n}\n",
       "rc": 0,
-      "secs": 0.0,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -957,7 +957,7 @@
       "output_sha256": "a8cfe4300a9a39a0f3a046999a6859d309fc1122e6f53cff238ebacb799e2223",
       "output_tail": "/marketing-engine/07-outputs/acceptance-01/day01/v3/final-9x16.mp4\",\n        \"nb_streams\": 2,\n        \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"22.566667\",\n        \"size\": \"25903616\",\n        \"bit_rate\": \"9182965\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"isom\",\n            \"minor_version\": \"512\",\n            \"compatible_brands\": \"isomiso2avc1mp41\",\n            \"encoder\": \"Lavf63.1.102\"\n        }\n    }\n}\n",
       "rc": 0,
-      "secs": 0.0,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -974,10 +974,10 @@
         "null",
         "-"
       ],
-      "output_sha256": "ce8e9c178a8ca7dcb633fdffe06a7a923b104619b52074709ea8777f290fd858",
-      "output_tail": "1ec0] silence_end: 17.172542 | silence_duration: 0.219687\n[Parsed_silencedetect_0 @ 0xa21021ec0] silence_start: 18.05325\n[Parsed_silencedetect_0 @ 0xa21021ec0] silence_end: 18.268021 | silence_duration: 0.214771\n[Parsed_silencedetect_0 @ 0xa21021ec0] silence_start: 21.424292\n[Parsed_silencedetect_0 @ 0xa21021ec0] silence_end: 22.566667 | silence_duration: 1.142375\n[out#0/null @ 0xa21020300] video:280KiB audio:2116KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nframe=  677 fps=0.0 q=-0.0 Lsize=N/A time=00:00:22.56 bitrate=N/A speed=  31x elapsed=0:00:00.72    \n",
+      "output_sha256": "797f7ab1e559fd14e7f3b59644c609f6076821a17c038da064a998d84ac14919",
+      "output_tail": "a640] silence_end: 17.172542 | silence_duration: 0.219687\n[Parsed_silencedetect_0 @ 0xa1500a640] silence_start: 18.05325\n[Parsed_silencedetect_0 @ 0xa1500a640] silence_end: 18.268021 | silence_duration: 0.214771\n[Parsed_silencedetect_0 @ 0xa1500a640] silence_start: 21.424292\n[Parsed_silencedetect_0 @ 0xa1500a640] silence_end: 22.566667 | silence_duration: 1.142375\n[out#0/null @ 0xa15008a80] video:280KiB audio:2116KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nframe=  677 fps=0.0 q=-0.0 Lsize=N/A time=00:00:22.56 bitrate=N/A speed=23.1x elapsed=0:00:00.97    \n",
       "rc": 0,
-      "secs": 0.8,
+      "secs": 1.0,
       "timed_out": false,
       "truncated": false
     },
@@ -995,8 +995,8 @@
         "null",
         "-"
       ],
-      "output_sha256": "a6cb1743b12723d24d3ee6d136f3ff0f910d5d8e8162fd763bf29902d92c7484",
-      "output_tail": "ult)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x70d040a80] n_samples: 1083200\n[Parsed_volumedetect_0 @ 0x70d040a80] mean_volume: -13.9 dB\n[Parsed_volumedetect_0 @ 0x70d040a80] max_volume: -1.5 dB\n[Parsed_volumedetect_0 @ 0x70d040a80] histogram_1db: 944\n[Parsed_volumedetect_0 @ 0x70d040a80] histogram_2db: 3836\n[out#0/null @ 0x70d040300] video:0KiB audio:2116KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:22.56 bitrate=N/A speed=1.41e+03x elapsed=0:00:00.01    \n",
+      "output_sha256": "b81b8b352c07635d95f95267b2f5f604f6aaa24273f24345edc01079744c177f",
+      "output_tail": "ult)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x807404a80] n_samples: 1083200\n[Parsed_volumedetect_0 @ 0x807404a80] mean_volume: -13.9 dB\n[Parsed_volumedetect_0 @ 0x807404a80] max_volume: -1.5 dB\n[Parsed_volumedetect_0 @ 0x807404a80] histogram_1db: 944\n[Parsed_volumedetect_0 @ 0x807404a80] histogram_2db: 3836\n[out#0/null @ 0x807404300] video:0KiB audio:2116KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:22.56 bitrate=N/A speed=1.11e+03x elapsed=0:00:00.02    \n",
       "rc": 0,
       "secs": 0.1,
       "timed_out": false,
@@ -1020,10 +1020,10 @@
         "null",
         "-"
       ],
-      "output_sha256": "9b302d024c960ede9d85c033c2fec53646a5d4c0bef3c4df268e58a1b34d308e",
-      "output_tail": "eam #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x8db040a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x8db040a80] mean_volume: -54.5 dB\n[Parsed_volumedetect_0 @ 0x8db040a80] max_volume: -42.0 dB\n[Parsed_volumedetect_0 @ 0x8db040a80] histogram_42db: 3\n[out#0/null @ 0x8db040300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=34.6x elapsed=0:00:00.00    \n",
+      "output_sha256": "f1d67d054ecbf38fb242d769411ea702a1f3733d80a5ed1340d403ecf750d5dd",
+      "output_tail": "eam #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0xa29020a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0xa29020a80] mean_volume: -54.5 dB\n[Parsed_volumedetect_0 @ 0xa29020a80] max_volume: -42.0 dB\n[Parsed_volumedetect_0 @ 0xa29020a80] histogram_42db: 3\n[out#0/null @ 0xa29020300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=23.6x elapsed=0:00:00.00    \n",
       "rc": 0,
-      "secs": 0.0,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -1045,10 +1045,10 @@
         "null",
         "-"
       ],
-      "output_sha256": "99fa0bf510a9084b24e87fcdab5f9e3a0d09b889d1c4ec1768722041afe1eaa4",
-      "output_tail": "8 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x817040a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x817040a80] mean_volume: -55.8 dB\n[Parsed_volumedetect_0 @ 0x817040a80] max_volume: -42.6 dB\n[Parsed_volumedetect_0 @ 0x817040a80] histogram_42db: 2\n[Parsed_volumedetect_0 @ 0x817040a80] histogram_43db: 7\n[out#0/null @ 0x817040300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=39.4x elapsed=0:00:00.00    \n",
+      "output_sha256": "e31d186c2367272e885b8242b8b939d196a907554bf21eb9f9f157930692d38f",
+      "output_tail": "8 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0xa17010a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0xa17010a80] mean_volume: -55.8 dB\n[Parsed_volumedetect_0 @ 0xa17010a80] max_volume: -42.6 dB\n[Parsed_volumedetect_0 @ 0xa17010a80] histogram_42db: 2\n[Parsed_volumedetect_0 @ 0xa17010a80] histogram_43db: 7\n[out#0/null @ 0xa17010300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=  25x elapsed=0:00:00.00    \n",
       "rc": 0,
-      "secs": 0.0,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -1070,10 +1070,10 @@
         "null",
         "-"
       ],
-      "output_sha256": "e18bc0959e25ef13b2042c2c9c9b633f7112e51e04dcb52ccca786b98312d33e",
-      "output_tail": "eam #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0xac5020a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0xac5020a80] mean_volume: -54.2 dB\n[Parsed_volumedetect_0 @ 0xac5020a80] max_volume: -42.6 dB\n[Parsed_volumedetect_0 @ 0xac5020a80] histogram_42db: 3\n[out#0/null @ 0xac5020300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=14.6x elapsed=0:00:00.00    \n",
+      "output_sha256": "e78be746572332d275ed915445ad3bdad921f0d0f0e79d0ff085f5663d30b28c",
+      "output_tail": "eam #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0xa19009080] n_samples: 3840\n[Parsed_volumedetect_0 @ 0xa19009080] mean_volume: -54.2 dB\n[Parsed_volumedetect_0 @ 0xa19009080] max_volume: -42.6 dB\n[Parsed_volumedetect_0 @ 0xa19009080] histogram_42db: 3\n[out#0/null @ 0xa19008900] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=12.7x elapsed=0:00:00.00    \n",
       "rc": 0,
-      "secs": 0.0,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -1095,10 +1095,10 @@
         "null",
         "-"
       ],
-      "output_sha256": "addb2bb120365e64b67baee737b864d686043437f30df990bf54b8f2d66607ba",
-      "output_tail": "eam #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x987040a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x987040a80] mean_volume: -52.2 dB\n[Parsed_volumedetect_0 @ 0x987040a80] max_volume: -38.6 dB\n[Parsed_volumedetect_0 @ 0x987040a80] histogram_38db: 3\n[out#0/null @ 0x987040300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=34.4x elapsed=0:00:00.00    \n",
+      "output_sha256": "7b333f33a47ee2963fd94722785481814fc0cc1c223acf8d90786dcc6cb7d174",
+      "output_tail": "eam #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x8ed040a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x8ed040a80] mean_volume: -52.2 dB\n[Parsed_volumedetect_0 @ 0x8ed040a80] max_volume: -38.6 dB\n[Parsed_volumedetect_0 @ 0x8ed040a80] histogram_38db: 3\n[out#0/null @ 0x8ed040300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=22.4x elapsed=0:00:00.00    \n",
       "rc": 0,
-      "secs": 0.0,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -1120,10 +1120,10 @@
         "null",
         "-"
       ],
-      "output_sha256": "53cc80187c6705202de67d0834d79ed209a3fde80eee0e97eb5a61f5be3578d3",
-      "output_tail": "8 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x91b009080] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x91b009080] mean_volume: -54.5 dB\n[Parsed_volumedetect_0 @ 0x91b009080] max_volume: -42.3 dB\n[Parsed_volumedetect_0 @ 0x91b009080] histogram_42db: 1\n[Parsed_volumedetect_0 @ 0x91b009080] histogram_43db: 2\n[out#0/null @ 0x91b008900] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=21.5x elapsed=0:00:00.00    \n",
+      "output_sha256": "83e41d47910ca2697b507348c39b7203f7d3f03af6a365ffdba536bdf158c853",
+      "output_tail": "8 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x959009080] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x959009080] mean_volume: -54.5 dB\n[Parsed_volumedetect_0 @ 0x959009080] max_volume: -42.3 dB\n[Parsed_volumedetect_0 @ 0x959009080] histogram_42db: 1\n[Parsed_volumedetect_0 @ 0x959009080] histogram_43db: 2\n[out#0/null @ 0x959008900] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=10.4x elapsed=0:00:00.00    \n",
       "rc": 0,
-      "secs": 0.0,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -1145,10 +1145,10 @@
         "null",
         "-"
       ],
-      "output_sha256": "7773786ab1d959ea49740dab57bda27ec207a06d40b9f6350f66429184620378",
-      "output_tail": "8 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x839420a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x839420a80] mean_volume: -54.5 dB\n[Parsed_volumedetect_0 @ 0x839420a80] max_volume: -42.7 dB\n[Parsed_volumedetect_0 @ 0x839420a80] histogram_42db: 1\n[Parsed_volumedetect_0 @ 0x839420a80] histogram_43db: 2\n[out#0/null @ 0x839420300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=25.1x elapsed=0:00:00.00    \n",
+      "output_sha256": "b3182795a8edb7ffd28ee6b62d9a241e75f70a4956dc198414ddd3c9e7423236",
+      "output_tail": "8 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0xc7d044a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0xc7d044a80] mean_volume: -54.5 dB\n[Parsed_volumedetect_0 @ 0xc7d044a80] max_volume: -42.7 dB\n[Parsed_volumedetect_0 @ 0xc7d044a80] histogram_42db: 1\n[Parsed_volumedetect_0 @ 0xc7d044a80] histogram_43db: 2\n[out#0/null @ 0xc7d044300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=11.4x elapsed=0:00:00.00    \n",
       "rc": 0,
-      "secs": 0.0,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -1171,7 +1171,7 @@
       "output_sha256": "4cca8b28a944ad7148814812558e69da05b31dd6c22b8654cacdab98b47b7b59",
       "output_tail": "i.signalstats.YAVG=0.0993924\nframe:668  pts:669     pts_time:22.3\nlavfi.signalstats.YAVG=0.0586902\nframe:669  pts:670     pts_time:22.333333\nlavfi.signalstats.YAVG=1.16406\nframe:670  pts:671     pts_time:22.366667\nlavfi.signalstats.YAVG=0.207948\nframe:671  pts:672     pts_time:22.4\nlavfi.signalstats.YAVG=0.35325\nframe:672  pts:673     pts_time:22.433333\nlavfi.signalstats.YAVG=1.35648\nframe:673  pts:674     pts_time:22.466667\nlavfi.signalstats.YAVG=1.0177\nframe:674  pts:675     pts_time:22.5\nlavfi.signalstats.YAVG=1.34669\nframe:675  pts:676     pts_time:22.533333\nlavfi.signalstats.YAVG=2.40133\n",
       "rc": 0,
-      "secs": 1.2,
+      "secs": 2.1,
       "timed_out": false,
       "truncated": false
     },
@@ -1193,8 +1193,8 @@
         "null",
         "-"
       ],
-      "output_sha256": "e3530e56f6df5bdd0975ceef9919807cf879e3043ac0d2e62ab7364ef34af23c",
-      "output_tail": "eam #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x703040a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x703040a80] mean_volume: -54.5 dB\n[Parsed_volumedetect_0 @ 0x703040a80] max_volume: -42.0 dB\n[Parsed_volumedetect_0 @ 0x703040a80] histogram_42db: 3\n[out#0/null @ 0x703040300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=19.5x elapsed=0:00:00.00    \n",
+      "output_sha256": "be66b147b6a060d6b2c5c3cd325c685af61b38b4a78a95621ee74cd5970b458c",
+      "output_tail": "eam #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0xc97009080] n_samples: 3840\n[Parsed_volumedetect_0 @ 0xc97009080] mean_volume: -54.5 dB\n[Parsed_volumedetect_0 @ 0xc97009080] max_volume: -42.0 dB\n[Parsed_volumedetect_0 @ 0xc97009080] histogram_42db: 3\n[out#0/null @ 0xc97008900] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=  16x elapsed=0:00:00.00    \n",
       "rc": 0,
       "secs": 0.1,
       "timed_out": false,
@@ -1218,8 +1218,8 @@
         "null",
         "-"
       ],
-      "output_sha256": "13604d4109833ac4ba24947c05fa9a1494ed17dc66fcad09642f3510011ddebc",
-      "output_tail": "8 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x959020a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x959020a80] mean_volume: -55.8 dB\n[Parsed_volumedetect_0 @ 0x959020a80] max_volume: -42.6 dB\n[Parsed_volumedetect_0 @ 0x959020a80] histogram_42db: 2\n[Parsed_volumedetect_0 @ 0x959020a80] histogram_43db: 7\n[out#0/null @ 0x959020300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=33.3x elapsed=0:00:00.00    \n",
+      "output_sha256": "95097fdbda13b950b79f56f21cca05234488360dd58e0cb6755579afaef9977d",
+      "output_tail": "8 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0xab9044a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0xab9044a80] mean_volume: -55.8 dB\n[Parsed_volumedetect_0 @ 0xab9044a80] max_volume: -42.6 dB\n[Parsed_volumedetect_0 @ 0xab9044a80] histogram_42db: 2\n[Parsed_volumedetect_0 @ 0xab9044a80] histogram_43db: 7\n[out#0/null @ 0xab9044300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=18.8x elapsed=0:00:00.00    \n",
       "rc": 0,
       "secs": 0.1,
       "timed_out": false,
@@ -1243,10 +1243,10 @@
         "null",
         "-"
       ],
-      "output_sha256": "e83a3643ed07ebed9f4f242d6f6d4acbd6c9016278caf5fe4799e6b7c3c4a07b",
-      "output_tail": "eam #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0xba3024a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0xba3024a80] mean_volume: -54.2 dB\n[Parsed_volumedetect_0 @ 0xba3024a80] max_volume: -42.6 dB\n[Parsed_volumedetect_0 @ 0xba3024a80] histogram_42db: 3\n[out#0/null @ 0xba3024300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=18.2x elapsed=0:00:00.00    \n",
+      "output_sha256": "a01ca1c0f0850c017e0d0c097918bf4342d9836b8a96e33f0c1811d1c2ed8c11",
+      "output_tail": "eam #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x8d7044a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x8d7044a80] mean_volume: -54.2 dB\n[Parsed_volumedetect_0 @ 0x8d7044a80] max_volume: -42.6 dB\n[Parsed_volumedetect_0 @ 0x8d7044a80] histogram_42db: 3\n[out#0/null @ 0x8d7044300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=9.44x elapsed=0:00:00.00    \n",
       "rc": 0,
-      "secs": 0.0,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -1268,10 +1268,10 @@
         "null",
         "-"
       ],
-      "output_sha256": "d6569b404ee9ea31cc2e221fe6be8ffd93732e7a6e9225cd184d7a970e00c340",
-      "output_tail": "eam #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x7d3040a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x7d3040a80] mean_volume: -52.2 dB\n[Parsed_volumedetect_0 @ 0x7d3040a80] max_volume: -38.6 dB\n[Parsed_volumedetect_0 @ 0x7d3040a80] histogram_38db: 3\n[out#0/null @ 0x7d3040300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=35.6x elapsed=0:00:00.00    \n",
+      "output_sha256": "c813b76736d08853a6e4272e66bd0adfd70a7b4d82c5ff05301fc96738559f21",
+      "output_tail": "eam #0:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0xb19009080] n_samples: 3840\n[Parsed_volumedetect_0 @ 0xb19009080] mean_volume: -52.2 dB\n[Parsed_volumedetect_0 @ 0xb19009080] max_volume: -38.6 dB\n[Parsed_volumedetect_0 @ 0xb19009080] histogram_38db: 3\n[out#0/null @ 0xb19008900] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=  21x elapsed=0:00:00.00    \n",
       "rc": 0,
-      "secs": 0.0,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -1293,10 +1293,10 @@
         "null",
         "-"
       ],
-      "output_sha256": "61fa18d983cbc573b05945524c6fc82bf4891235f65f53b50e9df0151431bfc5",
-      "output_tail": "8 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0xc55044a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0xc55044a80] mean_volume: -54.5 dB\n[Parsed_volumedetect_0 @ 0xc55044a80] max_volume: -42.3 dB\n[Parsed_volumedetect_0 @ 0xc55044a80] histogram_42db: 1\n[Parsed_volumedetect_0 @ 0xc55044a80] histogram_43db: 2\n[out#0/null @ 0xc55044300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=21.5x elapsed=0:00:00.00    \n",
+      "output_sha256": "1e47a4fcc25ba36b781a8933d8bf01be421bd9edc1e4deaeb664013fc0f5a836",
+      "output_tail": "8 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x959009080] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x959009080] mean_volume: -54.5 dB\n[Parsed_volumedetect_0 @ 0x959009080] max_volume: -42.3 dB\n[Parsed_volumedetect_0 @ 0x959009080] histogram_42db: 1\n[Parsed_volumedetect_0 @ 0x959009080] histogram_43db: 2\n[out#0/null @ 0x959008900] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=13.1x elapsed=0:00:00.00    \n",
       "rc": 0,
-      "secs": 0.0,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -1318,10 +1318,10 @@
         "null",
         "-"
       ],
-      "output_sha256": "87e36f4ebfaace3bc00fddebcaee4d406ebf8676692fa0e83cc83ca18bc519bd",
-      "output_tail": "8 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x797040a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x797040a80] mean_volume: -54.5 dB\n[Parsed_volumedetect_0 @ 0x797040a80] max_volume: -42.7 dB\n[Parsed_volumedetect_0 @ 0x797040a80] histogram_42db: 1\n[Parsed_volumedetect_0 @ 0x797040a80] histogram_43db: 2\n[out#0/null @ 0x797040300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=25.1x elapsed=0:00:00.00    \n",
+      "output_sha256": "7f86146bd6de814d4dad4db39a650cf674a4475279a2196af53237944a9731f0",
+      "output_tail": "8 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_volumedetect_0 @ 0x907438a80] n_samples: 3840\n[Parsed_volumedetect_0 @ 0x907438a80] mean_volume: -54.5 dB\n[Parsed_volumedetect_0 @ 0x907438a80] max_volume: -42.7 dB\n[Parsed_volumedetect_0 @ 0x907438a80] histogram_42db: 1\n[Parsed_volumedetect_0 @ 0x907438a80] histogram_43db: 2\n[out#0/null @ 0x907438300] video:0KiB audio:8KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:00.08 bitrate=N/A speed=6.46x elapsed=0:00:00.01    \n",
       "rc": 0,
-      "secs": 0.0,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -1338,10 +1338,10 @@
         "null",
         "-"
       ],
-      "output_sha256": "2009c34c3facc881e71ff50c912d33134cf5d8b8d1ca0da5e0ba7367f3541893",
-      "output_tail": "progressive), 1080x1920 [SAR 1:1 DAR 9:16], q=2-31, 200 kb/s, 30 fps, 30 tbn (default)\n    Metadata:\n      encoder         : Lavc63.1.102 wrapped_avframe\n      handler_name    : VideoHandler\n  Stream #0:1(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[out#0/null @ 0xc4d008a80] video:280KiB audio:2116KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nframe=  677 fps=422 q=-0.0 Lsize=N/A time=00:00:22.56 bitrate=N/A speed=14.1x elapsed=0:00:01.60    \n",
+      "output_sha256": "7ab88b4757aa7509b240f8b6baa6751464b827d2ba5465a55687f8fc4888b8a2",
+      "output_tail": "progressive), 1080x1920 [SAR 1:1 DAR 9:16], q=2-31, 200 kb/s, 30 fps, 30 tbn (default)\n    Metadata:\n      encoder         : Lavc63.1.102 wrapped_avframe\n      handler_name    : VideoHandler\n  Stream #0:1(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[out#0/null @ 0x71d040300] video:280KiB audio:2116KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nframe=  677 fps=0.0 q=-0.0 Lsize=N/A time=00:00:22.56 bitrate=N/A speed=23.1x elapsed=0:00:00.97    \n",
       "rc": 0,
-      "secs": 1.7,
+      "secs": 1.1,
       "timed_out": false,
       "truncated": false
     },
@@ -1358,10 +1358,10 @@
         "null",
         "-"
       ],
-      "output_sha256": "c8faa15f7dc60a4edbbae95cc6aae13107c005052340b0e2bfd567b7cea2de45",
-      "output_tail": "progressive), 1080x1920 [SAR 1:1 DAR 9:16], q=2-31, 200 kb/s, 30 fps, 30 tbn (default)\n    Metadata:\n      encoder         : Lavc63.1.102 wrapped_avframe\n      handler_name    : VideoHandler\n  Stream #0:1(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[out#0/null @ 0xafb008a80] video:280KiB audio:2116KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nframe=  677 fps=250 q=-0.0 Lsize=N/A time=00:00:22.56 bitrate=N/A speed=8.34x elapsed=0:00:02.70    \n",
+      "output_sha256": "331f113d8193c33b05aea5a54fd863200bb8da673b726b3a5ed9d5522f8181b9",
+      "output_tail": "progressive), 1080x1920 [SAR 1:1 DAR 9:16], q=2-31, 200 kb/s, 30 fps, 30 tbn (default)\n    Metadata:\n      encoder         : Lavc63.1.102 wrapped_avframe\n      handler_name    : VideoHandler\n  Stream #0:1(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[out#0/null @ 0x7d1040300] video:280KiB audio:2116KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nframe=  677 fps=411 q=-0.0 Lsize=N/A time=00:00:22.56 bitrate=N/A speed=13.7x elapsed=0:00:01.64    \n",
       "rc": 0,
-      "secs": 2.8,
+      "secs": 1.7,
       "timed_out": false,
       "truncated": false
     },
@@ -1576,8 +1576,8 @@
   "points": 0,
   "proof": "`O/day01/v1/qc.json`, `edl.json`",
   "requirement": "Every cut sits in silence. No dead air over 0.6 s. `blackdetect` and `freezedetect` empty. No repeated take (text similarity under 0.8 between kept segments). A visible change at least every 4 s.",
-  "run_id": "verify-20261120T032859Z-870e",
-  "seconds": 17.1,
+  "run_id": "verify-20261120T052309Z-5c22",
+  "seconds": 21.3,
   "status": "fail",
   "weight": 3,
   "would_pass_without_code_gate": true

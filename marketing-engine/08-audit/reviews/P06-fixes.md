@@ -131,3 +131,7 @@ Fix: finals (`07-outputs/**/final-9x16.mp4`, about 26 MB each) are ignored again
 - Contrast margin is thin: violet text measures 4.72:1 against the 4.5:1 limit on the rehearsal footage.
 - Jev answered the first-frame and AI-person questions on a terminal replay; a person must confirm on real phone footage.
 - The privacy tick, the 90 s reviewer test, the safe-zone phone check, phone footage and approval stay open in `07-outputs/acceptance-01/day01/human-open.json`.
+
+## Round 2 (fix loop cluster 3): W10 full-frame watermark read
+
+- W10 (watermark: PARTLY). The corner OCR missed a vendor mark placed mid-frame. `03-pipelines/qc/checks.py` now also OCRs the whole frame (2x, gray, tesseract psm 11) at 0.5, 3, 6, 9, 12, 15 and 18 s (under the duration) and matches `VENDOR_RE` (editor and stock vendor names); corner reads keep `WATERMARK_RE`, so caption words in the caption band do not trip it. `08-audit/checks/D1.py` repeats the same full-frame read at up to 7 times. Test: `test_mid_frame_vendor_mark_fails_but_caption_handles_do_not` in `qc/tests/test_checks.py` (47 pass). Status: fixed. D1 changed, so its Sol record needs the orchestrator's confirm pass.

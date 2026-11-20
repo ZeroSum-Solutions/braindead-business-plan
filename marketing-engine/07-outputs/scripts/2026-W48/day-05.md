@@ -12,51 +12,51 @@ ending_known: true
 ---
 
 ## Hook
-Picture: Tight phone shot of the laptop screen with the run output count 59 readable and Alex's finger resting beside the line.
-On-screen text: "What do 59 outliers share?"
-First line: "What do 59 outliers share?"
+Picture: Close shot of a laptop screen showing the scan output list, with a hand scrolling through the saved lines.
+On-screen text: "Saving 81 lines, copying zero"
+First line: "Saving 81 lines, copying zero"
 
 ## Script
-What do 59 outliers share.
-(beat) Our first run scanned public short-video channels and flagged those as outliers.
-We saved 81 lines from them: 59 titles and 22 first description lines.
-Shapes to study, never to copy.
-(beat) One catch.
-That gives us titles and description lines, not the spoken openings.
-We have not checked those yet.
-When a short video keeps you watching, is it the title or the spoken opening?
+Saving 81 lines, copying zero.
+(to camera) We're three friends building an AI business in public.
+We scanned public short-video channels for outliers.
+That's a video that beat its own channel's median upload.
+Our first run found 59 of them.
+From those, we saved 81 lines: 59 titles and 22 first description lines.
+They're shapes to study, never to copy.
+(beat) Here's what made us doubt it a bit.
+These are titles and description lines.
+They're not spoken openings we checked.
 
 ## Cuts
-0:00-0:03 tight phone shot of the laptop screen, count 59 readable, hook on screen. 0:03-0:09 screen capture of the run output, slow scroll, titles and channel names blurred. 0:09-0:12 screen capture of the 81 total. 0:12-0:16 screen capture of the 59 titles and 22 first description lines split. 0:16-0:21 over-the-shoulder, Alex scrolling the saved lines, screen text unreadable. 0:21-0:30 screen capture of the counts for the catch. 0:30-0:38 hold on the final frame of the counts while the question is spoken.
+0:00 screen capture of the output list, hook on screen. 0:03 cut to a builder at the laptop, saying who we are. 0:08 back to the screen for what an outlier is. 0:15 scroll the saved lines while the numbers are said. 0:26 builder to camera for the doubt. 0:33 hold on the builder for the closing question. 0:38 end.
 
 ## On-screen text
-0:00 What do 59 outliers share.
-0:04 First run: public short-video channels
-0:09 81 lines saved
-0:12 59 titles, 22 first description lines
-0:16 Shapes to study, never to copy
-0:22 Spoken openings not checked yet
+0:00 Saving 81 lines, copying zero
+0:08 Outlier: a video that beat its own channel's median
+0:15 59 outliers found
+0:19 59 titles and 22 first description lines
+0:23 Shapes to study, never to copy
+0:28 Titles and description lines, not spoken openings
 
 ## Ending
-Line: "When a short video keeps you watching, is it the title or the spoken opening?"
+Line: "When you study another channel, where do you draw the line between learning from it and copying it?"
 
 ## Caption
-59 short videos that beat their own channel's median upload, 81 saved lines, and one thing we have not checked yet.
+We scanned public short-video channels for outliers and saved 81 lines to study, not to copy.
 
 ## Check before posting
-- The numbers match the facts: 59 outliers, 81 lines, 59 titles and 22 first description lines.
-- No channel name, creator handle, third-party video title or thumbnail from the scanned channels is readable in any shot.
-- No product name, client name, Alex's other business or person other than Alex appears in any shot. Meagan does not appear.
-- The catch line says these are titles and description lines, not the spoken openings, and that the spoken openings are not checked yet.
+- The numbers on screen match the run output: 59 outliers, 81 lines, 59 titles and 22 first description lines.
+- No channel name, creator name or video title from the scan is readable in the screen capture.
+- No product name, company name or person outside the three builders appears in any shot, and Meagan is not in any shot.
 
 ## Shots
-Framing: Screen capture of the run output, cropped to 9:16, plus phone shots of Alex at the laptop. Face not required. Only counts are readable; third-party titles and channel names are blurred or out of frame.
-Location: Alex's usual work spot, at the laptop.
-Capture: Phone footage: vertical 9:16, 4K, 30 fps. Crop screen recordings to 9:16, keeping each featured count large and readable.
+Framing: Vertical 9:16. Screen capture fills the frame for the scan output shots. Builder shots are medium close-up at the laptop, eye level.
+Location: The team's usual desk with the laptop, no logos or other screens visible.
+Capture: vertical 9:16, 4K, 30 fps
 Shot list:
-1. Tight phone shot: the laptop screen showing the run output, count 59 readable, Alex's finger resting beside the line, for the opening frame.
-2. Screen capture: the intel run output, slow scroll, outlier titles and channel names blurred.
-3. Screen capture: the saved lines total, with 81 readable.
-4. Screen capture: the split into 59 titles and 22 first description lines.
-5. Over-the-shoulder: Alex scrolling the saved lines at the laptop, screen text unreadable.
-6. Screen capture: a held final frame of the counts, for the closing question.
+1. Screen capture of the intel run output listing the outliers and the saved lines, with the counts visible.
+2. Builder scrolling the scan output at the laptop, over the shoulder, with channel names blurred or cropped out.
+3. Builder to camera saying the line about who we are.
+4. Builder to camera for the doubt about titles and description lines.
+5. Builder to camera for the closing question, held a beat after the last word.

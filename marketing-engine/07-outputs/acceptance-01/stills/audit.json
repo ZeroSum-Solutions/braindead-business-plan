@@ -1,5 +1,5 @@
 {
-  "built_at": "2026-11-19T21:57:32Z",
+  "built_at": "2026-11-20T05:07:06Z",
   "facts": {
     "block": 20,
     "false_alarms": 0,
@@ -74,12 +74,12 @@
             "rect": [
               90,
               1528,
-              383,
+              481,
               1572
             ],
             "role": "footer",
             "size": 44,
-            "text": "BUILD LOG"
+            "text": "ZS BUILD LOG"
           }
         ],
         "decor": [],
@@ -163,12 +163,12 @@
             "rect": [
               90,
               1521,
-              383,
+              481,
               1579
             ],
             "role": "footer",
             "size": 44,
-            "text": "Build log",
+            "text": "ZS build log",
             "visible": true,
             "weight": "500"
           }
@@ -178,7 +178,7 @@
       "height": 1920,
       "index": 1,
       "kind": "cover",
-      "sha256": "417e04d853d705b957b0520e23efe5163b32f6f203de699122704470700973d0",
+      "sha256": "b8e65dac291b5e51f19cd533ee3aef37e8498187195ea9c5fcdb20d88ccf5a62",
       "source": "source/cover-01.html",
       "width": 1080
     },
@@ -217,12 +217,12 @@
             "rect": [
               90,
               1528,
-              383,
+              481,
               1572
             ],
             "role": "footer",
             "size": 44,
-            "text": "BUILD LOG"
+            "text": "ZS BUILD LOG"
           }
         ],
         "decor": [],
@@ -322,12 +322,12 @@
             "rect": [
               90,
               1521,
-              383,
+              481,
               1579
             ],
             "role": "footer",
             "size": 44,
-            "text": "Build log",
+            "text": "ZS build log",
             "visible": true,
             "weight": "500"
           }
@@ -337,7 +337,7 @@
       "height": 1920,
       "index": 2,
       "kind": "cover",
-      "sha256": "b4e75839d0d3373c9c220ebd70ddae8e6bd625e8e1da12a5e1db31b160f238f9",
+      "sha256": "1790fd508f5ecd5fe03953d16be1c259d5a8258b50b02dc446bb9b77f099e35f",
       "source": "source/cover-02.html",
       "width": 1080
     },
@@ -376,12 +376,12 @@
             "rect": [
               90,
               1528,
-              383,
+              481,
               1572
             ],
             "role": "footer",
             "size": 44,
-            "text": "BUILD LOG"
+            "text": "ZS BUILD LOG"
           }
         ],
         "decor": [
@@ -476,12 +476,12 @@
             "rect": [
               90,
               1521,
-              383,
+              481,
               1579
             ],
             "role": "footer",
             "size": 44,
-            "text": "Build log",
+            "text": "ZS build log",
             "visible": true,
             "weight": "500"
           }
@@ -491,7 +491,7 @@
       "height": 1920,
       "index": 3,
       "kind": "cover",
-      "sha256": "c40049e92df0ff1ea3a75b4bc6d5d643af29e443c4446b1c9da73e66ce2b9c24",
+      "sha256": "ea6a9d92213086b6dc6a239198b172da3acaaef3d6bb15e5edf825a0c6277947",
       "source": "source/cover-03.html",
       "width": 1080
     },
@@ -517,12 +517,12 @@
             "rect": [
               90,
               94,
-              356,
+              445,
               134
             ],
             "role": "kicker",
             "size": 40,
-            "text": "BUILD LOG"
+            "text": "ZS BUILD LOG"
           },
           {
             "group": null,
@@ -603,12 +603,12 @@
             "rect": [
               90,
               87,
-              356,
+              445,
               140
             ],
             "role": "kicker",
             "size": 40,
-            "text": "Build log",
+            "text": "ZS build log",
             "visible": true,
             "weight": "500"
           },
@@ -634,7 +634,7 @@
       "height": 1350,
       "index": 1,
       "kind": "slide",
-      "sha256": "9d5831a9d4bd2b66b467fc2366eec361faf3c6de0bc72544808155e633ccc3b0",
+      "sha256": "d16998e7da84737a2d65c587190562bbd34f9311a02fd11a77806b260c0eb164",
       "source": "source/slide-01.html",
       "width": 1080
     },
@@ -738,12 +738,12 @@
             "rect": [
               90,
               94,
-              356,
+              445,
               134
             ],
             "role": "kicker",
             "size": 40,
-            "text": "BUILD LOG"
+            "text": "ZS BUILD LOG"
           },
           {
             "group": null,
@@ -921,12 +921,12 @@
             "rect": [
               90,
               87,
-              356,
+              445,
               140
             ],
             "role": "kicker",
             "size": 40,
-            "text": "Build log",
+            "text": "ZS build log",
             "visible": true,
             "weight": "500"
           },
@@ -952,7 +952,7 @@
       "height": 1350,
       "index": 2,
       "kind": "slide",
-      "sha256": "6a290460695f45ae8d74d267ff1a49395d5f61dec73f5a002f10f678d5e97b2e",
+      "sha256": "88432bf8eaaea3d122aa3ab0e65b17cb2849f87ec883b23415f1398d9fa644a8",
       "source": "source/slide-02.html",
       "width": 1080
     },
@@ -1030,12 +1030,12 @@
             "rect": [
               90,
               94,
-              356,
+              445,
               134
             ],
             "role": "kicker",
             "size": 40,
-            "text": "BUILD LOG"
+            "text": "ZS BUILD LOG"
           },
           {
             "group": null,
@@ -1148,12 +1148,12 @@
             "rect": [
               90,
               87,
-              356,
+              445,
               140
             ],
             "role": "kicker",
             "size": 40,
-            "text": "Build log",
+            "text": "ZS build log",
             "visible": true,
             "weight": "500"
           },
@@ -1179,7 +1179,7 @@
       "height": 1350,
       "index": 3,
       "kind": "slide",
-      "sha256": "407679ffebc9af9769cfd849f4e2909f443fe02dc515ecfdd3bd7aecb9fb2f25",
+      "sha256": "6fe0f9fe82df183b94f24ec88ddacbbe92e03678d6cf70aae9cd61f5817bc329",
       "source": "source/slide-03.html",
       "width": 1080
     },
@@ -1231,12 +1231,12 @@
             "rect": [
               90,
               94,
-              356,
+              445,
               134
             ],
             "role": "kicker",
             "size": 40,
-            "text": "BUILD LOG"
+            "text": "ZS BUILD LOG"
           },
           {
             "group": null,
@@ -1334,12 +1334,12 @@
             "rect": [
               90,
               87,
-              356,
+              445,
               140
             ],
             "role": "kicker",
             "size": 40,
-            "text": "Build log",
+            "text": "ZS build log",
             "visible": true,
             "weight": "500"
           },
@@ -1365,7 +1365,7 @@
       "height": 1350,
       "index": 4,
       "kind": "slide",
-      "sha256": "bcf58a6bc086b03c4485f3ccbb5d69038ac01c0130c4bd3f73fee236322433c6",
+      "sha256": "369a734b83f4a06e0cacb0eea63b8fddb2a9d97c994f1c800b5137372c0f77cc",
       "source": "source/slide-04.html",
       "width": 1080
     },
@@ -1404,12 +1404,12 @@
             "rect": [
               90,
               94,
-              356,
+              445,
               134
             ],
             "role": "kicker",
             "size": 40,
-            "text": "BUILD LOG"
+            "text": "ZS BUILD LOG"
           },
           {
             "group": null,
@@ -1491,12 +1491,12 @@
             "rect": [
               90,
               87,
-              356,
+              445,
               140
             ],
             "role": "kicker",
             "size": 40,
-            "text": "Build log",
+            "text": "ZS build log",
             "visible": true,
             "weight": "500"
           },
@@ -1522,7 +1522,7 @@
       "height": 1350,
       "index": 5,
       "kind": "slide",
-      "sha256": "4f59a17772c2931bb0b655365e40f6bf054d6a89b358121885434a85ddcce7cb",
+      "sha256": "51f41d306f75eb7a646041214926de667acb64bee60e49f417f4ae66f8444eec",
       "source": "source/slide-05.html",
       "width": 1080
     },
@@ -1548,12 +1548,12 @@
             "rect": [
               90,
               94,
-              356,
+              445,
               134
             ],
             "role": "kicker",
             "size": 40,
-            "text": "BUILD LOG"
+            "text": "ZS BUILD LOG"
           },
           {
             "group": null,
@@ -1634,12 +1634,12 @@
             "rect": [
               90,
               87,
-              356,
+              445,
               140
             ],
             "role": "kicker",
             "size": 40,
-            "text": "Build log",
+            "text": "ZS build log",
             "visible": true,
             "weight": "500"
           },
@@ -1665,7 +1665,7 @@
       "height": 1350,
       "index": 6,
       "kind": "slide",
-      "sha256": "d5a7633ce1fc4e8f1896c07805cc1ba82f75659e1d3d56bc9c645e3b41f439a4",
+      "sha256": "b92783598882a26089f44eabfb21b1c7fb9a842c3466ca67d625bdb46b034e2d",
       "source": "source/slide-06.html",
       "width": 1080
     }

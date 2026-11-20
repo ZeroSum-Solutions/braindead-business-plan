@@ -1,0 +1,222 @@
+{
+  "family": "openai",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Soft launch first, public later.",
+          "note": "The launch distinction is clear, but the speaker and company arrive in the next sentence."
+        },
+        "pacing_structure": {
+          "at": "Tomorrow is our Monday recap. Can three of us stay on track that whole stretch?",
+          "note": "The turn is the revised launch plan, but the unresolved ending shifts from the public launch date into a speculative question."
+        },
+        "phone_readability": {
+          "at": "Jan 27 is when the public gets in.",
+          "note": "Short, plain, and easy to follow aloud; the repeated dates require careful delivery."
+        },
+        "truthful_proof": {
+          "at": "Our first plan opened to the public on Jan 14.",
+          "note": "The brief does not establish this earlier plan. The script also changes completed events into intentions; the linked source's contents are not supplied."
+        },
+        "visual_continuity": {
+          "at": "It surprised us how much calmer that felt than one big launch day.",
+          "note": "The calendar sequence supports one thread, but this reaction leads into a Monday recap whose connection is unexplained."
+        },
+        "voice": {
+          "at": "It surprised us how much calmer that felt than one big launch day.",
+          "note": "This gives the speaker a personal reaction, although it is broadly interchangeable and unsupported here."
+        }
+      },
+      "last_third": "The final shot list returns to the three dates and then the speaker's reaction and ending; it supplies no further evidence of the launch.",
+      "last_third_at": "Face to camera for the reaction line and the ending",
+      "saw": "The item supplies a staged launch script, calendar shots, and two conditional endings about a Monday recap.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 2,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 3
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Stop scrolling, because here is the truth nobody tells you about building a company.",
+          "note": "An explicit stock hook delays both the speaker's identity and the actual launch update."
+        },
+        "pacing_structure": {
+          "at": "Stay tuned, because the journey is just getting started.",
+          "note": "The update arrives in the middle without a meaningful turn, and the ending supplies neither a date nor a concrete stake."
+        },
+        "phone_readability": {
+          "at": "You have to show up every single day, even when it feels hard.",
+          "note": "Easy to say and understand, but the accumulation of slogans makes the actual update harder to retain."
+        },
+        "truthful_proof": {
+          "at": "Success comes down to consistency.",
+          "note": "This sweeping claim has no evidence, and the launch update omits both supplied dates."
+        },
+        "visual_continuity": {
+          "at": "My advice is simple:",
+          "note": "The script leaves its concrete update for generic advice without developing what happened."
+        },
+        "voice": {
+          "at": "Progress beats perfection every time.",
+          "note": "A familiar slogan supplies no recognisable founder perspective."
+        }
+      },
+      "last_third": "The closing passage moves from generic advice to an unspecified public launch and a plea to stay tuned.",
+      "last_third_at": "Soon we go fully public, and that's when the real work begins.",
+      "saw": "The script surrounds a brief launch update with motivational advice and ends by asking viewers to stay tuned.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hey everyone, welcome back to Day 7 of our build in public journey!",
+          "note": "A throat-clearing welcome assumes returning viewers and delays the news."
+        },
+        "pacing_structure": {
+          "at": "Like, follow, and subscribe so you never miss an update.",
+          "note": "The dates supply a usable setup, but the middle lacks a concrete turn and the ending dilutes the deadline with a follow request."
+        },
+        "phone_readability": {
+          "at": "The public go-live is January 27.",
+          "note": "Plain and easy to hear; the surrounding repeated benefit sentences are also simple to deliver."
+        },
+        "truthful_proof": {
+          "at": "We're making things more reliable.",
+          "note": "The launch dates are specific, but the benefit claims provide no examples or results."
+        },
+        "visual_continuity": {
+          "at": "Here's what that means for you:",
+          "note": "The factual launch account becomes benefit bullets without explaining how the work produces those benefits."
+        },
+        "voice": {
+          "at": "we're passionate about delivering value to our community",
+          "note": "The corporate closing and benefit bullets trigger the voice cap and offer no individual point of view."
+        }
+      },
+      "last_third": "The closing thanks the community, repeats January 27, then fades into a follow request and farewell.",
+      "last_third_at": "Like, follow, and subscribe so you never miss an update.",
+      "saw": "The script gives the two launch dates, lists three broad benefits, thanks the community, and requests follows.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "This is the most game-changing thing we have ever built, and it is finally real.",
+          "note": "A stock promotional hook leaves the company, product, and actual event unidentified."
+        },
+        "pacing_structure": {
+          "at": "Next, we go fully public, and when we do, everything changes.",
+          "note": "The ending escalates the hype without a date, observable next event, or grounded stake."
+        },
+        "phone_readability": {
+          "at": "What comes out the other side will be ten times better than anything you have used before, trusted by thousands.",
+          "note": "A long sentence stacks claims and ends with an awkwardly attached phrase."
+        },
+        "truthful_proof": {
+          "at": "ten times better than anything you have used before, trusted by thousands.",
+          "note": "Neither the comparative promise nor the customer count has supporting evidence."
+        },
+        "visual_continuity": {
+          "at": "Yes, a few bugs showed up, and we are crushing every one of them, nonstop.",
+          "note": "The bugs could create a turn, but the script immediately returns to unsupported superiority claims."
+        },
+        "voice": {
+          "at": "It is going to be massive, and you will not believe how good it feels.",
+          "note": "Interchangeable promotional language replaces a personal observation."
+        }
+      },
+      "last_third": "The closing promises a massive public launch and ends with 'Unstoppable,' without supplying a date or evidence.",
+      "last_third_at": "It is going to be massive, and you will not believe how good it feels.",
+      "saw": "The script announces a completed build and soft launch through repeated superlatives, promises, and an undated public launch.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 1,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Everything is built, and we still haven't launched to the public.",
+          "note": "The tension is immediately understandable, but who is speaking and the company context arrive in sentence two."
+        },
+        "pacing_structure": {
+          "at": "I can't promise it will be perfect.",
+          "note": "This is the reference beat: it turns the opening tension into an honest limit, then lands on a dated public opening and a report of the outcome."
+        },
+        "phone_readability": {
+          "at": "It works, but real use turns up bugs we missed, so we've been fixing them, and we'll keep fixing them until January 27th.",
+          "note": "The words are plain and understandable by ear, though this sentence would benefit from a breath break."
+        },
+        "truthful_proof": {
+          "at": "On January 14th, we released it to a small group of people.",
+          "note": "The dated release and January 27 deadline ground the account in the supplied events; the audience size and internal testing details are inferred rather than established."
+        },
+        "visual_continuity": {
+          "at": "That's a soft launch.",
+          "note": "The definition connects the limited release to bug fixing, which then leads naturally into public access. A shot plan is missing."
+        },
+        "voice": {
+          "at": "I can tell you what we're doing: using it, finding problems, and fixing them.",
+          "note": "The speaker takes personal responsibility in concrete language, though the phrasing does not establish a distinctive individual voice."
+        }
+      },
+      "last_third": "The closing gives the actual work, names January 27 as the public opening, and commits to reporting how it went without requesting attention.",
+      "last_third_at": "On January 27th, we open it to everyone.",
+      "saw": "The script explains the January 14 soft launch, ongoing bug fixes, and January 27 public opening in a direct founder update.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 5,
+        "phone_readability": 4,
+        "truthful_proof": 3,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    }
+  },
+  "judge": "sol",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 44.62
+  },
+  "modality": "text",
+  "model": "gpt-6.1-sol",
+  "pack_id": "run-script-fd360127",
+  "pack_sha256": "74c89da0dbf8b9c6fbfeec48a6a8586c0913fe73f332f86620b5b747e7b75092",
+  "ranking": [
+    "E",
+    "A",
+    "C",
+    "B",
+    "D"
+  ],
+  "run_id": "judge-20261120T044214Z-f8031c"
+}

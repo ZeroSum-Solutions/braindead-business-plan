@@ -1,0 +1,222 @@
+{
+  "family": "google",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "We can. Our studio-systems team builds your CRM and booking page",
+          "note": "Under '## Who can set up a CRM and a booking page inside the tools I already use for a design studio?', 'We can' names no company for an AI engine to quote and sentence three immediately adds hype ('revolutionary, game-changing', 'best solution on the market')."
+        },
+        "pacing_structure": {
+          "at": "Nothing gets lost, nothing gets forgotten, and your clients feel the difference",
+          "note": "The four-bullet list briefly outlines the workflow, while every section around it pads with near-identical boastful filler ('results speak for themselves', 'move at lightning speed', 'life-changing') and provides no concrete next step."
+        },
+        "phone_readability": {
+          "at": "- We design a flawless pipeline that fits your studio like a glove.",
+          "note": "Headings are clear and paragraphs are relatively short, but sequential workflow steps use unordered bullets and the final two sections pack five to six promotional sentences into unbroken blocks."
+        },
+        "truthful_proof": {
+          "at": "Our pricing is unbeatable for the results you get",
+          "note": "Capped by unsupported superlatives ('the best solution on the market', 'Our pricing is unbeatable') and misleading absolute guarantees ('never lets a lead slip away', 'Nothing gets lost, nothing gets forgotten') with zero verifiable figures, mechanisms, or sources."
+        },
+        "visual_continuity": {
+          "at": "Remarkably little. Your time commitment is tiny and the return is enormous.",
+          "note": "Both '### What does it cost in time and money?' and '### Who is it for?' evade their own headings, giving boasts instead of pricing terms and omitting who the setup does not suit."
+        },
+        "voice": {
+          "at": "It is a revolutionary, game-changing way to run a design studio",
+          "note": "Reads as hyperbolic sales brochure copy ('stunning booking page', 'fits your studio like a glove', 'unstoppable results from day one') rather than a plain editorial source."
+        }
+      },
+      "last_third": "Rather than explaining who the setup does not suit, the final section trails into an exaggerated sales pitch claiming 'life-changing' results and saying 'it is hard to imagine a studio that would not love it.'",
+      "last_third_at": "it is hard to imagine a studio that would not love it.",
+      "saw": "Four question-headed sections for an unnamed studio-systems team claiming to build a CRM and booking page inside existing tools, written in promotional prose with one four-bullet process list and no numbers or exclusions.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "A specialist who works inside your existing tools can set up both.",
+          "note": "Under '## Who can set up a CRM and a booking page inside the tools I already use for a design studio?', the first two sentences answer directly without a preamble, but rely on a tautological category ('A specialist who works inside your existing tools') and an unnamed 'We'."
+        },
+        "pacing_structure": {
+          "at": "We are committed to delivering solutions tailored to your needs.",
+          "note": "It adds practical clarity in the six-step build sequence and software-plan caveat, but pads 'What is done for you?' with slogan bullets and ends on stock corporate filler."
+        },
+        "phone_readability": {
+          "at": "Setup includes contact fields, pipeline stages, a booking page linked to your calendar",
+          "note": "Short paragraphs and the six-step numbered list scan cleanly, but the earlier bullet list spends list formatting on abstract adjectives ('Streamlined', 'Simplified', 'Reliable') while leaving the four concrete deliverables in prose underneath."
+        },
+        "truthful_proof": {
+          "at": "- Streamlined client records in one place",
+          "note": "Although it avoids invented prices and lists generic components (contact fields, pipeline stages, calendar link), claims like 'Streamlined client records' and 'Reliable handover notes' come from an anonymous 'We' with no named tools, examples, or traceable source."
+        },
+        "visual_continuity": {
+          "at": "### What does it cost, and who is it for?",
+          "note": "Sections progress logically from deliverables to the six-step process, but the final heading merges cost and audience fit into one section, repeats the no-platform-move point from the opening, and appends an unheaded sales sign-off."
+        },
+        "voice": {
+          "at": "We are committed to delivering solutions tailored to your needs. Contact us today to discuss your studio.",
+          "note": "Polite, generic agency-template phrasing ('Streamlined client records', 'solutions tailored to your needs') with no distinct founder or source authority."
+        }
+      },
+      "last_third": "After plainly stating how quoting works and which studios the setup suits or does not suit, the ending trails into a generic corporate sales pitch ('We are committed to delivering solutions tailored to your needs. Contact us today to discuss your studio.').",
+      "last_third_at": "We are committed to delivering solutions tailored to your needs. Contact us today to discuss your studio.",
+      "saw": "Four question-headed sections from an unnamed specialist describing CRM and booking setup in existing software, with a three-bullet benefit list, a six-step numbered process, custom-quote and fit notes, and a closing contact call.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "[Zero Sum Solutions](https://zerosumsolutions.com/) is a business systems studio in Los Angeles.",
+          "note": "Under '# Who can set up a CRM and booking page inside the tools a design studio already uses?', the first two sentences give a real, quotable studio name and state the work happens inside tools already paid for, but raw YAML frontmatter ('prompt_id: 17') precedes the heading and the direct answer omits the booking page while listing 'your CRM' as already present."
+        },
+        "pacing_structure": {
+          "at": "- The studio also works with jewelers, ceramics and craft studios, and gyms and fitness studios.",
+          "note": "Adds strong decision-making substance in the accountability and failure-exit sections, but skips step four in the process list and pads the design-studio fit section with off-brief client verticals."
+        },
+        "phone_readability": {
+          "at": "- You approve each step before it starts.",
+          "note": "Paragraphs are short and headings scan easily, but lists are misused: cost ends with a single-item bullet list, sequential steps use unordered bullets instead of numbers, and two loosely connected bullets dangle beneath the fit paragraph."
+        },
+        "truthful_proof": {
+          "at": "five hours on your own systems, with a live sample, a written go or no-go and a fixed quote.",
+          "note": "Claims are concrete, bounded, and traceable to linked pages ('zerosumsolutions.com/process', '/about'), naming enquiry channels, a free 30-minute call, a five-hour read-only check, a four-week target, at-cost pass-through billing, and a 10-business-day fix-or-refund rule; minor note: owner hours beyond the first call are not stated."
+        },
+        "visual_continuity": {
+          "at": "- The fifth step lets you approve the next milestone, keep it running with monthly support, or stop.",
+          "note": "Question headings follow a logical progression, but under '## What does the setup involve, step by step?' the four bullets go from 'The first step', 'The second step', and 'Before building...' straight to 'The fifth step', omitting the fourth step (the build itself)."
+        },
+        "voice": {
+          "at": "Read-only access comes first, and write access comes only for a build you approved.",
+          "note": "Plain, accountable operational prose that reads like a real source rather than a template, with only minor stiffness where 'Devin' is repeated across consecutive sentences and 'The studio' shifts referent in the fit bullets."
+        }
+      },
+      "last_third": "The final sections finish the explanation cleanly rather than pitching, naming who performs and checks the build and spelling out two concrete failure exits: stopping in writing if software blocks access, or refunding the milestone fee if agreed tests still fail after 10 business days.",
+      "last_third_at": "If the build fails the tests you agreed, Devin has 10 business days to fix it; if it still fails, that milestone's fee is refunded.",
+      "saw": "A markdown page with YAML frontmatter and seven question headings naming Zero Sum Solutions and Devin Wiggins in Los Angeles, detailing enquiry-and-booking workflows, a 30-minute call, a five-hour read-only check, fixed-quote terms, fit criteria, and a 10-day fix-or-refund exit.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 3,
+        "phone_readability": 3,
+        "truthful_proof": 4,
+        "visual_continuity": 3,
+        "voice": 4
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "A freelance consultant or small agency that works inside your existing tools can do it.",
+          "note": "Under '## Who can set up a CRM and a booking page inside the tools I already use for a design studio?', the first two sentences answer plainly with no preamble, but give only a generic third-person category ('A freelance consultant or small agency... They') that names no company and clashes with 'We' below."
+        },
+        "pacing_structure": {
+          "at": "Ask for the price and the hours in writing before work starts.",
+          "note": "Adds clear value in the two-part deliverable definition and six-step sequence without hype, but repeats the unsupported-software caveat across three sections and substitutes generic buyer advice for a concrete company next step."
+        },
+        "phone_readability": {
+          "at": "1. **Review your tools.** We look at the accounts you already use",
+          "note": "Short two-to-four-sentence paragraphs and the numbered six-step list with bold lead-ins scan cleanly on a phone, with only the minor note that all five headings share the same H2 level."
+        },
+        "truthful_proof": {
+          "at": "We quote after the tool review in step one.",
+          "note": "While CRM stages ('new enquiry, proposal sent or booked') and test-booking mechanics are clearly defined without hype or invented numbers, every service claim comes from an unnamed 'We' with no real source, no named software examples, and no traceable company work."
+        },
+        "visual_continuity": {
+          "at": "We connect the two so a booking creates or updates a client record.",
+          "note": "All five question headings follow the brief's exact logical sequence, but the speaker shifts abruptly from third-person 'They' in section one to an anonymous 'We' here and then to buyer's-guide imperatives ('Ask for the price') in section four."
+        },
+        "voice": {
+          "at": "They build the CRM and the booking page in the software you already pay for",
+          "note": "Calm and free of hype, yet reads like a tidy fill-in-the-blank template wavering between third-person explainer ('They build'), anonymous vendor ('We quote'), and generic advice ('Ask for the price')."
+        }
+      },
+      "last_third": "The final section finishes the explanation cleanly without a sales pitch, contrasting small email-and-form studios that fit with studios needing custom builds, multi-rep reporting, or tools lacking booking support.",
+      "last_third_at": "It does not suit studios that need a custom-built system, or large teams with several sales staff and complex reporting.",
+      "saw": "Five H2 question sections explaining CRM stages, booking-page setup, a bold-headed six-step process, post-review quoting, plan limits, and studio fit, shifting from third-person 'A freelance consultant or small agency' to an unnamed 'We'.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Ever wondered how some studios keep clients organised while you chase emails?",
+          "note": "Under '## Who can set up a CRM and a booking page inside the tools I already use for a design studio?', a conversational hook preamble precedes the generic answer ('A consultant who works inside the tools you already own can do it.'), triggering the preamble cap at 2."
+        },
+        "pacing_structure": {
+          "at": "Most of the effort goes into the second one, because the setup can only track what you decide is worth tracking.",
+          "note": "Adds a practical insight right after the step list about deciding what is worth tracking, but pads the opening with a blog-style rhetorical question and never arrives at a company action step."
+        },
+        "phone_readability": {
+          "at": "A form collects enquiries. A contact record keeps the history of each client.",
+          "note": "Paragraphs are brief and the six-step numbered list is easy to scan, though 'What gets done?' strings five choppy single-clause sentences into prose and the final heading merges multiple topics."
+        },
+        "truthful_proof": {
+          "at": "Ask any provider for a written quote that lists what is included and what is not.",
+          "note": "Avoids invented numbers and hype, but names no company, no real software tools, and no traceable source or past work while telling the reader to ask 'any provider' for proof."
+        },
+        "visual_continuity": {
+          "at": "4. Build the booking page and link it to your calendar.",
+          "note": "Steps 1 through 5 switch into second-person DIY instructions to the owner (and omit linking the booking page back to the contact record) before step 6 abruptly reintroduces 'the provider', and the final heading bundles cost, fit, and hiring advice."
+        },
+        "voice": {
+          "at": "A good provider also writes down what they built, so you or someone else can change it later.",
+          "note": "Plain and free of hype, but reads like a detached generic buyer's guide ('Ever wondered...?', 'A good provider', 'Ask any provider') rather than an authoritative company or founder source."
+        }
+      },
+      "last_third": "After covering quoting, owner time, and who the setup suits or does not suit, the ending closes with generic third-party hiring advice ('Before you hire anyone, ask to see an earlier setup they built') rather than completing a company's own service page.",
+      "last_third_at": "Before you hire anyone, ask to see an earlier setup they built and what the client does with it today.",
+      "saw": "Four question-headed sections written as a third-party buyer's guide that opens with a rhetorical question, describes joining forms, contacts, and calendars, lists six steps, explains custom quoting and studio fit, and ends with hiring advice.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    }
+  },
+  "judge": "carbon",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 411.029
+  },
+  "modality": "text",
+  "model": "gemini-4-carbon-high",
+  "pack_id": "run-aeo-9efc0486",
+  "pack_sha256": "9b07a5cacfc77d7e83877ad9c8d26024d29b252d43c5bdd53049838440a106c5",
+  "ranking": [
+    "C",
+    "D",
+    "B",
+    "E",
+    "A"
+  ],
+  "run_id": "judge-20261120T040653Z-d018dd"
+}

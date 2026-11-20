@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-11-20T02:22:27.812Z",
+  "generated_at": "2026-11-20T04:47:18.268Z",
   "i2_all_types_pass": false,
   "types": {
     "aeo": {
       "any_passed": false,
       "examples": {
         "aeo-page": {
-          "latest": "aeo-page",
+          "latest": "aeo-crm-r4",
           "passed": false,
-          "revision": 1
+          "revision": 4
         }
       },
       "failing_examples": [
@@ -28,13 +28,161 @@
           "passed": false,
           "recorded_passed": false,
           "revalidation": [
+            "candidate: the source file changed after it was judged (hash differs)",
             "carbon: mean 3.5 is below 4.4",
-            "carbon: dimension below 4: opening_clarity, visual_continuity, pacing_structure",
-            "grok: mean 3.3333 is below 4.4"
+            "carbon: dimension below 4: opening_clarity, visual_continuity, pacing_structure"
           ],
           "revision": 1,
           "subject": "aeo-page",
           "verdict": "08-audit/acceptance-01/blind/aeo/aeo-page/verdict.json"
+        },
+        {
+          "checked_at": "2026-11-20T04:14:57.658Z",
+          "example_id": "aeo-page",
+          "failures": 19,
+          "families_passed": [],
+          "passed": false,
+          "recorded_passed": false,
+          "revalidation": [
+            "candidate: the source file changed after it was judged (hash differs)",
+            "carbon: mean 3.1667 is below 4.4",
+            "carbon: dimension below 4: opening_clarity, visual_continuity, phone_readability, pacing_structure"
+          ],
+          "revision": 1,
+          "subject": "aeo-fix-r1",
+          "verdict": "08-audit/acceptance-01/blind/aeo/aeo-fix-r1/verdict.json"
+        },
+        {
+          "checked_at": "2026-11-20T04:15:31.506Z",
+          "example_id": "aeo-page",
+          "failures": 16,
+          "families_passed": [],
+          "passed": false,
+          "recorded_passed": false,
+          "revalidation": [
+            "candidate: the source file changed after it was judged (hash differs)",
+            "carbon: mean 3.3333 is below 4.4",
+            "carbon: dimension below 4: opening_clarity, visual_continuity, phone_readability, pacing_structure"
+          ],
+          "revision": 2,
+          "subject": "aeo-crm-r2",
+          "verdict": "08-audit/acceptance-01/blind/aeo/aeo-crm-r2/verdict.json"
+        },
+        {
+          "checked_at": "2026-11-20T04:15:35.020Z",
+          "example_id": "aeo-page",
+          "failures": 16,
+          "families_passed": [],
+          "passed": false,
+          "recorded_passed": false,
+          "revalidation": [
+            "candidate: the source file changed after it was judged (hash differs)",
+            "carbon: mean 3.3333 is below 4.4",
+            "carbon: dimension below 4: opening_clarity, visual_continuity, phone_readability, pacing_structure"
+          ],
+          "revision": 1,
+          "subject": "aeo-jew-r1",
+          "verdict": "08-audit/acceptance-01/blind/aeo/aeo-jew-r1/verdict.json"
+        },
+        {
+          "checked_at": "2026-11-20T04:28:37.714Z",
+          "example_id": "aeo-page",
+          "failures": 13,
+          "families_passed": [],
+          "passed": false,
+          "recorded_passed": false,
+          "revalidation": [
+            "candidate: the source file changed after it was judged (hash differs)",
+            "carbon: mean 3.6667 is below 4.4",
+            "carbon: dimension below 4: opening_clarity, visual_continuity"
+          ],
+          "revision": 2,
+          "subject": "aeo-jew-r2",
+          "verdict": "08-audit/acceptance-01/blind/aeo/aeo-jew-r2/verdict.json"
+        },
+        {
+          "checked_at": "2026-11-20T04:28:40.879Z",
+          "example_id": "aeo-page",
+          "failures": 10,
+          "families_passed": [],
+          "passed": false,
+          "recorded_passed": false,
+          "revalidation": [
+            "candidate: the source file changed after it was judged (hash differs)",
+            "carbon: mean 3.6667 is below 4.4",
+            "carbon: dimension below 4: opening_clarity, visual_continuity, phone_readability"
+          ],
+          "revision": 2,
+          "subject": "aeo-fix-r2",
+          "verdict": "08-audit/acceptance-01/blind/aeo/aeo-fix-r2/verdict.json"
+        },
+        {
+          "checked_at": "2026-11-20T04:28:47.940Z",
+          "example_id": "aeo-page",
+          "failures": 6,
+          "families_passed": [
+            "xai"
+          ],
+          "passed": false,
+          "recorded_passed": false,
+          "revalidation": [
+            "candidate: the source file changed after it was judged (hash differs)",
+            "carbon: mean 4.0 is below 4.4",
+            "carbon: dimension below 4: phone_readability"
+          ],
+          "revision": 3,
+          "subject": "aeo-crm-r3",
+          "verdict": "08-audit/acceptance-01/blind/aeo/aeo-crm-r3/verdict.json"
+        },
+        {
+          "checked_at": "2026-11-20T04:45:37.146Z",
+          "example_id": "aeo-page",
+          "failures": 4,
+          "families_passed": [
+            "xai"
+          ],
+          "passed": false,
+          "recorded_passed": false,
+          "revalidation": [
+            "carbon: mean 4.1667 is below 4.4",
+            "opus: mean 4.1667 is below 4.4",
+            "sol: mean 4.1667 is below 4.4"
+          ],
+          "revision": 4,
+          "subject": "aeo-crm-r4",
+          "verdict": "08-audit/acceptance-01/blind/aeo/aeo-crm-r4/verdict.json"
+        },
+        {
+          "checked_at": "2026-11-20T04:46:50.183Z",
+          "example_id": "aeo-page",
+          "failures": 10,
+          "families_passed": [],
+          "passed": false,
+          "recorded_passed": false,
+          "revalidation": [
+            "carbon: mean 3.5 is below 4.4",
+            "carbon: dimension below 4: opening_clarity, visual_continuity, pacing_structure",
+            "grok: mean 3.8333 is below 4.4"
+          ],
+          "revision": 3,
+          "subject": "aeo-fix-r3",
+          "verdict": "08-audit/acceptance-01/blind/aeo/aeo-fix-r3/verdict.json"
+        },
+        {
+          "checked_at": "2026-11-20T04:46:57.019Z",
+          "example_id": "aeo-page",
+          "failures": 14,
+          "families_passed": [],
+          "passed": false,
+          "recorded_passed": false,
+          "revalidation": [
+            "carbon: mean 3.8333 is below 4.4",
+            "carbon: dimension below 4: opening_clarity, visual_continuity",
+            "carbon: candidate does not strictly beat comparison (3.8333 vs 4.0)"
+          ],
+          "revision": 3,
+          "subject": "aeo-jew-r3",
+          "verdict": "08-audit/acceptance-01/blind/aeo/aeo-jew-r3/verdict.json"
         }
       ],
       "status": "judged"
@@ -43,9 +191,9 @@
       "any_passed": false,
       "examples": {
         "digest-2026-W47": {
-          "latest": "digest-2026-W47-r5",
+          "latest": "digest-2026-W47-r8",
           "passed": false,
-          "revision": 5
+          "revision": 8
         }
       },
       "failing_examples": [
@@ -121,13 +269,61 @@
           "passed": false,
           "recorded_passed": false,
           "revalidation": [
+            "candidate: the source file changed after it was judged (hash differs)",
             "carbon: mean 3.6667 is below 4.4",
-            "carbon: dimension below 4: truthful_proof, pacing_structure",
-            "grok: mean 3.0 is below 4.4"
+            "carbon: dimension below 4: truthful_proof, pacing_structure"
           ],
           "revision": 5,
           "subject": "digest-2026-W47-r5",
           "verdict": "08-audit/acceptance-01/blind/digest/digest-2026-W47-r5/verdict.json"
+        },
+        {
+          "checked_at": "2026-11-20T03:53:57.381Z",
+          "example_id": "digest-2026-W47",
+          "failures": 9,
+          "families_passed": [],
+          "passed": false,
+          "recorded_passed": false,
+          "revalidation": [
+            "candidate: the source file changed after it was judged (hash differs)",
+            "carbon: mean 3.8333 is below 4.4",
+            "carbon: dimension below 4: voice"
+          ],
+          "revision": 6,
+          "subject": "digest-2026-W47-r6",
+          "verdict": "08-audit/acceptance-01/blind/digest/digest-2026-W47-r6/verdict.json"
+        },
+        {
+          "checked_at": "2026-11-20T04:07:56.410Z",
+          "example_id": "digest-2026-W47",
+          "failures": 9,
+          "families_passed": [],
+          "passed": false,
+          "recorded_passed": false,
+          "revalidation": [
+            "candidate: the source file changed after it was judged (hash differs)",
+            "carbon: mean 3.8333 is below 4.4",
+            "carbon: dimension below 4: voice"
+          ],
+          "revision": 7,
+          "subject": "digest-2026-W47-r7",
+          "verdict": "08-audit/acceptance-01/blind/digest/digest-2026-W47-r7/verdict.json"
+        },
+        {
+          "checked_at": "2026-11-20T04:17:00.358Z",
+          "example_id": "digest-2026-W47",
+          "failures": 9,
+          "families_passed": [],
+          "passed": false,
+          "recorded_passed": false,
+          "revalidation": [
+            "carbon: mean 3.8333 is below 4.4",
+            "carbon: dimension below 4: pacing_structure",
+            "grok: mean 4.0 is below 4.4"
+          ],
+          "revision": 8,
+          "subject": "digest-2026-W47-r8",
+          "verdict": "08-audit/acceptance-01/blind/digest/digest-2026-W47-r8/verdict.json"
         }
       ],
       "status": "judged"
@@ -136,14 +332,14 @@
       "any_passed": false,
       "examples": {
         "email-cold": {
-          "latest": "email-cold-r8",
+          "latest": "email-cold-r13",
           "passed": false,
-          "revision": 8
+          "revision": 13
         },
         "email-warm": {
-          "latest": "email-warm-r8",
+          "latest": "email-warm-r13",
           "passed": false,
-          "revision": 8
+          "revision": 13
         }
       },
       "failing_examples": [
@@ -397,9 +593,9 @@
           "passed": false,
           "recorded_passed": false,
           "revalidation": [
+            "candidate: the source file changed after it was judged (hash differs)",
             "carbon: mean 4.0 is below 4.4",
-            "carbon: dimension below 4: visual_continuity",
-            "opus: mean 4.1667 is below 4.4"
+            "carbon: dimension below 4: visual_continuity"
           ],
           "revision": 8,
           "subject": "email-cold-r8",
@@ -415,13 +611,224 @@
           "passed": false,
           "recorded_passed": false,
           "revalidation": [
+            "candidate: the source file changed after it was judged (hash differs)",
             "carbon: mean 4.3333 is below 4.4",
-            "opus: mean 4.0 is below 4.4",
-            "only 1 family(ies) passed; at least 3 are needed"
+            "opus: mean 4.0 is below 4.4"
           ],
           "revision": 8,
           "subject": "email-warm-r8",
           "verdict": "08-audit/acceptance-01/blind/email/email-warm-r8/verdict.json"
+        },
+        {
+          "checked_at": "2026-11-20T03:43:23.647Z",
+          "example_id": "email-cold",
+          "failures": 8,
+          "families_passed": [],
+          "passed": false,
+          "recorded_passed": false,
+          "revalidation": [
+            "candidate: the source file changed after it was judged (hash differs)",
+            "carbon: mean 4.0 is below 4.4",
+            "carbon: dimension below 4: opening_clarity"
+          ],
+          "revision": 9,
+          "subject": "email-cold-r9",
+          "verdict": "08-audit/acceptance-01/blind/email/email-cold-r9/verdict.json"
+        },
+        {
+          "checked_at": "2026-11-20T03:45:25.184Z",
+          "example_id": "email-warm",
+          "failures": 3,
+          "families_passed": [
+            "xai"
+          ],
+          "passed": false,
+          "recorded_passed": false,
+          "revalidation": [
+            "candidate: the source file changed after it was judged (hash differs)",
+            "carbon: mean 4.1667 is below 4.4",
+            "opus: mean 4.1667 is below 4.4"
+          ],
+          "revision": 9,
+          "subject": "email-warm-r9",
+          "verdict": "08-audit/acceptance-01/blind/email/email-warm-r9/verdict.json"
+        },
+        {
+          "checked_at": "2026-11-20T03:55:31.479Z",
+          "example_id": "email-cold",
+          "failures": 7,
+          "families_passed": [
+            "xai"
+          ],
+          "passed": false,
+          "recorded_passed": false,
+          "revalidation": [
+            "candidate: the source file changed after it was judged (hash differs)",
+            "carbon: mean 3.8333 is below 4.4",
+            "carbon: dimension below 4: voice"
+          ],
+          "revision": 10,
+          "subject": "email-cold-r10",
+          "verdict": "08-audit/acceptance-01/blind/email/email-cold-r10/verdict.json"
+        },
+        {
+          "checked_at": "2026-11-20T03:58:26.403Z",
+          "example_id": "email-warm",
+          "failures": 4,
+          "families_passed": [
+            "xai"
+          ],
+          "passed": false,
+          "recorded_passed": false,
+          "revalidation": [
+            "candidate: the source file changed after it was judged (hash differs)",
+            "carbon: mean 4.1667 is below 4.4",
+            "opus: mean 4.3333 is below 4.4"
+          ],
+          "revision": 10,
+          "subject": "email-warm-r10",
+          "verdict": "08-audit/acceptance-01/blind/email/email-warm-r10/verdict.json"
+        },
+        {
+          "checked_at": "2026-11-20T04:17:16.775Z",
+          "example_id": "email-warm",
+          "failures": 5,
+          "families_passed": [],
+          "passed": false,
+          "recorded_passed": false,
+          "revalidation": [
+            "candidate: the source file changed after it was judged (hash differs)",
+            "carbon: mean 4.1667 is below 4.4",
+            "grok: mean 4.3333 is below 4.4"
+          ],
+          "revision": 11,
+          "subject": "email-warm-r11",
+          "verdict": "08-audit/acceptance-01/blind/email/email-warm-r11/verdict.json"
+        },
+        {
+          "checked_at": "2026-11-20T04:20:34.234Z",
+          "example_id": "email-cold",
+          "failures": 3,
+          "families_passed": [
+            "xai"
+          ],
+          "passed": false,
+          "recorded_passed": false,
+          "revalidation": [
+            "candidate: the source file changed after it was judged (hash differs)",
+            "carbon: mean 4.1667 is below 4.4",
+            "opus: mean 4.1667 is below 4.4"
+          ],
+          "revision": 11,
+          "subject": "email-cold-r11",
+          "verdict": "08-audit/acceptance-01/blind/email/email-cold-r11/verdict.json"
+        },
+        {
+          "checked_at": "2026-11-20T04:30:38.974Z",
+          "example_id": "email-warm",
+          "failures": 3,
+          "families_passed": [
+            "xai"
+          ],
+          "passed": false,
+          "recorded_passed": false,
+          "revalidation": [
+            "candidate: the source file changed after it was judged (hash differs)",
+            "carbon: mean 4.3333 is below 4.4",
+            "opus: mean 4.0 is below 4.4"
+          ],
+          "revision": 12,
+          "subject": "email-warm-r12",
+          "verdict": "08-audit/acceptance-01/blind/email/email-warm-r12/verdict.json"
+        },
+        {
+          "checked_at": "2026-11-20T04:30:48.717Z",
+          "example_id": "email-cold",
+          "failures": 4,
+          "families_passed": [
+            "xai"
+          ],
+          "passed": false,
+          "recorded_passed": false,
+          "revalidation": [
+            "candidate: the source file changed after it was judged (hash differs)",
+            "carbon: mean 4.0 is below 4.4",
+            "carbon: dimension below 4: visual_continuity"
+          ],
+          "revision": 12,
+          "subject": "email-cold-r12",
+          "verdict": "08-audit/acceptance-01/blind/email/email-cold-r12/verdict.json"
+        },
+        {
+          "checked_at": "2026-11-20T04:40:18.355Z",
+          "example_id": "email-warm",
+          "failures": 4,
+          "families_passed": [
+            "xai"
+          ],
+          "passed": false,
+          "recorded_passed": false,
+          "revalidation": [
+            "carbon: mean 3.6667 is below 4.4",
+            "carbon: dimension below 4: visual_continuity, pacing_structure",
+            "opus: mean 4.3333 is below 4.4"
+          ],
+          "revision": 13,
+          "subject": "email-warm-r13",
+          "verdict": "08-audit/acceptance-01/blind/email/email-warm-r13/verdict.json"
+        },
+        {
+          "checked_at": "2026-11-20T04:44:22.993Z",
+          "example_id": "email-cold",
+          "failures": 7,
+          "families_passed": [
+            "xai"
+          ],
+          "passed": false,
+          "recorded_passed": false,
+          "revalidation": [
+            "carbon: mean 4.0 is below 4.4",
+            "carbon: dimension below 4: visual_continuity",
+            "opus: mean 3.6667 is below 4.4"
+          ],
+          "revision": 13,
+          "subject": "email-cold-r13",
+          "verdict": "08-audit/acceptance-01/blind/email/email-cold-r13/verdict.json"
+        }
+      ],
+      "status": "judged"
+    },
+    "motion": {
+      "any_passed": false,
+      "examples": {
+        "motion-blocks": {
+          "latest": "motion-blocks-r1",
+          "passed": false,
+          "revision": 1
+        }
+      },
+      "failing_examples": [
+        "motion-blocks"
+      ],
+      "latest_passed": false,
+      "missing_required": [],
+      "required": [],
+      "runs": [
+        {
+          "checked_at": "2026-11-20T04:46:34.935Z",
+          "example_id": "motion-blocks",
+          "failures": 7,
+          "families_passed": [],
+          "passed": false,
+          "recorded_passed": false,
+          "revalidation": [
+            "carbon: mean 3.5 is below 4.4",
+            "carbon: dimension below 4: opening_clarity, phone_readability",
+            "opus: mean 3.5 is below 4.4"
+          ],
+          "revision": 1,
+          "subject": "motion-blocks-r1",
+          "verdict": "08-audit/acceptance-01/blind/motion/motion-blocks-r1/verdict.json"
         }
       ],
       "status": "judged"
@@ -433,10 +840,52 @@
           "latest": "day1-who-we-are-r3",
           "passed": false,
           "revision": 3
+        },
+        "day2": {
+          "latest": "day2-r1",
+          "passed": false,
+          "revision": 1
+        },
+        "day3": {
+          "latest": "day3-r1",
+          "passed": false,
+          "revision": 1
+        },
+        "day4": {
+          "latest": "day4-r1",
+          "passed": false,
+          "revision": 1
+        },
+        "day5": {
+          "latest": "day5-r1",
+          "passed": false,
+          "revision": 1
+        },
+        "day6": {
+          "latest": "day6-r1",
+          "passed": false,
+          "revision": 1
+        },
+        "day7": {
+          "latest": "day7-r1",
+          "passed": false,
+          "revision": 1
+        },
+        "day8": {
+          "latest": "day8-r1",
+          "passed": false,
+          "revision": 1
         }
       },
       "failing_examples": [
-        "day1-who-we-are"
+        "day1-who-we-are",
+        "day2",
+        "day3",
+        "day4",
+        "day5",
+        "day6",
+        "day7",
+        "day8"
       ],
       "latest_passed": false,
       "missing_required": [],
@@ -482,13 +931,125 @@
           "passed": false,
           "recorded_passed": false,
           "revalidation": [
+            "candidate: the source file changed after it was judged (hash differs)",
             "carbon: mean 3.5 is below 4.4",
-            "carbon: dimension below 4: opening_clarity, pacing_structure, voice",
-            "carbon: candidate does not strictly beat comparison (3.5 vs 3.8333)"
+            "carbon: dimension below 4: opening_clarity, pacing_structure, voice"
           ],
           "revision": 3,
           "subject": "day1-who-we-are-r3",
           "verdict": "08-audit/acceptance-01/blind/script/day1-who-we-are-r3/verdict.json"
+        },
+        {
+          "checked_at": "2026-11-20T03:35:26.550Z",
+          "example_id": "day4",
+          "failures": 7,
+          "families_passed": [],
+          "passed": false,
+          "recorded_passed": false,
+          "revalidation": [
+            "candidate: the source file changed after it was judged (hash differs)",
+            "carbon: mean 4.1667 is below 4.4",
+            "grok: mean 4.3333 is below 4.4"
+          ],
+          "revision": 1,
+          "subject": "day4-r1",
+          "verdict": "08-audit/acceptance-01/blind/script/day4-r1/verdict.json"
+        },
+        {
+          "checked_at": "2026-11-20T03:37:27.579Z",
+          "example_id": "day5",
+          "failures": 13,
+          "families_passed": [],
+          "passed": false,
+          "recorded_passed": false,
+          "revalidation": [
+            "candidate: the source file changed after it was judged (hash differs)",
+            "carbon: mean 3.8333 is below 4.4",
+            "carbon: dimension below 4: opening_clarity"
+          ],
+          "revision": 1,
+          "subject": "day5-r1",
+          "verdict": "08-audit/acceptance-01/blind/script/day5-r1/verdict.json"
+        },
+        {
+          "checked_at": "2026-11-20T03:38:37.302Z",
+          "example_id": "day8",
+          "failures": 11,
+          "families_passed": [],
+          "passed": false,
+          "recorded_passed": false,
+          "revalidation": [
+            "candidate: the source file changed after it was judged (hash differs)",
+            "carbon: mean 3.6667 is below 4.4",
+            "carbon: dimension below 4: opening_clarity, visual_continuity"
+          ],
+          "revision": 1,
+          "subject": "day8-r1",
+          "verdict": "08-audit/acceptance-01/blind/script/day8-r1/verdict.json"
+        },
+        {
+          "checked_at": "2026-11-20T03:39:24.011Z",
+          "example_id": "day3",
+          "failures": 6,
+          "families_passed": [],
+          "passed": false,
+          "recorded_passed": false,
+          "revalidation": [
+            "candidate: the source file changed after it was judged (hash differs)",
+            "carbon: mean 4.1667 is below 4.4",
+            "grok: mean 4.3333 is below 4.4"
+          ],
+          "revision": 1,
+          "subject": "day3-r1",
+          "verdict": "08-audit/acceptance-01/blind/script/day3-r1/verdict.json"
+        },
+        {
+          "checked_at": "2026-11-20T03:39:45.399Z",
+          "example_id": "day2",
+          "failures": 13,
+          "families_passed": [],
+          "passed": false,
+          "recorded_passed": false,
+          "revalidation": [
+            "candidate: the source file changed after it was judged (hash differs)",
+            "carbon: mean 4.0 is below 4.4",
+            "carbon: dimension below 4: visual_continuity"
+          ],
+          "revision": 1,
+          "subject": "day2-r1",
+          "verdict": "08-audit/acceptance-01/blind/script/day2-r1/verdict.json"
+        },
+        {
+          "checked_at": "2026-11-20T03:43:26.567Z",
+          "example_id": "day6",
+          "failures": 10,
+          "families_passed": [],
+          "passed": false,
+          "recorded_passed": false,
+          "revalidation": [
+            "candidate: the source file changed after it was judged (hash differs)",
+            "carbon: mean 3.6667 is below 4.4",
+            "carbon: dimension below 4: visual_continuity, voice"
+          ],
+          "revision": 1,
+          "subject": "day6-r1",
+          "verdict": "08-audit/acceptance-01/blind/script/day6-r1/verdict.json"
+        },
+        {
+          "checked_at": "2026-11-20T03:53:39.504Z",
+          "example_id": "day7",
+          "failures": 17,
+          "families_passed": [],
+          "passed": false,
+          "recorded_passed": false,
+          "revalidation": [
+            "candidate: the source file changed after it was judged (hash differs)",
+            "carbon: mean 3.5 is below 4.4",
+            "carbon: dimension below 4: opening_clarity, phone_readability, voice"
+          ],
+          "revision": 1,
+          "subject": "day7-r1",
+          "verdict": "08-audit/acceptance-01/blind/script/day7-r1/verdict.json"
         }
       ],
       "status": "judged"
@@ -497,14 +1058,14 @@
       "any_passed": false,
       "examples": {
         "carousel": {
-          "latest": "carousel",
+          "latest": "carousel-r2",
           "passed": false,
-          "revision": 1
+          "revision": 2
         },
         "covers": {
-          "latest": "covers",
+          "latest": "covers-r2",
           "passed": false,
-          "revision": 1
+          "revision": 2
         }
       },
       "failing_examples": [
@@ -528,9 +1089,9 @@
           "passed": false,
           "recorded_passed": false,
           "revalidation": [
+            "candidate: the source file changed after it was judged (hash differs)",
             "carbon: mean 3.0 is below 4.4",
-            "carbon: dimension below 4: opening_clarity, visual_continuity, phone_readability, pacing_structure, voice",
-            "carbon: candidate does not strictly beat comparison (3.0 vs 3.8333)"
+            "carbon: dimension below 4: opening_clarity, visual_continuity, phone_readability, pacing_structure, voice"
           ],
           "revision": 1,
           "subject": "covers",
@@ -544,33 +1105,124 @@
           "passed": false,
           "recorded_passed": false,
           "revalidation": [
+            "candidate: the source file changed after it was judged (hash differs)",
             "carbon: mean 3.1667 is below 4.4",
-            "carbon: dimension below 4: opening_clarity, truthful_proof, phone_readability, pacing_structure, voice",
-            "carbon: candidate does not strictly beat comparison (3.1667 vs 4.0)"
+            "carbon: dimension below 4: opening_clarity, truthful_proof, phone_readability, pacing_structure, voice"
           ],
           "revision": 1,
           "subject": "carousel",
           "verdict": "08-audit/acceptance-01/blind/still/carousel/verdict.json"
+        },
+        {
+          "checked_at": "2026-11-20T04:13:53.838Z",
+          "example_id": "covers",
+          "failures": 9,
+          "families_passed": [],
+          "passed": false,
+          "recorded_passed": false,
+          "revalidation": [
+            "carbon: mean 3.5 is below 4.4",
+            "carbon: dimension below 4: visual_continuity, phone_readability, voice",
+            "carbon: candidate does not strictly beat comparison (3.5 vs 3.8333)"
+          ],
+          "revision": 2,
+          "subject": "covers-r2",
+          "verdict": "08-audit/acceptance-01/blind/still/covers-r2/verdict.json"
+        },
+        {
+          "checked_at": "2026-11-20T04:14:34.102Z",
+          "example_id": "carousel",
+          "failures": 9,
+          "families_passed": [],
+          "passed": false,
+          "recorded_passed": false,
+          "revalidation": [
+            "carbon: mean 3.5 is below 4.4",
+            "carbon: dimension below 4: truthful_proof, phone_readability, pacing_structure",
+            "carbon: candidate does not strictly beat comparison (3.5 vs 4.0)"
+          ],
+          "revision": 2,
+          "subject": "carousel-r2",
+          "verdict": "08-audit/acceptance-01/blind/still/carousel-r2/verdict.json"
         }
       ],
       "status": "judged"
     },
     "video": {
       "any_passed": false,
-      "examples": {},
-      "failing_examples": [],
-      "latest_passed": false,
-      "missing_required": [
+      "examples": {
+        "day01-video": {
+          "latest": "day01-video-r1",
+          "passed": false,
+          "revision": 1
+        },
+        "product-film": {
+          "latest": "product-film-r1",
+          "passed": false,
+          "revision": 1
+        }
+      },
+      "failing_examples": [
         "day01-video",
         "product-film"
       ],
+      "latest_passed": false,
+      "missing_required": [],
       "required": [
         "day01-video",
         "product-film"
       ],
-      "runs": [],
-      "status": "waiting",
-      "waiting_for": "a finished video asset and a matched comparison; run `bin/engine judge asset --type video ...`"
+      "runs": [
+        {
+          "checked_at": "2026-11-20T03:42:20.223Z",
+          "example_id": "day01-video",
+          "failures": 10,
+          "families_passed": [],
+          "passed": false,
+          "recorded_passed": false,
+          "revalidation": [
+            "carbon: mean 3.5 is below 4.4",
+            "carbon: dimension below 4: truthful_proof, visual_continuity, phone_readability",
+            "grok: mean 3.5 is below 4.4"
+          ],
+          "revision": 1,
+          "subject": "day01-video",
+          "verdict": "08-audit/acceptance-01/blind/video/day01-video/verdict.json"
+        },
+        {
+          "checked_at": "2026-11-20T03:43:50.739Z",
+          "example_id": "product-film",
+          "failures": 1,
+          "families_passed": null,
+          "passed": false,
+          "recorded_passed": false,
+          "revalidation": [
+            "carbon: mean 3.1667 is below 4.4",
+            "carbon: dimension below 4: opening_clarity, truthful_proof, visual_continuity, pacing_structure, voice",
+            "grok: mean 4.1667 is below 4.4"
+          ],
+          "revision": 1,
+          "subject": "product-film-r1",
+          "verdict": "08-audit/acceptance-01/blind/video/product-film-r1/verdict.json"
+        },
+        {
+          "checked_at": "2026-11-20T03:47:49.143Z",
+          "example_id": "day01-video",
+          "failures": 9,
+          "families_passed": [],
+          "passed": false,
+          "recorded_passed": false,
+          "revalidation": [
+            "carbon: mean 3.5 is below 4.4",
+            "carbon: dimension below 4: truthful_proof, phone_readability, voice",
+            "grok: mean 3.6667 is below 4.4"
+          ],
+          "revision": 1,
+          "subject": "day01-video-r1",
+          "verdict": "08-audit/acceptance-01/blind/video/day01-video-r1/verdict.json"
+        }
+      ],
+      "status": "judged"
     }
   }
 }

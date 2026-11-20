@@ -261,10 +261,10 @@ def build(cfg: BuildConfig, store: Store | None = None, log=print) -> dict:
     return d
 
 
-def rerender(out_dir: Path, *, now: datetime | None = None, new_lines: bool = False, claude_runner=None, fonts_dir: Path | None = None,
+def rerender(out_dir: Path, *, now: datetime | None = None, new_lines: bool = False, aeo_notes: bool = False, claude_runner=None, fonts_dir: Path | None = None,
              log=print) -> dict:
     """Write digest.md and digest.html again from the digest.json already in `out_dir`: same selection, same ideas, same links.
-    Use it after a wording or layout change in `render.py`. `new_lines` asks the editor model for fresh section lines from the
+    Use it after a wording or layout change in `render.py`. `aeo_notes` rewrites a bare "No action for us yet." as one sentence on what the change means for us. `new_lines` asks the editor model for fresh section lines from the
     stored facts (the numbers check still applies); nothing else is chosen again. The manifest and rights file are rewritten;
     the Slack receipt is not (a changed digest.md makes it stale, so post the card again)."""
     out_dir = Path(out_dir).resolve()
@@ -277,6 +277,8 @@ def rerender(out_dir: Path, *, now: datetime | None = None, new_lines: bool = Fa
             d["lines"], d["editor_lines_fallback"] = lines, fallback
             if fallback:
                 d["notes"] = list(d.get("notes", [])) + ["editor lines: model text failed a check on the re-render; plain lines used"]
+        if aeo_notes:
+            d["aeo"] = compose.explain_no_action(d["aeo"], d["site_facts"], handle=h, runner=claude_runner)
         d["links"] = collect_links(d)
         md, page = render.to_markdown(d), render.to_html(d, fonts_dir or paths.engine_root() / "05-brand" / "fonts")
         atomic_write_json(out_dir / "digest.json", d)

@@ -1,58 +1,44 @@
 {
   "crm-booking-inside-tools-you-already-use": {
     "fingerprints": {
-      "C21": "4e7317b486a9454b",
-      "C24": "b8f56847be9d385d",
-      "C7": "caae86dcfa15caea"
+      "C11": "2f1b1549a3ea5d1e",
+      "C9": "69e2da7934b0be8b"
     },
     "questions": {
-      "C21": {
+      "C11": {
         "criteria": {
           "false": "The claim adds or changes a fact the quotes do not contain.",
           "true": "Every fact in the claim is in the evidence quotes."
         },
-        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C21.",
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C11.",
         "type": "noul"
       },
-      "C24": {
+      "C9": {
         "criteria": {
           "false": "The claim adds or changes a fact the quotes do not contain.",
           "true": "Every fact in the claim is in the evidence quotes."
         },
-        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C24.",
-        "type": "noul"
-      },
-      "C7": {
-        "criteria": {
-          "false": "The claim adds or changes a fact the quotes do not contain.",
-          "true": "Every fact in the claim is in the evidence quotes."
-        },
-        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C7.",
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C9.",
         "type": "noul"
       }
     },
     "state": {
       "claims": [
         {
-          "claim": "A free 30-minute call with Devin comes first.",
+          "claim": "Next comes the build, after you and Devin agree the tests the workflow must pass.",
           "evidence_quotes": [
-            "A free 30-minute call with Devin. No purchase required."
+            "Step 3 : Build Before building, you and Devin agree the tests",
+            "Before building, you and Devin agree the tests the workflow must pass."
           ],
-          "id": "C7"
+          "id": "C9"
         },
         {
-          "claim": "It is for owner-led agencies and studios.",
+          "claim": "You then approve the next milestone, keep it running with monthly support, or stop.",
           "evidence_quotes": [
-            "For Owner-led agencies Studios and consultancies"
+            "Step 5 : Next Approve the next milestone on its own",
+            "Approve the next milestone on its own, keep it running with monthly support, or stop."
           ],
-          "id": "C21"
-        },
-        {
-          "claim": "Their new work reaches them by contact form, referral email and LinkedIn message, and each sits in a different inbox.",
-          "evidence_quotes": [
-            "New work reaches a small agency by contact form, referral email and LinkedIn message. Each sits in a different inbox."
-          ],
-          "id": "C24"
+          "id": "C11"
         }
       ],
       "page": "crm-booking-inside-tools-you-already-use"
@@ -60,66 +46,8 @@
   },
   "fix-costliest-workflow-with-software-you-pay-for": {
     "fingerprints": {
-      "C10": "188bb1b2b8a319e5",
-      "C2": "d22a436f1291390c",
-      "C3": "b1b8192cc1b5d424"
-    },
-    "questions": {
-      "C10": {
-        "criteria": {
-          "false": "The claim adds or changes a fact the quotes do not contain.",
-          "true": "Every fact in the claim is in the evidence quotes."
-        },
-        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C10.",
-        "type": "noul"
-      },
-      "C2": {
-        "criteria": {
-          "false": "The claim adds or changes a fact the quotes do not contain.",
-          "true": "Every fact in the claim is in the evidence quotes."
-        },
-        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C2.",
-        "type": "noul"
-      },
-      "C3": {
-        "criteria": {
-          "false": "The claim adds or changes a fact the quotes do not contain.",
-          "true": "Every fact in the claim is in the evidence quotes."
-        },
-        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C3.",
-        "type": "noul"
-      }
-    },
-    "state": {
-      "claims": [
-        {
-          "claim": "Zero Sum Solutions is a business systems studio in Los Angeles.",
-          "evidence_quotes": [
-            "Zero Sum is a business systems studio in Los Angeles. It fixes the costliest workflow in an established business first, inside the software the business already pays for"
-          ],
-          "id": "C2"
-        },
-        {
-          "claim": "It fixes the costliest workflow in an established business first, inside the software the business already pays for.",
-          "evidence_quotes": [
-            "Zero Sum is a business systems studio in Los Angeles. It fixes the costliest workflow in an established business first, inside the software the business already pays for"
-          ],
-          "id": "C3"
-        },
-        {
-          "claim": "First comes a free 30-minute call with Devin.",
-          "evidence_quotes": [
-            "A free 30-minute call with Devin. No purchase required."
-          ],
-          "id": "C10"
-        }
-      ],
-      "page": "fix-costliest-workflow-with-software-you-pay-for"
-    }
-  },
-  "jeweler-bridal-custom-enquiry-follow-up": {
-    "fingerprints": {
-      "C15": "caae86dcfa15caea"
+      "C15": "69e2da7934b0be8b",
+      "C17": "2f1b1549a3ea5d1e"
     },
     "questions": {
       "C15": {
@@ -129,16 +57,78 @@
         },
         "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C15.",
         "type": "noul"
+      },
+      "C17": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C17.",
+        "type": "noul"
       }
     },
     "state": {
       "claims": [
         {
-          "claim": "A free 30-minute call with Devin comes first.",
+          "claim": "Next comes the build, after you and Devin agree the tests the workflow must pass.",
           "evidence_quotes": [
-            "A free 30-minute call with Devin. No purchase required."
+            "Step 3 : Build Before building, you and Devin agree the tests",
+            "Before building, you and Devin agree the tests the workflow must pass."
           ],
           "id": "C15"
+        },
+        {
+          "claim": "You then approve the next milestone, keep it running with monthly support, or stop.",
+          "evidence_quotes": [
+            "Step 5 : Next Approve the next milestone on its own",
+            "Approve the next milestone on its own, keep it running with monthly support, or stop."
+          ],
+          "id": "C17"
+        }
+      ],
+      "page": "fix-costliest-workflow-with-software-you-pay-for"
+    }
+  },
+  "jeweler-bridal-custom-enquiry-follow-up": {
+    "fingerprints": {
+      "C15": "69e2da7934b0be8b",
+      "C17": "2f1b1549a3ea5d1e"
+    },
+    "questions": {
+      "C15": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C15.",
+        "type": "noul"
+      },
+      "C17": {
+        "criteria": {
+          "false": "The claim adds or changes a fact the quotes do not contain.",
+          "true": "Every fact in the claim is in the evidence quotes."
+        },
+        "instructions": "Does the evidence support this claim completely? Answer yes only when every fact in the claim (names, numbers, dates, places, what is promised or not) appears in the evidence quotes, with nothing added or changed. Answer no when the claim adds a fact the quotes do not contain or says more than they do. Claim id: C17.",
+        "type": "noul"
+      }
+    },
+    "state": {
+      "claims": [
+        {
+          "claim": "Next comes the build, after you and Devin agree the tests the workflow must pass.",
+          "evidence_quotes": [
+            "Step 3 : Build Before building, you and Devin agree the tests",
+            "Before building, you and Devin agree the tests the workflow must pass."
+          ],
+          "id": "C15"
+        },
+        {
+          "claim": "You then approve the next milestone, keep it running with monthly support, or stop.",
+          "evidence_quotes": [
+            "Step 5 : Next Approve the next milestone on its own",
+            "Approve the next milestone on its own, keep it running with monthly support, or stop."
+          ],
+          "id": "C17"
         }
       ],
       "page": "jeweler-bridal-custom-enquiry-follow-up"

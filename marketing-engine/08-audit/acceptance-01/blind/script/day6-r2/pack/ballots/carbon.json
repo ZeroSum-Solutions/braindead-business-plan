@@ -1,0 +1,222 @@
+{
+  "family": "google",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "This is the most game-changing decision we've ever made",
+          "note": "Opens on empty hype without telling a stranger who is speaking or what concrete decision happened, making a feed scroller stop or distrust it immediately."
+        },
+        "pacing_structure": {
+          "at": "And yes, a refund deletes your account data, so it's a clean, total reset.",
+          "note": "Introduces the data-deletion turn here and ends on a question, but spins the catch as hype and pads the ending with chest-beating ('Trust us, nothing else comes close') instead of a real payoff."
+        },
+        "phone_readability": {
+          "at": "This is the most game-changing decision we've ever made, and it's revolutionary for how people try software!",
+          "note": "While middle sentences are short, this opening exclamation is breathless ad copy that sounds unnatural when spoken aloud to a phone camera."
+        },
+        "truthful_proof": {
+          "at": "it's revolutionary for how people try software!",
+          "note": "Capped at 2 and scored 1 because unbacked superlatives ('game-changing', 'revolutionary', 'nothing else comes close') replace proof while omitting the actual 14-day term from the brief."
+        },
+        "visual_continuity": {
+          "at": "We think that's the boldest, fairest approach out there",
+          "note": "Provides no shot plan at all and breaks from explaining the refund mechanics back into redundant self-praise that could be cut without leaving any gap."
+        },
+        "voice": {
+          "at": "Trust us, nothing else comes close.",
+          "note": "Reads like an interchangeable infomercial pitchman rather than a recognisable founder explaining a real trade-off."
+        }
+      },
+      "last_third": "Instead of landing on something specific and true, the closing lines retreat into unbacked bragging ('boldest, fairest', 'Trust us, nothing else comes close') before asking the final question.",
+      "last_third_at": "Trust us, nothing else comes close. So tell me, would you rather have a free trial or a refund promise?",
+      "saw": "A single spoken paragraph with no shot plan that pitches a no-questions money-back promise and account-data deletion using superlatives, omits the 14-day window, and ends with a viewer question.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Our refund has one catch.",
+          "note": "Opens directly on a concrete, non-stock hook paired with the decision log on screen; minor note is that who is speaking ('three friends building an AI business in public') lands in sentence two rather than sentence one."
+        },
+        "pacing_structure": {
+          "at": "The catch is that if you take the refund, we delete your account data.",
+          "note": "Builds cleanly from no-trial setup to 14-day window, pivots sharply on the data-deletion catch at 0:16, and punches in at 0:27 to end on a real trust question; minor note is placing the 8 p.m. log detail between the catch and the closing question."
+        },
+        "phone_readability": {
+          "at": "We decided not to offer a free trial.",
+          "note": "Short, plain, one-breath declarative sentences are effortless to speak and follow by ear; minor note is that the spoken ending question is slightly wordier than its tighter on-screen text ('Would a refund beat a free trial?')."
+        },
+        "truthful_proof": {
+          "at": "0:07 close on the no-free-trial line in the log",
+          "note": "Backs every spoken claim with concrete specifics (three friends, 14-day window, logged just before eight at night) and a reference-worthy visual beat: cutting to tight close-ups of each actual decision-log line as it is spoken."
+        },
+        "visual_continuity": {
+          "at": "0:16 close on the data-deleted line | 0:21 back to the builder",
+          "note": "Spoken lines, timed cuts, captions, and the five-shot list hold one tight visual thread from desk medium shot through three log close-ups and back; minor note is placing the final spoken line under a separate Ending header below Cuts."
+        },
+        "voice": {
+          "at": "We logged it just before eight at night.",
+          "note": "Sounds like a specific builder reporting an actual late-evening decision without spin; minor note is that the middle policy lines read slightly clipped, like log entries read straight off the screen."
+        }
+      },
+      "last_third": "The final shot plan and closing beat return to the builder at the desk for the late-evening log detail and a single specific question on product trust, with no call to action.",
+      "last_third_at": "5. Medium shot of the builder back at the laptop for the late-evening detail and the closing question.",
+      "saw": "A structured 35-second production sheet with metadata, hook framing, a seven-line spoken script, timed cuts, on-screen text, a separate closing question, a pre-post checklist, and a five-shot vertical camera plan.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 5,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hey everyone, welcome to Day 6 of building our company in public.",
+          "note": "Capped at 2 because it opens with textbook throat-clearing that neither stands alone nor tells a stranger what happened or why to keep listening in the first sentence."
+        },
+        "pacing_structure": {
+          "at": "One thing to know: a refund deletes your account data.",
+          "note": "Reaches the turn here after repetitive setup, then squanders the payoff by fading into a generic 'like and follow for Day 7' pitch before tacking on the closing question."
+        },
+        "phone_readability": {
+          "at": "It is simple. It is clear. It is fair.",
+          "note": "Short sentences fit easily in single breaths, with one clear defect: uncontracted 'It is' and repeated 'Simple, because... Clear, because... Fair, because...' sound stiff and scripted aloud."
+        },
+        "truthful_proof": {
+          "at": "One thing to know: a refund deletes your account data. We chose that on purpose.",
+          "note": "States the concrete 14-day, no-questions, and data-deletion rules without superlatives, but asserts 'We chose that on purpose' with no explanation or concrete evidence of how or why."
+        },
+        "visual_continuity": {
+          "at": "Thanks for following along as we build, one day at a time.",
+          "note": "Lacks any shot plan and drops the data-deletion thread abruptly to insert removable creator-outro filler."
+        },
+        "voice": {
+          "at": "If you found this helpful, like and follow for Day 7.",
+          "note": "Capped at 2 because three-part benefit framing ('Simple / Clear / Fair') paired with a stock social sign-off replaces any distinct founder perspective."
+        }
+      },
+      "last_third": "Rather than landing cleanly on the trade-off, the final paragraph fades into a stock gratitude line and a 'like and follow for Day 7' call to action before appending the question.",
+      "last_third_at": "If you found this helpful, like and follow for Day 7. And tell me: would you pick a free trial or a money-back promise?",
+      "saw": "A five-paragraph spoken script with no shot plan that opens with a Day 6 greeting, frames the 14-day refund as 'simple, clear, fair', notes account-data deletion, and closes with a like-and-follow call to action plus a question.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 3,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Stop scrolling, because this one is for you.",
+          "note": "Uses the named stock hook 'Stop scrolling' (capped at 2, scored 1) and leaves a stranger with zero idea who is speaking or what this video is about."
+        },
+        "pacing_structure": {
+          "at": "What is one thing you always look for before you trust a new product?",
+          "note": "Has no turn or payoff: it teases a company decision in sentence two, never reveals what happened, and ends on a generic question disconnected from any event."
+        },
+        "phone_readability": {
+          "at": "So whatever you are building, keep it simple, put people first, and stay consistent.",
+          "note": "Uses short plain words, but strings of generic imperatives drone together by ear like stock filler copy."
+        },
+        "truthful_proof": {
+          "at": "Today, building our company, we made a decision, and honestly, decisions are everything.",
+          "note": "Claims a decision was made today yet never names the 14-day refund, free trial, data deletion, or a single verifiable fact anywhere in the script."
+        },
+        "visual_continuity": {
+          "at": "Here is what I have learned: when you are building something, you should always think about your customers first.",
+          "note": "Contains no shot plan and immediately abandons the 'we made a decision' premise for interchangeable truisms that could be cut or reordered without any gap."
+        },
+        "voice": {
+          "at": "Every small choice adds up over time, and trust is hard to earn but easy to lose.",
+          "note": "Reads entirely as anonymous motivational-poster clichés with no recognisable person or point of view."
+        }
+      },
+      "last_third": "The closing lines stay entirely in generic business truisms ('one decision at a time') and ask a broad question without ever landing on what decision actually happened.",
+      "last_third_at": "That is how real businesses grow, one decision at a time. What is one thing you always look for before you trust a new product?",
+      "saw": "A single spoken paragraph with no shot plan that opens with 'Stop scrolling', mentions making an unnamed company decision, delivers general advice about customer trust, and ends with a broad trust question without mentioning refunds, trials, or account data.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 1,
+        "voice": 1
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Should you trust a product before you pay for it?",
+          "note": "Capped at 2 because it opens with a rhetorical question that withholds who is talking and delays naming the actual refund decision until sentence four."
+        },
+        "pacing_structure": {
+          "at": "There's one catch, and we want to be upfront about it.",
+          "note": "Moves cleanly from how the refund works into this honest turn on irreversible data deletion, lands on candid uncertainty, and ends with one small question; minor note is the slow three-sentence windup before naming the decision."
+        },
+        "phone_readability": {
+          "at": "Here's how it works. You pay up front.",
+          "note": "Short conversational sentences and natural contractions make the mechanics easy to speak in single breaths and follow by ear; minor note is that at roughly 116 words it runs slightly past 35 seconds at an unhurried pace."
+        },
+        "truthful_proof": {
+          "at": "If you change your mind within 14 days, you tell us, and we refund you.",
+          "note": "States the 14-day window, upfront payment, no-questions rule, and irreversible data deletion plainly with zero hype, but provides no visual or documentary proof (such as a shot plan showing the policy) beyond verbal summary."
+        },
+        "visual_continuity": {
+          "at": "Today we made a decision about how to let people try what we're building.",
+          "note": "Maintains one steady, unhyped spoken thread from setup to catch to reflection, with one clear defect: omits the requested shot plan and includes this redundant throat-clearing sentence right before naming the decision."
+        },
+        "voice": {
+          "at": "We're not sure it's the right call yet. We'll find out as we go.",
+          "note": "Sounds like a candid founder willing to admit real uncertainty on camera instead of selling; minor note is giving no concrete personal detail about who 'we' are."
+        }
+      },
+      "last_third": "After admitting 'We're not sure it's the right call yet. We'll find out as we go,' the script lands cleanly on a single direct question with no call to action.",
+      "last_third_at": "Would you rather have a free trial or a refund promise?",
+      "saw": "A six-part spoken script with no shot plan that opens with a rhetorical question and Day 6 tag, explains the 14-day upfront-payment refund and account-data deletion plainly, admits uncertainty about the choice, and ends with one question.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 3,
+        "visual_continuity": 3,
+        "voice": 4
+      }
+    }
+  },
+  "judge": "carbon",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 296.636
+  },
+  "modality": "text",
+  "model": "gemini-4-carbon-high",
+  "pack_id": "run-script-02d8f562",
+  "pack_sha256": "1b86a2206ace0340d23d899f486cdcdab993a8d608373bbe2bae50696cc7b4ed",
+  "ranking": [
+    "B",
+    "E",
+    "C",
+    "A",
+    "D"
+  ],
+  "run_id": "judge-20261120T044214Z-381cbc"
+}

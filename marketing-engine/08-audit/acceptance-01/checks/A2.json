@@ -1,9 +1,9 @@
 {
-  "actor": "engine verify (verify-20261120T032637Z-0cf1)",
+  "actor": "engine verify (verify-20261120T052309Z-5c22)",
   "artefacts": [],
   "blocker": "CODE gate: confirmation review of the final bytes: no Sol transcript on file inside the repo",
   "check_file": "08-audit/checks/A2.py",
-  "checked_at": "2026-11-20T03:27:05Z",
+  "checked_at": "2026-11-20T05:23:43Z",
   "code_gate": {
     "check_sha256": "05920ba09a9419328a1872f3ded179efc13ef03e4e51f667a7c48446c4de3487",
     "core_ok": false,
@@ -17,14 +17,14 @@
       "argv": [
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
         "--root",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a2-rebuild-gfv82v2b",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a2-rebuild-4vc5h22n",
         "db",
         "rebuild"
       ],
-      "output_sha256": "992a92a0564e5300c0fccaa33e42fa4a7995cd675d1d8a3ced779b9f6e89f170",
-      "output_tail": "6,\n      \"rehearsal\": 59\n    },\n    \"posts\": {\n      \"live\": 0,\n      \"rehearsal\": 24\n    },\n    \"renders\": {\n      \"live\": 0,\n      \"rehearsal\": 0\n    },\n    \"reviews\": {\n      \"live\": 0,\n      \"rehearsal\": 3\n    },\n    \"runs\": {\n      \"live\": 6041,\n      \"rehearsal\": 620\n    },\n    \"scripts\": {\n      \"live\": 19,\n      \"rehearsal\": 10\n    },\n    \"signals\": {\n      \"live\": 189,\n      \"rehearsal\": 133\n    },\n    \"specs\": {\n      \"live\": 0,\n      \"rehearsal\": 24\n    },\n    \"spend\": {\n      \"live\": 9,\n      \"rehearsal\": 1\n    },\n    \"trends\": {\n      \"live\": 99,\n      \"rehearsal\": 45\n    }\n  }\n}\n",
+      "output_sha256": "fa6d6a5fed1c0c4365fd143d4def915bef1239221ae65ecf9d780c0c57e96194",
+      "output_tail": "6,\n      \"rehearsal\": 59\n    },\n    \"posts\": {\n      \"live\": 0,\n      \"rehearsal\": 24\n    },\n    \"renders\": {\n      \"live\": 0,\n      \"rehearsal\": 0\n    },\n    \"reviews\": {\n      \"live\": 0,\n      \"rehearsal\": 3\n    },\n    \"runs\": {\n      \"live\": 7827,\n      \"rehearsal\": 622\n    },\n    \"scripts\": {\n      \"live\": 29,\n      \"rehearsal\": 10\n    },\n    \"signals\": {\n      \"live\": 189,\n      \"rehearsal\": 133\n    },\n    \"specs\": {\n      \"live\": 0,\n      \"rehearsal\": 24\n    },\n    \"spend\": {\n      \"live\": 9,\n      \"rehearsal\": 1\n    },\n    \"trends\": {\n      \"live\": 99,\n      \"rehearsal\": 45\n    }\n  }\n}\n",
       "rc": 0,
-      "secs": 0.4,
+      "secs": 0.6,
       "timed_out": false,
       "truncated": false
     },
@@ -51,7 +51,7 @@
   "inputs_sha256": "bbc5313df7a52a412302a464365682d697696facb7295c03d0b2a7cd0e9122f6",
   "judge": "CMD",
   "kind": "row",
-  "observed": "ok SPEC 3.5 names the table list (24 or more) (24 named); ok every SPEC table has a schema (missing []); ok every table has a JSONL file in data/ (no file for []); ok every SPEC table's schema refuses an empty row (accepts {}: []); ok every live and rehearsal JSONL line parses and validates (read here) (clean); ok rehearsal rows exist in data/_rehearsal (1234 rehearsal rows); ok engine db rebuild recreates engine.sqlite with equal live and rehearsal counts (24 tables, 7329 live and 1234 rehearsal rows); ok engine db scan: no torn or invalid line in the live tables (}); ok 4 concurrent writers: every row landed once (100 rows, 100 of 100 distinct, exits [0, 0, 0, 0]); ok 4 concurrent writers: no torn or invalid row on disk (bad [], torn tail False); ok 3 concurrent writers with shared keys: each key lands once (10 shared-key rows, 110 rows, exits [0, 0, 0]); ok a repeated idempotency key writes once (1 line(s) with the key on disk; written True/False/False); ok a planted torn last record is detected (ScanReport(table='creators', path='/private/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a2-x8xehsec/data/creators.js); ok the next append quarantines the torn record and writes cleanly (quarantine holds the torn bytes 1x; live rows 111 -> 112); ok a bad row is refused by the schema and not written (creators row without source_url); ok rehearsal rows sit in data/_rehearsal and stay out of live totals (live file unchanged True; rehearsal file holds 1 'reh' row(s))",
+  "observed": "ok SPEC 3.5 names the table list (24 or more) (24 named); ok every SPEC table has a schema (missing []); ok every table has a JSONL file in data/ (no file for []); ok every SPEC table's schema refuses an empty row (accepts {}: []); ok every live and rehearsal JSONL line parses and validates (read here) (clean); ok rehearsal rows exist in data/_rehearsal (1236 rehearsal rows); ok engine db rebuild recreates engine.sqlite with equal live and rehearsal counts (24 tables, 9338 live and 1236 rehearsal rows); ok engine db scan: no torn or invalid line in the live tables (}); ok 4 concurrent writers: every row landed once (100 rows, 100 of 100 distinct, exits [0, 0, 0, 0]); ok 4 concurrent writers: no torn or invalid row on disk (bad [], torn tail False); ok 3 concurrent writers with shared keys: each key lands once (10 shared-key rows, 110 rows, exits [0, 0, 0]); ok a repeated idempotency key writes once (1 line(s) with the key on disk; written True/False/False); ok a planted torn last record is detected (ScanReport(table='creators', path='/private/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a2-uvtiotno/data/creators.js); ok the next append quarantines the torn record and writes cleanly (quarantine holds the torn bytes 1x; live rows 111 -> 112); ok a bad row is refused by the schema and not written (creators row without source_url); ok rehearsal rows sit in data/_rehearsal and stay out of live totals (live file unchanged True; rehearsal file holds 1 'reh' row(s))",
   "parts": [
     {
       "detail": "24 named",
@@ -79,12 +79,12 @@
       "ok": true
     },
     {
-      "detail": "1234 rehearsal rows",
+      "detail": "1236 rehearsal rows",
       "name": "rehearsal rows exist in data/_rehearsal",
       "ok": true
     },
     {
-      "detail": "24 tables, 7329 live and 1234 rehearsal rows",
+      "detail": "24 tables, 9338 live and 1236 rehearsal rows",
       "name": "engine db rebuild recreates engine.sqlite with equal live and rehearsal counts",
       "ok": true
     },
@@ -114,7 +114,7 @@
       "ok": true
     },
     {
-      "detail": "ScanReport(table='creators', path='/private/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a2-x8xehsec/data/creators.js",
+      "detail": "ScanReport(table='creators', path='/private/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a2-uvtiotno/data/creators.js",
       "name": "a planted torn last record is detected",
       "ok": true
     },
@@ -138,8 +138,8 @@
   "points": 0,
   "proof": "`A/checks/A2.json`, `data/`",
   "requirement": "JSONL tables exist for every table in SPEC 3.5 with schema validation. `engine db rebuild` recreates `data/engine.sqlite` from JSONL with equal row counts. Two concurrent writers produce no lost or torn row; a planted torn last record is quarantined. A repeated idempotency key writes once. Rehearsal rows sit in `data/_rehearsal/` and are excluded from live totals.",
-  "run_id": "verify-20261120T032637Z-0cf1",
-  "seconds": 0.9,
+  "run_id": "verify-20261120T052309Z-5c22",
+  "seconds": 1.2,
   "status": "fail",
   "weight": 3,
   "would_pass_without_code_gate": true

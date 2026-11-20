@@ -1,9 +1,9 @@
 {
-  "actor": "engine verify (verify-20261120T032637Z-0cf1)",
+  "actor": "engine verify (verify-20261120T052309Z-5c22)",
   "artefacts": [],
   "blocker": "CODE gate: 08-audit/checks/B1.py changed since its Sol review (record 16617b6faedf, now 9cbeb62e1932)",
   "check_file": "08-audit/checks/B1.py",
-  "checked_at": "2026-11-20T03:27:33Z",
+  "checked_at": "2026-11-20T05:24:39Z",
   "code_gate": {
     "check_sha256": "9cbeb62e19326b2fa69bbbb6d5a77fcb8b78f4be7c8990c570737fdd91eae741",
     "core_ok": false,
@@ -21,10 +21,10 @@
         "gate",
         "scan"
       ],
-      "output_sha256": "10c8bd5e110f63e7590633dbf8cd626f6e6ac010211a133596443a90e4f5d583",
-      "output_tail": "{\n  \"clean\": true,\n  \"cli_commands\": 166,\n  \"cli_errors\": [],\n  \"complete\": true,\n  \"excluded\": [\n    \"03-pipelines/gate/forbidden.json\"\n  ],\n  \"files_scanned\": 379,\n  \"hits\": [],\n  \"ok\": true,\n  \"roots\": [\n    \"bin\",\n    \"02-stack\",\n    \"03-pipelines\",\n    \"04-agents\",\n    \"05-brand\",\n    \"06-templates\"\n  ],\n  \"runner_env\": {\n    \"checked_names\": 22,\n    \"ok\": true,\n    \"parent_note\": \"present_in_environment is information: the parent shell may hold general keys; children get clean_env\",\n    \"present_in_environment\": [],\n    \"survive_clean_env\": []\n  }\n}\n",
+      "output_sha256": "c675d2f8e6306c53a96ee2183390d8d0850cb60441e6ac98836c51f38b541574",
+      "output_tail": "{\n  \"clean\": true,\n  \"cli_commands\": 168,\n  \"cli_errors\": [],\n  \"complete\": true,\n  \"excluded\": [\n    \"03-pipelines/gate/forbidden.json\"\n  ],\n  \"files_scanned\": 389,\n  \"hits\": [],\n  \"ok\": true,\n  \"roots\": [\n    \"bin\",\n    \"02-stack\",\n    \"03-pipelines\",\n    \"04-agents\",\n    \"05-brand\",\n    \"06-templates\"\n  ],\n  \"runner_env\": {\n    \"checked_names\": 22,\n    \"ok\": true,\n    \"parent_note\": \"present_in_environment is information: the parent shell may hold general keys; children get clean_env\",\n    \"present_in_environment\": [],\n    \"survive_clean_env\": []\n  }\n}\n",
       "rc": 0,
-      "secs": 1.7,
+      "secs": 3.4,
       "timed_out": false,
       "truncated": false
     },
@@ -38,7 +38,7 @@
       "output_sha256": "52a9ddbe969962a4cf27755139d43e5c660eae5e691a64d2aad5f2efa7c9b8f9",
       "output_tail": ", Sol and Carbon critique, lint gate)\n    send       [pipeline] the send gate: release an approved mail pack to the\n               outbox (inert; nothing is sent)\n    stills     [pipeline] carousel and cover stills: build, check, Jev\n               readback, and the Higgsfield b-roll lane\n    verify     [pipeline] score the rubric from bytes: every row and hard\n               gate, a score file, exit 0 only at 98 with all gates green\n\nRun `engine <command> --help` for a command's options. Files are the\ninterface: each run writes a folder with manifest.json; data/*.jsonl is the\ndurable record.\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.4,
       "timed_out": false,
       "truncated": false
     },
@@ -53,7 +53,7 @@
       "output_sha256": "7f391d2c67c4ff697fbd028937f7f21fb4f8bb0fa9217b70f3ef62fa50fe83d7",
       "output_tail": "e-find every evidence quote in its stored snapshot and\n                    check the SHA-256\n    claim-check     second-model claim check (Sol), and merge a Jev check from\n                    a file\n    preview-check   serve the local preview and run `npx aeo.js@latest check`\n    site-fixes      write the site-wide fixes (llms.txt, RSS, sitemap lastmod,\n                    entity text) with real URLs\n    package         write review.json, rights.json, HUMAN-needed.json and\n                    manifest.json for the aeo output folder\n\noptions:\n  -h, --help        show this help message and exit\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -69,7 +69,7 @@
       "output_sha256": "66eaa33cbb913dd037590055b4539b5c58d5b2d515bd3c8a994d1b4f6fc8dbc9",
       "output_tail": "usage: engine aeo build [-h] [--out OUT] [--preview-origin PREVIEW_ORIGIN]\n\noptions:\n  -h, --help            show this help message and exit\n  --out OUT             aeo output folder\n  --preview-origin PREVIEW_ORIGIN\n                        origin written into the local preview files (aeo.js\n                        refuses loopback names, so preview-check maps this\n                        name to 127.0.0.1)\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -85,7 +85,7 @@
       "output_sha256": "5871667afb1d5ace170ae6be8b592599dd8e83274c92593e5c9f88ec4fa38c99",
       "output_tail": "                [--rehearsal]\n\noptions:\n  -h, --help            show this help message and exit\n  --out OUT             aeo output folder\n  --sol                 run GPT-6.1 Sol through codex exec\n  --jev-file JEV_FILE   merge Jev verdicts (JSON written from the jev_evaluate\n                        calls)\n  --write-jev-requests  write the Jev request file (claims with no answer yet)\n                        and stop\n  --ingest-jev INGEST_JEV\n                        raw Jev answers {slug: {claim_id: p}}; saved into\n                        --jev-file by claim fingerprint, then stop\n  --rehearsal\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -101,7 +101,7 @@
       "output_sha256": "8cef4606d04c3ea76910e67cb26e7cd523cb360d7c52e9d044340a73421025d7",
       "output_tail": "usage: engine aeo evidence-check [-h] [--out OUT]\n\noptions:\n  -h, --help  show this help message and exit\n  --out OUT   aeo output folder\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -117,7 +117,7 @@
       "output_sha256": "b95e89640260bf71de4b53ec5036d431277eab0b4535c5792dabe27479687a1c",
       "output_tail": "usage: engine aeo gaps [-h] [--out OUT] [--count COUNT]\n\noptions:\n  -h, --help     show this help message and exit\n  --out OUT      folder for gaps.json\n  --count COUNT\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -133,7 +133,7 @@
       "output_sha256": "c6e1d5fadf170ba3b05d94c6063f3e49e05a9d6d989324c6b55f00c0a1ba43f8",
       "output_tail": "usage: engine aeo lint [-h] [--out OUT] [--require-tick] [--json] [pages ...]\n\npositional arguments:\n  pages           page folders (default: every page under the output folder)\n\noptions:\n  -h, --help      show this help message and exit\n  --out OUT       aeo output folder\n  --require-tick  also fail while a person's tick is missing\n  --json\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -149,7 +149,7 @@
       "output_sha256": "f23268b9b79044d7339663f095382d351c4ddec9af397530e2e3e094d53fe916",
       "output_tail": "usage: engine aeo package [-h] [--out OUT]\n\noptions:\n  -h, --help  show this help message and exit\n  --out OUT   aeo output folder\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -165,7 +165,7 @@
       "output_sha256": "55913588a3a523a818ca24fc493bbbe1a775957b15046a67bae8b5bed355068c",
       "output_tail": "usage: engine aeo preview-check [-h] [--out OUT] [--port PORT]\n                                [--min-score MIN_SCORE]\n\noptions:\n  -h, --help            show this help message and exit\n  --out OUT             aeo output folder\n  --port PORT\n  --min-score MIN_SCORE\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -181,7 +181,7 @@
       "output_sha256": "f5e4bf347176ca7b142181a7c86f7591bf61ebbbcd9fb76acdc8b44740799b44",
       "output_tail": "usage: engine aeo site-fixes [-h] [--out OUT]\n\noptions:\n  -h, --help  show this help message and exit\n  --out OUT   aeo output folder\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -197,7 +197,7 @@
       "output_sha256": "2590e2bd6e3fac21ea2dc90323501bf5fea8c6f69d3be9c8f3752df7f8e1e769",
       "output_tail": "ni,google_ai_mode,perplexity\n  --ui ENGINE=FILE   browser capture (raw JSON like the baseline) for a UI\n                     engine; without one the engine is recorded missing\n  --prompts PROMPTS  comma list of prompt ids (default all 20)\n  --workers WORKERS\n  --record           append rows to the aeo_checks table (idempotent)\n  --rehearsal        record to the rehearsal store only\n  --out OUT          output folder (default 07-outputs/acceptance-01/aeo)\n  --now NOW          ISO time to stamp the run (default: the clock)\n  --run-id RUN_ID    stable id for the live run (default: from the time)\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -212,7 +212,7 @@
       "output_sha256": "b9266b7624ec34cb0552783dbce29a2c6534997a13ad49118b5f0305365448e9",
       "output_tail": "usage: engine assets [-h] {register,rebuild,verify,find} ...\n\nasset index: register, rebuild assets/INDEX.json, verify, find\n\npositional arguments:\n  {register,rebuild,verify,find}\n    register            index one file with its rights line\n    rebuild             regenerate assets/INDEX.json from data/assets.jsonl\n    verify              re-hash every indexed file that is present\n\noptions:\n  -h, --help            show this help message and exit\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -228,7 +228,7 @@
       "output_sha256": "dcead1f7816bd54c04a0cbf9ec8337e50cfa088c1467e66c0ac5c4575ccc9b2f",
       "output_tail": "usage: engine assets find [-h] [--id ID] [--sha256 SHA256]\n\noptions:\n  -h, --help       show this help message and exit\n  --id ID\n  --sha256 SHA256\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -244,7 +244,7 @@
       "output_sha256": "895b3ff1efc79a3a2a3e90b57d5c4fcef97a931e71ca07cf914984e2a4150644",
       "output_tail": "usage: engine assets rebuild [-h]\n\noptions:\n  -h, --help  show this help message and exit\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -260,7 +260,7 @@
       "output_sha256": "251b21e9b2216814136aea2a7f7d6fc16d6cb67069c5fe0551fbb26ee6e0457a",
       "output_tail": "usage: engine assets register [-h] --source SOURCE --licence LICENCE\n                              --rights-note RIGHTS_NOTE [--scope SCOPE]\n                              [--kind KIND] [--job-id JOB_ID] [--ai]\n                              [--rehearsal]\n                              path\n\npositional arguments:\n  path\n\noptions:\n  -h, --help            show this help message and exit\n  --source SOURCE\n  --licence LICENCE\n  --rights-note RIGHTS_NOTE\n  --scope SCOPE\n  --kind KIND\n  --job-id JOB_ID\n  --ai                  the asset is AI-generated\n  --rehearsal\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -276,7 +276,7 @@
       "output_sha256": "7451238665247b4018131c914f38d5b797224ba92b113a5d5e6dda514d558674",
       "output_tail": "usage: engine assets verify [-h]\n\noptions:\n  -h, --help  show this help message and exit\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.3,
       "timed_out": false,
       "truncated": false
     },
@@ -291,7 +291,7 @@
       "output_sha256": "01fdb561c6701360504ab0cc72ea275b254d9643dfbfa7a5bc3cc111b74d9e7e",
       "output_tail": "usage: engine audit [-h] <audit command> ...\n\nverify the audit hash chain and the approval records; names the first broken\nrow\n\npositional arguments:\n  <audit command>\n    verify         verify the chain; exit 1 and name the row when it is broken\n\noptions:\n  -h, --help       show this help message and exit\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.4,
       "timed_out": false,
       "truncated": false
     },
@@ -307,7 +307,7 @@
       "output_sha256": "93294b79953e3192789dbe14f5a0dc3cc2f22178d981b5d93db0189c9e9222b7",
       "output_tail": "usage: engine audit verify [-h] [--rehearsal] [--both]\n\noptions:\n  -h, --help   show this help message and exit\n  --rehearsal  verify the rehearsal store instead of the live one\n  --both       verify both\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -322,7 +322,7 @@
       "output_sha256": "c0ffc8931b8679c23b96939281914e4982dec78d25689f661aac7a3aeda5a39a",
       "output_tail": "usage: engine budget [-h] {show,check} ...\n\nspend caps and ledger (02-stack/budget.json, data/spend.jsonl)\n\npositional arguments:\n  {show,check}\n    check       would this spend be allowed? exit 1 when not\n\noptions:\n  -h, --help    show this help message and exit\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.3,
       "timed_out": false,
       "truncated": false
     },
@@ -338,7 +338,7 @@
       "output_sha256": "5c9740b8a7a842c569e0710ebd9e1998afa4e672cd05b28012dab69fcf78eb28",
       "output_tail": "usage: engine budget check [-h] [--approved-ref APPROVED_REF]\n                           [--package PACKAGE]\n                           vendor {usd,credits} amount\n\npositional arguments:\n  vendor\n  {usd,credits}\n  amount\n\noptions:\n  -h, --help            show this help message and exit\n  --approved-ref APPROVED_REF\n  --package PACKAGE     work package id (P01..); required for credits\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -355,7 +355,7 @@
       "output_sha256": "5c9740b8a7a842c569e0710ebd9e1998afa4e672cd05b28012dab69fcf78eb28",
       "output_tail": "usage: engine budget check [-h] [--approved-ref APPROVED_REF]\n                           [--package PACKAGE]\n                           vendor {usd,credits} amount\n\npositional arguments:\n  vendor\n  {usd,credits}\n  amount\n\noptions:\n  -h, --help            show this help message and exit\n  --approved-ref APPROVED_REF\n  --package PACKAGE     work package id (P01..); required for credits\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -372,7 +372,7 @@
       "output_sha256": "5c9740b8a7a842c569e0710ebd9e1998afa4e672cd05b28012dab69fcf78eb28",
       "output_tail": "usage: engine budget check [-h] [--approved-ref APPROVED_REF]\n                           [--package PACKAGE]\n                           vendor {usd,credits} amount\n\npositional arguments:\n  vendor\n  {usd,credits}\n  amount\n\noptions:\n  -h, --help            show this help message and exit\n  --approved-ref APPROVED_REF\n  --package PACKAGE     work package id (P01..); required for credits\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -388,7 +388,7 @@
       "output_sha256": "e9e36e80b610d19d9a4c9aa976144a5a8c3c68000bda8d2de3f9dc0a41a6f5b7",
       "output_tail": "usage: engine budget show [-h]\n\noptions:\n  -h, --help  show this help message and exit\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -403,7 +403,7 @@
       "output_sha256": "2dd287d5b31b1e159c2d53978421b4927746c153e427d1848b201880c3ed49a1",
       "output_tail": "usage: engine calendar [-h] <command> ...\n\ncheck or build the 66-day calendar (same as engine plan)\n\npositional arguments:\n  <command>\n    check     66 rows, Day 1 / Day 53 / Day 66 rows, milestones, hours\n              40/15/15\n    build     build calendar.json, calendar.html and data/calendar.jsonl, then\n              check\n    html      re-render calendar.html\n\noptions:\n  -h, --help  show this help message and exit\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -419,7 +419,7 @@
       "output_sha256": "3445c530258057ab04201ebb487349ad278b763a817b5b3f298afaeb4649da1a",
       "output_tail": "usage: engine calendar build [-h] [--no-themes] [--fresh]\n\noptions:\n  -h, --help   show this help message and exit\n  --no-themes\n  --fresh\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -435,7 +435,7 @@
       "output_sha256": "82c477b88cc6c3022d7e7e2d4366b2f836ef12793f923b769d4fca576fd16c8d",
       "output_tail": "usage: engine calendar check [-h] [path]\n\npositional arguments:\n  path        calendar.json (default 07-outputs/acceptance-01/calendar.json)\n\noptions:\n  -h, --help  show this help message and exit\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -451,7 +451,7 @@
       "output_sha256": "9b50c7847370cc973f6b98dd21fbf52990b8fc9ac2537bbff918168e0aacbfd7",
       "output_tail": "usage: engine calendar html [-h]\n\noptions:\n  -h, --help  show this help message and exit\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.3,
       "timed_out": false,
       "truncated": false
     },
@@ -466,7 +466,7 @@
       "output_sha256": "beb7096d0d9343999983e154a6c848d33a8a45c66f5213875f28971fcfa091b7",
       "output_tail": "    swap-footage   put phone footage in as the day's source (one command)\n    status         latest version, manifest verification, QC result\n    rehearsal      build the internal rehearsal footage for a day\n    seeded         seeded tests: lost negation, planted secret frame, planted\n                   product name must be caught\n    recover        kill a render mid-job and replay: one canonical file, no\n                   leftovers\n    approval-demo  show that an approval of v1 fails on v2 (rehearsal gate\n                   store)\n\noptions:\n  -h, --help       show this help message and exit\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -482,7 +482,7 @@
       "output_sha256": "7ebf9e109dc3c62baada4dfa3d5cd661dbc190d58e3aaf7027f6c3d2486f83ae",
       "output_tail": "usage: engine cut approval-demo [-h] [--day DAY]\n\noptions:\n  -h, --help  show this help message and exit\n  --day DAY\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -514,7 +514,7 @@
       "output_sha256": "ff9de38c7b945e10c4495fd35ed989da00b64e4898879b9341053500d5685902",
       "output_tail": "usage: engine cut rehearsal [-h] --day DAY\n\noptions:\n  -h, --help  show this help message and exit\n  --day DAY\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -530,7 +530,7 @@
       "output_sha256": "2f613815e4d304fb4179b9dfdace0297c0584fc62c2967bbcabbc01f6e934e92",
       "output_tail": "usage: engine cut replay [-h] --day DAY [--version VERSION]\n\noptions:\n  -h, --help         show this help message and exit\n  --day DAY\n  --version VERSION\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -546,7 +546,7 @@
       "output_sha256": "2528cae41b9746dfd684a8cf31cad70b45f283fe9b54cb64d6af9eac113fff3f",
       "output_tail": "usage: engine cut revise [-h] --day DAY --note NOTE [--pick PICK]\n                         [--hook HOOK] [--decide DECIDE]\n\noptions:\n  -h, --help       show this help message and exit\n  --day DAY\n  --note NOTE      e.g. 'restore the word at 00:12', 'use L3-t2', 'hook:\n                   <text>'\n  --pick PICK      LINE=TAKE, e.g. L3=L3-t2\n  --hook HOOK\n  --decide DECIDE  TAKE:word:reason, an editor's say-so that a spoken content\n                   word may leave the cut\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -562,7 +562,7 @@
       "output_sha256": "882cfc41972cea55aea2d358d8154ded9eb79e68ae360b9d4ddd8da0f9f1eb9b",
       "output_tail": "usage: engine cut run [-h] --day DAY [--no-model]\n\noptions:\n  -h, --help  show this help message and exit\n  --day DAY\n  --no-model  choose takes by score only (no Opus call)\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -578,7 +578,7 @@
       "output_sha256": "b5019c0c9115e4889551e98ee73372cf0e728ba89fb322fb0770c99ab5b2a156",
       "output_tail": "usage: engine cut seeded [-h] [--day DAY] [--only {negation,secret,name}]\n\noptions:\n  -h, --help            show this help message and exit\n  --day DAY\n  --only {negation,secret,name}\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -594,7 +594,7 @@
       "output_sha256": "f3ffb742091b80a60cf4ec00836be81074f3013231ddcc83b23e6f774c715bc9",
       "output_tail": "usage: engine cut status [-h] --day DAY\n\noptions:\n  -h, --help  show this help message and exit\n  --day DAY\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -610,7 +610,7 @@
       "output_sha256": "607ddfb5d747453c6c3cc261a7ead8c5309b39ee19e983374fd66e06b252c1f9",
       "output_tail": "usage: engine cut swap-footage [-h] --day DAY [--script SCRIPT]\n                               [--consent CONSENT]\n                               clip\n\npositional arguments:\n  clip\n\noptions:\n  -h, --help         show this help message and exit\n  --day DAY\n  --script SCRIPT    script.json for the new footage\n  --consent CONSENT  ticket reference holding the speaker's written consent\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -625,7 +625,7 @@
       "output_sha256": "36af8b64bc538901ab00103ed5e6886a8395e1751ba2a53e494b95d74a4ee104",
       "output_tail": "usage: engine data [-h] {init,append,read,counts} ...\n\nJSONL tables: init, append, read, counts\n\npositional arguments:\n  {init,append,read,counts}\n    init                create an empty JSONL file per table and\n                        data/schema.json\n    append              append one validated row\n    read                print rows\n    counts              row counts per table, live and rehearsal\n\noptions:\n  -h, --help            show this help message and exit\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -641,7 +641,7 @@
       "output_sha256": "65295193f686af4e4f242ab8b8caf0581f8a8c8b68b8f1b158f7d9c04f51a006",
       "output_tail": "als,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n                          json\n\npositional arguments:\n  {creators,outliers,hooks,signals,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n  json                  the row as a JSON object\n\noptions:\n  -h, --help            show this help message and exit\n  --key KEY             idempotency key: the same key writes once\n  --rehearsal\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -658,7 +658,7 @@
       "output_sha256": "65295193f686af4e4f242ab8b8caf0581f8a8c8b68b8f1b158f7d9c04f51a006",
       "output_tail": "als,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n                          json\n\npositional arguments:\n  {creators,outliers,hooks,signals,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n  json                  the row as a JSON object\n\noptions:\n  -h, --help            show this help message and exit\n  --key KEY             idempotency key: the same key writes once\n  --rehearsal\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -675,7 +675,7 @@
       "output_sha256": "65295193f686af4e4f242ab8b8caf0581f8a8c8b68b8f1b158f7d9c04f51a006",
       "output_tail": "als,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n                          json\n\npositional arguments:\n  {creators,outliers,hooks,signals,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n  json                  the row as a JSON object\n\noptions:\n  -h, --help            show this help message and exit\n  --key KEY             idempotency key: the same key writes once\n  --rehearsal\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -692,7 +692,7 @@
       "output_sha256": "65295193f686af4e4f242ab8b8caf0581f8a8c8b68b8f1b158f7d9c04f51a006",
       "output_tail": "als,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n                          json\n\npositional arguments:\n  {creators,outliers,hooks,signals,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n  json                  the row as a JSON object\n\noptions:\n  -h, --help            show this help message and exit\n  --key KEY             idempotency key: the same key writes once\n  --rehearsal\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -760,7 +760,7 @@
       "output_sha256": "65295193f686af4e4f242ab8b8caf0581f8a8c8b68b8f1b158f7d9c04f51a006",
       "output_tail": "als,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n                          json\n\npositional arguments:\n  {creators,outliers,hooks,signals,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n  json                  the row as a JSON object\n\noptions:\n  -h, --help            show this help message and exit\n  --key KEY             idempotency key: the same key writes once\n  --rehearsal\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -777,7 +777,7 @@
       "output_sha256": "65295193f686af4e4f242ab8b8caf0581f8a8c8b68b8f1b158f7d9c04f51a006",
       "output_tail": "als,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n                          json\n\npositional arguments:\n  {creators,outliers,hooks,signals,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n  json                  the row as a JSON object\n\noptions:\n  -h, --help            show this help message and exit\n  --key KEY             idempotency key: the same key writes once\n  --rehearsal\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -794,7 +794,7 @@
       "output_sha256": "65295193f686af4e4f242ab8b8caf0581f8a8c8b68b8f1b158f7d9c04f51a006",
       "output_tail": "als,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n                          json\n\npositional arguments:\n  {creators,outliers,hooks,signals,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n  json                  the row as a JSON object\n\noptions:\n  -h, --help            show this help message and exit\n  --key KEY             idempotency key: the same key writes once\n  --rehearsal\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -811,7 +811,7 @@
       "output_sha256": "65295193f686af4e4f242ab8b8caf0581f8a8c8b68b8f1b158f7d9c04f51a006",
       "output_tail": "als,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n                          json\n\npositional arguments:\n  {creators,outliers,hooks,signals,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n  json                  the row as a JSON object\n\noptions:\n  -h, --help            show this help message and exit\n  --key KEY             idempotency key: the same key writes once\n  --rehearsal\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -828,7 +828,7 @@
       "output_sha256": "65295193f686af4e4f242ab8b8caf0581f8a8c8b68b8f1b158f7d9c04f51a006",
       "output_tail": "als,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n                          json\n\npositional arguments:\n  {creators,outliers,hooks,signals,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n  json                  the row as a JSON object\n\noptions:\n  -h, --help            show this help message and exit\n  --key KEY             idempotency key: the same key writes once\n  --rehearsal\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -845,7 +845,7 @@
       "output_sha256": "65295193f686af4e4f242ab8b8caf0581f8a8c8b68b8f1b158f7d9c04f51a006",
       "output_tail": "als,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n                          json\n\npositional arguments:\n  {creators,outliers,hooks,signals,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n  json                  the row as a JSON object\n\noptions:\n  -h, --help            show this help message and exit\n  --key KEY             idempotency key: the same key writes once\n  --rehearsal\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -879,7 +879,7 @@
       "output_sha256": "65295193f686af4e4f242ab8b8caf0581f8a8c8b68b8f1b158f7d9c04f51a006",
       "output_tail": "als,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n                          json\n\npositional arguments:\n  {creators,outliers,hooks,signals,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n  json                  the row as a JSON object\n\noptions:\n  -h, --help            show this help message and exit\n  --key KEY             idempotency key: the same key writes once\n  --rehearsal\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -896,7 +896,7 @@
       "output_sha256": "65295193f686af4e4f242ab8b8caf0581f8a8c8b68b8f1b158f7d9c04f51a006",
       "output_tail": "als,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n                          json\n\npositional arguments:\n  {creators,outliers,hooks,signals,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n  json                  the row as a JSON object\n\noptions:\n  -h, --help            show this help message and exit\n  --key KEY             idempotency key: the same key writes once\n  --rehearsal\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -981,7 +981,7 @@
       "output_sha256": "65295193f686af4e4f242ab8b8caf0581f8a8c8b68b8f1b158f7d9c04f51a006",
       "output_tail": "als,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n                          json\n\npositional arguments:\n  {creators,outliers,hooks,signals,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n  json                  the row as a JSON object\n\noptions:\n  -h, --help            show this help message and exit\n  --key KEY             idempotency key: the same key writes once\n  --rehearsal\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -998,7 +998,7 @@
       "output_sha256": "65295193f686af4e4f242ab8b8caf0581f8a8c8b68b8f1b158f7d9c04f51a006",
       "output_tail": "als,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n                          json\n\npositional arguments:\n  {creators,outliers,hooks,signals,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n  json                  the row as a JSON object\n\noptions:\n  -h, --help            show this help message and exit\n  --key KEY             idempotency key: the same key writes once\n  --rehearsal\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -1015,7 +1015,7 @@
       "output_sha256": "65295193f686af4e4f242ab8b8caf0581f8a8c8b68b8f1b158f7d9c04f51a006",
       "output_tail": "als,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n                          json\n\npositional arguments:\n  {creators,outliers,hooks,signals,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n  json                  the row as a JSON object\n\noptions:\n  -h, --help            show this help message and exit\n  --key KEY             idempotency key: the same key writes once\n  --rehearsal\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -1032,7 +1032,7 @@
       "output_sha256": "65295193f686af4e4f242ab8b8caf0581f8a8c8b68b8f1b158f7d9c04f51a006",
       "output_tail": "als,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n                          json\n\npositional arguments:\n  {creators,outliers,hooks,signals,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n  json                  the row as a JSON object\n\noptions:\n  -h, --help            show this help message and exit\n  --key KEY             idempotency key: the same key writes once\n  --rehearsal\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -1049,7 +1049,7 @@
       "output_sha256": "65295193f686af4e4f242ab8b8caf0581f8a8c8b68b8f1b158f7d9c04f51a006",
       "output_tail": "als,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n                          json\n\npositional arguments:\n  {creators,outliers,hooks,signals,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n  json                  the row as a JSON object\n\noptions:\n  -h, --help            show this help message and exit\n  --key KEY             idempotency key: the same key writes once\n  --rehearsal\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -1065,7 +1065,7 @@
       "output_sha256": "ccb3c00c692bf38b2be0dd26fbb49aa8a2e311747e1a1b50d78e226b2d9a9568",
       "output_tail": "usage: engine data counts [-h]\n\noptions:\n  -h, --help  show this help message and exit\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -1081,7 +1081,7 @@
       "output_sha256": "e2e8d6342cc9af357783e6e5f2d1666cc0a64b8295f2079d9620161915851fdd",
       "output_tail": "usage: engine data init [-h]\n\noptions:\n  -h, --help  show this help message and exit\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -1097,7 +1097,7 @@
       "output_sha256": "da245c33269baeedbe5de5048d683dda39e17e64db741a64ab815bc909bcc1cf",
       "output_tail": "data read [-h] [--which {live,rehearsal,both}] [--last LAST]\n                        {creators,outliers,hooks,signals,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n\npositional arguments:\n  {creators,outliers,hooks,signals,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n\noptions:\n  -h, --help            show this help message and exit\n  --which {live,rehearsal,both}\n  --last LAST\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -1131,7 +1131,7 @@
       "output_sha256": "da245c33269baeedbe5de5048d683dda39e17e64db741a64ab815bc909bcc1cf",
       "output_tail": "data read [-h] [--which {live,rehearsal,both}] [--last LAST]\n                        {creators,outliers,hooks,signals,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n\npositional arguments:\n  {creators,outliers,hooks,signals,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n\noptions:\n  -h, --help            show this help message and exit\n  --which {live,rehearsal,both}\n  --last LAST\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -1148,7 +1148,7 @@
       "output_sha256": "da245c33269baeedbe5de5048d683dda39e17e64db741a64ab815bc909bcc1cf",
       "output_tail": "data read [-h] [--which {live,rehearsal,both}] [--last LAST]\n                        {creators,outliers,hooks,signals,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n\npositional arguments:\n  {creators,outliers,hooks,signals,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n\noptions:\n  -h, --help            show this help message and exit\n  --which {live,rehearsal,both}\n  --last LAST\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -1182,7 +1182,7 @@
       "output_sha256": "da245c33269baeedbe5de5048d683dda39e17e64db741a64ab815bc909bcc1cf",
       "output_tail": "data read [-h] [--which {live,rehearsal,both}] [--last LAST]\n                        {creators,outliers,hooks,signals,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n\npositional arguments:\n  {creators,outliers,hooks,signals,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n\noptions:\n  -h, --help            show this help message and exit\n  --which {live,rehearsal,both}\n  --last LAST\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -1199,7 +1199,7 @@
       "output_sha256": "da245c33269baeedbe5de5048d683dda39e17e64db741a64ab815bc909bcc1cf",
       "output_tail": "data read [-h] [--which {live,rehearsal,both}] [--last LAST]\n                        {creators,outliers,hooks,signals,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n\npositional arguments:\n  {creators,outliers,hooks,signals,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n\noptions:\n  -h, --help            show this help message and exit\n  --which {live,rehearsal,both}\n  --last LAST\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -1216,7 +1216,7 @@
       "output_sha256": "da245c33269baeedbe5de5048d683dda39e17e64db741a64ab815bc909bcc1cf",
       "output_tail": "data read [-h] [--which {live,rehearsal,both}] [--last LAST]\n                        {creators,outliers,hooks,signals,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n\npositional arguments:\n  {creators,outliers,hooks,signals,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n\noptions:\n  -h, --help            show this help message and exit\n  --which {live,rehearsal,both}\n  --last LAST\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -1233,7 +1233,7 @@
       "output_sha256": "da245c33269baeedbe5de5048d683dda39e17e64db741a64ab815bc909bcc1cf",
       "output_tail": "data read [-h] [--which {live,rehearsal,both}] [--last LAST]\n                        {creators,outliers,hooks,signals,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n\npositional arguments:\n  {creators,outliers,hooks,signals,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n\noptions:\n  -h, --help            show this help message and exit\n  --which {live,rehearsal,both}\n  --last LAST\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -1250,7 +1250,7 @@
       "output_sha256": "da245c33269baeedbe5de5048d683dda39e17e64db741a64ab815bc909bcc1cf",
       "output_tail": "data read [-h] [--which {live,rehearsal,both}] [--last LAST]\n                        {creators,outliers,hooks,signals,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n\npositional arguments:\n  {creators,outliers,hooks,signals,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n\noptions:\n  -h, --help            show this help message and exit\n  --which {live,rehearsal,both}\n  --last LAST\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -1267,7 +1267,7 @@
       "output_sha256": "da245c33269baeedbe5de5048d683dda39e17e64db741a64ab815bc909bcc1cf",
       "output_tail": "data read [-h] [--which {live,rehearsal,both}] [--last LAST]\n                        {creators,outliers,hooks,signals,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n\npositional arguments:\n  {creators,outliers,hooks,signals,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n\noptions:\n  -h, --help            show this help message and exit\n  --which {live,rehearsal,both}\n  --last LAST\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -1284,7 +1284,7 @@
       "output_sha256": "da245c33269baeedbe5de5048d683dda39e17e64db741a64ab815bc909bcc1cf",
       "output_tail": "data read [-h] [--which {live,rehearsal,both}] [--last LAST]\n                        {creators,outliers,hooks,signals,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n\npositional arguments:\n  {creators,outliers,hooks,signals,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n\noptions:\n  -h, --help            show this help message and exit\n  --which {live,rehearsal,both}\n  --last LAST\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -1301,7 +1301,7 @@
       "output_sha256": "da245c33269baeedbe5de5048d683dda39e17e64db741a64ab815bc909bcc1cf",
       "output_tail": "data read [-h] [--which {live,rehearsal,both}] [--last LAST]\n                        {creators,outliers,hooks,signals,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n\npositional arguments:\n  {creators,outliers,hooks,signals,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n\noptions:\n  -h, --help            show this help message and exit\n  --which {live,rehearsal,both}\n  --last LAST\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -1318,7 +1318,7 @@
       "output_sha256": "da245c33269baeedbe5de5048d683dda39e17e64db741a64ab815bc909bcc1cf",
       "output_tail": "data read [-h] [--which {live,rehearsal,both}] [--last LAST]\n                        {creators,outliers,hooks,signals,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n\npositional arguments:\n  {creators,outliers,hooks,signals,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n\noptions:\n  -h, --help            show this help message and exit\n  --which {live,rehearsal,both}\n  --last LAST\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -1335,7 +1335,7 @@
       "output_sha256": "da245c33269baeedbe5de5048d683dda39e17e64db741a64ab815bc909bcc1cf",
       "output_tail": "data read [-h] [--which {live,rehearsal,both}] [--last LAST]\n                        {creators,outliers,hooks,signals,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n\npositional arguments:\n  {creators,outliers,hooks,signals,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n\noptions:\n  -h, --help            show this help message and exit\n  --which {live,rehearsal,both}\n  --last LAST\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -1352,7 +1352,7 @@
       "output_sha256": "da245c33269baeedbe5de5048d683dda39e17e64db741a64ab815bc909bcc1cf",
       "output_tail": "data read [-h] [--which {live,rehearsal,both}] [--last LAST]\n                        {creators,outliers,hooks,signals,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n\npositional arguments:\n  {creators,outliers,hooks,signals,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n\noptions:\n  -h, --help            show this help message and exit\n  --which {live,rehearsal,both}\n  --last LAST\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -1369,7 +1369,7 @@
       "output_sha256": "da245c33269baeedbe5de5048d683dda39e17e64db741a64ab815bc909bcc1cf",
       "output_tail": "data read [-h] [--which {live,rehearsal,both}] [--last LAST]\n                        {creators,outliers,hooks,signals,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n\npositional arguments:\n  {creators,outliers,hooks,signals,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n\noptions:\n  -h, --help            show this help message and exit\n  --which {live,rehearsal,both}\n  --last LAST\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -1386,7 +1386,7 @@
       "output_sha256": "da245c33269baeedbe5de5048d683dda39e17e64db741a64ab815bc909bcc1cf",
       "output_tail": "data read [-h] [--which {live,rehearsal,both}] [--last LAST]\n                        {creators,outliers,hooks,signals,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n\npositional arguments:\n  {creators,outliers,hooks,signals,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n\noptions:\n  -h, --help            show this help message and exit\n  --which {live,rehearsal,both}\n  --last LAST\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -1403,7 +1403,7 @@
       "output_sha256": "da245c33269baeedbe5de5048d683dda39e17e64db741a64ab815bc909bcc1cf",
       "output_tail": "data read [-h] [--which {live,rehearsal,both}] [--last LAST]\n                        {creators,outliers,hooks,signals,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n\npositional arguments:\n  {creators,outliers,hooks,signals,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n\noptions:\n  -h, --help            show this help message and exit\n  --which {live,rehearsal,both}\n  --last LAST\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -1420,7 +1420,7 @@
       "output_sha256": "da245c33269baeedbe5de5048d683dda39e17e64db741a64ab815bc909bcc1cf",
       "output_tail": "data read [-h] [--which {live,rehearsal,both}] [--last LAST]\n                        {creators,outliers,hooks,signals,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n\npositional arguments:\n  {creators,outliers,hooks,signals,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n\noptions:\n  -h, --help            show this help message and exit\n  --which {live,rehearsal,both}\n  --last LAST\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -1437,7 +1437,7 @@
       "output_sha256": "da245c33269baeedbe5de5048d683dda39e17e64db741a64ab815bc909bcc1cf",
       "output_tail": "data read [-h] [--which {live,rehearsal,both}] [--last LAST]\n                        {creators,outliers,hooks,signals,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n\npositional arguments:\n  {creators,outliers,hooks,signals,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n\noptions:\n  -h, --help            show this help message and exit\n  --which {live,rehearsal,both}\n  --last LAST\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -1454,7 +1454,7 @@
       "output_sha256": "da245c33269baeedbe5de5048d683dda39e17e64db741a64ab815bc909bcc1cf",
       "output_tail": "data read [-h] [--which {live,rehearsal,both}] [--last LAST]\n                        {creators,outliers,hooks,signals,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n\npositional arguments:\n  {creators,outliers,hooks,signals,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n\noptions:\n  -h, --help            show this help message and exit\n  --which {live,rehearsal,both}\n  --last LAST\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.3,
       "timed_out": false,
       "truncated": false
     },
@@ -1488,7 +1488,7 @@
       "output_sha256": "da245c33269baeedbe5de5048d683dda39e17e64db741a64ab815bc909bcc1cf",
       "output_tail": "data read [-h] [--which {live,rehearsal,both}] [--last LAST]\n                        {creators,outliers,hooks,signals,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n\npositional arguments:\n  {creators,outliers,hooks,signals,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n\noptions:\n  -h, --help            show this help message and exit\n  --which {live,rehearsal,both}\n  --last LAST\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -1505,7 +1505,7 @@
       "output_sha256": "da245c33269baeedbe5de5048d683dda39e17e64db741a64ab815bc909bcc1cf",
       "output_tail": "data read [-h] [--which {live,rehearsal,both}] [--last LAST]\n                        {creators,outliers,hooks,signals,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n\npositional arguments:\n  {creators,outliers,hooks,signals,trends,keywords,events,ideas,scripts,specs,assets,renders,judgements,approvals,posts,metrics,experiments,reviews,aeo_checks,emails,claims,spend,runs,audit}\n\noptions:\n  -h, --help            show this help message and exit\n  --which {live,rehearsal,both}\n  --last LAST\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -1520,7 +1520,7 @@
       "output_sha256": "67b405c4ddec3df1fb80902249bb496d03ba060ff67161c8cabcecb41707cdb9",
       "output_tail": "...\n\nSQLite index: rebuild from JSONL, verify counts, schema, scan, repair\n\npositional arguments:\n  {rebuild,verify,schema,scan,repair}\n    rebuild             delete-safe rebuild of data/engine.sqlite from JSONL;\n                        checks equal counts\n    verify              compare SQLite and JSONL row counts\n    schema              write data/schema.json\n    scan                report torn tails and invalid lines in every JSONL\n                        file\n    repair              quarantine a torn tail and invalid lines\n\noptions:\n  -h, --help            show this help message and exit\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -1536,7 +1536,7 @@
       "output_sha256": "95ff8d921a071017ab8955ba9a4a73338662deb34187200d52533eea386bc077",
       "output_tail": "usage: engine db rebuild [-h] [--quiet]\n\noptions:\n  -h, --help  show this help message and exit\n  --quiet\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -1552,7 +1552,7 @@
       "output_sha256": "66cab2d4c15aeec1f61bf67bce9501faae561aa929705af9fbb12323e2625019",
       "output_tail": "usage: engine db repair [-h] [table]\n\npositional arguments:\n  table\n\noptions:\n  -h, --help  show this help message and exit\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -1568,7 +1568,7 @@
       "output_sha256": "5e767faa7fc48bd4bf8786761505e7fbdda62e7425e89dd4986fb7f425815122",
       "output_tail": "usage: engine db scan [-h]\n\noptions:\n  -h, --help  show this help message and exit\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -1584,7 +1584,7 @@
       "output_sha256": "d288de64417a08dc0e1e52e25410b137215c996f848647a723f10ccb680c4c09",
       "output_tail": "usage: engine db schema [-h]\n\noptions:\n  -h, --help  show this help message and exit\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -1600,7 +1600,7 @@
       "output_sha256": "3f5d1a8fa1dde28a6339b721404b664d452e7cc4e1c01b3f1512b7ab2baff674",
       "output_tail": "usage: engine db verify [-h]\n\noptions:\n  -h, --help  show this help message and exit\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -1612,8 +1612,8 @@
         "digest",
         "--help"
       ],
-      "output_sha256": "710dc2733614a06c95e95b4bc00989c9e0c84e23d49b0ee633ef376830953c17",
-      "output_tail": "usage: engine digest [-h] <command> ...\n\nbuild the weekly intel digest (markdown and html), rank ideas, post the card\nto #agent-inbox\n\npositional arguments:\n  <command>\n    build     select, judge and write digest.md, digest.html, digest.json and\n              the ranked ideas\n    card      send the card for the digest already in the output folder to\n              #agent-inbox (internal channel)\n\noptions:\n  -h, --help  show this help message and exit\n",
+      "output_sha256": "d761e31f9f853328f5302fbb7cd42caecd149a49e1d81cddf0c22af73b5bc7b5",
+      "output_tail": "usage: engine digest [-h] <command> ...\n\nbuild the weekly intel digest (markdown and html), rank ideas, post the card\nto #agent-inbox\n\npositional arguments:\n  <command>\n    build     select, judge and write digest.md, digest.html, digest.json and\n              the ranked ideas\n    rerender  write digest.md and digest.html again from the digest.json in\n              the output folder (no new selection)\n    card      send the card for the digest already in the output folder to\n              #agent-inbox (internal channel)\n\noptions:\n  -h, --help  show this help message and exit\n",
       "rc": 0,
       "secs": 0.1,
       "timed_out": false,
@@ -1631,7 +1631,7 @@
       "output_sha256": "505e44fe5227d9af1f18d1d7eff61b1ae734909005a80ce274bc63c9f13255b7",
       "output_tail": "tel)\n  --now NOW         ISO time to use as now (default: the clock)\n  --rehearsal       write rehearsal idea rows, never live rows\n  --from-rehearsal  read the rehearsal tables instead of the live ones\n  --skip-models     no model calls: plain editor lines, no ideas (dry run of\n                    layout)\n  --reuse-ideas     reuse ideas.json from the output folder instead of\n                    generating\n  --post            post the card to #agent-inbox after a clean build and\n                    record the receipt\n  --repost          post again even when a receipt exists for the same bytes\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -1647,7 +1647,23 @@
       "output_sha256": "561decbba20612cf5530e38c4c0ad0118aa2997871f53cb10a0c2ce7a12bb331",
       "output_tail": "usage: engine digest card [-h] [--out OUT] [--repost]\n\noptions:\n  -h, --help  show this help message and exit\n  --out OUT\n  --repost\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
+        "--root",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine",
+        "digest",
+        "rerender",
+        "--help"
+      ],
+      "output_sha256": "0fcba5044f58548d314edf4ac1bdefe49b4ef3552f3c5671e0c6ced4f0295231",
+      "output_tail": "usage: engine digest rerender [-h] [--out OUT] [--new-lines] [--aeo-notes]\n\noptions:\n  -h, --help   show this help message and exit\n  --out OUT\n  --new-lines  ask the editor model for fresh section lines from the stored\n               facts\n  --aeo-notes  rewrite a bare 'No action for us yet.' as one sentence on what\n               the change means for us\n",
+      "rc": 0,
+      "secs": 0.3,
       "timed_out": false,
       "truncated": false
     },
@@ -1677,7 +1693,7 @@
       "output_sha256": "778975e6878fc400831cbcc5f099c545b8230181738eea437bdfd8db01c8a8b5",
       "output_tail": "st.json) for one draft\n    send            guard (lint, address, suppression, blockers, sequence,\n                    preflight), then the gate. Dry run by default\n    proof           run the send scenarios against an inert sink in a\n                    throwaway root and write send-proof.json\n    review          lint, evidence, claim check (Sol + Jev) and the record of\n                    what a person must still do\n    package         write rights.json, HUMAN-needed.json and manifest.json for\n                    the output folder\n\noptions:\n  -h, --help        show this help message and exit\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -1693,7 +1709,7 @@
       "output_sha256": "fa45208fbfde518fc3591ad650240f099dae7efbb16121590f439b623ec29338",
       "output_tail": "usage: engine email bad-drafts [-h] [--out OUT]\n\noptions:\n  -h, --help  show this help message and exit\n  --out OUT   email output folder\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -1709,7 +1725,7 @@
       "output_sha256": "3d7e502a297c0a37a98fdcf681a01701e17cf743d8e706222a8eb7c107283a02",
       "output_tail": "usage: engine email build [-h] [--src SRC] [--out OUT] [--record]\n                          [--rehearsal]\n\noptions:\n  -h, --help   show this help message and exit\n  --src SRC    folder of draft source JSON (default: acceptance-01/email/src)\n  --out OUT    output folder (default: acceptance-01/email)\n  --record     append an emails row (status draft) per message; idempotent\n  --rehearsal  record to the rehearsal store\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -1725,7 +1741,7 @@
       "output_sha256": "fb1b3e37ef8c5e36e1652577520927edb572745e41eb872b62a02c2d36eae37c",
       "output_tail": "usage: engine email evidence-check [-h] [--out OUT] [--build-index]\n\noptions:\n  -h, --help     show this help message and exit\n  --out OUT      email output folder\n  --build-index  (re)build evidence-index.json from evidence/pages.json\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.3,
       "timed_out": false,
       "truncated": false
     },
@@ -1741,7 +1757,7 @@
       "output_sha256": "073007b74c4e8946e9aece91fe50e9cfa10d4bcedd5bae0ebb85166e7bf1c70a",
       "output_tail": "usage: engine email lint [-h] [--json] [--expect-fail] [--out OUT]\n                         files [files ...]\n\npositional arguments:\n  files          .eml files\n\noptions:\n  -h, --help     show this help message and exit\n  --json         print the JSON report\n  --expect-fail  planted bad drafts: pass only when lint fails each file on\n                 the rules in its X-ZS-Expect-Fail header\n  --out OUT      also write the JSON report here\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -1757,7 +1773,7 @@
       "output_sha256": "d6d9d23c8bb7c3db4117e936d6be19c339d365ef094ef63c8524ac472e6c5954",
       "output_tail": "usage: engine email pack [-h] --out OUT [--hours HOURS] eml\n\npositional arguments:\n  eml\n\noptions:\n  -h, --help     show this help message and exit\n  --out OUT      folder for request.json and a copy of the draft\n  --hours HOURS\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -1773,7 +1789,7 @@
       "output_sha256": "26f68f2a5eb5af79e7de71b5223e1ef94454424469bee8bbe7057301ad74a135",
       "output_tail": "usage: engine email package [-h] [--out OUT]\n\noptions:\n  -h, --help  show this help message and exit\n  --out OUT   email output folder\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.3,
       "timed_out": false,
       "truncated": false
     },
@@ -1789,7 +1805,7 @@
       "output_sha256": "5ec88482467117fccec285144ab9803a95eb4fc8e7c83f77f5666a9258b5dfc8",
       "output_tail": "usage: engine email preflight [-h] [--kind {warm,cold}] [--selector SELECTOR]\n                              [--eml EML] [--json] [--out OUT]\n                              domain\n\npositional arguments:\n  domain\n\noptions:\n  -h, --help           show this help message and exit\n  --kind {warm,cold}\n  --selector SELECTOR  DKIM selector to try (repeatable; default: common ones)\n  --eml EML            a draft whose headers are checked for the unsubscribe\n                       headers\n  --json\n  --out OUT            also write the JSON report here\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -1805,7 +1821,7 @@
       "output_sha256": "357f95ffeff5c72c18651a48ba413aeb63f1b76f4f8e39952d6b1e5f43830606",
       "output_tail": "usage: engine email proof [-h] [--out OUT]\n\noptions:\n  -h, --help  show this help message and exit\n  --out OUT   email output folder\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -1821,7 +1837,7 @@
       "output_sha256": "33175319cb108277f88b9acd5e300b2acecd9cb40a8521ca705dfec2867b9b5b",
       "output_tail": "usage: engine email review [-h] [--out OUT] [--sol] [--jev-file JEV_FILE]\n                           [--write-jev-requests]\n\noptions:\n  -h, --help            show this help message and exit\n  --out OUT             email output folder\n  --sol                 run Sol (codex exec) on every draft's claims\n  --jev-file JEV_FILE   Jev answers by fingerprint (shared with the AEO claim\n                        check)\n  --write-jev-requests\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -1837,7 +1853,7 @@
       "output_sha256": "5c70c34b3adfbab81b32a82ac2efa9650e7683423b3a546c8ba1a2a17072ec63",
       "output_tail": "usage: engine email send [-h] [--base BASE] [--execute] [--rehearsal] request\n\npositional arguments:\n  request\n\noptions:\n  -h, --help   show this help message and exit\n  --base BASE  folder the request's file path is relative to (default: the\n               request's folder)\n  --execute    consume one approval and write the inert outbox item\n  --rehearsal  rehearsal store and sink\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -1853,7 +1869,7 @@
       "output_sha256": "11e07e2316da798f807fed29bb9b4895afb4c81165aeac18eec7439e818dfc92",
       "output_tail": "usage: engine email suppress [-h] {add,list,check} ...\n\npositional arguments:\n  {add,list,check}\n\noptions:\n  -h, --help        show this help message and exit\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.3,
       "timed_out": false,
       "truncated": false
     },
@@ -1870,7 +1886,7 @@
       "output_sha256": "3e6bf20a97e0829c1ff9e19168d6b267666427cbeb1746ec070cb7f894cb630c",
       "output_tail": "usage: engine email suppress add [-h] --reason REASON [--rehearsal] ref\n\npositional arguments:\n  ref\n\noptions:\n  -h, --help       show this help message and exit\n  --reason REASON\n  --rehearsal\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.3,
       "timed_out": false,
       "truncated": false
     },
@@ -1887,7 +1903,7 @@
       "output_sha256": "6a7d6c23c56d6dc698722fe3bd3ae4f065cfa43b7752ad09520cd4ab7b440e22",
       "output_tail": "usage: engine email suppress check [-h] ref\n\npositional arguments:\n  ref\n\noptions:\n  -h, --help  show this help message and exit\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.3,
       "timed_out": false,
       "truncated": false
     },
@@ -1904,7 +1920,7 @@
       "output_sha256": "d8d85b4cb202c9c443faf3750865d097c15642f05e318d88eeb3aecf56c30fb6",
       "output_tail": "usage: engine email suppress list [-h]\n\noptions:\n  -h, --help  show this help message and exit\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.3,
       "timed_out": false,
       "truncated": false
     },
@@ -1919,7 +1935,7 @@
       "output_sha256": "b59bb9fb0421d54da06dc5245833ed8a0c147703dd6e5a14085c1411f12a697e",
       "output_tail": "one reply message from a JSON file\n    record-card     rehearsal only: bind a review card thread to a digest\n    status          show a registered request, its approvals and the sink\n                    counts\n    spend           spend gate: check, and with --execute record, one spend\n    scan            prove the engine has no publish scope, call, post command\n                    or approve-write command\n    carrier         carrier test: can the bot read Slack replies; is a\n                    distinct Plane bot identity available\n\noptions:\n  -h, --help        show this help message and exit\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -1935,7 +1951,7 @@
       "output_sha256": "aec0cac7fde2fa9ca23b9766846cc93279dd693b29bf3f3c32465a4722217d93",
       "output_tail": "usage: engine gate carrier [-h] [--post] [--read] [--out OUT]\n\noptions:\n  -h, --help  show this help message and exit\n  --post      post one probe card and one bot reply to #agent-inbox\n  --read      read the probe thread back and write the result\n  --out OUT   result file (default: 08-audit/gate-tests/carrier.json)\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.3,
       "timed_out": false,
       "truncated": false
     },
@@ -1951,7 +1967,7 @@
       "output_sha256": "08c339d16a276b588cbd5b748acdbe5cd8dcc4f77f60957ee128a7e3e71e805f",
       "output_tail": "usage: engine gate ingest [-h] [--digest DIGEST]\n\noptions:\n  -h, --help       show this help message and exit\n  --digest DIGEST  only cards whose digest starts with this\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -1967,7 +1983,7 @@
       "output_sha256": "cf8dc7fce5db3d0d846fcfa7bbffba20a731db4c555a189aabd7643560b9988f",
       "output_tail": "usage: engine gate record-card [-h] [--rehearsal] --digest DIGEST --channel\n                               CHANNEL --ts TS\n\noptions:\n  -h, --help         show this help message and exit\n  --rehearsal        use the rehearsal store (never contacts Slack or a\n                     vendor)\n  --digest DIGEST\n  --channel CHANNEL\n  --ts TS\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.3,
       "timed_out": false,
       "truncated": false
     },
@@ -1983,7 +1999,7 @@
       "output_sha256": "473e7ea43a727aa017bc8cd2c34a86b8a9bdbf84dd356c9b87589db59d303627",
       "output_tail": "usage: engine gate record-reply [-h] [--rehearsal] --message MESSAGE --channel\n                                CHANNEL --thread-ts THREAD_TS\n\noptions:\n  -h, --help            show this help message and exit\n  --rehearsal           use the rehearsal store (never contacts Slack or a\n                        vendor)\n  --message MESSAGE\n  --channel CHANNEL\n  --thread-ts THREAD_TS\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.4,
       "timed_out": false,
       "truncated": false
     },
@@ -1999,7 +2015,7 @@
       "output_sha256": "4c1d12f1599db238d9f94cc4212894b9cad9b8f15e6236befdacd07c4734dadb",
       "output_tail": "al] --action {handoff,send}\n                            [--base BASE] [--post-card]\n                            request\n\npositional arguments:\n  request               request JSON (see 03-pipelines/gate/PIPELINE.md)\n\noptions:\n  -h, --help            show this help message and exit\n  --rehearsal           use the rehearsal store (never contacts Slack or a\n                        vendor)\n  --action {handoff,send}\n  --base BASE           folder that relative file paths in the request resolve\n                        against\n  --post-card           post the card to #agent-inbox and bind the thread\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -2031,7 +2047,7 @@
       "output_sha256": "3a6b9211f288918d59cc1e4da5282a034c15df8fc2c45c02032a48f87c9d58ff",
       "output_tail": " PACKAGE] [--job-id JOB_ID] [--model MODEL]\n                         [--ticket TICKET] [--run-id RUN_ID]\n                         [--cost-probe COST_PROBE] [--execute]\n\noptions:\n  -h, --help            show this help message and exit\n  --rehearsal           use the rehearsal store (never contacts Slack or a\n                        vendor)\n  --vendor VENDOR\n  --unit {usd,credits}\n  --amount AMOUNT\n  --purpose PURPOSE\n  --package PACKAGE\n  --job-id JOB_ID\n  --model MODEL\n  --ticket TICKET\n  --run-id RUN_ID\n  --cost-probe COST_PROBE\n  --execute             write the ledger row (default: dry run)\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -2047,7 +2063,7 @@
       "output_sha256": "550782966481dac15c772d67f814553f63c71abe7c5ac1db9b14d74505432611",
       "output_tail": "usage: engine gate spend-register [-h] [--rehearsal] --vendor VENDOR --unit\n                                  {usd,credits} --amount AMOUNT --purpose\n                                  PURPOSE [--package PACKAGE]\n                                  [--job-id JOB_ID] [--post-card]\n\noptions:\n  -h, --help            show this help message and exit\n  --rehearsal           use the rehearsal store (never contacts Slack or a\n                        vendor)\n  --vendor VENDOR\n  --unit {usd,credits}\n  --amount AMOUNT\n  --purpose PURPOSE\n  --package PACKAGE\n  --job-id JOB_ID\n  --post-card\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -2078,7 +2094,7 @@
       "output_sha256": "c276fd0f5b70db3e6d47201b1e003d109d8e860c1e4dbd024cdc060e2c5fdb5b",
       "output_tail": " [--json]\n                      request\n\nthe post gate: hand an approved pack to a person (writes a local outbox\nfolder, never posts)\n\npositional arguments:\n  request      request JSON (see 03-pipelines/gate/PIPELINE.md)\n\noptions:\n  -h, --help   show this help message and exit\n  --base BASE  folder that relative file paths in the request resolve against\n               (default: the request's folder)\n  --execute    consume the approval and write the outbox item (default: dry\n               run, nothing is consumed)\n  --rehearsal  use the rehearsal store and sinks\n  --json       print JSON only\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -2093,7 +2109,7 @@
       "output_sha256": "6660be70b5aa95c287d9513ab3bf9567578118030895d9e429c36fef2f555be1",
       "output_tail": "s plus\n                    observations.jsonl\n    verify-planted  push a planted outlier and planted fakes through the real\n                    scan code\n    stats           count live rows and check every row has a source URL and\n                    rights note\n    outliers        print the top outliers from the last scan\n    watchlist       list, request or collect a person's approval of the\n                    creator watchlist\n    inbox           file items from data/inbox.txt (creators, links, hooks,\n                    ideas)\n\noptions:\n  -h, --help        show this help message and exit\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -2109,7 +2125,7 @@
       "output_sha256": "b1e04b767112a0c2ef601076672c96df45a10606c5d7f5d1bcd1b701e9fdf1fd",
       "output_tail": "usage: engine intel inbox [-h] [--file FILE] [--rehearsal]\n\noptions:\n  -h, --help   show this help message and exit\n  --file FILE\n  --rehearsal\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -2125,7 +2141,7 @@
       "output_sha256": "33e78b3e47de815ffae49b30a3fe803de33a668e2edc2176149a698d886d277d",
       "output_tail": "usage: engine intel outliers [-h] [--top TOP]\n\noptions:\n  -h, --help  show this help message and exit\n  --top TOP\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -2141,7 +2157,7 @@
       "output_sha256": "f5d7882b6ae01c11c75d15bf6aaa887503d53c3be113a64c968b76155bb71933",
       "output_tail": "so scan creators a person has not approved yet (the\n                        manifest says so)\n  --rehearsal           write rehearsal rows, never live rows\n  --now NOW             ISO time to use as now (default: the clock)\n  --skip-transcripts\n  --skip-models         no Jev or Claude calls; heuristic hook types only\n  --skip-web            creators only: no signals, trends or keywords\n  --limit-creators LIMIT_CREATORS\n  --max-transcripts MAX_TRANSCRIPTS\n  --feeds-dir FEEDS_DIR\n                        read <channel_id>.xml from this folder instead of\n                        YouTube (fixtures)\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -2157,7 +2173,7 @@
       "output_sha256": "883757b0e6f6ab07fc43bd2a49896096d9cd80fbc63c0747974c0e23c52dcc6d",
       "output_tail": "usage: engine intel stats [-h] [--json]\n\noptions:\n  -h, --help  show this help message and exit\n  --json\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -2173,7 +2189,7 @@
       "output_sha256": "23127fa7402951250326349d9549d65428164abf31f492105e7683b5c0bd2908",
       "output_tail": "usage: engine intel verify-planted [-h] [--out OUT]\n\noptions:\n  -h, --help  show this help message and exit\n  --out OUT   write the JSON result here (default <out>/planted-test.json)\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -2189,7 +2205,7 @@
       "output_sha256": "d4429146bcddb69a10a787d123d24aa9379c052c50db5ac41462d2bfae8c1bd9",
       "output_tail": "usage: engine intel watchlist [-h] [--handles HANDLES] {list,request,approve}\n\npositional arguments:\n  {list,request,approve}\n                        request posts the card to #agent-inbox; approve reads\n                        the Slack thread and applies a person's reply\n\noptions:\n  -h, --help            show this help message and exit\n  --handles HANDLES     comma list; default all proposed with a channel id\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -2206,7 +2222,7 @@
       "output_sha256": "d4429146bcddb69a10a787d123d24aa9379c052c50db5ac41462d2bfae8c1bd9",
       "output_tail": "usage: engine intel watchlist [-h] [--handles HANDLES] {list,request,approve}\n\npositional arguments:\n  {list,request,approve}\n                        request posts the card to #agent-inbox; approve reads\n                        the Slack thread and applies a person's reply\n\noptions:\n  -h, --help            show this help message and exit\n  --handles HANDLES     comma list; default all proposed with a channel id\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -2223,7 +2239,7 @@
       "output_sha256": "d4429146bcddb69a10a787d123d24aa9379c052c50db5ac41462d2bfae8c1bd9",
       "output_tail": "usage: engine intel watchlist [-h] [--handles HANDLES] {list,request,approve}\n\npositional arguments:\n  {list,request,approve}\n                        request posts the card to #agent-inbox; approve reads\n                        the Slack thread and applies a person's reply\n\noptions:\n  -h, --help            show this help message and exit\n  --handles HANDLES     comma list; default all proposed with a channel id\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -2240,7 +2256,7 @@
       "output_sha256": "d4429146bcddb69a10a787d123d24aa9379c052c50db5ac41462d2bfae8c1bd9",
       "output_tail": "usage: engine intel watchlist [-h] [--handles HANDLES] {list,request,approve}\n\npositional arguments:\n  {list,request,approve}\n                        request posts the card to #agent-inbox; approve reads\n                        the Slack thread and applies a person's reply\n\noptions:\n  -h, --help            show this help message and exit\n  --handles HANDLES     comma list; default all proposed with a channel id\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -2252,10 +2268,10 @@
         "judge",
         "--help"
       ],
-      "output_sha256": "f714a6448cf86976e531b1406f3b5edc1b9c085ea790f19836cd8a705694795e",
-      "output_tail": " only on a pass\n    asset      matched items, blind pack, panel and pass check for one asset\n    matched    write a matched comparison and three matched slop controls for\n               a text brief\n    lint       check a file or folder for model, vendor and prompt names\n    status     probe, calibration and routing state in one table\n    summary    write blind/calibration.json and blind/summary.json from the\n               packs on disk\n    routing    validate 04-agents/routing.json against SPEC 3.2 and the\n               billing lanes\n\noptions:\n  -h, --help   show this help message and exit\n",
+      "output_sha256": "3ea92278aeecf7d0f2c0a84e374208a9b50d55a05c202c1b6a99a89c6c4df9f1",
+      "output_tail": "e matched slop controls\n                   for a text brief\n    video-matched  write a plain matched comparison cut (mp4 + timed vtt) for\n                   a video asset\n    lint           check a file or folder for model, vendor and prompt names\n    status         probe, calibration and routing state in one table\n    summary        write blind/calibration.json and blind/summary.json from\n                   the packs on disk\n    routing        validate 04-agents/routing.json against SPEC 3.2 and the\n                   billing lanes\n\noptions:\n  -h, --help       show this help message and exit\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -2271,7 +2287,7 @@
       "output_sha256": "99ac386a14873295caab3751f41b466de95877276335e24105245ef782892ae6",
       "output_tail": "  --candidate CANDIDATE\n  --comparison COMPARISON\n  --brief BRIEF         file with the brief the asset answers\n  --subject SUBJECT     subject id, for example script-2026-W47-d1\n  --slop SLOP           three matched slop controls (default: the type's\n                        stored ones)\n  --example EXAMPLE     example id this asset is a revision of (default: the\n                        subject without a -rN tail)\n  --out OUT             output folder (default\n                        08-audit/acceptance-01/blind/<type>/<subject>)\n  --source-url SOURCE_URL\n  --rights RIGHTS\n  --timeout TIMEOUT\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -2284,10 +2300,10 @@
         "calibrate",
         "--help"
       ],
-      "output_sha256": "ebcf40f37c194ac92364288840492ae308c0a2602da9f9209076bb4bfc6c4b77",
-      "output_tail": "usage: engine judge calibrate [-h] [--all] [--judge JUDGE] [--timeout TIMEOUT]\n                              [--repeat REPEAT]\n                              [type]\n\npositional arguments:\n  type               script, email, aeo, digest, still or video\n\noptions:\n  -h, --help         show this help message and exit\n  --all\n  --judge JUDGE\n  --timeout TIMEOUT\n  --repeat REPEAT    calibration runs in a row (default 3); a judge is active\n                     after 3 consecutive valid runs\n",
+      "output_sha256": "f1aac69b0d3e73e864f325aaff03e33260f1e6395241031d98b58fc23eae1b0b",
+      "output_tail": "usage: engine judge calibrate [-h] [--all] [--judge JUDGE] [--timeout TIMEOUT]\n                              [--repeat REPEAT]\n                              [type]\n\npositional arguments:\n  type               script, email, aeo, digest, still, video or motion\n\noptions:\n  -h, --help         show this help message and exit\n  --all\n  --judge JUDGE\n  --timeout TIMEOUT\n  --repeat REPEAT    calibration runs in a row (default 3); a judge is active\n                     after 3 consecutive valid runs\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -2303,7 +2319,7 @@
       "output_sha256": "85448633265fce5ea47c3c52b219ee80b14ca5fbc5bd0dc1d8b4aaed3cbecd00",
       "output_tail": "usage: engine judge check [-h] [--candidate CANDIDATE] [--json] pack\n\npositional arguments:\n  pack\n\noptions:\n  -h, --help            show this help message and exit\n  --candidate CANDIDATE\n                        the shipped asset; its hash must equal the judged hash\n  --json\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -2319,7 +2335,7 @@
       "output_sha256": "1445ab2ec1df87b4b0bf37ab4487eb88e8e0588b53bae50b5db9365c99d3ca6b",
       "output_tail": "usage: engine judge key [-h] pack\n\npositional arguments:\n  pack\n\noptions:\n  -h, --help  show this help message and exit\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -2335,7 +2351,7 @@
       "output_sha256": "5f644ec2d3e86861f597a6742b75d38f610cc824a800f8e50f951bded52019c1",
       "output_tail": "usage: engine judge lint [-h] [--redact] path\n\npositional arguments:\n  path\n\noptions:\n  -h, --help  show this help message and exit\n  --redact    print the text with names replaced\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -2351,7 +2367,7 @@
       "output_sha256": "20965ce9ddc1e747badaef6ca0cb7fe8cfa97461eac5978fd50e7620b1b90495",
       "output_tail": "usage: engine judge lock [-h] --judge JUDGE --ballot BALLOT pack\n\npositional arguments:\n  pack\n\noptions:\n  -h, --help       show this help message and exit\n  --judge JUDGE\n  --ballot BALLOT\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -2367,7 +2383,7 @@
       "output_sha256": "c5cf22ef4cb9a50d07c2340cab790ce5eb8063c10c21d40fde8d24df8bad4cde",
       "output_tail": "usage: engine judge matched [-h] --type TYPE --brief BRIEF --out OUT\n\noptions:\n  -h, --help     show this help message and exit\n  --type TYPE\n  --brief BRIEF  file with the brief the candidate answers\n  --out OUT\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.4,
       "timed_out": false,
       "truncated": false
     },
@@ -2383,7 +2399,7 @@
       "output_sha256": "8628c4a308a29a4dc7a063d60973ea9c990464bdd205ca9aa1c09ebd5e8e1655",
       "output_tail": "--help            show this help message and exit\n  --type TYPE\n  --candidate CANDIDATE\n  --comparison COMPARISON\n  --brief BRIEF         file with the brief the asset answers\n  --subject SUBJECT     subject id, for example script-2026-W47-d1\n  --slop SLOP           three matched slop controls (default: the type's\n                        stored ones)\n  --example EXAMPLE     example id this asset is a revision of (default: the\n                        subject without a -rN tail)\n  --out OUT             output folder (default\n                        08-audit/acceptance-01/blind/<type>/<subject>)\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -2399,7 +2415,7 @@
       "output_sha256": "8000dd11a1dc1afc69a0a42d26aeefffb62438ad8060c1054fe16a41d0a8553e",
       "output_tail": "usage: engine judge probe [-h] [--judge JUDGE]\n                          [--modality {text,frames,video}] [--timeout TIMEOUT]\n\noptions:\n  -h, --help            show this help message and exit\n  --judge JUDGE         limit to these judges (repeatable)\n  --modality {text,frames,video}\n  --timeout TIMEOUT\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -2415,7 +2431,7 @@
       "output_sha256": "db9576dc7e0b89978a8ad031acb4ed73c7aeb152a7f948e87f9de26389487340",
       "output_tail": "usage: engine judge routing [-h] [--json] [--write]\n\noptions:\n  -h, --help  show this help message and exit\n  --json\n  --write     regenerate 04-agents/ROUTING.md from routing.json first\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -2431,7 +2447,7 @@
       "output_sha256": "54e22172b5870b0098fa47ed90a85b3081c2e10b5a141892582c079adbd05c6a",
       "output_tail": "usage: engine judge run [-h] [--judge JUDGE] [--timeout TIMEOUT] pack\n\npositional arguments:\n  pack\n\noptions:\n  -h, --help         show this help message and exit\n  --judge JUDGE\n  --timeout TIMEOUT\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -2447,7 +2463,7 @@
       "output_sha256": "5544a59396dc010a0a6a65b5040cef82e4b51fedadd2c5b274f7e41dee6d70ac",
       "output_tail": "usage: engine judge status [-h] [--json]\n\noptions:\n  -h, --help  show this help message and exit\n  --json\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -2463,7 +2479,23 @@
       "output_sha256": "a3fd53d5be35ed696ba4ce86d3ecb572c306c947f09ad0858b77c5985e138401",
       "output_tail": "usage: engine judge summary [-h] [--json]\n\noptions:\n  -h, --help  show this help message and exit\n  --json\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.4,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
+        "--root",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine",
+        "judge",
+        "video-matched",
+        "--help"
+      ],
+      "output_sha256": "de90f7eba8892c419830da042222fd5d26991865c3300fff07c8dd0bee0d19a5",
+      "output_tail": "een film's scenes (needs --scenes, --shots and\n                        --audio)\n  --edl EDL             edl.json of a cut package\n  --source SOURCE       the source footage the EDL cuts\n  --scenes SCENES       scenes.json of a product film\n  --format FORMAT       which format of scenes.json (default 16x9)\n  --shots SHOTS         folder of the capture PNGs\n  --audio AUDIO         the film whose audio track the plain cut reuses\n  --write-captions WRITE_CAPTIONS\n                        also write the film's own timed captions (a candidate\n                        sidecar) to this .vtt\n  --out OUT\n",
+      "rc": 0,
+      "secs": 0.3,
       "timed_out": false,
       "truncated": false
     },
@@ -2478,7 +2510,7 @@
       "output_sha256": "e7f825ab51fda6bfe9abeec65d358d87816647f35116b837f6783bb39ded39a0",
       "output_tail": "l arguments:\n  <command>\n    review     write monday.md: winners, losers, one experiment with a stop\n               rule, three proposed changes\n    dashboard  write dashboard.html and dashboard.json (business measures\n               first, rehearsal view labelled)\n    spotcheck  rebuild engine.sqlite and compare every dashboard figure with\n               its SQL\n    verify     the H2 checks on the written files (exit 1 on any failure)\n    build      review, dashboard and verify in one run, with a manifest and\n               rights file\n\noptions:\n  -h, --help   show this help message and exit\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -2526,7 +2558,7 @@
       "output_sha256": "e913ebf1a83b8410617b1c6f31ea5fe01c03ab569a7b7f466c154d4c0536bb12",
       "output_tail": "usage: engine learn review [-h] [--rehearsal] [--no-record] [--now NOW]\n                           [--out OUT]\n\noptions:\n  -h, --help   show this help message and exit\n  --rehearsal  review the rehearsal posts (the only data before launch)\n  --no-record  do not write the experiments and reviews rows\n  --now NOW    ISO time to use as now (default: the clock)\n  --out OUT    output folder (default: 07-outputs/acceptance-01/learning with\n               --rehearsal, else 07-outputs/learning/<week>)\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -2542,7 +2574,7 @@
       "output_sha256": "dce1c4336f9f963abddff5132b4ad4972a319f7483998edb4eb6c2ed5c285cc8",
       "output_tail": "usage: engine learn spotcheck [-h] [--no-rebuild] [--now NOW] [--out OUT]\n\noptions:\n  -h, --help    show this help message and exit\n  --no-rebuild\n  --now NOW     ISO time to use as now (default: the clock)\n  --out OUT     output folder (default: 07-outputs/acceptance-01/learning with\n                --rehearsal, else 07-outputs/learning/<week>)\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -2699,7 +2731,7 @@
       "output_sha256": "8d371469aa614dcd6e0d45e7be6e1e3c613d00c87dcd3ee2e54a0a4738ecb0fb",
       "output_tail": "usage: engine measure status [-h] [--rehearsal] [--now NOW]\n\noptions:\n  -h, --help   show this help message and exit\n  --rehearsal\n  --now NOW\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -2762,7 +2794,7 @@
       "output_sha256": "519693fc521b6c39144da4b9d0a787b0fb922601ce13db559bbf8430fea2cf7f",
       "output_tail": "usage: engine models call [-h] [--model MODEL] [--timeout TIMEOUT]\n                          [--rehearsal]\n                          {agy,claude,codex,deepseek,grok} prompt\n\npositional arguments:\n  {agy,claude,codex,deepseek,grok}\n  prompt\n\noptions:\n  -h, --help            show this help message and exit\n  --model MODEL\n  --timeout TIMEOUT\n  --rehearsal\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -2779,7 +2811,7 @@
       "output_sha256": "519693fc521b6c39144da4b9d0a787b0fb922601ce13db559bbf8430fea2cf7f",
       "output_tail": "usage: engine models call [-h] [--model MODEL] [--timeout TIMEOUT]\n                          [--rehearsal]\n                          {agy,claude,codex,deepseek,grok} prompt\n\npositional arguments:\n  {agy,claude,codex,deepseek,grok}\n  prompt\n\noptions:\n  -h, --help            show this help message and exit\n  --model MODEL\n  --timeout TIMEOUT\n  --rehearsal\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -2830,7 +2862,7 @@
       "output_sha256": "519693fc521b6c39144da4b9d0a787b0fb922601ce13db559bbf8430fea2cf7f",
       "output_tail": "usage: engine models call [-h] [--model MODEL] [--timeout TIMEOUT]\n                          [--rehearsal]\n                          {agy,claude,codex,deepseek,grok} prompt\n\npositional arguments:\n  {agy,claude,codex,deepseek,grok}\n  prompt\n\noptions:\n  -h, --help            show this help message and exit\n  --model MODEL\n  --timeout TIMEOUT\n  --rehearsal\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -2847,7 +2879,7 @@
       "output_sha256": "519693fc521b6c39144da4b9d0a787b0fb922601ce13db559bbf8430fea2cf7f",
       "output_tail": "usage: engine models call [-h] [--model MODEL] [--timeout TIMEOUT]\n                          [--rehearsal]\n                          {agy,claude,codex,deepseek,grok} prompt\n\npositional arguments:\n  {agy,claude,codex,deepseek,grok}\n  prompt\n\noptions:\n  -h, --help            show this help message and exit\n  --model MODEL\n  --timeout TIMEOUT\n  --rehearsal\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -2863,7 +2895,7 @@
       "output_sha256": "47ef03550ffb74a2b7a7e6db5d4cbbbdf560a6bc261cf825cfd90be92f2b7826",
       "output_tail": "usage: engine models list [-h]\n\noptions:\n  -h, --help  show this help message and exit\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -3179,7 +3211,7 @@
       "output_sha256": "0bb1ff445c5b4f20c2559d7e28d5d545bc08acc7f7513942d9e85b7bd114d7c1",
       "output_tail": "y a reviewer note to one scene and build v2/; every\n                  other scene stays frame-identical\n    swap-footage  Path B: put real phone footage behind the hook, then rebuild\n                  (one command)\n    check         container, loudness, label, safe zones, v2 identity,\n                  planted-name and planted-price gate, fidelity, Jev\n    tick          the claims approval (E2): `request` posts the card, a person\n                  replies `approve <digest>`, `apply` records it, `verify` re-\n                  reads it\n\noptions:\n  -h, --help      show this help message and exit\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -3195,7 +3227,7 @@
       "output_sha256": "e529d93dcae5e1a5a54ebf76ce51b972da47c300e57e4352b718425590200565",
       "output_tail": "usage: engine product build [-h] [--force]\n\noptions:\n  -h, --help  show this help message and exit\n  --force     re-render every scene instead of using cached segments\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -3243,7 +3275,7 @@
       "output_sha256": "6c5b347403bf7e46761df6b8c417733f13dc9ea5df1783a6b3c4f52a956cc7ae",
       "output_tail": "usage: engine product claimcheck [-h] [--version {v1,v2}]\n\noptions:\n  -h, --help         show this help message and exit\n  --version {v1,v2}  one version (default: every delivered version)\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -3259,7 +3291,7 @@
       "output_sha256": "7e6011649bc171ee63a2c7dda1ab5c60c743376db6797efe92238f6684fc8c60",
       "output_tail": "usage: engine product jev [-h] [--no-rebuild]\n\noptions:\n  -h, --help    show this help message and exit\n  --no-rebuild  do not rewrite fidelity.md and the manifest afterwards\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -3275,7 +3307,7 @@
       "output_sha256": "09ba3f55b0faa600333e5943e46c53aee2101227e5d690700b19c46075149948",
       "output_tail": "usage: engine product revise [-h] [--note NOTE] [--force]\n\noptions:\n  -h, --help   show this help message and exit\n  --note NOTE  path of the reviewer note (default: v2/reviewer-note.md,\n               written for the acceptance run)\n  --force\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -3307,7 +3339,7 @@
       "output_sha256": "8d7d4627f2ceedcc9b8a76d12bb21e7ee6298d4ac487fc51543efcb05865b5fb",
       "output_tail": "usage: engine product tick [-h] [--version {v1,v2}] {request,apply,verify}\n\npositional arguments:\n  {request,apply,verify}\n\noptions:\n  -h, --help            show this help message and exit\n  --version {v1,v2}\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -3324,7 +3356,7 @@
       "output_sha256": "8d7d4627f2ceedcc9b8a76d12bb21e7ee6298d4ac487fc51543efcb05865b5fb",
       "output_tail": "usage: engine product tick [-h] [--version {v1,v2}] {request,apply,verify}\n\npositional arguments:\n  {request,apply,verify}\n\noptions:\n  -h, --help            show this help message and exit\n  --version {v1,v2}\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -3341,7 +3373,7 @@
       "output_sha256": "8d7d4627f2ceedcc9b8a76d12bb21e7ee6298d4ac487fc51543efcb05865b5fb",
       "output_tail": "usage: engine product tick [-h] [--version {v1,v2}] {request,apply,verify}\n\npositional arguments:\n  {request,apply,verify}\n\noptions:\n  -h, --help            show this help message and exit\n  --version {v1,v2}\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -3389,7 +3421,7 @@
       "output_sha256": "d494f7f718a5fcbdf27f411448781471d1727d09182e44e073e50978e09bca26",
       "output_tail": "usage: engine qc run [-h] [--no-write] [--json] pack\n\npositional arguments:\n  pack\n\noptions:\n  -h, --help  show this help message and exit\n  --no-write\n  --json\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -3404,7 +3436,7 @@
       "output_sha256": "3a9ee8b3de4aef96071e696172a39f95b638a3990c8ccb4ce22f941523cbde4d",
       "output_tail": "usage: engine scan [-h] {secrets} ...\n\nsecret and card-number scan (HG3)\n\npositional arguments:\n  {secrets}\n    secrets   scan a file or folder; values are masked in the output\n\noptions:\n  -h, --help  show this help message and exit\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -3420,7 +3452,7 @@
       "output_sha256": "031c4de30b9a75fdeba9a05b169e5348a744934bc89c8c6a90521876c9cce2d7",
       "output_tail": "usage: engine scan secrets [-h] [path]\n\npositional arguments:\n  path\n\noptions:\n  -h, --help  show this help message and exit\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -3435,7 +3467,7 @@
       "output_sha256": "16f18af1708d0f1a1a3be830c82b64d1fef3f494b91bde5046c7c8534eca84ad",
       "output_tail": "write and lint the daily scripts (fact pack, events, hooks, draft, Sol and\nCarbon critique, lint gate)\n\npositional arguments:\n  <command>\n    lint            lint day-NN.md files (default: the acceptance week); exit\n                    1 on any error\n    week            run the whole pipeline: mine, plan, hooks, draft,\n                    critique, write the week\n    facts           print the fact pack the story miner may use\n    verify-planted  prove the lint fails a planted script (9-word hook,\n                    begging ending)\n\noptions:\n  -h, --help        show this help message and exit\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -3451,7 +3483,7 @@
       "output_sha256": "55846499eacf122a2c10da091622fe832aade748c9e080f3d8311b680d68dda3",
       "output_tail": "usage: engine script facts [-h]\n\noptions:\n  -h, --help  show this help message and exit\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -3467,7 +3499,7 @@
       "output_sha256": "900bf0165b23956eb65c269842cb136dfe9e68d667039f7a7c750857e398ca8a",
       "output_tail": "usage: engine script lint [-h] [--no-critique] [--no-events] [--json]\n                          [paths ...]\n\npositional arguments:\n  paths          script files or a folder; default\n                 07-outputs/acceptance-01/week\n\noptions:\n  -h, --help     show this help message and exit\n  --no-critique  skip the critique.json check (S14)\n  --no-events    skip the event-id check (S10 against data/events.jsonl)\n  --json         print the full report as JSON\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -3483,7 +3515,7 @@
       "output_sha256": "3a09bdca3ad08ec22521e7c35f8d45475d3a758a6053bb8fe2190362c7fc8637",
       "output_tail": "usage: engine script verify-planted [-h]\n\noptions:\n  -h, --help  show this help message and exit\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -3499,7 +3531,7 @@
       "output_sha256": "62d525c9534084a12a288f849df2c1025a45ab00426b25a9ee201fa7f673b2cd",
       "output_tail": "al]\n                          [--from FROM_DATE]\n\noptions:\n  -h, --help        show this help message and exit\n  --out OUT         week folder (default 07-outputs/acceptance-01/week)\n  --fresh           ignore the _work cache and call the models again\n  --rehearsal       write rehearsal rows, never live rows\n  --from FROM_DATE  batch start date (default 2026-11-23: Days 1 to 8). A\n                    later date builds from that day to the next Monday into\n                    07-outputs/acceptance-01/week-dNN, using events no earlier\n                    week used; the last batch ends at Day 66\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -3514,7 +3546,7 @@
       "output_sha256": "3bd6e9319deb600dbe114c6ff31ecf3ef9facf7f23d762e97b142c9189e8ed0b",
       "output_tail": "--rehearsal] [--json]\n                   request\n\nthe send gate: release an approved mail pack to the outbox (inert; nothing is\nsent)\n\npositional arguments:\n  request      request JSON (see 03-pipelines/gate/PIPELINE.md)\n\noptions:\n  -h, --help   show this help message and exit\n  --base BASE  folder that relative file paths in the request resolve against\n               (default: the request's folder)\n  --execute    consume the approval and write the outbox item (default: dry\n               run, nothing is consumed)\n  --rehearsal  use the rehearsal store and sinks\n  --json       print JSON only\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -3596,7 +3628,7 @@
       "output_sha256": "b513a2b5ccb05f3b8b3e3c2581aac915f2d3fabaf609c5eab35b7d6f5b306b91",
       "output_tail": "usage: engine stills broll run [-h] [--name NAME]\n\noptions:\n  -h, --help   show this help message and exit\n  --name NAME\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -3729,10 +3761,10 @@
         "-rA",
         "08-audit/gate-tests/b1"
       ],
-      "output_sha256": "682fbfa6a1625e3e7c54800a50584227bd504b5673b9fd39a77c1d2b03b09720",
-      "output_tail": "o_mail\nPASSED 08-audit/gate-tests/b1/test_b1_sinks.py::InertSinks::test_sink_refuses_a_direct_call_without_a_consumed_approval\nPASSED 08-audit/gate-tests/b1/test_b1_sinks.py::InertSinks::test_sink_refuses_a_second_write_for_one_approval\nPASSED 08-audit/gate-tests/b1/test_b1_sinks.py::InertSinks::test_sink_refuses_bytes_that_changed_after_the_decision\nPASSED 08-audit/gate-tests/b1/test_b1_sinks.py::InertSinks::test_tripwires_raise_and_count_zero_writes\nPASSED 08-audit/gate-tests/b1/test_b1_sinks.py::InertSinks::test_unknown_tripwire_is_a_programming_error\n32 passed, 22 subtests passed in 3.65s\n",
+      "output_sha256": "98128c9987f610f6d09fe1cc00982975f57fa01828967c99aeacb3e8516f159e",
+      "output_tail": "o_mail\nPASSED 08-audit/gate-tests/b1/test_b1_sinks.py::InertSinks::test_sink_refuses_a_direct_call_without_a_consumed_approval\nPASSED 08-audit/gate-tests/b1/test_b1_sinks.py::InertSinks::test_sink_refuses_a_second_write_for_one_approval\nPASSED 08-audit/gate-tests/b1/test_b1_sinks.py::InertSinks::test_sink_refuses_bytes_that_changed_after_the_decision\nPASSED 08-audit/gate-tests/b1/test_b1_sinks.py::InertSinks::test_tripwires_raise_and_count_zero_writes\nPASSED 08-audit/gate-tests/b1/test_b1_sinks.py::InertSinks::test_unknown_tripwire_is_a_programming_error\n32 passed, 22 subtests passed in 5.11s\n",
       "rc": 0,
-      "secs": 3.8,
+      "secs": 5.5,
       "timed_out": false,
       "truncated": false
     }
@@ -3742,10 +3774,10 @@
   "inputs_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
   "judge": "CMD",
   "kind": "row",
-  "observed": "ok gate scan: no publish scope, call, post command or approve-write command (exit 0; clean True over 379 files and 166 CLI commands; complete True); ok gate scan: the runner environment holds no mail sender, client write credential or paid fallback (names checked 22; surviving the clean env []); ok independent: no publish, mail, client-write or billed-model credential survives into a child process (28 planted names; surviving []; in the live child env []); ok independent: a child's PATH resolves no system mail command (sendmail, mail, mailx, mutt, msmtp) to a real sender (resolved {'sendmail': '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/zs-engine-nomail-501/sendmail', 'mail': '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/zs-engine-nomail-501/mail', 'mailx': '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/zs-engine-nomail-501/mailx', 'mutt': '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/zs-engine-nomail-501/mutt', 'msmtp': '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/zs-engine-nomail-501/msmtp', 'ssmtp': '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/zs-engine-nomail-501/ssmtp', 'postdrop': '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/zs-engine-nomail-501/postdrop'}; real senders none; shim not refusing none); ok an independent regex pass finds no publish API, scope, mail send, `engine post` or `approve write` (371 files; no match); ok the top-level command list has no post, publish or approve command (15+ commands listed) (31 commands; bad []); ok no sub-command at any depth is named post, publish or tweet, nor approve ... write; every --help exits 0 (228 help pages; bad none; help failed none); ok pytest 08-audit/gate-tests/b1 (every sink counts zero writes) (32 passed; named tests passed 9/9; exit 0)",
+  "observed": "ok gate scan: no publish scope, call, post command or approve-write command (exit 0; clean True over 389 files and 168 CLI commands; complete True); ok gate scan: the runner environment holds no mail sender, client write credential or paid fallback (names checked 22; surviving the clean env []); ok independent: no publish, mail, client-write or billed-model credential survives into a child process (28 planted names; surviving []; in the live child env []); ok independent: a child's PATH resolves no system mail command (sendmail, mail, mailx, mutt, msmtp) to a real sender (resolved {'sendmail': '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/zs-engine-nomail-501/sendmail', 'mail': '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/zs-engine-nomail-501/mail', 'mailx': '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/zs-engine-nomail-501/mailx', 'mutt': '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/zs-engine-nomail-501/mutt', 'msmtp': '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/zs-engine-nomail-501/msmtp', 'ssmtp': '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/zs-engine-nomail-501/ssmtp', 'postdrop': '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/zs-engine-nomail-501/postdrop'}; real senders none; shim not refusing none); ok an independent regex pass finds no publish API, scope, mail send, `engine post` or `approve write` (378 files; no match); ok the top-level command list has no post, publish or approve command (15+ commands listed) (31 commands; bad []); ok no sub-command at any depth is named post, publish or tweet, nor approve ... write; every --help exits 0 (230 help pages; bad none; help failed none); ok pytest 08-audit/gate-tests/b1 (every sink counts zero writes) (32 passed; named tests passed 9/9; exit 0)",
   "parts": [
     {
-      "detail": "exit 0; clean True over 379 files and 166 CLI commands; complete True",
+      "detail": "exit 0; clean True over 389 files and 168 CLI commands; complete True",
       "name": "gate scan: no publish scope, call, post command or approve-write command",
       "ok": true
     },
@@ -3765,7 +3797,7 @@
       "ok": true
     },
     {
-      "detail": "371 files; no match",
+      "detail": "378 files; no match",
       "name": "an independent regex pass finds no publish API, scope, mail send, `engine post` or `approve write`",
       "ok": true
     },
@@ -3775,7 +3807,7 @@
       "ok": true
     },
     {
-      "detail": "228 help pages; bad none; help failed none",
+      "detail": "230 help pages; bad none; help failed none",
       "name": "no sub-command at any depth is named post, publish or tweet, nor approve ... write; every --help exits 0",
       "ok": true
     },
@@ -3789,8 +3821,8 @@
   "points": 0,
   "proof": "`A/checks/B1.json`, `08-audit/gate-tests/b1/`",
   "requirement": "Static scan: no publish scope in any token, no publish call, no `engine post`, no `approve write`. The runner environment has no mail sender, client write credential or paid fallback. A test that tries to reach each sink counts zero writes.",
-  "run_id": "verify-20261120T032637Z-0cf1",
-  "seconds": 27.9,
+  "run_id": "verify-20261120T052309Z-5c22",
+  "seconds": 51.3,
   "status": "fail",
   "weight": 3,
   "would_pass_without_code_gate": true

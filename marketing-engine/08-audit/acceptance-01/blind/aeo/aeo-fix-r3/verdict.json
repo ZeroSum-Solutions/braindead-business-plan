@@ -1,0 +1,131 @@
+{
+  "candidate_sha256": "4cd4b35cfed9080a49e352a5750417f0db0b064f07fc3081f4672bec594e5df5",
+  "checked_at": "2026-11-20T04:46:50.183Z",
+  "example_id": "aeo-page",
+  "failures": [
+    "carbon: mean 3.5 is below 4.4",
+    "carbon: dimension below 4: opening_clarity, visual_continuity, pacing_structure",
+    "grok: mean 3.8333 is below 4.4",
+    "grok: dimension below 4: visual_continuity, pacing_structure",
+    "opus: mean 4.0 is below 4.4",
+    "opus: dimension below 4: pacing_structure",
+    "opus: candidate does not strictly beat comparison (4.0 vs 4.0)",
+    "sol: mean 4.0 is below 4.4",
+    "sol: dimension below 4: truthful_proof",
+    "only 0 family(ies) passed; at least 3 are needed"
+  ],
+  "families_passed": [],
+  "judges": {
+    "carbon": {
+      "candidate_dimensions": {
+        "opening_clarity": 3,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 3,
+        "voice": 4
+      },
+      "candidate_mean": 3.5,
+      "failures": [
+        "mean 3.5 is below 4.4",
+        "dimension below 4: opening_clarity, visual_continuity, pacing_structure"
+      ],
+      "family": "google",
+      "passed": false,
+      "scores_by_role": {
+        "candidate": 3.5,
+        "comparison": 3.1667,
+        "slop-1": 2.6667,
+        "slop-2": 1.5,
+        "slop-3": 2.3333
+      }
+    },
+    "grok": {
+      "candidate_dimensions": {
+        "opening_clarity": 4,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 3,
+        "voice": 5
+      },
+      "candidate_mean": 3.8333,
+      "failures": [
+        "mean 3.8333 is below 4.4",
+        "dimension below 4: visual_continuity, pacing_structure"
+      ],
+      "family": "xai",
+      "passed": false,
+      "scores_by_role": {
+        "candidate": 3.8333,
+        "comparison": 3.6667,
+        "slop-1": 3.5,
+        "slop-2": 1.6667,
+        "slop-3": 3.1667
+      }
+    },
+    "opus": {
+      "candidate_dimensions": {
+        "opening_clarity": 4,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 5,
+        "visual_continuity": 4,
+        "voice": 4
+      },
+      "candidate_mean": 4.0,
+      "failures": [
+        "mean 4.0 is below 4.4",
+        "dimension below 4: pacing_structure",
+        "candidate does not strictly beat comparison (4.0 vs 4.0)"
+      ],
+      "family": "anthropic",
+      "passed": false,
+      "scores_by_role": {
+        "candidate": 4.0,
+        "comparison": 4.0,
+        "slop-1": 3.6667,
+        "slop-2": 1.6667,
+        "slop-3": 3.5
+      }
+    },
+    "sol": {
+      "candidate_dimensions": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 3,
+        "visual_continuity": 4,
+        "voice": 5
+      },
+      "candidate_mean": 4.0,
+      "failures": [
+        "mean 4.0 is below 4.4",
+        "dimension below 4: truthful_proof"
+      ],
+      "family": "openai",
+      "passed": false,
+      "scores_by_role": {
+        "candidate": 4.0,
+        "comparison": 3.5,
+        "slop-1": 3.1667,
+        "slop-2": 1.8333,
+        "slop-3": 2.8333
+      }
+    }
+  },
+  "modality": "text",
+  "pack": "08-audit/acceptance-01/blind/aeo/aeo-fix-r3/pack",
+  "pack_id": "run-aeo-4a21a7b0",
+  "passed": false,
+  "revision": 3,
+  "rule": {
+    "cites": "a position (timestamp, line or frame) per dimension and one observation from the last third",
+    "dimension_min": 4,
+    "forced_choice": "candidate ranks first and has a strictly higher mean than the matched comparison and every slop control; a tie or a missing score fails",
+    "judge_mean_min": 4.4,
+    "min_families": 3
+  },
+  "subject_id": "aeo-fix-r3",
+  "type": "aeo"
+}

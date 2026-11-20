@@ -7,44 +7,45 @@ HUMAN step (ZAB-69, Meagan): check each row against its evidence entry, then rep
 
 | id | claim | evidence | agent check | person tick |
 |---|---|---|---|---|
-| C1 | Zero Sum Solutions, a business systems studio in Los Angeles, brings bridal and custom enquiries from DMs, email and your website form into one inbox, with a consult booking page and quote follow-up. | E1, E2 | not checked | [ ] |
-| C2 | The work happens inside the tools you already pay for: your online store, your point of sale, email and the social accounts your enquiries come from. | E3 | not checked | [ ] |
-| C3 | A bridal or custom piece starts with one message. | E4 | not checked | [ ] |
-| C4 | It can arrive as an Instagram DM, an email or the form on your website. | E5 | not checked | [ ] |
-| C5 | Following each one to a consult and then to a quote depends on someone remembering. | E6 | not checked | [ ] |
-| C6 | The ones that slip are the ones you never hear about. | E7 | not checked | [ ] |
-| C7 | A couple asks about a custom ring by DM on Saturday, and on Tuesday nobody is sure who answered. | E8 | not checked | [ ] |
-| C8 | A quote goes out, the couple goes quiet, and nobody follows up, because nobody owns it. | E9 | not checked | [ ] |
-| C9 | It starts with three things. | E10 | not checked | [ ] |
-| C10 | DMs, email and the website form land in one place, with who answered and when. | E11 | not checked | [ ] |
-| C11 | A booking page for consults comes with a confirmation and a reminder before the visit. | E12 | not checked | [ ] |
-| C12 | An open quote that goes quiet comes back to your list on a date you set. | E13 | not checked | [ ] |
-| C13 | Nothing chases a client without your say. | E14 | not checked | [ ] |
-| C14 | A reply can wait as a draft until someone on your team approves it. | E15 | not checked | [ ] |
-| C15 | A free 30-minute call with Devin comes first. | E16 | not checked | [ ] |
-| C16 | Next comes a read-only check: five hours on your own systems, with a live sample, a written go or no-go and a fixed quote. | E17 | not checked | [ ] |
-| C17 | Before building, you and Devin agree the tests the workflow must pass. | E18 | not checked | [ ] |
-| C18 | The aim is a working first workflow within four weeks. | E19 | not checked | [ ] |
-| C19 | Dates depend on access to your systems and are set in your quote. | E20 | not checked | [ ] |
-| C20 | Every project gets a fixed quote before work starts. | E21 | not checked | [ ] |
-| C21 | Hosting, model usage and software are billed at cost and disclosed before signing. | E22 | not checked | [ ] |
-| C22 | Online orders can be a later milestone, quoted on its own. | E23 | not checked | [ ] |
-| C23 | You do not have to change software. | E24 | not checked | [ ] |
-| C24 | There is no new system for your staff to learn first. | E25 | not checked | [ ] |
-| C25 | If one of the tools will not allow outside access, the read-only check finds that out before any build starts. | E26 | not checked | [ ] |
-| C26 | Read-only access comes first, and write access comes only for a build you approved. | E27 | not checked | [ ] |
-| C27 | It is for owner-led jewelers who do bridal and custom work. | E28 | not checked | [ ] |
-| C28 | It is not for a business that wants to replace all its software at once. | E29 | not checked | [ ] |
-| C29 | It is not for a business that wants a fixed price for the whole business before anyone has looked at it. | E29 | not checked | [ ] |
-| C30 | There are two exits. | E30 | not checked | [ ] |
-| C31 | If your software blocks access during the check, the work stops there and you get the reason in writing. | E31 | not checked | [ ] |
-| C32 | If the build fails the tests you agreed, Devin has 10 business days to fix it; if it still fails, that milestone's fee is refunded. | E32 | not checked | [ ] |
-| C33 | [schema] name: the studio's own structured data names it Zero Sum Solutions, also called Zero Sum. | E33 | supported (Sol supported; Jev 0.59) | [ ] |
-| C34 | [schema] description: Zero Sum is a business systems studio in Los Angeles that fixes the costliest workflow in an established business first, inside the software the business already pays for. | E2 | supported (Sol supported; Jev 0.88) | [ ] |
-| C35 | [schema] address: the studio's own structured data lists Los Angeles, region CA. | E34 | supported (Sol supported; Jev 0.86) | [ ] |
-| C36 | [schema] founder: the studio's own page data names Devin Wiggins as its founder. | E35, E36 | supported (Sol supported; Jev 0.82) | [ ] |
-| C37 | [schema] areaServed: the studio works in person across Southern California and remotely everywhere else. | E37 | supported (Sol supported; Jev 0.80) | [ ] |
-| C38 | [schema] areaServed: the studio's own structured data names the United States as an area served. | E38 | supported (Sol supported; Jev 0.57) | [ ] |
-| C39 | [schema] offer: Zero Sum offers a website audit that says what holds the site back, in the order to fix it. | E39 | supported (Sol supported; Jev 0.68) | [ ] |
-| C40 | [schema] logo: https://zerosumsolutions.com/apple-icon.png returns HTTP 200 with content-type image/png. | E40, E41 | supported (Sol supported; Jev 0.83) | [ ] |
-| C41 | [schema] sameAs: the GitHub organization page at https://github.com/ZeroSum-Solutions lists Website: https://zerosumsolutions.com. | E42, E43 | supported (Sol supported; Jev 0.68) | [ ] |
+| C1 | Zero Sum Solutions, a business systems studio in Los Angeles, brings bridal and custom enquiries from DMs, email and your website form into one inbox, with a consult booking page and quote follow-up. | E1, E2, E3 | supported (Sol supported; Jev 0.72) | [ ] |
+| C2 | The work happens inside the tools you already pay for: your online store, your point of sale, email and the social accounts your enquiries come from. | E4 | supported (Sol supported; Jev 0.85) | [ ] |
+| C3 | A bridal or custom piece starts with one message. | E5 | supported (Sol supported; Jev 0.97) | [ ] |
+| C4 | It can arrive as an Instagram DM, an email or the form on your website. | E6 | supported (Sol supported; Jev 0.84) | [ ] |
+| C5 | Following each one to a consult and then to a quote depends on someone remembering. | E7 | supported (Sol supported; Jev 0.92) | [ ] |
+| C6 | The ones that slip are the ones you never hear about. | E8 | supported (Sol supported; Jev 0.97) | [ ] |
+| C7 | A couple asks about a custom ring by DM on Saturday, and on Tuesday nobody is sure who answered. | E9 | supported (Sol supported; Jev 0.92) | [ ] |
+| C8 | A quote goes out, the couple goes quiet, and nobody follows up, because nobody owns it. | E10 | supported (Sol supported; Jev 0.87) | [ ] |
+| C9 | It starts with three things. | E11 | supported (Sol supported; Jev 0.64) | [ ] |
+| C10 | DMs, email and the website form land in one place, with who answered and when. | E12 | supported (Sol supported; Jev 0.99) | [ ] |
+| C11 | A booking page for consults comes with a confirmation and a reminder before the visit. | E13 | supported (Sol supported; Jev 0.94) | [ ] |
+| C12 | An open quote that goes quiet comes back to your list on a date you set. | E14 | supported (Sol supported; Jev 0.94) | [ ] |
+| C13 | You start with a free 30-minute call with Devin. | E15 | supported (Sol supported; Jev 0.97) | [ ] |
+| C14 | A read-only check follows: five hours on your own systems, with a live sample, a written go or no-go and a fixed quote. | E16, E17 | supported (Sol supported; Jev 0.78) | [ ] |
+| C15 | Next comes the build, after you and Devin agree the tests the workflow must pass. | E18, E19 | supported (Sol supported; Jev 0.73) | [ ] |
+| C16 | Then comes acceptance, with 30 days of defect correction afterwards. | E20, E21 | supported (Sol supported; Jev 0.76) | [ ] |
+| C17 | You then approve the next milestone, keep it running with monthly support, or stop. | E22, E23 | supported (Sol supported; Jev 0.57) | [ ] |
+| C18 | The aim is a working first workflow within four weeks. | E24 | supported (Sol supported; Jev 0.91) | [ ] |
+| C19 | Dates depend on access to your systems and are set in your quote. | E25 | supported (Sol supported; Jev 0.95) | [ ] |
+| C20 | Every project gets a fixed quote before work starts. | E26 | supported (Sol supported; Jev 0.92) | [ ] |
+| C21 | The read-only check is paid at signing and counts toward the fee. | E27, E28 | supported (Sol supported; Jev 0.86) | [ ] |
+| C22 | Hosting, model usage and software are billed at cost and disclosed before signing. | E29 | supported (Sol supported; Jev 0.97) | [ ] |
+| C23 | Online orders can be a later milestone, quoted on its own. | E30 | supported (Sol supported; Jev 0.96) | [ ] |
+| C24 | You do not have to change software. | E31 | supported (Sol supported; Jev 0.87) | [ ] |
+| C25 | There is no new system for your staff to learn first. | E32 | supported (Sol supported; Jev 0.93) | [ ] |
+| C26 | If one of the tools will not allow outside access, the read-only check finds that out before any build starts. | E33 | supported (Sol supported; Jev 0.90) | [ ] |
+| C27 | Nothing chases a client without your say. | E34 | supported (Sol supported; Jev 0.94) | [ ] |
+| C28 | It is for owner-led jewelers who do bridal and custom work. | E35 | supported (Sol supported; Jev 0.91) | [ ] |
+| C29 | It is not for a business that wants to replace all its software at once. | E36 | supported (Sol supported; Jev 0.94) | [ ] |
+| C30 | It is not for a business that wants a fixed price for the whole business before anyone has looked at it. | E36 | supported (Sol supported; Jev 0.98) | [ ] |
+| C31 | There are two exits. | E37 | supported (Sol supported; Jev 0.97) | [ ] |
+| C32 | If your software blocks access during the check, the work stops there and you get the reason in writing. | E38 | supported (Sol supported; Jev 0.94) | [ ] |
+| C33 | If the build fails the tests you agreed, Devin has 10 business days to fix it; if it still fails, that milestone's fee is refunded. | E39 | supported (Sol supported; Jev 0.97) | [ ] |
+| C34 | [schema] name: the studio's own structured data names it Zero Sum Solutions, also called Zero Sum. | E3 | supported (Sol supported; Jev 0.59) | [ ] |
+| C35 | [schema] description: Zero Sum is a business systems studio in Los Angeles that fixes the costliest workflow in an established business first, inside the software the business already pays for. | E2 | supported (Sol supported; Jev 0.88) | [ ] |
+| C36 | [schema] address: the studio's own structured data lists Los Angeles, region CA. | E40 | supported (Sol supported; Jev 0.86) | [ ] |
+| C37 | [schema] founder: the studio's own page data names Devin Wiggins as its founder. | E41, E42 | supported (Sol supported; Jev 0.82) | [ ] |
+| C38 | [schema] areaServed: the studio works in person across Southern California and remotely everywhere else. | E43 | supported (Sol supported; Jev 0.80) | [ ] |
+| C39 | [schema] areaServed: the studio's own structured data names the United States as an area served. | E44 | supported (Sol supported; Jev 0.57) | [ ] |
+| C40 | [schema] offer: Zero Sum offers a website audit that says what holds the site back, in the order to fix it. | E45 | supported (Sol supported; Jev 0.68) | [ ] |
+| C41 | [schema] logo: https://zerosumsolutions.com/apple-icon.png returns HTTP 200 with content-type image/png. | E46, E47 | supported (Sol supported; Jev 0.83) | [ ] |
+| C42 | [schema] sameAs: the GitHub organization page at https://github.com/ZeroSum-Solutions lists Website: https://zerosumsolutions.com. | E48, E49 | supported (Sol supported; Jev 0.68) | [ ] |

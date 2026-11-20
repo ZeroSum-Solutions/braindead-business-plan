@@ -3,72 +3,83 @@
   "merged": {
     "accepted": [
       {
-        "applied_text": "That's the plan.",
+        "applied_text": "0:18 Building in public for 58 days",
         "finding": "f2",
         "from": "sol"
       },
       {
-        "applied_text": "Which part of the build should we show next?",
+        "applied_text": "Can we keep showing the build every day for 58 days?",
         "finding": "f3",
         "from": "sol"
       },
       {
-        "applied_text": "Use Meagan's footage in this Day 1 video only.",
+        "applied_text": "Before filming, confirm Meagan agrees to appear on Day 1. Keep Meagan out of every subsequent video in this 58-day sequence.",
+        "finding": "f4",
+        "from": "sol"
+      },
+      {
+        "applied_text": "Can we keep showing the build every day for 58 days?",
         "finding": "f5",
         "from": "sol"
       },
       {
-        "applied_text": "Film one real change from before to after in the same tight, steady crop. Hold both states long enough to read on a phone. Keep names and logos out of frame.",
-        "finding": "f6",
-        "from": "sol"
-      },
-      {
-        "applied_text": "Meagan and the team around one laptop at a table when they meet, with the hook line in the upper third of the frame.",
-        "finding": "f1",
+        "applied_text": "0:00-0:05 medium shot of all three friends at the table, hook on screen; 0:05-0:11 close shot of the laptop screen showing 'Day 1 of 58'; 0:11-0:22 handheld b-roll of real code and repo work on the laptop with no product or client names visible; 0:22-0:30 medium shot of the team at the table, unposed reactions; 0:30-0:35 hold on the team for the ending question.",
+        "finding": "f4",
         "from": "carbon"
       },
       {
-        "applied_text": "0:00-0:04 team at the laptop, hook line; 0:04-0:09 close on the notes page with 58 days marked; 0:09-0:13 tight shot of the build workspace on screen; 0:13-0:18 close on the screen as one real change goes from before to after; 0:18-0:23 team talking at the table; 0:23-0:30 wide of the team, Meagan in frame, Day 1 of 58; 0:30-0:35 team looks up for the ending.",
-        "finding": "f3",
-        "from": "carbon"
-      },
-      {
-        "applied_text": "Vertical wide on a tripod angled down the table at seated eye level so the team fits in 9:16 with the speaker closest to the phone mic, plus handheld close-ups of the notes page and the screen (or one close-phone voice track recorded in the same room).",
-        "finding": "f5",
+        "applied_text": "The title screen shot shows only the Day 1 of 58 line, and the build b-roll shows no product name, company name, price, client name or tester name.",
+        "finding": "f7",
         "from": "carbon"
       }
     ],
-    "hook_change_refused": {
-      "text": "Watch us build a company.",
-      "why": "Jev: not clear to two viewers"
-    },
     "merged_by": "claude-opus-5-5",
-    "reason": "Both reviewers showed that 'not a launch' is not supported by the facts, so the hook becomes the shorter, supported 'Watch us build a company.' everywhere; the edits remove the contradictory promise line and the unsupported 'Monday's review', retime the cuts to the spoken lines, and keep ending B's ",
+    "reason": "I kept the supported hook and removed the universal capability claim and the invented doubt. I fixed the Meagan scheduling conflict, added sanitized build b-roll, and rejected fixes that added dates or re-stated banned claims.",
     "rejected": [
       {
-        "finding": "f1",
-        "from": "sol",
-        "reason": "the merge editor named this change but its words are not in the final script"
-      },
-      {
-        "finding": "f6",
+        "finding": "f5",
         "from": "carbon",
         "reason": "the merge editor named this change but its words are not in the final script"
       },
       {
-        "finding": "f4",
+        "finding": "f1",
         "from": "sol",
-        "reason": "Ending B is the tomorrow's-stakes ending for a day when something needed a redo, so a redo tomorrow follows from its own condition; making it the same as A erases the branch and the day's ending type."
+        "reason": "The hook is supported by the sheet's fact of one video every day for 58 days, so the hook-change rule does not apply; the new build b-roll from carbon f4 supplies the visible work."
+      },
+      {
+        "finding": "f6",
+        "from": "sol",
+        "reason": "Its voiceover replaces a supported hook, which the rules forbid; the pacing problem is fixed by carbon f4's cuts and a script that is now about 60 words."
+      },
+      {
+        "finding": "f7",
+        "from": "sol",
+        "reason": "The fix is the same as the current line, and the house rules require this identity line, so no change is needed."
+      },
+      {
+        "finding": "f1",
+        "from": "carbon",
+        "reason": "Its fix keeps 'lets anyone build a business from nothing', a universal result claim that the house rules ban; the line and 'No money promise in it' are removed under sol f2."
       },
       {
         "finding": "f2",
         "from": "carbon",
-        "reason": "The fix adds a fact not in the sheet (that Meagan doesn't want to be on camera), and its 'first and last video' line can read as Day 58, against the Day 1 and Day 66 rule; sol f2 already removes the contradiction with 'That's the plan.'"
+        "reason": "'The camera stays on the build' contradicts the sheet's weekly team video; the doubt line is removed and the ending A question carries the stakes under sol f3."
       },
       {
-        "finding": "f4",
+        "finding": "f3",
         "from": "carbon",
-        "reason": "A is fixed by sol f3 ('next'); carbon's A moves to a new topic not in the sheet, and its B states 'what broke' as fact; 'Something' is the first word of its own field, so sentence case holds."
+        "reason": "The hook is fact-supported and must be the first spoken words; the second line already says who is talking and what this is, as the house rules require."
+      },
+      {
+        "finding": "f6",
+        "from": "carbon",
+        "reason": "The date 2026-11-23 is not in the sheet, and the rules ban new facts; ending A's overstatement is fixed under sol f5."
+      },
+      {
+        "finding": "f8",
+        "from": "carbon",
+        "reason": "The fix keeps 'the first video and the last', which conflicts with the Day 66 rule inside a 58-day run; the line now says that person stays off camera after this first video."
       }
     ]
   },
@@ -76,84 +87,110 @@
     "carbon": {
       "claims_checked": [
         {
-          "claim": "The video is a daily record, not a launch ('A daily record, not a launch.')",
+          "claim": "Building a business in public via short vertical videos",
+          "supported_by": "D16"
+        },
+        {
+          "claim": "Three friends building an AI business (mandated by house rules, though 'three friends' and 'AI' are not in D16)",
           "supported_by": "none"
         },
         {
-          "claim": "The team meets during Monday's review ('during Monday's review' / 'for Monday's review')",
+          "claim": "We decided to post one short video every day for 58 days",
+          "supported_by": "D16"
+        },
+        {
+          "claim": "Day 1 of 58",
+          "supported_by": "D16"
+        },
+        {
+          "claim": "Most days it's just the build, plus a team video once a week when we meet",
+          "supported_by": "D16"
+        },
+        {
+          "claim": "Building a company that lets anyone build a business from nothing",
+          "supported_by": "D16"
+        },
+        {
+          "claim": "Our first line says we're building a company that lets anyone build a business from nothing",
           "supported_by": "none"
         },
         {
-          "claim": "We're building a company that helps people build a business from nothing",
+          "claim": "No money promise in the hook",
           "supported_by": "D16"
         },
         {
-          "claim": "Short vertical videos are posted every day for 58 days ('One short video every day, for 58 days' / 'vertical 9:16')",
+          "claim": "One of us (Meagan) doesn't want to be on camera and is only in the first video and the last",
           "supported_by": "D16"
         },
         {
-          "claim": "Daily videos show the build itself ('Every day, you'll see the build itself')",
-          "supported_by": "D16"
-        },
-        {
-          "claim": "Once a week, when the team meets, there is a team video too",
-          "supported_by": "D16"
-        },
-        {
-          "claim": "The team promises nothing at all ('We won't promise you anything.')",
+          "claim": "The every-single-day part is what we doubt most",
           "supported_by": "none"
         },
         {
-          "claim": "This video is Day 1 of 58",
+          "claim": "Videos post on Instagram and TikTok",
           "supported_by": "D16"
         },
         {
-          "claim": "Meagan's on-camera footage is for the first and last videos only, permitting her appearance on Day 1",
-          "supported_by": "D16"
+          "claim": "The team meets for Monday's review and targets Monday for the post",
+          "supported_by": "none"
         }
       ],
       "family": "google",
       "findings": [
         {
-          "fix": "Picture: Meagan and the team around one laptop at a table when they meet, with the hook line in the upper third of the frame.\nOn-screen text: \"Building a company that lets anyone build a business from nothing.\"\nFirst line: \"We're building a company that lets anyone build a business from nothing.\"\n\n## Script\nWe're building a company that lets anyone build a business from nothing.",
+          "fix": "We're building a company that lets anyone build a business from nothing, with no money promise attached.",
           "id": "f1",
-          "problem": "Fails check (1) and check (2): 'A daily record, not a launch.' leaves an everyday stranger unable to tell what is being built or recorded within 3 seconds, and 'not a launch' is not in D16. Hook Picture also invents 'Monday's review', whereas D16 only says 'when we meet' (and film-only staging belongs in Shots). Lead immediately with what the team is building.",
-          "quote": "Picture: Meagan and the team around one laptop at a table during Monday's review, with the hook line in the upper third of the frame.\nOn-screen text: \"A daily record, not a launch.\"\nFirst line: \"A daily record, not a launch.\"\n\n## Script\nA daily record, not a launch.\nWe're building a company that hel",
-          "severity": "warn"
+          "problem": "The speaker cannot say 'Our first line says...' as true because this video's first line was 'A daily record, not a launch.' and the screen check forbids showing any text beyond 'Day 1 of 58'; 'No money promise in it.' also reads the internal D16 brief out loud instead of speaking like a person.",
+          "quote": "Our first line says we're building a company that lets anyone build a business from nothing.\nNo money promise in it.",
+          "severity": "block"
         },
         {
-          "fix": "The plan is one short video every day for 58 days.\nWe're filming the build itself, so you see the real work as we go.\nOnce a week, when we meet, we film a team video too.\n(Meagan in frame.) Meagan doesn't want to be on camera, so she's in the first and last video only. This is Day 1 of 58.",
+          "fix": "(beat) After this first one, the camera stays on the build.",
           "id": "f2",
-          "problem": "Fails check (3) and check (4): 'We won't promise you anything.' cannot be said as true right between 'Every day, you'll see the build itself.' and 'We'll show you the work.'—the speaker promises daily build videos on both sides of claiming to promise nothing, mistranslating D16's editorial rule ('No revenue promise in the hook') into stiff, contradictory dialogue. Repeating 'see the build' / 'show you the work' also pads the middle while leaving only 6 words for the 6-second Meagan cut (0:24-0:3",
-          "quote": "One short video every day, for 58 days.\nEvery day, you'll see the build itself.\nOnce a week, when we meet, there's a team video too.\nWe won't promise you anything.\nWe'll show you the work.\n(Meagan in frame.) This is Day 1 of 58.",
-          "severity": "warn"
+          "problem": "D16 records no team doubts, so claiming daily posting is 'what we doubt most' adds an unsupported fact (violating House Rule 6) that the speaker cannot state as shared truth, while telling a developer viewer that making daily clips worries them more than building real software.",
+          "quote": "(beat) Honestly, the every-single-day part is what we doubt most.",
+          "severity": "block"
         },
         {
-          "fix": "## Cuts\n0:00-0:04 team at the laptop, hook line; 0:04-0:08 close on the notes page with 58 days marked; 0:08-0:13 tight shot of the build workspace on screen; 0:13-0:18 close on the screen as one real change to the build is made; 0:18-0:22 team talking at the table; 0:22-0:30 wide of the team, Meagan in frame, first-and-last-video line and Day 1 of 58; 0:30-0:35 team looks up for the ending.\n\n## On-screen text\n0:00 Building a company that lets anyone build a business from nothing\n0:04 One short ",
+          "fix": "We're three friends building an AI business in public.\nNo launch video, just a daily record of the work.",
           "id": "f3",
-          "problem": "Fails check (5) and developer real-work check: in the current timing, 0:03-0:07 shows the 58-day notes page while the speaker is still saying the 12-word company sentence, then cuts away at 0:07 right before '58 days' is spoken and '0:08 58 days' appears on screen; 0:07-0:12 wastes 5 seconds on generic typing hands; and 0:24-0:30 holds 6 seconds on a 2-second line with text delayed until 0:29.",
-          "quote": "## Cuts\n0:00-0:03 team at the laptop, hook line; 0:03-0:07 close on the notes page with 58 days marked; 0:07-0:12 hands working on the build; 0:12-0:19 the screen as the build changes; 0:19-0:24 team talking at the table; 0:24-0:30 wide of the team, Meagan in frame, Day 1 of 58; 0:30-0:35 team looks",
+          "problem": "Opening on an abstract format label over a faceless laptop screen fails the 3-second stranger test: a viewer does not see the people or learn who is talking and what this is until 0:04-0:05. Lead immediately with the three friends on camera (update ## Hook and 0:00 on-screen text to match).",
+          "quote": "A daily record, not a launch.\nWe're three friends building an AI business in public.",
           "severity": "warn"
         },
         {
-          "fix": "A (if Day 1 filming went as planned and the team got the footage it wanted): \"What stops most people from starting a business from nothing?\"\nB (if something on Day 1 needed a redo or the plan had to change): \"Part of this build needs a redo tomorrow, so should we show what broke first?\"",
+          "fix": "0:00-0:05 medium shot of all three friends at the table, hook on screen; 0:05-0:11 close shot of the laptop screen showing 'Day 1 of 58'; 0:11-0:22 handheld b-roll of real code and repo work on the laptop with no product or client names visible; 0:22-0:30 medium shot of the team at the table, unposed reactions; 0:30-0:35 hold on the team for the ending question.",
           "id": "f4",
-          "problem": "Fails check (5), check (4) and sentence-case house rule: Ending A asks what part of the build to show 'first' right after 0:12-0:19 already showed the build and without naming any parts a stranger or developer could pick from; Ending B references 'what we redo tomorrow' when nothing in 0:00-0:30 mentioned a problem needing a redo, and 'Do you want to see...?' is thin yes/no teaser phrasing rather than a real question; 'if Something' also breaks sentence case.",
-          "quote": "A (if Day 1 filming went as planned and the team got the footage it wanted.): \"Which part of the build should we show first?\"\nB (if Something on Day 1 needed a redo or the plan had to change.): \"Do you want to see what we redo tomorrow?\"",
+          "problem": "Spending 14 of 35 seconds—including a 10-second slow push-in at 0:12-0:22—staring at four static words ('Day 1 of 58') kills pacing and gives a developer viewer zero real work to see, despite D16 explicitly calling for 'b-roll of the build'.",
+          "quote": "0:00-0:04 close on the laptop screen, hook on screen; 0:04-0:12 medium shot of the team at the laptop; 0:12-0:22 back to the screen, slow push in on the Day 1 of 58 line; 0:22-0:30 team at the laptop, unposed reactions; 0:30-0:35 hold on the team for the ending question.",
           "severity": "warn"
         },
         {
-          "fix": "Framing: Vertical wide on a tripod angled down the table at seated eye level so the team fits in 9:16 with the speaker closest to the phone mic, plus handheld close-ups of the notes page and the screen (or one close-phone voice track recorded in the same room).\nLocation: The room where the team meets, at the laptop.\nCapture: vertical 9:16, 4K, 30 fps\nShot list:\n1. Wide of the team around the laptop, Meagan in frame, for the first frame.\n2. Close on a notes page or wall calendar with 58 days mark",
+          "fix": "Location: Where the team meets once a week, at the laptop.\nCapture: vertical 9:16, 4K, 30 fps\nShot list:\n1. Propped medium shot of all three friends together at the table, faces clearly in 9:16 frame with space at the top for the hook.\n2. Handheld close shot of the laptop screen showing only the Day 1 of 58 line, steady, readable text.\n3. Handheld close b-roll of real build work in a code editor or terminal, with no product, company, price, client or tester name visible.\n4. Propped medium reacti",
           "id": "f5",
-          "problem": "Fails check (2), check (6) and developer real-work check: Location repeats the unsupported 'Monday's review' detail not in D16; setting a phone tripod far back enough to fit the whole team horizontally in narrow 9:16 yields distant room audio unless angled down the table with the speaker closest to the phone mic (or paired with a quick close-phone voice pass in the same room); and Shot 3's 'hands typing and the screen scrolling' reads to developers as staged filler instead of real build work.",
-          "quote": "Framing: Vertical wide on a tripod set back at seated eye level so the team fits in 9:16, plus handheld close-ups of the notes page and the screen.\nLocation: The room where the team meets for Monday's review, at the laptop.\nCapture: vertical 9:16, 4K, 30 fps\nShot list:\n1. Wide of the team around the",
+          "problem": "Four filmability and fact defects in one session on a phone: (1) 'Monday's review' is not in D16 ('once a week when we meet'); (2) Shot 2 cannot fit three faces AND the front of the laptop screen they are looking at inside a vertical 9:16 frame with top headroom (and needs a propped phone since all three founders are in frame); (3) Shot 3 says 'as the line is read' even though 'Day 1 of 58' is never spoken and needs sanitized build b-roll instead; (4) because ending_known is false and Meagan onl",
+          "quote": "Location: Where the team meets for Monday's review, at the laptop.\nCapture: vertical 9:16, 4K, 30 fps\nShot list:\n1. Close shot of the laptop screen showing the Day 1 of 58 line, steady, readable text.\n2. Medium shot of the team at the laptop during the review, faces and screen both in frame.\n3. Slow",
           "severity": "warn"
         },
         {
-          "fix": "## Caption\nBuilding a company that lets anyone build a business from nothing. Day 1 of 58.",
+          "fix": "A (if exporting on 2026-11-23 to post Day 1 on schedule on Instagram and TikTok): \"Can the three of us really keep showing the build, every day, for 58 days?\"\nB (if exporting after 2026-11-23 because Day 1 missed its post date): \"Does a daily record still count if day one slips?\"",
           "id": "f6",
-          "problem": "Caption repeats the vague, unsupported 'not a launch' hook instead of stating what the team is building from D16.",
-          "quote": "## Caption\nA daily record, not a launch. Day 1 of 58.",
+          "problem": "Condition B fires even if the video posts on Monday on one platform (making a timely Day 1 post ask whether day one slipped), and Ending A's 'show the whole build' overstates what one short clip a day can show.",
+          "quote": "A (if The Day 1 video goes up on both Instagram and TikTok on Monday.): \"Can the three of us really show the whole build, every day, for 58 days?\"\nB (if The Day 1 video does not go up on both Instagram and TikTok on Monday.): \"Does a daily record still count if day one slips?\"",
+          "severity": "warn"
+        },
+        {
+          "fix": "- The title screen shot shows only the Day 1 of 58 line, and the build b-roll shows no product name, company name, price, client name or tester name.\n- The spoken numbers and on-screen text match the plan: one video a day, 58 days, a team video once a week, no money promise.\n- Before exporting, pick take A if publishing on 2026-11-23 or take B if publishing after 2026-11-23, and use only that one.",
+          "id": "f7",
+          "problem": "You cannot pick an in-video ending 'before posting' based on when the video 'actually posted' (past tense), and restricting every screen shot to only 'Day 1 of 58' prevents showing sanitized build b-roll.",
+          "quote": "- The close shot of the screen shows only the Day 1 of 58 line, with no product name, price or client name visible.\n- The spoken numbers and on-screen text match the plan: one video a day, 58 days, a team video once a week, no money promise.\n- Pick ending A or B based on where and when the video act",
+          "severity": "warn"
+        },
+        {
+          "fix": "One of us doesn't want to be on camera, so you only get all three of us in the first video and the last.",
+          "id": "f8",
+          "problem": "Calling a friend sitting beside you on camera 'that person' sounds stiff and impersonal to an everyday viewer.",
+          "quote": "One of us doesn't want to be on camera, so that person is only in the first video and the last.",
           "severity": "nit"
         }
       ],
@@ -163,96 +200,103 @@
     "sol": {
       "claims_checked": [
         {
-          "claim": "A daily record",
+          "claim": "This is a daily record rather than a launch.",
           "supported_by": "D16"
         },
         {
-          "claim": "not a launch",
+          "claim": "We're three friends building an AI business in public.",
           "supported_by": "none"
         },
         {
-          "claim": "We're building a company that helps people build a business from nothing.",
+          "claim": "We decided to post one short video every day for 58 days.",
           "supported_by": "D16"
         },
         {
-          "claim": "One short video every day, for 58 days.",
+          "claim": "Most days feature the build, with a team video once a week when we meet.",
           "supported_by": "D16"
         },
         {
-          "claim": "Every day, you'll see the build itself.",
+          "claim": "The planned first line describes building a company that lets anyone build a business from nothing.",
           "supported_by": "D16"
         },
         {
-          "claim": "Once a week, when we meet, there's a team video too.",
-          "supported_by": "D16"
-        },
-        {
-          "claim": "We won't promise you anything.",
+          "claim": "The company lets anyone build a business from nothing.",
           "supported_by": "none"
         },
         {
-          "claim": "We'll show you the work.",
+          "claim": "The hook contains no money promise.",
           "supported_by": "D16"
         },
         {
-          "claim": "This is Day 1 of 58.",
+          "claim": "One team member does not want to be on camera and appears only in the first and last videos.",
           "supported_by": "D16"
         },
         {
-          "claim": "Meagan agreed to appear in this video.",
+          "claim": "The team doubts the daily commitment more than anything else.",
           "supported_by": "none"
         },
         {
-          "claim": "Her footage is for the first and last videos only.",
-          "supported_by": "D16"
+          "claim": "The daily videos will show the whole build.",
+          "supported_by": "none"
         },
         {
-          "claim": "Do you want to see what we redo tomorrow?",
+          "claim": "The Day 1 posting deadline is Monday.",
           "supported_by": "none"
+        },
+        {
+          "claim": "Instagram and TikTok are the planned posting platforms.",
+          "supported_by": "D16"
         }
       ],
       "family": "openai",
       "findings": [
         {
-          "fix": "Watch us build a company.",
+          "fix": "We decided to show the build every single day.",
           "id": "f1",
-          "problem": "The hook starts with an abstract publishing statement over people looking at a laptop. A stranger gets no immediate action or reason to care. The facts also do not establish that this is not a launch. Replace this wording wherever it repeats.",
+          "problem": "This opens with a format distinction, not a moment or a reason to care. The repeated laptop title supplies no visible work.",
           "quote": "A daily record, not a launch.",
           "severity": "warn"
         },
         {
-          "fix": "That's the plan.",
+          "fix": "Building in public for 58 days",
           "id": "f2",
-          "problem": "The speaker has just promised daily videos, daily build footage and weekly team videos. D16 supports those plans and excludes a revenue promise from the hook; it does not support this blanket declaration. No price, ranking, income or achieved business result otherwise appears.",
-          "quote": "We won't promise you anything.",
-          "severity": "warn"
+          "problem": "D16 supports this as planned wording, not a demonstrated capability. Displayed alone, it makes a universal result promise. The spoken quotation repeats that promise, and the money disclaimer does not cure it.",
+          "quote": "A company that lets anyone build a business from nothing",
+          "severity": "block"
         },
         {
-          "fix": "Which part of the build should we show next?",
+          "fix": "Can we keep showing the build every day for 58 days?",
           "id": "f3",
-          "problem": "The viewer has already watched build footage. 'First' makes the ending feel detached from the video they just saw.",
-          "quote": "Which part of the build should we show first?",
+          "problem": "The facts establish the commitment, not anyone's feelings or greatest doubt. The speaker cannot be assumed to say this truthfully.",
+          "quote": "(beat) Honestly, the every-single-day part is what we doubt most.",
           "severity": "warn"
         },
         {
-          "fix": "Which part of the build should we show next?",
+          "fix": "Before filming, confirm Meagan agrees to appear on Day 1. Keep Meagan out of every subsequent video in this 58-day sequence.",
           "id": "f4",
-          "problem": "A redo or plan change today does not establish a redo tomorrow. This question implies tomorrow's work is already known, which neither D16 nor the stated filming condition supports.",
-          "quote": "Do you want to see what we redo tomorrow?",
-          "severity": "warn"
+          "problem": "D16 establishes a camera preference, not confirmed consent. It also describes a 58-day run, while the house rules permit her return only on Day 66. 'The last one' leaves a consequential scheduling conflict unresolved.",
+          "quote": "Meagan has agreed to be on camera for this first video, and no other video in the run shows Meagan until the last one.",
+          "severity": "block"
         },
         {
-          "fix": "Use Meagan's footage in this Day 1 video only.",
+          "fix": "Can we keep showing the build every day for 58 days?",
           "id": "f5",
-          "problem": "D16 supports this wording, but the house rules specify Day 1 and Day 66 of the whole run. In a cut sheet repeatedly saying 58 days, 'last' risks directing reuse on Day 58. Her appearance in this Day 1 cut is permitted. Consent remains a pre-posting check, not a verified fact.",
-          "quote": "Her footage is for the first and last videos only.",
+          "problem": "'The whole build' implies exhaustive coverage that daily short videos cannot establish. The alternative ending also depends on an unsupported Monday deadline and makes posting logistics the payoff.",
+          "quote": "Can the three of us really show the whole build, every day, for 58 days?",
           "severity": "warn"
         },
         {
-          "fix": "4. Film one real change from before to after in the same tight, steady crop. Hold both states long enough to read on a phone. Keep names and logos out of frame.",
+          "fix": "0:00-0:03 close on hands doing an actual build task; 0:03-0:09 team at the laptop; 0:09-0:20 close coverage of that same task, with private details excluded; 0:20-0:28 team reaction; 0:28-0:35 ending question. Record this shorter voiceover: \"We decided to show the build every single day. We're three friends building an AI business in public. The plan is one short video a day for 58 days, on Instagram and TikTok. Most days, we'll show the build. Once a week, when we meet, we'll make a team video.",
           "id": "f6",
-          "problem": "The seven shots are feasible on a phone in one session, and the spoken length fits 35 seconds. However, typing, scrolling and an unspecified screen change can still look like generic work footage. A developer needs a visible difference; a stranger needs enough time to understand it.",
-          "quote": "4. Close on the screen as one real change to the build is made, readable, with no names or logos visible.",
+          "problem": "The spoken script plus ending is roughly 140 words, which requires about 240 words per minute. Ten seconds on a title also stalls the video. These shots are phone-filmable in one session, but none demonstrates actual development work.",
+          "quote": "0:00-0:04 close on the laptop screen, hook on screen; 0:04-0:12 medium shot of the team at the laptop; 0:12-0:22 back to the screen, slow push in on the Day 1 of 58 line; 0:22-0:30 team at the laptop, unposed reactions; 0:30-0:35 hold on the team for the ending question.",
+          "severity": "warn"
+        },
+        {
+          "fix": "We're three friends building an AI business in public.",
+          "id": "f7",
+          "problem": "The house rules require this identity, but D16 does not establish the number of people, their friendship or the AI focus. Keep the required line, but its factual support must be added before posting.",
+          "quote": "We're three friends building an AI business in public.",
           "severity": "warn"
         }
       ],

@@ -3,10 +3,10 @@
   "days": [
     {
       "critique": {
-        "accepted": 7,
-        "carbon_findings": 6,
-        "rejected": 5,
-        "sol_findings": 6
+        "accepted": 6,
+        "carbon_findings": 8,
+        "rejected": 9,
+        "sol_findings": 7
       },
       "day": 1,
       "event_id": "evt_73cc1d1c898db01a450e",
@@ -15,8 +15,8 @@
       "hook": "A daily record, not a launch.",
       "lint_ok": true,
       "pillar": "story",
-      "script_id": "scr_ee0d765e1907eb656fe4",
-      "sha256": "826fb8ed8b33e97e52172afc1c59308f48c644220c9d81cd2e55e29e1a52b140",
+      "script_id": "scr_25b1646d22cf6cc18437",
+      "sha256": "be8c7767b6c2d480199a9cb480748dcad12bc82ce69f930baa8800d3d6b0b425",
       "stats": {
         "day": 1,
         "ending_known": false,
@@ -30,19 +30,19 @@
         "hook_words": 6,
         "pillar": "story",
         "words": {
-          "body": 58,
-          "max_total": 67,
-          "min_total": 67
+          "body": 62,
+          "max_total": 73,
+          "min_total": 72
         }
       },
       "title": "Day 1 of 58 Starts Now",
-      "version": 5
+      "version": 6
     },
     {
       "critique": {
-        "accepted": 3,
-        "carbon_findings": 5,
-        "rejected": 10,
+        "accepted": 0,
+        "carbon_findings": 7,
+        "rejected": 15,
         "sol_findings": 8
       },
       "day": 2,
@@ -52,8 +52,8 @@
       "hook": "A second AI found 14 problems.",
       "lint_ok": true,
       "pillar": "build",
-      "script_id": "scr_2a8f77225b1df739c0d1",
-      "sha256": "895765bc90fa5bd9b1cbe0b127c16997a2bb80d3b1ae210d5a3d7494015cf932",
+      "script_id": "scr_edd72db4091afa1cefee",
+      "sha256": "31df8cdc0b100e800a71ac7a3dc5f439d8112e53e6f2fd2eeb25e30a46e8962a",
       "stats": {
         "day": 2,
         "ending_known": true,
@@ -67,20 +67,20 @@
         "hook_words": 6,
         "pillar": "build",
         "words": {
-          "body": 57,
-          "max_total": 70,
-          "min_total": 70
+          "body": 81,
+          "max_total": 99,
+          "min_total": 99
         }
       },
       "title": "A Second AI Found 14 Problems",
-      "version": 2
+      "version": 4
     },
     {
       "critique": {
-        "accepted": 0,
-        "carbon_findings": 10,
-        "rejected": 20,
-        "sol_findings": 10
+        "accepted": 9,
+        "carbon_findings": 7,
+        "rejected": 5,
+        "sol_findings": 7
       },
       "day": 3,
       "event_id": "evt_8ec1d87f2667228d0b21",
@@ -89,8 +89,8 @@
       "hook": "Our test app became the product.",
       "lint_ok": true,
       "pillar": "decisions",
-      "script_id": "scr_cd17f4c0480a2242d088",
-      "sha256": "cca14fc671f55fc20b484148547d668b527b0d910898a0ed465771ee2867d340",
+      "script_id": "scr_4752e8b1c325aa98564f",
+      "sha256": "7b19c866feb946c240f656bad68ad383e2c554b661c09e2c4ec8c6f0996040b9",
       "stats": {
         "day": 3,
         "ending_known": true,
@@ -104,20 +104,20 @@
         "hook_words": 6,
         "pillar": "decisions",
         "words": {
-          "body": 83,
-          "max_total": 96,
-          "min_total": 96
+          "body": 85,
+          "max_total": 98,
+          "min_total": 98
         }
       },
       "title": "We Reversed Our Canvas Decision",
-      "version": 2
+      "version": 3
     },
     {
       "critique": {
-        "accepted": 6,
-        "carbon_findings": 7,
-        "rejected": 7,
-        "sol_findings": 6
+        "accepted": 4,
+        "carbon_findings": 6,
+        "rejected": 10,
+        "sol_findings": 8
       },
       "day": 4,
       "event_id": "evt_a5f57b0c98ca24f876c8",
@@ -126,8 +126,8 @@
       "hook": "No studio, just three builders.",
       "lint_ok": true,
       "pillar": "human",
-      "script_id": "scr_dc075cf067d48c493053",
-      "sha256": "797527a66d0ab5410d04b426c9e28ff84377ba2b5bf276ffcdb383b1c1416c14",
+      "script_id": "scr_15cefdd5aa4326aa7e44",
+      "sha256": "c880d0d7213dbd7d3be2db63417793839727da809e81ee8402e641dd4708e20c",
       "stats": {
         "day": 4,
         "ending_known": true,
@@ -141,30 +141,30 @@
         "hook_words": 5,
         "pillar": "human",
         "words": {
-          "body": 26,
-          "max_total": 33,
-          "min_total": 33
+          "body": 34,
+          "max_total": 44,
+          "min_total": 44
         }
       },
       "title": "No Studio, Just Builders",
-      "version": 2
+      "version": 3
     },
     {
       "critique": {
-        "accepted": 6,
-        "carbon_findings": 7,
-        "rejected": 4,
-        "sol_findings": 3
+        "accepted": 0,
+        "carbon_findings": 5,
+        "rejected": 11,
+        "sol_findings": 6
       },
       "day": 5,
       "event_id": "evt_53c54a3a3f88714dc1c1",
       "file": "day-05.md",
       "format": "short",
-      "hook": "What do 59 outliers share?",
+      "hook": "Saving 81 lines, copying zero",
       "lint_ok": true,
       "pillar": "build",
-      "script_id": "scr_a349e98933013bc253a2",
-      "sha256": "3646c863f385dee1d01df63ad69d9e000ad273da2956f85c49f2e657ba244450",
+      "script_id": "scr_c9fb2a1450d365215941",
+      "sha256": "e02ed53afc57a1c7d9faac2ab82270ed164ec9440334e15b602ad3369b98324c",
       "stats": {
         "day": 5,
         "ending_known": true,
@@ -178,19 +178,19 @@
         "hook_words": 5,
         "pillar": "build",
         "words": {
-          "body": 70,
-          "max_total": 85,
-          "min_total": 85
+          "body": 78,
+          "max_total": 96,
+          "min_total": 96
         }
       },
       "title": "59 Outliers, Zero Copying",
-      "version": 2
+      "version": 4
     },
     {
       "critique": {
         "accepted": 7,
-        "carbon_findings": 8,
-        "rejected": 7,
+        "carbon_findings": 5,
+        "rejected": 4,
         "sol_findings": 6
       },
       "day": 6,
@@ -200,8 +200,8 @@
       "hook": "Our refund has one catch.",
       "lint_ok": true,
       "pillar": "decisions",
-      "script_id": "scr_a8a6a41585ba61e0b792",
-      "sha256": "84bb80856b8ac674fb5ceef22ee5c6abc45282ab6ac2a709cf1844b870ea8762",
+      "script_id": "scr_9b10f8a1dae67b6d55e0",
+      "sha256": "dd1bc60965f62fea4e861882b55a645e57ce8ef8a9d0ea4f0a61302e4b0fb424",
       "stats": {
         "day": 6,
         "ending_known": true,
@@ -215,20 +215,20 @@
         "hook_words": 5,
         "pillar": "decisions",
         "words": {
-          "body": 68,
-          "max_total": 81,
-          "min_total": 81
+          "body": 54,
+          "max_total": 70,
+          "min_total": 70
         }
       },
       "title": "No Free Trial, Here's Why",
-      "version": 2
+      "version": 3
     },
     {
       "critique": {
-        "accepted": 12,
-        "carbon_findings": 9,
-        "rejected": 7,
-        "sol_findings": 10
+        "accepted": 0,
+        "carbon_findings": 7,
+        "rejected": 12,
+        "sol_findings": 5
       },
       "day": 7,
       "event_id": "evt_4f6f9ff1e60372842f82",
@@ -237,8 +237,8 @@
       "hook": "Soft launch first, public later.",
       "lint_ok": true,
       "pillar": "story",
-      "script_id": "scr_2954655c1b365374bb13",
-      "sha256": "0a12ccb40a42e3f2dd4b4e2b20d4098f79a55f698ed43822662fc3d8e0988ccd",
+      "script_id": "scr_1a67f5b3681fba7dd98d",
+      "sha256": "09fdad6390d03cad5db91d30fecae6dfaa4274d8d0bce88646c10ab5af61bab8",
       "stats": {
         "day": 7,
         "ending_known": false,
@@ -252,20 +252,20 @@
         "hook_words": 5,
         "pillar": "story",
         "words": {
-          "body": 90,
-          "max_total": 115,
-          "min_total": 113
+          "body": 83,
+          "max_total": 100,
+          "min_total": 98
         }
       },
       "title": "Three Stages to Jan 27",
-      "version": 2
+      "version": 3
     },
     {
       "critique": {
-        "accepted": 2,
-        "carbon_findings": 7,
-        "rejected": 11,
-        "sol_findings": 6
+        "accepted": 0,
+        "carbon_findings": 8,
+        "rejected": 19,
+        "sol_findings": 11
       },
       "day": 8,
       "event_id": "evt_080adf69b3f62bb79744",
@@ -274,8 +274,8 @@
       "hook": "How do three people stay aligned?",
       "lint_ok": true,
       "pillar": "human",
-      "script_id": "scr_2598d0d735d4cc380b66",
-      "sha256": "de20288d23585e63f2d2751b3d872a5005a896536bdd46f05aa37c8268f3abed",
+      "script_id": "scr_84e5239b06d220c326aa",
+      "sha256": "40b7da2669963c19214db10d9eccb93b22b19f62da821b2d6ec63a6b3e9a738e",
       "stats": {
         "day": 8,
         "ending_known": false,
@@ -289,13 +289,13 @@
         "hook_words": 6,
         "pillar": "human",
         "words": {
-          "body": 169,
+          "body": 171,
           "max_total": 194,
-          "min_total": 191
+          "min_total": 190
         }
       },
       "title": "Week One Recap: Our Rhythm",
-      "version": 2
+      "version": 3
     }
   ],
   "first_day": 1,
@@ -366,10 +366,10 @@
     },
     "5": {
       "final": {
-        "chosen_by": "grok",
-        "jev_rank": 1,
-        "text": "What do 59 outliers share?",
-        "type": "question"
+        "chosen_by": "grok (statement hooks only)",
+        "jev_rank": 5,
+        "text": "Saving 81 lines, copying zero",
+        "type": "number"
       },
       "generated": 50,
       "generator": {
@@ -378,7 +378,7 @@
         "why": "DeepSeek not used: DeepSeek needs a person's SPEND approval of $0.4 for script:hook-variants:2026-W48 (this spend is above the no-approval limit; approved_ref is required; this re"
       },
       "kept_by_filter": 50,
-      "passed_gates": 7
+      "passed_gates": 6
     },
     "6": {
       "final": {

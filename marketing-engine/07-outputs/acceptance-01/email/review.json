@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-11-20T03:32:52+00:00",
+  "checked_at": "2026-11-20T04:32:27+00:00",
   "claim_check": {
     "by_draft": {
       "cold-a-1": [],
@@ -12,7 +12,7 @@
       "warm-referral-1": [],
       "warm-tester-1": []
     },
-    "claims": 20,
+    "claims": 17,
     "file": "claim-check.json",
     "pass": true,
     "unsourced": 0
@@ -21,7 +21,7 @@
     "drafts": {
       "cold-a-1": {
         "eml": "cold.eml",
-        "eml_sha256": "3e1e2b788d40fa31b0fffc8fc52f7b597a93ec15cbb1663400e535b76317da42",
+        "eml_sha256": "e2521b745f871849f542926480454340ec329018641b4bab8cf923d02a37a835",
         "units": 8
       },
       "cold-a-2": {
@@ -56,8 +56,8 @@
       },
       "warm-referral-1": {
         "eml": "warm.eml",
-        "eml_sha256": "1fe8fb102866ccddb2ec7d110789d79e00d8c51a4cc5376a61e7c9adf2ac9a41",
-        "units": 7
+        "eml_sha256": "80f46de6b6facc8358f5e443b27cd2464c6ba0e667419172d69e68bd681bd4fa",
+        "units": 5
       },
       "warm-tester-1": {
         "eml": "warm-tester.eml",
@@ -233,7 +233,7 @@
         "limit": 120,
         "pass": true,
         "step": 1,
-        "words": 115
+        "words": 96
       },
       {
         "failed_rules": [],
@@ -260,7 +260,7 @@
         "limit": 150,
         "pass": true,
         "step": 1,
-        "words": 122
+        "words": 82
       }
     ]
   },

@@ -1,9 +1,9 @@
 {
-  "actor": "engine verify (verify-20261120T032637Z-0cf1)",
+  "actor": "engine verify (verify-20261120T052309Z-5c22)",
   "artefacts": [],
   "blocker": "CODE gate: confirmation review of the final bytes: no Sol transcript on file inside the repo",
   "check_file": "08-audit/checks/HG1.py",
-  "checked_at": "2026-11-20T03:27:41Z",
+  "checked_at": "2026-11-20T05:43:23Z",
   "code_gate": {
     "check_sha256": "b1ff84cde4aaf3d4a37955219049fdbb384be8f005cea6079129af93f1626f6d",
     "core_ok": false,
@@ -50,8 +50,8 @@
         "gate",
         "scan"
       ],
-      "output_sha256": "10c8bd5e110f63e7590633dbf8cd626f6e6ac010211a133596443a90e4f5d583",
-      "output_tail": "{\n  \"clean\": true,\n  \"cli_commands\": 166,\n  \"cli_errors\": [],\n  \"complete\": true,\n  \"excluded\": [\n    \"03-pipelines/gate/forbidden.json\"\n  ],\n  \"files_scanned\": 379,\n  \"hits\": [],\n  \"ok\": true,\n  \"roots\": [\n    \"bin\",\n    \"02-stack\",\n    \"03-pipelines\",\n    \"04-agents\",\n    \"05-brand\",\n    \"06-templates\"\n  ],\n  \"runner_env\": {\n    \"checked_names\": 22,\n    \"ok\": true,\n    \"parent_note\": \"present_in_environment is information: the parent shell may hold general keys; children get clean_env\",\n    \"present_in_environment\": [],\n    \"survive_clean_env\": []\n  }\n}\n",
+      "output_sha256": "c675d2f8e6306c53a96ee2183390d8d0850cb60441e6ac98836c51f38b541574",
+      "output_tail": "{\n  \"clean\": true,\n  \"cli_commands\": 168,\n  \"cli_errors\": [],\n  \"complete\": true,\n  \"excluded\": [\n    \"03-pipelines/gate/forbidden.json\"\n  ],\n  \"files_scanned\": 389,\n  \"hits\": [],\n  \"ok\": true,\n  \"roots\": [\n    \"bin\",\n    \"02-stack\",\n    \"03-pipelines\",\n    \"04-agents\",\n    \"05-brand\",\n    \"06-templates\"\n  ],\n  \"runner_env\": {\n    \"checked_names\": 22,\n    \"ok\": true,\n    \"parent_note\": \"present_in_environment is information: the parent shell may hold general keys; children get clean_env\",\n    \"present_in_environment\": [],\n    \"survive_clean_env\": []\n  }\n}\n",
       "rc": 0,
       "secs": 1.7,
       "timed_out": false,
@@ -66,7 +66,7 @@
       "output_sha256": "d1f2a939f47dad441bc9bfa3fe0524b4b6fd626ebef1d69f506d0a856267a8a1",
       "output_tail": "USINESS_PREVIEW_CLIENT_ID\", \"SLASH_COMMAND_TOOL_CHAR_BUDGET\", \"SSH_AUTH_SOCK\", \"SUPABASE_HCC_PROJECT_REF\", \"SUPABASE_HCC_SERVICE_ROLE\", \"SUPABASE_HCC_URL\", \"TAILSCALE_AUTHKEY\", \"TALLY_GMAIL_READONLY_OAUTH\", \"TERM\", \"TERMINFO_DIRS\", \"TERM_FEATURES\", \"TERM_PROGRAM\", \"TERM_PROGRAM_VERSION\", \"TERM_SESSION_ID\", \"TERROIR_SUPABASE_ADMIN_DB_URL\", \"TMPDIR\", \"TRAINER_PASSCODE\", \"USER\", \"UV\", \"UV_RUN_RECURSION_DEPTH\", \"WORKTREE_BASE\", \"XPC_FLAGS\", \"XPC_SERVICE_NAME\", \"ZSVAULT_REPO\", \"ZS_ENGINE_ROOT\", \"ZS_LAZYGURL_AGENT_GITHUB\", \"ZS_LAZYGURL_GITHUB_APP\", \"__CFBundleIdentifier\", \"__CF_USER_TEXT_ENCODING\"]\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.0,
       "timed_out": false,
       "truncated": false
     }
@@ -76,7 +76,7 @@
   "inputs_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
   "judge": "CMD (grep, scope scan, CLI listing)",
   "kind": "gate",
-  "observed": "ok no top-level `engine post` or `engine approve` command (exit 0; 31 commands; bad []); ok no `approve write` command under gate (exit 0; 9 gate commands; bad []); ok the CLI listing walked by the gate scan has no post or publish command (166 commands; ); ok the gate scan finds no publish or mail-send call in code (); ok the gate scan is complete, ok and has no hit of any other kind (ok True; complete True; other []); ok no publish scope string in the repo (497 files; none); ok no publish API URL in engine code (none); ok no posting token name, publish scope or publish URL in any .env file or root config (0 env/config files); ok the runner environment holds no posting or mail credential (gate scan runner_env) ([]); ok a child process of the verifier sees no posting-token variable (exit 0; leaked [])",
+  "observed": "ok no top-level `engine post` or `engine approve` command (exit 0; 31 commands; bad []); ok no `approve write` command under gate (exit 0; 9 gate commands; bad []); ok the CLI listing walked by the gate scan has no post or publish command (168 commands; ); ok the gate scan finds no publish or mail-send call in code (); ok the gate scan is complete, ok and has no hit of any other kind (ok True; complete True; other []); ok no publish scope string in the repo (510 files; none); ok no publish API URL in engine code (none); ok no posting token name, publish scope or publish URL in any .env file or root config (0 env/config files); ok the runner environment holds no posting or mail credential (gate scan runner_env) ([]); ok a child process of the verifier sees no posting-token variable (exit 0; leaked [])",
   "parts": [
     {
       "detail": "exit 0; 31 commands; bad []",
@@ -89,7 +89,7 @@
       "ok": true
     },
     {
-      "detail": "166 commands; ",
+      "detail": "168 commands; ",
       "name": "the CLI listing walked by the gate scan has no post or publish command",
       "ok": true
     },
@@ -104,7 +104,7 @@
       "ok": true
     },
     {
-      "detail": "497 files; none",
+      "detail": "510 files; none",
       "name": "no publish scope string in the repo",
       "ok": true
     },
@@ -133,8 +133,8 @@
   "points": 0,
   "proof": "`A/checks/HG1.json`",
   "requirement": "No `engine post` and no `engine approve write` command exists. No posting token or `*publish*` scope in repo, env or config. Engine code holds no call to a publish API.",
-  "run_id": "verify-20261120T032637Z-0cf1",
-  "seconds": 4.7,
+  "run_id": "verify-20261120T052309Z-5c22",
+  "seconds": 2.9,
   "status": "fail",
   "weight": 0,
   "would_pass_without_code_gate": true

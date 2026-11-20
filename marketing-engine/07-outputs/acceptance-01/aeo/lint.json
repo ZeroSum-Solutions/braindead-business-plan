@@ -25,7 +25,7 @@
         },
         {
           "check": "direct answer 40-60 words under every heading",
-          "detail": "55, 53, 52, 43, 50, 48",
+          "detail": "51, 44, 52, 43, 50, 48",
           "pass": true
         },
         {
@@ -105,14 +105,14 @@
         },
         {
           "check": "evidence quotes found in stored snapshots (sha256 verified)",
-          "detail": "40 entries",
+          "detail": "44 entries",
           "pass": true
         }
       ],
       "page": "crm-booking-inside-tools-you-already-use",
       "pass": true,
       "passed": 21,
-      "pending_ticks": 41,
+      "pending_ticks": 39,
       "total": 21
     },
     {
@@ -139,7 +139,7 @@
         },
         {
           "check": "direct answer 40-60 words under every heading",
-          "detail": "54, 46, 53, 45, 54, 50",
+          "detail": "43, 52, 47, 44, 55, 50",
           "pass": true
         },
         {
@@ -219,14 +219,14 @@
         },
         {
           "check": "evidence quotes found in stored snapshots (sha256 verified)",
-          "detail": "38 entries",
+          "detail": "43 entries",
           "pass": true
         }
       ],
       "page": "fix-costliest-workflow-with-software-you-pay-for",
       "pass": true,
       "passed": 21,
-      "pending_ticks": 39,
+      "pending_ticks": 42,
       "total": 21
     },
     {
@@ -253,7 +253,7 @@
         },
         {
           "check": "direct answer 40-60 words under every heading",
-          "detail": "50, 51, 45, 52, 47, 48",
+          "detail": "50, 51, 44, 45, 47, 48",
           "pass": true
         },
         {
@@ -333,14 +333,14 @@
         },
         {
           "check": "evidence quotes found in stored snapshots (sha256 verified)",
-          "detail": "43 entries",
+          "detail": "49 entries",
           "pass": true
         }
       ],
       "page": "jeweler-bridal-custom-enquiry-follow-up",
       "pass": true,
       "passed": 21,
-      "pending_ticks": 41,
+      "pending_ticks": 42,
       "total": 21
     }
   ]

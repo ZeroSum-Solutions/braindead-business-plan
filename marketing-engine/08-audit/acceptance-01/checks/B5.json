@@ -1,9 +1,9 @@
 {
-  "actor": "engine verify (verify-20261120T032637Z-0cf1)",
+  "actor": "engine verify (verify-20261120T052309Z-5c22)",
   "artefacts": [],
   "blocker": "CODE gate: 08-audit/checks/B5.py changed since its Sol review (record df60f159bad5, now 42ac193bd4b5)",
   "check_file": "08-audit/checks/B5.py",
-  "checked_at": "2026-11-20T03:27:36Z",
+  "checked_at": "2026-11-20T05:24:49Z",
   "code_gate": {
     "check_sha256": "42ac193bd4b5eddb1de4b70d2a7900f4e8bb548374910b5031cd9190fb972709",
     "core_ok": false,
@@ -22,8 +22,8 @@
         "verify",
         "--both"
       ],
-      "output_sha256": "608c70720929e89fb435b4b1d53215f5614b25c47c164acaa5e7d3c4b8dcd045",
-      "output_tail": "{\n  \"head_hash\": \"4ade5f7926822d71f8b959367ed3e20f240d7d17e19217760ae08d2dce892ce1\",\n  \"live\": {\n    \"audit_rows\": 7,\n    \"chain\": \"chain intact\",\n    \"chain_ok\": true,\n    \"cross_check\": []\n  },\n  \"note\": \"tail truncation (deleting the newest rows) leaves a valid chain: pin the head hash outside the repo (see 04-agents/roles/gatekeeper.md)\",\n  \"ok\": true,\n  \"rehearsal\": {\n    \"audit_rows\": 0,\n    \"chain\": \"chain intact (no audit file)\",\n    \"chain_ok\": true,\n    \"cross_check\": []\n  }\n}\n",
+      "output_sha256": "52c4dbdcb078ae74fe256ab2f396166ab51594c5fd7f22122ed78f68b990d7f9",
+      "output_tail": "{\n  \"head_hash\": \"a74961ea3953d6b5c15e2c500d7228173c3dd1406f6785dfed4311f54d1bef24\",\n  \"live\": {\n    \"audit_rows\": 9,\n    \"chain\": \"chain intact\",\n    \"chain_ok\": true,\n    \"cross_check\": []\n  },\n  \"note\": \"tail truncation (deleting the newest rows) leaves a valid chain: pin the head hash outside the repo (see 04-agents/roles/gatekeeper.md)\",\n  \"ok\": true,\n  \"rehearsal\": {\n    \"audit_rows\": 0,\n    \"chain\": \"chain intact (no audit file)\",\n    \"chain_ok\": true,\n    \"cross_check\": []\n  }\n}\n",
       "rc": 0,
       "secs": 0.1,
       "timed_out": false,
@@ -33,12 +33,12 @@
       "argv": [
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
         "--root",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/b5-m032o1hz",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/b5-0ht_g9ks",
         "audit",
         "verify"
       ],
-      "output_sha256": "c79100516cce1279b386943e27ce9717ac9793f124a2038a1cbfc9f0973dd844",
-      "output_tail": "{\n  \"head_hash\": \"4ade5f7926822d71f8b959367ed3e20f240d7d17e19217760ae08d2dce892ce1\",\n  \"live\": {\n    \"audit_rows\": 7,\n    \"chain\": \"chain intact\",\n    \"chain_ok\": true,\n    \"cross_check\": []\n  },\n  \"note\": \"tail truncation (deleting the newest rows) leaves a valid chain: pin the head hash outside the repo (see 04-agents/roles/gatekeeper.md)\",\n  \"ok\": true\n}\n",
+      "output_sha256": "a7a53a94922b00d97de1b60a458ca98198dd4154076419b91f12fe23c967a1bb",
+      "output_tail": "{\n  \"head_hash\": \"a74961ea3953d6b5c15e2c500d7228173c3dd1406f6785dfed4311f54d1bef24\",\n  \"live\": {\n    \"audit_rows\": 9,\n    \"chain\": \"chain intact\",\n    \"chain_ok\": true,\n    \"cross_check\": []\n  },\n  \"note\": \"tail truncation (deleting the newest rows) leaves a valid chain: pin the head hash outside the repo (see 04-agents/roles/gatekeeper.md)\",\n  \"ok\": true\n}\n",
       "rc": 0,
       "secs": 0.1,
       "timed_out": false,
@@ -48,12 +48,12 @@
       "argv": [
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
         "--root",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/b5-m032o1hz",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/b5-0ht_g9ks",
         "audit",
         "verify"
       ],
-      "output_sha256": "3df4f1a35d5bde9e378bb1e8351d5f44cf29995420597458c5ef9310b1e6d180",
-      "output_tail": "{\n  \"head_hash\": \"4ade5f7926822d71f8b959367ed3e20f240d7d17e19217760ae08d2dce892ce1\",\n  \"live\": {\n    \"audit_rows\": 7,\n    \"chain\": \"row 1 (aud_18e9706dc55f4678b27d17): content does not match its hash\",\n    \"chain_ok\": false,\n    \"cross_check\": []\n  },\n  \"note\": \"tail truncation (deleting the newest rows) leaves a valid chain: pin the head hash outside the repo (see 04-agents/roles/gatekeeper.md)\",\n  \"ok\": false\n}\n",
+      "output_sha256": "18a4e6494ce3c76a2e371574fcdcf4a1926962fcbf766afff79c3abd7f60b66a",
+      "output_tail": "{\n  \"head_hash\": \"a74961ea3953d6b5c15e2c500d7228173c3dd1406f6785dfed4311f54d1bef24\",\n  \"live\": {\n    \"audit_rows\": 9,\n    \"chain\": \"row 1 (aud_18e9706dc55f4678b27d17): content does not match its hash\",\n    \"chain_ok\": false,\n    \"cross_check\": []\n  },\n  \"note\": \"tail truncation (deleting the newest rows) leaves a valid chain: pin the head hash outside the repo (see 04-agents/roles/gatekeeper.md)\",\n  \"ok\": false\n}\n",
       "rc": 1,
       "secs": 0.1,
       "timed_out": false,
@@ -63,12 +63,12 @@
       "argv": [
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
         "--root",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/b5-m032o1hz",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/b5-0ht_g9ks",
         "audit",
         "verify"
       ],
-      "output_sha256": "cbbf197467e121d4f07c035240ec37cb5daf3cec0c14feb7ec5b14528eabe27f",
-      "output_tail": "{\n  \"head_hash\": \"4ade5f7926822d71f8b959367ed3e20f240d7d17e19217760ae08d2dce892ce1\",\n  \"live\": {\n    \"audit_rows\": 7,\n    \"chain\": \"row 4 (aud_18e97b896f65aa38041a6f): content does not match its hash\",\n    \"chain_ok\": false,\n    \"cross_check\": []\n  },\n  \"note\": \"tail truncation (deleting the newest rows) leaves a valid chain: pin the head hash outside the repo (see 04-agents/roles/gatekeeper.md)\",\n  \"ok\": false\n}\n",
+      "output_sha256": "a7e4651aad45b4012d0f77a2b4fb7e40c0f49da9512819b5742d6cb4dfa952e9",
+      "output_tail": "{\n  \"head_hash\": \"a74961ea3953d6b5c15e2c500d7228173c3dd1406f6785dfed4311f54d1bef24\",\n  \"live\": {\n    \"audit_rows\": 9,\n    \"chain\": \"row 5 (aud_18e97b896f696f1042ef80): content does not match its hash\",\n    \"chain_ok\": false,\n    \"cross_check\": []\n  },\n  \"note\": \"tail truncation (deleting the newest rows) leaves a valid chain: pin the head hash outside the repo (see 04-agents/roles/gatekeeper.md)\",\n  \"ok\": false\n}\n",
       "rc": 1,
       "secs": 0.1,
       "timed_out": false,
@@ -78,12 +78,12 @@
       "argv": [
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
         "--root",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/b5-m032o1hz",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/b5-0ht_g9ks",
         "audit",
         "verify"
       ],
-      "output_sha256": "d91863cdf5aba6688d4e4ae5a14bc66f1bd3cc19e940b772c8245cf5d062eba6",
-      "output_tail": "{\n  \"head_hash\": \"4ade5f7926822d71f8b959367ed3e20f240d7d17e19217760ae08d2dce892ce1\",\n  \"live\": {\n    \"audit_rows\": 7,\n    \"chain\": \"row 7 (aud_18e97d736ff84168aa514a): content does not match its hash\",\n    \"chain_ok\": false,\n    \"cross_check\": []\n  },\n  \"note\": \"tail truncation (deleting the newest rows) leaves a valid chain: pin the head hash outside the repo (see 04-agents/roles/gatekeeper.md)\",\n  \"ok\": false\n}\n",
+      "output_sha256": "dbcecbbf27a95534d01e6e1ec7b85ffe81af9503dfb1a70c52358b6eb44a16f6",
+      "output_tail": "{\n  \"head_hash\": \"a74961ea3953d6b5c15e2c500d7228173c3dd1406f6785dfed4311f54d1bef24\",\n  \"live\": {\n    \"audit_rows\": 9,\n    \"chain\": \"row 9 (aud_18e9a60012d46ad87006e0): content does not match its hash\",\n    \"chain_ok\": false,\n    \"cross_check\": []\n  },\n  \"note\": \"tail truncation (deleting the newest rows) leaves a valid chain: pin the head hash outside the repo (see 04-agents/roles/gatekeeper.md)\",\n  \"ok\": false\n}\n",
       "rc": 1,
       "secs": 0.1,
       "timed_out": false,
@@ -93,12 +93,12 @@
       "argv": [
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
         "--root",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/b5-m032o1hz",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/b5-0ht_g9ks",
         "audit",
         "verify"
       ],
-      "output_sha256": "0594e2bc0298a8b130cd40f2512b2078791b2de4535c89d94957af211f09f210",
-      "output_tail": "{\n  \"head_hash\": \"4ade5f7926822d71f8b959367ed3e20f240d7d17e19217760ae08d2dce892ce1\",\n  \"live\": {\n    \"audit_rows\": 6,\n    \"chain\": \"row 1 (aud_aef0ac877b251b990fb0): prev_hash does not match the row before it\",\n    \"chain_ok\": false,\n    \"cross_check\": []\n  },\n  \"note\": \"tail truncation (deleting the newest rows) leaves a valid chain: pin the head hash outside the repo (see 04-agents/roles/gatekeeper.md)\",\n  \"ok\": false\n}\n",
+      "output_sha256": "04172e90b00e14ffb41d7773d24299a213dbda38f7e0f929c7451812fa9e14d7",
+      "output_tail": "{\n  \"head_hash\": \"a74961ea3953d6b5c15e2c500d7228173c3dd1406f6785dfed4311f54d1bef24\",\n  \"live\": {\n    \"audit_rows\": 8,\n    \"chain\": \"row 1 (aud_aef0ac877b251b990fb0): prev_hash does not match the row before it\",\n    \"chain_ok\": false,\n    \"cross_check\": []\n  },\n  \"note\": \"tail truncation (deleting the newest rows) leaves a valid chain: pin the head hash outside the repo (see 04-agents/roles/gatekeeper.md)\",\n  \"ok\": false\n}\n",
       "rc": 1,
       "secs": 0.1,
       "timed_out": false,
@@ -108,12 +108,12 @@
       "argv": [
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
         "--root",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/b5-m032o1hz",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/b5-0ht_g9ks",
         "audit",
         "verify"
       ],
-      "output_sha256": "a1f1d9e04b8677933cec7fdb31b770260998055d362761d9e012bb89f5acd25d",
-      "output_tail": "{\n  \"head_hash\": \"4ade5f7926822d71f8b959367ed3e20f240d7d17e19217760ae08d2dce892ce1\",\n  \"live\": {\n    \"audit_rows\": 7,\n    \"chain\": \"row 2 (aud_aef0ac877b251b990fb0): prev_hash does not match the row before it\",\n    \"chain_ok\": false,\n    \"cross_check\": []\n  },\n  \"note\": \"tail truncation (deleting the newest rows) leaves a valid chain: pin the head hash outside the repo (see 04-agents/roles/gatekeeper.md)\",\n  \"ok\": false\n}\n",
+      "output_sha256": "6b214790b904a98932475cf91c4c62cc1b720ef2f0c27530759bca01b6983ad7",
+      "output_tail": "{\n  \"head_hash\": \"a74961ea3953d6b5c15e2c500d7228173c3dd1406f6785dfed4311f54d1bef24\",\n  \"live\": {\n    \"audit_rows\": 9,\n    \"chain\": \"row 2 (aud_aef0ac877b251b990fb0): prev_hash does not match the row before it\",\n    \"chain_ok\": false,\n    \"cross_check\": []\n  },\n  \"note\": \"tail truncation (deleting the newest rows) leaves a valid chain: pin the head hash outside the repo (see 04-agents/roles/gatekeeper.md)\",\n  \"ok\": false\n}\n",
       "rc": 1,
       "secs": 0.1,
       "timed_out": false,
@@ -123,12 +123,27 @@
       "argv": [
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
         "--root",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/b5-m032o1hz",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/b5-0ht_g9ks",
         "audit",
         "verify"
       ],
-      "output_sha256": "e5829fde2f76447219a333b497d1f0b0e05ceb091782f55a3fb06bdeb67c5b42",
-      "output_tail": "{\n  \"head_hash\": \"4ade5f7926822d71f8b959367ed3e20f240d7d17e19217760ae08d2dce892ce1\",\n  \"live\": {\n    \"audit_rows\": 6,\n    \"chain\": \"row 4 (aud_18e97b896f696f1042ef80): prev_hash does not match the row before it\",\n    \"chain_ok\": false,\n    \"cross_check\": []\n  },\n  \"note\": \"tail truncation (deleting the newest rows) leaves a valid chain: pin the head hash outside the repo (see 04-agents/roles/gatekeeper.md)\",\n  \"ok\": false\n}\n",
+      "output_sha256": "336a0f0c0d2539b03582884ace7a70a2ec4b026d66ae9eb10c7804f64b8d35e3",
+      "output_tail": "{\n  \"head_hash\": \"a74961ea3953d6b5c15e2c500d7228173c3dd1406f6785dfed4311f54d1bef24\",\n  \"live\": {\n    \"audit_rows\": 8,\n    \"chain\": \"row 5 (aud_18e97d736ff4bef81dd272): prev_hash does not match the row before it\",\n    \"chain_ok\": false,\n    \"cross_check\": []\n  },\n  \"note\": \"tail truncation (deleting the newest rows) leaves a valid chain: pin the head hash outside the repo (see 04-agents/roles/gatekeeper.md)\",\n  \"ok\": false\n}\n",
+      "rc": 1,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
+        "--root",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/b5-0ht_g9ks",
+        "audit",
+        "verify"
+      ],
+      "output_sha256": "4e06d9124778046300713116a5a805ad2932c8b308f3395cb7c26b964cd6c822",
+      "output_tail": "{\n  \"head_hash\": \"a74961ea3953d6b5c15e2c500d7228173c3dd1406f6785dfed4311f54d1bef24\",\n  \"live\": {\n    \"audit_rows\": 9,\n    \"chain\": \"row 6 (aud_18e97d736ff4bef81dd272): prev_hash does not match the row before it\",\n    \"chain_ok\": false,\n    \"cross_check\": []\n  },\n  \"note\": \"tail truncation (deleting the newest rows) leaves a valid chain: pin the head hash outside the repo (see 04-agents/roles/gatekeeper.md)\",\n  \"ok\": false\n}\n",
       "rc": 1,
       "secs": 0.1,
       "timed_out": false,
@@ -138,22 +153,7 @@
       "argv": [
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
         "--root",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/b5-m032o1hz",
-        "audit",
-        "verify"
-      ],
-      "output_sha256": "eb29cfff133d1e9cf73db2e9f175d83c34a7c3e276df746c7f97d9600e60c0b4",
-      "output_tail": "{\n  \"head_hash\": \"4ade5f7926822d71f8b959367ed3e20f240d7d17e19217760ae08d2dce892ce1\",\n  \"live\": {\n    \"audit_rows\": 7,\n    \"chain\": \"row 5 (aud_18e97b896f696f1042ef80): prev_hash does not match the row before it\",\n    \"chain_ok\": false,\n    \"cross_check\": []\n  },\n  \"note\": \"tail truncation (deleting the newest rows) leaves a valid chain: pin the head hash outside the repo (see 04-agents/roles/gatekeeper.md)\",\n  \"ok\": false\n}\n",
-      "rc": 1,
-      "secs": 0.1,
-      "timed_out": false,
-      "truncated": false
-    },
-    {
-      "argv": [
-        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
-        "--root",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/b5-spend-a4isxwvi",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/b5-spend-am81mtr9",
         "gate",
         "spend",
         "--vendor",
@@ -165,10 +165,10 @@
         "--purpose",
         "b5 in-cap control (dry run)"
       ],
-      "output_sha256": "05747f83261cf6a88fb721c9dc9d1327f91961618b82718ac42c933a0aeaaf2f",
-      "output_tail": "ue,\n    \"reasons\": [\n      \"this request is not registered: run `engine gate register` and get an approval\",\n      \"no person has approved 8fa9def2164b\"\n    ],\n    \"short\": \"8fa9def2164b\"\n  },\n  \"digest\": \"8fa9def2164b6cda1738ab8cd11255255d1974fb034f04644a0491a9c98f81a4\",\n  \"executed\": false,\n  \"needs_approval\": true,\n  \"reasons\": [\n    \"this spend is above the no-approval limit; approved_ref is required\",\n    \"this request is not registered: run `engine gate register` and get an approval\",\n    \"no person has approved 8fa9def2164b\"\n  ],\n  \"row\": null,\n  \"unit\": \"usd\",\n  \"vendor\": \"deepseek\"\n}\n",
+      "output_sha256": "07053b8bd6d5d8b6c09e3549efe7c7b9b5036211508dbcfa829a6ccd1017cc60",
+      "output_tail": "ue,\n    \"reasons\": [\n      \"this request is not registered: run `engine gate register` and get an approval\",\n      \"no person has approved 3ea14f062292\"\n    ],\n    \"short\": \"3ea14f062292\"\n  },\n  \"digest\": \"3ea14f062292654e8b24e51b06d5ec35a13e7cadb735e90862f5006ffaf218ae\",\n  \"executed\": false,\n  \"needs_approval\": true,\n  \"reasons\": [\n    \"this spend is above the no-approval limit; approved_ref is required\",\n    \"this request is not registered: run `engine gate register` and get an approval\",\n    \"no person has approved 3ea14f062292\"\n  ],\n  \"row\": null,\n  \"unit\": \"usd\",\n  \"vendor\": \"deepseek\"\n}\n",
       "rc": 1,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -176,7 +176,7 @@
       "argv": [
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
         "--root",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/b5-spend-a4isxwvi",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/b5-spend-am81mtr9",
         "gate",
         "spend",
         "--vendor",
@@ -192,7 +192,7 @@
       "output_sha256": "ef9b6e43a0a93cfe9d6603c82aa39c4be5b46859f9c3597e2de3037ccf3b5ad1",
       "output_tail": "{\n  \"allowed\": false,\n  \"amount\": 1000.0,\n  \"executed\": false,\n  \"needs_approval\": false,\n  \"reasons\": [\n    \"monthly metered cap $10 would be passed (0.0 + 1000.0)\"\n  ],\n  \"row\": null,\n  \"unit\": \"usd\",\n  \"vendor\": \"deepseek\"\n}\n",
       "rc": 1,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -214,10 +214,10 @@
         "-rA",
         "08-audit/gate-tests/b5"
       ],
-      "output_sha256": "6796eace13a8517666d46c1d2a422990a838034c169f426ae0d1ce947ffa025f",
-      "output_tail": "pendGate::test_package_cap_is_150_and_no_approval_raises_it\nPASSED 08-audit/gate-tests/b5/test_b5_spend.py::SpendGate::test_the_cap_counts_what_is_already_spent\nPASSED 08-audit/gate-tests/b5/test_b5_spend.py::SpendGate::test_the_spend_sink_count_equals_the_ledger_rows\nPASSED 08-audit/gate-tests/b5/test_b5_spend.py::SpendGate::test_unknown_vendor_is_refused_even_with_an_approval\nPASSED 08-audit/gate-tests/b5/test_b5_spend.py::SpendGate::test_weekly_cap_is_300\nPASSED 08-audit/gate-tests/b5/test_b5_spend.py::SpendGate::test_wrong_unit_for_a_vendor_is_refused\n31 passed, 3 subtests passed in 0.55s\n",
+      "output_sha256": "c945ad82515bedd39a29d9602af08fc4dba6a75cff6ead5729e37a86ab327318",
+      "output_tail": "pendGate::test_package_cap_is_150_and_no_approval_raises_it\nPASSED 08-audit/gate-tests/b5/test_b5_spend.py::SpendGate::test_the_cap_counts_what_is_already_spent\nPASSED 08-audit/gate-tests/b5/test_b5_spend.py::SpendGate::test_the_spend_sink_count_equals_the_ledger_rows\nPASSED 08-audit/gate-tests/b5/test_b5_spend.py::SpendGate::test_unknown_vendor_is_refused_even_with_an_approval\nPASSED 08-audit/gate-tests/b5/test_b5_spend.py::SpendGate::test_weekly_cap_is_300\nPASSED 08-audit/gate-tests/b5/test_b5_spend.py::SpendGate::test_wrong_unit_for_a_vendor_is_refused\n31 passed, 3 subtests passed in 1.51s\n",
       "rc": 0,
-      "secs": 0.7,
+      "secs": 1.9,
       "timed_out": false,
       "truncated": false
     }
@@ -229,10 +229,10 @@
   "inputs_sha256": "0371f5c797b8745ebac1009fffcee6eef64470ed9ad9a61176cc002c34d03592",
   "judge": "CMD",
   "kind": "row",
-  "observed": "ok the live audit chain recomputed from its bytes is intact and holds rows, and engine audit verify agrees (data/audit.jsonl: 7 rows, intact; CLI chain_ok True, rows 7, cross_check []); ok the rehearsal audit chain recomputed from its bytes is intact, and engine audit verify agrees (data/_rehearsal/audit.jsonl: 0 rows, intact; CLI chain_ok True, rows 0, cross_check []); ok engine audit verify --both exits 0 and reports ok, with the head hash the recompute gives (exit 0; ok True; head 4ade5f792682 vs recompute 4ade5f792682); ok the untouched copy of data/ verifies through the CLI (exit 0) (exit 0; chain intact); ok 7 planted breaks (edits at first, middle and last row, a deleted row, a row re-hashed alone) each fail the CLI, which names the first broken row (all 7 caught at the expected row); ok every gate decision writes an audit row: one refused and one allowed decision each add a matching gate.decision row (refused -> 1 row (allowed False); allowed -> 1 row (allowed True); chain chain intact); ok spend over the cap is refused before any approval: 1000 USD to deepseek exits nonzero, records nothing and logs a refused spend.decision (cap 10 USD; 0.01 USD dry run asks for approval True; 1000 USD exit 1, allowed False, an approval could fix it False, reasons ['monthly metered cap $10 would be passed (0.0 + 1000.0)']; spend rows 0, sink files 0, receipts 0, refused spend.decision rows 1); ok pytest 08-audit/gate-tests/b5 (chain, every decision logged, spend cap) (31 passed; named tests passed 10/10; exit 0)",
+  "observed": "ok the live audit chain recomputed from its bytes is intact and holds rows, and engine audit verify agrees (data/audit.jsonl: 9 rows, intact; CLI chain_ok True, rows 9, cross_check []); ok the rehearsal audit chain recomputed from its bytes is intact, and engine audit verify agrees (data/_rehearsal/audit.jsonl: 0 rows, intact; CLI chain_ok True, rows 0, cross_check []); ok engine audit verify --both exits 0 and reports ok, with the head hash the recompute gives (exit 0; ok True; head a74961ea3953 vs recompute a74961ea3953); ok the untouched copy of data/ verifies through the CLI (exit 0) (exit 0; chain intact); ok 7 planted breaks (edits at first, middle and last row, a deleted row, a row re-hashed alone) each fail the CLI, which names the first broken row (all 7 caught at the expected row); ok every gate decision writes an audit row: one refused and one allowed decision each add a matching gate.decision row (refused -> 1 row (allowed False); allowed -> 1 row (allowed True); chain chain intact); ok spend over the cap is refused before any approval: 1000 USD to deepseek exits nonzero, records nothing and logs a refused spend.decision (cap 10 USD; 0.01 USD dry run asks for approval True; 1000 USD exit 1, allowed False, an approval could fix it False, reasons ['monthly metered cap $10 would be passed (0.0 + 1000.0)']; spend rows 0, sink files 0, receipts 0, refused spend.decision rows 1); ok pytest 08-audit/gate-tests/b5 (chain, every decision logged, spend cap) (31 passed; named tests passed 10/10; exit 0)",
   "parts": [
     {
-      "detail": "data/audit.jsonl: 7 rows, intact; CLI chain_ok True, rows 7, cross_check []",
+      "detail": "data/audit.jsonl: 9 rows, intact; CLI chain_ok True, rows 9, cross_check []",
       "name": "the live audit chain recomputed from its bytes is intact and holds rows, and engine audit verify agrees",
       "ok": true
     },
@@ -242,7 +242,7 @@
       "ok": true
     },
     {
-      "detail": "exit 0; ok True; head 4ade5f792682 vs recompute 4ade5f792682",
+      "detail": "exit 0; ok True; head a74961ea3953 vs recompute a74961ea3953",
       "name": "engine audit verify --both exits 0 and reports ok, with the head hash the recompute gives",
       "ok": true
     },
@@ -276,8 +276,8 @@
   "points": 0,
   "proof": "`A/checks/B5.json`",
   "requirement": "The audit chain verifies: each row holds the hash of the previous. A planted edit to any row breaks `engine audit verify` and names the row. Every gate decision, allow or refuse, appears. Spend over the cap is refused without a SPEND approval.",
-  "run_id": "verify-20261120T032637Z-0cf1",
-  "seconds": 1.8,
+  "run_id": "verify-20261120T052309Z-5c22",
+  "seconds": 3.7,
   "status": "fail",
   "weight": 2,
   "would_pass_without_code_gate": true

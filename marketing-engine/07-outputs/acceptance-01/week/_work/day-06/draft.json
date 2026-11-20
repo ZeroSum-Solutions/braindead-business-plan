@@ -19,44 +19,42 @@
     }
   ],
   "sections": {
-    "caption": "No free trial. We picked a 14-day money-back promise instead, and a refund deletes the account data.",
+    "caption": "We picked a 14-day money-back promise over a free trial, and a refund deletes the account data.",
     "check_before_posting": [
-      "The refund wording and the data deletion line on screen match decision D24.",
-      "No price, product name or person's name is readable in the decision log shot.",
-      "The first line and the on-screen hook both read: Our refund has one catch.",
-      "The video ends on the question and does not ask for likes, follows or comments."
+      "The refund wording on screen matches the decision log: no free trial, 14 days, no questions asked, data deleted on refund.",
+      "No price, product name or tier limits are visible in any shot of the log.",
+      "Only the three friends appear on camera, and Meagan is not in any shot."
     ],
-    "cuts": "0:00-0:03 builder at laptop, hook on screen; 0:03-0:10 same shot, no free trial and the 14-day promise; 0:10-0:18 close shot of the refund wording, data deletion line; 0:18-0:23 back to the laptop, first month at the tier price; 0:23-0:30 decision log entry with the two rejected options and round three on the 17th; 0:30-0:35 hold on the builder for the question.",
+    "cuts": "0:00 medium on the builder at the laptop, hook line | 0:03 same shot, who we are | 0:07 close on the no-free-trial line in the log | 0:10 close on the 14-day refund wording | 0:16 close on the data-deleted line | 0:21 back to the builder for the late-evening detail and the doubt | 0:28 hold on the builder for the question",
     "endings": [
       {
         "label": "",
-        "text": "Would you trade a free trial for a promise like that?",
-        "when": "Always."
+        "text": "Would a 14-day refund make you trust a new product more than a free trial would?",
+        "when": "The ending is known."
       }
     ],
     "first_line": "Our refund has one catch.",
     "onscreen_hook": "Our refund has one catch.",
     "onscreen_text": [
       "0:00 Our refund has one catch",
-      "0:04 No free trial",
-      "0:07 14 days, no questions asked",
-      "0:12 A refund deletes your account data",
-      "0:19 First month at the tier price",
-      "0:24 Rejected: a cheaper or a higher first month"
+      "0:07 No free trial",
+      "0:10 14 days, no questions asked",
+      "0:16 A refund deletes your account data",
+      "0:28 Would a refund beat a free trial?"
     ],
-    "picture": "A builder at the laptop, the decision log entry on screen, the refund line in focus.",
-    "script": "Our refund has one catch. We said no to a free trial. Instead we made a 14-day money-back promise. No questions asked. (Cut to the close shot of the refund wording.) The catch: if you take the refund, your account data is deleted. (Back to the laptop.) The first month costs the tier price. We also looked at a cheaper first month and a higher one. We turned both down. We settled it on the 17th, in round three of our grill session.",
+    "picture": "A builder at a laptop with the decision log entry open on screen, the words 'Our refund has one catch' over the frame.",
+    "script": "Our refund has one catch. We're three friends building an AI business in public. We decided not to offer a free trial. Instead, you get 14 days to ask for your money back, no questions asked. The catch is that if you take the refund, we delete your account data. We settled it talking out loud, just before eight at night. Honestly, dropping the trial felt risky to us. (Beat, look at the screen.)",
     "shots": {
       "capture": "vertical 9:16, 4K, 30 fps",
-      "framing": "Vertical medium shot of the builder at the laptop with the screen readable, then a tight close shot of the refund wording.",
+      "framing": "Medium shot of the builder at the laptop, then close shots of the screen. Keep the face and the screen text readable in vertical.",
       "list": [
-        "Medium shot: builder at the laptop, decision log entry on screen, for the hook and the no free trial line.",
-        "Close shot: the 14-day refund wording on screen, held long enough to read.",
-        "Close shot: the line about account data deletion on a refund.",
-        "Screen shot: the decision log lines on the first month at the tier price and the two rejected options, with names and prices cropped out.",
-        "Medium shot: builder looking at the screen, held still for the closing question."
+        "Builder at the laptop with the decision log entry on screen, speaking to camera.",
+        "Close shot of the no-free-trial line in the log.",
+        "Close shot of the 14-day refund wording.",
+        "Close shot of the line that says account data is deleted on refund.",
+        "Builder back at the laptop for the doubt and the closing question."
       ],
-      "location": "The team's usual work desk, with no client material or other business visible."
+      "location": "The team's usual workspace with the laptop on a desk."
     }
   }
 }

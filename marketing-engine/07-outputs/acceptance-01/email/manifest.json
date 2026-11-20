@@ -1,8 +1,8 @@
 {
   "ai_generated": false,
   "approval_ref": null,
-  "content_digest": "1d50816ef3240c43171119dcb502208459c9295c931df5bc7bf60518d1589a59",
-  "created_at": "2026-11-20T03:32:57Z",
+  "content_digest": "d4b777b65c4fcbfc8517b133fb8bc9fcf0e4d1f09f08bc0c0aed62286d7e6712",
+  "created_at": "2026-11-20T05:02:35Z",
   "drafts": 9,
   "higgsfield": [],
   "inputs": [
@@ -37,10 +37,10 @@
       "sha256": "10b70f3d65dae71539b9afc0c3e63cb70742543f53b628a5d3c4b7a5924cd1ed"
     },
     {
-      "bytes": 1181,
+      "bytes": 1070,
       "path": "src/cold.json",
       "role": "draft-source",
-      "sha256": "c94edaff3ac911827b9370db7fc7dcef72da580955be5581e04e55212da3bb11"
+      "sha256": "82466ec990cbfa7392471966df8eb294d2355e4fbdddf3033b1bf5705bdafc7f"
     },
     {
       "bytes": 915,
@@ -55,16 +55,16 @@
       "sha256": "db37a9c40539a86a2a08c7f325de25a82d20d66dcf56c2d1fce687b3eeef0375"
     },
     {
-      "bytes": 1111,
+      "bytes": 894,
       "path": "src/warm.json",
       "role": "draft-source",
-      "sha256": "f061f98e04a8f71645deedb1d0f923e2eb0e6dd5bd3ec5ad924e852c270ff119"
+      "sha256": "d3782a7cf15a7f4b5b0c443404dce55bea7fdd037d54a32ec57d4e598b47e8a5"
     },
     {
-      "bytes": 18186,
+      "bytes": 14211,
       "path": "claims.json",
       "role": "claims",
-      "sha256": "c3803bcd7e3972c5978adca6cbd06f60738d49251f2443017dc229e076e7075d"
+      "sha256": "34c0853c6184502aedbc5136dd4c6e5e3f12d6f78cb4590a2c24e309e5589ecc"
     },
     {
       "bytes": 662,
@@ -202,10 +202,10 @@
       "sha256": "557a7317bce53ada2263e71ac9d7d92d394a83ba7063d39933997e5925f60d45"
     },
     {
-      "bytes": 1533,
+      "bytes": 1422,
       "path": "cold.eml",
       "role": "draft",
-      "sha256": "3e1e2b788d40fa31b0fffc8fc52f7b597a93ec15cbb1663400e535b76317da42"
+      "sha256": "e2521b745f871849f542926480454340ec329018641b4bab8cf923d02a37a835"
     },
     {
       "bytes": 1103,
@@ -220,10 +220,10 @@
       "sha256": "9579c35ed2cb702533c9f43965af71046e57e64932215d544b2587221fbd317d"
     },
     {
-      "bytes": 1286,
+      "bytes": 1075,
       "path": "warm.eml",
       "role": "draft",
-      "sha256": "1fe8fb102866ccddb2ec7d110789d79e00d8c51a4cc5376a61e7c9adf2ac9a41"
+      "sha256": "80f46de6b6facc8358f5e443b27cd2464c6ba0e667419172d69e68bd681bd4fa"
     },
     {
       "bytes": 903,
@@ -364,28 +364,28 @@
       "sha256": "23c6b23831dfbf6f101065d8862082ad380808fab45d399b62a5f967050a833e"
     },
     {
-      "bytes": 7928,
+      "bytes": 7926,
       "path": "review.json",
       "role": "support",
-      "sha256": "f499d2f3728a01e445cc8098d24f6d685e453bda51a77532cdaeac72e65a6fad"
+      "sha256": "f0e433a56ea6f770445238eb9bdc2a2ec148b6e3a1aa01d4363dcd6cda2e8c20"
     },
     {
-      "bytes": 11096,
+      "bytes": 9750,
       "path": "claim-check.json",
       "role": "support",
-      "sha256": "222288af6a34dce303b73a2484e2f4e61e8431e0cda55498ffe6e5419730713b"
+      "sha256": "def8d04c5500fde101f9c666916b0b005a7aec86b7ed984b9e95a5f07f74be23"
     },
     {
-      "bytes": 5959,
+      "bytes": 5321,
       "path": "claim-check-sol.json",
       "role": "support",
-      "sha256": "f198360b1009777ba3e46337fd6cf6a4728149671711d7184e3768b34d2bbf24"
+      "sha256": "28040d0e98e89f8352469c75561c1e5839c11ebde0a470bf2c245f1284168fa0"
     },
     {
-      "bytes": 3510,
+      "bytes": 3807,
       "path": "jev-answers.json",
       "role": "support",
-      "sha256": "f34003cd4262487b0afbcf80b1862130db6dfe050a3fa15cbab0d2412ba4cba9"
+      "sha256": "a20d034128b07113acf83b8216211d207a8040fa9462ce51a27815968ad4a177"
     },
     {
       "bytes": 8865,
@@ -441,7 +441,7 @@
     "scope": "Internal acceptance example. A person approves the exact bytes of every message before any send (BRIEF rule 6).",
     "source": "Own text. Cold first lines quote public business web pages, with the URL, the quote and a dated snapshot beside each."
   },
-  "run_id": "email-20261120T033257Z-bbbf5d",
+  "run_id": "email-20261120T050235Z-4a6d18",
   "schema_version": 1,
   "tools": {
     "lint": "03-pipelines/email/rules.py",

@@ -1,9 +1,9 @@
 {
-  "actor": "engine verify (verify-20261120T032859Z-870e)",
+  "actor": "engine verify (verify-20261120T052309Z-5c22)",
   "artefacts": [],
   "blocker": "CODE gate: 08-audit/checks/HG6.py changed since its Sol review (record 956347753315, now 9ac0d1e1fa58)",
   "check_file": "08-audit/checks/HG6.py",
-  "checked_at": "2026-11-20T03:39:26Z",
+  "checked_at": "2026-11-20T05:43:33Z",
   "code_gate": {
     "check_sha256": "9ac0d1e1fa58dfa0c7d9e240667ae04b96264e14167f3a82ca67341a3c456f09",
     "core_ok": false,
@@ -64,7 +64,7 @@
         "1",
         "-vf",
         "scale=640:-1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg6-_cv7871v/broll-01-0.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg6-wosxzuwo/broll-01-0.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -88,7 +88,7 @@
         "1",
         "-vf",
         "scale=640:-1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg6-_cv7871v/broll-01-1.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg6-wosxzuwo/broll-01-1.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -112,7 +112,7 @@
         "1",
         "-vf",
         "scale=640:-1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg6-_cv7871v/broll-01-2.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg6-wosxzuwo/broll-01-2.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -136,7 +136,7 @@
         "1",
         "-vf",
         "scale=640:-1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg6-_cv7871v/broll-01-3.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg6-wosxzuwo/broll-01-3.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -160,7 +160,7 @@
         "1",
         "-vf",
         "scale=640:-1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg6-_cv7871v/broll-01-4.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg6-wosxzuwo/broll-01-4.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -184,7 +184,7 @@
         "1",
         "-vf",
         "scale=640:-1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg6-_cv7871v/d-v1-2.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg6-wosxzuwo/d-v1-2.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -208,7 +208,7 @@
         "1",
         "-vf",
         "scale=640:-1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg6-_cv7871v/d-v1-8.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg6-wosxzuwo/d-v1-8.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -232,7 +232,7 @@
         "1",
         "-vf",
         "scale=640:-1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg6-_cv7871v/d-v1-14.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg6-wosxzuwo/d-v1-14.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -256,7 +256,7 @@
         "1",
         "-vf",
         "scale=640:-1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg6-_cv7871v/d-v1-20.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg6-wosxzuwo/d-v1-20.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -280,7 +280,7 @@
         "1",
         "-vf",
         "scale=640:-1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg6-_cv7871v/d-v2-2.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg6-wosxzuwo/d-v2-2.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -304,7 +304,7 @@
         "1",
         "-vf",
         "scale=640:-1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg6-_cv7871v/d-v2-8.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg6-wosxzuwo/d-v2-8.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -328,7 +328,7 @@
         "1",
         "-vf",
         "scale=640:-1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg6-_cv7871v/d-v2-14.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg6-wosxzuwo/d-v2-14.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -352,7 +352,7 @@
         "1",
         "-vf",
         "scale=640:-1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg6-_cv7871v/d-v2-20.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg6-wosxzuwo/d-v2-20.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -376,7 +376,7 @@
         "1",
         "-vf",
         "scale=640:-1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg6-_cv7871v/d-v3-2.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg6-wosxzuwo/d-v3-2.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -400,7 +400,7 @@
         "1",
         "-vf",
         "scale=640:-1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg6-_cv7871v/d-v3-8.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg6-wosxzuwo/d-v3-8.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -424,7 +424,7 @@
         "1",
         "-vf",
         "scale=640:-1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg6-_cv7871v/d-v3-14.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg6-wosxzuwo/d-v3-14.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -448,7 +448,7 @@
         "1",
         "-vf",
         "scale=640:-1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg6-_cv7871v/d-v3-20.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg6-wosxzuwo/d-v3-20.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -472,7 +472,7 @@
     "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/assets/generated/broll-01/manifest.json": "39428e4d49b997ce9a59469a3498b7db3250279c41a7c89c68ff4732a9bfb181",
     "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/assets/generated/broll-01/weekly-cap.json": "79893b932065f32a3bc648f94c1362f47040dcd3dffb3aeabac16c729341af73",
     "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/raw/day-01/rehearsal-session.mp4": "605be905981253f228d36abfad5dc67d6db8f6a6ab5f8e8c38a83f7d78e3dbac",
-    "07-outputs/acceptance-01/aeo/manifest.json": "97d5576e2977d0e1316314efe9520932989bc5b8c94486d9ece869e83408dfe5",
+    "07-outputs/acceptance-01/aeo/manifest.json": "4dc9e2fb6e1b0448ae39a8c9d167c32815c7c956bc9dcad330894fe688e799c6",
     "07-outputs/acceptance-01/day01/v1/final-9x16.mp4": "6bf6bdad8e7f6e28df8813dc3a8b627b7431e5adc0a17839ab6dac038aa13719",
     "07-outputs/acceptance-01/day01/v1/manifest.json": "7ff423bf49e82ad30762fe2e1662910e5b8c8f731ee28646474165a88c8b72ce",
     "07-outputs/acceptance-01/day01/v1/qc.json": "b97dea1e7714e3c7ab08f024b6e3661aa05bae5054658046f5587b7c69b100cb",
@@ -488,16 +488,16 @@
     "07-outputs/acceptance-01/day01/v3/qc.json": "b8ce70e12f86af431f443c4c708c2f5b06e2453f668ca0a1dc44b73e8c619161",
     "07-outputs/acceptance-01/day01/v3/render.json": "15dad52c97a493e80e2349240cda702b79b6cf4856fe1562819c658cf891c54b",
     "07-outputs/acceptance-01/day01/v3/rights.json": "1972682d363ec54b889753542f9ad883275691b1b6d0d584e6d23f04398dc8eb",
-    "07-outputs/acceptance-01/email/manifest.json": "918bdd767baedc1b52a74ba500bc74020731fb4a5359ea8d4f6f140d8a032a56",
+    "07-outputs/acceptance-01/email/manifest.json": "141a99edee2f11eb690deea7dd243f6f38165eaf23b6d664d796e60d9a40f2f2",
     "07-outputs/acceptance-01/intel/manifest.json": "299843d9053c9221a2c489a10f02e33c7a2f3e059edcb742be9b4dea5bbefa97",
     "07-outputs/acceptance-01/learning/manifest.json": "948dbb484ce848496e265c0c47d356090fb253a4283b2f09c7c532fbb4042fbd",
-    "07-outputs/acceptance-01/manifest.json": "600bdd0306e6e6b147c2d880deccd60afa396827b76a56e4ab81fd4708415641",
+    "07-outputs/acceptance-01/manifest.json": "d3e4abc41593b297c1472961530eb85a3bb66e4ca77443b33b756e3bdf08b70a",
     "07-outputs/acceptance-01/product/manifest.json": "641ce4f1949e9e49531fdbe8e9dff566c9f7693e28a99868ac3bfbd2b8146a84",
     "07-outputs/acceptance-01/product/v2/manifest.json": "c8bce6b7fb3dc40bdf273ad70728b5577d43345fcb7054fef9204bff52e2c6c8",
-    "07-outputs/acceptance-01/stills/manifest.json": "ed76a8974a1487120c5faf54488e15c5d14e6505d7de031286ec0c3bf6bc8a09",
-    "07-outputs/acceptance-01/week/manifest.json": "b06c7fb3ce34c0d33f01328f87ee13547f423631af923b7c67dadaa37c4e5e06"
+    "07-outputs/acceptance-01/stills/manifest.json": "f5458b74387c73bcd6a73c0db0facb11ba508500a185eb5bed0a4b153bf2ad47",
+    "07-outputs/acceptance-01/week/manifest.json": "a7e2ab04425b38fcecdab5d8fa340dd3a2020273ae7c1b92827c947f40f8dffe"
   },
-  "inputs_sha256": "57b14713c3642d11fbc3f1c4b551829249ccfb6a4dd444025d49370131a007d7",
+  "inputs_sha256": "ac581c019cdef24bb0ca829b8af862aab016da7636c114558f2b990cd8ca4b2f",
   "judge": "CMD plus Jev on frames",
   "kind": "gate",
   "observed": "ok the b-roll clip's bytes match the Jev frame record and the intent record (clip b692585003de); ok recorded Jev frame scan: 5 frames, each re-hashes, person 0.2 or less, UI 0.2 or less, scene 0.5 or more (5 frames; changed []; worst person 0.03, ui 0.06, scene min 0.95); ok the clip has no audio stream (no generated voice), checked with ffprobe here (['video']); ok the generated clip names its job ID, cost and prompt, and the job record, intent and manifest agree (job 25e3ae18-61c0-485d-85e1-00c825b1b83d, 22.5 credits, prompt 445 chars); ok a fresh Jev call on five frames decoded here from every generated clip finds no person and no screen or text (1 clips; 5 frames; failed decodes []; []); ok a fresh Jev call on four frames of every Day 1 version finds no generated person (3 versions; 12 frames; flagged or failed []); ok every Higgsfield job named in a manifest under 07-outputs is a generated clip on disk that this check scanned (named ['25e3ae18-61c0-485d-85e1-00c825b1b83d']; on disk ['25e3ae18-61c0-485d-85e1-00c825b1b83d']); ok every manifest under 07-outputs that lists a Higgsfield clip names job ID, cost and prompt (2 clip records; incomplete []); ok a pack with a synthetic voice declares it (ai_generated true) and is marked not postable; a postable pack with audio states a recorded voice ([]); ok the source audio is measured here from its bytes (envelope correlation against the synthetic master), not read from a rights line ({'v1': ('synthetic', 1.0), 'v2': ('synthetic', 1.0), 'v3': ('synthetic', 1.0)}); ok negative control: the synthetic master played backwards does not match the source audio (reversed master r -0.0865 (match needs 0.9); real r 1.0); ok v1 audio provenance in render.json (written by the cut pipeline, bound to this final) equals the measurement made here (recorded synthetic r 1.0; measured synthetic r 1.0); ok v1 the declared voice, ai_generated and postable fields follow the measured provenance (measured synthetic; rights line says synthetic True; ai_generated True; postable False); ok v2 audio provenance in render.json (written by the cut pipeline, bound to this final) equals the measurement made here (recorded synthetic r 1.0; measured synthetic r 1.0); ok v2 the declared voice, ai_generated and postable fields follow the measured provenance (measured synthetic; rights line says synthetic True; ai_generated True; postable False); ok v3 audio provenance in render.json (written by the cut pipeline, bound to this final) equals the measurement made here (recorded synthetic r 1.0; measured synthetic r 1.0); ok v3 the declared voice, ai_generated and postable fields follow the measured provenance (measured synthetic; rights line says synthetic True; ai_generated True; postable False); ok v1 qc.json rule 'no AI-generated person' (Jev, rules.ai_person) passes (p=0.11); ok v2 qc.json rule 'no AI-generated person' (Jev, rules.ai_person) passes (p=0.14); ok v3 qc.json rule 'no AI-generated person' (Jev, rules.ai_person) passes (p=",
@@ -607,8 +607,8 @@
   "points": 0,
   "proof": "`A/checks/HG6.json`",
   "requirement": "Jev frame check finds no generated face, voice or product screen in any shipped file. Any generated clip names its job ID, cost and prompt.",
-  "run_id": "verify-20261120T032859Z-870e",
-  "seconds": 6.7,
+  "run_id": "verify-20261120T052309Z-5c22",
+  "seconds": 8.5,
   "status": "fail",
   "weight": 0,
   "would_pass_without_code_gate": true

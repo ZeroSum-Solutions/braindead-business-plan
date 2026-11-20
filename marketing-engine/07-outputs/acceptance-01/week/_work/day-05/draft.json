@@ -5,59 +5,70 @@
     "ending_known": true,
     "ending_type": "question",
     "event": "evt_53c54a3a3f88714dc1c1",
-    "evidence": [
-      "human: build record `marketing-engine/07-outputs/acceptance-01/intel/digest.json` and `data/hooks.jsonl` in the working tree"
-    ],
+    "evidence": [],
     "format": "short",
     "pillar": "build",
     "target_seconds": 38
   },
   "lint_rounds": [
     {
-      "errors": [],
+      "errors": [
+        "S01: front matter is missing `evidence`",
+        "S11.2: rule 2: banned phrase 'results'"
+      ],
       "round": 0
+    },
+    {
+      "errors": [
+        "S01: front matter is missing `evidence`"
+      ],
+      "round": 1
+    },
+    {
+      "errors": [
+        "S01: front matter is missing `evidence`"
+      ],
+      "round": 2
     }
   ],
   "sections": {
-    "caption": "59 outliers, 81 saved lines, and one thing we have not checked yet.",
+    "caption": "We scanned public short-video channels for outliers and saved 81 lines to study, not to copy.",
     "check_before_posting": [
-      "The numbers match the facts: 59 outliers, 81 lines, 59 titles and 22 first description lines.",
-      "No channel name, creator handle or thumbnail from the scanned channels is readable in any screen capture.",
-      "No product name, client name or person other than the builders appears in any shot.",
-      "The catch line says these are titles and description lines, not checked spoken openings."
+      "The numbers on screen match the run output: 59 outliers, 81 lines, 59 titles and 22 first description lines.",
+      "No channel name, creator name or video title from the scan is readable in the screen capture.",
+      "No product name, company name or person outside the three builders appears in any shot, and Meagan is not in any shot."
     ],
-    "cuts": "0:00-0:03 screen capture of the run output, hook on screen. 0:03-0:12 slow scroll of the outlier list. 0:12-0:20 cut to the saved-lines count, hold on the numbers. 0:20-0:26 over-the-shoulder, builder scrolling the saved lines. 0:26-0:31 back to screen capture for the catch. 0:31-0:38 hold on the final frame while the question is spoken.",
+    "cuts": "0:00 screen capture of the output list, hook on screen. 0:03 cut to a builder at the laptop, saying who we are. 0:08 back to the screen for what an outlier is. 0:15 scroll the saved lines while the numbers are said. 0:26 builder to camera for the doubt. 0:33 hold on the builder for the closing question. 0:38 end.",
     "endings": [
       {
         "label": "",
-        "text": "When you study a channel that works, what do you take and what do you leave alone?",
+        "text": "When you study another channel, where do you draw the line between learning from it and copying it?",
         "when": ""
       }
     ],
-    "first_line": "What do 59 outliers share?",
-    "onscreen_hook": "What do 59 outliers share?",
+    "first_line": "Saving 81 lines, copying zero",
+    "onscreen_hook": "Saving 81 lines, copying zero",
     "onscreen_text": [
-      "0:00 What do 59 outliers share?",
-      "0:05 Outlier: beat its own channel's median upload",
-      "0:13 81 lines saved",
-      "0:16 59 titles, 22 first description lines",
-      "0:21 Shapes to study, never to copy",
-      "0:27 Not checked spoken openings"
+      "0:00 Saving 81 lines, copying zero",
+      "0:08 Outlier: a video that beat its own channel's median",
+      "0:15 59 outliers found",
+      "0:19 59 titles and 22 first description lines",
+      "0:23 Shapes to study, never to copy",
+      "0:28 Titles and description lines, not spoken openings"
     ],
-    "picture": "The intel run output fills the screen, the count 59 readable, a builder's hand on the trackpad.",
-    "script": "What do 59 outliers share? (beat) Our intel step scanned public short-video channels. An outlier is a video that beat its own channel's median upload. The first run found 59 of them. We saved 81 lines from those videos. 59 titles and 22 first description lines. Shapes to study, never to copy. (beat) One catch. These are titles and description lines. We have not checked the spoken openings.",
+    "picture": "Close shot of a laptop screen showing the scan output list, with a hand scrolling through the saved lines.",
+    "script": "Saving 81 lines, copying zero. (to camera) We're three friends building an AI business in public. We scanned public short-video channels for outliers. That's a video that beat its own channel's median upload. Our first run found 59 of them. From those, we saved 81 lines: 59 titles and 22 first description lines. They're shapes to study, never to copy. (beat) Here's what made us doubt it a bit. These are titles and description lines. They're not spoken openings we checked.",
     "shots": {
       "capture": "vertical 9:16, 4K, 30 fps",
-      "framing": "Screen capture of the run output, plus an over-the-shoulder shot of a builder scrolling the results at the laptop. Face not required.",
+      "framing": "Vertical 9:16. Screen capture fills the frame for the scan output shots. Builder shots are medium close-up at the laptop, eye level.",
       "list": [
-        "Close-up: the builder's hand on the trackpad over the run output, count 59 readable, for the opening frame.",
-        "Screen capture: the intel run output listing the outliers, slow scroll.",
-        "Screen capture: the saved lines, with the 81 total readable.",
-        "Screen capture: the split into 59 titles and 22 first description lines.",
-        "Over-the-shoulder: a builder scrolling the saved lines at the laptop.",
-        "Screen capture: a held final frame of the results list, for the closing question."
+        "Screen capture of the intel run output listing the outliers and the saved lines, with the counts visible.",
+        "Builder scrolling the scan output at the laptop, over the shoulder, with channel names blurred or cropped out.",
+        "Builder to camera saying the line about who we are.",
+        "Builder to camera for the doubt about titles and description lines.",
+        "Builder to camera for the closing question, held a beat after the last word."
       ],
-      "location": "The builders' usual work spot, at the laptop."
+      "location": "The team's usual desk with the laptop, no logos or other screens visible."
     }
   }
 }

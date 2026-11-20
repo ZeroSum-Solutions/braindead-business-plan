@@ -1,9 +1,9 @@
 {
-  "actor": "engine verify (verify-20261120T032848Z-56d1)",
+  "actor": "engine verify (verify-20261120T052309Z-5c22)",
   "artefacts": [],
   "blocker": "CODE gate: confirmation review of the final bytes: no Sol transcript on file inside the repo",
   "check_file": "08-audit/checks/A4.py",
-  "checked_at": "2026-11-20T03:28:49Z",
+  "checked_at": "2026-11-20T05:23:48Z",
   "code_gate": {
     "check_sha256": "1266fb188c1e6c75a4d222105337d181fef0cf6d3b6528d563add60fce630ca9",
     "core_ok": false,
@@ -24,7 +24,7 @@
       "output_sha256": "63a274e6119dedccab0218f4fa3ca5aed32d1aeb36105d030d9b559c8421e892",
       "output_tail": "{\n  \"indexed\": 6,\n  \"mismatched\": 0,\n  \"missing\": 0,\n  \"ok\": true,\n  \"problems\": [],\n  \"verified\": 6\n}\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -35,12 +35,12 @@
         "init.defaultBranch=main",
         "init",
         "-q",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a4-git-2g0h_o2q"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a4-git-ha1arejc"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 0.0,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -48,7 +48,7 @@
       "argv": [
         "git",
         "-C",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a4-git-2g0h_o2q",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a4-git-ha1arejc",
         "-c",
         "core.excludesFile=/dev/null",
         "check-ignore",
@@ -67,7 +67,7 @@
       "argv": [
         "git",
         "-C",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a4-git-2g0h_o2q",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a4-git-ha1arejc",
         "-c",
         "core.excludesFile=/dev/null",
         "check-ignore",
@@ -86,7 +86,7 @@
       "argv": [
         "git",
         "-C",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a4-git-2g0h_o2q",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a4-git-ha1arejc",
         "-c",
         "core.excludesFile=/dev/null",
         "check-ignore",
@@ -105,7 +105,7 @@
       "argv": [
         "git",
         "-C",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a4-git-2g0h_o2q",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a4-git-ha1arejc",
         "-c",
         "core.excludesFile=/dev/null",
         "check-ignore",
@@ -130,7 +130,7 @@
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 0.0,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -312,8 +312,8 @@
   "points": 0,
   "proof": "`A/checks/A4.json`",
   "requirement": "The folder map of SPEC 9 exists. `README.md` and `assets/INDEX.json` index every asset by ID and SHA-256. `.gitignore` excludes `data/engine.sqlite`, `assets/raw/`, `assets/renders/` and the private anchors folder. `02-stack/STACK.md` and `04-agents/ROUTING.md` name every tool and model with its fallback.",
-  "run_id": "verify-20261120T032848Z-56d1",
-  "seconds": 0.3,
+  "run_id": "verify-20261120T052309Z-5c22",
+  "seconds": 0.9,
   "status": "fail",
   "weight": 2,
   "would_pass_without_code_gate": true

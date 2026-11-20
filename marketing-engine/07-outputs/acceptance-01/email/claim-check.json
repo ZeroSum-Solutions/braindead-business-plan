@@ -11,11 +11,11 @@
         {
           "claim": "We take the time to understand the people who will experience the space.",
           "id": "C1",
-          "jev_p_supported": 0.97,
+          "jev_p_supported": 0.95,
           "problems": [],
           "sol": {
             "id": "C1",
-            "reason": "The quoted about page contains the exact statement attributed to it.",
+            "reason": "The quote matches the statement attributed to the studio's page.",
             "verdict": "supported"
           },
           "unsourced": false
@@ -23,7 +23,7 @@
         {
           "claim": "We are three friends building a company in public.",
           "id": "C2",
-          "jev_p_supported": 0.91,
+          "jev_p_supported": 0.94,
           "problems": [],
           "sol": {
             "id": "C2",
@@ -33,25 +33,13 @@
           "unsourced": false
         },
         {
-          "claim": "Small businesses can run on agents: they get found, booked and followed up without hiring.",
-          "id": "C5",
-          "jev_p_supported": 0.73,
-          "problems": [],
-          "sol": {
-            "id": "C5",
-            "reason": "The quote supports the full proposition about agents, discovery, booking, follow-up and operating without hiring.",
-            "verdict": "supported"
-          },
-          "unsourced": false
-        },
-        {
           "claim": "We build your site, portfolio and booking, and you approve everything before it goes live.",
           "id": "C3",
-          "jev_p_supported": 0.85,
+          "jev_p_supported": 0.93,
           "problems": [],
           "sol": {
             "id": "C3",
-            "reason": "Both the promised deliverables and approval before going live appear explicitly in the quotes.",
+            "reason": "The quotes support all three deliverables and approval of everything before it goes live.",
             "verdict": "supported"
           },
           "unsourced": false
@@ -69,7 +57,7 @@
           "unsourced": false
         }
       ],
-      "eml_sha256": "3e1e2b788d40fa31b0fffc8fc52f7b597a93ec15cbb1663400e535b76317da42",
+      "eml_sha256": "e2521b745f871849f542926480454340ec329018641b4bab8cf923d02a37a835",
       "sol_model": "gpt-6.1-sol",
       "unsourced": []
     },
@@ -82,7 +70,7 @@
           "problems": [],
           "sol": {
             "id": "C1",
-            "reason": "The about-page quote states exactly that establishing priorities, budgets and expectations early creates clarity.",
+            "reason": "The quoted about page states exactly that establishing priorities, budgets, and expectations early creates clarity.",
             "verdict": "supported"
           },
           "unsourced": false
@@ -94,7 +82,7 @@
           "problems": [],
           "sol": {
             "id": "C2",
-            "reason": "The two quotes explicitly cover building the site, portfolio and booking, plus approval of everything before it goes live.",
+            "reason": "Both the build scope and approval before going live appear explicitly in the quotes.",
             "verdict": "supported"
           },
           "unsourced": false
@@ -132,7 +120,7 @@
           "problems": [],
           "sol": {
             "id": "C1",
-            "reason": "The quote supports both decoration times, the subject, and the home-page attribution.",
+            "reason": "The quote explicitly supports both decoration times, including the subject line's upper limit of one hour per cookie.",
             "verdict": "supported"
           },
           "unsourced": false
@@ -163,7 +151,7 @@
           "problems": [],
           "sol": {
             "id": "C1",
-            "reason": "The quotes specify email ordering and every requested detail, including that photos would be helpful.",
+            "reason": "The quotes explicitly request email orders with the listed event details and say photos would be helpful.",
             "verdict": "supported"
           },
           "unsourced": false
@@ -175,7 +163,7 @@
           "problems": [],
           "sol": {
             "id": "C2",
-            "reason": "The quotes exactly support building the site, portfolio and booking, with approval of everything before it goes live.",
+            "reason": "The quotes explicitly promise the site, portfolio and booking build, with approval of everything before it goes live.",
             "verdict": "supported"
           },
           "unsourced": false
@@ -194,7 +182,7 @@
           "problems": [],
           "sol": {
             "id": "C1",
-            "reason": "The quotes identify Whiskey Crumbs’ In-Person Classes page and include the exact section title Upcoming In-Person Classes.",
+            "reason": "The quotes identify Whiskey Crumbs’ In-Person Classes page and explicitly include the section title Upcoming In-Person Classes.",
             "verdict": "supported"
           },
           "unsourced": false
@@ -213,7 +201,7 @@
           "problems": [],
           "sol": {
             "id": "C1",
-            "reason": "The email sentence matches the quote exactly.",
+            "reason": "The quote states exactly that we build your site, portfolio and booking.",
             "verdict": "supported"
           },
           "unsourced": false
@@ -225,7 +213,7 @@
           "problems": [],
           "sol": {
             "id": "C2",
-            "reason": "The quote supports three founding spots for the first three clients in exchange for a case study.",
+            "reason": "The quote confirms three founding spots for the first three clients, in exchange for a case study.",
             "verdict": "supported"
           },
           "unsourced": false
@@ -240,35 +228,11 @@
         {
           "claim": "We are three friends building a company in public.",
           "id": "C1",
-          "jev_p_supported": 0.91,
+          "jev_p_supported": 0.94,
           "problems": [],
           "sol": {
             "id": "C1",
-            "reason": "The two quotes together support every fact in the sentence.",
-            "verdict": "supported"
-          },
-          "unsourced": false
-        },
-        {
-          "claim": "Small businesses can run on agents: they get found, booked and followed up without hiring.",
-          "id": "C4",
-          "jev_p_supported": 0.73,
-          "problems": [],
-          "sol": {
-            "id": "C4",
-            "reason": "The quote states the full proposition; “we think” adds no stronger promise.",
-            "verdict": "supported"
-          },
-          "unsourced": false
-        },
-        {
-          "claim": "We build the site, portfolio and booking for a small business, and the owner approves everything before it goes live.",
-          "id": "C2",
-          "jev_p_supported": 0.69,
-          "problems": [],
-          "sol": {
-            "id": "C2",
-            "reason": "The quotes support the services, small-business context, and owner approval before anything goes live.",
+            "reason": "The quotes together state that we are three friends building a company in public.",
             "verdict": "supported"
           },
           "unsourced": false
@@ -276,17 +240,17 @@
         {
           "claim": "We have no result to cite yet.",
           "id": "C3",
-          "jev_p_supported": 0.93,
+          "jev_p_supported": 0.94,
           "problems": [],
           "sol": {
             "id": "C3",
-            "reason": "The quote matches the email sentence exactly.",
+            "reason": "The quote explicitly states that we have no result to cite yet.",
             "verdict": "supported"
           },
           "unsourced": false
         }
       ],
-      "eml_sha256": "1fe8fb102866ccddb2ec7d110789d79e00d8c51a4cc5376a61e7c9adf2ac9a41",
+      "eml_sha256": "80f46de6b6facc8358f5e443b27cd2464c6ba0e667419172d69e68bd681bd4fa",
       "sol_model": "gpt-6.1-sol",
       "unsourced": []
     },
@@ -311,7 +275,7 @@
     }
   },
   "totals": {
-    "claims": 20,
+    "claims": 17,
     "pass": true,
     "unsourced": 0
   }

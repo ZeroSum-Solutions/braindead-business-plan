@@ -507,3 +507,18 @@ class TestLegacyPackHashes(unittest.TestCase):
 
     def test_no_pack_row_gives_nothing(self):
         self.assertEqual(core.sealed_pack_hashes(Path("."), self.KEY, []), {})
+
+
+class TurnBudget(unittest.TestCase):
+    """A Read-only judge opens one image per turn at worst; a long film (75 frames) ran opus and grok out of turns."""
+
+    def test_the_budget_grows_with_the_images_and_never_falls_below_the_base(self):
+        from judge import panel
+        self.assertEqual(panel.turn_budget(10, 0), 10)
+        self.assertGreater(panel.turn_budget(10, 75), panel.turn_budget(10, 42))
+        self.assertGreaterEqual(panel.turn_budget(8, 75), 8 + 75 // 6)
+
+    def test_the_claude_arguments_carry_the_budget(self):
+        from judge import panel
+        a = panel.extra_args_for("claude", "frames", 75)
+        self.assertEqual(a[a.index("--max-turns") + 1], str(panel.turn_budget(10, 75)))

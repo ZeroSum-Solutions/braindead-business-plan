@@ -1,0 +1,222 @@
+{
+  "family": "xai",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Start by finding the one workflow that costs you the most time or money, then map where it breaks.",
+          "note": "The heading is the brief's question and this first sentence answers it with no preamble. The next two sentences drift into a service offer, a minor note."
+        },
+        "pacing_structure": {
+          "at": "We do not make changes you have not approved, and the written notes remain yours either way.",
+          "note": "The failure and ownership rules are the new information after the steps. The what-we-do paragraph briefly restates work the list then covers, which is slight padding, not a second page."
+        },
+        "phone_readability": {
+          "at": "1. **Choose the workflow.** We agree with you which process is the costliest, such as quoting, invoicing, scheduling or onboarding new customers.",
+          "note": "The five steps are a real list with short labels. Minor: the opening and the fee paragraph are three or four sentences in one block, still readable."
+        },
+        "truthful_proof": {
+          "at": "Most of the fix usually comes from settings, automations and integrations in tools you already own.",
+          "note": "That frequency has no count, named job, or source. The page does bound the offer: no standard price, fee in writing after review, and no unapproved changes. One unsupported frequency claim."
+        },
+        "visual_continuity": {
+          "at": "What does it cost, and what if it does not work?",
+          "note": "This follows the five steps, and the section answers only cost and failure; the who section then answers only fit. Minor overlap: the what-we-do paragraph previews the steps."
+        },
+        "voice": {
+          "at": "We do not sell software or take a commission from any vendor.",
+          "note": "This is a plain constraint, but the page never names a person, place, or product, so the we stays interchangeable. One defect: anonymous template voice."
+        }
+      },
+      "last_third": "The last third finishes the failure rule and the fit question: if the current tools cannot do it, the owner decides, the notes stay theirs, and the work is for an established firm with software already, not a custom build or a firm with no tools. It does not pitch.",
+      "last_third_at": "It does not suit businesses that want a full custom software build, or those without any existing tools to work with.",
+      "saw": "A question page with a direct opening, a what-we-do section, five numbered steps, cost and failure terms that decline a published price, and a short who-it-suits close.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 3,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Fix one workflow at a time, inside the tools you already have, with no rip and replace.",
+          "note": "The heading is the question and this first sentence answers it. The next sentence only identifies Zero Sum Solutions in Los Angeles, a minor addition in the answer block."
+        },
+        "pacing_structure": {
+          "at": "Every project gets a fixed quote before work starts.",
+          "note": "That sentence appears in the steps introduction and again under the cost heading. The refund and the approval lines still add real terms. One defect: the repeated quote rule."
+        },
+        "phone_readability": {
+          "at": "Only one person knows how the month-end report gets made.",
+          "note": "Those two bullets are short and scannable, and the steps are numbered. Minor: four rule sentences sit in one block above the list."
+        },
+        "truthful_proof": {
+          "at": "if the tests still fail after 10 business days of fixes, that milestone's fee is refunded.",
+          "note": "That is a checkable term, with a named five-hour read-only check, a fixed quote, and Devin Wiggins. Minor gap: Most established businesses already pay for good software is not sourced, and the Friday-to-Tuesday scene is an illustration."
+        },
+        "visual_continuity": {
+          "at": "Why start with a read-only check?",
+          "note": "This section repeats access, the go or no-go, and the quote already placed in the step list, so it does not only answer a new question. Answer, symptoms, and steps do follow in order before that."
+        },
+        "voice": {
+          "at": "Zero Sum looks before it touches.",
+          "note": "A plain operating rule worth keeping, matched later by write access only after approval and by You talk to Devin, who does the work."
+        }
+      },
+      "last_third": "The last third names two real exclusions, then says Devin Wiggins scopes, builds, and tests, that agents do parts of the build only if he checks them, and that the client approves what ships. It ends on accountability, not a pitch.",
+      "last_third_at": "You talk to Devin, who does the work.",
+      "saw": "A page with YAML front matter, a question heading, symptom lines, five numbered steps including a five-hour read-only check and a 10-business-day refund, then cost, fit, and a section naming Devin Wiggins.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 3,
+        "voice": 5
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "In today's fast-paced world, every business owner wants to work smarter, not harder.",
+          "note": "That preamble sits before The short answer is. The heading is a real question and the second sentence does answer it, but the preamble caps opening clarity at 2."
+        },
+        "pacing_structure": {
+          "at": "In today's fast-paced world, every business owner wants to work smarter, not harder.",
+          "note": "That sentence is filler before the answer, and the last line repeats the do-not-buy-new-software rule. The cost section adds the most by refusing a saving figure and listing stop, change by hand, or new software."
+        },
+        "phone_readability": {
+          "at": "Next, we list the software you already pay for and read what each tool can do on your current plan.",
+          "note": "Each step is its own short paragraph. Minor: First, Next, Then, and Last are prose rather than a numbered list, so the sequence is slightly slower to scan."
+        },
+        "truthful_proof": {
+          "at": "we have no measured result here that would support a figure.",
+          "note": "The page refuses a price and a promised saving in that sentence, which is worth keeping as a proof standard. The steps stay mechanisms: watch the work, read the current plan, test with the people who use it."
+        },
+        "visual_continuity": {
+          "at": "Who is this for, and who is not?",
+          "note": "This follows cost and failure, and the paragraphs answer fit then exclusion. Minor: the unheaded last line repeats the opening advice."
+        },
+        "voice": {
+          "at": "This page gives no price and no promised saving.",
+          "note": "That sounds like an editor with a rule, as does the exclusion of a guaranteed result before a review. One defect: the opening work smarter, not harder line is stock template voice."
+        }
+      },
+      "last_third": "The last third finishes fit and three exclusions, including an owner who wants a guaranteed result before any review, then stops on a plain rule not to buy new software first. It does not become a sales pitch.",
+      "last_third_at": "Do not buy new software until you have checked what the current software can do.",
+      "saw": "A question page that opens with a fast-paced-world sentence, then prose steps, a cost section that states no price and no measured saving, fit and exclusion paragraphs, and a one-line close.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 5,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Start by finding the one workflow that costs you the most time or money each week.",
+          "note": "The heading is the question and this first sentence answers it, then says to check current subscriptions. Minor: the paragraph ends by turning to We do that setup with you."
+        },
+        "pacing_structure": {
+          "at": "Book a call and tell us which workflow costs you the most.",
+          "note": "After the fit lists have already said who should proceed, the close adds a call to action and Contact us today with no new fact. The does-not-suit list is where the page adds the most."
+        },
+        "phone_readability": {
+          "at": "You want a fix your team can maintain.",
+          "note": "The suits and does-not-suit bullets are the right form and scan as short lines, and the steps are numbered. Minor: the cost paragraph is four sentences in one block."
+        },
+        "truthful_proof": {
+          "at": "In most cases, you set up the missing steps inside those tools instead of buying new software.",
+          "note": "In most cases has no count or source. The page does not invent a fee or a saving and says the fee is confirmed in writing before work starts. One defect: that frequency claim."
+        },
+        "visual_continuity": {
+          "at": "Ready to start?",
+          "note": "This breaks a sequence that had run from the question through what, steps, cost, and fit. The sections above it each answer their own heading."
+        },
+        "voice": {
+          "at": "Contact us today.",
+          "note": "Ready to start? and Contact us today are stock closers, and the steps use interchangeable map, check, build, and hand-over language. Several template defects."
+        }
+      },
+      "last_third": "The fit lists finish who it suits and who it does not, then the page trails into a sales pitch that says to book a call and contact us today.",
+      "last_third_at": "Contact us today.",
+      "saw": "A question page with a short opening, a what-we-do section, five numbered steps, cost and failure terms, two bullet lists for fit, and a Ready to start close.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 3,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "It is the best solution on the market, and it is revolutionary.",
+          "note": "The heading is a real question and the first sentence does say to rebuild inside tools you own, but the same paragraph adds game-changing, best on the market, and revolutionary. Several defects in the answer."
+        },
+        "pacing_structure": {
+          "at": "Nothing else on the market works this fast. Nothing else makes your existing software feel brand new.",
+          "note": "After the first sentence the page repeats boasts instead of adding operable steps, a supported cost, or a real next action. The ending pitch says the same thing again."
+        },
+        "phone_readability": {
+          "at": "First, we find the workflow that costs you the most. Our approach is so sharp that the culprit becomes obvious almost immediately.",
+          "note": "The steps are one dense boast paragraph rather than a list, and the later blocks are slogan stacks a person cannot scan for facts."
+        },
+        "truthful_proof": {
+          "at": "It is the best solution on the market, and it is revolutionary.",
+          "note": "Unsupported superlatives, plus nothing else on the market works this fast, the return is enormous, and we have never left an owner disappointed, with no source, number, or named case. A viewer would be misled."
+        },
+        "visual_continuity": {
+          "at": "It is not for anyone who enjoys wasted hours, lost handoffs and clunky processes.",
+          "note": "Headings run how, cost, then who, but this does not name a real exclusion, the cost section gives no cost, and the how section repeats the same boast."
+        },
+        "voice": {
+          "at": "deliver a game-changing result that transforms how your team works.",
+          "note": "Game-changing, revolutionary, unstoppable, and best chapter yet are ad slogans. The page does not sound like a source a reader could check."
+        }
+      },
+      "last_third": "The last third dodges who it is not for with a joke that nobody enjoys wasted hours, then trails into a sales pitch that says to take it today and watch the operation come alive.",
+      "last_third_at": "Take it today, and watch your whole operation come alive.",
+      "saw": "A question page that calls the fix game-changing, the best on the market, and revolutionary, then describes steps, cost, and fit in boast language and ends by telling the reader to take it today.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    }
+  },
+  "judge": "grok",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 485.096
+  },
+  "modality": "text",
+  "model": "grok-4.7",
+  "pack_id": "run-aeo-4a21a7b0",
+  "pack_sha256": "1f31e06d87ecdc7df4fef2bdc317ccb1909500081ba5453a2e0f484a40bf8c22",
+  "ranking": [
+    "B",
+    "A",
+    "C",
+    "D",
+    "E"
+  ],
+  "run_id": "judge-20261120T043755Z-c0ee56"
+}

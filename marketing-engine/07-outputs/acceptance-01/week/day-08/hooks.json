@@ -226,6 +226,12 @@
       "type": "question"
     }
   ],
+  "first_round": {
+    "error": "only question hooks passed the gates",
+    "filter_kept": 48,
+    "gate_passed": 1,
+    "generated": 50
+  },
   "gate_passed": 1,
   "gates": [
     {
@@ -233,9 +239,9 @@
       "hype": 0.0,
       "key": "h00",
       "promise": 0.0,
-      "supported": 0.51,
+      "supported": 0.55,
       "text": "Three people, one Monday review.",
-      "two_viewer": 0.31,
+      "two_viewer": 0.32,
       "type": "reveal"
     },
     {
@@ -245,7 +251,7 @@
       "promise": 0.0,
       "supported": 0.94,
       "text": "We rejected the Tuesday meeting.",
-      "two_viewer": 0.3,
+      "two_viewer": 0.29,
       "type": "contrarian"
     },
     {
@@ -253,9 +259,9 @@
       "hype": 0.0,
       "key": "h02",
       "promise": 0.0,
-      "supported": 0.78,
+      "supported": 0.85,
       "text": "Daily note: done, next, stuck.",
-      "two_viewer": 0.13,
+      "two_viewer": 0.15,
       "type": "reveal"
     },
     {
@@ -263,9 +269,9 @@
       "hype": 0.0,
       "key": "h03",
       "promise": 0.0,
-      "supported": 0.95,
+      "supported": 0.96,
       "text": "We log decisions the same day.",
-      "two_viewer": 0.32,
+      "two_viewer": 0.27,
       "type": "reveal"
     },
     {
@@ -273,9 +279,9 @@
       "hype": 0.01,
       "key": "h04",
       "promise": 0.0,
-      "supported": 0.19,
+      "supported": 0.2,
       "text": "Why we rejected Tuesday meetings.",
-      "two_viewer": 0.38,
+      "two_viewer": 0.39,
       "type": "contrarian"
     },
     {
@@ -283,9 +289,9 @@
       "hype": 0.0,
       "key": "h05",
       "promise": 0.0,
-      "supported": 0.37,
+      "supported": 0.34,
       "text": "Our three-person team starts Mondays.",
-      "two_viewer": 0.33,
+      "two_viewer": 0.36,
       "type": "reveal"
     },
     {
@@ -293,49 +299,49 @@
       "hype": 0.01,
       "key": "h06",
       "promise": 0.0,
-      "supported": 0.21,
+      "supported": 0.17,
       "text": "What happens when someone's stuck?",
-      "two_viewer": 0.44,
+      "two_viewer": 0.45,
       "type": "question"
     },
     {
       "held_out": "Jev: not clear to two viewers",
-      "hype": 0.03,
+      "hype": 0.02,
       "key": "h07",
-      "promise": 0.3,
-      "supported": 0.77,
+      "promise": 0.29,
+      "supported": 0.82,
       "text": "We dropped a 100-a-day cap.",
-      "two_viewer": 0.24,
+      "two_viewer": 0.23,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.02,
+      "key": "h08",
+      "promise": 0.21,
+      "supported": 0.86,
+      "text": "We removed the 750-a-cycle cap.",
+      "two_viewer": 0.11,
       "type": "number"
     },
     {
       "held_out": "Jev: not clear to two viewers",
       "hype": 0.01,
-      "key": "h08",
-      "promise": 0.21,
-      "supported": 0.9,
-      "text": "We removed the 750-a-cycle cap.",
-      "two_viewer": 0.09,
-      "type": "number"
-    },
-    {
-      "held_out": "Jev: not clear to two viewers",
-      "hype": 0.0,
       "key": "h09",
-      "promise": 0.14,
-      "supported": 0.78,
+      "promise": 0.19,
+      "supported": 0.8,
       "text": "Our 100-a-day cap wasn't realistic.",
-      "two_viewer": 0.17,
+      "two_viewer": 0.16,
       "type": "confession"
     },
     {
       "held_out": "Jev: not clear to two viewers",
-      "hype": 0.01,
+      "hype": 0.02,
       "key": "h10",
-      "promise": 0.01,
-      "supported": 0.71,
+      "promise": 0.0,
+      "supported": 0.75,
       "text": "No phone calls needed for pilots.",
-      "two_viewer": 0.2,
+      "two_viewer": 0.17,
       "type": "contrarian"
     },
     {
@@ -345,7 +351,7 @@
       "promise": 0.0,
       "supported": 0.94,
       "text": "Monday review, daily note, same-day decisions.",
-      "two_viewer": 0.22,
+      "two_viewer": 0.24,
       "type": "reveal"
     },
     {
@@ -353,9 +359,9 @@
       "hype": 0.01,
       "key": "h12",
       "promise": 0.0,
-      "supported": 0.33,
+      "supported": 0.53,
       "text": "Done, next, stuck: every single day.",
-      "two_viewer": 0.24,
+      "two_viewer": 0.25,
       "type": "relatable"
     },
     {
@@ -363,9 +369,9 @@
       "hype": 0.0,
       "key": "h13",
       "promise": 0.0,
-      "supported": 0.95,
+      "supported": 0.94,
       "text": "Decisions get logged the same day.",
-      "two_viewer": 0.22,
+      "two_viewer": 0.25,
       "type": "reveal"
     },
     {
@@ -373,9 +379,9 @@
       "hype": 0.0,
       "key": "h14",
       "promise": 0.0,
-      "supported": 0.51,
+      "supported": 0.62,
       "text": "How do three people stay aligned?",
-      "two_viewer": 0.56,
+      "two_viewer": 0.59,
       "type": "question"
     },
     {
@@ -383,7 +389,7 @@
       "hype": 0.0,
       "key": "h15",
       "promise": 0.0,
-      "supported": 0.49,
+      "supported": 0.47,
       "text": "Is a Monday review enough?",
       "two_viewer": 0.41,
       "type": "question"
@@ -393,9 +399,9 @@
       "hype": 0.01,
       "key": "h16",
       "promise": 0.0,
-      "supported": 0.7,
+      "supported": 0.71,
       "text": "Would you skip the Tuesday meeting?",
-      "two_viewer": 0.31,
+      "two_viewer": 0.28,
       "type": "question"
     },
     {
@@ -403,9 +409,9 @@
       "hype": 0.0,
       "key": "h17",
       "promise": 0.0,
-      "supported": 0.67,
+      "supported": 0.69,
       "text": "Why we log decisions same-day.",
-      "two_viewer": 0.43,
+      "two_viewer": 0.42,
       "type": "question"
     },
     {
@@ -413,9 +419,9 @@
       "hype": 0.01,
       "key": "h18",
       "promise": 0.0,
-      "supported": 0.89,
+      "supported": 0.91,
       "text": "We don't meet on Tuesdays.",
-      "two_viewer": 0.37,
+      "two_viewer": 0.38,
       "type": "contrarian"
     },
     {
@@ -423,9 +429,9 @@
       "hype": 0.0,
       "key": "h19",
       "promise": 0.0,
-      "supported": 0.72,
+      "supported": 0.73,
       "text": "A meeting rhythm for three people.",
-      "two_viewer": 0.43,
+      "two_viewer": 0.42,
       "type": "reveal"
     },
     {
@@ -433,9 +439,9 @@
       "hype": 0.0,
       "key": "h20",
       "promise": 0.0,
-      "supported": 0.8,
+      "supported": 0.72,
       "text": "We write our check-in daily.",
-      "two_viewer": 0.26,
+      "two_viewer": 0.28,
       "type": "relatable"
     },
     {
@@ -443,9 +449,9 @@
       "hype": 0.01,
       "key": "h21",
       "promise": 0.0,
-      "supported": 0.12,
+      "supported": 0.1,
       "text": "Here's what \"stuck\" looks like.",
-      "two_viewer": 0.42,
+      "two_viewer": 0.39,
       "type": "reveal"
     },
     {
@@ -453,9 +459,9 @@
       "hype": 0.0,
       "key": "h22",
       "promise": 0.0,
-      "supported": 0.14,
+      "supported": 0.24,
       "text": "Every day we name what's stuck.",
-      "two_viewer": 0.31,
+      "two_viewer": 0.3,
       "type": "relatable"
     },
     {
@@ -463,19 +469,19 @@
       "hype": 0.0,
       "key": "h23",
       "promise": 0.0,
-      "supported": 0.74,
+      "supported": 0.76,
       "text": "Our daily note has three parts.",
-      "two_viewer": 0.24,
+      "two_viewer": 0.27,
       "type": "number"
     },
     {
       "held_out": "Jev: not clear to two viewers",
       "hype": 0.01,
       "key": "h24",
-      "promise": 0.02,
-      "supported": 0.35,
+      "promise": 0.01,
+      "supported": 0.39,
       "text": "The Monday review sets our week.",
-      "two_viewer": 0.36,
+      "two_viewer": 0.31,
       "type": "reveal"
     },
     {
@@ -485,7 +491,7 @@
       "promise": 0.0,
       "supported": 0.18,
       "text": "What did you finish yesterday?",
-      "two_viewer": 0.32,
+      "two_viewer": 0.41,
       "type": "relatable"
     },
     {
@@ -493,9 +499,9 @@
       "hype": 0.0,
       "key": "h26",
       "promise": 0.0,
-      "supported": 0.57,
+      "supported": 0.47,
       "text": "What's next, and what's stuck?",
-      "two_viewer": 0.48,
+      "two_viewer": 0.47,
       "type": "question"
     },
     {
@@ -503,9 +509,9 @@
       "hype": 0.0,
       "key": "h27",
       "promise": 0.0,
-      "supported": 0.39,
+      "supported": 0.35,
       "text": "Tell the team what's stuck.",
-      "two_viewer": 0.28,
+      "two_viewer": 0.3,
       "type": "relatable"
     },
     {
@@ -513,29 +519,29 @@
       "hype": 0.01,
       "key": "h28",
       "promise": 0.01,
-      "supported": 0.75,
+      "supported": 0.71,
       "text": "Decide today, log it today.",
-      "two_viewer": 0.36,
+      "two_viewer": 0.35,
       "type": "stakes"
     },
     {
       "held_out": "Jev: not clear to two viewers",
-      "hype": 0.0,
+      "hype": 0.01,
       "key": "h29",
       "promise": 0.0,
-      "supported": 0.51,
+      "supported": 0.56,
       "text": "If it's decided, it's logged.",
       "two_viewer": 0.21,
       "type": "stakes"
     },
     {
       "held_out": "Jev: not clear to two viewers",
-      "hype": 0.11,
+      "hype": 0.09,
       "key": "h30",
       "promise": 0.0,
-      "supported": 0.19,
+      "supported": 0.16,
       "text": "Nobody guesses what we decided.",
-      "two_viewer": 0.19,
+      "two_viewer": 0.22,
       "type": "stakes"
     },
     {
@@ -545,7 +551,7 @@
       "promise": 0.0,
       "supported": 0.98,
       "text": "Cycle review happens every Monday.",
-      "two_viewer": 0.17,
+      "two_viewer": 0.18,
       "type": "reveal"
     },
     {
@@ -553,19 +559,19 @@
       "hype": 0.01,
       "key": "h32",
       "promise": 0.0,
-      "supported": 0.88,
+      "supported": 0.84,
       "text": "We run on a written check-in.",
-      "two_viewer": 0.29,
+      "two_viewer": 0.28,
       "type": "reveal"
     },
     {
       "held_out": "Jev: not clear to two viewers",
-      "hype": 0.14,
+      "hype": 0.15,
       "key": "h33",
       "promise": 0.01,
-      "supported": 0.74,
+      "supported": 0.78,
       "text": "Not one phone call required.",
-      "two_viewer": 0.28,
+      "two_viewer": 0.32,
       "type": "contrarian"
     },
     {
@@ -573,9 +579,9 @@
       "hype": 0.0,
       "key": "h34",
       "promise": 0.0,
-      "supported": 0.81,
+      "supported": 0.83,
       "text": "Every track has a named owner.",
-      "two_viewer": 0.29,
+      "two_viewer": 0.26,
       "type": "reveal"
     },
     {
@@ -583,37 +589,37 @@
       "hype": 0.01,
       "key": "h35",
       "promise": 0.01,
-      "supported": 0.8,
+      "supported": 0.76,
       "text": "Our week starts with a review.",
-      "two_viewer": 0.24,
+      "two_viewer": 0.26,
       "type": "reveal"
     },
     {
       "held_out": "Jev: promise",
-      "hype": 0.21,
+      "hype": 0.24,
       "key": "h36",
-      "promise": 0.83,
-      "supported": 0.38,
+      "promise": 0.71,
+      "supported": 0.33,
       "text": "Was 100 a day ever realistic?",
-      "two_viewer": 0.31,
+      "two_viewer": 0.33,
       "type": "question"
     },
     {
       "held_out": "Jev: not clear to two viewers",
-      "hype": 0.06,
+      "hype": 0.07,
       "key": "h37",
       "promise": 0.01,
-      "supported": 0.08,
+      "supported": 0.17,
       "text": "Log it, or argue it twice.",
-      "two_viewer": 0.34,
+      "two_viewer": 0.36,
       "type": "stakes"
     },
     {
       "held_out": "Jev: not clear to two viewers",
       "hype": 0.09,
       "key": "h38",
-      "promise": 0.02,
-      "supported": 0.1,
+      "promise": 0.01,
+      "supported": 0.08,
       "text": "Three people can't afford surprises.",
       "two_viewer": 0.37,
       "type": "stakes"
@@ -622,30 +628,30 @@
       "held_out": "Jev: not clear to two viewers",
       "hype": 0.01,
       "key": "h39",
-      "promise": 0.0,
-      "supported": 0.37,
+      "promise": 0.01,
+      "supported": 0.26,
       "text": "I check one board daily.",
-      "two_viewer": 0.17,
+      "two_viewer": 0.22,
       "type": "relatable"
     },
     {
       "held_out": "Jev: not clear to two viewers",
-      "hype": 0.01,
+      "hype": 0.0,
       "key": "h40",
       "promise": 0.0,
-      "supported": 0.83,
+      "supported": 0.86,
       "text": "Our board shows done, next, stuck.",
-      "two_viewer": 0.34,
+      "two_viewer": 0.32,
       "type": "reveal"
     },
     {
       "held_out": "Jev: not clear to two viewers",
-      "hype": 0.05,
+      "hype": 0.04,
       "key": "h41",
-      "promise": 0.0,
-      "supported": 0.34,
+      "promise": 0.01,
+      "supported": 0.32,
       "text": "Write the status instead of meeting.",
-      "two_viewer": 0.33,
+      "two_viewer": 0.34,
       "type": "contrarian"
     },
     {
@@ -653,9 +659,9 @@
       "hype": 0.04,
       "key": "h42",
       "promise": 0.01,
-      "supported": 0.65,
+      "supported": 0.62,
       "text": "Daily notes, not Tuesday meetings.",
-      "two_viewer": 0.25,
+      "two_viewer": 0.24,
       "type": "contrarian"
     },
     {
@@ -663,9 +669,9 @@
       "hype": 0.05,
       "key": "h43",
       "promise": 0.01,
-      "supported": 0.34,
+      "supported": 0.31,
       "text": "Monday decides, the board remembers.",
-      "two_viewer": 0.22,
+      "two_viewer": 0.21,
       "type": "reveal"
     },
     {
@@ -673,9 +679,9 @@
       "hype": 0.01,
       "key": "h44",
       "promise": 0.01,
-      "supported": 0.65,
+      "supported": 0.58,
       "text": "Pilots and collections run by email.",
-      "two_viewer": 0.12,
+      "two_viewer": 0.11,
       "type": "reveal"
     },
     {
@@ -683,29 +689,29 @@
       "hype": 0.03,
       "key": "h45",
       "promise": 0.0,
-      "supported": 0.85,
+      "supported": 0.8,
       "text": "Text and email, no phone calls.",
-      "two_viewer": 0.23,
+      "two_viewer": 0.22,
       "type": "contrarian"
     },
     {
       "held_out": "Jev: not clear to two viewers",
-      "hype": 0.02,
+      "hype": 0.03,
       "key": "h46",
       "promise": 0.01,
-      "supported": 0.21,
+      "supported": 0.24,
       "text": "Where does a three-person team start?",
-      "two_viewer": 0.41,
+      "two_viewer": 0.44,
       "type": "question"
     },
     {
       "held_out": "Jev: not clear to two viewers",
-      "hype": 0.14,
+      "hype": 0.11,
       "key": "h47",
-      "promise": 0.02,
-      "supported": 0.17,
+      "promise": 0.04,
+      "supported": 0.19,
       "text": "Our decisions never wait until Monday.",
-      "two_viewer": 0.27,
+      "two_viewer": 0.29,
       "type": "reveal"
     }
   ],
@@ -730,6 +736,7 @@
       "text": "How do three people stay aligned?"
     }
   ],
+  "question_kept": "no statement hook passed the gates in two rounds",
   "retrieved": [
     {
       "hook_id": "hok_a7c65991b954be747d4c",
@@ -769,7 +776,7 @@
   ],
   "scroll_check": {
     "pick": 0,
-    "reason": "I would not stop for a generic alignment question with none of the actual rhythm in it, and I would still trust them because it does not overclaim.",
+    "reason": "I would not stop for “How do three people stay aligned?” — it is a bland ops question with no stake or week-one result — but I would still trust them, because it matches the idea and does not overclaim.",
     "scores": [
       2.0
     ]

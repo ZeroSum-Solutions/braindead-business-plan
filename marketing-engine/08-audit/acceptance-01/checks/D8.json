@@ -1,9 +1,9 @@
 {
-  "actor": "engine verify (verify-20261120T032859Z-870e)",
+  "actor": "engine verify (verify-20261120T052309Z-5c22)",
   "artefacts": [],
   "blocker": "CODE gate: 08-audit/checks/D8.py changed since its Sol review (record 65a1bacdbb3f, now e785ab8c2aca)",
   "check_file": "08-audit/checks/D8.py",
-  "checked_at": "2026-11-20T03:39:19Z",
+  "checked_at": "2026-11-20T05:36:50Z",
   "code_gate": {
     "check_sha256": "e785ab8c2acadb2893e79c8d6c32ad0c47e935eea9f4274363bc71481420dca0",
     "core_ok": false,
@@ -17,7 +17,7 @@
       "argv": [
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
         "--root",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d8-retime-2twidxp2",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d8-retime-zey5sjjz",
         "cut",
         "revise",
         "--day",
@@ -25,10 +25,10 @@
         "--note",
         "use L3-t3"
       ],
-      "output_sha256": "41865420068164c0b0f0784d5668c8f8bdee4b8ffa4c279763b2012f9a84d6d2",
-      "output_tail": "son\n  ok   rules.staged           a rehearsal is staged by design and is marked not postable; 7/7 script\n  ok   rules.ai_person        p=0.15\n  ok   sensitive.hits         0 unmasked, 0 masked over 44 frames (44 OCR'd, 8 Jev-checked)\n  ok   sensitive.file         761b8be5b008\n  ok   sensitive.coverage     44 of 44 frames OCR'd; at least 41 needed\n  ok   sensitive.jev          8 of 8 frames; 8 frames, highest p(secret) 0.38\n  ok   sensitive.excerpts     0 residual hits over 43 frames (43 OCR'd, 8 Jev)\n  HUM  sensitive.human_tick   pending: no ledger given\n  needs a person: sensitive.human_tick\n",
+      "output_sha256": "7d5dda068387dd0ded68a4886be759ee16a0071c6b2058dae0b141415f9c5e05",
+      "output_tail": "son\n  ok   rules.staged           a rehearsal is staged by design and is marked not postable; 7/7 script\n  ok   rules.ai_person        p=0.10\n  ok   sensitive.hits         0 unmasked, 0 masked over 44 frames (44 OCR'd, 8 Jev-checked)\n  ok   sensitive.file         907732d8ecd3\n  ok   sensitive.coverage     44 of 44 frames OCR'd; at least 41 needed\n  ok   sensitive.jev          8 of 8 frames; 8 frames, highest p(secret) 0.33\n  ok   sensitive.excerpts     0 residual hits over 43 frames (43 OCR'd, 8 Jev)\n  HUM  sensitive.human_tick   pending: no ledger given\n  needs a person: sensitive.human_tick\n",
       "rc": 0,
-      "secs": 170.5,
+      "secs": 138.6,
       "timed_out": false,
       "truncated": false
     },
@@ -36,7 +36,7 @@
       "argv": [
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
         "--root",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d8-retime-2twidxp2",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d8-retime-zey5sjjz",
         "cut",
         "revise",
         "--day",
@@ -44,10 +44,10 @@
         "--note",
         "restore the word at 00:08"
       ],
-      "output_sha256": "966b89b8e0e4d308204e6a9b09423632ebd42fb4b46fcdd4fdc396a2079a73f8",
-      "output_tail": "son\n  ok   rules.staged           a rehearsal is staged by design and is marked not postable; 7/7 script\n  ok   rules.ai_person        p=0.08\n  ok   sensitive.hits         0 unmasked, 0 masked over 45 frames (45 OCR'd, 8 Jev-checked)\n  ok   sensitive.file         b61a68adac04\n  ok   sensitive.coverage     45 of 45 frames OCR'd; at least 43 needed\n  ok   sensitive.jev          8 of 8 frames; 8 frames, highest p(secret) 0.29\n  ok   sensitive.excerpts     0 residual hits over 42 frames (42 OCR'd, 7 Jev)\n  HUM  sensitive.human_tick   pending: no ledger given\n  needs a person: sensitive.human_tick\n",
+      "output_sha256": "8c441381839ab2c029b52a35cf3d827d096039d4ea33093eb359641126636e39",
+      "output_tail": "son\n  ok   rules.staged           a rehearsal is staged by design and is marked not postable; 7/7 script\n  ok   rules.ai_person        p=0.08\n  ok   sensitive.hits         0 unmasked, 0 masked over 45 frames (45 OCR'd, 8 Jev-checked)\n  ok   sensitive.file         3ccbe84a3e19\n  ok   sensitive.coverage     45 of 45 frames OCR'd; at least 43 needed\n  ok   sensitive.jev          8 of 8 frames; 8 frames, highest p(secret) 0.35\n  ok   sensitive.excerpts     0 residual hits over 42 frames (42 OCR'd, 7 Jev)\n  HUM  sensitive.human_tick   pending: no ledger given\n  needs a person: sensitive.human_tick\n",
       "rc": 0,
-      "secs": 157.5,
+      "secs": 138.2,
       "timed_out": false,
       "truncated": false
     },
@@ -55,16 +55,16 @@
       "argv": [
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
         "--root",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d8-retime-2twidxp2",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d8-retime-zey5sjjz",
         "cut",
         "recover",
         "--day",
         "01"
       ],
-      "output_sha256": "639e1554a5ef2bb405ba7f343664ef370bc161765a40ebd4921dedcc445bd0d5",
-      "output_tail": " file reads only\",\n    \"schema\": \"replay-v1\",\n    \"stored_edl_sha256\": \"71e7acc68edcd89fd714462f13a4cf5e59de1a2488916d3ab33ffa974191b3b6\",\n    \"version\": 3\n  },\n  \"ok\": true,\n  \"replay\": {\n    \"decodes\": true,\n    \"duration_s\": 22.566667,\n    \"exit\": 0,\n    \"files_in_out_dir\": [\n      \"final-9x16.mp4\"\n    ],\n    \"partials_left\": [],\n    \"reference_duration_s\": 22.566667,\n    \"same_bytes_as_pack_final\": false,\n    \"seconds\": 45.9,\n    \"sha256\": \"cae787107abfb5b4bf7f77ab51e50fe232c2d1d2c0e2598318e94991de982eb7\",\n    \"staging_dir_left\": false\n  },\n  \"schema\": \"recovery-test-v1\",\n  \"version\": 3\n}\n",
+      "output_sha256": "f70be43ce964be590317ba6d3ad8350051a092eeafbcdf48b168a42a21b7b264",
+      "output_tail": " file reads only\",\n    \"schema\": \"replay-v1\",\n    \"stored_edl_sha256\": \"71e7acc68edcd89fd714462f13a4cf5e59de1a2488916d3ab33ffa974191b3b6\",\n    \"version\": 3\n  },\n  \"ok\": true,\n  \"replay\": {\n    \"decodes\": true,\n    \"duration_s\": 22.566667,\n    \"exit\": 0,\n    \"files_in_out_dir\": [\n      \"final-9x16.mp4\"\n    ],\n    \"partials_left\": [],\n    \"reference_duration_s\": 22.566667,\n    \"same_bytes_as_pack_final\": false,\n    \"seconds\": 34.9,\n    \"sha256\": \"a999a1fb009b48bcc7f4e3fd6bf9610da6a8bb587b30a4d70cfb583e4c862c86\",\n    \"staging_dir_left\": false\n  },\n  \"schema\": \"recovery-test-v1\",\n  \"version\": 3\n}\n",
       "rc": 0,
-      "secs": 64.4,
+      "secs": 55.8,
       "timed_out": false,
       "truncated": false
     },
@@ -86,10 +86,10 @@
         "-rA",
         "03-pipelines/cut/tests"
       ],
-      "output_sha256": "784a3455334b7cc723f2bb7eacdac49374cf52bb23107ebaf3439a7969f0ac2c",
-      "output_tail": "ipelines/cut/tests/test_review_fixes.py::HdrRefusal::test_swap_footage_refuses_hdr\nPASSED 03-pipelines/cut/tests/test_review_fixes.py::MaskExtent::test_mask_covers_the_hit_in_time_and_space\nPASSED 03-pipelines/cut/tests/test_review_fixes.py::VerifyPack::test_a_missing_file_fails\nPASSED 03-pipelines/cut/tests/test_review_fixes.py::VerifyPack::test_a_tick_written_into_redactions_is_refused\nPASSED 03-pipelines/cut/tests/test_review_fixes.py::VerifyPack::test_changed_byte_in_any_file_fails\nPASSED 03-pipelines/cut/tests/test_review_fixes.py::VerifyPack::test_intact_pack_verifies\n53 passed in 2.66s\n",
+      "output_sha256": "69401fffcbb9beefc2a72622d5fd6a1732ee3a18c2ed66de36d0aa41de195bb2",
+      "output_tail": "ipelines/cut/tests/test_review_fixes.py::HdrRefusal::test_swap_footage_refuses_hdr\nPASSED 03-pipelines/cut/tests/test_review_fixes.py::MaskExtent::test_mask_covers_the_hit_in_time_and_space\nPASSED 03-pipelines/cut/tests/test_review_fixes.py::VerifyPack::test_a_missing_file_fails\nPASSED 03-pipelines/cut/tests/test_review_fixes.py::VerifyPack::test_a_tick_written_into_redactions_is_refused\nPASSED 03-pipelines/cut/tests/test_review_fixes.py::VerifyPack::test_changed_byte_in_any_file_fails\nPASSED 03-pipelines/cut/tests/test_review_fixes.py::VerifyPack::test_intact_pack_verifies\n53 passed in 2.70s\n",
       "rc": 0,
-      "secs": 2.9,
+      "secs": 3.0,
       "timed_out": false,
       "truncated": false
     }
@@ -307,17 +307,17 @@
       "ok": true
     },
     {
-      "detail": "exit 0; wall 170.5 s (pipeline says 170.3); new final True; change shown True; pack verifies True; base intact True",
+      "detail": "exit 0; wall 138.6 s (pipeline says 138.3); new final True; change shown True; pack verifies True; base intact True",
       "name": "v2 made by `engine cut revise` in a scratch root in 600 s or less, timed by this check (limit 600 s): the L3 take in edl.json is the one asked for (L3-t3) and the take list differs from the base; new pack verifies, v1 untouched, a new file",
       "ok": true
     },
     {
-      "detail": "exit 0; wall 157.5 s (pipeline says 157.3); new final True; change shown True; pack verifies True; base intact True",
+      "detail": "exit 0; wall 138.1 s (pipeline says 137.9); new final True; change shown True; pack verifies True; base intact True",
       "name": "v3 made by `engine cut revise` in a scratch root in 300 s or less, timed by this check (limit 300 s): the restore point was added to edl.json settings.restore_src; new pack verifies, v2 untouched, a new file",
       "ok": true
     },
     {
-      "detail": "exit 0; wall 64.4 s; killed after 17.1 s, final after kill False; replay files ['final-9x16.mp4']; edl identical True",
+      "detail": "exit 0; wall 55.8 s; killed after 19.2 s, final after kill False; replay files ['final-9x16.mp4']; edl identical True",
       "name": "kill-and-replay re-run here in a scratch root: a render killed with SIGKILL leaves no final, the replay gives one canonical file that decodes, same EDL, no model call (recovery-test.json written by this run)",
       "ok": true
     },
@@ -331,8 +331,8 @@
   "points": 0,
   "proof": "`O/day01/v1/`, `O/day01/v2/`, `A/checks/D8.json`",
   "requirement": "Review pack complete: all files in SPEC 3.4 P4. `review.html` runs offline and lets a reviewer replay 2 s either side of each cut, see IG and TikTok overlay crops, read the nine rules, and enter \"restore the word at 00:12\". A change request produces `v2` in 10 minutes or less (a one-caption change in 5 or less), v1 stays intact, and the v1 approval fails on v2. Unfamiliar-reviewer test: proof shot, rights line and both captions found in 90 s or less (timed record). A killed render replays to one canonical file.",
-  "run_id": "verify-20261120T032859Z-870e",
-  "seconds": 396.0,
+  "run_id": "verify-20261120T052309Z-5c22",
+  "seconds": 336.0,
   "status": "fail",
   "waiting_for": "a reviewer who did not build the pack, plus a second person with a stopwatch: D8-timed-review (see 08-audit/acceptance-01/decisions.jsonl)",
   "waiting_on_person": true,

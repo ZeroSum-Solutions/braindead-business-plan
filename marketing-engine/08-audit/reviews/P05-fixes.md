@@ -41,3 +41,8 @@ Regression tests (new): `06-templates/video/daily-v1/_tests/test_build.py` (61 t
 - Phone screenshots of Instagram and TikTok with the overlay (B4). Status `adopted_pending_phone_confirmation`; D7 stays blocked.
 - Real phone footage (`build.py swap-footage CLIP --kind phone`), human panel scoring of the stills, the Lyondisplay licence (spend).
 - Not run: the Jev frame check. Only OCR gates and my own review of the rendered frames back the visual check.
+
+## Round 2 (fix loop cluster 3): W1 block positions
+
+- W1 (block positions hardcoded in CSS). Closed with a test, not a refactor. `06-templates/motion/_tests/test_content_bands.py` reads the settled frames (50, 75, 100 percent) of all 12 blocks and counts bright text pixels (luminance above 150; the blue glow orb stays below about 70) outside `safe-zones.json adopted.content_bands`. 12 pass; worst case is 1 anti-aliased pixel (hook-title, end-question), tolerance 40. A block that drifts out of the band now fails the test. The CSS still holds the numbers; the JSON is enforced against rendered output, and `hyperframes check` still guards the platform overlays.
+- B4 stays open: a phone screenshot of the Instagram and TikTok overlay is a person item.

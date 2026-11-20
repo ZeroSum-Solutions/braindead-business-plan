@@ -67,7 +67,7 @@
           "name": "Where do the hours usually go?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Most established businesses already pay for good software, and the work falls in the gaps between it. An enquiry arrives on Friday afternoon, and nobody answers it until Tuesday. Bookings live in one app and invoices in another, so someone types them in twice. Only one person knows how the month-end report gets made."
+            "text": "Most established businesses already pay for good software, and the work falls in the gaps between it. An enquiry arrives on Friday afternoon, and nobody answers it until Tuesday. Bookings live in one app and invoices in another. Someone types them in twice."
           }
         },
         {
@@ -75,7 +75,7 @@
           "name": "What does the fix look like, step by step?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "There are five steps, and access is checked before any promise. First comes a free 30-minute call with Devin. Next is a read-only feasibility check: five hours of work on your own systems, with a live sample, a written go or no-go and a fixed quote."
+            "text": "There are five steps, and access is checked before any promise. Every project gets a fixed quote before work starts, and the read-only check ends with a written go or no-go. You and Devin agree the tests the workflow must pass before it is built. You approve each step before it starts."
           }
         },
         {
@@ -83,7 +83,7 @@
           "name": "Why start with a read-only check?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Zero Sum looks before it touches. Read-only access comes first, and write access comes only for a build you approved. If your software blocks access during the check, the work stops there and you get the reason in writing. The check also gives you a written go or no-go and a fixed quote."
+            "text": "Zero Sum looks before it touches. Read-only access comes first, and write access comes only for a build you approved. If your software blocks access during the check, the work stops there and you get the reason in writing. The proposal says what Zero Sum can see."
           }
         },
         {
@@ -91,15 +91,15 @@
           "name": "What does it cost in time and money?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The aim is a working first workflow within four weeks. Dates depend on access to your systems and are set in your quote. Every project gets a fixed quote before work starts. Hosting, model usage and software are billed at cost and disclosed before signing."
+            "text": "The aim is a working first workflow within four weeks. Dates depend on access to your systems and are set in your quote. Every project gets a fixed quote before work starts. The read-only check is paid at signing and counts toward the fee."
           }
         },
         {
           "@type": "Question",
-          "name": "Who is this not a fit for?",
+          "name": "Who is this for, and who is it not for?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It is not a fit if you want to replace all your software at once. It is not a fit if you want a fixed price for the whole business before anyone has looked at it. If your software will not allow outside access, the feasibility check finds that out before any build starts."
+            "text": "Zero Sum fixes the costliest workflow in an established business first, inside the software the business already pays for. It is not a fit if you want to replace all your software at once. It is not a fit if you want a fixed price for the whole business before anyone has looked at it."
           }
         },
         {

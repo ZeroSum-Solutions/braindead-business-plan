@@ -5,9 +5,7 @@
     "ending_known": true,
     "ending_type": "stakes",
     "event": "evt_2cad4b1532ae2a7c4ca6",
-    "evidence": [
-      "human: build record `marketing-engine/08-audit/reviews/P01-fixes.md` in the working tree (not pushed yet)"
-    ],
+    "evidence": [],
     "format": "short",
     "pillar": "build",
     "target_seconds": 40
@@ -15,54 +13,64 @@
   "lint_rounds": [
     {
       "errors": [
-        "S11.2: rule 2: a result, ranking or time-to-result promise ('top')"
+        "S01: front matter is missing `evidence`",
+        "S15: `## Shots` puts Meagan in the picture on Day 2; she is on camera only on Day 1 and Day 66"
       ],
       "round": 0
     },
     {
-      "errors": [],
+      "errors": [
+        "S01: front matter is missing `evidence`"
+      ],
       "round": 1
+    },
+    {
+      "errors": [
+        "S01: front matter is missing `evidence`"
+      ],
+      "round": 2
     }
   ],
   "sections": {
-    "caption": "A second AI found 14 problems in our first engine code. We checked every one before we fixed it.",
+    "caption": "A second AI reviewed our first engine code and found 14 problems. We checked every one before we fixed it.",
     "check_before_posting": [
-      "No product, company, model or tool name is visible in the findings list, the code or the test run.",
-      "The numbers on screen match the script: 14 problems, 8 blockers, 95 passing.",
-      "Meagan does not appear in any shot."
+      "Evidence E01 (2026-11-19) matches every number spoken and on screen: 14 problems, 8 blockers, 95 tests passing.",
+      "The findings list on screen shows 14 problems and 8 blockers, matching the script.",
+      "The test run on screen shows 95 passing.",
+      "No model, product or company name is visible in any screen capture."
     ],
-    "cuts": "0:00 findings list, hard open on the hook. 0:05 close on the blocker count. 0:10 builder at the computer opening a finding. 0:15 code and finding side by side. 0:21 hold on the list, all 14 marked fixed. 0:25 test run scrolling. 0:29 test count lands on 95 passing. 0:33 back to the builder for the last lines and the ending.",
+    "cuts": "0:00 findings list, hard open on the hook. 0:03 friend to camera for who we are. 0:09 findings list, scroll to the blockers. 0:15 builder at the laptop checking a finding against the code. 0:21 quick cuts through three more checks. 0:26 test run finishing at 95 passing. 0:31 same friend to camera for the last line and the ending.",
     "endings": [
       {
         "label": "",
-        "text": "Tomorrow, we explain why we reversed our call to never sell the canvas.",
-        "when": "Always. The next topic is known from the plan."
+        "text": "Tomorrow we explain why we reversed our call to never sell the canvas. Would you have reversed it?",
+        "when": ""
       }
     ],
     "first_line": "A second AI found 14 problems.",
     "onscreen_hook": "A second AI found 14 problems.",
     "onscreen_text": [
       "0:00 A second AI found 14 problems",
-      "0:05 8 of them were blockers",
-      "0:15 Each one checked against the code",
-      "0:21 All 14 real, all 14 fixed",
-      "0:29 95 tests passing"
+      "0:09 8 were blockers",
+      "0:15 We checked each one against the code",
+      "0:22 All 14 real, all 14 fixed",
+      "0:26 95 tests passing"
     ],
-    "picture": "Screen capture of the review findings list, with the number 14 in large type above it.",
-    "script": "A second AI found 14 problems. It was reviewing our first engine code. Eight of the 14 were blockers. We did not take its word for it. (Cut to the builder at the computer.) We checked each one against the code. All 14 were real. So we fixed all 14. (Cut to the test run.) After that, the engine's tests went to 95 passing. A second reviewer catches what the first pass misses. But we still check every claim.",
+    "picture": "Close shot of a laptop screen showing a list of 14 review findings, with one blocker highlighted.",
+    "script": "A second AI found 14 problems. We're three friends building an AI business in public. (cut to friend to camera) It was reviewing the first code for our engine. Eight of the 14 were blockers. Honestly, that number surprised us. So we didn't take its word for it. (cut to laptop) We checked each one against the code. All 14 were real. All 14 got fixed. And the engine's tests went to 95 passing. A second reviewer caught what we missed. And we still checked every claim it made.",
     "shots": {
       "capture": "vertical 9:16, 4K, 30 fps",
-      "framing": "Screen capture full frame for the findings list and the test run. Builder at the computer, chest up, screen glow on the face, a little off center.",
+      "framing": "Screen capture for the findings and the test run; one of the builders chest-up at eye level for the intro and ending.",
       "list": [
-        "Screen capture: the review findings list, scrolled slowly, with the count of 14 visible.",
-        "Screen capture: the 8 blockers highlighted or filtered in the list.",
-        "Builder at the computer opening a finding.",
-        "Over-the-shoulder shot of the code and the finding side by side.",
-        "Screen capture: the findings list with all 14 marked fixed.",
-        "Screen capture: the test run, ending on the 95 passing line.",
-        "Builder looking at the camera for the last lines and the ending."
+        "Screen capture of the review findings list, one blocker highlighted",
+        "Builder to camera saying who we are",
+        "Screen capture scrolling to the 8 blockers",
+        "Builder at the laptop checking a finding against the code",
+        "Quick cuts of three more findings being checked",
+        "Screen capture of the test run finishing at 95 passing",
+        "Same builder to camera for the last line and the closing question"
       ],
-      "location": "The team's usual workspace, at the computer."
+      "location": "The team's usual workspace, at the laptop."
     }
   }
 }

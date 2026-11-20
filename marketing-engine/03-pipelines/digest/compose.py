@@ -41,7 +41,7 @@ def pick_aeo(cands: list[dict], facts: list[dict], *, handle, runner=None, n: in
             "For each pick write: changed = one plain sentence of what changed, using only what the headline says (no facts "
             "from memory); for_us = one plain sentence on what it means for OUR site: when a site fact below relates "
             "(a missing file, a missing markup type), name the one check or change we could make this week; use only the site "
-            "facts below, and write 'No action for us yet.' only when no fact relates; site_check = the check name from the site facts it relates to, or null. "
+            "facts below. When no fact relates, still say in one plain sentence what the change means for a site like ours and why we do nothing this week; site_check = the check name from the site facts it relates to, or null. "
             "No hype words, no exclamation marks.\n"
             f"Our site facts:\n{site}\n\n"
             'Reply as JSON: {"picks":[{"key":"A1","changed":"...","for_us":"...","site_check":"file:/llms.txt"}]}\n\n'
@@ -62,6 +62,34 @@ def pick_aeo(cands: list[dict], facts: list[dict], *, handle, runner=None, n: in
         except judge.JudgeError:
             pass
     return picks[:n]
+
+
+def explain_no_action(aeo: list[dict], facts: list[dict], *, handle, runner=None) -> list[dict]:
+    """Replace a bare "No action for us yet." with one plain sentence on what the change means for a site like ours.
+    Uses only the headline and the site facts; an answer that fails the text checks leaves the old line in place."""
+    bare = [a for a in aeo if a["for_us"].strip().rstrip(".").lower() == "no action for us yet"]
+    if not bare:
+        return aeo
+    site = "\n".join(f'- {f["text"]}' for f in facts) or "- no site check on file"
+    lines = [f'{a["key"]} | {sanitize.prompt_text(a["title"])} | {a["changed"]}' for a in bare]
+    prompt = (
+        "Each line below is a reported change in how AI search works that needs no change on our site this week. For each, write ONE plain "
+        "sentence (30 words at most) for the team: what the change means for a site like ours, and why we do nothing this week. Use only the "
+        "headline text and our site facts; add no number, claim or event that is not there; do not start with 'No action'. No hype words, "
+        "no exclamation marks.\n"
+        f"Our site facts:\n{site}\n\n"
+        'Reply as JSON: {"notes":[{"key":"A1","for_us":"..."}]}\n\n' + sanitize.fence("changes", lines))
+    try:
+        val = judge.claude_json(prompt, model=judge.SONNET, handle=handle, step="aeo-no-action", runner=runner, pipeline=PIPE)
+    except judge.JudgeError:
+        return aeo
+    notes = {n.get("key"): sanitize.clean(n.get("for_us"), 260) for n in ((val.get("notes") if isinstance(val, dict) else val) or [])
+             if isinstance(n, dict)}
+    for a in bare:
+        t = notes.get(a["key"])
+        if t and "!" not in t and not sanitize.flags(t):
+            a["for_us"] = t
+    return aeo
 
 
 # ---- ideas ------------------------------------------------------------------------------------------

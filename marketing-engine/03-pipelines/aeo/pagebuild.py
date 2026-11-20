@@ -17,7 +17,7 @@ page.md layout (strict, so lint can check it):
     ## A question that ends with a question mark?
     The direct answer: one paragraph of 40 to 60 words.
 
-    Optional detail: paragraphs and "- " bullets.
+    Optional detail: paragraphs, "- " bullets and "1. " numbered steps.
 
 The Organization entity is one object shared by every page (same @id); see org.json in this folder.
 """
@@ -78,10 +78,25 @@ def _inline(text: str) -> str:
     return t
 
 
+_NUM_ITEM = re.compile(r"^\s*\d{1,2}\.\s+")
+
+
+def list_items(b: str) -> tuple[str, list[str]] | None:
+    """('ul' | 'ol', item texts) when every line of the block is a bullet or a numbered step, else None."""
+    lines = b.splitlines()
+    if lines and all(ln.lstrip().startswith("- ") for ln in lines):
+        return "ul", [ln.lstrip()[2:] for ln in lines]
+    if lines and all(_NUM_ITEM.match(ln) for ln in lines):
+        return "ol", [_NUM_ITEM.sub("", ln, count=1) for ln in lines]
+    return None
+
+
 def _block(b: str) -> str:
     lines = b.splitlines()
-    if all(ln.lstrip().startswith("- ") for ln in lines):
-        return "<ul>" + "".join(f"<li>{_inline(ln.lstrip()[2:])}</li>" for ln in lines) + "</ul>"
+    got = list_items(b)
+    if got:
+        tag, items = got
+        return f"<{tag}>" + "".join(f"<li>{_inline(t)}</li>" for t in items) + f"</{tag}>"
     return f"<p>{_inline(' '.join(lines))}</p>"
 
 

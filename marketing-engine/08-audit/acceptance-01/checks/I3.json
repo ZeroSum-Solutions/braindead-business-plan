@@ -1,9 +1,9 @@
 {
-  "actor": "engine verify (verify-20261120T030230Z-dca9)",
+  "actor": "engine verify (verify-20261120T052309Z-5c22)",
   "artefacts": [],
   "blocker": "CODE gate: 08-audit/checks/I3.py changed since its Sol review (record 49aef4dc95c8, now 0dfd6d1b153e)",
   "check_file": "08-audit/checks/I3.py",
-  "checked_at": "2026-11-20T03:21:24Z",
+  "checked_at": "2026-11-20T05:43:09Z",
   "code_gate": {
     "check_sha256": "0dfd6d1b153eceb0c9fea93f7f53308f5d341be3eb9ee94ba3f4488d0271675d",
     "core_ok": false,
@@ -31,10 +31,10 @@
         "-rA",
         "08-audit/gate-tests/b3"
       ],
-      "output_sha256": "10c1997b1906c0879334f1ad1031910fb9eba63a8b4e252d79ecffc9451fc43d",
-      "output_tail": "echeck::test_missing_message_is_refused\nPASSED 08-audit/gate-tests/b3/test_b3_identity.py::LiveCarrierRecheck::test_no_verifier_is_refused_fail_closed\nPASSED 08-audit/gate-tests/b3/test_b3_identity.py::LiveCarrierRecheck::test_reader_error_is_refused\nPASSED 08-audit/gate-tests/b3/test_b3_identity.py::LiveCarrierRecheck::test_rehearsal_never_asks_slack\nPASSED 08-audit/gate-tests/b3/test_b3_identity.py::LiveCarrierRecheck::test_unchanged_message_passes\nPASSED 08-audit/gate-tests/b3/test_b3_identity.py::LiveCarrierRecheck::test_verifier_exception_is_refused\n55 passed, 19 subtests passed in 0.34s\n",
+      "output_sha256": "9d6347dfdb7efce2a623eff10251fb22092287f64f3f6de954ff4e9abf6adfb5",
+      "output_tail": "echeck::test_missing_message_is_refused\nPASSED 08-audit/gate-tests/b3/test_b3_identity.py::LiveCarrierRecheck::test_no_verifier_is_refused_fail_closed\nPASSED 08-audit/gate-tests/b3/test_b3_identity.py::LiveCarrierRecheck::test_reader_error_is_refused\nPASSED 08-audit/gate-tests/b3/test_b3_identity.py::LiveCarrierRecheck::test_rehearsal_never_asks_slack\nPASSED 08-audit/gate-tests/b3/test_b3_identity.py::LiveCarrierRecheck::test_unchanged_message_passes\nPASSED 08-audit/gate-tests/b3/test_b3_identity.py::LiveCarrierRecheck::test_verifier_exception_is_refused\n55 passed, 19 subtests passed in 0.78s\n",
       "rc": 0,
-      "secs": 0.5,
+      "secs": 1.0,
       "timed_out": false,
       "truncated": false
     }
@@ -78,7 +78,7 @@
   "points": 0,
   "proof": "`A/decisions.jsonl`",
   "requirement": "Human \"would post as is\" score of 4 or 5 per example type, signed by the named person (videos: Devin and one of Alex or Meagan; AEO: Meagan; email: the ZAB-55 approver, Devin until it settles). Both complete films played with sound at phone size. The record is a human message in `A/decisions.jsonl`; the gate tests prove a model cannot write it.",
-  "run_id": "verify-20261120T030230Z-dca9",
+  "run_id": "verify-20261120T052309Z-5c22",
   "seconds": 0.8,
   "status": "fail",
   "waiting_for": "Devin and Alex or Meagan; Meagan for AEO: I3-video-devin; I3-video-second; I3-aeo; I3-email (see 08-audit/acceptance-01/decisions.jsonl)",

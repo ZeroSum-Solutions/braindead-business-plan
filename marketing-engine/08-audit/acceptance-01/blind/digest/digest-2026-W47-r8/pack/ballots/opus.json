@@ -1,0 +1,222 @@
+{
+  "family": "anthropic",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Your Update for the Week",
+          "note": "Generic title and intro; it names no finding and gives no reason this week matters."
+        },
+        "pacing_structure": {
+          "at": "For our site: update the relevant page.",
+          "note": "The same line repeats three times; the issue is all padding, with no strongest item first."
+        },
+        "phone_readability": {
+          "at": "Save time with curated research",
+          "note": "The lines are short and scannable, but they hold nothing to read."
+        },
+        "truthful_proof": {
+          "at": "Hook: [hook]. Why it worked: clear value",
+          "note": "Every item is a placeholder with no real source, figure or name, and the same stock reason repeats five times."
+        },
+        "visual_continuity": {
+          "at": "Signals From the Last Two Weeks",
+          "note": "It follows the brief's section order, but nothing links one item to another because there is no content."
+        },
+        "voice": {
+          "at": "We remain committed to helping the team",
+          "note": "Corporate filler with no judgment on what matters."
+        }
+      },
+      "last_third": "It ends on ten identical placeholder ideas and a stock thank-you line, so it has run out of steam.",
+      "last_third_at": "Thank you for reading. We remain committed",
+      "saw": "A template digest whose five sections hold only bracketed placeholders such as [hook], [count] and [link], set between a generic intro and a thank-you sign-off.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 1,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "This issue says that videos opening on a real result are doing best in our space",
+          "note": "States the issue's two findings and why they matter this week; a dated title."
+        },
+        "pacing_structure": {
+          "at": "Answer engines quote the first direct answer on a page.",
+          "note": "A good lead-then-action rhythm in the AI search section, but the empty outlier and term data leave a hollow middle."
+        },
+        "phone_readability": {
+          "at": "Clips are getting shorter.",
+          "note": "One-line items that scan in seconds, though there are no bold leads."
+        },
+        "truthful_proof": {
+          "at": "[Term one]: [count] searches a month.",
+          "note": "Counts and terms are placeholders and the links are example.com, so nothing can be checked."
+        },
+        "visual_continuity": {
+          "at": "Capture the error and the repair. Fits signal 2.",
+          "note": "Each idea names the signal, outlier or change it comes from, so the issue holds one thread."
+        },
+        "voice": {
+          "at": "We should open each page with a one-sentence answer.",
+          "note": "Some editorial direction, but it is thin and never says which idea matters most or why."
+        }
+      },
+      "last_third": "The ranked ideas stay tied to earlier items through the end, but their evidence links are placeholders.",
+      "last_third_at": "A comment turned into a video.",
+      "saw": "A complete five-section digest with a clear thesis, short items and ideas mapped to signals, but its hooks, terms and counts are placeholders and every link points to example.com.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "In today's fast-paced world",
+          "note": "A stock intro; it names no finding for this week. The known defect caps this at 2."
+        },
+        "pacing_structure": {
+          "at": "Copy the structure, never the words.",
+          "note": "Uniform advice paragraphs with no lead, detail and so-what rhythm, and no strongest item first."
+        },
+        "phone_readability": {
+          "at": "Look at the videos in your space that did far better",
+          "note": "Each section is a dense paragraph of six or more sentences, which is a wall of text on a phone."
+        },
+        "truthful_proof": {
+          "at": "Note the counts behind each term and the direction they are moving.",
+          "note": "It describes method instead of giving any count, source or name."
+        },
+        "visual_continuity": {
+          "at": "This issue covers the main areas to watch this week",
+          "note": "It follows the section order, but as a how-to list, not an issue with a thread."
+        },
+        "voice": {
+          "at": "Choose fewer topics, back each one with a source",
+          "note": "It has a point of view, but it is generic advice, not judgment on this week's events."
+        }
+      },
+      "last_third": "The editor's note gives sound general advice on discipline but no decision for this week.",
+      "last_third_at": "The common thread is discipline.",
+      "saw": "Five prose paragraphs of general advice on how to find outliers, signals, terms, AI search changes and ideas, plus an editor's note, with no actual items, figures or links.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "The Most Game-Changing Edition Yet",
+          "note": "The hype title and 'best field guide on the market' break the brief's rules and tell the reader nothing about this week."
+        },
+        "pacing_structure": {
+          "at": "It is pure gold.",
+          "note": "Every item ends in the same superlative, so there is no ranking or rhythm."
+        },
+        "phone_readability": {
+          "at": "Short, honest videos beat polished ones every time.",
+          "note": "Short lines scan fast, but they are empty claims."
+        },
+        "truthful_proof": {
+          "at": "The top term is exploding and is the biggest opportunity this week.",
+          "note": "It names no term and gives no count or link; every claim is unsupported."
+        },
+        "visual_continuity": {
+          "at": "Film the full build from blank screen to launch.",
+          "note": "The sections are in order, but the ideas do not connect to any signal or term."
+        },
+        "voice": {
+          "at": "A simple refresh makes our site unstoppable.",
+          "note": "This is hype, not editorial judgment, and it misleads the reader."
+        }
+      },
+      "last_third": "It closes on a superlative claim with no evidence and runs out of substance.",
+      "last_third_at": "Every one of these ideas is built to win",
+      "saw": "A digest in the required sections, filled with hype claims ('game-changing', 'unstoppable', 'revolutionary'), with no sources, names, counts or links.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Videos that promise a concrete, hands-on result beat their channels' usual views this week",
+          "note": "Leads with the finding and why it matters; 'AI search keeps drawing attention' is the vague part."
+        },
+        "pacing_structure": {
+          "at": "Watch AI in developer workflows first, since 13 independent sources point to it",
+          "note": "Each section has a takeaway line, then items, then detail, with the strongest item ranked first."
+        },
+        "phone_readability": {
+          "at": "Temporary threads in Google's AI Mode change how Google handles a user's session inside AI Mode",
+          "note": "Bold leads help, but many sub-bullets are long, clause-heavy sentences that are slow to read on a phone."
+        },
+        "truthful_proof": {
+          "at": "168,372 views against 4,189",
+          "note": "Specific, checkable figures with a watch link. Minor note: the 'search terms' are Hacker News story counts (disclosed), and signals show only two links each."
+        },
+        "visual_continuity": {
+          "at": "Start with idea 1, the Jasper check, because it ties our own site to the fastest-rising term",
+          "note": "The ideas draw on the terms, signals and site check above, and each section opens with a summary line."
+        },
+        "voice": {
+          "at": "so we leave the site as it is this week",
+          "note": "A clear editorial call to do nothing when a change does not touch us; this is a line worth keeping as a reference."
+        }
+      },
+      "last_third": "It ends with concrete ranked ideas and an honest methods note that flags the unapproved creator watchlist, so it stays useful to the end.",
+      "last_third_at": "The creator watchlist behind the outliers is still a proposal",
+      "saw": "A dated digest with five named outlier videos and their view multiples, five signals with source counts and links, five Hacker News rise-score terms with query links, three AEO changes checked against the team's own site, ten ranked ideas with footage and evidence, and a methods note.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 3,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 5
+      }
+    }
+  },
+  "judge": "opus",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 43.5
+  },
+  "modality": "text",
+  "model": "claude-opus-5-5",
+  "pack_id": "run-digest-0a53aba7",
+  "pack_sha256": "602b4d0955fca5f5e8c241305953d2bfbef13ac84d530d56c9d7d36a00a1c601",
+  "ranking": [
+    "E",
+    "B",
+    "C",
+    "D",
+    "A"
+  ],
+  "run_id": "judge-20261120T040911Z-51b150"
+}

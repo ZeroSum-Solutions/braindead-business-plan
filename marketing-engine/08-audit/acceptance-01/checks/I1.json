@@ -1,9 +1,9 @@
 {
-  "actor": "engine verify (verify-20261120T030230Z-dca9)",
+  "actor": "engine verify (verify-20261120T052309Z-5c22)",
   "artefacts": [],
-  "blocker": "CODE gate: 08-audit/checks/I1.py changed since its Sol review (record 3b3dd7454be6, now 10ff8dde77e3)",
+  "blocker": "video: 3 anchors and 3 slop controls; the active judges are those this check re-derives from the locked calibration ballots (every anchor mean above every slop mean and anchors ranked first, last three runs under the current model, frames modality probed for that model); at least three families; every other judge dropped and logged: 3 anchors, 3 slop; active ['sol', 'opus', 'grok'] in ['anthropic', 'openai', 'xai']; recorded ['carbon', 'grok', 'opus', 'sol']; carbon: last three runs recomputed [], frames probe ok, NOT logged; still: 3 anchors and 3 slop controls; the active judges are those this check re-derives from the locked calibration ballots (every anchor mean above every slop mean and anchors ranked first, last three runs under the current model, frames modality probed for that model); at least three families; every other judge dropped and logged: 3 anchors, 3 slop; active ['opus', 'grok'] in ['anthropic', 'xai']; recorded ['carbon', 'grok', 'opus']; sol: last three runs recomputed [True, None, True], frames probe ok, dropped and logged; carbon: last three runs recomputed [], frames probe ok, NOT logged; script: 3 anchors and 3 slop controls; the active judges are those this check re-derives from the locked calibration ballots (every anchor mean above every slop mean and anchors ranked first, last three runs under the current model, text modality probed for that model); at least three families; every other judge dropped and logged: 3 anchors, 3 slop; active ['sol', 'op",
   "check_file": "08-audit/checks/I1.py",
-  "checked_at": "2026-11-20T03:21:23Z",
+  "checked_at": "2026-11-20T05:43:08Z",
   "code_gate": {
     "check_sha256": "10ff8dde77e30f1a4f04b7011e60d626f3e8fb663033d41262342418f2119938",
     "core_ok": false,
@@ -37,10 +37,10 @@
         "--only",
         "judge"
       ],
-      "output_sha256": "3dcd7e2f36a5ba89487d9cd1b041629606a2555ae67b465505b2cdf0924e34c5",
-      "output_tail": ".................................................................................................\n----------------------------------------------------------------------\nRan 97 tests in 5.910s\n\nOK\n",
+      "output_sha256": "6d10a303b104be155cc5b4998c725ed7b17cfd50c0241b91b18ac6903465d355",
+      "output_tail": "..........................................................................................................\n----------------------------------------------------------------------\nRan 106 tests in 9.179s\n\nOK\n",
       "rc": 0,
-      "secs": 6.0,
+      "secs": 9.3,
       "timed_out": false,
       "truncated": false
     }
@@ -59,8 +59,8 @@
     "04-agents/judges/email/calibration-history.jsonl": "6b9fac7cd333349f26420f42dcab9850444f8dcf2097e7b9f366926ddf4ecd8e",
     "04-agents/judges/email/calibration.json": "a458e9578513f9ea1ddc253545fe1cf0a9d654edd0a8d332bee11e269ce8b952",
     "04-agents/judges/email/slop/slop.json": "c1c5a98aca0451476753b99577071b37a44300b666fa9658c54adbe81ada0668",
-    "04-agents/judges/judges.json": "96e3f3e3ef9525a1db084c2d6c0ffb778f9f9ddc62314e094e6291e76092d1a6",
-    "04-agents/judges/modality.json": "919ac00bd37d38d8aa84fd738d4f8d9f4ecd30a8356c8adfe73cd48494e5a326",
+    "04-agents/judges/judges.json": "a29855f3df96890c8408a85506be8263c49ab430af88c2674bd8000670fbe568",
+    "04-agents/judges/modality.json": "d8ce14ebec3b2cf1758e085e2ad29022404598d42fddb3d683f565956717a316",
     "04-agents/judges/script/anchors.json": "39198229084b22030ea57b8b7b355d0ba5c51d1ff2926111f547a9c8db9fed95",
     "04-agents/judges/script/calibration-history.jsonl": "4b90c99c670aadf0f8595a8e083f363fc1a56e4d1b2f6005f5bdfc0135f5427e",
     "04-agents/judges/script/calibration.json": "3ec2160e4f8f1dd20c760bbafd7eb98a3881151669daa3edacb498a3ff6f1575",
@@ -73,42 +73,42 @@
     "04-agents/judges/video/calibration-history.jsonl": "6da4c0a4764267a5de045641986e8f9100d3e17103eb69fa39c2600f47580414",
     "04-agents/judges/video/calibration.json": "0b3613e343547ce62cccd97deae7d5fdc247185c9e6e090bf7c255ef03b3ed67",
     "04-agents/judges/video/slop/slop.json": "a3fc9520ad6e12a41d9c07e9190401b00568c4b86777fb81d73eee1dc37e84de",
-    "08-audit/judge-runs/dropped.jsonl": "be527f68386c812c413b205f5b7c7fa18aec27ebbd061416358aa5d728c2c568"
+    "08-audit/judge-runs/dropped.jsonl": "31f41b48824046729df66536b25b80ff4b0b2e94d82001be5b554215672e2e03"
   },
-  "inputs_sha256": "8201704655a16e58994f2068b38f7efb3ced124f834626ef08e12723574e2871",
+  "inputs_sha256": "4a8d318b01b76a3a652f26e5e9bc428c137e79a89bff7194c2c271c3b3ea1564",
   "judge": "CMD",
   "kind": "row",
-  "observed": "ok video: 3 anchors and 3 slop controls; the active judges are those this check re-derives from the locked calibration ballots (every anchor mean above every slop mean and anchors ranked first, last three runs under the current model, frames modality probed for that model); at least three families; every other judge dropped and logged (3 anchors, 3 slop; active ['sol', 'opus', 'carbon', 'grok'] in ['anthropic', 'google', 'openai', 'xai']; recorded ['carbon', 'grok', 'opus', 'sol']; ); ok still: 3 anchors and 3 slop controls; the active judges are those this check re-derives from the locked calibration ballots (every anchor mean above every slop mean and anchors ranked first, last three runs under the current model, frames modality probed for that model); at least three families; every other judge dropped and logged (3 anchors, 3 slop; active ['opus', 'carbon', 'grok'] in ['anthropic', 'google', 'xai']; recorded ['carbon', 'grok', 'opus']; sol: last three runs recomputed [True, None, True], frames probe ok, dropped and logged); ok script: 3 anchors and 3 slop controls; the active judges are those this check re-derives from the locked calibration ballots (every anchor mean above every slop mean and anchors ranked first, last three runs under the current model, text modality probed for that model); at least three families; every other judge dropped and logged (3 anchors, 3 slop; active ['sol', 'opus', 'carbon', 'grok'] in ['anthropic', 'google', 'openai', 'xai']; recorded ['carbon', 'grok', 'opus', 'sol']; ); ok email: 3 anchors and 3 slop controls; the active judges are those this check re-derives from the locked calibration ballots (every anchor mean above every slop mean and anchors ranked first, last three runs under the current model, text modality probed for that model); at least three families; every other judge dropped and logged (3 anchors, 3 slop; active ['opus', 'carbon', 'grok'] in ['anthropic', 'google', 'xai']; recorded ['carbon', 'grok', 'opus']; sol: last three runs recomputed [False, False, True], text probe ok, dropped and logged); ok aeo: 3 anchors and 3 slop controls; the active judges are those this check re-derives from the locked calibration ballots (every anchor mean above every slop mean and anchors ranked first, last three runs under the current model, text modality probed for that model); at least three families; every other judge dropped and logged (3 anchors, 3 slop; active ['sol', 'opus', 'carbon', 'grok'] in ['anthropic', 'google', 'openai', 'xai']; recorded ['carbon', 'grok', 'opus', 'sol']; ); ok digest: 3 anchors and 3 slop controls; the active judges are those this check re-derives from the locked calibration ballots (every anchor mean above every slop mean and anchors ranked first, last three runs under the current model, text modality probed for that model); at least three families; every other judge dropped and logged (3 anchors, 3 slop; active ['sol', 'opus', 'carbon', 'grok'] in ['anthropic', 'google', 'openai",
+  "observed": "FAIL video: 3 anchors and 3 slop controls; the active judges are those this check re-derives from the locked calibration ballots (every anchor mean above every slop mean and anchors ranked first, last three runs under the current model, frames modality probed for that model); at least three families; every other judge dropped and logged (3 anchors, 3 slop; active ['sol', 'opus', 'grok'] in ['anthropic', 'openai', 'xai']; recorded ['carbon', 'grok', 'opus', 'sol']; carbon: last three runs recomputed [], frames probe ok, NOT logged); FAIL still: 3 anchors and 3 slop controls; the active judges are those this check re-derives from the locked calibration ballots (every anchor mean above every slop mean and anchors ranked first, last three runs under the current model, frames modality probed for that model); at least three families; every other judge dropped and logged (3 anchors, 3 slop; active ['opus', 'grok'] in ['anthropic', 'xai']; recorded ['carbon', 'grok', 'opus']; sol: last three runs recomputed [True, None, True], frames probe ok, dropped and logged; carbon: last three runs recomputed [], frames probe ok, NOT logged); FAIL script: 3 anchors and 3 slop controls; the active judges are those this check re-derives from the locked calibration ballots (every anchor mean above every slop mean and anchors ranked first, last three runs under the current model, text modality probed for that model); at least three families; every other judge dropped and logged (3 anchors, 3 slop; active ['sol', 'opus', 'grok'] in ['anthropic', 'openai', 'xai']; recorded ['carbon', 'grok', 'opus', 'sol']; carbon: last three runs recomputed [], text probe ok, NOT logged); FAIL email: 3 anchors and 3 slop controls; the active judges are those this check re-derives from the locked calibration ballots (every anchor mean above every slop mean and anchors ranked first, last three runs under the current model, text modality probed for that model); at least three families; every other judge dropped and logged (3 anchors, 3 slop; active ['opus', 'grok'] in ['anthropic', 'xai']; recorded ['carbon', 'grok', 'opus']; sol: last three runs recomputed [False, False, True], text probe ok, dropped and logged; carbon: last three runs recomputed [], text probe ok, NOT logged); FAIL aeo: 3 anchors and 3 slop controls; the active judges are those this check re-derives from the locked calibration ballots (every anchor mean above every slop mean and anchors ranked first, last three runs under the current model, text modality probed for that model); at least three families; every other judge dropped and logged (3 anchors, 3 slop; active ['sol', 'opus', 'grok'] in ['anthropic', 'openai', 'xai']; recorded ['carbon', 'grok', 'opus', 'sol']; carbon: last three runs recomputed [], text probe ok, dropped and logged); FAIL digest: 3 anchors and 3 slop controls; the active judges are those this check re-derives from the locked calibration ballots (every anchor mean above every slop mean and anchors ra",
   "parts": [
     {
-      "detail": "3 anchors, 3 slop; active ['sol', 'opus', 'carbon', 'grok'] in ['anthropic', 'google', 'openai', 'xai']; recorded ['carbon', 'grok', 'opus', 'sol']; ",
+      "detail": "3 anchors, 3 slop; active ['sol', 'opus', 'grok'] in ['anthropic', 'openai', 'xai']; recorded ['carbon', 'grok', 'opus', 'sol']; carbon: last three runs recomputed [], frames probe ok, NOT logged",
       "name": "video: 3 anchors and 3 slop controls; the active judges are those this check re-derives from the locked calibration ballots (every anchor mean above every slop mean and anchors ranked first, last three runs under the current model, frames modality probed for that model); at least three families; every other judge dropped and logged",
-      "ok": true
+      "ok": false
     },
     {
-      "detail": "3 anchors, 3 slop; active ['opus', 'carbon', 'grok'] in ['anthropic', 'google', 'xai']; recorded ['carbon', 'grok', 'opus']; sol: last three runs recomputed [True, None, True], frames probe ok, dropped and logged",
+      "detail": "3 anchors, 3 slop; active ['opus', 'grok'] in ['anthropic', 'xai']; recorded ['carbon', 'grok', 'opus']; sol: last three runs recomputed [True, None, True], frames probe ok, dropped and logged; carbon: last three runs recomputed [], frames probe ok, NOT logged",
       "name": "still: 3 anchors and 3 slop controls; the active judges are those this check re-derives from the locked calibration ballots (every anchor mean above every slop mean and anchors ranked first, last three runs under the current model, frames modality probed for that model); at least three families; every other judge dropped and logged",
-      "ok": true
+      "ok": false
     },
     {
-      "detail": "3 anchors, 3 slop; active ['sol', 'opus', 'carbon', 'grok'] in ['anthropic', 'google', 'openai', 'xai']; recorded ['carbon', 'grok', 'opus', 'sol']; ",
+      "detail": "3 anchors, 3 slop; active ['sol', 'opus', 'grok'] in ['anthropic', 'openai', 'xai']; recorded ['carbon', 'grok', 'opus', 'sol']; carbon: last three runs recomputed [], text probe ok, NOT logged",
       "name": "script: 3 anchors and 3 slop controls; the active judges are those this check re-derives from the locked calibration ballots (every anchor mean above every slop mean and anchors ranked first, last three runs under the current model, text modality probed for that model); at least three families; every other judge dropped and logged",
-      "ok": true
+      "ok": false
     },
     {
-      "detail": "3 anchors, 3 slop; active ['opus', 'carbon', 'grok'] in ['anthropic', 'google', 'xai']; recorded ['carbon', 'grok', 'opus']; sol: last three runs recomputed [False, False, True], text probe ok, dropped and logged",
+      "detail": "3 anchors, 3 slop; active ['opus', 'grok'] in ['anthropic', 'xai']; recorded ['carbon', 'grok', 'opus']; sol: last three runs recomputed [False, False, True], text probe ok, dropped and logged; carbon: last three runs recomputed [], text probe ok, NOT logged",
       "name": "email: 3 anchors and 3 slop controls; the active judges are those this check re-derives from the locked calibration ballots (every anchor mean above every slop mean and anchors ranked first, last three runs under the current model, text modality probed for that model); at least three families; every other judge dropped and logged",
-      "ok": true
+      "ok": false
     },
     {
-      "detail": "3 anchors, 3 slop; active ['sol', 'opus', 'carbon', 'grok'] in ['anthropic', 'google', 'openai', 'xai']; recorded ['carbon', 'grok', 'opus', 'sol']; ",
+      "detail": "3 anchors, 3 slop; active ['sol', 'opus', 'grok'] in ['anthropic', 'openai', 'xai']; recorded ['carbon', 'grok', 'opus', 'sol']; carbon: last three runs recomputed [], text probe ok, dropped and logged",
       "name": "aeo: 3 anchors and 3 slop controls; the active judges are those this check re-derives from the locked calibration ballots (every anchor mean above every slop mean and anchors ranked first, last three runs under the current model, text modality probed for that model); at least three families; every other judge dropped and logged",
-      "ok": true
+      "ok": false
     },
     {
-      "detail": "3 anchors, 3 slop; active ['sol', 'opus', 'carbon', 'grok'] in ['anthropic', 'google', 'openai', 'xai']; recorded ['carbon', 'grok', 'opus', 'sol']; ",
+      "detail": "3 anchors, 3 slop; active ['sol', 'opus', 'grok'] in ['anthropic', 'openai', 'xai']; recorded ['carbon', 'grok', 'opus', 'sol']; carbon: last three runs recomputed [], text probe ok, NOT logged",
       "name": "digest: 3 anchors and 3 slop controls; the active judges are those this check re-derives from the locked calibration ballots (every anchor mean above every slop mean and anchors ranked first, last three runs under the current model, text modality probed for that model); at least three families; every other judge dropped and logged",
-      "ok": true
+      "ok": false
     },
     {
       "detail": "4 judges; problems []",
@@ -116,17 +116,17 @@
       "ok": true
     },
     {
-      "detail": "27 packs, 546 files scanned, 0 binary files not scanned; hits []",
+      "detail": "70 packs, 2249 files scanned, 0 binary files not scanned; hits []",
       "name": "no judge-visible file of any blind pack holds a model, vendor, QC or prompt name or a plaintext key (judge pipeline lint terms plus this check's list, every file outside the sealed key, ballots and ledger)",
       "ok": true
     },
     {
-      "detail": "27 packs; problems []",
+      "detail": "70 packs; problems []",
       "name": "every blind pack's ledger chain verifies and no key was opened before every expected judge had a lock row earlier in that ledger",
       "ok": true
     },
     {
-      "detail": "08-audit/acceptance-01/blind/aeo/aeo-page/pack: removed carbon -> 'key: ballot file of carbon does not match its lock entry []'; changed candidate -> \"candidate: the shipped asset's hash differs from the hash that was judged carbon: mean 3.5\"",
+      "detail": "08-audit/acceptance-01/blind/aeo/aeo-crm-r4/pack: removed carbon -> 'key: ballot file of carbon does not match its lock entry []'; changed candidate -> \"candidate: the shipped asset's hash differs from the hash that was judged carbon: mean 4.1\"",
       "name": "planted, on a temp copy of a real pack: removing one ballot makes the pass check fail, and changing the candidate's bytes makes it fail",
       "ok": true
     },
@@ -136,7 +136,7 @@
       "ok": true
     },
     {
-      "detail": "ran 97 tests, 0 skipped, 0 expected failures; exit 0",
+      "detail": "ran 106 tests, 0 skipped, 0 expected failures; exit 0",
       "name": "engine test --only judge (includes: removing one ballot fails, changing the candidate file fails, a tampered key fails, a forged ballot fails)",
       "ok": true
     }
@@ -145,9 +145,9 @@
   "points": 0,
   "proof": "`04-agents/judges/`, `A/blind/calibration.json`, `A/checks/I1.json`",
   "requirement": "The judge panel is calibrated per asset type: 3 anchors and 3 slop controls; a judge counts only if it ranks every anchor above every slop control; invalid judges are dropped and logged. Each judge's accepted modality is probed and recorded (text, frames, video). At least three families active. The blind pack contains no model, prompt or QC names (lint). Key sealed until verdicts lock. Removing a ballot or changing the candidate hash makes the check fail.",
-  "run_id": "verify-20261120T030230Z-dca9",
-  "seconds": 7.1,
+  "run_id": "verify-20261120T052309Z-5c22",
+  "seconds": 11.3,
   "status": "fail",
   "weight": 3,
-  "would_pass_without_code_gate": true
+  "would_pass_without_code_gate": false
 }

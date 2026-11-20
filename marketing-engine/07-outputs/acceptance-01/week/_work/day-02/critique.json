@@ -2,75 +2,84 @@
   "critique": {
     "day": 2,
     "merged": {
-      "accepted": [
-        {
-          "applied_text": "We checked the review, too.",
-          "finding": "f3",
-          "from": "sol"
-        },
-        {
-          "applied_text": "We checked the review, too.",
-          "finding": "f2",
-          "from": "carbon"
-        },
-        {
-          "applied_text": "0:00 findings list, hard open on the hook. 0:05 close on the blocker count. 0:11 builder at the computer opening a finding. 0:13 code and finding side by side. 0:15 hold on the list, all 14 marked fixed. 0:18 test run scrolling. 0:21 test count lands on 95 passing. 0:22 back to the builder for the last line and the ending, through 0:30.",
-          "finding": "f4",
-          "from": "carbon"
-        }
-      ],
+      "accepted": [],
       "merged_by": "claude-opus-5-5",
-      "reason": "The hook, the build facts and tomorrow's-stakes ending are all supported and stay; only the unsupported general closing lines were replaced and the timeline was retimed to fit a 30-second read.",
+      "reason": "I removed the unsupported reaction and 'missed' claims and the status word, aligned the cut cues and the phone-only shots, and kept the supported hook and the day's tomorrow-stakes ending.",
       "rejected": [
         {
-          "finding": "f1",
+          "finding": "f3",
           "from": "sol",
-          "reason": "Sol confirms E01 supports the hook. The edit rule allows a hook change only when the FACTS do not support it. The house rule's 'result' sits with price, income and ranking as a sales-outcome ban. A verified count of review findings is a fact of the build, not a sales result."
-        },
-        {
-          "finding": "f2",
-          "from": "sol",
-          "reason": "Sol confirms the FACTS support the 8 blockers, the 14 real findings, the 14 fixes and the 95 passing tests. These are build facts from E01, not a sales result. Removing them would also leave the kept hook without a payoff."
-        },
-        {
-          "finding": "f4",
-          "from": "sol",
-          "reason": "The day's ending type is tomorrow's stakes, and the editor must keep it. The next topic comes from the plan, as the ending's 'when' field states. It is not a claim from E01. The rushed close is fixed another way: the two closing lines are cut to one five-word line, and the cuts are retimed."
-        },
-        {
-          "finding": "f5",
-          "from": "sol",
-          "reason": "The numbers on screen are FACTS-supported build facts that match the kept script. The 'results' rationale is rejected for the same reason as f1 and f2. The timings are updated under carbon f4 instead."
-        },
-        {
-          "finding": "f6",
-          "from": "sol",
-          "reason": "Sol confirms E01 supports the caption. It states build facts, not a banned sales result, and it matches the kept hook."
-        },
-        {
-          "finding": "f7",
-          "from": "sol",
-          "reason": "The house rules allow film-only details in the shots. The script states that all 14 were fixed, so a list that shows them as fixed matches a FACTS-supported outcome. Names are already covered by check_before_posting."
+          "reason": "the merged text failed `engine script lint` (S01; S15), so the linted draft stands"
         },
         {
           "finding": "f8",
           "from": "sol",
-          "reason": "The quoted text does not appear anywhere in this sheet, so there is nothing to change."
+          "reason": "the merged text failed `engine script lint` (S01; S15), so the linted draft stands"
         },
         {
-          "finding": "f1",
+          "finding": "f2",
           "from": "carbon",
-          "reason": "The editor must keep the day's ending type, which is tomorrow's stakes. Changing it to a question breaks that rule. The next topic comes from the plan, as the 'when' field states, and the house rules allow tomorrow's stakes as an ending."
+          "reason": "the merged text failed `engine script lint` (S01; S15), so the linted draft stands"
         },
         {
           "finding": "f3",
           "from": "carbon",
-          "reason": "The capture spec does not require a phone, and screen capture is a valid film-only method. Visible names are already covered by check_before_posting. The proposed fix is also cut off in the middle of shot 2."
+          "reason": "the merged text failed `engine script lint` (S01; S15), so the linted draft stands"
+        },
+        {
+          "finding": "f4",
+          "from": "carbon",
+          "reason": "the merged text failed `engine script lint` (S01; S15), so the linted draft stands"
         },
         {
           "finding": "f5",
           "from": "carbon",
-          "reason": "The hook is supported by the FACTS. The edit rule allows a hook change only for unsupported claims, not for clarity. The second line answers 'in what' within about three seconds. A phone picture is not required by the capture spec."
+          "reason": "the merged text failed `engine script lint` (S01; S15), so the linted draft stands"
+        },
+        {
+          "finding": "f7",
+          "from": "carbon",
+          "reason": "the merged text failed `engine script lint` (S01; S15), so the linted draft stands"
+        },
+        {
+          "finding": "f1",
+          "from": "sol",
+          "reason": "The house rules require this identity line within the first two spoken lines, and the fix is the same words, so nothing changes."
+        },
+        {
+          "finding": "f2",
+          "from": "sol",
+          "reason": "Carbon f2 already removes the unsupported reaction; this fix would repeat the existing line \"We checked each one against the code.\""
+        },
+        {
+          "finding": "f4",
+          "from": "sol",
+          "reason": "The 'result' ban sits with price, income, ranking and guarantee as outcome claims; 14 fixed and 95 tests passing are E01 build facts and the thread of the video."
+        },
+        {
+          "finding": "f5",
+          "from": "sol",
+          "reason": "Carbon f3 already replaces the unsupported 'caught what we missed' line; a shot-pointing line does not fit the close."
+        },
+        {
+          "finding": "f6",
+          "from": "sol",
+          "reason": "The editor must keep the day's ending type (tomorrow's stakes); the fix swaps it for a different ending type."
+        },
+        {
+          "finding": "f7",
+          "from": "sol",
+          "reason": "The count is overstated: the script is about 80 spoken words, and the trimmed close plus the ending fit after 0:31."
+        },
+        {
+          "finding": "f1",
+          "from": "carbon",
+          "reason": "The editor must keep the day's ending type (tomorrow's stakes); the fix replaces it with a question-only ending."
+        },
+        {
+          "finding": "f6",
+          "from": "carbon",
+          "reason": "The hook stays because the FACTS support it; a hook change is allowed only for an unsupported claim, not for clarity."
         }
       ]
     },
@@ -82,7 +91,11 @@
             "supported_by": "E01"
           },
           {
-            "claim": "It was reviewing our first engine code.",
+            "claim": "We're three friends building an AI business in public.",
+            "supported_by": "none"
+          },
+          {
+            "claim": "It was reviewing the first code for our engine.",
             "supported_by": "E01"
           },
           {
@@ -90,11 +103,11 @@
             "supported_by": "E01"
           },
           {
-            "claim": "We did not take its word for it and checked each one against the code.",
-            "supported_by": "E01"
+            "claim": "Honestly, that number surprised us.",
+            "supported_by": "none"
           },
           {
-            "claim": "We checked every one before we fixed it.",
+            "claim": "We checked each one against the code.",
             "supported_by": "E01"
           },
           {
@@ -102,61 +115,79 @@
             "supported_by": "E01"
           },
           {
-            "claim": "So we fixed all 14.",
+            "claim": "All 14 got fixed.",
             "supported_by": "E01"
           },
           {
-            "claim": "After that, the engine's tests went to 95 passing (95 tests passing).",
+            "claim": "And the engine's tests went to 95 passing.",
             "supported_by": "E01"
           },
           {
-            "claim": "A second reviewer catches what the first pass misses.",
+            "claim": "A second reviewer caught what we missed.",
             "supported_by": "none"
           },
           {
-            "claim": "But we still check every claim.",
+            "claim": "And we still checked every claim it made.",
+            "supported_by": "E01"
+          },
+          {
+            "claim": "Tomorrow we explain why we reversed our call to never sell the canvas.",
             "supported_by": "none"
           },
           {
-            "claim": "Tomorrow, we explain why we reversed our call to never sell the canvas.",
-            "supported_by": "none"
+            "claim": "We checked every one before we fixed it.",
+            "supported_by": "E01"
           }
         ],
         "family": "google",
         "findings": [
           {
-            "fix": "Would you let one AI fix what another AI flagged without reading the code?",
+            "fix": "Would you trust an AI code review without checking every finding yourself?",
             "id": "f1",
-            "problem": "Nothing in FACTS mentions 'the canvas', a prior call never to sell it, reversing that call, or tomorrow's episode topic. This violates the house rule that every fact comes from the FACTS block and fails check (4) because the speaker cannot state it as true from the record. 'The canvas' is also unexplained insider jargon to an everyday stranger. Because tomorrow's stakes are not in FACTS, end on a real question grounded in E01 (and update metadata to ending_type: question, ending_known: false).",
-            "quote": "Tomorrow, we explain why we reversed our call to never sell the canvas.",
+            "problem": "Makes two factual claims not in FACTS (reversing a call to never sell the canvas, and tomorrow's topic), uses unexplained internal jargon ('the canvas') that a stranger cannot follow, violates the house rule against an unrelated tease at the end, and asks a question no viewer has the context to answer.",
+            "quote": "Tomorrow we explain why we reversed our call to never sell the canvas. Would you have reversed it?",
             "severity": "block"
           },
           {
-            "fix": "The second AI caught 14 real problems. Checking the code ourselves proved it.",
+            "fix": "We didn't take its word for it.",
             "id": "f2",
-            "problem": "Both sentences make universal present-tense claims beyond E01: 'catches what the first pass misses' reads as a blanket guarantee (two passes can still miss bugs, and E01 records no first review pass), while 'we still check every claim' turns verifying 14 items in one review into an absolute ongoing claim and repeats lines 4-5. Keep the takeaway in past tense about this specific build so a developer trusts it and every word stays strictly true.",
-            "quote": "A second reviewer catches what the first pass misses.\nBut we still check every claim.",
-            "severity": "warn"
+            "problem": "E01 does not say the team was surprised, so the speaker may not be able to say this as true; linking code verification to surprise ('So...') also tells a developer viewer you only audit AI findings when the count looks high rather than by discipline.",
+            "quote": "Honestly, that number surprised us.\nSo we didn't take its word for it.",
+            "severity": "block"
           },
           {
-            "fix": "Framing: Tight vertical phone shots of the monitor (cropped inside sanitized editor and terminal windows with repo, model, and tool names out of frame) and builder at the computer, chest up, screen glow on the face, a little off center.\nLocation: The team's usual workspace, at the computer.\nCapture: vertical 9:16, 4K, 30 fps\nShot list:\n1. Phone close-up on monitor: the sanitized findings markdown scrolled slowly with all 14 items visible.\n2. Phone close-up on monitor: blocker labels highlighted ",
+            "fix": "(cut to friend to camera) A second AI caught 14 real problems, and we verified every one in the code.",
             "id": "f3",
-            "problem": "Not filmable on a phone in one session: shots 1, 2, 5, and 6 require desktop screen captures (which also shrink or clip wide editor and terminal output in full-frame 9:16), shot 2 assumes a filterable tracker UI when the artifact is a static markdown file (P01-fixes.md), shot 1 vs shot 5 assumes an unfixed-to-fixed state change days after all 14 were already fixed, and shot 4 (over-the-shoulder side-by-side in 9:16) makes the code illegible to a developer while risking visible repo or model name",
-            "quote": "Framing: Screen capture full frame for the findings list and the test run. Builder at the computer, chest up, screen glow on the face, a little off center.\nLocation: The team's usual workspace, at the computer.\nCapture: vertical 9:16, 4K, 30 fps\nShot list:\n1. Screen capture: the review findings list",
+            "problem": "E01 says 'a second model' reviewed the first engine code, not 'a second reviewer' after a missed human review, and the second sentence repeats lines 6-7 verbatim while omitting the '(cut to friend to camera)' cue required by Cuts (0:31) and Shot 7 ('the last line').",
+            "quote": "A second reviewer caught what we missed.\nAnd we still checked every claim it made.",
             "severity": "warn"
           },
           {
-            "fix": "## Cuts\n0:00 findings list, hard open on the hook. 0:04 close on the blocker count. 0:09 builder at the computer reading a finding. 0:12 pan from finding to matching code. 0:15 fixed status lines on the list. 0:17 test run scrolling to 95 passing at 0:19. 0:20 back to the builder for the last lines and the ending through 0:30.\n\n## On-screen text\n0:00 A second AI found 14 problems in our code\n0:04 8 of them were blockers\n0:09 Each one checked against the code\n0:14 All 14 real, all 14 fixed\n0:19 9",
+            "fix": "On-screen text: \"A second AI found 14 problems in our code.\"\nFirst line: \"A second AI found 14 problems in our code.\"\n\n## Script\nA second AI found 14 problems in our code.\n(cut to friend to camera) We're three friends building an AI business in public.\nIt was reviewing the first code for our engine.",
             "id": "f4",
-            "problem": "Pacing stalls in the middle and rushes the close: ~80 words is naturally a ~30-second read, not 40. The cut sheet gives 23 seconds (0:10-0:33) to only 25 words (~65 wpm, leaving over 12 seconds of dead air across four screen cuts and placing the 0:15 text cue 5 seconds after that line starts at 0:10), then crams ~27-28 words into the final 7 seconds (0:33-0:40, ~240 wpm). Tighten to a 30-second timeline (and set target_seconds: 30).",
-            "quote": "## Cuts\n0:00 findings list, hard open on the hook. 0:05 close on the blocker count. 0:10 builder at the computer opening a finding. 0:15 code and finding side by side. 0:21 hold on the list, all 14 marked fixed. 0:25 test run scrolling. 0:29 test count lands on 95 passing. 0:33 back to the builder f",
+            "problem": "For the first 6 seconds a stranger does not know what the '14 problems' are in, failing the 3-second clarity check, and '(cut to friend to camera)' sits after 'We're three friends...', contradicting Cuts (0:03) and Shot 2 where the friend introduces the team on camera.",
+            "quote": "On-screen text: \"A second AI found 14 problems.\"\nFirst line: \"A second AI found 14 problems.\"\n\n## Script\nA second AI found 14 problems.\nWe're three friends building an AI business in public.\n(cut to friend to camera) It was reviewing the first code for our engine.",
             "severity": "warn"
           },
           {
-            "fix": "## Hook\nPicture: Phone close-up of the sanitized findings markdown on the monitor, with 14 items visible.\nOn-screen text: \"A second AI found 14 problems in our code.\"\nFirst line: \"A second AI found 14 problems in our first engine code.\"\n\n## Script\nA second AI found 14 problems in our first engine code.",
+            "fix": "Framing: Close phone shots of the laptop screen for the findings, code checks and test run; one of the builders chest-up at eye level for the intro and ending.\nLocation: The team's usual workspace, at the laptop.\nCapture: vertical 9:16, 4K, 30 fps\nShot list:\n1. Close phone shot of the laptop screen showing the 14-finding count and one highlighted blocker\n2. Builder to camera saying who we are\n3. Close phone shot of the laptop screen scrolling through the 8 blockers\n4. Over-the-shoulder phone sho",
             "id": "f5",
-            "problem": "In the first 3 seconds (especially on mute), 'A second AI found 14 problems' leaves a stranger wondering 14 problems in what until sentence two, whereas the Caption already states the full hook cleanly in one sentence. Picture also calls for a desktop screen capture with added display type instead of a phone shot.",
-            "quote": "## Hook\nPicture: Screen capture of the review findings list, with the number 14 in large type above it.\nOn-screen text: \"A second AI found 14 problems.\"\nFirst line: \"A second AI found 14 problems.\"\n\n## Script\nA second AI found 14 problems.\nIt was reviewing our first engine code.",
+            "problem": "Shots 1, 3 and 6 require desktop screen recording instead of being filmable on a phone in one 9:16 session, contradicting Hook ('Close shot of a laptop screen...'), and Shots 4-5 need tight/over-the-shoulder screen framing so a developer sees real code rather than just a person at a desk.",
+            "quote": "Framing: Screen capture for the findings and the test run; one of the builders chest-up at eye level for the intro and ending.\nLocation: The team's usual workspace, at the laptop.\nCapture: vertical 9:16, 4K, 30 fps\nShot list:\n1. Screen capture of the review findings list, one blocker highlighted\n2. ",
+            "severity": "warn"
+          },
+          {
+            "fix": "0:00 A second AI found 14 problems in our code",
+            "id": "f6",
+            "problem": "Keep the 0:00 on-screen text aligned with the revised hook so muted scrollers also see 'in our code' in the first 3 seconds.",
+            "quote": "0:00 A second AI found 14 problems",
+            "severity": "nit"
+          },
+          {
+            "fix": "- No model, product or company name is visible on screen in any shot.",
+            "id": "f7",
+            "problem": "Update the pre-posting check wording so it covers phone shots of the laptop screen rather than only desktop screen captures.",
+            "quote": "- No model, product or company name is visible in any screen capture.",
             "severity": "nit"
           }
         ],
@@ -170,7 +201,11 @@
             "supported_by": "E01"
           },
           {
-            "claim": "It was reviewing our first engine code.",
+            "claim": "We're three friends building an AI business in public.",
+            "supported_by": "none"
+          },
+          {
+            "claim": "It was reviewing the first code for our engine.",
             "supported_by": "E01"
           },
           {
@@ -178,7 +213,11 @@
             "supported_by": "E01"
           },
           {
-            "claim": "We did not take its word for it.",
+            "claim": "Honestly, that number surprised us.",
+            "supported_by": "none"
+          },
+          {
+            "claim": "So we didn't take its word for it.",
             "supported_by": "E01"
           },
           {
@@ -190,98 +229,90 @@
             "supported_by": "E01"
           },
           {
-            "claim": "So we fixed all 14.",
+            "claim": "All 14 got fixed.",
             "supported_by": "E01"
           },
           {
-            "claim": "After that, the engine's tests went to 95 passing.",
+            "claim": "And the engine's tests went to 95 passing.",
             "supported_by": "E01"
           },
           {
-            "claim": "A second reviewer catches what the first pass misses.",
+            "claim": "A second reviewer caught what we missed.",
             "supported_by": "none"
           },
           {
-            "claim": "But we still check every claim.",
+            "claim": "And we still checked every claim it made.",
+            "supported_by": "E01"
+          },
+          {
+            "claim": "Tomorrow we explain why we reversed our call to never sell the canvas.",
             "supported_by": "none"
           },
           {
-            "claim": "We previously decided never to sell the canvas.",
-            "supported_by": "none"
-          },
-          {
-            "claim": "We reversed that decision.",
-            "supported_by": "none"
-          },
-          {
-            "claim": "Tomorrow, we explain that reversal.",
-            "supported_by": "none"
+            "claim": "A second AI reviewed our first engine code and found 14 problems.",
+            "supported_by": "E01"
           },
           {
             "claim": "We checked every one before we fixed it.",
             "supported_by": "E01"
-          },
-          {
-            "claim": "The build record is marketing-engine/08-audit/reviews/P01-fixes.md in the working tree and is not pushed yet.",
-            "supported_by": "none"
           }
         ],
         "family": "openai",
         "findings": [
           {
-            "fix": "Was the AI right?",
+            "fix": "We're three friends building an AI business in public.",
             "id": "f1",
-            "problem": "The hook is concrete and understandable quickly. However, it reports a result. E01 supports it, but the house rule bans results without an exception for verified engineering outcomes. Change both spoken occurrences and the hook text.",
-            "quote": "A second AI found 14 problems.",
-            "severity": "block"
+            "problem": "This supplies the required identity within two lines, but the facts block does not establish it. The house rules require this statement while also forbidding unsupported details. Retain it only after adding identity evidence.",
+            "quote": "We're three friends building an AI business in public.",
+            "severity": "warn"
           },
           {
-            "fix": "We did not take its word for it.\n(Cut to the builder at the computer.) We checked each finding against the code.\nThen we worked through the fixes.\n(Cut to the test run.) And ran the engine's tests.",
+            "fix": "We checked all 14 against the code.",
             "id": "f2",
-            "problem": "The facts support these outcomes, but the blocker count, validation outcome, fixes and passing count still conflict with the literal ban on results. Keep the supported work process.",
-            "quote": "Eight of the 14 were blockers.\nWe did not take its word for it.\n(Cut to the builder at the computer.) We checked each one against the code.\nAll 14 were real.\nSo we fixed all 14.\n(Cut to the test run.) After that, the engine's tests went to 95 passing.",
-            "severity": "block"
+            "problem": "The evidence does not establish anyone's reaction. The speaker cannot claim this for the group from the supplied facts.",
+            "quote": "Honestly, that number surprised us.",
+            "severity": "warn"
           },
           {
-            "fix": "We checked the review, too.",
+            "fix": "The reviewer flagged eight as needing fixes before moving forward.",
             "id": "f3",
-            "problem": "One review does not establish a general benefit or an ongoing practice of checking every claim. The speaker can truthfully describe this review.",
-            "quote": "A second reviewer catches what the first pass misses.\nBut we still check every claim.",
+            "problem": "Supported, but 'blockers' is internal status language. A stranger needs its meaning immediately. Apply the replacement to the corresponding overlay too.",
+            "quote": "Eight of the 14 were blockers.",
             "severity": "warn"
           },
           {
-            "fix": "Would we have caught these on our own?",
+            "fix": "For each finding, we checked the code it pointed to.",
             "id": "f4",
-            "problem": "E01 establishes neither the original decision, its reversal nor tomorrow's promised explanation. A stranger also lacks any context for the canvas. The original final two lines plus this ending total 28 words in the last seven seconds, which rushes the close.",
-            "quote": "Tomorrow, we explain why we reversed our call to never sell the canvas.",
-            "severity": "block"
-          },
-          {
-            "fix": "0:00 Was the AI right?\n0:05 The review findings\n0:15 Checking each finding against the code\n0:21 Working through the fixes\n0:29 Running the tests",
-            "id": "f5",
-            "problem": "The graphics repeat the prohibited results. These replacements retain visible developer work and match the revised narration.",
-            "quote": "0:00 A second AI found 14 problems\n0:05 8 of them were blockers\n0:15 Each one checked against the code\n0:21 All 14 real, all 14 fixed\n0:29 95 tests passing",
-            "severity": "block"
-          },
-          {
-            "fix": "We checked the AI's review against our code, then worked through the fixes and tests.",
-            "id": "f6",
-            "problem": "The caption is supported, but repeats results that the house rule prohibits.",
-            "quote": "A second AI found 14 problems in our first engine code. We checked every one before we fixed it.",
-            "severity": "block"
-          },
-          {
-            "fix": "Phone close-up: a review finding beside the relevant code. Keep names, counts and completion statuses outside the frame.",
-            "id": "f7",
-            "problem": "The shots are feasible in one session, but the supplied facts do not establish that this marked-up list exists. Shots 1, 2, 5 and 6 also deliberately display results. Phone close-ups can show the real review process while keeping outcome counts and statuses outside the frame.",
-            "quote": "Screen capture: the findings list with all 14 marked fixed.",
+            "problem": "The number is supported, but the house rules prohibit results. The same conflict affects 'All 14 were real', 'All 14 got fixed', and their overlays. If that prohibition is literal, remove these outcome statements and the test-result shot.",
+            "quote": "And the engine's tests went to 95 passing.",
             "severity": "warn"
           },
           {
-            "fix": "E01 | 2026-11-19 | ZAB-68",
+            "fix": "Here is one finding and the code we checked.",
+            "id": "f5",
+            "problem": "The review found real problems, but the facts do not say the builders had previously missed them. This also repeats the hook instead of showing concrete work.",
+            "quote": "A second reviewer caught what we missed.",
+            "severity": "warn"
+          },
+          {
+            "fix": "How would you check whether an AI's code review was right?",
+            "id": "f6",
+            "problem": "Introduces an unsupported reversal, a publishing promise, unexplained 'canvas' jargon, and an unrelated thread. A stranger has no basis for answering.",
+            "quote": "Tomorrow we explain why we reversed our call to never sell the canvas. Would you have reversed it?",
+            "severity": "warn"
+          },
+          {
+            "fix": "0:31 same builder to camera: \"How would you check whether an AI's code review was right?\" End by 0:40.",
+            "id": "f7",
+            "problem": "The script plus separate ending contains about 133 spoken words. The final nine seconds would need roughly 46 words if the closing three script lines and ending land here. That rush undermines comprehension.",
+            "quote": "0:31 same friend to camera for the last line and the ending.",
+            "severity": "warn"
+          },
+          {
+            "fix": "Use a builder other than Meagan for every on-camera shot. Record one readable finding, its referenced code, and the builder checking that code. Capture vertical screen recordings and camera shots in one session.",
             "id": "f8",
-            "problem": "The supplied facts do not verify this file path or its current push status. Cite the evidence actually provided.",
-            "quote": "build record `marketing-engine/08-audit/reviews/P01-fixes.md` in the working tree (not pushed yet)",
+            "problem": "The shots are otherwise practical in one phone session using screen recordings as inserts, but the unspecified builder could violate Meagan's Day 2 exclusion. The code-check shots also need a readable finding-to-code connection to demonstrate real work.",
+            "quote": "one of the builders chest-up at eye level for the intro and ending.",
             "severity": "warn"
           }
         ],
@@ -297,53 +328,52 @@
     "ending_known": true,
     "ending_type": "stakes",
     "event": "evt_2cad4b1532ae2a7c4ca6",
-    "evidence": [
-      "human: build record `marketing-engine/08-audit/reviews/P01-fixes.md` in the working tree (not pushed yet)"
-    ],
+    "evidence": [],
     "format": "short",
     "pillar": "build",
     "target_seconds": 40
   },
   "hook_change": null,
   "sections": {
-    "caption": "A second AI found 14 problems in our first engine code. We checked every one before we fixed it.",
+    "caption": "A second AI reviewed our first engine code and found 14 problems. We checked every one before we fixed it.",
     "check_before_posting": [
-      "No product, company, model or tool name is visible in the findings list, the code or the test run.",
-      "The numbers on screen match the script: 14 problems, 8 blockers, 95 passing.",
-      "Meagan does not appear in any shot."
+      "Evidence E01 (2026-11-19) matches every number spoken and on screen: 14 problems, 8 blockers, 95 tests passing.",
+      "The findings list on screen shows 14 problems and 8 blockers, matching the script.",
+      "The test run on screen shows 95 passing.",
+      "No model, product or company name is visible in any screen capture."
     ],
-    "cuts": "0:00 findings list, hard open on the hook. 0:05 close on the blocker count. 0:11 builder at the computer opening a finding. 0:13 code and finding side by side. 0:15 hold on the list, all 14 marked fixed. 0:18 test run scrolling. 0:21 test count lands on 95 passing. 0:22 back to the builder for the last line and the ending, through 0:30.",
+    "cuts": "0:00 findings list, hard open on the hook. 0:03 friend to camera for who we are. 0:09 findings list, scroll to the blockers. 0:15 builder at the laptop checking a finding against the code. 0:21 quick cuts through three more checks. 0:26 test run finishing at 95 passing. 0:31 same friend to camera for the last line and the ending.",
     "endings": [
       {
         "label": "",
-        "text": "Tomorrow, we explain why we reversed our call to never sell the canvas.",
-        "when": "Always. The next topic is known from the plan."
+        "text": "Tomorrow we explain why we reversed our call to never sell the canvas. Would you have reversed it?",
+        "when": ""
       }
     ],
     "first_line": "A second AI found 14 problems.",
     "onscreen_hook": "A second AI found 14 problems.",
     "onscreen_text": [
       "0:00 A second AI found 14 problems",
-      "0:05 8 of them were blockers",
-      "0:11 Each one checked against the code",
-      "0:15 All 14 real, all 14 fixed",
-      "0:21 95 tests passing"
+      "0:09 8 were blockers",
+      "0:15 We checked each one against the code",
+      "0:22 All 14 real, all 14 fixed",
+      "0:26 95 tests passing"
     ],
-    "picture": "Screen capture of the review findings list, with the number 14 in large type above it.",
-    "script": "A second AI found 14 problems. It was reviewing our first engine code. Eight of the 14 were blockers. We did not take its word for it. (Cut to the builder at the computer.) We checked each one against the code. All 14 were real. So we fixed all 14. (Cut to the test run.) After that, the engine's tests went to 95 passing. We checked the review, too.",
+    "picture": "Close shot of a laptop screen showing a list of 14 review findings, with one blocker highlighted.",
+    "script": "A second AI found 14 problems. We're three friends building an AI business in public. (cut to friend to camera) It was reviewing the first code for our engine. Eight of the 14 were blockers. Honestly, that number surprised us. So we didn't take its word for it. (cut to laptop) We checked each one against the code. All 14 were real. All 14 got fixed. And the engine's tests went to 95 passing. A second reviewer caught what we missed. And we still checked every claim it made.",
     "shots": {
       "capture": "vertical 9:16, 4K, 30 fps",
-      "framing": "Screen capture full frame for the findings list and the test run. Builder at the computer, chest up, screen glow on the face, a little off center.",
+      "framing": "Screen capture for the findings and the test run; one of the builders chest-up at eye level for the intro and ending.",
       "list": [
-        "Screen capture: the review findings list, scrolled slowly, with the count of 14 visible.",
-        "Screen capture: the 8 blockers highlighted or filtered in the list.",
-        "Builder at the computer opening a finding.",
-        "Over-the-shoulder shot of the code and the finding side by side.",
-        "Screen capture: the findings list with all 14 marked fixed.",
-        "Screen capture: the test run, ending on the 95 passing line.",
-        "Builder looking at the camera for the last line and the ending."
+        "Screen capture of the review findings list, one blocker highlighted",
+        "Builder to camera saying who we are",
+        "Screen capture scrolling to the 8 blockers",
+        "Builder at the laptop checking a finding against the code",
+        "Quick cuts of three more findings being checked",
+        "Screen capture of the test run finishing at 95 passing",
+        "Same builder to camera for the last line and the closing question"
       ],
-      "location": "The team's usual workspace, at the computer."
+      "location": "The team's usual workspace, at the laptop."
     }
   }
 }

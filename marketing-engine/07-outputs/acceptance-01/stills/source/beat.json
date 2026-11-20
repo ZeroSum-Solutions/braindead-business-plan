@@ -12,7 +12,7 @@
   },
   "carousel": {
     "template": "carousel-v1",
-    "kicker": "Build log",
+    "kicker": "ZS build log",
     "slides": [
       {
         "layout": "hook",
@@ -27,7 +27,7 @@
             "label": "problems"
           }
         ],
-        "alt": "Near-black slide. Top left, a small grey label reads Build log; top right, 01/06 in violet. A large pale serif headline reads: A second AI found 45 problems in our work, with the 45 in violet italic. Along the bottom, a grid of 45 empty outlined cells, nine across and five down, over a soft violet glow."
+        "alt": "Near-black slide. Top left, a small grey monospace label in capitals reads ZS BUILD LOG; top right, 01/06 in violet. A large pale serif headline reads: A second AI found 45 problems in our work, with the 45 in violet italic. Below it, a grid of 45 empty outlined cells, nine across and five down, with a soft violet glow behind its right side. A thin progress bar of six segments runs along the very bottom, the first segment in violet."
       },
       {
         "layout": "rows",
@@ -170,7 +170,7 @@
   "covers": [
     {
       "kicker": "Second AI review",
-      "footer": "Build log",
+      "footer": "ZS build log",
       "num": "45",
       "lines": [
         "problems",
@@ -185,7 +185,7 @@
         "45 problems solved",
         "4 problems found"
       ],
-      "alt": "Near-black vertical cover with a faint violet glow at the lower right. At the top left, a small grey monospace label in capitals reads SECOND AI REVIEW, with a thin line under it. Below, a huge violet italic serif 45 on its own line, and under it two lines of large pale serif text: problems, then found. Near the bottom, a thin line, and under it a small violet monospace label in capitals reads BUILD LOG.",
+      "alt": "Near-black vertical cover with a faint violet glow at the lower right. At the top left, a small grey monospace label in capitals reads SECOND AI REVIEW, with a thin line under it. Below, a huge violet italic serif 45 on its own line, and under it two lines of large pale serif text: problems, then found. Near the bottom, a thin line, and under it a small violet monospace label in capitals reads ZS BUILD LOG.",
       "event_distractors": [
         "A second AI fixed 45 problems in the first three builds.",
         "A second AI found 14 problems in one build.",
@@ -204,7 +204,7 @@
     },
     {
       "kicker": "Second AI review",
-      "footer": "Build log",
+      "footer": "ZS build log",
       "num": "20",
       "lines": [
         "of 45 problems",
@@ -220,7 +220,7 @@
         "26 of 45 problems could break the build",
         "20 of 45 problems could mend the build"
       ],
-      "alt": "Near-black vertical cover with a faint violet glow at the lower right. At the top left, a small grey monospace label in capitals reads SECOND AI REVIEW, with a thin line under it. Below, a huge violet italic serif 20 on its own line, and under it three lines of large pale serif text: of 45 problems, then could break, then the build. Near the bottom, a thin line, and under it a small violet monospace label in capitals reads BUILD LOG.",
+      "alt": "Near-black vertical cover with a faint violet glow at the lower right. At the top left, a small grey monospace label in capitals reads SECOND AI REVIEW, with a thin line under it. Below, a huge violet italic serif 20 on its own line, and under it three lines of large pale serif text: of 45 problems, then could break, then the build. Near the bottom, a thin line, and under it a small violet monospace label in capitals reads ZS BUILD LOG.",
       "event_distractors": [
         "Twenty of the 45 problems were false alarms.",
         "Twenty of the 45 problems were already fixed before the review.",
@@ -251,7 +251,7 @@
     },
     {
       "kicker": "Second AI review",
-      "footer": "Build log",
+      "footer": "ZS build log",
       "num": null,
       "lines": [
         "One fix",
@@ -271,7 +271,7 @@
         "One fax needs a phone",
         "One fix needs a person"
       ],
-      "alt": "Near-black vertical cover with a faint violet glow. At the top left, a small grey monospace label in capitals reads SECOND AI REVIEW, with a thin line under it. Three lines of very large pale serif text read: One fix, needs a, phone, with the word phone in violet italic. At the lower right, the plain outline of a smartphone drawn in glowing violet, with a small round button at its base. Near the bottom, a thin line, and under it a small violet monospace label in capitals reads BUILD LOG.",
+      "alt": "Near-black vertical cover with a faint violet glow. At the top left, a small grey monospace label in capitals reads SECOND AI REVIEW, with a thin line under it. Three lines of very large pale serif text read: One fix, needs a, phone, with the word phone in violet italic. At the lower right, the plain outline of a smartphone drawn in glowing violet, with a small round button at its base. Near the bottom, a thin line, and under it a small violet monospace label in capitals reads ZS BUILD LOG.",
       "event_distractors": [
         "Of 45 fixes, one still needs a person to approve a payment.",
         "Of 45 fixes, one needs a new phone number.",

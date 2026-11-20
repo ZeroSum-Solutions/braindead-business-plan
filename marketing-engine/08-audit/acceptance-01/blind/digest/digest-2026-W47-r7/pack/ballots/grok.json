@@ -1,0 +1,222 @@
+{
+  "family": "xai",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "In today's fast-paced world, the creators who win",
+          "note": "The title and opening are a generic pep talk about paying attention; 'the main areas to watch this week' never says what those areas found."
+        },
+        "pacing_structure": {
+          "at": "1. **Outlier videos.**",
+          "note": "All five sections have the same weight and the same advice shape, so no strongest finding comes first and the body restates the assignment."
+        },
+        "phone_readability": {
+          "at": "Study the first few seconds, because the hook is usually where the gap opens.",
+          "note": "Each item is a bold label followed by a multi-sentence paragraph, too long to scan in a few seconds on a phone."
+        },
+        "truthful_proof": {
+          "at": "Look at the videos in your space that did far better than the creator's usual work.",
+          "note": "The outlier section, like every section, names no creator, video, figure, or link, so nothing here can be checked."
+        },
+        "visual_continuity": {
+          "at": "The common thread is discipline.",
+          "note": "The five blocks follow the brief's category order, but they never share a finding, so the only thread is this closing slogan."
+        },
+        "voice": {
+          "at": "Viewers can tell when a video is built on real work, and they reward it over time.",
+          "note": "There is a point of view, but it is stock counsel about discipline and real work, not a call on anything that happened this week."
+        }
+      },
+      "last_third": "The editor's note ends by restating discipline and telling the reader to drop any item without a link, which leaves a rule rather than a video to film.",
+      "last_third_at": "The common thread is discipline.",
+      "saw": "It is a five-section essay of research advice plus an editor's note, and it names no video, signal, search term, count, or link.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "The Most Game-Changing Edition Yet",
+          "note": "The title and first lines promise the best field guide and exact knowledge of the biggest wins, and never say what the issue actually found."
+        },
+        "pacing_structure": {
+          "at": "Every one of these ideas is built to win, and together they make the strongest week of content we have ever planned.",
+          "note": "Every line hits the same hype level, nothing is ranked by evidence, and the closer is a slogan rather than a lead-detail-so-what beat."
+        },
+        "phone_readability": {
+          "at": "A tiny demo with massive payoff. Nothing else comes close.",
+          "note": "Each item is one short line, but there is no bold lead and the line never names the demo, so the five outliers scan as the same boast."
+        },
+        "truthful_proof": {
+          "at": "The top term is exploding and is the biggest opportunity this week.",
+          "note": "No term, count, creator, or link appears anywhere, while superlatives are stated as fact."
+        },
+        "visual_continuity": {
+          "at": "Film the full build from blank screen to launch. It is the strongest story we have.",
+          "note": "Sections sit in the brief's order, but the video ideas never point back to a named signal, term, or video, so there is no thread beyond a winning mood."
+        },
+        "voice": {
+          "at": "Our site becomes the definitive source once we sharpen every headline.",
+          "note": "The voice sells unbeatable, unstoppable, and pure-gold outcomes instead of telling the reader what is actually worth filming."
+        }
+      },
+      "last_third": "The closing ideas stay generic boasts, and the last sentence claims the strongest week ever planned without footage detail or a source.",
+      "last_third_at": "Every one of these ideas is built to win, and together they make the strongest week of content we have ever planned.",
+      "saw": "It lists five unnamed outlier types, five broad claims, five unnamed trends, three site boasts, and ten generic film prompts, with no links or counts.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "This week's digest brings together the most useful creator videos, market signals and search trends in one place.",
+          "note": "The opening says a digest exists so the team can plan, which is a generic weekly-update intro and does not say what was found."
+        },
+        "pacing_structure": {
+          "at": "Thank you for reading. We remain committed to helping the team deliver consistent, high-quality content every day.",
+          "note": "The body is a flat mail-merge rhythm with no strongest item, and the thank-you is padding after empty slots."
+        },
+        "phone_readability": {
+          "at": "Signal: [topic], reported by several independent sources this fortnight. Source: [links]",
+          "note": "Lines are short, but the same sentence is repeated and the bracket tokens give a phone scan nothing to distinguish."
+        },
+        "truthful_proof": {
+          "at": "Hook: [hook]. Why it worked: clear value and a strong opening for the viewer. Source: [link]",
+          "note": "Every source is the token [link], every count is [count], and the reason is the same boilerplate five times."
+        },
+        "visual_continuity": {
+          "at": "Save time with curated research",
+          "note": "After three generic bullets, the sections follow the brief's order as identical placeholder rows, and no item refers to another."
+        },
+        "voice": {
+          "at": "We remain committed to helping the team deliver consistent, high-quality content every day.",
+          "note": "Nothing judges what matters this week; the close is an institutional pledge and the items are a neutral blank form."
+        }
+      },
+      "last_third": "The last third is still placeholder idea lines, then a corporate thank-you and a request to reply with a top pick the page never names.",
+      "last_third_at": "Reply with your top pick today so we can start filming.",
+      "saw": "It is an unfilled template of repeated placeholder tokens such as [hook], [topic], [count], and [link], followed by a thank-you and a reply line.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "This issue says that videos opening on a real result are doing best in our space, and that AI search favours pages with a plain, direct answer.",
+          "note": "The title is dated and the first lines state both findings and why they matter for a team that posts daily and owns one site; I would keep that opening as a reference."
+        },
+        "pacing_structure": {
+          "at": "videos opening on a real result are doing best",
+          "note": "The thesis comes first and the first idea matches it, with a steady claim-then-footage-then-reason rhythm. Minor note: the five search-term lines are an empty pause in the middle."
+        },
+        "phone_readability": {
+          "at": "Shows the finished result first, then the build.",
+          "note": "Each item is a single short line with the claim, the action, and a link. Minor note: the leads are not bold, and '[opening line]' makes the five outliers look the same."
+        },
+        "truthful_proof": {
+          "at": "[Term one]: [count] searches a month.",
+          "note": "Hooks, terms, and counts are still brackets, and every citation goes to example.com, so the claims cannot be checked."
+        },
+        "visual_continuity": {
+          "at": "The week's build log. Capture the real work session on screen. Fits signal 1.",
+          "note": "Outliers, signals, search changes, and ideas stay in one argument, and each idea names the earlier item it fits. Minor note: 'Fits term 1' points at the unnamed token '[Term one]'."
+        },
+        "voice": {
+          "at": "We should open each page with a one-sentence answer.",
+          "note": "The editor says what to change on the site and which signal each film serves. Minor note: some signals, such as 'Clips are getting shorter.', are flat headlines before any judgment."
+        }
+      },
+      "last_third": "The shoot list stays tied to earlier signals through the final idea, so it does not trail off, though it ends on the same one-line pattern with no separate close.",
+      "last_third_at": "A comment turned into a video. Capture the real comment. Fits signal 5.",
+      "saw": "It is a dated digest with a two-part thesis, example.com links, bracket placeholders for hooks and search counts, and ten video ideas that point back to earlier items.",
+      "scores": {
+        "opening_clarity": 5,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Videos that promise a concrete, hands-on result beat their channels' usual views this week, and AI search keeps drawing attention.",
+          "note": "The dated title and first sentence say what was found and why the team should care. Minor note: 'AI search keeps drawing attention' does not say what changed."
+        },
+        "pacing_structure": {
+          "at": "40.2x its median (mixed pool): 168,372 views against 4,189.",
+          "note": "Outliers descend from this 40.2x entry to 6.5x, signals descend by source count, and each block is verdict then detail then so-what. Minor note: the smoothing formula is repeated on every keyword line."
+        },
+        "phone_readability": {
+          "at": "Rise score 2.17x = (12 + 1) / (5.0 + 1).",
+          "note": "Bold titles do give a short lead, but the keyword lines bury the term under a formula and a raw API URL that will wrap into a wall on a phone."
+        },
+        "truthful_proof": {
+          "at": "13 independent sources in 14 days, two shown.",
+          "note": "View multiples, rise formulas, page checks, and links are specific and the method is stated. Minor note: several signals claim more sources than the two links on the page."
+        },
+        "visual_continuity": {
+          "at": "Start with idea 1, the Jasper check, because it ties our own site to the fastest-rising term",
+          "note": "Each section opens with a decision, and this line joins the fastest-rising term to the first video; I would keep that handoff as a reference."
+        },
+        "voice": {
+          "at": "No action for us yet: none of our site checks relates to this.",
+          "note": "An editor ranks the work, tells the team to show real work, and refuses a task that does not touch the site; I would keep this line as a reference."
+        }
+      },
+      "last_third": "The tenth idea is still a concrete shoot, with footage and a count behind it, but the final lines leave the filming decision for a method note and an unapproved creator watchlist.",
+      "last_third_at": "The creator watchlist behind the outliers is still a proposal: 26 of 26 creators wait for a person to approve them.",
+      "saw": "It is a dated digest with five named videos and view multiples, five linked signals, five Hacker News rise counts, three sourced search changes, a site-file check, and ten footage-specific video ideas.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 3,
+        "truthful_proof": 4,
+        "visual_continuity": 5,
+        "voice": 5
+      }
+    }
+  },
+  "judge": "grok",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 542.749
+  },
+  "modality": "text",
+  "model": "grok-4.7",
+  "pack_id": "run-digest-7d0f9bce",
+  "pack_sha256": "106fc837962c5f3ed66923743179782f0897c19196244447d76376e76190fe18",
+  "ranking": [
+    "E",
+    "D",
+    "A",
+    "B",
+    "C"
+  ],
+  "run_id": "judge-20261120T035611Z-77136b"
+}

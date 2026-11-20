@@ -1,113 +1,113 @@
 {
   "alt": {
     "cover-01.png": {
-      "alt_sha256": "2678e3d0afc7de3bd286511c9c318e94b1772859fe8c1c01ea59f170e109f548",
+      "alt_sha256": "0af22bf741b58ab64e9fd89c14d526be755dd1c72f150b37a90280f73b2f3fd6",
       "image_file": "readback/cover-01-alt.png",
-      "image_sha256": "47e6210501f906db3ec5906e9c5d362bb10f1b9045909e744aaec2a2ffdd4dbf",
+      "image_sha256": "4de93a61733b0cca5670140907d428bd9b543b256c2dea103cca8d6871bbc5e8",
       "passed": true,
-      "png_sha256": "417e04d853d705b957b0520e23efe5163b32f6f203de699122704470700973d0",
-      "probability": 0.75,
+      "png_sha256": "b8e65dac291b5e51f19cd533ee3aef37e8498187195ea9c5fcdb20d88ccf5a62",
+      "probability": 0.81,
       "question_sha256": "13d0b0dae23f269d469ee61ffb2893721d833b18fff5462608f01304190e9e28"
     },
     "cover-02.png": {
-      "alt_sha256": "46efb996355fb86975dd56240b0c2ce0e97dbd91ebe1290e16b190bcbbe3e702",
+      "alt_sha256": "42d9fcade9a0837984d9dd73228c8aa0d9a80142a219492539f8196983734b82",
       "image_file": "readback/cover-02-alt.png",
-      "image_sha256": "143907303cba6b70ed201af4505ade8cc41dc3b8e5dd6f7aca26c6fdb180d297",
+      "image_sha256": "b3b7dd894009ba696aa12c818458be481d9910aae712beaeddaf9a717960a7a8",
       "passed": true,
-      "png_sha256": "b4e75839d0d3373c9c220ebd70ddae8e6bd625e8e1da12a5e1db31b160f238f9",
-      "probability": 0.77,
+      "png_sha256": "1790fd508f5ecd5fe03953d16be1c259d5a8258b50b02dc446bb9b77f099e35f",
+      "probability": 0.78,
       "question_sha256": "13d0b0dae23f269d469ee61ffb2893721d833b18fff5462608f01304190e9e28"
     },
     "cover-03.png": {
-      "alt_sha256": "09c6b57f4eb189460a698a9c2a5308424ea03ac553f7859f2b4634412997eedc",
+      "alt_sha256": "2e796d71532ae2191d0726df0fabc8677ab6883009094f026333eea4f0ad2cdd",
       "image_file": "readback/cover-03-alt.png",
-      "image_sha256": "e59d17e142cf7edb1b25844616ee8d122289777fb466e9c57f72f7c1c537be58",
+      "image_sha256": "52448346d61884a4bf633e4ab3afdd21d936e6c8aad853914851609b712c79a8",
       "passed": true,
-      "png_sha256": "c40049e92df0ff1ea3a75b4bc6d5d643af29e443c4446b1c9da73e66ce2b9c24",
-      "probability": 0.77,
+      "png_sha256": "ea6a9d92213086b6dc6a239198b172da3acaaef3d6bb15e5edf825a0c6277947",
+      "probability": 0.76,
       "question_sha256": "13d0b0dae23f269d469ee61ffb2893721d833b18fff5462608f01304190e9e28"
     },
     "slide-01.png": {
-      "alt_sha256": "81e6a1e3206dc43f5cf5c3b95495f7a9b68cf427c448304e1719adbcdefc56e0",
+      "alt_sha256": "54f77b76b0ca1a8255b4ce224f9e770721bf775ca7d6e71155359ad57ae6a6e4",
       "image_file": "slide-01.png",
-      "image_sha256": "9d5831a9d4bd2b66b467fc2366eec361faf3c6de0bc72544808155e633ccc3b0",
+      "image_sha256": "d16998e7da84737a2d65c587190562bbd34f9311a02fd11a77806b260c0eb164",
       "passed": true,
-      "png_sha256": "9d5831a9d4bd2b66b467fc2366eec361faf3c6de0bc72544808155e633ccc3b0",
-      "probability": 0.64,
+      "png_sha256": "d16998e7da84737a2d65c587190562bbd34f9311a02fd11a77806b260c0eb164",
+      "probability": 0.75,
       "question_sha256": "13d0b0dae23f269d469ee61ffb2893721d833b18fff5462608f01304190e9e28"
     },
     "slide-02.png": {
       "alt_sha256": "06fc5fbb47ec3d50c2e750ec841905493bc3b100cacccc4aa4ae775871816d0b",
       "image_file": "slide-02.png",
-      "image_sha256": "6a290460695f45ae8d74d267ff1a49395d5f61dec73f5a002f10f678d5e97b2e",
+      "image_sha256": "88432bf8eaaea3d122aa3ab0e65b17cb2849f87ec883b23415f1398d9fa644a8",
       "passed": true,
-      "png_sha256": "6a290460695f45ae8d74d267ff1a49395d5f61dec73f5a002f10f678d5e97b2e",
-      "probability": 0.77,
+      "png_sha256": "88432bf8eaaea3d122aa3ab0e65b17cb2849f87ec883b23415f1398d9fa644a8",
+      "probability": 0.8,
       "question_sha256": "13d0b0dae23f269d469ee61ffb2893721d833b18fff5462608f01304190e9e28"
     },
     "slide-03.png": {
       "alt_sha256": "ee4d0c8deaf94b2ff3b9987654a5bd475fccec0a764035bb5fe76b4916ce0215",
       "image_file": "slide-03.png",
-      "image_sha256": "407679ffebc9af9769cfd849f4e2909f443fe02dc515ecfdd3bd7aecb9fb2f25",
+      "image_sha256": "6fe0f9fe82df183b94f24ec88ddacbbe92e03678d6cf70aae9cd61f5817bc329",
       "passed": true,
-      "png_sha256": "407679ffebc9af9769cfd849f4e2909f443fe02dc515ecfdd3bd7aecb9fb2f25",
-      "probability": 0.72,
+      "png_sha256": "6fe0f9fe82df183b94f24ec88ddacbbe92e03678d6cf70aae9cd61f5817bc329",
+      "probability": 0.71,
       "question_sha256": "13d0b0dae23f269d469ee61ffb2893721d833b18fff5462608f01304190e9e28"
     },
     "slide-04.png": {
       "alt_sha256": "ba2a4bb0e3be1c4d7e811c4d447eebbdd28806938c238deec5858e88c1e506d1",
       "image_file": "slide-04.png",
-      "image_sha256": "bcf58a6bc086b03c4485f3ccbb5d69038ac01c0130c4bd3f73fee236322433c6",
+      "image_sha256": "369a734b83f4a06e0cacb0eea63b8fddb2a9d97c994f1c800b5137372c0f77cc",
       "passed": true,
-      "png_sha256": "bcf58a6bc086b03c4485f3ccbb5d69038ac01c0130c4bd3f73fee236322433c6",
+      "png_sha256": "369a734b83f4a06e0cacb0eea63b8fddb2a9d97c994f1c800b5137372c0f77cc",
       "probability": 0.76,
       "question_sha256": "13d0b0dae23f269d469ee61ffb2893721d833b18fff5462608f01304190e9e28"
     },
     "slide-05.png": {
       "alt_sha256": "6e5555fac09ce4900be4daf9f9975392d9da860fba0efed7da2c55a43916f9b2",
       "image_file": "slide-05.png",
-      "image_sha256": "4f59a17772c2931bb0b655365e40f6bf054d6a89b358121885434a85ddcce7cb",
+      "image_sha256": "51f41d306f75eb7a646041214926de667acb64bee60e49f417f4ae66f8444eec",
       "passed": true,
-      "png_sha256": "4f59a17772c2931bb0b655365e40f6bf054d6a89b358121885434a85ddcce7cb",
-      "probability": 0.72,
+      "png_sha256": "51f41d306f75eb7a646041214926de667acb64bee60e49f417f4ae66f8444eec",
+      "probability": 0.7,
       "question_sha256": "13d0b0dae23f269d469ee61ffb2893721d833b18fff5462608f01304190e9e28"
     },
     "slide-06.png": {
       "alt_sha256": "8a5747085d63e67f68c469205de40a25527bcf43a9d2e0145a09cf90a9d40b17",
       "image_file": "slide-06.png",
-      "image_sha256": "d5a7633ce1fc4e8f1896c07805cc1ba82f75659e1d3d56bc9c645e3b41f439a4",
+      "image_sha256": "b92783598882a26089f44eabfb21b1c7fb9a842c3466ca67d625bdb46b034e2d",
       "passed": true,
-      "png_sha256": "d5a7633ce1fc4e8f1896c07805cc1ba82f75659e1d3d56bc9c645e3b41f439a4",
-      "probability": 0.76,
+      "png_sha256": "b92783598882a26089f44eabfb21b1c7fb9a842c3466ca67d625bdb46b034e2d",
+      "probability": 0.71,
       "question_sha256": "13d0b0dae23f269d469ee61ffb2893721d833b18fff5462608f01304190e9e28"
     }
   },
   "control": {
     "choice": "unreadable",
     "options": {
-      "opt1": "45 problems found",
+      "opt1": "45 problems solved",
       "opt2": "45 problems fixed",
       "opt3": "4 problems found",
-      "opt4": "14 problems found",
-      "opt5": "54 problems found",
-      "opt6": "45 problems solved"
+      "opt4": "54 problems found",
+      "opt5": "14 problems found",
+      "opt6": "45 problems found"
     },
     "passed": true,
     "probabilities": {
-      "opt1": 0.01,
+      "opt1": 0.0,
       "opt2": 0.0,
       "opt3": 0.0,
       "opt4": 0.0,
       "opt5": 0.0,
       "opt6": 0.0,
-      "unreadable": 0.99
+      "unreadable": 1.0
     },
-    "probability": 0.99,
+    "probability": 1.0,
     "question": "cover-01 options, cover-02 image",
-    "question_sha256": "c9829cd6f756dd6fdaaf933f1ccd09ecc5346ec2d80997d40874670f0038212e",
+    "question_sha256": "dadeea6d1e14593d034b020ab40b307029565b7cf1101b10049c7a1b7971e347",
     "read": "unreadable",
-    "sent_sha256": "6213c112e6c13f6c105bde3bb05f73615a0944f846ef5faabb9f7202ffe9938d",
-    "true_label": "opt1"
+    "sent_sha256": "844eced0057d4ccaebb6553f371c750e021c4491be93b3b2498734869dacc321",
+    "true_label": "opt6"
   },
   "covers": {
     "cover-01.png": {
@@ -132,77 +132,77 @@
         "probability": 0.99,
         "question_sha256": "61d859fd32c1668dd34fb0327a499ba67b792b3d9cb3094b3607c13eddf86f4f",
         "read": "A second AI reviewed the first three builds and found 45 problems.",
-        "sent_sha256": "2454cb9a1941b670ff88246c40dd2e7b6d1d19f272a0dcbf5a3b93c38bc2c1fa",
+        "sent_sha256": "b6b0408d4814fe9cd26894e0b9cbbce395b7b4ac9b6c20b3e6615cd7431f63c8",
         "true_label": "opt4",
         "variant": "180x320"
       },
-      "png_sha256": "417e04d853d705b957b0520e23efe5163b32f6f203de699122704470700973d0",
+      "png_sha256": "b8e65dac291b5e51f19cd533ee3aef37e8498187195ea9c5fcdb20d88ccf5a62",
       "readback": {
         "180x320": {
-          "choice": "opt1",
+          "choice": "opt6",
           "file": "readback/cover-01-180x320.png",
           "options": {
-            "opt1": "45 problems found",
+            "opt1": "45 problems solved",
             "opt2": "45 problems fixed",
             "opt3": "4 problems found",
-            "opt4": "14 problems found",
-            "opt5": "54 problems found",
-            "opt6": "45 problems solved"
+            "opt4": "54 problems found",
+            "opt5": "14 problems found",
+            "opt6": "45 problems found"
           },
           "passed": true,
           "probabilities": {
-            "opt1": 1.0,
+            "opt1": 0.0,
             "opt2": 0.0,
             "opt3": 0.0,
             "opt4": 0.0,
             "opt5": 0.0,
-            "opt6": 0.0,
+            "opt6": 1.0,
             "unreadable": 0.0
           },
           "probability": 1.0,
-          "question_sha256": "4f4a83424fd637f3a8d9ce49c1c0ad0c722c0f2e6532d4a037fc725d9239f7f9",
+          "question_sha256": "2a5425dad7a609fd6e2e29e3e2fb81521ffbb18278f55c041e7cd1fd283da0f0",
           "read": "45 problems found",
           "sent_file": "readback/cover-01-180x320-x2.png",
-          "sent_sha256": "2454cb9a1941b670ff88246c40dd2e7b6d1d19f272a0dcbf5a3b93c38bc2c1fa",
+          "sent_sha256": "b6b0408d4814fe9cd26894e0b9cbbce395b7b4ac9b6c20b3e6615cd7431f63c8",
           "sent_size": [
             360,
             640
           ],
-          "true_label": "opt1",
+          "true_label": "opt6",
           "variant": "180x320",
           "what": "the whole 1080x1920 cover scaled to 180x320"
         },
         "thumb160": {
-          "choice": "opt1",
+          "choice": "opt6",
           "file": "readback/cover-01-thumb160.png",
           "options": {
-            "opt1": "45 problems found",
+            "opt1": "45 problems solved",
             "opt2": "45 problems fixed",
             "opt3": "4 problems found",
-            "opt4": "14 problems found",
-            "opt5": "54 problems found",
-            "opt6": "45 problems solved"
+            "opt4": "54 problems found",
+            "opt5": "14 problems found",
+            "opt6": "45 problems found"
           },
           "passed": true,
           "probabilities": {
-            "opt1": 1.0,
+            "opt1": 0.0,
             "opt2": 0.0,
             "opt3": 0.0,
             "opt4": 0.0,
             "opt5": 0.0,
-            "opt6": 0.0,
+            "opt6": 1.0,
             "unreadable": 0.0
           },
           "probability": 1.0,
-          "question_sha256": "0fb9dd52461e9c48462bdc095ad86984c5aa28b620e12616105d5e60cb53bb15",
+          "question_sha256": "7b865970c97a80a45ff4ff51ee1bc3d3d8dff2766f8f40728dc804cdbe533577",
           "read": "45 problems found",
           "sent_file": "readback/cover-01-thumb160-x2.png",
-          "sent_sha256": "6d548ff2f5736923cf5d2b01dad56e8124ddbef4fb22cf5ec2188d45faeabc8b",
+          "sent_sha256": "8811bbbc2d3c07b450275756dcb77632774b49e713e23b4754da393a9d534847",
           "sent_size": [
             320,
             400
           ],
-          "true_label": "opt1",
+          "true_label": "opt6",
           "variant": "thumb160",
           "what": "the centre 1080x1350 crop (the 3:4 profile-grid view) scaled to 160x200"
         }
@@ -231,22 +231,22 @@
         "probability": 1.0,
         "question_sha256": "b665e1f9e93a631c3166e33cff836af593b3820daefe4ab8ae5b7cb725f02404",
         "read": "Twenty of the 45 problems could have broken the build.",
-        "sent_sha256": "6213c112e6c13f6c105bde3bb05f73615a0944f846ef5faabb9f7202ffe9938d",
+        "sent_sha256": "844eced0057d4ccaebb6553f371c750e021c4491be93b3b2498734869dacc321",
         "true_label": "opt3",
         "variant": "180x320"
       },
-      "png_sha256": "b4e75839d0d3373c9c220ebd70ddae8e6bd625e8e1da12a5e1db31b160f238f9",
+      "png_sha256": "1790fd508f5ecd5fe03953d16be1c259d5a8258b50b02dc446bb9b77f099e35f",
       "readback": {
         "180x320": {
           "choice": "opt4",
           "file": "readback/cover-02-180x320.png",
           "options": {
-            "opt1": "20 of 45 problems could break us",
-            "opt2": "25 of 45 problems could break the build",
+            "opt1": "25 of 45 problems could break the build",
+            "opt2": "26 of 45 problems could break the build",
             "opt3": "20 of 45 problems could mend the build",
             "opt4": "20 of 45 problems could break the build",
             "opt5": "20 of 45 problems would break the build",
-            "opt6": "26 of 45 problems could break the build"
+            "opt6": "20 of 45 problems could break us"
           },
           "passed": true,
           "probabilities": {
@@ -259,10 +259,10 @@
             "unreadable": 0.0
           },
           "probability": 1.0,
-          "question_sha256": "d325ae46790bc45cc4c52c6b9617debb4cbd90beead905f6f5be846c11bf456c",
+          "question_sha256": "ab16b488932defb190f3e065f7fea5e3b694e76966c6ebe0b76e8dfbb11e0cdf",
           "read": "20 of 45 problems could break the build",
           "sent_file": "readback/cover-02-180x320-x2.png",
-          "sent_sha256": "6213c112e6c13f6c105bde3bb05f73615a0944f846ef5faabb9f7202ffe9938d",
+          "sent_sha256": "844eced0057d4ccaebb6553f371c750e021c4491be93b3b2498734869dacc321",
           "sent_size": [
             360,
             640
@@ -275,12 +275,12 @@
           "choice": "opt4",
           "file": "readback/cover-02-thumb160.png",
           "options": {
-            "opt1": "20 of 45 problems could break us",
-            "opt2": "25 of 45 problems could break the build",
+            "opt1": "25 of 45 problems could break the build",
+            "opt2": "26 of 45 problems could break the build",
             "opt3": "20 of 45 problems could mend the build",
             "opt4": "20 of 45 problems could break the build",
             "opt5": "20 of 45 problems would break the build",
-            "opt6": "26 of 45 problems could break the build"
+            "opt6": "20 of 45 problems could break us"
           },
           "passed": true,
           "probabilities": {
@@ -293,10 +293,10 @@
             "unreadable": 0.0
           },
           "probability": 1.0,
-          "question_sha256": "04b6d63166343118f31f0ec3a9c5f98330a442a323a57f5c85b771ee4493a554",
+          "question_sha256": "df6812a6380e11a71fbe3cc108a7de23626f7b4518a37013152883dc3fd374a8",
           "read": "20 of 45 problems could break the build",
           "sent_file": "readback/cover-02-thumb160-x2.png",
-          "sent_sha256": "bc693b0d766b7e9e7e25b8c4a6392058358cd665db5c73778f3f230ad8f7acf8",
+          "sent_sha256": "5424fa6c9a8219a9142658a76f5e84dee603b10238e2963de7c7b78fadf2ddd9",
           "sent_size": [
             320,
             400
@@ -330,77 +330,77 @@
         "probability": 0.99,
         "question_sha256": "285cb38eed5250f80d882189bdf86162c09919c792ebba7c788fe01eaa4b4280",
         "read": "Of 45 fixes, one cannot be closed without a real phone.",
-        "sent_sha256": "4015d077c0d0eb382cf74a089e38061e7878bab38af566acfe70223b146eb0ba",
+        "sent_sha256": "2bd6145b2b689ae51431f078bf32ae4d9fb5a835a2b0f9e4b4b4fdaaeb6f2b26",
         "true_label": "opt2",
         "variant": "180x320"
       },
-      "png_sha256": "c40049e92df0ff1ea3a75b4bc6d5d643af29e443c4446b1c9da73e66ce2b9c24",
+      "png_sha256": "ea6a9d92213086b6dc6a239198b172da3acaaef3d6bb15e5edf825a0c6277947",
       "readback": {
         "180x320": {
-          "choice": "opt3",
+          "choice": "opt6",
           "file": "readback/cover-03-180x320.png",
           "options": {
             "opt1": "One fix needs a plan",
-            "opt2": "Our fix needs a phone",
-            "opt3": "One fix needs a phone",
+            "opt2": "One fax needs a phone",
+            "opt3": "One fix needs a photo",
             "opt4": "One fix needs a person",
-            "opt5": "One fax needs a phone",
-            "opt6": "One fix needs a photo"
+            "opt5": "Our fix needs a phone",
+            "opt6": "One fix needs a phone"
           },
           "passed": true,
           "probabilities": {
             "opt1": 0.0,
             "opt2": 0.0,
-            "opt3": 1.0,
+            "opt3": 0.0,
             "opt4": 0.0,
             "opt5": 0.0,
-            "opt6": 0.0,
+            "opt6": 1.0,
             "unreadable": 0.0
           },
           "probability": 1.0,
-          "question_sha256": "6f1128ce9fb075ac77053f7aa93cc186dadd8d5c6c51734d4c182a197909caf8",
+          "question_sha256": "6dce47a018f3fb1ecfbb8328fc8716d28752f7b98fe60507a97a550f80e7e8a6",
           "read": "One fix needs a phone",
           "sent_file": "readback/cover-03-180x320-x2.png",
-          "sent_sha256": "4015d077c0d0eb382cf74a089e38061e7878bab38af566acfe70223b146eb0ba",
+          "sent_sha256": "2bd6145b2b689ae51431f078bf32ae4d9fb5a835a2b0f9e4b4b4fdaaeb6f2b26",
           "sent_size": [
             360,
             640
           ],
-          "true_label": "opt3",
+          "true_label": "opt6",
           "variant": "180x320",
           "what": "the whole 1080x1920 cover scaled to 180x320"
         },
         "thumb160": {
-          "choice": "opt3",
+          "choice": "opt6",
           "file": "readback/cover-03-thumb160.png",
           "options": {
             "opt1": "One fix needs a plan",
-            "opt2": "Our fix needs a phone",
-            "opt3": "One fix needs a phone",
+            "opt2": "One fax needs a phone",
+            "opt3": "One fix needs a photo",
             "opt4": "One fix needs a person",
-            "opt5": "One fax needs a phone",
-            "opt6": "One fix needs a photo"
+            "opt5": "Our fix needs a phone",
+            "opt6": "One fix needs a phone"
           },
           "passed": true,
           "probabilities": {
             "opt1": 0.0,
             "opt2": 0.0,
-            "opt3": 1.0,
+            "opt3": 0.0,
             "opt4": 0.0,
             "opt5": 0.0,
-            "opt6": 0.0,
+            "opt6": 1.0,
             "unreadable": 0.0
           },
           "probability": 1.0,
-          "question_sha256": "bfd26b582fea5568b08deecc372a740fcb20c445b9d76a9d831f82725a75035b",
+          "question_sha256": "c4ff4f08d11ef5d355f9b16daacc33e02aecbc0bb371ae6bceebd2e4d7b151e3",
           "read": "One fix needs a phone",
           "sent_file": "readback/cover-03-thumb160-x2.png",
-          "sent_sha256": "a37a71d997905611bb2ed97dafe01e207239829783693d00c095dc9e0fb03d41",
+          "sent_sha256": "84c7a29c32653435f8b2c10db69ae28ab7ea64baca476a643cb1e688567f3b52",
           "sent_size": [
             320,
             400
           ],
-          "true_label": "opt3",
+          "true_label": "opt6",
           "variant": "thumb160",
           "what": "the centre 1080x1350 crop (the 3:4 profile-grid view) scaled to 160x200"
         }
@@ -408,7 +408,7 @@
       "title": "One fix needs a phone"
     }
   },
-  "created_at": "2026-11-19T21:57:40Z",
+  "created_at": "2026-11-20T05:07:08Z",
   "ffmpeg": "9.0.2",
   "judge": "TypeSafe Jev (jev-latest) via jev-decide",
   "min_probability": 0.6,

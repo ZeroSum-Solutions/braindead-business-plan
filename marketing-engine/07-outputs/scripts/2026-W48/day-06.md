@@ -12,49 +12,47 @@ ending_known: true
 ---
 
 ## Hook
-Picture: A builder at the laptop, the decision log entry on screen, the refund line in focus.
+Picture: A builder at a laptop with the decision log entry open on screen, the words 'Our refund has one catch' over the frame.
 On-screen text: "Our refund has one catch."
 First line: "Our refund has one catch."
 
 ## Script
 Our refund has one catch.
-We said no to a free trial.
-Instead we set a 14-day refund rule with no questions asked.
-(Cut to the close shot of the data deletion line.) The catch: if you take the refund, your account data is deleted.
-(Back to the laptop.) Our rule sets the first month at the tier price.
-(Cut to the rejected options line.) We rejected a cheaper first month and a higher one.
-(Back to the builder, looking at camera.) Would you trade a free trial for a 14-day refund rule like that?
+We're three friends building an AI business in public.
+We decided not to offer a free trial.
+Instead, we chose a 14-day refund window, no questions asked.
+The catch is that if you take the refund, we delete your account data.
+We logged it just before eight at night.
+(Beat, look at the camera.)
 
 ## Cuts
-0:00-0:03 builder at laptop, hook on screen; 0:03-0:10 same shot, no free trial and the 14-day refund rule; 0:10-0:18 tight close shot of the account data deletion line; 0:18-0:23 back to the builder at the laptop, first month at the tier price; 0:23-0:30 tight close shot of the rejected first-month options; 0:30-0:35 builder looks at camera and asks the closing question.
+0:00 medium on the builder at the laptop, hook line | 0:03 same shot, who we are | 0:07 close on the no-free-trial line in the log | 0:10 close on the 14-day refund wording | 0:16 close on the data-deleted line | 0:21 back to the builder for the late-evening log detail | 0:27 slight punch-in on the builder for the closing question
 
 ## On-screen text
 0:00 Our refund has one catch
-0:04 No free trial
-0:07 14 days, no questions asked
-0:12 A refund deletes your account data
-0:19 First month at the tier price
-0:24 Rejected: a cheaper or a higher first month
+0:07 No free trial
+0:10 14 days, no questions asked
+0:16 A refund deletes your account data
+0:28 Would a refund beat a free trial?
 
 ## Ending
-Line: "Would you trade a free trial for a 14-day refund rule like that?"
+Line: "Would a 14-day refund make you trust a new product more than a free trial would?"
 
 ## Caption
-No free trial. We picked a 14-day refund rule instead, and a refund deletes the account data.
+We picked a 14-day refund over a free trial, and a refund deletes the account data.
 
 ## Check before posting
-- The refund wording and the data deletion line on screen match decision D24.
-- No price, product name or person's name is readable in the decision log shot.
-- The first line and the on-screen hook both read: Our refund has one catch.
-- The video ends on the question and does not ask for likes, follows or comments.
+- The refund wording on screen matches the decision log: no free trial, 14 days, no questions asked, data deleted on refund.
+- No price, product name, company name, tier limits or web address is visible in any shot of the log.
+- Only the three friends appear on camera, and Meagan is not in any shot.
 
 ## Shots
-Framing: Vertical medium shot of the builder beside the laptop with the screen out of readable focus, then tight close shots of single lines on the screen.
-Location: The team's usual work desk, with no client material or other business visible.
+Framing: Medium shot of the builder at the laptop speaking to camera, then tight vertical close-ups of the screen. Frame the face clearly in the medium shot. Film each relevant log line separately in a tight close-up.
+Location: The team's usual workspace with the laptop on a desk.
 Capture: vertical 9:16, 4K, 30 fps
 Shot list:
-1. Medium shot: builder speaking to the phone camera beside the laptop (0:00-0:03) for the hook, screen angled out of readable focus so no names or headers show.
-2. Same medium shot continuing (0:03-0:10) for the no-free-trial and 14-day refund-rule lines.
-3. Tight phone close shot (0:10-0:18): only the account data deletion line, held long enough to read, with guarantee wording, prices, names and company or product identifiers outside the frame.
-4. Medium shot then tight close shot: builder at the laptop for the first-month line (0:18-0:23), then a tight phone close shot (0:23-0:30) of only the rejected first-month options line in a local plain-text window with all names and browser or repo headers out of frame.
-5. Medium shot: builder looking directly into the phone lens and speaking the closing question (0:30-0:35).
+1. Medium shot of the builder at the desk with the open laptop angled aside, speaking directly to camera.
+2. Tight close-up of the decision log open locally in large wrapped text on the no-free-trial line.
+3. Tight close-up of the 14-day refund wording.
+4. Tight close-up of the line that says account data is deleted on refund, framed so the next words in that entry stay out of shot.
+5. Medium shot of the builder back at the laptop for the late-evening detail and the closing question.

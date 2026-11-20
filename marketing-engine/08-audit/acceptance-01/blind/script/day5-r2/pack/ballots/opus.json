@@ -1,0 +1,222 @@
+{
+  "family": "anthropic",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Stop scrolling, because this is a total game-changer.",
+          "note": "This is a stock hook plus a superlative. The viewer does not learn who is talking or what happened. It is not the brief's hook line."
+        },
+        "pacing_structure": {
+          "at": "Revolutionary stuff, and we're just getting started.",
+          "note": "There is no turn, only escalating hype. The ending question has no link to what was studied."
+        },
+        "phone_readability": {
+          "at": "We study the shapes. We never copy.",
+          "note": "The short sentences are easy to say, but the hype lines around them are long, run-on and cluttered."
+        },
+        "truthful_proof": {
+          "at": "It's the smartest approach on the market, trusted by everyone who tries it.",
+          "note": "The claims are unproven and false-sounding ('ten times better', 'trusted by everyone'). The 59 and 81 figures are replaced by 'a pile of videos'. A viewer would be misled."
+        },
+        "visual_continuity": {
+          "at": "We study the shapes. We never copy. That's the secret nobody else is talking about",
+          "note": "The one factual thread breaks off into hype. Several hype sentences could be cut with no gap."
+        },
+        "voice": {
+          "at": "Revolutionary stuff, and we're just getting started.",
+          "note": "This is interchangeable marketing voice with no personal point of view."
+        }
+      },
+      "last_third": "The closing lines are promises ('ten times better', 'trusted by everyone') and then a loosely related question, not a specific, true result.",
+      "last_third_at": "what's the one video you could never stop watching?",
+      "saw": "A single paragraph opening with 'Stop scrolling', describing the intel step without any numbers, stacking superlatives and promises, and ending with a question about a video the viewer could never stop watching.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Today our intel step found 59 videos that beat their own channel's median.",
+          "note": "It opens on the concrete hook fact. 'Our' shows a team is talking, but who they are only comes in the second line."
+        },
+        "pacing_structure": {
+          "at": "That is all that happened today.",
+          "note": "There is setup and explanation but no real turn. This line flattens the energy before the question."
+        },
+        "phone_readability": {
+          "at": "A median is the middle result for a channel, so these videos did better than that channel usually does.",
+          "note": "Most lines take one breath. This one is long, but plain."
+        },
+        "truthful_proof": {
+          "at": "From them, we saved 81 lines.",
+          "note": "Both numbers appear and the median is explained. There is no hype. It does not say what the lines are, such as titles."
+        },
+        "visual_continuity": {
+          "at": "A median is the middle result for a channel, so these videos did better than that channel usually does.",
+          "note": "The definition follows directly from the opening claim, and each line builds on the one before."
+        },
+        "voice": {
+          "at": "That is all that happened today. The step ran, and now we have material to learn from.",
+          "note": "It is honest and modest, but there is little personal point of view. Many teams could say it."
+        }
+      },
+      "last_third": "It lands on a plain statement of what happened and a relevant small question. 'Tomorrow we keep building' is a mild sign-off.",
+      "last_third_at": "What is one video you would study to see why it did well?",
+      "saw": "Seven short spoken paragraphs that open on the 59-videos fact, name Day 5, explain the median, report the 81 lines saved as shapes, and end with a question about a video the viewer would study.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hey everyone, welcome back to Day 5 of our build in public series.",
+          "note": "The opener clears its throat and assumes a returning viewer, so it does not stand alone for a stranger."
+        },
+        "pacing_structure": {
+          "at": "Be sure to like and follow to join the journey.",
+          "note": "There is no turn. The script fades into a call to action and then tacks on a question."
+        },
+        "phone_readability": {
+          "at": "Today our intel step found 59 outlier videos that beat their channel's median, and it saved 81 lines as shapes to study, never to copy.",
+          "note": "This key sentence packs both facts into one long breath that is hard to follow by ear."
+        },
+        "truthful_proof": {
+          "at": "We save time on research. We build with more clarity.",
+          "note": "The numbers are present, but these benefit claims and 'committed to creating real value' have no support."
+        },
+        "visual_continuity": {
+          "at": "At the end of the day, we are committed to creating real value for our community.",
+          "note": "The tone jumps from fact to a corporate statement. The bullets could be removed with no gap."
+        },
+        "voice": {
+          "at": "We learn from what works. We save time on research. We build with more clarity.",
+          "note": "Benefit bullets and a corporate closing line cap voice at 2."
+        }
+      },
+      "last_third": "The last third is thanks and a like-and-follow call to action, followed by a generic question.",
+      "last_third_at": "What is one thing you study before you make something?",
+      "saw": "A 'welcome back' vlog intro that states the 59 and 81 facts in one long sentence, then gives three benefit bullets, a corporate commitment line and a like-and-follow ask, and ends with a question.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Saving 81 lines, copying zero.",
+          "note": "It opens on a crisp, concrete hook that is also on screen. Who is talking comes one line later ('three friends')."
+        },
+        "pacing_structure": {
+          "at": "(beat) Here's what made us doubt it a bit.",
+          "note": "This is a clear turn after the numbers. The script ends on a real question about the line between learning and copying, which ties back to the hook."
+        },
+        "phone_readability": {
+          "at": "Our first run found 59 of them.",
+          "note": "The lines are short and take one breath each. 'From those, we saved 81 lines: 59 titles and 22 first description lines' is the densest one to say."
+        },
+        "truthful_proof": {
+          "at": "They're not spoken openings we checked.",
+          "note": "It splits the 81 into 59 titles and 22 description lines, and it states its own limit openly. I would keep this doubt beat as a reference."
+        },
+        "visual_continuity": {
+          "at": "That's a video that beat its own channel's median upload.",
+          "note": "Each line defines or builds on the one before. The cuts match the screen and builder shots to each beat. The closing question sits in a separate section, which is a minor seam."
+        },
+        "voice": {
+          "at": "Here's what made us doubt it a bit.",
+          "note": "This is a self-skeptical builder voice that names its own weak point. It is not brand voice."
+        }
+      },
+      "last_third": "The final shot holds on the builder for a pointed question about learning versus copying. That question comes from the hook, not from a call to action.",
+      "last_third_at": "5. Builder to camera for the closing question, held a beat after the last word.",
+      "saw": "A full production doc: frontmatter, a hook, a 10-line script that defines outliers, gives 59 outliers and 81 lines (59 titles and 22 description lines), and adds a doubt beat, plus timed cuts, on-screen text, an ending question, a caption, pre-post checks and a shot list.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 5,
+        "phone_readability": 4,
+        "truthful_proof": 5,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Did you know that the best way to grow is to learn from what already works?",
+          "note": "This is a stock 'did you know' rhetorical opener. Nothing about the actual event or speaker appears."
+        },
+        "pacing_structure": {
+          "at": "Small steps add up over time, and the people who show up every day are the ones who get results.",
+          "note": "There is no setup or turn, just stacked platitudes before the question."
+        },
+        "phone_readability": {
+          "at": "Look at what others are doing, and find the patterns that stand out.",
+          "note": "The words are plain and easy to say, but by ear it is empty."
+        },
+        "truthful_proof": {
+          "at": "Every great creator started by learning from someone else.",
+          "note": "There are no numbers, names or event details. The brief's facts are missing completely."
+        },
+        "visual_continuity": {
+          "at": "So keep an eye on what's working, and stay consistent.",
+          "note": "The script drifts from patterns to consistency advice. The sentences are interchangeable and could be reordered."
+        },
+        "voice": {
+          "at": "It's all about studying the shapes, not copying the words.",
+          "note": "This is generic coaching voice with no particular person behind it."
+        }
+      },
+      "last_third": "It fades into self-help platitudes and a vague 'building in public' mention instead of anything that happened.",
+      "last_third_at": "What's one thing you've learned from someone else lately?",
+      "saw": "A generic motivational paragraph that opens with 'Did you know' about learning from what works, never states the 59 or 81 figures or what happened, and ends with a question about learning from someone else.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    }
+  },
+  "judge": "opus",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 43.837
+  },
+  "modality": "text",
+  "model": "claude-opus-5-5",
+  "pack_id": "run-script-beb60a33",
+  "pack_sha256": "7978234358100e02b6cdf72258d513ed491ca82ecf78c3a2b61d09ca47f28bda",
+  "ranking": [
+    "D",
+    "B",
+    "C",
+    "E",
+    "A"
+  ],
+  "run_id": "judge-20261120T044214Z-d32fad"
+}

@@ -19,19 +19,19 @@ A bridal or custom piece starts with one message. It can arrive as an Instagram 
 ## What does it set up, step by step?
 It starts with three things. DMs, email and the website form land in one place, with who answered and when. A booking page for consults comes with a confirmation and a reminder before the visit. An open quote that goes quiet comes back to your list on a date you set.
 
-- Nothing chases a client without your say.
-- A reply can wait as a draft until someone on your team approves it.
-- A free 30-minute call with Devin comes first.
-- Next comes a [read-only check](https://zerosumsolutions.com/process): five hours on your own systems, with a live sample, a written go or no-go and a fixed quote.
-- Before building, you and Devin agree the tests the workflow must pass.
+1. You start with a free 30-minute call with Devin.
+2. A [read-only check](https://zerosumsolutions.com/process) follows: five hours on your own systems, with a live sample, a written go or no-go and a fixed quote.
+3. Next comes the build, after you and Devin agree the tests the workflow must pass.
+4. Then comes acceptance, with 30 days of defect correction afterwards.
+5. You then approve the next milestone, keep it running with monthly support, or stop.
 
 ## What does it cost in time and money?
-The aim is a working first workflow within four weeks. Dates depend on access to your systems and are set in your quote. Every project gets a fixed quote before work starts. Hosting, model usage and software are billed at cost and disclosed before signing.
+The aim is a working first workflow within four weeks. Dates depend on access to your systems and are set in your quote. Every project gets a fixed quote before work starts. The read-only check is paid at signing and counts toward the fee.
 
-- Online orders can be a later milestone, quoted on its own.
+Hosting, model usage and software are billed at cost and disclosed before signing. Online orders can be a later milestone, quoted on its own.
 
 ## Do I have to change my software?
-You do not have to change software. There is no new system for your staff to learn first. If one of the tools will not allow outside access, the read-only check finds that out before any build starts. Read-only access comes first, and write access comes only for a build you approved.
+You do not have to change software. There is no new system for your staff to learn first. If one of the tools will not allow outside access, the read-only check finds that out before any build starts. Nothing chases a client without your say.
 
 ## Who is this for, and who is it not for?
 It is for owner-led jewelers who do bridal and custom work. It is not for a business that wants to replace all its software at once. It is not for a business that wants a fixed price for the whole business before anyone has looked at it.

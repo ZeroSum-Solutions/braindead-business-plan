@@ -1,0 +1,222 @@
+{
+  "family": "google",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "frames"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "001.png",
+          "note": "Frame 001.png (t=0s) shows the literal unfilled placeholder 'Company Name' while the transcript opens with 'Welcome to Company Name. Our mission is to provide excellent service,' giving zero indication of an inbox product or why to stay."
+        },
+        "pacing_structure": {
+          "at": "003.png",
+          "note": "Three header cards flash rapidly from t=0s to t=2s (001.png to 003.png), after which the pace stalls into static 6-second title cards at t=8s, t=14s, t=20s, and t=26s with no setup, turn, or payoff."
+        },
+        "phone_readability": {
+          "at": "005.png",
+          "note": "The smallest text—two- and three-word centered headers such as 'Why Choose Us' in 005.png—is large and high-contrast, but the item contains no product UI or key objects at all."
+        },
+        "truthful_proof": {
+          "at": "004.png",
+          "note": "Frame 004.png (t=8s) shows only the words 'Our Services' on a blank white rectangle while the transcript says 'Our services include solutions,' offering zero pilot captures or product proof."
+        },
+        "visual_continuity": {
+          "at": "001.png",
+          "note": "Frames 001.png and 004.png maintain the exact same blue border, white fill, and centered dark sans-serif font, but only as an empty slide template with no product subject."
+        },
+        "voice": {
+          "at": "004.png",
+          "note": "There is no line a real founder would say; the transcript reads 'Our services include solutions. Why choose us, we care,' without even replacing 'Company Name.'"
+        }
+      },
+      "last_third": "From t=20s ('Contact Us') to t=26s ('Thank You' in 007.png), it fades out on empty template sign-off cards with no contact details, product payoff, or real ask.",
+      "last_third_at": "007.png",
+      "saw": "Seven blue-bordered white title cards displaying generic corporate section headers from 'Company Name' to 'Thank You' over 26 seconds, paired with an unedited placeholder transcript.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "001.png",
+          "note": "Frame 001.png (t=0.5s) immediately states the core approval premise—'A customer asks. A person decides.' over 'Drawn from real captures of the pilot build.'—with no spoken transcript, but shows only a dark abstract slab until the inbox UI appears at t=5.5s–8.0s."
+        },
+        "pacing_structure": {
+          "at": "018.png",
+          "note": "From t=15.5s to t=40.5s the film moves briskly every 2.5s through typing, draft toast, and approval click, but suffers a dead black frame at t=13.0s and slows after t=43.0s (018.png) into static 5–8s holds across t=45.5s–50.5s, t=53.0s–58.0s, and t=60.5s–64.7s."
+        },
+        "phone_readability": {
+          "at": "022.png",
+          "note": "Enlarged UI cards, buttons, and white confirmation toasts stay high-contrast inside phone safe zones, with only micro-labels—most notably the miniature bottom nav 'Home Inbox Calendar Customers Site Agents' in 022.png and the 'Drafted by mara@haldenrowe.example' audit line in 016.png—running small."
+        },
+        "truthful_proof": {
+          "at": "015.png",
+          "note": "Frames 008.png through 016.png demonstrate concrete pilot workflow data—typing a sapphire-halo reply to Linnea Castellanos alongside her Fri, Nov 20, 3:00 PM showroom booking and clicking 'Approve and queue' in 015.png—but every frame is badged 'SIMPLIFIED RECREATION' rather than showing raw captures of the pilot screen."
+        },
+        "visual_continuity": {
+          "at": "006.png",
+          "note": "While 004.png and 014.png hold a cohesive dark editorial grid, serif/sans pairing, and indigo accent system, 006.png (t=13.0s) clashes sharply with 005.png and 007.png by dropping to a completely blank black frame that erases all persistent chrome."
+        },
+        "voice": {
+          "at": "025.png",
+          "note": "There is no spoken voice-over transcript, though the on-screen editorial copy has a plain, specific, anti-hype point of view in lines like 'Nothing sends until a person says yes.' (014.png) and 'Invented business, real captures. The name and the price are not shown yet.' (025.png)."
+        }
+      },
+      "last_third": "After showing the follow-up helper and phone-width inbox, the final card at 025.png–027.png (t=60.5s–64.7s) lands on an honest meta-disclaimer ('NAME PENDING' and 'PRICE PENDING') rather than a real ask or next step for a business owner.",
+      "last_third_at": "025.png",
+      "saw": "A 64.7-second dark-mode landscape product film with left-column editorial headlines and animated UI recreations on the right showing an inbox, booked-showroom context, live reply drafting, cursor click on 'Approve and queue', follow-up agent settings, phone view, and a pilot-build note, with no spoken transcript.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 3,
+        "visual_continuity": 3,
+        "voice": 3
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "001.png",
+          "note": "Frame 001.png (t=0s) displays 'THE #1 BEST SOLUTION' with transcript 'The number one best solution in the world,' telling the viewer nothing about what the product is or how it works."
+        },
+        "pacing_structure": {
+          "at": "003.png",
+          "note": "Three slogan cards fire between t=0s and t=2s (001.png to 003.png) before shifting into repetitive 6-second static hype cards at t=8s, t=14s, t=20s, and t=26s with no story setup, turn, or proof."
+        },
+        "phone_readability": {
+          "at": "004.png",
+          "note": "The smallest text is the two-line uppercase headline 'REVOLUTIONARY TECHNOLOGY' in 004.png, which is large and high-contrast on black, but zero key product objects appear anywhere."
+        },
+        "truthful_proof": {
+          "at": "003.png",
+          "note": "Frame 003.png (t=2s) claims 'TRUSTED BY MILLIONS' (followed by 'GUARANTEED SUCCESS' in 005.png) with zero product screens, making unbacked, misleading claims for a pilot build."
+        },
+        "visual_continuity": {
+          "at": "001.png",
+          "note": "Frames 001.png and 004.png keep identical yellow uppercase sans-serif typography centered on a flat black background, but hold only generic text slogans with no product subject."
+        },
+        "voice": {
+          "at": "004.png",
+          "note": "Every line is generic ad-copy spam—such as 'Ten times your results. Trusted by millions. Revolutionary, game changing technology'—with zero human or founder specificity."
+        }
+      },
+      "last_third": "At t=20s ('THE FUTURE IS HERE') and t=26s ('JOIN NOW' in 007.png), it ends on a bare 'JOIN NOW' command with no product context, destination, or earned payoff.",
+      "last_third_at": "007.png",
+      "saw": "Seven black slides with bold yellow all-caps marketing superlatives from 'THE #1 BEST SOLUTION' to 'JOIN NOW' over 26 seconds, paired with a matching hype voice-over transcript.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "001.png",
+          "note": "Frame 001.png (t=0s) asks 'Are you READY to level up?' while the transcript says 'Hey guys, are you ready to level up your business?'—generic motivational bait that never names the product."
+        },
+        "pacing_structure": {
+          "at": "004.png",
+          "note": "After flashing text-emoji-text at t=0s, t=0.5s, and t=2s, the timeline slows to 6-second static clichés at t=8s, t=14s, t=20s, and t=26s where the tease 'Here is the secret nobody tells you' (004.png) pays off only with 'Success starts with a mindset shift.'"
+        },
+        "phone_readability": {
+          "at": "002.png",
+          "note": "While the two-line text in 003.png ('Most people never reach their full potential') is large, the lone visual object—the tiny centered rocket emoji in 002.png—is minuscule at phone size and no product UI is shown."
+        },
+        "truthful_proof": {
+          "at": "002.png",
+          "note": "Frame 002.png (t=0.5s) shows only a tiny stock rocket emoji on a gradient, and 005.png offers 'Success starts with a mindset shift,' with zero captures of any software."
+        },
+        "visual_continuity": {
+          "at": "001.png",
+          "note": "Frames 001.png and 005.png share the same purple-to-blue gradient and white sans-serif font, while 002.png abruptly drops all text for a tiny isolated rocket emoji."
+        },
+        "voice": {
+          "at": "007.png",
+          "note": "The transcript consists entirely of stock creator clichés—'Hey guys, are you ready to level up your business?' and 'Take action today and like and subscribe'—that any generic channel could say."
+        }
+      },
+      "last_third": "Frames 006.png (t=20s, 'Take action today!') and 007.png (t=26s, 'Like and subscribe!') end on generic social-media engagement bait rather than a product payoff or business ask.",
+      "last_third_at": "007.png",
+      "saw": "Seven purple-to-blue gradient slides showing motivational social-media text prompts and one tiny rocket emoji over 26 seconds, accompanied by a generic hustle-style voice-over transcript.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "001.png",
+          "note": "Frame 001.png (t=0.5s) states 'A customer asks. A person decides. Drawn from real captures of the pilot build.' without a logo sting, but has no spoken transcript and leaves the right half of the white screen blank until t=5.5s."
+        },
+        "pacing_structure": {
+          "at": "006.png",
+          "note": "Although the 8 slides follow a logical setup-to-approval sequence, the pace never varies: each scene freezes on a single static image for 7.5 to 10 seconds (such as t=13.0s–20.5s in 006.png–009.png, t=23.0s–30.5s, and t=33.0s–40.5s) with zero motion inside the frame."
+        },
+        "phone_readability": {
+          "at": "018.png",
+          "note": "Shrinking full desktop browser captures into less than half the frame width renders UI copy—especially form helper text like 'A whole number from 1 to 200' in 018.png and the stacked dark notification toasts and audit timestamps in 014.png—illegible on a phone."
+        },
+        "truthful_proof": {
+          "at": "014.png",
+          "note": "Frames 006.png, 010.png, and 014.png display authentic full-window screenshots of the pilot web app, but only as frozen before-and-after stills that skip the live typing and approval tap—and 025.png mislabels them 'A simplified recreation.'"
+        },
+        "visual_continuity": {
+          "at": "022.png",
+          "note": "Frames 006.png and 014.png maintain consistent left-column type and desktop screenshot framing on white, but clash with 001.png/025.png (half-blank white slides) and 022.png, where a narrow mobile screenshot leaves a wide center gap and clips a conversation card beneath the bottom nav bar."
+        },
+        "voice": {
+          "at": "025.png",
+          "note": "There is no spoken voice-over transcript, and although on-screen lines like 'Nothing sends until a person says yes.' (014.png) are plainspoken, 025.png ('A simplified recreation of the real build') contradicts the raw screenshots actually shown."
+        }
+      },
+      "last_third": "After static screenshots of the Agents page and mobile inbox, 025.png–027.png (t=60.5s–64.7s) end on a half-empty white disclaimer slide ('The name and the price are not shown yet.') with no real ask and inaccurate copy calling the raw screenshots a simplified recreation.",
+      "last_third_at": "025.png",
+      "saw": "A 64.7-second white-background landscape slideshow pairing left-aligned black sans-serif headlines with static light-mode browser screenshots of the Halden & Rowe pilot web app on the right, with no spoken transcript.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 3,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    }
+  },
+  "judge": "carbon",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 422.372
+  },
+  "modality": "frames",
+  "model": "gemini-4-carbon-high",
+  "pack_id": "run-video-435d0d20",
+  "pack_sha256": "a2da3096a785d0736b1c14ae671c095e3edaf07ae2008554c1648f838b5b226b",
+  "ranking": [
+    "B",
+    "E",
+    "D",
+    "A",
+    "C"
+  ],
+  "run_id": "judge-20261120T033648Z-f8cf5f"
+}

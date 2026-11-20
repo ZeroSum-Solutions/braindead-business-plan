@@ -12,55 +12,53 @@ ending_known: false
 ---
 
 ## Hook
-Picture: A builder at a laptop points at a calendar on the screen, with Jan 14 circled.
+Picture: A builder at the laptop points at a calendar on screen, with Jan 14 circled.
 On-screen text: "Soft launch first, public later."
 First line: "Soft launch first, public later."
 
 ## Script
 Soft launch first, public later.
-(Builder points at the calendar.) That's the launch plan we set.
-(Point at Jan 14.) Jan 14 is the target for build complete, when friends and family try it first.
-(Sweep across Jan 15 to 27.) Jan 15 to 27 is set aside to find and fix bugs.
-(Point at Jan 27.) Jan 27 is the target public go-live.
-That wasn't the plan at first.
-In our first planning round, Jan 14 was going to open the public portal.
-In round two, we moved public go-live to Jan 27.
-The revised plan puts friends and family first, then bug fixing, then the public launch.
+We're three friends building an AI business in public, and we set our launch plan.
+Our first plan opened to the public on Jan 14.
+On the second pass, we changed it.
+Now Jan 14 is when everything should be built and go to friends and family.
+Jan 15 to 27 is for finding and fixing bugs.
+Jan 27 is when the public gets in.
+It surprised us how much calmer that felt than one big launch day.
+(Point at the calendar on each date.)
 
 ## Cuts
-0:00 builder at laptop, hook line | 0:04 close on calendar, Jan 14 | 0:09 sweep across Jan 15 to 27 | 0:13 close on Jan 27 | 0:16 back to builder, round one plan | 0:22 close on calendar, Jan 14 moved to Jan 27 | 0:27 builder to camera, ending | 0:36 out
+0:00 hook on the calendar, hard cut at 0:03. 0:03 wide on the three friends line. 0:08 back to laptop for the first plan. 0:13 point at Jan 14 on 'Now Jan 14'. 0:19 point along Jan 15 to 27. 0:24 point at Jan 27. 0:28 face to camera for the reaction. 0:33 ending line, hold on calendar to 0:40.
 
 ## On-screen text
 0:00 Soft launch first, public later
-0:04 Jan 14 target: build complete, soft launch to friends and family
-0:09 Jan 15 to 27: find and fix bugs
-0:13 Jan 27: target public go-live
-0:18 Round one plan: open public portal Jan 14
-0:22 Round two: public go-live moved to Jan 27
+0:04 Three friends building an AI business in public
+0:13 Jan 14: built, friends and family
+0:19 Jan 15 to 27: find and fix bugs
+0:24 Jan 27: public go-live
 
 ## Ending
-A (if On filming day the plan still has Jan 27 as the public go-live.): "What's at stake next: every bug friends and family find from Jan 15 to 27 has to be fixed before public go-live on Jan 27."
-B (if The dates changed again before filming day. Hold filming, rewrite the script, on-screen text, calendar and caption from the updated plan, then use this ending.): "The dates moved again. What's at stake next: every bug friends and family find has to be fixed before the new public go-live."
+A (if All three of us still think the plan is right after talking it through): "Tomorrow is our Monday recap. Can three of us stay on track that whole stretch?"
+B (if One of us wanted to move a date or change the order): "Tomorrow is our Monday recap, and how three people stay on track. Does this plan survive it?"
 
 ## Caption
-Soft launch Jan 14, fix bugs Jan 15 to 27, public go-live Jan 27.
+We set our launch in stages: friends and family first, time to fix bugs, then the public.
 
 ## Check before posting
-- The dates on screen read Jan 14, Jan 15 to 27 and Jan 27, and nothing else.
-- No product, company, client or tester name, and no private calendar entry, is visible or spoken.
-- Check the current launch plan before filming. If any date changed, verify it and update the narration, on-screen text, calendar and caption together.
-- The right ending is used: Jan 27 is still the public go-live (A) or the dates moved (B).
-- Meagan does not appear in any shot.
+- Dates match the facts: Jan 14 soft launch to friends and family, Jan 15 to 27 bug fixing, Jan 27 public go-live.
+- The script says the plan was set, not that anything is already built or launched.
+- Pick ending A or B to match what happened, and keep the total spoken words between 55 and 125.
+- No product name, price, tester or client name, and Meagan does not appear in any shot.
 
 ## Shots
-Framing: Vertical, medium shot of the builder at the laptop (screen legibility not required in the wide take). Close-ups of a clean schedule view showing only the Jan 14, Jan 15 to 27 and Jan 27 milestones.
-Location: The team's usual workspace, at a table with a laptop.
+Framing: Medium close shot of the builder at the laptop, screen visible over the shoulder, then a face-to-camera shot for the reaction line.
+Location: The team's usual workspace with the laptop on a desk.
 Capture: vertical 9:16, 4K, 30 fps
 Shot list:
-1. Builder at the laptop saying the hook line, calendar visible on screen
-2. Close-up of the screen with Jan 14 circled
-3. Finger or cursor sweeping across Jan 15 to 27
-4. Close-up of Jan 27 circled
-5. Builder to camera for the round one line
-6. Close-up of the calendar as Jan 14 moves to Jan 27
-7. Builder to camera for the ending stakes
+1. Laptop screen showing a calendar with Jan 14, Jan 15 to 27 and Jan 27 marked, hook line spoken over it
+2. Wide shot of the three friends together at the desk for the 'three friends' line
+3. Builder at the laptop for the first plan line
+4. Builder points at Jan 14 on the screen
+5. Builder points along Jan 15 to 27
+6. Builder points at Jan 27
+7. Face to camera for the reaction line and the ending

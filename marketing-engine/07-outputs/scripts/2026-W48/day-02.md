@@ -12,51 +12,55 @@ ending_known: true
 ---
 
 ## Hook
-Picture: Screen capture of the review findings list, with the number 14 in large type above it.
+Picture: Close shot of a laptop screen showing a list of 14 review findings, with one blocker highlighted.
 On-screen text: "A second AI found 14 problems."
 First line: "A second AI found 14 problems."
 
 ## Script
 A second AI found 14 problems.
-It was reviewing our first engine code.
+We're three friends building an AI business in public.
+(cut to friend to camera) It was reviewing the first code for our engine.
 Eight of the 14 were blockers.
-We did not take its word for it.
-(Cut to the builder at the computer.) We checked each one against the code.
+Honestly, that number surprised us.
+So we didn't take its word for it.
+(cut to laptop) We checked each one against the code.
 All 14 were real.
-So we fixed all 14.
-(Cut to the test run.) After that, the engine's tests went to 95 passing.
-We checked the review, too.
+All 14 got fixed.
+And the engine's tests went to 95 passing.
+A second reviewer caught what we missed.
+And we still checked every claim it made.
 
 ## Cuts
-0:00 findings list, hard open on the hook. 0:05 close on the blocker count. 0:11 builder at the computer opening a finding. 0:13 code and finding side by side. 0:15 hold on the list, all 14 marked fixed. 0:18 test run scrolling. 0:21 test count lands on 95 passing. 0:22 back to the builder for the last line and the ending, through 0:30.
+0:00 findings list, hard open on the hook. 0:03 friend to camera for who we are. 0:09 findings list, scroll to the blockers. 0:15 builder at the laptop checking a finding against the code. 0:21 quick cuts through three more checks. 0:26 test run finishing at 95 passing. 0:31 same friend to camera for the last line and the ending.
 
 ## On-screen text
 0:00 A second AI found 14 problems
-0:05 8 of them were blockers
-0:11 Each one checked against the code
-0:15 All 14 real, all 14 fixed
-0:21 95 tests passing
+0:09 8 were blockers
+0:15 We checked each one against the code
+0:22 All 14 real, all 14 fixed
+0:26 95 tests passing
 
 ## Ending
-Line: "Tomorrow, we explain why we reversed our call to never sell the canvas."
+Line: "Tomorrow we explain why we reversed our call to never sell the canvas. Would you have reversed it?"
 
 ## Caption
-A second AI found 14 problems in our first engine code. We checked every one before we fixed it.
+A second AI reviewed our first engine code and found 14 problems. We checked every one before we fixed it.
 
 ## Check before posting
-- No product, company, model or tool name is visible in the findings list, the code or the test run.
-- The numbers on screen match the script: 14 problems, 8 blockers, 95 passing.
-- Meagan does not appear in any shot.
+- Evidence E01 (2026-11-19) matches every number spoken and on screen: 14 problems, 8 blockers, 95 tests passing.
+- The findings list on screen shows 14 problems and 8 blockers, matching the script.
+- The test run on screen shows 95 passing.
+- No model, product or company name is visible in any screen capture.
 
 ## Shots
-Framing: Screen capture full frame for the findings list and the test run. Builder at the computer, chest up, screen glow on the face, a little off center.
-Location: The team's usual workspace, at the computer.
+Framing: Screen capture for the findings and the test run; one of the builders chest-up at eye level for the intro and ending.
+Location: The team's usual workspace, at the laptop.
 Capture: vertical 9:16, 4K, 30 fps
 Shot list:
-1. Screen capture: the review findings list, scrolled slowly, with the count of 14 visible.
-2. Screen capture: the 8 blockers highlighted or filtered in the list.
-3. Builder at the computer opening a finding.
-4. Over-the-shoulder shot of the code and the finding side by side.
-5. Screen capture: the findings list with all 14 marked fixed.
-6. Screen capture: the test run, ending on the 95 passing line.
-7. Builder looking at the camera for the last line and the ending.
+1. Screen capture of the review findings list, one blocker highlighted
+2. Builder to camera saying who we are
+3. Screen capture scrolling to the 8 blockers
+4. Builder at the laptop checking a finding against the code
+5. Quick cuts of three more findings being checked
+6. Screen capture of the test run finishing at 95 passing
+7. Same builder to camera for the last line and the closing question

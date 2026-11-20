@@ -1,9 +1,9 @@
 {
-  "actor": "engine verify (verify-20261120T030230Z-dca9)",
+  "actor": "engine verify (verify-20261120T052309Z-5c22)",
   "artefacts": [],
   "blocker": "CODE gate: confirmation review of the final bytes: no Sol transcript on file inside the repo",
   "check_file": "08-audit/checks/E1.py",
-  "checked_at": "2026-11-20T03:16:48Z",
+  "checked_at": "2026-11-20T05:38:21Z",
   "code_gate": {
     "check_sha256": "a390d311ea665208d73516871e2c909e557d6afed3e6abce176c99b1e6f2191e",
     "core_ok": false,
@@ -65,8 +65,8 @@
         "null",
         "-"
       ],
-      "output_sha256": "ad95bf3094c7b7d71fdde06bc1bb6d242be28a80cd7f69b3df3282a02fe03410",
-      "output_tail": "T:-23 LUFS    M: -36.7 S: -16.4     I: -13.9 LUFS       LRA:   0.5 LU  FTPK: -39.2 -37.9 dBFS  TPK:  -4.6  -5.7 dBFS\n[Parsed_ebur128_0 @ 0x797040a80] Summary:\n\n  Integrated loudness:\n    I:         -13.9 LUFS\n    Threshold: -24.0 LUFS\n\n  Loudness range:\n    LRA:         0.5 LU\n    Threshold: -33.9 LUFS\n    LRA low:   -14.1 LUFS\n    LRA high:  -13.6 LUFS\n\n  True peak:\n    Peak:       -4.6 dBFS\n[out#0/null @ 0x797040300] video:0KiB audio:12188KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:01:05.00 bitrate=N/A speed= 205x elapsed=0:00:00.31    \n",
+      "output_sha256": "e9bd5f4d046a874fd2713ea8854b6b11a5d975fe181da80fbb1650abc622a4ab",
+      "output_tail": "T:-23 LUFS    M: -36.7 S: -16.4     I: -13.9 LUFS       LRA:   0.5 LU  FTPK: -39.2 -37.9 dBFS  TPK:  -4.6  -5.7 dBFS\n[Parsed_ebur128_0 @ 0xb37020a80] Summary:\n\n  Integrated loudness:\n    I:         -13.9 LUFS\n    Threshold: -24.0 LUFS\n\n  Loudness range:\n    LRA:         0.5 LU\n    Threshold: -33.9 LUFS\n    LRA low:   -14.1 LUFS\n    LRA high:  -13.6 LUFS\n\n  True peak:\n    Peak:       -4.6 dBFS\n[out#0/null @ 0xb37020300] video:0KiB audio:12188KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:01:05.00 bitrate=N/A speed= 210x elapsed=0:00:00.30    \n",
       "rc": 0,
       "secs": 0.4,
       "timed_out": false,
@@ -124,8 +124,8 @@
         "null",
         "-"
       ],
-      "output_sha256": "1bd5d6011f3bc7062377ff8b29c1d2e1898f785395245e4fd225c4299b2ec911",
-      "output_tail": "ET:-23 LUFS    M: -36.4 S: -16.2     I: -13.9 LUFS       LRA:   1.0 LU  FTPK: -39.1 -37.9 dBFS  TPK:  -5.1  -5.6 dBFS\n[Parsed_ebur128_0 @ 0xab1044a80] Summary:\n\n  Integrated loudness:\n    I:         -13.9 LUFS\n    Threshold: -24.1 LUFS\n\n  Loudness range:\n    LRA:         1.0 LU\n    Threshold: -33.8 LUFS\n    LRA low:   -14.4 LUFS\n    LRA high:  -13.4 LUFS\n\n  True peak:\n    Peak:       -5.1 dBFS\n[out#0/null @ 0xab1044300] video:0KiB audio:4688KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:25.00 bitrate=N/A speed= 204x elapsed=0:00:00.12    \n",
+      "output_sha256": "cd44865766d97476db6557b390bad6e5413ad3105144913a83459fffbb07f04d",
+      "output_tail": "ET:-23 LUFS    M: -36.4 S: -16.2     I: -13.9 LUFS       LRA:   1.0 LU  FTPK: -39.1 -37.9 dBFS  TPK:  -5.1  -5.6 dBFS\n[Parsed_ebur128_0 @ 0xc4f020a80] Summary:\n\n  Integrated loudness:\n    I:         -13.9 LUFS\n    Threshold: -24.1 LUFS\n\n  Loudness range:\n    LRA:         1.0 LU\n    Threshold: -33.8 LUFS\n    LRA low:   -14.4 LUFS\n    LRA high:  -13.4 LUFS\n\n  True peak:\n    Peak:       -5.1 dBFS\n[out#0/null @ 0xc4f020300] video:0KiB audio:4688KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:25.00 bitrate=N/A speed= 203x elapsed=0:00:00.12    \n",
       "rc": 0,
       "secs": 0.2,
       "timed_out": false,
@@ -183,8 +183,8 @@
         "null",
         "-"
       ],
-      "output_sha256": "e9db87a6f9fcd4b9a489d700e7a87bc3c8744fe803ef416451782b45420efc6f",
-      "output_tail": "ET:-23 LUFS    M: -36.4 S: -16.2     I: -13.9 LUFS       LRA:   1.0 LU  FTPK: -39.1 -37.9 dBFS  TPK:  -5.1  -5.6 dBFS\n[Parsed_ebur128_0 @ 0x9fb020a80] Summary:\n\n  Integrated loudness:\n    I:         -13.9 LUFS\n    Threshold: -24.1 LUFS\n\n  Loudness range:\n    LRA:         1.0 LU\n    Threshold: -33.8 LUFS\n    LRA low:   -14.4 LUFS\n    LRA high:  -13.4 LUFS\n\n  True peak:\n    Peak:       -5.1 dBFS\n[out#0/null @ 0x9fb020300] video:0KiB audio:4688KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:25.00 bitrate=N/A speed= 202x elapsed=0:00:00.12    \n",
+      "output_sha256": "edbf0b60c9076421cc22adeef4622816d43a7d574ea94bcfaa67207bd33e7dc1",
+      "output_tail": "ET:-23 LUFS    M: -36.4 S: -16.2     I: -13.9 LUFS       LRA:   1.0 LU  FTPK: -39.1 -37.9 dBFS  TPK:  -5.1  -5.6 dBFS\n[Parsed_ebur128_0 @ 0x745040a80] Summary:\n\n  Integrated loudness:\n    I:         -13.9 LUFS\n    Threshold: -24.1 LUFS\n\n  Loudness range:\n    LRA:         1.0 LU\n    Threshold: -33.8 LUFS\n    LRA low:   -14.4 LUFS\n    LRA high:  -13.4 LUFS\n\n  True peak:\n    Peak:       -5.1 dBFS\n[out#0/null @ 0x745040300] video:0KiB audio:4688KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:25.00 bitrate=N/A speed= 209x elapsed=0:00:00.11    \n",
       "rc": 0,
       "secs": 0.2,
       "timed_out": false,
@@ -275,7 +275,7 @@
         "6.5",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-xyzubkva/v1-16x9-0.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-nuo6cqnj/v1-16x9-0.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -287,7 +287,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-xyzubkva/v1-16x9-0.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-nuo6cqnj/v1-16x9-0.png",
         "-",
         "--psm",
         "11",
@@ -296,7 +296,7 @@
       "output_sha256": "0118888b3172a1ea50a3186ed954bc508daae18b9abbf7ebb61c2554a2ff9e63",
       "output_tail": "\t83.689201\t08\n2\t1\t30\t0\t0\t0\t120\t935\t376\t53\t-1\t\n3\t1\t30\t1\t0\t0\t120\t939\t376\t45\t-1\t\n4\t1\t30\t1\t1\t0\t120\t935\t376\t53\t-1\t\n5\t1\t30\t1\t1\t1\t120\t939\t176\t45\t73.246475\t(SIMPLIFIED\n5\t1\t30\t1\t1\t2\t317\t935\t151\t53\t93.190643\tRECREATION\n5\t1\t30\t1\t1\t3\t480\t939\t16\t45\t93.156586\t)\n2\t1\t31\t0\t0\t0\t122\t1002\t499\t17\t-1\t\n3\t1\t31\t1\t0\t0\t122\t1002\t499\t17\t-1\t\n4\t1\t31\t1\t1\t0\t122\t1002\t499\t17\t-1\t\n5\t1\t31\t1\t1\t1\t122\t1002\t76\t16\t95.823151\tPILOT\n5\t1\t31\t1\t1\t2\t219\t1002\t76\t16\t92.444183\tBUILD\n5\t1\t31\t1\t1\t3\t318\t1002\t8\t17\t92.444183\t/\n5\t1\t31\t1\t1\t4\t350\t1002\t124\t16\t96.297096\tINVENTED\n5\t1\t31\t1\t1\t5\t496\t1002\t125\t16\t96.322166\tBUSINESS\n\nEstimating resolution as 221\n",
       "rc": 0,
-      "secs": 0.5,
+      "secs": 0.6,
       "timed_out": false,
       "truncated": false
     },
@@ -313,7 +313,7 @@
         "19.5",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-xyzubkva/v1-16x9-1.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-nuo6cqnj/v1-16x9-1.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -325,7 +325,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-xyzubkva/v1-16x9-1.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-nuo6cqnj/v1-16x9-1.png",
         "-",
         "--psm",
         "11",
@@ -351,7 +351,7 @@
         "32.5",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-xyzubkva/v1-16x9-2.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-nuo6cqnj/v1-16x9-2.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -363,7 +363,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-xyzubkva/v1-16x9-2.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-nuo6cqnj/v1-16x9-2.png",
         "-",
         "--psm",
         "11",
@@ -389,7 +389,7 @@
         "45.5",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-xyzubkva/v1-16x9-3.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-nuo6cqnj/v1-16x9-3.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -401,7 +401,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-xyzubkva/v1-16x9-3.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-nuo6cqnj/v1-16x9-3.png",
         "-",
         "--psm",
         "11",
@@ -427,7 +427,7 @@
         "58.5",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-xyzubkva/v1-16x9-4.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-nuo6cqnj/v1-16x9-4.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -439,7 +439,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-xyzubkva/v1-16x9-4.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-nuo6cqnj/v1-16x9-4.png",
         "-",
         "--psm",
         "11",
@@ -466,7 +466,7 @@
       "output_sha256": "aad18adb40e4b93d7e90a66b2a2bfc895f348b64e1c7fb9f6331b85689ce3ec8",
       "output_tail": "    \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"25.000000\",\n        \"size\": \"27932326\",\n        \"bit_rate\": \"8938344\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"isom\",\n            \"minor_version\": \"512\",\n            \"compatible_brands\": \"isomiso2avc1mp41\",\n            \"encoder\": \"Lavf63.1.102\",\n            \"comment\": \"zs-agent-business product-v1; simplified recreation; internal_rehearsal\"\n        }\n    }\n}\n",
       "rc": 0,
-      "secs": 0.0,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -483,7 +483,7 @@
         "2.5",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-xyzubkva/v1-9x16-0.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-nuo6cqnj/v1-9x16-0.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -495,7 +495,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-xyzubkva/v1-9x16-0.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-nuo6cqnj/v1-9x16-0.png",
         "-",
         "--psm",
         "11",
@@ -521,7 +521,7 @@
         "7.5",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-xyzubkva/v1-9x16-1.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-nuo6cqnj/v1-9x16-1.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -533,7 +533,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-xyzubkva/v1-9x16-1.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-nuo6cqnj/v1-9x16-1.png",
         "-",
         "--psm",
         "11",
@@ -542,7 +542,7 @@
       "output_sha256": "312ce48e93973df73ec71b923f6ce72259904d6033ff56ddd58b0d01706ffca9",
       "output_tail": "9\t1\t1\t5\t631\t1039\t27\t11\t96.524681\tNov\n5\t1\t19\t1\t1\t6\t664\t1039\t17\t13\t96.524681\t19,\n5\t1\t19\t1\t1\t7\t687\t1039\t38\t11\t96.539413\t10:30\n5\t1\t19\t1\t1\t8\t730\t1039\t23\t11\t96.870102\tAM\n2\t1\t20\t0\t0\t0\t457\t1061\t291\t14\t-1\t\n3\t1\t20\t1\t0\t0\t457\t1061\t291\t14\t-1\t\n4\t1\t20\t1\t1\t0\t457\t1061\t291\t14\t-1\t\n5\t1\t20\t1\t1\t1\t457\t1061\t72\t14\t96.858833\tApproving\n5\t1\t20\t1\t1\t2\t535\t1063\t51\t12\t96.847679\tqueues\n5\t1\t20\t1\t1\t3\t593\t1062\t7\t10\t91.817917\tit\n5\t1\t20\t1\t1\t4\t604\t1061\t20\t11\t96.929337\tfor\n5\t1\t20\t1\t1\t5\t629\t1061\t56\t14\t96.810196\tdelivery\n5\t1\t20\t1\t1\t6\t691\t1061\t15\t14\t96.801437\tby\n5\t1\t20\t1\t1\t7\t712\t1061\t36\t11\t96.605522\temail\n\nEstimating resolution as 199\n",
       "rc": 0,
-      "secs": 0.4,
+      "secs": 0.5,
       "timed_out": false,
       "truncated": false
     },
@@ -559,19 +559,19 @@
         "12.5",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-xyzubkva/v1-9x16-2.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-nuo6cqnj/v1-9x16-2.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 0.4,
+      "secs": 0.5,
       "timed_out": false,
       "truncated": false
     },
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-xyzubkva/v1-9x16-2.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-nuo6cqnj/v1-9x16-2.png",
         "-",
         "--psm",
         "11",
@@ -580,7 +580,7 @@
       "output_sha256": "238b93e3e3fec81f3ae6dbaa01071d3e20b8f2726d44fe95e52f03e144490d76",
       "output_tail": "\t1\t1\t5\t631\t1039\t27\t11\t96.593735\tNov\n5\t1\t16\t1\t1\t6\t663\t1039\t18\t14\t96.513046\t19,\n5\t1\t16\t1\t1\t7\t687\t1039\t38\t11\t95.564285\t10:30\n5\t1\t16\t1\t1\t8\t730\t1039\t23\t11\t96.878723\tAM\n2\t1\t17\t0\t0\t0\t457\t1061\t296\t14\t-1\t\n3\t1\t17\t1\t0\t0\t457\t1061\t296\t14\t-1\t\n4\t1\t17\t1\t1\t0\t457\t1061\t296\t14\t-1\t\n5\t1\t17\t1\t1\t1\t457\t1061\t72\t14\t96.860214\tApproving\n5\t1\t17\t1\t1\t2\t535\t1063\t51\t12\t96.787529\tqueues\n5\t1\t17\t1\t1\t3\t592\t1062\t8\t10\t95.669487\tit\n5\t1\t17\t1\t1\t4\t604\t1061\t20\t11\t96.877632\tfor\n5\t1\t17\t1\t1\t5\t629\t1061\t56\t14\t96.576859\tdelivery\n5\t1\t17\t1\t1\t6\t691\t1061\t16\t14\t96.485367\tby\n5\t1\t17\t1\t1\t7\t712\t1061\t41\t11\t96.166977\temail.\n\nEstimating resolution as 200\n",
       "rc": 0,
-      "secs": 0.4,
+      "secs": 0.5,
       "timed_out": false,
       "truncated": false
     },
@@ -597,7 +597,7 @@
         "17.5",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-xyzubkva/v1-9x16-3.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-nuo6cqnj/v1-9x16-3.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -609,7 +609,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-xyzubkva/v1-9x16-3.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-nuo6cqnj/v1-9x16-3.png",
         "-",
         "--psm",
         "11",
@@ -635,19 +635,19 @@
         "22.5",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-xyzubkva/v1-9x16-4.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-nuo6cqnj/v1-9x16-4.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 0.6,
+      "secs": 1.0,
       "timed_out": false,
       "truncated": false
     },
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-xyzubkva/v1-9x16-4.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-nuo6cqnj/v1-9x16-4.png",
         "-",
         "--psm",
         "11",
@@ -674,7 +674,7 @@
       "output_sha256": "fd2ae401ded7b992412dbfb54239444ea0aed87366dfd395245df024988772f4",
       "output_tail": "    \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"25.000000\",\n        \"size\": \"27802180\",\n        \"bit_rate\": \"8896697\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"isom\",\n            \"minor_version\": \"512\",\n            \"compatible_brands\": \"isomiso2avc1mp41\",\n            \"encoder\": \"Lavf63.1.102\",\n            \"comment\": \"zs-agent-business product-v1; simplified recreation; internal_rehearsal\"\n        }\n    }\n}\n",
       "rc": 0,
-      "secs": 0.0,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -691,19 +691,19 @@
         "2.5",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-xyzubkva/v1-1x1-0.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-nuo6cqnj/v1-1x1-0.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 0.4,
+      "secs": 0.5,
       "timed_out": false,
       "truncated": false
     },
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-xyzubkva/v1-1x1-0.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-nuo6cqnj/v1-1x1-0.png",
         "-",
         "--psm",
         "11",
@@ -729,7 +729,7 @@
         "7.5",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-xyzubkva/v1-1x1-1.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-nuo6cqnj/v1-1x1-1.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -741,7 +741,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-xyzubkva/v1-1x1-1.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-nuo6cqnj/v1-1x1-1.png",
         "-",
         "--psm",
         "11",
@@ -767,7 +767,7 @@
         "12.5",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-xyzubkva/v1-1x1-2.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-nuo6cqnj/v1-1x1-2.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -779,7 +779,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-xyzubkva/v1-1x1-2.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-nuo6cqnj/v1-1x1-2.png",
         "-",
         "--psm",
         "11",
@@ -805,7 +805,7 @@
         "17.5",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-xyzubkva/v1-1x1-3.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-nuo6cqnj/v1-1x1-3.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -817,7 +817,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-xyzubkva/v1-1x1-3.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-nuo6cqnj/v1-1x1-3.png",
         "-",
         "--psm",
         "11",
@@ -843,7 +843,7 @@
         "22.5",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-xyzubkva/v1-1x1-4.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-nuo6cqnj/v1-1x1-4.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -855,7 +855,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-xyzubkva/v1-1x1-4.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-nuo6cqnj/v1-1x1-4.png",
         "-",
         "--psm",
         "11",
@@ -899,7 +899,7 @@
         "6.5",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-xyzubkva/v2-16x9-0.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-nuo6cqnj/v2-16x9-0.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -911,7 +911,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-xyzubkva/v2-16x9-0.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-nuo6cqnj/v2-16x9-0.png",
         "-",
         "--psm",
         "11",
@@ -937,7 +937,7 @@
         "19.5",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-xyzubkva/v2-16x9-1.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-nuo6cqnj/v2-16x9-1.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -949,7 +949,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-xyzubkva/v2-16x9-1.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-nuo6cqnj/v2-16x9-1.png",
         "-",
         "--psm",
         "11",
@@ -975,7 +975,7 @@
         "32.5",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-xyzubkva/v2-16x9-2.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-nuo6cqnj/v2-16x9-2.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -987,7 +987,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-xyzubkva/v2-16x9-2.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-nuo6cqnj/v2-16x9-2.png",
         "-",
         "--psm",
         "11",
@@ -1013,7 +1013,7 @@
         "45.5",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-xyzubkva/v2-16x9-3.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-nuo6cqnj/v2-16x9-3.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -1025,7 +1025,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-xyzubkva/v2-16x9-3.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-nuo6cqnj/v2-16x9-3.png",
         "-",
         "--psm",
         "11",
@@ -1051,7 +1051,7 @@
         "58.5",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-xyzubkva/v2-16x9-4.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-nuo6cqnj/v2-16x9-4.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -1063,7 +1063,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-xyzubkva/v2-16x9-4.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-nuo6cqnj/v2-16x9-4.png",
         "-",
         "--psm",
         "11",
@@ -1107,7 +1107,7 @@
         "2.5",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-xyzubkva/v2-9x16-0.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-nuo6cqnj/v2-9x16-0.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -1119,7 +1119,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-xyzubkva/v2-9x16-0.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-nuo6cqnj/v2-9x16-0.png",
         "-",
         "--psm",
         "11",
@@ -1145,7 +1145,7 @@
         "7.5",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-xyzubkva/v2-9x16-1.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-nuo6cqnj/v2-9x16-1.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -1157,7 +1157,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-xyzubkva/v2-9x16-1.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-nuo6cqnj/v2-9x16-1.png",
         "-",
         "--psm",
         "11",
@@ -1183,7 +1183,7 @@
         "12.5",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-xyzubkva/v2-9x16-2.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-nuo6cqnj/v2-9x16-2.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -1195,7 +1195,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-xyzubkva/v2-9x16-2.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-nuo6cqnj/v2-9x16-2.png",
         "-",
         "--psm",
         "11",
@@ -1221,19 +1221,19 @@
         "17.5",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-xyzubkva/v2-9x16-3.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-nuo6cqnj/v2-9x16-3.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 0.6,
+      "secs": 0.5,
       "timed_out": false,
       "truncated": false
     },
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-xyzubkva/v2-9x16-3.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-nuo6cqnj/v2-9x16-3.png",
         "-",
         "--psm",
         "11",
@@ -1259,7 +1259,7 @@
         "22.5",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-xyzubkva/v2-9x16-4.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-nuo6cqnj/v2-9x16-4.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -1271,7 +1271,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-xyzubkva/v2-9x16-4.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-nuo6cqnj/v2-9x16-4.png",
         "-",
         "--psm",
         "11",
@@ -1315,7 +1315,7 @@
         "2.5",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-xyzubkva/v2-1x1-0.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-nuo6cqnj/v2-1x1-0.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -1327,7 +1327,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-xyzubkva/v2-1x1-0.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-nuo6cqnj/v2-1x1-0.png",
         "-",
         "--psm",
         "11",
@@ -1353,7 +1353,7 @@
         "7.5",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-xyzubkva/v2-1x1-1.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-nuo6cqnj/v2-1x1-1.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -1365,7 +1365,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-xyzubkva/v2-1x1-1.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-nuo6cqnj/v2-1x1-1.png",
         "-",
         "--psm",
         "11",
@@ -1391,7 +1391,7 @@
         "12.5",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-xyzubkva/v2-1x1-2.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-nuo6cqnj/v2-1x1-2.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -1403,7 +1403,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-xyzubkva/v2-1x1-2.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-nuo6cqnj/v2-1x1-2.png",
         "-",
         "--psm",
         "11",
@@ -1429,7 +1429,7 @@
         "17.5",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-xyzubkva/v2-1x1-3.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-nuo6cqnj/v2-1x1-3.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -1441,7 +1441,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-xyzubkva/v2-1x1-3.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-nuo6cqnj/v2-1x1-3.png",
         "-",
         "--psm",
         "11",
@@ -1467,7 +1467,7 @@
         "22.5",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-xyzubkva/v2-1x1-4.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-nuo6cqnj/v2-1x1-4.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -1479,7 +1479,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-xyzubkva/v2-1x1-4.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e1-nuo6cqnj/v2-1x1-4.png",
         "-",
         "--psm",
         "11",
@@ -1544,8 +1544,8 @@
         "null",
         "-"
       ],
-      "output_sha256": "7ef604e5c3decf48ed0ba5b97ff0f83ea45192a7dba86b456488ce6afca3da25",
-      "output_tail": "T:-23 LUFS    M: -36.7 S: -16.4     I: -13.9 LUFS       LRA:   0.5 LU  FTPK: -39.2 -37.9 dBFS  TPK:  -4.6  -5.7 dBFS\n[Parsed_ebur128_0 @ 0x9df044a80] Summary:\n\n  Integrated loudness:\n    I:         -13.9 LUFS\n    Threshold: -24.0 LUFS\n\n  Loudness range:\n    LRA:         0.5 LU\n    Threshold: -33.9 LUFS\n    LRA low:   -14.1 LUFS\n    LRA high:  -13.6 LUFS\n\n  True peak:\n    Peak:       -4.6 dBFS\n[out#0/null @ 0x9df044300] video:0KiB audio:12188KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:01:05.00 bitrate=N/A speed= 203x elapsed=0:00:00.32    \n",
+      "output_sha256": "6a7da9761e69ffbb4ef2ec32603609a2c3a13ac3ed85b6d4d594041a021324d6",
+      "output_tail": "T:-23 LUFS    M: -36.7 S: -16.4     I: -13.9 LUFS       LRA:   0.5 LU  FTPK: -39.2 -37.9 dBFS  TPK:  -4.6  -5.7 dBFS\n[Parsed_ebur128_0 @ 0x7b7040a80] Summary:\n\n  Integrated loudness:\n    I:         -13.9 LUFS\n    Threshold: -24.0 LUFS\n\n  Loudness range:\n    LRA:         0.5 LU\n    Threshold: -33.9 LUFS\n    LRA low:   -14.1 LUFS\n    LRA high:  -13.6 LUFS\n\n  True peak:\n    Peak:       -4.6 dBFS\n[out#0/null @ 0x7b7040300] video:0KiB audio:12188KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:01:05.00 bitrate=N/A speed= 203x elapsed=0:00:00.32    \n",
       "rc": 0,
       "secs": 0.4,
       "timed_out": false,
@@ -1565,7 +1565,7 @@
       "output_sha256": "87836f203528b098d55335f440f19151addd32b3c1431e50320019a3120692a8",
       "output_tail": "    \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"25.000000\",\n        \"size\": \"27932344\",\n        \"bit_rate\": \"8938350\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"isom\",\n            \"minor_version\": \"512\",\n            \"compatible_brands\": \"isomiso2avc1mp41\",\n            \"encoder\": \"Lavf63.1.102\",\n            \"comment\": \"zs-agent-business product-v1; simplified recreation; internal_rehearsal\"\n        }\n    }\n}\n",
       "rc": 0,
-      "secs": 0.0,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -1603,8 +1603,8 @@
         "null",
         "-"
       ],
-      "output_sha256": "54535983e021e1514045d1cbbcb8a2704a288e783f8005c7b249bf49eeb0311d",
-      "output_tail": "ET:-23 LUFS    M: -36.4 S: -16.2     I: -13.9 LUFS       LRA:   1.0 LU  FTPK: -39.1 -37.9 dBFS  TPK:  -5.1  -5.6 dBFS\n[Parsed_ebur128_0 @ 0x815040a80] Summary:\n\n  Integrated loudness:\n    I:         -13.9 LUFS\n    Threshold: -24.1 LUFS\n\n  Loudness range:\n    LRA:         1.0 LU\n    Threshold: -33.8 LUFS\n    LRA low:   -14.4 LUFS\n    LRA high:  -13.4 LUFS\n\n  True peak:\n    Peak:       -5.1 dBFS\n[out#0/null @ 0x815040300] video:0KiB audio:4688KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:25.00 bitrate=N/A speed= 203x elapsed=0:00:00.12    \n",
+      "output_sha256": "8aabb9f0f6775425df333f6e29574ae7b7b88b476a6923cc4a091ed3c85c6d6d",
+      "output_tail": "ET:-23 LUFS    M: -36.4 S: -16.2     I: -13.9 LUFS       LRA:   1.0 LU  FTPK: -39.1 -37.9 dBFS  TPK:  -5.1  -5.6 dBFS\n[Parsed_ebur128_0 @ 0x70b020a80] Summary:\n\n  Integrated loudness:\n    I:         -13.9 LUFS\n    Threshold: -24.1 LUFS\n\n  Loudness range:\n    LRA:         1.0 LU\n    Threshold: -33.8 LUFS\n    LRA low:   -14.4 LUFS\n    LRA high:  -13.4 LUFS\n\n  True peak:\n    Peak:       -5.1 dBFS\n[out#0/null @ 0x70b020300] video:0KiB audio:4688KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:25.00 bitrate=N/A speed= 201x elapsed=0:00:00.12    \n",
       "rc": 0,
       "secs": 0.2,
       "timed_out": false,
@@ -1662,8 +1662,8 @@
         "null",
         "-"
       ],
-      "output_sha256": "6045b0b7a3df0d8f055866c9487699259114142e2661dbfec6eff7d6a872adc7",
-      "output_tail": "ET:-23 LUFS    M: -36.4 S: -16.2     I: -13.9 LUFS       LRA:   1.0 LU  FTPK: -39.1 -37.9 dBFS  TPK:  -5.1  -5.6 dBFS\n[Parsed_ebur128_0 @ 0xae9040a80] Summary:\n\n  Integrated loudness:\n    I:         -13.9 LUFS\n    Threshold: -24.1 LUFS\n\n  Loudness range:\n    LRA:         1.0 LU\n    Threshold: -33.8 LUFS\n    LRA low:   -14.4 LUFS\n    LRA high:  -13.4 LUFS\n\n  True peak:\n    Peak:       -5.1 dBFS\n[out#0/null @ 0xae9040300] video:0KiB audio:4688KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:25.00 bitrate=N/A speed= 202x elapsed=0:00:00.12    \n",
+      "output_sha256": "2a25e39a2bfae6f7853fa385826880bccd43b3b48816d8a5e8b5ed516df0470a",
+      "output_tail": "ET:-23 LUFS    M: -36.4 S: -16.2     I: -13.9 LUFS       LRA:   1.0 LU  FTPK: -39.1 -37.9 dBFS  TPK:  -5.1  -5.6 dBFS\n[Parsed_ebur128_0 @ 0xabd009080] Summary:\n\n  Integrated loudness:\n    I:         -13.9 LUFS\n    Threshold: -24.1 LUFS\n\n  Loudness range:\n    LRA:         1.0 LU\n    Threshold: -33.8 LUFS\n    LRA low:   -14.4 LUFS\n    LRA high:  -13.4 LUFS\n\n  True peak:\n    Peak:       -5.1 dBFS\n[out#0/null @ 0xabd008900] video:0KiB audio:4688KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:25.00 bitrate=N/A speed= 207x elapsed=0:00:00.12    \n",
       "rc": 0,
       "secs": 0.2,
       "timed_out": false,
@@ -1707,7 +1707,7 @@
       "output_sha256": "1b891f8ee258b6f4404686e0d4046bce4237418072a8b9b495b4f4267ea7f090",
       "output_tail": "10400, c85036ff9212d6e43b2ee9a07444642c\n0,       1943,       1943,        1,  3110400, 4630fa5e90068772f71e822325ed65f7\n0,       1944,       1944,        1,  3110400, e3b442ea02867c118a560bebf6871512\n0,       1945,       1945,        1,  3110400, ce4b8187277af8a6c279ac3e44578457\n0,       1946,       1946,        1,  3110400, d56022d987d5c3e6053d6819881d2ad7\n0,       1947,       1947,        1,  3110400, 138d7c96bf82e790ca60088211626f07\n0,       1948,       1948,        1,  3110400, 4289d486ad54b5eb07a580ecf1b9b3e2\n0,       1949,       1949,        1,  3110400, 0ee60c0e66af94e15492302f19a0749f\n",
       "rc": 0,
-      "secs": 10.4,
+      "secs": 10.5,
       "timed_out": false,
       "truncated": false
     },
@@ -1770,7 +1770,7 @@
       "output_sha256": "9e19a75aa1f53f2e81045414b624cc86557f05cdae7f476ebbf1da0bc762396c",
       "output_tail": "49600, 5da04d5ce89e6686009cc116ea3d4896\n0,        743,        743,        1,  1749600, 8d9e9c19680159b6ca496f9ca1ba2829\n0,        744,        744,        1,  1749600, 27b767753b1113f8227d21ceb5b8eb8c\n0,        745,        745,        1,  1749600, d6546adf28ebd757816bb45b8ed1ce2d\n0,        746,        746,        1,  1749600, e7dfac69bd4004e38116947181e0c0da\n0,        747,        747,        1,  1749600, 2364d6ff56ea8431dcb75ba9659d085c\n0,        748,        748,        1,  1749600, 4e35da68fa1d86d67f4ec4b08f2792ff\n0,        749,        749,        1,  1749600, 103ebc4fb56779b965b56a5214a657cf\n",
       "rc": 0,
-      "secs": 2.3,
+      "secs": 2.4,
       "timed_out": false,
       "truncated": false
     },
@@ -1804,10 +1804,10 @@
         "--only",
         "product"
       ],
-      "output_sha256": "da35a116db4d31231021b4a4175c4002c5440da27b50e20cd70e2c0681284ea0",
-      "output_tail": "................................................................................................................\n----------------------------------------------------------------------\nRan 112 tests in 10.386s\n\nOK\n",
+      "output_sha256": "a895275698077d30cf024b2ae4a2c145ecb24728f0537c69044aefbba331706e",
+      "output_tail": "................................................................................................................\n----------------------------------------------------------------------\nRan 112 tests in 10.717s\n\nOK\n",
       "rc": 0,
-      "secs": 10.5,
+      "secs": 10.9,
       "timed_out": false,
       "truncated": false
     }
@@ -2099,8 +2099,8 @@
   "points": 0,
   "proof": "`O/product/`, `A/checks/E1.json`",
   "requirement": "`film-16x9.mp4` (45-75 s), `vertical-9x16.mp4` (15-30 s) and a 1:1 render exist, pass the container and loudness checks of D1 and D5, and carry captions in the safe zone. `scenes.json` holds editable scene sources. Correcting a scene from a reviewer note re-renders with all unaffected scenes frame-identical to v1 (`v2/`).",
-  "run_id": "verify-20261120T030230Z-dca9",
-  "seconds": 89.4,
+  "run_id": "verify-20261120T052309Z-5c22",
+  "seconds": 91.0,
   "status": "fail",
   "weight": 3,
   "would_pass_without_code_gate": true

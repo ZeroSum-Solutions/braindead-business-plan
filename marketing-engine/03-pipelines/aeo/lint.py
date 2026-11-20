@@ -72,10 +72,10 @@ def page_sentences(page: dict) -> list[str]:
     for s in page["sections"]:
         out += sentences(s["answer"])
         for b in s["detail"]:
-            lines = b.splitlines()
-            if all(ln.lstrip().startswith("- ") for ln in lines):
-                for ln in lines:
-                    out += sentences(ln.lstrip()[2:])
+            got = pagebuild.list_items(b)
+            if got:
+                for item in got[1]:
+                    out += sentences(item)
             else:
                 out += sentences(b)
     return out
@@ -174,7 +174,7 @@ def lint_page(page_dir: Path, *, out_root: Path, require_tick: bool = False) -> 
     bad = [f"{w} words under '{q[:50]}'" for q, w in counts if not MIN_ANSWER <= w <= MAX_ANSWER]
     add("direct answer 40-60 words under every heading", not bad and bool(counts),
         "; ".join(bad) or ", ".join(str(w) for _, w in counts))
-    lists = [s["q"] for s in page["sections"] if s["answer"].lstrip().startswith(("- ", "* ", "#"))]
+    lists = [s["q"] for s in page["sections"] if (s["answer"].lstrip().startswith(("- ", "* ", "#")) or re.match(r"\s*\d{1,2}\.\s", s["answer"]))]
     add("answer is a paragraph, not a list", not lists, f"list first under: {lists}")
 
     # built files agree with the source

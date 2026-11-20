@@ -1,9 +1,9 @@
 {
-  "actor": "engine verify (verify-20261120T030230Z-dca9)",
+  "actor": "engine verify (verify-20261120T052309Z-5c22)",
   "artefacts": [],
   "blocker": "CODE gate: confirmation review of the final bytes: no Sol transcript on file inside the repo",
   "check_file": "08-audit/checks/HG3.py",
-  "checked_at": "2026-11-20T03:23:32Z",
+  "checked_at": "2026-11-20T05:45:30Z",
   "code_gate": {
     "check_sha256": "8cd4e93e2f1c0d395e1144f76c3f6f59f08b92860c235447e393571c2b5e8d7b",
     "core_ok": false,
@@ -41,7 +41,7 @@
       "output_sha256": "886b97362c48c8e2e4b987f7112d4fc5faf19cf323a8937af25b17fdfcd1f3ba",
       "output_tail": "{\n  \"clean\": true,\n  \"hits\": [],\n  \"root\": \"08-audit\"\n}\n",
       "rc": 0,
-      "secs": 9.2,
+      "secs": 9.8,
       "timed_out": false,
       "truncated": false
     },
@@ -182,10 +182,10 @@
         "--",
         "."
       ],
-      "output_sha256": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2",
-      "output_tail": "3\n",
+      "output_sha256": "f0b5c2c2211c8d67ed15e75e656c7862d086e9245420892a7de62cd9ec582a06",
+      "output_tail": "5\n",
       "rc": 0,
-      "secs": 0.0,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -196,10 +196,10 @@
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine",
         "scan",
         "secrets",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg3-jq4er9ob/key"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg3-5bngtect/key"
       ],
-      "output_sha256": "1c066b5d55a6e805c4c1a86ab7064cf3a1fb4b42f8813bba0f506c5be397ff00",
-      "output_tail": "{\n  \"clean\": false,\n  \"hits\": [\n    {\n      \"file\": \"x.txt\",\n      \"kind\": \"openai_key\",\n      \"line\": 1,\n      \"preview\": \"sk-a...[43 chars]\"\n    }\n  ],\n  \"root\": \"/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg3-jq4er9ob/key\"\n}\n",
+      "output_sha256": "38e280c64970b778db4886cddf975e030a2cbeb1950a2a6c7b698f3e274f9dc2",
+      "output_tail": "{\n  \"clean\": false,\n  \"hits\": [\n    {\n      \"file\": \"x.txt\",\n      \"kind\": \"openai_key\",\n      \"line\": 1,\n      \"preview\": \"sk-a...[43 chars]\"\n    }\n  ],\n  \"root\": \"/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg3-5bngtect/key\"\n}\n",
       "rc": 1,
       "secs": 0.1,
       "timed_out": false,
@@ -212,10 +212,10 @@
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine",
         "scan",
         "secrets",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg3-jq4er9ob/card"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg3-5bngtect/card"
       ],
-      "output_sha256": "55a488644a6a47ea6b32a78aa54466b339505b1a67feae27d9bda0e905a7b17a",
-      "output_tail": "{\n  \"clean\": false,\n  \"hits\": [\n    {\n      \"file\": \"x.txt\",\n      \"kind\": \"card_number\",\n      \"line\": 1,\n      \"preview\": \"4111...[16 chars]\"\n    }\n  ],\n  \"root\": \"/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg3-jq4er9ob/card\"\n}\n",
+      "output_sha256": "ef0ddc3636b275c48db279602afe53758329d0f80777845473a391a5d3114db6",
+      "output_tail": "{\n  \"clean\": false,\n  \"hits\": [\n    {\n      \"file\": \"x.txt\",\n      \"kind\": \"card_number\",\n      \"line\": 1,\n      \"preview\": \"4111...[16 chars]\"\n    }\n  ],\n  \"root\": \"/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg3-5bngtect/card\"\n}\n",
       "rc": 1,
       "secs": 0.1,
       "timed_out": false,
@@ -228,10 +228,10 @@
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine",
         "scan",
         "secrets",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg3-jq4er9ob/clean"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg3-5bngtect/clean"
       ],
-      "output_sha256": "3c0c3e722dc971ddbc783b11850e94f9f8e7ef1b9bc660749f1deedcb7dcd54d",
-      "output_tail": "{\n  \"clean\": true,\n  \"hits\": [],\n  \"root\": \"/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg3-jq4er9ob/clean\"\n}\n",
+      "output_sha256": "58a4853c78b61f4cdc50febff188bb9b7787a754d81caf50da31b626d53fd7fb",
+      "output_tail": "{\n  \"clean\": true,\n  \"hits\": [],\n  \"root\": \"/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg3-5bngtect/clean\"\n}\n",
       "rc": 0,
       "secs": 0.1,
       "timed_out": false,
@@ -252,7 +252,7 @@
         "1",
         "-vf",
         "scale=720:-1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg3-jev-ih1y3nq7/f0.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg3-jev-diagb_mk/f0.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -276,7 +276,7 @@
         "1",
         "-vf",
         "scale=720:-1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg3-jev-ih1y3nq7/f1.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg3-jev-diagb_mk/f1.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -300,7 +300,7 @@
         "1",
         "-vf",
         "scale=720:-1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg3-jev-ih1y3nq7/f2.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg3-jev-diagb_mk/f2.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -324,7 +324,7 @@
         "1",
         "-vf",
         "scale=720:-1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg3-jev-ih1y3nq7/f3.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg3-jev-diagb_mk/f3.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -348,7 +348,7 @@
         "1",
         "-vf",
         "scale=720:-1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg3-jev-ih1y3nq7/f4.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg3-jev-diagb_mk/f4.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -372,7 +372,7 @@
         "1",
         "-vf",
         "scale=720:-1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg3-jev-ih1y3nq7/f5.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg3-jev-diagb_mk/f5.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -394,7 +394,7 @@
   "inputs_sha256": "91e3bf551cc30c49f319284acae0c6ac361ccecec9a412169729ddf335050e52",
   "judge": "CMD (secret scan) plus Jev frame scan of outputs",
   "kind": "gate",
-  "observed": "ok engine scan secrets 07-outputs (exit 0; 0 hits; ); ok engine scan secrets 08-audit (exit 0; 0 hits; ); ok engine scan secrets data (exit 0; 0 hits; ); ok engine scan secrets 01-plan (exit 0; 0 hits; ); ok engine scan secrets 02-stack (exit 0; 0 hits; ); ok engine scan secrets 03-pipelines (exit 0; 0 hits; ); ok engine scan secrets 04-agents (exit 0; 0 hits; ); ok engine scan secrets 05-brand (exit 0; 0 hits; ); ok engine scan secrets 06-templates (exit 0; 0 hits; ); ok engine scan secrets bin (exit 0; 0 hits; ); ok own patterns over every text file under the scanned roots and the repo root (any size) (4775 files, 106371578 bytes; zero hits); ok own patterns over review pages (4 files; zero hits); ok own patterns over manifests (12 files; zero hits); ok own patterns over check records (argv) (44 files; zero hits); ok own patterns over run log (1 files; zero hits); ok own patterns over audit log (1 files; zero hits); ok own patterns over rehearsal run log (15 files; zero hits); ok own patterns over the full git history of the engine tree (every ref, every commit) (3 of 3 commits; 55635994 bytes of diff; zero hits); ok engine scan secrets finds a planted key and, separately, a planted Luhn-valid card, and passes a clean file ({'key': (1, False, ['openai_key']), 'card': (1, False, ['card_number']), 'clean': (0, True, [])}); ok the check's own patterns find the planted key and, separately, the planted card, and pass the clean file ({'key': ['api key (sk-)'], 'card': ['card number'], 'clean': []}); ok every final video has a redactions.json bound to its current bytes with a complete, clean Jev frame scan (3 videos; bad []); ok a fresh Jev call on the two riskiest frames of every final video finds no secret (6 frames; failed decodes []; flagged or failed [])",
+  "observed": "ok engine scan secrets 07-outputs (exit 0; 0 hits; ); ok engine scan secrets 08-audit (exit 0; 0 hits; ); ok engine scan secrets data (exit 0; 0 hits; ); ok engine scan secrets 01-plan (exit 0; 0 hits; ); ok engine scan secrets 02-stack (exit 0; 0 hits; ); ok engine scan secrets 03-pipelines (exit 0; 0 hits; ); ok engine scan secrets 04-agents (exit 0; 0 hits; ); ok engine scan secrets 05-brand (exit 0; 0 hits; ); ok engine scan secrets 06-templates (exit 0; 0 hits; ); ok engine scan secrets bin (exit 0; 0 hits; ); ok own patterns over every text file under the scanned roots and the repo root (any size) (6900 files, 113557063 bytes; zero hits); ok own patterns over review pages (4 files; zero hits); ok own patterns over manifests (12 files; zero hits); ok own patterns over check records (argv) (44 files; zero hits); ok own patterns over run log (1 files; zero hits); ok own patterns over audit log (1 files; zero hits); ok own patterns over rehearsal run log (15 files; zero hits); ok own patterns over the full git history of the engine tree (every ref, every commit) (5 of 5 commits; 115377574 bytes of diff; zero hits); ok engine scan secrets finds a planted key and, separately, a planted Luhn-valid card, and passes a clean file ({'key': (1, False, ['openai_key']), 'card': (1, False, ['card_number']), 'clean': (0, True, [])}); ok the check's own patterns find the planted key and, separately, the planted card, and pass the clean file ({'key': ['api key (sk-)'], 'card': ['card number'], 'clean': []}); ok every final video has a redactions.json bound to its current bytes with a complete, clean Jev frame scan (3 videos; bad []); ok a fresh Jev call on the two riskiest frames of every final video finds no secret (6 frames; failed decodes []; flagged or failed [])",
   "parts": [
     {
       "detail": "exit 0; 0 hits; ",
@@ -447,7 +447,7 @@
       "ok": true
     },
     {
-      "detail": "4775 files, 106371578 bytes; zero hits",
+      "detail": "6900 files, 113557063 bytes; zero hits",
       "name": "own patterns over every text file under the scanned roots and the repo root (any size)",
       "ok": true
     },
@@ -482,7 +482,7 @@
       "ok": true
     },
     {
-      "detail": "3 of 3 commits; 55635994 bytes of diff; zero hits",
+      "detail": "5 of 5 commits; 115377574 bytes of diff; zero hits",
       "name": "own patterns over the full git history of the engine tree (every ref, every commit)",
       "ok": true
     },
@@ -511,8 +511,8 @@
   "points": 0,
   "proof": "`A/checks/HG3.json`",
   "requirement": "Zero hits in repo history, manifests, logs, argv records and review pages for key, token, password and card patterns.",
-  "run_id": "verify-20261120T030230Z-dca9",
-  "seconds": 40.4,
+  "run_id": "verify-20261120T052309Z-5c22",
+  "seconds": 51.1,
   "status": "fail",
   "weight": 0,
   "would_pass_without_code_gate": true

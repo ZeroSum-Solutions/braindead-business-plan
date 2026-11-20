@@ -1,0 +1,40 @@
+From: Devin Wiggins <devin@cold-sender.invalid>
+To: studio-a@recipient.invalid
+Reply-To: devin@cold-sender.invalid
+Subject: A question about Evensen Design's website
+Date: Thu, 19 Nov 2026 09:00:00 +0000
+Message-ID: <2d88f292bcf4c5b86c56@zs-draft.invalid>
+MIME-Version: 1.0
+X-ZS-Draft-Id: cold-a-1
+X-ZS-Kind: cold
+X-ZS-Segment: cold-interior-design
+X-ZS-Step: 1
+X-ZS-Recipient-Ref: ref:fixture-cold-a
+X-ZS-Fixture: true
+X-ZS-Blocked-Until: ZAB-51, ZAB-40, ZAB-41
+X-ZS-Source-Url: https://www.evensendesign.com/about
+X-ZS-Source-Quote:
+ we take the time to understand the people who will experience the space
+List-Unsubscribe:
+ <mailto:unsubscribe@cold-sender.invalid?subject=unsubscribe>,
+ <https://cold-sender.invalid/u/fixture-cold-a>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Hi Erica,
+
+I am Devin Wiggins. Your about page, https://www.evensendesign.com/about, says "we take the time to understand the people who will experience the space."
+
+That line is why I picked your studio: your clients come first.
+
+We are three friends building a company in public. We think small businesses can run on agents: they get found, booked and followed up without hiring.
+
+We would build your site, portfolio and booking, and you would approve everything before it goes live. We have no result to cite yet.
+
+How do new clients find you today?
+
+If you would rather not hear from me again, reply "no" and I will stop.
+
+Devin Wiggins
+100 Example Street, Los Angeles, CA 90000

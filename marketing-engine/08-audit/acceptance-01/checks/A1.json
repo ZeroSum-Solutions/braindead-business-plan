@@ -1,11 +1,11 @@
 {
-  "actor": "engine verify (verify-20261120T032637Z-0cf1)",
+  "actor": "engine verify (verify-20261120T052309Z-5c22)",
   "artefacts": [
     "02-stack/versions.lock.json"
   ],
   "blocker": "CODE gate: confirmation review of the final bytes: no Sol transcript on file inside the repo",
   "check_file": "08-audit/checks/A1.py",
-  "checked_at": "2026-11-20T03:27:04Z",
+  "checked_at": "2026-11-20T05:23:41Z",
   "code_gate": {
     "check_sha256": "786311111d9efd8fa40c673c46cb026663d1410374d72eeef8b4e82dc111cbe2",
     "core_ok": false,
@@ -23,10 +23,10 @@
         "doctor",
         "--json"
       ],
-      "output_sha256": "56c71144eaf8ec7ce11aa55c5d8e975c2bb733b5fafe9690a9b05be3ed059375",
+      "output_sha256": "8aa4f0c2481c48d31326f1bfb38cb81403452324a9966d117f8f08259c37c039",
       "output_tail": "\",\n      \"policy\": \"exact\"\n    },\n    \"node\": {\n      \"installed\": \"24.22.1\",\n      \"ok\": true,\n      \"pin\": \"24.22.1\",\n      \"policy\": \"min\"\n    },\n    \"python\": {\n      \"installed\": \"3.12.13\",\n      \"ok\": true,\n      \"pin\": \"3.12\",\n      \"policy\": \"prefix\"\n    },\n    \"uv\": {\n      \"installed\": \"0.13.7\",\n      \"ok\": true,\n      \"pin\": \"0.13.7\",\n      \"policy\": \"min\"\n    },\n    \"whisper-cli\": {\n      \"installed\": \"1.9.5_2\",\n      \"ok\": true,\n      \"pin\": \"1.9.5_2\",\n      \"policy\": \"exact\"\n    }\n  },\n  \"versions_lock_sha256\": \"e6acefa34d5632b5b0004a097b92761f15876d0e6b49a9d758dac6ade826895e\"\n}\n",
       "rc": 0,
-      "secs": 19.2,
+      "secs": 22.1,
       "timed_out": false,
       "truncated": false
     },
@@ -112,7 +112,7 @@
       "output_sha256": "42c4a6120f79b4a9745000fe22d0d4c91dc462231c7f98421e26f26992cd1d42",
       "output_tail": "1.5.13\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.4,
       "timed_out": false,
       "truncated": false
     },
@@ -134,8 +134,8 @@
         "null",
         "-"
       ],
-      "output_sha256": "db923db127b9d31e8c1a3e924343e49e35ca28e28a41de8a0058602f45dd5ed3",
-      "output_tail": "\n[AVFilterGraph @ 0xc7cc1c200] No such filter: 'zscale'\nError opening output file -.\nError opening output files: Filter not found\n",
+      "output_sha256": "3b7f6dd93f842c5d3df3487c3549c9246d35becffe7c3079628780f30bf9b0d5",
+      "output_tail": "\n[AVFilterGraph @ 0x958c18200] No such filter: 'zscale'\nError opening output file -.\nError opening output files: Filter not found\n",
       "rc": 8,
       "secs": 0.0,
       "timed_out": false,
@@ -159,8 +159,8 @@
         "null",
         "-"
       ],
-      "output_sha256": "7f7ac3101f300a59e3ae3532e2eefd61b4c802d0b29c929c70b419499e2f0090",
-      "output_tail": "\n[AVFilterGraph @ 0x778c08700] No such filter: 'libplacebo'\nError opening output file -.\nError opening output files: Filter not found\n",
+      "output_sha256": "865fa6dc6529025e60f2a02172b4301ffd9f5c6521d6169fd18c3c08355b6f88",
+      "output_tail": "\n[AVFilterGraph @ 0xa26c1c200] No such filter: 'libplacebo'\nError opening output file -.\nError opening output files: Filter not found\n",
       "rc": 8,
       "secs": 0.0,
       "timed_out": false,
@@ -180,13 +180,13 @@
         "1",
         "--quiet",
         "-o",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a1-golden-mthntqw8/fresh.mp4",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a1-golden-mthntqw8/golden"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a1-golden-x7qumsfs/fresh.mp4",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a1-golden-x7qumsfs/golden"
       ],
       "output_sha256": "151bc52458c85e3a89f9951604f318df6dba05aee1d569bd245ec412f598d5a5",
       "output_tail": "\n[INFO] [Compiler] Fetched 11 font face(s) for \"Inter\" from Google Fonts (cached to /Users/zero-suminc./.cache/hyperframes/fonts/inter)\n[INFO] [Compiler] Fetched 11 font face(s) for \"Inter\" from Google Fonts (cached to /Users/zero-suminc./.cache/hyperframes/fonts/inter)\n[INFO] [Compiler] Injected deterministic @font-face rules for 2 requested font families\n[hyperframes] browserGpuMode probe → hardware (WebGL renderer vendor=\"Google Inc. (Apple)\" renderer=\"ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)\")\n",
       "rc": 0,
-      "secs": 4.2,
+      "secs": 5.1,
       "timed_out": false,
       "truncated": false
     },
@@ -197,15 +197,15 @@
         "hyperframes@0.9.70",
         "diff",
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/doctor/golden/golden.mp4",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a1-golden-mthntqw8/fresh.mp4",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a1-golden-x7qumsfs/fresh.mp4",
         "--json",
         "--out",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a1-golden-mthntqw8/diff"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a1-golden-x7qumsfs/diff"
       ],
-      "output_sha256": "efa86b598cf6d2502d9e4e14cff040a2f8756e1b7429e25c3857b58df2420b2c",
-      "output_tail": ": []\n  }\n },\n \"worst\": [],\n \"cuts\": {\n  \"reference\": [],\n  \"yours\": [],\n  \"missing\": [],\n  \"extra\": [],\n  \"not_cuts\": [],\n  \"pass\": true\n },\n \"duration\": { \"reference\": 2, \"yours\": 2, \"pass\": true },\n \"sound\": { \"original\": false, \"yours\": false, \"pass\": true },\n \"log\": \"/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a1-golden-mthntqw8/diff/ssim.log\",\n \"frames\": \"/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a1-golden-mthntqw8/diff/frames.tsv\",\n \"warnings\": [],\n \"_meta\": { \"version\": \"0.9.70\", \"latestVersion\": \"0.9.71\", \"updateAvailable\": true, \"checkedAt\": \"2026-11-20T02:13:18.069Z\" }\n}\n",
+      "output_sha256": "1230ddae54555122e78b448cc732f1aa309087ed71e4399996c52e58fe571a6f",
+      "output_tail": "\n   \"share\": 0,\n   \"spans\": []\n  }\n },\n \"worst\": [],\n \"cuts\": {\n  \"reference\": [],\n  \"yours\": [],\n  \"missing\": [],\n  \"extra\": [],\n  \"not_cuts\": [],\n  \"pass\": true\n },\n \"duration\": { \"reference\": 2, \"yours\": 2, \"pass\": true },\n \"sound\": { \"original\": false, \"yours\": false, \"pass\": true },\n \"log\": \"/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a1-golden-x7qumsfs/diff/ssim.log\",\n \"frames\": \"/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a1-golden-x7qumsfs/diff/frames.tsv\",\n \"warnings\": [],\n \"_meta\": { \"version\": \"0.9.70\", \"updateAvailable\": false, \"skillsOutdated\": 0, \"skillsMissing\": 0 }\n}\n",
       "rc": 0,
-      "secs": 1.3,
+      "secs": 2.0,
       "timed_out": false,
       "truncated": false
     }
@@ -381,8 +381,8 @@
   "points": 0,
   "proof": "`A/checks/A1.json`, `02-stack/versions.lock.json`",
   "requirement": "`engine doctor` exits 0 and prints versions that match `02-stack/versions.lock.json`: HyperFrames 0.9.70, ffmpeg 9.0.2, whisper-cli large-v3-turbo, Higgsfield 1.2.2, `claude`, `codex`, `agy`. It reports tone-map support yes or no, and runs a `hyperframes diff` against a golden render.",
-  "run_id": "verify-20261120T032637Z-0cf1",
-  "seconds": 26.6,
+  "run_id": "verify-20261120T052309Z-5c22",
+  "seconds": 31.5,
   "status": "fail",
   "weight": 2,
   "would_pass_without_code_gate": true

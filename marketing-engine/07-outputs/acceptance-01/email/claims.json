@@ -1,474 +1,426 @@
 {
-  "note": "Every checkable fact stated in a draft, with the quote that supports it. Public quotes are in evidence/snapshots (dated). Internal quotes are in this repo. The sender's relationship to a warm recipient is a rehearsal fixture, not a fact: a person confirms the real one (see HUMAN-needed.json). Each entry is bound to the exact bytes of its message (eml_sha256). `covers` lists the message statements (subject and sentences) a claim supports; `not_claims` lists statements that are not facts about the world (with the reason). `engine email review` fails when a statement is in neither list, when a listed text is not in the message, or when the bytes changed.",
-  "drafts": {
-    "warm-referral-1": {
-      "eml_sha256": "1fe8fb102866ccddb2ec7d110789d79e00d8c51a4cc5376a61e7c9adf2ac9a41",
-      "claims": [
-        {
-          "id": "C1",
-          "claim": "We are three friends building a company in public.",
-          "evidence": [
-            {
-              "kind": "internal",
-              "ref": ".claude/skills/cut-build-video/SKILL.md",
-              "quote": "We are three friends building"
-            },
-            {
-              "kind": "internal",
-              "ref": ".claude/skills/cut-build-video/SKILL.md",
-              "quote": "company in public"
-            }
-          ],
-          "covers": [
-            "We are three friends building a company in public."
-          ]
-        },
-        {
-          "id": "C4",
-          "claim": "Small businesses can run on agents: they get found, booked and followed up without hiring.",
-          "evidence": [
-            {
-              "kind": "internal",
-              "ref": "BRIEF.md",
-              "quote": "Small businesses can run on agents: they get found, booked and followed up without hiring."
-            }
-          ],
-          "covers": [
-            "We think small businesses can run on agents: they get found, booked and followed up without hiring."
-          ]
-        },
-        {
-          "id": "C2",
-          "claim": "We build the site, portfolio and booking for a small business, and the owner approves everything before it goes live.",
-          "evidence": [
-            {
-              "kind": "internal",
-              "ref": "sell/offer-brief.md",
-              "quote": "We build your site, portfolio and booking"
-            },
-            {
-              "kind": "internal",
-              "ref": "sell/offer-brief.md",
-              "quote": "You approve everything before it goes live."
-            },
-            {
-              "kind": "internal",
-              "ref": "BRIEF.md",
-              "quote": "Small businesses can run on agents"
-            }
-          ],
-          "covers": [
-            "We build the site, portfolio and booking for a small business, and the owner approves everything before it goes live."
-          ]
-        },
-        {
-          "id": "C3",
-          "claim": "We have no result to cite yet.",
-          "evidence": [
-            {
-              "kind": "internal",
-              "ref": "sell/offer-brief.md",
-              "quote": "We have no result to cite yet"
-            }
-          ],
-          "covers": [
-            "We have no result to cite yet."
-          ]
-        }
-      ],
-      "not_claims": [
-        {
-          "text": "Subject: Devin from the Eastside makers market: one question",
-          "why": "Subject line names the topic; it states no fact."
-        },
-        {
-          "text": "We sat next to each other at the Eastside makers market last spring, and I want to tell you what I am working on.",
-          "why": "Relationship fixture: the connection is a rehearsal record, bound to X-ZS-Relationship-Text by lint E16; a person confirms the real one (HUMAN H1)."
-        },
-        {
-          "text": "I am not selling you anything in this note.",
-          "why": "A statement about what this note asks for; it states no fact about the world, and the one ask is the referral question."
-        }
-      ]
+ "note": "Every checkable fact stated in a draft, with the quote that supports it. Public quotes are in evidence/snapshots (dated). Internal quotes are in this repo. The sender's relationship to a warm recipient is a rehearsal fixture, not a fact: a person confirms the real one (see HUMAN-needed.json). Each entry is bound to the exact bytes of its message (eml_sha256). `covers` lists the message statements (subject and sentences) a claim supports; `not_claims` lists statements that are not facts about the world (with the reason). `engine email review` fails when a statement is in neither list, when a listed text is not in the message, or when the bytes changed.",
+ "drafts": {
+  "warm-referral-1": {
+   "eml_sha256": "80f46de6b6facc8358f5e443b27cd2464c6ba0e667419172d69e68bd681bd4fa",
+   "claims": [
+    {
+     "id": "C1",
+     "claim": "We are three friends building a company in public.",
+     "evidence": [
+      {
+       "kind": "internal",
+       "ref": ".claude/skills/cut-build-video/SKILL.md",
+       "quote": "We are three friends building"
+      },
+      {
+       "kind": "internal",
+       "ref": ".claude/skills/cut-build-video/SKILL.md",
+       "quote": "company in public"
+      }
+     ],
+     "covers": [
+      "We're three friends building a company in public."
+     ]
     },
-    "warm-founding-1": {
-      "eml_sha256": "025bfef25882d978a6f0447eea01cb80f961390b4cb11f1c6d48348a1bbb21f4",
-      "claims": [
-        {
-          "id": "C1",
-          "claim": "We build your site, portfolio and booking.",
-          "evidence": [
-            {
-              "kind": "internal",
-              "ref": "sell/offer-brief.md",
-              "quote": "We build your site, portfolio and booking"
-            }
-          ],
-          "covers": [
-            "We build your site, portfolio and booking."
-          ]
-        },
-        {
-          "id": "C2",
-          "claim": "The founding offer is for our first three clients, in exchange for a case study.",
-          "evidence": [
-            {
-              "kind": "internal",
-              "ref": "sell/offer-brief.md",
-              "quote": "Founding price for our first three clients, in exchange for a case study."
-            }
-          ],
-          "covers": [
-            "Subject: Three founding spots",
-            "The founding offer is for our first three clients, in exchange for a case study."
-          ]
-        }
-      ],
-      "not_claims": [
-        {
-          "text": "You helped me carry the tent poles at the Eastside makers market last spring, and I have not forgotten it.",
-          "why": "Relationship fixture: the connection is a rehearsal record, bound to X-ZS-Relationship-Text by lint E16; a person confirms the real one (HUMAN H1)."
-        },
-        {
-          "text": "If you say yes, I will send the terms in writing so you can read them before you decide.",
-          "why": "A commitment by the sender, not a fact about the world; the sender keeps it."
-        }
-      ]
-    },
-    "warm-tester-1": {
-      "eml_sha256": "9579c35ed2cb702533c9f43965af71046e57e64932215d544b2587221fbd317d",
-      "claims": [
-        {
-          "id": "C1",
-          "claim": "At the January soft launch we open about twenty free tester places on the portal.",
-          "evidence": [
-            {
-              "kind": "internal",
-              "ref": "sell/leads-brief.md",
-              "quote": "free tester places on the portal, about 20, for the Jan 14 soft launch"
-            }
-          ],
-          "covers": [
-            "At our January soft launch we open about twenty free tester places on the portal."
-          ]
-        }
-      ],
-      "not_claims": [
-        {
-          "text": "Subject: A tester place, if you want one",
-          "why": "Subject line names the topic; it states no fact."
-        },
-        {
-          "text": "You taught me to throw a bowl at the community ceramics studio, so you are on my short list for this.",
-          "why": "Relationship fixture: the connection is a rehearsal record, bound to X-ZS-Relationship-Text by lint E16; a person confirms the real one (HUMAN H1)."
-        }
-      ]
-    },
-    "cold-a-1": {
-      "eml_sha256": "3e1e2b788d40fa31b0fffc8fc52f7b597a93ec15cbb1663400e535b76317da42",
-      "claims": [
-        {
-          "id": "C1",
-          "claim": "We take the time to understand the people who will experience the space.",
-          "evidence": [
-            {
-              "kind": "public",
-              "ref": "https://www.evensendesign.com/about",
-              "quote": "we take the time to understand the people who will experience the space"
-            }
-          ],
-          "covers": [
-            "Your about page, https://www.evensendesign.com/about, says \"we take the time to understand the people who will experience the space.\""
-          ]
-        },
-        {
-          "id": "C2",
-          "claim": "We are three friends building a company in public.",
-          "evidence": [
-            {
-              "kind": "internal",
-              "ref": ".claude/skills/cut-build-video/SKILL.md",
-              "quote": "We are three friends building"
-            },
-            {
-              "kind": "internal",
-              "ref": ".claude/skills/cut-build-video/SKILL.md",
-              "quote": "company in public"
-            }
-          ],
-          "covers": [
-            "We are three friends building a company in public."
-          ]
-        },
-        {
-          "id": "C5",
-          "claim": "Small businesses can run on agents: they get found, booked and followed up without hiring.",
-          "evidence": [
-            {
-              "kind": "internal",
-              "ref": "BRIEF.md",
-              "quote": "Small businesses can run on agents: they get found, booked and followed up without hiring."
-            }
-          ],
-          "covers": [
-            "We think small businesses can run on agents: they get found, booked and followed up without hiring."
-          ]
-        },
-        {
-          "id": "C3",
-          "claim": "We build your site, portfolio and booking, and you approve everything before it goes live.",
-          "evidence": [
-            {
-              "kind": "internal",
-              "ref": "sell/offer-brief.md",
-              "quote": "We build your site, portfolio and booking"
-            },
-            {
-              "kind": "internal",
-              "ref": "sell/offer-brief.md",
-              "quote": "You approve everything before it goes live."
-            }
-          ],
-          "covers": [
-            "We build your site, portfolio and booking, and you approve everything before it goes live."
-          ]
-        },
-        {
-          "id": "C4",
-          "claim": "We have no result to cite yet.",
-          "evidence": [
-            {
-              "kind": "internal",
-              "ref": "sell/offer-brief.md",
-              "quote": "We have no result to cite yet"
-            }
-          ],
-          "covers": [
-            "We have no result to cite yet."
-          ]
-        }
-      ],
-      "not_claims": [
-        {
-          "text": "Subject: A question about Evensen Design's website",
-          "why": "Subject line names the topic; it states no fact."
-        },
-        {
-          "text": "That line is why I picked your studio: your clients come first.",
-          "why": "Connective; states a reason for writing, no fact about the world."
-        },
-        {
-          "text": "I am Devin Wiggins.",
-          "why": "The sender names himself; the name is the From name of this message."
-        }
-      ]
-    },
-    "cold-a-2": {
-      "eml_sha256": "136cf99c9d49059fc74a2de47864e60f0c5178846526df0045356d06912e52cb",
-      "claims": [
-        {
-          "id": "C1",
-          "claim": "Establishing priorities, budgets, and expectations early creates clarity.",
-          "evidence": [
-            {
-              "kind": "public",
-              "ref": "https://www.evensendesign.com/about",
-              "quote": "Establishing priorities, budgets, and expectations early creates clarity"
-            }
-          ],
-          "covers": [
-            "Your about page (https://www.evensendesign.com/about) says establishing priorities, budgets and expectations early creates clarity."
-          ]
-        },
-        {
-          "id": "C2",
-          "claim": "We build your site, portfolio and booking, and you approve everything before it goes live.",
-          "evidence": [
-            {
-              "kind": "internal",
-              "ref": "sell/offer-brief.md",
-              "quote": "We build your site, portfolio and booking"
-            },
-            {
-              "kind": "internal",
-              "ref": "sell/offer-brief.md",
-              "quote": "You approve everything before it goes live."
-            }
-          ],
-          "covers": [
-            "We build your site, portfolio and booking, and you approve everything before it goes live."
-          ]
-        }
-      ],
-      "not_claims": [
-        {
-          "text": "Subject: A booking page for your studio",
-          "why": "Subject line names the topic; it states no fact."
-        }
-      ]
-    },
-    "cold-a-3": {
-      "eml_sha256": "9e569a3c73adaa44b4ec07fea015232d26ebcf53a33b4d9aca5b5b1a992f016a",
-      "claims": [
-        {
-          "id": "C1",
-          "claim": "The featured project is the Austonian Penthouse.",
-          "evidence": [
-            {
-              "kind": "public",
-              "ref": "https://www.evensendesign.com/",
-              "quote": "Featured Project Austonian Penthouse"
-            }
-          ],
-          "covers": [
-            "Your home page (https://www.evensendesign.com/) features the Austonian Penthouse project."
-          ]
-        }
-      ],
-      "not_claims": [
-        {
-          "text": "Subject: Last note from me",
-          "why": "Subject line names the topic; it states no fact."
-        },
-        {
-          "text": "This is my last note.",
-          "why": "A commitment by the sender, not a fact about the world; the sender keeps it."
-        },
-        {
-          "text": "I will not write again after this one.",
-          "why": "A commitment by the sender, not a fact about the world; the sender keeps it."
-        },
-        {
-          "text": "I have written twice.",
-          "why": "True by construction: the send wrapper refuses this step unless the earlier steps were sent to this recipient (guard code 'sequence')."
-        }
-      ]
-    },
-    "cold-b-1": {
-      "eml_sha256": "c353a3dcf307994f555e55ce090e17655344a49ddccee29fde577dcec1eab193",
-      "claims": [
-        {
-          "id": "C1",
-          "claim": "The bakery says a single cookie can take up to an hour to decorate, and hand-painted designs can take several hours.",
-          "evidence": [
-            {
-              "kind": "public",
-              "ref": "https://www.whiskeycrumbs.com/",
-              "quote": "A single cookie can take up to an hour to decorate, depending on the intricacy of the design. Hand-painted designs can take several hours."
-            }
-          ],
-          "covers": [
-            "Subject: Up to an hour per cookie",
-            "Your home page (https://www.whiskeycrumbs.com/) says a single cookie can take up to an hour to decorate, and hand-painted designs can take several hours."
-          ]
-        },
-        {
-          "id": "C2",
-          "claim": "We build your site, portfolio and booking.",
-          "evidence": [
-            {
-              "kind": "internal",
-              "ref": "sell/offer-brief.md",
-              "quote": "We build your site, portfolio and booking"
-            }
-          ],
-          "covers": [
-            "We build your site, portfolio and booking."
-          ]
-        }
-      ],
-      "not_claims": []
-    },
-    "cold-b-2": {
-      "eml_sha256": "82102974499cd4b37667082e56019fa8ed059948af45f7db7437b0e860f683bc",
-      "claims": [
-        {
-          "id": "C1",
-          "claim": "The bakery's ordering page asks buyers to email the event's theme, must-have designs, preferred colors and inspiration, and says photos would be helpful.",
-          "evidence": [
-            {
-              "kind": "public",
-              "ref": "https://www.whiskeycrumbs.com/custom-sugar-cookies/ordering",
-              "quote": "Orders need to be placed via email"
-            },
-            {
-              "kind": "public",
-              "ref": "https://www.whiskeycrumbs.com/custom-sugar-cookies/ordering",
-              "quote": "tell me your event's theme, must-have designs, preferred colors, and inspiration (photos would be helpful)"
-            }
-          ],
-          "covers": [
-            "Your ordering page (https://www.whiskeycrumbs.com/custom-sugar-cookies/ordering) asks buyers to email their event's theme, must-have designs, preferred colors and inspiration, and says photos would be helpful."
-          ]
-        },
-        {
-          "id": "C2",
-          "claim": "We build your site, portfolio and booking, and you approve everything before it goes live.",
-          "evidence": [
-            {
-              "kind": "internal",
-              "ref": "sell/offer-brief.md",
-              "quote": "We build your site, portfolio and booking"
-            },
-            {
-              "kind": "internal",
-              "ref": "sell/offer-brief.md",
-              "quote": "You approve everything before it goes live."
-            }
-          ],
-          "covers": [
-            "We build your site, portfolio and booking, and you approve everything before it goes live."
-          ]
-        }
-      ],
-      "not_claims": [
-        {
-          "text": "Subject: Your ordering page",
-          "why": "Subject line names the topic; it states no fact."
-        }
-      ]
-    },
-    "cold-b-3": {
-      "eml_sha256": "557a7317bce53ada2263e71ac9d7d92d394a83ba7063d39933997e5925f60d45",
-      "claims": [
-        {
-          "id": "C1",
-          "claim": "The Whiskey Crumbs In-Person Classes page has a section titled Upcoming In-Person Classes.",
-          "evidence": [
-            {
-              "kind": "public",
-              "ref": "https://www.whiskeycrumbs.com/cookie-decorating-classes/in-person-classes",
-              "quote": "Whiskey Crumbs - In-Person Classes"
-            },
-            {
-              "kind": "public",
-              "ref": "https://www.whiskeycrumbs.com/cookie-decorating-classes/in-person-classes",
-              "quote": "Upcoming In-Person Classes"
-            }
-          ],
-          "covers": [
-            "Your in-person classes page (https://www.whiskeycrumbs.com/cookie-decorating-classes/in-person-classes) has a section titled Upcoming In-Person Classes."
-          ]
-        }
-      ],
-      "not_claims": [
-        {
-          "text": "Subject: Last note from me",
-          "why": "Subject line names the topic; it states no fact."
-        },
-        {
-          "text": "This is my last note.",
-          "why": "A commitment by the sender, not a fact about the world; the sender keeps it."
-        },
-        {
-          "text": "I will not write again after this one.",
-          "why": "A commitment by the sender, not a fact about the world; the sender keeps it."
-        },
-        {
-          "text": "I have written twice.",
-          "why": "True by construction: the send wrapper refuses this step unless the earlier steps were sent to this recipient (guard code 'sequence')."
-        }
-      ]
+    {
+     "id": "C3",
+     "claim": "We have no result to cite yet.",
+     "evidence": [
+      {
+       "kind": "internal",
+       "ref": "sell/offer-brief.md",
+       "quote": "We have no result to cite yet"
+      }
+     ],
+     "covers": [
+      "There is no result to cite yet."
+     ]
     }
+   ],
+   "not_claims": [
+    {
+     "text": "Subject: Devin from the Eastside makers market: one question",
+     "why": "Subject line names the topic; it states no fact."
+    },
+    {
+     "text": "We sat next to each other at the Eastside makers market last spring, so I'm writing to you first.",
+     "why": "Relationship fixture: the connection is a rehearsal record, bound to X-ZS-Relationship-Text by lint E16; a person confirms the real one (HUMAN H1)."
+    },
+    {
+     "text": "I'm not selling you anything in this note.",
+     "why": "A statement about what this note asks for; it states no fact about the world, and the one ask is the referral question."
+    }
+   ]
+  },
+  "warm-founding-1": {
+   "eml_sha256": "025bfef25882d978a6f0447eea01cb80f961390b4cb11f1c6d48348a1bbb21f4",
+   "claims": [
+    {
+     "id": "C1",
+     "claim": "We build your site, portfolio and booking.",
+     "evidence": [
+      {
+       "kind": "internal",
+       "ref": "sell/offer-brief.md",
+       "quote": "We build your site, portfolio and booking"
+      }
+     ],
+     "covers": [
+      "We build your site, portfolio and booking."
+     ]
+    },
+    {
+     "id": "C2",
+     "claim": "The founding offer is for our first three clients, in exchange for a case study.",
+     "evidence": [
+      {
+       "kind": "internal",
+       "ref": "sell/offer-brief.md",
+       "quote": "Founding price for our first three clients, in exchange for a case study."
+      }
+     ],
+     "covers": [
+      "Subject: Three founding spots",
+      "The founding offer is for our first three clients, in exchange for a case study."
+     ]
+    }
+   ],
+   "not_claims": [
+    {
+     "text": "You helped me carry the tent poles at the Eastside makers market last spring, and I have not forgotten it.",
+     "why": "Relationship fixture: the connection is a rehearsal record, bound to X-ZS-Relationship-Text by lint E16; a person confirms the real one (HUMAN H1)."
+    },
+    {
+     "text": "If you say yes, I will send the terms in writing so you can read them before you decide.",
+     "why": "A commitment by the sender, not a fact about the world; the sender keeps it."
+    }
+   ]
+  },
+  "warm-tester-1": {
+   "eml_sha256": "9579c35ed2cb702533c9f43965af71046e57e64932215d544b2587221fbd317d",
+   "claims": [
+    {
+     "id": "C1",
+     "claim": "At the January soft launch we open about twenty free tester places on the portal.",
+     "evidence": [
+      {
+       "kind": "internal",
+       "ref": "sell/leads-brief.md",
+       "quote": "free tester places on the portal, about 20, for the Jan 14 soft launch"
+      }
+     ],
+     "covers": [
+      "At our January soft launch we open about twenty free tester places on the portal."
+     ]
+    }
+   ],
+   "not_claims": [
+    {
+     "text": "Subject: A tester place, if you want one",
+     "why": "Subject line names the topic; it states no fact."
+    },
+    {
+     "text": "You taught me to throw a bowl at the community ceramics studio, so you are on my short list for this.",
+     "why": "Relationship fixture: the connection is a rehearsal record, bound to X-ZS-Relationship-Text by lint E16; a person confirms the real one (HUMAN H1)."
+    }
+   ]
+  },
+  "cold-a-1": {
+   "eml_sha256": "e2521b745f871849f542926480454340ec329018641b4bab8cf923d02a37a835",
+   "claims": [
+    {
+     "id": "C1",
+     "claim": "We take the time to understand the people who will experience the space.",
+     "evidence": [
+      {
+       "kind": "public",
+       "ref": "https://www.evensendesign.com/about",
+       "quote": "we take the time to understand the people who will experience the space"
+      }
+     ],
+     "covers": [
+      "It says \"we take the time to understand the people who will experience the space.\""
+     ]
+    },
+    {
+     "id": "C2",
+     "claim": "We are three friends building a company in public.",
+     "evidence": [
+      {
+       "kind": "internal",
+       "ref": ".claude/skills/cut-build-video/SKILL.md",
+       "quote": "We are three friends building"
+      },
+      {
+       "kind": "internal",
+       "ref": ".claude/skills/cut-build-video/SKILL.md",
+       "quote": "company in public"
+      }
+     ],
+     "covers": [
+      "We're three friends building a company in public."
+     ]
+    },
+    {
+     "id": "C3",
+     "claim": "We build your site, portfolio and booking, and you approve everything before it goes live.",
+     "evidence": [
+      {
+       "kind": "internal",
+       "ref": "sell/offer-brief.md",
+       "quote": "We build your site, portfolio and booking"
+      },
+      {
+       "kind": "internal",
+       "ref": "sell/offer-brief.md",
+       "quote": "You approve everything before it goes live."
+      }
+     ],
+     "covers": [
+      "We'd build your site, portfolio and booking, and you'd approve everything before it goes live."
+     ]
+    },
+    {
+     "id": "C4",
+     "claim": "We have no result to cite yet.",
+     "evidence": [
+      {
+       "kind": "internal",
+       "ref": "sell/offer-brief.md",
+       "quote": "We have no result to cite yet"
+      }
+     ],
+     "covers": [
+      "We have no result to cite yet."
+     ]
+    }
+   ],
+   "not_claims": [
+    {
+     "text": "Subject: A question about Evensen Design's website",
+     "why": "Subject line names the topic; it states no fact."
+    },
+    {
+     "text": "That line is why I picked your studio.",
+     "why": "Connective; states a reason for writing, no fact about the world."
+    },
+    {
+     "text": "I'm Devin Wiggins.",
+     "why": "The sender names himself; the name is the From name of this message."
+    },
+    {
+     "text": "I read your about page at https://www.evensendesign.com/about.",
+     "why": "Names the public page the quote comes from; the link is the source URL of this message."
+    }
+   ]
+  },
+  "cold-a-2": {
+   "eml_sha256": "136cf99c9d49059fc74a2de47864e60f0c5178846526df0045356d06912e52cb",
+   "claims": [
+    {
+     "id": "C1",
+     "claim": "Establishing priorities, budgets, and expectations early creates clarity.",
+     "evidence": [
+      {
+       "kind": "public",
+       "ref": "https://www.evensendesign.com/about",
+       "quote": "Establishing priorities, budgets, and expectations early creates clarity"
+      }
+     ],
+     "covers": [
+      "Your about page (https://www.evensendesign.com/about) says establishing priorities, budgets and expectations early creates clarity."
+     ]
+    },
+    {
+     "id": "C2",
+     "claim": "We build your site, portfolio and booking, and you approve everything before it goes live.",
+     "evidence": [
+      {
+       "kind": "internal",
+       "ref": "sell/offer-brief.md",
+       "quote": "We build your site, portfolio and booking"
+      },
+      {
+       "kind": "internal",
+       "ref": "sell/offer-brief.md",
+       "quote": "You approve everything before it goes live."
+      }
+     ],
+     "covers": [
+      "We build your site, portfolio and booking, and you approve everything before it goes live."
+     ]
+    }
+   ],
+   "not_claims": [
+    {
+     "text": "Subject: A booking page for your studio",
+     "why": "Subject line names the topic; it states no fact."
+    }
+   ]
+  },
+  "cold-a-3": {
+   "eml_sha256": "9e569a3c73adaa44b4ec07fea015232d26ebcf53a33b4d9aca5b5b1a992f016a",
+   "claims": [
+    {
+     "id": "C1",
+     "claim": "The featured project is the Austonian Penthouse.",
+     "evidence": [
+      {
+       "kind": "public",
+       "ref": "https://www.evensendesign.com/",
+       "quote": "Featured Project Austonian Penthouse"
+      }
+     ],
+     "covers": [
+      "Your home page (https://www.evensendesign.com/) features the Austonian Penthouse project."
+     ]
+    }
+   ],
+   "not_claims": [
+    {
+     "text": "Subject: Last note from me",
+     "why": "Subject line names the topic; it states no fact."
+    },
+    {
+     "text": "This is my last note.",
+     "why": "A commitment by the sender, not a fact about the world; the sender keeps it."
+    },
+    {
+     "text": "I will not write again after this one.",
+     "why": "A commitment by the sender, not a fact about the world; the sender keeps it."
+    },
+    {
+     "text": "I have written twice.",
+     "why": "True by construction: the send wrapper refuses this step unless the earlier steps were sent to this recipient (guard code 'sequence')."
+    }
+   ]
+  },
+  "cold-b-1": {
+   "eml_sha256": "c353a3dcf307994f555e55ce090e17655344a49ddccee29fde577dcec1eab193",
+   "claims": [
+    {
+     "id": "C1",
+     "claim": "The bakery says a single cookie can take up to an hour to decorate, and hand-painted designs can take several hours.",
+     "evidence": [
+      {
+       "kind": "public",
+       "ref": "https://www.whiskeycrumbs.com/",
+       "quote": "A single cookie can take up to an hour to decorate, depending on the intricacy of the design. Hand-painted designs can take several hours."
+      }
+     ],
+     "covers": [
+      "Subject: Up to an hour per cookie",
+      "Your home page (https://www.whiskeycrumbs.com/) says a single cookie can take up to an hour to decorate, and hand-painted designs can take several hours."
+     ]
+    },
+    {
+     "id": "C2",
+     "claim": "We build your site, portfolio and booking.",
+     "evidence": [
+      {
+       "kind": "internal",
+       "ref": "sell/offer-brief.md",
+       "quote": "We build your site, portfolio and booking"
+      }
+     ],
+     "covers": [
+      "We build your site, portfolio and booking."
+     ]
+    }
+   ],
+   "not_claims": []
+  },
+  "cold-b-2": {
+   "eml_sha256": "82102974499cd4b37667082e56019fa8ed059948af45f7db7437b0e860f683bc",
+   "claims": [
+    {
+     "id": "C1",
+     "claim": "The bakery's ordering page asks buyers to email the event's theme, must-have designs, preferred colors and inspiration, and says photos would be helpful.",
+     "evidence": [
+      {
+       "kind": "public",
+       "ref": "https://www.whiskeycrumbs.com/custom-sugar-cookies/ordering",
+       "quote": "Orders need to be placed via email"
+      },
+      {
+       "kind": "public",
+       "ref": "https://www.whiskeycrumbs.com/custom-sugar-cookies/ordering",
+       "quote": "tell me your event's theme, must-have designs, preferred colors, and inspiration (photos would be helpful)"
+      }
+     ],
+     "covers": [
+      "Your ordering page (https://www.whiskeycrumbs.com/custom-sugar-cookies/ordering) asks buyers to email their event's theme, must-have designs, preferred colors and inspiration, and says photos would be helpful."
+     ]
+    },
+    {
+     "id": "C2",
+     "claim": "We build your site, portfolio and booking, and you approve everything before it goes live.",
+     "evidence": [
+      {
+       "kind": "internal",
+       "ref": "sell/offer-brief.md",
+       "quote": "We build your site, portfolio and booking"
+      },
+      {
+       "kind": "internal",
+       "ref": "sell/offer-brief.md",
+       "quote": "You approve everything before it goes live."
+      }
+     ],
+     "covers": [
+      "We build your site, portfolio and booking, and you approve everything before it goes live."
+     ]
+    }
+   ],
+   "not_claims": [
+    {
+     "text": "Subject: Your ordering page",
+     "why": "Subject line names the topic; it states no fact."
+    }
+   ]
+  },
+  "cold-b-3": {
+   "eml_sha256": "557a7317bce53ada2263e71ac9d7d92d394a83ba7063d39933997e5925f60d45",
+   "claims": [
+    {
+     "id": "C1",
+     "claim": "The Whiskey Crumbs In-Person Classes page has a section titled Upcoming In-Person Classes.",
+     "evidence": [
+      {
+       "kind": "public",
+       "ref": "https://www.whiskeycrumbs.com/cookie-decorating-classes/in-person-classes",
+       "quote": "Whiskey Crumbs - In-Person Classes"
+      },
+      {
+       "kind": "public",
+       "ref": "https://www.whiskeycrumbs.com/cookie-decorating-classes/in-person-classes",
+       "quote": "Upcoming In-Person Classes"
+      }
+     ],
+     "covers": [
+      "Your in-person classes page (https://www.whiskeycrumbs.com/cookie-decorating-classes/in-person-classes) has a section titled Upcoming In-Person Classes."
+     ]
+    }
+   ],
+   "not_claims": [
+    {
+     "text": "Subject: Last note from me",
+     "why": "Subject line names the topic; it states no fact."
+    },
+    {
+     "text": "This is my last note.",
+     "why": "A commitment by the sender, not a fact about the world; the sender keeps it."
+    },
+    {
+     "text": "I will not write again after this one.",
+     "why": "A commitment by the sender, not a fact about the world; the sender keeps it."
+    },
+    {
+     "text": "I have written twice.",
+     "why": "True by construction: the send wrapper refuses this step unless the earlier steps were sent to this recipient (guard code 'sequence')."
+    }
+   ]
   }
+ }
 }

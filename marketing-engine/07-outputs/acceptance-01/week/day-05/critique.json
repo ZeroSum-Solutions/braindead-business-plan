@@ -1,64 +1,64 @@
 {
   "day": 5,
   "merged": {
-    "accepted": [
-      {
-        "applied_text": "0:00-0:03 tight phone shot of the laptop screen, count 59 readable, hook on screen. 0:03-0:09 screen capture of the run output, slow scroll, titles and channel names blurred. 0:09-0:12 screen capture of the 81 total. 0:12-0:16 screen capture of the 59 titles and 22 first description lines split.",
-        "finding": "f3",
-        "from": "carbon"
-      },
-      {
-        "applied_text": "0:22 Spoken openings not checked yet",
-        "finding": "f4",
-        "from": "carbon"
-      },
-      {
-        "applied_text": "When a short video keeps you watching, is it the title or the spoken opening?",
-        "finding": "f5",
-        "from": "carbon"
-      },
-      {
-        "applied_text": "No product name, client name, Alex's other business or person other than Alex appears in any shot. Meagan does not appear.",
-        "finding": "f6",
-        "from": "carbon"
-      },
-      {
-        "applied_text": "Only counts are readable; third-party titles and channel names are blurred or out of frame.",
-        "finding": "f7",
-        "from": "carbon"
-      },
-      {
-        "applied_text": "Phone footage: vertical 9:16, 4K, 30 fps. Crop screen recordings to 9:16, keeping each featured count large and readable.",
-        "finding": "f3",
-        "from": "sol"
-      }
-    ],
-    "hook_change_refused": {
-      "text": "59 short videos beat their own channel's median upload.",
-      "why": "9 words (need 2 to 6)"
-    },
+    "accepted": [],
     "merged_by": "claude-opus-5-5",
-    "reason": "The hook implied a shared trait that no fact supports, so it now states the outlier fact, and the script, cuts, text, ending and shots were tightened around that without adding facts, keeping the question ending and Alex-only framing.",
+    "reason": "Keep the supported hook and the learning-versus-copying question; remove the invented doubt beat; fix the 0:28 overstatement; and move every laptop shot to a counts-only phone view so no scan titles or names can show.",
     "rejected": [
       {
-        "finding": "f1",
-        "from": "carbon",
-        "reason": "the merge editor named this change but its words are not in the final script"
-      },
-      {
         "finding": "f2",
         "from": "carbon",
-        "reason": "the merge editor named this change but its words are not in the final script"
+        "reason": "the merged text failed `engine script lint` (S01), so the linted draft stands"
+      },
+      {
+        "finding": "f3",
+        "from": "carbon",
+        "reason": "the merged text failed `engine script lint` (S01), so the linted draft stands"
+      },
+      {
+        "finding": "f4",
+        "from": "carbon",
+        "reason": "the merged text failed `engine script lint` (S01), so the linted draft stands"
+      },
+      {
+        "finding": "f5",
+        "from": "carbon",
+        "reason": "the merged text failed `engine script lint` (S01), so the linted draft stands"
+      },
+      {
+        "finding": "f6",
+        "from": "sol",
+        "reason": "the merged text failed `engine script lint` (S01), so the linted draft stands"
       },
       {
         "finding": "f1",
         "from": "sol",
-        "reason": "Same problem as carbon f1, which was accepted: its hook states the outlier fact in plain words, while '59 videos. Here's what we saved.' still does not tell a stranger what the videos did."
+        "reason": "The hook is supported: the sheet states the lines are shapes to study, never to copy, so 'copying zero' states that intent. Clarity alone is not grounds to change the hook. The fix also drops 'copying' and breaks the thread into the closing question."
       },
       {
         "finding": "f2",
         "from": "sol",
-        "reason": "The unsupported 'works' is removed by carbon f5's line, which pays off the spoken-openings catch in everyday-viewer words; the sheet has one question ending."
+        "reason": "The house rules require this identity line within the first two spoken lines. The fix is the same words, so the sheet does not change."
+      },
+      {
+        "finding": "f3",
+        "from": "sol",
+        "reason": "The doubt line is removed under carbon f2. Sol's wording 'what those videos actually say first' adds a detail the sheet does not hold."
+      },
+      {
+        "finding": "f4",
+        "from": "sol",
+        "reason": "The question is a real question and keeps the day's ending type. The body now ends on 'never to copy', so the question follows the one thread. The new cuts give it six seconds from 0:32 to 0:38."
+      },
+      {
+        "finding": "f5",
+        "from": "sol",
+        "reason": "The run counts are facts from the sheet, not a claimed outcome, price, ranking or guarantee. The fix would drop supported facts, and a rule clarification is not a sheet change."
+      },
+      {
+        "finding": "f1",
+        "from": "carbon",
+        "reason": "The FACTS support the hook ('never to copy'), and the house rule keeps hook words unless they are unsupported. Unclear wording alone does not meet that bar. The picture redaction point is applied under carbon f3."
       }
     ]
   },
@@ -66,88 +66,86 @@
     "carbon": {
       "claims_checked": [
         {
-          "claim": "Our intel step scanned public short-video channels.",
+          "claim": "Saving 81 lines, copying zero.",
           "supported_by": "E02"
         },
         {
-          "claim": "An outlier is a video that beat its own channel's median upload.",
+          "claim": "We're three friends building an AI business in public.",
+          "supported_by": "none"
+        },
+        {
+          "claim": "We scanned public short-video channels for outliers.",
           "supported_by": "E02"
         },
         {
-          "claim": "The first run found 59 outliers.",
+          "claim": "That's a video that beat its own channel's median upload.",
           "supported_by": "E02"
         },
         {
-          "claim": "We saved 81 lines from those videos.",
+          "claim": "Our first run found 59 of them.",
           "supported_by": "E02"
         },
         {
-          "claim": "The 81 saved lines are 59 titles and 22 first description lines.",
+          "claim": "From those, we saved 81 lines: 59 titles and 22 first description lines.",
           "supported_by": "E02"
         },
         {
-          "claim": "The saved lines are shapes to study, never to copy.",
+          "claim": "They're shapes to study, never to copy.",
           "supported_by": "E02"
         },
         {
-          "claim": "These saved lines are titles and description lines.",
+          "claim": "Here's what made us doubt it a bit.",
+          "supported_by": "none"
+        },
+        {
+          "claim": "These are titles and description lines.",
           "supported_by": "E02"
         },
         {
-          "claim": "We have not checked the spoken openings yet.",
+          "claim": "They're not spoken openings we checked.",
           "supported_by": "E02"
+        },
+        {
+          "claim": "Titles and description lines, not spoken openings",
+          "supported_by": "none"
         }
       ],
       "family": "google",
       "findings": [
         {
-          "fix": "Picture: Tight phone shot of the laptop terminal summary with the count 59 readable and Alex's finger resting beside the line.\nOn-screen text: \"59 short videos beat their channel's median\"\nFirst line: \"59 short videos beat their own channel's median upload.\"",
+          "fix": "Picture: Close phone shot of the laptop screen showing only the scan summary counts, with a builder's hand in frame.\nOn-screen text: \"81 titles and description lines, zero copied\"\nFirst line: \"We saved 81 video titles and description lines, and we're copying zero.\"\n\n## Script\nWe saved 81 video titles and description lines, and we're copying zero.",
           "id": "f1",
-          "problem": "Fails the 3-second stranger test ('59 outliers' gives no clue this is about short videos) and baits a question neither the script nor E02 answers, since E02 only records how outliers were defined and counted rather than any shared pattern among them. Framing a full-screen readable '59' and a hand on the horizontal trackpad in one phone shot is also optically awkward.",
-          "quote": "Picture: The intel run output fills the screen, the count 59 readable, a builder's hand on the trackpad.\nOn-screen text: \"What do 59 outliers share?\"\nFirst line: \"What do 59 outliers share?\"",
+          "problem": "Fails the 3-second test for both viewers: '81 lines' has no referent until 0:19, so a stranger does not know what is happening and a developer seeing terminal output assumes 81 lines of code. Speaking a clipped caption fragment verbatim also sounds like a slide header, and scrolling the raw saved lines contradicts the redaction rule hiding video titles.",
+          "quote": "Picture: Close shot of a laptop screen showing the scan output list, with a hand scrolling through the saved lines.\nOn-screen text: \"Saving 81 lines, copying zero\"\nFirst line: \"Saving 81 lines, copying zero\"\n\n## Script\nSaving 81 lines, copying zero.",
           "severity": "warn"
         },
         {
-          "fix": "59 short videos beat their own channel's median upload.\n(beat) Our first run scanned public short-video channels and flagged those as outliers.\nWe saved 81 lines from them: 59 titles and 22 first description lines.\nShapes to study, never to copy.\n(beat) One catch.\nThat gives us titles and description lines, not the spoken openings.\nWe have not checked those yet.\nWhen a short video keeps you watching, is it the title or the spoken opening?",
+          "fix": "None of those are checked spoken openings.\n(beat) Still, they're shapes to study, never to copy.",
           "id": "f2",
-          "problem": "Opens on the unanswered hook, uses internal pipeline jargon ('Our intel step') in the first 6 seconds, repeats 'These are titles and description lines' right after 'One catch' when line 6 just stated that split, and omits the spoken closing question that Cuts 0:31-0:38 expects.",
-          "quote": "What do 59 outliers share?\n(beat) Our intel step scanned public short-video channels.\nAn outlier is a video that beat its own channel's median upload.\nThe first run found 59 of them.\nWe saved 81 lines from those videos.\n59 titles and 22 first description lines.\nShapes to study, never to copy.\n(beat)",
+          "problem": "'Here's what made us doubt it a bit' invents an emotional reaction not in E02 and acts like a spoken setup label; 'These are titles and description lines' repeats what was just said two lines earlier; 'not spoken openings we checked' is awkward syntax that implies other spoken openings were checked; and ending the body on metadata vs spoken openings breaks the single thread right before a closing question about learning vs copying.",
+          "quote": "They're shapes to study, never to copy.\n(beat) Here's what made us doubt it a bit.\nThese are titles and description lines.\nThey're not spoken openings we checked.",
           "severity": "warn"
         },
         {
-          "fix": "0:00-0:03 tight phone shot of the laptop summary, count 59 readable, hook on screen. 0:03-0:09 slight pull-back on the terminal run summary showing the median rule. 0:09-0:16 tight phone shot of the 81 total and the 59 titles / 22 description lines split. 0:16-0:20 over-the-shoulder of Alex reviewing the summary counts at the laptop. 0:20-0:30 tight phone shot on the terminal note showing spoken openings unchecked. 0:30-0:38 medium phone shot of Alex at the laptop asking the closing question.",
+          "fix": "Framing: Vertical 9:16 on phone. Tight phone shots of the laptop screen show a counts-only summary view with no channel names, creator names or video titles displayed. Builder shots are medium close-up at the laptop, eye level.\nLocation: The team's usual desk with the laptop, no logos or other screens visible.\nCapture: vertical 9:16, 4K, 30 fps\nShot list:\n1. Close phone shot of the laptop screen showing the scan summary counts (59 outliers, 81 saved lines: 59 titles and 22 first description line",
           "id": "f3",
-          "problem": "Pacing drags on a 9-second scroll, an 8-second static hold on numbers (omitting Shot 4), and a 7-second frozen screen capture during the closing question; 0:00-0:03 also calls for a screen capture where Hook and Shot 1 specify a physical camera close-up.",
-          "quote": "0:00-0:03 screen capture of the run output, hook on screen. 0:03-0:12 slow scroll of the outlier list. 0:12-0:20 cut to the saved-lines count, hold on the numbers. 0:20-0:26 over-the-shoulder, builder scrolling the saved lines. 0:26-0:31 back to screen capture for the catch. 0:31-0:38 hold on the fi",
+          "problem": "Not cleanly filmable on a phone in one session and internally contradictory: Shot 1 requires a desktop screen capture filling vertical 9:16 (contradicting the Hook's physical camera shot) and lists 'the saved lines' whose video titles cannot be readable; Shot 2 blurs only channel names while scrolling saved video titles and description lines (risking readable creator, product, or company names and requiring motion-tracked blur in post); and Shot 4 relies on the unsupported 'doubt' beat.",
+          "quote": "Framing: Vertical 9:16. Screen capture fills the frame for the scan output shots. Builder shots are medium close-up at the laptop, eye level.\nLocation: The team's usual desk with the laptop, no logos or other screens visible.\nCapture: vertical 9:16, 4K, 30 fps\nShot list:\n1. Screen capture of the int",
           "severity": "warn"
         },
         {
-          "fix": "0:00 59 short videos beat their channel's median\n0:04 First run: public short-video channels\n0:09 81 lines saved\n0:12 59 titles, 22 first description lines\n0:16 Shapes to study, never to copy\n0:22 Spoken openings not checked yet",
+          "fix": "## Cuts\n0:00 close phone shot of the laptop summary counts, hook on screen. 0:04 cut to a builder at the laptop, saying who we are. 0:09 back to the laptop counts view for what an outlier is. 0:16 over-the-shoulder phone shot of the summary counts while the numbers are said. 0:25 builder to camera for the spoken-openings limit and shapes to study, never to copy. 0:32 hold on the builder for the closing question. 0:38 end.\n\n## On-screen text\n0:00 81 titles and description lines, zero copied\n0:09 ",
           "id": "f4",
-          "problem": "0:00 repeats the unanswered hook question and '0:27 Not checked spoken openings' reads as broken English.",
-          "quote": "0:00 What do 59 outliers share?\n0:05 Outlier: beat its own channel's median upload\n0:13 81 lines saved\n0:16 59 titles, 22 first description lines\n0:21 Shapes to study, never to copy\n0:27 Not checked spoken openings",
-          "severity": "nit"
+          "problem": "On-screen text at 0:28 drops 'checked' from E02 ('not checked spoken openings'), overstating the fact by claiming none of the lines are spoken openings; 0:00 repeats the vague '81 lines' hook; and Cuts still calls for desktop screen capture, scrolling raw saved lines, and the unsupported 'doubt' beat.",
+          "quote": "## Cuts\n0:00 screen capture of the output list, hook on screen. 0:03 cut to a builder at the laptop, saying who we are. 0:08 back to the screen for what an outlier is. 0:15 scroll the saved lines while the numbers are said. 0:26 builder to camera for the doubt. 0:33 hold on the builder for the closi",
+          "severity": "warn"
         },
         {
-          "fix": "Line: \"When a short video keeps you watching, is it the title or the spoken opening?\"",
+          "fix": "- No channel name, creator name or video title from the scan is readable on the laptop screen in any shot.",
           "id": "f5",
-          "problem": "Addresses only viewers who study channels rather than an everyday viewer, and backtracks to 'shapes to study' instead of paying off the spoken-openings catch that ends the script.",
-          "quote": "Line: \"When you study a channel that works, what do you take and what do you leave alone?\"",
-          "severity": "warn"
-        },
-        {
-          "fix": "- No channel name, creator handle, third-party video title or thumbnail from the scanned channels is readable on the laptop screen.\n- No product name, client name, Alex's other business or person other than Alex appears in any shot (Meagan is off camera on day 5).",
-          "id": "f6",
-          "problem": "On day 5, permitting 'the builders' (plural) in any shot leaves room to violate the house rule that Meagan appears on camera only on day 1 and day 66; also assumes desktop screen captures.",
-          "quote": "- No channel name, creator handle or thumbnail from the scanned channels is readable in any screen capture.\n- No product name, client name or person other than the builders appears in any shot.",
-          "severity": "warn"
-        },
-        {
-          "fix": "Framing: Phone shots of the laptop terminal summary counts and Alex working at the laptop, filmed in one session with no desktop screen capture.\nLocation: Alex's usual work spot, at the laptop.\nCapture: vertical 9:16, 4K, 30 fps\nShot list:\n1. Tight phone shot: laptop terminal summary with count 59 readable and Alex's finger beside the line.\n2. Tight phone shot: slight pull-back on the terminal summary showing the per-channel median definition.\n3. Tight phone shot: terminal count summary showing ",
-          "id": "f7",
-          "problem": "Not filmable on a phone in one session: shots 2, 3, 4 and 6 require desktop screen captures reformatted to 9:16 plus post-production blurring because scrolling raw outlier lists and scraped titles exposes third-party channels and titles, and 'a builder' does not lock shots to Alex on day 5.",
-          "quote": "Framing: Screen capture of the run output, plus an over-the-shoulder shot of a builder scrolling the results at the laptop. Face not required.\nLocation: The builders' usual work spot, at the laptop.\nCapture: vertical 9:16, 4K, 30 fps\nShot list:\n1. Close-up: the builder's hand on the trackpad over th",
-          "severity": "warn"
+          "problem": "Limits the redaction check to 'the screen capture' instead of all laptop shots filmed on the phone.",
+          "quote": "- No channel name, creator name or video title from the scan is readable in the screen capture.",
+          "severity": "nit"
         }
       ],
       "model": "gemini-4-carbon-high",
@@ -156,71 +154,92 @@
     "sol": {
       "claims_checked": [
         {
-          "claim": "Our intel step scanned public short-video channels.",
+          "claim": "Saving 81 lines",
           "supported_by": "E02"
         },
         {
-          "claim": "An outlier is a video that beat its own channel's median upload.",
-          "supported_by": "E02"
-        },
-        {
-          "claim": "The first run found 59 of them.",
-          "supported_by": "E02"
-        },
-        {
-          "claim": "We saved 81 lines from those videos.",
-          "supported_by": "E02"
-        },
-        {
-          "claim": "59 titles",
-          "supported_by": "E02"
-        },
-        {
-          "claim": "22 first description lines.",
-          "supported_by": "E02"
-        },
-        {
-          "claim": "Shapes to study, never to copy.",
-          "supported_by": "E02"
-        },
-        {
-          "claim": "These are titles and description lines.",
-          "supported_by": "E02"
-        },
-        {
-          "claim": "We have not checked the spoken openings.",
-          "supported_by": "E02"
-        },
-        {
-          "claim": "59 outliers, 81 saved lines, and one thing we have not checked yet.",
-          "supported_by": "E02"
-        },
-        {
-          "claim": "a channel that works",
+          "claim": "copying zero",
           "supported_by": "none"
+        },
+        {
+          "claim": "We're three friends building an AI business in public.",
+          "supported_by": "none"
+        },
+        {
+          "claim": "We scanned public short-video channels for outliers.",
+          "supported_by": "E02"
+        },
+        {
+          "claim": "That's a video that beat its own channel's median upload.",
+          "supported_by": "E02"
+        },
+        {
+          "claim": "Our first run found 59 of them.",
+          "supported_by": "E02"
+        },
+        {
+          "claim": "From those, we saved 81 lines: 59 titles and 22 first description lines.",
+          "supported_by": "E02"
+        },
+        {
+          "claim": "They're shapes to study, never to copy.",
+          "supported_by": "E02"
+        },
+        {
+          "claim": "Here's what made us doubt it a bit.",
+          "supported_by": "none"
+        },
+        {
+          "claim": "These are titles and description lines. They're not spoken openings we checked.",
+          "supported_by": "E02"
+        },
+        {
+          "claim": "The caption's scan, count and stated study purpose.",
+          "supported_by": "E02"
         }
       ],
       "family": "openai",
       "findings": [
         {
-          "fix": "59 videos. Here's what we saved.",
+          "fix": "We saved 81 lines—but none are checked spoken openings.",
           "id": "f1",
-          "problem": "A stranger must decode 'outliers' before understanding the hook. The script then reports what was saved without answering what the videos share. The footage shows concrete work; the hook should introduce that work.",
-          "quote": "What do 59 outliers share?",
+          "problem": "A stranger cannot tell what the lines are or why they matter. 'Copying zero' also asserts verified behavior; E02 establishes intent only. Replace both spoken and displayed versions.",
+          "quote": "Saving 81 lines, copying zero",
           "severity": "warn"
         },
         {
-          "fix": "What would you check in the spoken openings before studying these videos further?",
+          "fix": "We're three friends building an AI business in public.",
           "id": "f2",
-          "problem": "E02 does not establish that any channel 'works.' That adds unsupported success language. The broad question also leaves the specific limitation behind. The overall word count fits 38 seconds, but the seven-second ending should stay connected to the work.",
-          "quote": "When you study a channel that works, what do you take and what do you leave alone?",
+          "problem": "The house rules require this identity, but E02 does not establish it. Resolve that evidence gap before posting; no wording can satisfy both requirements from the supplied facts.",
+          "quote": "We're three friends building an AI business in public.",
           "severity": "warn"
         },
         {
-          "fix": "Phone footage: vertical 9:16, 4K, 30 fps. Crop screen recordings to 9:16, keeping each featured count large and readable.",
+          "fix": "We haven't checked what those videos actually say first.",
           "id": "f3",
-          "problem": "The phone shots are feasible in one session. The laptop screen recordings need separate framing instructions so the counts remain readable in the vertical edit.",
-          "quote": "Capture: vertical 9:16, 4K, 30 fps",
+          "problem": "The facts establish a limitation, not the builders' emotional reaction. This transition also spends time before repeating the limitation.",
+          "quote": "(beat) Here's what made us doubt it a bit.",
+          "severity": "warn"
+        },
+        {
+          "fix": "Would you check the spoken openings next?",
+          "id": "f4",
+          "problem": "The 18-word question gets only five seconds, including the requested hold. It also shifts from the concrete evidence gap into a broad ethics discussion.",
+          "quote": "When you study another channel, where do you draw the line between learning from it and copying it?",
+          "severity": "warn"
+        },
+        {
+          "fix": "We saved titles and description lines to study.",
+          "id": "f5",
+          "problem": "This is supported, but it is a reported result under the house rules' literal ban on results. The same conflict affects the saved-line counts. Clarify that rule to permit observed run counts; these are not prices, rankings or guarantees.",
+          "quote": "Our first run found 59 of them.",
+          "severity": "warn"
+        },
+        {
+          "fix": "Phone close-up of the laptop showing only the counts; keep all titles, names and description lines outside the frame.",
+          "id": "f6",
+          "problem": "The desk shots are practical in one session, but a native screen capture and later blurring add steps beyond phone filming. Readable saved titles would also violate the posting check.",
+          "quote": "Screen capture of the intel run output listing the outliers and the saved lines, with the counts visible.",
           "severity": "nit"
         }
       ],

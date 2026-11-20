@@ -1,9 +1,9 @@
 {
-  "actor": "engine verify (verify-20261120T030230Z-dca9)",
+  "actor": "engine verify (verify-20261120T052309Z-5c22)",
   "artefacts": [],
   "blocker": "CODE gate: 08-audit/checks/E2.py changed since its Sol review (record a3c458189e73, now a1eda91429b3)",
   "check_file": "08-audit/checks/E2.py",
-  "checked_at": "2026-11-20T03:19:34Z",
+  "checked_at": "2026-11-20T05:41:18Z",
   "code_gate": {
     "check_sha256": "a1eda91429b398968a4dd23bbf9d276d9f3d83efa3fa8e47d9b6ffbe41c2f70e",
     "core_ok": false,
@@ -28,7 +28,7 @@
         "scale=iw*2:ih*2",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v1-16x9-s01-hook.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v1-16x9-s01-hook.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -40,7 +40,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v1-16x9-s01-hook.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v1-16x9-s01-hook.png",
         "-",
         "--psm",
         "11"
@@ -48,7 +48,7 @@
       "output_sha256": "84f3ec3c03eaa60172f9cb4b2f0155d17cb43b2a2b16d583e6ce8ee25ffae9c2",
       "output_tail": "—\n\nPRODUCT FILM\n\nA customer asks. A\n\nperson decides.\n\nDrawn from real captures of the pilot build.\n\n61 / 08\n\n( SIMPLIFIED RECREATION )\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 564\n",
       "rc": 0,
-      "secs": 0.5,
+      "secs": 0.6,
       "timed_out": false,
       "truncated": false
     },
@@ -67,19 +67,19 @@
         "scale=iw*2:ih*2",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v1-16x9-s02-inbox.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v1-16x9-s02-inbox.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 1.3,
+      "secs": 1.6,
       "timed_out": false,
       "truncated": false
     },
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v1-16x9-s02-inbox.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v1-16x9-s02-inbox.png",
         "-",
         "--psm",
         "11"
@@ -87,7 +87,7 @@
       "output_sha256": "85f56d77cc3fd18502364399f95c4e6e512e9d362ca85fe5b1361328acf8beac",
       "output_tail": "CONVERSATIONS\n\n8 hago\n\nTHE INBOX\n\nTL\n\nTeo Lindqvist\n\nNo message\n\nWEBSITE VISITOR\n\nEvery request, one place\n\nM. Okafor\n\nYesterday\n\nMO\n\nClasp keeps opening\n\nWEBSITE VISITOR\n\nWebsite requests and replies sit in one thread\n\nper customer\n\nLinnea Castellanos\n\nYesterday\n\nIG;\n\nLooking at sapphire halos\n\n( NEEDS (NEEDS REPLY )\n\nNoor Haddad\n\n2 days ago\n\nNH\n\nHi Noor, we'd be glad to. We'll lay out hand and ma\n\n{\n\nVa\n\nS\n\nNEEDS REPLY ) Ga DRAFT )\n\n62 / 08\n\n(SIMPLIFIED RECREATION )\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 439\nDetected 4 diacritics\n",
       "rc": 0,
-      "secs": 0.8,
+      "secs": 0.9,
       "timed_out": false,
       "truncated": false
     },
@@ -106,19 +106,19 @@
         "scale=iw*2:ih*2",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v1-16x9-s03-thread.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v1-16x9-s03-thread.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 2.3,
+      "secs": 4.0,
       "timed_out": false,
       "truncated": false
     },
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v1-16x9-s03-thread.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v1-16x9-s03-thread.png",
         "-",
         "--psm",
         "11"
@@ -145,19 +145,19 @@
         "scale=iw*2:ih*2",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v1-16x9-s04-draft.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v1-16x9-s04-draft.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 4.6,
+      "secs": 6.8,
       "timed_out": false,
       "truncated": false
     },
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v1-16x9-s04-draft.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v1-16x9-s04-draft.png",
         "-",
         "--psm",
         "11"
@@ -165,7 +165,7 @@
       "output_sha256": "14aa8c6be3dd5dbddb7ddf5e7693daa646e3897eb38c7ebbbabb19f5d09347be",
       "output_tail": "ebsite widget\n\nLooking at sapphire halos.\n\nit watts.\n\nBOOKED SHOWROOM FOR\n\nFri, Nov 20, 3:00 PM\n\nSaved as a draft first. Approving queues it for\n\nLinnea Castellanos, Wed, Nov 18, 1:30 AM\n\ndelivery by email.\n\nMessage from Halden & Rowe Fine\n\nJewelry\n\nDRAFT\n\nHi Linnea, we have three sapphire halos set\n\naside for your visit this week.\n\nDraft saved. Approve it to\n\nY\n\nqueue it for delivery.\n\nDrafted by mara@haldenrowe.example, Thu, Nov 19, 10:30 AM\n\nApproving queues it for delivery by email.\n\nDiscard\n\n64 / 08\n\n( SIMPLIFIED RECREATION )\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 431\n",
       "rc": 0,
-      "secs": 1.0,
+      "secs": 1.1,
       "timed_out": false,
       "truncated": false
     },
@@ -184,19 +184,19 @@
         "scale=iw*2:ih*2",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v1-16x9-s05-approve.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v1-16x9-s05-approve.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 6.3,
+      "secs": 8.0,
       "timed_out": false,
       "truncated": false
     },
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v1-16x9-s05-approve.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v1-16x9-s05-approve.png",
         "-",
         "--psm",
         "11"
@@ -223,19 +223,19 @@
         "scale=iw*2:ih*2",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v1-16x9-s06-agents.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v1-16x9-s06-agents.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 8.3,
+      "secs": 9.5,
       "timed_out": false,
       "truncated": false
     },
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v1-16x9-s06-agents.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v1-16x9-s06-agents.png",
         "-",
         "--psm",
         "11"
@@ -243,7 +243,7 @@
       "output_sha256": "1f49d12ae9c1564b62063525441ecdb070ca38b8d007740db89aa1635027c30d",
       "output_tail": "—E\n\nInquiry follow-up (on)\n\nTHE HELPERS\n\nLooks for website booking requests nobody has answered after 24\n\nhours and drafts a follow-up email.\n\nIt can draft now.\n\nHelpers draft. Owners\n\ng@ Agent drafts wait in the Inbox for an owner's\n\napproval. Nothing is sent to a customer without it.\n\nApprove.\n\nOpen the Inbox\n\nStop the agent\n\nRun now\n\nNothing they write reaches a customer until an\n\nowner approves it.\n\n66 / 08\n\n(SIMPLIFIED RECREATION )\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 441\n",
       "rc": 0,
-      "secs": 0.8,
+      "secs": 0.9,
       "timed_out": false,
       "truncated": false
     },
@@ -262,19 +262,19 @@
         "scale=iw*2:ih*2",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v1-16x9-s07-phone.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v1-16x9-s07-phone.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 10.0,
+      "secs": 10.8,
       "timed_out": false,
       "truncated": false
     },
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v1-16x9-s07-phone.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v1-16x9-s07-phone.png",
         "-",
         "--psm",
         "11"
@@ -301,19 +301,19 @@
         "scale=iw*2:ih*2",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v1-16x9-s08-close.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v1-16x9-s08-close.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 10.6,
+      "secs": 11.6,
       "timed_out": false,
       "truncated": false
     },
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v1-16x9-s08-close.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v1-16x9-s08-close.png",
         "-",
         "--psm",
         "11"
@@ -340,7 +340,7 @@
         "scale=iw*2:ih*2",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v1-9x16-c01-hook.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v1-9x16-c01-hook.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -352,7 +352,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v1-9x16-c01-hook.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v1-9x16-c01-hook.png",
         "-",
         "--psm",
         "11"
@@ -379,7 +379,7 @@
         "scale=iw*2:ih*2",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v1-9x16-c02-draft.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v1-9x16-c02-draft.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -391,7 +391,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v1-9x16-c02-draft.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v1-9x16-c02-draft.png",
         "-",
         "--psm",
         "11"
@@ -418,19 +418,19 @@
         "scale=iw*2:ih*2",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v1-9x16-c03-approve.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v1-9x16-c03-approve.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 1.7,
+      "secs": 2.0,
       "timed_out": false,
       "truncated": false
     },
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v1-9x16-c03-approve.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v1-9x16-c03-approve.png",
         "-",
         "--psm",
         "11"
@@ -457,19 +457,19 @@
         "scale=iw*2:ih*2",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v1-9x16-c04-agents.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v1-9x16-c04-agents.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 3.0,
+      "secs": 3.6,
       "timed_out": false,
       "truncated": false
     },
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v1-9x16-c04-agents.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v1-9x16-c04-agents.png",
         "-",
         "--psm",
         "11"
@@ -496,19 +496,19 @@
         "scale=iw*2:ih*2,format=gray,negate",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v1-9x16-c04-agents-neg.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v1-9x16-c04-agents-neg.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 0.9,
+      "secs": 1.0,
       "timed_out": false,
       "truncated": false
     },
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v1-9x16-c04-agents-neg.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v1-9x16-c04-agents-neg.png",
         "-",
         "--psm",
         "11"
@@ -535,19 +535,19 @@
         "scale=iw*2:ih*2",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v1-9x16-c05-close.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v1-9x16-c05-close.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 3.7,
+      "secs": 4.3,
       "timed_out": false,
       "truncated": false
     },
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v1-9x16-c05-close.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v1-9x16-c05-close.png",
         "-",
         "--psm",
         "11"
@@ -574,19 +574,19 @@
         "scale=iw*2:ih*2",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v1-1x1-c01-hook.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v1-1x1-c01-hook.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 0.6,
+      "secs": 0.7,
       "timed_out": false,
       "truncated": false
     },
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v1-1x1-c01-hook.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v1-1x1-c01-hook.png",
         "-",
         "--psm",
         "11"
@@ -613,19 +613,19 @@
         "scale=iw*2:ih*2",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v1-1x1-c02-draft.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v1-1x1-c02-draft.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 0.6,
+      "secs": 0.7,
       "timed_out": false,
       "truncated": false
     },
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v1-1x1-c02-draft.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v1-1x1-c02-draft.png",
         "-",
         "--psm",
         "11"
@@ -652,19 +652,19 @@
         "scale=iw*2:ih*2",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v1-1x1-c03-approve.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v1-1x1-c03-approve.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 1.0,
+      "secs": 1.3,
       "timed_out": false,
       "truncated": false
     },
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v1-1x1-c03-approve.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v1-1x1-c03-approve.png",
         "-",
         "--psm",
         "11"
@@ -691,19 +691,19 @@
         "scale=iw*2:ih*2",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v1-1x1-c04-agents.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v1-1x1-c04-agents.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 1.3,
+      "secs": 1.7,
       "timed_out": false,
       "truncated": false
     },
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v1-1x1-c04-agents.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v1-1x1-c04-agents.png",
         "-",
         "--psm",
         "11"
@@ -730,19 +730,19 @@
         "scale=iw*2:ih*2,format=gray,negate",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v1-1x1-c04-agents-neg.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v1-1x1-c04-agents-neg.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 0.6,
+      "secs": 0.7,
       "timed_out": false,
       "truncated": false
     },
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v1-1x1-c04-agents-neg.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v1-1x1-c04-agents-neg.png",
         "-",
         "--psm",
         "11"
@@ -769,19 +769,19 @@
         "scale=iw*2:ih*2",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v1-1x1-c05-close.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v1-1x1-c05-close.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 1.9,
+      "secs": 2.4,
       "timed_out": false,
       "truncated": false
     },
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v1-1x1-c05-close.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v1-1x1-c05-close.png",
         "-",
         "--psm",
         "11"
@@ -808,19 +808,19 @@
         "scale=iw*2:ih*2",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v2-16x9-s01-hook.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v2-16x9-s01-hook.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 1.0,
+      "secs": 1.1,
       "timed_out": false,
       "truncated": false
     },
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v2-16x9-s01-hook.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v2-16x9-s01-hook.png",
         "-",
         "--psm",
         "11"
@@ -847,19 +847,19 @@
         "scale=iw*2:ih*2",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v2-16x9-s02-inbox.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v2-16x9-s02-inbox.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 1.3,
+      "secs": 2.0,
       "timed_out": false,
       "truncated": false
     },
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v2-16x9-s02-inbox.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v2-16x9-s02-inbox.png",
         "-",
         "--psm",
         "11"
@@ -886,19 +886,19 @@
         "scale=iw*2:ih*2",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v2-16x9-s03-thread.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v2-16x9-s03-thread.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 2.7,
+      "secs": 4.2,
       "timed_out": false,
       "truncated": false
     },
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v2-16x9-s03-thread.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v2-16x9-s03-thread.png",
         "-",
         "--psm",
         "11"
@@ -925,19 +925,19 @@
         "scale=iw*2:ih*2",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v2-16x9-s04-draft.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v2-16x9-s04-draft.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 4.7,
+      "secs": 5.8,
       "timed_out": false,
       "truncated": false
     },
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v2-16x9-s04-draft.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v2-16x9-s04-draft.png",
         "-",
         "--psm",
         "11"
@@ -945,7 +945,7 @@
       "output_sha256": "14aa8c6be3dd5dbddb7ddf5e7693daa646e3897eb38c7ebbbabb19f5d09347be",
       "output_tail": "ebsite widget\n\nLooking at sapphire halos.\n\nit watts.\n\nBOOKED SHOWROOM FOR\n\nFri, Nov 20, 3:00 PM\n\nSaved as a draft first. Approving queues it for\n\nLinnea Castellanos, Wed, Nov 18, 1:30 AM\n\ndelivery by email.\n\nMessage from Halden & Rowe Fine\n\nJewelry\n\nDRAFT\n\nHi Linnea, we have three sapphire halos set\n\naside for your visit this week.\n\nDraft saved. Approve it to\n\nY\n\nqueue it for delivery.\n\nDrafted by mara@haldenrowe.example, Thu, Nov 19, 10:30 AM\n\nApproving queues it for delivery by email.\n\nDiscard\n\n64 / 08\n\n( SIMPLIFIED RECREATION )\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 431\n",
       "rc": 0,
-      "secs": 1.0,
+      "secs": 1.1,
       "timed_out": false,
       "truncated": false
     },
@@ -964,19 +964,19 @@
         "scale=iw*2:ih*2",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v2-16x9-s05-approve.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v2-16x9-s05-approve.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 6.4,
+      "secs": 6.7,
       "timed_out": false,
       "truncated": false
     },
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v2-16x9-s05-approve.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v2-16x9-s05-approve.png",
         "-",
         "--psm",
         "11"
@@ -1003,19 +1003,19 @@
         "scale=iw*2:ih*2",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v2-16x9-s06-agents.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v2-16x9-s06-agents.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 8.3,
+      "secs": 9.0,
       "timed_out": false,
       "truncated": false
     },
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v2-16x9-s06-agents.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v2-16x9-s06-agents.png",
         "-",
         "--psm",
         "11"
@@ -1042,19 +1042,19 @@
         "scale=iw*2:ih*2",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v2-16x9-s07-phone.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v2-16x9-s07-phone.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 9.6,
+      "secs": 10.5,
       "timed_out": false,
       "truncated": false
     },
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v2-16x9-s07-phone.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v2-16x9-s07-phone.png",
         "-",
         "--psm",
         "11"
@@ -1081,19 +1081,19 @@
         "scale=iw*2:ih*2",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v2-16x9-s08-close.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v2-16x9-s08-close.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 12.1,
+      "secs": 11.8,
       "timed_out": false,
       "truncated": false
     },
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v2-16x9-s08-close.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v2-16x9-s08-close.png",
         "-",
         "--psm",
         "11"
@@ -1120,19 +1120,19 @@
         "scale=iw*2:ih*2",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v2-9x16-c01-hook.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v2-9x16-c01-hook.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 1.2,
+      "secs": 0.9,
       "timed_out": false,
       "truncated": false
     },
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v2-9x16-c01-hook.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v2-9x16-c01-hook.png",
         "-",
         "--psm",
         "11"
@@ -1159,19 +1159,19 @@
         "scale=iw*2:ih*2",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v2-9x16-c02-draft.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v2-9x16-c02-draft.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 1.8,
+      "secs": 1.0,
       "timed_out": false,
       "truncated": false
     },
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v2-9x16-c02-draft.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v2-9x16-c02-draft.png",
         "-",
         "--psm",
         "11"
@@ -1179,7 +1179,7 @@
       "output_sha256": "18f8e41cc179d6842d8872ce651b377be2a8e303337b599d30addb6210bb4333",
       "output_tail": "(SIMPLIFIED RECREATION )\n\nPILOT BUILD / INVENTED BUSINESS\n\nTHE DRAFT\n\nA reply is written, then it waits.\n\nSaved as a draft first.\n\nLinnea Castellanos\n\nCustomer record\n\nlinnea.castellanos@example.com\n\n>\n\n(NEEDS REPLY ) (1 DRAFT\n\n?\n\nMessage from Halden & Rowe Fine\n\nDRAFT\n\nJewelry\n\nHi Linnea, we have three sapphire halos set\n\naside for your visit this week.\n\nDrafted by mara@haldenrowe.example, Thu, Nov 19, 10:30 AM\n\nApproving queues it for delivery by email.\n\nDiscard\n\nEstimating resolution as 397\n",
       "rc": 0,
-      "secs": 0.8,
+      "secs": 0.7,
       "timed_out": false,
       "truncated": false
     },
@@ -1198,19 +1198,19 @@
         "scale=iw*2:ih*2",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v2-9x16-c03-approve.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v2-9x16-c03-approve.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 3.3,
+      "secs": 1.7,
       "timed_out": false,
       "truncated": false
     },
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v2-9x16-c03-approve.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v2-9x16-c03-approve.png",
         "-",
         "--psm",
         "11"
@@ -1237,19 +1237,19 @@
         "scale=iw*2:ih*2",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v2-9x16-c04-agents.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v2-9x16-c04-agents.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 4.5,
+      "secs": 3.1,
       "timed_out": false,
       "truncated": false
     },
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v2-9x16-c04-agents.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v2-9x16-c04-agents.png",
         "-",
         "--psm",
         "11"
@@ -1276,19 +1276,19 @@
         "scale=iw*2:ih*2,format=gray,negate",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v2-9x16-c04-agents-neg.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v2-9x16-c04-agents-neg.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 2.0,
+      "secs": 0.9,
       "timed_out": false,
       "truncated": false
     },
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v2-9x16-c04-agents-neg.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v2-9x16-c04-agents-neg.png",
         "-",
         "--psm",
         "11"
@@ -1315,19 +1315,19 @@
         "scale=iw*2:ih*2",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v2-9x16-c05-close.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v2-9x16-c05-close.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 5.3,
+      "secs": 4.1,
       "timed_out": false,
       "truncated": false
     },
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v2-9x16-c05-close.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v2-9x16-c05-close.png",
         "-",
         "--psm",
         "11"
@@ -1335,7 +1335,7 @@
       "output_sha256": "a29329b477d58bcfd09fdf3f17c2a2b989602a59c3b8ba400e404342b207e8c8",
       "output_tail": "PILOT BUILD / INVENTED BUSINESS\n\nPILOT BUILD\n\nA simplified recreation.\n\nInvented business. Name and price not shown yet.\n\nNAME PENDING | \"PRICE PENDING\n\na\n\na\n\nNN\n\nIt\n\n=—\n\n—\n\nEstimating resolution as 546\n",
       "rc": 0,
-      "secs": 0.6,
+      "secs": 0.5,
       "timed_out": false,
       "truncated": false
     },
@@ -1354,19 +1354,19 @@
         "scale=iw*2:ih*2",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v2-1x1-c01-hook.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v2-1x1-c01-hook.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 0.7,
+      "secs": 0.6,
       "timed_out": false,
       "truncated": false
     },
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v2-1x1-c01-hook.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v2-1x1-c01-hook.png",
         "-",
         "--psm",
         "11"
@@ -1393,7 +1393,7 @@
         "scale=iw*2:ih*2",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v2-1x1-c02-draft.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v2-1x1-c02-draft.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -1405,7 +1405,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v2-1x1-c02-draft.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v2-1x1-c02-draft.png",
         "-",
         "--psm",
         "11"
@@ -1432,7 +1432,7 @@
         "scale=iw*2:ih*2",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v2-1x1-c03-approve.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v2-1x1-c03-approve.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -1444,7 +1444,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v2-1x1-c03-approve.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v2-1x1-c03-approve.png",
         "-",
         "--psm",
         "11"
@@ -1471,19 +1471,19 @@
         "scale=iw*2:ih*2",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v2-1x1-c04-agents.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v2-1x1-c04-agents.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 1.5,
+      "secs": 1.4,
       "timed_out": false,
       "truncated": false
     },
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v2-1x1-c04-agents.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v2-1x1-c04-agents.png",
         "-",
         "--psm",
         "11"
@@ -1510,7 +1510,7 @@
         "scale=iw*2:ih*2,format=gray,negate",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v2-1x1-c04-agents-neg.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v2-1x1-c04-agents-neg.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -1522,7 +1522,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v2-1x1-c04-agents-neg.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v2-1x1-c04-agents-neg.png",
         "-",
         "--psm",
         "11"
@@ -1549,19 +1549,19 @@
         "scale=iw*2:ih*2",
         "-frames:v",
         "1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v2-1x1-c05-close.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v2-1x1-c05-close.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 1.9,
+      "secs": 2.1,
       "timed_out": false,
       "truncated": false
     },
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-l1h_w_9x/v2-1x1-c05-close.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e2-wsdbzmz7/v2-1x1-c05-close.png",
         "-",
         "--psm",
         "11"
@@ -1582,10 +1582,10 @@
         "--only",
         "product"
       ],
-      "output_sha256": "da35a116db4d31231021b4a4175c4002c5440da27b50e20cd70e2c0681284ea0",
-      "output_tail": "................................................................................................................\n----------------------------------------------------------------------\nRan 112 tests in 10.386s\n\nOK\n",
+      "output_sha256": "a895275698077d30cf024b2ae4a2c145ecb24728f0537c69044aefbba331706e",
+      "output_tail": "................................................................................................................\n----------------------------------------------------------------------\nRan 112 tests in 10.717s\n\nOK\n",
       "rc": 0,
-      "secs": 10.5,
+      "secs": 10.9,
       "timed_out": false,
       "truncated": false
     },
@@ -1603,7 +1603,7 @@
       "output_sha256": "f3127e49e87ed06131ce24889a2a2efd65a4acf3f11d902db18afcd60c23e94a",
       "output_tail": "OPEN: no claims-tick.json\n",
       "rc": 1,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -1723,8 +1723,8 @@
   "points": 0,
   "proof": "`O/product/fidelity.md`, `claims.md`, `A/checks/E2.json`",
   "requirement": "Recreated UI is labelled \"simplified\" on screen. `fidelity.md` maps each shown behaviour to a real capture, build SHA or version and an action receipt, with at least three product states; Jev finds every pair consistent. `claims.md` lists every claim with a person's tick. The film makes no revenue, ranking or result promise (Jev and Sol claim check). A prototype is not shown as a shipped feature.",
-  "run_id": "verify-20261120T030230Z-dca9",
-  "seconds": 166.7,
+  "run_id": "verify-20261120T052309Z-5c22",
+  "seconds": 177.2,
   "status": "fail",
   "waiting_for": "Meagan or Devin: v1: a named person reads the claims table against the film and replies `approve <digest>` in the Slack #agent-inbox thread of the tick card (run `engine product tick request --version v1`; Meagan is the claims reader): OPEN: no claims-tick.json; v2: a named person reads the claims table against the film and replies `approve <digest>` in the Slack #agent-inbox thread of the tick card (run `engine product tick request --version v2`; Meagan is the claims reader): OPEN: no claims-tick.json (see 08-audit/acceptance-01/decisions.jsonl)",
   "waiting_on_person": true,

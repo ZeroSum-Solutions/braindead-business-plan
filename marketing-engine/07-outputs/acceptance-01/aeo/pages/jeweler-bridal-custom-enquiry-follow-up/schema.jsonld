@@ -83,7 +83,7 @@
           "name": "What does it cost in time and money?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The aim is a working first workflow within four weeks. Dates depend on access to your systems and are set in your quote. Every project gets a fixed quote before work starts. Hosting, model usage and software are billed at cost and disclosed before signing."
+            "text": "The aim is a working first workflow within four weeks. Dates depend on access to your systems and are set in your quote. Every project gets a fixed quote before work starts. The read-only check is paid at signing and counts toward the fee."
           }
         },
         {
@@ -91,7 +91,7 @@
           "name": "Do I have to change my software?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "You do not have to change software. There is no new system for your staff to learn first. If one of the tools will not allow outside access, the read-only check finds that out before any build starts. Read-only access comes first, and write access comes only for a build you approved."
+            "text": "You do not have to change software. There is no new system for your staff to learn first. If one of the tools will not allow outside access, the read-only check finds that out before any build starts. Nothing chases a client without your say."
           }
         },
         {

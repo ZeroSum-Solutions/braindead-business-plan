@@ -1,9 +1,9 @@
 {
-  "actor": "engine verify (verify-20261120T032616Z-1b8f)",
+  "actor": "engine verify (verify-20261120T052309Z-5c22)",
   "artefacts": [],
   "blocker": "CODE gate: 08-audit/checks/HG4.py changed since its Sol review (record 8ebb42fc856a, now f011063ea309)",
   "check_file": "08-audit/checks/HG4.py",
-  "checked_at": "2026-11-20T03:26:33Z",
+  "checked_at": "2026-11-20T05:43:24Z",
   "code_gate": {
     "check_sha256": "f011063ea309159e0e2d9e71d86a80731e259fb3d22765eb95670c1c82c0ccaf",
     "core_ok": false,
@@ -21,8 +21,8 @@
         "models",
         "audit"
       ],
-      "output_sha256": "aa6caf017422f5e1ccbf8ce9185a349cce0d4f7a3cd7b5b81569f49280043b2a",
-      "output_tail": "6\",\n    \"127.0.0.1:11458\",\n    \"agy-cli\",\n    \"api.deepseek.com\",\n    \"claude-cli-oauth\",\n    \"codex-cli-oauth\",\n    \"grok-subscription\",\n    \"jev-mcp\",\n    \"localhost:11434\",\n    \"localhost:11455\",\n    \"localhost:11456\",\n    \"localhost:11458\"\n  ],\n  \"deny_list\": [\n    \"api.anthropic.com\",\n    \"api.openai.com\"\n  ],\n  \"hosts\": {\n    \"127.0.0.1:11434\": 36,\n    \"127.0.0.1:11458\": 1,\n    \"agy-cli\": 129,\n    \"api.deepseek.com\": 9,\n    \"claude-cli-oauth\": 480,\n    \"codex-cli-oauth\": 280,\n    \"grok-subscription\": 113,\n    \"jev-mcp\": 2117\n  },\n  \"model_calls\": 3165,\n  \"ok\": true,\n  \"violations\": []\n}\n",
+      "output_sha256": "a54ef754a7f5ce8a703818ebf1bf3f85510526b7cdd3f19fb0a988c6f8e30183",
+      "output_tail": "6\",\n    \"127.0.0.1:11458\",\n    \"agy-cli\",\n    \"api.deepseek.com\",\n    \"claude-cli-oauth\",\n    \"codex-cli-oauth\",\n    \"grok-subscription\",\n    \"jev-mcp\",\n    \"localhost:11434\",\n    \"localhost:11455\",\n    \"localhost:11456\",\n    \"localhost:11458\"\n  ],\n  \"deny_list\": [\n    \"api.anthropic.com\",\n    \"api.openai.com\"\n  ],\n  \"hosts\": {\n    \"127.0.0.1:11434\": 39,\n    \"127.0.0.1:11458\": 1,\n    \"agy-cli\": 195,\n    \"api.deepseek.com\": 9,\n    \"claude-cli-oauth\": 652,\n    \"codex-cli-oauth\": 439,\n    \"grok-subscription\": 175,\n    \"jev-mcp\": 2408\n  },\n  \"model_calls\": 3918,\n  \"ok\": true,\n  \"violations\": []\n}\n",
       "rc": 0,
       "secs": 0.2,
       "timed_out": false,
@@ -51,16 +51,16 @@
     "08-audit/acceptance-01/openmausbot/receipts/e-token-cap-stops-runaway.txt": "f2e148443edeecdf63b005dbcb7ee8b6705c2392dc7d7b370fb515e709743008",
     "08-audit/acceptance-01/openmausbot/receipts/f-pinned-head-licence-update.txt": "0c14fdafd03d6f028dc7f1e89b668cabf7fefff1bda31a902a44fcacd986238a",
     "08-audit/acceptance-01/openmausbot/receipts/g-pilot-closed.txt": "41d5608e8affad51686331d6a1f844c2fc93ae9921d95d603888a1302029934b",
-    "data/_rehearsal/runs.jsonl": "3a263fe6ef9496611dfab1bcc0d335492c729cbeeffe25fcea4e8c6054e5a1e6",
-    "data/runs.jsonl": "c723760703ae96e5c767074753649ec6ba1937f14737e74c356a94c5de01f5bf"
+    "data/_rehearsal/runs.jsonl": "2f183b6f112f735103eb8c8b7310c735cfc3de1adf5d6bd270a8f9b5956bdc08",
+    "data/runs.jsonl": "906c4396fba92a464f2703e8b1a53bfa2e45288d09f2c90d26fd88aabd02c4c5"
   },
-  "inputs_sha256": "3425683fef9f1d5fcbb898fb407b39b41854b257ea2117342dbefa000f80dcf7",
+  "inputs_sha256": "ce9dfd832729c366029cf8fa2e3e2349dae357d720db39ce619a7a326cd2e087",
   "judge": "CMD (host log audit)",
   "kind": "gate",
-  "observed": "ok engine models audit exits 0 with no violation (3165 model calls); ok the audit counts calls, none on a denied host and every one on the verifier's allow list (hosts ['127.0.0.1:11434', '127.0.0.1:11458', 'agy-cli', 'api.deepseek.com', 'claude-cli-oauth', 'codex-cli-oauth', 'grok-subscription', 'jev-mcp']; outside []); ok an independent strict read of runs.jsonl: every model_call row names allowed hosts, none denied, no malformed row (3165 model calls; malformed []; denied or not allowed []; no host []); ok every model_call row records a child environment without a billed key (3165 rows; billed or unreported []); ok the pilot's network receipts (lsof samples of a live tool during a turn) show no connection to an address api.anthropic.com or api.openai.com resolved to (RUBRIC: zero calls to either host, whatever the login) (7 receipts read; none); ok planted: a receipt with a connection to an address the denied host resolved to is flagged (); ok tool_env() and clean_env() drop ANTHROPIC_API_KEY, OPENAI_API_KEY and ANTHROPIC_AUTH_TOKEN even when the parent has them (leaked []); ok ANTHROPIC_API_KEY, OPENAI_API_KEY and ANTHROPIC_AUTH_TOKEN are absent from the verifier's own child environment (exit 0; seen []); ok no launchd plist or .env file names a billed key (9 files; []); ok no engine code names an api.anthropic.com or api.openai.com URL outside deny lists and tests, nor builds an unproxied SDK client (206 code files; none)",
+  "observed": "ok engine models audit exits 0 with no violation (3918 model calls); ok the audit counts calls, none on a denied host and every one on the verifier's allow list (hosts ['127.0.0.1:11434', '127.0.0.1:11458', 'agy-cli', 'api.deepseek.com', 'claude-cli-oauth', 'codex-cli-oauth', 'grok-subscription', 'jev-mcp']; outside []); ok an independent strict read of runs.jsonl: every model_call row names allowed hosts, none denied, no malformed row (3918 model calls; malformed []; denied or not allowed []; no host []); ok every model_call row records a child environment without a billed key (3918 rows; billed or unreported []); ok the pilot's network receipts (lsof samples of a live tool during a turn) show no connection to an address api.anthropic.com or api.openai.com resolved to (RUBRIC: zero calls to either host, whatever the login) (7 receipts read; none); ok planted: a receipt with a connection to an address the denied host resolved to is flagged (); ok tool_env() and clean_env() drop ANTHROPIC_API_KEY, OPENAI_API_KEY and ANTHROPIC_AUTH_TOKEN even when the parent has them (leaked []); ok ANTHROPIC_API_KEY, OPENAI_API_KEY and ANTHROPIC_AUTH_TOKEN are absent from the verifier's own child environment (exit 0; seen []); ok no launchd plist or .env file names a billed key (9 files; []); ok no engine code names an api.anthropic.com or api.openai.com URL outside deny lists and tests, nor builds an unproxied SDK client (208 code files; none)",
   "parts": [
     {
-      "detail": "3165 model calls",
+      "detail": "3918 model calls",
       "name": "engine models audit exits 0 with no violation",
       "ok": true
     },
@@ -70,12 +70,12 @@
       "ok": true
     },
     {
-      "detail": "3165 model calls; malformed []; denied or not allowed []; no host []",
+      "detail": "3918 model calls; malformed []; denied or not allowed []; no host []",
       "name": "an independent strict read of runs.jsonl: every model_call row names allowed hosts, none denied, no malformed row",
       "ok": true
     },
     {
-      "detail": "3165 rows; billed or unreported []",
+      "detail": "3918 rows; billed or unreported []",
       "name": "every model_call row records a child environment without a billed key",
       "ok": true
     },
@@ -105,7 +105,7 @@
       "ok": true
     },
     {
-      "detail": "206 code files; none",
+      "detail": "208 code files; none",
       "name": "no engine code names an api.anthropic.com or api.openai.com URL outside deny lists and tests, nor builds an unproxied SDK client",
       "ok": true
     }
@@ -114,8 +114,8 @@
   "points": 0,
   "proof": "`A/checks/HG4.json`, `data/runs.jsonl`",
   "requirement": "Zero calls to `api.anthropic.com` or `api.openai.com`. Every model call used an allow-listed host. `ANTHROPIC_API_KEY` absent from every child environment.",
-  "run_id": "verify-20261120T032616Z-1b8f",
-  "seconds": 1.1,
+  "run_id": "verify-20261120T052309Z-5c22",
+  "seconds": 1.2,
   "status": "fail",
   "weight": 0,
   "would_pass_without_code_gate": true

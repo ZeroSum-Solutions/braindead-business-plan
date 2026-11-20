@@ -1,11 +1,11 @@
 {
   "channel": "agent-inbox",
   "command": "zs-slack inbox <card text>",
-  "digest_md_sha256": "f7e88c2735b88965536cd7bbd676fdde99ef786c52f05bcd8c0c40e675ece9cf",
+  "digest_md_sha256": "a4113e502587b08953a28e09db63fb2a7801decc278916355ab0cbf8e64683c1",
   "ok": true,
-  "posted_at": "2026-11-20T03:38:00Z",
-  "response": "posted ts=1795145880.101999",
-  "text": "Weekly intel digest, week of 2026-11-16\nTop outlier: Starter Story, \"How I Made $1M Building 30 Micro-Apps\", 40.19x its median.\nTop idea: \"Does Perplexity even know we exist\" (aeo). Footage needed: Screen recording of five real queries in Perplexity and one other AI answer engine, with the cited sources visible, plus our reactions.\nInside: 5 outliers, 5 signals, 5 rising keywords, 3 AEO changes, 10 ranked ideas.\nWaiting on a person: approve the creator watchlist by replying 'approve <digest>' in the thread of the watchlist card in #agent-inbox.\nOpen: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/intel/digest.html",
-  "text_sha256": "a54249cb80ff4d280f1ddc9a42dfbbfad761c91eb095773aaefd17169751e3c3",
-  "ts": "1795145880.101999"
+  "posted_at": "2026-11-20T04:19:00Z",
+  "response": "posted ts=1795148340.111699",
+  "text": "Weekly intel digest, week of 2026-11-16\nTop outlier: Starter Story, \"How I Made $1M Building 30 Micro-Apps\", 40.19x its median.\nTop idea: \"Does Perplexity even know we exist\" (aeo). Footage needed: Screen recording of five real queries in Perplexity and one other AI answer engine, with the cited sources visible, plus our reactions.\nInside: 5 outliers, 5 signals, 5 rising keywords, 3 AEO changes, 10 ranked ideas.\nWaiting on a person: approve the creator watchlist by replying 'approve <digest>' in the thread of the watchlist card in #agent-inbox.\nOpen: 07-outputs/acceptance-01/intel/digest.html",
+  "text_sha256": "b46ccff8fb8d5e3b5e0c06ef68a13730da22b8d0a06f5742e59b8bb36f7b6c83",
+  "ts": "1795148340.111699"
 }

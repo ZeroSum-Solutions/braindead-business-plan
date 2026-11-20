@@ -12,77 +12,72 @@ ending_known: false
 ---
 
 ## Hook
-Picture: Medium shot of Devin to camera at the laptop in the workspace.
+Picture: Close shot of a laptop screen showing the team board with short notes under done, next and stuck, and a hand scrolling down to the decision log.
 On-screen text: "How do three people stay aligned?"
 First line: "How do three people stay aligned?"
 
 ## Script
 How do three people stay aligned?
-On November seventeenth, we set our rhythm.
-It's small.
-(Close shot of the board notes.) Every Monday, we review the cycle.
-Every day, each of us writes a check-in on the board.
-Three headings.
-Done.
-Next.
-Stuck.
-(Close shot of the decision log.) And when we decide something, we log it the same day.
-(To camera.) Tuesday meetings came up.
+We're three friends building an AI business in public.
+On November 17th we sat down and set how we'd work together.
+We kept it small.
+One review, every Monday.
+A Tuesday meeting was on the table too.
 We said no.
-We are starting with one review a week.
-(Wide of the laptop and desk.) That day we also gave every track an owner.
-Platform, canvas, market and sell.
-Some tracks have two.
-We even turned down one of us as the sell owner.
-(Close shot of the sell track note.) Sell can run pilots and collections by email and text.
-No phone calls needed.
-(Close shot of the decision log.) Here's one decision from the log.
-We had a cap on one of our tools.
-A hundred credits a day, seven hundred fifty a cycle.
-One of us said it was not realistic.
-So we removed it.
-We still log the job IDs on the ticket.
-(To camera.) That's the rhythm we agreed on.
-One Monday review.
-A daily check-in.
-Decisions logged the same day.
+(beat) We doubted one meeting a week would be enough.
+So we added something lighter.
+Between Mondays, each of us would write a short note on our board every day.
+Three parts.
+What got done.
+What's next.
+And what's stuck.
+That way nobody has to wait for a meeting to know where the others are.
+If one of us is stuck, the other two can see it that same day.
+(cut to the log) And when we decide something, we write it in the log that same day.
+Not at the end of the week.
+The same day.
+That's the rule we agreed on.
+What surprised us was how little there is to it.
+One review a week.
+One short note a day.
+Every decision written down while it's fresh.
 
 ## Cuts
-0:00 to camera, hook. 0:04 board close-up, done/next/stuck. 0:15 decision log close-up. 0:20 to camera, Tuesday meetings. 0:27 laptop wide, track owners. 0:40 screen close-up, sell by email and text. 0:46 decision log, credit cap removed. 1:02 to camera, closing lines. 1:08 chosen ending.
+0:00 hook on laptop screen, 0:04 to camera, 0:12 Monday review at the laptop, 0:18 to camera for the Tuesday no and the doubt, 0:26 board close-up, 0:32 done, next, stuck headings, 0:40 to camera for the stuck point, 0:48 decision log close-up with a same-day entry, 1:00 to camera for the recap, 1:12 closing question to camera, 1:25 end.
 
 ## On-screen text
 0:00 How do three people stay aligned?
-0:06 Monday: cycle review
-0:09 Daily note: done, next, stuck
-0:15 Decisions logged the same day
-0:20 Tuesday meetings: no
-0:28 Every track has an owner
-0:48 Credit cap of 100 a day: removed
-1:02 One Monday review. A daily check-in. Decisions logged the same day.
+0:04 Three friends building an AI business in public
+0:14 One review every Monday
+0:20 No Tuesday meeting
+0:28 A short note every day
+0:32 Done
+0:34 Next
+0:36 Stuck
+0:50 Decisions logged the same day
+1:02 One review, one note, one log
 
 ## Ending
-A (if Every daily check-in was written on the board since the rhythm was set.): "So far, no one has missed a note. Next Monday's review will tell us more. Can three short lines catch a problem before it grows?"
-B (if At least one daily check-in was skipped since the rhythm was set.): "One of us already skipped a check-in. We'll look at it next Monday. Is a daily note too much for three people?"
+A (if The Monday review and the daily notes ran as set and the decision log stayed up to date.): "If you work on a small team, which one would you keep, the Monday review or the daily note?"
+B (if A daily note was missed or a decision did not get logged the same day.): "When a daily note gets missed, do you add a meeting to catch up, or fix the note and keep the one meeting?"
 
 ## Caption
-We set our rhythm: one Monday review, one short daily note, decisions logged the same day.
+Three of us, one Monday review, one short note a day, and every decision logged the same day.
 
 ## Check before posting
-- The board and decision log on screen show no product, company, client or tester names, and no name of Meagan.
-- The credit cap line says only 'one of our tools' and the tool name is not visible in any shot.
-- Meagan is not in any shot, cut or reflection.
-- Pick ending A or B to match what actually happened since the rhythm was set.
+- Confirm the board and decision log on screen show no client names, product names or private details.
+- Confirm no shot, cut or line puts Meagan in this video.
+- Pick ending A or B based on how the weeks since November 17th actually went, and drop the other.
+- Confirm the spoken script stays in the past tense and claims nothing about the filming day beyond the plan.
 
 ## Shots
-Framing: Vertical 9:16. Hands and screen for the board and log close-ups; medium shots of Devin to camera for the hook, the Tuesday line and the closing lines. Keep the frame free of other people.
-Location: The usual workspace at the laptop with a sanitized local copy of the team board and decision log open.
+Framing: Vertical 9:16, medium close-up at eye level for talking, tight close-ups for the screen shots.
+Location: The team's usual desk with a laptop, natural light, tidy background with no logos or client material.
 Capture: vertical 9:16, 4K, 30 fps
 Shot list:
-1. To camera at the laptop, hook line
-2. Close shot of the sanitized board with done, next and stuck notes, product, company and member names hidden
-3. Close shot of the decision log
-4. To camera, Tuesday meetings line
-5. Wide of the laptop and desk while the track owner lines play
-6. Screen close-up of the sell track note about email and text
-7. Close shot of the decision log entry about the removed credit cap, job IDs and tool name hidden
-8. To camera, closing lines and chosen ending
+1. Opening: laptop screen with the board's done, next and stuck notes, slow scroll
+2. Speaker to camera for the intro lines, Devin or Alex only
+3. Monday review: Devin and Alex at the laptop talking through the board
+4. Close-up of the board's three headings, done, next, stuck
+5. Close-up of the decision log with a same-day entry being typed
+6. Speaker to camera for the recap and the closing question

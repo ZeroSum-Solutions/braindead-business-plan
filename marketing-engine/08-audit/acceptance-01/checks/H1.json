@@ -1,9 +1,9 @@
 {
-  "actor": "engine verify (verify-20261120T032616Z-1b8f)",
+  "actor": "engine verify (verify-20261120T052309Z-5c22)",
   "artefacts": [],
   "blocker": "CODE gate: 08-audit/checks/H1.py changed since its Sol review (record 60cf488ef684, now 36feb93b9b81)",
   "check_file": "08-audit/checks/H1.py",
-  "checked_at": "2026-11-20T03:26:17Z",
+  "checked_at": "2026-11-20T05:42:54Z",
   "code_gate": {
     "check_sha256": "36feb93b9b81927ec2cbd54f55fdb19f33bb88be6cb001330281938950ae0169",
     "core_ok": false,
@@ -38,8 +38,8 @@
         "--only",
         "measure"
       ],
-      "output_sha256": "2b58eac617bf233a2f905472ba60b39bf325af0f996a12042cd2c75fc282f0b9",
-      "output_tail": "..................................\n----------------------------------------------------------------------\nRan 34 tests in 0.670s\n\nOK\n",
+      "output_sha256": "0fd4e214b200a3e96b3b25655e17c023e717165e82b58580eb7479f147a56f74",
+      "output_tail": "..................................\n----------------------------------------------------------------------\nRan 34 tests in 0.660s\n\nOK\n",
       "rc": 0,
       "secs": 0.8,
       "timed_out": false,
@@ -123,7 +123,7 @@
   "points": 0,
   "proof": "`data/_rehearsal/metrics.jsonl`, `A/checks/H1.json`",
   "requirement": "Replay metrics for at least 10 rehearsal posts at 24 h, 48 h and 7 d. Each metric keeps numerator, denominator, source, timezone and window. Missing shows \"unavailable\", never zero. A late first read cannot fill a missed window. Duplicate imports dedupe; conflicting readings both stay. Every post joins to its spec; an orphan post fails verify. Hold is never inferred from average watch. Lift normalisation matches a hand calculation on a seeded set.",
-  "run_id": "verify-20261120T032616Z-1b8f",
+  "run_id": "verify-20261120T052309Z-5c22",
   "seconds": 0.9,
   "status": "fail",
   "weight": 3,

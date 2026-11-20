@@ -1,19 +1,18 @@
 {
   "cold-a-1": {
     "fingerprints": {
-      "C1": "48e4a63123e21b8cd9c5a743",
-      "C2": "6d99bd601d1afe4270741a47",
-      "C3": "24b0dacce95f10899cb75044",
-      "C4": "5dc94e58e63fadb9b097c360",
-      "C5": "f8055a2df4b8e8bd582cc825"
+      "C1": "7821fa0ad3d6600f54fbad3f",
+      "C2": "1951b88823a6713d99409010",
+      "C3": "3909ab741457d0bb3934d1c3",
+      "C4": "5dc94e58e63fadb9b097c360"
     },
     "model": "gpt-6.1-sol",
     "ok": true,
-    "run_id": "email-20261120T033156Z-2b9a8b",
+    "run_id": "email-20261120T043202Z-04d136",
     "verdicts": {
       "C1": {
         "id": "C1",
-        "reason": "The quoted about page contains the exact statement attributed to it.",
+        "reason": "The quote matches the statement attributed to the studio's page.",
         "verdict": "supported"
       },
       "C2": {
@@ -23,17 +22,12 @@
       },
       "C3": {
         "id": "C3",
-        "reason": "Both the promised deliverables and approval before going live appear explicitly in the quotes.",
+        "reason": "The quotes support all three deliverables and approval of everything before it goes live.",
         "verdict": "supported"
       },
       "C4": {
         "id": "C4",
         "reason": "The quote states exactly that there is no result to cite yet.",
-        "verdict": "supported"
-      },
-      "C5": {
-        "id": "C5",
-        "reason": "The quote supports the full proposition about agents, discovery, booking, follow-up and operating without hiring.",
         "verdict": "supported"
       }
     }
@@ -45,16 +39,16 @@
     },
     "model": "gpt-6.1-sol",
     "ok": true,
-    "run_id": "email-20261120T033211Z-d8f92c",
+    "run_id": "email-20261120T043211Z-a8b000",
     "verdicts": {
       "C1": {
         "id": "C1",
-        "reason": "The about-page quote states exactly that establishing priorities, budgets and expectations early creates clarity.",
+        "reason": "The quoted about page states exactly that establishing priorities, budgets, and expectations early creates clarity.",
         "verdict": "supported"
       },
       "C2": {
         "id": "C2",
-        "reason": "The two quotes explicitly cover building the site, portfolio and booking, plus approval of everything before it goes live.",
+        "reason": "Both the build scope and approval before going live appear explicitly in the quotes.",
         "verdict": "supported"
       }
     }
@@ -65,7 +59,7 @@
     },
     "model": "gpt-6.1-sol",
     "ok": true,
-    "run_id": "email-20261120T033217Z-d39774",
+    "run_id": "email-20261120T043212Z-9264e4",
     "verdicts": {
       "C1": {
         "id": "C1",
@@ -81,11 +75,11 @@
     },
     "model": "gpt-6.1-sol",
     "ok": true,
-    "run_id": "email-20261120T033219Z-07d256",
+    "run_id": "email-20261120T043212Z-afb7c4",
     "verdicts": {
       "C1": {
         "id": "C1",
-        "reason": "The quote supports both decoration times, the subject, and the home-page attribution.",
+        "reason": "The quote explicitly supports both decoration times, including the subject line's upper limit of one hour per cookie.",
         "verdict": "supported"
       },
       "C2": {
@@ -102,16 +96,16 @@
     },
     "model": "gpt-6.1-sol",
     "ok": true,
-    "run_id": "email-20261120T033225Z-9f74bc",
+    "run_id": "email-20261120T043215Z-b014a9",
     "verdicts": {
       "C1": {
         "id": "C1",
-        "reason": "The quotes specify email ordering and every requested detail, including that photos would be helpful.",
+        "reason": "The quotes explicitly request email orders with the listed event details and say photos would be helpful.",
         "verdict": "supported"
       },
       "C2": {
         "id": "C2",
-        "reason": "The quotes exactly support building the site, portfolio and booking, with approval of everything before it goes live.",
+        "reason": "The quotes explicitly promise the site, portfolio and booking build, with approval of everything before it goes live.",
         "verdict": "supported"
       }
     }
@@ -122,11 +116,11 @@
     },
     "model": "gpt-6.1-sol",
     "ok": true,
-    "run_id": "email-20261120T033236Z-3d96cb",
+    "run_id": "email-20261120T043219Z-79814f",
     "verdicts": {
       "C1": {
         "id": "C1",
-        "reason": "The quotes identify Whiskey Crumbs’ In-Person Classes page and include the exact section title Upcoming In-Person Classes.",
+        "reason": "The quotes identify Whiskey Crumbs’ In-Person Classes page and explicitly include the section title Upcoming In-Person Classes.",
         "verdict": "supported"
       }
     }
@@ -138,49 +132,37 @@
     },
     "model": "gpt-6.1-sol",
     "ok": true,
-    "run_id": "email-20261120T033156Z-8af819",
+    "run_id": "email-20261120T043202Z-bbadea",
     "verdicts": {
       "C1": {
         "id": "C1",
-        "reason": "The email sentence matches the quote exactly.",
+        "reason": "The quote states exactly that we build your site, portfolio and booking.",
         "verdict": "supported"
       },
       "C2": {
         "id": "C2",
-        "reason": "The quote supports three founding spots for the first three clients in exchange for a case study.",
+        "reason": "The quote confirms three founding spots for the first three clients, in exchange for a case study.",
         "verdict": "supported"
       }
     }
   },
   "warm-referral-1": {
     "fingerprints": {
-      "C1": "6d99bd601d1afe4270741a47",
-      "C2": "1a590b1f692bb5c24e0dec89",
-      "C3": "5dc94e58e63fadb9b097c360",
-      "C4": "f8055a2df4b8e8bd582cc825"
+      "C1": "1951b88823a6713d99409010",
+      "C3": "a08e8dffe54fa7961499a812"
     },
     "model": "gpt-6.1-sol",
     "ok": true,
-    "run_id": "email-20261120T033156Z-23c426",
+    "run_id": "email-20261120T043202Z-87f961",
     "verdicts": {
       "C1": {
         "id": "C1",
-        "reason": "The two quotes together support every fact in the sentence.",
-        "verdict": "supported"
-      },
-      "C2": {
-        "id": "C2",
-        "reason": "The quotes support the services, small-business context, and owner approval before anything goes live.",
+        "reason": "The quotes together state that we are three friends building a company in public.",
         "verdict": "supported"
       },
       "C3": {
         "id": "C3",
-        "reason": "The quote matches the email sentence exactly.",
-        "verdict": "supported"
-      },
-      "C4": {
-        "id": "C4",
-        "reason": "The quote states the full proposition; “we think” adds no stronger promise.",
+        "reason": "The quote explicitly states that we have no result to cite yet.",
         "verdict": "supported"
       }
     }
@@ -191,7 +173,7 @@
     },
     "model": "gpt-6.1-sol",
     "ok": true,
-    "run_id": "email-20261120T033156Z-631fba",
+    "run_id": "email-20261120T043202Z-eaa037",
     "verdicts": {
       "C1": {
         "id": "C1",

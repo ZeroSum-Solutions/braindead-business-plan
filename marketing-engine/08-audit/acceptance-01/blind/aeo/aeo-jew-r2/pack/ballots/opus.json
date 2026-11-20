@@ -1,0 +1,222 @@
+{
+  "family": "anthropic",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Use our revolutionary follow-up system.",
+          "note": "The heading is a real question, but the answer is a product pitch, not a method. It does not say how follow-up is done."
+        },
+        "pacing_structure": {
+          "at": "The cost is tiny compared with what you gain.",
+          "note": "The cost section gives no cost. It is filler, and the page pads with repeated 'every time' promises."
+        },
+        "phone_readability": {
+          "at": "We take over the follow-up that busy owners never have time for.",
+          "note": "This opens a long, dense paragraph of claims. The steps that would scan better as a list are buried in prose."
+        },
+        "truthful_proof": {
+          "at": "It is the best solution on the market for jewelers",
+          "note": "This is an unsupported superlative, and the page has many more like it ('trusted by jewelers everywhere'). There is nothing to check."
+        },
+        "visual_continuity": {
+          "at": "### How does it work, step by step?",
+          "note": "The heading order is logical. The steps follow, but the section drifts back into hype at its end."
+        },
+        "voice": {
+          "at": "This is a game-changing shift for a small store.",
+          "note": "Hype words throughout. It reads as stock sales copy, not as a source."
+        }
+      },
+      "last_third": "The cost and audience section gives no figures and says it suits everyone. It ends in a sales call to action.",
+      "last_third_at": "Start today and watch your enquiries become the best work of your career.",
+      "saw": "A question-headed page that answers with 'Use our revolutionary follow-up system', then three sections of benefit claims with no figures, sources or limits.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 3,
+        "voice": 1
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "brings bridal and custom enquiries from DMs, email and your website form into one inbox",
+          "note": "The answer comes first and is concrete. It is framed as a company introduction, so it says what the studio does rather than how a store follows up."
+        },
+        "pacing_structure": {
+          "at": "## Do I have to change my software?",
+          "note": "Most value is in the cost and exit sections. The software section is short and useful but slightly overlaps the opening line about existing tools."
+        },
+        "phone_readability": {
+          "at": "- A couple asks about a custom ring by DM on Saturday, and on Tuesday nobody is sure who answered.",
+          "note": "Short paragraphs. The bullets are used for real scenarios and sequences, so they scan well."
+        },
+        "truthful_proof": {
+          "at": "five hours on your own systems, with a live sample, a written go or no-go and a fixed quote",
+          "note": "The terms are specific and checkable: a five-hour read-only check, 30 days of defect correction, a 10-day fix window and a refund. These come from the company's own process and are linked."
+        },
+        "visual_continuity": {
+          "at": "## What does it set up, step by step?",
+          "note": "The heading promises setup steps. The paragraph gives the system, but the list switches to the sales engagement (call, check, build). That is two different sequences under one heading."
+        },
+        "voice": {
+          "at": "The ones that slip are the ones you never hear about.",
+          "note": "A plain, quotable line that names the real problem. I would keep it as a reference."
+        }
+      },
+      "last_third": "It closes on concrete exit terms: a written stop reason, a 10-business-day fix window and a refund. It finishes the explanation rather than pitching.",
+      "last_third_at": "If the build fails the tests you agreed",
+      "saw": "A front-mattered page from a named studio that describes one inbox, a consult booking page and quote follow-up, then a five-step engagement, cost terms, fit, and two exit conditions with a refund rule.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 5
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Are you losing customers because you simply forget to follow up?",
+          "note": "A rhetorical preamble comes before the answer, which caps this score at 2."
+        },
+        "pacing_structure": {
+          "at": "It also shows care, which matters when someone is choosing something personal.",
+          "note": "Soft filler. The fit section is the most useful part."
+        },
+        "phone_readability": {
+          "at": "First, choose one place to keep enquiries, such as a shared spreadsheet",
+          "note": "The five steps are packed into one prose paragraph. A numbered list would scan better on a phone."
+        },
+        "truthful_proof": {
+          "at": "this page cannot quote a price without knowing your store",
+          "note": "It invents no numbers and is honest about cost. The claims are generic advice with nothing specific to check."
+        },
+        "visual_continuity": {
+          "at": "## What does good follow-up involve?",
+          "note": "The order is logical, but this section previews the steps that the next section repeats."
+        },
+        "voice": {
+          "at": "It happens to every busy store.",
+          "note": "Stock reassurance with no authority behind it."
+        }
+      },
+      "last_third": "The fit section is useful and honest, but the page trails off into a generic closing maxim.",
+      "last_third_at": "remember that the best system is the one you will actually use every day",
+      "saw": "A generic DIY guide that opens with a rhetorical question, then describes a spreadsheet follow-up habit, its time cost and who it suits, and ends on a platitude.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 3,
+        "truthful_proof": 3,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Most lost enquiries are not refused. They are forgotten between messages.",
+          "note": "The answer is in the first sentence. This line names the cause and is worth keeping as a reference. 'Most' is an unsourced generalization."
+        },
+        "pacing_structure": {
+          "at": "so the dates matter more than the speed of the first reply",
+          "note": "This adds real insight after the steps. There is no filler section."
+        },
+        "phone_readability": {
+          "at": "1. **Capture.** Each new enquiry is added to the list within one working day.",
+          "note": "A numbered list with bold step names. It scans well."
+        },
+        "truthful_proof": {
+          "at": "We do not design jewelry, handle your payments or contact your customers on your behalf.",
+          "note": "Clear scope limits, no invented numbers, and 'We cannot promise a particular increase in sales.' It has no external or named proof."
+        },
+        "visual_continuity": {
+          "at": "## What do we do?",
+          "note": "Each section answers its heading in order: what is done, how it works, cost and fit. Nothing repeats."
+        },
+        "voice": {
+          "at": "The system only works if someone checks it.",
+          "note": "A plain, authoritative statement that sets expectations."
+        }
+      },
+      "last_third": "It ends on a concrete fit and non-fit list and an honest condition. It finishes the explanation with no pitch.",
+      "last_third_at": "or an owner who does not want to check a list each day",
+      "saw": "A service page that opens with a direct three-part answer, states what is and is not done, gives five numbered steps, a time-based cost without a fee figure, and who it suits and does not.",
+      "scores": {
+        "opening_clarity": 5,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "An enquiry is lost when no one owns the next step.",
+          "note": "The question is answered in the first sentence, and this line names the mechanism crisply."
+        },
+        "pacing_structure": {
+          "at": "It is built around three benefits:",
+          "note": "The welcome bullets repeat the opening answer almost word for word. That is a near-identical repeated section, so this score is capped at 2."
+        },
+        "phone_readability": {
+          "at": "2. **Assign.** Each entry gets one owner and one dated next step",
+          "note": "The numbered steps and short paragraphs scan well."
+        },
+        "truthful_proof": {
+          "at": "We are committed to helping your store deliver an excellent customer experience.",
+          "note": "Vague brand language in the close. The middle is honest: 'we have no data that supports one for your store.'"
+        },
+        "visual_continuity": {
+          "at": "## Welcome to Our Guide",
+          "note": "A preamble section appears after the answer. It breaks the order and repeats the opening as 'three benefits'."
+        },
+        "voice": {
+          "at": "We do not state a figure for sales gained, because we have no data that supports one for your store.",
+          "note": "Plain and credible in the middle, but the template headings and the closing undercut it."
+        }
+      },
+      "last_third": "After a solid fit section, the page closes with a generic sales pitch heading and a stock call to action.",
+      "last_third_at": "Contact us today to find out how we can support your business.",
+      "saw": "A page with a strong direct answer, then a 'Welcome to Our Guide' section that restates it, five numbered steps, honest cost and fit sections, and a generic 'Get in Touch Today' close.",
+      "scores": {
+        "opening_clarity": 5,
+        "pacing_structure": 2,
+        "phone_readability": 4,
+        "truthful_proof": 3,
+        "visual_continuity": 2,
+        "voice": 3
+      }
+    }
+  },
+  "judge": "opus",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 38.727
+  },
+  "modality": "text",
+  "model": "claude-opus-5-5",
+  "pack_id": "run-aeo-42f11b64",
+  "pack_sha256": "04a16dbd6e2bced1e8443ae34687d9c063a2b5c10983d63adfcf28f53d5472ce",
+  "ranking": [
+    "D",
+    "B",
+    "E",
+    "C",
+    "A"
+  ],
+  "run_id": "judge-20261120T042016Z-72efa6"
+}

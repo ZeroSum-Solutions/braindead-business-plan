@@ -77,19 +77,30 @@ def _short(text: str, n: int = 70) -> str:
 
 
 def _rise_text(k: dict) -> str:
-    """Counts as measured, then what the score means, so the multiple can be checked by hand."""
+    """Counts as measured, then the multiple; the formula is stated once above the list, so each line stays short."""
     if not k.get("avg"):
         return f'{k["recent"]} Hacker News stories this week, none in the 3 weeks before.'
     before = (f'{k["prior"]} in the 3 weeks before (a weekly average of {k["avg"]:.1f})' if k.get("prior") is not None
               else f'a weekly average of {k["avg"]:.1f} before')
-    return (f'{k["recent"]} Hacker News stories this week against {before}. Rise score {k["ratio"]}x, '
-            f'which is ({k["recent"]} + 1) / ({k["avg"]:.1f} + 1).')
+    return f'{k["recent"]} Hacker News stories this week against {before}. Rise score {k["ratio"]}x.'
 
 
-def _no_action(text: str) -> str:
-    """A bare "No action for us yet." says nothing; the picker writes it only when no site check relates, so say that."""
+_NO_ACTION_LINES = (
+    "No action for us yet: none of our site checks relates to this.",
+    "No action for us yet: it touches no file or markup that we check.",
+    "No action for us yet: it is about how Google shows answers, not about our site's files.",
+)
+
+
+def _no_action(text: str, n: int = 0) -> str:
+    """A bare "No action for us yet." says nothing; the picker writes it only when no site check relates, so say that.
+    n counts the bare ones already shown, so repeated items do not repeat the same sentence."""
     t = text.strip()
-    return "No action for us yet: none of our site checks relates to this." if t.rstrip(".").lower() == "no action for us yet" else t
+    return _NO_ACTION_LINES[n % len(_NO_ACTION_LINES)] if t.rstrip(".").lower() == "no action for us yet" else t
+
+
+def _bare(text: str) -> bool:
+    return text.strip().rstrip(".").lower() == "no action for us yet"
 
 
 def _q_url(q: dict) -> str:
@@ -111,7 +122,7 @@ def to_markdown(d: dict) -> str:
         mark = " (mixed pool)" if o["provisional"] else ""
         L.append(f'{i}. **"{_short(o["hook"])}"**, {o["creator"]}. {fmt_x(o["score"])} its median{mark}: {fmt_n(o["views"])} views against '
                  f'{fmt_n(o["baseline"])}. {_md(o["url"], "Watch")}')
-        L.append(f'   - {o["why"]}' + (f' Hook type: {o["hook_type"]}.' if o["hook_type"] else ""))
+        L.append(f'   - {o["why"]}')
     if prov:
         L.append("\n*Mixed pool: the creator's other uploads differ in format, so treat that multiple as a guide.*")
     L.append("")
@@ -126,7 +137,7 @@ def to_markdown(d: dict) -> str:
 
     L.append(f'## 3. {NUM_WORD.get(len(d["rising"]), len(d["rising"]))} rising keywords\n')
     L.append(f'{d["lines"]["keywords"]}\n')
-    L.append("*Counts are Hacker News stories, not search volume. The Count link opens that exact Hacker News search.*\n")
+    L.append("*Counts are Hacker News stories, not search volume. Rise score = (stories this week + 1) / (weekly average before + 1). The Count link opens that exact Hacker News search.*\n")
     for i, k in enumerate(d["rising"], 1):
         L.append(f'{i}. **{k["term"]}**: {_rise_text(k)} {_md(k["url"], "Count")}')
     if d["questions"]:
@@ -141,7 +152,7 @@ def to_markdown(d: dict) -> str:
         L.append(f'*{aeo_shortfall(d)}*\n')
     for i, a in enumerate(d["aeo"], 1):
         L.append(f'{i}. **{a["changed"]}**')
-        L.append(f'   - For our site: {_no_action(a["for_us"])}')
+        L.append(f'   - For our site: {_no_action(a["for_us"], sum(_bare(b["for_us"]) for b in d["aeo"][:i - 1]))}')
         L.append(f'   - Source: {_md(a["url"], a["title"])} ({a["origin"]})')
     if d["site_facts"]:
         L.append("\nOur site today (checked " + d["site_facts"][0]["observed_at"][:10] + "): " +
@@ -300,7 +311,7 @@ def to_html(d: dict, fonts_dir: Path | None = None) -> str:
         a_html.append(
             f'<article class="card"><div class="top"><span class="num">{i:02d}</span><span class="meta">{esc(a["origin"])}</span></div>'
             f'<p class="hook">{esc(a["changed"])}</p>'
-            f'<p class="w"><b>For our site</b> {esc(_no_action(a["for_us"]))}</p>'
+            f'<p class="w"><b>For our site</b> {esc(_no_action(a["for_us"], sum(_bare(b["for_us"]) for b in d["aeo"][:i - 1])))}</p>'
             f'<ul class="src"><li>{_src(a["url"], a["title"])}</li></ul></article>')
     if aeo_shortfall(d):
         a_html.append(f'<div class="site"><span class="label">Shortfall</span><br>{esc(aeo_shortfall(d))}</div>')

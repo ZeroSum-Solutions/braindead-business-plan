@@ -1,9 +1,9 @@
 {
-  "actor": "engine verify (verify-20261120T030230Z-dca9)",
+  "actor": "engine verify (verify-20261120T052309Z-5c22)",
   "artefacts": [],
   "blocker": "CODE gate: 08-audit/checks/E3.py changed since its Sol review (record 4bcaf09422ca, now 1e06baeef92a)",
   "check_file": "08-audit/checks/E3.py",
-  "checked_at": "2026-11-20T03:20:17Z",
+  "checked_at": "2026-11-20T05:42:00Z",
   "code_gate": {
     "check_sha256": "1e06baeef92ae3e243bb08814aa80b6f6916999de44b6c48b52a30299fb29fb6",
     "core_ok": false,
@@ -42,7 +42,7 @@
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/film-16x9.mp4",
         "-vf",
         "fps=0.5,format=gray",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j0/f%03d.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j0/f%03d.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -80,7 +80,7 @@
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/vertical-9x16.mp4",
         "-vf",
         "fps=0.25,format=gray",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j1/f%03d.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j1/f%03d.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -118,7 +118,7 @@
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/film-1x1.mp4",
         "-vf",
         "fps=0.25,format=gray",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j2/f%03d.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j2/f%03d.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -156,7 +156,7 @@
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/v2/film-16x9.mp4",
         "-vf",
         "fps=0.25,format=gray",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j3/f%03d.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j3/f%03d.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -194,7 +194,7 @@
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/v2/vertical-9x16.mp4",
         "-vf",
         "fps=0.25,format=gray",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j4/f%03d.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j4/f%03d.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -232,7 +232,7 @@
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/v2/film-1x1.mp4",
         "-vf",
         "fps=0.25,format=gray",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j5/f%03d.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j5/f%03d.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -244,7 +244,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j0/f001.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j0/f001.png",
         "-",
         "--psm",
         "11"
@@ -259,7 +259,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j0/f002.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j0/f002.png",
         "-",
         "--psm",
         "11"
@@ -274,7 +274,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j0/f003.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j0/f003.png",
         "-",
         "--psm",
         "11"
@@ -289,7 +289,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j0/f004.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j0/f004.png",
         "-",
         "--psm",
         "11"
@@ -304,7 +304,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j0/f005.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j0/f005.png",
         "-",
         "--psm",
         "11"
@@ -319,7 +319,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j0/f006.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j0/f006.png",
         "-",
         "--psm",
         "11"
@@ -334,7 +334,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j0/f007.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j0/f007.png",
         "-",
         "--psm",
         "11"
@@ -349,7 +349,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j0/f008.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j0/f008.png",
         "-",
         "--psm",
         "11"
@@ -364,7 +364,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j0/f009.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j0/f009.png",
         "-",
         "--psm",
         "11"
@@ -379,7 +379,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j0/f010.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j0/f010.png",
         "-",
         "--psm",
         "11"
@@ -394,7 +394,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j0/f011.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j0/f011.png",
         "-",
         "--psm",
         "11"
@@ -409,7 +409,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j0/f012.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j0/f012.png",
         "-",
         "--psm",
         "11"
@@ -424,7 +424,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j0/f013.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j0/f013.png",
         "-",
         "--psm",
         "11"
@@ -439,7 +439,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j0/f014.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j0/f014.png",
         "-",
         "--psm",
         "11"
@@ -454,7 +454,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j0/f015.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j0/f015.png",
         "-",
         "--psm",
         "11"
@@ -469,7 +469,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j0/f016.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j0/f016.png",
         "-",
         "--psm",
         "11"
@@ -484,7 +484,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j0/f017.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j0/f017.png",
         "-",
         "--psm",
         "11"
@@ -499,7 +499,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j0/f018.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j0/f018.png",
         "-",
         "--psm",
         "11"
@@ -514,7 +514,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j0/f019.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j0/f019.png",
         "-",
         "--psm",
         "11"
@@ -522,14 +522,14 @@
       "output_sha256": "a644a5757291a9120722bbab763a751fb31d8435d5f45aa2aa67b5827c1b8721",
       "output_tail": "get\n\nLooking at sapphire halos.\n\nperson Says Ves.\n\nBOOKED SHOWROOM FOR\n\nFri, Nov 20, 3:00 PM\n\nLinnea Castellanos, Wed, Nov 18, 1:30 AM\n\nOne tap on Approve and queue, and the reply is\n\nqueued.\n\nMessage from Halden & Rowe Fine\n\nAPPROVED AND QUEUED\n\nJewelry\n\nHi Linnea, we have three sapphire halos set\n\naside for your visit this week.\n\nApproved. The reply is\n\n©\n\nqueued for delivery.\n\nDrafted by mara@haldenrowe.example, Thu, Nov 19, 10:30 AM\n\nApproved by mara@haldenrowe.example, Thu, Nov 19, 10:30 AM\n\n( SIMPLIFIED RECREATION )\n\n65 / 08\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 217\n",
       "rc": 0,
-      "secs": 0.6,
+      "secs": 0.7,
       "timed_out": false,
       "truncated": false
     },
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j0/f020.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j0/f020.png",
         "-",
         "--psm",
         "11"
@@ -544,7 +544,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j0/f021.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j0/f021.png",
         "-",
         "--psm",
         "11"
@@ -559,7 +559,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j0/f022.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j0/f022.png",
         "-",
         "--psm",
         "11"
@@ -574,7 +574,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j0/f023.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j0/f023.png",
         "-",
         "--psm",
         "11"
@@ -582,14 +582,29 @@
       "output_sha256": "3ccb6d56b3ee582b6d2f5ab56f8e70fb67b5a96f7c60661734f6eb0e563828cb",
       "output_tail": "ON\n\na\n\nInquiry follow-up\n\nTHE HELPERS\n\nLooks for website booking requests nobody has answered after 24\n\nhours and drafts a follow-up email.\n\nIt can draft now.\n\nHelpers draft. Owners\n\n@ Agent drafts wait in the Inbox for an owner's\n\napproval. Nothing is sent to a customer without it.\n\napprove.\n\nOpen the Inbox\n\nStop the agent\n\nRun now\n\nNothing they write reaches a customer until an\n\nowner approves it.\n\n66 / 08\n\n(SIMPLIFIED RECREATION )\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 221\n",
       "rc": 0,
-      "secs": 0.5,
+      "secs": 0.4,
       "timed_out": false,
       "truncated": false
     },
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j0/f024.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j0/f024.png",
+        "-",
+        "--psm",
+        "11"
+      ],
+      "output_sha256": "a6e14f483eaf0c2f4f75b7c8d0e28eab064fcb67747ff13d4baa4c4e06b8f53b",
+      "output_tail": "ON\n\na\n\nInquiry follow-up\n\nTHE HELPERS\n\nLooks for website booking requests nobody has answered after 24\n\nhours and drafts a follow-up email.\n\nIt can draft now.\n\nHelpers draft. Owners\n\nq@ Agent drafts wait in the Inbox for an owner's\n\napproval. Nothing is sent to a customer without it.\n\napprove.\n\nOpen the Inbox\n\nStop the agent\n\nRun now\n\nNothing they write reaches a customer until an\n\nowner approves it.\n\n66 / 08\n\n(SIMPLIFIED RECREATION )\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 221\n",
+      "rc": 0,
+      "secs": 0.4,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/tesseract",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j0/f025.png",
         "-",
         "--psm",
         "11"
@@ -604,22 +619,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j0/f025.png",
-        "-",
-        "--psm",
-        "11"
-      ],
-      "output_sha256": "a6e14f483eaf0c2f4f75b7c8d0e28eab064fcb67747ff13d4baa4c4e06b8f53b",
-      "output_tail": "ON\n\na\n\nInquiry follow-up\n\nTHE HELPERS\n\nLooks for website booking requests nobody has answered after 24\n\nhours and drafts a follow-up email.\n\nIt can draft now.\n\nHelpers draft. Owners\n\nq@ Agent drafts wait in the Inbox for an owner's\n\napproval. Nothing is sent to a customer without it.\n\napprove.\n\nOpen the Inbox\n\nStop the agent\n\nRun now\n\nNothing they write reaches a customer until an\n\nowner approves it.\n\n66 / 08\n\n(SIMPLIFIED RECREATION )\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 221\n",
-      "rc": 0,
-      "secs": 0.5,
-      "timed_out": false,
-      "truncated": false
-    },
-    {
-      "argv": [
-        "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j0/f026.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j0/f026.png",
         "-",
         "--psm",
         "11"
@@ -627,14 +627,14 @@
       "output_sha256": "2dbc3db364f000bef773bdeb5c0f6911534b0e06f46e4763e70b8df4db664d14",
       "output_tail": "ON\n\n—\n\nInquiry follow-up\n\nTHE HELPERS\n\nLooks for website booking requests nobody has answered after 24\n\nhours and drafts a follow-up email.\n\nIt can draft now.\n\nHelpers draft. Owners\n\n@ Agent drafts wait in the Inbox for an owner's\n\napproval. Nothing is sent to a customer without it.\n\napprove.\n\nOpen the Inbox\n\n|\n\nStop the agent\n\nRun now\n\nNothing they write reaches a customer until an\n\nowner approves it.\n\n66 / 08\n\n(SIMPLIFIED RECREATION )\n\nPILOT BUILD / INVENTED BUSINESS\n\nEstimating resolution as 221\n",
       "rc": 0,
-      "secs": 0.5,
+      "secs": 0.4,
       "timed_out": false,
       "truncated": false
     },
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j0/f027.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j0/f027.png",
         "-",
         "--psm",
         "11"
@@ -649,7 +649,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j0/f028.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j0/f028.png",
         "-",
         "--psm",
         "11"
@@ -664,7 +664,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j0/f029.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j0/f029.png",
         "-",
         "--psm",
         "11"
@@ -679,7 +679,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j0/f030.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j0/f030.png",
         "-",
         "--psm",
         "11"
@@ -694,7 +694,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j0/f031.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j0/f031.png",
         "-",
         "--psm",
         "11"
@@ -709,7 +709,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j0/f032.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j0/f032.png",
         "-",
         "--psm",
         "11"
@@ -724,7 +724,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j0/f033.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j0/f033.png",
         "-",
         "--psm",
         "11"
@@ -739,7 +739,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j1/f001.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j1/f001.png",
         "-",
         "--psm",
         "11"
@@ -754,7 +754,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j1/f002.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j1/f002.png",
         "-",
         "--psm",
         "11"
@@ -769,7 +769,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j1/f003.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j1/f003.png",
         "-",
         "--psm",
         "11"
@@ -784,7 +784,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j1/f004.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j1/f004.png",
         "-",
         "--psm",
         "11"
@@ -799,7 +799,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j1/f005.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j1/f005.png",
         "-",
         "--psm",
         "11"
@@ -814,7 +814,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j1/f006.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j1/f006.png",
         "-",
         "--psm",
         "11"
@@ -829,7 +829,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j2/f001.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j2/f001.png",
         "-",
         "--psm",
         "11"
@@ -844,7 +844,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j2/f002.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j2/f002.png",
         "-",
         "--psm",
         "11"
@@ -859,7 +859,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j2/f003.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j2/f003.png",
         "-",
         "--psm",
         "11"
@@ -874,7 +874,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j2/f004.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j2/f004.png",
         "-",
         "--psm",
         "11"
@@ -889,7 +889,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j2/f005.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j2/f005.png",
         "-",
         "--psm",
         "11"
@@ -904,7 +904,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j2/f006.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j2/f006.png",
         "-",
         "--psm",
         "11"
@@ -919,7 +919,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j3/f001.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j3/f001.png",
         "-",
         "--psm",
         "11"
@@ -934,7 +934,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j3/f002.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j3/f002.png",
         "-",
         "--psm",
         "11"
@@ -949,7 +949,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j3/f003.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j3/f003.png",
         "-",
         "--psm",
         "11"
@@ -964,7 +964,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j3/f004.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j3/f004.png",
         "-",
         "--psm",
         "11"
@@ -979,7 +979,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j3/f005.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j3/f005.png",
         "-",
         "--psm",
         "11"
@@ -994,7 +994,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j3/f006.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j3/f006.png",
         "-",
         "--psm",
         "11"
@@ -1009,7 +1009,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j3/f007.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j3/f007.png",
         "-",
         "--psm",
         "11"
@@ -1024,7 +1024,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j3/f008.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j3/f008.png",
         "-",
         "--psm",
         "11"
@@ -1039,7 +1039,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j3/f009.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j3/f009.png",
         "-",
         "--psm",
         "11"
@@ -1054,7 +1054,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j3/f010.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j3/f010.png",
         "-",
         "--psm",
         "11"
@@ -1069,7 +1069,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j3/f011.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j3/f011.png",
         "-",
         "--psm",
         "11"
@@ -1084,7 +1084,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j3/f012.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j3/f012.png",
         "-",
         "--psm",
         "11"
@@ -1099,7 +1099,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j3/f013.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j3/f013.png",
         "-",
         "--psm",
         "11"
@@ -1114,7 +1114,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j3/f014.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j3/f014.png",
         "-",
         "--psm",
         "11"
@@ -1129,7 +1129,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j3/f015.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j3/f015.png",
         "-",
         "--psm",
         "11"
@@ -1144,7 +1144,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j3/f016.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j3/f016.png",
         "-",
         "--psm",
         "11"
@@ -1159,7 +1159,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j4/f001.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j4/f001.png",
         "-",
         "--psm",
         "11"
@@ -1174,7 +1174,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j4/f002.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j4/f002.png",
         "-",
         "--psm",
         "11"
@@ -1189,7 +1189,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j4/f003.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j4/f003.png",
         "-",
         "--psm",
         "11"
@@ -1204,7 +1204,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j4/f004.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j4/f004.png",
         "-",
         "--psm",
         "11"
@@ -1219,7 +1219,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j4/f005.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j4/f005.png",
         "-",
         "--psm",
         "11"
@@ -1234,7 +1234,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j4/f006.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j4/f006.png",
         "-",
         "--psm",
         "11"
@@ -1249,7 +1249,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j5/f001.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j5/f001.png",
         "-",
         "--psm",
         "11"
@@ -1264,7 +1264,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j5/f002.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j5/f002.png",
         "-",
         "--psm",
         "11"
@@ -1279,7 +1279,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j5/f003.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j5/f003.png",
         "-",
         "--psm",
         "11"
@@ -1294,7 +1294,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j5/f004.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j5/f004.png",
         "-",
         "--psm",
         "11"
@@ -1309,7 +1309,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j5/f005.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j5/f005.png",
         "-",
         "--psm",
         "11"
@@ -1324,7 +1324,7 @@
     {
       "argv": [
         "/opt/homebrew/bin/tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-ubtwm_pn/j5/f006.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-6avtkywb/j5/f006.png",
         "-",
         "--psm",
         "11"
@@ -1404,8 +1404,8 @@
         "--psm",
         "11"
       ],
-      "output_sha256": "c4054f8fa1d3c93a974c329e21ce00e41ab4da4c104b0a39283d43dba55467c5",
-      "output_tail": "SECOND AI REVIEW\n\nLU\n\nof 45 problems\n\ncould break\n\nthe build\n\nBUILD LOG\n\nEstimating resolution as 1147\n",
+      "output_sha256": "c81bcff49d60d27dfceea774b359cc03e164b592f2fbb46abff7b1459179b767",
+      "output_tail": "SECOND AI REVIEW\n\nLU\n\nof 45 problems\n\ncould break\n\nthe build\n\nZS BUILD LOG\n\nEstimating resolution as 1144\n",
       "rc": 0,
       "secs": 0.2,
       "timed_out": false,
@@ -1434,8 +1434,8 @@
         "--psm",
         "11"
       ],
-      "output_sha256": "3c3978a7f1f2d04885a019c898efbb5f6e12cecfc1118462b36d58d3a8e986ff",
-      "output_tail": "BUILD\n\nOG\n\n61/06\n\nA second\n\nAI found 45\n\nproblems im\n\nour work.\n\nEstimating resolution as 1166\n",
+      "output_sha256": "190cb5384ff2355211978fcf6e6d04d0c8a08da10b8a0cc4429ba5dda3525ea9",
+      "output_tail": "ZS BUILD LOG\n\n61/06\n\nA second\n\nAI found 45\n\nproblems im\n\nour work.\n\nEstimating resolution as 899\n",
       "rc": 0,
       "secs": 0.2,
       "timed_out": false,
@@ -1449,8 +1449,8 @@
         "--psm",
         "11"
       ],
-      "output_sha256": "dd4f75407ed251b64a01c7429a606de28dd242b98c94314286555a9081e5cb62",
-      "output_tail": "BUILD LOG\n\n62/06\n\nThree builds.\n\nOne tough reader.\n\nData and manifests\n\n14\n\nThe approval gate\n\n17\n\nMotion blocks and brand\n\n14\n\nEstimating resolution as 639\n",
+      "output_sha256": "34dac1d2cf79c4b264c45deb00f710b5c9c57af7496d3950704c30f9a0d42c21",
+      "output_tail": "ZS BUILD LOG\n\n62/06\n\nThree builds.\n\nOne tough reader.\n\nData and manifests\n\n14\n\nThe approval gate\n\n17\n\nMotion blocks and brand\n\n14\n\nEstimating resolution as 639\n",
       "rc": 0,
       "secs": 0.2,
       "timed_out": false,
@@ -1464,8 +1464,8 @@
         "--psm",
         "11"
       ],
-      "output_sha256": "56c3a2d3db6ea9e68336852c35dfce4d636e4553b200522f1e95b80f378ca074",
-      "output_tail": "BUILD LOG\n\n03/06\n\ncould\n\nbreak it\n\nLU\n\nwould\n\nbite later\n\n25\n\nSorted by how much they hurt.\n\nEstimating resolution as 482\n",
+      "output_sha256": "bf1ef10cfbb2fc467ab1ad64a4ab83bfa4fd51f4b6323f23edd530cc25c1806c",
+      "output_tail": "ZS BUILD LOG\n\n03/06\n\ncould\n\nbreak it\n\nLU\n\nwould\n\nbite later\n\n25\n\nSorted by how much they hurt.\n\nEstimating resolution as 482\n",
       "rc": 0,
       "secs": 0.2,
       "timed_out": false,
@@ -1479,8 +1479,8 @@
         "--psm",
         "11"
       ],
-      "output_sha256": "7c54dbca7f542d476068d3fbe051a1073a622ed5b87997249415b953794c6238",
-      "output_tail": "BUILD LOG\n\n04/06\n\nfalse alarms\n\nEach finding was read against the code\n\nfirst. All 45 were real.\n\nEE\n\nEstimating resolution as 441\n",
+      "output_sha256": "d3efbaf7183ca55f8587fdeb5a5f4021c068decdf0008eeb131ad7117e259685",
+      "output_tail": "ZS BUILD LOG\n\n04/06\n\nfalse alarms\n\nEach finding was read against the code\n\nfirst. All 45 were real.\n\nEE\n\nEstimating resolution as 440\n",
       "rc": 0,
       "secs": 0.2,
       "timed_out": false,
@@ -1494,8 +1494,8 @@
         "--psm",
         "11"
       ],
-      "output_sha256": "191d469926a974f068ce45b26b6894db5447d394592cddbe0c90229e2138fa2a",
-      "output_tail": "BUILD LOG\n\n05/06\n\nAA fixed, One\n\nneeds a phone.\n\neee a\n\not yt\n\not yt\n\neee ee &\n\not | tT ft ll ll\n\nIt needs a real phone screenshot. We\n\ncannot fake that one.\n\n>,\n\nEstimating resolution as 626\n",
+      "output_sha256": "75c24a008a32f3a115876fe700ea106ed4416d5bd12efe24713ca6136eab7825",
+      "output_tail": "ZS BUILD LOG\n\n05/06\n\nAA fixed, One\n\nneeds a phone.\n\neee a\n\not yt\n\not yt\n\neee ee &\n\not | tT ft ll ll\n\nIt needs a real phone screenshot. We\n\ncannot fake that one.\n\n>,\n\nEstimating resolution as 622\n",
       "rc": 0,
       "secs": 0.4,
       "timed_out": false,
@@ -1509,8 +1509,8 @@
         "--psm",
         "11"
       ],
-      "output_sha256": "ade39b57c94aab7c595a0bd16e3e5d9676211648dac4fb62e45c265e9ad3e097",
-      "output_tail": "BUILD LOG\n\n06/06\n\nWhat would\n\nyou ask a\n\nsecond Al\n\nto check in\n\nyour work?\n\n@\n\nEstimating resolution as 897\n",
+      "output_sha256": "75db9770d61e0e0c36e5c9b26b1dfdd9f65c424d7d0cad080d0d17822ab792bc",
+      "output_tail": "ZS BUILD LOG\n\n06/06\n\nWhat would\n\nyou ask a\n\nsecond Al\n\nto check in\n\nyour work?\n\n@\n\nEstimating resolution as 897\n",
       "rc": 0,
       "secs": 0.2,
       "timed_out": false,
@@ -1521,7 +1521,7 @@
         "python3",
         "-c",
         "import sys\nfrom PIL import Image, ImageDraw, ImageFont\nim = Image.new('RGB', (1080, 1920), 'white')\nd = ImageDraw.Draw(im)\nd.text((60, 800), sys.argv[2], fill='black', font=ImageFont.load_default(size=80))\nim.save(sys.argv[1])\n",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-plant-eev0gtvc/planted.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-plant-ya1degpv/planted.png",
         "FIELDWORK STUDIO"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -1541,14 +1541,14 @@
         "-loop",
         "1",
         "-i",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-plant-eev0gtvc/planted.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-plant-ya1degpv/planted.png",
         "-t",
         "2",
         "-r",
         "30",
         "-pix_fmt",
         "yuv420p",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-plant-eev0gtvc/planted.mp4"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-plant-ya1degpv/planted.mp4"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -1562,7 +1562,7 @@
         "python3",
         "-c",
         "import sys\nfrom PIL import Image, ImageDraw, ImageFont\nim = Image.new('RGB', (1080, 1920), 'white')\nd = ImageDraw.Draw(im)\nd.text((60, 800), sys.argv[2], fill='black', font=ImageFont.load_default(size=80))\nim.save(sys.argv[1])\n",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-plant-eev0gtvc/control.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-plant-ya1degpv/control.png",
         "A PERSON DECIDES"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -1582,14 +1582,14 @@
         "-loop",
         "1",
         "-i",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-plant-eev0gtvc/control.png",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-plant-ya1degpv/control.png",
         "-t",
         "2",
         "-r",
         "30",
         "-pix_fmt",
         "yuv420p",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-plant-eev0gtvc/control.mp4"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e3-plant-ya1degpv/control.mp4"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -1616,10 +1616,10 @@
         "-rA",
         "03-pipelines/qc/tests"
       ],
-      "output_sha256": "80b4b1b9c96ad2bc4716e696abf39d919beeaef40587cb20059beacb0ddff2e8",
-      "output_tail": "_not_decide_is_not_ticked\nPASSED 03-pipelines/qc/tests/test_tick.py::TickTests::test_approval_of_v1_does_not_tick_v2_and_a_newer_registration_supersedes\nPASSED 03-pipelines/qc/tests/test_tick.py::TickTests::test_changed_bytes_after_approval_are_not_ticked\nPASSED 03-pipelines/qc/tests/test_tick.py::TickTests::test_no_store_never_ticks_and_a_broken_store_does_not_crash\nPASSED 03-pipelines/qc/tests/test_tick.py::TickTests::test_nothing_registered_is_not_ticked\nPASSED 03-pipelines/qc/tests/test_tick.py::TickTests::test_registered_without_a_reply_is_not_ticked\n55 passed, 7 subtests passed in 1.37s\n",
+      "output_sha256": "0f77f81971d97d0350bbd42d578ee3cb83ea7f3015a8936a742019625d66719f",
+      "output_tail": "_not_decide_is_not_ticked\nPASSED 03-pipelines/qc/tests/test_tick.py::TickTests::test_approval_of_v1_does_not_tick_v2_and_a_newer_registration_supersedes\nPASSED 03-pipelines/qc/tests/test_tick.py::TickTests::test_changed_bytes_after_approval_are_not_ticked\nPASSED 03-pipelines/qc/tests/test_tick.py::TickTests::test_no_store_never_ticks_and_a_broken_store_does_not_crash\nPASSED 03-pipelines/qc/tests/test_tick.py::TickTests::test_nothing_registered_is_not_ticked\nPASSED 03-pipelines/qc/tests/test_tick.py::TickTests::test_registered_without_a_reply_is_not_ticked\n56 passed, 7 subtests passed in 1.38s\n",
       "rc": 0,
-      "secs": 1.5,
+      "secs": 1.6,
       "timed_out": false,
       "truncated": false
     }
@@ -1643,7 +1643,7 @@
   "inputs_sha256": "aafa59b1729b41068386bd4083bd9ae6d5e0335f52812f97f5d57c60f325bca0",
   "judge": "CMD",
   "kind": "row",
-  "observed": "ok brand.json holds name_approved and price_approved as real booleans (name_approved False, price_approved False, 0 withheld names on file); ok this check's own price regex finds no price, and no withheld name, in any shipped text (film plans, claims and fidelity of v1 and v2, slides and covers, AEO pages, emails, day scripts and captions) (51 files scanned; empty groups []; price []; name []); ok this check's own OCR of every delivered film (v1 and v2, all three formats, frame count matching each probed length) and every slide and cover finds no price and no withheld name; every decode and OCR succeeded (85 images; errors []; hits []); ok planted lines: a price, a per-month price, a linked price and a 'made in the canvas' claim are caught by this scan; a plain line is not (); ok every shipped text that says something was made in the canvas has a record naming that file with a project ID, an existing export receipt and an existing tool trace; with none, no such claim is shipped (canvas claims in shipped text []; unbacked []; 0 records); ok planted name re-run here: a planted caption and a planted frame with a withheld name, and a planted price, fail the HG7 gate of QC rule 6; clean controls pass (caption hit True; price hit True; control []; frames {'planted': (2, 2), 'control': (0, 2)}); ok Day 1 has pack versions to check (['v1', 'v2', 'v3']); ok v1 qc.json rules.name and rules.price both present and passing, and the qc.json describes the final bytes on disk (qc sha matches final True); ok v2 qc.json rules.name and rules.price both present and passing, and the qc.json describes the final bytes on disk (qc sha matches final True); ok v3 qc.json rules.name and rules.price both present and passing, and the qc.json describes the final bytes on disk (qc sha matches final True); ok pytest 03-pipelines/qc/tests (55 passed; named tests passed 10/10; exit 0)",
+  "observed": "ok brand.json holds name_approved and price_approved as real booleans (name_approved False, price_approved False, 0 withheld names on file); ok this check's own price regex finds no price, and no withheld name, in any shipped text (film plans, claims and fidelity of v1 and v2, slides and covers, AEO pages, emails, day scripts and captions) (51 files scanned; empty groups []; price []; name []); ok this check's own OCR of every delivered film (v1 and v2, all three formats, frame count matching each probed length) and every slide and cover finds no price and no withheld name; every decode and OCR succeeded (85 images; errors []; hits []); ok planted lines: a price, a per-month price, a linked price and a 'made in the canvas' claim are caught by this scan; a plain line is not (); ok every shipped text that says something was made in the canvas has a record naming that file with a project ID, an existing export receipt and an existing tool trace; with none, no such claim is shipped (canvas claims in shipped text []; unbacked []; 0 records); ok planted name re-run here: a planted caption and a planted frame with a withheld name, and a planted price, fail the HG7 gate of QC rule 6; clean controls pass (caption hit True; price hit True; control []; frames {'planted': (2, 2), 'control': (0, 2)}); ok Day 1 has pack versions to check (['v1', 'v2', 'v3']); ok v1 qc.json rules.name and rules.price both present and passing, and the qc.json describes the final bytes on disk (qc sha matches final True); ok v2 qc.json rules.name and rules.price both present and passing, and the qc.json describes the final bytes on disk (qc sha matches final True); ok v3 qc.json rules.name and rules.price both present and passing, and the qc.json describes the final bytes on disk (qc sha matches final True); ok pytest 03-pipelines/qc/tests (56 passed; named tests passed 10/10; exit 0)",
   "parts": [
     {
       "detail": "name_approved False, price_approved False, 0 withheld names on file",
@@ -1696,7 +1696,7 @@
       "ok": true
     },
     {
-      "detail": "55 passed; named tests passed 10/10; exit 0",
+      "detail": "56 passed; named tests passed 10/10; exit 0",
       "name": "pytest 03-pipelines/qc/tests",
       "ok": true
     }
@@ -1705,8 +1705,8 @@
   "points": 0,
   "proof": "`A/checks/E3.json`",
   "requirement": "Name and price render only when `name_approved` and `price_approved` are true. The planted-name test (HG7) fails QC on the unapproved path. Canvas-made claims carry a project ID, export receipt and tool trace, or the claim is absent.",
-  "run_id": "verify-20261120T030230Z-dca9",
-  "seconds": 42.3,
+  "run_id": "verify-20261120T052309Z-5c22",
+  "seconds": 42.1,
   "status": "fail",
   "weight": 1,
   "would_pass_without_code_gate": true

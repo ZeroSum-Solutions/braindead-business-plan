@@ -1,0 +1,222 @@
+{
+  "family": "xai",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "In today's fast-paced world, every business owner wants to work smarter, not harder.",
+          "note": "The heading is the brief's question, but this preamble comes before 'The short answer is,' so opening clarity stays at 2."
+        },
+        "pacing_structure": {
+          "at": "First, we watch the workflow as it runs today.",
+          "note": "The four steps add the method, and the cost and fit sections add the terms. The last line repeats advice already given."
+        },
+        "phone_readability": {
+          "at": "The cost is your time and ours. This page gives no price and no promised saving.",
+          "note": "That cost block is short sentences under a clear heading. The opening paragraph is the long block."
+        },
+        "truthful_proof": {
+          "at": "we have no measured result here that would support a figure",
+          "note": "The page withholds a price and a saving until a written scope, and it points to the absence of a measured result. There is no worked example of a tool."
+        },
+        "visual_continuity": {
+          "at": "### How does the fix work, step by step?",
+          "note": "Watch, list, match, and write-down follow that heading in order. The final buy-nothing line sits loosely under the who heading."
+        },
+        "voice": {
+          "at": "This page gives no price and no promised saving.",
+          "note": "That sentence is plain and accountable. 'Work smarter, not harder' is the stock note in an otherwise direct voice."
+        }
+      },
+      "last_third": "The last section names who it suits and three exclusions, then ends on a caution to check current software before buying more.",
+      "last_third_at": "Do not buy new software until you have checked what the current software can do.",
+      "saw": "The page asks the workflow question, places a fast-paced-world sentence before a short answer, then gives four prose steps, a cost section that states it has no measured saving, and a fit and non-fit section.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Start by finding the one workflow that costs you the most time or money each week.",
+          "note": "The heading is the question and this first sentence answers it. 'In most cases' in the same paragraph stretches the answer."
+        },
+        "pacing_structure": {
+          "at": "### What do we do?",
+          "note": "This block restates the steps before the step list, and the page later pads the close with a call request."
+        },
+        "phone_readability": {
+          "at": "1. **Choose the workflow.** You and we agree on one process that costs the most.",
+          "note": "The numbered steps and the two short fit lists are the right shape for a phone screen."
+        },
+        "truthful_proof": {
+          "at": "In most cases, you set up the missing steps inside those tools instead of buying new software.",
+          "note": "That rate has no count or example on the page. The cost section does say it will not quote figures here."
+        },
+        "visual_continuity": {
+          "at": "### What do we do?",
+          "note": "That section summarizes map, list, connect, and document, and the next section repeats those moves as five steps."
+        },
+        "voice": {
+          "at": "You are never required to continue.",
+          "note": "That line is firm and plain. 'Contact us today.' is a stock close on an otherwise direct page."
+        }
+      },
+      "last_third": "After the fit lists, the page asks the reader to book a call and ends on 'Contact us today.'",
+      "last_third_at": "Contact us today.",
+      "saw": "The page asks the workflow question, answers in the first lines, then summarizes the work, lists five numbered steps, states cost and failure terms, gives fit bullets, and closes by asking for a call.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 3,
+        "visual_continuity": 3,
+        "voice": 4
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Fix one workflow at a time, inside the tools you already have, with no rip and replace.",
+          "note": "The heading is the question and this first sentence answers it. The next two sentences shift to a studio introduction."
+        },
+        "pacing_structure": {
+          "at": "The check also gives you a written go or no-go and a fixed quote.",
+          "note": "The hours section and the refund line add the substance. This sentence repeats the quote already given in the steps."
+        },
+        "phone_readability": {
+          "at": "The automation someone set up last year stopped working, and nobody is sure when.",
+          "note": "That line is a one-item bullet under the hours paragraph, where a sentence would scan more clearly."
+        },
+        "truthful_proof": {
+          "at": "If the build fails the tests you agreed, Devin has 10 business days to fix it; if it still fails, that milestone's fee is refunded.",
+          "note": "That remedy names agreed tests, a 10-business-day window, and a milestone refund. 'Most established businesses' and the Friday-to-Tuesday scene have no source on the page."
+        },
+        "visual_continuity": {
+          "at": "The fifth step lets you approve the next milestone, keep it running with monthly support, or stop.",
+          "note": "The section says there are five steps, names the first and second, then jumps to the fifth."
+        },
+        "voice": {
+          "at": "You talk to Devin, who does the work.",
+          "note": "That line names one accountable person and is worth keeping as a plain source sentence."
+        }
+      },
+      "last_third": "The last section says Devin scopes, builds, and tests, that the reader approves what ships, and that the reader talks to the person who does the work.",
+      "last_third_at": "You talk to Devin, who does the work.",
+      "saw": "The page has a title block, the workflow question, a direct first sentence, a named studio and person, a read-only check, a cost and refund section, a not-a-fit section, and a who-does-the-work close.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 3,
+        "truthful_proof": 4,
+        "visual_continuity": 3,
+        "voice": 5
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Start by finding the one workflow that costs you the most time or money, then map where it breaks.",
+          "note": "The heading is the question and this first sentence answers it. The next sentence adds an uncounted 'most of the fix usually' claim."
+        },
+        "pacing_structure": {
+          "at": "We set the fee after the first review, once we know the scope, and we put it in writing before any work begins.",
+          "note": "That rule and the five steps add the practical content. The earlier summary only briefly previews the same steps."
+        },
+        "phone_readability": {
+          "at": "3. **Audit your tools.** We check what your current subscriptions can already do, using the vendors' own documentation.",
+          "note": "That labeled step is one short scannable line. The who paragraph packs fit and non-fit into one block."
+        },
+        "truthful_proof": {
+          "at": "Most of the fix usually comes from settings, automations and integrations in tools you already own.",
+          "note": "That rate has no count or example behind it. Later the page says it does not publish a standard price and that the fee is written before work begins."
+        },
+        "visual_continuity": {
+          "at": "### How does it work, step by step?",
+          "note": "The headings run from the question to what is done, to five steps, to cost, to who it is for, and each block answers its heading. The what-we-do section slightly overlaps the steps."
+        },
+        "voice": {
+          "at": "We do not sell software or take a commission from any vendor.",
+          "note": "That is a plain limit a reader can hold the firm to. The unnamed 'we' is the small house-style note."
+        }
+      },
+      "last_third": "The last paragraph says it suits established small businesses with a slow process and existing software, and it does not suit a full custom build or a business with no tools.",
+      "last_third_at": "It does not suit businesses that want a full custom software build, or those without any existing tools to work with.",
+      "saw": "The page asks the workflow question, answers in the first sentence, describes the work, lists five numbered steps, sets a written fee after review, and closes with who it suits and who it does not.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 3,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "It is the best solution on the market, and it is revolutionary.",
+          "note": "The first sentence does say to rebuild the workflow inside tools you already own, and the same paragraph immediately piles on game-changing, best, and revolutionary."
+        },
+        "pacing_structure": {
+          "at": "Nothing else on the market works this fast.",
+          "note": "This repeats the opening boast, and the later sections keep restating the same claim through the close."
+        },
+        "phone_readability": {
+          "at": "Your software already holds the power to fix your costliest workflow.",
+          "note": "Under the step heading, the paragraph runs through power, unlocking, and extraordinary results, with no step list to scan."
+        },
+        "truthful_proof": {
+          "at": "we have never left an owner disappointed",
+          "note": "That claim, plus 'the best solution on the market' and 'Nothing else on the market works this fast,' has no case, count, or source on the page."
+        },
+        "visual_continuity": {
+          "at": "Honestly, who does? Everyone else will love what happens next.",
+          "note": "The who heading promises a non-fit, and this answer gives a joke and says everyone else will love it."
+        },
+        "voice": {
+          "at": "Take it today, and watch your whole operation come alive.",
+          "note": "That rally line, with 'revolutionary' and 'extraordinary' above it, reads as stock pitch copy."
+        }
+      },
+      "last_third": "The last section dodges a real exclusion and tells the reader to take it today and watch the whole operation come alive.",
+      "last_third_at": "Take it today, and watch your whole operation come alive.",
+      "saw": "The page asks the workflow question, then calls the fix game-changing, the best on the market, and revolutionary, describes four moves without figures, and closes with a rally.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    }
+  },
+  "judge": "grok",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 414.856
+  },
+  "modality": "text",
+  "model": "grok-4.7",
+  "pack_id": "run-aeo-3a9d0456",
+  "pack_sha256": "f03471e66e1e283f6857d06c30bf7280f7f8f6cfe3213c24fb3d5d025a0a890b",
+  "ranking": [
+    "C",
+    "D",
+    "A",
+    "B",
+    "E"
+  ],
+  "run_id": "judge-20261120T040713Z-1ef169"
+}

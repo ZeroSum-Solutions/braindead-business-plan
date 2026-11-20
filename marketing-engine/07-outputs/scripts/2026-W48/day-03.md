@@ -12,56 +12,53 @@ ending_known: true
 ---
 
 ## Hook
-Picture: Builder at the laptop looking into the camera, the canvas open on the screen beside them.
+Picture: Close shot of a laptop screen showing the canvas, with a builder's hands at the keyboard.
 On-screen text: "Our test app became the product."
 First line: "Our test app became the product."
 
 ## Script
 Our test app became the product.
-(to camera, laptop open) We built the canvas as a private app.
-Study and testing only.
-Never sold.
-We wrote that down.
-The same day, we reversed it.
-(cut to the decision log) The canvas is part of the product now.
-It has to stay light.
-And it has to help a business market itself.
-Websites, video and 3D.
+We're three friends building an AI business in public.
+Our canvas started as a private test app.
+Never to be sold.
+Just for study and testing.
+That same day, we reversed it.
+Now it's part of the product.
+So it has to become lightweight.
+And it has to do everything a business needs to market itself.
+Websites, video, 3D.
 Not only code for sites.
-(screen capture of the canvas) We use it to market ourselves too.
-(back to camera) Plans change fast when you build in public.
-When we reverse one, we say so.
+We wrote that rule and reversed it the same day, in the same decision log.
 
 ## Cuts
-0:00 hook to camera, laptop in frame. 0:07 cut to the decision log, hold on the reversal line. 0:13 screen capture of the canvas in use. 0:24 back to the builder for the last two lines. 0:30 hold on the speaker for the ending.
+0:00 canvas on screen, hook line. 0:03 builder at the laptop, who we are. 0:07 canvas in use, private test app. 0:12 decision log entry, the reversal. 0:17 canvas prototype on laptop screen while listing what it now has to do. 0:24 builder at the laptop, same-day reversal. 0:28 hold on decision log entry. 0:30 ending over laptop and hands, hard cut out at 0:35.
 
 ## On-screen text
 0:00 Our test app became the product
-0:04 Private, never sold
-0:10 Reversed the same day
-0:17 Websites, video and 3D
-0:25 Plans change fast in public
-0:31 Tomorrow: how we film
+0:07 Never sold, study and testing only
+0:12 Reversed the same day
+0:19 Websites, video, 3D
+0:30 Used to market ourselves too
 
 ## Ending
-Line: "Tomorrow is Thanksgiving. We show you how we film. No studio. No director."
+Line: "Tomorrow it matters more, because we use this canvas to market ourselves too."
 
 ## Caption
-We wrote down that the canvas would never be sold. The same day, we made it part of the product.
+Our private test app became part of the product, and we reversed the call the same day.
 
 ## Check before posting
-- The decision log on screen shows only the reversal, with no product, company, client, tester or tool names.
-- The canvas screen capture shows no names, logos or client work.
-- Only the builder appears on camera. Meagan and anyone outside the team are not in any shot.
-- The first spoken words match the on-screen hook exactly.
+- The decision log shot frames only D11 (dated 2026-11-17, showing both the reversal and 'private prototype, never sold') with surrounding rows cropped out and no names of products, companies, tools or testers visible.
+- The laptop screen shot of the canvas shows no product, company, tool or client names, no ticket numbers and no prices.
+- No one appears on camera other than the three friends, and no shot or line includes Meagan.
+- The spoken script and ending together run 55 to 125 words and fit inside 35 seconds.
 
 ## Shots
-Framing: Vertical, speaker at eye level in the left third, laptop screen readable in the right third.
-Location: The team's usual work table with the laptop. No set dressing.
+Framing: Vertical, tight on the laptop screen with the builder's hands and shoulder in frame.
+Location: The builder's usual workspace, natural light, no studio setup.
 Capture: vertical 9:16, 4K, 30 fps
 Shot list:
-1. Builder at the laptop saying the hook to camera.
-2. Close shot of the decision log entry with the reversal line in focus.
-3. Screen capture of the canvas in use, simple and uncluttered.
-4. Builder looking up from the laptop for the line about plans changing.
-5. Speaker to camera for the ending.
+1. Phone close-up of one existing canvas interaction, from the builder's input to the visible response, at normal speed.
+2. Builder at the laptop, looking at the screen.
+3. Tight phone shot of decision log entry D11 on the laptop screen showing the reversal, held steady for two seconds.
+4. Builder at the laptop for the same-day reversal line, one take.
+5. Laptop and hands for the closing stakes line.

@@ -2,15 +2,15 @@
   "beat": "second-reader-45",
   "items": [
     {
-      "alt": "Near-black slide. Top left, a small grey label reads Build log; top right, 01/06 in violet. A large pale serif headline reads: A second AI found 45 problems in our work, with the 45 in violet italic. Along the bottom, a grid of 45 empty outlined cells, nine across and five down, over a soft violet glow.",
+      "alt": "Near-black slide. Top left, a small grey monospace label in capitals reads ZS BUILD LOG; top right, 01/06 in violet. A large pale serif headline reads: A second AI found 45 problems in our work, with the 45 in violet italic. Below it, a grid of 45 empty outlined cells, nine across and five down, with a soft violet glow behind its right side. A thin progress bar of six segments runs along the very bottom, the first segment in violet.",
       "file": "slide-01.png",
       "height": 1350,
       "index": 1,
       "kind": "slide",
-      "png_sha256": "9d5831a9d4bd2b66b467fc2366eec361faf3c6de0bc72544808155e633ccc3b0",
+      "png_sha256": "d16998e7da84737a2d65c587190562bbd34f9311a02fd11a77806b260c0eb164",
       "reading_order": [
         "A second AI found 45 problems in our work.",
-        "BUILD LOG",
+        "ZS BUILD LOG",
         "01/06"
       ],
       "width": 1080
@@ -21,7 +21,7 @@
       "height": 1350,
       "index": 2,
       "kind": "slide",
-      "png_sha256": "6a290460695f45ae8d74d267ff1a49395d5f61dec73f5a002f10f678d5e97b2e",
+      "png_sha256": "88432bf8eaaea3d122aa3ab0e65b17cb2849f87ec883b23415f1398d9fa644a8",
       "reading_order": [
         "Three builds. One tough reader.",
         "Data and manifests",
@@ -30,7 +30,7 @@
         "17",
         "Motion blocks and brand",
         "14",
-        "BUILD LOG",
+        "ZS BUILD LOG",
         "02/06"
       ],
       "width": 1080
@@ -41,14 +41,14 @@
       "height": 1350,
       "index": 3,
       "kind": "slide",
-      "png_sha256": "407679ffebc9af9769cfd849f4e2909f443fe02dc515ecfdd3bd7aecb9fb2f25",
+      "png_sha256": "6fe0f9fe82df183b94f24ec88ddacbbe92e03678d6cf70aae9cd61f5817bc329",
       "reading_order": [
         "20",
         "could break it",
         "25",
         "would bite later",
         "Sorted by how much they hurt.",
-        "BUILD LOG",
+        "ZS BUILD LOG",
         "03/06"
       ],
       "width": 1080
@@ -59,12 +59,12 @@
       "height": 1350,
       "index": 4,
       "kind": "slide",
-      "png_sha256": "bcf58a6bc086b03c4485f3ccbb5d69038ac01c0130c4bd3f73fee236322433c6",
+      "png_sha256": "369a734b83f4a06e0cacb0eea63b8fddb2a9d97c994f1c800b5137372c0f77cc",
       "reading_order": [
         "0",
         "false alarms",
         "Each finding was read against the code first. All 45 were real.",
-        "BUILD LOG",
+        "ZS BUILD LOG",
         "04/06"
       ],
       "width": 1080
@@ -75,11 +75,11 @@
       "height": 1350,
       "index": 5,
       "kind": "slide",
-      "png_sha256": "4f59a17772c2931bb0b655365e40f6bf054d6a89b358121885434a85ddcce7cb",
+      "png_sha256": "51f41d306f75eb7a646041214926de667acb64bee60e49f417f4ae66f8444eec",
       "reading_order": [
         "44 fixed. One needs a phone.",
         "It needs a real phone screenshot. We cannot fake that one.",
-        "BUILD LOG",
+        "ZS BUILD LOG",
         "05/06"
       ],
       "width": 1080
@@ -90,53 +90,53 @@
       "height": 1350,
       "index": 6,
       "kind": "slide",
-      "png_sha256": "d5a7633ce1fc4e8f1896c07805cc1ba82f75659e1d3d56bc9c645e3b41f439a4",
+      "png_sha256": "b92783598882a26089f44eabfb21b1c7fb9a842c3466ca67d625bdb46b034e2d",
       "reading_order": [
         "What would you ask a second AI to check in your work?",
-        "BUILD LOG",
+        "ZS BUILD LOG",
         "06/06"
       ],
       "width": 1080
     },
     {
-      "alt": "Near-black vertical cover with a faint violet glow at the lower right. At the top left, a small grey monospace label in capitals reads SECOND AI REVIEW, with a thin line under it. Below, a huge violet italic serif 45 on its own line, and under it two lines of large pale serif text: problems, then found. Near the bottom, a thin line, and under it a small violet monospace label in capitals reads BUILD LOG.",
+      "alt": "Near-black vertical cover with a faint violet glow at the lower right. At the top left, a small grey monospace label in capitals reads SECOND AI REVIEW, with a thin line under it. Below, a huge violet italic serif 45 on its own line, and under it two lines of large pale serif text: problems, then found. Near the bottom, a thin line, and under it a small violet monospace label in capitals reads ZS BUILD LOG.",
       "file": "cover-01.png",
       "height": 1920,
       "index": 1,
       "kind": "cover",
-      "png_sha256": "417e04d853d705b957b0520e23efe5163b32f6f203de699122704470700973d0",
+      "png_sha256": "b8e65dac291b5e51f19cd533ee3aef37e8498187195ea9c5fcdb20d88ccf5a62",
       "reading_order": [
         "SECOND AI REVIEW",
         "45 problems found",
-        "BUILD LOG"
+        "ZS BUILD LOG"
       ],
       "width": 1080
     },
     {
-      "alt": "Near-black vertical cover with a faint violet glow at the lower right. At the top left, a small grey monospace label in capitals reads SECOND AI REVIEW, with a thin line under it. Below, a huge violet italic serif 20 on its own line, and under it three lines of large pale serif text: of 45 problems, then could break, then the build. Near the bottom, a thin line, and under it a small violet monospace label in capitals reads BUILD LOG.",
+      "alt": "Near-black vertical cover with a faint violet glow at the lower right. At the top left, a small grey monospace label in capitals reads SECOND AI REVIEW, with a thin line under it. Below, a huge violet italic serif 20 on its own line, and under it three lines of large pale serif text: of 45 problems, then could break, then the build. Near the bottom, a thin line, and under it a small violet monospace label in capitals reads ZS BUILD LOG.",
       "file": "cover-02.png",
       "height": 1920,
       "index": 2,
       "kind": "cover",
-      "png_sha256": "b4e75839d0d3373c9c220ebd70ddae8e6bd625e8e1da12a5e1db31b160f238f9",
+      "png_sha256": "1790fd508f5ecd5fe03953d16be1c259d5a8258b50b02dc446bb9b77f099e35f",
       "reading_order": [
         "SECOND AI REVIEW",
         "20 of 45 problems could break the build",
-        "BUILD LOG"
+        "ZS BUILD LOG"
       ],
       "width": 1080
     },
     {
-      "alt": "Near-black vertical cover with a faint violet glow. At the top left, a small grey monospace label in capitals reads SECOND AI REVIEW, with a thin line under it. Three lines of very large pale serif text read: One fix, needs a, phone, with the word phone in violet italic. At the lower right, the plain outline of a smartphone drawn in glowing violet, with a small round button at its base. Near the bottom, a thin line, and under it a small violet monospace label in capitals reads BUILD LOG.",
+      "alt": "Near-black vertical cover with a faint violet glow. At the top left, a small grey monospace label in capitals reads SECOND AI REVIEW, with a thin line under it. Three lines of very large pale serif text read: One fix, needs a, phone, with the word phone in violet italic. At the lower right, the plain outline of a smartphone drawn in glowing violet, with a small round button at its base. Near the bottom, a thin line, and under it a small violet monospace label in capitals reads ZS BUILD LOG.",
       "file": "cover-03.png",
       "height": 1920,
       "index": 3,
       "kind": "cover",
-      "png_sha256": "c40049e92df0ff1ea3a75b4bc6d5d643af29e443c4446b1c9da73e66ce2b9c24",
+      "png_sha256": "ea6a9d92213086b6dc6a239198b172da3acaaef3d6bb15e5edf825a0c6277947",
       "reading_order": [
         "SECOND AI REVIEW",
         "One fix needs a phone",
-        "BUILD LOG"
+        "ZS BUILD LOG"
       ],
       "width": 1080
     }

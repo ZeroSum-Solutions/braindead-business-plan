@@ -8,385 +8,469 @@
     "crm-booking-inside-tools-you-already-use": {
       "claims": [
         {
-          "claim": "Zero Sum Solutions, a business systems studio in Los Angeles, fixes the costliest workflow in an established business inside the software the business already pays for.",
+          "claim": "Zero Sum Solutions, a business systems studio in Los Angeles, sets up one intake for enquiries, a discovery-call booking link and proposal reminders.",
           "id": "C1",
-          "jev_p_supported": 0.9,
+          "jev_p_supported": 0.86,
           "problems": [],
           "sol": {
             "id": "C1",
-            "reason": "E1 states the location, workflow focus and existing-software approach; E2 establishes both names.",
-            "verdict": "supported"
-          },
-          "unsourced": false
-        },
-        {
-          "claim": "Its page for small agencies starts with one intake for enquiries, a discovery-call booking link and proposal reminders.",
-          "id": "C2",
-          "jev_p_supported": 0.82,
-          "problems": [],
-          "sol": {
-            "id": "C2",
-            "reason": "E3 lists all three starting elements; E4 identifies small agencies as the audience.",
+            "reason": "The quotes establish the studio's name, Los Angeles location and all three services.",
             "verdict": "supported"
           },
           "unsourced": false
         },
         {
           "claim": "The work happens inside the tools you already pay for: your CRM, your email and calendar, and the forms on your website.",
-          "id": "C3",
+          "id": "C2",
           "jev_p_supported": 0.94,
           "problems": [],
           "sol": {
+            "id": "C2",
+            "reason": "The quote names the existing CRM, email, calendar and website forms.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "It starts with three things.",
+          "id": "C3",
+          "jev_p_supported": 0.65,
+          "problems": [],
+          "sol": {
             "id": "C3",
-            "reason": "E5 explicitly names the existing CRM, email, calendar and website forms.",
-            "verdict": "supported"
-          },
-          "unsourced": false
-        },
-        {
-          "claim": "Its list of who it works with names jewelers, ceramics and craft studios, gyms and fitness studios and small agencies.",
-          "id": "C4",
-          "jev_p_supported": 0.84,
-          "problems": [],
-          "sol": {
-            "id": "C4",
-            "reason": "E6 lists all four named business groups.",
-            "verdict": "supported"
-          },
-          "unsourced": false
-        },
-        {
-          "claim": "Zero Sum is Devin Wiggins, one person accountable from the first call to the handover.",
-          "id": "C5",
-          "jev_p_supported": 0.64,
-          "problems": [],
-          "sol": {
-            "id": "C5",
-            "reason": "E7 explicitly identifies Devin Wiggins and his accountability from first call through handover.",
-            "verdict": "supported"
-          },
-          "unsourced": false
-        },
-        {
-          "claim": "For a small agency it starts with three things.",
-          "id": "C6",
-          "jev_p_supported": 0.81,
-          "problems": [],
-          "sol": {
-            "id": "C6",
-            "reason": "E3 lists three starting elements, and E4 establishes the small-agency context.",
+            "reason": "The quote lists three starting items.",
             "verdict": "supported"
           },
           "unsourced": false
         },
         {
           "claim": "Form, email and LinkedIn enquiries land in one record, with an owner for each.",
-          "id": "C7",
+          "id": "C4",
           "jev_p_supported": 0.94,
           "problems": [],
           "sol": {
-            "id": "C7",
-            "reason": "E8 states the same enquiry sources, shared record and ownership.",
+            "id": "C4",
+            "reason": "The quote states the same enquiry sources, shared record and ownership.",
             "verdict": "supported"
           },
           "unsourced": false
         },
         {
           "claim": "A booking link for discovery calls writes each call to the same record.",
-          "id": "C8",
+          "id": "C5",
           "jev_p_supported": 0.74,
           "problems": [],
           "sol": {
-            "id": "C8",
-            "reason": "E9 describes discovery-call booking that writes the call to the same record.",
+            "id": "C5",
+            "reason": "The quote says the discovery-call booking link writes the call to the same record.",
             "verdict": "supported"
           },
           "unsourced": false
         },
         {
           "claim": "Each open proposal has a next step and a date, and its owner is reminded when it comes due.",
-          "id": "C9",
+          "id": "C6",
           "jev_p_supported": 0.85,
           "problems": [],
           "sol": {
+            "id": "C6",
+            "reason": "The quote confirms each open proposal's next step, date and owner reminder.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "You start with a free 30-minute call with Devin.",
+          "id": "C7",
+          "jev_p_supported": 0.97,
+          "problems": [],
+          "sol": {
+            "id": "C7",
+            "reason": "Step 1 explicitly offers a free, 30-minute call with Devin.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "A read-only check follows: five hours on your own systems, with a live sample, a written go or no-go and a fixed quote.",
+          "id": "C8",
+          "jev_p_supported": 0.78,
+          "problems": [],
+          "sol": {
+            "id": "C8",
+            "reason": "Step 2 confirms five read-only hours on the client's systems, a live sample, written decision and fixed quote.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "Next comes the build, after you and Devin agree the tests the workflow must pass.",
+          "id": "C9",
+          "jev_p_supported": 0.73,
+          "problems": [],
+          "sol": {
             "id": "C9",
-            "reason": "E10 explicitly states the next step, date and reminder to the owner.",
+            "reason": "Step 3 is the build; the quote requires agreeing workflow tests with Devin beforehand.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "Then comes acceptance, with 30 days of defect correction afterwards.",
+          "id": "C10",
+          "jev_p_supported": 0.76,
+          "problems": [],
+          "sol": {
+            "id": "C10",
+            "reason": "Step 4 is acceptance, followed by 30 days of defect correction.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "You then approve the next milestone, keep it running with monthly support, or stop.",
+          "id": "C11",
+          "jev_p_supported": 0.57,
+          "problems": [],
+          "sol": {
+            "id": "C11",
+            "reason": "Step 5 explicitly lists approving the next milestone, monthly support or stopping.",
             "verdict": "supported"
           },
           "unsourced": false
         },
         {
           "claim": "The aim is a working first workflow within four weeks.",
-          "id": "C10",
+          "id": "C12",
           "jev_p_supported": 0.91,
           "problems": [],
           "sol": {
-            "id": "C10",
-            "reason": "E11 states the four-week aim, preserving its qualification as an aim.",
+            "id": "C12",
+            "reason": "The quote states the same four-week aim without guaranteeing it.",
             "verdict": "supported"
           },
           "unsourced": false
         },
         {
           "claim": "Dates depend on access to your systems and are set in your quote.",
-          "id": "C11",
+          "id": "C13",
           "jev_p_supported": 0.95,
           "problems": [],
           "sol": {
-            "id": "C11",
-            "reason": "E12 states both the access dependency and dates being set in the quote.",
+            "id": "C13",
+            "reason": "The quote explicitly ties dates to system access and the quote.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "Every project gets a fixed quote before work starts.",
+          "id": "C14",
+          "jev_p_supported": 0.92,
+          "problems": [],
+          "sol": {
+            "id": "C14",
+            "reason": "The quote states that every project receives a fixed quote before work starts.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "The read-only check is paid at signing and counts toward the fee.",
+          "id": "C15",
+          "jev_p_supported": 0.86,
+          "problems": [],
+          "sol": {
+            "id": "C15",
+            "reason": "The quotes establish payment at signing for the read-only check and credit toward the fee.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "Hosting, model usage and software are billed at cost and disclosed before signing.",
+          "id": "C16",
+          "jev_p_supported": 0.97,
+          "problems": [],
+          "sol": {
+            "id": "C16",
+            "reason": "The quote confirms all three costs are billed at cost and disclosed before signing.",
             "verdict": "supported"
           },
           "unsourced": false
         },
         {
           "claim": "You do not have to change software.",
-          "id": "C12",
+          "id": "C17",
           "jev_p_supported": 0.87,
           "problems": [],
           "sol": {
-            "id": "C12",
-            "reason": "E13 explicitly answers that changing software is unnecessary.",
+            "id": "C17",
+            "reason": "The quote explicitly answers that changing software is unnecessary.",
             "verdict": "supported"
           },
           "unsourced": false
         },
         {
-          "claim": "The work happens inside the tools you already pay for.",
-          "id": "C13",
+          "claim": "There is no new system for your team to learn first.",
+          "id": "C18",
           "jev_p_supported": 0.97,
           "problems": [],
           "sol": {
-            "id": "C13",
-            "reason": "E14 states the same existing-tools approach.",
+            "id": "C18",
+            "reason": "The quote states the same absence of a new system to learn first.",
             "verdict": "supported"
           },
           "unsourced": false
         },
         {
-          "claim": "If one of them will not allow outside access, the read-only check finds that out before any build starts.",
-          "id": "C14",
-          "jev_p_supported": 0.91,
+          "claim": "If one of the tools will not allow outside access, the read-only check finds that out before any build starts.",
+          "id": "C19",
+          "jev_p_supported": 0.9,
           "problems": [],
           "sol": {
-            "id": "C14",
-            "reason": "E15 states the same access condition and check before building.",
+            "id": "C19",
+            "reason": "The quote explicitly says the read-only check detects blocked outside access before building.",
             "verdict": "supported"
           },
           "unsourced": false
         },
         {
           "claim": "Read-only access comes first, and write access comes only for a build you approved.",
-          "id": "C15",
-          "jev_p_supported": 0.96,
-          "problems": [],
-          "sol": {
-            "id": "C15",
-            "reason": "E16 explicitly establishes read-only access first and write access only for an approved build.",
-            "verdict": "supported"
-          },
-          "unsourced": false
-        },
-        {
-          "claim": "Zero Sum says there is no new system for your team to learn first.",
-          "id": "C16",
-          "jev_p_supported": 0.9,
-          "problems": [],
-          "sol": {
-            "id": "C16",
-            "reason": "E17 contains the statement attributed to Zero Sum.",
-            "verdict": "supported"
-          },
-          "unsourced": false
-        },
-        {
-          "claim": "One way to start is a free 30-minute call with Devin.",
-          "id": "C17",
-          "jev_p_supported": 0.63,
-          "problems": [],
-          "sol": {
-            "id": "C17",
-            "reason": "E18 establishes a free 30-minute starting call; E19 names Devin.",
-            "verdict": "supported"
-          },
-          "unsourced": false
-        },
-        {
-          "claim": "No purchase is required.",
-          "id": "C18",
-          "jev_p_supported": 0.96,
-          "problems": [],
-          "sol": {
-            "id": "C18",
-            "reason": "E20 explicitly states that no purchase is required.",
-            "verdict": "supported"
-          },
-          "unsourced": false
-        },
-        {
-          "claim": "You leave with a suggested first step, or a plain answer that it is not a fit.",
-          "id": "C19",
-          "jev_p_supported": 0.81,
-          "problems": [],
-          "sol": {
-            "id": "C19",
-            "reason": "E21 and E22 together state both possible outcomes.",
-            "verdict": "supported"
-          },
-          "unsourced": false
-        },
-        {
-          "claim": "Step 1 of the work is a paid read-only check: five hours on your own systems, a live sample, a written go or no-go and a fixed quote.",
           "id": "C20",
-          "jev_p_supported": 0.85,
+          "jev_p_supported": 0.96,
           "problems": [],
           "sol": {
             "id": "C20",
-            "reason": "E23 establishes the paid first step, five hours, own systems, live sample, written decision and fixed quote.",
+            "reason": "The quote confirms read-only access first and write access only for an approved build.",
             "verdict": "supported"
           },
           "unsourced": false
         },
         {
-          "claim": "You approve each step before it starts.",
+          "claim": "It is for owner-led agencies and studios.",
           "id": "C21",
-          "jev_p_supported": 0.97,
+          "jev_p_supported": 0.68,
           "problems": [],
           "sol": {
             "id": "C21",
-            "reason": "E24 states the same approval requirement before each step.",
+            "reason": "The quote lists owner-led agencies and studios among the intended audiences.",
             "verdict": "supported"
           },
           "unsourced": false
         },
         {
-          "claim": "Before building, you and Devin agree the tests the workflow must pass.",
+          "claim": "It is not for a business that wants to replace all its software at once.",
           "id": "C22",
-          "jev_p_supported": 0.93,
+          "jev_p_supported": 0.94,
           "problems": [],
           "sol": {
             "id": "C22",
-            "reason": "E25 states that the client and Devin agree required tests before building.",
+            "reason": "The quote explicitly excludes businesses wanting to replace all their software at once.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "It is not for a business that wants a fixed price for the whole business before anyone has looked at it.",
+          "id": "C23",
+          "jev_p_supported": 0.98,
+          "problems": [],
+          "sol": {
+            "id": "C23",
+            "reason": "The quote explicitly excludes wanting a whole-business fixed price before inspection.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "Zero Sum is Devin Wiggins, one person accountable from the first call to the handover.",
+          "id": "C24",
+          "jev_p_supported": 0.64,
+          "problems": [],
+          "sol": {
+            "id": "C24",
+            "reason": "The quote names Devin Wiggins and states his accountability from first call through handover.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "Devin scopes, builds and tests each project.",
+          "id": "C25",
+          "jev_p_supported": 0.98,
+          "problems": [],
+          "sol": {
+            "id": "C25",
+            "reason": "The quote explicitly says Devin scopes, builds and tests each project.",
             "verdict": "supported"
           },
           "unsourced": false
         },
         {
           "claim": "AI agents do parts of the build; Devin checks the result before you see it, and you approve what ships.",
-          "id": "C23",
+          "id": "C26",
           "jev_p_supported": 0.96,
           "problems": [],
           "sol": {
-            "id": "C23",
-            "reason": "E26 states the same agent involvement, Devin review and client approval.",
+            "id": "C26",
+            "reason": "The quote confirms agent involvement, Devin's checks before client viewing and client approval of what ships.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "You talk to Devin, who does the work.",
+          "id": "C27",
+          "jev_p_supported": 0.96,
+          "problems": [],
+          "sol": {
+            "id": "C27",
+            "reason": "The quote explicitly says clients talk to Devin, who does the work.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "There are two exits.",
+          "id": "C28",
+          "jev_p_supported": 0.97,
+          "problems": [],
+          "sol": {
+            "id": "C28",
+            "reason": "The quote explicitly states there are two exits.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "If your software blocks access during the check, the work stops there and you get the reason in writing.",
+          "id": "C29",
+          "jev_p_supported": 0.94,
+          "problems": [],
+          "sol": {
+            "id": "C29",
+            "reason": "The quote confirms work stops if access is blocked during the check, with the reason provided in writing.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "If the build fails the tests you agreed, Devin has 10 business days to fix it; if it still fails, that milestone's fee is refunded.",
+          "id": "C30",
+          "jev_p_supported": 0.97,
+          "problems": [],
+          "sol": {
+            "id": "C30",
+            "reason": "The quote confirms the agreed tests, 10-business-day correction period and milestone-fee refund if failure persists.",
             "verdict": "supported"
           },
           "unsourced": false
         },
         {
           "claim": "[schema] name: the studio's own structured data names it Zero Sum Solutions, also called Zero Sum.",
-          "id": "C24",
+          "id": "C31",
           "jev_p_supported": 0.59,
           "problems": [],
           "sol": {
-            "id": "C24",
-            "reason": "E2 explicitly supplies Zero Sum Solutions as name and Zero Sum as alternateName.",
+            "id": "C31",
+            "reason": "The quoted structured data provides both the name and alternate name.",
             "verdict": "supported"
           },
           "unsourced": false
         },
         {
           "claim": "[schema] description: Zero Sum is a business systems studio in Los Angeles that fixes the costliest workflow in an established business first, inside the software the business already pays for.",
-          "id": "C25",
+          "id": "C32",
           "jev_p_supported": 0.88,
           "problems": [],
           "sol": {
-            "id": "C25",
-            "reason": "E1 states every fact included in the schema description.",
+            "id": "C32",
+            "reason": "The quote states the location, business type, workflow priority and use of existing paid software.",
             "verdict": "supported"
           },
           "unsourced": false
         },
         {
           "claim": "[schema] address: the studio's own structured data lists Los Angeles, region CA.",
-          "id": "C26",
+          "id": "C33",
           "jev_p_supported": 0.86,
           "problems": [],
           "sol": {
-            "id": "C26",
-            "reason": "E27 explicitly supplies Los Angeles as addressLocality and CA as addressRegion.",
+            "id": "C33",
+            "reason": "The quoted address fields explicitly list Los Angeles and CA.",
             "verdict": "supported"
           },
           "unsourced": false
         },
         {
           "claim": "[schema] founder: the studio's own page data names Devin Wiggins as its founder.",
-          "id": "C27",
+          "id": "C34",
           "jev_p_supported": 0.82,
           "problems": [],
           "sol": {
-            "id": "C27",
-            "reason": "E28 explicitly names Devin Wiggins in the founder field.",
+            "id": "C34",
+            "reason": "The quoted founder field explicitly names Devin Wiggins.",
             "verdict": "supported"
           },
           "unsourced": false
         },
         {
           "claim": "[schema] areaServed: the studio works in person across Southern California and remotely everywhere else.",
-          "id": "C28",
+          "id": "C35",
           "jev_p_supported": 0.8,
           "problems": [],
           "sol": {
-            "id": "C28",
-            "reason": "E29 explicitly states in-person coverage across Southern California and remote coverage everywhere else.",
+            "id": "C35",
+            "reason": "The quote states in-person service across Southern California and remote service everywhere else.",
             "verdict": "supported"
           },
           "unsourced": false
         },
         {
           "claim": "[schema] areaServed: the studio's own structured data names the United States as an area served.",
-          "id": "C29",
+          "id": "C36",
           "jev_p_supported": 0.57,
           "problems": [],
           "sol": {
-            "id": "C29",
-            "reason": "E30 explicitly names United States in the areaServed field.",
+            "id": "C36",
+            "reason": "The quoted areaServed field explicitly names the United States.",
             "verdict": "supported"
           },
           "unsourced": false
         },
         {
           "claim": "[schema] offer: Zero Sum offers a website audit that says what holds the site back, in the order to fix it.",
-          "id": "C30",
+          "id": "C37",
           "jev_p_supported": 0.68,
           "problems": [],
           "sol": {
-            "id": "C30",
-            "reason": "E31 describes the website audit and its ordered recommendations.",
+            "id": "C37",
+            "reason": "The quote offers a website audit identifying obstacles and their order of correction.",
             "verdict": "supported"
           },
           "unsourced": false
         },
         {
           "claim": "[schema] logo: https://zerosumsolutions.com/apple-icon.png returns HTTP 200 with content-type image/png.",
-          "id": "C31",
+          "id": "C38",
           "jev_p_supported": 0.83,
           "problems": [],
           "sol": {
-            "id": "C31",
-            "reason": "E32–E33 confirm the URL, HTTP 200 and PNG content type. A person must confirm the image is the studio's logo.",
+            "id": "C38",
+            "reason": "The evidence confirms the URL, HTTP status and PNG content type. A person must confirm the image is the studio's logo.",
             "verdict": "supported"
           },
           "unsourced": false
         },
         {
           "claim": "[schema] sameAs: the GitHub organization page at https://github.com/ZeroSum-Solutions lists Website: https://zerosumsolutions.com.",
-          "id": "C32",
+          "id": "C39",
           "jev_p_supported": 0.68,
           "problems": [],
           "sol": {
-            "id": "C32",
-            "reason": "E34–E35 support the GitHub URL and website listing. A person must confirm organizational identity before using sameAs.",
+            "id": "C39",
+            "reason": "The evidence confirms the GitHub page lists the studio website. A person must confirm organizational identity before using sameAs.",
             "verdict": "supported"
           },
           "unsourced": false
@@ -398,13 +482,13 @@
     "fix-costliest-workflow-with-software-you-pay-for": {
       "claims": [
         {
-          "claim": "Zero Sum fixes one costly workflow at a time, inside the tools you already have, with no rip and replace.",
+          "claim": "Fix one workflow at a time, inside the tools you already have, with no rip and replace.",
           "id": "C1",
-          "jev_p_supported": 0.52,
+          "jev_p_supported": 0.94,
           "problems": [],
           "sol": {
             "id": "C1",
-            "reason": "E1 states the workflow focus, use of existing tools, and no replacement.",
+            "reason": "E1 explicitly supports one workflow at a time, existing tools, and no rip and replace.",
             "verdict": "supported"
           },
           "unsourced": false
@@ -416,307 +500,487 @@
           "problems": [],
           "sol": {
             "id": "C2",
-            "reason": "E2 gives the studio type and location; E3 establishes Zero Sum Solutions and Zero Sum as names.",
+            "reason": "E2 states the studio type and location; E3 establishes both names.",
             "verdict": "supported"
           },
           "unsourced": false
         },
         {
-          "claim": "Read-only access comes first, you and Devin agree the tests before anything is built, and you approve each milestone before it starts.",
+          "claim": "Most established businesses already pay for good software, and the work falls in the gaps between it.",
           "id": "C3",
-          "jev_p_supported": 0.94,
+          "jev_p_supported": 0.91,
           "problems": [],
           "sol": {
             "id": "C3",
-            "reason": "E4 explicitly states all three access, testing, and milestone approval conditions.",
+            "reason": "E4 explicitly states both facts.",
             "verdict": "supported"
           },
           "unsourced": false
         },
         {
-          "claim": "The tools it works inside include point of sale, scheduling and booking, CRM, accounting and e-commerce.",
+          "claim": "An enquiry arrives on Friday afternoon, and nobody answers it until Tuesday.",
           "id": "C4",
-          "jev_p_supported": 0.7,
+          "jev_p_supported": 0.92,
           "problems": [],
           "sol": {
             "id": "C4",
-            "reason": "E5 lists every tool category named in the claim.",
+            "reason": "E5 states the same arrival and response timing.",
             "verdict": "supported"
           },
           "unsourced": false
         },
         {
-          "claim": "Zero Sum says the work falls in the gaps between good software.",
+          "claim": "Bookings live in one app and invoices in another.",
           "id": "C5",
-          "jev_p_supported": 0.67,
+          "jev_p_supported": 0.98,
           "problems": [],
           "sol": {
             "id": "C5",
-            "reason": "E6 states that the work falls in gaps between good software.",
+            "reason": "E6 explicitly places bookings and invoices in different apps.",
             "verdict": "supported"
           },
           "unsourced": false
         },
         {
-          "claim": "It gives scenes in an owner's words.",
+          "claim": "Someone types them in twice.",
           "id": "C6",
-          "jev_p_supported": 0.67,
+          "jev_p_supported": 0.99,
           "problems": [],
           "sol": {
             "id": "C6",
-            "reason": "E7 explicitly describes scenes in an owner's words.",
-            "verdict": "supported"
-          },
-          "unsourced": false
-        },
-        {
-          "claim": "An enquiry arrives on Friday afternoon and nobody answers it until Tuesday.",
-          "id": "C7",
-          "jev_p_supported": 0.96,
-          "problems": [],
-          "sol": {
-            "id": "C7",
-            "reason": "E8 states the Friday afternoon arrival and Tuesday response.",
-            "verdict": "supported"
-          },
-          "unsourced": false
-        },
-        {
-          "claim": "Bookings live in one app and invoices in another, so someone types them in twice.",
-          "id": "C8",
-          "jev_p_supported": 0.87,
-          "problems": [],
-          "sol": {
-            "id": "C8",
-            "reason": "E9 describes bookings and invoices in separate apps with duplicate manual entry.",
+            "reason": "E6 states this verbatim.",
             "verdict": "supported"
           },
           "unsourced": false
         },
         {
           "claim": "Only one person knows how the month-end report gets made.",
-          "id": "C9",
+          "id": "C7",
           "jev_p_supported": 0.97,
           "problems": [],
           "sol": {
-            "id": "C9",
-            "reason": "E10 states the claim verbatim.",
+            "id": "C7",
+            "reason": "E7 states this verbatim.",
             "verdict": "supported"
           },
           "unsourced": false
         },
         {
-          "claim": "Zero Sum says most established businesses already pay for good software.",
+          "claim": "The automation someone set up last year stopped working, and nobody is sure when.",
+          "id": "C8",
+          "jev_p_supported": 0.98,
+          "problems": [],
+          "sol": {
+            "id": "C8",
+            "reason": "E8 supports the setup timing, failure, and uncertainty about when it stopped.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "There are five steps, and access is checked before any promise.",
+          "id": "C9",
+          "jev_p_supported": 0.62,
+          "problems": [],
+          "sol": {
+            "id": "C9",
+            "reason": "E9 explicitly states five steps and access checked before any promise.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "Every project gets a fixed quote before work starts, and the read-only check ends with a written go or no-go.",
           "id": "C10",
-          "jev_p_supported": 0.94,
+          "jev_p_supported": 0.84,
           "problems": [],
           "sol": {
             "id": "C10",
-            "reason": "E11 states exactly the proposition attributed to Zero Sum.",
+            "reason": "E11 supports the fixed quote before work; E10 supports the written go or no-go from read-only work.",
             "verdict": "supported"
           },
           "unsourced": false
         },
         {
-          "claim": "Access is checked before any promise is made.",
+          "claim": "You and Devin agree the tests the workflow must pass before it is built.",
           "id": "C11",
-          "jev_p_supported": 0.66,
+          "jev_p_supported": 0.91,
           "problems": [],
           "sol": {
             "id": "C11",
-            "reason": "E12 explicitly places access checking before any promise.",
+            "reason": "E12 explicitly supports agreeing the tests with Devin before building.",
             "verdict": "supported"
           },
           "unsourced": false
         },
         {
-          "claim": "The check is five hours of read-only work on your own systems, with a live sample.",
+          "claim": "You approve each step before it starts.",
           "id": "C12",
-          "jev_p_supported": 0.66,
+          "jev_p_supported": 0.97,
           "problems": [],
           "sol": {
             "id": "C12",
-            "reason": "E13 specifies five hours, read-only work, the customer's systems, and a live sample.",
+            "reason": "E13 states this verbatim.",
             "verdict": "supported"
           },
           "unsourced": false
         },
         {
-          "claim": "You get a written go or no-go and a fixed quote.",
+          "claim": "You start with a free 30-minute call with Devin.",
           "id": "C13",
-          "jev_p_supported": 0.95,
+          "jev_p_supported": 0.97,
           "problems": [],
           "sol": {
             "id": "C13",
-            "reason": "E14 explicitly promises a written go or no-go and a fixed quote.",
+            "reason": "E14 identifies the first step as a free, 30-minute call with Devin.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "A read-only check follows: five hours on your own systems, with a live sample, a written go or no-go and a fixed quote.",
+          "id": "C14",
+          "jev_p_supported": 0.78,
+          "problems": [],
+          "sol": {
+            "id": "C14",
+            "reason": "E15 identifies the second step; E10 supports its duration, access, live sample, written decision, and fixed quote.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "Next comes the build, after you and Devin agree the tests the workflow must pass.",
+          "id": "C15",
+          "jev_p_supported": 0.73,
+          "problems": [],
+          "sol": {
+            "id": "C15",
+            "reason": "E16 identifies build as step three; E12 states tests are agreed before building.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "Then comes acceptance: if the tests still fail after 10 business days of fixes, that milestone's fee is refunded.",
+          "id": "C16",
+          "jev_p_supported": 0.87,
+          "problems": [],
+          "sol": {
+            "id": "C16",
+            "reason": "E17 identifies acceptance as step four; E18 explicitly supports the refund condition and 10-business-day period.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "You then approve the next milestone, keep it running with monthly support, or stop.",
+          "id": "C17",
+          "jev_p_supported": 0.57,
+          "problems": [],
+          "sol": {
+            "id": "C17",
+            "reason": "E19 identifies the next step; E20 explicitly supports all three choices.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "Zero Sum looks before it touches.",
+          "id": "C18",
+          "jev_p_supported": 0.98,
+          "problems": [],
+          "sol": {
+            "id": "C18",
+            "reason": "E21 states this verbatim.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "Read-only access comes first, and write access comes only for a build you approved.",
+          "id": "C19",
+          "jev_p_supported": 0.96,
+          "problems": [],
+          "sol": {
+            "id": "C19",
+            "reason": "E22 explicitly supports read-only access first and write access only for an approved build.",
             "verdict": "supported"
           },
           "unsourced": false
         },
         {
           "claim": "If your software blocks access during the check, the work stops there and you get the reason in writing.",
-          "id": "C14",
+          "id": "C20",
           "jev_p_supported": 0.94,
           "problems": [],
           "sol": {
-            "id": "C14",
-            "reason": "E15 states the access-blocking condition, work stoppage, and written explanation.",
+            "id": "C20",
+            "reason": "E23 states the condition, stopping point, and written explanation verbatim.",
             "verdict": "supported"
           },
           "unsourced": false
         },
         {
-          "claim": "Zero Sum looks before it touches, and write access comes later, only for a build you approved.",
-          "id": "C15",
+          "claim": "The proposal says what Zero Sum can see.",
+          "id": "C21",
+          "jev_p_supported": 0.95,
+          "problems": [],
+          "sol": {
+            "id": "C21",
+            "reason": "E24 states this verbatim.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "The aim is a working first workflow within four weeks.",
+          "id": "C22",
           "jev_p_supported": 0.91,
           "problems": [],
           "sol": {
-            "id": "C15",
-            "reason": "E16 states that inspection precedes changes and write access requires an approved build.",
+            "id": "C22",
+            "reason": "E25 states the same aim and four-week timeframe.",
             "verdict": "supported"
           },
           "unsourced": false
         },
         {
-          "claim": "If you want to replace all your software at once, or want a fixed price for the whole business before anyone has looked at it, Zero Sum is not the right fit.",
-          "id": "C16",
-          "jev_p_supported": 0.82,
+          "claim": "Dates depend on access to your systems and are set in your quote.",
+          "id": "C23",
+          "jev_p_supported": 0.95,
           "problems": [],
           "sol": {
-            "id": "C16",
-            "reason": "E17 states both conditions that make Zero Sum an unsuitable fit.",
+            "id": "C23",
+            "reason": "E26 states this verbatim.",
             "verdict": "supported"
           },
           "unsourced": false
         },
         {
-          "claim": "If your software will not allow outside access, the feasibility check finds that out before any build starts.",
-          "id": "C17",
-          "jev_p_supported": 0.87,
+          "claim": "Every project gets a fixed quote before work starts.",
+          "id": "C24",
+          "jev_p_supported": 0.92,
           "problems": [],
           "sol": {
-            "id": "C17",
-            "reason": "E18 states the claim verbatim, including discovering access restrictions before any build starts.",
+            "id": "C24",
+            "reason": "E11 states this verbatim.",
             "verdict": "supported"
           },
           "unsourced": false
         },
         {
-          "claim": "Zero Sum does not limit itself to certain industries, because the work starts from a workflow and the software behind it.",
-          "id": "C18",
-          "jev_p_supported": 0.68,
+          "claim": "The read-only check is paid at signing and counts toward the fee.",
+          "id": "C25",
+          "jev_p_supported": 0.86,
           "problems": [],
           "sol": {
-            "id": "C18",
-            "reason": "E19 rejects industry restrictions and explains that work starts from workflows and their software.",
+            "id": "C25",
+            "reason": "E27 supports payment at signing; E28 explicitly says the read-only check counts toward the fee.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "Hosting, model usage and software are billed at cost and disclosed before signing.",
+          "id": "C26",
+          "jev_p_supported": 0.97,
+          "problems": [],
+          "sol": {
+            "id": "C26",
+            "reason": "E29 states the listed costs, at-cost billing, and disclosure timing verbatim.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "Zero Sum fixes the costliest workflow in an established business first, inside the software the business already pays for.",
+          "id": "C27",
+          "jev_p_supported": 0.92,
+          "problems": [],
+          "sol": {
+            "id": "C27",
+            "reason": "E2 explicitly supports every stated fact.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "It is not a fit if you want to replace all your software at once.",
+          "id": "C28",
+          "jev_p_supported": 0.97,
+          "problems": [],
+          "sol": {
+            "id": "C28",
+            "reason": "E30 explicitly identifies replacing all software at once as unsuitable.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "It is not a fit if you want a fixed price for the whole business before anyone has looked at it.",
+          "id": "C29",
+          "jev_p_supported": 0.98,
+          "problems": [],
+          "sol": {
+            "id": "C29",
+            "reason": "E30 explicitly identifies this pricing expectation before inspection as unsuitable.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "Zero Sum is Devin Wiggins, one person accountable from the first call to the handover.",
+          "id": "C30",
+          "jev_p_supported": 0.64,
+          "problems": [],
+          "sol": {
+            "id": "C30",
+            "reason": "E31 explicitly supports Devin's identity and accountability from first call to handover.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "Devin scopes, builds and tests each project.",
+          "id": "C31",
+          "jev_p_supported": 0.98,
+          "problems": [],
+          "sol": {
+            "id": "C31",
+            "reason": "E32 states this verbatim.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "AI agents do parts of the build; Devin checks the result before you see it, and you approve what ships.",
+          "id": "C32",
+          "jev_p_supported": 0.96,
+          "problems": [],
+          "sol": {
+            "id": "C32",
+            "reason": "E33 explicitly supports agent involvement, Devin's review, and customer approval of what ships.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "You talk to Devin, who does the work.",
+          "id": "C33",
+          "jev_p_supported": 0.96,
+          "problems": [],
+          "sol": {
+            "id": "C33",
+            "reason": "E34 explicitly supports speaking with Devin and his doing the work.",
             "verdict": "supported"
           },
           "unsourced": false
         },
         {
           "claim": "[schema] name: the studio's own structured data names it Zero Sum Solutions, also called Zero Sum.",
-          "id": "C19",
+          "id": "C34",
           "jev_p_supported": 0.59,
           "problems": [],
           "sol": {
-            "id": "C19",
-            "reason": "E3 explicitly supplies both the name and alternateName.",
+            "id": "C34",
+            "reason": "E3 explicitly provides Zero Sum Solutions as name and Zero Sum as alternateName.",
             "verdict": "supported"
           },
           "unsourced": false
         },
         {
           "claim": "[schema] description: Zero Sum is a business systems studio in Los Angeles that fixes the costliest workflow in an established business first, inside the software the business already pays for.",
-          "id": "C20",
+          "id": "C35",
           "jev_p_supported": 0.88,
           "problems": [],
           "sol": {
-            "id": "C20",
-            "reason": "E2 supplies every element of the description, including location, workflow priority, and existing software.",
+            "id": "C35",
+            "reason": "E2 explicitly supports the entire description.",
             "verdict": "supported"
           },
           "unsourced": false
         },
         {
           "claim": "[schema] address: the studio's own structured data lists Los Angeles, region CA.",
-          "id": "C21",
+          "id": "C36",
           "jev_p_supported": 0.86,
           "problems": [],
           "sol": {
-            "id": "C21",
-            "reason": "E20 explicitly lists Los Angeles as addressLocality and CA as addressRegion.",
+            "id": "C36",
+            "reason": "E35 explicitly lists Los Angeles as addressLocality and CA as addressRegion.",
             "verdict": "supported"
           },
           "unsourced": false
         },
         {
           "claim": "[schema] founder: the studio's own page data names Devin Wiggins as its founder.",
-          "id": "C22",
+          "id": "C37",
           "jev_p_supported": 0.82,
           "problems": [],
           "sol": {
-            "id": "C22",
-            "reason": "E21 explicitly names Devin Wiggins in the founder field; E22 corroborates his connection to Zero Sum.",
+            "id": "C37",
+            "reason": "E36 explicitly names Devin Wiggins in the founder field.",
             "verdict": "supported"
           },
           "unsourced": false
         },
         {
           "claim": "[schema] areaServed: the studio works in person across Southern California and remotely everywhere else.",
-          "id": "C23",
+          "id": "C38",
           "jev_p_supported": 0.8,
           "problems": [],
           "sol": {
-            "id": "C23",
-            "reason": "E23 states both the Southern California in-person coverage and remote coverage everywhere else.",
+            "id": "C38",
+            "reason": "E37 explicitly supports in-person service across Southern California and remote service everywhere else.",
             "verdict": "supported"
           },
           "unsourced": false
         },
         {
           "claim": "[schema] areaServed: the studio's own structured data names the United States as an area served.",
-          "id": "C24",
+          "id": "C39",
           "jev_p_supported": 0.57,
           "problems": [],
           "sol": {
-            "id": "C24",
-            "reason": "E24 explicitly names the United States in areaServed.",
+            "id": "C39",
+            "reason": "E38 explicitly names United States in the areaServed field.",
             "verdict": "supported"
           },
           "unsourced": false
         },
         {
           "claim": "[schema] offer: Zero Sum offers a website audit that says what holds the site back, in the order to fix it.",
-          "id": "C25",
+          "id": "C40",
           "jev_p_supported": 0.68,
           "problems": [],
           "sol": {
-            "id": "C25",
-            "reason": "E25 describes a website audit identifying obstacles and the order to fix them.",
+            "id": "C40",
+            "reason": "E39 explicitly describes the website audit and its prioritized findings.",
             "verdict": "supported"
           },
           "unsourced": false
         },
         {
           "claim": "[schema] logo: https://zerosumsolutions.com/apple-icon.png returns HTTP 200 with content-type image/png.",
-          "id": "C26",
+          "id": "C41",
           "jev_p_supported": 0.83,
           "problems": [],
           "sol": {
-            "id": "C26",
-            "reason": "E26 and E27 establish the URL, HTTP status, and content type. A person must confirm the image is the studio's logo.",
+            "id": "C41",
+            "reason": "E40 and E41 support the URL, HTTP status, and content type. A person must confirm the image is the studio's logo.",
             "verdict": "supported"
           },
           "unsourced": false
         },
         {
           "claim": "[schema] sameAs: the GitHub organization page at https://github.com/ZeroSum-Solutions lists Website: https://zerosumsolutions.com.",
-          "id": "C27",
+          "id": "C42",
           "jev_p_supported": 0.68,
           "problems": [],
           "sol": {
-            "id": "C27",
-            "reason": "E28 and E29 establish the GitHub page and listed website. A person must confirm organizational identity before using sameAs.",
+            "id": "C42",
+            "reason": "E42 and E43 support the GitHub URL and website listing. A person must confirm organizational identity before using sameAs.",
             "verdict": "supported"
           },
           "unsourced": false
@@ -728,313 +992,505 @@
     "jeweler-bridal-custom-enquiry-follow-up": {
       "claims": [
         {
-          "claim": "Zero Sum Solutions brings bridal and custom enquiries from DMs, email and your website form into one inbox, with a consult booking page and quote follow-up, inside the tools you already use.",
+          "claim": "Zero Sum Solutions, a business systems studio in Los Angeles, brings bridal and custom enquiries from DMs, email and your website form into one inbox, with a consult booking page and quote follow-up.",
           "id": "C1",
-          "jev_p_supported": 0.9,
+          "jev_p_supported": 0.72,
           "problems": [],
           "sol": {
             "id": "C1",
-            "reason": "E1 states the service exactly; E2 confirms Zero Sum Solutions and Zero Sum are alternate names.",
+            "reason": "The quotes establish the studio’s name, location, business type and every listed service.",
             "verdict": "supported"
           },
           "unsourced": false
         },
         {
-          "claim": "An open quote that goes quiet comes back to your list on a date you set.",
+          "claim": "The work happens inside the tools you already pay for: your online store, your point of sale, email and the social accounts your enquiries come from.",
           "id": "C2",
-          "jev_p_supported": 0.94,
+          "jev_p_supported": 0.85,
           "problems": [],
           "sol": {
             "id": "C2",
-            "reason": "E3 states the claim verbatim, including the user-set date.",
-            "verdict": "supported"
-          },
-          "unsourced": false
-        },
-        {
-          "claim": "Nothing chases a client without your say.",
-          "id": "C3",
-          "jev_p_supported": 0.94,
-          "problems": [],
-          "sol": {
-            "id": "C3",
-            "reason": "E4 states the approval promise verbatim.",
-            "verdict": "supported"
-          },
-          "unsourced": false
-        },
-        {
-          "claim": "DMs, email and the website form land in one place, with who answered and when.",
-          "id": "C4",
-          "jev_p_supported": 0.99,
-          "problems": [],
-          "sol": {
-            "id": "C4",
-            "reason": "E5 states the channels, shared destination and response tracking verbatim.",
-            "verdict": "supported"
-          },
-          "unsourced": false
-        },
-        {
-          "claim": "Zero Sum starts with one inbox for enquiries, a consult booking page and follow-up on open quotes.",
-          "id": "C5",
-          "jev_p_supported": 0.91,
-          "problems": [],
-          "sol": {
-            "id": "C5",
-            "reason": "E6 lists the same three starting components.",
+            "reason": "The quote lists the same existing tools and payment context.",
             "verdict": "supported"
           },
           "unsourced": false
         },
         {
           "claim": "A bridal or custom piece starts with one message.",
-          "id": "C6",
+          "id": "C3",
           "jev_p_supported": 0.97,
           "problems": [],
           "sol": {
-            "id": "C6",
-            "reason": "E7 states the claim verbatim.",
+            "id": "C3",
+            "reason": "The quote states this exactly.",
             "verdict": "supported"
           },
           "unsourced": false
         },
         {
           "claim": "It can arrive as an Instagram DM, an email or the form on your website.",
-          "id": "C7",
+          "id": "C4",
           "jev_p_supported": 0.84,
           "problems": [],
           "sol": {
-            "id": "C7",
-            "reason": "E8 states the same three enquiry channels verbatim.",
+            "id": "C4",
+            "reason": "The quote names all three enquiry channels.",
             "verdict": "supported"
           },
           "unsourced": false
         },
         {
           "claim": "Following each one to a consult and then to a quote depends on someone remembering.",
-          "id": "C8",
+          "id": "C5",
           "jev_p_supported": 0.92,
           "problems": [],
           "sol": {
-            "id": "C8",
-            "reason": "E9 states the claim verbatim.",
+            "id": "C5",
+            "reason": "The quote states the same dependence on someone remembering.",
             "verdict": "supported"
           },
           "unsourced": false
         },
         {
           "claim": "The ones that slip are the ones you never hear about.",
-          "id": "C9",
+          "id": "C6",
           "jev_p_supported": 0.97,
+          "problems": [],
+          "sol": {
+            "id": "C6",
+            "reason": "The quote states this exactly.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "A couple asks about a custom ring by DM on Saturday, and on Tuesday nobody is sure who answered.",
+          "id": "C7",
+          "jev_p_supported": 0.92,
+          "problems": [],
+          "sol": {
+            "id": "C7",
+            "reason": "The quote includes the couple, custom ring, DM and both named days.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "A quote goes out, the couple goes quiet, and nobody follows up, because nobody owns it.",
+          "id": "C8",
+          "jev_p_supported": 0.87,
+          "problems": [],
+          "sol": {
+            "id": "C8",
+            "reason": "The quote includes the unanswered quote and lack of ownership.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "It starts with three things.",
+          "id": "C9",
+          "jev_p_supported": 0.64,
           "problems": [],
           "sol": {
             "id": "C9",
-            "reason": "E10 states the claim verbatim.",
+            "reason": "The quote lists exactly three starting components.",
             "verdict": "supported"
           },
           "unsourced": false
         },
         {
-          "claim": "In one scene, a quote goes out, the couple goes quiet, and nobody follows up because nobody owns it.",
+          "claim": "DMs, email and the website form land in one place, with who answered and when.",
           "id": "C10",
-          "jev_p_supported": 0.89,
+          "jev_p_supported": 0.99,
           "problems": [],
           "sol": {
             "id": "C10",
-            "reason": "E11 describes the same sequence and reason for absent follow-up.",
+            "reason": "The quote includes all channels, one destination and response tracking.",
             "verdict": "supported"
           },
           "unsourced": false
         },
         {
-          "claim": "The consult booking page comes with a confirmation and a reminder before the visit.",
+          "claim": "A booking page for consults comes with a confirmation and a reminder before the visit.",
           "id": "C11",
-          "jev_p_supported": 0.96,
+          "jev_p_supported": 0.94,
           "problems": [],
           "sol": {
             "id": "C11",
-            "reason": "E12 explicitly includes a consult booking page, confirmation and reminder before the visit.",
+            "reason": "The quote specifies a consult booking page, confirmation and reminder before the visit.",
             "verdict": "supported"
           },
           "unsourced": false
         },
         {
-          "claim": "Consult times live in one person's phone, and when that person is off, nobody can book one.",
+          "claim": "An open quote that goes quiet comes back to your list on a date you set.",
           "id": "C12",
-          "jev_p_supported": 0.97,
+          "jev_p_supported": 0.94,
           "problems": [],
           "sol": {
             "id": "C12",
-            "reason": "E13 states the same dependency on one person's phone and availability.",
+            "reason": "The quote states the same return to the list on a customer-set date.",
             "verdict": "supported"
           },
           "unsourced": false
         },
         {
-          "claim": "A consult booking page is one of the three things it starts with.",
+          "claim": "You start with a free 30-minute call with Devin.",
           "id": "C13",
-          "jev_p_supported": 0.74,
-          "problems": [],
-          "sol": {
-            "id": "C13",
-            "reason": "E6 lists three starting components, including a consult booking page.",
-            "verdict": "supported"
-          },
-          "unsourced": false
-        },
-        {
-          "claim": "It works inside the tools you already pay for: your online store, your point of sale, email and the social accounts your enquiries come from.",
-          "id": "C14",
-          "jev_p_supported": 0.71,
-          "problems": [],
-          "sol": {
-            "id": "C14",
-            "reason": "E14 specifies the existing paid tools and every listed category.",
-            "verdict": "supported"
-          },
-          "unsourced": false
-        },
-        {
-          "claim": "Read-only access comes first, and write access comes only for a build you approved.",
-          "id": "C15",
-          "jev_p_supported": 0.96,
-          "problems": [],
-          "sol": {
-            "id": "C15",
-            "reason": "E15 states the same access sequence and approval condition.",
-            "verdict": "supported"
-          },
-          "unsourced": false
-        },
-        {
-          "claim": "Zero Sum says there is no new system for your staff to learn first.",
-          "id": "C16",
-          "jev_p_supported": 0.74,
-          "problems": [],
-          "sol": {
-            "id": "C16",
-            "reason": "E16 directly supports the statement attributed to Zero Sum.",
-            "verdict": "supported"
-          },
-          "unsourced": false
-        },
-        {
-          "claim": "A reply can wait as a draft until someone on your team approves it.",
-          "id": "C17",
           "jev_p_supported": 0.97,
           "problems": [],
           "sol": {
+            "id": "C13",
+            "reason": "The quote identifies the first step as a free, 30-minute call with Devin.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "A read-only check follows: five hours on your own systems, with a live sample, a written go or no-go and a fixed quote.",
+          "id": "C14",
+          "jev_p_supported": 0.78,
+          "problems": [],
+          "sol": {
+            "id": "C14",
+            "reason": "The quotes identify the second step and all stated check deliverables.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "Next comes the build, after you and Devin agree the tests the workflow must pass.",
+          "id": "C15",
+          "jev_p_supported": 0.73,
+          "problems": [],
+          "sol": {
+            "id": "C15",
+            "reason": "The quotes identify the build as step three and require agreeing workflow tests beforehand.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "Then comes acceptance, with 30 days of defect correction afterwards.",
+          "id": "C16",
+          "jev_p_supported": 0.76,
+          "problems": [],
+          "sol": {
+            "id": "C16",
+            "reason": "The quotes identify acceptance as step four, followed by 30 days of defect correction.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "You then approve the next milestone, keep it running with monthly support, or stop.",
+          "id": "C17",
+          "jev_p_supported": 0.57,
+          "problems": [],
+          "sol": {
             "id": "C17",
-            "reason": "E17 states the draft and team-approval condition verbatim.",
+            "reason": "The quotes identify the next step and all three options.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "The aim is a working first workflow within four weeks.",
+          "id": "C18",
+          "jev_p_supported": 0.91,
+          "problems": [],
+          "sol": {
+            "id": "C18",
+            "reason": "The quote states the same aim and four-week timeframe.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "Dates depend on access to your systems and are set in your quote.",
+          "id": "C19",
+          "jev_p_supported": 0.95,
+          "problems": [],
+          "sol": {
+            "id": "C19",
+            "reason": "The quote states both the access dependency and where dates are set.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "Every project gets a fixed quote before work starts.",
+          "id": "C20",
+          "jev_p_supported": 0.92,
+          "problems": [],
+          "sol": {
+            "id": "C20",
+            "reason": "The quote states this exactly.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "The read-only check is paid at signing and counts toward the fee.",
+          "id": "C21",
+          "jev_p_supported": 0.86,
+          "problems": [],
+          "sol": {
+            "id": "C21",
+            "reason": "The quotes establish payment at signing and that the read-only feasibility check counts toward the fee.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "Hosting, model usage and software are billed at cost and disclosed before signing.",
+          "id": "C22",
+          "jev_p_supported": 0.97,
+          "problems": [],
+          "sol": {
+            "id": "C22",
+            "reason": "The quote states all three costs, at-cost billing and disclosure before signing.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "Online orders can be a later milestone, quoted on its own.",
+          "id": "C23",
+          "jev_p_supported": 0.96,
+          "problems": [],
+          "sol": {
+            "id": "C23",
+            "reason": "The quote states this exactly.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "You do not have to change software.",
+          "id": "C24",
+          "jev_p_supported": 0.87,
+          "problems": [],
+          "sol": {
+            "id": "C24",
+            "reason": "The quote explicitly says changing software is unnecessary.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "There is no new system for your staff to learn first.",
+          "id": "C25",
+          "jev_p_supported": 0.93,
+          "problems": [],
+          "sol": {
+            "id": "C25",
+            "reason": "The quote states this exactly.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "If one of the tools will not allow outside access, the read-only check finds that out before any build starts.",
+          "id": "C26",
+          "jev_p_supported": 0.9,
+          "problems": [],
+          "sol": {
+            "id": "C26",
+            "reason": "The quote states the access restriction is discovered during the read-only check before building.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "Nothing chases a client without your say.",
+          "id": "C27",
+          "jev_p_supported": 0.94,
+          "problems": [],
+          "sol": {
+            "id": "C27",
+            "reason": "The quote states this exactly.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "It is for owner-led jewelers who do bridal and custom work.",
+          "id": "C28",
+          "jev_p_supported": 0.91,
+          "problems": [],
+          "sol": {
+            "id": "C28",
+            "reason": "The quote identifies owner-led jewelers and bridal and custom work.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "It is not for a business that wants to replace all its software at once.",
+          "id": "C29",
+          "jev_p_supported": 0.94,
+          "problems": [],
+          "sol": {
+            "id": "C29",
+            "reason": "The quote explicitly excludes businesses seeking to replace all software at once.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "It is not for a business that wants a fixed price for the whole business before anyone has looked at it.",
+          "id": "C30",
+          "jev_p_supported": 0.98,
+          "problems": [],
+          "sol": {
+            "id": "C30",
+            "reason": "The quote explicitly excludes businesses seeking a whole-business fixed price before inspection.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "There are two exits.",
+          "id": "C31",
+          "jev_p_supported": 0.97,
+          "problems": [],
+          "sol": {
+            "id": "C31",
+            "reason": "The quote explicitly states there are two exits.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "If your software blocks access during the check, the work stops there and you get the reason in writing.",
+          "id": "C32",
+          "jev_p_supported": 0.94,
+          "problems": [],
+          "sol": {
+            "id": "C32",
+            "reason": "The quote states the same stopping condition and written explanation.",
+            "verdict": "supported"
+          },
+          "unsourced": false
+        },
+        {
+          "claim": "If the build fails the tests you agreed, Devin has 10 business days to fix it; if it still fails, that milestone's fee is refunded.",
+          "id": "C33",
+          "jev_p_supported": 0.97,
+          "problems": [],
+          "sol": {
+            "id": "C33",
+            "reason": "The quote includes the agreed tests, 10 business days and conditional milestone fee refund.",
             "verdict": "supported"
           },
           "unsourced": false
         },
         {
           "claim": "[schema] name: the studio's own structured data names it Zero Sum Solutions, also called Zero Sum.",
-          "id": "C18",
+          "id": "C34",
           "jev_p_supported": 0.59,
           "problems": [],
           "sol": {
-            "id": "C18",
-            "reason": "E2 explicitly supplies the name and alternateName values.",
+            "id": "C34",
+            "reason": "The structured-data quote supplies both the name and alternate name.",
             "verdict": "supported"
           },
           "unsourced": false
         },
         {
           "claim": "[schema] description: Zero Sum is a business systems studio in Los Angeles that fixes the costliest workflow in an established business first, inside the software the business already pays for.",
-          "id": "C19",
+          "id": "C35",
           "jev_p_supported": 0.88,
           "problems": [],
           "sol": {
-            "id": "C19",
-            "reason": "E18 states the studio type, location, workflow priority, business scope and existing-software condition.",
+            "id": "C35",
+            "reason": "The quote establishes every element of the description.",
             "verdict": "supported"
           },
           "unsourced": false
         },
         {
           "claim": "[schema] address: the studio's own structured data lists Los Angeles, region CA.",
-          "id": "C20",
+          "id": "C36",
           "jev_p_supported": 0.86,
           "problems": [],
           "sol": {
-            "id": "C20",
-            "reason": "E19 explicitly lists Los Angeles as addressLocality and CA as addressRegion.",
+            "id": "C36",
+            "reason": "The structured-data quote lists Los Angeles and region CA.",
             "verdict": "supported"
           },
           "unsourced": false
         },
         {
           "claim": "[schema] founder: the studio's own page data names Devin Wiggins as its founder.",
-          "id": "C21",
+          "id": "C37",
           "jev_p_supported": 0.82,
           "problems": [],
           "sol": {
-            "id": "C21",
-            "reason": "E20 explicitly names Devin Wiggins in the founder field; E21 corroborates his association with Zero Sum.",
+            "id": "C37",
+            "reason": "The structured-data quote explicitly names Devin Wiggins as founder.",
             "verdict": "supported"
           },
           "unsourced": false
         },
         {
           "claim": "[schema] areaServed: the studio works in person across Southern California and remotely everywhere else.",
-          "id": "C22",
+          "id": "C38",
           "jev_p_supported": 0.8,
           "problems": [],
           "sol": {
-            "id": "C22",
-            "reason": "E22 states both the Southern California in-person coverage and remote coverage everywhere else.",
+            "id": "C38",
+            "reason": "The quote specifies in-person service across Southern California and remote service everywhere else.",
             "verdict": "supported"
           },
           "unsourced": false
         },
         {
           "claim": "[schema] areaServed: the studio's own structured data names the United States as an area served.",
-          "id": "C23",
+          "id": "C39",
           "jev_p_supported": 0.57,
           "problems": [],
           "sol": {
-            "id": "C23",
-            "reason": "E23 explicitly names United States in the areaServed field.",
+            "id": "C39",
+            "reason": "The structured-data quote explicitly names the United States as an area served.",
             "verdict": "supported"
           },
           "unsourced": false
         },
         {
           "claim": "[schema] offer: Zero Sum offers a website audit that says what holds the site back, in the order to fix it.",
-          "id": "C24",
+          "id": "C40",
           "jev_p_supported": 0.68,
           "problems": [],
           "sol": {
-            "id": "C24",
-            "reason": "E24 describes the website audit and its ordered recommendations exactly.",
+            "id": "C40",
+            "reason": "The quote describes a website audit identifying obstacles and their repair order.",
             "verdict": "supported"
           },
           "unsourced": false
         },
         {
           "claim": "[schema] logo: https://zerosumsolutions.com/apple-icon.png returns HTTP 200 with content-type image/png.",
-          "id": "C25",
+          "id": "C41",
           "jev_p_supported": 0.83,
           "problems": [],
           "sol": {
-            "id": "C25",
-            "reason": "E25 and E26 support the URL, HTTP status and content type. A person must confirm the image is the studio's logo.",
+            "id": "C41",
+            "reason": "The quotes establish the URL, HTTP status and image type. A person must confirm the image is the studio’s logo.",
             "verdict": "supported"
           },
           "unsourced": false
         },
         {
           "claim": "[schema] sameAs: the GitHub organization page at https://github.com/ZeroSum-Solutions lists Website: https://zerosumsolutions.com.",
-          "id": "C26",
+          "id": "C42",
           "jev_p_supported": 0.68,
           "problems": [],
           "sol": {
-            "id": "C26",
-            "reason": "E27 and E28 support the GitHub URL and website listing. A person must confirm the organization represents the same studio.",
+            "id": "C42",
+            "reason": "The quotes establish the GitHub URL and website listing. A person must confirm the organization’s identity before using sameAs.",
             "verdict": "supported"
           },
           "unsourced": false
@@ -1045,7 +1501,7 @@
     }
   },
   "totals": {
-    "claims": 85,
+    "claims": 123,
     "pass": true,
     "unsourced": 0
   }

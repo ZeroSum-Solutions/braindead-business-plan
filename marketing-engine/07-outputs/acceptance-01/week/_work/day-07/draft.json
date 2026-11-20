@@ -19,50 +19,50 @@
     }
   ],
   "sections": {
-    "caption": "Soft launch Jan 14, fix bugs Jan 15 to 27, public go-live Jan 27.",
+    "caption": "We set our launch in stages: friends and family first, time to fix bugs, then the public.",
     "check_before_posting": [
-      "The dates on screen read Jan 14, Jan 15 to 27 and Jan 27, and nothing else.",
-      "No product, company, client or tester name, and no private calendar entry, is visible or spoken.",
-      "The right ending is used: Jan 27 is still the public go-live (A) or the dates moved (B).",
-      "Meagan does not appear in any shot."
+      "Dates match the facts: Jan 14 soft launch to friends and family, Jan 15 to 27 bug fixing, Jan 27 public go-live.",
+      "The script says the plan was set, not that anything is already built or launched.",
+      "Pick ending A or B to match what happened, and keep the total spoken words between 55 and 125.",
+      "No product name, price, tester or client name, and Meagan does not appear in any shot."
     ],
-    "cuts": "0:00 builder at laptop, hook line | 0:04 close on calendar, Jan 14 | 0:09 sweep across Jan 15 to 27 | 0:13 close on Jan 27 | 0:16 back to builder, round one versus round two | 0:28 hold on full calendar, ending | 0:38 out",
+    "cuts": "0:00 hook on the calendar, hard cut at 0:03. 0:03 wide on the three friends line. 0:08 back to laptop for the first plan. 0:13 point at Jan 14 on 'Now Jan 14'. 0:19 point along Jan 15 to 27. 0:24 point at Jan 27. 0:28 face to camera for the reaction. 0:33 ending line, hold on calendar to 0:40.",
     "endings": [
       {
         "label": "A",
-        "text": "Tomorrow is our Monday recap. We'll show how three people keep a plan like this on track.",
-        "when": "On filming day the plan still has Jan 27 as the public go-live."
+        "text": "Tomorrow is our Monday recap. Can three of us stay on track that whole stretch?",
+        "when": "All three of us still think the plan is right after talking it through"
       },
       {
         "label": "B",
-        "text": "Tomorrow, in our Monday recap, we'll say what moved, and how three people stay on track.",
-        "when": "The dates changed again before filming day."
+        "text": "Tomorrow is our Monday recap, and how three people stay on track. Does this plan survive it?",
+        "when": "One of us wanted to move a date or change the order"
       }
     ],
     "first_line": "Soft launch first, public later.",
     "onscreen_hook": "Soft launch first, public later.",
     "onscreen_text": [
       "0:00 Soft launch first, public later",
-      "0:04 Jan 14: built, soft launch to friends and family",
-      "0:09 Jan 15 to 27: find and fix bugs",
-      "0:13 Jan 27: public go-live",
-      "0:18 Round one: Jan 14 opened to the public",
-      "0:22 Round two: public go-live moved to Jan 27"
+      "0:04 Three friends building an AI business in public",
+      "0:13 Jan 14: built, friends and family",
+      "0:19 Jan 15 to 27: find and fix bugs",
+      "0:24 Jan 27: public go-live"
     ],
-    "picture": "A builder at a laptop points at a calendar on the screen, with Jan 14 circled.",
-    "script": "Soft launch first, public later. (Builder points at the calendar.) That's the launch plan we set. Jan 14, everything is built. Friends and family try it first. (Point at Jan 14.) Jan 15 to 27, we find and fix bugs. (Sweep across the range.) Jan 27, the public gets it. (Point at Jan 27.) That wasn't the plan at first. In round one, Jan 14 opened the public portal. In round two, we changed it. We wanted time to fix problems before the public sees anything.",
+    "picture": "A builder at the laptop points at a calendar on screen, with Jan 14 circled.",
+    "script": "Soft launch first, public later. We're three friends building an AI business in public, and we set our launch plan. Our first plan opened to the public on Jan 14. On the second pass, we changed it. Now Jan 14 is when everything should be built and go to friends and family. Jan 15 to 27 is for finding and fixing bugs. Jan 27 is when the public gets in. It surprised us how much calmer that felt than one big launch day. (Point at the calendar on each date.)",
     "shots": {
       "capture": "vertical 9:16, 4K, 30 fps",
-      "framing": "Vertical, medium shot of the builder beside the laptop, with the screen readable. Close-ups of the calendar for each date.",
+      "framing": "Medium close shot of the builder at the laptop, screen visible over the shoulder, then a face-to-camera shot for the reaction line.",
       "list": [
-        "Builder at the laptop saying the hook line, calendar visible on screen",
-        "Close-up of the screen with Jan 14 circled",
-        "Finger or cursor sweeping across Jan 15 to 27",
-        "Close-up of Jan 27 circled",
-        "Builder to camera for the round one and round two lines",
-        "Hold on the full calendar for the ending"
+        "Laptop screen showing a calendar with Jan 14, Jan 15 to 27 and Jan 27 marked, hook line spoken over it",
+        "Wide shot of the three friends together at the desk for the 'three friends' line",
+        "Builder at the laptop for the first plan line",
+        "Builder points at Jan 14 on the screen",
+        "Builder points along Jan 15 to 27",
+        "Builder points at Jan 27",
+        "Face to camera for the reaction line and the ending"
       ],
-      "location": "The team's usual workspace, at a table with a laptop."
+      "location": "The team's usual workspace with the laptop on a desk."
     }
   }
 }
