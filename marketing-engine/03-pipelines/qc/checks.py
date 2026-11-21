@@ -161,7 +161,7 @@ def cuts(final: Path, edl: dict, words: list[dict], dur: float) -> list[dict]:
     inside = [c["out_t"] for c in edl["cuts"] if not c.get("run_on") and any(w["s"] + 0.01 < c["out_t"] < w["e"] - 0.01 for w in words)]
     ws = edl.get("settings", {}).get("word_safe")
     rule = (f"every cut sits in silence (the {2 * ws['quiet_win_s'] * 1000:.0f} ms either side of it below {ws['silent_db']:g} dB, "
-            f"this source's floor + 6 dB, never above -48)" if ws else "every cut sits in silence (source below -48 dB on both sides)")
+            f"this source's floor + 6 dB, never above -48; a cut the person asked for may join in a gap between words, floor + 10 dB)" if ws else "every cut sits in silence (source below -48 dB on both sides)")
     out.append(chk("cuts.silence", "D2", rule, not bad,
                    f"{len(edl['cuts']) - len(bad)}/{len(edl['cuts'])} in silence", "all", json.dumps(bad)[:200] if bad else ""))
     out.append(chk("cuts.word", "D2", "no cut inside a spoken word (re-transcribed words)", not inside, f"{len(inside)} cuts inside a word",
