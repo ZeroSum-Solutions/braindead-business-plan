@@ -110,6 +110,7 @@ def swap_footage(clip: Path, day, script: Path | None, root: Path | None = None,
            ["Record each speaker's written consent in 07-outputs/phone-edits/rights.json and build the day with "
             "`engine cut assemble`; a --consent reference alone is not checked and never makes footage postable."]}
     atomic.atomic_write_json(raw / "source.json", doc)
-    if script:
-        shutil.copyfile(script, raw / "script.json")
+    dst = raw / "script.json"
+    if script and not (dst.exists() and Path(script).resolve().samefile(dst)):
+        shutil.copyfile(script, dst)          # skipped when the day's own script.json is given back
     return doc

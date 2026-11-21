@@ -87,16 +87,22 @@ def align(script: list[dict], hyp: list[dict]) -> dict:
 
 def best_line(ws: list[dict], script_lines: list[dict]) -> str | None:
     """The script line these words read best, or None under MIN_LINE_MATCH."""
-    best, best_r = None, 0.0
+    best, best_k = None, (0.0, 0.0)
     hyp = [squash(w["w"]) for w in ws]
     for ln in script_lines:
         sw = [x["n"] for x in script_words(ln["text"])]
         sm = difflib.SequenceMatcher(None, sw, hyp, autojunk=False)
         hit = sum(b.size for b in sm.get_matching_blocks())
-        r = hit / max(1, len(sw))
-        if r > best_r:
-            best, best_r = ln["id"], r
-    return best if best_r >= MIN_LINE_MATCH else None
+        # A line counts when MIN_LINE_MATCH of its words were said (recall). Among those, the best fit both ways wins
+        # (F1 of recall and the share of the piece the line explains): a short line such as "with an individual." sits
+        # inside every longer take, so recall alone would hand it the long take of another line.
+        rec, prec = hit / max(1, len(sw)), hit / max(1, len(hyp))
+        if rec < MIN_LINE_MATCH:
+            continue
+        k = (2 * rec * prec / (rec + prec), rec)
+        if k > best_k:
+            best, best_k = ln["id"], k
+    return best
 
 
 def split_multi_line(u: dict, script_lines: list[dict]) -> list[tuple[dict, str | None]]:

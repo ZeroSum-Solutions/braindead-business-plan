@@ -31,6 +31,7 @@ OUT_REACH = 1.2        # how far a range end may move forward to let the word fi
 IN_REACH = 0.6         # how far a range start may move back to keep a word's onset
 GAP_MARGIN = 10.0      # dB over the floor for a gap between two words in connected speech (no full pause)
 GAP_MIN = 0.06         # such a gap is at least this long
+END_AIR = 0.15         # a range end sits this far into the pause after the word: the next clip follows with no air
 MID_WORD = 0.15        # voiced this long before a range end: the word was under way and may finish
 
 
@@ -172,7 +173,7 @@ def snap_range(lv: list[float], a: float, b: float, dur: float, thr: float) -> d
         name, run, n = _containing(lv, thr, b)
         if run:                                    # already in a dip: move inside it, just after the voice
             s0, e0 = run
-            nb, b_ok = to_grid(min(e0 - min(QUIET_WIN, n / 2), max(b, s0 + min(QUIET_WIN, n / 2)))), name
+            nb, b_ok = to_grid(min(e0 - min(QUIET_WIN, n / 2), max(b, s0 + END_AIR))), name
     if not b_ok:
         # A range end often guards something left out on purpose (a money claim, a third party). Only a word that was
         # already under way at the asked end (voiced for MID_WORD before it) may finish; a word that only starts there
@@ -184,12 +185,12 @@ def snap_range(lv: list[float], a: float, b: float, dur: float, thr: float) -> d
         name, run, n = _first_run(lv, thr, b, min(dur, b + OUT_REACH), last=False) if under_way else (None, None, None)
         if run:                                    # the word finishes; cut in the first pause after it, before any next word
             s, e = run
-            nb, b_ok = to_grid(min(e - min(QUIET_WIN, n / 2), s + min(0.12, n / 2))), name
+            nb, b_ok = to_grid(min(e - min(QUIET_WIN, n / 2), s + END_AIR)), name
         else:
             name, run, n = _first_run(lv, thr, max(na + 0.2, b - OUT_REACH), b, last=True)
             if run:                                # no pause ahead in reach: end in the pause before the word
                 s, e = run
-                nb, b_ok = to_grid(max(s + min(QUIET_WIN, n / 2), min(e - min(QUIET_WIN, n / 2), s + min(0.12, n / 2)))), name
+                nb, b_ok = to_grid(max(s + min(QUIET_WIN, n / 2), min(e - min(QUIET_WIN, n / 2), s + END_AIR))), name
             else:                                  # continuous speech: the quietest moment, still marked not quiet
                 d = _dip(lv, b - 0.4, (b + 0.4) if under_way else b)
                 nb = d if d is not None else nb

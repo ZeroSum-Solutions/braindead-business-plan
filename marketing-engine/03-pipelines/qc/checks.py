@@ -158,7 +158,7 @@ def frame_changes(final: Path, *, fps: int = 6, w: int = 54, h: int = 96, pix_de
 def cuts(final: Path, edl: dict, words: list[dict], dur: float) -> list[dict]:
     out = []
     bad = [c for c in edl["cuts"] if not c["in_silence"]]
-    inside = [c["out_t"] for c in edl["cuts"] if any(w["s"] + 0.01 < c["out_t"] < w["e"] - 0.01 for w in words)]
+    inside = [c["out_t"] for c in edl["cuts"] if not c.get("run_on") and any(w["s"] + 0.01 < c["out_t"] < w["e"] - 0.01 for w in words)]
     ws = edl.get("settings", {}).get("word_safe")
     rule = (f"every cut sits in silence (the {2 * ws['quiet_win_s'] * 1000:.0f} ms either side of it below {ws['silent_db']:g} dB, "
             f"this source's floor + 6 dB, never above -48)" if ws else "every cut sits in silence (source below -48 dB on both sides)")

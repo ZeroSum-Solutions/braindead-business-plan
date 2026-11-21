@@ -95,7 +95,7 @@ def post_checklist(day: int, version: int, rights: dict, ai_generated: bool, int
 
 
 def post_texts(script: dict, day: int, total: int, ai_generated: bool) -> tuple[str, str]:
-    q = next(l for l in script["lines"] if l["id"] == script["ending"]["line"])["text"]
+    q = cm.ending_text(script)
     hook = script["hook"].replace("*", "")
     ig = (f"{hook}\n\nDay {day} of {total}. Three friends, one company, one short video every day.\n\n{q}\n\n"
           "#buildinpublic #startup #ai")

@@ -238,6 +238,23 @@ def snap_to_voice(words: list[dict], lv: list[float], reach: float = 0.12) -> No
             w["e"] = round(m * HOP, 3)
 
 
+MAX_CHUNK_S = 25.0   # whisper reads 30 s windows; a longer chunk loses the words at the seam (a tight cut has no pause)
+
+
+def split_long(chunks: list[tuple[int, int]], lv: list[float], max_s: float = MAX_CHUNK_S) -> list[tuple[int, int]]:
+    """Chunks (10 ms frames) longer than `max_s`, split at the quietest 50 ms in their middle half, until all fit."""
+    out, todo, n = [], list(chunks), int(max_s / HOP)
+    while todo:
+        a, b = todo.pop(0)
+        if b - a <= n:
+            out.append((a, b))
+            continue
+        lo, hi = a + (b - a) // 4, b - (b - a) // 4
+        m = min(range(lo, hi - 5), key=lambda k: max(lv[k:k + 5])) + 2
+        todo[:0] = [(a, m), (m, b)]
+    return out
+
+
 def transcribe_timed(wav16: Path, *, prompt: str = "", workdir: Path | None = None, min_pause: float = 0.6,
                      progress=None, aligner: str = "ctc") -> list[dict]:
     """Words [{w, s, e, chunk}] for a mono 16 kHz WAV. One whisper run per utterance (so each word belongs to a
@@ -246,7 +263,7 @@ def transcribe_timed(wav16: Path, *, prompt: str = "", workdir: Path | None = No
     workdir = workdir or wav16.parent
     samples, sr = cm.read_wav(wav16)
     lv = loudness(samples, sr)
-    chunks = voiced_chunks(lv, min_pause)
+    chunks = split_long(voiced_chunks(lv, min_pause), lv)
     sil = cm.silences(wav16, noise_db=-45.0, min_d=0.05)
     heard: list[tuple[int, int, int, list[str]]] = []
     for ci, (a, b) in enumerate(chunks):

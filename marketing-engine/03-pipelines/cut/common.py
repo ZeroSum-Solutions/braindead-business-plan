@@ -291,3 +291,29 @@ def jwrite(path: Path, obj) -> Path:
 
 def jread(path: Path):
     return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+CARD_MAX = 70   # end card text, as the end-question schema allows
+
+
+def ending_text(script: dict) -> str:
+    """The end card text: `ending.card` (a verbatim excerpt of the ending line) or the whole ending line."""
+    line = next(l for l in script["lines"] if l["id"] == script["ending"]["line"])
+    return script["ending"].get("card") or line["text"]
+
+
+def ending_problem(script: dict) -> str | None:
+    """Why the ending cannot be built, or None. The end card holds over the end of the video, so the ending line is the
+    last line (a line after it would be spoken under the card); its card text is the line or a verbatim part of it."""
+    ids = [l["id"] for l in script["lines"]]
+    end = script["ending"].get("line")
+    if ids and end != ids[-1]:
+        return (f"ending.line {end} is not the last line ({ids[-1]}): the end card would cover the lines after it. "
+                f"End on the last line; set ending.card to a part of it when it is longer than {CARD_MAX} characters")
+    line = next((l["text"] for l in script["lines"] if l["id"] == end), "")
+    card = script["ending"].get("card")
+    if card is not None and " ".join(str(card).split()).lower() not in " ".join(line.split()).lower():
+        return f"ending.card {card!r} is not words of the ending line {end} as said"
+    if len(ending_text(script)) > CARD_MAX:
+        return f"the end card text is {len(ending_text(script))} characters (at most {CARD_MAX}): set ending.card to a part of the line"
+    return None

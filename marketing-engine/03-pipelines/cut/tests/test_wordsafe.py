@@ -81,6 +81,20 @@ class EdlWordEnd(unittest.TestCase):
         self.assertFalse(all(c["in_silence"] for c in edl["cuts"]))
 
 
+class LongChunk(unittest.TestCase):
+    def test_a_chunk_past_whisper_window_splits_at_the_quietest_point(self):
+        lv = [-25.0] * 3200                                  # 32 s of tight-cut speech, no 0.35 s pause
+        for i in range(1500, 1506):
+            lv[i] = -44.0                                    # one short dip between two words
+        parts = timing.split_long([(0, 3200)], lv)
+        self.assertEqual(len(parts), 2)
+        self.assertTrue(all(b - a <= timing.MAX_CHUNK_S / HOP for a, b in parts))
+        self.assertTrue(1500 <= parts[0][1] <= 1506)
+
+    def test_short_chunks_stay_as_they_are(self):
+        self.assertEqual(timing.split_long([(0, 100), (200, 2400)], [-25.0] * 2400), [(0, 100), (200, 2400)])
+
+
 class RangeSnap(unittest.TestCase):
     lv = phone_curve([(1.0, 1.5), (1.62, 2.30), (2.70, 3.2)], 6.0)
     thr = W.threshold(lv)

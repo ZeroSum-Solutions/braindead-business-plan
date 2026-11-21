@@ -24,6 +24,7 @@ TAIL_AUDIO = 0.35
 ZOOM = 1.08
 # change request "tighten the opening to under N s": the opening lines keep less air. Every cut still has to land in silence
 # (quiet_point), and a tightened cut that cannot is refused in run.py, not passed.
+RUN_ON = 0.4        # word-safe: a line that starts this soon after the previous line's out point runs on, no cut
 ONSET_LEAD = 0.2   # word-safe in points: a soft onset ("w", "h", "f") starts under the threshold before the aligned start
 TIGHT = {"pre_roll": 0.15, "line_pad": 0.06, "keep_pad": 0.08}   # less air only: no new cut in a short gap (MAX_PAUSE stays)
 
@@ -109,7 +110,7 @@ def kept_words(take: dict) -> tuple[list[dict], list[dict]]:
 
 def plan_take(take: dict, lv: list[float], *, first: bool, last: bool, restore: tuple = (), decisions: tuple = (),
               max_pause: float = MAX_PAUSE, tight: bool = False, tight_lead: bool = False,
-              ws: float | None = None) -> tuple[list[dict], list[dict]]:
+              ws: float | None = None, floor: float | None = None) -> tuple[list[dict], list[dict]]:
     """Source segments [{src_in, src_out, words}] for one take, and the removed stretches (for the cut sheet). `tight`: an
     opening line under a "tighten the opening" change request keeps the TIGHT air instead of the daily values; `tight_lead`: the
     line right after the opening keeps TIGHT air only before its first word (that air is still part of the opening)."""
@@ -131,7 +132,12 @@ def plan_take(take: dict, lv: list[float], *, first: bool, last: bool, restore: 
     pad = pre_roll if first else (TIGHT["line_pad"] if tight_lead else line_pad)
     prev_dropped = [d for d in dropped if d["j"] < first_w["j"]]
     in_lo = max(first_w["s"] - 2.0, prev_dropped[-1]["e"] + 0.04) if (ws is not None and prev_dropped) else first_w["s"] - 2.0
-    cur_in = cut_point(lv, first_w["s"] - _lead(pad, ws), in_lo, first_w["s"] - 0.02, ws, "earlier")
+    if floor is not None and first_w["s"] - floor <= RUN_ON:
+        cur_in = floor                      # the line before ends just before this one in the source: the audio runs on
+    else:
+        # `floor`: the previous line's out point in the same source; an in point before it would play that audio twice
+        in_lo = in_lo if floor is None else max(in_lo, floor)
+        cur_in = cut_point(lv, first_w["s"] - _lead(pad, ws), in_lo, first_w["s"] - 0.02, ws, "earlier")
     cur_words: list[dict] = []
     for n, k in enumerate(kept):
         cur_words.append(k)
@@ -215,9 +221,11 @@ def build_edl(takes_by_id: dict, picks: dict[str, str], line_order: list[str], l
     for n, tid in enumerate(order):
         take = takes_by_id[tid]
         prev_line = takes_by_id[order[n - 1]]["line"] if n else None
+        kw = kept_words(take)[0]
+        floor = segs[-1]["src_out"] if (ws is not None and segs and kw and segs[-1]["src_out"] <= kw[0]["s"]) else None
         s, r = plan_take(take, lv, first=(n == 0), last=(n == len(order) - 1), restore=tuple(restore),
                          decisions=tuple(decisions), max_pause=max_pause, tight=take["line"] in tight_lines,
-                         tight_lead=prev_line in tight_lines and take["line"] not in tight_lines, ws=ws)
+                         tight_lead=prev_line in tight_lines and take["line"] not in tight_lines, ws=ws, floor=floor)
         for x in s:
             x["take"], x["line"] = take["id"], take["line"]
         segs += s
@@ -252,6 +260,8 @@ def build_edl(takes_by_id: dict, picks: dict[str, str], line_order: list[str], l
         cuts.append({"out_t": a["out_out"], "src_before": a["src_out"], "src_after": b["src_in"],
                      "level_before_db": round(la, 1), "level_after_db": round(lb, 1),
                      "in_silence": la <= thr and lb <= thr})
+        if ws is not None and abs(a["src_out"] - b["src_in"]) < 1e-6:     # the audio runs on: a picture change only
+            cuts[-1].update(in_silence=True, run_on=True)
     for sg in segs:
         sg["words"] = [{"w": w["w"], "src_s": w["s"], "src_e": w["e"]} for w in sg["words"]]
     settings = {"pre_roll": PRE_ROLL, "line_pad": LINE_PAD, "keep_pad": KEEP_PAD, "max_pause": max_pause,

@@ -437,15 +437,18 @@ def _produce(day, version: int, root: Path, pack_dir: Path, base: dict | None, n
         edl["settings"]["restore_src"] = restore_src
         edl["settings"]["decisions"] = list(decisions)
         hook = ov.get("hook") or script["hook"]
-        q_line = next(l for l in script["lines"] if l["id"] == script["ending"]["line"])
-        plan = rnd.make_plan(int(day), int(script.get("total", 66)), edl, hook, display_question(q_line["text"]), recipe=rec,
+        bad_end = cm.ending_problem(script)
+        if bad_end:
+            raise cm.CutError(f"script: {bad_end}")
+        q_text = cm.ending_text(script)
+        plan = rnd.make_plan(int(day), int(script.get("total", 66)), edl, hook, display_question(q_text), recipe=rec,
                              boxes=bool(script.get("boxes", cm.lane() is None)))
         if ov.get("end_on_question"):
             ov["end_on_question_check"] = check_end_on_question(plan)
         cache = work.parent / "_cache" / f"transcript-{i['sha256'][:8]}.json"
         inputs = {"schema": "cut-inputs-v2", "day": int(day), "version": version, "total": int(script.get("total", 66)),
                   "source": {"file": i["file"], "sha256": i["sha256"], "duration_s": i["duration_s"], "kind": i["kind"]},
-                  "script": script, "hook": hook, "question": q_line["text"], "ai_generated": internal,
+                  "script": script, "hook": hook, "question": q_text, "ai_generated": internal,
                   "picked_takes": {tid: by_id[tid] for tid in sorted(set(pick_ids.values()) | set(seq or []))},
                   "recipe": rcp.record(rec, ladder_line=ladder_line, sequence=seq),
                   "transcript_ref": {"source_sha256": i["sha256"], "words": len(words), "cache": os.path.relpath(cache, root).replace(os.sep, "/"),

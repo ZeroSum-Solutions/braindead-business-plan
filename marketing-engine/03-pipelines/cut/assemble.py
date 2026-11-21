@@ -300,6 +300,9 @@ def set_script(day, path: Path, root: Path | None = None) -> dict:
         raise cm.CutError(f"{path}: every line needs its words in text")
     if doc["ending"].get("line") not in ids:
         raise cm.CutError(f"{path}: ending.line {doc['ending'].get('line')!r} is not a line id")
+    ending_problem = cm.ending_problem(doc)
+    if ending_problem:
+        raise cm.CutError(f"{path}: {ending_problem}")
     raw = cm.raw_dir(day, root)
     if not (raw / "source.json").exists():
         raise cm.CutError(f"day {cm.day_tag(day)} has no source in lane {cm.lane() or cm.DEFAULT_OUT}; run `engine cut assemble` first")
