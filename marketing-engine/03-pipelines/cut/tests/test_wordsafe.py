@@ -63,6 +63,11 @@ class EdlWordEnd(unittest.TestCase):
         self.assertTrue(all(c["in_silence"] for c in edl["cuts"]), edl["cuts"])
         self.assertIn("word_safe", edl["settings"])
 
+    def test_in_point_keeps_a_soft_onset(self):
+        edl = self.build()
+        seg = edl["segments"][1]                                             # "we" aligned at 5.0; its soft start is earlier
+        self.assertLessEqual(seg["src_in"], 5.0 - E.ONSET_LEAD + 1e-6)
+
     def test_old_rule_still_replays(self):
         edl = self.build(word_safe=False)
         self.assertNotIn("word_safe", edl["settings"])
@@ -97,6 +102,15 @@ class RangeSnap(unittest.TestCase):
         self.assertTrue(r["a_quiet"])
         self.assertLessEqual(r["a"], 1.62)
         self.assertGreaterEqual(r["a"], 1.5)
+
+    def test_connected_speech_uses_the_gap_between_words(self):
+        lv = phone_curve([(1.0, 1.50), (1.57, 2.30), (2.37, 3.5)], 6.0)  # 70 ms gaps, no full pause
+        for i in range(int(1.50 / HOP), int(1.57 / HOP)):
+            lv[i] = -45.0                                                # a word gap sits well above the floor
+        r = W.snap_range(lv, 0.5, 1.40, 6.0, W.threshold(lv))
+        self.assertEqual(r["b_quiet"], "word-gap")
+        self.assertGreaterEqual(r["b"], 1.50)
+        self.assertLessEqual(r["b"], 1.57)
 
     def test_quiet_edges_do_not_move(self):
         r = W.snap_range(self.lv, 0.5, 2.5, 6.0, self.thr)

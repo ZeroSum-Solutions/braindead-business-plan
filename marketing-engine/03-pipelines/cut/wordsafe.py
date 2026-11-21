@@ -16,6 +16,8 @@ The rules here, in one place:
   in the next word (an "um", "so", "and"). It moves forward only when the word was already under way (MID_WORD); a word
   that only starts at the asked end belongs to what was left out, so the end moves back to the pause before it. So does
   an end with no quiet run in reach.
+* Connected speech often has no full pause in reach. Then a range edge may sit in a gap between two words (floor +
+  10 dB for 60 ms: the word has ended, the next has not begun), and the edge is recorded as "word-gap".
 """
 from __future__ import annotations
 
@@ -27,6 +29,8 @@ QUIET_WIN = 0.03       # half-width of the window that must be quiet around a cu
 RUN_MIN = 0.12         # a pause between words is at least this long
 OUT_REACH = 1.2        # how far a range end may move forward to let the word finish
 IN_REACH = 0.6         # how far a range start may move back to keep a word's onset
+GAP_MARGIN = 10.0      # dB over the floor for a gap between two words in connected speech (no full pause)
+GAP_MIN = 0.06         # such a gap is at least this long
 MID_WORD = 0.15        # voiced this long before a range end: the word was under way and may finish
 
 
@@ -95,41 +99,99 @@ def quiet_runs(lv: list[float], thr: float, lo: float, hi: float, min_len: float
     return out
 
 
+def gap_threshold(lv: list[float]) -> float:
+    return round(min(-38.0, max(SILENT_DB, floor_db(lv) + GAP_MARGIN)), 1)
+
+
+def _tiers(lv: list[float], thr: float):
+    """(name, threshold, min length): a full pause first, then a gap between words of connected speech."""
+    return (("silence", thr, RUN_MIN), ("word-gap", max(thr, gap_threshold(lv)), GAP_MIN))
+
+
+def _first_run(lv, thr, lo, hi, last: bool):
+    """The run nearest the asked edge (the last one in [lo, hi] when moving back, the first when moving forward), of
+    either tier: a near gap between words keeps more of what was said than a far full pause. Same place: silence wins."""
+    found = []
+    for rank, (name, t, n) in enumerate(_tiers(lv, thr)):
+        for run in quiet_runs(lv, t, lo, hi, n):
+            found.append((-run[1] if last else run[0], rank, name, run, n))
+    if not found:
+        return None, None, None
+    _, _, name, run, n = min(found)
+    return name, run, n
+
+
+def _containing(lv, thr, t):
+    """A run of either tier that already holds `t` (the edge sits in a dip just before or after a word)."""
+    for name, th, n in _tiers(lv, thr):
+        for s, e in quiet_runs(lv, th, max(0.0, t - 0.5), t + 0.5, n):
+            if s - 1e-6 <= t <= e + 1e-6:
+                return name, (s, e), n
+    return None, None, None
+
+
+def _dip(lv, lo, hi):
+    """The quietest 30 ms in [lo, hi]: the best a cut can do in speech with no gap. The edge stays marked not quiet."""
+    a, b = max(0, int(lo / HOP)), min(len(lv) - 3, int(hi / HOP))
+    if b <= a:
+        return None
+    i = min(range(a, b), key=lambda k: max(lv[k:k + 3]))
+    return to_grid((i + 1.5) * HOP)
+
+
 def snap_range(lv: list[float], a: float, b: float, dur: float, thr: float) -> dict:
-    """A kept range [a, b] of one clip, moved so neither edge sits in a word. Returns {a, b, a_quiet, b_quiet, moved}."""
-    na, a_ok = a, is_quiet(lv, a, thr)
+    """A kept range [a, b] of one clip, moved so neither edge sits in a word. Returns {a, b, a_quiet, b_quiet, moved};
+    a_quiet / b_quiet name what the edge sits in: "silence", "word-gap" (connected speech, the word has ended) or False."""
+    gap = max(thr, gap_threshold(lv))
+    na, a_ok = a, ("silence" if is_quiet(lv, a, thr) else False)
     if not a_ok:
-        # mirror of the end rule: move back only for a word that mostly lies inside the range (voiced MID_WORD after a)
+        name, run, n = _containing(lv, thr, a)
+        if run:                                    # already in a dip: move inside it, just before the voice
+            s0, e0 = run
+            na, a_ok = to_grid(max(s0 + min(QUIET_WIN, n / 2), min(a, e0 - min(QUIET_WIN, n / 2)))), name
+    if not a_ok:
+        # move back only for a word that mostly lies inside the range (voiced MID_WORD after a)
         i = max(0, int(a / HOP))
-        while i < len(lv) and lv[i] > thr:
+        while i < len(lv) and lv[i] > gap:
             i += 1
         mostly_in = i * HOP - a >= MID_WORD
-        runs = quiet_runs(lv, thr, max(0.0, a - IN_REACH), a) if mostly_in else []
-        if runs:                                   # back to the pause before the word, just before the voice starts
-            s, e = runs[-1]
-            na, a_ok = to_grid(max(s + QUIET_WIN, e - 0.08)), True
+        name, run, n = _first_run(lv, thr, max(0.0, a - IN_REACH), a, last=True) if mostly_in else (None, None, None)
+        if run:                                    # back to the pause before the word, just before the voice starts
+            s, e = run
+            na, a_ok = to_grid(max(s + min(QUIET_WIN, n / 2), e - min(0.08, n / 2))), name
         else:
-            runs = quiet_runs(lv, thr, a, min(b - 0.2, a + IN_REACH))
-            if runs:                               # no pause behind: start after the word instead
-                s, e = runs[0]
-                na, a_ok = to_grid(min(e - QUIET_WIN, s + 0.08)), True
-    nb, b_ok = b, is_quiet(lv, b, thr)
+            name, run, n = _first_run(lv, thr, a, min(b - 0.2, a + IN_REACH), last=False)
+            if run:                                # no pause behind: start after the word instead
+                s, e = run
+                na, a_ok = to_grid(min(e - min(QUIET_WIN, n / 2), s + min(0.08, n / 2))), name
+            else:
+                d = _dip(lv, a - (0.4 if mostly_in else 0.0), a + 0.4)
+                na = d if d is not None else na
+    nb, b_ok = b, ("silence" if is_quiet(lv, b, thr) else False)
+    if not b_ok:
+        name, run, n = _containing(lv, thr, b)
+        if run:                                    # already in a dip: move inside it, just after the voice
+            s0, e0 = run
+            nb, b_ok = to_grid(min(e0 - min(QUIET_WIN, n / 2), max(b, s0 + min(QUIET_WIN, n / 2)))), name
     if not b_ok:
         # A range end often guards something left out on purpose (a money claim, a third party). Only a word that was
         # already under way at the asked end (voiced for MID_WORD before it) may finish; a word that only starts there
         # belongs to the left-out part, so the end moves back to the pause before it.
         i = min(len(lv) - 1, int(b / HOP))
-        while i > 0 and lv[i - 1] > thr:
+        while i > 0 and lv[i - 1] > gap:
             i -= 1
         under_way = b - i * HOP >= MID_WORD
-        runs = quiet_runs(lv, thr, b, min(dur, b + OUT_REACH)) if under_way else []
-        if runs:                                   # the word finishes; cut in the first pause after it, before any next word
-            s, e = runs[0]
-            nb, b_ok = to_grid(min(e - QUIET_WIN, s + 0.12)), True
+        name, run, n = _first_run(lv, thr, b, min(dur, b + OUT_REACH), last=False) if under_way else (None, None, None)
+        if run:                                    # the word finishes; cut in the first pause after it, before any next word
+            s, e = run
+            nb, b_ok = to_grid(min(e - min(QUIET_WIN, n / 2), s + min(0.12, n / 2))), name
         else:
-            runs = quiet_runs(lv, thr, max(na + 0.2, b - OUT_REACH), b)
-            if runs:                               # no pause ahead in reach: end in the pause before the word
-                s, e = runs[-1]
-                nb, b_ok = to_grid(max(s + QUIET_WIN, min(e - QUIET_WIN, s + 0.12))), True
+            name, run, n = _first_run(lv, thr, max(na + 0.2, b - OUT_REACH), b, last=True)
+            if run:                                # no pause ahead in reach: end in the pause before the word
+                s, e = run
+                nb, b_ok = to_grid(max(s + min(QUIET_WIN, n / 2), min(e - min(QUIET_WIN, n / 2), s + min(0.12, n / 2)))), name
+            else:                                  # continuous speech: the quietest moment, still marked not quiet
+                d = _dip(lv, b - 0.4, (b + 0.4) if under_way else b)
+                nb = d if d is not None else nb
     na, nb = round(na, 3), round(nb, 3)
     return {"a": na, "b": nb, "a_quiet": a_ok, "b_quiet": b_ok, "moved": [round(na - a, 3), round(nb - b, 3)]}

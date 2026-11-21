@@ -24,6 +24,7 @@ TAIL_AUDIO = 0.35
 ZOOM = 1.08
 # change request "tighten the opening to under N s": the opening lines keep less air. Every cut still has to land in silence
 # (quiet_point), and a tightened cut that cannot is refused in run.py, not passed.
+ONSET_LEAD = 0.2   # word-safe in points: a soft onset ("w", "h", "f") starts under the threshold before the aligned start
 TIGHT = {"pre_roll": 0.15, "line_pad": 0.06, "keep_pad": 0.08}   # less air only: no new cut in a short gap (MAX_PAUSE stays)
 
 
@@ -46,6 +47,10 @@ def quiet_point(lv, t: float, lo: float, hi: float) -> float:
             if lo - 1e-6 <= c <= hi + 1e-6 and level(lv, c) <= SILENT_DB:
                 return c
     return g
+
+
+def _lead(pad: float, ws) -> float:
+    return pad if ws is None else max(pad, ONSET_LEAD)
 
 
 def cut_point(lv, t: float, lo: float, hi: float, ws: float | None, prefer: str) -> float:
@@ -126,7 +131,7 @@ def plan_take(take: dict, lv: list[float], *, first: bool, last: bool, restore: 
     pad = pre_roll if first else (TIGHT["line_pad"] if tight_lead else line_pad)
     prev_dropped = [d for d in dropped if d["j"] < first_w["j"]]
     in_lo = max(first_w["s"] - 2.0, prev_dropped[-1]["e"] + 0.04) if (ws is not None and prev_dropped) else first_w["s"] - 2.0
-    cur_in = cut_point(lv, first_w["s"] - pad, in_lo, first_w["s"] - 0.02, ws, "earlier")
+    cur_in = cut_point(lv, first_w["s"] - _lead(pad, ws), in_lo, first_w["s"] - 0.02, ws, "earlier")
     cur_words: list[dict] = []
     for n, k in enumerate(kept):
         cur_words.append(k)
@@ -142,8 +147,14 @@ def plan_take(take: dict, lv: list[float], *, first: bool, last: bool, restore: 
             if p1 < 0.16 or p2 < 0.16:
                 raise cm.CutError(f"{take['id']}: cannot cut {[d['w'] for d in between]} (no pause on both sides)")
             out_t = cut_point(lv, k["e"] + min(keep_pad, 0.6 * p1), k["e"] + 0.04, between[0]["s"] - 0.04, ws, "later")
-            in_t = cut_point(lv, nxt["s"] - min(keep_pad, 0.6 * p2), between[-1]["e"] + 0.04, nxt["s"] - 0.04, ws, "earlier")
-            if any(abs(out_t - r) < 0.05 for r in restore):
+            in_t = cut_point(lv, nxt["s"] - _lead(min(keep_pad, 0.6 * p2), ws), between[-1]["e"] + 0.04, nxt["s"] - 0.04, ws, "earlier")
+            loud_join = ws is not None and not (wordsafe.is_quiet(lv, out_t, ws) and wordsafe.is_quiet(lv, in_t, ws))
+            if loud_join:
+                # word-safe: no quiet point on one side, so a cut here would clip a word. Keep the stretch and say so.
+                removed.append({"src_s": between[0]["s"], "src_e": between[-1]["e"], "what": " ".join(d["w"] for d in between),
+                                "why": "kept: no quiet point to cut on both sides (a word would be clipped)", "words": [],
+                                "kept": True})
+            if loud_join or any(abs(out_t - r) < 0.05 for r in restore):
                 # change request: keep this stretch. The heard words stay and get a caption (kind "restored").
                 for d in between:
                     cur_words.append({"w": d["w"].strip(" ,.?!"), "s": d["s"], "e": d["e"], "kind": "restored", "heard": d["w"], "j": d["j"]})
@@ -154,8 +165,9 @@ def plan_take(take: dict, lv: list[float], *, first: bool, last: bool, restore: 
             cur_in, cur_words = in_t, []
         elif gap > max_pause:
             out_t = cut_point(lv, k["e"] + keep_pad, k["e"] + 0.04, nxt["s"] - 0.1, ws, "later")
-            in_t = cut_point(lv, nxt["s"] - keep_pad, out_t + 0.02, nxt["s"] - 0.04, ws, "earlier")
-            if in_t - out_t >= 0.04 and not any(abs(out_t - r) < 0.05 for r in restore):
+            in_t = cut_point(lv, nxt["s"] - _lead(keep_pad, ws), out_t + 0.02, nxt["s"] - 0.04, ws, "earlier")
+            quiet_join = ws is None or (wordsafe.is_quiet(lv, out_t, ws) and wordsafe.is_quiet(lv, in_t, ws))
+            if in_t - out_t >= 0.04 and quiet_join and not any(abs(out_t - r) < 0.05 for r in restore):
                 segs.append({"src_in": cur_in, "src_out": out_t, "words": cur_words})
                 removed.append({"src_s": out_t, "src_e": in_t, "what": "pause %.2f s kept as %.2f s" % (gap, keep_pad * 2),
                                 "why": "dead air trimmed", "words": []})
@@ -224,8 +236,9 @@ def build_edl(takes_by_id: dict, picks: dict[str, str], line_order: list[str], l
         sg["out_in"], sg["out_out"] = round(t, 6), round(t + d, 6)
         sg["zoom"] = 1.0 if (i % 2 == 0 or not zoom_alternate) else ZOOM
         for w in sg["words"]:
+            we = w["e"] if ws is None else min(w["e"], sg["src_out"])   # an aligned end past the source end is clamped
             out_words.append({"w": w["w"], "s": round(sg["out_in"] + (w["s"] - sg["src_in"]), 3),
-                              "e": round(sg["out_in"] + (w["e"] - sg["src_in"]), 3), "kind": w["kind"],
+                              "e": round(sg["out_in"] + (we - sg["src_in"]), 3), "kind": w["kind"],
                               "heard": w["heard"], "take": sg["take"], "line": sg["line"],
                               "src_s": w["s"], "src_e": w["e"]})
         t += d
@@ -284,4 +297,8 @@ def caption_cues(edl: dict) -> list[dict]:
     for a, b in zip(cues, cues[1:]):
         if a["e"] > b["s"] - 0.001:
             a["e"] = round(max(a["s"] + 0.05, b["s"] - 0.001), 3)
+    end = edl.get("duration")
+    if cues and end and cues[-1]["e"] > end - 0.001:     # the last word sits at the very end of the source
+        cues[-1]["e"] = round(end - 0.001, 3)
+        cues[-1]["s"] = round(min(cues[-1]["s"], cues[-1]["e"] - 0.05), 3)
     return cues

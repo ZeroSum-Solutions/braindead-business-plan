@@ -232,6 +232,10 @@ def assemble(day, keys: list[str], *, ranges: list[str] | None = None, script: P
     atomic.atomic_write_json(raw / "assembly.json", assembly)
     res = {"day": cm.day_tag(day), "lane": cm.lane() or cm.DEFAULT_OUT, "source": str(raw / doc["file"]), "sha256": doc["sha256"],
            "duration_s": doc["duration_s"], "segments": len(segs), "postable": doc["postable"], "blocked_consent": con["blocked"],
+           "edges_in_speech": [f"{g['stem']} {'start' if k == 0 else 'end'} {g['src_in'] if k == 0 else g['src_out']:.2f} s "
+                               f"(asked {g['word_safe']['asked'][k]:.2f}): no pause in reach, a word may be cut; choose another range"
+                               for g in segs if g.get("word_safe") for k in (0, 1)
+                               if not g["word_safe"]["in_quiet" if k == 0 else "out_quiet"]],
            "claim_flags": con["claim_flags"], "identifying_details": con["identifying_details"],
            "script": str(raw / "script.json") if (raw / "script.json").exists() else None}
     if transcript:
