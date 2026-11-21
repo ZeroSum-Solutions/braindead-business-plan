@@ -71,9 +71,9 @@ for what the loved shorts measure (targets, not QC gates; never cut a word to hi
 
 Layers inside every recipe format: R5 day-label spine (enters at 2.6 s, after the hook, for 3 s; `recipe.day_label` reads it there and
 `recipe.day_label_timing` checks blocks.json), R6 silence before the verdict (the beat rule above), R12 loop end (the end-question card).
-Not buildable yet, with the missing piece (build order from the picks: R14, R4, R9, R15, R1, R16, R18, then the rest; R7 is
+Not buildable yet, with the missing piece (build order from the picks: R14, R4, R9, R15, R1, R16, R18, R17, then the rest; R7 is
 dropped): R14 stakes title (stakes hook-title variant), R15 tracker (a plate whose value steps), R16 Day 1 vs Day N (archive clip picker),
-R17 flash-forward (blocked: it breaks recorded order; Devin decides on a labelled exception first), R18 numbered card (#N block plus a screen recording), R1 verdict-first (time-card block), R4 split stack (two-panel layout), R7 premise label
+R17 flash-forward (teaser step in the EDL; approved exception to recorded order: 2 s or less of a later moment of the same day, tagged "Later today", shown again in its place), R18 numbered card (#N block plus a screen recording), R1 verdict-first (time-card block), R4 split stack (two-panel layout), R7 premise label
 (premise card and dip transition), R8 speaker colours (diarisation, per-speaker colour, Meagan's and Alex's recorded yes), R9 pop-out proof
 (the cut does not mount screen recordings), R10 calm then impact (stair-step title), R11 typed truth card (type-on block), R13 plant and
 pay off (plan it in the script). Ask the motion designer for the block; do not imitate it with captions.

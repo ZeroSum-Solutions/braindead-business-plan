@@ -40,7 +40,9 @@ REPLACEABLE = frozenset({
 HARD_PREFIXES = ("truth.", "captions.", "rules.", "audio.", "sensitive.", "ending.", "hook.words", "hook.visible", "hook.first",
                  "cuts.word", "cuts.silence", "cuts.black", "cuts.freeze", "container.size", "container.codec", "container.audio",
                  "container.watermark", "container.fps")
-HARD_RULES = ("truth: no word is cut or added, captions show only what was said, takes keep their recorded order",
+HARD_RULES = ("truth: no word is cut or added, captions show only what was said, takes keep their recorded order; the one "
+              "exception (Devin, 2026-11-20) is an R17 teaser: at most 2 s of a later moment of the same day, tagged 'Later today', "
+              "shown again in its real place",
               "readable captions: sentence case, 56 px or more, 2 lines max, 4.5:1 contrast, inside the caption band",
               "consent: a person's yes to being posted is recorded before approval; the nine claims rules",
               "clear sound: -14 LUFS +/- 1, true peak -1 dBTP or lower, every caption word audible",
@@ -123,7 +125,7 @@ RECIPES: dict[str, dict] = {r["id"]: r for r in (
        why_not="needs an archive clip picker (a shot from an earlier day's footage) and two labelled halves; the cut reads one day's footage",
        settings={"honesty": "both clips are real and dated; the labels are the real days"}),
     _r("R17", "flash-forward", "Flash-forward teaser: 1-2 s of later today", "layer", False,
-       why_not="conflicts with the truth hard rule (takes keep their recorded order): a later stretch shown first needs Devin's decision on a labelled exception before any teaser step or tag block is built",
+       why_not="needs a teaser step in the EDL (a later stretch of 2 s or less placed first) and a 'Later today' tag block; the labelled exception to recorded order is approved (Devin, 2026-11-20)",
        settings={"honesty": "the teaser is a real later moment of the same day, tagged; it is shown again in its place"}),
     _r("R18", "numbered-card", "Numbered item card for tool demos", "layer", False, owner="motion-designer",
        why_not="needs a '#N' item card block and a screen recording mounted in the cut (see R9)",
@@ -151,7 +153,7 @@ EVIDENCE: dict[str, dict] = {
     "R14": {"score": 42, "verdict": "new", "note": "21 LOVE open on a number plus a deadline"},
     "R15": {"score": 20, "verdict": "new", "note": "10 LOVE keep a tracker on screen"},
     "R16": {"score": 16, "verdict": "new", "note": "8 LOVE"},
-    "R17": {"score": 14, "verdict": "blocked", "note": "7 LOVE, but it breaks recorded order: needs Devin's call on a labelled exception"},
+    "R17": {"score": 14, "verdict": "new", "note": "7 LOVE; the labelled exception to recorded order is approved (Devin, 2026-11-20)"},
     "R18": {"score": 16, "verdict": "new", "note": "8 LOVE tool demos"},
 }
 for _rec in RECIPES.values():

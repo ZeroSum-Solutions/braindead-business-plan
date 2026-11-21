@@ -71,7 +71,8 @@ class RegistryTests(unittest.TestCase):
         self.assertTrue(all(not r["selectable"] for r in q))
         self.assertEqual([r["evidence"]["score"] for r in q], sorted((r["evidence"]["score"] for r in q), reverse=True))
         self.assertNotIn("premise-label", [r["id"] for r in q])          # R7: every source was skipped
-        self.assertNotIn("flash-forward", [r["id"] for r in q])          # R17: breaks recorded order until Devin decides
+        self.assertIn("flash-forward", [r["id"] for r in q])             # R17: labelled exception approved 2026-11-20
+        self.assertIn("R17 teaser", R.HARD_RULES[0])
         self.assertEqual(q[0]["code"], "R14")
         here = os.path.dirname(os.path.abspath(__file__))
         picks = json.load(open(os.path.join(here, "..", "..", "..", "00-research", "reference-videos", "picks.json")))["picks"]

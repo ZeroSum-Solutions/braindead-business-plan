@@ -281,7 +281,8 @@ Applied in `recipes.py` (settings, advisory) and the editor role:
 - R3: never the default; length 15-35 s (QC changed); aim for a caption every 2.5 s with the 4.5 s QC limit kept.
 Not applied: R2 final-rung hold, R3 required tracker (the loved Sahil short has none), R3 payoff punch-in, R3 0.8 s pause cap.
 Open, needs a render change: R0 day label after the hook; R0 zoom scale (renderer already pushes 1.00-1.16).
-R17 flash-forward breaks the recorded-order hard rule: blocked until Devin decides on a labelled exception.
+R17 flash-forward: Devin approved it as a labelled exception to recorded order (2026-11-20): 2 s or less of a later moment of the same day,
+tagged "Later today", shown again in its real place.
 
 ## 5. LOVE coverage index (all 42)
 
