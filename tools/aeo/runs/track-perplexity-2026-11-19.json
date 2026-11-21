@@ -7,18 +7,20 @@
   "perplexity": {
    "all": {
     "n": 20,
-    "visible": 4,
+    "visible": 3,
     "brand_mention": 4,
-    "citation": 2,
-    "denial": 2,
+    "citation": 1,
+    "denial": 1,
+    "general_disclaimer": 6,
     "errors": 0
    },
    "branded": {
     "n": 4,
-    "visible": 4,
+    "visible": 3,
     "brand_mention": 4,
-    "citation": 2,
-    "denial": 2,
+    "citation": 1,
+    "denial": 1,
+    "general_disclaimer": 2,
     "errors": 0
    },
    "category": {
@@ -27,6 +29,7 @@
     "brand_mention": 0,
     "citation": 0,
     "denial": 0,
+    "general_disclaimer": 4,
     "errors": 0
    },
    "competitors": {
@@ -52,6 +55,9 @@
    },
    "secs": 0,
    "error": null,
+   "source_links": [
+    "https://zerosums.com/los-angeles-cybersecurity-services"
+   ],
    "brand_mention": true,
    "weak_mention": false,
    "domain_mentioned": false,
@@ -60,6 +66,7 @@
    "lookalike_hosts": [],
    "email_only": false,
    "denial": false,
+   "general_disclaimer": false,
    "affirmative_mention": true,
    "visible": true,
    "competitors": []
@@ -77,18 +84,18 @@
    },
    "secs": 0,
    "error": null,
+   "source_links": [],
    "brand_mention": true,
    "weak_mention": false,
    "domain_mentioned": true,
-   "citation": true,
-   "cited_urls": [
-    "zerosumsolutions.com"
-   ],
+   "citation": false,
+   "cited_urls": [],
    "lookalike_hosts": [],
    "email_only": false,
    "denial": true,
-   "affirmative_mention": true,
-   "visible": true,
+   "general_disclaimer": true,
+   "affirmative_mention": false,
+   "visible": false,
    "competitors": []
   },
   {
@@ -104,6 +111,9 @@
    },
    "secs": 0,
    "error": null,
+   "source_links": [
+    "https://savee.com/devszerosum/boards/"
+   ],
    "brand_mention": true,
    "weak_mention": false,
    "domain_mentioned": false,
@@ -111,7 +121,8 @@
    "cited_urls": [],
    "lookalike_hosts": [],
    "email_only": false,
-   "denial": true,
+   "denial": false,
+   "general_disclaimer": true,
    "affirmative_mention": true,
    "visible": true,
    "competitors": []
@@ -129,6 +140,10 @@
    },
    "secs": 0,
    "error": null,
+   "source_links": [
+    "https://zerosumsolutions.com/",
+    "https://zerosumsolutions.com/"
+   ],
    "brand_mention": true,
    "weak_mention": false,
    "domain_mentioned": false,
@@ -139,6 +154,7 @@
    "lookalike_hosts": [],
    "email_only": false,
    "denial": false,
+   "general_disclaimer": false,
    "affirmative_mention": true,
    "visible": true,
    "competitors": []
@@ -156,6 +172,14 @@
    },
    "secs": 0,
    "error": null,
+   "source_links": [
+    "https://www.polarisdgtl.com/",
+    "https://southlandstudio.com/services",
+    "https://tvgconsulting.com/ai-automation-services-small-business/",
+    "https://primemediaconsulting.com/downtown-los-angeles-ca/crm-automations/",
+    "https://www.polarisdgtl.com/",
+    "https://tvgconsulting.com/ai-automation-services-small-business/"
+   ],
    "brand_mention": false,
    "weak_mention": false,
    "domain_mentioned": false,
@@ -164,6 +188,7 @@
    "lookalike_hosts": [],
    "email_only": false,
    "denial": false,
+   "general_disclaimer": false,
    "affirmative_mention": false,
    "visible": false,
    "competitors": [
@@ -185,6 +210,16 @@
    },
    "secs": 0,
    "error": null,
+   "source_links": [
+    "https://www.useryze.com/blog/lead-nurturing-for-jewelers-inquiry-to-appointment",
+    "https://jmsdevlab.com/blog/best-jewelry-clienteling-software",
+    "https://www.gem-logic.com/jewelry-automations",
+    "https://www.theedgeforjewelers.com/crm",
+    "https://www.clientbook.com/blog/best-appointment-booking-software-for-jewelry-stores",
+    "https://www.jewellink.com/features/",
+    "https://www.gem-logic.com/jewelry-automations",
+    "https://www.clientbook.com/blog/best-appointment-booking-software-for-jewelry-stores"
+   ],
    "brand_mention": false,
    "weak_mention": false,
    "domain_mentioned": false,
@@ -193,6 +228,7 @@
    "lookalike_hosts": [],
    "email_only": false,
    "denial": false,
+   "general_disclaimer": true,
    "affirmative_mention": false,
    "visible": false,
    "competitors": []
@@ -210,6 +246,16 @@
    },
    "secs": 0,
    "error": null,
+   "source_links": [
+    "https://www.crabtreeadvisory.com/ai-for-jewelry",
+    "https://mvp.dev/industries/jewelry-stores/",
+    "https://www.itshco.com/services/ai-marketing-automation",
+    "https://www.theedgeforjewelers.com/ecommerce",
+    "https://www.crabtreeadvisory.com/ai-for-jewelry",
+    "https://mvp.dev/industries/jewelry-stores/",
+    "https://edgeuser.com/Knowledge/Partners/Edge-Retail-Academy-ERA",
+    "https://help.punchmark.com/knowledgebase/wiki/spaces/punchmark/pages/86376449"
+   ],
    "brand_mention": false,
    "weak_mention": false,
    "domain_mentioned": false,
@@ -218,6 +264,7 @@
    "lookalike_hosts": [],
    "email_only": false,
    "denial": false,
+   "general_disclaimer": true,
    "affirmative_mention": false,
    "visible": false,
    "competitors": []
@@ -235,6 +282,12 @@
    },
    "secs": 0,
    "error": null,
+   "source_links": [
+    "https://www.bitrix24.com/articles/business-software-actual-costs.php",
+    "https://www.milesit.com/improve-existing-software-ultimate-guide/",
+    "https://volanosoftware.com/enhance-business-software/",
+    "https://innovationtheory.com/guides/how-to-cut-software-spend/"
+   ],
    "brand_mention": false,
    "weak_mention": false,
    "domain_mentioned": false,
@@ -243,6 +296,7 @@
    "lookalike_hosts": [],
    "email_only": false,
    "denial": false,
+   "general_disclaimer": false,
    "affirmative_mention": false,
    "visible": false,
    "competitors": []
@@ -260,6 +314,14 @@
    },
    "secs": 0,
    "error": null,
+   "source_links": [
+    "https://platinumwebstudio.com/services/website-analysis",
+    "https://crowdboostmarketing.com/free-website-audit/",
+    "https://madmindstudios.com/free-seo-audit-los-angeles/",
+    "https://www.creativepixelstudios.com/services/seo",
+    "https://marketerzilla.com/services/seo-consultant-los-angeles",
+    "https://www.creativepixelstudios.com/services/seo"
+   ],
    "brand_mention": false,
    "weak_mention": false,
    "domain_mentioned": false,
@@ -268,6 +330,7 @@
    "lookalike_hosts": [],
    "email_only": false,
    "denial": false,
+   "general_disclaimer": false,
    "affirmative_mention": false,
    "visible": false,
    "competitors": []
@@ -285,6 +348,13 @@
    },
    "secs": 0,
    "error": null,
+   "source_links": [
+    "https://www.mindbodyonline.com/business/education/blog/5-automated-campaigns-will-work-your-fitness-business",
+    "https://www.trainerize.com/blog/how-to-automate-personal-training-business/",
+    "https://www.mindbodyonline.com/business/education/blog/5-automated-campaigns-will-work-your-fitness-business",
+    "https://thatsgonna.help/blog/fitness-studio-automation",
+    "https://kitss.tech/fitness-business-automation-the-complete-guide-for-gyms-fitness-studios/"
+   ],
    "brand_mention": false,
    "weak_mention": false,
    "domain_mentioned": false,
@@ -293,6 +363,7 @@
    "lookalike_hosts": [],
    "email_only": false,
    "denial": false,
+   "general_disclaimer": false,
    "affirmative_mention": false,
    "visible": false,
    "competitors": []
@@ -310,6 +381,12 @@
    },
    "secs": 0,
    "error": null,
+   "source_links": [
+    "https://talosautomation.ai/industries/fitness-wellness",
+    "https://talosautomation.ai/industries/fitness-wellness",
+    "https://ustechautomations.com/resources/blog/fitness-wellness-automation-maturity-assessment-2026-workflow-guide-2026",
+    "https://www.paroopiatech.com/industries/fitness-gyms"
+   ],
    "brand_mention": false,
    "weak_mention": false,
    "domain_mentioned": false,
@@ -318,6 +395,7 @@
    "lookalike_hosts": [],
    "email_only": false,
    "denial": false,
+   "general_disclaimer": true,
    "affirmative_mention": false,
    "visible": false,
    "competitors": []
@@ -335,6 +413,17 @@
    },
    "secs": 0,
    "error": null,
+   "source_links": [
+    "https://handledagency.co/resources/how-to-automate-client-onboarding-for-marketing-agencies/",
+    "https://www.catalyticsautomation.com/blog/marketing-agency-automation",
+    "https://handledagency.co/resources/how-to-automate-client-onboarding-for-marketing-agencies/",
+    "https://makeautomation.co/marketing-automation-for-agencies/",
+    "https://developers.google.com/apps-script/guides/triggers/installable",
+    "https://developers.google.com/apps-script/guides/triggers",
+    "https://developers.google.com/apps-script/guides/triggers/installable",
+    "https://developers.google.com/apps-script/guides/services/quotas",
+    "https://makeautomation.co/marketing-automation-for-agencies/"
+   ],
    "brand_mention": false,
    "weak_mention": false,
    "domain_mentioned": false,
@@ -343,6 +432,7 @@
    "lookalike_hosts": [],
    "email_only": false,
    "denial": false,
+   "general_disclaimer": false,
    "affirmative_mention": false,
    "visible": false,
    "competitors": []
@@ -360,6 +450,18 @@
    },
    "secs": 0,
    "error": null,
+   "source_links": [
+    "https://www.businessosstudio.com/",
+    "https://www.businessosstudio.com/",
+    "https://www.thebuildersopsstudio.com/",
+    "https://www.thebuildersopsstudio.com/",
+    "https://systemmagicstudio.com/ai-operations",
+    "https://systemmagicstudio.com/ai-operations",
+    "https://www.theops.studio/",
+    "https://www.theops.studio/",
+    "https://www.thebuildersopsstudio.com/",
+    "https://www.thebuildersopsstudio.com/"
+   ],
    "brand_mention": false,
    "weak_mention": false,
    "domain_mentioned": false,
@@ -368,6 +470,7 @@
    "lookalike_hosts": [],
    "email_only": false,
    "denial": false,
+   "general_disclaimer": true,
    "affirmative_mention": false,
    "visible": false,
    "competitors": []
@@ -385,6 +488,10 @@
    },
    "secs": 0,
    "error": null,
+   "source_links": [
+    "https://dsdillon.com/insights/how-much-does-a-website-audit-cost",
+    "https://thesamuellawfirm.com/what-does-it-really-cost-to-make-your-website-ada-accessible/"
+   ],
    "brand_mention": false,
    "weak_mention": false,
    "domain_mentioned": false,
@@ -393,6 +500,7 @@
    "lookalike_hosts": [],
    "email_only": false,
    "denial": false,
+   "general_disclaimer": false,
    "affirmative_mention": false,
    "visible": false,
    "competitors": []
@@ -410,6 +518,9 @@
    },
    "secs": 0,
    "error": null,
+   "source_links": [
+    "https://silverstone-ai.com/blog/best-ai-automation-agencies-los-angeles"
+   ],
    "brand_mention": false,
    "weak_mention": false,
    "domain_mentioned": false,
@@ -418,6 +529,7 @@
    "lookalike_hosts": [],
    "email_only": false,
    "denial": false,
+   "general_disclaimer": false,
    "affirmative_mention": false,
    "visible": false,
    "competitors": [
@@ -438,6 +550,16 @@
    },
    "secs": 0,
    "error": null,
+   "source_links": [
+    "https://tailortalk.ai/blogs/instagram-crm-manage-dm-leads",
+    "https://tailortalk.ai/blogs/instagram-crm-manage-dm-leads",
+    "https://tailortalk.ai/blogs/instagram-crm-manage-dm-leads",
+    "https://creatorflow.so/blog/instagram-dm-automation-jewelry-brands/",
+    "https://www.linkedin.com/posts/calendly_i-was-losing-clients-because-i-couldnt-activity-7421953136803782656-W97A",
+    "https://tailortalk.ai/blogs/instagram-crm-manage-dm-leads",
+    "https://creatorflow.so/blog/instagram-dm-automation-jewelry-brands/",
+    "https://tailortalk.ai/blogs/instagram-crm-manage-dm-leads"
+   ],
    "brand_mention": false,
    "weak_mention": false,
    "domain_mentioned": false,
@@ -446,6 +568,7 @@
    "lookalike_hosts": [],
    "email_only": false,
    "denial": false,
+   "general_disclaimer": false,
    "affirmative_mention": false,
    "visible": false,
    "competitors": []
@@ -463,6 +586,11 @@
    },
    "secs": 0,
    "error": null,
+   "source_links": [
+    "https://axisconsulting.io/",
+    "https://systemapic.com/crm/",
+    "https://clutch.co/it-services/crm"
+   ],
    "brand_mention": false,
    "weak_mention": false,
    "domain_mentioned": false,
@@ -471,6 +599,7 @@
    "lookalike_hosts": [],
    "email_only": false,
    "denial": false,
+   "general_disclaimer": false,
    "affirmative_mention": false,
    "visible": false,
    "competitors": [
@@ -490,6 +619,7 @@
    },
    "secs": 0,
    "error": null,
+   "source_links": [],
    "brand_mention": false,
    "weak_mention": false,
    "domain_mentioned": false,
@@ -498,6 +628,7 @@
    "lookalike_hosts": [],
    "email_only": false,
    "denial": false,
+   "general_disclaimer": false,
    "affirmative_mention": false,
    "visible": false,
    "competitors": []
@@ -515,6 +646,11 @@
    },
    "secs": 0,
    "error": null,
+   "source_links": [
+    "https://covisionconsultants.com/best-operations-consulting-firms-for-small-business/",
+    "https://covisionconsultants.com/best-operations-consulting-firms-for-small-business/",
+    "https://themanifest.com/business-consulting/operations/firms/los-angeles"
+   ],
    "brand_mention": false,
    "weak_mention": false,
    "domain_mentioned": false,
@@ -523,6 +659,7 @@
    "lookalike_hosts": [],
    "email_only": false,
    "denial": false,
+   "general_disclaimer": false,
    "affirmative_mention": false,
    "visible": false,
    "competitors": []
@@ -540,6 +677,21 @@
    },
    "secs": 0,
    "error": null,
+   "source_links": [
+    "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
+    "https://help.openai.com/en/articles/12627856-publishers-and-developers-faq%23:~:text=ChatGPT%20automatically%20includes%20the%20UTM%20parameter%20utm_source=chatgpt.com%20in%20referral%20URLs,%20enabling%20clear%20tracking%20and%20analysis%20of%20inbound%20traffic%20from%20ChatGPT%20search%20results",
+    "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
+    "https://help.openai.com/en/articles/20001635-setting-up-your-business-on-chatgpt",
+    "https://www.vistaprint.co.uk/hub/small-business-seo-llms",
+    "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
+    "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
+    "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
+    "https://help.openai.com/en/articles/20001635-setting-up-your-business-on-chatgpt",
+    "https://help.openai.com/en/articles/12627856-publishers-and-developers-faq%23:~:text=ChatGPT%20automatically%20includes%20the%20UTM%20parameter%20utm_source=chatgpt.com%20in%20referral%20URLs,%20enabling%20clear%20tracking%20and%20analysis%20of%20inbound%20traffic%20from%20ChatGPT%20search%20results",
+    "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
+    "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
+    "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+   ],
    "brand_mention": false,
    "weak_mention": false,
    "domain_mentioned": false,
@@ -548,6 +700,7 @@
    "lookalike_hosts": [],
    "email_only": false,
    "denial": false,
+   "general_disclaimer": false,
    "affirmative_mention": false,
    "visible": false,
    "competitors": []

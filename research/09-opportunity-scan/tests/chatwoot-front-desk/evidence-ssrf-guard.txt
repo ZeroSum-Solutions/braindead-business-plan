@@ -1,0 +1,4 @@
+Captured from `docker compose logs sidekiq` at 2026-11-19 09:41:19Z (log lost on container recreate; text copied from the session output):
+W, [2026-11-19T09:41:19.571116 #1]  WARN -- : [ActiveJob] [AgentBots::WebhookJob] Exception: Invalid webhook URL http://host.docker.internal:8777/webhook : Hostname 'host.docker.internal' has no public ip addresses
+Chatwoot posted to the visitor: "Conversation was marked open by system due to an error with the agent bot." (3 times)
+Fix: SAFE_FETCH_ALLOW_PRIVATE_NETWORK=true in .env (source: lib/safe_fetch.rb line 37), then `docker compose up -d --force-recreate rails sidekiq`.

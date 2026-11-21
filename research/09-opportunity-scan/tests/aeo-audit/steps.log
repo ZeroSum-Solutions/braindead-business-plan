@@ -1,0 +1,12 @@
+01:35:19 START test (agent clock began 01:34:55)
+01:36:00 read ZAB-6/7/8 scripts, found FP fixtures (Claude branded 1-4, claude2 domain, chatgpt4 'inaccessible')
+01:36:59 check_site.py patched (CLI site arg, polite crawl, extra evidence); running site checks x3
+01:39:11 patched metric aeo_metric.py + test_metric.py: ZAB-6 7 FP -> 0 FP
+01:41:05 sites.json + run_audit.py written
+01:41:09 LLM run zerosum start
+01:42:32 LLM run zerosum end
+01:42:36 LLM run whiskey+evensen start
+01:43:24 annotate zerosum done
+01:47:41 evensen site re-run (foreground)
+01:52:09 alt-attr patch (missing vs empty alt); re-running 3 site checks
+01:56:30 report_content.py + build_report.py written; building

@@ -1,0 +1,32 @@
+{
+ "ld_blocks": 2,
+ "ld_parse_errors": 0,
+ "ld_types": [
+  "BusinessAudience",
+  "Country",
+  "Offer",
+  "Person",
+  "PostalAddress",
+  "PriceSpecification",
+  "ProfessionalService",
+  "Service"
+ ],
+ "has_faqpage": false,
+ "has_logo": false,
+ "has_sameas": false,
+ "has_breadcrumb": false,
+ "headings": 22,
+ "question_headings_n": 0,
+ "question_headings": [],
+ "answer_blocks_40_60w": 0,
+ "answer_blocks_total": 15,
+ "images": 5,
+ "images_without_alt": 5,
+ "words": 918,
+ "details_faq": 5,
+ "has_og": true,
+ "has_canonical": true,
+ "has_date": false,
+ "title_len": 77,
+ "desc_len": 180
+}

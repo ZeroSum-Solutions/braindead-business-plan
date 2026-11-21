@@ -1,0 +1,3 @@
+Read the skill at /Users/zero-suminc./Inbox/misc/zs-agent-business/2026-11/opportunity-scan/tests/marketingskills-pages/repo/skills/product-marketing/SKILL.md and follow its "Auto-draft from codebase" path (option 1, no questions: the owner is not available, so mark anything you cannot source as "UNKNOWN - needs owner").
+The "codebase" is this folder: site-copy/*.md (crawled copies of zerosumsolutions.com pages) and zero-sum-facts.md.
+Write the result to .agents/product-marketing.md. Use only facts found in those files. Quote prices exactly. Do not invent clients, results, reviews, years in business or team size. Keep it under 250 lines.

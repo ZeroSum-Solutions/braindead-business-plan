@@ -1,0 +1,428 @@
+{
+ "site": "https://zerosumsolutions.com",
+ "checked": "2026-11-19 01:52",
+ "own_site": true,
+ "robots_txt": {
+  "status": 200,
+  "is_real_robots": true,
+  "body": "User-Agent: *\nAllow: /\n\nHost: https://zerosumsolutions.com\nSitemap: https://zerosumsolutions.com/sitemap.xml\n"
+ },
+ "bots": {
+  "GPTBot": {
+   "robots_allows": true,
+   "http_status": 200
+  },
+  "OAI-SearchBot": {
+   "robots_allows": true,
+   "http_status": 200
+  },
+  "ChatGPT-User": {
+   "robots_allows": true,
+   "http_status": 200
+  },
+  "ClaudeBot": {
+   "robots_allows": true,
+   "http_status": 200
+  },
+  "Claude-SearchBot": {
+   "robots_allows": true,
+   "http_status": 200
+  },
+  "Claude-User": {
+   "robots_allows": true,
+   "http_status": 200
+  },
+  "PerplexityBot": {
+   "robots_allows": true,
+   "http_status": 200
+  },
+  "Perplexity-User": {
+   "robots_allows": true,
+   "http_status": 200
+  },
+  "Google-Extended": {
+   "robots_allows": true,
+   "http_status": 200
+  },
+  "Googlebot": {
+   "robots_allows": true,
+   "http_status": 200
+  },
+  "Bingbot": {
+   "robots_allows": true,
+   "http_status": 200
+  },
+  "Applebot-Extended": {
+   "robots_allows": true,
+   "http_status": 200
+  },
+  "CCBot": {
+   "robots_allows": true,
+   "http_status": 200
+  },
+  "Bytespider": {
+   "robots_allows": true,
+   "http_status": 200
+  }
+ },
+ "files": {
+  "/llms.txt": {
+   "status": 404,
+   "bytes": 0,
+   "html_fallback": false
+  },
+  "/sitemap.xml": {
+   "status": 200,
+   "bytes": 1665,
+   "html_fallback": false
+  },
+  "/wp-sitemap.xml": {
+   "status": 404,
+   "bytes": 0,
+   "html_fallback": false
+  }
+ },
+ "sitemap_found": true,
+ "home_status": 200,
+ "sitemap_urls": [
+  "https://zerosumsolutions.com/",
+  "https://zerosumsolutions.com/services",
+  "https://zerosumsolutions.com/process",
+  "https://zerosumsolutions.com/about",
+  "https://zerosumsolutions.com/book",
+  "https://zerosumsolutions.com/contact",
+  "https://zerosumsolutions.com/privacy",
+  "https://zerosumsolutions.com/terms",
+  "https://zerosumsolutions.com/accessibility",
+  "https://zerosumsolutions.com/for/jewelers",
+  "https://zerosumsolutions.com/for/studios",
+  "https://zerosumsolutions.com/for/fitness",
+  "https://zerosumsolutions.com/for/agencies"
+ ],
+ "pages": {
+  "https://zerosumsolutions.com/": {
+   "status": 200,
+   "title": "Zero Sum: business systems studio, Los Angeles",
+   "meta_description_len": 215,
+   "h1": [
+    "Fix your costliest workflow first, with the software you already pay for."
+   ],
+   "ld_types": [
+    "ProfessionalService"
+   ],
+   "has_faqpage": false,
+   "has_logo": false,
+   "has_sameas": false,
+   "has_telephone_ld": false,
+   "has_address_ld": true,
+   "has_hours_ld": false,
+   "has_rating_ld": false,
+   "has_product_or_offer_ld": false,
+   "has_breadcrumb": false,
+   "headings": 9,
+   "question_headings": [],
+   "answer_blocks_40_60w": 0,
+   "answer_blocks_total": 8,
+   "images": 18,
+   "images_without_alt": 0,
+   "images_empty_alt": 18,
+   "words": 367,
+   "phone_on_page": false,
+   "street_address_on_page": false,
+   "prices_on_page": [
+    "$1,500",
+    "$5,000,",
+    "$5,000",
+    "$5,000",
+    "$1,500"
+   ],
+   "social_links": [],
+   "has_details_faq": false,
+   "has_og": true,
+   "has_canonical": true,
+   "has_date": false
+  },
+  "https://zerosumsolutions.com/services": {
+   "status": 200,
+   "title": "Services and prices \u00b7 Zero Sum",
+   "meta_description_len": 102,
+   "h1": [
+    "Services"
+   ],
+   "ld_types": [
+    "ProfessionalService"
+   ],
+   "has_faqpage": false,
+   "has_logo": false,
+   "has_sameas": false,
+   "has_telephone_ld": false,
+   "has_address_ld": true,
+   "has_hours_ld": false,
+   "has_rating_ld": false,
+   "has_product_or_offer_ld": false,
+   "has_breadcrumb": false,
+   "headings": 16,
+   "question_headings": [],
+   "answer_blocks_40_60w": 0,
+   "answer_blocks_total": 10,
+   "images": 7,
+   "images_without_alt": 0,
+   "images_empty_alt": 7,
+   "words": 542,
+   "phone_on_page": false,
+   "street_address_on_page": false,
+   "prices_on_page": [
+    "$1,500",
+    "$5,000,",
+    "$5,000",
+    "$1,500",
+    "$5,000"
+   ],
+   "social_links": [],
+   "has_details_faq": false,
+   "has_og": true,
+   "has_canonical": true,
+   "has_date": false
+  },
+  "https://zerosumsolutions.com/process": {
+   "status": 200,
+   "title": "How we work \u00b7 Zero Sum",
+   "meta_description_len": 102,
+   "h1": [
+    "How we work"
+   ],
+   "ld_types": [
+    "ProfessionalService"
+   ],
+   "has_faqpage": false,
+   "has_logo": false,
+   "has_sameas": false,
+   "has_telephone_ld": false,
+   "has_address_ld": true,
+   "has_hours_ld": false,
+   "has_rating_ld": false,
+   "has_product_or_offer_ld": false,
+   "has_breadcrumb": false,
+   "headings": 19,
+   "question_headings": [],
+   "answer_blocks_40_60w": 0,
+   "answer_blocks_total": 11,
+   "images": 7,
+   "images_without_alt": 0,
+   "images_empty_alt": 7,
+   "words": 696,
+   "phone_on_page": false,
+   "street_address_on_page": false,
+   "prices_on_page": [
+    "$1,500",
+    "$5,000,",
+    "$1,000",
+    "$1,000"
+   ],
+   "social_links": [],
+   "has_details_faq": true,
+   "has_og": true,
+   "has_canonical": true,
+   "has_date": false
+  },
+  "https://zerosumsolutions.com/about": {
+   "status": 200,
+   "title": "About \u00b7 Zero Sum",
+   "meta_description_len": 94,
+   "h1": [
+    "About"
+   ],
+   "ld_types": [
+    "ProfessionalService"
+   ],
+   "has_faqpage": false,
+   "has_logo": false,
+   "has_sameas": false,
+   "has_telephone_ld": false,
+   "has_address_ld": true,
+   "has_hours_ld": false,
+   "has_rating_ld": false,
+   "has_product_or_offer_ld": false,
+   "has_breadcrumb": false,
+   "headings": 6,
+   "question_headings": [
+    "Building something related?"
+   ],
+   "answer_blocks_40_60w": 0,
+   "answer_blocks_total": 5,
+   "images": 7,
+   "images_without_alt": 0,
+   "images_empty_alt": 7,
+   "words": 249,
+   "phone_on_page": false,
+   "street_address_on_page": false,
+   "prices_on_page": [
+    "$1,500",
+    "$5,000,"
+   ],
+   "social_links": [],
+   "has_details_faq": false,
+   "has_og": true,
+   "has_canonical": true,
+   "has_date": false
+  },
+  "https://zerosumsolutions.com/book": {
+   "status": 200,
+   "title": "Book a free call \u00b7 Zero Sum",
+   "meta_description_len": 60,
+   "h1": [
+    "Book a free 30-minute call"
+   ],
+   "ld_types": [
+    "ProfessionalService"
+   ],
+   "has_faqpage": false,
+   "has_logo": false,
+   "has_sameas": false,
+   "has_telephone_ld": false,
+   "has_address_ld": true,
+   "has_hours_ld": false,
+   "has_rating_ld": false,
+   "has_product_or_offer_ld": false,
+   "has_breadcrumb": false,
+   "headings": 1,
+   "question_headings": [],
+   "answer_blocks_40_60w": 0,
+   "answer_blocks_total": 0,
+   "images": 3,
+   "images_without_alt": 0,
+   "images_empty_alt": 3,
+   "words": 107,
+   "phone_on_page": false,
+   "street_address_on_page": false,
+   "prices_on_page": [
+    "$1,500",
+    "$5,000,",
+    "$5,000",
+    "$1,500"
+   ],
+   "social_links": [],
+   "has_details_faq": false,
+   "has_og": true,
+   "has_canonical": true,
+   "has_date": false
+  },
+  "https://zerosumsolutions.com/contact": {
+   "status": 200,
+   "title": "Contact \u00b7 Zero Sum",
+   "meta_description_len": 64,
+   "h1": [
+    "Contact"
+   ],
+   "ld_types": [
+    "ProfessionalService"
+   ],
+   "has_faqpage": false,
+   "has_logo": false,
+   "has_sameas": false,
+   "has_telephone_ld": false,
+   "has_address_ld": true,
+   "has_hours_ld": false,
+   "has_rating_ld": false,
+   "has_product_or_offer_ld": false,
+   "has_breadcrumb": false,
+   "headings": 6,
+   "question_headings": [],
+   "answer_blocks_40_60w": 0,
+   "answer_blocks_total": 4,
+   "images": 3,
+   "images_without_alt": 0,
+   "images_empty_alt": 3,
+   "words": 110,
+   "phone_on_page": false,
+   "street_address_on_page": false,
+   "prices_on_page": [
+    "$1,500",
+    "$5,000,"
+   ],
+   "social_links": [],
+   "has_details_faq": false,
+   "has_og": true,
+   "has_canonical": true,
+   "has_date": false
+  },
+  "https://zerosumsolutions.com/privacy": {
+   "status": 200,
+   "title": "Privacy Policy \u00b7 Zero Sum",
+   "meta_description_len": 144,
+   "h1": [
+    "Privacy Policy"
+   ],
+   "ld_types": [
+    "ProfessionalService"
+   ],
+   "has_faqpage": false,
+   "has_logo": false,
+   "has_sameas": false,
+   "has_telephone_ld": false,
+   "has_address_ld": true,
+   "has_hours_ld": false,
+   "has_rating_ld": false,
+   "has_product_or_offer_ld": false,
+   "has_breadcrumb": false,
+   "headings": 19,
+   "question_headings": [],
+   "answer_blocks_40_60w": 5,
+   "answer_blocks_total": 11,
+   "images": 3,
+   "images_without_alt": 0,
+   "images_empty_alt": 3,
+   "words": 1877,
+   "phone_on_page": false,
+   "street_address_on_page": true,
+   "prices_on_page": [
+    "$1,500",
+    "$5,000,"
+   ],
+   "social_links": [],
+   "has_details_faq": false,
+   "has_og": true,
+   "has_canonical": true,
+   "has_date": false
+  },
+  "https://zerosumsolutions.com/terms": {
+   "status": 200,
+   "title": "Terms of Use \u00b7 Zero Sum",
+   "meta_description_len": 115,
+   "h1": [
+    "Terms of Use"
+   ],
+   "ld_types": [
+    "ProfessionalService"
+   ],
+   "has_faqpage": false,
+   "has_logo": false,
+   "has_sameas": false,
+   "has_telephone_ld": false,
+   "has_address_ld": true,
+   "has_hours_ld": false,
+   "has_rating_ld": false,
+   "has_product_or_offer_ld": false,
+   "has_breadcrumb": false,
+   "headings": 10,
+   "question_headings": [],
+   "answer_blocks_40_60w": 3,
+   "answer_blocks_total": 8,
+   "images": 3,
+   "images_without_alt": 0,
+   "images_empty_alt": 3,
+   "words": 817,
+   "phone_on_page": false,
+   "street_address_on_page": true,
+   "prices_on_page": [
+    "$1,500",
+    "$5,000,"
+   ],
+   "social_links": [],
+   "has_details_faq": false,
+   "has_og": true,
+   "has_canonical": true,
+   "has_date": false
+  }
+ }
+}

@@ -1,0 +1,8 @@
+2026-11-19T09:35:01Z
+09:35:49 compose up (pull starts)
+09:39:08 first login done
+09:42:29 fix: SAFE_FETCH_ALLOW_PRIVATE_NETWORK=true; recreate rails+sidekiq
+09:46:37 20-message run start
+09:50:07 admin onboarding step passed (extra required step: role/industry/size/source/website)
+t_end_tests 09:51:21; elapsed since t0: 980s
+09:51:34 teardown: compose down -v

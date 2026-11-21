@@ -1,0 +1,800 @@
+{
+  "url": "https://zs-draft.test/",
+  "scannedAt": "2026-11-19T09:46:56.292Z",
+  "discovery": {
+    "robotsTxt": {
+      "exists": true,
+      "content": "User-Agent: *\nAllow: /\n\nSitemap: https://zs-draft.test/sitemap.xml\n",
+      "hasAiDisallow": false
+    },
+    "llmsTxt": {
+      "exists": false,
+      "contentLength": 0,
+      "content": null
+    },
+    "llmsFullTxt": {
+      "exists": false,
+      "contentLength": 0
+    },
+    "sitemap": {
+      "exists": true,
+      "urls": [
+        "https://zs-draft.test/"
+      ]
+    },
+    "aiIndex": {
+      "exists": false,
+      "content": null
+    },
+    "homepage": {
+      "url": "https://zs-draft.test/"
+    },
+    "botAccess": [
+      {
+        "bot": "GPTBot",
+        "company": "OpenAI",
+        "purpose": "AI training & ChatGPT",
+        "allowed": true
+      },
+      {
+        "bot": "ChatGPT-User",
+        "company": "OpenAI",
+        "purpose": "ChatGPT browsing",
+        "allowed": true
+      },
+      {
+        "bot": "OAI-SearchBot",
+        "company": "OpenAI",
+        "purpose": "ChatGPT search",
+        "allowed": true
+      },
+      {
+        "bot": "ClaudeBot",
+        "company": "Anthropic",
+        "purpose": "Claude AI training",
+        "allowed": true
+      },
+      {
+        "bot": "Claude-User",
+        "company": "Anthropic",
+        "purpose": "Claude web access",
+        "allowed": true
+      },
+      {
+        "bot": "Claude-SearchBot",
+        "company": "Anthropic",
+        "purpose": "Claude search",
+        "allowed": true
+      },
+      {
+        "bot": "anthropic-ai",
+        "company": "Anthropic",
+        "purpose": "Claude training (legacy)",
+        "allowed": true
+      },
+      {
+        "bot": "Google-Extended",
+        "company": "Google",
+        "purpose": "Gemini AI training",
+        "allowed": true
+      },
+      {
+        "bot": "Gemini-Deep-Research",
+        "company": "Google",
+        "purpose": "Gemini Deep Research",
+        "allowed": true
+      },
+      {
+        "bot": "PerplexityBot",
+        "company": "Perplexity",
+        "purpose": "Perplexity search",
+        "allowed": true
+      },
+      {
+        "bot": "Perplexity-User",
+        "company": "Perplexity",
+        "purpose": "Perplexity browsing",
+        "allowed": true
+      },
+      {
+        "bot": "Bytespider",
+        "company": "ByteDance",
+        "purpose": "TikTok / Doubao AI",
+        "allowed": true
+      },
+      {
+        "bot": "CCBot",
+        "company": "Common Crawl",
+        "purpose": "Open training datasets",
+        "allowed": true
+      },
+      {
+        "bot": "Meta-ExternalAgent",
+        "company": "Meta",
+        "purpose": "Llama AI training",
+        "allowed": true
+      },
+      {
+        "bot": "FacebookBot",
+        "company": "Meta",
+        "purpose": "Meta link previews & AI",
+        "allowed": true
+      },
+      {
+        "bot": "Amazonbot",
+        "company": "Amazon",
+        "purpose": "Alexa & Rufus AI",
+        "allowed": true
+      },
+      {
+        "bot": "Applebot-Extended",
+        "company": "Apple",
+        "purpose": "Apple Intelligence",
+        "allowed": true
+      },
+      {
+        "bot": "cohere-ai",
+        "company": "Cohere",
+        "purpose": "Cohere AI training",
+        "allowed": true
+      },
+      {
+        "bot": "DuckAssistBot",
+        "company": "DuckDuckGo",
+        "purpose": "DuckAssist AI answers",
+        "allowed": true
+      },
+      {
+        "bot": "GrokBot",
+        "company": "xAI",
+        "purpose": "Grok AI training",
+        "allowed": true
+      },
+      {
+        "bot": "AI2Bot",
+        "company": "Allen AI",
+        "purpose": "Academic AI research",
+        "allowed": true
+      },
+      {
+        "bot": "YouBot",
+        "company": "You.com",
+        "purpose": "You.com AI search",
+        "allowed": true
+      },
+      {
+        "bot": "PetalBot",
+        "company": "Huawei",
+        "purpose": "Petal Search & AI",
+        "allowed": true
+      }
+    ]
+  },
+  "pages": [
+    {
+      "url": "https://zs-draft.test/",
+      "pathname": "/",
+      "title": "FAQ for owner-led jewelers in Los Angeles · Zero Sum",
+      "description": "FAQ for owner-led jewelers in Los Angeles: prices from $1,000, what Zero Sum fixes first, access, AI, payment and what happens if a build fails.",
+      "content": "## How much does Zero Sum charge owner-led jewelers?\n\nPrices start at $1,000 for a read-only check, from $5,000 for a first working workflow, from $750 a month for Care, and from $1,500 for a website audit. These are starting prices in US dollars. Every project gets a fixed quote before work starts. Prices were checked on the services page on 19 November 2026.\n\n[See every starting price](https://zerosumsolutions.com/services)\n\n## Who is Zero Sum for, and where does Devin work?\n\nZero Sum works with owner-led jewelers who do bridal and custom work. It is a business systems studio in Los Angeles. Devin Wiggins works in person across Southern California and remotely everywhere else. He is the one person accountable from the first call to the handover, and AI agents do parts of the build.\n\n[About Zero Sum](https://zerosumsolutions.com/about)\n\n## What does Zero Sum fix first for a jeweler?\n\nThe first workflow is the enquiry, from the first message to a quote. One inbox collects DMs, email and website form enquiries, with who answered and when. A consult booking page sends a confirmation and a reminder before the visit. An open quote that goes quiet returns to your list on a date you set.\n\n[The jewelers page](https://zerosumsolutions.com/for/jewelers)\n\n## Do I have to change software?\n\nNo. The work happens inside the tools you already pay for: your online store, your point of sale, email and the social accounts your enquiries come from. If one of them will not allow outside access, the read-only check finds that out before any build starts. Your staff do not have to learn a new system first.\n\n## We sell online too. Does that change anything?\n\nNo. The first workflow is the enquiry, from the first message to a quote, wherever it arrives. Online orders can be a later milestone, quoted on its own. Larger projects after the first workflow are scoped in milestones, and each milestone has its own fixed quote and its own tests.\n\n## Will AI talk to my customers?\n\nOnly where you decide it should. A reply can wait as a draft until someone on your team approves it, and nothing chases a client without your say. AI agents do parts of the build. Devin checks the result before you see it, and you approve what ships.\n\n## What access do you need?\n\nRead-only access comes first, for the feasibility check. That is five hours of read-only work on your own systems, with a live sample. Write access comes only when a build needs it, and only after you approve it. The proposal says what Zero Sum can see.\n\n[How we work](https://zerosumsolutions.com/process)\n\n## What if it doesn&#x27;t work?\n\nThere are two exits. If your software blocks access during the check, the work stops there and you get the reason in writing. If the build fails the tests you agreed, Devin has 10 business days to fix it. If it still fails, that milestone&#x27;s fee is refunded. After launch you get 30 days of defect correction.\n\n## How long does a first workflow take?\n\nThe aim is a working first workflow within four weeks. Dates depend on access to your systems and are set in your quote. You approve each step before it starts. The read-only check comes first and ends with a written go or no-go and a fixed quote.\n\n## How and when do I pay?\n\nThe $1,000 read-only check is due at signing and counts toward the build. For a build, half the fee is due before building and the rest when the tests you agreed pass. Audits are paid at booking. Hosting, model usage, software and travel are billed at cost and disclosed before signing.\n\n## Who owns the work, and what does it cost to run?\n\nEvery proposal states who owns the work and how you export it, before you sign. It also estimates the running costs: hosting, model usage and software, billed at cost and shown before you sign. Once something runs, Care from $750 a month covers monitoring, updates and backups, with up to 2 hours of changes.\n\n## How do I start?\n\nBook a free 30-minute call with Devin. You leave with a suggested first step and its price, or a plain answer that it isn&#x27;t a fit. If you prefer email, send your website address to devin@zerosumsolutions.com. Devin replies with what he would fix first. No call is needed for that.\n\n[Book a free call](https://zerosumsolutions.com/book)\n\n## Start with one workflow.\n\nA free 30-minute call with Devin needs no purchase. You can also email [devin@zerosumsolutions.com](mailto:devin@zerosumsolutions.com) with your website address for a free website check.\n\n[Book a free call](https://zerosumsolutions.com/book)",
+      "jsonLd": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebPage",
+              "@id": "https://zerosumsolutions.com/for/jewelers/faq#webpage",
+              "url": "https://zerosumsolutions.com/for/jewelers/faq",
+              "name": "FAQ for owner-led jewelers in Los Angeles · Zero Sum",
+              "description": "FAQ for owner-led jewelers in Los Angeles: prices from $1,000, what Zero Sum fixes first, access, AI, payment and what happens if a build fails.",
+              "inLanguage": "en-US",
+              "datePublished": "2026-11-19",
+              "dateModified": "2026-11-19",
+              "breadcrumb": {
+                "@id": "https://zerosumsolutions.com/for/jewelers/faq#breadcrumb"
+              },
+              "about": {
+                "@id": "https://zerosumsolutions.com/#organization"
+              },
+              "mainEntity": {
+                "@id": "https://zerosumsolutions.com/for/jewelers/faq#faq"
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": "https://zerosumsolutions.com/for/jewelers/faq#breadcrumb",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Home",
+                  "item": "https://zerosumsolutions.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "For jewelers",
+                  "item": "https://zerosumsolutions.com/for/jewelers"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "FAQ",
+                  "item": "https://zerosumsolutions.com/for/jewelers/faq"
+                }
+              ]
+            },
+            {
+              "@type": "ProfessionalService",
+              "@id": "https://zerosumsolutions.com/#organization",
+              "name": "Zero Sum Solutions",
+              "url": "https://zerosumsolutions.com",
+              "email": "devin@zerosumsolutions.com",
+              "description": "Business systems studio in Los Angeles. One workflow at a time, inside the tools a business already pays for.",
+              "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Los Angeles",
+                "addressRegion": "CA",
+                "addressCountry": "US"
+              },
+              "areaServed": "Southern California, and remote elsewhere",
+              "founder": {
+                "@type": "Person",
+                "name": "Devin Wiggins"
+              }
+            },
+            {
+              "@type": "FAQPage",
+              "@id": "https://zerosumsolutions.com/for/jewelers/faq#faq",
+              "url": "https://zerosumsolutions.com/for/jewelers/faq",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "How much does Zero Sum charge owner-led jewelers?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Prices start at $1,000 for a read-only check, from $5,000 for a first working workflow, from $750 a month for Care, and from $1,500 for a website audit. These are starting prices in US dollars. Every project gets a fixed quote before work starts. Prices were checked on the services page on 19 November 2026."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Who is Zero Sum for, and where does Devin work?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Zero Sum works with owner-led jewelers who do bridal and custom work. It is a business systems studio in Los Angeles. Devin Wiggins works in person across Southern California and remotely everywhere else. He is the one person accountable from the first call to the handover, and AI agents do parts of the build."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "What does Zero Sum fix first for a jeweler?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "The first workflow is the enquiry, from the first message to a quote. One inbox collects DMs, email and website form enquiries, with who answered and when. A consult booking page sends a confirmation and a reminder before the visit. An open quote that goes quiet returns to your list on a date you set."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Do I have to change software?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "No. The work happens inside the tools you already pay for: your online store, your point of sale, email and the social accounts your enquiries come from. If one of them will not allow outside access, the read-only check finds that out before any build starts. Your staff do not have to learn a new system first."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "We sell online too. Does that change anything?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "No. The first workflow is the enquiry, from the first message to a quote, wherever it arrives. Online orders can be a later milestone, quoted on its own. Larger projects after the first workflow are scoped in milestones, and each milestone has its own fixed quote and its own tests."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Will AI talk to my customers?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Only where you decide it should. A reply can wait as a draft until someone on your team approves it, and nothing chases a client without your say. AI agents do parts of the build. Devin checks the result before you see it, and you approve what ships."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "What access do you need?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Read-only access comes first, for the feasibility check. That is five hours of read-only work on your own systems, with a live sample. Write access comes only when a build needs it, and only after you approve it. The proposal says what Zero Sum can see."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "What if it doesn't work?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "There are two exits. If your software blocks access during the check, the work stops there and you get the reason in writing. If the build fails the tests you agreed, Devin has 10 business days to fix it. If it still fails, that milestone's fee is refunded. After launch you get 30 days of defect correction."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "How long does a first workflow take?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "The aim is a working first workflow within four weeks. Dates depend on access to your systems and are set in your quote. You approve each step before it starts. The read-only check comes first and ends with a written go or no-go and a fixed quote."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "How and when do I pay?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "The $1,000 read-only check is due at signing and counts toward the build. For a build, half the fee is due before building and the rest when the tests you agreed pass. Audits are paid at booking. Hosting, model usage, software and travel are billed at cost and disclosed before signing."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Who owns the work, and what does it cost to run?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Every proposal states who owns the work and how you export it, before you sign. It also estimates the running costs: hosting, model usage and software, billed at cost and shown before you sign. Once something runs, Care from $750 a month covers monitoring, updates and backups, with up to 2 hours of changes."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "How do I start?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Book a free 30-minute call with Devin. You leave with a suggested first step and its price, or a plain answer that it isn't a fit. If you prefer email, send your website address to devin@zerosumsolutions.com. Devin replies with what he would fix first. No call is needed for that."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "ogTags": {
+        "og:type": "website",
+        "og:site_name": "Zero Sum",
+        "og:title": "FAQ for owner-led jewelers in Los Angeles · Zero Sum",
+        "og:description": "FAQ for owner-led jewelers in Los Angeles: prices from $1,000, what Zero Sum fixes first, access, AI, payment and what happens if a build fails.",
+        "og:url": "https://zerosumsolutions.com/for/jewelers/faq",
+        "og:locale": "en_US"
+      }
+    }
+  ],
+  "audit": {
+    "score": 81,
+    "categories": [
+      {
+        "name": "AI Access",
+        "score": 17,
+        "maxScore": 20,
+        "checks": [
+          {
+            "label": "robots.txt exists",
+            "passed": true,
+            "points": 3
+          },
+          {
+            "label": "llms.txt exists",
+            "passed": false,
+            "points": 0
+          },
+          {
+            "label": "sitemap.xml exists",
+            "passed": true,
+            "points": 3
+          },
+          {
+            "label": "No blanket disallow rules blocking AI crawlers",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "Major AI bots allowed (GPTBot, ClaudeBot, Google-Extended, PerplexityBot)",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "23/23 AI crawlers can access site",
+            "passed": true,
+            "points": 3
+          }
+        ]
+      },
+      {
+        "name": "Content Structure",
+        "score": 20,
+        "maxScore": 20,
+        "checks": [
+          {
+            "label": "Pages found",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "Pages with substantial content",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "Heading structure present",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "Well-structured paragraphs",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "Images have alt text (70%+)",
+            "passed": true,
+            "points": 4
+          }
+        ]
+      },
+      {
+        "name": "Schema Presence",
+        "score": 4,
+        "maxScore": 20,
+        "checks": [
+          {
+            "label": "JSON-LD schema found",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "Organization name",
+            "passed": false,
+            "points": 0
+          },
+          {
+            "label": "Organization logo",
+            "passed": false,
+            "points": 0
+          },
+          {
+            "label": "FAQPage or HowTo schema",
+            "passed": false,
+            "points": 0
+          },
+          {
+            "label": "Article/WebPage schema",
+            "passed": false,
+            "points": 0
+          }
+        ]
+      },
+      {
+        "name": "Meta Quality",
+        "score": 20,
+        "maxScore": 20,
+        "checks": [
+          {
+            "label": "Title length (10-70 chars)",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "Description length (50-200 chars)",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "Open Graph tags present",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "80%+ pages have titles",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "Canonical URL set",
+            "passed": true,
+            "points": 4
+          }
+        ]
+      },
+      {
+        "name": "Citability",
+        "score": 20,
+        "maxScore": 20,
+        "checks": [
+          {
+            "label": "Direct answer paragraphs",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "Statistical data present",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "FAQ/Q&A patterns",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "Structured lists",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "500+ total words",
+            "passed": true,
+            "points": 4
+          }
+        ]
+      }
+    ],
+    "issues": [
+      {
+        "category": "AI Access",
+        "severity": "error",
+        "message": "Missing: llms.txt exists",
+        "fix": "Create an llms.txt file describing your site for LLMs. aeo.js generates this automatically."
+      },
+      {
+        "category": "Schema Presence",
+        "severity": "error",
+        "message": "Missing: Organization name",
+        "fix": "Add Organization schema with your company name."
+      },
+      {
+        "category": "Schema Presence",
+        "severity": "error",
+        "message": "Missing: Organization logo",
+        "fix": "Add a logo URL to your Organization schema."
+      },
+      {
+        "category": "Schema Presence",
+        "severity": "error",
+        "message": "Missing: FAQPage or HowTo schema",
+        "fix": "Add FAQPage or HowTo structured data to boost AI citation rate. aeo.js can generate this automatically."
+      },
+      {
+        "category": "Schema Presence",
+        "severity": "error",
+        "message": "Missing: Article/WebPage schema",
+        "fix": "Add Article or WebPage schema to content pages."
+      }
+    ],
+    "suggestions": [
+      "Create an llms.txt file describing your site for LLMs. aeo.js generates this automatically.",
+      "Add Organization schema with your company name.",
+      "Add a logo URL to your Organization schema.",
+      "Add FAQPage or HowTo structured data to boost AI citation rate. aeo.js can generate this automatically.",
+      "Add Article or WebPage schema to content pages."
+    ]
+  },
+  "citability": {
+    "averageScore": 78,
+    "pages": [
+      {
+        "pathname": "/",
+        "score": 78,
+        "dimensions": [
+          {
+            "name": "Answer Blocks",
+            "score": 25,
+            "maxScore": 25,
+            "details": "12 answer-quality paragraphs found"
+          },
+          {
+            "name": "Self-Containment",
+            "score": 25,
+            "maxScore": 25,
+            "details": "100% of paragraphs are self-contained"
+          },
+          {
+            "name": "Statistical Density",
+            "score": 12,
+            "maxScore": 25,
+            "details": "8 statistical claims (1.0 per 100 words)"
+          },
+          {
+            "name": "Structure Quality",
+            "score": 16,
+            "maxScore": 25,
+            "details": "13 headings, avg 50 words/paragraph, has short intro"
+          }
+        ],
+        "hints": [
+          {
+            "type": "suggestion",
+            "message": "No lists found — use bullet or numbered lists for key information"
+          }
+        ]
+      }
+    ]
+  },
+  "platformHints": [
+    {
+      "platform": "ChatGPT / SearchGPT",
+      "status": "needs-work",
+      "tips": [
+        "Enable llms.txt — ChatGPT uses this to understand your site content",
+        "Add Article or WebPage schema — helps ChatGPT extract structured content"
+      ]
+    },
+    {
+      "platform": "Perplexity",
+      "status": "good",
+      "tips": [
+        "Your site is well-optimized for Perplexity"
+      ]
+    },
+    {
+      "platform": "Google AI Overviews",
+      "status": "needs-work",
+      "tips": [
+        "Configure Organization name — Google AI uses this for E-E-A-T authority signals",
+        "Add sameAs social profiles — critical for Google Knowledge Panel and E-E-A-T",
+        "Add Organization logo — enhances Google search presence and AI Overviews"
+      ]
+    },
+    {
+      "platform": "Bing Copilot",
+      "status": "good",
+      "tips": [
+        "Your site is well-optimized for Bing Copilot"
+      ]
+    },
+    {
+      "platform": "Claude",
+      "status": "good",
+      "tips": [
+        "Add llms.txt — Claude uses this to understand your site's purpose and structure."
+      ]
+    },
+    {
+      "platform": "Gemini",
+      "status": "good",
+      "tips": [
+        "Add FAQPage schema — Gemini heavily favors structured Q&A content for AI Overviews."
+      ]
+    }
+  ],
+  "botAccess": [
+    {
+      "bot": "GPTBot",
+      "company": "OpenAI",
+      "purpose": "AI training & ChatGPT",
+      "allowed": true
+    },
+    {
+      "bot": "ChatGPT-User",
+      "company": "OpenAI",
+      "purpose": "ChatGPT browsing",
+      "allowed": true
+    },
+    {
+      "bot": "OAI-SearchBot",
+      "company": "OpenAI",
+      "purpose": "ChatGPT search",
+      "allowed": true
+    },
+    {
+      "bot": "ClaudeBot",
+      "company": "Anthropic",
+      "purpose": "Claude AI training",
+      "allowed": true
+    },
+    {
+      "bot": "Claude-User",
+      "company": "Anthropic",
+      "purpose": "Claude web access",
+      "allowed": true
+    },
+    {
+      "bot": "Claude-SearchBot",
+      "company": "Anthropic",
+      "purpose": "Claude search",
+      "allowed": true
+    },
+    {
+      "bot": "anthropic-ai",
+      "company": "Anthropic",
+      "purpose": "Claude training (legacy)",
+      "allowed": true
+    },
+    {
+      "bot": "Google-Extended",
+      "company": "Google",
+      "purpose": "Gemini AI training",
+      "allowed": true
+    },
+    {
+      "bot": "Gemini-Deep-Research",
+      "company": "Google",
+      "purpose": "Gemini Deep Research",
+      "allowed": true
+    },
+    {
+      "bot": "PerplexityBot",
+      "company": "Perplexity",
+      "purpose": "Perplexity search",
+      "allowed": true
+    },
+    {
+      "bot": "Perplexity-User",
+      "company": "Perplexity",
+      "purpose": "Perplexity browsing",
+      "allowed": true
+    },
+    {
+      "bot": "Bytespider",
+      "company": "ByteDance",
+      "purpose": "TikTok / Doubao AI",
+      "allowed": true
+    },
+    {
+      "bot": "CCBot",
+      "company": "Common Crawl",
+      "purpose": "Open training datasets",
+      "allowed": true
+    },
+    {
+      "bot": "Meta-ExternalAgent",
+      "company": "Meta",
+      "purpose": "Llama AI training",
+      "allowed": true
+    },
+    {
+      "bot": "FacebookBot",
+      "company": "Meta",
+      "purpose": "Meta link previews & AI",
+      "allowed": true
+    },
+    {
+      "bot": "Amazonbot",
+      "company": "Amazon",
+      "purpose": "Alexa & Rufus AI",
+      "allowed": true
+    },
+    {
+      "bot": "Applebot-Extended",
+      "company": "Apple",
+      "purpose": "Apple Intelligence",
+      "allowed": true
+    },
+    {
+      "bot": "cohere-ai",
+      "company": "Cohere",
+      "purpose": "Cohere AI training",
+      "allowed": true
+    },
+    {
+      "bot": "DuckAssistBot",
+      "company": "DuckDuckGo",
+      "purpose": "DuckAssist AI answers",
+      "allowed": true
+    },
+    {
+      "bot": "GrokBot",
+      "company": "xAI",
+      "purpose": "Grok AI training",
+      "allowed": true
+    },
+    {
+      "bot": "AI2Bot",
+      "company": "Allen AI",
+      "purpose": "Academic AI research",
+      "allowed": true
+    },
+    {
+      "bot": "YouBot",
+      "company": "You.com",
+      "purpose": "You.com AI search",
+      "allowed": true
+    },
+    {
+      "bot": "PetalBot",
+      "company": "Huawei",
+      "purpose": "Petal Search & AI",
+      "allowed": true
+    }
+  ],
+  "usesAeoJs": false
+}

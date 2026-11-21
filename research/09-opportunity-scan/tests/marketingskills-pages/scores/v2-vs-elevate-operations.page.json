@@ -1,0 +1,43 @@
+{
+ "ld_blocks": 4,
+ "ld_parse_errors": 0,
+ "ld_types": [
+  "Answer",
+  "BreadcrumbList",
+  "FAQPage",
+  "ListItem",
+  "Person",
+  "PostalAddress",
+  "ProfessionalService",
+  "Question",
+  "WebPage",
+  "WebSite"
+ ],
+ "has_faqpage": true,
+ "has_logo": false,
+ "has_sameas": false,
+ "has_breadcrumb": true,
+ "headings": 18,
+ "question_headings_n": 13,
+ "question_headings": [
+  "What is the difference between Zero Sum and Elevate Operations?",
+  "How do Zero Sum and Elevate Operations compare at a glance?",
+  "What does each firm actually do?",
+  "How do the prices compare?",
+  "Who is Zero Sum best for?",
+  "Who is Elevate Operations best for?",
+  "What should I ask both firms before I choose?",
+  "How do I start with Zero Sum?"
+ ],
+ "answer_blocks_40_60w": 10,
+ "answer_blocks_total": 11,
+ "images": 0,
+ "images_without_alt": 0,
+ "words": 1987,
+ "details_faq": 0,
+ "has_og": true,
+ "has_canonical": true,
+ "has_date": true,
+ "title_len": 50,
+ "desc_len": 161
+}

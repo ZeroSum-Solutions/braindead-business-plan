@@ -1,0 +1,51 @@
+== zerosum -> /Users/zero-suminc./Inbox/misc/zs-agent-business/2026-11/opportunity-scan/tests/aeo-audit/reports/zerosumsolutions.com.html
+OK   zerosum ans chatgpt id1: There is a similarly named ZeroSum, an automotive marketing technology
+OK   zerosum ans chatgpt id3: does not establish that Zero-sum Inc. and “Zero Sum Solutions” are the
+OK   zerosum chk Pages with sameAs links in the markup = 0 of 8
+OK   zerosum ans chatgpt id4: was inaccessible during my check, and searches found no published rate
+OK   zerosum ans chatgpt id2: Published starting price
+OK   zerosum chk Bot user agents that got HTTP 200 / pages with FAQ = 14 of 14 / 0 of 8 / 404
+OK   zerosum ans claude id9: Searching Google Maps for "website audit Los Angeles" or browsing
+OK   zerosum cnt claude: Clutch 5 of 12, Upwork 4 of 12, Yelp 4 of 12
+OK   zerosum chk Pages with an outside profile link = 0 of 8
+OK   zerosum ans chatgpt id15: https://breakwaterdigital.co/services/ai-consultant-los-angeles
+OK   zerosum ans chatgpt id15: https://kelenai.com/locations/los-angeles/
+OK   zerosum chk Titles = Services and prices · Zero Sum | How we work · Zero Sum | About · Zero Sum
+OK   zerosum ans chatgpt id3: I could verify a related corporate record, but not a reliable founder 
+OK   zerosum chk Pages with a phone number / pages with a street ad = 0 of 8 / 2 of 8
+stats {"chatgpt": {"cat_named": 0, "cat_n": 8, "bra_rec": 1, "bra_n": 4}, "claude": {"cat_named": 0, "cat_n": 8, "bra_rec": 0, "bra_n": 4}}
+fix hours total 9.5
+== whiskey -> /Users/zero-suminc./Inbox/misc/zs-agent-business/2026-11/opportunity-scan/tests/aeo-audit/reports/whiskeycrumbs.com.html
+OK   whiskey ans chatgpt id2: lists a starting price of $5 per person
+OK   whiskey ans chatgpt id2: A retainer/payment is required to secure your date
+OK   whiskey site: payment is due in full at the time of booking
+OK   whiskey chk Prices on the pricing page = $60, $70, $80, $30
+OK   whiskey ans chatgpt id7: Budget about $60–$75 per dozen
+OK   whiskey chk Titles = Whiskey Crumbs - Gallery | Whiskey Crumbs - Pricing | Whiskey Crumbs - Ordering
+OK   whiskey chk Pages with a search description / duplicate home U = 0 of 8 / yes
+OK   whiskey ans chatgpt id3: I couldn’t find a public class listing or confirmation that they teach
+OK   whiskey ans chatgpt id3: I couldn’t confirm mail shipping
+OK   whiskey chk Words on the online / in-person / other class page = 91 / 182 / 49
+OK   whiskey ans chatgpt id5: explicitly offers watercolor designs and gold/silver metallic details 
+OK   whiskey chk Images with no alt attribute (all crawled pages) / = 89 of 89 / 41 of 41
+OK   whiskey ans chatgpt id4: Your Baking Bestie
+OK   whiskey cnt claude: Instagram 12 of 12, Facebook 12 of 12, Etsy 8 of 12
+OK   whiskey chk Pages with an outside profile link = 0 of 8
+stats {"chatgpt": {"cat_named": 0, "cat_n": 8, "bra_rec": 4, "bra_n": 4}, "claude": {"cat_named": 0, "cat_n": 8, "bra_rec": 0, "bra_n": 4}}
+fix hours total 6
+== evensen -> /Users/zero-suminc./Inbox/misc/zs-agent-business/2026-11/opportunity-scan/tests/aeo-audit/reports/evensendesign.com.html
+OK   evensen ans chatgpt id4: typical project cost of $200,000–$10 million
+OK   evensen ans chatgpt id7: published full-service design fees start around $2,000 per room
+OK   evensen chk Pages that show a price = 0 of 6
+OK   evensen ans claude id1: I don't have reliable information about a business called Evensen Desi
+OK   evensen chk Home title / pages with a search description = Evensen Design – Evensen Design / 0 of 6
+OK   evensen chk Services H1 / Contact H1 / project URLs with the t = Let’s create a space with a story of its own. / Let’s create a space with a story of its own. / 15
+OK   evensen ans chatgpt id4: lists the same founder, website, address and phone number
+OK   evensen chk Pages with any structured data = 0 of 6
+OK   evensen ans chatgpt id6: https://joelmozersky.com/hospitality/
+OK   evensen ans chatgpt id12: belong on a strong Texas hospitality-design shortlist
+OK   evensen chk Site URLs with hospitality or vacation in the path = 0 of 26
+OK   evensen ans chatgpt id11: LSD Studio is the closest match to your brief
+OK   evensen chk Images with empty alt / words on /details/ = 33 of 33 / 50
+stats {"chatgpt": {"cat_named": 0, "cat_n": 8, "bra_rec": 4, "bra_n": 4}, "claude": {"cat_named": 0, "cat_n": 8, "bra_rec": 0, "bra_n": 4}}
+fix hours total 10

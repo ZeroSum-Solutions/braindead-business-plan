@@ -1,0 +1,42 @@
+{
+ "ld_blocks": 1,
+ "ld_parse_errors": 0,
+ "ld_types": [
+  "Answer",
+  "BreadcrumbList",
+  "FAQPage",
+  "ListItem",
+  "Person",
+  "PostalAddress",
+  "ProfessionalService",
+  "Question",
+  "WebPage"
+ ],
+ "has_faqpage": true,
+ "has_logo": false,
+ "has_sameas": false,
+ "has_breadcrumb": true,
+ "headings": 13,
+ "question_headings_n": 12,
+ "question_headings": [
+  "How much does Zero Sum charge owner-led jewelers?",
+  "Who is Zero Sum for, and where does Devin work?",
+  "What does Zero Sum fix first for a jeweler?",
+  "Do I have to change software?",
+  "We sell online too. Does that change anything?",
+  "Will AI talk to my customers?",
+  "What access do you need?",
+  "What if it doesn't work?"
+ ],
+ "answer_blocks_40_60w": 12,
+ "answer_blocks_total": 13,
+ "images": 0,
+ "images_without_alt": 0,
+ "words": 770,
+ "details_faq": 0,
+ "has_og": true,
+ "has_canonical": true,
+ "has_date": true,
+ "title_len": 52,
+ "desc_len": 144
+}

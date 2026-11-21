@@ -12,9 +12,13 @@ class Brand:
     weak_aliases: list = field(default_factory=list)  # loose: reported apart, never counted (e.g. "zero sum")
     competitors: dict = field(default_factory=dict)   # name -> [aliases]
 
-    def _rx(self, words):
+    def _rx(self, words, strict=True):
         parts = [re.escape(w).replace(r"\ ", r"[\s-]?") for w in words if w]
-        return re.compile(r"(?<![\w])(?:" + "|".join(parts) + r")(?![\w])", re.I) if parts else None
+        if not strict:  # competitors: a host such as zapier.com still names the competitor
+            return re.compile(r"(?<![\w])(?:" + "|".join(parts) + r")(?![\w])", re.I) if parts else None
+        # No word character, dot, hyphen, slash or @ may touch an alias, so hosts such as
+        # foo-zerosumsolutions.example or zerosumsolutions.ca never count as the brand name.
+        return re.compile(r"(?<![\w.@/-])(?:" + "|".join(parts) + r")(?![\w@/-]|\.\w)", re.I) if parts else None
 
     @property
     def strong(self):
@@ -25,7 +29,7 @@ class Brand:
         return self._rx(self.weak_aliases)
 
     def competitor_patterns(self):
-        return {n: self._rx([n, *a]) for n, a in self.competitors.items()}
+        return {n: self._rx([n, *a], strict=False) for n, a in self.competitors.items()}
 
 
 def load_brand(path: str) -> Brand:

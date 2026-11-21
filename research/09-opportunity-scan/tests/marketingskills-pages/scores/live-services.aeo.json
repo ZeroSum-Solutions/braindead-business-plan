@@ -1,0 +1,661 @@
+{
+  "url": "https://zs-draft.test/",
+  "scannedAt": "2026-11-19T09:47:21.817Z",
+  "discovery": {
+    "robotsTxt": {
+      "exists": true,
+      "content": "User-Agent: *\nAllow: /\n\nSitemap: https://zs-draft.test/sitemap.xml\n",
+      "hasAiDisallow": false
+    },
+    "llmsTxt": {
+      "exists": false,
+      "contentLength": 0,
+      "content": null
+    },
+    "llmsFullTxt": {
+      "exists": false,
+      "contentLength": 0
+    },
+    "sitemap": {
+      "exists": true,
+      "urls": [
+        "https://zs-draft.test/"
+      ]
+    },
+    "aiIndex": {
+      "exists": false,
+      "content": null
+    },
+    "homepage": {
+      "url": "https://zs-draft.test/"
+    },
+    "botAccess": [
+      {
+        "bot": "GPTBot",
+        "company": "OpenAI",
+        "purpose": "AI training & ChatGPT",
+        "allowed": true
+      },
+      {
+        "bot": "ChatGPT-User",
+        "company": "OpenAI",
+        "purpose": "ChatGPT browsing",
+        "allowed": true
+      },
+      {
+        "bot": "OAI-SearchBot",
+        "company": "OpenAI",
+        "purpose": "ChatGPT search",
+        "allowed": true
+      },
+      {
+        "bot": "ClaudeBot",
+        "company": "Anthropic",
+        "purpose": "Claude AI training",
+        "allowed": true
+      },
+      {
+        "bot": "Claude-User",
+        "company": "Anthropic",
+        "purpose": "Claude web access",
+        "allowed": true
+      },
+      {
+        "bot": "Claude-SearchBot",
+        "company": "Anthropic",
+        "purpose": "Claude search",
+        "allowed": true
+      },
+      {
+        "bot": "anthropic-ai",
+        "company": "Anthropic",
+        "purpose": "Claude training (legacy)",
+        "allowed": true
+      },
+      {
+        "bot": "Google-Extended",
+        "company": "Google",
+        "purpose": "Gemini AI training",
+        "allowed": true
+      },
+      {
+        "bot": "Gemini-Deep-Research",
+        "company": "Google",
+        "purpose": "Gemini Deep Research",
+        "allowed": true
+      },
+      {
+        "bot": "PerplexityBot",
+        "company": "Perplexity",
+        "purpose": "Perplexity search",
+        "allowed": true
+      },
+      {
+        "bot": "Perplexity-User",
+        "company": "Perplexity",
+        "purpose": "Perplexity browsing",
+        "allowed": true
+      },
+      {
+        "bot": "Bytespider",
+        "company": "ByteDance",
+        "purpose": "TikTok / Doubao AI",
+        "allowed": true
+      },
+      {
+        "bot": "CCBot",
+        "company": "Common Crawl",
+        "purpose": "Open training datasets",
+        "allowed": true
+      },
+      {
+        "bot": "Meta-ExternalAgent",
+        "company": "Meta",
+        "purpose": "Llama AI training",
+        "allowed": true
+      },
+      {
+        "bot": "FacebookBot",
+        "company": "Meta",
+        "purpose": "Meta link previews & AI",
+        "allowed": true
+      },
+      {
+        "bot": "Amazonbot",
+        "company": "Amazon",
+        "purpose": "Alexa & Rufus AI",
+        "allowed": true
+      },
+      {
+        "bot": "Applebot-Extended",
+        "company": "Apple",
+        "purpose": "Apple Intelligence",
+        "allowed": true
+      },
+      {
+        "bot": "cohere-ai",
+        "company": "Cohere",
+        "purpose": "Cohere AI training",
+        "allowed": true
+      },
+      {
+        "bot": "DuckAssistBot",
+        "company": "DuckDuckGo",
+        "purpose": "DuckAssist AI answers",
+        "allowed": true
+      },
+      {
+        "bot": "GrokBot",
+        "company": "xAI",
+        "purpose": "Grok AI training",
+        "allowed": true
+      },
+      {
+        "bot": "AI2Bot",
+        "company": "Allen AI",
+        "purpose": "Academic AI research",
+        "allowed": true
+      },
+      {
+        "bot": "YouBot",
+        "company": "You.com",
+        "purpose": "You.com AI search",
+        "allowed": true
+      },
+      {
+        "bot": "PetalBot",
+        "company": "Huawei",
+        "purpose": "Petal Search & AI",
+        "allowed": true
+      }
+    ]
+  },
+  "pages": [
+    {
+      "url": "https://zs-draft.test/",
+      "pathname": "/",
+      "title": "Services and prices · Zero Sum",
+      "description": "Operations work led by Business OS, and website audits, fixes and redesigns. Starting prices, in full.",
+      "content": "## Services\n\nOperations\n\nFirst workflow from $5,000\n\nWebsites\n\nAudit from $1,500\n\nEvery project\n\nFixed quoteTests agreed first\n\n## Operations · Business OS\n\nStart with one workflow. Grow into an operating system.\n\nNot an AI agency that sells a build. Not a fractional COO who sells an executive seat. One founder scopes, builds, tests and stays accountable for one defined improvement at a time.\n\nOperations\n\n## Starting prices\n\n-\n\n### First working workflow\n\nfrom $5,000\n\nShort discovery\n- One named workflow and its success test\n- Limited integrations, testing, training and handover\n- Starts with a $1,000 read-only feasibility check (5 hours, written go/no-go, counts toward the fee)\n- A client can start here without an audit\n\n-\n\n### Operations audit\n\nfrom $2,500\n\nOne department\n- Workflow map and data sample\n- Priced recommendation\n\nThe $1,000 read-only check comes first and counts toward the fee. No audit needed to start.\n\nAfter the first workflow\n\n## Larger projects are scoped in milestones. Each has its own fixed quote and its own tests.\n\n- 01 / 03\n\n### Custom dashboard\n\nOne view for the owner, a manager or the team, on the data you already have.\n\n- 02 / 03\n\n### Single-purpose app\n\nOne job done well: intake, approvals, quoting, scheduling or a staff tool.\n\n- 03 / 03\n\n### Command centre\n\nOne screen that watches or opens the apps the business runs on, with views for the owner and staff.\n\nWhere the two lines meet: an enquiry on your website that actually reaches follow-up.\n\nA form on your site takes the enquiry. It lands in your CRM, a reply goes out the same day, and the next step sits on someone&#x27;s list. The website and the workflow behind it, fixed together.\n\n## Websites & design\n\nWebsite holding the business back? Start with an audit: a priced report on what holds it back, in the order to fix it.\n\nWebsites\n\n## Starting prices\n\n-\n\n### Website audit\n\nfrom $1,500\n\nOne site, up to five representative pages and one enquiry or booking journey\n- Design, content, mobile use, speed, basic SEO and accessibility\n- Prioritised report and walkthrough\n\n-\n\n### Fix sprint\n\nfrom $2,500\n\nOne landing page or an agreed list of fixes, designed, built and tested\n\n-\n\n### Website redesign\n\nfrom $7,500\n\nUp to five pages; discovery, design, build, mobile layouts\n- Two revision rounds, launch, handover\n- 30 days of defect correction\n- Client supplies approved content; shops, heavy content and custom integrations are quoted separately\n\nOnce something is running\n\n## Keep it running\n\n-\n\n### Care\n\nfrom $750\n\nMonitoring, upkeep, updates and backups for a workflow or a site Zero Sum built. Month to month, no contract.\n\nMonitoring, model and API upkeep, updates and backups\n- Up to 2 hours of changes a month (hours expire monthly)\n- Response within 2 business days\n\nPrices are starting prices in US dollars. Every project gets a fixed quote before work starts.\n\nHosting, model usage, software, travel and ad spend are billed at cost and disclosed before signing.\n\nBuilds: half the fee before building, the rest when the tests you agreed pass. Audits are paid at booking.\n\nHow we work\n\nHow we work\n\nHow we work\n\n[How a project runs](/process)\n\n## Start with\none workflow.\n\n[Book a free 30-minute call](/book)\n\n[See starting prices](/services)\n\n[Email devin@zerosumsolutions.com](mailto:devin@zerosumsolutions.com)\n\n- [Services](/services)\n- [How we work](/process)\n- [About](/about)\n\n- [Book a call](/book)\n- [Contact](/contact)\n\n- [Privacy](/privacy)\n- [Terms](/terms)\n- [Accessibility](/accessibility)\nWho we work with\n\n- [Jewelers](/for/jewelers)\n- [Ceramics and craft studios](/for/studios)\n- [Gyms and fitness studios](/for/fitness)\n- [Small agencies](/for/agencies)\n\n© 2026 Zero Sum Solutions · Los Angeles",
+      "jsonLd": [
+        {
+          "@context": "https://schema.org",
+          "@type": "ProfessionalService",
+          "name": "Zero Sum Solutions",
+          "alternateName": "Zero Sum",
+          "url": "https://zerosumsolutions.com",
+          "email": "devin@zerosumsolutions.com",
+          "description": "Zero Sum is a business systems studio in Los Angeles. It fixes the costliest workflow in an established business first, inside the software the business already pays for, and improves the websites its customers see.",
+          "founder": {
+            "@type": "Person",
+            "name": "Devin Wiggins"
+          },
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "5100 Wilshire Blvd #220",
+            "addressLocality": "Los Angeles",
+            "addressRegion": "CA",
+            "postalCode": "90036",
+            "addressCountry": "US"
+          }
+        }
+      ],
+      "ogTags": {
+        "og:title": "Zero Sum: Fix your costliest workflow first, with the software you already pay for.",
+        "og:description": "Zero Sum is a business systems studio in Los Angeles. It fixes the costliest workflow in an established business first, inside the software the business already pays for, and improves the websites its customers see.",
+        "og:site_name": "Zero Sum",
+        "og:locale": "en_US",
+        "og:image": "https://zerosumsolutions.com/opengraph-image.png?opengraph-image.093nrvdvgd~ka.png?dpl=dpl_8a36AssCjdLbMcLkCBTRejM1kg5m",
+        "og:image:type": "image/png",
+        "og:image:width": "1200",
+        "og:image:height": "630",
+        "og:image:alt": "Zero Sum: Fix your costliest workflow first, with the software you already pay for.",
+        "og:type": "website"
+      }
+    }
+  ],
+  "audit": {
+    "score": 77,
+    "categories": [
+      {
+        "name": "AI Access",
+        "score": 17,
+        "maxScore": 20,
+        "checks": [
+          {
+            "label": "robots.txt exists",
+            "passed": true,
+            "points": 3
+          },
+          {
+            "label": "llms.txt exists",
+            "passed": false,
+            "points": 0
+          },
+          {
+            "label": "sitemap.xml exists",
+            "passed": true,
+            "points": 3
+          },
+          {
+            "label": "No blanket disallow rules blocking AI crawlers",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "Major AI bots allowed (GPTBot, ClaudeBot, Google-Extended, PerplexityBot)",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "23/23 AI crawlers can access site",
+            "passed": true,
+            "points": 3
+          }
+        ]
+      },
+      {
+        "name": "Content Structure",
+        "score": 16,
+        "maxScore": 20,
+        "checks": [
+          {
+            "label": "Pages found",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "Pages with substantial content",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "Heading structure present",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "Well-structured paragraphs",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "Images have alt text (70%+)",
+            "passed": false,
+            "points": 0
+          }
+        ]
+      },
+      {
+        "name": "Schema Presence",
+        "score": 4,
+        "maxScore": 20,
+        "checks": [
+          {
+            "label": "JSON-LD schema found",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "Organization name",
+            "passed": false,
+            "points": 0
+          },
+          {
+            "label": "Organization logo",
+            "passed": false,
+            "points": 0
+          },
+          {
+            "label": "FAQPage or HowTo schema",
+            "passed": false,
+            "points": 0
+          },
+          {
+            "label": "Article/WebPage schema",
+            "passed": false,
+            "points": 0
+          }
+        ]
+      },
+      {
+        "name": "Meta Quality",
+        "score": 20,
+        "maxScore": 20,
+        "checks": [
+          {
+            "label": "Title length (10-70 chars)",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "Description length (50-200 chars)",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "Open Graph tags present",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "80%+ pages have titles",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "Canonical URL set",
+            "passed": true,
+            "points": 4
+          }
+        ]
+      },
+      {
+        "name": "Citability",
+        "score": 20,
+        "maxScore": 20,
+        "checks": [
+          {
+            "label": "Direct answer paragraphs",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "Statistical data present",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "FAQ/Q&A patterns",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "Structured lists",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "500+ total words",
+            "passed": true,
+            "points": 4
+          }
+        ]
+      }
+    ],
+    "issues": [
+      {
+        "category": "AI Access",
+        "severity": "error",
+        "message": "Missing: llms.txt exists",
+        "fix": "Create an llms.txt file describing your site for LLMs. aeo.js generates this automatically."
+      },
+      {
+        "category": "Content Structure",
+        "severity": "error",
+        "message": "Missing: Images have alt text (70%+)",
+        "fix": "Add descriptive alt text to your images. Good alt text helps AI understand visual content and improves accessibility."
+      },
+      {
+        "category": "Schema Presence",
+        "severity": "error",
+        "message": "Missing: Organization name",
+        "fix": "Add Organization schema with your company name."
+      },
+      {
+        "category": "Schema Presence",
+        "severity": "error",
+        "message": "Missing: Organization logo",
+        "fix": "Add a logo URL to your Organization schema."
+      },
+      {
+        "category": "Schema Presence",
+        "severity": "error",
+        "message": "Missing: FAQPage or HowTo schema",
+        "fix": "Add FAQPage or HowTo structured data to boost AI citation rate. aeo.js can generate this automatically."
+      },
+      {
+        "category": "Schema Presence",
+        "severity": "error",
+        "message": "Missing: Article/WebPage schema",
+        "fix": "Add Article or WebPage schema to content pages."
+      }
+    ],
+    "suggestions": [
+      "Create an llms.txt file describing your site for LLMs. aeo.js generates this automatically.",
+      "Add descriptive alt text to your images. Good alt text helps AI understand visual content and improves accessibility.",
+      "Add Organization schema with your company name.",
+      "Add a logo URL to your Organization schema.",
+      "Add FAQPage or HowTo structured data to boost AI citation rate. aeo.js can generate this automatically."
+    ]
+  },
+  "citability": {
+    "averageScore": 79,
+    "pages": [
+      {
+        "pathname": "/",
+        "score": 79,
+        "dimensions": [
+          {
+            "name": "Answer Blocks",
+            "score": 12,
+            "maxScore": 25,
+            "details": "6 answer-quality paragraphs found"
+          },
+          {
+            "name": "Self-Containment",
+            "score": 25,
+            "maxScore": 25,
+            "details": "100% of paragraphs are self-contained"
+          },
+          {
+            "name": "Statistical Density",
+            "score": 20,
+            "maxScore": 25,
+            "details": "13 statistical claims (2.2 per 100 words)"
+          },
+          {
+            "name": "Structure Quality",
+            "score": 22,
+            "maxScore": 25,
+            "details": "17 headings, 28 list items, avg 21 words/paragraph, has short intro"
+          }
+        ],
+        "hints": [
+          {
+            "type": "suggestion",
+            "message": "Add source links or attribution for statistical claims so AI systems can verify them"
+          }
+        ]
+      }
+    ]
+  },
+  "platformHints": [
+    {
+      "platform": "ChatGPT / SearchGPT",
+      "status": "needs-work",
+      "tips": [
+        "Enable llms.txt — ChatGPT uses this to understand your site content",
+        "Add Article or WebPage schema — helps ChatGPT extract structured content"
+      ]
+    },
+    {
+      "platform": "Perplexity",
+      "status": "good",
+      "tips": [
+        "Your site is well-optimized for Perplexity"
+      ]
+    },
+    {
+      "platform": "Google AI Overviews",
+      "status": "needs-work",
+      "tips": [
+        "Configure Organization name — Google AI uses this for E-E-A-T authority signals",
+        "Add sameAs social profiles — critical for Google Knowledge Panel and E-E-A-T",
+        "Add Organization logo — enhances Google search presence and AI Overviews"
+      ]
+    },
+    {
+      "platform": "Bing Copilot",
+      "status": "good",
+      "tips": [
+        "Your site is well-optimized for Bing Copilot"
+      ]
+    },
+    {
+      "platform": "Claude",
+      "status": "good",
+      "tips": [
+        "Add llms.txt — Claude uses this to understand your site's purpose and structure."
+      ]
+    },
+    {
+      "platform": "Gemini",
+      "status": "good",
+      "tips": [
+        "Add FAQPage schema — Gemini heavily favors structured Q&A content for AI Overviews."
+      ]
+    }
+  ],
+  "botAccess": [
+    {
+      "bot": "GPTBot",
+      "company": "OpenAI",
+      "purpose": "AI training & ChatGPT",
+      "allowed": true
+    },
+    {
+      "bot": "ChatGPT-User",
+      "company": "OpenAI",
+      "purpose": "ChatGPT browsing",
+      "allowed": true
+    },
+    {
+      "bot": "OAI-SearchBot",
+      "company": "OpenAI",
+      "purpose": "ChatGPT search",
+      "allowed": true
+    },
+    {
+      "bot": "ClaudeBot",
+      "company": "Anthropic",
+      "purpose": "Claude AI training",
+      "allowed": true
+    },
+    {
+      "bot": "Claude-User",
+      "company": "Anthropic",
+      "purpose": "Claude web access",
+      "allowed": true
+    },
+    {
+      "bot": "Claude-SearchBot",
+      "company": "Anthropic",
+      "purpose": "Claude search",
+      "allowed": true
+    },
+    {
+      "bot": "anthropic-ai",
+      "company": "Anthropic",
+      "purpose": "Claude training (legacy)",
+      "allowed": true
+    },
+    {
+      "bot": "Google-Extended",
+      "company": "Google",
+      "purpose": "Gemini AI training",
+      "allowed": true
+    },
+    {
+      "bot": "Gemini-Deep-Research",
+      "company": "Google",
+      "purpose": "Gemini Deep Research",
+      "allowed": true
+    },
+    {
+      "bot": "PerplexityBot",
+      "company": "Perplexity",
+      "purpose": "Perplexity search",
+      "allowed": true
+    },
+    {
+      "bot": "Perplexity-User",
+      "company": "Perplexity",
+      "purpose": "Perplexity browsing",
+      "allowed": true
+    },
+    {
+      "bot": "Bytespider",
+      "company": "ByteDance",
+      "purpose": "TikTok / Doubao AI",
+      "allowed": true
+    },
+    {
+      "bot": "CCBot",
+      "company": "Common Crawl",
+      "purpose": "Open training datasets",
+      "allowed": true
+    },
+    {
+      "bot": "Meta-ExternalAgent",
+      "company": "Meta",
+      "purpose": "Llama AI training",
+      "allowed": true
+    },
+    {
+      "bot": "FacebookBot",
+      "company": "Meta",
+      "purpose": "Meta link previews & AI",
+      "allowed": true
+    },
+    {
+      "bot": "Amazonbot",
+      "company": "Amazon",
+      "purpose": "Alexa & Rufus AI",
+      "allowed": true
+    },
+    {
+      "bot": "Applebot-Extended",
+      "company": "Apple",
+      "purpose": "Apple Intelligence",
+      "allowed": true
+    },
+    {
+      "bot": "cohere-ai",
+      "company": "Cohere",
+      "purpose": "Cohere AI training",
+      "allowed": true
+    },
+    {
+      "bot": "DuckAssistBot",
+      "company": "DuckDuckGo",
+      "purpose": "DuckAssist AI answers",
+      "allowed": true
+    },
+    {
+      "bot": "GrokBot",
+      "company": "xAI",
+      "purpose": "Grok AI training",
+      "allowed": true
+    },
+    {
+      "bot": "AI2Bot",
+      "company": "Allen AI",
+      "purpose": "Academic AI research",
+      "allowed": true
+    },
+    {
+      "bot": "YouBot",
+      "company": "You.com",
+      "purpose": "You.com AI search",
+      "allowed": true
+    },
+    {
+      "bot": "PetalBot",
+      "company": "Huawei",
+      "purpose": "Petal Search & AI",
+      "allowed": true
+    }
+  ],
+  "usesAeoJs": false
+}

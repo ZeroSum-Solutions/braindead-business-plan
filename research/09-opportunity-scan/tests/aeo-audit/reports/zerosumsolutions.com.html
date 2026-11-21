@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Find the leaks: Zero Sum Solutions</title>
+<meta name="description" content="One-page AI answer audit of zerosumsolutions.com: 12 buyer questions, 5 fixes, each tied to evidence. Sample, not sent.">
+<meta name="design-source" content="Refero Styles: Origin — nature behind intelligence (f153be24-603b-43bb-ba54-6eafaa4ffe60)">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400;500&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--canvas:#050505;--card:rgba(255,255,255,.04);--edge:rgba(255,255,255,.08);--rule:#282828;--muted:#9b9b9b;--dim:#6f6f6f;
+--white:#fff;--heading:#fafafa;--blue:#219ff8;--violet:#847dff;--green:#61a133;--ochre:#cc7c01}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--canvas)}
+body{background:var(--canvas);color:var(--white);font-family:"Inter",Arial,sans-serif;font-weight:300;font-size:11px;line-height:1.4;
+-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet{position:relative;width:816px;height:1056px;margin:0 auto;padding:30px 36px 0;overflow:hidden;background:var(--canvas)}
+.seam{position:absolute;left:-60px;right:-60px;top:-110px;height:150px;background:linear-gradient(70deg,#219ff8,#847dff 52%);
+filter:blur(50px);border-radius:20%;opacity:.55;z-index:0}
+.in{position:relative;z-index:1}
+.top{display:flex;justify-content:space-between;align-items:center;font-family:"Roboto Mono",monospace;font-size:10px;
+letter-spacing:.021em;text-transform:uppercase;color:var(--muted)}
+.chip{background:var(--card);border:1px solid var(--edge);border-radius:8px;padding:4px 9px;color:var(--white)}
+h1{font-family:"Cormorant Garamond","Lyondisplay App",Georgia,serif;font-weight:300;font-size:40px;line-height:1.02;letter-spacing:-.01em;
+margin:12px 0 3px;color:var(--heading)}
+h1 em{font-style:italic}
+.sub{font-family:"Roboto Mono",monospace;font-size:10px;letter-spacing:.021em;text-transform:uppercase;color:var(--muted)}
+.head{font-size:12.5px;color:#d8d8d8;margin:8px 0 10px;max-width:700px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:8px}
+.panel{background:var(--card);border:1px solid var(--edge);border-radius:16px;padding:9px 16px}
+.panel h3{font-family:"Roboto Mono",monospace;font-weight:400;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.pair{display:flex;gap:26px}
+.stat{font-family:"Cormorant Garamond",Georgia,serif;font-weight:300;font-size:34px;line-height:1;color:var(--heading)}
+.stat small{font-family:"Inter",sans-serif;font-size:11px;color:var(--muted);display:block;margin-top:3px}
+.fixes h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:300;font-size:24px;margin:0 0 4px;color:var(--heading)}
+.fixes h2 em{font-style:italic}
+.fix{display:grid;grid-template-columns:24px 1.3fr 1fr;gap:12px;padding:7px 0;border-top:1px solid var(--rule)}
+.evc{border-left:1px solid var(--rule);padding-left:12px}
+.evc .evh{font-family:"Roboto Mono",monospace;font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:3px}
+.n{font-family:"Cormorant Garamond",Georgia,serif;font-size:26px;line-height:1;color:var(--blue);font-style:italic}
+.fix h4{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;font-size:17.5px;line-height:1.1;color:var(--heading)}
+.fix h4 span{display:block;font-family:"Roboto Mono",monospace;font-size:8.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin-top:2px}
+.leak{color:#d0d0d0;margin-top:2px}
+.leak b{font-weight:500;color:var(--white)}
+.do{color:var(--muted);margin-top:2px}
+.do b{font-weight:500;color:#cfcfcf}
+ul.ev{list-style:none;font-size:9.5px;line-height:1.32;color:var(--muted)}
+ul.ev li+li{margin-top:3px}
+ul.ev li{padding-left:10px;position:relative}
+ul.ev li::before{content:"";position:absolute;left:0;top:6px;width:4px;height:4px;border-radius:50%;background:var(--violet)}
+.tag{font-family:"Roboto Mono",monospace;font-size:8.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--white);background:var(--edge);border-radius:4px;padding:1px 5px}
+.q{font-style:italic;color:var(--dim)}
+q{quotes:none;color:#cdcdcd}
+q::before{content:"\201C"}q::after{content:"\201D"}
+ul.ev b{font-weight:500;color:#e6e6e6}
+.foot{position:absolute;left:36px;right:36px;bottom:12px;border-top:1px solid var(--rule);padding-top:6px;font-size:8.5px;line-height:1.4;color:var(--dim);z-index:1}
+.foot b{color:var(--muted);font-weight:400}
+@page{size:816px 1056px;margin:0}
+@media print{html,body{background:var(--canvas)}.sheet{margin:0}}
+@media screen and (max-width:840px){.sheet{width:auto;height:auto;padding:24px 16px 24px;overflow:hidden}h1{font-size:32px}
+.stats{grid-template-columns:1fr}.fix{grid-template-columns:22px 1fr}.evc{grid-column:2;border-left:0;padding-left:0;border-top:1px dashed var(--rule);padding-top:6px}
+.foot{position:static;margin-top:14px;font-size:10px}.pair{gap:20px}}
+</style></head>
+<body><main class="sheet"><div class="seam"></div><div class="in">
+<div class="top"><span>Find the leaks · AI answer audit</span><span class="chip">Sample audit, not sent</span></div>
+<h1>How AI answers see <em>Zero Sum Solutions</em></h1>
+<div class="sub">zerosumsolutions.com · Los Angeles · checked 2026-11-19 · 12 buyer questions</div>
+<p class="head">No buyer question names Zero Sum. Asked by name, ChatGPT mixes it up with two other companies and once calls the site inaccessible. Claude does not know it at all.</p>
+<div class="stats">
+<div class="panel"><h3>Buyer questions that name you</h3><div class="pair">
+<div class="stat">0 of 8<small>ChatGPT lane</small></div>
+<div class="stat">0 of 8<small>Claude lane</small></div></div></div>
+<div class="panel"><h3>Asked by name, does it know you</h3><div class="pair">
+<div class="stat">1 of 4<small>ChatGPT lane</small></div>
+<div class="stat">0 of 4<small>Claude lane</small></div></div></div>
+</div>
+<section class="fixes"><h2>Five fixes, <em>in order</em></h2>
+<div class="fix"><div class="n">1</div><div><h4>Tell the engines which Zero Sum you are<span>est. 1 h of work</span></h4><p class="leak"><b>Leak.</b> ChatGPT ties the name to an auto-marketing company and a different Los Angeles corporation.</p><p class="do"><b>Fix.</b> Add Organization and Person markup (legal name, founder, sameAs links). Add one plain line on About with the legal entity. Devin to confirm which entity owns the studio: a state record shows him at Zero-sum Inc.</p></div><div class="evc"><div class="evh">Evidence</div><ul class="ev"><li><span class="tag">ChatGPT</span> <span class="q">to “What is Zero Sum Solutions in Los…”</span> <q>There is a similarly named ZeroSum, an automotive marketing technology company</q></li><li><span class="tag">ChatGPT</span> <span class="q">to “Who is Devin Wiggins, founder of Zero…”</span> <q>does not establish that Zero-sum Inc. and “Zero Sum Solutions” are the same business</q></li><li><span class="tag">Check</span> Pages with sameAs links in the markup: <b>0 of 8</b></li></ul></div></div><div class="fix"><div class="n">2</div><div><h4>Make the price answer easy to quote<span>est. 2 h of work</span></h4><p class="leak"><b>Leak.</b> One engine listed our prices once, then called the site inaccessible and unpriced.</p><p class="do"><b>Fix.</b> Add a FAQ on /services (&quot;How much does a workflow automation project cost?&quot;, 40 to 60 words) with FAQPage markup. Add /llms.txt that points to the price page. The block is not on our side.</p></div><div class="evc"><div class="evh">Evidence</div><ul class="ev"><li><span class="tag">ChatGPT</span> <span class="q">to “How much does Zero Sum Solutions charge…”</span> <q>was inaccessible during my check, and searches found no published rate</q></li><li><span class="tag">ChatGPT</span> <span class="q">to “Is zerosumsolutions.com a legitimate business systems studio?…”</span> <q>Published starting price</q></li><li><span class="tag">Check</span> Bot user agents that got HTTP 200 / pages with FAQPage markup / /llms.txt status: <b>14 of 14 / 0 of 8 / 404</b></li></ul></div></div><div class="fix"><div class="n">3</div><div><h4>Be on the places the engines send people<span>est. 3 h of work</span></h4><p class="leak"><b>Leak.</b> Claude sends buyers to Clutch, Upwork and Yelp. The site links to none of them.</p><p class="do"><b>Fix.</b> Open a Google Business Profile, a LinkedIn page and a Clutch profile. Link all three in the footer and in sameAs. Google may need a postcard or video check: a person does that step.</p></div><div class="evc"><div class="evh">Evidence</div><ul class="ev"><li><span class="tag">Claude</span> <span class="q">to “Who offers website audits for small businesses…”</span> <q>Searching Google Maps for &quot;website audit Los Angeles&quot; or browsing</q></li><li><span class="tag">Claude</span> answers that name: <b>Clutch 5 of 12, Upwork 4 of 12, Yelp 4 of 12</b></li><li><span class="tag">Check</span> Pages with an outside profile link: <b>0 of 8</b></li></ul></div></div><div class="fix"><div class="n">4</div><div><h4>Put the city and the job in every page title<span>est. 3 h of work</span></h4><p class="leak"><b>Leak.</b> Only the home title says Los Angeles. Peers that ChatGPT picks have the city in the page URL.</p><p class="do"><b>Fix.</b> Retitle each page as job + city (&quot;Workflow automation for small businesses in Los Angeles | Zero Sum&quot;). Add the city to the four /for/ titles. Add one /los-angeles page with offer, prices and booking link.</p></div><div class="evc"><div class="evh">Evidence</div><ul class="ev"><li><span class="tag">ChatGPT</span> <span class="q">to “Best AI workflow automation agency in Los…”</span> <q>https://breakwaterdigital.co/services/ai-consultant-los-angeles</q></li><li><span class="tag">ChatGPT</span> <span class="q">to “Best AI workflow automation agency in Los…”</span> <q>https://kelenai.com/locations/los-angeles/</q></li><li><span class="tag">Check</span> Titles: <b>Services and prices · Zero Sum | How we work · Zero Sum | About · Zero Sum</b></li></ul></div></div><div class="fix"><div class="n">5</div><div><h4>Print the address and a contact line on every page<span>est. 0.5 h of work</span></h4><p class="leak"><b>Leak.</b> The address sits only in the privacy and terms pages. No page shows a phone number.</p><p class="do"><b>Fix.</b> Add one footer line to every page: studio name, city or address, email, and a phone if Devin wants one. Match it letter for letter to the Google profile and the state record.</p></div><div class="evc"><div class="evh">Evidence</div><ul class="ev"><li><span class="tag">ChatGPT</span> <span class="q">to “Who is Devin Wiggins, founder of Zero…”</span> <q>I could verify a related corporate record, but not a reliable founder biography</q></li><li><span class="tag">Check</span> Pages with a phone number / pages with a street address: <b>0 of 8 / 2 of 8</b></li></ul></div></div>
+</section></div>
+<div class="foot"><b>AI answers change run to run; this is a sample, not a ranking.</b> Method: 8 questions as a buyer would ask them and 4 that use your name,
+put to the ChatGPT and Claude subscription lanes on 2026-11-19. A name counts only when the answer states a fact about you; echoes and “I could not verify” do not count.
+The Claude lane does not browse the web. Hours are estimates for a person who can edit the site. Our own site. Used as the control: we know the truth, so every wrong answer is a measured leak.<br>
+Design style: Origin — nature behind intelligence, via Refero Styles. Zero Sum Solutions.</div>
+</main></body></html>

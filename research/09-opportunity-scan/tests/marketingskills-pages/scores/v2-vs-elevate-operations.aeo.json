@@ -1,0 +1,719 @@
+{
+  "url": "https://zs-draft.test/",
+  "scannedAt": "2026-11-19T10:08:36.423Z",
+  "discovery": {
+    "robotsTxt": {
+      "exists": true,
+      "content": "User-Agent: *\nAllow: /\n\nSitemap: https://zs-draft.test/sitemap.xml\n",
+      "hasAiDisallow": false
+    },
+    "llmsTxt": {
+      "exists": false,
+      "contentLength": 0,
+      "content": null
+    },
+    "llmsFullTxt": {
+      "exists": false,
+      "contentLength": 0
+    },
+    "sitemap": {
+      "exists": true,
+      "urls": [
+        "https://zs-draft.test/"
+      ]
+    },
+    "aiIndex": {
+      "exists": false,
+      "content": null
+    },
+    "homepage": {
+      "url": "https://zs-draft.test/"
+    },
+    "botAccess": [
+      {
+        "bot": "GPTBot",
+        "company": "OpenAI",
+        "purpose": "AI training & ChatGPT",
+        "allowed": true
+      },
+      {
+        "bot": "ChatGPT-User",
+        "company": "OpenAI",
+        "purpose": "ChatGPT browsing",
+        "allowed": true
+      },
+      {
+        "bot": "OAI-SearchBot",
+        "company": "OpenAI",
+        "purpose": "ChatGPT search",
+        "allowed": true
+      },
+      {
+        "bot": "ClaudeBot",
+        "company": "Anthropic",
+        "purpose": "Claude AI training",
+        "allowed": true
+      },
+      {
+        "bot": "Claude-User",
+        "company": "Anthropic",
+        "purpose": "Claude web access",
+        "allowed": true
+      },
+      {
+        "bot": "Claude-SearchBot",
+        "company": "Anthropic",
+        "purpose": "Claude search",
+        "allowed": true
+      },
+      {
+        "bot": "anthropic-ai",
+        "company": "Anthropic",
+        "purpose": "Claude training (legacy)",
+        "allowed": true
+      },
+      {
+        "bot": "Google-Extended",
+        "company": "Google",
+        "purpose": "Gemini AI training",
+        "allowed": true
+      },
+      {
+        "bot": "Gemini-Deep-Research",
+        "company": "Google",
+        "purpose": "Gemini Deep Research",
+        "allowed": true
+      },
+      {
+        "bot": "PerplexityBot",
+        "company": "Perplexity",
+        "purpose": "Perplexity search",
+        "allowed": true
+      },
+      {
+        "bot": "Perplexity-User",
+        "company": "Perplexity",
+        "purpose": "Perplexity browsing",
+        "allowed": true
+      },
+      {
+        "bot": "Bytespider",
+        "company": "ByteDance",
+        "purpose": "TikTok / Doubao AI",
+        "allowed": true
+      },
+      {
+        "bot": "CCBot",
+        "company": "Common Crawl",
+        "purpose": "Open training datasets",
+        "allowed": true
+      },
+      {
+        "bot": "Meta-ExternalAgent",
+        "company": "Meta",
+        "purpose": "Llama AI training",
+        "allowed": true
+      },
+      {
+        "bot": "FacebookBot",
+        "company": "Meta",
+        "purpose": "Meta link previews & AI",
+        "allowed": true
+      },
+      {
+        "bot": "Amazonbot",
+        "company": "Amazon",
+        "purpose": "Alexa & Rufus AI",
+        "allowed": true
+      },
+      {
+        "bot": "Applebot-Extended",
+        "company": "Apple",
+        "purpose": "Apple Intelligence",
+        "allowed": true
+      },
+      {
+        "bot": "cohere-ai",
+        "company": "Cohere",
+        "purpose": "Cohere AI training",
+        "allowed": true
+      },
+      {
+        "bot": "DuckAssistBot",
+        "company": "DuckDuckGo",
+        "purpose": "DuckAssist AI answers",
+        "allowed": true
+      },
+      {
+        "bot": "GrokBot",
+        "company": "xAI",
+        "purpose": "Grok AI training",
+        "allowed": true
+      },
+      {
+        "bot": "AI2Bot",
+        "company": "Allen AI",
+        "purpose": "Academic AI research",
+        "allowed": true
+      },
+      {
+        "bot": "YouBot",
+        "company": "You.com",
+        "purpose": "You.com AI search",
+        "allowed": true
+      },
+      {
+        "bot": "PetalBot",
+        "company": "Huawei",
+        "purpose": "Petal Search & AI",
+        "allowed": true
+      }
+    ]
+  },
+  "pages": [
+    {
+      "url": "https://zs-draft.test/",
+      "pathname": "/",
+      "title": "Zero Sum vs Elevate Operations: how the two differ",
+      "description": "Zero Sum fixes one costly workflow at a time on fixed quotes. See how that differs from Elevate Operations, what we could and could not check, and who each fits.",
+      "content": "[Home](https://zerosumsolutions.com/) / Zero Sum vs Elevate Operations\n\n## Zero Sum vs Elevate Operations\n\nDraft prepared 19 November 2026. Not published · Facts about Elevate Operations are as of 19 November 2026\n\n**The short version**\nZero Sum fixes one costly workflow at a time, inside the software you already pay for. Elevate Operations, per one AI answer we have not checked, offers fractional COO advice, operational audits and systems implementation. Choose Zero Sum if you want one defined fix, a fixed quote and tests agreed first. If you want ongoing operations leadership, ask Elevate Operations whether it offers that.\n\n**What we could and could not check**\nWe tried to open elevateops.co on 19 November 2026. The connection timed out and no page loaded. So we have not read their site.\n\nEverything here about Elevate Operations comes from one AI answer (Gemini, model gemini-3.8-flash) to the question \"Who are the best business systems studios in Los Angeles for small businesses?\" We have not checked it against their site. We do not know their prices, location, guarantees, clients or team. We contacted nobody.\n\nIf something here is wrong, email [devin@zerosumsolutions.com](mailto:devin@zerosumsolutions.com) with the correction.\n\n## What is the difference between Zero Sum and Elevate Operations?\n\nZero Sum fixes one costly workflow at a time inside the software a business already pays for, on fixed quotes from one founder. Elevate Operations, per one AI answer we have not checked against its site, offers fractional COO advisory, operational audits and systems implementation. The two descriptions do not match.\n\nZero Sum starts with a read-only look at your systems. You and Devin Wiggins agree the tests before anything is built. You approve each milestone before it starts.\n\nFor Elevate Operations we only have the AI answer. It files the firm under \"Operational Design & Fractional COO Studios\". It gives no detail on how the firm works.\n\n## How do Zero Sum and Elevate Operations compare at a glance?\n\nZero Sum publishes its starting prices, its process and what happens if a build fails its tests. For Elevate Operations we could not read any of that, so most cells below say \"not known\". Where the AI answer gave a fact, we show it and mark it as unchecked.\n\nZero Sum facts from zerosumsolutions.com, read 19 November 2026. Elevate Operations facts are from one unchecked AI answer, as of 19 November 2026. \"Not known\" means we found no source, not that the answer is no.\n\nZero Sum\n\nElevate Operations (unchecked)\n\nKind of firm\n\nBusiness systems studio, Los Angeles\n\nFiled under \"Operational Design & Fractional COO Studios\" by the AI answer\n\nMain offer\n\nOne costly workflow fixed at a time, inside the software you already pay for\n\nFractional COO advisory, operational audits and systems implementation\n\nWho does the work\n\nDevin Wiggins, one person accountable from the first call to the handover. AI agents do parts of the build; Devin checks the result before you see it.\n\nNot known\n\nTools\n\nWorks inside your current tools. Its site lists point of sale, scheduling and booking, CRM, accounting and e-commerce.\n\nThe AI answer names project management tools: ClickUp, Asana and Monday.com\n\nStarting price\n\nFirst working workflow from $5,000. Operations audit from $2,500. Care from $750 a month.\n\nNot known. We could not read their site.\n\nHow it starts\n\nFree 30-minute call, then a $1,000 read-only feasibility check that counts toward the build\n\nNot known\n\nPayment\n\nBuilds: half before building, the rest when the tests you agreed pass. Audits are paid at booking.\n\nNot known\n\nIf the work fails\n\nIf the build still fails the agreed tests after 10 business days of fixes, that milestone's fee is refunded. Then 30 days of defect correction.\n\nNot known\n\nLocation\n\nLos Angeles. In person across Southern California, remote everywhere else.\n\nNot stated in the AI answer\n\nReviews and case studies\n\nNone published yet\n\nNot known\n\nBest for, per the sources\n\nOwner-led businesses with good software and a workflow that waits on someone remembering\n\nFounder-led service businesses, boutique agencies and e-commerce companies that have outgrown informal processes\n\n## What does each firm actually do?\n\nZero Sum takes one named workflow, such as an enquiry that waits until Tuesday, and makes it work inside your current tools. Elevate Operations, per the AI answer, offers fractional COO advisory, operational audits and systems implementation. Zero Sum starts with one tested workflow. The AI answer describes broader operations help.\n\n### Zero Sum\n\nThe work starts from a workflow and the software behind it, not from an industry. Typical jobs are the enquiry nobody answers, the invoice typed in twice, the report only one person knows how to make, and the automation that quietly stopped working.\n\nLarger projects come after the first workflow. A custom dashboard, a single-purpose app or a command centre is scoped in milestones. Each has its own fixed quote and its own tests.\n\nZero Sum does not sell an executive seat. It is also not an AI agency that sells a build. One founder scopes, builds and tests one defined improvement at a time.\n\n### Elevate Operations\n\nThe AI answer says it suits companies that \"need structured project management (ClickUp, Asana, Monday.com) and team workflows.\" It does not say how long an engagement lasts, who does the work or what it costs. We could not check any of it.\n\n**Bottom line:** Choose Zero Sum if you can name the workflow that leaks. If you want help with operations more broadly, ask Elevate Operations what it offers and what it costs.\n\n## How do the prices compare?\n\nWe cannot compare them. Zero Sum publishes starting prices: a first working workflow from $5,000, an operations audit from $2,500 and monthly Care from $750. We found no Elevate Operations price because we could not read its site. Ask both for a written quote for the same piece of work.\n\nZero Sum starting prices in US dollars, from zerosumsolutions.com/services, read 19 November 2026. Every project gets a fixed quote before work starts.\n\nItem\n\nPrice\n\nWhat it includes\n\nRead-only feasibility check\n\n$1,000\n\nFive hours of read-only work on your own systems with a live sample, a written go or no-go and a fixed quote. Counts toward the build.\n\nFirst working workflow\n\nfrom $5,000\n\nShort discovery, one named workflow and its success test, limited integrations, testing, training and handover. No audit needed to start.\n\nOperations audit\n\nfrom $2,500\n\nOne department, a workflow map and data sample, and a priced recommendation.\n\nCare\n\nfrom $750 a month\n\nMonitoring, model and API upkeep, updates and backups. Up to 2 hours of changes a month. Response within 2 business days. Month to month, no contract.\n\nThese are starting prices. Hosting, model usage, software, travel and ad spend are billed at cost and shown before you sign. The services page gives no starting price for dashboards, apps or command centres. Each is quoted per milestone.\n\n## Who is Zero Sum best for?\n\nZero Sum is best for owner-led businesses that already pay for good software and lose work in the gaps between it. That means enquiries, bookings and quotes that wait on someone remembering. It suits owners who want a fixed quote, tests agreed first, and no change of software.\n\n- You can name one workflow that costs you money.\n\n- You want to start small. The $1,000 check counts toward the build. If your software blocks access, the work stops there.\n\n- You want one person to answer for the work.\n\n**Not a fit:** you want to replace all your software at once, or you want a fixed price for the whole business before anyone has looked at it. Also not a fit if your software will not allow outside access. The check finds that out before any build.\n\n**Honest limits:** Zero Sum has no published case studies or reviews yet. It is one founder, so Devin takes one defined improvement at a time. Prices are \"from\" prices.\n\n## Who is Elevate Operations best for?\n\nPer the AI",
+      "jsonLd": [
+        {
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          "@id": "https://zerosumsolutions.com/vs/elevate-operations#webpage",
+          "url": "https://zerosumsolutions.com/vs/elevate-operations",
+          "name": "Zero Sum vs Elevate Operations: how the two differ",
+          "description": "Zero Sum fixes one costly workflow at a time on fixed quotes. See how that differs from Elevate Operations, what we could and could not check, and who each fits.",
+          "inLanguage": "en",
+          "dateModified": "2026-11-19",
+          "isPartOf": {
+            "@type": "WebSite",
+            "name": "Zero Sum Solutions",
+            "url": "https://zerosumsolutions.com/"
+          },
+          "breadcrumb": {
+            "@id": "https://zerosumsolutions.com/vs/elevate-operations#breadcrumb"
+          },
+          "about": {
+            "@id": "https://zerosumsolutions.com/#business"
+          },
+          "publisher": {
+            "@id": "https://zerosumsolutions.com/#business"
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "@id": "https://zerosumsolutions.com/vs/elevate-operations#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://zerosumsolutions.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Zero Sum vs Elevate Operations",
+              "item": "https://zerosumsolutions.com/vs/elevate-operations"
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "ProfessionalService",
+          "@id": "https://zerosumsolutions.com/#business",
+          "name": "Zero Sum Solutions",
+          "url": "https://zerosumsolutions.com/",
+          "email": "devin@zerosumsolutions.com",
+          "description": "Business systems studio in Los Angeles. Fixes one costly workflow at a time, inside the software a business already pays for.",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Los Angeles"
+          },
+          "founder": {
+            "@type": "Person",
+            "name": "Devin Wiggins"
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "@id": "https://zerosumsolutions.com/vs/elevate-operations#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Is Zero Sum a fractional COO firm?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Zero Sum does not sell an executive seat. One founder, Devin Wiggins, scopes, builds, tests and stays accountable for one defined improvement at a time. Each improvement gets a fixed quote and tests that you agree before building starts."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is this the Elevate Operations I am thinking of?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "We do not know. This page is about the firm that one AI answer listed at elevateops.co. We could not open that site, so we cannot confirm who runs it. We have not contacted anyone. Check that the firm you are considering is the same one."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does Zero Sum have reviews or case studies?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Not yet. Zero Sum has no published client case studies or reviews. Client work appears on the site only with the client's written consent. You can ask Devin on the free 30-minute call what he can share and what he cannot."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Where is Zero Sum based?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Zero Sum is a business systems studio based in Los Angeles. Devin Wiggins works in person across Southern California and remotely everywhere else. We do not know where Elevate Operations is based, because the source we have does not say."
+              }
+            }
+          ]
+        }
+      ],
+      "ogTags": {
+        "og:type": "article",
+        "og:site_name": "Zero Sum Solutions",
+        "og:locale": "en_US",
+        "og:title": "Zero Sum vs Elevate Operations: how the two differ",
+        "og:description": "Zero Sum fixes one costly workflow at a time on fixed quotes. See how that differs from Elevate Operations, what we could and could not check, and who each fits.",
+        "og:url": "https://zerosumsolutions.com/vs/elevate-operations"
+      }
+    }
+  ],
+  "audit": {
+    "score": 89,
+    "categories": [
+      {
+        "name": "AI Access",
+        "score": 17,
+        "maxScore": 20,
+        "checks": [
+          {
+            "label": "robots.txt exists",
+            "passed": true,
+            "points": 3
+          },
+          {
+            "label": "llms.txt exists",
+            "passed": false,
+            "points": 0
+          },
+          {
+            "label": "sitemap.xml exists",
+            "passed": true,
+            "points": 3
+          },
+          {
+            "label": "No blanket disallow rules blocking AI crawlers",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "Major AI bots allowed (GPTBot, ClaudeBot, Google-Extended, PerplexityBot)",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "23/23 AI crawlers can access site",
+            "passed": true,
+            "points": 3
+          }
+        ]
+      },
+      {
+        "name": "Content Structure",
+        "score": 20,
+        "maxScore": 20,
+        "checks": [
+          {
+            "label": "Pages found",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "Pages with substantial content",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "Heading structure present",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "Well-structured paragraphs",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "Images have alt text (70%+)",
+            "passed": true,
+            "points": 4
+          }
+        ]
+      },
+      {
+        "name": "Schema Presence",
+        "score": 12,
+        "maxScore": 20,
+        "checks": [
+          {
+            "label": "JSON-LD schema found",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "Organization name",
+            "passed": false,
+            "points": 0
+          },
+          {
+            "label": "Organization logo",
+            "passed": false,
+            "points": 0
+          },
+          {
+            "label": "FAQPage or HowTo schema",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "Article/WebPage schema",
+            "passed": true,
+            "points": 4
+          }
+        ]
+      },
+      {
+        "name": "Meta Quality",
+        "score": 20,
+        "maxScore": 20,
+        "checks": [
+          {
+            "label": "Title length (10-70 chars)",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "Description length (50-200 chars)",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "Open Graph tags present",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "80%+ pages have titles",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "Canonical URL set",
+            "passed": true,
+            "points": 4
+          }
+        ]
+      },
+      {
+        "name": "Citability",
+        "score": 20,
+        "maxScore": 20,
+        "checks": [
+          {
+            "label": "Direct answer paragraphs",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "Statistical data present",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "FAQ/Q&A patterns",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "Structured lists",
+            "passed": true,
+            "points": 4
+          },
+          {
+            "label": "500+ total words",
+            "passed": true,
+            "points": 4
+          }
+        ]
+      }
+    ],
+    "issues": [
+      {
+        "category": "AI Access",
+        "severity": "error",
+        "message": "Missing: llms.txt exists",
+        "fix": "Create an llms.txt file describing your site for LLMs. aeo.js generates this automatically."
+      },
+      {
+        "category": "Schema Presence",
+        "severity": "error",
+        "message": "Missing: Organization name",
+        "fix": "Add Organization schema with your company name."
+      },
+      {
+        "category": "Schema Presence",
+        "severity": "error",
+        "message": "Missing: Organization logo",
+        "fix": "Add a logo URL to your Organization schema."
+      }
+    ],
+    "suggestions": [
+      "Create an llms.txt file describing your site for LLMs. aeo.js generates this automatically.",
+      "Add Organization schema with your company name.",
+      "Add a logo URL to your Organization schema."
+    ]
+  },
+  "citability": {
+    "averageScore": 71,
+    "pages": [
+      {
+        "pathname": "/",
+        "score": 71,
+        "dimensions": [
+          {
+            "name": "Answer Blocks",
+            "score": 12,
+            "maxScore": 25,
+            "details": "18 answer-quality paragraphs found"
+          },
+          {
+            "name": "Self-Containment",
+            "score": 25,
+            "maxScore": 25,
+            "details": "95% of paragraphs are self-contained"
+          },
+          {
+            "name": "Statistical Density",
+            "score": 12,
+            "maxScore": 25,
+            "details": "19 statistical claims (1.4 per 100 words)"
+          },
+          {
+            "name": "Structure Quality",
+            "score": 22,
+            "maxScore": 25,
+            "details": "9 headings, 3 list items, avg 28 words/paragraph, has short intro"
+          }
+        ],
+        "hints": [
+          {
+            "type": "suggestion",
+            "message": "Lead with a direct, self-contained answer paragraph before background context",
+            "line": 7
+          },
+          {
+            "type": "suggestion",
+            "message": "2 paragraph(s) depend on surrounding context — rephrase to be self-contained for better AI citation"
+          }
+        ]
+      }
+    ]
+  },
+  "platformHints": [
+    {
+      "platform": "ChatGPT / SearchGPT",
+      "status": "good",
+      "tips": [
+        "Enable llms.txt — ChatGPT uses this to understand your site content"
+      ]
+    },
+    {
+      "platform": "Perplexity",
+      "status": "good",
+      "tips": [
+        "Your site is well-optimized for Perplexity"
+      ]
+    },
+    {
+      "platform": "Google AI Overviews",
+      "status": "needs-work",
+      "tips": [
+        "Configure Organization name — Google AI uses this for E-E-A-T authority signals",
+        "Add sameAs social profiles — critical for Google Knowledge Panel and E-E-A-T",
+        "Add Organization logo — enhances Google search presence and AI Overviews"
+      ]
+    },
+    {
+      "platform": "Bing Copilot",
+      "status": "good",
+      "tips": [
+        "Your site is well-optimized for Bing Copilot"
+      ]
+    },
+    {
+      "platform": "Claude",
+      "status": "good",
+      "tips": [
+        "Add llms.txt — Claude uses this to understand your site's purpose and structure."
+      ]
+    },
+    {
+      "platform": "Gemini",
+      "status": "good",
+      "tips": [
+        "Your site is well-optimized for Gemini. Maintain your structured data and content quality."
+      ]
+    }
+  ],
+  "botAccess": [
+    {
+      "bot": "GPTBot",
+      "company": "OpenAI",
+      "purpose": "AI training & ChatGPT",
+      "allowed": true
+    },
+    {
+      "bot": "ChatGPT-User",
+      "company": "OpenAI",
+      "purpose": "ChatGPT browsing",
+      "allowed": true
+    },
+    {
+      "bot": "OAI-SearchBot",
+      "company": "OpenAI",
+      "purpose": "ChatGPT search",
+      "allowed": true
+    },
+    {
+      "bot": "ClaudeBot",
+      "company": "Anthropic",
+      "purpose": "Claude AI training",
+      "allowed": true
+    },
+    {
+      "bot": "Claude-User",
+      "company": "Anthropic",
+      "purpose": "Claude web access",
+      "allowed": true
+    },
+    {
+      "bot": "Claude-SearchBot",
+      "company": "Anthropic",
+      "purpose": "Claude search",
+      "allowed": true
+    },
+    {
+      "bot": "anthropic-ai",
+      "company": "Anthropic",
+      "purpose": "Claude training (legacy)",
+      "allowed": true
+    },
+    {
+      "bot": "Google-Extended",
+      "company": "Google",
+      "purpose": "Gemini AI training",
+      "allowed": true
+    },
+    {
+      "bot": "Gemini-Deep-Research",
+      "company": "Google",
+      "purpose": "Gemini Deep Research",
+      "allowed": true
+    },
+    {
+      "bot": "PerplexityBot",
+      "company": "Perplexity",
+      "purpose": "Perplexity search",
+      "allowed": true
+    },
+    {
+      "bot": "Perplexity-User",
+      "company": "Perplexity",
+      "purpose": "Perplexity browsing",
+      "allowed": true
+    },
+    {
+      "bot": "Bytespider",
+      "company": "ByteDance",
+      "purpose": "TikTok / Doubao AI",
+      "allowed": true
+    },
+    {
+      "bot": "CCBot",
+      "company": "Common Crawl",
+      "purpose": "Open training datasets",
+      "allowed": true
+    },
+    {
+      "bot": "Meta-ExternalAgent",
+      "company": "Meta",
+      "purpose": "Llama AI training",
+      "allowed": true
+    },
+    {
+      "bot": "FacebookBot",
+      "company": "Meta",
+      "purpose": "Meta link previews & AI",
+      "allowed": true
+    },
+    {
+      "bot": "Amazonbot",
+      "company": "Amazon",
+      "purpose": "Alexa & Rufus AI",
+      "allowed": true
+    },
+    {
+      "bot": "Applebot-Extended",
+      "company": "Apple",
+      "purpose": "Apple Intelligence",
+      "allowed": true
+    },
+    {
+      "bot": "cohere-ai",
+      "company": "Cohere",
+      "purpose": "Cohere AI training",
+      "allowed": true
+    },
+    {
+      "bot": "DuckAssistBot",
+      "company": "DuckDuckGo",
+      "purpose": "DuckAssist AI answers",
+      "allowed": true
+    },
+    {
+      "bot": "GrokBot",
+      "company": "xAI",
+      "purpose": "Grok AI training",
+      "allowed": true
+    },
+    {
+      "bot": "AI2Bot",
+      "company": "Allen AI",
+      "purpose": "Academic AI research",
+      "allowed": true
+    },
+    {
+      "bot": "YouBot",
+      "company": "You.com",
+      "purpose": "You.com AI search",
+      "allowed": true
+    },
+    {
+      "bot": "PetalBot",
+      "company": "Huawei",
+      "purpose": "Petal Search & AI",
+      "allowed": true
+    }
+  ],
+  "usesAeoJs": false
+}

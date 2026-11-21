@@ -5,7 +5,6 @@ sys.path.insert(0, str(Path(__file__).parent))
 import ui_parse
 
 H = Path(__file__).parent
-P = {p["id"]: p for p in json.load(open(H / "prompts.json"))} if isinstance(json.load(open(H / "prompts.json")), list) else None
 prompts = json.load(open(H / "prompts.json"))
 if isinstance(prompts, dict):
     prompts = prompts.get("prompts", prompts)
@@ -24,13 +23,15 @@ GRADE = {
 }
 LANES = ["chatgpt", "claude", "claude_web", "gemini", "google_ai_mode", "perplexity"]
 cell = {l: {} for l in LANES}
+TYPE = {p["id"]: p["type"] for p in prompts}
+# Every row is re-scored with the shared strict scorer (audit 2): stored scores in the raw files are ignored.
 for r in iso:
-    cell[r["engine"]][r["id"]] = r
+    cell[r["engine"]][r["id"]] = {**r, **ui_parse.score_answer(r.get("text", ""), branded=TYPE[r["id"]] == "branded")}
 for r in gai:
-    ans, ok = ui_parse.google_ai_mode_answer(r["text"])
-    cell["google_ai_mode"][r["id"]] = ui_parse.score_ui(ans, r["links"], ok)
+    ans, ok = ui_parse.google_ai_mode_answer(r["text"], r.get("q"))
+    cell["google_ai_mode"][r["id"]] = ui_parse.score_ui(ans, r["links"], ok, TYPE[r["id"]] == "branded", bool(r.get("captcha")))
 for r in pplx:
-    cell["perplexity"][r["id"]] = ui_parse.score_ui(r["answer"], r["links"], r.get("complete", True))
+    cell["perplexity"][r["id"]] = ui_parse.score_ui(r["answer"], r["links"], r.get("complete", True), TYPE[r["id"]] == "branded")
 
 def mark(l, p):
     s = cell[l].get(p["id"])

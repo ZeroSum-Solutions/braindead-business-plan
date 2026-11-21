@@ -80,7 +80,8 @@ class Sitemap(unittest.TestCase):
         self.assertFalse(url_allowed("http://127.0.0.1:8080/x"))
         self.assertFalse(url_allowed("file:///etc/hosts"))
         self.assertEqual(Fetcher().get("http://127.0.0.1:9/").status, 0)
-        self.assertTrue(url_allowed("http://127.0.0.1:8080/x", allow_private=True))
+        self.assertTrue(url_allowed("http://127.0.0.1:8080/x", allow_private_origin="http://127.0.0.1:8080"))
+        self.assertFalse(url_allowed("http://127.0.0.1:8081/x", allow_private_origin="http://127.0.0.1:8080"))
 
 
 class Engines(unittest.TestCase):
@@ -90,11 +91,12 @@ class Engines(unittest.TestCase):
         with mock.patch("subprocess.run", return_value=proc):
             r = engines.ask("claude", "q", retries=1, pause=0)
         self.assertEqual(r["text"], "")
-        self.assertIn("claude failed", r["error"])
+        self.assertEqual(r["error"], "claude_error")  # a short code, never the raw output
 
     def test_codex_uses_read_only_sandbox(self):
         proc = mock.Mock(stdout="", returncode=0, stderr="")
-        with mock.patch("subprocess.run", return_value=proc) as run:
+        with mock.patch.object(engines, "ensure_codex", return_value="/nonexistent"), \
+                mock.patch("subprocess.run", return_value=proc) as run:
             engines.run_chatgpt("q")
         args = run.call_args[0][0]
         self.assertNotIn("--dangerously-bypass-approvals-and-sandbox", args)
@@ -114,6 +116,15 @@ class Ui(unittest.TestCase):
         row = track.row("x", {"id": 1, "type": "category", "q": "q"}, "Acme is best.", BRAND, links=["https://zerosumsolutions.com/"])
         self.assertTrue(row["citation"])
         self.assertTrue(compare.rescore([row], BRAND)[0]["citation"])
+
+
+
+class CodexWebSearchConfig(unittest.TestCase):
+    def test_code_mode_host_not_disabled(self):
+        # Disabling code_mode_host removes the web_search tool; the 2026-11-19 run got 0 searches in 20 answers.
+        from zs_aeo import engines
+        self.assertNotIn("code_mode_host", engines.CODEX_OFF)
+        self.assertIn('web_search = "live"', engines.CODEX_CONFIG)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,85 @@
+
+Zero Sum vs EfficientScale: Business Systems Compared
+Draft for review. Not published. Check every fact before it goes live.
+    Zero Sum
+      Services
+      How we work
+      About
+      Book a call
+    Home › Zero Sum vs EfficientScale
+Zero Sum vs EfficientScale
+    Draft prepared 
+19 November 2026. Not published.
+    Facts about EfficientScale are as of 
+19 November 2026.
+Zero Sum wrote this page, so it is not neutral. The facts about EfficientScale's services below come from its own public pages: the home page, FAQs and About page. We did not contact EfficientScale. We did not ask it to review this page. Check anything that matters to you with them.
+What is the difference between Zero Sum and EfficientScale?
+Zero Sum fixes one costly workflow at a time, inside the software you already pay for, with a fixed quote and tests agreed first. EfficientScale lists broader consulting: workflow mapping, CRM setup, written procedures, AI support and a business operating system framework. No price figure appears on its home, FAQ or About pages. Zero Sum is based in Los Angeles. EfficientScale's home page title says Los Angeles.
+Both firms help owners who lose time to manual work and unclear ownership. The difference is the shape of the job. Zero Sum takes one named workflow and proves it works. EfficientScale describes a staged programme that starts with workflow mapping and can grow into planning and metrics.
+How do Zero Sum and EfficientScale compare at a glance?
+The table below sets the two side by side. Where EfficientScale's pages say nothing, the cell says "not listed". That is a note about their pages, not proof that something does not exist. Zero Sum's column comes from its own services, process and About pages. Zero Sum has no published client case studies or reviews yet.
+      Zero Sum and EfficientScale compared. EfficientScale facts as of 19 November 2026, from its public pages.
+TopicZero SumEfficientScale (as of 19 Nov 2026)
+BasedLos Angeles. In person across Southern California, remote everywhere else.Home page title says Los Angeles. No street address on the pages read.
+Who does the workDevin Wiggins, one founder, from first call to handover. AI agents do parts of the build; Devin checks the result.Greg Spear writes the About page in first person and says "My team and I work hand-in-hand with yours". Team size not listed.
+What it coversOne defined workflow at a time, inside your current tools. Also website audits, fix sprints and redesigns.Workflow automation, CRM implementation, procedures (SOPs), AI augmentation, chat solutions and business consulting.
+First stepFree 30-minute call, then a $1,000 read-only feasibility check (five hours, written go or no-go, counts toward the build).A no-obligation consultation, plus a free "Efficiency Boost" quiz that returns a report.
+PriceFirst working workflow from $5,000. Operations audit from $2,500. Fixed quote before work starts."Customized based on the scope, timeline, and specific needs". No price figure on the pages read.
+Payment termsBuilds: half before building, half when the agreed tests pass. Audits paid at booking.Not listed.
+If it does not work10 business days to fix a failed build. If it still fails, that milestone's fee is refunded. Then 30 days of defect correction.Refund or guarantee terms not listed.
+SoftwareWorks inside the tools you already pay for. No rip and replace.Says it will "optimize existing systems or implement new ones". Software fees are part of costs.
+After launchCare from $750 a month, month to month, no contract.Says ongoing support and training are available. Price not listed.
+ExperienceYears in business not stated on its pages. No published client case studies or reviews.Founder says 20+ years across small teams to large enterprises. Client list and reviews not listed on the pages read.
+How do the two approaches differ?
+Zero Sum starts by looking, with read-only access, before it touches anything. You and Devin agree the tests first, and you approve each milestone. EfficientScale starts with an initial consultation and high-level workflow mapping, then sorts work into Quick Wins, Major Projects and Fill Ins. Both stage the work.
+Zero Sum
+The process has five steps: call, feasibility check, build, acceptance, next. Write access comes only for a build you approved. Numbers in a report point to where they came from. AI replies can wait as drafts until your team approves them.
+The trade-off: Zero Sum does one defined improvement at a time. Its site says it is not the right fit if you want a fixed price for the whole business before anyone has looked at it.
+EfficientScale
+EfficientScale describes four stages: Discover, Design, Deliver and Support. Its "What We Do" section runs from documented procedures, through automation and CRM, up to a Business Operating System framework with Baseline, Optimize and Scale levels. Its workflow-automation FAQ says at least two key team members become experts in the tools it sets up.
+The trade-off: the pages read do not state a fixed-quote policy, so ask how scope and cost are agreed.
+How do their prices and terms compare?
+Zero Sum publishes starting prices in US dollars: $5,000 for a first workflow, $2,500 for an operations audit, $750 a month for Care. Each project gets a fixed quote before work starts. EfficientScale's pages say pricing is customized and show no figure, so compare by asking each firm to quote the same job.
+A fair test is to ask both for a written quote for one workflow, such as enquiry to follow-up to booking. Ask what software fees, training, documentation, ownership and upkeep it includes. Zero Sum bills hosting, model usage, software and travel at cost and shows them before you sign. EfficientScale's FAQ says its costs include consultant time, developer resources and any software fees.
+Zero Sum's prices are "from" prices. The fixed quote sets the real number.
+Who is Zero Sum best for?
+Zero Sum suits owner-led businesses that already pay for good software and lose enquiries in the gaps between it. It fits an owner who wants one workflow fixed, a fixed quote, tests agreed first and a refund exit. It does not suit anyone who wants to replace all their software at once.
+You want to keep your current tools and fix the handoffs between them.
+You want to pay half before building and the rest when the agreed tests pass.
+You want one named person to answer for the work.
+You want a plain "no" if it is not a fit. Devin says so on the free call.
+Know the limits. Zero Sum is one founder. It has no published client case studies or reviews, and its pages do not state years in business. If your software will not allow outside access, the work stops at the check.
+Who is EfficientScale best for?
+EfficientScale advertises wider consulting than one workflow, which may suit owners who want: documented procedures with owners and backups, a CRM chosen and set up, AI policy and training, and a planning framework with metrics. Its founder also cites 20+ years in process improvement. Confirm scope, price and terms directly.
+You want written procedures (SOPs) and a full process map, not only one fixed workflow.
+You are choosing or setting up a CRM, or want chat tools on your site.
+You want a planning and metrics framework with weekly, quarterly and annual cadence.
+You value a founder who names Six Sigma, Lean and Total Quality Management as past methods.
+These points come from EfficientScale's own pages. We have not tested its service.
+Does Zero Sum have customer reviews?
+Not yet. Zero Sum has no published client case studies or reviews. Client work will appear on this site only with the client's written consent. Business OS, the system Zero Sum runs itself, is internal work and not a client result.
+Instead of reviews, Zero Sum offers terms you can check: a $1,000 read-only check that counts toward the build, a written go or no-go, tests agreed before building, and a refund if a milestone still fails after 10 business days of fixes.
+What if I already work with EfficientScale?
+You do not need to choose in one step. Zero Sum starts with a free 30-minute call. A $1,000 read-only check follows. It finds out whether your tools allow outside access, and ends with a written go or no-go and a fixed quote. The check is read-only, and a build is a separate step you approve. We have no information on how the two firms' work fits together.
+Zero Sum works inside the tools you have now. It does not make a business change software. Its pages mention training and documentation. Ask EfficientScale about ownership, export and handover terms before you decide.
+Common questions
+Does EfficientScale publish its prices?
+Not on the pages read. Its FAQ says pricing is customized to scope, timeline and needs, and includes consultant time, developer resources and software fees. No price figure appeared on its home, FAQ or About pages as of 19 November 2026. Ask EfficientScale for a written quote.
+Does EfficientScale offer a refund or guarantee?
+Not listed on the pages read as of 19 November 2026. That does not mean it has none. Its pages do not cover the subject either way. Ask EfficientScale what happens if a project misses its goals. Zero Sum refunds a milestone fee if the agreed tests still fail after 10 business days of fixes.
+Do I have to replace my software with Zero Sum?
+No. Zero Sum works inside the tools you already pay for, such as scheduling, CRM, accounting and point of sale. It starts with read-only access. If your software blocks outside access, the work stops at the $1,000 feasibility check, and you get the reason in writing.
+Does Zero Sum use AI to build the work?
+Yes, in parts. AI agents do parts of the build. Devin Wiggins checks the result before you see it, and you approve each milestone before it starts. Where AI writes to your customers, replies can wait as drafts until someone on your team approves them.
+How do I start with Zero Sum?
+Book a free 30-minute call with Devin. No purchase is required. You leave with a suggested first step and its price, or a plain answer that Zero Sum is not the right fit. You can also email your website address for a free check of what Devin would fix first.
+      Book a free 30-minute call
+      See starting prices
+Or write to devin@zerosumsolutions.com.
+Sources for EfficientScale facts, all read on 19 November 2026: efficientscale.com, /faqs, /about. Sources for Zero Sum facts (with its own fact sheet): services, how we work and about. This page is not affiliated with or endorsed by EfficientScale. If something here is wrong, email devin@zerosumsolutions.com with the correction.
+© 2026 Zero Sum Solutions · Los Angeles
+      Services
+      How we work
+      About
+      Book a call
+
