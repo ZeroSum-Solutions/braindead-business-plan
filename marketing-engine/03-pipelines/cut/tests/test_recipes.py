@@ -66,11 +66,12 @@ class RegistryTests(unittest.TestCase):
     def test_every_recipe_carries_picks_evidence_and_the_queue_follows_it(self):
         import json, os
         for r in R.RECIPES.values():
-            self.assertIn(r["evidence"]["verdict"], ("promote", "keep", "demote", "drop-source", "new"), r["code"])
+            self.assertIn(r["evidence"]["verdict"], ("promote", "keep", "demote", "drop-source", "new", "blocked"), r["code"])
         q = R.build_queue()
         self.assertTrue(all(not r["selectable"] for r in q))
         self.assertEqual([r["evidence"]["score"] for r in q], sorted((r["evidence"]["score"] for r in q), reverse=True))
         self.assertNotIn("premise-label", [r["id"] for r in q])          # R7: every source was skipped
+        self.assertNotIn("flash-forward", [r["id"] for r in q])          # R17: breaks recorded order until Devin decides
         self.assertEqual(q[0]["code"], "R14")
         here = os.path.dirname(os.path.abspath(__file__))
         picks = json.load(open(os.path.join(here, "..", "..", "..", "00-research", "reference-videos", "picks.json")))["picks"]

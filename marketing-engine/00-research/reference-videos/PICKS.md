@@ -14,7 +14,8 @@ House rules win over everything below. We copy techniques, never content, and ne
 - "Short" = a cut window of 95 s or less. Shot lengths come from the cut data (scene cuts, tail shot included).
 - Raw cuts-per-minute (cpm) overstates flash edits. Example: donnelly 7670155017696873750 shows about 22 real
   changes in 46 s; ben_cord 7699530784599772436 has a real median shot of 2.02 s; Cameron HNBXWrvlP1M has 88
-  flash fragments. Medians below use the cleaned numbers.
+  flash fragments. The medians below use the raw cut data (Sol re-check 2026-11-20: LOVE median 1.67 s, 27.5 cpm,
+  first cut 2.12 s from raw cuts), so treat fast-cut figures as upper bounds.
 
 Measured (shorts with 5 or more shots):
 
@@ -245,8 +246,8 @@ LOVE items we must not copy as content (copy the device only):
 | Cuts in the first 10 s | not set | 4-5 | LOVE 4.5 |
 | Last shot | end-question card only | hold the final reaction 3-4 s, then the end question 2 s or less | LOVE last 3.55 s vs SKIP 2.02 s; 9/16 vs 4/13 |
 | Hook | hook-title 0-2.6 s | keep; add the R14 stakes variant (number plus deadline, accent colour) | 21 LOVE stakes titles |
-| Day label | after the hook | keep; offer the R15 tracker as an option | 10 LOVE trackers |
-| Length | 20-45 s | 20-60 s | LOVE shorts median about 52 s, range 29-73 s (inferred from the dur field) |
+| Day label | whole cut from 0 s (R0; only recipe formats put it after the hook) | move it to 2.6-5.6 s, after the hook (needs a render change and its pinned test); offer the R15 tracker once built | 10 LOVE trackers |
+| Length | 20-45 s | keep 20-45 s default; up to 60 s opt-in when the story needs it | LOVE shorts dur: median 57 s, range 29-94 s over 17 entries (Sol re-check) |
 
 ### R2 retake-ladder
 
@@ -269,6 +270,18 @@ LOVE items we must not copy as content (copy the device only):
 | max_pause | 1.2 s (pauses 0.5-1.2 s kept) | 0.8 s; keep at most one pause over 0.5 s | P5 and R6 demoted; SKIP one-takes carry dead air |
 | Length | 15-30 s | 15-35 s | Sahil 33 s; Ali about 94 s window (inferred; long for us) |
 | Default use | selectable | keep selectable, not default | R3 scores 2: LOVE 3 vs SKIP 7 one-take shorts |
+
+### Decisions after the GPT-6.1 Sol review (2026-11-20)
+
+The sample is small (16 edited LOVE shorts, 3 LOVE one-takes), so the numbers are targets for the editor, not QC gates.
+Applied in `recipes.py` (settings, advisory) and the editor role:
+- R0: first cut near 2.1 s (no hard cap); 4-5 cuts in the first 10 s; body shots 2.0-2.8 s; end on 3-4 s of moving footage
+  with speech, then the question in 2 s or less (added silence would fail `cuts.dead_air`, frozen padding `cuts.freeze`).
+- R2: never the default, real attempts only, prefer 3-4 rungs (3-5 accepted), no rung cut short; 0-1 silence beats (QC already allows 0).
+- R3: never the default; length 15-35 s (QC changed); aim for a caption every 2.5 s with the 4.5 s QC limit kept.
+Not applied: R2 final-rung hold, R3 required tracker (the loved Sahil short has none), R3 payoff punch-in, R3 0.8 s pause cap.
+Open, needs a render change: R0 day label after the hook; R0 zoom scale (renderer already pushes 1.00-1.16).
+R17 flash-forward breaks the recorded-order hard rule: blocked until Devin decides on a labelled exception.
 
 ## 5. LOVE coverage index (all 42)
 

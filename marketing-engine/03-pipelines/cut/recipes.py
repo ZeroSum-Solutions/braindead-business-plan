@@ -30,7 +30,7 @@ DEFAULT = "daily"
 
 # The universal checks a recipe may swap for its own version. Everything else is a hard rule or a house gate.
 REPLACEABLE = frozenset({
-    "container.duration",      # the length range is per format (R3 is 15-30 s, R2 25-45 s)
+    "container.duration",      # the length range is per format (R3 is 15-35 s, R2 25-45 s)
     "cuts.dead_air",           # R3 keeps natural pauses up to 1.2 s; R6 adds one held silence before the verdict
     "cuts.repeat",             # R2 is the same line said several times, on purpose
     "rhythm.visual",           # R3 is one locked take: the caption change rate carries the pace
@@ -56,7 +56,9 @@ def _r(code, name, title, kind, selectable, *, why_not="", length=(20.0, 45.0), 
 
 RECIPES: dict[str, dict] = {r["id"]: r for r in (
     _r("R0", "daily", "Daily cut (the default)", "format", True,
-       settings={"what": "best complete take of each script line, pauses and fillers cut, word captions, hook, day label, end question"}),
+       settings={"what": "best complete take of each script line, pauses and fillers cut, word captions, hook, day label, end question",
+                 "targets": "advisory, from the loved shorts (no QC gate): first cut near 2.1 s; 4-5 cuts in the first 10 s; body shots "
+                            "2.0-2.8 s; last 3-4 s moving footage with speech, then the question in 2 s or less; never cut a word to hit one"}),
     _r("R1", "verdict-first", "Verdict first, then rewind", "format", False,
        why_not="needs a time-card block ('Two days earlier') so the rewind is labelled (honesty check); the motion catalog has none yet",
        length=(45.0, 70.0), owner="motion-designer",
@@ -74,18 +76,21 @@ RECIPES: dict[str, dict] = {r["id"]: r for r in (
        settings={"hook": "take 1 already running at frame 0", "rungs": "3-5 complete takes of one line, in recorded order (file times decide)",
                  "rhythm": "cut on the restart, same framing every rung, no zooms", "sound": "hard audio cuts, room tone, no music",
                  "labels": "no ordinal take labels are drawn yet (no take-label block); ordinals never go out of recorded order",
-                 "honesty": "a line pulled from another take is not a new take number; if order cannot be kept, call them rehearsals"}),
-    _r("R3", "one-take", "One take, captions as the editor", "format", True, length=(15.0, 30.0),
+                 "honesty": "a line pulled from another take is not a new take number; if order cannot be kept, call them rehearsals",
+                 "use": "only when real attempts toward a goal are the story; never the default, never a skit; prefer 3-4 rungs"}),
+    _r("R3", "one-take", "One take, captions as the editor", "format", True, length=(15.0, 35.0),
        edl={"max_pause": 1.2, "join_pauses": True, "zoom_alternate": False}, plan={"day_label_after_hook": True},
        layers=["R5", "R6", "R12"],
        replaces={"cuts.dead_air": "recipe.silence_beats: pauses of 0.5-1.2 s are kept on purpose; nothing over 1.25 s",
                  "rhythm.visual": "recipe.caption_rate: one locked take, so a new caption card at least every 4.5 s carries the pace",
-                 "container.duration": "recipe.duration: 15-30 s",
+                 "container.duration": "recipe.duration: 15-35 s",
                  "hook.day_label": "recipe.day_label: read after the hook (R5)", "hook.day_label_loose": "folded into recipe.day_label"},
        adds=["recipe.one_take_shots", "recipe.same_framing", "recipe.silence_beats", "recipe.caption_rate", "recipe.duration",
              "recipe.day_label", "recipe.day_label_timing"],
        settings={"hook": "first caption is a full first-person line by 0.3 s", "rhythm": "one shot, or 2-3 at most; trim dead air over 1.2 s, keep 0.5-1 s pauses",
-                 "captions": "phrase cards; blank during a silence", "motion": "one slow push-in (the render's default)", "sound": "his mic and room only"}),
+                 "captions": "phrase cards; blank during a silence; aim for a new card every 2.5 s (QC limit stays 4.5 s)",
+                 "motion": "one slow push-in (the render's default)", "sound": "his mic and room only",
+                 "use": "never the default; best with a proof shot, a tracker or a held question label"}),
     _r("R4", "split-stack", "Split stack: face below, proof above", "format", False, length=(45.0, 90.0), owner="motion-designer",
        why_not="needs a two-panel 60/40 layout with a second (screen-recording) video layer; the render has one footage layer"),
     _r("R5", "day-label-spine", "Day-label spine", "layer", True,
@@ -118,7 +123,7 @@ RECIPES: dict[str, dict] = {r["id"]: r for r in (
        why_not="needs an archive clip picker (a shot from an earlier day's footage) and two labelled halves; the cut reads one day's footage",
        settings={"honesty": "both clips are real and dated; the labels are the real days"}),
     _r("R17", "flash-forward", "Flash-forward teaser: 1-2 s of later today", "layer", False,
-       why_not="needs a teaser step in the EDL (a later stretch placed first, tagged 'Later today') and a tag block; the EDL keeps recorded order",
+       why_not="conflicts with the truth hard rule (takes keep their recorded order): a later stretch shown first needs Devin's decision on a labelled exception before any teaser step or tag block is built",
        settings={"honesty": "the teaser is a real later moment of the same day, tagged; it is shown again in its place"}),
     _r("R18", "numbered-card", "Numbered item card for tool demos", "layer", False, owner="motion-designer",
        why_not="needs a '#N' item card block and a screen recording mounted in the cut (see R9)",
@@ -146,7 +151,7 @@ EVIDENCE: dict[str, dict] = {
     "R14": {"score": 42, "verdict": "new", "note": "21 LOVE open on a number plus a deadline"},
     "R15": {"score": 20, "verdict": "new", "note": "10 LOVE keep a tracker on screen"},
     "R16": {"score": 16, "verdict": "new", "note": "8 LOVE"},
-    "R17": {"score": 14, "verdict": "new", "note": "7 LOVE"},
+    "R17": {"score": 14, "verdict": "blocked", "note": "7 LOVE, but it breaks recorded order: needs Devin's call on a labelled exception"},
     "R18": {"score": 16, "verdict": "new", "note": "8 LOVE tool demos"},
 }
 for _rec in RECIPES.values():

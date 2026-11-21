@@ -465,6 +465,9 @@ class TestSecretsScanFalsePositives(unittest.TestCase):
         self.assertEqual(ss.scan_text('"id": "7697032126641835271"'), [])          # Luhn-valid TikTok id
         self.assertEqual([h.kind for h in ss.scan_text("4111111111111111")], ["card_number"])
         self.assertEqual([h.kind for h in ss.scan_text("6011111111111117")], ["card_number"])
+        wex = "707138" + "0000000000001"                                      # 19 digits, WEX prefix
+        wex = wex[:-1] + str(next(d for d in range(10) if ss._luhn(wex[:-1] + str(d))))
+        self.assertEqual([h.kind for h in ss.scan_text(wex)], ["card_number"])   # a 7-leading card still hits
 
     def test_real_secrets_and_cards_are_still_flagged(self):
         kinds = lambda t: {h.kind for h in secrets_scan.scan_text(t)}          # noqa: E731
