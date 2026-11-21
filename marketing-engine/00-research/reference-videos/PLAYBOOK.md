@@ -191,6 +191,17 @@ Locked or near-locked phone or tripod frames in [ClickUp](other-comedy-story/cli
 across episodes is our choice, not something the references prove: it is the cheapest series
 identity we can test.
 
+> **Updated 2026-11-20 with Devin's ratings of 91 reference videos** ([picks.json](picks.json),
+> scored in [PICKS.md](PICKS.md)). Read PICKS.md before choosing a recipe. In short: copy the
+> videos he loved (founder journeys, "N days" challenges, AI tools on real screens), not the office
+> skits and sales-call skits he skipped. Promoted: R5 day-label spine, R4 split stack, R9 pop-out
+> proof, R1 verdict first. Demoted: R3 one take, R6 silence beat, R8 speaker colours. R2 keeps only
+> the Nick idea (visible attempts toward a goal); R7 is dropped (every source was skipped). New
+> recipes R14-R18 (stakes title, running tracker, Day 1 vs Day N, flash-forward, numbered card) are
+> in PICKS.md section 2. Measured on loved shorts: the first cut lands by about 2.1 s, the opening
+> is cut faster than the body, and the last shot is held 3 s or more. Pauses are rare: 12 loved
+> shorts have none. The live list with scores: `bin/engine cut recipes`.
+
 ---
 
 ## 2. Edit recipes

@@ -460,6 +460,12 @@ class TestSecretsScanFalsePositives(unittest.TestCase):
                 '  "0": 1.0909047067901234,\n  "w": 1080.1234567890123\n}')
         self.assertEqual(secrets_scan.scan_text(text), [])
 
+    def test_tiktok_video_ids_are_not_cards_but_cards_still_are(self):
+        from _lib import secrets_scan as ss
+        self.assertEqual(ss.scan_text('"id": "7697032126641835271"'), [])          # Luhn-valid TikTok id
+        self.assertEqual([h.kind for h in ss.scan_text("4111111111111111")], ["card_number"])
+        self.assertEqual([h.kind for h in ss.scan_text("6011111111111117")], ["card_number"])
+
     def test_real_secrets_and_cards_are_still_flagged(self):
         kinds = lambda t: {h.kind for h in secrets_scan.scan_text(t)}          # noqa: E731
         self.assertIn("assigned_secret", kinds('"tok' + 'en": "Ab3dE6gH9jK2"'))

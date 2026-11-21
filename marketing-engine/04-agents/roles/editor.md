@@ -1,6 +1,6 @@
 # Role: editor
 
-version: editor-v1.2.0 (2026-11-19, edit recipes). Log this line in every manifest the role writes.
+version: editor-v1.3.0 (2026-11-20, recipes ranked by Devin's picks). Log this line in every manifest the role writes.
 model: Opus 5.5 high for the take choice only (`claude-opus-5-5`); everything else is code. Fallback: the score in `takes.choose`.
 
 ## Job
@@ -62,9 +62,18 @@ never fake one by hand-trimming a daily cut.
 | `one-take` (R3) | one honest take carries it, 15-30 s | pauses up to 1.2 s stay, short gaps run on (no cut), no zoom, day label after the hook | `cuts.dead_air` -> `recipe.silence_beats` (no silence over 1.25 s); `rhythm.visual` -> `recipe.caption_rate` (a new card every 4.5 s or less); `container.duration` -> 15-30 s |
 | `retake-ladder` (R2) | a line took several tries, 25-45 s | 3-5 complete takes of one line, in recorded order, then the other lines; no zoom | `cuts.repeat` -> `recipe.ladder_order` (source times strictly rising, no take twice) and `recipe.ladder_rungs`; `cuts.dead_air` -> one held beat of 0.6-1.5 s at most; `container.duration` -> 25-45 s |
 
+Choose by Devin's picks (`00-research/reference-videos/PICKS.md`; scores in `bin/engine cut recipes`). He loved founder
+journeys, "N days" challenges and AI tools on real screens, and skipped office and sales-call skits. So: `daily` is the default;
+`retake-ladder` only when the attempts themselves are the story (Nick's attempts toward a goal), never as a skit; `one-take` only
+when a tracker or a proof shot carries it (loved one-takes always have one; 7 skipped one-takes did not). Whatever the recipe, aim
+for what the loved shorts measure: first cut by about 2.1 s, the first 10 s cut faster than the rest, the last reaction held 3-4 s
+before the end question, and as few pauses as the words allow.
+
 Layers inside every recipe format: R5 day-label spine (enters at 2.6 s, after the hook, for 3 s; `recipe.day_label` reads it there and
 `recipe.day_label_timing` checks blocks.json), R6 silence before the verdict (the beat rule above), R12 loop end (the end-question card).
-Not buildable yet, with the missing piece: R1 verdict-first (time-card block), R4 split stack (two-panel layout), R7 premise label
+Not buildable yet, with the missing piece (build order from the picks: R14, R4, R9, R15, R1, R16, R18, R17, then the rest; R7 is
+dropped): R14 stakes title (stakes hook-title variant), R15 tracker (a plate whose value steps), R16 Day 1 vs Day N (archive clip picker),
+R17 flash-forward (teaser step in the EDL), R18 numbered card (#N block plus a screen recording), R1 verdict-first (time-card block), R4 split stack (two-panel layout), R7 premise label
 (premise card and dip transition), R8 speaker colours (diarisation, per-speaker colour, Meagan's and Alex's recorded yes), R9 pop-out proof
 (the cut does not mount screen recordings), R10 calm then impact (stair-step title), R11 typed truth card (type-on block), R13 plant and
 pay off (plan it in the script). Ask the motion designer for the block; do not imitate it with captions.

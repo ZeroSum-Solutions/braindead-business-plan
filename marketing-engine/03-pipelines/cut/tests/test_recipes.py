@@ -58,10 +58,24 @@ def cands(byid):
 
 class RegistryTests(unittest.TestCase):
     def test_every_recipe_obeys_the_policy_and_the_playbook_is_covered(self):
-        self.assertEqual([r["code"] for r in R.RECIPES.values()], [f"R{i}" for i in range(14)])
+        self.assertEqual([r["code"] for r in R.RECIPES.values()], [f"R{i}" for i in range(19)])
         for r in R.RECIPES.values():
             R.check_policy(r)
             self.assertTrue(r["selectable"] or r["why_not"], r["id"])
+
+    def test_every_recipe_carries_picks_evidence_and_the_queue_follows_it(self):
+        import json, os
+        for r in R.RECIPES.values():
+            self.assertIn(r["evidence"]["verdict"], ("promote", "keep", "demote", "drop-source", "new"), r["code"])
+        q = R.build_queue()
+        self.assertTrue(all(not r["selectable"] for r in q))
+        self.assertEqual([r["evidence"]["score"] for r in q], sorted((r["evidence"]["score"] for r in q), reverse=True))
+        self.assertNotIn("premise-label", [r["id"] for r in q])          # R7: every source was skipped
+        self.assertEqual(q[0]["code"], "R14")
+        here = os.path.dirname(os.path.abspath(__file__))
+        picks = json.load(open(os.path.join(here, "..", "..", "..", "00-research", "reference-videos", "picks.json")))["picks"]
+        self.assertEqual(len(picks), 91)
+        self.assertEqual(sum(p["rating"] == "LOVE" for p in picks), 42)
 
     def test_selectable_formats(self):
         sel = [r["id"] for r in R.RECIPES.values() if r["kind"] == "format" and r["selectable"]]

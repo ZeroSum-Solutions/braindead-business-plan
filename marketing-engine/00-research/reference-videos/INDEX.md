@@ -11,7 +11,8 @@ Buckets: `field-founder` (founders building in public), `field-ai-demo` (AI prod
 `other-comedy-story` (comedy scenes, any field), `other-series-docu` (series, challenges and
 documentary shorts, any field).
 
-Style playbook built from these: [PLAYBOOK.md](PLAYBOOK.md).
+Style playbook built from these: [PLAYBOOK.md](PLAYBOOK.md). Devin's LOVE/LIKE/SKIP ratings of all 91 rated
+videos: [picks.json](picks.json), scored against the recipes in [PICKS.md](PICKS.md).
 
 | # | Video | Platform | Creator | Views | Likes | Uploaded | Length | Bucket | Breakdown |
 |---|---|---|---|---:|---:|---|---:|---|---|

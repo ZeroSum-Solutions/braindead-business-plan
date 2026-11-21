@@ -25,6 +25,9 @@ _CARD = re.compile(r"(?<![\d.])\b(?:\d[ -]?){13,19}\b(?![.]?\d)")
 # Run-log call ids written before the fix were ":call:" plus the 19-digit nanosecond clock, and some of them are
 # Luhn-valid by chance. Only this exact shape is allowed (":call:" directly before the whole digit run).
 _LEGACY_CALL_ID = re.compile(r"^:call:\d{19}$")
+# A TikTok video id is 19 digits, written without separators, starting with 7 (reference-video picks and breakdowns).
+# No card brand issues a 19-digit number starting with 7 (19-digit cards start with 3, 4, 5 or 6), so a real card still hits.
+_VIDEO_ID = re.compile(r"^7\d{18}$")
 _TOKEN_NAME = re.compile(r"^[a-z][a-z0-9_-]*(?:\.[a-z0-9_-]+)+$")
 _ASSIGNED = re.compile(r"""(?i)\b(?:api[_-]?key|secret|token|passw(?:or)?d|passwd)\b["']?\s*[:=]\s*["']([^"'\s]{8,})["']""")
 # Loose form used only to redact logs: unquoted values, "Authorization: Bearer x", "password=x".
@@ -73,6 +76,8 @@ def scan_text(text: str) -> list[Hit]:
             digits = re.sub(r"[ -]", "", m.group(0))
             if _LEGACY_CALL_ID.search(line[max(0, m.start() - 6):m.end()]):
                 continue                      # a historical run-log call id (nanosecond clock), not a card
+            if _VIDEO_ID.match(m.group(0)):
+                continue                      # a TikTok video id, not a card
             if 13 <= len(digits) <= 19 and _luhn(digits) and len(set(digits)) > 1:
                 hits.append(Hit("card_number", n, _mask(digits)))
     return hits

@@ -1,6 +1,6 @@
 # Role: motion designer
 
-version: motion-designer-v1.1.0 (2026-11-19, edit recipes). Log this line in every manifest the role writes.
+version: motion-designer-v1.2.0 (2026-11-20, build order from Devin's picks). Log this line in every manifest the role writes.
 model: Opus 5.5 (design work always runs on Opus). Checks: `hyperframes check`, the five-frame check, Jev frame checks.
 
 ## Job
@@ -119,9 +119,12 @@ refused until you build it. Your part per recipe:
 | R2 `retake-ladder` | as R3; same framing every rung. Ordinal take labels are not drawn: a `take-label` block (small mono plate, "Take 3", never out of recorded order) is the next block to build | built without labels |
 | R5 day-label spine | small plate, one value, enters after the hook for about 3 s, same corner every episode; never the first thing on screen | built (recipe formats) |
 | R12 loop end | no promotional end card; end-question 2 s or less, hard stop | built |
+| R14 stakes title | `hook-title` stakes variant: number first in the one accent colour, deadline in white, by 0.3 s, held about 2.5 s | to build (first) |
+| R15 tracker | plate in the day-label corner whose value steps at given times (tasks done, take count); also the R2 take label | to build |
+| R18 numbered card | `#N` plate per tool-demo item, hard swap, over a real screen | to build |
 | R1 verdict first | `time-card` block ("Two days earlier"), so a rewind is labelled | to build |
 | R4 split stack | two-panel 60/40 layout with a second video layer | to build (render change) |
-| R7 premise label | held top-band label, two whole-phrase captions, dip-to-white | to build |
+| R7 premise label | held top-band label, two whole-phrase captions, dip-to-white | dropped (every source was skipped in the picks) |
 | R9 pop-out proof | `screen-frame-zoom` exists; the cut does not mount a screen recording yet: place it by hand | manual |
 | R10 calm then impact | stair-step title and a named-concept label | to build |
 | R11 typed truth card | type-on card with a caret, only words said or written that day | to build |
@@ -129,7 +132,8 @@ refused until you build it. Your part per recipe:
 Rules that hold under every recipe: captions sentence case, 56 px or more, two lines at most, 4.5:1 contrast, inside the caption
 band; the hook 7 words or fewer, on screen by 0.5 s and held at 1.5 s; no emoji, no exclamation marks; no name or price. QC checks
 these on the shipped file whatever the recipe (`recipe.*` checks only replace length, pause, repeat, rhythm and day-label timing).
-A new block for a recipe follows "Add a block" below; when it lands, tell the editor so the recipe can turn selectable in `recipes.py`.
+Build order, from Devin's picks (`00-research/reference-videos/PICKS.md`): R14 stakes title, R4 split stack, R9 proof card, R15
+tracker, R1 time card, then R18, R10, R11. One accent colour for numbers and keywords in captions (8 loved videos do this). A new block for a recipe follows "Add a block" below; when it lands, tell the editor so the recipe can turn selectable in `recipes.py`.
 
 ## Add a block
 

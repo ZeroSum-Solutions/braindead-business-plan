@@ -1,4 +1,5 @@
-"""Edit recipes: the reference-video playbook (00-research/reference-videos/PLAYBOOK.md, section 2) as named formats.
+"""Edit recipes: the reference-video playbook (00-research/reference-videos/PLAYBOOK.md, section 2) as named formats, each with
+the evidence from Devin's ratings of the reference videos (picks.json, PICKS.md).
 
 A recipe is data plus a few pure functions:
 
@@ -24,7 +25,7 @@ import json
 
 from . import common as cm
 
-VERSION = "recipes-v1.0.0 (2026-11-19)"
+VERSION = "recipes-v1.1.0 (2026-11-20, Devin's gallery picks)"
 DEFAULT = "daily"
 
 # The universal checks a recipe may swap for its own version. Everything else is a hard rule or a house gate.
@@ -106,7 +107,57 @@ RECIPES: dict[str, dict] = {r["id"]: r for r in (
        settings={"spec": "no promotional end card; held reaction, then the real question (end-question card, 2 s or less) and a hard stop"}),
     _r("R13", "plant-payoff", "Plant and pay off", "layer", False,
        why_not="a planning choice across the cut (one real object early, paid off later); the editor plans it in the script, the engine does not place it"),
+    # R14-R18: patterns in 3 or more of the videos Devin loved, not in the first playbook (PICKS.md section 2)
+    _r("R14", "stakes-title", "Stakes title: a number and a deadline in the first 3 s", "layer", False, owner="motion-designer",
+       why_not="needs a stakes variant of hook-title (the number in the accent colour, the deadline in white); the catalog has the plain hook only",
+       settings={"spec": "7 words or fewer, number first, on screen by 0.3 s, held to about 2.5 s; the number is real days left or tasks, never money"}),
+    _r("R15", "tracker", "Running tracker: a progress plate that stays on screen", "layer", False, owner="motion-designer",
+       why_not="needs a tracker plate whose value changes at set times in the cut (tasks done, take count); day-label shows one fixed value",
+       settings={"spec": "small plate, same corner as the day label, value steps when the real count changes; also the R2 take counter"}),
+    _r("R16", "day1-vs-dayn", "Day 1 vs Day N: before and after burst", "format", False, length=(20.0, 45.0),
+       why_not="needs an archive clip picker (a shot from an earlier day's footage) and two labelled halves; the cut reads one day's footage",
+       settings={"honesty": "both clips are real and dated; the labels are the real days"}),
+    _r("R17", "flash-forward", "Flash-forward teaser: 1-2 s of later today", "layer", False,
+       why_not="needs a teaser step in the EDL (a later stretch placed first, tagged 'Later today') and a tag block; the EDL keeps recorded order",
+       settings={"honesty": "the teaser is a real later moment of the same day, tagged; it is shown again in its place"}),
+    _r("R18", "numbered-card", "Numbered item card for tool demos", "layer", False, owner="motion-designer",
+       why_not="needs a '#N' item card block and a screen recording mounted in the cut (see R9)",
+       settings={"spec": "#N plate per item, hard swap, real screen under it"}),
 )}
+
+# Evidence from Devin's ratings of 91 reference videos (00-research/reference-videos/picks.json, scored in PICKS.md):
+# LOVE +2, LIKE +1, SKIP -1 over the recipe's sources and other rated videos that show the same device.
+# verdict: promote / keep / demote / drop-source (the idea stays, the skipped sources go) / new.
+EVIDENCE: dict[str, dict] = {
+    "R0": {"score": None, "verdict": "keep", "note": "default; LOVE shorts cut first by about 2.1 s, open faster than the body, hold the last shot 3-4 s"},
+    "R1": {"score": 18, "verdict": "promote", "note": "all sources LOVE or LIKE (Polsia, CBCB, Cognition) plus 6 more LOVE"},
+    "R2": {"score": 0, "verdict": "drop-source", "note": "ClickUp and Ryan George were skipped; only Nick's visible attempts toward a goal stays. Never the default"},
+    "R3": {"score": 2, "verdict": "demote", "note": "one-take shorts: 3 LOVE against 7 SKIP; loved ones always carry a tracker or proof graphic"},
+    "R4": {"score": 23, "verdict": "promote", "note": "split stack with the caption on the seam: 12 LOVE"},
+    "R5": {"score": 27, "verdict": "promote", "note": "top recipe: a visible series device in 14 LOVE"},
+    "R6": {"score": 9, "verdict": "demote", "note": "12 LOVE shorts have no pause at all; at most one beat, optional"},
+    "R7": {"score": -6, "verdict": "drop-source", "note": "every source and match was skipped; do not build"},
+    "R8": {"score": 0, "verdict": "demote", "note": "only for a real two-person call with both recorded yeses"},
+    "R9": {"score": 23, "verdict": "promote", "note": "real screen with the one number boxed: 9 more LOVE"},
+    "R10": {"score": 6, "verdict": "keep", "note": "D'Avella, Polsia"},
+    "R11": {"score": 6, "verdict": "keep", "note": "CBCB, Comet, Notion"},
+    "R12": {"score": -5, "verdict": "keep", "note": "sources were skits, but LOVE holds the last shot 3 s or more (9 of 16 vs 4 of 13 SKIP): re-sourced"},
+    "R13": {"score": 8, "verdict": "keep", "note": "CBCB, Ethier, Cluely"},
+    "R14": {"score": 42, "verdict": "new", "note": "21 LOVE open on a number plus a deadline"},
+    "R15": {"score": 20, "verdict": "new", "note": "10 LOVE keep a tracker on screen"},
+    "R16": {"score": 16, "verdict": "new", "note": "8 LOVE"},
+    "R17": {"score": 14, "verdict": "new", "note": "7 LOVE"},
+    "R18": {"score": 16, "verdict": "new", "note": "8 LOVE tool demos"},
+}
+for _rec in RECIPES.values():
+    _rec["evidence"] = EVIDENCE[_rec["code"]]
+
+
+def build_queue() -> list[dict]:
+    """Unbuilt recipes worth building, best evidence first. drop-source recipes with a negative score are left out."""
+    todo = [r for r in RECIPES.values() if not r["selectable"] and (r["evidence"]["score"] or 0) > 0
+            and r["evidence"]["verdict"] in ("promote", "new", "keep")]
+    return sorted(todo, key=lambda r: -r["evidence"]["score"])
 
 
 def check_policy(r: dict) -> None:
@@ -143,7 +194,7 @@ def selectable_format(name: str | None) -> dict:
 def listing() -> list[dict]:
     return [{"code": r["code"], "id": r["id"], "title": r["title"], "kind": r["kind"], "selectable": r["selectable"],
              "length_s": r["length_s"] if r["kind"] == "format" else None, "why_not": r["why_not"] or None,
-             "replaces": sorted(r["replaces"]), "adds": r["adds"]} for r in RECIPES.values()]
+             "replaces": sorted(r["replaces"]), "adds": r["adds"], "evidence": r["evidence"]} for r in RECIPES.values()]
 
 
 def render_listing() -> str:
@@ -154,10 +205,13 @@ def render_listing() -> str:
         if r["kind"] == "format":
             ln += f"  ({r['length_s'][0]:g}-{r['length_s'][1]:g} s)"
         lines.append(ln)
+        ev = r["evidence"]
+        lines.append(f"         picks: {ev['verdict']}" + (f" (score {ev['score']})" if ev["score"] is not None else "") + f": {ev['note']}")
         if not r["selectable"]:
             lines.append(f"         why not: {r['why_not']}")
         for k, why in r["replaces"].items():
             lines.append(f"         replaces {k}: {why}")
+    lines.append("build next (unbuilt, best evidence first): " + ", ".join(f"{r['code']} {r['id']}" for r in build_queue()))
     lines.append("hard rules (no recipe replaces them):")
     lines += [f"  - {h}" for h in HARD_RULES]
     return "\n".join(lines)
