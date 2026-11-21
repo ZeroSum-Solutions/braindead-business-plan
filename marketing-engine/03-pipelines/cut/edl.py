@@ -11,6 +11,7 @@ from __future__ import annotations
 from . import common as cm
 from . import takes as tk
 from . import timing
+from . import wordsafe
 
 FPS = cm.FPS
 SILENT_DB = -48.0
@@ -45,6 +46,14 @@ def quiet_point(lv, t: float, lo: float, hi: float) -> float:
             if lo - 1e-6 <= c <= hi + 1e-6 and level(lv, c) <= SILENT_DB:
                 return c
     return g
+
+
+def cut_point(lv, t: float, lo: float, hi: float, ws: float | None, prefer: str) -> float:
+    """`ws` None: the pre-2026-11-20 rule (quiet_point), kept so old versions replay byte for byte. Otherwise the word-safe
+    rule (wordsafe.point) with `ws` as this source's silence threshold."""
+    if ws is None:
+        return quiet_point(lv, t, lo, hi)
+    return wordsafe.point(lv, t, lo, hi, ws, prefer=prefer)[0]
 
 
 def classify_dropped(d: dict, prev_kept: dict | None, next_kept: dict | None) -> str:
@@ -94,7 +103,8 @@ def kept_words(take: dict) -> tuple[list[dict], list[dict]]:
 
 
 def plan_take(take: dict, lv: list[float], *, first: bool, last: bool, restore: tuple = (), decisions: tuple = (),
-              max_pause: float = MAX_PAUSE, tight: bool = False, tight_lead: bool = False) -> tuple[list[dict], list[dict]]:
+              max_pause: float = MAX_PAUSE, tight: bool = False, tight_lead: bool = False,
+              ws: float | None = None) -> tuple[list[dict], list[dict]]:
     """Source segments [{src_in, src_out, words}] for one take, and the removed stretches (for the cut sheet). `tight`: an
     opening line under a "tighten the opening" change request keeps the TIGHT air instead of the daily values; `tight_lead`: the
     line right after the opening keeps TIGHT air only before its first word (that air is still part of the opening)."""
@@ -114,7 +124,9 @@ def plan_take(take: dict, lv: list[float], *, first: bool, last: bool, restore: 
             rec = dropped_record(take["id"], d, classify_dropped(d, kept[-1], None), decisions)
             removed.append({"src_s": d["s"], "src_e": d["e"], "what": d["w"], "why": f"{rec['kind']} after the last kept word", "words": [rec]})
     pad = pre_roll if first else (TIGHT["line_pad"] if tight_lead else line_pad)
-    cur_in = quiet_point(lv, first_w["s"] - pad, first_w["s"] - 2.0, first_w["s"] - 0.02)
+    prev_dropped = [d for d in dropped if d["j"] < first_w["j"]]
+    in_lo = max(first_w["s"] - 2.0, prev_dropped[-1]["e"] + 0.04) if (ws is not None and prev_dropped) else first_w["s"] - 2.0
+    cur_in = cut_point(lv, first_w["s"] - pad, in_lo, first_w["s"] - 0.02, ws, "earlier")
     cur_words: list[dict] = []
     for n, k in enumerate(kept):
         cur_words.append(k)
@@ -129,8 +141,8 @@ def plan_take(take: dict, lv: list[float], *, first: bool, last: bool, restore: 
             p2 = nxt["s"] - between[-1]["e"]
             if p1 < 0.16 or p2 < 0.16:
                 raise cm.CutError(f"{take['id']}: cannot cut {[d['w'] for d in between]} (no pause on both sides)")
-            out_t = quiet_point(lv, k["e"] + min(keep_pad, 0.6 * p1), k["e"] + 0.04, between[0]["s"] - 0.04)
-            in_t = quiet_point(lv, nxt["s"] - min(keep_pad, 0.6 * p2), between[-1]["e"] + 0.04, nxt["s"] - 0.04)
+            out_t = cut_point(lv, k["e"] + min(keep_pad, 0.6 * p1), k["e"] + 0.04, between[0]["s"] - 0.04, ws, "later")
+            in_t = cut_point(lv, nxt["s"] - min(keep_pad, 0.6 * p2), between[-1]["e"] + 0.04, nxt["s"] - 0.04, ws, "earlier")
             if any(abs(out_t - r) < 0.05 for r in restore):
                 # change request: keep this stretch. The heard words stay and get a caption (kind "restored").
                 for d in between:
@@ -141,8 +153,8 @@ def plan_take(take: dict, lv: list[float], *, first: bool, last: bool, restore: 
                             "why": "filler or false start, pause on both sides", "words": recs})
             cur_in, cur_words = in_t, []
         elif gap > max_pause:
-            out_t = quiet_point(lv, k["e"] + keep_pad, k["e"] + 0.04, nxt["s"] - 0.1)
-            in_t = quiet_point(lv, nxt["s"] - keep_pad, out_t + 0.02, nxt["s"] - 0.04)
+            out_t = cut_point(lv, k["e"] + keep_pad, k["e"] + 0.04, nxt["s"] - 0.1, ws, "later")
+            in_t = cut_point(lv, nxt["s"] - keep_pad, out_t + 0.02, nxt["s"] - 0.04, ws, "earlier")
             if in_t - out_t >= 0.04 and not any(abs(out_t - r) < 0.05 for r in restore):
                 segs.append({"src_in": cur_in, "src_out": out_t, "words": cur_words})
                 removed.append({"src_s": out_t, "src_e": in_t, "what": "pause %.2f s kept as %.2f s" % (gap, keep_pad * 2),
@@ -150,7 +162,13 @@ def plan_take(take: dict, lv: list[float], *, first: bool, last: bool, restore: 
                 cur_in, cur_words = in_t, []
     last_w = kept[-1]
     end_t = to_grid(last_w["e"] + (TAIL_AUDIO if last else line_pad))
-    if not last:
+    if ws is not None:
+        # the last word finishes: the out point is the first quiet point after it, never past the start of a word the
+        # speaker said next (a filler or "so" after the line stays out). A closing line keeps at least TAIL_AUDIO of air.
+        after = [d for d in dropped if d["j"] > last_w["j"]]
+        hi = min(last_w["e"] + 1.0, after[0]["s"] - 0.04) if after else last_w["e"] + 1.0
+        end_t = cut_point(lv, end_t, last_w["e"] + 0.04, max(hi, last_w["e"] + 0.05), ws, "later")
+    elif not last:
         end_t = quiet_point(lv, end_t, last_w["e"] + 0.04, end_t + 0.2)
     segs.append({"src_in": cur_in, "src_out": end_t, "words": cur_words})
     return segs, removed
@@ -174,19 +192,20 @@ def join_runs(segs: list[dict], removed: list[dict], max_pause: float) -> int:
 def build_edl(takes_by_id: dict, picks: dict[str, str], line_order: list[str], lv: list[float], source_dur: float,
               *, end_tail: float = END_TAIL, restore: tuple = (), decisions: tuple = (), sequence: list[str] | None = None,
               max_pause: float = MAX_PAUSE, zoom_alternate: bool = True, join_pauses: bool = False,
-              tight_lines: tuple = ()) -> dict:
+              tight_lines: tuple = (), word_safe: bool = True) -> dict:
     """`picks` and `line_order` give one take per line (the daily cut). An edit recipe may pass `sequence`, the take ids in
     play order (R2 retake ladder: several takes of one line, in recorded order), and change the pause it keeps, the zoom
     alternation and whether short gaps run on (R3 one take). The defaults are the daily cut, byte for byte."""
     segs: list[dict] = []
     removed: list[dict] = []
+    ws = wordsafe.threshold(lv) if word_safe else None
     order = list(sequence) if sequence else [picks[line] for line in line_order]
     for n, tid in enumerate(order):
         take = takes_by_id[tid]
         prev_line = takes_by_id[order[n - 1]]["line"] if n else None
         s, r = plan_take(take, lv, first=(n == 0), last=(n == len(order) - 1), restore=tuple(restore),
                          decisions=tuple(decisions), max_pause=max_pause, tight=take["line"] in tight_lines,
-                         tight_lead=prev_line in tight_lines and take["line"] not in tight_lines)
+                         tight_lead=prev_line in tight_lines and take["line"] not in tight_lines, ws=ws)
         for x in s:
             x["take"], x["line"] = take["id"], take["line"]
         segs += s
@@ -212,14 +231,21 @@ def build_edl(takes_by_id: dict, picks: dict[str, str], line_order: list[str], l
         t += d
     cuts = []
     for a, b in zip(segs, segs[1:]):
-        la, lb = level(lv, a["src_out"]), level(lv, b["src_in"])
+        if ws is None:
+            la, lb = level(lv, a["src_out"]), level(lv, b["src_in"])
+        else:                                  # the whole window either side of the join, not one frame
+            la, lb = wordsafe.peak(lv, a["src_out"]), wordsafe.peak(lv, b["src_in"])
+        thr = SILENT_DB if ws is None else ws
         cuts.append({"out_t": a["out_out"], "src_before": a["src_out"], "src_after": b["src_in"],
                      "level_before_db": round(la, 1), "level_after_db": round(lb, 1),
-                     "in_silence": la <= SILENT_DB and lb <= SILENT_DB})
+                     "in_silence": la <= thr and lb <= thr})
     for sg in segs:
         sg["words"] = [{"w": w["w"], "src_s": w["s"], "src_e": w["e"]} for w in sg["words"]]
     settings = {"pre_roll": PRE_ROLL, "line_pad": LINE_PAD, "keep_pad": KEEP_PAD, "max_pause": max_pause,
                 "end_tail": end_tail, "tail_audio": TAIL_AUDIO, "silent_db": SILENT_DB, "zoom": ZOOM}
+    if ws is not None:
+        settings["word_safe"] = {"silent_db": ws, "floor_db": round(wordsafe.floor_db(lv), 1), "quiet_win_s": wordsafe.QUIET_WIN,
+                                 "rule": "every cut quiet over the whole window; outs search forward so the word finishes"}
     if tight_lines:
         settings["tight_lines"] = list(tight_lines)
         settings["tight"] = dict(TIGHT)

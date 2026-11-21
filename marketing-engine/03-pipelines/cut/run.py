@@ -689,7 +689,7 @@ def replay(day, version: int | None = None, *, root: Path | None = None) -> dict
     rdoc = inp.get("recipe") or {}
     edl = edlmod.build_edl(inp["picked_takes"], pick_ids, [l["id"] for l in inp["script"]["lines"]], lv, i["duration_s"],
                            restore=tuple(ov.get("restore_src", [])), decisions=tuple(ov.get("decisions", [])),
-                           tight_lines=tuple(ov.get("tight_lines") or ()),
+                           tight_lines=tuple(ov.get("tight_lines") or ()), word_safe="word_safe" in stored.get("settings", {}),
                            **rcp.edl_kwargs({"edl": rdoc.get("edl") or {}}, rdoc.get("sequence")))   # the stored settings, not today's registry
     edl["settings"]["restore_src"] = list(ov.get("restore_src", []))
     edl["settings"]["decisions"] = list(ov.get("decisions", []))

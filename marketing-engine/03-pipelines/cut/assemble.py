@@ -9,7 +9,9 @@ uses several clips. This step closes both gaps without guessing:
 * Clips are joined in RECORDED order (capture time), so "takes keep their recorded order" still holds for the cut.
   A landscape clip is fitted inside 9:16 over a blurred copy of itself (nobody is cropped out).
 * Optional `--range STEM=a-b` keeps only parts of a clip (for example to leave out a money claim or a third party's
-  business details before anything else sees it).
+  business details before anything else sees it). The edges are word-safe (wordsafe.snap_range): an end that lands in
+  a word moves on to the first pause after it, so the word finishes and no next word comes in; a start in a word
+  moves back to the pause before it. Asked and used times are both kept in `assembly.segments`.
 * The result goes in with `swap_footage`, so the day's `source.json` names it; `assembly` in that file maps every
   output second back to the clip id, sha256 and source second. Consent comes from `rights.json`: anyone `pending` or
   `review_needed` makes the source not postable and names the person.
@@ -32,6 +34,8 @@ from _lib.paths import engine_root
 
 from . import common as cm
 from . import ingest
+from . import timing
+from . import wordsafe
 
 SCHEMA = "cut-assembly-v1"
 SDR_PRESET = "Preset1920x1080"
@@ -176,8 +180,21 @@ def assemble(day, keys: list[str], *, ranges: list[str] | None = None, script: P
     for c in clips:
         sdr = sdr_copy(c, cache)
         dur = cm.duration(sdr)
-        for a, b in rng.get(c["stem"], [(0.0, dur)]):
+        lv = thr = None
+        if c["stem"] in rng:
+            samples, sr = cm.read_wav(cm.to_wav16(sdr, work / f"{c['stem']}-16k.wav"))
+            lv = timing.loudness(samples, sr)
+            thr = wordsafe.threshold(lv)
+        kept = rng.get(c["stem"], [(0.0, dur)])
+        for n, (a, b) in enumerate(kept):
             b = min(b, dur)
+            asked = None
+            if lv is not None:
+                nxt_a = kept[n + 1][0] if n + 1 < len(kept) else dur
+                sn = wordsafe.snap_range(lv, a, b, min(dur, nxt_a), thr)   # never runs into the next kept range
+                asked = {"asked": [a, b], "moved_s": sn["moved"], "in_quiet": sn["a_quiet"], "out_quiet": sn["b_quiet"],
+                         "silent_db": thr}
+                a, b = sn["a"], min(sn["b"], dur)
             if b - a < 0.2:
                 raise cm.CutError(f"{c['stem']} {a}-{b}: shorter than 0.2 s (the clip is {dur:.2f} s)")
             f = work / f"seg{len(files):02d}.mp4"
@@ -185,7 +202,8 @@ def assemble(day, keys: list[str], *, ranges: list[str] | None = None, script: P
             d = cm.duration(f)
             segs.append({"clip_id": c["id"], "stem": c["stem"], "alias": c["alias"], "sha256": c["sha256"],
                          "captured_utc": c.get("captured_utc"), "src_in": round(a, 3), "src_out": round(a + d, 3),
-                         "out_in": round(t, 3), "out_out": round(t + d, 3), "sdr": c.get("sdr_path", "cached SDR copy")})
+                         "out_in": round(t, 3), "out_out": round(t + d, 3), "sdr": c.get("sdr_path", "cached SDR copy"),
+                         **({"word_safe": asked} if asked else {})})
             files.append(f)
             t += d
     lst = work / "concat.txt"
