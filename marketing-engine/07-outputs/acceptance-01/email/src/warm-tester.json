@@ -1,0 +1,22 @@
+{
+  "id": "warm-tester-1",
+  "kind": "warm",
+  "segment": "warm-tester",
+  "step": 1,
+  "recipient_ref": "ref:fixture-warm-3",
+  "to": "kit.marlowe@recipient.invalid",
+  "from_name": "Devin Wiggins",
+  "from_addr": "devin@zerosumsolutions.com",
+  "subject": "A tester place, if you want one",
+  "date": "2026-11-19T09:00:00+00:00",
+  "body": [
+    "Hi Kit,",
+    "You taught me to throw a bowl at the community ceramics studio, so you are on my short list for this. At our January soft launch we open about twenty free tester places on the portal.",
+    "Would you like one of those places for your own work?"
+  ],
+  "relationship": {
+    "ref": "rel:fixture-warm-3",
+    "text": "You taught me to throw a bowl at the community ceramics studio"
+  },
+  "fixture": true
+}

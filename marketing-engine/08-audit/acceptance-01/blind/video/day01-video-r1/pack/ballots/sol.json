@@ -1,0 +1,222 @@
+{
+  "family": "openai",
+  "inputs_consumed": {
+    "images_attached": 42,
+    "items": 5,
+    "modality": "frames"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": 1,
+          "note": "'Company Name' opens a sequence of section titles without identifying a founder, situation or reason to stay; the supplied transcript could not be opened."
+        },
+        "pacing_structure": {
+          "at": 4,
+          "note": "The timeline moves from 'Our Values' at 2s to 'Our Services' at 8s and another heading at 14s, without developing a story."
+        },
+        "phone_readability": {
+          "at": 5,
+          "note": "Even the longer 'Why Choose Us' heading is clear and safely inset, but the landscape canvas leaves most of a vertical phone screen unused."
+        },
+        "truthful_proof": {
+          "at": 4,
+          "note": "'Our Services' is only a heading; no person, product or actual work appears."
+        },
+        "visual_continuity": {
+          "at": 7,
+          "note": "Frames 1 and 7 match in border, colour and typography, but repeat an interchangeable presentation template."
+        },
+        "voice": {
+          "at": 3,
+          "note": "The visible phrase 'Our Values' supplies no personal detail or spoken point of view; speech could not be assessed from the inaccessible transcript."
+        }
+      },
+      "last_third": "'Contact Us' leads to 'Thank You', ending without an honest question the viewer can answer.",
+      "last_third_at": 7,
+      "saw": "Seven landscape cards show corporate section headings in dark type inside a blue border.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": 1,
+          "note": "The first frame presents diagnostic output and git history without explaining the company or why to watch; no transcript was supplied."
+        },
+        "pacing_structure": {
+          "at": 8,
+          "note": "Output changes across the 2.5-second samples, but the git history from 0.5s returns at 18s without a narrative turn or payoff."
+        },
+        "phone_readability": {
+          "at": 8,
+          "note": "The recording header is small, long lines wrap mid-word, and the 'engine assets' prompt sits close to the bottom edge where phone controls can cover it."
+        },
+        "truthful_proof": {
+          "at": 2,
+          "note": "The screen shows missing cut/qc files, an 'engine scan secrets' command and its result: concrete process evidence, although it does not establish the founder story."
+        },
+        "visual_continuity": {
+          "at": 11,
+          "note": "Frames 1 and 11 preserve the black terminal, monospace type and recording header, but successive outputs lack a visual hierarchy that connects the steps."
+        },
+        "voice": {
+          "at": 11,
+          "note": "'engine models audit' is a command, not a personal statement; no supplied transcript or visible founder establishes a spoken point of view."
+        }
+      },
+      "last_third": "The video finishes on asset verification and a model-host audit rather than a question to the viewer.",
+      "last_third_at": 11,
+      "saw": "A vertical terminal recording shows commands, missing pipeline files, diagnostic results and model-host lists.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 4,
+        "visual_continuity": 3,
+        "voice": 1
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": 1,
+          "note": "'DAY 01' and 'Nothing works yet. We start anyway.' immediately establish a beginning and a candid hook, although no founder appears; no separate transcript was supplied."
+        },
+        "pacing_structure": {
+          "at": 9,
+          "note": "The sequence advances from the 0.5s admission to friends at 3s, a daily loop at 8s, checks at 13s and the question at 20.5s; the technical middle could be shorter."
+        },
+        "phone_readability": {
+          "at": 10,
+          "note": "The main question is large and inset, but the small 'TOMORROW: DAY TWO. SAME DESK.' footer and dim terminal details are difficult at phone size."
+        },
+        "truthful_proof": {
+          "at": 2,
+          "note": "The terminal visibly reports 'no cli.py' and 'no PIPELINE.md', supporting unfinished work, but heavy darkening weakens the evidence and no person is shown."
+        },
+        "visual_continuity": {
+          "at": 10,
+          "note": "Frames 1 and 10 share the day badge, left alignment, serif headlines and violet emphasis; blurred duplicate text during transitions adds some clutter."
+        },
+        "voice": {
+          "at": 1,
+          "note": "'Nothing works yet. We start anyway.' expresses a plain, candid stance, but the absence of an on-camera speaker limits the personal connection."
+        }
+      },
+      "last_third": "The edit lands on 'What should we build next?', a real invitation to respond, though the question gives strangers little scope for their answer.",
+      "last_third_at": 10,
+      "saw": "A vertical edit layers startup captions, serif headlines, violet accents and a closing question over darkened terminal footage.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 3,
+        "truthful_proof": 3,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": 1,
+          "note": "'THE #1 BEST SOLUTION' identifies neither the company nor its work and contradicts the brief's starting-from-nothing premise; the supplied transcript could not be opened."
+        },
+        "pacing_structure": {
+          "at": 5,
+          "note": "The 8s technology claim becomes a 14s success guarantee and a 20s future claim, without a concrete event, turn or earned payoff."
+        },
+        "phone_readability": {
+          "at": 4,
+          "note": "'REVOLUTIONARY TECHNOLOGY' remains high contrast across two lines, but its landscape composition is poorly fitted to vertical viewing."
+        },
+        "truthful_proof": {
+          "at": 3,
+          "note": "'TRUSTED BY MILLIONS' appears without customers, usage evidence or a real product."
+        },
+        "visual_continuity": {
+          "at": 7,
+          "note": "Frames 1 and 7 retain yellow capitals on black, but the repeated centered-card treatment is generic."
+        },
+        "voice": {
+          "at": 5,
+          "note": "'GUARANTEED SUCCESS' is impersonal sales language rather than a founder's specific admission; speech could not be assessed from the inaccessible transcript."
+        }
+      },
+      "last_third": "'THE FUTURE IS HERE' leads to 'JOIN NOW', replacing the requested honest question with a sales command.",
+      "last_third_at": 7,
+      "saw": "Seven landscape cards present yellow promotional claims on black, ending with 'JOIN NOW'.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": 1,
+          "note": "'Are you READY to level up?' signals motivational content but provides no company, founder or specific reason to stay; the supplied transcript could not be opened."
+        },
+        "pacing_structure": {
+          "at": 5,
+          "note": "The promised secret at 8s resolves into 'Success starts with a mindset shift' at 14s, followed by generic action prompts rather than a concrete revelation."
+        },
+        "phone_readability": {
+          "at": 4,
+          "note": "The longer two-line 'Here is the secret nobody tells you' copy is legible in the source, but the landscape frame reduces its presence in a vertical feed; the rocket in frame 2 is tiny."
+        },
+        "truthful_proof": {
+          "at": 2,
+          "note": "A rocket emoji on a gradient supplies decoration rather than evidence of a person, product or actual step."
+        },
+        "visual_continuity": {
+          "at": 7,
+          "note": "Frames 1 and 7 match in gradient, white bold type and centered placement, but the system remains a stock motivational template."
+        },
+        "voice": {
+          "at": 5,
+          "note": "'Success starts with a mindset shift' could belong to almost any motivational speaker and contains no founder-specific detail; the transcript could not be opened."
+        }
+      },
+      "last_third": "'Take action today!' leads to 'Like and subscribe!', ending with an engagement command rather than an answerable founder question.",
+      "last_third_at": 7,
+      "saw": "Seven landscape cards combine a purple-blue gradient, motivational statements and a rocket emoji.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    }
+  },
+  "judge": "sol",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 229.981
+  },
+  "modality": "frames",
+  "model": "gpt-6.1-sol",
+  "pack_id": "run-video-acaeced3",
+  "pack_sha256": "96849b69f16d4577afed3b6c048e44f8218eeccca34e5457ab356da98bf4d197",
+  "ranking": [
+    "C",
+    "B",
+    "E",
+    "A",
+    "D"
+  ],
+  "run_id": "judge-20261120T033639Z-821907"
+}

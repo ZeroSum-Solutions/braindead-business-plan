@@ -1,0 +1,59 @@
+{
+  "front": {
+    "date": "2026-11-26",
+    "day": 4,
+    "ending_known": true,
+    "ending_type": "question",
+    "event": "evt_a5f57b0c98ca24f876c8",
+    "evidence": [
+      "https://github.com/ZeroSum-Solutions/zs-agent-business/blob/main/meeting/decisions.md"
+    ],
+    "format": "moment",
+    "pillar": "human",
+    "target_seconds": 12
+  },
+  "lint_rounds": [
+    {
+      "errors": [],
+      "round": 0
+    }
+  ],
+  "sections": {
+    "caption": "We decided there's no director and no studio. Three builders at a laptop.",
+    "check_before_posting": [
+      "Meagan is not in any shot or cut.",
+      "The laptop screen and desk show no product name, client name or private data.",
+      "The dates on screen, November 17 and Monday, November 23, match the facts.",
+      "The \"Alex directs\" line sounds like the joke it was, not a dig at Alex."
+    ],
+    "cuts": "0:00-0:02 handheld wide shot of a builder at a laptop on a plain desk, under 'No studio, just three builders'. 0:02-0:06 same wide shot, held, under 'We're three friends building a company in public, one video a day'. 0:06-0:08 close shot of hands typing on the laptop, under 'We decided there's no director'. 0:08-0:11 over-the-shoulder shot of the laptop screen with nothing readable on it, under '\"Alex directs\" was a joke that got written down'. 0:11-0:13 back to the wide desk shot, under 'So we planned to film together'. 0:13-0:15 same wide shot, held, under the closing question.",
+    "endings": [
+      {
+        "label": "",
+        "text": "Could a laptop be your studio?",
+        "when": ""
+      }
+    ],
+    "first_line": "No studio, just three builders.",
+    "onscreen_hook": "No studio, just three builders.",
+    "onscreen_text": [
+      "0:00 No studio, just three builders.",
+      "0:06 Decided November 17",
+      "0:11 First shoot: Monday, November 23",
+      "0:13 Could a laptop be your studio?"
+    ],
+    "picture": "Handheld phone shot, wide enough to show a plain desk, of a builder at a laptop.",
+    "script": "No studio, just three builders. We're three friends building a company in public, one video a day. We decided there's no director. \"Alex directs\" was a joke that got written down. So we planned to film together.",
+    "shots": {
+      "capture": "vertical 9:16, 4K, 30 fps",
+      "framing": "Handheld phone, vertical, wide enough to show the plain desk setup, no glam lighting.",
+      "list": [
+        "Shot 1: handheld wide shot of a builder at a laptop on a plain desk, 6 seconds.",
+        "Shot 2: close shot of hands typing on the laptop, 2 seconds.",
+        "Shot 3: over-the-shoulder shot of the laptop screen with nothing readable on it, 3 seconds.",
+        "Shot 4: the wide desk shot again for the last line and the closing question, 4 seconds."
+      ],
+      "location": "A plain desk where one of the builders works on a laptop."
+    }
+  }
+}

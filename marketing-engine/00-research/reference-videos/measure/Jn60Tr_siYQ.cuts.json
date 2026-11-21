@@ -1,0 +1,13 @@
+{
+ "ok": true,
+ "video": "media/Jn60Tr_siYQ.mp4",
+ "start": 0,
+ "end": 16.765,
+ "fps": 30,
+ "cuts": [],
+ "not_cuts": [],
+ "shots": [
+  { "start": 0, "end": 16.765, "seconds": 16.76 }
+ ],
+ "_meta": { "version": "0.9.72", "latestVersion": "0.9.72", "updateAvailable": false, "checkedAt": "2026-11-20T08:55:19.192Z", "skillsOutdated": 2, "skillsMissing": 0 }
+}

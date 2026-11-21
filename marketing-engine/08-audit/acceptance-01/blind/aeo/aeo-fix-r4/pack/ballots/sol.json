@@ -1,0 +1,222 @@
+{
+  "family": "openai",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Start by finding the one workflow that costs you the most time or money",
+          "note": "Directly answers the heading 'How do I fix my costliest business workflow using software I already pay for?' with a practical first action."
+        },
+        "pacing_structure": {
+          "at": "### How does it work, step by step?",
+          "note": "The sequence adds concrete actions, but repeats mapping, checking tools and making changes already described above."
+        },
+        "phone_readability": {
+          "at": "1. **Pick the workflow.**",
+          "note": "Numbered steps with bold action labels scan well. Some introductory explanation repeats before this list."
+        },
+        "truthful_proof": {
+          "at": "Most can be set up better, connected to each other, or automated.",
+          "note": "The broad 'Most' claim has no supporting example or source. The later estimate of a few short sessions is also unsupported."
+        },
+        "visual_continuity": {
+          "at": "### What does it cost, and what if it does not work?",
+          "note": "Costs and failure handling follow the implementation steps logically; separating these two questions would improve scanning."
+        },
+        "voice": {
+          "at": "If the changes do not improve the workflow, we say so and show you the evidence from the test.",
+          "note": "Plain and accountable, but the page lacks a named example or distinctive experience behind its service description."
+        }
+      },
+      "last_third": "The ending completes the explanation with test-based stopping options and clear suitability limits.",
+      "last_third_at": "It also does not suit owners looking to fix every process at once.",
+      "saw": "The page describes mapping, configuring, testing and handing over one workflow, followed by costs, failure handling and fit.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Welcome. Name the one workflow that costs you the most time or money",
+          "note": "The heading asks the brief's exact question, and the instruction answers it, but 'Welcome.' is a preamble before that answer."
+        },
+        "pacing_structure": {
+          "at": "What you can expect:",
+          "note": "The step list supplies useful mechanics; this generic benefit list slows the move to costs and failure handling."
+        },
+        "phone_readability": {
+          "at": "3. We match the gaps to settings, features or built-in connections in your current software.",
+          "note": "The short numbered steps are easy to scan. The separate benefit list adds another list without much substance."
+        },
+        "truthful_proof": {
+          "at": "Fewer missed handoffs",
+          "note": "The expected benefits have no example, baseline or test result supporting them."
+        },
+        "visual_continuity": {
+          "at": "### What does it cost, and what if it does not work?",
+          "note": "The section follows the steps logically, but answers tool incompatibility rather than explaining what happens if the configured workflow fails."
+        },
+        "voice": {
+          "at": "We look forward to working with you. Contact us today to book a workflow review.",
+          "note": "A stock sales closing weakens the otherwise plain service explanation."
+        }
+      },
+      "last_third": "The final portion explains fit and retained documents, then trails into a generic sales invitation.",
+      "last_third_at": "We look forward to working with you. Contact us today to book a workflow review.",
+      "saw": "The page presents five workflow improvement steps, expected benefits, written estimates, suitability criteria and a contact invitation.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "In today's fast-paced world, every business owner wants to work smarter, not harder.",
+          "note": "The heading asks the correct question, but this generic preamble delays the answer about using existing tools more fully."
+        },
+        "pacing_structure": {
+          "at": "If your costliest problem is not a workflow problem, such as demand or pricing, software will not solve it.",
+          "note": "This boundary adds useful decision value. The opening cliche and 'The process follows a clear order' add little."
+        },
+        "phone_readability": {
+          "at": "First, name the workflow that costs you the most time or money.",
+          "note": "Five sequential actions are packed into one paragraph. A numbered list would make the process easier to scan."
+        },
+        "truthful_proof": {
+          "at": "Money cost may be low if your current tools do the job",
+          "note": "The page supplies no price, example or source to support 'low'; the process is explained but demonstrated results are absent."
+        },
+        "visual_continuity": {
+          "at": "## Who is this for, and who is it not for?",
+          "note": "Suitability follows method, costs and failure handling in a coherent order. The combined cost and failure section could be split."
+        },
+        "voice": {
+          "at": "Some problems need new software or a different process",
+          "note": "The willingness to name limits sounds credible, although much of the surrounding language remains interchangeable service copy."
+        }
+      },
+      "last_third": "The ending finishes with stopping rights and substantive fit limits, including problems software cannot solve.",
+      "last_third_at": "If your costliest problem is not a workflow problem, such as demand or pricing, software will not solve it.",
+      "saw": "The page gives a five-stage process in prose, discusses variable costs and stopping, and identifies limits on what software can solve.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Use the tools you already own. We rebuild your costliest workflow inside them",
+          "note": "Directly answers the question heading, but gives little guidance on identifying or validating the workflow before moving into hype."
+        },
+        "pacing_structure": {
+          "at": "Our approach is simply unbeatable",
+          "note": "Repeated claims of exceptional outcomes pad the process and cost sections without adding information."
+        },
+        "phone_readability": {
+          "at": "First, we find the workflow that drains your business the most.",
+          "note": "The entire process occupies one long paragraph, mixing steps with promotional claims."
+        },
+        "truthful_proof": {
+          "at": "It is the best solution on the market",
+          "note": "An unsupported superlative accompanies unproven claims of no disruption and results delivered every time."
+        },
+        "visual_continuity": {
+          "at": "### What does it cost, and what if it does not work?",
+          "note": "The headings follow a sensible order, but this section supplies neither concrete cost terms nor a defined failure remedy."
+        },
+        "voice": {
+          "at": "Our promise is results, and we deliver them every time.",
+          "note": "Absolute sales language substitutes for evidence, qualification and accountable terms."
+        }
+      },
+      "last_third": "The ending becomes a motivational sales pitch and frames poor fit as unwillingness to change.",
+      "last_third_at": "Ready to see what your own tools can really do? Let's make it happen.",
+      "saw": "The page describes workflow rebuilding while promising exceptional results, low costs and universal success without supporting evidence.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 3,
+        "voice": 1
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Fix one workflow at a time, inside the tools you already have",
+          "note": "Immediately answers the question heading. 'No rip and replace' is less plain than the rest of the opening."
+        },
+        "pacing_structure": {
+          "at": "If the build fails the tests you agreed, Devin has 10 business days to fix it",
+          "note": "The ending adds a concrete remedy. The earlier examples of lost hours delay the method slightly, but supply recognizable context."
+        },
+        "phone_readability": {
+          "at": "1. You start with a free 30-minute call with Devin.",
+          "note": "Short numbered stages scan well. The payment paragraph later carries several distinct terms that could be separated."
+        },
+        "truthful_proof": {
+          "at": "a written go or no-go and a fixed quote",
+          "note": "The linked process, named deliverables and explicit remedy make the offer checkable. The supplied item does not establish that the linked source supports every timing and commercial claim."
+        },
+        "visual_continuity": {
+          "at": "## Who does the work, and who checks it?",
+          "note": "This section answers accountability clearly, but placing it between suitability and failure handling separates related commercial questions."
+        },
+        "voice": {
+          "at": "AI talks to your customers only where you decide it should.",
+          "note": "A reference-worthy line: short, specific and authoritative about a meaningful owner control, reinforced by the draft-approval example."
+        }
+      },
+      "last_third": "The ending completes the explanation with named accountability, customer-message controls and a defined correction-and-refund remedy.",
+      "last_third_at": "if it still fails, that milestone's fee is refunded.",
+      "saw": "The page names Zero Sum Solutions and Devin Wiggins, sets out access controls and project stages, and states payment, acceptance and refund terms.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 3,
+        "visual_continuity": 3,
+        "voice": 5
+      }
+    }
+  },
+  "judge": "sol",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 54.693
+  },
+  "modality": "text",
+  "model": "gpt-6.1-sol",
+  "pack_id": "run-aeo-1850ec73",
+  "pack_sha256": "289732854011be97429a970937b591761d28dbca9201439f689365e41768c6b4",
+  "ranking": [
+    "E",
+    "A",
+    "C",
+    "B",
+    "D"
+  ],
+  "run_id": "judge-20261120T070110Z-aad7ca"
+}

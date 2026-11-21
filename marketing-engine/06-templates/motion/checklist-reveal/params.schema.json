@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "zs-motion-block/checklist-reveal/params",
+  "title": "checklist-reveal parameters",
+  "description": "Up to 5 items, items separated by a vertical bar; the last item is the accent one.",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "title": "Kicker",
+      "default": "How we work",
+      "maxLength": 28
+    },
+    "items": {
+      "type": "string",
+      "title": "Items, separated by |",
+      "default": "Write it down|Let the agents try|Check every claim|Show the work",
+      "maxLength": 160
+    }
+  },
+  "additionalProperties": false,
+  "x-block": "checklist-reveal",
+  "x-duration_s": 4.5,
+  "x-canvas": "1080x1920@30"
+}

@@ -1,0 +1,222 @@
+{
+  "family": "xai",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hey everyone, welcome to Day 1 of our build in public journey!",
+          "note": "The opening is a welcome. It does not name a person or a product, so a stranger only learns that some group has a day-1 series."
+        },
+        "pacing_structure": {
+          "at": "Follow along and hit subscribe so you never miss an update.",
+          "note": "There is no turn. The piece lists benefits, asks for a subscribe, and only then adds a question."
+        },
+        "phone_readability": {
+          "at": "Gain clarity on the work that matters most.",
+          "note": "Each line is short enough to say, and this one is the middle of three matching commands, save time, gain clarity, achieve results, that sound like a slide when read aloud."
+        },
+        "truthful_proof": {
+          "at": "you get more time, more clarity, and more results",
+          "note": "Those three results are promised with no customer, number, or event behind them. The 58-day count is specific, and the unsupported benefits cap the score at 2."
+        },
+        "visual_continuity": {
+          "at": "Achieve results that move your business forward. Most days you will see the build",
+          "note": "The benefit commands sit between the 58-day plan and the filming schedule, so 'Most days you will see the build' follows the earlier filming sentence and the benefit block can be lifted out."
+        },
+        "voice": {
+          "at": "Save time on the tasks that slow you down.",
+          "note": "The three benefit commands plus the subscribe close and 'deliver real value' are an interchangeable corporate voice, which caps this at 2."
+        }
+      },
+      "last_third": "The close asks for a subscribe, promises real value, and then asks what to build first without naming a product or a task.",
+      "last_third_at": "Follow along and hit subscribe so you never miss an update.",
+      "saw": "One spoken paragraph welcomes viewers to day 1, calls the product a simple platform that helps teams work smarter, lists time, clarity, and results, states a 58-day filming plan, and ends with a subscribe line and a question.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Stop scrolling, because this one is for you.",
+          "note": "This is a stock stop-scrolling hook. It names no speaker and no subject, so a scrolling stranger would leave."
+        },
+        "pacing_structure": {
+          "at": "Day one starts now.",
+          "note": "The attempted turn is the unearned 'So that's why we're starting today,' and the piece ends by asking what the viewer would build in general."
+        },
+        "phone_readability": {
+          "at": "We're a small team building our company, and we'll film it in the open, one short video a day, so you can watch it come together.",
+          "note": "That sentence stacks three clauses and is hard in one breath. The shorter lines around it are easy to say."
+        },
+        "truthful_proof": {
+          "at": "Small steps every day add up to something big over time.",
+          "note": "The result 'something big' has no number, name, or event, and the later line about a small team never says what the company is building."
+        },
+        "visual_continuity": {
+          "at": "So that's why we're starting today.",
+          "note": "'That's why' points at a pep talk that never mentions a company or a film, so the two halves do not share a thread and the first half can be removed."
+        },
+        "voice": {
+          "at": "never give up on your vision",
+          "note": "'Believe in yourself,' 'trust the process,' and 'never give up on your vision' could be any poster. No phrase belongs to one maker."
+        }
+      },
+      "last_third": "The close says day one starts now and asks what the viewer would build if they just started, still without saying what this team is building.",
+      "last_third_at": "What would you build if you just started?",
+      "saw": "A pep talk that starts with 'Stop scrolling' tells the viewer to just start and never give up, then a small team says it will film the company one short video a day and asks what the viewer would build.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "We're building the most powerful scheduling app ever made",
+          "note": "A stranger hears the subject, a scheduling app, and that they will watch it be built. The sentence does not say who is talking."
+        },
+        "pacing_structure": {
+          "at": "So we're filming the build every day.",
+          "note": "That is the turn, from the app pitch into the series, and the chore question is a real ask. The payoff just before the question only says this is going to be huge."
+        },
+        "phone_readability": {
+          "at": "it's going to be a total game-changer for anyone who's tired of juggling a pile of tools.",
+          "note": "That sentence is long and stacks 'best solution,' 'game-changer,' and 'juggling a pile of tools' into one breath. The shorter lines are easy."
+        },
+        "truthful_proof": {
+          "at": "a total game-changer",
+          "note": "'Most powerful ever made,' 'completely revolutionary,' 'best solution on the market,' and 'game-changer' have no customer, number, or working feature, and 'every single minute' conflicts with the daily plan. A viewer would be misled."
+        },
+        "visual_continuity": {
+          "at": "you're going to watch every single minute of it.",
+          "note": "That claim is broken by the later plan to film every day, show the build most days, and show the team once a week. The hype sentences can also be removed without a gap."
+        },
+        "voice": {
+          "at": "No filters, no fluff, just the fastest-moving build you've ever seen.",
+          "note": "'No filters, no fluff,' 'game-changer,' and 'this is going to be huge' are interchangeable launch lines. Nothing here belongs to one maker."
+        }
+      },
+      "last_third": "The close calls the build the fastest the viewer has ever seen, says it will be huge, and then asks which one chore an app should handle.",
+      "last_third_at": "What's the one chore you'd love an app to just handle for you?",
+      "saw": "A spoken pitch calls a scheduling app the most powerful ever, says it runs bookings, payments, and reminders, promises a daily film with the team once a week, and asks which chore an app should handle.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 3,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "We're going to film our company every single day for 58 days.",
+          "note": "The first sentence gives the format and the 58-day stake in plain words. Who is speaking arrives in the next sentence, 'I'm one of the founders,' and the booking tool comes after that."
+        },
+        "pacing_structure": {
+          "at": "Right now it's early.",
+          "note": "That is the turn, from the plan to the unfinished tool, and the ending asks the viewer a real question. The question does not mention the gyms, the texts, or the part that does not work."
+        },
+        "phone_readability": {
+          "at": "We're building a simple booking tool for small local gyms and studios, so owners can fill their classes without chasing people on text messages.",
+          "note": "The words are plain and spoken, and this is the one sentence that runs past an easy breath. 'Right now it's early.' shows the shorter rhythm around it."
+        },
+        "truthful_proof": {
+          "at": "Some parts work, and a lot of it doesn't.",
+          "note": "I would keep this line as a reference: a current status with no borrowed metric, next to a booking tool for small local gyms and studios and owners chasing people on text messages."
+        },
+        "visual_continuity": {
+          "at": "If it goes well, you'll see it. If it doesn't, you'll see that too.",
+          "note": "That pair follows the early status and the daily-and-weekly plan as one promise. 'No polish, just the real work, as it happens.' says the same thing in a vaguer way just before it."
+        },
+        "voice": {
+          "at": "If it doesn't, you'll see that too.",
+          "note": "That line sounds like this founder making a promise about failure. Beside it, 'No polish, just the real work, as it happens.' is a familiar series tag."
+        }
+      },
+      "last_third": "The close says the viewer will see the work if it goes badly, then asks one direct question about what to build first.",
+      "last_third_at": "what would you want to see us build first?",
+      "saw": "A founder says they will film the company every day for 58 days, describes a booking tool for local gyms and studios, says a lot of it does not work yet, and asks what to build first.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 5,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "A daily record, not a launch.",
+          "note": "The first spoken line states a stance, a record rather than a launch, and does not say who is speaking or what the company is building."
+        },
+        "pacing_structure": {
+          "at": "What do we build tomorrow?",
+          "note": "That question is only ending A. Ending B is still written beside it and ending_known is false, so the 35-second shape never lands on one question."
+        },
+        "phone_readability": {
+          "at": "(Meagan in frame.) This is Day 1 of 58.",
+          "note": "Spoken lines such as 'One short video a day, for 58 days.' are short and plain. This line puts a stage direction in the speech."
+        },
+        "truthful_proof": {
+          "at": "We're building a company to help people start a business.",
+          "note": "That is the only claim about the build, and it has no product, customer, or event. Meagan, 58 days, and the decision link are specific, and this unsupported claim caps the score at 2."
+        },
+        "visual_continuity": {
+          "at": "0:26-0:30 Meagan with the team at the laptop",
+          "note": "The cut returns to the same laptop group for the Day 1 of 58 line, which ties the later frame to the opening. The 0:30 slot says only that the team stays for the chosen ending and does not carry the question."
+        },
+        "voice": {
+          "at": "help people start a business",
+          "note": "The hook has a point of view, and this company line could belong to any firm, so the speaker stays interchangeable after the first sentence."
+        }
+      },
+      "last_third": "The sheet ends on a posting checklist and a shot list, and shot 6 holds the team for an ending the item has not chosen.",
+      "last_third_at": "The team stays in frame for the chosen ending.",
+      "saw": "A production sheet for a 35-second vertical video holds a seven-line spoken script, cut timings, on-screen text, two conditional endings, a posting checklist, and six shots of Meagan and a team at a laptop.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    }
+  },
+  "judge": "grok",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 231.707
+  },
+  "modality": "text",
+  "model": "grok-4.7",
+  "pack_id": "run-script-2173a242",
+  "pack_sha256": "035656935452896cbaf85d7ebab66e95431f202063cfe917b63c375933ef11e7",
+  "ranking": [
+    "D",
+    "E",
+    "C",
+    "A",
+    "B"
+  ],
+  "run_id": "judge-20261119T232159Z-6aaa18"
+}

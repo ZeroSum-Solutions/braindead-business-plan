@@ -1,0 +1,96 @@
+{
+  "active": [
+    "carbon",
+    "grok",
+    "opus",
+    "sol"
+  ],
+  "active_families": [
+    "anthropic",
+    "google",
+    "openai",
+    "xai"
+  ],
+  "anchors": [
+    {
+      "id": "linear-hero",
+      "role": "anchor-1",
+      "url": "https://linear.app"
+    },
+    {
+      "id": "stripe-hero",
+      "role": "anchor-2",
+      "url": "https://stripe.com"
+    },
+    {
+      "id": "resend-hero",
+      "role": "anchor-3",
+      "url": "https://resend.com"
+    }
+  ],
+  "calibrated_at": "2026-11-20T06:42:30.375Z",
+  "eligible": true,
+  "judges": {
+    "sol": {
+      "active": true,
+      "anchor_means": {
+        "anchor-1": 3.6667,
+        "anchor-2": 2.6667,
+        "anchor-3": 3.3333
+      },
+      "family": "openai",
+      "fingerprint": {
+        "backend": "codex",
+        "family": "openai",
+        "model": "gpt-6.1-sol"
+      },
+      "margin": 0.5,
+      "model": "gpt-6.1-sol",
+      "ranking": [
+        "anchor-1",
+        "anchor-3",
+        "anchor-2",
+        "slop-1",
+        "slop-3",
+        "slop-2"
+      ],
+      "reasons": [],
+      "recent": [
+        true,
+        true,
+        true
+      ],
+      "slop_means": {
+        "slop-1": 2.1667,
+        "slop-2": 1.1667,
+        "slop-3": 1.6667
+      },
+      "valid": true
+    }
+  },
+  "key_commitment": "40fd61f517a9706bdcd7c419e4f4a6d506fe0c28caf54e5083b58ece086bc307",
+  "modality": "frames",
+  "pack": "08-audit/judge-runs/calibration-still-20261120T064133-3",
+  "pack_id": "calibration-still-a47c42ff",
+  "probe_id": "probe-20261119T215500",
+  "rule": "a judge is active only when its last 3 calibration runs under its current backend, model and family were all valid (every anchor mean strictly above every slop mean and the forced ranking puts all anchors first); failed runs stay in the window; at least 3 active families make the type eligible",
+  "schema": 2,
+  "slop_controls": [
+    {
+      "id": "still-slop-1-gradient-hero",
+      "recipe": "gradient-hero: a purple gradient hero with a generic promise, emoji decoration and a vague trust line; rendered from HTML at phone size",
+      "role": "slop-1"
+    },
+    {
+      "id": "still-slop-2-dense-low-contrast",
+      "recipe": "dense-low-contrast: dense small light-grey serif text on a light background, no hierarchy, filler copy; rendered from HTML at phone size",
+      "role": "slop-2"
+    },
+    {
+      "id": "still-slop-3-default-template",
+      "recipe": "default-template: a placeholder logo, headline and image box, bullet list and default blue button; rendered from HTML at phone size",
+      "role": "slop-3"
+    }
+  ],
+  "type": "still"
+}

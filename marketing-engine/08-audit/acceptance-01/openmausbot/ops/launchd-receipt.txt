@@ -1,0 +1,447 @@
+# captured 2026-11-19 03:48:01 PST from /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+
+## plutil -lint 02-stack/launchd/*.plist
+02-stack/launchd/com.zs.zab.engine.aeo.plist: OK
+02-stack/launchd/com.zs.zab.engine.brief.plist: OK
+02-stack/launchd/com.zs.zab.engine.cut.plist: OK
+02-stack/launchd/com.zs.zab.engine.digest.plist: OK
+02-stack/launchd/com.zs.zab.engine.inbox.plist: OK
+02-stack/launchd/com.zs.zab.engine.intel.plist: OK
+02-stack/launchd/com.zs.zab.engine.measure.plist: OK
+02-stack/launchd/com.zs.zab.engine.verify.plist: OK
+02-stack/launchd/com.zs.zab.engine.week.plist: OK
+
+## plutil -lint ~/Library/LaunchAgents/com.zs.zab.engine.*.plist
+/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.aeo.plist: OK
+/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.brief.plist: OK
+/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.cut.plist: OK
+/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.digest.plist: OK
+/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.inbox.plist: OK
+/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.intel.plist: OK
+/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.measure.plist: OK
+/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.verify.plist: OK
+/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.week.plist: OK
+
+## launchctl print gui/501/com.zs.zab.engine.brief
+gui/501/com.zs.zab.engine.brief = {
+	path = /Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.brief.plist
+	state = not running
+	program = /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine
+	arguments = {
+		/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine
+		ops
+		run
+		brief
+	}
+	working directory = /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+	stdout path = /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-brief.log
+	stderr path = /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-brief.log
+	inherited environment = {
+	}
+	default environment = {
+	}
+	exit timeout = 60
+	runs = 1
+	last exit code = 0
+	event triggers = {
+		com.zs.zab.engine.brief.268435502 => {
+			stream = com.apple.launchd.calendarinterval
+			descriptor = {
+				"Minute" => 30
+				"Hour" => 6
+			}
+		}
+	}
+	event channels = {
+		"com.apple.launchd.calendarinterval" = {
+			watching = 1
+		}
+	}
+	resource coalition = {
+		state = active
+	}
+	jetsam coalition = {
+		state = active
+	}
+	jetsamproperties category = daemon
+	properties = runatload | low priority i/o | inferred program
+}
+
+## launchctl print gui/501/com.zs.zab.engine.cut
+gui/501/com.zs.zab.engine.cut = {
+	path = /Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.cut.plist
+	state = not running
+	program = /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine
+	arguments = {
+		/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine
+		ops
+		run
+		cut
+	}
+	working directory = /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+	stdout path = /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-cut.log
+	stderr path = /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-cut.log
+	inherited environment = {
+	}
+	default environment = {
+	}
+	exit timeout = 60
+	runs = 1
+	last exit code = 0
+	event triggers = {
+		com.apple.launchd.WatchPaths => {
+			descriptor = {
+			}
+		}
+	}
+	event channels = {
+		"com.apple.fsevents.matching" = {
+			watching = 1
+		}
+	}
+	resource coalition = {
+		state = active
+	}
+	jetsam coalition = {
+		state = active
+	}
+	jetsamproperties category = daemon
+	run interval = 1800 seconds
+	properties = runatload | low priority i/o | inferred program
+}
+
+## launchctl print gui/501/com.zs.zab.engine.inbox
+gui/501/com.zs.zab.engine.inbox = {
+	path = /Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.inbox.plist
+	state = not running
+	program = /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine
+	arguments = {
+		/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine
+		ops
+		run
+		inbox
+	}
+	working directory = /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+	stdout path = /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-inbox.log
+	stderr path = /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-inbox.log
+	inherited environment = {
+	}
+	default environment = {
+	}
+	exit timeout = 60
+	runs = 1
+	last exit code = 0
+	event triggers = {
+		com.zs.zab.engine.inbox.268435503 => {
+			stream = com.apple.launchd.calendarinterval
+			descriptor = {
+				"Minute" => 0
+				"Hour" => 7
+			}
+		}
+		com.zs.zab.engine.inbox.268435515 => {
+			stream = com.apple.launchd.calendarinterval
+			descriptor = {
+				"Minute" => 0
+				"Hour" => 13
+			}
+		}
+		com.zs.zab.engine.inbox.268435520 => {
+			stream = com.apple.launchd.calendarinterval
+			descriptor = {
+				"Minute" => 30
+				"Hour" => 15
+			}
+		}
+		com.zs.zab.engine.inbox.268435527 => {
+			stream = com.apple.launchd.calendarinterval
+			descriptor = {
+				"Minute" => 0
+				"Hour" => 19
+			}
+		}
+		com.zs.zab.engine.inbox.268435532 => {
+			stream = com.apple.launchd.calendarinterval
+			descriptor = {
+				"Minute" => 30
+				"Hour" => 21
+			}
+		}
+		com.zs.zab.engine.inbox.268435509 => {
+			stream = com.apple.launchd.calendarinterval
+			descriptor = {
+				"Minute" => 0
+
+## launchctl print gui/501/com.zs.zab.engine.measure
+gui/501/com.zs.zab.engine.measure = {
+	path = /Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.measure.plist
+	state = not running
+	program = /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine
+	arguments = {
+		/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine
+		ops
+		run
+		measure
+	}
+	working directory = /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+	stdout path = /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-measure.log
+	stderr path = /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-measure.log
+	inherited environment = {
+	}
+	default environment = {
+	}
+	exit timeout = 60
+	runs = 1
+	last exit code = 0
+	event triggers = {
+		com.zs.zab.engine.measure.268435535 => {
+			stream = com.apple.launchd.calendarinterval
+			descriptor = {
+				"Minute" => 0
+				"Hour" => 21
+			}
+		}
+	}
+	event channels = {
+		"com.apple.launchd.calendarinterval" = {
+			watching = 1
+		}
+	}
+	resource coalition = {
+		state = active
+	}
+	jetsam coalition = {
+		state = active
+	}
+	jetsamproperties category = daemon
+	properties = runatload | low priority i/o | inferred program
+}
+
+## launchctl print gui/501/com.zs.zab.engine.intel
+gui/501/com.zs.zab.engine.intel = {
+	path = /Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.intel.plist
+	state = not running
+	program = /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine
+	arguments = {
+		/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine
+		ops
+		run
+		intel
+	}
+	working directory = /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+	stdout path = /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-intel.log
+	stderr path = /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-intel.log
+	inherited environment = {
+	}
+	default environment = {
+	}
+	exit timeout = 60
+	runs = 1
+	last exit code = 0
+	event triggers = {
+		com.zs.zab.engine.intel.268435536 => {
+			stream = com.apple.launchd.calendarinterval
+			descriptor = {
+				"Minute" => 0
+				"Hour" => 18
+				"Weekday" => 0
+			}
+		}
+	}
+	event channels = {
+		"com.apple.launchd.calendarinterval" = {
+			watching = 1
+		}
+	}
+	resource coalition = {
+		state = active
+	}
+	jetsam coalition = {
+		state = active
+	}
+	jetsamproperties category = daemon
+	properties = runatload | low priority i/o | inferred program
+}
+
+## launchctl print gui/501/com.zs.zab.engine.week
+gui/501/com.zs.zab.engine.week = {
+	path = /Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.week.plist
+	state = not running
+	program = /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine
+	arguments = {
+		/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine
+		ops
+		run
+		week
+	}
+	working directory = /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+	stdout path = /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-week.log
+	stderr path = /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-week.log
+	inherited environment = {
+	}
+	default environment = {
+	}
+	exit timeout = 60
+	runs = 1
+	last exit code = 0
+	event triggers = {
+		com.zs.zab.engine.week.268435537 => {
+			stream = com.apple.launchd.calendarinterval
+			descriptor = {
+				"Minute" => 0
+				"Hour" => 7
+				"Weekday" => 1
+			}
+		}
+	}
+	event channels = {
+		"com.apple.launchd.calendarinterval" = {
+			watching = 1
+		}
+	}
+	resource coalition = {
+		state = active
+	}
+	jetsam coalition = {
+		state = active
+	}
+	jetsamproperties category = daemon
+	properties = runatload | low priority i/o | inferred program
+}
+
+## launchctl print gui/501/com.zs.zab.engine.aeo
+gui/501/com.zs.zab.engine.aeo = {
+	path = /Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.aeo.plist
+	state = not running
+	program = /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine
+	arguments = {
+		/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine
+		ops
+		run
+		aeo
+	}
+	working directory = /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+	stdout path = /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-aeo.log
+	stderr path = /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-aeo.log
+	inherited environment = {
+	}
+	default environment = {
+	}
+	exit timeout = 60
+	runs = 1
+	last exit code = 0
+	event triggers = {
+		com.zs.zab.engine.aeo.268435538 => {
+			stream = com.apple.launchd.calendarinterval
+			descriptor = {
+				"Minute" => 0
+				"Hour" => 7
+				"Weekday" => 3
+			}
+		}
+	}
+	event channels = {
+		"com.apple.launchd.calendarinterval" = {
+			watching = 1
+		}
+	}
+	resource coalition = {
+		state = active
+	}
+	jetsam coalition = {
+		state = active
+	}
+	jetsamproperties category = daemon
+	properties = runatload | low priority i/o | inferred program
+}
+
+## launchctl print gui/501/com.zs.zab.engine.digest
+gui/501/com.zs.zab.engine.digest = {
+	path = /Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.digest.plist
+	state = not running
+	program = /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine
+	arguments = {
+		/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine
+		ops
+		run
+		digest
+	}
+	working directory = /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+	stdout path = /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-digest.log
+	stderr path = /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-digest.log
+	inherited environment = {
+	}
+	default environment = {
+	}
+	exit timeout = 60
+	runs = 1
+	last exit code = 0
+	event triggers = {
+		com.zs.zab.engine.digest.268435539 => {
+			stream = com.apple.launchd.calendarinterval
+			descriptor = {
+				"Minute" => 0
+				"Hour" => 15
+				"Weekday" => 5
+			}
+		}
+	}
+	event channels = {
+		"com.apple.launchd.calendarinterval" = {
+			watching = 1
+		}
+	}
+	resource coalition = {
+		state = active
+	}
+	jetsam coalition = {
+		state = active
+	}
+	jetsamproperties category = daemon
+	properties = runatload | low priority i/o | inferred program
+}
+
+## launchctl print gui/501/com.zs.zab.engine.verify
+gui/501/com.zs.zab.engine.verify = {
+	path = /Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.verify.plist
+	state = not running
+	program = /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine
+	arguments = {
+		/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine
+		ops
+		run
+		verify
+	}
+	working directory = /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+	stdout path = /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-verify.log
+	stderr path = /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-verify.log
+	inherited environment = {
+	}
+	default environment = {
+	}
+	exit timeout = 60
+	runs = 1
+	last exit code = 0
+	event triggers = {
+		com.zs.zab.engine.verify.268435540 => {
+			stream = com.apple.launchd.calendarinterval
+			descriptor = {
+				"Minute" => 0
+				"Hour" => 23
+			}
+		}
+	}
+	event channels = {
+		"com.apple.launchd.calendarinterval" = {
+			watching = 1
+		}
+	}
+	resource coalition = {
+		state = active
+	}
+	jetsam coalition = {
+		state = active
+	}
+	jetsamproperties category = daemon
+	properties = runatload | low priority i/o | inferred program
+}

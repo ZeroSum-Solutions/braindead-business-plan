@@ -1,0 +1,6 @@
+#!/bin/sh
+# ZS marketing engine: the one CLI (SPEC 3.1). Python 3.12 through uv, standard library only.
+# Pipelines add subcommands with 03-pipelines/<name>/cli.py; bin/engine.py discovers them.
+set -eu
+here=$(cd "$(dirname "$0")" && pwd -P)
+exec uv run --no-project --python 3.12 --quiet python -X utf8 "$here/engine.py" "$@"

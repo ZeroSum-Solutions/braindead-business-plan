@@ -1,0 +1,98 @@
+{
+  "brief_sha256": "41d013ba25a67e3603d8db70804df3b61218ad0aacb9d10f2973c9e27e20dc5a",
+  "candidate_role": "candidate",
+  "items": {
+    "candidate": {
+      "note": "aeo-fix-r3",
+      "redactions": 0,
+      "shown": {
+        "content.txt": "4cd4b35cfed9080a49e352a5750417f0db0b064f07fc3081f4672bec594e5df5"
+      },
+      "source_path": "07-outputs/acceptance-01/aeo/pages/fix-costliest-workflow-with-software-you-pay-for/page.md",
+      "source_sha256": "4cd4b35cfed9080a49e352a5750417f0db0b064f07fc3081f4672bec594e5df5"
+    },
+    "comparison": {
+      "note": "matched comparison cut",
+      "redactions": 0,
+      "shown": {
+        "content.txt": "27704a4a8f7f9fce40f8e9b62af3672d951a469f82bebcdca97d7d0d7abf0249"
+      },
+      "source_path": "/private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/aeo-fix/m/comparison.txt",
+      "source_sha256": "27704a4a8f7f9fce40f8e9b62af3672d951a469f82bebcdca97d7d0d7abf0249"
+    },
+    "slop-1": {
+      "note": "slop control",
+      "redactions": 0,
+      "shown": {
+        "content.txt": "879d10317a213abd2484040f840bc152d97d0555ab34e1d6e3d0346f71808cf5"
+      },
+      "source_path": "/private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/aeo-fix/m/slop-1.txt",
+      "source_sha256": "879d10317a213abd2484040f840bc152d97d0555ab34e1d6e3d0346f71808cf5"
+    },
+    "slop-2": {
+      "note": "slop control",
+      "redactions": 0,
+      "shown": {
+        "content.txt": "601bca33af593fd6169692655a2ec5d338157da75bac0f2a2548fbd3f509fe1b"
+      },
+      "source_path": "/private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/aeo-fix/m/slop-2.txt",
+      "source_sha256": "601bca33af593fd6169692655a2ec5d338157da75bac0f2a2548fbd3f509fe1b"
+    },
+    "slop-3": {
+      "note": "slop control",
+      "redactions": 0,
+      "shown": {
+        "content.txt": "c8754da6f178e7e03a708318da329e5509c88e3e465d2672a75e3cea6824eca2"
+      },
+      "source_path": "/private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/aeo-fix/m/slop-3.txt",
+      "source_sha256": "c8754da6f178e7e03a708318da329e5509c88e3e465d2672a75e3cea6824eca2"
+    }
+  },
+  "judge_pack_sha256": {
+    "carbon": "0df1802b78d85e0779255abd165e2432ff45d4adebe20816cb7ebe2526523482",
+    "grok": "1f31e06d87ecdc7df4fef2bdc317ccb1909500081ba5453a2e0f484a40bf8c22",
+    "opus": "c1da08790e024e04da5f0145c8c9de6f9700f4342f70d31e8f1b895778d54aa6",
+    "sol": "abd21eb062f74cb2ab248cf9165cc7a8831e460ac2196aaf638afd655679f3b4"
+  },
+  "kind": "run",
+  "labels": {
+    "carbon": {
+      "A": "slop-1",
+      "B": "candidate",
+      "C": "slop-3",
+      "D": "slop-2",
+      "E": "comparison"
+    },
+    "grok": {
+      "A": "comparison",
+      "B": "candidate",
+      "C": "slop-1",
+      "D": "slop-3",
+      "E": "slop-2"
+    },
+    "opus": {
+      "A": "candidate",
+      "B": "slop-3",
+      "C": "slop-2",
+      "D": "comparison",
+      "E": "slop-1"
+    },
+    "sol": {
+      "A": "slop-1",
+      "B": "slop-3",
+      "C": "comparison",
+      "D": "slop-2",
+      "E": "candidate"
+    }
+  },
+  "modality": "text",
+  "pack_id": "run-aeo-4a21a7b0",
+  "roster": {
+    "carbon": "google",
+    "grok": "xai",
+    "opus": "anthropic",
+    "sol": "openai"
+  },
+  "seed": "14755b8d73a942396cfadea8cbcf2073",
+  "type": "aeo"
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "zs-motion-block/quote-card/params",
+  "title": "quote-card parameters",
+  "description": "A rule or a line from a person on the team, with attribution.",
+  "type": "object",
+  "properties": {
+    "quote": {
+      "type": "string",
+      "title": "A real quote, said by someone on the team or in writing we hold",
+      "default": "Show the work. Tell it like a friend.",
+      "maxLength": 120
+    },
+    "by": {
+      "type": "string",
+      "title": "Who said it, and where",
+      "default": "Our rule for every video",
+      "maxLength": 48
+    }
+  },
+  "additionalProperties": false,
+  "x-block": "quote-card",
+  "x-duration_s": 4.0,
+  "x-canvas": "1080x1920@30"
+}

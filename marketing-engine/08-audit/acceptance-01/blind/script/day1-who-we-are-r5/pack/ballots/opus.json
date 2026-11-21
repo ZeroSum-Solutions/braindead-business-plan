@@ -1,0 +1,222 @@
+{
+  "family": "anthropic",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Stop scrolling. Here is the truth nobody tells you",
+          "note": "A stock 'stop scrolling' hook followed by a platitude. The required Day 1 line is pushed to the second paragraph, so the cap of 2 applies."
+        },
+        "pacing_structure": {
+          "at": "One of us stays off camera except the first and last videos.",
+          "note": "Setup, then a list of facts with no real turn. The ending question is fine."
+        },
+        "phone_readability": {
+          "at": "Our plan is one short video every day for 58 days, here and on TikTok.",
+          "note": "The fact sentences are short and easy to say. The opening platitude sentence is long and runs on with 'and the key is'."
+        },
+        "truthful_proof": {
+          "at": "Nothing has launched yet, and I'm not promising any result.",
+          "note": "Every planned fact is stated as a plan and the no-promise line is correct. The opening 'success starts with a single step' is an unsupported generic claim."
+        },
+        "visual_continuity": {
+          "at": "So here is my first step.",
+          "note": "This join tries to bridge the platitude to the real content, but the tone jumps from motivational poster to plain facts."
+        },
+        "voice": {
+          "at": "success starts with a single step, and the key is to stay consistent and never give up",
+          "note": "Interchangeable self-help copy that any account could post. No personal point of view."
+        }
+      },
+      "last_third": "It ends on the off-camera fact and a plain, real question about what to build first, with no CTA fade.",
+      "last_third_at": "What would you want to see us build first?",
+      "saw": "A short spoken script that opens with 'Stop scrolling.' and a motivational platitude, then gives the Day 1 line, the posting plan, the off-camera friend, no launch and no promise, and ends with a question; it has no cut sheet or shot plan.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 3,
+        "truthful_proof": 3,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "A daily record, not a launch.",
+          "note": "A clear, non-stock hook, and the Day 1 line is on screen. The spoken first line is not the required Day 1 line, and who is talking only arrives in line two."
+        },
+        "pacing_structure": {
+          "at": "(beat) For you, that means the whole build, not just the good days.",
+          "note": "Setup, then the 58-day commitment, then a turn at the beat, then a mirrored 'For us' payoff and a question. The cuts run to 0:37 against a 35-second target."
+        },
+        "phone_readability": {
+          "at": "So she's only in the first video and the last.",
+          "note": "Every spoken line is one short breath in plain words."
+        },
+        "truthful_proof": {
+          "at": "Meagan doesn't want to be on camera.",
+          "note": "It names the off-camera person, which is not in the facts. 'Fifty-eight sounded long when we said it out loud' is also an unverified event. The other claims track the facts."
+        },
+        "visual_continuity": {
+          "at": "(beat) For you, that means the whole build, not just the good days.",
+          "note": "The cut sheet ties each shot to the spoken lines and keeps the no-people rule throughout. The beat turns the camera-shy fact into a viewer payoff."
+        },
+        "voice": {
+          "at": "Fifty-eight sounded long when we said it out loud.",
+          "note": "A specific, human aside only these founders would say. It is a moment worth keeping, but it is undercut by being unverified."
+        }
+      },
+      "last_third": "The last third is production detail: the shot list ends on a held laptop close-up for the ending question, which keeps the visual plan consistent to the final frame.",
+      "last_third_at": "Close shot of the laptop screen to hold under the ending question",
+      "saw": "A full production pack: front matter, a hook with the Day 1 line shown on screen, an eight-line spoken script, timed cuts, on-screen text, two conditional endings, a caption, a pre-post checklist and a shot list with no people in frame.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 3,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hi everyone, and welcome!",
+          "note": "The required first line is correct, but it is followed at once by throat-clearing before the speaker says who they are."
+        },
+        "pacing_structure": {
+          "at": "Thank you so much for being part of our journey.",
+          "note": "There is no turn. It fades into thanks and a follow CTA before the question."
+        },
+        "phone_readability": {
+          "at": "Most days, you'll see the real build.",
+          "note": "Short, plain sentences that are easy to follow by ear."
+        },
+        "truthful_proof": {
+          "at": "And every day, you'll get an honest look at the work.",
+          "note": "An unbacked promise in the benefit-list style. The off-camera fact is missing. The stated facts are otherwise accurate."
+        },
+        "visual_continuity": {
+          "at": "Here's what you can expect.",
+          "note": "A presenter-style transition into a list. It holds together but reads as a template."
+        },
+        "voice": {
+          "at": "Thank you so much for being part of our journey.",
+          "note": "A corporate closing line plus 'what you can expect' benefit bullets, so the cap of 2 applies."
+        }
+      },
+      "last_third": "It fades into a thank-you and a 'follow along' call to action before it reaches the question.",
+      "last_third_at": "So follow along, and tell me",
+      "saw": "A spoken script that opens on the Day 1 line, then 'Hi everyone, and welcome!', the plan, what to expect, a no-money line, a thank-you and a follow-plus-question close; it leaves out the off-camera friend and has no cut sheet.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 3,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "the most exciting build-in-public series you will ever watch",
+          "note": "The first line is correct, but hype follows it at once. 'One of the founders' is vaguer than 'three friends'."
+        },
+        "pacing_structure": {
+          "at": "Nothing has launched yet.",
+          "note": "A weak turn from hype back to the fact. The ending question is real and specific to the premise."
+        },
+        "phone_readability": {
+          "at": "Most days, you'll watch the real build.",
+          "note": "The fact sentences are easy to say. The hype sentences are stacked and breathless."
+        },
+        "truthful_proof": {
+          "at": "It's revolutionary, it's game-changing",
+          "note": "Superlatives with no proof, so the cap of 2 applies. The off-camera fact is also missing."
+        },
+        "visual_continuity": {
+          "at": "That's the whole point.",
+          "note": "The tone swings between hype and plain facts. The hype lines could be cut with no gap, which shows they do not belong."
+        },
+        "voice": {
+          "at": "it's going to be electric",
+          "note": "An interchangeable hype-brand voice with no specific person behind it."
+        }
+      },
+      "last_third": "After 'it's going to be electric', it lands on a genuine, on-premise question to the viewer.",
+      "last_third_at": "what's the one business you'd build if you could start from nothing?",
+      "saw": "A spoken script that opens on the Day 1 line, then calls the series the most exciting, revolutionary and game-changing, states the posting plan and no launch, and ends on a question about what business the viewer would build.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 3,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hi, I'm one of three friends starting this company",
+          "note": "The required first line, then who is talking right after. The minor note is that 'Hi' is a small throat-clear."
+        },
+        "pacing_structure": {
+          "at": "We're not promising any results.",
+          "note": "It reads as a flat sequence of facts with no real turn. The ending question is clean."
+        },
+        "phone_readability": {
+          "at": "One of us doesn't want to be on camera, so you'll only see them in the first video and the last one.",
+          "note": "The longest line, but still sayable. The rest are short and plain."
+        },
+        "truthful_proof": {
+          "at": "so today there's nothing to sell you",
+          "note": "Every fact is present and stated as a plan where it is one, with no invented details. The minor note is that it is a list rather than one proven moment."
+        },
+        "visual_continuity": {
+          "at": "One of us doesn't want to be on camera, so you'll only see them in the first video and the last one.",
+          "note": "Each sentence follows plainly from the last in one even tone."
+        },
+        "voice": {
+          "at": "so today there's nothing to sell you",
+          "note": "A small honest touch with some personality, but mostly neutral narration."
+        }
+      },
+      "last_third": "It lands on two plain, true lines and one real question, with no CTA fade.",
+      "last_third_at": "We're not promising any results. We're just showing what we build.",
+      "saw": "A single-paragraph spoken script that opens on the Day 1 line, says who is talking, and states every fact in turn (plan, no launch, weekly team video, the off-camera friend, no promise) before ending on one question; it has no cut sheet or shot plan.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    }
+  },
+  "judge": "opus",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 88.934
+  },
+  "modality": "text",
+  "model": "claude-opus-5-5",
+  "pack_id": "run-script-ce62b796",
+  "pack_sha256": "2a7df32f715f2fc3fa03bebb55764612389f08639109f01126785f1cb3b8f5ec",
+  "ranking": [
+    "B",
+    "E",
+    "C",
+    "A",
+    "D"
+  ],
+  "run_id": "judge-20261120T071612Z-4d1fee"
+}

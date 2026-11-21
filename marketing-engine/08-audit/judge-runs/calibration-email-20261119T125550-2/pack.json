@@ -1,0 +1,40 @@
+{
+  "brief_sha256": "3e447d861225907da9fbc10f3cb9a5b5ff7151a335c6361debdcfbff46426f80",
+  "created_at": "2026-11-19T12:55:50.865Z",
+  "expected_judges": [
+    {
+      "family": "google",
+      "judge": "carbon"
+    },
+    {
+      "family": "xai",
+      "judge": "grok"
+    },
+    {
+      "family": "anthropic",
+      "judge": "opus"
+    },
+    {
+      "family": "openai",
+      "judge": "sol"
+    }
+  ],
+  "item_count": 6,
+  "judge_pack_sha256": {
+    "carbon": "b5dd87891970697ea28718cdb61c7bc5fc7c21f407798045f701a606ba9be787",
+    "grok": "1d67ce36fdd74f26572295b708f4a81851f283ae8dff82a26292c3b56c9ade81",
+    "opus": "0cbab382c7c06abcc33520e781fa564f8390b285d12440c86687a038d1215aa8",
+    "sol": "fc48f56196b421faf2158889bfbae0765d6634b89b5027ff29af6de3dbc74628"
+  },
+  "key_commitment": "f7f757dba012a1a5783d71a78e3ba261a0a188f7d0665073a6cdb155f16cee70",
+  "kind": "calibration",
+  "lint": {
+    "findings": 0,
+    "ok": true,
+    "terms_checked": 51
+  },
+  "modality": "text",
+  "pack_id": "calibration-email-d80ad290",
+  "redactions": 0,
+  "type": "email"
+}

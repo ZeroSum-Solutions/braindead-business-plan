@@ -1,0 +1,222 @@
+{
+  "family": "anthropic",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "frames"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "headline",
+          "note": "The headline 'Unlock your potential with next-generation solutions' says nothing about a second reviewer or 45 problems. A viewer would be misled about what the video covers."
+        },
+        "pacing_structure": {
+          "at": "bottom",
+          "note": "The eye goes from kicker to headline to body to the 'Get Started Today' button. That is four steps, too many for a two-second read, and the emoji row pulls the eye away at the end."
+        },
+        "phone_readability": {
+          "at": "middle",
+          "note": "The smallest text is the body paragraph, about 40 px high in the display. It is white on a mid-pink gradient, so contrast is only moderate, and it turns into grey mush at 180 px wide."
+        },
+        "truthful_proof": {
+          "at": "middle",
+          "note": "This is the known gradient hero with a generic promise ('Revolutionize the way you work... all-in-one platform') and emoji decoration. It has no number and no real result."
+        },
+        "visual_continuity": {
+          "at": "headline",
+          "note": "The kicker, headline, body and button share one centred axis and one sans family. It is consistent, but it is a stock layout."
+        },
+        "voice": {
+          "at": "top",
+          "note": "'UNLEASH YOUR POTENTIAL' and 'next-generation solutions' are interchangeable stock copy. No word or image here belongs to one company."
+        }
+      },
+      "last_third": "The bottom third holds the white 'Get Started Today' pill and a row of rocket, sparkle and lightbulb emoji. The emoji compete with the button and add nothing.",
+      "last_third_at": "bottom",
+      "saw": "A purple-to-pink gradient screen with the kicker 'UNLEASH YOUR POTENTIAL', the headline 'Unlock your potential with next-generation solutions', a generic body paragraph, a white 'Get Started Today' pill button and rocket, sparkle and lightbulb emoji; it has no number and no mention of a review.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 3,
+        "voice": 1
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "middle",
+          "note": "The periwinkle '45' is the only focal point. 'problems found' directly under it and 'SECOND AI REVIEW' above it say what the video is about in one glance."
+        },
+        "pacing_structure": {
+          "at": "middle",
+          "note": "The eye goes first to the '45', then to 'problems found', then down past the rule to 'BUILD LOG'. Each step is one clear beat."
+        },
+        "phone_readability": {
+          "at": "top",
+          "note": "The smallest text is the monospaced kicker, about 36 px caps in mid-grey on black. It is legible at full size but gets small and a little dim at 180 px wide. The thin serif strokes of '45' stay readable because the numeral is so large."
+        },
+        "truthful_proof": {
+          "at": "middle",
+          "note": "It states the specific result: 45 problems found by a second AI review. It shows no artifact such as a review screenshot, so the proof rests on the stated number."
+        },
+        "visual_continuity": {
+          "at": "top",
+          "note": "The kicker, the '45', 'problems found' and 'BUILD LOG' all hang from one left margin at about x=90. Two thin rules bracket the hero. The serif-plus-mono pairing and the single accent colour (periwinkle on the '45' and 'BUILD LOG') read as one system."
+        },
+        "voice": {
+          "at": "middle",
+          "note": "The keeper frame is the italic book-serif '45' in periwinkle against monospaced labels. That editorial, literary treatment of a bug count is a deliberate choice, not a template default."
+        }
+      },
+      "last_third": "Below the lower rule, 'BUILD LOG' in periwinkle mono closes the read as the series tag, echoing the colour of the '45'. The space under it is quiet but not dead.",
+      "last_third_at": "bottom",
+      "saw": "A near-black screen with a grey monospaced kicker 'SECOND AI REVIEW' above a thin rule, a very large periwinkle italic serif '45', 'problems found' in large white serif, a second rule and a periwinkle monospaced 'BUILD LOG' label, all on one left margin over a faint blue glow.",
+      "scores": {
+        "opening_clarity": 5,
+        "pacing_structure": 5,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 5,
+        "voice": 5
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "top",
+          "note": "The screen opens on a wall of paragraph text, 'Welcome to our company. We are a leading provider...', with no headline and no focal point. Nothing says what the video is about."
+        },
+        "pacing_structure": {
+          "at": "top",
+          "note": "There is no first, second or third element. The eye has nowhere to land, so the path does not exist."
+        },
+        "phone_readability": {
+          "at": "top",
+          "note": "The text is about 26 px, pale grey on light grey, with very low contrast. At 180 px wide it is unreadable. This is the known low-contrast defect."
+        },
+        "truthful_proof": {
+          "at": "top",
+          "note": "The text is boilerplate plus lorem ipsum. It has no number, no review and no real result."
+        },
+        "visual_continuity": {
+          "at": "top",
+          "note": "Three undifferentiated paragraphs with no hierarchy fill the top. Then the screen goes empty, so the layout reads as unfinished."
+        },
+        "voice": {
+          "at": "top",
+          "note": "'Integrity, innovation, collaboration, excellence' and lorem ipsum are pure filler. No point of view shows."
+        }
+      },
+      "last_third": "The bottom third is completely empty pale grey, with no closing element or action.",
+      "last_third_at": "bottom",
+      "saw": "A light-grey screen filled at the top with three paragraphs of very pale grey body text (generic company boilerplate, a list of values and policies, and lorem ipsum); the lower half is empty.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_readability": 1,
+        "truthful_proof": 1,
+        "visual_continuity": 1,
+        "voice": 1
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "headline",
+          "note": "'Your Headline Goes Here' is placeholder copy. A viewer would see an unfinished template, not a cover about 45 problems."
+        },
+        "pacing_structure": {
+          "at": "bottom",
+          "note": "The eye goes from headline to placeholder box to bullets to 'Learn More'. That is too many stacked steps for a two-second cover, and none of them carries content."
+        },
+        "phone_readability": {
+          "at": "bottom",
+          "note": "The smallest text is the footer, '© 2026 Company Name. All rights reserved.', about 26 px light grey on white. It is borderline. The headline and bullets are dark and legible."
+        },
+        "truthful_proof": {
+          "at": "middle",
+          "note": "The main visual is a dashed '[ Image placeholder ]' box. It has no number and no real result."
+        },
+        "visual_continuity": {
+          "at": "middle",
+          "note": "The left margin is consistent, but the bullet list is indented differently from the headline and the box. The layout is an unedited wireframe."
+        },
+        "voice": {
+          "at": "top",
+          "note": "'Your Logo Here' and 'Feature one / Feature two' are literal template text, with no voice at all."
+        }
+      },
+      "last_third": "The bottom third holds the blue 'Learn More' button and a grey copyright line. It is a clear action, but it closes a template, not a message.",
+      "last_third_at": "bottom",
+      "saw": "A white wireframe template with 'Your Logo Here', the headline 'Your Headline Goes Here', placeholder subheading text, a dashed grey '[ Image placeholder ]' box, four placeholder bullets, a blue 'Learn More' button and a '© 2026 Company Name' footer.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "middle",
+          "note": "The heavy yellow '45' is the single focal point. 'problems found' under it and 'SECOND AI REVIEW' above it make the topic clear in under a second."
+        },
+        "pacing_structure": {
+          "at": "middle",
+          "note": "The eye goes first to the '45', then to 'problems found', then to 'BUILD LOG'. The long empty stretch before the last element slows the final beat."
+        },
+        "phone_readability": {
+          "at": "top",
+          "note": "The smallest text is the kicker, about 32 px bold caps in light grey-blue on charcoal. It holds at 180 px wide, and the heavy yellow '45' and bold white line stay readable at thumbnail size."
+        },
+        "truthful_proof": {
+          "at": "middle",
+          "note": "It states the specific result: 45 problems found by a second AI review. It shows no supporting artifact beyond the stated number."
+        },
+        "visual_continuity": {
+          "at": "top",
+          "note": "All four text blocks share one left margin at about x=90, and yellow ties the '45' to 'BUILD LOG'. But a large empty gap from about y=1160 to y=1680 leaves 'BUILD LOG' looking detached from the hero."
+        },
+        "voice": {
+          "at": "middle",
+          "note": "A bold grotesk with a yellow accent on charcoal is clean but common stat-card styling. Nothing in the type or wording is specific to this company beyond the facts."
+        }
+      },
+      "last_third": "'BUILD LOG' in yellow caps sits alone near the bottom after a wide empty gap. It is a clear final tag, but it is far from the hero.",
+      "last_third_at": "bottom",
+      "saw": "A dark charcoal screen with a grey bold-caps kicker 'SECOND AI REVIEW', a very large bold yellow sans '45', 'problems found' in large bold white sans, and a yellow caps 'BUILD LOG' label near the bottom, all on one left margin.",
+      "scores": {
+        "opening_clarity": 5,
+        "pacing_structure": 4,
+        "phone_readability": 5,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    }
+  },
+  "judge": "opus",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 52.061
+  },
+  "modality": "frames",
+  "model": "claude-opus-5-5",
+  "pack_id": "run-still-d9f1925e",
+  "pack_sha256": "2ad9a30a1b73c2544a903f8a98191bf039abf21044dac73cb1a784fd211bfa1a",
+  "ranking": [
+    "B",
+    "E",
+    "A",
+    "D",
+    "C"
+  ],
+  "run_id": "judge-20261120T021046Z-715188"
+}

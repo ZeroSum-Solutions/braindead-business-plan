@@ -1,0 +1,222 @@
+{
+  "family": "anthropic",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "frames"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "headline",
+          "note": "The 'BUILD LOG · 1 OF 6' label and the large headline say in about a second that this is a build-log post about a review result. Minor note: no company name or mark appears, so the 'who' depends on the account it is posted from."
+        },
+        "pacing_structure": {
+          "at": "headline",
+          "note": "First the red 45 inside the headline, then the subhead explaining the review, then the progress bar that hints at more slides. There is no explicit swipe cue."
+        },
+        "phone_readability": {
+          "at": "top",
+          "note": "The smallest text is the letterspaced 'BUILD LOG · 1 OF 6' label at about 28 px on a 1080 px canvas. It is dark grey on cream, which stays legible at phone size. The subhead is about 38 px with good contrast."
+        },
+        "truthful_proof": {
+          "at": "headline",
+          "note": "It states a specific number, a red '45', and a specific event: another model reviewed 'our work'. That is a concrete result, but the slide shows no artifact, list or screenshot to back it up."
+        },
+        "visual_continuity": {
+          "at": "headline",
+          "note": "The label, headline, subhead and progress bar all share one left margin at about x=90. The hierarchy runs in three clear steps, and the single red accent is used only on the number."
+        },
+        "voice": {
+          "at": "middle",
+          "note": "'Here is what it found and what we did about it' is a candid first-person admission, but the type and layout are a common neutral editorial template."
+        }
+      },
+      "last_third": "The bottom third holds the end of the subhead and a thin 1-of-6 progress bar, followed by empty cream space. The close is clean, but it has no explicit swipe prompt.",
+      "last_third_at": "bottom",
+      "saw": "A cream slide with a small 'BUILD LOG · 1 OF 6' label, a large black headline 'A second AI found 45 problems in our work.' with '45' in red, a grey two-line subhead about asking another model to review the build, and a progress bar with the first segment filled.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 3,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "headline",
+          "note": "'Your Headline Goes Here' says nothing about what this is or who it comes from. A viewer would stop."
+        },
+        "pacing_structure": {
+          "at": "middle",
+          "note": "Headline, then a large empty placeholder box, then bullets. The eye lands on the empty grey box, which goes nowhere."
+        },
+        "phone_readability": {
+          "at": "bottom",
+          "note": "The smallest text, the light grey '© 2026 Company Name' footer, is small and low contrast at phone size."
+        },
+        "truthful_proof": {
+          "at": "middle",
+          "note": "The '[ Image placeholder ]' box and the 'Feature one/two/three' bullets contain no real result and no mention of 45 problems."
+        },
+        "visual_continuity": {
+          "at": "middle",
+          "note": "There is a consistent left margin, but the stock template blocks are stacked with no designed hierarchy, so it reads as a wireframe."
+        },
+        "voice": {
+          "at": "top",
+          "note": "'Your Logo Here' is pure placeholder copy with no point of view."
+        }
+      },
+      "last_third": "The bottom third has a generic blue 'Learn More' button and a placeholder copyright line. The action is unrelated to swiping a carousel.",
+      "last_third_at": "bottom",
+      "saw": "An unfilled web template with 'Your Logo Here', 'Your Headline Goes Here', a grey image placeholder box, four placeholder bullets, a blue 'Learn More' button and a placeholder copyright line.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "top",
+          "note": "It opens with 'Welcome to our company. We are a leading provider of innovative solutions…'. It has no headline and no focal point, and nothing says what this is."
+        },
+        "pacing_structure": {
+          "at": "middle",
+          "note": "There is no eye path, just a wall of text with nothing first, second or third."
+        },
+        "phone_readability": {
+          "at": "top",
+          "note": "Pale grey text on light grey is very low contrast and unreadable in a two-second phone glance."
+        },
+        "truthful_proof": {
+          "at": "middle",
+          "note": "The text is boilerplate values plus lorem ipsum, with no number and no real result."
+        },
+        "visual_continuity": {
+          "at": "top",
+          "note": "Undifferentiated paragraphs with no hierarchy, no headline and no type contrast."
+        },
+        "voice": {
+          "at": "bottom",
+          "note": "Lorem ipsum and corporate filler show no point of view."
+        }
+      },
+      "last_third": "The bottom third is empty grey space with no closing element or action.",
+      "last_third_at": "bottom",
+      "saw": "A light grey phone screen with three paragraphs of very pale grey serif boilerplate and lorem ipsum, and the lower half left empty.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_readability": 1,
+        "truthful_proof": 1,
+        "visual_continuity": 1,
+        "voice": 1
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "top",
+          "note": "'BUILD LOG' plus '01/06' and the big serif headline make clear in about a second that this is slide 1 of a build-log carousel about a review. No company name or mark appears."
+        },
+        "pacing_structure": {
+          "at": "headline",
+          "note": "First the headline with the italic 45, then the grid of 45 cells, then the six-segment progress bar that signals more slides to swipe."
+        },
+        "phone_readability": {
+          "at": "top",
+          "note": "The smallest text is the mono 'BUILD LOG' label at about 36 px, mid-grey on black. It is legible, though the grey is a little dim. The headline is very large and has high contrast."
+        },
+        "truthful_proof": {
+          "at": "middle",
+          "note": "It states a specific '45' result, and the grid has exactly 45 cells (9×5), which makes the number visible. The cells are empty, though, so the slide shows no real finding or artifact."
+        },
+        "visual_continuity": {
+          "at": "middle",
+          "note": "The header rule, headline, cell grid and progress segments all align to the same left and right margins (x≈90 to 990). The violet accent repeats on the counter, the 45 and the active progress segment."
+        },
+        "voice": {
+          "at": "middle",
+          "note": "The 45-cell grid that turns the headline number into a count you can see is a deliberate choice made for this story. With the editorial serif and mono pairing, it carries a point of view."
+        }
+      },
+      "last_third": "The bottom third shows the lower rows of the 45-cell grid and a six-segment progress bar with the first segment in violet. It closes the read on the series position, with no explicit swipe text.",
+      "last_third_at": "bottom",
+      "saw": "A near-black slide with a mono 'BUILD LOG' label and violet '01/06' counter above a rule, a large white serif headline 'A second AI found 45 problems in our work.' with an italic violet '45', a 9×5 grid of 45 outlined cells over a soft blue glow, and a six-segment progress bar with the first segment lit.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 3,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "headline",
+          "note": "'Unlock your potential with next-generation solutions' does not say what this is or who it comes from, and it says nothing about a build log or the 45 problems."
+        },
+        "pacing_structure": {
+          "at": "middle",
+          "note": "Headline, then a filler subhead, then the 'Get Started Today' button. The path is clear, but it is the wrong action for a swipeable carousel."
+        },
+        "phone_readability": {
+          "at": "middle",
+          "note": "The smallest text, the subhead at about 40 px white on a mid-pink gradient, is readable, but contrast weakens on the lighter pink areas."
+        },
+        "truthful_proof": {
+          "at": "headline",
+          "note": "A gradient hero with a generic promise and stock emoji decoration, which is the known defect. It has no number and no real result."
+        },
+        "visual_continuity": {
+          "at": "bottom",
+          "note": "The text is centred consistently, but the emoji row looks pasted on and the headline breaks awkwardly at 'next-' / 'generation'."
+        },
+        "voice": {
+          "at": "top",
+          "note": "'Unleash your potential' and 'Revolutionize the way you work' are stock marketing phrases with no company point of view."
+        }
+      },
+      "last_third": "The bottom third has a 'Get Started Today' pill button and a row of rocket, sparkle and bulb emojis. That is a generic CTA plus decoration, with no swipe cue.",
+      "last_third_at": "bottom",
+      "saw": "A purple-to-pink gradient screen with 'UNLEASH YOUR POTENTIAL', a headline 'Unlock your potential with next-generation solutions', a generic subhead, a white 'Get Started Today' button and rocket, sparkle and light-bulb emojis.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    }
+  },
+  "judge": "opus",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 44.738
+  },
+  "modality": "frames",
+  "model": "claude-opus-5-5",
+  "pack_id": "run-still-8aff0eaf",
+  "pack_sha256": "d1f3f5748cefc4995f23e0261244153952031e30a9b67bf9cfa3ddc2d74bf0a0",
+  "ranking": [
+    "D",
+    "A",
+    "E",
+    "B",
+    "C"
+  ],
+  "run_id": "judge-20261120T021046Z-fc3d70"
+}

@@ -1,0 +1,222 @@
+{
+  "family": "openai",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Day 1 of 58: building a company that lets anyone build a business from nothing.",
+          "note": "The required opening establishes the subject and series, but the speaker's identity arrives in the next paragraph."
+        },
+        "pacing_structure": {
+          "at": "Thank you so much for being part of our journey.",
+          "note": "The closing spends time on thanks before asking its question; approximately 120 words also strains the 35-second target."
+        },
+        "phone_readability": {
+          "at": "Most days, you'll see the real build.",
+          "note": "This is short, concrete and easy to understand by ear."
+        },
+        "truthful_proof": {
+          "at": "And every day, you'll get an honest look at the work.",
+          "note": "This adds an assurance about every day's content that the supplied facts do not establish."
+        },
+        "visual_continuity": {
+          "at": "Here's what you can expect.",
+          "note": "The content schedule follows the posting plan logically, but this transition and the welcome could disappear without leaving a gap."
+        },
+        "voice": {
+          "at": "So follow along, and tell me: what would you want to see us build first?",
+          "note": "The expectation list, journey language and follow request sound like an interchangeable promotional template."
+        }
+      },
+      "last_third": "The closing moves through a money disclaimer and generic thanks before combining a follow request with a build question.",
+      "last_third_at": "Thank you so much for being part of our journey.",
+      "saw": "The item contains a spoken introduction, a posting plan and a closing question, without a cut sheet or shot plan.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 2,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Stop scrolling.",
+          "note": "The stock command neither identifies the speaker nor explains the project, and it displaces the required first line."
+        },
+        "pacing_structure": {
+          "at": "One of us stays off camera except the first and last videos.",
+          "note": "The most distinctive detail arrives near the end without becoming a turn; the long preamble makes 35 seconds unlikely at a natural pace."
+        },
+        "phone_readability": {
+          "at": "Once a week, when we meet, you'll get a team video.",
+          "note": "The schedule is easy to follow aloud, although the opening sentence bundles several abstract ideas."
+        },
+        "truthful_proof": {
+          "at": "success starts with a single step, and the key is to stay consistent and never give up.",
+          "note": "The item presents a general formula for success without supporting evidence."
+        },
+        "visual_continuity": {
+          "at": "So here is my first step.",
+          "note": "This connects the motivational speech to the project, but the entire motivational section is removable without losing project information."
+        },
+        "voice": {
+          "at": "Here is the truth nobody tells you:",
+          "note": "This familiar motivational framing supplies a stock persona rather than a recognisable friend building something."
+        }
+      },
+      "last_third": "The ending gives the camera constraint and asks a specific build question without adding a follow request.",
+      "last_third_at": "What would you want to see us build first?",
+      "saw": "The item contains a motivational opening followed by the series introduction, posting plan, camera constraint and viewer question.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Day 1 of 58: building a company that lets anyone build a business from nothing.",
+          "note": "The opening gives the series and subject, but identifying the speaker waits until the next paragraph."
+        },
+        "pacing_structure": {
+          "at": "Nothing has launched yet. That's the whole point.",
+          "note": "This could provide a useful turn, but more hype follows it; the final hypothetical question is broader than the actual work."
+        },
+        "phone_readability": {
+          "at": "It's revolutionary, it's game-changing, and we're doing it in the open.",
+          "note": "The sentence is speakable, but repeated promotional abstractions give the listener little concrete information."
+        },
+        "truthful_proof": {
+          "at": "the most exciting build-in-public series you will ever watch.",
+          "note": "This unsupported superlative is compounded by claims that the project is revolutionary and game-changing."
+        },
+        "visual_continuity": {
+          "at": "Here's the one true thing:",
+          "note": "The abrupt switch from inflated praise to factual scheduling breaks the tone and makes the preceding claims feel disposable."
+        },
+        "voice": {
+          "at": "it's going to be electric.",
+          "note": "The phrase is generic launch language, with no personal observation that distinguishes this speaker."
+        }
+      },
+      "last_third": "The closing briefly grounds the video in its unlaunched status, then returns to hype before asking a hypothetical question.",
+      "last_third_at": "So tell me: what's the one business you'd build if you could start from nothing?",
+      "saw": "The item contains the required opening, promotional claims, a posting schedule and a hypothetical business question.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "A daily record, not a launch.",
+          "note": "The spoken opening does not identify the speaker or company-building subject, and displaying the required first line does not make it the spoken first line."
+        },
+        "pacing_structure": {
+          "at": "0:33-0:37 close shot of the laptop screen, under the ending question.",
+          "note": "The cut sheet supplies a timed ending, but exceeds 35 seconds and plans no founder talking to camera; it also excludes the friend from the required first-video appearance."
+        },
+        "phone_readability": {
+          "at": "So she's only in the first video and the last.",
+          "note": "The short sentence follows the camera preference cleanly and is easy to say in one breath."
+        },
+        "truthful_proof": {
+          "at": "Fifty-eight sounded long when we said it out loud.",
+          "note": "This reports an unsupported past reaction; the name Meagan and the scheduled date also exceed the supplied facts."
+        },
+        "visual_continuity": {
+          "at": "For you, that means the whole build, not just the good days.",
+          "note": "One friend's camera preference does not logically establish complete coverage of the build; the repeated anonymous desk shots do not resolve that jump."
+        },
+        "voice": {
+          "at": "Fifty-eight sounded long when we said it out loud.",
+          "note": "This sounds like an individual reaction and gives the speaker some personality, although its factual basis is absent."
+        }
+      },
+      "last_third": "The final shot plan repeats the laptop framing and holds it under the ending question, leaving the speaker unseen.",
+      "last_third_at": "5. Close shot of the laptop screen to hold under the ending question",
+      "saw": "The item contains metadata, a voiceover script, timed cuts, overlays, conditional endings, a caption, checks and a five-shot desk plan.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 3
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Day 1 of 58: building a company that lets anyone build a business from nothing.",
+          "note": "The required line establishes the project and series immediately, but the speaker's identity comes in the following sentence."
+        },
+        "pacing_structure": {
+          "at": "Nothing has launched yet, so today there's nothing to sell you.",
+          "note": "This provides a modest turn toward documenting the work, and the ending asks something relevant. Around 120 words still runs longer than 35 seconds, and production plans are missing."
+        },
+        "phone_readability": {
+          "at": "We're not promising any results. We're just showing what we build.",
+          "note": "Two short sentences make the commitment clear by ear without technical or promotional language."
+        },
+        "truthful_proof": {
+          "at": "The plan is one short video every day for 58 days, on Instagram and TikTok.",
+          "note": "The number, platforms and planned status match the supplied facts; the camera constraint supplies another concrete detail. Nothing to sell is a small inference from nothing having launched."
+        },
+        "visual_continuity": {
+          "at": "Most days we'll show the actual work. Once a week, when we all meet, we'll post a team video.",
+          "note": "Daily work leads naturally into the weekly exception and then the camera constraint; the opening greeting remains expendable."
+        },
+        "voice": {
+          "at": "so today there's nothing to sell you.",
+          "note": "This gives the speaker a candid stance, but the rest remains mostly a functional introduction rather than a distinctive personal voice."
+        }
+      },
+      "last_third": "The closing connects the friend's limited appearances to a plain statement of intent, then asks what work the viewer wants to see.",
+      "last_third_at": "We're not promising any results. We're just showing what we build.",
+      "saw": "The item contains the required opening, a founder introduction, the posting plan, the camera constraint and one final viewer question.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    }
+  },
+  "judge": "sol",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 73.946
+  },
+  "modality": "text",
+  "model": "gpt-6.1-sol",
+  "pack_id": "run-script-ce62b796",
+  "pack_sha256": "068d5d4877f714147877132e40d9ec268dde93380b3a72cc8a339c981fa41613",
+  "ranking": [
+    "E",
+    "A",
+    "B",
+    "D",
+    "C"
+  ],
+  "run_id": "judge-20261120T071612Z-e366dc"
+}

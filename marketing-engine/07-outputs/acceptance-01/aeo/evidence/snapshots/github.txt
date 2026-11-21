@@ -1,0 +1,5 @@
+GitHub organization page, fetched 2026-11-19
+Url: https://github.com/ZeroSum-Solutions
+Name: ZeroSum Solutions
+Description: AI-native software, digital products, and agentic systems.
+Website: https://zerosumsolutions.com

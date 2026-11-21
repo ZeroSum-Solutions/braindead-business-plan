@@ -1,0 +1,21 @@
+{
+ "type": "motion",
+ "modality": "frames",
+ "unit": "One contact sheet of UI motion: each row is one animation shown as five frames cut at 0, 25, 50, 75 and 100 percent of its run, read left to right. Judge the motion the rows imply, not the still design of one frame.",
+ "calibration_brief": "Each item is a contact sheet of designed UI animations. A row is one animation as five frames from start to end. Score the sheet as a set: would these animations make a phone interface feel crafted, legible and intentional when played, or generic and unfinished?",
+ "dimensions": {
+  "opening_clarity": "The first frame of a row already shows what is about to happen and where to look; the start state is a deliberate pose, not an empty or broken frame. Cite the row and the frame file position.",
+  "truthful_proof": "Each row shows a real product state changing (a number, a step, a path, a toggle, a record of real content), not a decorative effect with no meaning. Cite one row and what changes.",
+  "visual_continuity": "Type, colour, spacing and the device frame stay one system from frame to frame and row to row; only the intended element moves. Cite a hold (what stays fixed) and a change.",
+  "phone_readability": "Text and the moving element are large enough and high contrast enough to read at phone size in each frame, inside safe margins. Cite the smallest text and whether it holds across frames.",
+  "pacing_structure": "The five frames show a clear progression: a start, a visible change by 25 to 50 percent, a mid state and a settled end. A row where frames 2 to 4 look identical, or where the change happens in one jump, reads as pacing that is missing. Cite a row with a clear arc.",
+  "voice": "The motion has a point of view: a specific easing, transform or reveal that only this product would choose, instead of a default fade or slide. Cite it."
+ },
+ "last_third": "the last two frames of each row (75 and 100 percent): does the motion settle on a clear, readable end state with the next action visible, or does it stop mid-change, fade to empty or end cluttered?",
+ "defects": [
+  "a plain fade or slide-in of text on a gradient with no other change across frames: caps pacing_structure at 2",
+  "frames that are near-identical across a row (no visible motion): caps pacing_structure at 2",
+  "text under 24 px equivalent at phone size or low contrast in any frame: caps phone_readability at 2",
+  "a decorative effect that carries no product meaning: caps truthful_proof at 2"
+ ]
+}

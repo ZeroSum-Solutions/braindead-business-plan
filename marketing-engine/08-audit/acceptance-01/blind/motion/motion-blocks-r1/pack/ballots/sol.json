@@ -1,0 +1,222 @@
+{
+  "family": "openai",
+  "inputs_consumed": {
+    "images_attached": 9,
+    "items": 5,
+    "modality": "frames"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "001.png",
+          "note": "Row 1, column 1 shows only LOGO and Click here; it gives no cue about the company content that follows."
+        },
+        "pacing_structure": {
+          "at": "001.png",
+          "note": "Row 1 has identical opening columns, clipped fragments at the midpoint and a complete layout only at the end; the same slide repeats throughout."
+        },
+        "phone_readability": {
+          "at": "001.png",
+          "note": "The small button and list text remain undersized; columns 3 and 4 also cut off the incoming heading and bullets."
+        },
+        "truthful_proof": {
+          "at": "001.png",
+          "note": "Row 1 reveals Our Company and Point 1–3; these placeholders show no real product state or evidence."
+        },
+        "visual_continuity": {
+          "at": "001.png",
+          "note": "The logo and button hold fixed while the heading and list move, but all four rows repeat the same layout instead of forming twelve distinct blocks."
+        },
+        "voice": {
+          "at": "001.png",
+          "note": "Every row uses the same generic company heading, placeholder bullets and default-looking blue button."
+        }
+      },
+      "last_third": "Columns 4 and 5 move from clipped company copy to a complete placeholder layout; Click here stays visible but gives no specific next action.",
+      "last_third_at": "001.png",
+      "saw": "Four repeated rows show a placeholder logo, blue button and company text sliding in from the left.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "002.png",
+          "note": "Row 1, column 1 places the hook in its eventual location, but blurs the entire message so heavily that the opening cannot be read."
+        },
+        "pacing_structure": {
+          "at": "001.png",
+          "note": "Row 2 progresses through 0, 24, 35, 39 and 41 while its rule fills, implying a clear deceleration into the final value. The split comparison on 003.png leaves its after content until the final sample."
+        },
+        "phone_readability": {
+          "at": "001.png",
+          "note": "Row 3's DAY 01 label and supporting microtext are extremely small even when settled; opening blur also reduces contrast and legibility across rows."
+        },
+        "truthful_proof": {
+          "at": "003.png",
+          "note": "Row 1 moves from a full terminal record to a highlighted region and enlarged output, exposing concrete lint, contrast and audio-check content. The separate 41-check counter is not visibly reconciled with that record."
+        },
+        "visual_continuity": {
+          "at": "003.png",
+          "note": "Row 3 keeps the timeline rail and left alignment fixed while nodes and step labels accumulate; violet emphasis and serif type connect it to the other blocks. The terminal enlargement clips some lines."
+        },
+        "voice": {
+          "at": "003.png",
+          "note": "Row 4 replaces Three friends. with One company. and then No name yet., moving violet emphasis between meaningful words. This is a specific editorial beat, though repeated blur reveals elsewhere feel formulaic."
+        }
+      },
+      "last_third": "On 003.png, columns 4 and 5 complete the timeline through Ship and settle the caption on No name yet.; the terminal ends enlarged with some text cropped, and the after card arrives very late.",
+      "last_third_at": "003.png",
+      "saw": "Twelve dark motion blocks combine serif headlines, violet accents, checklist ticks, a counter, terminal content, cards and a staged timeline.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 4,
+        "phone_readability": 2,
+        "truthful_proof": 3,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "001.png",
+          "note": "Row 1, column 1 previews all four checklist positions, but row 4 starts empty and row 3 starts with only a blue sliver rather than a readable day label."
+        },
+        "pacing_structure": {
+          "at": "001.png",
+          "note": "Row 2 clearly advances 0, 6, 20, 35 and 41 with a matching progress bar. Several text blocks rely on simple opacity changes, and the word caption ends overflowing rather than settled."
+        },
+        "phone_readability": {
+          "at": "002.png",
+          "note": "The ON SCREEN label is small, and the lower-third and quote text begin nearly white on white. Readability improves at the end but does not hold across frames."
+        },
+        "truthful_proof": {
+          "at": "003.png",
+          "note": "Row 1 enlarges a terminal-shaped panel containing only green bars while claiming Check output from the real log; no actual log text supports that claim."
+        },
+        "visual_continuity": {
+          "at": "003.png",
+          "note": "Row 3 holds labels and node positions fixed while the blue path advances. The shared blue, grey and bold type stay consistent, but row 4's growing caption exceeds the right edge."
+        },
+        "voice": {
+          "at": "003.png",
+          "note": "The timeline uses familiar blue dots and a filling line; the caption appends words until they run offscreen. Neither supplies a distinctive editorial motion choice."
+        }
+      },
+      "last_third": "On 003.png, columns 4 and 5 finish the blue timeline and reveal the after card, but the bottom caption remains cut off at the right edge with little bottom clearance.",
+      "last_third_at": "003.png",
+      "saw": "Twelve light motion blocks use bold sans-serif text, blue progress marks, outlined cards and a terminal illustration made of green bars.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 2,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "001.png",
+          "note": "Row 1, column 1 fills the frame with undifferentiated placeholder lines, giving no focal point or indication of an upcoming action."
+        },
+        "pacing_structure": {
+          "at": "001.png",
+          "note": "Row 3's five samples appear identical, with no start-to-end progression."
+        },
+        "phone_readability": {
+          "at": "001.png",
+          "note": "Every row uses tiny, low-contrast grey text extending to the edges; individual lines cannot be comfortably read at phone size."
+        },
+        "truthful_proof": {
+          "at": "001.png",
+          "note": "Row 2 repeats the same lorem ipsum throughout; no number, step, record or other meaningful state changes."
+        },
+        "visual_continuity": {
+          "at": "001.png",
+          "note": "Text density and pale background hold across columns, but there is no intended moving element or designed hierarchy."
+        },
+        "voice": {
+          "at": "001.png",
+          "note": "Repeated lorem ipsum provides neither founder language nor an identifiable motion decision."
+        }
+      },
+      "last_third": "Columns 4 and 5 remain the same dense placeholder texture, with no settled message or next action.",
+      "last_third_at": "001.png",
+      "saw": "Four rows repeat dense, pale lorem ipsum text across all five columns.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_readability": 1,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "001.png",
+          "note": "Row 1, column 1 locates the headline and action, but both are faint and Unlock your is an incomplete message."
+        },
+        "pacing_structure": {
+          "at": "001.png",
+          "note": "Row 4 is a plain five-sample fade of Be unstoppable and Learn more over an unchanged gradient, with no additional structured beat."
+        },
+        "phone_readability": {
+          "at": "001.png",
+          "note": "Learn more is relatively small and low contrast in the early columns; the headline also starts faint against the gradient."
+        },
+        "truthful_proof": {
+          "at": "001.png",
+          "note": "Row 3 only increases the opacity of Level up and Learn more; no product content or state changes."
+        },
+        "visual_continuity": {
+          "at": "001.png",
+          "note": "The gradient, text positions and serif type hold while opacity changes, but the identical treatment across four rows reads as an unadapted template."
+        },
+        "voice": {
+          "at": "001.png",
+          "note": "Unlock your, full potential, Level up and Be unstoppable use generic motivational language and the same default fade."
+        }
+      },
+      "last_third": "Columns 4 and 5 settle into brighter text with Learn more visible, but the first two rows remain separate sentence fragments and the action names no destination.",
+      "last_third_at": "001.png",
+      "saw": "Four rows fade generic motivational phrases and Learn more text over a purple-to-pink gradient.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    }
+  },
+  "judge": "sol",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 47.277
+  },
+  "modality": "frames",
+  "model": "gpt-6.1-sol",
+  "pack_id": "run-motion-ef762282",
+  "pack_sha256": "8935f31eb6b3e8d9325a0aac66c83ed0373390fdf64db546b90a925205b01a53",
+  "ranking": [
+    "B",
+    "C",
+    "A",
+    "E",
+    "D"
+  ],
+  "run_id": "judge-20261120T043800Z-7a79db"
+}

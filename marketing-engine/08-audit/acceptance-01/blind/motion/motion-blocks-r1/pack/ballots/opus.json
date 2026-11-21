@@ -1,0 +1,222 @@
+{
+  "family": "anthropic",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "frames"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "001.png",
+          "note": "In the first column of every row, the text is purple on purple and almost invisible. The start state is close to an empty gradient, not a deliberate pose."
+        },
+        "pacing_structure": {
+          "at": "001.png",
+          "note": "Row 4 is a plain opacity fade of text on a gradient, with no other change across the five frames. This meets the known-defect cap."
+        },
+        "phone_readability": {
+          "at": "001.png",
+          "note": "The 'Learn more' line is small, low-contrast white on pink-purple, and illegible in the first two columns. This meets the under-24px / low-contrast cap."
+        },
+        "truthful_proof": {
+          "at": "001.png",
+          "note": "Row 1 changes only text opacity on a generic slogan. No product state, number or step changes, so the effect carries no product meaning."
+        },
+        "visual_continuity": {
+          "at": "001.png",
+          "note": "The gradient, the left-aligned serif and the text position stay fixed across every row. Only opacity changes, so the system is consistent but empty."
+        },
+        "voice": {
+          "at": "001.png",
+          "note": "A default fade of stock self-help copy on a stock gradient. Nothing here is specific to a product."
+        }
+      },
+      "last_third": "The last two columns end on the same fully opaque slogan and 'Learn more' line. The end state is readable but holds no next action beyond a generic link label.",
+      "last_third_at": "001.png",
+      "saw": "One contact sheet with four rows. Each row fades in a short serif motivational line ('Unlock your', 'full potential', 'Level up', 'Be unstoppable') and a small 'Learn more' line over the same purple-to-pink gradient, and nothing else changes.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 3,
+        "voice": 1
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "001.png",
+          "note": "The first frame of every row is a wall of lorem ipsum. Nothing shows what will happen or where to look."
+        },
+        "pacing_structure": {
+          "at": "001.png",
+          "note": "All five frames in every row look identical. There is no visible motion."
+        },
+        "phone_readability": {
+          "at": "001.png",
+          "note": "The text is tiny, pale grey on off-white, far under 24px equivalent, and unreadable at phone size in every frame."
+        },
+        "truthful_proof": {
+          "at": "001.png",
+          "note": "There is no product content at all, only placeholder Latin. Nothing changes."
+        },
+        "visual_continuity": {
+          "at": "001.png",
+          "note": "The frames are identical because nothing moves. This is not a designed system, and none of the twelve requested blocks is present."
+        },
+        "voice": {
+          "at": "001.png",
+          "note": "There is no motion or point of view. It is filler."
+        }
+      },
+      "last_third": "Columns 4 and 5 are the same lorem ipsum grid as column 1. There is no end state and no next action.",
+      "last_third_at": "001.png",
+      "saw": "One contact sheet of four rows by five frames. Every frame is the same grid of small light-grey 'lorem ipsum' placeholder text on off-white.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_readability": 1,
+        "truthful_proof": 1,
+        "visual_continuity": 1,
+        "voice": 1
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "001.png",
+          "note": "The checklist row is good: column 1 shows all four unchecked items greyed out, so the viewer knows what will fill. But the end-question row (001.png) and the hook and name rows (002.png) start on a blank frame."
+        },
+        "pacing_structure": {
+          "at": "003.png",
+          "note": "The timeline row has a clear arc: Idea is lit at 0%, the line starts at 25%, Build and Break are on at 50%, Fix at 75%, and all five are lit with the full line at 100%."
+        },
+        "phone_readability": {
+          "at": "003.png",
+          "note": "Most end states are large and dark. But the word caption row overflows off the right edge ('Three friends. No na') in columns 4 and 5, and the 'Check output from the real log' caption is thin, light and small."
+        },
+        "truthful_proof": {
+          "at": "001.png",
+          "note": "The counter row moves 0, 6, 20, 35, 41 'CHECKS RUN' while the blue bar grows to full, a real number changing. But the screen frame zoom in 003.png shows decorative green bars, not real log content."
+        },
+        "visual_continuity": {
+          "at": "002.png",
+          "note": "The off-white ground, one sans family, near-black text and one blue accent hold across all twelve rows. In the lower third, only the box rises and the text darkens."
+        },
+        "voice": {
+          "at": "002.png",
+          "note": "Most rows are default opacity fades: hook title, name reveal, quote card and end question. The day-pill wipe is the only transform with any character."
+        }
+      },
+      "last_third": "In 003.png the timeline and the split compare settle cleanly with every step and the AFTER card readable. The word caption row ends clipped mid-word off the frame edge ('Three friends. No na').",
+      "last_third_at": "003.png",
+      "saw": "Three contact sheets with twelve rows on a light grey ground: a checklist, a counter (0 to 41 with a growing blue bar), a day pill, an end question, a hook title, a lower third, a name reveal, a quote card, a terminal zoom with placeholder bars, a before/after split, a five-step timeline and a word caption.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 4,
+        "phone_readability": 3,
+        "truthful_proof": 3,
+        "visual_continuity": 4,
+        "voice": 2
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "001.png",
+          "note": "Column 1 shows only a placeholder logo box and a button on white, with no hint of what is about to enter."
+        },
+        "pacing_structure": {
+          "at": "001.png",
+          "note": "Columns 1 and 2 are identical, and then the text slides in over columns 3 to 5. This is a plain slide-in with half the run empty."
+        },
+        "phone_readability": {
+          "at": "001.png",
+          "note": "The '- Point 1' bullets and the 'Click here' label are small default serif text, well under 24px equivalent at phone size."
+        },
+        "truthful_proof": {
+          "at": "001.png",
+          "note": "The content is placeholder text ('Our Company', 'Point 1', 'Click here'). No real product state changes."
+        },
+        "visual_continuity": {
+          "at": "001.png",
+          "note": "The logo and button stay fixed while the heading slides. But all four rows are the same animation, so none of the twelve requested blocks is distinct."
+        },
+        "voice": {
+          "at": "001.png",
+          "note": "An unstyled default slide-in on a wireframe template. It has no point of view."
+        }
+      },
+      "last_third": "Column 5 settles on a readable 'Our Company' heading, the bullets and a 'Click here' button. The end state is complete, but the content is placeholder.",
+      "last_third_at": "001.png",
+      "saw": "One contact sheet of four identical rows. Each shows a wireframe with a 'LOGO' box and a 'Click here' button, while 'Our Company' and '- Point 1/2/3' slide in from the left.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "001.png",
+          "note": "Column 1 of the checklist and of the end question shows a blurred ghost of the final layout, so the viewer sees where content will land. But the start frames are very dark and close to empty."
+        },
+        "pacing_structure": {
+          "at": "001.png",
+          "note": "The counter row has a clear eased arc: 0 (blurred), 24, 35, 39, 41. It decelerates into the settle while the underline fills."
+        },
+        "phone_readability": {
+          "at": "001.png",
+          "note": "The day label row is a tiny dark chip ('DAY 01') that is nearly invisible in all five frames. The mono sublines ('TOMORROW: DAY TWO. SAME DESK.', 'PRODUCT NAME: PENDING') are far under 24px and low contrast."
+        },
+        "truthful_proof": {
+          "at": "003.png",
+          "note": "The screen frame zoom row shows real check-log lines ('0 errors, 0 warnings', '30/30 text checks pass WCAG AA') and pushes in on them. A real record is being read, not decoration."
+        },
+        "visual_continuity": {
+          "at": "002.png",
+          "note": "The black ground, the serif plus mono pairing, the violet italic accent word ('yet.', 'next?', 'Ship') and the violet rule hold across rows. In the name reveal, only the blur-to-sharp focus and the mono subline change."
+        },
+        "voice": {
+          "at": "001.png",
+          "note": "The counter's ease-out numbers (24, 35, 39, 41) with blur-to-focus serif numerals, and the italic violet accent on the last word of each line, are choices specific to this product rather than a default fade."
+        }
+      },
+      "last_third": "In 003.png the loop timeline settles on all five numbered steps with 'Ship' in violet italic. The word caption lands on 'No name yet.' with a clear end beat. The terminal zoom ends cropped at the frame edges.",
+      "last_third_at": "003.png",
+      "saw": "Three contact sheets with twelve rows on near-black, with serif display type, mono labels and a soft violet glow. They cover a checklist, an eased counter (0, 24, 35, 39, 41), a day chip, an end question, a hook title, a lower third, a name reveal, a quote card, a real terminal-log zoom, a before/after split, a numbered loop timeline and a swapping word caption.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 4,
+        "phone_readability": 2,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    }
+  },
+  "judge": "opus",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 54.187
+  },
+  "modality": "frames",
+  "model": "claude-opus-5-5",
+  "pack_id": "run-motion-ef762282",
+  "pack_sha256": "3f2bde08223f419495cc68d3eae7c850e4b7e1a90dfe822d1c9df25fbd745d4c",
+  "ranking": [
+    "E",
+    "C",
+    "A",
+    "D",
+    "B"
+  ],
+  "run_id": "judge-20261120T043800Z-891e0f"
+}

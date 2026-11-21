@@ -1,0 +1,222 @@
+{
+  "family": "google",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hey everyone, welcome back to Day 3 of our build in public series!",
+          "note": "Capped at 2 for a throat-clearing welcome opener that assumes returning viewers and fails to tell a scrolling stranger who is speaking, what happened, or why to keep listening."
+        },
+        "pacing_structure": {
+          "at": "Tomorrow is Day 4, and we will show you how the canvas fits in.",
+          "note": "After turning at 'Now it is part of what we ship.', the middle stalls in generic three-word slogans and corporate filler, and the ending fades into 'Follow along, and let us know what you think in the comments.' instead of a real stake."
+        },
+        "phone_readability": {
+          "at": "Today, our canvas moved from a private test app into the product.",
+          "note": "Most lines are short and easy to say in one breath, with one clear defect when spoken aloud: the 15-word corporate sentence about 'delivering value to our customers every single day' sounds stiff and scripted."
+        },
+        "truthful_proof": {
+          "at": "It is light. It is focused. It is simple.",
+          "note": "Capped at 2 because the script asserts broad product qualities and daily customer value without a single number, artifact, named detail, or concrete example."
+        },
+        "visual_continuity": {
+          "at": "If it ever gets heavy, we will cut it back.",
+          "note": "Omits the requested shot plan altogether, and the join from this plain restraint line into 'At our company, we are passionate about delivering value to our customers every single day.' breaks tone with removable boilerplate."
+        },
+        "voice": {
+          "at": "At our company, we are passionate about delivering value to our customers every single day.",
+          "note": "Capped at 2 because the three-part benefit list ('It is light. It is focused. It is simple.'), interchangeable corporate mission line, and social CTA erase any recognizable founder perspective."
+        }
+      },
+      "last_third": "The final third drops into corporate mission boilerplate and closes with a standard plea to follow along and leave comments rather than a concrete stake.",
+      "last_third_at": "Follow along, and let us know what you think in the comments.",
+      "saw": "A seven-paragraph spoken script of 112 words with no shot plan that welcomes viewers back to Day 3, states a private test canvas moved into the product, lists three generic traits, adds a corporate value statement, and asks viewers to follow and comment for Day 4.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Stop scrolling, because this is something every founder needs to hear.",
+          "note": "Uses the stock 'Stop scrolling' hook (capping at 2) and gives zero indication of who is speaking or what happened, causing a scrolling stranger to swipe past."
+        },
+        "pacing_structure": {
+          "at": "Tomorrow, we'll share the next step, so come back and see what happens.",
+          "note": "Has no real setup or turn because no specific event ever occurs, and ends with an empty plea to come back for 'the next step' when no first step was named."
+        },
+        "phone_readability": {
+          "at": "Don't overcomplicate things, and always stay focused on what really matters.",
+          "note": "Although the clauses are short enough to speak easily, stock abstractions like 'something bigger' and 'what really matters' give a listener nothing concrete to follow by ear."
+        },
+        "truthful_proof": {
+          "at": "Sometimes a tool you made just for yourself ends up becoming something bigger.",
+          "note": "Contains no facts, names, numbers, or even the actual canvas decision from the brief, replacing concrete events with vague truisms."
+        },
+        "visual_continuity": {
+          "at": "Building is a journey, and every day is a chance to learn.",
+          "note": "Includes no shot plan and jumps from hypothetical product advice into disconnected motivational slogans that could be removed without leaving any gap."
+        },
+        "voice": {
+          "at": "Trust the process, stay consistent, and keep showing up.",
+          "note": "Reads as interchangeable motivational-feed clichés rather than a recognizable person building a real company."
+        }
+      },
+      "last_third": "The final third strings together generic motivational slogans and fades directly into a plea to come back tomorrow with no named event, date, or stake.",
+      "last_third_at": "Tomorrow, we'll share the next step, so come back and see what happens.",
+      "saw": "A four-paragraph spoken script of 95 words with no shot plan that opens with a command to stop scrolling, offers general advice about keeping internal tools simple and trusting the process, and invites viewers back tomorrow without naming Day 3 or the canvas.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Day 3: the app we built just to test things is now part of our product.",
+          "note": "Plainly states the Day 3 event without hype, with one clear defect for a stranger: 'we' and 'our product' are never identified here or anywhere else in the script."
+        },
+        "pacing_structure": {
+          "at": "But it turned out to be useful, so today we moved it into the real product.",
+          "note": "Turns cleanly from private experiment to customer constraint and lands on a dated, falsifiable commitment ('Tomorrow, on Day 4, I'll measure how fast it opens and show you the number.') without a plea, lacking only shot-level timing."
+        },
+        "phone_readability": {
+          "at": "We never planned to sell it. It was a place to try ideas.",
+          "note": "Short, plain sentences are effortless to speak in one breath and follow by ear, with only a minor written-label colon in 'Day 3:' at the start."
+        },
+        "truthful_proof": {
+          "at": "So today I started cutting back what it loads, to keep it small.",
+          "note": "Grounds its claims in modest actions rather than hype, with one defect: it supplies no concrete metric, artifact, or named detail today, leaving 'what it loads' unspecified until tomorrow's test."
+        },
+        "visual_continuity": {
+          "at": "Customers will use it now, so it has to stay light and fast.",
+          "note": "The spoken chain from moving the canvas into the product to cutting back what it loads holds one calm thread, but the item omits the required shot plan and repeats 'just to test things' in 'a place to try ideas'."
+        },
+        "voice": {
+          "at": "We can't let it get heavy with extra features.",
+          "note": "Sounds like a disciplined maker shifting naturally to 'I started cutting back what it loads', though neutral phrasing like 'It was a place to try ideas' and 'turned out to be useful' stays somewhat generic."
+        }
+      },
+      "last_third": "The final third moves from trimming what the canvas loads today to a specific, dated Day 4 commitment to measure its open time and show the number, avoiding any plea to watch.",
+      "last_third_at": "Tomorrow, on Day 4, I'll measure how fast it opens and show you the number.",
+      "saw": "A five-paragraph first-person spoken script of 103 words with no shot plan that explains on Day 3 how an internal drawing canvas became part of the product, notes the speaker started trimming what it loads, and commits to measuring and showing its open speed on Day 4.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 3,
+        "visual_continuity": 3,
+        "voice": 3
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Our test app became the product.",
+          "note": "Opens directly on a crisp six-word hook paired with the canvas on screen; minor note: a stranger learns who 'Our' is in sentence two ('We're three friends building an AI business in public.') and 'Day 3' sits only in frontmatter."
+        },
+        "pacing_structure": {
+          "at": "That same day, we reversed it.",
+          "note": "Paces a tight 35-second setup, a 0:12 reversal turn, and a 0:30 dogfooding stake ('Tomorrow it matters more, because we use this canvas to market ourselves too.') with a hard cut at 0:35; minor note: 'Tomorrow it matters more' leaves tomorrow's concrete action unspecified."
+        },
+        "phone_readability": {
+          "at": "Not only code for sites.",
+          "note": "Short 3-to-14-word lines are easy to say in single breaths, with the minor note that 'Not only code for sites.' is elliptical by ear to a stranger unfamiliar with their prior scope."
+        },
+        "truthful_proof": {
+          "at": "3. Tight phone shot of decision log entry D11 on the laptop screen showing the reversal, held steady for two seconds.",
+          "note": "Backs the reversal with a specific dated record (D11) filmed on screen plus a real-time canvas interaction; minor note: 'become lightweight' and 'we use this canvas to market ourselves too' have no shown metric or finished example yet."
+        },
+        "visual_continuity": {
+          "at": "And it has to do everything a business needs to market itself.",
+          "note": "Provides a coherent 0:00-0:35 shot-and-cut plan, but in the script the immediate join from 'So it has to become lightweight.' to doing 'everything a business needs to market itself. Websites, video, 3D.' pulls in opposite directions without explanation, and the same-day reversal is stated twice."
+        },
+        "voice": {
+          "at": "We wrote that rule and reversed it the same day, in the same decision log.",
+          "note": "Candid, recognizable builder voice owning a same-day flip-flop without spin; minor note: 'do everything a business needs to market itself' briefly broadens into sweeping product pitch."
+        }
+      },
+      "last_third": "The final third specifies pre-post redaction checks around decision log entry D11 and a five-shot vertical workspace shot list ending on the laptop and hands for the closing dogfooding-stakes line rather than a call to action.",
+      "last_third_at": "5. Laptop and hands for the closing stakes line.",
+      "saw": "A production document with YAML metadata, hook, 97-word spoken script and ending, 35-second cut timings, on-screen captions, privacy checks, and a five-shot vertical laptop shot list documenting a same-day decision-log reversal that turned a private test canvas into part of an AI business product.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 3,
+        "voice": 4
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "This tiny canvas just became the most game-changing part of our product.",
+          "note": "Names the canvas and product, but omits who is talking and leads with 'the most game-changing', reading like promotional hype rather than a credible reason for a stranger to keep listening."
+        },
+        "pacing_structure": {
+          "at": "Then we saw what it could really do, and everything changed.",
+          "note": "Pivots on a vague cliché turn into five consecutive boasts and ends on hollow cliffhanger hype ('What comes after that is bigger than anything we have shown so far.') with no date or concrete stake."
+        },
+        "phone_readability": {
+          "at": "Lighter, faster and smoother than anything else out there, honestly the best solution on the market.",
+          "note": "Reads aloud like a breathless 16-word infomercial fragment packed with stacked comparatives rather than plain spoken conversation."
+        },
+        "truthful_proof": {
+          "at": "honestly the best solution on the market.",
+          "note": "Capped at 2 for unbacked superlatives and promises ('game-changing', 'revolutionary', 'I promise you will not believe the difference') and scored 1 because unsupported market-superiority claims actively mislead."
+        },
+        "visual_continuity": {
+          "at": "Now it lives inside the product, and it is revolutionary.",
+          "note": "Contains no shot plan and stacks repetitive hype sentences ('everything changed', 'it is revolutionary', 'completely transform how you work') that could be removed without leaving a narrative gap."
+        },
+        "voice": {
+          "at": "This will completely transform how you work.",
+          "note": "Uses interchangeable launch-copy hyperbole rather than the plain, recognizable voice of an actual maker."
+        }
+      },
+      "last_third": "The final third piles on an unbacked speed promise ('I promise you will not believe the difference') and fades into a vague cliffhanger teaser with no date, measurement, or real stake.",
+      "last_third_at": "What comes after that is bigger than anything we have shown so far.",
+      "saw": "A single-paragraph spoken script of 106 words with no shot plan that calls the private test canvas 'game-changing' and 'revolutionary', claims it is the fastest and best solution on the market with zero bloat, and promises unbelievable speed and something bigger next.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    }
+  },
+  "judge": "carbon",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 318.833
+  },
+  "modality": "text",
+  "model": "gemini-4-carbon-high",
+  "pack_id": "run-script-af3eb345",
+  "pack_sha256": "aa408b4da5d9334a9493cb80a7915a6e075a2d2b875142d381f5063ac7d2a2fa",
+  "ranking": [
+    "D",
+    "C",
+    "A",
+    "E",
+    "B"
+  ],
+  "run_id": "judge-20261120T044214Z-9651a5"
+}

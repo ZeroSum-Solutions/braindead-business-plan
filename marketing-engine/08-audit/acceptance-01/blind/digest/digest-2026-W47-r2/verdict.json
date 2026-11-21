@@ -1,0 +1,101 @@
+{
+  "candidate_sha256": "fa545429d7a34a9368b31aa67f81c62fe8e6ef95f838a9c1e9f6007a98ea60c7",
+  "checked_at": "2026-11-19T12:17:25.305Z",
+  "failures": [
+    "carbon: mean 3.6667 is below 4.4",
+    "carbon: dimension below 4: truthful_proof, phone_readability",
+    "grok: mean 4.0 is below 4.4",
+    "grok: dimension below 4: truthful_proof, phone_readability",
+    "opus: mean 4.0 is below 4.4",
+    "opus: dimension below 4: phone_readability",
+    "only 0 family(ies) passed; at least 3 are needed"
+  ],
+  "families_passed": [],
+  "judges": {
+    "carbon": {
+      "candidate_dimensions": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 3,
+        "truthful_proof": 3,
+        "visual_continuity": 4,
+        "voice": 4
+      },
+      "candidate_mean": 3.6667,
+      "failures": [
+        "mean 3.6667 is below 4.4",
+        "dimension below 4: truthful_proof, phone_readability"
+      ],
+      "family": "google",
+      "passed": false,
+      "scores_by_role": {
+        "candidate": 3.6667,
+        "comparison": 2.3333,
+        "slop-1": 1.6667,
+        "slop-2": 1.1667,
+        "slop-3": 1.5
+      }
+    },
+    "grok": {
+      "candidate_dimensions": {
+        "opening_clarity": 5,
+        "pacing_structure": 4,
+        "phone_readability": 3,
+        "truthful_proof": 3,
+        "visual_continuity": 4,
+        "voice": 5
+      },
+      "candidate_mean": 4.0,
+      "failures": [
+        "mean 4.0 is below 4.4",
+        "dimension below 4: truthful_proof, phone_readability"
+      ],
+      "family": "xai",
+      "passed": false,
+      "scores_by_role": {
+        "candidate": 4.0,
+        "comparison": 3.6667,
+        "slop-1": 2.3333,
+        "slop-2": 1.6667,
+        "slop-3": 2.0
+      }
+    },
+    "opus": {
+      "candidate_dimensions": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 3,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 5
+      },
+      "candidate_mean": 4.0,
+      "failures": [
+        "mean 4.0 is below 4.4",
+        "dimension below 4: phone_readability"
+      ],
+      "family": "anthropic",
+      "passed": false,
+      "scores_by_role": {
+        "candidate": 4.0,
+        "comparison": 3.1667,
+        "slop-1": 1.8333,
+        "slop-2": 1.6667,
+        "slop-3": 1.8333
+      }
+    }
+  },
+  "modality": "text",
+  "pack": "08-audit/acceptance-01/blind/digest/digest-2026-W47-r2/pack",
+  "pack_id": "run-digest-5554235e",
+  "passed": false,
+  "rule": {
+    "cites": "a position (timestamp, line or frame) per dimension and one observation from the last third",
+    "dimension_min": 4,
+    "forced_choice": "candidate ranks first and has a strictly higher mean than the matched comparison and every slop control; a tie or a missing score fails",
+    "judge_mean_min": 4.4,
+    "min_families": 3
+  },
+  "subject_id": "digest-2026-W47-r2",
+  "type": "digest"
+}

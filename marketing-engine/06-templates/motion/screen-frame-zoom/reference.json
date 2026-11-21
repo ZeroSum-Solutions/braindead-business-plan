@@ -1,0 +1,38 @@
+{
+  "block": "screen-frame-zoom",
+  "purpose": "Real screen capture (or phone footage) in a frame, highlight box, then zoom to the point. Tagged internal_rehearsal until phone footage arrives.",
+  "duration_s": 4.5,
+  "references": [
+    {
+      "url": "https://60fps.design/shots/capwords-snap-mask-interaction",
+      "what_we_took": "Highlight box drawn on the target, then the frame moves to it",
+      "rights": "60fps: recordings of shipped iOS apps; reference only, link the shot page, no media stored"
+    },
+    {
+      "url": "https://60fps.design/shots/intowallet-onboarding-torch-focus-effect",
+      "what_we_took": "Focus on one region of a screen while the rest recedes",
+      "rights": "60fps: recordings of shipped iOS apps; reference only, link the shot page, no media stored"
+    },
+    {
+      "url": "https://savee.com/devszerosum/boards/zs-agent-business-canvas-refs/",
+      "what_we_took": "Board of the team's own picks (BRIEF.md): dark canvas, hairline rules, one violet accent, serif display against mono labels",
+      "rights": "Team-curated Savee board; reference only, no media stored"
+    },
+    {
+      "url": "https://hyperframes.heygen.com",
+      "what_we_took": "Render contract: seekable paused GSAP timeline, sub-composition mounting, composition variables",
+      "rights": "Open-source framework, Apache licence"
+    }
+  ],
+  "craft_sources": [
+    {
+      "name": "motion-craft skill",
+      "what_we_took": "Easing and duration bands: ease-out on arrivals, ease-in-out for movement, ease-in only on exits, no tween over 1.4 s"
+    },
+    {
+      "name": "rise-motion skill",
+      "what_we_took": "Five-frame check at 0/25/50/75/100 percent and the ten-point craft checklist"
+    }
+  ],
+  "notes": "Reference pages are linked, not copied. The 60fps shots are recordings of shipped apps and stay reference only."
+}

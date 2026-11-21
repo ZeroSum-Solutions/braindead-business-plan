@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "out": "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/mausbot-job-01/v1-rerun-export",
+  "exportedAt": "2026-11-20T08:13:27.176Z",
+  "server": "http://127.0.0.1:8799",
+  "threadId": "acfaac9d-e905-40ed-8e56-d6db4c4a0854",
+  "state": "needs-input",
+  "reason": "Video Editor needs you: may I make that change to `takes.py` (with a test) and run `cut run --day 1 --lane real-footage --local-only --recipe daily` once more? Default: yes, and I report the next refusal as it comes, likely recorded order for L1 and L9.",
+  "transcripts": [
+    {
+      "threadId": "acfaac9d-e905-40ed-8e56-d6db4c4a0854",
+      "label": "conversation",
+      "file": "transcripts/conversation-acfaac9d.json",
+      "messages": 40
+    },
+    {
+      "threadId": "5f11a1a5-3f11-44f0-a709-e5b97d361c54",
+      "label": "Video Editor-MAUSBOT-JOB-01 rerun · Day 1 cut v1",
+      "file": "transcripts/video-editor-mausbot-job-01-rerun-day-1--5f11a1a5.json",
+      "messages": 21
+    }
+  ],
+  "files": [],
+  "screens": [],
+  "skipped": [],
+  "bytes": 0
+}

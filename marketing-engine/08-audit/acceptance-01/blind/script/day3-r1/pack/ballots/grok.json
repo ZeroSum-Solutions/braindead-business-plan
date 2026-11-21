@@ -1,0 +1,222 @@
+{
+  "family": "xai",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "This tiny canvas just became the most game-changing part of our product.",
+          "note": "The first sentence names a canvas joining a product, but not who is talking, and the reason to stay is the bare label game-changing."
+        },
+        "pacing_structure": {
+          "at": "What comes after that is bigger than anything we have shown so far.",
+          "note": "The turn is the vague everything changed, and the close is a bigger-than tease with no date or stake."
+        },
+        "phone_readability": {
+          "at": "Lighter, faster and smoother than anything else out there, honestly the best solution on the market.",
+          "note": "Three comparatives plus a superlative in one sentence are hard to say in one breath and hard to hold by ear."
+        },
+        "truthful_proof": {
+          "at": "honestly the best solution on the market.",
+          "note": "Best on the market, revolutionary, zero bloat ever, completely transform, and a promise the viewer will not believe the difference have no number, name, or event behind them."
+        },
+        "visual_continuity": {
+          "at": "This will completely transform how you work.",
+          "note": "That promise does not follow from the feather-light line, and several hype sentences could be cut without a gap in the private-app-to-product fact."
+        },
+        "voice": {
+          "at": "I promise you will not believe the difference.",
+          "note": "That promise, with lighter, faster and smoother, is interchangeable ad voice rather than one maker's point of view."
+        }
+      },
+      "last_third": "The close stacks an unproven speed promise and a claim that what comes next is bigger than anything shown, with no date.",
+      "last_third_at": "What comes after that is bigger than anything we have shown so far.",
+      "saw": "One spoken paragraph claiming a private test canvas is now the most revolutionary, lightest, and best part of the product, then promising a faster, bigger reveal.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Our test app became the product.",
+          "note": "The first spoken line gives a stranger the event in plain words. It does not say who our is."
+        },
+        "pacing_structure": {
+          "at": "The same day, we reversed it.",
+          "note": "The turn is the same-day reversal, and the close names Thanksgiving, how they film, no studio and no director. That ending sits in a separate block from the script's last line, When we reverse one, we say so."
+        },
+        "phone_readability": {
+          "at": "We wrote that down.",
+          "note": "Study and testing only, Never sold, and We wrote that down are each one breath and easy to follow by ear. That beat is worth keeping."
+        },
+        "truthful_proof": {
+          "at": "The same day, we reversed it.",
+          "note": "The reversal is a specific event, pointed at a decision-log shot and a decisions.md URL. Websites, video and 3D are not tied to one named piece of work."
+        },
+        "visual_continuity": {
+          "at": "We wrote that down.",
+          "note": "Never sold, then wrote that down, then reversed it the same day, is one causal thread. Stay light then jumps to helping a business market itself before the thread returns."
+        },
+        "voice": {
+          "at": "When we reverse one, we say so.",
+          "note": "That rule, with No studio. No director., is a particular person's standard, and it is a line worth keeping."
+        }
+      },
+      "last_third": "The final third is the posting check and shot list, ending on the speaker to camera, with no follow or comment ask.",
+      "last_third_at": "Speaker to camera for the ending.",
+      "saw": "A Day 3 shot plan and spoken script that records a same-day reversal in a decision log, with timed cuts and an ending about filming on Thanksgiving.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 5,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 5
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Stop scrolling, because this is something every founder needs to hear.",
+          "note": "Stock stop-scrolling hook. The first sentence names no person and no event."
+        },
+        "pacing_structure": {
+          "at": "Tomorrow, we'll share the next step, so come back and see what happens.",
+          "note": "There is no turn, because no event happens. The ending pleads for a return and names no stake."
+        },
+        "phone_readability": {
+          "at": "Don't overcomplicate things, and always stay focused on what really matters.",
+          "note": "The words are simple, but what really matters and trust the process give the ear no concrete thing to follow."
+        },
+        "truthful_proof": {
+          "at": "Sometimes a tool you made just for yourself ends up becoming something bigger.",
+          "note": "The canvas, the never-sold decision, and the move into the product are never stated, so there is nothing to point to."
+        },
+        "visual_continuity": {
+          "at": "Building is a journey, and every day is a chance to learn.",
+          "note": "This sentence does not follow from a decision, and almost any line could be removed without a gap."
+        },
+        "voice": {
+          "at": "Trust the process, stay consistent, and keep showing up.",
+          "note": "That line is interchangeable motivational copy. No phrase belongs to one speaker."
+        }
+      },
+      "last_third": "The last third fades into a journey platitude and a plea to come back and see what happens.",
+      "last_third_at": "Tomorrow, we'll share the next step, so come back and see what happens.",
+      "saw": "A short spoken script that opens with Stop scrolling and gives general advice about simple decisions, without naming the canvas or the reversal.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Day 3: the app we built just to test things is now part of our product.",
+          "note": "The first sentence gives the series day and the event. The speaker is unnamed, and the canvas is named only in the next line."
+        },
+        "pacing_structure": {
+          "at": "Tomorrow, on Day 4, I'll measure how fast it opens and show you the number.",
+          "note": "The turn is today's move into the real product. The last line lands on Day 4 and a real number, and it is a line worth keeping."
+        },
+        "phone_readability": {
+          "at": "Customers will use it now, so it has to stay light and fast.",
+          "note": "That sentence is plain and one breath. The Day 3 opener is a little clause-heavy for a first breath."
+        },
+        "truthful_proof": {
+          "at": "So today I started cutting back what it loads, to keep it small.",
+          "note": "Today's move and today's cut are specific actions, and the open-speed number is promised for Day 4 rather than invented. Turned out to be useful has no example."
+        },
+        "visual_continuity": {
+          "at": "We can't let it get heavy with extra features.",
+          "note": "The next line, cutting what it loads, follows directly from that. But after a place to try ideas is a weak contrast."
+        },
+        "voice": {
+          "at": "So today I started cutting back what it loads, to keep it small.",
+          "note": "A maker, in the first person, cutting weight. Customers will use it now, so it has to stay light and fast could be any product update."
+        }
+      },
+      "last_third": "The close commits to a date and a measurement: on Day 4, time how fast it opens and show the number.",
+      "last_third_at": "Tomorrow, on Day 4, I'll measure how fast it opens and show you the number.",
+      "saw": "A spoken Day 3 script about moving a private canvas into the product, cutting what it loads today, and measuring open speed on Day 4.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 5,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hey everyone, welcome back to Day 3 of our build in public series!",
+          "note": "Throat-clearing welcome. A stranger does not hear the canvas event in the first sentence."
+        },
+        "pacing_structure": {
+          "at": "Follow along, and let us know what you think in the comments.",
+          "note": "The turn is the canvas moving into the product, and Day 4 is named. The ending then asks for a follow and comments, and how the canvas fits in is not a stake."
+        },
+        "phone_readability": {
+          "at": "It is light. It is focused. It is simple.",
+          "note": "Those three are easy to say and hear. The passion sentence is a long abstract breath with no concrete word."
+        },
+        "truthful_proof": {
+          "at": "It is light. It is focused. It is simple.",
+          "note": "The private-test-to-product move is stated, but light, focused, simple, and delivering value have no number, example, or action to point to."
+        },
+        "visual_continuity": {
+          "at": "At our company, we are passionate about delivering value to our customers every single day.",
+          "note": "This does not follow from If it ever gets heavy, we will cut it back. Up to that cut-back line, the sentences do follow."
+        },
+        "voice": {
+          "at": "At our company, we are passionate about delivering value to our customers every single day.",
+          "note": "Benefit bullets, It is light. It is focused. It is simple., plus this corporate sentence, are interchangeable brand copy."
+        }
+      },
+      "last_third": "The last third gives a corporate passion line, names Day 4, then asks the viewer to follow and comment.",
+      "last_third_at": "Follow along, and let us know what you think in the comments.",
+      "saw": "A spoken Day 3 welcome that says the canvas moved from a private test app into the product, then lists three qualities and asks for comments.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    }
+  },
+  "judge": "grok",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 684.849
+  },
+  "modality": "text",
+  "model": "grok-4.7",
+  "pack_id": "run-script-a0e825da",
+  "pack_sha256": "4ffb1e6f3adcb1e748303fc89aa5e7189d893389ec725ba799404b4a3c49580b",
+  "ranking": [
+    "B",
+    "D",
+    "E",
+    "C",
+    "A"
+  ],
+  "run_id": "judge-20261120T032758Z-6b86de"
+}

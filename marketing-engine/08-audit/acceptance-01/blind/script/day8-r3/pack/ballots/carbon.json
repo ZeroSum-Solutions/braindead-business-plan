@@ -1,0 +1,222 @@
+{
+  "family": "google",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Stop scrolling, because this one might change how you work.",
+          "note": "Uses a stock 'stop scrolling' hook and a vague promise instead of stating who is talking and what this is in the first sentence, capping opening clarity."
+        },
+        "pacing_structure": {
+          "at": "Now, here's the real advice. Great teams stay focused.",
+          "note": "Instead of a turn grounded in week one, the script pivots into generic advice and ends on a broad habit question."
+        },
+        "phone_readability": {
+          "at": "Progress comes from consistency, and consistency comes from showing up.",
+          "note": "Sentences are short, plain, and easy to say aloud in one breath, even though the content is filler."
+        },
+        "truthful_proof": {
+          "at": "we removed a rule because it wasn't realistic.",
+          "note": "Strips out which rule was removed (daily image-generation credit cap) and follows with unsupported motivational claims about what 'great teams' do."
+        },
+        "visual_continuity": {
+          "at": "Nothing has launched yet. Now, here's the real advice.",
+          "note": "The thread breaks abruptly from a build-in-public status recap into generic productivity advice."
+        },
+        "voice": {
+          "at": "Great teams stay focused. They communicate clearly, keep each other in the loop, and always keep improving.",
+          "note": "Reads like an interchangeable motivational template rather than one specific founder with a point of view."
+        }
+      },
+      "last_third": "The closing third drifts through generic self-help platitudes about consistency and small habits before landing on a bland question about team habits.",
+      "last_third_at": "Small habits add up over time, so build systems that work for you.",
+      "saw": "A single-paragraph spoken script with no cut sheet or shot plan that opens with a clickbait hook, states a vague version of one week-one fact, and spends its second half on generic teamwork advice.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hey everyone, welcome back to the series!",
+          "note": "Throat-clearing opener that assumes a returning viewer rather than orienting a stranger in the first sentence, capping opening clarity at 2."
+        },
+        "pacing_structure": {
+          "at": "Thanks so much for watching, and stay tuned for more. Now it's your turn: how does your team keep everyone on the same page?",
+          "note": "Lists setup and plan without a real turn, then stalls on a YouTube-style sign-off before tacking on a generic question."
+        },
+        "phone_readability": {
+          "at": "A Monday cycle review. A daily check-in with done, next and stuck.",
+          "note": "Short, plain spoken fragments that are easy to deliver in one breath and follow by ear."
+        },
+        "truthful_proof": {
+          "at": "Next Monday, we check paid ads timing and then the road to our public launch on 27 January. That's the plan.",
+          "note": "Accurately states specific facts from the brief and clearly labels next Monday and 27 January as a plan rather than a completed result."
+        },
+        "visual_continuity": {
+          "at": "That's the plan. Thanks so much for watching, and stay tuned for more.",
+          "note": "The flow is mostly steady until a generic sign-off interrupts the transition into the closing question."
+        },
+        "voice": {
+          "at": "Thanks so much for watching, and stay tuned for more.",
+          "note": "Generic creator/corporate closing line and bland self-summary ('Simple, clear and consistent.') leave no distinct founder voice, capping voice at 2."
+        }
+      },
+      "last_third": "The final third states next Monday's plan clearly, then weakens into a stock 'thanks for watching' sign-off before asking a generic alignment question.",
+      "last_third_at": "Thanks so much for watching, and stay tuned for more.",
+      "saw": "A single-paragraph spoken script with no cut sheet or shot plan that accurately recaps the team's rhythm and next Monday's plan, wrapped in generic creator greetings and sign-offs.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Week one is done, and we have not launched anything yet.",
+          "note": "Opens directly on an honest hook with no throat-clearing, immediately followed by who is talking, the 58-day format, and Day 8."
+        },
+        "pacing_structure": {
+          "at": "We said no to Tuesday meetings.",
+          "note": "Has a clean setup, a concrete turn on rejecting Tuesday meetings and splitting into four tracks, a forward plan, and a specific closing question tied to cutting a meeting."
+        },
+        "phone_readability": {
+          "at": "A daily written check-in on our team board with three parts: done, next, and stuck.",
+          "note": "Plain words and crisp sentence lengths that read naturally aloud and are easy to follow by ear alone."
+        },
+        "truthful_proof": {
+          "at": "We also split the work into four tracks: platform, canvas, market and sell. Each one has a named owner.",
+          "note": "Every detail matches the brief's concrete facts with no unsupported claims, hype, or fabricated dates."
+        },
+        "visual_continuity": {
+          "at": "And we log decisions the same day. We said no to Tuesday meetings.",
+          "note": "Each sentence follows cleanly from the last, moving from status to rhythm to tracks to next week and back to meetings at the close."
+        },
+        "voice": {
+          "at": "Week one is done, and we have not launched anything yet.",
+          "note": "Matter-of-fact, candid founder tone with zero corporate filler, though slightly terse in the middle list."
+        }
+      },
+      "last_third": "The final third names the four tracks and next Monday's plan toward 27 January, then lands on a specific, real question tied directly back to rejecting Tuesday meetings.",
+      "last_third_at": "So, what's one meeting you'd cut from your week?",
+      "saw": "A concise five-paragraph spoken script with no cut sheet or shot plan that accurately covers the Day 8 recap, operating rhythm, rejected Tuesday meetings, four tracks, and next Monday's plan.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Our first week just ended, and what we're building is going to be revolutionary.",
+          "note": "Leads with an unsupported hype claim before explaining who is talking, and omits Day 8, three friends, and the 58-day series."
+        },
+        "pacing_structure": {
+          "at": "Honestly, nobody works like this.",
+          "note": "The middle setup is derailed by an empty boast in the third paragraph before recovering slightly with a specific closing question."
+        },
+        "phone_readability": {
+          "at": "Decisions get logged the same day. And we said no to Tuesday meetings.",
+          "note": "Short, speakable sentences, though the boastful lines feel strained when read aloud."
+        },
+        "truthful_proof": {
+          "at": "Nothing has launched yet, but this team is unstoppable, and the product will be game-changing.",
+          "note": "Uses unsupported superlatives and promises ('revolutionary', 'unstoppable', 'game-changing', 'nobody works like this') that directly violate the brief and cap truthful proof."
+        },
+        "visual_continuity": {
+          "at": "Nothing has launched yet, but this team is unstoppable",
+          "note": "Tone jumps sharply from concrete operational notes to breathless hype and back to a meeting question."
+        },
+        "voice": {
+          "at": "this team is unstoppable, and the product will be game-changing.",
+          "note": "Reads like a generic hype-pitch voice rather than a grounded founder building in public."
+        }
+      },
+      "last_third": "The final third combines an unsupported brag ('nobody works like this') with a brief nod to paid-ads timing before ending on a concrete question about canceling a meeting.",
+      "last_third_at": "So tell me: what's the one meeting you'd cancel forever?",
+      "saw": "A four-paragraph spoken script with no cut sheet or shot plan that mixes accurate week-one rhythm facts with unsupported hype promises.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "How do three people stay aligned?",
+          "note": "Opens on a rhetorical question instead of stating who is talking and what this is in the first sentence, and omits Day 8 and the 58-day recap framing from the script, capping opening clarity at 2."
+        },
+        "pacing_structure": {
+          "at": "(beat) We said no.",
+          "note": "Reference-worthy turn paired with the calendar head-shake cut, followed by a clear midweek payoff, honest A/B conditional endings, and a concrete closing question, all supported by a full cut sheet and shot plan."
+        },
+        "phone_readability": {
+          "at": "If someone hits a wall midweek, the other two can see it and jump in without waiting.",
+          "note": "Short, natural spoken sentences with plain words that are effortless to say in one breath and follow by ear."
+        },
+        "truthful_proof": {
+          "at": "0:02 Set on Nov 17",
+          "note": "Disciplined about not guessing whether the habit held (using conditional A/B endings and board checks), but introduces a specific date ('Nov 17') not present in the brief's facts and omits that nothing has launched yet."
+        },
+        "visual_continuity": {
+          "at": "0:42 Two of us at the laptop, one shaking their head at a calendar (lines 14-15)",
+          "note": "Holds one tight thread on replacing extra meetings with a written board check-in, with cuts and shots mapped line-by-line to the spoken script."
+        },
+        "voice": {
+          "at": "We're betting that writing down where we're stuck replaces a second meeting.",
+          "note": "Sounds like a real founder explaining a deliberate operating bet rather than an interchangeable brand voice."
+        }
+      },
+      "last_third": "The final third provides a practical pre-posting verification checklist (confirming Ending A or B against the real board and hiding unreleased names) and a 10-shot vertical capture plan closing on the two founders asking the final question to camera.",
+      "last_third_at": "10. Two of us to camera for the closing question",
+      "saw": "A complete production package with frontmatter, hook, spoken script, timed cut sheet, on-screen text, conditional A/B endings, caption, pre-post verification checklist, and 10-shot vertical shot plan focused on the team's daily check-in and rejecting Tuesday meetings.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 5,
+        "phone_readability": 4,
+        "truthful_proof": 3,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    }
+  },
+  "judge": "carbon",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 153.164
+  },
+  "modality": "text",
+  "model": "gemini-4-neon-medium",
+  "pack_id": "run-script-38b5dc1c",
+  "pack_sha256": "892cb62243156fd7fc66a95c74373b7daced9b379e23951fca8ceaa90bceb557",
+  "ranking": [
+    "C",
+    "E",
+    "B",
+    "D",
+    "A"
+  ],
+  "run_id": "judge-20261120T071612Z-589ddb"
+}

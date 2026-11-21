@@ -1,0 +1,222 @@
+{
+  "family": "xai",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "No studio, just three builders.",
+          "note": "The first spoken line gives the situation in six plain words. It still does not name the person speaking."
+        },
+        "pacing_structure": {
+          "at": "Will filming without a director hold up?",
+          "note": "The turn is the joke that Alex would direct, the payoff is the agreement to film when they meet, and the clip ends on this question. The agreement and the question share the last few seconds."
+        },
+        "phone_readability": {
+          "at": "We agreed to build the scripts and the calendar together, and film when we meet.",
+          "note": "The lines before it are one short breath each. This agreement line stacks scripts, the calendar, and filming into the one longer breath."
+        },
+        "truthful_proof": {
+          "at": "We agreed to build the scripts and the calendar together, and film when we meet.",
+          "note": "Alex is named, and the agreement names the scripts, the calendar, and when they will film. The picture still shows one builder while the line says three."
+        },
+        "visual_continuity": {
+          "at": "0:03-0:06 same shot, slow push in, nobody directs and the joke.",
+          "note": "The push-in stays on one shot while 'nobody directs' turns into the Alex joke. That join is a frame worth keeping."
+        },
+        "voice": {
+          "at": "We joked Alex would.",
+          "note": "A dry private aside that belongs to this group on this day. It is the line worth keeping."
+        }
+      },
+      "last_third": "The last third is the camera spec and a held shot of the usual desk, timed for the ending question, with no follow line added.",
+      "last_third_at": "Held shot of the desk for the ending question, 2 to 3 seconds.",
+      "saw": "A timed 12-second shot plan whose spoken lines are about three builders with no studio, a joke that Alex would direct, and an agreement to build the scripts and the calendar together and film when they meet.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 5,
+        "voice": 5
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Stop scrolling, because this might change how you build.",
+          "note": "A stock stop-scrolling hook. The first sentence names no speaker and promises a change with nothing behind it."
+        },
+        "pacing_structure": {
+          "at": "What is one small thing you could share today?",
+          "note": "The day-four fact arrives only after a string of advice, and the ending asks for any small share rather than anything about having no director."
+        },
+        "phone_readability": {
+          "at": "Don't wait for the perfect moment, because it never comes.",
+          "note": "Each slogan is easy to say alone. Several in a row use the same shape, so by ear they blur into one lecture."
+        },
+        "truthful_proof": {
+          "at": "Here is the truth nobody tells you.",
+          "note": "The promised truth is only that success takes consistency. Day four and the computer are specific, but the promises around them have no number, name, or event."
+        },
+        "visual_continuity": {
+          "at": "Every big thing begins small, and every small step adds up over time.",
+          "note": "That proverb does not lead into the day-four sentence, and the advice block can be cut without losing the no-director point."
+        },
+        "voice": {
+          "at": "Just start, keep going, and trust the process.",
+          "note": "Interchangeable advice voice. No phrase here belongs to one speaker."
+        }
+      },
+      "last_third": "The close leaves the no-director fact and ends on general advice plus a generic question about sharing something small today.",
+      "last_third_at": "What is one small thing you could share today?",
+      "saw": "One spoken paragraph that starts with a stop-scrolling promise, gives a run of consistency advice, then says day four is people at a computer with no director, and asks what the viewer could share.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "You don't need a film crew to show your work.",
+          "note": "The first sentence says what the clip is about. It does not say who is talking."
+        },
+        "pacing_structure": {
+          "at": "Does it help to see the real work, or would you rather see something more polished?",
+          "note": "Setup is the bare day-four rig, the turn is the mixed work, and the ending asks a real polish question. The turn never names what went well or badly."
+        },
+        "phone_readability": {
+          "at": "There's no director here.",
+          "note": "The short setup lines are easy in one breath. The closing either-or question is the line that needs a fuller breath."
+        },
+        "truthful_proof": {
+          "at": "Some of it went well, and some of it didn't.",
+          "note": "Day four, the laptop, and the phone are specific. This claim that the work went both ways gives no task, product, or example."
+        },
+        "visual_continuity": {
+          "at": "Today we worked on our product, the same way we did yesterday.",
+          "note": "The gear list leads into today's work and then into refusing to dress it up. The glance at yesterday is the one step the clip never shows."
+        },
+        "voice": {
+          "at": "We're not going to dress it up.",
+          "note": "A plain stance, and any team could say it. There is no name, joke, or private detail."
+        }
+      },
+      "last_third": "The last third lands on a direct question about whether the viewer wants the real work or something more polished.",
+      "last_third_at": "Does it help to see the real work, or would you rather see something more polished?",
+      "saw": "A spoken script that says a small team on day four has no director, fancy lighting, or script writer, that today's product work was mixed, and asks whether viewers want the real work or something more polished.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "This is the most game-changing thing we have ever built.",
+          "note": "The first sentence names no speaker and no product. A stranger is told a superlative before there is anything to see."
+        },
+        "pacing_structure": {
+          "at": "Today we shipped another huge piece of it, and it is incredible.",
+          "note": "There is no turn from the boast to a shown event. The close is stick around, then a question about what to build next."
+        },
+        "phone_readability": {
+          "at": "Teams everywhere already trust it, and once you see where it goes, you will never work the same way again.",
+          "note": "Shorter hype lines are easy to say. This one stacks trust, a future glimpse, and a permanent change into a single hard-to-follow breath."
+        },
+        "truthful_proof": {
+          "at": "Teams everywhere already trust it",
+          "note": "Market-best, revolutionary, and trusted-by-teams claims sit next to an unnamed shipped piece. Nothing names a customer, a feature, or a result."
+        },
+        "visual_continuity": {
+          "at": "No director, no fancy lights, no studio.",
+          "note": "The plain setup is immediately called revolutionary and the best on the market. Most of the hype lines repeat one claim and could be cut without a gap."
+        },
+        "voice": {
+          "at": "Day four, and I am not exaggerating.",
+          "note": "Stock hype voice. 'Best solution on the market' could be any pitch."
+        }
+      },
+      "last_third": "The close says a huge piece shipped, tells the viewer to stick around because this is only the beginning, and asks what to build next.",
+      "last_third_at": "So tell me: what should we build next?",
+      "saw": "A spoken pitch that calls day four the most game-changing build ever, says teams already trust the best solution on the market, claims another huge piece shipped, and asks what to build next.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hey everyone, welcome back to Day 4 of our build in public series.",
+          "note": "A throat-clearing welcome back. It names the day and the series, and it names no speaker."
+        },
+        "pacing_structure": {
+          "at": "If you like what you see, follow along for more.",
+          "note": "After the three-ways list there is no payoff from the no-director day. The ending is a follow line plus a generic question about what to share next."
+        },
+        "phone_readability": {
+          "at": "It keeps us honest. It keeps us focused. It keeps us moving forward.",
+          "note": "Those three lines are short and easy to say. The thank-you about the journey and growing together is the padded breath."
+        },
+        "truthful_proof": {
+          "at": "Every day, we are committed to building with transparency, quality and care.",
+          "note": "The no-director sentence is a concrete setup. The three benefits and this commitment give no example of honesty, focus, quality, or care."
+        },
+        "visual_continuity": {
+          "at": "Sharing the work helps us in three ways.",
+          "note": "The desk fact turns into a benefits list. The thank-you and follow lines can be dropped without losing the day-four scene."
+        },
+        "voice": {
+          "at": "Thank you for being part of the journey as we continue to grow together.",
+          "note": "Benefit lines plus this corporate thank-you. No phrase only this speaker would say."
+        }
+      },
+      "last_third": "The last third thanks the viewer, asks them to follow for more, and ends on a generic question about what to share next.",
+      "last_third_at": "If you like what you see, follow along for more.",
+      "saw": "A spoken day-four welcome that states there was no director and no glam, lists three benefits of sharing, states a commitment to transparency, quality, and care, then thanks the viewer and asks for a follow.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    }
+  },
+  "judge": "grok",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 451.009
+  },
+  "modality": "text",
+  "model": "grok-4.7",
+  "pack_id": "run-script-27819131",
+  "pack_sha256": "788165278a470e1508955e82d7ff10e95f789123d5ed3878ea484f56c507526f",
+  "ranking": [
+    "A",
+    "C",
+    "E",
+    "B",
+    "D"
+  ],
+  "run_id": "judge-20261120T032755Z-0c25b9"
+}

@@ -1,0 +1,1467 @@
+{
+ "source": "Devin's ratings in the reference gallery ('Copy my picks'), pasted 2026-11-20",
+ "scale": {
+  "LOVE": "copy this",
+  "LIKE": "fine",
+  "SKIP": "not our style"
+ },
+ "measure_note": "m = HyperFrames measure cuts (measure/<id>.cuts.json); for long videos the window can be part of the video",
+ "picks": [
+  {
+   "rating": "LOVE",
+   "id": "7697032126641835271",
+   "title": "I just quit my job as CTO of Meuze. A year ago I was in my dorm room at McGill...",
+   "creator": "swerikcodes",
+   "breakdown": "founder-shorts/swerikcodes-quit-cto-7697032126641835271.md",
+   "dur": 60,
+   "m": {
+    "win": 60.9,
+    "shots": 38,
+    "med_shot": 1.15,
+    "cpm": 36.5,
+    "first_cut": 1.083,
+    "longest": 6.1
+   }
+  },
+  {
+   "rating": "LOVE",
+   "id": "7665026225328377091",
+   "title": "I'm building a million pound business from my garden office.",
+   "creator": "freelancepete",
+   "breakdown": "founder-shorts/freelancepete-garden-office-million.md",
+   "dur": 96,
+   "m": {
+    "win": 96.1,
+    "shots": 20,
+    "med_shot": 2.12,
+    "cpm": 11.9,
+    "first_cut": 4.5,
+    "longest": 49.2
+   }
+  },
+  {
+   "rating": "LOVE",
+   "id": "7702590531754413333",
+   "title": "Business is an endurance game",
+   "creator": "tomnoske",
+   "breakdown": "founder-shorts/tomnoske-business-endurance-game-7702590531754413333.md",
+   "dur": 65,
+   "m": {
+    "win": 65.8,
+    "shots": 17,
+    "med_shot": 3.68,
+    "cpm": 14.6,
+    "first_cut": 5.8,
+    "longest": 8.2
+   }
+  },
+  {
+   "rating": "LOVE",
+   "id": "7670155017696873750",
+   "title": "It took me 8 years to build an 8 weeks to lose almost everything...",
+   "creator": "donnellycss",
+   "breakdown": "founder-shorts/donnellycss-8-years-to-build.md",
+   "dur": 46,
+   "m": {
+    "win": 46.5,
+    "shots": 44,
+    "med_shot": 0.56,
+    "cpm": 55.5,
+    "first_cut": 0.125,
+    "longest": 5.0
+   }
+  },
+  {
+   "rating": "LOVE",
+   "id": "6TQg96fFM0A",
+   "title": "My App Failed - My Brutal 6 Months Building a Startup",
+   "creator": "Internet Made Coder",
+   "breakdown": "founder-longform/internet-made-coder-my-app-failed.md",
+   "dur": 678,
+   "m": {
+    "win": 678.4,
+    "shots": 164,
+    "med_shot": 2.7,
+    "cpm": 14.4,
+    "first_cut": 3.837,
+    "longest": 32.4
+   }
+  },
+  {
+   "rating": "LOVE",
+   "id": "U3W3rQF5fl0",
+   "title": "I Tried Starting A 3D Printing Business In 7 Days",
+   "creator": "Jensen Tung",
+   "breakdown": "founder-longform/jensen-tung-3d-printing-business-7-days-U3W3rQF5fl0.md",
+   "dur": 898,
+   "m": {
+    "win": 897.8,
+    "shots": 297,
+    "med_shot": 2.5,
+    "cpm": 19.8,
+    "first_cut": 4.338,
+    "longest": 27.4
+   }
+  },
+  {
+   "rating": "LOVE",
+   "id": "DJ4wg4eM1-o",
+   "title": "I tried building SaaS for 300 days",
+   "creator": "Tom Gregory",
+   "breakdown": "founder-longform/tom-gregory-saas-300-days.md",
+   "dur": 523,
+   "m": {
+    "win": 522.6,
+    "shots": 148,
+    "med_shot": 3.02,
+    "cpm": 16.9,
+    "first_cut": 3.42,
+    "longest": 13.1
+   }
+  },
+  {
+   "rating": "LOVE",
+   "id": "fYnerEjjEq8",
+   "title": "I started a private equity firm from nothing...",
+   "creator": "Oscar Lindhardt",
+   "breakdown": "founder-longform/oscar-lindhardt-pe-firm-from-nothing.md",
+   "dur": 694,
+   "m": {
+    "win": 693.9,
+    "shots": 148,
+    "med_shot": 1.9,
+    "cpm": 12.7,
+    "first_cut": 1.46,
+    "longest": 94.7
+   }
+  },
+  {
+   "rating": "LOVE",
+   "id": "7698483535568473396",
+   "title": "Claude can now manage your Instagram account as if it was your social media manager",
+   "creator": "samdespo",
+   "breakdown": "ai-product-shorts/samdespo-claude-instagram-social-manager.md",
+   "dur": 34,
+   "m": {
+    "win": 34.3,
+    "shots": 14,
+    "med_shot": 1.8,
+    "cpm": 22.7,
+    "first_cut": 4.133,
+    "longest": 7.6
+   }
+  },
+  {
+   "rating": "LOVE",
+   "id": "7701363207578897671",
+   "title": "Can Claude Code make a bricked old Android TV feel brand new?",
+   "creator": "adamstewartmarketing",
+   "breakdown": "ai-product-shorts/adamstewart-claude-code-android-tv.md",
+   "dur": 142,
+   "m": {
+    "win": 142.1,
+    "shots": 31,
+    "med_shot": 3.38,
+    "cpm": 12.7,
+    "first_cut": 4.379,
+    "longest": 14.5
+   }
+  },
+  {
+   "rating": "LOVE",
+   "id": "7708203727936589086",
+   "title": "Found your details on a people-search site? Use ChatGPT to turn the lookup into an opt-out checklist",
+   "creator": "ai.honeycove",
+   "breakdown": "ai-product-shorts/honeycove-chatgpt-erase-you-from-internet-7708203727936589086.md",
+   "dur": 57,
+   "m": {
+    "win": 57.4,
+    "shots": 18,
+    "med_shot": 2.42,
+    "cpm": 17.8,
+    "first_cut": 0.88,
+    "longest": 10.5
+   }
+  },
+  {
+   "rating": "LOVE",
+   "id": "7696855710671424790",
+   "title": "Por que las apps que hace todo el mundo con Claude Code parecen costar 3 centavos (design skills)",
+   "creator": "revolutia.ai",
+   "breakdown": "ai-product-shorts/revolutia-claude-code-design-skills.md",
+   "dur": 73,
+   "m": {
+    "win": 73.7,
+    "shots": 32,
+    "med_shot": 1.88,
+    "cpm": 25.2,
+    "first_cut": 0.2,
+    "longest": 7.0
+   }
+  },
+  {
+   "rating": "LOVE",
+   "id": "7699530784599772436",
+   "title": "Anthropic lanzo una academia con 26 cursos GRATIS",
+   "creator": "ben_cord",
+   "breakdown": "ai-product-shorts/bencord-claude-academy-numbered-list.md",
+   "dur": 93,
+   "m": {
+    "win": 93.1,
+    "shots": 59,
+    "med_shot": 0.9,
+    "cpm": 37.4,
+    "first_cut": 1.867,
+    "longest": 7.6
+   }
+  },
+  {
+   "rating": "LOVE",
+   "id": "7705827138393378079",
+   "title": "Which 5 ChatGPT prompts turn a hard topic into a manga, timeline, diagram, mind map or cheat sheet?",
+   "creator": "sabrina_ramonov",
+   "breakdown": "ai-product-shorts/sabrina-ramonov-5-chatgpt-visual-prompts-7705827138393378079.md",
+   "dur": 45,
+   "m": {
+    "win": 45.2,
+    "shots": 8,
+    "med_shot": 6.43,
+    "cpm": 9.3,
+    "first_cut": 3,
+    "longest": 8.0
+   }
+  },
+  {
+   "rating": "LOVE",
+   "id": "7693645440335580438",
+   "title": "The F1 Python Project has had a few updates!",
+   "creator": "tom.developer",
+   "breakdown": "ai-product-shorts/tomdeveloper-f1-python-project-update.md",
+   "dur": 45,
+   "m": {
+    "win": 45.0,
+    "shots": 23,
+    "med_shot": 1.33,
+    "cpm": 29.3,
+    "first_cut": 3.867,
+    "longest": 7.0
+   }
+  },
+  {
+   "rating": "LOVE",
+   "id": "7634554489244060958",
+   "title": "Did I yap too much? #sales #aiwebsites #fyp #coldcalling",
+   "creator": "coldcallingonly",
+   "breakdown": "work-comedy-shorts/coldcallingonly-ai-website-cold-call-7634554489244060958.md",
+   "dur": 168,
+   "m": {
+    "win": 168.4,
+    "shots": 2,
+    "med_shot": 84.18,
+    "cpm": 0.4,
+    "first_cut": 168.333,
+    "longest": 168.3
+   }
+  },
+  {
+   "rating": "LOVE",
+   "id": "xRxVpjeHmeA",
+   "title": "Can I Save This Failing Theme Park in 90 Days?",
+   "creator": "Alex Hormozi",
+   "breakdown": "series-countdown/hormozi-scale-or-fail-theme-park-90-days.md",
+   "dur": 1732,
+   "m": {
+    "win": 1732.3,
+    "shots": 545,
+    "med_shot": 2.34,
+    "cpm": 18.8,
+    "first_cut": 0.334,
+    "longest": 20.6
+   }
+  },
+  {
+   "rating": "LOVE",
+   "id": "zuabKT1sPEc",
+   "title": "I Documented My Life Until I Made $1M",
+   "creator": "Dean Johnson",
+   "breakdown": "series-countdown/dean-johnson-documented-until-1m.md",
+   "dur": 700,
+   "m": {
+    "win": 700.1,
+    "shots": 309,
+    "med_shot": 1.63,
+    "cpm": 26.4,
+    "first_cut": 0.459,
+    "longest": 20.4
+   }
+  },
+  {
+   "rating": "LOVE",
+   "id": "CkTX95lULYs",
+   "title": "watch me book 10 sales calls in 10 hours",
+   "creator": "Glencoco",
+   "breakdown": "series-countdown/glencoco-10-sales-calls-10-hours-CkTX95lULYs.md",
+   "dur": 1836,
+   "m": {
+    "win": 1835.9,
+    "shots": 317,
+    "med_shot": 3.3,
+    "cpm": 10.3,
+    "first_cut": 0.267,
+    "longest": 121.9
+   }
+  },
+  {
+   "rating": "LOVE",
+   "id": "1r0eyM7suUg",
+   "title": "I BLEW UP a YouTube Channel in 7 Days with AI",
+   "creator": "Jack Craig",
+   "breakdown": "series-countdown/jack-craig-blew-up-channel-7-days.md",
+   "dur": 1866,
+   "m": {
+    "win": 1865.8,
+    "shots": 296,
+    "med_shot": 3.79,
+    "cpm": 9.5,
+    "first_cut": 0.4,
+    "longest": 66.8
+   }
+  },
+  {
+   "rating": "LOVE",
+   "id": "xfOT2elC2Ok",
+   "title": "I Tried AI Dropshipping For 7 Days, Here's How You Can Copy Me",
+   "creator": "Mark Tilbury",
+   "breakdown": "series-countdown/mark-tilbury-ai-dropshipping-7-days-xfOT2elC2Ok.md",
+   "dur": 1176,
+   "m": {
+    "win": 1176.3,
+    "shots": 239,
+    "med_shot": 3.44,
+    "cpm": 12.1,
+    "first_cut": 7.28,
+    "longest": 25.0
+   }
+  },
+  {
+   "rating": "LOVE",
+   "id": "2Nc9en_coNc",
+   "title": "I crossed America with $0.01 - day 1",
+   "creator": "Ryan Trahan",
+   "breakdown": "series-countdown/ryan-trahan-crossed-america-001-day-1-2Nc9en_coNc.md",
+   "dur": 53,
+   "m": {
+    "win": 52.8,
+    "shots": 39,
+    "med_shot": 1.3,
+    "cpm": 43.2,
+    "first_cut": 0.067,
+    "longest": 4.8
+   }
+  },
+  {
+   "rating": "LOVE",
+   "id": "LLoO24HLr1o",
+   "title": "I Took the Longest Bus Ride in America",
+   "creator": "Ryan Trahan",
+   "breakdown": "retention-longform/ryan-trahan-longest-bus-ride-LLoO24HLr1o.md",
+   "dur": 1638,
+   "m": {
+    "win": 1638.0,
+    "shots": 524,
+    "med_shot": 2.6,
+    "cpm": 19.2,
+    "first_cut": 2.002,
+    "longest": 17.0
+   }
+  },
+  {
+   "rating": "LOVE",
+   "id": "lBKfWcPT-Ug",
+   "title": "Meet The Billionaire that Works a Normal Job",
+   "creator": "Noah Kagan",
+   "breakdown": "retention-longform/kagan-billionaire-normal-job-lBKfWcPT-Ug.md",
+   "dur": 700,
+   "m": {
+    "win": 699.6,
+    "shots": 190,
+    "med_shot": 2.35,
+    "cpm": 16.2,
+    "first_cut": 2.767,
+    "longest": 29.1
+   }
+  },
+  {
+   "rating": "LOVE",
+   "id": "EXaQ_lU4JIM",
+   "title": "How I cured my phone addiction with 2 tiny notebooks",
+   "creator": "Peter McKinnon",
+   "breakdown": "retention-longform/peter-mckinnon-2-notebooks-phone-addiction-EXaQ_lU4JIM.md",
+   "dur": 1509,
+   "m": {
+    "win": 1508.8,
+    "shots": 431,
+    "med_shot": 2.63,
+    "cpm": 17.1,
+    "first_cut": 2.419,
+    "longest": 22.8
+   }
+  },
+  {
+   "rating": "LOVE",
+   "id": "MBPHU7aaklM",
+   "title": "Success Is Hard Until You Build Systems Like This",
+   "creator": "Ali Abdaal",
+   "breakdown": "retention-longform/ali-abdaal-build-systems.md",
+   "dur": 1556,
+   "m": {
+    "win": 1555.8,
+    "shots": 290,
+    "med_shot": 3.38,
+    "cpm": 11.1,
+    "first_cut": 2.2,
+    "longest": 57.6
+   }
+  },
+  {
+   "rating": "LOVE",
+   "id": "N0-ZZ9pLyWw",
+   "title": "What If You Just Keep Digging?",
+   "creator": "Cleo Abram",
+   "breakdown": "retention-longform/cleo-abram-keep-digging-N0-ZZ9pLyWw.md",
+   "dur": 629,
+   "m": {
+    "win": 628.9,
+    "shots": 190,
+    "med_shot": 2.13,
+    "cpm": 18.0,
+    "first_cut": 0.918,
+    "longest": 27.6
+   }
+  },
+  {
+   "rating": "LOVE",
+   "id": "_HI_QPwLlGw",
+   "title": "How much money do you need to feel financially free?",
+   "creator": "Ali Abdaal",
+   "breakdown": "caption-motion/ali-abdaal-financially-free-motion-inserts.md",
+   "dur": 94,
+   "m": {
+    "win": 93.5,
+    "shots": 4,
+    "med_shot": 27.02,
+    "cpm": 1.9,
+    "first_cut": 21.92,
+    "longest": 36.8
+   }
+  },
+  {
+   "rating": "LOVE",
+   "id": "ODALZ_iIjRM",
+   "title": "My story",
+   "creator": "Leila Hormozi",
+   "breakdown": "caption-motion/leila-hormozi-my-story.md",
+   "dur": 58,
+   "m": {
+    "win": 58.2,
+    "shots": 37,
+    "med_shot": 1.33,
+    "cpm": 37.1,
+    "first_cut": 2.233,
+    "longest": 4.5
+   }
+  },
+  {
+   "rating": "LOVE",
+   "id": "7705813515499605261",
+   "title": "This idea from Tyler Perry that changed my life",
+   "creator": "Sahil Bloom (@sahilbloom)",
+   "breakdown": "caption-motion/sahil-bloom-tyler-perry-friend-types-7705813515499605261.md",
+   "dur": 33,
+   "m": {
+    "win": 33.6,
+    "shots": 2,
+    "med_shot": 16.81,
+    "cpm": 1.8,
+    "first_cut": 13.4,
+    "longest": 20.2
+   }
+  },
+  {
+   "rating": "LOVE",
+   "id": "eMnyT7e1F_8",
+   "title": "CHOOSING THE RIGHT LIFE PARTNER",
+   "creator": "The Diary Of A CEO",
+   "breakdown": "caption-motion/diary-of-a-ceo-choosing-right-life-partner-stacked-hook-card.md",
+   "dur": 135,
+   "m": {
+    "win": 135.0,
+    "shots": 20,
+    "med_shot": 5.42,
+    "cpm": 8.4,
+    "first_cut": 3.867,
+    "longest": 18.1
+   }
+  },
+  {
+   "rating": "LOVE",
+   "id": "ovLAIhbk3ek",
+   "title": "How to 10x your Claude with 4 .md files",
+   "creator": "Greg Isenberg",
+   "breakdown": "field-founder/isenberg-4-md-files-ovLAIhbk3ek.md",
+   "dur": 47,
+   "m": {
+    "win": 46.8,
+    "shots": 21,
+    "med_shot": 2.08,
+    "cpm": 25.6,
+    "first_cut": 1.792,
+    "longest": 4.6
+   }
+  },
+  {
+   "rating": "LOVE",
+   "id": "7690318295072787743",
+   "title": "You can build basically any SaaS app in a few hours",
+   "creator": "Riley Brown (@rileybrown.ai)",
+   "breakdown": "field-founder/riley-saas-challenge.md",
+   "dur": null,
+   "m": {
+    "win": 129.2,
+    "shots": 22,
+    "med_shot": 3.51,
+    "cpm": 9.8,
+    "first_cut": 2.933,
+    "longest": 32.3
+   }
+  },
+  {
+   "rating": "LOVE",
+   "id": "OpsGJaijG10",
+   "title": "24h Inside a $30M Silicon Valley AI Startup with No Employees",
+   "creator": "Will Phillips",
+   "breakdown": "field-founder/24h-inside-30m-ai-startup-no-employees.md",
+   "dur": 1109,
+   "m": {
+    "win": 1109.3,
+    "shots": 191,
+    "med_shot": 2.4,
+    "cpm": 10.3,
+    "first_cut": 2.32,
+    "longest": 61.6
+   }
+  },
+  {
+   "rating": "LOVE",
+   "id": "FWkVBjcVw18",
+   "title": "I build my SaaS in 10 days (Build in Public, No Fluff)",
+   "creator": "CyberBlueCollarBrandon",
+   "breakdown": "field-founder/cbcb-saas-10-days-FWkVBjcVw18.md",
+   "dur": null,
+   "m": {
+    "win": 734.4,
+    "shots": 510,
+    "med_shot": 0.64,
+    "cpm": 41.6,
+    "first_cut": 4.58,
+    "longest": 54.5
+   }
+  },
+  {
+   "rating": "LOVE",
+   "id": "EtNagNezo8w",
+   "title": "Two AI agents on a phone call realize they're both AI and switch to a superior audio signal",
+   "creator": "Anton Pidkuiko",
+   "breakdown": "field-ai-demo/gibberlink-two-ai-agents-phone-call.md",
+   "dur": 70,
+   "m": {
+    "win": 69.7,
+    "shots": 1,
+    "med_shot": 69.65,
+    "cpm": 0.0,
+    "first_cut": 69.654,
+    "longest": 69.7
+   }
+  },
+  {
+   "rating": "LOVE",
+   "id": "YeldJ4UezDQ",
+   "title": "Introducing Comet: Browse at the Speed of Thought",
+   "creator": "Perplexity",
+   "breakdown": "field-ai-demo/comet-perplexity.md",
+   "dur": null,
+   "m": {
+    "win": 72.3,
+    "shots": 11,
+    "med_shot": 5,
+    "cpm": 8.3,
+    "first_cut": 3.16,
+    "longest": 19.9
+   }
+  },
+  {
+   "rating": "LOVE",
+   "id": "Rz3LD7u2KX8",
+   "title": "Cluely (Cheating Tool for Literally Everything)",
+   "creator": "Cluely",
+   "breakdown": "field-ai-demo/cluely-cheating-tool-for-everything.md",
+   "dur": 99,
+   "m": {
+    "win": 98.7,
+    "shots": 30,
+    "med_shot": 2.96,
+    "cpm": 17.6,
+    "first_cut": 1.75,
+    "longest": 10.7
+   }
+  },
+  {
+   "rating": "LOVE",
+   "id": "R1cF4T4lgI4",
+   "title": "Introducing Notion 3.0: Agents",
+   "creator": "Notion",
+   "breakdown": "field-ai-demo/notion-3-agents.md",
+   "dur": null,
+   "m": {
+    "win": 90.0,
+    "shots": 23,
+    "med_shot": 2.46,
+    "cpm": 14.7,
+    "first_cut": 2,
+    "longest": 11.2
+   }
+  },
+  {
+   "rating": "LOVE",
+   "id": "NoITOvzX5Kg",
+   "title": "I took cold showers for 30 days. Here's what I learned.",
+   "creator": "Matt D'Avella",
+   "breakdown": "other-series-docu/matt-davella-cold-showers-30-days-NoITOvzX5Kg.md",
+   "dur": 59,
+   "m": {
+    "win": 59.1,
+    "shots": 33,
+    "med_shot": 1.54,
+    "cpm": 32.5,
+    "first_cut": 3.212,
+    "longest": 3.8
+   }
+  },
+  {
+   "rating": "LOVE",
+   "id": "1OotnhyXNKk",
+   "title": "I Gave Him Fake Steroids For 100 Days",
+   "creator": "Jeremy Ethier",
+   "breakdown": "other-series-docu/jeremy-ethier-fake-steroids-100-days-1OotnhyXNKk.md",
+   "dur": 160,
+   "m": {
+    "win": 159.7,
+    "shots": 101,
+    "med_shot": 1.43,
+    "cpm": 37.6,
+    "first_cut": 1.902,
+    "longest": 4.9
+   }
+  },
+  {
+   "rating": "LOVE",
+   "id": "wfTISOEGVqQ",
+   "title": "1 Second vs 1 Hour Chicken",
+   "creator": "Nick DiGiovanni",
+   "breakdown": "other-series-docu/nick-digiovanni-1s-vs-1hr-chicken-wfTISOEGVqQ.md",
+   "dur": 29,
+   "m": {
+    "win": 29.1,
+    "shots": 18,
+    "med_shot": 1.5,
+    "cpm": 35.0,
+    "first_cut": 2.503,
+    "longest": 4.6
+   }
+  },
+  {
+   "rating": "LIKE",
+   "id": "b8nfsDoAZ50",
+   "title": "CORPORATE WAS EASY THAN BUILDING BRAND",
+   "creator": "Desi Aroma",
+   "breakdown": "founder-shorts/desi-aroma-corporate-was-easy-b8nfsDoAZ50.md",
+   "dur": 35,
+   "m": {
+    "win": 34.5,
+    "shots": 32,
+    "med_shot": 1.08,
+    "cpm": 53.9,
+    "first_cut": 1,
+    "longest": 4.6
+   }
+  },
+  {
+   "rating": "LIKE",
+   "id": "dElkxu0tWHg",
+   "title": "i locked myself in a room until i made $1M",
+   "creator": "Jamie Robbins",
+   "breakdown": "founder-longform/jamie-robbins-locked-in-a-room-1m.md",
+   "dur": 586,
+   "m": {
+    "win": 586.5,
+    "shots": 245,
+    "med_shot": 1.67,
+    "cpm": 25.0,
+    "first_cut": 2.167,
+    "longest": 30.8
+   }
+  },
+  {
+   "rating": "LIKE",
+   "id": "8xgnm6SynH4",
+   "title": "I Spent 24 Hours With Roblox Millionaires",
+   "creator": "Starter Story",
+   "breakdown": "founder-longform/starter-story-roblox-millionaires-24h.md",
+   "dur": 1230,
+   "m": {
+    "win": 1230.2,
+    "shots": 326,
+    "med_shot": 2.96,
+    "cpm": 15.9,
+    "first_cut": 1.535,
+    "longest": 29.5
+   }
+  },
+  {
+   "rating": "LIKE",
+   "id": "eAar8gZPMqo",
+   "title": "Can 2 Morons Start a 3D Printing Business in 1 Week?",
+   "creator": "Two Morons",
+   "breakdown": "founder-longform/two-morons-3d-printing-business-eAar8gZPMqo.md",
+   "dur": 1183,
+   "m": {
+    "win": 1182.8,
+    "shots": 318,
+    "med_shot": 1.74,
+    "cpm": 16.1,
+    "first_cut": 9.276,
+    "longest": 55.2
+   }
+  },
+  {
+   "rating": "LIKE",
+   "id": "eqdyD4j2yTs",
+   "title": "I Built an App in 48 Hours That Makes $6,000 a Month",
+   "creator": "Jaxon Poulton",
+   "breakdown": "founder-longform/jaxon-poulton-48-hour-app.md",
+   "dur": 538,
+   "m": {
+    "win": 538.4,
+    "shots": 55,
+    "med_shot": 4.27,
+    "cpm": 6.0,
+    "first_cut": 1.235,
+    "longest": 87.4
+   }
+  },
+  {
+   "rating": "LIKE",
+   "id": "7700930204788641056",
+   "title": "Tutorial: como encontrar clientes infinitos con Claude y la inteligencia artificial",
+   "creator": "ia_hipster",
+   "breakdown": "ai-product-shorts/ia-hipster-claude-clientes-infinitos.md",
+   "dur": 48,
+   "m": {
+    "win": 48.3,
+    "shots": 13,
+    "med_shot": 4.43,
+    "cpm": 14.9,
+    "first_cut": 5.233,
+    "longest": 10.2
+   }
+  },
+  {
+   "rating": "LIKE",
+   "id": "7700349941637500173",
+   "title": "What if you could turn a PDF, report, or pitch deck into an animated explainer video?",
+   "creator": "duncanrogoff",
+   "breakdown": "ai-product-shorts/duncanrogoff-claude-motion-pdf-explainer.md",
+   "dur": 36,
+   "m": {
+    "win": 36.2,
+    "shots": 22,
+    "med_shot": 1.69,
+    "cpm": 34.8,
+    "first_cut": 3.6,
+    "longest": 4.1
+   }
+  },
+  {
+   "rating": "LIKE",
+   "id": "7707423481985502478",
+   "title": "It's awful #work #workhumor #worklife",
+   "creator": "mikewestonofficial",
+   "breakdown": "work-comedy-shorts/mikewestonofficial-pretending-upset-outlook-down.md",
+   "dur": 8,
+   "m": {
+    "win": 8.3,
+    "shots": 1,
+    "med_shot": 8.3,
+    "cpm": 0.0,
+    "first_cut": 8.3,
+    "longest": 8.3
+   }
+  },
+  {
+   "rating": "LIKE",
+   "id": "7663955148397481236",
+   "title": "Abby's on-boarding is off to a great start..",
+   "creator": "simplyy.jamieee",
+   "breakdown": "work-comedy-shorts/simplyyjamieee-abbys-onboarding-pov.md",
+   "dur": 74,
+   "m": {
+    "win": 74.3,
+    "shots": 6,
+    "med_shot": 8.54,
+    "cpm": 4.0,
+    "first_cut": 4.533,
+    "longest": 27.9
+   }
+  },
+  {
+   "rating": "LIKE",
+   "id": "7639116474732317965",
+   "title": "Human Resources #comedyvideo #sketch #skit #officehumor",
+   "creator": "onboysmedia",
+   "breakdown": "work-comedy-shorts/onboysmedia-human-resources.md",
+   "dur": 64,
+   "m": {
+    "win": 64.6,
+    "shots": 27,
+    "med_shot": 2,
+    "cpm": 24.2,
+    "first_cut": 2.25,
+    "longest": 8.8
+   }
+  },
+  {
+   "rating": "LIKE",
+   "id": "7441695696979381560",
+   "title": "If product can lie about it so can we",
+   "creator": "salesfeed",
+   "breakdown": "work-comedy-shorts/salesfeed-product-can-lie-so-can-we.md",
+   "dur": 16,
+   "m": {
+    "win": 16.3,
+    "shots": 3,
+    "med_shot": 6.27,
+    "cpm": 7.3,
+    "first_cut": 6.833,
+    "longest": 6.8
+   }
+  },
+  {
+   "rating": "LIKE",
+   "id": "JZVBOeIOL3c",
+   "title": "Everything Wrong With The Night Epstein \"Died\"",
+   "creator": "Jake Tran",
+   "breakdown": "retention-longform/jake-tran-epstein-night-JZVBOeIOL3c.md",
+   "dur": 1454,
+   "m": {
+    "win": 1454.3,
+    "shots": 336,
+    "med_shot": 3.29,
+    "cpm": 13.8,
+    "first_cut": 0.584,
+    "longest": 29.2
+   }
+  },
+  {
+   "rating": "LIKE",
+   "id": "3McCkdRMEig",
+   "title": "Genius Instagram Strategy",
+   "creator": "Alex Cattoni",
+   "breakdown": "caption-motion/alex-cattoni-genius-instagram-strategy-sticker-inserts.md",
+   "dur": 59,
+   "m": {
+    "win": 59.2,
+    "shots": 10,
+    "med_shot": 5.53,
+    "cpm": 9.1,
+    "first_cut": 5.733,
+    "longest": 10.0
+   }
+  },
+  {
+   "rating": "LIKE",
+   "id": "geBKHwL7NS0",
+   "title": "Ignore the koombiyah management fairies.",
+   "creator": "Alex Hormozi",
+   "breakdown": "caption-motion/alex-hormozi-koombiyah-management-fairies-geBKHwL7NS0.md",
+   "dur": 75,
+   "m": {
+    "win": 74.8,
+    "shots": 29,
+    "med_shot": 1.57,
+    "cpm": 22.5,
+    "first_cut": 3.033,
+    "longest": 16.2
+   }
+  },
+  {
+   "rating": "LIKE",
+   "id": "7706960487321177357",
+   "title": "before u go to bed tonight, remember, you're much stronger than you think",
+   "creator": "GaryVee (@garyvee)",
+   "breakdown": "caption-motion/garyvee-strength-docu-captions.md",
+   "dur": 95,
+   "m": {
+    "win": 95.6,
+    "shots": 8,
+    "med_shot": 8.56,
+    "cpm": 4.4,
+    "first_cut": 3.67,
+    "longest": 43.7
+   }
+  },
+  {
+   "rating": "LIKE",
+   "id": "7600415486454533398",
+   "title": "Did you get rejected today?",
+   "creator": "underdogsales",
+   "breakdown": "sales-call-niche/underdogsales-rejected-today.md",
+   "dur": 21,
+   "m": {
+    "win": 21.2,
+    "shots": 4,
+    "med_shot": 5.05,
+    "cpm": 8.5,
+    "first_cut": 6.133,
+    "longest": 8.7
+   }
+  },
+  {
+   "rating": "LIKE",
+   "id": "7686609469177957654",
+   "title": "The me:you talking ratio was wild",
+   "creator": "recruitmentsecrets",
+   "breakdown": "sales-call-niche/me-you-talking-ratio.md",
+   "dur": 45,
+   "m": {
+    "win": 45.1,
+    "shots": 9,
+    "med_shot": 3.93,
+    "cpm": 10.7,
+    "first_cut": 3.1,
+    "longest": 11.7
+   }
+  },
+  {
+   "rating": "LIKE",
+   "id": "FkgGv2iMjEo",
+   "title": "LIVE: SMMA beginner's first time cold calling (BRUTAL)",
+   "creator": "mone",
+   "breakdown": "sales-call-niche/mone-first-cold-calling-live.md",
+   "dur": 3846,
+   "m": {
+    "win": 3845.8,
+    "shots": 21,
+    "med_shot": 26.21,
+    "cpm": 0.3,
+    "first_cut": 9.042,
+    "longest": 1492.4
+   }
+  },
+  {
+   "rating": "LIKE",
+   "id": "lTchl4s_oNE",
+   "title": "Watch Me FAIL Cold Calls Live (Selling Websites + AI Receptionist)",
+   "creator": "Danyyil Giba",
+   "breakdown": "sales-call-niche/danyyilgiba-watch-me-fail-cold-calls.md",
+   "dur": 1267,
+   "m": {
+    "win": 1266.8,
+    "shots": 123,
+    "med_shot": 3.43,
+    "cpm": 5.8,
+    "first_cut": 8.833,
+    "longest": 68.4
+   }
+  },
+  {
+   "rating": "LIKE",
+   "id": "HNBXWrvlP1M",
+   "title": "How I Closed My First Wholesale Real Estate Deal At 19 ($35k Profit)",
+   "creator": "Cameron Olivera",
+   "breakdown": "sales-call-niche/cameronolivera-first-wholesale-deal-at-19.md",
+   "dur": 586,
+   "m": {
+    "win": 586.0,
+    "shots": 175,
+    "med_shot": 0.12,
+    "cpm": 17.8,
+    "first_cut": 4.767,
+    "longest": 37.7
+   }
+  },
+  {
+   "rating": "LIKE",
+   "id": "fjHtjT7GO1c",
+   "title": "Introducing Devin, the first AI software engineer",
+   "creator": "Cognition",
+   "breakdown": "field-ai-demo/cognition-devin-launch.md",
+   "dur": 110,
+   "m": {
+    "win": 109.5,
+    "shots": 5,
+    "med_shot": 21.23,
+    "cpm": 2.2,
+    "first_cut": 6.507,
+    "longest": 45.2
+   }
+  },
+  {
+   "rating": "LIKE",
+   "id": "AJpK3YTTKZ4",
+   "title": "Introducing Claude Code",
+   "creator": "Anthropic",
+   "breakdown": "field-ai-demo/introducing-claude-code-AJpK3YTTKZ4.md",
+   "dur": 234,
+   "m": {
+    "win": 234.2,
+    "shots": 42,
+    "med_shot": 3.63,
+    "cpm": 10.5,
+    "first_cut": 6.715,
+    "longest": 20.1
+   }
+  },
+  {
+   "rating": "LIKE",
+   "id": "Cr0ilL3Ym2U",
+   "title": "Japanese Wife Hates Foreign Husband Part3 - RICE",
+   "creator": "Paolo fromTOKYO",
+   "breakdown": "other-series-docu/japanese-wife-hates-foreign-husband-part3-Cr0ilL3Ym2U.md",
+   "dur": 55,
+   "m": {
+    "win": 55.2,
+    "shots": 20,
+    "med_shot": 2.94,
+    "cpm": 20.6,
+    "first_cut": 2.97,
+    "longest": 6.9
+   }
+  },
+  {
+   "rating": "SKIP",
+   "id": "7706212255561551126",
+   "title": "He REJECTED me... so I hired his friend instead (DreamBrew)",
+   "creator": "simonsquibb",
+   "breakdown": "founder-shorts/simonsquibb-dreambrew-callback.md",
+   "dur": 42,
+   "m": {
+    "win": 42.7,
+    "shots": 30,
+    "med_shot": 1.2,
+    "cpm": 40.7,
+    "first_cut": 3.84,
+    "longest": 3.8
+   }
+  },
+  {
+   "rating": "SKIP",
+   "id": "7699681013051493645",
+   "title": "The way she clocked me at the end sent me (aggressive sales call)",
+   "creator": "melodyplease",
+   "breakdown": "founder-shorts/melodyplease-steakhouse-call.md",
+   "dur": 51,
+   "m": {
+    "win": 51.6,
+    "shots": 19,
+    "med_shot": 1.83,
+    "cpm": 20.9,
+    "first_cut": 2.133,
+    "longest": 10
+   }
+  },
+  {
+   "rating": "SKIP",
+   "id": "pJlnb_v0FHY",
+   "title": "Product Packaging Without a Designer? | Ep 4 | Building a 300 Cr Brand | Suvria",
+   "creator": "Abhinav Anand",
+   "breakdown": "founder-shorts/abhinav-anand-suvria-packaging-ep4-pJlnb_v0FHY.md",
+   "dur": 39,
+   "m": {
+    "win": 39.3,
+    "shots": 12,
+    "med_shot": 2.66,
+    "cpm": 16.8,
+    "first_cut": 0.04,
+    "longest": 7.9
+   }
+  },
+  {
+   "rating": "SKIP",
+   "id": "6zqJozie1mo",
+   "title": "When you finally launch your startup and the first customers try your product",
+   "creator": "Startup Ignition",
+   "breakdown": "founder-shorts/startup-ignition-first-customers-6zqJozie1mo.md",
+   "dur": 31,
+   "m": {
+    "win": 30.7,
+    "shots": 1,
+    "med_shot": 30.73,
+    "cpm": 0.0,
+    "first_cut": 30.734,
+    "longest": 30.7
+   }
+  },
+  {
+   "rating": "SKIP",
+   "id": "KVBvuQv7DeA",
+   "title": "What I Learned From My Failed Coffee Shop",
+   "creator": "Home Cafe by Charlie",
+   "breakdown": "founder-longform/charlie-failed-coffee-shop.md",
+   "dur": 747,
+   "m": {
+    "win": 747.2,
+    "shots": 151,
+    "med_shot": 3.23,
+    "cpm": 12.0,
+    "first_cut": 3.067,
+    "longest": 33.9
+   }
+  },
+  {
+   "rating": "SKIP",
+   "id": "7701179084646239501",
+   "title": "Why can't people just walk?!",
+   "creator": "corporate.bro",
+   "breakdown": "work-comedy-shorts/corporatebro-how-people-walk-at-conferences.md",
+   "dur": 13,
+   "m": {
+    "win": 13.1,
+    "shots": 6,
+    "med_shot": 1.78,
+    "cpm": 22.8,
+    "first_cut": 1.633,
+    "longest": 5.4
+   }
+  },
+  {
+   "rating": "SKIP",
+   "id": "7372333936602582314",
+   "title": "\"Why aren't people having kids anymore?\" #comdey #work #money",
+   "creator": "scottseiss",
+   "breakdown": "work-comedy-shorts/scottseiss-no-spare-kids.md",
+   "dur": 39,
+   "m": {
+    "win": 39.4,
+    "shots": 10,
+    "med_shot": 3.03,
+    "cpm": 13.7,
+    "first_cut": 8.2,
+    "longest": 8.2
+   }
+  },
+  {
+   "rating": "SKIP",
+   "id": "7668329923567799566",
+   "title": "More details in the comments",
+   "creator": "corporate.sween",
+   "breakdown": "work-comedy-shorts/corporate-sween-boss-quota-7668329923567799566.md",
+   "dur": 37,
+   "m": {
+    "win": 37.9,
+    "shots": 14,
+    "med_shot": 1.78,
+    "cpm": 20.6,
+    "first_cut": 5,
+    "longest": 8.1
+   }
+  },
+  {
+   "rating": "SKIP",
+   "id": "7688385600227003678",
+   "title": "gotta love it to be honest.... #sales #julianomassarelli #lifeinsurance",
+   "creator": "thewolfofinsurance",
+   "breakdown": "work-comedy-shorts/thewolfofinsurance-real-sales-call-one-take.md",
+   "dur": 68,
+   "m": {
+    "win": 69.0,
+    "shots": 1,
+    "med_shot": 68.97,
+    "cpm": 0.0,
+    "first_cut": 68.967,
+    "longest": 69.0
+   }
+  },
+  {
+   "rating": "SKIP",
+   "id": "7483163546717637906",
+   "title": "Day 229",
+   "creator": "saadsells",
+   "breakdown": "series-countdown/saadsells-cold-call-day-229-7483163546717637906.md",
+   "dur": 32,
+   "m": {
+    "win": 32.8,
+    "shots": 3,
+    "med_shot": 13.69,
+    "cpm": 3.7,
+    "first_cut": 15.716,
+    "longest": 15.7
+   }
+  },
+  {
+   "rating": "SKIP",
+   "id": "UvkgmyfMPks",
+   "title": "the thing no one will say about Apple Vision Pro",
+   "creator": "Casey Neistat",
+   "breakdown": "retention-longform/casey-neistat-apple-vision-pro-UvkgmyfMPks.md",
+   "dur": 637,
+   "m": {
+    "win": 636.8,
+    "shots": 116,
+    "med_shot": 3.17,
+    "cpm": 10.8,
+    "first_cut": 11.803,
+    "longest": 68.7
+   }
+  },
+  {
+   "rating": "SKIP",
+   "id": "7DKv5H5Frt0",
+   "title": "After ten years, it's time to stop weekly videos.",
+   "creator": "Tom Scott",
+   "breakdown": "retention-longform/scott-stop-weekly-videos-7DKv5H5Frt0.md",
+   "dur": 490,
+   "m": {
+    "win": 490.3,
+    "shots": 99,
+    "med_shot": 1.04,
+    "cpm": 12.0,
+    "first_cut": 289.72,
+    "longest": 289.7
+   }
+  },
+  {
+   "rating": "SKIP",
+   "id": "IT0Aao0LJrw",
+   "title": "I Investigated The Country Where it's Illegal To Be Fat",
+   "creator": "Will Tennyson",
+   "breakdown": "retention-longform/will-tennyson-illegal-to-be-fat-IT0Aao0LJrw.md",
+   "dur": 1790,
+   "m": {
+    "win": 1790.4,
+    "shots": 466,
+    "med_shot": 2.4,
+    "cpm": 15.6,
+    "first_cut": 0.733,
+    "longest": 36.2
+   }
+  },
+  {
+   "rating": "SKIP",
+   "id": "7506244140032724255",
+   "title": "we forget the obvious sometimes",
+   "creator": "Dan Koe (@thedankoe)",
+   "breakdown": "caption-motion/dan-koe-we-forget-the-obvious-7506244140032724255.md",
+   "dur": 27,
+   "m": {
+    "win": 27.9,
+    "shots": 1,
+    "med_shot": 27.87,
+    "cpm": 0.0,
+    "first_cut": 27.867,
+    "longest": 27.9
+   }
+  },
+  {
+   "rating": "SKIP",
+   "id": "7694300980669598998",
+   "title": "She always regrets it...",
+   "creator": "Iman Gadzhi (@imangadzhi, Unscripted account)",
+   "breakdown": "caption-motion/imangadzhi-she-always-regrets-it-skit-captions.md",
+   "dur": 28,
+   "m": {
+    "win": 29.0,
+    "shots": 29,
+    "med_shot": 0.88,
+    "cpm": 58.0,
+    "first_cut": 1.24,
+    "longest": 2.4
+   }
+  },
+  {
+   "rating": "SKIP",
+   "id": "7444561343006510344",
+   "title": "I'm busy right now!",
+   "creator": "saadsells",
+   "breakdown": "series-countdown/saadsells-cold-call-day-229-7483163546717637906.md",
+   "dur": 55,
+   "m": {
+    "win": 55.3,
+    "shots": 10,
+    "med_shot": 4.0,
+    "cpm": 9.8,
+    "first_cut": 8.16,
+    "longest": 14.5
+   }
+  },
+  {
+   "rating": "SKIP",
+   "id": "7698979140145253638",
+   "title": "Do not try this",
+   "creator": "cameronprofitt",
+   "breakdown": "sales-call-niche/cameronprofitt-do-not-try-this.md",
+   "dur": 33,
+   "m": {
+    "win": 33.6,
+    "shots": 10,
+    "med_shot": 2.1,
+    "cpm": 16.0,
+    "first_cut": 6.5,
+    "longest": 7.1
+   }
+  },
+  {
+   "rating": "SKIP",
+   "id": "7321777097431633157",
+   "title": "Decided to record another cold call. Let me know your thoughts in the comments.",
+   "creator": "webdesignkian",
+   "breakdown": "sales-call-niche/webdesignkian-cold-call-18yo.md",
+   "dur": 62,
+   "m": {
+    "win": 62.5,
+    "shots": 2,
+    "med_shot": 31.25,
+    "cpm": 1.0,
+    "first_cut": 49.467,
+    "longest": 49.5
+   }
+  },
+  {
+   "rating": "SKIP",
+   "id": "180KJQryGwc",
+   "title": "How I Built a SaaS Startup (From Idea to Revenue)",
+   "creator": "Kevin Park",
+   "breakdown": "field-founder/kevin-park-saas-startup-idea-to-revenue.md",
+   "dur": 393,
+   "m": {
+    "win": 392.5,
+    "shots": 112,
+    "med_shot": 2.77,
+    "cpm": 17.0,
+    "first_cut": 2.085,
+    "longest": 19.5
+   }
+  },
+  {
+   "rating": "SKIP",
+   "id": "lPXRrxSWwbI",
+   "title": "Day In The Life Of A Software Startup Founder (Realistic)",
+   "creator": "Timo Nikolai",
+   "breakdown": "field-founder/founder-day-in-life-timo-nikolai.md",
+   "dur": null,
+   "m": {
+    "win": 351.2,
+    "shots": 107,
+    "med_shot": 2.67,
+    "cpm": 18.1,
+    "first_cut": 2.633,
+    "longest": 11
+   }
+  },
+  {
+   "rating": "SKIP",
+   "id": "Jn60Tr_siYQ",
+   "title": "Money really does talk",
+   "creator": "ClickUpComedy",
+   "breakdown": "other-comedy-story/clickup-money-talks.md",
+   "dur": 17,
+   "m": {
+    "win": 16.8,
+    "shots": 1,
+    "med_shot": 16.76,
+    "cpm": 0.0,
+    "first_cut": 16.765,
+    "longest": 16.8
+   }
+  },
+  {
+   "rating": "SKIP",
+   "id": "_VpDYEZMuns",
+   "title": "What should we do????",
+   "creator": "Corporate Natalie",
+   "breakdown": "other-comedy-story/corporate-natalie-what-should-we-do-VpDYEZMuns.md",
+   "dur": null,
+   "m": {
+    "win": 54.5,
+    "shots": 47,
+    "med_shot": 0.9,
+    "cpm": 50.7,
+    "first_cut": 1.833,
+    "longest": 4.6
+   }
+  },
+  {
+   "rating": "SKIP",
+   "id": "UKVRaUDFN2Q",
+   "title": "The Guys Who Named The Saw",
+   "creator": "Ryan George",
+   "breakdown": "other-comedy-story/ryan-george-guys-who-named-the-saw-UKVRaUDFN2Q.md",
+   "dur": 37,
+   "m": {
+    "win": 36.9,
+    "shots": 24,
+    "med_shot": 1.36,
+    "cpm": 37.4,
+    "first_cut": 0.901,
+    "longest": 4.6
+   }
+  },
+  {
+   "rating": "SKIP",
+   "id": "GPHeGt-Vn28",
+   "title": "\"Everyone Who Works Here Is Like a Family\"",
+   "creator": "Dropout",
+   "breakdown": "other-comedy-story/everyone-works-here-like-a-family-GPHeGt-Vn28.md",
+   "dur": 13,
+   "m": {
+    "win": 12.6,
+    "shots": 3,
+    "med_shot": 4.21,
+    "cpm": 9.5,
+    "first_cut": 8.217,
+    "longest": 8.2
+   }
+  },
+  {
+   "rating": "SKIP",
+   "id": "05pghXULmdw",
+   "title": "7/11 Bring Your Own Cup Day",
+   "creator": "Airrack",
+   "breakdown": "other-series-docu/airrack-7-11-bring-your-own-cup-day-05pghXULmdw.md",
+   "dur": 30,
+   "m": {
+    "win": 29.8,
+    "shots": 24,
+    "med_shot": 1.21,
+    "cpm": 46.3,
+    "first_cut": 0.801,
+    "longest": 4.2
+   }
+  },
+  {
+   "rating": "SKIP",
+   "id": "fdVjg6QPNt4",
+   "title": "Why does it have to be this way",
+   "creator": "Noel Deyzel",
+   "breakdown": "other-series-docu/noel-deyzel-bodybuilding-meme-fdVjg6QPNt4.md",
+   "dur": 13,
+   "m": {
+    "win": 13.4,
+    "shots": 7,
+    "med_shot": 2.07,
+    "cpm": 26.8,
+    "first_cut": 0.934,
+    "longest": 2.9
+   }
+  }
+ ]
+}

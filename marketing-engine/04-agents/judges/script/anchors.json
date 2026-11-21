@@ -1,0 +1,28 @@
+{
+ "type": "script",
+ "internal_study_only": true,
+ "rights": "anchors are third-party work kept as URL plus our notes; the captured copies are git-ignored under anchors-private/ and never redistributed",
+ "anchors": [
+  {
+   "id": "jobs-calligraphy",
+   "url": "https://news.stanford.edu/stories/2005/06/youve-got-find-love-jobs-says",
+   "private": "anchors-private/jobs-calligraphy.txt",
+   "captured": "2026-11-19 crawl4ai",
+   "note": "A founder tells one specific story (a calligraphy class, a dropped-out student, the first Macintosh) and the turn is the whole point: the opening sets a thing, the middle pays it off, the last line is a belief. Every claim is a fact you can check."
+  },
+  {
+   "id": "sivers-movement",
+   "url": "https://www.ted.com/talks/derek_sivers_how_to_start_a_movement/transcript",
+   "private": "anchors-private/sivers-movement.txt",
+   "captured": "2026-11-19 crawl4ai",
+   "note": "A speaker narrating what the viewer is watching: plain, short sentences with a numbered thought each, a clear idea (the first follower makes the leader) stated as a turn. Excerpt is the opening 140 words."
+  },
+  {
+   "id": "founder-edit-take",
+   "url": "https://www.youtube.com/watch?v=5tFsjosgu6o",
+   "private": "anchors-private/founder-edit-take.txt",
+   "captured": "2026-11-19 from the video's auto-captions at about 04:30 to 05:00; punctuation restored, words unchanged apart from removed filler",
+   "note": "The Sizzle founder take: a founder admits the raw footage is rough (stumbling over lines, five minutes of takes) and names the exact result (a clean one-minute video). Candid, specific, no hype."
+  }
+ ]
+}

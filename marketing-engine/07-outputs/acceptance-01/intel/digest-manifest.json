@@ -1,0 +1,106 @@
+{
+  "ai_generated": false,
+  "approval_ref": null,
+  "content_digest": "a361606efa3bc2833840daa6744266e4f93960344c1fd9b8987e512ab8e81f03",
+  "counts": {
+    "aeo": 3,
+    "ideas": 10,
+    "outliers": 5,
+    "rising": 5,
+    "signals": 5
+  },
+  "created_at": "2026-11-20T07:17:37Z",
+  "digest_version": "digest-v1.0.0",
+  "higgsfield": [],
+  "idea_rejects": 0,
+  "inputs": [
+    {
+      "bytes": 2140,
+      "path": "inputs/selection.json",
+      "role": "selected rows",
+      "sha256": "cd5df659ae13b1554092648f2dabe95a3675822de2238be44a301ce6f4daabbf"
+    },
+    {
+      "bytes": 188963,
+      "path": "observations.jsonl",
+      "role": "intel run file",
+      "sha256": "63f2dc39e8ea3f84dfe321a821f36ffd3158d5e617634913b6d613343c1a24ad"
+    },
+    {
+      "bytes": 3774,
+      "path": "manifest.json",
+      "role": "intel run file",
+      "sha256": "299843d9053c9221a2c489a10f02e33c7a2f3e059edcb742be9b4dea5bbefa97"
+    },
+    {
+      "bytes": 705,
+      "path": "rights.json",
+      "role": "intel run file",
+      "sha256": "3fdc95f47bfadea22f97efa8258946a32b65913d1ca9441b9bcc784ecf25cd9a"
+    }
+  ],
+  "internal_rehearsal": false,
+  "judge": null,
+  "link_count": 51,
+  "meets": {
+    "aeo": true,
+    "ideas": true,
+    "outliers": true,
+    "rising": true,
+    "signals": true
+  },
+  "models": [
+    "claude-sonnet-5-5",
+    "claude-opus-5-5",
+    "jev-1.14.0"
+  ],
+  "notes": [],
+  "outputs": [
+    {
+      "bytes": 45787,
+      "path": "digest.json",
+      "sha256": "8d4b33e31b2182877f082b535cc41d4a837e3509bd2c241ef69ab40c782938f3"
+    },
+    {
+      "bytes": 16306,
+      "path": "digest.md",
+      "sha256": "86359e60982c9e8fcdf6ad76b1237e486179d96716c2b26867089be0d7f56c9d"
+    },
+    {
+      "bytes": 245294,
+      "path": "digest.html",
+      "sha256": "d13d17b9e04cd3aacdac3b4ee46c06e641f66c2f6319769a53a4d003222d4167"
+    },
+    {
+      "bytes": 715,
+      "path": "digest-rights.json",
+      "sha256": "5cec275a15dc9ced0f077d86b63f5deee31c95f96cb62e7cb146c6d8c4af8d6c"
+    }
+  ],
+  "pipeline": "digest",
+  "prompt_versions": {
+    "hook-type": "intel-hook-type-v1",
+    "idea-gates": "intel-idea-gates-v1",
+    "ideas": "intel-ideas-v1",
+    "label": "intel-label-v1",
+    "topics": "intel-topics-v1"
+  },
+  "qc": null,
+  "rights": {
+    "ai_disclosure": "Reasons, AEO notes, editor lines and ideas written by Claude; classes and idea gates by TypeSafe Jev; no generated media",
+    "inputs": [
+      "https://www.youtube.com/watch?v=X2T92MVx7xs",
+      "https://www.youtube.com/watch?v=yO5O_ngyA_8",
+      "https://www.youtube.com/watch?v=FCmLuTENOp0",
+      "https://www.youtube.com/watch?v=4PaehE_7zsk",
+      "rows in data/*.jsonl written by engine intel run"
+    ],
+    "licence": "Headlines, counts and short quotations for internal study; nothing is republished",
+    "scope": "internal note to the team. Never posted.",
+    "source": "Rows written by `engine intel run` from public YouTube feeds, Hacker News counts, public blog feeds and our own site files"
+  },
+  "run_id": "digest-20261120T071633Z-6eb409",
+  "schema_version": 1,
+  "tools": {},
+  "week_of": "2026-11-16"
+}

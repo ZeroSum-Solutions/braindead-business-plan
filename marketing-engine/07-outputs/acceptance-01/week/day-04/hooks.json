@@ -1,0 +1,816 @@
+{
+  "candidates": [
+    {
+      "text": "We have no director.",
+      "type": "contrarian"
+    },
+    {
+      "text": "No studio, just three builders.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Our director was a joke.",
+      "type": "confession"
+    },
+    {
+      "text": "Nobody here directs these videos.",
+      "type": "reveal"
+    },
+    {
+      "text": "60 seconds, no studio, no glam.",
+      "type": "number"
+    },
+    {
+      "text": "Under an hour, a week's videos.",
+      "type": "number"
+    },
+    {
+      "text": "Who films when nobody directs?",
+      "type": "question"
+    },
+    {
+      "text": "We film in under an hour.",
+      "type": "number"
+    },
+    {
+      "text": "Three builders, one weekly meeting.",
+      "type": "number"
+    },
+    {
+      "text": "Builders at a computer are enough.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Do we use an AI avatar?",
+      "type": "question"
+    },
+    {
+      "text": "We haven't decided on an avatar.",
+      "type": "confession"
+    },
+    {
+      "text": "Filming starts at our next meeting.",
+      "type": "reveal"
+    },
+    {
+      "text": "Our first shoot is Monday.",
+      "type": "reveal"
+    },
+    {
+      "text": "Here's the problem I hit today.",
+      "type": "relatable"
+    },
+    {
+      "text": "Nobody directs this, we just build.",
+      "type": "contrarian"
+    },
+    {
+      "text": "What if the whole team films?",
+      "type": "question"
+    },
+    {
+      "text": "We script it together, then film.",
+      "type": "reveal"
+    },
+    {
+      "text": "Scripts first, then one filming session.",
+      "type": "reveal"
+    },
+    {
+      "text": "No glam, just builders working.",
+      "type": "contrarian"
+    },
+    {
+      "text": "This is what builders look like.",
+      "type": "reveal"
+    },
+    {
+      "text": "We're building the calendar now.",
+      "type": "reveal"
+    },
+    {
+      "text": "We build the account together.",
+      "type": "reveal"
+    },
+    {
+      "text": "Can builders make good video?",
+      "type": "question"
+    },
+    {
+      "text": "Can three people share the work?",
+      "type": "question"
+    },
+    {
+      "text": "Do we even need a director?",
+      "type": "question"
+    },
+    {
+      "text": "Directing was a joke here.",
+      "type": "confession"
+    },
+    {
+      "text": "Three of us film together.",
+      "type": "number"
+    },
+    {
+      "text": "A week of 60-second videos.",
+      "type": "number"
+    },
+    {
+      "text": "Our studio is a computer.",
+      "type": "contrarian"
+    },
+    {
+      "text": "No crew, just three builders.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Our production team is us.",
+      "type": "reveal"
+    },
+    {
+      "text": "Our weekly meeting is the shoot.",
+      "type": "reveal"
+    },
+    {
+      "text": "Why film at the weekly meeting?",
+      "type": "question"
+    },
+    {
+      "text": "Under an hour covers a week.",
+      "type": "number"
+    },
+    {
+      "text": "What does no glam look like?",
+      "type": "question"
+    },
+    {
+      "text": "I'd rather show the real work.",
+      "type": "relatable"
+    },
+    {
+      "text": "We share the work, not polish.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Show the problem, skip the glam.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Nobody's the director here.",
+      "type": "reveal"
+    },
+    {
+      "text": "The AI avatar question stays open.",
+      "type": "reveal"
+    },
+    {
+      "text": "Will an avatar replace us?",
+      "type": "question"
+    },
+    {
+      "text": "Nobody directs, so we all do.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Three builders, no directors.",
+      "type": "number"
+    },
+    {
+      "text": "Our only director was a joke.",
+      "type": "confession"
+    },
+    {
+      "text": "No director, so we own it.",
+      "type": "stakes"
+    },
+    {
+      "text": "If we skip glam, what's left?",
+      "type": "question"
+    },
+    {
+      "text": "I'll share the problem I hit.",
+      "type": "relatable"
+    },
+    {
+      "text": "Filming together is the whole plan.",
+      "type": "reveal"
+    },
+    {
+      "text": "One meeting fills a week.",
+      "type": "number"
+    }
+  ],
+  "day": 4,
+  "filter_dropped": [
+    {
+      "reason": "cut rule 2 to 7: rule 7: AI avatar or AI-generated person ('AI avatar')",
+      "text": "Do we use an AI avatar?"
+    },
+    {
+      "reason": "cut rule 2 to 7: rule 7: AI avatar or AI-generated person ('AI avatar')",
+      "text": "The AI avatar question stays open."
+    }
+  ],
+  "filter_kept": 48,
+  "final": {
+    "chosen_by": "grok",
+    "jev_rank": 3,
+    "text": "No studio, just three builders.",
+    "type": "contrarian"
+  },
+  "finalists": [
+    {
+      "key": "h24",
+      "text": "Do we even need a director?",
+      "type": "question"
+    },
+    {
+      "key": "h15",
+      "text": "What if the whole team films?",
+      "type": "question"
+    },
+    {
+      "key": "h01",
+      "text": "No studio, just three builders.",
+      "type": "contrarian"
+    },
+    {
+      "key": "h03",
+      "text": "Nobody here directs these videos.",
+      "type": "reveal"
+    }
+  ],
+  "gate_passed": 4,
+  "gates": [
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h00",
+      "promise": 0.0,
+      "supported": 0.98,
+      "text": "We have no director.",
+      "two_viewer": 0.43,
+      "type": "contrarian"
+    },
+    {
+      "held_out": null,
+      "hype": 0.01,
+      "key": "h01",
+      "promise": 0.0,
+      "supported": 0.62,
+      "text": "No studio, just three builders.",
+      "two_viewer": 0.52,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.03,
+      "key": "h02",
+      "promise": 0.0,
+      "supported": 0.8,
+      "text": "Our director was a joke.",
+      "two_viewer": 0.34,
+      "type": "confession"
+    },
+    {
+      "held_out": null,
+      "hype": 0.0,
+      "key": "h03",
+      "promise": 0.0,
+      "supported": 0.82,
+      "text": "Nobody here directs these videos.",
+      "two_viewer": 0.54,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.08,
+      "key": "h04",
+      "promise": 0.01,
+      "supported": 0.72,
+      "text": "60 seconds, no studio, no glam.",
+      "two_viewer": 0.42,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.09,
+      "key": "h05",
+      "promise": 0.05,
+      "supported": 0.84,
+      "text": "Under an hour, a week's videos.",
+      "two_viewer": 0.35,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h06",
+      "promise": 0.0,
+      "supported": 0.43,
+      "text": "Who films when nobody directs?",
+      "two_viewer": 0.48,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.06,
+      "key": "h07",
+      "promise": 0.02,
+      "supported": 0.74,
+      "text": "We film in under an hour.",
+      "two_viewer": 0.35,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h08",
+      "promise": 0.0,
+      "supported": 0.75,
+      "text": "Three builders, one weekly meeting.",
+      "two_viewer": 0.31,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.05,
+      "key": "h09",
+      "promise": 0.0,
+      "supported": 0.73,
+      "text": "Builders at a computer are enough.",
+      "two_viewer": 0.32,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h10",
+      "promise": 0.0,
+      "supported": 0.91,
+      "text": "We haven't decided on an avatar.",
+      "two_viewer": 0.21,
+      "type": "confession"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h11",
+      "promise": 0.0,
+      "supported": 0.92,
+      "text": "Filming starts at our next meeting.",
+      "two_viewer": 0.18,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h12",
+      "promise": 0.0,
+      "supported": 0.67,
+      "text": "Our first shoot is Monday.",
+      "two_viewer": 0.15,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h13",
+      "promise": 0.0,
+      "supported": 0.16,
+      "text": "Here's the problem I hit today.",
+      "two_viewer": 0.34,
+      "type": "relatable"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h14",
+      "promise": 0.0,
+      "supported": 0.43,
+      "text": "Nobody directs this, we just build.",
+      "two_viewer": 0.48,
+      "type": "contrarian"
+    },
+    {
+      "held_out": null,
+      "hype": 0.01,
+      "key": "h15",
+      "promise": 0.0,
+      "supported": 0.67,
+      "text": "What if the whole team films?",
+      "two_viewer": 0.59,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h16",
+      "promise": 0.0,
+      "supported": 0.61,
+      "text": "We script it together, then film.",
+      "two_viewer": 0.31,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h17",
+      "promise": 0.0,
+      "supported": 0.21,
+      "text": "Scripts first, then one filming session.",
+      "two_viewer": 0.28,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h18",
+      "promise": 0.0,
+      "supported": 0.84,
+      "text": "No glam, just builders working.",
+      "two_viewer": 0.32,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h19",
+      "promise": 0.0,
+      "supported": 0.3,
+      "text": "This is what builders look like.",
+      "two_viewer": 0.24,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h20",
+      "promise": 0.0,
+      "supported": 0.75,
+      "text": "We're building the calendar now.",
+      "two_viewer": 0.15,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h21",
+      "promise": 0.0,
+      "supported": 0.91,
+      "text": "We build the account together.",
+      "two_viewer": 0.21,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.04,
+      "key": "h22",
+      "promise": 0.0,
+      "supported": 0.28,
+      "text": "Can builders make good video?",
+      "two_viewer": 0.62,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h23",
+      "promise": 0.0,
+      "supported": 0.46,
+      "text": "Can three people share the work?",
+      "two_viewer": 0.46,
+      "type": "question"
+    },
+    {
+      "held_out": null,
+      "hype": 0.01,
+      "key": "h24",
+      "promise": 0.0,
+      "supported": 0.83,
+      "text": "Do we even need a director?",
+      "two_viewer": 0.5,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h25",
+      "promise": 0.0,
+      "supported": 0.79,
+      "text": "Directing was a joke here.",
+      "two_viewer": 0.27,
+      "type": "confession"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h26",
+      "promise": 0.0,
+      "supported": 0.92,
+      "text": "Three of us film together.",
+      "two_viewer": 0.32,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.02,
+      "key": "h27",
+      "promise": 0.01,
+      "supported": 0.92,
+      "text": "A week of 60-second videos.",
+      "two_viewer": 0.29,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h28",
+      "promise": 0.0,
+      "supported": 0.47,
+      "text": "Our studio is a computer.",
+      "two_viewer": 0.44,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h29",
+      "promise": 0.0,
+      "supported": 0.61,
+      "text": "No crew, just three builders.",
+      "two_viewer": 0.41,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h30",
+      "promise": 0.0,
+      "supported": 0.83,
+      "text": "Our production team is us.",
+      "two_viewer": 0.3,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.03,
+      "key": "h31",
+      "promise": 0.0,
+      "supported": 0.83,
+      "text": "Our weekly meeting is the shoot.",
+      "two_viewer": 0.35,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h32",
+      "promise": 0.0,
+      "supported": 0.4,
+      "text": "Why film at the weekly meeting?",
+      "two_viewer": 0.43,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.15,
+      "key": "h33",
+      "promise": 0.12,
+      "supported": 0.84,
+      "text": "Under an hour covers a week.",
+      "two_viewer": 0.33,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.02,
+      "key": "h34",
+      "promise": 0.0,
+      "supported": 0.38,
+      "text": "What does no glam look like?",
+      "two_viewer": 0.37,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h35",
+      "promise": 0.0,
+      "supported": 0.45,
+      "text": "I'd rather show the real work.",
+      "two_viewer": 0.48,
+      "type": "relatable"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h36",
+      "promise": 0.0,
+      "supported": 0.44,
+      "text": "We share the work, not polish.",
+      "two_viewer": 0.35,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.02,
+      "key": "h37",
+      "promise": 0.0,
+      "supported": 0.23,
+      "text": "Show the problem, skip the glam.",
+      "two_viewer": 0.36,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.02,
+      "key": "h38",
+      "promise": 0.0,
+      "supported": 0.88,
+      "text": "Nobody's the director here.",
+      "two_viewer": 0.35,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.1,
+      "key": "h39",
+      "promise": 0.0,
+      "supported": 0.53,
+      "text": "Will an avatar replace us?",
+      "two_viewer": 0.44,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.02,
+      "key": "h40",
+      "promise": 0.0,
+      "supported": 0.27,
+      "text": "Nobody directs, so we all do.",
+      "two_viewer": 0.34,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h41",
+      "promise": 0.01,
+      "supported": 0.8,
+      "text": "Three builders, no directors.",
+      "two_viewer": 0.27,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.07,
+      "key": "h42",
+      "promise": 0.0,
+      "supported": 0.57,
+      "text": "Our only director was a joke.",
+      "two_viewer": 0.23,
+      "type": "confession"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h43",
+      "promise": 0.0,
+      "supported": 0.54,
+      "text": "No director, so we own it.",
+      "two_viewer": 0.26,
+      "type": "stakes"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h44",
+      "promise": 0.0,
+      "supported": 0.31,
+      "text": "If we skip glam, what's left?",
+      "two_viewer": 0.4,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h45",
+      "promise": 0.0,
+      "supported": 0.24,
+      "text": "I'll share the problem I hit.",
+      "two_viewer": 0.39,
+      "type": "relatable"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h46",
+      "promise": 0.01,
+      "supported": 0.59,
+      "text": "Filming together is the whole plan.",
+      "two_viewer": 0.25,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.05,
+      "key": "h47",
+      "promise": 0.11,
+      "supported": 0.71,
+      "text": "One meeting fills a week.",
+      "two_viewer": 0.28,
+      "type": "number"
+    }
+  ],
+  "generated": 50,
+  "generator": {
+    "lane": "sonnet",
+    "model": "claude-sonnet-5-5",
+    "why": "DeepSeek not used: DeepSeek needs a person's SPEND approval of $0.4 for script:hook-variants:2026-W48 (this spend is above the no-approval limit; approved_ref is required; this re"
+  },
+  "hook_row": "hok_08133808d5c811c53a55",
+  "idea": {
+    "angle": "There is no director and no glam; builders at a computer are enough to share the work.",
+    "pillar": "human",
+    "title": "No Studio, Just Builders"
+  },
+  "pair_rank": [
+    {
+      "answered": 6,
+      "key": "h24",
+      "pairs": 6,
+      "score": 3.28,
+      "text": "Do we even need a director?"
+    },
+    {
+      "answered": 6,
+      "key": "h15",
+      "pairs": 6,
+      "score": 3.08,
+      "text": "What if the whole team films?"
+    },
+    {
+      "answered": 6,
+      "key": "h01",
+      "pairs": 6,
+      "score": 2.88,
+      "text": "No studio, just three builders."
+    },
+    {
+      "answered": 6,
+      "key": "h03",
+      "pairs": 6,
+      "score": 2.76,
+      "text": "Nobody here directs these videos."
+    }
+  ],
+  "retrieved": [
+    {
+      "hook_id": "hok_b89a7a54f5f8e8b041d1",
+      "hook_type": "question",
+      "similarity": 0.4763,
+      "source_url": "https://www.youtube.com/watch?v=vl7HiMdGfjo",
+      "text": "What Happens When Everyone Can Build Software"
+    },
+    {
+      "hook_id": "hok_ce06fc608219d730792f",
+      "hook_type": "reveal",
+      "similarity": 0.4098,
+      "source_url": "https://www.youtube.com/shorts/emdx7im23ao",
+      "text": "This is the easiest way to build AI agents on easy mode."
+    },
+    {
+      "hook_id": "hok_47c3f9e19cb9703288bd",
+      "hook_type": "question",
+      "similarity": 0.4012,
+      "source_url": "https://www.youtube.com/watch?v=B6FxojoTHCc",
+      "text": "What's left to do when AI can build everything?"
+    },
+    {
+      "hook_id": "hok_7137ed7bd19b3399372a",
+      "hook_type": "reveal",
+      "similarity": 0.3782,
+      "source_url": "https://www.youtube.com/watch?v=y1-9yeYLJUo",
+      "text": "The Rise Of AI Coworkers"
+    },
+    {
+      "hook_id": "hok_397cd4cb089761d1e4f6",
+      "hook_type": "contrarian",
+      "similarity": 0.3713,
+      "source_url": "https://www.youtube.com/shorts/TJ2GD_w-bAY",
+      "text": "LET GO of your $20 tasks."
+    }
+  ],
+  "scroll_check": {
+    "pick": 2,
+    "reason": "It shows three people and no studio in one beat I can check on screen, so I stop and still believe them.",
+    "scores": [
+      3.0,
+      2.0,
+      5.0,
+      2.0
+    ]
+  }
+}

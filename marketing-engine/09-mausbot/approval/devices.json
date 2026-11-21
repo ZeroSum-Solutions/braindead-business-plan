@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "enabled": false,
+  "reason": "no device is paired with MausBot yet: Devin pairs his phone, then the session is enrolled here and committed",
+  "server": "http://127.0.0.1:8799",
+  "gatekeeper_bot_id": "9d33b888-17d0-4714-9533-a1cbc1a7145b",
+  "devices": []
+}

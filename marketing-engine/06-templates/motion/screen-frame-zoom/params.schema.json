@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "zs-motion-block/screen-frame-zoom/params",
+  "title": "screen-frame-zoom parameters",
+  "description": "Real screen capture (or phone footage) in a frame, highlight box, then zoom to the point. Tagged internal_rehearsal until phone footage arrives.",
+  "type": "object",
+  "properties": {
+    "src": {
+      "type": "string",
+      "title": "Screen still (a real capture, or output drawn from a real log; a video is mounted by the host, not here)",
+      "default": "assets/media/rehearsal-terminal.png"
+    },
+    "tag": {
+      "type": "string",
+      "title": "Provenance tag, always shown",
+      "default": "internal_rehearsal",
+      "maxLength": 28
+    },
+    "caption": {
+      "type": "string",
+      "title": "One line, what it means in plain words",
+      "default": "Check output from the real log",
+      "maxLength": 64
+    },
+    "focus_x": {
+      "type": "number",
+      "title": "Zoom target x, 0-1 of the image",
+      "default": 0.15,
+      "minimum": 0,
+      "maximum": 1,
+      "multipleOf": 0.01
+    },
+    "focus_y": {
+      "type": "number",
+      "title": "Zoom target y, 0-1 of the image",
+      "default": 0.89,
+      "minimum": 0,
+      "maximum": 1,
+      "multipleOf": 0.01
+    },
+    "zoom": {
+      "type": "number",
+      "title": "Zoom factor",
+      "default": 3.9,
+      "minimum": 1,
+      "maximum": 4,
+      "multipleOf": 0.1
+    }
+  },
+  "additionalProperties": false,
+  "x-block": "screen-frame-zoom",
+  "x-duration_s": 4.5,
+  "x-canvas": "1080x1920@30"
+}

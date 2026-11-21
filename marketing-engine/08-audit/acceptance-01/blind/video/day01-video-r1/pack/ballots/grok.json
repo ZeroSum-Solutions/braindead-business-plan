@@ -1,0 +1,222 @@
+{
+  "family": "xai",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "frames"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "001.png",
+          "note": "At t=0 the card only says Company Name, and by t=2s it has moved to Our Values; the spoken line is Welcome to Company Name, so the opening is a title card with no reason to stay."
+        },
+        "pacing_structure": {
+          "at": "t=8s",
+          "note": "After t=2s each card holds about six seconds, from Our Services at t=8s through Thank You at t=26s, with no turn."
+        },
+        "phone_readability": {
+          "at": "001.png",
+          "note": "Company Name is large and high contrast, but it is a single centered line on a wide landscape card, so on a phone it sits in a short band with empty margins."
+        },
+        "truthful_proof": {
+          "at": "004.png",
+          "note": "Our Services is a blank title card, and the spoken line Our services include solutions never shows a service, a person, or a screen."
+        },
+        "visual_continuity": {
+          "at": "007.png",
+          "note": "007.png matches 001.png: the same white field, blue border, and centered black word, with only the phrase changed and no subject across the seven cards."
+        },
+        "voice": {
+          "at": "001.png",
+          "note": "The spoken track is Welcome to Company Name. Our mission is to provide excellent service, a brand script with no detail only this speaker would say."
+        }
+      },
+      "last_third": "The last cards read Contact Us at t=20s and Thank You at t=26s, and the speech ends Thank you for watching.",
+      "last_third_at": "007.png",
+      "saw": "Seven landscape white cards with a blue border, each holding one centered black phrase from Company Name through Thank You.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "001.png",
+          "note": "At t=0.5s the frame is a dense PASS log and git history, while the spoken line is Nothing works yet. We start anyway, so the voice hooks and the picture does not."
+        },
+        "pacing_structure": {
+          "at": "t=15.5s",
+          "note": "Spoken beats change about every two seconds from the opening claim to What should we build next, with a visual stall where t=15.5s and t=18s show the same git log."
+        },
+        "phone_readability": {
+          "at": "009.png",
+          "note": "The smallest text is the version log, which wraps mid-word (quarant ined, JSO NL) and runs off the right edge."
+        },
+        "truthful_proof": {
+          "at": "004.png",
+          "note": "The log prints ok false, then issues no cli.py and no PIPELINE.md for the cut and qc pipelines, a real failing check on this machine."
+        },
+        "visual_continuity": {
+          "at": "011.png",
+          "note": "011.png still has the same REC bar, black field, and monospace log as 001.png; the minor slip is that 007.png and 008.png repeat the same git log."
+        },
+        "voice": {
+          "at": "005.png",
+          "note": "Around this frame the speaker says Ah one short video every day, a spoken stumble and a specific plan, with no face on screen."
+        }
+      },
+      "last_third": "The closing frame stays on an engine models audit that prints ok true and exit 0, just after the spoken ask What should we build next?",
+      "last_third_at": "011.png",
+      "saw": "A vertical screen recording of a dark terminal labeled internal_rehearsal, with a REC timer and scrolling command output, plus spoken captions.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 4,
+        "phone_readability": 1,
+        "truthful_proof": 5,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "001.png",
+          "note": "At t=0 the card says Are you READY to level up?, and the speech opens Hey guys, are you ready to level up your business, a stock hook that never names a company."
+        },
+        "pacing_structure": {
+          "at": "t=8s",
+          "note": "Here is the secret nobody tells you holds until t=14s, then the next cards are a mindset slogan, Take action today, and Like and subscribe, each about six seconds apart."
+        },
+        "phone_readability": {
+          "at": "002.png",
+          "note": "The headlines are large white type, and the smallest object is the unlabeled rocket, centered on a wide landscape frame."
+        },
+        "truthful_proof": {
+          "at": "002.png",
+          "note": "The only picture besides type is a small rocket emoji, and the promised secret is never shown."
+        },
+        "visual_continuity": {
+          "at": "002.png",
+          "note": "001.png and 007.png share the same gradient and centered white type, while 002.png drops the type for a lone rocket."
+        },
+        "voice": {
+          "at": "007.png",
+          "note": "The card and the closing speech both say like and subscribe, a generic creator sign-off."
+        }
+      },
+      "last_third": "At t=20s the card says Take action today, and at t=26s it says Like and subscribe.",
+      "last_third_at": "007.png",
+      "saw": "Landscape purple-to-blue gradient cards with large white slogans, plus one rocket emoji at t=0.5s.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "001.png",
+          "note": "At t=0 the card says THE #1 BEST SOLUTION, and by t=2s it says TRUSTED BY MILLIONS, with no product named."
+        },
+        "pacing_structure": {
+          "at": "t=14s",
+          "note": "Each superlative holds about six seconds, and GUARANTEED SUCCESS at t=14s leads to THE FUTURE IS HERE and JOIN NOW with no turn."
+        },
+        "phone_readability": {
+          "at": "001.png",
+          "note": "THE #1 BEST SOLUTION is the longest, smallest line; it is high contrast and centered on a wide landscape card."
+        },
+        "truthful_proof": {
+          "at": "005.png",
+          "note": "GUARANTEED SUCCESS is yellow type on an empty black field, and the speech says Trusted by millions with nothing shown."
+        },
+        "visual_continuity": {
+          "at": "007.png",
+          "note": "007.png matches 001.png: black field, centered yellow caps, and a new slogan only."
+        },
+        "voice": {
+          "at": "003.png",
+          "note": "TRUSTED BY MILLIONS matches the spoken line Trusted by millions, a brand boast with no speaker detail."
+        }
+      },
+      "last_third": "The last cards say THE FUTURE IS HERE and then JOIN NOW, and the speech ends Join now.",
+      "last_third_at": "007.png",
+      "saw": "Landscape black cards with one yellow all-caps slogan each, from THE #1 BEST SOLUTION to JOIN NOW.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "001.png",
+          "note": "At t=0.5s the frame prints Nothing works yet. We start anyway. in large type, with a second caption Nothing works yet. and a DAY 01 badge; anyway. is faded and the sentence is doubled."
+        },
+        "pacing_structure": {
+          "at": "t=8s",
+          "note": "Captions change about every 2.5 seconds from the opening claim to the question, while the Film and Cut graphic holds from t=8s through t=10.5s."
+        },
+        "phone_readability": {
+          "at": "003.png",
+          "note": "The caption We do not have is large, and it covers the subject; the smallest text is the dim terminal log, clipped at the right edge."
+        },
+        "truthful_proof": {
+          "at": "002.png",
+          "note": "Behind Three friends. the log shows no cli.py, no PIPELINE.md, exit 1, then engine scan secrets with clean true."
+        },
+        "visual_continuity": {
+          "at": "009.png",
+          "note": "The DAY 01 badge and purple accent hold from 001.png to 010.png, but 009.png stacks a hero What should we build next? on top of a second caption What should we build."
+        },
+        "voice": {
+          "at": "010.png",
+          "note": "The frame asks What should we build next? and adds TOMORROW: DAY TWO. SAME DESK., and the track includes the spoken stumble Ah one short video every day."
+        }
+      },
+      "last_third": "The final frame keeps the question What should we build next? and the line TOMORROW: DAY TWO. SAME DESK.",
+      "last_third_at": "010.png",
+      "saw": "A vertical terminal recording with a DAY 01 badge, large white-and-purple captions, and short chapter labels over the log.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 2,
+        "truthful_proof": 4,
+        "visual_continuity": 3,
+        "voice": 5
+      }
+    }
+  },
+  "judge": "grok",
+  "meta": {
+    "attempts": 2,
+    "duration_s": 478.918
+  },
+  "modality": "frames",
+  "model": "grok-4.7",
+  "pack_id": "run-video-acaeced3",
+  "pack_sha256": "36aee76e237bb779c23ec5f8e38772fc91ceedb0fbd2cf3bbe382fff9539efad",
+  "ranking": [
+    "E",
+    "B",
+    "C",
+    "A",
+    "D"
+  ],
+  "run_id": "judge-20261120T033948Z-7657ba"
+}

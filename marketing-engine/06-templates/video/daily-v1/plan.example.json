@@ -1,0 +1,102 @@
+{
+  "template": "daily-v1",
+  "day": 1,
+  "total": 58,
+  "duration": 21,
+  "hook": "Nothing works *yet*. We start anyway.",
+  "footage": {
+    "src": "footage/rehearsal.mp4",
+    "kind": "internal_rehearsal",
+    "label": "Real `hyperframes check` output, captured from this build and drawn as a terminal by make-rehearsal.py. Not a screen recording of a window. Not a person. Swap: build.py swap-footage <clip>",
+    "sha256": "b51e3a6cb33e5953c78ca6e91d9f89b415d05d7e4e643f6e0f70fc461a74dbf5"
+  },
+  "captions": [
+    {
+      "w": "Three",
+      "s": 3.5,
+      "e": 3.85
+    },
+    {
+      "w": "friends.",
+      "s": 3.85,
+      "e": 4.5
+    },
+    {
+      "w": "One",
+      "s": 4.8,
+      "e": 5.05
+    },
+    {
+      "w": "company.",
+      "s": 5.05,
+      "e": 5.7
+    },
+    {
+      "w": "No",
+      "s": 6.0,
+      "e": 6.2
+    },
+    {
+      "w": "name",
+      "s": 6.2,
+      "e": 6.5
+    },
+    {
+      "w": "yet.",
+      "s": 6.5,
+      "e": 7.1
+    },
+    {
+      "w": "We",
+      "s": 7.4,
+      "e": 7.55
+    },
+    {
+      "w": "start",
+      "s": 7.55,
+      "e": 7.9
+    },
+    {
+      "w": "today.",
+      "s": 7.9,
+      "e": 8.4
+    }
+  ],
+  "blocks": [
+    {
+      "block": "hook-title",
+      "start": 0,
+      "dur": 3.2
+    },
+    {
+      "block": "day-label",
+      "start": 0,
+      "dur": 21,
+      "exit": false
+    },
+    {
+      "block": "word-caption",
+      "start": 3.4,
+      "dur": 5.2
+    },
+    {
+      "block": "lower-third",
+      "start": 8.8,
+      "dur": 3.5,
+      "vars": {
+        "label": "On screen",
+        "line": "Real check output, drawn as a terminal"
+      }
+    },
+    {
+      "block": "name-reveal",
+      "start": 12.5,
+      "dur": 4.5
+    },
+    {
+      "block": "end-question",
+      "start": 17,
+      "dur": 4
+    }
+  ]
+}

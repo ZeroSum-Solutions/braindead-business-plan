@@ -1,0 +1,11 @@
+Day 2 of building our company in public. A second reviewer just found 14 problems in our work.
+
+Eight of them were blockers, the kind that stop us from shipping.
+
+Here's what we did next. We didn't just trust the list. We checked every single one against the code first. Reviewers can be wrong, and we didn't want to fix things that weren't actually broken.
+
+Some of those problems turned out to be real. We fixed those. The rest we looked at, and we only changed what the code backed up.
+
+That's the whole day. One review, fourteen findings, and every one of them checked before we touched anything.
+
+Tomorrow, we fix the blockers and run the review again. I'll show you what comes back.

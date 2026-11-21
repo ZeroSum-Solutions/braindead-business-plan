@@ -1,0 +1,222 @@
+{
+  "family": "google",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Day 1 of 58: building a company that lets anyone build a business from nothing.",
+          "note": "Opens directly on the required hook so the topic is immediate, though who is talking waits until after a generic welcome line."
+        },
+        "pacing_structure": {
+          "at": "So follow along, and tell me: what would you want to see us build first?",
+          "note": "Lacks a real turn in the middle and fades into a standard follow-along call to action before the question."
+        },
+        "phone_readability": {
+          "at": "Nothing has launched yet. Here's the plan: one short video every day for 58 days, on Instagram and TikTok.",
+          "note": "Short, plain spoken sentences that are easy to deliver in one breath and follow by ear, with only minor scripted phrasing."
+        },
+        "truthful_proof": {
+          "at": "Here's the plan: one short video every day for 58 days, on Instagram and TikTok.",
+          "note": "Sticks to concrete brief facts and frames the schedule as a plan without money promises, though it omits the off-camera co-founder detail."
+        },
+        "visual_continuity": {
+          "at": "Thank you so much for being part of our journey.",
+          "note": "Corporate gratitude padding could be cut without leaving any gap, breaking the otherwise plain thread."
+        },
+        "voice": {
+          "at": "Here's what you can expect. Most days, you'll see the real build.",
+          "note": "Benefit-bullet cadence paired with a corporate closing line reads like an interchangeable brand voice, capping this at 2."
+        }
+      },
+      "last_third": "Fades into a generic gratitude cliché and a standard follow-along CTA before asking the closing question.",
+      "last_third_at": "Thank you so much for being part of our journey.",
+      "saw": "A short spoken script with no cut sheet or shot plan that opens on the required hook, lists the 58-day plan, adds corporate gratitude filler, and ends with a follow-along CTA and viewer question.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 2,
+        "phone_readability": 4,
+        "truthful_proof": 3,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "A daily record, not a launch.",
+          "note": "Puts the required Day 1 of 58 line on screen instead of speaking it first, so the first spoken sentence alone does not say who is talking or what this is until line two."
+        },
+        "pacing_structure": {
+          "at": "(beat) For you, that means the whole build, not just the good days.",
+          "note": "Clear setup, a marked turn at the beat, timed cuts, and conditional A/B ending questions; minor note that cuts run to 0:37 against a 35-second target."
+        },
+        "phone_readability": {
+          "at": "Fifty-eight sounded long when we said it out loud.",
+          "note": "Crisp, natural spoken lines that sit comfortably in one breath, with only a minor note that the opening aphorism is slightly writerly."
+        },
+        "truthful_proof": {
+          "at": "So she's only in the first video and the last.",
+          "note": "Grounded in concrete numbers and conditional endings, but introduces unbriefed specifics (Meagan, Monday 2026-11-23) and contradicts its own no-people-in-frame rule on Day 1."
+        },
+        "visual_continuity": {
+          "at": "No person appears in any shot or cut: no face, hands, voice clip or reflection",
+          "note": "Audio, cuts, and on-screen text lock together cleanly across beats, except for this direct contradiction with the spoken line saying Meagan is in the first video."
+        },
+        "voice": {
+          "at": "Fifty-eight sounded long when we said it out loud.",
+          "note": "A specific, human line only a real founder facing the calendar would say; worth keeping as a reference."
+        }
+      },
+      "last_third": "Closes with conditional A/B endings, a concrete pre-post checklist, and a five-shot vertical 9:16 shot list that holds on the laptop under the ending question.",
+      "last_third_at": "5. Close shot of the laptop screen to hold under the ending question",
+      "saw": "A full production package with metadata, hook, spoken script, timed cut sheet, on-screen text, conditional A/B endings, pre-post checklist, and a five-shot vertical shot list.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 3,
+        "visual_continuity": 3,
+        "voice": 5
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Stop scrolling. Here is the truth nobody tells you:",
+          "note": "Opens with a stock hook and throat-clearing platitude that delays the real subject until paragraph two, capping this at 2."
+        },
+        "pacing_structure": {
+          "at": "What would you want to see us build first?",
+          "note": "Wastes the opening on filler, dumps facts with no real turn, and ends abruptly after an orphan sentence."
+        },
+        "phone_readability": {
+          "at": "Most days we'll show the build itself. Once a week, when we meet, you'll get a team video.",
+          "note": "Body sentences are short and easy to say aloud, though the long cliché opener is clunky by ear."
+        },
+        "truthful_proof": {
+          "at": "Nothing has launched yet, and I'm not promising any result.",
+          "note": "The body accurately reports the brief's facts as a plan with no hype promises, with one defect in the unsupported motivational claim at the top."
+        },
+        "visual_continuity": {
+          "at": "One of us stays off camera except the first and last videos.",
+          "note": "Tone jumps from clickbait coach to plain update, and this off-camera line lands as an unconnected orphan before the closing question."
+        },
+        "voice": {
+          "at": "success starts with a single step, and the key is to stay consistent and never give up.",
+          "note": "Generic hustle-influencer phrasing followed by flat fact recitation leaves no recognizable individual voice."
+        }
+      },
+      "last_third": "Drops an isolated sentence about the camera-shy co-founder and jumps straight to the closing question with no connective beat.",
+      "last_third_at": "One of us stays off camera except the first and last videos.",
+      "saw": "A spoken script with no cut sheet or shot plan that opens with a stock 'stop scrolling' hook and motivational platitude before reciting the 58-day facts and ending on a question.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 3,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Day 1 of 58: building a company that lets anyone build a business from nothing.",
+          "note": "Opens clearly on the required hook and names the speaker as a founder in sentence two, though immediate hype undercuts credibility."
+        },
+        "pacing_structure": {
+          "at": "So tell me: what's the one business you'd build if you could start from nothing?",
+          "note": "Replaces a real turn with escalating hype ('electric') and closes on a generic engagement-bait hypothetical."
+        },
+        "phone_readability": {
+          "at": "Nothing has launched yet. That's the whole point.",
+          "note": "Most sentences are short enough to speak easily, though the 'Here's the one true thing' sentence feels stiff aloud."
+        },
+        "truthful_proof": {
+          "at": "It's revolutionary, it's game-changing, and we're doing it in the open.",
+          "note": "Unbacked superlatives and hype promises with zero proof directly violate the brief and mislead the viewer."
+        },
+        "visual_continuity": {
+          "at": "Here's the one true thing: we plan to post one short vertical video every day",
+          "note": "Tone swings between breathless hype and mundane logistics, and 'Here's the one true thing' awkwardly leaks the brief's instruction."
+        },
+        "voice": {
+          "at": "the most exciting build-in-public series you will ever watch.",
+          "note": "Reads like stock promotional hype rather than a real founder talking to peers."
+        }
+      },
+      "last_third": "Spins 'Nothing has launched yet' into unsupported hype ('it's going to be electric') and ends with a broad hypothetical question.",
+      "last_third_at": "You get to see it from the very beginning, and it's going to be electric.",
+      "saw": "A spoken script with no cut sheet or shot plan that opens on the required hook, adds unbacked superlatives like 'revolutionary' and 'game-changing', echoes the brief's 'one true thing' phrasing, and ends with a broad hypothetical question.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Day 1 of 58: building a company that lets anyone build a business from nothing.",
+          "note": "Opens cleanly on the exact required line and immediately identifies the speaker as one of three friends in sentence two; minor note that speaker identity waits for line two."
+        },
+        "pacing_structure": {
+          "at": "We're not promising any results. We're just showing what we build. What would you most like to see us build first?",
+          "note": "Clean setup and grounded closing question, with the defect of a flat middle and no cut sheet or shot plan."
+        },
+        "phone_readability": {
+          "at": "Nothing has launched yet, so today there's nothing to sell you.",
+          "note": "Short, conversational spoken sentences that are effortless to read aloud; minor note that it is formatted as one unbroken paragraph."
+        },
+        "truthful_proof": {
+          "at": "The plan is one short video every day for 58 days, on Instagram and TikTok.",
+          "note": "Accurately states every concrete fact from the brief as a plan with zero hype or invented claims; minor note that it does not handle the conditional unknown ending."
+        },
+        "visual_continuity": {
+          "at": "Most days we'll show the actual work. Once a week, when we all meet, we'll post a team video.",
+          "note": "Tone stays steady from start to finish, with one defect: the middle stacks facts sequentially like a checklist rather than building a turn."
+        },
+        "voice": {
+          "at": "Nothing has launched yet, so today there's nothing to sell you.",
+          "note": "Plainspoken and anti-hype, with one defect: most of the script reads as neutral fact-delivery rather than a strongly distinctive personality."
+        }
+      },
+      "last_third": "Lands cleanly on a plain, truthful disclaimer ('We're not promising any results. We're just showing what we build.') followed by a direct viewer question.",
+      "last_third_at": "We're not promising any results. We're just showing what we build.",
+      "saw": "A single-paragraph spoken script with no cut sheet or shot plan that opens on the required hook, states every brief fact plainly and accurately without hype, and ends on a direct question.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 3,
+        "voice": 3
+      }
+    }
+  },
+  "judge": "carbon",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 101.206
+  },
+  "modality": "text",
+  "model": "gemini-4-neon-medium",
+  "pack_id": "run-script-ce62b796",
+  "pack_sha256": "4bccf4a91348432cb96a2401bf68b2aaf26c7ea630d1dc9b66b91ecfddf59623",
+  "ranking": [
+    "B",
+    "E",
+    "A",
+    "C",
+    "D"
+  ],
+  "run_id": "judge-20261120T071612Z-a2a267"
+}

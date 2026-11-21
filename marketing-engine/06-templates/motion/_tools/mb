@@ -1,0 +1,696 @@
+#!/usr/bin/env -S uv run --quiet --python 3.12 --with pillow --with numpy python
+"""mb: build, check and test the twelve motion blocks.
+
+Usage (from anywhere):
+  mb sync          inject brand.json tokens + shared base into every block.html
+  mb stage         build one HyperFrames project per block under the stage dir
+  mb check         run `hyperframes check` on every staged block
+  mb snap          write the five frames (0/25/50/75/100%) next to each block.html
+  mb lint-motion   fail on linear tweens on UI, ease-in on entrances, scale(0), long tweens
+  mb lint-copy     fail on banned claims, prices and withheld names in block defaults
+  mb validate      params.schema.json agrees with block.html variables; reference.json is real
+  mb overlay       draw the adopted safe zone over a real block frame at 360x640
+  mb phone-overlay --image shot.png --platform instagram   record a REAL phone screenshot as safe-zone evidence
+  mb pack          contact sheet of all blocks x five frames
+  mb rebrand-test  change one token in a COPY of brand.json, re-render, prove every block changed
+  mb judgepack     cut five frames across each block's entrance and write the blind-panel sheets (_reports/judge-pack)
+  mb all           sync, validate, lint-*, stage, check, snap, pack
+Options: --root DIR (motion dir)  --brand FILE  --stage DIR  --only a,b
+"""
+import argparse, json, os, re, shutil, subprocess, sys, textwrap, hashlib
+from pathlib import Path
+
+HF = "hyperframes@0.9.70"
+GSAP = "https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"
+HERE = Path(__file__).resolve().parent
+ROOT_DEFAULT = HERE.parent
+ME = ROOT_DEFAULT.parent.parent          # marketing-engine
+BRAND_DEFAULT = ME / "05-brand" / "brand.json"
+STAGE_DEFAULT = ME / "assets" / "generated" / "p05-motion-stage"
+FRAME_PCT = [0, 25, 50, 75, 100]
+CHANGE_PCT = 0.02  # percent of the 1080x1920 frame (about 400 pixels). Renders are deterministic, so an unchanged block differs by exactly 0.
+
+def blocks(root, only=None):
+    names = sorted(p.name for p in Path(root).iterdir() if p.is_dir() and (p / "block.html").exists())
+    if only:
+        want = only.split(",")
+        names = [n for n in names if n in want]
+    return names
+
+def load_brand(path):
+    return json.loads(Path(path).read_text())
+
+# ---------- sync ----------
+def font_faces(b):
+    t = b["type"]
+    d, body, mono = t["display"], t["body"], t["mono"]
+    fam = d["family"]   # brand display name; its files are the fallback face until the licensed files arrive
+    faces = [
+        (fam, "normal", "300 700", d["file_normal"]),
+        (fam, "italic", "300 700", d["file_italic"]),
+        (body["family"], "normal", "100 900", body["file"]),
+        (mono["family"], "normal", "100 700", mono["file"]),
+    ]
+    return "\n".join(
+        f'@font-face{{font-family:"{f}";font-style:{s};font-weight:{w};src:url("{u}") format("woff2");font-display:block}}'
+        for f, s, w, u in faces)
+
+def tokens_css(b):
+    c, t, r, v = b["color"], b["type"], b["radius"], b["video"]
+    disp = f'"{t["display"]["family"]}",serif'
+    lines = [f"--{k.replace('_','-')}:{val};" for k, val in c.items()]
+    lines += [
+        f"--font-display:{disp};",
+        f'--font-body:"{t["body"]["family"]}",system-ui,sans-serif;',
+        f'--font-mono:"{t["mono"]["family"]}",ui-monospace,monospace;',
+        f'--mono-track:{t["mono"]["tracking_em"]}em;',
+        f'--r-action:{r["action"]}px;--r-card:{r["card"]}px;',
+        f'--hook-size:{t["hook"]["size_px"]}px;--hook-lh:{t["hook"]["line_height"]};--hook-track:{t["hook"]["tracking_em"]}em;',
+        f'--cap-size:{t["caption"]["size_px"]}px;--cap-lh:{t["caption"]["line_height"]};--cap-weight:{t["caption"]["weight"]};',
+        f'--display-weight:{t["display"]["weight"]};',
+    ]
+    return "#root{" + "".join(lines) + "}"
+
+def brand_js(b):
+    m = b["motion"]
+    keep = {
+        "brand_version": b["brand_version"],
+        "name_approved": b["name_approved"], "price_approved": b["price_approved"],
+        # a withheld name is never embedded in a block while the flag is false: a stale or leaked copy then holds nothing
+        "name": b["name"] if b["name_approved"] is True else None,
+        "product_name": b["product_name"] if b["name_approved"] is True else None,
+        "motion": {k: m[k] for k in ["ease_arrive","ease_arrive_alt","ease_move","ease_exit","ease_draw","enter_s","move_s","exit_s","stagger_s","start_scale","enter_distance_px","max_tween_s"]},
+        "color": b["color"],
+        "caption": {"size_px": b["type"]["caption"]["size_px"], "max_lines": b["type"]["caption"]["max_lines"]},
+        "hook_max_words": b["type"]["hook"]["max_words"],
+    }
+    return "const BRAND = " + json.dumps(keep, separators=(",", ":")) + ";"
+
+def region(text, tag, body):
+    pat = re.compile(rf"(/\*{re.escape(tag)}:begin\*/).*?(/\*{re.escape(tag)}:end\*/)", re.S)
+    if not pat.search(text):
+        raise SystemExit(f"missing /*{tag}:begin*/../*{tag}:end*/ in block")
+    return pat.sub(lambda m: f"{m.group(1)}\n{body}\n{m.group(2)}", text)
+
+def cmd_sync(a):
+    b = load_brand(a.brand)
+    shared = Path(a.root) / "_shared"
+    css = font_faces(b) + "\n" + tokens_css(b) + "\n" + (shared / "base.css").read_text()
+    js = brand_js(b) + "\n" + (shared / "base.js").read_text()
+    n = 0
+    for name in blocks(a.root, a.only):
+        p = Path(a.root) / name / "block.html"
+        t = p.read_text()
+        t2 = region(region(t, "brand", css.rstrip()), "brand-js", js.rstrip())
+        if t2 != t:
+            p.write_text(t2)
+        n += 1
+    print(f"sync: {n} blocks, brand {b['brand_version']}, accent {b['color']['accent']}, canvas {b['color']['canvas']}")
+
+# ---------- stage ----------
+def block_meta(root, name):
+    t = (Path(root) / name / "block.html").read_text()
+    cid = re.search(r'data-composition-id="([^"]+)"', t).group(1)
+    dur = float(re.search(r'data-mb-duration="([\d.]+)"', t).group(1))
+    return cid, dur
+
+def host_html(cid, dur, src, vars_json=None, w=1080, h=1920):
+    vv = ""
+    if vars_json:
+        vv = " data-variable-values='" + json.dumps(vars_json).replace("'", "&#39;") + "'"
+    return f"""<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width={w}, height={h}">
+<meta name="credit" content="zs-agent-business marketing-engine, block stage host">
+<script src="{GSAP}"></script>
+<style>*{{margin:0;padding:0;box-sizing:border-box}}html,body{{width:{w}px;height:{h}px;overflow:hidden;background:#050505}}</style></head>
+<body>
+<div id="main" data-composition-id="main" data-start="0" data-duration="{dur}" data-width="{w}" data-height="{h}">
+  <div id="slot" data-composition-id="{cid}" data-composition-src="{src}" data-start="0" data-duration="{dur}" data-track-index="0" data-width="{w}" data-height="{h}"{vv}></div>
+</div>
+<script>window.__timelines=window.__timelines||{{}};window.__timelines["main"]=gsap.timeline({{paused:true}});</script>
+</body></html>
+"""
+
+def fonts_dir(a):
+    return Path(a.brand).resolve().parent / "fonts"
+
+def stage_one(a, name, vars_json=None):
+    cid, dur = block_meta(a.root, name)
+    sd = Path(a.stage) / name
+    if sd.exists():
+        shutil.rmtree(sd)
+    (sd / "compositions").mkdir(parents=True)
+    shutil.copy(Path(a.root) / name / "block.html", sd / "compositions" / "block.html")
+    (sd / "assets").mkdir()
+    os.symlink(fonts_dir(a), sd / "assets" / "fonts")
+    media = Path(a.root) / "_shared" / "media"
+    if media.exists():
+        os.symlink(media, sd / "assets" / "media")   # real capture stills a block references as assets/media/...
+    (sd / "index.html").write_text(host_html(cid, dur, "compositions/block.html", vars_json))
+    (sd / "hyperframes.json").write_text(json.dumps({"paths": {"blocks": "compositions", "components": "compositions/components", "assets": "assets"}, "media": {"autoProxy": True}}))
+    (sd / "meta.json").write_text(json.dumps({"id": f"mb-{name}", "name": f"mb-{name}"}))
+    return sd
+
+def cmd_stage(a):
+    for n in blocks(a.root, a.only):
+        sd = stage_one(a, n)
+    print(f"stage: {len(blocks(a.root, a.only))} projects under {a.stage}")
+
+def run(cmd, cwd=None, timeout=600):
+    return subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=timeout)
+
+def cmd_check(a):
+    cmd_stage(a)
+    out = []
+    bad = 0
+    for n in blocks(a.root, a.only):
+        sd = Path(a.stage) / n
+        r = run(["npx", "--yes", HF, "check", str(sd), "--no-cache"])   # --safe-zone defaults to all three platforms (tiktok, reels, shorts); it takes one value, so the default is the right call
+        txt = (r.stdout + r.stderr)
+        txt = re.sub(r"\x1b\[[0-9;]*m", "", txt)
+        status = "PASS" if r.returncode == 0 else "FAIL"
+        warn = len(re.findall(r"^\s+⚠", txt, re.M))
+        errs = len(re.findall(r"^\s+✗", txt, re.M))
+        sz_hits = len(re.findall(r"outside_safe_zone", txt))
+        if sz_hits:   # hyperframes only warns; the platform bands are a hard rule for us
+            status, bad = "FAIL", bad + 1
+            txt += f"\nmb: {sz_hits} outside_safe_zone finding(s): a block breaks the TikTok/Reels/Shorts clear bands"
+        bad += r.returncode != 0
+        out.append(f"===== {n}: {status} (exit {r.returncode}, {errs} errors, {warn} warnings)\n{txt.strip()}\n")
+        print(f"check {n}: {status} errors={errs} warnings={warn}")
+    rep = Path(a.root) / "_reports"
+    rep.mkdir(exist_ok=True)
+    if not a.only:  # a partial run must not overwrite the full report
+        (rep / "check-all.txt").write_text(f"npx {HF} check <stage>/<block>  (one HyperFrames project per block)\n\n" + "\n".join(out))
+    if bad:
+        sys.exit(1)
+
+# ---------- snap ----------
+def frame_times(dur):
+    ts = [round(dur * p / 100, 3) for p in FRAME_PCT]
+    ts[-1] = round(dur - 1 / 30, 3)   # last drawn frame
+    return ts
+
+def snap_block(a, name, outdir=None, vars_json=None):
+    sd = stage_one(a, name, vars_json)
+    cid, dur = block_meta(a.root, name)
+    ts = frame_times(dur)
+    tmp = Path(a.stage) / f"_snap_{name}"
+    if tmp.exists():
+        shutil.rmtree(tmp)
+    r = run(["npx", "--yes", HF, "snapshot", str(sd), "--at", ",".join(map(str, ts)), "--no-end", "-o", str(tmp), "--json"], timeout=300)
+    if r.returncode != 0:
+        raise SystemExit(f"snapshot failed for {name}:\n{r.stdout}\n{r.stderr}")
+    pngs = sorted(p for p in tmp.glob("*.png") if not p.name.startswith("contact"))
+    if len(pngs) != 5:
+        raise SystemExit(f"{name}: expected 5 frames, got {[p.name for p in pngs]}")
+    # order by the time in the name
+    def key(p):
+        m = re.search(r"([\d.]+)s", p.name)
+        return float(m.group(1)) if m else 0
+    pngs.sort(key=key)
+    dest = Path(outdir) if outdir else Path(a.root) / name
+    dest.mkdir(parents=True, exist_ok=True)
+    for p, pct in zip(pngs, FRAME_PCT):
+        shutil.copy(p, dest / f"frame-{pct:03d}.png")
+    shutil.rmtree(tmp)
+    return dest
+
+def cmd_snap(a):
+    for n in blocks(a.root, a.only):
+        d = snap_block(a, n)
+        print(f"snap {n}: 5 frames -> {d}")
+
+# ---------- lints ----------
+def tween_calls(js):
+    """Yield (lineno, text) for each tween/set call line in script."""
+    for i, line in enumerate(js.splitlines(), 1):
+        if re.search(r"\b(tl|gsap)\.(to|from|fromTo|set)\(", line) or "ease" in line:
+            yield i, line
+
+TOKEN = re.compile(r"^(?:B|BRAND)\.motion\.([a-z_]+)$")
+
+def expr_after(code, key):
+    """Yield the source of each `key: <expr>` value in a line of script (up to the top-level , or })."""
+    for m in re.finditer(rf"(?<![\w.]){key}\s*:\s*", code):
+        i, depth, q = m.end(), 0, None
+        j = i
+        while j < len(code):
+            c = code[j]
+            if q:
+                if c == q:
+                    q = None
+            elif c in "\"'`":
+                q = c
+            elif c in "([{":
+                depth += 1
+            elif c in ")]}":
+                if depth == 0:
+                    break
+                depth -= 1
+            elif c == "," and depth == 0:
+                break
+            j += 1
+        yield code[i:j].strip()
+
+def eval_arith(src):
+    """Evaluate a pure-number expression (+ - * / and parentheses). None when it holds anything else."""
+    import ast
+    if not re.fullmatch(r"[\d.\s+\-*/()]+", src):
+        return None
+    try:
+        return float(eval(compile(ast.parse(src, mode="eval"), "<d>", "eval"), {"__builtins__": {}}, {}))
+    except Exception:
+        return None
+
+def resolve_duration(expr, brand):
+    """Return the list of possible values of a duration expression, or None when it cannot be resolved statically."""
+    out = []
+    for alt in [x.strip() for x in expr.split("||")]:
+        if alt == "o.d":
+            continue                       # caller-supplied: the `d:` option at the call site is linted on its own
+        m = TOKEN.match(alt)
+        if m and isinstance(brand["motion"].get(m.group(1)), (int, float)):
+            out.append(float(brand["motion"][m.group(1)]))
+            continue
+        v = eval_arith(alt)
+        if v is None:
+            return None
+        out.append(v)
+    return out
+
+def lint_block(name, text, brand):
+    errs, warns = [], []
+    max_t = brand["motion"]["max_tween_s"]
+    script = "\n".join(re.findall(r"<script>(.*?)</script>", text, re.S))
+    script = re.sub(r"/\*brand-js:begin\*/.*?/\*brand-js:end\*/", "", script, flags=re.S)  # helpers are linted once in base.js
+    style = "\n".join(re.findall(r"<style>(.*?)</style>", text, re.S))
+    style = re.sub(r"/\*brand:begin\*/.*?/\*brand:end\*/", "", style, flags=re.S)
+    for i, line in enumerate(script.splitlines(), 1):
+        code = re.sub(r"/\*.*?\*/", "", line.split("//")[0])  # comments and markers are not code
+        if re.search(r"ease\s*:\s*[\"'](none|linear)[\"']", code) and "constant-motion" not in line:
+            errs.append(f"{name}: script line {i}: linear tween on a UI element: {line.strip()[:90]}")
+        if "ease_exit" in code and "/*exit*/" not in line:
+            errs.append(f"{name}: script line {i}: ease_exit token used outside an exit tween")
+        m = re.search(r"ease\s*:\s*[\"']([\w.]+)[\"']", code)
+        if m and re.search(r"\.in$", m.group(1)) and "/*exit*/" not in line:
+            errs.append(f"{name}: script line {i}: ease-in outside an exit tween: {line.strip()[:90]}")
+        # eases must be a string literal, a brand token, or the caller's `o.ease`: a computed ease cannot be checked
+        for ex in expr_after(code, "ease"):
+            for alt in [x.strip() for x in ex.split("||")]:
+                if re.fullmatch(r"[\"'][\w.()\-, ]+[\"']", alt) or alt == "o.ease" or (TOKEN.match(alt) and TOKEN.match(alt).group(1).startswith("ease_")):
+                    continue
+                if "constant-motion" in line:
+                    continue
+                errs.append(f"{name}: script line {i}: ease expression {alt!r} is computed; use a literal or a brand ease token so it can be linted")
+        if re.search(r"scale\s*:\s*0(?![.\d])", code) or re.search(r"scale\(0\)", code):
+            errs.append(f"{name}: script line {i}: scale(0) is banned (start 0.9-0.97 with opacity 0)")
+        if re.search(r"repeat\s*:\s*-1", code):
+            errs.append(f"{name}: script line {i}: repeat:-1 loop is banned")
+        if re.search(r"bounce|elastic|back\.", code):
+            errs.append(f"{name}: script line {i}: bounce/elastic/back ease on UI is banned")
+        exempt = "/*long*/" in line or '"#seam"' in line  # #seam = ambient background glow, not a UI element
+        for key in ("duration", "d"):
+            for ex in expr_after(code, key):
+                vals = resolve_duration(ex, brand)
+                if vals is None:
+                    if not exempt:
+                        errs.append(f"{name}: script line {i}: {key} expression {ex!r} cannot be resolved to a number, so it cannot be checked against max_tween_s {max_t}s (use literals or brand tokens, or mark /*long*/ if a deliberate hold)")
+                elif vals and max(vals) > max_t and not exempt:
+                    errs.append(f"{name}: script line {i}: tween {max(vals):g}s exceeds max_tween_s {max_t}s (mark /*long*/ if a deliberate marketing hold)")
+    for i, line in enumerate(style.splitlines(), 1):
+        if re.search(r"(transition|animation)[^;]*\blinear\b", line) and "constant-motion" not in line:
+            errs.append(f"{name}: style line {i}: linear CSS timing on UI: {line.strip()[:90]}")
+        if re.search(r"transition\s*:\s*all", line):
+            errs.append(f"{name}: style line {i}: transition: all is banned")
+        if re.search(r"scale\(0\)", line):
+            errs.append(f"{name}: style line {i}: scale(0) is banned")
+    return errs, warns
+
+def cmd_lint_motion(a):
+    b = load_brand(a.brand)
+    errs = []
+    for k, v in b["motion"].items():  # the tokens themselves must be clean before any block uses them
+        if k.startswith("ease_") and isinstance(v, str):
+            if re.search(r"^(none|linear)$|bounce|elastic|back", v) or (k != "ease_exit" and v.endswith(".in")):
+                errs.append(f"brand.json motion.{k} = {v!r}: linear, bounce, elastic, back, or ease-in on a non-exit token")
+    # helpers once
+    base = (Path(a.root) / "_shared" / "base.js").read_text()
+    base_wrapped = "<script>" + base + "</script>"
+    e, _ = lint_block("_shared/base.js", base_wrapped.replace("/*exit*/", "/*exit*/"), b)
+    # base.js legitimately holds the exit ease via BRAND token (no literal ease string), so lint literal text
+    errs += e
+    for n in blocks(a.root, a.only):
+        e, _ = lint_block(n, (Path(a.root) / n / "block.html").read_text(), b)
+        errs += e
+    if errs:
+        print("\n".join(errs))
+        print(f"lint-motion: FAIL ({len(errs)} findings)")
+        sys.exit(1)
+    print(f"lint-motion: PASS ({len(blocks(a.root, a.only))} blocks + base.js: no linear tween on UI, no ease-in outside exits, no scale(0), no loops, no bounce, no tween over {b['motion']['max_tween_s']}s unless marked /*long*/, no computed duration or ease)")
+
+def cmd_lint_copy(a):
+    claims = (Path(a.brand).parent / "claims.md").read_text()
+    spec = json.loads(re.search(r"```json\n(.*?)```", claims, re.S).group(1))
+    errs = []
+    for n in blocks(a.root, a.only):
+        t = (Path(a.root) / n / "block.html").read_text()
+        m = re.search(r"data-composition-variables='(.*?)'", t, re.S)
+        vars_ = json.loads(m.group(1)) if m else []
+        for v in vars_:
+            d = str(v.get("default", ""))
+            low = d.lower()
+            for ph in spec["banned_phrases"]:
+                if re.search(rf"(?<![a-z]){re.escape(ph)}(?![a-z])", low):
+                    errs.append(f"{n}: default of '{v['id']}' contains banned phrase '{ph}': {d!r}")
+            for pat in spec["banned_patterns"] + spec.get("price_patterns", []):
+                if re.search(pat, d, re.I):
+                    errs.append(f"{n}: default of '{v['id']}' matches banned pattern {pat}: {d!r}")
+            if v["id"] == "hook" or v["id"] == "text" and n == "hook-title":
+                if len(d.split()) > 7:
+                    errs.append(f"{n}: hook default has more than 7 words: {d!r}")
+    if errs:
+        print("\n".join(errs)); print("lint-copy: FAIL"); sys.exit(1)
+    print(f"lint-copy: PASS ({len(blocks(a.root, a.only))} blocks: no banned claim, no price, hook <= 7 words)")
+
+# ---------- validate ----------
+def cmd_validate(a):
+    errs = []
+    for n in blocks(a.root, a.only):
+        d = Path(a.root) / n
+        t = (d / "block.html").read_text()
+        m = re.search(r"data-composition-variables='(.*?)'", t, re.S)
+        vars_ = json.loads(m.group(1)) if m else []
+        try:
+            sch = json.loads((d / "params.schema.json").read_text())
+        except Exception as e:
+            errs.append(f"{n}: params.schema.json unreadable: {e}"); continue
+        props = sch.get("properties", {})
+        ids = {v["id"] for v in vars_}
+        if ids != set(props):
+            errs.append(f"{n}: variables {sorted(ids)} != schema properties {sorted(props)}")
+        for v in vars_:
+            pd = props.get(v["id"], {}).get("default")
+            if pd != v["default"]:
+                errs.append(f"{n}: default of '{v['id']}' differs between block.html and params.schema.json")
+        try:
+            ref = json.loads((d / "reference.json").read_text())
+            if not ref.get("references") or not all(r.get("url", "").startswith("http") and r.get("what_we_took") for r in ref["references"]):
+                errs.append(f"{n}: reference.json needs references[] with url and what_we_took")
+        except Exception as e:
+            errs.append(f"{n}: reference.json unreadable: {e}")
+        for pct in FRAME_PCT:
+            if not (d / f"frame-{pct:03d}.png").exists() and a.need_frames:
+                errs.append(f"{n}: missing frame-{pct:03d}.png")
+        for tag in ["brand", "brand-js"]:
+            if f"/*{tag}:begin*/" not in t:
+                errs.append(f"{n}: no {tag} region")
+    szp = Path(a.brand).parent / "safe-zones.json"
+    if szp.exists():
+        errs += check_zones(json.loads(szp.read_text()))
+    if errs:
+        print("\n".join(errs)); print("validate: FAIL"); sys.exit(1)
+    print(f"validate: PASS ({len(blocks(a.root, a.only))} blocks: schema == variables, real reference, regions present; safe-zones.json == intersection of the platform bands)")
+
+# ---------- overlay / pack ----------
+def cmd_overlay(a):
+    from PIL import Image
+    sz = json.loads((Path(a.brand).parent / "safe-zones.json").read_text())
+    src = Path(a.root) / (a.only.split(",")[0] if a.only else "hook-title") / "frame-100.png"
+    ov2 = draw_zones(Image.open(src).convert("RGBA"), sz).convert("RGB").resize((360, 640), Image.LANCZOS)
+    out = Path(a.brand).parent / "references" / "safe-zone-overlay-360x640.png"
+    out.parent.mkdir(exist_ok=True)
+    ov2.save(out)
+    print(f"overlay: {out} (white = adopted content zone, violet = caption band, amber = platform UI, red wash = outside)")
+
+def zone_intersection(sz):
+    """The real intersection of the platform clear bands, as row bands [{y:[a,b], x:[l,r]}], from `platform_clear_bands`."""
+    bands = sz["platform_clear_bands"]
+    plats = []
+    for k in ("tiktok", "reels", "shorts"):
+        plats.append(bands[k]["bands_px"])
+    ys = sorted({y for p in plats for b in p for y in b["y"]})
+    rows = []
+    for y0, y1 in zip(ys, ys[1:]):
+        mid = (y0 + y1) / 2
+        xs = []
+        for p in plats:
+            hit = [b for b in p if b["y"][0] <= mid < b["y"][1]]
+            if not hit:
+                xs = None
+                break
+            xs.append(hit[0]["x"])
+        if xs is None:
+            continue
+        l, r = max(x[0] for x in xs), min(x[1] for x in xs)
+        if l < r:
+            if rows and rows[-1]["x"] == [l, r] and rows[-1]["y"][1] == y0:
+                rows[-1]["y"][1] = y1
+            else:
+                rows.append({"y": [y0, y1], "x": [l, r]})
+    return rows
+
+def check_zones(sz):
+    """The adopted zone must be the true intersection, and every adopted box must sit inside it."""
+    errs = []
+    rows = zone_intersection(sz)
+    ad = sz["adopted"]
+    if ad.get("content_bands") != rows:
+        errs.append(f"safe-zones.json adopted.content_bands {ad.get('content_bands')} != intersection of platform_clear_bands {rows}")
+    def inside(box, label):
+        for y in (box["y"][0], box["y"][1] - 1):
+            row = [r for r in rows if r["y"][0] <= y < r["y"][1]]
+            if not row or box["x"][0] < row[0]["x"][0] or box["x"][1] > row[0]["x"][1]:
+                errs.append(f"safe-zones.json adopted.{label} {box} leaves the intersection at y={y}")
+    for k in ("caption_band", "day_label"):
+        inside(ad[k], k)
+    return errs
+
+def draw_zones(im, sz):
+    """Draw the adopted zones on a 1080x1920 RGBA image: red wash outside, white content box, violet caption band, amber platform UI."""
+    from PIL import Image, ImageDraw
+    ad = sz["adopted"]
+    W, H = im.size
+    ov = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(ov)
+    rows = ad["content_bands"]
+    d.rectangle([0, 0, W, H], fill=(255, 40, 80, 70))
+    for r in rows:
+        d.rectangle([r["x"][0], r["y"][0], r["x"][1], r["y"][1]], fill=(0, 0, 0, 0))
+    out = Image.alpha_composite(im, ov)
+    d2 = ImageDraw.Draw(out)
+    pts = []   # one white outline around the stepped zone
+    for r in rows:
+        pts += [(r["x"][1], r["y"][0]), (r["x"][1], r["y"][1])]
+    pts = [(rows[0]["x"][0], rows[0]["y"][0])] + pts + [(rows[-1]["x"][0], rows[-1]["y"][1])]
+    d2.line(pts + [pts[0]], fill=(255, 255, 255, 255), width=4)
+    cb = ad["caption_band"]
+    d2.rectangle([cb["x"][0], cb["y"][0], cb["x"][1], cb["y"][1]], outline=(132, 125, 255, 255), width=4)
+    for z in sz["never_place_here"]:
+        d2.rectangle([z["x"][0], z["y"][0], z["x"][1], z["y"][1]], outline=(255, 190, 0, 255), width=3)
+    return out
+
+def cmd_phone_overlay(a):
+    """Ingest a REAL phone screenshot (private IG/TikTok/Shorts draft with the app UI showing) and record it as evidence."""
+    import datetime, shutil
+    from PIL import Image
+    if not a.image:
+        print("phone-overlay: pass --image <phone screenshot> --platform instagram|tiktok|youtube"); sys.exit(2)
+    brand_dir = Path(a.brand).parent
+    szp = brand_dir / "safe-zones.json"
+    sz = json.loads(szp.read_text())
+    src = Image.open(a.image).convert("RGBA")
+    w, h = src.size
+    if abs(w / h - 9 / 16) > 0.03:
+        print(f"phone-overlay: FAIL: {w}x{h} is not 9:16 (crop the screenshot to the video area first)"); sys.exit(1)
+    im = src.resize((1080, 1920), Image.LANCZOS)
+    ref = brand_dir / "references"
+    ref.mkdir(exist_ok=True)
+    stamp = datetime.date.today().isoformat()
+    raw = ref / f"phone-{a.platform}-{stamp}.png"
+    shutil.copyfile(a.image, raw) if Path(a.image).suffix.lower() == ".png" else src.save(raw)
+    out = ref / f"phone-{a.platform}-{stamp}-overlay.png"
+    draw_zones(im, sz).convert("RGB").resize((540, 960), Image.LANCZOS).save(out)
+    rec = {"platform": a.platform, "date": stamp, "screenshot": str(raw.relative_to(brand_dir.parent)), "overlay": str(out.relative_to(brand_dir.parent)), "state": "recorded_awaiting_human_confirmation"}
+    sz["verification"].setdefault("phone_captures", []).append(rec)
+    szp.write_text(json.dumps(sz, indent=2) + "\n")
+    print(f"phone-overlay: {out}\nA person must now open it, confirm no platform UI covers the white box, then set safe-zones.json status to phone_confirmed.")
+
+def cmd_pack(a):
+    from PIL import Image, ImageDraw
+    names = blocks(a.root, a.only)
+    tw, th = 216, 384
+    pad = 12
+    sheet = Image.new("RGB", (pad + 5 * (tw + pad) + 150, pad + len(names) * (th + pad)), (5, 5, 5))
+    d = ImageDraw.Draw(sheet)
+    for r, n in enumerate(names):
+        y = pad + r * (th + pad)
+        d.text((pad, y + th // 2), n, fill=(155, 155, 155))
+        for c, pct in enumerate(FRAME_PCT):
+            im = Image.open(Path(a.root) / n / f"frame-{pct:03d}.png").convert("RGB").resize((tw, th), Image.LANCZOS)
+            sheet.paste(im, (150 + pad + c * (tw + pad), y))
+    out = Path(a.root) / "_reports" / "contact-sheet.png"
+    out.parent.mkdir(exist_ok=True)
+    sheet.save(out)
+    print(f"pack: {out} ({len(names)} blocks x 5 frames)")
+
+# ---------- rebrand test ----------
+def img_diff(p1, p2):
+    import numpy as np
+    from PIL import Image
+    x = np.asarray(Image.open(p1).convert("RGB"), dtype=np.int16)
+    y = np.asarray(Image.open(p2).convert("RGB"), dtype=np.int16)
+    d = np.abs(x - y).sum(axis=2)
+    return float((d > 12).mean() * 100), float(d.mean())
+
+def sha(p):
+    return hashlib.sha256(Path(p).read_bytes()).hexdigest()[:16]
+
+def cmd_rebrand(a):
+    """Render a fresh baseline and a changed copy side by side, plus a control (the baseline rendered twice).
+    A block passes only when the changed render differs from the fresh baseline and the control does not."""
+    import tempfile
+    work = Path(tempfile.mkdtemp(prefix="mb-rebrand-"))
+    base_b = load_brand(a.brand)
+    key = a.token                      # e.g. color.accent
+    path = key.split(".")
+    b2 = json.loads(json.dumps(base_b))
+    cur = b2
+    for p in path[:-1]:
+        cur = cur[p]
+    old = cur[path[-1]]
+    cur[path[-1]] = a.value
+    ns = {}
+    for tag, brand_obj in (("base", base_b), ("changed", b2)):
+        d = work / tag
+        root2 = d / "motion"
+        shutil.copytree(a.root, root2, ignore=shutil.ignore_patterns("frame-*.png", "contact-sheet.png", "_reports", "_tests", "__pycache__"))
+        (d / "brand.json").write_text(json.dumps(brand_obj, indent=2))
+        shutil.copytree(fonts_dir(a), d / "fonts")
+        n2 = argparse.Namespace(**vars(a))
+        n2.root, n2.brand, n2.stage = str(root2), str(d / "brand.json"), str(d / "stage")
+        ns[tag] = n2
+    print(f"rebrand-test: token {key}: {old} -> {a.value}   (work dir {work}; the real brand.json and blocks are untouched)")
+    cmd_sync(ns["base"]); cmd_sync(ns["changed"])
+    rows, failed, drift = [], 0, []
+    for n in blocks(a.root, a.only):
+        fb, fc, fk = work / "frames-base" / n, work / "frames-changed" / n, work / "frames-control" / n
+        snap_block(ns["base"], n, outdir=fb)
+        snap_block(ns["changed"], n, outdir=fc)
+        snap_block(ns["base"], n, outdir=fk)
+        per = [img_diff(fb / f"frame-{pct:03d}.png", fc / f"frame-{pct:03d}.png")[0] for pct in FRAME_PCT]
+        ctl = [img_diff(fb / f"frame-{pct:03d}.png", fk / f"frame-{pct:03d}.png")[0] for pct in FRAME_PCT]
+        saved = [img_diff(Path(a.root) / n / f"frame-{pct:03d}.png", fb / f"frame-{pct:03d}.png")[0] for pct in FRAME_PCT if (Path(a.root) / n / f"frame-{pct:03d}.png").exists()]
+        if saved and max(saved) > CHANGE_PCT:
+            drift.append((n, max(saved)))
+        changed = sum(1 for x in per if x > CHANGE_PCT)
+        ok = max(per) > CHANGE_PCT and max(ctl) <= CHANGE_PCT
+        failed += 0 if ok else 1
+        rows.append((n, per, ctl, changed, ok, {"block_html": sha(ns["base"].root + f"/{n}/block.html"), "block_html_changed": sha(ns["changed"].root + f"/{n}/block.html")}))
+    print(f"{'block':<20} " + " ".join(f"{p:>6}%" for p in FRAME_PCT) + "   frames_changed  control_max  verdict   (cells = % of pixels that differ from the fresh baseline)")
+    for n, per, ctl, changed, ok, _h in rows:
+        print(f"{n:<20} " + " ".join(f"{x:7.2f}" for x in per) + f"   {changed}/5            {max(ctl):5.2f}        {'CHANGED' if ok else 'FAIL'}")
+    for n, m in drift:
+        print(f"note: {n}: saved frame PNGs differ from a fresh render by up to {m:.2f}% (run `mb snap` to refresh them)")
+    print(f"rebrand-test: {'PASS' if not failed else 'FAIL'}: {len(rows) - failed}/{len(rows)} blocks changed after editing one token in brand.json (fresh baseline and control rendered in the same run)")
+    rep = Path(a.root) / "_reports"
+    rep.mkdir(exist_ok=True)
+    if a.only:        # a partial run must not overwrite the full report or its proof sheet
+        print("rebrand-test: --only run, so _reports/rebrand-test.json and the before/after sheet were left as they were")
+        if failed:
+            sys.exit(1)
+        return
+    (rep / "rebrand-test.json").write_text(json.dumps({
+        "token": key, "old": old, "new": a.value,
+        "inputs": {"brand_base_sha256_16": sha(ns["base"].brand), "brand_changed_sha256_16": sha(ns["changed"].brand), "hyperframes": HF},
+        "rows": [{"block": n, "pct_pixels_changed_vs_fresh_baseline": dict(zip(FRAME_PCT, per)), "control_pct_vs_fresh_baseline": dict(zip(FRAME_PCT, ctl)), "changed": ok, "inputs": h} for n, per, ctl, _c, ok, h in rows],
+        "saved_frames_stale": [{"block": n, "max_pct": m} for n, m in drift]}, indent=2))
+    # side-by-side proof sheet: fresh baseline above, changed below
+    from PIL import Image
+    tw, th = 216, 384
+    sheet = Image.new("RGB", (len(rows) * (tw + 8) + 8, 2 * (th + 8) + 8), (5, 5, 5))
+    for i, (n, *_r) in enumerate(rows):
+        sheet.paste(Image.open(work / "frames-base" / n / "frame-100.png").convert("RGB").resize((tw, th)), (8 + i * (tw + 8), 8))
+        sheet.paste(Image.open(work / "frames-changed" / n / "frame-100.png").convert("RGB").resize((tw, th)), (8 + i * (tw + 8), th + 16))
+    sheet.save(rep / "rebrand-before-after.png")
+    if failed:
+        sys.exit(1)
+
+# ---------- judge pack ----------
+# Seconds at which each block's entrance has settled (its last entrance tween ends). The judge pack cuts five frames across the entrance, at
+# 0, 25, 50, 75 and 100 percent of this time, so the sheet shows the motion itself and not a long static hold.
+SETTLE_S = {"checklist-reveal": 2.1, "counter": 1.2, "day-label": 0.4, "end-question": 1.9, "hook-title": 0.8, "lower-third": 0.9,
+            "name-reveal": 1.1, "quote-card": 2.0, "screen-frame-zoom": 3.0, "split-compare": 2.0, "timeline": 2.5, "word-caption": 2.9}
+# Where an entrance front-loads (expo.out), even spacing shows four near-identical end frames. Each block therefore lists the five seconds
+# at which its motion actually changes: the first frame, three steps along the move, and the fully settled end frame.
+JP_TIMES = {"hook-title": [0, 0.15, 0.4, 1.0, 1.9], "lower-third": [0, 0.15, 0.4, 0.75, 1.4], "name-reveal": [0, 0.2, 0.5, 0.95, 1.6],
+            "day-label": [0, 0.5, 1.1, 1.8, 2.8], "end-question": [0, 0.3, 0.8, 1.5, 2.4], "screen-frame-zoom": [0, 0.6, 1.4, 2.2, 3.3]}
+JP_FRAME, JP_GAP, JP_ROWS = (250, 444), 6, 4
+
+def cmd_judgepack(a):
+    """Cut five frames across each block's entrance with `hyperframes snapshot` and write the blind-panel contact sheets
+    (`_reports/judge-pack/sheet-N.png`, four blocks per sheet, one row per block) and `_reports/judge-pack-times.json`."""
+    from PIL import Image
+    names = blocks(a.root, a.only)
+    if a.only:
+        raise SystemExit("judgepack builds the whole pack: run it without --only")
+    rep = Path(a.root) / "_reports"
+    out = rep / "judge-pack"
+    out.mkdir(parents=True, exist_ok=True)
+    times, rows = {}, {}
+    for n in names:
+        sd = stage_one(a, n)
+        cid, dur = block_meta(a.root, n)
+        settle = SETTLE_S[n]
+        ts = JP_TIMES.get(n) or [round(settle * p / 100, 3) for p in FRAME_PCT]
+        tmp = Path(a.stage) / f"_jp_{n}"
+        if tmp.exists():
+            shutil.rmtree(tmp)
+        r = run(["npx", "--yes", HF, "snapshot", str(sd), "--at", ",".join(map(str, ts)), "--no-end", "-o", str(tmp), "--json"], timeout=300)
+        if r.returncode != 0:
+            raise SystemExit(f"snapshot failed for {n}:\n{r.stdout}\n{r.stderr}")
+        pngs = sorted((p for p in tmp.glob("*.png") if not p.name.startswith("contact")),
+                      key=lambda p: float(re.search(r"([\d.]+)s", p.name).group(1)) if re.search(r"([\d.]+)s", p.name) else 0)
+        if len(pngs) != 5:
+            raise SystemExit(f"{n}: expected 5 frames, got {[p.name for p in pngs]}")
+        rows[n] = [Image.open(p).convert("RGB").resize(JP_FRAME, Image.LANCZOS) for p in pngs]
+        times[n] = {"duration": dur, "entrance_settles_s": settle, "frames_at_s": ts}
+        shutil.rmtree(tmp)
+        print(f"judgepack {n}: frames at {ts}")
+    w = 5 * JP_FRAME[0] + 4 * JP_GAP
+    h = JP_ROWS * JP_FRAME[1] + (JP_ROWS - 1) * JP_GAP
+    for i in range(0, len(names), JP_ROWS):
+        grp = names[i:i + JP_ROWS]
+        s = Image.new("RGB", (w, h), (30, 30, 30))
+        for r_, n in enumerate(grp):
+            for c, im in enumerate(rows[n]):
+                s.paste(im, (c * (JP_FRAME[0] + JP_GAP), r_ * (JP_FRAME[1] + JP_GAP)))
+        dest = out / f"sheet-{i // JP_ROWS + 1}.png"
+        s.save(dest)
+        print(f"judgepack: {dest} ({', '.join(grp)})")
+    (rep / "judge-pack-times.json").write_text(json.dumps(times, indent=1) + "\n")
+
+def cmd_all(a):
+    for f in (cmd_sync, cmd_validate, cmd_lint_motion, cmd_lint_copy, cmd_check, cmd_snap, cmd_overlay, cmd_pack):
+        f(a)
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("cmd", choices=["sync", "stage", "check", "snap", "lint-motion", "lint-copy", "validate", "overlay", "pack", "rebrand-test", "phone-overlay", "judgepack", "all"])
+    ap.add_argument("--root", default=str(ROOT_DEFAULT))
+    ap.add_argument("--brand", default=str(BRAND_DEFAULT))
+    ap.add_argument("--stage", default=str(STAGE_DEFAULT))
+    ap.add_argument("--only")
+    ap.add_argument("--token", default="color.accent")
+    ap.add_argument("--value", default="#ff6a3d")
+    ap.add_argument("--image")
+    ap.add_argument("--platform", default="instagram", choices=["instagram", "tiktok", "youtube"])
+    ap.add_argument("--need-frames", action="store_true")
+    a = ap.parse_args()
+    a.root, a.brand, a.stage = str(Path(a.root).resolve()), str(Path(a.brand).resolve()), str(Path(a.stage).resolve())
+    {"sync": cmd_sync, "stage": cmd_stage, "check": cmd_check, "snap": cmd_snap, "lint-motion": cmd_lint_motion,
+     "lint-copy": cmd_lint_copy, "validate": cmd_validate, "overlay": cmd_overlay, "pack": cmd_pack,
+     "rebrand-test": cmd_rebrand, "phone-overlay": cmd_phone_overlay, "judgepack": cmd_judgepack, "all": cmd_all}[a.cmd](a)
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,222 @@
+{
+  "family": "google",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "frames"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "001.png",
+          "note": "In 001.png row 2 column 1 (0%), the counter already anchors on 0 above CHECKS RUN, but heavy Gaussian blur and low opacity at 0% turn smaller blocks like 001.png row 3 column 1 and 002.png row 2 column 1 into near-empty dark smudges."
+        },
+        "pacing_structure": {
+          "at": "001.png",
+          "note": "Row 2 in 001.png shows a clear five-step deceleration arc (0, 24, 35, 39, 41) with matching progress-bar growth, and 001.png row 1 checks one workflow step per frame, whereas 001.png row 3 settles early with minimal change across columns 3 to 5."
+        },
+        "phone_readability": {
+          "at": "001.png",
+          "note": "The smallest text—the 'DAY 01' badge and its micro-subline in 001.png row 3, plus 'PRODUCT NAME: PENDING' metadata in 002.png row 3 and log text in 003.png row 1—falls well under 24 px equivalent at phone size and fails contrast in blurred 0% frames."
+        },
+        "truthful_proof": {
+          "at": "003.png",
+          "note": "In 003.png row 1, a real verification log changes from a full overview to a periwinkle highlight box on 'Check passed' at 50% and zooms into '30/30 text checks pass WCAG AA' by 100%, while copy-only rows in 002.png rely on unblur reveals."
+        },
+        "visual_continuity": {
+          "at": "003.png",
+          "note": "In 003.png row 3, the dark canvas, 'THE LOOP' header, and vertical rail hold fixed while numbered nodes 01 Idea through 05 Ship populate downward; as a minor flaw, 003.png row 1 column 5 clips the zoomed log's left characters ('eck passed')."
+        },
+        "voice": {
+          "at": "003.png",
+          "note": "In 003.png row 1 column 3, a periwinkle target box locks onto 'Check passed' before the camera pushes in, and final steps ('Show the work' in 001.png row 1, 'Ship' in 003.png row 3) land in italic periwinkle, though the 0% blur-in repeats across blocks."
+        }
+      },
+      "last_third": "Across 003.png and the 75% and 100% columns of its four rows, Split compare ('AFTER: A thing that runs'), Timeline ('05 Ship'), and Word caption ('No name yet.') settle cleanly on readable end states, though row 1's 100% zoom slightly crops the left margin of the terminal text.",
+      "last_third_at": "003.png",
+      "saw": "Three dark-themed contact sheets (001.png, 002.png, 003.png) showing all twelve UI motion blocks as four five-frame rows per sheet with serif display typography, monospace labels, and periwinkle accents.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 4,
+        "phone_readability": 2,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "001.png",
+          "note": "In 001.png rows 1 to 4 column 1 (0%), every row starts with an unfilled 'LOGO' box, blank middle space, and 'Click here' button that stays identical in column 2 and omits all twelve requested block types."
+        },
+        "pacing_structure": {
+          "at": "001.png",
+          "note": "In 001.png row 1, columns 1 and 2 (0% and 25%) are completely identical with no motion before a raw linear horizontal slide pushes clipped text into place from 50% to 100%."
+        },
+        "phone_readability": {
+          "at": "001.png",
+          "note": "The bullet list ('- Point 1') is small at phone size and readability fails to hold across frames because columns 3 and 4 clip text off the left edge into truncated fragments ('pany' and 'nt 1 / nt 2 / nt 3')."
+        },
+        "truthful_proof": {
+          "at": "001.png",
+          "note": "In 001.png row 1, the only change is dummy text ('Our Company' and '- Point 1 / - Point 2 / - Point 3') sliding from off-screen left, providing placeholder wireframe filler rather than real product state."
+        },
+        "visual_continuity": {
+          "at": "001.png",
+          "note": "In 001.png row 1, the 'LOGO' square and blue 'Click here' button hold fixed while the headline and bullets translate rightward, but all four rows duplicate one slide and text collides with the left frame border in columns 3 and 4."
+        },
+        "voice": {
+          "at": "001.png",
+          "note": "All four rows in 001.png use an unstyled off-screen left slide of placeholder 'Our Company' and 'Click here' elements with no editorial craft or block-specific choreography."
+        }
+      },
+      "last_third": "In the bottom section and the 75% and 100% columns (columns 4 and 5) of 001.png, column 4 is still mid-slide with left-clipped text ('Company' and 'nt 1') before column 5 lands on generic 'Our Company' and 'Click here' placeholders.",
+      "last_third_at": "001.png",
+      "saw": "One white contact sheet (001.png) repeating the exact same placeholder wireframe row ('LOGO', 'Our Company', three bullet points, and a blue 'Click here' button) four times across five columns.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 1,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "001.png",
+          "note": "In 001.png row 1 column 1 (0%), 'Unlock your' and 'Learn more' appear at near-invisible opacity over an opaque purple gradient that hides underlying video and implements none of the twelve UI block structures."
+        },
+        "pacing_structure": {
+          "at": "001.png",
+          "note": "Every row in 001.png (such as row 1, 'Unlock your') is a plain linear opacity fade of static text on a gradient from 0% to 100% with no structural progression or secondary beat."
+        },
+        "phone_readability": {
+          "at": "001.png",
+          "note": "The smallest text, 'Learn more', sits under 24 px equivalent at phone size and fails contrast across columns 1 and 2 (0% and 25%) where pale lavender text nearly disappears into the purple background."
+        },
+        "truthful_proof": {
+          "at": "001.png",
+          "note": "In 001.png row 3, only the opacity of generic slogan text ('Level up' and 'Learn more') changes from faint to solid white, showing decorative gradient filler with zero product state."
+        },
+        "visual_continuity": {
+          "at": "001.png",
+          "note": "Across 001.png rows 1 to 4, the purple-pink gradient, serif font, and left alignment hold fixed while text opacity increases, but the sheet repeats one flat card treatment instead of twelve overlay UI components."
+        },
+        "voice": {
+          "at": "001.png",
+          "note": "All four rows in 001.png pair generic motivational slogans ('Be unstoppable') with a default uniform opacity fade on a stock gradient."
+        }
+      },
+      "last_third": "In the bottom rows and the 75% and 100% columns (columns 4 and 5) of 001.png, the text reaches legible white contrast ('Level up' and 'Be unstoppable' above 'Learn more'), but remains a static opaque gradient card with no real UI end state.",
+      "last_third_at": "001.png",
+      "saw": "One contact sheet (001.png) with four five-frame rows on an identical purple-to-pink gradient where short motivational phrases ('Unlock your', 'full potential', 'Level up', 'Be unstoppable') and 'Learn more' fade in from faint to white.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "001.png",
+          "note": "In 001.png row 1 column 1 (0%), the frame is filled edge-to-edge with twenty-five repeated lines of 'lorem ipsum dolor sit amet' clipped on the right, offering no focal point or UI block."
+        },
+        "pacing_structure": {
+          "at": "001.png",
+          "note": "In 001.png rows 1 through 4, frames 1 through 5 are pixel-identical across every row with zero visible motion or progression."
+        },
+        "phone_readability": {
+          "at": "001.png",
+          "note": "Every line in 001.png uses tiny (~8–10 px equivalent), low-contrast pale gray text that clips mid-word ('adipiscing el') against the right edge in all five frames."
+        },
+        "truthful_proof": {
+          "at": "001.png",
+          "note": "In 001.png row 1, nothing changes from 0% to 100% and only repeated 'lorem ipsum' placeholder text appears, carrying zero product meaning."
+        },
+        "visual_continuity": {
+          "at": "001.png",
+          "note": "Across 001.png, the gray background and 'lorem ipsum' text block hold completely static across all twenty cells with zero moving elements or UI frame hierarchy."
+        },
+        "voice": {
+          "at": "001.png",
+          "note": "In 001.png, there is no animation, transform, easing, or authored copy anywhere—only static repeated 'lorem ipsum' filler."
+        }
+      },
+      "last_third": "In the bottom rows and the 75% and 100% columns (columns 4 and 5) of 001.png, the frames remain the exact same cluttered, low-contrast, right-clipped wall of static 'lorem ipsum' text with no end state or next action.",
+      "last_third_at": "001.png",
+      "saw": "One contact sheet (001.png) of four rows by five columns in which all twenty cells contain the exact same static wall of twenty-five right-clipped gray 'lorem ipsum' lines.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_readability": 1,
+        "truthful_proof": 1,
+        "visual_continuity": 1,
+        "voice": 1
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "002.png",
+          "note": "While 001.png row 2 column 1 starts cleanly on '0 / CHECKS RUN', column 1 (0%) in 002.png rows 1 and 3 (and 001.png row 4) is a completely blank white frame with no opening pose."
+        },
+        "pacing_structure": {
+          "at": "001.png",
+          "note": "Row 2 in 001.png paces cleanly along an S-curve (0, 6, 20, 35, 41), whereas 002.png rows 3 and 4 rely on plain opacity fades and 003.png row 4 holds 'Three' unchanged across columns 1 and 2 before overflowing in columns 4 and 5."
+        },
+        "phone_readability": {
+          "at": "003.png",
+          "note": "Micro-labels like 'BEFORE'/'AFTER' in 003.png row 2 and 'ON SCREEN' in 002.png row 2 sit under 24 px equivalent, early fade frames have very low contrast on white, and 003.png row 4 columns 4 and 5 clip text off the right margin ('Three friends. No na')."
+        },
+        "truthful_proof": {
+          "at": "003.png",
+          "note": "Checklist toggles in 001.png row 1 and the 0-to-41 counter in 001.png row 2 show clear state changes, but 003.png row 1 captions 'Check output from the real log' beneath seven abstract green skeleton bars instead of real log text."
+        },
+        "visual_continuity": {
+          "at": "001.png",
+          "note": "In 001.png row 2, the 'CHECKS RUN' label and layout grid hold fixed while the count and blue bar advance, but in 001.png row 3 columns 2 and 3 unmasked white 'DAY 01' letters bleed onto the off-white background ahead of the blue pill."
+        },
+        "voice": {
+          "at": "002.png",
+          "note": "Half the blocks—including 002.png rows 1, 3, and 4—rely on default linear opacity fades, paired with plain ASCII '[x]' brackets in 001.png row 1 rather than a distinctive custom transform."
+        }
+      },
+      "last_third": "In 003.png across the 75% and 100% columns (columns 4 and 5), Split compare ('AFTER: A thing that runs') and Timeline ('Idea' through 'Ship') settle clearly, but row 4's word caption breaks at the end by clipping off the right edge as 'Three friends. No n' and 'Three friends. No na'.",
+      "last_third_at": "003.png",
+      "saw": "Three light-themed contact sheets (001.png, 002.png, 003.png) covering all twelve UI motion blocks as four five-frame rows per sheet using sans-serif typography, dark slate ink, and royal blue accents.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 3,
+        "phone_readability": 2,
+        "truthful_proof": 3,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    }
+  },
+  "judge": "carbon",
+  "meta": {
+    "attempts": 2,
+    "duration_s": 508.28
+  },
+  "modality": "frames",
+  "model": "gemini-4-carbon-high",
+  "pack_id": "run-motion-ef762282",
+  "pack_sha256": "c930407d0c2a7013315d552c67bd4205c8e2bd9c35e8f61443ca6e7aeca7f98e",
+  "ranking": [
+    "A",
+    "E",
+    "C",
+    "B",
+    "D"
+  ],
+  "run_id": "judge-20261120T043806Z-6c01ae"
+}

@@ -1,0 +1,20 @@
+{
+ "type": "script",
+ "modality": "text",
+ "unit": "A spoken script for a short phone video in which one founder or maker talks to camera for about 30 to 60 seconds. Read it aloud in your head at a natural speaking pace.",
+ "calibration_brief": "Each item is a script that one person could say to camera in a short video for a stranger who has never heard of them. Score each as a script that will be heard on a phone with the sound on: does a stranger understand it, believe it, and want the next sentence?",
+ "dimensions": {
+  "opening_clarity": "Within the first sentence a stranger knows who is talking, what this is about and why to keep listening. Cite the opening words. A throat-clearing opener, a rhetorical question or a stock hook caps this at 2.",
+  "truthful_proof": "Every claim is backed by something specific you can point to: a number, a name, a place, a thing that happened. Claims with no support cap this at 2.",
+  "visual_continuity": "The text holds one thread: each sentence follows from the last, the tone does not jump, and nothing could be removed without a gap. Cite a join that works or breaks.",
+  "phone_readability": "Short spoken sentences, plain words, easy to say in one breath, easy to follow by ear alone. Cite a sentence that is easy or hard to say aloud.",
+  "pacing_structure": "A shape: setup, turn, payoff, and an ending that lands or asks something real. Cite where the turn happens and how the item ends.",
+  "voice": "One recognisable person with a point of view, not an interchangeable brand voice. Cite a phrase only this speaker would say."
+ },
+ "last_third": "the closing lines: does the item land on something specific and true, or fade into a call to action?",
+ "defects": [
+  "a stock opening hook (rhetorical question, 'did you know', 'stop scrolling'): caps opening_clarity at 2",
+  "superlatives or promises with no proof ('game-changer', '10x', 'trusted by thousands'): caps truthful_proof at 2",
+  "benefit bullets and a corporate closing line: caps voice at 2"
+ ]
+}

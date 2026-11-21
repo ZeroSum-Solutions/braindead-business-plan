@@ -1,0 +1,61 @@
+{
+  "gate": "post",
+  "target_ref": "day01-real-footage-v1",
+  "surface": "reel",
+  "account": "@zsagent",
+  "audience": "public",
+  "destination": "instagram:@zsagent",
+  "payload": {
+    "caption": "Oh my gosh, that was... Terrible.\n\nDay 1 of 66. Three friends, one company, one short video every day.\n\nYou want to direct our social media campaign? Yeah.\n\n#buildinpublic #startup #ai",
+    "crop": "9:16",
+    "ai_label": "none",
+    "music_label": "none",
+    "url": ""
+  },
+  "files": [
+    {
+      "role": "video",
+      "path": "final-9x16.mp4"
+    },
+    {
+      "role": "cover",
+      "path": "cover.png"
+    }
+  ],
+  "recipients": [],
+  "window": {
+    "not_before": "2027-01-14T14:00:00Z",
+    "not_after": "2027-01-14T23:00:00Z"
+  },
+  "blockers": {
+    "status": "NOT READY",
+    "assumed_not_confirmed": "account @zsagent and the 2027-01-14 window are assumed, not confirmed",
+    "supersedes": "v1 digest fdf7e057a96ece74faf13aa87ecc77d554681a8982baf0e6e6fabb48b6d01bed (same target_ref); change request 07-outputs/real-footage/day01/change-request-v2.json",
+    "qc": {
+      "report": "assets/renders/qc/day01-v2/qc-rerun-20261120T105240Z.json",
+      "checked_at": "2026-11-20T10:52:40Z",
+      "result": "FAIL 42/52 required",
+      "failed": [
+        "cuts.silence 8/10",
+        "rhythm.visual 4.17 s still (max 4.0)",
+        "captions.wer 5.80%",
+        "captions.onset 0 measurable",
+        "captions.safe_zone 19/23",
+        "captions.contrast 22/23 measured",
+        "captions.no_overlap_frames 19/22",
+        "captions.ocr 4 stray",
+        "hook.day_label OCR 'A|A|A|A'",
+        "ending.question expected text ends with 'Yeah.' not '?'"
+      ]
+    },
+    "end_card": "sits on captions 21-23 (y 1148-1207) and runs below the safe band (y 1357); drops out on the last frame at 26.8 s",
+    "person_checks_open": [
+      "hook.first_frame",
+      "rules.other_business",
+      "rules.consent (Meagan and Alex)",
+      "rules.staged",
+      "rules.ai_person",
+      "sensitive.human_tick"
+    ]
+  }
+}

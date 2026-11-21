@@ -1,0 +1,50 @@
+{
+  "audio_provenance": {
+    "audio_stream": {
+      "channels": 1,
+      "codec": "aac",
+      "duration_s": 50.921,
+      "sample_rate": 48000
+    },
+    "lag_s": null,
+    "matched": false,
+    "method": "Pearson r of the 20 ms loudness envelope (dB) of the source audio against the synthetic master, best lag within +-0.25 s, match at r >= 0.9",
+    "note": "no synthetic master is on record for this source; the bytes cannot show a human voice, so a recorded voice stays a claim for a person to confirm with the speaker's consent",
+    "r": null,
+    "schema": "audio-provenance-v1",
+    "source_file": "phone-assembled-day01.mp4",
+    "source_kind": "phone_footage",
+    "source_sha256": "e13468e0a8d65c20f08ef5dc9b9343e395c824ebfff53e50fe70c062aaccc56d",
+    "synthetic_master": null,
+    "voice": "unmatched"
+  },
+  "duration_s": 26.9,
+  "final_sha256": "a3cc85fb0a03100d661dfd44636f51d3d1adb1cdd1c59dbb5066baf667198d91",
+  "hyperframes": "hyperframes@0.9.70",
+  "loudness": {
+    "integrated_lufs": -15.0,
+    "lra_lu": 3.0,
+    "true_peak_dbtp": -1.5
+  },
+  "loudnorm": {
+    "pass1": {
+      "input_i": "-22.61",
+      "input_lra": "14.00",
+      "input_thresh": "-33.59",
+      "input_tp": "-0.22",
+      "normalization_type": "dynamic",
+      "output_i": "-15.29",
+      "output_lra": "4.10",
+      "output_thresh": "-25.45",
+      "output_tp": "-1.50",
+      "target_offset": "1.29"
+    },
+    "pass1_filter": "loudnorm=I=-14.0:TP=-1.5:LRA=11:print_format=json",
+    "pass2_filter": "loudnorm=I=-14.0:TP=-1.5:LRA=11:measured_I=-22.61:measured_TP=-0.22:measured_LRA=14.00:measured_thresh=-33.59:offset=1.29:linear=true,aresample=48000",
+    "target_i": -14.0,
+    "target_lra": 11.0,
+    "target_tp": -1.5
+  },
+  "schema": "render-v1",
+  "target_tp": -1.5
+}

@@ -1,0 +1,7 @@
+Site fixes for zerosumsolutions.com, found by 'npx aeo.js@latest check' on 2026-11-19 (score 73).
+A person publishes these (Meagan, ZAB-69). Nothing here has been posted.
+
+llms.txt, sitemap.xml, rss.xml, robots.txt: place at the site root. The sitemap adds lastmod to every URL.
+organization.jsonld: replace the one-line ProfessionalService block in the site head with this shared entity. It adds
+an @id, a logo, sameAs and a disambiguating sentence so engines do not confuse the studio with other 'Zero Sum' names.
+Answer pages: publish pages/<slug>/index.html at /answers/<slug> only after a person ticks every row in claims.md.

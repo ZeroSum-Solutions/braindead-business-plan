@@ -1,0 +1,43 @@
+{
+  "brief_sha256": "c1fd638ea084907a686f076f373226f4d91362ada031ec80f0f0561dd111ba44",
+  "created_at": "2026-11-20T07:16:12.444Z",
+  "example_id": "day1-who-we-are",
+  "expected_judges": [
+    {
+      "family": "google",
+      "judge": "carbon"
+    },
+    {
+      "family": "xai",
+      "judge": "grok"
+    },
+    {
+      "family": "anthropic",
+      "judge": "opus"
+    },
+    {
+      "family": "openai",
+      "judge": "sol"
+    }
+  ],
+  "item_count": 5,
+  "judge_pack_sha256": {
+    "carbon": "4bccf4a91348432cb96a2401bf68b2aaf26c7ea630d1dc9b66b91ecfddf59623",
+    "grok": "32cee96df0082c321c4fae789007e8f2d91945c10190e24643997332fe21992b",
+    "opus": "2a7df32f715f2fc3fa03bebb55764612389f08639109f01126785f1cb3b8f5ec",
+    "sol": "068d5d4877f714147877132e40d9ec268dde93380b3a72cc8a339c981fa41613"
+  },
+  "key_commitment": "48e294dd104f4d3026f00b4012ebf1512144a45546e16340dbe4b0ec43494d12",
+  "kind": "run",
+  "lint": {
+    "findings": 0,
+    "ok": true,
+    "terms_checked": 52
+  },
+  "modality": "text",
+  "pack_id": "run-script-ce62b796",
+  "redactions": 0,
+  "revision": 5,
+  "subject_id": "day1-who-we-are-r5",
+  "type": "script"
+}

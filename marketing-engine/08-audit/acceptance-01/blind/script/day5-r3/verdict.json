@@ -1,0 +1,14 @@
+{
+  "checked_at": "2026-11-20T07:18:30.660Z",
+  "example_id": "day5",
+  "failures": [
+    "the key stays sealed: no locked ballot from grok"
+  ],
+  "judges": {},
+  "pack": "08-audit/acceptance-01/blind/script/day5-r3/pack",
+  "pack_id": "run-script-619e29f5",
+  "passed": false,
+  "revision": 3,
+  "sealed": true,
+  "subject_id": "day5-r3"
+}

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.zs.zab.engine.digest</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>{{ENGINE_ROOT}}/bin/engine</string>
+		<string>ops</string>
+		<string>run</string>
+		<string>digest</string>
+	</array>
+	<key>WorkingDirectory</key>
+	<string>{{ENGINE_ROOT}}</string>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>PATH</key>
+		<string>{{HOME}}/.local/bin:{{HOME}}/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+		<key>HOME</key>
+		<string>{{HOME}}</string>
+		<key>ZS_ENGINE_ROOT</key>
+		<string>{{ENGINE_ROOT}}</string>
+		<key>ZS_OPS_SCHEDULED</key>
+		<string>1</string>
+		<key>LANG</key>
+		<string>en_US.UTF-8</string>
+	</dict>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>ProcessType</key>
+	<string>Background</string>
+	<key>Nice</key>
+	<integer>5</integer>
+	<key>LowPriorityIO</key>
+	<true/>
+	<key>ThrottleInterval</key>
+	<integer>30</integer>
+	<key>ExitTimeOut</key>
+	<integer>120</integer>
+	<key>StandardOutPath</key>
+	<string>{{LOG_DIR}}/launchd-digest.log</string>
+	<key>StandardErrorPath</key>
+	<string>{{LOG_DIR}}/launchd-digest.log</string>
+	<key>StartCalendarInterval</key>
+	<dict>
+		<key>Weekday</key>
+		<integer>5</integer>
+		<key>Hour</key>
+		<integer>15</integer>
+		<key>Minute</key>
+		<integer>0</integer>
+	</dict>
+</dict>
+</plist>

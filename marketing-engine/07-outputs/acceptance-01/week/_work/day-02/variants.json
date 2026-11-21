@@ -1,0 +1,246 @@
+{
+  "candidates": [
+    {
+      "text": "A second AI found 14 problems.",
+      "type": "reveal"
+    },
+    {
+      "text": "Eight of them were blockers.",
+      "type": "number"
+    },
+    {
+      "text": "I trusted my first AI's code.",
+      "type": "confession"
+    },
+    {
+      "text": "We checked every one against code.",
+      "type": "relatable"
+    },
+    {
+      "text": "14 problems, 8 of them blockers.",
+      "type": "number"
+    },
+    {
+      "text": "Would you trust one AI's code?",
+      "type": "question"
+    },
+    {
+      "text": "One AI reviewed what another built.",
+      "type": "reveal"
+    },
+    {
+      "text": "Eight blockers hid in our code.",
+      "type": "stakes"
+    },
+    {
+      "text": "Was the second AI even right?",
+      "type": "question"
+    },
+    {
+      "text": "All 14 findings were real.",
+      "type": "reveal"
+    },
+    {
+      "text": "One AI is not enough.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Don't let AI grade itself.",
+      "type": "contrarian"
+    },
+    {
+      "text": "I believed the first AI's code.",
+      "type": "confession"
+    },
+    {
+      "text": "Tests went to 95 passing.",
+      "type": "number"
+    },
+    {
+      "text": "Do you trust AI reviewing AI?",
+      "type": "question"
+    },
+    {
+      "text": "I didn't believe the second AI.",
+      "type": "confession"
+    },
+    {
+      "text": "We verified every claim before fixing.",
+      "type": "relatable"
+    },
+    {
+      "text": "A reviewer's word isn't proof.",
+      "type": "contrarian"
+    },
+    {
+      "text": "None of the 14 were false.",
+      "type": "reveal"
+    },
+    {
+      "text": "The second opinion beat the first.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "My AI missed eight blockers.",
+      "type": "confession"
+    },
+    {
+      "text": "Would 14 problems scare you?",
+      "type": "question"
+    },
+    {
+      "text": "Check first, then fix all 14.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Fix nothing until you've checked it.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Reviewing AI code with more AI.",
+      "type": "reveal"
+    },
+    {
+      "text": "What did the second AI see?",
+      "type": "question"
+    },
+    {
+      "text": "Fourteen problems in the first draft.",
+      "type": "number"
+    },
+    {
+      "text": "I asked another AI to judge.",
+      "type": "relatable"
+    },
+    {
+      "text": "My code had 8 blockers.",
+      "type": "stakes"
+    },
+    {
+      "text": "Trust, but check the code.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Could the reviewer be wrong?",
+      "type": "question"
+    },
+    {
+      "text": "It was right all 14 times.",
+      "type": "reveal"
+    },
+    {
+      "text": "I thought the code was done.",
+      "type": "confession"
+    },
+    {
+      "text": "Done is a claim, not proof.",
+      "type": "contrarian"
+    },
+    {
+      "text": "From 14 problems to 95 tests.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Another AI read our engine's code.",
+      "type": "reveal"
+    },
+    {
+      "text": "Another AI audited our first build.",
+      "type": "reveal"
+    },
+    {
+      "text": "Why add a second AI?",
+      "type": "question"
+    },
+    {
+      "text": "Eight blockers in the first build.",
+      "type": "stakes"
+    },
+    {
+      "text": "We didn't trust the reviewer either.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Every finding got checked against code.",
+      "type": "relatable"
+    },
+    {
+      "text": "A finding isn't a fix yet.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Which of the 14 were real?",
+      "type": "question"
+    },
+    {
+      "text": "Honestly, I expected a few nitpicks.",
+      "type": "confession"
+    },
+    {
+      "text": "The code decided what was real.",
+      "type": "reveal"
+    },
+    {
+      "text": "I wasn't ready for 14 problems.",
+      "type": "confession"
+    },
+    {
+      "text": "What's hiding in your AI's code?",
+      "type": "question"
+    },
+    {
+      "text": "AI code needs a second opinion.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Two AIs beat one.",
+      "type": "contrarian"
+    },
+    {
+      "text": "95 passing tests, after one review.",
+      "type": "number"
+    }
+  ],
+  "generator": {
+    "lane": "sonnet",
+    "model": "claude-sonnet-5-5",
+    "why": "DeepSeek not used: DeepSeek needs a person's SPEND approval of $0.4 for script:hook-variants:2026-W48 (this spend is above the no-approval limit; approved_ref is required; this re"
+  },
+  "structures": [
+    {
+      "hook_id": "hok_e4cad5e4ee5dee5960da",
+      "hook_type": "reveal",
+      "similarity": 0.3613,
+      "source_url": "https://www.youtube.com/shorts/L2acYRMzig8",
+      "text": "AI made Box features obsolete before launch"
+    },
+    {
+      "hook_id": "hok_e3b80835d915d31db35e",
+      "hook_type": "number",
+      "similarity": 0.3558,
+      "source_url": "https://www.youtube.com/watch?v=IXDYEF22CG8",
+      "text": "I Rebuilt This 46-Person Accounting Firm With AI (in 4 Days)"
+    },
+    {
+      "hook_id": "hok_a70de337d90bc332dbcf",
+      "hook_type": "contrarian",
+      "similarity": 0.3501,
+      "source_url": "https://www.youtube.com/watch?v=scmf3gd9ZjI",
+      "text": "Building easy AI apps is a bad idea. Here's 8 better bets"
+    },
+    {
+      "hook_id": "hok_010869ad1c5454e768a9",
+      "hook_type": "reveal",
+      "similarity": 0.3382,
+      "source_url": "https://www.youtube.com/shorts/oW98tLm7suY",
+      "text": "Fable 5.2 just solved software"
+    },
+    {
+      "hook_id": "hok_54e4182928aa6125897e",
+      "hook_type": "reveal",
+      "similarity": 0.3372,
+      "source_url": "https://www.youtube.com/watch?v=0vNyVMDFdkg",
+      "text": "Fable 5.2 solved all software..."
+    }
+  ]
+}

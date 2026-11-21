@@ -1,0 +1,222 @@
+{
+  "family": "openai",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Stop scrolling, because here is the truth nobody tells you.",
+          "note": "A stock hook delays both the speaker's identity and the actual subject."
+        },
+        "pacing_structure": {
+          "at": "What is the one habit that keeps you going?",
+          "note": "The ending asks a clear question, but there is no concrete research turn or payoff, and the script is crowded for 38 seconds."
+        },
+        "phone_readability": {
+          "at": "I'm one of a few friends building a company in public, and this is our daily video series, where we share the work as it happens.",
+          "note": "The words are plain, but this introductory sentence is long for one breath."
+        },
+        "truthful_proof": {
+          "at": "the small steps really do add up over time",
+          "note": "This general claim has no supporting example; none of the supplied research findings appears."
+        },
+        "visual_continuity": {
+          "at": "Stay consistent, stay curious, and keep improving a little at a time.",
+          "note": "The script shifts from studying patterns to interchangeable motivational advice. Several sentences could disappear without a gap."
+        },
+        "voice": {
+          "at": "Everyone starts somewhere",
+          "note": "The motivational phrasing could belong to almost any account."
+        }
+      },
+      "last_third": "The closing third becomes general encouragement and ends with a habit question unrelated to the supplied research.",
+      "last_third_at": "What is the one habit that keeps you going?",
+      "saw": "The item gives general advice about consistency and studying others, then asks about the viewer's habits.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hey everyone, welcome back to Day 5 of 58!",
+          "note": "The greeting assumes returning viewers and gives strangers no subject or reason to stay."
+        },
+        "pacing_structure": {
+          "at": "Next up, we plan to make a pricing decision.",
+          "note": "The plan is clearly marked and leads to a relevant question, but the greeting and thanks consume scarce time; no cut sheet or shot plan is supplied."
+        },
+        "phone_readability": {
+          "at": "First, we scanned public short-video channels.",
+          "note": "Short clauses and explicit sequencing make the update easy to follow aloud, though the numerical breakdown needs care."
+        },
+        "truthful_proof": {
+          "at": "we saved 81 lines from them, 59 titles and 22 first description lines",
+          "note": "The exact totals match the supplied facts, and the following clarification correctly limits what was collected."
+        },
+        "visual_continuity": {
+          "at": "Thanks so much for watching and for being part of the journey.",
+          "note": "This removable closing interrupts the connection between the research limitation and the next pricing topic."
+        },
+        "voice": {
+          "at": "Thanks so much for watching and for being part of the journey.",
+          "note": "The stock creator closing and numbered report offer little individual point of view."
+        }
+      },
+      "last_third": "The ending moves through generic thanks into a clearly planned pricing decision and a specific invitation to shape its coverage.",
+      "last_third_at": "What would you like us to show you when we do?",
+      "saw": "The item introduces the daily series, reports the exact research totals and limitation, and asks what viewers want shown during pricing.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Most videos on a channel do about the same.",
+          "note": "The opening establishes a topic but leaves the speaker unidentified and begins with an unsupported generalization."
+        },
+        "pacing_structure": {
+          "at": "The first run found 59 of them.",
+          "note": "The discovery supplies a turn, but the extended introduction and explanation push the script beyond a comfortable 38-second delivery. There is no cut sheet or shot plan."
+        },
+        "phone_readability": {
+          "at": "Our research step scanned public short-video channels and looked for outliers, meaning videos that did better than that channel's usual upload.",
+          "note": "This explanatory sentence is long to deliver, and 'usual upload' loses the precision of median."
+        },
+        "truthful_proof": {
+          "at": "Most videos on a channel do about the same.",
+          "note": "The supplied facts do not establish this distribution. Later exact counts cannot support the opening claim."
+        },
+        "visual_continuity": {
+          "at": "Next up, we have to make a pricing decision.",
+          "note": "Pricing interrupts the research thread immediately before the final question returns to video attention."
+        },
+        "voice": {
+          "at": "We wanted to find those.",
+          "note": "The understated curiosity suggests a maker, but the rest mostly reads as a factual report."
+        }
+      },
+      "last_third": "The closing clarifies that the material is text, introduces pricing, then returns to a broad question about attention.",
+      "last_third_at": "When you see a video that stands out, what makes you stop?",
+      "saw": "The item explains outlier research, identifies the series, gives the collection totals, and ends by asking what makes viewers stop.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 3
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Saving 81 lines, copying zero.",
+          "note": "The opening is concrete and memorable, but the first sentence does not identify the speaker or explain the company-building series."
+        },
+        "pacing_structure": {
+          "at": "0:33-0:38 back to the phone close-up of the saved lines",
+          "note": "The evidence limitation supplies a clear turn, but the long closing question has only five seconds. The spoken script also omits the 58-day duration and the planned pricing topic."
+        },
+        "phone_readability": {
+          "at": "The first run found 59.",
+          "note": "Short sentences make the numerical result easy to hear. The final question is noticeably longer than the preceding lines."
+        },
+        "truthful_proof": {
+          "at": "Phone close-up of the saved lines: show the totals of 59 titles and 22 first description lines",
+          "note": "A reference-worthy proof frame pairs the exact breakdown with the actual saved material. The script also explicitly limits the evidence to text."
+        },
+        "visual_continuity": {
+          "at": "We haven't checked what anyone says out loud.",
+          "note": "This limitation leads naturally into doubt about titles and the closing title-versus-spoken-words question. The screen-to-face cuts preserve that thread."
+        },
+        "voice": {
+          "at": "So we doubt a title tells the whole story.",
+          "note": "The speaker takes a cautious, specific position about the limits of the team's own research."
+        }
+      },
+      "last_third": "The final shot-list entry returns to the saved lines for the question, keeping the closing visually tied to the evidence.",
+      "last_third_at": "5. Return to the phone close-up of the saved lines for the closing question.",
+      "saw": "The item includes a spoken script, timed cuts, overlays, posting checks, and a vertical shot list built around the research output.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 5,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Our software just went hunting for the videos that crush their own channels, and what it brought back is wild.",
+          "note": "The opening withholds the speaker's identity and substitutes hype for a clear explanation of the finding."
+        },
+        "pacing_structure": {
+          "at": "Next up is a pricing decision, and that's a plan, not done yet.",
+          "note": "This correctly marks future work, but the final question returns to videos without connecting pricing to the research. The item lacks a cut sheet and shot plan."
+        },
+        "phone_readability": {
+          "at": "Our intel step scanned public short-video channels for outliers, videos that beat their own channel's median upload.",
+          "note": "The definition is accurate but dense in one sentence. Shorter surrounding fragments help the delivery."
+        },
+        "truthful_proof": {
+          "at": "Our software just went hunting",
+          "note": "The supplied facts establish an intel step, not software ownership. 'Crush' also implies a magnitude that beating a median does not establish."
+        },
+        "visual_continuity": {
+          "at": "Here's the one true thing today.",
+          "note": "The script shifts from exaggerated excitement into a careful report. The research explanation itself follows a clear sequence."
+        },
+        "voice": {
+          "at": "what it brought back is wild",
+          "note": "This familiar hype phrase is interchangeable and is not followed by a surprising detail that earns it."
+        }
+      },
+      "last_third": "The closing states the text-only limitation and planned pricing work, then ends with a broad video-preference question.",
+      "last_third_at": "So what's the one video you couldn't stop watching, and why?",
+      "saw": "The item uses an excited software hook, summarizes the research with approximate counts, marks pricing as planned, and asks about a memorable video.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    }
+  },
+  "judge": "sol",
+  "meta": {
+    "attempts": 2,
+    "duration_s": 42.914
+  },
+  "modality": "text",
+  "model": "gpt-6.1-sol",
+  "pack_id": "run-script-619e29f5",
+  "pack_sha256": "da438afc13956c1af14fff4bfbafa39697950ff3caa750d476e2c39daa1dd084",
+  "ranking": [
+    "D",
+    "B",
+    "C",
+    "E",
+    "A"
+  ],
+  "run_id": "judge-20261120T071719Z-f2c76e"
+}

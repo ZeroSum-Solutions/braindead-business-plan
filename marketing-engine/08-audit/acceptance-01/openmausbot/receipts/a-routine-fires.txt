@@ -1,0 +1,26 @@
+# Receipt (a): a scheduled routine fires
+# captured 2026-11-19 16:34:44 PST on Devins-MacBook-Pro.local; OpenMausBot 0.1.161 head 64b245bd83fa27c051e01447589388746ef86020
+
+$ POST /api/routines  (Content Chief, one-shot schedule 6 s ahead, prompt: reply PILOT-ROUTINE-OK)
+http 201 routine deaf58b0-ac8b-4ff7-8ff8-fb14b61920f0 schedule {"type": "once", "at": 1795134890468}
+
+$ GET /api/routines  (the run row)
+{
+  "routineName": "Pilot heartbeat (receipt a)",
+  "status": "completed",
+  "triggerSource": "schedule",
+  "manual": false,
+  "scheduledFor": 1795134890468,
+  "startedAt": 1795134890483,
+  "finishedAt": 1795134894483,
+  "error": null,
+  "cost": 0.037114
+}
+fired 15 ms after its scheduled time
+
+$ tail claude-audit.jsonl  (the capped wrapper that ran the turn)
+{"event": "start", "at": "2026-11-19T16:34:48-0800", "wrapper": "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/02-stack/openmausbot/claude_capped.py", "wrapper_pid": 55236, "cap": 60000, "reply_cap": "4000", "mode": "oneshot", "claude_config_dir": null, "home": "/Users/zero-suminc.", "claude_var_names": ["ANTHROPIC_BASE_URL", "ANTHROPIC_CUSTOM_HEADERS", "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC", "CLAUDE_CODE_MAX_OUTPUT_TOKENS"], "billing_vars_in_parent_env": [], "billing_vars_in_child_env": [], "route_vars_in_child_env": ["ANTHROPIC_BASE_URL", "ANTHROPIC_CUSTOM_HEADERS"], "route_base_url": "http://127.0.0.1:11455", "settings_auth_names": [], "output_format": "text", "child_pid": 55244}
+{"event": "start", "at": "2026-11-19T16:34:50-0800", "wrapper": "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/02-stack/openmausbot/claude_capped.py", "wrapper_pid": 55320, "cap": 60000, "reply_cap": "4000", "mode": "stream", "claude_config_dir": null, "home": "/Users/zero-suminc.", "claude_var_names": ["ANTHROPIC_BASE_URL", "ANTHROPIC_CUSTOM_HEADERS", "CLAUDE_CODE_DISABLE_BACKGROUND_TASKS", "CLAUDE_CODE_DISABLE_CRON", "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC", "CLAUDE_CODE_MAX_OUTPUT_TOKENS"], "billing_vars_in_parent_env": [], "billing_vars_in_child_env": [], "route_vars_in_child_env": ["ANTHROPIC_BASE_URL", "ANTHROPIC_CUSTOM_HEADERS"], "route_base_url": "http://127.0.0.1:11455", "settings_auth_names": [], "output_format": "stream-json", "child_pid": 55353}
+{"event": "end", "at": "2026-11-19T16:34:51-0800", "child_pid": 55244, "tokens": 136, "cap": 60000, "cap_fired": false, "timed_out": false, "child_exit": 0, "mode": "oneshot"}
+
+RESULT a: PASS  routine fired on schedule (triggerSource=schedule) and completed

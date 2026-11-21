@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "set_on": "2026-11-20",
+  "note": "Only a person edits this file. Anything not listed here is new spend and needs a person's approval first (BRIEF rule 6). Agents may read it and write rows to data/spend.jsonl, never raise a cap. Higgsfield has no credit cap: BRIEF section 6 and the 2026-11-17 18:56 ZAB-20 decision removed it. Instead every Higgsfield job runs only when Devin asks for it: `higgsfield_needs_owner_request` makes the spend gate refuse credits until a Devin SPEND approval for that exact job exists. A person may add `higgsfield_weekly_credits` or `higgsfield_package_credits` back; the code enforces them when present.",
+  "caps": {
+    "monthly_metered_usd": 10,
+    "new_recurring_usd": 0,
+    "single_spend_needs_approval_above_usd": 0,
+    "higgsfield_needs_owner_request": true
+  },
+  "vendors": {
+    "higgsfield": {
+      "units": [
+        "credits"
+      ],
+      "recurring": false,
+      "lane": "subscription credits; only when Devin asks (a Devin SPEND approval per job); run `higgsfield generate cost` first and log every job id on the ticket"
+    },
+    "deepseek": {
+      "units": [
+        "usd"
+      ],
+      "recurring": false,
+      "lane": "approved metered lane (billing-lanes.md); bulk mechanical generation only"
+    },
+    "claude": {
+      "units": [],
+      "recurring": false,
+      "lane": "Max subscription; no per-call spend"
+    },
+    "codex": {
+      "units": [],
+      "recurring": false,
+      "lane": "ChatGPT/Codex subscription; no per-call spend"
+    },
+    "agy": {
+      "units": [],
+      "recurring": false,
+      "lane": "Antigravity subscription; no per-call spend"
+    },
+    "grok": {
+      "units": [],
+      "recurring": false,
+      "lane": "SuperGrok subscription; no per-call spend"
+    }
+  },
+  "forbidden_hosts": [
+    "api.anthropic.com",
+    "api.openai.com"
+  ],
+  "forbidden_hosts_note": "The rule is no BILLED use of these hosts: no API key, no pay-per-token account. The engine's own HTTP adapter never calls them. Subscription CLI routes (`claude -p` on the Max login, `codex exec` on the ChatGPT login) reach the vendor on OAuth and are allowed."
+}

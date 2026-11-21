@@ -1,0 +1,38 @@
+{
+  "brief_sha256": "45bd969b52275ff9707c145c49008346f2b9cc881216f8121e6d78b025858351",
+  "created_at": "2026-11-20T04:04:38.236Z",
+  "example_id": "carousel",
+  "expected_judges": [
+    {
+      "family": "google",
+      "judge": "carbon"
+    },
+    {
+      "family": "xai",
+      "judge": "grok"
+    },
+    {
+      "family": "anthropic",
+      "judge": "opus"
+    }
+  ],
+  "item_count": 5,
+  "judge_pack_sha256": {
+    "carbon": "0450c3374c9e44747723c03b0a15ba7c41efd568e9f2c2b143e1e2df7d575189",
+    "grok": "a40f706200222e77d1f982feb243e7df8d005ebbf25faa031414dd7336ad711a",
+    "opus": "d0e4a5112453e796225bcd44fca1b4c852dd415e3d3c14fd43aad1bb489b6c03"
+  },
+  "key_commitment": "fd4f11ac1c8ee339fa165d5a7ebb2c4089e4a69232e780f4085ee1fbe5f872a6",
+  "kind": "run",
+  "lint": {
+    "findings": 0,
+    "ok": true,
+    "terms_checked": 52
+  },
+  "modality": "frames",
+  "pack_id": "run-still-152a5a13",
+  "redactions": 0,
+  "revision": 2,
+  "subject_id": "carousel-r2",
+  "type": "still"
+}

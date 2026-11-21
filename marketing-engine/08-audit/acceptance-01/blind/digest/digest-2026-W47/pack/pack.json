@@ -1,0 +1,35 @@
+{
+  "brief_sha256": "367fdffe70054efcb4c7fb2b2202f9ed5a6e793d349eb21cd0cc27be005b5e83",
+  "created_at": "2026-11-19T11:58:39.864Z",
+  "expected_judges": [
+    {
+      "family": "google",
+      "judge": "carbon"
+    },
+    {
+      "family": "xai",
+      "judge": "grok"
+    },
+    {
+      "family": "anthropic",
+      "judge": "opus"
+    }
+  ],
+  "item_count": 5,
+  "judge_pack_sha256": {
+    "carbon": "a13ec53c0f88b8cde75beac8ebc070114434910dfeddf3f667f5c79840959855",
+    "grok": "ca421c142f9b3dbd48ecdf1585e1f366ce0b24234e5d865009153cf9765e826a",
+    "opus": "94401c4df57a1b805763234f4401bf4881b223bfc736969edcc7eae7e87f3b01"
+  },
+  "key_commitment": "5d1d3a05e75cf73d79db0d766cde9ead100699baecba363fda58344bae53b24a",
+  "kind": "run",
+  "lint": {
+    "findings": 0,
+    "ok": true,
+    "terms_checked": 51
+  },
+  "modality": "text",
+  "pack_id": "run-digest-6d9079f7",
+  "redactions": 44,
+  "type": "digest"
+}

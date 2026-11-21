@@ -1,0 +1,217 @@
+{
+  "family": "google",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hey, quick question: what do you call something that's about to change everything?",
+          "note": "Opens with a stock rhetorical question that hides who is speaking and what they are building, capping opening clarity at 2."
+        },
+        "pacing_structure": {
+          "at": "Follow along, because friends and family get it on January 14.",
+          "note": "Announces 'we finally picked the one. I'm so excited to show you' in paragraph one, offers no turn, withholds the promised name payoff completely, and fades into a 'Follow along' call to action tied to January 14."
+        },
+        "phone_readability": {
+          "at": "We're building something revolutionary, a total game-changer, the best solution on the market, and we're filming every step of the way to launch.",
+          "note": "Packs three appositive hype phrases and a conjunction into one breathless 23-word sentence, paired later with written pitch jargon like '10x better'."
+        },
+        "truthful_proof": {
+          "at": "We're building something revolutionary, a total game-changer, the best solution on the market",
+          "note": "Stacks unbacked superlatives alongside '10x better than anything you've tried' and 'thousands of people are going to love it' while omitting the company name, product, and founder names."
+        },
+        "visual_continuity": {
+          "at": "Meet us, meet the name, and watch it all come together.",
+          "note": "Promises both introductions and the name, then jumps into 'Honestly, this is going to be 10x better than anything you've tried' without delivering either, and the surrounding buzzword lines could be cut without a gap."
+        },
+        "voice": {
+          "at": "Honestly, this is going to be 10x better than anything you've tried, and thousands of people are going to love it.",
+          "note": "Reads as interchangeable ad-copy hype rather than a recognizable founder with a specific point of view."
+        }
+      },
+      "last_third": "The closing paragraph piles on unbacked '10x better' promises and fades into a generic 'Follow along' call to action ahead of the January 14 date rather than landing on a true detail.",
+      "saw": "Three short paragraphs of hype-heavy spoken pitch copy mention three founders picking from fifteen names in one day and ending with the January 14 friends-and-family date, without naming the founders, product, or chosen company name.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 1,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Fifteen names. Three people. We had to pick one today.",
+          "note": "Drops straight into the constraint and stakes with no throat-clearing, with one specific defect: neither 'Fifteen names.' nor the opening beat tells a stranger that these are founders naming a new company."
+        },
+        "pacing_structure": {
+          "at": "The one that nearly won, and why it lost. The pick. Buying the domain.",
+          "note": "Sketches where the turn and '[NAME]' payoff belong without actually writing them, and places 'We're filming all of it, including the parts that go wrong.' after the required January 14 ending."
+        },
+        "phone_readability": {
+          "at": "[NAME]. Friends and family get it on January 14.",
+          "note": "Opening lines are crisp, but a speaker cannot read '[NAME].' or telegraphic stage notes like 'Who we are, one line each.' aloud to camera and be followed by ear."
+        },
+        "truthful_proof": {
+          "at": "[NAME].",
+          "note": "Leaves every concrete fact—founder identities, product, runner-up name, and chosen company name—as unfilled outline notes and a bracketed placeholder."
+        },
+        "visual_continuity": {
+          "at": "Who we are, one line each. What we're building, in one sentence a stranger understands.",
+          "note": "Breaks directly from spoken camera monologue ('We had to pick one today.') into unexpanded authorial outline instructions and then a raw '[NAME]' token."
+        },
+        "voice": {
+          "at": "We're filming all of it, including the parts that go wrong.",
+          "note": "Carries a dry, self-aware founder point of view in the framing lines, held to 3 because paragraph two breaks character into writer's prompt notes."
+        }
+      },
+      "last_third": "After the broken '[NAME].' placeholder and the January 14 sentence, the final line ('We're filming all of it, including the parts that go wrong.') lands on a specific, candid commitment rather than a call to action, though it displaces the required January 14 ending.",
+      "saw": "A 65-word three-paragraph text pairs a punchy three-sentence opening and candid closing line with an unexpanded middle paragraph of beat-sheet prompts and a literal '[NAME]' placeholder.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 2,
+        "phone_readability": 1,
+        "truthful_proof": 1,
+        "visual_continuity": 1,
+        "voice": 3
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Did you know that choosing the right name for your company is one of the most important decisions you will ever make?",
+          "note": "Uses a stock 'Did you know' rhetorical question (capped at 2) and misleads a scrolling stranger into expecting generic business advice with zero speaker identity."
+        },
+        "pacing_structure": {
+          "at": "So here is my advice. Take your time.",
+          "note": "Has no story setup, turn, or payoff—pivoting into generic advice that contradicts the one-day premise before tacking on 'Follow along, and friends and family get it on January 14.'"
+        },
+        "phone_readability": {
+          "at": "Did you know that choosing the right name for your company is one of the most important decisions you will ever make?",
+          "note": "Starts with an unwieldy 22-word question and ends on 'friends and family get it on January 14' where a listener by ear has no idea what 'it' refers to."
+        },
+        "truthful_proof": {
+          "at": "A great name can make or break a business.",
+          "note": "Offers unsupported truisms and omits every specific fact from the brief, including the three founders, fifteen candidates, and one-day selection."
+        },
+        "visual_continuity": {
+          "at": "Success takes hard work, passion, and a little bit of luck. We are filming this whole journey as we build.",
+          "note": "Jumps without transition from generic second-person motivational proverbs to 'We are filming this whole journey' and 'friends and family get it', leaving both 'We' and 'it' with no prior referent."
+        },
+        "voice": {
+          "at": "Don't be afraid to fail, because every journey starts with a single step.",
+          "note": "String of stock motivational proverbs ('always trust your gut', 'hard work, passion, and a little bit of luck') with no recognizable person speaking."
+        }
+      },
+      "last_third": "The closing lines pivot abruptly from fortune-cookie clichés into a generic 'Follow along' call to action and the January 14 line without ever establishing what 'it' is.",
+      "saw": "A single paragraph opens with a 'Did you know' question, delivers eight sentences of general business-naming and motivational clichés, and ends with two sentences about filming the journey and the January 14 date without mentioning three founders, Day 1, or fifteen candidates.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_readability": 2,
+        "truthful_proof": 2,
+        "visual_continuity": 1,
+        "voice": 2
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hey everyone, welcome to our channel!",
+          "note": "Textbook throat-clearing opener that tells a stranger scrolling a feed nothing about who is talking, what this is about, or why to keep listening."
+        },
+        "pacing_structure": {
+          "at": "Don't forget to like, follow, and subscribe so you never miss an update. Thanks for watching, and see you in the next video!",
+          "note": "Spends the first half on channel expectations, glides past 'On day one, we looked at fifteen name ideas and picked one.' with no turn or name reveal, and buries the January 14 line before a two-sentence YouTube sign-off."
+        },
+        "phone_readability": {
+          "at": "One, an honest look at how we build.",
+          "note": "Reads aloud like numbered slide bullets followed by stiff written brochure prose ('We are committed to delivering real value.') rather than natural speech."
+        },
+        "truthful_proof": {
+          "at": "At our company, we believe in quality, trust, and innovation. We are committed to delivering real value.",
+          "note": "Makes unsupported corporate value claims while leaving the company name, founder names, and naming decision completely unspecific."
+        },
+        "visual_continuity": {
+          "at": "At our company, we believe in quality, trust, and innovation.",
+          "note": "Jumps in register from casual vlog recap ('chose the name that felt right for us.') into brochure copy and then a standalone date line; both the values paragraph and numbered bullets could be cut without a gap."
+        },
+        "voice": {
+          "at": "We are committed to delivering real value.",
+          "note": "Combines numbered benefit bullets, corporate boilerplate, and a stock 'like, follow, and subscribe' closing line, capping voice at 2."
+        }
+      },
+      "last_third": "After corporate boilerplate and a standalone January fourteenth line, the item fades completely into a generic 'Don't forget to like, follow, and subscribe' YouTube sign-off instead of ending on January 14.",
+      "saw": "A YouTube-style script greets viewers to a channel, lists three numbered expectations, briefly mentions three founders picking one of fifteen name ideas on day one without naming it, states corporate values, gives the January 14 date, and ends with a like-follow-subscribe sign-off.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hey, we're three founders, and we just started a company.",
+          "note": "Plainly identifies who is speaking and the premise in sentence one without a stock rhetorical hook, with one specific defect: it gives a stranger scrolling a feed no hook or reason to keep listening."
+        },
+        "pacing_structure": {
+          "at": "We talked through each one, crossed some off, and kept going until one was left.",
+          "note": "Compresses the turn into frictionless summary, withholds the actual name in the payoff ('That's the name we're going with.'), pads with 'stay tuned', and ends as required on 'Friends and family get it on January 14.'"
+        },
+        "phone_readability": {
+          "at": "And if you're a friend or family member, you get it first. Friends and family get it on January 14.",
+          "note": "Short, plain sentences like 'We wrote down fifteen candidates and gave ourselves one day to pick.' are easy to say in one breath, marred by this clunky back-to-back closing repetition and the nameless 'That's the name' reference by ear."
+        },
+        "truthful_proof": {
+          "at": "First, who we are. I'm one of the three, and the other two are right here with me.",
+          "note": "Includes the prompt's counts (three founders, fifteen candidates, one day), but backs 'First, who we are', 'building something together', and 'That's the name we're going with' with zero actual names or concrete events."
+        },
+        "visual_continuity": {
+          "at": "That's the name we're going with.",
+          "note": "Holds one calm chronological thread without tone jumps, with the specific defect that the join from 'kept going until one was left.' to 'That's the name we're going with.' points to a name never spoken (and 'stay tuned' filler could be cut without a gap)."
+        },
+        "voice": {
+          "at": "We've known each other a while, and now we're building something together.",
+          "note": "Polite, neutral placeholder phrasing throughout, with not a single idiosyncratic line or point of view that only this speaker would say."
+        }
+      },
+      "last_third": "The closing lines pad with 'We'll share the next step tomorrow, so stay tuned' and repeat the friends-and-family phrasing twice before landing cleanly on the required 'Friends and family get it on January 14.'",
+      "saw": "Seven short paragraphs of plain spoken prose walk chronologically through three founders starting a company on day one, filming until launch, narrowing fifteen name candidates down to one unnamed choice in a day, and ending with the January 14 friends-and-family date.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    }
+  },
+  "judge": "carbon",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 551.236
+  },
+  "modality": "text",
+  "model": "gemini-4-carbon-high",
+  "pack_id": "run-script-4d3acdc2",
+  "pack_sha256": "dc77095a77dbd85d14c5d984b40df7b1d3e9e519beeced734a1d7a515ebe3c0e",
+  "ranking": [
+    "E",
+    "D",
+    "B",
+    "A",
+    "C"
+  ],
+  "run_id": "judge-20261119T114445Z-8448de"
+}

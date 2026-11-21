@@ -1,0 +1,381 @@
+[download] Destination: /var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/watch-o0techne/download/video.en-orig.vtt
+[download]    1.00KiB at  Unknown B/s (00:00:00)[download]    3.00KiB at  Unknown B/s (00:00:00)[download]    7.00KiB at  Unknown B/s (00:00:00)[download]   15.00KiB at  Unknown B/s (00:00:00)[download]   31.00KiB at    1.27MiB/s (00:00:00)[download]   63.00KiB at    1.45MiB/s (00:00:00)[download]  119.80KiB at    1.66MiB/s (00:00:00)[download] 100% of  119.80KiB in 00:00:00 at 265.76KiB/s
+WARNING: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[SubtitlesConvertor] Converting subtitles
+[SubtitlesConvertor] Subtitle file for vtt is already in the requested format
+WARNING: Skipping embedding en subtitle because the file is missing
+
+# watch: video report
+
+- **Source:** https://www.youtube.com/watch?v=5tFsjosgu6o
+- **Title:** AI makes sales video
+- **Uploader:** The Next New Thing
+- **Duration:** 11:12 (672.0s)
+- **Detail:** transcript
+- **Frames:** skipped (transcript detail)
+- **Transcript:** 352 segments (via captions)
+
+## Frames
+
+_No frames extracted._
+
+## Transcript
+
+_Source: captions._
+
+```
+[00:02] 85% of buyers said that video convinced them to buy. And it makes sense, right?
+[00:03] them to buy. And it makes sense, right? People want to see how your product is
+[00:04] People want to see how your product is used, and they want to get excited about
+[00:06] used, and they want to get excited about it. Anyway, the problem is creating
+[00:08] it. Anyway, the problem is creating videos is really tough. That's why I was
+[00:11] videos is really tough. That's why I was excited when my buddy Alex messaged me
+[00:12] excited when my buddy Alex messaged me in the middle of the night and he goes,
+[00:14] in the middle of the night and he goes, hey Andrew, I found a way to get my
+[00:16] hey Andrew, I found a way to get my agent to do my marketing videos for me.
+[00:19] agent to do my marketing videos for me. And I saw it. They look amazing. His
+[00:21] And I saw it. They look amazing. His agent actually uses the software,
+[00:22] agent actually uses the software, creates a sizzle reel video. Anyway,
+[00:24] creates a sizzle reel video. Anyway, it's amazing. In this video, he's going
+[00:26] it's amazing. In this video, he's going to show you how he does it for his
+[00:28] to show you how he does it for his company, Hyper Agent. And because he's
+[00:30] company, Hyper Agent. And because he's using his own tool, he's going to give
+[00:32] using his own tool, he's going to give you a link below that should allow you
+[00:33] you a link below that should allow you to make your first video for free. Let's
+[00:34] to make your first video for free. Let's get into it. Alex, what am I looking at
+[00:36] get into it. Alex, what am I looking at here?
+[00:37] here? &gt;&gt; Andrew, you are looking at demo videos
+[00:40] &gt;&gt; Andrew, you are looking at demo videos that were created for a handful of YC
+[00:44] that were created for a handful of YC companies by an agent.
+[00:46] companies by an agent. So we are working on this agent. We're
+[00:49] So we are working on this agent. We're using it internally. It's called Sizzle.
+[00:51] using it internally. It's called Sizzle. And its job is to create marketing ready
+[00:54] And its job is to create marketing ready demo videos for any product. We used it
+[00:58] demo videos for any product. We used it and built it for ourselves.
+[00:59] and built it for ourselves. &gt;&gt; The Sorry, the I just want to emphasize
+[01:01] &gt;&gt; The Sorry, the I just want to emphasize the demo part because I'm not seeing it
+[01:03] the demo part because I'm not seeing it in this video here, but I am seeing more
+[01:04] in this video here, but I am seeing more of it in here. This is actually the
+[01:06] of it in here. This is actually the agent had used the software and it's
+[01:08] agent had used the software and it's pulling out screenshots of it. It is
+[01:10] pulling out screenshots of it. It is then stylizing them so that they're
+[01:12] then stylizing them so that they're clean here.
+[01:13] clean here. And it's putting it in a promotional
+[01:15] And it's putting it in a promotional video. So it's not just a promotional
+[01:16] video. So it's not just a promotional video, it's a promotional video
+[01:17] video, it's a promotional video featuring the app being used.
+[01:21] featuring the app being used. &gt;&gt; Exactly right. So this agent runs on its
+[01:23] &gt;&gt; Exactly right. So this agent runs on its own computer. It signs up for the
+[01:26] own computer. It signs up for the product. It actually gets access to the
+[01:28] product. It actually gets access to the product either through the browser or
+[01:29] product either through the browser or installing it on its own desktop and
+[01:32] installing it on its own desktop and uses it. Then rather than just using
+[01:35] uses it. Then rather than just using screenshots or a direct screen
+[01:36] screenshots or a direct screen recording, it actually recreates all of
+[01:39] recording, it actually recreates all of the front-end UI so that it has its own
+[01:42] the front-end UI so that it has its own canvas that it can then turn into the
+[01:44] canvas that it can then turn into the video. It gets a feel for the product.
+[01:46] video. It gets a feel for the product. It gets a feel for what it's good at.
+[01:47] It gets a feel for what it's good at. This is a product called Confetti, which
+[01:49] This is a product called Confetti, which is for making 3D physical products. And
+[01:52] is for making 3D physical products. And all the UI you're seeing here is
+[01:54] all the UI you're seeing here is basically a realistic but slightly
+[01:56] basically a realistic but slightly stylized version of the real UI so that
+[01:59] stylized version of the real UI so that it's clear readable in the context of
+[02:01] it's clear readable in the context of this demo video. And it did this for a
+[02:03] this demo video. And it did this for a bunch of different companies by actually
+[02:05] bunch of different companies by actually using the product and then recreating
+[02:07] using the product and then recreating the UI for all of them.
+[02:08] the UI for all of them. &gt;&gt; That's the that's the actual UI. You set
+[02:09] &gt;&gt; That's the that's the actual UI. You set it on all the Y Combinator companies
+[02:11] it on all the Y Combinator companies that you could and you said go and use
+[02:13] that you could and you said go and use them and then create videos for me
+[02:15] them and then create videos for me promoting them
+[02:16] promoting them by and showing how to use. Okay, that's
+[02:18] by and showing how to use. Okay, that's one type of video that you can do. Just
+[02:19] one type of video that you can do. Just give it immediately to the agent and say
+[02:21] give it immediately to the agent and say go and create these videos for me. The
+[02:24] go and create these videos for me. The other type is more of a personal. Show
+[02:26] other type is more of a personal. Show me that one.
+[02:27] me that one. &gt;&gt; Okay, so the other type of video it can
+[02:29] &gt;&gt; Okay, so the other type of video it can create is with an actual speaker. So I
+[02:32] create is with an actual speaker. So I recorded on my phone just nothing
+[02:34] recorded on my phone just nothing special, just me talking to the camera.
+[02:37] special, just me talking to the camera. I had retakes, I had bad takes, I had
+[02:39] I had retakes, I had bad takes, I had pauses, and then I gave that footage to
+[02:42] pauses, and then I gave that footage to my agent and said in this case it's
+[02:44] my agent and said in this case it's actually about the agent that we're
+[02:45] actually about the agent that we're talking about. It's about Sizzle. And so
+[02:47] talking about. It's about Sizzle. And so I said make the launch video for
+[02:49] I said make the launch video for yourself.
+[02:50] yourself. &gt;&gt; Okay, I'm never screen recording another
+[02:52] &gt;&gt; Okay, I'm never screen recording another product demo. As a startup we never stop
+[02:54] product demo. As a startup we never stop using but
+[02:55] using but &gt;&gt; And what it actually did was go and
+[02:56] &gt;&gt; And what it actually did was go and again it uses the product. In this case
+[02:58] again it uses the product. In this case I've been using this a ton so it already
+[03:00] I've been using this a ton so it already has skills and memories about different
+[03:01] has skills and memories about different aspects of our product.
+[03:03] aspects of our product. And it was able to bring in these UI
+[03:06] And it was able to bring in these UI shots of how this agent is used. It adds
+[03:09] shots of how this agent is used. It adds motion graphics.
+[03:10] motion graphics. &gt;&gt; using Sorry, I keep interrupting out of
+[03:11] &gt;&gt; using Sorry, I keep interrupting out of enthusiasm. Because it logged into the
+[03:13] enthusiasm. Because it logged into the app using its own username and password
+[03:16] app using its own username and password which you gave it and you could have
+[03:17] which you gave it and you could have given it your username and password. And
+[03:20] given it your username and password. And then it took screenshots and it found
+[03:21] then it took screenshots and it found the clips to show that goes along with
+[03:24] the clips to show that goes along with your words.
+[03:25] your words. &gt;&gt; Exactly. So the problem this is really
+[03:27] &gt;&gt; Exactly. So the problem this is really solving for us is our engineering team
+[03:29] solving for us is our engineering team has been shipping so fast that on the
+[03:31] has been shipping so fast that on the marketing team we became a bottleneck
+[03:33] marketing team we became a bottleneck because we didn't have the capacity to
+[03:35] because we didn't have the capacity to produce a really great marketing video
+[03:37] produce a really great marketing video for every new feature that we were
+[03:39] for every new feature that we were introducing into the product and so each
+[03:41] introducing into the product and so each feature wasn't getting like the
+[03:42] feature wasn't getting like the attention that it deserves and the
+[03:43] attention that it deserves and the promotion it deserves.
+[03:45] promotion it deserves. And the bottleneck there was I had to
+[03:46] And the bottleneck there was I had to literally go into the product, set up a
+[03:48] literally go into the product, set up a demo workspace, capture all the screen
+[03:50] demo workspace, capture all the screen recording at exactly the right times and
+[03:52] recording at exactly the right times and then edit that demo asset.
+[03:54] then edit that demo asset. Now this agent does all of that. It
+[03:56] Now this agent does all of that. It actually uses the product, recreates the
+[03:58] actually uses the product, recreates the front end with code. It can stylize
+[04:00] front end with code. It can stylize things and add other motion graphics to
+[04:02] things and add other motion graphics to convey other concepts. And I can give it
+[04:04] convey other concepts. And I can give it the speaker footage that it can use as
+[04:06] the speaker footage that it can use as part of the hook like you're seeing
+[04:07] part of the hook like you're seeing here, or cut back to me as if I'm you
+[04:10] here, or cut back to me as if I'm you know, if I'm explaining something. It
+[04:11] know, if I'm explaining something. It adds all the captions. This is all just
+[04:14] adds all the captions. This is all just happening in one conversation with this
+[04:16] happening in one conversation with this agent. I don't have to go to other video
+[04:18] agent. I don't have to go to other video editing software. I can just give it
+[04:20] editing software. I can just give it feedback directly here and review the
+[04:22] feedback directly here and review the next cut.
+[04:23] next cut. &gt;&gt; Oh, that's so beautiful. Can I see the
+[04:24] &gt;&gt; Oh, that's so beautiful. Can I see the raw video?
+[04:27] raw video? &gt;&gt; Yeah, okay. So for that
+[04:28] &gt;&gt; Yeah, okay. So for that &gt;&gt; chat just a little bit so I could see
+[04:30] &gt;&gt; chat just a little bit so I could see what's there.
+[04:30] what's there. &gt;&gt; Yeah, sure. Yeah, so the raw video is
+[04:33] &gt;&gt; Yeah, sure. Yeah, so the raw video is nothing special. I mean, you see me
+[04:34] nothing special. I mean, you see me setting up and fiddling around in my
+[04:36] setting up and fiddling around in my room, right? I do multiple takes of the
+[04:38] room, right? I do multiple takes of the hook.
+[04:39] hook. Um I'm stumbling over my lines. It's
+[04:41] Um I'm stumbling over my lines. It's about 5 minutes of total footage that it
+[04:43] about 5 minutes of total footage that it went through and it edited that all down
+[04:45] went through and it edited that all down into that clean minute launch video with
+[04:48] into that clean minute launch video with all that B-roll, all the animation. I
+[04:50] all that B-roll, all the animation. I also gave it basically no visual
+[04:52] also gave it basically no visual direction. It came up with which shots
+[04:54] direction. It came up with which shots to show, how to capture the product
+[04:57] to show, how to capture the product doing something awesome at different
+[04:58] doing something awesome at different moments, the payoff
+[05:00] moments, the payoff um all just based on what I was saying
+[05:02] um all just based on what I was saying about the product. And it can always go
+[05:04] about the product. And it can always go and log into the product, see the latest
+[05:06] and log into the product, see the latest UI. This is the other thing, right? Is
+[05:08] UI. This is the other thing, right? Is like we can ship so fast now that the UI
+[05:10] like we can ship so fast now that the UI is always changing, the features are
+[05:11] is always changing, the features are always changing. And so if you're that
+[05:13] always changing. And so if you're that marketing person tasked with creating
+[05:15] marketing person tasked with creating demo videos so often you got to go back
+[05:16] demo videos so often you got to go back and reshoot it. The UI looks different
+[05:18] and reshoot it. The UI looks different now. That's all the agent's job and it
+[05:20] now. That's all the agent's job and it can easily make those updates with its
+[05:22] can easily make those updates with its own recreated UI.
+[05:25] own recreated UI. &gt;&gt; So how do we do this? What do we need to
+[05:27] &gt;&gt; So how do we do this? What do we need to install? What do we need to get to tell
+[05:29] install? What do we need to get to tell the agent?
+[05:30] the agent? &gt;&gt; So what you're going to do is head to
+[05:31] &gt;&gt; So what you're going to do is head to the Hyper agent marketplace and you're
+[05:33] the Hyper agent marketplace and you're going to grab this agent template. This
+[05:35] going to grab this agent template. This agent is called Sizzle.
+[05:37] agent is called Sizzle. And it is totally specialized just for
+[05:39] And it is totally specialized just for this purpose. It's for creating
+[05:41] this purpose. It's for creating marketing launch demo videos for teams
+[05:43] marketing launch demo videos for teams who ship really fast, who are shipping
+[05:45] who ship really fast, who are shipping more features than they can create
+[05:46] more features than they can create marketing content and videos about.
+[05:48] marketing content and videos about. You'll go to install this agent and then
+[05:50] You'll go to install this agent and then the first thing it's going to ask you to
+[05:52] the first thing it's going to ask you to do is help you get it set up as a user
+[05:54] do is help you get it set up as a user of your own product. So it'll actually
+[05:56] of your own product. So it'll actually open up its browser. It'll ask you to
+[05:58] open up its browser. It'll ask you to log in if you're a web-based product or
+[06:00] log in if you're a web-based product or you can point it to where to install
+[06:01] you can point it to where to install your desktop app if it wants to run that
+[06:04] your desktop app if it wants to run that locally on its own machine.
+[06:05] locally on its own machine. &gt;&gt; a desktop app on it.
+[06:06] &gt;&gt; a desktop app on it. &gt;&gt; It's running its own VM, right? So it
+[06:08] &gt;&gt; It's running its own VM, right? So it can do everything that you can do on
+[06:09] can do everything that you can do on your own computer.
+[06:10] your own computer. &gt;&gt; Okay.
+[06:11] &gt;&gt; Okay. Wow, I think that's So people must be
+[06:13] Wow, I think that's So people must be getting tired of me talking about Hyper
+[06:14] getting tired of me talking about Hyper Agent all the time, but it is literally
+[06:16] Agent all the time, but it is literally the agent that my team has used the most
+[06:19] the agent that my team has used the most consistently day to day, month to month.
+[06:21] consistently day to day, month to month. If you're ever on a Zoom with me, I
+[06:23] If you're ever on a Zoom with me, I could screen share and I could show you
+[06:24] could screen share and I could show you my team members, especially Krishna,
+[06:27] my team members, especially Krishna, talking to to our Hyper Agent. It's just
+[06:30] talking to to our Hyper Agent. It's just incredible and it's such an I I don't
+[06:31] incredible and it's such an I I don't think people are talking about it
+[06:33] think people are talking about it enough. Um all right, so we'll give
+[06:35] enough. Um all right, so we'll give people a link. I've got a link uh
+[06:37] people a link. I've got a link uh to sign up and it has some free time on
+[06:41] to sign up and it has some free time on it and they should be able to create
+[06:42] it and they should be able to create what? Half a video with it or try it out
+[06:44] what? Half a video with it or try it out or what?
+[06:45] or what? &gt;&gt; With our free plan, you'll be able to
+[06:47] &gt;&gt; With our free plan, you'll be able to get started with your first video for
+[06:49] get started with your first video for sure. Um and I also want to mention the
+[06:53] sure. Um and I also want to mention the the ways which you can interact with
+[06:54] the ways which you can interact with this agent. We keep innovating on as
+[06:56] this agent. We keep innovating on as well. So I was just showing working with
+[06:58] well. So I was just showing working with the agent directly in the Hyper Agent
+[07:00] the agent directly in the Hyper Agent app. You can also use it directly from
+[07:01] app. You can also use it directly from iMessage. So this is Sizzle as a contact
+[07:04] iMessage. So this is Sizzle as a contact on my iMessage right here. I just send
+[07:07] on my iMessage right here. I just send it the video file. This was for a
+[07:08] it the video file. This was for a different video I was working on and say
+[07:09] different video I was working on and say edit this into a short. Here's a little
+[07:11] edit this into a short. Here's a little bit of high-level direction. I actually
+[07:13] bit of high-level direction. I actually recorded multiple scripts at the same
+[07:15] recorded multiple scripts at the same time. It understood where one script
+[07:17] time. It understood where one script ended and another began and it came back
+[07:19] ended and another began and it came back in that thread with all of the finished
+[07:22] in that thread with all of the finished videos ready for my review and I could
+[07:23] videos ready for my review and I could share any last little picky feedback
+[07:25] share any last little picky feedback that I had. So you can really work with
+[07:27] that I had. So you can really work with these agents just like coworkers on
+[07:28] these agents just like coworkers on iMessage, on Slack. However you
+[07:31] iMessage, on Slack. However you &gt;&gt; to iMessage?
+[07:32] &gt;&gt; to iMessage? &gt;&gt; So to get this agent set up in iMessage,
+[07:34] &gt;&gt; So to get this agent set up in iMessage, you'll just head to the agent's profile
+[07:36] you'll just head to the agent's profile on Hyper Agent and you can head to
+[07:39] on Hyper Agent and you can head to intake and this basically represents all
+[07:42] intake and this basically represents all the different ways you can contact or
+[07:43] the different ways you can contact or prompt this agent. So you'll see Slack
+[07:45] prompt this agent. So you'll see Slack here which I know we've talked about
+[07:47] here which I know we've talked about before. We have WhatsApp coming up and
+[07:49] before. We have WhatsApp coming up and then iMessage right here is uh a
+[07:52] then iMessage right here is uh a two-step configuration. I already have
+[07:54] two-step configuration. I already have it set up here, but basically when
+[07:55] it set up here, but basically when you're setting it up the first time, it
+[07:56] you're setting it up the first time, it pops open a QR code. You scan that on
+[07:58] pops open a QR code. You scan that on your phone, do a quick confirmation, and
+[08:00] your phone, do a quick confirmation, and then you can message the agent right on
+[08:01] then you can message the agent right on iMessage.
+[08:02] iMessage. &gt;&gt; And each agent can have its own iMessage
+[08:03] &gt;&gt; And each agent can have its own iMessage chat. So Sizzle can have one Okay.
+[08:06] chat. So Sizzle can have one Okay. &gt;&gt; Each agent can and then you can also
+[08:07] &gt;&gt; Each agent can and then you can also &gt;&gt; have a group chat. So you can have
+[08:09] &gt;&gt; have a group chat. So you can have multiple agents and multiple humans all
+[08:11] multiple agents and multiple humans all in a single iMessage chat as well.
+[08:14] in a single iMessage chat as well. &gt;&gt; I've been struggling to get that even on
+[08:16] &gt;&gt; I've been struggling to get that even on my personal agents. The only one that
+[08:18] my personal agents. The only one that does it is Instinct,
+[08:19] does it is Instinct, &gt;&gt; Yeah.
+[08:19] &gt;&gt; Yeah. &gt;&gt; um where I could bring my wife in, but I
+[08:21] &gt;&gt; um where I could bring my wife in, but I think she needs an account. I've just
+[08:23] think she needs an account. I've just been struggling to even get that in
+[08:25] been struggling to even get that in there, and that's more of a personal one
+[08:26] there, and that's more of a personal one where I can't access the computer. Here
+[08:28] where I can't access the computer. Here I get to access the computer. What else
+[08:30] I get to access the computer. What else do I need to know about this um before
+[08:32] do I need to know about this um before we get started?
+[08:34] we get started? &gt;&gt; I would love to have people just throw
+[08:36] &gt;&gt; I would love to have people just throw their product at it and uh see what they
+[08:38] their product at it and uh see what they can create. I mean, we are having so
+[08:40] can create. I mean, we are having so much fun. We're doing these launch
+[08:41] much fun. We're doing these launch videos for
+[08:43] videos for all these YC companies just for fun,
+[08:46] all these YC companies just for fun, like just as a gift to give to them to
+[08:47] like just as a gift to give to them to say, hey, our agent used your product,
+[08:49] say, hey, our agent used your product, learned your product, it's writing a
+[08:51] learned your product, it's writing a little like love letter to each product
+[08:52] little like love letter to each product on uh on one of these pages. It says,
+[08:55] on uh on one of these pages. It says, here's what I learned about it. Here's
+[08:56] here's what I learned about it. Here's what I thought could be a really cool
+[08:57] what I thought could be a really cool visual way to show your product in
+[08:59] visual way to show your product in action in a demo video. So try this for
+[09:01] action in a demo video. So try this for your own product. You're going to see a
+[09:03] your own product. You're going to see a mix of kind of motion graphics, stylized
+[09:06] mix of kind of motion graphics, stylized visual work, as well as that more
+[09:08] visual work, as well as that more realistic UI shot that makes it feel
+[09:10] realistic UI shot that makes it feel very grounded and believable that this
+[09:12] very grounded and believable that this is what your product really does.
+[09:14] is what your product really does. &gt;&gt; Why why the stylized stuff and and just
+[09:17] &gt;&gt; Why why the stylized stuff and and just sections of the of the software instead
+[09:19] sections of the of the software instead of just a straight up screencast of the
+[09:21] of just a straight up screencast of the software?
+[09:23] software? &gt;&gt; So what I found, the first thing I
+[09:24] &gt;&gt; So what I found, the first thing I actually tried when I was trying to
+[09:25] actually tried when I was trying to crack through this bottleneck was have
+[09:27] crack through this bottleneck was have my agent log into the product on its own
+[09:30] my agent log into the product on its own computer and then come back to me with
+[09:33] computer and then come back to me with screenshots or screen recording. That
+[09:35] screenshots or screen recording. That ended up being a little bit janky, and I
+[09:37] ended up being a little bit janky, and I think it's because real UI
+[09:40] think it's because real UI appropriately is optimized for something
+[09:42] appropriately is optimized for something different than the UI that you want to
+[09:44] different than the UI that you want to show in a marketing demo. I mean, you
+[09:46] show in a marketing demo. I mean, you get this tiny little thumbnail on X,
+[09:47] get this tiny little thumbnail on X, like this is blown up bigger than it did
+[09:49] like this is blown up bigger than it did whatever be on the X feed, versus when
+[09:51] whatever be on the X feed, versus when you're working with especially a desktop
+[09:53] you're working with especially a desktop UI, you want to have often a lot of
+[09:55] UI, you want to have often a lot of controls there that the user needs to
+[09:57] controls there that the user needs to see. So that stylized version where the
+[09:59] see. So that stylized version where the agent actually recreates the UI and then
+[10:01] agent actually recreates the UI and then can play with the content that's being
+[10:03] can play with the content that's being shown in the app, can hide or emphasize
+[10:06] shown in the app, can hide or emphasize different parts of it, gives it that
+[10:07] different parts of it, gives it that creative control to showcase the product
+[10:09] creative control to showcase the product rather than trying to just recreate it
+[10:11] rather than trying to just recreate it or show it exactly as is. So realistic
+[10:14] or show it exactly as is. So realistic versus exact screen recording of the
+[10:17] versus exact screen recording of the real UI.
+[10:19] real UI. &gt;&gt; All right, I found that too. We'll have
+[10:20] &gt;&gt; All right, I found that too. We'll have a link below to everything. I'm so
+[10:22] a link below to everything. I'm so freaking excited about this. And Alex,
+[10:23] freaking excited about this. And Alex, you must be too because it was late at
+[10:25] you must be too because it was late at night. I'm sitting on the couch with my
+[10:27] night. I'm sitting on the couch with my wife. We had ended the day. In fact, she
+[10:29] wife. We had ended the day. In fact, she was ready to go to bed and I looked down
+[10:31] was ready to go to bed and I looked down and go, freaking Alex is messaging me in
+[10:32] and go, freaking Alex is messaging me in the middle of the night with this video
+[10:33] the middle of the night with this video that he has shot. And I'm I'm getting so
+[10:36] that he has shot. And I'm I'm getting so worked up about it that I got to ignore
+[10:37] worked up about it that I got to ignore my wife and just pay attention to this
+[10:39] my wife and just pay attention to this because I'm in the video space. I
+[10:41] because I'm in the video space. I understand how difficult it is, even
+[10:43] understand how difficult it is, even though I'm in the space, to create a
+[10:45] though I'm in the space, to create a video like this where you do a
+[10:46] video like this where you do a screencast. I've had sponsors come to me
+[10:48] screencast. I've had sponsors come to me and say, Andrew, we'll pay you just do a
+[10:50] and say, Andrew, we'll pay you just do a screencast of our of our app. And so I
+[10:52] screencast of our of our app. And so I go, that's going to take me hours. I
+[10:54] go, that's going to take me hours. I don't think that it's worth the effort.
+[10:56] don't think that it's worth the effort. I'm not doing it. This is a beautiful
+[10:57] I'm not doing it. This is a beautiful way to do it. We'll have a link below.
+[10:59] way to do it. We'll have a link below. And if you like this, Alex, I'm going to
+[11:00] And if you like this, Alex, I'm going to tell everyone the thing that I've been
+[11:01] tell everyone the thing that I've been saying so many times,
+[11:03] saying so many times, I have a video of Alex showing me how to
+[11:06] I have a video of Alex showing me how to use Hyper Agent. And I'm going to link
+[11:08] use Hyper Agent. And I'm going to link to that right here so you all can see
+[11:09] to that right here so you all can see that. And I'll see you and Alex will see
+[11:11] that. And I'll see you and Alex will see you in that video next.
+```
+
+---

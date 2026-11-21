@@ -1,0 +1,77 @@
+{
+  "actor": "engine verify (verify-20261120T172541Z-e152)",
+  "artefacts": [],
+  "blocker": "Sol (GPT-6.1 Sol) and Jev both find every claim of claims.md supported by its evidence in v1 and v2, and both reject a planted false claim: claimcheck.validate recomputes the bundle and prompts; this check requires every rendered text field in the table and judged bundle, exactly one hash-bound raw Sol verdict per ID and matching Jev answers: 2 claimcheck.json files; 22 problems: v1/rendered fields and claim mappings are not exactly the claims.md line table; v1/rendered fields are not exactly the lines in both judges' claim bundle; v1/C01: no hash-bound Jev response in the run log; every Jev capture/film probability has a hash-bound raw response in the run log: 48 problems: v1/s02-inbox/capture: no hash-bound Jev response in the run log; v1/s02-inbox/film: no hash-bound Jev response in the run log; v1/s03-thread/capture: no hash-bound Jev response in the run log",
+  "check_file": "08-audit/checks/E2.py",
+  "checked_at": "2026-11-20T18:09:34Z",
+  "code_gate": {
+    "check_sha256": "eca5fd55ca0ed3af878ed5ad622ffa5cecdbfa4549bfff6b2ac99a6aea4e4282",
+    "core_ok": false,
+    "core_reason": "the verifier core changed since its Sol review: ['01-plan/RUBRIC.md', '03-pipelines/verify/__init__.py', '03-pipelines/verify/astra.py', '03-pipelines/verify/capmeasure.py', '03-pipelines/verify/checklib.py', '03-pipelines/verify/cli.py']",
+    "ok": false,
+    "reason": "08-audit/checks/E2.py changed since its Sol review (record a3c458189e73, now eca5fd55ca0e)"
+  },
+  "command": "bin/engine verify E2",
+  "commands": [],
+  "id": "E2",
+  "inputs": {
+    "07-outputs/acceptance-01/product/capture/dom/agents.txt": "41c5d0c8d926e9d67b1ed3464155dd0339c8a902f79ba16b4158b52e0d183b10",
+    "07-outputs/acceptance-01/product/capture/dom/approved-queued.txt": "119d77a55ac5aee0154c0f5dc87a5534880712bc84f3bbcb46fae7f7ababb837",
+    "07-outputs/acceptance-01/product/capture/dom/draft-saved.txt": "e36a529fdf284b5b592de8b64a97e7d335ac72dd374e3a9e263797584dfc210f",
+    "07-outputs/acceptance-01/product/capture/dom/home.txt": "59936a86609682401a0be968717ec78b37dcfe670ff4d8162500b5efd30a4411",
+    "07-outputs/acceptance-01/product/capture/dom/inbox-list.txt": "bbf4f6f8b6273196ea705dd2b2c2f4f662364e083ef1fa55b6c7475dde0cebd6",
+    "07-outputs/acceptance-01/product/capture/dom/phone-inbox.txt": "d5f2e06ffb164afebab7b40db9cdc150bd6b1c59e20cc092eac3f3d988182bd5",
+    "07-outputs/acceptance-01/product/capture/dom/thread-open.txt": "350115472aab2b2e7cbba76175b54bd3f4266926944571815a7aaeef332bd119",
+    "07-outputs/acceptance-01/product/capture/receipts.json": "53abc35234b74b4db38688a02c8cde07f0134e8e8440d1ab94a0384078364567",
+    "07-outputs/acceptance-01/product/capture/shots/agents.png": "e99fd0bbe5b3f5609b382da5b84702f74ce8f8744e0f534e22f8222fe0ac53da",
+    "07-outputs/acceptance-01/product/capture/shots/approved-queued.png": "779c80013180b5e9068f1e0ef6c319d9692c810f3c2d354dac53dcb2b97fd147",
+    "07-outputs/acceptance-01/product/capture/shots/draft-saved.png": "3ea5d1c38caf993f505bc000587048db4780cf6ee86a6e747382e402a3b64162",
+    "07-outputs/acceptance-01/product/capture/shots/home.png": "4e41d75accc7613f9ee3c7f9cd727b072aacd61d0e055e8be279f905a82fe7dd",
+    "07-outputs/acceptance-01/product/capture/shots/inbox-list.png": "256051c1e29de224b4b1e6f07b7d49a2186a546fc76925286bcad185073f8c92",
+    "07-outputs/acceptance-01/product/capture/shots/phone-inbox.png": "5999b797129d59807b7b9b166481ddccee13c418b37f711c648661bb52242286",
+    "07-outputs/acceptance-01/product/capture/shots/thread-open.png": "103b16afb386903ee728ff5654b592cb4d041eca1d7d551d0b66222a4b195e30",
+    "07-outputs/acceptance-01/product/claimcheck.json": "96db5a497213aededee6a7c6c5cf61a53cbcf32bd465d84702f6223c7e9c12bf",
+    "07-outputs/acceptance-01/product/claims.md": "730f7b967e12934cd0571b483dcdfdcfeaa0857d016642e7e43b208e86bf9c90",
+    "07-outputs/acceptance-01/product/jev.json": "f4e2eacad1cd7e99d557c17807ce67171bfbf8b4dee69178d18f7178321d9730",
+    "07-outputs/acceptance-01/product/scenes.json": "a78d51ce043cd89de6739d02949f05ed79bac89479fbca7e647860f3ebf06ddb",
+    "07-outputs/acceptance-01/product/v2/claimcheck.json": "06c5020a5a2d49c3fbb3093f11720716f57ed1fb8a0ec1053d294ff4f5fecf89",
+    "07-outputs/acceptance-01/product/v2/claims.md": "e9f9a246d99b5017ce59c401809040d09073751adb5c60f43aa59ba3bfca41c1",
+    "07-outputs/acceptance-01/product/v2/scenes.json": "79b65c401cd324c318fadb30c1908b3febfbf92fe574a3b297182fb6273a0f7a",
+    "data/runs.jsonl": "ac64fe38db7204dda1d8ac24341ede64e863adea3e2266bdc003ba209dce7b2d"
+  },
+  "inputs_sha256": "d81514532aae8a48750d0602e0f96127b86707bec179e6482172ede4bafde35c",
+  "judge": "CMD plus Jev plus HUMAN (claims tick)",
+  "kind": "row",
+  "observed": "ok at least 3 states are captured, each with a receipt whose screenshot and DOM text re-hash to the recorded SHA-256 here (7 states, 7 receipts; changed or missing []); ok every receipt's expected phrase is in the DOM text read here, the action was observed, and one build ID was served for all states (build IDs ['26a948cc7097']; problems []; failed []); FAIL Sol (GPT-6.1 Sol) and Jev both find every claim of claims.md supported by its evidence in v1 and v2, and both reject a planted false claim: claimcheck.validate recomputes the bundle and prompts; this check requires every rendered text field in the table and judged bundle, exactly one hash-bound raw Sol verdict per ID and matching Jev answers (2 claimcheck.json files; 22 problems: v1/rendered fields and claim mappings are not exactly the claims.md line table; v1/rendered fields are not exactly the lines in both judges' claim bundle; v1/C01: no hash-bound Jev response in the run log); FAIL every Jev capture/film probability has a hash-bound raw response in the run log (48 problems: v1/s02-inbox/capture: no hash-bound Jev response in the run log; v1/s02-inbox/film: no hash-bound Jev response in the run log; v1/s03-thread/capture: no hash-bound Jev response in the run log)",
+  "parts": [
+    {
+      "detail": "7 states, 7 receipts; changed or missing []",
+      "name": "at least 3 states are captured, each with a receipt whose screenshot and DOM text re-hash to the recorded SHA-256 here",
+      "ok": true
+    },
+    {
+      "detail": "build IDs ['26a948cc7097']; problems []; failed []",
+      "name": "every receipt's expected phrase is in the DOM text read here, the action was observed, and one build ID was served for all states",
+      "ok": true
+    },
+    {
+      "detail": "2 claimcheck.json files; 22 problems: v1/rendered fields and claim mappings are not exactly the claims.md line table; v1/rendered fields are not exactly the lines in both judges' claim bundle; v1/C01: no hash-bound Jev response in the run log",
+      "name": "Sol (GPT-6.1 Sol) and Jev both find every claim of claims.md supported by its evidence in v1 and v2, and both reject a planted false claim: claimcheck.validate recomputes the bundle and prompts; this check requires every rendered text field in the table and judged bundle, exactly one hash-bound raw Sol verdict per ID and matching Jev answers",
+      "ok": false
+    },
+    {
+      "detail": "48 problems: v1/s02-inbox/capture: no hash-bound Jev response in the run log; v1/s02-inbox/film: no hash-bound Jev response in the run log; v1/s03-thread/capture: no hash-bound Jev response in the run log",
+      "name": "every Jev capture/film probability has a hash-bound raw response in the run log",
+      "ok": false
+    }
+  ],
+  "passed": false,
+  "points": 0,
+  "proof": "`O/product/fidelity.md`, `claims.md`, `A/checks/E2.json`",
+  "requirement": "Recreated UI is labelled \"simplified\" on screen. `fidelity.md` maps each shown behaviour to a real capture, build SHA or version and an action receipt, with at least three product states; Jev finds every pair consistent. `claims.md` lists every claim with a person's tick. The film makes no revenue, ranking or result promise (Jev and Sol claim check). A prototype is not shown as a shipped feature.",
+  "run_id": "verify-20261120T172541Z-e152",
+  "seconds": 0.4,
+  "status": "fail",
+  "weight": 3,
+  "would_pass_without_code_gate": false
+}

@@ -1,0 +1,38 @@
+{
+  "brief_sha256": "482a8f02fa14a87000bfc81334d131ee8abf8b8da8eb244d60c79d02db1faaf5",
+  "created_at": "2026-11-20T04:04:38.563Z",
+  "example_id": "covers",
+  "expected_judges": [
+    {
+      "family": "google",
+      "judge": "carbon"
+    },
+    {
+      "family": "xai",
+      "judge": "grok"
+    },
+    {
+      "family": "anthropic",
+      "judge": "opus"
+    }
+  ],
+  "item_count": 5,
+  "judge_pack_sha256": {
+    "carbon": "08592dde4f0720cdd0bab300b8065c62d184b3fcf5221cedf708a4f2537ca0b3",
+    "grok": "40d089611c819299494d915730cd71c95bd6ff0cdaf01910d734006260213956",
+    "opus": "fd5b70c2bccd66e07b4845170ec14d279708a1bf86d690cb6fae166a374b6c43"
+  },
+  "key_commitment": "920c572a8291e2dc01d22d21981efbb5b7f3d7485151d5fca86b6ce6edb5be9c",
+  "kind": "run",
+  "lint": {
+    "findings": 0,
+    "ok": true,
+    "terms_checked": 52
+  },
+  "modality": "frames",
+  "pack_id": "run-still-52ac4f6a",
+  "redactions": 0,
+  "revision": 2,
+  "subject_id": "covers-r2",
+  "type": "still"
+}

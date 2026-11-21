@@ -1,0 +1,40 @@
+{
+  "brief_sha256": "21dffe8605fc924a98a02697f57adaafe270be5eea5366d8f054ec6b8d5c4a7f",
+  "created_at": "2026-11-19T12:53:19.159Z",
+  "expected_judges": [
+    {
+      "family": "google",
+      "judge": "carbon"
+    },
+    {
+      "family": "xai",
+      "judge": "grok"
+    },
+    {
+      "family": "anthropic",
+      "judge": "opus"
+    },
+    {
+      "family": "openai",
+      "judge": "sol"
+    }
+  ],
+  "item_count": 6,
+  "judge_pack_sha256": {
+    "carbon": "8be7488c4dd4e896b05134f600012fd2861af8c6f5946c0a388eab669345ab37",
+    "grok": "28b5ead661ed2e92105e50cc69826f29cc47d7e2c94c5bb8c7a36fdb06ee3663",
+    "opus": "15c274180c9628b14114f482dd07b251977a2bc141f0eac793a867a3a7985d8e",
+    "sol": "e7256afa67fdbe40994796316e7e173f9cd36f736c0ffc195875f0c4cd0d83aa"
+  },
+  "key_commitment": "aa2ef86f166010153c66bb717d12ad72c082ce97b3bca095d12b18292d7d42c5",
+  "kind": "calibration",
+  "lint": {
+    "findings": 0,
+    "ok": true,
+    "terms_checked": 51
+  },
+  "modality": "text",
+  "pack_id": "calibration-script-7ed8c4b4",
+  "redactions": 0,
+  "type": "script"
+}

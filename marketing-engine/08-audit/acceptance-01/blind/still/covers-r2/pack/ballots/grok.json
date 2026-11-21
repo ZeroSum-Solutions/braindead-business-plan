@@ -1,0 +1,222 @@
+{
+  "family": "xai",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "frames"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "top",
+          "note": "The first read is “UNLEASH YOUR POTENTIAL” and “Unlock your potential with next-generation solutions,” while the button and the emoji row compete with that headline, and the frame never identifies a build log or a count of 45."
+        },
+        "pacing_structure": {
+          "at": "middle",
+          "note": "The eye hits the kicker, then a five-line headline, then a four-line paragraph, then the button, then three icons, so there is no single first beat."
+        },
+        "phone_readability": {
+          "at": "top",
+          "note": "The smallest line, “UNLEASH YOUR POTENTIAL,” is still white, high-contrast, and large enough to read, as are the headline and the button label."
+        },
+        "truthful_proof": {
+          "at": "middle",
+          "note": "The middle is a gradient hero promising “next-generation solutions” and an “all-in-one platform,” with a rocket, sparkles, and a lightbulb as stock imagery and no product, number, or real result."
+        },
+        "visual_continuity": {
+          "at": "bottom",
+          "note": "The centered white type sits on one gradient, then a rocket, sparkles, and a lightbulb are pasted under the button as a separate sticker row."
+        },
+        "voice": {
+          "at": "headline",
+          "note": "“Unlock your potential with next-generation solutions” and “Revolutionize the way you work” are stock promises any company could print."
+        }
+      },
+      "last_third": "The bottom third closes on a white “Get Started Today” pill plus a rocket, sparkles, and a lightbulb, a cluttered generic action with no series mark.",
+      "last_third_at": "bottom",
+      "saw": "A vertical purple-to-pink-to-orange gradient poster with centered white text reading “UNLEASH YOUR POTENTIAL” and “Unlock your potential with next-generation solutions,” a short platform paragraph, a white “Get Started Today” button, and a rocket, sparkles, and a lightbulb along the bottom.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 4,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "middle",
+          "note": "The yellow “45” is the only focal point, and with “problems found” under it a viewer knows in one second this is the build-log count."
+        },
+        "pacing_structure": {
+          "at": "middle",
+          "note": "The eye goes to the yellow “45” first, then the white “problems found,” then the yellow “ZS BUILD LOG.”"
+        },
+        "phone_readability": {
+          "at": "top",
+          "note": "“45” and “problems found” are huge and high-contrast; the smallest line, gray “SECOND AI REVIEW,” is still legible."
+        },
+        "truthful_proof": {
+          "at": "middle",
+          "note": "The frame states the specific result in “SECOND AI REVIEW,” the numeral “45,” and “problems found,” which is the real count the cover is supposed to carry."
+        },
+        "visual_continuity": {
+          "at": "middle",
+          "note": "The kicker, the “45,” “problems found,” and “ZS BUILD LOG” share one left edge and one yellow-and-white palette on black; the footer sits in a large empty gap."
+        },
+        "voice": {
+          "at": "middle",
+          "note": "The blunt line “problems found” under an unsoftened count, with “ZS BUILD LOG” in the same yellow, is a specific build-log voice."
+        }
+      },
+      "last_third": "The bottom third is mostly empty black with one clear final element, the yellow “ZS BUILD LOG” at the left margin.",
+      "last_third_at": "bottom",
+      "saw": "A black vertical cover with a small gray “SECOND AI REVIEW,” a large yellow “45,” the white line “problems found,” and a small yellow “ZS BUILD LOG” at the lower left.",
+      "scores": {
+        "opening_clarity": 5,
+        "pacing_structure": 5,
+        "phone_readability": 4,
+        "truthful_proof": 5,
+        "visual_continuity": 4,
+        "voice": 5
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "middle",
+          "note": "The periwinkle “45” and the words “problems” and “found” state the review count immediately; the two-line serif phrase is close to the number in visual weight."
+        },
+        "pacing_structure": {
+          "at": "middle",
+          "note": "The eye hits the “45,” then “problems,” then “found,” then “ZS BUILD LOG”; the two display-size words add a beat inside a two-second read."
+        },
+        "phone_readability": {
+          "at": "top",
+          "note": "The “45” and the stacked “problems / found” are very large and high-contrast; the smallest text is the tracked gray “SECOND AI REVIEW,” which remains readable."
+        },
+        "truthful_proof": {
+          "at": "middle",
+          "note": "The frame states the real result as “SECOND AI REVIEW,” the numeral “45,” and “problems found.”"
+        },
+        "visual_continuity": {
+          "at": "bottom",
+          "note": "Tracked labels, hairline rules, and the serif lockup share one left column and one periwinkle accent; the blue glow behind “found” sits off that column like a light leak."
+        },
+        "voice": {
+          "at": "middle",
+          "note": "Breaking the result into a serif “problems” over “found” is a specific editorial choice; the hairlines, tracking, and glow are a familiar poster kit."
+        }
+      },
+      "last_third": "The bottom third closes on a hairline and periwinkle “ZS BUILD LOG,” with the blue glow fading into empty black beneath the series name.",
+      "last_third_at": "bottom",
+      "saw": "A black vertical cover with tracked gray “SECOND AI REVIEW,” a hairline, a large periwinkle serif “45,” stacked white serif lines “problems” and “found,” a second hairline, periwinkle “ZS BUILD LOG,” and a blue glow behind the lower words.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 5,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "top",
+          "note": "The top opens with “Welcome to our company. We are a leading provider of innovative solutions” in the same gray as the rest, so there is no subject, no series, and no count a viewer can catch."
+        },
+        "pacing_structure": {
+          "at": "top",
+          "note": "The first, second, and third looks are the same paragraph mass; there is no hook and no action."
+        },
+        "phone_readability": {
+          "at": "middle",
+          "note": "The body copy is small and light gray on a pale gray field, so it fails as phone text and cannot be read in a glance."
+        },
+        "truthful_proof": {
+          "at": "middle",
+          "note": "The middle continues with values, a vague company history, and “Lorem ipsum dolor sit amet,” and never states 45 problems or any real result."
+        },
+        "visual_continuity": {
+          "at": "middle",
+          "note": "Every line is the same small gray size and color, so there is no heading, no accent, and no hierarchy."
+        },
+        "voice": {
+          "at": "top",
+          "note": "“A leading provider of innovative solutions” plus lorem ipsum is placeholder corporate copy with no company point of view."
+        }
+      },
+      "last_third": "The bottom third is an empty pale field after the lorem paragraph, with no action and no closing element.",
+      "last_third_at": "bottom",
+      "saw": "A pale gray vertical frame filled with low-contrast gray paragraphs of generic company boilerplate and a lorem ipsum passage, with empty space below the text.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_readability": 1,
+        "truthful_proof": 1,
+        "visual_continuity": 1,
+        "voice": 1
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "top",
+          "note": "The top says “Your Logo Here” and “Your Headline Goes Here,” while the placeholder box, the four bullets, and the button compete, and nothing names the build log or the 45."
+        },
+        "pacing_structure": {
+          "at": "middle",
+          "note": "The eye hits the dummy headline, then the gray placeholder box, then four bullets, then “Learn More,” so the path stalls on an empty image well."
+        },
+        "phone_readability": {
+          "at": "bottom",
+          "note": "The headline is large and black, but the smallest lines, gray “Your Logo Here” and “© 2026 Company Name. All rights reserved.,” are small and low-contrast."
+        },
+        "truthful_proof": {
+          "at": "middle",
+          "note": "The middle is a dashed box reading “[ Image placeholder ]” and bullets “Feature one,” “Feature two,” “Feature three,” and “Benefit goes here,” with no real number or moment."
+        },
+        "visual_continuity": {
+          "at": "middle",
+          "note": "Left margins and the single blue button are consistent, but the dashed placeholder, dummy bullets, and “Your Headline Goes Here” are an unfilled template."
+        },
+        "voice": {
+          "at": "headline",
+          "note": "“Your Headline Goes Here,” “Feature one,” and “Learn More” are template tokens with no company wording."
+        }
+      },
+      "last_third": "The bottom third ends on a blue “Learn More” button and a gray “© 2026 Company Name. All rights reserved.” line, a generic action under placeholder copy.",
+      "last_third_at": "bottom",
+      "saw": "A white vertical template with “Your Logo Here,” “Your Headline Goes Here,” a dummy subheading, a dashed gray box labeled “[ Image placeholder ],” bullets for “Feature one” through “Benefit goes here,” a blue “Learn More” button, and “© 2026 Company Name. All rights reserved.”",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    }
+  },
+  "judge": "grok",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 344.103
+  },
+  "modality": "frames",
+  "model": "grok-4.7",
+  "pack_id": "run-still-52ac4f6a",
+  "pack_sha256": "40d089611c819299494d915730cd71c95bd6ff0cdaf01910d734006260213956",
+  "ranking": [
+    "B",
+    "C",
+    "A",
+    "E",
+    "D"
+  ],
+  "run_id": "judge-20261120T040438Z-8ba787"
+}

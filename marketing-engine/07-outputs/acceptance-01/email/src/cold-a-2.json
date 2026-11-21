@@ -1,0 +1,28 @@
+{
+  "id": "cold-a-2",
+  "kind": "cold",
+  "segment": "cold-interior-design",
+  "step": 2,
+  "recipient_ref": "ref:fixture-cold-a",
+  "to": "studio-a@recipient.invalid",
+  "from_name": "Devin Wiggins",
+  "from_addr": "devin@cold-sender.invalid",
+  "subject": "A booking page for your studio",
+  "date": "2026-11-19T09:00:00+00:00",
+  "body": [
+    "Hi Erica,",
+    "Your about page (https://www.evensendesign.com/about) says establishing priorities, budgets and expectations early creates clarity.",
+    "We build your site, portfolio and booking, and you approve everything before it goes live.",
+    "Would a one-page example built around your own first-meeting questions be useful to see?"
+  ],
+  "source": {
+    "url": "https://www.evensendesign.com/about",
+    "quote": "Establishing priorities, budgets, and expectations early creates clarity"
+  },
+  "fixture": true,
+  "blocked_until": [
+    "ZAB-51",
+    "ZAB-40",
+    "ZAB-41"
+  ]
+}

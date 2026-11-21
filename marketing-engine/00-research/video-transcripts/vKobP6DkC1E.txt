@@ -1,0 +1,1265 @@
+WARNING: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[download] Destination: /var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/watch-3dggjegc/download/video.en-orig.vtt
+[download]    1.00KiB at  Unknown B/s (00:00:00)[download]    3.00KiB at  880.79KiB/s (00:00:00)[download]    7.00KiB at    1.83MiB/s (00:00:00)[download]   15.00KiB at    2.01MiB/s (00:00:00)[download]   31.00KiB at    1.59MiB/s (00:00:00)[download]   63.00KiB at    1.92MiB/s (00:00:00)[download]  127.00KiB at    2.67MiB/s (00:00:00)[download]  255.00KiB at    3.64MiB/s (00:00:00)[download]  419.30KiB at    2.33MiB/s (00:00:00)[download] 100% of  419.30KiB in 00:00:00 at 1.22MiB/s
+[SubtitlesConvertor] Converting subtitles
+WARNING: Skipping embedding en subtitle because the file is missing
+[SubtitlesConvertor] Subtitle file for vtt is already in the requested format
+
+# watch: video report
+
+- **Source:** https://www.youtube.com/watch?v=vKobP6DkC1E
+- **Title:** Build a 1 Person Media Machine With Grok Bot
+- **Uploader:** Greg Isenberg
+- **Duration:** 50:53 (3053.0s)
+- **Detail:** transcript
+- **Frames:** skipped (transcript detail)
+- **Transcript:** 1236 segments (via captions)
+
+## Frames
+
+_No frames extracted._
+
+## Transcript
+
+_Source: captions._
+
+```
+[00:01] There are people out there that are using AI to create videos that are going
+[00:04] using AI to create videos that are going viral, getting millions, hundreds of
+[00:06] viral, getting millions, hundreds of thousands of views, followers, getting
+[00:08] thousands of views, followers, getting famous, and making money. And there's a
+[00:10] famous, and making money. And there's a way to use Grockbot, Claude 5.2, Opus 55
+[00:15] way to use Grockbot, Claude 5.2, Opus 55 to go and build this media machine so
+[00:18] to go and build this media machine so that you can build awareness, so you can
+[00:20] that you can build awareness, so you can build attention. But the question is,
+[00:22] build attention. But the question is, how do you do it? How do you use
+[00:23] how do you do it? How do you use Grockbot to set up bots, to create group
+[00:26] Grockbot to set up bots, to create group chats, to create scripts, to edit
+[00:29] chats, to create scripts, to edit videos, everything? What does the
+[00:30] videos, everything? What does the workflow look like? In today's episode,
+[00:33] workflow look like? In today's episode, I have Louise. And Louise has been
+[00:35] I have Louise. And Louise has been making noise on the internet because
+[00:37] making noise on the internet because she's been doing exactly this. And I
+[00:38] she's been doing exactly this. And I have her here doing the non-technical
+[00:41] have her here doing the non-technical guide to using Grockbot and Claude to
+[00:44] guide to using Grockbot and Claude to build out your entire workflow. I don't
+[00:47] build out your entire workflow. I don't think she shared this anywhere, but this
+[00:48] think she shared this anywhere, but this is the her entire workflow. So, by the
+[00:51] is the her entire workflow. So, by the end of this episode, by the end of this
+[00:52] end of this episode, by the end of this master class, you're going to be a
+[00:54] master class, you're going to be a Grockbot pro so that you can go and set
+[00:57] Grockbot pro so that you can go and set this up yourself. I think that creating
+[00:59] this up yourself. I think that creating a media machine is got to be one of the
+[01:01] a media machine is got to be one of the most valuable things that you can do.
+[01:03] most valuable things that you can do. And the fact that it's a non-technical
+[01:06] And the fact that it's a non-technical guide to it, this means anyone could go
+[01:08] guide to it, this means anyone could go and do this. So, I'm really excited for
+[01:10] and do this. So, I'm really excited for you to share in this master class. It's
+[01:14] you to share in this master class. It's completely free. Like, comment, and
+[01:15] completely free. Like, comment, and subscribe for more, and I'll see you at
+[01:17] subscribe for more, and I'll see you at the end of the episode. [music]
+[01:29] &gt;&gt; Welcome Louise to the pod. By the end of this episode, what are people going to
+[01:32] this episode, what are people going to learn?
+[01:33] learn? &gt;&gt; They will have learned how to use
+[01:35] &gt;&gt; They will have learned how to use Grockpot for all of their video content
+[01:39] Grockpot for all of their video content creation specifically from researching
+[01:41] creation specifically from researching to planning, scripting, and then even
+[01:44] to planning, scripting, and then even publishing videos. Um, so I'm going to
+[01:46] publishing videos. Um, so I'm going to take you through all these steps.
+[01:48] take you through all these steps. &gt;&gt; Okay. And I think the reason why I care
+[01:50] &gt;&gt; Okay. And I think the reason why I care about that is I'm just trying to get
+[01:52] about that is I'm just trying to get more out of my Grockbot. I'm just trying
+[01:54] more out of my Grockbot. I'm just trying to create more videos. I want AI to be
+[01:57] to create more videos. I want AI to be my team to create a media content
+[02:00] my team to create a media content monster. And Louise, I just have I have
+[02:02] monster. And Louise, I just have I have to ask you, can you commit to sharing
+[02:05] to ask you, can you commit to sharing all the sauce, gatekeeping nothing,
+[02:07] all the sauce, gatekeeping nothing, sharing that by the end of this episode,
+[02:09] sharing that by the end of this episode, you will take people through so that
+[02:11] you will take people through so that they feel confident in creating this
+[02:13] they feel confident in creating this media monster machine. Can you commit,
+[02:15] media monster machine. Can you commit, Louise?
+[02:16] Louise? &gt;&gt; I can commit. Yes. I don't believe in
+[02:19] &gt;&gt; I can commit. Yes. I don't believe in gatekeeping. Have never believed in it.
+[02:21] gatekeeping. Have never believed in it. &gt;&gt; I'll pay it forward and then we'll see.
+[02:24] &gt;&gt; I'll pay it forward and then we'll see. Exactly.
+[02:25] Exactly. &gt;&gt; Yes. So,
+[02:27] &gt;&gt; Yes. So, &gt;&gt; I'll uh share my screen and take you
+[02:29] &gt;&gt; I'll uh share my screen and take you through what we're going to cover if I'm
+[02:31] through what we're going to cover if I'm good to go. So, I think Greg, I don't
+[02:34] good to go. So, I think Greg, I don't know why you reached out to me, but I
+[02:36] know why you reached out to me, but I think I have a hunch. And it's that I am
+[02:39] think I have a hunch. And it's that I am big on video using agents for video. I
+[02:43] big on video using agents for video. I work at a video editing or yeah, video
+[02:46] work at a video editing or yeah, video editor startup. uh called Tela. And so
+[02:49] editor startup. uh called Tela. And so my Grogbot has
+[02:52] my Grogbot has been used historically for video editing
+[02:54] been used historically for video editing specifically. I also have a cloud
+[02:56] specifically. I also have a cloud subscription. I have a codec
+[02:57] subscription. I have a codec subscription. I combine them all, but
+[02:59] subscription. I combine them all, but nowadays I just use cropot mostly. Um,
+[03:02] nowadays I just use cropot mostly. Um, and the reason why I think Gropot's so
+[03:05] and the reason why I think Gropot's so um, important for anyone who wants to
+[03:08] um, important for anyone who wants to get into video, if you're a founder or a
+[03:11] get into video, if you're a founder or a marketer, a marketer or an operator, is
+[03:14] marketer, a marketer or an operator, is that the best of our ideas come on the
+[03:16] that the best of our ideas come on the go. And I don't know about you, but
+[03:18] go. And I don't know about you, but whenever I have to save an idea and go
+[03:21] whenever I have to save an idea and go into something like notion or go into
+[03:23] into something like notion or go into the correct file, it just it stops me in
+[03:25] the correct file, it just it stops me in my tracks and I almost just end up not
+[03:28] my tracks and I almost just end up not saving the idea. So, we'll see why
+[03:29] saving the idea. So, we'll see why Grockpot's good for that. Same for
+[03:31] Grockpot's good for that. Same for research. So it integrates really well
+[03:33] research. So it integrates really well with um wherever you save stuff you see
+[03:37] with um wherever you save stuff you see on social media or maybe your
+[03:38] on social media or maybe your newsletters etc. So really good for
+[03:40] newsletters etc. So really good for content ideation. And then we'll also
+[03:44] content ideation. And then we'll also see how you can basically edit videos on
+[03:46] see how you can basically edit videos on the go. That is if you use something
+[03:48] the go. That is if you use something like TA but I'm sure there's other ways
+[03:50] like TA but I'm sure there's other ways to do this too. But I just edit my
+[03:52] to do this too. But I just edit my videos from like the doctor's office or
+[03:57] videos from like the doctor's office or as I'm waiting somewhere. And so the
+[04:00] as I'm waiting somewhere. And so the stuff I'm going to share for me has led
+[04:03] stuff I'm going to share for me has led to good results at least on Instagram. I
+[04:06] to good results at least on Instagram. I gained 6,500 followers in the past 3
+[04:09] gained 6,500 followers in the past 3 months, okay, since starting. And this
+[04:11] months, okay, since starting. And this is all I don't do this like for work.
+[04:13] is all I don't do this like for work. This is my work, but it's not for work.
+[04:15] This is my work, but it's not for work. And then same on TikTok. So I feel like
+[04:18] And then same on TikTok. So I feel like I'm a relatable person to be telling you
+[04:21] I'm a relatable person to be telling you this stuff. You have any
+[04:22] this stuff. You have any &gt;&gt; You are. You are. And I think um another
+[04:26] &gt;&gt; You are. You are. And I think um another reason why I reached out is for the last
+[04:29] reason why I reached out is for the last two weeks I've been editing short form
+[04:31] two weeks I've been editing short form video using
+[04:34] video using um Fable 5.2 and Opus 5.5 and I've been
+[04:39] um Fable 5.2 and Opus 5.5 and I've been seeing I mean they've gotten hundreds of
+[04:41] seeing I mean they've gotten hundreds of thousands of views
+[04:42] thousands of views &gt;&gt; over the last two weeks
+[04:44] &gt;&gt; over the last two weeks &gt;&gt; and I know I could be doing better. So
+[04:46] &gt;&gt; and I know I could be doing better. So I'm here to learn around like how do you
+[04:48] I'm here to learn around like how do you build a system around it? How do you
+[04:49] build a system around it? How do you think about best practices?
+[04:52] think about best practices? &gt;&gt; Um Sounds good. Yeah, I mean the the
+[04:57] &gt;&gt; Um Sounds good. Yeah, I mean the the metrics for you speak for themselves. I
+[04:59] metrics for you speak for themselves. I think I hope to be relatable in the
+[05:02] think I hope to be relatable in the sense that I'll just preface my beliefs
+[05:04] sense that I'll just preface my beliefs about content very briefly. It's that I
+[05:07] about content very briefly. It's that I think I want to automate 80% of my
+[05:09] think I want to automate 80% of my process and then just have time for
+[05:12] process and then just have time for things like script writing and yeah
+[05:15] things like script writing and yeah getting better at my craft whether it's
+[05:16] getting better at my craft whether it's motion graphics or uh creating a better
+[05:19] motion graphics or uh creating a better brand for my videos. So depending on
+[05:22] brand for my videos. So depending on whether your strategy is like volume or
+[05:24] whether your strategy is like volume or doing really really high quality videos,
+[05:27] doing really really high quality videos, both of those are defensible. Um, and
+[05:29] both of those are defensible. Um, and I'm kind of in the really high quality
+[05:31] I'm kind of in the really high quality video camp. Um, also considered to have
+[05:34] video camp. Um, also considered to have a job. Anyway, so I'll just kind of take
+[05:37] a job. Anyway, so I'll just kind of take you through scenarios that might be uh
+[05:39] you through scenarios that might be uh familiar slash that should illustrate
+[05:41] familiar slash that should illustrate why Grogbot, which is an always on
+[05:44] why Grogbot, which is an always on assistant, AI assistant as opposed to
+[05:47] assistant, AI assistant as opposed to chatting to Claude or something, why
+[05:49] chatting to Claude or something, why it's so relevant for content creators.
+[05:51] it's so relevant for content creators. So, the first thing is if you're
+[05:52] So, the first thing is if you're scrolling Tik Tok or Instagram and you
+[05:54] scrolling Tik Tok or Instagram and you see a really cool hook that you want to
+[05:57] see a really cool hook that you want to use later later in life, then um I kind
+[06:00] use later later in life, then um I kind of want to be able to send Grogbot that
+[06:02] of want to be able to send Grogbot that link or I just want to be able to save
+[06:04] link or I just want to be able to save it even better and then for Grogbot to
+[06:06] it even better and then for Grogbot to go and find those in Tik Tok for me. So,
+[06:09] go and find those in Tik Tok for me. So, we'll see in a sec um that that's
+[06:11] we'll see in a sec um that that's possible. The second example is I have a
+[06:13] possible. The second example is I have a screenshot of a tweet that I kind of
+[06:15] screenshot of a tweet that I kind of want to use in a video later. So, I
+[06:19] want to use in a video later. So, I don't even have a screenshot. I have a
+[06:20] don't even have a screenshot. I have a link to a tweet and I would say I want
+[06:22] link to a tweet and I would say I want to use this in my video later. So I'll
+[06:24] to use this in my video later. So I'll just send it to Grpot and it'll make a
+[06:26] just send it to Grpot and it'll make a screenshot and then it's going to save
+[06:27] screenshot and then it's going to save that to wherever I make my videos for
+[06:30] that to wherever I make my videos for me. That's Stella. It'll save that in my
+[06:32] me. That's Stella. It'll save that in my media library. And then whenever I'm
+[06:34] media library. And then whenever I'm ready to sit down to edit my videos, I
+[06:35] ready to sit down to edit my videos, I have all these like tweets or uh article
+[06:39] have all these like tweets or uh article headlines and stuff that I want to use
+[06:40] headlines and stuff that I want to use as B-roll.
+[06:42] as B-roll. Another one is I have a content idea,
+[06:45] Another one is I have a content idea, but I kind of want uh to write script on
+[06:47] but I kind of want uh to write script on the go or whatever. I need scripting
+[06:49] the go or whatever. I need scripting advice. Um, I've trained Gropot to help
+[06:51] advice. Um, I've trained Gropot to help me with that. Another one is I've just
+[06:53] me with that. Another one is I've just recorded a YouTube video and I want to
+[06:55] recorded a YouTube video and I want to edit it during lunch. So, I actually
+[06:57] edit it during lunch. So, I actually edit on my phone a lot now. Like I'll do
+[07:00] edit on my phone a lot now. Like I'll do a whole recording session, then go
+[07:02] a whole recording session, then go outside and be like, "Oh, actually, by
+[07:04] outside and be like, "Oh, actually, by the time I get back, and I'm not lying,
+[07:06] the time I get back, and I'm not lying, by the time I get back, I want all the
+[07:08] by the time I get back, I want all the silences out, the the filler words and
+[07:11] silences out, the the filler words and stuff, they should all be gone by the
+[07:12] stuff, they should all be gone by the time I sit down to actually look at the
+[07:15] time I sit down to actually look at the edit and and get creative." And then
+[07:17] edit and and get creative." And then lastly, another one is like a very
+[07:19] lastly, another one is like a very simple one, but you could also connect
+[07:21] simple one, but you could also connect it to your calendar and find a good time
+[07:23] it to your calendar and find a good time to record a podcast like this one. Let's
+[07:26] to record a podcast like this one. Let's dive in. So, we're going to cover
+[07:29] dive in. So, we're going to cover everything from researching, scripting,
+[07:31] everything from researching, scripting, planning, etc. Um, and I'll take you
+[07:33] planning, etc. Um, and I'll take you through all of these. I had little
+[07:35] through all of these. I had little diagrams and I intend on making those
+[07:36] diagrams and I intend on making those again so I can share those afterwards,
+[07:38] again so I can share those afterwards, but I don't know why everything crashed
+[07:41] but I don't know why everything crashed on me right before. So, the first thing
+[07:43] on me right before. So, the first thing I [laughter]
+[07:44] I [laughter] &gt;&gt; if this if this episode gets 5,000
+[07:46] &gt;&gt; if this if this episode gets 5,000 likes, comments, and subscribes, in the
+[07:48] likes, comments, and subscribes, in the pin comment, we'll include
+[07:51] pin comment, we'll include &gt;&gt; all of Louis's uh diagrams.
+[07:54] &gt;&gt; all of Louis's uh diagrams. &gt;&gt; Yes, my diagrams. And they were really
+[07:56] &gt;&gt; Yes, my diagrams. And they were really pretty um as you saw. Anyways, so I am
+[08:01] pretty um as you saw. Anyways, so I am not going to go through kind of how Grow
+[08:03] not going to go through kind of how Grow Puck Words works, sorry, in too much
+[08:05] Puck Words works, sorry, in too much details. Too many details, sorry. But I
+[08:08] details. Too many details, sorry. But I have a few routines set up. So things
+[08:10] have a few routines set up. So things that it does on a weekly basis and
+[08:13] that it does on a weekly basis and actually most of them are on a weekly
+[08:15] actually most of them are on a weekly basis, some are on a daily basis. So
+[08:17] basis, some are on a daily basis. So they're basically these tasks that it
+[08:19] they're basically these tasks that it performs on a schedule. And the first of
+[08:22] performs on a schedule. And the first of those is that I have in notion a list of
+[08:25] those is that I have in notion a list of creators that I uh kind of come across
+[08:27] creators that I uh kind of come across as I scroll Instagram. I tell Gro save
+[08:30] as I scroll Instagram. I tell Gro save this creator. I really like them. And
+[08:32] this creator. I really like them. And then once a week it goes to those
+[08:34] then once a week it goes to those profiles and it looks at the outlier
+[08:38] profiles and it looks at the outlier posts. Oh, now I'm giving away all of
+[08:41] posts. Oh, now I'm giving away all of the creators I saved. But basically, I
+[08:44] the creators I saved. But basically, I have a list of creators that I really
+[08:46] have a list of creators that I really like uh for content. And then, as we all
+[08:49] like uh for content. And then, as we all know, your creators might sit in a
+[08:51] know, your creators might sit in a certain view range, but sometimes
+[08:53] certain view range, but sometimes they'll have these like crazy outlier um
+[08:56] they'll have these like crazy outlier um outlier posts. And so I told Brock once
+[09:00] outlier posts. And so I told Brock once a week go ahead and look at their posts
+[09:02] a week go ahead and look at their posts and see if there's any outliers of which
+[09:05] and see if there's any outliers of which I'm going to grab the script or the hook
+[09:08] I'm going to grab the script or the hook and I'm going to analy or the topic and
+[09:09] and I'm going to analy or the topic and I'm going to see ooh why did this do so
+[09:11] I'm going to see ooh why did this do so well and basically it saves those in
+[09:14] well and basically it saves those in another database for me. Uh
+[09:17] another database for me. Uh and it saves that as a list. And so if
+[09:20] and it saves that as a list. And so if you open one of these it'll just
+[09:22] you open one of these it'll just describe um how much better it did than
+[09:25] describe um how much better it did than other stuff, what the topic was. And
+[09:27] other stuff, what the topic was. And then there's also the hook. [snorts] So
+[09:30] then there's also the hook. [snorts] So for me, for researching ideas, that's
+[09:33] for me, for researching ideas, that's really cool.
+[09:34] really cool. Um, but some manual work goes into like
+[09:37] Um, but some manual work goes into like saving which creators you like. So I
+[09:39] saving which creators you like. So I recommend still adding your taste into
+[09:42] recommend still adding your taste into this. Uh, but I'm sure you can automate
+[09:44] this. Uh, but I'm sure you can automate a lot of this. I just find that whenever
+[09:46] a lot of this. I just find that whenever AI picks stuff for me, like creators to
+[09:48] AI picks stuff for me, like creators to follow, it diverges so far from who I
+[09:52] follow, it diverges so far from who I actually want to be like, um, or
+[09:55] actually want to be like, um, or imitate.
+[09:57] imitate. So basically
+[09:58] So basically &gt;&gt; that's a key input which is basically
+[10:01] &gt;&gt; that's a key input which is basically you have to go and find
+[10:03] you have to go and find &gt;&gt; I don't know 15 20 25 creators that you
+[10:06] &gt;&gt; I don't know 15 20 25 creators that you think
+[10:07] think &gt;&gt; and by the way creator is a loose term
+[10:08] &gt;&gt; and by the way creator is a loose term it could also be a brand right just or
+[10:11] it could also be a brand right just or media company or publication
+[10:14] media company or publication building content on a regular basis so
+[10:16] building content on a regular basis so that you can basically get that context
+[10:19] that you can basically get that context in you can use notion
+[10:21] in you can use notion &gt;&gt; um you can use Google uh sheets you can
+[10:25] &gt;&gt; um you can use Google uh sheets you can Yeah.
+[10:26] Yeah. &gt;&gt; What else could you use really? Any
+[10:28] &gt;&gt; What else could you use really? Any &gt;&gt; Obsidian apparently. So
+[10:30] &gt;&gt; Obsidian apparently. So &gt;&gt; Obsidian. [laughter]
+[10:31] &gt;&gt; Obsidian. [laughter] &gt;&gt; Yeah,
+[10:32] &gt;&gt; Yeah, &gt;&gt; exactly.
+[10:32] &gt;&gt; exactly. &gt;&gt; Yeah, you can use whatever.
+[10:34] &gt;&gt; Yeah, you can use whatever. &gt;&gt; Step one is the database.
+[10:35] &gt;&gt; Step one is the database. &gt;&gt; Mhm. Yep.
+[10:38] &gt;&gt; Mhm. Yep. And yeah, I I think that um it's
+[10:41] And yeah, I I think that um it's tempting to kind of outsource the
+[10:44] tempting to kind of outsource the curation of creators or brands as well,
+[10:46] curation of creators or brands as well, but honestly, you'll notice that with
+[10:48] but honestly, you'll notice that with Gro, you can on the go as you're on
+[10:51] Gro, you can on the go as you're on Instagram or on Tik Tok and you see a
+[10:53] Instagram or on Tik Tok and you see a brand that you like, just send it say
+[10:56] brand that you like, just send it say save this to my creator database and
+[10:58] save this to my creator database and then you start to build this kind of
+[11:00] then you start to build this kind of inventory of creators that you like. So,
+[11:03] inventory of creators that you like. So, I would still be involved there.
+[11:06] I would still be involved there. Then my second uh weekly routine or or
+[11:11] Then my second uh weekly routine or or automation and I made these weekly
+[11:13] automation and I made these weekly because of usage. Like if I'm very
+[11:14] because of usage. Like if I'm very honest, if I do these every day, I'll
+[11:17] honest, if I do these every day, I'll run out of G usage very quickly. Um
+[11:22] run out of G usage very quickly. Um and so basically what this one does is
+[11:25] and so basically what this one does is that it goes to Tik Tok
+[11:28] that it goes to Tik Tok and it goes to
+[11:30] and it goes to it goes to my my folder where I save um
+[11:37] it goes to my my folder where I save um collections. Sorry. So, I have
+[11:39] collections. Sorry. So, I have collections for a bunch of stuff on Tik
+[11:41] collections for a bunch of stuff on Tik Tok. Whenever I'm scrolling, I save
+[11:43] Tok. Whenever I'm scrolling, I save stuff for inspiration. I have a hooks
+[11:45] stuff for inspiration. I have a hooks one as well. And I gave Gro access to
+[11:48] one as well. And I gave Gro access to this. So, it basically extracts the
+[11:51] this. So, it basically extracts the first um two sentences or so of each
+[11:55] first um two sentences or so of each hook that I or each video that I saved
+[11:57] hook that I or each video that I saved of which I like the hook. And it does
+[11:59] of which I like the hook. And it does this once a week. And then it saves that
+[12:01] this once a week. And then it saves that as you can imagine to another database.
+[12:05] as you can imagine to another database. I need to organize this a bit better,
+[12:06] I need to organize this a bit better, but I don't go in there. So then in
+[12:09] but I don't go in there. So then in here, I have all of my video hooks that
+[12:12] here, I have all of my video hooks that I liked and I've organized them by I
+[12:15] I liked and I've organized them by I have not organized them. I told Grock to
+[12:17] have not organized them. I told Grock to organize them by type. So you have like
+[12:20] organize them by type. So you have like all the contrarian hooks. I have a lot
+[12:22] all the contrarian hooks. I have a lot of stuff about dating. Um questions,
+[12:25] of stuff about dating. Um questions, stuff that's relatable. Um and so
+[12:28] stuff that's relatable. Um and so whenever I go to write hooks, it can
+[12:30] whenever I go to write hooks, it can just reference this. Um, and it's based
+[12:33] just reference this. Um, and it's based on stuff that I saw and that hooked me.
+[12:36] on stuff that I saw and that hooked me. That make sense?
+[12:37] That make sense? &gt;&gt; And and I think what's what's
+[12:40] &gt;&gt; And and I think what's what's interesting here is like a lot of the
+[12:42] interesting here is like a lot of the hooks that you might categorize might be
+[12:45] hooks that you might categorize might be in a completely different niche than
+[12:47] in a completely different niche than you're in.
+[12:48] you're in. &gt;&gt; Yeah.
+[12:48] &gt;&gt; Yeah. &gt;&gt; Right.
+[12:49] &gt;&gt; Right. &gt;&gt; Yes. So I'm I did I do and I and I have
+[12:55] &gt;&gt; Yes. So I'm I did I do and I and I have done a lot of B2B marketing as well. And
+[12:58] done a lot of B2B marketing as well. And the saying often goes that even B2B
+[13:00] the saying often goes that even B2B buyers are humans. And so I think they
+[13:03] buyers are humans. And so I think they consume a lot of media that doesn't have
+[13:05] consume a lot of media that doesn't have anything to do with your brand or or
+[13:07] anything to do with your brand or or your niche either. And so I think if a
+[13:10] your niche either. And so I think if a hooks work a hook sorry works on us kind
+[13:13] hooks work a hook sorry works on us kind of viscerally at a human level, then
+[13:15] of viscerally at a human level, then there's a way to take that and apply it
+[13:17] there's a way to take that and apply it to your business content, let's say. So
+[13:20] to your business content, let's say. So even there's one example here that's
+[13:23] even there's one example here that's like if a hug from your parent makes you
+[13:26] like if a hug from your parent makes you uncomfortable that doesn't mean you're
+[13:27] uncomfortable that doesn't mean you're cold or ungrateful or a bad daughter or
+[13:30] cold or ungrateful or a bad daughter or son. I saw that I was like that's so
+[13:33] son. I saw that I was like that's so relatable. But then I thought if you're
+[13:36] relatable. But then I thought if you're I don't know I thought about like a
+[13:37] I don't know I thought about like a taxes something about taxes. If this
+[13:40] taxes something about taxes. If this makes you feel like you're, I don't
+[13:43] makes you feel like you're, I don't know, wasting a lot of time on your
+[13:45] know, wasting a lot of time on your boss's time and you're expected to be
+[13:46] boss's time and you're expected to be doing this, then you're not this weird
+[13:49] doing this, then you're not this weird person. Anyway, there's a there's a way
+[13:51] person. Anyway, there's a there's a way to frame it for whatever.
+[13:54] to frame it for whatever. &gt;&gt; Yeah. I mean, I think like
+[13:57] &gt;&gt; Yeah. I mean, I think like one of the things I've learned learned
+[13:58] one of the things I've learned learned building an audience of a few million,
+[14:01] building an audience of a few million, two million and just building,
+[14:02] two million and just building, incubating media stuff over the last few
+[14:05] incubating media stuff over the last few years is
+[14:08] years is &gt;&gt; media operates in formats
+[14:11] &gt;&gt; media operates in formats and your goal is to figure out formats
+[14:16] and your goal is to figure out formats and then repeat those formats and the
+[14:19] and then repeat those formats and the formats are exist everywhere. And with
+[14:22] formats are exist everywhere. And with AI and AI agents now with Grockbot,
+[14:25] AI and AI agents now with Grockbot, &gt;&gt; you're which which is really cool is you
+[14:27] &gt;&gt; you're which which is really cool is you it's easier now to go and find these
+[14:29] it's easier now to go and find these formats.
+[14:30] formats. &gt;&gt; Yeah.
+[14:31] &gt;&gt; Yeah. &gt;&gt; And to help you actually push content
+[14:34] &gt;&gt; And to help you actually push content within these formats.
+[14:36] within these formats. &gt;&gt; Yes, very true. I think that's that's
+[14:39] &gt;&gt; Yes, very true. I think that's that's why these um like giving it a task to
+[14:43] why these um like giving it a task to research outlier posts, posts that
+[14:45] research outlier posts, posts that perform really well. Some posts might
+[14:48] perform really well. Some posts might perform well uh because of the format,
+[14:51] perform well uh because of the format, others because of a topic um that's
+[14:53] others because of a topic um that's trending and they're it's just fun to
+[14:56] trending and they're it's just fun to figure out I think why something's done
+[14:58] figure out I think why something's done well.
+[14:59] well. &gt;&gt; Um so yeah, I love using girl to help me
+[15:02] &gt;&gt; Um so yeah, I love using girl to help me with that. Um, so actually that brings
+[15:06] with that. Um, so actually that brings me to my trend digest and this is a I
+[15:10] me to my trend digest and this is a I was fighting uh growth bots earlier
+[15:12] was fighting uh growth bots earlier because of what it made me lose. But I
+[15:15] because of what it made me lose. But I have set up a um trend report or like a
+[15:18] have set up a um trend report or like a trend digest. It basically goes into all
+[15:21] trend digest. It basically goes into all of my Substack newsletters. I have paid
+[15:23] of my Substack newsletters. I have paid ones that hit my inbox. So I just gave
+[15:25] ones that hit my inbox. So I just gave it access to that. Um as well as X and
+[15:28] it access to that. Um as well as X and some news outlets. and I basically
+[15:31] some news outlets. and I basically defined um my niche and what I'm
+[15:34] defined um my niche and what I'm interested in in terms of trending topic
+[15:37] interested in in terms of trending topic topics sorry it then goes and reads that
+[15:41] topics sorry it then goes and reads that once a week nowadays because I find
+[15:44] once a week nowadays because I find otherwise it becomes really granular and
+[15:46] otherwise it becomes really granular and it picks up on signals first and then as
+[15:49] it picks up on signals first and then as those signals become stronger and it
+[15:51] those signals become stronger and it measures that based on the amount of
+[15:53] measures that based on the amount of stories that um yeah come out about a
+[15:57] stories that um yeah come out about a certain signal let's say um one that I
+[15:59] certain signal let's say um one that I saw recently to me was like MCPS are a
+[16:02] saw recently to me was like MCPS are a really good way to do user user
+[16:04] really good way to do user user acquisitions user acquisition sorry um
+[16:08] acquisitions user acquisition sorry um that turned into a trend and I'll show
+[16:11] that turned into a trend and I'll show you what that looks like this actually
+[16:12] you what that looks like this actually my friend Miranda who built this whom I
+[16:14] my friend Miranda who built this whom I love um she so basically this is kind of
+[16:20] love um she so basically this is kind of an example of a trend that it it picked
+[16:23] an example of a trend that it it picked up on and it does that based on signals
+[16:25] up on and it does that based on signals which are stories that come out so
+[16:27] which are stories that come out so they'll go like ah A16Z's newsletter
+[16:30] they'll go like ah A16Z's newsletter posted about this then another Substack
+[16:32] posted about this then another Substack article another X article and I think
+[16:35] article another X article and I think this as a trend is now something I would
+[16:38] this as a trend is now something I would cover you know it's like something I
+[16:40] cover you know it's like something I would actually make content about I make
+[16:42] would actually make content about I make content about marketing and AI um and so
+[16:46] content about marketing and AI um and so also every week it uh gives me kind of a
+[16:50] also every week it uh gives me kind of a digest
+[16:51] digest uh so it just gives me all of the trends
+[16:53] uh so it just gives me all of the trends here um I'll give you I'll share the
+[16:57] here um I'll give you I'll share the original like instructions for this from
+[17:00] original like instructions for this from my friends [laughter]
+[17:01] my friends [laughter] um that I used from because I didn't
+[17:03] um that I used from because I didn't even reinvent the wheel. I just added a
+[17:05] even reinvent the wheel. I just added a few more sources. So, I'll share that as
+[17:07] few more sources. So, I'll share that as well. So, you can just set this up and
+[17:09] well. So, you can just set this up and then it'll run once a week, once a day,
+[17:11] then it'll run once a week, once a day, whatever frequency you want, basically.
+[17:16] whatever frequency you want, basically. Um and we'll see. Yeah, you'll see that
+[17:19] Um and we'll see. Yeah, you'll see that a lot of the researching stage is just
+[17:21] a lot of the researching stage is just for me to have ideas as well as links to
+[17:23] for me to have ideas as well as links to stories, uh tweets, etc. that I can then
+[17:26] stories, uh tweets, etc. that I can then use in my video scripts. basically. And
+[17:29] use in my video scripts. basically. And then the last of these uh research
+[17:32] then the last of these uh research routines is that every week it goes and
+[17:35] routines is that every week it goes and finds a rising keyword. So I [snorts]
+[17:37] finds a rising keyword. So I [snorts] post on YouTube as well, which to me is
+[17:40] post on YouTube as well, which to me is like a whole different uh ballpark
+[17:43] like a whole different uh ballpark because it's so SEO um driven. Um I'm
+[17:48] because it's so SEO um driven. Um I'm not super wellversed in this, but I have
+[17:50] not super wellversed in this, but I have been using Vid IQ, which is a uh keyword
+[17:54] been using Vid IQ, which is a uh keyword researching tool for the past months.
+[17:56] researching tool for the past months. And honestly, every time I found a kind
+[17:58] And honestly, every time I found a kind of smart keyword there that was rising,
+[18:01] of smart keyword there that was rising, meaning that looked like it was
+[18:03] meaning that looked like it was increasing in in search volume over uh
+[18:06] increasing in in search volume over uh month over month,
+[18:08] month over month, um my videos did pretty well. And so I
+[18:10] um my videos did pretty well. And so I basically get that uh scan.
+[18:15] basically get that uh scan. Yeah, you [clears throat] YouTube Yuri
+[18:16] Yeah, you [clears throat] YouTube Yuri helps me with YouTube. Um I've given
+[18:20] helps me with YouTube. Um I've given them names, [snorts] alteritations.
+[18:22] them names, [snorts] alteritations. Anyways, there's I'll show you the last
+[18:24] Anyways, there's I'll show you the last one that it did. Run run run run run
+[18:26] one that it did. Run run run run run this one. Um
+[18:30] this one. Um wouldn't make videos about this, but the
+[18:32] wouldn't make videos about this, but the previous ones it's given me have been
+[18:34] previous ones it's given me have been pretty good. So, essentially it gives me
+[18:36] pretty good. So, essentially it gives me ideas on stuff to make videos about
+[18:38] ideas on stuff to make videos about based on rising keywords. That makes
+[18:41] based on rising keywords. That makes sense.
+[18:41] sense. &gt;&gt; I know you're killing it on uh on
+[18:43] &gt;&gt; I know you're killing it on uh on YouTube, Greg, but uh [laughter]
+[18:47] YouTube, Greg, but uh [laughter] &gt;&gt; play the keyword.
+[18:49] &gt;&gt; play the keyword. Even if you I think what's what's
+[18:51] Even if you I think what's what's interesting here is like uh
+[18:55] interesting here is like uh even if you don't make a video about a
+[18:58] even if you don't make a video about a rising keyword.
+[18:59] rising keyword. &gt;&gt; Yeah. It might just give you ideas like,
+[19:01] &gt;&gt; Yeah. It might just give you ideas like, "Oh, hey, like,
+[19:03] "Oh, hey, like, &gt;&gt; you know, I don't want to make uh a
+[19:05] &gt;&gt; you know, I don't want to make uh a video about that, but it it's related to
+[19:08] video about that, but it it's related to something else that I think is also, you
+[19:10] something else that I think is also, you know, so it's I think that's like a part
+[19:12] know, so it's I think that's like a part of the goal of of this whole thing, too,
+[19:14] of the goal of of this whole thing, too, is right. It's like a workflow to help
+[19:16] is right. It's like a workflow to help you
+[19:17] you &gt;&gt; figure out what to build. So, like
+[19:18] &gt;&gt; figure out what to build. So, like &gt;&gt; Exactly.
+[19:19] &gt;&gt; Exactly. &gt;&gt; Um, okay. So, what's next?" So, you have
+[19:22] &gt;&gt; Um, okay. So, what's next?" So, you have you
+[19:24] you &gt;&gt; I I can tell you that these are We're
+[19:26] &gt;&gt; I I can tell you that these are We're not going to have too many stages. These
+[19:28] not going to have too many stages. These are the stages. Uh but the last thing in
+[19:31] are the stages. Uh but the last thing in researching is that um and this is also
+[19:33] researching is that um and this is also the big plus of uh the ground bots and
+[19:36] the big plus of uh the ground bots and the the kind of always on assistant is
+[19:39] the the kind of always on assistant is that on the go you can tell it to save
+[19:41] that on the go you can tell it to save stuff in the right spot. So this is
+[19:43] stuff in the right spot. So this is pretty obvious but like I mentioned if I
+[19:45] pretty obvious but like I mentioned if I have a creator I like a link that I want
+[19:47] have a creator I like a link that I want to save I just give it um via chat on my
+[19:51] to save I just give it um via chat on my phone and it saves those to notion.
+[19:54] phone and it saves those to notion. Again, I've been experimenting with
+[19:56] Again, I've been experimenting with other places to save stuff, but I don't
+[19:58] other places to save stuff, but I don't want to over complicate that because
+[20:00] want to over complicate that because it's my agent that uses those tools.
+[20:02] it's my agent that uses those tools. Anyways, you know, when it comes to
+[20:05] Anyways, you know, when it comes to planning, I'm not a super organized
+[20:06] planning, I'm not a super organized person, but I have a weekly um a weekly
+[20:09] person, but I have a weekly um a weekly routine. So, production production poly,
+[20:13] routine. So, production production poly, she does all of my all of my content.
+[20:17] she does all of my all of my content. And so
+[20:19] And so basically
+[20:21] basically um every Monday I sit down and I plan
+[20:23] um every Monday I sit down and I plan content with her and we go through we go
+[20:27] content with her and we go through we go through what I have posted or not in the
+[20:30] through what I have posted or not in the past days. Um yeah I don't want to have
+[20:34] past days. Um yeah I don't want to have to do this myself so I need her to like
+[20:37] to do this myself so I need her to like deal with notion and plan my stuff but I
+[20:39] deal with notion and plan my stuff but I do like the calendar view. And before I
+[20:41] do like the calendar view. And before I forget, one thing you could also do is
+[20:44] forget, one thing you could also do is if you integrate your Google Google
+[20:47] if you integrate your Google Google calendar, sorry, and you actually give
+[20:49] calendar, sorry, and you actually give it a um good instruction, then I think
+[20:53] it a um good instruction, then I think could be worth planning blocks in your
+[20:55] could be worth planning blocks in your calendar for things like recording,
+[20:58] calendar for things like recording, scripting. Um those are the main and
+[21:01] scripting. Um those are the main and editing maybe if you do uh manual
+[21:03] editing maybe if you do uh manual editing. So, if you're if you have a
+[21:05] editing. So, if you're if you have a pretty like set week or you don't have
+[21:07] pretty like set week or you don't have too many calls or you have specific days
+[21:09] too many calls or you have specific days that you want to dedicate, maybe you
+[21:10] that you want to dedicate, maybe you need to go into a studio or something,
+[21:13] need to go into a studio or something, then I think it could be kind of cool to
+[21:14] then I think it could be kind of cool to set up like a schedule as well um to
+[21:17] set up like a schedule as well um to help you produce.
+[21:19] help you produce. Um I don't know what you think about
+[21:21] Um I don't know what you think about that, but I I have tried it and it like
+[21:23] that, but I I have tried it and it like blocked out certain pieces of my
+[21:25] blocked out certain pieces of my calendar. I was like, "Ah, it's actually
+[21:26] calendar. I was like, "Ah, it's actually not a bad idea. I'm going to sit and
+[21:28] not a bad idea. I'm going to sit and script write for four hours and then
+[21:31] script write for four hours and then I'll have my script for the week."
+[21:33] I'll have my script for the week." scripts. Sorry.
+[21:34] scripts. Sorry. &gt;&gt; I think uh I couldn't agree more. I just
+[21:37] &gt;&gt; I think uh I couldn't agree more. I just think having a calendar with that in
+[21:39] think having a calendar with that in there is just going to help you create
+[21:41] there is just going to help you create more because otherwise you're just kind
+[21:44] more because otherwise you're just kind of like
+[21:45] of like &gt;&gt; create creating in general is always is
+[21:48] &gt;&gt; create creating in general is always is always put on the back burner, I find.
+[21:50] always put on the back burner, I find. You know what I mean? You're like it's
+[21:51] You know what I mean? You're like it's always an excuse. Oh, I'll do it
+[21:52] always an excuse. Oh, I'll do it tomorrow. I'll do it tomorrow. So having
+[21:54] tomorrow. I'll do it tomorrow. So having that there I think is pretty key.
+[21:56] that there I think is pretty key. &gt;&gt; Yeah. And you can be like these these
+[21:59] &gt;&gt; Yeah. And you can be like these these agents are so smart. I use instinct
+[22:01] agents are so smart. I use instinct sometimes just kind of to experiment
+[22:03] sometimes just kind of to experiment with it and they've become so proactive
+[22:06] with it and they've become so proactive in like oh I see you have a clash at
+[22:09] in like oh I see you have a clash at that time do you want to maybe move this
+[22:11] that time do you want to maybe move this and this and so I'm sure if you if you
+[22:14] and this and so I'm sure if you if you if you give it good instructions it can
+[22:16] if you give it good instructions it can do a good job of planning
+[22:19] do a good job of planning um okay so that was it for planning and
+[22:21] um okay so that was it for planning and then we have scripting which as I told
+[22:23] then we have scripting which as I told you I do a lot of manual um writing uh
+[22:27] you I do a lot of manual um writing uh for my scripts I don't know how you do
+[22:30] for my scripts I don't know how you do this. And I also have a lot of friends
+[22:31] this. And I also have a lot of friends who just do like um the volume game
+[22:35] who just do like um the volume game which also really works in some cases
+[22:37] which also really works in some cases where you just go produce produce
+[22:40] where you just go produce produce produce edit with AI um and then
+[22:43] produce edit with AI um and then eventually there will be a few posts
+[22:44] eventually there will be a few posts that do really well which is kind of how
+[22:46] that do really well which is kind of how these accounts grow anyway is that 20%
+[22:49] these accounts grow anyway is that 20% of your post drive most of your
+[22:51] of your post drive most of your acquisition. However, I like to write
+[22:54] acquisition. However, I like to write manually. And so, what I have here as a
+[22:57] manually. And so, what I have here as a routine is just that um in Grock, you
+[23:00] routine is just that um in Grock, you can create group chats. And so, I like
+[23:03] can create group chats. And so, I like when different bots talk to each other
+[23:06] when different bots talk to each other to do a certain thing. I just have one
+[23:09] to do a certain thing. I just have one because I do I use Grock for content
+[23:11] because I do I use Grock for content mostly. And so, it'll be production poly
+[23:15] mostly. And so, it'll be production poly talking to uh trend steady. So, trend
+[23:18] talking to uh trend steady. So, trend steady is the guy that knows of all of
+[23:19] steady is the guy that knows of all of the trends, that reads all the stories,
+[23:21] the trends, that reads all the stories, etc. and then that tracks whatever's um
+[23:24] etc. and then that tracks whatever's um being discussed this week online. And
+[23:26] being discussed this week online. And then production poly goes into my
+[23:28] then production poly goes into my content ideas and is like ooh that's
+[23:31] content ideas and is like ooh that's actually not a bad idea. I'm going to
+[23:32] actually not a bad idea. I'm going to combine these content ideas that Louise
+[23:35] combine these content ideas that Louise has already had and then we're going to
+[23:37] has already had and then we're going to combine that with this rising trend. And
+[23:40] combine that with this rising trend. And then today it came up with uh it came up
+[23:43] then today it came up with uh it came up with three content ideas. So all of your
+[23:45] with three content ideas. So all of your MCP all of the MCPS have connected to
+[23:48] MCP all of the MCPS have connected to Broadbot. Actually want to do a video
+[23:49] Broadbot. Actually want to do a video about that. Um, how to make a group chat
+[23:52] about that. Um, how to make a group chat with your agents. I love pushing grog
+[23:55] with your agents. I love pushing grog content. [laughter]
+[23:56] content. [laughter] That's so funny. Um, and then how to
+[23:59] That's so funny. Um, and then how to stop hitting your AI usage or whatever
+[24:02] stop hitting your AI usage or whatever it it's. It's kind of for my audience
+[24:04] it it's. It's kind of for my audience that would be a good uh piece of
+[24:05] that would be a good uh piece of content. But yeah, so group chat all
+[24:08] content. But yeah, so group chat all those titles, all those package that
+[24:11] those titles, all those package that packaging, all that content ideas is
+[24:13] packaging, all that content ideas is really really good. Like
+[24:14] really really good. Like &gt;&gt; it's good. No,
+[24:16] &gt;&gt; it's good. No, &gt;&gt; it's really good.
+[24:16] &gt;&gt; it's really good. &gt;&gt; I'm like impressed. Um,
+[24:19] &gt;&gt; I'm like impressed. Um, &gt;&gt; so, so the group chat, did you give it,
+[24:22] &gt;&gt; so, so the group chat, did you give it, &gt;&gt; so I want to say a couple, I want to say
+[24:24] &gt;&gt; so I want to say a couple, I want to say two things. One is
+[24:26] two things. One is &gt;&gt; group chats on Grockbot are a highly
+[24:28] &gt;&gt; group chats on Grockbot are a highly underrated feature. When I meet with
+[24:31] underrated feature. When I meet with people and they show me their Grockbot
+[24:33] people and they show me their Grockbot setups,
+[24:34] setups, &gt;&gt; I
+[24:37] &gt;&gt; I I usually don't see them actually using
+[24:39] I usually don't see them actually using group chats. The way they have it set up
+[24:40] group chats. The way they have it set up is they have individual bots, but they
+[24:42] is they have individual bots, but they don't talk to each other. And that's a
+[24:43] don't talk to each other. And that's a very siloed way of using Grockbot. So
+[24:47] very siloed way of using Grockbot. So use group chats. I'm happy you're
+[24:48] use group chats. I'm happy you're showing it. Number the second thing is
+[24:52] showing it. Number the second thing is &gt;&gt; did you give the group chat the strategy
+[24:56] &gt;&gt; did you give the group chat the strategy around like hey you guys should chat
+[24:58] around like hey you guys should chat with each other or how should people
+[25:00] with each other or how should people think about once you create a group chat
+[25:03] think about once you create a group chat what what advice should you give to it?
+[25:05] what what advice should you give to it? &gt;&gt; Yeah that's a good point. So, as you can
+[25:08] &gt;&gt; Yeah that's a good point. So, as you can see, I only have one group chat, and
+[25:10] see, I only have one group chat, and that's also because I don't I don't like
+[25:13] that's also because I don't I don't like to um create too many things if I
+[25:16] to um create too many things if I haven't validated a workflow. So, I
+[25:18] haven't validated a workflow. So, I wanted to try it out and see how well it
+[25:20] wanted to try it out and see how well it did. So, I've added uh two bots. And
+[25:23] did. So, I've added uh two bots. And then you have like the main growth bot
+[25:25] then you have like the main growth bot who I don't know, he just talks there.
+[25:27] who I don't know, he just talks there. But the two have very clear roles. Like,
+[25:29] But the two have very clear roles. Like, I know what um my production bot is
+[25:33] I know what um my production bot is missing and that she's in that. She is
+[25:36] missing and that she's in that. She is more of the skilled bot that knows how I
+[25:39] more of the skilled bot that knows how I write. She knows what hooks I like. Like
+[25:42] write. She knows what hooks I like. Like she knows my creative uh side and then
+[25:45] she knows my creative uh side and then transdy is more like a journalist. And
+[25:48] transdy is more like a journalist. And so I wanted those two to work together
+[25:50] so I wanted those two to work together like that. But I didn't give it like
+[25:52] like that. But I didn't give it like crazy complicated instructions. I just
+[25:54] crazy complicated instructions. I just said you guys need to collaborate on
+[25:57] said you guys need to collaborate on content because this is what you both
+[25:58] content because this is what you both bring. Um I didn't even have to specify
+[26:01] bring. Um I didn't even have to specify but they know that those are their roles
+[26:04] but they know that those are their roles basically.
+[26:06] basically. Very cool.
+[26:07] Very cool. &gt;&gt; Nice. Yeah. So, this one's cool. And
+[26:09] &gt;&gt; Nice. Yeah. So, this one's cool. And that's kind of the only um This happens
+[26:12] that's kind of the only um This happens Oh, no. Sorry. This doesn't happen
+[26:14] Oh, no. Sorry. This doesn't happen daily. This happens weekly. Uh on a or
+[26:17] daily. This happens weekly. Uh on a or is that weekly? I don't remember. Daily,
+[26:20] is that weekly? I don't remember. Daily, weekly, whatever you want to set it up.
+[26:22] weekly, whatever you want to set it up. Check uh how much you want to kind of
+[26:23] Check uh how much you want to kind of spend on this. But um these ideas are
+[26:27] spend on this. But um these ideas are good when you sit down to do your
+[26:29] good when you sit down to do your planning. And then I have a few skills
+[26:33] planning. And then I have a few skills um that are one coming up uh deciding or
+[26:36] um that are one coming up uh deciding or advising whether or not a video idea is
+[26:39] advising whether or not a video idea is like a good idea or if it's really good
+[26:41] like a good idea or if it's really good idea in my head but not that not that
+[26:44] idea in my head but not that not that deep, you know, like it's not that
+[26:46] deep, you know, like it's not that controversial. It's not a very
+[26:48] controversial. It's not a very interesting um spin on it. And so this
+[26:52] interesting um spin on it. And so this skill is meant to be very um direct with
+[26:55] skill is meant to be very um direct with me about whether or not this is an
+[26:57] me about whether or not this is an interesting enough idea. The second
+[26:59] interesting enough idea. The second skill I've built is a hook adviser and
+[27:02] skill I've built is a hook adviser and then another one that's a script
+[27:04] then another one that's a script adviser. And I think these ones, just
+[27:06] adviser. And I think these ones, just like any skill, are worth spending a lot
+[27:10] like any skill, are worth spending a lot of time on, like giving it uh new input,
+[27:12] of time on, like giving it uh new input, giving it a lot of examples, telling it
+[27:15] giving it a lot of examples, telling it which of your posts did the best and
+[27:18] which of your posts did the best and analyzing together why they did the best
+[27:21] analyzing together why they did the best um you think. So my hook advisor knows
+[27:26] um you think. So my hook advisor knows all of my um uh hooks that I've saved
+[27:29] all of my um uh hooks that I've saved like it has uh it has access to that and
+[27:31] like it has uh it has access to that and then it also references
+[27:34] then it also references hook templates that I've written and
+[27:36] hook templates that I've written and given it. So like um we used to do
+[27:40] given it. So like um we used to do things like this and in 2027 we're going
+[27:43] things like this and in 2027 we're going to do things like this. So past versus
+[27:45] to do things like this. So past versus future or um if you're a marketer here
+[27:48] future or um if you're a marketer here are three things to avoid. you know
+[27:50] are three things to avoid. you know those those kind of structures that just
+[27:52] those those kind of structures that just do well. Um I sound like a computer
+[27:55] do well. Um I sound like a computer [laughter]
+[27:56] [laughter] and same for scripts where my scripts
+[28:00] and same for scripts where my scripts nowadays follow a very um set structure.
+[28:05] nowadays follow a very um set structure. And I'll say one more thing, it's an
+[28:07] And I'll say one more thing, it's an idea I had. It's not an idea I had. It's
+[28:09] idea I had. It's not an idea I had. It's something I actually uh turned into a
+[28:11] something I actually uh turned into a skill and it's that I'm doing a course
+[28:13] skill and it's that I'm doing a course on short form content now cuz I I love
+[28:16] on short form content now cuz I I love doing any course any and everywhere. And
+[28:19] doing any course any and everywhere. And so I have kind of a mentor there who
+[28:22] so I have kind of a mentor there who reviews all of my scripts that I send
+[28:24] reviews all of my scripts that I send her. It's my friend Miranda. And so
+[28:26] her. It's my friend Miranda. And so whenever she comes with feedback about
+[28:28] whenever she comes with feedback about why my script kind of sucked or what she
+[28:30] why my script kind of sucked or what she would change, I give that to a skill
+[28:33] would change, I give that to a skill called Miranda feedback.
+[28:36] called Miranda feedback. And so and then I have an advisor that
+[28:39] And so and then I have an advisor that thinks like her. So once I've written a
+[28:42] thinks like her. So once I've written a script, I'll run that skill and be like
+[28:45] script, I'll run that skill and be like she would probably say this, this, and
+[28:47] she would probably say this, this, and this. Do do you know what I mean? So
+[28:48] this. Do do you know what I mean? So this is kind of totally
+[28:50] this is kind of totally &gt;&gt; if you have a mentor or someone you've
+[28:52] &gt;&gt; if you have a mentor or someone you've &gt;&gt; Yeah. that gives you advice and like I
+[28:55] &gt;&gt; Yeah. that gives you advice and like I think it's kind of cool to turn that
+[28:56] think it's kind of cool to turn that into a skill.
+[28:58] into a skill. &gt;&gt; Yeah. I also think like sometimes
+[29:02] &gt;&gt; Yeah. I also think like sometimes you can have multiple mentors or sort of
+[29:05] you can have multiple mentors or sort of like an advisory board
+[29:07] like an advisory board &gt;&gt; skill.
+[29:09] &gt;&gt; skill. Um,
+[29:09] Um, &gt;&gt; yeah,
+[29:10] &gt;&gt; yeah, &gt;&gt; because like what Miranda might say
+[29:12] &gt;&gt; because like what Miranda might say versus what Roberto Nixon might say or
+[29:17] versus what Roberto Nixon might say or John might say might be might be
+[29:19] John might say might be might be different. And it's nice to have like
+[29:21] different. And it's nice to have like diversity of thought in terms of advice.
+[29:25] diversity of thought in terms of advice. &gt;&gt; Um, I have a I have a question around
+[29:28] &gt;&gt; Um, I have a I have a question around Grockbot skills versus Grockbot bots.
+[29:31] Grockbot skills versus Grockbot bots. How should people think about
+[29:33] How should people think about &gt;&gt; do I create a bot or do I create a skill
+[29:37] &gt;&gt; do I create a bot or do I create a skill and how do I create a skill?
+[29:39] and how do I create a skill? &gt;&gt; This is such a good point. Um yeah, so I
+[29:43] &gt;&gt; This is such a good point. Um yeah, so I think this is really interesting and
+[29:45] think this is really interesting and shows how people think about projects in
+[29:48] shows how people think about projects in general and I think there shouldn't be
+[29:50] general and I think there shouldn't be very strict rules about what you turn
+[29:52] very strict rules about what you turn into a bot. Um because otherwise you're
+[29:55] into a bot. Um because otherwise you're just paralyzed and feel you can't start
+[29:57] just paralyzed and feel you can't start because your structure is incorrect. I
+[29:59] because your structure is incorrect. I can tell you that I um have more
+[30:03] can tell you that I um have more granular bots for different parts of
+[30:05] granular bots for different parts of content creation, but then I also have
+[30:08] content creation, but then I also have bots that have like basically nothing to
+[30:10] bots that have like basically nothing to do with work either. I have a ceramics
+[30:13] do with work either. I have a ceramics bot. So, she helps me with all things
+[30:16] bot. So, she helps me with all things ceramics cuz I can't just talk randomly.
+[30:19] ceramics cuz I can't just talk randomly. So, those are like projects that are so
+[30:22] So, those are like projects that are so outside of work that I don't want to
+[30:24] outside of work that I don't want to have them metal. But then if I have um
+[30:27] have them metal. But then if I have um my job, maybe you're in sales and your
+[30:30] my job, maybe you're in sales and your job consists of lead generation to um
+[30:34] job consists of lead generation to um doing good demos
+[30:37] doing good demos um uh nurturing your leads. Like within
+[30:40] um uh nurturing your leads. Like within your job, I think you can have different
+[30:42] your job, I think you can have different bots or assistants to cover your
+[30:46] bots or assistants to cover your different tasks in a week, but you're
+[30:48] different tasks in a week, but you're not going to have 40 different roles,
+[30:51] not going to have 40 different roles, right? like in a in a in one given week,
+[30:53] right? like in a in a in one given week, I don't know about you, but there's
+[30:54] I don't know about you, but there's maybe like a variety of four to five
+[30:57] maybe like a variety of four to five things that you do. If you have a if you
+[30:59] things that you do. If you have a if you have a specific role, maybe if you're a
+[31:02] have a specific role, maybe if you're a founder, you have like 20 things. Um,
+[31:04] founder, you have like 20 things. Um, and then when it comes to skills, I uh
+[31:08] and then when it comes to skills, I uh talk to production poly, let's say, and
+[31:12] talk to production poly, let's say, and um I'll be working on something like um
+[31:16] um I'll be working on something like um something new might be let's just say
+[31:19] something new might be let's just say hookw writing. I'll say, "Oh, I've
+[31:21] hookw writing. I'll say, "Oh, I've noticed that I often
+[31:24] noticed that I often um need to write hooks." And [snorts]
+[31:27] um need to write hooks." And [snorts] I've been doing this for a few weeks
+[31:28] I've been doing this for a few weeks now. Like, I've been writing hooks every
+[31:31] now. Like, I've been writing hooks every single day for the past 3 months. I
+[31:34] single day for the past 3 months. I think that this is something that I've
+[31:36] think that this is something that I've um um built a bit of a skill around and
+[31:39] um um built a bit of a skill around and a bit of a methodology. So then you just
+[31:42] a bit of a methodology. So then you just say um turn turn the instructions that
+[31:45] say um turn turn the instructions that I've given you around good hill riding
+[31:48] I've given you around good hill riding or everything you've learned or
+[31:49] or everything you've learned or everything um we've discussed turn that
+[31:51] everything um we've discussed turn that into a skill with this goal.
+[31:55] into a skill with this goal. &gt;&gt; Um
+[31:56] &gt;&gt; Um that was a very long answer.
+[31:59] that was a very long answer. &gt;&gt; Is the key word like methodology? Like
+[32:01] &gt;&gt; Is the key word like methodology? Like once you have
+[32:02] once you have &gt;&gt; Yeah, that's a good point.
+[32:03] &gt;&gt; Yeah, that's a good point. &gt;&gt; A method to your madness.
+[32:06] &gt;&gt; A method to your madness. &gt;&gt; Yeah. Mhm.
+[32:07] &gt;&gt; Yeah. Mhm. &gt;&gt; Uh then it's like skilify it. Yes. And
+[32:12] &gt;&gt; Uh then it's like skilify it. Yes. And maybe a good It's exactly that. And
+[32:14] maybe a good It's exactly that. And another example of this might be less
+[32:16] another example of this might be less like IP because I think a good way to
+[32:19] like IP because I think a good way to think about it as well is like you,
+[32:22] think about it as well is like you, Greg, have a way of doing things that
+[32:24] Greg, have a way of doing things that produces amazing content. I have my way
+[32:26] produces amazing content. I have my way of making content and that's my
+[32:28] of making content and that's my methodology. Same goes for all of the
+[32:31] methodology. Same goes for all of the hooks that I've saved over time. Like
+[32:33] hooks that I've saved over time. Like that says something about my taste. So
+[32:35] that says something about my taste. So that I would like that to be a method or
+[32:37] that I would like that to be a method or a skill. But you might have some things
+[32:39] a skill. But you might have some things that are like super you agnostic like
+[32:42] that are like super you agnostic like user agnostic but how I want to save
+[32:45] user agnostic but how I want to save stuff in notion I need to tell I I have
+[32:49] stuff in notion I need to tell I I have a skill for that because otherwise it
+[32:51] a skill for that because otherwise it doesn't know where to save it how to
+[32:53] doesn't know where to save it how to save it. It saves it in like with way
+[32:57] save it. It saves it in like with way too much text. So I've had to make a
+[32:59] too much text. So I've had to make a skill as well for these basic
+[33:02] skill as well for these basic tasks if that makes sense.
+[33:05] tasks if that makes sense. &gt;&gt; 100%.
+[33:06] &gt;&gt; 100%. &gt;&gt; Yeah. you you just can't trust them. You
+[33:09] &gt;&gt; Yeah. you you just can't trust them. You like they're very smart, but you can't
+[33:10] like they're very smart, but you can't trust them. Sometimes you're such
+[33:11] trust them. Sometimes you're such overachievers that I need to be like,
+[33:14] overachievers that I need to be like, "Relax. No, we're not doing this this
+[33:16] "Relax. No, we're not doing this this way." Um, okay. So, now to the meat of
+[33:21] way." Um, okay. So, now to the meat of it. And, um, this is fun. I'm very
+[33:24] it. And, um, this is fun. I'm very passionate about video editing, as you
+[33:26] passionate about video editing, as you may know. Um, and I know a lot of people
+[33:29] may know. Um, and I know a lot of people are interested in using agents for video
+[33:32] are interested in using agents for video editing, but I actually use Grock for a
+[33:35] editing, but I actually use Grock for a lot of my video editing, and it might
+[33:37] lot of my video editing, and it might not be in the way you expect. So, the
+[33:40] not be in the way you expect. So, the first thing I do is that I tell Grock as
+[33:43] first thing I do is that I tell Grock as I'm on the go to create a new Tela
+[33:45] I'm on the go to create a new Tela project. So, just for those of you who
+[33:47] project. So, just for those of you who don't know, Tela is a screen recording
+[33:49] don't know, Tela is a screen recording tool and a Gentic video editor. And I
+[33:52] tool and a Gentic video editor. And I make all of my YouTube videos. I edit
+[33:54] make all of my YouTube videos. I edit all of my uh short form content in there
+[33:57] all of my uh short form content in there because there's an agent built in and
+[33:59] because there's an agent built in and then there's all of our like um our
+[34:02] then there's all of our like um our templates and everything and it's all in
+[34:04] templates and everything and it's all in the browser. So basically I tell gro to
+[34:07] the browser. So basically I tell gro to create a new video project
+[34:10] create a new video project um when I'm on the go and I'll say save
+[34:13] um when I'm on the go and I'll say save this to this video project and that's
+[34:16] this to this video project and that's kind of what I mentioned earlier. It's
+[34:18] kind of what I mentioned earlier. It's that I find a lot of our work as or the
+[34:21] that I find a lot of our work as or the difficulty of staying consistent with
+[34:23] difficulty of staying consistent with content and video editing specifically
+[34:26] content and video editing specifically is you'll record a one minute video and
+[34:29] is you'll record a one minute video and then the hard part starts of like having
+[34:31] then the hard part starts of like having to find all of the overlays, all of the
+[34:34] to find all of the overlays, all of the B-roll, all of the all of the motion
+[34:36] B-roll, all of the all of the motion graphics, all the you want to put
+[34:38] graphics, all the you want to put into your video.
+[34:39] into your video. &gt;&gt; To me, that was super demotivating if I
+[34:42] &gt;&gt; To me, that was super demotivating if I didn't spread out that effort. So
+[34:45] didn't spread out that effort. So now I'll make a video let's say about
+[34:47] now I'll make a video let's say about that thing about user acquisition
+[34:49] that thing about user acquisition through MCP. I will have seen five
+[34:52] through MCP. I will have seen five tweets about this maybe I don't know
+[34:55] tweets about this maybe I don't know maybe a message like a slack message or
+[34:58] maybe a message like a slack message or maybe even like a dashboard that I've
+[35:01] maybe even like a dashboard that I've consulted and I'll say to Grockpot add
+[35:03] consulted and I'll say to Grockpot add all of this to my media library. So
+[35:06] all of this to my media library. So let's say I'm going to give you an
+[35:08] let's say I'm going to give you an example. Let's see. I'll tell production
+[35:11] example. Let's see. I'll tell production poly I use cleanshot for for some of
+[35:14] poly I use cleanshot for for some of this. Um [laughter] you know what? Let's
+[35:18] this. Um [laughter] you know what? Let's do this screenshot of the diagrams that
+[35:20] do this screenshot of the diagrams that I have that that got lost. Add this to
+[35:23] I have that that got lost. Add this to my um free science video in Tala. So
+[35:27] my um free science video in Tala. So I've just hooked this up to our our MCP
+[35:30] I've just hooked this up to our our MCP and then it's going to go grab this
+[35:32] and then it's going to go grab this image and it's going to add this to the
+[35:35] image and it's going to add this to the um media library for that video.
+[35:39] um media library for that video. And that basically looks like there.
+[35:43] And that basically looks like there. So basically if you go into this video's
+[35:47] So basically if you go into this video's media media library it has just if all
+[35:50] media media library it has just if all is well it's going to come in there.
+[35:52] is well it's going to come in there. It'll have added this to well it also
+[35:55] It'll have added this to well it also sends me a link. I should add it. Where
+[35:58] sends me a link. I should add it. Where is it? Oh yeah there we go. So that's in
+[36:03] is it? Oh yeah there we go. So that's in the media library now. And so that when
+[36:06] the media library now. And so that when I go to edit,
+[36:07] I go to edit, &gt;&gt; it's like, oh all of these
+[36:09] &gt;&gt; it's like, oh all of these resources that I had are already here,
+[36:12] resources that I had are already here, you know?
+[36:13] you know? &gt;&gt; So,
+[36:14] &gt;&gt; So, &gt;&gt; right. So, what you're saying, so I' I
+[36:16] &gt;&gt; right. So, what you're saying, so I' I I've never used TA before, but now I
+[36:18] I've never used TA before, but now I somehow I'm a short form editor, so I
+[36:21] somehow I'm a short form editor, so I &gt;&gt; now I understand it a little a little
+[36:22] &gt;&gt; now I understand it a little a little more. So,
+[36:24] more. So, &gt;&gt; um, basically what you're saying is,
+[36:27] &gt;&gt; um, basically what you're saying is, &gt;&gt; um, correct me if I'm wrong. So if if if
+[36:31] &gt;&gt; um, correct me if I'm wrong. So if if if I would have done what what I'm used to
+[36:33] I would have done what what I'm used to doing, which is open up Claude and
+[36:36] doing, which is open up Claude and basically say,
+[36:38] basically say, &gt;&gt; "Here's an idea. Go make this video
+[36:42] &gt;&gt; "Here's an idea. Go make this video &gt;&gt; and give it, you know, some markdown
+[36:44] &gt;&gt; and give it, you know, some markdown files around taste and things to do and
+[36:48] files around taste and things to do and and not to do. it's going to miss some
+[36:51] and not to do. it's going to miss some of the key editing
+[36:54] of the key editing like nice to haves like for example
+[36:57] like nice to haves like for example things popping up on screen that are
+[36:59] things popping up on screen that are awesome and that make the video better.
+[37:02] awesome and that make the video better. What you're saying is you kind of need
+[37:04] What you're saying is you kind of need an inter an intermediate step
+[37:07] an inter an intermediate step &gt;&gt; around taking the stuff that Grockbot is
+[37:10] &gt;&gt; around taking the stuff that Grockbot is going and finding throwing it into
+[37:14] going and finding throwing it into &gt;&gt; some sort of datab. Yeah. Project.
+[37:17] &gt;&gt; some sort of datab. Yeah. Project. &gt;&gt; Yeah.
+[37:18] &gt;&gt; Yeah. &gt;&gt; And then using that I could still use my
+[37:21] &gt;&gt; And then using that I could still use my agents on TA to
+[37:24] agents on TA to &gt;&gt; help me edit it. Is that correct?
+[37:26] &gt;&gt; help me edit it. Is that correct? &gt;&gt; Yes. Exactly. So, no, you're spot on.
+[37:30] &gt;&gt; Yes. Exactly. So, no, you're spot on. And I want to highlight that this is um
+[37:34] And I want to highlight that this is um to me an improved workflow that I think
+[37:37] to me an improved workflow that I think are going to avoid people is going to
+[37:39] are going to avoid people is going to avoid people getting burnt out from
+[37:41] avoid people getting burnt out from content uh from video editing because
+[37:44] content uh from video editing because the hardest part is to sit down and be
+[37:47] the hardest part is to sit down and be like struck with inspiration for stuff
+[37:49] like struck with inspiration for stuff you want to add. You'll know that you
+[37:51] you want to add. You'll know that you had this tweet that you saw, but if
+[37:53] had this tweet that you saw, but if you're not very organized, then it's
+[37:55] you're not very organized, then it's going to be pretty annoying to be like,
+[37:56] going to be pretty annoying to be like, uh, where did I save that tweet again?
+[37:59] uh, where did I save that tweet again? you know, um, and then I just like to
+[38:02] you know, um, and then I just like to have that in my media library for
+[38:04] have that in my media library for specific projects. But yes, after once
+[38:07] specific projects. But yes, after once you're ready to edit, like this is how I
+[38:09] you're ready to edit, like this is how I edit nowadays. It's just that I go um I
+[38:13] edit nowadays. It's just that I go um I don't know create a motion graphic with
+[38:16] don't know create a motion graphic with what was this again? Oh yeah, with the
+[38:18] what was this again? Oh yeah, with the cloud chat like
+[38:20] cloud chat like &gt;&gt; just showing it that UI. And then
+[38:23] &gt;&gt; just showing it that UI. And then something else I do, but I'll show you
+[38:25] something else I do, but I'll show you that you can actually do that. Something
+[38:26] that you can actually do that. Something else I do is that I reference other
+[38:29] else I do is that I reference other videos and I'll be like edit like this
+[38:33] videos and I'll be like edit like this video.
+[38:34] video. &gt;&gt; Yeah, I've become very lazy about
+[38:36] &gt;&gt; Yeah, I've become very lazy about editing, but I want to keep it specific
+[38:38] editing, but I want to keep it specific to
+[38:40] to to Grogbot, but obviously I edit all of
+[38:42] to Grogbot, but obviously I edit all of my videos in TA. But this is just a way
+[38:44] my videos in TA. But this is just a way to if you're on the go, create new
+[38:46] to if you're on the go, create new projects, whether that's in locally like
+[38:50] projects, whether that's in locally like on your computer. I now edit everything
+[38:51] on your computer. I now edit everything in the cloud because it's faster or in
+[38:54] in the cloud because it's faster or in browser. Um and then just saving stuff
+[38:57] browser. Um and then just saving stuff as you go so that the day that you edit
+[39:00] as you go so that the day that you edit you're not like h
+[39:03] you're not like h &gt;&gt; right.
+[39:04] &gt;&gt; right. &gt;&gt; Yeah. Um, but in that same vein, I also
+[39:07] &gt;&gt; Yeah. Um, but in that same vein, I also tell it to um I also tell Grock to edit
+[39:12] tell it to um I also tell Grock to edit my videos
+[39:14] my videos &gt;&gt; and I can I can interface with
+[39:16] &gt;&gt; and I can I can interface with production poly, right? To interface
+[39:19] production poly, right? To interface with TA cuz you have the MCP set up,
+[39:22] with TA cuz you have the MCP set up, right?
+[39:23] right? &gt;&gt; Exactly. Yeah. So, you can you can do
+[39:27] &gt;&gt; Exactly. Yeah. So, you can you can do everything from here. You can be like
+[39:29] everything from here. You can be like &gt;&gt; um sometimes I'll tell it to go to
+[39:31] &gt;&gt; um sometimes I'll tell it to go to Figma.
+[39:33] Figma. Now I'm doing a series on Christmas
+[39:34] Now I'm doing a series on Christmas stuff and I'll be like go to Figma and
+[39:36] stuff and I'll be like go to Figma and then turn this into a motion graphic in
+[39:39] then turn this into a motion graphic in my video directly. So it's like cool
+[39:42] my video directly. So it's like cool &gt;&gt; the connector between multiple tools
+[39:45] &gt;&gt; the connector between multiple tools &gt;&gt; and for people like cuz you I have no
+[39:48] &gt;&gt; and for people like cuz you I have no affiliation with TA. I actually haven't
+[39:49] affiliation with TA. I actually haven't used it. I I will try it after this but
+[39:52] used it. I I will try it after this but &gt;&gt; we'll get you
+[39:52] &gt;&gt; we'll get you &gt;&gt; know you essentially have two options.
+[39:54] &gt;&gt; know you essentially have two options. You can use something like TA
+[39:57] You can use something like TA &gt;&gt; or you can use a claude or open, you
+[40:01] &gt;&gt; or you can use a claude or open, you know, a codeex um
+[40:03] know, a codeex um &gt;&gt; as a as a way to to do it and like
+[40:06] &gt;&gt; as a as a way to to do it and like whatever floats your boat.
+[40:08] whatever floats your boat. &gt;&gt; 100%. Yes. So um I actually have a few
+[40:12] &gt;&gt; 100%. Yes. So um I actually have a few videos actually the only reason I have
+[40:15] videos actually the only reason I have some Twitter friends is because I
+[40:17] some Twitter friends is because I started posting about using Claude for
+[40:20] started posting about using Claude for video editing. So, I had one thing a
+[40:22] video editing. So, I had one thing a couple of months go viral that was about
+[40:24] couple of months go viral that was about using Claude to clip your um long form
+[40:27] using Claude to clip your um long form videos so that you could get rid of Opus
+[40:29] videos so that you could get rid of Opus clips. So, I was like peddling Claude
+[40:33] clips. So, I was like peddling Claude for video editing. [laughter]
+[40:34] for video editing. [laughter] &gt;&gt; Then we had our own uh agent uh agent
+[40:38] &gt;&gt; Then we had our own uh agent uh agent that's like built in. Um and they had to
+[40:41] that's like built in. Um and they had to do my team had to do everything to get
+[40:43] do my team had to do everything to get me away from editing with Cap Cut still
+[40:45] me away from editing with Cap Cut still [laughter] and they managed. So they
+[40:47] [laughter] and they managed. So they built all the features that I wanted to
+[40:49] built all the features that I wanted to uh basically use TA and now everything's
+[40:52] uh basically use TA and now everything's in the browser. So I find it kind of the
+[40:54] in the browser. So I find it kind of the easiest way but for sure edit locally
+[40:57] easiest way but for sure edit locally using CL cloud like um connected to
+[41:01] using CL cloud like um connected to whatever tool you you like to use. Um
+[41:04] whatever tool you you like to use. Um yeah these are just other examples of
+[41:06] yeah these are just other examples of stuff that I will say on the go. But to
+[41:09] stuff that I will say on the go. But to summarize, video editing from uh Grock,
+[41:13] summarize, video editing from uh Grock, the reason why it's so good is that I
+[41:16] the reason why it's so good is that I can um finish recording a video and I
+[41:19] can um finish recording a video and I really need a breath of fresh air, but
+[41:21] really need a breath of fresh air, but we know that I can't be without my
+[41:23] we know that I can't be without my phone. Even if I go for a walk, I'll be
+[41:25] phone. Even if I go for a walk, I'll be like, I just edited this YouTube video.
+[41:27] like, I just edited this YouTube video. By the time I'm home, truly just delete
+[41:30] By the time I'm home, truly just delete all of the silences, filler words, and
+[41:33] all of the silences, filler words, and repetitions so that when I'm home, I can
+[41:36] repetitions so that when I'm home, I can actually sit down to edit this cuz it
+[41:37] actually sit down to edit this cuz it takes some time, you know, to to remove
+[41:40] takes some time, you know, to to remove all of that stuff.
+[41:41] all of that stuff. &gt;&gt; Totally.
+[41:43] &gt;&gt; Totally. &gt;&gt; Yeah. And then we've kind of made it to
+[41:46] &gt;&gt; Yeah. And then we've kind of made it to the last step, and that's publishing. If
+[41:49] the last step, and that's publishing. If you have a video that's ready, again,
+[41:51] you have a video that's ready, again, this is going to depend on your
+[41:53] this is going to depend on your workflow. I publish from um from Tela to
+[41:57] workflow. I publish from um from Tela to YouTube directly.
+[41:59] YouTube directly. But Grock's intervention or YouTube
+[42:02] But Grock's intervention or YouTube Yuri's intervention is that um I can
+[42:07] Yuri's intervention is that um I can tell it to first go into Vid IQ and find
+[42:11] tell it to first go into Vid IQ and find a good title for the keyword that we're
+[42:13] a good title for the keyword that we're targeting for this video. So I'll be
+[42:16] targeting for this video. So I'll be like um let me show you how this goes.
+[42:19] like um let me show you how this goes. Um, I'll have this. I'll give it the
+[42:22] Um, I'll have this. I'll give it the link to this video. I'll be like, for
+[42:25] link to this video. I'll be like, for this video,
+[42:26] this video, find a good YouTube title. And so what
+[42:30] find a good YouTube title. And so what it's going to do is through the MCP,
+[42:32] it's going to do is through the MCP, it's going to look at the transcript for
+[42:34] it's going to look at the transcript for this video and be like, okay, got it.
+[42:35] this video and be like, okay, got it. Got the title. Then it's going to check
+[42:38] Got the title. Then it's going to check keywords um that are rising or like that
+[42:41] keywords um that are rising or like that have enough of a search volume. And I've
+[42:44] have enough of a search volume. And I've turned this into school and it's going
+[42:47] turned this into school and it's going to come up with a few good titles to use
+[42:49] to come up with a few good titles to use for this video. And then once I like it,
+[42:53] for this video. And then once I like it, it actually also writes the YouTube um
+[42:56] it actually also writes the YouTube um like the description of it. It grabs um
+[43:02] like the description of it. It grabs um it grabs chapters for YouTube. So if
+[43:04] it grabs chapters for YouTube. So if you're on YouTube, then you know that in
+[43:06] you're on YouTube, then you know that in your description in a YouTube video,
+[43:08] your description in a YouTube video, there's chapters and timestamps. I don't
+[43:10] there's chapters and timestamps. I don't have to do that manually. So um it just
+[43:13] have to do that manually. So um it just grabs that and then adds that to
+[43:14] grabs that and then adds that to description, writes a description and
+[43:16] description, writes a description and then from TA it shares it directly to um
+[43:20] then from TA it shares it directly to um it shares it directly to YouTube or
+[43:22] it shares it directly to YouTube or YouTube shorts uh whatever I want. So
+[43:25] YouTube shorts uh whatever I want. So that's kind of nice. I think a good way
+[43:27] that's kind of nice. I think a good way to think about Grock as well just like
+[43:30] to think about Grock as well just like any other um agent is that it can be the
+[43:34] any other um agent is that it can be the intermediary between your tools. Uh but
+[43:37] intermediary between your tools. Uh but it's just where I like to yeah
+[43:39] it's just where I like to yeah orchestrate. You love using the word
+[43:41] orchestrate. You love using the word orchestrate word orchestrate I've
+[43:44] orchestrate word orchestrate I've noticed. Um so just tell all these tools
+[43:47] noticed. Um so just tell all these tools what to do and then it comes together
+[43:49] what to do and then it comes together and grow.
+[43:51] and grow. &gt;&gt; Yeah. I mean this is like having like a
+[43:54] &gt;&gt; Yeah. I mean this is like having like a head of content in your pocket in your
+[43:56] head of content in your pocket in your computer that could do so much that is
+[44:00] computer that could do so much that is datadriven
+[44:02] datadriven &gt;&gt; that works 24/7.
+[44:04] &gt;&gt; that works 24/7. Um, I think that
+[44:08] Um, I think that I'm excited about short form video, long
+[44:10] I'm excited about short form video, long form video for so many reasons.
+[44:13] form video for so many reasons. &gt;&gt; Um, you know, you talked about uh, Vid
+[44:17] &gt;&gt; Um, you know, you talked about uh, Vid IQ, SEO and stuff like that. I think
+[44:19] IQ, SEO and stuff like that. I think like owning a search term is so huge.
+[44:23] like owning a search term is so huge. Like if you are building a startup and
+[44:26] Like if you are building a startup and you or a business or company and you can
+[44:29] you or a business or company and you can own top offunnel keywords um how to do
+[44:32] own top offunnel keywords um how to do XYZ
+[44:34] XYZ &gt;&gt; um and your face shows up, your brand
+[44:37] &gt;&gt; um and your face shows up, your brand shows up, your piece of content shows
+[44:39] shows up, your piece of content shows up.
+[44:40] up. &gt;&gt; Yeah,
+[44:40] &gt;&gt; Yeah, &gt;&gt; there's so many reasons to get into
+[44:42] &gt;&gt; there's so many reasons to get into video creation right now. Mhm.
+[44:44] video creation right now. Mhm. &gt;&gt; Um, yes, you could be the face of it or
+[44:47] &gt;&gt; Um, yes, you could be the face of it or not be the face of it, but I think that
+[44:49] not be the face of it, but I think that there's there's basically no excuse
+[44:50] there's there's basically no excuse anymore for not creating video anymore.
+[44:53] anymore for not creating video anymore. &gt;&gt; No, like there's so many reasons why um
+[44:57] &gt;&gt; No, like there's so many reasons why um first of all, it's still something
+[44:59] first of all, it's still something that's so uncomfortable to people that
+[45:01] that's so uncomfortable to people that you'll still have an edge doing it. Um,
+[45:04] you'll still have an edge doing it. Um, like you said, there's
+[45:06] like you said, there's &gt;&gt; like it's just so valuable if you can be
+[45:08] &gt;&gt; like it's just so valuable if you can be the one to own a keyword, but also it's
+[45:10] the one to own a keyword, but also it's never been easier to edit videos.
+[45:12] never been easier to edit videos. Sometimes internally, like within our
+[45:14] Sometimes internally, like within our team, I'll be like, "Yeah, but it still
+[45:16] team, I'll be like, "Yeah, but it still kind of takes me a long time to make
+[45:17] kind of takes me a long time to make these videos." And and Grant, our
+[45:19] these videos." And and Grant, our founder, goes, "Louise, had you 6 months
+[45:22] founder, goes, "Louise, had you 6 months ago been able to make a video of this
+[45:24] ago been able to make a video of this quality within an hour or two, not even,
+[45:28] quality within an hour or two, not even, with like motion graphics and sick
+[45:30] with like motion graphics and sick transitions, probably not." like I've
+[45:31] transitions, probably not." like I've never I don't have a formal background
+[45:33] never I don't have a formal background in in video. Um but just to your point
+[45:37] in in video. Um but just to your point about I want to share one more thing to
+[45:40] about I want to share one more thing to your point about owning a keyword. I
+[45:43] your point about owning a keyword. I started posting on YouTube for TA and
+[45:47] started posting on YouTube for TA and like mind you I'm not a YouTuber and I
+[45:50] like mind you I'm not a YouTuber and I don't have any background in video
+[45:52] don't have any background in video editing and this was one of the first
+[45:54] editing and this was one of the first videos I posted. You see these are like
+[45:56] videos I posted. You see these are like all of our
+[45:57] all of our &gt;&gt; shitty product ones. No offense. And
+[46:00] &gt;&gt; shitty product ones. No offense. And then the first video I posted, I was
+[46:02] then the first video I posted, I was like, hm, Remotion,
+[46:04] like, hm, Remotion, people are talking about it, but are
+[46:06] people are talking about it, but are they making videos about it? And then it
+[46:07] they making videos about it? And then it got 50,000 views, which like if you
+[46:10] got 50,000 views, which like if you don't post on YouTube, that's not
+[46:12] don't post on YouTube, that's not &gt;&gt; that's not super
+[46:13] &gt;&gt; that's not super &gt;&gt; Yeah, that's kind of crazy. And so I
+[46:16] &gt;&gt; Yeah, that's kind of crazy. And so I have that one. And then I have one on,
+[46:19] have that one. And then I have one on, like I said, I'm not lying to you, but I
+[46:21] like I said, I'm not lying to you, but I was really clawed for video editing
+[46:23] was really clawed for video editing build and that one did super well as
+[46:26] build and that one did super well as well. And this was all following this um
+[46:29] well. And this was all following this um this keyword strategy of just being like
+[46:32] this keyword strategy of just being like uh oh this keyword's rising are people
+[46:34] uh oh this keyword's rising are people noticing I'm just going to talk about it
+[46:37] noticing I'm just going to talk about it &gt;&gt; um even as a brand. So yeah
+[46:39] &gt;&gt; um even as a brand. So yeah &gt;&gt; but by the way last question I should
+[46:41] &gt;&gt; but by the way last question I should have asked you earlier.
+[46:43] have asked you earlier. &gt;&gt; What do you like which model should we
+[46:45] &gt;&gt; What do you like which model should we be using to edit videos?
+[46:48] be using to edit videos? &gt;&gt; Depends who's paying. [laughter]
+[46:51] &gt;&gt; Depends who's paying. [laughter] &gt;&gt; I'm just kidding. If you have limited
+[46:53] &gt;&gt; I'm just kidding. If you have limited budget,
+[46:54] budget, &gt;&gt; what model should you use for video
+[46:56] &gt;&gt; what model should you use for video editing? And if you have limited budget,
+[46:58] editing? And if you have limited budget, what should what model should you use
+[46:59] what should what model should you use for video editing?
+[47:00] for video editing? &gt;&gt; O, my answer is going to be very
+[47:02] &gt;&gt; O, my answer is going to be very similar. Um, it's going to be Opus.
+[47:07] similar. Um, it's going to be Opus. Fable is like extremely a Fable 5.2 is
+[47:10] Fable is like extremely a Fable 5.2 is super expensive. Opus 5.5 gets like
+[47:14] super expensive. Opus 5.5 gets like everything done and more. Like it's very
+[47:16] everything done and more. Like it's very good. Um, so I would use it on medium.
+[47:20] good. Um, so I would use it on medium. high effort you could if you wanted to
+[47:22] high effort you could if you wanted to if you're having that kind of day. Um
+[47:26] if you're having that kind of day. Um [laughter]
+[47:26] [laughter] and uh no but fable like is
+[47:28] and uh no but fable like is significantly
+[47:30] significantly um like you'll see a big jump but I
+[47:33] um like you'll see a big jump but I think for most people and like the
+[47:35] think for most people and like the complexity of which we want to do things
+[47:36] complexity of which we want to do things because if we're thinking of Fable 5.2
+[47:39] because if we're thinking of Fable 5.2 for really complex 3D things and you
+[47:43] for really complex 3D things and you know using Blender and stuff then I
+[47:45] know using Blender and stuff then I think just using the best and latest
+[47:48] think just using the best and latest model for that. um very cheaply. Sadly,
+[47:53] model for that. um very cheaply. Sadly, uh there's not too much you can do
+[47:56] uh there's not too much you can do unless you have super clear references
+[47:59] unless you have super clear references of how you do videos and you're not
+[48:01] of how you do videos and you're not doing too many crazy like motion
+[48:03] doing too many crazy like motion graphics, then you can definitely use a
+[48:07] graphics, then you can definitely use a dumber model.
+[48:09] dumber model. &gt;&gt; A dumber, [laughter]
+[48:11] &gt;&gt; A dumber, [laughter] no offense, a d model.
+[48:12] no offense, a d model. &gt;&gt; No offense,
+[48:14] &gt;&gt; No offense, but yeah. Yeah, that would be my advice.
+[48:17] but yeah. Yeah, that would be my advice. At least opus, but don't put it on high.
+[48:18] At least opus, but don't put it on high. There's no there's no need for that. Um,
+[48:21] There's no there's no need for that. Um, &gt;&gt; it's interesting because there's there's
+[48:23] &gt;&gt; it's interesting because there's there's so many schools of camp. Like I have a
+[48:25] so many schools of camp. Like I have a friend
+[48:25] friend &gt;&gt; Yeah.
+[48:26] &gt;&gt; Yeah. &gt;&gt; who is like uh pretty well-known
+[48:30] &gt;&gt; who is like uh pretty well-known &gt;&gt; a well-known AI influencer and he's just
+[48:33] &gt;&gt; a well-known AI influencer and he's just like
+[48:33] like &gt;&gt; always using crazy everything on high.
+[48:36] &gt;&gt; always using crazy everything on high. So every you know and then there's
+[48:38] So every you know and then there's there's the medium camp, there's the
+[48:40] there's the medium camp, there's the high camp, there's the extra high camp.
+[48:42] high camp, there's the extra high camp. So
+[48:42] So &gt;&gt; yeah, look, it depends who's paying
+[48:45] &gt;&gt; yeah, look, it depends who's paying again. [laughter] Like if I
+[48:48] again. [laughter] Like if I What's your default?
+[48:49] What's your default? &gt;&gt; My default is high.
+[48:52] &gt;&gt; My default is high. &gt;&gt; So, I'm having that every day.
+[48:55] &gt;&gt; So, I'm having that every day. [laughter]
+[48:56] [laughter] &gt;&gt; And the reason why is I just feel as if
+[49:00] &gt;&gt; And the reason why is I just feel as if yes, even if it cost me an extra 20% or
+[49:02] yes, even if it cost me an extra 20% or 15%. I don't know the exact math,
+[49:05] 15%. I don't know the exact math, &gt;&gt; but
+[49:06] &gt;&gt; but &gt;&gt; like it's a such a unfair advantage to
+[49:11] &gt;&gt; like it's a such a unfair advantage to to create to create these like media
+[49:13] to create to create these like media machines to
+[49:14] machines to &gt;&gt; to create products to do to do more with
+[49:17] &gt;&gt; to create products to do to do more with it that I'm I am unprepared. Like to me
+[49:19] it that I'm I am unprepared. Like to me even I feel uncomfortable using high
+[49:21] even I feel uncomfortable using high when I should maybe should be on extra
+[49:23] when I should maybe should be on extra high,
+[49:24] high, &gt;&gt; you know? That's that's where I'm at.
+[49:26] &gt;&gt; you know? That's that's where I'm at. And I think we're going to look back at
+[49:28] And I think we're going to look back at this time and be like, "Wow, tokens were
+[49:31] this time and be like, "Wow, tokens were really cheap."
+[49:32] really cheap." &gt;&gt; Yeah. Um,
+[49:34] &gt;&gt; Yeah. Um, and so that that's that's where I'm at.
+[49:36] and so that that's that's where I'm at. But curious what people in the comment
+[49:38] But curious what people in the comment section think. Curious what people
+[49:40] section think. Curious what people thought about Louise's workflow. I
+[49:41] thought about Louise's workflow. I thought this has been really awesome.
+[49:43] thought this has been really awesome. She has a bunch of other workflows she
+[49:46] She has a bunch of other workflows she wanted to share with you all today.
+[49:48] wanted to share with you all today. &gt;&gt; U, but we didn't have the time. But
+[49:50] &gt;&gt; U, but we didn't have the time. But comment if you'd like to see some of her
+[49:54] comment if you'd like to see some of her other workflows. Louise, before we head
+[49:55] other workflows. Louise, before we head out, what were some of the other
+[49:57] out, what were some of the other interesting workflows that you would
+[49:58] interesting workflows that you would love to come on the podcast to to to
+[50:00] love to come on the podcast to to to share? Oh my god, I have a bunch. No,
+[50:03] share? Oh my god, I have a bunch. No, they were they were mostly related to to
+[50:05] they were they were mostly related to to video editing. I do a lot on motion
+[50:07] video editing. I do a lot on motion graphics. Um, I haven't showed you any
+[50:10] graphics. Um, I haven't showed you any of that and how I go about that, but
+[50:12] of that and how I go about that, but I've been really diving into that. And
+[50:15] I've been really diving into that. And yeah, there's so much more, but this is
+[50:17] yeah, there's so much more, but this is kind of the bulk of it. And if you want
+[50:19] kind of the bulk of it. And if you want more, then feel free. I talk on on Exo
+[50:23] more, then feel free. I talk on on Exo all day. And I don't gatekeep. I really
+[50:25] all day. And I don't gatekeep. I really don't believe in it. I don't believe in
+[50:26] don't believe in it. I don't believe in it at like a spiritual level. I don't
+[50:28] it at like a spiritual level. I don't believe in keeping any secrets. I think
+[50:30] believe in keeping any secrets. I think it's bad juju. I think if I'm sharing
+[50:33] it's bad juju. I think if I'm sharing something, it's because I'm probably
+[50:36] something, it's because I'm probably already like five steps ahead thinking
+[50:37] already like five steps ahead thinking of the new thing that I then want to
+[50:39] of the new thing that I then want to package and share again.
+[50:41] package and share again. &gt;&gt; So,
+[50:41] &gt;&gt; So, &gt;&gt; yeah, you're my you're my type of
+[50:43] &gt;&gt; yeah, you're my you're my type of people. You're our type of people. So,
+[50:45] people. You're our type of people. So, thank you for coming on, sharing sharing
+[50:47] thank you for coming on, sharing sharing with us all.
+[50:48] with us all. &gt;&gt; And uh I'll see you next time.
+[50:51] &gt;&gt; And uh I'll see you next time. &gt;&gt; Yes. See you soon. See you.
+```
+
+---

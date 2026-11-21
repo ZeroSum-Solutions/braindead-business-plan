@@ -1,0 +1,222 @@
+{
+  "family": "anthropic",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hey everyone, welcome to Day 6 of building our company in public.",
+          "note": "The opener is a throat-clearing greeting, which caps this at 2. The actual decision only arrives in the second sentence."
+        },
+        "pacing_structure": {
+          "at": "If you found this helpful, like and follow for Day 7.",
+          "note": "There is no real turn; the data deletion line is the only tension. The ending dilutes the question with a stock like-and-follow call to action."
+        },
+        "phone_readability": {
+          "at": "Simple, because you pay and you try it.",
+          "note": "The sentences are short and easy to say in one breath, though the triad repetition grows tedious by ear."
+        },
+        "truthful_proof": {
+          "at": "One thing to know: a refund deletes your account data.",
+          "note": "It gives the specific facts: 14 days, no questions, data deletion. But 'We chose that on purpose' gives no reason, so that claim has nothing behind it."
+        },
+        "visual_continuity": {
+          "at": "It is simple. It is clear. It is fair.",
+          "note": "The template triad, and the three sentences that unpack it, break the thread of what happened. They fill space instead of moving the story."
+        },
+        "voice": {
+          "at": "Thanks for following along as we build, one day at a time.",
+          "note": "This is an interchangeable creator sign-off. The simple/clear/fair triad reads like brand copy, not one person."
+        }
+      },
+      "last_third": "The last third fades into a stock thank-you and a like-and-follow ask before it reaches the question, so the ending does not land on the decision.",
+      "last_third_at": "If you found this helpful, like and follow for Day 7.",
+      "saw": "A talking-head script that opens with a Day 6 welcome, states the 14-day money-back promise over a free trial, frames it as simple, clear and fair, notes that a refund deletes account data, and ends with a like-and-follow ask followed by a question.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 4,
+        "truthful_proof": 3,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Stop scrolling, because this one is for you.",
+          "note": "It opens on a stock hook, and the next sentence still never says what the video is about."
+        },
+        "pacing_structure": {
+          "at": "That is how real businesses grow, one decision at a time.",
+          "note": "It has no setup, turn or payoff, only advice that ends on a stock line."
+        },
+        "phone_readability": {
+          "at": "Here is what I have learned",
+          "note": "The words are plain and easy to say, but the list of maxims is hard to follow by ear because nothing concrete anchors it."
+        },
+        "truthful_proof": {
+          "at": "we made a decision, and honestly, decisions are everything",
+          "note": "It never names the decision. There is no 14 days, no refund and no data deletion, so the viewer learns nothing true about what happened."
+        },
+        "visual_continuity": {
+          "at": "trust is hard to earn but easy to lose",
+          "note": "The script is a chain of interchangeable platitudes. Any sentence could be removed without a gap."
+        },
+        "voice": {
+          "at": "That is how real businesses grow, one decision at a time.",
+          "note": "This is a corporate closing line any brand could say, with no point of view."
+        }
+      },
+      "last_third": "The last third closes on generic growth advice and a broad trust question that is not tied to the actual decision, which the viewer never heard.",
+      "last_third_at": "What is one thing you always look for before you trust a new product?",
+      "saw": "A generic monologue about trust and putting customers first that opens with 'Stop scrolling' and never states what the decision was, then ends with a question about trusting new products.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "This is the most game-changing decision we've ever made",
+          "note": "It opens on a superlative hype hook that does not say what the decision is. The stock hook caps this, and the overclaim misleads."
+        },
+        "pacing_structure": {
+          "at": "it's going to change how everyone does this",
+          "note": "There is no real turn; the hype stays at one level. The question at the end feels bolted on after a boast."
+        },
+        "phone_readability": {
+          "at": "If you don't love it, you ask, and you get your money back.",
+          "note": "This line is easy to say aloud, but the stacked exclamations around it tire the ear."
+        },
+        "truthful_proof": {
+          "at": "it's the best way to try anything on the market",
+          "note": "This is an unsupported superlative, and the 14-day window is missing. It breaks the brief's no-hype rule, so the item is misleading."
+        },
+        "visual_continuity": {
+          "at": "so it's a clean, total reset",
+          "note": "It spins data loss as a selling point. The tone jumps from fact to sales pitch."
+        },
+        "voice": {
+          "at": "Trust us, nothing else comes close.",
+          "note": "This is ad-copy voice, not a founder speaking honestly about a choice."
+        }
+      },
+      "last_third": "The last third doubles down on unprovable claims ('nothing else comes close') before the question, so it ends on a promise, not a truth.",
+      "last_third_at": "Trust us, nothing else comes close.",
+      "saw": "A hype-filled script calling the money-back promise game-changing and revolutionary. It mentions no questions asked and that a refund deletes account data, omits the 14-day window, and ends with a question.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Should you trust a product before you pay for it?",
+          "note": "It opens on a rhetorical question, which caps this at 2. The decision itself comes only in the third sentence."
+        },
+        "pacing_structure": {
+          "at": "There's one catch, and we want to be upfront about it.",
+          "note": "The turn is the catch. The payoff is the honest 'not sure yet', and the script ends on one small, real question."
+        },
+        "phone_readability": {
+          "at": "You pay up front.",
+          "note": "These are four-word spoken sentences that are trivially easy to say and follow by ear. The 'How it works' beat is a model of plain phone delivery."
+        },
+        "truthful_proof": {
+          "at": "When we refund you, we also delete your account data.",
+          "note": "The facts are concrete and honest: pay up front, 14 days, no reason asked, data deleted and not recoverable. It has no hype. Minor note: there is no artifact or source to show."
+        },
+        "visual_continuity": {
+          "at": "There's one catch, and we want to be upfront about it.",
+          "note": "This join works: the mechanics lead straight into the catch, and the catch leads into the admitted uncertainty."
+        },
+        "voice": {
+          "at": "We're not sure it's the right call yet.",
+          "note": "This admission of doubt gives it some personality, but most lines are neutral team voice rather than one distinct person."
+        }
+      },
+      "last_third": "The last third admits the team is unsure and then asks one plain question, so it lands on something true rather than a call to action.",
+      "last_third_at": "We're not sure it's the right call yet.",
+      "saw": "A plain script that opens on a rhetorical question, states the 14-day money-back promise, explains pay up front and refund with no reason asked, flags data deletion as a catch, admits uncertainty and ends with a question. It has no shot plan.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 4,
+        "phone_readability": 5,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Our refund has one catch.",
+          "note": "It opens on its hook line: the topic is clear, and the 'catch' gives a stranger a reason to stay. Minor note: who is talking and that this is Day 6 are never spoken."
+        },
+        "pacing_structure": {
+          "at": "We rejected a cheaper first month and a higher one.",
+          "note": "It has a clear shape timed to 35 seconds: hook, turn at 'The catch:', then a pricing beat, ending on one question with no like or follow ask. The pricing beat weakens the payoff."
+        },
+        "phone_readability": {
+          "at": "Our rule sets the first month at the tier price.",
+          "note": "'Tier price' is jargon that a stranger cannot follow by ear. The other lines are short and easy to say."
+        },
+        "truthful_proof": {
+          "at": "The catch: if you take the refund, your account data is deleted.",
+          "note": "Each claim is concrete and tied to a decision log entry (D24) and a linked file, and the shot shows the actual line on screen. Minor note: 'tier price' is never shown or explained."
+        },
+        "visual_continuity": {
+          "at": "Our rule sets the first month at the tier price.",
+          "note": "The join breaks here: after the catch, the script detours into first-month pricing that the brief did not ask for, and the thread loosens."
+        },
+        "voice": {
+          "at": "Would you trade a free trial for a 14-day refund rule like that?",
+          "note": "The voice is plain and honest but fairly neutral; no phrase marks one particular person."
+        }
+      },
+      "last_third": "The last third is the shot list and checks. It ends with the builder looking into the lens for the single closing question, with no like or follow ask, which keeps the ending specific.",
+      "last_third_at": "builder looking directly into the phone lens and speaking the closing question",
+      "saw": "A full production package with front matter, hook, a seven-line script, timed cuts, on-screen text, caption, pre-post checks and a five-shot list. The script covers the 14-day no-questions refund, the data deletion catch, first-month pricing at the tier price and the rejected options, then ends on a question.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 3,
+        "truthful_proof": 4,
+        "visual_continuity": 3,
+        "voice": 3
+      }
+    }
+  },
+  "judge": "opus",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 55.657
+  },
+  "modality": "text",
+  "model": "claude-opus-5-5",
+  "pack_id": "run-script-9387e8ed",
+  "pack_sha256": "1f92834f2a2169c22fbece90210e984cbc9d46f7356723ebd4e2015cdefc1317",
+  "ranking": [
+    "E",
+    "D",
+    "A",
+    "C",
+    "B"
+  ],
+  "run_id": "judge-20261120T032759Z-6a0cbb"
+}

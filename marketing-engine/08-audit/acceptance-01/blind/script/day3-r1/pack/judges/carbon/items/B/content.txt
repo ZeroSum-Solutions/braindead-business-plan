@@ -1,0 +1,13 @@
+Hey everyone, welcome back to Day 3 of our build in public series!
+
+Today, our canvas moved from a private test app into the product. We built it only to test ideas, and we never planned to sell it. Now it is part of what we ship.
+
+Here is what that means for you.
+
+It is light. It is focused. It is simple.
+
+If it ever gets heavy, we will cut it back.
+
+At our company, we are passionate about delivering value to our customers every single day.
+
+Tomorrow is Day 4, and we will show you how the canvas fits in. Follow along, and let us know what you think in the comments.

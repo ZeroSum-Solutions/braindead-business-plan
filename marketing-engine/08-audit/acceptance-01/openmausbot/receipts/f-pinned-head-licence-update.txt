@@ -1,0 +1,38 @@
+# Receipt (f): pinned head, licence, auto-update; captured 2026-11-19 04:40:52 PST
+
+$ git -C OpenMausBot rev-parse HEAD
+64b245bd83fa27c051e01447589388746ef86020
+$ git -C OpenMausBot status --short | wc -l   (0 = clean tree at the pin)
+       0
+$ grep version package.json
+  "version": "0.1.161",
+$ grep license package.json
+  "license": "Apache-2.0",
+$ head -4 LICENSE
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+--- auto-update ---
+$ grep -n "cannot replace itself" server/update-check.ts
+1:// A self-hosted server cannot replace itself, so this only says whether a newer version exists and how this install is updated.
+$ grep -rln "electron-updater" --include=*.json --include=*.ts . (outside node_modules)
+./package.json
+
+Reading: the pilot runs from source (node server/openmausbot.ts serve). A source or git install has no self-updater: the server
+only reports whether a newer version exists (update-check.ts). The Electron desktop app bundles electron-updater with no off switch
+found, so the pilot never installs the desktop app. Result: auto-update is not running, and cannot start, in the pilot as built.
+The pilot also sets OMB_UPDATE_CHANNEL=stable and never runs `git pull` on the pinned checkout.
+
+--- engine updater (Settings can install or update the claude CLI) ---
+$ grep -n "isAppInstalledClaude" server/claude-update.ts | head -3
+22:export function isAppInstalledClaude(cli: string, binDir: string = enginesBinDir()): boolean {
+33:  owns: (cli) => isAppInstalledClaude(cli),
+$ sed -n 19,20p server/engine-install.ts   (enginesPrefix = <data dir>/engines)
+export function enginesPrefix(baseDir = DATA_DIR): string {
+  return npmEnginesPrefix(baseDir);
+$ ls <pilot data dir>/engines
+ls: /Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/engines: No such file or directory
+Reading: the updater acts only on a claude copy the app installed under <data dir>/engines. That directory does not exist in the pilot
+(pilot.py check fails if it appears), and the pilot runs the user-installed claude through claude_capped.py. Nothing updates itself.

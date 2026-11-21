@@ -1,0 +1,222 @@
+{
+  "family": "anthropic",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hey everyone, welcome to Day 2!",
+          "note": "The script opens by clearing its throat with a greeting. The hook (14 problems) only arrives in the second sentence, and the opener never says what the series is."
+        },
+        "pacing_structure": {
+          "at": "Here is what we did about it.",
+          "note": "The turn is a numbered list, not a beat with a payoff. The script ends on a real date and stake but then trails into a plea."
+        },
+        "phone_readability": {
+          "at": "Second, we fixed each one only after we had checked it.",
+          "note": "The sentences are short and easy to say in one breath. The First/Second/Third list reads stiffly by ear."
+        },
+        "truthful_proof": {
+          "at": "A second reviewer just found 14 problems in our work, and 8 of them were blockers.",
+          "note": "The real numbers are there, but 'we are committed to getting this right' is an unsupported claim, and the script never says what the checking found."
+        },
+        "visual_continuity": {
+          "at": "Quality and transparency come first for our team",
+          "note": "The script moves from concrete steps into an abstract corporate values line. That join breaks the thread."
+        },
+        "voice": {
+          "at": "we are committed to getting this right",
+          "note": "This is a corporate closing line in a brand voice. No phrase belongs to one specific person, so voice is capped at 2."
+        }
+      },
+      "last_third": "The close names a concrete date and measurable stake (November 20, blockers fixed versus open), then dilutes it with 'Follow along, and thanks for watching!'.",
+      "last_third_at": "Follow along, and thanks for watching!",
+      "saw": "A single-paragraph script that opens with a greeting, states 14 problems and 8 blockers, lists three numbered steps, makes a values statement, and ends by naming Day 3 on November 20 followed by a follow-and-thanks sign-off.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 3,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Day 2 of building our company in public.",
+          "note": "A stranger knows at once what this is (a build-in-public series) and gets the 14-problem hook in the next line. The hook number is not the very first words."
+        },
+        "pacing_structure": {
+          "at": "We didn't just trust the list.",
+          "note": "The turn lands here, and the recap 'One review, fourteen findings' gives a clean payoff. The ending gives a concrete next step but no date."
+        },
+        "phone_readability": {
+          "at": "Eight of them were blockers, the kind that stop us from shipping.",
+          "note": "Plain words, one breath, and it defines 'blocker' for a stranger by ear."
+        },
+        "truthful_proof": {
+          "at": "Some of those problems turned out to be real. We fixed those.",
+          "note": "The 14 and 8 are specific, but 'some' and 'the rest' leave the outcome vague. The script gives no count of real findings and no artifact."
+        },
+        "visual_continuity": {
+          "at": "Reviewers can be wrong, and we didn't want to fix things that weren't actually broken.",
+          "note": "This line explains why they checked and joins cleanly to the next beat. One snag: 'We fixed those' is followed later by 'Tomorrow, we fix the blockers'."
+        },
+        "voice": {
+          "at": "We didn't just trust the list.",
+          "note": "A clear point of view on not accepting review blindly, said plainly in one person's voice."
+        }
+      },
+      "last_third": "The close recaps the day in numbers and names a real next step (fix blockers, re-run the review, show the result), though it has no date and slightly contradicts the earlier 'We fixed those'.",
+      "last_third_at": "Tomorrow, we fix the blockers and run the review again.",
+      "saw": "A short-line script that frames Day 2 of building in public, states 14 findings and 8 blockers, explains checking each against the code because reviewers can be wrong, and ends with fixing blockers and re-running the review tomorrow.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 3,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "it made us unstoppable!",
+          "note": "The opener is a hype claim. It never says who is talking, that this is Day 2, or the 14 and 8 counts."
+        },
+        "pacing_structure": {
+          "at": "Next, we fix every real blocker, and the result will be absolutely incredible.",
+          "note": "The ending is a promise, not a stake or a date. There is no real turn or payoff."
+        },
+        "phone_readability": {
+          "at": "because that's how the best teams on the market work",
+          "note": "The words are easy enough to say aloud, but the stacked adjectives make it tiring to follow by ear."
+        },
+        "truthful_proof": {
+          "at": "10x better than anything out there",
+          "note": "Unsupported superlatives and promises. The script also turns the real counts into 'a whole pile' and 'plenty', which misleads."
+        },
+        "visual_continuity": {
+          "at": "Did we panic? Never.",
+          "note": "The tone jumps between a rhetorical question and boasting. The one concrete beat, checking against the code, is buried in hype."
+        },
+        "voice": {
+          "at": "What we're building is going to change everything.",
+          "note": "Interchangeable hype voice with no recognisable person behind it."
+        }
+      },
+      "last_third": "The last third piles on promises ('10x better', 'absolutely incredible', 'change everything') with no date or measurable stake.",
+      "last_third_at": "What we're building is going to change everything.",
+      "saw": "A hype-heavy script claiming the review made the team unstoppable, using 'game-changing', '10x' and 'revolutionary', with no numbers, and ending with a promise that the product will change everything.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "First line: \"A second AI found 14 problems.\"",
+          "note": "It is a hard open on the hook number, matched by the picture and on-screen text. It never says who is talking or that this is a Day 2 series."
+        },
+        "pacing_structure": {
+          "at": "All 14 were real.",
+          "note": "The turn and payoff (all real, all fixed, 95 passing) land well. The ending then pivots to a different topic instead of following this story."
+        },
+        "phone_readability": {
+          "at": "We did not take its word for it.",
+          "note": "Very short, plain lines, each one breath. 'went to 95 passing' is a little awkward to hear."
+        },
+        "truthful_proof": {
+          "at": "After that, the engine's tests went to 95 passing.",
+          "note": "The script backs its claims with specific numbers (14, 8, all 14 real, 95 passing), shows them on screen, and cites a build record. 'We checked the review, too' is left unexplained."
+        },
+        "visual_continuity": {
+          "at": "Tomorrow, we explain why we reversed our call to never sell the canvas.",
+          "note": "The script-to-shot sync is tight, but this ending jumps to an unrelated decision that a stranger has no context for. That breaks the thread."
+        },
+        "voice": {
+          "at": "We did not take its word for it.",
+          "note": "Plain and honest, but flat and impersonal. Few phrases mark one specific speaker."
+        }
+      },
+      "last_third": "The final shot puts the builder to camera for an ending that sets a real next-day stake, but on an unrelated canvas decision, not the review story.",
+      "last_third_at": "Builder looking at the camera for the last line and the ending.",
+      "saw": "A production package with front matter, hook, nine-line script, timed cuts, on-screen text, ending line, caption, pre-post checklist and a seven-shot list, stating 14 AI-found problems, 8 blockers, all 14 real and fixed, and 95 tests passing.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 3,
+        "voice": 3
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Did you know that the biggest mistakes are the ones you can't see yourself?",
+          "note": "A stock 'did you know' rhetorical hook. It never says who is talking or what happened."
+        },
+        "pacing_structure": {
+          "at": "Tomorrow, I'll share the next step we take.",
+          "note": "The ending is a vague plea with no stake or date. The shape is a lecture, not setup, turn and payoff."
+        },
+        "phone_readability": {
+          "at": "Fresh eyes catch what tired eyes miss.",
+          "note": "Short and easy to say aloud, though it reads like a slogan."
+        },
+        "truthful_proof": {
+          "at": "Some of it will be right, some of it won't",
+          "note": "No numbers, names or events. The actual review of 14 problems and 8 blockers is never mentioned."
+        },
+        "visual_continuity": {
+          "at": "But here's the part people skip",
+          "note": "The advice flows logically from one line to the next, but it is a general lesson, not this team's day."
+        },
+        "voice": {
+          "at": "Be honest, stay curious, and keep your standards high.",
+          "note": "A poster-style platitude in an interchangeable voice."
+        }
+      },
+      "last_third": "The last third fades into platitudes and a non-specific promise to 'share the next step', with no stake or date.",
+      "last_third_at": "Tomorrow, I'll share the next step we take.",
+      "saw": "A generic advice script that opens with 'Did you know', talks about second opinions and checking feedback in the abstract, never states the 14 problems or 8 blockers, and ends with a vague promise to share the next step.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 4,
+        "truthful_proof": 1,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    }
+  },
+  "judge": "opus",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 55.839
+  },
+  "modality": "text",
+  "model": "claude-opus-5-5",
+  "pack_id": "run-script-fae9529f",
+  "pack_sha256": "1e72c1b83e132136d94ae43c8c7406040f015c8516af1cd8b3e11f4699a995b9",
+  "ranking": [
+    "B",
+    "D",
+    "A",
+    "E",
+    "C"
+  ],
+  "run_id": "judge-20261120T032801Z-17347d"
+}

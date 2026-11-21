@@ -1,0 +1,24 @@
+{
+  "id": "warm-referral-1",
+  "kind": "warm",
+  "segment": "warm-referral",
+  "step": 1,
+  "recipient_ref": "ref:fixture-warm-1",
+  "to": "sam.rivera@recipient.invalid",
+  "from_name": "Devin Wiggins",
+  "from_addr": "devin@zerosumsolutions.com",
+  "subject": "Devin from the Eastside makers market: one question",
+  "date": "2026-11-19T09:00:00+00:00",
+  "body": [
+    "Hi Sam,",
+    "We sat next to each other at the Eastside makers market last spring, so I'm writing to you first.",
+    "We're three friends building a company in public. We think small businesses can run on agents, so they get found, booked and followed up without hiring anyone.",
+    "We build your site, portfolio and booking, and set you up to be found by AI assistants. We have no result to cite yet. I'm not selling you anything in this note.",
+    "Do you know one person starting a business who might want this built for them?"
+  ],
+  "relationship": {
+    "ref": "rel:fixture-warm-1",
+    "text": "We sat next to each other at the Eastside makers market last spring"
+  },
+  "fixture": true
+}

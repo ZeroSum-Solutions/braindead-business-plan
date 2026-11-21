@@ -1,0 +1,232 @@
+{
+  "day": 5,
+  "merged": {
+    "accepted": [
+      {
+        "applied_text": "So we doubt a title tells the whole story.",
+        "finding": "f3",
+        "from": "sol"
+      },
+      {
+        "applied_text": "Phone close-up of the saved lines: show the totals of 59 titles and 22 first description lines, then scroll through a few readable lines with creator, channel and product names hidden.",
+        "finding": "f5",
+        "from": "sol"
+      },
+      {
+        "applied_text": "We scanned public short-video channels for outliers.",
+        "finding": "f1",
+        "from": "carbon"
+      },
+      {
+        "applied_text": "When you tap a short video, what pulls you in first: the title or the first words out loud?",
+        "finding": "f3",
+        "from": "carbon"
+      },
+      {
+        "applied_text": "Phone close-up of the laptop screen scrolling the outlier list slowly, with the count of 59 visible.",
+        "finding": "f4",
+        "from": "carbon"
+      }
+    ],
+    "merged_by": "claude-opus-5-5",
+    "reason": "The hook and the ending type stay. The edits remove spoken jargon and an overclaiming closing line, move the question back to the title-versus-spoken tension, and make the shots filmable and legible without adding any fact.",
+    "rejected": [
+      {
+        "finding": "f1",
+        "from": "sol",
+        "reason": "The sheet supports the hook: 81 saved lines and 'never to copy' are both stated, so the hook-keep rule applies. The fix also drops the number and says 'titles' when 22 of the lines are description lines."
+      },
+      {
+        "finding": "f2",
+        "from": "sol",
+        "reason": "The sheet states the gap as what anyone says out loud. 'Spoken openings' narrows it to a detail the sheet does not contain."
+      },
+      {
+        "finding": "f4",
+        "from": "sol",
+        "reason": "Carbon f3 fixes the same issue and keeps the sheet's own 'out loud' wording. The phrase 'spoken opening' is not in the sheet, and the question is vague for a stranger."
+      },
+      {
+        "finding": "f2",
+        "from": "carbon",
+        "reason": "The hook-keep rule allows a change only when the hook is unsupported, and 81 saved lines is supported. The next lines and the 0:16 text say what the lines are."
+      }
+    ]
+  },
+  "reviewers": {
+    "carbon": {
+      "claims_checked": [
+        {
+          "claim": "Saving 81 lines, copying zero.",
+          "supported_by": "E02"
+        },
+        {
+          "claim": "We're three friends building a company in public, one video a day.",
+          "supported_by": "none"
+        },
+        {
+          "claim": "Our intel step scanned public short-video channels for outliers.",
+          "supported_by": "E02"
+        },
+        {
+          "claim": "An outlier is a video that beat its own channel's median upload.",
+          "supported_by": "E02"
+        },
+        {
+          "claim": "The first run found 59.",
+          "supported_by": "E02"
+        },
+        {
+          "claim": "We kept their lines as shapes to study, never to copy.",
+          "supported_by": "E02"
+        },
+        {
+          "claim": "They're titles and description lines.",
+          "supported_by": "E02"
+        },
+        {
+          "claim": "We haven't checked what anyone says out loud.",
+          "supported_by": "E02"
+        },
+        {
+          "claim": "59 titles + 22 first description lines",
+          "supported_by": "E02"
+        },
+        {
+          "claim": "Day 5",
+          "supported_by": "none"
+        }
+      ],
+      "family": "google",
+      "findings": [
+        {
+          "fix": "We scanned public short-video channels for outliers.",
+          "id": "f1",
+          "problem": "\"Our intel step\" is internal pipeline jargon, which breaks the house rule to speak like a person with no internal jargon and will lose an everyday stranger.",
+          "quote": "Our intel step scanned public short-video channels for outliers.",
+          "severity": "warn"
+        },
+        {
+          "fix": "Saving 81 video lines, copying zero.",
+          "id": "f2",
+          "problem": "In the first 3 seconds, an everyday stranger does not know what \"81 lines\" refers to (code, copy, lyrics), so the hook feels abstract over a laptop close-up.",
+          "quote": "Saving 81 lines, copying zero.",
+          "severity": "warn"
+        },
+        {
+          "fix": "When you tap a short video, what pulls you in first: the title or the first words out loud?",
+          "id": "f3",
+          "problem": "\"First description line\" sounds like a data field rather than normal speech, and most viewers do not check description lines on short videos; the question also drops the stronger tension the script just raised (titles vs. spoken openings).",
+          "quote": "On another channel, what do you check first: the title or the first description line?",
+          "severity": "warn"
+        },
+        {
+          "fix": "2. Phone close-up of the laptop screen scrolling the outlier list slowly, with the count of 59 visible (and film Shot 4 face-to-camera at the desk instead of over-the-shoulder).",
+          "id": "f4",
+          "problem": "Calling Shots 2, 3, and 5 \"screen capture\" conflicts with filming the whole cut sheet on a phone in one session (and with the framing note \"Laptop screen fills the frame\"), and 30 seconds of screen-only footage plus an over-the-shoulder shot leaves no visible human face for a stranger to like.",
+          "quote": "2. Screen capture of the outlier list scrolling slowly, with the count of 59 visible.",
+          "severity": "warn"
+        }
+      ],
+      "model": "gemini-4-neon-medium",
+      "verdict": "revise"
+    },
+    "sol": {
+      "claims_checked": [
+        {
+          "claim": "81 lines were saved.",
+          "supported_by": "E02"
+        },
+        {
+          "claim": "Copying zero.",
+          "supported_by": "none"
+        },
+        {
+          "claim": "We're three friends building a company in public, one video a day.",
+          "supported_by": "none"
+        },
+        {
+          "claim": "The intel step scanned public short-video channels for outliers.",
+          "supported_by": "E02"
+        },
+        {
+          "claim": "An outlier beat its own channel's median upload.",
+          "supported_by": "E02"
+        },
+        {
+          "claim": "The first run found 59 outliers.",
+          "supported_by": "E02"
+        },
+        {
+          "claim": "The lines were saved as shapes to study, never to copy.",
+          "supported_by": "E02"
+        },
+        {
+          "claim": "The saved material consists of titles and description lines.",
+          "supported_by": "E02"
+        },
+        {
+          "claim": "The saved lines include 59 titles and 22 first description lines.",
+          "supported_by": "E02"
+        },
+        {
+          "claim": "Spoken openings have not been checked.",
+          "supported_by": "E02"
+        },
+        {
+          "claim": "Nobody has checked anything anyone says out loud.",
+          "supported_by": "none"
+        },
+        {
+          "claim": "A title may not tell the whole story.",
+          "supported_by": "none"
+        },
+        {
+          "claim": "You can study what works on other channels without copying anyone.",
+          "supported_by": "none"
+        }
+      ],
+      "family": "openai",
+      "findings": [
+        {
+          "fix": "We saved these titles to study their shape.",
+          "id": "f1",
+          "problem": "The count lacks context for a stranger, and 'copying zero' turns a stated intention into an unverified result. Saving titles verbatim also makes the wording confusing. Replace both hook text and speech.",
+          "quote": "Saving 81 lines, copying zero",
+          "severity": "warn"
+        },
+        {
+          "fix": "We haven't checked the spoken openings.",
+          "id": "f2",
+          "problem": "The evidence covers unchecked spoken openings, not everything anyone says.",
+          "quote": "We haven't checked what anyone says out loud.",
+          "severity": "warn"
+        },
+        {
+          "fix": "So we're studying titles, with the spoken openings still unchecked.",
+          "id": "f3",
+          "problem": "The closing lesson claims more than this run establishes. Together with the separate ending, the cut approaches 150 spoken words in 38 seconds. Shorten this section and keep the conclusion tied to the actual limitation.",
+          "quote": "So we doubt a title tells the whole story.\nYou can still study what works on other channels without copying anyone.",
+          "severity": "warn"
+        },
+        {
+          "fix": "What would you check against the spoken opening?",
+          "id": "f4",
+          "problem": "This is a real question, but it drops the spoken-opening limitation and forces a choice between two metadata fields. Its length also crowds the final five seconds.",
+          "quote": "On another channel, what do you check first: the title or the first description line?",
+          "severity": "warn"
+        },
+        {
+          "fix": "Film the laptop vertically: show the totals, then scroll through a few readable lines with creator, channel and product names hidden.",
+          "id": "f5",
+          "problem": "All 81 lines cannot be legible at once in a vertical phone frame. The desk setup is filmable in one session, but this shot needs a summary and a small sample.",
+          "quote": "Screen capture of the saved lines list, with the 59 titles and 22 first description lines visible.",
+          "severity": "warn"
+        }
+      ],
+      "model": "gpt-6.1-sol",
+      "verdict": "revise"
+    }
+  },
+  "version": 1
+}

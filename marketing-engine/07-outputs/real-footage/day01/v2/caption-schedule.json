@@ -1,0 +1,258 @@
+{
+  "chunks": [
+    {
+      "first_s": 0.137,
+      "i": 0,
+      "in_s": 0.077,
+      "last_e": 1.467,
+      "late_by": 0.0,
+      "nominal_in": 0.077,
+      "out_e": 1.607,
+      "out_s": 1.467,
+      "text": "Oh my gosh, that"
+    },
+    {
+      "first_s": 1.667,
+      "i": 1,
+      "in_s": 1.607,
+      "last_e": 2.028,
+      "late_by": 0.0,
+      "nominal_in": 1.607,
+      "out_e": 2.168,
+      "out_s": 2.028,
+      "text": "was..."
+    },
+    {
+      "first_s": 2.228,
+      "i": 2,
+      "in_s": 2.168,
+      "last_e": 2.747,
+      "late_by": 0.0,
+      "nominal_in": 2.168,
+      "out_e": 2.887,
+      "out_s": 2.747,
+      "text": "Terrible."
+    },
+    {
+      "first_s": 2.947,
+      "i": 3,
+      "in_s": 2.887,
+      "last_e": 4.007,
+      "late_by": 0.0,
+      "nominal_in": 2.887,
+      "out_e": 4.66,
+      "out_s": 4.52,
+      "text": "58 days to"
+    },
+    {
+      "first_s": 4.72,
+      "i": 4,
+      "in_s": 4.66,
+      "last_e": 5.64,
+      "late_by": 0.0,
+      "nominal_in": 4.66,
+      "out_e": 5.78,
+      "out_s": 5.64,
+      "text": "build a company that"
+    },
+    {
+      "first_s": 5.72,
+      "i": 5,
+      "in_s": 5.78,
+      "last_e": 6.9,
+      "late_by": 0.12,
+      "nominal_in": 5.66,
+      "out_e": 7.04,
+      "out_s": 6.9,
+      "text": "lets anyone build a"
+    },
+    {
+      "first_s": 6.9,
+      "i": 6,
+      "in_s": 7.04,
+      "last_e": 7.953,
+      "late_by": 0.2,
+      "nominal_in": 6.84,
+      "out_e": 8.093,
+      "out_s": 7.953,
+      "text": "business from nothing."
+    },
+    {
+      "first_s": 8.153,
+      "i": 7,
+      "in_s": 8.093,
+      "last_e": 8.813,
+      "late_by": 0.0,
+      "nominal_in": 8.093,
+      "out_e": 8.953,
+      "out_s": 8.813,
+      "text": "I'm not really good"
+    },
+    {
+      "first_s": 8.873,
+      "i": 8,
+      "in_s": 8.953,
+      "last_e": 9.333,
+      "late_by": 0.14,
+      "nominal_in": 8.813,
+      "out_e": 9.873,
+      "out_s": 9.733,
+      "text": "at calls."
+    },
+    {
+      "first_s": 9.933,
+      "i": 9,
+      "in_s": 9.873,
+      "last_e": 11.733,
+      "late_by": 0.0,
+      "nominal_in": 9.873,
+      "out_e": 12.127,
+      "out_s": 11.987,
+      "text": "I'm worse in person."
+    },
+    {
+      "first_s": 12.187,
+      "i": 10,
+      "in_s": 12.127,
+      "last_e": 13.463,
+      "late_by": 0.0,
+      "nominal_in": 12.127,
+      "out_e": 13.913,
+      "out_s": 13.773,
+      "text": "Man, wish me luck."
+    },
+    {
+      "first_s": 13.973,
+      "i": 11,
+      "in_s": 13.913,
+      "last_e": 14.793,
+      "late_by": 0.0,
+      "nominal_in": 13.913,
+      "out_e": 14.933,
+      "out_s": 14.793,
+      "text": "Oh, man, I need"
+    },
+    {
+      "first_s": 14.873,
+      "i": 12,
+      "in_s": 14.933,
+      "last_e": 15.033,
+      "late_by": 0.12,
+      "nominal_in": 14.813,
+      "out_e": 15.173,
+      "out_s": 15.033,
+      "text": "help."
+    },
+    {
+      "first_s": 15.233,
+      "i": 13,
+      "in_s": 15.173,
+      "last_e": 16.113,
+      "late_by": 0.0,
+      "nominal_in": 15.173,
+      "out_e": 16.253,
+      "out_s": 16.113,
+      "text": "I need some professional"
+    },
+    {
+      "first_s": 16.313,
+      "i": 14,
+      "in_s": 16.253,
+      "last_e": 17.033,
+      "late_by": 0.0,
+      "nominal_in": 16.253,
+      "out_e": 17.173,
+      "out_s": 17.033,
+      "text": "help, probably."
+    },
+    {
+      "first_s": 17.233,
+      "i": 15,
+      "in_s": 17.173,
+      "last_e": 18.053,
+      "late_by": 0.0,
+      "nominal_in": 17.173,
+      "out_e": 18.193,
+      "out_s": 18.053,
+      "text": "If this happens, it's"
+    },
+    {
+      "first_s": 18.073,
+      "i": 16,
+      "in_s": 18.193,
+      "last_e": 18.513,
+      "late_by": 0.18,
+      "nominal_in": 18.013,
+      "out_e": 18.653,
+      "out_s": 18.513,
+      "text": "gonna be a miracle,"
+    },
+    {
+      "first_s": 18.713,
+      "i": 17,
+      "in_s": 18.653,
+      "last_e": 19.133,
+      "late_by": 0.0,
+      "nominal_in": 18.653,
+      "out_e": 19.447,
+      "out_s": 19.307,
+      "text": "basically."
+    },
+    {
+      "first_s": 19.507,
+      "i": 18,
+      "in_s": 19.447,
+      "last_e": 21.127,
+      "late_by": 0.0,
+      "nominal_in": 19.447,
+      "out_e": 21.267,
+      "out_s": 21.127,
+      "text": "But, yeah, we'll see."
+    },
+    {
+      "first_s": 21.327,
+      "i": 19,
+      "in_s": 21.267,
+      "last_e": 21.907,
+      "late_by": 0.0,
+      "nominal_in": 21.267,
+      "out_e": 22.047,
+      "out_s": 21.907,
+      "text": "We'll see."
+    },
+    {
+      "first_s": 22.107,
+      "i": 20,
+      "in_s": 22.047,
+      "last_e": 22.747,
+      "late_by": 0.0,
+      "nominal_in": 22.047,
+      "out_e": 22.887,
+      "out_s": 22.747,
+      "text": "You want to direct"
+    },
+    {
+      "first_s": 22.947,
+      "i": 21,
+      "in_s": 22.887,
+      "last_e": 24.547,
+      "late_by": 0.0,
+      "nominal_in": 22.887,
+      "out_e": 24.687,
+      "out_s": 24.547,
+      "text": "our social media campaign?"
+    },
+    {
+      "first_s": 24.747,
+      "i": 22,
+      "in_s": 24.687,
+      "last_e": 25.367,
+      "late_by": 0.0,
+      "nominal_in": 24.687,
+      "out_e": null,
+      "out_s": null,
+      "text": "Yeah."
+    }
+  ],
+  "schema": "caption-schedule-v1"
+}

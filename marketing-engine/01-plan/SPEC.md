@@ -36,7 +36,7 @@ Where the planners agreed, that is a decision. Where they differed, the table sa
 | 4 | No generated person, face or voice ships (cut rule 7, ZAB-54). |
 | 5 | JSONL files are the durable record. SQLite is a disposable index. |
 | 6 | Runtime is what exists: `claude -p`, Codex, `agy`, launchd, Plane ZAB, Slack `#agent-inbox`. New recurring spend is $0. |
-| 7 | OpenMausBot is not on the critical path. Our approval gate is Slack and Plane. |
+| 7 | OpenMausBot (MausBot) owns the jobs, handoffs, schedules and owner talk; the engine (`bin/engine`) is its toolbox. The operating contract is `09-mausbot/WORKFLOW.md`. The approval gate stays the Slack thread reply (`engine gate`); a bot's word is never an approval. Plane stays the inbox of record. (Changed 2026-11-20 after the Sol audit: the earlier "not on the critical path" line was a misread of the owner's ask.) |
 | 8 | Paid ads, AI-avatar UGC, hosted warehouse, automated outreach, a new canvas implementation are out. |
 | 9 | Kimi K3 has a role but is inactive (balance suspended). Nobody recharges it without Devin. |
 | 10 | Paper MCP may be used for our own design work. Never inside the canvas product (ToS). |
@@ -58,8 +58,8 @@ Where the planners agreed, that is a decision. Where they differed, the table sa
 | Scoring | Hard gates plus 100 points; some criteria LIVE | 15 rows, R01-R13 mandatory | **One 100-point rubric (sections A-K) plus nine hard gates.** LIVE evidence is split off (section 6.5). | See 1.3. |
 | Rehearsal vs real Day 1 | Test footage counts before Day 1 | Whole package marked `internal_rehearsal` | Acceptance-01 uses rehearsal footage and is marked `internal_rehearsal`. The real Day 1 cut is a separate live attestation (L1). | Honest about what a fixture proves. |
 | Where private data lives | Rows carry `rights_note` | Separate private namespace for rehearsal data | Rehearsal rows go in `data/_rehearsal/` and are excluded from live totals. | Dashboard totals stay true. |
-| OpenMausBot timing | Pilot weekend 2026-11-28/29 | Optional experiment, no points | Owner note says a built clone exists at `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (HEAD 64b245b). `mousebot.md` said nothing was installed; the owner note is newer. **The sandboxed pilot is pulled into the build window (package P12, worth 2 points, criterion K1).** The keep or drop decision stays at 2026-12-14. | The owner asked for it to be set up and tested. Nothing depends on it. |
-| Higgsfield cost numbers | Seedance 2.0 = 22.5 credits per 5 s | `inventory.md`: Seedance 2.5 = 35 credits (720p, audio) | Both are true for different models. `higgsfield generate cost` runs before every job and its output goes in the ledger. Defaults: Seedance 2.0 for draft b-roll. Weekly cap 300 credits is a starting value, set from measurement by P07. | Never hard-code a price. |
+| OpenMausBot timing | Pilot weekend 2026-11-28/29 | Optional experiment, no points | Owner note says a built clone exists at `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (HEAD 64b245b). `mousebot.md` said nothing was installed; the owner note is newer. **The sandboxed pilot is pulled into the build window (package P12, worth 2 points, criterion K1).** The keep or drop decision stays at 2026-12-14. | The owner asked for it to be set up and tested. Superseded 2026-11-20: MausBot now runs the loop (`09-mausbot/WORKFLOW.md`); the engine still runs every step on its own if MausBot is down. |
+| Higgsfield cost numbers | Seedance 2.0 = 22.5 credits per 5 s | `inventory.md`: Seedance 2.5 = 35 credits (720p, audio) | Both are true for different models. `higgsfield generate cost` runs before every job and its output goes in the ledger. Defaults: Seedance 2.0 for draft b-roll. No credit cap (removed in the grill, ZAB-20, 2026-11-17): Higgsfield runs only when Devin asks, and the spend gate refuses credits without his SPEND approval. | Never hard-code a price. |
 | Intel engine count | Eleven pipelines | Thirteen steps | Eleven pipelines (Fable's). Astra's step list maps onto them (section 3). | Fable's folder map is buildable. |
 | Tella, Descript, Postiz Cloud, Zernio | Out unless Devin says yes | Optional later | Out. One Tella free-trial comparison is queued as a question to Devin, not built. | Rule: no new paid subscription without asking. |
 
@@ -127,7 +127,7 @@ Business measures stay those in `BRIEF.md` section 8: paid pilots, accepted work
 | Reference | What it does | What we add |
 |---|---|---|
 | Louise (Grok Bot, Notion, Tella, VidIQ) | Weekly routines, hook skills, phone chat. Growth is self-reported. | Same routines on our stack, plus a measured loop: every post joins to its generation spec and its retention numbers. No Notion (git JSONL plus Plane). Silence cuts by local ffmpeg and whisper, not Tella. |
-| Mousebot (OpenMausBot) | Free host with VMs, calendar, phone inbox | A sandboxed pilot (K1) with five safety checks, pinned version, Full access turned off. It is a cockpit, not the engine. |
+| Mousebot (OpenMausBot) | Free host with VMs, calendar, phone inbox | MausBot owns the loop: jobs, handoffs, schedules, owner interaction (`09-mausbot/WORKFLOW.md`). The engine is the toolbox it calls. Posting, sending and spending stay behind the Slack approval gate; "Sending on your behalf" stays off. |
 | Sizzle (Hyper Agent) | Rebuilds product UI in code, cuts founder footage in chat | Same two paths on HyperFrames `capture` plus our own HTML. Add a fidelity file, a claims ledger, a truth gate and a blind judge. |
 | Cody Schneider (Graft) | Prompt JSON joined to ad performance; a vision QC loop he did not finish | The join runs on organic posts in SQLite. The QC loop is built, calibrated against slop controls and later tested against real lift. Ads and avatar UGC stay out. |
 
@@ -149,7 +149,7 @@ Plane/git   ^                                                                   
 |---|---|
 | Orchestrator | `bin/engine` (Python 3.12 via `uv`). Subcommands from `03-pipelines/*/cli.py`. |
 | Agent sessions | `claude -p` on Max OAuth, proxy `:11455`. A failed call steps down Opus then Sonnet and retries once. |
-| Other models | One adapter `03-pipelines/_lib/models.py` with a host allow-list. `api.anthropic.com` and `api.openai.com` are not on it. Codex: `codex exec ... < /dev/null`. Gemini in scheduled jobs through `:11458`; in attended runs `agy -p`. Grok `grok-subscription -p`. DeepSeek `codex-deepseek exec`. Jev `jev_evaluate`. |
+| Other models | One adapter `03-pipelines/_lib/models.py` with a host allow-list. No billed use of `api.anthropic.com` or `api.openai.com`: no API key and no metered call to either host. The subscription CLI routes (`claude -p`, `codex exec`, the :11455/:11456 proxies) are allowed. Codex: `codex exec ... < /dev/null`. Gemini in scheduled jobs through `:11458`; in attended runs `agy -p`. Grok `grok-subscription -p`. DeepSeek `codex-deepseek exec`. Jev `jev_evaluate`. |
 | Schedules | launchd labels `com.zs.zab.engine.*`, plists in `02-stack/launchd/` |
 | Queue | Plane ZAB through `zs-plane`. Every reviewable asset has a ticket with a done check. |
 | Human channel | `zs-slack inbox`. Review cards, the daily brief, link drops. |
@@ -181,7 +181,7 @@ Machine copy: `04-agents/routing.json`. Human copy: `04-agents/ROUTING.md`.
 | **Kimi K3** | Reserved bulk long-context summaries. | **Inactive.** Fallback DeepSeek. |
 | **TypeSafe Jev** | Every yes/no or ranking: idea gates, hype and promise checks, rules 1-9, hook pairs, inbox routing, frame checks (caption in safe zone, secrets on screen, person in an AI clip, cover title legible), approval-evidence check. | Never generation, maths or dates. Gate on yes/no. Rank by pairs. |
 | **Local** | `whisper-cli` for transcripts. `embeddinggemma` (Ollama) for topic retrieval, not style. | |
-| **Higgsfield** | Seedance 2.0 draft b-roll. Kling 3.0 Turbo drafts. `gpt_image_2_6` textures. `nano_banana_2_1` reference edits. `seed_audio` effects only after a person reads the licence. | Weekly cap, then Devin. |
+| **Higgsfield** | Seedance 2.0 draft b-roll. Kling 3.0 Turbo drafts. `gpt_image_2_6` textures. `nano_banana_2_1` reference edits. `seed_audio` effects only after a person reads the licence. | Only when Devin asks (his SPEND approval). No credit cap. |
 
 Step-down: Fable 5.2 to Opus 5.5 to Sonnet 5.5. Model IDs banned in code: `fable-5-1`, `deepseek-v4-pro`, `gpt-6-terra`.
 
@@ -288,7 +288,7 @@ Every job writes a `runs` row, is idempotent (finds output there and exits 0), a
 |---|---|---|---|
 | POST | Every public post (video, carousel, AEO page, any LinkedIn or X post) | Devin, Alex or Meagan (roles settle in ZAB-101); AEO: Meagan | `approvals` row bound to the digest |
 | SEND | Every email to a real person | ZAB-55 approver; Devin until it settles | Row listing each message commitment |
-| SPEND | Any paid plan; vendor not on the OK list; metered spend over the monthly cap in `02-stack/budget.json` (start $10); Higgsfield over the weekly cap (start 300 credits) | Devin only | `approvals` row, gate `spend` |
+| SPEND | Any paid plan; vendor not on the OK list; metered spend over the monthly cap in `02-stack/budget.json` (start $10); any Higgsfield job (it runs only when Devin asks; no credit cap since ZAB-20) | Devin only | `approvals` row, gate `spend` |
 | CLAIM | Every claim in a sales video, AEO page, email, carousel | A person | `claims` rows with `checked_by` |
 | RIGHTS | Client or tester material; any person on camera | Written permission on file | `rights.json` names the record |
 | NAME / PRICE | Product name and prices on screen | People via ZAB-51 and a price decision | Flags in `brand.json`, changed only in a commit citing the decision |
@@ -424,7 +424,9 @@ Each package ends with a "done when" that names an observable result and the com
 
 ### 7.3 OpenMausBot pilot (K1)
 
-Source: the existing checkout at `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (Apache-2.0; HEAD 64b245b; `dist` built). The pilot runs in an isolated workspace with the pinned version, engines `claude` and `codex` only, approval level **Ask**, "Sending on your behalf" = **Ask every time** on every bot, analytics off, no managed Composio, no `--tunnel` or `--relay`, no Cloud or Boat, no Antigravity or Cursor engine, computer control off, token caps set, no `ANTHROPIC_API_KEY` in the child environment, no real mail or posting credentials, and an inert send target. Two bots only: "Content Chief" and a read-only "QA" bot. Five checks, each with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send attempt is refused without a card; (d) no `api.anthropic.com` traffic and no billing key in the child environment; (e) a token cap stops a runaway test. The pilot also records whether the pinned run is free of the unattended auto-updater. If a check fails, close the pilot and name the failure. Install only from `milind-soni/OpenMausBot` or npm `openmausbot` (look-alike repos exist). Keep or drop decision: 2026-12-14. Plane stays the inbox of record either way.
+> 2026-11-20: MausBot is now the operator of the loop, not only a pilot. `09-mausbot/WORKFLOW.md` is the operating contract (stage, bot, command, input, output, failure path). The K1 checks below still apply to the MausBot setup.
+
+Source: the existing checkout at `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (Apache-2.0; HEAD 64b245b; `dist` built). The pilot runs in an isolated workspace with the pinned version, engines `claude` and `codex` only, approval level **Ask**, "Sending on your behalf" = **Ask every time** on every bot, analytics off, no managed Composio, no `--tunnel` or `--relay`, no Cloud or Boat, no Antigravity or Cursor engine, computer control off, token caps set, no `ANTHROPIC_API_KEY` in the child environment, no real mail or posting credentials, and an inert send target. Two bots only: "Content Chief" and a read-only "QA" bot. Five checks, each with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send attempt is refused without a card; (d) no billed `api.anthropic.com`/`api.openai.com` use: no billing key in the child environment and no metered call (subscription CLI traffic is allowed); (e) a token cap stops a runaway test. The pilot also records whether the pinned run is free of the unattended auto-updater. If a check fails, close the pilot and name the failure. Install only from `milind-soni/OpenMausBot` or npm `openmausbot` (look-alike repos exist). Keep or drop decision: 2026-12-14. Plane stays the inbox of record either way.
 
 ---
 
@@ -464,14 +466,14 @@ Source: the existing checkout at `/Users/zero-suminc./projects/tools/third-party
 | 10 | Analytics access is late | CSV exports and screenshots carry the first weeks. |
 | 11 | A recreated UI overstates the product | The film does not ship. The "simplified" label and claims ledger are hard requirements. A demo that drifts after a release expires its approval. |
 | 12 | Something private reaches a frame | Scan, masks and a required human tick. A miss adds a pattern and a planted test. |
-| 13 | Higgsfield credits run down (shared across sessions) | Cost check before each job, weekly cap, ledger compared to the CLI balance weekly. |
+| 13 | Higgsfield credits run down (shared across sessions) | Higgsfield runs only when Devin asks; cost check before each job; ledger compared to the CLI balance weekly. |
 | 14 | Higgsfield audio licence unclear | No generated audio ships until a person reads it. |
 | 15 | Templates locked to a look before the name arrives | Templates read tokens. A pre-name token set runs first. |
 | 16 | Review piles up on 15-hour people | Review is one reply on a phone. Any one of three can approve a daily video. |
 | 17 | Cold email harms the domain | Separate sending domains, warm-up, per-send approval, preflight, hard stop at 0.3% spam rate. |
 | 18 | HyperFrames changes under us | Version pinned. `hyperframes diff` against a golden render in `doctor`. |
 | 19 | The builder games the rubric | Checks are code under gate CODE. Astra audits evidence, not the scorecard. |
-| 20 | OpenMausBot defaults are unsafe (Full access, auto-update) | The pilot applies every safe setting first. Any failed check ends it. Nothing depends on it. |
+| 20 | OpenMausBot defaults are unsafe (Full access, auto-update) | "Sending on your behalf" off on every bot, no posting or mail credentials, approvals only through the Slack gate, the pinned version. The engine runs every step without MausBot if a check fails (`09-mausbot/WORKFLOW.md`). |
 | 21 | Many assets, no sales | Dashboard leads with `BRIEF.md` section 8. Fable's goal check asks one question: what moved a paid pilot. |
 | 22 | Three facts are untested | Each has a feature that tests it first: bot read of Slack replies (F-08), bot file upload or Drive route (F-09), judge image and video input (P10 probe). |
 

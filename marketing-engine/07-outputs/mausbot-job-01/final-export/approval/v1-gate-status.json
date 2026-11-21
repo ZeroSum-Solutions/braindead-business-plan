@@ -1,0 +1,18 @@
+{
+  "approvals": [],
+  "card": null,
+  "digest": "fdf7e057a96ece74faf13aa87ecc77d554681a8982baf0e6e6fabb48b6d01bed",
+  "found": true,
+  "is_latest": false,
+  "sink_counts": {
+    "blocked": 0,
+    "client_write": 0,
+    "handoff": 0,
+    "post": 0,
+    "refused": 0,
+    "send": 0,
+    "spend": 1,
+    "vendor_call": 0
+  },
+  "target_ref": "day01-real-footage-v1"
+}

@@ -1,0 +1,23 @@
+{
+  "block": "carousel-v1",
+  "purpose": "Six 1080x1350 carousel slides from one story beat. Slide 1 is a hook of 9 words or fewer, the last slide is a question, 30 words or fewer per slide, every text run 40 px or more.",
+  "canvas": "1080x1350",
+  "references": [
+    {
+      "url": "https://savee.com/devszerosum/boards/zs-agent-business-canvas-refs/",
+      "what_we_took": "The team's own board (BRIEF.md): near-black canvas, hairline rules, one violet accent, large serif display set against small mono capital labels",
+      "rights": "Team-curated Savee board; reference only, link the board, no media stored"
+    }
+  ],
+  "craft_sources": [
+    {
+      "name": "rise-motion skill (References, Idea, Style, Examine)",
+      "what_we_took": "Start from a real reference, then examine the render at the size it is seen"
+    },
+    {
+      "name": "motion-craft skill",
+      "what_we_took": "Restraint: one accent, no decoration that does not carry meaning"
+    }
+  ],
+  "notes": "Layouts: hook, rows, stats, tally, zero, question. Colours, fonts and radii come from 05-brand/brand.json through tokens.py; nothing is hard-coded. The 4:5 frame matches the platform grid crop of the 9:16 cover (y 285 to 1635)."
+}

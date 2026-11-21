@@ -1,0 +1,77 @@
+# Lexicon: words the speech-to-text model must spell right. One term per line; the captioner passes this file as the whisper initial prompt and the QC gate uses it to fix transcript errors in technical words. Add a term the moment a caption gets it wrong.
+Claude
+Claude Code
+Anthropic
+OpenAI
+Codex
+Gemini
+GPT
+Opus
+Sonnet
+Haiku
+agent
+agents
+subagent
+multi-agent
+orchestrator
+orchestration
+prompt
+context window
+token
+tokens
+LLM
+MCP
+API
+CLI
+repo
+repository
+commit
+branch
+merge
+pull request
+PR
+CI
+deploy
+deployment
+build
+bug
+refactor
+terminal
+localhost
+HyperFrames
+GSAP
+FFmpeg
+Whisper
+Higgsfield
+Seedance
+Plane
+Slack
+GitHub
+Supabase
+Vercel
+Next.js
+TypeScript
+JavaScript
+Python
+Node
+npm
+JSON
+HTML
+CSS
+SQL
+OAuth
+webhook
+endpoint
+Shopify
+Instagram
+TikTok
+Reels
+Edits
+build in public
+building in public
+Zero Sum
+ZeroSum
+Zero Sum Solutions
+Devin
+Alex
+Meagan

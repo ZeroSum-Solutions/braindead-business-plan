@@ -1,0 +1,222 @@
+{
+  "family": "google",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "This tiny habit is a total game-changer",
+          "note": "Misleading stock clickbait hook that promises a 'tiny habit' will change a team forever without naming who is speaking or what happened."
+        },
+        "pacing_structure": {
+          "at": "So tell me: what's the one habit that keeps your team on track?",
+          "note": "States the three practices in sentence two and then stalls in repetitive hype with no turn or payoff before ending on a stock engagement question at roughly half the requested 85 seconds."
+        },
+        "phone_readability": {
+          "at": "We run one weekly review, a daily done, next, stuck note, and we log every decision the same day.",
+          "note": "Most sentences are short and easy to say in one breath, though cramming 'a daily done, next, stuck note' into a rapid list without unpacking the three terms blurs by ear."
+        },
+        "truthful_proof": {
+          "at": "It's the best way to run a team on the market. Revolutionary.",
+          "note": "Packs unsubstantiated superlatives ('game-changer', 'never lost', 'works like magic') with zero concrete evidence, directly violating the no-hype brief."
+        },
+        "visual_continuity": {
+          "at": "It's simple, it's powerful, and it works like magic. We're building in public",
+          "note": "No shot plan is included, six interchangeable boast sentences could be cut without a gap, and 'We're building in public' is bolted on abruptly near the end."
+        },
+        "voice": {
+          "at": "It's simple, it's powerful, and it works like magic.",
+          "note": "Reads like interchangeable infomercial ad-speak rather than a recognizable founder recounting real work."
+        }
+      },
+      "last_third": "Instead of landing on something specific and true, the closing lines pile on 'works like magic' and 'secret weapon', tack on 'building in public', and ask for 'the one habit' after listing three.",
+      "last_third_at": "We're building in public, and this is the secret weapon. So tell me: what's the one habit that keeps your team on track?",
+      "saw": "A single-paragraph spoken script of 94 words that names a weekly review, a daily done-next-stuck note, and same-day decision logging amid sweeping claims about team performance, ending with a question and no shot plan.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "How does a three-person team stay on track?",
+          "note": "Opens with a rhetorical question—capping Opening clarity at 2—and waits until the second and third sentences to say who is speaking."
+        },
+        "pacing_structure": {
+          "at": "None of this is fancy. It just keeps the three of us on the same page.",
+          "note": "Moves straight through a three-item list into a modest understatement and a stock closing question without a real turn, running around 45 seconds with no shot structure for an 85-second video."
+        },
+        "phone_readability": {
+          "at": "Every day, each of us writes a short note with three parts: what's done, what's next, and what's stuck.",
+          "note": "Plain, breathable spoken phrasing that cues 'three parts' before naming them for the listener's ear, with only a minor 'finished last week ... finish this week' echo earlier."
+        },
+        "truthful_proof": {
+          "at": "It just keeps the three of us on the same page.",
+          "note": "Paraphrases the brief's three habits in general habitual tense without pointing to a single real date, name, decision, or shot of the board or log to back up the claim."
+        },
+        "visual_continuity": {
+          "at": "Here's what we do. It's Day 8 of building our company in public.",
+          "note": "Holds a calm, even tone from weekly to daily to same-day habits, though dropping 'It's Day 8...' between 'Here's what we do.' and 'Every Monday' interrupts the join and there is no shot plan."
+        },
+        "voice": {
+          "at": "It takes a couple of minutes, and everyone can see where things stand.",
+          "note": "Clean and free of hype, yet phrased in completely interchangeable prose that any summary of the brief could produce."
+        }
+      },
+      "last_third": "Avoids a follow-or-share call to action and closes quietly, though both the understatement and the final question remain generic rather than anchored in a specific team moment.",
+      "last_third_at": "What's one habit that helps your team stay on track?",
+      "saw": "A six-paragraph spoken script of 117 words for Day 8 describing a three-person team's Monday review, three-part daily note, and same-day decision writing, ending with a question and no shot plan.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "How do three people stay aligned?",
+          "note": "Even paired with the laptop board shot, the spoken opener is a rhetorical question—capping Opening clarity at 2—delays who is talking to sentence two, and leaves 'Day 8' in YAML metadata only."
+        },
+        "pacing_structure": {
+          "at": "(beat) We doubted one meeting a week would be enough.",
+          "note": "Builds a clear setup, a real turn at saying no to Tuesday and doubting Monday alone would hold, a concise recap, and a genuine trade-off question, though Ending A vs B is still unpicked and 1:12–1:25 gives 13 seconds to one question."
+        },
+        "phone_readability": {
+          "at": "When a daily note gets missed, do you add a meeting to catch up, or fix the note and keep the one meeting?",
+          "note": "Body lines are crisp one-breath beats that separate 'What got done. / What's next. / And what's stuck.' cleanly by ear; only Ending B's 23-word three-clause question is slightly heavy in one breath."
+        },
+        "truthful_proof": {
+          "at": "On November 17th we sat down and set how we'd work together.",
+          "note": "Backs the workflow with a concrete date, a linked decisions.md file, the rejected Tuesday meeting, screen close-ups, and conditional endings, with only a minor slip into present-tense outcome phrasing before Ending A or B is locked."
+        },
+        "visual_continuity": {
+          "at": "(cut to the log) And when we decide something, we write it in the log that same day.",
+          "note": "Each beat follows causally from rejecting the Tuesday meeting to adding the daily note and cutting to the decision log, though choosing conditional Ending B would need a spoken bridge after 'while it's fresh'."
+        },
+        "voice": {
+          "at": "A Tuesday meeting was on the table too.",
+          "note": "Restrained, candid small-team storytelling ('We said no') that sounds lived-in rather than promotional, with the minor note that scripting collective 'we' for 'Devin or Alex only' softens individual specificity."
+        }
+      },
+      "last_third": "The final third holds the pre-post checklist and six-shot plan rather than fading into a call to action, requiring the speaker to pick conditional ending question A or B based on what truly happened since November 17th, though leaving that choice open pre-shoot.",
+      "last_third_at": "- Pick ending A or B based on how the weeks since November 17th actually went, and drop the other.",
+      "saw": "A production packet with YAML metadata, a visual hook, a spoken script about setting a three-person team's workflow on November 17th, timed cuts and on-screen text to 1:25, two conditional ending questions, a caption, a pre-post checklist, and a six-shot vertical shot list.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hey everyone, welcome to Day 8 of our build-in-public series!",
+          "note": "Throat-clearing vlog greeting that spends the entire first sentence welcoming viewers without telling a scrolling stranger who is speaking, what happened, or why to stay."
+        },
+        "pacing_structure": {
+          "at": "One, a Monday review where we look at the week ahead.",
+          "note": "Flat numbered list with no turn or payoff, running under 40 seconds and collapsing into a standard channel sign-off before an afterthought question."
+        },
+        "phone_readability": {
+          "at": "Two, a daily done, next, stuck note so everyone stays aligned.",
+          "note": "Short, plain sentences overall, with the specific defect that 'a daily done, next, stuck note' drops three unexplained labels together without pausing for an unfamiliar listener."
+        },
+        "truthful_proof": {
+          "at": "These habits help our team stay focused, aligned, and accountable.",
+          "note": "Reduces the workflow to bare numbered labels and asserts broad benefits ('so nothing gets lost', 'focused, aligned, and accountable') with no concrete event, example, or visual proof."
+        },
+        "visual_continuity": {
+          "at": "Thanks so much for watching, and we'll see you tomorrow for Day 9.",
+          "note": "Omits a shot plan, steps mechanically through 'One... Two... Three...', and breaks its own ending join by signing off for tomorrow and asking viewers to follow/share before tacking on a question."
+        },
+        "voice": {
+          "at": "If you found this helpful, follow along and share it with a friend.",
+          "note": "Combines numbered benefit bullets with interchangeable creator sign-off boilerplate, capping voice at 2."
+        }
+      },
+      "last_third": "Fades directly into a generic thank-you sign-off, Day 9 plug, and follow-and-share call to action before appending a stock question at the very end.",
+      "last_third_at": "If you found this helpful, follow along and share it with a friend.",
+      "saw": "A six-paragraph spoken script of 98 words welcoming viewers to Day 8, listing three numbered team habits, signing off with a Day 9 preview and a prompt to follow and share, and ending with a question and no shot plan.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Stop scrolling! Here is the truth nobody tells you",
+          "note": "Uses the literal stock hook 'Stop scrolling!' and clickbait tease while giving a stranger zero idea who is speaking or what specific event the video covers."
+        },
+        "pacing_structure": {
+          "at": "Try it with your own team and see what happens. What helps your team stay on track?",
+          "note": "Promises 'the truth nobody tells you' with no turn and no payoff, then urges viewers to 'Try it' without ever having described a specific habit to try."
+        },
+        "phone_readability": {
+          "at": "It is not about working harder, it is about working smarter.",
+          "note": "Stiff uncontracted phrasing ('Here is', 'It is') and nine consecutive abstract truisms give the listener's ear nothing concrete to hold onto."
+        },
+        "truthful_proof": {
+          "at": "Staying organized is the key to success, and consistency always wins in the long run.",
+          "note": "Omits every fact from the brief—no three-person team, Day 8, Monday review, or done-next-stuck note—in favor of sweeping, unsupported truisms."
+        },
+        "visual_continuity": {
+          "at": "Staying organized is the key to success, and consistency always wins in the long run. It is not about working harder, it is about working smarter.",
+          "note": "Has no shot plan and strings together standalone motivational clichés that could be reordered or deleted without leaving any logical gap."
+        },
+        "voice": {
+          "at": "Show up, stay focused, and keep communicating.",
+          "note": "Reads like an anonymous motivational poster with zero trace of a real founder, company, or point of view."
+        }
+      },
+      "last_third": "Fades into platitudes ('Small habits add up over time'), a vague 'Try it with your own team' call to action with no concrete referent, and a generic closing question.",
+      "last_third_at": "Try it with your own team and see what happens. What helps your team stay on track?",
+      "saw": "A single-paragraph spoken script of 108 words opening with 'Stop scrolling!', delivering general statements about team communication and consistency, and ending with a prompt to try it and a question, with no mention of Day 8 or a shot plan.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    }
+  },
+  "judge": "carbon",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 447.553
+  },
+  "modality": "text",
+  "model": "gemini-4-carbon-high",
+  "pack_id": "run-script-1eb61109",
+  "pack_sha256": "4f4aded45b7754f9ba815109d104b68d5850ee2eb81f791616f6fd1175f31bce",
+  "ranking": [
+    "C",
+    "B",
+    "D",
+    "A",
+    "E"
+  ],
+  "run_id": "judge-20261120T044214Z-919542"
+}

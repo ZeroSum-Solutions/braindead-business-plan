@@ -1,0 +1,14 @@
+{
+  "checked_at": "2026-11-20T06:52:20.752Z",
+  "example_id": "covers",
+  "failures": [
+    "the key stays sealed: no locked ballot from grok"
+  ],
+  "judges": {},
+  "pack": "08-audit/acceptance-01/blind/still/covers-r3/pack",
+  "pack_id": "run-still-49e5b823",
+  "passed": false,
+  "revision": 3,
+  "sealed": true,
+  "subject_id": "covers-r3"
+}

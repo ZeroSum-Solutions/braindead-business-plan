@@ -1,0 +1,222 @@
+{
+  "family": "google",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Videos that promise a concrete, hands-on result beat their channels' usual views this week",
+          "note": "Names the week, states the core pattern in what outperformed, and ties it to filming real work and answer-engine visibility, with only a slightly broad second clause about AI search drawing attention."
+        },
+        "pacing_structure": {
+          "at": "Starter Story. 40.2x its median (mixed pool): 168,372 views against 4,189.",
+          "note": "Opens every section with an actionable takeaway, puts the strongest quantitative item first, and sustains a tight three-part beat across all ten ideas, dipping only when two AEO items end in no action."
+        },
+        "phone_readability": {
+          "at": "Film: Screen recording of five real queries in Jasper",
+          "note": "Uses bold numbered leads and compact Angle, Film, and Why now sub-bullets that scan quickly on a phone, marred slightly by raw social handles in a few scraped link titles and lowercase signal tags."
+        },
+        "truthful_proof": {
+          "at": "12 Hacker News stories this week against 15 in the 3 weeks before (a weekly average of 5.0).",
+          "note": "Backs claims with checkable URLs, exact baselines, a dated site markup check, and candid caveats where Hacker News story counts substitute for actual search query volume."
+        },
+        "visual_continuity": {
+          "at": "Start with idea 1, the Jasper check, because it ties our own site to the fastest-rising term",
+          "note": "Follows the exact five-section brief order, ranks items by metric strength within sections, and threads earlier signals, outliers, and site checks into the ten video ideas, save for two Section 5 links not surfaced earlier."
+        },
+        "voice": {
+          "at": "For our site: No action for us yet: it touches no file or markup that we check.",
+          "note": "Section leads show plain, decisive judgment, but two AEO items drop into an automated rule-checker voice that dismisses a 40% search traffic drop report because no markup flag triggered."
+        }
+      },
+      "last_third": "The ranked video ideas remain specific, filmable, and tied to dated evidence right through idea 10, before a transparent methodology note trails off on an unapproved 26-creator watchlist status line.",
+      "last_third_at": "We give Fern 5.2 one real task from our backlog and show what it got right and wrong.",
+      "saw": "A dated five-section digest containing five YouTube outliers with view-to-median multiples, five multi-source news signals, five Hacker News rising keyword counts plus five YouTube search suggestions, three AI search news items checked against the team's live site markup, ten filmable video ideas with evidence links, and a methodology note.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "This week's digest brings together the most useful creator videos, market signals and search trends in one place.",
+          "note": "Uses a generic stock newsletter intro with three boilerplate benefit bullets and says nothing specific about what happened this week."
+        },
+        "pacing_structure": {
+          "at": "- Save time with curated research",
+          "note": "Pads the opening and closing with generic corporate filler and repeats the exact same placeholder sentence five or ten times per section with no hierarchy."
+        },
+        "phone_readability": {
+          "at": "1. Signal: [topic], reported by several independent sources this fortnight. Source: [links]",
+          "note": "Twenty-eight unbolded, copy-pasted bracket lines give a reader on a phone nothing distinct to scan or open."
+        },
+        "truthful_proof": {
+          "at": "1. Hook: [hook]. Why it worked: clear value and a strong opening for the viewer. Source: [link]",
+          "note": "Every hook, topic, search count, site change, video idea, and source link is an unfilled bracketed placeholder with zero verifiable facts."
+        },
+        "visual_continuity": {
+          "at": "1. Change: [description]. For our site: update the relevant page. Source: [link]",
+          "note": "Preserves only the five outer section headings while repeating identical placeholder text on every line inside each section, creating no ordering or thread across sections."
+        },
+        "voice": {
+          "at": "We remain committed to helping the team deliver consistent, high-quality content every day.",
+          "note": "Reads like stock corporate boilerplate wrapped around empty form slots with zero editorial judgment."
+        }
+      },
+      "last_third": "The final third repeats ten identical unfilled video-idea placeholder lines and closes with generic corporate thank-you copy asking the reader to pick an idea from an empty list.",
+      "last_third_at": "10. Idea: [title]. Footage to capture: [real footage]. Why this week: [reason]. Evidence: [link]",
+      "saw": "An unfilled wireframe template with a generic introduction, three value-proposition bullets, twenty-eight repeated bracketed placeholder lines across the five required headings, and a corporate sign-off.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 1,
+        "phone_readability": 1,
+        "truthful_proof": 1,
+        "visual_continuity": 1,
+        "voice": 1
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "In today's fast-paced world, the creators who win are the ones who pay attention to what is working around them.",
+          "note": "Opens with a stock cliche and describes the digest's general topic areas rather than stating what happened this week."
+        },
+        "pacing_structure": {
+          "at": "4. **Changes in AI search.** AI search tools are changing how pages are found and cited. The practical response is the same each time.",
+          "note": "Replaces the required 28-item ranked digest rhythm with five uniform coaching paragraphs of roughly equal weight."
+        },
+        "phone_readability": {
+          "at": "1. **Outlier videos.** Look at the videos in your space that did far better than the creator's usual work.",
+          "note": "Presents five multi-sentence prose paragraphs with no sub-items or tappable links, forcing a phone reader through dense blocks of general advice."
+        },
+        "truthful_proof": {
+          "at": "Note the counts behind each term and the direction they are moving.",
+          "note": "Tells the reader to record counts and save links while providing zero links, zero figures, and zero named examples anywhere in the text."
+        },
+        "visual_continuity": {
+          "at": "5. **Video ideas for the week.** Rank ideas by how much real footage you already have or can capture quickly.",
+          "note": "Walks through the five brief categories in order, but only as abstract process advice with no concrete signals or terms carried forward into ideas."
+        },
+        "voice": {
+          "at": "Copy the structure, never the words. Save each link so the team can return to it when planning.",
+          "note": "Uses calm, hype-free sentences, but offers generic evergreen advice rather than an editor's judgment on real weekly developments."
+        }
+      },
+      "last_third": "The closing video-ideas paragraph and editor's note give general advice and instruct the team to drop any item above without a working link, inadvertently disqualifying the entire piece.",
+      "last_third_at": "Before you film anything, make sure each item above has a link the whole team can open on a phone, and drop any item that does not.",
+      "saw": "A six-paragraph instructional essay that explains how a team should research outliers, signals, search terms, AI search changes, and video ideas, containing zero actual weekly items, counts, or links.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "# The Weekly Intel Digest: The Most Game-Changing Edition Yet",
+          "note": "Leads with banned hype words and self-promotional puffery while conveying no factual takeaway about what happened this week."
+        },
+        "pacing_structure": {
+          "at": "5. A tiny demo with massive payoff. Nothing else comes close.",
+          "note": "Repeats the same empty formula of a vague noun phrase followed by a superlative boast across all twenty-eight items without detail or genuine so-what."
+        },
+        "phone_readability": {
+          "at": "2. A close second is surging with huge momentum.",
+          "note": "Lines are short enough to fit on a phone screen, but lack bold leads, omit links, and say nothing concrete when scanned."
+        },
+        "truthful_proof": {
+          "at": "1. The top term is exploding and is the biggest opportunity this week.",
+          "note": "Contains zero source links, zero counts, and zero named creators, and does not even name the rising search terms it claims are exploding."
+        },
+        "visual_continuity": {
+          "at": "3. Record a day in the life of the team. Nothing builds trust faster.",
+          "note": "Keeps the five section headings in sequence, but fills the ten video ideas with generic evergreen vlogs untethered to specific signals or search terms."
+        },
+        "voice": {
+          "at": "4. Show the dashboard live, untouched. It is a revolutionary level of openness.",
+          "note": "Directly breaks the brief's ban on hype words on nearly every line with phrases like game-changing, revolutionary, unstoppable, and pure gold."
+        }
+      },
+      "last_third": "The final video ideas and closing sentence offer generic evergreen shoots padded with further superlatives and zero evidence links or week-specific reasons.",
+      "last_third_at": "Every one of these ideas is built to win, and together they make the strongest week of content we have ever planned.",
+      "saw": "A five-section list of unnamed outlier descriptions, broad claims, unnamed search-term superlatives, general AI search assertions, and ten generic video prompts written in promotional hype with zero links or numbers.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "This issue says that videos opening on a real result are doing best in our space",
+          "note": "Dates the issue and clearly states two takeaways and why they matter for a daily-posting team, with the defect that it echoes the prompt wording stiffly around generic claims."
+        },
+        "pacing_structure": {
+          "at": "1. Viewers ask for build logs more than tool reviews. [One](https://example.com/s1a)",
+          "note": "Follows the 5-5-5-3-10 item counts concisely without fluff, but lacks section-level takeaways, omits 'so what' on signals, and has no real data to justify item ranking."
+        },
+        "phone_readability": {
+          "at": "Shows the finished result first, then the build. [Source](https://example.com/v1)",
+          "note": "Keeps each item to a single short line, but omits bold leads and repeats '[opening line]' and '[Term one]: [count]' placeholders that blur together on a phone."
+        },
+        "truthful_proof": {
+          "at": "1. [Term one]: [count] searches a month. [Data](https://example.com/t1)",
+          "note": "Every link in the document points to a fake example.com URL, outlier hooks read '[opening line]', and all five search terms and counts remain unfilled placeholders."
+        },
+        "visual_continuity": {
+          "at": "6. A rising search term, answered. Capture our own search test. Fits term 1. [Evidence](https://example.com/i6)",
+          "note": "Maps each video idea back to an earlier item in sequence, but the slot-by-slot cross-referencing is mechanical and points back to unfilled placeholders like term 1."
+        },
+        "voice": {
+          "at": "3. Clips are getting shorter. [One](https://example.com/s3a), [two](https://example.com/s3b)",
+          "note": "Uses plain, hype-free sentences, yet reads like a neutral wireframe of truisms rather than an editor weighing real developments from the week."
+        }
+      },
+      "last_third": "The closing ranked video ideas stay compact and name concrete screen or page edits tied to earlier sections, but lean on dummy example.com links and unresolved placeholder references.",
+      "last_third_at": "10. A comment turned into a video. Capture the real comment. Fits signal 5. [Evidence](https://example.com/i10)",
+      "saw": "A dated five-section mockup in plain prose that writes out brief hook patterns, signals, AI search takeaways, and ten cross-referenced video ideas, while leaving placeholder brackets for hooks and search counts and using example.com dummy links throughout.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    }
+  },
+  "judge": "carbon",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 704.052
+  },
+  "modality": "text",
+  "model": "gemini-4-carbon-high",
+  "pack_id": "run-digest-7d0f9bce",
+  "pack_sha256": "3e3cea474a9547958792c876173300efd28b7911f18d1a2acf1e8ee8bee0b1f0",
+  "ranking": [
+    "A",
+    "E",
+    "C",
+    "D",
+    "B"
+  ],
+  "run_id": "judge-20261120T035611Z-570c87"
+}

@@ -1,0 +1,222 @@
+{
+  "family": "xai",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "How do three people stay aligned?",
+          "note": "The first spoken line is a rhetorical question and does not say who is talking, so opening clarity stays at the cap for that hook."
+        },
+        "pacing_structure": {
+          "at": "We doubted one meeting a week would be enough.",
+          "note": "That doubt is the turn, the payoff is the small same-day rule, and the planned end asks which piece to keep, the Monday review or the daily note, with a second question if a note was missed."
+        },
+        "phone_readability": {
+          "at": "Not at the end of the week.",
+          "note": "With 'The same day.' beside it, this is a short plain pair a speaker can say in one breath and a listener can repeat."
+        },
+        "truthful_proof": {
+          "at": "On November 17th we sat down and set how we'd work together.",
+          "note": "A date, a declined Tuesday meeting, the done-next-stuck note, and a same-day log are events you can point to, with a decisions file linked above the script; 'three friends' and 'AI business' are extra labels beside that record."
+        },
+        "visual_continuity": {
+          "at": "So we added something lighter.",
+          "note": "That line follows the doubt that one Monday meeting would be enough and leads into the three-part note and the same-day log; the two endings stay side by side until one is dropped."
+        },
+        "voice": {
+          "at": "A Tuesday meeting was on the table too.",
+          "note": "Followed by 'We said no,' this is a particular choice in one speaker's voice, with a point of view that the habit should stay small."
+        }
+      },
+      "last_third": "The last third is a posting checklist and a shot list: the checklist says to keep only the ending that matches whether the notes and the log held up since November 17th, and the last shot is the speaker asking that question to camera.",
+      "last_third_at": "Speaker to camera for the recap and the closing question",
+      "saw": "A Day 8 shot plan and spoken script in which three people set a Monday-only review on November 17th, add a daily done-next-stuck note after doubting that one meeting is enough, and log decisions the same day, with two conditional closing questions.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 4,
+        "phone_readability": 5,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 5
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Stop scrolling!",
+          "note": "The opening is the stock 'stop scrolling' hook plus 'the truth nobody tells you,' and the first sentence never says who is talking or what happened."
+        },
+        "pacing_structure": {
+          "at": "Try it with your own team and see what happens.",
+          "note": "There is no turn from a real event; the piece ends on that try-it line and 'What helps your team stay on track?'"
+        },
+        "phone_readability": {
+          "at": "keep everyone in the loop, and write down your decisions.",
+          "note": "Short slogans such as 'Communication is everything.' are easy to say, while this line stacks three commands in one breath."
+        },
+        "truthful_proof": {
+          "at": "Communication is everything.",
+          "note": "Lines such as 'great things happen' and 'consistency always wins in the long run' give no number, name, place, or event."
+        },
+        "visual_continuity": {
+          "at": "It is not about working harder, it is about working smarter.",
+          "note": "That slogan sits after the line about staying organized without adding a fact, and most of the sentences repeat the same general idea."
+        },
+        "voice": {
+          "at": "consistency always wins in the long run",
+          "note": "Together with 'it is about working smarter,' the wording is interchangeable brand advice with no speaker's own detail."
+        }
+      },
+      "last_third": "The close fades into a general call to try it and a broad question, with no fact about this team.",
+      "last_third_at": "Try it with your own team and see what happens.",
+      "saw": "One block of general team advice that starts with 'Stop scrolling,' talks about communication and working smarter, and ends by telling the viewer to try it and ask what helps their team.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "This tiny habit is a total game-changer",
+          "note": "The first sentence promises a forever change and does not say who is speaking or what the habit is."
+        },
+        "pacing_structure": {
+          "at": "this is the secret weapon",
+          "note": "The habits appear in the second sentence, then the piece inflates through magic and a secret weapon and ends on a general habit question."
+        },
+        "phone_readability": {
+          "at": "a daily done, next, stuck note, and we log every decision the same day.",
+          "note": "The opener is a long hype sentence, and this line packs the review, the note, and the log into one breath."
+        },
+        "truthful_proof": {
+          "at": "It's the best way to run a team on the market.",
+          "note": "'Game-changer,' 'Revolutionary,' 'unstoppable,' and 'works like magic' are promises with no number, name, or witnessed event behind them."
+        },
+        "visual_continuity": {
+          "at": "That's it. And honestly?",
+          "note": "After the one plain sentence about the review, the note, and the log, the tone jumps into 'best way,' 'Revolutionary,' and a run of slogans that add no next step."
+        },
+        "voice": {
+          "at": "it works like magic",
+          "note": "With 'secret weapon' and 'Revolutionary,' the lines are ad copy any brand could say."
+        }
+      },
+      "last_third": "The last lines say teams will wish they had started sooner, call the habit magic and a secret weapon, and ask a general question.",
+      "last_third_at": "what's the one habit that keeps your team on track?",
+      "saw": "A short spoken pitch that names one weekly review, a daily done-next-stuck note, and same-day decision logs, then calls that setup a game-changer, revolutionary, magic, and a secret weapon.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hey everyone, welcome to Day 8 of our build-in-public series!",
+          "note": "The first sentence is a series welcome and does not yet say what happened or who, beyond 'our' in the next sentence."
+        },
+        "pacing_structure": {
+          "at": "Here are three simple habits.",
+          "note": "The shape is a three-item list, a thank-you, and a follow request, and the final question does not ask about those three habits."
+        },
+        "phone_readability": {
+          "at": "One, a Monday review where we look at the week ahead.",
+          "note": "That line is short, plain, and easy to say in one breath, as are the other two habit lines."
+        },
+        "truthful_proof": {
+          "at": "so nothing gets lost",
+          "note": "The three habits are named, while 'so nothing gets lost' and 'focused, aligned, and accountable' state results with no example, date, or log entry."
+        },
+        "visual_continuity": {
+          "at": "Thanks so much for watching, and we'll see you tomorrow for Day 9.",
+          "note": "One, two, and three follow 'Here are three simple habits' in order; this thank-you and the follow request sit after the list as a separate sign-off."
+        },
+        "voice": {
+          "at": "follow along and share it with a friend.",
+          "note": "Numbered habit lines plus this corporate close are a template host ending, so voice stays at that cap."
+        }
+      },
+      "last_third": "The close thanks the viewer, points to Day 9, asks for a follow and a share, then asks a general habit question.",
+      "last_third_at": "If you found this helpful, follow along and share it with a friend.",
+      "saw": "A Day 8 welcome that lists a Monday review, a daily done-next-stuck note, and same-day decision logs, then thanks the viewer, asks for a follow and a share, and asks what habit keeps their team on track.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "How does a three-person team stay on track?",
+          "note": "The first line is a rhetorical question, which caps the opening; who is talking shows up only as 'we' in the next line."
+        },
+        "pacing_structure": {
+          "at": "None of this is fancy.",
+          "note": "The three practices run in a straight line and this line is a soft button rather than a turn; the ending question is a broad habit question."
+        },
+        "phone_readability": {
+          "at": "Every Monday we hold one review.",
+          "note": "This is one short plain sentence a listener can follow by ear; the done-next-stuck sentence is the longest and still breaks into three short parts."
+        },
+        "truthful_proof": {
+          "at": "what's done, what's next, and what's stuck",
+          "note": "The Monday review, those three parts, 'a couple of minutes,' and same-day decisions are concrete; the script never shows one logged decision or one stuck note."
+        },
+        "visual_continuity": {
+          "at": "And when we make a decision, we write it down the same day",
+          "note": "That line follows the daily note, and the tone stays even through 'None of this is fancy.'"
+        },
+        "voice": {
+          "at": "It just keeps the three of us on the same page.",
+          "note": "With 'None of this is fancy,' the speaker has a modest point of view; the closing question is the same broad line used in the other short scripts."
+        }
+      },
+      "last_third": "The close lands on a specific modest claim, that none of this is fancy and it keeps the three of them on the same page, then asks a general habit question.",
+      "last_third_at": "What's one habit that helps your team stay on track?",
+      "saw": "A plain spoken account of a three-person team's Monday review, a short daily note with done, next, and stuck, and writing decisions down the same day, ending with a question about team habits.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    }
+  },
+  "judge": "grok",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 457.035
+  },
+  "modality": "text",
+  "model": "grok-4.7",
+  "pack_id": "run-script-1eb61109",
+  "pack_sha256": "12b3baa909bc3f68df5f192392e9cc64b19208e8b3213d7e9f400651f7ddc0f5",
+  "ranking": [
+    "A",
+    "E",
+    "D",
+    "B",
+    "C"
+  ],
+  "run_id": "judge-20261120T044214Z-37deac"
+}

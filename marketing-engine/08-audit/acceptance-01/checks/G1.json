@@ -1,0 +1,304 @@
+{
+  "actor": "engine verify (verify-20261120T172541Z-e152)",
+  "artefacts": [],
+  "blocker": "every rendered page sentence, heading, metadata value and JSON-LD fact has a claim row checked by Sol and Jev: 468 uncovered text items; first ['crm-booking-inside-tools-you-already-use: Who can set up a CRM and booking page inside the tools a design studio already uses?', 'crm-booking-inside-tools-you-already-use: What does the setup cover?', 'crm-booking-inside-tools-you-already-use: How does the work run, step by step?']; blind text panel (aeo): every judge 4.4+ mean, every dimension 4.0+, candidate above comparison and slop controls, three families; each shipped page was judged as it stands now: aeo-crm-r5: no authenticated canonical subject matches the pack directory",
+  "check_file": "08-audit/checks/G1.py",
+  "checked_at": "2026-11-20T18:11:02Z",
+  "code_gate": {
+    "check_sha256": "e8926a35a320b3339dbae2143e3be8e91ee8a0a9eca46583f70cce035ecf5fe0",
+    "core_ok": false,
+    "core_reason": "the verifier core changed since its Sol review: ['01-plan/RUBRIC.md', '03-pipelines/verify/__init__.py', '03-pipelines/verify/astra.py', '03-pipelines/verify/capmeasure.py', '03-pipelines/verify/checklib.py', '03-pipelines/verify/cli.py']",
+    "ok": false,
+    "reason": "08-audit/checks/G1.py changed since its Sol review (record 5ade295a1991, now e8926a35a320)"
+  },
+  "command": "bin/engine verify G1",
+  "commands": [
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
+        "--root",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine",
+        "aeo",
+        "track",
+        "--replay-baseline",
+        "--out",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/g1-_7alnapd/a"
+      ],
+      "output_sha256": "a6d6a0bfe9c100cd9af4f92c671723f5a143ddc80231ab66f73a50ab240ce053",
+      "output_tail": "pected 5/16   observed 5/16\n  PASS  google_ai_mode  all_citation     expected 9/20   observed 9/20\n  PASS  perplexity      category_visible expected 0/16   observed 0/16\n  PASS  perplexity      all_citation     expected 2/20   observed 2/20\n  google_ai_mode  observed 20 answers; category visible 5/16; visible 9 cited 9 denial 0\n  perplexity      observed 20 answers; category visible 0/16; visible 4 cited 2 denial 2\n  chatgpt         MISSING (observed 0): not observed in this run; this is not a score of 0\nwrote /var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/g1-_7alnapd/a/replay-baseline.json\n",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
+        "--root",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine",
+        "aeo",
+        "track",
+        "--replay-baseline",
+        "--drop",
+        "perplexity",
+        "--out",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/g1-_7alnapd/b"
+      ],
+      "output_sha256": "fc50f93dfabd8df7538fef3e18150cec87e462ee1b82d4a998e0ca200ea3a0b6",
+      "output_tail": "/16\n  PASS  google_ai_mode  all_citation     expected 9/20   observed 9/20\n  FAIL  perplexity      category_visible expected 0/16   observed missing\n  FAIL  perplexity      all_citation     expected 2/20   observed missing\n  google_ai_mode  observed 20 answers; category visible 5/16; visible 9 cited 9 denial 0\n  perplexity      MISSING (observed 0): not observed in this run; this is not a score of 0\n  chatgpt         MISSING (observed 0): not observed in this run; this is not a score of 0\nwrote /var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/g1-_7alnapd/b/replay-baseline-drop-perplexity.json\n",
+      "rc": 1,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
+        "--root",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine",
+        "aeo",
+        "lint",
+        "07-outputs/acceptance-01/aeo/pages/crm-booking-inside-tools-you-already-use",
+        "07-outputs/acceptance-01/aeo/pages/fix-costliest-workflow-with-software-you-pay-for",
+        "07-outputs/acceptance-01/aeo/pages/jeweler-bridal-custom-enquiry-follow-up",
+        "--out",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/aeo"
+      ],
+      "output_sha256": "bdbc085775e936a49c456caba046479e05054db69873665ffcd6611a6f8e83b5",
+      "output_tail": "PASS  crm-booking-inside-tools-you-already-use  (21/21 checks; pending person ticks: 44)\nPASS  fix-costliest-workflow-with-software-you-pay-for  (21/21 checks; pending person ticks: 46)\nPASS  jeweler-bridal-custom-enquiry-follow-up  (21/21 checks; pending person ticks: 51)\n",
+      "rc": 0,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
+        "--root",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine",
+        "aeo",
+        "evidence-check",
+        "--out",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/aeo"
+      ],
+      "output_sha256": "dcee056692f62840edbed8d6c93fe74169de53f16e9ecd839805ea0c5830966b",
+      "output_tail": "rosumsolutions.com/about  \nok    jeweler-bridal-custom-enquiry-follow-up E52  https://zerosumsolutions.com/for/jewelers  \nok    jeweler-bridal-custom-enquiry-follow-up E53  https://zerosumsolutions.com/  \nok    jeweler-bridal-custom-enquiry-follow-up E54  https://zerosumsolutions.com/apple-icon.png  \nok    jeweler-bridal-custom-enquiry-follow-up E55  https://zerosumsolutions.com/apple-icon.png  \nok    jeweler-bridal-custom-enquiry-follow-up E56  https://github.com/ZeroSum-Solutions  \nok    jeweler-bridal-custom-enquiry-follow-up E57  https://github.com/ZeroSum-Solutions  \nevidence problems: 0\n",
+      "rc": 0,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "npx",
+        "--yes",
+        "aeo.js@latest",
+        "check",
+        "http://aeo-preview.example:53925/",
+        "--json"
+      ],
+      "output_sha256": "01861aca9b080f79115fda218e50807f3764f58c542ba58081caae507b27b321",
+      "output_tail": "   \"bot\": \"GrokBot\",\n      \"company\": \"xAI\",\n      \"purpose\": \"Grok AI training\",\n      \"allowed\": true\n    },\n    {\n      \"bot\": \"AI2Bot\",\n      \"company\": \"Allen AI\",\n      \"purpose\": \"Academic AI research\",\n      \"allowed\": true\n    },\n    {\n      \"bot\": \"YouBot\",\n      \"company\": \"You.com\",\n      \"purpose\": \"You.com AI search\",\n      \"allowed\": true\n    },\n    {\n      \"bot\": \"PetalBot\",\n      \"company\": \"Huawei\",\n      \"purpose\": \"Petal Search & AI\",\n      \"allowed\": true\n    }\n  ],\n  \"usesAeoJs\": false\n}\n\n[aeo.js] Scanning http://aeo-preview.example:53925/ ...\n[aeo.js] Crawled 4 page(s).\n",
+      "rc": 0,
+      "secs": 14.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/bin/python3.12",
+        "-B",
+        "-c",
+        "import runpy, sys\nfrom pathlib import Path\nfrom unittest.mock import patch\ntest, root = Path(sys.argv[1]), Path(sys.argv[2])\nsys.path.insert(0, str(test.parents[3] / \"03-pipelines\"))\nfrom _lib import paths\nwith patch.object(paths, \"DEFAULT_ROOT\", root):\n    sys.argv = [str(test), \"--aeo-suite\"]\n    runpy.run_path(str(test), run_name=\"__main__\")\n",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/08-audit/gate-tests/fixes/test_g1_sol_findings.py",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/g1-tests-nqlp0awe",
+        "--aeo-suite"
+      ],
+      "output_sha256": "dd0d5a8427ee49eff43cd7dac2bc68c263d429c21498de2ef0351e50d9b540f5",
+      "output_tail": "k\ntest_a_wrong_count_fails (test_aeo_tracker.Replay.test_a_wrong_count_fails) ... ok\ntest_error_rows_are_not_scores (test_aeo_tracker.Replay.test_error_rows_are_not_scores) ... ok\ntest_exact_denominators (test_aeo_tracker.Replay.test_exact_denominators) ... ok\ntest_missing_engine_fails_the_check_and_is_not_zero (test_aeo_tracker.Replay.test_missing_engine_fails_the_check_and_is_not_zero) ... ok\ntest_summary_keeps_missing_missing (test_aeo_tracker.Replay.test_summary_keeps_missing_missing) ... ok\n\n----------------------------------------------------------------------\nRan 39 tests in 0.544s\n\nOK\n",
+      "rc": 0,
+      "secs": 0.6,
+      "timed_out": false,
+      "truncated": false
+    }
+  ],
+  "id": "G1",
+  "inputs": {
+    "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/aeo/../../../../BRIEF.md": "87cf99aedec512c501be65af9444e060fd99d07fa6cbc63326ae76a74545cb20",
+    "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/aeo/../../../../sell/offer-brief.md": "4f7859767807ed474564889905aaea690e2b0517f4a2bbfaddddf2b475fa92d7",
+    "03-pipelines/aeo/evidence-map.json": "db4b25d0a1a912e98abe439a9c58784dda97bc006e15821c95059a17db065375",
+    "03-pipelines/aeo/org.json": "e88cfd4113999a73565baf8c19c677cba79ad4f173a09a096a793fea07d7610f",
+    "05-brand/claims.md": "e2df7d3e01ee13937562ce589ece6d2268863de0b72d146395293f6a2449fbd4",
+    "05-brand/voice.md": "d0f0d73547ef0f7f92636fb4cbae35bef6e089cabf6980104876f7e6071975dd",
+    "06-templates/aeo/answer-page.html": "817494bd716149df54b473e86d31308d0b3f0f1cb6f295136d6196c0b0d2e395",
+    "06-templates/aeo/hub-page.html": "2578547287e22a2df91b8cd0f32484df9b525dfa13d872fd83849ce7dda008a7",
+    "06-templates/aeo/page-skeleton.md": "2a9c4f52b1f9a69922cf399f4d7ce5722a3b013c695df9ae696b523abde5c23d",
+    "07-outputs/acceptance-01/aeo/HUMAN-needed.json": "b3dcfddc24040282d8ea123eb035e74bfe7086175a1ae8aa9d20a477d02deb9d",
+    "07-outputs/acceptance-01/aeo/aeojs-check.json": "7e456e52ff5c6766c6fb4841339208890842effb683fe5b93bce20a465c9b16a",
+    "07-outputs/acceptance-01/aeo/claim-check-jev-requests.json": "8fc8f10ed0994d840dcb3873cf78cc95daf473bf9c3178f0dec5bb2b9a70bd96",
+    "07-outputs/acceptance-01/aeo/claim-check-sol-round1.json": "5087b03daee00afaaf44dfa3f01f2cc1deaebb5f5ef8f544b0dc06032451d9d2",
+    "07-outputs/acceptance-01/aeo/claim-check-sol.json": "ddfd06e17ae9bf9b045c218228aec8ec3ef9f2d3ef461f062dd88bc5dca484af",
+    "07-outputs/acceptance-01/aeo/claim-check.json": "5b8370db3a634f35568098875f756d3981f6a98efb60d7f9c9a495457c564a96",
+    "07-outputs/acceptance-01/aeo/evidence/snapshots/about.txt": "05f60660784d371668ab39aa3a645ddcde48811725304f9f87f6c0879bb34d30",
+    "07-outputs/acceptance-01/aeo/evidence/snapshots/agencies.txt": "a31bb1aa63923c542e5f6a03f2a942010990d81030a64fdf5f428dc4cf8a2d20",
+    "07-outputs/acceptance-01/aeo/evidence/snapshots/github.txt": "92b43b74a7e4b177452bfd543b904d05ef0a2b7511e09280203092c0ac97ddf0",
+    "07-outputs/acceptance-01/aeo/evidence/snapshots/home.txt": "be30c02dc4761d9ac51fb8072e770d4ab5bbcc763afb27c81c032875fadb71ba",
+    "07-outputs/acceptance-01/aeo/evidence/snapshots/icon.txt": "7f1a3864513493b9188289d1235a3aab4d92bdd7a15f705a5c41643c536db9a8",
+    "07-outputs/acceptance-01/aeo/evidence/snapshots/jewelers.txt": "1f1ac6b8bf6603e47913d320d28d8c9a15a18ba8b32d5c460b23b42f85141562",
+    "07-outputs/acceptance-01/aeo/evidence/snapshots/process.txt": "5f7b941d74b2ab0f3eb9ae8484db845600118483277502942eb61cc119a41318",
+    "07-outputs/acceptance-01/aeo/gaps.json": "7989850865f4df2e4e74cf0911825ec0e042a43562ae6086376999ed3220d2f5",
+    "07-outputs/acceptance-01/aeo/jev-answers-round1.json": "c5e2e7f682f5bc67a9a68a605189bdce6ff1c8d6470e1e18207a5098ab10247c",
+    "07-outputs/acceptance-01/aeo/jev-answers.json": "d8a8c99bbfc0bc0e06684f19b857ec1e0225eab20466374b99e8eff0bf3b38ba",
+    "07-outputs/acceptance-01/aeo/lint.json": "e4aa7a3c932212f6d7a6b31ebea505bd10eb861f981e3f99da1b273e6146d520",
+    "07-outputs/acceptance-01/aeo/manifest.json": "f3dd2b5ef2e64be3076707f04e9e03bddc5676b2bb08a2818c744afe2f6f4aa9",
+    "07-outputs/acceptance-01/aeo/observations-baseline.jsonl": "f5ee36e37cbe5a49c22a80a672b0d6b151fef5c7c3960ca82832b9135031b2b3",
+    "07-outputs/acceptance-01/aeo/observations.jsonl": "5929ad477110164afe9c85748a4ae69bbceed133b74764a24cb11c993c258481",
+    "07-outputs/acceptance-01/aeo/pages/crm-booking-inside-tools-you-already-use/claims.md": "5381b2e163596f74c4d11a569400310268ceeec7ee8706fe84ae26b75345c488",
+    "07-outputs/acceptance-01/aeo/pages/crm-booking-inside-tools-you-already-use/evidence.md": "2c36109f6f21335d565746e0cceaddf77be41c2c27ca3aae9cb6e7c4203ff7ed",
+    "07-outputs/acceptance-01/aeo/pages/crm-booking-inside-tools-you-already-use/index.html": "faced0996b82ba9e3954eaed33b37cd8ffebce8a62cb4d8a9b170bd2c57d0727",
+    "07-outputs/acceptance-01/aeo/pages/crm-booking-inside-tools-you-already-use/page.md": "b3a8a7ec2008062744fd8728ca046978232e37c1fe6da409421d3b41a65e894c",
+    "07-outputs/acceptance-01/aeo/pages/crm-booking-inside-tools-you-already-use/schema.jsonld": "6a7f547ed123f6cdc8fe3f9c7a20beadada0ac9eb902c156c64fe09c4b35786c",
+    "07-outputs/acceptance-01/aeo/pages/fix-costliest-workflow-with-software-you-pay-for/claims.md": "b561198cf766f8ae092f25da0ced50f5b8b774045504f4a23ea9f04e900e4d18",
+    "07-outputs/acceptance-01/aeo/pages/fix-costliest-workflow-with-software-you-pay-for/evidence.md": "539054df518f6956a597a3fdd1479106d4a105848a081c9e51829a2430cd46b5",
+    "07-outputs/acceptance-01/aeo/pages/fix-costliest-workflow-with-software-you-pay-for/index.html": "914b15dacfb145022a989d8581b8e336feb40d64eb2a3082bd7ab5dc01189eb6",
+    "07-outputs/acceptance-01/aeo/pages/fix-costliest-workflow-with-software-you-pay-for/page.md": "1ccbfc987fd694ecc79f05c00bc2f59bb2536f21f67738fcfe61003b2d254842",
+    "07-outputs/acceptance-01/aeo/pages/fix-costliest-workflow-with-software-you-pay-for/schema.jsonld": "ac980c578d4f5f11021f832ae5e0c788fecde8388753368aab3083fbf2883848",
+    "07-outputs/acceptance-01/aeo/pages/jeweler-bridal-custom-enquiry-follow-up/claims.md": "201d5bf936f86e60d5da69905ff837722e1e0e4d3ba481e6172847c7027da11f",
+    "07-outputs/acceptance-01/aeo/pages/jeweler-bridal-custom-enquiry-follow-up/evidence.md": "f73af411049397c22361b6acb7363600f7acfaae8ccb23598ef5a7abbfa75fe3",
+    "07-outputs/acceptance-01/aeo/pages/jeweler-bridal-custom-enquiry-follow-up/index.html": "888d9a84edaab0ea511489c6fde5aba89d633a5e4760a952e4b8dd743160eb7d",
+    "07-outputs/acceptance-01/aeo/pages/jeweler-bridal-custom-enquiry-follow-up/page.md": "dedf7819bce8b50c0d56526b73105193dc99db013bbcfd3f7ca616ae6c285f03",
+    "07-outputs/acceptance-01/aeo/pages/jeweler-bridal-custom-enquiry-follow-up/schema.jsonld": "fc28abdad8fc675ce90dc7556b03d454555d31fdadea8af776275fed2810cd82",
+    "07-outputs/acceptance-01/aeo/preview/answers/crm-booking-inside-tools-you-already-use/index.html": "e21905e8b031be63d6548ae3c3e45238edbc42ec068b31ec2ba8d3ec81f37880",
+    "07-outputs/acceptance-01/aeo/preview/answers/fix-costliest-workflow-with-software-you-pay-for/index.html": "0526bde78aa701663eeea935f5ce747c8dafc2b7e5caafede00256a8ec449933",
+    "07-outputs/acceptance-01/aeo/preview/answers/jeweler-bridal-custom-enquiry-follow-up/index.html": "19be6784350e40f09c5363ec0026f1fca83739c0ec4eacc6b92501ce213d0579",
+    "07-outputs/acceptance-01/aeo/preview/index.html": "f5fc820a4979e1fb72ae3e4efc1b223027c62f90bb15715aee01caec8082ffb2",
+    "07-outputs/acceptance-01/aeo/preview/llms.txt": "b9db90d08348003b8f72ed68eaa8e32c49ff64125f510c7b8e77ea87a8b9b637",
+    "07-outputs/acceptance-01/aeo/preview/robots.txt": "d7baabe651c27fa16a8796146152e5e3ccf735880b78b5c109ab6e1c1c526bfb",
+    "07-outputs/acceptance-01/aeo/preview/rss.xml": "f0c8ec66d6d7a02b7dcfb636c4eae4dbf7f5a8fb83405640b317b90625da79bf",
+    "07-outputs/acceptance-01/aeo/preview/sitemap.xml": "3a973096e2ba728492cf0d63c9a71ae1a72d56ca835136640e0909d42b60cf01",
+    "07-outputs/acceptance-01/aeo/replay-baseline-drop-perplexity.json": "43174bfc1a2b59b3e9886ff7b035dbb0968b253e74571d994284348788b7eb04",
+    "07-outputs/acceptance-01/aeo/replay-baseline.json": "2b996134a4a3c8e29d0e66bd778e135d4797d85a1877587bf78e7eb802104dad",
+    "07-outputs/acceptance-01/aeo/review.json": "b65e4256e55e187740f57474068fd63c9023cbded333acbed4f8c6902a1f389c",
+    "07-outputs/acceptance-01/aeo/rights.json": "b59f0aa82180dbf06fffa7498555e19dc133062864a76d88def01e1b33ce5ed9",
+    "07-outputs/acceptance-01/aeo/site-fixes/APPLY.txt": "d61774a2e023300c2aee4f0fb64c77b3a67f1b66da0ecc0c99a08a0900437b1a",
+    "07-outputs/acceptance-01/aeo/site-fixes/llms.txt": "c15e2c33ac49472a01b635d21406a9ebe23ec146c6dc14c995e3021396796551",
+    "07-outputs/acceptance-01/aeo/site-fixes/organization.jsonld": "f3b686cee0411cb18ede426e7a6952639f38392c205cb5e84e449342491c1010",
+    "07-outputs/acceptance-01/aeo/site-fixes/robots.txt": "70ab6818f9f2dfda57dab12813f2be97de32b19b4e61a37e20ed66e3a265469f",
+    "07-outputs/acceptance-01/aeo/site-fixes/rss.xml": "f35bbc2c7bfd376fa079c305c0288b706bb5e18f2c25e09d4502b3146dca89cd",
+    "07-outputs/acceptance-01/aeo/site-fixes/sitemap.xml": "f8f67f2000b0ea0eb2c123c5d54d5fa095fe731024690369348357831bd933a0",
+    "07-outputs/acceptance-01/aeo/track-summary.json": "d9b13210f5f448536c51905ca952e4074b51df493791c314071c4896ab12e944",
+    "08-audit/acceptance-01/blind/aeo/aeo-crm-r2/pack/ballots/carbon.json": "8c82af49a17ab84f0a2ce029d6685835282a9050f53a1bd81b7d1d1e77568a81",
+    "08-audit/acceptance-01/blind/aeo/aeo-crm-r2/pack/ballots/grok.json": "72aa62460a653bd123cb51575910547ca11c94e45b66858c9fd7b4ef5f9544c7",
+    "08-audit/acceptance-01/blind/aeo/aeo-crm-r2/pack/ballots/opus.json": "d275eef499fba4a1340826c0f01ea94546cce5afa1c8107de32d850053d0205d",
+    "08-audit/acceptance-01/blind/aeo/aeo-crm-r2/pack/ballots/sol.json": "fad4e7c1b189c46e94be6cfca099fe5615322ceef1b79eb4c3b61e6e735f31a6",
+    "08-audit/acceptance-01/blind/aeo/aeo-crm-r2/pack/ledger.jsonl": "98496fb610b6f1a7efac0ed17fa379e4c835cb7efc119bdb07eda14c18f6f167",
+    "08-audit/acceptance-01/blind/aeo/aeo-crm-r2/pack/pack.json": "1d41554e4966bd57d618cb5f75578ae75aed261fc2d97666e1a908574df4b740",
+    "08-audit/acceptance-01/blind/aeo/aeo-crm-r2/pack/sealed/key.enc.json": "159624910893e0dc3d27ce6006d7d28c029bbf0805fe3bb3d47a09b2da00d0e5",
+    "08-audit/acceptance-01/blind/aeo/aeo-crm-r2/pack/sealed/key.opened.json": "590a987ee2092f78a8af557eae0eb959a09079663334171222bc18343f076341",
+    "08-audit/acceptance-01/blind/aeo/aeo-crm-r2/verdict.json": "5143a52410387520d7b2b06ed609e2549f669b43e062cfc744e5414603697f1e",
+    "08-audit/acceptance-01/blind/aeo/aeo-crm-r3/pack/ballots/carbon.json": "0ea45ef0ac25bf794d91432ad37a3c48fdf7fdd060bc9a50e9a2b3c20cdea83b",
+    "08-audit/acceptance-01/blind/aeo/aeo-crm-r3/pack/ballots/grok.json": "a7e54c49a27b80df401ec1946a773e05ef0b60da03c1a50a53bb8f37b565a39d",
+    "08-audit/acceptance-01/blind/aeo/aeo-crm-r3/pack/ballots/opus.json": "58bda51ae3b6ed4339096cf43fdac4080823fbaacad979adeb905a9f8349f5ae",
+    "08-audit/acceptance-01/blind/aeo/aeo-crm-r3/pack/ballots/sol.json": "81e14c3dd5c5bf86611011773b0d5680298dd7fbfb531010605d919d793da076",
+    "08-audit/acceptance-01/blind/aeo/aeo-crm-r3/pack/ledger.jsonl": "b5b3232c9153801a75a953e6560eb8d60b5fd90f1b7ca42c1498633f9e925be5",
+    "08-audit/acceptance-01/blind/aeo/aeo-crm-r3/pack/pack.json": "3c006d1776f80279261d268ce3627a65868ef55373729eeb615399ede21467c9",
+    "08-audit/acceptance-01/blind/aeo/aeo-crm-r3/pack/sealed/key.enc.json": "5040353d7a38bb3153c45775bcddbe3e7beb0ffbb46f6e63a83cc7ed56ca8f6d",
+    "08-audit/acceptance-01/blind/aeo/aeo-crm-r3/pack/sealed/key.opened.json": "8b2c65d5557f8c75d19374d62fe1acba77b95c559e247fe66fbf1d53c4d5e424",
+    "08-audit/acceptance-01/blind/aeo/aeo-crm-r3/verdict.json": "ce575a4c7ae210cde71ee7806c014c886486b7e8814283e9571c2551b615a4ee",
+    "08-audit/acceptance-01/blind/aeo/aeo-crm-r4/pack/ballots/carbon.json": "8d26fe0f8864db6e6b5a187b96bee39e1de4dc980f13c521d95fe78570bc203a",
+    "08-audit/acceptance-01/blind/aeo/aeo-crm-r4/pack/ballots/grok.json": "9816afff919e78ba5e429437508792a0b39272d65fe9ec97e1b67f9c1f271d06",
+    "08-audit/acceptance-01/blind/aeo/aeo-crm-r4/pack/ballots/opus.json": "3e8b2f716eff69285bab02cafa53d043aa75b059fbf14904696081c408b756df",
+    "08-audit/acceptance-01/blind/aeo/aeo-crm-r4/pack/ballots/sol.json": "40abc418e6824836a227bb18df01f215640c309a3c77627cb70e281ada8bb7d8",
+    "08-audit/acceptance-01/blind/aeo/aeo-crm-r4/pack/ledger.jsonl": "0d48fb71e627b4d4f8017048789e11350cdefad34db41ed5a7c53f0933d9c8d3",
+    "08-audit/acceptance-01/blind/aeo/aeo-crm-r4/pack/pack.json": "038889f6e3bff988bcdf0134bafb93820ed0a59c35244a5afc70899efa5117b1",
+    "08-audit/acceptance-01/blind/aeo/aeo-crm-r4/pack/sealed/key.enc.json": "fe15842e7103c44b912ee90b92e77f18035fbf1589d87c5c850e5a3646ccb80d",
+    "08-audit/acceptance-01/blind/aeo/aeo-crm-r4/pack/sealed/key.opened.json": "01c9a17497b65897085be09298714489563e019e9c917b64fbbf6d22051a56c8",
+    "08-audit/acceptance-01/blind/aeo/aeo-crm-r4/verdict.json": "6027e2d0a31eb648d2f2ffd879f9292e447c267e0c151666f13d5d1ea6a98175",
+    "08-audit/acceptance-01/blind/aeo/aeo-crm-r5/verdict.json": "b5a1c6a4ec352c59e86275225de91d68cb4e103d465a3ab0e97857042c27f7e7"
+  },
+  "inputs_sha256": "c632f130fea61cd578d1499302c8031027316ef1a2df990babecdc21ae1590b2",
+  "judge": "CMD plus PANEL plus HUMAN (claims tick)",
+  "kind": "row",
+  "observed": "ok this check's own strict-hostname scoring of the raw captures gives Google AI Mode 5/16 visible and 9/20 cited, and Perplexity 0/16 and 2/20 (google {'state': 'observed', 'observed': 20, 'visible': 9, 'citation': 9, 'category_visible': '5/16'}; perplexity {'state': 'observed', 'observed': 20, 'visible': 4, 'citation': 2, 'category_visible': '0/16'}); ok the recorded replay reproduces Google 5/16 and 9/20 and Perplexity 0/16 and 2/20 (each metric read here), and with Perplexity dropped it reads 'missing', never 0, and fails (problems []); ok engine aeo track --replay-baseline (fresh run into a scratch folder) exits 0 and its report reproduces all four numbers (read here) (exit 0; problems []); ok a fresh replay with --drop perplexity exits 1 (not a crash) and its report leaves Perplexity missing (not 0) with both of its checks failing (exit 1; problems []); ok three pages, one for prompt 17; each has 3+ question headings, a 40-60 word direct answer under each (counted here), Organization JSON-LD with @id, logo and sameAs, FAQPage JSON-LD with a question per heading, the JSON-LD in index.html, an evidence file and a claims file (prompt ids ['17', '8', '6']; problems []); ok every evidence entry's quote (15+ characters) is found in its stored snapshot and the snapshot's full SHA-256 matches; every page has entries and every claim cites verified evidence (own check) (155 entries; problems []); FAIL every rendered page sentence, heading, metadata value and JSON-LD fact has a claim row checked by Sol and Jev (468 uncovered text items; first ['crm-booking-inside-tools-you-already-use: Who can set up a CRM and booking page inside the tools a design studio already uses?', 'crm-booking-inside-tools-you-already-use: What does the setup cover?', 'crm-booking-inside-tools-you-already-use: How does the work run, step by step?']); ok every current claim (all claims.md rows of the three pages) has a fresh-fingerprint Sol verdict of exactly 'supported' from gpt-6.1-sol and a Jev p(supported) of 0.5 or more; none unsourced; claim-check.json agrees (141 claims rebuilt; unsourced []; sol models ['gpt-6.1-sol']; claim-check.json matches True); ok engine aeo lint passes all three pages (page folders passed explicitly, so it writes nothing) (exit 0; PASS  jeweler-bridal-custom-enquiry-follow-up  (21/21 checks; pending person ticks: 51)); ok engine aeo evidence-check passes (exit 0; evidence problems: 0); ok npx aeo.js check on the local preview, run now in a scratch copy: exit 0, no failed checks, score 90 or more, four pages (exit 0; raw audit problems []); ok aeo manifest.json: every listed input and output re-hashes (53 outputs, 62 files re-hashed; all match); ok the full AEO unit suite passes (20+ tests) on scratch copies of the selected run; the CRM prose regression uses an isolated rendered fixture (ran 39 tests; exit 0; incomplete False); FAIL blind text panel (aeo): every judge 4.4+ mean, every dimension 4.0+, candidate above comparison and slop controls, thr",
+  "parts": [
+    {
+      "detail": "google {'state': 'observed', 'observed': 20, 'visible': 9, 'citation': 9, 'category_visible': '5/16'}; perplexity {'state': 'observed', 'observed': 20, 'visible': 4, 'citation': 2, 'category_visible': '0/16'}",
+      "name": "this check's own strict-hostname scoring of the raw captures gives Google AI Mode 5/16 visible and 9/20 cited, and Perplexity 0/16 and 2/20",
+      "ok": true
+    },
+    {
+      "detail": "problems []",
+      "name": "the recorded replay reproduces Google 5/16 and 9/20 and Perplexity 0/16 and 2/20 (each metric read here), and with Perplexity dropped it reads 'missing', never 0, and fails",
+      "ok": true
+    },
+    {
+      "detail": "exit 0; problems []",
+      "name": "engine aeo track --replay-baseline (fresh run into a scratch folder) exits 0 and its report reproduces all four numbers (read here)",
+      "ok": true
+    },
+    {
+      "detail": "exit 1; problems []",
+      "name": "a fresh replay with --drop perplexity exits 1 (not a crash) and its report leaves Perplexity missing (not 0) with both of its checks failing",
+      "ok": true
+    },
+    {
+      "detail": "prompt ids ['17', '8', '6']; problems []",
+      "name": "three pages, one for prompt 17; each has 3+ question headings, a 40-60 word direct answer under each (counted here), Organization JSON-LD with @id, logo and sameAs, FAQPage JSON-LD with a question per heading, the JSON-LD in index.html, an evidence file and a claims file",
+      "ok": true
+    },
+    {
+      "detail": "155 entries; problems []",
+      "name": "every evidence entry's quote (15+ characters) is found in its stored snapshot and the snapshot's full SHA-256 matches; every page has entries and every claim cites verified evidence (own check)",
+      "ok": true
+    },
+    {
+      "detail": "468 uncovered text items; first ['crm-booking-inside-tools-you-already-use: Who can set up a CRM and booking page inside the tools a design studio already uses?', 'crm-booking-inside-tools-you-already-use: What does the setup cover?', 'crm-booking-inside-tools-you-already-use: How does the work run, step by step?']",
+      "name": "every rendered page sentence, heading, metadata value and JSON-LD fact has a claim row checked by Sol and Jev",
+      "ok": false
+    },
+    {
+      "detail": "141 claims rebuilt; unsourced []; sol models ['gpt-6.1-sol']; claim-check.json matches True",
+      "name": "every current claim (all claims.md rows of the three pages) has a fresh-fingerprint Sol verdict of exactly 'supported' from gpt-6.1-sol and a Jev p(supported) of 0.5 or more; none unsourced; claim-check.json agrees",
+      "ok": true
+    },
+    {
+      "detail": "exit 0; PASS  jeweler-bridal-custom-enquiry-follow-up  (21/21 checks; pending person ticks: 51)",
+      "name": "engine aeo lint passes all three pages (page folders passed explicitly, so it writes nothing)",
+      "ok": true
+    },
+    {
+      "detail": "exit 0; evidence problems: 0",
+      "name": "engine aeo evidence-check passes",
+      "ok": true
+    },
+    {
+      "detail": "exit 0; raw audit problems []",
+      "name": "npx aeo.js check on the local preview, run now in a scratch copy: exit 0, no failed checks, score 90 or more, four pages",
+      "ok": true
+    },
+    {
+      "detail": "53 outputs, 62 files re-hashed; all match",
+      "name": "aeo manifest.json: every listed input and output re-hashes",
+      "ok": true
+    },
+    {
+      "detail": "ran 39 tests; exit 0; incomplete False",
+      "name": "the full AEO unit suite passes (20+ tests) on scratch copies of the selected run; the CRM prose regression uses an isolated rendered fixture",
+      "ok": true
+    },
+    {
+      "detail": "aeo-crm-r5: no authenticated canonical subject matches the pack directory",
+      "name": "blind text panel (aeo): every judge 4.4+ mean, every dimension 4.0+, candidate above comparison and slop controls, three families; each shipped page was judged as it stands now",
+      "ok": false
+    }
+  ],
+  "passed": false,
+  "points": 0,
+  "proof": "`O/aeo/`, `A/blind/aeo/`, `A/checks/G1.json`",
+  "requirement": "The tracker reproduces the 2026-11-19 baseline denominators (Google AI Mode 5/16 visibility and 9/20 citations; Perplexity free UI 0/16 and 2/20). A missing engine stays missing, never zero. The AEO page for prompt 17 plus 2 more has question headings, a 40-60 word direct answer under each, FAQPage and Organization JSON-LD (`@id`, `logo`, `sameAs`), an evidence file, and a claims file with a person's tick. `engine aeo lint` and `npx aeo.js@latest check` pass on a local preview. Sol and Jev claim check finds no unsourced fact. Panel (text) passes.",
+  "run_id": "verify-20261120T172541Z-e152",
+  "seconds": 16.3,
+  "status": "fail",
+  "weight": 4,
+  "would_pass_without_code_gate": false
+}

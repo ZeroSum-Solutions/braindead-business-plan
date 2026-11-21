@@ -1,0 +1,131 @@
+{
+  "candidate_sha256": "84bb80856b8ac674fb5ceef22ee5c6abc45282ab6ac2a709cf1844b870ea8762",
+  "checked_at": "2026-11-20T03:43:26.567Z",
+  "example_id": "day6",
+  "failures": [
+    "carbon: mean 3.6667 is below 4.4",
+    "carbon: dimension below 4: visual_continuity, voice",
+    "grok: mean 4.0 is below 4.4",
+    "grok: dimension below 4: visual_continuity",
+    "opus: mean 3.5 is below 4.4",
+    "opus: dimension below 4: visual_continuity, phone_readability, voice",
+    "opus: candidate does not strictly beat comparison (3.5 vs 3.6667)",
+    "sol: mean 3.1667 is below 4.4",
+    "sol: dimension below 4: opening_clarity, truthful_proof, visual_continuity, voice",
+    "only 0 family(ies) passed; at least 3 are needed"
+  ],
+  "families_passed": [],
+  "judges": {
+    "carbon": {
+      "candidate_dimensions": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 3,
+        "voice": 3
+      },
+      "candidate_mean": 3.6667,
+      "failures": [
+        "mean 3.6667 is below 4.4",
+        "dimension below 4: visual_continuity, voice"
+      ],
+      "family": "google",
+      "passed": false,
+      "scores_by_role": {
+        "candidate": 3.6667,
+        "comparison": 3.1667,
+        "slop-1": 1.1667,
+        "slop-2": 1.8333,
+        "slop-3": 2.3333
+      }
+    },
+    "grok": {
+      "candidate_dimensions": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 5,
+        "truthful_proof": 4,
+        "visual_continuity": 3,
+        "voice": 4
+      },
+      "candidate_mean": 4.0,
+      "failures": [
+        "mean 4.0 is below 4.4",
+        "dimension below 4: visual_continuity"
+      ],
+      "family": "xai",
+      "passed": false,
+      "scores_by_role": {
+        "candidate": 4.0,
+        "comparison": 3.8333,
+        "slop-1": 1.6667,
+        "slop-2": 2.1667,
+        "slop-3": 3.0
+      }
+    },
+    "opus": {
+      "candidate_dimensions": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 3,
+        "truthful_proof": 4,
+        "visual_continuity": 3,
+        "voice": 3
+      },
+      "candidate_mean": 3.5,
+      "failures": [
+        "mean 3.5 is below 4.4",
+        "dimension below 4: visual_continuity, phone_readability, voice",
+        "candidate does not strictly beat comparison (3.5 vs 3.6667)"
+      ],
+      "family": "anthropic",
+      "passed": false,
+      "scores_by_role": {
+        "candidate": 3.5,
+        "comparison": 3.6667,
+        "slop-1": 1.5,
+        "slop-2": 1.8333,
+        "slop-3": 2.6667
+      }
+    },
+    "sol": {
+      "candidate_dimensions": {
+        "opening_clarity": 3,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 3
+      },
+      "candidate_mean": 3.1667,
+      "failures": [
+        "mean 3.1667 is below 4.4",
+        "dimension below 4: opening_clarity, truthful_proof, visual_continuity, voice"
+      ],
+      "family": "openai",
+      "passed": false,
+      "scores_by_role": {
+        "candidate": 3.1667,
+        "comparison": 3.0,
+        "slop-1": 1.5,
+        "slop-2": 1.6667,
+        "slop-3": 2.3333
+      }
+    }
+  },
+  "modality": "text",
+  "pack": "08-audit/acceptance-01/blind/script/day6-r1/pack",
+  "pack_id": "run-script-9387e8ed",
+  "passed": false,
+  "revision": 1,
+  "rule": {
+    "cites": "a position (timestamp, line or frame) per dimension and one observation from the last third",
+    "dimension_min": 4,
+    "forced_choice": "candidate ranks first and has a strictly higher mean than the matched comparison and every slop control; a tie or a missing score fails",
+    "judge_mean_min": 4.4,
+    "min_families": 3
+  },
+  "subject_id": "day6-r1",
+  "type": "script"
+}

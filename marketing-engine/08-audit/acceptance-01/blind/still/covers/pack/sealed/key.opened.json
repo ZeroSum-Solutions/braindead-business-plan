@@ -1,0 +1,94 @@
+{
+  "brief_sha256": "482a8f02fa14a87000bfc81334d131ee8abf8b8da8eb244d60c79d02db1faaf5",
+  "candidate_role": "candidate",
+  "items": {
+    "candidate": {
+      "note": "covers",
+      "redactions": 0,
+      "shown": {
+        "frames/001.png": "f91d0512bb98d5e308fb8934a8259d41200aced4b5de630d6e7ff5e8345fdfc2",
+        "timeline.json": "3419f50b19a7e1bbb1f05db483355c29063b8630bea5d05bb3180c3611a012f6"
+      },
+      "source_path": "07-outputs/acceptance-01/stills/cover-01.png",
+      "source_sha256": "417e04d853d705b957b0520e23efe5163b32f6f203de699122704470700973d0"
+    },
+    "comparison": {
+      "note": "matched comparison cut",
+      "redactions": 0,
+      "shown": {
+        "frames/001.png": "7b7284f3bf2609db0632e66d92953be7270e30c83ef760ab83d7154b6e8a0b20",
+        "timeline.json": "3419f50b19a7e1bbb1f05db483355c29063b8630bea5d05bb3180c3611a012f6"
+      },
+      "source_path": "/private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/p2/still/cmp-cover.png",
+      "source_sha256": "34fd10c273a58200905cca38958dc82e96aaca65c8e2fde3f352e9511da138e3"
+    },
+    "slop-1": {
+      "note": "slop control",
+      "redactions": 0,
+      "shown": {
+        "frames/001.png": "468d9955b4a8c18dd2bc2a186f87e45c5588d3045e21d4cc0a6e6d413dadef15",
+        "timeline.json": "3419f50b19a7e1bbb1f05db483355c29063b8630bea5d05bb3180c3611a012f6"
+      },
+      "source_path": "04-agents/judges/still/slop/slop-1.png",
+      "source_sha256": "6edd03cc13237b5a3b88b4bdb32106d8b34f338e8b3c0d5cbb16833b8ab014a6"
+    },
+    "slop-2": {
+      "note": "slop control",
+      "redactions": 0,
+      "shown": {
+        "frames/001.png": "262b12209b1222d34610906bd2a99094065a2e4b5f8581d1613f5f72fa0accb8",
+        "timeline.json": "3419f50b19a7e1bbb1f05db483355c29063b8630bea5d05bb3180c3611a012f6"
+      },
+      "source_path": "04-agents/judges/still/slop/slop-2.png",
+      "source_sha256": "161401bdd133fc6e2c7d85690ab8a3fa407f6963cfa13c8fab55e6b0dfa2e908"
+    },
+    "slop-3": {
+      "note": "slop control",
+      "redactions": 0,
+      "shown": {
+        "frames/001.png": "fc425729cc356be404d49db075ea3919de561203a8233c35cc3e5b2c6d5f03f1",
+        "timeline.json": "3419f50b19a7e1bbb1f05db483355c29063b8630bea5d05bb3180c3611a012f6"
+      },
+      "source_path": "04-agents/judges/still/slop/slop-3.png",
+      "source_sha256": "5f7cf56c76397fba44bf187083184a68643ed5f0c39ffe8a332087e3f11c97ae"
+    }
+  },
+  "judge_pack_sha256": {
+    "carbon": "fd9ff39a49f3d7b3fa5f4ffc1a2a43fa3ead55ac583b0b0707ccb0147bbc0cf2",
+    "grok": "ab91b665499f0e5a1c6156e19738cc34edc06a32bb7ac62b264c46aba828b34b",
+    "opus": "2ad9a30a1b73c2544a903f8a98191bf039abf21044dac73cb1a784fd211bfa1a"
+  },
+  "kind": "run",
+  "labels": {
+    "carbon": {
+      "A": "comparison",
+      "B": "candidate",
+      "C": "slop-1",
+      "D": "slop-3",
+      "E": "slop-2"
+    },
+    "grok": {
+      "A": "candidate",
+      "B": "slop-3",
+      "C": "slop-2",
+      "D": "slop-1",
+      "E": "comparison"
+    },
+    "opus": {
+      "A": "slop-1",
+      "B": "candidate",
+      "C": "slop-2",
+      "D": "slop-3",
+      "E": "comparison"
+    }
+  },
+  "modality": "frames",
+  "pack_id": "run-still-d9f1925e",
+  "roster": {
+    "carbon": "google",
+    "grok": "xai",
+    "opus": "anthropic"
+  },
+  "seed": "98dc4cd641cd50908f06fbdfb6c2f96b",
+  "type": "still"
+}

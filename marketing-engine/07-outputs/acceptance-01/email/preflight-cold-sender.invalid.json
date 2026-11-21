@@ -1,0 +1,29 @@
+{
+  "checked_at": "2026-11-19T12:30:39Z",
+  "checks": [
+    {
+      "check": "SPF",
+      "detail": "no SPF record at cold-sender.invalid",
+      "status": "fail"
+    },
+    {
+      "check": "DKIM",
+      "detail": "no DKIM key at the 13 common selectors checked (the real selector is set with the sending tool)",
+      "status": "fail"
+    },
+    {
+      "check": "DMARC",
+      "detail": "no DMARC record at _dmarc.cold-sender.invalid",
+      "status": "fail"
+    },
+    {
+      "check": "Unsubscribe headers",
+      "detail": "List-Unsubscribe (https, mailto) and One-Click post present",
+      "header": "<mailto:unsubscribe@cold-sender.invalid?subject=unsubscribe>, <https://cold-sender.invalid/u/fixture-cold-a>",
+      "status": "pass"
+    }
+  ],
+  "domain": "cold-sender.invalid",
+  "kind": "cold",
+  "overall": "fail"
+}

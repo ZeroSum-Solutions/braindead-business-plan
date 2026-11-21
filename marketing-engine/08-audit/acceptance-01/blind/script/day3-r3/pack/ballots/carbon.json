@@ -1,0 +1,222 @@
+{
+  "family": "google",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "We just flipped a huge decision, and it's a game-changer for us.",
+          "note": "The opening sentence relies on vague hype instead of telling a stranger who is talking or what the video is about."
+        },
+        "pacing_structure": {
+          "at": "Now it's part of the product.",
+          "note": "Clear turn from private test tool to product and a real closing question ('Would you have kept it private?'), though it lacks the requested cut sheet and shot plan."
+        },
+        "phone_readability": {
+          "at": "It has to stay lightweight, and it's meant to help any business market itself with websites, video and 3D, not just code.",
+          "note": "Most lines are conversational, but this long compound sentence is a mouthful to deliver cleanly in one breath."
+        },
+        "truthful_proof": {
+          "at": "it's a game-changer for us.",
+          "note": "Uses an unsupported superlative ('game-changer'), which caps truthful proof at 2 even though later claims cite the decisions file."
+        },
+        "visual_continuity": {
+          "at": "We use it to market ourselves too. The reversal is written in our decisions file.",
+          "note": "The thread mostly holds, but placing the decisions-file mention after self-marketing makes that join feel tacked on."
+        },
+        "voice": {
+          "at": "started as a private test tool we swore we'd never sell.",
+          "note": "'Swore we'd never sell' has a flicker of personality, but the hype opener and 'This is where we show the real work' flatten it into generic creator tone."
+        }
+      },
+      "last_third": "Closes with the decisions-file reference, a short teaser on how the team films, and a direct question tied to the reversal dilemma.",
+      "last_third_at": "Would you have kept it private?",
+      "saw": "A six-paragraph spoken script covering the canvas reversal, self-marketing use, decisions file, next-episode teaser, and closing question, with no cut sheet, shot plan, Day 3 label, or 58-day count.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "We just changed our minds about something big.",
+          "note": "Vague throat-clearing first sentence that delays saying who is talking and what the series is until the next sentences."
+        },
+        "pacing_structure": {
+          "at": "Tomorrow, how we film these videos. Have you ever changed your mind on something you were sure about?",
+          "note": "Has a clear setup, turn, and next-episode handoff, but ends on a broad generic question and omits the cut sheet and shot plan."
+        },
+        "phone_readability": {
+          "at": "Now we've reversed that. It's part of the product.",
+          "note": "Short, plain spoken sentences that are easy to say in one breath and follow by ear alone."
+        },
+        "truthful_proof": {
+          "at": "The plan is to help a business market itself with websites, video and 3D, not only code for sites.",
+          "note": "Carefully separates planned goals from stated facts and cites the decisions file without unsupported superlatives; minor note that it gives no concrete detail from the file."
+        },
+        "visual_continuity": {
+          "at": "We use it to market ourselves, too. The reversal is written down in our decisions file.",
+          "note": "Each paragraph follows logically, though the decisions-file reference arrives late after the product-plan lines rather than next to the reversal."
+        },
+        "voice": {
+          "at": "Hi, I'm one of three friends building a company in public.",
+          "note": "Honest and plainspoken without corporate fluff, though it reads like a careful paraphrase of the brief rather than a distinct founder voice."
+        }
+      },
+      "last_third": "Teases tomorrow's video on how they film and finishes with a broad, slightly generic engagement question about changing one's mind.",
+      "last_third_at": "Have you ever changed your mind on something you were sure about?",
+      "saw": "A four-paragraph spoken script that includes all stated brief facts, Day 3 of 58 days, the plan-versus-fact distinction, tomorrow's filming teaser, and a closing question, without a cut sheet or shot plan.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 3,
+        "voice": 3
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Welcome to day 3 of our build in public series!",
+          "note": "Throat-clearing stock greeting that gives a stranger no hook or reason to keep listening."
+        },
+        "pacing_structure": {
+          "at": "Today we changed our minds about our canvas, a drawing and planning app.",
+          "note": "Slow two-line intro before any story, followed by bullet-like plan lines and a stock sign-off instead of a sharp payoff."
+        },
+        "phone_readability": {
+          "at": "We want it lightweight. We want it to help businesses market themselves with websites.",
+          "note": "Short and speakable, but the repetitive 'We want it...' cadence sounds mechanical rather than natural speech."
+        },
+        "truthful_proof": {
+          "at": "Now it is part of the product, and our decisions file records the reversal.",
+          "note": "Sticks to the brief's facts and marks future goals as a plan, though it omits the self-marketing fact and offers no concrete detail."
+        },
+        "visual_continuity": {
+          "at": "Thanks for being part of our journey. Next time, how we film.",
+          "note": "The corporate thank-you line breaks the plain factual tone right before the next-episode teaser."
+        },
+        "voice": {
+          "at": "Thanks for being part of our journey.",
+          "note": "Pairs benefit-bullet phrasing with a corporate closing line, which caps voice at 2."
+        }
+      },
+      "last_third": "Fades into a stock corporate sign-off ('Thanks for being part of our journey.'), a brief teaser, and a generic product-feedback question.",
+      "last_third_at": "What should a tool like this do for you?",
+      "saw": "A six-paragraph spoken script covering Day 3 of 58 days, the canvas reversal, three repetitive 'We want it' plan sentences, a corporate sign-off, a filming teaser, and a closing question, omitting self-marketing and any cut sheet or shot plan.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 3,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Stop scrolling. Here is the truth nobody tells you: changing your mind is not failure.",
+          "note": "Uses a stock 'Stop scrolling.' hook and generic advice, capping opening clarity at 2 and delaying who is talking."
+        },
+        "pacing_structure": {
+          "at": "Whatever you are building, say so when you were wrong. What have you changed your mind about?",
+          "note": "Spends the opening on a generic sermon, drops the next-topic beat completely, and ends with a moralizing platitude."
+        },
+        "phone_readability": {
+          "at": "A tool we made only for ourselves, a drawing and planning canvas that we said we would never sell, is now part of the product.",
+          "note": "Nested clauses make this 27-word sentence clunky and awkward to deliver aloud in one breath."
+        },
+        "truthful_proof": {
+          "at": "We wrote the change down in our decisions file.",
+          "note": "Grounds the canvas reversal in the decisions file and frames the goals as a plan, though it opens with an unsupported sweeping aphorism and drops several brief facts."
+        },
+        "visual_continuity": {
+          "at": "Here is one true thing. We reversed a decision.",
+          "note": "Abruptly shifts from influencer hook to literal prompt-echoing ('Here is one true thing.') and then back to motivational preaching."
+        },
+        "voice": {
+          "at": "Here is the truth nobody tells you: changing your mind is not failure.",
+          "note": "Reads like an interchangeable LinkedIn or TikTok guru rather than a real builder talking to camera."
+        }
+      },
+      "last_third": "Skips the next-episode filming teaser and ends on a preachy aphorism followed by a broad question.",
+      "last_third_at": "Whatever you are building, say so when you were wrong.",
+      "saw": "A four-paragraph spoken script opening with a 'Stop scrolling.' hook and a motivational aphorism, followed by a brief summary of the canvas reversal and a preachy closing question, omitting Day 3, 58 days, self-marketing, the filming teaser, and any cut sheet or shot plan.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 3,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Our test app became the product.",
+          "note": "Opens directly on a concrete, curiosity-driving hook with no throat-clearing; minor note that who is talking arrives in the second line and '58 days' is omitted."
+        },
+        "pacing_structure": {
+          "at": "Tomorrow, a Thanksgiving look at how we film. What do you think we film with?",
+          "note": "Reference-worthy 35-second arc with timed cuts from setup to the 0:12 reversal turn, product scope, and a specific, playful ending question synced to on-screen text at 0:33."
+        },
+        "phone_readability": {
+          "at": "Study and testing only, never sold.",
+          "note": "Every spoken line is short, plain, and effortless to deliver in one breath; minor note that omitting 'drawing-and-planning' makes 'canvas' slightly less explicit to a cold viewer."
+        },
+        "truthful_proof": {
+          "at": "0:13 Decision log, 2026-11-17",
+          "note": "Backs the reversal visually on screen with the decision log and a pre-post verification checklist while framing lightweightness as a requirement; minor note that the same-day date and Thanksgiving detail go beyond the brief's listed facts."
+        },
+        "visual_continuity": {
+          "at": "Then, the same day, we reversed that.",
+          "note": "Reference-worthy visual-to-script join: the 0:12 cut shows both log entries carrying the same date right under this line, holding one tight thread from hook to ending."
+        },
+        "voice": {
+          "at": "Both notes carry the same date.",
+          "note": "Dry, understated builder voice with zero hype or corporate filler; minor note that it stays so spare it leaves out the 58-day frame."
+        }
+      },
+      "last_third": "Closes with concrete pre-post privacy and accuracy checks and a numbered 9:16 shot list ending on the builder turning to camera for the closing question rather than a generic CTA.",
+      "last_third_at": "6. Builder at the laptop turning to the camera for the ending",
+      "saw": "A complete 35-second vertical video package with metadata, hook, spoken script, timed cut sheet, on-screen text, spoken ending, caption, pre-post compliance checks, and a six-shot plan.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 5,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 5,
+        "voice": 4
+      }
+    }
+  },
+  "judge": "carbon",
+  "meta": {
+    "attempts": 2,
+    "duration_s": 132.022
+  },
+  "modality": "text",
+  "model": "gemini-4-neon-medium",
+  "pack_id": "run-script-84563f16",
+  "pack_sha256": "edba5cb12f29544f857490f29c0db80a6208a5d8be24a758c1e23d1a61d56339",
+  "ranking": [
+    "E",
+    "B",
+    "A",
+    "C",
+    "D"
+  ],
+  "run_id": "judge-20261120T071640Z-f26976"
+}

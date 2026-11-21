@@ -1,0 +1,33 @@
+## Who can set up a CRM and a booking page inside the tools I already use for a design studio?
+
+A consultant who works inside your existing tools can set up both. They build the CRM and the booking page in the software you already pay for, so you do not move to a new platform. The work is done for you, and you keep full ownership of the accounts and the data.
+
+### What is done for you?
+
+The setup covers two things: a CRM and a booking page, both built in your current tools.
+
+For the CRM, we set up a place to record each enquiry, client and project. We add the fields your studio needs, such as project type, source of the enquiry and stage. We also set up a simple pipeline, so you can see which leads are new, which are waiting on a quote and which have been won.
+
+For the booking page, we create a page where a client can pick a time for a discovery call or a consultation. It is connected to your calendar, so it only offers times when you are free. When someone books, their details go into the CRM automatically.
+
+At the end, we hand over the accounts, a short written guide and a walkthrough of how to use them.
+
+### How does it work, step by step?
+
+1. **Review.** We look at the tools you already use and how enquiries reach you today.
+2. **Plan.** We agree the fields, the pipeline stages and the booking options in writing.
+3. **Build.** We set up the CRM and the booking page in your accounts.
+4. **Test.** We make test bookings and test enquiries to check that each one lands in the right place.
+5. **Hand over.** We give you the guide and show you how to use the setup. Questions after handover are welcome.
+
+### What does it cost in time and money?
+
+We have not published a fixed price on this page. We give a quote in writing after the review step, before any work begins, so you know the cost in advance.
+
+For your time, expect to spend a short session on the review and another on the handover. You will also need to give us access to your accounts. The tools you already use may have their own subscription fees, and those stay with you. We do not add new software to your bill unless you ask us to.
+
+### Who is it for, and who is it not for?
+
+It suits a small design studio that already has tools in place, wants enquiries and bookings in one place and would rather not do the setup itself.
+
+It does not suit a studio that wants to switch to a different platform, or one that needs a large custom system. It also does not suit a studio that would rather learn to build everything on its own.

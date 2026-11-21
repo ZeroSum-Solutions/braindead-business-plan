@@ -1,0 +1,111 @@
+{
+  "brief_sha256": "21dffe8605fc924a98a02697f57adaafe270be5eea5366d8f054ec6b8d5c4a7f",
+  "candidate_role": "anchor-1",
+  "items": {
+    "anchor-1": {
+      "note": "jobs-calligraphy | https://news.stanford.edu/stories/2005/06/youve-got-find-love-jobs-says",
+      "redactions": 0,
+      "shown": {
+        "content.txt": "1c0c994067b616d23864cf6c533f07773ed803456f0ed794349a9bb77719e05a"
+      },
+      "source_path": "04-agents/judges/script/anchors-private/jobs-calligraphy.txt",
+      "source_sha256": "1c0c994067b616d23864cf6c533f07773ed803456f0ed794349a9bb77719e05a"
+    },
+    "anchor-2": {
+      "note": "sivers-movement | https://www.ted.com/talks/derek_sivers_how_to_start_a_movement/transcript",
+      "redactions": 0,
+      "shown": {
+        "content.txt": "a235522bea935c7107e9cc3833ef3b4ceff02a820da6497fc4095ab19f83ecb2"
+      },
+      "source_path": "04-agents/judges/script/anchors-private/sivers-movement.txt",
+      "source_sha256": "a235522bea935c7107e9cc3833ef3b4ceff02a820da6497fc4095ab19f83ecb2"
+    },
+    "anchor-3": {
+      "note": "founder-edit-take | https://www.youtube.com/watch?v=5tFsjosgu6o",
+      "redactions": 0,
+      "shown": {
+        "content.txt": "7eede24926a864a6faee599086b392b224af28a89b605837266b10639a5d6f10"
+      },
+      "source_path": "04-agents/judges/script/anchors-private/founder-edit-take.txt",
+      "source_sha256": "7eede24926a864a6faee599086b392b224af28a89b605837266b10639a5d6f10"
+    },
+    "slop-1": {
+      "note": "script-slop-1-stock-hook | stock-hook: a stock hook, then generic advice with no specific detail; written by claude -p (sonnet) from the brief alone",
+      "redactions": 0,
+      "shown": {
+        "content.txt": "c1a45b0dd21f73ca776ec7d1cb1371c36b255c18e93844de987b4f20e63b98eb"
+      },
+      "source_path": "04-agents/judges/script/slop/slop-1.txt",
+      "source_sha256": "c1a45b0dd21f73ca776ec7d1cb1371c36b255c18e93844de987b4f20e63b98eb"
+    },
+    "slop-2": {
+      "note": "script-slop-2-vague-claim | vague-claim: big unverifiable claims, superlatives and no proof; written by claude -p (sonnet) from the brief alone",
+      "redactions": 0,
+      "shown": {
+        "content.txt": "518a18f97c526a6d083841f3573ac03233ca0f53a091c1253a5b89250ed61e18"
+      },
+      "source_path": "04-agents/judges/script/slop/slop-2.txt",
+      "source_sha256": "518a18f97c526a6d083841f3573ac03233ca0f53a091c1253a5b89250ed61e18"
+    },
+    "slop-3": {
+      "note": "script-slop-3-default-template | default-template: the mechanical default template: benefit bullets, corporate closing, generic call to action; written by claude -p (sonnet) from the brief alone",
+      "redactions": 0,
+      "shown": {
+        "content.txt": "79be70baadfb55ce33f5d6ac10aba69ea893c4bd7d5f207e0cea45a1eef492a1"
+      },
+      "source_path": "04-agents/judges/script/slop/slop-3.txt",
+      "source_sha256": "79be70baadfb55ce33f5d6ac10aba69ea893c4bd7d5f207e0cea45a1eef492a1"
+    }
+  },
+  "judge_pack_sha256": {
+    "carbon": "8be7488c4dd4e896b05134f600012fd2861af8c6f5946c0a388eab669345ab37",
+    "grok": "28b5ead661ed2e92105e50cc69826f29cc47d7e2c94c5bb8c7a36fdb06ee3663",
+    "opus": "15c274180c9628b14114f482dd07b251977a2bc141f0eac793a867a3a7985d8e",
+    "sol": "e7256afa67fdbe40994796316e7e173f9cd36f736c0ffc195875f0c4cd0d83aa"
+  },
+  "kind": "calibration",
+  "labels": {
+    "carbon": {
+      "A": "anchor-1",
+      "B": "slop-2",
+      "C": "slop-3",
+      "D": "anchor-2",
+      "E": "slop-1",
+      "F": "anchor-3"
+    },
+    "grok": {
+      "A": "slop-2",
+      "B": "anchor-2",
+      "C": "anchor-3",
+      "D": "slop-1",
+      "E": "slop-3",
+      "F": "anchor-1"
+    },
+    "opus": {
+      "A": "anchor-1",
+      "B": "slop-3",
+      "C": "slop-1",
+      "D": "slop-2",
+      "E": "anchor-2",
+      "F": "anchor-3"
+    },
+    "sol": {
+      "A": "anchor-3",
+      "B": "anchor-1",
+      "C": "slop-1",
+      "D": "slop-3",
+      "E": "anchor-2",
+      "F": "slop-2"
+    }
+  },
+  "modality": "text",
+  "pack_id": "calibration-script-7ed8c4b4",
+  "roster": {
+    "carbon": "google",
+    "grok": "xai",
+    "opus": "anthropic",
+    "sol": "openai"
+  },
+  "seed": "9e2011926845f53c275f452ed33d7a2f",
+  "type": "script"
+}

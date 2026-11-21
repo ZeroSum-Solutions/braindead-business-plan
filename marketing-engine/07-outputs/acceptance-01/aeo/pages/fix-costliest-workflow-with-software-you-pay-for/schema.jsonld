@@ -1,0 +1,116 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://zerosumsolutions.com/#organization",
+      "name": "Zero Sum Solutions",
+      "alternateName": "Zero Sum",
+      "url": "https://zerosumsolutions.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://zerosumsolutions.com/apple-icon.png",
+        "width": 180,
+        "height": 180
+      },
+      "description": "Zero Sum Solutions is a business systems studio in Los Angeles. It fixes the costliest workflow in an established business first, inside the software the business already pays for, and audits the website its customers see.",
+      "disambiguatingDescription": "Zero Sum Solutions (zerosumsolutions.com) is a business systems studio in Los Angeles, California, led by founder Devin Wiggins. It fixes workflows inside a client's existing software and audits the website a client's customers see.",
+      "founder": {
+        "@type": "Person",
+        "name": "Devin Wiggins"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Los Angeles",
+        "addressRegion": "CA",
+        "addressCountry": "US"
+      },
+      "areaServed": [
+        {
+          "@type": "AdministrativeArea",
+          "name": "Southern California"
+        },
+        {
+          "@type": "Country",
+          "name": "United States"
+        }
+      ],
+      "sameAs": [
+        "https://github.com/ZeroSum-Solutions"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://zerosumsolutions.com/answers/fix-costliest-workflow-with-software-you-pay-for#webpage",
+      "url": "https://zerosumsolutions.com/answers/fix-costliest-workflow-with-software-you-pay-for",
+      "name": "Fix your costliest workflow with software you already pay for",
+      "description": "How to fix one costly business workflow inside the tools you already pay for, with read-only access first and your approval at each step.",
+      "inLanguage": "en-US",
+      "datePublished": "2026-11-19",
+      "dateModified": "2026-11-19",
+      "about": {
+        "@id": "https://zerosumsolutions.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://zerosumsolutions.com/#organization"
+      },
+      "mainEntity": {
+        "@id": "https://zerosumsolutions.com/answers/fix-costliest-workflow-with-software-you-pay-for#faq"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://zerosumsolutions.com/answers/fix-costliest-workflow-with-software-you-pay-for#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Where do the hours usually go?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Most established businesses already pay for good software, and the work falls in the gaps between it. An enquiry arrives on Friday afternoon, and nobody answers it until Tuesday. Bookings live in one app and invoices in another. Someone types them in twice."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does the work run, step by step?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There are five steps, and access is checked before any promise. Zero Sum looks before it touches. Read-only access comes first, and write access comes only for a build you approved. The proposal says what Zero Sum can see. You approve each milestone before it starts."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does it cost in time and money?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You spend 30 minutes on the first call, then give read-only access, agree the tests the workflow must pass, and approve each milestone. The aim is a working first workflow within four weeks. Dates depend on access to your systems and are set in your quote."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who is this for, and who is it not for?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Zero Sum fixes the costliest workflow in an established business first, inside the software the business already pays for. It is not for a business that wants to replace all its software at once. It is not for a business that wants a fixed price for the whole business before anyone has looked at it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who does the work, and who checks it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Zero Sum is Devin Wiggins, one person accountable from the first call to the handover. Devin scopes, builds and tests each project. AI agents do parts of the build; Devin checks the result before you see it, and you approve what ships."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if it does not work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There are two exits. If your software blocks access during the check, the work stops there and you get the reason in writing. If the build fails the tests you agreed, Devin has 10 business days to fix it; if it still fails, that milestone's fee is refunded."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,217 @@
+{
+  "family": "google",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "This is the most important issue we have ever published, because the shifts below will transform how we film.",
+          "note": "Makes an empty, hyped promise using banned superlatives without stating a single factual finding from this week."
+        },
+        "pacing_structure": {
+          "at": "Ranked from great to greatest.",
+          "note": "Explicitly inverts strongest-first ordering and pads every section break and the ending with empty promotional filler."
+        },
+        "phone_readability": {
+          "at": "1. Revolutionary demo opener. Hook: a bold promise. It worked because it is simply the best start. [Link]",
+          "note": "Keeps lines short enough to read quickly, but omits bold leads on all 28 items and fills each line with stock superlatives instead of scannable specifics."
+        },
+        "truthful_proof": {
+          "at": "1. AI agents for business, climbing at an incredible pace. [Link]",
+          "note": "Omits the required search counts, leaves an unclickable [Link] placeholder, and repeats unverified claims across every section."
+        },
+        "visual_continuity": {
+          "at": "1. Our revolutionary launch demo. Footage: full screen recording. Why now: perfect timing. [Link]",
+          "note": "Keeps the five required section headings in sequence, but items within sections do not connect back to earlier signals, search counts, or site changes."
+        },
+        "voice": {
+          "at": "5. Small teams now beat giants, guaranteed. [Links]",
+          "note": "Substitutes breathless hype words and invented guarantees for an editor's judgment."
+        }
+      },
+      "last_third": "Ideas 4 through 10 recycle interchangeable superlatives with vague two-word timing excuses and close by telling a daily-video team to film all ten videos in one week.",
+      "saw": "Five sections containing five outliers, five signals, five rising search terms without counts, three AI search claims, and ten video ideas, where every source is a literal [Link] or [Links] placeholder and almost every sentence uses superlative hype.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "This issue finds that videos opening on a finished result are beating videos that open on an opinion. That matters this week because we post daily, and our own screen footage is the one thing other creators cannot copy.",
+          "note": "States a clear thesis and why it matters to a daily video team in plain prose, with the defect that the title is a generic date stamp and only one of the five outliers below actually opens on a finished result."
+        },
+        "pacing_structure": {
+          "at": "7. **Answer-first page rewrite.** Film: editing our own page. Why now: AI search. [Evidence](https://example.com/i7)",
+          "note": "Drops the so-what beat altogether in Signals and Rising search terms and reduces Ranked video ideas to skeletal two-word rationales."
+        },
+        "phone_readability": {
+          "at": "1. **Hook:** \"Here is the finished tool, now watch me build it.\" Payoff first holds viewers. [Link](https://example.com/outlier-1)",
+          "note": "Lines are short, but Outliers bold the repeated label Hook five times instead of the subject, Sections 2 through 4 lack bold leads entirely, and brevity comes from omitting names and numbers."
+        },
+        "truthful_proof": {
+          "at": "1. ai agent setup: [count] searches. [Data](https://example.com/t1)",
+          "note": "Leaves literal [count] placeholders, uses dummy example.com URLs on all items, and names no real creators or publications."
+        },
+        "visual_continuity": {
+          "at": "3. **Our real monthly tool costs.** Film: billing pages. Why now: cost talk draws replies. [Evidence](https://example.com/i3)",
+          "note": "Echoes earlier section topics in the ranked ideas, but splits related cost ideas between #3 and #10 and shows no ordering logic inside Sections 1 through 4."
+        },
+        "voice": {
+          "at": "3. Founders publish weekly build logs. [A](https://example.com/s3a) [B](https://example.com/s3b) [C](https://example.com/s3c)",
+          "note": "Signals and Rising search terms are neutral lists with no judgment, and the rest relies on generic stock truisms."
+        }
+      },
+      "last_third": "Ideas 5 through 10 keep a clean one-line format, such as filming a cancel screen in Idea 10, but run thin on substance with stock two-word rationales and dummy example.com links.",
+      "saw": "Five sections matching the required item counts (five outliers, five signals, five search terms, three AI search changes, and ten ranked video ideas) written in short plain sentences, but every link points to example.com and search counts read literally as [count].",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "This week, people reward named processes and concrete results, and AI search keeps showing up across independent sources. That matters because we build in public, so we need to show real proof from our own work.",
+          "note": "States this week's two concrete patterns and ties them directly to the team's build-in-public filming goal, with only the minor note that the headline subtitle ('what to study, what to watch, what to film') is procedural rather than specific."
+        },
+        "pacing_structure": {
+          "at": "Start with idea 1, because it tests whether AI knows we exist and shows what to fix on our own site; pick idea 4 only if we want to check the traffic claim.",
+          "note": "Leads every section with its strongest evidence and holds a tight lead-detail-why rhythm across Outliers and Ranked ideas, slowed slightly by two non-actionable AEO items and a trailing methodology footer."
+        },
+        "phone_readability": {
+          "at": "1. **[tool]**: 14 Hacker News stories this week, none in the 3 weeks before.",
+          "note": "Uses clear bold leads and structured Angle/Film/Why now bullets across sections, but literal [tool] placeholders mask three rising keyword leads on a phone screen unless the reader inspects the URL query string."
+        },
+        "truthful_proof": {
+          "at": "1. **\"This is the AI Agent Audit Process every business should run to...\"**, Kallaway. 92.9x its median: 929,243 views against 9,999. [Watch](https://www.youtube.com/shorts/zFcsXAEfKTE)",
+          "note": "Backs claims with real URLs, exact baseline figures, a mixed-pool caveat, and a dated site check, but AEO items 2 and 3 cite general AI posts rather than search-citation changes and [tool] placeholders obscure several URLs and term labels."
+        },
+        "visual_continuity": {
+          "at": "Why now: [tool] had 13 Hacker News stories this week against a weekly average of 4.6 before, and people search 'how to rank in ai search'.",
+          "note": "Orders Outliers, Signals, and Keywords high-to-low by quantitative strength and weaves earlier evidence into all ten ranked ideas, with the minor note that category tags jump around in Section 5 and Idea 8 adds an unpreviewed United Airlines link."
+        },
+        "voice": {
+          "at": "No AEO change needs action yet, so first check what AI engines say about our own site, then read the source behind AEO change 1 before we react.",
+          "note": "Shows restrained editorial judgment that resists reacting to a dramatic traffic headline before checking primary sources, with the minor note that Signals 2 through 5 list headlines without inline commentary."
+        }
+      },
+      "last_third": "Ideas 7 through 10 stay grounded and filmable right through Idea 10's live robots.txt edit and commit, followed by a short methodology note disclosing that the 20-creator watchlist still awaits approval.",
+      "saw": "Five numbered sections holding five YouTube outliers with view-to-median multiples, five multi-source industry signals, five Hacker News rising terms plus five YouTube search queries, three AEO entries paired with a dated site check, ten ranked video ideas, and a brief methodology note.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 3,
+        "truthful_proof": 3,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "This issue brings together outlier videos, signals, rising search terms, AI search changes and ranked video ideas for the week ahead.",
+          "note": "Recites a generic list of section types without naming anything that happened this week, capping opening clarity at 2."
+        },
+        "pacing_structure": {
+          "at": "Thank you for reading. We remain committed to delivering timely, relevant and reliable insights that support the team's goals.",
+          "note": "Pads the top with self-promotional bullets and the bottom with corporate newsletter boilerplate while omitting all 28 required items."
+        },
+        "phone_readability": {
+          "at": "1. **Outlier videos.** Five videos from creators in our space that performed well beyond their usual reach. For each one, note the hook, why it likely worked and the source link: [link]. Editor's view: the opening line matters more than production quality, so study the first few seconds before anything else.",
+          "note": "Uses bold section labels, but folds writer instructions and generic advice into multi-sentence paragraphs with no scannable weekly items."
+        },
+        "truthful_proof": {
+          "at": "For each one, note the hook, why it likely worked and the source link: [link].",
+          "note": "Provides writer instructions and bracketed placeholders instead of real sources or counts, then falsely asserts at the bottom that every item carries an openable link."
+        },
+        "visual_continuity": {
+          "at": "Choose your top three ideas today and add them to this week's filming plan.",
+          "note": "Lists five empty section descriptions and then directs the reader to choose three video ideas that do not exist anywhere in the issue."
+        },
+        "voice": {
+          "at": "List every source link beside its signal: [links]. Editor's view: act on a signal only when more than one source agrees, and ignore the rest until they do.",
+          "note": "Leaves raw prompt imperatives in the text alongside generic platitudes and corporate PR sign-off lines."
+        }
+      },
+      "last_third": "Items 4 and 5 offer only unfilled [links] instructions rather than site changes or video ideas, then trail off into a false source claim, corporate thank-you filler, and a call to pick three nonexistent ideas.",
+      "saw": "An opening summary, three bullet points on why the digest helps, five meta-paragraphs describing what each section of a digest should include with [link] and [terms and counts] placeholders, and a three-paragraph corporate sign-off with zero actual weekly items.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 1,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 1,
+        "voice": 1
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Did you know that the videos your audience remembers are often the ones that felt the most honest?",
+          "note": "Opens with a generic rhetorical question and hands the research task back to the reader instead of reporting what happened this week."
+        },
+        "pacing_structure": {
+          "at": "Small steps, taken every day, add up to a body of work.",
+          "note": "Replaces the 28-item digest and strongest-first lead-detail-so-what rhythm with five uniform how-to paragraphs ending in a motivational cliché."
+        },
+        "phone_readability": {
+          "at": "1. **Study the outliers.** Look for videos in your space that did much better than that creator's usual work. Watch the opening seconds again and again, and write down what the hook promised the viewer. Then ask why people stayed: a clear problem, a surprising claim, or a familiar face. Borrow the structure and never the words. Save the link to each video so the others can open it and form their own view.",
+          "note": "Starts each point with a bold phrase, but packs five sentences of dense essay prose into every block rather than scannable items for a phone."
+        },
+        "truthful_proof": {
+          "at": "Record the source of every count you quote, and say plainly when a count is only an estimate.",
+          "note": "Contains zero links, counts, named creators, or specific events anywhere in the text, instructing the reader to gather the proof themselves."
+        },
+        "visual_continuity": {
+          "at": "1. **Study the outliers.**",
+          "note": "Moves logically through the five stages of a research workflow matching the brief's sequence, but holds no actual items to group or connect."
+        },
+        "voice": {
+          "at": "Treat a signal as a reason to test an idea, not as a rule to follow, and keep every link so the claim can be traced.",
+          "note": "Writes in a calm, generic tutorial tone about timeless habits rather than taking an editorial stance on this week's evidence."
+        }
+      },
+      "last_third": "Points 4 and 5 keep giving general advice on site structure and brainstorming with no concrete examples, ending on the stock motivational line 'Small steps, taken every day, add up to a body of work.'",
+      "saw": "A short rhetorical-question intro, five evergreen instructional paragraphs advising the reader how to research outliers, signals, search terms, AI search readability, and video ideas on their own, and a two-sentence motivational close with zero links or weekly data.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 1,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    }
+  },
+  "judge": "carbon",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 500.846
+  },
+  "modality": "text",
+  "model": "gemini-4-carbon-high",
+  "pack_id": "run-digest-d9f57c4a",
+  "pack_sha256": "2f46231f859845dc974ae345f873922f3d8cd25feab17140bd142e0f31ea1dac",
+  "ranking": [
+    "C",
+    "B",
+    "E",
+    "A",
+    "D"
+  ],
+  "run_id": "judge-20261119T123201Z-94ecd7"
+}

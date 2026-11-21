@@ -1,0 +1,19 @@
+{
+  "version": "email-footers-1.0.0",
+  "warm": {
+    "opt_out": "If you would rather not get notes like this from me, say so and I will stop."
+  },
+  "cold": {
+    "opt_out": "If you would rather not hear from me again, reply \"no\" and I will stop.",
+    "postal_address": {
+      "value": "100 Example Street, Los Angeles, CA 90000",
+      "approved": false,
+      "note": "FIXTURE. HUMAN: a person supplies the real postal address of the sending business (CAN-SPAM) and sets approved to true, with ZAB-40. `engine email send` refuses a cold message that carries an unapproved address unless the message is a .invalid fixture."
+    },
+    "unsubscribe": {
+      "mailto": "mailto:unsubscribe@cold-sender.invalid?subject=unsubscribe",
+      "https": "https://cold-sender.invalid/u/{ref}",
+      "note": "FIXTURE. The real sending domain is chosen in ZAB-51 and set up in ZAB-71 and ZAB-40."
+    }
+  }
+}

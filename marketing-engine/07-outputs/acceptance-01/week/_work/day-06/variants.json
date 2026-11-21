@@ -1,0 +1,246 @@
+{
+  "candidates": [
+    {
+      "text": "We said no to free trials.",
+      "type": "contrarian"
+    },
+    {
+      "text": "There is no free trial.",
+      "type": "reveal"
+    },
+    {
+      "text": "Why we skipped the free trial.",
+      "type": "question"
+    },
+    {
+      "text": "14 days, no questions asked.",
+      "type": "number"
+    },
+    {
+      "text": "A refund deletes your account data.",
+      "type": "reveal"
+    },
+    {
+      "text": "Free trials are the wrong promise.",
+      "type": "contrarian"
+    },
+    {
+      "text": "I rejected the free trial.",
+      "type": "confession"
+    },
+    {
+      "text": "Why no cheaper first month?",
+      "type": "question"
+    },
+    {
+      "text": "What happens when you ask for a refund?",
+      "type": "question"
+    },
+    {
+      "text": "Your data disappears after a refund.",
+      "type": "stakes"
+    },
+    {
+      "text": "Ask for a refund, lose your data.",
+      "type": "stakes"
+    },
+    {
+      "text": "Refund means the data goes too.",
+      "type": "stakes"
+    },
+    {
+      "text": "Month one costs the tier price.",
+      "type": "reveal"
+    },
+    {
+      "text": "No discount on month one.",
+      "type": "contrarian"
+    },
+    {
+      "text": "We weighed a free trial.",
+      "type": "confession"
+    },
+    {
+      "text": "Free trial or refund? We chose.",
+      "type": "question"
+    },
+    {
+      "text": "Would you trust a refund promise?",
+      "type": "question"
+    },
+    {
+      "text": "14 days to change your mind.",
+      "type": "number"
+    },
+    {
+      "text": "Change your mind within 14 days.",
+      "type": "number"
+    },
+    {
+      "text": "No questions asked means none.",
+      "type": "reveal"
+    },
+    {
+      "text": "Nobody will ask why you left.",
+      "type": "relatable"
+    },
+    {
+      "text": "We chose the refund over the trial.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Our refund has one catch.",
+      "type": "reveal"
+    },
+    {
+      "text": "The refund promise has a catch.",
+      "type": "stakes"
+    },
+    {
+      "text": "Ask for your money back. Seriously.",
+      "type": "relatable"
+    },
+    {
+      "text": "14 days. Money back. No questions.",
+      "type": "number"
+    },
+    {
+      "text": "Why I ruled out free trials.",
+      "type": "confession"
+    },
+    {
+      "text": "Free trial: rejected. Refund: accepted.",
+      "type": "contrarian"
+    },
+    {
+      "text": "We don't do free trials.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Pay first, refund if it's wrong.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Leave within 14 days, no questions.",
+      "type": "number"
+    },
+    {
+      "text": "Is a refund better than free?",
+      "type": "question"
+    },
+    {
+      "text": "What do you lose in a refund?",
+      "type": "question"
+    },
+    {
+      "text": "Refund it and the data's gone.",
+      "type": "stakes"
+    },
+    {
+      "text": "A cheaper first month? Rejected.",
+      "type": "reveal"
+    },
+    {
+      "text": "A higher first month? Also rejected.",
+      "type": "reveal"
+    },
+    {
+      "text": "Our whole trial policy fits here.",
+      "type": "reveal"
+    },
+    {
+      "text": "Our trial policy is a refund.",
+      "type": "reveal"
+    },
+    {
+      "text": "Try it for 14 days.",
+      "type": "number"
+    },
+    {
+      "text": "14 days to say no.",
+      "type": "number"
+    },
+    {
+      "text": "We refund you without asking why.",
+      "type": "relatable"
+    },
+    {
+      "text": "Why a refund beats a trial.",
+      "type": "contrarian"
+    },
+    {
+      "text": "A refund wipes your account data.",
+      "type": "stakes"
+    },
+    {
+      "text": "I get why you want a trial.",
+      "type": "relatable"
+    },
+    {
+      "text": "Everyone expects a free trial. We refused.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Free trials felt wrong to me.",
+      "type": "confession"
+    },
+    {
+      "text": "The decision we argued about longest.",
+      "type": "question"
+    },
+    {
+      "text": "Month one is the real test.",
+      "type": "reveal"
+    },
+    {
+      "text": "Refund policy first, trial never.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Can a refund replace a trial?",
+      "type": "question"
+    }
+  ],
+  "generator": {
+    "lane": "sonnet",
+    "model": "claude-sonnet-5-5",
+    "why": "DeepSeek not used: DeepSeek needs a person's SPEND approval of $0.4 for script:hook-variants:2026-W48 (this spend is above the no-approval limit; approved_ref is required; this re"
+  },
+  "structures": [
+    {
+      "hook_id": "hok_397cd4cb089761d1e4f6",
+      "hook_type": "contrarian",
+      "similarity": 0.3075,
+      "source_url": "https://www.youtube.com/shorts/TJ2GD_w-bAY",
+      "text": "LET GO of your $20 tasks."
+    },
+    {
+      "hook_id": "hok_9f3273f1088d2736e2d3",
+      "hook_type": "number",
+      "similarity": 0.2754,
+      "source_url": "https://www.youtube.com/shorts/H5LUL3750zk",
+      "text": "$148: the price of dinner or a diamond."
+    },
+    {
+      "hook_id": "hok_db0473706c97a6a3cbf1",
+      "hook_type": "question",
+      "similarity": 0.2737,
+      "source_url": "https://www.youtube.com/watch?v=9C5hLJ1bIzk",
+      "text": "I Tested ChatGPT's New Business Platform. Should You Switch?"
+    },
+    {
+      "hook_id": "hok_1f402d0e0202164d8cc0",
+      "hook_type": "reveal",
+      "similarity": 0.2666,
+      "source_url": "https://www.youtube.com/watch?v=HiK0ztFJsm4",
+      "text": "How to Get Rich as a Startup Founder (and How Not To)"
+    },
+    {
+      "hook_id": "hok_23376e51cfa8a6f37717",
+      "hook_type": "reveal",
+      "similarity": 0.2549,
+      "source_url": "https://www.youtube.com/shorts/2BZ38nJ9ItY",
+      "text": "The billion-dollar app built around one addictive loop"
+    }
+  ]
+}

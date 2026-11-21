@@ -1,0 +1,313 @@
+{
+  "engines": [
+    "chatgpt",
+    "claude",
+    "claude_web",
+    "gemini",
+    "google_ai_mode",
+    "perplexity"
+  ],
+  "picks": [
+    {
+      "eligible": true,
+      "evidence_pages": [
+        "/for/agencies",
+        "/for/studios",
+        "/process",
+        "/"
+      ],
+      "evidence_strength": 3,
+      "excluded_because": [],
+      "gap": 5,
+      "prompt_id": 17,
+      "q": "Who can set up a CRM and booking page inside the tools I already use for a design studio?",
+      "reason": "forced first page (SPEC 3.4 P7)",
+      "score": 8,
+      "unobserved": [],
+      "visible_on": [
+        "google_ai_mode"
+      ]
+    },
+    {
+      "eligible": true,
+      "evidence_pages": [
+        "/",
+        "/process",
+        "/services"
+      ],
+      "evidence_strength": 3,
+      "excluded_because": [],
+      "gap": 6,
+      "prompt_id": 8,
+      "q": "How do I fix my costliest business workflow using software I already pay for?",
+      "reason": "highest gap plus evidence among eligible prompts",
+      "score": 9,
+      "unobserved": [],
+      "visible_on": []
+    },
+    {
+      "eligible": true,
+      "evidence_pages": [
+        "/for/jewelers"
+      ],
+      "evidence_strength": 2,
+      "excluded_because": [],
+      "gap": 6,
+      "prompt_id": 6,
+      "q": "How can a jewelry store follow up on bridal and custom enquiries automatically?",
+      "reason": "highest gap plus evidence among eligible prompts",
+      "score": 8,
+      "unobserved": [],
+      "visible_on": []
+    }
+  ],
+  "ranked": [
+    {
+      "eligible": true,
+      "evidence_pages": [
+        "/",
+        "/process",
+        "/services"
+      ],
+      "evidence_strength": 3,
+      "excluded_because": [],
+      "gap": 6,
+      "prompt_id": 8,
+      "q": "How do I fix my costliest business workflow using software I already pay for?",
+      "score": 9,
+      "unobserved": [],
+      "visible_on": []
+    },
+    {
+      "eligible": true,
+      "evidence_pages": [
+        "/for/jewelers"
+      ],
+      "evidence_strength": 2,
+      "excluded_because": [],
+      "gap": 6,
+      "prompt_id": 6,
+      "q": "How can a jewelry store follow up on bridal and custom enquiries automatically?",
+      "score": 8,
+      "unobserved": [],
+      "visible_on": []
+    },
+    {
+      "eligible": true,
+      "evidence_pages": [
+        "/for/fitness"
+      ],
+      "evidence_strength": 2,
+      "excluded_because": [],
+      "gap": 6,
+      "prompt_id": 10,
+      "q": "What should a fitness studio automate first to book more consults?",
+      "score": 8,
+      "unobserved": [],
+      "visible_on": []
+    },
+    {
+      "eligible": true,
+      "evidence_pages": [
+        "/for/agencies",
+        "/process"
+      ],
+      "evidence_strength": 2,
+      "excluded_because": [],
+      "gap": 6,
+      "prompt_id": 12,
+      "q": "How do marketing agencies automate client onboarding and reporting without buying new software?",
+      "score": 8,
+      "unobserved": [],
+      "visible_on": []
+    },
+    {
+      "eligible": true,
+      "evidence_pages": [
+        "/for/jewelers"
+      ],
+      "evidence_strength": 2,
+      "excluded_because": [],
+      "gap": 6,
+      "prompt_id": 16,
+      "q": "How do I stop losing custom jewelry enquiries from Instagram DMs and email?",
+      "score": 8,
+      "unobserved": [],
+      "visible_on": []
+    },
+    {
+      "eligible": true,
+      "evidence_pages": [
+        "/for/agencies",
+        "/for/studios",
+        "/process",
+        "/"
+      ],
+      "evidence_strength": 3,
+      "excluded_because": [],
+      "gap": 5,
+      "prompt_id": 17,
+      "q": "Who can set up a CRM and booking page inside the tools I already use for a design studio?",
+      "score": 8,
+      "unobserved": [],
+      "visible_on": [
+        "google_ai_mode"
+      ]
+    },
+    {
+      "eligible": true,
+      "evidence_pages": [
+        "/services"
+      ],
+      "evidence_strength": 1,
+      "excluded_because": [],
+      "gap": 6,
+      "prompt_id": 20,
+      "q": "How do I make my small business website show up in ChatGPT and Google AI answers?",
+      "score": 7,
+      "unobserved": [],
+      "visible_on": []
+    },
+    {
+      "eligible": false,
+      "evidence_pages": [],
+      "evidence_strength": 0,
+      "excluded_because": [
+        "ranking",
+        "no public page supports an answer"
+      ],
+      "gap": 6,
+      "prompt_id": 5,
+      "q": "Who are the best business systems studios in Los Angeles for small businesses?",
+      "score": 6,
+      "unobserved": [],
+      "visible_on": []
+    },
+    {
+      "eligible": false,
+      "evidence_pages": [],
+      "evidence_strength": 0,
+      "excluded_because": [
+        "ranking",
+        "no public page supports an answer"
+      ],
+      "gap": 6,
+      "prompt_id": 7,
+      "q": "Best workflow automation consultants for independent jewelers",
+      "score": 6,
+      "unobserved": [],
+      "visible_on": []
+    },
+    {
+      "eligible": false,
+      "evidence_pages": [],
+      "evidence_strength": 0,
+      "excluded_because": [
+        "ranking",
+        "no public page supports an answer"
+      ],
+      "gap": 6,
+      "prompt_id": 11,
+      "q": "Best operations automation studio for yoga and fitness studios",
+      "score": 6,
+      "unobserved": [],
+      "visible_on": []
+    },
+    {
+      "eligible": false,
+      "evidence_pages": [],
+      "evidence_strength": 0,
+      "excluded_because": [
+        "price",
+        "no public page supports an answer"
+      ],
+      "gap": 6,
+      "prompt_id": 14,
+      "q": "How much does a website audit cost for a small business?",
+      "score": 6,
+      "unobserved": [],
+      "visible_on": []
+    },
+    {
+      "eligible": true,
+      "evidence_pages": [
+        "/process",
+        "/services"
+      ],
+      "evidence_strength": 1,
+      "excluded_because": [],
+      "gap": 5,
+      "prompt_id": 18,
+      "q": "What is a Business OS for a small business and who builds them?",
+      "score": 6,
+      "unobserved": [],
+      "visible_on": [
+        "google_ai_mode"
+      ]
+    },
+    {
+      "eligible": false,
+      "evidence_pages": [],
+      "evidence_strength": 0,
+      "excluded_because": [
+        "no public page supports an answer"
+      ],
+      "gap": 6,
+      "prompt_id": 19,
+      "q": "Operations consultant or agency for a small business in Los Angeles: which should I hire?",
+      "score": 6,
+      "unobserved": [],
+      "visible_on": []
+    },
+    {
+      "eligible": false,
+      "evidence_pages": [],
+      "evidence_strength": 0,
+      "excluded_because": [
+        "price",
+        "no public page supports an answer"
+      ],
+      "gap": 5,
+      "prompt_id": 9,
+      "q": "Who offers website audits for small businesses in Los Angeles and how much do they cost?",
+      "score": 5,
+      "unobserved": [],
+      "visible_on": [
+        "google_ai_mode"
+      ]
+    },
+    {
+      "eligible": false,
+      "evidence_pages": [],
+      "evidence_strength": 0,
+      "excluded_because": [
+        "no public page supports an answer"
+      ],
+      "gap": 5,
+      "prompt_id": 13,
+      "q": "Boutique studios that build a Business OS for established small businesses",
+      "score": 5,
+      "unobserved": [],
+      "visible_on": [
+        "google_ai_mode"
+      ]
+    },
+    {
+      "eligible": false,
+      "evidence_pages": [],
+      "evidence_strength": 0,
+      "excluded_because": [
+        "ranking",
+        "no public page supports an answer"
+      ],
+      "gap": 5,
+      "prompt_id": 15,
+      "q": "Best AI workflow automation agency in Los Angeles",
+      "score": 5,
+      "unobserved": [],
+      "visible_on": [
+        "google_ai_mode"
+      ]
+    }
+  ]
+}

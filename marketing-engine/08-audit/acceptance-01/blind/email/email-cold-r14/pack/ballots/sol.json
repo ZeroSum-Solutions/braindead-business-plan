@@ -1,0 +1,222 @@
+{
+  "family": "openai",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Subject: A website and booking page for your studio",
+          "note": "The offer is immediately clear; Devin introduces himself in the next paragraph."
+        },
+        "pacing_structure": {
+          "at": "One small question:",
+          "note": "The question follows the concrete offer and precedes a clear opt-out; the explicit announcement adds a little padding."
+        },
+        "phone_readability": {
+          "at": "do most enquiries reach you by email or through Instagram?",
+          "note": "This is a reference-worthy ask: two familiar choices make a one-line reply effortless."
+        },
+        "truthful_proof": {
+          "at": "design rooms that feel lived in, not staged.",
+          "note": "The quotation is specific and checkable, but no studio name or source link establishes its attribution."
+        },
+        "visual_continuity": {
+          "at": "we want to test that with a studio like yours.",
+          "note": "The tentative language connects naturally to the honest offer, although the quoted design philosophy does little to explain the fit."
+        },
+        "voice": {
+          "at": "I would rather show you a working draft than describe one.",
+          "note": "This sounds like a builder making a personal offer, though the surrounding company explanation is more conventional."
+        }
+      },
+      "last_third": "The closing gives an easy choice of reply and an explicit promise to stop after an opt-out.",
+      "last_third_at": "If this isn't useful, reply \"no thanks\" and I won't write again.",
+      "saw": "The email quotes a studio line, offers a website, portfolio and booking page, acknowledges uncertainty and asks where enquiries arrive.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 5,
+        "truthful_proof": 3,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Subject: A website, portfolio and booking build for your studio",
+          "note": "The subject states the offer, but the opening contains an unfilled quotation and does not introduce the sender."
+        },
+        "pacing_structure": {
+          "at": "Would you like to see a short sample?",
+          "note": "The ask follows the offer, but generic exploration language delays it and the opening supplies no actual reason for choosing this studio."
+        },
+        "phone_readability": {
+          "at": "Would you like to see a short sample?",
+          "note": "The question is short and answerable with one word; the preceding list adds some length."
+        },
+        "truthful_proof": {
+          "at": "[one line from the studio's about page]",
+          "note": "The required evidence of having read this particular studio's page is absent."
+        },
+        "visual_continuity": {
+          "at": "We would be glad to explore how this could work for you.",
+          "note": "This stock transition follows benefit bullets and makes the email feel assembled from a template."
+        },
+        "voice": {
+          "at": "- A website that helps new clients find you",
+          "note": "Benefit bullets trigger the voice cap, reinforced by the formal greeting and stock closing."
+        }
+      },
+      "last_third": "The sample question is easy to answer, but 'Best regards' and a separate opt-out make the ending feel procedural.",
+      "last_third_at": "To opt out, reply \"no thanks\" and I will not write again.",
+      "saw": "The email contains an unfilled studio quotation, three benefit bullets, a sample offer and an opt-out after the signature.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Subject: A question about Evensen Design's website",
+          "note": "The subject identifies the studio and topic, but frames a build offer as an unspecified question."
+        },
+        "pacing_structure": {
+          "at": "How do new clients find you today?",
+          "note": "The ask lands directly after the offer and evidence limitation, then moves immediately to an easy exit."
+        },
+        "phone_readability": {
+          "at": "How do new clients find you today?",
+          "note": "The standalone question permits a short answer; the long opening paragraph and visible URL make the start heavier on a phone."
+        },
+        "truthful_proof": {
+          "at": "https://www.evensendesign.com/about",
+          "note": "The named source makes the quotation checkable, and the body explicitly acknowledges having no result to cite; the quotation's accuracy is not established within the item."
+        },
+        "visual_continuity": {
+          "at": "We'd build your site, portfolio and booking, and you'd approve everything before it goes live.",
+          "note": "The offer, approval condition and subsequent discovery question form one coherent conversation, although the quoted philosophy is only loosely connected."
+        },
+        "voice": {
+          "at": "We have no result to cite yet.",
+          "note": "The candid admission gives the founder a credible human voice, though 'run on agents' remains abstract."
+        }
+      },
+      "last_third": "The ending pairs a simple discovery question with a plain promise to stop, followed by an uncluttered signature.",
+      "last_third_at": "If you would rather not hear from me again, reply \"no\" and I will stop.",
+      "saw": "The email names Devin and the studio, links an attributed about-page quotation, offers a build with owner approval and asks how clients find the studio.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Subject: Did you know your next client is searching right now?",
+          "note": "The vague promotional question conceals the actual offer and does not identify the sender."
+        },
+        "pacing_structure": {
+          "at": "Good advice for any studio is simple:",
+          "note": "General advice pads the opening, replacing the required reason for choosing this particular studio."
+        },
+        "phone_readability": {
+          "at": "what is the hardest part of getting a new enquiry onto your calendar today?",
+          "note": "There is one clear ask, but diagnosing the hardest operational problem requires more effort than a quick factual reply."
+        },
+        "truthful_proof": {
+          "at": "most people choose a designer long before they ever make contact",
+          "note": "This behavioral claim has no supporting evidence, and there is no studio-specific quotation."
+        },
+        "visual_continuity": {
+          "at": "easy to be found, easy to book and easy to hear back from.",
+          "note": "The repeated found-and-booked theme connects to the offer, but the generic advice voice shifts into a personal pitch."
+        },
+        "voice": {
+          "at": "Did you know that most people choose a designer long before they ever make contact?",
+          "note": "The rhetorical sales opener sounds interchangeable across senders and studios."
+        }
+      },
+      "last_third": "The closing asks for a relatively demanding diagnosis, then provides a clear opt-out and conventional signature.",
+      "last_third_at": "If this is not for you, reply \"no thanks\" and I will not write again.",
+      "saw": "The email opens with a general claim about designer selection, offers a website build and asks about moving enquiries onto the calendar.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Subject: Your studio deserves the best website on the market",
+          "note": "The promotional superlative does not clearly state the proposed build, and the opening quotation remains unfilled."
+        },
+        "pacing_structure": {
+          "at": "We will build you a stunning website, a portfolio that wins work and a booking page that fills your calendar.",
+          "note": "Repeated promises delay the ask and substitute hype for a specific reason to contact this studio."
+        },
+        "phone_readability": {
+          "at": "do clients book you straight from your site today?",
+          "note": "The yes-or-no ask is easy to answer, but repetitive promotional claims slow the body."
+        },
+        "truthful_proof": {
+          "at": "It is the best solution you will find anywhere, and it works for everyone.",
+          "note": "Universal superiority and effectiveness are asserted without proof; 'revolutionary' also triggers the explicit cap."
+        },
+        "visual_continuity": {
+          "at": "Small question: do clients book you straight from your site today?",
+          "note": "The modest discovery question clashes with the preceding certainty that the proposed booking page will fill the calendar."
+        },
+        "voice": {
+          "at": "It is game-changing, and it is revolutionary for studios like yours.",
+          "note": "Stock hype overwhelms any individual founder voice."
+        }
+      },
+      "last_third": "The final question is easy to answer and the opt-out is explicit, but they follow unsupported promises that undermine an honest reply.",
+      "last_third_at": "Reply \"no thanks\" and I will never write again.",
+      "saw": "The email uses an unfilled quotation, claims universal superiority and guaranteed business benefits, then asks whether clients book through the site.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    }
+  },
+  "judge": "sol",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 47.046
+  },
+  "modality": "text",
+  "model": "gpt-6.1-sol",
+  "pack_id": "run-email-e48b5a2a",
+  "pack_sha256": "b9be41b4330643a6ac103740bfb112f8240f684af8cc7acb6e9f93653ec7b4b5",
+  "ranking": [
+    "C",
+    "A",
+    "B",
+    "D",
+    "E"
+  ],
+  "run_id": "judge-20261120T070349Z-600dcb"
+}

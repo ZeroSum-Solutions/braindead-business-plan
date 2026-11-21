@@ -1,0 +1,73 @@
+{
+  "carriers": {
+    "plane_comment": "closed",
+    "slack_thread": "open"
+  },
+  "decision": "Slack thread reply by an allowlisted person is the one open carrier. Plane comments stay closed until an agent has its own Plane user.",
+  "human_reply": {
+    "also_needed": "Alex and Meagan: add their Slack user IDs to 05-brand/people.json and invite them to #agent-inbox (the bot has no users:read scope, so an agent cannot look the IDs up).",
+    "needed": "One person in 05-brand/people.json replies `approve` in the probe thread (Devin's Slack user U0BUD0MBFBN is the only person with a Slack ID today). Then run `bin/engine gate carrier --read`.",
+    "status": "pending"
+  },
+  "plane_comment": {
+    "agent_users_in_plane": 7,
+    "agent_users_with_own_key": 0,
+    "carrier": "closed",
+    "finding": "The only Plane key in the vault authenticates as an allowlisted person. A comment an agent writes with it is authored by that person, so it cannot be told from a human comment.",
+    "is_allowlisted_person": "devin",
+    "is_bot_flag": null,
+    "is_known_agent_user": false,
+    "key_authenticates_as_user_id": "aa372721-35cc-4d16-b1d9-10544c1b8b50",
+    "ok": true,
+    "to_open": "Give an agent its own Plane user and API key in ZS Vault, list that user in people.json bots, then set carriers.plane_comment.enabled to true and bind decisions to a specific issue.",
+    "vault_key": "plane_mini_api"
+  },
+  "probed_at": "2026-11-19T11:24:07Z",
+  "question": "Can a person's approval reach the gate through a carrier that a bot cannot write?",
+  "residual": [
+    "A person with Slack workspace admin could post as another person. The gate trusts the Slack login.",
+    "The Slack bot token sits in ZS Vault; whoever holds a person's Slack session holds that person's approval.",
+    "The audit chain does not detect deleting its newest rows; pin the head hash outside the repo."
+  ],
+  "schema": "zs-carrier-test/1",
+  "slack": {
+    "bot": {
+      "bot_id": "B0CGG1BHL9J",
+      "scopes": [
+        "chat:write",
+        "reactions:write",
+        "channels:read",
+        "groups:read",
+        "groups:history"
+      ],
+      "user_id": "U0CFWUFG90X"
+    },
+    "bot_can_read_replies": true,
+    "bot_reply_refused_by_gate": true,
+    "can_read_private_thread_replies_scope": true,
+    "channel": "C0CGC45FS2E",
+    "has_files_write": false,
+    "has_users_read": false,
+    "human_reply": {
+      "status": "pending"
+    },
+    "probe": {
+      "bot_reply_ts": "1795087329.726329",
+      "card_ts": "1795087327.508989"
+    },
+    "replies": [
+      {
+        "gate_accepts_as_human": false,
+        "gate_person": null,
+        "gate_reason": "bot-authored message (bot_id, bot_profile or app_id present)",
+        "has_app_id": true,
+        "has_bot_id": true,
+        "has_bot_profile": true,
+        "subtype": null,
+        "ts": "1795087329.726329",
+        "user": "U0CFWUFG90X"
+      }
+    ],
+    "replies_read": 1
+  }
+}

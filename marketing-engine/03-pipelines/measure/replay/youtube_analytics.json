@@ -1,0 +1,170 @@
+[
+ {
+  "video_id": "rehearsal-yt-01",
+  "captured_at": "2026-10-25T19:57:55Z",
+  "timezone": "America/Los_Angeles",
+  "start_date": "publish",
+  "end_date": "2026-10-25",
+  "rows": {
+   "views": 1619,
+   "averageViewDuration": 10.83,
+   "estimatedMinutesWatched": 292.2,
+   "shares": 19,
+   "subscribersGained": 3
+  }
+ },
+ {
+  "video_id": "rehearsal-yt-01",
+  "captured_at": "2026-10-26T22:52:40Z",
+  "timezone": "America/Los_Angeles",
+  "start_date": "publish",
+  "end_date": "2026-10-26",
+  "rows": {
+   "views": 2460,
+   "averageViewDuration": 10.3,
+   "estimatedMinutesWatched": 422.3,
+   "shares": 24,
+   "subscribersGained": 6
+  }
+ },
+ {
+  "video_id": "rehearsal-yt-01",
+  "captured_at": "2026-11-01T01:33:37Z",
+  "timezone": "America/Los_Angeles",
+  "start_date": "publish",
+  "end_date": "2026-11-01",
+  "rows": {
+   "views": 3825,
+   "averageViewDuration": 10.34,
+   "estimatedMinutesWatched": 659.0,
+   "shares": 44,
+   "subscribersGained": 11
+  }
+ },
+ {
+  "video_id": "rehearsal-yt-02",
+  "captured_at": "2026-10-26T19:51:47Z",
+  "timezone": "America/Los_Angeles",
+  "start_date": "publish",
+  "end_date": "2026-10-26",
+  "rows": {
+   "views": 1498,
+   "averageViewDuration": 11.14,
+   "estimatedMinutesWatched": 278.2,
+   "shares": 22,
+   "subscribersGained": 3
+  }
+ },
+ {
+  "video_id": "rehearsal-yt-02",
+  "captured_at": "2026-10-27T19:39:50Z",
+  "timezone": "America/Los_Angeles",
+  "start_date": "publish",
+  "end_date": "2026-10-27",
+  "rows": {
+   "views": 2388,
+   "averageViewDuration": 11.07,
+   "estimatedMinutesWatched": 440.7,
+   "shares": 25,
+   "subscribersGained": 7
+  }
+ },
+ {
+  "video_id": "rehearsal-yt-02",
+  "captured_at": "2026-11-01T21:46:30Z",
+  "timezone": "America/Los_Angeles",
+  "start_date": "publish",
+  "end_date": "2026-11-01",
+  "rows": {
+   "views": 3543,
+   "averageViewDuration": 10.62,
+   "estimatedMinutesWatched": 626.9,
+   "shares": 37,
+   "subscribersGained": 9
+  }
+ },
+ {
+  "video_id": "rehearsal-yt-05",
+  "captured_at": "2026-10-29T20:32:24Z",
+  "timezone": "America/Los_Angeles",
+  "start_date": "publish",
+  "end_date": "2026-10-29",
+  "rows": {
+   "views": 1787,
+   "averageViewDuration": 14.46,
+   "estimatedMinutesWatched": 430.7,
+   "shares": 38,
+   "subscribersGained": 7
+  }
+ },
+ {
+  "video_id": "rehearsal-yt-05",
+  "captured_at": "2026-10-30T22:26:39Z",
+  "timezone": "America/Los_Angeles",
+  "start_date": "publish",
+  "end_date": "2026-10-30",
+  "rows": {
+   "views": 2685,
+   "averageViewDuration": 14.79,
+   "estimatedMinutesWatched": 662.0,
+   "shares": 57,
+   "subscribersGained": 10
+  }
+ },
+ {
+  "video_id": "rehearsal-yt-05",
+  "captured_at": "2026-11-05T02:03:37Z",
+  "timezone": "America/Los_Angeles",
+  "start_date": "publish",
+  "end_date": "2026-11-05",
+  "rows": {
+   "views": 4128,
+   "averageViewDuration": 14.43,
+   "estimatedMinutesWatched": 992.8,
+   "shares": 100,
+   "subscribersGained": 13
+  }
+ },
+ {
+  "video_id": "rehearsal-yt-09",
+  "captured_at": "2026-11-02T21:03:55Z",
+  "timezone": "America/Los_Angeles",
+  "start_date": "publish",
+  "end_date": "2026-11-02",
+  "rows": {
+   "views": 1120,
+   "averageViewDuration": 7.01,
+   "estimatedMinutesWatched": 130.9,
+   "shares": 6,
+   "subscribersGained": 1
+  }
+ },
+ {
+  "video_id": "rehearsal-yt-09",
+  "captured_at": "2026-11-03T22:08:04Z",
+  "timezone": "America/Los_Angeles",
+  "start_date": "publish",
+  "end_date": "2026-11-03",
+  "rows": {
+   "views": 1771,
+   "averageViewDuration": 6.96,
+   "estimatedMinutesWatched": 205.5,
+   "shares": 11,
+   "subscribersGained": 1
+  }
+ },
+ {
+  "video_id": "rehearsal-yt-09",
+  "captured_at": "2026-11-08T22:39:09Z",
+  "timezone": "America/Los_Angeles",
+  "start_date": "publish",
+  "end_date": "2026-11-08",
+  "rows": {
+   "views": 2515,
+   "averageViewDuration": 6.75,
+   "estimatedMinutesWatched": 283.0,
+   "shares": 16,
+   "subscribersGained": 3
+  }
+ }
+]

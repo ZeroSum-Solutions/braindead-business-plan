@@ -1,0 +1,21 @@
+{
+  "_note": "Cold draft. First line carries the public URL and uses the words of source.quote. One link at most, and it is that URL. blocked_until stays until a person clears ZAB-51, ZAB-40 and ZAB-41.",
+  "id": "cold-<segment>-<n>",
+  "kind": "cold",
+  "segment": "cold-<segment>",
+  "step": 1,
+  "recipient_ref": "ref:<opaque id>",
+  "to": "<name>@recipient.invalid",
+  "from_name": "<sender's full name>",
+  "from_addr": "<sender mailbox on the approved cold domain>",
+  "subject": "<plain>",
+  "date": "2026-01-01T09:00:00+00:00",
+  "body": [
+    "Hi <first name>,",
+    "Your <page> (<public url>) says <words from the quote>. <what we saw, in one more sentence, no flattery>.",
+    "<one question>"
+  ],
+  "source": {"url": "<public https page>", "quote": "<3 or more words copied from that page>"},
+  "blocked_until": ["ZAB-51", "ZAB-40", "ZAB-41"],
+  "fixture": true
+}

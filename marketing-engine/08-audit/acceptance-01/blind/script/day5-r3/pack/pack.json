@@ -1,0 +1,43 @@
+{
+  "brief_sha256": "6f91eca35e7a0d8ca8f07c95340efff08835af98d52ebfcc176b53a1dca6b4b4",
+  "created_at": "2026-11-20T07:16:12.338Z",
+  "example_id": "day5",
+  "expected_judges": [
+    {
+      "family": "google",
+      "judge": "carbon"
+    },
+    {
+      "family": "xai",
+      "judge": "grok"
+    },
+    {
+      "family": "anthropic",
+      "judge": "opus"
+    },
+    {
+      "family": "openai",
+      "judge": "sol"
+    }
+  ],
+  "item_count": 5,
+  "judge_pack_sha256": {
+    "carbon": "1606eefe8872619cf40a8c4ffd007e725720bb7d0b2fd9e8c074f562c051d19f",
+    "grok": "20b8342be6c7dd8ce0d0c3efbfd34d700ef1ec4e1e495ca3bcb6d70eede65f57",
+    "opus": "09fe587506809bf56bf7842da7e0417f253bc82dbb17b037a2bd9c3102fd296e",
+    "sol": "da438afc13956c1af14fff4bfbafa39697950ff3caa750d476e2c39daa1dd084"
+  },
+  "key_commitment": "006587788bdec3a14fb8b873d57d6c3620190f7c3979fb1e284cf43f159edd49",
+  "kind": "run",
+  "lint": {
+    "findings": 0,
+    "ok": true,
+    "terms_checked": 52
+  },
+  "modality": "text",
+  "pack_id": "run-script-619e29f5",
+  "redactions": 0,
+  "revision": 3,
+  "subject_id": "day5-r3",
+  "type": "script"
+}

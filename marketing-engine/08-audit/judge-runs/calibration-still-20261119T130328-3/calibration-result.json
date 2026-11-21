@@ -1,0 +1,202 @@
+{
+  "active": [
+    "carbon",
+    "grok",
+    "opus"
+  ],
+  "active_families": [
+    "anthropic",
+    "google",
+    "xai"
+  ],
+  "anchors": [
+    {
+      "id": "linear-hero",
+      "role": "anchor-1",
+      "url": "https://linear.app"
+    },
+    {
+      "id": "stripe-hero",
+      "role": "anchor-2",
+      "url": "https://stripe.com"
+    },
+    {
+      "id": "resend-hero",
+      "role": "anchor-3",
+      "url": "https://resend.com"
+    }
+  ],
+  "calibrated_at": "2026-11-19T13:13:54.637Z",
+  "eligible": true,
+  "judges": {
+    "carbon": {
+      "active": true,
+      "anchor_means": {
+        "anchor-1": 3.6667,
+        "anchor-2": 3.3333,
+        "anchor-3": 3.8333
+      },
+      "family": "google",
+      "fingerprint": {
+        "backend": "agy",
+        "family": "google",
+        "model": "gemini-4-carbon-high"
+      },
+      "margin": 1.6666,
+      "model": "gemini-4-carbon-high",
+      "ranking": [
+        "anchor-3",
+        "anchor-1",
+        "anchor-2",
+        "slop-1",
+        "slop-3",
+        "slop-2"
+      ],
+      "reasons": [],
+      "recent": [
+        true,
+        true,
+        true
+      ],
+      "slop_means": {
+        "slop-1": 1.6667,
+        "slop-2": 1.0,
+        "slop-3": 1.5
+      },
+      "valid": true
+    },
+    "grok": {
+      "active": true,
+      "anchor_means": {
+        "anchor-1": 4.3333,
+        "anchor-2": 3.0,
+        "anchor-3": 4.0
+      },
+      "family": "xai",
+      "fingerprint": {
+        "backend": "grok",
+        "family": "xai",
+        "model": "grok-4.7"
+      },
+      "margin": 1.0,
+      "model": "grok-4.7",
+      "ranking": [
+        "anchor-1",
+        "anchor-3",
+        "anchor-2",
+        "slop-1",
+        "slop-3",
+        "slop-2"
+      ],
+      "reasons": [],
+      "recent": [
+        true,
+        true,
+        true
+      ],
+      "slop_means": {
+        "slop-1": 2.0,
+        "slop-2": 1.1667,
+        "slop-3": 1.5
+      },
+      "valid": true
+    },
+    "opus": {
+      "active": true,
+      "anchor_means": {
+        "anchor-1": 3.8333,
+        "anchor-2": 3.6667,
+        "anchor-3": 3.6667
+      },
+      "family": "anthropic",
+      "fingerprint": {
+        "backend": "claude",
+        "family": "anthropic",
+        "model": "claude-opus-5-5"
+      },
+      "margin": 1.8334,
+      "model": "claude-opus-5-5",
+      "ranking": [
+        "anchor-1",
+        "anchor-2",
+        "anchor-3",
+        "slop-1",
+        "slop-3",
+        "slop-2"
+      ],
+      "reasons": [],
+      "recent": [
+        true,
+        true,
+        true
+      ],
+      "slop_means": {
+        "slop-1": 1.8333,
+        "slop-2": 1.0,
+        "slop-3": 1.6667
+      },
+      "valid": true
+    },
+    "sol": {
+      "active": false,
+      "anchor_means": {
+        "anchor-1": 3.5,
+        "anchor-2": 2.5,
+        "anchor-3": 3.3333
+      },
+      "family": "openai",
+      "fingerprint": {
+        "backend": "codex",
+        "family": "openai",
+        "model": "gpt-6.1-sol"
+      },
+      "margin": 0.6667,
+      "model": "gpt-6.1-sol",
+      "ranking": [
+        "anchor-1",
+        "anchor-3",
+        "anchor-2",
+        "slop-1",
+        "slop-3",
+        "slop-2"
+      ],
+      "reasons": [],
+      "recent": [
+        true,
+        false,
+        true
+      ],
+      "slop_means": {
+        "slop-1": 1.8333,
+        "slop-2": 1.3333,
+        "slop-3": 1.5
+      },
+      "valid": true
+    }
+  },
+  "key_commitment": "430362b9092abcabbe0a6988f5f61cb05dbb38bff29df5d694480187288662c0",
+  "modality": "frames",
+  "pack": "08-audit/judge-runs/calibration-still-20261119T130328-3",
+  "pack_id": "calibration-still-6a494f74",
+  "probe_id": "probe-20261119T111535",
+  "rule": "a judge is active only when its last 3 calibration runs under its current backend, model and family were all valid (every anchor mean strictly above every slop mean and the forced ranking puts all anchors first); failed runs stay in the window; at least 3 active families make the type eligible",
+  "schema": 2,
+  "slop_controls": [
+    {
+      "id": "still-slop-1-gradient-hero",
+      "recipe": "gradient-hero: a purple gradient hero with a generic promise, emoji decoration and a vague trust line; rendered from HTML at phone size",
+      "role": "slop-1"
+    },
+    {
+      "id": "still-slop-2-dense-low-contrast",
+      "recipe": "dense-low-contrast: dense small light-grey serif text on a light background, no hierarchy, filler copy; rendered from HTML at phone size",
+      "role": "slop-2"
+    },
+    {
+      "id": "still-slop-3-default-template",
+      "recipe": "default-template: a placeholder logo, headline and image box, bullet list and default blue button; rendered from HTML at phone size",
+      "role": "slop-3"
+    }
+  ],
+  "type": "still"
+}

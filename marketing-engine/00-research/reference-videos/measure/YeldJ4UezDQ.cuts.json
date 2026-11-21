@@ -1,0 +1,37 @@
+{
+ "ok": true,
+ "video": "media/comet-perplexity-YeldJ4UezDQ.mp4",
+ "start": 0,
+ "end": 72.334,
+ "fps": 25,
+ "cuts": [
+  { "t": 3.16, "frame": 79, "frames": 4, "change": 110.1 },
+  { "t": 8.16, "frame": 204, "frames": 3, "change": 124.4 },
+  { "t": 8.56, "frame": 214, "frames": 5, "change": 98 },
+  { "t": 20.72, "frame": 518, "frames": 2, "change": 22.5 },
+  { "t": 27.44, "frame": 686, "frames": 2, "change": 20.8 },
+  { "t": 28.2, "frame": 705, "change": 12.1 },
+  { "t": 30.48, "frame": 762, "frames": 2, "change": 17 },
+  { "t": 50.4, "frame": 1260, "change": 203.2 },
+  { "t": 50.48, "frame": 1262, "frames": 3, "change": 20.4 },
+  { "t": 62.96, "frame": 1574, "frames": 3, "change": 50.1 }
+ ],
+ "not_cuts": [
+  { "t": 26.6, "kind": "fast" },
+  { "t": 29.36, "kind": "fast" }
+ ],
+ "shots": [
+  { "start": 0, "end": 3.16, "seconds": 3.16 },
+  { "start": 3.16, "end": 8.16, "seconds": 5 },
+  { "start": 8.16, "end": 8.56, "seconds": 0.4 },
+  { "start": 8.56, "end": 20.72, "seconds": 12.16 },
+  { "start": 20.72, "end": 27.44, "seconds": 6.72 },
+  { "start": 27.44, "end": 28.2, "seconds": 0.76 },
+  { "start": 28.2, "end": 30.48, "seconds": 2.28 },
+  { "start": 30.48, "end": 50.4, "seconds": 19.92 },
+  { "start": 50.4, "end": 50.48, "seconds": 0.08 },
+  { "start": 50.48, "end": 62.96, "seconds": 12.48 },
+  { "start": 62.96, "end": 72.334, "seconds": 9.37 }
+ ],
+ "_meta": { "version": "0.9.72", "latestVersion": "0.9.72", "updateAvailable": false, "checkedAt": "2026-11-20T08:55:19.192Z", "skillsOutdated": 2, "skillsMissing": 0 }
+}

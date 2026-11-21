@@ -1,0 +1,222 @@
+{
+  "family": "google",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "frames"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "001.png",
+          "note": "Row 1 (checklist) and row 2 (counter at 0 with CHECKS PASSED) open on deliberate, legible start states rather than blank frames, though row 1 of 003.png starts with a heavily blurred caption."
+        },
+        "pacing_structure": {
+          "at": "002.png",
+          "note": "Structured rows like the eased counter (0-17-26-29-30) and timeline (01-05) have crisp five-frame arcs, but rows 1, 2, and 3 on 002.png (hook title, lower third, name reveal) settle by frame 3 and look nearly identical across frames 3 to 5."
+        },
+        "phone_readability": {
+          "at": "003.png",
+          "note": "Primary headlines and numbers read well, but the smallest monospace labels (such as 'INTERNAL_REHEARSAL' and zoomed-out terminal text in frames 1-3 of row 1) are tiny for phone viewing, and early frames of row 2 ('BEFORE / A plan on paper') have low contrast on black."
+        },
+        "truthful_proof": {
+          "at": "003.png",
+          "note": "Row 1 (screen frame zoom) highlights and zooms into real CLI output showing '30/30 text checks pass WCAG AA' and 'Check passed', while 001.png row 2 counts real checks passed from 0 to 30 with a synced progress bar."
+        },
+        "visual_continuity": {
+          "at": "001.png",
+          "note": "Across all twelve blocks, the near-black ground, subtle indigo glow, serif display type, italic indigo emphasis, and monospace eyebrows stay locked as one system while only the active checklist item, counter digit, or timeline node changes."
+        },
+        "voice": {
+          "at": "001.png",
+          "note": "The decelerating ease-out counter (0, 17, 26, 29, 30) paired with editorial italic indigo accents ('next?', 'yet.', 'Ship') and the focus-pull log inspection on 003.png give the set a distinct founder-editorial point of view."
+        }
+      },
+      "last_third": "In frames 4 and 5 across 003.png, the screen zoom settles on readable log output with a sharp caption (slightly clipped at the terminal's side edges), the split compare reveals the AFTER card clearly, the timeline lands on italic indigo '05 Ship', and the word caption settles cleanly on 'No name yet.'",
+      "last_third_at": "003.png",
+      "saw": "Three dark-themed contact sheets displaying all twelve requested UI motion blocks (four rows of five frames per sheet) using editorial serif typography, italic indigo highlights, monospace micro-labels, and a subtle indigo radial glow.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 3,
+        "phone_readability": 3,
+        "truthful_proof": 5,
+        "visual_continuity": 5,
+        "voice": 5
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "002.png",
+          "note": "Row 1 (hook title) and row 3 (name reveal), as well as row 4 of 001.png (end question), start on completely blank white frames with no opening pose or cue."
+        },
+        "pacing_structure": {
+          "at": "001.png",
+          "note": "Row 1 (checklist) and row 2 (counter 0-6-20-35-41) progress clearly across all five frames, but row 4 and all four rows of 002.png rely on plain opacity fades rather than staged motion."
+        },
+        "phone_readability": {
+          "at": "003.png",
+          "note": "In row 4 (word caption), 'Three friends. No name yet.' overflows the right safe margin and clips mid-word to 'Three friends. No na' in frames 4 and 5, and early fade frames on 002.png rows 2 and 4 have near-invisible low-contrast text on white."
+        },
+        "truthful_proof": {
+          "at": "003.png",
+          "note": "While the checklist, counter, and timeline show real state changes, row 1 captions 'Check output from the real log' while displaying generic green horizontal placeholder bars instead of real terminal text."
+        },
+        "visual_continuity": {
+          "at": "001.png",
+          "note": "The off-white canvas, dark sans-serif hierarchy, and cobalt blue accent hold consistently across all rows while only the checkboxes, counter value/bar, or timeline fill advance; only the overflowing bottom caption on 003.png breaks layout discipline."
+        },
+        "voice": {
+          "at": "002.png",
+          "note": "The plain white cards, default sans-serif type, cobalt blue borders, and simple opacity fades across rows 1 to 4 read like a generic starter template rather than a crafted product voice."
+        }
+      },
+      "last_third": "In frames 4 and 5 of 003.png, the timeline and split compare settle cleanly, but the screen zoom ends on abstract green placeholder bars and the bottom word caption fails to wrap, clipping off the right edge as 'Three friends. No na'.",
+      "last_third_at": "003.png",
+      "saw": "Three light-themed contact sheets displaying all twelve requested UI motion blocks (four rows of five frames per sheet) with bold dark sans-serif typography and cobalt blue accents on an off-white background.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 2,
+        "truthful_proof": 2,
+        "visual_continuity": 4,
+        "voice": 2
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "top: row 1 left frame",
+          "note": "The first frame is a wall of repeated 'lorem ipsum' placeholder text with no subject, hierarchy, or indication of any upcoming motion."
+        },
+        "pacing_structure": {
+          "at": "bottom: row 4",
+          "note": "All five frames across the row are completely identical with zero visible motion from 0 to 100 percent."
+        },
+        "phone_readability": {
+          "at": "body: row 3",
+          "note": "The pale gray text on an off-white background is tiny (well under 24 px phone equivalent), low contrast, and clipped off the right edge of every frame."
+        },
+        "truthful_proof": {
+          "at": "middle: row 2 center frames",
+          "note": "Every row contains only repeated 'lorem ipsum dolor sit amet' filler with zero product state or real content."
+        },
+        "visual_continuity": {
+          "at": "upper: rows 1-2",
+          "note": "There is no UI motion system or moving element at all, only a single static placeholder block duplicated twenty times and missing eight of the twelve requested blocks."
+        },
+        "voice": {
+          "at": "bottom: row 4 right frames",
+          "note": "Raw unstyled placeholder text shows no editorial voice or motion design."
+        }
+      },
+      "last_third": "The final two frames of row 4 at the bottom right remain identical walls of clipped, low-contrast 'lorem ipsum' text with no change, state, or readable end state.",
+      "last_third_at": "bottom: row 4 right frames",
+      "saw": "One contact sheet of four identical rows and five identical columns filled with tiny, low-contrast light-gray 'lorem ipsum' text clipped at the right edge with no motion or UI elements.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_readability": 1,
+        "truthful_proof": 1,
+        "visual_continuity": 1,
+        "voice": 1
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "top: row 1 left frame",
+          "note": "Frame 1 shows nearly invisible low-contrast purple text on a purple gradient, failing to establish a deliberate, readable opening pose."
+        },
+        "pacing_structure": {
+          "at": "middle: row 3",
+          "note": "Every row is a plain linear opacity fade of static text on a gradient with no other transform or state progression."
+        },
+        "phone_readability": {
+          "at": "left: row 3 left frames",
+          "note": "In frames 1 and 2, both the headline ('Level up') and smaller 'Learn more' label have severely low contrast against the purple gradient."
+        },
+        "truthful_proof": {
+          "at": "middle: row 2",
+          "note": "Generic slogans ('full potential', 'Learn more') carry no real product state or proof and cover only four repetitive rows instead of twelve blocks."
+        },
+        "visual_continuity": {
+          "at": "upper: rows 1-2",
+          "note": "The purple-magenta gradient and serif typography stay consistent across frames, but the sheet repeats one identical gradient card template four times rather than a 12-block UI system."
+        },
+        "voice": {
+          "at": "bottom: row 4 right frames",
+          "note": "Stock motivational clichés ('Be unstoppable / Learn more') paired with a default opacity fade on a generic gradient show no product-specific voice."
+        }
+      },
+      "last_third": "The last two frames of row 4 at the bottom right finish the plain opacity fade so 'Be unstoppable' and 'Learn more' become legible white-on-purple, but offer no real product state or next action.",
+      "last_third_at": "bottom: row 4 right frames",
+      "saw": "One contact sheet of four rows of five frames showing generic motivational phrases ('Unlock your', 'full potential', 'Level up', 'Be unstoppable') with 'Learn more' fading in via plain opacity on a purple-to-magenta gradient.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "top: row 1 left frames",
+          "note": "Frames 1 and 2 show only a blank wireframe middle between 'LOGO' and 'Click here', giving no hint of what content is about to appear."
+        },
+        "pacing_structure": {
+          "at": "bottom: row 4",
+          "note": "Frames 1 and 2 are identical with no motion at all, followed by a plain horizontal slide-in of text across frames 3 to 5."
+        },
+        "phone_readability": {
+          "at": "middle: row 2 center frames",
+          "note": "The bullet points ('- Point 1 / 2 / 3') and 'Click here' label are very small for phone size, and the sliding text is clipped mid-word ('pany', 'nt 1') at the left edge in frames 3 and 4."
+        },
+        "truthful_proof": {
+          "at": "middle: row 2 right frames",
+          "note": "All four rows repeat identical placeholder copy ('LOGO', 'Our Company', 'Point 1-3', 'Click here') with zero real product state."
+        },
+        "visual_continuity": {
+          "at": "upper: rows 1-2",
+          "note": "The 'LOGO' header and blue 'Click here' button stay anchored while the body text slides in, but duplicating one wireframe four times fails the twelve-block brief."
+        },
+        "voice": {
+          "at": "bottom: row 4 right frames",
+          "note": "An unstyled wireframe with default serif type, a generic blue button, and a stock slide-in has no editorial or product point of view."
+        }
+      },
+      "last_third": "In frames 4 and 5 of row 4 at the bottom right, the text is still clipped at the left edge in frame 4 ('Company', 'nt 1') before settling in frame 5 on placeholder copy ('Our Company', 'Point 1-3') above a static 'Click here' button.",
+      "last_third_at": "bottom: row 4 right frames",
+      "saw": "One contact sheet of four identical wireframe rows, each showing a static empty 'LOGO' box and blue 'Click here' button while 'Our Company' and '- Point 1 / 2 / 3' slide in clipped from the left edge in frames 3 to 5.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    }
+  },
+  "judge": "carbon",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 118.721
+  },
+  "modality": "frames",
+  "model": "gemini-4-neon-medium",
+  "pack_id": "run-motion-32995be3",
+  "pack_sha256": "d3057ebaae5f23bf25e05ffc71cce5233474743b09b5243bc8d66b056558f4f4",
+  "ranking": [
+    "A",
+    "B",
+    "E",
+    "D",
+    "C"
+  ],
+  "run_id": "judge-20261120T071540Z-23415e"
+}

@@ -1,0 +1,28 @@
+## Who can set up a CRM and a booking page inside the tools I already use for a design studio?
+
+Ever wondered how some studios keep clients organised while you chase emails? A consultant who works inside the tools you already own can do it. They connect your contact list, enquiry form and calendar into one setup, so enquiries become records and bookings land without retyping.
+
+### What gets done?
+
+The work is to join up what you already have rather than add a new platform. A form collects enquiries. A contact record keeps the history of each client. A booking page lets a person choose a time that suits you. Reminders and follow-up notes sit on the same record.
+
+The goal is simple: information is entered once and then used again wherever it is needed. A good provider also writes down what they built, so you or someone else can change it later.
+
+### How does it work, step by step?
+
+1. List the tools you already use and what each one does.
+2. Decide what you want to know about each client and each project.
+3. Connect the enquiry form to your contact list.
+4. Build the booking page and link it to your calendar.
+5. Test it with a few practice enquiries and fix what breaks.
+6. Go through the finished setup with the provider and keep their notes.
+
+Each step is small. Most of the effort goes into the second one, because the setup can only track what you decide is worth tracking.
+
+### What does it cost, and who is it for?
+
+This page does not quote a price, because the cost depends on your tools and how much needs connecting. Ask any provider for a written quote that lists what is included and what is not. Expect to spend your own time too: answering questions, choosing what to track, and testing the result.
+
+It suits a studio owner who already has tools in place, wants them to work together and would rather not learn each one in depth. It does not suit an owner who wants a full rebuild on a new platform, has not yet chosen tools, or expects the setup to run itself without any later attention.
+
+Before you hire anyone, ask to see an earlier setup they built and what the client does with it today.

@@ -1,0 +1,222 @@
+{
+  "family": "xai",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "We're going to film our company every single day for 58 days.",
+          "note": "The first sentence gives the 58-day daily film and the next says a founder is speaking on day one. No personal name is given."
+        },
+        "pacing_structure": {
+          "at": "Right now it's early.",
+          "note": "The turn is this early-status admission, the payoff is that the viewer will see success or failure, and the piece ends by asking what to build first. 'So here's my question' announces the ask before the ask."
+        },
+        "phone_readability": {
+          "at": "Some parts work, and a lot of it doesn't.",
+          "note": "This is short, plain, and one breath. The booking-tool sentence just before it is the long breath."
+        },
+        "truthful_proof": {
+          "at": "a simple booking tool for small local gyms",
+          "note": "The build is a booking tool for local gyms and studios, tied to class seats and text messages, with 58 days and a weekly team video. Which parts already work is never named."
+        },
+        "visual_continuity": {
+          "at": "If it goes well, you'll see it.",
+          "note": "That line joins the earlier admission that a lot does not work to the promise that both outcomes will be shown. The booking-tool sentence steps aside from the filming thread and then the status line returns."
+        },
+        "voice": {
+          "at": "If it doesn't, you'll see that too.",
+          "note": "A keeper: a founder willing to show the broken parts, in a line specific enough to reuse. The rest of the script stays in that same plain voice."
+        }
+      },
+      "last_third": "It lands on one specific question about what to build first, after promising the viewer will also see the work if it fails.",
+      "last_third_at": "what would you want to see us build first?",
+      "saw": "A founder says they will film the company every day for 58 days, names a booking tool for local gyms and studios, admits much of it does not work yet, and asks what to build first.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 5
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "A daily record, not a launch.",
+          "note": "The first spoken line is a slogan. It does not say who is talking or what the company is building."
+        },
+        "pacing_structure": {
+          "at": "That's the plan.",
+          "note": "The spoken middle restates the daily plan and never turns. The question sits outside the script as two optional endings, one for a clean Day 1 and one for a redo."
+        },
+        "phone_readability": {
+          "at": "One short video every day, for 58 days.",
+          "note": "The spoken lines are short and easy in one breath. 'helps people build a business from nothing' is the abstract line and says build twice."
+        },
+        "truthful_proof": {
+          "at": "helps people build a business from nothing",
+          "note": "That company claim has no product, customer, or event behind it, so proof stays capped. Elsewhere the item does name Meagan, 58 days, and a before-to-after screen change."
+        },
+        "visual_continuity": {
+          "at": "one real change goes from before to after",
+          "note": "The cuts run in one line from the team at the laptop, to the 58-day notes, to the workspace, to that before-and-after change, then back to the team. 'That's the plan' and 'We'll show you the work' repeat the lines above them."
+        },
+        "voice": {
+          "at": "We'll show you the work.",
+          "note": "The hook line has a stance, a record rather than a launch. The body lines could belong to any series, and Meagan is named as a person in frame rather than by anything she says."
+        }
+      },
+      "last_third": "The close is a posting checklist and a shot list that ends with the team looking up, including checks that 58 days are really marked and no logo is on screen.",
+      "last_third_at": "The team looks up from the screen, for the ending.",
+      "saw": "A Day 1 shot plan and short script that opens on 'A daily record, not a launch,' puts Meagan and a team at a laptop, times cuts to 35 seconds, and gives two conditional ending questions.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Stop scrolling, because this one is for you.",
+          "note": "This is a stock scroll hook. The opening does not say who is talking or what is being built."
+        },
+        "pacing_structure": {
+          "at": "What would you build if you just started?",
+          "note": "There is no turn, only a pep talk and then an announcement. The ending question repeats 'just start' and asks about the viewer's life rather than this build."
+        },
+        "phone_readability": {
+          "at": "one short video a day, so you can watch it come together.",
+          "note": "The slogan lines are easy to say. The company sentence that contains this clause stacks team, filming, daily videos, and watching it come together into one long breath."
+        },
+        "truthful_proof": {
+          "at": "the secret is simple: just start",
+          "note": "The advice has no number, name, place, or event, and the company is described only as a small team building our company."
+        },
+        "visual_continuity": {
+          "at": "So that's why we're starting today.",
+          "note": "The 'so' does not follow from the belief advice. Several slogan sentences could be dropped without leaving a gap in the company announcement."
+        },
+        "voice": {
+          "at": "never give up on your vision",
+          "note": "Lines such as 'trust the process' and this one are interchangeable poster voice. No phrase belongs to one speaker."
+        }
+      },
+      "last_third": "The close says day one starts now and asks what the viewer would build if they just started, repeating the opening advice.",
+      "last_third_at": "What would you build if you just started?",
+      "saw": "A speaker says 'Stop scrolling,' stacks advice about starting and persisting, then says a small team will film its company one short video a day and asks what the viewer would build.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "the most powerful scheduling app ever made",
+          "note": "A stranger can tell this is a scheduling app they are being asked to watch. The sentence names no person, and the reason to stay is the superlative."
+        },
+        "pacing_structure": {
+          "at": "Stick around, because this is going to be huge.",
+          "note": "The piece stays in pitch mode, with no turn. It tells the viewer to stick around, calls the build huge, then asks a broad chore question."
+        },
+        "phone_readability": {
+          "at": "tired of juggling a pile of tools",
+          "note": "The sentence that ends here is a mouthful: best on the market, game-changer, and juggling tools in one breath. Shorter lines around it are easy."
+        },
+        "truthful_proof": {
+          "at": "a total game-changer",
+          "note": "Also 'the most powerful scheduling app ever made,' 'the best solution on the market,' 'every single minute,' and 'the fastest-moving build you've ever seen' have nothing specific behind them and would mislead a stranger."
+        },
+        "visual_continuity": {
+          "at": "It's completely revolutionary.",
+          "note": "The film-every-day lines do follow the promise that the viewer will watch. This sentence, and the best-on-the-market sentence beside it, repeat the opener and can be removed without a gap."
+        },
+        "voice": {
+          "at": "No filters, no fluff",
+          "note": "Feature list, 'completely revolutionary,' and 'Stick around' are stock creator copy. No line belongs to one person."
+        }
+      },
+      "last_third": "The close tells the viewer to stick around because this is going to be huge, then asks which single chore an app should handle.",
+      "last_third_at": "What's the one chore you'd love an app to just handle for you?",
+      "saw": "A speaker calls the product the most powerful scheduling app ever made, says it covers bookings, payments, and reminders, promises a daily film plus a weekly team video, and asks which chore an app should handle.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hey everyone, welcome to Day 1 of our build in public journey!",
+          "note": "This is a welcome throat-clear. It says Day 1 of a build-in-public series and does not say who is talking or what the platform is."
+        },
+        "pacing_structure": {
+          "at": "Follow along and hit subscribe so you never miss an update.",
+          "note": "There is no turn. A benefit block sits in the middle, and the ending subscribes the viewer before the question about what to build first."
+        },
+        "phone_readability": {
+          "at": "Save time on the tasks that slow you down.",
+          "note": "The sentences are short and plain enough to say aloud. 'We are building a simple platform that helps teams work smarter' stays in written 'we are' and 'we will' form."
+        },
+        "truthful_proof": {
+          "at": "more time, more clarity, and more results",
+          "note": "Those benefits, and 'helps teams work smarter,' have no number, name, customer, or event behind them. The 58 days is the one specific figure."
+        },
+        "visual_continuity": {
+          "at": "you get more time, more clarity, and more results",
+          "note": "After the 58-day filming sentence, this starts a brochure. The next three sentences repeat time, clarity, and results and can be removed without a gap."
+        },
+        "voice": {
+          "at": "deliver real value every step of the way",
+          "note": "Save time, gain clarity, and achieve results read as benefit bullets, and the close is a subscribe line. The voice could be any brand account."
+        }
+      },
+      "last_third": "The close says the team is excited to deliver real value, tells the viewer to follow and hit subscribe, then asks what to build first.",
+      "last_third_at": "Follow along and hit subscribe so you never miss an update.",
+      "saw": "A speaker welcomes viewers to Day 1 of a 58-day build, says they are making a platform that helps teams work smarter, lists time, clarity, and results, then says to subscribe and asks what to build first.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    }
+  },
+  "judge": "grok",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 498.229
+  },
+  "modality": "text",
+  "model": "grok-4.7",
+  "pack_id": "run-script-5f719d81",
+  "pack_sha256": "836382da341696e5a454f5678040bb286cb9f8eff8ecd962d5e33a54abf99294",
+  "ranking": [
+    "A",
+    "B",
+    "E",
+    "D",
+    "C"
+  ],
+  "run_id": "judge-20261120T012356Z-d24504"
+}

@@ -1,0 +1,9 @@
+Day 3: the app we built just to test things is now part of our product.
+
+We made a canvas, a simple drawing space, only for ourselves. We never planned to sell it. It was a place to try ideas.
+
+But it turned out to be useful, so today we moved it into the real product. That changes how we treat it. Customers will use it now, so it has to stay light and fast. We can't let it get heavy with extra features.
+
+So today I started cutting back what it loads, to keep it small.
+
+Tomorrow, on Day 4, I'll measure how fast it opens and show you the number.

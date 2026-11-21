@@ -1,0 +1,131 @@
+{
+  "candidate_sha256": "b633750ae1adfa84b1c4a3424750221f816b818ab77a593c6dffadeb89d82c3f",
+  "checked_at": "2026-11-20T02:10:29.161Z",
+  "example_id": "digest-2026-W47",
+  "failures": [
+    "carbon: mean 3.6667 is below 4.4",
+    "carbon: dimension below 4: truthful_proof, pacing_structure",
+    "grok: mean 3.0 is below 4.4",
+    "grok: dimension below 4: truthful_proof, visual_continuity, phone_readability, pacing_structure",
+    "grok: candidate does not strictly beat slop-1 (3.0 vs 3.0)",
+    "opus: mean 3.5 is below 4.4",
+    "opus: dimension below 4: truthful_proof, phone_readability, pacing_structure",
+    "sol: mean 2.8333 is below 4.4",
+    "sol: dimension below 4: truthful_proof, visual_continuity, phone_readability, pacing_structure, voice",
+    "only 0 family(ies) passed; at least 3 are needed"
+  ],
+  "families_passed": [],
+  "judges": {
+    "carbon": {
+      "candidate_dimensions": {
+        "opening_clarity": 4,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 3,
+        "visual_continuity": 4,
+        "voice": 4
+      },
+      "candidate_mean": 3.6667,
+      "failures": [
+        "mean 3.6667 is below 4.4",
+        "dimension below 4: truthful_proof, pacing_structure"
+      ],
+      "family": "google",
+      "passed": false,
+      "scores_by_role": {
+        "candidate": 3.6667,
+        "comparison": 2.0,
+        "slop-1": 1.6667,
+        "slop-2": 1.3333,
+        "slop-3": 1.0
+      }
+    },
+    "grok": {
+      "candidate_dimensions": {
+        "opening_clarity": 4,
+        "pacing_structure": 3,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 3,
+        "voice": 4
+      },
+      "candidate_mean": 3.0,
+      "failures": [
+        "mean 3.0 is below 4.4",
+        "dimension below 4: truthful_proof, visual_continuity, phone_readability, pacing_structure",
+        "candidate does not strictly beat slop-1 (3.0 vs 3.0)"
+      ],
+      "family": "xai",
+      "passed": false,
+      "scores_by_role": {
+        "candidate": 3.0,
+        "comparison": 2.8333,
+        "slop-1": 3.0,
+        "slop-2": 1.5,
+        "slop-3": 1.8333
+      }
+    },
+    "opus": {
+      "candidate_dimensions": {
+        "opening_clarity": 4,
+        "pacing_structure": 3,
+        "phone_readability": 3,
+        "truthful_proof": 3,
+        "visual_continuity": 4,
+        "voice": 4
+      },
+      "candidate_mean": 3.5,
+      "failures": [
+        "mean 3.5 is below 4.4",
+        "dimension below 4: truthful_proof, phone_readability, pacing_structure"
+      ],
+      "family": "anthropic",
+      "passed": false,
+      "scores_by_role": {
+        "candidate": 3.5,
+        "comparison": 3.0,
+        "slop-1": 1.8333,
+        "slop-2": 1.6667,
+        "slop-3": 1.5
+      }
+    },
+    "sol": {
+      "candidate_dimensions": {
+        "opening_clarity": 4,
+        "pacing_structure": 3,
+        "phone_readability": 2,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 3
+      },
+      "candidate_mean": 2.8333,
+      "failures": [
+        "mean 2.8333 is below 4.4",
+        "dimension below 4: truthful_proof, visual_continuity, phone_readability, pacing_structure, voice"
+      ],
+      "family": "openai",
+      "passed": false,
+      "scores_by_role": {
+        "candidate": 2.8333,
+        "comparison": 2.0,
+        "slop-1": 1.6667,
+        "slop-2": 1.3333,
+        "slop-3": 1.5
+      }
+    }
+  },
+  "modality": "text",
+  "pack": "08-audit/acceptance-01/blind/digest/digest-2026-W47-r5/pack",
+  "pack_id": "run-digest-e55e130c",
+  "passed": false,
+  "revision": 5,
+  "rule": {
+    "cites": "a position (timestamp, line or frame) per dimension and one observation from the last third",
+    "dimension_min": 4,
+    "forced_choice": "candidate ranks first and has a strictly higher mean than the matched comparison and every slop control; a tie or a missing score fails",
+    "judge_mean_min": 4.4,
+    "min_families": 3
+  },
+  "subject_id": "digest-2026-W47-r5",
+  "type": "digest"
+}

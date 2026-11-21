@@ -1,0 +1,222 @@
+{
+  "family": "google",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "frames"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "001.png",
+          "note": "Frame 001.png (t=0s) shows 'THE #1 BEST SOLUTION' while the transcript opens with 'The number one best solution in the world', giving zero indication of what the company or product actually is."
+        },
+        "pacing_structure": {
+          "at": "003.png",
+          "note": "After flashing three slogan cards across t=0s, t=0.5s, and t=2s (003.png), the video stalls into static 6-second text cards at t=8s, t=14s, t=20s, and t=26s with no setup, turn, or payoff."
+        },
+        "phone_readability": {
+          "at": "004.png",
+          "note": "Even the two-line text 'REVOLUTIONARY TECHNOLOGY' in 004.png has strong yellow-on-black contrast, but the 16:9 horizontal aspect ratio shrinks the whole video into a letterboxed strip on a vertical phone."
+        },
+        "truthful_proof": {
+          "at": "003.png",
+          "note": "Frame 003.png (t=2s) claims 'TRUSTED BY MILLIONS' (followed by 'GUARANTEED SUCCESS' in 005.png) on a plain black card with zero screen output, product, or real evidence."
+        },
+        "visual_continuity": {
+          "at": "001.png",
+          "note": "Frames 001.png and 005.png hold the same centered yellow sans-serif type on a black ground, but the entire sequence is a generic 16:9 horizontal text template with no real subject."
+        },
+        "voice": {
+          "at": "005.png",
+          "note": "The transcript line 'Revolutionary, game changing technology. Guaranteed success.' sounds like generic spam ad copy rather than a specific human founder."
+        }
+      },
+      "last_third": "Slides 006.png (t=20s, 'THE FUTURE IS HERE') and 007.png (t=26s, 'JOIN NOW') end on a hollow generic call to action without ever naming or showing what the viewer would join.",
+      "last_third_at": "007.png",
+      "saw": "Seven horizontal black slides with centered yellow all-caps hype slogans from 'THE #1 BEST SOLUTION' to 'JOIN NOW', paired with a matching spoken transcript and no product or person shown.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "001.png",
+          "note": "Frame 001.png (t=0s) shows 'Are you READY to level up?' with the transcript 'Hey guys, are you ready to level up your business?', telling the viewer nothing about the three friends or their engine."
+        },
+        "pacing_structure": {
+          "at": "004.png",
+          "note": "After three rapid cards at t=0s, t=0.5s, and t=2s, the pace slows to static 6-second intervals at t=8s (004.png, 'Here is the secret nobody tells you'), t=14s, t=20s, and t=26s for a cliché platitude turn."
+        },
+        "phone_readability": {
+          "at": "002.png",
+          "note": "The smallest element is the tiny centered rocket emoji in 002.png (with two-line text in 003.png–005.png), and the horizontal 16:9 framing wastes most of a vertical phone screen."
+        },
+        "truthful_proof": {
+          "at": "002.png",
+          "note": "Frame 002.png (t=0.5s) places a tiny stock rocket emoji on a bare purple-blue gradient instead of showing any real machine, screen, or human step."
+        },
+        "visual_continuity": {
+          "at": "001.png",
+          "note": "Frames 001.png and 006.png keep a uniform purple-to-blue gradient and centered white sans-serif font, though 002.png drops in a lone tiny emoji and the whole 16:9 deck looks like stock social output."
+        },
+        "voice": {
+          "at": "005.png",
+          "note": "The spoken line 'Here is the secret nobody tells you. Success starts with a mindset shift.' is interchangeable influencer filler rather than a founder's real point of view."
+        }
+      },
+      "last_third": "Frames 006.png (t=20s, 'Take action today!') and 007.png (t=26s, 'Like and subscribe!') trail off into stock social-media engagement prompts with no specific ask or payoff.",
+      "last_third_at": "007.png",
+      "saw": "Seven horizontal purple-to-blue gradient slides showing centered white motivational text, one small rocket emoji, and 'Like and subscribe!', paired with a generic business-mindset spoken transcript.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "001.png",
+          "note": "Frame 001.png (t=0.5s) opens directly on real 'internal_rehearsal' terminal checks with caption 'Nothing works yet.' (followed by 'Three friends.' in 002.png at t=3.0s), avoiding any slow intro, but drops the viewer cold into 30+ raw log lines without context while 'result: PASS' contradicts 'Nothing works yet.'"
+        },
+        "pacing_structure": {
+          "at": "009.png",
+          "note": "Terminal cuts advance every 2.5–5s (t=0.5s, t=3.0s, t=8.0s, t=13.0s, t=18.0s, t=20.5s), but visually every section remains the same flat wall of scrolling text with an uncaptioned gap at t=8.0s and the closing ask in 009.png (t=20.5s) vanishing before t=22.367s."
+        },
+        "phone_readability": {
+          "at": "001.png",
+          "note": "Capped at 2 because centered captions ('Nothing works yet.' in 001.png, 'What should we build' in 009.png) sit directly over bright white terminal text that bleeds through the translucent box, while the smallest 'REC 00:25.2 internal_rehearsal' header hugs the top edge and terminal lines wrap mid-word ('model chi/ldren')."
+        },
+        "truthful_proof": {
+          "at": "004.png",
+          "note": "Frame 004.png (t=8.0s) shows unobscured real terminal output including actual failures ('ok': false, 'no cli.py', 'no PIPELINE.md', exit 1) alongside engine checks in 002.png and 009.png, with only minor caption overlap on lines in 006.png–007.png."
+        },
+        "visual_continuity": {
+          "at": "001.png",
+          "note": "Frames 001.png and 007.png hold an identical vertical terminal crop, 'REC ... internal_rehearsal' header bar, monospace scale, and caption style, with only abrupt jump-cuts into solid red mismatch logs in 003.png and 008.png."
+        },
+        "voice": {
+          "at": "007.png",
+          "note": "Opening with 'Nothing works yet.' (001.png) and stating 'Every line you see [comes from] this machine.' (006.png–007.png) sounds candid, specific, and anti-hype, with only the final word 'next?' clipped from the captions after 009.png."
+        }
+      },
+      "last_third": "After the partial caption 'What should we build' in 009.png (t=20.5s), the final frame 010.png (t=22.367s) drops the question entirely and ends on a raw 'engine models audit' JSON block with no held ask.",
+      "last_third_at": "010.png",
+      "saw": "Ten vertical frames of a raw terminal rehearsal recording running engine self-checks, git logs, and model audits, overlaid with small centered white captions on translucent dark pills.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 3,
+        "phone_readability": 2,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "001.png",
+          "note": "Frame 001.png (t=0s) displays the literal placeholder heading 'Company Name' with transcript 'Welcome to Company Name. Our mission is to provide excellent service.', leaving the viewer with broken boilerplate and no reason to stay."
+        },
+        "pacing_structure": {
+          "at": "003.png",
+          "note": "Three bare section titles flash at t=0s, t=0.5s, and t=2s (003.png, 'Our Values'), then the video stalls on static 6-second empty headers at t=8s, t=14s, t=20s, and t=26s with no turn or payoff."
+        },
+        "phone_readability": {
+          "at": "005.png",
+          "note": "The centered heading 'Why Choose Us' in 005.png (matching the other two-to-three-word headers) has dark-on-white contrast, but the 16:9 horizontal frame shrinks into a small letterboxed rectangle on a vertical phone."
+        },
+        "truthful_proof": {
+          "at": "004.png",
+          "note": "Frame 004.png (t=8s) shows only the two words 'Our Services' on a white rectangle while the speaker says 'Our services include solutions', providing zero product, screen, or real proof."
+        },
+        "visual_continuity": {
+          "at": "001.png",
+          "note": "Frames 001.png and 007.png keep the exact same blue-bordered white slide layout and dark centered sans-serif font, but the sequence is a generic 16:9 corporate deck skeleton with no real visual subject."
+        },
+        "voice": {
+          "at": "004.png",
+          "note": "The transcript line 'Our services include solutions. Why choose us, we care.' is unedited corporate placeholder text rather than a human voice."
+        }
+      },
+      "last_third": "Frames 006.png (t=20s, 'Contact Us' with no contact details) and 007.png (t=26s, 'Thank You') fade out on empty slide-deck closing headers with no real ask.",
+      "last_third_at": "007.png",
+      "saw": "Seven horizontal white slides inside a blue border showing bare boilerplate section headings from 'Company Name' to 'Thank You', paired with a placeholder corporate transcript.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "001.png",
+          "note": "Frame 001.png (t=0.5s) pairs the 'DAY 01' badge, large headline 'Nothing works yet. We start anyway.', and caption 'Nothing works yet.' over real terminal checks (followed by 'Three friends.' in 002.png at t=3.0s), immediately establishing premise and stakes, with only minor overlap on '[ok ] secrets-scan' and duplicate 'Nothing works yet.' text."
+        },
+        "pacing_structure": {
+          "at": "004.png",
+          "note": "The video shifts cleanly every few seconds from the hook (t=0.5s–5.5s) to the 'OUR DAILY LOOP' turn at t=8.0s (004.png), the 'CHECKS WE RAN' proof beat at t=13.0s, and the held end card at t=20.5s–22.267s, with only a minor note that 'OUR DAILY LOOP' stops after two items ('01 Film', '02 Cut')."
+        },
+        "phone_readability": {
+          "at": "004.png",
+          "note": "Headlines and left-aligned captions sit large and crisp inside phone safe zones, but the smallest tracked uppercase micro-labels—'OUR DAILY LOOP' with '01'/'02' in 004.png, 'CHECKS WE RAN' in 006.png, and 'ONE QUESTION' in 010.png—overlap directly onto undimmed grey terminal strings like '\"handoff\"' and '\"judge\"'."
+        },
+        "truthful_proof": {
+          "at": "006.png",
+          "note": "Real rehearsal terminal output is visible behind every scene (such as '$ engine scan secrets' in 002.png and '[ok ] budget' in 006.png), but in 006.png (t=13.0s) a heavy dark vignette, glowing orb, and synthetic 'CHECKS WE RAN' overlay obscure most of the actual terminal lines right as the caption claims 'Every line you see'."
+        },
+        "visual_continuity": {
+          "at": "003.png",
+          "note": "While the white-and-periwinkle serif/sans palette stays consistent, frames 001.png and 003.png clash in background framing—003.png zooms in so the top 'REC' bar disappears and right-edge characters clip ('!= sq')—and 004.png–007.png place fixed foreground callouts directly colliding with undimmed terminal text."
+        },
+        "voice": {
+          "at": "010.png",
+          "note": "Blunt spoken lines like 'Nothing works yet.' (001.png) paired with 'What should we build next?' and 'TOMORROW: DAY TWO. SAME DESK.' (010.png) sound like real builders starting in public, with only the 'OUR DAILY LOOP' / 'CHECKS WE RAN' micro-headers feeling slightly templated."
+        }
+      },
+      "last_third": "Frames 009.png (t=20.5s) and 010.png (t=22.267s) land cleanly on a held, legible audience ask—'ONE QUESTION / What should we build next?' paired with 'TOMORROW: DAY TWO. SAME DESK.'",
+      "last_third_at": "010.png",
+      "saw": "Ten vertical frames layering darkened terminal rehearsal recordings under a 'DAY 01' badge, editorial serif headlines, structured check callouts, left-aligned two-tone captions, and a 'What should we build next?' end card.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 3,
+        "truthful_proof": 3,
+        "visual_continuity": 3,
+        "voice": 4
+      }
+    }
+  },
+  "judge": "carbon",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 483.485
+  },
+  "modality": "frames",
+  "model": "gemini-4-carbon-high",
+  "pack_id": "run-video-05196d54",
+  "pack_sha256": "41ab0aa456cf0e624dd821a01304022f0ec3ea48bcf1c255f628a954702e917a",
+  "ranking": [
+    "E",
+    "C",
+    "B",
+    "A",
+    "D"
+  ],
+  "run_id": "judge-20261120T033416Z-b76850"
+}
