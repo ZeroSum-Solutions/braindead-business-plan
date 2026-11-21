@@ -61,6 +61,33 @@ class AskedCut(unittest.TestCase):
         with self.assertRaisesRegex(cm.CutError, "ending line"):
             self.build(-51.0, ({"s": 4.9, "e": 6.5, "reason": "drop it"},))
 
+    def test_latest_cut_beats_an_older_restore(self):
+        lv = curve(-51.0)
+        edl = E.build_edl(self.byid, {"L1": "L1-t1", "L2": "L2-t1"}, ["L1", "L2"], lv, 9.0,
+                          restore=tuple(c["src_before"] for c in self.build(-51.0, ({"s": 1.75, "e": 2.05, "reason": "x"},))["cuts"]),
+                          cut=({"s": 1.75, "e": 2.05, "reason": "cut it again"},))
+        self.assertNotIn("three", [w["w"].lower().strip(".") for w in edl["words"]])
+
+
+class WholeLineRunOn(unittest.TestCase):
+    """GPT-6.1 Sol review, 2026-11-21: a line cut whole between two lines that run on must not keep playing."""
+    def test_cut_line_audio_does_not_play_through_a_run_on(self):
+        script = [{"id": "L1", "text": "Wish me luck."}, {"id": "L2", "text": "Hi."}, {"id": "L3", "text": "We will see."}]
+        spec = [("wish", 0.5, 0.7, 0), ("me", 0.75, 0.9, 0), ("luck", 0.95, 1.2, 0), ("hi", 1.4, 1.5, 1),
+                ("we", 1.6, 1.75, 2), ("will", 1.8, 1.95, 2), ("see", 2.0, 2.3, 2)]
+        ws = [{"w": w, "s": s, "e": e, "chunk": c, "p": 0.9} for w, s, e, c in spec]
+        takes, _ = tk.map_takes(ws, script)
+        byid = {t["id"]: t for t in takes}
+        lv = [-51.0] * int(4.0 / HOP)
+        for _, s, e, _c in spec:
+            for i in range(int(s / HOP), int(e / HOP)):
+                lv[i] = -22.0
+        edl = E.build_edl(byid, {"L1": "L1-t1", "L2": "L2-t1", "L3": "L3-t1"}, ["L1", "L2", "L3"], lv, 4.0,
+                          cut=({"s": 1.395, "e": 1.505, "reason": "drop the hi"},))
+        self.assertNotIn("L2", {s["line"] for s in edl["segments"]})
+        played = [(s["src_in"], s["src_out"]) for s in edl["segments"]]
+        self.assertFalse(any(a < 1.5 and b > 1.4 for a, b in played), played)
+
 
 class ResolveCut(unittest.TestCase):
     def test_output_span_to_source_span_per_take(self):

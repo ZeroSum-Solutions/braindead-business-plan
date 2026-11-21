@@ -298,12 +298,16 @@ def diff(day, root: Path | None = None) -> dict:
             unsupported.append(f"{c['id']}: its source range was removed")
             continue
         a, b = fr
+        if a >= c["src_out"] - TRIM_EPS or b <= c["src_in"] + TRIM_EPS:
+            unsupported.append(f"{c['id']}: its source range was moved to other footage (the script sets which take plays)")
+            continue
+        if a < c["src_in"] - TRIM_EPS or b > c["src_out"] + TRIM_EPS:
+            unsupported.append(f"{c['id']}: lengthened (to put back a removed word or pause, ask to restore it at its time)")
+        a, b = max(a, c["src_in"]), min(b, c["src_out"])    # a cut never reaches past the clip it was made in
         if a > c["src_in"] + TRIM_EPS:
             cut.append((out_in, out_in + (a - c["src_in"]), f"trimmed the start of {c['id']}"))
         if b < c["src_out"] - TRIM_EPS:
             cut.append((out_out - (c["src_out"] - b), out_out, f"trimmed the end of {c['id']}"))
-        if a < c["src_in"] - TRIM_EPS or b > c["src_out"] + TRIM_EPS:
-            unsupported.append(f"{c['id']}: lengthened (to put back a removed word or pause, ask to restore it at its time)")
         if abs(float(now.get("at", 0)) - c["at"]) > TRIM_EPS and not (a > c["src_in"] + TRIM_EPS):
             unsupported.append(f"{c['id']}: moved on the timeline (the script sets the order of lines)")
     for cid, d in film.items():
@@ -333,7 +337,7 @@ def apply(day, note: str | None, root: Path | None = None) -> dict:
     from cut import run
     what = "; ".join(x[2] for x in d["cut"]) + (f"; hook: {d['hook']}" if d["hook"] else "")
     full = (note.strip() + " (" if note else "hand edits in Studio (") + what + ")"
-    out = run.revise(day, full, hook=d["hook"], cut=[f"{a:.3f}-{b:.3f}" for a, b, _ in d["cut"]])
+    out = run.revise(day, full, root=root, hook=d["hook"], cut=[f"{a:.3f}-{b:.3f}" for a, b, _ in d["cut"]])
     out["studio_edits"] = d
     return out
 

@@ -424,11 +424,16 @@ def _produce(day, version: int, root: Path, pack_dir: Path, base: dict | None, n
         if base and base["source"]["sha256"] != i["sha256"]:
             # new footage: the old take picks and restore points describe other audio, so choose again and drop them
             source_changed = {"from_sha256": base["source"]["sha256"], "to_sha256": i["sha256"]}
-            say("the footage changed since the base version: new transcript and take choice, restore requests dropped")
+            say("the footage changed since the base version: new transcript and take choice, restore and cut requests dropped")
             ov.pop("restore_src", None)
             ov.pop("restored", None)
+            if any(c.get("fresh") for c in ov.get("cut_src") or ()):
+                raise cm.CutError("the footage changed since the version you cut from; open the new version and cut again")
+            ov.pop("cut_src", None)
             ov["picks"] = {}
             base = None
+        if ov.get("cut_src"):
+            ov["cut_src"] = [{k: v for k, v in c.items() if k != "fresh"} for c in ov["cut_src"]]
         words = transcript(i, work)
         tks, new_picks, cand = take_choice(words, script, samples16, sr16, ask=(ask_opus(h, internal) if (ask and not base) else None))
         by_id = {t["id"]: t for t in tks}
@@ -623,8 +628,13 @@ def revise(day, note: str, *, root: Path | None = None, pick: list[str] | None =
         resolved = resolve_restore(base_edl, ov.pop("restore_at"))
         ov["restore_src"] = [r["src_s"] for r in resolved] + list(base.get("overrides", {}).get("restore_src", []))
         ov["restored"] = resolved
-        new_cut = resolve_cut(base_edl, parse_cut(cut), note)
-        ov["cut_src"] = list(base.get("overrides", {}).get("cut_src", [])) + new_cut
+        new_cut = [{**c, "fresh": True} for c in resolve_cut(base_edl, parse_cut(cut), note)]
+        spans = {round(r["src_s"], 3): r for r in base_edl["removed"]}
+        lifted = [spans[round(r["src_s"], 3)] for r in resolved if round(r["src_s"], 3) in spans]
+        # restoring a stretch that was cut on request takes the cut back out: the latest request wins
+        kept_cut = [c for c in base.get("overrides", {}).get("cut_src", [])
+                    if not any(c["s"] < r["src_e"] and c["e"] > r["src_s"] for r in lifted)]
+        ov["cut_src"] = kept_cut + new_cut
         for k in ("hook", "tight_opening_s", "tight_lines"):
             if k not in ov and base.get("overrides", {}).get(k):
                 ov[k] = base["overrides"][k]

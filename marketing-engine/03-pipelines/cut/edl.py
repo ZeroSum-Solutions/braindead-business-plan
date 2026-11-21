@@ -131,7 +131,8 @@ def apply_cut(kept: list[dict], dropped: list[dict], cut: tuple) -> tuple[list[d
 
 def plan_take(take: dict, lv: list[float], *, first: bool, last: bool, restore: tuple = (), decisions: tuple = (),
               max_pause: float = MAX_PAUSE, tight: bool = False, tight_lead: bool = False,
-              ws: float | None = None, floor: float | None = None, cut: tuple = ()) -> tuple[list[dict], list[dict]]:
+              ws: float | None = None, floor: float | None = None, cut: tuple = (),
+              avoid: tuple = ()) -> tuple[list[dict], list[dict]]:
     """Source segments [{src_in, src_out, words}] for one take, and the removed stretches (for the cut sheet). `tight`: an
     opening line under a "tighten the opening" change request keeps the TIGHT air instead of the daily values; `tight_lead`: the
     line right after the opening keeps TIGHT air only before its first word (that air is still part of the opening)."""
@@ -153,7 +154,13 @@ def plan_take(take: dict, lv: list[float], *, first: bool, last: bool, restore: 
     pad = pre_roll if first else (TIGHT["line_pad"] if tight_lead else line_pad)
     prev_dropped = [d for d in dropped if d["j"] < first_w["j"]]
     in_lo = max(first_w["s"] - 2.0, prev_dropped[-1]["e"] + 0.04) if (ws is not None and prev_dropped) else first_w["s"] - 2.0
-    if floor is not None and first_w["s"] - floor <= RUN_ON:
+    # `avoid`: source spans of whole lines cut on request; their audio must not play through a run-on, an in point or a tail
+    replays = floor is not None and (any(d["e"] > floor and d["s"] < first_w["s"] for d in prev_dropped)
+                                     or any(a < first_w["s"] and b > floor for a, b in avoid))
+    for a, b in avoid:
+        if b <= first_w["s"]:
+            in_lo = max(in_lo, b + 0.04)
+    if floor is not None and first_w["s"] - floor <= RUN_ON and not replays:
         cur_in = floor                      # the line before ends just before this one in the source: the audio runs on
     else:
         # `floor`: the previous line's out point in the same source; an in point before it would play that audio twice
@@ -193,7 +200,8 @@ def plan_take(take: dict, lv: list[float], *, first: bool, last: bool, restore: 
                 removed.append({"src_s": between[0]["s"], "src_e": between[-1]["e"], "what": " ".join(d["w"] for d in between),
                                 "why": "kept: no quiet point to cut on both sides (a word would be clipped)", "words": [],
                                 "kept": True})
-            if loud_join or any(abs(out_t - r) < 0.05 for r in restore):
+            asked_here = any(d.get("asked") for d in between)       # the latest request wins over an older restore
+            if loud_join or (not asked_here and any(abs(out_t - r) < 0.05 for r in restore)):
                 # change request: keep this stretch. The heard words stay and get a caption (kind "restored").
                 for d in between:
                     cur_words.append({"w": d["w"].strip(" ,.?!"), "s": d["s"], "e": d["e"], "kind": "restored", "heard": d["w"], "j": d["j"]})
@@ -220,6 +228,7 @@ def plan_take(take: dict, lv: list[float], *, first: bool, last: bool, restore: 
         # speaker said next (a filler or "so" after the line stays out). A closing line keeps at least TAIL_AUDIO of air.
         after = [d for d in dropped if d["j"] > last_w["j"]]
         hi = min(last_w["e"] + 1.0, after[0]["s"] - 0.04) if after else last_w["e"] + 1.0
+        hi = min([hi] + [a - 0.04 for a, _ in avoid if a > last_w["e"]])
         end_t = cut_point(lv, end_t, last_w["e"] + 0.04, max(hi, last_w["e"] + 0.05), ws, "later")
     elif not last:
         end_t = quiet_point(lv, end_t, last_w["e"] + 0.04, end_t + 0.2)
@@ -266,6 +275,7 @@ def build_edl(takes_by_id: dict, picks: dict[str, str], line_order: list[str], l
                             "words": [{"w": k["w"], "s": k["s"], "e": k["e"], "kind": "asked", "decision": in_cut(k, cut)["reason"]}
                                       for k in kept_words(t)[0]]})
         order = [tid for tid in order if tid not in gone]
+    avoid = tuple((takes_by_id[tid]["s"], takes_by_id[tid]["e"]) for tid in (gone if cut else ()))
     for n, tid in enumerate(order):
         take = takes_by_id[tid]
         prev_line = takes_by_id[order[n - 1]]["line"] if n else None
@@ -273,7 +283,7 @@ def build_edl(takes_by_id: dict, picks: dict[str, str], line_order: list[str], l
         floor = segs[-1]["src_out"] if (ws is not None and segs and kw and segs[-1]["src_out"] <= kw[0]["s"]) else None
         s, r = plan_take(take, lv, first=(n == 0), last=(n == len(order) - 1), restore=tuple(restore),
                          decisions=tuple(decisions), max_pause=max_pause, tight=take["line"] in tight_lines,
-                         tight_lead=prev_line in tight_lines and take["line"] not in tight_lines, ws=ws, floor=floor, cut=cut)
+                         tight_lead=prev_line in tight_lines and take["line"] not in tight_lines, ws=ws, floor=floor, cut=cut, avoid=avoid)
         for x in s:
             x["take"], x["line"] = take["id"], take["line"]
         segs += s
