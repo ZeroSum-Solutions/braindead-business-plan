@@ -233,6 +233,31 @@ def check_end_on_question(plan: dict) -> dict:
     return {"card_start_s": q["start"], "card_end_s": round(q["start"] + q["dur"], 3), "duration_s": plan["duration"]}
 
 
+def parse_cut(items: list[str] | None) -> list[tuple[float, float]]:
+    """`--cut A-B`: output seconds of the base version (as Studio and the review page show them) to (a, b)."""
+    out = []
+    for it in items or []:
+        m = re.fullmatch(r"\s*(\d+(?:\.\d+)?)\s*[-,]\s*(\d+(?:\.\d+)?)\s*", it)
+        if not m or float(m.group(2)) <= float(m.group(1)):
+            raise cm.CutError(f"--cut wants START-END in seconds of the current version (for example 12.4-14.9), got {it!r}")
+        out.append((float(m.group(1)), float(m.group(2))))
+    return out
+
+
+def resolve_cut(base_edl: dict, spans: list[tuple[float, float]], reason: str) -> list[dict]:
+    """Output-time spans of the base cut to source spans, one per take: the words whose middle lies in the span go."""
+    out = []
+    for a, b in spans:
+        hit = [w for w in base_edl["words"] if a <= (w["s"] + w["e"]) / 2 <= b]
+        if not hit:
+            raise cm.CutError(f"--cut {a:g}-{b:g}: no spoken word lies there in the current version")
+        for tid in dict.fromkeys(w["take"] for w in hit):
+            ws = [w for w in hit if w["take"] == tid]
+            out.append({"s": round(min(w["src_s"] for w in ws) - 0.005, 3), "e": round(max(w["src_e"] for w in ws) + 0.005, 3),
+                        "take": tid, "at": [a, b], "words": " ".join(w["w"] for w in ws), "reason": reason})
+    return out
+
+
 def resolve_restore(base_edl: dict, at_s: list[float]) -> list[dict]:
     """Output seconds in the base cut to the removed stretch nearest each: [{at, src_s, what, why}]."""
     out = []
@@ -430,7 +455,8 @@ def _produce(day, version: int, root: Path, pack_dir: Path, base: dict | None, n
                                                    ending_line=script["ending"]["line"])
             say(f"recipe {rec['id']}: ladder line {ladder_line}, rungs {[t for t in seq if by_id[t]['line'] == ladder_line]}")
         edl = edlmod.build_edl(by_id, pick_ids, line_order, lv, i["duration_s"], restore=tuple(restore_src), decisions=decisions,
-                               tight_lines=tuple(ov.get("tight_lines") or ()), **rcp.edl_kwargs(rec, seq))
+                               tight_lines=tuple(ov.get("tight_lines") or ()), cut=tuple(ov.get("cut_src") or ()),
+                               **rcp.edl_kwargs(rec, seq))
         tight = check_tight_opening(edl, ov)
         if tight:
             say(f"opening tightened: {tight['lines']} end at {tight['opening_ends_s']:.2f} s (asked: under {tight['under_s']:g} s)")
@@ -577,7 +603,8 @@ def run_day(day, *, root: Path | None = None, ask: bool = True, recipe: str | No
 
 
 def revise(day, note: str, *, root: Path | None = None, pick: list[str] | None = None, hook: str | None = None,
-           decide: list[str] | None = None, recipe: str | None = None, ladder_line: str | None = None) -> dict:
+           decide: list[str] | None = None, recipe: str | None = None, ladder_line: str | None = None,
+           cut: list[str] | None = None) -> dict:
     root = root or engine_root()
     with day_lock(day, root):
         n = latest_version(day, root)
@@ -596,6 +623,8 @@ def revise(day, note: str, *, root: Path | None = None, pick: list[str] | None =
         resolved = resolve_restore(base_edl, ov.pop("restore_at"))
         ov["restore_src"] = [r["src_s"] for r in resolved] + list(base.get("overrides", {}).get("restore_src", []))
         ov["restored"] = resolved
+        new_cut = resolve_cut(base_edl, parse_cut(cut), note)
+        ov["cut_src"] = list(base.get("overrides", {}).get("cut_src", [])) + new_cut
         for k in ("hook", "tight_opening_s", "tight_lines"):
             if k not in ov and base.get("overrides", {}).get(k):
                 ov[k] = base["overrides"][k]
@@ -613,10 +642,10 @@ def revise(day, note: str, *, root: Path | None = None, pick: list[str] | None =
         recipe_changed = (ov.get("recipe") or {"id": "daily"}) != (base_rec or {"id": "daily"})
         changed = (resolved or ov["picks"] != base.get("overrides", {}).get("picks", {}) or "hook" in ov
                    or ov["decisions"] != base.get("overrides", {}).get("decisions", []) or recipe_changed or new_tight
-                   or bool(ov.get("end_on_question")))       # a standalone "end on the question card" is a checked request
+                   or bool(ov.get("end_on_question")) or bool(new_cut))       # a standalone "end on the question card" is a checked request
         if not changed:
             raise cm.CutError("the note changes nothing the engine understands. Try: 'restore the word at 00:12', 'use L3-t2', 'hook: ...', "
-                              "'tighten the opening to under 3 s'.")
+                              "'tighten the opening to under 3 s', or --cut START-END (seconds of the current version).")
         out = produce(day, n + 1, root=root, base=base, note=note, overrides=ov)
         new_dir = cm.pack_dir(day, n + 1, root)
         atomic.atomic_write_json(cm.day_out_dir(day, root) / f"change-request-v{n + 1}.json", {
@@ -693,6 +722,7 @@ def replay(day, version: int | None = None, *, root: Path | None = None) -> dict
     edl = edlmod.build_edl(inp["picked_takes"], pick_ids, [l["id"] for l in inp["script"]["lines"]], lv, i["duration_s"],
                            restore=tuple(ov.get("restore_src", [])), decisions=tuple(ov.get("decisions", [])),
                            tight_lines=tuple(ov.get("tight_lines") or ()), word_safe="word_safe" in stored.get("settings", {}),
+                           cut=tuple(ov.get("cut_src") or ()),
                            **rcp.edl_kwargs({"edl": rdoc.get("edl") or {}}, rdoc.get("sequence")))   # the stored settings, not today's registry
     edl["settings"]["restore_src"] = list(ov.get("restore_src", []))
     edl["settings"]["decisions"] = list(ov.get("decisions", []))

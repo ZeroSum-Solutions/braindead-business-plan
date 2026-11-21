@@ -41,8 +41,52 @@ def cmd_run(a) -> int:
 @_guard
 def cmd_revise(a) -> int:
     from cut import run
-    out = run.revise(a.day, a.note, pick=a.pick, hook=a.hook, decide=a.decide, recipe=a.recipe, ladder_line=a.ladder_line)
+    out = run.revise(a.day, a.note, pick=a.pick, hook=a.hook, decide=a.decide, recipe=a.recipe, ladder_line=a.ladder_line, cut=a.cut)
     print(f"pack: {out['pack']}  ({out['wall_s']:.0f} s, limit 600 s)")
+    _refresh_studio(a.day)
+    from qc import runner
+    print(runner.render_text(out["qc"]))
+    return 0 if out["qc"]["passed"] else 1
+
+
+def _refresh_studio(day) -> None:
+    """A day with a studio shows the newest version: the studio is rewritten after every revision."""
+    from cut import studio
+    if (studio.studio_dir(day) / "film.html").exists():
+        print(f"studio: {studio.export(day)['film']} (now the new version)")
+
+
+@_guard
+def cmd_studio(a) -> int:
+    from cut import studio
+    out = studio.export(a.day, a.version)
+    print(f"studio: {out['film']}  (v{out['version']}, {out['clips']} clips)")
+    if a.open:
+        studio.open_studio(a.day)
+        print("opening it in OpenFilm Studio (npx openfilm open)")
+    return 0
+
+
+@_guard
+def cmd_where(a) -> int:
+    from cut import studio
+    doc = studio.where(a.day, a.at)
+    _out(doc) if a.json else print(studio.where_text(doc))
+    return 0
+
+
+@_guard
+def cmd_studio_apply(a) -> int:
+    from cut import studio
+    d = studio.diff(a.day)
+    if a.dry_run:
+        _out(d)
+        return 0
+    out = studio.apply(a.day, a.note)
+    for u in out["studio_edits"]["unsupported"]:
+        print(f"not applied: {u}")
+    print(f"pack: {out['pack']}  ({out['wall_s']:.0f} s)")
+    _refresh_studio(a.day)
     from qc import runner
     print(runner.render_text(out["qc"]))
     return 0 if out["qc"]["passed"] else 1
@@ -177,10 +221,33 @@ def register(parser) -> None:
     p.add_argument("--pick", action="append", help="LINE=TAKE, e.g. L3=L3-t2")
     p.add_argument("--hook")
     p.add_argument("--decide", action="append", help="TAKE:word:reason, an editor's say-so that a spoken content word may leave the cut")
+    p.add_argument("--cut", action="append", help="START-END in seconds of the current version: the words there leave the cut (the note is the reason)")
     _recipe_args(p)
     _lane_arg(p)
     _local_arg(p)
     p.set_defaults(func=cmd_revise)
+
+    p = sub.add_parser("studio", help="the latest version as an OpenFilm project: point at a part and say what to change")
+    p.add_argument("--day", required=True)
+    p.add_argument("--version", type=int)
+    p.add_argument("--open", action="store_true", help="open it in OpenFilm Studio")
+    _lane_arg(p)
+    p.set_defaults(func=cmd_studio)
+
+    p = sub.add_parser("where", help="what the latest version says at a time or span: words, line, take, other takes")
+    p.add_argument("--day", required=True)
+    p.add_argument("--at", required=True, help="SECONDS or START-END of the latest version")
+    p.add_argument("--json", action="store_true")
+    _lane_arg(p)
+    p.set_defaults(func=cmd_where)
+
+    p = sub.add_parser("studio-apply", help="hand edits made in Studio (clip trimmed or removed, hook retyped) as the next version")
+    p.add_argument("--day", required=True)
+    p.add_argument("--note", help="what the person said, kept as the reason")
+    p.add_argument("--dry-run", action="store_true", help="show what would be asked of the engine")
+    _lane_arg(p)
+    _local_arg(p)
+    p.set_defaults(func=cmd_studio_apply)
 
     p = sub.add_parser("recipes", help="the edit recipes from the reference-video playbook: which are selectable, what checks they swap")
     p.add_argument("name", nargs="?")
