@@ -1,0 +1,202 @@
+{
+  "typography": [
+    {
+      "role": "display",
+      "fontFamily": "manrope",
+      "fontSize": "40px",
+      "fontWeight": "800",
+      "lineHeight": "46px",
+      "letterSpacing": "-1.2px",
+      "color": "#141418",
+      "sampleText": "Inbox"
+    },
+    {
+      "role": "heading",
+      "fontFamily": "manrope",
+      "fontSize": "16px",
+      "fontWeight": "700",
+      "lineHeight": "24px",
+      "letterSpacing": "-0.24px",
+      "color": "#141418",
+      "sampleText": "Conversations"
+    },
+    {
+      "role": "body",
+      "fontFamily": "manrope",
+      "fontSize": "15px",
+      "fontWeight": "400",
+      "lineHeight": "22.5px",
+      "letterSpacing": "normal",
+      "color": "#55555F",
+      "sampleText": "Website requests and your replies, one thread per customer."
+    },
+    {
+      "role": "link",
+      "fontFamily": "manrope",
+      "fontSize": "14px",
+      "fontWeight": "700",
+      "lineHeight": "20px",
+      "letterSpacing": "normal",
+      "color": "#C9C9D2",
+      "sampleText": "Home"
+    }
+  ],
+  "spacing": {
+    "observed": [
+      2,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      24,
+      40
+    ],
+    "baseUnit": 8
+  },
+  "radius": [
+    "14px",
+    "20px",
+    "9999px"
+  ],
+  "shadows": [
+    {
+      "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 20, 24, 0.05) 0px 0px 0px 1px, rgba(20, 20, 24, 0.05) 0px 1px 2px 0px, rgba(20, 20, 24, 0.1) 0px 6px 16px -8px",
+      "count": 8
+    },
+    {
+      "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.917265 0.00192645 -0.00644088 / 0.4) 0px 0px 0px 1px, rgba(20, 20, 24, 0.5) 0px 8px 22px -12px",
+      "count": 1
+    }
+  ],
+  "buttons": [
+    {
+      "label": "New",
+      "background": "#3047F0",
+      "backgroundImage": "",
+      "backdropFilter": "",
+      "color": "#FFFFFF",
+      "padding": "0px 18px 0px 14px",
+      "borderRadius": "9999px",
+      "border": "0px solid rgb(255, 255, 255)",
+      "boxShadow": "none",
+      "fontSize": "14px",
+      "fontWeight": "700",
+      "height": "44px"
+    },
+    {
+      "label": "Account menuMmara@haldenrowe.exampleOwne",
+      "background": "transparent",
+      "backgroundImage": "",
+      "backdropFilter": "",
+      "color": "#141418",
+      "padding": "4px 12px 4px 4px",
+      "borderRadius": "9999px",
+      "border": "0px solid rgb(20, 20, 24)",
+      "boxShadow": "none",
+      "fontSize": "15px",
+      "fontWeight": "400",
+      "height": "44px"
+    }
+  ],
+  "cards": [
+    {
+      "label": "card",
+      "background": "#FFFFFF",
+      "backgroundImage": "",
+      "backdropFilter": "",
+      "color": "#141418",
+      "padding": "14px",
+      "borderRadius": "20px",
+      "border": "0px solid rgb(20, 20, 24)",
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 20, 24, 0.05) 0px 0px 0px 1px, rgba(20, 20, 24, 0.05) 0px 1px 2px 0px, rgba(20, 20, 24, 0.1) 0px 6px 16px -8px",
+      "fontSize": "15px",
+      "fontWeight": "400",
+      "height": "103.5px"
+    }
+  ],
+  "nav": {
+    "label": "navigation",
+    "background": "transparent",
+    "backgroundImage": "",
+    "backdropFilter": "",
+    "color": "#141418",
+    "padding": "0px",
+    "borderRadius": "0px",
+    "border": "0px solid rgb(20, 20, 24)",
+    "boxShadow": "none",
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "height": "88px"
+  },
+  "chips": [
+    {
+      "label": "Skip to content",
+      "background": "#FFFFFF",
+      "color": "#141418",
+      "padding": "0px",
+      "borderRadius": "9999px",
+      "border": "0px solid rgb(20, 20, 24)",
+      "boxShadow": "none",
+      "fontSize": "15px",
+      "fontWeight": "700",
+      "height": "1px"
+    },
+    {
+      "label": "New",
+      "background": "#3047F0",
+      "color": "#FFFFFF",
+      "padding": "0px 18px 0px 14px",
+      "borderRadius": "9999px",
+      "border": "0px solid rgb(255, 255, 255)",
+      "boxShadow": "none",
+      "fontSize": "14px",
+      "fontWeight": "700",
+      "height": "44px"
+    },
+    {
+      "label": "M",
+      "background": "transparent",
+      "color": "oklab(0.283992 0.0247713 -0.0614396)",
+      "padding": "0px",
+      "borderRadius": "9999px",
+      "border": "1px solid rgba(165, 139, 255, 0.4)",
+      "boxShadow": "rgba(165, 139, 255, 0.12) 0px 0px 0px 1px, rgba(20, 20, 24, 0.08) 0px 1px 2px 0px, rgba(255, 255, 255, 0.18) 0px 1px 0px 0px inset",
+      "fontSize": "12.16px",
+      "fontWeight": "600",
+      "height": "32px"
+    },
+    {
+      "label": "Transcripts",
+      "background": "transparent",
+      "color": "#55555F",
+      "padding": "0px 12px",
+      "borderRadius": "9999px",
+      "border": "0px solid rgb(85, 85, 95)",
+      "boxShadow": "none",
+      "fontSize": "14px",
+      "fontWeight": "700",
+      "height": "44px"
+    }
+  ],
+  "statCells": [],
+  "tabs": [
+    {
+      "label": "4",
+      "background": "#FFFFFF",
+      "color": "#141418",
+      "padding": "0px 5px",
+      "borderRadius": "9999px",
+      "border": "0px solid rgb(20, 20, 24)",
+      "boxShadow": "none",
+      "fontSize": "11px",
+      "fontWeight": "800",
+      "height": "18px"
+    }
+  ],
+  "backgrounds": [],
+  "glass": []
+}

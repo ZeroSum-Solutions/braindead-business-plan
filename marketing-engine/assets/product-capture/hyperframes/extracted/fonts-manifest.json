@@ -1,0 +1,36 @@
+{
+  "files": [
+    {
+      "file": "fedf4c9280b16369-s.p.woff2",
+      "family": "Manrope",
+      "rawFamily": "Manrope ExtraLight",
+      "subfamily": "Regular",
+      "postscript": "Manrope-ExtraLight",
+      "weight": 200,
+      "style": "normal",
+      "variationAxes": [
+        "wght"
+      ],
+      "identified": true,
+      "isIcon": false
+    }
+  ],
+  "families": [
+    {
+      "family": "Manrope",
+      "weights": [
+        200
+      ],
+      "variable": true,
+      "fileCount": 1,
+      "files": [
+        "fedf4c9280b16369-s.p.woff2"
+      ]
+    }
+  ],
+  "unidentified": [],
+  "meta": {
+    "generatedAt": "2026-11-19T16:41:42.711Z",
+    "tool": "fontkit"
+  }
+}

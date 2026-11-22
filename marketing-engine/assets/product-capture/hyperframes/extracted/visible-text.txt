@@ -1,0 +1,50 @@
+[a] Skip to content
+[span] Halden & Rowe Fine Jewelry
+[span] , home
+[span] Halden & Rowe Fine Jewelry
+[span] , home
+[a] Calendar
+[a] Customers
+[span] New
+[span] Account menu
+[span] Account menu
+[span] mara@haldenrowe.example
+[span] Owner
+[h1] Inbox
+[p] Website requests and your replies, one thread per customer.
+[a] Transcripts
+[h2] Conversations
+[span] Teo Lindqvist
+[time] 8 h ago
+[span] No message
+[span] Website visitor
+[span] Needs review
+[span] M. Okafor
+[time] Yesterday
+[span] Clasp keeps opening.
+[span] Website visitor
+[span] Needs review
+[span] Linnea Castellanos
+[time] Yesterday
+[span] Looking at sapphire halos.
+[span] Needs reply
+[span] Noor Haddad
+[time] 2 days ago
+[span] Hi Noor, we'd be glad to. We'll lay out hand and machine engraving samples for your consultation.
+[span] Needs reply
+[span] 1 draft
+[span] Celeste Vandermeer
+[time] 2 days ago
+[span] Hi Celeste, I've set aside two emeralds that would suit a 3.5 mm band. Happy to show you whenever suits.
+[span] Dashiell Moreau
+[time] 3 days ago
+[span] Your watch band is resized and ready to collect any afternoon this week.
+[span] 1 draft
+[span] Marguerite Okafor
+[time] 8 days ago
+[span] Of course. We'll have a thinner halo ready to compare at your design review.
+[p] Pick a conversation
+[p] Select a conversation to read it and reply.
+[p] Demo data. Changes reset on reload.
+[a] Calendar
+[a] Customers

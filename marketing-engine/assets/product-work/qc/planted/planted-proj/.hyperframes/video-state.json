@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "historyId": "d7b0b7f1-089c-4593-8f8c-65490b71a55e",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "hyperframes.json": {
+      "hash": "7441d59ebe93ffd0f35ec5756a816940e5923ca54b06ae8c21ed0692ddc4b2d5",
+      "content": "/Users/zero-suminc./.cache/hyperframes/history/d7b0b7f1-089c-4593-8f8c-65490b71a55e/blobs/74/7441d59ebe93ffd0f35ec5756a816940e5923ca54b06ae8c21ed0692ddc4b2d5"
+    },
+    "index.html": {
+      "hash": "74126c1f4653c7a84afb17642bed4b4eebd018a1effcdc354def9482a581d5b2",
+      "content": "/Users/zero-suminc./.cache/hyperframes/history/d7b0b7f1-089c-4593-8f8c-65490b71a55e/blobs/74/74126c1f4653c7a84afb17642bed4b4eebd018a1effcdc354def9482a581d5b2"
+    },
+    "meta.json": {
+      "hash": "13b81bb06a317ccaa7f904a4a131ef47acb613bd0c0c6d5ed8887b0b5e3bb0fd",
+      "content": "/Users/zero-suminc./.cache/hyperframes/history/d7b0b7f1-089c-4593-8f8c-65490b71a55e/blobs/13/13b81bb06a317ccaa7f904a4a131ef47acb613bd0c0c6d5ed8887b0b5e3bb0fd"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "b302423a-49c7-435a-a752-21f68e3b943e",
+      "completedAt": 1795159349798,
+      "output": "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/assets/product-work/qc/planted/planted.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
+}
