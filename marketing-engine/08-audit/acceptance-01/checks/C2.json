@@ -1,9 +1,9 @@
 {
-  "actor": "engine verify (verify-20261121T070007Z-160b)",
+  "actor": "engine verify (verify-20261122T204523Z-5402)",
   "artefacts": [],
   "blocker": "own lint of all eight: hook 7 words or fewer and 2 s or less, word range, real question or stakes ending, no begging, rules 2 to 7 in viewer text, Cuts and Shots, ## Shots block: day 5: cut rule 2 in cuts; cut rule 2 in shots; every day has real Sol and Carbon critiques (model, family, findings or claims checked) with an accepted change present in the current script or a stated reason, and both critique.json script_sha256 and scripts.json carry the current file's hash: bad ['day 1 critique script hash', 'day 2 critique script hash', 'day 3 critique script hash', 'day 4 critique script hash', 'day 5 critique script hash', 'day 6 critique script hash', 'day 7 critique script hash', 'day 8 critique script hash']; blind text panel (script): every judge 4.4+ mean, every dimension 4.0+, candidate above comparison and slop controls, three families; each of the shipped daily scripts was judged as it stands now: day1-who-we-are: no authenticated canonical subject matches the pack directory",
   "check_file": "08-audit/checks/C2.py",
-  "checked_at": "2026-11-21T07:09:09Z",
+  "checked_at": "2026-11-22T21:01:35Z",
   "code_gate": {
     "check_sha256": "35360f61e9cc1a7c4633dfb2b104ec751ef230b37c3629077617d14fa9251bc3",
     "core_ok": false,
@@ -25,7 +25,7 @@
       "output_sha256": "52d9f37a73cbdea02adee3401eba7284743ceb128e04e20c7bb6f83ee2b45d2a",
       "output_tail": "ok_s=1.67 ending=question\nPASS day-06.md  pillar=decisions format=short words={'body': 56, 'min_total': 65, 'max_total': 65} hook_words=5 hook_s=1.67 ending=question\n   warn S08: the script body already ends with the ending line; write it once, in `## Ending`\nPASS day-07.md  pillar=story format=short words={'body': 76, 'min_total': 96, 'max_total': 97} hook_words=5 hook_s=1.67 ending=stakes\nPASS day-08.md  pillar=human format=recap words={'body': 161, 'min_total': 178, 'max_total': 179} hook_words=6 hook_s=2.0 ending=question\n8 scripts, 4 pillars ['build', 'decisions', 'human', 'story']: PASS\n",
       "rc": 0,
-      "secs": 0.4,
+      "secs": 0.6,
       "timed_out": false,
       "truncated": false
     },
@@ -40,23 +40,23 @@
       "output_sha256": "216b72d63d5ffde2c15863ac801ae531923bc8e55772d29a693c0d95a173c0e5",
       "output_tail": "error S03: on-screen hook is 9 words; the limit is 7\nerror S04: spoken hook takes about 3.0 s (9 words); it must be done in 2.0 s\nerror S08: ending names no stake or next step (tomorrow, a date, what we will find out): 'Like and follow for more of this.'\nerror S09: begging or engagement-bait line: 'Like and follow'\nerror S09: begging or engagement-bait line: 'follow for'\nerror S11.2: rule 2: banned phrase 'like and follow'\nplanted script (9-word hook, begging ending): FAILED LINT AS REQUIRED; needed ['S03', 'S08', 'S09'], got ['S03', 'S04', 'S08', 'S09', 'S11.2']\n",
       "rc": 0,
-      "secs": 0.4,
+      "secs": 0.5,
       "timed_out": false,
       "truncated": false
     },
     {
       "argv": [
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/verify-c2-prq2unqj/bin/engine",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/verify-c2-0946v3dv/bin/engine",
         "--root",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/verify-c2-prq2unqj",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/verify-c2-0946v3dv",
         "test",
         "--only",
         "script"
       ],
-      "output_sha256": "4b64e63e110b60188a17346a5ad18482183556506c10bf00e6a4c55d9398b89e",
-      "output_tail": ".....................................................................................\n----------------------------------------------------------------------\nRan 85 tests in 13.788s\n\nOK\n",
+      "output_sha256": "96fa691b822e224674f656de93491e8ea4bb2f7fbd3c9c9f8faefe0b76fa4713",
+      "output_tail": ".....................................................................................\n----------------------------------------------------------------------\nRan 85 tests in 127.581s\n\nOK\n",
       "rc": 0,
-      "secs": 14.8,
+      "secs": 128.4,
       "timed_out": false,
       "truncated": false
     }
@@ -178,8 +178,8 @@
   "points": 0,
   "proof": "`O/week/day-01.md` to `day-08.md`, `O/week/scripts.json`, `A/blind/scripts/`",
   "requirement": "Eight scripts (Day 1 on 2026-11-23 to Day 8 on 2026-11-30), at least four pillars, each tied to a real event with a source link or human note. All pass `engine script lint` (hook 7 words or fewer, spoken hook 2 s or less, word count in range, real-question or stakes ending, no begging line, rules 2 to 7, `## Shots` block). Each has `critique.json` from Sol and Carbon with one accepted change or a stated reason. Blind panel (text): mean 4.4 or more, every dimension 4.0 or more, beats three slop scripts.",
-  "run_id": "verify-20261121T070007Z-160b",
-  "seconds": 16.3,
+  "run_id": "verify-20261122T204523Z-5402",
+  "seconds": 130.7,
   "status": "fail",
   "weight": 4,
   "would_pass_without_code_gate": false

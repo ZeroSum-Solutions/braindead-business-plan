@@ -1,9 +1,9 @@
 {
-  "actor": "engine verify (verify-20261121T070007Z-160b)",
+  "actor": "engine verify (verify-20261122T204523Z-5402)",
   "artefacts": [],
   "blocker": "Days 1 to 8 match week/scripts.json; every script reference matches an entry in week or week-d* manifests: 8 scripts; mismatched [1, 2, 3, 4, 5, 6, 7, 8]; stray [1, 2, 3]; invalid batches []; Meagan is on camera only in one consented video, on Day 1 or Day 66: owners {'devin': 38, 'alex': 28}; valid consent True; on-camera days [1, 66]; unauthorized [1, 66]; invalid on_camera days []; calendar HTML visibility measurement succeeds: ModuleNotFoundError; calendar.html renders all 66 rows as table rows with the date, pillar, milestone ticket link, owner and status, and loads no script, style or image from outside: 0 table rows, 0 with one visible date; problems ['2026-11-23: no rendered row', '2026-11-24: no rendered row', '2026-11-25: no rendered row']; external False; rendered daily hours match JSON and weekly sums stay within 40/15/15; optional weekly cards match those sums and limits: 0 displayed weeks; problems ['2026-11-23: displayed daily hours differ from JSON or are missing', '2026-11-24: displayed daily hours differ from JSON or are missing', '2026-11-25: displayed daily hours differ from JSON or are missing']",
   "check_file": "08-audit/checks/C3.py",
-  "checked_at": "2026-11-21T07:09:11Z",
+  "checked_at": "2026-11-22T21:01:37Z",
   "code_gate": {
     "check_sha256": "de36700609991d2760c19298c7d61f0d0e461bc9e479d342faf90428a3b6c5d0",
     "core_ok": false,
@@ -26,7 +26,7 @@
       "output_sha256": "eb984caafd488b0a06df2f084d46f9a760e664c66504ae0601cb7bf4e641b9a1",
       "output_tail": "51, owner devin\nPASS Day 53 row correct: 2027-01-14 Thursday, milestone ZAB-45, owner devin\nPASS Day 66 row correct: 2027-01-27 Wednesday, milestone ZAB-45, owner devin\nPASS weekly hours within 40/15/15: 9 full weeks exactly 40/15/15, final partial week (3 days) 18/7/7\nFAIL Day 1: Meagan on camera outside the one video she said yes to (first or last)\nFAIL Day 66: Meagan on camera outside the one video she said yes to (first or last)\ncalendar check: FAIL (66 rows in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/calendar.json)\n",
       "rc": 1,
-      "secs": 0.4,
+      "secs": 0.6,
       "timed_out": false,
       "truncated": false
     },
@@ -40,10 +40,10 @@
         "--only",
         "plan"
       ],
-      "output_sha256": "7be5db5f46e14166b57a75989a2451993e665ef8ceeb67ccafd3bca34c886c75",
-      "output_tail": "...................................\n----------------------------------------------------------------------\nRan 35 tests in 0.275s\n\nOK\n",
+      "output_sha256": "6e4ec1e3b6e669cd730accef910c28184c1fde3ef2559d4d5278a7bf35257048",
+      "output_tail": "...................................\n----------------------------------------------------------------------\nRan 35 tests in 0.477s\n\nOK\n",
       "rc": 0,
-      "secs": 0.7,
+      "secs": 1.2,
       "timed_out": false,
       "truncated": false
     }
@@ -137,8 +137,8 @@
   "points": 0,
   "proof": "`O/calendar.json`, `O/calendar.html`, `A/checks/C3.json`",
   "requirement": "Calendar has exactly 66 rows from 2026-11-23 to 2027-01-27 with pillar, milestone link (ZAB ticket), owner and status, in JSON and HTML. Day 1, soft launch (2027-01-14) and public launch (2027-01-27) rows are correct. Hours per person stay within 40, 15, 15 per week.",
-  "run_id": "verify-20261121T070007Z-160b",
-  "seconds": 1.1,
+  "run_id": "verify-20261122T204523Z-5402",
+  "seconds": 1.8,
   "status": "fail",
   "weight": 2,
   "would_pass_without_code_gate": false
