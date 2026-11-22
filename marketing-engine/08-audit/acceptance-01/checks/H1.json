@@ -1,9 +1,9 @@
 {
-  "actor": "engine verify (verify-20261120T172541Z-e152)",
+  "actor": "engine verify (verify-20261121T070007Z-160b)",
   "artefacts": [],
   "blocker": "CODE gate: 08-audit/checks/H1.py changed since its Sol review (record 60cf488ef684, now fb4cf31d5d45)",
   "check_file": "08-audit/checks/H1.py",
-  "checked_at": "2026-11-20T18:11:11Z",
+  "checked_at": "2026-11-21T08:06:01Z",
   "code_gate": {
     "check_sha256": "fb4cf31d5d456372c0b99e6de499d55553e9bcadea3fc5d6bccbe062f567eaa5",
     "core_ok": false,
@@ -25,7 +25,7 @@
       "output_sha256": "f40e7b3a358ae10f11b4b1a5ed65a23f5938b58ab2cf4a9f090ae9353e8bd5d9",
       "output_tail": "not fill a missed window\n     1 late reads kept with no window, 1 missed-window rows; windows follow the age of every read\nPASS duplicate imports dedupe; conflicting readings both stay, both marked disputed\n     exact repeats left in the store: 0; conflicting groups: 1, all rows marked disputed: True\nPASS hold is never inferred from average watch\n     31 hold values, each from a hold field\nPASS lift normalisation equals a hand calculation on a seeded set\n     median 0.4750 (hand 0.4750); lifts 1.2000, 1.6000, 0.5895 (hand 1.2000, 1.6000, 0.5895); two comparable posts give: unavailable\nH1 PASS\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.5,
       "timed_out": false,
       "truncated": false
     },
@@ -38,10 +38,10 @@
         "--only",
         "measure"
       ],
-      "output_sha256": "f2a94f67f188567e4a0cee046e79ab949af6435c8b6d200bec8080653e106df1",
-      "output_tail": "........................................................................\n----------------------------------------------------------------------\nRan 72 tests in 0.948s\n\nOK\n",
+      "output_sha256": "7c446ad40ce120b0ec686f4204037f67c9125e7e6faf652d754a9a9fd2378cb0",
+      "output_tail": "........................................................................\n----------------------------------------------------------------------\nRan 72 tests in 3.615s\n\nOK\n",
       "rc": 0,
-      "secs": 1.1,
+      "secs": 4.1,
       "timed_out": false,
       "truncated": false
     }
@@ -163,8 +163,8 @@
   "points": 0,
   "proof": "`data/_rehearsal/metrics.jsonl`, `A/checks/H1.json`",
   "requirement": "Replay metrics for at least 10 rehearsal posts at 24 h, 48 h and 7 d. Each metric keeps numerator, denominator, source, timezone and window. Missing shows \"unavailable\", never zero. A late first read cannot fill a missed window. Duplicate imports dedupe; conflicting readings both stay. Every post joins to its spec; an orphan post fails verify. Hold is never inferred from average watch. Lift normalisation matches a hand calculation on a seeded set.",
-  "run_id": "verify-20261120T172541Z-e152",
-  "seconds": 1.2,
+  "run_id": "verify-20261121T070007Z-160b",
+  "seconds": 4.6,
   "status": "fail",
   "weight": 3,
   "would_pass_without_code_gate": true

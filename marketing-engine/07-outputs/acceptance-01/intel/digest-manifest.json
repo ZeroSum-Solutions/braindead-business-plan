@@ -1,7 +1,7 @@
 {
   "ai_generated": false,
   "approval_ref": null,
-  "content_digest": "a361606efa3bc2833840daa6744266e4f93960344c1fd9b8987e512ab8e81f03",
+  "content_digest": "6ba9bc1bac2a3d444418287ee5a56722d99799177fa888d32e1af8c45b8acb2a",
   "counts": {
     "aeo": 3,
     "ideas": 10,
@@ -9,16 +9,16 @@
     "rising": 5,
     "signals": 5
   },
-  "created_at": "2026-11-20T07:17:37Z",
+  "created_at": "2026-11-20T23:03:06Z",
   "digest_version": "digest-v1.0.0",
   "higgsfield": [],
-  "idea_rejects": 0,
+  "idea_rejects": 10,
   "inputs": [
     {
       "bytes": 2140,
       "path": "inputs/selection.json",
       "role": "selected rows",
-      "sha256": "cd5df659ae13b1554092648f2dabe95a3675822de2238be44a301ce6f4daabbf"
+      "sha256": "409256339662501d1da7964ee59ef106ad6f33b8a982c764af3e575ca0b41abc"
     },
     {
       "bytes": 188963,
@@ -41,7 +41,7 @@
   ],
   "internal_rehearsal": false,
   "judge": null,
-  "link_count": 51,
+  "link_count": 53,
   "meets": {
     "aeo": true,
     "ideas": true,
@@ -57,19 +57,19 @@
   "notes": [],
   "outputs": [
     {
-      "bytes": 45787,
+      "bytes": 46634,
       "path": "digest.json",
-      "sha256": "8d4b33e31b2182877f082b535cc41d4a837e3509bd2c241ef69ab40c782938f3"
+      "sha256": "4febefde1b5f3992ce94955e05909d19f328b3a57ee222cdf8c7f41d9189a995"
     },
     {
-      "bytes": 16306,
+      "bytes": 16415,
       "path": "digest.md",
-      "sha256": "86359e60982c9e8fcdf6ad76b1237e486179d96716c2b26867089be0d7f56c9d"
+      "sha256": "dde65d0ead2d4bca6d58a650ee365eca00c6afee0b2cd215b848c796d7be4a25"
     },
     {
-      "bytes": 245294,
+      "bytes": 245621,
       "path": "digest.html",
-      "sha256": "d13d17b9e04cd3aacdac3b4ee46c06e641f66c2f6319769a53a4d003222d4167"
+      "sha256": "617cc2de97b931ec68cc4ff0cdffeb49346e9e909e27a86f6cda9284625252bd"
     },
     {
       "bytes": 715,
@@ -99,7 +99,7 @@
     "scope": "internal note to the team. Never posted.",
     "source": "Rows written by `engine intel run` from public YouTube feeds, Hacker News counts, public blog feeds and our own site files"
   },
-  "run_id": "digest-20261120T071633Z-6eb409",
+  "run_id": "digest-20261120T230008Z-783e9e",
   "schema_version": 1,
   "tools": {},
   "week_of": "2026-11-16"

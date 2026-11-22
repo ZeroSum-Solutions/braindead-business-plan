@@ -1,9 +1,9 @@
 {
-  "actor": "engine verify (verify-20261120T172541Z-e152)",
+  "actor": "engine verify (verify-20261121T070007Z-160b)",
   "artefacts": [],
   "blocker": "every repo path named in a rights.json input exists: 07-outputs/acceptance-01/aeo/rights.json: public pages named in each page's evidence.md; 07-outputs/acceptance-01/email/rights.json: public pages named in evidence/evidence-index.json; every rehearsal rights.json says it is not for posting, and its manifest agrees (postable false): 07-outputs/acceptance-01/aeo/rights.json: scope does not say not for posting, or also says it may be posted; 07-outputs/acceptance-01/email/rights.json: scope does not say not for posting, or also says it may be posted",
   "check_file": "08-audit/checks/HG5.py",
-  "checked_at": "2026-11-20T18:13:38Z",
+  "checked_at": "2026-11-21T08:12:36Z",
   "code_gate": {
     "check_sha256": "a095f51186d21661705bcf4f0092088a2bdffdf8af1cce06079f9a323e51cfc4",
     "core_ok": false,
@@ -41,7 +41,7 @@
     "07-outputs/acceptance-01/intel/rights.json": "3fdc95f47bfadea22f97efa8258946a32b65913d1ca9441b9bcc784ecf25cd9a",
     "07-outputs/acceptance-01/learning/manifest.json": "81083afb124f82e3a9c7320a35355cbbf4d58d682455a7ab0c15afa5682ae94f",
     "07-outputs/acceptance-01/learning/rights.json": "6d97b106b9c89d7de4dd3e8530ba345af8b48354d7ee0f346d81b98bdee1b50f",
-    "07-outputs/acceptance-01/manifest.json": "01c087b23cf2e31a9eabbbde22cfbe57f425d25c01668178d4be434a5991e0a9",
+    "07-outputs/acceptance-01/manifest.json": "a2aa1d418ef75e15cd41bbd370bf98c04023bf49de8879975cb3f7e78d318a00",
     "07-outputs/acceptance-01/product/manifest.json": "641ce4f1949e9e49531fdbe8e9dff566c9f7693e28a99868ac3bfbd2b8146a84",
     "07-outputs/acceptance-01/product/rights.json": "0aa658e4d3354eb9fa5faea508dbff6bc01f4d7062c294a3838f74ffc3d979ca",
     "07-outputs/acceptance-01/product/v2/manifest.json": "c8bce6b7fb3dc40bdf273ad70728b5577d43345fcb7054fef9204bff52e2c6c8",
@@ -86,7 +86,7 @@
     "07-outputs/acceptance-01/week/manifest.json": "b58b2b8d78180ab068af6b3322ae1ba86c7758f1c08e5969f9e9ff7a897ae944",
     "07-outputs/acceptance-01/week/rights.json": "21a1c1757b003b9384101d41ae1d7ecf6f2e33f4300ca7e8db3b90cce6be56b8"
   },
-  "inputs_sha256": "a9ed986d543820f27ee6a55764514f963c51c65b26a6fb9071f729c961da883c",
+  "inputs_sha256": "478978b1cd379105e284082dcdced61e175c2576319b9aea9c8ce476aeffcac4",
   "judge": "CMD",
   "kind": "gate",
   "observed": "ok no directory symlinks hide deliverables (directory symlinks []); ok every postable file under 07-outputs/acceptance-01 has a rights.json at or above its folder (474 postable files under 11 rights files; 2 declared test evidence; uncovered []); ok each rights.json has inputs, source, licence, scope and AI disclosure, all non-empty (); FAIL every repo path named in a rights.json input exists (07-outputs/acceptance-01/aeo/rights.json: public pages named in each page's evidence.md; 07-outputs/acceptance-01/email/rights.json: public pages named in evidence/evidence-index.json); ok a rights line that records Higgsfield use names its job IDs (); FAIL every rehearsal rights.json says it is not for posting, and its manifest agrees (postable false) (07-outputs/acceptance-01/aeo/rights.json: scope does not say not for posting, or also says it may be posted; 07-outputs/acceptance-01/email/rights.json: scope does not say not for posting, or also says it may be posted); ok Day 1 has at least v1 and v2 (versions ['v1', 'v2', 'v3']); ok v1 the rights line is in the pack's own post-checklist and manifest (manifest rights {'ai_disclosure': 'synthetic voice (macO); ok v2 the rights line is in the pack's own post-checklist and manifest (manifest rights {'ai_disclosure': 'synthetic voice (macO); ok v3 the rights line is in the pack's own post-checklist and manifest (manifest rights {'ai_disclosure': 'synthetic voice (macO)",
@@ -146,8 +146,8 @@
   "points": 0,
   "proof": "`A/checks/HG5.json`",
   "requirement": "Every file in `O/` that a person could post has a `rights.json` with inputs, source, licence, scope and AI disclosure.",
-  "run_id": "verify-20261120T172541Z-e152",
-  "seconds": 0.2,
+  "run_id": "verify-20261121T070007Z-160b",
+  "seconds": 0.8,
   "status": "fail",
   "weight": 0,
   "would_pass_without_code_gate": false

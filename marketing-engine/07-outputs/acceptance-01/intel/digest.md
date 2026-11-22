@@ -1,12 +1,12 @@
 # Weekly intel, week of 2026-11-16: what to study, what to watch, what to film
 
-Viewers rewarded concrete, hands-on results this week, and AI search drew 8 independent sources. We should build our videos around what we actually did and fix our AI search basics first.
+This week, the strongest videos promised a concrete result or a hands-on test, and developer workflow with ai drew the most sources. Our job is to film real tests of our own work and keep the AEO news on watch.
 
 *5 outliers, 5 signals, 5 rising keywords, 3 AEO changes, 10 ranked ideas. Every item links to its source.*
 
 ## 1. Five outliers
 
-Starter Story, Codie Sanchez, Matthew Berman, Think Media and Dave Ebbelaar all promised one concrete thing; our titles should name what we actually built or tested.
+Starter Story and Codie Sanchez led with a concrete result or hands-on test, Matthew Berman stacked named releases, and Think Media and Dave Ebbelaar promised a clear end result.
 
 1. **"How I Made $1M Building 30 Micro-Apps"**, Starter Story. 40.2x its median (mixed pool): 168,372 views against 4,189. [Watch](https://www.youtube.com/watch?v=X2T92MVx7xs)
    - Likely won on a specific result, $1M from 30 micro-apps, a first-person claim with a number that is concrete and easy to picture.
@@ -23,32 +23,32 @@ Starter Story, Codie Sanchez, Matthew Berman, Think Media and Dave Ebbelaar all 
 
 ## 2. Five signals
 
-Developer workflow with AI leads with 13 independent sources, yet AI search and AEO, with 8, is the one to watch; we can act on it through our site.
+Watch developer workflow with ai, which has 13 independent sources, the most of any signal, and ai search and aeo, which has 8.
 
 1. **developer workflow with ai**: 13 independent sources in 14 days, two shown.
-   - So what: Thirteen sources in 14 days cover AI in developer work, with Snapchat opening Lens building to Claude Code and Cursor; we could film one build using an AI assistant.
+   - So what: Headlines show AI assistants like Claude Code and Cursor reaching into other products, so we could film one day of our own workflow using them.
    - [llm-gemini 0.38](https://simonwillison.net/2026/Nov/18/llm-gemini/) (simonwillison.net)
    - [Snapchat now lets developers build AR Lenses with AI assistants like Claude Code and Cursor](https://techcrunch.com/2026/11/18/snapchat-now-lets-developers-build-ar-lenses-with-ai-coding-assistants-like-claude-code-and-cursor/) (techcrunch.com)
 2. **ai search and aeo**: 8 independent sources in 14 days, two shown.
-   - So what: Eight sources cover AI search, including a robots.txt guide for search and AI crawlers; we could check our own site's robots.txt on camera.
+   - So what: Headlines cover school districts weighing Google Search alternatives and a robots.txt guide for AI crawlers, so we could show our site's robots.txt on camera.
    - [The nation’s largest school districts consider ditching Google Search](https://www.theverge.com/ai-artificial-intelligence/1037151/school-districts-ditching-google) (theverge.com)
    - [Robots.txt Guide – Best Practices For Search & AI Crawlers via @sejournal, @vahandev](https://www.searchenginejournal.com/technical-seo/robots-txt-guide-best-practices-for-search-ai-crawlers/) (searchenginejournal.com)
 3. **ai agents in industry**: 4 independent sources in 14 days, two shown.
-   - So what: Four sources show AI agents in audit work and a Fed worry about bank runs; we could film what our own agents do and check.
+   - So what: Headlines show AI agents in an audit trial and a Fed worry about agents, so we could film what our own agents do and where we check them.
    - [AI agents ask better questions than KPMG accountants in audit trial](https://europeanbusinessmagazine.com/ai-agents-better-questions-kpmg/) (europeanbusinessmagazine.com)
    - [The Fed Is Worried AI Agents Could Trigger a Bank Run](https://gizmodo.com/the-fed-is-worried-ai-agents-could-trigger-a-bank-run-2000840566) (gizmodo.com)
 4. **indie saas building**: 4 independent sources in 14 days, two shown.
-   - So what: Four sources include a solo founder's token fraud story and a Show HN on learning from data; we could show how we guard our own tokens.
+   - So what: Headlines cover a solo founder fighting token fraud and a Show HN on learning from data, so we could share one safeguard we use in our build.
    - [How I fight token fraud as a solo founder](https://www.lennysnewsletter.com/p/how-i-fight-token-fraud-as-a-solo) (lennysnewsletter.com)
    - [Show HN: Kapso – Iterative learning from enterprise data](https://news.ycombinator.com/item?id=50471281) (ycombinator.com)
 5. **agent tooling and protocols**: 3 independent sources in 14 days, two shown.
-   - So what: Three sources cover managed cloud and external sandboxes for agents; we could show on camera where our own coding agents run.
+   - So what: Headlines show a managed cloud for production agents and external sandboxes for coding agents, so we could film where our agents run and how we contain them.
    - [Launch HN: Maritime (YC F26) – A managed cloud for production AI agents](https://news.ycombinator.com/item?id=50549188) (ycombinator.com)
    - [External sandboxes for coding agents](https://simonwillison.net/2026/Nov/17/external-sandboxes-for-coding-agents/) (simonwillison.net)
 
 ## 3. Five rising keywords
 
-Perplexity leads with a rise score of 2.17x, then Cursor 1.71x, fable 5.2 1.57x, ai coding 1.34x and Fable 1.32x; Perplexity is the one to act on.
+Perplexity rose fastest at 2.17x, with Cursor at 1.71x, fable 5.2 at 1.57x, ai coding at 1.34x and Fable at 1.32x on Hacker News.
 
 *Counts are Hacker News stories: news mentions, not search demand. Where a line gives Google Trends, that is relative search interest (not a search count); where it says unavailable, the source did not answer. Rise score = (stories this week + 1) / (weekly average before + 1). The Count link opens that exact Hacker News search.*
 
@@ -68,64 +68,64 @@ Questions strangers type into YouTube search:
 
 ## 4. Three AEO changes
 
-Add Organization JSON-LD to our home page this week, and leave robots.txt, sitemap.xml and our markup as they are.
+Change nothing on the site this week; track our own search traffic, and read the Gemini 4 Hydrogen details when they appear.
 
-1. **A U.S. panel study found 6.9% of ChatGPT conversations showed purchase intent.**
-   - For our site: Some ChatGPT users are looking to buy, and we have no Organization JSON-LD, so this week we could add it to our home page to state clearly who we are.
-   - Source: [6.9% Of ChatGPT Conversations Showed Purchase Intent In U.S. Panel via @sejournal, @MattGSouthern](https://www.searchenginejournal.com/chatgpt-purchase-intent-us-panel/597857/) (searchenginejournal.com)
-2. **Google added temporary threads to AI Mode in Search.**
-   - For our site: Temporary threads in Google's AI Mode change how Google handles a user's session inside AI Mode, and nothing in that touches our robots.txt, sitemap.xml or ProfessionalService markup, so we leave the site as it is this week.
-   - Source: [Temporary threads are now available in AI Mode in Search.](https://blog.google/products-and-platforms/products/search/temporary-threads-ai-mode/) (blog.google)
-3. **A report says Google's AI answers are reducing search traffic by 40%.**
-   - For our site: A report of a 40% traffic drop from Google's AI answers is a claim about the wider market, not a change to anything we control, so we keep our robots.txt, sitemap.xml and markup as they are.
+1. **A revscope.co report says Google's AI answers are reducing search traffic by 40%.**
+   - For our site: If the figure holds for sites like ours, clicks from Google search may fall even when we rank, but no site fact above relates to it, so we do nothing this week beyond watching our own search traffic.
    - Source: [Google's AI answers reducing search traffic by 40%](https://revscope.co/blog/search-seo-geo-2026/) (revscope.co)
+2. **A U.S. panel study found that 6.9% of ChatGPT conversations showed purchase intent.**
+   - For our site: A small share of ChatGPT use is people looking to buy, which matters for a service business like ours, but none of our site facts relate to it, so we do nothing this week.
+   - Source: [6.9% Of ChatGPT Conversations Showed Purchase Intent In U.S. Panel via @sejournal, @MattGSouthern](https://www.searchenginejournal.com/chatgpt-purchase-intent-us-panel/597857/) (searchenginejournal.com)
+3. **Google says Search gets a major upgrade with Gemini 4 Hydrogen.**
+   - For our site: The headline gives no detail on how citing or ranking pages changes, so no site fact relates and we do nothing this week until the details are known.
+   - Source: [Google Search gets a major upgrade with Gemini 4 Hydrogen](https://blog.google/products-and-platforms/products/search/gemini-4-hydrogen-search-upgrade/) (blog.google)
 
 Our site today (checked 2026-11-19): no ai.txt; no llms-full.txt; no llms.txt; robots.txt present; sitemap.xml present; no FAQPage JSON-LD; no Organization JSON-LD; ProfessionalService JSON-LD present.
 
 ## 5. Ten ranked ideas
 
-Pick idea 1 first: it is an AEO idea we can film as five real queries, with the cited sources visible.
+Film idea 1 first, the family explaining AEO, then idea 4, which checks Perplexity, the term with the highest rise score.
 
-1. **"Does Perplexity even know we exist"** (aeo)
-   - Angle: We ask Perplexity and another AI the questions our audience asks and record whether our site appears.
-   - Film: Screen recording of five real queries in Perplexity and one other AI answer engine, with the cited sources visible, plus our reactions.
-   - Why now: Perplexity had 12 Hacker News stories this week against a weekly average of 5.0 in the 3 weeks before. ([hn.algolia.com](https://hn.algolia.com/api/v1/search_by_date?query=%22Perplexity%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794520657%2Ccreated_at_i%3C1795125457), [suggestqueries.google.com](https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&q=how%20to%20rank%20in%20ai%20search))
-2. **"Can an agent out-question my friends"** (human)
-   - Angle: An agent and two of us each question our plan, then we vote on whose questions helped most.
-   - Film: Screen recording of the agent's questions, two of us asking ours on camera, and the three of us voting with our reactions.
-   - Why now: A headline on AI agents asking better questions than KPMG accountants is one of 4 AI agents in industry sources in 14 days. ([europeanbusinessmagazine.com](https://europeanbusinessmagazine.com/ai-agents-better-questions-kpmg/))
-3. **"Checking our search traffic, honestly"** (aeo)
-   - Angle: A report claims AI answers cut search traffic, so we open our own analytics and read what is actually there.
-   - Film: Screen recording of our analytics and search console, then the three of us reading the real numbers aloud at the desk.
-   - Why now: A report says Google's AI answers are reducing search traffic by 40%. ([revscope.co](https://revscope.co/blog/search-seo-geo-2026/), [theverge.com](https://www.theverge.com/ai-artificial-intelligence/1037151/school-districts-ditching-google))
-4. **"Our first real deploy, start to end"** (story)
-   - Angle: We film one deploy of the product as it is today, from commit to live page, including anything that breaks.
-   - Film: Screen recording of the commit, the build log, the live page loading or failing, and our faces when it happens.
-   - Why now: A full course on building and deploying a real AI app got 6.5x its median views. ([youtube.com](https://www.youtube.com/watch?v=XzjSx7u9mGw))
-5. **"Who reviews the code agents write"** (build)
-   - Angle: We show how agent-written code gets reviewed before it ships, including what a review catches.
-   - Film: Screen recording of an agent-written pull request, the review comments, one fix being made, and the merge.
-   - Why now: 'ai coding' had 32 Hacker News stories this week against a weekly average of 23.7 before. ([newsletter.pragmaticengineer.com](https://newsletter.pragmaticengineer.com/p/software-factories-and-code-reviews), [hn.algolia.com](https://hn.algolia.com/api/v1/search_by_date?query=%22ai+coding%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794520657%2Ccreated_at_i%3C1795125457))
-6. **"What our agents will never do"** (decisions)
-   - Angle: After an airline banned agent bookings, we agree on a short list of actions our agents must never take.
-   - Film: The three of us drafting the list on a whiteboard, the debate over each line, and the final list typed into our repo.
-   - Why now: United Airlines banning AI agents from booking flights is one of 4 AI agents in industry sources in 14 days. ([cbsnews.com](https://www.cbsnews.com/news/united-airlines-bans-ai-agents-booking-flights/), [europeanbusinessmagazine.com](https://europeanbusinessmagazine.com/ai-agents-better-questions-kpmg/))
-7. **"Which AI crawlers can read our site"** (aeo)
-   - Angle: We open our robots.txt, compare it with current crawler guidance, and decide which AI crawlers we allow.
-   - Film: Screen recording of our live robots.txt, the guide side by side, the edit we make, and the deployed file.
-   - Why now: A Search Engine Journal robots.txt guide for search and AI crawlers is one of 8 AI search sources in 14 days. ([searchenginejournal.com](https://www.searchenginejournal.com/technical-seo/robots-txt-guide-best-practices-for-search-ai-crawlers/), [theverge.com](https://www.theverge.com/ai-artificial-intelligence/1037151/school-districts-ditching-google))
-8. **"Our whole studio is one phone"** (story)
-   - Angle: We show who we are and how we film one video a day with gear we already own.
-   - Film: Wide shot of the three of us propping a phone on the desk, the recording setup, and the raw clip played back.
-   - Why now: A how-to on filming yourself with a phone got 11.6x its median views in 17 days. ([youtube.com](https://www.youtube.com/watch?v=4PaehE_7zsk))
-9. **"We disagree on our coding tool"** (decisions)
-   - Angle: Each of us defends the AI coding tool we prefer, and we pick one setup for the team.
-   - Film: The three of us arguing at the desk, each person's editor setup on screen, and the moment we agree on a choice.
-   - Why now: Cursor had 27 Hacker News stories this week against a weekly average of 15.3 in the 3 weeks before. ([hn.algolia.com](https://hn.algolia.com/api/v1/search_by_date?query=%22Cursor%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794520657%2Ccreated_at_i%3C1795125457), [techcrunch.com](https://techcrunch.com/2026/11/18/snapchat-now-lets-developers-build-ar-lenses-with-ai-coding-assistants-like-claude-code-and-cursor/))
-10. **"I put Fable 5.2 on our backlog"** (build)
-   - Angle: We give Fable 5.2 one real task from our backlog and show what it got right and wrong.
-   - Film: Screen recording of the backlog task, the prompt, Fable 5.2's full run, the diff, and our review of the output.
-   - Why now: 'fable 5.2' had 21 Hacker News stories this week against a weekly average of 13.0 before. ([hn.algolia.com](https://hn.algolia.com/api/v1/search_by_date?query=%22fable+5.2%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794520657%2Ccreated_at_i%3C1795125457), [youtube.com](https://www.youtube.com/watch?v=FCmLuTENOp0))
+1. **"Can we explain AEO to family"** (human)
+   - Angle: We each try to explain AEO to a family member in one minute, and keep the confused looks in.
+   - Film: Short clips of each of us explaining AEO to a family member, their honest reactions, and our own reaction afterwards.
+   - Why now: AI search and AEO drew 8 independent sources in 14 days, and people type 'what is aeo' into YouTube. ([suggestqueries.google.com](https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&q=what%20is%20aeo), [theverge.com](https://www.theverge.com/ai-artificial-intelligence/1037151/school-districts-ditching-google))
+2. **"We let an agent question our plan."** (decisions)
+   - Angle: We ask an agent to grill our plan, then decide which of its questions change anything.
+   - Film: Screen of the prompt and the agent's questions, the three of us answering them, and any change we make to the plan.
+   - Why now: AI agents in industry showed up in 4 sources in 14 days, including an audit trial where agents asked better questions than accountants. ([europeanbusinessmagazine.com](https://europeanbusinessmagazine.com/ai-agents-better-questions-kpmg/))
+3. **"What we won't let agents do"** (decisions)
+   - Angle: We agree on the actions our agents may never take alone, and explain each line we draw.
+   - Film: Footage of the three of us writing the list on a whiteboard, then screen capture of the rules added to our agent config.
+   - Why now: AI agents in industry drew 4 sources in 14 days, including United Airlines banning AI agents from booking flights. ([europeanbusinessmagazine.com](https://europeanbusinessmagazine.com/ai-agents-better-questions-kpmg/), [cbsnews.com](https://www.cbsnews.com/news/united-airlines-bans-ai-agents-booking-flights/))
+4. **"Does Perplexity know we exist?"** (aeo)
+   - Angle: We ask Perplexity the questions our customers might ask and check whether it cites us.
+   - Film: Screen recording of five questions typed into Perplexity, the answers and sources on screen, and our reactions to what it cites.
+   - Why now: Perplexity had 12 Hacker News stories this week against a weekly average of 5.0. ([hn.algolia.com](https://hn.algolia.com/api/v1/search_by_date?query=%22Perplexity%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794520657%2Ccreated_at_i%3C1795125457), [suggestqueries.google.com](https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&q=how%20to%20rank%20in%20ai%20search))
+5. **"Who checks the code agents write?"** (build)
+   - Angle: We show how one of us reviews a change an agent wrote before it ships.
+   - Film: Screen of an agent opening a code change, one of us reviewing it line by line, the comments left, and the merge or rejection.
+   - Why now: Developer workflow with AI appeared in 13 independent sources in 14 days, including a talk on software factories and code reviews. ([simonwillison.net](https://simonwillison.net/2026/Nov/18/llm-gemini/), [newsletter.pragmaticengineer.com](https://newsletter.pragmaticengineer.com/p/software-factories-and-code-reviews), [hn.algolia.com](https://hn.algolia.com/api/v1/search_by_date?query=%22ai+coding%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794520657%2Ccreated_at_i%3C1795125457))
+6. **"Do we switch to Fable 5.2?"** (decisions)
+   - Angle: The three of us test a new model on one real task and argue about switching.
+   - Film: Side-by-side screen test on one of our real tasks, the three of us debating at a table, and the final choice said on camera.
+   - Why now: Fable 5.2 had 21 Hacker News stories this week against a weekly average of 13.0. ([hn.algolia.com](https://hn.algolia.com/api/v1/search_by_date?query=%22fable+5.2%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794520657%2Ccreated_at_i%3C1795125457), [hn.algolia.com](https://hn.algolia.com/api/v1/search_by_date?query=%22Fable%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794520657%2Ccreated_at_i%3C1795125457))
+7. **"We each tried a different tool"** (story)
+   - Angle: Each of us does the same real work task with a different AI tool, and we show honestly how it went.
+   - Film: Screen recordings of each person doing the same task, a timer on screen, and the three of us comparing results at the end.
+   - Why now: Codie Sanchez's hands-on 'I Tried' format got 32.1x its median views in 8 days. ([youtube.com](https://www.youtube.com/watch?v=yO5O_ngyA_8), [simonwillison.net](https://simonwillison.net/2026/Nov/18/llm-gemini/))
+8. **"Thanksgiving, filmed on one phone."** (human)
+   - Angle: A short, unpolished look at the three of us stepping away from the work for a holiday.
+   - Film: Handheld phone clips of the three of us at Thanksgiving, one honest line each about the week, and the laptop staying closed.
+   - Why now: A how-to on filming yourself with your phone got 11.6x its median views in 17 days. ([youtube.com](https://www.youtube.com/watch?v=4PaehE_7zsk))
+9. **"Should AI crawlers read our site?"** (aeo)
+   - Angle: We open our robots.txt, argue over which AI crawlers to allow, and ship the change.
+   - Film: Screen of our current robots.txt, the three of us choosing which crawlers to allow, and the edited file going live.
+   - Why now: A robots.txt guide for search and AI crawlers is one of 8 sources on AI search in 14 days. ([theverge.com](https://www.theverge.com/ai-artificial-intelligence/1037151/school-districts-ditching-google), [searchenginejournal.com](https://www.searchenginejournal.com/technical-seo/robots-txt-guide-best-practices-for-search-ai-crawlers/))
+10. **"One feature, start to finish"** (build)
+   - Angle: We take one small feature from idea to deployed in a single video, with nothing skipped or staged.
+   - Film: Screen recording of the plan, the code, the test run, the deploy, and the feature working live on the product.
+   - Why now: Dave Ebbelaar's build-and-deploy course got 6.5x its median views by showing a concrete end-to-end outcome. ([youtube.com](https://www.youtube.com/watch?v=XzjSx7u9mGw))
 
 ## How this was made
 

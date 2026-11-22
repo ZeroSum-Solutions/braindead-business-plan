@@ -1,12 +1,12 @@
 {
   "aeo": [
+    "sig_a69562ff461855ecbdad",
     "sig_a06754b5b0d458283ff4",
-    "sig_f88c529f65f906054ae1",
-    "sig_a69562ff461855ecbdad"
+    "sig_1bd88beb0463257b8616"
   ],
   "aeo_candidates": 24,
   "binding": {
-    "evidence_sha": "2a74cf3630a927ac",
+    "evidence_sha": "f8d8b3e25a0b89f9",
     "pillars_sha": "04a7c4814ae00740",
     "policy_sha": "5b8a3604969faef1",
     "week": "2026-11-16"

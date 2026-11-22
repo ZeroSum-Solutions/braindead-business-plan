@@ -1,9 +1,9 @@
 {
-  "actor": "engine verify (verify-20261120T172541Z-e152)",
+  "actor": "engine verify (verify-20261121T070007Z-160b)",
   "artefacts": [],
   "blocker": "08-audit/findings.jsonl equals what the review files compile to now (nothing edited by hand, nothing stale), and every line parses: 641 lines, 641 parse, 641 rows read, 2787 compiled; every review round is reconstructed from its transcript and dispositions independently of findings.jsonl: source errors ['08-audit/checks/reviews/transcripts/audit-deepseek-A.md: the stored session has unrecognised base instructions; requires exit 0', '08-audit/checks/reviews/transcripts/audit-deepseek-B.md: the stored session has unrecognised base instructions; requires exit 0', '08-audit/checks/reviews/transcripts/audit-deepseek-C.md: the stored session has unrecognised base instructions; requires exit 0']; P01 to P12 each have a Sol review that is a complete session: model gpt-6.1-sol, read-only sandbox, exit 0, a final answer, transcript hashes as recorded, and authentication against the trusted Codex session store: 12 reviews (P01, P02, P03...); incomplete ['P01: the Sol review did not finish with exit 0 (exit file: EXIT 0)', 'P02: the stored session has supplemental instructions after the review began', 'P03: the stored session has supplemental instructions after the review began', 'P04: the stored session has supplemental instructions after the review began', 'P05: the Sol review did not finish with exit 0 (exit file: exit 0)', 'P06: the stored session has supplemental instructions after the review began', 'P07: the stored session has supplemental instructions after the review began', 'P0",
   "check_file": "08-audit/checks/HG9.py",
-  "checked_at": "2026-11-20T18:40:33Z",
+  "checked_at": "2026-11-21T08:56:34Z",
   "code_gate": {
     "check_sha256": "a0a7f5ecdaeef3e9249fc8afa0ffe922f76e9fbd59e1513ae7229d0ad7286742",
     "core_ok": false,
@@ -23,7 +23,7 @@
       "output_sha256": "fdfb7b7bbbc11f211d682be241bc192cbc4f8a3bd6e23e0f870f5cef9f194532",
       "output_tail": "l is unchanged, verify every schema.TABLES entry enforces required fields, and flag rows carrying internal_rehearsal labels in live JSONL files.\n- WARN [08-audit/checks/A1.py:27]: Neither ff.ok nor hf.ok is checked and the version regexes at lines 27 and 30 lack trailing boundaries, so ffmpeg version 9.0.2.1 (or higgsfield --version exiting nonzero while printing \"expected higgsfield 1.2.2\") prefix-matches the lockfile pin and falsely passes. Fix: Require ff.ok and hf.ok and anchor both version patterns with trailing word or whitespace boundaries so suffix segments like .1 or _1 cannot match.\n",
       "rc": 0,
-      "secs": 0.0,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -219,7 +219,7 @@
       "output_sha256": "4c2ea049bf72f8f78f69324f20488320e8acf247611680500891695995ce12df",
       "output_tail": "n.get(\"rights\")` or `post-checklist.md` (which passes on bare `\"Rights:\"`), line 64 falsely fails `\"No Higgsfield used\"` in `ai_disclosure`, and line 21 lets `seeded-tests.json` exclude postable deliverables like `\"v1/final-9x16.mp4\"` (while `.eml` drafts in `O/email/` are never scanned on line 27). Fix: Iterate `daylib.versions(ctx)`, include postable `.eml`/AEO files while restricting `seeded-tests.json` exclusions to test-only paths, check structured generator metadata for `job_ids`, and verify `manifest.json[\"rights\"]` and `post-checklist.md` carry non-empty rights matching `rights.json`.\n",
       "rc": 0,
-      "secs": 0.0,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -583,7 +583,7 @@
       "output_sha256": "448aa6dcbc23b0670b8fda8f53e16eda405dd30a7ac1e02b756837844fe36f2d",
       "output_tail": "dow\\\") while VALUES are validated per cell. This may be intentional.\",\n  \"usage\": {\n    \"input_tokens\": 55841,\n    \"cache_read_input_tokens\": 8832,\n    \"cache_creation_input_tokens\": 0,\n    \"output_tokens\": 64478,\n    \"reasoning_tokens\": 63141,\n    \"total_tokens\": 129151\n  },\n  \"num_turns\": 1,\n  \"total_cost_usd\": 0.17100844,\n  \"total_cost_usd_ticks\": 1710084400,\n  \"modelUsage\": {\n    \"grok-4.7-build\": {\n      \"inputTokens\": 55841,\n      \"outputTokens\": 64478,\n      \"cacheReadInputTokens\": 8832,\n      \"cacheCreationInputTokens\": 0,\n      \"modelCalls\": 1,\n      \"costUSD\": 0.17100844\n    }\n  }\n}\n",
       "rc": 0,
-      "secs": 0.0,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -611,7 +611,7 @@
       "output_sha256": "e00f80a4aca465e25f2919a76a4934512a1ca04278b2769af620ca69bc5a4b9b",
       "output_tail": "k is valid. The tests_part finding is kept as the fifteenth finding.\",\n  \"usage\": {\n    \"input_tokens\": 52564,\n    \"cache_read_input_tokens\": 8832,\n    \"cache_creation_input_tokens\": 0,\n    \"output_tokens\": 65815,\n    \"reasoning_tokens\": 64036,\n    \"total_tokens\": 127211\n  },\n  \"num_turns\": 1,\n  \"total_cost_usd\": 0.17150756,\n  \"total_cost_usd_ticks\": 1715075600,\n  \"modelUsage\": {\n    \"grok-4.7-build\": {\n      \"inputTokens\": 52564,\n      \"outputTokens\": 65815,\n      \"cacheReadInputTokens\": 8832,\n      \"cacheCreationInputTokens\": 0,\n      \"modelCalls\": 1,\n      \"costUSD\": 0.17150756\n    }\n  }\n}\n",
       "rc": 0,
-      "secs": 0.0,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -1820,8 +1820,8 @@
   "points": 0,
   "proof": "`A/checks/HG9.json`",
   "requirement": "Every engine and gate change merged for this build has a Sol review record. No open BLOCK finding in `08-audit/findings.jsonl`.",
-  "run_id": "verify-20261120T172541Z-e152",
-  "seconds": 7.1,
+  "run_id": "verify-20261121T070007Z-160b",
+  "seconds": 24.7,
   "status": "fail",
   "weight": 0,
   "would_pass_without_code_gate": false

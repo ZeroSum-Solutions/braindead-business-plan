@@ -1,9 +1,9 @@
 {
-  "actor": "engine verify (verify-20261120T172541Z-e152)",
+  "actor": "engine verify (verify-20261121T070007Z-160b)",
   "artefacts": [],
-  "blocker": "every rendered page sentence, heading, metadata value and JSON-LD fact has a claim row checked by Sol and Jev: 468 uncovered text items; first ['crm-booking-inside-tools-you-already-use: Who can set up a CRM and booking page inside the tools a design studio already uses?', 'crm-booking-inside-tools-you-already-use: What does the setup cover?', 'crm-booking-inside-tools-you-already-use: How does the work run, step by step?']; blind text panel (aeo): every judge 4.4+ mean, every dimension 4.0+, candidate above comparison and slop controls, three families; each shipped page was judged as it stands now: aeo-crm-r5: no authenticated canonical subject matches the pack directory",
+  "blocker": "engine aeo track --replay-baseline (fresh run into a scratch folder) exits 0 and its report reproduces all four numbers (read here): exit 1; problems [\"('perplexity', 'all_citation') observed 1/20 expected 2/20\", \"perplexity summary {'category_visible': '0/16', 'citation': 1, 'denial': 1, 'linked': 2, 'mentioned': 4, 'not_observed': 0, 'observed': 20, 'state': 'observed', 'status_counts': {'error': 0, 'missing': 0, 'ok': 20}, 'visible': 3}; wanted {'state': 'observed', 'observed': 20, 'visible': 4, 'citation': 2, 'category_visible': '0/16'}\", 'all_pass False dropped []']; every rendered page sentence, heading, metadata value and JSON-LD fact has a claim row checked by Sol and Jev: 468 uncovered text items; first ['crm-booking-inside-tools-you-already-use: Who can set up a CRM and booking page inside the tools a design studio already uses?', 'crm-booking-inside-tools-you-already-use: What does the setup cover?', 'crm-booking-inside-tools-you-already-use: How does the work run, step by step?']; the full AEO unit suite passes (20+ tests) on scratch copies of the selected run; the CRM prose regression uses an isolated rendered fixture: ran 39 tests; exit 1; incomplete False; blind text panel (aeo): every judge 4.4+ mean, every dimension 4.0+, candidate above comparison and slop controls, three families; each shipped page was judged as it stands now: aeo-crm-r5: no authenticated canonical subject matches the pack directory",
   "check_file": "08-audit/checks/G1.py",
-  "checked_at": "2026-11-20T18:11:02Z",
+  "checked_at": "2026-11-21T08:05:41Z",
   "code_gate": {
     "check_sha256": "e8926a35a320b3339dbae2143e3be8e91ee8a0a9eca46583f70cce035ecf5fe0",
     "core_ok": false,
@@ -22,12 +22,12 @@
         "track",
         "--replay-baseline",
         "--out",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/g1-_7alnapd/a"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/g1-k57nagpq/a"
       ],
-      "output_sha256": "a6d6a0bfe9c100cd9af4f92c671723f5a143ddc80231ab66f73a50ab240ce053",
-      "output_tail": "pected 5/16   observed 5/16\n  PASS  google_ai_mode  all_citation     expected 9/20   observed 9/20\n  PASS  perplexity      category_visible expected 0/16   observed 0/16\n  PASS  perplexity      all_citation     expected 2/20   observed 2/20\n  google_ai_mode  observed 20 answers; category visible 5/16; visible 9 cited 9 denial 0\n  perplexity      observed 20 answers; category visible 0/16; visible 4 cited 2 denial 2\n  chatgpt         MISSING (observed 0): not observed in this run; this is not a score of 0\nwrote /var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/g1-_7alnapd/a/replay-baseline.json\n",
-      "rc": 0,
-      "secs": 0.2,
+      "output_sha256": "0aaade68c5e594c29eb399e1271eebc762ce72880b3b6df8b8998c295bf3512c",
+      "output_tail": "pected 5/16   observed 5/16\n  PASS  google_ai_mode  all_citation     expected 9/20   observed 9/20\n  PASS  perplexity      category_visible expected 0/16   observed 0/16\n  FAIL  perplexity      all_citation     expected 2/20   observed 1/20\n  google_ai_mode  observed 20 answers; category visible 5/16; visible 9 cited 9 denial 0\n  perplexity      observed 20 answers; category visible 0/16; visible 3 cited 1 denial 1\n  chatgpt         MISSING (observed 0): not observed in this run; this is not a score of 0\nwrote /var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/g1-k57nagpq/a/replay-baseline.json\n",
+      "rc": 1,
+      "secs": 0.9,
       "timed_out": false,
       "truncated": false
     },
@@ -42,12 +42,12 @@
         "--drop",
         "perplexity",
         "--out",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/g1-_7alnapd/b"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/g1-k57nagpq/b"
       ],
-      "output_sha256": "fc50f93dfabd8df7538fef3e18150cec87e462ee1b82d4a998e0ca200ea3a0b6",
-      "output_tail": "/16\n  PASS  google_ai_mode  all_citation     expected 9/20   observed 9/20\n  FAIL  perplexity      category_visible expected 0/16   observed missing\n  FAIL  perplexity      all_citation     expected 2/20   observed missing\n  google_ai_mode  observed 20 answers; category visible 5/16; visible 9 cited 9 denial 0\n  perplexity      MISSING (observed 0): not observed in this run; this is not a score of 0\n  chatgpt         MISSING (observed 0): not observed in this run; this is not a score of 0\nwrote /var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/g1-_7alnapd/b/replay-baseline-drop-perplexity.json\n",
+      "output_sha256": "fd110b067b911d17ee350099dbed338b32832335786257a9c4018168f1b2ca11",
+      "output_tail": "/16\n  PASS  google_ai_mode  all_citation     expected 9/20   observed 9/20\n  FAIL  perplexity      category_visible expected 0/16   observed missing\n  FAIL  perplexity      all_citation     expected 2/20   observed missing\n  google_ai_mode  observed 20 answers; category visible 5/16; visible 9 cited 9 denial 0\n  perplexity      MISSING (observed 0): not observed in this run; this is not a score of 0\n  chatgpt         MISSING (observed 0): not observed in this run; this is not a score of 0\nwrote /var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/g1-k57nagpq/b/replay-baseline-drop-perplexity.json\n",
       "rc": 1,
-      "secs": 0.2,
+      "secs": 0.9,
       "timed_out": false,
       "truncated": false
     },
@@ -67,7 +67,7 @@
       "output_sha256": "bdbc085775e936a49c456caba046479e05054db69873665ffcd6611a6f8e83b5",
       "output_tail": "PASS  crm-booking-inside-tools-you-already-use  (21/21 checks; pending person ticks: 44)\nPASS  fix-costliest-workflow-with-software-you-pay-for  (21/21 checks; pending person ticks: 46)\nPASS  jeweler-bridal-custom-enquiry-follow-up  (21/21 checks; pending person ticks: 51)\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.5,
       "timed_out": false,
       "truncated": false
     },
@@ -84,7 +84,7 @@
       "output_sha256": "dcee056692f62840edbed8d6c93fe74169de53f16e9ecd839805ea0c5830966b",
       "output_tail": "rosumsolutions.com/about  \nok    jeweler-bridal-custom-enquiry-follow-up E52  https://zerosumsolutions.com/for/jewelers  \nok    jeweler-bridal-custom-enquiry-follow-up E53  https://zerosumsolutions.com/  \nok    jeweler-bridal-custom-enquiry-follow-up E54  https://zerosumsolutions.com/apple-icon.png  \nok    jeweler-bridal-custom-enquiry-follow-up E55  https://zerosumsolutions.com/apple-icon.png  \nok    jeweler-bridal-custom-enquiry-follow-up E56  https://github.com/ZeroSum-Solutions  \nok    jeweler-bridal-custom-enquiry-follow-up E57  https://github.com/ZeroSum-Solutions  \nevidence problems: 0\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.4,
       "timed_out": false,
       "truncated": false
     },
@@ -94,30 +94,30 @@
         "--yes",
         "aeo.js@latest",
         "check",
-        "http://aeo-preview.example:53925/",
+        "http://aeo-preview.example:60464/",
         "--json"
       ],
-      "output_sha256": "01861aca9b080f79115fda218e50807f3764f58c542ba58081caae507b27b321",
-      "output_tail": "   \"bot\": \"GrokBot\",\n      \"company\": \"xAI\",\n      \"purpose\": \"Grok AI training\",\n      \"allowed\": true\n    },\n    {\n      \"bot\": \"AI2Bot\",\n      \"company\": \"Allen AI\",\n      \"purpose\": \"Academic AI research\",\n      \"allowed\": true\n    },\n    {\n      \"bot\": \"YouBot\",\n      \"company\": \"You.com\",\n      \"purpose\": \"You.com AI search\",\n      \"allowed\": true\n    },\n    {\n      \"bot\": \"PetalBot\",\n      \"company\": \"Huawei\",\n      \"purpose\": \"Petal Search & AI\",\n      \"allowed\": true\n    }\n  ],\n  \"usesAeoJs\": false\n}\n\n[aeo.js] Scanning http://aeo-preview.example:53925/ ...\n[aeo.js] Crawled 4 page(s).\n",
+      "output_sha256": "04028acbf022bafcd5272c1fc64dd62238dec58ca75aa9a6dfd716a245b059b8",
+      "output_tail": "   \"bot\": \"GrokBot\",\n      \"company\": \"xAI\",\n      \"purpose\": \"Grok AI training\",\n      \"allowed\": true\n    },\n    {\n      \"bot\": \"AI2Bot\",\n      \"company\": \"Allen AI\",\n      \"purpose\": \"Academic AI research\",\n      \"allowed\": true\n    },\n    {\n      \"bot\": \"YouBot\",\n      \"company\": \"You.com\",\n      \"purpose\": \"You.com AI search\",\n      \"allowed\": true\n    },\n    {\n      \"bot\": \"PetalBot\",\n      \"company\": \"Huawei\",\n      \"purpose\": \"Petal Search & AI\",\n      \"allowed\": true\n    }\n  ],\n  \"usesAeoJs\": false\n}\n\n[aeo.js] Scanning http://aeo-preview.example:60464/ ...\n[aeo.js] Crawled 4 page(s).\n",
       "rc": 0,
-      "secs": 14.1,
+      "secs": 16.3,
       "timed_out": false,
       "truncated": false
     },
     {
       "argv": [
-        "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/bin/python3.12",
+        "/opt/homebrew/opt/python@3.12/bin/python3.12",
         "-B",
         "-c",
         "import runpy, sys\nfrom pathlib import Path\nfrom unittest.mock import patch\ntest, root = Path(sys.argv[1]), Path(sys.argv[2])\nsys.path.insert(0, str(test.parents[3] / \"03-pipelines\"))\nfrom _lib import paths\nwith patch.object(paths, \"DEFAULT_ROOT\", root):\n    sys.argv = [str(test), \"--aeo-suite\"]\n    runpy.run_path(str(test), run_name=\"__main__\")\n",
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/08-audit/gate-tests/fixes/test_g1_sol_findings.py",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/g1-tests-nqlp0awe",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/g1-tests-85al0qah",
         "--aeo-suite"
       ],
-      "output_sha256": "dd0d5a8427ee49eff43cd7dac2bc68c263d429c21498de2ef0351e50d9b540f5",
-      "output_tail": "k\ntest_a_wrong_count_fails (test_aeo_tracker.Replay.test_a_wrong_count_fails) ... ok\ntest_error_rows_are_not_scores (test_aeo_tracker.Replay.test_error_rows_are_not_scores) ... ok\ntest_exact_denominators (test_aeo_tracker.Replay.test_exact_denominators) ... ok\ntest_missing_engine_fails_the_check_and_is_not_zero (test_aeo_tracker.Replay.test_missing_engine_fails_the_check_and_is_not_zero) ... ok\ntest_summary_keeps_missing_missing (test_aeo_tracker.Replay.test_summary_keeps_missing_missing) ... ok\n\n----------------------------------------------------------------------\nRan 39 tests in 0.544s\n\nOK\n",
-      "rc": 0,
-      "secs": 0.6,
+      "output_sha256": "8254b73b0e4dc61b88788d5b3d61f431e2d75339f1598d95040792d5cc11f814",
+      "output_tail": "---------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/aeo/tests/test_aeo_tracker.py\", line 19, in test_exact_denominators\n    self.assertEqual((s[\"perplexity\"][\"all\"][\"citation\"], s[\"perplexity\"][\"all\"][\"n\"]), (2, 20))\nAssertionError: Tuples differ: (1, 20) != (2, 20)\n\nFirst differing element 0:\n1\n2\n\n- (1, 20)\n?  ^\n\n+ (2, 20)\n?  ^\n\n\n----------------------------------------------------------------------\nRan 39 tests in 2.436s\n\nFAILED (failures=1)\n",
+      "rc": 1,
+      "secs": 2.8,
       "timed_out": false,
       "truncated": false
     }
@@ -219,7 +219,7 @@
   "inputs_sha256": "c632f130fea61cd578d1499302c8031027316ef1a2df990babecdc21ae1590b2",
   "judge": "CMD plus PANEL plus HUMAN (claims tick)",
   "kind": "row",
-  "observed": "ok this check's own strict-hostname scoring of the raw captures gives Google AI Mode 5/16 visible and 9/20 cited, and Perplexity 0/16 and 2/20 (google {'state': 'observed', 'observed': 20, 'visible': 9, 'citation': 9, 'category_visible': '5/16'}; perplexity {'state': 'observed', 'observed': 20, 'visible': 4, 'citation': 2, 'category_visible': '0/16'}); ok the recorded replay reproduces Google 5/16 and 9/20 and Perplexity 0/16 and 2/20 (each metric read here), and with Perplexity dropped it reads 'missing', never 0, and fails (problems []); ok engine aeo track --replay-baseline (fresh run into a scratch folder) exits 0 and its report reproduces all four numbers (read here) (exit 0; problems []); ok a fresh replay with --drop perplexity exits 1 (not a crash) and its report leaves Perplexity missing (not 0) with both of its checks failing (exit 1; problems []); ok three pages, one for prompt 17; each has 3+ question headings, a 40-60 word direct answer under each (counted here), Organization JSON-LD with @id, logo and sameAs, FAQPage JSON-LD with a question per heading, the JSON-LD in index.html, an evidence file and a claims file (prompt ids ['17', '8', '6']; problems []); ok every evidence entry's quote (15+ characters) is found in its stored snapshot and the snapshot's full SHA-256 matches; every page has entries and every claim cites verified evidence (own check) (155 entries; problems []); FAIL every rendered page sentence, heading, metadata value and JSON-LD fact has a claim row checked by Sol and Jev (468 uncovered text items; first ['crm-booking-inside-tools-you-already-use: Who can set up a CRM and booking page inside the tools a design studio already uses?', 'crm-booking-inside-tools-you-already-use: What does the setup cover?', 'crm-booking-inside-tools-you-already-use: How does the work run, step by step?']); ok every current claim (all claims.md rows of the three pages) has a fresh-fingerprint Sol verdict of exactly 'supported' from gpt-6.1-sol and a Jev p(supported) of 0.5 or more; none unsourced; claim-check.json agrees (141 claims rebuilt; unsourced []; sol models ['gpt-6.1-sol']; claim-check.json matches True); ok engine aeo lint passes all three pages (page folders passed explicitly, so it writes nothing) (exit 0; PASS  jeweler-bridal-custom-enquiry-follow-up  (21/21 checks; pending person ticks: 51)); ok engine aeo evidence-check passes (exit 0; evidence problems: 0); ok npx aeo.js check on the local preview, run now in a scratch copy: exit 0, no failed checks, score 90 or more, four pages (exit 0; raw audit problems []); ok aeo manifest.json: every listed input and output re-hashes (53 outputs, 62 files re-hashed; all match); ok the full AEO unit suite passes (20+ tests) on scratch copies of the selected run; the CRM prose regression uses an isolated rendered fixture (ran 39 tests; exit 0; incomplete False); FAIL blind text panel (aeo): every judge 4.4+ mean, every dimension 4.0+, candidate above comparison and slop controls, thr",
+  "observed": "ok this check's own strict-hostname scoring of the raw captures gives Google AI Mode 5/16 visible and 9/20 cited, and Perplexity 0/16 and 2/20 (google {'state': 'observed', 'observed': 20, 'visible': 9, 'citation': 9, 'category_visible': '5/16'}; perplexity {'state': 'observed', 'observed': 20, 'visible': 4, 'citation': 2, 'category_visible': '0/16'}); ok the recorded replay reproduces Google 5/16 and 9/20 and Perplexity 0/16 and 2/20 (each metric read here), and with Perplexity dropped it reads 'missing', never 0, and fails (problems []); FAIL engine aeo track --replay-baseline (fresh run into a scratch folder) exits 0 and its report reproduces all four numbers (read here) (exit 1; problems [\"('perplexity', 'all_citation') observed 1/20 expected 2/20\", \"perplexity summary {'category_visible': '0/16', 'citation': 1, 'denial': 1, 'linked': 2, 'mentioned': 4, 'not_observed': 0, 'observed': 20, 'state': 'observed', 'status_counts': {'error': 0, 'missing': 0, 'ok': 20}, 'visible': 3}; wanted {'state': 'observed', 'observed': 20, 'visible': 4, 'citation': 2, 'category_visible': '0/16'}\", 'all_pass False dropped []']); ok a fresh replay with --drop perplexity exits 1 (not a crash) and its report leaves Perplexity missing (not 0) with both of its checks failing (exit 1; problems []); ok three pages, one for prompt 17; each has 3+ question headings, a 40-60 word direct answer under each (counted here), Organization JSON-LD with @id, logo and sameAs, FAQPage JSON-LD with a question per heading, the JSON-LD in index.html, an evidence file and a claims file (prompt ids ['17', '8', '6']; problems []); ok every evidence entry's quote (15+ characters) is found in its stored snapshot and the snapshot's full SHA-256 matches; every page has entries and every claim cites verified evidence (own check) (155 entries; problems []); FAIL every rendered page sentence, heading, metadata value and JSON-LD fact has a claim row checked by Sol and Jev (468 uncovered text items; first ['crm-booking-inside-tools-you-already-use: Who can set up a CRM and booking page inside the tools a design studio already uses?', 'crm-booking-inside-tools-you-already-use: What does the setup cover?', 'crm-booking-inside-tools-you-already-use: How does the work run, step by step?']); ok every current claim (all claims.md rows of the three pages) has a fresh-fingerprint Sol verdict of exactly 'supported' from gpt-6.1-sol and a Jev p(supported) of 0.5 or more; none unsourced; claim-check.json agrees (141 claims rebuilt; unsourced []; sol models ['gpt-6.1-sol']; claim-check.json matches True); ok engine aeo lint passes all three pages (page folders passed explicitly, so it writes nothing) (exit 0; PASS  jeweler-bridal-custom-enquiry-follow-up  (21/21 checks; pending person ticks: 51)); ok engine aeo evidence-check passes (exit 0; evidence problems: 0); ok npx aeo.js check on the local preview, run now in a scratch copy: exit 0, no failed checks, score 90 or more, four pages (exit 0; raw audit pro",
   "parts": [
     {
       "detail": "google {'state': 'observed', 'observed': 20, 'visible': 9, 'citation': 9, 'category_visible': '5/16'}; perplexity {'state': 'observed', 'observed': 20, 'visible': 4, 'citation': 2, 'category_visible': '0/16'}",
@@ -232,9 +232,9 @@
       "ok": true
     },
     {
-      "detail": "exit 0; problems []",
+      "detail": "exit 1; problems [\"('perplexity', 'all_citation') observed 1/20 expected 2/20\", \"perplexity summary {'category_visible': '0/16', 'citation': 1, 'denial': 1, 'linked': 2, 'mentioned': 4, 'not_observed': 0, 'observed': 20, 'state': 'observed', 'status_counts': {'error': 0, 'missing': 0, 'ok': 20}, 'visible': 3}; wanted {'state': 'observed', 'observed': 20, 'visible': 4, 'citation': 2, 'category_visible': '0/16'}\", 'all_pass False dropped []']",
       "name": "engine aeo track --replay-baseline (fresh run into a scratch folder) exits 0 and its report reproduces all four numbers (read here)",
-      "ok": true
+      "ok": false
     },
     {
       "detail": "exit 1; problems []",
@@ -282,9 +282,9 @@
       "ok": true
     },
     {
-      "detail": "ran 39 tests; exit 0; incomplete False",
+      "detail": "ran 39 tests; exit 1; incomplete False",
       "name": "the full AEO unit suite passes (20+ tests) on scratch copies of the selected run; the CRM prose regression uses an isolated rendered fixture",
-      "ok": true
+      "ok": false
     },
     {
       "detail": "aeo-crm-r5: no authenticated canonical subject matches the pack directory",
@@ -296,8 +296,8 @@
   "points": 0,
   "proof": "`O/aeo/`, `A/blind/aeo/`, `A/checks/G1.json`",
   "requirement": "The tracker reproduces the 2026-11-19 baseline denominators (Google AI Mode 5/16 visibility and 9/20 citations; Perplexity free UI 0/16 and 2/20). A missing engine stays missing, never zero. The AEO page for prompt 17 plus 2 more has question headings, a 40-60 word direct answer under each, FAQPage and Organization JSON-LD (`@id`, `logo`, `sameAs`), an evidence file, and a claims file with a person's tick. `engine aeo lint` and `npx aeo.js@latest check` pass on a local preview. Sol and Jev claim check finds no unsourced fact. Panel (text) passes.",
-  "run_id": "verify-20261120T172541Z-e152",
-  "seconds": 16.3,
+  "run_id": "verify-20261121T070007Z-160b",
+  "seconds": 23.0,
   "status": "fail",
   "weight": 4,
   "would_pass_without_code_gate": false
