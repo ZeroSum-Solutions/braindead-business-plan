@@ -32,7 +32,7 @@ The four value levers, in the customer's terms:
 |---|---|---|
 | Outcome | A half-built site, an Instagram page, a free booking link | One place: site, portfolio, booking, found by AI assistants |
 | Likelihood it works | Stalls at the tooling | We build it; they approve it |
-| Time | Weeks of evenings | ⚠ Delivery time not set (see open question 2) |
+| Time | Weeks of evenings | 14 days from complete intake (section 4) |
 | Effort | Pick, learn and connect 4–6 tools | Answer questions, send photos, approve |
 
 ## 3. Problems and what we do about each
@@ -59,11 +59,10 @@ The four value levers, in the customer's terms:
 Delivery: 14 days from complete intake (photos, copy and logins all in). Bigger projects can
 carry a longer quoted time; we adjust once the first builds are timed.
 
-Free build clients are allowed alongside the paid offer (ZAB-48). A free build client is not the
-founding offer and does not use one of the 3 founding slots; the founding clients count as paid
-(ZAB-53). The founders check in with every free tester to collect feedback on the site and what
-to fix or improve. ⚠ Whether free testers can get a full Launch Kit or only portal access is
-open for the Nov 23 review (see section 9, answer 5).
+Free testers get self-serve portal access only, with no free Launch Kit (settled 2026-11-23; this
+replaces ZAB-48's "first build clients may be free"). A free tester does not use one of the 3
+founding slots; the founding clients count as paid (ZAB-53). The founders check in with every
+free tester to collect feedback on the site and what to fix or improve.
 
 ### Self-serve (you do it with our agents) — soft launch Jan 14, public Jan 27
 
@@ -90,9 +89,8 @@ $199/month. Floor: $200 per founder hour.
 **Self-serve (decided):** no free trial. The first month is the tier price. 14-day money-back
 promise, no questions asked. On refund, the account data is deleted.
 
-**Agency Launch Kit (Alex, 2026-11-19; Meagan to confirm):** full refund before the build
-starts. Once the build starts, two revision rounds and no cash refund. This is the agency's
-internal policy for agreements; pages and messages do not state it until Meagan confirms.
+**Agency Launch Kit (Alex 2026-11-19, Meagan confirmed 2026-11-23):** full refund before the
+build starts. Once the build starts, two revision rounds and no cash refund.
 
 ## 6. Scarcity and urgency (true ones only)
 
@@ -121,7 +119,7 @@ A person checks every claim before it is sent or published.
 "Launch Kit" is the working name from the decision log. It may change with the product name
 (ZAB-51). Keep "Founding price" and "Care" as they are.
 
-## 9. Answers to the open questions (Alex, 2026-11-19; Meagan to confirm at the Nov 23 review)
+## 9. Answers to the open questions (Alex, 2026-11-19; Meagan confirmed 2026-11-23)
 
 Logged on ZAB-106.
 
@@ -137,9 +135,9 @@ Logged on ZAB-106.
    case-study rights cover the difference.
 5. **Founding slots and free builds** (ZAB-53). Three paid founding clients at $750, counted as
    paid. Free build clients do not use a founding slot. The founders check in with every free
-   tester for feedback on the site and what to fix or improve. ⚠ Alex's answer also said free
-   testers get self-serve portal access only, never a free Launch Kit. That conflicts with the
-   ZAB-48 decision that first build clients may be free; settle it at the Nov 23 review.
+   tester for feedback on the site and what to fix or improve. Free testers get self-serve
+   portal access only, with no free Launch Kit. This replaces the ZAB-48 line that first build
+   clients may be free.
 6. **Case-study rights.** A founding client grants business name, logo, site URL, before/after
    screenshots and one quote. Numbers and on-camera video only if they opt in. They approve each
    piece before it is published and can withdraw consent for future use. Goes into the
@@ -149,5 +147,5 @@ Logged on ZAB-106.
 
 | Person | Accepted | Date | Note |
 |---|---|---|---|
-| Alex | | | |
-| Meagan | | | |
+| Alex | Yes | 2026-11-24 | Answers written 2026-11-19 |
+| Meagan | Yes | 2026-11-23 | Confirmed all six answers on ZAB-106 |
