@@ -6,7 +6,7 @@ this page, this page wins until the team changes it. Change it only through a lo
 
 Page view: `docs/brief.html` (regenerate it when this file changes).
 
-Last changed: 2026-11-24 (proposed positioning: any business stage, evaluate/optimize/automate, ZeroSum as proof of concept; alongside Shopify. To confirm on ZAB-111). Before that: 2026-11-19 (Savee reference board recorded; grill round 3, corrected after the recording audit). Status: **grill done; open items (⚠) go to the Mon Nov 23 review.**
+Last changed: 2026-11-24 (positioning agreed: makers and creators at any business stage, evaluate/optimize/automate, ZeroSum as proof of concept, alongside Shopify; ZAB-111). Before that: 2026-11-19 (Savee reference board recorded; grill round 3, corrected after the recording audit). Status: **grill done; open items (⚠) go to the Mon Nov 23 review.**
 
 ## 1. Why we exist
 Businesses at any stage can run better on agents: they get found, booked and followed up, and the
@@ -37,12 +37,13 @@ and works. Earlier work does not count. First clients for the build may be free;
 are always sold. Aim: about 20 free testers on the portal at once to see what breaks (ZAB-48).
 
 ## 3. What we sell
-⚠ **Proposed positioning (Alex, 2026-11-24; Devin and Meagan to confirm, ZAB-111):** we serve
-anyone at any stage of a business, from an idea to a large working company. For every stage we do
-three things: **evaluate** (audits and checks of what exists), **optimize** (fix what the
-evaluation finds) and **automate** (tools and agents that keep it running and improving). We
-**build alongside Shopify** (an app or Sidekick extension), not against it. This widens the old
-line below; prices and the offer stay as they are until the team agrees the change.
+**Positioning (agreed at the weekly review, 2026-11-24, ZAB-111):** we keep our defensible lane,
+makers and creators (physical-goods makers and Instagram creators), and serve them at any stage of
+a business, from an idea to a large working company. For every stage we do three things:
+**evaluate** (audits and checks of what exists), **optimize** (fix what the evaluation finds) and
+**automate** (tools and agents that keep it running and improving). We **build alongside
+Shopify** (an app or Sidekick extension), not against it. ZeroSum is its own proof of concept.
+Prices and the offer below are unchanged.
 
 | Stage | Evaluate | Optimize | Automate |
 |---|---|---|---|
@@ -51,7 +52,7 @@ line below; prices and the offer stay as they are until the team agrees the chan
 | Working small business | Read-only check, AEO audit | Fix sprint, website | First workflow, agents |
 | Large business | Assessment | Process fixes | Workflows, enterprise option |
 
-Previous line (2026-11-17), kept until the change is agreed:
+Earlier line (2026-11-17), now inside the positioning above:
 **A one-stop shop for starting a business and running it on AI**, with the canvas behind it for
 marketing, video and websites (ZAB-1). Two versions: the agency (we do it, from now) and self-serve
 (the portal). Jan 14 v1 has everything live: the guided start-your-business flow (sign up, answer
